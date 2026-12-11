@@ -1,0 +1,19 @@
+id: grp.actions.prime-index-quotient.proof-read-the-point-stabiliser
+kind: proof
+cluster: actions
+status: draft
+body: The coset action is transitive with kernel N. Its image has order [G:N] = p[H:N], with [H:N] dividing
+  (p−1)! by the factorial bound. This order equals p precisely if [H:N]=1, that is, H=N. A subgroup equals
+  its core exactly when it is normal.
+source:
+  path: migration/source/blueprint/grp.actions.yaml
+references: []
+requires:
+- atom: grp.actions.n-factorial
+  reason: The coset action and the stabiliser index give the divisibility statements.
+  capability: apply
+- atom: grp.cosets.core
+  reason: The core is the largest normal subgroup contained in H.
+  capability: apply
+proves: grp.actions.prime-index-quotient
+scope_review: reconciled

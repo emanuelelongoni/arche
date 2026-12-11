@@ -1,0 +1,19 @@
+id: grp.actions.simple-group-index-bound
+kind: statement
+cluster: actions
+status: draft
+body: If a simple group G has a subgroup of finite index n > 1, the coset action embeds G in Sₙ, so G
+  is finite and |G| divides n!. If |G| > 2, the image lies in Aₙ.
+source:
+  path: migration/source/blueprint/grp.actions.yaml
+references: []
+requires:
+- atom: grp.actions.n-factorial
+  reason: The coset action gives a homomorphism to a finite symmetric group.
+  capability: read
+- atom: grp.permutations.alternating-group
+  reason: The alternating group is the kernel of the sign character.
+  capability: read
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Simplicity describes the normal subgroups allowed in the hypothesis.

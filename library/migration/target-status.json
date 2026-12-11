@@ -47,10 +47,13 @@
     ]
   },
   "grp.actions.simple-group-index-bound": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.actions.yaml",
-    "description": "if a simple group G has a subgroup of index n > 1 then G is isomorphic to a subgroup of S_n, so |G| divides n!; if |G| > 2 it is isomorphic to a subgroup of A_n"
+    "description": "if a simple group G has a subgroup of index n > 1 then G is isomorphic to a subgroup of S_n, so |G| divides n!; if |G| > 2 it is isomorphic to a subgroup of A_n",
+    "successors": [
+      "grp.actions.simple-group-index-bound"
+    ]
   },
   "grp.cosets.core": {
     "state": "resolved",
@@ -106,10 +109,13 @@
     "plan": "migration/source/groups/extensions/plan.yaml"
   },
   "grp.series.false-normality-is-transitive": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.series.yaml",
-    "description": "if H is normal in K and K is normal in G then H is normal in G"
+    "description": "if H is normal in K and K is normal in G then H is normal in G",
+    "successors": [
+      "grp.cosets.false-normality-transitive"
+    ]
   },
   "grp.free.hopfian": {
     "state": "planned",
@@ -118,10 +124,13 @@
     "description": "a finitely generated residually finite group is not isomorphic to a proper quotient of itself; so every surjective endomorphism of F_n is an automorphism and any n elements generating F_n are a free basis"
   },
   "grp.cosets.finite-index-contains-normal": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.cosets.yaml",
-    "description": "a subgroup of finite index n contains a normal subgroup of G of finite index, at most n^n by counting conjugates"
+    "description": "a subgroup of finite index n contains a normal subgroup of G of finite index, at most n^n by counting conjugates",
+    "successors": [
+      "grp.actions.n-factorial"
+    ]
   },
   "grp.series.join-of-subnormals": {
     "state": "planned",
@@ -158,10 +167,13 @@
     "document": "migration/lessons/groups/series/03-composition-series.json"
   },
   "grp.zoo.units-mod-n-product-decomposition": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/groups/zoo/plan.yaml",
-    "description": "for coprime m and n the units of Z/mn are the direct product of the units of Z/m and of Z/n"
+    "description": "for coprime m and n the units of Z/mn are the direct product of the units of Z/m and of Z/n",
+    "successors": [
+      "grp.products.crt-units"
+    ]
   },
   "grp.permutations.aut-of-an": {
     "state": "planned",
@@ -311,10 +323,13 @@
     ]
   },
   "grp.cosets.normalising-product": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.cosets.yaml",
-    "description": "if K lies in N_G(H) then HK = KH is a subgroup in which H is normal"
+    "description": "if K lies in N_G(H) then HK = KH is a subgroup in which H is normal",
+    "successors": [
+      "grp.cosets.normalising-product"
+    ]
   },
   "grp.permutations.automorphisms-preserving-transpositions": {
     "state": "planned",
@@ -570,10 +585,13 @@
     "document": "migration/lessons/groups/pgroups/08-counting-subgroups.json"
   },
   "grp.actions.prime-index-quotient": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.actions.yaml",
-    "description": "if [G:H] = p is prime then G/core(H) is isomorphic to a transitive subgroup of S_p, of order p times a divisor of (p-1)!; H is normal iff that order is p"
+    "description": "if [G:H] = p is prime then G/core(H) is isomorphic to a transitive subgroup of S_p, of order p times a divisor of (p-1)!; H is normal iff that order is p",
+    "successors": [
+      "grp.actions.prime-index-quotient"
+    ]
   },
   "lesson.grp.classification.order-8": {
     "state": "source-document",
@@ -749,10 +767,13 @@
     "description": "O(n) is the direct product of SO(n) and {I, -I} iff n is odd; the centre of O(n) is {I, -I}; the centre of SO(n) is trivial for n odd"
   },
   "grp.actions.regular-is-the-group-itself": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.actions.yaml",
-    "description": "for a regular action and a chosen base point x_0, g -> g.x_0 is a bijection G -> X that carries left multiplication on G to the action on X"
+    "description": "for a regular action and a chosen base point x_0, g -> g.x_0 is a bijection G -> X that carries left multiplication on G to the action on X",
+    "successors": [
+      "grp.actions.regular-is-the-group-itself"
+    ]
   },
   "grp.cosets.conjugates-of-subgroup-count": {
     "state": "resolved",
@@ -944,7 +965,7 @@
   },
   "grp.actions.cube-is-s4": {
     "state": "planned",
-    "incoming_atoms": 3,
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.actions.yaml",
     "description": "the rotation group of a cube acts faithfully on the 4 long diagonals and is isomorphic to S_4; the full symmetry group has order 48 and is the direct product of the rotation group with the group of order 2 generated by x -> -x"
   },
@@ -991,10 +1012,13 @@
     "description": "an automorphism of S_6 that is not inner exchanges the transpositions with the triple transpositions, the 3-cycles with the double 3-cycles, and the 6-cycles with the elements of type 3,2,1; the inner automorphisms have index 2 in Aut(S_6), which has order 1440"
   },
   "grp.cosets.double-coset-size": {
-    "state": "planned",
-    "incoming_atoms": 5,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/groups/cosets/plan.yaml",
-    "description": "HxK contains exactly [H : H cap x K x^{-1}] left cosets of K; for finite H, K, |HxK| = |H||K| / |H cap x K x^{-1}|"
+    "description": "HxK contains exactly [H : H cap x K x^{-1}] left cosets of K; for finite H, K, |HxK| = |H||K| / |H cap x K x^{-1}|",
+    "successors": [
+      "grp.actions.orbits-on-cosets-are-double-cosets"
+    ]
   },
   "grp.permutations.involution-class-sizes": {
     "state": "planned",
@@ -1027,10 +1051,13 @@
     "description": "in SL_2(F_q): the Sylow p-subgroups are the q+1 conjugates of the group of matrices x_12(a), elementary abelian of order q; for an odd prime r other than p they are cyclic; for q odd the Sylow 2-subgroups are generalised quaternion, and those of PSL_2(F_q) are dihedral"
   },
   "grp.actions.free-orbits": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.actions.yaml",
-    "description": "if a finite group G acts freely on a finite set X then every orbit has |G| elements and |G| divides |X|"
+    "description": "if a finite group G acts freely on a finite set X then every orbit has |G| elements and |G| divides |X|",
+    "successors": [
+      "grp.actions.free-orbits"
+    ]
   },
   "grp.permutations.block": {
     "state": "planned",
@@ -1172,10 +1199,13 @@
     "document": "migration/lessons/groups/nilpotent/05-normaliser-condition.json"
   },
   "grp.pgroups.p-subgroups-of-gl-are-unitriangular": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.pgroups.yaml",
-    "description": "a p-subgroup of GL_n(F_p) fixes a complete flag, so it is conjugate to a group of upper unitriangular matrices; hence every group of order p^n embeds in the unitriangular group of degree p^n over F_p (needs the fixed-point congruence on vectors, an induction through a quotient space, and Cayley's theorem)"
+    "description": "a p-subgroup of GL_n(F_p) fixes a complete flag, so it is conjugate to a group of upper unitriangular matrices; hence every group of order p^n embeds in the unitriangular group of degree p^n over F_p (needs the fixed-point congruence on vectors, an induction through a quotient space, and Cayley's theorem)",
+    "successors": [
+      "grp.linear.p-subgroups-fix-a-vector"
+    ]
   },
   "grp.nilpotent.quotient-by-fitting-embeds": {
     "state": "planned",
@@ -1365,10 +1395,13 @@
     "document": "migration/lessons/groups/abelian/03-converse-of-lagrange.json"
   },
   "grp.actions.fixed-vector": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.actions.yaml",
-    "description": "a group of order p^k acting linearly on a non-zero finite-dimensional vector space over the field of p elements fixes a non-zero vector"
+    "description": "a group of order p^k acting linearly on a non-zero finite-dimensional vector space over the field of p elements fixes a non-zero vector",
+    "successors": [
+      "grp.linear.p-subgroups-fix-a-vector"
+    ]
   },
   "lesson.grp.solvable.derived-subgroup": {
     "state": "source-document",
@@ -1406,10 +1439,13 @@
     "description": "S_n has a subgroup of every order dividing n!"
   },
   "grp.zoo.false-torsion-elements-form-a-subgroup": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/groups/zoo/plan.yaml",
-    "description": "the elements of finite order form a subgroup; witness two reflections of Z whose product is a translation (true in abelian groups)"
+    "description": "the elements of finite order form a subgroup; witness two reflections of Z whose product is a translation (true in abelian groups)",
+    "successors": [
+      "grp.abelian.false-torsion-elements-form-subgroup-nonabelian"
+    ]
   },
   "lesson.grp.actions.subgroups-and-subsets": {
     "state": "source-document",
@@ -1451,10 +1487,13 @@
     "description": "an action of G on X induces actions on the subsets of X, on the k-element subsets, on the k-tuples, and on the functions X -> Y by (g.f)(x) = f(g^-1.x)"
   },
   "grp.actions.finite-index-contains-normal-finite-index": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.actions.yaml",
-    "description": "in any group, a subgroup of finite index contains a normal subgroup of finite index"
+    "description": "in any group, a subgroup of finite index contains a normal subgroup of finite index",
+    "successors": [
+      "grp.actions.n-factorial"
+    ]
   },
   "lesson.grp.sylow.counting-elements": {
     "state": "source-document",
@@ -1601,10 +1640,13 @@
     ]
   },
   "grp.cosets.centraliser-normal-in-normaliser": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/groups/cosets/plan.yaml",
-    "description": "C_G(H) is a normal subgroup of N_G(H)"
+    "description": "C_G(H) is a normal subgroup of N_G(H)",
+    "successors": [
+      "grp.cosets.centraliser-normal-in-normaliser"
+    ]
   },
   "lesson.grp.cosets.normal-calculus": {
     "state": "source-document",

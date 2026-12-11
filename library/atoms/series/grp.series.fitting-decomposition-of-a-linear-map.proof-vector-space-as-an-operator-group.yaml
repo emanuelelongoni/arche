@@ -2,16 +2,37 @@ id: grp.series.fitting-decomposition-of-a-linear-map.proof-vector-space-as-an-op
 kind: proof
 cluster: series
 status: draft
-body: |-
-  **Proof A of the theorem on linear maps: a vector space is a group with operators.**
+body: '**Proof A of the theorem on linear maps: a vector space is a group with operators.**
 
-  *Idea.* Let the scalars act on the additive group of $V$. Then the admissible subgroups are the subspaces, a linear map is an operator endomorphism, and finite dimension gives both chain conditions. The operator form of Fitting's lemma does the rest.
 
-  Take $W = F$, each $\lambda \in F$ acting on the abelian group $(V, +)$ by $v \mapsto \lambda v$. By part 6 of [[grp.series.special-cases-of-operators]], the $W$-subgroups of $V$ are the subspaces and the $W$-homomorphisms $V \to V$ are the linear maps. Every subgroup of an abelian group is normal, so the normal $W$-subgroups are the subspaces too. If $U_1 < U_2$ are subspaces then $\dim U_1 < \dim U_2$, and dimensions are integers between $0$ and $d$; so a strictly ascending or strictly descending sequence of subspaces has at most $d + 1$ terms, and every monotone sequence of subspaces is eventually constant. The map $T$ is a $W$-homomorphism, and it is a normal endomorphism because $V$ is abelian.
+  *Idea.* Let the scalars act on the additive group of $V$. Then the admissible subgroups are the subspaces,
+  a linear map is an operator endomorphism, and finite dimension gives both chain conditions. The operator
+  form of Fitting''s lemma does the rest.
 
-  So [[grp.series.fitting-lemma-with-operators]] applies: there is $n$ with $\operatorname{im} T^m = \operatorname{im} T^n$ and $\ker T^m = \ker T^n$ for $m \ge n$, and for each such $n$ the group $V$ is the internal direct product of the subspaces $H = \operatorname{im} T^n$ and $K = \ker T^n$. For subspaces of $V$ this says $H + K = V$ and $H \cap K = 0$, which is $V = H \oplus K$. By part 2 of Fitting's lemma $T(H) = H$ and $T$ is a bijection of $H$; a bijective linear map is invertible. And $T(K) \le K$ with $T^n = 0$ on $K$.
 
-  For the bound on $n$: take $n$ least with $\ker T^n = \ker T^{n+1}$. Since $n$ is least, $\ker T^j \ne \ker T^{j+1}$ for every $j < n$, so the subspaces $\ker T^0 < \ker T^1 < \cdots < \ker T^n$ are strictly increasing; their dimensions are $n + 1$ different integers between $0$ and $d$, and $n \le d$. By part 2 of [[grp.series.endomorphism-chains-stabilise]] the kernels are constant from $n$ on. The images stop at the same step, because $\dim \operatorname{im} T^k = d - \dim \ker T^k$ and $\operatorname{im} T^{k+1} \le \operatorname{im} T^k$. $\blacksquare$
+  Take $W = F$, each $\lambda \in F$ acting on the abelian group $(V, +)$ by $v \mapsto \lambda v$. By
+  part 6 of [[grp.series.special-cases-of-operators]], the $W$-subgroups of $V$ are the subspaces and
+  the $W$-homomorphisms $V \to V$ are the linear maps. Every subgroup of an abelian group is normal, so
+  the normal $W$-subgroups are the subspaces too. If $U_1 < U_2$ are subspaces then $\dim U_1 < \dim U_2$,
+  and dimensions are integers between $0$ and $d$; so a strictly ascending or strictly descending sequence
+  of subspaces has at most $d + 1$ terms, and every monotone sequence of subspaces is eventually constant.
+  The map $T$ is a $W$-homomorphism, and it is a normal endomorphism because $V$ is abelian.
+
+
+  So [[grp.series.fitting-lemma-with-operators]] applies: there is $n$ with $\operatorname{im} T^m = \operatorname{im}
+  T^n$ and $\ker T^m = \ker T^n$ for $m \ge n$, and for each such $n$ the group $V$ is the internal direct
+  product of the subspaces $H = \operatorname{im} T^n$ and $K = \ker T^n$. For subspaces of $V$ this says
+  $H + K = V$ and $H \cap K = 0$, which is $V = H \oplus K$. By part 2 of Fitting''s lemma $T(H) = H$
+  and $T$ is a bijection of $H$; a bijective linear map is invertible. And $T(K) \le K$ with $T^n = 0$
+  on $K$.
+
+
+  For the bound on $n$: take $n$ least with $\ker T^n = \ker T^{n+1}$. Since $n$ is least, $\ker T^j \ne
+  \ker T^{j+1}$ for every $j < n$, so the subspaces $\ker T^0 < \ker T^1 < \cdots < \ker T^n$ are strictly
+  increasing; their dimensions are $n + 1$ different integers between $0$ and $d$, and $n \le d$. By part
+  2 of [[grp.series.endomorphism-chains-stabilise]] the kernels are constant from $n$ on. The images stop
+  at the same step, because $\dim \operatorname{im} T^k = d - \dim \ker T^k$ and $\operatorname{im} T^{k+1}
+  \le \operatorname{im} T^k$. $\blacksquare$'
 source:
   path: lessons/groups/series/12-fitting-lemma.md
   first: 431
@@ -40,8 +61,6 @@ references:
 - grp.series.special-cases-of-operators
 - tech.carry-over-by-analogy
 annotations:
-  prerequisite_gap:
-  - The operator structure, Fitting argument and stabilization of powers are in the catalogue. The proof of the dimension bound also uses rank–nullity over an arbitrary field, for which there is no corresponding atom.
   uses_note:
   - '[[grp.series.fitting-lemma-with-operators]]; [[grp.series.special-cases-of-operators]], part 6; [[grp.series.endomorphism-chains-stabilise]],
     part 2. The last paragraph uses the rank–nullity formula $\dim \operatorname{im} S + \dim \ker S =
@@ -49,3 +68,10 @@ annotations:
   packaging:
   - 'Direct, by specialising a theorem: [[tech.carry-over-by-analogy]], run in the direction from groups
     to vector spaces.'
+requires:
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Rank and nullity bound the stabilisation index in terms of dimension.
+- atom: grp.series.fitting-lemma-with-operators
+  capability: apply
+  reason: Apply the operator-group decomposition to the additive group with scalar operators.

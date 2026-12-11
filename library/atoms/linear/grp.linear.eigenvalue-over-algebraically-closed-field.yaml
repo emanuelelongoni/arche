@@ -1,0 +1,13 @@
+id: grp.linear.eigenvalue-over-algebraically-closed-field
+kind: statement
+cluster: linear
+status: draft
+source:
+  path: migration/source/groups/extensions/plan.yaml
+body: Every endomorphism T of a nonzero finite-dimensional vector space over an algebraically closed field
+  F has an eigenvalue in F.
+references: []
+requires:
+- atom: grp.order.basis-exists
+  capability: read
+  reason: Finite dimension permits a square matrix for T in a basis.

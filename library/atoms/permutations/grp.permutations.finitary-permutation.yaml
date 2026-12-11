@@ -1,0 +1,25 @@
+id: grp.permutations.finitary-permutation
+kind: definition
+cluster: permutations
+status: draft
+body: |-
+  **Definition (support, finitary permutation, $\operatorname{FSym}(X)$).** Let $X$ be a non-empty set and $\sigma \in \operatorname{Sym}(X)$.
+
+  - The *support* of $\sigma$ is the set of points it moves: $\operatorname{supp}(\sigma) = \lbrace x \in X : \sigma(x) \ne x \rbrace$.
+  - $\sigma$ is *finitary*, or *has finite support*, if $\operatorname{supp}(\sigma)$ is a finite set.
+  - $\operatorname{FSym}(X)$ is the set of finitary permutations of $X$.
+  - For a subset $Y \subseteq X$, $\operatorname{Sym}_Y = \lbrace \sigma \in \operatorname{Sym}(X) : \operatorname{supp}(\sigma) \subseteq Y \rbrace$ is the set of permutations of $X$ that fix every point outside $Y$.
+
+  For example, $e$ has empty support, a cycle $(a_1 \, a_2 \, \dots \, a_k)$ with $k \ge 2$ has support $\lbrace a_1, \dots, a_k \rbrace$, and the permutation $n \mapsto n + 1$ of $\mathbb{Z}$ has support $\mathbb{Z}$ and is not finitary.
+
+  If $X$ is finite, every permutation is finitary and $\operatorname{FSym}(X) = \operatorname{Sym}(X)$. If $X$ is infinite, $\operatorname{FSym}(X) = \bigcup_Y \operatorname{Sym}_Y$, the union over the finite subsets $Y$ of $X$, and no single finite $Y$ gives all of it. That these sets are subgroups, and that each $\operatorname{Sym}_Y$ is a copy of $\operatorname{Sym}(Y)$, is part of [[grp.permutations.finitary-sign]].
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 572
+  last: 572
+references:
+- grp.permutations.finitary-sign
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The definition picks out elements and subsets of Sym(X) for an arbitrary set X.

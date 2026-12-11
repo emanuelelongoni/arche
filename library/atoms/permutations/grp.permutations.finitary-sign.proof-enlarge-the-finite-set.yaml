@@ -1,0 +1,91 @@
+id: grp.permutations.finitary-sign.proof-enlarge-the-finite-set
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof of the properties of the finitary sign: compare two finite sets through a larger one.**
+
+  *Idea.* A finite set that contains the support of $\sigma$ can be enlarged one point at a time. A new point is a fixed point of $\sigma$, so it adds $1$ to the number of points and $1$ to the number of cycles, and the sign $(-1)^{N - c}$ does not change.
+
+  *Part 1.* Let $\sigma, \tau \in \operatorname{Sym}(X)$. If $x$ is fixed by $\sigma$ and by $\tau$, then $\sigma\tau(x) = \sigma(x) = x$. So
+
+  $$\operatorname{supp}(\sigma\tau) \subseteq \operatorname{supp}(\sigma) \cup \operatorname{supp}(\tau).$$
+
+  Also $\sigma(x) = x$ exactly when $\sigma^{-1}(x) = x$, so $\operatorname{supp}(\sigma^{-1}) = \operatorname{supp}(\sigma)$, and $\operatorname{supp}(e) = \emptyset$. A union of two finite sets is finite, and a union of two subsets of $Y$ is a subset of $Y$. So $\operatorname{FSym}(X)$ and $\operatorname{Sym}_Y$ contain $e$ and are closed under products and inverses: they are subgroups ([[grp.foundations.subgroup-tests]]). If $Y$ is finite, a support contained in $Y$ is finite, so $\operatorname{Sym}_Y \le \operatorname{FSym}(X)$.
+
+  *Part 2.* Let $\sigma \in \operatorname{Sym}_Y$ and $y \in Y$. Suppose $z = \sigma(y) \notin Y$. Then $\sigma(z) = z$, because $\sigma$ fixes every point outside $Y$. So $\sigma(y) = \sigma(z)$ with $y \ne z$, against injectivity. Hence $\sigma(Y) \subseteq Y$. The same holds for $\sigma^{-1} \in \operatorname{Sym}_Y$, so $\sigma|_Y$ is a bijection $Y \to Y$ with inverse $\sigma^{-1}|_Y$. Restriction respects composition: $(\sigma\tau)|_Y = \sigma|_Y \, \tau|_Y$, because $\tau$ maps $Y$ into $Y$. It is injective, because two elements of $\operatorname{Sym}_Y$ with the same restriction agree on $Y$ and both fix every point outside $Y$. It is surjective: for $\pi \in \operatorname{Sym}(Y)$, the map that is $\pi$ on $Y$ and the identity outside $Y$ is a permutation of $X$ in $\operatorname{Sym}_Y$ with restriction $\pi$.
+
+  *Part 3.* Let $Y$ be a non-empty finite set containing $\operatorname{supp}(\sigma)$, with $N$ points, and let $c$ be the number of cycles of $\sigma|_Y$ on $Y$, fixed points included. By [[grp.permutations.sign-on-a-finite-set]], part 4, $\operatorname{sgn}_Y(\sigma|_Y) = (-1)^{N - c}$.
+
+  First let $Y' = Y \cup \lbrace p \rbrace$ with $p \notin Y$. Then $p \notin \operatorname{supp}(\sigma)$, so $p$ is a fixed point of $\sigma$. The cycles of $\sigma|_{Y'}$ are the cycles of $\sigma|_Y$ and the one new cycle $\lbrace p \rbrace$. So $Y'$ has $N + 1$ points and $\sigma|_{Y'}$ has $c + 1$ cycles, and
+
+  $$\operatorname{sgn}_{Y'}(\sigma|_{Y'}) = (-1)^{(N+1) - (c+1)} = (-1)^{N - c} = \operatorname{sgn}_Y(\sigma|_Y).$$
+
+  Next let $Y \subseteq Y'$ with $Y'$ finite. Add the points of $Y' \setminus Y$ one at a time. Every set on the way contains $\operatorname{supp}(\sigma)$, so the first step applies each time, and the sign is the same on $Y$ and on $Y'$.
+
+  Finally let $Y$ and $Y'$ be any two non-empty finite sets containing $\operatorname{supp}(\sigma)$. Then $Y \cup Y'$ is finite and contains both. By the previous step the sign on $Y$ and the sign on $Y'$ both equal the sign on $Y \cup Y'$.
+
+  *Part 4.* Let $\sigma, \tau \in \operatorname{FSym}(X)$. Choose a non-empty finite $Y$ containing $\operatorname{supp}(\sigma) \cup \operatorname{supp}(\tau)$. By Part 1 it contains $\operatorname{supp}(\sigma\tau)$ too, so by Part 3 all three signs can be computed on this one $Y$. By Part 2, $(\sigma\tau)|_Y = \sigma|_Y \, \tau|_Y$, and $\operatorname{sgn}_Y$ is a homomorphism ([[grp.permutations.sign-on-a-finite-set]], part 3). So $\operatorname{sgn}(\sigma\tau) = \operatorname{sgn}(\sigma)\operatorname{sgn}(\tau)$.
+
+  For a cycle of length $k \ge 2$ take $Y$ to be its support. Then $N = k$ and $c = 1$, and the sign is $(-1)^{k-1}$.
+
+  *Part 5.* By Part 2, restriction is an isomorphism $\operatorname{Sym}_Y \to \operatorname{Sym}(Y)$. Conjugation by $\beta$, $\pi \mapsto \beta\pi\beta^{-1}$, is an isomorphism $\operatorname{Sym}(Y) \to S_m$, with inverse $\rho \mapsto \beta^{-1}\rho\beta$. The composite is the map of the statement. For $\sigma \in \operatorname{Sym}_Y$, Part 3 gives $\operatorname{sgn}(\sigma) = \operatorname{sgn}_Y(\sigma|_Y)$, and [[grp.permutations.sign-on-a-finite-set]], part 2, gives $\operatorname{sgn}_Y(\sigma|_Y) = \operatorname{sgn}(\beta \, \sigma|_Y \, \beta^{-1})$, the sign in $S_m$. So the isomorphism preserves the sign, and the elements of sign $1$ correspond to the elements of sign $1$, which in $S_m$ form $A_m$ ([[grp.permutations.alternating-group]]). $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 572
+  last: 572
+proves: grp.permutations.finitary-sign
+requires:
+- atom: grp.permutations.finitary-permutation
+  capability: apply
+  reason: The proof works with supports and with the sets FSym(X) and Sym_Y.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: Uses the cycle-count formula, the homomorphism property and the transport by a numbering, on a finite set.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: FSym(X) and Sym_Y are shown to contain e and to be closed under products and inverses.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: A_m is the set of elements of sign 1 in S_m.
+scope_review: reconciled
+references:
+- grp.foundations.subgroup-tests
+- grp.permutations.alternating-group
+- grp.permutations.sign-on-a-finite-set
+steps:
+- id: supports
+  inputs:
+  - supp(στ) ⊆ supp(σ) ∪ supp(τ)
+  output: FSym(X) and Sym_Y are subgroups.
+- id: restrict
+  inputs:
+  - σ fixes every point outside Y
+  output: Restriction is an isomorphism from Sym_Y to Sym(Y).
+- id: one-point
+  inputs:
+  - the sign on a finite set is (−1)^(N−c)
+  - a new point is a fixed point
+  output: Adding one point to Y does not change the sign.
+- id: compare
+  inputs:
+  - two finite sets containing supp(σ)
+  output: The sign is the same on Y, on Y′ and on Y ∪ Y′.
+  after:
+  - one-point
+- id: homomorphism
+  inputs:
+  - one finite set containing both supports
+  output: sgn is a homomorphism on FSym(X).
+  after:
+  - supports
+  - restrict
+  - compare
+- id: numbering
+  inputs:
+  - a bijection from Y to {1, …, m}
+  output: Sym_Y is isomorphic to S_m with the sign preserved.
+  after:
+  - restrict
+  - compare
+  technique: tech.transport-structure-along-an-isomorphism

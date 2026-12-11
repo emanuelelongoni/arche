@@ -1,0 +1,18 @@
+id: grp.permutations.finitary-alternating-group-infinite.proof-vary-the-third-point
+kind: proof
+cluster: permutations
+status: draft
+body: Fix distinct points a and b. The complement of {a,b} in X is infinite. For each c in that complement
+  the three-cycle (a b c) is even and has finite support. Its value at b is c, so these permutations are
+  pairwise distinct. This injects an infinite set into the group.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 572
+  last: 572
+references: []
+requires:
+- atom: grp.permutations.finitary-sign
+  capability: apply
+  reason: A three-cycle is a product of two transpositions on a finite carrier.
+proves: grp.permutations.finitary-alternating-group-infinite
+scope_review: reconciled

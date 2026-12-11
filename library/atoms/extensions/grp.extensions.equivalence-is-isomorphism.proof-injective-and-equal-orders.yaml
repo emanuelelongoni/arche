@@ -7,11 +7,11 @@ body: |-
 
   *Idea.* Both middle groups have order $|N|\,|Q|$, so an injective map between them is bijective, and only injectivity needs an argument.
 
-  Assume $G$ and $G'$ are finite. The injectivity of $\theta$ is proved exactly as in Proof A. Since $\iota$ is injective, $|\iota(N)| = |N|$, and $G/\iota(N) \cong Q$ by [[grp.homs.first-isomorphism]], so Lagrange's theorem ([[grp.cosets.lagrange]]) gives
+  Assume $G$ and $G'$ are finite. If $\theta(g)=e$, then $\pi(g)=\pi'(\theta(g))=e$, so $g=\iota(n)$ for some $n\in N$. But then $\iota'(n)=\theta(\iota(n))=e$, so $n=e$ and $g=e$. Consequently $\theta$ is injective. Since $\iota$ is injective, $|\iota(N)| = |N|$, and $G/\iota(N) \cong Q$ by [[grp.homs.first-isomorphism]], so Lagrange's theorem ([[grp.cosets.lagrange]]) gives
 
   $$|G| = |\iota(N)|\, [G : \iota(N)] = |N|\, |Q| ,$$
 
-  and in the same way $|G'| = |N|\,|Q|$. An injective map from a finite set to a set of the same size is surjective, so $\theta$ is a bijection. The inverse is a morphism, and equivalence is an equivalence relation, by the last two paragraphs of Proof A. $\blacksquare$
+  and in the same way $|G'| = |N|\,|Q|$. An injective map from a finite set to a set of the same size is surjective, so $\theta$ is a bijection. The inverse is a homomorphism, and $\theta\iota=\iota'$ and $\pi'\theta=\pi$ give $\theta^{-1}\iota'=\iota$ and $\pi\theta^{-1}=\pi'$. Thus $\theta$ is an isomorphism of extensions. $\blacksquare$
 
 
   This proof does not extend to infinite groups. Injective homomorphisms from a group to an isomorphic group need not be surjective ($x \mapsto 2x$ on $\mathbb{Z}$), so something must be said about the image, and that is the surjectivity chase of Proof A.
@@ -35,3 +35,19 @@ annotations:
   packaging:
   - 'Direct: the count replaces the surjectivity chase.'
 proves: grp.extensions.equivalence-is-isomorphism-finite
+requires:
+- atom: grp.extensions.extension
+  capability: interpret
+  reason: Read exactness to identify the kernel of projection and the endpoint conditions on the given map.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Turn the triviality of the kernel of the morphism into injectivity.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient by the included normal subgroup with the fixed quotient group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Show each middle group has the same finite order given by the kernel order times the quotient order.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Take the inverse homomorphism and read the commuting diagrams in the reverse direction.

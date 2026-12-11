@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.extensions.two-cocycle
   citation: '[[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]], [[grp.extensions.two-cocycle]],
     [[grp.extensions.split-extension]].'
-legacy_target: grp.extensions.split-iff-class-zero
+proves: grp.extensions.split-iff-class-zero
+scope_review: reconciled
 references:
 - grp.extensions.factor-set
 - grp.extensions.group-from-cocycle
@@ -41,3 +42,17 @@ annotations:
     [[grp.extensions.split-extension]].'
   packaging:
   - Direct, both directions.
+requires:
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: Change a section by a cochain, use the resulting factor set to test multiplicativity and identify
+    equal extension classes.
+- atom: grp.extensions.normalised-cochains-compute-second-cohomology
+  capability: apply
+  reason: Use additivity of the coboundary map so negating a cochain negates its coboundary.
+- atom: grp.extensions.split-extension
+  capability: interpret
+  reason: Read splitting as the existence of a homomorphic section.
+- atom: grp.extensions.group-from-cocycle
+  capability: apply
+  reason: Identify the standard split extension with the group of the zero cocycle.

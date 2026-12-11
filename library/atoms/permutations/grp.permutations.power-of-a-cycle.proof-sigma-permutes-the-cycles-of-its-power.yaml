@@ -7,9 +7,9 @@ body: |-
 
   *Idea.* The cycle $c$ commutes with $c^m$, so it carries each cycle of $c^m$ onto another cycle of $c^m$, and it moves round all of its support. So all cycles of $c^m$ on the support have one length $L$. Then $L$ is the order of $c^m$, which is known to be $k/d$.
 
-  Let $A$ be the support of $c$ and $h = c^m$. By part 1 (whose proof is the induction in Proof A, and does not use part 2), $h$ maps $A$ to itself and fixes every point outside $A$, and $c$ has order $k$. Consider the orbits of the cyclic group $\langle h \rangle$ on $A$: the orbit of $y$ is the set of $h^j(y)$ for integers $j$, and these orbits are the supports of the cycles of $h$ on $A$, fixed points included as orbits of size $1$.
+  Let $A$ be the support of $c$ and $h = c^m$. The cycle $c$ acts as a shift by one place on $A$ and fixes everything outside it. Thus $h$ maps $A$ to itself and fixes every point outside it, and $c$ has order $k$. Consider the orbits of the cyclic group $\langle h \rangle$ on $A$: the orbit of $y$ is the set of $h^j(y)$ for integers $j$, and these orbits are the supports of the cycles of $h$ on $A$, fixed points included as orbits of size $1$.
 
-  *All orbits have the same size.* For every $y \in A$ and every $j$, $c(h^j(y)) = h^j(c(y))$, because $c$ commutes with $h = c^m$. So $c$ maps the orbit of $y$ into the orbit of $c(y)$; applied to $c(y)$ and $c^{-1}$ the same argument gives the reverse inclusion, so $c$ maps the orbit of $y$ bijectively onto the orbit of $c(y)$. By part 1, $c^i(a_0) = a_i$, so every point of $A$ is $c^i(a_0)$ for some $i$, and its orbit has the same size as the orbit of $a_0$. Call that size $L$.
+  *All orbits have the same size.* For every $y \in A$ and every $j$, $c(h^j(y)) = h^j(c(y))$, because $c$ commutes with $h = c^m$. So $c$ maps the orbit of $y$ into the orbit of $c(y)$; applied to $c(y)$ and $c^{-1}$ the same argument gives the reverse inclusion, so $c$ maps the orbit of $y$ bijectively onto the orbit of $c(y)$. By the cyclic shift, $c^i(a_0) = a_i$, so every point of $A$ is $c^i(a_0)$ for some $i$, and its orbit has the same size as the orbit of $a_0$. Call that size $L$.
 
   *$L$ is the order of $h$.* Take $y \in A$, with orbit $O$ of size $L$. The forward iterates $y, h(y), h^2(y), \dots$ lie in the finite set $O$, so two of them coincide, and the first repetition returns to $y$: if $h^s(y) = h^t(y)$ with $0 \le s < t$, then $h^{t-s}(y) = y$, applying $h^{-s}$. Let $p$ be the least positive integer with $h^p(y) = y$. The points $y, h(y), \dots, h^{p-1}(y)$ are distinct, by the minimality of $p$ and the same argument, and $h^j(y) = h^{r}(y)$ whenever $j \equiv r \pmod p$, for every integer $j$, negative ones included. So these $p$ points are the whole orbit $O$ (the set of forward iterates is closed under $h$ and $h^{-1}$), and $p = L$. Thus on each orbit $h$ acts as an $L$-cycle (or fixes the point, if $L = 1$): $h^L(y) = y$, and $h^j(y) \ne y$ for $0 < j < L$. So $h^L$ fixes every point of $A$, and every point outside $A$; thus $h^L = e$. For $0 < j < L$, $h^j$ fixes no point of $A$ (each orbit has exactly $L$ points), so $h^j \ne e$ (here $A$ is not empty). So $|h| = L$.
 
@@ -23,7 +23,8 @@ cited_uses:
   citation: Part 1 of [[grp.permutations.power-of-a-cycle]], [[grp.foundations.order-of-power]].
 - atom: grp.permutations.power-of-a-cycle
   citation: Part 1 of [[grp.permutations.power-of-a-cycle]], [[grp.foundations.order-of-power]].
-legacy_target: grp.permutations.power-of-a-cycle
+proves: grp.permutations.cycle-power-length-and-count
+scope_review: reconciled
 references:
 - grp.foundations.order-of-power
 - grp.permutations.power-of-a-cycle
@@ -32,3 +33,15 @@ annotations:
   - Part 1 of [[grp.permutations.power-of-a-cycle]], [[grp.foundations.order-of-power]].
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Use that the cycle permutes all of its listed points cyclically and therefore has order equal
+    to its length.
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: apply
+  reason: Interpret least positive return times as orbit sizes and transport the orbit under powers by
+    the original cycle.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Calculate the common orbit length as the order of the power of the cycle.

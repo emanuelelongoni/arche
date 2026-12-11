@@ -35,7 +35,7 @@ body: |-
 
   $$K' = G_{[K']} = G_{a[K]} = a\, G_{[K]}\, a^{-1} = a K a^{-1} .$$
 
-  *Item 3* is proved as in Proof A. $\blacksquare$
+  *Item 3.* The complements are exactly the subgroups of order $n$ by [[grp.solvable.complement-of-normal-hall-subgroup-by-order]]. $\blacksquare$
 source:
   path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
   first: 342
@@ -59,8 +59,10 @@ cited_uses:
 - atom: grp.products.complement
   citation: '[[grp.extensions.section]], [[grp.extensions.order-kills-cohomology]] (item 4 only), [[grp.actions.stabilisers-conjugate]],
     [[grp.products.complement]], and for item 3 [[grp.cosets.lagrange]] and [[grp.cosets.product-formula]].'
-legacy_target: grp.extensions.schur-zassenhaus-abelian-kernel
+proves: grp.extensions.schur-zassenhaus-abelian-kernel
+scope_review: reconciled
 references:
+- grp.solvable.complement-of-normal-hall-subgroup-by-order
 - grp.actions.stabilisers-conjugate
 - grp.cosets.lagrange
 - grp.cosets.product-formula
@@ -73,3 +75,25 @@ annotations:
     [[grp.products.complement]], and for item 3 [[grp.cosets.lagrange]] and [[grp.cosets.product-formula]].'
   packaging:
   - Direct; the complement is a point stabiliser.
+requires:
+- atom: grp.extensions.section
+  capability: interpret
+  reason: Identify a transversal by its choice of one element from each coset of the abelian kernel.
+- atom: grp.actions.action
+  capability: apply
+  reason: Descend the translation action to equivalence classes of transversals after checking invariance of
+    their difference.
+- atom: grp.extensions.order-kills-cohomology
+  capability: apply
+  reason: Use invertibility of the quotient-order power map to make the abelian kernel act regularly on those
+    classes.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Obtain a complement as a point stabiliser with trivial intersection with the kernel and recognise
+    all complements as such stabilisers.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Conjugate the complements along the orbit by elements of the abelian kernel.
+- atom: grp.solvable.complement-of-normal-hall-subgroup-by-order
+  capability: apply
+  reason: Identify all complements by their order.

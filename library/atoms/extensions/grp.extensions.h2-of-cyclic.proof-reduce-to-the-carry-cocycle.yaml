@@ -7,9 +7,9 @@ body: |-
 
   *Idea.* Choose the section $t^i \mapsto u^i$ made of powers of a single lift. Its factor set is a carry cocycle, so every class has a carry representative; then decide by an explicit cochain when a carry cocycle is a coboundary.
 
-  The following steps are as in Proof A: the preliminaries; item 1; the cocycle formula $a_{s(t)} = \Phi(f_s)$ for a normalised section $s$, where $\Phi(f) = \sum_{k=1}^{n-1} f(t^k, t)$, which gives $\Phi(f) \in A^Q$ for every $f \in Z^2(Q, A)$ and gives the last sentence of item 2 (the class of $E$ goes to $a_u + N(A)$); the formula $\Phi(dc) = N(c(t))$; the fact that $f_a$ is a cocycle with $f_a + f_b = f_{a+b}$; and $\Phi(f_a) = a$ for $n \ge 2$.
+  Use [[grp.extensions.cyclic-extension-lift-and-norm-formulas]] for $a_u+N(A)$, $a_{s(t)}=\Phi(f_s)$ and $\Phi(dc)=N(c(t))$. For $a\in A^Q$, the usual carry $\kappa(i,j)$ in adding $i$ and $j$ modulo $n$ gives $f_a(t^i,t^j)=\kappa(i,j)a$. Both bracketings of $i+j+k$ have the same total number of carries, $\lfloor(i+j+k)/n\rfloor$. This is precisely the cocycle identity for $f_a$ because $a$ is fixed by $Q$. Normalisation and $f_a+f_b=f_{a+b}$ follow from the formula, and $\Phi(f_a)=a$ for $n\ge 2$ because only $f_a(t^{n-1},t)$ can contribute.
 
-  *Every cocycle is cohomologous to a carry cocycle.* Let $f \in Z^2(Q, A)$, and in $G_f$ let $u = (0, t)$, so that $u^n = \iota(a)$ with $a = \Phi(f) \in A^Q$ (Proof A, the cocycle formula). Define $s'(t^i) = u^i$ for $0 \le i \le n - 1$; this names each element of $Q$ once, $\pi(u^i) = t^i$, and $s'(e) = u^0 = e$, so $s'$ is a normalised section. For $0 \le i, j \le n - 1$: if $i + j \le n - 1$ then $s'(t^i)\, s'(t^j) = u^{i + j} = s'(t^{i + j})$; if $i + j \ge n$ then $s'(t^i)\, s'(t^j) = u^n\, u^{i + j - n} = \iota(a)\, s'(t^{i \oplus j})$. So $f_{s'} = f_a$. The section $x \mapsto (0, x)$ of $G_f$ has factor set $f$, so by item 2 of [[grp.extensions.factor-set]], $f$ and $f_a$ are cohomologous.
+  *Every cocycle is cohomologous to a carry cocycle.* Let $f \in Z^2(Q, A)$, and in $G_f$ let $u = (0, t)$, so that $u^n = \iota(a)$ with $a = \Phi(f) \in A^Q$ by the lift formula. Define $s'(t^i) = u^i$ for $0 \le i \le n - 1$; this names each element of $Q$ once, $\pi(u^i) = t^i$, and $s'(e) = u^0 = e$, so $s'$ is a normalised section. For $0 \le i, j \le n - 1$: if $i + j \le n - 1$ then $s'(t^i)\, s'(t^j) = u^{i + j} = s'(t^{i + j})$; if $i + j \ge n$ then $s'(t^i)\, s'(t^j) = u^n\, u^{i + j - n} = \iota(a)\, s'(t^{i \oplus j})$. So $f_{s'} = f_a$. The section $x \mapsto (0, x)$ of $G_f$ has factor set $f$, so by item 2 of [[grp.extensions.factor-set]], $f$ and $f_a$ are cohomologous.
 
   *When a carry cocycle is a coboundary.* If $a = N(b)$, let $c(t^i) = b + t \cdot b + \cdots + t^{i-1} \cdot b$ for $0 \le i \le n - 1$ (so $c(e) = 0$). Then $c(t^i) + t^i \cdot c(t^j) = \sum_{k=0}^{i + j - 1} t^k \cdot b$, so
 
@@ -32,8 +32,10 @@ cited_uses:
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]], [[grp.homs.first-isomorphism]],
     and the steps of Proof A listed at the start.'
-legacy_target: grp.extensions.h2-of-cyclic
+proves: grp.extensions.h2-of-cyclic
+scope_review: reconciled
 references:
+- grp.extensions.cyclic-extension-lift-and-norm-formulas
 - grp.extensions.factor-set
 - grp.extensions.group-from-cocycle
 - grp.homs.first-isomorphism
@@ -43,3 +45,19 @@ annotations:
     and the steps of Proof A listed at the start.'
   packaging:
   - 'Direct: a normal form for cocycles, then an explicit cochain.'
+requires:
+- atom: grp.extensions.cyclic-extension-lift-and-norm-formulas
+  capability: apply
+  reason: Identify the nth power of the chosen lift with the cocycle sum and compute that sum on a coboundary.
+- atom: grp.extensions.group-from-cocycle
+  capability: apply
+  reason: Use the group of the initial cocycle to choose a section made from powers of one lift.
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: Read the factor set of the new section as a carry cocycle in the original cohomology class.
+- atom: grp.extensions.two-cocycle
+  capability: interpret
+  reason: Expand the explicit correcting cochain to check when the carry is a coboundary.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient of fixed points by norms with cohomology using the additive carry map.

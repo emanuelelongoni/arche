@@ -11,7 +11,7 @@ body: |-
 
   Suppose $H \trianglelefteq G$. Then for each $h \in H$ the whole class of $h$ lies in $H$. Every element of $H$ lies in its own class, so $H$ is the union of the classes of its elements.
 
-  Conversely, suppose $H$ is a union of classes, and let $h \in H$ and $g \in G$. The element $h$ lies in one of the classes $C$ whose union is $H$. Conjugacy is an equivalence relation, so its classes partition $G$ ([[grp.cosets.conjugate]]), and the class of $h$ is $C$. The element $g h g^{-1}$ lies in the class of $h$, which is $C$, which lies in $H$. So $H \trianglelefteq G$.
+  Conversely, suppose $H$ is a union of classes, and let $h \in H$ and $g \in G$. The element $h$ lies in one of the classes $C$ whose union is $H$. Conjugacy is an equivalence relation, so its classes partition $G$ ([[grp.actions.conjugacy-class-properties]]), and the class of $h$ is $C$. The element $g h g^{-1}$ lies in the class of $h$, which is $C$, which lies in $H$. So $H \trianglelefteq G$.
 
   For the count, let $G$ be finite and $H \trianglelefteq G$. The classes contained in $H$ are disjoint and their union is $H$, so their sizes add up to $|H|$. The class of $e$ is $\lbrace e \rbrace$, because $g e g^{-1} = e$ for every $g$, and $e \in H$. Finally $|H|$ divides $|G|$ by Lagrange's theorem ([[grp.cosets.lagrange]]). $\blacksquare$
 source:
@@ -31,15 +31,25 @@ cited_uses:
 - atom: grp.cosets.normal-union-of-classes
   citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugate]], [[grp.cosets.lagrange]]; the forward
     half is [[grp.cosets.normal-union-of-classes]].'
-legacy_target: grp.permutations.normal-iff-union-of-classes
+proves: grp.permutations.normal-iff-union-of-classes
+scope_review: reconciled
 references:
-- grp.cosets.conjugate
-- grp.cosets.lagrange
 - grp.cosets.normal-subgroup
-- grp.cosets.normal-union-of-classes
+- grp.actions.conjugacy-class-properties
+- grp.cosets.lagrange
 annotations:
   uses_note:
   - '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugate]], [[grp.cosets.lagrange]]; the forward half
     is [[grp.cosets.normal-union-of-classes]].'
   packaging:
   - Direct, in both directions.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Unwind normality to stability under conjugation by every group element.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: Use conjugacy classes as a partition and express each class as the full set of conjugates.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Use divisibility of the subgroup order for the finite count.

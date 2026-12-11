@@ -65,7 +65,8 @@ cited_uses:
 - atom: grp.order.well-defined-map
   citation: '[[grp.extensions.section]], [[grp.extensions.outer-action]] (items 4 and 5), [[grp.extensions.equivalence-is-isomorphism]],
     [[grp.extensions.two-cocycle]], [[grp.extensions.group-from-cocycle]] for surjectivity, [[grp.order.well-defined-map]].'
-legacy_target: grp.extensions.factor-set
+proves: grp.extensions.factor-set
+scope_review: reconciled
 references:
 - grp.extensions.equivalence-is-isomorphism
 - grp.extensions.group-from-cocycle
@@ -80,3 +81,23 @@ annotations:
   packaging:
   - Direct. Item 1 evaluates one product in two ways; item 4 shows a map is well defined, surjective and
     injective.
+requires:
+- atom: grp.extensions.extension
+  capability: interpret
+  reason: Read exactness and equality of quotient coordinates to extract the correction in A.
+- atom: grp.extensions.section
+  capability: interpret
+  reason: Identify the chosen sections as fibre representatives normalised at the identity.
+- atom: grp.extensions.outer-action
+  capability: apply
+  reason: Move a kernel element past a lift using the action on the abelian kernel and preserve this action
+    under equivalence.
+- atom: grp.extensions.two-cocycle
+  capability: interpret
+  reason: Recognise the cocycle identity, the coboundary change and equality of cohomology classes.
+- atom: grp.extensions.group-from-cocycle
+  capability: apply
+  reason: Realise any cocycle as the factor set of an extension to obtain surjectivity.
+- atom: grp.extensions.equivalence-is-isomorphism
+  capability: apply
+  reason: Use the commuting morphism between middle groups to compare equivalence classes.

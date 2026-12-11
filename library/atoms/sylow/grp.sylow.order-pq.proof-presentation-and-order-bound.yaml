@@ -15,7 +15,7 @@ body: |-
 
   *Distinctness.* $C_{pq}$ is abelian and $G_t$ is not, and an isomorphism carries commuting elements to commuting elements. So the two are not isomorphic, and the list in statement 2 has exactly two members.
 
-  *The other descriptions.* $G_t \cong \mathrm{Aff}_p(q)$ by [[grp.sylow.nonabelian-order-pq-is-affine]] applied to $G = G_t$ (or by Proof B of the theorem on the presented groups). The description as a semidirect product is in the next proof. The counts of subgroups and elements are parts 1 and 3 of [[grp.sylow.order-pq-structure]]: one subgroup of order $q$, holding the $q - 1$ elements of order $q$; $n_p = q$ because the group is not cyclic; and the $pq - q = q(p-1)$ elements outside $Q$ all of order $p$. $\blacksquare$
+  *The other descriptions.* $G_t \cong \mathrm{Aff}_p(q)$ by [[grp.sylow.nonabelian-order-pq-is-affine]] applied to $G = G_t$ (or by Proof B of the theorem on the presented groups). The subgroups $Q$ and $P$ of orders $q$ and $p$ in [[grp.sylow.order-pq-structure]] give the internal semidirect product $Q\rtimes P$ ([[grp.products.internal-semidirect-product]]). Its action is nontrivial because $G$ is nonabelian. The action comparison in [[grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic]] identifies the products from any two nontrivial actions. The counts of subgroups and elements are parts 1 and 3 of [[grp.sylow.order-pq-structure]]: one subgroup of order $q$, holding the $q - 1$ elements of order $q$; $n_p = q$ because the group is not cyclic; and the $pq - q = q(p-1)$ elements outside $Q$ all of order $p$. $\blacksquare$
 source:
   path: lessons/groups/sylow/06-order-pq.md
   first: 405
@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.sylow.roots-of-one-mod-q
   citation: '[[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.roots-of-one-mod-q]],
     [[grp.sylow.order-pq-presentation]], [[grp.sylow.nonabelian-order-pq-is-affine]].'
-legacy_target: grp.sylow.order-pq
+proves: grp.sylow.order-pq
+scope_review: reconciled
 references:
 - grp.sylow.nonabelian-order-pq-is-affine
 - grp.sylow.order-pq-presentation
@@ -50,3 +51,26 @@ annotations:
     [[grp.sylow.order-pq-presentation]], [[grp.sylow.nonabelian-order-pq-is-affine]].'
   packaging:
   - Direct, as three separate claims.
+requires:
+- atom: grp.sylow.roots-of-one-mod-q
+  capability: apply
+  reason: The existence of a residue of order p is equivalent to p dividing q-1.
+- atom: grp.sylow.order-pq-presentation
+  capability: apply
+  reason: The presentations yield existence, completeness, and one nonabelian isomorphism type.
+- atom: grp.sylow.order-pq-structure
+  capability: apply
+  reason: The classification uses the cyclicity criterion and the counts of subgroups and elements.
+- atom: grp.sylow.order-pq-relation
+  capability: apply
+  reason: The conjugation relation identifies the possible nonabelian presentation for a given group.
+- atom: grp.sylow.nonabelian-order-pq-is-affine
+  capability: apply
+  reason: The coset action supplies the equivalent affine description.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The complementary prime-order subgroups give the semidirect product description.
+- atom: grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic
+  capability: apply
+  reason: The semidirect product uniqueness calculation shows that every nontrivial action gives the same
+    isomorphism class.

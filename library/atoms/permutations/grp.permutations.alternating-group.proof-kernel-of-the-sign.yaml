@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.permutations.sign]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
 - atom: grp.permutations.sign
   citation: '[[grp.permutations.sign]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
-legacy_target: grp.permutations.alternating-group
+proves: grp.permutations.alternating-group
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.homs.first-isomorphism
@@ -32,3 +33,19 @@ annotations:
   - '[[grp.permutations.sign]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Use the sign homomorphism, surjective when n is at least two, to define the kernel.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Infer normality of the kernel of the sign.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient with the two-element sign group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Extract the order of the normal subgroup from the index.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Use the factorial order of the ambient symmetric group.

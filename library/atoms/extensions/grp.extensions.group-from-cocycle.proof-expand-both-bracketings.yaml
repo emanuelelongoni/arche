@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.products.semidirect-product
   citation: '[[grp.extensions.two-cocycle]] (the cocycle identity), [[grp.extensions.extension]], [[grp.products.semidirect-product]]
     for the last remark.'
-legacy_target: grp.extensions.group-from-cocycle
+proves: grp.extensions.group-from-cocycle
+scope_review: reconciled
 references:
 - grp.extensions.extension
 - grp.extensions.two-cocycle
@@ -49,3 +50,17 @@ annotations:
     for the last remark.'
   packaging:
   - 'Direct: verification of axioms.'
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: interpret
+  reason: Expand the product using the module action and identify the associativity condition with the normalised
+    cocycle identity.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Verify associativity, identity and inverses for the product.
+- atom: grp.extensions.extension
+  capability: interpret
+  reason: Check that the inclusion and projection form an exact sequence with the claimed kernel.
+- atom: grp.products.semidirect-product
+  capability: interpret
+  reason: Recognise the zero-cocycle product as a semidirect product.

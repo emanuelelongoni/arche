@@ -25,7 +25,8 @@ source:
   first: 187
   last: 208
 cited_uses: []
-legacy_target: grp.extensions.two-cocycle
+proves: grp.extensions.normalised-cochains-compute-second-cohomology
+scope_review: reconciled
 references: []
 annotations:
   uses_note:
@@ -33,3 +34,17 @@ annotations:
     vanishing on a subgroup induces a homomorphism on the quotient.
   packaging:
   - 'Direct: verification.'
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: interpret
+  reason: Read the cocycle, cochain and coboundary conditions before checking that each is additive.
+- atom: grp.foundations.one-step-subgroup-test
+  capability: apply
+  reason: Verify the normalisation and cocycle conditions define additive subgroups.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Induce the map from the normalised quotient into the unnormalised quotient after seeing all coboundaries
+    vanish there.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Use normalised representatives and the kernel calculation to prove bijectivity of the induced map.

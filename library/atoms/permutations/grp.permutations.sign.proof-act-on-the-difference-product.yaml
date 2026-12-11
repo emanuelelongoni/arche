@@ -37,7 +37,7 @@ body: |-
 
   $$\varepsilon(\sigma\tau)\,\Delta = (\sigma\tau) \cdot \Delta = \sigma \cdot (\tau \cdot \Delta) = \sigma \cdot \big(\varepsilon(\tau)\Delta\big) = \varepsilon(\tau)\,(\sigma \cdot \Delta) = \varepsilon(\tau)\,\varepsilon(\sigma)\,\Delta ,$$
 
-  using the action, then that $\sigma \cdot$ preserves products and fixes the integer $\varepsilon(\tau)$. The polynomial $\Delta$ is not zero: putting $x_k = k$ for every $k$ gives the product of the positive integers $j - i$. Polynomials with integer coefficients have no zero divisors, so $\Delta$ can be cancelled: $\varepsilon(\sigma\tau) = \varepsilon(\sigma)\varepsilon(\tau)$.
+  using the action, then that $\sigma \cdot$ preserves products and fixes the integer $\varepsilon(\tau)$. The polynomial $\Delta$ is not zero: putting $x_k = k$ for every $k$ gives the product of the positive integers $j - i$. Evaluating the displayed equality at $x_k=k$ gives equality of the two integer multiples of the nonzero product, which can be cancelled: $\varepsilon(\sigma\tau) = \varepsilon(\sigma)\varepsilon(\tau)$.
 
   *$\varepsilon$ is $-1$ on transpositions.* Let $n \ge 2$. The row of $(1\,2)$ is $2\ 1\ 3\ \cdots\ n$, whose only inversion is the pair of positions $1, 2$; so $\varepsilon((1\,2)) = -1$. For any transposition $(a\,b)$ choose $\pi \in S_n$ with $\pi(1) = a$ and $\pi(2) = b$; by [[grp.permutations.conjugation-relabels]], $\pi\,(1\,2)\,\pi^{-1} = (a\,b)$. The values of $\varepsilon$ are numbers, which commute, so
 
@@ -58,7 +58,8 @@ cited_uses:
 - atom: grp.permutations.parity-reduces-to-the-identity
   citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]],
     [[grp.homs.homomorphism]].'
-legacy_target: grp.permutations.sign
+proves: grp.permutations.sign
+scope_review: reconciled
 references:
 - grp.homs.homomorphism
 - grp.permutations.conjugation-relabels
@@ -68,3 +69,17 @@ annotations:
   - '[[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]], [[grp.homs.homomorphism]].'
   packaging:
   - 'Direct: an action on a set of polynomials, read off on one element with two possible images.'
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Use the group action law to compose the variable permutations and calculate their signs on the
+    product.
+- atom: grp.permutations.inversions
+  capability: apply
+  reason: Count the factors whose signs reverse under the variable permutation.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Obtain any transposition by conjugating the standard one and use that the sign values commute.
+- atom: grp.permutations.parity-reduces-to-the-identity
+  capability: apply
+  reason: Deduce the remaining parity claims and identify the constructed homomorphism with the sign.

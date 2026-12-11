@@ -26,7 +26,7 @@ body: |-
 
   *$n = 56$.* As in step (f) of Proof A, by [[grp.sylow.mersenne-order]].
 
-  In every case $G$ has a normal subgroup other than $\lbrace e \rbrace$ and $G$, a contradiction. $\blacksquare$
+  In every case $G$ has a nontrivial proper normal subgroup, contradicting simplicity. Thus a simple group below order $60$ has prime order and is cyclic by [[grp.cosets.prime-order-cyclic]]. $\blacksquare$
 source:
   path: lessons/groups/sylow/09-no-simple-below-60.md
   first: 337
@@ -92,7 +92,8 @@ cited_uses:
     [[grp.actions.cauchy]], [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
     [[grp.sylow.twice-odd-order]], [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]],
     [[grp.sylow.forced-means-normal]], [[grp.sylow.mersenne-order]].'
-legacy_target: grp.sylow.no-simple-below-60
+proves: grp.sylow.no-simple-below-60
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.pgroups.centre-nontrivial
@@ -116,3 +117,43 @@ annotations:
     [[grp.sylow.forced-means-normal]], [[grp.sylow.mersenne-order]].'
   packaging:
   - Contradiction, by cases on the shape of the order.
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The prime-power case forces a simple group to be abelian.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: In the abelian prime-power case, a subgroup of prime order is normal and proper.
+- atom: grp.sylow.order-pq-structure
+  capability: apply
+  reason: In order pq the subgroup for the larger prime is normal.
+- atom: grp.sylow.order-p2q-normal-sylow
+  capability: apply
+  reason: In order p squared q some Sylow subgroup is normal.
+- atom: grp.sylow.order-pqr
+  capability: apply
+  reason: In squarefree order with three prime factors the largest prime has a normal Sylow subgroup.
+- atom: grp.sylow.twice-odd-order
+  capability: apply
+  reason: Twice an odd order greater than two has a proper nontrivial normal subgroup of index two.
+- atom: grp.sylow.index-below-p
+  capability: apply
+  reason: If the index is below the prime, the Sylow subgroup is unique and normal.
+- atom: grp.sylow.eg-table-below-60
+  capability: apply
+  reason: The arithmetic table verifies which composite orders below sixty lie outside the six families.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: In orders 24, 36, 40 and 48 the divisibility and congruence give the displayed possible counts.
+- atom: grp.sylow.sylow-intersection-normaliser
+  capability: apply
+  reason: For orders 24, 36 and 48 an overlap has normaliser equal to the whole group.
+- atom: grp.sylow.forced-means-normal
+  capability: apply
+  reason: Order forty is forced at five.
+- atom: grp.sylow.mersenne-order
+  capability: apply
+  reason: Order fifty-six is the Mersenne case with k equal to three.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: After the composite cases have been excluded, prime order gives a cyclic group.

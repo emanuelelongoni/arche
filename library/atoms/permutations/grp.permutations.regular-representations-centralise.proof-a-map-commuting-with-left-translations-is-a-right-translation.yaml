@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.foundations.group]], [[grp.permutations.regular-representation]].'
 - atom: grp.permutations.regular-representation
   citation: '[[grp.foundations.group]], [[grp.permutations.regular-representation]].'
-legacy_target: grp.permutations.regular-representations-centralise
+proves: grp.permutations.regular-representations-centralise
+scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.permutations.regular-representation
@@ -32,3 +33,14 @@ annotations:
   - '[[grp.foundations.group]], [[grp.permutations.regular-representation]].'
   packaging:
   - Direct; part 3 repeats the computation of part 2 on the other side.
+requires:
+- atom: grp.permutations.regular-representation
+  capability: apply
+  reason: Use the explicit left and right translation maps and identify them from their values at e.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Translate centraliser membership into the two commuting equations for arbitrary points.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Commute left with right translation by associativity and invert a product for the inversion
+    conjugacy.

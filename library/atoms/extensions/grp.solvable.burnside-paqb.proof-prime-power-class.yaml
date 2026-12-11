@@ -94,7 +94,8 @@ cited_uses:
     [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
     Techniques: [[tech.take-a-minimal-counterexample]], [[tech.interpret-the-fixed-points]] (a class of
     size $1$ means a central element).'
-legacy_target: grp.solvable.burnside-paqb
+proves: grp.extensions.burnside-deduction-from-prime-power-classes
+scope_review: reconciled
 references:
 - grp.actions.class-size-is-centraliser-index
 - grp.cosets.lagrange
@@ -117,3 +118,26 @@ annotations:
     size $1$ means a central element).'
   packaging:
   - Minimal counterexample, by contradiction.
+requires:
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Force a least-order counterexample to be nonabelian simple by ruling out a proper normal subgroup
+    and quotient.
+- atom: grp.solvable.p-groups-solvable
+  capability: apply
+  reason: Exclude the orders involving only one prime.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Choose a Sylow subgroup for one of the two primes.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Find a nonidentity element in that Sylow subgroup's centre.
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: Identify the size of its conjugacy class with the index of the centraliser containing the Sylow subgroup.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Show the class size divides the full power of the other prime.
+- atom: grp.extensions.prime-power-class
+  capability: interpret
+  reason: Read the assumed class-size obstruction to simplicity used for the contradiction.

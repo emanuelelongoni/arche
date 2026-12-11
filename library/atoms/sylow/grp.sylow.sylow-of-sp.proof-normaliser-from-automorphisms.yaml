@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.sylow.counting
   citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.actions.orbit-stabiliser]], [[grp.homs.n-over-c]],
     [[grp.homs.aut-of-cyclic]], [[grp.sylow.counting]].'
-legacy_target: grp.sylow.sylow-of-sp
+proves: grp.sylow.sylow-of-sp
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.homs.aut-of-cyclic
@@ -41,3 +42,27 @@ annotations:
     [[grp.homs.aut-of-cyclic]], [[grp.sylow.counting]].'
   packaging:
   - 'Direct: an upper bound met by an explicit subgroup.'
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: Every Sylow p-subgroup of S_p has order p.
+- atom: grp.sylow.sylow-of-sp.proof-count-p-cycles
+  capability: apply
+  reason: The proof supplies the cycle count, the affine conjugation calculation, and the deduction of
+    Wilson's theorem.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The p-cycles form one conjugacy class of size (p-1)!.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The centraliser of a p-cycle is the stabiliser of a conjugacy class of that size.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: The quotient of the normaliser by the centraliser embeds in the automorphism group of the Sylow
+    subgroup.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The automorphism group of a cyclic group of order p has order p-1.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The normaliser index gives the number of Sylow subgroups.

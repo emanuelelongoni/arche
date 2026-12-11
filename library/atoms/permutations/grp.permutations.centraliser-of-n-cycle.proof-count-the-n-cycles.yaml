@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* The cyclic group $\langle\alpha\rangle$ lies inside the centraliser, and the centraliser has exactly as many elements, because there are exactly $(n-1)!$ conjugates.
 
-  *Part 1.* By [[grp.permutations.count-by-cycle-type]] with one cycle of length $n$, there are $n!/n = (n-1)!$ $n$-cycles in $S_n$, and by [[grp.permutations.conjugacy-is-cycle-type]] they form the class of $\alpha$. By [[grp.cosets.class-size-is-index]] and Lagrange's theorem, $|C_{S_n}(\alpha)| = n!/(n-1)! = n$. The powers of $\alpha$ commute with $\alpha$, so $\langle\alpha\rangle \le C_{S_n}(\alpha)$, and $|\langle\alpha\rangle| = n$ because an $n$-cycle has order $n$. A subset of a finite set with as many elements as the set is the whole set, so $C_{S_n}(\alpha) = \langle\alpha\rangle$.
+  *Part 1.* By [[grp.permutations.count-by-cycle-type]] with one cycle of length $n$, there are $n!/n = (n-1)!$ $n$-cycles in $S_n$, and by [[grp.permutations.conjugacy-is-cycle-type]] they form the class of $\alpha$. By [[grp.actions.class-size-is-centraliser-index]] and Lagrange's theorem, $|C_{S_n}(\alpha)| = n!/(n-1)! = n$. The powers of $\alpha$ commute with $\alpha$, so $\langle\alpha\rangle \le C_{S_n}(\alpha)$, and $|\langle\alpha\rangle| = n$ because an $n$-cycle has order $n$. A subset of a finite set with as many elements as the set is the whole set, so $C_{S_n}(\alpha) = \langle\alpha\rangle$.
 
   *Part 2.* For $n \ge 3$ the type of $\beta$ is one cycle of length $n - 1$ and one of length $1$; these lengths differ, so there are $n!/((n-1) \cdot 1)$ such elements, and the same argument gives $|C_{S_n}(\beta)| = n - 1 = |\langle\beta\rangle|$. $\blacksquare$
 source:
@@ -30,12 +30,13 @@ cited_uses:
 - atom: grp.permutations.power-of-a-cycle
   citation: '[[grp.permutations.count-by-cycle-type]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.cosets.class-size-is-index]],
     [[grp.cosets.lagrange]], [[grp.permutations.power-of-a-cycle]] (an $n$-cycle has order $n$).'
-legacy_target: grp.permutations.centraliser-of-n-cycle
+proves: grp.permutations.centraliser-of-n-cycle
+scope_review: reconciled
 references:
-- grp.cosets.class-size-is-index
-- grp.cosets.lagrange
-- grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.count-by-cycle-type
+- grp.permutations.conjugacy-is-cycle-type
+- grp.actions.class-size-is-centraliser-index
+- grp.cosets.lagrange
 - grp.permutations.power-of-a-cycle
 annotations:
   uses_note:
@@ -43,3 +44,22 @@ annotations:
     [[grp.cosets.lagrange]], [[grp.permutations.power-of-a-cycle]] (an $n$-cycle has order $n$).'
   packaging:
   - 'Direct: an inclusion, then equal sizes.'
+requires:
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: Count permutations of the types consisting of an n-cycle or an (n−1)-cycle and a fixed point.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Identify the permutations of each type with one conjugacy class.
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: Solve for the centraliser order from the class size.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Write the finite index as a quotient of orders.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: Give the cyclic subgroup the same order as the centraliser.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Use the size of the contained cyclic subgroup to identify the whole centraliser.

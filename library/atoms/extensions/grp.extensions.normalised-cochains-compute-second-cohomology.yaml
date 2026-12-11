@@ -1,0 +1,24 @@
+id: grp.extensions.normalised-cochains-compute-second-cohomology
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Proposition (normalised cochains compute second cohomology).** Let $A$ be a $Q$-module. The normalised $1$-cochains form an abelian group $C^1(Q,A)$ under pointwise addition, and the normalised $2$-cocycles form an abelian group $Z^2(Q,A)$ under pointwise addition. The coboundary formula defines a homomorphism $d:C^1(Q,A)\to Z^2(Q,A)$, with image $B^2(Q,A)$.
+
+  The analogous groups of cocycles and coboundaries defined without normalisation give the same quotient: inclusion induces an isomorphism from $Z^2(Q,A)/B^2(Q,A)$ to the quotient of all cocycles by all coboundaries.
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 126
+  last: 138
+references: []
+relations:
+- relation: specialises
+  target: grp.extensions.two-cocycle
+  reason: Extracts the subgroup, coboundary and normalisation claims proved alongside the definitions.
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: interpret
+  reason: Read the module action and the cocycle, cochain and coboundary formulas.
+- atom: grp.cosets.quotient-group
+  capability: interpret
+  reason: Read the induced map as a map between quotients of abelian groups.

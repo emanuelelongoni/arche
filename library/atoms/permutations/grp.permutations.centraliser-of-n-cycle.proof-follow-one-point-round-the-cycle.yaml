@@ -21,7 +21,8 @@ source:
 cited_uses:
 - atom: grp.permutations.cycle
   citation: '[[grp.permutations.cycle]].'
-legacy_target: grp.permutations.centraliser-of-n-cycle
+proves: grp.permutations.centraliser-of-n-cycle
+scope_review: reconciled
 references:
 - grp.permutations.cycle
 annotations:
@@ -29,3 +30,11 @@ annotations:
   - '[[grp.permutations.cycle]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: Follow the powers of the long cycle from one specified point to every listed point.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Move the commuting permutation across powers of the cycle and use the resulting fixed-point
+    constraint.

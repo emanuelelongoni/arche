@@ -1,0 +1,25 @@
+id: grp.permutations.right-translations-centraliser-by-inversion
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  For a group $G$ with left and right regular subgroups $L$ and $R$ of $\operatorname{Sym}(G)$, if $C_{\operatorname{Sym}(G)}(L)=R$ then $C_{\operatorname{Sym}(G)}(R)=L$, by conjugating by $x\mapsto x^{-1}$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 137
+  last: 145
+references:
+- grp.permutations.regular-representation
+- grp.cosets.centraliser
+requires:
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The two regular representations use left multiplication and right multiplication by inverses.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The centralisers are taken inside the full symmetric group on G.
+relations:
+- relation: specialises
+  target: grp.permutations.regular-representations-centralise
+  reason: This isolates how the inversion conjugacy turns the left-centraliser formula into the right-centraliser
+    formula.

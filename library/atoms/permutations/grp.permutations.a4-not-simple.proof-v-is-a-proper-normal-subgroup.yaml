@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.permutations.klein-four-in-s4]], [[grp.homs.simple-group]].'
 - atom: grp.permutations.klein-four-in-s4
   citation: '[[grp.permutations.klein-four-in-s4]], [[grp.homs.simple-group]].'
-legacy_target: grp.permutations.a4-not-simple
+proves: grp.permutations.a4-not-simple
+scope_review: reconciled
 references:
 - grp.homs.simple-group
 - grp.permutations.klein-four-in-s4
@@ -26,3 +27,16 @@ annotations:
   - '[[grp.permutations.klein-four-in-s4]], [[grp.homs.simple-group]].'
   packaging:
   - 'Direct: a witness.'
+requires:
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: Use the normal Klein four group of S4 as a subgroup of A4.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Restrict conjugation to A4 to get normality there.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Use the order of A4 to see that V is genuinely proper.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Rule out simplicity by this proper nontrivial normal subgroup.

@@ -24,7 +24,8 @@ cited_uses:
 - atom: grp.sylow.simple-of-order-60.proof-index-five-subgroup
   citation: '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not
     use the theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
-legacy_target: grp.sylow.order-60-sylow-numbers
+proves: grp.sylow.order-60-sylow-numbers
+scope_review: reconciled
 references:
 - grp.sylow.counting
 - grp.sylow.order-12
@@ -36,3 +37,15 @@ annotations:
     theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
   packaging:
   - Contradiction for $n_2 = 15$; the rest direct.
+requires:
+- atom: grp.sylow.simple-of-order-60.proof-index-five-subgroup
+  capability: apply
+  reason: Steps 0–2 give the small-index exclusion, the preliminary counts, and the order-twelve normaliser
+    in the remaining case.
+- atom: grp.sylow.order-12
+  capability: apply
+  reason: Two Sylow 2-subgroups in that order-twelve normaliser force its Sylow 3-subgroup to be normal.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The order of each Sylow normaliser is the group order divided by the Sylow count, yielding the
+    contradiction and remaining sizes.

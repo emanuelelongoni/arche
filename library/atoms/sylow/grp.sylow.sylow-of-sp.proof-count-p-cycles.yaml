@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.sylow.counting
   citation: '[[grp.permutations.order-from-cycle-type]], [[grp.permutations.count-by-cycle-type]], [[grp.sylow.counting]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.sylow.sylow-of-sp
+proves: grp.sylow.sylow-of-sp
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.permutations.count-by-cycle-type
@@ -47,3 +48,17 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: count, then compare sizes.'
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: The order of every Sylow p-subgroup of S_p is p.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The permutations of order p on p letters are exactly the p-cycles.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Two different subgroups of prime order meet trivially, so the cycles are counted once.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The normaliser size follows from the count of Sylow subgroups, and the congruence gives Wilson's
+    theorem.

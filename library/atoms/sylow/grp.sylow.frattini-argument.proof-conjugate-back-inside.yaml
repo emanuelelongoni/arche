@@ -41,7 +41,8 @@ cited_uses:
 - atom: grp.sylow.first-facts
   citation: '[[grp.sylow.first-facts]] (b), [[grp.sylow.conjugacy]] for the group $N$, [[grp.cosets.normal-subgroup]],
     [[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
-legacy_target: grp.sylow.frattini-argument
+proves: grp.sylow.frattini-argument
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-index
 - grp.cosets.lagrange
@@ -55,3 +56,19 @@ annotations:
     [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: an arbitrary element of $G$ is written as a product.'
+requires:
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Conjugation in the ambient group restricts to an automorphism of the normal subgroup and permutes
+    its Sylow subgroups.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Conjugation within the normal subgroup is already transitive on its Sylow subgroups.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The orbit of the chosen Sylow subgroup in the ambient action has size equal to the index of
+    its normaliser.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Factoring each ambient element into a normal subgroup element and a normaliser element compares
+    the two indices.

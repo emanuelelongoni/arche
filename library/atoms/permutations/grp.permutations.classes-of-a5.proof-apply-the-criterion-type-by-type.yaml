@@ -52,7 +52,8 @@ cited_uses:
   citation: '[[grp.permutations.sign-formulas]], [[grp.permutations.count-by-cycle-type]], [[grp.permutations.class-splitting-in-an]],
     [[grp.permutations.centraliser-of-n-cycle]], [[grp.permutations.sign-of-a-cycle]], [[grp.permutations.conjugators-of-one-parity]],
     [[grp.permutations.conjugation-relabels]].'
-legacy_target: grp.permutations.classes-of-a5
+proves: grp.permutations.classes-of-a5
+scope_review: reconciled
 references:
 - grp.cosets.normaliser
 - grp.permutations.centraliser-of-n-cycle
@@ -69,3 +70,23 @@ annotations:
     [[grp.permutations.conjugation-relabels]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: Identify the four even types of permutations on five points.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: Count the elements of each even cycle type.
+- atom: grp.permutations.class-splitting-in-an
+  capability: apply
+  reason: Split only the 5-cycle class and use the exact half-size.
+- atom: grp.permutations.centraliser-of-n-cycle
+  capability: apply
+  reason: Identify the centraliser of a 5-cycle as the even cyclic group it generates.
+- atom: grp.permutations.conjugators-of-one-parity
+  capability: apply
+  reason: Determine the parity of all conjugators to a power from one example because the centraliser
+    is even.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Verify the specific conjugators from x to its inverse and to its square.

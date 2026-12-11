@@ -19,7 +19,8 @@ cited_uses:
   citation: Part 1 of [[grp.permutations.power-of-a-cycle]] (its induction), [[grp.foundations.order-of-element]].
 - atom: grp.permutations.power-of-a-cycle
   citation: Part 1 of [[grp.permutations.power-of-a-cycle]] (its induction), [[grp.foundations.order-of-element]].
-legacy_target: grp.permutations.order-from-cycle-type
+proves: grp.permutations.order-from-cycle-type
+scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 - grp.permutations.power-of-a-cycle
@@ -28,3 +29,13 @@ annotations:
   - Part 1 of [[grp.permutations.power-of-a-cycle]] (its induction), [[grp.foundations.order-of-element]].
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Read the restriction of the permutation to the cycle containing each point.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: Use the shift formula to decide which powers fix a point of a given cycle length.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Identify the order as the least positive common multiple.

@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.sylow.normal-iff-unique
   citation: '[[grp.actions.cauchy]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]],
     [[grp.sylow.normal-iff-unique]].'
-legacy_target: grp.sylow.normal-sylow-index
+proves: grp.sylow.normal-sylow-index
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.cosets.quotient-group
@@ -36,3 +37,14 @@ annotations:
   - '[[grp.actions.cauchy]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.sylow.normal-iff-unique]].'
   packaging:
   - Contradiction.
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If p divides the quotient order, its elements include a nontrivial coset of order p.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Taking a suitable power of a lift removes the prime-to-p part of its order without killing the
+    coset.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The normal Sylow subgroup contains every p-element, contradicting the nontrivial coset.

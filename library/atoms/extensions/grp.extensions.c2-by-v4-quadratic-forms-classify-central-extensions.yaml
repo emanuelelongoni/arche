@@ -1,0 +1,28 @@
+id: grp.extensions.c2-by-v4-quadratic-forms-classify-central-extensions
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (quadratic forms classify central extensions of $C_2$ by $V_4$).** Write the kernel as $\mathbb F_2$ and the quotient as $\mathbb F_2^2$. The square of any lift of $x$ is $\iota(q_E(x))$, independent of the lift, where $q_E(0)=0$ and $q_E(x+y)-q_E(x)-q_E(y)=c_E(x,y)$. Every function $q:\mathbb F_2^2\to\mathbb F_2$ with $q(0)=0$ has the form $\alpha x_1+\beta x_2+\gamma x_1x_2$, uniquely.
+
+  The assignment $E\mapsto q_E$ gives a bijection from the extension classes to these eight forms. The elements of order four are exactly the lifts of the nonzero $x$ with $q_E(x)=1$. The group is $C_2^3$ for the zero form, $C_4\times C_2$ for the three nonzero linear forms, $D_4$ for the three forms taking value $1$ at exactly one nonzero vector, and $Q_8$ for the form taking value $1$ at all three nonzero vectors.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 176
+  last: 196
+references: []
+relations:
+- relation: specialises
+  target: grp.extensions.central-extensions-of-c2-by-v4
+  reason: Retains the classification and the middle groups obtained from squares of lifts, leaving the full
+    cocycle and coboundary enumeration to the separate argument.
+requires:
+- atom: grp.extensions.central-extension
+  capability: interpret
+  reason: Read the hypothesis that the included order-two kernel is central.
+- atom: grp.extensions.commutator-pairing
+  capability: interpret
+  reason: Read the commutator pairing used in the polar identity.
+- atom: grp.extensions.two-cocycle
+  capability: interpret
+  reason: Read second cohomology for the trivial action of the quotient on the kernel.

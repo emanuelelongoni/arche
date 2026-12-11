@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.permutations.parity-reduces-to-the-identity
   citation: '[[grp.permutations.adjacent-length-is-inversions]] (the lemma in its proof, repeated in Step
     1), [[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]].'
-legacy_target: grp.permutations.sign
+proves: grp.permutations.sign
+scope_review: reconciled
 references:
 - grp.permutations.adjacent-length-is-inversions
 - grp.permutations.conjugation-relabels
@@ -49,3 +50,14 @@ relations:
   target: grp.permutations.adjacent-length-is-inversions
   reason: Proof C tracks (-1)^inv along a product of adjacent transpositions, using the lemma inside the
     proof of that theorem that each one changes inv by exactly one.
+requires:
+- atom: grp.permutations.inversions
+  capability: apply
+  reason: Check that a single adjacent swap changes inversion parity, starting from the inversion-free
+    identity.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Express any transposition as an odd-length conjugate word in adjacent transpositions.
+- atom: grp.permutations.parity-reduces-to-the-identity
+  capability: apply
+  reason: Obtain the other parity claims and the sign from the established factorisation parity.

@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.sylow.product-with-normal-p-subgroup]], [[grp.sylow.first-facts]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.sylow.product-with-normal-p-subgroup
   citation: '[[grp.sylow.product-with-normal-p-subgroup]], [[grp.sylow.first-facts]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.sylow.p-core
+proves: grp.sylow.p-core
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.sylow.first-facts
@@ -38,3 +39,16 @@ annotations:
   - '[[grp.sylow.product-with-normal-p-subgroup]], [[grp.sylow.first-facts]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.product-with-normal-p-subgroup
+  capability: apply
+  reason: Multiplying a normal p-subgroup into a Sylow subgroup gives a p-subgroup still containing it.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: Maximality forces that larger product to equal the Sylow subgroup.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: At least one Sylow subgroup exists and the family is preserved by conjugation.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: An intersection preserved by each conjugation is normal.

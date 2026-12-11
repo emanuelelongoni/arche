@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.sylow.sylow-theorems
   citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.conjugacy]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.sylow.sylow-count-factorial
+proves: grp.sylow.sylow-count-factorial
+scope_review: reconciled
 references:
 - grp.actions.n-factorial
 - grp.cosets.lagrange
@@ -48,3 +49,22 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - Direct; the final sentence is the contrapositive of "$K$ trivial implies $|G|$ divides $k!$".
+requires:
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Conjugation preserves the family of maximal p-subgroups.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The normaliser is the stabiliser of a subgroup under conjugation.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The conjugation action on the Sylow subgroups is transitive.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of the permutation representation is normal.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient by the kernel embeds in the symmetric group on k points.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index of the kernel divides k!, so failure of divisibility precludes a trivial kernel.

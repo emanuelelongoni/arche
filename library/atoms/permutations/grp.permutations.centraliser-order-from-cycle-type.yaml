@@ -1,0 +1,24 @@
+id: grp.permutations.centraliser-order-from-cycle-type
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  If $\tau\in S_n$ has $m_i$ cycles of length $i$ for each $i$, counting fixed points as cycles of length one, then $|C_{S_n}(\tau)|=\prod_{i=1}^n i^{m_i}m_i!$.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 147
+  last: 154
+references:
+- grp.cosets.centraliser
+- grp.permutations.cycle-decomposition
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The formula counts the permutations commuting with tau.
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: The exponents record all disjoint cycles, including one per fixed point.
+relations:
+- relation: specialises
+  target: grp.permutations.centraliser-of-permutation
+  reason: This isolates the cardinality formula from the factorisation of centralising permutations.

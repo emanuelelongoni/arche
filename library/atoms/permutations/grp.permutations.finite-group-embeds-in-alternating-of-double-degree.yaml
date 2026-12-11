@@ -1,0 +1,25 @@
+id: grp.permutations.finite-group-embeds-in-alternating-of-double-degree
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  Every group of finite order $n$ embeds in $A_{2n}$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 171
+  last: 176
+references:
+- grp.permutations.alternating-group
+- grp.homs.homomorphism
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The embedding lands in the even permutations of the doubled set.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The embedding is an injective homomorphism.
+relations:
+- relation: specialises
+  target: grp.permutations.embeds-in-alternating-and-linear-groups
+  reason: This isolates the existence of an alternating embedding and records the degree produced by doubling
+    the point set.

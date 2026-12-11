@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.sylow.sylow-subgroup
   citation: '[[grp.sylow.sylow-subgroup]], [[grp.cosets.lagrange]] (in (c)), [[grp.homs.automorphism-group]]
     (in (b)).'
-legacy_target: grp.sylow.first-facts
+proves: grp.sylow.first-facts
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.homs.automorphism-group
@@ -42,3 +43,14 @@ annotations:
     $p$-subgroup $T_1$ contains it; if $T_1$ is not maximal, a larger $T_2$; the orders strictly increase
     and are bounded by $|G|$, so the climb stops at a maximal one. That is the same idea, the finiteness
     of $G$, in another form.'
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: A Sylow p-subgroup is maximal among the p-subgroups, so comparisons are made by inclusion.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup of full p-power order cannot lie in a larger p-subgroup because any subgroup order
+    divides the group order.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: An automorphism and its inverse preserve p-power subgroup orders and inclusions.

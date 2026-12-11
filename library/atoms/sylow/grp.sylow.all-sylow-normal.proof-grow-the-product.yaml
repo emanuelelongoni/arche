@@ -43,7 +43,8 @@ cited_uses:
   citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
     [[grp.products.internal-product-of-many]], [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis
     $n_{p_i}(G) = 1$).'
-legacy_target: grp.sylow.all-sylow-normal
+proves: grp.sylow.all-sylow-normal
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.permutable-subgroups
@@ -57,3 +58,21 @@ annotations:
     [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis $n_{p_i}(G) = 1$).'
   packaging:
   - Induction on the number of primes taken so far; the commuting is direct.
+requires:
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: apply
+  reason: Distinct normal Sylow subgroups have coprime orders and trivial intersection, so they commute
+    elementwise.
+- atom: grp.cosets.permutable-subgroups
+  capability: apply
+  reason: The product of two normal subgroups is again a subgroup, allowing induction over factors.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Adding the next coprime factor multiplies the product order, which reaches the whole group order.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: The commuting factors generate the group with trivial intersection at each stage, giving an
+    internal direct product.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: In the converse, each normal coordinate factor has the full prime-power order and is Sylow.

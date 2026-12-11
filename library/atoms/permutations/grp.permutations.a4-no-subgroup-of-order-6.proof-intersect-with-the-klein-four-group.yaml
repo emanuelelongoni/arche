@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* A subgroup $H$ of order $6$ and $V$ would both be normal in $A_4$; counting forces their intersection to have order $2$, and a normal subgroup of order $2$ is central. But no element of order $2$ of $A_4$ is central.
 
-  Suppose $H \le A_4$ and $|H| = 6$. Then $H \trianglelefteq A_4$ ([[grp.cosets.index-two-normal]]), and $V \trianglelefteq A_4$ ([[grp.permutations.klein-four-in-s4]]). Since $V$ is normal, $HV$ is a subgroup of $A_4$ ([[grp.cosets.product-is-subgroup]]), so $|HV| \le 12$, and by the product formula ([[grp.cosets.product-formula]])
+  Suppose $H \le A_4$ and $|H| = 6$. Then $H \trianglelefteq A_4$ ([[grp.cosets.index-two-normal]]), and $V \trianglelefteq A_4$ ([[grp.permutations.klein-four-in-s4]]). Since $V$ is normal, $HV$ is a subgroup of $A_4$ ([[grp.homs.second-isomorphism]]), so $|HV| \le 12$, and by the product formula ([[grp.cosets.product-formula]])
 
   $$|HV| = \frac{|H| \cdot |V|}{|H \cap V|} = \frac{24}{|H \cap V|} .$$
 
@@ -37,17 +37,37 @@ cited_uses:
 - atom: grp.permutations.klein-four-in-s4
   citation: '[[grp.cosets.index-two-normal]], [[grp.permutations.klein-four-in-s4]], [[grp.cosets.product-is-subgroup]],
     [[grp.cosets.product-formula]], [[grp.permutations.eg-class-splitting-a4]], [[grp.permutations.conjugation-relabels]].'
-legacy_target: grp.permutations.a4-no-subgroup-of-order-6
+proves: grp.permutations.a4-no-subgroup-of-order-6
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
-- grp.cosets.product-formula
-- grp.cosets.product-is-subgroup
-- grp.permutations.conjugation-relabels
-- grp.permutations.eg-class-splitting-a4
 - grp.permutations.klein-four-in-s4
+- grp.homs.second-isomorphism
+- grp.cosets.product-formula
+- grp.cosets.lagrange
+- grp.permutations.classes-of-small-an
 annotations:
   uses_note:
   - '[[grp.cosets.index-two-normal]], [[grp.permutations.klein-four-in-s4]], [[grp.cosets.product-is-subgroup]],
     [[grp.cosets.product-formula]], [[grp.permutations.eg-class-splitting-a4]], [[grp.permutations.conjugation-relabels]].'
   packaging:
   - Contradiction.
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Make the subgroup of order six normal in A4.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: Intersect it with the normal Klein four subgroup.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Use that a product with a normal subgroup is a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Use the size of the product set to bound the order of the intersection from below.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Make the intersection order divide the two subgroup orders.
+- atom: grp.permutations.classes-of-small-an
+  capability: apply
+  reason: Rule out a conjugacy class of size one for the resulting double transposition.

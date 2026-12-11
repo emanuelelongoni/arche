@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.sylow.order-pqr
   citation: '[[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
     [[grp.solvable.p-groups-solvable]], [[grp.solvable.closure-properties]].'
-legacy_target: grp.solvable.orders-pq-p2q-pqr-solvable
+proves: grp.solvable.orders-pq-p2q-pqr-solvable
+scope_review: reconciled
 references:
 - grp.solvable.closure-properties
 - grp.solvable.p-groups-solvable
@@ -54,3 +55,28 @@ annotations:
     [[grp.solvable.p-groups-solvable]], [[grp.solvable.closure-properties]].'
   packaging:
   - Direct, by cases; the case $pqr$ uses the case $pq$.
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Force the larger-prime Sylow subgroup to be unique for order pq using divisibility and congruence.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Turn uniqueness of that Sylow subgroup into normality.
+- atom: grp.sylow.order-p2q
+  capability: apply
+  reason: Obtain a normal Sylow subgroup for the order with one squared prime.
+- atom: grp.sylow.order-pqr
+  capability: apply
+  reason: Obtain a normal Sylow subgroup when the order is a product of three distinct primes.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Compute each quotient order after removing a normal Sylow subgroup.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Recognise that the prime-order groups in the decomposition are cyclic and hence solvable.
+- atom: grp.solvable.p-groups-solvable
+  capability: apply
+  reason: Handle repeated prime cases and solvability of prime-power kernels and quotients.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Pass from the solvable normal Sylow subgroup and quotient to the original group.

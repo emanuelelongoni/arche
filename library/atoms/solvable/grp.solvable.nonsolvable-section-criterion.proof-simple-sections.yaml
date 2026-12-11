@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.solvable.closure-properties
   citation: '[[grp.solvable.closure-properties]], [[grp.homs.simple-group]], [[grp.series.composition-series]],
     [[grp.series.jordan-holder]].'
-legacy_target: grp.solvable.nonsolvable-section-criterion
+proves: grp.solvable.nonsolvable-section-criterion
+scope_review: reconciled
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.homs.simple-group
@@ -50,3 +51,26 @@ annotations:
     [[grp.series.jordan-holder]].'
   packaging:
   - (a) by contradiction; (b) both directions direct.
+requires:
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Show the derived subgroup of a simple solvable section is trivial since it cannot equal the whole
+    section.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Recognise normality of the derived subgroup and abelianness when it is trivial.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Pass solvability to a subgroup and then to a quotient to exclude nonabelian simple sections.
+- atom: grp.series.composition-series-exists
+  capability: apply
+  reason: Obtain a composition series in which to inspect the factors of a finite group.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Exclude composite order once an abelian simple factor is recognised as cyclic and finite.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Show that a composition series with prime-order factors is abelian.
+- atom: grp.series.jordan-holder
+  capability: apply
+  reason: Make the condition on composition factors independent of the chosen series.

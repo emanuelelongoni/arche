@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.product-formula
   citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
-legacy_target: grp.solvable.complement-of-normal-hall-subgroup-by-order
+proves: grp.solvable.complement-of-normal-hall-subgroup-by-order
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
@@ -28,3 +29,16 @@ annotations:
   - '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct, in both directions.
+requires:
+- atom: grp.products.complement
+  capability: interpret
+  reason: Read the trivial-intersection and full-product requirements for a complement.
+- atom: grp.solvable.hall-subgroup
+  capability: interpret
+  reason: Use that the order and index of a Hall subgroup are coprime.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Bound the order of the intersection by divisibility into both coprime orders.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Convert the trivial intersection to a product of the full order in each direction.

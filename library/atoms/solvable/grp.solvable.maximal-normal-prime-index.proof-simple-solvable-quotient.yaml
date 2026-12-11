@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.solvable.solvable-simple-is-prime-order
   citation: '[[grp.homs.correspondence]], [[grp.homs.simple-group]], [[grp.solvable.closure-properties]],
     [[grp.solvable.solvable-simple-is-prime-order]].'
-legacy_target: grp.solvable.maximal-normal-prime-index
+proves: grp.solvable.maximal-normal-prime-index
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.homs.simple-group
@@ -41,3 +42,16 @@ annotations:
   - '[[grp.homs.correspondence]], [[grp.homs.simple-group]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-simple-is-prime-order]].'
   packaging:
   - Direct; (2) chooses an extremal object.
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Use maximal normality to exclude proper nontrivial normal subgroups in the quotient.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Pass solvability to the quotient by the maximal normal subgroup.
+- atom: grp.solvable.simple-solvable-iff-cyclic-prime-order
+  capability: apply
+  reason: Deduce that the simple solvable quotient is cyclic of prime order.
+- atom: grp.cosets.index
+  capability: apply
+  reason: Read the index of the maximal normal subgroup as the order of its quotient.

@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.homs.n-over-c]], [[grp.homs.first-isomorphism]], [[grp.pgroups.elementary-abelian]].'
 - atom: grp.pgroups.elementary-abelian
   citation: '[[grp.homs.n-over-c]], [[grp.homs.first-isomorphism]], [[grp.pgroups.elementary-abelian]].'
-legacy_target: grp.solvable.minimal-normal-irreducible-action
+proves: grp.solvable.minimal-normal-irreducible-action
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.homs.n-over-c
@@ -33,3 +34,22 @@ annotations:
   - '[[grp.homs.n-over-c]], [[grp.homs.first-isomorphism]], [[grp.pgroups.elementary-abelian]].'
   packaging:
   - Direct; a translation of definitions.
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: Identify subgroups with subspaces and conjugation automorphisms with invertible linear maps.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Identify the homomorphism and its kernel for the ambient group acting on a normal subgroup by conjugation.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Factor the action through the quotient by N once N is in its kernel.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the image with the quotient by the centraliser of N.
+- atom: grp.linear.general-linear-group
+  capability: interpret
+  reason: Read the matrix group representing all invertible linear maps after choosing a basis.
+- atom: grp.pgroups.elementary-abelian-classification
+  capability: apply
+  reason: Relate the dimension of N to its order.

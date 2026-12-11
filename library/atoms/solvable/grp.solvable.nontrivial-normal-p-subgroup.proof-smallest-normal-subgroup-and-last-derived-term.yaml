@@ -26,7 +26,8 @@ cited_uses:
 - atom: grp.solvable.minimal-normal-elementary-abelian
   citation: '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.derived-series-functorial]],
     [[grp.solvable.abelian-minimal-normal-prime-exponent]].'
-legacy_target: grp.solvable.nontrivial-normal-p-subgroup
+proves: grp.solvable.nontrivial-normal-p-subgroup
+scope_review: reconciled
 references:
 - grp.solvable.abelian-minimal-normal-prime-exponent
 - grp.solvable.derived-series-functorial
@@ -36,3 +37,23 @@ annotations:
   - '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.derived-series-functorial]], [[grp.solvable.abelian-minimal-normal-prime-exponent]].'
   packaging:
   - Direct; (1) chooses an extremal object.
+requires:
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: Show the chosen minimal normal subgroup is elementary abelian.
+- atom: grp.solvable.derived-series-fully-invariant
+  capability: apply
+  reason: Show the last nontrivial derived term is characteristic in G.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Recognise the last nontrivial term as abelian since its derived subgroup vanishes.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Find an element of prime order inside the last derived term.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: Form its nontrivial p-torsion subgroup as the kernel of the power map.
+- atom: grp.homs.characteristic-transitive
+  capability: apply
+  reason: Pass characteristicity from the p-torsion subgroup within the characteristic derived term to the
+    whole group.

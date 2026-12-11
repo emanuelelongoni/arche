@@ -13,7 +13,7 @@ body: |-
 
   Otherwise $p$ divides $|G/N|$ and is the largest prime dividing it. $G/N$ is supersolvable ([[grp.solvable.supersolvable-closure]]) and smaller than $G$, so by induction it has a normal Sylow $p$-subgroup, of the form $P_1/N$ with $P_1$ normal in $G$ ([[grp.homs.correspondence]]). If $r = p$, then $|P_1| = p \cdot p^{a-1} = p^a$, and $P_1$ is a normal Sylow $p$-subgroup of $G$. If $r \ne p$, then $r < p$ and $|P_1| = r p^a$. Let $S$ be a Sylow $p$-subgroup of $P_1$ ([[grp.sylow.existence]]), of order $p^a$. Then $S \cap N = 1$ by Lagrange's theorem, so $|NS| = r p^a$ ([[grp.cosets.product-formula]]) and $P_1 = NS$. The group $S$ acts on $N$ by conjugation, since $N$ is normal: this is a homomorphism from $S$ to $\operatorname{Aut}(N)$, which has order $r - 1$ ([[grp.homs.aut-of-cyclic]]). The order of its image divides $|S| = p^a$ and $r - 1$. Now $0 < r - 1 < p$, so $p$ does not divide $r - 1$, and the image is trivial: every element of $S$ commutes with every element of $N$. Then every element $ns$ of $P_1 = NS$ normalises $S$, since $(ns) S (ns)^{-1} = n S n^{-1} = S$. So $S$ is a normal Sylow $p$-subgroup of $P_1$, hence the only subgroup of $P_1$ of order $p^a$ ([[grp.sylow.normal-iff-unique]]). Every automorphism of $P_1$ maps $S$ to a subgroup of order $p^a$, so to $S$; that is, $S$ is characteristic in $P_1$, and since $P_1$ is normal in $G$, $S$ is normal in $G$ ([[grp.homs.characteristic-subgroup]]). It is a Sylow $p$-subgroup of $G$.
 
-  *Step 2: the tower.* By induction on $|G|$ we prove statement 1. If $G = 1$ there is nothing to prove. Otherwise let $P$ be the normal Sylow $p_1$-subgroup from Step 1. The group $G/P$ is supersolvable, of order $p_2^{a_2} \cdots p_k^{a_k}$, so by induction it has a chief series with factor orders not increasing from the bottom up, made of primes among $p_2, \dots, p_k$. Its terms are $Y/P$ with $Y$ normal in $G$, and the chain of the $Y$ runs from $G$ down to $P$ with the same factor orders. Below $P$, take a chief series of $G$ through $P$ ([[grp.series.chief-series-exists]]); its terms below $P$ form a chain of normal subgroups of $G$ from $P$ to $1$ whose factors have prime order dividing $|P| = p_1^{a_1}$, so order $p_1$. Joined, the two chains form a normal series of $G$ with factors of prime order, hence a chief series; from the bottom up its factor orders are $a_1$ copies of $p_1$ followed by the non-increasing orders above $P$, all at most $p_2 < p_1$. That is statement 1, and statements 2 and 3 follow from it as in Proof A. $\blacksquare$
+  *Step 2: the tower.* By induction on $|G|$ we prove statement 1. If $G = 1$ there is nothing to prove. Otherwise let $P$ be the normal Sylow $p_1$-subgroup from Step 1. The group $G/P$ is supersolvable, of order $p_2^{a_2} \cdots p_k^{a_k}$, so by induction it has a chief series with factor orders not increasing from the bottom up, made of primes among $p_2, \dots, p_k$. Its terms are $Y/P$ with $Y$ normal in $G$, and the chain of the $Y$ runs from $G$ down to $P$ with the same factor orders. Below $P$, take a chief series of $G$ through $P$ ([[grp.series.chief-series-exists]]); its terms below $P$ form a chain of normal subgroups of $G$ from $P$ to $1$ whose factors have prime order dividing $|P| = p_1^{a_1}$, so order $p_1$. Joined, the two chains form a normal series of $G$ with factors of prime order, hence a chief series; from the bottom up its factor orders are $a_1$ copies of $p_1$ followed by the non-increasing orders above $P$, each less than $p_1$ if any occur. This proves statement 1. The bottom $a_1+\cdots+a_j$ factors give a normal subgroup of order $p_1^{a_1}\cdots p_j^{a_j}$. For $j=1$ it is the unique Sylow $p_1$-subgroup of $G$. The top factor has order $p_k$, so the subgroup immediately below $G$ is normal of index $p_k$. $\blacksquare$
 
 
   *Comparing the two proofs.* Proof A is local: it never looks beyond a section of order $pq$, and the fact it needs, that a group of order $pq$ with $p < q$ has a normal subgroup of order $q$, is a fact about the smallest prime. Proof B is global: it finds the Sylow subgroup for the largest prime directly, and the fact it needs is that a $p$-group can act on a group of prime order $r < p$ only as the identity, because $p$ does not divide $r - 1$. That is the same arithmetic seen from the other side. Proof A gives more along the way: any chief series can be sorted by exchanges of neighbours, so for instance a normal subgroup of $G$ that is a term of some chief series can be kept while the factors above and below it are sorted separately. Proof B shows where supersolvability is spent: on $N$ having prime order. For $A_4$ the same step fails because $N = V_4$ has $\operatorname{Aut}(V_4)$ of order $6$, divisible by $3$ ([[grp.solvable.false-largest-prime-sylow-normal-in-solvable-group]]).
@@ -58,7 +58,8 @@ cited_uses:
   citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]],
     [[grp.sylow.existence]], [[grp.cosets.product-formula]], [[grp.homs.aut-of-cyclic]], [[grp.sylow.normal-iff-unique]],
     [[grp.homs.characteristic-subgroup]], [[grp.series.chief-series-exists]].'
-legacy_target: grp.solvable.supersolvable-sylow-tower
+proves: grp.solvable.supersolvable-sylow-tower
+scope_review: reconciled
 references:
 - grp.cosets.product-formula
 - grp.homs.aut-of-cyclic
@@ -77,3 +78,38 @@ annotations:
     [[grp.homs.characteristic-subgroup]], [[grp.series.chief-series-exists]].'
   packaging:
   - 'Two inductions on $|G|$: one for the normal Sylow subgroup, one for the tower.'
+requires:
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Choose a minimal normal subgroup to start the induction.
+- atom: grp.solvable.supersolvable-chief-factors
+  capability: apply
+  reason: Give that subgroup prime order and recognise the assembled prime-order series as chief.
+- atom: grp.solvable.supersolvable-closure
+  capability: apply
+  reason: Keep supersolvability when passing to each smaller quotient.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift a normal Sylow subgroup and the sorted chief series from smaller quotients.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Choose a Sylow subgroup inside the lifted normal subgroup of mixed order.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Express that normal subgroup as the product of the chosen Sylow subgroup and the minimal normal subgroup.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Bound the order of the automorphism group of the prime-order kernel by r minus one to prove the Sylow
+    subgroup centralises it.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Make the normal Sylow subgroup in the lifted subgroup unique and hence characteristic.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Promote that characteristic Sylow subgroup to one normal in G.
+- atom: grp.series.finite-normal-series-refine-to-chief-series
+  capability: apply
+  reason: Choose a chief series through the normal Sylow subgroup to find all the factors below it.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: Compute the orders of normal subgroups from the blocks of equal prime-order factors.

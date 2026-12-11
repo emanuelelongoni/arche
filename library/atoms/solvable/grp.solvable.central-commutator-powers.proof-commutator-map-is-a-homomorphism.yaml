@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.solvable.commutator-identities
   citation: '[[grp.solvable.commutator-identities]], [[grp.cosets.centraliser]], [[grp.foundations.generated-subgroup]],
     [[grp.homs.homomorphism]].'
-legacy_target: grp.solvable.central-commutator-powers
+proves: grp.solvable.central-commutator-powers
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.foundations.generated-subgroup
@@ -47,3 +48,18 @@ annotations:
   packaging:
   - 'Direct: the set where a map behaves well is shown to be a subgroup containing the generators ([[tech.check-on-generators]]);
     the step for inverses evaluates $[u, h^{-1}h]$ in two ways ([[tech.evaluate-a-product-two-ways]]).'
+requires:
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: apply
+  reason: Pass commutation with the distinguished commutator from the two generators to their entire subgroup.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Show the subgroup on which the commutator takes values in the claimed cyclic group is the whole generated
+    subgroup.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: Use the second product rule to obtain a homomorphism in one variable and the inverse rule to exchange
+    the two variables.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Send every integer power of a generator to the same power of its image under the resulting homomorphism.

@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Forgetting the last column, apart from its diagonal entry, is a homomorphism onto $B_{n-1}(F) \times F^\times$ whose kernel is abelian; solvability passes to extensions.
 
-  That $B_n(F)$ is a subgroup is Step 2 of Proof A. Induct on $n$. For $n = 1$, $B_1(F) = F^\times$ is abelian, of derived length at most $1$. Let $n \ge 2$ and write $g \in B_n(F)$ in blocks as
+  The invertible upper triangular matrices form the subgroup $B_n(F)$ by [[grp.linear.triangular-and-diagonal-groups]]. Induct on $n$. For $n = 1$, $B_1(F) = F^\times$ is abelian, of derived length at most $1$. Let $n \ge 2$ and write $g \in B_n(F)$ in blocks as
 
   $$g = \begin{pmatrix} g_0 & v \\ 0 & a \end{pmatrix}, \qquad g_0 \in B_{n-1}(F),\ v \in F^{n-1} \text{ a column},\ a \in F^\times .$$
 
@@ -34,10 +34,12 @@ cited_uses:
 - atom: grp.solvable.products-of-solvable-groups
   citation: '[[grp.homs.first-isomorphism]], [[grp.solvable.products-of-solvable-groups]], [[grp.solvable.closure-properties]]
     (parts 1 and 3).'
-legacy_target: grp.solvable.triangular-matrices-solvable
+proves: grp.solvable.triangular-matrices-derived-length-at-most-size
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.linear.borel-subgroup
+- grp.linear.triangular-and-diagonal-groups
 - grp.linear.unitriangular-group
 - grp.solvable.closure-properties
 - grp.solvable.products-of-solvable-groups
@@ -47,3 +49,18 @@ annotations:
     (parts 1 and 3).'
   packaging:
   - Induction on $n$.
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: Use the subgroup of invertible upper triangular matrices as the domain of the block projection.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient by the abelian last-column kernel with the smaller triangular group times the
+    multiplicative field group.
+- atom: grp.solvable.products-of-solvable-groups
+  capability: apply
+  reason: Compute the derived length of the quotient as the maximum of the two lengths.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Bound the contribution of the multiplicative group via its embedding into the smaller triangular
+    group and that of the last column via the extension bound.

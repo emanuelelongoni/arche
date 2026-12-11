@@ -1,0 +1,23 @@
+id: grp.solvable.abelian-normal-subgroup-from-ambient-derived-series
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (abelian normal subgroup from the ambient derived series).** Let $G$ be solvable and let $1\ne N\trianglelefteq G$. If $i$ is the largest index for which $A=N\cap G^{(i)}\ne 1$, then $A$ is a nontrivial abelian normal subgroup of $G$ contained in $N$.
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 113
+  last: 113
+references: []
+relations:
+- relation: specialises
+  target: grp.solvable.abelian-normal-subgroup-inside-normal
+  reason: Extracts the normal abelian subgroup assertion and specifies the construction using the ambient derived
+    series.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: interpret
+  reason: Read normality of both the given subgroup and the constructed subgroup in the ambient group.
+- atom: grp.solvable.derived-series
+  capability: interpret
+  reason: Identify the descending terms of G whose intersections with N occur in the assertion.

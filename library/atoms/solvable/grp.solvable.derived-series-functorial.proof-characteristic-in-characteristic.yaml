@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.solvable.commutator]], [[grp.solvable.derived-subgroup-functorial]], [[grp.homs.characteristic-subgroup]].'
 - atom: grp.solvable.derived-subgroup-functorial
   citation: '[[grp.solvable.commutator]], [[grp.solvable.derived-subgroup-functorial]], [[grp.homs.characteristic-subgroup]].'
-legacy_target: grp.solvable.derived-series-functorial
+proves: grp.solvable.derived-series-fully-invariant
+scope_review: reconciled
 references:
 - grp.homs.characteristic-subgroup
 - grp.solvable.commutator
@@ -31,3 +32,13 @@ annotations:
   - '[[grp.solvable.commutator]], [[grp.solvable.derived-subgroup-functorial]], [[grp.homs.characteristic-subgroup]].'
   packaging:
   - Induction on $i$.
+requires:
+- atom: grp.solvable.derived-series
+  capability: interpret
+  reason: Identify each successor term as the derived subgroup of the preceding term.
+- atom: grp.solvable.derived-subgroup-functorial
+  capability: apply
+  reason: Maintain invariance when the endomorphism or automorphism restricts to a term of the series.
+- atom: grp.homs.characteristic-subgroup
+  capability: interpret
+  reason: Read characteristicity from the asserted invariance under all automorphisms.

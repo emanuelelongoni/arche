@@ -1,0 +1,22 @@
+id: grp.solvable.simple-solvable-iff-cyclic-prime-order
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (solvability of a simple group).** A simple group is solvable if and only if it is cyclic of prime order.
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 180
+  last: 180
+references: []
+relations:
+- relation: specialises
+  target: grp.solvable.solvable-simple-is-prime-order
+  reason: Extracts the solvability equivalence in the first sentence.
+requires:
+- atom: grp.homs.simple-group
+  capability: interpret
+  reason: Read the restriction to nontrivial groups without proper nontrivial normal subgroups.
+- atom: grp.solvable.solvable-group
+  capability: interpret
+  reason: Read solvability for simple groups, including the possibly infinite case.

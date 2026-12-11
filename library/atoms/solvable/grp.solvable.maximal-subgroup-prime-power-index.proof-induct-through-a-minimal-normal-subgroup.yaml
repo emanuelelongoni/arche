@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.solvable.minimal-normal-elementary-abelian
   citation: '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.maximal-subgroup-complements-minimal-normal]],
     [[grp.homs.correspondence]], [[grp.solvable.closure-properties]].'
-legacy_target: grp.solvable.maximal-subgroup-prime-power-index
+proves: grp.solvable.maximal-subgroup-index-in-finite-solvable-group
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.solvable.closure-properties
@@ -43,3 +44,22 @@ annotations:
   - Strong induction on the order of $G$. Written as a minimal counterexample (a solvable group of least
     order with a maximal subgroup of non-prime-power index; its minimal normal subgroups cannot lie in
     $M$, by minimality, so one of them is complemented), it is the same idea.
+requires:
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Choose a minimal normal subgroup of the nontrivial finite ambient group.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: Identify the minimal normal subgroup as elementary abelian and determine its order is a prime power.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Preserve maximality when passing to the quotient by a normal subgroup contained in M.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Retain solvability in the smaller quotient so that the induction applies.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Compare the original index with the index in the quotient.
+- atom: grp.solvable.maximal-subgroup-complements-minimal-normal
+  capability: apply
+  reason: Compute the index as the order of the minimal normal subgroup when M misses it.

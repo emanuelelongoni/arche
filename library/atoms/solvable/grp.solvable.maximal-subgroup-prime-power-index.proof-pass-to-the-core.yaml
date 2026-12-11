@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.solvable.minimal-normal-elementary-abelian
   citation: '[[grp.cosets.core]], [[grp.homs.correspondence]], [[grp.solvable.minimal-normal-elementary-abelian]],
     [[grp.solvable.maximal-subgroup-complements-minimal-normal]], [[grp.series.chief-series-exists]].'
-legacy_target: grp.solvable.maximal-subgroup-prime-power-index
+proves: grp.solvable.maximal-subgroup-prime-power-index
+scope_review: reconciled
 references:
 - grp.cosets.core
 - grp.homs.correspondence
@@ -51,3 +52,29 @@ annotations:
     [[grp.solvable.maximal-subgroup-complements-minimal-normal]], [[grp.series.chief-series-exists]].'
   packaging:
   - Direct; no induction.
+requires:
+- atom: grp.cosets.core
+  capability: apply
+  reason: Choose the largest normal subgroup of G contained in M to obtain a core-free maximal subgroup in
+    the quotient.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Preserve maximality and verify the image of M contains no nontrivial normal subgroup.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Pass solvability to the quotient by the core.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Show that quotienting by the core preserves the index.
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Find a minimal normal subgroup in the nontrivial quotient.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: Identify every minimal normal subgroup of the quotient as elementary abelian.
+- atom: grp.solvable.maximal-subgroup-complements-minimal-normal
+  capability: apply
+  reason: Compute the common order of those subgroups as the index of the core-free maximal subgroup.
+- atom: grp.series.finite-normal-series-refine-to-chief-series
+  capability: apply
+  reason: Extend the normal section attached to such a minimal normal subgroup to a chief series of G.

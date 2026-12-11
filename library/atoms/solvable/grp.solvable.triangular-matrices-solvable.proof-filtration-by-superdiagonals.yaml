@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.solvable.solvable-group
   citation: '[[grp.solvable.abelian-quotient-criterion]], [[grp.solvable.derived-subgroup-functorial]],
     [[grp.solvable.solvable-group]].'
-legacy_target: grp.solvable.triangular-matrices-solvable
+proves: grp.solvable.triangular-matrices-solvable
+scope_review: reconciled
 references:
 - grp.solvable.abelian-quotient-criterion
 - grp.solvable.derived-subgroup-functorial
@@ -40,3 +41,19 @@ annotations:
   - '[[grp.solvable.abelian-quotient-criterion]], [[grp.solvable.derived-subgroup-functorial]], [[grp.solvable.solvable-group]].'
   packaging:
   - Direct; Step 4 is an induction on the number of derived subgroups taken.
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: Use the relation between the diagonal entries and invertibility to factor an invertible matrix into
+    a diagonal matrix and a unitriangular matrix.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Use the abelian diagonal image and the additive filtration quotients to move each derived term deeper
+    into the filtration.
+- atom: grp.solvable.derived-subgroup-functorial
+  capability: apply
+  reason: Keep the derived subgroup of a derived term inside the derived subgroup of its containing filtration
+    group.
+- atom: grp.solvable.derived-series
+  capability: interpret
+  reason: Turn the first vanishing filtration term into the bound on derived length.

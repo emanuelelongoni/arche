@@ -22,7 +22,8 @@ cited_uses:
 - atom: grp.solvable.supersolvable-closure
   citation: '[[grp.solvable.supersolvable-closure]], [[grp.solvable.maximal-subgroup-prime-power-index]],
     [[grp.solvable.supersolvable-chief-factors]].'
-legacy_target: grp.solvable.supersolvable-maximal-subgroups-prime-index
+proves: grp.solvable.supersolvable-maximal-subgroups-prime-index
+scope_review: reconciled
 references:
 - grp.solvable.maximal-subgroup-prime-power-index
 - grp.solvable.supersolvable-chief-factors
@@ -32,3 +33,19 @@ annotations:
   - '[[grp.solvable.supersolvable-closure]], [[grp.solvable.maximal-subgroup-prime-power-index]], [[grp.solvable.supersolvable-chief-factors]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.solvable.supersolvable-closure
+  capability: apply
+  reason: Deduce solvability of the original group and supersolvability of its quotient by the core.
+- atom: grp.cosets.core
+  capability: apply
+  reason: Identify the largest normal subgroup contained in the maximal subgroup for this quotient.
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Find a minimal normal subgroup in that nontrivial quotient.
+- atom: grp.solvable.maximal-subgroup-prime-power-index
+  capability: apply
+  reason: Identify the index with the order of that specific minimal normal subgroup.
+- atom: grp.solvable.supersolvable-chief-factors
+  capability: apply
+  reason: Conclude the minimal normal subgroup of the quotient has prime order.

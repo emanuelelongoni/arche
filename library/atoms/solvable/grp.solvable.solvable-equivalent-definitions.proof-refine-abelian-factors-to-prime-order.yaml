@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.series.jordan-holder
   citation: '[[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]],
     [[grp.homs.third-isomorphism]], [[grp.series.composition-series]], [[grp.series.jordan-holder]].'
-legacy_target: grp.solvable.solvable-equivalent-definitions
+proves: grp.solvable.finite-abelian-series-and-prime-order-composition-factors
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.order-of-power
@@ -51,3 +52,25 @@ annotations:
     [[grp.series.composition-series]], [[grp.series.jordan-holder]].'
   packaging:
   - Induction on $|A|$ for the lemma; a cycle of implications.
+requires:
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Find an element of prime order in a nontrivial finite abelian factor.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Compute the order of the quotient by that element's cyclic subgroup for induction.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift prime-order factors from the abelian quotient as a subnormal refinement.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Identify consecutive factors of each lifted series with those in the quotient.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Verify factors of prime order are simple and abelian.
+- atom: grp.series.composition-series-exists
+  capability: apply
+  reason: Choose a composition series in the direction assuming every such series has prime-order factors.
+- atom: grp.series.jordan-holder
+  capability: apply
+  reason: Transfer the prime-order property from a single composition series to all of them.

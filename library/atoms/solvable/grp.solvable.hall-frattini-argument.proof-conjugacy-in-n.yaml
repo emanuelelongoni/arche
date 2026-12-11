@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.solvable.hall-existence]], [[grp.solvable.p-complement]], [[grp.cosets.product-is-subgroup]].'
 - atom: grp.solvable.p-complement
   citation: '[[grp.solvable.hall-existence]], [[grp.solvable.p-complement]], [[grp.cosets.product-is-subgroup]].'
-legacy_target: grp.solvable.hall-frattini-argument
+proves: grp.solvable.hall-frattini-argument
+scope_review: reconciled
 references:
 - grp.cosets.product-is-subgroup
 - grp.solvable.hall-existence
@@ -36,3 +37,10 @@ annotations:
     so the conclusion holds for every normal subgroup $N$ whose Hall $\pi$-subgroups are conjugate in
     $N$; for $\pi = \lbrace p \rbrace$ that is every $N$, and the statement is the Frattini argument for
     Sylow subgroups ([[grp.sylow.frattini-argument]]).'
+requires:
+- atom: grp.solvable.p-complement
+  capability: apply
+  reason: Recognise the conjugate of H as a Hall subgroup of N by its order.
+- atom: grp.solvable.hall-existence
+  capability: apply
+  reason: Conjugate the moved Hall subgroup back to H by an element of the solvable normal subgroup.

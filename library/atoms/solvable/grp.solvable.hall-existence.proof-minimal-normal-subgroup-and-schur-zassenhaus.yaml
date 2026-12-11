@@ -63,7 +63,8 @@ cited_uses:
   citation: '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
     [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]],
     [[grp.homs.correspondence]].'
-legacy_target: grp.solvable.hall-existence
+proves: grp.solvable.hall-existence
+scope_review: reconciled
 references:
 - grp.cosets.product-formula
 - grp.cosets.product-is-subgroup
@@ -81,3 +82,25 @@ annotations:
   - 'Strong induction on $|G|$, with $\pi$ fixed, and a case split on whether the prime of a minimal normal
     subgroup lies in $\pi$. The only cases that need more than the induction hypothesis are 2b and 2d,
     and they are the same situation: a normal $p$-subgroup $M$ with $p \notin \pi$ and $G/M$ a $\pi$-group.'
+requires:
+- atom: grp.solvable.p-complement
+  capability: apply
+  reason: Identify the required Hall subgroups by the prime part of the order.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: Obtain an elementary abelian minimal normal subgroup for the induction.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Retain solvability in the quotient and in proper subgroups to which the induction is applied.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Use that products with the minimal normal subgroup are subgroups.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Determine when a candidate Hall subgroup contains the minimal normal subgroup or meets it trivially.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift Hall subgroups and their conjugacies from the quotient.
+- atom: grp.solvable.schur-zassenhaus-abelian-case
+  capability: apply
+  reason: Obtain and conjugate complements in the abelian normal Hall subgroup case.

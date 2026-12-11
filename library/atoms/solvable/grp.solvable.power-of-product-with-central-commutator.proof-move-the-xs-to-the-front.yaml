@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.solvable.commutator-trivial-iff-commute
   citation: '[[grp.solvable.central-commutator-powers]], [[grp.solvable.commutator-trivial-iff-commute]],
     [[grp.cosets.centraliser]].'
-legacy_target: grp.solvable.power-of-product-with-central-commutator
+proves: grp.solvable.power-of-product-with-central-commutator
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.solvable.central-commutator-powers
@@ -41,3 +42,16 @@ annotations:
   - '[[grp.solvable.central-commutator-powers]], [[grp.solvable.commutator-trivial-iff-commute]], [[grp.cosets.centraliser]].'
   packaging:
   - Induction on $n$ for $n \ge 0$; inversion for $n < 0$.
+requires:
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: Identify the reversed commutator with the inverse of the original one.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: apply
+  reason: Extend centrality of the correction factor from the two generators to their subgroup.
+- atom: grp.solvable.central-commutator-powers
+  capability: apply
+  reason: Compute the commutators from transposing powers for both signs of the exponent.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: Turn each transposition into the corresponding commutator factor.

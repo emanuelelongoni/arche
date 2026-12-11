@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.solvable.derived-series-functorial
   citation: '[[grp.solvable.derived-series-functorial]], [[grp.homs.simple-group]], [[grp.foundations.subgroups-of-cyclic]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.solvable.solvable-simple-is-prime-order
+proves: grp.solvable.solvable-simple-is-prime-order
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.subgroups-of-cyclic
@@ -43,3 +44,19 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - Direct, by cases on $G'$.
+requires:
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Use simplicity to force the normal derived subgroup to be either trivial or the entire group.
+- atom: grp.solvable.derived-series-fully-invariant
+  capability: apply
+  reason: Supply normality of the first derived subgroup.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: Find a nontrivial derived subgroup when some pair of elements fails to commute.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Exclude finite cyclic groups of composite order by finding a proper nontrivial subgroup.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Show groups of prime order are abelian and simple for the converse.

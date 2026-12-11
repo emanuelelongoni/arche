@@ -32,7 +32,7 @@ body: |-
   *Step 5: statement 5.* As in the proof of [[grp.linear.borel-subgroup]], $gV_k = V_k$ if and only if the entries of $g$ in rows $k+1, \dots, n$ and columns $1, \dots, k$ are zero. Cut the indices $1, \dots, n$ into consecutive blocks of sizes $m_1, \dots, m_{r+1}$, the cuts being after $k_1, \dots, k_r$. Then $g \in P_J$ if and only if $g_{rc} = 0$ whenever some cut lies between $c$ and $r$ with $c$ before it, that is, whenever the block of $r$ comes after the block of $c$. So $P_J$ is the set of invertible block upper triangular matrices. Such a matrix is invertible exactly when its diagonal blocks are; over $\mathbb{F}_q$ there are $\prod_a |GL_{m_a}(\mathbb{F}_q)|$ choices for the diagonal blocks and $q^{m_a m_b}$ choices for the block in block-row $a$ and block-column $b$, for each $a < b$. The second expression for $|P_J|$ follows from statement 2 and [[grp.linear.bruhat-cell-size]], the cells being disjoint. $\blacksquare$
 
 
-  Only one proof is given. For $n = 2$ the statement "no subgroup lies strictly between $B$ and $GL_2(F)$" has a second proof of a different kind: $B$ is the stabiliser of a point in a $2$-transitive action ([[grp.linear.sl-two-transitive-on-points]]), a $2$-transitive action is primitive, and the stabiliser of a point in a primitive action is a maximal subgroup ([[grp.permutations.primitive-iff-stabiliser-maximal]]). That argument does not extend to $n \ge 3$, where the action on flags is not primitive, and the theorem measures by how much.
+  Only one proof is given. For $n = 2$ the statement "no subgroup lies strictly between $B$ and $GL_2(F)$" has a second proof of a different kind: $B$ is the stabiliser of a point in a $2$-transitive action ([[grp.linear.sl-two-transitive-on-points]]), a $2$-transitive action is primitive, and the stabiliser of a point in a primitive action is a maximal subgroup ([[grp.linear.primitive-iff-maximal-stabiliser]]). That argument does not extend to $n \ge 3$, where the action on flags is not primitive, and the theorem measures by how much.
 source:
   path: lessons/groups/linear/08-borel-and-bruhat.md
   first: 607
@@ -66,7 +66,7 @@ references:
 - grp.linear.bruhat-cell-size
 - grp.linear.permutation-matrices-and-inversions
 - grp.linear.sl-two-transitive-on-points
-- grp.permutations.primitive-iff-stabiliser-maximal
+- grp.linear.primitive-iff-maximal-stabiliser
 annotations:
   uses_note:
   - '[[grp.linear.bruhat]], [[grp.linear.bn-pair-of-gl]], [[grp.linear.permutation-matrices-and-inversions]],

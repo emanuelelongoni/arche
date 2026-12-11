@@ -1,0 +1,23 @@
+id: grp.linear.orthogonal-group
+kind: definition
+cluster: linear
+status: draft
+body: |-
+  For $n\ge1$, the **orthogonal group** $O(n)$ consists of the real $n\times n$ matrices $A$ with $A^{\mathsf T}A=I$. These are exactly the matrices of linear maps preserving the standard dot product, because $\langle Av,Aw\rangle=v^{\mathsf T}A^{\mathsf T}Aw$. Equivalently a linear map preserves length, or preserves distance, by the polarisation identity.
+
+  Such a matrix has inverse $A^{\mathsf T}$ and the product of two such matrices satisfies the same equation. Its determinant is $1$ or $-1$, since $\det(A^{\mathsf T}A)=(\det A)^2$. The **special orthogonal group** $SO(n)$ is the kernel of the determinant homomorphism $O(n)\to\{1,-1\}$. This homomorphism is onto because $\operatorname{diag}(-1,1,\dots,1)$ has determinant $-1$, so $SO(n)$ is normal and has index $2$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 649
+  last: 649
+references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The orthogonal group is defined inside the group of invertible real matrices.
+- atom: grp.linear.positive-definite-inner-product
+  capability: read
+  reason: The dot product and its associated length determine which linear maps are orthogonal.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: Determinant is multiplicative and invariant under transpose, giving its sign on orthogonal matrices.

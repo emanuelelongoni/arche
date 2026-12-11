@@ -1,0 +1,25 @@
+id: grp.linear.false-sylow-2-of-sl2-dihedral.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  Take $q=3$. The unique Sylow $2$-subgroup of $SL_2(\mathbb F_3)$ has order $8$ and is isomorphic to $Q_8$ ([[grp.zoo.sl2-f3-unique-quaternion-sylow]]). In $Q_8$ only the central element $-1$ has order $2$. A dihedral group of order $8$ has four reflections of order $2$, so the two groups are not isomorphic.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 507
+  last: 507
+references:
+- grp.zoo.sl2-f3-unique-quaternion-sylow
+- grp.zoo.q8
+- grp.zoo.dn
+refutes: grp.linear.false-sylow-2-of-sl2-dihedral
+requires:
+- atom: grp.zoo.sl2-f3-unique-quaternion-sylow
+  capability: apply
+  reason: Identifies the quaternion group as the Sylow 2-subgroup in this example.
+- atom: grp.zoo.q8
+  capability: interpret
+  reason: Checks that the quaternion group has a unique involution.
+- atom: grp.zoo.dn
+  capability: interpret
+  reason: In the dihedral group the reflections have order two.

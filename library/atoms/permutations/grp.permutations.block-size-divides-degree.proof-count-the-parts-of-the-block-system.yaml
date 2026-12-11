@@ -1,0 +1,22 @@
+id: grp.permutations.block-size-divides-degree.proof-count-the-parts-of-the-block-system
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  The translates of $B$ partition $X$ by [[grp.permutations.block]]. Each translate $gB$ has $|B|$ points because $g$ acts by a bijection. Hence $|X|$ is the product of $|B|$ and the number of parts of the partition. If $|X|$ is prime then a block has size $1$ or $|X|$, so the action is primitive by [[grp.linear.primitive-actions-and-blocks]].
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 868
+  last: 903
+references:
+- grp.permutations.block
+- grp.linear.primitive-actions-and-blocks
+proves: grp.permutations.block-size-divides-degree
+scope_review: reconciled
+requires:
+- atom: grp.permutations.block
+  capability: apply
+  reason: Use its block-system property to count equal-sized disjoint parts.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: apply
+  reason: Conclude primitivity once only the trivial block sizes remain.

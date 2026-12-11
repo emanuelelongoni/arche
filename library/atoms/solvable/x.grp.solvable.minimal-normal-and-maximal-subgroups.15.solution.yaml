@@ -3,11 +3,11 @@ kind: solution
 cluster: solvable
 status: draft
 body: |-
-  (a) The kernel of the action is the intersection of the point stabilisers, $\bigcap_{g} G_{g \cdot x} = \bigcap_g gMg^{-1}$, the core of $M$ ([[grp.actions.kernel-is-intersection-of-stabilisers]]); the action is faithful, so the core is $1$. The action is transitive with $|X| \ge 2$ and primitive, so $M$ is a maximal subgroup ([[grp.permutations.primitive-iff-stabiliser-maximal]]). By Exercise 9, $G$ has a unique minimal normal subgroup $N$, elementary abelian, with $G = MN$, $M \cap N = 1$ and $C_G(N) = N$. For $y = g \cdot x$, $N \cap G_y = N \cap gMg^{-1} = g(N \cap M)g^{-1} = 1$, using $gNg^{-1} = N$. So $N$ acts with trivial stabilisers, its orbit through $x$ has $|N|$ points, and $|N| = [G:M] = |X|$ (complement theorem and orbit-stabiliser). So $N$ is transitive, and the action of $N$ is regular.
+  (a) The kernel of the action is the intersection of the point stabilisers, $\bigcap_{g} G_{g \cdot x} = \bigcap_g gMg^{-1}$, the core of $M$ ([[grp.actions.kernel-is-intersection-of-stabilisers]]); the action is faithful, so the core is $1$. The action is transitive with $|X| \ge 2$ and primitive, so $M$ is a maximal subgroup ([[grp.linear.primitive-iff-maximal-stabiliser]]). By Exercise 9, $G$ has a unique minimal normal subgroup $N$, elementary abelian, with $G = MN$, $M \cap N = 1$ and $C_G(N) = N$. For $y = g \cdot x$, $N \cap G_y = N \cap gMg^{-1} = g(N \cap M)g^{-1} = 1$, using $gNg^{-1} = N$. So $N$ acts with trivial stabilisers, its orbit through $x$ has $|N|$ points, and $|N| = [G:M] = |X|$ (complement theorem and orbit-stabiliser). So $N$ is transitive, and the action of $N$ is regular.
 
   (b) Let $\phi : N \to X$, $\phi(n) = n \cdot x$; it is a bijection because $N$ acts regularly. Write the group $N$ additively, as a vector space over $\mathbb{F}_p$. For $n' \in N$: $n' \cdot \phi(n) = (n'n) \cdot x = \phi(n'n)$, so $n'$ acts as the translation $v \mapsto v + n'$. For $m \in M$: $m \cdot \phi(n) = (mn) \cdot x = (mnm^{-1}) \cdot (m \cdot x) = (mnm^{-1}) \cdot x = \phi(c_m(n))$, where $c_m(n) = mnm^{-1}$ is linear ([[grp.solvable.minimal-normal-irreducible-action]]). Every $g \in G$ is $g = n'm$ with $n' \in N$, $m \in M$, so $g$ acts as $v \mapsto c_m(v) + n'$. The map from $G$ to the affine maps of $N$ is a homomorphism (it comes from the action) and is injective (the action is faithful); its image contains every translation. The stabiliser of $0 = \phi(e)$ corresponds to $M$, acting by the maps $c_m$. A subspace kept by all $c_m$, $m \in M$, is kept by all $c_g$, $g \in G$, since $c_{n'm} = c_{n'} \circ c_m = c_m$ ($N$ is abelian); so it is $0$ or $N$, by the minimality of $N$.
 
-  (c) Let $A$ be the group of maps $v \mapsto h(v) + b$ and $T \le A$ its translations; $T$ is normal in $A$, and $A = TH$ with $T \cap H = 1$. $A$ is transitive on $V$, through $T$. The stabiliser of $0$ is $H$, since $h(0) + b = 0$ forces $b = 0$. Let $L$ be a subgroup with $H \le L \le A$. By Dedekind's law ([[grp.cosets.dedekind-law]]), $L = L \cap TH = (L \cap T)H$. Let $W = \lbrace b \in V : (v \mapsto v + b) \in L \rbrace$, so $L \cap T$ is the group of translations by elements of $W$; $W$ is a subgroup of $V$, so a subspace. For $h \in H$ and $b \in W$, the conjugate $h \circ (v \mapsto v + b) \circ h^{-1}$ is $v \mapsto v + h(b)$ (it sends $v$ to $h(h^{-1}(v) + b) = v + h(b)$) and lies in $L$; so $h(W) \subseteq W$. By hypothesis $W$ is $0$ or $V$, so $L$ is $H$ or $TH = A$. Hence $H$ is a maximal subgroup, and the transitive action of $A$ is primitive ([[grp.permutations.primitive-iff-stabiliser-maximal]]).
+  (c) Let $A$ be the group of maps $v \mapsto h(v) + b$ and $T \le A$ its translations; $T$ is normal in $A$, and $A = TH$ with $T \cap H = 1$. $A$ is transitive on $V$, through $T$. The stabiliser of $0$ is $H$, since $h(0) + b = 0$ forces $b = 0$. Let $L$ be a subgroup with $H \le L \le A$. By Dedekind's law ([[grp.cosets.dedekind-law]]), $L = L \cap TH = (L \cap T)H$. Let $W = \lbrace b \in V : (v \mapsto v + b) \in L \rbrace$, so $L \cap T$ is the group of translations by elements of $W$; $W$ is a subgroup of $V$, so a subspace. For $h \in H$ and $b \in W$, the conjugate $h \circ (v \mapsto v + b) \circ h^{-1}$ is $v \mapsto v + h(b)$ (it sends $v$ to $h(h^{-1}(v) + b) = v + h(b)$) and lies in $L$; so $h(W) \subseteq W$. By hypothesis $W$ is $0$ or $V$, so $L$ is $H$ or $TH = A$. Hence $H$ is a maximal subgroup, and the transitive action of $A$ is primitive ([[grp.linear.primitive-iff-maximal-stabiliser]]).
 
   *Examples.* $S_4$ on $4$ points is $\mathbb{F}_2^2$ extended by $GL_2(\mathbb{F}_2)$; $A_4$ is $\mathbb{F}_2^2$ extended by the subgroup of order $3$; the affine groups of $\mathbb{F}_p$ are $\mathbb{F}_p$ extended by a subgroup of $\mathbb{F}_p^\times$, which is irreducible because a line has no other subspaces.
 source:
@@ -25,8 +25,8 @@ techniques:
 references:
 - grp.actions.kernel-is-intersection-of-stabilisers
 - grp.cosets.dedekind-law
-- grp.permutations.normal-subgroup-of-primitive-group
-- grp.permutations.primitive-iff-stabiliser-maximal
+- grp.linear.normal-subgroup-orbits-in-primitive-actions
+- grp.linear.primitive-iff-maximal-stabiliser
 - grp.solvable.minimal-normal-irreducible-action
 - tech.apply-dedekind-modular-law
 - tech.do-linear-algebra-over-fp
@@ -35,5 +35,5 @@ annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]], [[tech.do-linear-algebra-over-fp]], [[tech.supplement-a-maximal-subgroup]].'
   related_uses:
-  - Exercise 9; [[grp.solvable.minimal-normal-irreducible-action]]; [[grp.permutations.normal-subgroup-of-primitive-group]],
-    which says that a non-trivial normal subgroup of a primitive group is transitive.
+  - Exercise 9; [[grp.solvable.minimal-normal-irreducible-action]]; [[grp.linear.normal-subgroup-orbits-in-primitive-actions]],
+    which says that in a faithful primitive action every nontrivial normal subgroup is transitive.

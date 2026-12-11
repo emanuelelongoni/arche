@@ -1,0 +1,21 @@
+id: grp.permutations.false-primitive-is-2-transitive.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  Let $C_3$ act by translation on three points. It is transitive of prime degree, so its blocks have size $1$ or $3$ ([[grp.permutations.block-size-divides-degree]]), and the action is primitive. It has order $3$ and there are six ordered pairs of distinct points, so it cannot act transitively on those pairs.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 740
+  last: 740
+references:
+- grp.permutations.block-size-divides-degree
+- grp.permutations.k-transitive
+refutes: grp.permutations.false-primitive-is-2-transitive
+requires:
+- atom: grp.permutations.block-size-divides-degree
+  capability: apply
+  reason: The prime-degree consequence makes the regular action primitive.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: Two-transitivity would require one orbit of length six on ordered pairs.

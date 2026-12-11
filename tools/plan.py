@@ -5,9 +5,9 @@ The path is ancestors(target) minus what the learner knows, in topological order
 (spec/SCHEMA.md §4). Knowing a node is assumed to imply knowing its ancestors.
 
 Usage:
-  python3 tools/plan.py ts.heine-borel --viewpoint npov
-  python3 tools/plan.py ts.heine-borel --viewpoint classical --known a1.continuity,ns.least-upper-bound
-  python3 tools/plan.py ts.heine-borel --compare classical npov
+  python3 tools/plan.py a2.metric-continuity --viewpoint npov
+  python3 tools/plan.py a2.metric-continuity --viewpoint classical --known a1.continuity,ns.least-upper-bound
+  python3 tools/plan.py a2.metric-continuity --compare classical npov
 """
 from __future__ import annotations
 

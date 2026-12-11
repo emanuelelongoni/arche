@@ -1,0 +1,31 @@
+id: grp.pgroups.normal-abelian-subgroup-bound.proof-count-generator-images-along-an-invariant-chain
+kind: proof
+cluster: pgroups
+status: draft
+body: Choose a maximal normal abelian subgroup $A$ with $|A|=p^a$. Its centraliser is $A$ by [[grp.pgroups.maximal-normal-abelian-self-centralising]],
+  so $G/A$ is identified with the group of conjugation automorphisms of $A$ induced by $G$. Build a chain
+  $1=A_0<A_1<\cdots<A_a=A$ with $|A_i|=p^i$ and $A_i/A_{i-1}$ central in $G/A_{i-1}$. Given $A_{i-1}<A$,
+  the nontrivial normal subgroup $A/A_{i-1}$ meets the centre of $G/A_{i-1}$ nontrivially by [[grp.pgroups.normal-meets-centre]],
+  and the intersection contains a subgroup of order $p$ by [[grp.actions.cauchy]]. Its preimage gives
+  $A_i$. Choose $x_i\in A_i$ generating $A_i/A_{i-1}$. The $x_i$ generate $A$, and under conjugation each
+  $x_i$ must go into $x_i A_{i-1}$. Thus there are at most $\prod_{i=1}^a p^{i-1}=p^{a(a-1)/2}$ distinct
+  induced automorphisms. Hence $p^n=|A|\,|G/A|\le p^{a(a+1)/2}$.
+source:
+  path: migration/source/blueprint/grp.pgroups.yaml
+references:
+- grp.pgroups.maximal-normal-abelian-self-centralising
+- grp.pgroups.normal-meets-centre
+- grp.actions.cauchy
+proves: grp.pgroups.normal-abelian-subgroup-bound
+scope_review: reconciled
+requires:
+- atom: grp.pgroups.maximal-normal-abelian-self-centralising
+  capability: apply
+  reason: The kernel of conjugation on the maximal normal abelian subgroup is the subgroup itself.
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: Each nontrivial quotient of the abelian subgroup meets the centre of the corresponding ambient
+    quotient.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: An order-p subgroup of that intersection gives the next step.

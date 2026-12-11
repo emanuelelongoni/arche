@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.free.paths-in-the-tree]], [[grp.free.axis-of-a-cyclically-reduced-word]], [[grp.free.cyclically-reduced-word]].'
 - atom: grp.free.paths-in-the-tree
   citation: '[[grp.free.paths-in-the-tree]], [[grp.free.axis-of-a-cyclically-reduced-word]], [[grp.free.cyclically-reduced-word]].'
-legacy_target: grp.free.commuting-elements
+proves: grp.free.commuting-elements
+scope_review: reconciled
 references:
 - grp.free.axis-of-a-cyclically-reduced-word
 - grp.free.cyclically-reduced-word
@@ -33,3 +34,13 @@ annotations:
   - '[[grp.free.paths-in-the-tree]], [[grp.free.axis-of-a-cyclically-reduced-word]], [[grp.free.cyclically-reduced-word]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.cyclic-reduction-properties
+  capability: apply
+  reason: Conjugate the two commuting elements together to work with a cyclically reduced one.
+- atom: grp.free.paths-in-the-tree
+  capability: apply
+  reason: Use invariance of distance under left translation to preserve the minimum-displacement locus.
+- atom: grp.free.axis-of-a-cyclically-reduced-word
+  capability: apply
+  reason: Identify that locus as the axis and use its infinite cyclic translation subgroup.

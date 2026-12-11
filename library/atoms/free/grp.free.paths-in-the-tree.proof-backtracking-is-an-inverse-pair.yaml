@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.free.tree-of-reduced-words
   citation: '[[grp.free.tree-of-reduced-words]], [[grp.free.reduced-words]], [[grp.free.reduction-order]],
     [[grp.free.reduced-words-form-a-group]], [[grp.actions.action]].'
-legacy_target: grp.free.paths-in-the-tree
+proves: grp.free.paths-in-the-tree
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.free.reduced-words
@@ -47,3 +48,17 @@ annotations:
     [[grp.actions.action]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.tree-of-reduced-words
+  capability: apply
+  reason: Use that a letter reads the unique corresponding edge from the current vertex.
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: Interpret paths as products and cancel consecutive inverse letters in the group.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Identify the reduced word read by a non-backtracking walk with the reduced form of any other
+    walk to the same vertex.
+- atom: grp.free.reduction-order
+  capability: apply
+  reason: Lower-bound the length of any walk by the length of the reduced form of its label.

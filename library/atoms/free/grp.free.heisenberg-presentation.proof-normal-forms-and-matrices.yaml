@@ -42,7 +42,8 @@ cited_uses:
   citation: '[[grp.free.normal-form-set]], [[grp.free.presentation-recognition]], [[grp.zoo.heisenberg-p]].'
 - atom: grp.zoo.heisenberg-p
   citation: '[[grp.free.normal-form-set]], [[grp.free.presentation-recognition]], [[grp.zoo.heisenberg-p]].'
-legacy_target: grp.free.heisenberg-presentation
+proves: grp.free.heisenberg-presentation
+scope_review: reconciled
 references:
 - grp.free.normal-form-set
 - grp.free.presentation-recognition
@@ -54,3 +55,13 @@ annotations:
   packaging:
   - 'Direct: normal forms by sorting, with a count of inversions to see that the sorting stops, and a
     matrix model.'
+requires:
+- atom: grp.free.normal-form-set
+  capability: apply
+  reason: Use commuting relations and the central commutator to sort the letters into their three powers.
+- atom: grp.free.presentation-recognition
+  capability: apply
+  reason: Use the distinct matrix values of the sorted forms over the integers and residues.
+- atom: grp.zoo.heisenberg-p
+  capability: apply
+  reason: Recognise the model over the prime field as the named prime-order-parameter group.

@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.free.cyclically-reduced-word
   citation: '[[grp.free.core-graph]], statements 2, 3 and 4; [[grp.free.coset-graph]]; [[grp.free.cyclically-reduced-word]];
     [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.free.fg-normal-subgroup-finite-index
+proves: grp.free.fg-normal-subgroup-finite-index
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.free.core-graph
@@ -49,3 +50,18 @@ annotations:
     ([[grp.free.coset-graph]], statement 2), and it needs statement 2 of the theorem on the core to pass
     from "a circuit at the vertex" to "in the core", because the core is defined by walks from the base
     vertex.
+requires:
+- atom: grp.free.cyclically-reduced-word
+  capability: apply
+  reason: Choose a nonempty cyclically reduced conjugate of the original normal-subgroup element.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Keep the chosen conjugate and its further conjugates inside the normal subgroup.
+- atom: grp.free.coset-graph-properties
+  capability: apply
+  reason: Read the chosen word as a closed walk at every coset and interpret the number of vertices as
+    the index.
+- atom: grp.free.core-graph
+  capability: apply
+  reason: Put every vertex in the finite core and then identify the entire finite-index graph with that
+    core.

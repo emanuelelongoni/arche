@@ -52,7 +52,8 @@ cited_uses:
   citation: '[[grp.free.free-product-normal-form]] (statements 1 and 2), [[grp.free.basis-criterion]].'
 - atom: grp.free.free-product-normal-form
   citation: '[[grp.free.free-product-normal-form]] (statements 1 and 2), [[grp.free.basis-criterion]].'
-legacy_target: grp.free.free-product-contains-free-group
+proves: grp.free.free-product-contains-free-group
+scope_review: reconciled
 references:
 - grp.free.basis-criterion
 - grp.free.free-product-normal-form
@@ -64,3 +65,11 @@ annotations:
   packaging:
   - Induction on the number of factors, with a statement strengthened so that it can be carried along
     ([[tech.induct-on-word-length]]).
+requires:
+- atom: grp.free.free-product-reduced-sequences-form-group
+  capability: apply
+  reason: Track the merging or survival of syllables at each successive junction in a product.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: Once every nonempty reduced word in the chosen pair survives, identify the resulting subgroup
+    as free of rank two.

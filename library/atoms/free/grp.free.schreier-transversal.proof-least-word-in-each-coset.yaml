@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.free.reduced-words
   citation: '[[grp.cosets.coset]]; [[grp.free.reduced-words]]; the well-ordering theorem for uncountable
     alphabets.'
-legacy_target: grp.free.schreier-transversal
+proves: grp.free.shortest-schreier-transversal
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.free.reduced-words
@@ -34,3 +35,13 @@ annotations:
   - '[[grp.cosets.coset]]; [[grp.free.reduced-words]]; the well-ordering theorem for uncountable alphabets.'
   packaging:
   - Direct construction; closure under prefixes by contradiction with leastness.
+requires:
+- atom: grp.order.well-ordering-theorem
+  capability: apply
+  reason: Choose a well-order on the alphabet in arbitrary rank.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Use equality of right cosets after right multiplication by the last letter.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Compare word lengths and lexicographic order before and after the append-and-reduce step.

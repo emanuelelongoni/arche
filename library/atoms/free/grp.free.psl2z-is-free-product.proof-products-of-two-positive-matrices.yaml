@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Group a reduced sequence into pairs $s u$ and $s u^2$. These go to $\overline{T}$ and $\overline{L}$, and a product of matrices $T$ and $L$ has entries $\ge 0$ that add up to at least $3$. What is left over at the two ends is one of six small matrices, each of which has entries of both signs or is $\pm I$.
 
-  Statements 1 and 2 and the existence of $f$ are taken from Proof A. Call a matrix *non-negative* if all four entries are $\ge 0$.
+  Direct multiplication gives $S^2=U^3=-I$, so the assignments define the indicated homomorphism $f$. Write $T=S^{-1}U$ and $L=S^{-1}U^2$. Call a matrix *non-negative* if all four entries are $\ge 0$.
 
   *Products of $T$ and $L$.* For a non-negative matrix,
 
@@ -48,7 +48,8 @@ cited_uses:
 - atom: grp.homs.injective-iff-trivial-kernel
   citation: '[[grp.free.free-product-normal-form]] (statement 3), [[grp.homs.injective-iff-trivial-kernel]];
     statements 1 and 2 of the theorem.'
-legacy_target: grp.free.psl2z-is-free-product
+proves: grp.free.psl2z-cyclic-factor-map-injective
+scope_review: reconciled
 references:
 - grp.free.free-product-normal-form
 - grp.homs.injective-iff-trivial-kernel
@@ -58,3 +59,13 @@ annotations:
     1 and 2 of the theorem.'
   packaging:
   - Direct, with an induction on the number of factors for the non-negativity.
+requires:
+- atom: grp.free.free-product-reduced-sequence-universal-property
+  capability: apply
+  reason: Evaluate the possible alternating reduced sequences in the two cyclic factors.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: An integer matrix evaluates to the identity of the quotient exactly when it is a scalar sign.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Conclude injectivity from the matrix tests for all nonempty reduced sequences.

@@ -1,0 +1,24 @@
+id: grp.free.definitional-generator-substitution-kernel
+kind: statement
+cluster: free
+status: draft
+body: |-
+  Let $z\notin X$, let $w$ be a word in $X$, and let $\psi:F(X\cup\{z\})\to F(X)$ extend $z\mapsto\rho(w)$ and the identity on $X$. For every relator set $R$ in $X$, the kernel of $\psi$ followed by $F(X)\to\langle X\mid R\rangle$ is the normal closure of $R\cup\{z^{-1}w\}$. Thus the presentation after adjoining $z$ with this defining relator is isomorphic to the old one by $z\mapsto w$.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 158
+  last: 170
+references:
+- grp.free.presentation
+- grp.free.free-group
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The quotient maps use normal closures of the stated relators.
+- atom: grp.free.free-group
+  capability: read
+  reason: The substitution extends the indicated assignment of free symbols.
+relations:
+- relation: specialises
+  target: grp.free.tietze-moves-preserve-the-group
+  reason: This isolates the T3 defining-generator move and its explicit substitution kernel.

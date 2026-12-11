@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.solvable.derived-subgroup
   citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.solvable.derived-subgroup]],
     [[grp.homs.quotient-universal-property]].'
-legacy_target: grp.free.homs-out-of-a-presentation
+proves: grp.free.homs-out-of-a-presentation
+scope_review: reconciled
 references:
 - grp.foundations.check-on-generators
 - grp.free.von-dyck
@@ -45,3 +46,25 @@ annotations:
     [[grp.homs.quotient-universal-property]].'
   packaging:
   - Direct; statement 3 by mutually inverse homomorphisms.
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Identify permissible generator assignments, uniqueness, and which of the resulting homomorphisms
+    are surjective.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Regroup a word by its exponent sums in an abelian target and identify a group with commuting
+    generators as abelian.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Put the derived subgroup inside the kernel of every map to an abelian group.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the image of the projection with its quotient by the kernel.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Pass the homomorphism to the abelianisation.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Make the two maps from commuting-generator presentation and abelianisation inverse by checking
+    the generators.

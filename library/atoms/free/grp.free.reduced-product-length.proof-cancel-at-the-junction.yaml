@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.free.word-monoid]], [[grp.free.elementary-reduction]], and for statement 2 [[grp.free.reduced-words]].'
 - atom: grp.free.word-monoid
   citation: '[[grp.free.word-monoid]], [[grp.free.elementary-reduction]], and for statement 2 [[grp.free.reduced-words]].'
-legacy_target: grp.free.reduced-product-length
+proves: grp.free.reduced-product-length
+scope_review: reconciled
 references:
 - grp.free.elementary-reduction
 - grp.free.reduced-words
@@ -35,3 +36,14 @@ annotations:
   - '[[grp.free.word-monoid]], [[grp.free.elementary-reduction]], and for statement 2 [[grp.free.reduced-words]].'
   packaging:
   - Direct, with an extremal choice (the longest $c$) and a contradiction with that choice.
+requires:
+- atom: grp.free.word-monoid
+  capability: apply
+  reason: Use cancellation of concatenated words to fix the suffix and reverse its letters to compute
+    the inverse.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: Delete inverse pairs at the junction and prove maximality leaves no new cancellable pair.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Identify the resulting reduced word as the unique reduced form of the product.

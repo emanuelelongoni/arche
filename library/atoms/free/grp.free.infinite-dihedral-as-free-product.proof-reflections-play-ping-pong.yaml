@@ -36,7 +36,8 @@ cited_uses:
   citation: '[[grp.free.free-product-normal-form]] (statements 3 and 4: the induced homomorphisms, and
     the reduced sequences as the elements), [[grp.free.infinite-dihedral-presentation]] (only the group
     $D_\infty$ and its composition rules, not the presentation), [[grp.homs.injective-iff-trivial-kernel]].'
-legacy_target: grp.free.infinite-dihedral-as-free-product
+proves: grp.free.two-involutions-free-product-is-infinite-dihedral
+scope_review: reconciled
 references:
 - grp.free.free-product-normal-form
 - grp.free.infinite-dihedral-presentation
@@ -54,3 +55,16 @@ relations:
   target: grp.free.ping-pong-for-free-products
   reason: That proof is statement 2 of the lemma (the form with a point outside both sets) for the two
     reflections of the line, with A the negative numbers, B the numbers above 1/2 and the point 1/3.
+requires:
+- atom: grp.free.infinite-dihedral-presentation
+  capability: apply
+  reason: Compose the two reflections to obtain the integral translations and prove surjectivity.
+- atom: grp.free.free-product-reduced-sequence-universal-property
+  capability: apply
+  reason: Extend the assignments to permutations of the rationals and test on each nonempty reduced sequence.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Compose rational affine bijections and check their restriction to the integral action.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Conclude injectivity once every nonempty alternating word moves the chosen rational point.

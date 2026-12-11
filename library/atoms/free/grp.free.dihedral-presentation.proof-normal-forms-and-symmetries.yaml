@@ -9,7 +9,7 @@ body: |-
 
   *Statement 1.* Let $G = \langle r, s \mid r^n, s^2, srsr \rangle$. From $s^2 = e$ comes $s^{-1} = s$, and from $r^n = e$ comes $r^{-1} = r^{n-1}$, so inverse letters can be removed. From $s r s r = e$ we get $r s = s^{-1} r^{-1} = s\, r^{n-1}$: a factor $r s$ may be replaced by $s\, r^{n-1}$, and so a factor $r^k s$ by $s\, r^{(n-1)k}$. Take a word without inverse letters; we show by induction on the number of letters $s$ in it that it can be turned into $s^j r^k$ with $j \in \lbrace 0, 1 \rbrace$ and $0 \le k < n$. With no letter $s$ the word is $r^k$, and deleting copies of $r^n$ reduces $k$ below $n$. Otherwise the word is $r^k s\, u$, where $u$ has one letter $s$ fewer; replace $r^k s$ by $s\, r^{(n-1)k}$ to get $s\, u'$ with $u' = r^{(n-1)k} u$, which has as many letters $s$ as $u$. By induction $u'$ becomes $s^j r^l$ for some $j \in \lbrace 0, 1 \rbrace$ and $0 \le l < n$, so the word becomes $s^{j+1} r^l$, and if $j + 1 = 2$, deleting $s^2$ gives $r^l$. So these $2n$ words form a set of normal forms.
 
-  For the model, put $\varphi(r) = \rho$ and $\varphi(s) = \sigma$. If $n \ge 3$, $\rho^n = e$, $\sigma^2 = e$ and $\sigma \rho \sigma = \rho^{-1}$, so $\sigma\rho\sigma\rho = e$; and the $2n$ elements $\sigma^j \rho^k$ are different and are all of $D_n$ ([[grp.zoo.dn-normal-form]]). If $n = 1$ or $n = 2$, $D_n$ is the group $M_n$ of matrices of [[grp.zoo.dn]], with $\rho = R$ equal to $I$ or $-I$ and $\sigma = S$: then $R^n = I$, $S^2 = I$, and $R$ commutes with $S$ with $R^2 = I$, so $SRSR = S^2 R^2 = I$; and the $2n$ matrices $S^j R^k$ are the $2n$ elements of $M_n$ listed there. In every case the values of the $2n$ normal forms are different and $\rho, \sigma$ generate, so [[grp.free.presentation-recognition]] gives $G \cong D_n$ with $\bar r \mapsto \rho$, $\bar s \mapsto \sigma$.
+  For the model, put $\varphi(r) = \rho$ and $\varphi(s) = \sigma$. If $n \ge 3$, $\rho^n = e$, $\sigma^2 = e$ and $\sigma \rho \sigma = \rho^{-1}$, so $\sigma\rho\sigma\rho = e$; and the $2n$ elements $\sigma^j \rho^k$ are different and are all of $D_n$ ([[grp.products.dihedral-as-semidirect]]). If $n = 1$ or $n = 2$, $D_n$ is the group $M_n$ of matrices of [[grp.zoo.dn]], with $\rho = R$ equal to $I$ or $-I$ and $\sigma = S$: then $R^n = I$, $S^2 = I$, and $R$ commutes with $S$ with $R^2 = I$, so $SRSR = S^2 R^2 = I$; and the $2n$ matrices $S^j R^k$ are the $2n$ elements of $M_n$ listed there. In every case the values of the $2n$ normal forms are different and $\rho, \sigma$ generate, so [[grp.free.presentation-recognition]] gives $G \cong D_n$ with $\bar r \mapsto \rho$, $\bar s \mapsto \sigma$.
 
   *Statement 2.* Let $K = \langle u, v \mid u^2, v^2, (uv)^n \rangle$ and put $c = uv$. Then $v = u^{-1} c = u c$, using $u^{-1} = u$, so every word in $u, v$ can be rewritten as a word in $u, c$. The words $u$ and $c$ satisfy the relators of statement 1 with $c$ for $r$ and $u$ for $s$: $c^n = (uv)^n = e$, $u^2 = e$, and $u c u c = u\, uv\, u\, uv = v v = e$. So the argument of statement 1 turns every word into one of the $2n$ words $u^j c^k$, $j \in \lbrace 0, 1 \rbrace$, $0 \le k < n$, written out in $u$ and $v$ (with $c = uv$); these are normal forms for $K$. For the model put $\varphi(u) = \sigma$ and $\varphi(v) = \sigma\rho$. Then $\sigma^2 = e$; $(\sigma\rho)^2 = \sigma\rho\sigma\rho = e$ as just shown; and $\varphi(u)\varphi(v) = \sigma\sigma\rho = \rho$, so $(\varphi(u)\varphi(v))^n = \rho^n = e$. The value of $u^j c^k$ is $\sigma^j \rho^k$, and these $2n$ values are different and generate $D_n$. Recognition gives $K \cong D_n$, and $\bar u \bar v \mapsto \rho$, which has order $n$; an isomorphism keeps orders, so $\bar u \bar v$ has order $n$. $\blacksquare$
 source:
@@ -23,13 +23,26 @@ cited_uses:
   citation: '[[grp.free.presentation-recognition]], [[grp.zoo.dn]], [[grp.zoo.dn-normal-form]].'
 - atom: grp.zoo.dn-normal-form
   citation: '[[grp.free.presentation-recognition]], [[grp.zoo.dn]], [[grp.zoo.dn-normal-form]].'
-legacy_target: grp.free.dihedral-presentation
+proves: grp.free.dihedral-presentation
+scope_review: reconciled
 references:
-- grp.free.presentation-recognition
+- grp.free.normal-form-set
+- grp.products.dihedral-as-semidirect
 - grp.zoo.dn
-- grp.zoo.dn-normal-form
+- grp.free.presentation-recognition
 annotations:
   uses_note:
   - '[[grp.free.presentation-recognition]], [[grp.zoo.dn]], [[grp.zoo.dn-normal-form]].'
   packaging:
   - 'Direct: an upper bound by normal forms and a model, twice.'
+requires:
+- atom: grp.free.normal-form-set
+  capability: apply
+  reason: Move each reflection past a block of rotations and reduce the exponents with the relators.
+- atom: grp.products.dihedral-as-semidirect
+  capability: apply
+  reason: Use the dihedral structure and the small-degree cases to find the required distinct rotation-reflection
+    values.
+- atom: grp.free.presentation-recognition
+  capability: apply
+  reason: Identify each presented group once its model has all the stated distinct normal forms.

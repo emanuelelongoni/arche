@@ -47,7 +47,8 @@ cited_uses:
 - atom: grp.free.walks-in-a-tree
   citation: '[[grp.free.walks-in-a-tree]]; [[grp.free.orbit-subtree]] (for the existence of $D$); [[grp.free.basis-criterion]];
     [[grp.actions.orbit]].'
-legacy_target: grp.free.free-action-implies-free
+proves: grp.free.free-action-implies-free
+scope_review: reconciled
 references:
 - grp.actions.orbit
 - grp.free.basis-criterion
@@ -59,3 +60,15 @@ annotations:
     [[grp.actions.orbit]].'
   packaging:
   - Direct for statements 1 and 2 and for generation; contradiction for the absence of relations.
+requires:
+- atom: grp.free.free-action-on-a-tree
+  capability: apply
+  reason: Apply both freeness conditions to the vertex and edge comparisons and transport walks by graph
+    automorphisms.
+- atom: grp.free.walks-in-a-tree
+  capability: apply
+  reason: Join vertices within translates by geodesics, use uniqueness of the edges between translates
+    and exclude closed nonbacktracking walks.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: Use generation by neighbours and survival of reduced words to establish the free basis.

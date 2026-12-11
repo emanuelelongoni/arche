@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.homs.injective-iff-trivial-kernel
   citation: '[[grp.actions.action]], [[grp.free.universal-property]], [[grp.homs.injective-iff-trivial-kernel]],
     [[grp.free.basis-criterion]].'
-legacy_target: grp.free.ping-pong-on-generators
+proves: grp.free.ping-pong-on-generators
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.free.basis-criterion
@@ -48,3 +49,16 @@ annotations:
     [[grp.free.basis-criterion]].'
   packaging:
   - Direct, with a downward induction along the letters of the word ([[tech.play-ping-pong]]).
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Use the action of each letter and its formal inverse to follow a point through the word.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Use that adjacent letters in the formal word are never mutually inverse.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: Show that detecting all nonempty reduced words makes the specified letters a free basis.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Turn the moved-point test into injectivity of the induced map.

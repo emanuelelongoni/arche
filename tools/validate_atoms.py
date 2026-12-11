@@ -1,5 +1,7 @@
 """Validate the public atom catalogue, migration crosswalk and unresolved citation ledger."""
+import argparse
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -14,7 +16,7 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def check():
+def check(emit_lean_checks=False):
     validator = Draft202012Validator(read_json(ROOT / "schema/atom.schema.json"))
     catalog = {}
     for path in sorted((LIB / "atoms").glob("*/*.yaml")):
@@ -28,7 +30,8 @@ def check():
     missing = defaultdict(set)
     for key, atom in catalog.items():
         for field, targets in (("proves", {"statement"}), ("solves", {"problem"}),
-                               ("refutes", {"refuted-claim"}), ("object", {"object"})):
+                               ("refutes", {"refuted-claim"}), ("object", {"object"}),
+                               ("about", {"object"})):
             if field in atom and catalog[atom[field]]["kind"] not in targets:
                 raise ValueError(f"{key}: invalid {field} target")
         for field in ("compares", "source_proof_group"):
@@ -45,7 +48,10 @@ def check():
         if link:
             qualified = link["declaration"]
             path = ROOT / link["path"]
-            if qualified.rsplit(".", 1)[-1] not in path.read_text():
+            name = qualified.rsplit(".", 1)[-1]
+            if not re.fullmatch(r"[A-Za-z_][\w']*(?:\.[A-Za-z_][\w']*)*", qualified):
+                raise ValueError(f"{key}: invalid qualified Lean name {qualified}")
+            if name not in path.read_text():
                 raise ValueError(f"{key}: missing certificate declaration {qualified}")
 
         preceding = set()
@@ -56,9 +62,41 @@ def check():
                 raise ValueError(f"{key}: invalid technique occurrence")
             preceding.add(step["id"])
 
+    relation_types = {"uses", "specialises", "generalises", "equivalent-to", "contrasts-with",
+                      "same-idea-as", "illuminates", "implies-in-context",
+                      "confusable-with", "catalogue-instance", "example-of", "non-example-of"}
+    technique_edges = set()
     for relation in read_json(LIB / "relations.json"):
+        if relation["relation"] not in relation_types:
+            raise ValueError(f"Unknown relation type {relation}")
         if not relation["reason"] or any(relation[side] not in catalog for side in ("source", "target")):
             raise ValueError(f"Unresolved relation {relation}")
+        if relation["relation"] in {"example-of", "non-example-of"}:
+            if catalog[relation["source"]]["kind"] not in {"object", "example", "witness"} or catalog[relation["target"]]["kind"] != "definition":
+                raise ValueError(f"Invalid definitional example {relation}")
+        if relation["relation"] in {"confusable-with", "catalogue-instance"}:
+            technique_edges.add((relation["source"], relation["relation"], relation["target"]))
+            if catalog[relation["source"]]["kind"] != "technique":
+                raise ValueError(f"Invalid technique source {relation}")
+        if relation["relation"] == "confusable-with" and catalog[relation["target"]]["kind"] != "technique":
+            raise ValueError(f"Invalid technique neighbour {relation}")
+    expected_edges = set()
+    pending_techniques = set()
+    for key, atom in catalog.items():
+        if atom["kind"] != "technique":
+            continue
+        for field, role in (("near", "confusable-with"), ("instances", "catalogue-instance")):
+            for target in atom.get("details", {}).get(field, []):
+                if target in catalog:
+                    expected_edges.add((key, role, target))
+                else:
+                    pending_techniques.add((key, field, target))
+    pending_records = read_json(LIB / "migration/pending-technique-links.json")
+    if technique_edges != expected_edges or pending_techniques != {
+        (r["technique"], r["field"], r["source_target"]) for r in pending_records
+    }:
+        raise ValueError("Technique relations or pending ledger differ from the catalogue")
+
     ledger = read_json(LIB / "migration/pending-references.json")
     if dict(missing) != {key: set(values) for key, values in ledger.items()}:
         raise ValueError("Unresolved citation ledger differs from atom references")
@@ -71,8 +109,15 @@ def check():
     for key, ids in crosswalk.items():
         if not ids or any(i not in catalog for i in ids):
             raise ValueError(f"{key}: invalid crosswalk")
-    print(f"{len(catalog)} atoms, {len(markers)} source markers, {len(missing)} unresolved citation targets")
+    if emit_lean_checks:
+        print("import Arche")
+        for declaration in sorted({a["lean"]["declaration"] for a in catalog.values() if "lean" in a}):
+            print(f"#check {declaration}")
+    else:
+        print(f"{len(catalog)} atoms, {len(markers)} source markers, {len(missing)} unresolved citation targets")
 
 
 if __name__ == "__main__":
-    check()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lean-checks", action="store_true", help="emit Lean checks for curated atom declarations")
+    check(parser.parse_args().lean_checks)

@@ -11,6 +11,8 @@ Author mathematical content under `atoms/<cluster>/<id>.yaml`. The ID survives a
 - `legacy_target` records a source proof marker whose exact conclusion still needs reconciliation. `source_proof_group` preserves candidate arguments from the same source discussion. Only `compares` asserts a curated comparison.
 - [Relations](relations.json) carry their direction, endpoints and reason. [Cluster records](clusters/) preserve the blueprint scope and the original coverage assignments. A blueprint ID may resolve to several atoms via the [crosswalk](migration/crosswalk.json).
 
+The [technique families](clusters/techniques.json) index moves in the seed registry. Follow `confusable-with` to compare neighbouring moves and `catalogue-instance` to find uses nominated by the author. A nominated instance can point to an entire theorem discussion. A technique attached to a proof step identifies the specific move in that argument. Unresolved catalogue entries are in the [technique link ledger](migration/pending-technique-links.json).
+
 ## Worked paths through the data
 
 1. Start at the [coset bijection](atoms/actions/grp.actions.orbit-stabiliser-bijection.yaml). Its [proof](atoms/actions/grp.actions.orbit-stabiliser.proof-coset-bijection.yaml) uses the transporter lemma and the coset equality criterion. Applying cardinality gives the [index formula](atoms/actions/grp.actions.orbit-stabiliser-index.yaml). Counting finite fibres directly yields a second proof of the [finite count](atoms/actions/grp.actions.orbit-stabiliser-finite-count.yaml).

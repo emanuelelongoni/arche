@@ -1,0 +1,14 @@
+id: grp.actions.induced-actions
+kind: statement
+cluster: actions
+status: draft
+body: A left action of G on X gives left actions on its subsets by gS={gx:x∈S}, on k-element subsets by
+  restriction, and on k-tuples by acting coordinatewise. For any set Y the formula (gf)(x)=f(g⁻¹x) defines
+  a left action on functions from X to Y.
+source:
+  path: migration/source/blueprint/grp.actions.yaml
+references: []
+requires:
+- atom: grp.actions.action
+  reason: All four actions use the permutations of X supplied by the initial group action.
+  capability: read

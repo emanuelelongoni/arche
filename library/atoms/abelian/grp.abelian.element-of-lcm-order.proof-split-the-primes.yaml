@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]].'
 - atom: grp.foundations.order-of-power
   citation: '[[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]].'
-legacy_target: grp.abelian.element-of-lcm-order
+proves: grp.abelian.element-of-lcm-order
+scope_review: reconciled
 references:
 - grp.foundations.commuting-coprime-orders
 - grp.foundations.order-of-power
@@ -28,3 +29,11 @@ annotations:
   - '[[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]].'
   packaging:
   - 'Direct: an explicit element.'
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Taking the powers of a and b extracts the selected prime parts of their orders.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The extracted elements commute and have coprime orders, so the order of their product is the
+    product of those orders.

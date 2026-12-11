@@ -23,7 +23,8 @@ cited_uses:
   citation: The notation paragraph on direct sums. In "(i) implies (iii)" one generator is chosen for
     every summand at once; for an infinite family this is an instance of the axiom of choice ([[grp.order.axiom-of-choice]]).
     Not Zorn's lemma.
-legacy_target: grp.abelian.sum-of-cyclic-groups
+proves: grp.abelian.cyclic-sum-criteria
+scope_review: reconciled
 references:
 - grp.order.axiom-of-choice
 annotations:
@@ -33,3 +34,7 @@ annotations:
     Not Zorn's lemma.
   packaging:
   - Direct; a cycle of four implications.
+requires:
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: A generator can be chosen in each nonzero cyclic summand when the family is arbitrary.

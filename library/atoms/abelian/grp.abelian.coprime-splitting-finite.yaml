@@ -1,0 +1,21 @@
+id: grp.abelian.coprime-splitting-finite
+kind: statement
+cluster: abelian
+status: draft
+body: Let $A$ be a finite abelian group and let $m$ and $n$ be coprime positive integers such that $a^{mn}
+  = e$ for every $a \in A$. Write $A[k]$ for the subgroup of elements killed by $k$ and $A^k$ for the
+  subgroup of $k$-th powers. Then $A$ is the internal direct product of $A[m]$ and $A[n]$, with $A[m]
+  = A^n$ and $A[n] = A^m$. If $|A| = mn$, then $|A[m]| = m$ and $|A[n]| = n$.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 129
+  last: 135
+references: []
+relations:
+- relation: specialises
+  target: grp.abelian.coprime-splitting
+  reason: Counting establishes these structural and size conclusions when the group is finite.
+requires:
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The theorem uses the kernel and image subgroups of power maps.

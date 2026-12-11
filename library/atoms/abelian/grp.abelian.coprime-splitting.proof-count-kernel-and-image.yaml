@@ -15,7 +15,7 @@ body: |-
 
   $$|A| = |A[m]| \cdot |A^m| \le |A[m]| \cdot |A[n]| = |A[m] A[n]| \le |A| .$$
 
-  So equality holds throughout: $A[m] A[n] = A$, which with the trivial intersection gives part 1 by [[grp.products.internal-direct-product]]; and $|A^m| = |A[n]|$, which with $A^m \subseteq A[n]$ gives $A^m = A[n]$. Exchanging $m$ and $n$ gives $A^n = A[m]$, which is part 2. Part 3 is proved from part 1 as in Proof A. $\blacksquare$
+  So equality holds throughout: $A[m] A[n] = A$, which with the trivial intersection gives part 1 by [[grp.products.internal-direct-product]]; and $|A^m| = |A[n]|$, which with $A^m \subseteq A[n]$ gives $A^m = A[n]$. Exchanging $m$ and $n$ gives $A^n = A[m]$, which is part 2. If $|A| = mn$, the internal product gives $|A[m]|\,|A[n]| = mn$. Every element of $A[m]$ is killed by $m$, so every prime dividing $|A[m]|$ divides $m$ by [[grp.abelian.order-divides-power-of-exponent]], applied to the list of all elements. Therefore $|A[m]|$ divides $m$, since it divides $mn$ and is coprime to $n$. Similarly $|A[n]|$ divides $n$. Their product is $mn$, so $|A[m]| = m$ and $|A[n]| = n$. $\blacksquare$
 source:
   path: lessons/groups/abelian/04-primary-decomposition.md
   first: 205
@@ -25,8 +25,10 @@ cited_uses:
   citation: '[[grp.abelian.power-and-torsion-subgroups]], [[grp.products.internal-direct-product]].'
 - atom: grp.products.internal-direct-product
   citation: '[[grp.abelian.power-and-torsion-subgroups]], [[grp.products.internal-direct-product]].'
-legacy_target: grp.abelian.coprime-splitting
+proves: grp.abelian.coprime-splitting-finite
+scope_review: reconciled
 references:
+- grp.abelian.order-divides-power-of-exponent
 - grp.abelian.power-and-torsion-subgroups
 - grp.products.internal-direct-product
 annotations:
@@ -34,3 +36,16 @@ annotations:
   - '[[grp.abelian.power-and-torsion-subgroups]], [[grp.products.internal-direct-product]].'
   packaging:
   - 'Direct: an inequality squeezed into an equality.'
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: An element killed by two coprime integers must be the identity.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: Kernel and image sizes give the bounds that force the product to cover the finite group.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The covering property and trivial intersection give the internal direct product.
+- atom: grp.abelian.order-divides-power-of-exponent
+  capability: apply
+  reason: The exponent bounds which primes can divide the size of each factor.

@@ -30,7 +30,8 @@ cited_uses:
   citation: '[[grp.abelian.free-abelian-group]] (the equivalent form), [[grp.foundations.generated-subgroup]].'
 - atom: grp.foundations.generated-subgroup
   citation: '[[grp.abelian.free-abelian-group]] (the equivalent form), [[grp.foundations.generated-subgroup]].'
-legacy_target: grp.abelian.free-abelian-universal-property
+proves: grp.abelian.free-abelian-universal-property
+scope_review: reconciled
 references:
 - grp.abelian.free-abelian-group
 - grp.abelian.product-of-cyclics-covers
@@ -41,3 +42,13 @@ annotations:
   - '[[grp.abelian.free-abelian-group]] (the equivalent form), [[grp.foundations.generated-subgroup]].'
   packaging:
   - Direct construction, then uniqueness by agreement on a generating set.
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: Unique finite-support coordinates define and uniquely determine the map on an arbitrary basis.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Any homomorphism extending the basis map must respect integer linear combinations.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Maps agreeing on a generating basis agree on the whole group.

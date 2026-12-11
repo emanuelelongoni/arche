@@ -22,7 +22,8 @@ cited_uses:
   citation: '[[grp.abelian.aligned-bases]] (Proof B only), [[grp.abelian.rank-well-defined]].'
 - atom: grp.abelian.rank-well-defined
   citation: '[[grp.abelian.aligned-bases]] (Proof B only), [[grp.abelian.rank-well-defined]].'
-legacy_target: grp.abelian.subgroups-of-free-abelian
+proves: grp.abelian.subgroups-of-free-abelian
+scope_review: reconciled
 references:
 - grp.abelian.aligned-bases
 - grp.abelian.product-of-cyclics-covers
@@ -32,3 +33,11 @@ annotations:
   - '[[grp.abelian.aligned-bases]] (Proof B only), [[grp.abelian.rank-well-defined]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.abelian.aligned-bases
+  capability: apply
+  reason: The aligned-basis theorem yields a basis of the subgroup consisting of multiples of some ambient
+    basis vectors.
+- atom: grp.abelian.rank-well-defined
+  capability: apply
+  reason: The number of vectors in this basis is the rank of the subgroup.

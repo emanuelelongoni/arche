@@ -85,7 +85,8 @@ cited_uses:
     [[grp.order.basis-exists]]. Part 2 rests on Zorn''s lemma three times over: through the summand theorem
     and through the two bases. Part 3 uses that a vector space with a finite basis of $r$ elements has
     no basis of another size, and no choice beyond picking one element in each summand.'
-legacy_target: grp.abelian.divisible-structure
+proves: grp.abelian.divisible-structure
+scope_review: reconciled
 references:
 - grp.abelian.divisible-closure
 - grp.abelian.divisible-p-group-is-sum-of-prufer-groups
@@ -109,3 +110,26 @@ annotations:
   packaging:
   - Direct. The techniques are [[tech.argue-one-prime-at-a-time]], [[tech.do-linear-algebra-over-fp]]
     and, for part 3, [[tech.distinguish-by-an-invariant]].
+requires:
+- atom: grp.abelian.torsion-subgroup-properties
+  capability: apply
+  reason: The quotient by torsion is torsion-free.
+- atom: grp.abelian.torsion-primary-decomposition
+  capability: apply
+  reason: Torsion in a divisible group is divisible, and its primary factors are divisible.
+- atom: grp.abelian.divisible-subgroup-is-summand
+  capability: apply
+  reason: The divisible torsion subgroup splits from a complement isomorphic to the quotient.
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: The quotient by torsion and direct sums of divisible groups are divisible.
+- atom: grp.abelian.torsion-free-divisible-is-rational-vector-space
+  capability: apply
+  reason: The torsion-free summand decomposes according to its rational basis.
+- atom: grp.abelian.divisible-p-group-is-sum-of-prufer-groups
+  capability: apply
+  reason: The divisible primary summands decompose into Prüfer groups indexed by bases of their p-torsion.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: Each relevant Prüfer group contributes one dimension to the p-torsion and no dimension to the
+    torsion-free quotient.

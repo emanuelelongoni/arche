@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.abelian.torsion-subgroup
   citation: '[[grp.abelian.torsion-subgroup]] (part 4), [[grp.abelian.rank-well-defined]], [[grp.abelian.invariant-factors]],
     [[grp.abelian.finitely-generated-structure]].'
-legacy_target: grp.abelian.finitely-generated-invariants-unique
+proves: grp.abelian.finitely-generated-invariants-unique
+scope_review: reconciled
 references:
 - grp.abelian.finitely-generated-structure
 - grp.abelian.invariant-factors
@@ -39,3 +40,14 @@ annotations:
     [[grp.abelian.finitely-generated-structure]].'
   packaging:
   - 'Direct: split the comparison in two and quote two earlier uniqueness theorems.'
+requires:
+- atom: grp.abelian.torsion-subgroup-properties
+  capability: apply
+  reason: An isomorphism identifies the torsion subgroups and induces an isomorphism of the torsion-free
+    quotients.
+- atom: grp.abelian.rank-well-defined
+  capability: apply
+  reason: The torsion-free quotients have a uniquely determined free abelian rank.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: The cyclic divisor chain of each finite torsion subgroup is unique.

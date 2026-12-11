@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
-legacy_target: grp.abelian.power-and-torsion-subgroups
+proves: grp.abelian.power-and-torsion-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.homs.first-isomorphism
@@ -26,3 +27,16 @@ annotations:
   - '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Commutativity and the power law make taking n-th powers a homomorphism.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The kernel and image are the two subgroups in the statement.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient by the kernel is isomorphic to the image.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: For finite groups, the number of kernel cosets times the kernel order is the group order.

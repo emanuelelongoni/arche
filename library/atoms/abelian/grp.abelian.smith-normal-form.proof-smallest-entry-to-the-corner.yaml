@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.abelian.relation-matrix
   citation: '[[grp.abelian.relation-matrix]] (parts 3 and 5), the division algorithm in $\mathbb{Z}$,
     and the fact of linear algebra that $PAQ$ has the rank of $A$, for the last sentence of the theorem.'
-legacy_target: grp.abelian.smith-normal-form
+proves: grp.abelian.smith-normal-form
+scope_review: reconciled
 references:
 - grp.abelian.relation-matrix
 annotations:
@@ -46,3 +47,8 @@ annotations:
   packaging:
   - Induction on the number of rows, with an extremal choice (the least non-zero entry over all equivalent
     matrices) at each step.
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: apply
+  reason: Elementary integer matrix operations are invertible and a Smith form has a positive diagonal
+    divisor chain.

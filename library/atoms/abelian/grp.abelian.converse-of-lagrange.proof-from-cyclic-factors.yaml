@@ -28,7 +28,8 @@ cited_uses:
   citation: '[[grp.abelian.invariant-factors]] or [[grp.abelian.finite-structure]] (existence only), [[grp.foundations.subgroups-of-cyclic]].'
 - atom: grp.foundations.subgroups-of-cyclic
   citation: '[[grp.abelian.invariant-factors]] or [[grp.abelian.finite-structure]] (existence only), [[grp.foundations.subgroups-of-cyclic]].'
-legacy_target: grp.abelian.converse-of-lagrange
+proves: grp.abelian.converse-of-lagrange
+scope_review: reconciled
 references:
 - grp.abelian.converse-of-lagrange.proof-one-prime-at-a-time
 - grp.abelian.finite-structure
@@ -42,3 +43,13 @@ annotations:
   - '[[grp.abelian.invariant-factors]] or [[grp.abelian.finite-structure]] (existence only), [[grp.foundations.subgroups-of-cyclic]].'
   packaging:
   - Direct, with an induction on the number of factors, starting at none, for the arithmetic.
+requires:
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: Decompose the group as a product of cyclic groups of prime-power order.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: In each factor choose a subgroup of the prescribed divisor of the factor order.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: The selected factor subgroups multiply to a subgroup of order the product of their orders.

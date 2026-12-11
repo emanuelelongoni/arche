@@ -39,7 +39,8 @@ cited_uses:
   citation: '[[grp.abelian.p-group-product-of-cyclics]] (part 2), [[grp.abelian.size-of-killed-subgroup]].'
 - atom: grp.abelian.size-of-killed-subgroup
   citation: '[[grp.abelian.p-group-product-of-cyclics]] (part 2), [[grp.abelian.size-of-killed-subgroup]].'
-legacy_target: grp.abelian.product-of-all-elements-sharp
+proves: grp.abelian.product-of-all-elements-sharp
+scope_review: reconciled
 references:
 - grp.abelian.p-group-product-of-cyclics
 - grp.abelian.size-of-killed-subgroup
@@ -48,3 +49,10 @@ annotations:
   - '[[grp.abelian.p-group-product-of-cyclics]] (part 2), [[grp.abelian.size-of-killed-subgroup]].'
   packaging:
   - Direct computation, by cases on the parity of $n_i$ and of $M_i$.
+requires:
+- atom: grp.abelian.p-group-product-of-cyclics
+  capability: apply
+  reason: Every finite abelian group can be written as a product of cyclic factors.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: Each even cyclic factor contributes a factor of two to the size of the subgroup killed by two.

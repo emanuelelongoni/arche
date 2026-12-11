@@ -52,7 +52,8 @@ cited_uses:
     ([[grp.order.zorn]]) in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]];
     [[grp.foundations.subgroups-of-cyclic]]; the definition [[grp.abelian.divisible-group]], used once,
     in Step 3, and only for a prime.'
-legacy_target: grp.abelian.divisible-subgroup-is-summand
+proves: grp.abelian.divisible-subgroup-is-summand
+scope_review: reconciled
 references:
 - grp.abelian.divisible-group
 - grp.foundations.subgroups-of-cyclic
@@ -69,3 +70,19 @@ annotations:
   packaging:
   - A maximal object, then contradiction. The techniques are [[tech.take-a-maximal-object-by-zorn]] and,
     in Step 4, [[tech.bezout-on-exponents]].
+requires:
+- atom: grp.abelian.divisible-group
+  capability: apply
+  reason: The subgroup can divide a multiple arising from any proposed new generator of the disjoint subgroup.
+- atom: grp.order.inductive-properties-of-subgroups
+  capability: apply
+  reason: Disjointness from D is preserved under unions of ascending chains.
+- atom: grp.order.zorn
+  capability: apply
+  reason: There is a maximal subgroup containing K and meeting D only in zero.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: A covering sum with trivial intersection gives complementary subgroups.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: A complement maps bijectively to the quotient by D under the natural projection.

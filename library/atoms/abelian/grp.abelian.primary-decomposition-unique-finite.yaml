@@ -1,0 +1,21 @@
+id: grp.abelian.primary-decomposition-unique-finite
+kind: statement
+cluster: abelian
+status: draft
+body: Let $A$ be a finite abelian group and suppose $A$ is the internal direct product of nontrivial subgroups
+  $B_1,\dots,B_k$, where $|B_j|$ is a power of $r_j$ for distinct primes $r_j$. Then the $r_j$ are exactly
+  the primes dividing $|A|$, and $B_j$ is the $r_j$-primary subgroup of $A$ for each $j$.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 146
+  last: 154
+references: []
+relations:
+- relation: specialises
+  target: grp.abelian.primary-decomposition-unique
+  reason: A finite primary factor has order a power of its prime, so each element has power-of-that-prime
+    order.
+requires:
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The conclusion identifies each factor as a subgroup determined by its element orders.

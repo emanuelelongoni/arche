@@ -1,0 +1,20 @@
+id: grp.abelian.square-row-subgroup-index
+kind: statement
+cluster: abelian
+status: draft
+body: For an $n \times n$ integer matrix $A$, write $R(A)$ for the subgroup of $\mathbb{Z}^n$ generated
+  by its rows. The quotient $\mathbb{Z}^n/R(A)$ is finite exactly when $\det A \ne 0$. In that case its
+  order is $|\det A|$.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 204
+  last: 212
+references: []
+relations:
+- relation: specialises
+  target: grp.abelian.index-is-determinant
+  reason: A square matrix has full column rank exactly when its determinant is nonzero.
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: The row subgroup consists of integer linear combinations of the rows.

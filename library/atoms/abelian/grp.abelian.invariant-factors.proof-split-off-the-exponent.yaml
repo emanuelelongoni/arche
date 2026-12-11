@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of parts 1, 2 and 4: split off an element whose order is the exponent, and peel off the smallest factor.**
+  **Proof of the invariant factor chain by splitting off the exponent and peeling off the smallest factor.**
 
   *Idea.* For existence, take an element $u$ whose order is the exponent. By induction the quotient $G / \langle u \rangle$ has the required form; lift its cyclic generators to elements of the same orders, which the lemma allows, and they generate a complement to $\langle u \rangle$. For uniqueness, read the number of factors and the smallest factor $d_1$ off the sizes $|G[n]|$, then pass to $G^{d_1}$, whose invariant factors are the $d_i / d_1$, and induct.
 
@@ -13,7 +13,7 @@ body: |-
 
   The expression is unique once $0 \le a_i < d_i$ and $0 \le t < E$. Suppose $c_1^{a_1} \cdots c_s^{a_s} u^t = c_1^{b_1} \cdots c_s^{b_s} u^{w}$ with exponents in those ranges. Passing to cosets, $q_1^{a_1} \cdots q_s^{a_s} = q_1^{b_1} \cdots q_s^{b_s}$, and since $Q$ is the internal direct product of the $\langle q_i \rangle$, $q_i^{a_i} = q_i^{b_i}$ for each $i$; as $|q_i| = d_i$ and $|a_i - b_i| < d_i$, $a_i = b_i$. Cancelling, $u^t = u^w$, and $t = w$ because $|u| = E$. The elements of $\langle c_i \rangle$ are the $c_i^{a}$ with $0 \le a < d_i$, and those of $\langle u \rangle$ the $u^t$ with $0 \le t < E$, so this says that every element of $G$ is in exactly one way a product of one element from each of $\langle c_1 \rangle, \dots, \langle c_s \rangle, \langle u \rangle$.
 
-  So $G$ is the internal direct product of cyclic subgroups of orders $d_1, \dots, d_s, E$, and $d_s \mid E$. If $s = 0$ the list is $(E)$, with $E > 1$; otherwise $d_1 > 1$. Either way the orders form a divisor chain. Its product $d_1 \cdots d_s E$ is $|G|$, because an internal direct product is in bijection with the external product of its factors ([[grp.products.internal-product-of-many]]), and its last term is $E = \exp(G)$. By the uniqueness proved next, this chain is the chain of $G$, which gives part 4.
+  So $G$ is the internal direct product of cyclic subgroups of orders $d_1, \dots, d_s, E$, and $d_s \mid E$. If $s = 0$ the list is $(E)$, with $E > 1$; otherwise $d_1 > 1$. Either way the orders form a divisor chain. Its product $d_1 \cdots d_s E$ is $|G|$, because an internal direct product is in bijection with the external product of its factors ([[grp.products.internal-product-of-many]]), and its last term is $E = \exp(G)$. The uniqueness argument shows that these product and exponent formulas hold for every divisor chain for $G$.
 
   *Uniqueness, by strong induction on $|G|$.* Let $G$ be the internal direct product of cyclic subgroups $Z_1, \dots, Z_r$ with $|Z_i| = d_i$ forming a divisor chain. By [[grp.abelian.size-of-killed-subgroup]], for every positive integer $n$,
 
@@ -26,7 +26,7 @@ body: |-
 
   Both are defined from $G$ alone. Now suppose $G$ is also the internal direct product of cyclic subgroups $Z'_1, \dots, Z'_s$ whose orders $d'_1, \dots, d'_s$ form a divisor chain. If $G$ is trivial, $r = s = 0$, since a non-trivial factor would make $G$ non-trivial. Otherwise the two bullet points, applied to both decompositions, give $s = r$ and $d'_1 = d_1$. By [[grp.abelian.size-of-killed-subgroup]] again, $G^{d_1}$ is the internal direct product of the subgroups $Z_i^{d_1}$, and $Z_i^{d_1}$ is cyclic of order $d_i / \gcd(d_1, d_i) = d_i / d_1$. Dropping the trivial ones, $G^{d_1}$ is the internal direct product of cyclic subgroups whose orders $d_i / d_1$, for the $i$ with $d_i > d_1$, form a divisor chain; likewise with the $d'_i$. Since $|G^{d_1}| = |G| / d_1^r < |G|$, the induction hypothesis says these two chains are equal. So the same number of the $d_i$ and of the $d'_i$ exceed $d_1$, those agree, and all the others equal $d_1$. Hence $d'_i = d_i$ for every $i$.
 
-  If $G \cong C_{d'_1} \times \cdots \times C_{d'_s}$, an isomorphism carries the coordinate subgroups to cyclic subgroups of $G$ of which $G$ is the internal direct product, so the argument applies. Part 3 is not proved again here: given parts 1 and 2, it is the second half of Proof A. $\blacksquare$
+  If $G \cong C_{d'_1} \times \cdots \times C_{d'_s}$, an isomorphism carries the coordinate subgroups to cyclic subgroups of $G$ of which $G$ is the internal direct product, so the argument applies. $\blacksquare$
 source:
   path: lessons/groups/abelian/07-invariant-factors.md
   first: 211
@@ -60,7 +60,8 @@ cited_uses:
   citation: '[[grp.abelian.exponent]] (by one of the two proofs in [[lesson.grp.abelian.exponent]], not
     by [[grp.abelian.exponent.proof-from-invariant-factors]] below, which rests on Proof A), [[grp.abelian.lift-cosets-mod-exponent-element]],
     [[grp.abelian.size-of-killed-subgroup]], [[grp.cosets.quotient-group]], [[grp.products.internal-product-of-many]].'
-legacy_target: grp.abelian.invariant-factors
+proves: grp.abelian.invariant-factor-chain
+scope_review: reconciled
 references:
 - grp.abelian.exponent
 - grp.abelian.exponent.proof-from-invariant-factors
@@ -77,3 +78,25 @@ annotations:
   packaging:
   - 'Two strong inductions on $|G|$: existence through the quotient $G / \langle u \rangle$, uniqueness
     through the subgroup $G^{d_1}$.'
+requires:
+- atom: grp.abelian.exponent
+  capability: apply
+  reason: The exponent theorem gives an element of order the exponent before invariant factors are known.
+- atom: grp.abelian.maximal-order-and-exponent
+  capability: apply
+  reason: Finiteness gives finite exponent.
+- atom: grp.abelian.lift-cosets-mod-exponent-element
+  capability: apply
+  reason: Every chosen cyclic generator of the quotient has a lift of the same order, dividing the exponent.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: Sizes of the killed subgroups recover the number of factors and their smallest order.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: A quotient by the exponent cyclic subgroup is smaller and induction supplies its divisor chain.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Raising each cyclic factor to the smallest factor order divides its order by that smallest factor.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: The lifted generators and the chosen cyclic factor give unique component expressions.

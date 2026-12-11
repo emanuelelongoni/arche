@@ -1,0 +1,20 @@
+id: grp.abelian.double-annihilator
+kind: statement
+cluster: abelian
+status: draft
+body: In a finite abelian group $G$, write $H^\perp$ for the characters that are trivial on the subgroup
+  $H$, and $X_\perp$ for the elements on which all the characters of the subgroup $X$ of $\widehat G$
+  are trivial. Then $(H^\perp)_\perp=H$ and $(X_\perp)^\perp=X$.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 259
+  last: 268
+references: []
+relations:
+- relation: specialises
+  target: grp.abelian.annihilator-correspondence
+  reason: The two double-annihilator identities are the inverse-map claims in the annihilator correspondence.
+requires:
+- atom: grp.abelian.character
+  capability: read
+  reason: The two annihilators use evaluation of a character on group elements.

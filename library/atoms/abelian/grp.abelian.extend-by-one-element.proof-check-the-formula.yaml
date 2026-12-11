@@ -23,7 +23,8 @@ source:
 cited_uses:
 - atom: grp.foundations.subgroups-of-cyclic
   citation: '[[grp.foundations.subgroups-of-cyclic]]. Not Zorn''s lemma, nor any form of choice.'
-legacy_target: grp.abelian.extend-by-one-element
+proves: grp.abelian.extend-by-one-element
+scope_review: reconciled
 references:
 - grp.foundations.subgroups-of-cyclic
 - tech.check-well-definedness
@@ -33,3 +34,11 @@ annotations:
   - '[[grp.foundations.subgroups-of-cyclic]]. Not Zorn''s lemma, nor any form of choice.'
   packaging:
   - Direct; the technique is [[tech.check-well-definedness]], and the lemma is the single step of [[tech.extend-a-homomorphism-one-element-at-a-time]].
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: The exponents taking the new element into the old subgroup are integer multiples of one generator.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Faithfulness to integer multiples forces the chosen image of the new element to satisfy the
+    stated equation.

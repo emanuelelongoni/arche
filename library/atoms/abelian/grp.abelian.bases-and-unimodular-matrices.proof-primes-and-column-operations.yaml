@@ -27,7 +27,8 @@ cited_uses:
     with independent columns has non-zero determinant and conversely, that a square matrix with linearly
     dependent rows has determinant $0$, and that the determinant of a triangular matrix is the product
     of its diagonal; the division algorithm in $\mathbb{Z}$.'
-legacy_target: grp.abelian.bases-and-unimodular-matrices
+proves: grp.abelian.bases-and-unimodular-matrices
+scope_review: reconciled
 references:
 - grp.abelian.rank-well-defined
 - tech.do-linear-algebra-over-fp
@@ -41,3 +42,10 @@ annotations:
     the division algorithm in $\mathbb{Z}$.'
   packaging:
   - '"Only if" direct, one prime at a time; "if" by an algorithm, then downward induction on $j$.'
+requires:
+- atom: grp.abelian.rank-well-defined
+  capability: apply
+  reason: A basis must have exactly n columns before determinant operations are applied.
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: The columns of a basis generate every integer vector, so their residues span modulo every prime.

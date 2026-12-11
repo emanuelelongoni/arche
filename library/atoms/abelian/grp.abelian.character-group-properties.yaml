@@ -1,0 +1,23 @@
+id: grp.abelian.character-group-properties
+kind: statement
+cluster: abelian
+status: draft
+body: For any group $G$, its characters $G \to \mathbb{C}^\times$ form an abelian group under pointwise
+  multiplication. Its identity is the trivial character and its inverse is evaluated pointwise. If $g$
+  has order $n$, then $\chi(g)$ is an $n$-th root of unity, with modulus one and $\overline{\chi(g)}=\chi(g)^{-1}=\chi(g^{-1})$.
+  When $G$ is finite, all character values are $|G|$-th roots of unity. For any positive integer $n$,
+  $\chi^n=1$ exactly when $\chi(g^n)=1$ for every $g\in G$. In an abelian group this means that $\chi$
+  is trivial on the subgroup $G^n$ of $n$-th powers.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 192
+  last: 200
+references: []
+relations:
+- relation: illuminates
+  target: grp.abelian.character
+  reason: These properties follow from the definition of characters and pointwise multiplication.
+requires:
+- atom: grp.abelian.character
+  capability: read
+  reason: The assertion concerns homomorphisms into the nonzero complex numbers.

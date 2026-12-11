@@ -22,7 +22,8 @@ cited_uses:
 - atom: grp.abelian.size-of-killed-subgroup
   citation: '[[grp.abelian.invariant-factors]], [[grp.abelian.size-of-killed-subgroup]], and the bound
     on the number of roots of a polynomial over a field.'
-legacy_target: grp.abelian.finite-subgroup-of-field-cyclic
+proves: grp.abelian.finite-subgroup-of-field-cyclic
+scope_review: reconciled
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent
@@ -35,3 +36,14 @@ annotations:
     number of roots of a polynomial over a field.'
   packaging:
   - Contradiction.
+requires:
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: The smallest of two or more invariant factors divides every cyclic factor order.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: Each cyclic factor contributes the smallest invariant factor to the number of elements killed
+    by it.
+- atom: tech.polynomial-root-bound
+  capability: apply
+  reason: The field root bound rules out the resulting number of roots when there are two or more factors.

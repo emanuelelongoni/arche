@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of part 3: a multiple of the group lies in a free subgroup.**
+  **Proof that a finitely generated torsion-free abelian group is free, using a largest independent set.**
 
   *Idea.* Take as many of the generators as possible that are independent. Every other generator has a non-zero multiple in the free subgroup they generate, and with finitely many generators one integer $m$ serves for all of them. Multiplication by $m$ is injective on a torsion-free group, so the group is isomorphic to a subgroup of a free abelian group of finite rank.
 
@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.abelian.free-abelian-group]], [[grp.abelian.subgroups-of-free-abelian]].'
 - atom: grp.abelian.subgroups-of-free-abelian
   citation: '[[grp.abelian.free-abelian-group]], [[grp.abelian.subgroups-of-free-abelian]].'
-legacy_target: grp.abelian.torsion-subgroup
+proves: grp.abelian.finitely-generated-torsion-free-is-free
+scope_review: reconciled
 references:
 - grp.abelian.free-abelian-group
 - grp.abelian.subgroups-of-free-abelian
@@ -31,3 +32,11 @@ annotations:
   packaging:
   - An extremal choice (a largest independent set of generators), then an embedding into a free abelian
     group.
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: A maximal independent set of generators is a basis of the free subgroup they generate.
+- atom: grp.abelian.subgroups-of-free-abelian
+  capability: apply
+  reason: The image under multiplication by the common integer is a subgroup of a finite-rank free abelian
+    group and hence free of finite rank.

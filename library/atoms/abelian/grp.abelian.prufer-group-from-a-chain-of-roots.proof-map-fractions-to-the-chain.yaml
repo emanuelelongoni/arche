@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.homs.first-isomorphism]], [[grp.foundations.order-of-element]], part 1 of [[grp.abelian.subgroups-of-prufer]].
     Not Zorn''s lemma. The proof makes no choice; choosing a chain in a divisible group, as in the remark
     after the statement, makes countably many choices, each depending on the one before.'
-legacy_target: grp.abelian.prufer-group-from-a-chain-of-roots
+proves: grp.abelian.prufer-group-from-a-chain-of-roots
+scope_review: reconciled
 references:
 - grp.abelian.subgroups-of-prufer
 - grp.foundations.order-of-element
@@ -41,3 +42,15 @@ annotations:
     after the statement, makes countably many choices, each depending on the one before.'
   packaging:
   - 'Direct: a surjection with known kernel.'
+requires:
+- atom: grp.abelian.prufer-group-models
+  capability: apply
+  reason: The domain is the quotient of the group of fractions with p-power denominators by the integers.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The n-th element in the root chain has order exactly p to the n, allowing identification of
+    the kernel.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The homomorphism from the rational fractions induces an isomorphism onto the subgroup generated
+    by the root chain.

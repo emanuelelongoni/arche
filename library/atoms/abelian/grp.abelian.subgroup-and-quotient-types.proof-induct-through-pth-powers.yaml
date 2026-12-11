@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of part 1 of the theorem on subgroups and quotients: take $p$-th powers and induct.**
+  **Proof of the bounds on subgroup and quotient types by induction through $p$-th powers.**
 
   *Idea.* At the first level the claim is that $G[p]$ is at least as large for $G$ as for $H$ and for $G/H$. Passing to $p$-th powers lowers every level by one, and $H^p \le G^p$ while $(G/H)^p$ is a quotient of $G^p$; so induct on $|G|$.
 
@@ -22,7 +22,7 @@ body: |-
 
   For $k \ge 2$: $H^p$ is a subgroup of $G^p$, and $\pi$ restricted to $G^p$ maps onto $Q^p$ with kernel $G^p \cap H$, so $Q^p \cong G^p / (G^p \cap H)$ by [[grp.homs.first-isomorphism]]. Since $|G^p| < |G|$, the induction hypothesis gives $r_{p,k-1}(H^p) \le r_{p,k-1}(G^p)$ and $r_{p,k-1}(Q^p) \le r_{p,k-1}(G^p)$. By (ii) these say $r_{p,k}(H) \le r_{p,k}(G)$ and $r_{p,k}(Q) \le r_{p,k}(G)$.
 
-  The lemma of Step 4 of Proof A turns these inequalities into part 1. Part 2 is proved by the construction of Step 5 of Proof A; the two proofs differ only in part 1. $\blacksquare$
+  At $k=1$ the count inequalities give $l \le m$. If $\mu_i > \lambda_i$ for some $i \le l$, taking $k=\mu_i$ gives at least $i$ terms at or above $k$ for the subgroup or quotient and at most $i-1$ for $G$. This contradicts the count inequality, so $\mu_i \le \lambda_i$ for every $i$. $\blacksquare$
 source:
   path: lessons/groups/abelian/06-finite-structure.md
   first: 311
@@ -56,7 +56,8 @@ cited_uses:
   citation: '[[grp.abelian.finite-structure]], [[grp.abelian.size-of-killed-subgroup]], [[grp.foundations.order-of-power]],
     [[grp.cosets.lagrange]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]],
     and Steps 4 and 5 of [[grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers]].'
-legacy_target: grp.abelian.subgroup-and-quotient-types
+proves: grp.abelian.subgroup-and-quotient-type-bounds
+scope_review: reconciled
 references:
 - grp.abelian.finite-structure
 - grp.abelian.power-and-torsion-subgroups
@@ -73,3 +74,23 @@ annotations:
     and Steps 4 and 5 of [[grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers]].'
   packaging:
   - Strong induction on $|G|$, for one prime at a time.
+requires:
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: A primary cyclic decomposition identifies the counts with the cyclic factor orders.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The p-torsion counts the p-primary cyclic factors and the p-th power image acts componentwise.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: The kernel size gives the image size and the strict decrease needed for induction.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Taking p-th powers shortens each p-primary factor by one and leaves each other factor unchanged.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: If a prime does not divide the ambient order it divides neither a subgroup order nor a quotient
+    order.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient's power subgroup is a quotient of the ambient power subgroup.

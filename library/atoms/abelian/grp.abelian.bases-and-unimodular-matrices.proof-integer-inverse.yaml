@@ -18,7 +18,8 @@ cited_uses:
 - atom: grp.abelian.rank-well-defined
   citation: '[[grp.abelian.rank-well-defined]]; from linear algebra, that the determinant is multiplicative
     and the adjugate formula.'
-legacy_target: grp.abelian.bases-and-unimodular-matrices
+proves: grp.abelian.bases-and-unimodular-matrices
+scope_review: reconciled
 references:
 - grp.abelian.rank-well-defined
 annotations:
@@ -27,3 +28,11 @@ annotations:
     the adjugate formula.'
   packaging:
   - Two directions, each direct.
+requires:
+- atom: grp.abelian.rank-well-defined
+  capability: apply
+  reason: Every basis of the integer lattice has the same number of elements as the standard coordinate
+    basis.
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: The inverse of the coordinate map on a basis is represented by an integer matrix.

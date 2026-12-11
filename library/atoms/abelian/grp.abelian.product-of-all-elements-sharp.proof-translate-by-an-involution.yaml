@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.abelian.product-of-all-elements]]; that $G[2]$ is a subgroup ([[grp.abelian.power-and-torsion-subgroups]]).'
 - atom: grp.abelian.product-of-all-elements
   citation: '[[grp.abelian.product-of-all-elements]]; that $G[2]$ is a subgroup ([[grp.abelian.power-and-torsion-subgroups]]).'
-legacy_target: grp.abelian.product-of-all-elements-sharp
+proves: grp.abelian.product-of-all-elements-sharp
+scope_review: reconciled
 references:
 - grp.abelian.power-and-torsion-subgroups
 - grp.abelian.product-of-all-elements
@@ -37,3 +38,10 @@ annotations:
   packaging:
   - Direct, by cases on the size of $G[2]$; the case of more than two elements contains a short argument
     by contradiction for the parity of $m$.
+requires:
+- atom: grp.abelian.product-of-all-elements
+  capability: apply
+  reason: Pairing inverse elements reduces the full product to the subgroup killed by two.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: The elements killed by two form a subgroup admitting the translation pairing.

@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.foundations.generated-subgroup
   citation: '[[grp.cosets.quotient-group]], [[grp.foundations.generated-subgroup]], [[grp.cosets.centraliser-sandwich]],
     [[grp.cosets.centre]].'
-legacy_target: grp.cosets.quotient-by-centre-cyclic
+proves: grp.cosets.quotient-by-centre-cyclic
+scope_review: reconciled
 references:
 - grp.cosets.centraliser-sandwich
 - grp.cosets.centre
@@ -37,3 +38,10 @@ annotations:
     [[grp.cosets.centre]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.centraliser-sandwich
+  capability: apply
+  reason: The centraliser of a lift contains both that lift and all central elements.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Every element is a power of the lift up to a central factor.

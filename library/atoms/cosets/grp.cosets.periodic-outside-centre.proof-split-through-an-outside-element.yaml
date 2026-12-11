@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.cosets.centre]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]].'
 - atom: grp.foundations.order-of-element
   citation: '[[grp.cosets.centre]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]].'
-legacy_target: grp.cosets.periodic-outside-centre
+proves: grp.cosets.periodic-outside-centre
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.cosets.false-periodic-outside-a-proper-subgroup
@@ -38,3 +39,10 @@ annotations:
   - Direct. The move (write an element of a proper subgroup as a product of two elements outside it) has
     no entry in the technique registry yet; [[grp.cosets.false-periodic-outside-a-proper-subgroup]] shows
     why the commuting of the two factors is the heart of it.
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Commutation and subgroup closure identify the two outside elements.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Raises the commuting factorisation to a common multiple of the orders.

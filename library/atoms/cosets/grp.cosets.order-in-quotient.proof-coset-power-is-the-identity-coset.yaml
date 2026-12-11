@@ -26,7 +26,8 @@ cited_uses:
   citation: '[[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.cosets.order-of-element-divides]].'
 - atom: grp.foundations.order-of-element
   citation: '[[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.cosets.order-of-element-divides]].'
-legacy_target: grp.cosets.order-in-quotient
+proves: grp.cosets.order-in-quotient
+scope_review: reconciled
 references:
 - grp.cosets.order-of-element-divides
 - grp.cosets.power-lands-in-finite-index
@@ -37,3 +38,14 @@ annotations:
   - '[[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.cosets.order-of-element-divides]].'
   packaging:
   - Direct; each part reduces to a fact about orders in the group $G/N$.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Computes powers of cosets and tests the identity coset.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The quotient order bounds and is divisible by each finite quotient element order when the quotient
+    is finite.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Identifies the first positive exponent returning to N.

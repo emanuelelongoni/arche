@@ -26,7 +26,8 @@ cited_uses:
   citation: '[[grp.cosets.centraliser]], [[grp.foundations.generated-subgroup]].'
 - atom: grp.foundations.generated-subgroup
   citation: '[[grp.cosets.centraliser]], [[grp.foundations.generated-subgroup]].'
-legacy_target: grp.cosets.maximal-abelian-self-centralising
+proves: grp.cosets.maximal-abelian-self-centralising
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.foundations.generated-subgroup
@@ -36,3 +37,10 @@ annotations:
   packaging:
   - 'Part 2: the backward direction directly, with part 1 giving that $A$ is abelian; the forward direction
     by contrapositive (an element of $C_G(A)$ outside an abelian $A$ yields a larger abelian subgroup).'
+requires:
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Specifies the elements commuting with the whole subgroup.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: Adjoining a centralising element preserves abelianness.

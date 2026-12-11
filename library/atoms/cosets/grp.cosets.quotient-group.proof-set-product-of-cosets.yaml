@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.cosets.set-product-laws
   citation: '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]];
     for the powers and parts 3 and 4, as in Proof A, [[grp.cosets.index]], [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
-legacy_target: grp.cosets.quotient-group
+proves: grp.cosets.quotient-group
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.cosets.index
@@ -49,3 +50,16 @@ annotations:
     the powers and parts 3 and 4, as in Proof A, [[grp.cosets.index]], [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.normal-subgroup-equivalences
+  capability: apply
+  reason: Identifies the set product of cosets as the coset of the product.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Gives associativity and inverses at the level of sets.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Tests equality of quotient elements.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Gives the finite quotient order.

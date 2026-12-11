@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.cosets.coset-equality]], [[grp.cosets.move-past-normal]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.cosets.coset-equality]], [[grp.cosets.move-past-normal]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.cosets.coset-multiplication-well-defined
+proves: grp.cosets.coset-multiplication-well-defined
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.cosets.move-past-normal
@@ -35,3 +36,10 @@ annotations:
   - '[[grp.cosets.coset-equality]], [[grp.cosets.move-past-normal]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Two directions, each direct; the second specialises the representatives.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Tests equality after changing either representative.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Restricts conjugates of elements of H to H.

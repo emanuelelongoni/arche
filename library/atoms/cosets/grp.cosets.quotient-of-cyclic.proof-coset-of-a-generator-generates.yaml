@@ -54,7 +54,8 @@ cited_uses:
   citation: '[[grp.cosets.abelian-all-normal]], [[grp.cosets.quotient-inherits]], [[grp.cosets.order-in-quotient]],
     [[grp.foundations.cyclic-group]], [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-element]],
     [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.isomorphic-groups]].'
-legacy_target: grp.cosets.quotient-of-cyclic
+proves: grp.cosets.quotient-of-cyclic
+scope_review: reconciled
 references:
 - grp.cosets.abelian-all-normal
 - grp.cosets.order-in-quotient
@@ -72,3 +73,13 @@ annotations:
     [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.isomorphic-groups]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Defines the quotient operation on residue classes and generator cosets.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Specifies the divisor-indexed subgroups in finite and infinite cyclic groups.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: Finds the first power of the generator returning to the chosen subgroup.

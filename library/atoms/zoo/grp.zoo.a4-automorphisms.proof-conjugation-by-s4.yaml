@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.zoo.a4-generators-and-presentation
   citation: '[[grp.zoo.a4-elements-and-classes]], [[grp.zoo.a4-generators-and-presentation]], [[grp.homs.automorphism-group]],
     [[grp.homs.inner-automorphisms]].'
-legacy_target: grp.zoo.a4-automorphisms
+proves: grp.zoo.a4-automorphisms
+scope_review: reconciled
 references:
 - grp.homs.automorphism-group
 - grp.homs.inner-automorphisms
@@ -46,3 +47,7 @@ annotations:
     [[grp.homs.inner-automorphisms]].'
   packaging:
   - Direct; an injection and an upper bound.
+requires:
+- atom: grp.zoo.a4-generators-and-presentation
+  capability: apply
+  reason: The images of a generating pair determine an automorphism and give the upper bound.

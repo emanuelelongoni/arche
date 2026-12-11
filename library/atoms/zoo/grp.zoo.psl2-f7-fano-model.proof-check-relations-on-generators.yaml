@@ -33,7 +33,8 @@ cited_uses:
   citation: '[[grp.zoo.psl2-f7-presentation]], [[grp.free.von-dyck]], [[grp.zoo.psl2-f7-classes-and-simplicity]].'
 - atom: grp.zoo.psl2-f7-presentation
   citation: '[[grp.zoo.psl2-f7-presentation]], [[grp.free.von-dyck]], [[grp.zoo.psl2-f7-classes-and-simplicity]].'
-legacy_target: grp.zoo.psl2-f7-fano-model
+proves: grp.zoo.psl2-f7-fano-model
+scope_review: reconciled
 references:
 - grp.free.von-dyck
 - grp.linear.psl2-f7-is-gl3-f2
@@ -44,3 +45,10 @@ annotations:
   - '[[grp.zoo.psl2-f7-presentation]], [[grp.free.von-dyck]], [[grp.zoo.psl2-f7-classes-and-simplicity]].'
   packaging:
   - 'Direct: define on generators, check relations, then an injective map between sets of the same size.'
+requires:
+- atom: grp.zoo.psl2-f7-presentation
+  capability: apply
+  reason: The explicit presentation specifies the relators to check on the three binary matrices.
+- atom: grp.zoo.psl2-f7-classes-and-simplicity
+  capability: apply
+  reason: Simplicity forces injectivity of the nontrivial homomorphism.

@@ -29,7 +29,8 @@ source:
 cited_uses:
 - atom: grp.zoo.q-subgroup-denominators
   citation: Division with remainder and Bézout's identity in $\mathbb{Z}$; the definitions in [[grp.zoo.q-subgroup-denominators]].
-legacy_target: grp.zoo.q-subgroup-invariants
+proves: grp.zoo.q-subgroup-invariants
+scope_review: reconciled
 references:
 - grp.zoo.q-subgroup-denominators
 - grp.zoo.q-subgroup-invariants
@@ -38,3 +39,7 @@ annotations:
   - Division with remainder and Bézout's identity in $\mathbb{Z}$; the definitions in [[grp.zoo.q-subgroup-denominators]].
   packaging:
   - Direct. Part 1 chooses a least element and shows by division that a remainder vanishes.
+requires:
+- atom: grp.zoo.q-subgroup-denominators
+  capability: apply
+  reason: The allowed denominators of the normalised subgroup determine the prime-power bounds.

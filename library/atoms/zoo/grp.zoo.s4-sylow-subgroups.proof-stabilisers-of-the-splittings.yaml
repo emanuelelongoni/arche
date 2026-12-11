@@ -54,7 +54,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]] (the orders of $P \cap V$ and $PV$), [[grp.cosets.product-formula]],
     [[grp.homs.correspondence]], [[grp.zoo.s4-quotient-by-v4]], [[grp.zoo.s3]], [[grp.zoo.d4]], [[grp.zoo.s4-cycle-types]],
     [[grp.permutations.conjugacy-is-cycle-type]] (the relabelling rule).'
-legacy_target: grp.zoo.s4-sylow-subgroups
+proves: grp.zoo.s4-sylow-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
@@ -72,3 +73,10 @@ annotations:
     (the relabelling rule).'
   packaging:
   - 'Direct: a subgroup of order $8$ is pushed into the quotient and pulled back.'
+requires:
+- atom: grp.zoo.s4-quotient-by-v4
+  capability: apply
+  reason: The quotient action identifies preimages of order-two subgroups with order-eight stabilisers.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Subgroups above the normal four-group correspond to subgroups of the quotient.

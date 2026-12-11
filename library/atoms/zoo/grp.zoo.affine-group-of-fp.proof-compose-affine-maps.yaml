@@ -39,7 +39,8 @@ cited_uses:
 - atom: grp.products.internal-semidirect-product
   citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]],
     [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]].'
-legacy_target: grp.zoo.affine-group-of-fp
+proves: grp.zoo.affine-group-of-fp
+scope_review: reconciled
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.foundations.subgroups-of-cyclic
@@ -52,3 +53,10 @@ annotations:
     [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The multiplier group in the prime field is cyclic.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The multiplier map identifies the quotient by translations.

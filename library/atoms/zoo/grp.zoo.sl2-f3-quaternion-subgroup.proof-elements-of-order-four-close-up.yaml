@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.zoo.sl2-f3-data-sheet
   citation: '[[grp.zoo.sl2-f3-data-sheet]] (the element counts only), [[grp.zoo.q8]], [[grp.zoo.q8-generators]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.zoo.sl2-f3-quaternion-subgroup
+proves: grp.zoo.sl2-f3-unique-quaternion-sylow
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.zoo.q8
@@ -43,3 +44,7 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: check relations, then compare sizes.'
+requires:
+- atom: grp.zoo.q8-generators
+  capability: apply
+  reason: The explicitly listed matrices satisfy the quaternion multiplication rules.

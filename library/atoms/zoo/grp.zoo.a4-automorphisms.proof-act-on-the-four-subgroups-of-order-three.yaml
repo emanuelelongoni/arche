@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.actions.stabilisers-conjugate]], [[grp.zoo.a4-subgroup-lattice]], [[grp.homs.automorphism-group]].'
 - atom: grp.zoo.a4-subgroup-lattice
   citation: '[[grp.actions.stabilisers-conjugate]], [[grp.zoo.a4-subgroup-lattice]], [[grp.homs.automorphism-group]].'
-legacy_target: grp.zoo.a4-automorphisms
+proves: grp.zoo.a4-automorphisms
+scope_review: reconciled
 references:
 - grp.actions.stabilisers-conjugate
 - grp.homs.automorphism-group
@@ -40,3 +41,7 @@ annotations:
   - '[[grp.actions.stabilisers-conjugate]], [[grp.zoo.a4-subgroup-lattice]], [[grp.homs.automorphism-group]].'
   packaging:
   - Direct; a faithful action and a section of it.
+requires:
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: Permuting the four subgroups of order three represents every automorphism on a four-point set.

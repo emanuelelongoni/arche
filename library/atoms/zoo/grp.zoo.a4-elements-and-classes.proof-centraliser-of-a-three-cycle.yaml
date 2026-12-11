@@ -31,7 +31,8 @@ cited_uses:
   citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.actions.class-equation]], [[grp.zoo.v4]].'
 - atom: grp.zoo.v4
   citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.actions.class-equation]], [[grp.zoo.v4]].'
-legacy_target: grp.zoo.a4-elements-and-classes
+proves: grp.zoo.a4-elements-and-classes
+scope_review: reconciled
 references:
 - grp.actions.class-equation
 - grp.permutations.conjugacy-is-cycle-type
@@ -42,3 +43,8 @@ annotations:
   - '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.actions.class-equation]], [[grp.zoo.v4]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: A centraliser determines the size of the conjugacy class; the singleton classes determine the
+    centre.

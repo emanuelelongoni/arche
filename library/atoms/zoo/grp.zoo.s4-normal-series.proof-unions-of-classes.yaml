@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.zoo.s4-cycle-types
   citation: '[[grp.zoo.s4]], [[grp.zoo.s4-cycle-types]], [[grp.cosets.lagrange]], [[grp.permutations.sign]],
     [[grp.solvable.derived-subgroup]].'
-legacy_target: grp.zoo.s4-normal-series
+proves: grp.zoo.s4-normal-series
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.permutations.sign
@@ -52,3 +53,10 @@ annotations:
   - '[[grp.zoo.s4]], [[grp.zoo.s4-cycle-types]], [[grp.cosets.lagrange]], [[grp.permutations.sign]], [[grp.solvable.derived-subgroup]].'
   packaging:
   - 'Direct: an exhaustive check of the twelve possible sums.'
+requires:
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: A normal subgroup must be a union of the listed classes of permissible total order.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The sign map bounds the derived subgroup and an explicit commutator supplies a three-cycle.

@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.zoo.a4-elements-and-classes
   citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.normal-subgroup]], [[grp.zoo.a4-elements-and-classes]],
     and the counting part of Proof A.'
-legacy_target: grp.zoo.a4-subgroup-lattice
+proves: grp.zoo.a4-has-no-subgroup-of-order-six
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
 - grp.cosets.normal-subgroup
@@ -39,3 +40,10 @@ annotations:
     and the counting part of Proof A.'
   packaging:
   - Contradiction.
+requires:
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: No union of these classes containing the identity has six elements.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: An order-six subgroup would be normal and hence such a union.

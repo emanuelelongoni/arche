@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.zoo.s4]], [[grp.zoo.s4-cycle-types]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]].'
 - atom: grp.zoo.s4-cycle-types
   citation: '[[grp.zoo.s4]], [[grp.zoo.s4-cycle-types]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]].'
-legacy_target: grp.zoo.s4-quotient-by-v4
+proves: grp.zoo.s4-point-stabiliser-complement
+scope_review: reconciled
 references:
 - grp.cosets.product-formula
 - grp.products.internal-semidirect-product
@@ -34,3 +35,8 @@ annotations:
   - '[[grp.zoo.s4]], [[grp.zoo.s4-cycle-types]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]].'
   packaging:
   - 'Direct: an injective homomorphism and a count.'
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The point stabiliser and the normal four-group intersect trivially and their orders multiply
+    to twenty-four.

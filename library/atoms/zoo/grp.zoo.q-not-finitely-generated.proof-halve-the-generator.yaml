@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.zoo.q-finitely-generated-subgroups-cyclic
   citation: '[[grp.zoo.q-finitely-generated-subgroups-cyclic]].'
-legacy_target: grp.zoo.q-not-finitely-generated
+proves: grp.zoo.q-is-not-finitely-generated
+scope_review: reconciled
 references:
 - grp.zoo.q-finitely-generated-subgroups-cyclic
 - grp.zoo.q-not-finitely-generated
@@ -24,3 +25,8 @@ annotations:
   - '[[grp.zoo.q-finitely-generated-subgroups-cyclic]].'
   packaging:
   - Contradiction.
+requires:
+- atom: grp.zoo.q-finitely-generated-subgroups-cyclic
+  capability: apply
+  reason: A putative finite generating set would give a single rational generator and its half gives the
+    contradiction.

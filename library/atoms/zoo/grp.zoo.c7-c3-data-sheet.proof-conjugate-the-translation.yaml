@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.zoo.affine-group-of-fp
   citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.cosets.normal-union-of-classes]],
     [[grp.solvable.derived-subgroup]].'
-legacy_target: grp.zoo.c7-c3-data-sheet
+proves: grp.zoo.c7-c3-data-sheet
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.normal-union-of-classes
@@ -49,3 +50,7 @@ annotations:
     [[grp.solvable.derived-subgroup]].'
   packaging:
   - Direct computation in a model.
+requires:
+- atom: grp.zoo.affine-group-of-fp
+  capability: apply
+  reason: The affine multiplication and conjugation formulae compute classes and element orders.

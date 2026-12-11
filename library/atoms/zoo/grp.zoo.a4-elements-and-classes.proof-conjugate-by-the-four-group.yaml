@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.zoo.v4
   citation: '[[grp.zoo.v4]], [[grp.cosets.coset]], [[grp.actions.class-equation]], [[grp.permutations.conjugacy-is-cycle-type]]
     (only that cycle type is preserved by conjugation).'
-legacy_target: grp.zoo.a4-elements-and-classes
+proves: grp.zoo.a4-elements-and-classes
+scope_review: reconciled
 references:
 - grp.actions.class-equation
 - grp.cosets.coset
@@ -45,3 +46,7 @@ annotations:
     (only that cycle type is preserved by conjugation).'
   packaging:
   - Direct computation.
+requires:
+- atom: grp.zoo.v4
+  capability: apply
+  reason: Conjugation by the four elements of the normal four-group explicitly lists each class of three-cycles.

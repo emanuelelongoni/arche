@@ -38,7 +38,8 @@ cited_uses:
   citation: '[[grp.actions.stabilisers-conjugate]], [[grp.homs.conjugation-automorphism]], [[grp.zoo.a5-subgroups]].'
 - atom: grp.zoo.a5-subgroups
   citation: '[[grp.actions.stabilisers-conjugate]], [[grp.homs.conjugation-automorphism]], [[grp.zoo.a5-subgroups]].'
-legacy_target: grp.zoo.a5-automorphisms
+proves: grp.zoo.a5-automorphisms
+scope_review: reconciled
 references:
 - grp.actions.stabilisers-conjugate
 - grp.homs.conjugation-automorphism
@@ -48,3 +49,8 @@ annotations:
   - '[[grp.actions.stabilisers-conjugate]], [[grp.homs.conjugation-automorphism]], [[grp.zoo.a5-subgroups]].'
   packaging:
   - 'Direct: the automorphism is identified by its action on a family of subgroups that it must permute.'
+requires:
+- atom: grp.zoo.a5-subgroups
+  capability: apply
+  reason: Automorphisms permute the five point stabilisers since these exhaust the subgroups of order
+    twelve.

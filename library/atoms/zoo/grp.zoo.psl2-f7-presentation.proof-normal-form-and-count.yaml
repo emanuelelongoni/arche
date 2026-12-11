@@ -56,7 +56,8 @@ cited_uses:
 - atom: grp.zoo.psl2-f7
   citation: '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.linear.transvections-generate]],
     [[grp.zoo.psl2-f7]].'
-legacy_target: grp.zoo.psl2-f7-presentation
+proves: grp.zoo.psl2-f7-presentation
+scope_review: reconciled
 references:
 - grp.free.presentation
 - grp.free.von-dyck
@@ -67,3 +68,10 @@ annotations:
   - '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.linear.transvections-generate]], [[grp.zoo.psl2-f7]].'
   packaging:
   - 'Direct: an upper bound by a normal form, a lower bound by a surjection onto a group of known order.'
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Checking relators produces the homomorphism from the presented group.
+- atom: grp.zoo.psl2-f7
+  capability: apply
+  reason: The concrete quotient supplies the lower bound of 168 elements.

@@ -3,13 +3,13 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of parts 1 and 2: extend the identity map of $D$.**
+  **Proof using an extension of the identity map of $D$.**
 
   *Idea.* A complement of $D$ is the kernel of a homomorphism $r : G \to D$ that is the identity on $D$. Such an $r$ is an extension to $G$ of a homomorphism into the divisible group $D$, and those exist.
 
   Let $K$ be a subgroup with $K \cap D = 0$; for part 1 take $K = 0$. Then $D + K$ is the internal direct sum of $D$ and $K$, so every element of it is $d + k$ with $d \in D$ and $k \in K$ in exactly one way, and $f(d + k) = d$ defines a homomorphism $f : D + K \to D$, the projection. By part 1 of [[grp.abelian.homomorphisms-into-divisible-extend]], applied to the subgroup $D + K$ of $G$, there is a homomorphism $r : G \to D$ with $r|_{D + K} = f$. So $r(d) = d$ for $d \in D$ and $r(k) = 0$ for $k \in K$.
 
-  Put $C = \ker r$; then $K \subseteq C$. *$D + C = G$:* for $g \in G$ write $g = r(g) + (g - r(g))$. The first term is in $D$. For the second, $r(g - r(g)) = r(g) - r(r(g)) = r(g) - r(g) = 0$, because $r(g) \in D$ and $r$ is the identity on $D$; so it is in $C$. *$D \cap C = 0$:* if $d \in D$ and $r(d) = 0$ then $d = r(d) = 0$. So $G = D \oplus C$ by [[grp.products.internal-direct-product]]. $\blacksquare$
+  Put $C = \ker r$; then $K \subseteq C$. *$D + C = G$:* for $g \in G$ write $g = r(g) + (g - r(g))$. The first term is in $D$. For the second, $r(g - r(g)) = r(g) - r(r(g)) = r(g) - r(g) = 0$, because $r(g) \in D$ and $r$ is the identity on $D$; so it is in $C$. *$D \cap C = 0$:* if $d \in D$ and $r(d) = 0$ then $d = r(d) = 0$. So $G = D \oplus C$ by [[grp.products.internal-direct-product]]. For any complement $C$, the restriction of the quotient map to $C$ is onto $G/D$ because $D+C=G$ and injective because $C\cap D=0$. Thus $C\cong G/D$. $\blacksquare$
 source:
   path: lessons/groups/abelian/11-divisible.md
   first: 419
@@ -24,7 +24,8 @@ cited_uses:
 - atom: grp.products.internal-direct-product
   citation: '[[grp.abelian.homomorphisms-into-divisible-extend]], and through it Zorn''s lemma ([[grp.order.zorn]]);
     [[grp.products.internal-direct-product]].'
-legacy_target: grp.abelian.divisible-subgroup-is-summand
+proves: grp.abelian.divisible-subgroup-is-summand
+scope_review: reconciled
 references:
 - grp.abelian.homomorphisms-into-divisible-extend
 - grp.order.zorn
@@ -37,3 +38,16 @@ annotations:
   packaging:
   - 'Direct, given the extension theorem. The technique is [[tech.split-with-a-section]]: the inclusion
     of $D$ in $G$ is split by the map $r$ back.'
+requires:
+- atom: grp.abelian.homomorphisms-into-divisible-extend
+  capability: apply
+  reason: The projection on D plus K extends to a retraction of G onto D.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The kernel of the extension is a subgroup containing K.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The kernel and D have trivial intersection and cover G.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Every complement maps isomorphically to the quotient by D.

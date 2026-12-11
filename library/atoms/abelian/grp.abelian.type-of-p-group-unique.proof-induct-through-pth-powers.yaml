@@ -41,7 +41,8 @@ cited_uses:
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.abelian.size-of-killed-subgroup]] (with $n = p$ only), [[grp.foundations.order-of-power]],
     [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.abelian.type-of-p-group-unique
+proves: grp.abelian.type-of-p-group-unique
+scope_review: reconciled
 references:
 - grp.abelian.power-and-torsion-subgroups
 - grp.abelian.size-of-killed-subgroup
@@ -54,3 +55,17 @@ annotations:
     [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Strong induction on $|P|$, through $P^p$.
+requires:
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: It counts the p-torsion and decomposes the p-th power subgroup into powers of the original cyclic
+    factors.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: The nontrivial kernel makes the power subgroup strictly smaller.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Raising a cyclic generator to p lowers its order by a factor of p.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The restricted power map divides each killed subgroup size by the size of its kernel.

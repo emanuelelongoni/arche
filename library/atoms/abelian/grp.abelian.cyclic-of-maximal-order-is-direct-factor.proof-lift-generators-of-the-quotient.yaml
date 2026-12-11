@@ -58,7 +58,8 @@ cited_uses:
     for groups of smaller order, [[grp.abelian.product-of-cyclics-covers]], [[grp.foundations.order-of-element]]
     (that $p^{k_i}$ divides $t_i$, and then $b_i^{t_i} = e$), [[grp.cosets.quotient-group]], [[grp.products.internal-product-of-many]],
     [[grp.products.internal-direct-product]].'
-legacy_target: grp.abelian.cyclic-of-maximal-order-is-direct-factor
+proves: grp.abelian.cyclic-of-maximal-order-is-direct-factor
+scope_review: reconciled
 references:
 - grp.abelian.p-group-product-of-cyclics
 - grp.abelian.product-of-cyclics-covers
@@ -75,3 +76,23 @@ annotations:
     [[grp.products.internal-direct-product]].'
   packaging:
   - Strong induction on $|A|$, run together with the product theorem.
+requires:
+- atom: grp.abelian.product-of-cyclics-covers
+  capability: apply
+  reason: The chosen lifts generate a subgroup whose elements are products of powers of those lifts.
+- atom: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+  capability: apply
+  reason: Each generator of a quotient factor lifts to an element of the same order.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient by the chosen cyclic subgroup is a smaller abelian p-group.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: An exponent killing a quotient generator also kills its lift because their orders agree.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Uniqueness of the expression of the identity in the quotient forces every lifted factor into
+    the kernel.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The two subgroups cover the group and have trivial intersection.

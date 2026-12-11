@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* If $f : A \to \langle u \rangle$ is a homomorphism with $f(u) = u$, its kernel is a complement of $\langle u \rangle$. Start with the identity map of $\langle u \rangle$ and extend it across one element at a time; at each step the image of the new element must be a root of a given element of $\langle u \rangle$, and part 1 of the lemma supplies the root.
 
-  Let $|u| = p^n$.
+  Let $|u| = p^n$. By Lagrange’s theorem every element order is a power of $p$. As $u$ has largest order $p^n$, each element order divides $p^n$, so $a^{p^n} = e$ for all $a \in A$. Call this $(\star)$.
 
   *Step 1: a homomorphism fixing $u$ gives a complement.* Let $f : A \to \langle u \rangle$ be a homomorphism with $f(u) = u$. Then $f(u^s) = f(u)^s = u^s$, so $f(z) = z$ for every $z \in \langle u \rangle$. Let $X = \ker f$, a subgroup ([[grp.homs.homomorphism]]). If $z \in \langle u \rangle \cap X$, then $z = f(z) = e$. For $a \in A$ put $z = f(a) \in \langle u \rangle$; then $f(z^{-1} a) = f(z)^{-1} f(a) = z^{-1} z = e$, so $z^{-1} a \in X$ and $a = z \cdot z^{-1} a \in \langle u \rangle X$. By [[grp.products.internal-direct-product]], $A = \langle u \rangle \times X$.
 
@@ -51,7 +51,8 @@ cited_uses:
   citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (the first sentence of part 1),
     $(\star)$ and so [[grp.cosets.lagrange]], [[grp.homs.homomorphism]], [[grp.foundations.subgroups-of-cyclic]],
     [[grp.products.internal-direct-product]].'
-legacy_target: grp.abelian.cyclic-of-maximal-order-is-direct-factor
+proves: grp.abelian.cyclic-of-maximal-order-is-direct-factor
+scope_review: reconciled
 references:
 - grp.abelian.eg-units-mod-16
 - grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
@@ -72,3 +73,22 @@ relations:
   reason: Both extend a homomorphism into a fixed group across one more element x, choosing the image
     of x as a root of the image of the least power of x already in the domain; here the root exists by
     the lemma on roots, there by divisibility.
+requires:
+- atom: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+  capability: apply
+  reason: The lemma supplies the root needed to extend the homomorphism by one element.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Each element order is a power of p dividing the largest element order.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The exponents taking the new element into the old subgroup are integer multiples of one divisor.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The partial homomorphism takes powers of an element to powers of its image.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The kernel of the extension to the whole group is a subgroup.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The fixed cyclic subgroup and the kernel cover the group and have trivial intersection.

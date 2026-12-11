@@ -1,0 +1,22 @@
+id: grp.abelian.primary-decomposition-finite-components
+kind: statement
+cluster: abelian
+status: draft
+body: Let $A$ be a finite abelian group of order $n = \prod_{i=1}^{m} p_i^{e_i}$ with distinct primes
+  $p_i$ and positive $e_i$. Then $A$ is the internal direct product of its primary subgroups $A_{p_i}$,
+  with $|A_{p_i}| = p_i^{e_i}$. For $m \ge 1$ set $q_i = n/p_i^{e_i}$. Then $A_{p_i} = A[p_i^{e_i}] =
+  A^{q_i}$, the $q_i$ have greatest common divisor one, and for any integers $c_i$ with $\sum_i c_iq_i
+  = 1$ the $i$-th component of $a \in A$ is $a^{c_iq_i}$. For the trivial group the product is empty.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 136
+  last: 145
+references: []
+relations:
+- relation: specialises
+  target: grp.abelian.primary-decomposition
+  reason: This assertion concerns the finite case, including the component formula.
+requires:
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The factors consist of elements of power-of-p order for each prime p.

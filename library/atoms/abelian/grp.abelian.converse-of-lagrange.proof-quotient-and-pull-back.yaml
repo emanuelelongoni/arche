@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.homs.correspondence
   citation: '[[grp.abelian.cauchy-abelian]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.abelian.converse-of-lagrange
+proves: grp.abelian.converse-of-lagrange
+scope_review: reconciled
 references:
 - grp.abelian.cauchy-abelian
 - grp.cosets.lagrange
@@ -42,3 +43,16 @@ annotations:
   - '[[grp.abelian.cauchy-abelian]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
   packaging:
   - Strong induction on $|G|$.
+requires:
+- atom: grp.abelian.cauchy-abelian
+  capability: apply
+  reason: Cauchy's theorem supplies the subgroup of order p for the induction step.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The normal subgroup of order p gives a smaller abelian quotient.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index formula calculates both the quotient order and the order of the pulled-back subgroup.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: A subgroup of the quotient has a preimage containing the subgroup of order p.

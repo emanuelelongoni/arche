@@ -67,7 +67,8 @@ cited_uses:
   citation: '[[grp.abelian.sum-of-cyclic-groups]], [[grp.abelian.free-abelian-group]], [[grp.abelian.divisible-closure]]
     (part 3 only), [[grp.foundations.cyclic-classification]], [[grp.products.crt]], [[grp.foundations.subgroups-of-cyclic]],
     [[grp.abelian.indecomposable-group]]. No form of choice.'
-legacy_target: grp.abelian.properties-of-sums-of-cyclics
+proves: grp.abelian.properties-of-sums-of-cyclics
+scope_review: reconciled
 references:
 - grp.abelian.divisible-closure
 - grp.abelian.free-abelian-group
@@ -83,3 +84,22 @@ annotations:
     [[grp.abelian.indecomposable-group]]. No form of choice.'
   packaging:
   - Direct, part by part; part 2 by cases on the order of one basis element.
+requires:
+- atom: grp.abelian.sum-of-cyclic-groups
+  capability: apply
+  reason: The cyclic basis gives finitely supported coordinates on which torsion and divisibility can
+    be tested.
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: The infinite-order coordinates give a free basis of the torsion-free summand.
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: Any image of a divisible group is divisible, so every such image in a sum of cyclic groups must
+    vanish.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A subgroup of an infinite cyclic group cannot split as two nontrivial subgroups with trivial
+    intersection.
+- atom: grp.products.crt
+  capability: apply
+  reason: A finite cyclic group with at least two distinct prime divisors splits into coprime factors.

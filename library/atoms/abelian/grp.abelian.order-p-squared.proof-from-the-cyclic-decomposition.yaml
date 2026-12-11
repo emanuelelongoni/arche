@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* An abelian group of order $p^2$ is a product of cyclic groups whose orders are powers of $p$ multiplying to $p^2$, and there are only two ways to write $2$ as a sum of positive integers in decreasing order.
 
-  By part 1 of [[grp.abelian.p-group-product-of-cyclics]], $A \cong C_{p^{e_1}} \times \cdots \times C_{p^{e_m}}$ with $e_1 \ge \cdots \ge e_m \ge 1$ and $e_1 + \cdots + e_m = 2$. The only such lists are $(2)$ and $(1, 1)$, which give $C_{p^2}$ and $C_p \times C_p$. They are not isomorphic, as at the end of Proof A. $\blacksquare$
+  By part 1 of [[grp.abelian.p-group-product-of-cyclics]], $A \cong C_{p^{e_1}} \times \cdots \times C_{p^{e_m}}$ with $e_1 \ge \cdots \ge e_m \ge 1$ and $e_1 + \cdots + e_m = 2$. The only such lists are $(2)$ and $(1, 1)$, which give $C_{p^2}$ and $C_p \times C_p$. $C_{p^2}$ contains an element of order $p^2$, whereas the $p$-th power of every element of $C_p \times C_p$ is the identity. $\blacksquare$
 source:
   path: lessons/groups/abelian/05-p-groups.md
   first: 357
@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.abelian.p-group-product-of-cyclics
   citation: '[[grp.abelian.p-group-product-of-cyclics]].'
-legacy_target: grp.abelian.order-p-squared
+proves: grp.abelian.order-p-squared
+scope_review: reconciled
 references:
 - grp.abelian.p-group-product-of-cyclics
 annotations:
@@ -23,3 +24,7 @@ annotations:
   - '[[grp.abelian.p-group-product-of-cyclics]].'
   packaging:
   - 'Direct: a special case.'
+requires:
+- atom: grp.abelian.p-group-product-of-cyclics
+  capability: apply
+  reason: The factor orders are prime powers and their exponents must sum to two.

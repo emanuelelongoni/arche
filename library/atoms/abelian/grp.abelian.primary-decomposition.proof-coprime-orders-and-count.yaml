@@ -7,6 +7,8 @@ body: |-
 
   *Idea.* First show $|A_{p}| = p^e$ for each prime separately, by counting the kernel and image of a power map. Then the multiplication map is injective because a product of commuting elements of coprime orders has order the product of their orders, and a map between finite sets of the same size that is injective is a bijection. No Bezout identity is used for parts 1 and 2; part 3 is about integers $c_i$ with $\sum_i c_i q_i = 1$, and their existence is proved below by the argument of Proof A.
 
+  The trivial group is the empty product. For the other cases let $m \ge 1$.
+
   *Step 1: $|A_{p_i}| = p_i^{e_i}$.* Fix $i$, write $p = p_i$, $e = e_i$, $q = q_i$. By [[grp.abelian.primary-component]], $A_p = A[p^e]$, which is the kernel of the $p^e$-th power map; its image $A^{p^e}$ lies in $A[q]$, because $(a^{p^e})^q = a^n = e$. Every element of $A[q]$ has order dividing $q$, so by $(\ast)$ in [[grp.abelian.primary-component.proof-union-and-surjection]] no prime outside those dividing $q$ divides $|A[q]|$; in particular $p \nmid |A[q]|$. As $A^{p^e} \le A[q]$, Lagrange's theorem gives that $|A^{p^e}|$ divides $|A[q]|$, so $p \nmid |A^{p^e}|$. By [[grp.abelian.power-and-torsion-subgroups]], $n = |A_p| \cdot |A^{p^e}|$. Here $|A_p|$ is a power of $p$ by [[grp.abelian.primary-component]] and $|A^{p^e}|$ is prime to $p$, so $|A_p|$ is the exact power of $p$ dividing $n$: $|A_p| = p^e$. This is part 2.
 
   *Step 2: $\mu$ is injective.* Let $a_i \in A_{p_i}$ with $a_1 \cdots a_m = e$. The $a_i$ commute and their orders are powers of distinct primes, hence pairwise coprime. By [[grp.foundations.commuting-coprime-orders]], $a_1 a_2$ has order $|a_1| |a_2|$; this is prime to $|a_3|$ and $a_1 a_2$ commutes with $a_3$, so $a_1 a_2 a_3$ has order $|a_1||a_2||a_3|$; continuing, the order of $a_1 \cdots a_m$ is $|a_1| \cdots |a_m|$. That order is $1$, so every $|a_i| = 1$.
@@ -31,7 +33,8 @@ cited_uses:
 - atom: grp.foundations.commuting-coprime-orders
   citation: '[[grp.abelian.primary-component]] and $(\ast)$ in its proof, [[grp.abelian.power-and-torsion-subgroups]],
     [[grp.cosets.lagrange]], [[grp.foundations.commuting-coprime-orders]].'
-legacy_target: grp.abelian.primary-decomposition
+proves: grp.abelian.primary-decomposition-finite-components
+scope_review: reconciled
 references:
 - grp.abelian.power-and-torsion-subgroups
 - grp.abelian.primary-component
@@ -44,3 +47,25 @@ annotations:
     [[grp.cosets.lagrange]], [[grp.foundations.commuting-coprime-orders]].'
   packaging:
   - 'Direct: sizes first, then an injection between sets of equal size.'
+requires:
+- atom: grp.abelian.primary-component-properties
+  capability: apply
+  reason: The kernel of the exact prime-power map is the corresponding primary component.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: The power map gives a kernel and image factorisation of the group order.
+- atom: grp.abelian.order-divides-power-of-exponent
+  capability: apply
+  reason: The size of the subgroup killed by the coprime cofactor is prime to the chosen prime.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the power-map image divides the order of the subgroup that contains it.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The order of a product from distinct primary components is the product of the component orders.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: An injection of the finite product into the group is surjective because the two sizes agree.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: The integer combinations of the coprime cofactors contain one.

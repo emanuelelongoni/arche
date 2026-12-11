@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.products.internal-product-of-many
   citation: '[[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.direct-product]],
     [[grp.abelian.character]].'
-legacy_target: grp.abelian.dual-of-product
+proves: grp.abelian.dual-of-product
+scope_review: reconciled
 references:
 - grp.abelian.character
 - grp.products.direct-product
@@ -45,3 +46,13 @@ annotations:
     [[grp.abelian.character]].'
   packaging:
   - 'Direct: an explicit inverse.'
+requires:
+- atom: grp.abelian.character-group-properties
+  capability: apply
+  reason: Multiplication of characters is pointwise, so restriction respects products.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Every element has a unique factor expression and the components multiply separately.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: The same factorwise construction gives the finite product form.

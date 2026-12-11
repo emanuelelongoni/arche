@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.abelian.cauchy-abelian]], [[grp.foundations.commuting-coprime-orders]], [[grp.products.direct-product]].'
 - atom: grp.products.direct-product
   citation: '[[grp.abelian.cauchy-abelian]], [[grp.foundations.commuting-coprime-orders]], [[grp.products.direct-product]].'
-legacy_target: grp.abelian.all-abelian-groups-of-order-n-cyclic
+proves: grp.abelian.all-abelian-groups-of-order-n-cyclic
+scope_review: reconciled
 references:
 - grp.abelian.cauchy-abelian
 - grp.foundations.commuting-coprime-orders
@@ -31,3 +32,13 @@ annotations:
   - '[[grp.abelian.cauchy-abelian]], [[grp.foundations.commuting-coprime-orders]], [[grp.products.direct-product]].'
   packaging:
   - The forward direction by construction; the converse by contrapositive, with an explicit witness.
+requires:
+- atom: grp.abelian.cauchy-abelian
+  capability: apply
+  reason: For each prime divisor of the squarefree order, an element of that prime order exists.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The product of the chosen commuting elements has order equal to the product of their prime orders.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: When a square divides the order, a two-factor product supplies a noncyclic example of that order.

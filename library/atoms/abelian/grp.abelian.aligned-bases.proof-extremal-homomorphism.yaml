@@ -78,7 +78,8 @@ cited_uses:
     and it never uses that $H$ is finitely generated: $H$ enters only through the subgroups $g(H)$ of
     $\mathbb{Z}$, which are cyclic whatever $H$ is, and through $H \cap K$, a subgroup of a group with
     a basis of $n - 1$ elements, to which the induction hypothesis applies as it stands.'
-legacy_target: grp.abelian.aligned-bases
+proves: grp.abelian.aligned-bases
+scope_review: reconciled
 references:
 - grp.abelian.free-abelian-universal-property
 - grp.abelian.kernel-of-a-surjection-to-z
@@ -98,3 +99,18 @@ annotations:
   packaging:
   - Induction on $n$, with an extremal choice (the least positive generator of an image $g(H)$) at each
     step.
+requires:
+- atom: grp.abelian.free-abelian-universal-property
+  capability: apply
+  reason: Integer-valued coordinate maps turn divisibility under every homomorphism into divisibility
+    of a vector.
+- atom: grp.abelian.kernel-of-a-surjection-to-z
+  capability: apply
+  reason: After finding a vector mapped to one, the kernel of that map has a basis and one smaller rank.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: The nonzero image of the subgroup under an integer-valued homomorphism has a least positive
+    generator.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: A vector mapped to one and the kernel give complementary subgroups of the ambient group.

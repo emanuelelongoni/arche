@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.abelian.character]], [[grp.foundations.order-of-element]], (R).'
 - atom: grp.foundations.order-of-element
   citation: '[[grp.abelian.character]], [[grp.foundations.order-of-element]], (R).'
-legacy_target: grp.abelian.dual-of-cyclic
+proves: grp.abelian.dual-of-cyclic
+scope_review: reconciled
 references:
 - grp.abelian.character
 - grp.foundations.order-of-element
@@ -32,3 +33,14 @@ annotations:
   - '[[grp.abelian.character]], [[grp.foundations.order-of-element]], (R).'
   packaging:
   - 'Direct: an explicit isomorphism.'
+requires:
+- atom: grp.abelian.character-group-properties
+  capability: apply
+  reason: Finite-order elements have character values among roots of unity, and multiplication of characters
+    is pointwise.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Equality of two powers is congruence of their exponents modulo the generator order.
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: apply
+  reason: The group of possible values at the generator is cyclic of order n.

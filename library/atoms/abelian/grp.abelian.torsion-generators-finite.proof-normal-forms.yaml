@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.abelian.product-of-cyclics-covers]], [[grp.foundations.order-of-element]], [[grp.homs.first-isomorphism]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.abelian.torsion-generators-finite
+proves: grp.abelian.torsion-generators-finite
+scope_review: reconciled
 references:
 - grp.abelian.product-of-cyclics-covers
 - grp.cosets.lagrange
@@ -41,3 +42,19 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.abelian.product-of-cyclics-covers
+  capability: apply
+  reason: The power expression covers each element and the product of cyclic subgroups maps onto the group.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The order of each generator bounds the possible reduced exponents.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Changing an exponent by a multiple of the generator order leaves the power unchanged.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient by the kernel of the product map is isomorphic to the group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index formula turns that quotient description into divisibility of group orders.

@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.homs.quotient-universal-property
   citation: '[[grp.abelian.character-extension]], [[grp.abelian.double-dual]], [[grp.homs.first-isomorphism]],
     [[grp.homs.quotient-universal-property]].'
-legacy_target: grp.abelian.annihilator-correspondence
+proves: grp.abelian.annihilator-correspondence
+scope_review: reconciled
 references:
 - grp.abelian.character-extension
 - grp.abelian.double-dual
@@ -45,3 +46,16 @@ annotations:
     [[grp.homs.quotient-universal-property]].'
   packaging:
   - Direct; the main step compares sizes after proving an inclusion.
+requires:
+- atom: grp.abelian.character-extension
+  capability: apply
+  reason: The annihilator is a restriction kernel of known index and the restriction map is surjective.
+- atom: grp.abelian.double-dual
+  capability: apply
+  reason: Evaluation identifies characters of the dual with elements of G for the reverse annihilator.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Characters trivial on H factor through the quotient, identifying the first annihilator.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The image of restriction identifies the quotient of the dual by its restriction kernel.

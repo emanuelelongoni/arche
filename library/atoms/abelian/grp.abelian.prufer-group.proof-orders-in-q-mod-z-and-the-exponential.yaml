@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* The order of $\overline{a/b}$ is the reduced denominator $b$, so "order a power of $p$" means "denominator a power of $p$". The exponential map turns addition modulo $1$ into multiplication of roots of unity.
 
-  *(b).* $\mathbb{Z}[1/p]/\mathbb{Z}$ is the set of classes $x + \mathbb{Z}$ with $x \in \mathbb{Z}[1/p]$, which is a subgroup of $\mathbb{Q}/\mathbb{Z}$ because $\mathbb{Z}[1/p]$ is a subgroup of $\mathbb{Q}$ containing $\mathbb{Z}$. Let $a/b$ be in lowest terms with $b \ge 1$. By the notation paragraph, $\overline{a/b}$ has order $b$. If $b = p^n$ then $\overline{a/b} \in \mathbb{Z}[1/p]/\mathbb{Z}$. Conversely an element of $\mathbb{Z}[1/p]/\mathbb{Z}$ is $\overline{a/p^n}$, and $p^n \cdot \overline{a/p^n} = \overline{a} = 0$, so its order divides $p^n$ and is a power of $p$. So the elements of $p$-power order in $\mathbb{Q}/\mathbb{Z}$ are exactly the elements of $\mathbb{Z}[1/p]/\mathbb{Z}$.
+  *(b).* $\mathbb{Z}[1/p]/\mathbb{Z}$ is the set of classes $x + \mathbb{Z}$ with $x \in \mathbb{Z}[1/p]$, which is a subgroup of $\mathbb{Q}/\mathbb{Z}$ because $\mathbb{Z}[1/p]$ is a subgroup of $\mathbb{Q}$ containing $\mathbb{Z}$. Let $a/b$ be in lowest terms with $b \ge 1$. The class $\overline{a/b}$ is killed by an integer $k$ precisely when $ka/b$ is an integer. Since $a$ and $b$ are coprime, its order is $b$. If $b = p^n$ then $\overline{a/b} \in \mathbb{Z}[1/p]/\mathbb{Z}$. Conversely an element of $\mathbb{Z}[1/p]/\mathbb{Z}$ is $\overline{a/p^n}$, and $p^n \cdot \overline{a/p^n} = \overline{a} = 0$, so its order divides $p^n$ and is a power of $p$. So the elements of $p$-power order in $\mathbb{Q}/\mathbb{Z}$ are exactly the elements of $\mathbb{Z}[1/p]/\mathbb{Z}$.
 
   *(c).* Define $\varepsilon : \mathbb{Z}[1/p] \to \mathbb{C}^\times$ by $\varepsilon(x) = e^{2\pi i x}$, where $\mathbb{C}^\times$ is the group of non-zero complex numbers under multiplication. It is a homomorphism, since $e^{2\pi i (x + y)} = e^{2\pi i x} e^{2\pi i y}$. For real $x$, $e^{2\pi i x} = 1$ exactly when $x$ is an integer, so the kernel of $\varepsilon$ is $\mathbb{Z}$. The image consists of the numbers $e^{2\pi i a/p^n}$. Each satisfies $z^{p^n} = 1$; conversely the complex solutions of $z^{p^n} = 1$ are the $p^n$ numbers $e^{2\pi i a/p^n}$, $0 \le a < p^n$. So the image is $\mu_{p^\infty}$, and by the first isomorphism theorem ([[grp.homs.first-isomorphism]]) $\overline{x} \mapsto e^{2\pi i x}$ is an isomorphism from $\mathbb{Z}[1/p]/\mathbb{Z}$ onto $\mu_{p^\infty}$. It sends $L_n$, the set of classes $\overline{a/p^n}$, onto the set of numbers $e^{2\pi i a / p^n}$, which is $\mu_{p^n}$. $\blacksquare$
 source:
@@ -21,7 +21,8 @@ cited_uses:
 - atom: grp.zoo.circle
   citation: '[[grp.homs.first-isomorphism]]; the facts about $e^{2\pi i x}$ just quoted, which are also
     on the data sheet [[grp.zoo.circle]]. Not Zorn''s lemma, nor any form of choice.'
-legacy_target: grp.abelian.prufer-group
+proves: grp.abelian.prufer-group-models
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.zoo.circle
@@ -31,3 +32,14 @@ annotations:
     data sheet [[grp.zoo.circle]]. Not Zorn''s lemma, nor any form of choice.'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The exponential map identifies the quotient by its integer kernel with its image.
+- atom: grp.zoo.circle
+  capability: apply
+  reason: The real exponential homomorphism has kernel Z.
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: apply
+  reason: The exponential image of the fractions with p-power denominators gives precisely the corresponding
+    roots of unity.

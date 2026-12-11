@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of parts 1 and 2: triangularise by rows and count a box of representatives.**
+  **Proof of the square-matrix index formula by triangularising and counting representatives.**
 
   *Idea.* Row operations do not change $R(A)$, and they make $A$ upper triangular. For a triangular matrix with positive diagonal $t_1, \dots, t_n$, the vectors with $0 \le w_i < t_i$ contain exactly one element of each coset, and there are $t_1 \cdots t_n$ of them.
 
@@ -31,7 +31,8 @@ cited_uses:
   citation: '[[grp.abelian.relation-matrix]] (row operations), [[grp.homs.quotient-universal-property]],
     and facts of linear algebra: the determinant of a triangular matrix, expansion along a column, and
     that a square matrix with determinant $0$ has dependent columns.'
-legacy_target: grp.abelian.index-is-determinant
+proves: grp.abelian.square-row-subgroup-index
+scope_review: reconciled
 references:
 - grp.abelian.relation-matrix
 - grp.homs.quotient-universal-property
@@ -42,3 +43,12 @@ annotations:
     matrix with determinant $0$ has dependent columns.'
   packaging:
   - 'Direct: an explicit set of coset representatives. Part 3 is not reached by this proof.'
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: apply
+  reason: Unimodular operations preserve the integer row subgroup while changing the determinant at most
+    in sign.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: A nonzero integer linear functional vanishing on the rows factors through the quotient, proving
+    it infinite when the determinant vanishes.

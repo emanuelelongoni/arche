@@ -23,7 +23,8 @@ cited_uses:
 - atom: grp.products.internal-direct-product
   citation: '[[grp.products.internal-direct-product]], $(\ast)$ of [[grp.abelian.primary-component.proof-union-and-surjection]]
     for part 3.'
-legacy_target: grp.abelian.coprime-splitting
+proves: grp.abelian.coprime-splitting
+scope_review: reconciled
 references:
 - grp.abelian.primary-component.proof-union-and-surjection
 - grp.products.internal-direct-product
@@ -33,3 +34,17 @@ annotations:
     for part 3.'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Bézout's identity turns a single element into the product of two powers in the respective killed
+    subgroups.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: The sets of elements killed by m and n are subgroups.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Trivial intersection and a product covering the group give the internal direct product.
+- atom: grp.abelian.order-divides-power-of-exponent
+  capability: apply
+  reason: Every prime dividing the size of a finite killed subgroup divides the exponent that kills it.

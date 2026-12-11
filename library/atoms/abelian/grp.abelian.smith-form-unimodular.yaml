@@ -1,0 +1,21 @@
+id: grp.abelian.smith-form-unimodular
+kind: statement
+cluster: abelian
+status: draft
+body: For every $m \times n$ integer matrix $A$, there are unimodular integer matrices $P$ and $Q$ of
+  sizes $m$ and $n$ such that $PAQ$ is diagonal with positive nonzero diagonal entries $d_1,\dots,d_k$
+  satisfying $d_i\mid d_{i+1}$. The number of these entries equals the rank of $A$ over $\mathbb{Q}$.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 156
+  last: 160
+references: []
+relations:
+- relation: specialises
+  target: grp.abelian.smith-normal-form
+  reason: The conclusion requires unimodular coordinate changes and identifies the rational rank from
+    the diagonal.
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: A unimodular matrix has an integer inverse and the diagonal form is a divisor chain.

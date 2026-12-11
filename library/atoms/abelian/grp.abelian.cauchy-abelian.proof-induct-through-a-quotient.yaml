@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.foundations.order-of-power
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]],
     [[grp.foundations.order-of-power]].'
-legacy_target: grp.abelian.cauchy-abelian
+proves: grp.abelian.cauchy-abelian
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.quotient-group
@@ -42,3 +43,16 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]].'
   packaging:
   - Strong induction on $|G|$, with two cases.
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: From an element with order divisible by p, taking the appropriate power gives order p.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The cyclic subgroup is normal and the quotient supplies a smaller abelian group for the induction.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The quotient order is the original order divided by the cyclic subgroup order.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: When a quotient element has order p, the order of any lift is divisible by p.

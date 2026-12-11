@@ -26,7 +26,8 @@ cited_uses:
   citation: '[[grp.abelian.maximal-order-and-exponent]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]].'
 - atom: grp.foundations.order-of-power
   citation: '[[grp.abelian.maximal-order-and-exponent]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]].'
-legacy_target: grp.abelian.exponent
+proves: grp.abelian.exponent
+scope_review: reconciled
 references:
 - grp.abelian.maximal-order-and-exponent
 - grp.foundations.commuting-coprime-orders
@@ -36,3 +37,14 @@ annotations:
   - '[[grp.abelian.maximal-order-and-exponent]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]].'
   packaging:
   - 'Contradiction, from an extremal choice: an element of largest order.'
+requires:
+- atom: grp.abelian.maximal-order-and-exponent
+  capability: apply
+  reason: Finite exponent guarantees a largest element order, and divisibility by that order gives equality
+    with the exponent.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Taking powers isolates the prime part of one element and removes that prime part from the other.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: Multiplying the two commuting parts of coprime orders gives an element of strictly larger order.

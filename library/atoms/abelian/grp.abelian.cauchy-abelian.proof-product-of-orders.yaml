@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.products.direct-product
   citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
     [[grp.foundations.order-of-power]].'
-legacy_target: grp.abelian.cauchy-abelian
+proves: grp.abelian.cauchy-abelian
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.order-of-power
@@ -44,3 +45,16 @@ annotations:
   - '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
   packaging:
   - 'Direct: one homomorphism and a divisibility.'
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The source is a product of cyclic groups with orders equal to the individual element orders.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The surjection identifies the group with the quotient of that product by its kernel.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The group order divides the product order, so p divides one of the cyclic factor orders.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Taking a power of the corresponding element gives order p.

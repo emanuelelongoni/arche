@@ -16,10 +16,18 @@ source:
   first: 224
   last: 235
 cited_uses: []
-legacy_target: grp.abelian.product-of-all-elements
+proves: grp.abelian.product-of-all-elements
+scope_review: reconciled
 references: []
 annotations:
   uses_note:
   - Only the group axioms and commutativity.
   packaging:
   - 'Direct: the factors are paired off by an involution.'
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: A nonidentity element fixed by inversion has order two.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Commutativity allows the factors to be regrouped in inverse pairs.

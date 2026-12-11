@@ -17,7 +17,8 @@ source:
 cited_uses:
 - atom: grp.foundations.order-of-power
   citation: (R), [[grp.foundations.order-of-power]].
-legacy_target: grp.abelian.roots-of-roots-of-unity
+proves: grp.abelian.roots-of-roots-of-unity
+scope_review: reconciled
 references:
 - grp.foundations.order-of-power
 annotations:
@@ -25,3 +26,13 @@ annotations:
   - (R), [[grp.foundations.order-of-power]].
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: apply
+  reason: The domain and codomain of the power map on roots of unity are cyclic of known orders.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The k-th power of a generator of order mk has order m and hence generates the codomain.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Every fibre of the surjective power map has the same size as its kernel.

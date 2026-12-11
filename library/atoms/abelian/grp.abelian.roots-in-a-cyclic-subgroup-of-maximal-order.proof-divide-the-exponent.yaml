@@ -7,6 +7,8 @@ body: |-
 
   *Idea.* In the cyclic group $\langle u \rangle$ of order $p^n$, the elements killed by $p^{n-k}$ are exactly the $p^k$-th powers. An element $b^{p^k}$ that lands in $\langle u \rangle$ is killed by $p^{n-k}$, because $b^{p^n} = e$. Parts 2 and 3 correct a representative of a coset by such a root.
 
+  By Lagrange’s theorem every element order is a power of $p$. As $u$ has largest order $p^n$, each element order divides $p^n$, so $a^{p^n} = e$ for all $a \in A$. Call this $(\star)$.
+
   *Part 1.* Write $z = u^s$ with $s$ an integer. Then $u^{s p^{n-k}} = z^{p^{n-k}} = e$, so $p^n$ divides $s p^{n-k}$ ([[grp.foundations.order-of-element]]), and therefore $p^k$ divides $s$. Put $c = u^{s / p^k}$, an element of $\langle u \rangle$; then $c^{p^k} = u^s = z$.
 
   For the consequence, let $b \in A$ with $b^{p^k} \in \langle u \rangle$. If $k \ge n$, then $b^{p^k} = e$ by $(\star)$, and $c = e$ will do. If $k \le n$, put $z = b^{p^k}$. Then $z \in \langle u \rangle$ and $z^{p^{n-k}} = b^{p^n} = e$ by $(\star)$, so the first sentence gives $c \in \langle u \rangle$ with $c^{p^k} = z = b^{p^k}$. This is the only place in the lemma where the largest order of $u$ is used.
@@ -31,7 +33,8 @@ cited_uses:
 - atom: grp.foundations.order-of-power
   citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.quotient-group]],
     and [[grp.cosets.lagrange]] through $(\star)$.'
-legacy_target: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+proves: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.quotient-group
@@ -43,3 +46,16 @@ annotations:
     and [[grp.cosets.lagrange]] through $(\star)$.'
   packaging:
   - Direct, part by part; each part uses the one before.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Every element order is a power of p and therefore divides the largest element order.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Taking powers of a coset is compatible with taking powers of a representative.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The order criterion turns the power equation into an integer divisibility condition.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: A nontrivial coset of prime-power order has a power of order p.

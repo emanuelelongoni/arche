@@ -549,7 +549,7 @@ To name this subgroup, put $r = (1\,3\,2\,4)$ and $s = (1\,2)$, both in $HV$. Th
 
 By [[grp.homs.second-isomorphism]], $HN/N \cong H/(H \cap N)$, so $|HN/N| = [H : H \cap N] = |H| / |H \cap N|$, which divides $|H|$ ([[grp.cosets.lagrange]] in $H$). On the other hand $HN/N$ is a subgroup of the finite group $G/N$, of order $[G : N]$, so $|HN/N|$ divides $[G : N]$ (Lagrange in $G/N$). A positive integer dividing two coprime integers is $1$. So $HN/N$ is trivial: $hN = N$ for every $h \in H$, that is $H \subseteq N$.
 
-For the deduction, let $\sigma \in S_n$ have odd order and put $H = \langle \sigma \rangle$, of odd order. The alternating group $A_n$ is normal of index $2$ in $S_n$ for $n \ge 2$ ([[grp.permutations.alternating-group]]), and $2$ is coprime to $|H|$. So $\sigma \in A_n$. (For $n = 1$ every permutation is the identity, which is even.)
+For the deduction, let $\sigma \in S_n$ have odd order and put $H = \langle \sigma \rangle$, of odd order. The alternating group $A_n$ is normal of index $2$ in $S_n$ for $n \ge 2$ ([[grp.permutations.alternating-group]]), and $2$ is coprime to $|H|$. So $\sigma \in A_n$. (For $n < 2$ every permutation is the identity, which is even.)
 
 **Techniques.** [[tech.slide-across-the-diamond]]: the image of $H$ in $G/N$ is identified with $H/(H \cap N)$, so that one order is seen inside two groups at once. [[tech.squeeze-by-coprime-divisibility]]: that order divides $|H|$ and $[G : N]$.
 

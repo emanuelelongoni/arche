@@ -9,3 +9,14 @@ source:
   first: 219
   last: 219
 references: []
+relations:
+- relation: specialises
+  target: grp.homs.centre-characteristic
+  reason: Isolates the assertion about the centre in Part 1.
+requires:
+- atom: grp.cosets.centre
+  capability: interpret
+  reason: Identify the centre as the subgroup of elements commuting with the whole group.
+- atom: grp.homs.characteristic-subgroup
+  capability: interpret
+  reason: Read invariance under every automorphism as characteristicity.

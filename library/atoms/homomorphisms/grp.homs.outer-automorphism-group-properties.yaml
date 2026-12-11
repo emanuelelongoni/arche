@@ -12,3 +12,15 @@ source:
   last: 172
 references:
 - grp.homs.outer-automorphism-group
+relations:
+- relation: uses
+  target: grp.homs.outer-automorphism-group
+  reason: Uses the outer automorphism group as the quotient in which the coset criterion and triviality statements
+    are made.
+requires:
+- atom: grp.homs.outer-automorphism-group
+  capability: interpret
+  reason: Identify which automorphism group is divided by which normal subgroup.
+- atom: grp.cosets.quotient-group
+  capability: interpret
+  reason: Read equality of the quotient elements as equality of cosets and recognise the quotient projection.

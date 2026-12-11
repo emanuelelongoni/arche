@@ -9,3 +9,14 @@ source:
   first: 186
   last: 186
 references: []
+relations:
+- relation: specialises
+  target: grp.homs.cyclic-unit-groups
+  reason: Isolates the necessary condition on the modulus for cyclicity of the unit group.
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: interpret
+  reason: Identify the group of units at each proposed modulus.
+- atom: grp.foundations.cyclic-group
+  capability: interpret
+  reason: Read the hypothesis that the unit group has one generator.

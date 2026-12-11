@@ -9,3 +9,14 @@ source:
   first: 148
   last: 150
 references: []
+relations:
+- relation: illuminates
+  target: grp.homs.homs-between-cyclic
+  reason: Describes the listed generator images in Part 1 as the unique subgroup of the target of order gcd(m,n).
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: interpret
+  reason: Identify the finite cyclic domain by its distinguished generator and the target by its order.
+- atom: grp.homs.homomorphism
+  capability: interpret
+  reason: Read evaluation at the generator as a map from homomorphisms to elements of the target.

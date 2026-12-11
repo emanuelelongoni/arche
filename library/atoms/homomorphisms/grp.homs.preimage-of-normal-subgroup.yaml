@@ -9,3 +9,14 @@ source:
   first: 140
   last: 143
 references: []
+relations:
+- relation: specialises
+  target: grp.homs.preimage-of-subgroup
+  reason: Isolates the conclusion of Part 2 under the extra assumption of normality in the codomain.
+requires:
+- atom: grp.homs.image-and-preimage
+  capability: interpret
+  reason: Read the preimage as the set of domain elements whose images belong to the specified subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: interpret
+  reason: Read which group contains the normal subgroup before and after the pullback.

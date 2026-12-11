@@ -9,3 +9,17 @@ source:
   first: 131
   last: 134
 references: []
+relations:
+- relation: specialises
+  target: grp.homs.homs-from-cyclic
+  reason: Restricts the classification of generator images to finite cyclic domains as in Part 2.
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: interpret
+  reason: Read $A=\langle a\rangle$ as saying every domain element is a power of its generator.
+- atom: grp.homs.homomorphism
+  capability: interpret
+  reason: Read the constraint on the image of the specified generator.
+- atom: grp.foundations.order-of-element
+  capability: interpret
+  reason: Relate the exponent condition to the order of the candidate image.

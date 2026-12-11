@@ -9,3 +9,18 @@ source:
   first: 193
   last: 193
 references: []
+relations:
+- relation: specialises
+  target: grp.homs.aut-of-v4
+  reason: Isolates the restriction isomorphism and uniqueness of extension for permutations of the three nonidentity
+    elements.
+requires:
+- atom: grp.zoo.v4
+  capability: interpret
+  reason: Identify the four-group and its three nonidentity elements.
+- atom: grp.homs.automorphism-group
+  capability: interpret
+  reason: Read restriction as a map defined on the automorphisms of the whole four-group.
+- atom: grp.permutations.symmetric-group
+  capability: interpret
+  reason: Read the codomain as permutations of the three-element subset.

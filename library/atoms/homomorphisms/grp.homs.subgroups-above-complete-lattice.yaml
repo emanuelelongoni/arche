@@ -14,3 +14,14 @@ references:
 - grp.homs.subgroups-above
 - grp.order.complete-lattice
 - grp.order.subgroup-lattice
+relations:
+- relation: uses
+  target: grp.homs.subgroups-above
+  reason: Uses the interval of subgroups containing N to state its arbitrary meets and joins.
+requires:
+- atom: grp.homs.subgroups-above
+  capability: interpret
+  reason: Identify which subgroups belong to the interval and how it is ordered.
+- atom: grp.order.complete-lattice
+  capability: interpret
+  reason: Read meet and join as greatest lower bound and least upper bound, including for the empty family.

@@ -9,3 +9,18 @@ source:
   first: 112
   last: 114
 references: []
+relations:
+- relation: specialises
+  target: grp.homs.kernel-normal
+  reason: Combines the normality conclusion of Part 1 with the two descriptions of each nonempty fibre in
+    Part 3.
+requires:
+- atom: grp.homs.homomorphism
+  capability: interpret
+  reason: Identify the kernel and distinguish it from the fibre above an arbitrary image value.
+- atom: grp.cosets.coset
+  capability: interpret
+  reason: Distinguish left and right cosets with the same representative.
+- atom: grp.cosets.normal-subgroup
+  capability: interpret
+  reason: Read normality as equality of those left and right cosets for all representatives.

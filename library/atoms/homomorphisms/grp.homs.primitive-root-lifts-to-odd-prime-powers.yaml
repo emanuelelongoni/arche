@@ -9,3 +9,15 @@ source:
   first: 172
   last: 176
 references: []
+relations:
+- relation: specialises
+  target: grp.homs.units-mod-odd-prime-power
+  reason: Combines cyclicity with the criterion for a single integer to generate at every level and the choice
+    of lift in Parts 1 and 3.
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: interpret
+  reason: Distinguish the residue class of one integer in the unit groups at different moduli.
+- atom: grp.foundations.generators-of-cyclic
+  capability: interpret
+  reason: Read a primitive root modulo a prime power as a generator of its full unit group.

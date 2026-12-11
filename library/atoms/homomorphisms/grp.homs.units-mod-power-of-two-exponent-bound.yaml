@@ -9,3 +9,14 @@ source:
   first: 183
   last: 183
 references: []
+relations:
+- relation: specialises
+  target: grp.homs.units-mod-power-of-two
+  reason: Isolates the common vanishing exponent and the noncyclicity conclusion in Part 3.
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: interpret
+  reason: Read the congruence as a power being the identity in the unit group.
+- atom: grp.foundations.cyclic-group
+  capability: interpret
+  reason: Read noncyclicity as the absence of a generator.

@@ -12,3 +12,15 @@ source:
   last: 234
 references:
 - grp.homs.short-exact-sequence
+relations:
+- relation: uses
+  target: grp.homs.short-exact-sequence
+  reason: Uses exactness at G together with injectivity and surjectivity to specify the subgroups and quotients
+    in the two forms.
+requires:
+- atom: grp.homs.short-exact-sequence
+  capability: interpret
+  reason: Read the conditions at the left, right and middle maps of the sequence.
+- atom: grp.cosets.quotient-group
+  capability: interpret
+  reason: Read the quotient constructed from the image or from the given normal subgroup.

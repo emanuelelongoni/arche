@@ -9,3 +9,18 @@ source:
   first: 172
   last: 175
 references: []
+relations:
+- relation: specialises
+  target: grp.homs.units-mod-odd-prime-power
+  reason: Combines cyclicity with the construction of a primitive root from two factors of coprime orders
+    in Parts 1 and 2.
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: interpret
+  reason: Read both unit groups as groups of invertible residue classes with different moduli.
+- atom: grp.foundations.generators-of-cyclic
+  capability: interpret
+  reason: Read a primitive root as a generator of a unit group.
+- atom: grp.foundations.order-of-element
+  capability: interpret
+  reason: Read the claimed orders in the unit group modulo the prime power.

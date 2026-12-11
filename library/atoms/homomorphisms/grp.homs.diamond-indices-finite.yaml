@@ -9,3 +9,14 @@ source:
   first: 171
   last: 178
 references: []
+relations:
+- relation: specialises
+  target: grp.homs.diamond-indices
+  reason: Restricts the product formula and index equality in Parts 2 and 3 to finite subgroups.
+requires:
+- atom: grp.cosets.set-product
+  capability: interpret
+  reason: Read HK as the set of products of one element of each subgroup.
+- atom: grp.cosets.index
+  capability: interpret
+  reason: Read the two indices only when the indicated ambient sets are groups.

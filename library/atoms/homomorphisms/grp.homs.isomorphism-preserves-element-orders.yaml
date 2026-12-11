@@ -9,3 +9,14 @@ source:
   first: 159
   last: 162
 references: []
+relations:
+- relation: specialises
+  target: grp.homs.isomorphism-invariants
+  reason: Isolates preservation of individual orders and the bijections on sets of fixed order in Part 2.
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: interpret
+  reason: Read the map as a bijective group homomorphism.
+- atom: grp.foundations.order-of-element
+  capability: interpret
+  reason: Distinguish finite and infinite orders and identify the sets at each fixed order.

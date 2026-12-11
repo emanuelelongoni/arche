@@ -9,3 +9,14 @@ source:
   first: 193
   last: 193
 references: []
+relations:
+- relation: specialises
+  target: grp.homs.simple-abelian
+  reason: Isolates the prime-order classification of simple abelian groups in Part 2.
+requires:
+- atom: grp.homs.simple-group
+  capability: interpret
+  reason: Recognise simplicity as nontriviality with only the two extremal normal subgroups.
+- atom: grp.foundations.cyclic-group
+  capability: interpret
+  reason: Identify the finite cyclic groups in the classification by their orders.

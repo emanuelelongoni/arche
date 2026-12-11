@@ -1,0 +1,22 @@
+id: grp.extensions.character-basic-properties
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Proposition (basic properties of characters).** Let $V$ be a finite-dimensional complex representation of a finite group $G$. Then $\chi_V(e)=\dim V$, the character is constant on conjugacy classes, and isomorphic representations have the same character. The character of a direct sum is the sum of the characters of the summands. In dimension one, $g$ acts by multiplication by $\chi_V(g)$, and $\chi_V:G\to\mathbb C^\times$ is a homomorphism.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 222
+  last: 228
+references: []
+relations:
+- relation: specialises
+  target: grp.extensions.character
+  reason: Extracts the five consequences of the trace definition that are proved in the accompanying argument.
+requires:
+- atom: grp.extensions.character
+  capability: interpret
+  reason: Read the trace character, its degree and the class function condition.
+- atom: grp.extensions.linear-representation
+  capability: interpret
+  reason: Read isomorphisms, invariant subspaces and direct sums of representations.

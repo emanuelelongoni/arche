@@ -1,0 +1,25 @@
+id: grp.extensions.elementary-trace-identities.proof-sum-diagonal-entries
+kind: proof
+cluster: extensions
+status: draft
+body: 'Linearity follows by adding or scaling the diagonal entries. Write $A=(a_{ij})$ and $B=(b_{ji})$ with
+  $A$ of size $m\times n$ and $B$ of size $n\times m$. The two traces are
+
+  $$\operatorname{tr}(AB)=\sum_{i=1}^{m}\sum_{j=1}^{n} a_{ij}b_{ji},\qquad \operatorname{tr}(BA)=\sum_{j=1}^{n}\sum_{i=1}^{m}
+  b_{ji}a_{ij}.$$
+
+  They agree by commutativity of scalar multiplication. Taking the two factors to be $SA$ and $S^{-1}$ gives
+  invariance under conjugation, which is the change-of-basis formula. For a diagonal matrix the diagonal entries
+  are its eigenvalues with multiplicity, so summing them gives the last identity.'
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 156
+  last: 160
+references: []
+proves: grp.extensions.elementary-trace-identities
+scope_review: reconciled
+requires:
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: Use matrix multiplication and conjugation by the invertible change-of-basis matrix to compare the
+    two trace sums.

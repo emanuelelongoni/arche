@@ -34,7 +34,8 @@ cited_uses:
   citation: '[[grp.homs.first-isomorphism]], [[grp.extensions.equivalence-is-isomorphism]], [[grp.homs.automorphism-group]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.homs.first-isomorphism]], [[grp.extensions.equivalence-is-isomorphism]], [[grp.homs.automorphism-group]].'
-legacy_target: grp.extensions.count-classes-on-a-middle-group
+proves: grp.extensions.count-classes-on-a-middle-group
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.extensions.equivalence-is-isomorphism
@@ -45,3 +46,21 @@ annotations:
   - '[[grp.homs.first-isomorphism]], [[grp.extensions.equivalence-is-isomorphism]], [[grp.homs.automorphism-group]].'
   packaging:
   - 'Direct: a bijection with a set of cosets.'
+requires:
+- atom: grp.extensions.extension
+  capability: interpret
+  reason: Read the fixed image of the kernel and the prescribed quotient as the endpoints of the extensions
+    being counted.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Describe every quotient map with kernel K by the resulting isomorphism from G/K to Q.
+- atom: grp.actions.action
+  capability: apply
+  reason: Use the free transitive action on possible identifications to replace equivalence classes by subgroup
+    orbits.
+- atom: grp.cosets.index
+  capability: apply
+  reason: Count the right cosets that arise as orbits of the subgroup acting by left multiplication.
+- atom: grp.extensions.equivalence-is-isomorphism
+  capability: apply
+  reason: Identify each morphism with an automorphism carrying the appropriate kernel image onto the other.

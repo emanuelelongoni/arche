@@ -1,0 +1,21 @@
+id: grp.foundations.finite-cancellative-semigroup.proof-idempotent-power-is-identity
+kind: proof
+cluster: foundations
+status: draft
+body: 'Choose an idempotent e. For every b, e(eb) = eb and (be)e = be. Left cancellation of e in the first
+  equality and right cancellation of e in the second give eb = b = be. Apply the repeated-power argument
+  inside the finite subsemigroup of positive powers of b: some bᵐ is idempotent. Every idempotent is an
+  identity by the same cancellation argument, hence bᵐ = e. If m = 1 then b = e is its own inverse. Otherwise
+  bᵐ⁻¹ is a two-sided inverse of b.'
+source:
+  path: migration/source/blueprint/grp.foundations.yaml
+  first: 179
+  last: 179
+references: []
+proves: grp.foundations.finite-cancellative-semigroup
+requires:
+- atom: grp.foundations.idempotent-in-finite-semigroup
+  capability: apply
+  reason: Apply the existence theorem first in the whole semigroup and then in the finite subsemigroup
+    of positive powers.
+scope_review: reconciled

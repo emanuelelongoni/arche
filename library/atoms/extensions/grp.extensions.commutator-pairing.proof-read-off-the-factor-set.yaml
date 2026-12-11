@@ -9,7 +9,7 @@ body: |-
 
   Fix a normalised section $s$, write $f = f_s$, and put $c(x, y) = f(x, y) - f(y, x)$.
 
-  *The commutator of two section values.* As in item 4 of Proof A, $[s(x), s(y)] = \iota(c(x, y))$; that computation uses only the definition of $f$ and $xy = yx$.
+  *The commutator of two section values.* The products $s(x)s(y)=\iota(f(x,y))s(xy)$ and $s(y)s(x)=\iota(f(y,x))s(xy)$ use the same section value because $Q$ is abelian. Multiplying the first product by the inverse of the second gives $[s(x),s(y)]=\iota(f(x,y)-f(y,x))=\iota(c(x,y))$.
 
   *Independence of the section.* Another normalised section is $s'(x) = \iota(b(x))\, s(x)$ for a normalised $1$-cochain $b$, and $f_{s'} = f + db$ ([[grp.extensions.factor-set]], item 2). Here $db(x, y) = b(x) + b(y) - b(xy)$ is symmetric in $x$ and $y$, as $xy = yx$. So $f_{s'}(x, y) - f_{s'}(y, x) = c(x, y)$.
 
@@ -45,7 +45,8 @@ cited_uses:
   citation: '[[grp.extensions.factor-set]], [[grp.extensions.two-cocycle]], [[grp.extensions.section]].'
 - atom: grp.extensions.two-cocycle
   citation: '[[grp.extensions.factor-set]], [[grp.extensions.two-cocycle]], [[grp.extensions.section]].'
-legacy_target: grp.extensions.commutator-pairing
+proves: grp.extensions.commutator-pairing
+scope_review: reconciled
 references:
 - grp.extensions.factor-set
 - grp.extensions.section
@@ -55,3 +56,19 @@ annotations:
   - '[[grp.extensions.factor-set]], [[grp.extensions.two-cocycle]], [[grp.extensions.section]].'
   packaging:
   - Direct; item 2 is a calculation with three instances of one identity.
+requires:
+- atom: grp.extensions.central-extension
+  capability: interpret
+  reason: Use the central kernel for the cases where prescribed lifts cannot both be values of one normalised
+    section.
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: Compute the commutator of section values, compare factor sets under changing sections and use invariance
+    under equivalence.
+- atom: grp.extensions.section
+  capability: interpret
+  reason: Read the permitted choices of a normalised section in the distinct fibres.
+- atom: grp.extensions.two-cocycle
+  capability: interpret
+  reason: Expand the cocycle identity at three triples to obtain bilinearity and recognise the symmetry of
+    coboundaries.

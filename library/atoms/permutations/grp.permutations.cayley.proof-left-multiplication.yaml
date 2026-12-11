@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.permutations.symmetric-group
   citation: '[[grp.foundations.group]], [[grp.homs.homomorphism]], [[grp.permutations.symmetric-group]],
     [[grp.permutations.sym-depends-only-on-cardinality]].'
-legacy_target: grp.permutations.cayley
+proves: grp.permutations.cayley
+scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.homs.homomorphism
@@ -42,3 +43,16 @@ annotations:
   - '[[grp.foundations.group]], [[grp.homs.homomorphism]], [[grp.permutations.symmetric-group]], [[grp.permutations.sym-depends-only-on-cardinality]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.regular-representation
+  capability: apply
+  reason: Use the left translation formula and evaluate at the identity to distinguish the translations.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Use composition of bijections as the target operation.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Treat the image of the verified injective homomorphism as an isomorphic subgroup.
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: Relabel a finite group of order n to get an embedding in S_n.

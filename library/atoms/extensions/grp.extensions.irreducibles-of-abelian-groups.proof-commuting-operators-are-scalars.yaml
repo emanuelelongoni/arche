@@ -50,7 +50,8 @@ cited_uses:
     [[grp.permutations.cayley]]. Techniques: [[tech.commute-with-an-irreducible-action]] (part 1); [[tech.let-the-group-act]]
     and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements,
     and the action is faithful).'
-legacy_target: grp.extensions.irreducibles-of-abelian-groups
+proves: grp.extensions.irreducibles-of-abelian-groups
+scope_review: reconciled
 references:
 - grp.extensions.complete-reducibility
 - grp.extensions.linear-representation
@@ -67,3 +68,14 @@ annotations:
     and the action is faithful).'
   packaging:
   - Part 1 direct, with a contradiction for the dimension; part 2 direct.
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: Use irreducibility to test invariant lines and the faithful regular representation to detect commutation
+    in G.
+- atom: grp.extensions.schur-endomorphisms-are-scalars
+  capability: apply
+  reason: Recognise that each operator in the abelian action is an intertwiner and hence a scalar.
+- atom: grp.extensions.complete-reducibility
+  capability: apply
+  reason: Decompose the faithful regular action into invariant lines for the converse.

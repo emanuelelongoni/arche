@@ -37,7 +37,8 @@ cited_uses:
 - atom: tech.take-inner-products-with-the-irreducible-characters
   citation: '[[grp.extensions.complete-reducibility]], [[grp.extensions.character-orthogonality]], [[grp.extensions.character]].
     Technique: [[tech.take-inner-products-with-the-irreducible-characters]].'
-legacy_target: grp.extensions.character-determines-representation
+proves: grp.extensions.character-determines-representation
+scope_review: reconciled
 references:
 - grp.extensions.character
 - grp.extensions.character-orthogonality
@@ -49,3 +50,18 @@ annotations:
     Technique: [[tech.take-inner-products-with-the-irreducible-characters]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.complete-reducibility
+  capability: apply
+  reason: Choose decompositions into irreducible summands for both representations being compared.
+- atom: grp.extensions.character-basic-properties
+  capability: apply
+  reason: Add the characters of the summands, identify those of isomorphic summands and place all irreducible
+    characters in the space of class functions.
+- atom: grp.extensions.character-orthogonality
+  capability: apply
+  reason: Isolate each multiplicity, show linear independence and obtain the norm-squared criterion for irreducibility.
+- atom: grp.extensions.character
+  capability: interpret
+  reason: Use that the space of class functions has one basis vector per conjugacy class to bound the number
+    of irreducibles.

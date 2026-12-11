@@ -62,3 +62,29 @@ annotations:
   packaging:
   - Direct, with a case split on $n_2$ in Step 2.
 proves: grp.sylow.simple-of-order-60
+scope_review: reconciled
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: A proper coset action of a simple group is faithful, ruling out indices at most four and embedding
+    the group at index five.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Orders of possible images and possible normalisers must divide their ambient orders.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The count of Sylow subgroups both supplies arithmetic constraints and equals the relevant normaliser
+    index.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The six Sylow 5-subgroups provide twenty-four order-five elements, forcing an overlap if there
+    are fifteen Sylow 2-subgroups.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Each subgroup of order four is abelian and hence normalises its order-two intersection.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign of the coset representation has trivial image because an index-two subgroup is impossible.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The image lies in A_5 and its order of sixty forces equality.

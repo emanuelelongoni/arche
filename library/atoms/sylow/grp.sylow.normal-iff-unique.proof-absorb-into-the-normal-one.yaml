@@ -30,7 +30,8 @@ cited_uses:
   citation: '[[grp.sylow.product-with-normal-p-subgroup]], [[grp.sylow.first-facts]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.sylow.product-with-normal-p-subgroup
   citation: '[[grp.sylow.product-with-normal-p-subgroup]], [[grp.sylow.first-facts]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.sylow.normal-iff-unique
+proves: grp.sylow.normal-iff-unique
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.sylow.first-facts
@@ -42,3 +43,13 @@ annotations:
   - '[[grp.sylow.product-with-normal-p-subgroup]], [[grp.sylow.first-facts]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - A cycle of implications, each direct.
+requires:
+- atom: grp.sylow.product-with-normal-p-subgroup
+  capability: apply
+  reason: A normal Sylow subgroup multiplied by any p-subgroup gives a p-subgroup.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: Maximality forces every p-subgroup into the normal Sylow subgroup.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Conjugates of the unique Sylow subgroup are Sylow and hence equal to it.

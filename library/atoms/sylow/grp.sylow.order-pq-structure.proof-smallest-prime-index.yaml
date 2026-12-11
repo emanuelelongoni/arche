@@ -56,7 +56,8 @@ cited_uses:
   citation: '[[grp.actions.cauchy]], [[grp.actions.smallest-prime-index]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
     [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.commuting-coprime-orders]], [[grp.homs.aut-of-cyclic]].
     It does not use the existence of Sylow subgroups, their conjugacy, or either counting condition.'
-legacy_target: grp.sylow.order-pq-structure
+proves: grp.sylow.order-pq-structure
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.actions.smallest-prime-index
@@ -76,3 +77,26 @@ annotations:
     It does not use the existence of Sylow subgroups, their conjugacy, or either counting condition.'
   packaging:
   - Direct, with part 3 split into two cases.
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: There are elements of both prime orders.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: The subgroup of order q has the smallest possible prime index and is therefore normal.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The prime subgroup sizes and the possible element orders give the trivial intersections and
+    the element count.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The two complementary subgroups multiply to the entire group and give unique forms.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group of order pq has exactly one subgroup of order p.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: Commuting generators of orders q and p produce an element of order pq.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: A nontrivial action of the subgroup of order p embeds it in a group of order q-1.

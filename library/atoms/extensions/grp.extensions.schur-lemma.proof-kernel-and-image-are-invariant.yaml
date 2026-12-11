@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.extensions.kernel-and-image-invariant
   citation: '[[grp.extensions.kernel-and-image-invariant]].'
-legacy_target: grp.extensions.schur-lemma
+proves: grp.extensions.schur-nonzero-intertwiner-is-isomorphism
+scope_review: reconciled
 references:
 - grp.extensions.kernel-and-image-invariant
 annotations:
@@ -23,3 +24,11 @@ annotations:
   - '[[grp.extensions.kernel-and-image-invariant]].'
   packaging:
   - Direct, by cases on $T = 0$ or $T \ne 0$.
+requires:
+- atom: grp.extensions.linear-representation
+  capability: interpret
+  reason: Read irreducibility as excluding proper nonzero invariant subspaces.
+- atom: grp.extensions.kernel-and-image-invariant
+  capability: apply
+  reason: Use invariance of the kernel and image to make a nonzero intertwiner bijective, and identify its
+    inverse as an intertwiner.

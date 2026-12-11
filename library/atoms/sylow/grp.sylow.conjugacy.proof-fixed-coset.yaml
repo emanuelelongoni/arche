@@ -41,7 +41,8 @@ cited_uses:
   citation: '[[grp.sylow.existence]], [[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]],
     [[grp.cosets.lagrange]]. Not the lemma, and not Cauchy''s theorem beyond what the existence theorem
     itself used.'
-legacy_target: grp.sylow.conjugacy
+proves: grp.sylow.conjugacy
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.actions.fixed-point-congruence
@@ -53,3 +54,16 @@ annotations:
     Not the lemma, and not Cauchy''s theorem beyond what the existence theorem itself used.'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.existence
+  capability: apply
+  reason: A subgroup of the full p-power order exists.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: A subgroup of the full p-power order is maximal among p-subgroups.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: A p-subgroup acts by left multiplication on the left cosets of the full-order subgroup.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The number of cosets is prime to p, so this action fixes a coset.

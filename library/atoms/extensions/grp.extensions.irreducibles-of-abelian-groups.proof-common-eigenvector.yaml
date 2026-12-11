@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.extensions.commuting-maps-common-eigenvector]]. Technique: [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
 - atom: tech.eigenspaces-of-commuting-maps-are-invariant
   citation: '[[grp.extensions.commuting-maps-common-eigenvector]]. Technique: [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
-legacy_target: grp.extensions.irreducibles-of-abelian-groups
+proves: grp.extensions.abelian-groups-have-only-one-dimensional-irreducibles
+scope_review: reconciled
 references:
 - grp.extensions.commuting-maps-common-eigenvector
 - tech.eigenspaces-of-commuting-maps-are-invariant
@@ -28,3 +29,10 @@ annotations:
   - '[[grp.extensions.commuting-maps-common-eigenvector]]. Technique: [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.linear-representation
+  capability: interpret
+  reason: Use irreducibility to make a nonzero invariant line equal to the full space.
+- atom: grp.extensions.commuting-maps-common-eigenvector
+  capability: apply
+  reason: Find an invariant line by applying the common-eigenvector lemma to the commuting action.

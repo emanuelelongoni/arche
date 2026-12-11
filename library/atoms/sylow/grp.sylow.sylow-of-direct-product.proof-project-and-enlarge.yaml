@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.sylow.first-facts
   citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.sylow.first-facts]]
     (a) and (c).'
-legacy_target: grp.sylow.sylow-of-direct-product
+proves: grp.sylow.sylow-of-direct-product
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.products.direct-product
@@ -43,3 +44,15 @@ annotations:
     (c).'
   packaging:
   - Direct; maximality is used twice.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The projections from the product are homomorphisms and a product of the projected subgroups
+    contains the original subgroup.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The images of a p-group under the projections are p-groups.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Each projected p-subgroup can be enlarged to a maximal one, and maximality in the product forces
+    equality.

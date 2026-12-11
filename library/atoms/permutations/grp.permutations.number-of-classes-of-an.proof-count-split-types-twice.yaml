@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Each class of $A_n$ lies in exactly one class of $S_n$. An even type contributes one class of $A_n$, or two when it splits.
 
-  Every class of $A_n$ is contained in the $S_n$-class of any of its elements, and two $S_n$-classes are disjoint, so the classes of $A_n$ are sorted without overlap by the class of $S_n$ containing them. By [[grp.permutations.number-of-classes-of-sn]] the classes of $S_n$ correspond to the partitions of $n$, by cycle type, and by [[grp.permutations.sign-formulas]] a class lies in $A_n$ exactly when its type has an even number of even parts; there are $e(n)$ of these. By [[grp.permutations.class-splitting-in-an]] each of them is one class of $A_n$, except those whose parts are odd and pairwise distinct, which are two. Such a type has no even parts, so it is among the $e(n)$; there are $d(n)$ of them. So the number of classes of $A_n$ is $(e(n) - d(n)) \cdot 1 + d(n) \cdot 2 = e(n) + d(n)$. The values for $n \le 8$ come from listing the partitions; the script checks them. $\blacksquare$
+  Every class of $A_n$ is contained in the $S_n$-class of any of its elements, and two $S_n$-classes are disjoint, so the classes of $A_n$ are sorted without overlap by the class of $S_n$ containing them. By [[grp.permutations.number-of-classes-of-sn]] the classes of $S_n$ correspond to the partitions of $n$, by cycle type, and by [[grp.permutations.sign-formulas]] a class lies in $A_n$ exactly when its type has an even number of even parts; there are $e(n)$ of these. By [[grp.permutations.class-splitting-in-an]] each of them is one class of $A_n$, except those whose parts are odd and pairwise distinct, which are two. Such a type has no even parts, so it is among the $e(n)$; there are $d(n)$ of them. So the number of classes of $A_n$ is $(e(n) - d(n)) \cdot 1 + d(n) \cdot 2 = e(n) + d(n)$. The displayed values follow by enumerating the partitions of $2$ through $8$ with the two conditions above. $\blacksquare$
 source:
   path: lessons/groups/permutations/08-class-splitting.md
   first: 327
@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.permutations.number-of-classes-of-sn]], [[grp.permutations.sign-formulas]], [[grp.permutations.class-splitting-in-an]].'
 - atom: grp.permutations.sign-formulas
   citation: '[[grp.permutations.number-of-classes-of-sn]], [[grp.permutations.sign-formulas]], [[grp.permutations.class-splitting-in-an]].'
-legacy_target: grp.permutations.number-of-classes-of-an
+proves: grp.permutations.number-of-classes-of-an
+scope_review: reconciled
 references:
 - grp.permutations.class-splitting-in-an
 - grp.permutations.number-of-classes-of-sn
@@ -29,3 +30,13 @@ annotations:
   - '[[grp.permutations.number-of-classes-of-sn]], [[grp.permutations.sign-formulas]], [[grp.permutations.class-splitting-in-an]].'
   packaging:
   - 'Direct: a count.'
+requires:
+- atom: grp.permutations.number-of-classes-of-sn
+  capability: apply
+  reason: Use partitions to enumerate the symmetric-group conjugacy classes.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: Select the types entirely inside the alternating group.
+- atom: grp.permutations.class-splitting-in-an
+  capability: apply
+  reason: Give one extra alternating-group class exactly for each partition into distinct odd parts.

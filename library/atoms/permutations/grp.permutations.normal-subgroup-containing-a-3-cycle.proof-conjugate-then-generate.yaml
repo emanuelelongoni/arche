@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.permutations.three-cycles-conjugate-in-an
   citation: '[[grp.permutations.three-cycles-conjugate-in-an]], [[grp.permutations.an-generated-by-3-cycles]],
     [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.permutations.normal-subgroup-containing-a-3-cycle
+proves: grp.permutations.normal-subgroup-containing-a-3-cycle
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.permutations.an-generated-by-3-cycles
@@ -38,3 +39,13 @@ annotations:
     [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.three-cycles-conjugate-in-an
+  capability: apply
+  reason: Reach every 3-cycle from the one already in the subgroup by an even conjugation.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Carry the original cycle to any such conjugate without leaving the subgroup.
+- atom: grp.permutations.three-cycles-generate-an
+  capability: apply
+  reason: Infer that the subgroup contains all of the alternating group.

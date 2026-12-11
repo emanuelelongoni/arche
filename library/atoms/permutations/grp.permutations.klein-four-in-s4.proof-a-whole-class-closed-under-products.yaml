@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.permutations.normal-iff-union-of-classes
   citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.normal-iff-union-of-classes]],
     [[grp.permutations.alternating-group]].'
-legacy_target: grp.permutations.klein-four-in-s4
+proves: grp.permutations.klein-four-in-s4
+scope_review: reconciled
 references:
 - grp.permutations.alternating-group
 - grp.permutations.conjugacy-is-cycle-type
@@ -38,3 +39,19 @@ annotations:
   - '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.alternating-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Compute the double-transposition products and which points they fix or move.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Use the product and inverse calculations to show closure.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Recognise the three double transpositions as a full conjugacy class.
+- atom: grp.permutations.normal-iff-union-of-classes
+  capability: apply
+  reason: Since the subgroup is a union of classes it is normal.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Make each double transposition even by multiplying the two signs.

@@ -31,7 +31,8 @@ cited_uses:
   citation: '[[grp.extensions.extension]]; that a homomorphism with trivial kernel is injective ([[grp.homs.injective-iff-trivial-kernel]]).'
 - atom: grp.homs.injective-iff-trivial-kernel
   citation: '[[grp.extensions.extension]]; that a homomorphism with trivial kernel is injective ([[grp.homs.injective-iff-trivial-kernel]]).'
-legacy_target: grp.extensions.equivalence-is-isomorphism
+proves: grp.extensions.equivalence-is-isomorphism
+scope_review: reconciled
 references:
 - grp.extensions.extension
 - grp.homs.injective-iff-trivial-kernel
@@ -40,3 +41,13 @@ annotations:
   - '[[grp.extensions.extension]]; that a homomorphism with trivial kernel is injective ([[grp.homs.injective-iff-trivial-kernel]]).'
   packaging:
   - 'Direct: two element chases.'
+requires:
+- atom: grp.extensions.extension
+  capability: interpret
+  reason: Read exactness and the commuting inclusion and projection conditions for a morphism of extensions.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Infer injectivity after the kernel chase kills the element of N.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Use the inverse of the bijective homomorphism as a homomorphism in the opposite direction.

@@ -48,7 +48,8 @@ cited_uses:
 - atom: grp.solvable.commutator-identities
   citation: '[[grp.extensions.commutator-pairing]], [[grp.solvable.commutator-identities]], [[grp.extensions.factor-set]],
     [[grp.extensions.group-from-cocycle]], [[grp.classification.order-8]].'
-legacy_target: grp.extensions.central-extensions-of-c2-by-v4
+proves: grp.extensions.c2-by-v4-quadratic-forms-classify-central-extensions
+scope_review: reconciled
 references:
 - grp.classification.order-8
 - grp.extensions.commutator-pairing
@@ -61,3 +62,24 @@ annotations:
     [[grp.extensions.group-from-cocycle]], [[grp.classification.order-8]].'
   packaging:
   - 'Direct: an invariant, shown to be complete (injective) and to take every value (surjective).'
+requires:
+- atom: grp.extensions.central-extension
+  capability: interpret
+  reason: Use centrality and exponent two of the kernel so that changing a lift does not change its square.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: Exchange two lifts, pay the central commutator cost and obtain the identity relating squares and
+    the polar form.
+- atom: grp.extensions.commutator-pairing
+  capability: apply
+  reason: Determine the polar form and decide abelianness from whether it vanishes.
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: Show the values of the quadratic form determine the factor set for the chosen section and hence determine
+    the extension class.
+- atom: grp.extensions.group-from-cocycle
+  capability: apply
+  reason: Realise each quadratic form by the diagonal of a bilinear cocycle in its extension.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: Identify the four possible middle groups from abelianness and the element orders.

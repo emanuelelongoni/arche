@@ -1,0 +1,20 @@
+id: grp.extensions.schur-endomorphisms-are-scalars
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (Schur's scalar conclusion).** Let $V$ be a finite-dimensional irreducible representation over an algebraically closed field $F$. Every endomorphism of this representation is $\lambda\operatorname{id}_V$ for some $\lambda\in F$.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 175
+  last: 178
+references: []
+relations:
+- relation: specialises
+  target: grp.extensions.schur-lemma
+  reason: Extracts the second part with the algebraic closure and finite-dimensional hypotheses used in the
+    eigenvalue argument.
+requires:
+- atom: grp.extensions.linear-representation
+  capability: interpret
+  reason: Read endomorphisms of a representation as linear maps commuting with the action.

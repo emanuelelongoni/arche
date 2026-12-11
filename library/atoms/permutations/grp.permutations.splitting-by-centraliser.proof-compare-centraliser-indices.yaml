@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* A class has as many elements as the index of the centraliser. The centraliser of $x$ in $A_n$ is the even part of its centraliser in $S_n$, which has index $1$ or $2$ in it. So the $A_n$-class of $x$ is either the whole $S_n$-class or half of it.
 
-  Let $C = C_{S_n}(x)$. The elements of $A_n$ commuting with $x$ are the even elements of $C$, so $C_{A_n}(x) = C \cap A_n$. By [[grp.permutations.subgroup-half-even]] applied to the subgroup $C$, either $C \le A_n$ and $C \cap A_n = C$, or $C$ contains an odd permutation and $C \cap A_n$ has index $2$ in $C$. By [[grp.cosets.class-size-is-index]] and [[grp.cosets.lagrange]], in $S_n$ and in $A_n$,
+  Let $C = C_{S_n}(x)$. The elements of $A_n$ commuting with $x$ are the even elements of $C$, so $C_{A_n}(x) = C \cap A_n$. By [[grp.permutations.subgroup-half-even]] applied to the subgroup $C$, either $C \le A_n$ and $C \cap A_n = C$, or $C$ contains an odd permutation and $C \cap A_n$ has index $2$ in $C$. By [[grp.actions.class-size-is-centraliser-index]] and [[grp.cosets.lagrange]], in $S_n$ and in $A_n$,
 
   $$|K| = \frac{n!}{|C|}, \qquad |[x]| = \frac{n!/2}{|C \cap A_n|},$$
 
@@ -38,16 +38,37 @@ cited_uses:
 - atom: grp.permutations.subgroup-half-even
   citation: '[[grp.permutations.subgroup-half-even]], [[grp.permutations.alternating-group]], [[grp.permutations.conjugate-by-even-or-odd]],
     [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]].'
-legacy_target: grp.permutations.splitting-by-centraliser
+proves: grp.permutations.splitting-by-centraliser
+scope_review: reconciled
 references:
-- grp.cosets.class-size-is-index
-- grp.cosets.lagrange
-- grp.permutations.alternating-group
-- grp.permutations.conjugate-by-even-or-odd
 - grp.permutations.subgroup-half-even
+- grp.actions.class-size-is-centraliser-index
+- grp.cosets.lagrange
+- grp.cosets.centraliser-of-conjugate
+- grp.permutations.alternating-group
+- grp.permutations.sign
 annotations:
   uses_note:
   - '[[grp.permutations.subgroup-half-even]], [[grp.permutations.alternating-group]], [[grp.permutations.conjugate-by-even-or-odd]],
     [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: a count, then an inclusion between sets of the same size.'
+requires:
+- atom: grp.permutations.subgroup-half-even
+  capability: apply
+  reason: Compute the possible index of the even centraliser inside the full centraliser.
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: Translate each centraliser index into the size of the corresponding conjugacy class.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Evaluate the finite indices using the two group orders.
+- atom: grp.cosets.centraliser-of-conjugate
+  capability: apply
+  reason: Transfer the centraliser test to every member of the class.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Use normality of the alternating group to see that an odd conjugation permutes its two classes.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Derive an odd centralising permutation from any putative even conjugator with the same effect.

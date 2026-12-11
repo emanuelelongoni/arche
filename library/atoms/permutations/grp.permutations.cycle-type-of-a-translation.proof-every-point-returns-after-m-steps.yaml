@@ -22,7 +22,8 @@ cited_uses:
 - atom: grp.permutations.sign-of-a-cycle
   citation: '[[grp.permutations.cycle-decomposition]], [[grp.foundations.order-of-element]], and for statement
     3 [[grp.permutations.sign-of-a-cycle]].'
-legacy_target: grp.permutations.cycle-type-of-a-translation
+proves: grp.permutations.cycle-type-of-a-translation
+scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 - grp.permutations.cycle-decomposition
@@ -33,3 +34,16 @@ annotations:
     3 [[grp.permutations.sign-of-a-cycle]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.regular-representation
+  capability: apply
+  reason: Compute both types of iterates as products with powers of g.
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: apply
+  reason: Use the least return time to describe each cycle and count the partition of the points.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Determine exactly which exponents return a point by testing powers of g.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: Determine the sign from the total number of cycles on the finite underlying set.

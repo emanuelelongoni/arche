@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.sylow.counting]] (part 3), [[grp.cosets.index-multiplicative]] (through part 3).'
 - atom: grp.sylow.counting
   citation: '[[grp.sylow.counting]] (part 3), [[grp.cosets.index-multiplicative]] (through part 3).'
-legacy_target: grp.sylow.self-normalising-sylow
+proves: grp.sylow.self-normalising-sylow
+scope_review: reconciled
 references:
 - grp.cosets.index-multiplicative
 - grp.sylow.counting
@@ -34,3 +35,11 @@ annotations:
   - '[[grp.sylow.counting]] (part 3), [[grp.cosets.index-multiplicative]] (through part 3).'
   packaging:
   - Direct; a chain of equivalences.
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The number of Sylow conjugates is the index of the normaliser, and the Sylow subgroup has index
+    m.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: That index equals m exactly when the Sylow subgroup has index one in its normaliser.

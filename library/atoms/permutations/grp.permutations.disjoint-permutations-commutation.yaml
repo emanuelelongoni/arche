@@ -1,0 +1,24 @@
+id: grp.permutations.disjoint-permutations-commutation
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  If the supports of $\sigma,\tau\in\operatorname{Sym}(X)$ are disjoint, then $\sigma\tau=\tau\sigma$.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 144
+  last: 146
+references:
+- grp.permutations.symmetric-group
+- grp.permutations.cycle
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The multiplication is composition of the two permutations.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The hypothesis concerns the moved points of each permutation.
+relations:
+- relation: specialises
+  target: grp.permutations.disjoint-permutations-commute
+  reason: This isolates commutativity from the companion formula for the support of the product.

@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* For a central subgroup of index $n$, the map $g \mapsto g^n$ is a homomorphism into it. On the subgroup itself it is $a \mapsto a^n$, which coprimality inverts; composing with the inverse gives a retraction onto the kernel.
 
-  Let $n = |Q| = [G : \iota(A)]$. Since $\iota(A) \le Z(G)$, [[grp.extensions.transfer-into-central-subgroup]] says that $V(g) = g^n$ defines a homomorphism $V : G \to \iota(A)$. On $\iota(A)$, $V(\iota(a)) = \iota(na)$, and $a \mapsto na$ is a bijection of $A$ because $\gcd(|A|, n) = 1$ (item 4 of [[grp.extensions.order-kills-cohomology]]); call its inverse $\nu$, a homomorphism. Then $r = \nu \circ \iota^{-1} \circ V : G \to A$ is a homomorphism with $r(\iota(a)) = \nu(na) = a$, a retraction in the sense of [[grp.extensions.retraction-gives-direct-product]]. By that theorem, (a) ⇒ (b), the extension is equivalent to the direct-product extension, and $\ker r = \lbrace g : g^n = e \rbrace$ is a normal complement of $\iota(A)$. Uniqueness of the complement is proved as in Proof A. $\blacksquare$
+  Let $n = |Q| = [G : \iota(A)]$. Since $\iota(A) \le Z(G)$, [[grp.extensions.transfer-into-central-subgroup]] says that $V(g) = g^n$ defines a homomorphism $V : G \to \iota(A)$. On $\iota(A)$, $V(\iota(a)) = \iota(na)$, and $a \mapsto na$ is a bijection of $A$ because $\gcd(|A|, n) = 1$ (item 4 of [[grp.extensions.order-kills-cohomology]]); call its inverse $\nu$, a homomorphism. Then $r = \nu \circ \iota^{-1} \circ V : G \to A$ is a homomorphism with $r(\iota(a)) = \nu(na) = a$, a retraction in the sense of [[grp.extensions.retraction-gives-direct-product]]. By that theorem, (a) ⇒ (b), the extension is equivalent to the direct-product extension, and $\ker r = \lbrace g : g^n = e \rbrace$ is a normal complement of $\iota(A)$. Any complement has order $n$ ([[grp.solvable.complement-of-normal-hall-subgroup-by-order]]), so all its elements have $n$-th power $e$ by Lagrange’s theorem. It lies in $\ker r$, which is a complement of the same order, and must therefore equal $\ker r$. $\blacksquare$
 source:
   path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
   first: 398
@@ -22,8 +22,10 @@ cited_uses:
 - atom: grp.extensions.transfer-into-central-subgroup
   citation: '[[grp.extensions.transfer-into-central-subgroup]], [[grp.extensions.order-kills-cohomology]],
     [[grp.extensions.retraction-gives-direct-product]].'
-legacy_target: grp.extensions.central-coprime-is-direct
+proves: grp.extensions.central-coprime-is-direct
+scope_review: reconciled
 references:
+- grp.solvable.complement-of-normal-hall-subgroup-by-order
 - grp.extensions.order-kills-cohomology
 - grp.extensions.retraction-gives-direct-product
 - grp.extensions.transfer-into-central-subgroup
@@ -33,3 +35,22 @@ annotations:
   - '[[grp.extensions.transfer-into-central-subgroup]], [[grp.extensions.order-kills-cohomology]], [[grp.extensions.retraction-gives-direct-product]].'
   packaging:
   - 'Direct: an explicit retraction.'
+requires:
+- atom: grp.extensions.central-extension
+  capability: interpret
+  reason: Identify the included kernel as central so the transfer formula applies.
+- atom: grp.extensions.transfer-into-central-subgroup
+  capability: apply
+  reason: Make the quotient-order power map a homomorphism into the central kernel.
+- atom: grp.extensions.order-kills-cohomology
+  capability: apply
+  reason: Invert the quotient-order power map on the kernel to turn the transfer into a retraction.
+- atom: grp.extensions.retraction-gives-direct-product
+  capability: apply
+  reason: Identify the kernel of the retraction as a normal complement and the extension as a direct product.
+- atom: grp.solvable.complement-of-normal-hall-subgroup-by-order
+  capability: apply
+  reason: Obtain the order of every complement so it can be compared with the kernel of the retraction.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Make every element of any complement vanish under the defining power map to prove uniqueness.

@@ -47,7 +47,8 @@ cited_uses:
   citation: (F1), (F2), (F3), [[grp.sylow.existence.proof-maximal-subgroup-index]], [[grp.sylow.maximal-has-full-order]],
     [[grp.sylow.conjugacy]], [[grp.sylow.containment]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]].
     Not the existence theorem of the previous lesson.
-legacy_target: grp.sylow.sylow-theorems
+proves: grp.sylow.sylow-theorems
+scope_review: reconciled
 references:
 - grp.sylow.conjugacy
 - grp.sylow.containment
@@ -62,3 +63,26 @@ annotations:
     Not the existence theorem of the previous lesson.
   packaging:
   - Direct; an assembly.
+requires:
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Maximal p-subgroups exist and every subgroup of the full p-power order is maximal.
+- atom: grp.sylow.existence.proof-maximal-subgroup-index
+  capability: apply
+  reason: Full-order existence follows from the index of a maximal p-subgroup.
+- atom: grp.sylow.maximal-has-full-order.proof-index-factorisation
+  capability: apply
+  reason: The index argument identifies the maximal p-subgroups with the full-order p-subgroups without
+    assuming existence.
+- atom: grp.sylow.conjugacy.proof-fixed-point-among-conjugates
+  capability: apply
+  reason: The fixed-point argument gives conjugacy from maximality without assuming full-order existence.
+- atom: grp.sylow.containment.proof-enlarge-then-conjugate
+  capability: apply
+  reason: Any p-subgroup is contained in a conjugate of any given Sylow subgroup.
+- atom: grp.sylow.counting.proof-orbit-stabiliser-on-sylows
+  capability: apply
+  reason: Orbit-stabiliser and fixed-point congruence give the Sylow count and its divisibility.
+- atom: grp.sylow.normal-iff-unique.proof-absorb-into-the-normal-one
+  capability: apply
+  reason: The maximality argument relates normality of a Sylow subgroup to uniqueness.

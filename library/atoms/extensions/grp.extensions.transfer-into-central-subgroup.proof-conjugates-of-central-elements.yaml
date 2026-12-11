@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.extensions.transfer]], [[grp.extensions.transfer-cycle-formula]], [[grp.solvable.commutator]].'
 - atom: grp.solvable.commutator
   citation: '[[grp.extensions.transfer]], [[grp.extensions.transfer-cycle-formula]], [[grp.solvable.commutator]].'
-legacy_target: grp.extensions.transfer-into-central-subgroup
+proves: grp.extensions.transfer-into-central-subgroup
+scope_review: reconciled
 references:
 - grp.extensions.transfer
 - grp.extensions.transfer-cycle-formula
@@ -35,3 +36,15 @@ annotations:
   - '[[grp.extensions.transfer]], [[grp.extensions.transfer-cycle-formula]], [[grp.solvable.commutator]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: Read the correction factors for a central element lying in H and use multiplicativity to infer the
+    power map is a homomorphism.
+- atom: grp.extensions.transfer-cycle-formula
+  capability: apply
+  reason: Express transfer as a product of conjugates inside H and replace them with their original powers
+    when H is central.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Identify H with its abelianisation when H is central.

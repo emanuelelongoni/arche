@@ -9,7 +9,7 @@ body: |-
 
   *Part 1.* A character of degree $1$ is a homomorphism $G \to \mathbb{C}^\times$ by property 5 of [[grp.extensions.character]]. Conversely, a homomorphism $\lambda : G \to \mathbb{C}^\times$ is a representation of $G$ on $\mathbb{C}$, with $g$ acting as multiplication by $\lambda(g)$, and its character is $\lambda$. A one-dimensional representation is irreducible, because a space of dimension $1$ has no subspaces other than $0$ and itself. If two one-dimensional representations are isomorphic they have the same character, that is, the same homomorphism. If $V$ and $V'$ are one-dimensional and both given by $\lambda$, then any linear bijection $T : V \to V'$ satisfies $T(\lambda(g)v) = \lambda(g)Tv$, so it is an isomorphism of representations.
 
-  *Part 2.* The group $\mathbb{C}^\times$ is abelian. So by [[grp.solvable.abelianisation-universal-property]] every homomorphism $\lambda : G \to \mathbb{C}^\times$ is $\bar\lambda \circ q$ for exactly one homomorphism $\bar\lambda : G/G' \to \mathbb{C}^\times$, where $q : G \to G/G'$ is the quotient map, and every $\bar\lambda$ arises. In particular $\lambda(gx) = \bar\lambda(gxG') = \bar\lambda(gG') = \lambda(g)$ for $x \in G'$. The group $G/G'$ is finite and abelian, so it has exactly $|G/G'| = [G : G']$ homomorphisms to $\mathbb{C}^\times$ ([[grp.abelian.dual-group]]). $\blacksquare$
+  *Part 2.* The group $\mathbb{C}^\times$ is abelian. So by [[grp.solvable.abelianisation-universal-property]] every homomorphism $\lambda : G \to \mathbb{C}^\times$ is $\bar\lambda \circ q$ for exactly one homomorphism $\bar\lambda : G/G' \to \mathbb{C}^\times$, where $q : G \to G/G'$ is the quotient map, and every $\bar\lambda$ arises. In particular $\lambda(gx) = \bar\lambda(gxG') = \bar\lambda(gG') = \lambda(g)$ for $x \in G'$. The group $G/G'$ is finite and abelian, so it has exactly $|G/G'| = [G : G']$ homomorphisms to $\mathbb{C}^\times$ ([[grp.abelian.dual-group]]). This number divides $|G|$ by Lagrange’s theorem. The criterion for abelianness now follows from [[grp.extensions.irreducibles-of-abelian-groups]]. $\blacksquare$
 source:
   path: lessons/groups/extensions/11-characters.md
   first: 529
@@ -39,8 +39,10 @@ cited_uses:
   citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]],
     [[grp.abelian.dual-group]]. Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]].
     The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
-legacy_target: grp.extensions.linear-characters
+proves: grp.extensions.linear-characters
+scope_review: reconciled
 references:
+- grp.extensions.irreducibles-of-abelian-groups
 - grp.abelian.dual-group
 - grp.extensions.character
 - grp.solvable.abelianisation-universal-property
@@ -54,3 +56,21 @@ annotations:
     of [[x.grp.extensions.representations-and-maschke.09]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.character-basic-properties
+  capability: apply
+  reason: Identify degree-one characters with multiplicative scalar actions and use character equality for
+    isomorphic representations.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: Factor every multiplicative scalar action through the abelianisation and read constancy on the derived
+    cosets.
+- atom: grp.abelian.dual-group
+  capability: apply
+  reason: Count characters of the finite abelianisation by its order.
+- atom: grp.extensions.irreducibles-of-abelian-groups
+  capability: apply
+  reason: Use the degree-one condition on all irreducibles to characterise abelianness.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Use the order of the derived subgroup to show the number of degree-one characters divides the group order.

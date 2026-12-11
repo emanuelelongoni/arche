@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.permutations.power-of-a-cycle]] (parts 1, 2 and 3), [[grp.permutations.disjoint-permutations-commute]].'
 - atom: grp.permutations.power-of-a-cycle
   citation: '[[grp.permutations.power-of-a-cycle]] (parts 1, 2 and 3), [[grp.permutations.disjoint-permutations-commute]].'
-legacy_target: grp.permutations.squares-in-sn
+proves: grp.permutations.squares-in-sn
+scope_review: reconciled
 references:
 - grp.permutations.disjoint-permutations-commute
 - grp.permutations.power-of-a-cycle
@@ -39,3 +40,16 @@ annotations:
   - '[[grp.permutations.power-of-a-cycle]] (parts 1, 2 and 3), [[grp.permutations.disjoint-permutations-commute]].'
   packaging:
   - Two directions, both direct; the converse by construction.
+requires:
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: Determine how squares split cycles and take the odd-cycle square roots as suitable powers.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Pair equal even-length disjoint cycles and exhaust all the points of the permutation.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Build one longer cycle by interleaving two paired cycles and check its square on each point.
+- atom: grp.permutations.disjoint-permutations-commutation
+  capability: apply
+  reason: Square the product of disjoint constructed roots one factor at a time.

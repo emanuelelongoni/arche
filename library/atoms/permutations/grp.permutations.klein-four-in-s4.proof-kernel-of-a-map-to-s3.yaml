@@ -28,7 +28,8 @@ cited_uses:
   citation: '[[grp.actions.action]], [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]].'
 - atom: grp.homs.kernel-normal
   citation: '[[grp.actions.action]], [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]].'
-legacy_target: grp.permutations.klein-four-in-s4
+proves: grp.permutations.klein-four-kernel-of-pairing-action
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.homs.homomorphism
@@ -38,3 +39,16 @@ annotations:
   - '[[grp.actions.action]], [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]].'
   packaging:
   - 'Direct: two inclusions.'
+requires:
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Use the action on pairings to construct a homomorphism.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Show the subgroup fixing all three pairings is normal.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Determine which double transpositions fix each pairing and where these translations send 1.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Recognise the double transpositions as even.

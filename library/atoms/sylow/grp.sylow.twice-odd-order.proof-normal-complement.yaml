@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.sylow.sylow-theorems]], [[grp.extensions.burnside-normal-complement]], [[grp.cosets.lagrange]].'
 - atom: grp.sylow.sylow-theorems
   citation: '[[grp.sylow.sylow-theorems]], [[grp.extensions.burnside-normal-complement]], [[grp.cosets.lagrange]].'
-legacy_target: grp.sylow.twice-odd-order
+proves: grp.sylow.twice-odd-order
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.extensions.burnside-normal-complement
@@ -31,3 +32,17 @@ annotations:
   - '[[grp.sylow.sylow-theorems]], [[grp.extensions.burnside-normal-complement]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: A Sylow 2-subgroup has order two.
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: A Sylow subgroup central in its normaliser has a normal complement of odd order here.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The two complementary subgroups have product order 2k, so the normal complement has order k.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: An odd-order element has trivial image modulo the complement and every element inside the complement
+    has odd order.

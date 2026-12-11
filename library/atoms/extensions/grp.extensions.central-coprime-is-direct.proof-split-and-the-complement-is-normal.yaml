@@ -45,7 +45,8 @@ cited_uses:
   citation: '[[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.extensions.retraction-gives-direct-product]],
     [[grp.extensions.central-extension]], [[grp.extensions.derivation]], [[grp.extensions.complements-and-h1]],
     [[grp.extensions.order-kills-cohomology]], [[grp.cosets.lagrange]].'
-legacy_target: grp.extensions.central-coprime-is-direct
+proves: grp.extensions.central-coprime-is-direct
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.extensions.central-extension
@@ -61,3 +62,27 @@ annotations:
     [[grp.extensions.order-kills-cohomology]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.central-extension
+  capability: interpret
+  reason: Use centrality of the kernel so a complement is normal and the quotient action is trivial.
+- atom: grp.extensions.schur-zassenhaus-abelian-kernel
+  capability: apply
+  reason: Obtain a complement to the coprime central kernel.
+- atom: grp.extensions.retraction-gives-direct-product
+  capability: apply
+  reason: Use the normal complement to identify the extension as the direct-product extension.
+- atom: grp.extensions.first-cohomology-from-derivations
+  capability: apply
+  reason: Identify derivations of the trivial action with homomorphisms from the quotient to the kernel.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Use coprimality to force those homomorphisms to be trivial and to make every element of the complement
+    vanish under the quotient-order power map.
+- atom: grp.extensions.complements-and-h1
+  capability: apply
+  reason: Deduce there is exactly one complement because the derivation group is trivial.
+- atom: grp.extensions.order-kills-cohomology
+  capability: apply
+  reason: Cancel multiplication by the quotient order in the kernel to identify the complement's elements by
+    their powers.

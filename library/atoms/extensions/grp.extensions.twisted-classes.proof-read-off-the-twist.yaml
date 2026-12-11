@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.extensions.equivalence-is-isomorphism]], [[grp.extensions.outer-action]].'
 - atom: grp.extensions.outer-action
   citation: '[[grp.extensions.equivalence-is-isomorphism]], [[grp.extensions.outer-action]].'
-legacy_target: grp.extensions.twisted-classes
+proves: grp.extensions.twisted-classes
+scope_review: reconciled
 references:
 - grp.extensions.equivalence-is-isomorphism
 - grp.extensions.outer-action
@@ -36,3 +37,17 @@ annotations:
   - '[[grp.extensions.equivalence-is-isomorphism]], [[grp.extensions.outer-action]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.extension
+  capability: interpret
+  reason: Read exactness and the two diagram identities before and after the twist.
+- atom: grp.extensions.equivalence-is-isomorphism
+  capability: apply
+  reason: Treat a morphism of extensions as an isomorphism carrying the included subgroup onto the corresponding
+    subgroup.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Induce the quotient automorphism from the isomorphism of pairs.
+- atom: grp.extensions.outer-action
+  capability: apply
+  reason: Compute the effect of replacing a lift and reidentifying the kernel on the outer action.

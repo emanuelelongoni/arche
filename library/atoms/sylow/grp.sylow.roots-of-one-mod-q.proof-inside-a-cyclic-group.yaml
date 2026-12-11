@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.cosets.lagrange
   citation: '[[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.cosets.lagrange]]. Exercise 17 proves
     the lemma again from the bound on the number of roots of a polynomial, without using that $U$ is cyclic.'
-legacy_target: grp.sylow.roots-of-one-mod-q
+proves: grp.sylow.roots-of-one-mod-q
+scope_review: reconciled
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.cosets.lagrange
@@ -37,3 +38,10 @@ annotations:
     lemma again from the bound on the number of roots of a polynomial, without using that $U$ is cyclic.'
   packaging:
   - Direct, in two cases.
+requires:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Nonzero residues modulo a prime form a finite cyclic multiplicative group.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The order of a generator converts an equality of powers into divisibility of exponents.

@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.permutations.conjugation-relabels
   citation: '[[grp.foundations.generated-subgroup]]; for part (ii) also [[grp.permutations.conjugation-relabels]].
     Not the cycle decomposition.'
-legacy_target: grp.permutations.generators-of-sn
+proves: grp.permutations.standard-transpositions-generate-sn
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.permutations.conjugation-relabels
@@ -35,3 +36,14 @@ annotations:
     Not the cycle decomposition.'
   packaging:
   - Induction on $n$, by an explicit procedure.
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Use the one-line notation and the right-to-left composition rule to identify right multiplication
+    with swapping entries.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Use adjacent transpositions as involutions to undo the sorting swaps.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Express each remaining adjacent transposition as a conjugate of one involving 1.

@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.classification.order-up-to-7]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.klein-four-in-s4]].'
 - atom: grp.permutations.order-from-cycle-type
   citation: '[[grp.classification.order-up-to-7]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.klein-four-in-s4]].'
-legacy_target: grp.permutations.a4-no-subgroup-of-order-6
+proves: grp.permutations.a4-no-subgroup-of-order-6
+scope_review: reconciled
 references:
 - grp.classification.order-up-to-7
 - grp.permutations.klein-four-in-s4
@@ -33,3 +34,17 @@ annotations:
   - '[[grp.classification.order-up-to-7]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.klein-four-in-s4]].'
   packaging:
   - Contradiction, by cases on the isomorphism type of $H$.
+requires:
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: Reduce the proposed subgroup to the cyclic group of order six or the symmetric group on three
+    points.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Determine which element orders can occur in A4.
+- atom: grp.permutations.sn-nonabelian
+  capability: apply
+  reason: Use the demonstrated noncommuting transpositions in S3.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: Recognise that the three involutions of A4 commute with one another.

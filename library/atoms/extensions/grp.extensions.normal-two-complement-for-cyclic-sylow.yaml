@@ -1,0 +1,23 @@
+id: grp.extensions.normal-two-complement-for-cyclic-sylow
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (cyclic Sylow $2$-subgroups and normal $2$-complements).** Let $P$ be a cyclic Sylow $2$-subgroup of a finite group $G$. Then $N_G(P)=C_G(P)$ and the elements of odd order form a normal $2$-complement. In particular, if $G$ has odd order, its normal $2$-complement is $G$.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 189
+  last: 191
+references: []
+relations:
+- relation: specialises
+  target: grp.extensions.cyclic-sylow-smallest-prime
+  reason: Restricts the conclusion about the normaliser and the complement to the prime two treated by the
+    sign argument, including odd-order groups.
+requires:
+- atom: grp.extensions.normal-p-complement
+  capability: interpret
+  reason: Read the normal complement for a Sylow two-subgroup.
+- atom: grp.cosets.centraliser
+  capability: interpret
+  reason: Read the requirement that every element of the normaliser centralise the Sylow subgroup.

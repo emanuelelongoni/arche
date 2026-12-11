@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.permutations.cycle-as-transpositions]], [[grp.permutations.transposition-merges-or-splits]].'
 - atom: grp.permutations.transposition-merges-or-splits
   citation: '[[grp.permutations.cycle-as-transpositions]], [[grp.permutations.transposition-merges-or-splits]].'
-legacy_target: grp.permutations.minimal-transposition-length
+proves: grp.permutations.minimal-transposition-length
+scope_review: reconciled
 references:
 - grp.permutations.cycle-as-transpositions
 - grp.permutations.transposition-merges-or-splits
@@ -30,3 +31,13 @@ annotations:
   - '[[grp.permutations.cycle-as-transpositions]], [[grp.permutations.transposition-merges-or-splits]].'
   packaging:
   - A lower bound by an invariant that moves by one at each step, matched by a construction.
+requires:
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: Use the explicit factorisation with one fewer transposition than points in each cycle.
+- atom: grp.permutations.transposition-merges-or-splits
+  capability: apply
+  reason: Bound the decrease in the cycle count in a product of transpositions.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Recognise equality in the largest value exactly when there is one cycle.

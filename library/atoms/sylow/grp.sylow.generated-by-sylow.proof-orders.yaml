@@ -22,7 +22,8 @@ cited_uses:
 - atom: grp.sylow.sylow-theorems
   citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.lagrange]], the orders of Sylow subgroups
     from [[grp.sylow.sylow-theorems]].'
-legacy_target: grp.sylow.generated-by-sylow
+proves: grp.sylow.generated-by-sylow
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.generated-subgroup
@@ -33,3 +34,15 @@ annotations:
     [[grp.sylow.sylow-theorems]].'
   packaging:
   - 'Direct: a subgroup is shown to be everything by its order.'
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: The chosen Sylow subgroups collectively have orders retaining every prime power dividing the
+    group order.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Their generated subgroup contains each of them.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Its order is a divisor of the group order divisible by each of those prime powers, so it equals
+    the group order.

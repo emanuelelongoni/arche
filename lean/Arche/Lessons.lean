@@ -48,6 +48,7 @@ import Arche.Lessons.Cosets.Statements.Poincare
 import Arche.Lessons.Cosets.Statements.PoincareSeveralSubgroups
 import Arche.Lessons.Cosets.Statements.PowerLandsInFiniteIndex
 import Arche.Lessons.Cosets.Statements.PrimeIndexMaximal
+import Arche.Lessons.Cosets.Statements.ProductSetBasicIdentities
 import Arche.Lessons.Cosets.Statements.QuotientGroup
 import Arche.Lessons.Cosets.Statements.QuotientInherits
 import Arche.Lessons.Cosets.Statements.QuotientOfCyclic

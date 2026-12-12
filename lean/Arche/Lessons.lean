@@ -195,5 +195,13 @@ import Arche.Lessons.Products.SemidirectIsomorphismCriterion
 import Arche.Lessons.Products.SemidirectOrderTwelve
 import Arche.Lessons.Products.SemidirectProducts
 import Arche.Lessons.Zoo.CubeRotations
+import Arche.Lessons.Zoo.IcosahedronAction
+import Arche.Lessons.Zoo.IcosahedronCells
+import Arche.Lessons.Zoo.IcosahedronCensus
+import Arche.Lessons.Zoo.IcosahedronCentres
+import Arche.Lessons.Zoo.IcosahedronCubes
+import Arche.Lessons.Zoo.IcosahedronFaithful
 import Arche.Lessons.Zoo.IcosahedronOrbit
+import Arche.Lessons.Zoo.IcosahedronPerpendicular
+import Arche.Lessons.Zoo.IcosahedronRotations
 import Arche.Lessons.Zoo.TetrahedronRotations

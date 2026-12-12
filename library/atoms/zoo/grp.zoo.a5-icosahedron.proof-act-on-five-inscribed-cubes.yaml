@@ -154,6 +154,9 @@ steps:
   after:
   - faithful
 requires:
+- atom: grp.linear.euler-rotation-theorem
+  capability: apply
+  reason: It gives the facts (G1) to (G3) on rotations; in particular a rotation other than the identity fixes only the points of its axis, which bounds the stabilisers of a vertex, an edge and a face and separates rotations with different axes.
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: It gives the order 60 from the orbit and stabiliser of a vertex, the transitivity on edges and faces from the bounds on their stabilisers, and the order 12 of the stabiliser of a triple.
@@ -174,3 +177,8 @@ requires:
   reason: The possible intersection with A₅ cannot have order thirty.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Zoo/IcosahedronRotations.lean
+  declaration: Arche.Lessons.Zoo.IcosahedronRotations.actOnFiveInscribedCubes
+  scope: >-
+    The theorem calls the lemmas of the ten steps in order; they are spread over the nine files Icosahedron*.lean of this directory, in one namespace. G is Rot ico of SolidModels. Edges and faces are the sets of two and of three vertices at squared distance 4 from one another (cells 2, cells 3), midpoints and centres are averages (centre), and an axis is the pair of opposite points {p, -p} (line), which for edges is the model's axes. group-and-orbit: onI, vertices, groupAndOrbit. stabiliser: neighbours lists the five neighbours, fixedPair and determined apply (G2), turnI and turnOrder give the five powers of R, stabiliser concludes. order: finiteG, count, groupOrder. faces-and-edges: fiveNeighbours, atVertex, pentagon, consecutive, cover and incidence carry the count of pairs (vertex, cell); corner and boundStab bound the stabilisers, with twoFixed for (G2) and divides for Lagrange against an exchange of two corners; facesAndEdges and cellCounts give transitivity, the orders 2 and 3 and the numbers 30 and 20. Here the formal proof first gets 30 and 20 as upper bounds from the incidence count and makes them exact by orbit and stabiliser, where the prose has them exact at once; a difference of order, not of route. census: faceSum, edgeSum, facePlane, edgePlane, geometry, supportPlane and uniqueCentre show that a cell is cut out by its centre; sameStab, oppositeCell, vertexShell, cellShell, axisCount and axisCounts give the 6, 10 and 15 axes; shellOrder, shellCount, separate, totals and exhaust count the 24 + 20 + 15 = 59 elements; C1, C2, C3, byOrder and countRotations record the consequences. triples: axisOrbit, families, horizontal, vertical, partners, starTriple, uniqueTriple, fiveTriples. cubes: cubeCorners and inscribed. action-on-triples: numbering, recording, turnMoves, turnOrbit, twelve, products, generated. faithful (the core step): spread carries an element of the kernel into every edge or face stabiliser by normality, and faithful derives the bounds 16 and 21 against 12, as in the prose. image: evenImage, with noThirty. Quoted results: (G2) is taken from EulerRotation.eulerRotation; grp.actions.orbit-stabiliser-finite-count is Mathlib's orbitProdStabilizerEquivGroup (count); grp.cosets.lagrange is Cosets.Lagrange.orderDividesByCyclicSubgroup; grp.homs.kernel-normal is MonoidHom.normal_ker; grp.homs.injective-iff-trivial-kernel is Homomorphisms.homInjectiveIffTrivialKernelByCollision; the case of order 30 of grp.zoo.a5-missing-subgroup-orders is proved in noThirty from the simplicity of A_5 (Permutations.AlternatingSimple.simpleFromFive) and the normality of a subgroup of index 2. All ten steps are formalised. The orders 5, 3 and 2 stand for the angles of the rotations, which are not formalised.

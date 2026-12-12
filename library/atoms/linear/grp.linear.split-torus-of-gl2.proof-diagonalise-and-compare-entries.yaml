@@ -1,0 +1,36 @@
+id: grp.linear.split-torus-of-gl2.proof-diagonalise-and-compare-entries
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* Change basis so that $g$ is diagonal; a matrix commuting with a diagonal matrix with different diagonal entries is forced to be diagonal, entry by entry.
+
+  *The basis.* If $v = c w$ for a scalar $c$, then $a v = g v = c\, g w = c b w = b v$, so $(a - b)v = 0$, which is impossible because $a \ne b$ and $v \ne 0$. So $v, w$ are linearly independent and $P$ is invertible. Since $gP$ has columns $av, bw$, we get $gP = Pd$ with $d = \begin{pmatrix} a & 0 \\ 0 & b \end{pmatrix}$, that is, $g = P d P^{-1}$.
+
+  *The centraliser of $d$.* Let $x = \begin{pmatrix} x_{11} & x_{12} \\ x_{21} & x_{22} \end{pmatrix}$. Then
+
+  $$xd = \begin{pmatrix} a x_{11} & b x_{12} \\ a x_{21} & b x_{22} \end{pmatrix}, \qquad dx = \begin{pmatrix} a x_{11} & a x_{12} \\ b x_{21} & b x_{22} \end{pmatrix} .$$
+
+  So $xd = dx$ exactly when $(a - b)x_{12} = 0$ and $(a - b)x_{21} = 0$, that is, when $x$ is diagonal, because $a \ne b$. Hence $C_{GL_2(F)}(d) = T_2(F)$.
+
+  *Back to $g$.* By [[grp.cosets.centraliser-of-conjugate]], $C(g) = C(P d P^{-1}) = P\, C(d)\, P^{-1} = P\, T_2(F)\, P^{-1}$. A matrix $P t P^{-1}$ with $t$ diagonal sends $v = Pe_1$ to $t_1 v$ and $w = Pe_2$ to $t_2 w$, and conversely an invertible matrix with eigenvectors $v$ and $w$ is of this form. The map $t \mapsto (t_1, t_2)$ is an isomorphism $T_2(F) \to F^\ast \times F^\ast$, and conjugation by $P$ is an isomorphism, so $C(g) \cong F^\ast \times F^\ast$. For $F = \mathbb{F}_q$ this has $(q-1)^2$ elements. $\blacksquare$
+
+  *Agreement with the general count.* Here $\chi_g$ has two roots in $F$, and for $F = \mathbb{F}_q$ the order $(q-1)^2$ is the case $r = 2$ of [[grp.linear.centraliser-orders-in-gl2]].
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 489
+  last: 489
+proves: grp.linear.split-torus-of-gl2
+scope_review: reconciled
+references:
+- grp.cosets.centraliser-of-conjugate
+- grp.linear.centraliser-orders-in-gl2
+requires:
+- atom: grp.cosets.centraliser-of-conjugate
+  capability: apply
+  reason: Carries the centraliser of the diagonal matrix d to the centraliser of its conjugate g.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The centraliser of d is identified with the group of invertible diagonal matrices defined there.
+prerequisite_assessment:
+  assessor: Fable

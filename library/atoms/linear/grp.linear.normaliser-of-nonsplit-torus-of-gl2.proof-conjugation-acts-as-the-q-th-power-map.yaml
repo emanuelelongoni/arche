@@ -1,0 +1,52 @@
+id: grp.linear.normaliser-of-nonsplit-torus-of-gl2.proof-conjugation-acts-as-the-q-th-power-map
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* An element normalising $T$ sends $g$ to a matrix in the field $K$ with the same characteristic polynomial, that is, to a root of $\chi_g$ in $K$. A quadratic polynomial has at most two roots in a field, and they are $g$ and $g^q$.
+
+  Throughout, $\chi_g(x) = x^2 - sx + \delta$, a scalar $a \in \mathbb{F}_q$ is identified with $aI \in K$, and $p$ is the prime of which $q$ is a power. Two facts from algebra are quoted: in a commutative ring in which $p = 0$, $(x + y)^p = x^p + y^p$; and a non-zero polynomial of degree $d$ has at most $d$ roots in a field.
+
+  *Step 1: the map $\varphi(k) = k^q$ on $K$.* By [[grp.linear.nonsplit-torus-of-gl2]], $K$ is a field with $q^2$ elements, and $pI = 0$ in $K$. Applying the first quoted fact repeatedly, $\varphi(k + k') = \varphi(k) + \varphi(k')$; also $\varphi(kk') = \varphi(k)\varphi(k')$ because $K$ is commutative. If $\varphi(k) = \varphi(k')$ then $(k - k')^q = 0$, so $k = k'$: $\varphi$ is injective. For a scalar $a \ne 0$, $a^{q-1} = 1$ because $\mathbb{F}_q^\ast$ has order $q - 1$ ([[grp.foundations.order-divides-group-order]]), so $\varphi(aI) = aI$. The elements fixed by $\varphi$ are roots of $x^q - x$ in the field $K$, so there are at most $q$ of them; the $q$ scalars are fixed, so the fixed elements are exactly the scalars.
+
+  *Step 2: $g^q$.* Since $g$ is not scalar, $g^q = \varphi(g) \ne g$. If $g^q$ were a scalar $aI$, then $\varphi(g) = \varphi(aI)$ and injectivity would give $g = aI$; so $g^q$ is not scalar, and it lies in $T$ as a power of $g$. By [[grp.linear.two-by-two-trace-determinant-identity]], $g^2 - sg + \delta I = 0$. Applying $\varphi$, which respects sums and products and fixes $s$ and $\delta$,
+
+  $$(g^q)^2 - s\, g^q + \delta I = 0 .$$
+
+  Let $s', \delta'$ be the trace and determinant of $g^q$, so that also $(g^q)^2 - s' g^q + \delta' I = 0$. Subtracting, $(s' - s) g^q = (\delta' - \delta) I$. As $g^q$ is not scalar, $s' = s$, and then $\delta' = \delta$. So $g$ and $g^q$ are non-scalar matrices with the same trace and determinant, and by part 1 of [[grp.zoo.two-by-two-normal-form]] there is $n \in GL_2(\mathbb{F}_q)$ with $n g n^{-1} = g^q$. This is part 1.
+
+  *Step 3: $n$ normalises $T$ and is not in it.* Conjugation by $n$ sends $\alpha I + \beta g$ to $\alpha I + \beta g^q \in K$. So $n K n^{-1} \subseteq K$, and equality holds because both sides have $q^2$ elements. Hence $n T n^{-1} = T$. Every element of $T$ commutes with $g$, and $n g n^{-1} = g^q \ne g$, so $n \notin T$.
+
+  *Step 4: nothing else normalises $T$.* Let $m \in N(T)$ and put $g' = m g m^{-1} \in T \subseteq K$. It has trace $s$ and determinant $\delta$, so $g'^2 - s g' + \delta I = 0$ by [[grp.linear.two-by-two-trace-determinant-identity]]: $g'$ is a root in the field $K$ of the polynomial $x^2 - sx + \delta$. So are $g$ and $g^q$, which are different. By the second quoted fact, $g' = g$ or $g' = g^q$. In the first case $m \in C(g) = T$. In the second, $n^{-1} m$ commutes with $g$, so $m \in nT$. With step 3 this gives $N(T) = T \cup nT$, a union of two different cosets, and $|N(T)| = 2(q^2 - 1)$. This is part 2.
+
+  *Step 5: the action on $T$.* For $k = \alpha I + \beta g \in T$, $n k n^{-1} = \alpha I + \beta g^q = \varphi(\alpha I) + \varphi(\beta I)\varphi(g) = \varphi(k)$ by step 1. This is part 3. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 489
+  last: 489
+proves: grp.linear.normaliser-of-nonsplit-torus-of-gl2
+scope_review: reconciled
+references:
+- grp.foundations.order-divides-group-order
+- grp.linear.nonsplit-torus-of-gl2
+- grp.linear.two-by-two-trace-determinant-identity
+- grp.zoo.two-by-two-normal-form
+annotations:
+  uses_note:
+  - In a commutative ring in which $p = 0$, $(x + y)^p = x^p + y^p$.
+  - A non-zero polynomial of degree $d$ over a field has at most $d$ roots in that field.
+requires:
+- atom: grp.linear.nonsplit-torus-of-gl2
+  capability: apply
+  reason: Supplies that K is a field with q^2 elements and that the centraliser of g is its multiplicative group T.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: Shows that g, its q-th power and every conjugate of g are roots of the characteristic polynomial of g.
+- atom: grp.zoo.two-by-two-normal-form
+  capability: apply
+  reason: Part 1 gives a matrix n conjugating g to its q-th power, since both are non-scalar with the same trace and determinant.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: In the multiplicative group of order q - 1 every element satisfies a^(q-1) = 1, so the q-th power map fixes the scalars.
+prerequisite_assessment:
+  assessor: Fable

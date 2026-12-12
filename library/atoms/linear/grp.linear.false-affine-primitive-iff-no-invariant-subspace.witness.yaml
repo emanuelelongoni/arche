@@ -1,0 +1,41 @@
+id: grp.linear.false-affine-primitive-iff-no-invariant-subspace.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $F = \mathbb{F}_4$, $V = F$ the line over $F$, and $H = \lbrace \mathrm{id} \rbrace$: the four translations of the four points of $\mathbb{F}_4$.
+
+  Write $\mathbb{F}_4 = \lbrace 0, 1, \omega, \omega + 1 \rbrace$ with $1 + 1 = 0$ and $\omega^2 = \omega + 1$.
+
+  *The hypothesis holds.* A subspace of the line $V = F$ that contains a non-zero element $v$ contains $c v$ for every $c \in F$, and these are all the elements of $F$. So the only subspaces are $\lbrace 0 \rbrace$ and $V$, and $H$ preserves no others.
+
+  *The conclusion fails.* $A(V, H)$ is the group $T = \lbrace t_0, t_1, t_\omega, t_{\omega + 1} \rbrace$ of translations $t_b : x \mapsto x + b$. Let $B = \lbrace 0, 1 \rbrace$. Then
+
+  $$t_0(B) = B, \qquad t_1(B) = \lbrace 1, 0 \rbrace = B, \qquad t_\omega(B) = \lbrace \omega, \omega + 1 \rbrace, \qquad t_{\omega + 1}(B) = \lbrace \omega + 1, \omega \rbrace,$$
+
+  and the last two sets are disjoint from $B$. So $B$ is a block with two points; it is neither a one-point set nor $V$. The action is transitive and not primitive. In the terms of [[grp.linear.affine-primitive-criterion]], $B$ is a subgroup of $(V, +)$, because $1 + 1 = 0$, and it is $H$-invariant; it is not a subspace, because $\omega \cdot 1 \notin B$.
+
+  *An example with $H \ne \lbrace \mathrm{id} \rbrace$.* Let $F = \mathbb{F}_9 = \lbrace a + b\,i : a, b \in \mathbb{F}_3 \rbrace$ with $i^2 = -1$, $V = F$, and $H = \lbrace 1, -1 \rbrace$ acting by multiplication. Again the line has no subspaces other than $\lbrace 0 \rbrace$ and $V$. The set $W = \mathbb{F}_3 = \lbrace 0, 1, -1 \rbrace$ is a subgroup of $(V, +)$ with $-W = W$, so it is $H$-invariant, and its three cosets $W$, $W + i$, $W - i$ are blocks for the group of the $18$ maps $x \mapsto \pm x + b$.
+
+  *Least size.* Over $\mathbb{F}_2$ and $\mathbb{F}_3$ the claim is true, so a witness needs a field with at least four elements, and $V \ne \lbrace 0 \rbrace$ then has at least four points. The witness above has four.
+
+  *Infinite fields.* The claim also fails over $\mathbb{Q}$: for $V = \mathbb{Q}$ and $H = \lbrace \mathrm{id} \rbrace$ the subgroup $\mathbb{Z}$ is $H$-invariant, and its cosets are blocks of the group of translations of $\mathbb{Q}$. So the fields $\mathbb{F}_p$ in part 3 of the theorem cannot be replaced by "prime fields".
+
+  *Where the tempting argument fails.* The proof that a block through $0$ is closed under addition uses translations, and nothing in it gives closure under multiplication by scalars. Over $\mathbb{F}_p$ scalar multiples are repeated sums, so closure comes for free; over $\mathbb{F}_4$ the scalar $\omega$ is not a sum of ones.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 545
+  last: 545
+refutes: grp.linear.false-affine-primitive-iff-no-invariant-subspace
+references:
+- grp.linear.affine-primitive-criterion
+requires:
+- atom: grp.linear.affine-primitive-criterion
+  capability: apply
+  reason: Part 1 identifies the cosets of an invariant additive subgroup as blocks, which is used for the examples over the field of nine elements and over the rationals, and part 3 gives the truth of the claim over the fields of two and three elements.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/AffinePrimitive.lean
+  declaration: Arche.Lessons.Linear.AffinePrimitive.lineWitness
+  scope: For every field K with four elements, on the line K over itself with trivial group of linear parts, proves that every submodule is zero or everything, that the set of 0 and 1 is an invariant additive subgroup that is neither, and that the action is not primitive, by the criterion. The table of the four translations, the examples over the field of nine elements and over the rationals, and the least size are not in the declaration.

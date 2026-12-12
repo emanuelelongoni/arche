@@ -15,3 +15,10 @@ requires:
   reason: A fixed point is counted as a cycle of length one.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/CycleOfAPoint.lean
+  declaration: Arche.Lessons.Permutations.CycleOfAPoint.uniformLength
+  scope: For every finite type with decidable equality, every point a and every k from 1 to n, where n is the cardinality of the type, exactly (n-1)! permutations have Function.minimalPeriod σ a = k. This is the least positive return time of a, which is the length of the cycle through a, a fixed point having length 1. The assumptions and the count match the prose. The declaration uniformProbability in the same file proves that the count divided by the number of permutations is 1/n in the rationals.
+evidence_assessment:
+  value: certified
+  assessor: Astra

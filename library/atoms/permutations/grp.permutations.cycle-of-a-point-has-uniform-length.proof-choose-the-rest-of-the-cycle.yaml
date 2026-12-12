@@ -35,7 +35,7 @@ body: |-
 
   Dividing by $|S_n| = n!$ gives the probability $1/n$, the same for each $k$ from $1$ to $n$. $\blacksquare$
 
-  *Where the hypotheses were used.* The bound $k \le n$ is used in Step 3: a walk needs $k - 1$ distinct points among the $n - 1$ points other than $a$. That all permutations of $X$ are counted is used in Step 2, where every permutation of the complement gives a permutation that counts. As a check, adding $(n-1)!$ over the $n$ values of $k$ gives $n!$: every permutation is counted once.
+  *Where the hypotheses were used.* The bound $k \ge 1$ makes the walk a list of $k - 1 \ge 0$ points, the empty list when $k = 1$. The bound $k \le n$ is used in Step 3: a walk needs $k - 1$ distinct points among the $n - 1$ points other than $a$. That all permutations of $X$ are counted is used in Step 2, where every permutation of the complement gives a permutation that counts. As a check, adding $(n-1)!$ over the $n$ values of $k$ gives $n!$: every permutation is counted once.
 source:
   path: lessons/groups/permutations/01-cycles.md
   first: 976
@@ -83,3 +83,7 @@ steps:
   - count-walks
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/CycleOfAPoint.lean
+  declaration: Arche.Lessons.Permutations.CycleOfAPoint.chooseTheRestOfTheCycle
+  scope: The formal proof has one block per step, in the order of the atom. Step walk (the block walk) builds the unique ordered embedding of the k - 1 points other than a met before the first return, using that the iterates below the minimal period are distinct, and proves the successor equations. Step completions (the block completions, with the lemma countExtensions) proves the converse by following the iterates and excluding an earlier return, and counts the permutations with the prescribed values as the permutations of the complement, (n-k)! of them. Step count-walks (countWalks) counts the lists with Fintype.card_embedding_eq as a descending factorial. Step multiply sums the completion counts over the walks and uses Nat.factorial_mul_descFactorial. All four steps are formalised, including k = 1 and k = n. The length of the cycle is Function.minimalPeriod σ a.

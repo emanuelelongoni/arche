@@ -131,6 +131,7 @@ import Arche.Lessons.Permutations.AverageNumberOfCycles
 import Arche.Lessons.Permutations.FinitaryAlternating
 import Arche.Lessons.Permutations.HomomorphicImages
 import Arche.Lessons.Permutations.Conjugacy
+import Arche.Lessons.Permutations.CycleOfAPoint
 import Arche.Lessons.Permutations.Cycles
 import Arche.Lessons.Permutations.OrderAndCycleType
 import Arche.Lessons.Permutations.PrimitiveWithATransposition

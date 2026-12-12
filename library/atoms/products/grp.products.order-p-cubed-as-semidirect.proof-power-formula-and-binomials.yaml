@@ -1,0 +1,102 @@
+id: grp.products.order-p-cubed-as-semidirect.proof-power-formula-and-binomials
+kind: proof
+cluster: products
+status: draft
+body: |-
+  *Idea.* Each group is built from an automorphism of order $p$ of an abelian group of order $p^2$. The $p$-th power of an element is computed by the power formula of a semidirect product; the sum that appears contains the factor $0 + 1 + \dots + (p - 1) = p(p-1)/2$, which is divisible by $p$ exactly when $p$ is odd.
+
+  *Part 1.* The map $\sigma$ is additive, and $(x, y) \mapsto (x - y, y)$ is its inverse, so $\sigma$ is an automorphism of $(\mathbb{Z}/p)^2$. By induction on $k \ge 0$, $\sigma^k(x, y) = (x + ky, y)$: the step is $\sigma(x + ky, y) = (x + (k+1)y, y)$. So $\sigma^k$ is the identity exactly when $ky = 0$ for all $y \in \mathbb{Z}/p$, that is, when $p$ divides $k$: the order of $\sigma$ is $p$. By part 2 of [[grp.homs.homs-from-cyclic]] there is a homomorphism $\varphi : \mathbb{Z}/p \to \operatorname{Aut}\big((\mathbb{Z}/p)^2\big)$ with $\varphi_k = \sigma^k$. The product rule of [[grp.products.semidirect-product]] reads
+
+  $$\big((x, y), k\big)\big((x', y'), l\big) = \big((x, y) + \sigma^k(x', y'),\ k + l\big) = \big((x + x' + k y',\ y + y'),\ k + l\big) .$$
+
+  The group has $p^2 \cdot p$ elements. The action is not trivial, since $\sigma \ne \mathrm{id}$, so the group is not abelian ([[grp.products.semidirect-abelian-iff]]).
+
+  The map $\Theta : \big((x, y), k\big) \mapsto U(k, y, x)$ is a bijection from $B_p$ to $H_p$, because $(a, b, c) \mapsto U(a, b, c)$ is a bijection from $\mathbb{F}_p^3$ to $H_p$. By the product rule (H1) of [[grp.zoo.heisenberg-p]],
+
+  $$U(k, y, x)\, U(l, y', x') = U(k + l,\ y + y',\ x + x' + k y'),$$
+
+  which is $\Theta$ of the product displayed above. So $\Theta$ is an isomorphism.
+
+  *Part 2.* By induction on $k \ge 0$, $(1 + p)^k \equiv 1 + kp \pmod{p^2}$: the step is $(1 + kp)(1 + p) = 1 + (k+1)p + kp^2$. So $(1 + p)^p \equiv 1 + p^2 \equiv 1 \pmod{p^2}$, and $(1 + p)^k \equiv 1 \pmod{p^2}$ exactly when $p$ divides $k$. In particular $1 + p$ is a unit modulo $p^2$, with $\gcd(1 + p, p^2) = 1$ and $(1 + p)^p \equiv 1$, so $C_{p^2} \rtimes_{1+p} C_p$ is defined in [[grp.products.semidirect-product]], with product $(a, k)(b, l) = (a + (1 + p)^k b,\ k + l) = (a + (1 + kp) b,\ k + l)$. It has $p^2 \cdot p$ elements. The acting generator acts by multiplication by $1 + p \not\equiv 1 \pmod{p^2}$, so the action is not trivial and the group is not abelian ([[grp.products.semidirect-abelian-iff]]).
+
+  Since $(a, 0)(b, 0) = (a + b, 0)$, the powers of $(1, 0)$ are $(1, 0)^m = (m, 0)$, and $(1, 0)$ has order $p^2$. By [[grp.cosets.lagrange]] the order of every element of $A_p$ divides $p^3$. No element has order $p^3$: it would generate $A_p$, which would then be cyclic, hence abelian. So every element has order dividing $p^2$, and one has order $p^2$: the exponent of $A_p$ is $p^2$.
+
+  *Part 3.* Let $p$ be odd. By [[grp.products.semidirect-inverse-and-powers]], written additively in the normal factor,
+
+  $$(n, h)^p = \big(n + \varphi_h(n) + \varphi_{h}^{2}(n) + \dots + \varphi_{h}^{p-1}(n),\ ph\big),$$
+
+  and $ph = 0$ in $\mathbb{Z}/p$. In $B_p$, with $n = (x, y)$ and $h = k$, $\varphi_h^{\,i}(n) = \sigma^{ik}(x, y) = (x + iky,\ y)$, and the sum is
+
+  $$\Big(px + ky\,\big(0 + 1 + \dots + (p-1)\big),\ py\Big) = \Big(ky \cdot \tfrac{p(p-1)}{2},\ 0\Big) = (0, 0),$$
+
+  because $(p-1)/2$ is an integer, so $p$ divides $p(p-1)/2$. So $g^p = e$ for every $g \in B_p$. As $B_p$ is not trivial, some element is not the identity, and its order divides $p$ and is not $1$; so the exponent of $B_p$ is $p$.
+
+  In $A_p$, with $n = a$ and $h = k$, $\varphi_h^{\,i}(n) = (1 + p)^{ik} a = (1 + ikp)\,a$ by part 2, and the sum is
+
+  $$pa + kp \cdot \tfrac{p(p-1)}{2} \cdot a = pa \quad \text{in } \mathbb{Z}/p^2,$$
+
+  because $p^2$ divides $p \cdot p(p-1)/2$. So $(a, k)^p = (pa, 0)$, which is the identity exactly when $p$ divides $a$. There are $p$ residues $a$ modulo $p^2$ divisible by $p$ and $p$ values of $k$, so $p^2$ elements satisfy $g^p = e$; removing the identity leaves $p^2 - 1$ elements of order $p$. Every other element has order dividing $p^2$ by part 2 and not dividing $p$, so it has order $p^2$; there are $p^3 - p^2$ of them. An isomorphism preserves the orders of elements ([[grp.homs.isomorphism-invariants]]); $A_p$ has an element of order $p^2$ and $B_p$ has none, so they are not isomorphic.
+
+  *Part 4.* Let $p = 2$. In $A_2 = \mathbb{Z}/4 \rtimes \mathbb{Z}/2$ the multiplier is $1 + 2 = 3 \equiv -1 \pmod 4$, so $A_2$ is $C_4 \rtimes_{-1} C_2$, which is isomorphic to $D_4$ by part 3 of [[grp.products.dihedral-as-semidirect]] with $n = 4$.
+
+  In $B_2$ put $u = \big((0, 1), 1\big)$ and $v = \big((0, 0), 1\big)$. By the product rule, $u^2 = \big((0 + 0 + 1 \cdot 1,\ 1 + 1),\ 1 + 1\big) = \big((1, 0), 0\big)$, which is not the identity, and $u^4 = (u^2)^2 = \big((1 + 1, 0), 0\big) = e$. So $u$ has order $4$, and $\langle u \rangle = \lbrace e,\ u,\ u^2,\ u^3 \rbrace$ with $u^3 = u^2 u = \big((1, 0), 0\big)\big((0, 1), 1\big) = \big((1, 1), 1\big)$. The element $v$ is none of these four, and $v^2 = \big((0, 0), 0\big) = e$. By part 1, $B_2$ has order $8$ and is not abelian. By [[grp.zoo.d4-recognition]], in the form with "$G$ is not abelian" in place of the conjugation relation, $B_2 \cong D_4$.
+
+  $D_4$ has order $8$, has an element of order $4$ and is not cyclic; so, as in part 2, its exponent is $4$. $\blacksquare$
+
+  *The remarks after the theorem.* The only step that needs $p$ odd is the divisibility of $p(p-1)/2$ by $p$. For $p = 2$ it fails, $2 \cdot 1 / 2 = 1$, and the element $u$ of part 4 is an element of $B_2$ whose square is not the identity.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 630
+  last: 630
+proves: grp.products.order-p-cubed-as-semidirect
+scope_review: reconciled
+references:
+- grp.cosets.lagrange
+- grp.homs.homs-from-cyclic
+- grp.homs.isomorphism-invariants
+- grp.products.dihedral-as-semidirect
+- grp.products.semidirect-abelian-iff
+- grp.products.semidirect-inverse-and-powers
+- grp.products.semidirect-product
+- grp.zoo.d4-recognition
+- grp.zoo.heisenberg-p
+- tech.build-a-semidirect-product
+- tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Both groups are formed by the definition, the second through the notation for a multiplier, and their product rules are written out from it.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The shear of order p defines an action of Z/p because a homomorphism out of a cyclic group may send the generator to any element of suitable order.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: A semidirect product with a non-trivial action is not abelian.
+- atom: grp.zoo.heisenberg-p
+  capability: apply
+  reason: Its product rule (H1) is compared with the product rule of the first construction.
+- atom: grp.products.semidirect-inverse-and-powers
+  capability: apply
+  reason: Gives the p-th power of an element of a semidirect product as a sum over the powers of the acting automorphism.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of an element divides the order p^3 of the group.
+- atom: grp.foundations.exponent-of-group
+  capability: apply
+  reason: The exponents are read off from the element orders.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Isomorphic groups have elements of the same orders, which separates the two groups for odd p.
+- atom: grp.products.dihedral-as-semidirect
+  capability: apply
+  reason: Part 3 identifies C_4 with the inverting action of C_2 as the dihedral group of order 8.
+- atom: grp.zoo.d4-recognition
+  capability: apply
+  reason: Recognises the first construction at p = 2 as the dihedral group from an element of order 4, an involution outside the subgroup it generates, and non-commutativity.
+prerequisite_assessment:
+  assessor: Fable
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: Parts 1 and 2 choose the action first ([[tech.build-a-semidirect-product]]) - an automorphism of order p of an abelian group of order p^2, a shear in one case and multiplication by 1 + p in the other.
+- atom: tech.distinguish-by-an-invariant
+  citation: Part 3 separates the two groups for odd p by the exponent ([[tech.distinguish-by-an-invariant]]).

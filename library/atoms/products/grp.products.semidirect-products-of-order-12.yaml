@@ -1,0 +1,83 @@
+id: grp.products.semidirect-products-of-order-12
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (the semidirect products of a group of order 3 and a group of order 4).** Write $V_4 = \lbrace e, a, b, ab \rbrace$ for the Klein four-group ([[grp.zoo.v4]]), and write $-1$ for the automorphism $x \mapsto -x$ of $\mathbb{Z}/3$. The table lists, for each choice of the normal factor $N$ and the acting group $H$ among $\mathbb{Z}/3$, $\mathbb{Z}/4$ and $V_4$ with $|N|\,|H| = 12$, every homomorphism $\varphi : H \to \operatorname{Aut}(N)$ and the isomorphism type of the semidirect product $N \rtimes_\varphi H$ ([[grp.products.semidirect-product]]).
+
+  | $N$ | $H$ | $\operatorname{Aut}(N)$ | The homomorphisms $\varphi$ | $N \rtimes_\varphi H$ |
+  |---|---|---|---|---|
+  | $\mathbb{Z}/3$ | $\mathbb{Z}/4$ | $\lbrace 1, -1 \rbrace$ | the trivial one | $C_{12}$ |
+  | $\mathbb{Z}/3$ | $\mathbb{Z}/4$ | | one more, with $\varphi_j = (-1)^j$ | $\mathrm{Dic}_3$ |
+  | $\mathbb{Z}/3$ | $V_4$ | $\lbrace 1, -1 \rbrace$ | the trivial one | $C_6 \times C_2$ |
+  | $\mathbb{Z}/3$ | $V_4$ | | three more, one with kernel $\lbrace e, u \rbrace$ for each $u \in \lbrace a, b, ab \rbrace$ | $D_6$, for each of the three |
+  | $\mathbb{Z}/4$ | $\mathbb{Z}/3$ | of order $2$ | the trivial one only | $C_{12}$ |
+  | $V_4$ | $\mathbb{Z}/3$ | $\cong S_3$ | the trivial one | $C_6 \times C_2$ |
+  | $V_4$ | $\mathbb{Z}/3$ | | two more, with $\varphi_1$ one of the two automorphisms of order $3$ | $A_4$, for both |
+
+  So there are ten actions, and the groups they give are, up to isomorphism, exactly
+
+  $$C_{12}, \qquad C_6 \times C_2, \qquad D_6, \qquad \mathrm{Dic}_3, \qquad A_4 .$$
+
+  Here $D_6$ is the dihedral group of order $12$ ([[grp.zoo.dn]]), $\mathrm{Dic}_3$ is the dicyclic group of order $12$ ([[grp.zoo.dic3]]) and $A_4$ is the alternating group on four points ([[grp.zoo.a4]]). No two of the five are isomorphic ([[grp.classification.order-12-five-distinct]]).
+
+  Every group of order $3$ is isomorphic to $\mathbb{Z}/3$ ([[grp.cosets.prime-order-cyclic]]), every group of order $4$ is isomorphic to $\mathbb{Z}/4$ or to $V_4$ ([[grp.classification.order-4]]), and carrying an action along isomorphisms of the two factors does not change the product up to isomorphism ([[grp.products.semidirect-relabel-factors]]). So every semidirect product of a group of order $3$ by a group of order $4$, and of a group of order $4$ by a group of order $3$, is isomorphic to exactly one of the five groups.
+
+  The two abelian groups arise with either factor normal. $D_6$ and $\mathrm{Dic}_3$ arise only with the factor of order $3$ normal, and $A_4$ only with $V_4$ normal. Which of $D_6$ and $\mathrm{Dic}_3$ arises is decided by the acting group, $V_4$ or $\mathbb{Z}/4$, and not by the action: all the non-trivial actions of one acting group give the same group.
+
+  The theorem is about products built from the two factors. That every group of order $12$ is such a product, so that the five are all the groups of order $12$, is a different statement, proved from inside the group with Sylow's theorems in [[grp.classification.order-12]].
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 622
+  last: 622
+references:
+- grp.classification.order-12
+- grp.classification.order-12-five-distinct
+- grp.classification.order-4
+- grp.cosets.prime-order-cyclic
+- grp.products.semidirect-product
+- grp.products.semidirect-relabel-factors
+- grp.zoo.a4
+- grp.zoo.dic3
+- grp.zoo.dn
+- grp.zoo.v4
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The groups in the table are external semidirect products for the listed homomorphisms.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Names the elements a, b, ab of the four-group by which the kernels of the actions are listed.
+- atom: grp.zoo.dn
+  capability: read
+  reason: D_6 is the dihedral group of order 12 in the convention of that definition.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: Names the dicyclic group of order 12.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Names the alternating group on four points.
+- atom: grp.products.semidirect-relabel-factors
+  capability: read
+  reason: The passage from the three model groups to arbitrary groups of orders 3 and 4 quotes it.
+- atom: grp.classification.order-4
+  capability: read
+  reason: The passage to arbitrary factors uses that a group of order 4 is cyclic or a four-group.
+- atom: grp.cosets.prime-order-cyclic
+  capability: read
+  reason: The passage to arbitrary factors uses that a group of order 3 is cyclic.
+- atom: grp.classification.order-12-five-distinct
+  capability: read
+  reason: The words "exactly one of the five" quote that the five groups are pairwise non-isomorphic.
+prerequisite_assessment:
+  assessor: Fable
+relations:
+- relation: illuminates
+  target: grp.classification.order-12
+  reason: The classification shows that a group of order 12 has a normal Sylow subgroup and is therefore one of the semidirect products listed here.
+- relation: uses
+  target: grp.classification.order-12-five-distinct
+  reason: That the five groups in the last column are pairwise non-isomorphic is quoted from that theorem, not proved again.
+- relation: same-idea-as
+  target: grp.products.order-pq-semidirect-nonabelian-unique
+  reason: In both, different non-trivial actions of a cyclic acting group give one group, because they differ by an automorphism of the acting group.

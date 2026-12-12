@@ -15,7 +15,7 @@ body: |-
 
   By step 1 the holomorph has $q$ times this many elements. The affine group has $q\,(q - 1)$ elements ([[grp.products.affine-group]]), and $q - 1 = p^n - 1$ is the first factor of the product.
 
-  *Step 4: the index.* The index is the product of the remaining factors $p^n - p^i$ for $1 \le i \le n - 1$. Because $n \ge 2$ there is at least one such factor. Each is at least $p^n - p^{n-1} = p^{n-1}(p - 1) \ge 1$, and the factor with $i = 1$ is $p\,(p^{n-1} - 1) \ge p \ge 2$. So the index is at least $2$, and the affine group is a proper subgroup. A map $x \mapsto \varphi(x)$ of the holomorph lies in $\operatorname{Aff}(F)$ only if $\varphi$ is a multiplication, since it fixes $0$; so the count also shows that some additive automorphism is not a multiplication. $\blacksquare$
+  *Step 4: the index.* By Lagrange’s theorem ([[grp.cosets.lagrange]]), the index is the holomorph order divided by the affine group order. Cancelling the common factors gives the product of the remaining factors $p^n - p^i$ for $1 \le i \le n - 1$. Because $n \ge 2$ there is at least one such factor. Each is at least $p^n - p^{n-1} = p^{n-1}(p - 1) \ge 1$, and the factor with $i = 1$ is $p\,(p^{n-1} - 1) \ge p \ge 2$. So the index is at least $2$, and the affine group is a proper subgroup. A map $x \mapsto \varphi(x)$ of the holomorph lies in $\operatorname{Aff}(F)$ only if $\varphi$ is a multiplication, since it fixes $0$; so the count also shows that some additive automorphism is not a multiplication. $\blacksquare$
 
   The argument does not name such an automorphism. For $q = 4$ one is the squaring map ([[grp.linear.false-affine-line-is-holomorph-for-prime-powers.witness]]).
 source:
@@ -23,12 +23,16 @@ source:
 proves: grp.linear.affine-line-proper-in-holomorph-of-extension-field
 scope_review: reconciled
 references:
+- grp.cosets.lagrange
 - grp.linear.false-affine-line-is-holomorph-for-prime-powers.witness
 - grp.pgroups.elementary-abelian-classification
 - grp.products.affine-group
 - grp.products.aut-of-elementary-abelian
 - grp.products.holomorph-as-normaliser
 requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Computes the subgroup index as the holomorph order divided by the affine group order.
 - atom: grp.products.holomorph-as-normaliser
   capability: apply
   reason: Gives the holomorph as the maps x -> b + phi(x), with distinct pairs giving distinct maps, so its order is q times the number of additive automorphisms.

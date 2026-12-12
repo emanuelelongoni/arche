@@ -13,7 +13,7 @@ body: |-
 
   *$\varphi$ is not multiplication by an element.* If $\varphi(x) = ax$ for all $x$, then $a = \varphi(1) = 1$ and $\varphi$ would be the identity; but $\varphi(\omega) \ne \omega$. Equivalently, $\varphi$ fixes the two points $0$ and $1$ and is not the identity, and no element of $\operatorname{Aff}(\mathbb{F}_4)$ does that ([[grp.products.affine-line-sharp-two-transitivity]]). Inside $\mathrm{Sym}(\mathbb{F}_4)$ the holomorph of $(\mathbb{F}_4, +)$ is the group of maps $x \mapsto \psi(x) + b$ with $\psi$ an additive automorphism ([[grp.products.holomorph-as-normaliser]], parts 2 and 3); taking $\psi = \varphi$ and $b = 0$, the map $\varphi$ lies in the holomorph. It does not lie in $\operatorname{Aff}(\mathbb{F}_4)$.
 
-  *The sizes.* The multiplications by non-zero elements form a group of order $3$. The group $(\mathbb{F}_4, +)$ is a four-group, and every permutation of its three non-zero elements is an automorphism ([[grp.homs.automorphisms-of-v4-permute-nonidentity]]), so it has $6$ automorphisms. Hence $|\operatorname{Aff}(\mathbb{F}_4)| = 4 \cdot 3 = 12$, while the holomorph has order $4 \cdot 6 = 24$ and is all of $\mathrm{Sym}(\mathbb{F}_4)$ ([[grp.products.eg-holomorph-is-everything]]). The affine group is a subgroup of index $2$ in the holomorph.
+  *The sizes.* The multiplications by non-zero elements form a group of order $3$. The group $(\mathbb{F}_4, +)$ is a four-group, and every permutation of its three non-zero elements is an automorphism ([[grp.homs.automorphisms-of-v4-permute-nonidentity]]), so it has $6$ automorphisms. Hence $|\operatorname{Aff}(\mathbb{F}_4)| = 4 \cdot 3 = 12$, while the holomorph has order $4 \cdot 6 = 24$ and is all of $\mathrm{Sym}(\mathbb{F}_4)$ ([[grp.products.eg-holomorph-is-everything]]). By Lagrange’s theorem ([[grp.cosets.lagrange]]), the affine group has index $24/12 = 2$ in the holomorph.
 
   *Where the argument for a prime fails.* For a prime $p$ every element of $\mathbb{F}_p$ is a sum $1 + \dots + 1$, so an additive map $\varphi$ satisfies $\varphi(k \cdot 1) = k\,\varphi(1)$ and is multiplication by $\varphi(1)$. In $\mathbb{F}_4$ the sums of copies of $1$ are only $0$ and $1$, and additivity says nothing relating $\varphi(\omega)$ to $\varphi(1)$.
 
@@ -24,12 +24,16 @@ source:
   last: 561
 refutes: grp.linear.false-affine-line-is-holomorph-for-prime-powers
 references:
+- grp.cosets.lagrange
 - grp.homs.automorphisms-of-v4-permute-nonidentity
 - grp.products.affine-line-sharp-two-transitivity
 - grp.products.eg-holomorph-is-everything
 - grp.linear.affine-line-proper-in-holomorph-of-extension-field
 - grp.products.holomorph-as-normaliser
 requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Computes the index of the affine subgroup from its order 12 and the holomorph order 24.
 - atom: grp.products.holomorph-as-normaliser
   capability: apply
   reason: Realises the holomorph of the additive group as the permutations x -> psi(x) + b, so that the squaring map is one of its elements.

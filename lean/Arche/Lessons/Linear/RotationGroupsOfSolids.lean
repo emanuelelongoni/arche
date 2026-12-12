@@ -2,6 +2,9 @@ import Mathlib
 import Arche.Lessons.Linear.PolesOfRotationGroup
 import Arche.Lessons.Linear.PoleCountingEquation
 import Arche.Lessons.Linear.SolidModels
+import Arche.Lessons.Zoo.TetrahedronRotations
+import Arche.Lessons.Zoo.CubeRotations
+import Arche.Lessons.Zoo.IcosahedronRotations
 
 namespace Arche.Lessons.Linear.RotationGroupsOfSolids
 
@@ -429,15 +432,22 @@ theorem corners : tetra ∪ (fun v => -v) '' tetra = cube := by
     rcases hx 0 with a|a <;> rcases hx 1 with b|b <;> rcases hx 2 with c|c <;>
       norm_num [tetra,funext_iff,Fin.forall_fin_succ,a,b,c]
 
+/-- grp.linear.rotation-groups-of-the-solids. The quoted grp.zoo.a4-tetrahedron, proved in its own certificate. -/
+theorem tetraActs : tetraAction := Arche.Lessons.Zoo.TetrahedronRotations.tetraAction_proved
+/-- grp.linear.rotation-groups-of-the-solids. The quoted grp.zoo.s4-cube, proved in its own certificate. -/
+theorem cubeActs : cubeAction := Arche.Lessons.Zoo.CubeRotations.cubeAction_proved
+/-- grp.linear.rotation-groups-of-the-solids. The quoted grp.zoo.a5-icosahedron, proved in its own certificate. -/
+theorem icoActs : icoAction := Arche.Lessons.Zoo.IcosahedronRotations.icoAction_proved
+
 /-- grp.linear.rotation-groups-of-the-solids. Catalogue step, including part 4.
-The three actions are explicit inputs in the SO(3) convention. -/
-theorem catalogue (ht : tetraAction) (hc : cubeAction) (hi : icoAction) :
+The three actions are quoted from the certificates of the catalogue theorems. -/
+theorem catalogue :
     Nat.card (Rot tetra) = 12 ∧ Nat.card (Rot cube) = 24 ∧ Nat.card (Rot ico) = 60 ∧
     orders (Rot tetra) = {1,2,3} ∧ orders (Rot cube) = {1,2,3,4} ∧
     orders (Rot ico) = {1,2,3,5} := by
-  obtain ⟨ft,_⟩ := ht
-  obtain ⟨fc,_⟩ := hc
-  obtain ⟨fi,_⟩ := hi
+  obtain ⟨ft,_⟩ := tetraActs
+  obtain ⟨fc,_⟩ := cubeActs
+  obtain ⟨fi,_⟩ := icoActs
   refine ⟨?_,?_,?_,(transfer ft).trans spectra.1,(transfer fc).trans spectra.2.1,
     (transfer fi).trans spectra.2.2⟩
   · rw [Nat.card_congr ft.toEquiv,nat_card_alternatingGroup,Nat.card_fin]; rfl
@@ -446,11 +456,11 @@ theorem catalogue (ht : tetraAction) (hc : cubeAction) (hi : icoAction) :
 
 /-- grp.linear.rotation-groups-of-the-solids and
 grp.linear.rotation-groups-of-the-solids.proof-reduce-to-three-groups-by-duality.
-Conditional on the three quoted equivariant isomorphisms, with Euler's
-identification included in the interpretation of the icosahedral quote.
+No hypothesis. The three quoted equivariant isomorphisms are tetraActs, cubeActs
+and icoActs, proved in the certificates of the catalogue theorems.
 The geometric terminology about faces and duality is represented by coordinates,
 not a formal theory of polyhedra. -/
-theorem rotationGroupsOfSolids (ht : tetraAction) (hc : cubeAction) (hi : icoAction) :
+theorem rotationGroupsOfSolids :
     (∀ X : Set V, X.Finite → Submodule.span ℝ X = ⊤ → Finite (Rot X)) ∧
     (∀ (X : Set V) (A : M), A ∈ orthogonalGroup J ℝ → ∀ c : ℝ, c ≠ 0 → ∀ g : S,
       ∃ h : S, h.val = Aᵀ * g.val * A ∧
@@ -468,7 +478,7 @@ theorem rotationGroupsOfSolids (ht : tetraAction) (hc : cubeAction) (hi : icoAct
   -- cube
   have pair := cubeStep
   -- catalogue
-  obtain ⟨nt,nc,ni,ot,oc,oi⟩ := catalogue ht hc hi
+  obtain ⟨nt,nc,ni,ot,oc,oi⟩ := catalogue
   -- generators
   have gen := generators ni
   -- dual
@@ -477,7 +487,7 @@ theorem rotationGroupsOfSolids (ht : tetraAction) (hc : cubeAction) (hi : icoAct
   have eq := equal ni oi incl
   -- face-sums
   have sums := faceSums
-  exact ⟨fin,conj,⟨ht,nt⟩,⟨pair.1,pair.2,hc,nc⟩,⟨eq,hi,ni⟩,⟨ot,oc,oi⟩,corners,sums⟩
+  exact ⟨fin,conj,⟨tetraActs,nt⟩,⟨pair.1,pair.2,cubeActs,nc⟩,⟨eq,icoActs,ni⟩,⟨ot,oc,oi⟩,corners,sums⟩
 
 end
 end Arche.Lessons.Linear.RotationGroupsOfSolids

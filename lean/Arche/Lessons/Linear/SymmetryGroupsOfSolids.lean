@@ -549,10 +549,10 @@ def PairResult (X Y : Set V) (G : Type) [Group G] (n : ℕ) : Prop :=
 
 /-- grp.linear.symmetry-groups-of-the-solids and
 grp.linear.symmetry-groups-of-the-solids.proof-split-off-minus-one-or-act-on-the-vertices.
-Parts 1–4 and the index-two remark. Only the cube and icosahedron action
-isomorphisms from grp.linear.rotation-groups-of-the-solids are hypotheses.
+Parts 1–4 and the index-two remark, with no hypothesis. The cube and icosahedron
+action isomorphisms are cubeActs and icoActs of RotationGroupsOfSolids.
 Part 1 extends to arbitrary sets. The order-four obstruction is separate (witness). -/
-theorem symmetryGroupsOfSolids (hc : cubeAction) (hi : icoAction) :
+theorem symmetryGroupsOfSolids :
     (∀ X : Set V, (∀ x ∈ X, -x ∈ X) → Split X ∧
       (Sym X : Set O) = halves (Rot X) ∧ Nat.card (Sym X) = 2 * Nat.card (Rot X)) ∧
     (PairResult cube oct P 24 ∧ (∀ g : O, g ∈ Sym cube ↔ ∀ i, g.val *ᵥ e i ∈ oct)) ∧
@@ -572,7 +572,7 @@ theorem symmetryGroupsOfSolids (hc : cubeAction) (hi : icoAction) :
       rcases hx i with h|h <;> simp [h])
     have eq : Sym cube = Sym oct := SetLike.coe_injective
       (uc.trans ((congrArg halves cubeStep.1).trans uo.symm))
-    obtain ⟨a,_⟩ := hc
+    obtain ⟨a,_⟩ := cubeActs
     have r : Nat.card (Rot cube) = 24 := by
       rw [Nat.card_congr a.toEquiv,Nat.card_perm,Nat.card_fin]; rfl
     exact ⟨⟨eq,eq.symm ▸ n,r,sc,so,⟨a⟩,productType sc a⟩,by rw [eq]; exact test⟩
@@ -582,7 +582,7 @@ theorem symmetryGroupsOfSolids (hc : cubeAction) (hi : icoAction) :
       rintro x (⟨i,rfl⟩|⟨i,rfl⟩)
       · exact Or.inr ⟨i,rfl⟩
       · exact Or.inl ⟨i,by simp⟩
-    obtain ⟨a,_⟩ := hi
+    obtain ⟨a,_⟩ := icoActs
     have r : Nat.card (Rot ico) = 60 := by
       rw [Nat.card_congr a.toEquiv,nat_card_alternatingGroup,Nat.card_fin]; rfl
     have duality := equal r ((transfer a).trans spectra.2.2) (dual (generators r))

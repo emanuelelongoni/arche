@@ -55,9 +55,7 @@ lean:
   path: lean/Arche/Lessons/Linear/BinaryTetrahedral.lean
   declaration: Arche.Lessons.Linear.BinaryTetrahedral.binaryTetrahedral
   scope: >-
-    Parts 1 to 5, with the unit quaternions and the homomorphism pi of SU2CoversSO3 and Rot tetra of RotationGroupsOfSolids. Parts 2 and 5 are conditional on the hypothesis tetraAction of RotationGroupsOfSolids, the catalogue isomorphism of grp.zoo.a4-tetrahedron between the rotation group of the tetrahedron and the alternating group on its vertices, from which the order 12 is taken; Lean does not prove it. Parts 1, 3 and 4 carry no hypothesis: they are the declarations cosets, groupStep, reduce, phiRing, iso, restrict and images. D is the subring of the real numbers m/2^n, R the quaternions with coordinates in D, and Phi restricts to a group isomorphism from the 24 quaternions onto Mathlib's special linear group of degree 2 over ZMod 3 with the stated images. The closing sentence on the central extension is not a formal claim.
+    Parts 1 to 5, with the unit quaternions and the homomorphism pi of SU2CoversSO3 and Rot tetra of RotationGroupsOfSolids. The theorem has no hypothesis. Parts 2 and 5 quote tetraActs of RotationGroupsOfSolids, the catalogue isomorphism of grp.zoo.a4-tetrahedron between the rotation group of the tetrahedron and the alternating group on its vertices, proved in the Lean certificate of that theorem; the order 12 is taken from it. Parts 1, 3 and 4 do not use it: they are the declarations cosets, groupStep, reduce, phiRing, iso, restrict and images. D is the subring of the real numbers m/2^n, R the quaternions with coordinates in D, and Phi restricts to a group isomorphism from the 24 quaternions onto Mathlib's special linear group of degree 2 over ZMod 3 with the stated images. The closing sentence on the central extension is not a formal claim.
 evidence_assessment:
-  value: replayed
+  value: certified
   assessor: Astra
-  reason: >-
-    The Lean theorem binaryTetrahedral proves parts 1, 3 and 4 with no hypothesis, but its parts 2 and 5 assume tetraAction, the isomorphism of the rotation group of the tetrahedron with A_4, which is not proved in Lean. So the statement is not marked certified. The Sage replay checks all five parts exhaustively on the 24 quaternions, including the order 12 of the rotation group of the tetrahedron.

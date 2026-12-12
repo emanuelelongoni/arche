@@ -35,11 +35,11 @@ prerequisite_assessment:
   assessor: Fable
 evidence_assessment:
   value: certified
-  assessor: Sol
+  assessor: Astra
 lean:
   path: lean/Arche/Lessons/Products/OrderPQ.lean
-  declaration: Arche.Lessons.Products.OrderPQ.multiplierProductsIso
-  scope: For primes p and q and units s, t of order p modulo q, proves that the two semidirect products of Z/q by Z/p with these multipliers, written multiplicatively, are isomorphic. The companion uniqueMultiplierPower proves that exactly one k in 1..p-1 has s = t^k, and multiplierReindex builds the isomorphism by changing the acting coordinate by the exponent, through Mathlib's congruence of semidirect products; the formula (y, j) -> (y, kj) is not stated as a separate equation.
+  declaration: Arche.Lessons.Products.OrderPQ.uniquenessByChangingTheGenerator
+  scope: For primes p and q and units s, t of order p modulo q, proves that exactly one k in 1..p-1 has s = t^k and that (y, j) ↦ (y, kj) is an isomorphism from the product with multiplier s onto the product with multiplier t, with the factors written multiplicatively. That every non-abelian semidirect product of Z/q by Z/p is one of these products is part of elementOfOrderPAmongUnits in the same file. The earlier declaration multiplierProductsIso proves the isomorphism without the formula.
 
 relations:
 - relation: specialises

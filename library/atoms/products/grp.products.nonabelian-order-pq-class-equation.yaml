@@ -40,9 +40,12 @@ requires:
 prerequisite_assessment:
   assessor: Fable
 evidence_assessment:
-  value: replayed
-  assessor: Sol
-  reason: Not formalised. A certificate needs the isomorphism of an arbitrary non-abelian group of order pq with the affine model and the transport of class counts along it, which the pinned Lean file does not contain. The replay checks the class sizes for every pair with pq at most 120, together with the count of two groups of each such order in the small groups library.
+  value: certified
+  assessor: Astra
+lean:
+  path: lean/Arche/Lessons/Products/OrderPQClasses.lean
+  declaration: Arche.Lessons.Products.OrderPQClasses.transportFromTheAffineModel
+  scope: 'For primes p < q and every finite non-commutative group G of order pq: p divides q − 1; G has exactly one subgroup Q of order q, which is normal; the elements of order q are those of Q other than the identity and the elements of order p are those outside Q; the classes are the identity, (q − 1)/p classes of p elements filling Q without the identity and p − 1 classes of q elements filling the complement of Q; there are (q − 1)/p + p classes; the class equation; and the centre is trivial. The cases p = 2 and (p, q) = (3, 7) are not formalised separately; the replay checks the class sizes for pq at most 120.'
 relations:
 - relation: specialises
   target: grp.products.affine-subgroup-conjugacy-classes

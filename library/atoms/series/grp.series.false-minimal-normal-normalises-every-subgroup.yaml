@@ -1,0 +1,20 @@
+id: grp.series.false-minimal-normal-normalises-every-subgroup
+kind: refuted-claim
+cluster: series
+status: draft
+body: |-
+  **False: "let $G$ be a finite group, $M$ a minimal normal subgroup of $G$ and $H$ any subgroup of $G$. Then $m H m^{-1} = H$ for every $m \in M$."**
+
+  *Why it is tempting.* It is true when $H$ is subnormal in $G$ ([[grp.series.minimal-normal-normalises-subnormal]]), and the statement of that theorem is easy to remember without its hypothesis on $H$. It is also true, for any subgroup $H$, whenever $M$ is central in $G$, as in every non-trivial finite $p$-group with $M$ of order $p$ in the centre.
+
+  *What is true.* The hypothesis that $H$ is subnormal cannot be dropped: [[grp.series.false-minimal-normal-normalises-every-subgroup.witness]] gives a subgroup of order $3$ of $A_4$ that is not normalised by the minimal normal subgroup of $A_4$. Read the other way, the theorem is a test for subnormality: a subgroup that some minimal normal subgroup fails to normalise is not subnormal.
+source:
+  path: library/migration/source/blueprint/grp.series.yaml
+  first: 20
+  last: 20
+references:
+- grp.series.false-minimal-normal-normalises-every-subgroup.witness
+- grp.series.minimal-normal-normalises-subnormal
+prerequisite_assessment:
+  assessor: Fable
+  reason: The claim is the statement of the theorem on minimal normal and subnormal subgroups with one hypothesis removed; reading it needs nothing beyond that statement's own prerequisites, and the witness carries its own list.

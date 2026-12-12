@@ -37,6 +37,106 @@ private theorem proper_comm (H : Subgroup Q) (h : H ≠ ⊤)
   · exact H.inv_mem hy
   · exact H.mul_mem hy hx
 
+/-- quoted result: grp.zoo.q8-subgroup-lattice. For the list alone, use the
+eight-element calculation in proper_comm to restrict each possible overgroup. -/
+private theorem latticeQ (H : Subgroup Q) :
+    H = ⊥ ∨ H = zpowers (a 2) ∨ H = zpowers (a 1) ∨ H = zpowers (xa 0) ∨
+    H = zpowers (xa 1) ∨ H = ⊤ := by
+  by_cases top : H = ⊤
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr top))))
+  have gen (x : Q) (hx : x ∈ H)
+      (cover : ∀ t : Q, x * t = t * x → t = 1 ∨ t = x ∨ t = x*x ∨ t = x⁻¹) :
+      H = zpowers x := by
+    refine le_antisymm (fun t ht => ?_) (zpowers_le.mpr hx)
+    have m := mem_zpowers x
+    rcases cover t (proper_comm H top x t hx ht).eq with rfl | rfl | rfl | rfl
+    · exact one_mem _
+    · exact m
+    · exact mul_mem m m
+    · exact inv_mem m
+  by_cases ha : a 1 ∈ H
+  · exact .inr (.inr (.inl (gen _ ha (by decide))))
+  by_cases hb : xa 0 ∈ H
+  · exact .inr (.inr (.inr (.inl (gen _ hb (by decide)))))
+  by_cases hc : xa 1 ∈ H
+  · exact .inr (.inr (.inr (.inr (.inl (gen _ hc (by decide))))))
+  by_cases bot : H = ⊥
+  · exact .inl bot
+  refine .inr (.inl (le_antisymm (fun t ht => ?_) (zpowers_le.mpr (shared H bot))))
+  have cases : ∀ z : Q, z = 1 ∨ z = a 2 ∨ z = a 1 ∨ z⁻¹ = a 1 ∨
+      z = xa 0 ∨ z⁻¹ = xa 0 ∨ z = xa 1 ∨ z⁻¹ = xa 1 := by decide
+  rcases cases t with rfl | rfl | rfl | e | rfl | e | rfl | e
+  · exact one_mem _
+  · exact mem_zpowers _
+  · exact (ha ht).elim
+  · exact (ha (e ▸ H.inv_mem ht)).elim
+  · exact (hb ht).elim
+  · exact (hb (e ▸ H.inv_mem ht)).elim
+  · exact (hc ht).elim
+  · exact (hc (e ▸ H.inv_mem ht)).elim
+
+/-- grp.products.q8-is-no-product.proof-every-subgroup-contains-minus-one,
+subgroups. The generator xa 1 is −C, inverse to C, so gives the same subgroup. -/
+private theorem subgroups (H : Subgroup Q) :
+    (H ≠ ⊥ → a 2 ∈ H) ∧ (H ≠ ⊤ → IsCyclic H) := by
+  have sq (x : Q) (e : x*x = a 2) : a 2 ∈ zpowers x :=
+    e ▸ (zpowers x).mul_mem (mem_zpowers x) (mem_zpowers x)
+  rcases latticeQ H with rfl | rfl | rfl | rfl | rfl | rfl
+  · exact ⟨fun h => (h rfl).elim, fun _ =>
+      (Subgroup.isCyclic_iff_exists_zpowers_eq _).mpr ⟨1, by simp⟩⟩
+  · exact ⟨fun _ => mem_zpowers _, fun _ => inferInstance⟩
+  · exact ⟨fun _ => sq _ (by decide), fun _ => inferInstance⟩
+  · exact ⟨fun _ => sq _ (by decide), fun _ => inferInstance⟩
+  · exact ⟨fun _ => sq _ (by decide), fun _ => inferInstance⟩
+  · exact ⟨fun _ => mem_top _, fun h => (h rfl).elim⟩
+
+/-- grp.products.q8-is-no-product.proof-every-subgroup-contains-minus-one. -/
+theorem everySubgroupContainsMinusOne (H K : Subgroup Q) (h : H ≠ ⊤) (k : K ≠ ⊤) :
+    (H ⊓ K = ⊥ → (H = ⊥ ∨ K = ⊥) ∧ (H : Set Q) * (K : Set Q) ≠ Set.univ) ∧
+    ((∀ x ∈ H, ∀ y ∈ K, Commute x y) → (H : Set Q) * (K : Set Q) ≠ Set.univ) ∧
+    ¬ H.IsComplement' K ∧
+    ¬ ((H : Set Q) * (K : Set Q) = Set.univ ∧ ∀ x ∈ H, ∀ y ∈ K, Commute x y) := by
+  -- subgroups: grp.foundations.cyclic-is-abelian via IsCyclic.commGroup
+  have inside (L : Subgroup Q) (hl : L ≠ ⊤) (x y : Q) (hx : x ∈ L) (hy : y ∈ L) :
+      x*y = y*x := by
+    let _ := (subgroups L).2 hl
+    exact congrArg Subtype.val (IsCyclic.commGroup.mul_comm (⟨x,hx⟩ : L) ⟨y,hy⟩)
+  -- trivial-meet
+  have part1 (meet : H ⊓ K = ⊥) :
+      (H = ⊥ ∨ K = ⊥) ∧ (H : Set Q) * (K : Set Q) ≠ Set.univ := by
+    have trivial : H = ⊥ ∨ K = ⊥ := by
+      by_contra! hn
+      have m : a 2 ∈ H ⊓ K := ⟨(subgroups H).1 hn.1, (subgroups K).1 hn.2⟩
+      rw [meet, Subgroup.mem_bot] at m
+      exact (by decide : (a 2 : Q) ≠ 1) m
+    refine ⟨trivial, ?_⟩
+    rcases trivial with rfl | rfl
+    · simpa using k
+    · simpa using h
+  -- commuting-factors (core)
+  have part2 (cross : ∀ x ∈ H, ∀ y ∈ K, Commute x y)
+      (full : (H : Set Q) * (K : Set Q) = Set.univ) : False := by
+    have ab (g g' : Q) : Commute g g' := by
+      have factor (t : Q) : t ∈ (H : Set Q) * (K : Set Q) := full.symm ▸ Set.mem_univ t
+      obtain ⟨x, hx, y, hy, rfl⟩ := Set.mem_mul.mp (factor g)
+      obtain ⟨u, hu, v, hv, rfl⟩ := Set.mem_mul.mp (factor g')
+      change x*y*(u*v) = u*v*(x*y)
+      calc
+        _ = x*u*(y*v) := by rw [mul_assoc, ← mul_assoc y u, (cross u hu y hy).symm.eq, mul_assoc, mul_assoc]
+        _ = u*x*(v*y) := by rw [inside H h x u hx hu, inside K k y v hy hv]
+        _ = _ := by rw [mul_assoc, ← mul_assoc x v, (cross x hx v hv).eq, mul_assoc, mul_assoc]
+    -- quoted result: grp.zoo.q8-multiplication. A = a 1, B = xa 0,
+    -- AB = C = xa 3 and BA = −C = xa 1 under matrixOf.
+    have abC : (a 1 : Q) * xa 0 = xa 3 := by decide
+    have baC : (xa 0 : Q) * a 1 = xa 1 := by decide
+    exact (by decide : (xa 3 : Q) ≠ xa 1) (abC.symm.trans ((ab (a 1) (xa 0)).eq.trans baC))
+  -- consequences
+  refine ⟨part1, part2, ?_, fun c => part2 c.2 c.1⟩
+  intro c
+  rcases (part1 c.disjoint.eq_bot).1 with rfl | rfl
+  · exact k (by simpa using c.sup_eq_top)
+  · exact h (by simpa using c.sup_eq_top)
+
 /-- Source: grp.products.q8-is-no-product, both parts for proper subgroups. -/
 theorem noProduct (H K : Subgroup Q) (h : H ≠ ⊤) (k : K ≠ ⊤) :
     (H ⊓ K = ⊥ → (H = ⊥ ∨ K = ⊥) ∧ (H : Set Q) * (K : Set Q) ≠ Set.univ) ∧

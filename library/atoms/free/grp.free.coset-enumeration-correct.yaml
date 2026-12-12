@@ -1,0 +1,47 @@
+id: grp.free.coset-enumeration-correct
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (a coset enumeration that stops gives the index and the action on the cosets).** In the setting of [[grp.free.coset-enumeration]], let $X$ be a finite set, $R$ and $Y$ finite sets of words in $X$, $G = \langle X \mid R \rangle$ and $H = \langle \bar y : y \in Y \rangle \le G$. Suppose that a run of coset enumeration, with its steps taken in any order, reaches a closed table $T$, and let $T$ have $k$ rows. Then:
+
+  1. $[G : H] = k$. In particular $H$ has finite index in $G$.
+  2. There is a bijection $c$ from the rows of $T$ to the right cosets of $H$ in $G$ with $c(1) = H$ and $c(\omega \cdot a) = c(\omega)\,\bar a$ for every row $\omega$ and every letter $a$. So for each $x \in X$ the permutation $\omega \mapsto \omega \cdot x$ of the rows is the permutation $Hg \mapsto Hg\bar x$ of the cosets, written on the numbers of the rows: the table is the action of $G$ on the right cosets of $H$ by right multiplication.
+  3. The coset of a row is read off the table: $c(\omega) = H\bar w$ for any word $w$ with $1 \cdot w = \omega$, and every row is $1 \cdot w$ for some word $w$.
+
+  The run need not be fair. With $Y$ empty, $H$ is trivial, $k = \lvert G \rvert$, and the table is the regular action of $G$ on itself by right multiplication.
+
+  The hypothesis that $T$ is a table of a run cannot be replaced by the conditions that define a closed table: a complete table in which every scan closes may have fewer rows than the index ([[grp.free.false-closed-coset-table-gives-the-index]]). A table of a run that is not closed bounds the index in neither direction ([[grp.free.eg-coset-enumeration-three-runs]]). When a run is certain to reach a closed table is the subject of [[grp.free.coset-enumeration-terminates]].
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+  first: 757
+  last: 757
+references:
+- grp.free.coset-enumeration
+- grp.free.coset-enumeration-terminates
+- grp.free.eg-coset-enumeration-three-runs
+- grp.free.false-closed-coset-table-gives-the-index
+requires:
+- atom: grp.free.coset-enumeration
+  capability: apply
+  reason: The theorem is about a run of the procedure defined there and its closed table.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The conclusion identifies the rows with the right cosets of the subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: The conclusion gives the index.
+prerequisite_assessment:
+  assessor: Fable
+relations:
+- relation: uses
+  target: grp.actions.transitive-is-coset-action
+  reason: A closed table is a transitive action of the presented group in which the stabiliser of row 1 is the subgroup, hence the action on the cosets of that stabiliser.
+lean:
+  path: lean/Arche/Lessons/Free/CosetEnumeration.lean
+  declaration: Arche.Lessons.Free.CosetEnumeration.correct
+  scope: >-
+    Parts 1, 2 and 3 as written; finiteness of X, R and Y is not assumed (the table is finite by its type). The hypotheses are Reachable R Y T and Closed R Y T, and nothing else. The conclusion gives index of H = number of rows, connectedness, and a bijection c from the rows to the right cosets with c(1) = H, c(ω·a) = c(ω)·value(a) for every row and letter, and c(ω) = H·value(w) for every walk w from row 1 to ω. The total maps ω ↦ ω·a of the closed table are obtained from its complete functional entry graph by choice. The remarks after the theorem (the trivial subgroup, the tables that are not closed) are not in the declaration. Model of the procedure in the file: letters are pairs of a symbol and a sign, words are lists, G is Mathlib's PresentedGroup on the classes of the relator words, H is Subgroup.closure of the values of the subgroup generators, and right cosets are the quotient by QuotientGroup.rightRel. A table has a finite set of rows in the natural numbers containing 1, a counter `last` holding the greatest row number ever used, and its entries as a functional graph obeying rule (T). A scan is given by a splitting of the word into the part read forwards, the unread middle and the part read backwards, with the two stopping conditions of the definition. The moves are relations between tables: a definition adds row last + 1, a deduction adds the two entries, and a coincidence is specified by the smallest equivalence relation containing the pair and closed under rule (C), with survivors the least rows and the new entries the images of the old ones. Reachable is the set of tables of finite runs from the one-row table, with no step taken from a closed table. The file does not prove that each move can be carried out (that a table satisfying the specification of a coincidence exists); the theorems hold for every table that satisfies the specifications. 
+evidence_assessment:
+  value: certified
+  assessor: Astra

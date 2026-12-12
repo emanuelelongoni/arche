@@ -1,0 +1,37 @@
+id: grp.free.coset-enumeration-tables-are-sound
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Lemma (every table of a coset enumeration is sound and connected).** In the setting of [[grp.free.coset-enumeration]], let $X$ be a finite set, $R$ and $Y$ finite sets of words in $X$, $G = \langle X \mid R \rangle$ and $H = \langle \bar y : y \in Y \rangle \le G$. Let $T_0, T_1, T_2, \dots$ be a run of coset enumeration, finite or infinite, with the steps taken in any order. Then every table $T_n$ of the run is
+
+  1. *connected*: every row of $T_n$ is $1 \cdot w$ for some word $w$, the entries being followed in $T_n$; and
+  2. *sound*: there is a map $c_n$ from the rows of $T_n$ to the right cosets of $H$ with $c_n(1) = H$ and $c_n(\omega)\,\bar a = c_n(\beta)$ for every entry $\omega \cdot a = \beta$ of $T_n$.
+
+  The map $c_n$ is unique, and $c_n(\omega) = H \bar w$ for every word $w$ with $1 \cdot w = \omega$ in $T_n$.
+
+  So at every moment of a run each row is a right coset of $H$, reached from $H$ by a known word, and each entry is a true equation between cosets. The lemma does not say that different rows are different cosets, nor that every coset is a row: both can fail until the table is closed ([[grp.free.eg-coset-enumeration-three-runs]]).
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+  first: 764
+  last: 764
+references:
+- grp.free.coset-enumeration
+- grp.free.eg-coset-enumeration-three-runs
+requires:
+- atom: grp.free.coset-enumeration
+  capability: apply
+  reason: The lemma is about the tables, steps, runs, soundness and connectedness defined there.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The labelling takes values in the right cosets of the subgroup.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/CosetEnumeration.lean
+  declaration: Arche.Lessons.Free.CosetEnumeration.tablesAreSound
+  scope: >-
+    The statement as written, for every table of a finite run; finiteness of X, R and Y is not assumed. The only hypothesis is Reachable R Y T. The conclusion gives connectedness, the existence of a coset labelling, the formula c(ω) = H·value(w) for every labelling and every walk from row 1, and that two labellings agree on the rows. Model of the procedure in the file: letters are pairs of a symbol and a sign, words are lists, G is Mathlib's PresentedGroup on the classes of the relator words, H is Subgroup.closure of the values of the subgroup generators, and right cosets are the quotient by QuotientGroup.rightRel. A table has a finite set of rows in the natural numbers containing 1, a counter `last` holding the greatest row number ever used, and its entries as a functional graph obeying rule (T). A scan is given by a splitting of the word into the part read forwards, the unread middle and the part read backwards, with the two stopping conditions of the definition. The moves are relations between tables: a definition adds row last + 1, a deduction adds the two entries, and a coincidence is specified by the smallest equivalence relation containing the pair and closed under rule (C), with survivors the least rows and the new entries the images of the old ones. Reachable is the set of tables of finite runs from the one-row table, with no step taken from a closed table. The file does not prove that each move can be carried out (that a table satisfying the specification of a coincidence exists); the theorems hold for every table that satisfies the specifications. A labelling is a function on all natural numbers whose values off the rows are irrelevant, so uniqueness is stated on the rows.
+evidence_assessment:
+  value: certified
+  assessor: Astra

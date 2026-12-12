@@ -1,0 +1,33 @@
+id: grp.free.false-higman-chain-without-the-closing-relation.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  In $S_3$ ([[grp.zoo.s3]]), with permutations composed from right to left, take
+
+  $$x_1 = (1\,2), \qquad x_2 = (1\,2\,3), \qquad x_3 = \dots = x_n = e .$$
+
+  *The first relation holds.* $x_1 x_2 x_1^{-1} = (1\,2)(1\,2\,3)(1\,2)$. Follow each point, applying the right-hand factor first: $1 \mapsto 2 \mapsto 3 \mapsto 3$, $3 \mapsto 3 \mapsto 1 \mapsto 2$, $2 \mapsto 1 \mapsto 2 \mapsto 1$. So the product is $(1\,3\,2)$, and $x_2^2 = (1\,2\,3)^2 = (1\,3\,2)$ as well.
+
+  *The other relations hold.* For $i = 2$ (when $n \ge 3$): $x_2\, e\, x_2^{-1} = e = e^2$. For $3 \le i \le n - 1$ every term is $e$.
+
+  *The conclusion fails.* $x_1 \ne e$ and $x_2 \ne e$.
+
+  *The closing relation fails, as it must.* For $n = 2$ it would read $x_2 x_1 x_2^{-1} = x_1^2$; the left side is a conjugate of the transposition $x_1$, so it is not $e$, while $x_1^2 = e$. For $n \ge 3$ it would read $x_n x_1 x_n^{-1} = x_1^2$ with $x_n = e$, that is $x_1 = x_1^2 = e$.
+
+  *Against the proof of the theorem.* The orders are $|x_1| = 2$ and $|x_2| = 3$, and $3$ divides $2^2 - 1$. The smallest primes are $2 < 3$, as the core step of [[grp.free.higman-relations-no-finite-quotients.proof-smallest-prime-divisor-decreases-round-the-cycle]] requires. The descent stops at $x_1$ because no relation has $x_1$ on its right-hand side. No smaller group can serve for $n = 2$ with $x_2 \ne e$: the order of $x_2$ is odd and at least $3$, the order of $x_1$ is at least $2$, and $x_1$ does not commute with $x_2$, so the group is not abelian, and $S_3$ is the smallest group that is not abelian.
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+refutes: grp.free.false-higman-chain-without-the-closing-relation
+references:
+- grp.zoo.s3
+- grp.free.higman-relations-no-finite-quotients.proof-smallest-prime-divisor-decreases-round-the-cycle
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The witness is computed with a transposition and a 3-cycle of S_3.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The product of the three cycles is found by following each point.
+prerequisite_assessment:
+  assessor: Fable

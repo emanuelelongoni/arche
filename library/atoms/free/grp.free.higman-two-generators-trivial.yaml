@@ -1,0 +1,25 @@
+id: grp.free.higman-two-generators-trivial
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Proposition (Higman's relations on two generators).** Let $a, b$ be elements of a group, finite or not, with
+
+  $$a b a^{-1} = b^2 \qquad \text{and} \qquad b a b^{-1} = a^2 .$$
+
+  Then $a = b = e$. Consequently the group $\langle a, b \mid a b a^{-1} b^{-2},\ b a b^{-1} a^{-2} \rangle$ is trivial.
+
+  *Remarks.* This is the case $n = 2$ of the relations in [[grp.free.higman-relations-no-finite-quotients]]. That theorem gives the conclusion only in a finite group; here no finiteness is assumed. Each of the two relations alone presents an infinite group (part (b) of [[x.grp.free.presentations.05]]), so both are needed. The presented group has no abelian quotient other than the trivial one, which by itself proves nothing ([[tech.abelianise.false-trivial-abelianisation-means-trivial]]). The same triviality is derived as a sequence of Tietze moves in [[grp.free.eg-a-trivial-group-in-disguise]].
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+references:
+- grp.free.higman-relations-no-finite-quotients
+- x.grp.free.presentations.05
+- tech.abelianise.false-trivial-abelianisation-means-trivial
+- grp.free.eg-a-trivial-group-in-disguise
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The second sentence is about the group presented by two generators and two relators.
+prerequisite_assessment:
+  assessor: Fable

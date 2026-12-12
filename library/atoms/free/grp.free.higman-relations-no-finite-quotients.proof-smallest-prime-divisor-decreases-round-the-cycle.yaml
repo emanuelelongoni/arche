@@ -1,0 +1,128 @@
+id: grp.free.higman-relations-no-finite-quotients.proof-smallest-prime-divisor-decreases-round-the-cycle
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof that Higman's relations have only the trivial solution in a finite group: the smallest prime divisor of the orders decreases round the cycle.**
+
+  *Idea.* A single relation $a b a^{-1} = b^2$ in a finite group ties the orders of $a$ and $b$ together: the order of $b$ divides $2^{|a|} - 1$. From this one reads off that if $b \ne e$ then $a \ne e$, and the smallest prime dividing the order of $a$ is smaller than the smallest prime dividing the order of $b$. In Higman's relations every $x_j$ plays the part of $b$ for the element before it, and the indices run round a closed cycle. So among the $x_j$ different from $e$ there could be none whose smallest prime is least. Hence there are none different from $e$.
+
+  *Notation.* $|g|$ is the order of an element $g$ of a finite group ([[grp.foundations.order-of-element]]); it is a positive integer, and $g^m = e$ exactly when $|g|$ divides $m$. If $g \ne e$ then $|g| \ge 2$, so $|g|$ has prime divisors, and $\ell(g)$ denotes the smallest of them. For a prime $p$, the classes mod $p$ of the integers not divisible by $p$ form a group $(\mathbb{Z}/p)^\times$ under multiplication, with $p - 1$ elements ([[grp.foundations.units-mod-n-form-a-group]]). For an integer $t$ not divisible by $p$, the *order of $t$ mod $p$* is the order of the class of $t$ in this group: the least $d \ge 1$ with $t^d \equiv 1 \pmod p$.
+
+  **Step 1 (conjugate repeatedly).** *Let $a, b$ be elements of a group with $a b a^{-1} = b^2$. Then $a^k b a^{-k} = b^{2^k}$ for every integer $k \ge 0$.*
+
+  For $k = 0$ both sides are $b$. If the equation holds for $k$, then
+
+  $$a^{k+1}\, b\, a^{-(k+1)} = a\,\big(a^k b a^{-k}\big)\,a^{-1} = a\, b^{2^k} a^{-1} = \big(a b a^{-1}\big)^{2^k} = \big(b^2\big)^{2^k} = b^{2^{k+1}} .$$
+
+  The third equality is the rule that a conjugate of a power is the power of the conjugate (part 1 of [[grp.foundations.order-of-conjugate]]). For example $a^2 b a^{-2} = a b^2 a^{-1} = (a b a^{-1})^2 = b^4$: each further conjugation by $a$ squares once more ([[tech.conjugate-to-a-power-and-collapse]]).
+
+  **Step 2 (the order of $b$ divides $2^{|a|} - 1$).** *Let $a, b$ be elements of a finite group with $a b a^{-1} = b^2$, and let $k = |a|$. Then $|b|$ divides $2^k - 1$.*
+
+  Since $a^k = e$, Step 1 with this $k$ reads $b = b^{2^k}$. Multiplying by $b^{-1}$ gives $b^{2^k - 1} = e$, and so $|b|$ divides $2^k - 1$.
+
+  **Step 3 (the core step: the smallest prime drops).** *Let $a, b$ be elements of a finite group with $a b a^{-1} = b^2$ and $b \ne e$. Then $a \ne e$ and $\ell(a) < \ell(b)$.*
+
+  Put $k = |a|$ and $p = \ell(b)$, a prime dividing $|b|$. By Step 2, $p$ divides $2^k - 1$:
+
+  $$2^k \equiv 1 \pmod p . \tag{$*$}$$
+
+  The number $2^k - 1$ is odd, so $p \ne 2$. Hence $2$ is not divisible by $p$, and its order mod $p$ is defined; call it $d$. Three facts about $d$:
+
+  1. *$d$ divides $k$.* By $(*)$ the class of $2$ in $(\mathbb{Z}/p)^\times$ has $k$-th power the identity, so its order $d$ divides $k$.
+  2. *$d$ divides $p - 1$.* The order of an element of a finite group divides the order of the group ([[grp.foundations.order-divides-group-order]]), and $(\mathbb{Z}/p)^\times$ has $p - 1$ elements. In particular $d \le p - 1$.
+  3. *$d \ge 2$.* If $d = 1$ then $2 \equiv 1 \pmod p$, so $p$ divides $2 - 1 = 1$, which no prime does.
+
+  By fact 3, $d$ has a prime divisor $q$. By fact 1, $q$ divides $k = |a|$. So $|a| \ne 1$, that is $a \ne e$, and $q$ is one of the primes dividing $|a|$, whence $\ell(a) \le q$. By fact 2, $q \le d \le p - 1$. Together
+
+  $$\ell(a) \le q \le p - 1 < p = \ell(b) .$$
+
+  Why the *smallest* prime is the right thing to follow: the argument turns any prime $p$ dividing $|b|$ into a smaller prime $q$ dividing $|a|$ ([[tech.use-the-smallest-prime-divisor]]). Applied to the smallest $p$, it gives a comparison between two numbers, $\ell(a)$ and $\ell(b)$, that can be carried from one relation to the next.
+
+  *A case to keep in mind.* In $S_3$ take $a = (1\,2)$ and $b = (1\,2\,3)$. Then $a b a^{-1} = (1\,3\,2) = b^2$, and $|b| = 3$ divides $2^{|a|} - 1 = 3$. Here $p = 3$, the order of $2$ mod $3$ is $d = 2$, and $q = 2 = \ell(a) < 3 = \ell(b)$.
+
+  **Step 4 (round the cycle).** Let $G$ be finite and let $x_1, \dots, x_n \in G$ satisfy the $n$ relations. Suppose some $x_i$ is not $e$. Among the indices $i$ with $x_i \ne e$ choose one, $j$, for which $\ell(x_j)$ is as small as possible ([[tech.choose-an-extremal-object]]). Let $j'$ be the index before $j$ on the cycle: $j' = j - 1$ if $j \ge 2$, and $j' = n$ if $j = 1$. Relation number $j'$ reads
+
+  $$x_{j'}\, x_j\, x_{j'}^{-1} = x_j^2 .$$
+
+  Step 3 with $a = x_{j'}$ and $b = x_j$ gives $x_{j'} \ne e$ and $\ell(x_{j'}) < \ell(x_j)$. This contradicts the choice of $j$. So every $x_i$ is $e$.
+
+  Said as a walk: starting at an $x_j \ne e$ and stepping backwards round the cycle, $\ell$ becomes strictly smaller at every step, and after $n$ steps one is back at $x_j$, with $\ell(x_j) < \ell(x_j)$. For $n = 1$ the cycle has one point, $j' = j = 1$, and Step 3 is applied with $a = b = x_1$.
+
+  **Step 5 (presentations).** Let $f \colon H_n \to G$ be a homomorphism to a finite group, and put $y_i = f(\bar x_i)$, where $\bar x_i$ is the element of $H_n$ given by the generator $x_i$. The relators have value $e$ in $H_n$, so $\bar x_i \bar x_{i+1} \bar x_i^{-1} = \bar x_{i+1}^2$ there (statement 2 of [[grp.free.presentation-is-largest-model]]); applying $f$, the elements $y_1, \dots, y_n$ of $G$ satisfy the $n$ relations. By Step 4 every $y_i$ is $e$. The $\bar x_i$ generate $H_n$ (statement 1 of the same theorem), so every element of $H_n$ is a product of the $\bar x_i$ and their inverses, and $f$ sends it to $e$. Finally, a finite quotient $H_n / N$ is the image of the quotient map $H_n \to H_n / N$, which is trivial by what was just shown; so $H_n / N$ is trivial. $\blacksquare$
+
+  *Where the hypotheses were used.* That $G$ is finite is used in Steps 2 and 3, to have the orders $|a|$ and $|b|$; the argument uses only that each $x_i$ has finite order, so the conclusion holds for elements of finite order in any group. That the relations run round a *closed* cycle is used in Step 4: every index has an index before it, so the element chosen with the smallest $\ell$ is the $b$ of some relation. That the exponent on the right is $2$ is used in Step 3: $2^k - 1$ is odd, and $2 \not\equiv 1$ modulo every prime.
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+proves: grp.free.higman-relations-no-finite-quotients
+scope_review: reconciled
+references:
+- grp.foundations.order-of-element
+- grp.foundations.units-mod-n-form-a-group
+- grp.foundations.order-of-conjugate
+- tech.conjugate-to-a-power-and-collapse
+- grp.foundations.order-divides-group-order
+- tech.use-the-smallest-prime-divisor
+- tech.choose-an-extremal-object
+- grp.free.presentation-is-largest-model
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The criterion that g^m = e exactly when the order of g divides m is used for b in step 2 and for the class of 2 mod p in step 3.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: Part 1, a conjugate of a power is the power of the conjugate, carries the induction of step 1.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The classes prime to p form a group with p - 1 elements, in which the order of 2 mod p is taken.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The order of 2 mod p divides p - 1, which bounds it below p in step 3.
+- atom: grp.free.presentation-is-largest-model
+  capability: apply
+  reason: In step 5 the generators of the presented group satisfy the relations and generate it.
+techniques:
+- atom: tech.conjugate-to-a-power-and-collapse
+  citation: Steps 1 and 2 conjugate b by a repeatedly and collapse with a^k = e, so the order of b divides $2^k - 1$ ([[tech.conjugate-to-a-power-and-collapse]]).
+- atom: tech.use-the-smallest-prime-divisor
+  citation: Step 3 follows the smallest prime dividing the order of b and finds a smaller prime dividing the order of a ([[tech.use-the-smallest-prime-divisor]]).
+- atom: tech.choose-an-extremal-object
+  citation: Step 4 chooses a non-trivial generator whose smallest prime is least and finds a better one ([[tech.choose-an-extremal-object]]).
+steps:
+- id: conjugate-repeatedly
+  inputs:
+  - the relation a b a^-1 = b^2 in any group
+  - a conjugate of a power is the power of the conjugate
+  output: a^k b a^-k = b^(2^k) for every k >= 0
+  technique: tech.conjugate-to-a-power-and-collapse
+- id: order-divides
+  inputs:
+  - a has finite order k
+  - g^m = e exactly when the order of g divides m
+  output: the order of b divides 2^k - 1
+  after:
+  - conjugate-repeatedly
+- id: smallest-prime-drops
+  inputs:
+  - b is not e, and p is the smallest prime dividing its order
+  - the order d of 2 mod p divides the order of a and divides p - 1, and is at least 2
+  output: 'core step: a is not e, and the smallest prime dividing the order of a is less than the smallest prime dividing the order of b'
+  technique: tech.use-the-smallest-prime-divisor
+  after:
+  - order-divides
+- id: round-the-cycle
+  inputs:
+  - the n relations, with indices read round a cycle
+  - a generator different from e whose smallest prime is least
+  output: every x_i is e
+  technique: tech.choose-an-extremal-object
+  after:
+  - smallest-prime-drops
+- id: presented-group
+  inputs:
+  - the generators of the presented group satisfy the relations and generate it
+  output: every homomorphism from H_n to a finite group is trivial, so H_n has no non-trivial finite quotient
+  after:
+  - round-the-cycle
+prerequisite_assessment:
+  assessor: Fable

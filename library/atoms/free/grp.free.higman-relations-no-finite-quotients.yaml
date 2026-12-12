@@ -1,0 +1,40 @@
+id: grp.free.higman-relations-no-finite-quotients
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (Higman's relations have only the trivial solution in a finite group).** Let $n \ge 1$, let $G$ be a finite group and let $x_1, \dots, x_n \in G$. Read the indices round a cycle, so that $x_{n+1}$ means $x_1$. Suppose that
+
+  $$x_i\, x_{i+1}\, x_i^{-1} = x_{i+1}^2 \qquad \text{for } i = 1, \dots, n .$$
+
+  Then $x_1 = x_2 = \dots = x_n = e$.
+
+  *In terms of presentations.* Let
+
+  $$H_n = \langle x_1, \dots, x_n \mid x_i\, x_{i+1}\, x_i^{-1}\, x_{i+1}^{-2} \ (1 \le i \le n) \rangle ,$$
+
+  with $x_{n+1}$ again meaning $x_1$. Then every homomorphism from $H_n$ to a finite group is trivial, that is, it sends every element to $e$. In particular $H_n$ has no finite quotient other than the trivial group. The two forms say the same thing: a homomorphism out of $H_n$ is the same as a choice of elements satisfying the relations ([[grp.free.von-dyck]]).
+
+  *The cases of small $n$.* For $n = 1$ the one relation is $x_1 x_1 x_1^{-1} = x_1^2$, that is $x_1 = x_1^2$, so $x_1 = e$ in every group. For $n = 2$ and $n = 3$ the relations force $x_i = e$ in every group, finite or not, so $H_2$ and $H_3$ are trivial ([[grp.free.higman-two-generators-trivial]], [[grp.free.higman-three-generators-trivial]]). For $n = 4$ the group $H_4$ is infinite; this is quoted without proof in [[grp.free.eg-higman-group-on-four-generators]]. Granting it, the hypothesis that $G$ is finite cannot be dropped for $n = 4$: in $G = H_4$ the generators satisfy the relations and are not all $e$.
+
+  *Abelian groups.* If $G$ is abelian, finite or not, the relation number $i$ reads $x_{i+1} = x_{i+1}^2$, so $x_{i+1} = e$. So $H_n$ has no abelian quotient other than the trivial group, for every $n$. This does not show that $H_n$ is trivial ([[tech.abelianise.false-trivial-abelianisation-means-trivial]]).
+
+  *The cycle has to close.* Without the last relation $x_n x_1 x_n^{-1} = x_1^2$ the conclusion fails ([[grp.free.false-higman-chain-without-the-closing-relation]]).
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+references:
+- grp.free.von-dyck
+- grp.free.higman-two-generators-trivial
+- grp.free.higman-three-generators-trivial
+- grp.free.eg-higman-group-on-four-generators
+- tech.abelianise.false-trivial-abelianisation-means-trivial
+- grp.free.false-higman-chain-without-the-closing-relation
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The second form of the theorem is about the group presented by the n generators and the n relators.
+- atom: grp.free.von-dyck
+  capability: read
+  reason: The two forms of the theorem are matched by reading a homomorphism out of the presented group as a choice of elements satisfying the relations.
+prerequisite_assessment:
+  assessor: Fable

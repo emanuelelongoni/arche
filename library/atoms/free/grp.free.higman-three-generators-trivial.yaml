@@ -1,0 +1,24 @@
+id: grp.free.higman-three-generators-trivial
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Proposition (Higman's relations on three generators).** Let $a, b, c$ be elements of a group, finite or not, with
+
+  $$a b a^{-1} = b^2 , \qquad b c b^{-1} = c^2 , \qquad c a c^{-1} = a^2 .$$
+
+  Then $a = b = c = e$. Consequently the group $\langle a, b, c \mid a b a^{-1} b^{-2},\ b c b^{-1} c^{-2},\ c a c^{-1} a^{-2} \rangle$ is trivial.
+
+  *Remarks.* This is the case $n = 3$ of the relations in [[grp.free.higman-relations-no-finite-quotients]], without the hypothesis that the group is finite. It is the last case in which the relations force triviality: on four generators they present an infinite group, a fact quoted without proof in [[grp.free.eg-higman-group-on-four-generators]]. Compared with two generators ([[grp.free.higman-two-generators-trivial]]) the derivation is much longer, and nothing in the presentation points to it.
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+references:
+- grp.free.higman-relations-no-finite-quotients
+- grp.free.eg-higman-group-on-four-generators
+- grp.free.higman-two-generators-trivial
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The second sentence is about the group presented by three generators and three relators.
+prerequisite_assessment:
+  assessor: Fable

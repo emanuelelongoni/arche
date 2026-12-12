@@ -33,3 +33,11 @@ requires:
   reason: Parts 3 and 4 compare the group with the external direct product of SO(n) and a group of order 2.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/OrthogonalSplit.lean
+  declaration: Arche.Lessons.Linear.OrthogonalSplit.orthogonalSplit
+  scope: >-
+    For every n >= 1, with Mathlib's real orthogonal and special orthogonal groups on Fin n, all four parts. The centre of O(n) consists of I and -I and has order 2; for n other than 2 the centre of SO(n) consists of those of I and -I that lie in SO(n), and SO(2) is commutative; for n odd, SO(n) and the centre are normal, meet trivially and have product O(n), and multiplication gives an isomorphism from SO(n) times the centre onto O(n); for n even, -I lies in SO(n), there is no isomorphism from O(n) to SO(n) times a group of order 2, and no normal subgroup K meets SO(n) trivially with SO(n)K = O(n). The formal proof computes with matrix entries where the written proof uses eigenspaces. The witness for n = 2 is planeWitness and plane_noncommuting in the same file. The remark on the semidirect product by a reflection is not formalised.
+evidence_assessment:
+  value: certified
+  assessor: Astra

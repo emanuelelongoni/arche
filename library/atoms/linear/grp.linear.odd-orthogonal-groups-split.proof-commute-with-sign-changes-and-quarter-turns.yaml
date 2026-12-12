@@ -21,7 +21,7 @@ body: |-
 
   *Part 3.* $SO(n)$ is normal in $O(n)$, as the kernel of the determinant ([[grp.linear.orthogonal-group]]), and $\lbrace I, -I \rbrace$ is normal because it is central (part 2 of [[grp.cosets.centre]]). Their intersection is trivial exactly when $-I \notin SO(n)$, that is, when $n$ is odd. So for $n$ even $O(n)$ is not their internal direct product. Let $n$ be odd and $A \in O(n)$. If $\det A = 1$, then $A = A \cdot I$. If $\det A = -1$, then $\det(-A) = (-1)^n \det A = 1$ and $A = (-A)(-I)$. So $SO(n) \lbrace I, -I \rbrace = O(n)$, and $O(n)$ is the internal direct product of $SO(n)$ and $\lbrace I, -I \rbrace$. By part 1 of [[grp.products.internal-direct-product]], multiplication is an isomorphism from $SO(n) \times \lbrace I, -I \rbrace$ onto $O(n)$; in particular each $A$ is $\pm B$ with $B \in SO(n)$ in exactly one way.
 
-  *Part 4.* Let $n$ be even. For $n = 2$, $SO(2) \times C_2$ is abelian, and $O(2)$ is not abelian ([[grp.linear.rotation-reflection-rules]]). For $n \ge 4$, $Z(SO(n) \times C_2) = Z(SO(n)) \times C_2$ by part 3 of [[grp.products.centre-of-product]], which has order $4$ by part 2, while $Z(O(n))$ has order $2$ by part 1. An isomorphism maps the centre onto the centre, so there is none.
+  *Part 4.* Let $n$ be even. For $n = 2$, $SO(2) \times C_2$ is abelian, and $O(2)$ is not abelian ([[grp.linear.rotation-reflection-rules]]). For $n \ge 4$, $Z(SO(n) \times C_2) = Z(SO(n)) \times C_2$ by part 3 of [[grp.products.centre-of-product]], which has order $4$ by part 2, while $Z(O(n))$ has order $2$ by part 1. An isomorphism maps the centre onto the centre and an abelian group onto an abelian group ([[grp.homs.isomorphism-invariants]]), so in both cases there is none.
 
   Finally, suppose $O(n)$ were the internal direct product of $SO(n)$ and a subgroup $K$. Then $O(n) \cong SO(n) \times K$ by part 1 of [[grp.products.internal-direct-product]], and the cosets of $SO(n)$ in $O(n)$ are the sets $SO(n)k$ with $k \in K$, which are distinct for distinct $k$ because $K \cap SO(n)$ is trivial. As $SO(n)$ has index $2$, $K$ has order $2$, so $K \cong C_2$ and $O(n) \cong SO(n) \times C_2$, which was excluded. $\blacksquare$
 source:
@@ -32,6 +32,7 @@ proves: grp.linear.odd-orthogonal-groups-split
 scope_review: reconciled
 references:
 - grp.cosets.centre
+- grp.homs.isomorphism-invariants
 - grp.linear.determinant-laws
 - grp.linear.o2-rotations-and-reflections
 - grp.linear.orthogonal-group
@@ -59,6 +60,15 @@ steps:
   - scalar
   technique: tech.distinguish-by-an-invariant
 requires:
+- atom: grp.linear.orthogonal-group
+  capability: apply
+  reason: The subgroup SO(n) is the kernel of the determinant, so it is normal of index 2; parts 3 and 4 use both facts.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Part 2 of that proposition makes the central subgroup of order 2 normal.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Part 4 uses that an isomorphism preserves being abelian and the order of the centre.
 - atom: grp.linear.determinant-laws
   capability: apply
   reason: The determinants of the sign changes, of the quarter turns and of -A are computed from column operations and from linearity in each column.

@@ -51,7 +51,7 @@ body: |-
 
   **Step 7 (the consequence).** The four cases cover every $g$. Indeed, if $\chi_g$ has a root $a \in \mathbb{F}_q$, then $\chi_g = (x - a)(x - b)$ with $b = \operatorname{tr} g - a \in \mathbb{F}_q$; if $a \ne b$ this is case 2, and if $a = b$ it is case 1 or case 3 according as $g$ is scalar or not. If $\chi_g$ has no root, it is case 4. In cases 1 and 2 the order divides $q - 1$, which divides both $q^2 - 1$ and $p(q - 1)$. In case 3 it divides $p(q - 1)$ and in case 4 it divides $q^2 - 1$. So the order of every element divides $q^2 - 1$ or $p(q - 1)$. $\blacksquare$
 
-  *Where the hypotheses were used.* The characteristic $p$ enters in Step 5, where the coefficient $k$ of $N$ must vanish in $\mathbb{F}_q$; over a field of characteristic $0$ a matrix $aI + N$ with $N \ne 0$, $N^2 = 0$ has infinite order. Finiteness of the field gives $|a| \mid q - 1$ (Step 1) and the field $K$ of order $q^2$ (Step 6). "Not scalar" separates case 3 from case 1, and it is what makes $N \ne 0$.
+  *Where the hypotheses were used.* The characteristic $p$ enters in Step 5, where the coefficient $k$ of $N$ must vanish in $\mathbb{F}_q$; over a field of characteristic $0$ a matrix $aI + N$ with $a \ne 0$, $N \ne 0$, $N^2 = 0$ has infinite order. Invertibility of $g$ makes the eigenvalues $a, b$ non-zero in Steps 3 and 4, so that their orders $|a|, |b|$ are defined. Finiteness of the field gives $|a| \mid q - 1$ (Step 1) and the field $K$ of order $q^2$ (Step 6). "Not scalar" separates case 3 from case 1, and it is what makes $N \ne 0$.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 502
@@ -129,3 +129,7 @@ steps:
   - case-no-eigenvalue
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/ElementOrdersInGL2.lean
+  declaration: Arche.Lessons.Linear.ElementOrdersInGL2.elementOrders
+  scope: 'For a finite field F with q elements and characteristic p and g in GL₂(F), by the steps of the atom in order; eigenvalues are units of F and χ_g = (x − a)(x − b) is read as tr g = a + b, det g = ab. Step scalar-orders is scalarOrders and coprime (Mathlib''s orderOf_dvd_natCard for the quoted grp.foundations.order-divides-group-order). Step case-scalar is scalar. Step case-two-eigenvalues is distinct: g and the diagonal matrix are not scalar and have the same trace and determinant, so they are conjugate by TwoByTwoNormalForm.conjugate (part 1 of the quoted grp.zoo.two-by-two-normal-form, proved in that file through the companion matrix), Mathlib''s MulEquiv.orderOf_eq stands for the quoted grp.foundations.order-of-conjugate, and the order of the diagonal matrix is read from its powers. Step square-zero is squareZero, from NonsplitTorus.traceDet. Step power-formula, the core step, is repeated, which uses ConjugacyInGL2.squareZeroPower (the induction g^k = a^k I + k a^(k−1) N) and squareZeroPowerEqOne (multiplying by N to separate the two coefficients), then coprimality for the order p|a|. Step case-no-eigenvalue is rootless: g lies in the centraliser of order q² − 1 from NonsplitTorus, and exhaust (Mathlib''s Polynomial.card_roots'' for the quoted root bound) shows that a root of X^(q−1) − 1 in the field K is scalar. Step consequence is the case split in the final declaration elementOrders, whose structure Orders holds the four cases and the bound. No step is left out.'

@@ -2350,5 +2350,869 @@
     "successors": [
       "grp.products.central-products-of-d4-and-q8-involutions.proof-squaring-as-a-quadratic-form"
     ]
+  },
+  "grp.actions.right-action": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "a right action satisfies (x.g).h = x.(gh); g.x = x.g^-1 turns a right action into a left action",
+    "successors": [
+      "grp.actions.action",
+      "grp.actions.right-coset-action-transport",
+      "grp.actions.false-right-multiplication-is-a-left-action"
+    ],
+    "residual": [
+      "for a right action of G on X the rule g.x = x.g^-1 is a left action on X, and x.g = g^-1.x turns a left action back into a right action: no atom states the conversion for a general action (it is stated only for right cosets, for subsets of G and for right multiplication on G)"
+    ]
+  },
+  "grp.actions.invariant-subset": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "a subset Y of X is invariant if g.y lies in Y for all g and y; then G acts on Y; a point x is fixed if g.x = x for all g",
+    "successors": [
+      "grp.actions.decomposition-into-transitive-actions",
+      "grp.actions.fixed-points",
+      "grp.actions.stabiliser-fixed-point"
+    ],
+    "residual": [
+      "the definition of an invariant subset: a subset Y of X with g.y in Y for all g in G and y in Y",
+      "if Y is an invariant subset then (g, y) -> g.y is an action of G on Y; only the case where Y is one orbit is stated (parts 1 and 2 of grp.actions.decomposition-into-transitive-actions)"
+    ]
+  },
+  "grp.actions.pull-back-and-quotient": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "an action of G restricts along any homomorphism H -> G, in particular to subgroups; if a normal subgroup N acts trivially then G/N acts, and G modulo the kernel acts faithfully",
+    "successors": [
+      "grp.actions.quotient-acts-faithfully"
+    ],
+    "residual": [
+      "an action of G on X and a homomorphism f from H to G give an action of H on X by h.x = f(h).x; in particular an action of G restricts to every subgroup of G (several proofs use this without a statement to cite)",
+      "if a normal subgroup N of G acts trivially on X, that is N lies in the kernel, then (gN).x = g.x is a well-defined action of G/N on X; only the case where N is the whole kernel is stated"
+    ]
+  },
+  "grp.actions.false-functions-without-the-inverse": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "(g.f)(x) = f(g.x) defines a left action of G on the functions on X",
+    "successors": [
+      "x.grp.actions.actions.10",
+      "x.grp.actions.actions.10.solution"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim, with its witness atom; the counterexample (S_3 on three points and functions to a two-element set) is at present only in the solution of exercise 10 of the lesson on actions"
+    ]
+  },
+  "grp.actions.false-an-action-embeds-the-group": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "if G acts on X then G is isomorphic to a subgroup of Sym(X)",
+    "residual": [
+      "a refuted-claim atom for this claim, with its witness atom (any action with a non-trivial kernel, for instance the trivial action of a group of order 2 on one point); the true statement is grp.actions.quotient-acts-faithfully"
+    ]
+  },
+  "grp.actions.false-every-subset-inherits-the-action": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "if G acts on X then G acts on every subset of X by the same formula",
+    "residual": [
+      "a refuted-claim atom for this claim, with its witness atom (a subset that is not a union of orbits, for instance one point of a two-point orbit)"
+    ]
+  },
+  "grp.actions.false-compatibility-alone-suffices": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "a map G x X -> X with g.(h.x) = (gh).x is an action",
+    "successors": [
+      "x.grp.actions.actions.04",
+      "x.grp.actions.actions.04.solution"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim, with its witness atom; the counterexample (a constant map on a two-point set) is at present only in the solution of exercise 4(a) of the lesson on actions"
+    ]
+  },
+  "grp.actions.two-forms-agree.proof-unwind-both-definitions": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the axiom e.x = x with g.(g^-1.x) = x makes each x -> g.x a bijection, and the axiom g.(h.x) = (gh).x is the homomorphism property read pointwise",
+    "successors": [
+      "grp.actions.two-forms-agree.proof-inverse-element-gives-inverse-map"
+    ]
+  },
+  "grp.actions.induced-actions.proof-check-the-two-axioms": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "each induced formula is checked on e and on a product; for functions the inverse is what makes the order of g and h come out right",
+    "successors": [
+      "grp.actions.induced-actions.proof-compose-the-induced-permutations"
+    ]
+  },
+  "grp.actions.pull-back-and-quotient.proof-compose-homomorphisms": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "in the homomorphism form restriction is composition with H -> G, and passing to G/N is the universal property of the quotient",
+    "successors": [
+      "grp.actions.quotient-acts-faithfully.proof-first-isomorphism"
+    ],
+    "residual": [
+      "a proof of each residual claim of grp.actions.pull-back-and-quotient in the homomorphism form: restriction is the composite of H -> G with the permutation representation, and the action of G/N is the factorisation of the permutation representation through G/N"
+    ]
+  },
+  "grp.actions.false-orbits-have-equal-size": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "all orbits of an action have the same size",
+    "successors": [
+      "grp.actions.false-all-orbits-same-size"
+    ]
+  },
+  "grp.actions.false-orbit-size-divides-size-of-set": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the size of an orbit divides |X|",
+    "successors": [
+      "grp.actions.false-orbit-size-divides-set"
+    ]
+  },
+  "grp.actions.false-equal-orbits-conjugate-stabilisers": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "two points whose orbits have the same size have conjugate stabilisers",
+    "residual": [
+      "a refuted-claim atom for this claim, with its witness atom (two orbits of the same size whose point stabilisers are not conjugate, for instance the Klein four-group on the cosets of two different subgroups of order 2)"
+    ]
+  },
+  "grp.actions.orbit.proof-equivalence-relation": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "reflexive by e, symmetric by inverses, transitive by products: the three group axioms give the three properties",
+    "successors": [
+      "grp.actions.orbits-partition.proof-check-equivalence"
+    ]
+  },
+  "grp.actions.orbit-stabiliser.proof-fibres-of-orbit-map": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the map G -> G.x, g -> g.x, is onto and the fibre over g.x is the coset g G_x; for finite G every fibre has |G_x| elements, so |G| = |G.x| |G_x|",
+    "successors": [
+      "grp.actions.transporter-is-coset.proof-translate-back",
+      "grp.actions.orbit-stabiliser.proof-count-fibres"
+    ]
+  },
+  "grp.actions.stabilisers-conjugate.proof-chase-the-definition": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "h fixes g.x iff g^-1 h g fixes x",
+    "successors": [
+      "grp.actions.stabilisers-conjugate.proof-move-the-condition"
+    ]
+  },
+  "grp.actions.abelian-transitive-faithful-is-regular": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "a faithful transitive action of an abelian group is regular",
+    "successors": [
+      "grp.actions.abelian-faithful-transitive-is-regular"
+    ]
+  },
+  "grp.actions.false-faithful-is-free": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "a faithful action is free",
+    "successors": [
+      "grp.actions.false-faithful-moves-every-point"
+    ]
+  },
+  "grp.actions.false-faithful-has-a-point-with-trivial-stabiliser": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "a faithful action has a point with trivial stabiliser",
+    "successors": [
+      "grp.actions.false-kernel-is-some-stabiliser"
+    ]
+  },
+  "grp.actions.false-kernel-is-a-stabiliser": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the kernel of a transitive action is the stabiliser of a point",
+    "successors": [
+      "grp.actions.false-kernel-is-some-stabiliser"
+    ]
+  },
+  "grp.actions.kernel-is-intersection-of-stabilisers.proof-unwind-then-conjugate": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "g acts trivially iff it lies in every stabiliser; in a transitive action the stabilisers are the conjugates of one of them",
+    "successors": [
+      "grp.actions.kernel-is-intersection-of-stabilisers.proof-unwind-the-definitions",
+      "grp.actions.transitive-orbit-stabiliser"
+    ],
+    "residual": [
+      "the statement that for a transitive action the kernel is the core of G_x, the intersection of the conjugates of G_x, for any point x (the second clause of the blueprint statement grp.actions.kernel-is-intersection-of-stabilisers), and its proof from the intersection formula and part 2 of grp.actions.transitive-orbit-stabiliser; the derivation appears only inside grp.actions.abelian-faithful-transitive-is-regular.proof-stabiliser-equals-kernel"
+    ]
+  },
+  "grp.actions.free-orbits.proof-orbit-stabiliser-with-trivial-stabiliser": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "each orbit is in bijection with the cosets of the trivial subgroup, and X is the disjoint union of its orbits",
+    "successors": [
+      "grp.actions.free-orbits.proof-count-orbit-bijections"
+    ]
+  },
+  "grp.actions.regular-is-the-group-itself.proof-choose-a-base-point": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "onto by transitivity, one-to-one by freeness, and g.(h.x_0) = (gh).x_0 is the compatibility",
+    "successors": [
+      "grp.actions.regular-is-the-group-itself.proof-use-the-orbit-map"
+    ]
+  },
+  "grp.actions.abelian-transitive-faithful-is-regular.proof-conjugate-stabilisers-coincide": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "in an abelian group the conjugates of G_x equal G_x, so by transitivity G_x fixes every point and lies in the kernel",
+    "successors": [
+      "grp.actions.abelian-faithful-transitive-is-regular.proof-stabiliser-equals-kernel"
+    ]
+  },
+  "grp.actions.false-index-of-core-is-the-index": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "if [G:H] = n then the core of H has index n",
+    "successors": [
+      "grp.actions.false-kernel-of-coset-action-is-h",
+      "grp.order.false-normal-subgroup-of-same-index"
+    ]
+  },
+  "grp.actions.coset-action.proof-well-defined-then-compute-the-stabiliser": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "aH = bH implies gaH = gbH; g fixes aH iff a^-1 g a lies in H; the kernel is the intersection of the conjugates of H",
+    "successors": [
+      "grp.actions.coset-action.proof-well-defined-then-axioms",
+      "grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside"
+    ]
+  },
+  "grp.actions.n-factorial.proof-first-isomorphism-for-the-coset-action": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the action is a homomorphism G -> S_n with kernel core(H); its image has order dividing n! and is transitive on n points",
+    "successors": [
+      "grp.actions.n-factorial.proof-act-on-cosets"
+    ]
+  },
+  "grp.actions.finite-index-contains-normal-finite-index.proof-kernel-of-the-coset-action": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the core is the kernel of a homomorphism to a finite symmetric group",
+    "successors": [
+      "grp.actions.n-factorial.proof-act-on-cosets",
+      "grp.order.finite-index-sublattice.proof-kernel-of-the-action-on-cosets"
+    ]
+  },
+  "grp.actions.finite-index-contains-normal-finite-index.proof-intersect-the-finitely-many-conjugates": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "H has at most [G:H] conjugates since its normaliser contains it; a finite intersection of subgroups of finite index has finite index",
+    "successors": [
+      "grp.order.finite-index-sublattice.proof-intersect-the-finitely-many-conjugates"
+    ]
+  },
+  "grp.actions.simple-group-index-bound.proof-the-kernel-is-trivial-then-restrict-the-sign": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the kernel is a proper normal subgroup, so trivial; the even elements of the image form a normal subgroup of index at most 2",
+    "successors": [
+      "grp.actions.simple-group-index-bound.proof-test-the-two-kernels",
+      "grp.actions.simple-group-embeds-in-an.proof-intersect-with-the-even-permutations"
+    ]
+  },
+  "grp.actions.transitive-is-coset-action.proof-the-orbit-stabiliser-bijection-is-equivariant": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the bijection of the orbit-stabiliser theorem sends h.(g G_x) = hg G_x to (hg).x = h.(g.x)",
+    "successors": [
+      "grp.actions.transitive-is-coset-action.proof-orbit-map-is-equivariant"
+    ]
+  },
+  "grp.actions.subgroup-acting-on-its-own-cosets": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "H acts on G/H fixing the coset H; the orbit of aH has [H : H intersect a H a^-1] elements, and H is normal iff H fixes every coset",
+    "successors": [
+      "grp.actions.orbits-on-cosets-are-double-cosets",
+      "grp.actions.cosets-fixed-by-a-subgroup"
+    ]
+  },
+  "grp.actions.false-subgroup-of-smallest-prime-index-exists": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "a finite group has a subgroup of index p, for p the smallest prime dividing its order",
+    "successors": [
+      "grp.actions.false-smallest-prime-index-exists"
+    ]
+  },
+  "grp.actions.smallest-prime-index.proof-kernel-of-the-coset-action": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the core K of H has index dividing p!, and dividing |G|, whose prime factors are all at least p; so [G:K] = p and K = H",
+    "successors": [
+      "grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial"
+    ]
+  },
+  "grp.actions.smallest-prime-index.proof-orbits-of-h-on-its-cosets": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "H fixes the coset H; the other p-1 cosets fall into orbits of H whose sizes divide |H| and are less than p, hence equal 1; so H fixes every coset and is normal",
+    "successors": [
+      "grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points"
+    ]
+  },
+  "grp.actions.subgroup-acting-on-its-own-cosets.proof-stabiliser-of-a-coset-inside-h": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the stabiliser of aH in G is a H a^-1, so in H it is the intersection",
+    "successors": [
+      "grp.actions.orbits-on-cosets-are-double-cosets.proof-read-off-orbit-and-stabiliser",
+      "grp.actions.cosets-fixed-by-a-subgroup.proof-unwind-the-fixing-condition"
+    ]
+  },
+  "grp.actions.prime-index-quotient.proof-transitive-image-in-sp": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the image is transitive on p points so p divides its order, and p^2 does not divide p!",
+    "successors": [
+      "grp.actions.prime-index-quotient.proof-read-the-point-stabiliser"
+    ]
+  },
+  "grp.actions.false-same-class-equation-isomorphic": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "two groups with the same class equation are isomorphic",
+    "successors": [
+      "grp.actions.false-class-equation-determines-group"
+    ]
+  },
+  "grp.actions.class-size.proof-orbit-stabiliser-for-conjugation": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the class is an orbit and the centraliser is the stabiliser",
+    "successors": [
+      "grp.actions.class-size-is-centraliser-index.proof-orbit-stabiliser-for-conjugation",
+      "grp.actions.class-size-finite-order.proof-count-the-conjugation-orbit"
+    ]
+  },
+  "grp.actions.class-equation.proof-add-up-the-orbits": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "G is the disjoint union of its classes; the classes of size 1 make up the centre",
+    "successors": [
+      "grp.actions.class-equation.proof-orbit-equation-for-conjugation"
+    ]
+  },
+  "grp.actions.commuting-pairs.proof-centre-of-index-at-least-four": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "G/Z(G) is not cyclic so |Z| <= |G|/4, and a non-central element has centraliser of order at most |G|/2; add up",
+    "successors": [
+      "grp.actions.commuting-probability-bound.proof-centre-has-index-at-least-four"
+    ]
+  },
+  "grp.actions.translation-on-subsets": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "G acts on its subsets by g.S = gS; for a finite non-empty S the stabiliser G_S satisfies G_S S = S, so S is a union of right cosets of G_S and |G_S| divides |S|, with equality iff S is a right coset of a subgroup",
+    "successors": [
+      "grp.actions.action-on-subsets",
+      "grp.actions.stabiliser-of-subset-under-translation",
+      "grp.actions.translation-stabiliser-size-divides-subset-size",
+      "x.grp.actions.subgroups-and-subsets.09",
+      "x.grp.actions.subgroups-and-subsets.09.solution"
+    ]
+  },
+  "grp.actions.double-coset-size": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "|HgK| = |H||K| / |H intersect g K g^-1| for finite H and K; the orbit of gK under H has [H : H intersect g K g^-1] elements",
+    "successors": [
+      "grp.actions.orbits-on-cosets-are-double-cosets"
+    ]
+  },
+  "grp.actions.false-number-of-conjugates-is-the-index": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "a subgroup H has exactly [G:H] conjugates",
+    "successors": [
+      "grp.actions.false-number-of-conjugates-is-index"
+    ]
+  },
+  "grp.actions.conjugation-on-subgroups.proof-orbit-stabiliser-on-the-set-of-subgroups": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the stabiliser is the normaliser by definition, and H <= N_G(H) gives the divisibility",
+    "successors": [
+      "grp.actions.conjugation-on-subgroups.proof-check-the-action-and-read-off",
+      "grp.actions.number-of-conjugates.proof-orbit-stabiliser-on-subgroups"
+    ]
+  },
+  "grp.actions.translation-on-subsets.proof-the-stabiliser-translates-inside-the-subset": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "G_S s lies in S for each s in S, so S is a union of right cosets G_S s",
+    "successors": [
+      "grp.actions.stabiliser-of-subset-under-translation.proof-union-of-cosets"
+    ]
+  },
+  "grp.actions.double-cosets.proof-orbits-partition": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "double cosets are orbits of an action, and HgK is the union of the cosets in the H-orbit of gK",
+    "successors": [
+      "grp.actions.double-cosets.proof-project-the-two-sided-orbits"
+    ]
+  },
+  "grp.actions.double-coset-size.proof-orbit-stabiliser-for-h-on-cosets-of-k": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "HgK is a union of [H : H intersect g K g^-1] left cosets of K, by the orbit-stabiliser theorem for H acting on G/K",
+    "successors": [
+      "grp.actions.orbits-on-cosets-are-double-cosets.proof-read-off-orbit-and-stabiliser"
+    ]
+  },
+  "grp.actions.double-coset-size.proof-product-formula-for-h-and-a-conjugate-of-k": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "HgK = (H g K g^-1) g, and the product formula gives the size of H (g K g^-1)",
+    "residual": [
+      "a second proof of part 3 of grp.actions.orbits-on-cosets-are-double-cosets: HgK = (H gKg^-1) g, so |HgK| = |H gKg^-1|, and the product formula grp.cosets.product-formula for H and gKg^-1 gives the size"
+    ]
+  },
+  "grp.actions.transitive-subgroup-factorisation.proof-correct-by-an-element-of-k": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "given g, choose k in K with k.x = g.x; then k^-1 g fixes x",
+    "successors": [
+      "grp.actions.transitive-subgroup-factorisation.proof-correct-by-a-stabiliser-element"
+    ]
+  },
+  "grp.actions.fixed-point-set": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "X^G is the set of points of X fixed by every element of G; fix(g) is the set of points fixed by the single element g",
+    "successors": [
+      "grp.actions.fixed-points"
+    ]
+  },
+  "grp.actions.normaliser-index-congruence": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "if H is a subgroup of p-power order in a finite group G then [N_G(H) : H] is congruent to [G : H] modulo p; so if p divides [G:H] then H is a proper subgroup of its normaliser",
+    "successors": [
+      "grp.actions.p-subgroup-normaliser-congruence"
+    ]
+  },
+  "grp.actions.false-congruence-modulo-the-order": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "if a group P of order p^k acts on X then |X^P| is congruent to |X| modulo p^k",
+    "successors": [
+      "grp.actions.false-congruence-modulo-group-order"
+    ]
+  },
+  "grp.actions.false-each-element-fixing-a-point-gives-a-common-fixed-point": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "if every element of G fixes at least one point of X then some point is fixed by all of G",
+    "successors": [
+      "grp.actions.false-elementwise-fixed-points-give-common-one"
+    ]
+  },
+  "grp.actions.fixed-point-congruence.proof-other-orbits-have-size-divisible-by-p": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "X is the disjoint union of its orbits; an orbit has size dividing p^k, so size 1 or a multiple of p, and the orbits of size 1 are the fixed points",
+    "successors": [
+      "grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p"
+    ]
+  },
+  "grp.actions.normaliser-index-congruence.proof-h-acts-on-its-own-cosets": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "H acts on G/H, a set of size [G:H], and the fixed cosets are those of H in its normaliser",
+    "successors": [
+      "grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets"
+    ]
+  },
+  "grp.actions.fermat-and-wilson.proof-rotate-necklaces-and-conjugate-p-cycles": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the cyclic group of order p rotates the a^p colourings of p beads, fixing the a constant ones; and it acts by conjugation on the (p-1)! p-cycles of S_p, fixing the p-1 that are its own generators",
+    "successors": [
+      "grp.actions.fermat-congruence-by-rotating-words.proof-rotate-length-p-words",
+      "grp.foundations.wilson-theorem.proof-conjugate-p-cycles"
+    ]
+  },
+  "grp.actions.fixed-vector.proof-count-vectors-modulo-p": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the number of fixed vectors is congruent to p^n, so divisible by p, and the zero vector is fixed",
+    "successors": [
+      "grp.linear.p-subgroups-fix-a-vector.proof-fixed-point-congruence-on-a-finite-invariant-subspace"
+    ]
+  },
+  "grp.actions.tetrahedron-is-a4": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the rotation group of a regular tetrahedron acts faithfully on the 4 vertices with image A_4; its full symmetry group, with reflections, is S_4",
+    "successors": [
+      "grp.zoo.a4-tetrahedron",
+      "grp.linear.symmetry-groups-of-the-solids"
+    ]
+  },
+  "grp.actions.cube-and-its-tetrahedra": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the rotations of a cube permute its 2 inscribed tetrahedra with kernel the rotation group of a tetrahedron, and its 3 axes through face centres with kernel a Klein four-group and image S_3",
+    "successors": [
+      "grp.linear.false-cube-rotations-faithful-on-face-pairs.witness",
+      "grp.actions.eg-tetrahedron",
+      "grp.actions.eg-cube-and-its-coset-spaces"
+    ],
+    "residual": [
+      "the rotation group of the cube permutes its two inscribed tetrahedra; the action is a surjection onto a group of order 2 whose kernel is the rotation group of a tetrahedron: no atom states it (grp.actions.eg-tetrahedron only lists the 12 rotations of the cube that preserve one tetrahedron)",
+      "the action of the rotation group of the cube on its three axes through face centres is a surjection onto S_3 with kernel a Klein four-group: the computation exists only as the witness of grp.linear.false-cube-rotations-faithful-on-face-pairs and is not stated as a positive claim"
+    ]
+  },
+  "grp.actions.dual-solids": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "dual solids have the same symmetry group: face -> its centre is an equivariant bijection from the faces of a solid to the vertices of its dual",
+    "successors": [
+      "grp.linear.rotation-groups-of-the-solids",
+      "grp.linear.symmetry-groups-of-the-solids"
+    ],
+    "residual": [
+      "sending a face to its centre is an equivariant bijection from the faces of a solid to the vertices of its dual, for the rotation group and for the full symmetry group: the catalogue proves the equalities Rot(C) = Rot(O), Rot(I) = Rot(D), Sym(C) = Sym(O), Sym(I) = Sym(D) for explicit vertex sets and mentions the face centres only in remarks"
+    ]
+  },
+  "grp.actions.pole-counting-equation": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "if G is a finite group of rotations of space of order n > 1 and its orbits of poles have stabilisers of orders r_1, ..., r_m, then 2 - 2/n = the sum of (1 - 1/r_i); so m is 2 or 3",
+    "successors": [
+      "grp.linear.pole-counting-equation"
+    ]
+  },
+  "grp.actions.false-icosahedral-full-group-is-s5": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the full symmetry group of the icosahedron, of order 120, is isomorphic to S_5",
+    "successors": [
+      "grp.actions.dodecahedron-is-a5",
+      "grp.linear.symmetry-groups-of-the-solids"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim, with its witness atom; that the group is A_5 x C_2, with a non-trivial centre, is stated and proved in the two successors, but the failed claim is not an atom"
+    ]
+  },
+  "grp.actions.false-full-group-is-rotations-times-c2": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the full symmetry group of every Platonic solid is the direct product of its rotation group with a group of order 2",
+    "successors": [
+      "grp.linear.false-tetrahedron-symmetry-is-a4-times-c2"
+    ]
+  },
+  "grp.actions.false-five-solids-five-groups": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the five Platonic solids have five different rotation groups",
+    "successors": [
+      "grp.linear.rotation-groups-of-the-solids"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim, with its witness atom; that dual solids share a rotation group, so that five solids give three groups, is stated in the successor, but the failed claim is not an atom"
+    ]
+  },
+  "grp.actions.false-cube-group-faithful-on-face-axes": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the rotation group of the cube acts faithfully on its 3 axes through face centres",
+    "successors": [
+      "grp.linear.false-cube-rotations-faithful-on-face-pairs"
+    ]
+  },
+  "grp.actions.rotation-group-orders.proof-orbit-stabiliser-on-faces": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the faces form one orbit and the stabiliser of a face is the cyclic group of rotations about its centre",
+    "successors": [
+      "grp.actions.rotation-group-orders.proof-use-duality-and-the-three-rotation-models",
+      "grp.zoo.a4-tetrahedron.proof-act-on-the-four-vertices",
+      "grp.actions.eg-cube-rotations",
+      "grp.zoo.a5-icosahedron.proof-act-on-five-inscribed-cubes"
+    ]
+  },
+  "grp.actions.rotation-group-orders.proof-regular-on-directed-edges": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the rotations move any directed edge to any other in exactly one way, and there are twice as many directed edges as edges",
+    "successors": [
+      "x.grp.actions.transitive-and-regular.12",
+      "x.grp.actions.transitive-and-regular.12.solution"
+    ],
+    "residual": [
+      "a proof of grp.actions.rotation-group-orders for all five solids by showing that the rotation group acts regularly on the directed edges, which gives the order 2E without knowing it in advance; the exercise proves regularity for the cube only and takes the order 24 as known"
+    ]
+  },
+  "grp.actions.tetrahedron-is-a4.proof-faithful-and-generated-by-3-cycles": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "a rotation fixing all four vertices is the identity; the rotations about vertex axes act as 3-cycles, so the image contains A_4, and it has order 12",
+    "successors": [
+      "grp.zoo.a4-tetrahedron.proof-act-on-the-four-vertices"
+    ]
+  },
+  "grp.actions.cube-is-s4.proof-edge-half-turns-are-transpositions": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the half turn about the axis through the midpoints of two opposite edges exchanges two diagonals and keeps the other two; transpositions generate S_4, so the map is onto, and the orders agree",
+    "residual": [
+      "a second proof of grp.zoo.s4-cube by surjectivity: the half turn about the axis through the midpoints of two opposite edges exchanges two long diagonals and fixes the other two, transpositions generate S_4, and the orders agree; the existing proof shows injectivity and compares orders"
+    ]
+  },
+  "grp.actions.cube-and-its-tetrahedra.proof-two-further-actions-of-the-cube-group": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "act on the 2 tetrahedra and on the 3 axes and identify the kernels by counting which rotations preserve each",
+    "successors": [
+      "grp.linear.false-cube-rotations-faithful-on-face-pairs.witness"
+    ],
+    "residual": [
+      "a proof of each residual claim of grp.actions.cube-and-its-tetrahedra: identify the kernel of the action on the two tetrahedra and the kernel of the action on the three axes by counting which rotations preserve each"
+    ]
+  },
+  "grp.actions.dodecahedron-is-a5.proof-act-on-the-five-inscribed-cubes": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "check the three kinds of rotation: those about face axes cycle the five diagonals of a face, one from each cube; those about vertex axes act as 3-cycles; the half turns act as double transpositions; so the action is faithful, and its image contains all 20 of the 3-cycles of S_5, which generate A_5, of order 60",
+    "successors": [
+      "grp.zoo.a5-icosahedron.proof-act-on-five-inscribed-cubes",
+      "grp.actions.dodecahedron-is-a5.proof-dualise-and-adjoin-central-inversion"
+    ]
+  },
+  "grp.actions.dodecahedron-is-a5.proof-classes-by-angle-then-simplicity": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "rotations through the same angle about equivalent axes are conjugate, which sorts the group into sets of sizes 1, 15, 20, 12, 12, each inside one class; no union of them containing the identity has size dividing 60 except sizes 1 and 60; so the group is simple, the action on the five cubes is faithful, and the image lies in A_5 because its even elements form a normal subgroup of index at most 2",
+    "residual": [
+      "a second proof that the rotation group of the icosahedron or dodecahedron is A_5: rotations through the same angle about equivalent axes are conjugate, giving sets of sizes 1, 15, 20, 12, 12 each inside one class; no union of them containing the identity has size dividing 60 except 1 and 60, so the group is simple, the action on the five cubes is faithful, and the image lies in A_5"
+    ]
+  },
+  "grp.actions.dual-solids.proof-centres-of-faces-move-with-the-solid": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "a symmetry maps faces to faces and centres to centres, so the bijection commutes with the group",
+    "successors": [
+      "grp.linear.rotation-groups-of-the-solids.proof-reduce-to-three-groups-by-duality",
+      "grp.actions.rotation-group-orders.proof-use-duality-and-the-three-rotation-models"
+    ],
+    "residual": [
+      "a proof of the residual claim of grp.actions.dual-solids: a symmetry maps faces to faces and centres to centres, so the bijection face -> centre commutes with the group; the existing proof of the equalities of groups argues by generators and the pole equation"
+    ]
+  },
+  "grp.actions.pole-counting-equation.proof-count-pole-rotation-pairs-two-ways": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "each of the n - 1 non-identity rotations has 2 poles; a pole with stabiliser of order r is fixed by r - 1 of them and lies in an orbit of n/r poles",
+    "successors": [
+      "grp.linear.pole-counting-equation.proof-count-pairs-of-rotation-and-pole"
+    ]
+  },
+  "grp.actions.q8-needs-eight-points": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "Q_8 has no faithful action on a set with fewer than 8 points; so it is not isomorphic to a subgroup of S_7",
+    "successors": [
+      "grp.zoo.q8-minimal-permutation-degree"
+    ]
+  },
+  "grp.actions.petersen-graph-symmetries": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the group of symmetries of the Petersen graph is isomorphic to S_5, acting on the 2-element subsets of a 5-element set",
+    "residual": [
+      "the statement: the automorphism group of the Petersen graph (vertices the 2-element subsets of a 5-element set, edges the disjoint pairs) is isomorphic to S_5 through its action on the subsets"
+    ]
+  },
+  "grp.actions.finitely-many-subgroups-of-index-n": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "a group generated by d elements has at most n (n!)^(d-1) subgroups of index n; in particular finitely many",
+    "successors": [
+      "grp.free.finitely-many-subgroups-of-index-n"
+    ]
+  },
+  "grp.actions.two-squares-by-involutions": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "a prime congruent to 1 modulo 4 is a sum of two squares",
+    "residual": [
+      "the statement: a prime congruent to 1 modulo 4 is a sum of two squares"
+    ]
+  },
+  "grp.actions.false-non-cyclic-groups-act-faithfully-on-fewer-points": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "a group of order n that is not cyclic has a faithful action on fewer than n points",
+    "successors": [
+      "grp.zoo.q8-minimal-permutation-degree",
+      "grp.permutations.eg-cayley-minimal-degrees"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim, with its witness atom; the witness Q_8 is the theorem grp.zoo.q8-minimal-permutation-degree, but the failed claim is not an atom"
+    ]
+  },
+  "grp.actions.false-subgroup-of-right-index-is-a-stabiliser": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "if G acts transitively on X then every subgroup of index |X| is the stabiliser of a point",
+    "successors": [
+      "grp.permutations.false-index-n-subgroup-fixes-a-point"
+    ]
+  },
+  "grp.actions.false-transitive-subgroup-is-the-whole-group": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "if G acts faithfully and transitively on X and a subgroup H is also transitive on X then H = G",
+    "residual": [
+      "a refuted-claim atom for this claim, with its witness atom (a proper subgroup that is still transitive in a faithful transitive action, for instance A_3 inside S_3 on three points)"
+    ]
+  },
+  "grp.actions.false-orbits-of-a-subgroup-have-equal-size": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "if G acts transitively on X then the orbits of any subgroup of G all have the same size",
+    "successors": [
+      "grp.actions.false-subgroup-orbits-equal-size"
+    ]
+  },
+  "grp.actions.q8-needs-eight-points.proof-every-non-trivial-subgroup-contains-minus-one": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "the kernel is the intersection of the stabilisers; every non-trivial subgroup of Q_8 contains -1, so a faithful action has a point with trivial stabiliser, whose orbit has 8 points",
+    "successors": [
+      "grp.zoo.q8-minimal-permutation-degree.proof-every-nontrivial-stabiliser-contains-minus-one"
+    ]
+  },
+  "grp.actions.petersen-graph-symmetries.proof-s5-on-pairs-and-an-upper-bound": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "S_5 acts faithfully on the 10 pairs preserving disjointness, so the symmetry group has at least 120 elements; a symmetry fixing a vertex and its three neighbours is determined by what it does to the two other neighbours of one of them, which bounds the order by 10 x 3 x 2 x 2",
+    "residual": [
+      "the proof: S_5 acts faithfully on the 10 pairs preserving disjointness, so the group has at least 120 elements; an automorphism fixing a vertex and its three neighbours is determined by its effect on the two other neighbours of one of them, which bounds the order by 10 x 3 x 2 x 2"
+    ]
+  },
+  "grp.actions.finitely-many-subgroups-of-index-n.proof-subgroups-are-point-stabilisers-of-homomorphisms-to-sn": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "a subgroup H of index n and a numbering of its cosets with H numbered 1 give a transitive homomorphism to S_n in which H is the stabiliser of 1; there are (n-1)! numberings and at most (n!)^d homomorphisms",
+    "successors": [
+      "grp.free.finitely-many-subgroups-of-index-n.proof-count-actions-on-n-points"
+    ]
+  },
+  "grp.actions.two-squares-by-involutions.proof-two-involutions-on-a-finite-set": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.actions.yaml",
+    "description": "on the finite set of triples of positive integers with x^2 + 4yz = p one map of order 2 has exactly one fixed point, so the set has odd size, so the map exchanging y and z has a fixed point, which gives p = x^2 + (2y)^2",
+    "residual": [
+      "the proof: on the finite set of triples of positive integers with x^2 + 4yz = p one involution has exactly one fixed point, so the set has odd size, so the involution exchanging y and z has a fixed point, which gives p = x^2 + (2y)^2"
+    ]
   }
 }

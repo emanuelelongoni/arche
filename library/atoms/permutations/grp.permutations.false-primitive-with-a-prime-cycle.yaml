@@ -1,0 +1,26 @@
+id: grp.permutations.false-primitive-with-a-prime-cycle
+kind: refuted-claim
+cluster: permutations
+status: draft
+body: |-
+  **False: "a primitive subgroup of $S_n$ that contains a cycle of prime length contains $A_n$".**
+
+  *Why it is tempting.* It is true for cycles of length $2$ and of length $3$ ([[grp.permutations.primitive-with-a-transposition]]), and those are the first two primes.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 743
+  last: 743
+references:
+- grp.permutations.primitive-with-a-transposition
+requires:
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: The claim is about primitive groups.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The claim is about a cycle of prime length.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The claimed conclusion is that the group contains A_n.
+prerequisite_assessment:
+  assessor: Fable

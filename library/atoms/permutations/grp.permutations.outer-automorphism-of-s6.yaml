@@ -58,3 +58,10 @@ relations:
   reason: That theorem shows for one constructed automorphism that it carries transpositions to products of three disjoint transpositions; part 2 here gives the effect of every automorphism that is not inner on every conjugacy class.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfS6.lean
+  declaration: Arche.Lessons.Permutations.AutOfS6.outerAutomorphismOfS6
+  scope: 'Parts 1 to 3 for Perm (Fin 6), with inner meaning in the range of MulAut.conj. Part 1: an automorphism outside that range exists. Part 2: the cycle types are the eleven of the table, each class has the stated size, and for every automorphism that is not inner and every row, an element has the source type exactly when its image has the target type; Mathlib leaves fixed points out of the cycle type, so 3,2,1 appears as {3, 2}. Part 3: the composite of two automorphisms that are not inner is inner, the inner ones form a normal subgroup of index 2 isomorphic to Perm (Fin 6), the automorphism group has 1440 elements and the quotient has 2. The formal proof builds the automorphism from the Sylow 5-subgroups of Perm (Fin 5) and follows the proof by composing.'
+evidence_assessment:
+  value: certified
+  assessor: Sol

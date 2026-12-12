@@ -10,9 +10,9 @@ body: |-
 
   Let $G$ be any group, finite or infinite, write $F = F(G)$ and $C = C_G(F)$, and suppose that $C$ is solvable. When $G$ is solvable this holds, because subgroups of solvable groups are solvable (part 1 of [[grp.solvable.closure-properties]]). The subgroup $F$ is normal in $G$ ([[grp.nilpotent.fitting-subgroup-characteristic]]), so $C$ is normal in $G$ ([[grp.cosets.centraliser-normal-in-normaliser]]).
 
-  Let $C = C^{(0)} \ge C^{(1)} \ge \cdots \ge C^{(n)} = 1$ be the derived series of $C$ ([[grp.solvable.derived-series]]); it reaches $1$ because $C$ is solvable. Each $C^{(i)}$ is characteristic in $C$ (part 3 of [[grp.solvable.derived-series-functorial]]), and $C$ is normal in $G$, so each $C^{(i)}$ is normal in $G$ ([[grp.homs.characteristic-in-normal]]).
+  Let $C = C^{(0)} \ge C^{(1)} \ge \cdots \ge C^{(n)} = 1$ be the derived series of $C$ ([[grp.solvable.derived-series]]); it reaches $1$ because $C$ is solvable ([[grp.solvable.solvable-group]]). Each $C^{(i)}$ is characteristic in $C$ (part 3 of [[grp.solvable.derived-series-functorial]]), and $C$ is normal in $G$, so each $C^{(i)}$ is normal in $G$ ([[grp.homs.characteristic-in-normal]]).
 
-  Suppose, for a contradiction, that $C \not\le F$. Then $C^{(0)} \not\le F$, while $C^{(n)} = 1 \le F$. Let $k$ be the largest index with $C^{(k)} \not\le F$; so $k < n$ and $C^{(k+1)} \le F$. Put $D = C^{(k)}$. Then $D' = C^{(k+1)} \le F$. Every element of $D$ lies in $C$ and so commutes with every element of $F$, in particular with every element of $D'$. Hence $D' \le Z(D)$. The quotient $D/D'$ is abelian, so nilpotent of class at most $1$ ([[grp.nilpotent.nilpotent-group]]); by part 1 of [[grp.nilpotent.central-quotient-criterion]], $D$ is nilpotent, of class at most $2$.
+  Suppose, for a contradiction, that $C \not\le F$. Then $C^{(0)} \not\le F$, while $C^{(n)} = 1 \le F$. Let $k$ be the largest index with $C^{(k)} \not\le F$; so $k < n$ and $C^{(k+1)} \le F$. Put $D = C^{(k)}$. Then $D' = C^{(k+1)} \le F$. Every element of $D$ lies in $C$ and so commutes with every element of $F$, in particular with every element of $D'$. Hence $D' \le Z(D)$. The quotient $D/D'$ is abelian ([[grp.solvable.abelian-quotient-criterion]]), so nilpotent of class at most $1$ ([[grp.nilpotent.nilpotent-group]]); by part 1 of [[grp.nilpotent.central-quotient-criterion]], $D$ is nilpotent, of class at most $2$.
 
   So $D$ is a nilpotent normal subgroup of $G$, and $D \le F$ by the definition of $F$ ([[grp.nilpotent.fitting-subgroup-definition]]). This contradicts the choice of $k$. So $C \le F$. $\blacksquare$
 
@@ -28,8 +28,10 @@ references:
 - grp.nilpotent.fitting-subgroup-characteristic
 - grp.nilpotent.fitting-subgroup-definition
 - grp.nilpotent.nilpotent-group
+- grp.solvable.abelian-quotient-criterion
 - grp.solvable.closure-properties
 - grp.solvable.derived-series
+- grp.solvable.solvable-group
 - grp.solvable.derived-series-functorial
 requires:
 - atom: grp.nilpotent.fitting-subgroup-characteristic
@@ -41,6 +43,9 @@ requires:
 - atom: grp.solvable.closure-properties
   capability: apply
   reason: The subgroup C of the solvable group G is solvable.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: A solvable group is one whose derived series reaches 1.
 - atom: grp.solvable.derived-series
   capability: read
   reason: The proof goes down the derived series of C, which ends at 1 because C is solvable.
@@ -50,6 +55,9 @@ requires:
 - atom: grp.homs.characteristic-in-normal
   capability: apply
   reason: A characteristic subgroup of the normal subgroup C is normal in G.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The quotient D/D' is abelian.
 - atom: grp.nilpotent.nilpotent-group
   capability: read
   reason: An abelian group is nilpotent of class at most 1, the input of the central quotient criterion.
@@ -72,7 +80,7 @@ steps:
   output: A term D of the series with D not inside F and D' inside F.
   after:
   - series
-  technique: tech.first-term-of-a-series-outside
+  technique: tech.choose-an-extremal-object
 - id: class-two
   inputs:
   - D centralises F

@@ -12,6 +12,10 @@ body: |-
   3. If $G$ is solvable and $F(G)$ is a $p$-group, then $(\ast)$ holds. So for a finite solvable group, $(\ast)$ holds if and only if $F(G) = O_p(G)$.
 
   Condition $(\ast)$ is often written $O_{p'}(G) = 1$, where $O_{p'}(G)$ is the largest normal subgroup of $G$ of order prime to $p$. In part 2 neither hypothesis can be dropped. Without solvability: $A_5$ satisfies $(\ast)$ for $p = 2$, $3$ and $5$, because its only normal subgroups have orders $1$ and $60$, and $O_p(A_5) = 1$ has centraliser $A_5$ ([[grp.nilpotent.false-fitting-self-centralising-in-general]]). Without $(\ast)$: in the cyclic group $C_6$ with $p = 2$, $O_2(C_6)$ has order $2$ and its centraliser is $C_6$.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FittingSolvable.lean
+  declaration: Arche.Lessons.Nilpotent.FittingSolvable.p_core_self_centralising
+  scope: Parts 1 and 2 for finite G and prime p under condition (*); solvability is a premise of part 2 only. Part 3 is not formalised.
 source:
   path: library/migration/source/blueprint/grp.nilpotent.yaml
   first: 580
@@ -34,3 +38,7 @@ requires:
   reason: Part 2 is an inclusion of the centraliser of the subgroup O_p(G).
 prerequisite_assessment:
   assessor: Fable
+evidence_assessment:
+  value: replayed
+  assessor: Sol
+  reason: The Lean declaration covers parts 1 and 2; the remaining parts have the finite replay only.

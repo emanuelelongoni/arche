@@ -14,6 +14,10 @@ body: |-
   *What is used.* Proof B uses solvability of the subgroup $C_G(F(G))$ only, and no finiteness: in any group $G$, finite or infinite, in which $C_G(F(G))$ is solvable, $C_G(F(G)) \le F(G)$. Without any solvability the statement fails, already for $A_5$ ([[grp.nilpotent.false-fitting-self-centralising-in-general]]).
 
   *The inclusion can be strict.* If $G$ is finite, nilpotent and not abelian, then $F(G) = G$ ([[grp.nilpotent.fitting-subgroup]]) and $C_G(F(G)) = Z(G) \ne G$.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FittingSolvable.lean
+  declaration: Arche.Lessons.Nilpotent.FittingSolvable.fitting_self_centralising
+  scope: Both conclusions for any solvable group, with no finiteness assumption. The companion declarations centralizer_le_fittingSubgroup_of_solvable and centralizer_eq_center_of_solvable prove both forms when only the centraliser is solvable. The centre of F is taken as a subgroup of G.
 source:
   path: library/migration/source/blueprint/grp.nilpotent.yaml
   first: 578
@@ -32,5 +36,11 @@ requires:
 - atom: grp.cosets.centraliser
   capability: read
   reason: The conclusion is an inclusion of the centraliser of the subgroup F(G).
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion names the centre Z(F) of the Fitting subgroup.
 prerequisite_assessment:
   assessor: Fable
+evidence_assessment:
+  value: certified
+  assessor: Sol

@@ -14,7 +14,7 @@ body: |-
 
   *Split $A$.* Since $F \le A \le FC$, Dedekind's law ([[grp.cosets.dedekind-law]]) gives $A = A \cap FC = F(A \cap C)$. Put $B = A \cap C$. It is an intersection of two normal subgroups of $G$, so it is normal in $G$.
 
-  *$B$ is nilpotent.* Because $A/F$ is abelian, $A' \le F$ ([[grp.solvable.abelian-quotient-criterion]]), so $B' \le A' \le F$. Every element of $B$ lies in $C$ and so commutes with every element of $F$, in particular with every element of $B'$. Hence $B' \le Z(B)$. The quotient $B/B'$ is abelian, so nilpotent of class at most $1$ ([[grp.nilpotent.nilpotent-group]]), and $B' \le Z(B)$; by part 1 of [[grp.nilpotent.central-quotient-criterion]], $B$ is nilpotent, of class at most $2$.
+  *$B$ is nilpotent.* Because $A/F$ is abelian, $A' \le F$ ([[grp.solvable.abelian-quotient-criterion]]), so $B' \le A' \le F$. Every element of $B$ lies in $C$ and so commutes with every element of $F$, in particular with every element of $B'$. Hence $B' \le Z(B)$. The quotient $B/B'$ is abelian (again by [[grp.solvable.abelian-quotient-criterion]]), so nilpotent of class at most $1$ ([[grp.nilpotent.nilpotent-group]]), and $B' \le Z(B)$; by part 1 of [[grp.nilpotent.central-quotient-criterion]], $B$ is nilpotent, of class at most $2$.
 
   *Conclusion.* $B$ is a nilpotent normal subgroup of $G$, so $B \le F$ by the definition of $F$ ([[grp.nilpotent.fitting-subgroup-definition]]). Then $A = FB = F$, contradicting $F < A$. So $C \le F$. $\blacksquare$
 
@@ -59,7 +59,7 @@ requires:
   reason: Gives A = F(A cap C) from F <= A <= FC.
 - atom: grp.solvable.abelian-quotient-criterion
   capability: apply
-  reason: Turns "A/F is abelian" into A' <= F.
+  reason: Turns "A/F is abelian" into A' <= F, and gives that B/B' is abelian.
 - atom: grp.nilpotent.nilpotent-group
   capability: read
   reason: An abelian group is nilpotent of class at most 1, the input of the central quotient criterion.

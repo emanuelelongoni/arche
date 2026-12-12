@@ -1,0 +1,35 @@
+id: grp.nilpotent.proper-subgroups-nilpotent-implies-solvable
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (proper subgroups nilpotent, group solvable).** Let $G$ be a finite group, and suppose that every proper subgroup of $G$ is nilpotent. Then $G$ is solvable.
+
+  A *proper* subgroup of $G$ is a subgroup other than $G$ itself. Nothing is assumed about $G$ itself or about its quotients.
+
+  The conclusion cannot be improved to "$G$ is nilpotent": every proper subgroup of $S_3$ is cyclic and $S_3$ is not nilpotent ([[grp.nilpotent.false-proper-subgroups-nilpotent]]). The non-nilpotent groups to which the theorem applies are described by [[grp.nilpotent.schmidt-minimal-non-nilpotent]]. The hypothesis cannot be weakened from "nilpotent" to "solvable": every proper subgroup of $A_5$ is solvable and $A_5$ is not ([[grp.solvable.false-solvable-proper-subgroups-imply-solvable]]).
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 681
+  last: 681
+references:
+- grp.nilpotent.false-proper-subgroups-nilpotent
+- grp.nilpotent.schmidt-minimal-non-nilpotent
+- grp.solvable.false-solvable-proper-subgroups-imply-solvable
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The hypothesis is that every proper subgroup is nilpotent.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The conclusion is that the group is solvable.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Nilpotent/ProperSubgroupsNilpotentSolvable.lean
+  declaration: Arche.Lessons.Nilpotent.ProperSubgroupsNilpotentSolvable.solvable
+  scope: >-
+    The statement as written. G is a type with a group structure and Finite G, the one further hypothesis is that every subgroup H of G with H ≠ ⊤ is nilpotent as a group, and the conclusion is IsSolvable G. The remarks after the theorem (S_3, A_5) are not in the declaration.
+evidence_assessment:
+  value: certified
+  assessor: Astra

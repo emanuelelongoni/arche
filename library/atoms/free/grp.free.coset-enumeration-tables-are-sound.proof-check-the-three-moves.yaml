@@ -1,0 +1,98 @@
+id: grp.free.coset-enumeration-tables-are-sound.proof-check-the-three-moves
+kind: proof
+cluster: free
+status: draft
+body: |-
+  *Idea.* The first table is sound and connected for trivial reasons, and each of the three moves keeps both properties. For a definition this is immediate. A deduction and a coincidence both come from a scan, and one computation with cosets, the scan identity below, shows that what the scan concludes is true of the cosets that label the rows. So the proof is an induction along the run.
+
+  The proof has four steps. Step `scan-identity` carries the argument.
+
+  *Notation.* As in [[grp.free.coset-enumeration]]: for a word $w = a_1 \cdots a_n$ the element $\bar w = \bar a_1 \cdots \bar a_n$ of $G$ is its value, with $\overline{x^{-1}} = \bar x^{-1}$, so that $\overline{uv} = \bar u \bar v$ for words $u, v$. For a right coset $K = Hg$ and $g' \in G$, the set $Kg' = \lbrace kg' : k \in K \rbrace$ is the right coset $Hgg'$; it is formed from the set $K$, so it does not depend on the choice of $g$, and $(Kg')g'' = K(g'g'')$, $Ke = K$. In particular $(Kg')g'^{-1} = K$, so $Kg' = K'g'$ forces $K = K'$: a factor on the right can be cancelled. A coset labelling of a table with rows $\Omega$ is a map $c \colon \Omega \to H \backslash G$ with $c(1) = H$ and $c(\omega)\bar a = c(\beta)$ for every entry $\omega \cdot a = \beta$.
+
+  *Step `start`: the table $T_0$ is sound and connected.* $T_0$ has the one row $1$ and no entry. The map $c_0(1) = H$ is a coset labelling, since there is no entry to check, and $1 = 1 \cdot \epsilon$ for the empty word $\epsilon$.
+
+  *Step `scan-identity` (the core step).* Let $T$ be a table with a coset labelling $c$.
+
+  (i) *Walks.* If $\omega \cdot u = \gamma$ in $T$ for a word $u$, then $c(\omega)\,\bar u = c(\gamma)$. This is induction on the length of $u$. For the empty word both sides are $c(\omega)$. If $u = u' a$ with $a$ a letter, then $\omega \cdot u' = \gamma'$ and $\gamma' \cdot a = \gamma$ for some row $\gamma'$, so $c(\omega)\,\bar u = c(\omega)\,\bar u'\,\bar a = c(\gamma')\,\bar a = c(\gamma)$, by the induction hypothesis and then the defining property of $c$ at the entry $\gamma' \cdot a = \gamma$.
+
+  (ii) *The scanned word fixes the coset of the row.* Let $w = a_1 \cdots a_n$ be scanned at the row $\omega$, where either $w$ is a relator and $\omega$ is any row, or $w$ is a subgroup generator and $\omega = 1$. Then
+
+  $$c(\omega)\,\bar w = c(\omega) .$$
+
+  If $w \in R$, then $\bar w = e$ in $G = \langle X \mid R \rangle$, because a relator has value $e$ in the group it presents ([[grp.free.presentation]]). If $w \in Y$ and $\omega = 1$, then $c(1) = H$ and $\bar w \in H$, so $H \bar w = H$.
+
+  (iii) *The identity.* Let $i \le j$, $\alpha$ and $\beta$ be as in the definition of the scan: $\omega \cdot a_1 \cdots a_i = \alpha$ and $\beta \cdot a_{j+1} \cdots a_n = \omega$. Write $u = a_1 \cdots a_i$, $m = a_{i+1} \cdots a_j$ (the letters not read) and $v = a_{j+1} \cdots a_n$, so $w = u\,m\,v$. By (i), $c(\omega)\,\bar u = c(\alpha)$ and $c(\beta)\,\bar v = c(\omega)$. Hence, using (ii) in the middle,
+
+  $$c(\alpha)\,\bar m\,\bar v = c(\omega)\,\bar u\,\bar m\,\bar v = c(\omega)\,\bar w = c(\omega) = c(\beta)\,\bar v .$$
+
+  Multiplying both ends on the right by $\bar v^{-1}$ gives the *scan identity*
+
+  $$c(\alpha)\,\bar m = c(\beta) .$$
+
+  When the outcome is a deduction, $m$ is the single letter $a_{i+1}$ and the identity reads $c(\alpha)\,\bar a_{i+1} = c(\beta)$: the entry that the deduction writes is a true equation between cosets. When the outcome is a coincidence, $m$ is empty and the identity reads $c(\alpha) = c(\beta)$: the two rows that the scan found to coincide carry the same coset.
+
+  *Step `definition-and-deduction`: these two moves keep a table sound and connected.* Let $T$ be sound, with labelling $c$, and connected.
+
+  - *Definition* of a new row $\nu$ with $\omega \cdot a = \nu$ and $\nu \cdot a^{-1} = \omega$. Extend $c$ by $c(\nu) = c(\omega)\,\bar a$. The two new entries are true: the first by the choice of $c(\nu)$, and the second because $c(\nu)\,\bar a^{-1} = c(\omega)\,\bar a\,\bar a^{-1} = c(\omega)$. The old entries are unchanged. If $\omega = 1 \cdot u$, then $\nu = 1 \cdot (u a)$, and the old rows are reached by the same words as before.
+  - *Deduction* of $\alpha \cdot a_{i+1} = \beta$ and $\beta \cdot a_{i+1}^{-1} = \alpha$. Keep $c$. The first new entry is true by the scan identity, and the second because $c(\beta)\,\bar a_{i+1}^{-1} = c(\alpha)\,\bar a_{i+1}\,\bar a_{i+1}^{-1} = c(\alpha)$. The rows and the old entries are unchanged, so the table stays connected.
+
+  *Step `coincidence`: this move keeps a table sound and connected.* Let $T$ be sound, with labelling $c$, and connected, and let the scan give the coincidence of $\alpha$ and $\beta$. Let $\approx$ and the survivor map $\rho$ be as in the definition of the move. Consider the relation "$c(\omega) = c(\omega')$" on the rows of $T$. It is an equivalence relation; it contains the pair $(\alpha, \beta)$ by the scan identity; and it has property (C): if $c(\omega) = c(\omega')$ and both entries $\omega \cdot a$ and $\omega' \cdot a$ exist, then $c(\omega \cdot a) = c(\omega)\,\bar a = c(\omega')\,\bar a = c(\omega' \cdot a)$. Since $\approx$ is the smallest equivalence relation with these properties,
+
+  $$\omega \approx \omega' \quad\Longrightarrow\quad c(\omega) = c(\omega') . \qquad (\ast)$$
+
+  Let $c'$ be the restriction of $c$ to the surviving rows. Then $c'(1) = H$. A new entry $\sigma \cdot a = \rho(\omega \cdot a)$ comes from an old entry $\omega \cdot a$ with $\omega \approx \sigma$, and by $(\ast)$ twice,
+
+  $$c'(\sigma)\,\bar a = c(\omega)\,\bar a = c(\omega \cdot a) = c(\rho(\omega \cdot a)) ,$$
+
+  because $\rho(\omega \cdot a) \approx \omega \cdot a$. So $c'$ is a coset labelling of the new table.
+
+  For connectedness, note that an old entry $\omega \cdot a = \gamma$ gives the new entry $\rho(\omega) \cdot a = \rho(\gamma)$: this is the definition of the new entries, applied to the surviving row $\rho(\omega)$ and the row $\omega \approx \rho(\omega)$. Applying this letter by letter, $\omega \cdot u = \gamma$ in the old table gives $\rho(\omega) \cdot u = \rho(\gamma)$ in the new one. A surviving row $\sigma$ is $1 \cdot u$ in the old table for some word $u$, so in the new table $1 \cdot u = \rho(1) \cdot u = \rho(\sigma) = \sigma$; here $\rho(1) = 1$ because $1$ is the least row, and $\rho(\sigma) = \sigma$ because a surviving row is the least row of its class.
+
+  *Conclusion.* By step `start` and induction on $n$, using the last two steps for the step from $T_n$ to $T_{n+1}$ (a scan that closes or is incomplete changes nothing), every table $T_n$ is sound and connected. For uniqueness and the formula: if $c_n$ is any coset labelling of $T_n$ and $1 \cdot w = \omega$ in $T_n$, then by (i) $c_n(\omega) = c_n(1)\,\bar w = H \bar w$; as every row is of this form, $c_n$ is determined.
+
+  *Where the hypotheses were used.* That the scanned words are relators of the presentation of $G$, or generators of $H$ scanned at row $1$: in (ii), which is the only place where $G$ and $H$ enter. That the tables come from a run: the induction starts at $T_0$ and passes through the three moves only. Finiteness of $X$, $R$, $Y$ was not used. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+  first: 764
+  last: 764
+proves: grp.free.coset-enumeration-tables-are-sound
+scope_review: reconciled
+references:
+- grp.free.coset-enumeration
+- grp.free.presentation
+steps:
+- id: start
+  output: The table with the single row 1 and no entries has the coset labelling 1 -> H and is connected by the empty word.
+- id: scan-identity
+  output: In a table with a coset labelling c, if a relator is scanned at any row, or a subgroup generator at row 1, with forward row alpha, backward row beta and unread middle part m, then c(alpha) times the value of m equals c(beta); so a deduced entry is a true equation between cosets and two coinciding rows carry the same coset.
+- id: definition-and-deduction
+  output: A definition (label the new row by the coset of the old row times the letter) and a deduction (true by the scan identity) keep the table sound and connected.
+  after:
+  - scan-identity
+- id: coincidence
+  output: The relation of having equal labels is an equivalence relation containing the coinciding pair and closed under rule (C), so equivalent rows have equal labels; the labelling restricted to the surviving rows labels the new table, and a word reaching a row in the old table reaches its survivor in the new one.
+  after:
+  - scan-identity
+requires:
+- atom: grp.free.coset-enumeration
+  capability: apply
+  reason: The proof checks the three moves of the definition one at a time and uses the description of a scan by its forward and backward rows.
+- atom: grp.free.presentation
+  capability: apply
+  reason: A relator has value the identity in the group it presents; this is what makes the scan of a relator true of cosets.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Right cosets are sets Hg; they are multiplied on the right by group elements, and Hh = H for h in H.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The value of a subgroup generator lies in the subgroup generated by these values.
+- atom: grp.order.generated-equivalence
+  capability: apply
+  reason: The smallest equivalence relation with two properties is contained in any equivalence relation that has them.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/CosetEnumeration.lean
+  declaration: Arche.Lessons.Free.CosetEnumeration.tablesAreSound
+  scope: >-
+    All four named steps, as an induction along Reachable. start is start_ok. scan-identity is Labels.walk for (i), Labels.fixes for (ii), using PresentedGroup.one_of_mem for a relator and Subgroup.subset_closure for a subgroup generator at row 1, and Labels.scan for (iii), which cancels the value of the part read backwards. definition-and-deduction is Adds.labels (both new entries are true) with the define and deduce cases of Step.sound and Step.connected; the label of the new row is the coset of the old row times the letter. coincidence is Merge.labels, where the relation of equal labels is shown to be an equivalence relation containing the pair and closed under rule (C), so that it contains the smallest such relation, together with Step.entry and Step.walk (a walk of the old table is a walk between the survivors in the new one) and the coincide case of Step.connected. The formula and uniqueness at the end of the prose are the blocks formula and the last lines of tablesAreSound. No step is omitted. The file specifies the moves as relations and does not prove that a table satisfying the specification of a move exists.

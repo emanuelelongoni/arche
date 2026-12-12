@@ -1,0 +1,86 @@
+id: grp.free.eg-coset-enumeration-three-runs
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (three runs of coset enumeration: one closes, one collapses, one never closes).** The notation is that of [[grp.free.coset-enumeration]]. In each scan, $i$ letters are read forwards from the row, reaching $\alpha$, and the letters after the $j$-th are read backwards, reaching $\beta$.
+
+  **Run 1: $\langle a \rangle$ in $\langle a, b \mid a^2,\ b^3,\ (ab)^2 \rangle$ closes with $3$ rows.** Here $X = \lbrace a, b \rbrace$, $R = \lbrace aa,\ bbb,\ abab \rbrace$, $Y = \lbrace a \rbrace$. The table $T_0$ has row $1$ and no entries.
+
+  | Step | What is done | Outcome | New entries |
+  |---|---|---|---|
+  | 1 | scan $a$ at $1$ | $i = 0$, $j = 1$, $\alpha = \beta = 1$: deduction | $1 \cdot a = 1$, $1 \cdot a^{-1} = 1$ |
+  | 2 | scan $bbb$ at $1$ | $i = 0$, $j = 3$: incomplete | none |
+  | 3 | definition at $(1, b)$ | new row $2$ | $1 \cdot b = 2$, $2 \cdot b^{-1} = 1$ |
+  | 4 | scan $bbb$ at $1$ | $i = 1$, $j = 3$: incomplete | none |
+  | 5 | definition at $(2, b)$ | new row $3$ | $2 \cdot b = 3$, $3 \cdot b^{-1} = 2$ |
+  | 6 | scan $bbb$ at $1$ | $i = 2$, $j = 3$, $\alpha = 3$, $\beta = 1$: deduction | $3 \cdot b = 1$, $1 \cdot b^{-1} = 3$ |
+  | 7 | scan $abab$ at $1$ | forwards $1 \to 1 \to 2$, so $i = 2$, $\alpha = 2$; backwards $1 \cdot b^{-1} = 3$, so $j = 3$, $\beta = 3$: deduction | $2 \cdot a = 3$, $3 \cdot a^{-1} = 2$ |
+  | 8 | scan $aa$ at $2$ | forwards $2 \to 3$, so $i = 1$, $\alpha = 3$; $j = 2$, $\beta = 2$: deduction | $3 \cdot a = 2$, $2 \cdot a^{-1} = 3$ |
+
+  The table $T_8$ is
+
+  | Row | $a$ | $a^{-1}$ | $b$ | $b^{-1}$ |
+  |---|---|---|---|---|
+  | $1$ | $1$ | $1$ | $2$ | $3$ |
+  | $2$ | $3$ | $3$ | $3$ | $1$ |
+  | $3$ | $2$ | $2$ | $1$ | $2$ |
+
+  It is complete, and every scan closes: $a$ at row $1$; $aa$ at each row ($1 \to 1 \to 1$, $2 \to 3 \to 2$, $3 \to 2 \to 3$); $bbb$ at each row, since $b$ moves $1 \to 2 \to 3 \to 1$; and $abab$ at each row ($1 \to 1 \to 2 \to 3 \to 1$, $2 \to 3 \to 1 \to 1 \to 2$, $3 \to 2 \to 3 \to 2 \to 3$). So $T_8$ is closed and the run stops. By [[grp.free.coset-enumeration-correct]], $[G : H] = 3$, the generator $a$ moves the cosets as the transposition $(2\,3)$ and $b$ as the $3$-cycle $(1\,2\,3)$, and since $2 = 1 \cdot b$ and $3 = 1 \cdot bb$ the three cosets are $H$, $Hb$ and $Hb^2$. This agrees with what is known otherwise: the group is $S_3$ ([[grp.free.polyhedral-presentations]], statement 1), of order $6$, and $H$ has order $2$.
+
+  **Run 2: the trivial subgroup in $\langle a \mid a^2,\ a^3 \rangle$: two rows collapse to one.** Here $X = \lbrace a \rbrace$, $R = \lbrace aa,\ aaa \rbrace$ and $Y$ is empty.
+
+  | Step | What is done | Outcome | Table afterwards |
+  |---|---|---|---|
+  | 1 | scan $aa$ at $1$ | $i = 0$, $j = 2$: incomplete | row $1$, no entries |
+  | 2 | definition at $(1, a)$ | new row $2$ | $1 \cdot a = 2$, $2 \cdot a^{-1} = 1$ |
+  | 3 | scan $aa$ at $1$ | $i = 1$, $j = 2$, $\alpha = 2$, $\beta = 1$: deduction | also $2 \cdot a = 1$, $1 \cdot a^{-1} = 2$ |
+  | 4 | scan $aaa$ at $1$ | forwards $1 \to 2 \to 1 \to 2$, so $i = j = 3$, $\alpha = 2$, $\beta = 1$: coincidence of $2$ and $1$ | row $1$ with $1 \cdot a = 1$, $1 \cdot a^{-1} = 1$ |
+
+  In step 4 the relation $\approx$ has the single class $\lbrace 1, 2 \rbrace$, the survivor of both rows is $1$, and the old entry $1 \cdot a = 2$ becomes $1 \cdot a = \rho(2) = 1$. The table $T_4$ is closed, so the group has order $1$; indeed $\bar a = \bar a^3 \bar a^{-2} = e$. The table $T_3$ is complete and has two rows, more than the index: the scan of $aa$ closes in it at both rows, but the scan of $aaa$ does not. No order of steps avoids a table with more rows than the index, because in $T_0$ every scan is incomplete, so the first change must be a definition, which creates a second row. (A complete table with two rows can be avoided: after the definitions $1 \cdot a = 2$ and $2 \cdot a = 3$ the scan of $aaa$ at $1$ deduces $3 \cdot a = 1$, and a later scan of $aa$ collapses the three rows.) In $T_3$ both rows carry the same coset, as [[grp.free.coset-enumeration-tables-are-sound]] allows.
+
+  **Run 3: the trivial subgroup in $\langle a, b \mid a^2,\ b^2 \rangle$ never closes.** Here $R = \lbrace aa,\ bb \rbrace$ and $Y$ is empty. Take the rows in increasing order and at each row scan $aa$ and then $bb$, making a definition whenever the scan is incomplete.
+
+  - Row $1$: definition $1 \cdot a = 2$, then the scan of $aa$ at $1$ deduces $2 \cdot a = 1$; definition $1 \cdot b = 3$, then the scan of $bb$ deduces $3 \cdot b = 1$.
+  - Row $2$: the scan of $aa$ closes; definition $2 \cdot b = 4$, deduction $4 \cdot b = 2$.
+  - Row $3$: definition $3 \cdot a = 5$, deduction $5 \cdot a = 3$; the scan of $bb$ closes.
+  - Row $4$: definition $4 \cdot a = 6$, deduction $6 \cdot a = 4$; the scan of $bb$ closes. And so on.
+
+  Row $1$ costs two new rows and each later row costs one, so after the rows $1, \dots, m$ have been treated the table has $m + 2$ rows, of which the last two each have an empty pair. The rows are reached from row $1$ by the words $\epsilon, a, b, ab, ba, aba, \dots$, the alternating words in order of length. No table of this run is closed. In fact no run for this presentation stops, in whatever order the steps are taken: a closed table with $k$ rows would give $\lvert G \rvert = [G : \lbrace e \rbrace] = k$ by [[grp.free.coset-enumeration-correct]], but $G$ is the infinite dihedral group ([[grp.free.infinite-dihedral-presentation]], part 1).
+
+  **What a table that is not closed proves.** Each row is a coset and each entry is a true equation between cosets ([[grp.free.coset-enumeration-tables-are-sound]]), but the number of rows of such a table bounds the index on neither side: it can be smaller than the index (the table $T_0$ of Run 1 has one row and the index is $3$; every table of Run 3), or larger (the table $T_3$ of Run 2 has two rows and the index is $1$). So a run that has not stopped after some number of steps decides nothing: the index may be infinite, as in Run 3, or the run may be about to close.
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+  first: 754
+  last: 754
+references:
+- grp.free.coset-enumeration
+- grp.free.coset-enumeration-correct
+- grp.free.coset-enumeration-tables-are-sound
+- grp.free.infinite-dihedral-presentation
+- grp.free.polyhedral-presentations
+requires:
+- atom: grp.free.coset-enumeration
+  capability: apply
+  reason: The three runs are carried out step by step with the scans and moves defined there.
+- atom: grp.free.coset-enumeration-correct
+  capability: apply
+  reason: Used to read the index and the permutations off the closed table of the first run, the order off that of the second, and to show that no run stops for the third presentation.
+- atom: grp.free.coset-enumeration-tables-are-sound
+  capability: read
+  reason: Says what the tables that are not closed do establish.
+- atom: grp.free.infinite-dihedral-presentation
+  capability: read
+  reason: The group of the third run is infinite.
+- atom: grp.free.polyhedral-presentations
+  capability: read
+  reason: Identifies the group of the first run with the symmetric group on three points, as a check on the index found.
+prerequisite_assessment:
+  assessor: Fable
+relations:
+- relation: illuminates
+  target: grp.free.coset-enumeration-correct
+  reason: Shows a closed table and what is read off it, and shows by two tables that are not closed that their number of rows can lie on either side of the index.
+- relation: illuminates
+  target: grp.free.coset-enumeration
+  reason: Carries out each kind of move, including a coincidence, on the smallest presentations where it occurs.

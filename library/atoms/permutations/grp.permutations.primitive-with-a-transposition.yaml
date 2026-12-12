@@ -53,7 +53,7 @@ prerequisite_assessment:
 lean:
   path: lean/Arche/Lessons/Permutations/PrimitiveWithATransposition.lean
   declaration: Arche.Lessons.Permutations.PrimitiveWithATransposition.primitiveCycles
-  scope: Both parts, for a subgroup of the permutations of any finite type with decidable equality and at least two elements whose action is primitive. Mathlib's IsPreprimitive means transitive with only trivial blocks, which for at least two points is the prose definition by invariant partitions. Part 2 gives containment of the alternating group and the alternative alternating or everything. The proof rests on Mathlib's Jordan theorems and on the alternating group having index two; neither of the two prose proofs is formalised.
+  scope: Both parts, for a subgroup of the permutations of any finite type with decidable equality and at least two elements whose action is primitive. Mathlib's IsPreprimitive means transitive with only trivial blocks, which for at least two points is the prose definition by invariant partitions. Part 2 gives containment of the alternating group and the alternative alternating or everything. This declaration rests on Mathlib's Jordan theorems and on the alternating group having index two. Each of the two written proofs has its own declaration with the same statement, PrimitiveByRelation.primitiveCycles and PrimitiveByNormalSubgroup.primitiveCycles, which do not use the Jordan theorems.
 evidence_assessment:
   value: certified
   assessor: Astra

@@ -1064,16 +1064,22 @@
     "description": "a free group is not the direct product of two non-trivial groups; a free group of rank at least 2 has no non-trivial abelian normal subgroup"
   },
   "grp.linear.crystallographic-restriction": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "a rotation of finite order that preserves a lattice in the plane or in space has order 1, 2, 3, 4 or 6; so the rotation group of the icosahedron preserves no lattice"
+    "description": "a rotation of finite order that preserves a lattice in the plane or in space has order 1, 2, 3, 4 or 6; so the rotation group of the icosahedron preserves no lattice",
+    "successors": [
+      "grp.linear.crystallographic-restriction"
+    ]
   },
   "grp.linear.finite-subgroups-of-gl2-z": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "an element of finite order in GL_2(Z) has order 1, 2, 3, 4 or 6, and a finite subgroup of GL_2(Z) is cyclic or dihedral of order dividing 8 or 12"
+    "description": "an element of finite order in GL_2(Z) has order 1, 2, 3, 4 or 6, and a finite subgroup of GL_2(Z) is cyclic or dihedral of order dividing 8 or 12",
+    "successors": [
+      "grp.linear.finite-subgroups-of-gl2-z"
+    ]
   },
   "lesson.grp.free.nielsen-schreier": {
     "state": "source-document",
@@ -1081,10 +1087,16 @@
     "document": "migration/lessons/groups/free/13-nielsen-schreier.json"
   },
   "grp.free.coset-enumeration-correct": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
-    "description": "if the procedure stops with a complete table of k rows then the subgroup has index k and the table is the action on its cosets; if the index is finite and every row is eventually scanned, the procedure stops"
+    "description": "if the procedure stops with a complete table of k rows then the subgroup has index k and the table is the action on its cosets; if the index is finite and every row is eventually scanned, the procedure stops",
+    "successors": [
+      "grp.free.coset-enumeration-correct",
+      "grp.free.coset-enumeration-tables-are-sound",
+      "grp.free.sound-closed-coset-table",
+      "grp.free.coset-enumeration-terminates"
+    ]
   },
   "grp.free.kernel-of-free-product-to-direct-product": {
     "state": "planned",
@@ -1093,16 +1105,25 @@
     "description": "the kernel of the natural map G * H -> G x H is free, with basis the commutators g h g^-1 h^-1 for g in G and h in H not e; for finite G, H it has rank (|G| - 1)(|H| - 1) and index |G| |H|"
   },
   "grp.free.coset-enumeration": {
-    "state": "planned",
-    "incoming_atoms": 8,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
-    "description": "the Todd-Coxeter procedure for a finite presentation and a finitely generated subgroup: a coset table, one scan of each relator from each row and of each subgroup generator from row 1, definitions of new rows, deductions and coincidences"
+    "description": "the Todd-Coxeter procedure for a finite presentation and a finitely generated subgroup: a coset table, one scan of each relator from each row and of each subgroup generator from row 1, definitions of new rows, deductions and coincidences",
+    "successors": [
+      "grp.free.coset-enumeration"
+    ]
   },
   "grp.free.higman-relations-no-finite-quotients": {
-    "state": "planned",
-    "incoming_atoms": 5,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
-    "description": "for n >= 2 the group with generators x_1, ..., x_n and relations x_i x_(i+1) x_i^-1 = x_(i+1)^2 (indices mod n) has no non-trivial finite quotient; for n = 2 and n = 3 it is trivial, and for n = 4 it is infinite (stated)"
+    "description": "for n >= 2 the group with generators x_1, ..., x_n and relations x_i x_(i+1) x_i^-1 = x_(i+1)^2 (indices mod n) has no non-trivial finite quotient; for n = 2 and n = 3 it is trivial, and for n = 4 it is infinite (stated)",
+    "successors": [
+      "grp.free.higman-relations-no-finite-quotients",
+      "grp.free.higman-two-generators-trivial",
+      "grp.free.higman-three-generators-trivial",
+      "grp.free.eg-higman-group-on-four-generators"
+    ]
   },
   "grp.linear.element-orders-in-gl2": {
     "state": "resolved",
@@ -1393,10 +1414,14 @@
     ]
   },
   "grp.linear.su2-covers-so3": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/groups/linear/plan.yaml",
-    "description": "grp.linear.su2-covers-so3"
+    "description": "conjugation x -> q x q^(-1) on the pure quaternions is a surjective homomorphism from the unit quaternions, identified with SU(2), to SO(3) with kernel {1, -1}; cos t + u sin t acts as the rotation by 2t about the unit vector u; SO(3) is SU(2) modulo its centre",
+    "successors": [
+      "grp.linear.su2-covers-so3",
+      "grp.linear.quaternions"
+    ]
   },
   "grp.permutations.false-transitive-is-primitive": {
     "state": "resolved",
@@ -1408,10 +1433,21 @@
     ]
   },
   "grp.nilpotent.schmidt-minimal-non-nilpotent": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.nilpotent.yaml",
-    "description": "a finite group all of whose proper subgroups are nilpotent is solvable; if it is not nilpotent its order is p^a q^b, one Sylow subgroup is normal and the other is cyclic"
+    "description": "a finite group all of whose proper subgroups are nilpotent is solvable; if it is not nilpotent its order is p^a q^b, one Sylow subgroup is normal and the other is cyclic",
+    "successors": [
+      "grp.nilpotent.proper-subgroups-nilpotent-implies-solvable",
+      "grp.nilpotent.schmidt-minimal-non-nilpotent"
+    ]
+  },
+  "grp.nilpotent.schmidt-minimal-non-nilpotent.proof-minimal-counterexample-and-intersecting-maximal-subgroups": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.nilpotent.proper-subgroups-nilpotent-implies-solvable.proof-minimal-counterexample-and-intersecting-maximal-subgroups"
+    ]
   },
   "grp.nilpotent.fitting-theorem": {
     "state": "resolved",
@@ -1669,10 +1705,14 @@
     "document": "migration/lessons/groups/extensions/06-transfer.json"
   },
   "grp.linear.finite-subgroups-of-su2": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "no subgroup of SU(2) maps isomorphically onto SO(3); a finite subgroup of SU(2) is cyclic of odd order or the full preimage of a finite subgroup of SO(3): cyclic of even order, dicyclic, binary tetrahedral (order 24, isomorphic to SL_2(F_3)), binary octahedral (order 48) or binary icosahedral (order 120, isomorphic to SL_2(F_5))"
+    "description": "no subgroup of SU(2) maps isomorphically onto SO(3); a finite subgroup of SU(2) is cyclic of odd order or the full preimage of a finite subgroup of SO(3): cyclic of even order, dicyclic, binary tetrahedral (order 24, isomorphic to SL_2(F_3)), binary octahedral (order 48) or binary icosahedral (order 120, isomorphic to SL_2(F_5)). Residual, not written: the isomorphism of the binary icosahedral group with SL_2(F_5); the successors prove the classification up to conjugacy, that no subgroup of SU(2) is isomorphic to SO(3), and that the binary tetrahedral group is isomorphic to SL_2(F_3)",
+    "successors": [
+      "grp.linear.finite-subgroups-of-su2",
+      "grp.linear.binary-tetrahedral-group-is-sl2-f3"
+    ]
   },
   "lesson.grp.extensions.split-extensions": {
     "state": "source-document",
@@ -1685,10 +1725,13 @@
     "document": "migration/lessons/groups/extensions/03-factor-sets.json"
   },
   "grp.linear.finite-subgroups-of-integer-matrices": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "for an odd prime p the kernel of reduction GL_n(Z) -> GL_n(F_p) contains no element of finite order other than I; hence every finite subgroup of GL_n(Z) is isomorphic to a subgroup of GL_n(F_3); for p = 2 the elements of finite order in the kernel have order at most 2"
+    "description": "for an odd prime p the kernel of reduction GL_n(Z) -> GL_n(F_p) contains no element of finite order other than I; hence every finite subgroup of GL_n(Z) is isomorphic to a subgroup of GL_n(F_3); for p = 2 the elements of finite order in the kernel have order at most 2",
+    "successors": [
+      "grp.linear.finite-subgroups-of-integer-matrices"
+    ]
   },
   "lesson.grp.extensions.central-extensions": {
     "state": "source-document",

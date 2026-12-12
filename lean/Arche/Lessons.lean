@@ -104,6 +104,9 @@ import Arche.Lessons.Foundations.OrderOfPower
 import Arche.Lessons.Foundations.SubgroupLattice
 import Arche.Lessons.Foundations.Subgroups
 import Arche.Lessons.Foundations.SubgroupsOfCyclic
+import Arche.Lessons.Free.CosetEnumeration
+import Arche.Lessons.Free.CosetEnumerationTerminates
+import Arche.Lessons.Free.HigmanRelations
 import Arche.Lessons.Homomorphisms.AutOfCyclic
 import Arche.Lessons.Homomorphisms.Automorphisms
 import Arche.Lessons.Homomorphisms.Butterfly
@@ -121,12 +124,19 @@ import Arche.Lessons.Linear.AffinePrimitive
 import Arche.Lessons.Linear.AffineThreeTransitive
 import Arche.Lessons.Linear.AffineTranslations
 import Arche.Lessons.Linear.AffineTwoTransitive
+import Arche.Lessons.Linear.BinaryTetrahedral
 import Arche.Lessons.Linear.CentraliserOrdersInGL2
 import Arche.Lessons.Linear.ConjugacyClassesOfGL2
 import Arche.Lessons.Linear.ConjugacyInGL2
+import Arche.Lessons.Linear.CrystallographicRestriction
 import Arche.Lessons.Linear.ElementOrdersInGL2
 import Arche.Lessons.Linear.EulerRotation
+import Arche.Lessons.Linear.EulerByReflections
+import Arche.Lessons.Linear.EulerByCubic
+import Arche.Lessons.Linear.FiniteOrderIntegerMatrices
+import Arche.Lessons.Linear.FiniteSubgroupsOfGL2Z
 import Arche.Lessons.Linear.FiniteSubgroupsOfSO3
+import Arche.Lessons.Linear.FiniteSubgroupsOfSU2
 import Arche.Lessons.Linear.GeneralLinearOverRing
 import Arche.Lessons.Linear.InvolutionsAndQuaternionsInSL2
 import Arche.Lessons.Linear.NonsplitTorus
@@ -137,6 +147,7 @@ import Arche.Lessons.Linear.PoleCountingEquation
 import Arche.Lessons.Linear.PolesOfRotationGroup
 import Arche.Lessons.Linear.ReflectionsGenerate
 import Arche.Lessons.Linear.RotationGroupsOfSolids
+import Arche.Lessons.Linear.SU2CoversSO3
 import Arche.Lessons.Linear.SingerCycle
 import Arche.Lessons.Linear.SplitTorus
 import Arche.Lessons.Linear.SylowOfSL2
@@ -146,6 +157,8 @@ import Arche.Lessons.Linear.TwoByTwoNormalForm
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Nilpotent.FittingSolvable
 import Arche.Lessons.Nilpotent.FittingActions
+import Arche.Lessons.Nilpotent.ProperSubgroupsNilpotentSolvable
+import Arche.Lessons.Nilpotent.SchmidtMinimalNonNilpotent
 import Arche.Lessons.Permutations.AlternatingSimple
 import Arche.Lessons.Permutations.AutOfS6
 import Arche.Lessons.Permutations.AutOfSn
@@ -158,6 +171,8 @@ import Arche.Lessons.Permutations.Conjugacy
 import Arche.Lessons.Permutations.CycleOfAPoint
 import Arche.Lessons.Permutations.Cycles
 import Arche.Lessons.Permutations.OrderAndCycleType
+import Arche.Lessons.Permutations.PrimitiveByNormalSubgroup
+import Arche.Lessons.Permutations.PrimitiveByRelation
 import Arche.Lessons.Permutations.PrimitiveWithATransposition
 import Arche.Lessons.Permutations.RegularNormalSubgroup
 import Arche.Lessons.Permutations.SmallIndexInS4

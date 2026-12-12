@@ -1,4 +1,8 @@
 import Mathlib
+import Arche.Lessons.Cosets.CentreAndCentralisers
+import Arche.Lessons.Homomorphisms.Isomorphisms
+import Arche.Lessons.Products.DirectProduct
+import Arche.Lessons.Products.InternalDirectProduct
 
 namespace Arche.Lessons.Linear.OrthogonalSplit
 
@@ -34,8 +38,45 @@ private theorem turn_mem (i j : Fin n) (h : i ≠ j) :
   · rw [det_mul, (flip_spec i).2, Matrix.swap, det_permutation, Equiv.Perm.sign_swap h]
     simp
 
-/-- grp.linear.odd-orthogonal-groups-split. Step 1(c) uses the (j,i) entry.
-In fact this entry comparison works before establishing diagonality. -/
+/-- grp.linear.odd-orthogonal-groups-split.proof-commute-with-sign-changes-and-quarter-turns. diagonal (a), coordinate k of column i. -/
+private theorem singleFlip (Z : Mat) (i k : Fin n) (hki : k ≠ i)
+    (comm : flipAt i * Z = Z * flipAt i) : Z k i = 0 := by
+  have e := congrArg (fun B : Mat => B k i) comm
+  simp [flipAt, diagonal_mul, mul_diagonal, hki] at e
+  linarith
+
+/-- grp.linear.odd-orthogonal-groups-split.proof-commute-with-sign-changes-and-quarter-turns. diagonal (b), flip i and a third coordinate j. -/
+private theorem doubleFlip (hn : 3 ≤ n) (Z : Mat)
+    (comm : ∀ i j : Fin n, i ≠ j → flipAt i * flipAt j * Z = Z * (flipAt i * flipAt j))
+    (i k : Fin n) (hki : k ≠ i) : Z k i = 0 := by
+  obtain ⟨j,hji,hjk⟩ := Fin.exists_ne_and_ne_of_two_lt i k hn
+  have e := comm i j hji.symm
+  rw [Matrix.mul_assoc, ← Matrix.mul_assoc Z] at e
+  have f := congrArg (fun B : Mat => B k i) e
+  simp [flipAt, diagonal_mul, mul_diagonal, hki, hji.symm, hjk.symm] at f
+  linarith
+
+/-- grp.linear.odd-orthogonal-groups-split.proof-commute-with-sign-changes-and-quarter-turns. scalar (c), the two multiples of e_j in column i. -/
+private theorem quarterTurn (Z : Mat) (off : ∀ k i, k ≠ i → Z k i = 0)
+    (i j : Fin n) (h : i ≠ j)
+    (comm : flipAt i * swap ℝ i j * Z = Z * (flipAt i * swap ℝ i j)) :
+    Z i i = Z j j := by
+  have diag : Z = diagonal (fun k => Z k k) := by
+    ext a b
+    by_cases hab : a = b
+    · subst b; simp
+    · simp [off a b hab, hab]
+  let R := flipAt i * swap ℝ i j
+  have rij : R j i = 1 := by
+    simp [R, flipAt, diagonal_mul, h.symm, Matrix.swap, Equiv.Perm.permMatrix,
+      PEquiv.toMatrix_apply]
+  have left : (R * Z) j i = Z i i := by
+    conv => lhs; rw [diag, mul_diagonal, rij, one_mul]
+  have right : (Z * R) j i = Z j j := by
+    conv => lhs; rw [diag, diagonal_mul, rij, mul_one]
+  exact left.symm.trans ((congrArg (fun B : Mat => B j i) comm).trans right)
+
+/-- grp.linear.odd-orthogonal-groups-split.proof-commute-with-sign-changes-and-quarter-turns. scalar: the common diagonal entry squares to one. -/
 private theorem scalar_sign (hn : 1 ≤ n) (A : Mat) (ha : A ∈ Orth)
     (off : ∀ i j, i ≠ j → A i j = 0)
     (turn : ∀ B ∈ Special, B * A = A * B) : A = 1 ∨ A = -1 := by
@@ -43,10 +84,7 @@ private theorem scalar_sign (hn : 1 ≤ n) (A : Mat) (ha : A ∈ Orth)
   have diag (i : Fin n) : A i i = A k k := by
     by_cases h : i = k
     · rw [h]
-    have e := turn _ (turn_mem i k h)
-    rw [Matrix.mul_assoc, ← Matrix.mul_assoc A] at e
-    simpa [flipAt, diagonal_mul, mul_diagonal, Ne.symm h] using
-      congrArg (fun B : Mat => B k i) e
+    exact quarterTurn A off i k h (turn _ (turn_mem i k h))
   have eq : A = diagonal (fun _ => A k k) := by
     ext i j
     by_cases h : i = j
@@ -73,10 +111,7 @@ theorem centerOrthogonal (hn : 1 ≤ n) (A : Orth) :
       congrArg Subtype.val (h ⟨B, hb⟩)
     refine scalar_sign hn _ A.property ?_ (fun B hb =>
       comm B (mem_specialOrthogonalGroup_iff.mp hb).1)
-    intro i j hij
-    have e := congrArg (fun B : Mat => B i j) (comm _ (flip_spec i).1)
-    simp [flipAt, diagonal_mul, mul_diagonal, hij.symm] at e
-    linarith
+    exact fun k i hki => singleFlip _ i k hki (comm _ (flip_spec i).1)
   · intro h B
     apply Subtype.ext
     change B.val * A.val = A.val * B.val
@@ -114,7 +149,9 @@ theorem odd_split (hn : 1 ≤ n) (ho : Odd n) :
     (rotations n).Normal ∧ (Subgroup.center Orth).Normal ∧
     rotations n ⊓ Subgroup.center Orth = ⊥ ∧
     ∀ A : Orth, ∃ B ∈ rotations n, ∃ C ∈ Subgroup.center Orth, A = B * C := by
-  refine ⟨by unfold rotations; infer_instance, inferInstance, ?_, ?_⟩
+  -- product: grp.linear.orthogonal-group and grp.cosets.centre
+  refine ⟨by unfold rotations; infer_instance,
+    (Cosets.CentreAndCentralisers.centrePropertiesByCommuting _ le_rfl).2.1, ?_, ?_⟩
   · apply eq_bot_iff.mpr
     intro A h
     have hd : A.val.det = 1 := h.1
@@ -135,35 +172,40 @@ theorem odd_split (hn : 1 ≤ n) (ho : Odd n) :
         change A.val = A.val * (-1 : Mat) * (-1 : Mat)
         simp
 
-/-- grp.linear.odd-orthogonal-groups-split, part 2. Step 1(b) kills the
-(i,j) entry by choosing a third coordinate k and flipping i and k. -/
+/-- grp.linear.odd-orthogonal-groups-split, part 2. For n ≥ 3 use doubleFlip on each column. -/
 theorem centerSpecial (hn : 1 ≤ n) (hne : n ≠ 2) (A : Special) :
     A ∈ Subgroup.center Special ↔ A.val = 1 ∨ A.val = -1 := by
+  by_cases one : n = 1
+  · subst n
+    have d := (mem_specialOrthogonalGroup_iff.mp A.property).2
+    rw [det_fin_one] at d
+    have eq : A.val = 1 := by
+      ext i j
+      fin_cases i
+      fin_cases j
+      simpa using d
+    have e : A = 1 := Subtype.ext eq
+    exact iff_of_true (e.symm ▸ (Subgroup.center _).one_mem) (.inl eq)
   rw [Subgroup.mem_center_iff]
   constructor
   · intro h
     have comm (B : Mat) (hb : B ∈ Special) : B * A.val = A.val * B :=
       congrArg Subtype.val (h ⟨B, hb⟩)
     refine scalar_sign hn _ (mem_specialOrthogonalGroup_iff.mp A.property).1 ?_ comm
-    intro i j hij
-    have big : 2 < n := by omega
-    obtain ⟨k, hki, hkj⟩ := Fin.exists_ne_and_ne_of_two_lt i j big
-    have hb : flipAt i * flipAt k ∈ Special := by
-      exact mem_specialOrthogonalGroup_iff.mpr
-        ⟨(orthogonalGroup (Fin n) ℝ).mul_mem (flip_spec i).1 (flip_spec k).1,
-          by rw [det_mul, (flip_spec i).2, (flip_spec k).2]; norm_num⟩
-    have e := comm _ hb
-    rw [Matrix.mul_assoc, ← Matrix.mul_assoc A.val] at e
-    have f := congrArg (fun B : Mat => B i j) e
-    simp [flipAt, diagonal_mul, mul_diagonal, hij.symm, hki.symm, hkj.symm] at f
-    linarith
+    intro k i hki
+    refine doubleFlip (by omega) A.val ?_ i k hki
+    intro u v _
+    exact comm _ (mem_specialOrthogonalGroup_iff.mpr
+      ⟨(orthogonalGroup (Fin n) ℝ).mul_mem (flip_spec u).1 (flip_spec v).1,
+        by rw [det_mul, (flip_spec u).2, (flip_spec v).2]; norm_num⟩)
   · intro h B
     apply Subtype.ext
     change B.val * A.val = A.val * B.val
     rcases h with h | h <;> simp [h]
 
 /-- grp.linear.odd-orthogonal-groups-split, part 2. Use the algebraic
-description of plane rotations instead of angle addition. -/
+description of plane rotations instead of angle addition.
+quoted result: grp.linear.o2-rotations-and-reflections and grp.linear.rotation-reflection-rules. -/
 theorem plane_comm (A B : specialOrthogonalGroup (Fin 2) ℝ) : A * B = B * A := by
   obtain ⟨a, b, _⟩ := mem_specialOrthogonalGroup_fin_two_iff.mp A.property
   obtain ⟨c, d, _⟩ := mem_specialOrthogonalGroup_fin_two_iff.mp B.property
@@ -318,7 +360,8 @@ theorem orthogonalSplit (hn : 1 ≤ n) :
   exact ⟨a, b, c, d, ⟨oddEquiv hn ho⟩⟩
 
 /-- grp.linear.false-even-orthogonal-groups-split.witness. The reflection
-and quarter turn do not commute, by entry comparison instead of angle rules. -/
+and quarter turn do not commute, by entry comparison instead of angle rules.
+quoted result: grp.linear.rotation-reflection-rules. -/
 theorem plane_noncommuting :
     ∃ R T : orthogonalGroup (Fin 2) ℝ, R.val = flipAt 1 ∧
       T.val = flipAt 0 * swap ℝ 0 1 ∧ R * T ≠ T * R := by
@@ -331,5 +374,149 @@ theorem plane_noncommuting :
   have f := congrArg (fun A : Matrix (Fin 2) (Fin 2) ℝ => A 1 0) e
   norm_num [D, Q, flipAt, diagonal_mul, mul_diagonal, Matrix.swap,
     Equiv.Perm.permMatrix, PEquiv.toMatrix_apply] at f
+
+open scoped Pointwise
+open Homomorphisms.Isomorphisms
+
+/-- grp.linear.odd-orthogonal-groups-split.proof-commute-with-sign-changes-and-quarter-turns. quoted result: grp.linear.orthogonal-group.
+The two determinant values give the two cosets, witnessed by a single flip. -/
+private theorem rotationsIndex (hn : 1 ≤ n) : (rotations n).index = 2 := by
+  let i : Fin n := ⟨0,hn⟩
+  let R : Orth := ⟨flipAt i, (flip_spec i).1⟩
+  refine Subgroup.index_eq_two_iff_exists_notMem_and.mpr ⟨R,?_,?_⟩
+  · change (flipAt i).det ≠ 1
+    rw [(flip_spec i).2]
+    norm_num
+  · intro A
+    have e := congrArg det ((mem_orthogonalGroup_iff _ _).mp A.property)
+    rw [det_mul, det_transpose, det_one] at e
+    rcases mul_self_eq_one_iff.mp e with h | h
+    · exact .inr h
+    · left
+      change (A.val * flipAt i).det = 1
+      rw [det_mul, h, (flip_spec i).2]
+      norm_num
+
+/-- grp.linear.odd-orthogonal-groups-split.proof-commute-with-sign-changes-and-quarter-turns. product and no-isomorphism use the multiplication
+isomorphism of grp.products.internal-direct-product, identifying SO with the kernel. -/
+private noncomputable def factorIso (K : Subgroup Orth) [K.Normal]
+    (meet : rotations n ⊓ K = ⊥)
+    (cover : ∀ A : Orth, ∃ B ∈ rotations n, ∃ C ∈ K, A = B * C) :
+    (Special × K) ≃* Orth := by
+  have : (rotations n).Normal := by unfold rotations; infer_instance
+  let e : Special ≃* rotations n := {
+    toFun := fun A => ⟨⟨A.val,(mem_specialOrthogonalGroup_iff.mp A.property).1⟩,
+      (mem_rotations _).mpr A.property⟩
+    invFun := fun A => ⟨A.val.val,(mem_rotations _).mp A.property⟩
+    left_inv := fun _ => rfl
+    right_inv := fun _ => rfl
+    map_mul' := fun _ _ => rfl }
+  have full : (rotations n : Set Orth) * (K : Set Orth) = Set.univ := by
+    apply Set.eq_univ_of_forall
+    intro A
+    obtain ⟨B,hb,C,hc,eq⟩ := cover A
+    exact ⟨B,hb,C,hc,eq.symm⟩
+  exact (e.prodCongr (MulEquiv.refl K)).trans
+    (Products.InternalDirectProduct.internalIsoByMultiplication _ _ meet full)
+
+local notation "Two" => Multiplicative (ZMod 2)
+
+/-- grp.linear.odd-orthogonal-groups-split.proof-commute-with-sign-changes-and-quarter-turns. no-isomorphism: compare commutativity at two and centre orders above two. -/
+private theorem distinguish (hn : 1 ≤ n) (he : Even n) :
+    IsEmpty (Orth ≃* (Special × Two)) := by
+  constructor
+  intro e
+  -- grp.homs.isomorphism-invariants: transportCommutative and transportCentre
+  by_cases h : n = 2
+  · subst n
+    obtain ⟨R,T,_,_,ne⟩ := plane_noncommuting
+    exact ne ((transportCommutative e).mpr
+      (fun a b => Prod.ext (plane_comm a.1 b.1) (mul_comm a.2 b.2)) R T)
+  have so : Nat.card (Subgroup.center Special) = 2 := by
+    let S : Special := ⟨(minusId n).val,(mem_rotations _).mp (even_sign he)⟩
+    let z : Subgroup.center Special := ⟨S,(centerSpecial hn h S).mpr (.inr rfl)⟩
+    apply (Nat.card_eq_two_iff' (1 : Subgroup.center Special)).mpr
+    refine ⟨z,?_,?_⟩
+    · intro eq
+      exact minus_ne hn (Subtype.ext (congrArg (fun x : Subgroup.center Special => x.val.val) eq))
+    · intro x hx
+      rcases (centerSpecial hn h _).mp x.property with eq | eq
+      · exact (hx (Subtype.ext (Subtype.ext eq))).elim
+      · exact Subtype.ext (Subtype.ext eq)
+  -- grp.products.centre-of-product
+  have four : Nat.card (Subgroup.center (Special × Two)) = 4 := by
+    rw [Products.DirectProduct.centreByTestingTheFactors,
+      Nat.card_congr (Subgroup.prodEquiv _ _).toEquiv, Nat.card_prod, so,
+      Subgroup.center_eq_top, Subgroup.card_top, show Nat.card Two = 2 by simp]
+  have same := Nat.card_congr (transportSubgroupEquiv e (Subgroup.center Orth))
+  rw [transportCentre, four, centerOrder hn] at same
+  contradiction
+
+/-- grp.linear.odd-orthogonal-groups-split.proof-commute-with-sign-changes-and-quarter-turns. no-isomorphism: representatives k correspond bijectively
+to right cosets SO(n)k, forcing K to have order two. -/
+private theorem excludeFactor (hn : 1 ≤ n) (he : Even n) (K : Subgroup Orth)
+    (hk : K.Normal) (meet : rotations n ⊓ K = ⊥) :
+    ¬ ∀ A : Orth, ∃ B ∈ rotations n, ∃ C ∈ K, A = B * C := by
+  intro cover
+  let split := (factorIso K meet cover).symm
+  let q : K → Quotient (QuotientGroup.rightRel (rotations n)) := fun k => Quotient.mk _ k.val
+  have onto : Function.Surjective q := by
+    intro y
+    induction y using Quotient.inductionOn with
+    | _ A =>
+      obtain ⟨B,hb,C,hc,rfl⟩ := cover A
+      refine ⟨⟨C,hc⟩, Quotient.sound (QuotientGroup.rightRel_apply.mpr ?_)⟩
+      change B * C * C⁻¹ ∈ rotations n
+      simpa using hb
+  have inj : Function.Injective q := by
+    intro k l eq
+    have mem : l.val * k.val⁻¹ ∈ rotations n ⊓ K :=
+      ⟨QuotientGroup.rightRel_apply.mp (Quotient.exact eq), K.mul_mem l.property (K.inv_mem k.property)⟩
+    rw [meet, Subgroup.mem_bot, mul_inv_eq_one] at mem
+    exact Subtype.ext mem.symm
+  have card : Nat.card K = 2 :=
+    (Nat.card_congr ((Equiv.ofBijective q ⟨inj,onto⟩).trans
+      (QuotientGroup.quotientRightRelEquivQuotientLeftRel (rotations n)))).trans (rotationsIndex hn)
+  let iso : K ≃* Two := mulEquivOfPrimeCardEq card (by simp)
+  exact (distinguish hn he).false (split.trans ((MulEquiv.refl _).prodCongr iso))
+
+/-- grp.linear.odd-orthogonal-groups-split.proof-commute-with-sign-changes-and-quarter-turns. The four steps in order. -/
+theorem commuteWithSignChanges (hn : 1 ≤ n) :
+    (∀ A : Orth, A ∈ Subgroup.center Orth ↔ A.val = 1 ∨ A.val = -1) ∧
+    Nat.card (Subgroup.center Orth) = 2 ∧
+    (n ≠ 2 → ∀ A : Special, A ∈ Subgroup.center Special ↔ A.val = 1 ∨ A.val = -1) ∧
+    (∀ A B : specialOrthogonalGroup (Fin 2) ℝ, A * B = B * A) ∧
+    (Odd n → (rotations n).Normal ∧ (Subgroup.center Orth).Normal ∧
+      rotations n ⊓ Subgroup.center Orth = ⊥ ∧
+      (∀ A : Orth, ∃ B ∈ rotations n, ∃ C ∈ Subgroup.center Orth, A = B * C) ∧
+      Nonempty ((Special × Subgroup.center Orth) ≃* Orth)) ∧
+    (Even n → minusId n ∈ rotations n ∧
+      IsEmpty (Orth ≃* (Special × Multiplicative (ZMod 2))) ∧
+      ∀ K : Subgroup Orth, K.Normal → rotations n ⊓ K = ⊥ →
+        ¬ ∀ A : Orth, ∃ B ∈ rotations n, ∃ C ∈ K, A = B * C) := by
+  -- diagonal: singleFlip and doubleFlip, used by the two centre lemmas
+  -- scalar: quarterTurn and scalar_sign, then count the signs
+  have centres := centerOrthogonal hn
+  have order := centerOrder hn
+  have special := centerSpecial hn
+  -- product: odd_split uses the two determinant cases. In even dimension
+  -- the intersection contains minusId, distinct from one by minus_ne.
+  have product := odd_split hn
+  have evenMeet (he : Even n) : rotations n ⊓ Subgroup.center Orth ≠ ⊥ := by
+    intro eq
+    have mem : minusId n ∈ rotations n ⊓ Subgroup.center Orth :=
+      ⟨even_sign he, (centres _).mpr (.inr rfl)⟩
+    rw [eq, Subgroup.mem_bot] at mem
+    exact minus_ne hn mem
+  have meetIff : rotations n ⊓ Subgroup.center Orth = ⊥ ↔ Odd n := by
+    refine ⟨fun eq => ?_, fun ho => (product ho).2.2.1⟩
+    exact (Nat.even_or_odd n).resolve_left (fun he => evenMeet he eq)
+  -- no-isomorphism
+  refine ⟨centres, order, special, plane_comm, ?_,
+    fun he => ⟨even_sign he, distinguish hn he, excludeFactor hn he⟩⟩
+  intro ho
+  obtain ⟨a,b,_,d⟩ := product ho
+  have c := meetIff.mpr ho
+  exact ⟨a,b,c,d,⟨factorIso _ c d⟩⟩
 
 end Arche.Lessons.Linear.OrthogonalSplit

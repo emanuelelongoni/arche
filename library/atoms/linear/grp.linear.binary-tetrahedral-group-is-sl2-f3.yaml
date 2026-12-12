@@ -1,0 +1,63 @@
+id: grp.linear.binary-tetrahedral-group-is-sl2-f3
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the binary tetrahedral group is $SL_2(\mathbb{F}_3)$).** Use the quaternions of [[grp.linear.quaternions]], the homomorphism $\pi : S^3 \to SO(3)$ of [[grp.linear.su2-covers-so3]] and the rotation group $\mathbf{T} = \mathrm{Rot}(\mathsf{T})$ of the tetrahedron with vertex set $\mathsf{T}$ of [[grp.linear.rotation-groups-of-the-solids]]. Let
+
+  $$\omega = \tfrac{1}{2}(1 + i + j + k), \qquad Q = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace ,$$
+
+  and let $H_{24}$ be the set of the $24$ quaternions
+
+  $$\pm 1, \ \pm i, \ \pm j, \ \pm k, \qquad \tfrac{1}{2}(\pm 1 \pm i \pm j \pm k) \quad \text{(all sixteen choices of signs)} .$$
+
+  1. *A group of order $24$.* $H_{24} = Q \cup Q\omega \cup Q\omega^2$, and $H_{24}$ is a subgroup of $S^3$ of order $24$. Moreover $\omega^3 = -1$ and $\omega i \omega^{-1} = j$, $\omega j \omega^{-1} = k$, $\omega k \omega^{-1} = i$, so $Q$ is a normal subgroup of $H_{24}$.
+  2. *It is the binary tetrahedral group.* $H_{24} = \pi^{-1}(\mathbf{T})$, the group $2\mathbf{T}$ of [[grp.linear.finite-subgroups-of-su2]]. Here $\pi(i)$, $\pi(j)$, $\pi(k)$ are the half turns about the coordinate axes, and $\pi(\omega)$ is the rotation $e_1 \mapsto e_2 \mapsto e_3 \mapsto e_1$ of order $3$ about the vertex $(1,1,1)$.
+  3. *Reduction modulo $3$.* Let $R$ be the set of quaternions whose four coordinates are rational numbers with a power of $2$ as denominator; it contains $H_{24}$ and is closed under sums and products. For such a rational number $m/2^e$ let $\overline{m/2^e} = \bar m \cdot \bar 2^{\,-e} \in \mathbb{F}_3$. With the matrices $a = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$, $b = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ and $c = ab = \begin{pmatrix} 1 & -1 \\ -1 & -1 \end{pmatrix}$ of [[grp.zoo.sl2-f3]], define
+
+     $$\Phi : R \to M_2(\mathbb{F}_3), \qquad \Phi(x_0 + x_1 i + x_2 j + x_3 k) = \bar x_0 I + \bar x_1 a + \bar x_2 b + \bar x_3 c .$$
+
+     Then $\Phi(p + q) = \Phi(p) + \Phi(q)$, $\ \Phi(pq) = \Phi(p)\Phi(q)$ and $\det \Phi(q) = \overline{N(q)}$ for $p, q \in R$.
+  4. *The isomorphism.* $\Phi$ restricts to an isomorphism of groups from $H_{24} = 2\mathbf{T}$ onto $SL_2(\mathbb{F}_3)$. It sends $-1$ to $-I$, $\ i, j, k$ to $a, b, c$, the subgroup $Q$ onto the subgroup $\lbrace \pm I, \pm a, \pm b, \pm c \rbrace$, and $\omega$ to $\begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix}$.
+  5. *The quotients.* Consequently $SL_2(\mathbb{F}_3) / \lbrace I, -I \rbrace \cong 2\mathbf{T} / \lbrace 1, -1 \rbrace \cong \mathbf{T} \cong A_4$.
+
+  So the central extension of a group of order $2$ by $A_4$ given by $SL_2(\mathbb{F}_3)$ is obtained by restricting the covering homomorphism $SU(2) \to SO(3)$ to the preimage of the tetrahedral rotation group.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 758
+  last: 758
+references:
+- grp.linear.finite-subgroups-of-su2
+- grp.linear.quaternions
+- grp.linear.rotation-groups-of-the-solids
+- grp.linear.su2-covers-so3
+- grp.zoo.sl2-f3
+requires:
+- atom: grp.linear.quaternions
+  capability: read
+  reason: The group is a set of 24 explicit unit quaternions, with the quaternion product.
+- atom: grp.linear.su2-covers-so3
+  capability: read
+  reason: Part 2 identifies the group with the preimage of the tetrahedral rotation group under the covering homomorphism.
+- atom: grp.linear.rotation-groups-of-the-solids
+  capability: read
+  reason: The tetrahedral rotation group and its vertex set are defined there.
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The target of the isomorphism is the group of 2 by 2 matrices of determinant 1 over the field with 3 elements, with the matrices a, b, c named there.
+relations:
+- relation: illuminates
+  target: grp.zoo.sl2-f3
+  reason: The group of matrices is realised as a group of 24 unit quaternions lying over the rotation group of the tetrahedron, which explains its quaternion subgroup and its quotient isomorphic to the alternating group of degree 4.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/BinaryTetrahedral.lean
+  declaration: Arche.Lessons.Linear.BinaryTetrahedral.binaryTetrahedral
+  scope: >-
+    Parts 1 to 5, with the unit quaternions and the homomorphism pi of SU2CoversSO3 and Rot tetra of RotationGroupsOfSolids. Parts 2 and 5 are conditional on the hypothesis tetraAction of RotationGroupsOfSolids, the catalogue isomorphism of grp.zoo.a4-tetrahedron between the rotation group of the tetrahedron and the alternating group on its vertices, from which the order 12 is taken; Lean does not prove it. Parts 1, 3 and 4 carry no hypothesis: they are the declarations cosets, groupStep, reduce, phiRing, iso, restrict and images. D is the subring of the real numbers m/2^n, R the quaternions with coordinates in D, and Phi restricts to a group isomorphism from the 24 quaternions onto Mathlib's special linear group of degree 2 over ZMod 3 with the stated images. The closing sentence on the central extension is not a formal claim.
+evidence_assessment:
+  value: replayed
+  assessor: Astra
+  reason: >-
+    The Lean theorem binaryTetrahedral proves parts 1, 3 and 4 with no hypothesis, but its parts 2 and 5 assume tetraAction, the isomorphism of the rotation group of the tetrahedron with A_4, which is not proved in Lean. So the statement is not marked certified. The Sage replay checks all five parts exhaustively on the 24 quaternions, including the order 12 of the rotation group of the tetrahedron.

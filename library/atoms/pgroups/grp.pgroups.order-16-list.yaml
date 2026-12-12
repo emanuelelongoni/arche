@@ -1,0 +1,32 @@
+id: grp.pgroups.order-16-list
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (the fourteen groups of order 16).** Every group of order $16$ is isomorphic to exactly one of the following fourteen groups.
+
+  - *Abelian, five:* $C_{16}$, $C_8 \times C_2$, $C_4 \times C_4$, $C_4 \times C_2 \times C_2$, $C_2^4$.
+  - *Non-abelian with an element of order $8$, four:* $D_8$, $Q_{16}$, $SD_{16}$, $M_{16}$.
+  - *Non-abelian with no element of order $8$, five:* $C_4 \rtimes C_4$, $(C_4 \times C_2) \rtimes C_2$, $C_2 \times D_4$, $C_2 \times Q_8$, $C_4 \circ D_4$.
+
+  The nine non-abelian groups are the models of [[grp.pgroups.order-16-invariants]], where they are given by product rules and told apart by the number of generators, the number of involutions and the exponent. The same fourteen are listed by the way they arise in [[grp.classification.eg-order-16-families]].
+source:
+  path: library/migration/source/blueprint/grp.pgroups.yaml
+  first: 654
+  last: 654
+references:
+- grp.classification.eg-order-16-families
+- grp.pgroups.order-16-invariants
+requires:
+- atom: grp.pgroups.order-16-invariants
+  capability: read
+  reason: Defines the nine non-abelian groups of the list by their product rules.
+prerequisite_assessment:
+  assessor: Fable
+evidence_assessment:
+  value: certified
+  assessor: Astra
+lean:
+  path: lean/Arche/Lessons/PGroups/Order16List.lean
+  declaration: Arche.Lessons.PGroups.Order16List.order16List
+  scope: For a group G with Nat.card G = 16 and no other hypothesis, proves that there is exactly one label whose model is isomorphic to G. The labels are the five partitions of 4, read as products of Multiplicative (ZMod n), and the nine non-abelian models of Order16Models.lean; the lemma fourteen counts the labels and modelSize shows that each model has 16 elements. Uniqueness is of the model, not of the isomorphism. The identification of the nine models with the families of grp.classification.eg-order-16-families is outside this declaration.

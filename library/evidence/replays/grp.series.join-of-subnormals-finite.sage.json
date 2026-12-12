@@ -1,0 +1,24 @@
+{
+  "path": "library/evidence/replays/grp.series.join-of-subnormals-finite.sage.py",
+  "sha256": "677bae8b563941dcf2b818277b55854e0763b4a20b354b771e288a660354f242",
+  "exit": 0,
+  "output_lines": 5,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=build/dot_sage timeout 900 sage -python library/evidence/replays/grp.series.join-of-subnormals-finite.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "grp.series.minimal-normal-normalises-subnormal",
+    "grp.series.join-of-subnormals-finite",
+    "grp.series.false-minimal-normal-normalises-every-subgroup",
+    "grp.series.false-minimal-normal-normalises-every-subgroup.witness"
+  ],
+  "scope": "All 93 GAP SmallGroups of orders 1 through 31, using AllSubgroups and IsSubnormal. Checked joins of all 16199 ordered subnormal pairs including equal pairs, and conjugation by every element for all 3529 minimal normal/subnormal pairs. Explicit permutations in A4 check minimal normal V, non-subnormal <(1,2,3)> and conjugation by (1,2)(3,4) to (1,4,2) outside it. In D4 of order 8, the noncentral reflections s and rs generate subnormal subgroups with a four-element product failing closure and join D4. The general statements are not tested by this replay.",
+  "output": [
+    "Sage 10.10",
+    "GAP 4.15.1",
+    "SmallGroups orders 1..31: 93 groups, 16199 ordered subnormal pairs, 3529 minimal normal/subnormal pairs (all elements)",
+    "A4: V minimal normal, <(1,2,3)> not subnormal, conjugate (1,4,2) outside",
+    "D4: two subnormal reflection subgroups, product size 4 fails closure, join order 8"
+  ]
+}

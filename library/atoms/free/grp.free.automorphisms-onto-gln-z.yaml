@@ -1,0 +1,50 @@
+id: grp.free.automorphisms-onto-gln-z
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (automorphisms of $F_n$ and integer matrices).** Let $n \ge 1$ and let $F_n$ be the free group on $x_1, \dots, x_n$.
+
+  *Notation.* For $1 \le i \le n$ let $\sigma_i \colon F_n \to \mathbb{Z}$ be the homomorphism with $\sigma_i(x_i) = 1$ and $\sigma_i(x_k) = 0$ for $k \ne i$; it exists and is unique by [[grp.free.universal-property]], and $\sigma_i(w)$ is the *exponent sum* of $x_i$ in $w$. Put
+
+  $$\varepsilon(w) = \big(\sigma_1(w), \dots, \sigma_n(w)\big) \in \mathbb{Z}^n ,$$
+
+  written as a column. So $\varepsilon \colon F_n \to \mathbb{Z}^n$ is a homomorphism to the additive group $\mathbb{Z}^n$, and $\varepsilon(x_j) = e_j$, the $j$-th standard basis vector. For an automorphism $\varphi$ of $F_n$ let $M(\varphi)$ be the $n \times n$ integer matrix whose $j$-th column is $\varepsilon(\varphi(x_j))$; its entry in row $i$ and column $j$ is $\sigma_i(\varphi(x_j))$. The product in $\mathrm{Aut}(F_n)$ is composition, $(\varphi\psi)(w) = \varphi(\psi(w))$ ([[grp.homs.automorphism-group]]), and $GL_n(\mathbb{Z})$ is the group of $n \times n$ integer matrices that have an inverse with integer entries.
+
+  1. *(The induced map on $\mathbb{Z}^n$.)* For every automorphism $\varphi$ and every $w \in F_n$,
+     $$\varepsilon(\varphi(w)) = M(\varphi)\, \varepsilon(w) .$$
+     So $\varphi$ induces on $\mathbb{Z}^n$ the map $v \mapsto M(\varphi) v$.
+  2. *(A homomorphism.)* $M(\varphi\psi) = M(\varphi) M(\psi)$ and $M(\mathrm{id}) = I$. So $M(\varphi)$ is in $GL_n(\mathbb{Z})$, with inverse $M(\varphi^{-1})$, and $M \colon \mathrm{Aut}(F_n) \to GL_n(\mathbb{Z})$ is a homomorphism.
+  3. *(Onto.)* Every matrix in $GL_n(\mathbb{Z})$ is $M(\varphi)$ for some automorphism $\varphi$ of $F_n$.
+  4. *(Inner automorphisms.)* For every $g \in F_n$ the inner automorphism $w \mapsto g w g^{-1}$ ([[grp.homs.inner-automorphism]]) is in the kernel of $M$. If $n \ge 2$, the inner automorphism $w \mapsto x_1 w x_1^{-1}$ is not the identity, so $M$ is not injective.
+
+  *Remarks.* For $n = 1$ the group $F_1$ is infinite cyclic, its automorphisms are the identity and $x_1 \mapsto x_1^{-1}$, and $M$ is an isomorphism onto $GL_1(\mathbb{Z}) = \lbrace 1, -1 \rbrace$. For the free abelian group $\mathbb{Z}^n$ in place of $F_n$ the same construction is an isomorphism $\mathrm{Aut}(\mathbb{Z}^n) \to GL_n(\mathbb{Z})$; statement 4 says that for $n \ge 2$ the free group has more automorphisms than its matrices can see. Statement 1 also shows that an automorphism maps the kernel of $\varepsilon$ onto itself: if $\varepsilon(w) = 0$ then $\varepsilon(\varphi(w)) = M(\varphi) \cdot 0 = 0$, and the same holds for $\varphi^{-1}$.
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+references:
+- grp.free.universal-property
+- grp.homs.automorphism-group
+- grp.homs.inner-automorphism
+requires:
+- atom: grp.free.universal-property
+  capability: apply
+  reason: The exponent sums are defined as the homomorphisms to the integers with prescribed values on the basis.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The domain of M is the automorphism group of the free group, with composition as product.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Statement 4 is about conjugation by an element.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The codomain of M is the group of invertible matrices, defined there over a field and here, in the same
+    way, with integer entries.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/AutomorphismsOntoGLnZ.lean
+  declaration: Arche.Lessons.Free.AutomorphismsOntoGLnZ.automorphismsOntoGLnZ
+  scope: 'All four statements, for the free group on any finite type ι with decidable equality; the prose takes n ≥ 1 and the Lean statement also covers the empty basis. M is defined in the file as a monoid homomorphism MulAut (FreeGroup ι) →* GL ι ℤ (statement 2 is carried by its type; composition is the product of MulAut as in the prose). The theorem gives: the formula (expSum (φ w)).toAdd = M φ *ᵥ (expSum w).toAdd (statement 1), where FreeGroup.expSum is TauCeti''s exponent-sum homomorphism with expSum (of j) the j-th basis vector; the entry formula (M φ) i j = coordinate i of expSum (φ (of j)), which is the prose''s definition of M by columns; Function.Surjective M (statement 3); M (MulAut.conj g) = 1 for every g, and for Nontrivial ι that conjugation by each basis element is not the identity automorphism and M is not injective (statement 4). The remarks (rank one, the free abelian group, the kernel of the exponent-sum map) are not in the file.'
+evidence_assessment:
+  value: certified
+  assessor: Astra

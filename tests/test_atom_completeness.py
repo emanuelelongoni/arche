@@ -226,10 +226,45 @@ def test_report_counts_what_is_incomplete(archive, blueprint, capsys):
     validate_atoms.check(report=True)
 
     section = capsys.readouterr().out.split("## Completeness")[1].splitlines()
-    assert section.count("| test | 1 | 1 | 1 | 3 | 4 | 1 | 0 | 0 | 1 | 0 | 1 | 1 | 1 |") == 1
-    assert section.count("| Total | 1 | 1 | 1 | 3 | 4 | 1 | 0 | 0 | 1 | 0 | 1 | 1 | 1 |") == 1
+    assert section.count("| test | 1 | 1 | 1 | 3 | 4 | 1 | 0 | 0 | 1 | 0 | 0 | 1 | 1 | 1 |") == 1
+    assert section.count("| Total | 1 | 1 | 1 | 3 | 4 | 1 | 0 | 0 | 1 | 0 | 0 | 1 | 1 | 1 |") == 1
     assert section.count("| test | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |") == 1
     assert section.count("| Total | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |") == 1
+
+
+def test_report_counts_proofs_without_a_lean_certificate(archive, tmp_path, monkeypatch, capsys):
+    path, atom = archive
+    monkeypatch.setattr(validate_atoms, "ROOT", tmp_path)
+    (tmp_path / "Test.lean").write_text("theorem certified_proof : True := trivial\n")
+    link = {"declaration": "Arche.certified_proof", "path": "Test.lean", "scope": "Every step."}
+    proof = dict(atom, kind="proof", proves="test.proposition")
+    for key, fields in {
+        "test.proof-certified": dict(proof, lean=link),
+        "test.proof-first": proof,
+        "test.proof-second": proof,
+        # Only a proof is counted: the statement's link is not the proof's, and the
+        # other kinds that argue or exhibit are outside the rule.
+        "test.proposition": dict(atom, lean=link),
+        "test.comparison": dict(atom, kind="comparison", compares=["test.proof-first", "test.proof-second"]),
+        "test.problem": dict(atom, kind="problem"),
+        "test.solution": dict(atom, kind="solution", solves="test.problem"),
+        "test.claim": dict(atom, kind="refuted-claim"),
+        "test.witness": dict(atom, kind="witness", refutes="test.claim"),
+    }.items():
+        write(path.with_name(key + ".yaml"), dict(fields, id=key))
+    other = path.parent.parent / "other" / "other.proof.yaml"
+    other.parent.mkdir()
+    write(other, dict(proof, id="other.proof", cluster="other"))
+    write_json("clusters/test.json", {"id": "test", "inventory": {
+        "statement": 1, "proof": 3, "comparison": 1, "problem": 1, "solution": 1, "refuted-claim": 1, "witness": 1}})
+    write_json("clusters/other.json", {"id": "other", "inventory": {"proof": 1}})
+
+    validate_atoms.check(report=True)
+
+    table = [[cell.strip() for cell in line.strip("|").split("|")]
+             for line in capsys.readouterr().out.split("## Completeness")[1].split("\n\n")[2].splitlines()]
+    column = table[0].index("Proofs without a Lean certificate")
+    assert {row[0]: row[column] for row in table[2:]} == {"other": "1", "test": "2", "Total": "3"}
 
 
 def audit_ledger(outcome, unit="test.unit", unchecked=3):

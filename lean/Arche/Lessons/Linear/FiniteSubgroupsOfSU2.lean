@@ -211,11 +211,11 @@ theorem binaryD (n : ℕ) (hn : 2 ≤ n) :
       · exact (form _).mpr (.inl (Subgroup.mem_zpowers _))
       · exact (form _).mpr (.inr ⟨1,(C _).one_mem,(one_mul _).symm⟩)
 
-/-- grp.linear.finite-subgroups-of-su2. Binary solid orders, conditional on the three actions. -/
-theorem solids (ht : tetraAction) (hc : cubeAction) (hi : icoAction) :
+/-- grp.linear.finite-subgroups-of-su2. Binary solid orders, from the three catalogue isomorphisms. -/
+theorem solids :
     Nat.card (pre (Rot tetra)) = 24 ∧ Nat.card (pre (Rot cube)) = 48 ∧
     Nat.card (pre (Rot ico)) = 120 := by
-  obtain ⟨t,u,v,_⟩ := catalogue ht hc hi
+  obtain ⟨t,u,v,_⟩ := catalogue
   simp only [(lifts _).2.2,t,u,v]
   norm_num
 
@@ -276,13 +276,13 @@ theorem undo {A : Type*} [Group A] (a : A) (L : Subgroup A) :
   simp [move]; exact Subgroup.map_id _
 
 /-- grp.linear.finite-subgroups-of-su2.proof-only-one-element-of-order-two.
-Odd and even, classify the image and lift the conjugating matrix. Conditional on the three actions. -/
-theorem liftClass (ht : tetraAction) (hc : cubeAction) (hi : icoAction)
+Odd and even, classify the image and lift the conjugating matrix. -/
+theorem liftClass
     (G : Subgroup Q) [Finite G] :
     ∃ (K : Subgroup S) (a : Q), FiniteSubgroupsOfSO3.Standard K ∧
       G.map pi = move (pi a) K ∧ (move a⁻¹ G).map pi = K := by
   have := Finite.of_surjective _ (projSur G)
-  obtain ⟨K,⟨hk,A,e⟩,_⟩ := (FiniteSubgroupsOfSO3.finiteSubgroupsOfSO3.{0} (G.map pi) ht hc hi).2.1
+  obtain ⟨K,⟨hk,A,e⟩,_⟩ := (FiniteSubgroupsOfSO3.finiteSubgroupsOfSO3.{0} (G.map pi)).2.1
   obtain ⟨a,rfl⟩ := SU2CoversSO3.onto A
   refine ⟨K,a,hk,e,?_⟩
   rw [imageMove,map_inv,e]
@@ -310,8 +310,8 @@ theorem half (m : ℕ) (hm : 0 < m) (L : Subgroup Q) (le : L ≤ C (2*m))
     ((congrArg (Subgroup.map A.subtype) eq).trans (Subgroup.map_subgroupOf_eq_of_le sub))
 
 /-- grp.linear.finite-subgroups-of-su2.proof-only-one-element-of-order-two.
-Odd, parts 2 and 3. Only the three solid actions are assumed. -/
-theorem odd (ht : tetraAction) (hc : cubeAction) (hi : icoAction)
+Odd, parts 2 and 3. -/
+theorem odd
     (G : Subgroup Q) [Finite G] (ho : Odd (Nat.card G)) :
     Function.Injective (pi.comp G.subtype) ∧ IsCyclic G ∧
     ∃ a : Q, G.map pi = move (pi a) (Z (Nat.card G)) ∧ G = move a (C (Nat.card G)) := by
@@ -331,10 +331,10 @@ theorem odd (ht : tetraAction) (hc : cubeAction) (hi : icoAction)
   have bij : Function.Bijective (project G) :=
     ⟨fun _ _ e => inj (congrArg Subtype.val e),projSur G⟩
   have card := Nat.card_congr (Equiv.ofBijective _ bij)
-  obtain ⟨K,a,hk,e,p⟩ := liftClass ht hc hi G
+  obtain ⟨K,a,hk,e,p⟩ := liftClass G
   have size : Nat.card K = Nat.card G := by
     rw [card,e,move,Subgroup.card_map_of_injective (MulAut.conj _).injective]
-  obtain ⟨t,u,v,_⟩ := catalogue ht hc hi
+  obtain ⟨t,u,v,_⟩ := catalogue
   have eq : K = Z (Nat.card G) := by
     rcases hk with ⟨n,hn,rfl⟩|⟨n,hn,rfl⟩|rfl|rfl|rfl
     · rw [← size,(FiniteSubgroupsOfSO3.sizes n hn).1]
@@ -354,12 +354,12 @@ theorem odd (ht : tetraAction) (hc : cubeAction) (hi : icoAction)
   exact ((C m).equivMapOfInjective _ (MulAut.conj a).injective).isCyclic.mp inferInstance
 
 /-- grp.linear.finite-subgroups-of-su2.proof-only-one-element-of-order-two.
-Even, part 3. Only the three solid actions are assumed. -/
-theorem even (ht : tetraAction) (hc : cubeAction) (hi : icoAction)
+Even, part 3. -/
+theorem even
     (G : Subgroup Q) [Finite G] (ev : Even (Nat.card G)) :
     ∃ (K : Subgroup S) (a : Q), FiniteSubgroupsOfSO3.Standard K ∧
       G.map pi = move (pi a) K ∧ G = move a (pre K) := by
-  obtain ⟨K,a,hk,e,p⟩ := liftClass ht hc hi G
+  obtain ⟨K,a,hk,e,p⟩ := liftClass G
   have mem : (-1 : Q) ∈ move a⁻¹ G :=
     ⟨-1,(involution G ev).1,by simp⟩
   have f := full _ mem
@@ -404,22 +404,21 @@ def Standard (L : Subgroup Q) : Prop :=
 def moveIso (a : Q) (G : Subgroup Q) : G ≃* move a G :=
   G.equivMapOfInjective _ (MulAut.conj a).injective
 
-/-- grp.linear.finite-subgroups-of-su2. The table gives a representative,
-conditional on the three actions. -/
-theorem rep (ht : tetraAction) (hc : cubeAction) (hi : icoAction)
+/-- grp.linear.finite-subgroups-of-su2. The table gives a representative. -/
+theorem rep
     (G : Subgroup Q) [Finite G] : ∃ L, Standard L ∧ ∃ a : Q, G = move a L := by
   rcases Nat.even_or_odd (Nat.card G) with ev|ho
-  · obtain ⟨K,a,hk,_,e⟩ := even ht hc hi G ev
+  · obtain ⟨K,a,hk,_,e⟩ := even G ev
     exact ⟨_,.inr ⟨K,hk,rfl⟩,a,e⟩
-  · obtain ⟨_,_,a,_,e⟩ := odd ht hc hi G ho
+  · obtain ⟨_,_,a,_,e⟩ := odd G ho
     exact ⟨_,.inl ⟨_,Nat.card_pos,ho,rfl⟩,a,e⟩
 
 /-- grp.linear.finite-subgroups-of-su2. Standard subgroups are finite,
 using the three actions for the solid orders. -/
-theorem stdFinite (ht : tetraAction) (hc : cubeAction) (hi : icoAction)
+theorem stdFinite
     {G : Subgroup Q} (hg : Standard G) : Finite G := by
   apply (Nat.card_pos_iff.mp ?_).2
-  obtain ⟨t,u,v⟩ := solids ht hc hi
+  obtain ⟨t,u,v⟩ := solids
   rcases hg with ⟨m,hm,_,rfl⟩|⟨K,hk,rfl⟩
   · rwa [(cyclicList m hm).2.1]
   rcases hk with ⟨n,hn,rfl⟩|⟨n,hn,rfl⟩|rfl|rfl|rfl
@@ -428,11 +427,11 @@ theorem stdFinite (ht : tetraAction) (hc : cubeAction) (hi : icoAction)
   all_goals omega
 
 /-- grp.linear.finite-subgroups-of-su2.proof-only-one-element-of-order-two.
-Distinct, use part 3 in SO(3) after comparing images. Conditional on the three actions. -/
-theorem distinct (ht : tetraAction) (hc : cubeAction) (hi : icoAction)
+Distinct, use part 3 in SO(3) after comparing images. -/
+theorem distinct
     {G L : Subgroup Q} (hg : Standard G) (hl : Standard L) (f : G ≃* L) : G = L := by
-  have fg := stdFinite ht hc hi hg
-  have fl := stdFinite ht hc hi hl
+  have fg := stdFinite hg
+  have fl := stdFinite hl
   have size := Nat.card_congr f.toEquiv
   rcases hg with ⟨m,hm,om,rfl⟩|⟨K,hk,rfl⟩ <;> rcases hl with ⟨n,hn,on',rfl⟩|⟨J,hj,rfl⟩
   · rw [(cyclicList m hm).2.1,(cyclicList n hn).2.1] at size
@@ -444,26 +443,26 @@ theorem distinct (ht : tetraAction) (hc : cubeAction) (hi : icoAction)
   · have iso := images (by rw [(lifts K).2.2]; exact even_two_mul _)
       (by rw [(lifts J).2.2]; exact even_two_mul _) f
     rw [(lifts K).2.1,(lifts J).2.1] at iso
-    have d := (FiniteSubgroupsOfSO3.finiteSubgroupsOfSO3.{0} ⊥ ht hc hi).2.2.2.2.1
+    have d := (FiniteSubgroupsOfSO3.finiteSubgroupsOfSO3.{0} ⊥).2.2.2.2.1
     rw [d K J hk hj iso]
 
 /-- grp.linear.finite-subgroups-of-su2.proof-only-one-element-of-order-two.
-Distinct, uniqueness and conjugacy, conditional on the three actions. -/
-theorem uniqueRep (ht : tetraAction) (hc : cubeAction) (hi : icoAction)
+Distinct, uniqueness and conjugacy. -/
+theorem uniqueRep
     (G : Subgroup Q) [Finite G] :
     (∃! L, Standard L ∧ ∃ a : Q, G = move a L) ∧
     ∀ (H : Subgroup Q) [Finite H], Nonempty (G ≃* H) ↔ ∃ b : Q, H = move b G := by
-  obtain ⟨L,hl,a,e⟩ := rep ht hc hi G
+  obtain ⟨L,hl,a,e⟩ := rep G
   constructor
   · refine ⟨L,⟨hl,a,e⟩,?_⟩
     rintro J ⟨hj,b,p⟩
-    exact distinct ht hc hi hj hl ((moveIso b J).trans
+    exact distinct hj hl ((moveIso b J).trans
       ((MulEquiv.subgroupCongr (p.symm.trans e)).trans (moveIso a L).symm))
   intro H _
   constructor
   · rintro ⟨f⟩
-    obtain ⟨J,hj,b,p⟩ := rep ht hc hi H
-    have eq := distinct ht hc hi hl hj ((moveIso a L).trans
+    obtain ⟨J,hj,b,p⟩ := rep H
+    have eq := distinct hl hj ((moveIso a L).trans
       ((MulEquiv.subgroupCongr e.symm).trans
         (f.trans ((MulEquiv.subgroupCongr p).trans (moveIso b J).symm))))
     exact ⟨b*a⁻¹,by rw [e,composeMove,inv_mul_cancel_right,eq,p]⟩
@@ -537,14 +536,14 @@ def Listed (K : Type*) [Group K] : Prop :=
     Nonempty (K ≃* pre (Rot ico))
 
 /-- grp.linear.finite-subgroups-of-su2.proof-only-one-element-of-order-two.
-Abstract, part 4 conditional only on the three actions. -/
-theorem abstractGroups (ht : tetraAction) (hc : cubeAction) (hi : icoAction)
+Abstract, part 4. -/
+theorem abstractGroups
     (K : Type*) [Group K] [Finite K] :
     (∃ G : Subgroup Q, Nonempty (K ≃* G)) ↔ Listed K := by
   constructor
   · rintro ⟨G,⟨e⟩⟩
     have := Finite.of_surjective _ e.surjective
-    obtain ⟨L,hl,a,rfl⟩ := rep ht hc hi G
+    obtain ⟨L,hl,a,rfl⟩ := rep G
     let f := e.trans (moveIso a L).symm
     rcases hl with ⟨m,_,_,rfl⟩|⟨J,hj,rfl⟩
     · exact .inl (f.isCyclic.mpr inferInstance)
@@ -751,8 +750,8 @@ def PreimageFacts : Prop :=
   (∀ G : Subgroup Q, (-1 : Q) ∈ G → G = pre (G.map pi)) ∧
   ∀ a : Q, ∀ G : Subgroup Q, (move a G).map pi = move (pi a) (G.map pi)
 
-/-- grp.linear.finite-subgroups-of-su2. Standard subgroups. Only the last
-three orders use tetraAction, cubeAction and icoAction. -/
+/-- grp.linear.finite-subgroups-of-su2. Standard subgroups. The last
+three orders use the three catalogue isomorphisms. -/
 def StandardFacts : Prop :=
   (∀ n : ℕ, 0 < n → IsCyclic (C n) ∧ Nat.card (C n) = n ∧ orderOf (c n) = n ∧
     ∀ x : Q, x ∈ C n ↔ ∃ k : ℕ, k < n ∧ x = polar axis unitAxis (k * (2 * π / n))) ∧
@@ -766,12 +765,11 @@ def StandardFacts : Prop :=
 
 /-- grp.linear.finite-subgroups-of-su2 and
 grp.linear.finite-subgroups-of-su2.proof-only-one-element-of-order-two.
-Parts 1–5 for SU2CoversSO3.Q. The extra hypotheses tetraAction, cubeAction
-and icoAction supply the SO(3) classification and the solid orders. Part 1,
+Parts 1–5 for SU2CoversSO3.Q, with no hypothesis. The three catalogue isomorphisms
+enter through the SO(3) classification and the solid orders. Part 1,
 part 5, preimages, cyclic and dicyclic computations are independent of them.
 The closing infinite cyclic example and SL₂ identification are outside this theorem. -/
-theorem finiteSubgroupsOfSU2 (G : Subgroup Q) [Finite G]
-    (ht : tetraAction) (hc : cubeAction) (hi : icoAction) :
+theorem finiteSubgroupsOfSU2 (G : Subgroup Q) [Finite G] :
     PreimageFacts ∧ StandardFacts ∧
     (Even (Nat.card G) → (-1 : Q) ∈ G ∧ G = pre (G.map pi) ∧
       Nat.card G = 2 * Nat.card (G.map pi)) ∧
@@ -787,19 +785,19 @@ theorem finiteSubgroupsOfSU2 (G : Subgroup Q) [Finite G]
   -- preimage
   have f : PreimageFacts := ⟨lifts,full,imageMove⟩
   -- standard
-  have s : StandardFacts := ⟨cyclicList,circle,binaryD,small,solids ht hc hi⟩
+  have s : StandardFacts := ⟨cyclicList,circle,binaryD,small,solids⟩
   -- involution (core)
   have i := involution G
   -- odd
-  have o := odd ht hc hi G
+  have o := odd G
   -- even
-  have e := even ht hc hi G
+  have e := even G
   -- distinct
-  have d := uniqueRep ht hc hi G
+  have d := uniqueRep G
   -- abstract
-  have a := abstractGroups ht hc hi
+  have a := abstractGroups
   -- nocopy
-  exact ⟨f,s,i,o,e,fun _ _ hl hj iso => distinct ht hc hi hl hj (Classical.choice iso),
+  exact ⟨f,s,i,o,e,fun _ _ hl hj iso => distinct hl hj (Classical.choice iso),
     d.1,d.2,a,nocopy⟩
 
 end

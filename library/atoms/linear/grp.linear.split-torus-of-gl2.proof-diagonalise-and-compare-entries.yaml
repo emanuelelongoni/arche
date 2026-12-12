@@ -3,17 +3,37 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  *Idea.* Change basis so that $g$ is diagonal; a matrix commuting with a diagonal matrix with different diagonal entries is forced to be diagonal, entry by entry.
+  **Proof that the centraliser of a matrix with two eigenvalues in the field is a conjugate of the diagonal group: diagonalise and compare entries.**
 
-  *The basis.* If $v = c w$ for a scalar $c$, then $a v = g v = c\, g w = c b w = b v$, so $(a - b)v = 0$, which is impossible because $a \ne b$ and $v \ne 0$. So $v, w$ are linearly independent and $P$ is invertible. Since $gP$ has columns $av, bw$, we get $gP = Pd$ with $d = \begin{pmatrix} a & 0 \\ 0 & b \end{pmatrix}$, that is, $g = P d P^{-1}$.
+  *Idea.* In the basis of eigenvectors $g$ becomes a diagonal matrix $d$ with two different diagonal entries. Which matrices commute with $d$ can be read off entry by entry: the two off-diagonal entries are multiplied by $a$ on one side and by $b$ on the other, so they must vanish. Changing the basis back carries the centraliser of $d$ to the centraliser of $g$.
 
-  *The centraliser of $d$.* Let $x = \begin{pmatrix} x_{11} & x_{12} \\ x_{21} & x_{22} \end{pmatrix}$. Then
+  *Notation.* $F$ is a field and $g \in GL_2(F)$. The eigenvalues are $a \ne b$ in $F$, with eigenvectors $v$ and $w$: these are non-zero column vectors with $gv = av$ and $gw = bw$. $P$ is the $2 \times 2$ matrix with first column $v$ and second column $w$, so that $Pe_1 = v$ and $Pe_2 = w$ for the standard basis vectors $e_1, e_2$. Write $d = \begin{pmatrix} a & 0 \\ 0 & b \end{pmatrix}$, and $T_2(F)$ for the group of invertible diagonal matrices ([[grp.linear.triangular-and-diagonal-groups]]). $C(h)$ is the centraliser in $GL_2(F)$ of a matrix $h$.
+
+  **Step 1 (the eigenvectors form a basis, so $P$ is invertible).** Suppose $v$ were a multiple of $w$, say $v = cw$ with $c \in F$. Apply $g$ to both sides: the left side becomes $gv = av$ and the right side becomes $c\,gw = cbw = b(cw) = bv$. So $av = bv$, that is, $(a - b)v = 0$. This is impossible, because $a - b \ne 0$ and $v \ne 0$. So $v$ is not a multiple of $w$. Now take a relation $\alpha v + \beta w = 0$ with $\alpha, \beta \in F$. If $\alpha \ne 0$, then $v = -(\beta/\alpha) w$ would be a multiple of $w$; so $\alpha = 0$, and then $\beta w = 0$ with $w \ne 0$ gives $\beta = 0$. Hence $v, w$ are linearly independent. Two independent vectors form a basis of $F^2$, and a matrix whose columns form a basis is invertible: $P \in GL_2(F)$.
+
+  **Step 2 ($P$ diagonalises $g$).** The columns of $gP$ are $gv = av$ and $gw = bw$. The columns of $Pd$ are $a$ times the first column of $P$ and $b$ times the second, again $av$ and $bw$. So $gP = Pd$, and multiplying by $P^{-1}$,
+
+  $$P^{-1} g P = d, \qquad g = P d P^{-1} .$$
+
+  **Step 3 (the core step: a matrix commuting with $d$ is diagonal).** Let $x = \begin{pmatrix} x_{11} & x_{12} \\ x_{21} & x_{22} \end{pmatrix}$ be any $2 \times 2$ matrix over $F$. Multiplying by $d$ on the right multiplies the first column by $a$ and the second by $b$; multiplying by $d$ on the left multiplies the first row by $a$ and the second by $b$:
 
   $$xd = \begin{pmatrix} a x_{11} & b x_{12} \\ a x_{21} & b x_{22} \end{pmatrix}, \qquad dx = \begin{pmatrix} a x_{11} & a x_{12} \\ b x_{21} & b x_{22} \end{pmatrix} .$$
 
-  So $xd = dx$ exactly when $(a - b)x_{12} = 0$ and $(a - b)x_{21} = 0$, that is, when $x$ is diagonal, because $a \ne b$. Hence $C_{GL_2(F)}(d) = T_2(F)$.
+  The diagonal entries of the two products agree whatever $x$ is. The entries in position $(1, 2)$ are $b x_{12}$ and $a x_{12}$, and those in position $(2, 1)$ are $a x_{21}$ and $b x_{21}$. So
 
-  *Back to $g$.* By [[grp.cosets.centraliser-of-conjugate]], $C(g) = C(P d P^{-1}) = P\, C(d)\, P^{-1} = P\, T_2(F)\, P^{-1}$. A matrix $P t P^{-1}$ with $t$ diagonal sends $v = Pe_1$ to $t_1 v$ and $w = Pe_2$ to $t_2 w$, and conversely an invertible matrix with eigenvectors $v$ and $w$ is of this form. The map $t \mapsto (t_1, t_2)$ is an isomorphism $T_2(F) \to F^\ast \times F^\ast$, and conjugation by $P$ is an isomorphism, so $C(g) \cong F^\ast \times F^\ast$. For $F = \mathbb{F}_q$ this has $(q-1)^2$ elements. $\blacksquare$
+  $$xd = dx \iff (a - b)\, x_{12} = 0 \ \text{ and } \ (a - b)\, x_{21} = 0 \iff x_{12} = x_{21} = 0 ,$$
+
+  the last equivalence because $a - b \ne 0$ and $F$ is a field. That is: $x$ commutes with $d$ exactly when $x$ is diagonal. Restricting to invertible matrices, $C(d) = T_2(F)$.
+
+  **Step 4 (back to $g$).** By [[grp.cosets.centraliser-of-conjugate]], applied to $d$ and its conjugate $g = P d P^{-1}$, the centraliser of the conjugate is the conjugate of the centraliser:
+
+  $$C(g) = C(P d P^{-1}) = P\, C(d)\, P^{-1} = P\, T_2(F)\, P^{-1} .$$
+
+  **Step 5 (the centraliser in terms of $v$ and $w$).** Let $t = \operatorname{diag}(t_1, t_2) \in T_2(F)$. Then $(P t P^{-1}) v = P t e_1 = t_1 P e_1 = t_1 v$ and likewise $(P t P^{-1}) w = t_2 w$: the matrix $P t P^{-1}$ has $v$ and $w$ as eigenvectors. Conversely, let $x \in GL_2(F)$ with $xv = \lambda v$ and $xw = \mu w$. As in Step 2, $xP = P \operatorname{diag}(\lambda, \mu)$, so $x = P \operatorname{diag}(\lambda, \mu) P^{-1}$, and $\lambda \mu = \det x \ne 0$ shows $\operatorname{diag}(\lambda, \mu) \in T_2(F)$. So $C(g)$ is the set of invertible matrices having $v$ and $w$ as eigenvectors. It is described by the two lines $\langle v \rangle$ and $\langle w \rangle$ alone; the values of $a$ and $b$ do not appear.
+
+  **Step 6 (the isomorphism type and the order).** Diagonal matrices multiply entry by entry, $\operatorname{diag}(t_1, t_2) \operatorname{diag}(t_1', t_2') = \operatorname{diag}(t_1 t_1', t_2 t_2')$, and $\operatorname{diag}(t_1, t_2)$ is invertible exactly when $t_1 t_2 \ne 0$. So $\operatorname{diag}(t_1, t_2) \mapsto (t_1, t_2)$ is an isomorphism from $T_2(F)$ to $F^\ast \times F^\ast$. Conjugation by $P$ is an isomorphism from $T_2(F)$ to $P\,T_2(F)\,P^{-1}$. Hence $C(g) \cong F^\ast \times F^\ast$. If $F = \mathbb{F}_q$, then $F^\ast$ has $q - 1$ elements and $|C(g)| = (q - 1)^2$. $\blacksquare$
+
+  *Where the hypotheses were used.* $a \ne b$ is used twice: in Step 1, to make $v$ and $w$ independent, and in Step 3, to cancel $a - b$. That $F$ is a field is used for that cancellation. Finiteness is used only for the order in Step 6.
 
   *Agreement with the general count.* Here $\chi_g$ has two roots in $F$, and for $F = \mathbb{F}_q$ the order $(q-1)^2$ is the case $r = 2$ of [[grp.linear.centraliser-orders-in-gl2]].
 source:
@@ -32,5 +52,29 @@ requires:
 - atom: grp.linear.triangular-and-diagonal-groups
   capability: read
   reason: The centraliser of d is identified with the group of invertible diagonal matrices defined there.
+steps:
+- id: basis
+  output: eigenvectors v, w for the different eigenvalues a, b are linearly independent, so the matrix P with columns v, w is invertible
+- id: diagonalise
+  output: gP = Pd for the diagonal matrix d with entries a, b, so g = P d P⁻¹
+  after:
+  - basis
+- id: centraliser-of-diagonal
+  output: 'core step: xd and dx differ only in the off-diagonal entries, by the factor a − b, so a matrix commutes with d exactly when it is diagonal'
+- id: transport
+  inputs:
+  - the centraliser of a conjugate is the conjugate of the centraliser
+  output: the centraliser of g is P T₂(F) P⁻¹
+  after:
+  - diagonalise
+  - centraliser-of-diagonal
+- id: eigenvectors
+  output: the centraliser of g is the set of invertible matrices having v and w as eigenvectors
+  after:
+  - transport
+- id: product-and-order
+  output: the centraliser is isomorphic to F* × F*, of order (q − 1)² over a field with q elements
+  after:
+  - transport
 prerequisite_assessment:
   assessor: Fable

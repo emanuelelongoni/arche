@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the description of the elements of order $2$ in $SL_2(F)$: compute the square from the trace and the determinant.**
 
-  *Idea.* Every $2 \times 2$ matrix satisfies $A^2 = (\operatorname{tr} A)\, A - (\det A)\, I$. For a matrix of determinant $1$ and trace $\tau$ this reads $A^2 = \tau A - I$. So the equation $A^2 = I$, which looks quadratic in $A$, is the linear condition $\tau A = 2I$. If $2 \ne 0$ this forces $A$ to be scalar, hence $\pm I$; if $2 = 0$ it says $\tau = 0$.
+  *Idea.* Every $2 \times 2$ matrix satisfies $A^2 = (\operatorname{tr} A)\, A - (\det A)\, I$. For a matrix of determinant $1$ and trace $\tau$ this reads $A^2 = \tau A - I$. So the equation $A^2 = I$, which involves the matrix square, becomes the condition $\tau A = 2I$: a scalar multiple of $A$ is a scalar matrix. If $2 \ne 0$ this forces $A$ to be scalar, hence $\pm I$; if $2 = 0$ it says $\tau = 0$.
 
   *Notation.* $F$ is a field, $A \in SL_2(F)$, that is, a $2 \times 2$ matrix over $F$ with $\det A = 1$, and $\tau = \operatorname{tr} A$ is the sum of its diagonal entries. In $F$, $2$ means $1 + 1$; so "$1 \ne -1$" is the same as "$2 \ne 0$". An element of a group has order $2$ if its square is the neutral element and it is not the neutral element itself.
 
@@ -13,11 +13,11 @@ body: |-
 
   $$A^2 = \tau A - I . \tag{1}$$
 
-  **Step 2 (the core step: $A^2 = I$ is the linear condition $\tau A = 2I$).** Substituting (1), the equation $A^2 = I$ becomes $\tau A - I = I$, that is,
+  **Step 2 (the core step: $A^2 = I$ is the condition $\tau A = 2I$).** Substituting (1), the equation $A^2 = I$ becomes $\tau A - I = I$, that is,
 
   $$A^2 = I \iff \tau A = 2I . \tag{2}$$
 
-  The right side no longer contains $A^2$: it asks that a multiple of $A$ be a particular scalar matrix. The two parts of the proposition are the two ways this can happen, according to whether $2I$ is zero or not.
+  The right side no longer contains $A^2$: it asks that the multiple $\tau A$ of $A$ by its own trace be a particular scalar matrix. (For a fixed value of $\tau$ this is a linear condition on the entries of $A$.) The two parts of the proposition are the two ways this can happen, according to whether $2I$ is zero or not.
 
   **Step 3 (part 1: if $2 \ne 0$, then $A^2 = I$ exactly for $A = \pm I$).** Suppose $2 \ne 0$ in $F$ and $A^2 = I$. By (2), $\tau A = 2I$, and $2I \ne 0$. So $\tau \ne 0$, and dividing by $\tau$,
 
@@ -36,7 +36,7 @@ body: |-
 
   In all there are $q(q - 1) + q = q^2$ matrices of determinant $1$ and trace $0$. One of them is $I$. By Step 4 the other $q^2 - 1$ are exactly the elements of order $2$.
 
-  **Step 6 (the remarks on the centre).** A scalar matrix commutes with every matrix, so $-I$ is central in $SL_2(F)$. By part 2 of [[grp.linear.centre-of-gl]] the centre of $SL_2(F)$ is $\lbrace aI : a^2 = 1 \rbrace$. If $2 = 0$ in $F$, then $a^2 = 1$ means $(a - 1)^2 = 0$, as in Step 5, so $a = 1$: the centre is $\lbrace I \rbrace$, and no element of order $2$ is central. For the two matrices of the last remark: $\operatorname{diag}(1, -1)^2 = \operatorname{diag}(1, 1) = I$ and $\operatorname{diag}(1, -1, -1)^2 = I$, and their determinants are $-1$ and $1$. $\blacksquare$
+  **Step 6 (the remarks on the centre).** A scalar matrix commutes with every matrix, so $-I$ is central in $SL_2(F)$. By part 2 of [[grp.linear.centre-of-gl]] the centre of $SL_2(F)$ is $\lbrace aI : a^2 = 1 \rbrace$. If $2 = 0$ in $F$, then $a^2 = 1$ means $(a - 1)^2 = 0$, as in Step 5, so $a = 1$: the centre is $\lbrace I \rbrace$, and no element of order $2$ is central. For the two matrices of the last remark: $\operatorname{diag}(1, -1)^2 = \operatorname{diag}(1, 1) = I$ and $\operatorname{diag}(1, -1, -1)^2 = I$, and their determinants are $-1$ and $1$; when $1 \ne -1$ neither is the identity, so both have order $2$. $\blacksquare$
 
   *Where the hypotheses were used.* Determinant $1$ gives the constant term $-I$ in (1); with another determinant, (2) is replaced by $\tau A = (1 + \det A) I$, which for $\det A = -1$ allows $\tau = 0$ with $A$ not scalar, as $\operatorname{diag}(1, -1)$ shows. Size $2 \times 2$ is what makes the identity of Step 1 available. The alternative $2 \ne 0$ or $2 = 0$ decides between Steps 3 and 4. That $F$ is a field is used to divide by $\tau$ and to solve $a^2 = 1$.
 source:
@@ -61,11 +61,11 @@ steps:
   - A² − (tr A) A + (det A) I = 0 for a 2 by 2 matrix A
   output: a 2 by 2 matrix A of determinant 1 and trace τ satisfies A² = τ A − I
 - id: linear-condition
-  output: 'core step: A² = I holds exactly when τ A = 2 I, a condition that is linear in A'
+  output: 'core step: A² = I holds exactly when τ A = 2 I, where the matrix square no longer appears'
   after:
   - square-formula
 - id: odd-case
-  output: if 2 ≠ 0, then A² = I forces A = (2/τ) I to be scalar, so A = I or A = −I; hence −I is the only element of order 2, in the group and in each subgroup
+  output: if 2 ≠ 0, then A² = I forces A = (2/τ) I to be scalar, so A = I or A = −I; hence −I is the only element of order 2, and every subgroup has at most one element of order 2
   after:
   - linear-condition
 - id: even-case
@@ -84,3 +84,7 @@ steps:
   - even-case
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/InvolutionsAndQuaternionsInSL2.lean
+  declaration: Arche.Lessons.Linear.InvolutionsAndQuaternionsInSL2.involutions
+  scope: 'For SL₂(F) over a field, by the steps of the atom in order. Step square-formula is squareFormula, from NonsplitTorus.traceDet (the quoted grp.linear.two-by-two-trace-determinant-identity) with determinant 1. Step linear-condition, the core step, is linearCondition: A·A = 1 exactly when (tr A)·A = 2·1. Step odd-case is squareOneOdd (the trace is non-zero, A = (2/τ)·1 is scalar, a² = 1), orderTwoOdd and subgroupUnique (at most one element of order 2 in each subgroup). Step even-case is squareOneEven and orderTwoEven. Step count is count: a bijection from the pairs (a, b) with b ≠ 0 together with the elements c onto the matrices of determinant 1 and trace 0, with c = (1 − a²)/b when b ≠ 0 and a = 1 when b = 0, then the identity is removed. Step centre is centre, with SylowOfSL2.memCentreIff for part 2 of the quoted grp.linear.centre-of-gl. The final declaration involutions assembles them. No step is left out; the examples in GL₂ and SL₃ are not formalised.'

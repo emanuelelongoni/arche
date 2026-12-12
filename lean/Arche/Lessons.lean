@@ -118,10 +118,12 @@ import Arche.Lessons.Homomorphisms.SecondIsomorphism
 import Arche.Lessons.Homomorphisms.SimpleGroups
 import Arche.Lessons.Linear.AffineTwoTransitive
 import Arche.Lessons.Linear.CentraliserOrdersInGL2
+import Arche.Lessons.Linear.ConjugacyClassesOfGL2
 import Arche.Lessons.Linear.ConjugacyInGL2
 import Arche.Lessons.Linear.ElementOrdersInGL2
 import Arche.Lessons.Linear.EulerRotation
 import Arche.Lessons.Linear.GeneralLinearOverRing
+import Arche.Lessons.Linear.InvolutionsAndQuaternionsInSL2
 import Arche.Lessons.Linear.NonsplitTorus
 import Arche.Lessons.Linear.NormaliserOfNonsplitTorus
 import Arche.Lessons.Linear.NormaliserOfSplitTorus

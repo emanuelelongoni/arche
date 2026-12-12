@@ -15,7 +15,7 @@ body: |-
 
   **Step 2 (the core step: non-scalar matrices are conjugate exactly when they have the same characteristic polynomial).** Let $g, g' \in G$ be not scalar.
 
-  *Conjugate matrices have the same polynomial.* Let $g' = x g x^{-1}$. For any two $2 \times 2$ matrices, $\operatorname{tr}(AB) = \operatorname{tr}(BA)$; with $A = xg$ and $B = x^{-1}$ this gives $\operatorname{tr}(x g x^{-1}) = \operatorname{tr}(x^{-1} x g) = \operatorname{tr} g$. The determinant is multiplicative, so $\det(x g x^{-1}) = \det x \det g \,(\det x)^{-1} = \det g$. The polynomial $\chi_g$ is built from the trace and the determinant, so $\chi_{g'} = \chi_g$.
+  *Conjugate matrices have the same polynomial.* Let $g' = x g x^{-1}$. For any two $2 \times 2$ matrices, $\operatorname{tr}(AB) = \operatorname{tr}(BA)$, since both are the sum of the products $a_{ij} b_{ji}$ over all $i, j$; with $A = xg$ and $B = x^{-1}$ this gives $\operatorname{tr}(x g x^{-1}) = \operatorname{tr}(x^{-1} x g) = \operatorname{tr} g$. The determinant is multiplicative, so $\det(x g x^{-1}) = \det x \det g \,(\det x)^{-1} = \det g$. The polynomial $\chi_g$ is built from the trace and the determinant, so $\chi_{g'} = \chi_g$.
 
   *Matrices with the same polynomial are conjugate.* Suppose $\chi_g = \chi_{g'} = x^2 - sx + \delta$, that is, $g$ and $g'$ have the same trace $s$ and the same determinant $\delta$. By part 1 of [[grp.zoo.two-by-two-normal-form]], a non-scalar matrix with trace $s$ and determinant $\delta$ has the matrix $c(s, \delta)$ in a suitable basis $v, gv$: there are $y, y' \in G$ with
 
@@ -41,7 +41,7 @@ body: |-
     $$q(q-1) - (q-1) - \tfrac{1}{2}(q-1)(q-2) = \tfrac{1}{2}(q-1)\big(2q - 2 - (q - 2)\big) = \tfrac{1}{2}q(q-1) .$$
     A quadratic polynomial without a root has no factor of degree $1$, so it is irreducible.
 
-  **Step 5 (a representative for each kind).** The roots of $\chi_g$ in $\mathbb{F}_q$ are the eigenvalues of $g$ in $\mathbb{F}_q$. By Step 2, to represent the class with a given polynomial it is enough to exhibit one non-scalar matrix in $G$ with that polynomial.
+  **Step 5 (a representative for each kind).** The roots of $\chi_g$ in $\mathbb{F}_q$ are the eigenvalues of $g$ in $\mathbb{F}_q$: $a$ is an eigenvalue exactly when $g - aI$ kills a non-zero vector, that is, when $\det(g - aI) = 0$, and expanding the determinant gives $\det(g - aI) = a^2 - (\operatorname{tr} g)\, a + \det g = \chi_g(a)$. By Step 2, to represent the class with a given polynomial it is enough to exhibit one non-scalar matrix in $G$ with that polynomial.
 
   - $\chi_g = (x - a)(x - b)$ with $a \ne b$ in $\mathbb{F}_q^\ast$: the diagonal matrix $\begin{pmatrix} a & 0 \\ 0 & b \end{pmatrix}$ has trace $a + b$ and determinant $ab$, and it is not scalar because $a \ne b$.
   - $\chi_g = (x - a)^2$ and $g$ not scalar: the matrix $\begin{pmatrix} a & 1 \\ 0 & a \end{pmatrix}$ has trace $2a$ and determinant $a^2$, and it is not scalar. Such a $g$ is not diagonalisable: if $g = P \begin{pmatrix} \lambda & 0 \\ 0 & \mu \end{pmatrix} P^{-1}$, then $\lambda$ and $\mu$ are roots of $\chi_g$, so $\lambda = \mu = a$ and $g = P(aI)P^{-1} = aI$ would be scalar.
@@ -59,7 +59,7 @@ body: |-
 
   *Check.* The classes partition $G$, so their sizes must add up to $|G|$. Dividing the sum of (number of classes) $\times$ (size) over the four rows by $q - 1$ gives $1 + (q^2 - 1) + \tfrac{1}{2}q(q+1)(q-2) + \tfrac{1}{2}q^2(q-1) = q^2 + \tfrac{1}{2}(2q^3 - 2q^2 - 2q) = q^3 - q$, and $(q-1)(q^3 - q) = q(q-1)(q^2-1) = |G|$.
 
-  *Where the hypotheses were used.* "Not scalar" is needed in Step 2 for the normal form, and Step 1 is what treats the scalar matrices separately. Finiteness of the field is used only to count: the polynomials in Steps 3 and 4 and the orders in Step 6. Steps 1, 2 and 5 hold over every field.
+  *Where the hypotheses were used.* "Not scalar" is needed in Step 2 for the normal form, and Step 1 is what treats the scalar matrices separately. Finiteness of the field is used only to count: the scalar matrices and the order of $G$ in Step 1, the polynomials in Steps 3 and 4, and the orders in Steps 5 and 6. Apart from these counts, what Steps 1, 2 and 5 say about classes and representatives holds over every field.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 498
@@ -130,3 +130,7 @@ steps:
   - every-polynomial
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/ConjugacyClassesOfGL2.lean
+  declaration: Arche.Lessons.Linear.ConjugacyClassesOfGL2.conjugacyClasses
+  scope: 'For a finite field F with q elements, G = GL₂(F) and its conjugacy classes (Mathlib''s ConjClasses), by the steps of the atom in order; a characteristic polynomial x² − sx + δ is recorded as the pair (s, δ) with δ a unit. Step scalar is central, invariant, scalarCount and CentraliserOrdersInGL2.scalar (centrality of scalars is computed directly, for the quoted grp.linear.centre-of-gl; the order of G is CentraliserOrdersInGL2.groupOrder). Step same-polynomial, the core step, is samePolynomial: conjugates have equal trace (Matrix.trace_mul_comm) and determinant, and two non-scalar elements with the same pair are conjugate by TwoByTwoNormalForm.conjugate, which composes the two conjugations to the companion matrix (part 1 of the quoted grp.zoo.two-by-two-normal-form). Step every-polynomial is companion, everyPolynomial, labels (the bijection between classes of non-scalar elements and pairs) and otherCount (q(q − 1)). Step sort-polynomials is pairRoots, splitRoot, rootInj, splitRoots, subsets, rowCount and sortPolynomials: polynomials with a root correspond to one- and two-element subsets of the non-zero elements, and the rootless ones are counted by subtraction; the counts with a division by 2 are stated doubled. Step representatives is upperPoly, diagonalNS, jordanNS, scalarRoots, notDiagonal and representatives. Step sizes is sizes, from CentraliserOrdersInGL2.centraliserOrders. Step total is total. The final declaration conjugacyClasses assembles them. No step is left out; the numerical check after the proof is not formalised.'

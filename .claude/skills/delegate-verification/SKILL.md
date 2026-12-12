@@ -47,7 +47,7 @@ Sol's report is a claim, like any other agent's. Before you commit:
 3. Read the Lean statement against the prose: same hypotheses, same conclusion. Read each `scope` text: a finite replay must not be described as testing the general statement, and no recorded command may contain a home-directory path.
 4. Run the checks in AGENTS.md. Run a full `lake build` once the family is settled, since Sol compiles only its own file.
 
-Then act on the report. For each defect Sol names in your atoms, fix it yourself or record why it is not one. Copy the proposed `lean:` block onto the statement atom once you agree with its scope. Commit atoms and evidence together, with a message that says Sol produced the evidence through the plugin.
+Then act on the report. For each defect Sol names in your atoms, fix it yourself or record why it is not one. Copy the proposed `lean:` block onto the statement atom once you agree with its scope. Record the result on each statement as `evidence_assessment`, with `assessor: Sol` since Sol produced the evidence: `certified` when the `lean` link is in place, `replayed` when only the replay exists (its JSON record must list the statement under `atoms`), and `not-formalised` or `not-machine-checkable` with Sol's stated reason when a step could not apply. Sol never edits atoms, so you write this record. Commit atoms and evidence together, with a message that says Sol produced the evidence through the plugin.
 
 ## In the PR
 

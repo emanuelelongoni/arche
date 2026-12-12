@@ -9,16 +9,115 @@ from pathlib import Path
 import yaml
 from jsonschema import Draft202012Validator
 
+import blueprint_candidates
+
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "library"
+SCHEMA = ROOT / "schema/atom.schema.json"
 
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+# Kinds whose prerequisites are assessed. Objects, representations, constructions
+# and explanations are not counted.
+ASSESSED_KINDS = ("definition", "statement", "proof", "example", "witness", "refuted-claim",
+                  "problem", "solution", "comparison", "technique")
+EVIDENCE_VALUES = ("certified", "replayed", "not-formalised", "not-machine-checkable")
+COMPLETENESS = (
+    ("planned", "Planned targets"),
+    ("names", "Unresolved names"),
+    ("citations", "References to them"),
+    ("blueprint", "Blueprint items without a ledger outcome"),
+    ("prerequisites", "Atoms without a prerequisite assessment"),
+    ("evidence", "Statements without an evidence assessment"),
+    ("certified", "Certified"),
+    ("replayed", "Replayed"),
+    ("not-formalised", "Not formalised"),
+    ("not-machine-checkable", "Not machine-checkable"),
+    ("minimality", "Counterexamples with minimality undecided"),
+    ("technique-links", "Unresolved technique links"),
+    ("proposals", "Open technique proposals"),
+)
+UNASSIGNED = "(no cluster)"
+
+
+def undecided_minimality(body):
+    """Count finite rows of a counterexample index whose least-order cell is a bare dash."""
+    count, column = 0, None
+    for line in body.splitlines():
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")] if line.startswith("|") else []
+        if "Least order or scope" in cells:
+            column, order = cells.index("Least order or scope"), cells.index("Order")
+        elif not cells:
+            column = None
+        elif column is not None and len(cells) > column and set(cells[0]) - set("-: "):
+            count += cells[column] in {"—", "-", ""} and cells[order] != "Infinite"
+    return count
+
+
+def completeness(catalog, status, missing, pending_techniques, proposals):
+    """Count what is still open, by cluster, from the atoms and ledgers alone."""
+    directories = {path.stem: read_json(path).get("id", path.stem) for path in (LIB / "clusters").glob("*.json")}
+
+    def cluster_of(name):
+        for directory, cluster_id in directories.items():
+            if f".{cluster_id}." in f".{name}.":
+                return directory
+        return UNASSIGNED
+
+    counts, kinds = defaultdict(Counter), defaultdict(Counter)
+    for name, target in status.items():
+        counts[cluster_of(name)]["planned"] += target["state"] == "planned"
+    for name, citing in missing.items():
+        counts[cluster_of(name)]["names"] += 1
+        counts[cluster_of(name)]["citations"] += len(citing)
+    for cluster_id, *_ in blueprint_candidates.candidates(catalogue=catalog.keys(), library=LIB):
+        counts[cluster_of(cluster_id)]["blueprint"] += 1
+    for atom in catalog.values():
+        row = counts[atom["cluster"]]
+        if atom["kind"] in ASSESSED_KINDS and "prerequisite_assessment" not in atom:
+            row["prerequisites"] += 1
+            kinds[atom["cluster"]][atom["kind"]] += 1
+        if atom["kind"] == "statement":
+            row[atom.get("evidence_assessment", {}).get("value", "evidence")] += 1
+        if "Least order or scope" in atom["body"]:
+            row["minimality"] += undecided_minimality(atom["body"])
+    for technique, _, _ in pending_techniques:
+        counts[catalog[technique]["cluster"]]["technique-links"] += 1
+    for record in proposals:
+        if "outcome" not in record:
+            parts = Path(record.get("source", "")).parts
+            counts[next((part for part in parts if part in directories), UNASSIGNED)]["proposals"] += 1
+    return counts, kinds
+
+
+def print_completeness(counts, kinds):
+    def table(rows, fields, headings):
+        print("| " + " | ".join(["Cluster", *headings]) + " |")
+        print("|---" + "|---:" * len(fields) + "|")
+        total = Counter()
+        for cluster in sorted(rows, key=lambda name: (name == UNASSIGNED, name)):
+            if cluster != UNASSIGNED or any(rows[cluster][f] for f in fields):
+                print("| " + " | ".join([cluster, *(str(rows[cluster][f]) for f in fields)]) + " |")
+            total.update(rows[cluster])
+        print("| " + " | ".join(["Total", *(str(total[f]) for f in fields)]) + " |")
+        print()
+
+    print("## Completeness")
+    print()
+    print("Computed from the atoms and ledgers. The content is complete when every count except")
+    print("the four evidence values (Certified to Not machine-checkable) is zero.")
+    print()
+    table(counts, [field for field, _ in COMPLETENESS], [heading for _, heading in COMPLETENESS])
+    print("Atoms without a prerequisite assessment, by kind:")
+    print()
+    table({cluster: kinds[cluster] for cluster in counts}, ASSESSED_KINDS, ASSESSED_KINDS)
+
+
 def check(emit_lean_checks=False, report=False):
-    validator = Draft202012Validator(read_json(ROOT / "schema/atom.schema.json"))
+    validator = Draft202012Validator(read_json(SCHEMA))
     catalog = {}
     for path in sorted((LIB / "atoms").glob("*/*.yaml")):
         atom = yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
@@ -44,6 +143,7 @@ def check(emit_lean_checks=False, report=False):
     for doc_id, target in status.items():
         if target["state"] == "source-document" and documents.get(doc_id) != target["document"]:
             raise ValueError(f"{doc_id}: invalid archived document location")
+    replayed = {key for path in (LIB / "evidence/replays").glob("*.json") for key in read_json(path)["atoms"]}
     cited_documents = set()
     missing = defaultdict(set)
     for key, atom in catalog.items():
@@ -64,6 +164,14 @@ def check(emit_lean_checks=False, report=False):
                 cited_documents.add(ref)
             elif ref not in catalog:
                 missing[ref].add(key)
+        assessment = atom.get("prerequisite_assessment")
+        if assessment and not atom.get("requires") and "reason" not in assessment:
+            raise ValueError(f"{key}: no prerequisites, assessed without a reason")
+        evidence = atom.get("evidence_assessment", {}).get("value")
+        if evidence == "certified" and "lean" not in atom:
+            raise ValueError(f"{key}: certified without a linked Lean declaration")
+        if evidence == "replayed" and key not in replayed:
+            raise ValueError(f"{key}: replayed without a replay record naming the atom")
         link = atom.get("lean")
         if link:
             qualified = link["declaration"]
@@ -124,6 +232,24 @@ def check(emit_lean_checks=False, report=False):
     ledger = read_json(LIB / "migration/pending-references.json")
     if dict(missing) != {key: set(values) for key, values in ledger.items()}:
         raise ValueError("Unresolved citation ledger differs from atom references")
+    for name, target in status.items():
+        if target["state"] == "resolved" and not target.get("successors"):
+            raise ValueError(f"{name}: resolved without a successor")
+        for successor in target.get("successors", []):
+            if successor not in catalog:
+                raise ValueError(f"{name}: {target['state']} by a missing atom {successor}")
+        if target["state"] == "planned" and target["incoming_atoms"] != len(missing.get(name, ())):
+            raise ValueError(f"{name}: {target['incoming_atoms']} citing atoms recorded, "
+                             f"{len(missing.get(name, ()))} in the catalogue")
+    proposals_path = LIB / "migration/technique-proposals.json"
+    proposals = read_json(proposals_path) if proposals_path.is_file() else []
+    for record in proposals:
+        outcome = record.get("outcome")
+        if outcome is not None and not (
+            outcome.get("state") == "declined" and outcome.get("reason")
+            or outcome.get("state") == "accepted" and catalog.get(outcome.get("atom"), {}).get("kind") == "technique"
+        ):
+            raise ValueError(f"{record['proposal']['id']}: invalid technique proposal outcome")
     crosswalk = read_json(LIB / "migration/crosswalk.json")
     if markers != crosswalk.keys():
         raise ValueError("Source marker inventory differs from the crosswalk")
@@ -155,6 +281,7 @@ def check(emit_lean_checks=False, report=False):
             fields = ("atoms", "proofs", "exact", "legacy", "requires", "links")
             print("| " + " | ".join([cluster, *(str(counts[f]) for f in fields)]) + " |")
         print()
+        print_completeness(*completeness(catalog, status, missing, pending_techniques, proposals))
     if emit_lean_checks:
         print("import Arche")
         for declaration in sorted({a["lean"]["declaration"] for a in catalog.values() if "lean" in a}):
@@ -166,7 +293,7 @@ def check(emit_lean_checks=False, report=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
-    modes.add_argument("--report", action="store_true", help="show atom and proof-target coverage by cluster")
+    modes.add_argument("--report", action="store_true", help="show coverage and completeness counts by cluster")
     modes.add_argument("--lean-checks", action="store_true", help="emit Lean checks for curated atom declarations")
     args = parser.parse_args()
     check(args.lean_checks, args.report)

@@ -200,6 +200,66 @@
       ],
       "additionalProperties": false
     },
+    "prerequisite_assessment": {
+      "description": "The prerequisites listed in requires were assessed for this atom and are complete.",
+      "type": "object",
+      "properties": {
+        "assessor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "assessor"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_assessment": {
+      "description": "What machine evidence a statement has, or why it has none.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "enum": [
+            "certified",
+            "replayed",
+            "not-formalised",
+            "not-machine-checkable"
+          ]
+        },
+        "assessor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "value",
+        "assessor"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "value": {
+            "enum": [
+              "not-formalised",
+              "not-machine-checkable"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reason"
+        ]
+      }
+    },
     "annotations": {
       "type": "object",
       "additionalProperties": {
@@ -334,6 +394,20 @@
         "required": [
           "proves"
         ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "evidence_assessment"
+        ]
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "statement"
+          }
+        }
       }
     }
   ]

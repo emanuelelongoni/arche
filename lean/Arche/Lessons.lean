@@ -149,6 +149,7 @@ import Arche.Lessons.Linear.TwoByTwoNormalForm
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Nilpotent.FittingSolvable
 import Arche.Lessons.Nilpotent.ProperSubgroupsNilpotentSolvable
+import Arche.Lessons.Nilpotent.SchmidtMinimalNonNilpotent
 import Arche.Lessons.Permutations.AlternatingSimple
 import Arche.Lessons.Permutations.AutOfS6
 import Arche.Lessons.Permutations.AutOfSn

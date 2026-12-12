@@ -38,3 +38,11 @@ requires:
   reason: Part 4 says that certain subgroups lie in the centre.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Nilpotent/SchmidtMinimalNonNilpotent.lean
+  declaration: Arche.Lessons.Nilpotent.SchmidtMinimalNonNilpotent.schmidt
+  scope: >-
+    All four parts. G is a type with a group structure and Finite G, and the only further hypotheses are that G is not nilpotent and that every subgroup H ≠ ⊤ is nilpotent. The conclusion gives primes p ≠ q with Nat.card G = p ^ a * q ^ b for some a ≥ 1 and b ≥ 1 (part 1); every Sylow q-subgroup is normal, which is the same as the existence of a normal one, then the only one (part 2); every Sylow p-subgroup is cyclic and not normal (part 3); and for every Sylow p-subgroup P and Sylow q-subgroup Q the join P ⊔ Q is ⊤, which is the product PQ because Q is normal, and every subgroup H ≤ P with H ≠ P lies in Subgroup.center G (part 4). The remarks after the theorem (solvability, the table of small cases, the shape of Q, the failed converse) are not in the declaration.
+evidence_assessment:
+  value: certified
+  assessor: Astra

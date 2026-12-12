@@ -19,10 +19,16 @@ import Arche.Lessons.Cosets.Statements.CentraliserOfConjugate
 import Arche.Lessons.Cosets.Statements.CentraliserSandwich
 import Arche.Lessons.Cosets.Statements.CentreFromGenerators
 import Arche.Lessons.Cosets.Statements.CentreSubgroupProperties
+import Arche.Lessons.Cosets.Statements.ClassOfCentralElement
 import Arche.Lessons.Cosets.Statements.CommutatorPowers
 import Arche.Lessons.Cosets.Statements.CommutingProbability
 import Arche.Lessons.Cosets.Statements.CompatiblePartitionIsNormalCosets
+import Arche.Lessons.Cosets.Statements.ConjugacyEquivalence
+import Arche.Lessons.Cosets.Statements.ConjugateOfCoset
+import Arche.Lessons.Cosets.Statements.ConjugateSubgroup
 import Arche.Lessons.Cosets.Statements.ConjugatesOfSubgroupCount
+import Arche.Lessons.Cosets.Statements.ConjugationPreservesStructure
+import Arche.Lessons.Cosets.Statements.ConjugationRespectsMeetsAndJoins
 import Arche.Lessons.Cosets.Statements.Core
 import Arche.Lessons.Cosets.Statements.CosetEquality
 import Arche.Lessons.Cosets.Statements.CosetMultiplicationWellDefined

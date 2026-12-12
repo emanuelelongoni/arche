@@ -5770,5 +5770,199 @@
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.nilpotent.yaml",
     "description": "valid for infinite groups: G acts on the factors of the lower central series of N, each a quotient of a tensor power of N/N', nilpotently"
+  },
+  "grp.free.commuting-elements.proof-induction-on-total-length": {
+    "state": "not-a-target",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "conjugate so that u is cyclically reduced; if u v has no cancellation then u v = v u as words and the shorter is a prefix of the longer, which lowers |u| + |v|; if there is cancellation replace v by u v or u^-1 v",
+    "successors": [
+      "grp.free.commuting-elements.proof-a-conjugator-of-c-to-itself",
+      "grp.free.commuting-elements.proof-common-axis-in-the-tree",
+      "grp.free.rotations-of-a-word"
+    ],
+    "reason": "Superseded. The blueprint planned two proofs of the theorem on commuting elements, this induction and the common axis in the tree. The lesson kept two: Proof B is the planned proof by the axis, and Proof A (the first successor) took the place of the induction. Proof A starts as the planned proof does, by conjugating until u is a cyclically reduced word c, and then reads v from the conjugacy theorem as c^k p with c = pq = qp as words. The case of the planned induction in which u v = v u holds as an equality of words is statement 3 of the lemma on periods of a word (the third successor), proved there through the subgroup of periods and not by induction on the total length. The descent that replaces v by u v or u^-1 v when there is cancellation is written nowhere and is not planned."
+  },
+  "grp.free.residually-finite-word-problem": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "a finitely presented residually finite group has a solvable word problem: search for a derivation from the relators and for a separating finite quotient at the same time"
+  },
+  "grp.free.false-freely-reduced-words-are-non-trivial": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "a non-empty freely reduced word has non-identity value in a presented group",
+    "successors": [
+      "grp.free.eg-reading-presentations",
+      "grp.free.eg-what-a-presentation-cannot-say"
+    ],
+    "residual": [
+      "a refuted-claim atom for \"a non-empty freely reduced word has non-identity value in a presented group\" with its witness, the reduced word a a in <a | a^2>, and the sentence saying where the claim does hold (a presentation with no relators, by the basis criterion). The first successor proves that <a | a^n> is cyclic of order n, from which the witness follows, and the second says that a presentation only lists relations; neither states the claim or its failure"
+    ]
+  },
+  "grp.free.false-no-finite-quotients-means-trivial": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "a group with no non-trivial finite quotient is trivial",
+    "successors": [
+      "grp.zoo.q-divisibility-consequences",
+      "grp.zoo.q-divisibility-consequences.proof-divide-by-the-index"
+    ]
+  },
+  "grp.free.false-residually-finite-groups-are-hopfian": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "every residually finite group is Hopfian",
+    "successors": [
+      "grp.free.false-surjective-endomorphism-is-injective",
+      "grp.free.false-surjective-endomorphism-is-injective.witness",
+      "grp.free.residually-finite"
+    ]
+  },
+  "grp.free.false-table-never-exceeds-the-index": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "coset enumeration never defines more rows than the index",
+    "successors": [
+      "grp.free.eg-coset-enumeration-three-runs"
+    ]
+  },
+  "grp.free.false-quotients-of-residually-finite-groups": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "a quotient of a residually finite group is residually finite",
+    "successors": [
+      "grp.free.residually-finite",
+      "grp.free.group-is-quotient-of-free-group-on-underlying-set",
+      "grp.zoo.q-divisibility-consequences"
+    ],
+    "residual": [
+      "a refuted-claim atom for \"a quotient of a residually finite group is residually finite\" with its witness: (Q, +) is a quotient of a free group, which is residually finite, and Q is not residually finite because every homomorphism from Q to a finite group is trivial. The three successors hold the three ingredients (free groups are residually finite; every group is a quotient of a free group; part 3 of the theorem on divisibility in Q), and no atom puts them together or says that Q is not residually finite (only x.grp.cosets.poincare.15.solution does, in a closing remark)",
+      "the blueprint's witness takes a free group of countable rank; the second successor gives the free group on the underlying set of Q, which is one, but does not say so"
+    ]
+  },
+  "grp.free.residually-finite.proof-extend-partial-permutations": {
+    "state": "not-a-target",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "a reduced word of length k traces a path on the points 0, ..., k; each letter is an injective partial map because the word is reduced; extend to permutations to get a homomorphism to S_(k+1) under which the word moves 0 to k",
+    "successors": [
+      "grp.free.residually-finite.proof-separate-from-the-trivial-subgroup",
+      "grp.free.finite-index-completion.proof-extend-partial-permutations"
+    ],
+    "reason": "Not a separate argument. The catalogue's proof of residual finiteness (the first successor) applies the theorem on completion to finite index to the trivial subgroup and the word g, and the proof of that theorem (the second successor) is the planned construction: for the trivial subgroup the graph to complete is the path of k + 1 vertices traced by the reduced word g of length k, each letter is an injective partial map of the vertices because the graph is folded, each is extended to a permutation, and g moves the base vertex to the other end of the path, so g has non-identity image in the finite group of permutations of the k + 1 cosets. The blueprint lists this proof and proof-separate-from-the-trivial-subgroup as two proofs; in the catalogue they are one argument written in two atoms, the general construction and its use. A proof that draws the path directly, without folded graphs, is not planned."
+  },
+  "grp.free.residually-finite.proof-reduce-integer-matrices-mod-p": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "F_2 is a group of integer matrices (grp.free.sanov-subgroup), and a matrix that is not the identity is not the identity mod a large prime; other ranks embed in F_2 or retract onto a finite free factor"
+  },
+  "grp.free.residually-finite-word-problem.proof-two-searches-in-parallel": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "list all products of conjugates of relators, and list all assignments of generators to permutations satisfying the relators; one of the two searches must succeed"
+  },
+  "grp.free.hopfian.proof-count-homomorphisms-to-a-finite-group": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "composition with a surjective endomorphism f is an injective map from the finite set Hom(G, Q) to itself, so a bijection; hence every homomorphism to a finite group kills the kernel of f, which is therefore trivial"
+  },
+  "grp.free.free-group-test-summary": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "for a group G generated by a set X the following are equivalent: X is a free basis; no non-empty reduced word in X is trivial; G acts on some set so that the elements of X play ping-pong; the Cayley graph of G for X is a tree",
+    "successors": [
+      "grp.free.basis-criterion",
+      "grp.free.ping-pong",
+      "grp.free.eg-every-free-basis-plays-ping-pong",
+      "grp.free.free-group-acts-freely-on-its-tree",
+      "grp.free.free-action-implies-free"
+    ],
+    "residual": [
+      "the summary itself as one statement: for a group G generated by a set X, the four conditions (X is a free basis; no non-empty reduced word in X has value e; G acts on some set so that the elements of X play ping-pong; the Cayley graph of G for X is a tree) are equivalent, with each condition made exact (which form of ping-pong, and what the Cayley graph is when two elements of X are equal or inverse to each other or one is e or an involution)",
+      "free basis implies ping-pong for a set X of any size: the example (third successor) proves it for a basis of two elements only",
+      "the Cayley graph of G for X is a tree implies X is a free basis: no atom states it. The fourth successor proves the converse (the Cayley graph of F(X) for X is the tree of reduced words), and the fifth gives a free basis for a group acting freely on a tree but is not applied to the Cayley graph"
+    ]
+  },
+  "grp.free.false-extension-of-free-by-free-is-free": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "if N and G/N are free then G is free",
+    "successors": [
+      "grp.abelian.false-zn-is-a-free-group.witness",
+      "grp.free.false-z-squared-is-free",
+      "grp.free.false-z-squared-is-free.witness"
+    ],
+    "residual": [
+      "a refuted-claim atom for \"if N and G/N are free then G is free\" with its witness Z x Z and N = Z x 0: N and G/N are infinite cyclic, hence free of rank 1, and Z x Z is not free. The first successor proves that Z^n is not isomorphic to a free group on any set for n >= 2; the other two refute only \"Z x Z is free on (1, 0) and (0, 1)\". No atom states the claim about extensions or checks the two hypotheses"
+    ]
+  },
+  "grp.free.false-finite-index-overgroup-of-a-free-group-is-free": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "a group with a free subgroup of finite index is free",
+    "successors": [
+      "x.grp.free.schreier-index-formula.13",
+      "x.grp.free.schreier-index-formula.13.solution",
+      "grp.free.infinite-dihedral-as-free-product"
+    ],
+    "residual": [
+      "a refuted-claim atom for \"a group with a free subgroup of finite index is free\" with a witness atom: Z x C_2 with Z x 1, or C_2 * C_2 with <st> (infinite cyclic of index 2, statement 2 of the third successor), each with an element of order 2. The witnesses and the check are at present only in part (a) of the exercise and its solution",
+      "the sentence on where the claim does hold: for a group without elements of finite order it is the theorem of Stallings and Swan, to be quoted as stated and not proved (the exercise quotes it in part (b))"
+    ]
+  },
+  "grp.free.false-automorphisms-of-f2-are-determined-by-their-matrix": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "an automorphism of F(a, b) inducing the identity matrix is the identity",
+    "successors": [
+      "grp.free.automorphisms-onto-gln-z",
+      "grp.free.automorphisms-onto-gln-z.proof-lift-elementary-matrices"
+    ]
+  },
+  "grp.free.free-group-directly-indecomposable.proof-subgroup-generated-by-a-commuting-pair-is-cyclic": {
+    "state": "not-a-target",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "a second route to the first part through grp.free.abelian-subgroups-cyclic: for a in A and b in B the subgroup <a, b> is abelian, hence cyclic, which is impossible for a direct product of two non-trivial torsion-free cyclic groups; for the second part an abelian normal subgroup is cyclic, generated by c, every g sends c to c or c^-1, so g^2 lies in the cyclic centraliser of c and then so does g",
+    "successors": [
+      "grp.free.free-group-directly-indecomposable.proof-commuting-elements-share-a-root",
+      "grp.free.abelian-normal-subgroups-trivial.proof-a-generator-of-the-subgroup-is-central"
+    ],
+    "reason": "Not written under its own name; both halves are in the catalogue. For the first part the planned route differs from the written proof (the first successor) only in where the common root of the commuting pair comes from, and the closing remark of that proof records it: the subgroup generated by (a, e) and (e, b) is abelian, hence cyclic by the theorem on abelian subgroups, a generator of it serves as t, and Steps 3 and 4 are unchanged. Only that remark covers the first part; there is no second proof atom and none is planned. The second part of the planned proof belongs to the statement that ticket 155 split off, grp.free.abelian-normal-subgroups-trivial, and is its proof (the second successor): the subgroup is cyclic, generated by c; every g sends c to c or c^-1; so g^2 commutes with c, and then g does."
+  },
+  "grp.free.kernel-of-free-product-to-direct-product.proof-kernel-acts-freely-on-the-tree-of-the-free-product": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "G * H acts on the tree whose vertices are the cosets of G and of H and whose edges are the elements; vertex stabilisers are conjugates of G and H, which meet the kernel trivially, so the kernel acts freely and is free; count orbits for the rank",
+    "successors": [
+      "grp.free.free-product-to-direct-product-has-free-kernel",
+      "grp.free.free-product-to-direct-product-has-free-kernel.proof-act-on-the-coset-tree",
+      "grp.free.free-product-coset-tree"
+    ],
+    "residual": [
+      "the rank by counting orbits, which no atom does: for finite G and H the kernel K acts freely on the tree of cosets with |H| + |G| orbits of vertices and |G||H| orbits of edges, so K is free of rank |G||H| - |G| - |H| + 1 = (|G| - 1)(|H| - 1); this needs the rank of a group acting freely on a tree in terms of the orbits (from statement 3 of grp.free.free-action-implies-free: the edges leaving a subtree D that meets each vertex orbit once), which is not stated either",
+      "a proof atom of grp.free.kernel-of-free-product-to-direct-product on this route, saying which parts of that theorem it reaches (K is free, the index, the rank for finite factors) and which it does not (the free basis of commutators of part 2). The second successor is an inherited paragraph without steps that proves only the weaker statement (the first successor: K is free, and the index for finite factors)"
+    ]
+  },
+  "grp.free.free-group-test-summary.proof-assemble-the-cluster": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "each equivalence is a theorem of an earlier lesson: grp.free.basis-criterion, grp.free.ping-pong with the action on reduced words, and grp.free.free-action-implies-free with grp.free.tree-of-reduced-words"
   }
 }

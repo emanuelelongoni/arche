@@ -1,0 +1,40 @@
+id: grp.linear.euler-rotation-theorem.proof-determinant-of-a-minus-identity
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* Show that $\det(A - I) = 0$ by comparing $A - I$ with its transpose multiplied by $A$; the sign $(-1)^3$ does the work.
+
+  *Part 1.* Since $A^{\mathsf T} A = I$, we have $A^{\mathsf T}(A - I) = I - A^{\mathsf T} = (I - A)^{\mathsf T}$. Take determinants, using $\det A^{\mathsf T} = \det A = 1$, multiplicativity, and $\det(-M) = (-1)^3 \det M$ for a $3 \times 3$ matrix $M$ ([[grp.linear.determinant-laws]]):
+
+  $$\det(A - I) = \det A^{\mathsf T} \cdot \det(A - I) = \det(I - A) = -\det(A - I).$$
+
+  So $\det(A - I) = 0$, the matrix $A - I$ is not invertible, and there is a non-zero $x$ with $Ax = x$. Put $u = x/|x|$. This is the case $n = 3$ of part 1 of [[grp.linear.fixed-vectors-of-orthogonal-matrices]].
+
+  *Parts 2 to 4.* Apply [[grp.linear.rotation-about-a-fixed-unit-vector]] to $A$ and $u$: its part 1 is part 2 here, its part 3 gives the trace, and its parts 2, 4 and 5 give part 4. For part 3, $A = I$ has trace $3$; conversely, if $\operatorname{tr} A = 3$ then $\cos t = 1$, so $t \in 2\pi\mathbb{Z}$ and $A$ fixes $u$, $v$ and $w$, which gives $A = I$. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 658
+  last: 658
+proves: grp.linear.euler-rotation-theorem
+scope_review: reconciled
+references:
+- grp.linear.determinant-laws
+- grp.linear.fixed-vectors-of-orthogonal-matrices
+- grp.linear.rotation-about-a-fixed-unit-vector
+steps:
+- id: singular
+  output: det(A − I) = −det(A − I), so A − I is singular and A fixes a unit vector u.
+- id: normal-form
+  output: In a positive orthonormal basis beginning with u, A is the rotation by t of the plane perpendicular to u; the trace, the axis and the angle follow.
+  after:
+  - singular
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant is multiplicative, unchanged by transposition and changes sign under M -> -M in dimension 3; a matrix of determinant 0 has a non-zero kernel.
+- atom: grp.linear.rotation-about-a-fixed-unit-vector
+  capability: apply
+  reason: Once a fixed unit vector is found, that proposition gives the rotation of the perpendicular plane, the trace formula and the uniqueness of the axis and the angle.
+prerequisite_assessment:
+  assessor: Fable

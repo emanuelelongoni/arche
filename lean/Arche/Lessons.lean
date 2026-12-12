@@ -118,6 +118,9 @@ import Arche.Lessons.Homomorphisms.SecondIsomorphism
 import Arche.Lessons.Homomorphisms.SimpleGroups
 import Arche.Lessons.Linear.AffineTwoTransitive
 import Arche.Lessons.Linear.ConjugacyInGL2
+import Arche.Lessons.Linear.EulerRotation
+import Arche.Lessons.Linear.OrthogonalSplit
+import Arche.Lessons.Linear.ReflectionsGenerate
 import Arche.Lessons.Linear.SylowOfSL2
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Nilpotent.FittingSolvable
@@ -143,8 +146,11 @@ import Arche.Lessons.Products.Holomorph
 import Arche.Lessons.Products.InfiniteProducts
 import Arche.Lessons.Products.InternalDirectProduct
 import Arche.Lessons.Products.InternalSemidirectProducts
+import Arche.Lessons.Products.OrderPCubed
 import Arche.Lessons.Products.OrderPQ
 import Arche.Lessons.Products.ProductHomomorphisms
+import Arche.Lessons.Products.QuaternionNoProduct
 import Arche.Lessons.Products.SemidirectFamilies
 import Arche.Lessons.Products.SemidirectIsomorphismCriterion
+import Arche.Lessons.Products.SemidirectOrderTwelve
 import Arche.Lessons.Products.SemidirectProducts

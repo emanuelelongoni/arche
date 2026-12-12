@@ -99,16 +99,23 @@
     ]
   },
   "grp.products.dihedral-direct-decomposition": {
-    "state": "planned",
-    "incoming_atoms": 6,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "for n >= 3, D_n is a direct product of two proper subgroups iff n is twice an odd number m, and then D_n is isomorphic to D_m x C_2"
+    "description": "for n >= 3, D_n is a direct product of two proper subgroups iff n is twice an odd number m, and then D_n is isomorphic to D_m x C_2",
+    "successors": [
+      "grp.series.dihedral-decomposition-classification",
+      "grp.products.dihedral-splitting-twice-odd"
+    ]
   },
   "grp.products.q8-is-no-product": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "Q_8 is neither a direct, a semidirect nor a central product of two proper subgroups"
+    "description": "Q_8 is neither a direct, a semidirect nor a central product of two proper subgroups",
+    "successors": [
+      "grp.products.q8-is-no-product"
+    ]
   },
   "grp.products.sn-indecomposable": {
     "state": "resolved",
@@ -787,10 +794,13 @@
     ]
   },
   "grp.products.order-p-cubed-as-semidirect": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "for p odd, C_p^2 x| C_p with a shear and C_(p^2) x| C_p with multiplier 1 + p are non-abelian of order p^3, of exponents p and p^2; for p = 2 both constructions give D_4"
+    "description": "for p odd, C_p^2 x| C_p with a shear and C_(p^2) x| C_p with multiplier 1 + p are non-abelian of order p^3, of exponents p and p^2; for p = 2 both constructions give D_4",
+    "successors": [
+      "grp.products.order-p-cubed-as-semidirect"
+    ]
   },
   "grp.linear.affine-two-transitive": {
     "state": "planned",
@@ -837,10 +847,14 @@
     ]
   },
   "grp.products.semidirect-products-of-order-12": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "the groups of order 12 that arise as C_3 x| (order 4) or (order 4) x| C_3 are C_12, C_6 x C_2, D_6, the dicyclic group C_3 x| C_4 and A_4, pairwise non-isomorphic"
+    "description": "the groups of order 12 that arise as C_3 x| (order 4) or (order 4) x| C_3 are C_12, C_6 x C_2, D_6, the dicyclic group C_3 x| C_4 and A_4, pairwise non-isomorphic",
+    "successors": [
+      "grp.products.semidirect-products-of-order-12",
+      "grp.classification.order-12-five-distinct"
+    ]
   },
   "grp.homs.units-mod-p-cyclic": {
     "state": "resolved",
@@ -903,10 +917,13 @@
     ]
   },
   "grp.linear.odd-orthogonal-groups-split": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "O(n) is the direct product of SO(n) and {I, -I} iff n is odd; the centre of O(n) is {I, -I}; the centre of SO(n) is trivial for n odd"
+    "description": "O(n) is the direct product of SO(n) and {I, -I} iff n is odd; the centre of O(n) is {I, -I}; the centre of SO(n) is trivial for n odd",
+    "successors": [
+      "grp.linear.odd-orthogonal-groups-split"
+    ]
   },
   "grp.actions.regular-is-the-group-itself": {
     "state": "resolved",
@@ -1327,16 +1344,25 @@
     "plan": "migration/source/groups/zoo/plan.yaml"
   },
   "grp.linear.euler-rotation-theorem": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "every element of SO(3) fixes a non-zero vector, and acts on the plane perpendicular to it as a rotation by an angle t with trace 1 + 2 cos t"
+    "description": "every element of SO(3) fixes a non-zero vector, and acts on the plane perpendicular to it as a rotation by an angle t with trace 1 + 2 cos t",
+    "successors": [
+      "grp.linear.euler-rotation-theorem",
+      "grp.linear.rotation-about-a-fixed-unit-vector",
+      "grp.linear.fixed-vectors-of-orthogonal-matrices"
+    ]
   },
   "grp.linear.reflections-generate-orthogonal-groups": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "every element of O(n) is a product of at most n reflections in hyperplanes; elements of SO(3) are products of two reflections"
+    "description": "every element of O(n) is a product of at most n reflections in hyperplanes; elements of SO(3) are products of two reflections",
+    "successors": [
+      "grp.linear.reflections-generate-orthogonal-groups",
+      "grp.linear.reflection-in-a-hyperplane"
+    ]
   },
   "grp.linear.su2-covers-so3": {
     "state": "planned",
@@ -2153,6 +2179,21 @@
     "incoming_atoms": 0,
     "successors": [
       "grp.linear.s6-outer-automorphism-from-pgl2-f5.proof-a-transitive-s5-is-not-a-point-stabiliser"
+    ]
+  },
+  "grp.products.dihedral-direct-decomposition.proof-list-the-normal-subgroups": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.series.decomposition-of-dihedral-groups.proof-inspect-the-normal-subgroups"
+    ]
+  },
+  "grp.products.semidirect-products-of-order-12.proof-distinguish-by-element-orders": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.classification.order-12-five-distinct.proof-order-statistics",
+      "grp.products.semidirect-products-of-order-12.proof-list-the-actions-and-name-each-product"
     ]
   }
 }

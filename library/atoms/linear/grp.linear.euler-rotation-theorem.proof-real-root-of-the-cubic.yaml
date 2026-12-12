@@ -1,0 +1,55 @@
+id: grp.linear.euler-rotation-theorem.proof-real-root-of-the-cubic
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* The characteristic polynomial of $A$ is a real cubic. Its complex roots have modulus $1$ and product $\det A = 1$. A real cubic has a real root, and the two conditions then force one root to be $1$.
+
+  *The roots.* Let $\chi(\lambda) = \det(\lambda I - A)$, a monic polynomial of degree $3$ with real coefficients. Over $\mathbb{C}$ it factors as $(\lambda - \lambda_1)(\lambda - \lambda_2)(\lambda - \lambda_3)$. Putting $\lambda = 0$ gives $-\lambda_1\lambda_2\lambda_3 = \det(-A) = -\det A$, so
+
+  $$\lambda_1 \lambda_2 \lambda_3 = 1 .$$
+
+  *Each root has modulus $1$.* Let $\lambda$ be a root. Then $\lambda I - A$ is a singular complex matrix, so there is a non-zero $z \in \mathbb{C}^3$ with $Az = \lambda z$. As $A$ is real, $A\bar z = \bar\lambda \bar z$. Then
+
+  $$\bar z^{\mathsf T} z = \bar z^{\mathsf T} A^{\mathsf T} A z = (A \bar z)^{\mathsf T} (A z) = \bar\lambda \lambda\; \bar z^{\mathsf T} z ,$$
+
+  and $\bar z^{\mathsf T} z = |z_1|^2 + |z_2|^2 + |z_3|^2 > 0$, so $|\lambda|^2 = 1$.
+
+  *One root is $1$.* A real polynomial of odd degree has a real root, because it takes values of both signs; let $\lambda_3$ be real. Then $\chi(\lambda) = (\lambda - \lambda_3)\, q(\lambda)$ with $q$ a real monic quadratic, whose roots $\lambda_1, \lambda_2$ are both real or are complex conjugates of each other and not real.
+
+  - If $\lambda_1$ and $\lambda_2$ are not real, then $\lambda_2 = \bar\lambda_1$ and $\lambda_1\lambda_2 = |\lambda_1|^2 = 1$, so $\lambda_3 = 1$.
+  - If all three roots are real, each is $1$ or $-1$. Their product is $1$, so the number of roots equal to $-1$ is even, hence at most $2$, and some root is $1$.
+
+  *Part 1.* In both cases $\chi(1) = \det(I - A) = 0$. So the real matrix $A - I$ is singular, and there is a non-zero $x \in \mathbb{R}^3$ with $Ax = x$. Put $u = x/|x|$.
+
+  *Parts 2 to 4.* Apply [[grp.linear.rotation-about-a-fixed-unit-vector]] to $A$ and $u$: its part 1 is part 2 here, its part 3 gives the trace, and its parts 2, 4 and 5 give part 4. For part 3, if $\operatorname{tr} A = 3$ then $\cos t = 1$, so $t \in 2\pi\mathbb{Z}$, $A$ fixes $u$, $v$ and $w$, and $A = I$. $\blacksquare$
+
+  *What the proof shows in addition.* The other two roots have product $1$ and sum $\operatorname{tr} A - 1 = 2\cos t$, so they are $\cos t \pm i \sin t$: the complex eigenvalues of $A$ are $1$, $e^{it}$ and $e^{-it}$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 659
+  last: 659
+proves: grp.linear.euler-rotation-theorem
+scope_review: reconciled
+references:
+- grp.linear.rotation-about-a-fixed-unit-vector
+steps:
+- id: roots
+  output: The three complex roots of the characteristic polynomial have modulus 1 and product 1.
+- id: root-one
+  output: One root is real; the other two are a conjugate pair of product 1, or real and equal to ±1; in both cases 1 is a root, so A fixes a unit vector u.
+  after:
+  - roots
+- id: normal-form
+  output: In a positive orthonormal basis beginning with u, A is the rotation by t of the plane perpendicular to u; the trace, the axis and the angle follow.
+  after:
+  - root-one
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The characteristic polynomial is a determinant; its value at 0 is -det A, and a matrix of determinant 0, real or complex, has a non-zero kernel.
+- atom: grp.linear.rotation-about-a-fixed-unit-vector
+  capability: apply
+  reason: Once a fixed unit vector is found, that proposition gives the rotation of the perpendicular plane, the trace formula and the uniqueness of the axis and the angle.
+prerequisite_assessment:
+  assessor: Fable

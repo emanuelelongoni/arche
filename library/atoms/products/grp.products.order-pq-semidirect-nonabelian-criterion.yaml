@@ -10,7 +10,7 @@ body: |-
   3. *Existence.* A non-trivial homomorphism $\mathbb{Z}/p \to \operatorname{Aut}(\mathbb{Z}/q)$ exists if and only if $p$ divides $q - 1$. If $p$ divides $q - 1$ there are exactly $p - 1$ of them.
   4. *The two cases.* If $p$ divides $q - 1$, there is a non-abelian semidirect product $C_q \rtimes_t C_p$, one for each of the $p - 1$ residues $t$ of order $p$ modulo $q$. If $p$ does not divide $q - 1$, the only semidirect product of $\mathbb{Z}/q$ by $\mathbb{Z}/p$ is the direct product $\mathbb{Z}/q \times \mathbb{Z}/p$; it is cyclic of order $pq$ when $p \ne q$, and it is $C_p \times C_p$, which is not cyclic, when $p = q$.
 
-  The theorem does not need $p < q$. When $p < q$, the prime $q$ does not divide $p - 1$, so with the roles exchanged every semidirect product of $\mathbb{Z}/p$ by $\mathbb{Z}/q$ is direct: the non-abelian products have the larger prime as the normal factor. For $p = 2$ and $q$ odd the condition always holds, with $t = -1$ the only choice, and $C_q \rtimes_{-1} C_2$ is the dihedral group of order $2q$. The first pair of odd primes with $p \mid q - 1$ is $(3, 7)$, with $t = 2$ or $4$; for $(3, 5)$ there is no non-trivial action ([[grp.products.false-nonabelian-pq-always-exists]]).
+  The theorem does not need $p < q$. When $p < q$, the prime $q$ does not divide $p - 1$, so with the roles exchanged every semidirect product of $\mathbb{Z}/p$ by $\mathbb{Z}/q$ is direct: the non-abelian products have the larger prime as the normal factor. For $p = 2$ and $q$ odd the condition always holds, with $t = -1$ the only choice, and $C_q \rtimes_{-1} C_2$ is the dihedral group of order $2q$ ([[grp.products.dihedral-as-semidirect]], part 3). The first pair of odd primes with $p \mid q - 1$ is $(3, 7)$, with $t = 2$ or $4$; for $(3, 5)$ there is no non-trivial action ([[grp.products.false-nonabelian-pq-always-exists]]).
 
   The theorem is about the semidirect products built from these two factors. That any two of the non-abelian ones are isomorphic is [[grp.products.order-pq-semidirect-nonabelian-unique]]. That every group of order $pq$ with $p < q$ is such a semidirect product, so that these are all the groups of order $pq$, is a different statement, proved from inside the group in [[grp.sylow.order-pq]].
 source:
@@ -18,6 +18,7 @@ source:
   first: 618
   last: 618
 references:
+- grp.products.dihedral-as-semidirect
 - grp.products.false-nonabelian-pq-always-exists
 - grp.products.order-pq-semidirect-nonabelian-unique
 - grp.products.semidirect-product
@@ -31,8 +32,16 @@ requires:
   reason: Part 1 describes an action through the fact that every automorphism of the cyclic group Z/q is multiplication by a unit.
 prerequisite_assessment:
   assessor: Fable
+evidence_assessment:
+  value: certified
+  assessor: Sol
+lean:
+  path: lean/Arche/Lessons/Products/OrderPQ.lean
+  declaration: Arche.Lessons.Products.OrderPQ.existsNoncommutativeProduct_iff
+  scope: For primes p and q, with Z/q and Z/p written multiplicatively, proves that some homomorphism from Z/p to the automorphisms of Z/q has a semidirect product with two non-commuting elements exactly when p divides q - 1 (parts 2 to 4, the existence conclusion). Companion declarations in the same file prove that a unit of order p modulo q exists exactly when p divides q - 1, that a non-trivial action exists exactly then, and that a semidirect product of two commutative groups is commutative exactly when the action is trivial. The count of p - 1 non-trivial actions and the cyclic or non-cyclic direct product of part 4 are not formalised; the replay checks them for primes up to 23.
+
 relations:
-- relation: specialises
+- relation: same-idea-as
   target: grp.sylow.roots-of-one-mod-q
   reason: Part 3 is that lemma read for actions - the p-th roots of one modulo q other than 1 are the multipliers of the non-trivial actions of Z/p on Z/q.
 - relation: illuminates

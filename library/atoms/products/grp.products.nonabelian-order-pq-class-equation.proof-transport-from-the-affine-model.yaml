@@ -11,7 +11,7 @@ body: |-
 
   *Step 3: read off.* By [[grp.products.affine-subgroup-conjugacy-classes]] with $d = p$, the classes of $\mathrm{Aff}_p(q)$ are the identity, $(q - 1)/p$ classes of $p$ elements whose union is the set of translations other than the identity, and $p - 1$ classes of $q$ elements whose union is the set of maps with multiplier other than $1$. The translations form the subgroup $\langle \alpha \rangle = F(Q)$, since $\alpha^i$ is $x \mapsto x + i$. So the classes of the second kind fill $F(Q) \setminus \lbrace \mathrm{id} \rbrace$ and those of the third kind fill the complement of $F(Q)$. Applying $F^{-1}$ gives the list for $G$, with $Q \setminus \lbrace e \rbrace$ the set of elements of order $q$ and $G \setminus Q$ the set of elements of order $p$ by Step 1.
 
-  *Step 4: the centre.* An element is central exactly when its class has one element. As $p \ge 2$ and $q \ge 3$, the only class with one element is the identity. $\blacksquare$
+  *Step 4: the centre.* An element is central exactly when it equals all its conjugates, that is, when its class has one element ([[grp.actions.conjugacy-class]]). As $p \ge 2$ and $q \ge 3$, the only class with one element is the identity. $\blacksquare$
 
   *The case $p = 2$.* Here $R = \lbrace 1, -1 \rbrace$. The cosets of $R$ are the pairs $\lbrace s, -s \rbrace$, which give the $(q - 1)/2$ classes $\lbrace \alpha^s, \alpha^{-s} \rbrace$, and the $q$ maps $x \mapsto -x + k$ form the one remaining class; they are the elements of order $2$.
 source:
@@ -21,6 +21,7 @@ source:
 proves: grp.products.nonabelian-order-pq-class-equation
 scope_review: reconciled
 references:
+- grp.actions.conjugacy-class
 - grp.products.affine-subgroup-conjugacy-classes
 - grp.sylow.affine-group-of-order-pq
 - grp.sylow.nonabelian-order-pq-is-affine
@@ -28,6 +29,9 @@ references:
 - grp.sylow.roots-of-one-mod-q
 - tech.realise-inside-a-concrete-group
 requires:
+- atom: grp.actions.conjugacy-class
+  capability: apply
+  reason: Step 2 uses that a class is the set of all conjugates of an element, and Step 4 that the central elements are those whose class has one element.
 - atom: grp.sylow.order-pq-structure
   capability: apply
   reason: Gives the unique subgroup of order q, the divisibility of q - 1 by p for a non-abelian group, and the orders of the elements inside and outside that subgroup.

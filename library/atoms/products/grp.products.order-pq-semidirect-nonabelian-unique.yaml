@@ -33,6 +33,14 @@ requires:
   reason: Identifies the non-abelian semidirect products of Z/q by Z/p as those with a multiplier of order p modulo q.
 prerequisite_assessment:
   assessor: Fable
+evidence_assessment:
+  value: certified
+  assessor: Sol
+lean:
+  path: lean/Arche/Lessons/Products/OrderPQ.lean
+  declaration: Arche.Lessons.Products.OrderPQ.multiplierProductsIso
+  scope: For primes p and q and units s, t of order p modulo q, proves that the two semidirect products of Z/q by Z/p with these multipliers, written multiplicatively, are isomorphic. The companion uniqueMultiplierPower proves that exactly one k in 1..p-1 has s = t^k, and multiplierReindex builds the isomorphism by changing the acting coordinate by the exponent, through Mathlib's congruence of semidirect products; the formula (y, j) -> (y, kj) is not stated as a separate equation.
+
 relations:
 - relation: specialises
   target: grp.products.unique-nontrivial-action-of-prime

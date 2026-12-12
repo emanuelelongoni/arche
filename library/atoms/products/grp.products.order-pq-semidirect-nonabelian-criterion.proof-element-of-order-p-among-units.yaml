@@ -13,7 +13,7 @@ body: |-
 
   *Part 4.* If $p$ divides $q - 1$, part 3 gives $p - 1$ residues $t$ of order $p$, and for each of them $C_q \rtimes_t C_p$ is non-abelian by part 2. If $p$ does not divide $q - 1$, every homomorphism $\varphi$ is trivial by part 3, and then $\mathbb{Z}/q \rtimes_\varphi \mathbb{Z}/p$ is the direct product $\mathbb{Z}/q \times \mathbb{Z}/p$, the same set with the same multiplication ([[grp.products.semidirect-direct-iff-trivial-action]]). By the Chinese remainder theorem ([[grp.products.crt]], part (b)), $\mathbb{Z}/q \times \mathbb{Z}/p$ is cyclic if and only if $\gcd(p, q) = 1$, that is, if and only if $p \ne q$. $\blacksquare$
 
-  *The remarks after the theorem.* If $p < q$ then $q$ does not divide $p - 1$, because $0 \le p - 1 < q$ and, for $p = 2$, $q \ge 3$ does not divide $1$; so the theorem with the two primes exchanged gives only the direct product. For $p = 2$ and $q$ odd, $t^2 = 1$ in the field $\mathbb{Z}/q$ means $(t - 1)(t + 1) = 0$, so $t = \pm 1$, and $-1 \ne 1$.
+  *The remarks after the theorem.* If $p < q$ then $q$ does not divide $p - 1$, because $0 \le p - 1 < q$ and, for $p = 2$, $q \ge 3$ does not divide $1$; so the theorem with the two primes exchanged gives only the direct product. For $p = 2$ and $q$ odd, $t^2 = 1$ in the field $\mathbb{Z}/q$ means $(t - 1)(t + 1) = 0$, so $t = \pm 1$, and $-1 \ne 1$; the product $C_q \rtimes_{-1} C_2$ is the dihedral group by part 3 of [[grp.products.dihedral-as-semidirect]].
 
   *Where each hypothesis is used.* That $q$ is prime is used to know that the units modulo $q$ form a cyclic group of order $q - 1$; for a composite modulus the number of solutions of $t^p = 1$ is not $\gcd(p, \varphi(n))$ in general (modulo $8$ the congruence $t^2 = 1$ has four solutions). That $p$ is prime is used twice: to conclude that $t \ne 1$ with $t^p = 1$ has order exactly $p$, and to evaluate $\gcd(p, q - 1)$.
 source:
@@ -23,14 +23,19 @@ source:
 proves: grp.products.order-pq-semidirect-nonabelian-criterion
 scope_review: reconciled
 references:
+- grp.products.dihedral-as-semidirect
 - grp.foundations.primitive-root-mod-p
 - grp.homs.aut-of-cyclic
 - grp.homs.homs-from-cyclic
 - grp.products.crt
 - grp.products.semidirect-abelian-iff
 - grp.products.semidirect-direct-iff-trivial-action
+- grp.products.semidirect-product
 - tech.build-a-semidirect-product
 requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Part 1 writes out the product rule of the semidirect product and compares it with the rule for a multiplier.
 - atom: grp.homs.aut-of-cyclic
   capability: apply
   reason: Identifies the automorphisms of Z/q with the multiplications by units, with composition corresponding to multiplication of units.

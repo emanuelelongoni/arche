@@ -11,7 +11,7 @@ body: |-
 
   Apply part 2 of [[grp.products.semidirect-cyclic-acting-group]] with $N = \mathbb{Z}/n$, $H = \mathbb{Z}/m$ with generator $x = 1$, and $\alpha$ the identity: there is an integer $r$ prime to $m$ with $\psi_1^{\,r} = \varphi_1$, that is, $k'^{\,r} \equiv k \pmod n$, and $(y, j) \mapsto (y, rj)$ is an isomorphism $\mathbb{Z}/n \rtimes_\varphi \mathbb{Z}/m \to \mathbb{Z}/n \rtimes_\psi \mathbb{Z}/m$.
 
-  *Any such $r$ works.* Let $r$ be any integer prime to $m$ with $k \equiv k'^{\,r} \pmod n$, and put $\theta(y, j) = (y, rj)$. The map $j \mapsto rj$ is a bijection of $\mathbb{Z}/m$, so $\theta$ is a bijection. In the first group $(y, j)(y', l) = (y + k^j y',\ j + l)$, so $\theta$ of the product is $(y + k^j y',\ rj + rl)$. In the second group $\theta(y, j)\theta(y', l) = (y, rj)(y', rl) = (y + k'^{\,rj} y',\ rj + rl)$. These agree because $k'^{\,rj} \equiv k^j \pmod n$.
+  *Any such $r$ works.* Let $r$ be any integer prime to $m$ with $k \equiv k'^{\,r} \pmod n$, and put $\theta(y, j) = (y, rj)$. The map $j \mapsto rj$ is a bijection of $\mathbb{Z}/m$, so $\theta$ is a bijection. In the first group ([[grp.products.semidirect-product]]) $(y, j)(y', l) = (y + k^j y',\ j + l)$, so $\theta$ of the product is $(y + k^j y',\ rj + rl)$. In the second group $\theta(y, j)\theta(y', l) = (y, rj)(y', rl) = (y + k'^{\,rj} y',\ rj + rl)$. These agree because $k'^{\,rj} \equiv k^j \pmod n$.
 
   *The corollary.* If $(\mathbb{Z}/n)^\times$ is cyclic, it has exactly one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]], part 2). If $k$ and $k'$ have the same order $d$, the subgroups they generate both have order $d$, so they are equal, and the theorem applies. The moduli listed are those for which the group of units is cyclic ([[grp.homs.cyclic-unit-groups]]). Among $n \le 15$: generators of the units are $2$ for $n = 3, 5, 9, 11, 13$, and $3$ for $n = 4, 7, 10, 14$, and $5$ for $n = 6$, while for $n = 1, 2$ the group is trivial; for $n = 8$ and $n = 12$ every unit squares to $1$ and there are four units, and for $n = 15$ the units $4$, $11$, $14$ are three elements of order $2$, so these three groups are not cyclic. $\blacksquare$
 
@@ -27,8 +27,12 @@ references:
 - grp.homs.aut-of-cyclic
 - grp.homs.cyclic-unit-groups
 - grp.products.semidirect-cyclic-acting-group
+- grp.products.semidirect-product
 - tech.change-the-generator
 requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The direct check that every admissible exponent works multiplies pairs by the rule for a multiplier.
 - atom: grp.homs.aut-of-cyclic
   capability: apply
   reason: Identifies the automorphism group of Z/n with the units modulo n, so that equal subgroups of units are equal images of the two actions.

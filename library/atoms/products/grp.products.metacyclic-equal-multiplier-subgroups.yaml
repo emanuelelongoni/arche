@@ -26,6 +26,14 @@ requires:
   reason: The groups compared are the semidirect products of two cyclic groups with a multiplier, defined there together with the condition on the multiplier.
 prerequisite_assessment:
   assessor: Fable
+evidence_assessment:
+  value: certified
+  assessor: Sol
+lean:
+  path: lean/Arche/Lessons/Products/OrderPQ.lean
+  declaration: Arche.Lessons.Products.OrderPQ.equalMultiplierSubgroupsIso
+  scope: For positive n and m and units s, t modulo n whose orders divide m and which generate the same subgroup, proves that the two semidirect products are isomorphic. The companion equalMultiplierSubgroups gives an exponent r prime to m with s = t^r, and multiplierReindex gives the isomorphism for every such natural exponent. The corollary for moduli with a cyclic group of units is not formalised; the replay checks all cases with nm at most 48.
+
 relations:
 - relation: specialises
   target: grp.products.semidirect-cyclic-acting-group

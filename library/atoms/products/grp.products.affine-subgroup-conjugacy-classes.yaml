@@ -40,6 +40,15 @@ requires:
   reason: The classes of translations are indexed by the cosets of U in the group of non-zero residues.
 prerequisite_assessment:
   assessor: Fable
+evidence_assessment:
+  value: replayed
+  assessor: Sol
+  reason: The linked Lean declaration proves which pairs of elements are conjugate, which determines the three families of classes, but not their sizes or their number. Those rest on the replay, which compares the full class sets for every prime q up to 31 and every divisor d of q - 1.
+lean:
+  path: lean/Arche/Lessons/Products/OrderPQ.lean
+  declaration: Arche.Lessons.Products.OrderPQ.affineConjugate_iff
+  scope: For a prime q and any subgroup U of the units modulo q, in the semidirect product of Z/q by U, proves that (b, c) and (b', c') are conjugate exactly when c = c' and, if c = 1, b' = u b for some u in U. This is membership in the three families of classes. The sizes of the classes, their number and the class equation are not formalised.
+
 relations:
 - relation: generalises
   target: grp.products.finite-affine-conjugacy-classes

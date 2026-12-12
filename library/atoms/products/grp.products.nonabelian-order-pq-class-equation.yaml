@@ -39,6 +39,10 @@ requires:
   reason: Supplies the unique subgroup Q of order q named in the statement and the divisibility of q - 1 by p.
 prerequisite_assessment:
   assessor: Fable
+evidence_assessment:
+  value: replayed
+  assessor: Sol
+  reason: Not formalised. A certificate needs the isomorphism of an arbitrary non-abelian group of order pq with the affine model and the transport of class counts along it, which the pinned Lean file does not contain. The replay checks the class sizes for every pair with pq at most 120, together with the count of two groups of each such order in the small groups library.
 relations:
 - relation: specialises
   target: grp.products.affine-subgroup-conjugacy-classes

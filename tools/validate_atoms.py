@@ -20,6 +20,36 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+class UniqueKeyLoader(getattr(yaml, "CSafeLoader", yaml.SafeLoader)):
+    """A safe YAML loader that refuses a mapping with a repeated key.
+
+    PyYAML keeps the last copy of a repeated key without complaint, so a rewrite that
+    leaves the old field beside the new one would otherwise pass unnoticed.
+    """
+
+    def construct_mapping(self, node, deep=False):
+        seen = set()
+        for key_node, _ in node.value:
+            if key_node.tag == "tag:yaml.org,2002:merge":
+                continue
+            key = self.construct_object(key_node, deep=True)
+            if key in seen:
+                raise yaml.constructor.ConstructorError(
+                    None, None, f"duplicated key {key!r}", key_node.start_mark)
+            seen.add(key)
+        return super().construct_mapping(node, deep)
+
+
+def read_atom(path):
+    """Load one atom file, rejecting a duplicated mapping key at any level."""
+    try:
+        return yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+    except yaml.constructor.ConstructorError as error:
+        if not str(error.problem).startswith("duplicated key"):
+            raise
+        raise ValueError(f"{path}: {error.problem} at line {error.problem_mark.line + 1}") from error
+
+
 # Kinds whose prerequisites are assessed. Objects, representations, constructions
 # and explanations are not counted.
 ASSESSED_KINDS = ("definition", "statement", "proof", "example", "witness", "refuted-claim",
@@ -36,6 +66,7 @@ COMPLETENESS = (
     ("replayed", "Replayed"),
     ("not-formalised", "Not formalised"),
     ("not-machine-checkable", "Not machine-checkable"),
+    ("uncertified-proofs", "Proofs without a Lean certificate"),
     ("minimality", "Counterexamples with minimality undecided"),
     ("technique-links", "Unresolved technique links"),
     ("proposals", "Open technique proposals"),
@@ -124,6 +155,8 @@ def completeness(catalog, status, missing, pending_techniques, proposals):
             kinds[atom["cluster"]][atom["kind"]] += 1
         if atom["kind"] == "statement":
             row[atom.get("evidence_assessment", {}).get("value", "evidence")] += 1
+        if atom["kind"] == "proof" and "lean" not in atom:
+            row["uncertified-proofs"] += 1
         if "Least order or scope" in atom["body"]:
             row["minimality"] += undecided_minimality(atom["body"])
     for technique, _, _ in pending_techniques:
@@ -168,7 +201,7 @@ def check(emit_lean_checks=False, report=False):
     validator = Draft202012Validator(read_json(SCHEMA))
     catalog = {}
     for path in sorted((LIB / "atoms").glob("*/*.yaml")):
-        atom = yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+        atom = read_atom(path)
         validator.validate(atom)
         key = atom["id"]
         if key in catalog or path.stem != key or atom["cluster"] != path.parent.name:

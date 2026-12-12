@@ -28,11 +28,11 @@ prerequisite_assessment:
   assessor: Fable
 evidence_assessment:
   value: certified
-  assessor: Sol
+  assessor: Astra
 lean:
   path: lean/Arche/Lessons/Products/OrderPQ.lean
-  declaration: Arche.Lessons.Products.OrderPQ.equalMultiplierSubgroupsIso
-  scope: For positive n and m and units s, t modulo n whose orders divide m and which generate the same subgroup, proves that the two semidirect products are isomorphic. The companion equalMultiplierSubgroups gives an exponent r prime to m with s = t^r, and multiplierReindex gives the isomorphism for every such natural exponent. The corollary for moduli with a cyclic group of units is not formalised; the replay checks all cases with nm at most 48.
+  declaration: Arche.Lessons.Products.OrderPQ.applyTheCyclicActingGroupCriterion
+  scope: 'For positive n and m and units s, t modulo n whose orders divide m: if s and t generate the same subgroup there is r prime to m with s = t^r, and for every natural r prime to m with s = t^r the map (y, j) ↦ (y, rj) is an isomorphism between the two semidirect products, with the factors written multiplicatively. Also the corollary: when the units modulo n form a cyclic group, equal orders suffice; and for 1 ≤ n ≤ 15 the units are cyclic exactly when n is not 8, 12 or 15. The general list of moduli with cyclic units is Mathlib''s ZMod.isCyclic_units_iff and is not restated. The multipliers are units and the exponents natural numbers.'
 
 relations:
 - relation: specialises

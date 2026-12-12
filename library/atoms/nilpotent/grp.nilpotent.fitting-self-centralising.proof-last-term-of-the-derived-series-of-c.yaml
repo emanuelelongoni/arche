@@ -6,17 +6,27 @@ proves: grp.nilpotent.fitting-self-centralising
 body: |-
   **Proof B: the last term of the derived series of $C$ outside $F$.**
 
-  *Idea.* Go down the derived series of $C = C_G(F)$ and stop at the last term $D$ that is not inside $F$. Its derived subgroup lies in $F$, which $D$ centralises; so $D$ has class at most $2$ and must lie in $F$ after all.
+  *Idea.* Go down the derived series of $C = C_G(F)$ and stop at the last term $D$ that is not inside $F$. Its derived subgroup $D'$ lies in $F$, and $D$ commutes with all of $F$; so $D'$ is central in $D$, which makes $D$ nilpotent of class at most $2$. A nilpotent normal subgroup lies in $F$, so $D$ lies in $F$ after all.
 
-  Let $G$ be any group, finite or infinite, write $F = F(G)$ and $C = C_G(F)$, and suppose that $C$ is solvable. When $G$ is solvable this holds, because subgroups of solvable groups are solvable (part 1 of [[grp.solvable.closure-properties]]). The subgroup $F$ is normal in $G$ ([[grp.nilpotent.fitting-subgroup-characteristic]]), so $C$ is normal in $G$ ([[grp.cosets.centraliser-normal-in-normaliser]]).
+  *Notation and setting.* Let $G$ be any group, finite or infinite; write $F = F(G)$ and $C = C_G(F)$, and suppose that $C$ is solvable. When $G$ is solvable this holds, because subgroups of solvable groups are solvable (part 1 of [[grp.solvable.closure-properties]]). For a group $D$, $D' = [D, D]$ is its derived subgroup, and $C^{(0)} = C$, $C^{(i+1)} = (C^{(i)})'$ are the terms of the derived series of $C$ ([[grp.solvable.derived-series]]). Of $F$ the proof uses two properties: it is normal in $G$ ([[grp.nilpotent.fitting-subgroup-characteristic]]), and it contains every nilpotent normal subgroup of $G$ ([[grp.nilpotent.fitting-subgroup-definition]]).
 
-  Let $C = C^{(0)} \ge C^{(1)} \ge \cdots \ge C^{(n)} = 1$ be the derived series of $C$ ([[grp.solvable.derived-series]]); it reaches $1$ because $C$ is solvable ([[grp.solvable.solvable-group]]). Each $C^{(i)}$ is characteristic in $C$ (part 3 of [[grp.solvable.derived-series-functorial]]), and $C$ is normal in $G$, so each $C^{(i)}$ is normal in $G$ ([[grp.homs.characteristic-in-normal]]).
+  **Step 1 (the derived series of $C$ reaches $1$, and its terms are normal in $G$).** Since $F$ is normal in $G$, its centraliser $C$ is normal in $G$ ([[grp.cosets.centraliser-normal-in-normaliser]], with $N_G(F) = G$). Since $C$ is solvable, its derived series reaches the trivial subgroup: $C^{(n)} = 1$ for some $n$ ([[grp.solvable.solvable-group]]). Each $C^{(i)}$ is characteristic in $C$ (part 3 of [[grp.solvable.derived-series-functorial]]), and $C$ is normal in $G$, so each $C^{(i)}$ is normal in $G$ ([[grp.homs.characteristic-in-normal]]).
 
-  Suppose, for a contradiction, that $C \not\le F$. Then $C^{(0)} \not\le F$, while $C^{(n)} = 1 \le F$. Let $k$ be the largest index with $C^{(k)} \not\le F$; so $k < n$ and $C^{(k+1)} \le F$. Put $D = C^{(k)}$. Then $D' = C^{(k+1)} \le F$. Every element of $D$ lies in $C$ and so commutes with every element of $F$, in particular with every element of $D'$. Hence $D' \le Z(D)$. The quotient $D/D'$ is abelian ([[grp.solvable.abelian-quotient-criterion]]), so nilpotent of class at most $1$ ([[grp.nilpotent.nilpotent-group]]); by part 1 of [[grp.nilpotent.central-quotient-criterion]], $D$ is nilpotent, of class at most $2$.
+  **Step 2 (choose the last term outside $F$).** Suppose, for a contradiction, that $C \not\le F$. Some term of the series lies in $F$, for instance $C^{(n)} = 1$. Let $m$ be the least index with $C^{(m)} \le F$. Then $m \ge 1$, because $C^{(0)} = C \not\le F$. Put $k = m - 1$ and $D = C^{(k)}$. By the choice of $m$,
 
-  So $D$ is a nilpotent normal subgroup of $G$, and $D \le F$ by the definition of $F$ ([[grp.nilpotent.fitting-subgroup-definition]]). This contradicts the choice of $k$. So $C \le F$. $\blacksquare$
+  $$D \not\le F \qquad \text{and} \qquad D' = C^{(k+1)} = C^{(m)} \le F .$$
 
-  *Where the hypotheses are used.* Solvability is used once, to make the derived series of $C$ reach $1$; only $C$ needs to be solvable. Finiteness is not used, and neither is the nilpotency of $F$.
+  **Step 3 (the core step: $D$ is nilpotent of class at most $2$).** Every element of $D$ lies in $C$, so it commutes with every element of $F$. By Step 2, $D' \le F$. Hence every element of $D$ commutes with every element of $D'$; as $D' \le D$, this says
+
+  $$D' \le Z(D) .$$
+
+  Now the quotient $D/D'$ is abelian ([[grp.solvable.abelian-quotient-criterion]]), so it is nilpotent of class at most $1$ ([[grp.nilpotent.nilpotent-group]]), and $D'$ is a central subgroup of $D$; by part 1 of [[grp.nilpotent.central-quotient-criterion]], $D$ is nilpotent, of class at most $2$. In terms of the lower central series this is the computation $\gamma_2(D) = [D, D] = D'$ and $\gamma_3(D) = [D', D] = 1$, the last because $D'$ is central in $D$.
+
+  Notice what made this work: $D$ centralises $F$, and its derived subgroup has already fallen into $F$. Neither fact alone would give $D' \le Z(D)$.
+
+  **Step 4 ($D$ is absorbed by $F$).** By Step 1, $D$ is normal in $G$, and by Step 3 it is nilpotent. So $D \le F$, because $F$ contains every nilpotent normal subgroup of $G$. This contradicts $D \not\le F$ from Step 2. So $C \le F$. $\blacksquare$
+
+  *Where each hypothesis is used.* Solvability is used once, in Step 1, to make the derived series of $C$ reach $1$, which in Step 2 guarantees that some term lies in $F$; only $C$ needs to be solvable. Finiteness is not used, and neither is the nilpotency of $F$: the proof uses only that $F$ is normal (Step 1) and contains every nilpotent normal subgroup (Step 4).
 source:
   path: library/migration/source/blueprint/grp.nilpotent.yaml
   first: 586
@@ -67,6 +77,31 @@ requires:
 - atom: grp.nilpotent.fitting-subgroup-definition
   capability: apply
   reason: F contains every nilpotent normal subgroup of G, here D.
+steps:
+- id: series
+  inputs:
+  - C = C_G(F) is solvable and normal in G
+  output: The derived series of C ends at 1 and all its terms are normal in G.
+- id: last-outside
+  inputs:
+  - the assumption that C is not contained in F
+  - some term of the derived series of C lies in F
+  output: The least index m with C^(m) inside F is at least 1; D = C^(m−1) is not inside F and D' = C^(m) is inside F.
+  after:
+  - series
+  technique: tech.choose-an-extremal-object
+- id: class-two
+  inputs:
+  - D centralises F
+  output: 'Core step: D'' <= Z(D), so D is nilpotent of class at most 2.'
+  after:
+  - last-outside
+- id: absorb
+  inputs:
+  - F contains every nilpotent normal subgroup of G
+  output: D <= F, a contradiction.
+  after:
+  - class-two
 prerequisite_assessment:
   assessor: Fable
 steps:

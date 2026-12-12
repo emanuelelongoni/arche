@@ -34,11 +34,11 @@ prerequisite_assessment:
   assessor: Fable
 evidence_assessment:
   value: certified
-  assessor: Sol
+  assessor: Astra
 lean:
   path: lean/Arche/Lessons/Products/OrderPQ.lean
-  declaration: Arche.Lessons.Products.OrderPQ.existsNoncommutativeProduct_iff
-  scope: For primes p and q, with Z/q and Z/p written multiplicatively, proves that some homomorphism from Z/p to the automorphisms of Z/q has a semidirect product with two non-commuting elements exactly when p divides q - 1 (parts 2 to 4, the existence conclusion). Companion declarations in the same file prove that a unit of order p modulo q exists exactly when p divides q - 1, that a non-trivial action exists exactly then, and that a semidirect product of two commutative groups is commutative exactly when the action is trivial. The count of p - 1 non-trivial actions and the cyclic or non-cyclic direct product of part 4 are not formalised; the replay checks them for primes up to 23.
+  declaration: Arche.Lessons.Products.OrderPQ.elementOfOrderPAmongUnits
+  scope: 'Proves all four numbered parts for primes p and q, with Z/q and Z/p written multiplicatively: the correspondence between actions and units t with t^p = 1, with the formula at every residue and the product rule in coordinates; that the product is commutative exactly when the action is trivial; that t^p = 1 has gcd(p, q - 1) solutions, so that there are p - 1 non-trivial actions when p divides q - 1 and none otherwise; and the two cases, with the direct product of order pq cyclic exactly when p ≠ q. The remarks after the theorem (p < q, the dihedral case p = 2) are not formalised. The earlier declaration existsNoncommutativeProduct_iff in the same file proves the existence conclusion through Cauchy''s theorem.'
 
 relations:
 - relation: same-idea-as

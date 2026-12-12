@@ -19,3 +19,18 @@ references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
 - grp.products.direct-product
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group is a direct product, multiplied entry by entry.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Gives the sizes of the three product sets.
+prerequisite_assessment:
+  assessor: Fable

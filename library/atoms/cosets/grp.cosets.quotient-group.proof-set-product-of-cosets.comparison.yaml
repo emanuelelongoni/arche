@@ -19,3 +19,12 @@ source_proof_group:
 references:
 - grp.cosets.compatible-partition
 - grp.cosets.normal-subgroup
+requires:
+- atom: grp.cosets.quotient-group.proof-axioms-descend
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.quotient-group.proof-set-product-of-cosets
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

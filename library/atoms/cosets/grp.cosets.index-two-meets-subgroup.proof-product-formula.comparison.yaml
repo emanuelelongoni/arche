@@ -19,3 +19,15 @@ source_proof_group:
 - grp.cosets.index-two-meets-subgroup.proof-product-formula
 references:
 - grp.cosets.product-formula
+requires:
+- atom: grp.cosets.index-two-meets-subgroup.proof-inject-cosets
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.index-two-meets-subgroup.proof-restrict-the-parity-map
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.index-two-meets-subgroup.proof-product-formula
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

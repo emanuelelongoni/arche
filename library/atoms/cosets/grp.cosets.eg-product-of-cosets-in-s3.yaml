@@ -13,3 +13,18 @@ source:
   first: 375
   last: 381
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Condition 7 is tested on a subgroup that is not normal.
+- atom: grp.cosets.eg-normal-subgroups
+  capability: apply
+  reason: A_3 is normal in S_3.
+prerequisite_assessment:
+  assessor: Fable

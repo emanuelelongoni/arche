@@ -23,3 +23,27 @@ references:
 - grp.cosets.quotient-by-centre-cyclic
 - grp.linear.unitriangular-group
 - grp.zoo.heisenberg-p
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: U is the group defined there, of order p^3.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The example computes a centre.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The example computes the quotient by the centre.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group is a direct product, multiplied entry by entry.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: A conclusion is that two groups are, or are not, isomorphic.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: The quotient by the centre is not cyclic.
+- atom: grp.cosets.central-quotient-not-prime
+  capability: apply
+  reason: The index of the centre is not prime.
+prerequisite_assessment:
+  assessor: Fable

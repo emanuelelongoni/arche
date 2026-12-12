@@ -12,3 +12,15 @@ source:
   last: 446
 refutes: grp.cosets.false-conjugate-in-subgroup
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: A conjugate of a cycle is found by relabelling its entries.
+prerequisite_assessment:
+  assessor: Fable

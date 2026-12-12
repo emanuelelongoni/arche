@@ -43,3 +43,22 @@ source:
   last: 141
 references:
 - grp.zoo.dn
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: D_4, given here by permutations of the corners of a square, is a group of permutations under
+    composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Uses D_n with the rotation r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Both cases list the conjugates of an element.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The answer sorts the elements by cosets of a subgroup.
+prerequisite_assessment:
+  assessor: Fable

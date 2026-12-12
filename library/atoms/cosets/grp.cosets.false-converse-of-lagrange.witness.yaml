@@ -15,3 +15,22 @@ references:
 - grp.cosets.coset-equality
 - grp.cosets.lagrange
 - grp.permutations.a4-no-subgroup-of-order-6
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: 'Uses A_4 as the twelve even permutations of four points: the identity, three double transpositions
+    and eight 3-cycles.'
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: A_4 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup of order 6 in A_4 would have two left cosets.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Decides that the cosets H, cH and c^2 H are pairwise distinct.
+prerequisite_assessment:
+  assessor: Fable

@@ -13,3 +13,15 @@ source:
 refutes: grp.cosets.false-factorisation-needs-normal-factor
 references:
 - grp.cosets.factorisation-criterion
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_4 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.eg-factorisations-of-s4
+  capability: apply
+  reason: Defines D and S and shows S_4 = DS.
+prerequisite_assessment:
+  assessor: Fable

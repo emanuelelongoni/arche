@@ -15,3 +15,15 @@ source:
   last: 332
 references:
 - grp.cosets.intersection-of-cosets
+requires:
+- atom: grp.cosets.intersection-of-cosets
+  capability: apply
+  reason: Part 3 decides when two cosets meet and describes their intersection.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups used are the sets nZ of multiples in the integers under addition.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Gives intersections and sums of the subgroups mZ and nZ as lcm and gcd.
+prerequisite_assessment:
+  assessor: Fable

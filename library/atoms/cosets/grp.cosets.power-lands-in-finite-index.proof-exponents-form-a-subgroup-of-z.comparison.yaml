@@ -24,3 +24,12 @@ source_proof_group:
 - grp.cosets.power-lands-in-finite-index.proof-exponents-form-a-subgroup-of-z
 references:
 - grp.cosets.false-index-power-lands
+requires:
+- atom: grp.cosets.power-lands-in-finite-index.proof-pigeonhole-on-cosets
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.power-lands-in-finite-index.proof-exponents-form-a-subgroup-of-z
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

@@ -16,3 +16,12 @@ relations:
   target: grp.cosets.index-two-normal
   reason: With three cosets the complement of H is the union of two cosets, so gH and Hg both lie in it
     without being equal; S_3 with a subgroup of order 2 is the witness.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that the subgroup has index 3.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion is that it is normal.
+prerequisite_assessment:
+  assessor: Fable

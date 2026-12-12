@@ -1,0 +1,30 @@
+id: grp.linear.quaternion-subgroup-of-sl2
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Proposition (a quaternion subgroup of $SL_2(F)$).** Let $F$ be a field and let $x, y \in F$ satisfy $x^2 + y^2 = -1$. Put
+
+  $$w = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \qquad b = \begin{pmatrix} x & y \\ y & -x \end{pmatrix}.$$
+
+  1. $w$ and $b$ lie in $SL_2(F)$, and $w^2 = b^2 = -I$ and $bw = -wb$.
+  2. $H = \lbrace \pm I, \pm w, \pm b, \pm wb \rbrace$ is a subgroup of $SL_2(F)$.
+  3. If $1 \ne -1$ in $F$, then $H$ has $8$ elements, it is not abelian, and $H \cong Q_8$ by an isomorphism sending $w$ to $i$ and $b$ to $j$.
+  4. If $F$ is finite, such $x$ and $y$ exist. So for every odd prime power $q$ the group $SL_2(\mathbb{F}_q)$ has a subgroup isomorphic to $Q_8$.
+
+  The hypothesis that $-1$ is a sum of two squares cannot be dropped for infinite fields: it fails in $\mathbb{R}$ and in $\mathbb{Q}$. If $-1 = i^2$ is a square in $F$, one may take $x = i$ and $y = 0$, and then $b = \operatorname{diag}(i, -i)$ and $H$ is the group of matrices of [[grp.zoo.q8]] read in $F$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 501
+  last: 501
+references:
+- grp.zoo.q8
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The subgroup is built inside the group of matrices of determinant 1.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part 3 identifies the subgroup with the quaternion group defined there.
+prerequisite_assessment:
+  assessor: Fable

@@ -13,3 +13,15 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centres are asked for.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The first group is GL_2(F).
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The second group is SL_2(F).
+prerequisite_assessment:
+  assessor: Fable

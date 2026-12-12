@@ -19,3 +19,12 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim concludes that N is normal.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: G and N are given by generators.
+prerequisite_assessment:
+  assessor: Fable

@@ -16,3 +16,18 @@ task:
 references:
 - grp.classification.order-8
 - grp.classification.order-up-to-7
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The question is which groups are G/Z(G).
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The question is which groups are G/Z(G).
+- atom: grp.classification.order-up-to-7
+  capability: read
+  reason: The list of groups of order at most 7 is cited.
+- atom: grp.classification.order-8
+  capability: read
+  reason: The list of groups of order 8 is cited.
+prerequisite_assessment:
+  assessor: Fable

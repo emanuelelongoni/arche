@@ -17,3 +17,30 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Permuting subgroups are defined by HK = KH.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: Part (b) is an identity between joins.
+- atom: grp.zoo.d4
+  capability: read
+  reason: One of the five groups.
+- atom: grp.zoo.q8
+  capability: read
+  reason: One of the five groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Two of the five groups are direct products.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups C_8, C_4 and C_2 are cyclic.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+prerequisite_assessment:
+  assessor: Fable

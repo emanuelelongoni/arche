@@ -14,3 +14,18 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The addition table of the quotient is asked for.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The group is Z/12.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Orders of cosets are asked for.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The last question is whether the quotient is cyclic.
+prerequisite_assessment:
+  assessor: Fable

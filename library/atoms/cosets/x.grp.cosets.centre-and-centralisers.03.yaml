@@ -17,3 +17,12 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centre is asked for.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The group consists of invertible matrices over a field under matrix multiplication.
+prerequisite_assessment:
+  assessor: Fable

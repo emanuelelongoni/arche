@@ -14,3 +14,15 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: N and M are normal.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: '|NM| is computed.'
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) concludes that G is cyclic.
+prerequisite_assessment:
+  assessor: Fable

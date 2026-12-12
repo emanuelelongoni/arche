@@ -1,0 +1,53 @@
+id: grp.linear.eg-quaternions-of-half-quarter-and-third-turns
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (quaternions for a half turn, a quarter turn and a third of a turn).** By part 3 of [[grp.linear.su2-covers-so3]] the unit quaternion $\cos t + \sin t\, u$ acts on $\mathbb{R}^3$ as the rotation about $u$ by $2t$. The order of the quaternion and the order of the rotation therefore differ by a factor of $2$ whenever the quaternion has even order.
+
+  | Quaternion $q$ | $t$ and $u$ | Order of $q$ | Rotation $\pi(q)$ | Order of $\pi(q)$ |
+  |---|---|---|---|---|
+  | $-1$ | $t = \pi$, any $u$ | $2$ | the identity | $1$ |
+  | $i$ | $t = \pi/2$, $u = e_1$ | $4$ | half turn about $e_1$: $\operatorname{diag}(1, -1, -1)$ | $2$ |
+  | $\tfrac{1}{\sqrt 2}(1 + i)$ | $t = \pi/4$, $u = e_1$ | $8$ | quarter turn about $e_1$: $e_2 \mapsto e_3 \mapsto -e_2$ | $4$ |
+  | $\omega = \tfrac12(1 + i + j + k)$ | $t = \pi/3$, $u = \tfrac{1}{\sqrt 3}(1,1,1)$ | $6$ | a third of a turn about $(1,1,1)$: $e_1 \mapsto e_2 \mapsto e_3 \mapsto e_1$ | $3$ |
+  | $\omega^2 = \tfrac12(-1 + i + j + k)$ | $t = 2\pi/3$, same $u$ | $3$ | two thirds of a turn about $(1,1,1)$ | $3$ |
+
+  The orders of the quaternions come from the power rule $(\cos t + \sin t\, u)^n = \cos nt + \sin nt\, u$ (part 7 of [[grp.linear.quaternions]]): the order is the least $n \ge 1$ with $nt \in 2\pi\mathbb{Z}$. If $q$ has even order $2m$, then $q^m$ has order $2$, so $q^m = -1$ (part 8 there) and $\pi(q)^m = I$; no smaller power of $\pi(q)$ is $I$, because $\pi(q)^l = I$ means $q^l = \pm 1$. So $\pi(q)$ has order $m$. If $q$ has odd order, no power of $q$ is $-1$ and $\pi(q)$ has the same order as $q$. For $\omega$: its real part is $\tfrac12 = \cos\tfrac{\pi}{3}$ and its vector part $\tfrac12(1,1,1)$ has length $\tfrac{\sqrt 3}{2} = \sin\tfrac{\pi}{3}$.
+
+  *The pair $i$ and $\tfrac{1}{\sqrt 2}(1 + i)$.* The quaternion $i$ has order $4$ and acts as a half turn; the quaternion that acts as the quarter turn about the same axis is $\tfrac{1}{\sqrt 2}(1 + i)$, of order $8$, and its square is $\tfrac12(1 + i)^2 = \tfrac12(1 + 2i - 1) = i$.
+
+  *Composing rotations by multiplying quaternions.* Let $p = \tfrac{1}{\sqrt 2}(1 + i)$ and $q = \tfrac{1}{\sqrt 2}(1 + j)$, the quaternions of the quarter turns about $e_1$ and about $e_2$. Then
+
+  $$pq = \tfrac12(1 + i)(1 + j) = \tfrac12(1 + i + j + ij) = \tfrac12(1 + i + j + k) = \omega .$$
+
+  Since $\pi(pq) = \pi(p)\pi(q)$, the quarter turn about $e_2$ followed by the quarter turn about $e_1$ is a third of a turn about $(1,1,1)$. Check on the basis: $\pi(q)$ sends $e_3 \mapsto e_1 \mapsto -e_3$ and fixes $e_2$, and $\pi(p)$ sends $e_2 \mapsto e_3 \mapsto -e_2$ and fixes $e_1$; so the composite sends $e_1 \mapsto -e_3 \mapsto e_2$, $\ e_2 \mapsto e_2 \mapsto e_3$ and $e_3 \mapsto e_1 \mapsto e_1$. In the other order, $qp = \tfrac12(1 + i + j - k)$, a third of a turn about $(1, 1, -1)$: the two quarter turns do not commute.
+
+  *Non-example: the map is not injective.* The rotation by $\theta$ about $u$ is $\pi(q_\theta)$ with $q_\theta = \cos\tfrac{\theta}{2} + \sin\tfrac{\theta}{2}\, u$. As $\theta$ runs from $0$ to $2\pi$ the rotation returns to the identity, and the quaternion runs from $1$ to $-1$, not back to $1$. A rotation other than the identity determines its axis and angle only up to replacing $(u, \theta)$ by $(-u, -\theta)$ and changing $\theta$ by multiples of $2\pi$ (part 4 of [[grp.linear.euler-rotation-theorem]]), and the identity is the rotation by $0$ about every axis; replacing $\theta$ by $\theta + 2\pi$ changes $q_\theta$ to $-q_\theta$. So a rotation determines its quaternion up to sign and no better, which is part 5 of the theorem.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 776
+  last: 781
+references:
+- grp.linear.euler-rotation-theorem
+- grp.linear.quaternions
+- grp.linear.su2-covers-so3
+requires:
+- atom: grp.linear.su2-covers-so3
+  capability: apply
+  reason: Each row uses the formula for the rotation given by cos t + sin t u, and the composition of rotations uses that the map is a homomorphism with kernel {1, -1}.
+- atom: grp.linear.quaternions
+  capability: apply
+  reason: The orders of the quaternions come from the power rule in polar form, and the products are computed with the rules for i, j, k.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The table compares the order of each quaternion with the order of its rotation.
+- atom: grp.linear.euler-rotation-theorem
+  capability: read
+  reason: The last paragraph quotes that a rotation other than the identity determines its axis and angle up to a common sign.
+relations:
+- relation: illuminates
+  target: grp.linear.su2-covers-so3
+  reason: The table shows the doubling of the angle on five quaternions, and the last paragraph follows the two preimages q and -q of one rotation as the angle grows by a full turn.
+prerequisite_assessment:
+  assessor: Fable

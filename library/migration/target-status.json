@@ -1399,10 +1399,14 @@
     ]
   },
   "grp.linear.su2-covers-so3": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/groups/linear/plan.yaml",
-    "description": "grp.linear.su2-covers-so3"
+    "description": "conjugation x -> q x q^(-1) on the pure quaternions is a surjective homomorphism from the unit quaternions, identified with SU(2), to SO(3) with kernel {1, -1}; cos t + u sin t acts as the rotation by 2t about the unit vector u; SO(3) is SU(2) modulo its centre",
+    "successors": [
+      "grp.linear.su2-covers-so3",
+      "grp.linear.quaternions"
+    ]
   },
   "grp.permutations.false-transitive-is-primitive": {
     "state": "resolved",
@@ -1686,10 +1690,14 @@
     "document": "migration/lessons/groups/extensions/06-transfer.json"
   },
   "grp.linear.finite-subgroups-of-su2": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "no subgroup of SU(2) maps isomorphically onto SO(3); a finite subgroup of SU(2) is cyclic of odd order or the full preimage of a finite subgroup of SO(3): cyclic of even order, dicyclic, binary tetrahedral (order 24, isomorphic to SL_2(F_3)), binary octahedral (order 48) or binary icosahedral (order 120, isomorphic to SL_2(F_5))"
+    "description": "no subgroup of SU(2) maps isomorphically onto SO(3); a finite subgroup of SU(2) is cyclic of odd order or the full preimage of a finite subgroup of SO(3): cyclic of even order, dicyclic, binary tetrahedral (order 24, isomorphic to SL_2(F_3)), binary octahedral (order 48) or binary icosahedral (order 120, isomorphic to SL_2(F_5)). Residual, not written: the isomorphism of the binary icosahedral group with SL_2(F_5); the successors prove the classification up to conjugacy, that no subgroup of SU(2) is isomorphic to SO(3), and that the binary tetrahedral group is isomorphic to SL_2(F_3)",
+    "successors": [
+      "grp.linear.finite-subgroups-of-su2",
+      "grp.linear.binary-tetrahedral-group-is-sl2-f3"
+    ]
   },
   "lesson.grp.extensions.split-extensions": {
     "state": "source-document",

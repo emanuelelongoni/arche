@@ -3,17 +3,33 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  *Idea.* Every element order divides $q^2 - 1$ or $p(q-1)$, hence divides $p(q^2 - 1)$; and the two orders $q^2 - 1$ and $p$ both occur and are coprime.
+  **Proof that the exponent of $GL_2(\mathbb{F}_q)$ is $p(q^2 - 1)$: two orders with coprime parts.**
 
-  Write $G = GL_2(\mathbb{F}_q)$. By part 3 of [[grp.foundations.exponent-and-element-orders]], $\exp(G)$ is the least common multiple of the orders of the elements of $G$.
+  *Idea.* The exponent of a finite group is the least common multiple of the orders of its elements. Every order divides $q^2 - 1$ or $p(q - 1)$, and both of these divide $p(q^2 - 1)$: that bounds the exponent from above. From below, the group has an element of order $q^2 - 1$ and an element of order $p$, and since these two numbers are coprime, their least common multiple is their product.
 
-  *Upper bound.* By [[grp.linear.element-order-in-gl2-by-eigenvalues]] the order of every element divides $q^2 - 1$ or $p(q - 1)$. Both divide $p(q^2 - 1)$. So $\exp(G)$ divides $p(q^2 - 1)$.
+  *Notation.* $q$ is a power of the prime $p$ and $G = GL_2(\mathbb{F}_q)$. The *exponent* $\exp(G)$ is the least $m \ge 1$ with $x^m = I$ for all $x \in G$. For integers, $u \mid v$ means that $u$ divides $v$.
 
-  *Lower bound.* By parts 3 and 4 of [[grp.linear.nonsplit-torus-of-gl2]] there is $g \in G$ whose centraliser is cyclic of order $q^2 - 1$; a generator of it has order $q^2 - 1$. The matrix $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ is not scalar and has characteristic polynomial $(x - 1)^2$, so it has order $p$ by case 3 of [[grp.linear.element-order-in-gl2-by-eigenvalues]]. So $\exp(G)$ is a multiple of $q^2 - 1$ and of $p$. These are coprime, because $p$ divides $q^2$. So $\exp(G)$ is a multiple of $p(q^2 - 1)$.
+  **Step 1 (the exponent is a least common multiple).** By part 3 of [[grp.foundations.exponent-and-element-orders]], $\exp(G)$ is the least common multiple of the orders of the elements of $G$. Two consequences are used: the order of every element divides $\exp(G)$; and if a number $m$ is a multiple of the order of every element, then $\exp(G) \mid m$.
 
-  Hence $\exp(G) = p(q^2 - 1)$.
+  **Step 2 (upper bound: $\exp(G) \mid p(q^2 - 1)$).** By [[grp.linear.element-order-in-gl2-by-eigenvalues]], the order of every $x \in G$ divides $q^2 - 1$ or $p(q - 1)$. Both numbers divide $p(q^2 - 1)$: the first evidently, the second because $q^2 - 1 = (q - 1)(q + 1)$. So $p(q^2 - 1)$ is a multiple of every element order, and $\exp(G) \mid p(q^2 - 1)$ by Step 1.
 
-  *No element has this order.* The number $p(q^2 - 1)$ is larger than $q^2 - 1$ and larger than $p(q-1)$, so it divides neither, and by [[grp.linear.element-order-in-gl2-by-eigenvalues]] it is not the order of an element. $\blacksquare$
+  **Step 3 (an element of order $q^2 - 1$).** By part 4 of [[grp.linear.nonsplit-torus-of-gl2]] there is $g \in G$ with no eigenvalue in $\mathbb{F}_q$, and by part 3 its centraliser in $G$ is a cyclic group of order $q^2 - 1$. A generator $c$ of this cyclic group is an element of $G$ of order $q^2 - 1$.
+
+  **Step 4 (an element of order $p$).** Let $u = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$. It is not scalar, its trace is $2$ and its determinant is $1$, so $\chi_u = x^2 - 2x + 1 = (x - 1)^2$. By case 3 of [[grp.linear.element-order-in-gl2-by-eigenvalues]] with $a = 1$, $|u| = p \cdot |1| = p$. (Directly: $u^k = \begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix}$, which is $I$ exactly when $k = 0$ in $\mathbb{F}_q$, that is, when $p \mid k$.)
+
+  **Step 5 (the core step, lower bound: $p(q^2 - 1) \mid \exp(G)$).** By Step 1 the orders of $c$ and $u$ divide the exponent:
+
+  $$q^2 - 1 \mid \exp(G), \qquad p \mid \exp(G) .$$
+
+  The numbers $p$ and $q^2 - 1$ are coprime: $p$ is prime and divides $q^2$, so it does not divide $q^2 - 1$. When two coprime numbers both divide a number, so does their product. (Write $\exp(G) = (q^2 - 1)\, e$; then $p$ divides $(q^2 - 1)\, e$ and not $q^2 - 1$, so the prime $p$ divides $e$.) Hence $p(q^2 - 1) \mid \exp(G)$.
+
+  It matters that the two orders are coprime: from elements of orders $q^2 - 1$ and $q - 1$, say, one would learn nothing more than from the first alone.
+
+  **Step 6 (the exponent).** By Steps 2 and 5 the positive integers $\exp(G)$ and $p(q^2 - 1)$ divide each other, so $\exp(G) = p(q^2 - 1)$.
+
+  **Step 7 (no element has this order).** Suppose $x \in G$ had order $p(q^2 - 1)$. By [[grp.linear.element-order-in-gl2-by-eigenvalues]] its order divides $q^2 - 1$ or $p(q - 1)$. But $p(q^2 - 1)$ is larger than $q^2 - 1$, because $p \ge 2$, and larger than $p(q - 1)$, because $q + 1 \ge 2$; and a positive number does not divide a smaller positive number. So there is no such $x$: the exponent is not the order of an element. $\blacksquare$
+
+  *Where the hypotheses were used.* That $q$ is a power of $p$ is used in Step 5, for the coprimality of $p$ and $q^2 - 1$, and inside the quoted theorem on element orders, which produces the factor $p$. The non-split torus supplies the element of order $q^2 - 1$ (Step 3), and the unipotent matrix $u$ the element of order $p$ (Step 4).
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 502
@@ -34,5 +50,39 @@ requires:
 - atom: grp.linear.nonsplit-torus-of-gl2
   capability: apply
   reason: Supplies a cyclic subgroup of order q^2 - 1, hence an element of that order.
+steps:
+- id: lcm
+  inputs:
+  - the exponent of a finite group is the least common multiple of the orders of its elements
+  output: every element order divides the exponent, and the exponent divides every common multiple of the element orders
+- id: upper-bound
+  inputs:
+  - the order of every element of GL₂ over a field with q elements divides q² − 1 or p(q − 1)
+  output: the exponent divides p(q² − 1)
+  after:
+  - lcm
+- id: order-q2-1
+  inputs:
+  - there is a matrix without eigenvalue in the field, and its centraliser is cyclic of order q² − 1
+  output: the group has an element of order q² − 1
+- id: order-p
+  inputs:
+  - a non-scalar matrix with characteristic polynomial (x − a)² has order p|a|
+  output: the matrix with rows (1, 1) and (0, 1) has order p
+- id: lower-bound
+  output: 'core step: q² − 1 and p both divide the exponent and are coprime, so their product p(q² − 1) divides the exponent'
+  after:
+  - lcm
+  - order-q2-1
+  - order-p
+- id: exponent
+  output: the exponent is p(q² − 1)
+  after:
+  - upper-bound
+  - lower-bound
+- id: no-element
+  inputs:
+  - the order of every element of GL₂ over a field with q elements divides q² − 1 or p(q − 1)
+  output: p(q² − 1) exceeds both q² − 1 and p(q − 1), so no element has order p(q² − 1)
 prerequisite_assessment:
   assessor: Fable

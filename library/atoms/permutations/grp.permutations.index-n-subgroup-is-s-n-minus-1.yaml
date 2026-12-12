@@ -48,8 +48,8 @@ prerequisite_assessment:
   assessor: Fable
 lean:
   path: lean/Arche/Lessons/Permutations/AutOfS6.lean
-  declaration: Arche.Lessons.Permutations.AutOfS6.indexNCosetActionFromFive
-  scope: 'Parts 1 and 2 for n at least 5 only: for a subgroup H of Perm (Fin n) of index n the action on the left cosets is bijective, a numbering of the cosets exists, and every numbering gives an automorphism carrying H onto the stabiliser of the number of the coset H. In degrees 1 to 4 the same file proves only that the action is faithful (indexNCosetFaithful, for n at least 1). Part 3 (change of numbering) and part 4 (H isomorphic to S_(n-1)) are not formalised, except part 4 in degree 6 (indexSixSubgroupIsoS5); the replay checks parts 1 and 2 for every subgroup of index n with n up to 6 and one per class for n = 7, with one numbering each.'
+  declaration: Arche.Lessons.Permutations.AutOfS6.faithfulCosetAction
+  scope: All four parts for Perm (Fin n) and every n at least 1. The action on the left cosets of a subgroup H of index n is bijective; a numbering of the cosets exists, and every numbering gives an automorphism carrying H onto the stabiliser of the number of the coset H; changing the numbering composes the automorphism with conjugation by the change of numbering, and the automorphism is inner for one numbering exactly when it is for the other; H is isomorphic to Perm (Fin (n-1)), the trivial group for n = 1.
 evidence_assessment:
-  value: replayed
-  assessor: Sol
+  value: certified
+  assessor: Astra

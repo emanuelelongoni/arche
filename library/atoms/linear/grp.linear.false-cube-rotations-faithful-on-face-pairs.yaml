@@ -1,0 +1,24 @@
+id: grp.linear.false-cube-rotations-faithful-on-face-pairs
+kind: refuted-claim
+cluster: linear
+status: draft
+body: |-
+  **False: "the rotation group of the cube acts faithfully on the three pairs of opposite faces."** The rotation group is $\mathrm{Rot}(\mathsf{C})$, the group of signed permutation matrices of determinant $1$ ([[grp.linear.rotation-groups-of-the-solids]]). The centres of the faces of the cube are $\pm e_1, \pm e_2, \pm e_3$, so the three pairs of opposite faces are the pairs $\lbrace e_i, -e_i \rbrace$, and a rotation $g$ sends the pair $\lbrace e_i, -e_i \rbrace$ to the pair $\lbrace g e_i, -g e_i \rbrace$. The claim is that only the identity sends each pair to itself.
+
+  *Why it is tempting.* The same group acts faithfully on the four long diagonals, which are also pairs of opposite points, and this is how it is identified with $S_4$ ([[grp.zoo.s4-cube]]). A rotation that keeps every face in place is the identity, and one expects the same for pairs of faces.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 721
+  last: 721
+references:
+- grp.linear.rotation-groups-of-the-solids
+- grp.zoo.s4-cube
+requires:
+- atom: grp.linear.rotation-groups-of-the-solids
+  capability: read
+  reason: The claim is about the rotation group of the cube defined there.
+- atom: grp.actions.action
+  capability: read
+  reason: The claim is that an action on a set of three pairs has trivial kernel.
+prerequisite_assessment:
+  assessor: Fable

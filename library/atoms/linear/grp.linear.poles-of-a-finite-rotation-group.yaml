@@ -16,7 +16,7 @@ body: |-
      The point $p$ is a pole of $G$ exactly when $n \ge 2$. Also $G_{-p} = G_p$.
   4. Every $g \in G$ with $g \ne I$ lies in $G_p$ for exactly two points $p$ of $S^2$, its poles. So $G \setminus \lbrace I \rbrace$ is the union of the sets $G_p \setminus \lbrace I \rbrace$ over the poles $p$, and the order of every element of $G$ divides $|G_p|$ for some pole $p$ when $G \ne \lbrace I \rbrace$.
 
-  The hypothesis that $G$ is finite is used only for the finiteness of $\mathcal{P}$ and for part 3. In $SO(3)$ itself every unit vector is a pole and its stabiliser is the group of all rotations about it, which is not cyclic.
+  The hypothesis that $G$ is finite is used for the finiteness of $\mathcal{P}$, for part 3 and for the divisibility in part 4. In $SO(3)$ itself every unit vector is a pole and its stabiliser is the group of all rotations about it, which is not cyclic.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 702
@@ -38,3 +38,11 @@ requires:
   reason: Part 3 says that each stabiliser is cyclic and names a generator.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/PolesOfRotationGroup.lean
+  declaration: Arche.Lessons.Linear.PolesOfRotationGroup.polesOfRotationGroup
+  scope: >-
+    For every finite subgroup G of Mathlib's special orthogonal group of real 3 by 3 matrices, the notation and parts 1 to 4. Unit vectors are vectors with dot square 1. FrameFacts defines rho(p, t) by conjugation in a positive orthonormal frame and proves that it fixes p, does not depend on the frame and is the identity exactly at integer multiples of 2 pi. AxisFacts gives exactly two opposite fixed unit vectors for each non-identity element, the finiteness of the set of poles, the bound 2(|G| - 1) and closure under x -> -x. MoveFacts gives the action on the poles. CyclicFacts gives, for every unit vector, the list of the rotations in its stabiliser, the generator, the criterion for a pole and the equality of the stabilisers of opposite points. CountFacts gives that a non-identity element lies in the stabilisers of exactly two points, the union over the poles, and the divisibility for non-trivial G. The closing remark on the infinite group SO(3) is not formalised.
+evidence_assessment:
+  value: certified
+  assessor: Astra

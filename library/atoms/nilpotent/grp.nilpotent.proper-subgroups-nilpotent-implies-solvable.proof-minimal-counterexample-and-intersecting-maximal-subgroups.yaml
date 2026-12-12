@@ -130,5 +130,19 @@ requires:
 - atom: grp.actions.number-of-conjugates
   capability: apply
   reason: Gives the number of conjugates of a self-normalising maximal subgroup as its index.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: The normaliser of a subgroup is a subgroup containing it, and it is the whole group exactly when the subgroup is normal.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The order of the quotient by a non-trivial normal subgroup is smaller than the order of the group, which is what lets minimality be applied to it.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The counterexample is not abelian, hence not cyclic, so no single element generates it.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Nilpotent/ProperSubgroupsNilpotentSolvable.lean
+  declaration: Arche.Lessons.Nilpotent.ProperSubgroupsNilpotentSolvable.solvable
+  scope: >-
+    All four named steps, in order, inside the one theorem. least-counterexample is the strong induction on the order: nonab and noncyclic exclude abelian and cyclic counterexamples, and simple shows that a proper normal subgroup is trivial, passing the hypothesis to the quotient through the preimage of a subgroup (Subgroup.comap) and Group.nilpotent_of_surjective, and concluding with Group.isSolvable_of_subgroup_quotient. maximal-subgroups-meet-trivially is meet: a pair of different coatoms with intersection D of largest order is chosen, outside applies Group.normalizerCondition_of_isNilpotent inside each of the two coatoms to get an element normalising D outside D, normProper uses simplicity to put the normaliser of D in a coatom M, and forced shows that M equals each of the two by the choice of D. self-normalising is conjugate and selfNormalising: a coatom is non-trivial and equal to its normaliser, its conjugates are counted by MulAction.orbitEquivQuotientStabilizer, they are coatoms of the same order meeting pairwise trivially by meet, and the union U of the conjugates satisfies |U| + [G : M] = 1 + |G|. count takes an element outside U M, a coatom L above the subgroup it generates, proves in inter that U L and U M meet in the identity alone, and reaches |G| + 1 ≤ |U L ∪ U M| in tooMany. What the prose quotes from other atoms (the normaliser condition, nilpotency of quotients, solvability of nilpotent groups and of extensions, the number of conjugates) is taken from Mathlib, as named in the comments; none of it is a hypothesis. No step is omitted.

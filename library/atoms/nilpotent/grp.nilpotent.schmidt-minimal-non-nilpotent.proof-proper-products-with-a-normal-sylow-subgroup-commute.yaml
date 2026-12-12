@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  *Idea.* In a nilpotent group, elements of coprime orders commute. So whenever a $p$-subgroup $A$ and a normal $q$-subgroup $B$ of $G$ have a product $AB$ that is not all of $G$, that product is nilpotent and $A$ commutes with $B$ element by element. The group $G$ is solvable, which supplies normal Sylow subgroups for all primes but one, $p$. If a Sylow $p$-subgroup $P$ commuted with all of them it would be normal and $G$ would be nilpotent. So for one prime $q$ the product $PQ$ must be all of $G$, and the same reasoning applied to subgroups of $P$ shows that $P$ is cyclic and its proper subgroups are central.
+  *Idea.* In a nilpotent group, elements of coprime orders commute. So let $r \ne s$ be primes, and let $A$ be a subgroup of $G$ of order a power of $r$ and $B$ a normal subgroup of order a power of $s$. Whenever the product $AB$ is not all of $G$, it is a proper subgroup, so it is nilpotent, and $A$ commutes with $B$ element by element. The group $G$ is solvable, and this supplies a prime $p$ such that for every other prime the Sylow subgroup of $G$ is normal. If a Sylow $p$-subgroup $P$ commuted with all of these normal Sylow subgroups it would be normal itself, and $G$ would be nilpotent. So for one prime $q \ne p$, with normal Sylow $q$-subgroup $Q$, the product $PQ$ must be all of $G$. The same reasoning applied to subgroups of $P$ in place of $P$ shows that $P$ is cyclic and that its proper subgroups are central.
 
   The proof has seven steps. Step `proper-products-commute` carries the argument: apart from the solvability of $G$ and the nilpotency of one normal subgroup in steps `prime-index` and `normal-sylows`, it is the only place where the hypothesis on proper subgroups is used.
 
@@ -122,5 +122,11 @@ requires:
 - atom: grp.nilpotent.p-groups-nilpotent
   capability: apply
   reason: Rules out that the group has prime power order.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: The normaliser of a Sylow subgroup is a subgroup containing it, and the Sylow subgroup is normal exactly when its normaliser is the whole group; used in steps two-primes and cyclic.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The cyclic Sylow subgroup is abelian, so its proper subgroups commute with it; used in step central.
 prerequisite_assessment:
   assessor: Fable

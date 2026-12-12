@@ -30,10 +30,12 @@ import Arche.Lessons.Cosets.Statements.CosetsCharacterised
 import Arche.Lessons.Cosets.Statements.CosetsSameSize
 import Arche.Lessons.Cosets.Statements.CyclicOverCentral
 import Arche.Lessons.Cosets.Statements.DoubleCosetCounting
+import Arche.Lessons.Cosets.Statements.FermatEuler
 import Arche.Lessons.Cosets.Statements.IndexMultiplicative
 import Arche.Lessons.Cosets.Statements.IndexOfIntersection
 import Arche.Lessons.Cosets.Statements.IndexOfIntersectionDivides
 import Arche.Lessons.Cosets.Statements.IntersectionOfCosets
+import Arche.Lessons.Cosets.Statements.Lagrange
 import Arche.Lessons.Cosets.Statements.LeftRightBijection
 import Arche.Lessons.Cosets.Statements.LiftingFromQuotient
 import Arche.Lessons.Cosets.Statements.MaximalAbelianSelfCentralising

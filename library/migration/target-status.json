@@ -1055,16 +1055,23 @@
     ]
   },
   "grp.free.automorphisms-onto-gln-z": {
-    "state": "planned",
-    "incoming_atoms": 4,
-    "plan": "migration/source/blueprint/grp.free.yaml",
-    "description": "an automorphism of F_n induces an automorphism of Z^n through exponent sums, and the resulting homomorphism Aut(F_n) -> GL_n(Z) is onto; for n >= 2 its kernel contains the inner automorphisms"
-  },
-  "grp.free.free-group-directly-indecomposable": {
-    "state": "planned",
+    "state": "resolved",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
-    "description": "a free group is not the direct product of two non-trivial groups; a free group of rank at least 2 has no non-trivial abelian normal subgroup"
+    "description": "an automorphism of F_n induces an automorphism of Z^n through exponent sums, and the resulting homomorphism Aut(F_n) -> GL_n(Z) is onto; for n >= 2 its kernel contains the inner automorphisms",
+    "successors": [
+      "grp.free.automorphisms-onto-gln-z"
+    ]
+  },
+  "grp.free.free-group-directly-indecomposable": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.free.yaml",
+    "description": "a free group is not the direct product of two non-trivial groups; a free group of rank at least 2 has no non-trivial abelian normal subgroup",
+    "successors": [
+      "grp.free.free-group-directly-indecomposable",
+      "grp.free.abelian-normal-subgroups-trivial"
+    ]
   },
   "grp.linear.crystallographic-restriction": {
     "state": "resolved",
@@ -1102,10 +1109,13 @@
     ]
   },
   "grp.free.kernel-of-free-product-to-direct-product": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
-    "description": "the kernel of the natural map G * H -> G x H is free, with basis the commutators g h g^-1 h^-1 for g in G and h in H not e; for finite G, H it has rank (|G| - 1)(|H| - 1) and index |G| |H|"
+    "description": "the kernel of the natural map G * H -> G x H is free, with basis the commutators g h g^-1 h^-1 for g in G and h in H not e; for finite G, H it has rank (|G| - 1)(|H| - 1) and index |G| |H|",
+    "successors": [
+      "grp.free.kernel-of-free-product-to-direct-product"
+    ]
   },
   "grp.free.coset-enumeration": {
     "state": "resolved",

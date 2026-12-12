@@ -1,0 +1,33 @@
+id: grp.free.abelian-normal-subgroups-trivial
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (no abelian normal subgroups).** Let $F$ be a free group on a set $X$ with at least two elements, and let $N$ be a normal subgroup of $F$ that is abelian. Then $N = \lbrace e \rbrace$.
+
+  *Remarks.* Both hypotheses on $N$ and the hypothesis on $X$ are needed. If $X = \lbrace x \rbrace$ has one element, $F$ is infinite cyclic and is itself an abelian normal subgroup. If normality is dropped, $\langle x \rangle$ is an abelian subgroup of $F$ for every $x \in X$. If "abelian" is dropped, $F$ is a normal subgroup of itself. The centre of $F$ is an abelian normal subgroup, so the theorem contains the statement that the centre of $F$ is trivial (statement 4 of [[grp.free.free-group-small-rank]]); the proof here uses that statement.
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+references:
+- grp.free.free-group-small-rank
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The hypothesis is that the group is free on a set with at least two elements.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement is about normal subgroups.
+relations:
+- relation: generalises
+  target: grp.free.free-group-small-rank
+  reason: Statement 4 of that theorem says the centre of a free group on at least two symbols is trivial; the centre
+    is one abelian normal subgroup, and here every abelian normal subgroup is trivial.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/DirectlyIndecomposable.lean
+  declaration: Arche.Lessons.Free.DirectlyIndecomposable.abelianNormalTrivial
+  scope: 'The full theorem. For a type X with at least two elements (Nontrivial X) and a normal subgroup N of FreeGroup X any two of whose elements commute, N = ⊥. No other hypothesis; X may be infinite. The remarks on the necessity of the hypotheses are not in the file.'
+evidence_assessment:
+  value: certified
+  assessor: Astra

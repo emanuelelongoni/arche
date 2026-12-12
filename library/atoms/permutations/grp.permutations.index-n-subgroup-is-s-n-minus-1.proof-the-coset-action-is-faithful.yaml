@@ -30,7 +30,7 @@ body: |-
 
   **Step 6 (part 4: $H \cong S_{n-1}$).** By Step 4, $\alpha$ restricts to an isomorphism from $H$ onto $P_j$. A permutation of $\lbrace 1, \dots, n \rbrace$ fixing $j$ is the same thing as a permutation of the other $n - 1$ points, and composition is the same on both sides; so $P_j \cong S_{n-1}$. Hence $H \cong S_{n-1}$ (the trivial group for $n = 1$). $\blacksquare$
 
-  *Where the hypothesis was used.* That $H$ has index exactly $n$ is used twice. In Step 1 it bounds the kernel: $|K|$ divides $(n-1)!$. In Step 3 it makes $\mathrm{Sym}(X)$ exactly as large as $S_n$, so that injective implies bijective. For a subgroup of larger index the action is still faithful when the kernel is trivial, but it is only an embedding into a larger symmetric group.
+  *Where the hypotheses were used.* $n \ge 1$ allows the division by $n$ in Step 1 and gives $(n-1)!$ a meaning. That $H$ has index exactly $n$ is used twice. In Step 1 it bounds the kernel: $|K|$ divides $(n-1)!$. In Step 3 it makes $\mathrm{Sym}(X)$ exactly as large as $S_n$, so that injective implies bijective. For a subgroup of larger index the action is still faithful when the kernel is trivial, but it is only an embedding into a larger symmetric group.
 
   *What the argument does not give.* It moves $H$ onto a point stabiliser by an automorphism, and nothing in it says that this automorphism is a conjugation. Whether it is one is the subject of [[grp.permutations.index-n-subgroups]].
 source:
@@ -115,3 +115,7 @@ steps:
   - point-stabiliser
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfS6.lean
+  declaration: Arche.Lessons.Permutations.AutOfS6.faithfulCosetAction
+  scope: 'Proves parts 1 to 4 for Perm (Fin n), n at least 1, by the steps of the atom in order. Step coset-action uses the normal core, the index formula and the repository''s Lagrange certificate to get that the order of the kernel divides (n-1)!. Step kernel, the core step, has the four cases of the prose: smallNormalFromFive with SymmetricNormal.normalSubgroupsFromFive for n at least 5; normalOrdersFour (the quoted list of normal subgroups of S_4 with their orders, proved here from Mathlib''s four-group) and divisibility by 6 for n = 4; normalInsideTwo, with the transposition and its conjugate, for n = 3; the triviality of H for n at most 2. Step isomorphism is the block bij, from injectivity and equal cardinalities. Step point-stabiliser is the block point, for every numbering. Step numbering is changeNum and the two computations showing that being inner does not depend on the numbering. Step s-n-minus-1 restricts the automorphism to H and uses stabilizerOnRemaining, the quoted identification of a point stabiliser with the permutations of the other points, proved here. No step is left out.'

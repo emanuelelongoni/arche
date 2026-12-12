@@ -1,4 +1,7 @@
 import Mathlib
+import Arche.Lessons.Permutations.SymmetricNormal
+import Arche.Lessons.Cosets.Lagrange
+import Arche.Lessons.Cosets.Statements.Lagrange
 import Arche.Lessons.Permutations.AutOfSn
 
 namespace Arche.Lessons.Permutations.AutOfS6
@@ -1453,5 +1456,402 @@ theorem automorphismsOfA6 :
       exact (by decide : (1 : ℕ) ≠ 2) hi),
     innerAutomorphismsNormal A₆, alternatingConjugationIndices.2.2.2.2,
     alternatingOuterCycleExchange, alternatingOrderThreeClassSizes⟩
+
+-- Proof certificates for the two actions.
+open Subgroup
+open Arche.Lessons.Cosets
+
+-- quoted result: grp.permutations.normal-subgroups-of-s4
+-- The four-group and its order (grp.permutations.klein-four-in-s4) come
+-- from alternatingGroup.coe_kleinFour_of_card_eq_four and kleinFour_card_of_card_eq_four.
+set_option maxRecDepth 4096 in
+private theorem normalOrdersFour (K : Subgroup (Perm (Fin 4))) [K.Normal] :
+    (K = ⊥ ∧ Nat.card K = 1) ∨
+    (K = (alternatingGroup.kleinFour (Fin 4)).map (alternatingGroup (Fin 4)).subtype ∧
+      Nat.card K = 4) ∨
+    (K = alternatingGroup (Fin 4) ∧ Nat.card K = 12) ∨ (K = ⊤ ∧ Nat.card K = 24) := by
+  by_cases hb : K = ⊥
+  · exact .inl ⟨hb, hb ▸ card_bot⟩
+  right
+  -- In each nonidentity cycle type, multiply by a suitable conjugate
+  -- to get a double transposition. Normality then gives the entire four-group.
+  have product : ∀ g : Perm (Fin 4), g ≠ 1 → ∃ t : Perm (Fin 4),
+      (g * (t * g * t⁻¹)).cycleType = {2, 2} := by decide
+  obtain ⟨g, ng⟩ := Subgroup.ne_bot_iff_exists_ne_one.mp hb
+  obtain ⟨t, ht⟩ := product g (fun h => ng (Subtype.ext h))
+  have mem := K.mul_mem g.property (Subgroup.Normal.conj_mem g.val g.property t)
+  let A := alternatingGroup (Fin 4)
+  let V := (alternatingGroup.kleinFour (Fin 4)).map A.subtype
+  have hc : Nat.card (Fin 4) = 4 := Nat.card_fin 4
+  have hv : Nat.card V = 4 :=
+    (card_map_of_injective A.subtype_injective).trans
+      (alternatingGroup.kleinFour_card_of_card_eq_four hc)
+  have incl : V ≤ K := by
+    rintro _ ⟨x, hx, rfl⟩
+    change x ∈ (alternatingGroup.kleinFour (Fin 4) : Set (alternatingGroup (Fin 4))) at hx
+    rw [alternatingGroup.coe_kleinFour_of_card_eq_four hc] at hx
+    rcases hx with hx | hx
+    · change x = 1 at hx
+      rw [hx, map_one]
+      exact K.one_mem
+    · change x.val.cycleType = {2, 2} at hx
+      obtain ⟨s, hs⟩ := isConj_iff.mp (isConj_iff_cycleType_eq.mpr (ht.trans hx.symm))
+      change x.val ∈ K
+      rw [← hs]
+      exact Subgroup.Normal.conj_mem _ mem s
+  have dv := Subgroup.card_dvd_of_le incl
+  rw [hv] at dv
+  by_cases hs : Nat.card K ≤ 6
+  · have eq := Subgroup.eq_of_le_of_card_ge incl (by rw [hv]; omega)
+    exact .inl ⟨eq.symm, eq ▸ hv⟩
+  right
+  have hi := K.index_mul_card
+  rw [Nat.card_perm, Nat.card_fin, show (4 : ℕ).factorial = 24 by decide] at hi
+  have hi3 : K.index ≤ 3 := by
+    by_contra! h
+    have := Nat.mul_le_mul h (show 7 ≤ Nat.card K by omega)
+    omega
+  interval_cases h : K.index
+  · omega
+  · exact .inr ⟨Subgroup.index_eq_one.mp h, by omega⟩
+  · exact .inl ⟨eq_alternatingGroup_of_index_eq_two h, by omega⟩
+  -- A quotient of order three kills every transposition.
+  have hall : K = ⊤ := by
+    apply top_unique
+    rw [← closure_isSwap, Subgroup.closure_le]
+    rintro _ ⟨a, b, _, rfl⟩
+    apply (QuotientGroup.eq_one_iff _).mp
+    have hp : (QuotientGroup.mk (swap a b) : Perm (Fin 4) ⧸ K) ^ 3 = 1 := by
+      rw [← show Nat.card (Perm (Fin 4) ⧸ K) = 3 from h]
+      exact pow_card_eq_one'
+    simpa [pow_succ, ← QuotientGroup.mk_mul] using hp
+  rw [hall, index_top] at h
+  omega
+
+private theorem nonidentityCount {G : Type} [Group G] [Finite G] :
+    Nat.card {x : G // x ≠ 1} = Nat.card G - 1 := by
+  classical
+  let := Fintype.ofFinite G
+  simp only [Nat.card_eq_fintype_card, Ne, Fintype.card_subtype_compl, Fintype.card_subtype_eq]
+
+-- kernel, degree three: the conjugate moves the third point.
+private theorem normalInsideTwo (H K : Subgroup (Perm (Fin 3))) [K.Normal]
+    (hle : K ≤ H) (hc : Nat.card H = 2) : K = ⊥ := by
+  by_contra h
+  have he := Subgroup.eq_of_le_of_card_ge hle (by
+    have := K.one_lt_card_iff_ne_bot.mpr h
+    omega)
+  rw [← he] at hc
+  obtain ⟨τ, ht⟩ := Subgroup.ne_bot_iff_exists_ne_one.mp h
+  have nt : τ.val ≠ 1 := fun e => ht (Subtype.ext e)
+  have ho : orderOf τ.val = 2 := by
+    have hd := K.orderOf_dvd_natCard τ.property
+    rw [hc] at hd
+    exact ((Nat.dvd_prime Nat.prime_two).mp hd).resolve_left (mt orderOf_eq_one_iff.mp nt)
+  obtain ⟨k, hk, hfit, htau⟩ := (AutOfSn.primeOrderCycleType 3 2 Nat.prime_two τ.val).mp ho
+  have hs : τ.val.IsSwap := isSwap_iff_cycleType.mpr (by rw [htau, show k = 1 by omega]; rfl)
+  obtain ⟨a,b,ab,hab⟩ := hs
+  obtain ⟨c,ac,bc⟩ := (show ∀ a b : Fin 3, ∃ c, a ≠ c ∧ b ≠ c by decide) a b
+  have hm := Subgroup.Normal.conj_mem (H := K) τ.val τ.property (swap b c)
+  rw [hab, swap_inv, swap_mul_swap_mul_swap ab ac, swap_comm c a] at hm
+  have hu := (Nat.card_eq_one_iff_unique.mp
+    (show Nat.card {x : K // x ≠ 1} = 1 by rw [nonidentityCount, hc])).1
+  have hne : (⟨swap a c, hm⟩ : K) ≠ 1 := by
+    intro e
+    have heq : swap a c a = a := DFunLike.congr_fun (congrArg Subtype.val e) a
+    exact ac (by simpa using heq.symm)
+  have eq : swap a c = τ.val := congrArg (fun x : {x : K // x ≠ 1} => x.val.val)
+    (hu.elim ⟨⟨_, hm⟩, hne⟩ ⟨τ, ht⟩)
+  rw [hab] at eq
+  exact bc (by simpa using DFunLike.congr_fun eq.symm a)
+
+private theorem smallNormalFromFive {n : ℕ} (hn : 5 ≤ n) (K : Subgroup (Perm (Fin n)))
+    [K.Normal] (small : 2 * Nat.card K < n.factorial) : K = ⊥ := by
+  have : Nontrivial (Fin n) := Fintype.one_lt_card_iff_nontrivial.mp (by simp; omega)
+  rcases (SymmetricNormal.normalSubgroupsFromFive hn K).mp inferInstance with h | h | h
+  · exact h
+  · rw [h, two_mul_nat_card_alternatingGroup, Nat.card_perm, Nat.card_fin] at small
+    omega
+  · rw [h, card_top, Nat.card_perm, Nat.card_fin] at small
+    omega
+
+-- s-n-minus-1: extend by fixing j, with inverse restriction to its complement.
+private theorem stabilizerOnRemaining {n : ℕ} (j : Fin n) :
+    Nonempty (MulAction.stabilizer (Perm (Fin n)) j ≃* Perm (Fin (n - 1))) := by
+  let G := Perm (Fin n)
+  let f : Perm {a : Fin n // a ≠ j} →* G := ofSubtype
+  have he : f.range = MulAction.stabilizer G j := by
+    ext g
+    constructor
+    · rintro ⟨g, rfl⟩
+      exact ofSubtype_apply_of_not_mem g (not_not_intro rfl)
+    · intro hg
+      change g j = j at hg
+      have hpres (x : Fin n) : g x ≠ j ↔ x ≠ j :=
+        not_congr ⟨fun h => g.injective (h.trans hg.symm), fun h => h ▸ hg⟩
+      refine ⟨g.subtypePerm hpres, ofSubtype_subtypePerm hpres (fun x hx e => ?_)⟩
+      exact hx (e.symm ▸ hg)
+  let e := MulEquiv.ofBijective f.rangeRestrict
+    ⟨MonoidHom.rangeRestrict_injective_iff.mpr ofSubtype_injective,
+      MonoidHom.rangeRestrict_surjective _⟩
+  let d : {a : Fin n // a ≠ j} ≃ Fin (n - 1) :=
+    Fintype.equivFinOfCardEq (by simp [Ne, Fintype.card_subtype_compl])
+  exact ⟨(MulEquiv.subgroupCongr he.symm).trans (e.symm.trans d.permCongrHom)⟩
+
+/-- grp.permutations.index-n-subgroup-is-s-n-minus-1.proof-the-coset-action-is-faithful -/
+theorem faithfulCosetAction {n : ℕ} (hn : 1 ≤ n) (H : Subgroup (Perm (Fin n)))
+    (hi : H.index = n) :
+    Function.Bijective (MulAction.toPermHom (Perm (Fin n)) (Perm (Fin n) ⧸ H)) ∧
+    Nonempty ((Perm (Fin n) ⧸ H) ≃ Fin n) ∧
+    (∃ α : ((Perm (Fin n) ⧸ H) ≃ Fin n) → MulAut (Perm (Fin n)),
+      (∀ b, (α b).toMonoidHom = b.permCongrHom.toMonoidHom.comp
+          (MulAction.toPermHom (Perm (Fin n)) (Perm (Fin n) ⧸ H)) ∧
+        H.map (α b).toMonoidHom =
+          MulAction.stabilizer (Perm (Fin n)) (b ((1 : Perm (Fin n)) : _ ⧸ H))) ∧
+      ∀ b b', α b' = MulAut.conj (b.symm.trans b') * α b ∧
+        (α b ∈ MonoidHom.range MulAut.conj ↔ α b' ∈ MonoidHom.range MulAut.conj)) ∧
+    Nonempty (H ≃* Perm (Fin (n - 1))) := by
+  classical
+  let G := Perm (Fin n)
+  let θ := MulAction.toPermHom G (G ⧸ H)
+  -- coset-action
+  have fact : n.factorial = n * (n - 1).factorial := by
+    cases n with
+    | zero => omega
+    | succ m => exact Nat.factorial_succ m
+  have size : Nat.card H = (n - 1).factorial := by
+    have h := H.index_mul_card
+    rw [hi, Nat.card_perm, Nat.card_fin, fact] at h
+    exact Nat.eq_of_mul_eq_mul_left hn h
+  have le : θ.ker ≤ H := H.normalCore_eq_ker ▸ H.normalCore_le
+  have dvd : Nat.card θ.ker ∣ (n - 1).factorial := by
+    have h := (Statements.Lagrange.lagrange (θ.ker.subgroupOf H)).2.2.2.2.1
+    rw [Nat.card_congr (subgroupOfEquivOfLe le).toEquiv, size] at h
+    exact h
+  -- kernel (core)
+  have kernel : θ.ker = ⊥ := by
+    by_cases large : 5 ≤ n
+    · apply smallNormalFromFive large
+      rw [fact]
+      exact lt_of_le_of_lt (Nat.mul_le_mul_left 2 (Nat.le_of_dvd (Nat.factorial_pos _) dvd))
+        (Nat.mul_lt_mul_of_pos_right (by omega) (Nat.factorial_pos _))
+    by_cases four : n = 4
+    · subst n
+      change Nat.card θ.ker ∣ 6 at dvd
+      apply Subgroup.eq_bot_of_card_eq
+      rcases normalOrdersFour θ.ker with ⟨_, h⟩ | ⟨_, h⟩ | ⟨_, h⟩ | ⟨_, h⟩
+      · exact h
+      all_goals rw [h] at dvd; norm_num at dvd
+    by_cases three : n = 3
+    · subst n
+      exact normalInsideTwo H θ.ker le size
+    have trivial : H = ⊥ := H.eq_bot_of_card_eq (by
+      rw [size]; rcases (show n - 1 = 0 ∨ n - 1 = 1 by omega) with e | e <;> rw [e] <;> rfl)
+    exact bot_unique (le.trans_eq trivial)
+  -- isomorphism
+  have count : Nat.card (G ⧸ H) = n := hi
+  have bij : Function.Bijective θ := by
+    apply (Nat.bijective_iff_injective_and_card θ).mpr
+    refine ⟨θ.ker_eq_bot_iff.mp kernel, ?_⟩
+    dsimp [G]
+    rw [Nat.card_perm, Nat.card_perm, Nat.card_fin, count]
+  let b₀ : (G ⧸ H) ≃ Fin n := Fintype.equivFinOfCardEq
+    (by simpa [Nat.card_eq_fintype_card] using count)
+  -- point-stabiliser
+  let α (b : (G ⧸ H) ≃ Fin n) := (MulEquiv.ofBijective θ bij).trans b.permCongrHom
+  let base : G ⧸ H := ((1 : G) : G ⧸ H)
+  have point (b : (G ⧸ H) ≃ Fin n) :
+      H.map (α b).toMonoidHom = MulAction.stabilizer G (b base) := by
+    have fix (g : G) : α b g (b base) = b base ↔ g ∈ H := by
+      change b (g • b.symm (b base)) = b base ↔ g ∈ H
+      rw [b.symm_apply_apply, b.injective.eq_iff]
+      change g ∈ MulAction.stabilizer G base ↔ g ∈ H
+      rw [MulAction.stabilizer_quotient]
+    ext g
+    obtain ⟨x, rfl⟩ := (α b).surjective g
+    constructor
+    · rintro ⟨y, hy, hxy⟩
+      exact (fix x).mpr ((α b).injective hxy ▸ hy)
+    · exact fun hx => ⟨x, (fix x).mp hx, rfl⟩
+  refine ⟨bij, ⟨b₀⟩, ⟨α, fun b => ⟨rfl, point b⟩, ?_⟩, ?_⟩
+  -- numbering
+  · intro b b'
+    let π : Perm (Fin n) := b.symm.trans b'
+    have changeNum : α b' = MulAut.conj π * α b := by
+      ext g i : 2
+      change b' (g • b'.symm i) =
+        b' (b.symm (b (g • b.symm (b (b'.symm i)))))
+      simp
+    refine ⟨changeNum, ?_⟩
+    rw [changeNum]
+    constructor
+    · rintro ⟨σ, e⟩
+      exact ⟨π * σ, by rw [map_mul, e]⟩
+    · rintro ⟨ρ, e⟩
+      exact ⟨π⁻¹ * ρ, by rw [map_mul, map_inv, e, inv_mul_cancel_left]⟩
+  -- s-n-minus-1
+  · obtain ⟨d⟩ := stabilizerOnRemaining (b₀ base)
+    exact ⟨(H.equivMapOfInjective _ (α b₀).injective).trans
+      ((MulEquiv.subgroupCongr (point b₀)).trans d)⟩
+
+local notation "S₅" => Perm (Fin 5)
+local notation "Y₅" => {Q : Subgroup S₅ // Nat.card Q = 5}
+local notation "X₅" => {x : S₅ // orderOf x = 5}
+
+-- six-subgroups: a single length five accounts for all five letters.
+private theorem orderFiveShape (x : S₅) :
+    orderOf x = 5 ↔ x.cycleType = Multiset.replicate 1 5 := by
+  rw [AutOfSn.primeOrderCycleType 5 5 (by decide)]
+  constructor
+  · rintro ⟨k, hk, hfit, e⟩
+    rwa [show k = 1 by omega] at e
+  · exact fun h => ⟨1, le_rfl, by decide, h⟩
+
+private theorem generatesFive (Q : Y₅) (x : Q.val) (hx : x ≠ 1) :
+    zpowers x.val = Q.val := by
+  have gen := (Lagrange.primeOrderBySubgroupDivisors 5 (by decide) Q.property).2.1 x hx
+  have h := congrArg (Subgroup.map Q.val.subtype) gen
+  rw [MonoidHom.map_zpowers, Subgroup.map_top, range_subtype] at h
+  exact h
+
+private theorem fourGenerators (Q : Y₅) :
+    Nat.card {x : Q.val // x ≠ 1} = 4 := by
+  rw [nonidentityCount, Q.property]
+
+private theorem sixSubgroups : Nat.card Y₅ = 6 := by
+  classical
+  have count : Nat.card X₅ = 24 := by
+    rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
+    simp_rw [orderFiveShape]
+    rw [AutOfSn.repeatedCycleTypeCard 5 5 1 (by decide) (by decide) (by decide)]
+    decide
+  let pairs := Σ Q : Y₅, {x : Q.val // x ≠ 1}
+  let forget : pairs → X₅ := fun ⟨Q, x⟩ => ⟨x.val.val, by
+    rw [← Nat.card_zpowers, generatesFive Q x.val x.property, Q.property]⟩
+  have unique : Function.Injective forget := by
+    rintro ⟨Q, x⟩ ⟨R, y⟩ h
+    have e : x.val.val = y.val.val := congrArg Subtype.val h
+    have same : Q = R := Subtype.ext (by
+      rw [← generatesFive Q x.val x.property, ← generatesFive R y.val y.property, e])
+    subst R
+    exact congrArg (Sigma.mk Q) (Subtype.ext (Subtype.ext e))
+  have covers : Function.Surjective forget := by
+    rintro ⟨x, hx⟩
+    let Q : Y₅ := ⟨zpowers x, (Nat.card_zpowers x).trans hx⟩
+    let a : Q.val := ⟨x, mem_zpowers x⟩
+    have ha : a ≠ 1 := by
+      intro h
+      have e : x = 1 := congrArg Subtype.val h
+      rw [e, orderOf_one] at hx
+      omega
+    exact ⟨⟨Q, ⟨a, ha⟩⟩, rfl⟩
+  let := Fintype.ofFinite Y₅
+  have total : Nat.card pairs = 24 :=
+    (Nat.card_congr (Equiv.ofBijective forget ⟨unique, covers⟩)).trans count
+  dsimp [pairs] at total
+  rw [Nat.card_sigma] at total
+  simp only [fourGenerators, Finset.sum_const, Finset.card_univ, smul_eq_mul,
+    ← Nat.card_eq_fintype_card] at total
+  omega
+
+-- transitive: conjugation preserves order and sends generators to generators.
+@[instance_reducible] noncomputable def conjugateFive : MulAction S₅ Y₅ where
+  smul g Q := ⟨Q.val.map (MulAut.conj g).toMonoidHom,
+    (card_map_of_injective (MulAut.conj g).injective).trans Q.property⟩
+  one_smul Q := by
+    apply Subtype.ext
+    change Q.val.map (MulAut.conj (1 : S₅)).toMonoidHom = Q.val
+    rw [map_one]
+    exact Subgroup.map_id _
+  mul_smul g h Q := by
+    apply Subtype.ext
+    change Q.val.map (MulAut.conj (g * h)).toMonoidHom =
+      (Q.val.map (MulAut.conj h).toMonoidHom).map (MulAut.conj g).toMonoidHom
+    rw [map_mul, Subgroup.map_map]
+    rfl
+
+attribute [local instance] conjugateFive
+
+private theorem conjugateGenerators : MulAction.IsPretransitive S₅ Y₅ := by
+  have gen (Q : Y₅) : ∃ x : S₅, orderOf x = 5 ∧ zpowers x = Q.val := by
+    obtain ⟨x⟩ := (Nat.card_pos_iff.mp
+      (show 0 < Nat.card {x : Q.val // x ≠ 1} by rw [fourGenerators]; decide)).1
+    have e := generatesFive Q x.val x.property
+    exact ⟨x.val.val, by rw [← Nat.card_zpowers, e, Q.property], e⟩
+  constructor
+  intro Q R
+  obtain ⟨x,hx,ex⟩ := gen Q
+  obtain ⟨y,hy,ey⟩ := gen R
+  obtain ⟨g, hg⟩ := isConj_iff.mp ((Conjugacy.conjugacyIffSameCycleType x y).mpr
+    (((orderFiveShape x).mp hx).trans ((orderFiveShape y).mp hy).symm))
+  refine ⟨g, Subtype.ext ?_⟩
+  change Q.val.map (MulAut.conj g).toMonoidHom = R.val
+  rw [← ex, MonoidHom.map_zpowers]
+  change zpowers (g * x * g⁻¹) = R.val
+  rw [hg, ey]
+
+/-- grp.permutations.transitive-s5-in-s6.proof-s5-on-its-six-subgroups-of-order-5.
+The action on the subtype is conjugateFive, for every numbering. -/
+theorem transitiveByFiveCycles :
+    Nat.card Y₅ = 6 ∧ MulAction.IsPretransitive S₅ Y₅ ∧ Nonempty (Y₅ ≃ Fin 6) ∧
+    ∀ b : Y₅ ≃ Fin 6, ∃ Φ : S₅ →* S₆,
+      (∀ g Q, Φ g (b Q) = b (g • Q)) ∧ Function.Injective Φ ∧
+      Nat.card Φ.range = 120 ∧ Φ.range.index = 6 ∧ Nonempty (Φ.range ≃* S₅) ∧
+      MulAction.IsPretransitive Φ.range (Fin 6) ∧
+      ∀ i : Fin 6, (∃ h : Φ.range, h.val i ≠ i) ∧
+        Φ.range ≠ MulAction.stabilizer S₆ i := by
+  classical
+  -- six-subgroups (core)
+  have count := sixSubgroups
+  -- transitive
+  have transY := conjugateGenerators
+  let := Fintype.ofFinite Y₅
+  refine ⟨count, transY, ⟨Fintype.equivFinOfCardEq
+    (by simpa [Nat.card_eq_fintype_card] using count)⟩, fun b => ?_⟩
+  -- kernel
+  let Φ := b.permCongrHom.toMonoidHom.comp (MulAction.toPermHom S₅ Y₅)
+  have act (g : S₅) (Q : Y₅) : Φ g (b Q) = b (g • Q) := by
+    change b (g • b.symm (b Q)) = _
+    rw [b.symm_apply_apply]
+  have size : Nat.card S₅ = 120 := by rw [Nat.card_perm, Nat.card_fin]; decide
+  have inj : Function.Injective Φ := by
+    let Q := b.symm 0
+    let N := MulAction.stabilizer S₅ Q
+    have stab : Nat.card N = 20 := by
+      have idx : N.index = 6 := (MulAction.index_stabilizer_of_transitive S₅ Q).trans count
+      have h := N.index_mul_card
+      rw [idx, size] at h
+      omega
+    have le : Φ.ker ≤ N := by
+      intro g hg
+      change g • Q = Q
+      exact b.injective ((act g Q).symm.trans (DFunLike.congr_fun (Φ.mem_ker.mp hg) (b Q)))
+    have bound := Nat.card_le_card_of_injective (Subgroup.inclusion le)
+      (Subgroup.inclusion_injective _)
+    apply Φ.ker_eq_bot_iff.mp
+    apply smallNormalFromFive (by decide)
+    change 2 * Nat.card Φ.ker < 120
+    omega
+  -- image
+  let iso := MulEquiv.ofBijective Φ.rangeRestrict
+    ⟨fun _ _ h => inj (congrArg Subtype.val h), Φ.rangeRestrict_surjective⟩
+  have card : Nat.card Φ.range = 120 := (Nat.card_congr iso.symm.toEquiv).trans size
+  have idx : Φ.range.index = 6 := by
+    have hi := Φ.range.index_mul_card
+    rw [card, Nat.card_perm, Nat.card_fin, show (6 : ℕ).factorial = 720 by decide] at hi
+    omega
+  have transH : MulAction.IsPretransitive Φ.range (Fin 6) := by
+    constructor
+    intro i j
+    obtain ⟨Q, rfl⟩ := b.surjective i
+    obtain ⟨R, rfl⟩ := b.surjective j
+    obtain ⟨g, hg⟩ := MulAction.exists_smul_eq S₅ Q R
+    exact ⟨⟨Φ g, g, rfl⟩, (act g Q).trans (congrArg b hg)⟩
+  refine ⟨Φ, act, inj, card, idx, ⟨iso.symm⟩, transH, fun i => ?_⟩
+  obtain ⟨j, ne⟩ := exists_ne i
+  obtain ⟨h, e⟩ := MulAction.exists_smul_eq Φ.range i j
+  have moved : h.val i ≠ i := fun he => ne (e.symm.trans he)
+  refine ⟨⟨h, moved⟩, fun he => moved ?_⟩
+  exact (show h.val ∈ MulAction.stabilizer S₆ i by rw [← he]; exact h.property)
 
 end Arche.Lessons.Permutations.AutOfS6

@@ -3,52 +3,92 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  *Idea.* Squaring is constant on cosets of the centre $Z$, so it is a function $q$ from $V = (G \circ H)/Z$, a vector space of dimension $4$ over $\mathbb{F}_2$, to $\mathbb{F}_2$. The space is the sum of a plane from each factor, and $q$ of a sum is the sum of the values on the two planes. So the zeros of $q$ are counted plane by plane. Compared with [[grp.products.central-products-of-d4-and-q8-involutions.proof-count-pairs-with-matching-squares]], the count is the same one made on cosets instead of pairs; what this proof adds is the reason the answer depends only on the parity of the number of quaternion factors.
+  *Idea.* In $P = G \circ H$ every square is $e$ or the central element $z$, and the square of $x$ does not change when $x$ is multiplied by $z$. So "is $x^2$ equal to $e$ or to $z$?" is a function $q$ on the quotient $V = P/\lbrace e, z \rbrace$ with values in $\mathbb{F}_2 = \lbrace 0, 1 \rbrace$. The quotient $V$ splits into a part coming from $G$ and a part coming from $H$, each with four elements, and $q$ of a sum is the sum of the values on the two parts. So the zeros of $q$ are counted part by part.
 
-  *Notation.* $G, H \in \lbrace D_4, Q_8 \rbrace$, with central elements $z_G, z_H$ of order $2$; $P = G \circ H$; $\pi : G \times H \to P$ the quotient map, with kernel $\lbrace (e, e), (z_G, z_H) \rbrace$. Put $z = \pi(z_G, e)$. Since $(z_G, e) = (e, z_H)(z_G, z_H)$, also $z = \pi(e, z_H)$; $z \ne e$ and $z^2 = e$. Let $Z = \lbrace e, z \rbrace$. It is the image of the central subgroup $Z(G) \times Z(H)$ under the surjection $\pi$, so $Z$ is a central subgroup of $P$ of order $2$.
+  Compared with [[grp.products.central-products-of-d4-and-q8-involutions.proof-count-pairs-with-matching-squares]], this is the same count made on cosets of the centre instead of pairs. What it adds is the reason the answer depends only on whether the number of quaternion factors is even or odd (see the remark after the proof).
 
-  *Step 1: the function on one factor.* For $g \in G$, $g^2 \in \lbrace e, z_G \rbrace$ ([[grp.zoo.d4-elements-and-classes]] part 1, [[grp.zoo.q8-multiplication]] parts 1 and 3). Define $q_G(g) \in \mathbb{F}_2$ by $g^2 = z_G^{\,q_G(g)}$. Since $z_G$ is central of order $2$, $(z_G g)^2 = z_G^2 g^2 = g^2$, so $q_G$ is constant on the four cosets of $Z(G)$ and defines a function $q_G : G/Z(G) \to \mathbb{F}_2$. Its values are:
+  *Notation.* $G$ and $H$ are each $D_4$ or $Q_8$, with central elements $z_G$, $z_H$ of order $2$ and centres $Z(G) = \lbrace e, z_G \rbrace$, $Z(H) = \lbrace e, z_H \rbrace$ ([[grp.zoo.d4-elements-and-classes]] part 3, [[grp.zoo.q8-classes-and-centre]] part 2). $\pi : G \times H \to P$ is the quotient map, a surjective homomorphism with kernel $N = \lbrace (e, e), (z_G, z_H) \rbrace$. Exponents of elements of order $2$ are read in $\mathbb{F}_2$: for $t$ with $t^2 = e$, $t^0 = e$ and $t^1 = t$, and $t^{a} t^{b} = t^{a + b}$ with the sum taken in $\mathbb{F}_2$.
+
+  Put $z = \pi(z_G, e)$. Since $(z_G, e) = (e, z_H)(z_G, z_H)$ and $(z_G, z_H) \in N$, also $z = \pi(e, z_H)$. Moreover $z \ne e$, because $(z_G, e) \notin N$, and $z^2 = \pi(z_G^2, e) = e$. Let $Z = \lbrace e, z \rbrace$. The pairs $(z_G, e)$ and $(e, z_H)$ are central in $G \times H$ and $\pi$ is onto, so $z$ commutes with every element of $P$: $Z$ is a central subgroup of $P$ of order $2$.
+
+  **Step 1: the squaring function of one factor.** Every $g \in G$ has $g^2 \in \lbrace e, z_G \rbrace$ ([[grp.zoo.d4-elements-and-classes]] part 1, [[grp.zoo.q8-multiplication]] parts 1 and 3). Define $q_G(g) \in \mathbb{F}_2$ by
+
+  $$g^2 = z_G^{\,q_G(g)}, \qquad\text{that is,}\quad q_G(g) = 0 \text{ if } g^2 = e, \quad q_G(g) = 1 \text{ if } g^2 = z_G .$$
+
+  Because $z_G$ is central of order $2$, $(z_G g)^2 = z_G^2 g^2 = g^2$. So $q_G$ takes the same value on $g$ and on $z_G g$: it is constant on each of the four cosets $\lbrace g, z_G g \rbrace$ of $Z(G)$, and defines a function on $G/Z(G)$. Its values:
 
   | $G$ | cosets where $q_G = 0$ | cosets where $q_G = 1$ |
   |---|---|---|
   | $D_4$ | $\lbrace e, r^2 \rbrace$, $\lbrace s, r^2 s \rbrace$, $\lbrace rs, r^3 s \rbrace$ | $\lbrace r, r^3 \rbrace$ |
   | $Q_8$ | $\lbrace I, -I \rbrace$ | $\lbrace A, -A \rbrace$, $\lbrace B, -B \rbrace$, $\lbrace C, -C \rbrace$ |
 
-  So $q_{D_4}$ has three zeros and takes the value $1$ once; $q_{Q_8}$ has one zero and takes the value $1$ three times.
+  So $q_{D_4}$ has three zeros and one value $1$, and $q_{Q_8}$ has one zero and three values $1$.
 
-  *Step 2: the function on $P$.* For $x = \pi(g, h)$,
+  **Step 2 (the core step): squaring in $P$ adds the two functions.** Let $x = \pi(g, h)$. Then
 
-  $$x^2 = \pi(g^2, h^2) = \pi(z_G, e)^{q_G(g)}\, \pi(e, z_H)^{q_H(h)} = z^{\,q_G(g) + q_H(h)} .$$
+  $$x^2 = \pi(g^2, h^2) = \pi\bigl(z_G^{\,q_G(g)},\ z_H^{\,q_H(h)}\bigr) = \pi(z_G, e)^{q_G(g)}\, \pi(e, z_H)^{q_H(h)} = z^{\,q_G(g)}\, z^{\,q_H(h)} = z^{\,q_G(g) + q_H(h)} .$$
 
-  So every square in $P$ lies in $Z$, and $q(x) := q_G(g) + q_H(h) \in \mathbb{F}_2$ satisfies $x^2 = z^{q(x)}$. Because $z \ne e$, $q(x)$ is determined by $x$, and $q(xz) = q(x)$ since $(xz)^2 = x^2$. So $q$ is a function on $V = P/Z$.
+  The first equality holds because $\pi$ is a homomorphism; the second is the definition of $q_G$ and $q_H$; the third splits the pair as $(z_G^{a}, z_H^{b}) = (z_G, e)^{a} (e, z_H)^{b}$; the fourth is the key fact that the two centres have the same image $z$; the last adds exponents in $\mathbb{F}_2$. This shows two things. Every square in $P$ lies in $Z$. And the element $x^2 \in \lbrace e, z \rbrace$ is recorded by the number
 
-  *Step 3: $V$ is the sum of two planes.* Every element of $V$ has square the identity, because every square in $P$ lies in $Z$. So $V$ is abelian ([[grp.foundations.exponent-two-abelian]]) of order $32/2 = 16$ with every element of order at most $2$: a vector space of dimension $4$ over $\mathbb{F}_2$ ([[grp.zoo.elementary-abelian]]). The map
+  $$q(x) = q_G(g) + q_H(h) \in \mathbb{F}_2, \qquad x^2 = z^{\,q(x)} .$$
 
-  $$G/Z(G) \times H/Z(H) \to V, \qquad \bigl(gZ(G),\ hZ(H)\bigr) \mapsto \pi(g, h) Z$$
+  Since $z \ne e$, the value $q(x)$ is determined by $x^2$, hence by $x$ alone, not by the pair chosen to represent it. Also $(xz)^2 = x^2 z^2 = x^2$, so $q(xz) = q(x)$: $q$ is constant on each coset $\lbrace x, xz \rbrace$ of $Z$.
 
-  is well defined, since replacing $g$ by $z_G g$ or $h$ by $z_H h$ multiplies $\pi(g, h)$ by $z \in Z$. It is a homomorphism and it is onto, and both sides have $16$ elements, so it is an isomorphism. By Step 2, in these coordinates
+  The sum is where the two kinds of factor interact. If $g$ and $h$ both have order $4$, each contributes $1$, and $1 + 1 = 0$ in $\mathbb{F}_2$: the two central squares cancel, and $x$ has square $e$.
 
-  $$q(v_1, v_2) = q_G(v_1) + q_H(v_2) .$$
+  **Step 3: coordinates on $P/Z$.** Let $V = P/Z$, a group of order $32/2 = 16$ whose elements are the cosets $xZ = \lbrace x, xz \rbrace$. Consider
 
-  *Step 4: count the zeros.* $q(v_1, v_2) = 0$ exactly when $q_G(v_1) = q_H(v_2)$. If $q_G$ has $n_0$ zeros and $n_1$ ones, and $q_H$ has $m_0$ and $m_1$, the number of zeros of $q$ is $n_0 m_0 + n_1 m_1$:
+  $$\kappa : G/Z(G) \times H/Z(H) \to V, \qquad \kappa\bigl(gZ(G),\ hZ(H)\bigr) = \pi(g, h)\, Z .$$
+
+  It is well defined: replacing $g$ by $z_G g$ replaces $\pi(g, h)$ by $z\,\pi(g, h)$, which lies in the same coset of $Z$, and likewise for $h$. It is onto, because every element of $P$ is some $\pi(g, h)$. Both sides have $4 \cdot 4 = 16$ elements, so $\kappa$ is a bijection. By Step 2, if $v = \kappa(v_1, v_2)$ then
+
+  $$q(v) = q_G(v_1) + q_H(v_2) .$$
+
+  (The group $V$ is in fact a vector space of dimension $4$ over $\mathbb{F}_2$, since every square in $P$ lies in $Z$ ([[grp.foundations.exponent-two-abelian]], [[grp.zoo.elementary-abelian]]), and $\kappa$ is an isomorphism from the sum of the two planes $G/Z(G)$ and $H/Z(H)$. The count below needs only that $\kappa$ is a bijection.)
+
+  **Step 4: count the zeros of $q$.** By Step 3, $q(v) = 0$ exactly when $q_G(v_1) = q_H(v_2)$: both $0$ or both $1$. If $q_G$ has $n_0$ zeros and $n_1$ ones and $q_H$ has $m_0$ zeros and $m_1$ ones, the number of zeros of $q$ on $V$ is $n_0 m_0 + n_1 m_1$. With the numbers of Step 1:
 
   $$D_4 \circ D_4 :\ 3 \cdot 3 + 1 \cdot 1 = 10, \qquad D_4 \circ Q_8 :\ 3 \cdot 1 + 1 \cdot 3 = 6, \qquad Q_8 \circ Q_8 :\ 1 \cdot 1 + 3 \cdot 3 = 10 .$$
 
-  Each $v \in V$ is a coset $\lbrace x, xz \rbrace$ of two elements, both with square $z^{q(v)}$. So the number of $x \in P$ with $x^2 = e$ is twice the number of zeros of $q$: $20$, $12$ and $20$. Removing the identity gives $19$, $11$ and $19$ elements of order $2$. Every $x$ has $x^4 = (z^{q(x)})^2 = e$, so the remaining $12$, $20$ and $12$ elements have order $4$. The groups with different numbers of elements of order $2$ are not isomorphic ([[grp.homs.isomorphism-invariants]], part 2). $\blacksquare$
+  **Step 5: back to elements of $P$.** Each $v \in V$ is a coset of two elements $x$ and $xz$, and both have square $z^{q(v)}$, which is $e$ exactly when $q(v) = 0$. So the number of $x \in P$ with $x^2 = e$ is twice the number of zeros of $q$: $20$, $12$ and $20$. Removing the identity leaves $19$, $11$ and $19$ elements of order $2$. Every $x$ has $x^4 = (z^{q(x)})^2 = e$, so the remaining $32 - 20 = 12$, $32 - 12 = 20$ and $12$ elements, whose order divides $4$ and is neither $1$ nor $2$, have order $4$. Finally, isomorphic groups have the same number of elements of order $2$ ([[grp.homs.isomorphism-invariants]], part 2), and $11 \ne 19$. $\blacksquare$
 
-  *Why only the parity matters.* Put $\sigma(q) = (\text{number of zeros}) - (\text{number of ones})$. Then $\sigma(q_{D_4}) = 2$ and $\sigma(q_{Q_8}) = -2$, and for a sum over two planes
+  *Where each hypothesis was used.* The amalgamation, in the form $\pi(z_G, e) = \pi(e, z_H)$, is what makes the two contributions add in Step 2. That the centre of each factor has order $2$ and contains every square gives Step 1 and the sizes $4$ and $16$ in Step 3. Which factor is $D_4$ and which is $Q_8$ enters only through the numbers $3, 1$ and $1, 3$ of Step 1.
+
+  *Why only the parity of the number of quaternion factors matters.* Put $\sigma(q) = (\text{number of zeros}) - (\text{number of ones})$. Then $\sigma(q_{D_4}) = 2$ and $\sigma(q_{Q_8}) = -2$, and for $q = q_G + q_H$ as in Step 3,
 
   $$\sigma(q) = (n_0 m_0 + n_1 m_1) - (n_0 m_1 + n_1 m_0) = (n_0 - n_1)(m_0 - m_1) = \sigma(q_G)\, \sigma(q_H) .$$
 
-  So $\sigma$ is $4$ for $D_4 \circ D_4$ and for $Q_8 \circ Q_8$, and $-4$ for $D_4 \circ Q_8$, and the number of zeros is $(16 + \sigma)/2$. Two quaternion factors contribute $(-2)(-2) = 4$, the same as two dihedral factors.
+  So $\sigma$ is $4$ for $D_4 \circ D_4$ and for $Q_8 \circ Q_8$, and $-4$ for $D_4 \circ Q_8$; the number of zeros is $(16 + \sigma)/2$. Two quaternion factors contribute $(-2)(-2) = 4$, exactly as two dihedral factors do.
 
-  *The name.* In the basis $\bar r, \bar s$ of $D_4/Z(D_4)$ the function is $q_{D_4}(a \bar r + b \bar s) = a + ab$, and in the basis $\bar A, \bar B$ of $Q_8/Z(Q_8)$ it is $q_{Q_8}(a \bar A + b \bar B) = a + b + ab$, as the tables of Step 1 show. These are the two quadratic forms on a plane over $\mathbb{F}_2$ whose polar form $q(u + v) - q(u) - q(v)$ is the non-zero alternating form: the first has a non-zero vector with $q = 0$ (a hyperbolic plane), the second has none (an anisotropic plane). On $V$ the polar form of $q$ is the commutator pairing ([[grp.pgroups.extraspecial-power-form]], part 2). None of this is used above, which needs only that $q$ adds over the two planes. The count says that two hyperbolic planes and two anisotropic planes give forms with the same number of zeros; the regrouping of generators in [[grp.products.d4-d4-is-q8-q8.proof-regroup-the-generators]] shows that the two forms are in fact the same form in different bases.
+  *Why "quadratic form".* In the basis $\bar r, \bar s$ of $D_4/Z(D_4)$ the function is $q_{D_4}(a \bar r + b \bar s) = a + ab$, and in the basis $\bar A, \bar B$ of $Q_8/Z(Q_8)$ it is $q_{Q_8}(a \bar A + b \bar B) = a + b + ab$, as the table of Step 1 shows. These are polynomials of degree $2$ in the coordinates: quadratic forms on a plane over $\mathbb{F}_2$. The first has a non-zero vector with $q = 0$ (a hyperbolic plane) and the second has none (an anisotropic plane). On $V$ the function $q$ satisfies $q(u + v) = q(u) + q(v) + f(u, v)$ with $f$ the commutator pairing ([[grp.pgroups.extraspecial-power-form]], part 2). None of this is used above. The count says that two hyperbolic planes and two anisotropic planes give forms with the same number of zeros; the regrouping of generators in [[grp.products.d4-d4-is-q8-q8.proof-regroup-the-generators]] shows more, that they are the same form written in two bases.
 source:
   path: library/migration/source/blueprint/grp.products.yaml
   first: 678
   last: 678
 proves: grp.products.central-products-of-d4-and-q8-involutions
 scope_review: reconciled
+steps:
+- id: factor-function
+  output: For G equal to D_4 or Q_8 the function q_G with g^2 = z_G^(q_G(g)) is constant on cosets of the centre; it has three zeros and one 1 for D_4, one zero and three 1s for Q_8.
+- id: squares-add
+  output: For x the class of (g, h), x^2 = z^(q_G(g) + q_H(h)); so every square lies in Z and q(x) = q_G(g) + q_H(h) is a function on P/Z. This is the core step.
+  after:
+  - factor-function
+- id: coordinates
+  output: The map from G/Z(G) x H/Z(H) to P/Z is a bijection, and in these coordinates q(v_1, v_2) = q_G(v_1) + q_H(v_2).
+  technique: tech.do-linear-algebra-over-fp
+  after:
+  - squares-add
+- id: count-zeros
+  output: The function q has 10, 6, 10 zeros on P/Z for the three groups.
+  after:
+  - factor-function
+  - coordinates
+- id: back-to-elements
+  output: Twice the number of zeros gives 20, 12, 20 elements with square e; hence the table and the non-isomorphism.
+  technique: tech.distinguish-by-an-invariant
+  after:
+  - count-zeros
 references:
 - grp.foundations.exponent-two-abelian
 - grp.homs.isomorphism-invariants
@@ -57,6 +97,7 @@ references:
 - grp.products.d4-d4-is-q8-q8.proof-regroup-the-generators
 - grp.zoo.d4-elements-and-classes
 - grp.zoo.elementary-abelian
+- grp.zoo.q8-classes-and-centre
 - grp.zoo.q8-multiplication
 - tech.distinguish-by-an-invariant
 - tech.do-linear-algebra-over-fp
@@ -66,19 +107,16 @@ requires:
   reason: The proof works in the quotient of the direct product by the subgroup identifying the two centres, and uses that the two centres have one image.
 - atom: grp.cosets.quotient-group
   capability: apply
-  reason: Supplies the orders of the central product and of its quotient by the centre, and that powers of cosets are cosets of powers.
+  reason: Supplies the orders of the central product and of its quotient by the centre, and when two elements have the same coset.
 - atom: grp.zoo.d4-elements-and-classes
   capability: apply
-  reason: Gives the squares of the elements of D_4, hence the values of the function on its four cosets.
+  reason: Gives the centre of D_4 and the squares of its elements, hence the values of the function on its four cosets.
 - atom: grp.zoo.q8-multiplication
   capability: apply
   reason: Gives the squares of the elements of Q_8, hence the values of the function on its four cosets.
-- atom: grp.foundations.exponent-two-abelian
+- atom: grp.zoo.q8-classes-and-centre
   capability: apply
-  reason: A group in which every square is the identity is abelian, which makes the quotient by the centre a vector space over the field of two elements.
-- atom: grp.zoo.elementary-abelian
-  capability: read
-  reason: Names the abelian group of order 16 with all squares trivial as a vector space of dimension 4 over the field of two elements.
+  reason: Gives the centre of Q_8.
 - atom: grp.homs.isomorphism-invariants
   capability: apply
   reason: Isomorphic groups have the same number of elements of order 2.
@@ -86,6 +124,6 @@ prerequisite_assessment:
   assessor: Fable
 techniques:
 - atom: tech.do-linear-algebra-over-fp
-  citation: Step 3 reads the quotient by the centre as a vector space over the field of two elements and splits it into the planes of the two factors ([[tech.do-linear-algebra-over-fp]]).
+  citation: Step 3 gives the quotient by the centre coordinates from the two factors, a sum of two planes over the field of two elements ([[tech.do-linear-algebra-over-fp]]).
 - atom: tech.distinguish-by-an-invariant
-  citation: The count of zeros of the squaring function is the invariant that separates the groups ([[tech.distinguish-by-an-invariant]]).
+  citation: Step 5 separates the groups by the number of zeros of the squaring function ([[tech.distinguish-by-an-invariant]]).

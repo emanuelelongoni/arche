@@ -1,0 +1,28 @@
+{
+  "path": "library/evidence/replays/grp.products.d4-d4-is-q8-q8.sage.py",
+  "sha256": "c7a8e0f2955e53e4e3ff3c4ef824f968e04927c121dea9e0de10ba12f821effe",
+  "exit": 0,
+  "output_lines": 11,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=build/dot_sage sage -python library/evidence/replays/grp.products.d4-d4-is-q8-q8.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "grp.products.d4-d4-is-q8-q8",
+    "grp.products.d4-d4-is-q8-q8.proof-regroup-the-generators"
+  ],
+  "scope": "Uses the square matrices r,s and the eight quaternion matrices over Q(i). Checks centres and involutions in both factors, then all coset products and involution counts in D4 o D4, Q8 o Q8 and D4 o Q8. Tests both quaternion relation triples, all four cross commutations, both factor maps, the surjection on 64 pairs with its exact diagonal kernel and the induced isomorphism on 32 classes with the four specified values. Does not test general presentation or quotient theorems, other amalgamations or a classification of central products.",
+  "output": [
+    "Sage 10.10",
+    "D4: 8 matrices, centre +/-I, 5 involutions",
+    "Q8: 8 matrices, centre +/-I, 1 involutions",
+    "D4 o D4: 64 pairs, 32 cosets, 19 involutions",
+    "Q8 o Q8: 64 pairs, 32 cosets, 19 involutions",
+    "D4 o Q8: 64 pairs, 32 cosets, 11 involutions",
+    "Step 1: both pairs have the common square z, fourth power 1 and inversion action",
+    "Step 2: all four cross pairs commute, only the reflections need the quotient",
+    "Step 3: two injective homomorphisms with elementwise commuting images",
+    "Steps 4-5: 4096 products, onto, kernel exactly {(I,I),(-I,-I)}",
+    "Induced isomorphism: 32 classes, 1024 products, all four prescribed values"
+  ]
+}

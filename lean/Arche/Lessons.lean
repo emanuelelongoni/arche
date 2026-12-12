@@ -135,6 +135,7 @@ import Arche.Lessons.Permutations.OrderAndCycleType
 import Arche.Lessons.Permutations.SmallIndexInS4
 import Arche.Lessons.Permutations.SubgroupOrdersOfSn
 import Arche.Lessons.Permutations.SymmetricNormal
+import Arche.Lessons.Products.CentralProductD4D4
 import Arche.Lessons.Products.ChineseRemainder
 import Arche.Lessons.Products.ComplementsAndSplitting
 import Arche.Lessons.Products.DirectProduct

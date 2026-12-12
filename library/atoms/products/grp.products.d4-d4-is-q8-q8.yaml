@@ -36,6 +36,13 @@ requires:
   reason: Names the eight matrices of the quaternion group.
 prerequisite_assessment:
   assessor: Fable
+evidence_assessment:
+  value: certified
+  assessor: Astra
+lean:
+  path: lean/Arche/Lessons/Products/CentralProductD4D4.lean
+  declaration: Arche.Lessons.Products.CentralProductD4D4.centralProductIso
+  scope: Proves that both quotients have 32 elements and constructs a group isomorphism from the quaternion central product to the dihedral central product with all four prescribed values on the classes of (A, I), (B, I), (I, A), (I, B). Uses Mathlib's DihedralGroup 4 with r 1 and sr 0 for r and s, and QuaternionGroup 2 with a 1 and xa 0 for A and B; matrixIso and matrixRange in QuaternionNoProduct.lean identify the latter with the eight matrices of grp.zoo.q8, a 2 corresponding to -I. The two subgroups divided out are defined as the identity together with the pair of central involutions. This declaration certifies the statement only. Its formal proof checks multiplication and commutation on quaternion normal forms, computes the kernel directly and deduces surjectivity from equal finite orders, which is not the route of the proof atom. The closing remarks of the statement (uniqueness of the identification, that D_4 and Q_8 are not isomorphic, and that D_4 o Q_8 is a third group) are not conclusions of this declaration.
 relations:
 - relation: same-idea-as
   target: grp.pgroups.false-central-products-of-different-factors-differ.witness

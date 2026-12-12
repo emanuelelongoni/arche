@@ -50,11 +50,18 @@ def read_atom(path):
         raise ValueError(f"{path}: {error.problem} at line {error.problem_mark.line + 1}") from error
 
 
+def replay_atoms(path):
+    """The atoms a replay record names."""
+    record = read_json(path)
+    if "atoms" not in record:
+        raise ValueError(f"{path.relative_to(LIB).as_posix()}: replay record without atoms")
+    return record["atoms"]
+
+
 # Kinds whose prerequisites are assessed. Objects, representations, constructions
 # and explanations are not counted.
 ASSESSED_KINDS = ("definition", "statement", "proof", "example", "witness", "refuted-claim",
                   "problem", "solution", "comparison", "technique")
-EVIDENCE_VALUES = ("certified", "replayed", "not-formalised", "not-machine-checkable")
 COMPLETENESS = (
     ("planned", "Planned targets"),
     ("names", "Unresolved names"),
@@ -73,6 +80,8 @@ COMPLETENESS = (
 )
 UNASSIGNED = "(no cluster)"
 AUDIT_OUTCOMES = ("replayed", "certified", "not-machine-checkable")
+LEDGER_STATES = ("resolved", "planned", "not-a-target", "split-source", "source-document",
+                 "source-reference-only")
 
 
 def audit_units(catalog, crosswalk):
@@ -105,9 +114,11 @@ def audit_units(catalog, crosswalk):
             if outcome == "replayed":
                 if not entry.get("cases"):
                     raise ValueError(f"{unit}: {key} is replayed without its finite cases")
+                if not entry.get("replay"):
+                    raise ValueError(f"{unit}: {key} is replayed without naming its replay record")
                 replay = LIB.parent / entry["replay"]
                 if (replay.parent != LIB / "evidence/replays" or not replay.is_file()
-                        or key not in read_json(replay)["atoms"]):
+                        or key not in replay_atoms(replay)):
                     raise ValueError(f"{unit}: no replay record {entry['replay']} names {key}")
     for cluster, row in counts.items():
         if row["open"] < 0:
@@ -155,7 +166,7 @@ def completeness(catalog, status, missing, pending_techniques, proposals):
             kinds[atom["cluster"]][atom["kind"]] += 1
         if atom["kind"] == "statement":
             row[atom.get("evidence_assessment", {}).get("value", "evidence")] += 1
-        if atom["kind"] == "proof" and "lean" not in atom:
+        if atom["kind"] == "proof" and atom.get("lean", {"partial": True}).get("partial"):
             row["uncertified-proofs"] += 1
         if "Least order or scope" in atom["body"]:
             row["minimality"] += undecided_minimality(atom["body"])
@@ -224,7 +235,7 @@ def check(emit_lean_checks=False, report=False):
     for doc_id, target in status.items():
         if target["state"] == "source-document" and documents.get(doc_id) != target["document"]:
             raise ValueError(f"{doc_id}: invalid archived document location")
-    replayed = {key for path in (LIB / "evidence/replays").glob("*.json") for key in read_json(path)["atoms"]}
+    replayed = {key for path in (LIB / "evidence/replays").glob("*.json") for key in replay_atoms(path)}
     cited_documents = set()
     missing = defaultdict(set)
     for key, atom in catalog.items():
@@ -251,6 +262,8 @@ def check(emit_lean_checks=False, report=False):
         evidence = atom.get("evidence_assessment", {}).get("value")
         if evidence == "certified" and "lean" not in atom:
             raise ValueError(f"{key}: certified without a linked Lean declaration")
+        if evidence == "certified" and atom["lean"].get("partial"):
+            raise ValueError(f"{key}: certified by a partial Lean certificate")
         if evidence == "replayed" and key not in replayed:
             raise ValueError(f"{key}: replayed without a replay record naming the atom")
         link = atom.get("lean")
@@ -331,11 +344,17 @@ def check(emit_lean_checks=False, report=False):
     if dict(missing) != {key: set(values) for key, values in ledger.items()}:
         raise ValueError("Unresolved citation ledger differs from atom references")
     for name, target in status.items():
+        if target["state"] not in LEDGER_STATES:
+            raise ValueError(f"{name}: unknown ledger state {target['state']}")
+        if target["state"] == "not-a-target" and not (target.get("reason") and target.get("successors")):
+            raise ValueError(f"{name}: not a target without a reason and a successor")
         if target["state"] == "resolved" and not target.get("successors"):
             raise ValueError(f"{name}: resolved without a successor")
         for successor in target.get("successors", []):
             if successor not in catalog:
                 raise ValueError(f"{name}: {target['state']} by a missing atom {successor}")
+        if target["state"] == "planned" and "incoming_atoms" not in target:
+            raise ValueError(f"{name}: planned without incoming_atoms")
         if target["state"] == "planned" and target["incoming_atoms"] != len(missing.get(name, ())):
             raise ValueError(f"{name}: {target['incoming_atoms']} citing atoms recorded, "
                              f"{len(missing.get(name, ()))} in the catalogue")

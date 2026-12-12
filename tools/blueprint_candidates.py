@@ -17,7 +17,9 @@ def candidates(cluster=None, catalogue=None, library=None):
     blueprint = library / "migration" / "source" / "blueprint"
     if not (blueprint / "clusters.yaml").is_file():
         return
-    catalogue = set(catalogue or (path.stem for path in (library / "atoms").glob("*/*.yaml")))
+    if catalogue is None:
+        catalogue = (path.stem for path in (library / "atoms").glob("*/*.yaml"))
+    catalogue = set(catalogue)
     crosswalk = json.loads((library / "migration" / "crosswalk.json").read_text())
     status = json.loads((library / "migration" / "target-status.json").read_text())
     known = catalogue | {key for key, ids in crosswalk.items() if catalogue.intersection(ids)} | status.keys()

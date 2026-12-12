@@ -109,6 +109,46 @@ def test_resolved_ledger_entry_needs_an_existing_successor(archive):
         validate_atoms.check()
 
 
+def test_ledger_state_must_be_a_known_one(archive):
+    write_json("migration/target-status.json", dict(LESSON, **{"test.item": {"state": "postponed"}}))
+    with pytest.raises(ValueError, match="test.item: unknown ledger state postponed"):
+        validate_atoms.check()
+
+
+def test_item_that_is_not_a_target_needs_a_reason_and_a_successor(archive):
+    entry = {"state": "not-a-target", "reason": "Superseded by the successor.", "successors": ["test.proposition"]}
+    write_json("migration/target-status.json", dict(LESSON, **{"test.item": entry}))
+    validate_atoms.check()
+    for fault in ({"reason": ""}, {"successors": []}):
+        write_json("migration/target-status.json", dict(LESSON, **{"test.item": dict(entry, **fault)}))
+        with pytest.raises(ValueError, match="test.item: not a target without a reason and a successor"):
+            validate_atoms.check()
+    del entry["reason"]
+    write_json("migration/target-status.json", dict(LESSON, **{"test.item": entry}))
+    with pytest.raises(ValueError, match="test.item: not a target without a reason and a successor"):
+        validate_atoms.check()
+
+
+@pytest.mark.parametrize("state", ["planned", "split-source", "not-a-target"])
+def test_successor_of_an_unresolved_ledger_entry_must_exist(archive, state):
+    entry = {"state": state, "incoming_atoms": 0, "reason": "Superseded.", "successors": ["test.absent"]}
+    write_json("migration/target-status.json", dict(LESSON, **{"test.item": entry}))
+    with pytest.raises(ValueError, match=f"test.item: {state} by a missing atom test.absent"):
+        validate_atoms.check()
+
+
+def test_planned_ledger_entry_records_its_citation_count(archive):
+    write_json("migration/target-status.json", dict(LESSON, **{"test.planned": {"state": "planned"}}))
+    with pytest.raises(ValueError, match="test.planned: planned without incoming_atoms"):
+        validate_atoms.check()
+
+
+def test_replay_record_lists_its_atoms(archive):
+    write_json("evidence/replays/empty.json", {"script": "check.sage"})
+    with pytest.raises(ValueError, match="evidence/replays/empty.json: replay record without atoms"):
+        validate_atoms.check()
+
+
 def test_recorded_citation_count_must_agree_with_the_atoms(archive):
     path, atom = archive
     write(path, dict(atom, references=["lesson.test", "test.planned"]))
@@ -191,6 +231,12 @@ def test_candidate_tool_prints_only_items_without_a_ledger_outcome(blueprint):
     assert printed == ["test.unlisted", "test.proposition.proof-direct"]
 
 
+def test_candidate_tool_takes_an_empty_catalogue_as_given(blueprint):
+    # The atom test.proposition is on disk, but the catalogue passed in is empty.
+    printed = [row[3] for row in blueprint_candidates.candidates(None, catalogue=[])]
+    assert printed == ["test.proposition", "test.unlisted", "test.proposition.proof-direct"]
+
+
 CATALOGUE = """\
 | Failed claim and its witness | Exhibit | Order | Least order or scope |
 |---|---|---|---|
@@ -267,6 +313,28 @@ def test_report_counts_proofs_without_a_lean_certificate(archive, tmp_path, monk
     assert {row[0]: row[column] for row in table[2:]} == {"other": "1", "test": "2", "Total": "3"}
 
 
+def test_partial_certificate_does_not_certify(archive, tmp_path, monkeypatch, capsys):
+    path, atom = archive
+    monkeypatch.setattr(validate_atoms, "ROOT", tmp_path)
+    (tmp_path / "Test.lean").write_text("theorem first_steps : True := trivial\n")
+    link = {"declaration": "Arche.first_steps", "path": "Test.lean", "scope": "Steps one and two only.", "partial": True}
+    write(path.with_name("test.proof.yaml"), dict(atom, id="test.proof", kind="proof", proves="test.proposition", lean=link))
+    write_json("clusters/test.json", {"id": "test", "inventory": {"statement": 1, "proof": 1}})
+
+    validate_atoms.check(report=True)
+
+    table = [[cell.strip() for cell in line.strip("|").split("|")]
+             for line in capsys.readouterr().out.split("## Completeness")[1].split("\n\n")[2].splitlines()]
+    assert dict(zip(table[0], table[2]))["Proofs without a Lean certificate"] == "1"
+
+    write(path, dict(atom, **evidence("certified"), lean=link))
+    with pytest.raises(ValueError, match="test.proposition: certified by a partial Lean certificate"):
+        validate_atoms.check()
+    write(path, dict(atom, **evidence("certified"), lean=dict(link, partial="yes")))
+    with pytest.raises(ValidationError, match="'yes' is not of type 'boolean'"):
+        validate_atoms.check()
+
+
 def audit_ledger(outcome, unit="test.unit", unchecked=3):
     return {"unchecked": {"test": unchecked},
             "units": {unit: {"cluster": "test", "atoms": {"test.proposition": outcome}}}}
@@ -284,6 +352,8 @@ def test_audit_unit_outcome_must_match_the_atoms(archive):
         ({"outcome": "not-machine-checkable", "reason": "A definition."}, "test.unit: test.proposition has no assessor"),
         (replay, "test.unit: no replay record library/evidence/replays/test.json names test.proposition"),
         (dict(replay, cases=""), "test.unit: test.proposition is replayed without its finite cases"),
+        ({"outcome": "replayed", "assessor": "Astra", "cases": "S_3 with k = 5."},
+         "test.unit: test.proposition is replayed without naming its replay record"),
         ({"outcome": "certified"}, "test.unit: test.proposition has no certified evidence assessment"),
         ({"outcome": "checked"}, "test.unit: test.proposition has the unknown outcome checked"),
     ]:

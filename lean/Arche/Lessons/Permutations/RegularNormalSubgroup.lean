@@ -1,4 +1,7 @@
 import Mathlib
+import Arche.Lessons.Cosets.Statements.ConjugationPreservesStructure
+
+open Arche.Lessons.Cosets.Statements.ConjugationPreservesStructure
 
 namespace Arche.Lessons.Permutations.RegularNormalSubgroup
 
@@ -62,10 +65,10 @@ A non-involution and its inverse exhaust the nonidentity labels. -/
 private theorem three {x : X} (bij : Bijective (theta G N x))
     (ht : TransitiveOnTuples G 3) : Nat.card N = 3 ∨ ∀ a : N, a ^ 2 = 1 := by
   classical
-  by_cases hs : ∀ a : N, a ^ 2 = 1
-  · exact Or.inr hs
-  left
-  push Not at hs
+  by_cases size : Nat.card N = 3
+  · exact .inl size
+  right
+  by_contra! hs
   obtain ⟨a, ha⟩ := hs
   have an : a ≠ 1 := by rintro rfl; simp at ha
   have ai : a⁻¹ ≠ a := by
@@ -76,29 +79,48 @@ private theorem three {x : X} (bij : Bijective (theta G N x))
     simp only [Matrix.vecCons, Fin.cons_injective_iff]
     simp [an.symm, hb.symm, hba.symm, Function.Injective, eq_iff_true_of_subsingleton]
   have hi := tuple a⁻¹ (inv_ne_one.mpr an) ai
-  have onto : Surjective (![1,a,a⁻¹] : Fin 3 → N) := by
-    intro b
-    by_cases h : b = 1
-    · exact ⟨0, h.symm⟩
-    by_cases k : b = a
-    · exact ⟨1, k.symm⟩
-    obtain ⟨g, _, hg⟩ := transport bij ht _ _ hi (tuple b h k) rfl rfl
-    have e : conjugate G N g a = a := hg 1
-    have d : conjugate G N g a⁻¹ = b := hg 2
-    exact ⟨2, by rw [map_inv, e] at d; exact d⟩
-  simpa using Nat.card_congr (Equiv.ofBijective _ ⟨hi, onto⟩).symm
+  have missing : ¬ Surjective (![1,a,a⁻¹] : Fin 3 → N) := fun onto =>
+    size (by simpa using Nat.card_congr (Equiv.ofBijective _ ⟨hi, onto⟩).symm)
+  obtain ⟨c, hc⟩ := not_forall.mp missing
+  obtain ⟨g, _, hg⟩ := transport bij ht _ _ hi
+    (tuple c (fun h => hc ⟨0,h.symm⟩) (fun h => hc ⟨1,h.symm⟩)) rfl rfl
+  have ga : conjugate G N g a = a := hg 1
+  have gc : conjugate G N g a⁻¹ = c := hg 2
+  have inv : conjugate G N g a⁻¹ = (conjugate G N g a)⁻¹ :=
+    Subtype.ext ((conjugationPreservesStructure g g).2.2.2.2.2.1 a.val)
+  rw [inv, ga] at gc
+  exact hc ⟨2,gc⟩
 
 /-- Source: grp.permutations.regular-normal-subgroup.proof-identify-n-with-the-points.
-Instead of reducing to part 3, choose b outside 1, a and a⁻¹ directly.
-As in part 3 we prove that the displayed tuple exhausts the labels. -/
+four-transitive: extend triples, apply three, then fix both factors. -/
 private theorem four {x : X} (bij : Bijective (theta G N x))
     (ht : TransitiveOnTuples G 4) : Nat.card N = 4 ∧ Nat.card X = 4 := by
   classical
   let e := Equiv.ofBijective _ bij
   obtain ⟨f⟩ := ht.1
   let j := f.trans e.symm.toEmbedding
+  have ht3 : TransitiveOnTuples G 3 := by
+    refine ⟨⟨⟨fun i => f i.succ, f.injective.comp (Fin.succ_injective 3)⟩⟩, ?_⟩
+    intro u v hu hv
+    have extend (w : Fin 3 → X) (hw : Injective w) :
+        ∃ d : X, Injective (Fin.cons d w : Fin 4 → X) := by
+      obtain ⟨d,h0,h1,h2⟩ := outside f (w 0) (w 1) (w 2)
+      refine ⟨d, Fin.cons_injective_iff.mpr ⟨?_,hw⟩⟩
+      rintro ⟨i,rfl⟩
+      fin_cases i <;> contradiction
+    obtain ⟨d,hd⟩ := extend u hu
+    obtain ⟨d',hd'⟩ := extend v hv
+    obtain ⟨g,hg⟩ := ht.2 _ _ hd hd'
+    exact ⟨g, fun i => by simpa using hg i.succ⟩
+  have squares := (three bij ht3).resolve_left (by
+    intro h
+    have := Nat.finite_of_card_ne_zero (show Nat.card N ≠ 0 by omega)
+    have bound := Nat.card_le_card_of_injective _ j.injective
+    simp [h] at bound)
   obtain ⟨a, ha, _, _⟩ := outside j 1 1 1
-  obtain ⟨b, hb, hba, hbi⟩ := outside j 1 a a⁻¹
+  obtain ⟨b, hb, hba, _⟩ := outside j 1 a a
+  have ai : a⁻¹ = a := mul_eq_one_iff_inv_eq.mp (by rw [← sq, squares])
+  have hbi : b ≠ a⁻¹ := by rwa [ai]
   have tuple (c : N) (hc : c ≠ 1) (hca : c ≠ a) (hcb : c ≠ b) :
       Injective (![1,a,b,c] : Fin 4 → N) := by
     simp only [Matrix.vecCons, Fin.cons_injective_iff]
@@ -106,25 +128,23 @@ private theorem four {x : X} (bij : Bijective (theta G N x))
       Function.Injective, eq_iff_true_of_subsingleton]
   have hi := tuple (a*b) (mt mul_eq_one_iff_eq_inv'.mp hbi)
     (by simpa using hb) (by simpa using ha)
-  have onto : Surjective (![1,a,b,a*b] : Fin 4 → N) := by
-    intro c
-    by_cases h : c = 1
-    · exact ⟨0, h.symm⟩
-    by_cases k : c = a
-    · exact ⟨1, k.symm⟩
-    by_cases l : c = b
-    · exact ⟨2, l.symm⟩
-    obtain ⟨g, _, hg⟩ := transport bij ht _ _ hi (tuple c h k l) rfl rfl
+  have card : Nat.card N = 4 := by
+    by_contra size
+    have missing : ¬ Surjective (![1,a,b,a*b] : Fin 4 → N) := fun onto =>
+      size (by simpa using Nat.card_congr (Equiv.ofBijective _ ⟨hi, onto⟩).symm)
+    obtain ⟨c,hc⟩ := not_forall.mp missing
+    obtain ⟨g, _, hg⟩ := transport bij ht _ _ hi (tuple c
+      (fun h => hc ⟨0,h.symm⟩) (fun h => hc ⟨1,h.symm⟩) (fun h => hc ⟨2,h.symm⟩)) rfl rfl
     have ga : conjugate G N g a = a := hg 1
     have gb : conjugate G N g b = b := hg 2
     have gc : conjugate G N g (a*b) = c := hg 3
-    rw [map_mul, ga, gb] at gc
-    exact ⟨3, gc⟩
-  have card : Nat.card N = 4 := by
-    simpa using Nat.card_congr (Equiv.ofBijective _ ⟨hi, onto⟩).symm
+    have prod : conjugate G N g (a*b) = conjugate G N g a * conjugate G N g b :=
+      Subtype.ext ((conjugationPreservesStructure g g).2.2.2.1 a.val b.val)
+    rw [prod, ga, gb] at gc
+    exact hc ⟨3,gc⟩
   exact ⟨card, (Nat.card_congr e.symm).trans card⟩
 
-/-- Source: grp.permutations.regular-normal-subgroup, parts 1–4.
+/-- Source: grp.permutations.regular-normal-subgroup.proof-identify-n-with-the-points, parts 1–4.
 The point x witnesses nonemptiness. Positive Nat.card conclusions imply
 finiteness since Nat.card is zero for infinite types. -/
 theorem regularNormalSubgroup (G : Subgroup (Equiv.Perm X)) (N : Subgroup G) [N.Normal]
@@ -137,19 +157,30 @@ theorem regularNormalSubgroup (G : Subgroup (Equiv.Perm X)) (N : Subgroup G) [N.
       ∃ h : G, h.val x = x ∧ conjugate G N h a = b ∧ orderOf a = orderOf b) ∧
     (TransitiveOnTuples G 3 → Nat.card N = 3 ∨ ∀ a : N, a ^ 2 = 1) ∧
     (TransitiveOnTuples G 4 → Nat.card N = 4 ∧ Nat.card X = 4) := by
+  -- orbit-map
   have bij : Bijective (theta G N x) := by
     refine ⟨?_, trans x⟩
     intro a b hab
     apply (inv_mul_eq_one.mp (free (b⁻¹ * a) x ?_)).symm
     change b.val.val.symm (a.val.val x) = x
     exact b.val.val.symm_apply_eq.mpr hab
-  refine ⟨bij, rfl, equivariance x, ?_, three bij, four bij⟩
-  intro ht a b ha hb
-  have tuple (c : N) (hc : c ≠ 1) : Injective (![1,c] : Fin 2 → N) := by
-    simp only [Matrix.vecCons, Fin.cons_injective_iff]
-    simp [hc.symm, Function.Injective, eq_iff_true_of_subsingleton]
-  obtain ⟨h, hx, hh⟩ := transport bij ht _ _ (tuple a ha) (tuple b hb) rfl rfl
-  have he : conjugate G N h a = b := hh 1
-  exact ⟨h, hx, he, by rw [← he, MulEquiv.orderOf_eq]⟩
+  -- equivariance (core)
+  have equiv := equivariance (G := G) (N := N) x
+  -- two-transitive
+  refine ⟨bij, rfl, equiv, ?_, ?_, ?_⟩
+  · intro ht a b ha hb
+    have tuple (c : N) (hc : c ≠ 1) : Injective (![1,c] : Fin 2 → N) := by
+      simp only [Matrix.vecCons, Fin.cons_injective_iff]
+      simp [hc.symm, Function.Injective, eq_iff_true_of_subsingleton]
+    obtain ⟨h, hx, hh⟩ := transport bij ht _ _ (tuple a ha) (tuple b hb) rfl rfl
+    have he : conjugate G N h a = b := hh 1
+    have ord := (conjugationPreservesStructure h h).2.2.2.2.2.2.2.1 a.val
+    change orderOf (conjugate G N h a).val = orderOf a.val at ord
+    rw [he, orderOf_submonoid, orderOf_submonoid] at ord
+    exact ⟨h, hx, he, ord.symm⟩
+  -- three-transitive
+  · exact three bij
+  -- four-transitive
+  · exact four bij
 
 end Arche.Lessons.Permutations.RegularNormalSubgroup

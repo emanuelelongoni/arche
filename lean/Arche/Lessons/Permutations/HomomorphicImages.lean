@@ -1,4 +1,9 @@
 import Mathlib
+import Arche.Lessons.Permutations.AlternatingSimple
+import Arche.Lessons.Homomorphisms.SimpleGroups
+import Arche.Lessons.Homomorphisms.KernelsAndProjections
+import Arche.Lessons.Homomorphisms.Homomorphisms
+import Arche.Lessons.Homomorphisms.Isomorphisms
 import Arche.Lessons.Permutations.SymmetricNormal
 
 namespace Arche.Lessons.Permutations.HomomorphicImages
@@ -29,25 +34,20 @@ private theorem ker_top_iff_trivial {H : Type*} [Group H] (f : H →* G) :
 Apply simplicity through Mathlib's normal subgroup classification for the alternating group. -/
 theorem alternatingFromFive {n : ℕ} (h : 5 ≤ n) (f : alternatingGroup (Fin n) →* G) :
     Function.Injective f ∨ ∀ σ, f σ = 1 := by
-  have hker : f.ker = ⊥ ∨ f.ker = ⊤ :=
-    alternatingGroup.normal_subgroup_eq_bot_or_eq_top (by simpa using h)
-  simpa only [f.ker_eq_bot_iff, ker_top_iff_trivial] using hker
+  -- out-of-an: grp.permutations.an-simple and grp.homs.homs-from-simple
+  have simple := AlternatingSimple.simpleFromFive h
+  exact Homomorphisms.SimpleGroups.homFromSimpleByKernel
+    ⟨simple.toNontrivial, fun N hn => simple.eq_bot_or_eq_top_of_normal N⟩ f
 
-/-- Source: grp.permutations.homomorphic-images-of-sn, part 2.
-In the middle case, the parity rule already holds from degree two on.
-For odd `σ`, the product of `firstSwap h` and `σ` is even, giving the same coset
-calculation as in the prose. The range cardinality follows from the kernel index. -/
-theorem alternatingKernel {n : ℕ} (h : 2 ≤ n) (f : Perm (Fin n) →* G)
+/-- grp.permutations.homomorphic-images-of-sn.proof-the-kernel-is-a-normal-subgroup. kernel-an: count the actual values. -/
+private theorem parityRange {n : ℕ} (h : 2 ≤ n) (f : Perm (Fin n) →* G)
     (hk : f.ker = alternatingGroup (Fin n)) :
     let t := f (firstSwap h)
     t ≠ 1 ∧ t * t = 1 ∧
       (∀ σ, Perm.sign σ = 1 → f σ = 1) ∧
-      (∀ σ, Perm.sign σ = -1 → f σ = t) ∧ Nat.card f.range = 2 := by
+      (∀ σ, Perm.sign σ = -1 → f σ = t) ∧ Nat.card f.range = 2 ∧
+      ∀ y, y ∈ f.range ↔ y = 1 ∨ y = t := by
   dsimp only
-  have even : ∀ σ, Perm.sign σ = 1 → f σ = 1 := by
-    intro σ hs
-    have hm : σ ∈ alternatingGroup (Fin n) := Perm.mem_alternatingGroup.mpr hs
-    exact MonoidHom.mem_ker.mp (hk.symm ▸ hm)
   have ht : f (firstSwap h) ≠ 1 := by
     intro heq
     have hm : firstSwap h ∈ f.ker := MonoidHom.mem_ker.mpr heq
@@ -57,16 +57,38 @@ theorem alternatingKernel {n : ℕ} (h : 2 ≤ n) (f : Perm (Fin n) →* G)
   have hswap : firstSwap h * firstSwap h = 1 := Equiv.swap_mul_self _ _
   have hsq : f (firstSwap h) * f (firstSwap h) = 1 := by
     rw [← map_mul, hswap, map_one]
-  refine ⟨ht, hsq, even, ?_, ?_⟩
-  · intro σ hs
+  have even : ∀ σ, Perm.sign σ = 1 → f σ = 1 := by
+    intro σ hs
+    have hm : σ ∈ alternatingGroup (Fin n) := Perm.mem_alternatingGroup.mpr hs
+    exact MonoidHom.mem_ker.mp (hk.symm ▸ hm)
+  have odd : ∀ σ, Perm.sign σ = -1 → f σ = f (firstSwap h) := by
+    intro σ hs
+    -- quoted result: grp.permutations.alternating-group, the odd coset
+    have factor : σ = firstSwap h * (firstSwap h * σ) := by rw [← mul_assoc, hswap, one_mul]
     have hm := even (firstSwap h * σ) (by rw [map_mul, sign_firstSwap, hs]; simp)
-    rw [map_mul] at hm
-    calc
-      f σ = 1 * f σ := (one_mul _).symm
-      _ = f (firstSwap h) * (f (firstSwap h) * f σ) := by rw [← mul_assoc, hsq]
-      _ = f (firstSwap h) := by rw [hm, mul_one]
-  · have : Nontrivial (Fin n) := Fintype.one_lt_card_iff_nontrivial.mp (by simpa using (show 1 < n by omega))
-    rw [← Subgroup.index_ker, hk, alternatingGroup.index_eq_two]
+    exact (congrArg f factor).trans (by rw [map_mul, hm, mul_one])
+  have values (y : G) : y ∈ f.range ↔ y = 1 ∨ y = f (firstSwap h) := by
+    constructor
+    · rintro ⟨σ,rfl⟩
+      exact (Int.units_eq_one_or (Perm.sign σ)).imp (even σ) (odd σ)
+    · rintro (rfl | rfl)
+      · exact f.range.one_mem
+      · exact ⟨_,rfl⟩
+  refine ⟨ht,hsq,even,odd,?_,values⟩
+  apply (Nat.card_eq_two_iff' (1 : f.range)).mpr
+  refine ⟨⟨_,(values _).mpr (.inr rfl)⟩, fun h => ht (congrArg Subtype.val h), ?_⟩
+  intro y hy
+  exact Subtype.ext (((values y.val).mp y.property).resolve_left (fun e => hy (Subtype.ext e)))
+
+/-- grp.permutations.homomorphic-images-of-sn.proof-the-kernel-is-a-normal-subgroup. Parity formula and image size from kernel-an. -/
+theorem alternatingKernel {n : ℕ} (h : 2 ≤ n) (f : Perm (Fin n) →* G)
+    (hk : f.ker = alternatingGroup (Fin n)) :
+    let t := f (firstSwap h)
+    t ≠ 1 ∧ t * t = 1 ∧
+      (∀ σ, Perm.sign σ = 1 → f σ = 1) ∧
+      (∀ σ, Perm.sign σ = -1 → f σ = t) ∧ Nat.card f.range = 2 := by
+  obtain ⟨a,b,c,d,e,_⟩ := parityRange h f hk
+  exact ⟨a,b,c,d,e⟩
 
 /-- Source: grp.permutations.homomorphic-images-of-sn, part 2.
 The three mutually exclusive cases correspond to the three possible kernels. -/
@@ -75,13 +97,39 @@ theorem symmetricFromFive {n : ℕ} (h : 5 ≤ n) (f : Perm (Fin n) →* G) :
     let K := f.ker = alternatingGroup (Fin n)
     let T := ∀ σ, f σ = 1
     (I ∧ ¬ K ∧ ¬ T) ∨ (¬ I ∧ K ∧ ¬ T) ∨ (¬ I ∧ ¬ K ∧ T) := by
-  obtain ⟨hbot, htop⟩ := SymmetricNormal.alternatingStrictlyBetween h
+  -- kernels (core): grp.homs.kernel-normal and grp.permutations.normal-subgroups-of-sn
+  have cases := (SymmetricNormal.normalSubgroupsFromFive h f.ker).mp
+    (Homomorphisms.KernelsAndProjections.kernelNormalByConjugation f)
+  let a : Fin n := ⟨0, by omega⟩
+  let b : Fin n := ⟨1, by omega⟩
+  let c : Fin n := ⟨2, by omega⟩
+  have ab : a ≠ b := by intro e; have := congrArg Fin.val e; contradiction
+  have bc : b ≠ c := by intro e; have := congrArg Fin.val e; exact (by decide : (1 : ℕ) ≠ 2) this
+  have ac : a ≠ c := by intro e; have := congrArg Fin.val e; contradiction
+  let cycle := swap a b * swap b c
+  have hbot : ⊥ < alternatingGroup (Fin n) := by
+    apply bot_lt_iff_ne_bot.mpr
+    intro eq
+    have mem : cycle ∈ alternatingGroup (Fin n) := by
+      rw [Perm.mem_alternatingGroup, show cycle = swap a b * swap b c from rfl, map_mul,
+        Perm.sign_swap ab, Perm.sign_swap bc]
+      simp
+    rw [eq, Subgroup.mem_bot] at mem
+    have moved : cycle a = b := by simp [cycle, swap_apply_of_ne_of_ne ab ac]
+    rw [mem] at moved
+    exact ab moved
+  have htop : alternatingGroup (Fin n) < ⊤ := by
+    apply lt_top_iff_ne_top.mpr
+    intro eq
+    have mem : swap a b ∈ alternatingGroup (Fin n) := eq.symm ▸ Subgroup.mem_top _
+    rw [Perm.mem_alternatingGroup, Perm.sign_swap ab] at mem
+    norm_num at mem
   have hb : (⊥ : Subgroup (Perm (Fin n))) ≠ alternatingGroup (Fin n) := ne_of_lt hbot
   have ht : alternatingGroup (Fin n) ≠ (⊤ : Subgroup (Perm (Fin n))) := ne_of_lt htop
   have hbt : (⊥ : Subgroup (Perm (Fin n))) ≠ ⊤ := ne_of_lt (lt_trans hbot htop)
   dsimp only
-  simp only [← f.ker_eq_bot_iff, ← ker_top_iff_trivial f]
-  rcases (SymmetricNormal.normalSubgroupsFromFive h f.ker).mp inferInstance with hk | hk | hk
+  simp only [Homomorphisms.homInjectiveIffTrivialKernelByCollision, ← ker_top_iff_trivial f]
+  rcases cases with hk | hk | hk
   · exact Or.inl ⟨hk, hk ▸ hb, hk ▸ hbt⟩
   · exact Or.inr (Or.inl ⟨hk ▸ Ne.symm hb, hk, hk ▸ ht⟩)
   · exact Or.inr (Or.inr ⟨hk ▸ Ne.symm hbt, hk ▸ Ne.symm ht, hk⟩)
@@ -139,6 +187,90 @@ theorem homomorphicImagesFromFive {n : ℕ} (h : 5 ≤ n) :
   exact ⟨alternatingFromFive h,
     fun f => ⟨symmetricFromFive h f, alternatingKernel (by omega) f⟩,
     involutionHom (by omega)⟩
+
+/-- grp.permutations.homomorphic-images-of-sn.proof-the-kernel-is-a-normal-subgroup. images: restriction to the range and the singleton image. -/
+private theorem imageCases {D : Type*} [Group D] (f : D →* G) :
+    (Function.Injective f → Nonempty (D ≃* f.range)) ∧
+    ((∀ x, f x = 1) → Nat.card f.range = 1) := by
+  refine ⟨fun hi => ⟨Homomorphisms.Isomorphisms.embeddingOntoImage f hi⟩, ?_⟩
+  intro ht
+  have eq : f.ker = ⊤ := (ker_top_iff_trivial f).mpr ht
+  rw [MonoidHom.ker_eq_top_iff] at eq
+  rw [eq, MonoidHom.range_one, Subgroup.card_bot]
+
+/-- grp.permutations.homomorphic-images-of-sn.proof-the-kernel-is-a-normal-subgroup. All five steps, including evaluation at the first swap. -/
+theorem kernelIsNormalSubgroup {n : ℕ} (h : 5 ≤ n) :
+    (∀ f : alternatingGroup (Fin n) →* G, Function.Injective f ∨ ∀ σ, f σ = 1) ∧
+    (∀ f : Perm (Fin n) →* G,
+      let I := Function.Injective f
+      let K := f.ker = alternatingGroup (Fin n)
+      let T := ∀ σ, f σ = 1
+      ((I ∧ ¬ K ∧ ¬ T) ∨ (¬ I ∧ K ∧ ¬ T) ∨ (¬ I ∧ ¬ K ∧ T)) ∧
+      (K →
+        let t := f (firstSwap (by omega))
+        t ≠ 1 ∧ t * t = 1 ∧
+          (∀ σ, Perm.sign σ = 1 → f σ = 1) ∧
+          (∀ σ, Perm.sign σ = -1 → f σ = t) ∧ Nat.card f.range = 2)) ∧
+    (∀ t : G, t * t = 1 → t ≠ 1 →
+      ∃! f : Perm (Fin n) →* G,
+        f.ker = alternatingGroup (Fin n) ∧ f (firstSwap (by omega)) = t) ∧
+    Function.Injective (alternatingGroup (Fin n)).subtype ∧
+    Function.Injective (MonoidHom.id (Perm (Fin n))) ∧
+    (∀ f : alternatingGroup (Fin n) →* G,
+      (Function.Injective f → Nonempty (alternatingGroup (Fin n) ≃* f.range)) ∧
+      ((∀ x, f x = 1) → Nat.card f.range = 1)) ∧
+    (∀ f : Perm (Fin n) →* G,
+      (Function.Injective f → Nonempty (Perm (Fin n) ≃* f.range)) ∧
+      ((∀ x, f x = 1) → Nat.card f.range = 1) ∧
+      (f.ker = alternatingGroup (Fin n) → ∀ y, y ∈ f.range ↔
+        y = 1 ∨ y = f (firstSwap (by omega)))) ∧
+    (∀ t : G, t * t = 1 ↔ ∃! f : Perm (Fin n) →* G,
+      ¬ Function.Injective f ∧ f (firstSwap (by omega)) = t) := by
+  -- out-of-an
+  have alt := alternatingFromFive (G := G) h
+  -- kernels
+  have classify := symmetricFromFive (G := G) h
+  -- kernel-an
+  have h2 : 2 ≤ n := by omega
+  have parity := parityRange (G := G) h2
+  -- each-occurs
+  have occurs := involutionHom (G := G) h2
+  -- images
+  refine ⟨alt, fun f => ⟨classify f, alternatingKernel h2 f⟩, occurs,
+    Subtype.val_injective, Function.injective_id, imageCases,
+    fun f => ⟨(imageCases f).1, (imageCases f).2, fun hk => (parity f hk).2.2.2.2.2⟩, ?_⟩
+  intro t
+  constructor
+  · intro sq
+    by_cases ht : t = 1
+    · subst t
+      have triv : ∀ σ, (1 : Perm (Fin n) →* G) σ = 1 := fun _ => rfl
+      refine ⟨1, ⟨?_,rfl⟩, ?_⟩
+      · rcases classify 1 with q | q | q
+        · exact (q.2.2 triv).elim
+        · exact q.1
+        · exact q.1
+      · rintro f ⟨ni,he⟩
+        rcases classify f with q | q | q
+        · exact (ni q.1).elim
+        · exact ((parity f q.2.1).1 he).elim
+        · exact MonoidHom.ext q.2.2
+    obtain ⟨f,⟨hk,he⟩,uniq⟩ := occurs t sq ht
+    refine ⟨f,⟨?_,he⟩,?_⟩
+    · rcases classify f with q | q | q
+      · exact (q.2.1 hk).elim
+      · exact q.1
+      · exact q.1
+    · rintro g ⟨ni,eg⟩
+      rcases classify g with q | q | q
+      · exact (ni q.1).elim
+      · exact uniq g ⟨q.2.1,eg⟩
+      · exact (ht (eg.symm.trans (q.2.2 _))).elim
+  · rintro ⟨f,⟨ni,rfl⟩,_⟩
+    rcases classify f with q | q | q
+    · exact (ni q.1).elim
+    · exact (parity f q.2.1).2.1
+    · rw [q.2.2, one_mul]
 
 /-- Source: grp.permutations.false-homomorphic-images-of-sn-for-all-n.witness.
 Use the quotient projections by Mathlib's Klein four subgroup and its image in `S₄`.

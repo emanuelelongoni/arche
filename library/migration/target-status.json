@@ -1114,10 +1114,16 @@
     ]
   },
   "grp.free.higman-relations-no-finite-quotients": {
-    "state": "planned",
-    "incoming_atoms": 5,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
-    "description": "for n >= 2 the group with generators x_1, ..., x_n and relations x_i x_(i+1) x_i^-1 = x_(i+1)^2 (indices mod n) has no non-trivial finite quotient; for n = 2 and n = 3 it is trivial, and for n = 4 it is infinite (stated)"
+    "description": "for n >= 2 the group with generators x_1, ..., x_n and relations x_i x_(i+1) x_i^-1 = x_(i+1)^2 (indices mod n) has no non-trivial finite quotient; for n = 2 and n = 3 it is trivial, and for n = 4 it is infinite (stated)",
+    "successors": [
+      "grp.free.higman-relations-no-finite-quotients",
+      "grp.free.higman-two-generators-trivial",
+      "grp.free.higman-three-generators-trivial",
+      "grp.free.eg-higman-group-on-four-generators"
+    ]
   },
   "grp.linear.element-orders-in-gl2": {
     "state": "resolved",

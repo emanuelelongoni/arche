@@ -1,0 +1,120 @@
+id: grp.free.higman-three-generators-trivial.proof-conjugate-by-a-squared-in-two-ways
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof that three elements with $a b a^{-1} = b^2$, $b c b^{-1} = c^2$, $c a c^{-1} = a^2$ are trivial: conjugate $b$ by $a^2$ in two ways.**
+
+  *Idea.* The first relation says that conjugating by $a$ squares $b$. So conjugating by $a^2$ raises $b$ to the fourth power: $a^2 b a^{-2} = b^4$. But the third relation gives a second name for $a^2$, namely $c a c^{-1}$. Computing $a^2 b a^{-2}$ with this name, and moving $c$ through with the other relations, gives a relation between the squares: $b^2 c^2 = a^{-2}$. Conjugating that by $a$ once more gives $b^2 = a^3$. Now $b^2$ is a power of $a$, so conjugating by $a$ does not change it; but conjugating by $a$ squares it. So $b^2 = e$, and the three relations then remove $b$, $c$ and $a$ in turn.
+
+  The three relations are referred to as
+
+  $$\text{(R1)}\ \ a b a^{-1} = b^2 , \qquad \text{(R2)}\ \ b c b^{-1} = c^2 , \qquad \text{(R3)}\ \ c a c^{-1} = a^2 .$$
+
+  **Step 1 (rules for moving letters).** Five consequences of single relations, used below.
+
+  - (M1) $c\, a^{-1} = a^{-2}\, c$. Taking inverses in (R3) gives $c a^{-1} c^{-1} = a^{-2}$; multiply on the right by $c$.
+  - (M2) $a\, c\, a^{-1} = a^{-1} c$. By (M1), $a\,(c a^{-1}) = a\, a^{-2} c = a^{-1} c$.
+  - (M3) $c^{-1} b\, c = c\, b$. Multiplying (R2) on the right by $b$ gives $bc = c^2 b$; multiply on the left by $c^{-1}$.
+  - (M4) $b\, c^{-1} = c^{-2}\, b$. Taking inverses in (R2) gives $b c^{-1} b^{-1} = c^{-2}$; multiply on the right by $b$.
+  - (M5) $a\, b^2 a^{-1} = b^4$ and $a^2 b\, a^{-2} = b^4$. Squaring (R1): $a b^2 a^{-1} = (a b a^{-1})^2 = (b^2)^2 = b^4$. Then $a^2 b a^{-2} = a\,(a b a^{-1})\,a^{-1} = a b^2 a^{-1} = b^4$.
+
+  **Step 2 (the core step: $b^2 c^2 = a^{-2}$).** Compute $a^2 b a^{-2}$ again, writing $a^2 = c a c^{-1}$ by (R3), and so $a^{-2} = c a^{-1} c^{-1}$:
+
+  $$a^2\, b\, a^{-2} = c\,a\,c^{-1} \cdot b \cdot c\,a^{-1}c^{-1} = c\,a\,\big(c^{-1} b\, c\big)\,a^{-1} c^{-1} .$$
+
+  Now work from the inside out.
+
+  - By (M3) the bracket is $c b$, so the product is $c\, a\, c\, b\, a^{-1} c^{-1}$.
+  - Insert $a^{-1} a$ between $c$ and $b$: $a\, c\, b\, a^{-1} = (a c a^{-1})(a b a^{-1})$. By (M2) and (R1) this is $a^{-1} c \cdot b^2$. The product is now $c\, a^{-1} c\, b^2 c^{-1}$.
+  - By (M1), $c\, a^{-1} = a^{-2} c$. The product is now $a^{-2}\, c^2 b^2 c^{-1}$.
+  - It remains to simplify $c^2 b^2 c^{-1}$. Write $c^2 = b c b^{-1}$ by (R2):
+    $$c^2 b^2 c^{-1} = b\,c\,b^{-1} b^2 c^{-1} = b\,c\,(b\,c^{-1}) = b\,c\,c^{-2}\,b = (b\,c^{-1})\,b = c^{-2}\, b\, b = c^{-2} b^2 ,$$
+    using (M4) at the third and at the fifth equality.
+
+  So $a^2 b a^{-2} = a^{-2} c^{-2} b^2$. By (M5) the same element is $b^4$:
+
+  $$b^4 = a^{-2}\, c^{-2}\, b^2 .$$
+
+  Multiplying on the right by $b^{-2}$ gives $b^2 = a^{-2} c^{-2}$, and multiplying this on the right by $c^2$ gives
+
+  $$b^2 c^2 = a^{-2} . \tag{S}$$
+
+  This is the step that carries the proof. Each relation by itself only moves one letter past another. Here all three are used on one element, and the outcome (S) is a relation of a new kind, between powers of the three generators with no conjugation in it.
+
+  **Step 3 ($b^2 = a^3$).** Conjugate (S) by $a$. The right side does not change: $a\, a^{-2} a^{-1} = a^{-2}$. The left side becomes
+
+  $$a\, b^2 c^2 a^{-1} = (a b^2 a^{-1})\,(a c a^{-1})^2 = b^4\,(a^{-1} c)^2 = b^4\, a^{-1} c\, a^{-1} c ,$$
+
+  by (M5) and (M2). So $b^4\, a^{-1} c\, a^{-1} c = a^{-2}$, and by (S) the right side is $b^2 c^2$:
+
+  $$b^4\, a^{-1} c\, a^{-1} c = b^2 c^2 .$$
+
+  Multiply on the left by $b^{-2}$ and on the right by $c^{-1}$: $b^2\, a^{-1}\, c\, a^{-1} = c$. By (M1), $c\, a^{-1} = a^{-2} c$, so the left side is $b^2 a^{-1} a^{-2} c = b^2 a^{-3} c$. Thus $b^2 a^{-3} c = c$; multiplying on the right by $c^{-1}$ gives $b^2 a^{-3} = e$, that is
+
+  $$b^2 = a^3 .$$
+
+  **Step 4 (collapse).** Since $b^2 = a^3$ is a power of $a$, it commutes with $a$: $a\, b^2 a^{-1} = a\, a^3 a^{-1} = a^3 = b^2$. By (M5), $a\, b^2 a^{-1} = b^4$. So $b^4 = b^2$, and $b^2 = e$. Then:
+
+  - (R1) gives $a b a^{-1} = b^2 = e$, so $b = a^{-1} e\, a = e$.
+  - (R2) with $b = e$ reads $c = c^2$, so $c = e$.
+  - (R3) with $c = e$ reads $a = a^2$, so $a = e$.
+
+  **Step 5 (the presented group).** In $P = \langle a, b, c \mid a b a^{-1} b^{-2},\ b c b^{-1} c^{-2},\ c a c^{-1} a^{-2} \rangle$ the elements $\bar a, \bar b, \bar c$ given by the generators satisfy (R1), (R2), (R3), because the relators have value $e$ in $P$ (statement 2 of [[grp.free.presentation-is-largest-model]]). By Steps 1 to 4 all three are $e$. They generate $P$ (statement 1), so $P = \lbrace e \rbrace$. $\blacksquare$
+
+  *Where the hypotheses were used.* (R1) gives (M5), is used inside Step 2 and finishes Step 4. (R2) gives (M3) and (M4), both used in Step 2, and removes $c$ in Step 4. (R3) gives (M1) and (M2) and the second name for $a^2$ in Step 2, and removes $a$ in Step 4. Nothing else about the group is used; in particular it need not be finite.
+
+  *On the method.* The blueprint item names enumeration (the Todd–Coxeter procedure run on this presentation stops with one row) as the way to see that the group is trivial. The derivation above replaces it by a calculation that can be checked line by line.
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+proves: grp.free.higman-three-generators-trivial
+scope_review: reconciled
+references:
+- grp.free.presentation-is-largest-model
+- tech.evaluate-a-product-two-ways
+requires:
+- atom: grp.free.presentation-is-largest-model
+  capability: apply
+  reason: In step 5 the generators of the presented group satisfy the relations and generate it.
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: Step 2 evaluates the conjugate of b by a squared once through the first relation and once through the third ([[tech.evaluate-a-product-two-ways]]).
+steps:
+- id: moving-rules
+  inputs:
+  - the three relations
+  output: the rules (M1) to (M5) for moving one letter past another, and a^2 b a^-2 = b^4
+- id: squares-relation
+  inputs:
+  - a^2 = c a c^-1
+  - the rules (M1) to (M5)
+  output: 'core step: a^2 b a^-2 computed a second way is a^-2 c^-2 b^2, hence b^2 c^2 = a^-2'
+  technique: tech.evaluate-a-product-two-ways
+  after:
+  - moving-rules
+- id: b-squared-is-a-cubed
+  inputs:
+  - b^2 c^2 = a^-2, conjugated by a
+  - the rules (M1), (M2), (M5)
+  output: b^2 = a^3
+  after:
+  - squares-relation
+- id: collapse
+  inputs:
+  - b^2 = a^3 commutes with a
+  - a b^2 a^-1 = b^4
+  output: b^2 = e, then b = e, c = e and a = e
+  after:
+  - b-squared-is-a-cubed
+- id: presented-group
+  inputs:
+  - the generators of the presented group satisfy the relations and generate it
+  output: the presented group is trivial
+  after:
+  - collapse
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/HigmanRelations.lean
+  declaration: Arche.Lessons.Free.HigmanRelations.threeGenerators
+  scope: 'Follows the five steps in order. Steps moving-rules to collapse are the four commented blocks of the private lemma threeElements, which threeGenerators takes as its first part; negative powers are written as inverses of natural powers. Step moving-rules: M1, M2, M3, M4 and the pair M5, each with the equality of the prose. Step squares-relation, the core step: the calc second rewrites a²b(a²)⁻¹ through a² = cac⁻¹ and passes through the same intermediate products as the prose (M3, then M2 with the first relation, then M1, then the inner calc for c²b²c⁻¹ with M4 used twice), ending at a⁻²c⁻²b²; fourth compares it with b⁴ from M5, half cancels b², and S is b²c² = a⁻². Step b-squared-is-a-cubed: lhs is the conjugate of S by a computed with M5 and M2, conjugated compares it with S, reduced cancels b² and c, hc applies M1, and cube is b² = a³. Step collapse: fixed (a power of a commutes with a) against M5 gives b² = 1, then b, c and a in turn. Step presented-group is the second part of threeGenerators, by the lemmas relation and generated (the two quoted statements of grp.free.presentation-is-largest-model, from PresentedGroup.mk_eq_mk_of_mul_inv_mem and PresentedGroup.generated_by). No step is left out.'

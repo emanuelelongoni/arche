@@ -13,3 +13,24 @@ source:
 references:
 - grp.cosets.disjoint-normals-commute
 - x.grp.cosets.normal-subgroups.02
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Uses D_4 with the quarter turn r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The two subgroups are normal.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The two subgroups are abelian and the group is not.
+- atom: x.grp.cosets.normal-subgroups.02.solution
+  capability: apply
+  reason: Finds the normal subgroups of D_4, among them R and V.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Gives the size of the product RV.
+- atom: grp.cosets.disjoint-normals-commute
+  capability: read
+  reason: The example explains why that theorem does not apply.
+prerequisite_assessment:
+  assessor: Fable

@@ -34,3 +34,24 @@ source:
   first: 138
   last: 165
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: Each case multiplies cosets through representatives.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups used are the sets nZ of multiples in the integers under addition.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Uses the quaternion group with the elements i, j, k and their products.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The answer is that the first two subgroups are normal and the third is not.
+prerequisite_assessment:
+  assessor: Fable

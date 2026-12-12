@@ -20,3 +20,24 @@ references:
 - grp.cosets.lagrange
 - grp.cosets.product-is-subgroup
 - grp.cosets.product-set
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: 'Rule 3: a subgroup times itself is itself.'
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Gives the size of each product.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A set of 4 elements is not a subgroup of S_3.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: A product that is not a subgroup has HK different from KH.
+prerequisite_assessment:
+  assessor: Fable

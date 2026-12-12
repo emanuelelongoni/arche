@@ -12,3 +12,11 @@ requires:
 - atom: grp.cosets.double-coset
   reason: The summands are indexed by the distinct double cosets.
   capability: read
+- atom: grp.cosets.index
+  capability: read
+  reason: The second formula is a sum of indices.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Each summand involves the conjugate subgroup xKx^{-1}.
+prerequisite_assessment:
+  assessor: Fable

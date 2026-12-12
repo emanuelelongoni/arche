@@ -17,3 +17,12 @@ source_proof_group:
 - grp.cosets.join-of-permuting-family.proof-build-up-from-pairs
 - grp.cosets.join-of-permuting-family.proof-shorten-words
 references: []
+requires:
+- atom: grp.cosets.join-of-permuting-family.proof-build-up-from-pairs
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.join-of-permuting-family.proof-shorten-words
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

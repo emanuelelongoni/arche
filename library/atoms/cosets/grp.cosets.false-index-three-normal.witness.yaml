@@ -19,3 +19,18 @@ references:
 - grp.classification.order-up-to-15
 - grp.cosets.false-index-power-lands
 - grp.cosets.index-two-normal
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.zoo.smallest-nonabelian-group
+  capability: apply
+  reason: 'Minimality: every group of order less than 6 is abelian.'
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: 'Minimality: every subgroup of an abelian group is normal.'
+prerequisite_assessment:
+  assessor: Fable

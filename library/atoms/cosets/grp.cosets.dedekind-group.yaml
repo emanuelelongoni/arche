@@ -28,3 +28,27 @@ relations:
   target: grp.order.modular-lattice
   reason: When every subgroup is normal, Sub(G) = NSub(G) is modular by statement 3; Q_8 is a non-abelian
     instance.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: A Dedekind group is one in which every subgroup is normal.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: A Hamiltonian group is a non-abelian Dedekind group.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The first Hamiltonian group, and a factor in the classification, is the quaternion group.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: One listed property is that any two subgroups permute.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The classification is stated as a direct product of three groups.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The classification is up to isomorphism.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: One factor of the classification is described by the orders of its elements.
+prerequisite_assessment:
+  assessor: Fable

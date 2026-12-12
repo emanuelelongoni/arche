@@ -12,3 +12,15 @@ source:
   first: 193
   last: 198
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The sets conjugated are left and right cosets.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: Cosets and the subgroup are conjugated as subsets.
+- atom: grp.cosets.conjugate-subgroup-closure
+  capability: read
+  reason: Calling the result a coset presupposes that gHg^{-1} is a subgroup.
+prerequisite_assessment:
+  assessor: Fable

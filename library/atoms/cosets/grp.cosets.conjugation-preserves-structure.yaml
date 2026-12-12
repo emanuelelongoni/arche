@@ -20,3 +20,21 @@ source:
   last: 189
 references:
 - grp.foundations.conjugate-power
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The map studied sends x to its conjugate by g.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: Part 7 is about conjugates of subsets.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Part 7 conjugates a product ST of subsets.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 4 compares orders of elements.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The summary calls conjugation an isomorphism of the group with itself.
+prerequisite_assessment:
+  assessor: Fable

@@ -17,3 +17,33 @@ source:
 references:
 - grp.cosets.centre-from-generators
 - grp.zoo.q8
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The example computes centres.
+- atom: grp.cosets.centre-from-generators
+  capability: apply
+  reason: The centre is the intersection of the centralisers of two generators.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: A conjugate of a cycle is found by relabelling its entries.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup of S_3 containing A_3 has order 3 or 6.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Uses D_4 with the quarter turn r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.cosets.pair-d4-commuting-with-r-and-with-s
+  capability: apply
+  reason: Computes the centralisers of r and of s in D_4.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Uses the quaternion group with the elements i, j, k and their products.
+prerequisite_assessment:
+  assessor: Fable

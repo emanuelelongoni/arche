@@ -17,3 +17,36 @@ source:
 references:
 - grp.cosets.centraliser-sandwich
 - grp.actions.class-size-finite-order
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The example lists centralisers.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The example lists conjugacy classes.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Uses D_4 with the quarter turn r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Uses the quaternion group with the elements i, j, k and their products.
+- atom: grp.cosets.eg-classes-of-small-groups
+  capability: apply
+  reason: Gives the classes of the three groups.
+- atom: grp.cosets.pair-d4-commuting-with-r-and-with-s
+  capability: apply
+  reason: Computes the centralisers of r and of s in D_4.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: Each line is checked against class size times centraliser order.
+- atom: grp.cosets.centraliser-sandwich
+  capability: apply
+  reason: The centraliser of a non-central element lies strictly between the centre and the group.
+prerequisite_assessment:
+  assessor: Fable

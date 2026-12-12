@@ -8,6 +8,11 @@ source:
   path: migration/source/blueprint/grp.cosets.yaml
 references: []
 requires:
-- atom: grp.cosets.quotient-group
-  reason: Normality makes it possible to measure the order of xN in the quotient.
+- atom: grp.cosets.normal-subgroup
   capability: read
+  reason: The hypothesis is that N is normal.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that the order of N is coprime to its index.
+prerequisite_assessment:
+  assessor: Fable

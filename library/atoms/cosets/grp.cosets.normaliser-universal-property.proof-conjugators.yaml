@@ -19,5 +19,10 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Normality tests all conjugators in the chosen ambient subgroup.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Identity, products and inverses are checked for the set of normalising elements.
 proves: grp.cosets.normaliser-universal-property
 scope_review: reconciled
+prerequisite_assessment:
+  assessor: Fable

@@ -15,3 +15,24 @@ source:
 references:
 - grp.foundations.eg-residues-under-addition
 - grp.foundations.isomorphic-groups
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Each part describes a quotient group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups and their quotients are cyclic, with named generators.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: Part 1 forms quotients by the subgroups nZ of the integers.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Part 1 identifies Z/nZ with the group of residues modulo n defined there.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part 1 asserts two isomorphisms.
+- atom: grp.foundations.finite-cyclic-subgroups-by-order
+  capability: read
+  reason: Part 2 speaks of the subgroup of order d of a finite cyclic group, which is unique.
+prerequisite_assessment:
+  assessor: Fable

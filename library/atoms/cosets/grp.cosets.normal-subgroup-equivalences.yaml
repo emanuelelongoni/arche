@@ -28,10 +28,21 @@ source:
   last: 165
 references: []
 requires:
-- atom: grp.cosets.normal-subgroup
+- atom: grp.cosets.coset
   capability: read
-  reason: Provides the terminology used in the assertion.
+  reason: Conditions 3, 4 and 7 are stated with left and right cosets.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: Conditions 1 and 2 are stated with the conjugate gHg^{-1}.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Condition 5 is stated with conjugacy classes.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Condition 7 is about the set product of two cosets.
 relations:
 - relation: illuminates
   target: grp.cosets.normal-subgroup
   reason: Isolates the mathematical assertion accompanying the definition.
+prerequisite_assessment:
+  assessor: Fable

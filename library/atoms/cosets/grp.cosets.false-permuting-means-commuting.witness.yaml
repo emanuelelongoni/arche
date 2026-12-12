@@ -12,3 +12,15 @@ source:
   last: 377
 refutes: grp.cosets.false-permuting-means-commuting
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.pair-two-products-in-s3
+  capability: apply
+  reason: Case 2 of the pair shows HK = KH = S_3.
+prerequisite_assessment:
+  assessor: Fable

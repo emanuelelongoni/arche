@@ -19,3 +19,12 @@ source_proof_group:
 references:
 - grp.cosets.false-gh-to-hg-well-defined
 - grp.cosets.quotient-group
+requires:
+- atom: grp.cosets.left-right-bijection.proof-inversion-swaps-sides
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.left-right-bijection.proof-check-representatives
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

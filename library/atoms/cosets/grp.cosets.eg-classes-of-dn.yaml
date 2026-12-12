@@ -17,3 +17,15 @@ source:
 references:
 - grp.cosets.conjugation-preserves-structure
 - grp.zoo.dn
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The example computes conjugates and classes.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Uses D_n with the rotation r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: 'Part 3: a conjugate of a power is the power of the conjugate.'
+prerequisite_assessment:
+  assessor: Fable

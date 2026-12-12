@@ -26,3 +26,39 @@ references:
 - grp.cosets.normality-on-generators
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.sign
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each item checks one of the conditions for normality.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Elements are sorted into even and odd permutations.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign is multiplicative.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Uses D_n with the rotation r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: 'Part 2: in a finite group normality is tested on generators.'
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The ambient group is GL_n of a field.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The subgroup is SL_n, the matrices of determinant 1.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The conjugacy classes of S_4 are its cycle types.
+- atom: grp.cosets.eg-affine-group-of-q
+  capability: read
+  reason: The last item uses the group of maps q -> αq + β defined there.
+prerequisite_assessment:
+  assessor: Fable

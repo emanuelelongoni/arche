@@ -17,3 +17,12 @@ source:
   first: 151
   last: 161
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The bound is on the index of the intersection.
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: The map goes from G/D to a product of the sets G/H_i.
+prerequisite_assessment:
+  assessor: Fable

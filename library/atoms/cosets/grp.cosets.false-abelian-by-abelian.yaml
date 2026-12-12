@@ -12,3 +12,12 @@ source:
   last: 474
 references:
 - grp.cosets.lifting-from-quotient
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The claim is about a normal subgroup N and the quotient G/N.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Hypotheses and conclusion say that groups are abelian.
+prerequisite_assessment:
+  assessor: Fable

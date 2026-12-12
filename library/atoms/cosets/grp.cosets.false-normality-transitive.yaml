@@ -16,3 +16,9 @@ relations:
   target: grp.series.subnormal-subgroup
   reason: Because normality is not transitive, a chain K ⊴ N ⊴ G defines a weaker relation, subnormality,
     which is transitive by construction.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim is that normality passes along a chain of two normal inclusions.
+prerequisite_assessment:
+  assessor: Fable

@@ -6,7 +6,7 @@ proves: grp.nilpotent.fitting-self-centralising
 body: |-
   **Proof A: a minimal normal subgroup of $G/F$ inside $CF/F$.**
 
-  *Idea.* If the centraliser $C$ of $F$ stuck out of $F$, the quotient $G/F$ would have an abelian minimal normal subgroup $A/F$ inside $CF/F$. The part $B = A \cap C$ of $A$ that centralises $F$ has its derived subgroup inside $F$, so $B' \le Z(B)$ and $B$ is nilpotent of class at most $2$. A nilpotent normal subgroup lies in $F$; so $B \le F$, and $A = FB$ collapses to $F$.
+  *Idea.* If the centraliser $C$ of $F$ stuck out of $F$, the quotient $G/F$ would have an abelian minimal normal subgroup $A/F$ inside $CF/F$. The part $B = A \cap C$ of $A$ that centralises $F$ has its derived subgroup $B' = [B, B]$ inside $F$, so $B'$ lies in the centre $Z(B)$ and $B$ is nilpotent of class at most $2$. A nilpotent normal subgroup lies in $F$; so $B \le F$, and $A = FB$ collapses to $F$.
 
   *Notation.* $F = F(G)$ and $C = C_G(F)$. For a group $B$, $B' = [B, B]$ is its derived subgroup. For subgroups $X$, $Y$ of $G$ with one of them normal, $XY$ is the subgroup of products $xy$. Of $F$ the proof uses two properties: it is normal in $G$ ([[grp.nilpotent.fitting-subgroup-characteristic]]), and it contains every nilpotent normal subgroup of $G$ ([[grp.nilpotent.fitting-subgroup-definition]]).
 
@@ -116,3 +116,7 @@ steps:
   - class-two
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FittingSolvable.lean
+  declaration: Arche.Lessons.Nilpotent.FittingSolvable.minimalNormalSubgroupAboveF
+  scope: 'Proves C_G(F(G)) ≤ F(G) for every finite solvable group by the five steps of the atom, as labelled blocks of one proof by contradiction. Step normal: the repository certificates fittingSubgroup_characteristic and centraliserNormalInNormaliser. Step choose: the image of FC in G/F is non-trivial and contains a minimal normal subgroup (minimalNormalBelow, proved in this file for the quoted grp.series.minimal-normal-subgroup-exists); A is its preimage, with F < A ≤ FC by Mathlib''s comap and map lemmas for a surjection, which stand for the quoted correspondence theorem; G/F is solvable by Mathlib''s instance, and the minimal normal subgroup is commutative by minimalNormalOfSolvable, proved in this file for what is used of the quoted grp.solvable.minimal-normal-elementary-abelian. Step split: the repository certificate dedekindLaw gives A = F(A ∩ C), and B = A ∩ C is normal. Step class-two, the core step: derivedL, derivedB and central prove A'' ≤ F, B'' ≤ F and that B'' is central in B (Mathlib''s quotient_commutative_iff_commutator_le for the quoted abelian quotient criterion); classTwoOfCentralQuotient, proved in this file, is the instance needed of the quoted grp.nilpotent.central-quotient-criterion and gives that the third term of the lower central series of B is trivial. Step absorb: Fitting.le_fittingSubgroup gives B ≤ F, hence A = F, a contradiction. The declaration proves the inclusion; the equality with Z(F) is not part of this proof. It does not use centralizer_le_fittingSubgroup_of_solvable, which is the route of the other proof.'

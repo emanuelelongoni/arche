@@ -39,6 +39,7 @@ import Arche.Lessons.Cosets.Statements.CyclicOverCentral
 import Arche.Lessons.Cosets.Statements.DedekindCancellation
 import Arche.Lessons.Cosets.Statements.DedekindIntermediate
 import Arche.Lessons.Cosets.Statements.DedekindLaw
+import Arche.Lessons.Cosets.Statements.DisjointNormalsCommute
 import Arche.Lessons.Cosets.Statements.DoubleCosetCounting
 import Arche.Lessons.Cosets.Statements.FermatEuler
 import Arche.Lessons.Cosets.Statements.IndexMultiplicative
@@ -53,13 +54,17 @@ import Arche.Lessons.Cosets.Statements.MaximalAbelianSelfCentralising
 import Arche.Lessons.Cosets.Statements.ModularIdentityForPermutingSubgroups
 import Arche.Lessons.Cosets.Statements.NormalClosure
 import Arche.Lessons.Cosets.Statements.NormalCoprimeIndexUnique
+import Arche.Lessons.Cosets.Statements.NormalIntersectionAndProduct
+import Arche.Lessons.Cosets.Statements.NormalLatticeModular
 import Arche.Lessons.Cosets.Statements.NormalSubgroupEquivalences
 import Arche.Lessons.Cosets.Statements.NormalUnionOfClasses
 import Arche.Lessons.Cosets.Statements.NormaliserUniversalProperty
 import Arche.Lessons.Cosets.Statements.NormalisingProduct
+import Arche.Lessons.Cosets.Statements.NormalityIsRelative
 import Arche.Lessons.Cosets.Statements.NormalityOnGenerators
 import Arche.Lessons.Cosets.Statements.OrderInQuotient
 import Arche.Lessons.Cosets.Statements.PeriodicOutsideCentre
+import Arche.Lessons.Cosets.Statements.PermutableSubgroups
 import Arche.Lessons.Cosets.Statements.Poincare
 import Arche.Lessons.Cosets.Statements.PoincareSeveralSubgroups
 import Arche.Lessons.Cosets.Statements.PowerLandsInFiniteIndex
@@ -69,6 +74,7 @@ import Arche.Lessons.Cosets.Statements.QuotientGroup
 import Arche.Lessons.Cosets.Statements.QuotientInherits
 import Arche.Lessons.Cosets.Statements.QuotientOfCyclic
 import Arche.Lessons.Cosets.Statements.SetProductLaws
+import Arche.Lessons.Cosets.Statements.SubgroupTimesNormal
 import Arche.Lessons.Cosets.Statements.TransversalUniqueFactorisation
 import Arche.Lessons.Cosets.SubgroupProducts
 import Arche.Lessons.Foundations.BinaryOperations

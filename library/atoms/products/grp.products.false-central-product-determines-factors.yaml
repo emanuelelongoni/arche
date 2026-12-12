@@ -1,0 +1,27 @@
+id: grp.products.false-central-product-determines-factors
+kind: refuted-claim
+cluster: products
+status: draft
+body: |-
+  **False statement.** "Let $K$ be a group and $C \le Z(K)$ a central subgroup. Let $H$ and $H'$ be groups with central subgroups $A \le Z(H)$ and $A' \le Z(H')$ and isomorphisms $\theta : A \to C$ and $\theta' : A' \to C$. If the central products $H \circ_\theta K$ and $H' \circ_{\theta'} K$ ([[grp.pgroups.central-product]]) are isomorphic, then $H$ and $H'$ are isomorphic." In short: if $H \circ K \cong H' \circ K$, with the same subgroup of $K$ amalgamated, then $H \cong H'$.
+
+  *Why it is tempting.* When $C$ is trivial the central products are the direct products $H \times K$ and $H' \times K$, and for finite groups the claim is then true: it is cancellation ([[grp.products.cancellation]], part 1). Moreover $H$ sits inside $H \circ_\theta K$ as a subgroup, and so does $K$, so it seems that an isomorphism fixing the role of $K$ must carry one copy to the other.
+
+  *Why the same $C$ is required in the claim.* Without it the claim fails for a trivial reason that says nothing about central products: with $K = C_2$, the product of $H = C_2$ and $K$ over $C = K$ and the product of $H' = \lbrace e \rbrace$ and $K$ over $C = \lbrace e \rbrace$ both have order $2$.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 681
+  last: 681
+references:
+- grp.pgroups.central-product
+- grp.products.cancellation
+requires:
+- atom: grp.pgroups.central-product
+  capability: read
+  reason: The claim is about external central products over a central subgroup of one factor.
+prerequisite_assessment:
+  assessor: Fable
+relations:
+- relation: contrasts-with
+  target: grp.products.cancellation
+  reason: For direct products of finite groups the common factor can be cancelled; for central products over a non-trivial subgroup it cannot.

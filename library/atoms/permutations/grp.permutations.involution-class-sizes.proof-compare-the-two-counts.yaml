@@ -3,33 +3,61 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  *Idea.* The classes and their sizes come from the cycle type. For the comparison, divide $|T_k|$ by $|T_1|$ and follow the quotient as $n$ grows with $k$ fixed, and then as $k$ grows.
+  **Proof of the theorem on the classes of elements of order 2: read the classes off the cycle type, then compare the two counts through their quotient.**
 
-  *Parts 1 and 2.* The order of a permutation is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]). That is $2$ exactly when every cycle has length $1$ or $2$ and at least one has length $2$; so the elements of order $2$ are those of cycle type $2^k 1^{n-2k}$ with $1 \le k \le n/2$. Two permutations are conjugate in $S_n$ exactly when they have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), so each $T_k$ is one class. The number of permutations with $m_1 = n - 2k$ fixed points, $m_2 = k$ cycles of length $2$ and no other cycles is, by [[grp.permutations.count-by-cycle-type]],
-  $$\frac{n!}{1^{\,n-2k}\,(n-2k)!\;2^k\,k!} .$$
-  For $k = 1$ this is $n!/(2\,(n-2)!) = n(n-1)/2$.
+  *Idea.* The cycle type of a permutation tells its order, its conjugacy class and the number of permutations like it, so parts 1 and 2 only quote three known results. Part 3 compares two explicit numbers. Divide $|T_k|$ by $|T_1|$ and watch the quotient grow, first when fixed points are added and then when $2$-cycles are added. With no fixed points the quotient starts below $1$, passes through $1$ exactly once, and stays above $1$ afterwards; with at least one fixed point it is always above $1$.
 
-  *Part 3.* Let $k \ge 2$ and put $m = n - 2k \ge 0$. Dividing the formula for $|T_k|$ by $|T_1| = n!/(2\,(n-2)!)$ gives
-  $$\frac{|T_k|}{|T_1|} = \frac{(n-2)!}{2^{k-1}\,k!\,(n-2k)!} = \frac{(2k-2+m)!}{2^{k-1}\,k!\,m!} =: R(k, m) .$$
-  We must show that $R(k, m) = 1$ only for $(k, m) = (3, 0)$, that $R(2, 0) < 1$, and that $R(k, m) > 1$ otherwise.
+  *Notation.* $n \ge 2$. A cycle type is written with multiplicities, so $2^k 1^{n-2k}$ means $k$ cycles of length $2$ and $n - 2k$ fixed points. $T_k$ is the set of permutations in $S_n$ of that type, for $1 \le k \le n/2$. In part 3, $k \ge 2$ and $m = n - 2k \ge 0$ is the number of fixed points of an element of $T_k$.
 
-  (i) *Growing $m$.* For $k \ge 2$,
-  $$\frac{R(k, m+1)}{R(k, m)} = \frac{2k-1+m}{m+1} > 1 ,$$
-  because $2k - 1 > 1$. So $R(k, 0) < R(k, 1) < R(k, 2) < \cdots$.
+  **Step 1 (which permutations have order 2).** *Claim: $g \in S_n$ has order $2$ exactly when $g \in T_k$ for some $k$ with $1 \le k \le n/2$.* The order of a permutation is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]). That number is $2$ exactly when every cycle length divides $2$, so is $1$ or $2$, and at least one cycle has length $2$ (otherwise the least common multiple is $1$). With $k$ the number of cycles of length $2$, the cycle type is $2^k 1^{n-2k}$, and $k \ge 1$, $2k \le n$.
 
-  (ii) *Growing $k$ with $m = 0$.* For $k \ge 2$,
-  $$\frac{R(k+1, 0)}{R(k, 0)} = \frac{(2k)!}{2^{k}\,(k+1)!} \cdot \frac{2^{k-1}\,k!}{(2k-2)!} = \frac{2k\,(2k-1)}{2\,(k+1)} = \frac{k\,(2k-1)}{k+1} > 1 ,$$
-  because $k(2k-1) - (k+1) = 2k^2 - 2k - 1 \ge 3$. The first values are
-  $$R(2, 0) = \frac{2!}{2 \cdot 2!} = \frac12 , \qquad R(3, 0) = \frac{4!}{4 \cdot 3!} = 1 ,$$
-  so $R(k, 0) > 1$ for every $k \ge 4$.
+  **Step 2 (each $T_k$ is one class).** Two permutations are conjugate in $S_n$ exactly when they have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]). So the set $T_k$ of all permutations of one cycle type is one conjugacy class. It is not empty, because $2k \le n$ leaves room for $k$ disjoint transpositions. Steps 1 and 2 are part 1.
 
-  Now take the cases in turn.
+  **Step 3 (the size of $T_k$).** The number of permutations with $m_j$ cycles of length $j$ for each $j$ is $n! / \prod_j j^{m_j}\, m_j!$ ([[grp.permutations.count-by-cycle-type]]). For $T_k$ the multiplicities are $m_1 = n - 2k$ and $m_2 = k$, so
 
-  - $k = 2$. $R(2, 0) = 1/2$ and $R(2, 1) = 3!/(2 \cdot 2! \cdot 1!) = 3/2$, so by (i) $R(2, m) \ge 3/2$ for $m \ge 1$. The value $1$ is not taken, and $R < 1$ only for $m = 0$, that is, $n = 4$.
-  - $k = 3$. $R(3, 0) = 1$, and by (i) $R(3, m) > 1$ for $m \ge 1$. The value $1$ is taken only for $m = 0$, that is, $n = 6$, where $|T_3| = 720/(8 \cdot 6) = 15 = |T_1|$.
-  - $k \ge 4$. By (i) and (ii), $R(k, m) \ge R(k, 0) > 1$.
+  $$|T_k| = \frac{n!}{1^{\,n-2k}\,(n-2k)!\;2^k\,k!} = \frac{n!}{2^k\,k!\,(n-2k)!} .$$
 
-  $\blacksquare$
+  For $k = 1$ this is $n!/(2\,(n-2)!) = n(n-1)/2$. This is part 2.
+
+  **Step 4 (the quotient).** Let $k \ge 2$. Divide the two numbers of Step 3 and cancel $n!$:
+
+  $$\frac{|T_k|}{|T_1|} = \frac{n!}{2^k\,k!\,(n-2k)!} \cdot \frac{2\,(n-2)!}{n!} = \frac{(n-2)!}{2^{k-1}\,k!\,(n-2k)!} .$$
+
+  Since $n - 2 = 2k - 2 + m$, the quotient depends only on $k$ and $m$:
+
+  $$R(k, m) = \frac{(2k-2+m)!}{2^{k-1}\,k!\,m!} .$$
+
+  So $|T_k|$ is smaller than, equal to or larger than $|T_1|$ according as $R(k, m)$ is smaller than, equal to or larger than $1$; in other words, according as $(n-2)!$ is smaller than, equal to or larger than $2^{k-1}\,k!\,(n-2k)!$. Part 3 is now a statement about $R$: we must show that $R(k, m) = 1$ only for $(k, m) = (3, 0)$, that $R(k, m) < 1$ only for $(k, m) = (2, 0)$, and that $R(k, m) > 1$ otherwise.
+
+  **Step 5 (one more fixed point makes the quotient larger).** *Claim: $R(k, m+1) > R(k, m)$ for $k \ge 2$ and $m \ge 0$.* Going from $m$ to $m + 1$ multiplies the numerator $(2k-2+m)!$ by $2k - 1 + m$ and the denominator factor $m!$ by $m + 1$. So
+
+  $$\frac{R(k, m+1)}{R(k, m)} = \frac{2k-1+m}{m+1} ,$$
+
+  and $2k - 1 + m > m + 1$ because $2k - 1 \ge 3$. So $R(k, 0) < R(k, 1) < R(k, 2) < \cdots$: for a fixed number of $2$-cycles, the smallest quotient is the one with no fixed points.
+
+  **Step 6 (the core step: with no fixed points, one more 2-cycle makes the quotient larger).** *Claim: $R(k+1, 0) > R(k, 0)$ for $k \ge 2$; and $R(2, 0) = \tfrac12$, $R(3, 0) = 1$.* By Step 5 everything now depends on the numbers
+
+  $$R(k, 0) = \frac{(2k-2)!}{2^{k-1}\,k!} ,$$
+
+  which compare $|T_k|$ with $|T_1|$ in degree $n = 2k$. Going from $k$ to $k + 1$ replaces $(2k-2)!$ by $(2k)! = 2k\,(2k-1)\,(2k-2)!$, replaces $2^{k-1}$ by $2^k = 2 \cdot 2^{k-1}$, and replaces $k!$ by $(k+1)! = (k+1)\,k!$. So
+
+  $$\frac{R(k+1, 0)}{R(k, 0)} = \frac{2k\,(2k-1)}{2\,(k+1)} = \frac{k\,(2k-1)}{k+1} .$$
+
+  This is larger than $1$ exactly when $k(2k-1) > k + 1$, that is, when $2k^2 - 2k - 1 > 0$. For $k \ge 2$ we have $2k^2 - 2k = 2k(k-1) \ge 4$, so the inequality holds. The first two values are computed directly:
+
+  $$R(2, 0) = \frac{2!}{2 \cdot 2!} = \frac12 , \qquad R(3, 0) = \frac{4!}{2^2 \cdot 3!} = \frac{24}{24} = 1 .$$
+
+  Since the sequence $R(2, 0), R(3, 0), R(4, 0), \dots$ is strictly increasing and its second term is $1$, we get $R(k, 0) > 1$ for every $k \ge 4$. (For instance $R(4, 0) = 6!/(2^3 \cdot 4!) = 720/192 = 15/4$.) This is the step where degree $6$ appears: the increasing sequence passes through the value $1$ at $k = 3$, that is, at $n = 2k = 6$.
+
+  **Step 7 (the cases).** Put Steps 5 and 6 together.
+
+  - $k = 2$. $R(2, 0) = \tfrac12 < 1$; this is $n = 4$, where $|T_2| = 3 < 6 = |T_1|$. Next, $R(2, 1) = 3!/(2 \cdot 2! \cdot 1!) = \tfrac32 > 1$, and by Step 5, $R(2, m) \ge \tfrac32$ for every $m \ge 1$. So for $k = 2$ the value $1$ is never taken.
+  - $k = 3$. $R(3, 0) = 1$; this is $n = 6$, where $|T_3| = 720/(8 \cdot 6) = 15 = |T_1|$. By Step 5, $R(3, m) > R(3, 0) = 1$ for $m \ge 1$.
+  - $k \ge 4$. By Step 5 and Step 6, $R(k, m) \ge R(k, 0) > 1$.
+
+  So $|T_k| = |T_1|$ exactly for $n = 6$, $k = 3$; $|T_k| < |T_1|$ exactly for $n = 4$, $k = 2$; and $|T_k| > |T_1|$ in every other case. This is part 3. $\blacksquare$
+
+  *Where the hypotheses were used.* $n \ge 2$ makes $T_1$ non-empty, so that dividing by $|T_1|$ in Step 4 is allowed. The bound $2k \le n$ is what makes $T_k$ non-empty (Step 2) and $m \ge 0$ (Step 4). The hypothesis $k \ge 2$ of part 3 is used in Steps 5 and 6, where the inequalities $2k - 1 > 1$ and $2k(k-1) > 1$ fail for $k = 1$; for $k = 1$ the quotient is $1$ for a trivial reason.
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 789
@@ -50,5 +78,39 @@ requires:
 - atom: grp.permutations.count-by-cycle-type
   capability: apply
   reason: Gives the number of permutations with k cycles of length 2 and n - 2k fixed points.
+steps:
+- id: order-two
+  inputs:
+  - the order of a permutation is the least common multiple of its cycle lengths
+  output: a permutation in S_n has order 2 exactly when its cycle type is 2^k 1^(n-2k) with 1 <= k and 2k <= n
+- id: one-class
+  inputs:
+  - two permutations are conjugate exactly when they have the same cycle type
+  output: each T_k is one conjugacy class of S_n, and it is not empty
+- id: count
+  inputs:
+  - the number of permutations of a given cycle type
+  output: T_k has n!/(2^k k! (n-2k)!) elements, and T_1 has n(n-1)/2
+- id: quotient
+  output: for k at least 2, comparing the sizes of T_k and T_1 is comparing (n-2)! with 2^(k-1) k! (n-2k)!, that is, comparing R(k, m) = (2k-2+m)!/(2^(k-1) k! m!) with 1, where m = n - 2k
+  after:
+  - count
+- id: more-fixed-points
+  output: R(k, m+1) is larger than R(k, m), because the quotient of the two is (2k-1+m)/(m+1)
+  after:
+  - quotient
+- id: more-cycles
+  output: 'core step: R(k+1, 0) is larger than R(k, 0) for k at least 2, because the quotient of the two is k(2k-1)/(k+1); with R(2, 0) = 1/2 and R(3, 0) = 1 this gives R(k, 0) > 1 for k at least 4'
+  after:
+  - quotient
+- id: cases
+  output: R(k, m) = 1 only for (k, m) = (3, 0), which is n = 6; R(k, m) < 1 only for (2, 0), which is n = 4; R(k, m) > 1 otherwise
+  after:
+  - more-fixed-points
+  - more-cycles
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfSn.lean
+  declaration: Arche.Lessons.Permutations.AutOfSn.involutionCompareCounts
+  scope: Proves parts 1 to 3 for Perm (Fin n), n at least 2, by the steps of the atom in order; part 3 is proved both for the class sizes themselves and in the cancelled form, with the values 15, 15 (degree 6) and 3, 6 (degree 4). Step order-two is primeOrderCycleType, which argues from Equiv.Perm.lcm_cycleType that every part divides 2 and that there is at least one part (Mathlib leaves fixed points out of the cycle type). Step one-class is repeatedCycleTypeClass, quoting isConj_iff_cycleType_eq. Step count is repeatedCycleTypeCard and singleCycleTypeCard, quoting Equiv.Perm.card_of_cycleType_mul_eq. Step quotient is classSizeQuotient, which cancels n! and shows that comparing the two class sizes is comparing (n-2)! with 2^(k-1) k! (n-2k)!. Step more-fixed-points is growFixedPoints, the factor (2k-1+m)/(m+1) in multiplied form. Step more-cycles, the core step, is growCycleCount with the exact factors 2k(2k-1) and 2(k+1), and the base values R(2,0) = 1/2 and R(3,0) = 1 inside involutionClassSizeComparison. Step cases is the split k = 2, k = 3, k at least 4 in involutionClassSizeComparison. No step is left out. The statement's declaration involutionClassSizes is now a projection of this one.

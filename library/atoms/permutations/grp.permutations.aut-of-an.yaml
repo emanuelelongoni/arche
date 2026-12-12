@@ -42,9 +42,9 @@ relations:
 prerequisite_assessment:
   assessor: Fable
 lean:
-  path: lean/Arche/Lessons/Permutations/AutOfSn.lean
-  declaration: Arche.Lessons.Permutations.AutOfSn.alternatingConjugationInjective
-  scope: 'Part 1 only: for n at least 4, degree 6 included, the conjugation homomorphism from Perm (Fin n) to the automorphism group of the alternating group is injective. Surjectivity (part 2) and part 3 are not formalised; the replay checks them for n up to 8.'
+  path: lean/Arche/Lessons/Permutations/AutByThreeCycles.lean
+  declaration: Arche.Lessons.Permutations.AutByThreeCycles.alternatingByThreeCycles
+  scope: 'Parts 1 to 3 for alternatingGroup (Fin n), with r the homomorphism MulAut.conjNormal. Part 1: r is injective for n at least 4, degree 6 included. Part 2: for n at least 4 and other than 6, r is bijective, the automorphism group has n! elements, the inner automorphisms are the image of the even permutations and have index 2, and r(s) is not inner for s odd. Part 3: in degree 3 there are exactly two automorphisms, r is onto with kernel A_3, and the one other than the identity is r of a transposition, which inverts the generator; for n at most 2 the alternating group has one element.'
 evidence_assessment:
-  value: replayed
-  assessor: Sol
+  value: certified
+  assessor: Astra

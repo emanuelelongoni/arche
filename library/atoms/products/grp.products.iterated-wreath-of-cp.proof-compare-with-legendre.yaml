@@ -1,0 +1,113 @@
+id: grp.products.iterated-wreath-of-cp.proof-compare-with-legendre
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on iterated wreath products of $C_p$: compute the order by a recursion and compare it with the power of $p$ in $(p^k)!$.**
+
+  *Idea.* Passing from $W_{k-1}$ to $W_k$ multiplies the number of points by $p$, raises the order to the $p$-th power and multiplies it by $p$. So the exponent $a_k$ of $p$ in $|W_k|$ satisfies $a_k = p\,a_{k-1} + 1$. The exponent of $p$ in $(p^k)!$ is computed by picking out the multiples of $p$ among $1, \dots, p^k$. Both come to $1 + p + \dots + p^{k-1}$, so the image of $W_k$ in the symmetric group is as large as a $p$-subgroup can be.
+
+  *Notation.* For an integer $m \ge 1$, $v_p(m)$ is the exponent of the largest power of $p$ dividing $m$; so $v_p(mm') = v_p(m) + v_p(m')$, by unique factorisation into primes. For $k \ge 2$ a point of $X_k$ is written $(t, y)$ with $t \in \mathbb{Z}/p$ and $y \in X_{k-1}$, and an element of $W_k$ is $(f, u)$.
+
+  **Step 1 (the rule is an action).** Induction on $k$. For $k = 1$: $0 \cdot x = x$ and $(u + u') \cdot x = x + u + u' = u \cdot (u' \cdot x)$. Let $k \ge 2$ and suppose $W_{k-1}$ acts on $X_{k-1}$. The identity of $W_k$ is $(1, 0)$, with $1$ the function that is constantly the identity, and $(1, 0) \cdot (t, y) = (t, y)$. For two elements, first apply $(f', u')$ and then $(f, u)$:
+
+  $$(t, y) \ \longmapsto\ \bigl(t + u',\ f'(t + u') \cdot y\bigr) \ \longmapsto\ \bigl(t + u' + u,\ f(t + u' + u) \cdot (f'(t + u') \cdot y)\bigr) .$$
+
+  The product is $(f, u)(f', u') = (f \cdot (u \cdot f'),\ u + u')$, and it sends $(t, y)$ to $(t + u + u',\ h \cdot y)$ with
+
+  $$h = \bigl(f \cdot (u \cdot f')\bigr)(t + u + u') = f(t + u + u')\, f'(t + u + u' - u) = f(t + u + u')\, f'(t + u') .$$
+
+  Since $W_{k-1}$ acts on $X_{k-1}$, $h \cdot y = f(t + u + u') \cdot (f'(t + u') \cdot y)$. The two results agree. This step is needed before one can speak of the image of $W_k$ in $\operatorname{Sym}(X_k)$.
+
+  **Step 2 (the action is faithful; part 1).** Induction on $k$. For $k = 1$: if $x + u = x$ then $u = 0$. Let $k \ge 2$, suppose $W_{k-1}$ acts faithfully, and let $(f, u)$ fix every point of $X_k$. Then $t + u = t$, so $u = 0$; and then $f(t) \cdot y = y$ for all $t \in \mathbb{Z}/p$ and all $y \in X_{k-1}$, so each $f(t)$ fixes every point of $X_{k-1}$ and is the identity of $W_{k-1}$. So $(f, u)$ is the identity. A faithful action is an injective homomorphism $W_k \to \operatorname{Sym}(X_k)$ ([[grp.actions.permutation-representation]]); its image $\overline{W}_k$ is a subgroup isomorphic to $W_k$.
+
+  **Step 3 (the order; part 2).** $|W_1| = p$, so $a_1 = 1$. For $k \ge 2$ an element of $W_k$ is a pair $(f, u)$: there are $|W_{k-1}|^p$ functions $f \colon \mathbb{Z}/p \to W_{k-1}$ and $p$ values of $u$. So
+
+  $$|W_k| = p \cdot |W_{k-1}|^p, \qquad a_k = p\,a_{k-1} + 1 .$$
+
+  By induction $a_k = 1 + p + \dots + p^{k-1}$: indeed $p\,(1 + p + \dots + p^{k-2}) + 1 = 1 + p + \dots + p^{k-1}$. Multiplying by $p - 1$ gives $(p-1)\,a_k = p^k - 1$.
+
+  **Step 4, the core (the power of $p$ in $(p^k)!$).** Put $b_k = v_p((p^k)!)$ for $k \ge 0$; $b_0 = v_p(1) = 0$. Let $k \ge 1$. In the product $(p^k)! = 1 \cdot 2 \cdots p^k$, a factor not divisible by $p$ contributes $0$ to $v_p$. The factors divisible by $p$ are $p \cdot 1, p \cdot 2, \dots, p \cdot p^{k-1}$, and $v_p(p\,j) = 1 + v_p(j)$. Adding up,
+
+  $$b_k = \sum_{j=1}^{p^{k-1}} \bigl(1 + v_p(j)\bigr) = p^{k-1} + v_p\bigl((p^{k-1})!\bigr) = p^{k-1} + b_{k-1} .$$
+
+  Hence $b_k = 1 + p + \dots + p^{k-1}$ by induction, the same number as $a_k$ in Step 3. (For example $p = 2$, $k = 2$: among $1, 2, 3, 4$ the even numbers are $2 \cdot 1$ and $2 \cdot 2$, giving $b_2 = 2 + b_1 = 2 + 1 = 3$, and $4! = 24 = 2^3 \cdot 3$.) This agrees with the general formula in part 1 of [[grp.sylow.sylow-of-sn]].
+
+  **Step 5 (Sylow subgroup; part 3).** $\operatorname{Sym}(X_k)$ has $(p^k)!$ elements ([[grp.permutations.order-of-sn]]). By Steps 2, 3 and 4, $\overline{W}_k$ is a subgroup of order $p^{a_k} = p^{b_k}$, the largest power of $p$ dividing $(p^k)!$. A subgroup of that order is a Sylow $p$-subgroup (part (c) of [[grp.sylow.first-facts]]). Numbering the points of $X_k$ identifies $\operatorname{Sym}(X_k)$ with $S_{p^k}$. Any two Sylow $p$-subgroups of a finite group are conjugate ([[grp.sylow.conjugacy]]), and a conjugate of a subgroup is isomorphic to it ([[grp.cosets.conjugate-subgroup]]), so every Sylow $p$-subgroup of $S_{p^k}$ is isomorphic to $\overline{W}_k \cong W_k$.
+
+  **Step 6 (triangular maps; part 4).** Induction on $k$. For $k = 1$ the image of $u$ is $x_1 \mapsto x_1 + u$, the triangular map with $F_1 = u$, and every $F_1$ arises. Let $k \ge 2$ and suppose the claim for $k - 1$. Write a point as $(x_1, x_2, \dots, x_k) = (t, y)$ with $t = x_1$ and $y = (x_2, \dots, x_k)$.
+
+  *The image of $(f, u)$ is triangular.* For each $s \in \mathbb{Z}/p$ the element $f(s) \in W_{k-1}$ acts on $y$ as a triangular map, with some data $G^{(s)}_1, \dots, G^{(s)}_{k-1}$: it adds $G^{(s)}_j(x_2, \dots, x_j)$ to the coordinate $x_{j+1}$. (For $j = 1$ the list $x_2, \dots, x_j$ is empty and $G^{(s)}_1$ is a constant.) So $(f, u)$ sends $(x_1, \dots, x_k)$ to the point whose first coordinate is $x_1 + u$ and whose $(j+1)$-st coordinate is $x_{j+1} + G^{(x_1 + u)}_j(x_2, \dots, x_j)$. This is the triangular map with
+
+  $$F_1 = u, \qquad F_{j+1}(x_1, \dots, x_j) = G^{(x_1 + u)}_j(x_2, \dots, x_j) \quad (1 \le j \le k - 1) .$$
+
+  *Every triangular map arises.* Given data $F_1, \dots, F_k$, put $u = F_1$ and, for each $s \in \mathbb{Z}/p$, let $f(s)$ be the element of $W_{k-1}$ whose image is the triangular map of $X_{k-1}$ with data $G^{(s)}_j(x_2, \dots, x_j) = F_{j+1}(s - u, x_2, \dots, x_j)$; it exists by the induction hypothesis. By the formula just found, the image of $(f, u)$ has data $F_1$ and $G^{(x_1 + u)}_j(x_2, \dots, x_j) = F_{j+1}(x_1, x_2, \dots, x_j)$, as required. $\blacksquare$
+
+  *Where the hypotheses were used.* That $p$ is prime was used in Step 4, for $v_p(mm') = v_p(m) + v_p(m')$, and in Step 5, where Sylow subgroups are defined for a prime. Steps 1, 2, 3 and 6 work for any integer $p \ge 2$ and give a faithful action and the order $p^{a_k}$ of the iterated wreath product of cyclic groups of order $p$. That the top group $\mathbb{Z}/p$ acts on itself by translation was used in Step 2 ($t + u = t$ forces $u = 0$).
+
+  *The other recursion.* The number $b_k$ also satisfies $b_k = p\,b_{k-1} + 1$, the recursion of Step 3, since both sides equal $1 + p + \dots + p^{k-1}$. Step 4 proves the form $b_k = p^{k-1} + b_{k-1}$ because that is what sorting the factors of $(p^k)!$ gives directly.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 730
+  last: 730
+proves: grp.products.iterated-wreath-of-cp
+scope_review: reconciled
+references:
+- grp.actions.permutation-representation
+- grp.sylow.sylow-of-sn
+- grp.sylow.first-facts
+- grp.sylow.conjugacy
+- grp.permutations.order-of-sn
+- grp.cosets.conjugate-subgroup
+requires:
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: A faithful action is an injective homomorphism into the symmetric group, so the group is isomorphic to its image.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: A subgroup whose order is the largest power of p dividing the group order is a Sylow p-subgroup.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: All Sylow p-subgroups of the symmetric group are conjugate, hence isomorphic to the one constructed.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The symmetric group on p^k points has (p^k)! elements.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: A conjugate of a subgroup is isomorphic to it.
+steps:
+- id: action
+  inputs:
+  - the product rule of the wreath product
+  output: the rule (f, u)·(t, y) = (t + u, f(t + u)·y) is an action of W_k on X_k
+- id: faithful
+  inputs:
+  - translation by u fixes a point only for u = 0
+  output: only the identity of W_k fixes every point, so W_k is isomorphic to its image in Sym(X_k)
+  after:
+  - action
+- id: order
+  output: the exponent a_k of p in the order of W_k satisfies a_k = p a_(k-1) + 1, so a_k = 1 + p + ... + p^(k-1)
+- id: legendre
+  inputs:
+  - p is prime
+  output: 'core step: sorting the factors of (p^k)! by divisibility by p gives v_p((p^k)!) = p^(k-1) + v_p((p^(k-1))!), so the exponent of p in (p^k)! is 1 + p + ... + p^(k-1)'
+- id: sylow
+  inputs:
+  - a subgroup of the full p-power order is a Sylow p-subgroup
+  - Sylow p-subgroups are conjugate
+  output: the image of W_k is a Sylow p-subgroup of Sym(X_k), and every Sylow p-subgroup of the symmetric group on p^k points is isomorphic to W_k
+  after:
+  - faithful
+  - order
+  - legendre
+- id: triangular
+  output: the image of W_k is exactly the set of triangular maps
+  after:
+  - action
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Products/IteratedWreathOfCp.lean
+  declaration: Arche.Lessons.Products.IteratedWreathOfCp.compareWithLegendre
+  scope: All six steps are formalised and follow the prose. Step action is action_one and action, the identity and composition laws by induction with the computation at the destination block. Step faithful is faithful, by induction, first killing the shift and then each value of the function. Step order is order_step, which counts pairs through RegularWreathProduct.equivProd, then order, the induction on the exponent through the geometric sum, and quotient for the closed form. Step legendre is factorial_sum, which adds the valuations of the factors, legendre_step, which keeps exactly the multiples of p and removes one factor p from each, and legendre, the induction from b_0 = 0. Step sylow is sylow, using Sylow.ofCard at the full power of p and Sylow.equiv for conjugacy after relabelling the points. Step triangular is triangular, both inclusions by induction with explicit functions of the preceding digits. Mathlib's finished results on iterated wreath products and Legendre's formula are not used.

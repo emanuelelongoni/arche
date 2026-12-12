@@ -1,0 +1,100 @@
+id: grp.free.abelian-normal-subgroups-trivial.proof-a-generator-of-the-subgroup-is-central
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof that an abelian normal subgroup of a free group on at least two symbols is trivial: a generator of the subgroup is central.**
+
+  *Idea.* An abelian subgroup of a free group is cyclic, say $N = \langle c \rangle$. Because $N$ is normal, conjugating by any $g$ sends $c$ to $c$ or to $c^{-1}$, so conjugating twice sends $c$ to $c$: the square $g^2$ commutes with $c$. In a free group, commuting passes along chains of non-identity elements, and $g$ commutes with $g^2$; so $g$ itself commutes with $c$. Then $c$ is in the centre of $F$, which is trivial.
+
+  Suppose, for a contradiction, that $N \ne \lbrace e \rbrace$.
+
+  **Step 1 ($N$ is cyclic).** $N$ is an abelian subgroup of the free group $F$. By statement 1 of [[grp.free.abelian-subgroups-cyclic]] it is cyclic: there is $c \in N$ with $N = \lbrace c^m : m \in \mathbb{Z} \rbrace$. Since $N \ne \lbrace e \rbrace$, $c \ne e$.
+
+  **Step 2 (a conjugate of $c$ is $c$ or $c^{-1}$).** Let $g \in F$. Because $N$ is normal, $g c g^{-1}$ and $g^{-1} c g$ are in $N$, so there are integers $k$ and $l$ with
+
+  $$g c g^{-1} = c^k, \qquad g^{-1} c g = c^l .$$
+
+  Conjugate the first equation by $g^{-1}$. Conjugation by $g^{-1}$ sends a power to the power of the conjugate (part 3 of [[grp.cosets.conjugation-preserves-structure]]), so it sends $c^k$ to the $k$-th power of $g^{-1} c g$:
+
+  $$c = g^{-1} (g c g^{-1}) g = g^{-1} c^k g = (g^{-1} c g)^k = (c^l)^k = c^{lk} .$$
+
+  So $c^{lk - 1} = e$. A free group has no element of finite order other than $e$ ([[grp.free.free-groups-torsion-free]]) and $c \ne e$, so $lk - 1 = 0$. Two integers with product $1$ are both $1$ or both $-1$. So $k = 1$ or $k = -1$, and in both cases $k^2 = 1$.
+
+  **Step 3 (the core step: $g$ commutes with $c$).** First, $g^2$ commutes with $c$. Conjugating by $g^2$ is conjugating by $g$ twice (part 6 of the same theorem), and Step 2 applies each time:
+
+  $$g^2 c g^{-2} = g\,(g c g^{-1})\,g^{-1} = g c^k g^{-1} = (g c g^{-1})^k = (c^k)^k = c^{k^2} = c .$$
+
+  So $g^2 c = c g^2$.
+
+  Now we pass from $g^2$ to $g$. If $g = e$ there is nothing to prove. Let $g \ne e$. Then $g^2 \ne e$, again because $F$ has no element of finite order other than $e$. The three elements $g$, $g^2$, $c$ are all different from $e$; $g$ commutes with $g^2$, since both are powers of $g$; and $g^2$ commutes with $c$. By statement 2 of [[grp.free.centralisers-cyclic]], commuting is an equivalence relation on the elements of $F$ other than $e$, in particular it is transitive. So $g$ commutes with $c$.
+
+  The passage from $g^2$ to $g$ is where the transitivity of commuting, a property special to free groups, is needed. In an arbitrary group, $g^2$ commuting with $c$ says nothing about $g$: in the group of symmetries of a regular polygon with at least three sides a reflection $g$ has $g^2 = e$, which commutes with everything, while $g$ does not commute with a rotation $c$ of order greater than $2$.
+
+  **Step 4 (the centre is trivial: the contradiction).** By Step 3, $c$ commutes with every $g \in F$, so $c$ is in the centre of $F$. Since $X$ has at least two elements, the centre of $F$ is $\lbrace e \rbrace$ (statement 4 of [[grp.free.free-group-small-rank]]). So $c = e$, contradicting Step 1. Hence $N = \lbrace e \rbrace$. $\blacksquare$
+
+  *Where the hypotheses were used.* That $N$ is abelian gives the generator $c$ in Step 1. That $N$ is normal puts the conjugates of $c$ back into $N$ in Step 2. That $F$ is free is used in every step: abelian subgroups are cyclic (Step 1), there is no torsion (Steps 2 and 3), commuting is transitive on non-identity elements (Step 3). That $X$ has at least two elements is used only in Step 4.
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+proves: grp.free.abelian-normal-subgroups-trivial
+scope_review: reconciled
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.free.abelian-subgroups-cyclic
+- grp.free.free-groups-torsion-free
+- grp.free.centralisers-cyclic
+- grp.free.free-group-small-rank
+requires:
+- atom: grp.free.abelian-subgroups-cyclic
+  capability: apply
+  reason: Step 1 uses that an abelian subgroup of a free group is cyclic.
+- atom: grp.free.free-groups-torsion-free
+  capability: apply
+  reason: Steps 2 and 3 use that a non-identity element of a free group has no power equal to the identity except
+    the zeroth.
+- atom: grp.free.centralisers-cyclic
+  capability: apply
+  reason: Step 3 uses that commuting is transitive on the non-identity elements of a free group.
+- atom: grp.free.free-group-small-rank
+  capability: apply
+  reason: Step 4 uses that the centre of a free group on at least two symbols is trivial.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Step 2 uses that a normal subgroup contains the conjugates of its elements.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Steps 2 and 3 use that conjugation sends powers to powers and that conjugating twice by g is conjugating
+    by the square of g.
+steps:
+- id: cyclic
+  inputs:
+  - N is an abelian subgroup of a free group
+  - N is not trivial
+  output: N is generated by one element c, and c is not the identity
+- id: conjugates
+  inputs:
+  - N is normal
+  - a free group has no element of finite order other than the identity
+  output: for every g the conjugate of c by g is c to a power k with k squared equal to 1
+  after:
+  - cyclic
+- id: square-commutes
+  inputs:
+  - the conjugate of c by g is c to the power k, and k squared is 1
+  - commuting is transitive on the non-identity elements of a free group
+  output: 'core step: the square of g commutes with c, and therefore g commutes with c'
+  after:
+  - conjugates
+- id: central
+  inputs:
+  - c commutes with every element
+  - the centre of a free group on at least two symbols is trivial
+  output: c is the identity, a contradiction
+  after:
+  - square-commutes
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/DirectlyIndecomposable.lean
+  declaration: Arche.Lessons.Free.DirectlyIndecomposable.abelianNormalTrivial
+  scope: 'Follows the four steps in order, each a commented block of the one proof. Step cyclic: the quoted fact that an abelian subgroup of a free group is cyclic (grp.free.abelian-subgroups-cyclic) is taken from Mathlib as the Nielsen-Schreier instance Subgroup.isFreeGroupOfIsFreeGroup with IsFreeGroup.isCyclic_iff_isMulCommutative; IsCyclic.exists_generator gives the generator c, gen writes every element of N as a power of c, and hc is c ≠ 1. Step conjugates: the local lemma conjugates takes k and l with g c g⁻¹ = c^k and g⁻¹ c g = c^l from normality, conjugates back to get c = c^(l*k) (the calc hp), derives c^(l*k - 1) = 1 and then l * k = 1 from torsion-freeness (FreeGroup.instHasUniqueRoots through IsMulTorsionFree.zpow_eq_one_iff_right), and concludes k^2 = 1. Step square-commutes, the core step: in comm, the calc hsq is g² c g⁻² = c^(k²) = c, hcomm is that g² commutes with c, hg2 is g² ≠ 1 for g ≠ 1 by torsion-freeness, and IsFreeGroup.commute_trans (the quoted transitivity of commuting, statement 2 of grp.free.centralisers-cyclic) passes from g² to g. Step central: c is in the centre, which is trivial by FreeGroup.center_eq_bot_of_nontrivial (statement 4 of grp.free.free-group-small-rank), against c ≠ 1. No step is left out. The dihedral example inside Step 3 of the prose is not formalised.'

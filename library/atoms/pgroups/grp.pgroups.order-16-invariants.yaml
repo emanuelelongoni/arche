@@ -1,0 +1,73 @@
+id: grp.pgroups.order-16-invariants
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (the nine non-abelian groups of order 16 and the invariants that separate them).** For a finite group $G$ write $d(G)$ for the least number of elements that generate $G$ (for a $p$-group this is the rank of [[grp.pgroups.rank-of-p-group]]), $i(G)$ for the number of involutions (elements of order $2$), $\exp(G)$ for the exponent (the least $m \ge 1$ with $g^m = e$ for all $g$) and $Z(G)$ for the centre.
+
+  *The nine models.* Each is a set of $16$ formal expressions with a product rule. Exponents of a letter of order $8$, $4$ or $2$ are read modulo $8$, $4$ or $2$.
+
+  - **(a) Four groups with an element of order 8.** For a pair $(\rho, \sigma)$ the elements are $a^i b^j$ with $0 \le i < 8$ and $j \in \lbrace 0, 1 \rbrace$, and
+    $$a^i \cdot a^k b^l = a^{i+k} b^l, \qquad a^i b \cdot a^k = a^{i + \rho k} b, \qquad a^i b \cdot a^k b = a^{i + \rho k + \sigma} .$$
+    So $a^8 = e$, $b a b^{-1} = a^{\rho}$ and $b^2 = a^{\sigma}$. The pairs are $(-1, 0)$ for the dihedral group $D_8$, $(-1, 4)$ for the generalised quaternion group $Q_{16}$, $(3, 0)$ for the semidihedral group $SD_{16}$ and $(5, 0)$ for the modular group $M_{16}$. These are the four groups of [[grp.pgroups.cyclic-maximal-subgroup]] for $p = 2$, $n = 4$.
+  - **(b) $C_4 \rtimes C_4$.** The elements are $a^i b^j$ with $0 \le i, j < 4$, and $a^i b^j \cdot a^k b^l = a^{i + (-1)^j k}\, b^{j + l}$. So $a^4 = b^4 = e$ and $b a b^{-1} = a^{-1}$.
+  - **(c) $(C_4 \times C_2) \rtimes C_2$.** The elements are $a^i c^j d^k$ with $0 \le i < 4$ and $j, k \in \lbrace 0, 1 \rbrace$, and $a^i c^j d^k \cdot a^{i'} c^{j'} d^{k'} = a^{i + i'} c^{j + j' + k i'} d^{k + k'}$. So $a^4 = c^2 = d^2 = e$, $c$ commutes with $a$ and $d$, and $d a d^{-1} = ac$.
+  - **(d) $C_2 \times D_4$ and $C_2 \times Q_8$.** The direct products ([[grp.products.direct-product]]) of $C_2 = \lbrace e, u \rbrace$ with $D_4 = \langle r, s \rangle$ ([[grp.zoo.d4]]) and with $Q_8 = \lbrace \pm I, \pm A, \pm B, \pm C \rbrace$ ([[grp.zoo.q8]]).
+  - **(e) $C_4 \circ D_4$.** The elements are $w^k x^m y^n$ with $0 \le k < 4$ and $m, n \in \lbrace 0, 1 \rbrace$, and $w^k x^m y^n \cdot w^{k'} x^{m'} y^{n'} = w^{k + k' + 2 n m'} x^{m + m'} y^{n + n'}$. So $w^4 = x^2 = y^2 = e$, $w$ commutes with $x$ and $y$, and $y x = w^2 x y$. This is the matrix group of [[grp.classification.eg-order-16-families]] with $w = iI$, $x = X$, $y = Z$: a central product of $C_4$ and $D_4$ ([[grp.pgroups.central-product]]).
+
+  Each rule is an associative product with identity and inverses: (b) and (c) are semidirect products ([[grp.products.semidirect-product]]), and (a), (e) are the groups of the atoms just cited.
+
+  **Statement.** Each of the nine is a non-abelian group of order $16$, with the following invariants.
+
+  | $G$ | $d(G)$ | $i(G)$ | $\exp(G)$ | $\lvert Z(G) \rvert$ |
+  |---|---|---|---|---|
+  | $D_8$ | $2$ | $9$ | $8$ | $2$ |
+  | $Q_{16}$ | $2$ | $1$ | $8$ | $2$ |
+  | $SD_{16}$ | $2$ | $5$ | $8$ | $2$ |
+  | $M_{16}$ | $2$ | $3$ | $8$ | $4$ |
+  | $C_4 \rtimes C_4$ | $2$ | $3$ | $4$ | $4$ |
+  | $(C_4 \times C_2) \rtimes C_2$ | $2$ | $7$ | $4$ | $4$ |
+  | $C_2 \times D_4$ | $3$ | $11$ | $4$ | $4$ |
+  | $C_2 \times Q_8$ | $3$ | $3$ | $4$ | $4$ |
+  | $C_4 \circ D_4$ | $3$ | $7$ | $4$ | $4$ |
+
+  The nine triples $(d(G), i(G), \exp(G))$ are pairwise different. Consequently no two of the nine groups are isomorphic.
+
+  *What the table does not say.* No single column separates the nine, and no two columns do: $d$ and $i$ agree on $M_{16}$ and $C_4 \rtimes C_4$; $d$ and $\exp$ agree on the first four; $i$ and $\exp$ agree on $(C_4 \times C_2) \rtimes C_2$ and $C_4 \circ D_4$, and on $C_4 \rtimes C_4$ and $C_2 \times Q_8$. The order of the centre adds nothing to the triple here, but it is the quickest way to tell $M_{16}$ from the other three groups with an element of order $8$.
+source:
+  path: library/migration/source/blueprint/grp.pgroups.yaml
+  first: 655
+  last: 655
+references:
+- grp.classification.eg-order-16-families
+- grp.pgroups.central-product
+- grp.pgroups.cyclic-maximal-subgroup
+- grp.pgroups.rank-of-p-group
+- grp.products.direct-product
+- grp.products.semidirect-product
+- grp.zoo.d4
+- grp.zoo.q8
+requires:
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: Names the invariant d(G), the least number of generators.
+- atom: grp.pgroups.cyclic-maximal-subgroup
+  capability: read
+  reason: Its data (r, s) define the four groups with an element of order 8, which are the models (a).
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The product rules (b) and (c) are those of a semidirect product, which is why they define groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The two models (d) are direct products.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Names the generators r and s of the dihedral factor of C_2 x D_4.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Names the eight elements of the quaternion factor of C_2 x Q_8.
+- atom: grp.pgroups.central-product
+  capability: read
+  reason: The model (e) is called a central product of C_4 and D_4.
+prerequisite_assessment:
+  assessor: Fable

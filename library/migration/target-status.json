@@ -586,10 +586,15 @@
     ]
   },
   "grp.products.false-central-product-determines-factors": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "if H o K and H' o K are isomorphic then H and H' are isomorphic"
+    "description": "if H o K and H' o K are isomorphic then H and H' are isomorphic",
+    "successors": [
+      "grp.products.false-central-product-determines-factors",
+      "grp.products.false-central-product-determines-factors.witness",
+      "grp.products.false-central-product-determines-factors.witness-abelian-order-8"
+    ]
   },
   "grp.pgroups.order-16-by-rank": {
     "state": "resolved",
@@ -623,10 +628,13 @@
     "incoming_atoms": 1
   },
   "grp.products.central-product-depends-on-amalgam": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "the central product depends on the amalgamated subgroup: C_4 and C_4 give C_4 x C_4 over the trivial group, C_4 x C_2 over C_2, and C_4 over C_4"
+    "description": "the central product depends on the amalgamated subgroup: C_4 and C_4 give C_4 x C_4 over the trivial group, C_4 x C_2 over C_2, and C_4 over C_4",
+    "successors": [
+      "grp.products.central-product-depends-on-amalgam"
+    ]
   },
   "grp.pgroups.false-abelian-subgroup-of-index-p": {
     "state": "resolved",
@@ -671,10 +679,15 @@
     "document": "migration/lessons/groups/pgroups/10-order-p-cubed.json"
   },
   "grp.products.d4-d4-is-q8-q8": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "with centres amalgamated, D_4 o D_4 is isomorphic to Q_8 o Q_8 (19 involutions) and not to D_4 o Q_8 (11 involutions); and D_4 o C_4 is isomorphic to Q_8 o C_4"
+    "description": "with centres amalgamated, D_4 o D_4 is isomorphic to Q_8 o Q_8 (19 involutions) and not to D_4 o Q_8 (11 involutions); and D_4 o C_4 is isomorphic to Q_8 o C_4",
+    "successors": [
+      "grp.products.d4-d4-is-q8-q8",
+      "grp.products.central-products-of-d4-and-q8-involutions",
+      "grp.products.d4-c4-is-q8-c4"
+    ]
   },
   "grp.products.central-product": {
     "state": "resolved",
@@ -1927,10 +1940,29 @@
     "document": "migration/lessons/groups/permutations/05-sign.json"
   },
   "grp.permutations.cycle-statistics": {
-    "state": "planned",
+    "state": "resolved",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "over S_n the average number of fixed points is 1, the average number of cycles is 1 + 1/2 + ... + 1/n, and the point 1 lies in a cycle of length k with probability 1/n for each k from 1 to n"
+    "description": "over S_n the average number of fixed points is 1, the average number of cycles is 1 + 1/2 + ... + 1/n, and the point 1 lies in a cycle of length k with probability 1/n for each k from 1 to n",
+    "successors": [
+      "grp.permutations.average-number-of-cycles",
+      "grp.permutations.cycle-of-a-point-has-uniform-length"
+    ]
+  },
+  "grp.permutations.cycle-statistics.proof-count-pairs-in-two-ways": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.permutations.average-number-of-cycles.proof-choose-the-cycle-first"
+    ]
+  },
+  "grp.permutations.cycle-statistics.proof-where-the-cycle-of-1-closes": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.permutations.cycle-of-a-point-has-uniform-length.proof-choose-the-rest-of-the-cycle",
+      "grp.permutations.average-number-of-cycles.proof-count-the-points-in-cycles-of-length-k"
+    ]
   },
   "grp.permutations.a5-simple.proof-a-normal-subgroup-is-transitive": {
     "state": "source-reference-only",
@@ -2204,6 +2236,13 @@
     "successors": [
       "grp.classification.order-12-five-distinct.proof-order-statistics",
       "grp.products.semidirect-products-of-order-12.proof-list-the-actions-and-name-each-product"
+    ]
+  },
+  "grp.products.d4-d4-is-q8-q8.proof-squaring-as-a-quadratic-form": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.products.central-products-of-d4-and-q8-involutions.proof-squaring-as-a-quadratic-form"
     ]
   }
 }

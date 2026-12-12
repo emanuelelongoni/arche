@@ -127,9 +127,11 @@ import Arche.Lessons.Nilpotent.FittingSolvable
 import Arche.Lessons.Permutations.AlternatingSimple
 import Arche.Lessons.Permutations.AutOfS6
 import Arche.Lessons.Permutations.AutOfSn
+import Arche.Lessons.Permutations.AverageNumberOfCycles
 import Arche.Lessons.Permutations.FinitaryAlternating
 import Arche.Lessons.Permutations.HomomorphicImages
 import Arche.Lessons.Permutations.Conjugacy
+import Arche.Lessons.Permutations.CycleOfAPoint
 import Arche.Lessons.Permutations.Cycles
 import Arche.Lessons.Permutations.OrderAndCycleType
 import Arche.Lessons.Permutations.PrimitiveWithATransposition
@@ -138,6 +140,10 @@ import Arche.Lessons.Permutations.SmallIndexInS4
 import Arche.Lessons.Permutations.SubgroupOrdersOfSn
 import Arche.Lessons.Permutations.SymmetricNormal
 import Arche.Lessons.Permutations.TransitiveThreeCycles
+import Arche.Lessons.Products.CentralProductAmalgam
+import Arche.Lessons.Products.CentralProductD4C4
+import Arche.Lessons.Products.CentralProductD4D4
+import Arche.Lessons.Products.CentralProductInvolutions
 import Arche.Lessons.Products.CentraliserAsWreath
 import Arche.Lessons.Products.ChineseRemainder
 import Arche.Lessons.Products.ComplementsAndSplitting

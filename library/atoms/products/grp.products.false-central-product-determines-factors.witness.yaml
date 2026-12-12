@@ -1,0 +1,36 @@
+id: grp.products.false-central-product-determines-factors.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  Take $K = C_4 = \langle c \rangle$ and $C = \lbrace e, c^2 \rbrace$, with
+
+  - $H = D_4$, $A = Z(D_4) = \lbrace e, r^2 \rbrace$, $\theta(r^2) = c^2$;
+  - $H' = Q_8$, $A' = Z(Q_8) = \lbrace I, -I \rbrace$, $\theta'(-I) = c^2$.
+
+  The subgroup divided out is $D_\theta = \lbrace (x, \theta(x)^{-1}) \rbrace = \lbrace (e, e), (r^2, c^2) \rbrace$, since $c^2$ is its own inverse, and likewise $D_{\theta'} = \lbrace (I, e), (-I, c^2) \rbrace$. So $H \circ_\theta K$ and $H' \circ_{\theta'} K$ are the groups $D_4 \circ C_4$ and $Q_8 \circ C_4$ of [[grp.products.d4-c4-is-q8-c4]], of order $16$, and by part 1 of that theorem they are isomorphic. But $D_4$ and $Q_8$ are not isomorphic: $D_4$ has five elements of order $2$ and $Q_8$ has one ([[grp.zoo.q8-versus-d4]]).
+
+  *The step that fails.* Both factors do embed in the central product, but an isomorphism need not carry the copy of $H$ to the copy of $H'$, and a group can be a central product over the same $K$ in more than one way. In $P = D_4 \circ C_4$, with $u = \overline{(r, e)}$, $t = \overline{(s, c)}$ and $w = \overline{(e, c)}$, the central subgroup $\langle w \rangle \cong C_4$ is one factor of two internal central product decompositions of $P$: with the dihedral subgroup $\langle u, \overline{(s, e)} \rangle$, and with the quaternion subgroup $\langle u, t \rangle$ (the proof of [[grp.products.d4-c4-is-q8-c4]]). Both complementary factors meet $\langle w \rangle$ in $\lbrace e, w^2 \rbrace$.
+
+  An abelian instance, of the least possible order, is [[grp.products.false-central-product-determines-factors.witness-abelian-order-8]].
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 681
+  last: 681
+refutes: grp.products.false-central-product-determines-factors
+references:
+- grp.products.d4-c4-is-q8-c4
+- grp.products.false-central-product-determines-factors.witness-abelian-order-8
+- grp.zoo.q8-versus-d4
+requires:
+- atom: grp.products.d4-c4-is-q8-c4
+  capability: apply
+  reason: Supplies the isomorphism between the two central products with the cyclic group of order 4.
+- atom: grp.zoo.q8-versus-d4
+  capability: apply
+  reason: Supplies that the two factors D_4 and Q_8 are not isomorphic.
+- atom: grp.pgroups.central-product
+  capability: apply
+  reason: The subgroup divided out is computed from the definition for each identification.
+prerequisite_assessment:
+  assessor: Fable

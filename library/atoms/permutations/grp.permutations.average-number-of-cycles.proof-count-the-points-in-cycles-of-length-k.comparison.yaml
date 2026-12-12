@@ -1,0 +1,37 @@
+id: grp.permutations.average-number-of-cycles.proof-count-the-points-in-cycles-of-length-k.comparison
+kind: comparison
+cluster: permutations
+status: draft
+body: |-
+  **Comparing the two proofs.** Both count a set of pairs in two ways, and both finish part 2 by summing $n!/k$ over $k$. They differ in the pairs.
+
+  Proof A pairs a permutation with one of its cycles of length $k$ and counts by the cycle: $\frac{n!}{k\,(n-k)!}$ cycles of length $k$, and $(n-k)!$ ways to permute the points outside each. It uses only the orders of symmetric groups and the number of $k$-cycles in $S_n$, and it does not use [[grp.permutations.cycle-of-a-point-has-uniform-length]]. It is the one to adapt when several cycles are prescribed at once, for instance to count the pairs (permutation, two of its cycles of lengths $j$ and $k$).
+
+  Proof B pairs a permutation with a point lying in a cycle of length $k$ and takes the count by points, $n \cdot (n-1)!$, from [[grp.permutations.cycle-of-a-point-has-uniform-length]]. All the counting is in that result; what Proof B adds is that a cycle of length $k$ is counted $k$ times, once for each of its points. It shows where the harmonic number comes from: each point contributes the average of $1, \frac12, \dots, \frac1n$, the reciprocal of the length of its cycle, and there are $n$ points.
+
+  The two results are equivalent in a precise sense. Proof B gets the number of cycles of length $k$ from the number of permutations in which a given point lies in such a cycle. In the other direction, part 1 gives $n!$ pairs (permutation, point in a cycle of length $k$), and the number of permutations in which $x$ lies in a cycle of length $k$ is the same for every point $x$, because conjugating by the transposition $(x\,y)$ relabels the cycles ([[grp.permutations.conjugation-relabels]]) and so exchanges the permutations counted for $x$ with those counted for $y$; so that number is $n!/n = (n-1)!$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 842
+  last: 843
+compares:
+- grp.permutations.average-number-of-cycles.proof-choose-the-cycle-first
+- grp.permutations.average-number-of-cycles.proof-count-the-points-in-cycles-of-length-k
+references:
+- grp.permutations.cycle-of-a-point-has-uniform-length
+- grp.permutations.conjugation-relabels
+requires:
+- atom: grp.permutations.average-number-of-cycles.proof-choose-the-cycle-first
+  capability: read
+  reason: One of the two proofs compared.
+- atom: grp.permutations.average-number-of-cycles.proof-count-the-points-in-cycles-of-length-k
+  capability: read
+  reason: The other proof compared.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating by the transposition (x y) relabels the cycles, so it carries the permutations in which x lies in a cycle of length k to those in which y does.
+- atom: grp.permutations.cycle-of-a-point-has-uniform-length
+  capability: read
+  reason: The comparison says which proof uses this count and how it follows from part 1 in return.
+prerequisite_assessment:
+  assessor: Fable

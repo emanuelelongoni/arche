@@ -1,0 +1,104 @@
+id: grp.products.central-products-of-d4-and-q8-involutions.proof-count-pairs-with-matching-squares
+kind: proof
+cluster: products
+status: draft
+body: |-
+  *Idea.* An element of $G \circ H$ is represented by a pair $(g, h)$, and each element is represented by exactly two pairs. Its square is the identity exactly when the squares of the two coordinates "match": both are trivial, or both are the central element. So the count reduces to sorting the eight elements of $D_4$ and of $Q_8$ by their squares, multiplying, and halving.
+
+  *Notation.* $G$ and $H$ are each $D_4$ or $Q_8$; $z_G$ and $z_H$ are their central elements of order $2$ (so $z_{D_4} = r^2$ and $z_{Q_8} = -I$); $N = \lbrace (e, e), (z_G, z_H) \rbrace$; and $\pi : G \times H \to G \circ H$, $\pi(g, h) = \overline{(g, h)}$, is the quotient map, a surjective homomorphism with kernel $N$.
+
+  **Step 1: the squares in $D_4$ and in $Q_8$.** In $D_4$ the six elements $e, r^2, s, rs, r^2 s, r^3 s$ have order $1$ or $2$, so their square is $e$; the two elements $r$ and $r^3$ have order $4$, and their square is $r^2$ ([[grp.zoo.d4-elements-and-classes]], part 1; $(r^3)^2 = r^6 = r^2$). In $Q_8$ the two elements $\pm I$ have square $I$, and the six elements $\pm A, \pm B, \pm C$ have square $-I$ ([[grp.zoo.q8-multiplication]], parts 1 and 3). So in both groups every square is $e$ or the central element $z_G$, and
+
+  | $G$ | number of $g$ with $g^2 = e$ | number of $g$ with $g^2 = z_G$ |
+  |---|---|---|
+  | $D_4$ | $6$ | $2$ |
+  | $Q_8$ | $2$ | $6$ |
+
+  **Step 2 (the core step): when is the square of $\pi(g, h)$ trivial?** Since $\pi$ is a homomorphism, $\pi(g, h)^2 = \pi(g^2, h^2)$. An element $\pi(a, b)$ is the identity of $G \circ H$ exactly when $(a, b)$ lies in the kernel $N$. So
+
+  $$\pi(g, h)^2 = e \iff (g^2, h^2) \in N \iff \bigl(g^2 = e \text{ and } h^2 = e\bigr) \ \text{or}\ \bigl(g^2 = z_G \text{ and } h^2 = z_H\bigr) .$$
+
+  The second alternative is what the gluing adds. In the direct product $G \times H$ only the first alternative gives square $e$. In $G \circ H$ a pair of elements of order $4$, one from each factor, also has trivial square, because $(z_G, z_H)$ has become the identity. For example in $D_4 \circ D_4$ the element $\pi(r, r)$ has square $\pi(r^2, r^2) = e$.
+
+  A pair with exactly one coordinate of square $e$ gives $\pi(g, h)^2 = \pi(z_G, e)$ or $\pi(e, z_H)$, which is not the identity, since neither $(z_G, e)$ nor $(e, z_H)$ lies in $N$.
+
+  **Step 3: count pairs and halve.** Each element of $G \circ H$ is a coset of $N$, that is, a set of exactly two pairs, $(g, h)$ and $(z_G g, z_H h)$ ([[grp.cosets.quotient-group]], part 4); and $|G \circ H| = 64/2 = 32$ (part 3). The condition of Step 2 is a condition on the element $\pi(g, h)$, so both pairs of a coset satisfy it or neither does. Hence the number of elements with square $e$ is half the number of pairs satisfying the condition. By the table of Step 1:
+
+  | $G$, $H$ | pairs with $g^2 = e = h^2$ | pairs with $g^2 = z_G$, $h^2 = z_H$ | elements with $x^2 = e$ |
+  |---|---|---|---|
+  | $D_4$, $D_4$ | $6 \cdot 6 = 36$ | $2 \cdot 2 = 4$ | $40/2 = 20$ |
+  | $D_4$, $Q_8$ | $6 \cdot 2 = 12$ | $2 \cdot 6 = 12$ | $24/2 = 12$ |
+  | $Q_8$, $Q_8$ | $2 \cdot 2 = 4$ | $6 \cdot 6 = 36$ | $40/2 = 20$ |
+
+  The elements with $x^2 = e$ are the identity and the elements of order $2$. So there are $19$, $11$ and $19$ elements of order $2$.
+
+  **Step 4: all other elements have order $4$.** By Step 1 every $g \in G$ has $g^2 \in \lbrace e, z_G \rbrace$, so $g^4 = (g^2)^2 = e$. Hence $\pi(g, h)^4 = \pi(g^4, h^4) = e$ for every element $x$ of $G \circ H$: the order of $x$ divides $4$ ([[grp.foundations.exponent-divisibility-criterion]]). If $x^2 \ne e$ the order is neither $1$ nor $2$, so it is $4$. That gives $32 - 20 = 12$, $32 - 12 = 20$ and $32 - 20 = 12$ elements of order $4$, and completes the table of the statement.
+
+  **Step 5: $D_4 \circ Q_8$ is a different group.** An isomorphism maps the elements of order $2$ of one group bijectively onto those of the other ([[grp.homs.isomorphism-invariants]], part 2). Since $11 \ne 19$, $D_4 \circ Q_8$ is isomorphic neither to $D_4 \circ D_4$ nor to $Q_8 \circ Q_8$. $\blacksquare$
+
+  *Where each hypothesis was used.* That the factors are $D_4$ or $Q_8$ enters only through the table of Step 1: every square is $e$ or the central element, with the counts $6, 2$ and $2, 6$. That the subgroup divided out is $\lbrace (e, e), (z_G, z_H) \rbrace$ gives the criterion of Step 2 and the halving in Step 3.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 671
+  last: 671
+proves: grp.products.central-products-of-d4-and-q8-involutions
+scope_review: reconciled
+steps:
+- id: squares-in-the-factors
+  output: In D_4 six elements have square e and two have square r^2; in Q_8 two have square I and six have square -I.
+- id: matching-squares-criterion
+  output: The class of (g, h) has square e exactly when g^2 = e = h^2, or g^2 = z_G and h^2 = z_H. This is the core step.
+- id: count-and-halve
+  output: The numbers of elements with square e are 20, 12, 20, hence 19, 11, 19 elements of order 2.
+  technique: tech.count-elements-by-order
+  after:
+  - squares-in-the-factors
+  - matching-squares-criterion
+- id: fourth-powers
+  output: Every element has fourth power e, so the remaining 12, 20, 12 elements have order 4.
+  after:
+  - squares-in-the-factors
+  - count-and-halve
+- id: not-isomorphic
+  output: D_4 o Q_8 is isomorphic to neither of the other two, by the number of elements of order 2.
+  technique: tech.distinguish-by-an-invariant
+  after:
+  - count-and-halve
+references:
+- grp.cosets.quotient-group
+- grp.foundations.exponent-divisibility-criterion
+- grp.homs.isomorphism-invariants
+- grp.zoo.d4-elements-and-classes
+- grp.zoo.q8-multiplication
+- tech.count-elements-by-order
+- tech.distinguish-by-an-invariant
+requires:
+- atom: grp.pgroups.central-product
+  capability: apply
+  reason: The count is made in the quotient of the direct product by the subgroup identifying the two centres.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Each element of the quotient is the coset of exactly two pairs, a coset is the identity exactly when its representative lies in the subgroup, and the order of the quotient is 64/2.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: Gives the orders of the eight elements of D_4, hence which have square e and which have square r^2.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: Gives the squares of the eight elements of Q_8.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From x^4 = e the order of x divides 4, so an element whose square is not e has order exactly 4.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Isomorphic groups have the same number of elements of order 2.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Products/CentralProductInvolutions.lean
+  declaration: Arche.Lessons.Products.CentralProductInvolutions.countPairs
+  scope: Formalises all five named steps in order, for Mathlib's DihedralGroup 4 and QuaternionGroup 2. squares-in-the-factors - dTable and jTable prove that every square is the identity or the central involution, with the counts 6, 2 and 2, 6; these are the only facts computed directly in the two factors. matching-squares-criterion - matching applies the quotient map to the square and tests membership in the two-element subgroup divided out. count-and-halve - sizeP, matchCount, twice and halve count the two disjoint rectangles of pairs and divide by the two representatives of each class, and removeOne removes the identity. fourth-powers - fourth squares the factor squares again, and remaining uses that the order divides 4 to count the complement. not-isomorphic - separate transports the elements of order 2 along an assumed isomorphism and contradicts the counts. No step is left out.
+techniques:
+- atom: tech.count-elements-by-order
+  citation: Step 3 counts the solutions of x^2 = e in the quotient on pairs and halves ([[tech.count-elements-by-order]]).
+- atom: tech.distinguish-by-an-invariant
+  citation: Step 5 separates the groups by the number of elements of order 2 ([[tech.distinguish-by-an-invariant]]).

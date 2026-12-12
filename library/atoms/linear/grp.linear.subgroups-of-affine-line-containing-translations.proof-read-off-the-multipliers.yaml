@@ -39,7 +39,7 @@ body: |-
 
   The group $G_U$ has $p$ elements for each $c \in U$, so $|G_U| = p\,|U|$. Let $K \le G$ have order divisible by $p$. By part 1, $K = G_U$ with $U = \lambda(K)$, and $U = U_d$ for $d = |U|$, a divisor of $p - 1$; so $|K| = pd$ and $K = G_{U_d}$. Thus the subgroups of order divisible by $p$ are the groups $G_{U_d}$, one for each divisor $d$ of $p - 1$, of different orders $pd$; and by part 2, $G_{U_d} \subseteq G_{U_e}$ exactly when $U_d \subseteq U_e$, that is, when $d$ divides $e$. The semidirect decomposition $G_{U_d} = T \rtimes \lbrace f_{c,0} : c \in U_d \rbrace$ is part 3 of [[grp.zoo.affine-group-of-fp]]; the second factor is isomorphic to $U_d$, a subgroup of a cyclic group and so cyclic of order $d$. $\blacksquare$
 
-  *Where the hypotheses were used.* That $p$ is prime was used three times: for Cauchy's theorem in Step 1; for $\gcd(p, p - 1) = 1$ in the form $c = c^p (c^{p-1})^{-1}$; and to know that $\mathbb{F}_p$ is a field, so that one non-zero translation generates all of $T$ and $\mathbb{F}_p^\times$ is cyclic of order $p - 1$. The hypothesis $T \subseteq K$ was used in Step 2 exactly once, to move the constant term.
+  *Where the hypotheses were used.* That $p$ is prime was used for Cauchy's theorem in Step 1 and to know that $\mathbb{F}_p$ is a field. The second gives that one non-zero translation generates all of $T$ (Step 1) and that $\mathbb{F}_p^\times$ is cyclic of order $p - 1$ (Step 5). The cancellation $c = c^p (c^{p-1})^{-1}$ needs nothing beyond the order $p - 1$ of the multiplier group. The hypothesis $T \subseteq K$ was used in Step 2 exactly once, to move the constant term.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 556
@@ -106,3 +106,7 @@ steps:
   - correspondence
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/AffineLineSubgroups.lean
+  declaration: Arche.Lessons.Linear.AffineLineSubgroups.readOffTheMultipliers
+  scope: All five steps are formalised on the same route, over ZMod p for every prime p. Step order-p-elements is order_p_elements, which compares the p-th and (p - 1)-th powers of the multiplier, generates every translation from one non-zero translation, and uses Cauchy's theorem and Lagrange's theorem. Step preimage is preimage, which corrects the constant term by multiplying on the left by the translation by k - k' and recovers U from the pure multiplications. Step transitive is transitive, with the translation by y - x and the orbit-stabiliser theorem at the point 0. Step correspondence is correspondence, which applies the multiplier map for the inclusions and computes the multiplier of a conjugate. Step count is count, which uses that the units of ZMod p are cyclic, the kernel of the d-th power map and the uniqueness of the subgroup of a given order in a cyclic group, and then the order formula, the list of all subgroups of order divisible by p, the divisibility criterion and the internal semidirect product with the cyclic complement of multiplications.

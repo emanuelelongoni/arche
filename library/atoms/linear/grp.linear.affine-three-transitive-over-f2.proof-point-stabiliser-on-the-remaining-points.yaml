@@ -81,3 +81,7 @@ steps:
   output: every affine map f has f(x + y + z) = f(x) + f(y) + f(z), so for n at least 3 no affine map carries (0, e1, e2, e1 + e2) to (0, e1, e2, e3)
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/AffineThreeTransitive.lean
+  declaration: Arche.Lessons.Linear.AffineThreeTransitive.pointStabiliser
+  scope: All four steps are formalised on the same route. Step independent is the lemma independent, which runs through the four pairs of coefficients after LinearIndependent.pair_iff. Step linear-part is linearPart; where the prose quotes transitivity of the general linear group on independent pairs, the file identifies the two spanned planes by their bases (Module.Basis.span, Module.Basis.equiv) and extends that to the whole space by Submodule.exists_linearEquiv_restrict_eq. Step assemble forms the differences and uses the map throughZero of the file AffineTwoTransitive. Step fourth-point cancels two copies of the translation vector and then uses the quadruples (0, e1, e2, e1 + e2) and (0, e1, e2, e3). The remark in the language of point stabilisers is not formalised.

@@ -32,9 +32,19 @@ requires:
 - atom: grp.series.minimal-normal-subgroup
   capability: read
   reason: Parts 3 and 4 use the definition of a minimal normal subgroup.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The paragraph after part 4 applies it when H is transitive on the non-zero vectors.
 relations:
 - relation: illuminates
   target: grp.series.minimal-normal-subgroup
   reason: Under the hypothesis of part 4 the translations form an abelian minimal normal subgroup, isomorphic to the additive group of V, and it is the only minimal normal subgroup.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/AffineTranslations.lean
+  declaration: Arche.Lessons.Linear.AffineTranslations.minimalNormalTranslations
+  scope: All four parts, for a non-zero vector space over a field and any subgroup H of its linear automorphisms. A minimal normal subgroup is written out as a normal subgroup other than the trivial one in which every normal subgroup of the whole group is trivial or everything. Proves both directions of the description of the normal subgroups inside the translations, that the product f t_c f^-1 t_c^-1 lies in a normal subgroup containing f and equals the translation by h(c) - c, that a non-trivial normal subgroup meets the translations non-trivially, the equivalence of part 3, and under its condition that every non-trivial normal subgroup contains the translations and every minimal normal subgroup equals them. The link with primitivity, the case of the full linear group and the example with three minimal normal subgroups are not in the declaration.
+evidence_assessment:
+  value: certified
+  assessor: Astra

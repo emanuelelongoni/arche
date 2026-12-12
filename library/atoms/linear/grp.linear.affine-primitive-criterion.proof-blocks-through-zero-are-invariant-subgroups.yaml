@@ -84,3 +84,7 @@ steps:
   - primitive
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/AffinePrimitive.lean
+  declaration: Arche.Lessons.Linear.AffinePrimitive.blocksThroughZero
+  scope: All five steps are formalised on the same route. Step subgroup-is-block is subgroupIsBlock, which computes the image of W as W + b. Step block-is-subgroup is blockIsSubgroup, which uses the common point 0 for the elements of H and the common point b for the translation by b, and then derives closure under addition and negation as in the prose. Step translate-to-zero is translated and cosets, conjugating by a translation. Step primitive is primitive, with transitivity from the translations. Step prime-field is primeField, which writes a scalar of ZMod p as a natural number and scalar multiplication as repeated addition (ZMod.natCast_zmod_val, Nat.cast_smul_eq_nsmul, AddSubgroup.nsmul_mem).

@@ -45,6 +45,12 @@ requires:
 - atom: grp.cosets.centre
   capability: apply
   reason: A central element lies in the centraliser of the translations and is then tested against every element.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Step 1 concludes that the translations are normal because every conjugate of a translation is a translation.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Step 3 uses transitivity of H on the non-zero vectors to move a given non-zero vector to a different one.
 steps:
 - id: conjugation
   inputs:
@@ -64,3 +70,7 @@ steps:
   - centraliser
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/AffineTranslations.lean
+  declaration: Arche.Lessons.Linear.AffineTranslations.conjugateATranslation
+  scope: All three steps are formalised on the same route. Step conjugation is the block conjugation, which gets f t_c = t_h(c) f from additivity of the linear part (AffineEquiv.map_vadd) and then the conjugate, normality and the commuting criterion. Step centraliser is the next block, which tests an element against every translation, concludes that its linear part fixes every vector and so is the identity, and uses the description of translations by their linear part. Step centre first places a central element among the translations, then tests it against each element of H, and under the extra hypotheses moves each non-zero vector to a different one.

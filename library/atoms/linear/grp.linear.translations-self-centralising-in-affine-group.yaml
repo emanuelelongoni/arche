@@ -31,9 +31,22 @@ requires:
 - atom: grp.cosets.centre
   capability: read
   reason: Part 3 computes the centre of the group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 1 asserts that the translations form a normal subgroup.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The last sentence of part 3 assumes that H is transitive on the non-zero vectors.
 relations:
 - relation: illuminates
   target: grp.products.centre-of-holomorph
   reason: For a vector space V over the field of p elements and H = GL(V) the group is the holomorph of the additive group of V, and part 3 agrees with the description of the centre of a holomorph as the translations by the elements fixed by every automorphism.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/AffineTranslations.lean
+  declaration: Arche.Lessons.Linear.AffineTranslations.selfCentralising
+  scope: All three parts, for any vector space over a field and any subgroup H of its linear automorphisms. The group is affineGroup H of the file AffineTwoTransitive, and the translations are shown to be exactly its elements with identity linear part. Proves that translations commute and form a normal subgroup, the conjugation formula, the criterion for commuting with one translation, that the centraliser of the translations is the group of translations, and the formula for the centre. "More than two elements" is expressed as the existence of two different non-zero vectors. The coordinate case and the exception AGL_1(F_2) are not separately formalised.
+evidence_assessment:
+  value: certified
+  assessor: Astra

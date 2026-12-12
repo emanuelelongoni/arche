@@ -116,6 +116,10 @@ import Arche.Lessons.Homomorphisms.KernelsAndProjections
 import Arche.Lessons.Homomorphisms.MapsFromCyclic
 import Arche.Lessons.Homomorphisms.SecondIsomorphism
 import Arche.Lessons.Homomorphisms.SimpleGroups
+import Arche.Lessons.Linear.AffineLineSubgroups
+import Arche.Lessons.Linear.AffinePrimitive
+import Arche.Lessons.Linear.AffineThreeTransitive
+import Arche.Lessons.Linear.AffineTranslations
 import Arche.Lessons.Linear.AffineTwoTransitive
 import Arche.Lessons.Linear.ConjugacyInGL2
 import Arche.Lessons.Linear.EulerRotation

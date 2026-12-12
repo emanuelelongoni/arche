@@ -25,5 +25,12 @@ requires:
 - atom: grp.linear.affine-stabiliser-of-zero
   capability: apply
   reason: An element of the affine group that fixes 0 is an invertible linear map, so it commutes with multiplication by a scalar.
+- atom: grp.linear.affine-three-transitive-over-f2
+  capability: apply
+  reason: In the paragraph on the least number of points, the other affine group on four points, that of the plane over the field of two elements, is 3-transitive by this theorem.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/AffineThreeTransitive.lean
+  declaration: Arche.Lessons.Linear.AffineThreeTransitive.tripleWitness
+  scope: For any vector space over any field, a scalar c other than 0 and 1, a non-zero v and a point w outside the set of 0, v and cv, proves that both triples consist of different points and that no affine map fixes 0 and v and carries cv to w; and for every field with four elements gives the triples (0, 1, ω) and (0, 1, ω + 1) on the line. The count 12 < 24, the least number of points and the statement of exactly when the claim holds are not in this declaration.

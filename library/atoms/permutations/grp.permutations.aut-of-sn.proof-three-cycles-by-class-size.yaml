@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof by 3-cycles that every automorphism of $S_n$ is inner for $n \ne 6$: the class of 3-cycles is recognised by its size.**
 
-  *Idea.* Use the elements of order $3$ in place of those of order $2$. The $3$-cycles form a conjugacy class of $n(n-1)(n-2)/3$ elements of order $3$, and for $n \ne 6$ no other class of elements of order $3$ has that size. So an automorphism carries $3$-cycles to $3$-cycles, and such an automorphism of $S_n$ is conjugation by a permutation when $n \ge 4$. The degrees up to $3$ are settled directly.
+  *Idea.* Use the elements of order $3$ in place of those of order $2$. For $n \ge 4$ the $3$-cycles form a conjugacy class of $n(n-1)(n-2)/3$ elements of order $3$, and for $n \ne 6$ no other class of elements of order $3$ has that size. So an automorphism carries $3$-cycles to $3$-cycles, and such an automorphism of $S_n$ is conjugation by a permutation when $n \ge 4$. The degrees up to $3$ are settled directly.
 
   *Notation.* For $\sigma \in S_n$, $c_\sigma$ is the inner automorphism $x \mapsto \sigma x \sigma^{-1}$, and $c$ is the map $\sigma \mapsto c_\sigma$ from $S_n$ to $\mathrm{Aut}(S_n)$. For $1 \le k \le n/3$, $D_k$ is the set of products of $k$ disjoint $3$-cycles in $S_n$, as in [[grp.permutations.order-three-class-sizes]]; $D_1$ is the set of $3$-cycles. $\varphi$ is an arbitrary automorphism of $S_n$.
 
@@ -81,7 +81,7 @@ steps:
   technique: tech.transport-structure-along-an-isomorphism
 - id: only-one-class
   inputs:
-  - the classes of elements of order 3 are the D_k, and D_k has as many elements as D_1 only for n = 6
+  - the classes of elements of order 3 are the D_k, and for k at least 2 the class D_k has as many elements as D_1 only for n = 6
   output: 'core step: for n at least 4 and other than 6 that class is the class of 3-cycles, so 3-cycles go to 3-cycles'
   after:
   - class-goes-to-class
@@ -100,3 +100,7 @@ steps:
   - inner
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutByThreeCycles.lean
+  declaration: Arche.Lessons.Permutations.AutByThreeCycles.symmetricByThreeCycles
+  scope: Proves parts 1 to 3 for Perm (Fin n), n other than 6 (degree 0 included), by the steps of the atom in order. Step small-degrees is smallDegreeIdentity for n at most 2 and degreeThreeInner for n = 3, which takes the quoted theorem on the automorphisms of S_3 from the repository's certificate automorphismsS3CountByAction. Step class-goes-to-class is transportClass with classCardOfShape and the count of orderThreeCompareCounts for the class of 3-cycles. Step only-one-class, the core step, is onlyOne, which uses the comparison of class sizes in orderThreeCompareCounts to force k = 1 outside degree 6. Step inner is the symmetric group case of AutPreservingThreeCycles.overlapInTwoPoints, for n at least 4. Step isomorphism is the lemma conjugationIsomorphism shared with the proof by transpositions, since that step is the same in both. No step is left out. The general argument does not use transpositions.

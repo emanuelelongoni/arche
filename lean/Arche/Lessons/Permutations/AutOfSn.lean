@@ -1,4 +1,6 @@
 import Mathlib
+import Arche.Lessons.Homomorphisms.Automorphisms
+import Arche.Lessons.Permutations.Conjugacy
 
 namespace Arche.Lessons.Permutations.AutOfSn
 
@@ -761,62 +763,109 @@ theorem alternatingCentralizer (α : Type*) [Fintype α] [DecidableEq α]
     Subgroup.center (alternatingGroup α) = ⊥ :=
   movedThreeCycle α hcard
 
-/-- Source: grp.permutations.aut-of-sn, part 1.
-The image of a conjugacy class has the same size, using Mathlib's description by cycle type. -/
-private theorem automorphismPreservesCycleTypeClassCard {n : ℕ}
-    (phi : MulAut (Perm (Fin n))) (g : Perm (Fin n)) :
-    (Finset.univ.filter fun x : Perm (Fin n) => x.cycleType = g.cycleType).card =
-    (Finset.univ.filter fun x : Perm (Fin n) => x.cycleType = (phi g).cycleType).card := by
-  let source := Finset.univ.filter fun x : Perm (Fin n) => x.cycleType = g.cycleType
-  let target := Finset.univ.filter fun x : Perm (Fin n) => x.cycleType = (phi g).cycleType
-  change source.card = target.card
-  rw [← Fintype.card_coe source, ← Fintype.card_coe target]
-  apply Fintype.card_congr
-  apply phi.toEquiv.subtypeEquiv
-  intro x
-  simp only [source, target, Finset.mem_filter, Finset.mem_univ, true_and,
-    ← isConj_iff_cycleType_eq, MulEquiv.toEquiv_eq_coe]
-  constructor
-  · exact phi.toMonoidHom.map_isConj
-  · intro h
-    have pulled := phi.symm.toMonoidHom.map_isConj h
-    change IsConj (phi.symm (phi x)) (phi.symm (phi g)) at pulled
-    simpa only [MulEquiv.symm_apply_apply] using pulled
+open Arche.Lessons.Homomorphisms.Automorphisms
 
-/-- Source: grp.permutations.aut-of-sn, part 1.
-When n is different from 6 the class of transpositions is preserved, so all automorphisms
-of the symmetric group are conjugations. This includes the empty permutation type. -/
+/-- grp.permutations.aut-of-sn and grp.permutations.aut-of-an.
+Transport the entire class, with its cardinality and the order of its representative.
+Uses grp.homs.automorphisms-permute-classes. -/
+theorem transportClass {G : Type*} [Group G] (phi : MulAut G) (x : G) :
+    phi '' {y | IsConj x y} = {y | IsConj (phi x) y} ∧
+    orderOf (phi x) = orderOf x ∧
+    {y | IsConj (phi x) y}.ncard = {y | IsConj x y}.ncard := by
+  have h : phi '' {y | IsConj x y} = {y | IsConj (phi x) y} := by
+    simpa only [isConj_iff, conjugacyClassSet] using automorphismMapsConjugacyClass phi x
+  exact ⟨h, phi.orderOf_eq x, by rw [← h, Set.ncard_image_of_injective _ phi.injective]⟩
+
+/-- grp.permutations.aut-of-sn. Identify the class size from its representative. -/
+theorem classCardOfShape {n p k : ℕ} {x : Perm (Fin n)}
+    (hx : x.cycleType = Multiset.replicate k p) :
+    {y | IsConj x y}.ncard = classSize n p k := by
+  unfold classSize
+  rw [← Set.ncard_coe_finset]
+  congr 1
+  ext y
+  simp only [Set.mem_ofPred_eq, Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and,
+    isConj_iff_cycleType_eq, hx]
+  exact eq_comm
+
+/-- grp.permutations.aut-of-sn. Parts 2 and 3, shared isomorphism step. -/
+def conjugationConclusions (n : ℕ) : Prop :=
+  (n ≠ 2 → Function.Bijective (MulAut.conj : Perm (Fin n) →* _) ∧
+    Nat.card (MulAut (Perm (Fin n))) = n.factorial ∧ Subgroup.center (Perm (Fin n)) = ⊥) ∧
+  (n = 2 → Nat.card (Perm (Fin n)) = 2 ∧ Nat.card (MulAut (Perm (Fin n))) = 1 ∧
+    Function.Surjective (MulAut.conj : Perm (Fin n) →* _) ∧
+    ¬ Function.Injective (MulAut.conj : Perm (Fin n) →* _))
+
+/-- grp.permutations.aut-of-sn. Use grp.homs.conjugation-automorphism,
+grp.permutations.centre-of-sn and Nat.card_perm (grp.permutations.order-of-sn). -/
+theorem conjugationIsomorphism (n : ℕ)
+    (onto : Function.Surjective (MulAut.conj : Perm (Fin n) →* _)) :
+    conjugationConclusions n := by
+  have ker : (MulAut.conj : Perm (Fin n) →* _).ker = Subgroup.center (Perm (Fin n)) := by
+    have e : (MulAut.conj : Perm (Fin n) →* _) = conjugationHom (Perm (Fin n)) := by
+      ext g x : 2
+      rfl
+    rw [e, conjugationKernel]
+  constructor
+  · intro h
+    have center : Subgroup.center (Perm (Fin n)) = ⊥ := by
+      by_cases large : 3 ≤ n
+      · exact Conjugacy.conjCentreFinByRedirecting n large
+      rcases (show n = 0 ∨ n = 1 by omega) with rfl | rfl <;> exact Subsingleton.elim _ _
+    have bij : Function.Bijective (MulAut.conj : Perm (Fin n) →* _) :=
+      ⟨(MonoidHom.ker_eq_bot_iff _).mp (ker.trans center), onto⟩
+    refine ⟨bij, ?_, center⟩
+    rw [← Nat.card_congr (Equiv.ofBijective _ bij), Nat.card_perm, Nat.card_fin]
+  · rintro rfl
+    refine ⟨by rw [Nat.card_perm, Nat.card_fin]; rfl, Nat.card_eq_one_iff_unique.mpr
+      ⟨⟨fun f g => (smallDegreeIdentity (by decide) f).trans
+        (smallDegreeIdentity (by decide) g).symm⟩, ⟨1⟩⟩, onto, ?_⟩
+    intro inj
+    have h : swap (0 : Fin 2) 1 ∈ (MulAut.conj : Perm (Fin 2) →* _).ker := by
+      rw [ker, Conjugacy.conjNamedS2Centre]
+      trivial
+    rw [(MonoidHom.ker_eq_bot_iff _).mpr inj, Subgroup.mem_bot, swap_eq_one_iff] at h
+    exact (by decide : (0 : Fin 2) ≠ 1) h
+
+/-- grp.permutations.aut-of-sn.proof-transpositions-by-class-size. All three parts. -/
+theorem byTranspositions (n : ℕ) (hn : n ≠ 6) :
+    Function.Surjective (MulAut.conj : Perm (Fin n) →* _) ∧ conjugationConclusions n := by
+  have onto : Function.Surjective (MulAut.conj : Perm (Fin n) →* _) := by
+    intro phi
+    -- small-degrees
+    by_cases small : n < 3
+    · exact ⟨1, (smallDegreeIdentity small phi).symm⟩
+    have counts := involutionCompareCounts n (by omega)
+    have preserves : ∀ x, x.IsSwap → (phi x).IsSwap := by
+      intro x hx
+      -- class-goes-to-class
+      have shape : x.cycleType = Multiset.replicate 1 2 := isSwap_iff_cycleType.mp hx
+      obtain ⟨image, ord, card⟩ := transportClass phi x
+      have size : {y | IsConj (phi x) y}.ncard = n * (n - 1) / 2 := by
+        rw [card, classCardOfShape shape]
+        exact counts.1.2.2.1
+      -- only-one-class
+      obtain ⟨k, hk, fit, type⟩ := (counts.1.1 (phi x)).mp (ord.trans hx.orderOf)
+      have equal : classSize n 2 k = classSize n 2 1 :=
+        (classCardOfShape type).symm.trans (size.trans counts.1.2.2.1.symm)
+      have one : k = 1 := by
+        by_contra h
+        have cmp := counts.2.1 k (by omega) fit
+        rw [Nat.compare_eq_eq.mpr equal, ite_eq_right (by simp [hn])] at cmp
+        split at cmp <;> contradiction
+      subst k
+      exact isSwap_iff_cycleType.mpr type
+    -- inner
+    obtain ⟨σ, hσ, _⟩ := starOfTranspositions n phi preserves
+    exact ⟨σ, MulEquiv.ext fun x => (hσ x).symm⟩
+  -- isomorphism
+  exact ⟨onto, conjugationIsomorphism n onto⟩
+
+/-- Source: grp.permutations.aut-of-sn, part 1. Includes the empty permutation type. -/
 theorem symmetricAutomorphismsInner (n : ℕ) (hn : n ≠ 6) (phi : MulAut (Perm (Fin n))) :
     ∃ σ : Perm (Fin n), ∀ g, phi g = σ * g * σ⁻¹ := by
-  apply preservingTranspositionsIsInner n phi
-  intro g hg
-  have two : Nat.Prime 2 := by decide
-  obtain ⟨k, hk, hfit, shape⟩ := (primeOrderCycleType n 2 two (phi g)).mp
-    ((phi.orderOf_eq g).trans hg.orderOf)
-  have oldShape : g.cycleType = Multiset.replicate 1 2 :=
-    isSwap_iff_cycleType.mp hg
-  have cardEq := automorphismPreservesCycleTypeClassCard phi g
-  rw [oldShape, shape] at cardEq
-  have oldCount := repeatedCycleTypeCardMul n 2 1 (by decide) (by decide) (by omega)
-  have newCount := repeatedCycleTypeCardMul n 2 k (by decide) hk hfit
-  rw [← cardEq, ← oldCount] at newCount
-  have pos : 0 < (Finset.univ.filter fun x : Perm (Fin n) =>
-      x.cycleType = Multiset.replicate 1 2).card :=
-    Finset.card_pos.mpr ⟨g, Finset.mem_filter.mpr ⟨Finset.mem_univ _, oldShape⟩⟩
-  have denominator := Nat.mul_left_cancel pos newCount
-  have one : k = 1 := by
-    by_contra h
-    have hexp : 2 ^ k = 2 * 2 ^ (k - 1) := by
-      conv_lhs => rw [show k = k - 1 + 1 by omega, pow_succ']
-    have normalized : 2 * (2 ^ (k - 1) * k.factorial * (n - 2 * k).factorial) =
-        2 * (n - 2).factorial := by
-      simpa only [hexp, Nat.mul_assoc, pow_one, Nat.factorial_one, mul_one] using denominator
-    have eq := Nat.mul_left_cancel (by decide : 0 < 2) normalized
-    have comparison := involutionClassSizeComparison n k (by omega) hfit
-    rw [Nat.compare_eq_eq.mpr eq.symm, ite_eq_right (by simp [hn])] at comparison
-    split at comparison <;> contradiction
-  subst k
-  exact isSwap_iff_cycleType.mpr shape
+  obtain ⟨σ, rfl⟩ := (byTranspositions n hn).1 phi
+  exact ⟨σ, fun _ => rfl⟩
 
 /-- Source: grp.permutations.aut-of-an, part 1.
 Conjugation on the alternating group defines an injective homomorphism in degrees at least four. -/

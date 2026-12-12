@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof by transpositions that every automorphism of $S_n$ is inner for $n \ne 6$: the class of transpositions is recognised by its size.**
 
-  *Idea.* An automorphism carries a conjugacy class to a conjugacy class of the same size, and preserves the order of elements. The transpositions form a class of $n(n-1)/2$ elements of order $2$, and for $n \ne 6$ no other class of elements of order $2$ has that size. So an automorphism carries transpositions to transpositions, and such an automorphism is conjugation by a permutation.
+  *Idea.* An automorphism carries a conjugacy class to a conjugacy class of the same size, and preserves the order of elements. For $n \ge 3$ the transpositions form a class of $n(n-1)/2$ elements of order $2$, and for $n \ne 6$ no other class of elements of order $2$ has that size. So an automorphism carries transpositions to transpositions, and such an automorphism is conjugation by a permutation. The degrees $1$ and $2$ are settled directly.
 
   *Notation.* For $\sigma \in S_n$, $c_\sigma$ is the inner automorphism $x \mapsto \sigma x \sigma^{-1}$, and $c$ is the map $\sigma \mapsto c_\sigma$ from $S_n$ to $\mathrm{Aut}(S_n)$. For $1 \le k \le n/2$, $T_k$ is the set of products of $k$ disjoint transpositions in $S_n$, as in [[grp.permutations.involution-class-sizes]]; $T_1$ is the set of transpositions. $\varphi$ is an arbitrary automorphism of $S_n$.
 
@@ -77,7 +77,7 @@ steps:
   technique: tech.transport-structure-along-an-isomorphism
 - id: only-one-class
   inputs:
-  - the classes of elements of order 2 are the T_k, and T_k has as many elements as T_1 only for n = 6
+  - the classes of elements of order 2 are the T_k, and for k at least 2 the class T_k has as many elements as T_1 only for n = 6
   output: 'core step: for n other than 6 that class is the class of transpositions, so transpositions go to transpositions'
   after:
   - class-goes-to-class
@@ -96,3 +96,7 @@ steps:
   - inner
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfSn.lean
+  declaration: Arche.Lessons.Permutations.AutOfSn.byTranspositions
+  scope: 'Proves parts 1 to 3 for Perm (Fin n), n other than 6 (degree 0 included), by the steps of the atom in order. Step small-degrees is smallDegreeIdentity. Step class-goes-to-class is transportClass, the quoted fact that an automorphism carries a conjugacy class onto a conjugacy class of the same size with elements of the same order, with classCardOfShape and the count of involutionCompareCounts for the class of transpositions. Step only-one-class, the core step, uses the comparison of class sizes in involutionCompareCounts to force k = 1 outside degree 6. Step inner is starOfTranspositions. Step isomorphism is conjugationIsomorphism, through the kernel of conjugation and the trivial centre: MulAut.conj is bijective, the automorphism group has n! elements and the centre is trivial for n other than 2; in degree 2 the automorphism group has one element and MulAut.conj is onto and not injective. No step is left out. The proof does not use 3-cycles.'

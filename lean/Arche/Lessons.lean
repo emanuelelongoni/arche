@@ -128,6 +128,7 @@ import Arche.Lessons.Permutations.AlternatingSimple
 import Arche.Lessons.Permutations.AutOfS6
 import Arche.Lessons.Permutations.AutOfSn
 import Arche.Lessons.Permutations.AutPreservingThreeCycles
+import Arche.Lessons.Permutations.AutByThreeCycles
 import Arche.Lessons.Permutations.AverageNumberOfCycles
 import Arche.Lessons.Permutations.FinitaryAlternating
 import Arche.Lessons.Permutations.HomomorphicImages

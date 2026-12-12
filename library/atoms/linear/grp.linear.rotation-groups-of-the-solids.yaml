@@ -1,0 +1,67 @@
+id: grp.linear.rotation-groups-of-the-solids
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the rotation groups of the five regular solids).** For a finite set $X \subset \mathbb{R}^3$ let
+
+  $$\mathrm{Rot}(X) = \lbrace g \in SO(3) : g(X) = X \rbrace ,$$
+
+  the *rotation group* of $X$. It is a subgroup of $SO(3)$. If $X$ spans $\mathbb{R}^3$, an element of $\mathrm{Rot}(X)$ is determined by the permutation of $X$ it makes, so $\mathrm{Rot}(X)$ is finite. For $A \in O(3)$ and a real number $c \ne 0$, $\mathrm{Rot}(cA(X)) = A\, \mathrm{Rot}(X)\, A^{-1}$.
+
+  Let $\varphi = (1 + \sqrt 5)/2$, so that $\varphi^2 = \varphi + 1$ and $1/\varphi = \varphi - 1$. Take the regular solids with centre $0$ and these vertex sets (all choices of signs):
+
+  | Solid | Vertex set | Vertices |
+  |---|---|---|
+  | tetrahedron | $\mathsf{T}$ | $(1,1,1),\ (1,-1,-1),\ (-1,1,-1),\ (-1,-1,1)$ |
+  | cube | $\mathsf{C}$ | $(\pm 1, \pm 1, \pm 1)$ |
+  | octahedron | $\mathsf{O}$ | $\pm e_1,\ \pm e_2,\ \pm e_3$ |
+  | icosahedron | $\mathsf{I}$ | $(0, \pm 1, \pm\varphi),\ (\pm 1, \pm\varphi, 0),\ (\pm\varphi, 0, \pm 1)$ |
+  | dodecahedron | $\mathsf{D}$ | $(\pm 1, \pm 1, \pm 1),\ (\pm 1/\varphi, 0, \pm\varphi),\ (\pm\varphi, \pm 1/\varphi, 0),\ (0, \pm\varphi, \pm 1/\varphi)$ |
+
+  1. *Tetrahedron.* $\mathrm{Rot}(\mathsf{T})$ has order $12$. It acts faithfully on the four vertices, and the permutations it makes of them are the even ones: $\mathrm{Rot}(\mathsf{T}) \cong A_4$ ([[grp.zoo.a4-tetrahedron]]).
+  2. *Cube and octahedron.* $\mathrm{Rot}(\mathsf{C}) = \mathrm{Rot}(\mathsf{O})$, and this group is the set of $3 \times 3$ signed permutation matrices of determinant $1$ (one entry $\pm 1$ in each row and each column, the other entries $0$). It has order $24$. It acts faithfully on the four long diagonals of the cube, the lines through $\pm(1,1,1)$, $\pm(-1,1,1)$, $\pm(1,-1,1)$, $\pm(1,1,-1)$, and makes all $24$ permutations of them: $\mathrm{Rot}(\mathsf{C}) \cong S_4$ ([[grp.zoo.s4-cube]]).
+  3. *Icosahedron and dodecahedron.* $\mathrm{Rot}(\mathsf{I}) = \mathrm{Rot}(\mathsf{D})$. This group has order $60$ and is isomorphic to $A_5$, through its action on the five triples of mutually perpendicular axes through midpoints of opposite edges of $\mathsf{I}$ ([[grp.zoo.a5-icosahedron]]).
+  4. *Orders of elements.* The orders of the elements of $\mathrm{Rot}(\mathsf{T})$ are $1, 2, 3$; of $\mathrm{Rot}(\mathsf{C})$ they are $1, 2, 3, 4$; of $\mathrm{Rot}(\mathsf{I})$ they are $1, 2, 3, 5$.
+
+  A solid and its dual have the same rotation group, which is why five solids give three groups. The points of $\mathsf{O}$ are the centres of the faces of the cube. Each of the $20$ points of $\mathsf{D}$ is the sum of the three corners of a face of the icosahedron (three vertices at distance $2$ from one another), divided by $\varphi^2$: for instance $(0,1,\varphi) + (1,\varphi,0) + (\varphi,0,1) = \varphi^2 (1,1,1)$. The tetrahedron is its own dual, and $\mathsf{T} \cup -\mathsf{T} = \mathsf{C}$.
+
+  By the first paragraph, the rotation group of any regular solid with centre $0$, that is, of $cA(X)$ for one of the five sets $X$, is conjugate in $O(3)$ to one of the three groups. For $A \in SO(3)$ it is conjugate in $SO(3)$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 705
+  last: 705
+references:
+- grp.zoo.a4-tetrahedron
+- grp.zoo.a5-icosahedron
+- grp.zoo.s4-cube
+requires:
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The rotation group of a set of points is defined as a subgroup of the special orthogonal group in dimension 3.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Parts 1 and 3 identify two of the groups with alternating groups.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part 2 identifies the rotation group of the cube with the symmetric group on four objects.
+relations:
+- relation: generalises
+  target: grp.zoo.a4-tetrahedron
+  reason: Part 1 is that theorem; this statement places it beside the other solids and adds the orders of the elements.
+- relation: generalises
+  target: grp.zoo.s4-cube
+  reason: Part 2 contains that theorem and adds that the rotations of the cube are exactly the signed permutation matrices of determinant 1, and that the octahedron has the same group.
+- relation: generalises
+  target: grp.zoo.a5-icosahedron
+  reason: Part 3 contains the order and the isomorphism of that theorem and adds that the dodecahedron has the same group.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/RotationGroupsOfSolids.lean
+  declaration: Arche.Lessons.Linear.RotationGroupsOfSolids.rotationGroupsOfSolids
+  scope: >-
+    Conditional on three hypotheses, tetraAction, cubeAction and icoAction: the three catalogue isomorphisms of grp.zoo.a4-tetrahedron, grp.zoo.s4-cube and grp.zoo.a5-icosahedron, stated as equivariant isomorphisms on the vertices, the antipodal pairs of corners and the perpendicular triples of edge axes. Lean does not prove them; the Sage replay grp.linear.rotation-groups-of-the-solids.sage.py checks the orders 12, 24, 60 and the three isomorphisms exhaustively for the displayed coordinates. Rot is the setwise stabiliser in Mathlib's special orthogonal group of real 3 by 3 matrices. Given the hypotheses, the theorem proves that Rot(X) is finite for a finite spanning set X, the conjugacy under an orthogonal matrix and a non-zero scaling, parts 1 to 4, that the cube's corners are the tetrahedron's corners and their negatives, and that each point of the dodecahedron is a face sum divided by the square of the golden ratio. That the five sets are the vertices of regular solids, and that the triples are faces of a polyhedron, is not part of the formal statement.
+evidence_assessment:
+  value: certified
+  assessor: Astra

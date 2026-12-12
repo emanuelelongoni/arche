@@ -1,0 +1,158 @@
+id: grp.linear.rotation-groups-of-the-solids.proof-reduce-to-three-groups-by-duality
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* The three isomorphisms are theorems of the catalogue, proved by counting with an orbit and a stabiliser and then acting faithfully on four vertices, four diagonals or five triples of axes. What remains is to show that the rotations of the cube are exactly the signed permutation matrices of determinant $1$, that the octahedron has the same rotations as the cube, and that the dodecahedron has the same rotations as the icosahedron. One inclusion for the dodecahedron is a computation with generators; the other compares orders, using the pole equation.
+
+  The proof has seven steps. Steps `cube` and `equal` carry the new arguments; step `equal` is the core step.
+
+  *Step `preliminaries`: the first paragraph of the theorem.* If $g, h \in SO(3)$ map $X$ onto itself, so do $gh$ and $g^{-1}$; so $\mathrm{Rot}(X)$ is a subgroup. If $X$ spans $\mathbb{R}^3$, a linear map is determined by its values on $X$, so $g \mapsto g|_X$ is an injective map from $\mathrm{Rot}(X)$ to the finite set of permutations of $X$. Let $A \in O(3)$ and $c \ne 0$. For $g \in SO(3)$, $g(cA(X)) = cA(X)$ exactly when $(A^{-1} g A)(X) = X$, because $g$ is linear; and $A^{-1} g A \in SO(3)$. So $\mathrm{Rot}(cA(X)) = A\, \mathrm{Rot}(X)\, A^{-1}$.
+
+  *Step `cube`: part 2.* The catalogue theorem on the cube takes from geometry that the rotations of the cube are the signed permutation matrices of determinant $1$. This step proves it. Let $M$ be the set of these matrices.
+
+  $\mathrm{Rot}(\mathsf{O}) = M$: a matrix $g \in SO(3)$ maps $\lbrace \pm e_1, \pm e_2, \pm e_3 \rbrace$ onto itself exactly when each of its columns $g e_i$ is $\pm e_j$ for some $j$; as $g$ is invertible, different columns have different $j$, so this says that $g$ is a signed permutation matrix.
+
+  $M \subseteq \mathrm{Rot}(\mathsf{C})$: a signed permutation matrix permutes the coordinates of a vector and changes some signs, so it maps $\mathsf{C}$ into $\mathsf{C}$, and being injective it maps the finite set $\mathsf{C}$ onto itself.
+
+  $\mathrm{Rot}(\mathsf{C}) \subseteq M$: for $x, y \in \mathsf{C}$, $|x - y|^2$ is $4$ times the number of coordinates in which $x$ and $y$ differ. Let $g \in \mathrm{Rot}(\mathsf{C})$ and $i \in \lbrace 1, 2, 3 \rbrace$. Put $x = (1,1,1)$ and $y = x - 2e_i$, both in $\mathsf{C}$. Then $gx, gy \in \mathsf{C}$ and $|gx - gy| = |x - y| = 2$, so $gx$ and $gy$ differ in exactly one coordinate: $gx - gy = \pm 2 e_j$ for some $j$. By linearity $g e_i = \pm e_j$. So every column of $g$ is $\pm e_j$, and as above $g$ is a signed permutation matrix; $\det g = 1$.
+
+  So $\mathrm{Rot}(\mathsf{C}) = M = \mathrm{Rot}(\mathsf{O})$. The centre of the face of the cube in the plane $x_i = \pm 1$ is $\pm e_i$, which is the remark on the octahedron.
+
+  *Step `catalogue`: the three isomorphisms and part 4.* Each isomorphism is a theorem of the catalogue; this step matches its group with a rotation group as defined here. *Tetrahedron.* The group $T$ of [[grp.zoo.a4-tetrahedron]] is $\mathrm{Rot}(\mathsf{T})$, and that theorem says that the action on the vertices is an injective homomorphism to $S_4$ with image $A_4$. So $|\mathrm{Rot}(\mathsf{T})| = |A_4| = 12$. *Cube.* By step `cube`, $\mathrm{Rot}(\mathsf{C})$ is the group $M$, which is the group $R$ of [[grp.zoo.s4-cube]]; it has $24$ elements, and that theorem says that its action on the four long diagonals is an isomorphism onto $S_4$.
+
+  *Icosahedron.* Put $G = \mathrm{Rot}(\mathsf{I})$. By [[grp.linear.euler-rotation-theorem]] the elements of $SO(3)$ are the identity and the rotations about axes through $0$, so $G$ is the group of [[grp.zoo.a5-icosahedron]]: $|G| = 60$ and $G \cong A_5$.
+
+  *Orders of elements (part 4).* An isomorphism preserves the orders of elements. The elements of $A_4$ have orders $1, 2, 3$ (part 1 of [[grp.zoo.a4-elements-and-classes]]), those of $S_4$ have orders $1, 2, 3, 4$ (part 2 of [[grp.zoo.s4-cycle-types]]), and those of $A_5$ have orders $1, 2, 3, 5$ (part 4 of [[grp.zoo.a5-classes]]); each order listed occurs.
+
+  *Step `generators`: five matrices generate $G$.* This is needed because the next step checks a property of all $60$ elements of $G$ by checking it on generators. Let $D_1 = \mathrm{diag}(1,-1,-1)$, $D_2 = \mathrm{diag}(-1,1,-1)$, $D_3 = \mathrm{diag}(-1,-1,1)$, let $C$ be the matrix of $(x,y,z) \mapsto (z,x,y)$, and let
+
+  $$R = \frac{1}{2} \begin{pmatrix} \varphi - 1 & -\varphi & 1 \\ \varphi & 1 & \varphi - 1 \\ -1 & \varphi - 1 & \varphi \end{pmatrix} .$$
+
+  All five lie in $SO(3)$. For $R$: using $\varphi^2 = \varphi + 1$, each column has squared length $\tfrac14\left((\varphi-1)^2 + \varphi^2 + 1\right) = \tfrac14(2\varphi^2 - 2\varphi + 2) = 1$; the dot products of the columns are $\tfrac14(-\varphi(\varphi - 1) + \varphi + 1 - \varphi) = 0$ for the first two, $\tfrac14(\varphi - 1 + \varphi(\varphi-1) - \varphi) = 0$ for the first and third, and $\tfrac14(-\varphi + \varphi - 1 + (\varphi - 1)\varphi) = 0$ for the last two; and expanding along the first row, $8 \det R = (\varphi - 1)\left(\varphi - (\varphi-1)^2\right) + \varphi\left(\varphi^2 + \varphi - 1\right) + \left(\varphi(\varphi - 1) + 1\right) = 2(\varphi - 1)^2 + 2\varphi^2 + 2 = 2(2 - \varphi) + 2(\varphi + 1) + 2 = 8$.
+
+  Each $D_i$ changes two signs, so it maps each of the three families of points of $\mathsf{I}$ to itself; $C$ permutes the three families. $R$ fixes $(0, 1, \varphi)$ and $(0, -1, -\varphi)$ and moves the other ten points of $\mathsf{I}$ in two cycles:
+
+  $$(1,\varphi,0) \mapsto (-1,\varphi,0) \mapsto (-\varphi,0,1) \mapsto (0,-1,\varphi) \mapsto (\varphi,0,1) \mapsto (1,\varphi,0),$$
+
+  and the cycle of the opposite points. For instance $R(1, \varphi, 0)^{\mathsf T} = \tfrac12(\varphi - 1 - \varphi^2,\ 2\varphi,\ -1 + \varphi^2 - \varphi)^{\mathsf T} = (-1, \varphi, 0)^{\mathsf T}$. So $D_1, D_2, D_3, C, R \in G$. The matrix $R^5$ fixes every point of $\mathsf{I}$, which spans $\mathbb{R}^3$, so $R^5 = I$; as $R \ne I$, $R$ has order $5$.
+
+  Let $H$ be the subgroup of $G$ generated by these five matrices. It contains the subgroup $\lbrace I, D_1, D_2, D_3 \rbrace$ of order $4$, the element $C$ of order $3$ and the element $R$ of order $5$. By Lagrange's theorem ([[grp.cosets.lagrange]]) $|H|$ is divisible by $4$, $3$ and $5$, so by $60$. Hence $H = G$.
+
+  *Step `dual`: $G \subseteq \mathrm{Rot}(\mathsf{D})$.* The matrices in $SO(3)$ that map $\mathsf{D}$ onto itself form a group, so it is enough to check the generators of $G$. Each $D_i$ maps each of the four families of points of $\mathsf{D}$ to itself, and $C$ maps $(\pm 1, \pm 1, \pm 1)$ to itself and sends $(a, 0, b) \mapsto (b, a, 0) \mapsto (0, b, a)\mapsto (a, 0, b)$, which permutes the other three families. $R$ moves the $20$ points of $\mathsf{D}$ in four cycles of length $5$:
+
+  $$\begin{aligned}
+  (1,1,1) &\mapsto (0,\varphi,1/\varphi) \mapsto (-1,1,1) \mapsto (-1/\varphi,0,\varphi) \mapsto (1/\varphi,0,\varphi) \mapsto (1,1,1), \\
+  (1,-1,1) &\mapsto (\varphi,1/\varphi,0) \mapsto (0,\varphi,-1/\varphi) \mapsto (-\varphi,1/\varphi,0) \mapsto (-1,-1,1) \mapsto (1,-1,1),
+  \end{aligned}$$
+
+  and the two cycles of the opposite points. For instance $R(1,1,1)^{\mathsf T} = \tfrac12(0,\ 2\varphi,\ 2\varphi - 2)^{\mathsf T} = (0, \varphi, 1/\varphi)^{\mathsf T}$. So every element of $G = H$ maps $\mathsf{D}$ onto itself.
+
+  *Step `equal` (the core step): $\mathrm{Rot}(\mathsf{D}) \subseteq G$.* No rotation of the dodecahedron is examined here. Instead the pole equation limits how large a finite group of rotations containing $G$ can be. Put $K = \mathrm{Rot}(\mathsf{D})$. The set $\mathsf{D}$ spans $\mathbb{R}^3$, so $K$ is a finite subgroup of $SO(3)$, and $G \le K$, so $N = |K| \ge 60$. As $N \ge 2$, one row of the table of [[grp.linear.pole-counting-equation]] holds for $K$.
+
+  - *First row.* Each of the two orbits of poles is one point. Let $p$ be one of them. Every element of $K$ maps the orbit $\lbrace p \rbrace$ to itself, so it fixes $p$: $K$ is equal to the stabiliser $K_p$, which is cyclic by part 3 of [[grp.linear.poles-of-a-finite-rotation-group]]. Then $K$ is abelian. But $D_1 C e_1 = D_1 e_2 = -e_2$ and $C D_1 e_1 = C e_1 = e_2$, so $D_1$ and $C$ do not commute.
+  - *Second row.* There is an orbit $\lbrace p, p' \rbrace$ of two poles of $K$. The subgroup $G$ of $K$ maps this orbit to itself, so $G$ acts on a set of two points. The orbit of $p$ under $G$ has $1$ or $2$ points, so by [[grp.actions.orbit-stabiliser-finite-count]] the stabiliser $G \cap K_p$ of $p$ in $G$ has order $60$ or $30$. It is a subgroup of $K_p$, which is cyclic by part 3 of the theorem on poles, and a subgroup of a cyclic group is cyclic. A generator of $G \cap K_p$ is then an element of $G$ of order $60$ or $30$. But by step `catalogue` the elements of $G$ have orders $1, 2, 3, 5$.
+
+  So one of the last three rows holds, and $N \in \lbrace 12, 24, 60 \rbrace$. With $N \ge 60$ this gives $N = 60 = |G|$, so $K = G$.
+
+  *Step `face-sums`: the remark on the dual of the icosahedron.* The points $(0,1,\varphi)$, $(1,\varphi,0)$, $(\varphi,0,1)$ are at distance $2$ from one another: each squared distance is $1 + (\varphi - 1)^2 + \varphi^2 = 4$. Their sum is $(1 + \varphi)(1,1,1) = \varphi^2 (1,1,1)$. The elements of $G$ preserve distances and sums, and they map $\mathsf{I}$ and $\mathsf{D}$ onto themselves. The orbit of $(1,1,1)$ under $G$ is all of $\mathsf{D}$: the first cycle of $R$ above reaches $(-1,1,1)$, $(0,\varphi,1/\varphi)$ and $(1/\varphi, 0, \varphi)$; the matrices $D_i$ carry $(1,1,1)$ and $(-1,1,1)$ to the eight points $(\pm 1,\pm 1,\pm 1)$; the $D_i$ and $C$ carry $(0,\varphi,1/\varphi)$ to the twelve other points. So every point of $\mathsf{D}$ is $\varphi^{-2}$ times the sum of three points of $\mathsf{I}$ at distance $2$ from one another.
+
+  *Where the hypotheses were used.* The coordinates of the five vertex sets are used in steps `cube`, `generators`, `dual` and `face-sums`. That the groups consist of matrices of determinant $1$ is used in step `cube` (the signed permutation matrices of determinant $-1$ are excluded) and in step `equal`, where the theorems on poles apply only to subgroups of $SO(3)$. That the sets span $\mathbb{R}^3$ makes the groups finite, which the pole equation needs. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 712
+  last: 712
+proves: grp.linear.rotation-groups-of-the-solids
+scope_review: reconciled
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.lagrange
+- grp.linear.euler-rotation-theorem
+- grp.linear.pole-counting-equation
+- grp.linear.poles-of-a-finite-rotation-group
+- grp.zoo.a4-elements-and-classes
+- grp.zoo.a4-tetrahedron
+- grp.zoo.a5-classes
+- grp.zoo.a5-icosahedron
+- grp.zoo.s4-cube
+- grp.zoo.s4-cycle-types
+steps:
+- id: preliminaries
+  output: Rot(X) is a group, finite when X spans the space, and Rot(cA(X)) = A Rot(X) A⁻¹ for A in O(3) and c ≠ 0.
+- id: cube
+  output: A rotation mapping the corners of the cube to themselves maps each eᵢ to some ±eⱼ, so the rotation groups of the cube and the octahedron are both the signed permutation matrices of determinant 1.
+- id: catalogue
+  output: The rotation groups of the tetrahedron, the cube and the icosahedron have orders 12, 24 and 60 and are isomorphic to A₄, S₄ and A₅, so their elements have orders 1, 2, 3; 1, 2, 3, 4; and 1, 2, 3, 5.
+  after:
+  - preliminaries
+  - cube
+- id: generators
+  output: The rotation group of the icosahedron is generated by three half turns, a rotation of order 3 and a rotation of order 5, because the group they generate has order divisible by 60.
+  after:
+  - catalogue
+- id: dual
+  output: Each generator maps the vertex set of the dodecahedron to itself, so the rotation group of the icosahedron is contained in that of the dodecahedron.
+  after:
+  - generators
+- id: equal
+  output: The rotation group of the dodecahedron is a finite group of rotations of order at least 60 that is neither cyclic nor has a cyclic subgroup of index 2, so by the pole equation its order is 60 and the two groups are equal.
+  technique: tech.compare-sizes-to-force-equality
+  after:
+  - dual
+- id: face-sums
+  output: Every point of the dodecahedron is the sum of three vertices of the icosahedron at distance 2 from one another, divided by φ².
+  after:
+  - dual
+requires:
+- atom: grp.zoo.a4-tetrahedron
+  capability: apply
+  reason: It gives the order of the rotation group of the tetrahedron and the isomorphism with the alternating group on its vertices.
+- atom: grp.zoo.s4-cube
+  capability: apply
+  reason: It gives the isomorphism of the group of signed permutation matrices of determinant 1 with the symmetric group on the four diagonals.
+- atom: grp.zoo.a5-icosahedron
+  capability: apply
+  reason: It gives the order 60 of the rotation group of the icosahedron and the isomorphism with the alternating group of degree 5.
+- atom: grp.linear.euler-rotation-theorem
+  capability: apply
+  reason: It identifies the rotations about axes through the origin, used in the catalogue theorem on the icosahedron, with the non-identity elements of SO(3).
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the subgroup generated by the five matrices is divisible by the orders 4, 3 and 5 of three of its subgroups.
+- atom: grp.linear.pole-counting-equation
+  capability: apply
+  reason: The table of solutions restricts the order of the rotation group of the dodecahedron to 12, 24 or 60 once the first two rows are excluded.
+- atom: grp.linear.poles-of-a-finite-rotation-group
+  capability: apply
+  reason: Part 3 makes the stabiliser of a pole cyclic, which excludes the first two rows of the table.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: A group acting on an orbit of two points has a point stabiliser of index at most 2.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: Part 1 lists the orders of the elements of the alternating group of degree 4.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: Part 2 lists the orders of the elements of the symmetric group of degree 4.
+- atom: grp.zoo.a5-classes
+  capability: apply
+  reason: Part 4 lists the orders of the elements of the alternating group of degree 5.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The catalogue step reads the element orders of the three rotation groups off the permutation groups they are isomorphic to; an isomorphism preserves the order of every element.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The equal step excludes the first row of the pole table because a cyclic group is abelian and two of the displayed generators do not commute.
+- atom: grp.foundations.subgroups-of-cyclic-are-cyclic
+  capability: apply
+  reason: The equal step excludes the second row of the pole table because the icosahedral group would be a subgroup of a cyclic stabiliser, hence cyclic.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: A generator of a finite cyclic stabiliser has order equal to the order of the stabiliser, which the equal step compares with the element orders 1, 2, 3, 5.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/RotationGroupsOfSolids.lean
+  declaration: Arche.Lessons.Linear.RotationGroupsOfSolids.rotationGroupsOfSolids
+  scope: >-
+    The theorem calls one lemma per step of the proof, in order. preliminaries: Rot, finiteRot and transport give the stabiliser, the restriction to a spanning set and the conjugacy. cube: octSigned, unitDiff and cubeStep use differences of adjacent corners to identify the signed permutation matrices. catalogue: the lemma catalogue takes the three quoted isomorphisms as hypotheses, as the prose quotes them, and transfers the element orders; spectra proves the order lists of the permutation groups. generators: onI, turnI, turnOrder, cycOrder, fourCard and generators give membership, the orders and divisibility by 4, 3 and 5. dual: turnD and dual check the five generators on the points of the dodecahedron. equal (the core step): finiteD, poleSize, countOrbit, noncommute and equal apply the imported poleCountingEquation and polesOfRotationGroup and exclude the first two rows of the table. face-sums: moveFace and faceSums carry one triple through the orbit. All seven steps are formalised; the three catalogue isomorphisms remain hypotheses, not proved in Lean.

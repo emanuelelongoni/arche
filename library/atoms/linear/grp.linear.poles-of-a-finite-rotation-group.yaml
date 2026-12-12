@@ -1,0 +1,48 @@
+id: grp.linear.poles-of-a-finite-rotation-group
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the poles of a finite group of rotations).** Let $G$ be a finite subgroup of $SO(3)$, and let $S^2$ be the set of unit vectors of $\mathbb{R}^3$.
+
+  *Notation.* For a unit vector $p$ and a real number $t$ let $\rho(p, t) = P \begin{pmatrix} 1 & 0 \\ 0 & \mathrm{Rot}(t) \end{pmatrix} P^{-1}$, where $P$ is the matrix whose columns are a positive orthonormal basis $(p, v, w)$ in the sense of [[grp.linear.rotation-about-a-fixed-unit-vector]]. This is the element of $SO(3)$ that fixes $p$ and has angle $t$ about $p$; it does not depend on the choice of $v$ and $w$, and it is $I$ exactly when $t \in 2\pi\mathbb{Z}$.
+
+  1. Every $g \in G$ with $g \ne I$ fixes exactly two points of $S^2$, and they are opposite: $u$ and $-u$. They are the *poles of $g$*. A *pole of $G$* is a pole of some $g \in G$ with $g \ne I$. The set $\mathcal{P}$ of poles of $G$ is finite, with $|\mathcal{P}| \le 2(|G| - 1)$, and $-p \in \mathcal{P}$ for every $p \in \mathcal{P}$.
+  2. If $p \in \mathcal{P}$ and $g \in G$, then $gp \in \mathcal{P}$. So $G$ acts on $\mathcal{P}$ by $g \cdot p = gp$.
+  3. For every $p \in S^2$ the stabiliser $G_p = \lbrace g \in G : gp = p \rbrace$ is cyclic: if $n = |G_p|$, then
+
+     $$G_p = \lbrace \rho(p, 2\pi k / n) : 0 \le k < n \rbrace = \langle \rho(p, 2\pi/n) \rangle .$$
+
+     The point $p$ is a pole of $G$ exactly when $n \ge 2$. Also $G_{-p} = G_p$.
+  4. Every $g \in G$ with $g \ne I$ lies in $G_p$ for exactly two points $p$ of $S^2$, its poles. So $G \setminus \lbrace I \rbrace$ is the union of the sets $G_p \setminus \lbrace I \rbrace$ over the poles $p$, and the order of every element of $G$ divides $|G_p|$ for some pole $p$ when $G \ne \lbrace I \rbrace$.
+
+  The hypothesis that $G$ is finite is used for the finiteness of $\mathcal{P}$, for part 3 and for the divisibility in part 4. In $SO(3)$ itself every unit vector is a pole and its stabiliser is the group of all rotations about it, which is not cyclic.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 702
+  last: 702
+references:
+- grp.linear.rotation-about-a-fixed-unit-vector
+requires:
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The theorem is about finite subgroups of the special orthogonal group in dimension 3 acting on unit vectors.
+- atom: grp.linear.rotation-about-a-fixed-unit-vector
+  capability: read
+  reason: The rotation about a unit vector by an angle t is defined through the block form in a positive orthonormal basis.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Parts 2 to 4 are about the action on the poles and the stabiliser of a point.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 3 says that each stabiliser is cyclic and names a generator.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/PolesOfRotationGroup.lean
+  declaration: Arche.Lessons.Linear.PolesOfRotationGroup.polesOfRotationGroup
+  scope: >-
+    For every finite subgroup G of Mathlib's special orthogonal group of real 3 by 3 matrices, the notation and parts 1 to 4. Unit vectors are vectors with dot square 1. FrameFacts defines rho(p, t) by conjugation in a positive orthonormal frame and proves that it fixes p, does not depend on the frame and is the identity exactly at integer multiples of 2 pi. AxisFacts gives exactly two opposite fixed unit vectors for each non-identity element, the finiteness of the set of poles, the bound 2(|G| - 1) and closure under x -> -x. MoveFacts gives the action on the poles. CyclicFacts gives, for every unit vector, the list of the rotations in its stabiliser, the generator, the criterion for a pole and the equality of the stabilisers of opposite points. CountFacts gives that a non-identity element lies in the stabilisers of exactly two points, the union over the poles, and the divisibility for non-trivial G. The closing remark on the infinite group SO(3) is not formalised.
+evidence_assessment:
+  value: certified
+  assessor: Astra

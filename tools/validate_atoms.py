@@ -11,6 +11,7 @@ from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "library"
+SCHEMA = ROOT / "schema/atom.schema.json"
 
 
 def read_json(path):
@@ -18,7 +19,7 @@ def read_json(path):
 
 
 def check(emit_lean_checks=False, report=False):
-    validator = Draft202012Validator(read_json(ROOT / "schema/atom.schema.json"))
+    validator = Draft202012Validator(read_json(SCHEMA))
     catalog = {}
     for path in sorted((LIB / "atoms").glob("*/*.yaml")):
         atom = yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
@@ -44,6 +45,7 @@ def check(emit_lean_checks=False, report=False):
     for doc_id, target in status.items():
         if target["state"] == "source-document" and documents.get(doc_id) != target["document"]:
             raise ValueError(f"{doc_id}: invalid archived document location")
+    replayed = {key for path in (LIB / "evidence/replays").glob("*.json") for key in read_json(path)["atoms"]}
     cited_documents = set()
     missing = defaultdict(set)
     for key, atom in catalog.items():
@@ -64,6 +66,14 @@ def check(emit_lean_checks=False, report=False):
                 cited_documents.add(ref)
             elif ref not in catalog:
                 missing[ref].add(key)
+        assessment = atom.get("prerequisite_assessment")
+        if assessment and not atom.get("requires") and "reason" not in assessment:
+            raise ValueError(f"{key}: no prerequisites, assessed without a reason")
+        evidence = atom.get("evidence_assessment", {}).get("value")
+        if evidence == "certified" and "lean" not in atom:
+            raise ValueError(f"{key}: certified without a linked Lean declaration")
+        if evidence == "replayed" and key not in replayed:
+            raise ValueError(f"{key}: replayed without a replay record naming the atom")
         link = atom.get("lean")
         if link:
             qualified = link["declaration"]

@@ -18,3 +18,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.holomorph
+  capability: read
+  reason: The elements u are pairs (g, a) with g in G and a an automorphism, multiplied by the holomorph rule.
+- atom: grp.actions.action
+  capability: read
+  reason: The rule (g, a) . x = g a(x) is given as an action of the holomorph on the set G.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Condition (ii) and the second coordinate of each pair range over the automorphisms of G.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: Parts (b) and (c) concern the groups C_p^n, the abelian groups in which every element has order dividing p.

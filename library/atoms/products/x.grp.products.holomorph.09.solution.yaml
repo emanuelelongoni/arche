@@ -31,7 +31,8 @@ techniques:
 references:
 - grp.actions.cauchy
 - grp.homs.centre-characteristic
-- grp.linear.affine-two-transitive
+- grp.linear.affine-general-linear-two-transitive
+- grp.linear.affine-two-transitive-criterion
 - grp.permutations.k-transitive-by-stabilisers
 - grp.pgroups.centre-nontrivial
 - grp.pgroups.elementary-abelian
@@ -47,7 +48,28 @@ annotations:
     on the remaining points); [[tech.pass-through-a-characteristic-subgroup]] (the centre) in (b).'
   related_uses:
   - The reduction of $2$-transitivity to a point stabiliser is [[grp.permutations.k-transitive-by-stabilisers]];
-    the affine groups are $2$-transitive by [[grp.linear.affine-two-transitive]]; the same argument, all
+    part (a) with a group $H$ of invertible linear maps of a vector space in place of $\operatorname{Aut}(G)$
+    is [[grp.linear.affine-two-transitive-criterion]], and the affine groups $AGL_n(F)$ are $2$-transitive
+    by [[grp.linear.affine-general-linear-two-transitive]]; the same argument, all
     non-identity elements conjugate under a larger group, shows that a minimal normal subgroup of a finite
     solvable group is elementary abelian ([[grp.solvable.minimal-normal-elementary-abelian]]) and is step
     4 of Exercise 21 of [[lesson.grp.products.semidirect-families]].
+requires:
+- atom: grp.products.holomorph-as-normaliser
+  capability: apply
+  reason: Realises the holomorph as the permutation group of translations composed with automorphisms, and by part 3 an element of it fixing e is an automorphism.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: In (b) it gives an element of order p for each prime p dividing the order of G.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: In (b) it gives a non-identity central element, which automorphisms then carry to every non-identity element.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: In (b) every automorphism maps the centre to itself, so the images of a central element are central.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: In (b) an abelian group in which every element has order dividing p is recognised as C_p^n.
+- atom: grp.products.aut-of-elementary-abelian
+  capability: apply
+  reason: In (c) part 3 produces an automorphism of C_p^n carrying the first basis element to a prescribed non-zero element.

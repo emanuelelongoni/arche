@@ -1,0 +1,29 @@
+id: grp.linear.affine-general-linear-two-transitive
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Corollary (the full affine group is two-transitive).** Let $F$ be a field and $n \ge 1$. The affine group $AGL_n(F)$ of all maps $x \mapsto Mx + b$ with $M \in GL_n(F)$ and $b \in F^n$ acts $2$-transitively on $F^n$: for all $x \ne y$ and $x' \ne y'$ in $F^n$ there are $M \in GL_n(F)$ and $b \in F^n$ with $Mx + b = x'$ and $My + b = y'$.
+
+  The space is $F^n$ with $n$ finite and at least $1$. For $n = 1$ this is the existence half of [[grp.products.affine-line-sharp-two-transitivity]]. For a proper subgroup of linear parts the conclusion can fail, and the test is [[grp.linear.affine-two-transitive-criterion]].
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 545
+  last: 545
+references:
+- grp.linear.affine-two-transitive-criterion
+- grp.products.affine-line-sharp-two-transitivity
+requires:
+- atom: grp.products.affine-group
+  capability: read
+  reason: AGL_n(F) is the group of maps x -> Mx + b of F^n with M invertible.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: The conclusion is transitivity on ordered pairs of distinct points.
+relations:
+- relation: specialises
+  target: grp.linear.affine-two-transitive-criterion
+  reason: It is the case V = F^n, H = GL_n(F), in which condition 2 of the criterion holds because a non-zero vector is the first vector of a basis.
+- relation: generalises
+  target: grp.products.affine-line-sharp-two-transitivity
+  reason: For n = 1 it gives the existence of the affine map of the line carrying one pair to another; uniqueness is special to n = 1 and is not asserted here.

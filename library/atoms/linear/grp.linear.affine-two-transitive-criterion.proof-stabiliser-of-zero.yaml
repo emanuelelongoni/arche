@@ -1,0 +1,41 @@
+id: grp.linear.affine-two-transitive-criterion.proof-stabiliser-of-zero
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* The translations already make the group transitive, so everything is decided inside the stabiliser of one point; take the point $0$, whose stabiliser is $H$.
+
+  Write $A = A(V, H)$. Since $V \ne \lbrace 0 \rbrace$, the set $V$ has at least two elements and $V \setminus \lbrace 0 \rbrace$ is not empty.
+
+  *Step 1: reduce to a point stabiliser.* By [[grp.permutations.k-transitive-by-stabilisers]] with $k = 2$ and the point $a = 0$, the action of $A$ on $V$ is $2$-transitive exactly when it is transitive on $V$ and the stabiliser $A_0$ is transitive on $V \setminus \lbrace 0 \rbrace$.
+
+  *Step 2: the translations give transitivity.* By part 1 of [[grp.linear.affine-stabiliser-of-zero]], $A$ is transitive on $V$, whatever $H$ is. So $A$ is $2$-transitive exactly when $A_0$ is transitive on $V \setminus \lbrace 0 \rbrace$.
+
+  *Step 3: the stabiliser of zero is $H$.* By part 2 of [[grp.linear.affine-stabiliser-of-zero]], $A_0 = H$, acting by $h \cdot v = h(v)$. So the last condition is condition 2. $\blacksquare$
+
+  *The same proof with the maps written out.* Assume 2, and let $x \ne y$ and $x' \ne y'$. The translation $t_{-x}$ carries $(x, y)$ to $(0,\, y - x)$, and $y - x \ne 0$. Choose $h \in H$ with $h(y - x) = y' - x'$; it carries $(0,\, y - x)$ to $(0,\, y' - x')$, because $h(0) = 0$. The translation $t_{x'}$ carries that pair to $(x', y')$. So $f = t_{x'} \circ h \circ t_{-x}$ has
+
+  $$f(x) = h(0) + x' = x', \qquad f(y) = h(y - x) + x' = y' .$$
+
+  Conversely assume 1, and let $v, w$ be non-zero. Some $f = t_b \circ h$ in $A$ has $f(0) = 0$ and $f(v) = w$. The first equation gives $b = 0$, and then the second is $h(v) = w$.
+
+  *Where each hypothesis is used.* Translation is used twice in the direction from 2 to 1: once to move the first point of the source pair to $0$, and once to move $0$ to the first point of the target pair. It replaces a condition on pairs of points by a condition on the single difference vector. Translations are available for every $H$, which is why condition 2 mentions $H$ alone. Linearity of the elements of $H$ is used only through $h(0) = 0$ here, and through additivity in checking that $A$ is a group. The hypothesis $V \ne \lbrace 0 \rbrace$ supplies the two points that [[grp.permutations.k-transitive-by-stabilisers]] requires.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 553
+  last: 553
+proves: grp.linear.affine-two-transitive-criterion
+scope_review: reconciled
+references:
+- grp.linear.affine-stabiliser-of-zero
+- grp.permutations.k-transitive-by-stabilisers
+requires:
+- atom: grp.permutations.k-transitive-by-stabilisers
+  capability: apply
+  reason: With k = 2 it replaces transitivity on ordered pairs by transitivity on V together with transitivity of the stabiliser of 0 on the other points.
+- atom: grp.linear.affine-stabiliser-of-zero
+  capability: apply
+  reason: Supplies transitivity on V from the translations and identifies the stabiliser of 0, with its action, as H.
+techniques:
+- atom: tech.let-the-group-act
+  citation: Two-point transitivity is read as transitivity of the stabiliser of one point on the remaining points ([[tech.let-the-group-act]]); the point chosen is 0 because its stabiliser is the linear part.

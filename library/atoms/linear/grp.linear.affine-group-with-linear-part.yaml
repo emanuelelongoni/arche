@@ -1,0 +1,45 @@
+id: grp.linear.affine-group-with-linear-part
+kind: definition
+cluster: linear
+status: draft
+body: |-
+  **Definition and proposition (the affine group with linear part in $H$).** Let $V$ be a vector space over a field $F$. Write $GL(V)$ for the group of invertible $F$-linear maps $V \to V$ under composition, and let $H$ be a subgroup of $GL(V)$. For $b \in V$ let $t_b : V \to V$ be the *translation* $v \mapsto v + b$. The *affine group with linear part in $H$* is the set of maps
+
+  $$A(V, H) = \lbrace t_b \circ h : h \in H,\ b \in V \rbrace, \qquad (t_b \circ h)(v) = h(v) + b .$$
+
+  The pair $(h, b)$ is determined by the map $f = t_b \circ h$: since $h(0) = 0$, $b = f(0)$, and then $h = t_{-b} \circ f$. The map $h$ is the *linear part* of $f$.
+
+  *It is a group, and it acts on $V$.* For $h, k \in H$ and $b, c \in V$, and every $v \in V$,
+
+  $$(t_b \circ h)\bigl((t_c \circ k)(v)\bigr) = h\bigl(k(v) + c\bigr) + b = hk(v) + \bigl(h(c) + b\bigr),$$
+
+  because $h$ is additive. So
+
+  $$(t_b \circ h) \circ (t_c \circ k) = t_{h(c) + b} \circ hk, \qquad (t_b \circ h)^{-1} = t_{-h^{-1}(b)} \circ h^{-1},$$
+
+  and $t_0 \circ \mathrm{id}$ is the identity map. Hence $A(V, H)$ is a subgroup of the group of all permutations of $V$, and it acts on $V$ by $f \cdot v = f(v)$ ([[grp.actions.action]]). The points of $V$ are the things acted on; in this role $0$ is a point like any other.
+
+  *Its two subgroups.* The translations $T = \lbrace t_b : b \in V \rbrace$ form a subgroup, and $b \mapsto t_b$ is an isomorphism $(V, +) \to T$. The elements with $b = 0$ form a copy of $H$. Every element is a translation after an element of $H$, and $h \circ t_c \circ h^{-1} = t_{h(c)}$, so $T$ is normal in $A(V, H)$.
+
+  *The cases with coordinates.* For $V = F^n$ with $n \ge 1$, the invertible linear maps are the maps $v \mapsto Mv$ with $M \in GL_n(F)$ ([[grp.linear.general-linear-group]], description 2), and $A(F^n, GL_n(F))$ is the group $AGL_n(F)$ of [[grp.products.affine-group]]. For $n = 1$, $H$ is a subgroup of $F^\times$ acting by multiplication, and $A(F, F^\times) = \operatorname{Aff}(F)$.
+
+  The verifications above use that each element of $H$ is an additive bijection of $V$, and nothing else about linearity.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 543
+  last: 543
+references:
+- grp.actions.action
+- grp.linear.general-linear-group
+- grp.products.affine-group
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The group is introduced together with its action on the points of V by evaluation.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The linear parts are invertible linear maps, which for V = F^n are the invertible matrices.
+relations:
+- relation: generalises
+  target: grp.products.affine-group
+  reason: Taking V = F^n and H = GL_n(F) gives AGL_n(F); a proper subgroup H restricts the linear parts and V need not have coordinates.

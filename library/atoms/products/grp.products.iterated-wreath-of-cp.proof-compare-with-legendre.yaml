@@ -33,11 +33,11 @@ body: |-
 
   Hence $b_k = 1 + p + \dots + p^{k-1}$ by induction, the same number as $a_k$ in Step 3. (For example $p = 2$, $k = 2$: among $1, 2, 3, 4$ the even numbers are $2 \cdot 1$ and $2 \cdot 2$, giving $b_2 = 2 + b_1 = 2 + 1 = 3$, and $4! = 24 = 2^3 \cdot 3$.) This agrees with the general formula in part 1 of [[grp.sylow.sylow-of-sn]].
 
-  **Step 5 (Sylow subgroup; part 3).** $\operatorname{Sym}(X_k)$ has $(p^k)!$ elements. By Steps 2, 3 and 4, $\overline{W}_k$ is a subgroup of order $p^{a_k} = p^{b_k}$, the largest power of $p$ dividing $(p^k)!$. A subgroup of that order is a Sylow $p$-subgroup (part (c) of [[grp.sylow.first-facts]]). Numbering the points of $X_k$ identifies $\operatorname{Sym}(X_k)$ with $S_{p^k}$. Any two Sylow $p$-subgroups of a finite group are conjugate ([[grp.sylow.conjugacy]]), and conjugation is an isomorphism, so every Sylow $p$-subgroup of $S_{p^k}$ is isomorphic to $\overline{W}_k \cong W_k$.
+  **Step 5 (Sylow subgroup; part 3).** $\operatorname{Sym}(X_k)$ has $(p^k)!$ elements ([[grp.permutations.order-of-sn]]). By Steps 2, 3 and 4, $\overline{W}_k$ is a subgroup of order $p^{a_k} = p^{b_k}$, the largest power of $p$ dividing $(p^k)!$. A subgroup of that order is a Sylow $p$-subgroup (part (c) of [[grp.sylow.first-facts]]). Numbering the points of $X_k$ identifies $\operatorname{Sym}(X_k)$ with $S_{p^k}$. Any two Sylow $p$-subgroups of a finite group are conjugate ([[grp.sylow.conjugacy]]), and a conjugate of a subgroup is isomorphic to it ([[grp.cosets.conjugate-subgroup]]), so every Sylow $p$-subgroup of $S_{p^k}$ is isomorphic to $\overline{W}_k \cong W_k$.
 
   **Step 6 (triangular maps; part 4).** Induction on $k$. For $k = 1$ the image of $u$ is $x_1 \mapsto x_1 + u$, the triangular map with $F_1 = u$, and every $F_1$ arises. Let $k \ge 2$ and suppose the claim for $k - 1$. Write a point as $(x_1, x_2, \dots, x_k) = (t, y)$ with $t = x_1$ and $y = (x_2, \dots, x_k)$.
 
-  *The image of $(f, u)$ is triangular.* For each $s \in \mathbb{Z}/p$ the element $f(s) \in W_{k-1}$ acts on $y$ as a triangular map, with some data $G^{(s)}_1, \dots, G^{(s)}_{k-1}$: it adds $G^{(s)}_j(x_2, \dots, x_j)$ to the coordinate $x_{j+1}$. So $(f, u)$ sends $(x_1, \dots, x_k)$ to the point whose first coordinate is $x_1 + u$ and whose $(j+1)$-st coordinate is $x_{j+1} + G^{(x_1 + u)}_j(x_2, \dots, x_j)$. This is the triangular map with
+  *The image of $(f, u)$ is triangular.* For each $s \in \mathbb{Z}/p$ the element $f(s) \in W_{k-1}$ acts on $y$ as a triangular map, with some data $G^{(s)}_1, \dots, G^{(s)}_{k-1}$: it adds $G^{(s)}_j(x_2, \dots, x_j)$ to the coordinate $x_{j+1}$. (For $j = 1$ the list $x_2, \dots, x_j$ is empty and $G^{(s)}_1$ is a constant.) So $(f, u)$ sends $(x_1, \dots, x_k)$ to the point whose first coordinate is $x_1 + u$ and whose $(j+1)$-st coordinate is $x_{j+1} + G^{(x_1 + u)}_j(x_2, \dots, x_j)$. This is the triangular map with
 
   $$F_1 = u, \qquad F_{j+1}(x_1, \dots, x_j) = G^{(x_1 + u)}_j(x_2, \dots, x_j) \quad (1 \le j \le k - 1) .$$
 
@@ -57,6 +57,8 @@ references:
 - grp.sylow.sylow-of-sn
 - grp.sylow.first-facts
 - grp.sylow.conjugacy
+- grp.permutations.order-of-sn
+- grp.cosets.conjugate-subgroup
 requires:
 - atom: grp.actions.permutation-representation
   capability: apply
@@ -67,6 +69,12 @@ requires:
 - atom: grp.sylow.conjugacy
   capability: apply
   reason: All Sylow p-subgroups of the symmetric group are conjugate, hence isomorphic to the one constructed.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The symmetric group on p^k points has (p^k)! elements.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: A conjugate of a subgroup is isomorphic to it.
 steps:
 - id: action
   inputs:

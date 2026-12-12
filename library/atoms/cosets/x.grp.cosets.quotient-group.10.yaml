@@ -14,3 +14,12 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: gN is an element of G/N.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statement is about orders of gN and of elements of the coset.
+prerequisite_assessment:
+  assessor: Fable

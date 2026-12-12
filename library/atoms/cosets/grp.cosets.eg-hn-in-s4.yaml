@@ -18,3 +18,24 @@ references:
 - grp.cosets.eg-normal-subgroups-of-s4
 - grp.cosets.product-formula
 - grp.cosets.subgroup-times-normal
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_4 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Elements are sorted into even and odd permutations.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Gives the size of HN.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: HN is a subgroup in which N is normal.
+- atom: grp.cosets.eg-normal-subgroups-of-s4
+  capability: apply
+  reason: The normal subgroups of S_4 have orders 1, 4, 12, 24.
+prerequisite_assessment:
+  assessor: Fable

@@ -33,3 +33,12 @@ annotations:
   - A product of two nilpotent normal subgroups is nilpotent, which is how the Fitting subgroup is built
     ([[grp.nilpotent.fitting-subgroup]]); (a) shows that "abelian" is not kept by the same product. Part
     (b) is [[grp.products.internal-direct-product]] for abelian factors.
+requires:
+- atom: grp.cosets.eg-d4-product-of-normal-abelian
+  capability: apply
+  reason: D_4 is the product of two abelian normal subgroups.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: The only non-abelian group of order less than 8 is S_3.
+prerequisite_assessment:
+  assessor: Fable

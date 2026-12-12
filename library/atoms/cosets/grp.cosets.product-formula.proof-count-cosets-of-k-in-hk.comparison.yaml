@@ -20,3 +20,12 @@ source_proof_group:
 - grp.cosets.product-formula.proof-count-cosets-of-k-in-hk
 references:
 - grp.cosets.index-of-intersection
+requires:
+- atom: grp.cosets.product-formula.proof-fibres-of-multiplication
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.product-formula.proof-count-cosets-of-k-in-hk
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

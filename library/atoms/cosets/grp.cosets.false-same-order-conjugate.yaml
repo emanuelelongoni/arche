@@ -17,3 +17,12 @@ relations:
   target: grp.cosets.conjugation-preserves-structure
   reason: 'Conjugate elements have the same order, but elements of the same order need not be conjugate:
     s and r^2 in D_4, of order 2, with r^2 central.'
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The conclusion is that two elements are conjugate.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis is that they have the same order.
+prerequisite_assessment:
+  assessor: Fable

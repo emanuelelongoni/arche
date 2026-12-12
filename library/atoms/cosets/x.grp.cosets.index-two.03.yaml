@@ -19,3 +19,12 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Each claim is about a subgroup of index 2.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (a), (b), (d) and (e) are about orders of elements.
+prerequisite_assessment:
+  assessor: Fable

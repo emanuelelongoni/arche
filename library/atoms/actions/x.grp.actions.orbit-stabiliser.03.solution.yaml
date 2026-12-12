@@ -23,6 +23,44 @@ references:
 - grp.linear.finite-subgroups-of-so3
 - grp.sylow.simple-of-order-60
 - tech.let-the-group-act
+steps:
+- id: act
+  inputs:
+  - the set G of rotations carrying the dodecahedron to itself
+  output: G is a group, and it acts on the 12 faces.
+  technique: tech.let-the-group-act
+- id: orbit
+  inputs:
+  - some rotation in G carries any face to any other
+  output: The orbit of a face F is the set of all 12 faces.
+  after:
+  - act
+- id: stabiliser
+  inputs:
+  - a rotation in G carrying F to itself fixes the centre O of the solid and the centre C of F
+  - the five rotations about the line OC through multiples of a fifth of a turn lie in G
+  output: '|G_F| = 5.'
+  after:
+  - act
+- id: order
+  inputs:
+  - an orbit of 12 faces
+  - a face stabiliser of order 5
+  output: '|G| = 12 × 5 = 60.'
+  after:
+  - orbit
+  - stabiliser
+  technique: tech.compute-order-by-orbit-and-stabiliser
+- id: vertex-stabiliser
+  output: Two different elements of G_v carry a given face at the vertex v to different faces among the
+    three at v, so |G_v| ≤ 3.
+  after:
+  - act
+- id: vertex-orbit
+  output: '|G·v| = 60/|G_v| ≥ 20, so the orbit of v is all 20 vertices and |G_v| = 3.'
+  after:
+  - order
+  - vertex-stabiliser
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]].'

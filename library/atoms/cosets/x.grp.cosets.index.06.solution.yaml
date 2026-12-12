@@ -28,3 +28,12 @@ annotations:
     the infinite dihedral group is another ([[grp.zoo.infinite-dihedral]]). The subgroup $\mathbb{Z}$
     of $\mathbb{Q}$ in the second answer is also an example of a finitely generated subgroup of infinite
     index in a group that is not finitely generated ([[grp.foundations.q-not-finitely-generated]]).
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: Every subgroup of Z is nZ, which is finite or of finite index.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The example is Z x Z.
+prerequisite_assessment:
+  assessor: Fable

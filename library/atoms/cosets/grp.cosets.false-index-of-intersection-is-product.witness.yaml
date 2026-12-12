@@ -14,3 +14,15 @@ refutes: grp.cosets.false-index-of-intersection-is-product
 references:
 - grp.cosets.index-of-intersection-equality
 - grp.cosets.poincare
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups used are the sets nZ of multiples in the integers under addition.
+- atom: grp.cosets.eg-familiar-indices
+  capability: apply
+  reason: Gives the index of nZ in Z as n.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Gives intersections and sums of the subgroups mZ and nZ as lcm and gcd.
+prerequisite_assessment:
+  assessor: Fable

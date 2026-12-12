@@ -47,3 +47,30 @@ annotations:
   related_uses:
   - The same count in $\mathbb{Z}^n$ is [[x.grp.cosets.index.17]]; [[grp.free.counting-finite-index-subgroups]]
     counts again in free groups.
+requires:
+- atom: x.grp.cosets.index-two.10.solution
+  capability: apply
+  reason: A subgroup containing every square is normal.
+- atom: grp.cosets.coset-multiplication-well-defined
+  capability: apply
+  reason: Cosets of the normal subgroup Q multiply by representatives.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: A finite subset containing the identity and closed under products is a subgroup.
+- atom: grp.classification.order-up-to-15
+  capability: apply
+  reason: The list of groups of order at most 12.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: C_2 x C_2 x C_2 as a vector space over the field with two elements.
+- atom: x.grp.cosets.index.17.solution
+  capability: apply
+  reason: Planes in the space of dimension 3 correspond to non-zero vectors.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The dicyclic group of order 12.
+- atom: grp.cosets.two-subgroups-of-index-two
+  capability: apply
+  reason: Two subgroups of index 2 give a third.
+prerequisite_assessment:
+  assessor: Fable

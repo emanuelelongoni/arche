@@ -19,3 +19,26 @@ relations:
   target: grp.actions.stabilisers-conjugate
   reason: The formula C_G(g x g^{-1}) = g C_G(x) g^{-1} is the formula G_{g·x} = g G_x g^{-1} for the
     action by conjugation.
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Both sides are centralisers.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The element whose centraliser is taken is a conjugate.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The right side is a conjugate subgroup, and the remark uses that conjugate subgroups are isomorphic
+    of equal index.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/CentraliserOfConjugate.lean
+  declaration: Arche.Lessons.Cosets.Statements.CentraliserOfConjugate.centraliserOfConjugate
+  scope: For arbitrary elements g and x and any subset S, conjugation is the automorphism t ↦ gtg⁻¹, and
+    conjugation of subgroups is its subgroup image. The formula is explicit for both the singleton {x}
+    and the set S. The two element centralisers are multiplicatively isomorphic and their indices are
+    equal as cardinals of the left coset types, including infinite index.
+evidence_assessment:
+  value: certified
+  assessor: Sol

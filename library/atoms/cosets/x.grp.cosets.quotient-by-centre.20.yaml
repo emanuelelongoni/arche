@@ -19,3 +19,18 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis is on cyclic subgroups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (b) and (c) are about finite order.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (b) takes x outside Z(G).
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (e) is set in Q_8.
+prerequisite_assessment:
+  assessor: Fable

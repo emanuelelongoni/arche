@@ -1,0 +1,43 @@
+{
+  "path": "library/evidence/replays/grp.cosets.audit-units.05-poincare.sage.py",
+  "sha256": "cb40158104c24331f5ee34cf5adc2af40c9749e56bbd83a6ca1ea11a5babb356",
+  "exit": 0,
+  "output_lines": 14,
+  "executed": true,
+  "command": "DOT_SAGE=build/dot_sage /usr/local/bin/sage -python library/evidence/replays/grp.cosets.audit-units.05-poincare.sage.py",
+  "version": "SageMath 10.10",
+  "failures": 0,
+  "atoms": [
+    "grp.cosets.false-equality-criterion-infinite-index.witness",
+    "grp.cosets.false-infinite-intersection-finite-index.witness",
+    "x.grp.cosets.poincare.08",
+    "x.grp.cosets.poincare.10",
+    "x.grp.cosets.poincare.10.solution",
+    "x.grp.cosets.poincare.11",
+    "x.grp.cosets.poincare.11.solution",
+    "x.grp.cosets.poincare.12",
+    "x.grp.cosets.poincare.12.solution",
+    "x.grp.cosets.poincare.13",
+    "x.grp.cosets.poincare.13.solution",
+    "x.grp.cosets.poincare.14",
+    "x.grp.cosets.poincare.16",
+    "x.grp.cosets.poincare.16.solution"
+  ],
+  "scope": "The replay tests the concrete values and finite instances listed line by line in output. The Small Groups Library sweep reaches order 24 and the separately named examples include a group of order 36. No general statement and no argument is tested by this replay.",
+  "output": [
+    "grp.cosets.false-infinite-intersection-finite-index.witness: indices of nZ in Z for n=1 through 24 via exact residue quotients; the intersection over all n is outside this check",
+    "grp.cosets.false-equality-criterion-infinite-index.witness: H=K={0} in Z: intersection and sum {0}, 1 outside the sum, free ranks 1 and 2 for the quotient and its square, and diagonal with zero kernel and (0,1) outside its image",
+    "x.grp.cosets.poincare.08: all 74 Small Groups Library groups of orders 1 through 24, every ordered subgroup pair with HK=G and every left-coset pair: nonempty intersection",
+    "x.grp.cosets.poincare.10: all 74 Small Groups Library groups of orders 1 through 24, every ordered distinct index-2 subgroup pair: HK=G, intersection of index 4 and normal, and all quotient squares trivial",
+    "x.grp.cosets.poincare.10.solution: all 74 Small Groups Library groups of orders 1 through 24: relative index 1 for nested index-2 pairs; the two cosets K and hK, intersection index and quotient order 4, and every nonidentity quotient element of order 2 for distinct index-2 pairs; order and nonidentity element orders of V4",
+    "x.grp.cosets.poincare.11: all 74 Small Groups Library groups of orders 1 through 24, every ordered subgroup triple: index bound and the ordered equality criterion",
+    "x.grp.cosets.poincare.11.solution: Exercise 3 in Z^2 via exact reduction modulo 2: AB=G and (A intersect B)C is proper",
+    "x.grp.cosets.poincare.12: all 74 Small Groups Library groups of orders 1 through 24, every ordered subgroup triple: index identity and divisibility when both products are subgroups, and divisibility when AB=BA and C is normal",
+    "x.grp.cosets.poincare.12.solution: cited S3 x S3 witness: all three pairwise products equal G and index 36 does not divide 54",
+    "x.grp.cosets.poincare.13: all 74 Small Groups Library groups of orders 1 through 24, every ordered subgroup triple: all six orders of the equality criterion, the common-coset-point criterion, and failure of pairwise sufficiency; in Z all ordered triples of moduli 1 through 24 by exact gcd and lcm indices",
+    "x.grp.cosets.poincare.13.solution: V4 and Q8: stated subgroup orders, intersections, products and index comparisons; V4 also the stated coset and distributivity failure; every group of order 1, 2 or 3 for proper-subgroup counts; Exercise 3 in Z^2 via exact reduction modulo 2",
+    "x.grp.cosets.poincare.14: all 74 Small Groups Library groups of orders 1 through 24, every subgroup: normal core contained in H with index at most n^n",
+    "x.grp.cosets.poincare.16: all 74 Small Groups Library groups of orders 1 through 24, every n from 1 through |G|: subgroup counts against (n!)^r at minimum generating rank, and M_n normal and of finite index; larger n have zero exact-index subgroups and the same intersection as n=|G|",
+    "x.grp.cosets.poincare.16.solution: coordinate-1 kernel in the binary sequence group: exact quotient F2 with two classes represented by zero and the coordinate unit sequence"
+  ]
+}

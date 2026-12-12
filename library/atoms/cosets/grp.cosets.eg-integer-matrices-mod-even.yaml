@@ -21,3 +21,21 @@ source:
 references:
 - grp.cosets.quotient-group
 - grp.zoo.elementary-abelian
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Part 4 describes when two elements lie in one coset; the example computes a quotient group.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: A subgroup of an abelian group is normal.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Every non-identity element of the quotient has order 2.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: A conclusion is that two groups are, or are not, isomorphic.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The quotient is identified as an elementary abelian group.
+prerequisite_assessment:
+  assessor: Fable

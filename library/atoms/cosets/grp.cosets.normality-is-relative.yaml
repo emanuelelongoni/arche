@@ -16,3 +16,18 @@ source:
   last: 223
 references:
 - grp.cosets.false-normality-transitive
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each part is about normality in a group and in an intermediate subgroup.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/NormalityIsRelative.lean
+  declaration: Arche.Lessons.Cosets.Statements.NormalityIsRelative.normalityIsRelative
+  scope: In an arbitrary group, a subgroup below an intermediate subgroup is viewed there using subgroupOf.
+    The theorem gives restriction of normality and its contrapositive, and exhibits a tower in the dihedral
+    group of order eight certifying failure of transitivity.
+evidence_assessment:
+  value: certified
+  assessor: Sol

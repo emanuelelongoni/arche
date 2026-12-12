@@ -26,3 +26,15 @@ annotations:
   related_uses:
   - Every group of order $15$ has such normal subgroups, by the Sylow theorems ([[grp.sylow.order-pq]]),
     so every group of order $15$ is cyclic. The same commutator argument is the core of [[grp.products.internal-direct-product]].
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the intersection divides both orders; elements of P and Q have orders 3 and 5.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: '|NM| = |N||M|.'
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: A product of commuting elements of orders 3 and 5 has order 15.
+prerequisite_assessment:
+  assessor: Fable

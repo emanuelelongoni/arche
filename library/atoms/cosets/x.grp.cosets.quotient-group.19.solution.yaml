@@ -26,3 +26,12 @@ annotations:
   - Both isomorphisms come at once from the first isomorphism theorem applied to $x \mapsto e^{2\pi i
     x}$ and $z \mapsto |z|$ ([[grp.homs.first-isomorphism]]), whose proof makes this same check once and
     for all. The circle is [[grp.zoo.circle]].
+requires:
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: T is normal in the abelian group of non-zero complex numbers.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: zT = wT exactly when w/z lies in T.
+prerequisite_assessment:
+  assessor: Fable

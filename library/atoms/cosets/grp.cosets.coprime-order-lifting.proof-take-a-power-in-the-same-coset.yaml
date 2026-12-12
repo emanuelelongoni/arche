@@ -16,5 +16,10 @@ requires:
 - atom: grp.homs.hom-preserves-structure
   reason: The projection sends the s-th power to the s-th power of the coset.
   capability: apply
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: The power g^k lies in N because gN has order k, and the order of a coset divides that of a representative.
 proves: grp.cosets.coprime-order-lifting
 scope_review: reconciled
+prerequisite_assessment:
+  assessor: Fable

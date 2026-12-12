@@ -36,3 +36,16 @@ annotations:
   - The statement that kernels are normal, and that every normal subgroup is the kernel of the map onto
     a quotient, is [[grp.homs.kernel-normal]]; (b) gives a kernel without building the quotient group.
     The action on cosets of a subgroup of small index is the engine of [[grp.actions.n-factorial]].
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Condition 2.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: gxN = xN exactly when x^{-1} g x lies in N.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: An action is a homomorphism to a group of permutations, whose kernel is the set of elements
+    fixing every point.
+prerequisite_assessment:
+  assessor: Fable

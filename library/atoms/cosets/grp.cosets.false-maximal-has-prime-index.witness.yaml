@@ -17,3 +17,22 @@ references:
 - grp.classification.order-up-to-15
 - grp.cosets.false-converse-of-lagrange
 - grp.permutations.a4-no-subgroup-of-order-6
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: 'Uses A_4 as the twelve even permutations of four points: the identity, three double transpositions
+    and eight 3-cycles.'
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: A_4 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of a subgroup between P and A_4 is a multiple of 3 dividing 12.
+- atom: grp.cosets.false-converse-of-lagrange.witness
+  capability: apply
+  reason: Proves that A_4 has no subgroup of order 6.
+prerequisite_assessment:
+  assessor: Fable

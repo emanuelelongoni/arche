@@ -17,3 +17,24 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Subgroups of index 2 are asked for.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Part (a) uses Z/4 and Z/2.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Parts (a) and (c) are set in direct products.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Part (c) uses A_4.
+prerequisite_assessment:
+  assessor: Fable

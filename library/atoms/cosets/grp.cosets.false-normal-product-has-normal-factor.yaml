@@ -12,3 +12,12 @@ source:
   last: 510
 references:
 - grp.cosets.subgroup-times-normal
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The hypothesis is about the product HK of two subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Hypothesis and conclusion are about normality.
+prerequisite_assessment:
+  assessor: Fable

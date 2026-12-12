@@ -28,3 +28,18 @@ annotations:
   - 'Part (a) is the count behind [[grp.homs.second-isomorphism]]. Applied to a subgroup $H$ of order
     $|N|$ when $|N|$ is coprime to $[G : N]$, part (b) gives $H = N$: such an $N$ is the only subgroup
     of its order, as in [[grp.cosets.normal-coprime-index-unique]].'
+requires:
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: HN is a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: 'Part 1: cosets of the intersection in H correspond to cosets of N in HN.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: '[H : H ∩ N] divides |H|.'
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law for N, HN, G.
+prerequisite_assessment:
+  assessor: Fable

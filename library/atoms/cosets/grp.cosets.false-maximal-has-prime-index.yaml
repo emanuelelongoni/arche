@@ -12,3 +12,12 @@ source:
   last: 304
 references:
 - grp.cosets.prime-index-maximal
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The hypothesis is that the subgroup is maximal.
+- atom: grp.cosets.index
+  capability: read
+  reason: The conclusion is about its index.
+prerequisite_assessment:
+  assessor: Fable

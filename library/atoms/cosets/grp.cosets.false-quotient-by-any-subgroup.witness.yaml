@@ -14,3 +14,21 @@ refutes: grp.cosets.false-quotient-by-any-subgroup
 references:
 - grp.classification.order-up-to-7
 - grp.cosets.coset-multiplication-well-defined
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: 'Minimality: the list of groups of order at most 7, all abelian except S_3.'
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: 'Minimality: in an abelian group every subgroup is normal.'
+- atom: grp.cosets.coset-multiplication-well-defined
+  capability: apply
+  reason: 'Minimality: for a normal subgroup the rule is well defined.'
+prerequisite_assessment:
+  assessor: Fable

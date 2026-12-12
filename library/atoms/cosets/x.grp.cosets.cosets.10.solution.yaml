@@ -36,3 +36,18 @@ annotations:
   related_uses:
   - The witness in (b) is the same set as in [[grp.cosets.false-translates-of-a-submonoid-partition]],
     and the failure of closure alone to give a subgroup in an infinite group is [[grp.foundations.false-closed-subset-is-subgroup]].
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The relation in (a) is equality of right cosets.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: A finite non-empty subset closed under products is a subgroup, for (c).
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness for (a) is in S_3.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness for (a) is in S_3.
+prerequisite_assessment:
+  assessor: Fable

@@ -1,0 +1,29 @@
+id: grp.permutations.aut-of-sn.proof-three-cycles-by-class-size.comparison
+kind: comparison
+cluster: permutations
+status: draft
+body: |-
+  **Comparing the two proofs.** Both have the same two halves: a count showing that one class of short cycles is the only class of its order and size, and a theorem rebuilding a permutation of the points from an automorphism that preserves that class.
+
+  The proof by transpositions is the shorter one. The transpositions $(1\,i)$ generate $S_n$ itself, so the reconstruction ends as soon as the image star is found, and it works uniformly from $n = 3$. It says nothing about $A_n$, which contains no transposition.
+
+  The proof by $3$-cycles reaches $S_n$ through $A_n$: the cycles $(1\,2\,i)$ generate only $A_n$, and a further step, which needs $n \ge 4$, extends the conclusion to $S_n$; degree $3$ is taken from a separate theorem. In return it is the route to $\mathrm{Aut}(A_n)$ ([[grp.permutations.aut-of-an]]), with changes in the first half: the reconstruction for $A_n$ ends at the agreement on the generators $(1\,2\,i)$, but the count must be made with conjugacy classes of $A_n$. From degree $7$ that needs the criterion for a class of $S_n$ to split in $A_n$; in degrees $4$ and $5$ the $3$-cycles are identified by their order instead, and in $A_4$ they form two classes of $4$ elements.
+
+  Both proofs stop at $n = 6$ for the same kind of reason, a coincidence of class sizes: $15 = 15$ for the transpositions and the products of three disjoint transpositions, $40 = 40$ for the $3$-cycles and the products of two disjoint $3$-cycles. Neither coincidence proves that $S_6$ has an automorphism that is not inner; that needs a construction ([[grp.linear.s6-outer-automorphism-from-pgl2-f5]]).
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+compares:
+- grp.permutations.aut-of-sn.proof-transpositions-by-class-size
+- grp.permutations.aut-of-sn.proof-three-cycles-by-class-size
+references:
+- grp.permutations.aut-of-an
+- grp.linear.s6-outer-automorphism-from-pgl2-f5
+requires:
+- atom: grp.permutations.aut-of-sn.proof-transpositions-by-class-size
+  capability: read
+  reason: One of the two proofs compared.
+- atom: grp.permutations.aut-of-sn.proof-three-cycles-by-class-size
+  capability: read
+  reason: The other proof compared.
+prerequisite_assessment:
+  assessor: Fable

@@ -19,3 +19,25 @@ relations:
   reason: Inversion carries gH onto H g^{-1} for every subgroup, whereas the rule gH -> Hg is a map exactly
     when Hg does not depend on which representative g of gH is used; for H = {e,(1 2)} in S_3 it does
     depend on it.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The identity relates a left coset to a right coset.
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: The bijection runs from G/H to H\G.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The map sends a coset to its set of inverses.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/LeftRightBijection.lean
+  declaration: Arche.Lessons.Cosets.Statements.LeftRightBijection.leftRightBijection
+  scope: The left and right coset spaces are the subtypes of subsets that are translates of the subgroup
+    on the respective sides. For an arbitrary group and subgroup, the theorem gives the translate formula
+    for set inversion and an equivalence with set inversion as its forward map. The cardinal equality
+    uses Cardinal.mk and includes infinite coset spaces.
+evidence_assessment:
+  value: certified
+  assessor: Sol

@@ -1,0 +1,111 @@
+id: grp.linear.su2-covers-so3.proof-compute-the-rotation-of-a-unit-quaternion
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* Write the unit quaternion as $q = \cos t + \sin t\, u$. Conjugation by $q$ fixes $u$, because $u$ commutes with $q$. For two perpendicular pure quaternions the product is the cross product, so in a positive orthonormal basis $(u, v, w)$ one has $uv = w$ and $uw = -v$. A direct multiplication then shows that conjugation by $q$ turns the plane of $v$ and $w$ by $2t$: the angle is doubled because $q$ acts once from the left and once from the right. Once this is known, every rotation is reached by halving its angle, and the kernel is read off from the angle.
+
+  The proof has six steps. Step `rotation` is the core step.
+
+  *Notation.* As in [[grp.linear.quaternions]], $N$ is the norm, $\bar q$ the conjugate, and pure quaternions are vectors of $\mathbb{R}^3$; parts of that proposition are cited as (Q1) to (Q8). A *positive orthonormal basis* $(u, v, w)$ of $\mathbb{R}^3$ is an orthonormal basis whose matrix $P$, with columns $u, v, w$, has determinant $1$; then $\rho(u, t) = P \begin{pmatrix} 1 & 0 \\ 0 & \mathrm{Rot}(t) \end{pmatrix} P^{-1}$ ([[grp.linear.poles-of-a-finite-rotation-group]]). Throughout, $q \in S^3$, so $q^{-1} = \bar q$ by (Q5).
+
+  *Step `pure`: $\pi(q)$ is a linear map of $\mathbb{R}^3$ that preserves length.* Let $x$ be pure, so $\bar x = -x$. By (Q3), $\overline{q x \bar q} = \bar{\bar q}\, \bar x\, \bar q = q(-x)\bar q = -\,q x \bar q$. A quaternion equal to minus its conjugate has real part $0$. So $q x \bar q$ is pure, and $\pi(q)$ maps $\mathbb{R}^3$ to itself. It is linear because the product is bilinear (Q1). By (Q3), $N(q x \bar q) = N(q) N(x) N(\bar q) = N(x)$, and for a pure quaternion $N(x) = x \cdot x$. So $\pi(q)$ preserves the length of every vector, and a linear map that preserves length is orthogonal ([[grp.linear.orthogonal-group]]): $\pi(q) \in O(3)$. That the determinant is $1$ comes out of step `rotation`.
+
+  *Step `hom`: $\pi(pq) = \pi(p)\pi(q)$.* For pure $x$, by associativity, $\pi(pq)(x) = (pq)\, x\, (pq)^{-1} = p\, (q x q^{-1})\, p^{-1} = \pi(p)\bigl(\pi(q)(x)\bigr)$. Also $\pi(1)$ is the identity map.
+
+  *Step `rotation` (the core step): if $q = \cos t + \sin t\, u$, then $\pi(q) = \rho(u, 2t)$.* Let $u$ be a unit vector, $c = \cos t$, $s = \sin t$ and $q = c + su$. Choose a positive orthonormal basis $(u, v, w)$.
+
+  (a) *The products of the basis vectors.* We claim that, as quaternions,
+
+  $$uv = w, \quad vw = u, \quad wu = v, \qquad vu = -w, \quad wv = -u, \quad uw = -v .$$
+
+  Since $u \cdot v = 0$, (Q6) gives $uv = u \times v$ and $vu = -uv$. The quaternion $uv$ is pure, and $N(uv) = N(u)N(v) = 1$, so $u \times v$ is a unit vector. It is perpendicular to $u$ and to $v$: expanding, $(u \times v) \cdot u = (u_2 v_3 - u_3 v_2)u_1 + (u_3 v_1 - u_1 v_3)u_2 + (u_1 v_2 - u_2 v_1)u_3 = 0$, and likewise for $v$. The vectors perpendicular to $u$ and $v$ are the multiples of $w$, so $u \times v = w$ or $u \times v = -w$. Expanding the determinant of $P$ along its third column gives $\det P = (u \times v) \cdot w$. As $\det P = 1$, the sign is $+$: $uv = w$. Then, using associativity, $vu = -uv$ and $u^2 = v^2 = -1$ (Q6),
+
+  $$vw = v(uv) = -v(vu) = -v^2 u = u, \qquad wu = (uv)u = -(vu)u = -v u^2 = v .$$
+
+  The vectors $v, w$ are perpendicular, and so are $w, u$; so by (Q6) $wv = -vw = -u$ and $uw = -wu = -v$.
+
+  (b) *The vector $u$ is fixed.* By bilinearity $qu = cu + su^2 = uq$. So $q u \bar q = u q \bar q = u$.
+
+  (c) *The plane perpendicular to $u$ is turned by $2t$.* Multiply out, using (a):
+
+  $$q v = cv + s\,uv = cv + sw, \qquad q v \bar q = (cv + sw)(c - su) = c^2 v - cs\, vu + cs\, w - s^2\, wu = (c^2 - s^2)v + 2cs\, w ,$$
+
+  $$q w = cw + s\,uw = cw - sv, \qquad q w \bar q = (cw - sv)(c - su) = c^2 w - cs\, wu - cs\, v + s^2\, vu = -2cs\, v + (c^2 - s^2) w .$$
+
+  Now $c^2 - s^2 = \cos 2t$ and $2cs = \sin 2t$. So
+
+  $$\pi(q)u = u, \qquad \pi(q)v = \cos 2t\; v + \sin 2t\; w, \qquad \pi(q)w = -\sin 2t\; v + \cos 2t\; w .$$
+
+  (d) In matrices this says $\pi(q) P = P \begin{pmatrix} 1 & 0 \\ 0 & \mathrm{Rot}(2t) \end{pmatrix}$, that is, $\pi(q) = \rho(u, 2t)$. This matrix has determinant $1$.
+
+  By (Q7) every unit quaternion is $\cos t + \sin t\, u$ for some unit vector $u$ and real $t$. So $\pi(q) \in SO(3)$ for every $q \in S^3$, which completes part 1; step `hom` is part 2 and (d) is part 3.
+
+  *Step `onto`: every rotation is $\pi(q)$ for some $q$.* Let $A \in SO(3)$. By Euler's rotation theorem ([[grp.linear.euler-rotation-theorem]], part 1) there is a unit vector $u$ with $Au = u$. By part 1 of [[grp.linear.rotation-about-a-fixed-unit-vector]], for a positive orthonormal basis $(u, v, w)$ with matrix $P$ there is a real number $\theta$ with $P^{-1} A P = \begin{pmatrix} 1 & 0 \\ 0 & \mathrm{Rot}(\theta) \end{pmatrix}$, so $A = \rho(u, \theta)$. Put $q = \cos\tfrac{\theta}{2} + \sin\tfrac{\theta}{2}\, u$, a unit quaternion by (Q7). By step `rotation`, $\pi(q) = \rho(u, \theta) = A$. This is part 4.
+
+  *Step `kernel`: $\pi(q) = I$ exactly when $q = \pm 1$.* Write $q = \cos t + \sin t\, u$ by (Q7). By step `rotation`, $\pi(q) = \rho(u, 2t)$, and $\rho(u, 2t) = I$ exactly when $2t$ is a multiple of $2\pi$, that is, when $t$ is a multiple of $\pi$. Then $\sin t = 0$ and $\cos t = \pm 1$, so $q = \pm 1$. Conversely $\pi(1) = \pi(-1) = I$, since $(-1)x(-1) = x$. Finally, $\pi(p) = \pi(q)$ exactly when $\pi(q^{-1}p) = I$, by step `hom`, that is, when $q^{-1}p = \pm 1$, that is, $p = \pm q$. This is part 5.
+
+  *Step `quotient`: part 6.* The homomorphism $\pi$ is onto $SO(3)$ with kernel $\lbrace 1, -1 \rbrace$, so by the first isomorphism theorem ([[grp.homs.first-isomorphism]]) it induces an isomorphism $S^3 / \lbrace 1, -1 \rbrace \cong SO(3)$. For the centre: $1$ and $-1$ commute with every quaternion (Q1). Conversely, if $z \in S^3$ commutes with every element of $S^3$, it commutes with every pure quaternion $x$, because a non-zero pure $x$ is a positive real multiple of the unit quaternion $x / \sqrt{N(x)}$. So $\pi(z)(x) = z x z^{-1} = x$ for all $x$, that is, $\pi(z) = I$, and $z = \pm 1$ by step `kernel`.
+
+  *Where the hypotheses were used.* That $q$ has norm $1$: in $q^{-1} = \bar q$, in the equality $N(q x \bar q) = N(x)$ of step `pure`, and in the polar form used in steps `rotation` and `kernel`. That the basis $(u, v, w)$ is positive: in the sign of $uv = w$, which fixes the direction of the rotation. That the dimension is $3$ and the determinant $1$: in step `onto`, through Euler's rotation theorem. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 762
+  last: 762
+proves: grp.linear.su2-covers-so3
+references:
+- grp.homs.first-isomorphism
+- grp.linear.euler-rotation-theorem
+- grp.linear.orthogonal-group
+- grp.linear.poles-of-a-finite-rotation-group
+- grp.linear.quaternions
+- grp.linear.rotation-about-a-fixed-unit-vector
+steps:
+- id: pure
+  output: Conjugation by a unit quaternion maps pure quaternions to pure quaternions, is linear and preserves length, so it is an orthogonal map of ℝ³.
+- id: hom
+  output: π(pq) = π(p)π(q).
+- id: rotation
+  output: For q = cos t + sin t u and a positive orthonormal basis (u, v, w), the quaternion products are uv = w, vw = u, wu = v, and π(q) fixes u and turns the plane of v and w by 2t; so π(q) = ρ(u, 2t), of determinant 1.
+  after:
+  - pure
+- id: onto
+  output: The rotation ρ(u, θ) is the image of cos(θ/2) + sin(θ/2) u, and every element of SO(3) is such a rotation.
+  after:
+  - rotation
+- id: kernel
+  output: π(q) = I exactly when q = ±1, and π(p) = π(q) exactly when p = ±q.
+  after:
+  - hom
+  - rotation
+- id: quotient
+  output: SO(3) is isomorphic to the unit quaternions modulo {1, -1}, and the centre of the unit quaternions is {1, -1}.
+  after:
+  - onto
+  - kernel
+requires:
+- atom: grp.linear.quaternions
+  capability: apply
+  reason: The steps use the rule for the conjugate of a product, the multiplicative norm, the product of perpendicular pure quaternions as a cross product, and the polar form of a unit quaternion.
+- atom: grp.linear.orthogonal-group
+  capability: apply
+  reason: A linear map of ℝ³ that preserves length is orthogonal, which places the map in O(3) before its determinant is known.
+- atom: grp.linear.poles-of-a-finite-rotation-group
+  capability: apply
+  reason: The rotation about a unit vector is defined there by its block form in a positive orthonormal basis, and it is the identity exactly for angles that are multiples of 2π; the kernel is read from this.
+- atom: grp.linear.euler-rotation-theorem
+  capability: apply
+  reason: Every element of SO(3) fixes a unit vector, which starts the proof that the map is onto.
+- atom: grp.linear.rotation-about-a-fixed-unit-vector
+  capability: apply
+  reason: An element of SO(3) fixing a unit vector has the block form with a rotation of the perpendicular plane, so it is the rotation about that vector by some angle.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: A surjective homomorphism induces an isomorphism from the quotient by its kernel onto the image.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/SU2CoversSO3.lean
+  declaration: Arche.Lessons.Linear.SU2CoversSO3.su2CoversSO3
+  scope: >-
+    The theorem and its lemmas follow the six steps. pure: mat and pureStep, by the conjugate of a product, bilinearity, the multiplicative norm and polarisation, give a linear map of pure quaternions that is orthogonal. hom: homStep, by associativity. rotation (the core step): frameProducts proves (a), the products uv = w, vw = u, wu = v and their reverses in a positive orthonormal frame, with the sign taken from the determinant; rotationStep proves (b) that u is fixed, (c) the two displayed products with the double angle formulas, and (d) the block form and the equality with rho(u, 2t); mat_mem then gets determinant 1 for every unit quaternion from the polar form and this rotation. onto: onto, from EulerRotation.eulerRotation and EulerRotation.rotation, then halving the angle. kernel: kernel, from the polar form and the fact that rho is the identity exactly at multiples of 2 pi; fibers and ne_neg give the two different preimages. quotient: quotient is Mathlib's first isomorphism theorem for a surjection, and centre reduces a central element to the kernel through the pure unit quaternions. All six steps are formalised.

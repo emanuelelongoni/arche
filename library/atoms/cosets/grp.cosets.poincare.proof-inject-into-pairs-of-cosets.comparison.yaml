@@ -18,3 +18,12 @@ references:
 - grp.cosets.index-of-intersection-divides.proof-two-towers
 - grp.cosets.index-of-intersection-equality
 - tech.bound-the-index-of-an-intersection
+requires:
+- atom: grp.cosets.poincare.proof-tower-then-inject
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.poincare.proof-inject-into-pairs-of-cosets
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

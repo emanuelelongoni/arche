@@ -48,3 +48,24 @@ annotations:
   - The list of small groups is [[grp.classification.order-up-to-15]]; groups in which normality is transitive
     are the setting of [[grp.series.subnormal-subgroup]], where every subnormal subgroup of a T-group
     is normal; the dicyclic group is [[grp.zoo.dic3]].
+requires:
+- atom: grp.cosets.dedekind-group
+  capability: apply
+  reason: Abelian groups and Q_8 are Dedekind groups; the subgroups of Q_8.
+- atom: grp.cosets.pair-reflection-in-d4-and-double-transposition-in-a4
+  capability: apply
+  reason: D_4 and A_4 are not T-groups.
+- atom: x.grp.cosets.normal-subgroups.18.solution
+  capability: apply
+  reason: The normal subgroups of S_3 and D_5.
+- atom: x.grp.cosets.normal-calculus.03.solution
+  capability: apply
+  reason: The normal subgroups of D_6.
+- atom: grp.cosets.subgroup-of-normal-cyclic
+  capability: apply
+  reason: A subgroup of a cyclic normal subgroup is normal.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of prime order is cyclic.
+prerequisite_assessment:
+  assessor: Fable

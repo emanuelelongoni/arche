@@ -43,3 +43,18 @@ annotations:
   - The result is recorded as [[grp.zoo.dn-normal-subgroups]], and the false belief that every normal
     subgroup of $D_n$ lies in the rotations is [[grp.zoo.false-normal-subgroups-of-dn-lie-in-the-rotations]].
     The two extra subgroups for even $n$ have index $2$, as in [[grp.cosets.index-two-normal]].
+requires:
+- atom: x.grp.cosets.normal-subgroups.02.solution
+  capability: apply
+  reason: The normal subgroups of D_4.
+- atom: x.grp.cosets.normal-subgroups.13.solution
+  capability: apply
+  reason: Every subgroup of the rotation group is normal in D_n.
+- atom: grp.cosets.eg-classes-of-dn
+  capability: apply
+  reason: The conjugates of a reflection.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: A subgroup of index 2 is maximal.
+prerequisite_assessment:
+  assessor: Fable

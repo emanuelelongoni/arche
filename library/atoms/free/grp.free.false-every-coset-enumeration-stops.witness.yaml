@@ -1,0 +1,29 @@
+id: grp.free.false-every-coset-enumeration-stops.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  Take $X = \lbrace a \rbrace$, $R = \lbrace aa \rbrace$ and $Y$ empty. Then $G = \langle a \mid a^2 \rangle$ has order $2$ and $H$ is trivial, so $[G : H] = 2$.
+
+  Consider the run that makes only definitions, never a scan: step $n$, for $n = 1, 2, 3, \dots$, is the definition at the pair $(n, a)$. That pair is empty in $T_{n-1}$, and the step creates the row $n + 1$ with $n \cdot a = n + 1$ and $(n + 1) \cdot a^{-1} = n$. So $T_n$ has the rows $1, \dots, n + 1$ and the entries $m \cdot a = m + 1$ and $(m + 1) \cdot a^{-1} = m$ for $1 \le m \le n$. In every $T_n$ the pair $(n + 1, a)$ is empty, so no $T_n$ is complete, no $T_n$ is closed, and the run is infinite.
+
+  *Where the claim fails.* The run is not fair. No row is ever deleted, so every row is permanent, and (F2) fails at every row: the relator $aa$ is never scanned. Each table is sound, with row $m$ carrying the coset $H\bar a^{m-1}$, so the rows $1, 3, 5, \dots$ all carry the same coset, and so do $2, 4, 6, \dots$. A single scan would find this: in $T_2$ the scan of $aa$ at row $1$ reads $1 \to 2 \to 3$ and gives the coincidence of $3$ and $1$. A fair run for this presentation stops with two rows ([[grp.free.coset-enumeration-terminates]]).
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+  first: 757
+  last: 757
+refutes: grp.free.false-every-coset-enumeration-stops
+references:
+- grp.free.coset-enumeration-terminates
+requires:
+- atom: grp.free.coset-enumeration
+  capability: apply
+  reason: The witness is a run made of definitions only, and the definitions of a closed table and of a fair run are checked on it.
+- atom: grp.free.coset-enumeration-terminates
+  capability: read
+  reason: The witness shows that the fairness hypothesis of that theorem cannot be dropped.
+- atom: grp.free.presentation
+  capability: apply
+  reason: The group with one generator and the relator of its square has two elements.
+prerequisite_assessment:
+  assessor: Fable

@@ -36,3 +36,18 @@ annotations:
     Cauchy''s theorem says that it exists. This is the first step of [[grp.sylow.order-pq]]. Part (b)
     is a step towards [[grp.pgroups.order-p-squared]]: a group of order $p^2$ that is not cyclic is the
     product of two of its subgroups of order $p$.'
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The intersection of two subgroups of order p has order 1 or p.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Two distinct subgroups of order p have a product set of p^2 elements.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 shows the hypothesis m < p is needed.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: S_3 shows the hypothesis m < p is needed.
+prerequisite_assessment:
+  assessor: Fable

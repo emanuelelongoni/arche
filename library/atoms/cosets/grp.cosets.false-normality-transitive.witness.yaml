@@ -19,3 +19,24 @@ references:
 - grp.cosets.subgroup-of-normal-cyclic
 - grp.homs.characteristic-subgroup
 - x.grp.cosets.normal-calculus.04
+requires:
+- atom: grp.cosets.pair-reflection-in-d4-and-double-transposition-in-a4
+  capability: apply
+  reason: The witness is Case 1 of that pair, which proves K normal in N and N normal in D_4.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: 'Minimality: in an abelian group every subgroup is normal.'
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: 'Minimality: the list of groups of order at most 7, all abelian except S_3.'
+- atom: x.grp.cosets.normal-subgroups.18.solution
+  capability: apply
+  reason: 'Minimality: lists the normal subgroups of S_3 = D_3.'
+- atom: grp.cosets.dedekind-group
+  capability: read
+  reason: 'Minimality: Q_8 is excluded as a Dedekind group.'
+- atom: grp.classification.order-8
+  capability: apply
+  reason: 'Minimality: the list of groups of order 8.'
+prerequisite_assessment:
+  assessor: Fable

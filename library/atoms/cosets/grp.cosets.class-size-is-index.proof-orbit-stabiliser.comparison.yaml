@@ -18,3 +18,12 @@ source_proof_group:
 references:
 - grp.actions.class-equation
 - grp.pgroups.centre-nontrivial
+requires:
+- atom: grp.cosets.class-size-is-index.proof-coset-bijection
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.class-size-is-index.proof-orbit-stabiliser
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

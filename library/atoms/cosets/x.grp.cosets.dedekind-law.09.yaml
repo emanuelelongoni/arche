@@ -16,3 +16,21 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The hypothesis is the factorisation G = HK.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (b) takes L = A_4.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: C and D are given by generators.
+prerequisite_assessment:
+  assessor: Fable

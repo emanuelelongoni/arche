@@ -1,0 +1,37 @@
+id: grp.permutations.false-aut-s6-is-a-direct-product.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  The two groups have different centres: the centre of $\mathrm{Aut}(S_6)$ is trivial, and the centre of $S_6 \times C_2$ has two elements. An isomorphism carries the centre onto the centre ([[grp.homs.isomorphism-invariants]]), so the groups are not isomorphic.
+
+  *The centre of $\mathrm{Aut}(S_6)$.* Let $\varphi$ be in the centre, and write $c_g$ for conjugation by $g \in S_6$. By part 2 of [[grp.homs.inner-automorphisms]], $\varphi\, c_g\, \varphi^{-1} = c_{\varphi(g)}$. Since $\varphi$ commutes with $c_g$, this gives $c_{\varphi(g)} = c_g$, so $g^{-1}\varphi(g)$ lies in the centre of $S_6$, which is trivial ([[grp.permutations.centre-of-sn]]). So $\varphi(g) = g$ for every $g$, and $\varphi$ is the identity.
+
+  *The centre of $S_6 \times C_2$.* Let $t$ be the element of order $2$ in $C_2$. Then $(e, t)$ is not the identity and commutes with every $(g, u)$. By [[grp.products.centre-of-product]] the centre is $Z(S_6) \times Z(C_2) = \lbrace e \rbrace \times C_2$.
+
+  *Where the reasoning fails.* A normal subgroup $N$ with quotient of order $2$ makes the group a direct product $N \times C_2$ only if some element of order $2$ outside $N$ commutes with every element of $N$. Here no automorphism other than the identity commutes with all of $\mathrm{Inn}(S_6)$. The argument uses only that $S_6$ has trivial centre, so it shows that $\mathrm{Aut}(G)$ has trivial centre whenever $Z(G)$ is trivial.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 800
+  last: 800
+refutes: grp.permutations.false-aut-s6-is-a-direct-product
+references:
+- grp.homs.isomorphism-invariants
+- grp.homs.inner-automorphisms
+- grp.permutations.centre-of-sn
+- grp.products.centre-of-product
+requires:
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Isomorphic groups have centres of the same order.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Conjugating the inner automorphism given by g by an automorphism f gives the inner automorphism given by f(g).
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The centre of S_6 is trivial.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: The centre of a direct product is the product of the centres.
+prerequisite_assessment:
+  assessor: Fable

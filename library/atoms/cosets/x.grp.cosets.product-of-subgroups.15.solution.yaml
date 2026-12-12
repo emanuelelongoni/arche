@@ -27,3 +27,18 @@ annotations:
   related_uses:
   - In $Q_8$ every subgroup is in fact normal, which makes it the smallest Hamiltonian group ([[grp.cosets.dedekind-group]]).
     Groups in which all subgroups permute are studied with [[grp.cosets.permutable-subgroups]].
+requires:
+- atom: grp.zoo.q8
+  capability: apply
+  reason: The list of subgroups of Q_8.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The list of the ten subgroups of D_4.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Two subgroups of order 4 of Q_8 meet in a subgroup of order 2.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Counts the product of two subgroups in either order.
+prerequisite_assessment:
+  assessor: Fable

@@ -33,3 +33,15 @@ annotations:
   related_uses:
   - The pairing in (c) is the case $p = 2$ of [[grp.actions.cauchy]]; it is used again in Exercise 16.
     The witness in (a) is the one of [[grp.cosets.false-normality-transitive]], in [[lesson.grp.cosets.normal-calculus]].
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The witness for (a).
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of index 2 is normal.
+- atom: x.grp.cosets.index-two.12.solution
+  capability: apply
+  reason: A_3 is the only subgroup of index 2 of S_3.
+prerequisite_assessment:
+  assessor: Fable

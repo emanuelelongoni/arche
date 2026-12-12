@@ -1,0 +1,126 @@
+id: grp.linear.binary-tetrahedral-group-is-sl2-f3.proof-reduce-the-coordinates-modulo-three
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* The $24$ quaternions have coordinates $0$, $\pm 1$, $\pm\tfrac12$, and the number $\tfrac12$ makes sense in $\mathbb{F}_3$, where it is $2 = -1$. Over $\mathbb{F}_3$ there are $2 \times 2$ matrices $a$, $b$, $c$ that multiply as $i$, $j$, $k$ do. Replacing $i, j, k$ by $a, b, c$ and reducing the coordinates modulo $3$ therefore respects products, and it turns the norm into the determinant. So the $24$ quaternions of norm $1$ go to matrices of determinant $1$. No element other than $1$ goes to $I$, and both groups have $24$ elements.
+
+  The proof has six steps. Step `reduce` is the core step.
+
+  *Notation.* Parts of [[grp.linear.quaternions]] are cited as (Q1) to (Q8), and parts of [[grp.linear.su2-covers-so3]] as (P1) to (P6). The coordinates of a quaternion $x_0 + x_1 i + x_2 j + x_3 k$ are $(x_0, x_1, x_2, x_3)$. A *half-integer quaternion* is one of the sixteen quaternions $\tfrac12(\pm 1 \pm i \pm j \pm k)$. Write $v = i + j + k$, so $\omega = \tfrac12(1 + v)$.
+
+  *Step `cosets`: $H_{24} = Q \cup Q\omega \cup Q\omega^2$, three disjoint sets of $8$ elements.* By (Q6), $v^2 = -\,v \cdot v = -3$. So
+
+  $$\omega^2 = \tfrac14(1 + 2v + v^2) = \tfrac12(-1 + v), \qquad \omega^3 = \tfrac14(-1 + v)(1 + v) = \tfrac14(-1 + v^2) = -1 .$$
+
+  Both $\omega$ and $\omega^2$ are half-integer quaternions. By (Q1), $i(x_0 + x_1 i + x_2 j + x_3 k) = -x_1 + x_0 i - x_3 j + x_2 k$: multiplying on the left by $i$ permutes the four coordinates and changes some signs. The same holds for $j$ and $k$, and for $-1$. So left multiplication by an element of $Q$ maps half-integer quaternions to half-integer quaternions, and the sets $Q\omega$ and $Q\omega^2$ consist of half-integer quaternions. Each has $8$ elements, because $g \mapsto g\omega$ and $g \mapsto g\omega^2$ are injective: $\omega$ and $\omega^2$ are invertible. They are disjoint: if $g\omega = g'\omega^2$ with $g, g' \in Q$, then $\omega = g'^{-1}g \in Q$, which is false. So $Q\omega \cup Q\omega^2$ has $16$ elements, all among the $16$ half-integer quaternions; it is the set of all of them. The elements of $Q$ are not half-integer quaternions. This gives the decomposition, and $|H_{24}| = 24$.
+
+  *Step `group`: $H_{24}$ is a subgroup of $S^3$ and $Q$ is normal in it.* Every element of $H_{24}$ has norm $1$: for a half-integer quaternion the norm is $4 \cdot \tfrac14$. Next,
+
+  $$\omega i = \tfrac12(i + i^2 + ji + ki) = \tfrac12(-1 + i + j - k), \qquad j\omega = \tfrac12(j + ji + j^2 + jk) = \tfrac12(-1 + i + j - k),$$
+
+  so $\omega i = j \omega$, that is, $\omega i \omega^{-1} = j$. In the same way $\omega j = \tfrac12(-1 - i + j + k) = k\omega$, so $\omega j \omega^{-1} = k$, and then $\omega k \omega^{-1} = \omega i \omega^{-1}\, \omega j \omega^{-1} = jk = i$. Hence $\omega Q \omega^{-1} = Q$. Now take two elements $g\omega^r$ and $g'\omega^s$ of $H_{24}$, with $g, g' \in Q$ and $r, s \in \lbrace 0, 1, 2 \rbrace$. Then
+
+  $$(g\omega^r)(g'\omega^s) = g\,(\omega^r g' \omega^{-r})\,\omega^{r+s},$$
+
+  and $\omega^r g' \omega^{-r} \in Q$. If $r + s \ge 3$, replace $\omega^{r+s}$ by $-\omega^{r+s-3}$, using $\omega^3 = -1 \in Q$. So the product lies in $Q\omega^{t}$ with $t \in \lbrace 0,1,2 \rbrace$: $H_{24}$ is closed under products. A finite non-empty subset of a group that is closed under products is a subgroup ([[grp.foundations.finite-subgroup-test]]). $Q$ is a subgroup by (Q5); it is normalised by its own elements and by $\omega$, hence by all of $H_{24}$. This is part 1.
+
+  *Step `solid`: $H_{24} = \pi^{-1}(\mathbf{T})$.* By (P3), $\pi(i) = \rho(e_1, \pi) = \operatorname{diag}(1, -1, -1)$, and likewise $\pi(j) = \operatorname{diag}(-1, 1, -1)$ and $\pi(k) = \operatorname{diag}(-1, -1, 1)$. By step `group`, $\pi(\omega)$ sends $e_1 = i$ to $\omega i \omega^{-1} = j = e_2$, and $e_2 \mapsto e_3$, $e_3 \mapsto e_1$; so $\pi(\omega)(x_1, x_2, x_3) = (x_3, x_1, x_2)$. It fixes $(1, 1, 1)$ and has order $3$. The set $\mathsf{T} = \lbrace (1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1) \rbrace$ is the set of vectors with entries $\pm 1$ and product of entries $1$. Changing two signs, or permuting the coordinates, does not change that product. So $\pi(i)$, $\pi(j)$, $\pi(k)$ and $\pi(\omega)$ map $\mathsf{T}$ to itself; they lie in $SO(3)$ by (P1), so they lie in $\mathbf{T} = \mathrm{Rot}(\mathsf{T})$. Every element of $H_{24}$ is a product of elements $\pm 1$, $i$, $j$, $k$, $\omega$, and $\pi$ is a homomorphism (P2), so $\pi(H_{24}) \subseteq \mathbf{T}$, that is, $H_{24} \subseteq \pi^{-1}(\mathbf{T})$. The group $\mathbf{T}$ has order $12$ (part 1 of [[grp.linear.rotation-groups-of-the-solids]]) and each rotation has exactly two preimages (P5), so $\pi^{-1}(\mathbf{T})$ has $24$ elements. Hence $H_{24} = \pi^{-1}(\mathbf{T})$. This is part 2.
+
+  *Step `reduce` (the core step): $\Phi$ respects sums and products and turns the norm into the determinant.*
+
+  (a) *The reduction of numbers.* Let $\mathbb{Z}[\tfrac12]$ be the set of rational numbers $m/2^e$ with $m$ an integer and $e \ge 0$; it is closed under sums and products. In $\mathbb{F}_3$ the element $\bar 2$ is invertible, with $\bar 2^{-1} = \bar 2 = -\bar 1$. The rule $\overline{m/2^e} = \bar m\, \bar 2^{-e}$ does not depend on the way the number is written: if $m/2^e = m'/2^{e'}$, then $m 2^{e'} = m' 2^e$, and reducing modulo $3$ and dividing by $\bar 2^{\,e + e'}$ gives $\bar m \bar 2^{-e} = \bar m' \bar 2^{-e'}$. It satisfies $\overline{x + y} = \bar x + \bar y$ and $\overline{xy} = \bar x\, \bar y$, because these hold for integers. For example $\overline{1/2} = -1$.
+
+  (b) *The set $R$.* If $p, q \in R$, the coordinates of $p + q$ are sums of coordinates, and by the product formula each coordinate of $pq$ is a sum of products $\pm x_s y_t$ of a coordinate of $p$ and a coordinate of $q$. So $p + q$ and $pq$ lie in $R$.
+
+  (c) *The matrices.* Multiplying out over $\mathbb{F}_3$, where $2 = -1$:
+
+  $$a^2 = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix} = -I, \qquad b^2 = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} = -I, \qquad ab = c, \qquad ba = \begin{pmatrix} -1 & 1 \\ 1 & 1 \end{pmatrix} = -c .$$
+
+  From these four rules the others follow by associativity: $bc = b(ab) = (ba)b = -(ab)b = -ab^2 = a$, $\ cb = (ab)b = -a$, $\ ca = (ab)a = a(ba) = -a(ab) = -a^2 b = b$, $\ ac = a(ab) = a^2 b = -b$, and $c^2 = (ab)(ab) = a(ba)b = -a(ab)b = -a^2 b^2 = -I$. So $I, a, b, c$ multiply exactly as $1, i, j, k$ do in (Q1).
+
+  (d) *$\Phi$ respects products.* Write $e_0 = 1$, $e_1 = i$, $e_2 = j$, $e_3 = k$ and $E_0 = I$, $E_1 = a$, $E_2 = b$, $E_3 = c$, so that $\Phi(\sum_s x_s e_s) = \sum_s \bar x_s E_s$. Additivity of $\Phi$ follows from (a). By (c), whenever $e_s e_t = \pm e_u$ we have $E_s E_t = \pm E_u$ with the same sign and the same $u$. For $p = \sum_s x_s e_s$ and $q = \sum_t y_t e_t$ in $R$, bilinearity gives $pq = \sum_{s,t} x_s y_t\, e_s e_t$, and so, using (a) for the products $x_s y_t$,
+
+  $$\Phi(pq) = \sum_{s,t} \bar x_s \bar y_t\, E_s E_t = \Bigl(\sum_s \bar x_s E_s\Bigr)\Bigl(\sum_t \bar y_t E_t\Bigr) = \Phi(p)\Phi(q) .$$
+
+  (e) *Norm and determinant.* For $q = x_0 + x_1 i + x_2 j + x_3 k \in R$, writing $y_s = \bar x_s$,
+
+  $$\Phi(q) = \begin{pmatrix} y_0 + y_2 + y_3 & y_1 + y_2 - y_3 \\ -y_1 + y_2 - y_3 & y_0 - y_2 - y_3 \end{pmatrix},$$
+
+  $$\det \Phi(q) = y_0^2 - (y_2 + y_3)^2 - (y_2 - y_3)^2 + y_1^2 = y_0^2 + y_1^2 - 2y_2^2 - 2y_3^2 = y_0^2 + y_1^2 + y_2^2 + y_3^2 = \overline{N(q)},$$
+
+  because $-2 = 1$ in $\mathbb{F}_3$. This is part 3.
+
+  *Step `injective`: $\Phi$ is an isomorphism from $H_{24}$ onto $SL_2(\mathbb{F}_3)$.* The coordinates of the elements of $H_{24}$ are $0$, $\pm 1$, $\pm \tfrac12$, so $H_{24} \subseteq R$. For $q \in H_{24}$, $\det \Phi(q) = \overline{N(q)} = 1$ by (e), so $\Phi(q) \in SL_2(\mathbb{F}_3)$; and $\Phi$ respects products by (d). So $\Phi : H_{24} \to SL_2(\mathbb{F}_3)$ is a homomorphism of groups. Let $q \in H_{24}$ with $\Phi(q) = I$. Comparing with the matrix in (e): $y_0 + y_2 + y_3 = 1 = y_0 - y_2 - y_3$ gives $2(y_2 + y_3) = 0$, so $y_2 + y_3 = 0$ and $y_0 = 1$; and $y_1 + y_2 - y_3 = 0 = -y_1 + y_2 - y_3$ gives $2y_1 = 0$, so $y_1 = 0$ and $y_2 = y_3$. Then $2y_2 = 0$, so $y_2 = y_3 = 0$. Now the reductions of $1$, $-1$, $\tfrac12$, $-\tfrac12$ are $1$, $-1$, $-1$, $1$, none of them $0$. So the coordinates $x_1, x_2, x_3$ of $q$ are $0$, and $q = \pm 1$; as $y_0 = 1$, $q = 1$. The kernel is trivial, so $\Phi$ is injective on $H_{24}$ ([[grp.homs.injective-iff-trivial-kernel]]). Both groups have $24$ elements ([[grp.zoo.sl2-f3]]), so $\Phi$ is bijective. By definition $\Phi(-1) = -I$ and $\Phi(i) = a$, $\Phi(j) = b$, $\Phi(k) = c$, so $\Phi(Q) = \lbrace \pm I, \pm a, \pm b, \pm c \rbrace$; and $\Phi(\omega) = \overline{1/2}\,(I + a + b + c) = -\begin{pmatrix} 3 & 1 \\ -1 & -1 \end{pmatrix} = \begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix}$. This is part 4.
+
+  *Step `quotient`: part 5.* The isomorphism $\Phi$ maps the subgroup $\lbrace 1, -1 \rbrace$ onto $\lbrace I, -I \rbrace$, so it induces an isomorphism $2\mathbf{T} / \lbrace 1, -1 \rbrace \cong SL_2(\mathbb{F}_3) / \lbrace I, -I \rbrace$: the rule $q\lbrace 1, -1 \rbrace \mapsto \Phi(q)\lbrace I, -I \rbrace$ is well defined because $\Phi(-q) = -\Phi(q)$, and the inverse map is given in the same way by $\Phi^{-1}$. The restriction of $\pi$ to $2\mathbf{T} = \pi^{-1}(\mathbf{T})$ is a homomorphism onto $\mathbf{T}$ with kernel $\lbrace 1, -1 \rbrace$, so $2\mathbf{T} / \lbrace 1, -1 \rbrace \cong \mathbf{T}$ by the first isomorphism theorem ([[grp.homs.first-isomorphism]]). And $\mathbf{T} \cong A_4$ by part 1 of [[grp.linear.rotation-groups-of-the-solids]].
+
+  *Where the hypotheses were used.* The prime $3$: it is odd, so that $\tfrac12$ can be reduced, and $-2 = 1$ modulo $3$ turns the determinant into the sum of four squares. The explicit coordinates $0, \pm 1, \pm\tfrac12$: none of the non-zero ones reduces to $0$, which gives injectivity. The order $12$ of $\mathbf{T}$ is used only in step `solid`, to see that $H_{24}$ is all of $\pi^{-1}(\mathbf{T})$; steps `cosets`, `group`, `reduce` and `injective` do not use it. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 758
+  last: 758
+proves: grp.linear.binary-tetrahedral-group-is-sl2-f3
+references:
+- grp.foundations.finite-subgroup-test
+- grp.homs.first-isomorphism
+- grp.homs.injective-iff-trivial-kernel
+- grp.linear.quaternions
+- grp.linear.rotation-groups-of-the-solids
+- grp.linear.su2-covers-so3
+- grp.zoo.sl2-f3
+steps:
+- id: cosets
+  output: ω² = (-1 + i + j + k)/2 and ω³ = -1; the sixteen half-integer quaternions are the elements of Qω and Qω², so H₂₄ is the disjoint union of Q, Qω and Qω² and has 24 elements.
+- id: group
+  output: Conjugation by ω sends i to j, j to k and k to i, so ω normalises Q; H₂₄ is closed under products and is a subgroup of the unit quaternions in which Q is normal.
+  after:
+  - cosets
+- id: solid
+  output: π(i), π(j), π(k) are the half turns about the coordinate axes and π(ω) permutes the coordinates cyclically; all map the tetrahedron to itself, so H₂₄ lies in the preimage of T, and the two have 24 elements.
+  after:
+  - group
+- id: reduce
+  output: Reduction of the coordinates modulo 3, with i, j, k replaced by the matrices a, b, c, respects sums and products on quaternions with denominators powers of 2, and the determinant of the image is the reduction of the norm.
+- id: injective
+  output: On H₂₄ the map Φ is a homomorphism into SL₂(𝔽₃) with trivial kernel, hence an isomorphism, since both groups have 24 elements.
+  after:
+  - group
+  - reduce
+- id: quotient
+  output: SL₂(𝔽₃) modulo {I, -I} is isomorphic to the tetrahedral rotation group and to A₄.
+  after:
+  - solid
+  - injective
+requires:
+- atom: grp.linear.quaternions
+  capability: apply
+  reason: The steps multiply explicit quaternions with the rules for i, j, k, use the square of a pure quaternion, the norm, and the group of the eight quaternions ±1, ±i, ±j, ±k.
+- atom: grp.linear.su2-covers-so3
+  capability: apply
+  reason: The half turns are the images of i, j, k by the angle formula, the map is a homomorphism into SO(3), and each rotation has exactly two preimages.
+- atom: grp.linear.rotation-groups-of-the-solids
+  capability: apply
+  reason: Part 1 gives the order 12 of the rotation group of the tetrahedron and its isomorphism with the alternating group of degree 4.
+- atom: grp.zoo.sl2-f3
+  capability: apply
+  reason: It gives the order 24 of the group of matrices and the matrices a, b, c.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: A finite non-empty set of unit quaternions closed under products is a subgroup.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The reduction map is injective on the 24 quaternions because its kernel there is trivial.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The covering homomorphism restricted to the preimage of the tetrahedral group induces an isomorphism from the quotient by {1, -1}.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant of a 2 by 2 matrix over the field with 3 elements is computed and compared with the norm.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/BinaryTetrahedral.lean
+  declaration: Arche.Lessons.Linear.BinaryTetrahedral.binaryTetrahedral
+  scope: >-
+    The theorem and its lemmas follow the six steps. cosets: powers, permute, separate, eightCard and cosets, by the powers of omega, the action of left multiplication by Q on half-integer coordinates and the count. group: cycle, normalizes, form and closed give the conjugation rules and the product formula with reduction of the exponent; group24 applies the finite subgroup test, proved inside the file; normal gives that Q is normal. solid: halfTurns, vertex, actions, preserve and into give the rotations of i, j, k and omega and that they map the vertex set to itself; solid then compares 24 with twice the order 12 of the rotation group, and this order is taken from tetraActs of RotationGroupsOfSolids, the isomorphism of grp.zoo.a4-tetrahedron proved in the Lean certificate of that theorem. reduce (the core step): D, uniqueRed, redSpec and reduction build the ring homomorphism from the numbers m/2^n to ZMod 3; R is closed under products; table checks the rules for a, b, c; bilinear, entries, reduce and phiRing give additivity, multiplicativity and the determinant identity. injective: residues, faithful, bounds, solve and trivialKernel solve Phi(q) = I in coordinates; iso compares cardinalities; images gives the stated values. quotient: signKernel, scalarSet, induced and quotientStep, with Mathlib's first isomorphism theorem and, for the isomorphism with A_4, the same quoted isomorphism. All six steps are formalised, and the theorem has no hypothesis.

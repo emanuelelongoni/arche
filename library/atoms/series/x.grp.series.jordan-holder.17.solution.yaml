@@ -7,7 +7,7 @@ body: |-
 
   *Repeated prime.* If two of the primes are equal, say to $p$, then $p$ divides $n/p$. The groups $C_n$ and $C_p \times C_{n/p}$ both have the factors $C_{p_1}, \dots, C_{p_k}$ ([[grp.series.composition-series-of-cyclic-groups]], [[grp.series.composition-factors-of-products]]), and they are not isomorphic: $C_n$ has an element of order $n$, while in $C_p \times C_{n/p}$ the order of $(a, b)$ is the least common multiple of the orders of $a$ and $b$, which divide $p$ and $n/p$, so it divides $n/p$, as $p$ divides $n/p$. So the primes must be distinct, $n$ squarefree.
 
-  *A prime dividing another prime minus one.* If $p$ and $q$ are among the primes and $p$ divides $q - 1$, there is a non-abelian group $F$ of order $pq$, the maps $x \mapsto ax + b$ of $\mathbb{Z}/q$ with $a^p = 1$ ([[grp.products.order-pq-inside-affine-group]]). Then $F \times C_{n/(pq)}$ is non-abelian with the factors $C_{p_1}, \dots, C_{p_k}$, so it is a second group.
+  *A prime dividing another prime minus one.* If $p$ and $q$ are among the primes and $p$ divides $q - 1$, there is a non-abelian group $F$ of order $pq$, the maps $x \mapsto ax + b$ of $\mathbb{Z}/q$ with $a^p = 1$ ([[grp.sylow.affine-group-of-order-pq]]). Then $F \times C_{n/(pq)}$ is non-abelian with the factors $C_{p_1}, \dots, C_{p_k}$, so it is a second group.
 
   *Conjecture.* Exactly one group has the factors $C_{p_1}, \dots, C_{p_k}$ if and only if the $p_i$ are distinct and no $p_i$ divides $p_j - 1$; equivalently, $\gcd(n, \varphi(n)) = 1$, where $\varphi$ is Euler's function ([[grp.cosets.euler-phi]]). The two forms agree because $\varphi(u v) = \varphi(u) \varphi(v)$ for coprime $u$ and $v$ ([[grp.products.crt-units]]) and $\varphi(p^a) = p^{a-1}(p - 1)$, so $\varphi(n)$ is the product of the numbers $p^{a-1}(p - 1)$ over the prime powers $p^a$ that divide $n$ exactly. If $p^2$ divides $n$, then $p$ divides $\varphi(n)$, so $\gcd(n, \varphi(n)) = 1$ forces $n$ to be squarefree; and for squarefree $n$, $\varphi(n) = \prod (p_i - 1)$, which has no prime factor in common with $n$ exactly when no $p_i$ divides any $p_j - 1$. The numbers below $60$ with this property are $1, 2, 3, 5, 7, 11, 13, 15, 17, 19, 23, 29, 31, 33, 35, 37, 41, 43, 47, 51, 53, 59$.
 
@@ -33,10 +33,10 @@ references:
 - grp.homs.n-over-c
 - grp.pgroups.order-p-squared
 - grp.products.crt-units
-- grp.products.order-pq-inside-affine-group
 - grp.series.composition-factors-of-products
 - grp.series.composition-series-of-cyclic-groups
 - grp.series.groups-with-given-small-factors
+- grp.sylow.affine-group-of-order-pq
 - grp.sylow.order-pq
 - grp.zoo.cn-automorphisms
 - tech.induct-along-a-series

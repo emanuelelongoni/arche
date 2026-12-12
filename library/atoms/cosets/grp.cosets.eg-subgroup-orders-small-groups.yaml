@@ -16,3 +16,22 @@ source:
   first: 260
   last: 269
 references: []
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Every order of a subgroup divides the order of the group.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3, like D_4 here, is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Uses the quaternion group with the elements i, j, k and their products.
+- atom: grp.zoo.a4
+  capability: read
+  reason: 'Uses A_4 as the twelve even permutations of four points: the identity, three double transpositions
+    and eight 3-cycles.'
+prerequisite_assessment:
+  assessor: Fable

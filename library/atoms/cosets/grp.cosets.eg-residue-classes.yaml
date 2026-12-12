@@ -18,3 +18,15 @@ source:
 references:
 - grp.cosets.coset-equality
 - grp.cosets.transversal
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups used are the sets nZ of multiples in the integers under addition.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Read additively, it says the cosets of nZ are the residue classes.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: The residues 0, ..., n-1 are shown to be a transversal.
+prerequisite_assessment:
+  assessor: Fable

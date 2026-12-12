@@ -17,3 +17,12 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Three centralisers are asked for.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The problem is set in GL_2(F).
+prerequisite_assessment:
+  assessor: Fable

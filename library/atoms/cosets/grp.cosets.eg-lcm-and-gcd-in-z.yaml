@@ -16,3 +16,21 @@ references:
 - grp.cosets.index-of-intersection-divides
 - grp.cosets.index-of-intersection-equality
 - grp.foundations.lattice-of-z
+requires:
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Gives intersections and sums of the subgroups mZ and nZ as lcm and gcd.
+- atom: grp.cosets.eg-familiar-indices
+  capability: apply
+  reason: Gives the index of nZ in Z as n.
+- atom: grp.cosets.index-of-intersection-equality
+  capability: apply
+  reason: Predicts when the bound is attained.
+- atom: grp.cosets.index-of-intersection-divides
+  capability: apply
+  reason: Read in Z, it is the identity mn = lcm times gcd.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: In an abelian group every product of two subgroups is a subgroup.
+prerequisite_assessment:
+  assessor: Fable

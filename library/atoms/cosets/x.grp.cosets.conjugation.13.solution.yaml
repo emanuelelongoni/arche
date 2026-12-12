@@ -29,3 +29,12 @@ annotations:
   related_uses:
   - Requiring this for every $a$ is one of the descriptions of a normal subgroup ([[grp.cosets.normal-subgroup]]).
     The witness in (b) is [[grp.cosets.false-left-coset-is-right-coset]].
+requires:
+- atom: grp.cosets.conjugate-of-coset
+  capability: apply
+  reason: aH = (a H a^{-1}) a.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Associativity of set products.
+prerequisite_assessment:
+  assessor: Fable

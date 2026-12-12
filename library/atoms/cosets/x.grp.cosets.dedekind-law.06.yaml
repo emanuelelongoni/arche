@@ -20,3 +20,12 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The claim is an identity between joins.
+- atom: grp.cosets.dedekind-law
+  capability: read
+  reason: Step (3) cites Dedekind's law.
+prerequisite_assessment:
+  assessor: Fable

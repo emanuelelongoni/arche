@@ -18,3 +18,12 @@ source_proof_group:
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.orbits-partition
+requires:
+- atom: grp.cosets.conjugate.proof-three-axioms-from-e-inverse-product
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.conjugate.proof-orbits-of-conjugation
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

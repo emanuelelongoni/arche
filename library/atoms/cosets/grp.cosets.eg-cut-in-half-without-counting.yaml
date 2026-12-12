@@ -17,3 +17,21 @@ source:
   last: 407
 references:
 - grp.cosets.index-two-meets-subgroup
+requires:
+- atom: grp.cosets.index-two-meets-subgroup
+  capability: apply
+  reason: The example reads off the two cases of that theorem.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups used are the sets nZ of multiples in the integers under addition.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Gives intersections and sums of the subgroups mZ and nZ as lcm and gcd.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group is a direct product, multiplied entry by entry.
+- atom: grp.cosets.index-two-parity
+  capability: apply
+  reason: The kernel of a homomorphism onto {1, -1} has index 2.
+prerequisite_assessment:
+  assessor: Fable

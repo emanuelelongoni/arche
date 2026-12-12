@@ -33,3 +33,12 @@ annotations:
   related_uses:
   - '[[grp.cosets.eg-orders-6-10-15]]; [[x.grp.cosets.centre-and-centralisers.22]], where the same elimination
     fixes the centre of a non-abelian group of order $p^3$.'
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the centre divides the order of the group.
+- atom: grp.cosets.central-quotient-not-prime
+  capability: apply
+  reason: The index of the centre is not a prime.
+prerequisite_assessment:
+  assessor: Fable

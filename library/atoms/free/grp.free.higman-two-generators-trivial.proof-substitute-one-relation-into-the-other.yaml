@@ -1,0 +1,70 @@
+id: grp.free.higman-two-generators-trivial.proof-substitute-one-relation-into-the-other
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof that two elements with $a b a^{-1} = b^2$ and $b a b^{-1} = a^2$ are trivial: substitute one relation into the other.**
+
+  *Idea.* Each relation is a rule for moving one letter past the other: the first turns $ab$ into $b^2 a$, the second turns $ba$ into $a^2 b$. Apply the first rule to $ab$, and then the second rule to the $ba$ that appears. The result contains $ab$ again, and cancelling leaves $ba = e$. With $a = b^{-1}$ the first relation collapses.
+
+  **Step 1 (the relations as rules).** Multiply $a b a^{-1} = b^2$ on the right by $a$, and $b a b^{-1} = a^2$ on the right by $b$:
+
+  $$ab = b^2 a , \tag{1}$$
+  $$ba = a^2 b . \tag{2}$$
+
+  **Step 2 (the core step: $ba = e$).** Start from $ab$ and use (1), then (2):
+
+  $$ab = b^2 a = b\,(ba) = b\,(a^2 b) = (b a^2)\, b .$$
+
+  The first equality is (1). The second only regroups $b^2 a = b \cdot b \cdot a$. The third replaces the product $ba$ in brackets by $a^2 b$, which is (2). The fourth regroups again. So $ab = (b a^2)\,b$. Both sides end in $b$; multiplying on the right by $b^{-1}$ gives
+
+  $$a = b a^2 .$$
+
+  Multiplying this on the right by $a^{-1}$ gives $e = ba$. So $a = b^{-1}$.
+
+  **Step 3 (collapse).** Put $a = b^{-1}$, and so $a^{-1} = b$, into the first relation $a b a^{-1} = b^2$. The left side becomes $b^{-1}\, b\, b = b$. So $b = b^2$, and multiplying by $b^{-1}$ gives $b = e$. Then $a = b^{-1} = e$.
+
+  **Step 4 (the presented group).** In $P = \langle a, b \mid a b a^{-1} b^{-2},\ b a b^{-1} a^{-2} \rangle$ the elements $\bar a, \bar b$ given by the generators satisfy the two relations, because the relators have value $e$ in $P$ (statement 2 of [[grp.free.presentation-is-largest-model]]). By Steps 1 to 3, $\bar a = \bar b = e$. These two elements generate $P$ (statement 1), so $P = \lbrace e \rbrace$. $\blacksquare$
+
+  *Where the hypotheses were used.* The first relation is used as rule (1) in Step 2 and again in Step 3. The second relation is used once, as rule (2) in Step 2. Nothing else about the group is used; in particular it need not be finite.
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+proves: grp.free.higman-two-generators-trivial
+scope_review: reconciled
+references:
+- grp.free.presentation-is-largest-model
+requires:
+- atom: grp.free.presentation-is-largest-model
+  capability: apply
+  reason: In step 4 the generators of the presented group satisfy the relations and generate it.
+steps:
+- id: rules
+  inputs:
+  - the two relations
+  output: ab = b^2 a and ba = a^2 b
+- id: product-is-identity
+  inputs:
+  - ab = b^2 a
+  - ba = a^2 b
+  output: 'core step: ab = (b a^2) b, hence a = b a^2 and ba = e'
+  after:
+  - rules
+- id: collapse
+  inputs:
+  - a is the inverse of b
+  - the first relation
+  output: b = e and a = e
+  after:
+  - product-is-identity
+- id: presented-group
+  inputs:
+  - the generators of the presented group satisfy the relations and generate it
+  output: the presented group is trivial
+  after:
+  - collapse
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/HigmanRelations.lean
+  declaration: Arche.Lessons.Free.HigmanRelations.twoGenerators
+  scope: 'Follows the four steps in order. Steps rules, product-is-identity and collapse are the three commented blocks of the private lemma twoElements, which twoGenerators takes as its first part. Step rules: rule₁ (ab = b²a) and rule₂ (ba = a²b). Step product-is-identity, the core step: the calc hab gives ab = b²a = b(ba) = b(a²b) = (ba²)b line by line, ha cancels b to get a = ba², and product is ba = 1. Step collapse: a = b⁻¹ is put into the first relation, giving b = b², and the lemma collapse turns x = x² into x = 1. Step presented-group is the second part of twoGenerators: the lemma relation (the relators hold in the presented group, from PresentedGroup.mk_eq_mk_of_mul_inv_mem) and the lemma generated (the generators generate, from PresentedGroup.generated_by) are the two quoted statements of grp.free.presentation-is-largest-model. No step is left out.'

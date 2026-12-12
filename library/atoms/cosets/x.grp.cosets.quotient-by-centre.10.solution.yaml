@@ -34,3 +34,18 @@ annotations:
   related_uses:
   - '[[grp.classification.order-up-to-7]] identifies $G$ as $S_3$; [[grp.actions.class-equation]] is the
     general form of the sum used here.'
+requires:
+- atom: grp.cosets.central-quotient-not-prime
+  capability: apply
+  reason: 'Part 3: a non-abelian group of order pq has trivial centre.'
+- atom: grp.cosets.centraliser-sandwich
+  capability: apply
+  reason: A non-central element has a centraliser strictly between the centre and G.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of a centraliser divides 6.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The class size from the order of the centraliser.
+prerequisite_assessment:
+  assessor: Fable

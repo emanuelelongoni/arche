@@ -39,3 +39,12 @@ annotations:
   - The same count builds a dihedral group in [[grp.cosets.eg-hn-in-s4]]; parts (c) and (d) are factorisations
     of $S_4$ as in [[grp.cosets.eg-factorisations-of-s4]]; part (d) with $H \cap N = \lbrace e \rbrace$
     is a semidirect product, [[grp.products.internal-semidirect-product]].
+requires:
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: HN is a subgroup because N is normal.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: '|HN| = |H||N|/|H ∩ N|.'
+prerequisite_assessment:
+  assessor: Fable

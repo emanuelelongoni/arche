@@ -21,3 +21,12 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.coset-equality
+  capability: read
+  reason: Steps (1) and (5) of the argument cite the criterion for equal cosets.
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: The claim is that a rule on cosets is a well-defined map.
+prerequisite_assessment:
+  assessor: Fable

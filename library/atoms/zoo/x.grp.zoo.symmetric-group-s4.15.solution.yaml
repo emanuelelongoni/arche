@@ -9,7 +9,7 @@ body: |-
 
   *(c)* Both kernels are trivial. Each kernel is normal in $S_6$, so it is $1$, $A_6$ or $S_6$. The $3$-cycle $(1\,2\,3) \in A_6$ moves the splitting $12/34/56$ to $23/14/56$, and moves the splitting $124/356$ to $234/156$, so the kernel is not $A_6$ or $S_6$. So $S_6$ acts faithfully on $15$ and on $10$ objects.
 
-  *What else a reader might find.* The splittings of $\lbrace 1, \dots, 2k \rbrace$ into pairs number $(2k-1)(2k-3)\cdots 3 \cdot 1$; for $2k = 4$ that is $3 < 4$, and this is the coincidence behind $V$. Splittings of four points into two pairs are the same as the three pairs of opposite edges of a tetrahedron, or the three coordinate axes of the cube in [[grp.zoo.pair-diagonals-and-pairings]]: under the isomorphism of [[grp.zoo.s4-cube]], $V$ is the group of half turns about those axes. For $S_6$, a further surprise is an action on $6$ objects that is not the natural one; it comes from the outer automorphism ([[grp.permutations.aut-of-sn]]).
+  *What else a reader might find.* The splittings of $\lbrace 1, \dots, 2k \rbrace$ into pairs number $(2k-1)(2k-3)\cdots 3 \cdot 1$; for $2k = 4$ that is $3 < 4$, and this is the coincidence behind $V$. Splittings of four points into two pairs are the same as the three pairs of opposite edges of a tetrahedron, or the three coordinate axes of the cube in [[grp.zoo.pair-diagonals-and-pairings]]: under the isomorphism of [[grp.zoo.s4-cube]], $V$ is the group of half turns about those axes. For $S_6$, a further surprise is an action on $6$ objects that is not the natural one; it comes from the outer automorphism ([[grp.permutations.outer-automorphism-of-s6]]).
 source:
   path: lessons/groups/zoo/10-symmetric-group-s4.md
   first: 778
@@ -21,8 +21,8 @@ techniques:
 - atom: tech.list-the-possible-kernels
   citation: '[[tech.list-the-possible-kernels]]; [[tech.build-a-set-to-act-on]] in (c).'
 references:
+- grp.permutations.outer-automorphism-of-s6
 - grp.actions.n-factorial
-- grp.permutations.aut-of-sn
 - grp.permutations.normal-subgroups-of-sn
 - grp.zoo.a5
 - grp.zoo.pair-diagonals-and-pairings
@@ -31,6 +31,38 @@ references:
 - grp.zoo.s4-quotient-by-v4
 - tech.build-a-set-to-act-on
 - tech.list-the-possible-kernels
+steps:
+- id: kernel-list
+  inputs:
+  - an action of Sₙ on m < n points, n ≥ 5
+  - the normal subgroups of Sₙ are 1, Aₙ and Sₙ
+  output: The kernel of the action is 1, Aₙ or Sₙ.
+  technique: tech.list-the-possible-kernels
+- id: not-faithful
+  inputs:
+  - n! > m!
+  output: The kernel contains Aₙ, so the image has at most two elements.
+  after:
+  - kernel-list
+- id: exception
+  output: The list of normal subgroups is different only for n = 4, where V is normal and S₄/V ≅ S₃ acts
+    faithfully on three objects.
+  after:
+  - kernel-list
+- id: splittings
+  inputs:
+  - the six points 1, …, 6
+  output: S₆ acts on the 15 splittings of the six points into three pairs and on the 10 splittings into
+    two triples.
+  technique: tech.build-a-set-to-act-on
+- id: faithful
+  inputs:
+  - the normal subgroups of S₆ are 1, A₆ and S₆
+  - (1 2 3) moves the splittings 12/34/56 and 124/356
+  output: Neither kernel contains A₆, so both kernels are trivial and both actions are faithful.
+  after:
+  - splittings
+  technique: tech.list-the-possible-kernels
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]]; [[tech.build-a-set-to-act-on]] in (c).'

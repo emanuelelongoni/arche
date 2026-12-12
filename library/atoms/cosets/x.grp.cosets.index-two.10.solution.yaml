@@ -37,3 +37,15 @@ annotations:
     b^{-2} = a b a^{-1} b^{-1}$. A subgroup containing every square is the starting point of Exercise
     20, and the same kind of rewriting proves [[grp.cosets.quotient-inherits]] (a quotient is abelian
     when the subgroup contains every $a b a^{-1} b^{-1}$).
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Condition 2.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: A subgroup of index 2 contains every square.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The example for (c) is the cyclic group of order 3.
+prerequisite_assessment:
+  assessor: Fable

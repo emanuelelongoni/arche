@@ -27,3 +27,18 @@ annotations:
   related_uses:
   - Exercise 13, for dihedral groups only; the explore of Exercise 19 asks for the analogue with $5/8$
     replaced by a bound for each prime.
+requires:
+- atom: grp.cosets.commuting-probability
+  capability: apply
+  reason: The fraction is 5/8 exactly when the centre has index 4.
+- atom: x.grp.cosets.quotient-by-centre.16.solution
+  capability: apply
+  reason: Then 8 divides |G|.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: The centre of the product of D_4 and C_m.
+- atom: grp.cosets.eg-centres-of-small-groups
+  capability: apply
+  reason: The centre of D_4 has order 2.
+prerequisite_assessment:
+  assessor: Fable

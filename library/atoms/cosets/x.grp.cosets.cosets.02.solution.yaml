@@ -35,3 +35,9 @@ annotations:
   - The count $|KH| = |KH/H| \cdot |H|$ for two finite subgroups leads to [[grp.cosets.product-formula]];
     when $KH$ is a subgroup is settled in [[grp.cosets.product-is-subgroup]]; the same splitting into
     equal blocks proves [[grp.cosets.lagrange]].
+requires:
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Each left coset has |H| elements, which gives |KH| = 2 * 2.
+prerequisite_assessment:
+  assessor: Fable

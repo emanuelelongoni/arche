@@ -37,3 +37,25 @@ source:
   last: 121
 references:
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Uses the residues modulo n under addition.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has exactly one subgroup of each order dividing its order.
+- atom: grp.zoo.a4
+  capability: read
+  reason: 'Uses A_4 as the twelve even permutations of four points: the identity, three double transpositions
+    and eight 3-cycles.'
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: A_4 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Both cases list the cosets of a subgroup.
+prerequisite_assessment:
+  assessor: Fable

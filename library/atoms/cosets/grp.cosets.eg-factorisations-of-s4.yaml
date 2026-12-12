@@ -14,3 +14,19 @@ source:
   last: 344
 references:
 - grp.cosets.factorisation-criterion
+requires:
+- atom: grp.cosets.factorisation-criterion
+  capability: apply
+  reason: Each factorisation is found by the count |H||K| = 24 |H ∩ K|.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_4 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.zoo.a4
+  capability: read
+  reason: 'Uses A_4 as the twelve even permutations of four points: the identity, three double transpositions
+    and eight 3-cycles.'
+prerequisite_assessment:
+  assessor: Fable

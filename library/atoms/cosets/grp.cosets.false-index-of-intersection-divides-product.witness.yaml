@@ -13,3 +13,13 @@ source:
 refutes: grp.cosets.false-index-of-intersection-divides-product
 references:
 - grp.cosets.index-of-intersection-divides
+requires:
+- atom: grp.cosets.false-index-of-intersection-is-lcm.witness
+  capability: read
+  reason: Names the two subgroups of S_3 that "the same two subgroups" refers to, with the index of their
+    intersection.
+- atom: grp.cosets.index-of-intersection-divides
+  capability: apply
+  reason: No abelian group is a witness, since there HK is a subgroup.
+prerequisite_assessment:
+  assessor: Fable

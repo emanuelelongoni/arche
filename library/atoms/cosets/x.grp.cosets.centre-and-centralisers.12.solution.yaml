@@ -25,3 +25,12 @@ annotations:
   related_uses:
   - The same slip, treating a conjugate as equal to the original, is the flaw in [[x.grp.actions.orbit-stabiliser.10]]
     (stabilisers along an orbit) and in [[grp.cosets.false-normal-abelian-is-central]].
+requires:
+- atom: grp.cosets.false-centraliser-is-normal.witness
+  capability: apply
+  reason: The witness in S_3 that the claim is false.
+- atom: grp.cosets.centraliser-of-conjugate
+  capability: read
+  reason: The correct general statement is quoted.
+prerequisite_assessment:
+  assessor: Fable

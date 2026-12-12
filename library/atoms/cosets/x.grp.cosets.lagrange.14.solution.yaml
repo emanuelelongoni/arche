@@ -34,3 +34,15 @@ annotations:
     of $a^{340} \equiv 1$ is one), so by [[grp.cosets.lagrange]] its order divides $300$; when it is not
     everything, it has at most half the units, which is the reason a few random bases expose most composite
     numbers. The structure of $(\mathbb{Z}/n)^\times$ in general is [[grp.zoo.units-mod-n]].
+requires:
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Fermat's little theorem modulo 11 and 31.
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: The units modulo 31 form a cyclic group of order 30.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: A power of an element is the identity exactly when the order divides the exponent.
+prerequisite_assessment:
+  assessor: Fable

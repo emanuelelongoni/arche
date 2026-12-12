@@ -25,3 +25,12 @@ annotations:
   related_uses:
   - The correct use of the criterion is part 2 of [[grp.cosets.quotient-inherits]]; [[x.grp.cosets.quotient-group.06]]
     is another misuse of coset arithmetic.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: 'Part 4: when two cosets are equal.'
+- atom: grp.zoo.d4
+  capability: read
+  reason: The instance showing step (4) fails.
+prerequisite_assessment:
+  assessor: Fable

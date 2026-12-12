@@ -28,3 +28,15 @@ annotations:
   related_uses:
   - The same assembly shows that an extension of a solvable group by a solvable group is solvable ([[grp.solvable.closure-properties]])
     and that an extension of finitely generated groups is finitely generated ([[grp.free.fg-quotients-and-extensions]]).
+requires:
+- atom: grp.cosets.lifting-from-quotient
+  capability: apply
+  reason: 'Parts 1 and 3: the order of G, and the order of g from the orders of gN and g^k.'
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: In a group of order p every element other than e has order p.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The example for (c) is Z/p^2.
+prerequisite_assessment:
+  assessor: Fable

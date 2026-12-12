@@ -33,3 +33,21 @@ annotations:
   - 'The witnesses come from the standard list: $S_3$ ([[grp.zoo.s3]]) for (a) and $D_4$ ([[grp.zoo.d4]])
     for (b). The count in (c) is the one made in general in [[x.grp.cosets.lagrange.11]], and it reappears
     in [[grp.sylow.counting]].'
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness for (a) is S_3, and D_4 is written as permutations.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness for (a) is S_3, and D_4 is written as permutations.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The witness for (b) is a pair of subgroups of order 4 of D_4.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: An isomorphism preserves the order of each element, which separates the two subgroups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The intersection of two subgroups of order 3 has order dividing 3.
+prerequisite_assessment:
+  assessor: Fable

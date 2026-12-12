@@ -31,3 +31,24 @@ annotations:
   related_uses:
   - The argument of (c), through [[grp.cosets.index-of-intersection]], reappears in Exercise 15; statement
     (b) is [[grp.cosets.intersection-lower-bound]]; the squeeze in (d) is the proof of [[grp.cosets.coprime-indices]].
+requires:
+- atom: grp.cosets.poincare
+  capability: apply
+  reason: The index of the intersection is finite and at most the product.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law through H and through K gives the two divisibilities.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In a finite group each index is a quotient of orders.
+- atom: grp.cosets.index-of-intersection
+  capability: apply
+  reason: The index of the intersection in K is at most [G:H].
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: One witness for (d) is in Z.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The other witness for (d) is in Z x Z.
+prerequisite_assessment:
+  assessor: Fable

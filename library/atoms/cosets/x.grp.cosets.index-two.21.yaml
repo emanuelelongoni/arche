@@ -16,3 +16,18 @@ task:
   form: explore
 references:
 - grp.cosets.index-two-normal
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: read
+  reason: The problem follows the proofs of that theorem.
+- atom: grp.cosets.index-two-normal.proof-complement-is-the-other-coset
+  capability: read
+  reason: One of the three proofs to follow.
+- atom: grp.cosets.index-two-normal.proof-chase-a-conjugate
+  capability: read
+  reason: One of the three proofs to follow.
+- atom: grp.cosets.index-two-normal.proof-action-on-the-two-cosets
+  capability: read
+  reason: One of the three proofs to follow.
+prerequisite_assessment:
+  assessor: Fable

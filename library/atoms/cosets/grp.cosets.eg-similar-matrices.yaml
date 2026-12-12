@@ -20,3 +20,18 @@ relations:
   target: grp.cosets.conjugate
   reason: 'Two invertible n × n matrices are similar exactly when they are conjugate in GL_n: B = P A
     P^{-1} with P invertible.'
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Similar matrices are conjugate elements.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The ambient group is GL_n of a field.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: A conjugate is read as the matrix of one linear map in another basis.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: 'Part 4: conjugate elements have the same order.'
+prerequisite_assessment:
+  assessor: Fable

@@ -15,3 +15,22 @@ source:
   last: 294
 references:
 - grp.cosets.dedekind-intermediate
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_4 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.zoo.a4
+  capability: read
+  reason: 'Uses A_4 as the twelve even permutations of four points: the identity, three double transpositions
+    and eight 3-cycles.'
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Gives |VT| = 24.
+- atom: grp.cosets.dedekind-intermediate
+  capability: apply
+  reason: Each subgroup containing V inherits the factorisation.
+prerequisite_assessment:
+  assessor: Fable

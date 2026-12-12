@@ -35,3 +35,15 @@ annotations:
   related_uses:
   - '[[grp.products.complement]], where (a) says that a complement of $H$ in $G$ meets each subgroup containing
     $H$ in a complement of $H$ there; [[grp.solvable.schur-zassenhaus]]; [[grp.cosets.eg-restrict-a-factorisation-of-s4]].'
+requires:
+- atom: grp.cosets.dedekind-intermediate
+  capability: apply
+  reason: A subgroup between H and G = HK is H times its intersection with K.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the intersection of C and D divides 3 and 8.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: '|CD| = 3 * 8 = 24.'
+prerequisite_assessment:
+  assessor: Fable

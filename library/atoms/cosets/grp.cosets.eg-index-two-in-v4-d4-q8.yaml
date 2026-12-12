@@ -16,3 +16,21 @@ source:
   last: 404
 references:
 - grp.cosets.two-subgroups-of-index-two
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The example lists subgroups of index 2.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Uses the Klein four-group and its three subgroups of order 2.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Uses D_4 with the quarter turn r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Uses the quaternion group with the elements i, j, k and their products.
+- atom: grp.cosets.two-subgroups-of-index-two
+  capability: apply
+  reason: Predicts how the three subgroups of index 2 meet.
+prerequisite_assessment:
+  assessor: Fable

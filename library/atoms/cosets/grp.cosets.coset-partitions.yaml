@@ -12,6 +12,9 @@ requires:
 - atom: grp.cosets.coset
   capability: read
   reason: Defines both families of translates.
+- atom: grp.order.partition
+  capability: read
+  reason: The conclusion is that each family of cosets is a partition of the group.
 relations:
 - relation: implies-in-context
   target: grp.cosets.left-cosets-partition
@@ -19,3 +22,15 @@ relations:
 - relation: implies-in-context
   target: grp.cosets.right-cosets-partition
   reason: The second assertion is the partition by right cosets.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Cosets.lean
+  declaration: Arche.Lessons.Cosets.BasicCosets.cosetsPartitionByEquivalence
+  scope: Left and right cosets are subsets obtained by multiplying the subgroup by a singleton on the
+    appropriate side. For every subgroup of an arbitrary group and any two representatives, the theorem
+    states representative membership and equality or disjointness on both sides. Representative membership
+    gives both coverage and nonempty blocks, so the two conjunctions express both partitions.
+evidence_assessment:
+  value: certified
+  assessor: Sol

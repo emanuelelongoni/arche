@@ -30,3 +30,18 @@ annotations:
   related_uses:
   - Listing the orders that Lagrange's theorem allows and then deciding which occur is the first step
     of [[grp.classification.order-30]] and of every classification of groups of a given order ([[grp.classification.order-up-to-15]]).
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of a subgroup divides 30.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The order of an element divides 30, and 4 does not.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The residue 2 has order 30/gcd(30,2) = 15 in Z/30.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The group with an element of order 15 is Z/30.
+prerequisite_assessment:
+  assessor: Fable

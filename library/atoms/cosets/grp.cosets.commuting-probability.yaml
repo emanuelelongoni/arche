@@ -28,3 +28,29 @@ relations:
   target: grp.cosets.central-quotient-not-prime
   reason: The bound 5/8 comes from |Z(G)| at most |G|/4, which is part 2 of the theorem on the index of
     the centre.
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The bound and the equality case involve the centre.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The count is a sum of orders of centralisers.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The count equals the number of conjugacy classes times the order.
+- atom: grp.cosets.index
+  capability: read
+  reason: The equality case is that the centre has index 4.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/CommutingProbability.lean
+  declaration: Arche.Lessons.Cosets.Statements.CommutingProbability.commutingProbability
+  scope: For a finite nonabelian group the commuting pairs are the subtype of pairs satisfying the multiplication
+    equality, and the class count is the cardinality of ConjClasses. The theorem states the centraliser
+    sum and class-count product identities and both bounds in the chain, clearing denominators in the
+    inequalities between counts. It gives the 5/8 bound on the rational commuting probability and both
+    count equality criteria at centre index four.
+evidence_assessment:
+  value: certified
+  assessor: Sol

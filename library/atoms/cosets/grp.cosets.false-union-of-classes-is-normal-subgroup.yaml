@@ -12,3 +12,12 @@ source:
   last: 437
 references:
 - grp.cosets.normal-union-of-classes
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The hypothesis is about a union of conjugacy classes.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion is that it is a normal subgroup.
+prerequisite_assessment:
+  assessor: Fable

@@ -20,3 +20,12 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The argument is about normality of K in N and of N in G.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Step (3) compares orders.
+prerequisite_assessment:
+  assessor: Fable

@@ -39,3 +39,12 @@ annotations:
   - The matching in Step 2 is the case of [[grp.homs.correspondence]] for the subgroup $2\mathbb{Z}^n$.
     Subgroups of index $2$ of a group correspond to the non-trivial homomorphisms onto $C_2$ ([[grp.cosets.index-two-normal]]);
     for a free group of rank $n$ there are again $2^n - 1$ ([[grp.free.counting-finite-index-subgroups]]).
+requires:
+- atom: x.grp.cosets.index.12.solution
+  capability: apply
+  reason: The cases n = 1 and n = 2.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Subgroups containing 2Z^n are matched with subspaces of F_2^n of dimension n - 1.
+prerequisite_assessment:
+  assessor: Fable

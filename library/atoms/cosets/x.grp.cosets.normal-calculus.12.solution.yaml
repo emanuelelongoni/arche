@@ -34,3 +34,15 @@ annotations:
   related_uses:
   - 'The pairs of reflection subgroups of $D_4$ that do not permute are listed in [[x.grp.cosets.product-of-subgroups.15]].
     Without the prime index, (d) fails: [[grp.cosets.false-permutable-is-normal]].'
+requires:
+- atom: grp.cosets.dedekind-group
+  capability: apply
+  reason: Every subgroup of Q_8 is normal.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: A subgroup of prime index is maximal.
+- atom: grp.cosets.maximal-permutable-normal
+  capability: apply
+  reason: A maximal permutable subgroup is normal.
+prerequisite_assessment:
+  assessor: Fable

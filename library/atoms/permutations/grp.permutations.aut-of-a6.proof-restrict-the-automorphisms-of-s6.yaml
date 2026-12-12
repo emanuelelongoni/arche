@@ -1,0 +1,127 @@
+id: grp.permutations.aut-of-a6.proof-restrict-the-automorphisms-of-s6
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof of the theorem on the automorphisms of $A_6$: every automorphism of $A_6$ is the restriction of exactly one automorphism of $S_6$.**
+
+  *Idea.* Restriction from $S_6$ to $A_6$ loses nothing, because only the identity commutes with all of $A_6$. It reaches everything, because an automorphism of $A_6$ either preserves the set of $3$-cycles, and is then conjugation by a permutation, or exchanges it with the set of products of two disjoint $3$-cycles, and then becomes of the first kind after composing with one fixed automorphism of $S_6$ that is not inner. The orders and indices are then copied from $\mathrm{Aut}(S_6)$.
+
+  *Notation.* $c_\sigma$ is conjugation by $\sigma$ on $S_6$. For $\varphi \in \mathrm{Aut}(S_6)$, $\rho(\varphi)$ is its restriction to $A_6$; so $r(\sigma) = \rho(c_\sigma)$. $D_1$ is the set of $3$-cycles and $D_2$ the set of products of two disjoint $3$-cycles; both lie in $A_6$ and have $40$ elements ([[grp.permutations.order-three-class-sizes]]). A conjugacy class *of $A_6$* is a set $\lbrace h x h^{-1} : h \in A_6 \rbrace$.
+
+  **Step 1 (restriction is a homomorphism $\rho \colon \mathrm{Aut}(S_6) \to \mathrm{Aut}(A_6)$).** Let $\varphi \in \mathrm{Aut}(S_6)$. Then $\varphi(A_6)$ is a subgroup of index $2$ in $S_6$, and $A_6$ is the only one ([[grp.permutations.unique-subgroup-of-index-two]]); so $\varphi(A_6) = A_6$. Hence $\varphi$ restricts to a bijective homomorphism from $A_6$ to itself, an automorphism $\rho(\varphi)$ of $A_6$. Restricting a composite gives the composite of the restrictions, so $\rho$ is a homomorphism.
+
+  **Step 2 ($\rho$ is injective).** Let $\rho(\varphi)$ be the identity of $A_6$: $\varphi(a) = a$ for every $a \in A_6$. Take $g \in S_6$ and $a \in A_6$. Then $g a g^{-1} \in A_6$, because $A_6$ is normal, so $\varphi$ fixes both $a$ and $g a g^{-1}$:
+
+  $$g a g^{-1} = \varphi(g a g^{-1}) = \varphi(g)\, a\, \varphi(g)^{-1} .$$
+
+  So $g^{-1}\varphi(g)$ commutes with every element of $A_6$, and $g^{-1}\varphi(g) = e$ by [[grp.permutations.centraliser-of-an-in-sn]]. Hence $\varphi(g) = g$ for every $g$: the kernel of $\rho$ is trivial, and $\rho$ is injective.
+
+  **Step 3 (the core step: an automorphism of $A_6$ preserves $D_1$ or exchanges $D_1$ and $D_2$).** By part 1 of [[grp.permutations.order-three-class-sizes]] the elements of order $3$ in $S_6$ are those of $D_1 \cup D_2$, and $D_1$ and $D_2$ are conjugacy classes of $S_6$. Each is also a single conjugacy class of $A_6$: by [[grp.permutations.class-splitting-in-an]], a class of $S_6$ inside $A_6$ breaks into two classes of $A_6$ only if the cycle lengths of its elements, fixed points included, are odd and all different, and the types $3,1,1,1$ and $3,3$ each repeat a length. So $A_6$ has exactly two conjugacy classes of elements of order $3$, namely $D_1$ and $D_2$.
+
+  Let $\psi \in \mathrm{Aut}(A_6)$. It carries each conjugacy class of $A_6$ onto a conjugacy class of $A_6$ and preserves the order of elements ([[grp.homs.automorphisms-permute-classes]], applied to the group $A_6$). So it permutes the two classes $D_1, D_2$: either $\psi(D_1) = D_1$ and $\psi(D_2) = D_2$, or $\psi(D_1) = D_2$ and $\psi(D_2) = D_1$.
+
+  In the degrees $n \ge 4$ other than $6$, every automorphism of $A_n$ preserves the set of $3$-cycles ([[grp.permutations.aut-of-an]]): for $n = 4$ and $5$ because the $3$-cycles are the elements of order $3$, and for $n \ge 7$ because the comparison of class sizes leaves only the first possibility. Here the two classes have the same size, both possibilities remain, and the proof must deal with each.
+
+  **Step 4 (part 1: $\rho$ is onto).** Let $\psi \in \mathrm{Aut}(A_6)$, and use the two cases of Step 3.
+
+  - *$\psi(D_1) = D_1$.* Then $\psi$ carries $3$-cycles to $3$-cycles. By [[grp.permutations.automorphisms-preserving-three-cycles]] with $G = A_6$ there is $\sigma \in S_6$ with $\psi(g) = \sigma g \sigma^{-1}$ for all $g \in A_6$; that is, $\psi = r(\sigma) = \rho(c_\sigma)$.
+  - *$\psi(D_1) = D_2$.* Fix an automorphism $\varphi_0$ of $S_6$ that is not inner; it exchanges $D_1$ and $D_2$ (parts 1 and 2 of [[grp.permutations.outer-automorphism-of-s6]]). Then $\psi \circ \rho(\varphi_0)$ carries $D_1$ to $\psi(D_2) = D_1$. By the first case, $\psi \circ \rho(\varphi_0) = \rho(c_\sigma)$ for some $\sigma$, and so $\psi = \rho(c_\sigma) \circ \rho(\varphi_0)^{-1} = \rho(c_\sigma \circ \varphi_0^{-1})$.
+
+  In both cases $\psi$ is in the image of $\rho$. With Step 2, $\rho$ is an isomorphism. This is part 1.
+
+  **Step 5 (part 2: orders and indices).** By part 1, $|\mathrm{Aut}(A_6)| = |\mathrm{Aut}(S_6)| = 1440$, and $\mathrm{Inn}(S_6)$ has index $2$ in $\mathrm{Aut}(S_6)$ (part 3 of [[grp.permutations.outer-automorphism-of-s6]]). The image of $r$ is $r(S_6) = \rho(\mathrm{Inn}(S_6))$; as $\rho$ is an isomorphism, it has index $2$ in $\mathrm{Aut}(A_6)$ and $1440/2 = 720$ elements. So $r$ is not onto. And $r$ is injective, because it is a map from the $720$ elements of $S_6$ onto a set of $720$ elements (this is also part 1 of [[grp.permutations.aut-of-an]]). The inner automorphisms of $A_6$ are the conjugations by elements of $A_6$ ([[grp.homs.inner-automorphism]]), that is, the $r(s)$ with $s \in A_6$. As $r$ is injective and $[S_6 : A_6] = 2$ ([[grp.permutations.alternating-group]]), $r(A_6)$ has index $2$ in $r(S_6)$. Indices multiply ([[grp.cosets.index-multiplicative]]), so $\mathrm{Inn}(A_6)$ has index $2 \cdot 2 = 4$ in $\mathrm{Aut}(A_6)$, and $\mathrm{Out}(A_6)$ has order $4$.
+
+  **Step 6 (part 3: which automorphisms lie outside $r(S_6)$).** If $\psi = r(\sigma)$, then $\psi$ carries each $3$-cycle to a conjugate of it by $\sigma$, which is a $3$-cycle; so $\psi$ carries no $3$-cycle to an element of $D_2$. If $\psi \notin r(S_6)$, the first case of Step 4 is excluded, since it gives $\psi = r(\sigma)$. So by Step 3, $\psi(D_1) = D_2$ and $\psi(D_2) = D_1$: $\psi$ exchanges the two sets, each of $40$ elements. $\blacksquare$
+
+  *Where the facts about degree 6 were used.* That only the identity centralises $A_6$ gives injectivity (Step 2). The coincidence $|D_1| = |D_2| = 40$ is what allows the second case of Step 3, and the automorphism of $S_6$ that is not inner is what handles it (Step 4). The numbers $1440$ and $2$ of Step 5 are those of $\mathrm{Aut}(S_6)$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+proves: grp.permutations.aut-of-a6
+scope_review: reconciled
+references:
+- grp.permutations.alternating-group
+- grp.permutations.unique-subgroup-of-index-two
+- grp.permutations.centraliser-of-an-in-sn
+- grp.permutations.order-three-class-sizes
+- grp.permutations.class-splitting-in-an
+- grp.homs.automorphisms-permute-classes
+- grp.permutations.automorphisms-preserving-three-cycles
+- grp.permutations.outer-automorphism-of-s6
+- grp.permutations.aut-of-an
+- grp.homs.inner-automorphism
+- grp.cosets.index-multiplicative
+- tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.permutations.unique-subgroup-of-index-two
+  capability: apply
+  reason: A_6 is the only subgroup of index 2 in S_6, so every automorphism of S_6 maps it onto itself.
+- atom: grp.permutations.centraliser-of-an-in-sn
+  capability: apply
+  reason: Only the identity of S_6 commutes with every element of A_6, which makes restriction injective.
+- atom: grp.permutations.order-three-class-sizes
+  capability: apply
+  reason: The elements of order 3 in S_6 are the 3-cycles and the products of two disjoint 3-cycles, each set a conjugacy class of S_6.
+- atom: grp.permutations.class-splitting-in-an
+  capability: apply
+  reason: Neither of these two classes splits in A_6, so they are the classes of elements of order 3 of A_6.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: An automorphism of A_6 permutes the conjugacy classes of A_6 of elements of order 3.
+- atom: grp.permutations.automorphisms-preserving-three-cycles
+  capability: apply
+  reason: An automorphism of A_6 carrying 3-cycles to 3-cycles is conjugation by a permutation in S_6.
+- atom: grp.permutations.outer-automorphism-of-s6
+  capability: apply
+  reason: Supplies an automorphism of S_6 that exchanges the two classes of elements of order 3, and the order 1440 and index 2.
+- atom: grp.homs.inner-automorphism
+  capability: apply
+  reason: The inner automorphisms of A_6 are the conjugations by elements of A_6.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Index 2 inside a subgroup of index 2 gives index 4.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A_6 has index 2 in S_6, so the inner automorphisms of A_6 have index 2 among the conjugations by S_6.
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: An automorphism of $A_6$ respects the order of elements and conjugacy in $A_6$, so it permutes the two classes of elements of order $3$ ([[tech.transport-structure-along-an-isomorphism]]).
+steps:
+- id: restriction
+  inputs:
+  - A_6 is the only subgroup of index 2 in S_6
+  output: every automorphism of S_6 restricts to an automorphism of A_6, and restriction is a homomorphism
+- id: injective
+  inputs:
+  - only the identity commutes with every element of A_6
+  output: restriction is injective
+  after:
+  - restriction
+- id: two-classes
+  inputs:
+  - neither class of elements of order 3 splits in A_6
+  output: 'core step: A_6 has exactly two classes of elements of order 3, so an automorphism of A_6 preserves the set of 3-cycles or exchanges it with the set of products of two disjoint 3-cycles'
+  technique: tech.transport-structure-along-an-isomorphism
+- id: onto
+  inputs:
+  - an automorphism of A_6 preserving the 3-cycles is conjugation by a permutation
+  - an automorphism of S_6 that is not inner exchanges the two classes
+  output: every automorphism of A_6 is the restriction of an automorphism of S_6
+  after:
+  - restriction
+  - two-classes
+- id: orders
+  output: Aut(A_6) has order 1440, the conjugations by S_6 have index 2 and the inner automorphisms index 4
+  after:
+  - injective
+  - onto
+- id: outside
+  output: an automorphism of A_6 lies outside the conjugations by S_6 exactly when it carries a 3-cycle to a product of two disjoint 3-cycles, and then it exchanges the two sets
+  after:
+  - onto
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfS6.lean
+  declaration: Arche.Lessons.Permutations.AutOfS6.restrictTheAutomorphismsOfS6
+  scope: 'Proves parts 1 to 3 for alternatingGroup (Fin 6) by the steps of the atom in order, without the enumeration of the images of two generators that the statement''s earlier certificate uses. Step restriction is alternatingImage, restrictionAction and restrictToA6, through the uniqueness of the subgroup of index 2. Step injective is restrictToA6Injective, through the trivial centraliser. Step two-classes, the core step, is orderThreeSix, unsplitSix, AutOfSn.transportClass and twoClasses; the quoted splitting criterion is proved for the two types of degree 6 in unsplitSix from Mathlib''s centralizer_le_alternating_iff, by correcting an odd conjugating permutation with an odd centralising one. Step onto is preservingCase, through the alternating group case of AutPreservingThreeCycles.overlapInTwoPoints, and ontoByComposition, which composes with the restriction of an automorphism of S_6 that is not inner and uses its exchange of the two classes (threeImages). Step orders is restrictionOrders: 1440 automorphisms, the conjugations by S_6 of index 2 with 720 elements, r injective, and the inner automorphisms of index 4 by the multiplicativity of the index. Step outside is outsideByClasses with classSizesInSix, both sets having 40 elements. No step is left out.'

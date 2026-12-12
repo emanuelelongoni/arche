@@ -19,3 +19,15 @@ source_proof_group:
 references:
 - grp.cosets.false-translates-of-a-submonoid-partition
 - grp.cosets.false-translates-of-any-subset-partition
+requires:
+- atom: grp.cosets.coset.proof-equivalence-relation
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.coset.proof-overlapping-cosets-coincide
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.coset.proof-orbits-of-right-multiplication
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

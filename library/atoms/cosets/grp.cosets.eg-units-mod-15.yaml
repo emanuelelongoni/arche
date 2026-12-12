@@ -14,3 +14,15 @@ source:
   last: 286
 references:
 - grp.cosets.order-of-element-divides
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The example lists cosets.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The group is the units modulo 15, of order φ(15).
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Gives a^8 = 1 for each unit.
+prerequisite_assessment:
+  assessor: Fable

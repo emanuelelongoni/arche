@@ -26,3 +26,16 @@ requires:
 - atom: grp.cosets.index
   capability: read
   reason: The three indices refer to the inclusions in a chain of subgroups.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/IndexMultiplicative.lean
+  declaration: Arche.Lessons.Cosets.Statements.IndexMultiplicative.indexMultiplicative
+  scope: Left cosets are quotient types, and `Cardinal.mk` gives the tower product for arbitrary groups
+    with the smaller subgroup viewed inside the larger one. The declaration gives the finiteness equivalence
+    and the positive integer equation using `Subgroup.index` and `relIndex` in the finite case. It includes
+    the cardinal product for every finite descending chain, the cardinal group-order identity, and the
+    division formula using `Nat.card` under `Finite G`.
+evidence_assessment:
+  value: certified
+  assessor: Sol

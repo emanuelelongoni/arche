@@ -28,3 +28,21 @@ relations:
   target: grp.order.well-defined-operation
   reason: Multiplication of the cosets of a normal subgroup N is the operation induced on the quotient
     set by 'x^{-1} y lies in N', whose compatibility on each side is checked with gN = Ng.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The rule is a multiplication of left cosets.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The criterion is that H is normal.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/CosetMultiplicationWellDefined.lean
+  declaration: Arche.Lessons.Cosets.Statements.CosetMultiplicationWellDefined.cosetMultiplicationWellDefined
+  scope: For any subgroup of an arbitrary group, left cosets are subsets obtained by left translation.
+    The declaration proves the full representative-independence condition equivalent to normality and
+    separately proves that the identity-representative test alone forces normality.
+evidence_assessment:
+  value: certified
+  assessor: Sol

@@ -37,3 +37,15 @@ annotations:
   related_uses:
   - '[[grp.cosets.permutable-subgroups]]; [[grp.cosets.normal-lattice-modular]], where normal subgroups
     supply the permuting pairs; [[grp.zoo.q8]].'
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Two subgroups of order 4 of Q_8 have product set of 8 elements.
+- atom: grp.cosets.modular-identity-for-permuting-subgroups
+  capability: apply
+  reason: Part (b) is that proposition.
+- atom: x.grp.cosets.dedekind-law.12.solution
+  capability: apply
+  reason: A failure of the identity needs order at least 8, so S_3 satisfies it.
+prerequisite_assessment:
+  assessor: Fable

@@ -16,3 +16,12 @@ source:
   last: 441
 references:
 - grp.cosets.quotient-group
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Part 4 says when two representatives name the same coset.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups used are the sets nZ of multiples in the integers under addition.
+prerequisite_assessment:
+  assessor: Fable

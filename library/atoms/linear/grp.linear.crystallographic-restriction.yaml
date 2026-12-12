@@ -1,0 +1,56 @@
+id: grp.linear.crystallographic-restriction
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the crystallographic restriction).** Let $n$ be $2$ or $3$. A *lattice* in $\mathbb{R}^n$ is a set
+
+  $$L = \lbrace m_1 b_1 + \dots + m_n b_n : m_1, \dots, m_n \in \mathbb{Z} \rbrace ,$$
+
+  where $b_1, \dots, b_n$ is a basis of $\mathbb{R}^n$; the vectors $b_1, \dots, b_n$ are a *basis of the lattice*. Let $A \in SO(n)$ map $L$ into itself: $A(L) \subseteq L$. Then:
+
+  1. *An integer matrix.* The matrix $M$ of $A$ in the basis $b_1, \dots, b_n$ has integer entries and determinant $1$. So $M \in SL_n(\mathbb{Z})$, $A(L) = L$, and $\operatorname{tr} A = \operatorname{tr} M$ is an integer.
+  2. *The angle.* $A$ is a rotation through an angle $t$ with
+
+     $$t \equiv 0, \quad \pm\frac{\pi}{3}, \quad \pm\frac{\pi}{2}, \quad \pm\frac{2\pi}{3} \quad\text{or}\quad \pi \pmod{2\pi} .$$
+
+     Here, for $n = 2$, "rotation through $t$" means $A = \mathrm{Rot}(t)$. For $n = 3$ it means that $A$ fixes a unit vector $u$ and acts on the plane $u^\perp$ as the rotation through $t$, in the sense of part 1 of [[grp.linear.rotation-about-a-fixed-unit-vector]].
+  3. *The order.* $A$ has finite order, and the order is $1$, $2$, $3$, $4$ or $6$. In the order of the angles listed in part 2 it is $1, 6, 4, 3, 2$.
+  4. *What cannot occur.* A rotation of the plane or of space of order $5$, of finite order at least $7$, or of infinite order maps no lattice into itself. In particular no lattice in $\mathbb{R}^3$ is mapped into itself by every element of the rotation group $\mathrm{Rot}(\mathsf{I})$ of the icosahedron, because that group contains elements of order $5$ ([[grp.linear.rotation-groups-of-the-solids]]).
+
+  The theorem does not assume that $A$ has finite order; that is part of the conclusion. Each of the orders $1, 2, 3, 4, 6$ occurs: $-I$ maps every lattice in the plane to itself, the quarter turn maps the square lattice $\mathbb{Z}^2$ to itself, and the rotation through $\pi/3$ and its square map the hexagonal lattice to itself ([[grp.linear.eg-symmetries-of-the-square-and-hexagonal-lattices]]). For $n = 2$ the matrix $M$ of part 1 is an element of finite order of $GL_2(\mathbb{Z})$, and the list of orders is that of [[grp.linear.finite-subgroups-of-gl2-z]].
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 708
+  last: 708
+references:
+- grp.linear.eg-symmetries-of-the-square-and-hexagonal-lattices
+- grp.linear.finite-subgroups-of-gl2-z
+- grp.linear.rotation-about-a-fixed-unit-vector
+- grp.linear.rotation-groups-of-the-solids
+requires:
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The theorem is about elements of the special orthogonal group in dimension 2 or 3.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: read
+  reason: Defines the rotation of the plane through a given angle, which part 2 uses for n = 2.
+- atom: grp.linear.rotation-about-a-fixed-unit-vector
+  capability: read
+  reason: Gives the meaning of a rotation of space about a unit vector through a given angle, which part 2 uses for n = 3.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts 3 and 4 are about the order of the rotation.
+- atom: grp.linear.rotation-groups-of-the-solids
+  capability: read
+  reason: Part 4 names the rotation group of the icosahedron and uses that it has elements of order 5.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/CrystallographicRestriction.lean
+  declaration: Arche.Lessons.Linear.CrystallographicRestriction.crystallographicRestriction
+  scope: >-
+    All four parts, in dimensions 2 and 3. A is an element of Mathlib's special orthogonal group of real n by n matrices, B a real n by n matrix with non-zero determinant, the lattice is the set of integer combinations of the columns of B, and the hypothesis is that A maps the lattice into itself; finite order is not assumed. Part 1: an integer matrix M of determinant 1 with AB = BM, the image of the lattice equal to the lattice, and the trace of A equal to the trace of M. Parts 2 and 3: an angle t with A the plane rotation through t (n = 2), or a fixed unit vector and a positive orthonormal frame in which A is the block rotation through t (n = 3); t is 0, π/3, π/2, 2π/3 or π up to sign and a multiple of 2π, and orderOf A is 1, 6, 4, 3, 2 in that order. Part 4: an element with orderOf 5, at least 7, or 0 (infinite order) maps no such lattice into itself, and no lattice of ℝ³ is mapped into itself by every element of the rotation group of the icosahedron of RotationGroupsOfSolids. The closing remarks of the statement (that each order occurs, the comparison with GL₂(ℤ)) are not in the declaration.
+evidence_assessment:
+  value: certified
+  assessor: Astra

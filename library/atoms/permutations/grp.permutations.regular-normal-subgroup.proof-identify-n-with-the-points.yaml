@@ -1,0 +1,110 @@
+id: grp.permutations.regular-normal-subgroup.proof-identify-n-with-the-points
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof of the theorem on a regular normal subgroup: identify $N$ with the points.**
+
+  *Idea.* Because $N$ is regular, each point of $X$ is $a(x)$ for exactly one $a \in N$; so the points can be labelled by the elements of $N$. Under this labelling, an element $h$ of the stabiliser $G_x$ moves the points exactly as conjugation by $h$ moves the labels. Now conjugation by $h$ is an automorphism of $N$: it sends inverses to inverses and products to products. The more transitive $G$ is, the more freely the elements of $G_x$ move the points, and so the labels; being compatible with inverses and products then restricts $N$ more and more, until only very small $N$ remain.
+
+  *Notation.* Elements of $G$ are permutations of $X$, and $g(y)$ is the image of the point $y$ under $g$; products are compositions, $(gh)(y) = g(h(y))$. $G_x = \lbrace h \in G : h(x) = x \rbrace$. The map $\theta \colon N \to X$ is $\theta(a) = a(x)$; we call $a$ the *label* of the point $\theta(a)$.
+
+  **Step 1 (the labelling is a bijection).** *$\theta$ is surjective:* $N$ is transitive, so every point $y$ is $a(x)$ for some $a \in N$. *$\theta$ is injective:* if $a(x) = b(x)$ with $a, b \in N$, then $b^{-1}a$ is an element of $N$ that fixes $x$, so $b^{-1}a = e$ by regularity ([[grp.actions.regular-action]]), and $a = b$. Also $\theta(e) = e(x) = x$. Since $\theta$ is a bijection sending $e$ to $x$, it maps $N \setminus \lbrace e \rbrace$ onto $X \setminus \lbrace x \rbrace$.
+
+  **Step 2 (the core step: conjugating the label is moving the point).** *Claim: for $h \in G_x$ and $a \in N$, the element $h a h^{-1}$ lies in $N$ and $\theta(h a h^{-1}) = h(\theta(a))$.*
+
+  $h a h^{-1} \in N$ because $N$ is normal in $G$ ([[grp.cosets.normal-subgroup]]); so it is a label, and the left side makes sense. Since $h$ fixes $x$, so does $h^{-1}$, and
+
+  $$\theta(h a h^{-1}) = (h a h^{-1})(x) = h(a(h^{-1}(x))) = h(a(x)) = h(\theta(a)) .$$
+
+  In words: if $a$ is the label of the point $y$, then $h a h^{-1}$ is the label of the point $h(y)$. With Step 1 this is part 1.
+
+  *The form in which it is used.* Let $a, b \in N$ and $h \in G_x$ with $h(\theta(a)) = \theta(b)$. Then $\theta(h a h^{-1}) = \theta(b)$ by the claim, so
+
+  $$h a h^{-1} = b$$
+
+  because $\theta$ is injective. So to conjugate $a$ to $b$ by an element of $G_x$, it is enough to find an element of $G$ that fixes $x$ and sends the point $\theta(a)$ to the point $\theta(b)$. Transitivity hypotheses supply such elements, and the same $h$ can be asked to do this for several pairs at once.
+
+  **Step 3 (part 2).** Let $G$ be $2$-transitive and $a, b \in N \setminus \lbrace e \rbrace$. By Step 1, $\theta(a) \ne x$ and $\theta(b) \ne x$. So $(x, \theta(a))$ and $(x, \theta(b))$ are pairs of distinct points, and there is $h \in G$ with $h(x) = x$ and $h(\theta(a)) = \theta(b)$. Thus $h \in G_x$, and $h a h^{-1} = b$ by Step 2. Conjugate elements have the same order (part 4 of [[grp.cosets.conjugation-preserves-structure]]), so all elements of $N$ other than $e$ have the same order.
+
+  **Step 4 (part 3: conjugation respects inverses).** Let $G$ be $3$-transitive; then $X$ has at least three points, and $|N| = |X|$ by Step 1. Suppose that $|N| \ne 3$, so that $N$ has at least four elements, and suppose that some $a \in N$ has $a^2 \ne e$. We derive a contradiction.
+
+  Since $a^2 \ne e$, we have $a \ne e$ and $a^{-1} \ne a$; so $e, a, a^{-1}$ are three different elements of $N$. As $N$ has at least four elements, there is $c \in N$ different from all three. By Step 1 the points $x, \theta(a), \theta(a^{-1})$ are distinct, and so are the points $x, \theta(a), \theta(c)$. By $3$-transitivity there is $h \in G$ with
+
+  $$h(x) = x, \qquad h(\theta(a)) = \theta(a), \qquad h(\theta(a^{-1})) = \theta(c) .$$
+
+  So $h \in G_x$, and Step 2 gives $h a h^{-1} = a$ and $h a^{-1} h^{-1} = c$. But conjugation respects inverses: $h a^{-1} h^{-1} = (h a h^{-1})^{-1} = a^{-1}$. So $c = a^{-1}$, against the choice of $c$. Hence $|N| = 3$, or $a^2 = e$ for every $a \in N$.
+
+  **Step 5 (part 4: conjugation respects products).** Let $G$ be $4$-transitive; then $|N| = |X| \ge 4$. First, $G$ is $3$-transitive: given two triples of distinct points, extend each by a fourth point different from its three, which exists because $|X| \ge 4$; an element of $G$ carrying the first quadruple to the second carries the first triple to the second. So Step 4 applies, and since $|N| \ne 3$, every $a \in N$ has $a^2 = e$, that is, $a^{-1} = a$.
+
+  Suppose that $N$ has at least five elements; we derive a contradiction. Take $a \ne b$ in $N \setminus \lbrace e \rbrace$. Then $ab \ne e$, because $ab = e$ would give $b = a^{-1} = a$; and $ab \ne a$ and $ab \ne b$, because $b \ne e$ and $a \ne e$. So $e, a, b, ab$ are four different elements of $N$, and there is $c \in N$ different from all four. By Step 1 the points $x, \theta(a), \theta(b), \theta(ab)$ are distinct, and so are $x, \theta(a), \theta(b), \theta(c)$. By $4$-transitivity there is $h \in G$ with
+
+  $$h(x) = x, \qquad h(\theta(a)) = \theta(a), \qquad h(\theta(b)) = \theta(b), \qquad h(\theta(ab)) = \theta(c) .$$
+
+  So $h \in G_x$, and Step 2 gives $h a h^{-1} = a$, $h b h^{-1} = b$ and $h (ab) h^{-1} = c$. But conjugation respects products: $h (ab) h^{-1} = (h a h^{-1})(h b h^{-1}) = ab$. So $c = ab$, against the choice of $c$. Hence $N$ has at most four elements, and so $|N| = |X| = 4$. $\blacksquare$
+
+  *Where the hypotheses were used.* Regularity of $N$ makes $\theta$ a bijection (Step 1): transitivity for surjective, trivial stabilisers for injective. Normality of $N$ makes $h a h^{-1}$ a label again (Step 2). The transitivity of $G$ supplies the element $h$: part 2 uses only that conjugation by $h$ maps $N$ to itself, part 3 that it respects inverses, and part 4 that it respects products. The element $h$ of part 3 exists as soon as $G_x$ is $2$-transitive on the other points, and that of part 4 as soon as $G_x$ is $3$-transitive on them ([[grp.permutations.k-transitive-by-stabilisers]]).
+
+  *Part 1 elsewhere.* Part 1 is also proved in [[grp.products.regular-normal-subgroup-stabiliser-action.proof-identify-points-with-the-regular-subgroup]], which continues from part 2 to show that a finite $N$ is elementary abelian.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 735
+  last: 735
+proves: grp.permutations.regular-normal-subgroup
+scope_review: reconciled
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.actions.regular-action
+- grp.cosets.normal-subgroup
+- grp.permutations.k-transitive-by-stabilisers
+- grp.products.regular-normal-subgroup-stabiliser-action.proof-identify-points-with-the-regular-subgroup
+requires:
+- atom: grp.actions.regular-action
+  capability: apply
+  reason: Transitivity of N makes the map a to a(x) surjective, and triviality of the stabilisers in N makes it injective.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conjugation by an element of G_x maps N to itself.
+- atom: grp.permutations.k-transitive
+  capability: apply
+  reason: The definition supplies an element of G fixing x and moving the chosen points as required.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Conjugation by h respects products and inverses, and conjugate elements have the same order.
+steps:
+- id: orbit-map
+  inputs:
+  - N is regular
+  output: θ(a) = a(x) is a bijection from N to X with θ(e) = x
+- id: equivariance
+  inputs:
+  - N is normal in G
+  output: 'core step: θ(h a h⁻¹) = h(θ(a)) for h in G_x, so h a h⁻¹ = b whenever h(θ(a)) = θ(b)'
+  after:
+  - orbit-map
+- id: two-transitive
+  inputs:
+  - G is 2-transitive
+  output: any two non-identity elements of N are conjugate by an element of G_x
+  after:
+  - equivariance
+- id: three-transitive
+  inputs:
+  - G is 3-transitive
+  - conjugation respects inverses
+  output: N has three elements or every element of N squares to e
+  after:
+  - equivariance
+- id: four-transitive
+  inputs:
+  - G is 4-transitive
+  - conjugation respects products
+  output: N has four elements
+  after:
+  - three-transitive
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/RegularNormalSubgroup.lean
+  declaration: Arche.Lessons.Permutations.RegularNormalSubgroup.regularNormalSubgroup
+  scope: 'Proves parts 1 to 4 for an arbitrary type X with a chosen point x, a subgroup G of its permutations and a normal subgroup N of G that is transitive and in which only the identity fixes a point, by the steps of the atom in order; nothing is assumed finite. Step orbit-map is the block bij: surjective by transitivity, injective by applying freeness to b⁻¹a, and θ(1) = x. Step equivariance, the core step, is equivariance with conjugate (conjugation restricted to N, defined by normality) and transport, which turns an element of G carrying one tuple of points to another into an element fixing x that conjugates the labels. Step two-transitive is the block for pairs, with equal orders from the repository''s conjugationPreservesStructure. Step three-transitive is three: a label c outside 1, a, a⁻¹ and the contradiction with conjugation respecting inverses. Step four-transitive is four: triples are extended to quadruples, three gives that every element squares to 1 since N does not have three elements, then 1, a, b, ab are different, a label c outside them, and the contradiction with conjugation respecting products. No step is left out. k-transitive is TransitiveOnTuples: an injection from Fin k into X exists and any injective k-tuple is carried to any other. The declaration is also the statement''s certificate.'

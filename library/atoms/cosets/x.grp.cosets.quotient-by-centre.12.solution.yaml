@@ -31,3 +31,15 @@ annotations:
   - '[[tech.rule-out-cyclic-central-quotient]] in (a), [[tech.test-against-infinite-groups]] in (b).'
   related_uses:
   - '[[grp.cosets.false-abelian-central-quotient]]; the centre of any direct product is [[grp.products.centre-of-product]].'
+requires:
+- atom: grp.cosets.pair-d4-and-q8-central-quotients
+  capability: apply
+  reason: D_4 modulo its centre is a four-group.
+- atom: grp.cosets.central-quotient-not-prime
+  capability: apply
+  reason: 'Part 2: the index of the centre of a non-abelian group is at least 4.'
+- atom: grp.products.direct-product
+  capability: read
+  reason: The example for (b) is a direct product.
+prerequisite_assessment:
+  assessor: Fable

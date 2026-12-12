@@ -41,3 +41,18 @@ annotations:
   related_uses:
   - In $S_n$ the criterion becomes [[grp.permutations.class-splitting-in-an]]; the closing remark of [[x.grp.cosets.conjugation.06]]
     reaches (b) by another route, without centralisers. The class sizes of $A_5$ are [[grp.permutations.classes-of-a5]].
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: H is normal, and G is the union of H and gH.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The size of a class is the index of the centraliser.
+- atom: grp.cosets.index-two-meets-subgroup
+  capability: apply
+  reason: Applied to the centraliser of x.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Conjugacy in S_n is equality of cycle type.
+prerequisite_assessment:
+  assessor: Fable

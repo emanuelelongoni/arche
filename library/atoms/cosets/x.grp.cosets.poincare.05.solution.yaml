@@ -43,3 +43,27 @@ annotations:
   related_uses:
   - '[[grp.cosets.false-index-of-intersection-divides-product]] is the line (d); [[grp.cosets.false-same-index-isomorphic]]
     is another false statement whose witness, in $D_4$, turns up in the same search.'
+requires:
+- atom: grp.cosets.coprime-indices
+  capability: apply
+  reason: Coprime indices 2 and 3 force index 6, which excludes (b).
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law excludes (e) and (f).
+- atom: grp.zoo.v4
+  capability: read
+  reason: The example for (c).
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The example for (d) is in S_3.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The example for (d) is in S_3.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The example for (a) is a product of two copies of Z/3.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The example for (a) is a direct product.
+prerequisite_assessment:
+  assessor: Fable

@@ -14,11 +14,11 @@ details:
   cue: 'The order is asked of a group given as the symmetries of something: a solid, a vector space, a
     set of points.'
   instances:
-  - grp.actions.orbit-stabiliser
+  - grp.actions.orbit-stabiliser-finite-count
   - grp.linear.order-of-gl
   - grp.zoo.s4
   - grp.zoo.a5
-  - grp.linear.finite-subgroups-of-so3
+  - x.grp.actions.orbit-stabiliser.03.solution
   near:
   - tech.fibres-are-cosets
   - tech.count-by-successive-choices
@@ -39,6 +39,14 @@ relations:
 - relation: catalogue-instance
   target: grp.zoo.s4
   reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.actions.orbit-stabiliser-finite-count
+  reason: 'The move applies this count: the order of the group is the size of one orbit times the order
+    of a point stabiliser.'
+- relation: catalogue-instance
+  target: x.grp.actions.orbit-stabiliser.03.solution
+  reason: Step order finds the 60 rotations of the dodecahedron from an orbit of 12 faces and a face stabiliser
+    of order 5.
 - relation: confusable-with
   target: tech.count-by-successive-choices
   reason: The technique catalogue identifies these moves as easily confused.

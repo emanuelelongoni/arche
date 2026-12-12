@@ -24,3 +24,9 @@ annotations:
   - This is part 3 of [[grp.cosets.conjugate-subgroup]]. Defining a map on cosets as a map on subsets,
     so that no well-definedness check is needed, is also how the bijection between left and right cosets
     is built in [[grp.cosets.left-right-bijection]].
+requires:
+- atom: grp.cosets.conjugate-of-coset
+  capability: apply
+  reason: Conjugation sends left cosets of H to left cosets of K, which justifies line B.
+prerequisite_assessment:
+  assessor: Fable

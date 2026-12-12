@@ -1,0 +1,52 @@
+id: grp.nilpotent.quotient-by-fitting-embeds
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (a finite solvable group acts on its Fitting subgroup with kernel $Z(F)$).** Let $G$ be a finite solvable group and $F = F(G)$. For $g \in G$ let $\gamma_g$ be the automorphism $x \mapsto g x g^{-1}$ of $F$.
+
+  1. The map $\gamma \colon G \to \operatorname{Aut}(F)$, $g \mapsto \gamma_g$, is a homomorphism with kernel $Z(F)$. So $G/Z(F)$ is isomorphic to a subgroup of $\operatorname{Aut}(F)$.
+  2. $\gamma_g$ is an inner automorphism of $F$ if and only if $g \in F$. So the composite of $\gamma$ with the projection $\operatorname{Aut}(F) \to \operatorname{Out}(F)$ ([[grp.homs.outer-automorphism-group]]) has kernel $F$, and $G/F$ is isomorphic to a subgroup of $\operatorname{Out}(F)$.
+  3. $|G|$ divides $|Z(F)| \cdot |\operatorname{Aut}(F)| = |F| \cdot |\operatorname{Out}(F)|$. In particular $|G| \le |Z(F)| \cdot |\operatorname{Aut}(F)|$.
+
+  So the order of a finite solvable group is bounded in terms of its Fitting subgroup alone. The bound can be attained: for $G = S_4$, $F = V_4$ ([[grp.nilpotent.eg-fitting-subgroups-of-s4-and-d6]]), $Z(F) = F$ has order $4$ and $\operatorname{Aut}(V_4) \cong S_3$ has order $6$ ([[grp.homs.aut-of-v4]]), and $|S_4| = 24 = 4 \cdot 6$.
+
+  Solvability enters only through $C_G(F) \le F$ ([[grp.nilpotent.fitting-self-centralising]]); all three parts hold for every finite group $G$ with $C_G(F(G)) \le F(G)$. For $A_5$, where $F = 1$, they all fail ([[grp.nilpotent.false-fitting-self-centralising-in-general]]).
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FittingActions.lean
+  declaration: Arche.Lessons.Nilpotent.FittingActions.conjugationActionOnF
+  scope: 'Parts 1 to 3 for a finite solvable group G: the kernel of the conjugation homomorphism G → Aut(F) is C_G(F) = Z(F) and G/Z(F) embeds in Aut(F); conjugation by g is an inner automorphism of F exactly when g lies in F, the composite G → Out(F) has kernel F and G/F embeds in Out(F); |G| divides |Z(F)|·|Aut(F)|, which equals |F|·|Out(F)|, and |G| is at most that number. Aut(F) is Mathlib''s MulAut and Out(F) its quotient by the range of MulAut.conj. The examples, and any remark on weaker hypotheses, are outside the certificate; the replay checks the examples.'
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 579
+  last: 579
+references:
+- grp.homs.aut-of-v4
+- grp.homs.outer-automorphism-group
+- grp.nilpotent.eg-fitting-subgroups-of-s4-and-d6
+- grp.nilpotent.false-fitting-self-centralising-in-general
+- grp.nilpotent.fitting-self-centralising
+requires:
+- atom: grp.nilpotent.fitting-subgroup-definition
+  capability: read
+  reason: Gives the meaning of F(G).
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The hypothesis on G is solvability.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Part 2 asks when conjugation by g is an inner automorphism of F.
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: Part 2 embeds G/F in Out(F).
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion names the centre Z(F) of the Fitting subgroup.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The conclusion maps into the automorphism group Aut(F).
+prerequisite_assessment:
+  assessor: Fable
+evidence_assessment:
+  value: certified
+  assessor: Astra

@@ -13,3 +13,15 @@ source:
 refutes: grp.cosets.false-normal-means-elementwise-commuting
 references:
 - grp.cosets.move-past-normal
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A_n is normal of index 2 in S_n.
+prerequisite_assessment:
+  assessor: Fable

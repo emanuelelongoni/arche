@@ -16,3 +16,15 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups are multiples of an integer.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The sum H + K is the product set written additively.
+- atom: grp.cosets.index
+  capability: read
+  reason: The index of the intersection in H is asked for.
+prerequisite_assessment:
+  assessor: Fable

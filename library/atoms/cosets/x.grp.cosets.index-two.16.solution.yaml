@@ -42,3 +42,18 @@ annotations:
   - The same translation action proves Cayley's theorem ([[grp.permutations.cayley]]) and Lagrange's theorem
     ([[grp.cosets.lagrange.proof-free-action]]). The case $m = p$ prime is the first step in the study
     of groups of order $2p$ ([[grp.classification.order-2p]]).
+requires:
+- atom: x.grp.cosets.index-two.15.solution
+  capability: apply
+  reason: A group of even order has an element of order 2, by the pairing of Exercise 15(c).
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Left multiplication gives a homomorphism into a symmetric group.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign is a homomorphism to {1, -1}.
+- atom: grp.cosets.index-two-parity
+  capability: apply
+  reason: 'Part 5: the kernel of a homomorphism onto {1, -1} has index 2.'
+prerequisite_assessment:
+  assessor: Fable

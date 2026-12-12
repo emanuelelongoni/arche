@@ -33,3 +33,18 @@ annotations:
   - The same bound by two centralisers gives the centres in [[grp.cosets.eg-centres-of-small-groups]]
     and [[grp.cosets.eg-centre-of-dn]]; for every $n \ge 3$ the centre of $S_n$ is found in Exercise 19
     by another route.
+requires:
+- atom: grp.cosets.centre-from-generators
+  capability: apply
+  reason: 'Part 1: the centre lies in the intersection of two centralisers.'
+- atom: grp.cosets.eg-classes-of-small-groups
+  capability: apply
+  reason: The class of a 3-cycle in A_4 has four elements.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The order of a centraliser is the order of the group over the size of the class.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The classes of a transposition and of a 4-cycle in S_4.
+prerequisite_assessment:
+  assessor: Fable

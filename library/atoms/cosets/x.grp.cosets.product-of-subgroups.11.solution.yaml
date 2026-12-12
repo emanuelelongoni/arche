@@ -25,3 +25,12 @@ annotations:
     $|G|/2$ elements, and a subgroup with more than half the elements is the whole group by [[grp.cosets.lagrange]].
     The useful forms for subgroups are [[grp.cosets.intersection-lower-bound]] and [[grp.cosets.factorisation-criterion]],
     which compare $|H| \cdot |K|$, not $|H| + |K|$, with $|G|$.'
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness for (b) is A_3 inside S_3.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness for (b) is A_3 inside S_3.
+prerequisite_assessment:
+  assessor: Fable

@@ -13,3 +13,15 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The order of the centre is asked for.
+- atom: grp.zoo.a4
+  capability: read
+  reason: One of the three groups.
+- atom: grp.zoo.dn
+  capability: read
+  reason: One of the three groups is D_5.
+prerequisite_assessment:
+  assessor: Fable

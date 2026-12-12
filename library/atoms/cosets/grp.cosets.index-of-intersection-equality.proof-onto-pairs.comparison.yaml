@@ -25,3 +25,12 @@ references:
 - grp.cosets.false-index-of-intersection-divides-product
 - grp.cosets.index-of-intersection-divides
 - grp.cosets.poincare-several-subgroups
+requires:
+- atom: grp.cosets.index-of-intersection-equality.proof-tower
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.index-of-intersection-equality.proof-onto-pairs
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

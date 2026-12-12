@@ -1,0 +1,106 @@
+id: grp.linear.symmetry-groups-of-the-solids.proof-split-off-minus-one-or-act-on-the-vertices
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* In dimension $3$ the matrix $-I$ has determinant $-1$ and commutes with everything. If a solid is mapped to itself by $-I$, multiplying by $-I$ pairs each symmetry of determinant $-1$ with a rotation, and the symmetry group splits as rotations times $\lbrace I, -I \rbrace$. The tetrahedron is not mapped to itself by $-I$; there the symmetries are found by letting them permute the four vertices.
+
+  The proof has five steps. Step `split` carries parts 1 to 3; step `tetrahedron` is the core of part 4.
+
+  *Step `split`: part 1.* Let $X = -X$, meaning $-x \in X$ for every $x \in X$. Then $-I$ maps $X$ onto itself and $-I \in O(3)$, so $-I \in \mathrm{Sym}(X)$. Write $H = \mathrm{Rot}(X)$ and $K = \lbrace I, -I \rbrace$, subgroups of $\mathrm{Sym}(X)$. The three conditions of [[grp.products.direct-factor]] hold:
+
+  - $H$ is the kernel of the homomorphism $\det : \mathrm{Sym}(X) \to \lbrace 1, -1 \rbrace$, so it is normal. $K$ is normal because $-I$ commutes with every matrix.
+  - $H \cap K = \lbrace I \rbrace$, because $\det(-I) = (-1)^3 = -1$, so $-I \notin H$.
+  - $HK = \mathrm{Sym}(X)$. Let $g \in \mathrm{Sym}(X)$. If $\det g = 1$, then $g \in H$. If $\det g = -1$, then $-g = (-I)g$ lies in $\mathrm{Sym}(X)$ and $\det(-g) = (-1)^3 \det g = 1$, so $-g \in H$ and $g = (-g)(-I) \in HK$.
+
+  So $\mathrm{Sym}(X)$ is the internal direct product of $H$ and $K$. By [[grp.products.internal-direct-product]], $(a, b) \mapsto ab$ is an isomorphism $H \times K \to \mathrm{Sym}(X)$, and $K$ is cyclic of order $2$. In particular $\mathrm{Sym}(X) = H \cup (-H)$, where $-H = \lbrace -a : a \in H \rbrace$, and $|\mathrm{Sym}(X)| = 2|H|$ when $H$ is finite.
+
+  *Step `cube`: part 2.* A matrix $g \in O(3)$ maps $\lbrace \pm e_1, \pm e_2, \pm e_3 \rbrace$ onto itself exactly when each column $g e_i$ is some $\pm e_j$, that is (the indices $j$ are different: if two columns were $\pm$ the same $e_j$ they would be linearly dependent, and $g$ is invertible) when $g$ is a signed permutation matrix. So $\mathrm{Sym}(\mathsf{O})$ is the set $W$ of signed permutation matrices, which are orthogonal. There are $3! \cdot 2^3 = 48$ of them: choose the permutation of the three axes and then three signs. By step `split` with $X = \mathsf{O}$, $W = H \cup (-H)$ with $H = \mathrm{Rot}(\mathsf{O})$. Since $\mathsf{C} = -\mathsf{C}$ and $\mathrm{Rot}(\mathsf{C}) = \mathrm{Rot}(\mathsf{O}) = H$ (part 2 of [[grp.linear.rotation-groups-of-the-solids]]), step `split` with $X = \mathsf{C}$ gives $\mathrm{Sym}(\mathsf{C}) = H \cup (-H) = W$ as well. Finally $H \cong S_4$, so $W \cong S_4 \times C_2$.
+
+  *Step `icosahedron`: part 3.* $\mathsf{I} = -\mathsf{I}$ and $\mathsf{D} = -\mathsf{D}$, because both sets are defined with all choices of signs. Put $H = \mathrm{Rot}(\mathsf{I}) = \mathrm{Rot}(\mathsf{D})$, of order $60$ and isomorphic to $A_5$ (part 3 of the theorem on the rotation groups). By step `split`, $\mathrm{Sym}(\mathsf{I}) = H \cup (-H) = \mathrm{Sym}(\mathsf{D})$, of order $120$, isomorphic to $A_5 \times C_2$.
+
+  *Step `tetrahedron` (the core step): part 4.* Write $v_1 = (1,1,1)$, $v_2 = (1,-1,-1)$, $v_3 = (-1,1,-1)$, $v_4 = (-1,-1,1)$ for the points of $\mathsf{T}$. Then $v_i \cdot v_i = 3$ and $v_i \cdot v_j = -1$ for $i \ne j$.
+
+  First, $-I \notin \mathrm{Sym}(\mathsf{T})$: $-v_1 = (-1,-1,-1)$ is not in $\mathsf{T}$. So step `split` does not apply.
+
+  For $g \in \mathrm{Sym}(\mathsf{T})$ let $\pi(g)$ be the permutation of $\lbrace 1, 2, 3, 4 \rbrace$ with $g v_i = v_{\pi(g)(i)}$. Then $\pi(gg') = \pi(g)\pi(g')$, so $\pi : \mathrm{Sym}(\mathsf{T}) \to S_4$ is a homomorphism. It is injective: $v_1, v_2, v_3$ form a basis of $\mathbb{R}^3$ (the matrix with these rows has determinant $4$), and a linear map that fixes a basis is the identity.
+
+  It is surjective. Let $i \ne j$ and let $s_{ij}$ be the reflection in the plane perpendicular to $v_i - v_j$ ([[grp.linear.reflection-in-a-hyperplane]]). It lies in $O(3)$ and has determinant $-1$ (part 2 there). The vectors $v_i$ and $v_j$ have the same length, so $s_{ij}$ exchanges them (part 4 there). For $k \ne i, j$, $v_k \cdot (v_i - v_j) = -1 + 1 = 0$, so $s_{ij}$ fixes $v_k$ (part 1 there). Hence $s_{ij} \in \mathrm{Sym}(\mathsf{T})$ and $\pi(s_{ij})$ is the transposition $(i\,j)$. The transpositions generate $S_4$ ([[grp.permutations.generators-of-sn]]), and the image of $\pi$ is a subgroup containing them, so $\pi$ is onto. So $\pi$ is an isomorphism, $|\mathrm{Sym}(\mathsf{T})| = 24$, and each permutation of the vertices is made by exactly one symmetry.
+
+  The determinant is the sign. Both $g \mapsto \det g$ and $g \mapsto \mathrm{sgn}(\pi(g))$ are homomorphisms from $\mathrm{Sym}(\mathsf{T})$ to $\lbrace 1, -1 \rbrace$. They agree on each $s_{ij}$, where both are $-1$. The reflections $s_{ij}$ generate $\mathrm{Sym}(\mathsf{T})$, because their images generate $S_4$ and $\pi$ is an isomorphism. Two homomorphisms that agree on a generating set are equal. So $\det g = \mathrm{sgn}(\pi(g))$ for all $g$.
+
+  Hence the elements of determinant $-1$ correspond to the $12$ odd permutations of four objects: the $6$ transpositions, which are made by the reflections $s_{ij}$, and the $6$ cycles of length $4$, of order $4$ ([[grp.zoo.s4-cycle-types]]).
+
+  *Step `index-two`: the last remark.* If $g \in \mathrm{Sym}(\mathsf{T})$, then $g$ maps $\mathsf{T}$ to itself and, being linear, $-\mathsf{T}$ to itself; so it maps $\mathsf{C} = \mathsf{T} \cup -\mathsf{T}$ to itself. So $\mathrm{Sym}(\mathsf{T}) \le \mathrm{Sym}(\mathsf{C})$, of index $48/24 = 2$, and it is not $\mathrm{Rot}(\mathsf{C})$ because it contains reflections.
+
+  *Where the hypotheses were used.* The dimension $3$ is odd, which makes $\det(-I) = -1$ in step `split`; in even dimension $-I$ is a rotation and the splitting fails. The hypothesis $X = -X$ puts $-I$ in the symmetry group; the tetrahedron shows that it cannot be dropped. The splitting itself does not need $X$ to be finite; finiteness of the rotation group is used only to write the order as $2\,|\mathrm{Rot}(X)|$. In step `tetrahedron` the equal dot products $v_i \cdot v_j = -1$ are what make every transposition of two vertices a reflection. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 707
+  last: 707
+proves: grp.linear.symmetry-groups-of-the-solids
+scope_review: reconciled
+references:
+- grp.linear.reflection-in-a-hyperplane
+- grp.linear.rotation-groups-of-the-solids
+- grp.permutations.generators-of-sn
+- grp.products.direct-factor
+- grp.products.internal-direct-product
+- grp.zoo.s4-cycle-types
+steps:
+- id: split
+  output: If X = -X, the symmetry group of X is the internal direct product of its rotation group and {I, -I}, because -I has determinant -1 and is central.
+- id: cube
+  output: The symmetries of the octahedron are the 48 signed permutation matrices, and the cube has the same symmetries because it has the same rotations.
+  after:
+  - split
+- id: icosahedron
+  output: The icosahedron and the dodecahedron have the same symmetry group, of order 120, isomorphic to A₅ × C₂.
+  after:
+  - split
+- id: tetrahedron
+  output: The symmetries of the tetrahedron make each permutation of the vertices exactly once, the reflections make the transpositions, and the determinant is the sign; -I is not a symmetry.
+  technique: tech.identify-by-a-faithful-action-and-order
+- id: index-two
+  output: The symmetry group of the tetrahedron is a subgroup of index 2 of that of the cube, different from the rotation group of the cube.
+  after:
+  - cube
+  - tetrahedron
+requires:
+- atom: grp.linear.rotation-groups-of-the-solids
+  capability: apply
+  reason: Parts 2 and 3 give the rotation groups of the cube and the octahedron, and of the icosahedron and the dodecahedron, with their orders and isomorphism types.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The three conditions of the definition of an internal direct product are checked for the rotation group and the group generated by -I.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: An internal direct product of two subgroups is isomorphic to their direct product by multiplication.
+- atom: grp.linear.reflection-in-a-hyperplane
+  capability: apply
+  reason: Parts 1, 2 and 4 give a reflection of determinant -1 exchanging two vertices of the tetrahedron and fixing the other two.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The transpositions generate the symmetric group, so the action on the vertices is onto.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: The odd permutations of four objects are the six transpositions and the six 4-cycles.
+- atom: grp.linear.orthogonal-group
+  capability: apply
+  reason: The determinant of an orthogonal matrix is 1 or -1 and the determinant is a homomorphism; steps split and tetrahedron use both.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign is a homomorphism with value -1 on every transposition, which the tetrahedron step compares with the determinant.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The determinant and the sign agree on the reflections, which generate the symmetry group of the tetrahedron, so they agree everywhere.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The isomorphism with S_4 carries the orders of the elements, used to describe the improper symmetries of the tetrahedron.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/SymmetryGroupsOfSolids.lean
+  declaration: Arche.Lessons.Linear.SymmetryGroupsOfSolids.symmetryGroupsOfSolids
+  scope: >-
+    The theorem treats the five steps of the proof in order. split: splitStep proves that both factors are normal, meet trivially and multiply to the whole group, the multiplication isomorphism, that the inversion factor has order two, the union of the rotations and their negatives, and the formula for the order. cube: signedCount characterises the signed columns and counts the 48 choices, then the splitting and the imported cubeStep are applied. icosahedron: the imported equality of the two rotation groups and the splitting for both sets. tetrahedron (the core step): tetraStep, faithful, reflection and exchange build the action on the vertices, prove it injective, realise each transposition by a reflection, and prove surjectivity and det = sign by induction on transpositions; oddTypes and six give the two improper cycle types and their counts. index-two: the imported corners identity, the orders 48 and 24, and a reflection that exchanges two vertices of the tetrahedron: it has determinant -1, so the symmetry group of the tetrahedron is not the rotation group of the cube. All five steps are formalised, and the theorem has no hypothesis: the isomorphisms quoted from the catalogue in steps cube and icosahedron are cubeActs and icoActs of RotationGroupsOfSolids, proved in the Lean certificates of grp.zoo.s4-cube and grp.zoo.a5-icosahedron.

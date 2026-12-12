@@ -12,3 +12,12 @@ source:
   first: 267
   last: 272
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The example computes indices.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Decides when two elements lie in the same coset.
+prerequisite_assessment:
+  assessor: Fable

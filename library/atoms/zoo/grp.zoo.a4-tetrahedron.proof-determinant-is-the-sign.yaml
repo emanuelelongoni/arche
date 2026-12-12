@@ -5,15 +5,35 @@ status: draft
 body: |-
   **Proof B of the tetrahedron theorem: the determinant is the sign.**
 
-  *Idea.* Allow reflections too. Every transposition of two vertices is made by a reflection, so the orthogonal maps permuting the vertices form a copy of $S_4$, and on it the determinant and the sign are two homomorphisms to $\lbrace 1, -1 \rbrace$ that agree on the reflections. Rotations, of determinant 1, are then the even permutations.
+  *Idea.* Allow reflections too. Every exchange of two vertices is made by a reflection, so the orthogonal maps permuting the vertices form a copy of all of $S_4$. On this larger group there are two homomorphisms to $\lbrace 1, -1 \rbrace$: the determinant of the map, and the sign of the permutation it makes. They agree on the reflections, which generate the group, so they agree everywhere. The rotations, of determinant $1$, are then exactly the maps that make even permutations.
 
-  Let $\widehat T$ be the set of orthogonal linear maps of $\mathbb R^3$, of either determinant, that permute $v_1, \dots, v_4$. It is a group, $T$ is the subset of elements of determinant 1 (a subgroup, the kernel of the determinant on $\widehat T$), and $\rho$ is defined on $\widehat T$ by the same rule; as in Proof A, $\rho$ is an injective homomorphism, because $v_1, v_2, v_3$ form a basis.
+  *Notation.* The vertices are $v_1 = (1,1,1)$, $v_2 = (1,-1,-1)$, $v_3 = (-1,1,-1)$, $v_4 = (-1,-1,1)$, and $x \cdot y$ is the dot product. A linear map $g$ is orthogonal when $g(x) \cdot g(y) = x \cdot y$ for all $x, y$. An orthogonal map has determinant $1$ or $-1$: its matrix $A$ satisfies $A^{\mathsf T} A = I$, so $(\det A)^2 = 1$. Let $\widehat T$ be the set of orthogonal linear maps of $\mathbb R^3$, of either determinant, that permute $v_1, \dots, v_4$. For $g \in \widehat T$ let $\rho(g)$ be the permutation of the indices with $g(v_i) = v_{\rho(g)(i)}$, as in the theorem. Write $\operatorname{sgn}$ for the sign of a permutation ([[grp.permutations.sign]]) and $(i\,j)$ for the transposition exchanging $i$ and $j$.
 
-  *Reflections.* Distinct vertices satisfy $v_i \cdot v_j = -1$, and $v_i \cdot v_i = 3$. For $i \ne j$ put $w = v_i - v_j$, so $w \cdot w = 3 + 3 + 2 = 8$, and let $s_{ij}$ be the reflection $s_{ij}(u) = u - \tfrac{2 (u \cdot w)}{w \cdot w} w$ in the plane through $O$ orthogonal to $w$. It is orthogonal with determinant $-1$ (it fixes that plane and negates $w$). Since $v_i \cdot w = 3 + 1 = 4$, $s_{ij}(v_i) = v_i - w = v_j$, and likewise $s_{ij}(v_j) = v_i$. For $k \ne i, j$, $v_k \cdot w = -1 - (-1) = 0$, so $s_{ij}(v_k) = v_k$. So $s_{ij} \in \widehat T$ and $\rho(s_{ij})$ is the transposition $(i\,j)$.
+  The proof has five steps. Step `det-sign` is the core step.
 
-  *$\rho$ is an isomorphism onto $S_4$.* The transpositions generate $S_4$, and they all lie in the image, so $\rho(\widehat T) = S_4$. With injectivity, $\rho : \widehat T \to S_4$ is an isomorphism, and the reflections $s_{ij}$ generate $\widehat T$.
+  *Step `full-group`: $\widehat T$ is a group, $\rho$ is an injective homomorphism on it, and $T$ is the kernel of the determinant.* Composites and inverses of orthogonal maps permuting the vertices are again such maps, so $\widehat T$ is a group. As the vertices are four different points and each $g$ is injective, $\rho(g)$ is a permutation, and $gh(v_i) = g(v_{\rho(h)(i)}) = v_{\rho(g)(\rho(h)(i))}$ gives $\rho(gh) = \rho(g)\rho(h)$. The matrix with rows $v_1, v_2, v_3$ has determinant $4$, so $v_1, v_2, v_3$ form a basis; two elements of $\widehat T$ that make the same permutation agree on this basis and are equal. So $\rho : \widehat T \to S_4$ is an injective homomorphism. The determinant is a homomorphism $\widehat T \to \lbrace 1, -1 \rbrace$, and $T$ is the set of elements of $\widehat T$ of determinant $1$, its kernel. So $T$ is a subgroup of $\widehat T$, and the $\rho$ of the theorem is the restriction of this $\rho$ to $T$.
 
-  *Determinant and sign.* The maps $g \mapsto \det g$ and $g \mapsto \operatorname{sgn} \rho(g)$ are homomorphisms from $\widehat T$ to $\lbrace 1, -1 \rbrace$. They agree on each $s_{ij}$: both give $-1$. The elements on which two homomorphisms agree form a subgroup, and it contains a generating set, so the two agree on all of $\widehat T$ ([[tech.check-on-generators]]). Hence $g \in T$, that is $\det g = 1$, exactly when $\rho(g)$ is even, and $\rho$ maps $T$ onto $A_4$. As $\rho$ is injective, it is an isomorphism from $T$ onto $A_4$, and $|T| = 12$. The twelve rotations of Case 2 are orthogonal, have determinant 1 and permute the vertices, so they lie in $T$; they make twelve different permutations of the vertices, so they are twelve different maps, and so they are all of $T$. $\blacksquare$
+  *Step `reflections`: each transposition is made by a reflection in $\widehat T$.* Two different vertices satisfy $v_i \cdot v_j = -1$, and $v_i \cdot v_i = 3$; for instance $v_1 \cdot v_2 = 1 - 1 - 1$. Fix $i \ne j$ and put $w = v_i - v_j$, so $w \cdot w = 3 + 3 + 2 = 8$. Let
+
+  $$s_{ij}(u) = u - \frac{2 (u \cdot w)}{w \cdot w}\, w = u - \frac{u \cdot w}{4}\, w ,$$
+
+  the reflection in the plane through $O$ orthogonal to $w$. It is linear. It is orthogonal: expanding,
+
+  $$s_{ij}(u) \cdot s_{ij}(u') = u \cdot u' - 2\,\frac{(u \cdot w)(u' \cdot w)}{4} + \frac{(u \cdot w)(u' \cdot w)}{16}\,(w \cdot w) = u \cdot u' .$$
+
+  Its determinant is $-1$: it sends $w$ to $w - 2w = -w$ and fixes the vectors orthogonal to $w$, so in a basis made of $w$ and two vectors orthogonal to $w$ its matrix is diagonal with entries $-1, 1, 1$. Now compute it on the vertices. $v_i \cdot w = 3 + 1 = 4$, so $s_{ij}(v_i) = v_i - w = v_j$. $v_j \cdot w = -1 - 3 = -4$, so $s_{ij}(v_j) = v_j + w = v_i$. For $k \ne i, j$, $v_k \cdot w = -1 + 1 = 0$, so $s_{ij}(v_k) = v_k$. Hence $s_{ij} \in \widehat T$, $\rho(s_{ij}) = (i\,j)$ and $\det s_{ij} = -1$.
+
+  *Step `onto`: $\rho$ is an isomorphism from $\widehat T$ onto $S_4$.* The image of $\rho$ is a subgroup of $S_4$ containing every transposition. The transpositions generate $S_4$ ([[grp.permutations.generators-of-sn]]), so the image is $S_4$. With step `full-group`, $\rho : \widehat T \to S_4$ is an isomorphism. It follows that the reflections $s_{ij}$ generate $\widehat T$: an isomorphism carries a generating set of $S_4$ back to a generating set of $\widehat T$.
+
+  *Step `det-sign` (the core step): $\det g = \operatorname{sgn} \rho(g)$ for every $g \in \widehat T$.* The two maps
+
+  $$g \mapsto \det g \qquad\text{and}\qquad g \mapsto \operatorname{sgn} \rho(g)$$
+
+  are homomorphisms from $\widehat T$ to $\lbrace 1, -1 \rbrace$: the first because the determinant of a composite is the product of the determinants, the second because $\rho$ and $\operatorname{sgn}$ are homomorphisms. We do not compare them on all $24$ elements. Let $E$ be the set of $g \in \widehat T$ on which they take the same value. Then $E$ is a subgroup of $\widehat T$: it contains $e$, and if both maps agree on $g$ and on $h$, they agree on $gh$ and on $g^{-1}$, because both are homomorphisms. And $E$ contains each $s_{ij}$: by step `reflections` $\det s_{ij} = -1$, and $\operatorname{sgn} \rho(s_{ij}) = \operatorname{sgn}(i\,j) = -1$, as a transposition is odd. A subgroup containing a generating set is the whole group, so $E = \widehat T$ by step `onto`. This is [[tech.check-on-generators]], in the form of [[grp.homs.determined-on-generators]]: two homomorphisms that agree on generators are equal.
+
+  *Step `rotations`: $\rho$ maps $T$ isomorphically onto $A_4$.* Let $g \in \widehat T$. By step `det-sign`, $g \in T$, that is $\det g = 1$, exactly when $\rho(g)$ is even, that is $\rho(g) \in A_4$. As $\rho$ maps $\widehat T$ onto $S_4$, it maps $T$ onto $A_4$, and it is injective. So $\rho$ restricts to an isomorphism from $T$ onto $A_4$, and $|T| = 12$. The twelve rotations of Case 2 are orthogonal, have determinant $1$ and permute the vertices, so they lie in $T$; they make twelve different permutations of the vertices, so they are twelve different maps, and so they are all of $T$. $\blacksquare$
+
+  *Where the hypotheses were used.* That the maps permute the vertices defines $\rho$, and linearity makes $\rho$ injective (step `full-group`). Orthogonality is part of the definition of $\widehat T$; it makes the determinant take only the values $\pm 1$ on $\widehat T$, and step `reflections` checks it for each $s_{ij}$. The condition $\det g = 1$ is used only at the end, where it singles out the even permutations.
 source:
   path: lessons/groups/zoo/09-alternating-group-a4.md
   first: 401
@@ -35,13 +55,49 @@ references:
 - grp.permutations.generators-of-sn
 - grp.permutations.sign
 - tech.check-on-generators
+- grp.homs.determined-on-generators
 annotations:
   uses_note:
   - '[[grp.permutations.sign]], [[grp.permutations.alternating-group]], and that the transpositions generate
     $S_4$ ([[grp.permutations.generators-of-sn]]).'
   packaging:
   - Direct.
+steps:
+- id: full-group
+  output: The orthogonal maps permuting the vertices form a group on which ρ is an injective homomorphism to S₄, and T is the kernel of the determinant on it.
+- id: reflections
+  output: For i ≠ j the reflection in the plane orthogonal to vᵢ − vⱼ exchanges vᵢ and vⱼ, fixes the other two vertices and has determinant −1.
+- id: onto
+  output: The image of ρ contains every transposition, so ρ is an isomorphism onto S₄ and the reflections generate the group.
+  after:
+  - full-group
+  - reflections
+- id: det-sign
+  output: The determinant and the sign of the permutation are homomorphisms that agree on the reflections, so they agree on the whole group.
+  technique: tech.check-on-generators
+  after:
+  - onto
+- id: rotations
+  output: An element has determinant 1 exactly when its permutation is even, so ρ maps T isomorphically onto A₄.
+  after:
+  - det-sign
 requires:
 - atom: grp.permutations.sign
   capability: apply
-  reason: The determinant of a symmetry agrees with permutation sign after checking transpositions.
+  reason: The sign is a homomorphism with value −1 on every transposition; it is compared with the determinant.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The transpositions generate S₄, so the action of the full symmetry group on the vertices is onto.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The determinant and the sign of the permutation agree on the reflections, which generate, so they agree everywhere.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A₄ is the set of even permutations, which the last step identifies with the image of the rotations.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Zoo/TetrahedronDeterminantIsSign.lean
+  declaration: Arche.Lessons.Zoo.TetrahedronDeterminantIsSign.determinantIsTheSign
+  scope: >-
+    The theorem treats the five steps in order, for the displayed coordinates. The larger group is Sym tetra of SymmetryGroupsOfSolids, the stabiliser of the four vertices in Mathlib's orthogonal group of real 3 by 3 matrices. full-group: the injective homomorphism to the permutations of the labels is the lemma faithful of SymmetryGroupsOfSolids, proved there by the same argument on a basis of vertices; determinant is the determinant as a homomorphism to the units of the real numbers, and kernel and identify give the rotations as its kernel. reflections: exchange, gram and reflection of SymmetryGroupsOfSolids give, for i different from j, the reflection in the plane orthogonal to v_i - v_j, its determinant -1 and its values on the vertices; the determinant is computed from the matrix, where the prose reads it off a basis adapted to the plane. onto: hits and surj, with grp.permutations.generators-of-sn quoted as Mathlib's Equiv.Perm.closure_isSwap; generate carries the generating set back through the isomorphism. det-sign (the core step): parity is the sign of the permutation, agree compares the two homomorphisms on the reflections, and detSign concludes by Homomorphisms.MapsFromCyclic.equalOnGenerators, the certificate of grp.homs.determined-on-generators, which is the subgroup-of-agreement argument of the prose. rotations: even, restricted, actionOn and size give the isomorphism of Rot tetra with the alternating group and the order 12; different shows that the twelve products of Case 2 make twelve different permutations, so they are all of the group. All five steps are formalised. The description of the twelve products by axes and angles is not formalised.

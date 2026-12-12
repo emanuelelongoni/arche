@@ -15,3 +15,19 @@ source:
   last: 151
 references:
 - grp.cosets.false-even-order-has-index-two
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The statement bounds the index of a proper subgroup from below.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/IndexTwoLargestProper.lean
+  declaration: Arche.Lessons.Cosets.Statements.IndexTwoLargestProper.indexTwoLargestProper
+  scope: For every proper subgroup, the cardinality of the left-coset quotient, including infinite cardinality,
+    is at least two. For a finite ambient group, the bound is stated as twice the subgroup order at most
+    the group order, with equality equivalent to Subgroup.index = 2. When an index-two subgroup exists,
+    a proper subgroup has index two exactly when its order is at least that of every proper subgroup.
+evidence_assessment:
+  value: certified
+  assessor: Sol

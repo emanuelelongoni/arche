@@ -18,3 +18,18 @@ references:
 - grp.cosets.abelian-all-normal
 - grp.cosets.quotient-of-cyclic
 - grp.zoo.q-and-q-mod-z
+requires:
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The groups are abelian, so every subgroup is normal.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: Z/nZ is cyclic of order n.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The example computes orders of cosets.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: Q is called torsion-free and Q/Z periodic.
+prerequisite_assessment:
+  assessor: Fable

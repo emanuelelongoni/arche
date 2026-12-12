@@ -1,0 +1,31 @@
+{
+  "path": "library/evidence/replays/grp.pgroups.order-16-without-element-of-order-8.sage.py",
+  "sha256": "464be3b2a547091ecb92f9e4aa56f300d32f52c8e1c45765c1a94ec9fc6b5e72",
+  "exit": 0,
+  "output_lines": 14,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=build/dot_sage sage -python library/evidence/replays/grp.pgroups.order-16-without-element-of-order-8.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "grp.pgroups.order-16-without-element-of-order-8",
+    "grp.pgroups.order-16-without-element-of-order-8.proof-act-on-an-abelian-subgroup-of-index-2"
+  ],
+  "scope": "The count of groups of order 16 is taken from GAP's Small Groups library. This tests the case analysis on those groups, not an independent classification. Compares all five eligible identifiers with regular representations from the five product rules, checks all four outside-element facts and the reductions for all 15 abelian subgroups of order 8 and all 120 (G,A,t) choices, and checks the order and IdGroup of the eight presentations E.1, E.e2, I.1, I.a2, I.b, II.1, III.1 and III.b.",
+  "output": [
+    "Sage 10.10",
+    "IdGroup=(16, 3) subgroups=3 cases=[('E.e2', 8), ('III.1', 16)]",
+    "IdGroup=(16, 4) subgroups=3 cases=[('I.b', 8), ('III.b', 16)]",
+    "IdGroup=(16, 11) subgroups=3 cases=[('E.1', 16), ('I.1', 8)]",
+    "IdGroup=(16, 12) subgroups=3 cases=[('I.a2', 24)]",
+    "IdGroup=(16, 13) subgroups=3 cases=[('II.1', 24)]",
+    "presentation E.1: order 16 IdGroup=(16, 11)",
+    "presentation E.e2: order 16 IdGroup=(16, 3)",
+    "presentation I.1: order 16 IdGroup=(16, 11)",
+    "presentation I.a2: order 16 IdGroup=(16, 12)",
+    "presentation I.b: order 16 IdGroup=(16, 4)",
+    "presentation II.1: order 16 IdGroup=(16, 13)",
+    "presentation III.1: order 16 IdGroup=(16, 3)",
+    "presentation III.b: order 16 IdGroup=(16, 4)"
+  ]
+}

@@ -21,3 +21,34 @@ relations:
   target: grp.free.fg-quotients-and-extensions
   reason: 'Part 2 here and the extension statement there are the same argument: generators of N together
     with representatives of generators of G/N generate G.'
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Hypotheses are placed on the group G/N.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 1 assumes finite index.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part 2 is about generating sets and finite generation.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: Part 3 is about periodic groups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 3 relates the orders of g, gN and a power of g.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/LiftingFromQuotient.lean
+  declaration: Arche.Lessons.Cosets.Statements.LiftingFromQuotient.liftingFromQuotient
+  scope: The finite-size formula assumes a finite subgroup and finite coset space and supplies finiteness
+    of the ambient group, both for arbitrary subgroups and for normal subgroups with the quotient group.
+    For normal subgroups, generation is expressed by subgroup closure and stated for arbitrary sets of
+    generators, which includes the finite lists in the prose, and the finite-generation implication is
+    explicit. The theorem also gives periodicity from finite element orders in the kernel and quotient
+    and states the power membership and exact order formula when the element and its coset have finite
+    order.
+evidence_assessment:
+  value: certified
+  assessor: Sol

@@ -1,0 +1,97 @@
+id: grp.products.nonabelian-order-pq-class-equation.proof-transport-from-the-affine-model
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof: carry the classes over from the group of affine maps.**
+
+  *Idea.* A non-abelian group of order $pq$ is isomorphic to a group of affine maps $x \mapsto cx + k$ of $\mathbb{Z}/q$, and the classes of that group are known. An isomorphism carries each conjugacy class onto a conjugacy class of the same size, so the list of classes, with their sizes, can be read in the affine group and carried back.
+
+  *Notation.* $R = \lbrace c \in (\mathbb{Z}/q)^\times : c^p = 1 \rbrace$ is the group of $p$-th roots of one modulo $q$, and $\mathrm{Aff}_p(q)$ is the group of the maps $f_{c,k} \colon x \mapsto cx + k$ of $\mathbb{Z}/q$ with $c \in R$ and $k \in \mathbb{Z}/q$ ([[grp.sylow.affine-group-of-order-pq]]). The map $\alpha = f_{1,1}$ is the translation $x \mapsto x + 1$. The *class* of an element $x$ of a group $H$ is its conjugacy class $\lbrace h x h^{-1} : h \in H \rbrace$ ([[grp.actions.conjugacy-class]]).
+
+  **Step 1 (the model).** By part 1 of [[grp.sylow.order-pq-structure]], $G$ has exactly one subgroup $Q$ of order $q$, and it contains every element of order $q$; every element of $Q$ other than $e$ has order $q$, because its order divides the prime $q$. As $G$ is not abelian, part 3 of that theorem gives that the number of subgroups of order $p$ is $q$ and that every element outside $Q$ has order $p$, and part 4 gives that $p$ divides $q - 1$. So $Q \setminus \lbrace e \rbrace$ is the set of elements of order $q$ and $G \setminus Q$ is the set of elements of order $p$.
+
+  Let $a$ generate $Q$, which is cyclic because its order is prime, and let $b$ be an element of $G$ outside $Q$; it has order $p$. By [[grp.sylow.nonabelian-order-pq-is-affine]] there is an isomorphism $F \colon G \to \mathrm{Aff}_p(q)$ with $F(a) = \alpha$. Since $p$ divides $q - 1$, $R$ is a subgroup of order $p$ of $(\mathbb{Z}/q)^\times$ ([[grp.sylow.roots-of-one-mod-q]]). So $\mathrm{Aff}_p(q)$ is the group $G_U$ of [[grp.products.affine-subgroup-conjugacy-classes]] with $U = R$ and $d = p$.
+
+  **Step 2 (the core step: an isomorphism carries classes onto classes of the same size).** Let $x \in G$. For every $g \in G$,
+
+  $$F(g x g^{-1}) = F(g)\, F(x)\, F(g)^{-1} ,$$
+
+  so $F$ maps each conjugate of $x$ to a conjugate of $F(x)$: the image of the class of $x$ lies in the class of $F(x)$. It is the whole class: an element of the class of $F(x)$ is $h\, F(x)\, h^{-1}$ for some $h \in \mathrm{Aff}_p(q)$, and $h = F(g)$ for some $g \in G$ because $F$ is onto, so the element is $F(g x g^{-1})$. Hence $F$ maps the class of $x$ onto the class of $F(x)$, and since $F$ is injective the two classes have the same number of elements. Every class of $\mathrm{Aff}_p(q)$ arises in this way: given a class, choose an element $y$ of it and put $x = F^{-1}(y)$; then the class is the class of $F(x)$, the image of the class of $x$. So $C \mapsto F(C)$ is a bijection from the classes of $G$ to the classes of $\mathrm{Aff}_p(q)$ that preserves the number of elements of each class.
+
+  **Step 3 (read off the classes).** By [[grp.products.affine-subgroup-conjugacy-classes]] with $d = p$, the classes of $\mathrm{Aff}_p(q)$ are: the identity; $(q - 1)/p$ classes of $p$ elements whose union is the set of translations other than the identity; and $p - 1$ classes of $q$ elements whose union is the set of maps with multiplier other than $1$. The translations are the maps $x \mapsto x + i$, that is, the powers $\alpha^i$; so they form the subgroup $\langle \alpha \rangle = \langle F(a) \rangle = F(Q)$. Hence the classes of the second kind fill $F(Q) \setminus \lbrace \mathrm{id} \rbrace$ and those of the third kind fill the complement of $F(Q)$.
+
+  Apply $F^{-1}$ and Step 2: the classes of $G$ are the identity, $(q - 1)/p$ classes of $p$ elements with union $Q \setminus \lbrace e \rbrace$, and $p - 1$ classes of $q$ elements with union $G \setminus Q$. By Step 1 these two unions are the set of elements of order $q$ and the set of elements of order $p$. The number of classes is $1 + \frac{q-1}{p} + (p - 1) = \frac{q-1}{p} + p$, and the class equation is the sum of the sizes.
+
+  **Step 4 (the centre).** An element is central exactly when it equals all its conjugates, that is, when its class has one element ([[grp.actions.conjugacy-class]]). As $p \ge 2$ and $q \ge 3$, the classes of $p$ elements and of $q$ elements have more than one element, so the only class with one element is that of the identity. So the centre of $G$ is trivial. $\blacksquare$
+
+  *The case $p = 2$.* Here $R = \lbrace 1, -1 \rbrace$. The cosets of $R$ are the pairs $\lbrace s, -s \rbrace$, which give the $(q - 1)/2$ classes $\lbrace \alpha^s, \alpha^{-s} \rbrace$, and the $q$ maps $x \mapsto -x + k$ form the one remaining class; they are the elements of order $2$.
+
+  *Where each hypothesis is used.* That $p < q$ are primes and $|G| = pq$ is used in Step 1, for the unique subgroup $Q$ of order $q$ and the orders of the elements. That $G$ is not abelian is used in Step 1, three times: for the divisibility of $q - 1$ by $p$, for the orders of the elements outside $Q$, and for the isomorphism with $\mathrm{Aff}_p(q)$, which is itself not abelian. Step 2 holds for any isomorphism of groups. In Step 4 the criterion for central elements holds in any group; the conclusion uses the class sizes $p$ and $q$ found in Step 3 and that both are greater than $1$.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 619
+  last: 619
+proves: grp.products.nonabelian-order-pq-class-equation
+scope_review: reconciled
+references:
+- grp.actions.conjugacy-class
+- grp.products.affine-subgroup-conjugacy-classes
+- grp.sylow.affine-group-of-order-pq
+- grp.sylow.nonabelian-order-pq-is-affine
+- grp.sylow.order-pq-structure
+- grp.sylow.roots-of-one-mod-q
+- tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: apply
+  reason: Step 2 uses that a class is the set of all conjugates of an element, and Step 4 that the central elements are those whose class has one element.
+- atom: grp.sylow.order-pq-structure
+  capability: apply
+  reason: Gives the unique subgroup of order q, the divisibility of q - 1 by p for a non-abelian group, and the orders of the elements inside and outside that subgroup.
+- atom: grp.sylow.nonabelian-order-pq-is-affine
+  capability: apply
+  reason: Supplies the isomorphism of the group onto the affine model that sends a generator of the subgroup of order q to the translation by 1.
+- atom: grp.sylow.affine-group-of-order-pq
+  capability: apply
+  reason: Describes the affine model as the maps with multiplier a p-th root of one and its translations as the powers of the translation by 1.
+- atom: grp.sylow.roots-of-one-mod-q
+  capability: apply
+  reason: The p-th roots of one modulo q form a subgroup of order p when p divides q - 1, so the model is one of the groups whose classes are known.
+- atom: grp.products.affine-subgroup-conjugacy-classes
+  capability: apply
+  reason: Lists the classes of the affine model with their sizes.
+steps:
+- id: model
+  inputs:
+  - a group of order pq with p < q has one subgroup Q of order q; if it is not abelian then p divides q − 1 and every element outside Q has order p
+  - a non-abelian group of order pq is isomorphic to the group of affine maps of Z/q with multiplier a p-th root of one, with a generator of Q going to the translation by 1
+  - the p-th roots of one modulo q form a subgroup of order p when p divides q − 1
+  output: An isomorphism F from G onto the group G_U of affine maps with U the group of p-th roots of one, d = p, carrying Q onto the translations.
+  technique: tech.realise-inside-a-concrete-group
+- id: transport
+  output: 'Core step: F maps the class of x onto the class of F(x), so it induces a bijection between the classes of the two groups that preserves their sizes.'
+  after:
+  - model
+- id: read-off
+  inputs:
+  - the classes of G_U and their sizes
+  - the translations are the powers of the translation by 1
+  output: The classes of G are the identity, (q − 1)/p classes of p elements filling Q without the identity, and p − 1 classes of q elements filling the complement of Q.
+  after:
+  - transport
+- id: centre
+  inputs:
+  - an element is central exactly when its class has one element
+  output: The centre of G is trivial.
+  after:
+  - read-off
+prerequisite_assessment:
+  assessor: Fable
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: Step 1 replaces the abstract group by its copy among the affine maps of Z/q ([[tech.realise-inside-a-concrete-group]]), where conjugation is computed by two formulas.
+lean:
+  path: lean/Arche/Lessons/Products/OrderPQClasses.lean
+  declaration: Arche.Lessons.Products.OrderPQClasses.transportFromTheAffineModel
+  scope: 'For primes p < q and a finite non-commutative group G of order pq, proves the whole statement by the steps of the atom, with no isomorphism assumed. Step model: the quoted results have no certificate and are proved in the file by other means than their own atoms: structurePQ gives what is used of grp.sylow.order-pq-structure (one subgroup Q of order q, normal, containing the elements of order q; the elements outside Q have order p; a complement of order p), through Mathlib''s Sylow existence, Subgroup.normal_of_index_eq_minFac_card and Subgroup.isComplement''_of_coprime, without counting the subgroups of order p; `model` gives p ∣ q − 1 and the isomorphism of grp.sylow.nonabelian-order-pq-is-affine onto the group of affine maps with multiplier a p-th root of one, carrying Q onto the translations, through Mathlib''s SemidirectProduct.mulEquivSubgroup and the conjugation action of the complement, not through the action on cosets; rootsCard is the quoted grp.sylow.roots-of-one-mod-q and translationPowers the description of the translations as the powers of the translation by 1. Step transport, the core step: `transport` proves for any isomorphism F that the image of the class of x is the class of F(x) (inclusion by multiplicativity, equality by surjectivity, equal size by injectivity) and that the classes correspond bijectively. Step read-off: Q is generated by the preimage of the translation by 1, F(Q) is the group of translations, and pullFamily carries the three families of conjugateByMultipliersAndByTranslations with d = p back to G: the identity, (q − 1)/p classes of p elements filling Q without the identity (the elements of order q) and p − 1 classes of q elements filling the complement of Q (the elements of order p), with the number of classes and the class equation. Step centre: centralSingleton (an element is central exactly when its class is a singleton) and the class sizes p and q give a trivial centre. The cases p = 2 and (3, 7) are not formalised.'

@@ -29,3 +29,15 @@ annotations:
   related_uses:
   - $D_4$ and $Q_8$ have the same class sizes but different subgroups; how they are told apart is [[grp.zoo.q8-versus-d4]].
     The two four-groups in $D_4$ that contain reflections reappear in [[grp.zoo.d4-normality-not-transitive]].
+requires:
+- atom: grp.cosets.eg-classes-of-small-groups
+  capability: apply
+  reason: The conjugacy classes of D_4.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: 'Condition 5: a subgroup is normal exactly when it is a union of classes.'
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: The conjugacy classes of Q_8.
+prerequisite_assessment:
+  assessor: Fable

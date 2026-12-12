@@ -13,3 +13,12 @@ source:
   last: 398
 references:
 - grp.cosets.cosets-characterised
+requires:
+- atom: grp.cosets.cosets-characterised
+  capability: apply
+  reason: Parts 1 and 2 are checked on the coset of odd integers.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups used are the sets nZ of multiples in the integers under addition.
+prerequisite_assessment:
+  assessor: Fable

@@ -15,3 +15,15 @@ references:
 - grp.classification.order-up-to-7
 - grp.cosets.dedekind-group
 - grp.cosets.eg-classes-of-small-groups
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: Uses the quaternion group with the elements i, j, k and their products.
+- atom: grp.cosets.eg-classes-of-small-groups
+  capability: apply
+  reason: Gives the conjugacy classes of Q_8, of which each subgroup is a union.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: 'Minimality: the list of groups of order at most 7, all abelian except S_3.'
+prerequisite_assessment:
+  assessor: Fable

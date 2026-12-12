@@ -32,3 +32,18 @@ annotations:
   - '[[tech.search-the-small-groups-first]].'
   related_uses:
   - The same search finds the witnesses of [[grp.cosets.false-same-pieces-same-group]] and [[grp.cosets.false-quotient-is-a-subgroup]].
+requires:
+- atom: grp.cosets.quotient-inherits
+  capability: apply
+  reason: 'Part 2: a quotient of an abelian group is abelian.'
+- atom: grp.cosets.false-abelian-by-abelian.witness
+  capability: apply
+  reason: S_3 with N = A_3 refutes (b).
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness for (c).
+- atom: grp.cosets.lifting-from-quotient
+  capability: apply
+  reason: 'Part 1: |G| = |N| |G/N|.'
+prerequisite_assessment:
+  assessor: Fable

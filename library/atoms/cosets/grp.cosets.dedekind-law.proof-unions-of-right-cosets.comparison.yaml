@@ -22,3 +22,12 @@ source_proof_group:
 - grp.cosets.dedekind-law.proof-unions-of-right-cosets
 references:
 - grp.cosets.false-dedekind-without-containment
+requires:
+- atom: grp.cosets.dedekind-law.proof-chase-an-element
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.dedekind-law.proof-unions-of-right-cosets
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

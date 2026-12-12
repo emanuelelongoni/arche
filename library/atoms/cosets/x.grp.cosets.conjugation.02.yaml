@@ -13,3 +13,12 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Conjugacy classes are to be listed.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The groups are dihedral, with elements r^k and r^k s.
+prerequisite_assessment:
+  assessor: Fable

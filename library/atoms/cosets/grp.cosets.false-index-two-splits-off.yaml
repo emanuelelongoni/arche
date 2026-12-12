@@ -11,3 +11,18 @@ source:
   first: 451
   last: 459
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that H has index 2.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim asks for an element of order 2 outside H.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The conclusion names the direct product of H and C_2.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion is an isomorphism.
+prerequisite_assessment:
+  assessor: Fable

@@ -15,3 +15,27 @@ references:
 - grp.cosets.normality-on-generators
 - grp.cosets.prime-order-cyclic
 - grp.foundations.commuting-coprime-orders
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The two subgroups are normal.
+- atom: grp.cosets.disjoint-normals-commute
+  capability: apply
+  reason: Normal subgroups of coprime orders commute elementwise.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Each element other than e of a group of prime order generates it.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: A product of commuting elements of coprime orders has the product order.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_8 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: In a finite group normality is tested on generators.
+prerequisite_assessment:
+  assessor: Fable

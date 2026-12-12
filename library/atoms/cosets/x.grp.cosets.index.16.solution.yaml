@@ -37,3 +37,15 @@ annotations:
     $T$ is chosen well, the elements of $R_X$ other than $e$ form a free basis of $H$; those of $R$ do
     not, since $R$ contains each of them together with its inverse ([[grp.free.nielsen-schreier]]), and
     counting them gives [[grp.free.schreier-index-formula]].
+requires:
+- atom: grp.cosets.transversal
+  capability: read
+  reason: The generators are built from a left transversal containing e.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The representative of gH differs from g by an element of H.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Every element is a product of generators and their inverses.
+prerequisite_assessment:
+  assessor: Fable

@@ -1,0 +1,34 @@
+id: grp.products.false-multiplier-order-determines-group
+kind: refuted-claim
+cluster: products
+status: draft
+body: |-
+  **False: "multipliers of the same order modulo $n$ give isomorphic groups $C_n \rtimes C_m$."**
+
+  Precisely, the claim is: let $n, m \ge 1$ and let $k, k'$ be integers with $k^m \equiv k'^m \equiv 1 \pmod n$; if $k$ and $k'$ have the same order in $(\mathbb{Z}/n)^\times$, then $C_n \rtimes_k C_m \cong C_n \rtimes_{k'} C_m$ (the semidirect products with a multiplier of [[grp.products.semidirect-product]]).
+
+  *Why it is tempting.* It is true when $n$ is prime, and whenever the units modulo $n$ form a cyclic group: there two multipliers of the same order generate the same subgroup, and one action is the other after a change of generator of $C_m$ ([[grp.products.metacyclic-equal-multiplier-subgroups]], [[grp.products.order-pq-semidirect-nonabelian-unique]]). The order of the multiplier is also the order of the image of the action, and it determines the kernel of the action, so it seems to record everything about how $C_m$ acts.
+
+  The case in which $m$ is prime is the false claim [[grp.sylow.false-same-group-for-composite-modulus]], stated there for groups given by generators and relations.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 635
+  last: 635
+references:
+- grp.products.metacyclic-equal-multiplier-subgroups
+- grp.products.order-pq-semidirect-nonabelian-unique
+- grp.products.semidirect-product
+- grp.sylow.false-same-group-for-composite-modulus
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The claim compares semidirect products of two cyclic groups given by a multiplier, in the notation defined there.
+prerequisite_assessment:
+  assessor: Fable
+relations:
+- relation: contrasts-with
+  target: grp.products.metacyclic-equal-multiplier-subgroups
+  reason: The true statement asks that the two multipliers generate the same subgroup of units, which equal orders give only when the group of units is cyclic.
+- relation: generalises
+  target: grp.sylow.false-same-group-for-composite-modulus
+  reason: With m a prime p, the multipliers t other than 1 with t^p = 1 are exactly those of order p, so that false claim is this one for a prime acting order.

@@ -21,3 +21,12 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The correspondence is between sets of left cosets.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The cosets of K considered lie in HK.
+prerequisite_assessment:
+  assessor: Fable

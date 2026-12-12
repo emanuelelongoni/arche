@@ -13,3 +13,12 @@ source:
 references:
 - grp.cosets.maximal-permutable-normal
 - grp.cosets.permutable-subgroups
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: A subgroup permutes with another when the two product sets agree.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion is that the subgroup is normal.
+prerequisite_assessment:
+  assessor: Fable

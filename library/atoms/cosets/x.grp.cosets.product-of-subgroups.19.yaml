@@ -17,3 +17,18 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.cosets.product-formula
+  capability: read
+  reason: The question asks for an analogue of the formula for |HK|.
+- atom: grp.cosets.permutable-subgroups
+  capability: read
+  reason: Part (c) assumes the subgroups permute in pairs.
+- atom: grp.zoo.v4
+  capability: read
+  reason: One of the three groups in (a).
+- atom: grp.products.direct-product
+  capability: read
+  reason: One of the three groups in (a) is a product of three copies of C_2.
+prerequisite_assessment:
+  assessor: Fable

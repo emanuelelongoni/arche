@@ -26,3 +26,18 @@ relations:
   target: grp.order.modular-lattice
   reason: Dedekind's law holds for the set products of any subgroups H ≤ L and K, while the modular law
     for joins fails in D_4 for H = <s>, K = <rs>, L = <s, r^2>, where HK ∩ L = H and (H ∨ K) ∩ L = L.
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Both identities are between products of subsets.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/DedekindLaw.lean
+  declaration: Arche.Lessons.Cosets.Statements.DedekindLaw.dedekindLaw
+  scope: In an arbitrary group, L is a subgroup, H is any subset of L, and K is any subset of the ambient
+    group. The theorem states both identities as equalities of pointwise set products and set intersections,
+    so the three-subgroup version follows by coercion.
+evidence_assessment:
+  value: certified
+  assessor: Sol

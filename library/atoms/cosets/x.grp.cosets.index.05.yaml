@@ -20,3 +20,12 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The argument is about the indices in a tower.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Steps (2) and (4) cite Lagrange's theorem.
+prerequisite_assessment:
+  assessor: Fable

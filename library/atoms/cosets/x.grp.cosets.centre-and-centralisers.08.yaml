@@ -18,3 +18,12 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Each claim compares centralisers.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (d) assumes x of finite odd order.
+prerequisite_assessment:
+  assessor: Fable

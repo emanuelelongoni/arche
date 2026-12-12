@@ -19,3 +19,15 @@ references:
 - grp.cosets.eg-centre-of-dn
 - grp.cosets.eg-centres-of-small-groups
 - grp.sylow.order-pq
+requires:
+- atom: grp.cosets.central-quotient-not-prime
+  capability: apply
+  reason: Part 3 gives a trivial centre for a non-abelian group of order pq.
+- atom: grp.cosets.eg-centres-of-small-groups
+  capability: apply
+  reason: Gives the centre of S_3 by direct computation.
+- atom: grp.cosets.eg-centre-of-dn
+  capability: apply
+  reason: Gives the centre of D_5 by direct computation.
+prerequisite_assessment:
+  assessor: Fable

@@ -14,3 +14,24 @@ source:
   first: 163
   last: 170
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The statement decides which subsets are left or right cosets.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The subgroups are written as the translates s^{-1}S and Ss^{-1}.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/CosetsCharacterised.lean
+  declaration: Arche.Lessons.Cosets.Statements.CosetsCharacterised.cosetsCharacterised
+  scope: Cosets and translates are subsets of an arbitrary group, and subgroups are identified by their
+    carriers. The declaration states the subgroup criterion for a left coset and its equality with the
+    original subgroup when the criterion holds. For any nonempty subset it gives equivalence of left coset
+    status, right coset status, and ternary closure, and for each point of a ternary-closed subset it
+    states the translated subgroups, their uniqueness across all choices of representative, the reconstruction
+    formulas, and the conjugacy identity.
+evidence_assessment:
+  value: certified
+  assessor: Sol

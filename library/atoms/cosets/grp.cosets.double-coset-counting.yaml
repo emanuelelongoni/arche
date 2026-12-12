@@ -12,3 +12,22 @@ requires:
 - atom: grp.cosets.double-coset
   reason: The summands are indexed by the distinct double cosets.
   capability: read
+- atom: grp.cosets.index
+  capability: read
+  reason: The second formula is a sum of indices.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Each summand involves the conjugate subgroup xKx^{-1}.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/DoubleCosetCounting.lean
+  declaration: Arche.Lessons.Cosets.Statements.DoubleCosetCounting.doubleCosetCounting
+  scope: The representatives form an arbitrary section of the quotient map sending an element to its double
+    coset. For finite G, its natural cardinality is the sum of |H| times |K| divided by the size of the
+    intersection of H with the representative’s conjugate of K. For finite index of K, the index is the
+    sum of the indices of those intersections inside H, with no finiteness hypothesis on G. The double-coset
+    type is finite in both cases, and all indices occurring in the sums are finite.
+evidence_assessment:
+  value: certified
+  assessor: Sol

@@ -48,3 +48,21 @@ annotations:
   related_uses:
   - '[[grp.solvable.schur-zassenhaus]], where coprimality and Dedekind''s law meet again; [[grp.sylow.order-pq]];
     Exercise 10.'
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: '|HK| divides |H||K|.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The intersection of N with HK has order dividing two coprime numbers.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Applied to K inside M = HK and N.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness for (b) is in S_3.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness for (b) is in S_3.
+prerequisite_assessment:
+  assessor: Fable

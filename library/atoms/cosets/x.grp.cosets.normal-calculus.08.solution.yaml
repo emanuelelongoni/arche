@@ -30,3 +30,12 @@ annotations:
   related_uses:
   - This is one direction of [[grp.products.internal-direct-product]]; the uniqueness step is [[grp.cosets.transversal-product]]
     in another form.
+requires:
+- atom: grp.cosets.product-fibres
+  capability: apply
+  reason: Two factorisations differ by an element of the intersection.
+- atom: grp.cosets.disjoint-normals-commute
+  capability: apply
+  reason: Normal subgroups meeting trivially commute elementwise.
+prerequisite_assessment:
+  assessor: Fable

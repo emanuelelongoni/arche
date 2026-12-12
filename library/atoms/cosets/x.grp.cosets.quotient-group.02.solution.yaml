@@ -30,3 +30,9 @@ annotations:
   related_uses:
   - The same reduction from "a power of the coset is trivial" to "a power of the element lies in the subgroup"
     proves [[grp.cosets.order-in-quotient]] and is used in [[grp.cosets.power-lands-in-finite-index]].
+requires:
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: The order of x + N is the least k with kx in N.
+prerequisite_assessment:
+  assessor: Fable

@@ -1,0 +1,36 @@
+id: grp.permutations.centraliser-of-an-in-sn
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Proposition (nothing but the identity commutes with every 3-cycle).** Let $n \ge 4$. If $g \in S_n$ commutes with every $3$-cycle of $S_n$, then $g = e$. Consequently
+
+  $$C_{S_n}(A_n) = \lbrace e \rbrace \qquad \text{and} \qquad Z(A_n) = \lbrace e \rbrace .$$
+
+  The bound on $n$ is needed. $A_3$ is abelian, and $C_{S_3}(A_3) = A_3$: it contains $A_3$, and it is not $S_3$ because $(1\,2)(1\,2\,3)(1\,2)^{-1} = (1\,3\,2)$. For $n \le 2$ the group $A_n$ is trivial and $C_{S_n}(A_n) = S_n$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+references: []
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The conclusion is about the centraliser of the subgroup A_n in S_n.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The subgroup being centralised is A_n, which contains every 3-cycle.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The second consequence is that the centre of A_n is trivial.
+relations:
+- relation: same-idea-as
+  target: grp.permutations.centre-of-sn
+  reason: Both show that a permutation other than the identity fails to commute with a short cycle chosen to move a point that the conjugate fixes; here the cycle must be even, which costs one more point.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfSn.lean
+  declaration: Arche.Lessons.Permutations.AutOfSn.alternatingCentralizer
+  scope: 'For the permutations of any finite type with at least four elements: a permutation commuting with every 3-cycle is 1, the centraliser of the alternating group is trivial, and the centre of the alternating group is trivial. The remarks on degrees 1 to 3 are outside the declaration; the replay checks them.'
+evidence_assessment:
+  value: certified
+  assessor: Sol

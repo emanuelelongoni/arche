@@ -12,3 +12,15 @@ source:
   last: 359
 refutes: grp.cosets.false-product-is-subgroup
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A set of 4 elements is not a subgroup of a group of order 6.
+prerequisite_assessment:
+  assessor: Fable

@@ -1,0 +1,31 @@
+id: grp.linear.false-even-orthogonal-groups-split.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  Take $n = 2$. The matrix $-I = \mathrm{Rot}(\pi)$ has determinant $1$, so $-I \in SO(2)$ and $SO(2) \cap \lbrace I, -I \rbrace = \lbrace I, -I \rbrace$ is not trivial. The third condition in the definition of an internal direct product ([[grp.products.direct-factor]]) fails. The second fails too: $SO(2) \lbrace I, -I \rbrace = SO(2) \ne O(2)$, since the reflection $\mathrm{Ref}(0)$ has determinant $-1$.
+
+  *No other complement repairs it.* $O(2)$ is not abelian: by rule (R3) of [[grp.linear.rotation-reflection-rules]], $\mathrm{Ref}(0)\,\mathrm{Rot}(\pi/2)\,\mathrm{Ref}(0) = \mathrm{Rot}(-\pi/2) \ne \mathrm{Rot}(\pi/2)$. But $SO(2)$ is abelian, so $SO(2) \times C_2$ is abelian. Hence $O(2)$ is not isomorphic to $SO(2) \times C_2$, and by part 4 of [[grp.linear.odd-orthogonal-groups-split]] the same holds for every even $n$.
+
+  *The step that fails.* The elements $\pm B$ with $B \in SO(n)$ have determinant $(\pm 1)^n$. For $n$ odd this takes both values and every element of $O(n)$ is reached. For $n$ even it is always $1$: multiplying by $-I$ does not leave $SO(n)$, and no element of determinant $-1$ is $\pm$ a rotation.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 665
+  last: 665
+refutes: grp.linear.false-even-orthogonal-groups-split
+references:
+- grp.linear.odd-orthogonal-groups-split
+- grp.linear.rotation-reflection-rules
+- grp.products.direct-factor
+requires:
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The witness shows that the second and third conditions in the definition of an internal direct product fail.
+- atom: grp.linear.rotation-reflection-rules
+  capability: apply
+  reason: Rule (R3) shows that a reflection and a quarter turn of the plane do not commute.
+- atom: grp.linear.odd-orthogonal-groups-split
+  capability: apply
+  reason: Part 4 extends the failure from dimension 2 to every even dimension.
+prerequisite_assessment:
+  assessor: Fable

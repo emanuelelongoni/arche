@@ -21,3 +21,23 @@ relations:
   reason: Elements that commute in pairs generate cyclic subgroups that permute in pairs, and the theorem
     then says that every element of the join is a product of elements of distinct cyclic subgroups, that
     is a product of powers of distinct generators.
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The hypothesis is that the subgroups permute, and H_F is a product of several subsets.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The conclusions identify joins of subfamilies and of the whole family.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/JoinOfPermutingFamily.lean
+  declaration: Arche.Lessons.Cosets.Statements.JoinOfPermutingFamily.joinOfPermutingFamily
+  scope: The family has a nonempty index type and its subgroup carriers commute pairwise under pointwise
+    set multiplication. The theorem uses ordered lists for products and proves permutation invariance
+    and equality with the join over the listed indices, even for empty lists or lists with repetitions.
+    The whole join consists of the products along nonempty repetition-free lists. A list covering the
+    index type gives the whole join as one ordered product, which includes the finite-family conclusion.
+evidence_assessment:
+  value: certified
+  assessor: Sol

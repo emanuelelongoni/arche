@@ -13,3 +13,18 @@ source:
 refutes: grp.cosets.false-product-size-divides-means-subgroup
 references:
 - grp.classification.order-up-to-7
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Uses D_4 with the quarter turn r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: 'Minimality: the list of groups of order at most 7, all abelian except S_3.'
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: 'Minimality: in an abelian group HK = KH, so HK is a subgroup.'
+- atom: grp.cosets.eg-products-in-s3
+  capability: apply
+  reason: 'Minimality: in S_3 every product that is not a subgroup has 4 elements.'
+prerequisite_assessment:
+  assessor: Fable

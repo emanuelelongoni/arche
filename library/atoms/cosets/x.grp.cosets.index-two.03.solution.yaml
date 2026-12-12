@@ -37,3 +37,21 @@ annotations:
   related_uses:
   - '[[grp.cosets.eg-cut-in-half-without-counting]] tests the theorem on subgroups meeting $H$ in $\mathbb{Z}$;
     [[grp.cosets.false-proper-subgroup-infinite-index]] is another statement about index in infinite groups.'
+requires:
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: 'Part 2: an element of odd order lies in every subgroup of index 2.'
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: G is the union of H and one other coset.
+- atom: grp.cosets.index-two-meets-subgroup
+  capability: apply
+  reason: A subgroup not inside H meets it in a subgroup of index 2.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: '|K| = 2|K ∩ H| would be even.'
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The witness for (b) is 2Z in Z.
+prerequisite_assessment:
+  assessor: Fable

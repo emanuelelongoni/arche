@@ -17,3 +17,18 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: L is A_4.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The sets H(K ∩ L) and HK are computed.
+prerequisite_assessment:
+  assessor: Fable

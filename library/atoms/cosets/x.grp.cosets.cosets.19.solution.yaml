@@ -41,3 +41,15 @@ annotations:
     union of one orbit of $H$ acting by left multiplication on $G/H$ ([[grp.actions.coset-action]]). Exercise
     6(b) and Exercise 7(b) found common transversals that are subgroups; that need not happen in general
     ([[grp.products.complement]]).
+requires:
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Rule 5 shows a double coset HgH is a union of left and of right cosets.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Counts the left and the right cosets inside a class as |D|/|H|.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The blocks are the classes of an equivalence relation.
+prerequisite_assessment:
+  assessor: Fable

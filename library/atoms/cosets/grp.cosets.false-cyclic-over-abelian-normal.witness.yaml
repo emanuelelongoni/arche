@@ -14,3 +14,21 @@ refutes: grp.cosets.false-cyclic-over-abelian-normal
 references:
 - grp.classification.order-up-to-7
 - grp.cosets.false-normal-abelian-is-central
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A_3 has index 2 in S_3, so it is normal.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: S_3/A_3 has order 2, so it is cyclic.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: 'Minimality: the list of groups of order at most 7, all abelian except S_3.'
+prerequisite_assessment:
+  assessor: Fable

@@ -42,3 +42,21 @@ source:
   first: 80
   last: 115
 references: []
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Both cases compute products of subgroups and intersect them.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups used are the sets nZ of multiples in the integers under addition.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Gives intersections and sums of the subgroups mZ and nZ as lcm and gcd.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_4 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+prerequisite_assessment:
+  assessor: Fable

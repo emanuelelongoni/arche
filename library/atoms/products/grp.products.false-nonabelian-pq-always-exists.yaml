@@ -1,0 +1,31 @@
+id: grp.products.false-nonabelian-pq-always-exists
+kind: refuted-claim
+cluster: products
+status: draft
+body: |-
+  **False: "for any primes $p < q$ there is a non-abelian semidirect product $C_q \rtimes C_p$."**
+
+  Precisely, the claim is that for all primes $p < q$ there is a homomorphism $\varphi : C_p \to \operatorname{Aut}(C_q)$ for which $C_q \rtimes_\varphi C_p$ is not abelian.
+
+  *Why it is tempting.* For $p = 2$ it is true: inversion is an automorphism of $C_q$ of order $2$, and the product is the dihedral group of order $2q$. For every $q \ge 3$ the group $\operatorname{Aut}(C_q)$ is non-trivial, so there seems to be something for $C_p$ to act by. And the first orders one tries, $6$, $10$, $14$ and $21$, all have a non-abelian group.
+
+  The true statement is [[grp.products.order-pq-semidirect-nonabelian-criterion]]: a non-abelian $C_q \rtimes C_p$ exists exactly when $p$ divides $q - 1$.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 632
+  last: 632
+references:
+- grp.products.order-pq-semidirect-nonabelian-criterion
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The claim is about the external semidirect products of two given cyclic groups.
+prerequisite_assessment:
+  assessor: Fable
+relations:
+- relation: contrasts-with
+  target: grp.products.order-pq-semidirect-nonabelian-criterion
+  reason: The criterion adds the hypothesis that p divides q - 1, without which every action of C_p on C_q is trivial.
+- relation: specialises
+  target: tech.build-a-semidirect-product.false-nontrivial-automorphisms-give-a-nonabelian-product
+  reason: It is that false claim for two groups of prime order - a non-trivial automorphism group of C_q is not enough, an automorphism of order p is needed.

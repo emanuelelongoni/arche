@@ -18,3 +18,12 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The proof compares indices.
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: The missing step shows the map is well defined.
+prerequisite_assessment:
+  assessor: Fable

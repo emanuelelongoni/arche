@@ -11,3 +11,19 @@ requires:
 - atom: grp.cosets.quotient-group
   reason: The order in the hypothesis is taken in the quotient.
   capability: read
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Hypothesis and conclusion are about orders, of a coset and of an element.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/QuotientGroup.lean
+  declaration: Arche.Lessons.Cosets.QuotientGroup.exercise10CoprimeLift
+  scope: For a finite normal subgroup N of an arbitrary group G, coset membership of the lift is expressed
+    by equality of its quotient image with the image of g. If the order of the quotient image is coprime
+    to the natural cardinality of N, the lift has exactly that order. The declaration also admits the
+    zero value of Lean’s orderOf, which represents infinite order, so the prose’s finite-order case is
+    included.
+evidence_assessment:
+  value: certified
+  assessor: Sol

@@ -13,7 +13,24 @@ requires:
 - atom: grp.cosets.centre
   capability: read
   reason: Provides the terminology used in the assertion.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The centre and its subgroups are asserted to be normal.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The centre is asserted abelian, and compared with G for abelian G.
 relations:
 - relation: illuminates
   target: grp.cosets.centre
   reason: Isolates the mathematical assertion accompanying the definition.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/CentreSubgroupProperties.lean
+  declaration: Arche.Lessons.Cosets.Statements.CentreSubgroupProperties.centreSubgroupProperties
+  scope: The centre is modelled as a subgroup of an arbitrary group G and is both commutative and normal.
+    Every subgroup of G contained in the centre is normal in G, and the centre is all of G exactly when
+    G is commutative.
+evidence_assessment:
+  value: certified
+  assessor: Sol

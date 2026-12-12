@@ -41,3 +41,12 @@ annotations:
   - The class argument is the first step of [[grp.cosets.eg-normal-subgroups-of-s4]]; the generator check
     is made again in Exercise 13 and in [[grp.cosets.eg-normal-subgroups]] for the rotations of $D_n$.
     The quotient $S_4 / V$ is [[grp.zoo.s4-quotient-by-v4]].
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Conjugacy in S_4 is equality of cycle type.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: Part 2, for the second proof by checking generators.
+prerequisite_assessment:
+  assessor: Fable

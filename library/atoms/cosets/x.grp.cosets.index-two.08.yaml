@@ -21,3 +21,15 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Lines C, E and F use the product set SH.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line D speaks of a normal subgroup.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Line G cites Lagrange's theorem.
+prerequisite_assessment:
+  assessor: Fable

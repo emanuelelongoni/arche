@@ -14,3 +14,21 @@ refutes: grp.cosets.false-abelian-central-quotient
 references:
 - grp.cosets.central-quotient-not-prime
 - grp.cosets.quotient-inherits
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Uses D_4 with the quarter turn r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Uses the quaternion group with the elements i, j, k and their products.
+- atom: grp.cosets.eg-quotients-by-centre-d4-q8
+  capability: apply
+  reason: Shows that D_4 and Q_8 modulo their centres are four-groups.
+- atom: grp.cosets.central-quotient-not-prime
+  capability: apply
+  reason: 'Minimality: part 2 gives [G : Z(G)] at least 4 for a non-abelian group.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: 'Minimality: |G| is the index of the centre times its order.'
+prerequisite_assessment:
+  assessor: Fable

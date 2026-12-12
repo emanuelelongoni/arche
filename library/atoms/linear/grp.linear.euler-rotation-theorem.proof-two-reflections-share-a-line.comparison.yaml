@@ -1,0 +1,36 @@
+id: grp.linear.euler-rotation-theorem.proof-two-reflections-share-a-line.comparison
+kind: comparison
+cluster: linear
+status: draft
+body: |-
+  **Comparing the three proofs of Euler's rotation theorem.** They differ only in how they find a fixed vector; all three then apply [[grp.linear.rotation-about-a-fixed-unit-vector]].
+
+  - *The determinant of $A - I$* ([[grp.linear.euler-rotation-theorem.proof-determinant-of-a-minus-identity]]) uses only $A^{\mathsf T} A = I$, $\det A = 1$ and the sign $(-1)^3$. It works without change in $SO(n)$ for every odd $n$, and the same computation with $A + I$ handles determinant $-1$ ([[grp.linear.fixed-vectors-of-orthogonal-matrices]]). It gives no information about the other eigenvalues.
+  - *The real root of the cubic* ([[grp.linear.euler-rotation-theorem.proof-real-root-of-the-cubic]]) works over $\mathbb{C}$ and uses that a real polynomial of odd degree has a real root. It costs more, and it gives more: all three eigenvalues, $1$, $e^{it}$ and $e^{-it}$.
+  - *Two reflections* ([[grp.linear.euler-rotation-theorem.proof-two-reflections-share-a-line]]) is geometric and uses no determinant of $A - I$ and no polynomial, but it rests on the theorem that reflections generate $O(3)$. It is special to dimension $3$ in a different way: there two hyperplanes always meet in a non-zero vector, and an element of $SO(3)$ needs at most two reflections. In $SO(5)$ an element can need four reflections, and four hyperplanes of $\mathbb{R}^5$ still meet in a non-zero vector; in general a product of $k \le n - 1$ reflections in $O(n)$ fixes a non-zero vector, and an element of $SO(n)$ with $n$ odd needs an even number, hence at most $n - 1$. So this proof also extends to all odd $n$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 658
+  last: 660
+compares:
+- grp.linear.euler-rotation-theorem.proof-determinant-of-a-minus-identity
+- grp.linear.euler-rotation-theorem.proof-real-root-of-the-cubic
+- grp.linear.euler-rotation-theorem.proof-two-reflections-share-a-line
+references:
+- grp.linear.euler-rotation-theorem.proof-determinant-of-a-minus-identity
+- grp.linear.euler-rotation-theorem.proof-real-root-of-the-cubic
+- grp.linear.euler-rotation-theorem.proof-two-reflections-share-a-line
+- grp.linear.fixed-vectors-of-orthogonal-matrices
+- grp.linear.rotation-about-a-fixed-unit-vector
+requires:
+- atom: grp.linear.euler-rotation-theorem.proof-determinant-of-a-minus-identity
+  capability: read
+  reason: One of the three proofs compared.
+- atom: grp.linear.euler-rotation-theorem.proof-real-root-of-the-cubic
+  capability: read
+  reason: One of the three proofs compared.
+- atom: grp.linear.euler-rotation-theorem.proof-two-reflections-share-a-line
+  capability: read
+  reason: One of the three proofs compared.
+prerequisite_assessment:
+  assessor: Fable

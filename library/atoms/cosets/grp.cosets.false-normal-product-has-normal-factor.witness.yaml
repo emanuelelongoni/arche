@@ -23,3 +23,39 @@ references:
 - grp.cosets.product-formula
 - x.grp.cosets.normal-subgroups.02
 - x.grp.cosets.normal-subgroups.18
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Uses D_4 with the quarter turn r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: x.grp.cosets.normal-subgroups.02.solution
+  capability: apply
+  reason: Finds the normal subgroups of D_4, among them the four-group V.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_4 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.eg-factorisations-of-s4
+  capability: apply
+  reason: 'Second witness: shows S_4 = DS.'
+- atom: grp.cosets.eg-normal-subgroups-of-s4
+  capability: apply
+  reason: 'Second witness: the normal subgroups of S_4 have orders 1, 4, 12, 24.'
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: 'Minimality: in an abelian group every subgroup is normal.'
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: 'Minimality: the list of groups of order at most 7, all abelian except S_3.'
+- atom: x.grp.cosets.normal-subgroups.18.solution
+  capability: apply
+  reason: 'Minimality: lists the normal subgroups of S_3 = D_3.'
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: 'Minimality: two different subgroups of order 2 have a product of 4 elements.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: 'Minimality: subgroups of S_3 have orders dividing 6.'
+prerequisite_assessment:
+  assessor: Fable

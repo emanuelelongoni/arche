@@ -41,3 +41,21 @@ annotations:
   related_uses:
   - A normal Sylow subgroup is the case where $|N|$ is a prime power and the index is prime to it ([[grp.sylow.normal-iff-unique]]).
     The squeeze between two coprime numbers is also [[grp.cosets.coprime-indices]].
+requires:
+- atom: grp.cosets.move-past-normal
+  capability: apply
+  reason: An element of N can be moved past an element of K.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: NK = KN makes NK a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: '|NK| = |N||K|/|N ∩ K|.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Indices in NK and in K are quotients of orders.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law for N, NK, G.
+prerequisite_assessment:
+  assessor: Fable

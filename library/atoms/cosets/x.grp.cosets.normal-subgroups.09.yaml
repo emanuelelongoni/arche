@@ -15,3 +15,15 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each subgroup is to be tested for normality.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The ambient group is GL_n(Q).
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: Part (d) is SL_n(Q).
+prerequisite_assessment:
+  assessor: Fable

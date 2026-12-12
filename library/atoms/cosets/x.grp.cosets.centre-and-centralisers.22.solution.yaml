@@ -35,3 +35,18 @@ annotations:
   - The groups of order $p^3$ are classified in [[grp.pgroups.order-p-cubed]]; this exercise is the first
     step. The central quotient $G/Z(G)$ has order $p^2$ and is not cyclic, as [[grp.cosets.quotient-by-centre-cyclic]]
     requires, so it is a product of two cyclic groups of order $p$ ([[grp.pgroups.order-p-squared]]).
+requires:
+- atom: x.grp.cosets.centre-and-centralisers.18.solution
+  capability: apply
+  reason: The centre is not trivial.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The orders of the centre and of centralisers divide p^3.
+- atom: x.grp.cosets.centre-and-centralisers.14.solution
+  capability: apply
+  reason: The index of the centre is not a prime.
+- atom: grp.cosets.eg-classes-of-small-groups
+  capability: apply
+  reason: D_4 and Q_8 have five classes.
+prerequisite_assessment:
+  assessor: Fable

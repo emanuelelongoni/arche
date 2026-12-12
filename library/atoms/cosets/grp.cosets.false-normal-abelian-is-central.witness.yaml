@@ -15,3 +15,21 @@ references:
 - grp.permutations.alternating-group
 - grp.zoo.smallest-nonabelian-group
 - x.grp.cosets.normal-subgroups.03
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A_n is normal of index 2 in S_n.
+- atom: grp.cosets.eg-centres-of-small-groups
+  capability: apply
+  reason: Gives the centre of S_3 as trivial.
+- atom: grp.zoo.smallest-nonabelian-group
+  capability: apply
+  reason: 'Minimality: every group of order less than 6 is abelian.'
+prerequisite_assessment:
+  assessor: Fable

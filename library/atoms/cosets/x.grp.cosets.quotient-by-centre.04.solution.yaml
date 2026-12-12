@@ -28,3 +28,15 @@ annotations:
   related_uses:
   - '[[grp.cosets.eg-a4-s4-mod-v4]], where another quotient of order $6$ is identified with $S_3$; [[grp.cosets.false-central-quotient-has-trivial-centre]],
     where the quotient by the centre has a large centre instead.'
+requires:
+- atom: grp.cosets.eg-centre-of-dn
+  capability: apply
+  reason: The centre of D_n for n even.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: The order of the coset of r.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: A non-abelian group of order 6 is S_3.
+prerequisite_assessment:
+  assessor: Fable

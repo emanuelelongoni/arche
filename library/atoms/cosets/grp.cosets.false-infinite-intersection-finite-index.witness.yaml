@@ -14,3 +14,12 @@ refutes: grp.cosets.false-infinite-intersection-finite-index
 references:
 - grp.cosets.poincare
 - grp.cosets.poincare-several-subgroups
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups used are the sets nZ of multiples in the integers under addition.
+- atom: grp.cosets.eg-familiar-indices
+  capability: apply
+  reason: Gives the index of nZ in Z as n.
+prerequisite_assessment:
+  assessor: Fable

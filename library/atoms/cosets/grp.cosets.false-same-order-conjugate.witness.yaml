@@ -12,3 +12,15 @@ source:
   last: 428
 refutes: grp.cosets.false-same-order-conjugate
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Uses the residues modulo n under addition.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Uses D_4 with the quarter turn r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: A central element is alone in its class.
+prerequisite_assessment:
+  assessor: Fable

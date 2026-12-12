@@ -1,0 +1,31 @@
+id: grp.linear.false-same-characteristic-polynomial-means-conjugate.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  Let $F$ be any field, and take
+
+  $$I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \qquad u = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$$
+
+  in $GL_2(F)$. Both have trace $2$ and determinant $1$, so both have characteristic polynomial $x^2 - 2x + 1 = (x - 1)^2$. They are not conjugate: $x I x^{-1} = I$ for every $x$, and $u \ne I$.
+
+  More generally, for each $a \in F^\ast$ the matrices $aI$ and $au$ share the characteristic polynomial $(x - a)^2$ and are not conjugate. Over $\mathbb{F}_q$ these are all the failures: the $q(q - 1)$ polynomials with non-zero constant term carry $q^2 - 1$ classes, and the $q - 1$ extra classes are the scalar ones ([[grp.linear.conjugacy-classes-of-gl2]]).
+
+  *What does separate them.* $u - I \ne 0$ while $I - I = 0$: the two matrices have different minimal polynomials, $(x - 1)^2$ and $x - 1$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 488
+  last: 488
+refutes: grp.linear.false-same-characteristic-polynomial-means-conjugate
+references:
+- grp.linear.conjugacy-classes-of-gl2
+requires:
+- atom: grp.linear.conjugacy-classes-of-gl2
+  capability: apply
+  reason: The second paragraph counts the failures over a finite field from the table of classes. The witness itself needs only that the identity is fixed by conjugation.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/ConjugacyInGL2.lean
+  declaration: Arche.Lessons.Linear.ConjugacyInGL2.sameCharpolyWitness
+  scope: Over any field, the matrix with rows (1, 1), (0, 1) is a unit of the matrix ring with the same characteristic polynomial as the identity and is not conjugate to it in the group of units. The matrices a I and a u for other scalars, and the count over a finite field, are not formalised; the Sage replay checks them for q up to 9.

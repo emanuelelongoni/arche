@@ -18,3 +18,12 @@ source_proof_group:
 - grp.cosets.normal-intersection-and-product.proof-conjugate-the-join
 references:
 - grp.order.normal-subgroup-lattice
+requires:
+- atom: grp.cosets.normal-intersection-and-product.proof-conjugate-each-factor
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.normal-intersection-and-product.proof-conjugate-the-join
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

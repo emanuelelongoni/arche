@@ -18,3 +18,34 @@ references:
 - grp.cosets.prime-order-cyclic
 - grp.cosets.quotient-inherits
 - grp.zoo.s4-quotient-by-v4
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_4 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.zoo.a4
+  capability: read
+  reason: 'Uses A_4 as the twelve even permutations of four points: the identity, three double transpositions
+    and eight 3-cycles.'
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The example computes the quotients A_4/V and S_4/V.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The conjugacy classes of S_4 are its cycle types.
+- atom: grp.cosets.normality-is-relative
+  capability: apply
+  reason: V is normal in S_4, hence in the intermediate subgroup A_4.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A quotient of order 3 is cyclic.
+- atom: grp.cosets.quotient-inherits
+  capability: apply
+  reason: Part 2 decides when two cosets commute.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: A non-abelian group of order 6 is isomorphic to S_3.
+prerequisite_assessment:
+  assessor: Fable

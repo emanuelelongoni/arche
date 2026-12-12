@@ -53,3 +53,12 @@ annotations:
   related_uses:
   - Exercise 19 finds $Z(S_n)$ by watching where conjugation sends the points of a transposition. Exercise
     1(a) and Exercise 21 go the other way, reading the order of a centraliser off a known class size.
+requires:
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: 'Part 4: conjugation preserves orders.'
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: A conjugate is found by applying the conjugator to the entries of the cycles.
+prerequisite_assessment:
+  assessor: Fable

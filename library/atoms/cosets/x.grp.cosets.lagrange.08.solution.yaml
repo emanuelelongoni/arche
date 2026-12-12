@@ -28,3 +28,15 @@ annotations:
   - 'The same unearned step, "choose an element whose order is the order of the group", is the flaw in
     [[grp.foundations.false-element-of-order-exponent]]. Proofs that do build subgroups of prescribed
     orders need more than one element: [[grp.pgroups.subgroups-of-every-order]] and [[grp.abelian.converse-of-lagrange]].'
+requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order |G| exists only in a cyclic group, and step (5) counts a cyclic subgroup.
+- atom: grp.zoo.a4
+  capability: read
+  reason: A_4 is a group with no element of order 12.
+- atom: grp.zoo.v4
+  capability: read
+  reason: V_4 is a group with no element of order 4.
+prerequisite_assessment:
+  assessor: Fable

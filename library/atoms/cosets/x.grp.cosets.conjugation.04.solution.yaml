@@ -32,3 +32,12 @@ annotations:
   - The subgroup $N$ is the normaliser [[grp.cosets.normaliser]]; the count of conjugates is the orbit–stabiliser
     theorem [[grp.actions.orbit-stabiliser-index]] for $G$ acting on its subgroups by conjugation, which is
     how [[grp.sylow.counting]] begins.
+requires:
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: 'Part 7: conjugation is a bijection on subsets and composes.'
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: y^{-1} x in N is the same as xN = yN.
+prerequisite_assessment:
+  assessor: Fable

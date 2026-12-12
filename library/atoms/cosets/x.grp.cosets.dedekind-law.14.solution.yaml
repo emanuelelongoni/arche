@@ -53,3 +53,24 @@ annotations:
     where the statement is proved for every interval $[X, Y]$.'
   related_uses:
   - '[[grp.series.jordan-holder]]; [[grp.order.modular-lattice]]; [[grp.series.schreier-refinement]].'
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The subgroups of Z/12 correspond to the divisors of 12.
+- atom: grp.zoo.q8
+  capability: apply
+  reason: Every subgroup of order 4 of Q_8 contains the subgroup of order 2.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: Every subgroup of order 2 of D_4 lies in one of order 4.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Restricts the orders of subgroups between two terms of a chain in A_4.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: A_4 has no subgroup of order 6.
+- atom: grp.cosets.false-modular-law-for-joins.witness
+  capability: apply
+  reason: D_4 is not modular.
+prerequisite_assessment:
+  assessor: Fable

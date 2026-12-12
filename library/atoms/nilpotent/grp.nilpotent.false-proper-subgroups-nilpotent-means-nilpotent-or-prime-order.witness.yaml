@@ -1,0 +1,40 @@
+id: grp.nilpotent.false-proper-subgroups-nilpotent-means-nilpotent-or-prime-order.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $A_4$, of order $12 = 2^2 \cdot 3$, which is not a product of two primes.
+
+  *Every proper subgroup is nilpotent.* By Lagrange's theorem a proper subgroup of $A_4$ has order $1$, $2$, $3$, $4$ or $6$, and $A_4$ has no subgroup of order $6$ ([[grp.zoo.a4-has-no-subgroup-of-order-six]]). The orders $1, 2, 3, 4$ are powers of a prime, and a group of prime power order is nilpotent ([[grp.nilpotent.p-groups-nilpotent]]).
+
+  *$A_4$ is not nilpotent.* In a finite nilpotent group every Sylow subgroup is normal ([[grp.nilpotent.finite-characterisation]]). The Sylow $3$-subgroup $\langle (1\,2\,3) \rangle = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ of $A_4$ is not normal:
+
+  $$(1\,2)(3\,4) \cdot (1\,2\,3) \cdot \bigl((1\,2)(3\,4)\bigr)^{-1} = (2\,1\,4) = (1\,4\,2) \notin \langle (1\,2\,3) \rangle .$$
+
+  In the notation of [[grp.nilpotent.schmidt-minimal-non-nilpotent]], $A_4$ has $p = 3$, $q = 2$, $a = 1$, $b = 2$: the normal Sylow subgroup is the four-group and the cyclic one has order $3$. The group $SL_2(\mathbb{F}_3)$, of order $24 = 2^3 \cdot 3$, is another minimal non-nilpotent group whose order is not a product of two primes; it is in the table of [[x.grp.nilpotent.finite-characterisation.16.solution]] and is not checked here.
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 693
+  last: 693
+refutes: grp.nilpotent.false-proper-subgroups-nilpotent-means-nilpotent-or-prime-order
+references:
+- grp.nilpotent.finite-characterisation
+- grp.nilpotent.p-groups-nilpotent
+- grp.nilpotent.schmidt-minimal-non-nilpotent
+- grp.zoo.a4-has-no-subgroup-of-order-six
+- x.grp.nilpotent.finite-characterisation.16.solution
+requires:
+- atom: grp.zoo.a4-has-no-subgroup-of-order-six
+  capability: apply
+  reason: Leaves only prime power orders for the proper subgroups of the alternating group on four letters.
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: The proper subgroups have prime power order, so they are nilpotent.
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: A finite group with a Sylow subgroup that is not normal is not nilpotent.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Restricts the orders of the proper subgroups to the proper divisors of 12.
+prerequisite_assessment:
+  assessor: Fable

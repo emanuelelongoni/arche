@@ -22,3 +22,15 @@ source_proof_group:
 - grp.cosets.coprime-orders-meet-trivially.proof-intersection-is-a-subgroup-of-both
 - grp.cosets.coprime-orders-meet-trivially.proof-element-orders
 references: []
+requires:
+- atom: grp.cosets.coprime-orders-meet-trivially.proof-intersection-is-a-subgroup-of-both
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.coprime-orders-meet-trivially.proof-element-orders
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.zoo.v4
+  capability: read
+  reason: V_4 is the example of a group of exponent 2 with more than 2 elements.
+prerequisite_assessment:
+  assessor: Fable

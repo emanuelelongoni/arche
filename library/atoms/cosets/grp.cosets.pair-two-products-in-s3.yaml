@@ -30,3 +30,18 @@ source:
   first: 72
   last: 95
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Both cases multiply two subgroups.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A set of 4 elements is not a subgroup of S_3.
+prerequisite_assessment:
+  assessor: Fable

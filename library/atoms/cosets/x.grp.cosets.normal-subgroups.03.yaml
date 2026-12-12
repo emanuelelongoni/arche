@@ -18,3 +18,12 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each claim has a normal subgroup in its hypothesis.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (b) and (c) are about abelian groups.
+prerequisite_assessment:
+  assessor: Fable

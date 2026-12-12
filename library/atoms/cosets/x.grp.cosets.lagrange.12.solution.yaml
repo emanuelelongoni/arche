@@ -36,3 +36,12 @@ annotations:
     splits an element, and how [[grp.products.crt]] is proved. In an abelian group the map $x \mapsto
     x^k$ is a homomorphism, and the exercise says its kernel is trivial when $k$ is coprime to the order;
     this is used in [[grp.abelian.primary-decomposition]].
+requires:
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Every element satisfies x^n = e.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The exponent uk + vn is split using the laws of exponents.
+prerequisite_assessment:
+  assessor: Fable

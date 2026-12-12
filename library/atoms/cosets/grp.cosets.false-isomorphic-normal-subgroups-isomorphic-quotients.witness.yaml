@@ -12,3 +12,24 @@ source:
   last: 483
 refutes: grp.cosets.false-isomorphic-normal-subgroups-isomorphic-quotients
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group is a direct product, multiplied entry by entry.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Uses the residues modulo n under addition.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The group is abelian, so N and M are normal.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: The order of a coset is found from the multiples that fall in the subgroup.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: 'Infinite witness: Z/2Z and Z/3Z have orders 2 and 3.'
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups used are the sets nZ of multiples in the integers under addition.
+prerequisite_assessment:
+  assessor: Fable

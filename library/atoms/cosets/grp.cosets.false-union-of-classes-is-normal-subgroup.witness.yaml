@@ -13,3 +13,15 @@ source:
 refutes: grp.cosets.false-union-of-classes-is-normal-subgroup
 references:
 - grp.cosets.eg-classes-of-dn
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Uses the residues modulo n under addition.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Uses D_n with the rotation r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.cosets.eg-classes-of-dn
+  capability: apply
+  reason: Gives the rules for conjugating a reflection in D_n.
+prerequisite_assessment:
+  assessor: Fable

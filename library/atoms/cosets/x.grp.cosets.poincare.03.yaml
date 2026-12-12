@@ -19,3 +19,12 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Indices of three subgroups and their intersections are asked for.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group is Z x Z.
+prerequisite_assessment:
+  assessor: Fable

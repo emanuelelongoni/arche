@@ -30,3 +30,11 @@ requires:
 - atom: grp.cosets.conjugation-preserves-structure
   capability: apply
   reason: Compose and invert conjugations fixing the chosen element.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The remark after the definition says g centralises x exactly when conjugation by g fixes x.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Identity, products and inverses are checked to conclude that the set is a subgroup.
+prerequisite_assessment:
+  assessor: Fable

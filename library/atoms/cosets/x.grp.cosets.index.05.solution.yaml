@@ -30,3 +30,12 @@ annotations:
   related_uses:
   - The same unstated finiteness is the flaw to look for whenever an index is written as a quotient of
     orders, for instance in the formula for [[grp.cosets.product-formula]] or in [[grp.actions.orbit-stabiliser-finite-count]]. The index formula [[grp.actions.orbit-stabiliser-index]] also applies to infinite groups.
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The tower 6Z, 2Z, Z shows that step (1) is wrong.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The conclusion is the tower law, which is true.
+prerequisite_assessment:
+  assessor: Fable

@@ -17,3 +17,18 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The normal subgroups of D_6 are listed and combined.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The problem is set in D_6.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The modular law is stated with product sets.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroups are given by generators.
+prerequisite_assessment:
+  assessor: Fable

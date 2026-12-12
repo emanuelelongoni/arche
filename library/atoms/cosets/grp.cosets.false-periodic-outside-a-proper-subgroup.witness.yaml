@@ -13,3 +13,12 @@ source:
 refutes: grp.cosets.false-periodic-outside-a-proper-subgroup
 references:
 - grp.zoo.infinite-dihedral
+requires:
+- atom: grp.zoo.infinite-dihedral
+  capability: read
+  reason: The witness is the infinite dihedral group, as maps of the integers.
+- atom: grp.foundations.finite-group-is-torsion
+  capability: apply
+  reason: No finite group is a witness.
+prerequisite_assessment:
+  assessor: Fable

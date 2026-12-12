@@ -17,3 +17,25 @@ source:
   last: 383
 references:
 - grp.cosets.class-of-central-element
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The example lists conjugacy classes.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3, like D_4 and A_4 here, is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Uses the quaternion group with the elements i, j, k and their products.
+- atom: grp.zoo.a4
+  capability: read
+  reason: 'Uses A_4 as the twelve even permutations of four points: the identity, three double transpositions
+    and eight 3-cycles.'
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: The one-element classes are those of the central elements.
+prerequisite_assessment:
+  assessor: Fable

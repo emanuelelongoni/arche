@@ -1,0 +1,78 @@
+id: grp.linear.general-linear-group-over-a-commutative-ring.proof-invert-with-the-adjugate
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof that a matrix over a commutative ring is invertible exactly when its determinant is a unit: invert with the adjugate.**
+
+  *Idea.* Two identities carry the proof. The determinant of a product is the product of the determinants; applied to $AB = I$ this shows that $\det A$ has an inverse. And a matrix times its adjugate is the determinant times the identity; so as soon as the determinant can be inverted, dividing the adjugate by it gives an inverse matrix.
+
+  *Notation.* $R$ is a commutative ring with $1$, $n \ge 1$, and $A, B$ are $n \times n$ matrices over $R$. An element $u \in R$ is a *unit* if $uv = 1$ for some $v \in R$; then $v$ is unique and is written $u^{-1}$. The *adjugate* $\operatorname{adj}(A)$ is the $n \times n$ matrix whose $(i, j)$ entry is $(-1)^{i+j}$ times the determinant of the matrix obtained from $A$ by deleting row $j$ and column $i$ (for $n = 1$, $\operatorname{adj}(A) = I$). Its entries are sums of products of entries of $A$, so they lie in $R$: no division is involved.
+
+  **Step 1 (the two identities that are quoted).** For all $A, B \in M_n(R)$,
+
+  $$\det(AB) = \det A \,\det B, \qquad A \operatorname{adj}(A) = \operatorname{adj}(A)\, A = (\det A)\, I .$$
+
+  These are theorems of linear algebra and are not proved here. They hold over every commutative ring and not only over a field, because each of them says that certain polynomials with integer coefficients in the entries of the matrices are equal. Such an equality holds with the entries taken as independent variables, and it is preserved when elements of any commutative ring are substituted for the variables. The second is the expansion of a determinant along a row or a column: the diagonal entries of $A \operatorname{adj}(A)$ are expansions of $\det A$, and the other entries are expansions of the determinant of a matrix with two equal rows, which is $0$.
+
+  **Step 2 (from 1 to 2: an invertible matrix has a unit determinant).** Suppose $AB = I$ for some $B \in M_n(R)$. Taking determinants and using the first identity,
+
+  $$\det A \cdot \det B = \det(AB) = \det I = 1 .$$
+
+  So $\det A$ is a unit of $R$, with inverse $\det B$.
+
+  **Step 3 (the core step, from 2 to 1: a unit determinant gives an inverse matrix).** Suppose $u = \det A$ is a unit. Put
+
+  $$B = u^{-1} \operatorname{adj}(A) ,$$
+
+  the matrix obtained by multiplying every entry of $\operatorname{adj}(A)$ by $u^{-1}$. It is a matrix over $R$, because $u^{-1} \in R$; this is the one place where "unit" is needed and "non-zero" would not do. By the second identity, and because a scalar factor can be moved through a matrix product,
+
+  $$AB = u^{-1}\big(A \operatorname{adj}(A)\big) = u^{-1} (u I) = I, \qquad BA = u^{-1}\big(\operatorname{adj}(A)\, A\big) = u^{-1}(uI) = I .$$
+
+  So $A$ is invertible in $M_n(R)$. Its inverse is this $B$ and no other matrix: if also $AB' = B'A = I$, then $B' = B'(AB) = (B'A)B = B$. Hence $A^{-1} = (\det A)^{-1} \operatorname{adj}(A)$.
+
+  **Step 4 (the group and the determinant homomorphism).** The invertible elements of a monoid form a group under its operation ([[grp.foundations.units-of-a-monoid]]). Applied to the monoid $M_n(R)$ this gives the group $GL_n(R)$ of invertible matrices, and by Steps 2 and 3 it is the set of matrices whose determinant is a unit. For $A, B \in GL_n(R)$ the determinants are units and $\det(AB) = \det A \det B$ by Step 1. So $\det$ is a homomorphism from $GL_n(R)$ to the group $R^\times$ of units of $R$. $\blacksquare$
+
+  *Where the hypotheses were used.* Commutativity of $R$ is used in the definition of the determinant and in both identities of Step 1. That $\det A$ is a unit, and not merely different from $0$, is used in Step 3 to form $u^{-1}$; over $\mathbb{Z}$ the matrix with rows $(2, 0)$ and $(0, 1)$ has adjugate with rows $(1, 0)$ and $(0, 2)$, and dividing it by $2$ leaves $M_2(\mathbb{Z})$.
+source:
+  path: library/migration/source/blueprint/grp.foundations.yaml
+  first: 124
+  last: 124
+proves: grp.linear.general-linear-group-over-a-commutative-ring
+scope_review: reconciled
+references:
+- grp.foundations.units-of-a-monoid
+annotations:
+  uses_note:
+  - Over a commutative ring, $\det(AB) = \det A \det B$ and $A \operatorname{adj}(A) = \operatorname{adj}(A) A = (\det A) I$.
+requires:
+- atom: grp.foundations.units-of-a-monoid
+  capability: apply
+  reason: The invertible elements of the monoid of matrices form a group.
+steps:
+- id: quoted-identities
+  inputs:
+  - the determinant of a product of matrices over a commutative ring is the product of the determinants
+  - a matrix times its adjugate, in either order, is its determinant times the identity
+  output: det(AB) = det A det B and A adj(A) = adj(A) A = (det A) I for n by n matrices over R
+- id: unit-determinant
+  output: if AB = I then det A det B = 1, so det A is a unit
+  after:
+  - quoted-identities
+- id: adjugate-inverse
+  output: 'core step: if u = det A is a unit, then B = u⁻¹ adj(A) is a matrix over R with AB = BA = I, and it is the only inverse of A'
+  after:
+  - quoted-identities
+- id: group
+  inputs:
+  - the invertible elements of a monoid form a group
+  output: the matrices with unit determinant form the group of invertible matrices, and the determinant is a homomorphism from it to the units of R
+  after:
+  - unit-determinant
+  - adjugate-inverse
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/GeneralLinearOverRing.lean
+  declaration: Arche.Lessons.Linear.GeneralLinearOverRing.invertWithAdjugate
+  scope: For square matrices over a commutative ring indexed by any finite type, by the steps of the atom in order. Step quoted-identities is identities, which quotes Mathlib's Matrix.det_mul, Matrix.mul_adjugate and Matrix.adjugate_mul. Step unit-determinant is detUnit, which takes determinants in AB = 1. Step adjugate-inverse, the core step, is adjugateInverse, which forms B = u⁻¹ adj(A), checks AB = 1 and BA = 1 from the two adjugate identities, and proves that every left inverse equals B by C = C(AB) = (CA)B. Step group is the final declaration invertWithAdjugate, which assembles the equivalence and builds the determinant homomorphism on the units of the matrix monoid; Mathlib's units stand for the quoted grp.foundations.units-of-a-monoid. Mathlib's determinant criterion for units and its matrix inverse are not used. No step is left out. The remarks on fields and on the integers are outside the declaration.

@@ -14,3 +14,18 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Two quotients are to be identified.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Part (a) is set in the units modulo 15.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part (b) is set in D_6.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroups are given by generators.
+prerequisite_assessment:
+  assessor: Fable

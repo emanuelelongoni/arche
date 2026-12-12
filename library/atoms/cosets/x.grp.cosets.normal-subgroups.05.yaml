@@ -20,3 +20,12 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The hypothesis is that every left coset is a right coset.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: The conclusion is g H g^{-1} = H.
+prerequisite_assessment:
+  assessor: Fable

@@ -1,0 +1,217 @@
+id: grp.linear.sylow-subgroups-of-sl2.proof-a-single-involution-forces-quaternion
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the theorem on the Sylow subgroups of $SL_2(\mathbb{F}_q)$: a single involution forces a quaternion group.**
+
+  *Idea.* All Sylow subgroups for one prime are conjugate, hence isomorphic, so for each prime it is enough to understand one of them. For the prime $p$ the group $U$ is written down. For an odd prime $r \ne p$ a Sylow subgroup is found inside a cyclic subgroup of order $q - 1$ or of order divisible by $q + 1$, and a subgroup of a cyclic group is cyclic. For the prime $2$, when $q$ is odd, nothing is written down (when $q$ is even, $2 = p$ and $U$ is the answer). Instead: when $q$ is odd, $-I$ is the only element of order $2$ in the whole group, so a Sylow $2$-subgroup has a single element of order $2$; a $2$-group with that property is cyclic or generalised quaternion; and it cannot be cyclic, because the group contains a non-abelian subgroup of order $8$.
+
+  *Notation.* $q$ is a power of the prime $p$ and $G = SL_2(\mathbb{F}_q)$. By [[grp.linear.order-of-sl]] with $n = 2$, $|G| = q(q - 1)(q + 1)$. For a prime $\ell$, a *Sylow $\ell$-subgroup* of a finite group is a subgroup whose order is the largest power of $\ell$ dividing the order of the group, and $\operatorname{Syl}_\ell$ is the set of them. $N_G(H)$ is the normaliser of a subgroup $H$. The vectors $e_1 = (1, 0)$ and $e_2 = (0, 1)$ are the standard basis of $\mathbb{F}_q^2$, written as columns, and a *line* is a subspace $\langle v \rangle = \lbrace cv : c \in \mathbb{F}_q \rbrace$ with $v \ne 0$. For $a \in \mathbb{F}_q$ write $x(a) = \begin{pmatrix} 1 & a \\ 0 & 1 \end{pmatrix}$, so that $U = \lbrace x(a) : a \in \mathbb{F}_q \rbrace$.
+
+  *The Sylow theorems that are used.* A subgroup whose order is the largest power of $\ell$ dividing $|G|$ is a Sylow $\ell$-subgroup (part (c) of [[grp.sylow.first-facts]]); there is at least one for each $\ell$ (part (a) there), and each has that order ([[grp.sylow.maximal-has-full-order]]). All Sylow $\ell$-subgroups are conjugate ([[grp.sylow.conjugacy]]). Since conjugation by an element is an isomorphism of $G$ with itself, a property such as "cyclic" or "isomorphic to $Q_{2^n}$" that holds for one Sylow $\ell$-subgroup holds for all.
+
+  **Step 1 ($U$ is a Sylow $p$-subgroup, elementary abelian of order $q$).** By part 1 of [[grp.linear.elementary-matrix-relations]], $x(a)\,x(b) = x(a + b)$; directly, $\begin{pmatrix} 1 & a \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & a + b \\ 0 & 1 \end{pmatrix}$. Each $x(a)$ has determinant $1$. So $a \mapsto x(a)$ is a homomorphism from the additive group of $\mathbb{F}_q$ into $G$; it is injective, because $a$ is an entry of $x(a)$, and its image is $U$. Hence $U$ is a subgroup of $G$ isomorphic to the additive group of $\mathbb{F}_q$: it is abelian of order $q$, and $x(a)^p = x(pa) = x(0) = I$. The prime $p$ divides $q$, so it divides neither $q - 1$ nor $q + 1$; therefore $q$ is the largest power of $p$ dividing $|G| = q(q-1)(q+1)$, and $U$ is a Sylow $p$-subgroup.
+
+  **Step 2 (the fixed line, and the normaliser of $U$).** For a subgroup $P \le G$ let $\operatorname{Fix}(P)$ be the set of vectors $v \in \mathbb{F}_q^2$ with $uv = v$ for all $u \in P$; it is a subspace. Since $x(a)\binom{v_1}{v_2} = \binom{v_1 + a v_2}{v_2}$, a vector is fixed by $x(1)$ exactly when $v_2 = 0$, and such a vector is fixed by every $x(a)$. So $\operatorname{Fix}(U) = \langle e_1 \rangle$. For $g \in G$ and $u \in U$, the equation $(g u g^{-1}) v = v$ is equivalent to $u (g^{-1} v) = g^{-1} v$. So $v$ is fixed by $gUg^{-1}$ exactly when $g^{-1}v \in \operatorname{Fix}(U)$:
+
+  $$\operatorname{Fix}(g U g^{-1}) = g\, \langle e_1 \rangle . \tag{1}$$
+
+  Let $B_1$ be the set of upper triangular matrices of determinant $1$: the matrices $h = \begin{pmatrix} a & b \\ 0 & a^{-1} \end{pmatrix}$ with $a \ne 0$. There are $q - 1$ choices for $a$ and $q$ for $b$, so $|B_1| = q(q - 1)$. We show $N_G(U) = B_1$.
+
+  - If $g \in N_G(U)$, then $gUg^{-1} = U$, so by (1) $g\langle e_1 \rangle = \langle e_1 \rangle$: the first column $g e_1$ of $g$ is a multiple of $e_1$, that is, $g$ is upper triangular. So $g \in B_1$.
+  - If $h = \begin{pmatrix} a & b \\ 0 & a^{-1} \end{pmatrix} \in B_1$, then $h^{-1} = \begin{pmatrix} a^{-1} & -b \\ 0 & a \end{pmatrix}$, and multiplying out,
+    $$h\, x(c)\, h^{-1} = \begin{pmatrix} a & ac + b \\ 0 & a^{-1} \end{pmatrix}\begin{pmatrix} a^{-1} & -b \\ 0 & a \end{pmatrix} = \begin{pmatrix} 1 & a^2 c \\ 0 & 1 \end{pmatrix} = x(a^2 c) .$$
+    As $c \mapsto a^2 c$ is a bijection of $\mathbb{F}_q$, $hUh^{-1} = U$. So $h \in N_G(U)$.
+
+  **Step 3 (there are $q + 1$ Sylow $p$-subgroups, one for each line).** The number of Sylow $p$-subgroups is the index of the normaliser of one of them (part 1 of [[grp.sylow.counting]]). By Step 2,
+
+  $$|\operatorname{Syl}_p(G)| = [G : N_G(U)] = \frac{q(q-1)(q+1)}{q(q-1)} = q + 1 .$$
+
+  Every Sylow $p$-subgroup is $P = gUg^{-1}$ for some $g \in G$, and by (1) $\operatorname{Fix}(P) = g\langle e_1 \rangle = \langle g e_1 \rangle$ is a line. The map $P \mapsto \operatorname{Fix}(P)$ from $\operatorname{Syl}_p(G)$ to the set of lines is injective: if $gUg^{-1}$ and $hUh^{-1}$ have the same line, then $g\langle e_1 \rangle = h\langle e_1 \rangle$, so $h^{-1}g$ maps $\langle e_1 \rangle$ to itself, so $h^{-1}g \in B_1 = N_G(U)$, and then $gUg^{-1} = h (h^{-1}g) U (h^{-1}g)^{-1} h^{-1} = hUh^{-1}$. The number of lines is also $q + 1$: each of the $q^2 - 1$ non-zero vectors spans a line, and each line contains $q - 1$ non-zero vectors, so there are $(q^2 - 1)/(q - 1) = q + 1$ lines. An injective map between two finite sets with the same number of elements is a bijection. This completes part 1.
+
+  **Step 4 (two cyclic subgroups, of order $q - 1$ and of order divisible by $q + 1$).**
+
+  *Order $q - 1$.* Let $A_1 = \lbrace \operatorname{diag}(a, a^{-1}) : a \in \mathbb{F}_q^\ast \rbrace$. The map $a \mapsto \operatorname{diag}(a, a^{-1})$ is an injective homomorphism from $\mathbb{F}_q^\ast$ into $G$, and $\mathbb{F}_q^\ast$ is cyclic of order $q - 1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]). So $A_1$ is a cyclic subgroup of $G$ of order $q - 1$.
+
+  *Order divisible by $q + 1$.* By part 4 of [[grp.linear.nonsplit-torus-of-gl2]] there is $g \in GL_2(\mathbb{F}_q)$ with no eigenvalue in $\mathbb{F}_q$, and by part 3 its centraliser $T$ in $GL_2(\mathbb{F}_q)$ is cyclic of order $q^2 - 1$. Let $A_2 = T \cap G$. It is the kernel of the homomorphism $\det : T \to \mathbb{F}_q^\ast$. By [[grp.homs.first-isomorphism]], $T/A_2$ is isomorphic to the image of $\det$, a subgroup of $\mathbb{F}_q^\ast$; so the index $[T : A_2]$ divides $q - 1$ ([[grp.cosets.lagrange]]). Write $q - 1 = [T : A_2] \cdot d$. Then
+
+  $$|A_2| = \frac{|T|}{[T : A_2]} = \frac{(q - 1)(q + 1)}{[T : A_2]} = d\,(q + 1) ,$$
+
+  which is divisible by $q + 1$. And $A_2$ is cyclic, being a subgroup of the cyclic group $T$ (part 1 of [[grp.foundations.subgroups-of-cyclic]]).
+
+  **Step 5 (an odd prime $r \ne p$: the Sylow $r$-subgroups are cyclic).** Let $r$ be an odd prime, $r \ne p$, dividing $|G| = q(q-1)(q+1)$. It does not divide $q$, because $q$ is a power of $p$ and $r \ne p$; so the prime $r$ divides $q - 1$ or $q + 1$. It does not divide both: it would then divide their difference $2$, and $r$ is odd. Let $m$ be the one of $q - 1$, $q + 1$ that $r$ divides, and $r^e$ the largest power of $r$ dividing $m$. As $r$ divides neither $q$ nor the other factor, $r^e$ is also the largest power of $r$ dividing $|G|$. By Step 4, $G$ has a cyclic subgroup $A$ whose order is divisible by $m$, hence by $r^e$. A cyclic group has a subgroup of each order dividing its order, and its subgroups are cyclic (parts 2 and 1 of [[grp.foundations.subgroups-of-cyclic]]). So $A$ has a cyclic subgroup $R$ of order $r^e$. Then $R$ is a Sylow $r$-subgroup of $G$, and every Sylow $r$-subgroup, being conjugate to $R$, is cyclic of order $r^e$. This is part 2.
+
+  **Step 6 (the core step: for $q$ odd, a Sylow $2$-subgroup has exactly one element of order $2$).** Let $q$ be odd and let $2^n$ be the largest power of $2$ dividing $q^2 - 1 = (q - 1)(q + 1)$. The numbers $q - 1$ and $q + 1$ are two consecutive even numbers, so one of them is divisible by $4$ and the other by $2$: $8$ divides $q^2 - 1$, and $n \ge 3$. Since $q$ is odd, $2^n$ is also the largest power of $2$ dividing $|G| = q(q^2 - 1)$.
+
+  Let $S$ be any Sylow $2$-subgroup of $G$; it has order $2^n$. We do not know its elements, but we know all the elements of order $2$ of $G$: since $q$ is odd, $1 \ne -1$ in $\mathbb{F}_q$, and by part 1 of [[grp.linear.elements-of-order-two-in-sl2]] the only element of order $2$ in $G$ is $-I$. Now $S$ has even order, so it contains an element of order $2$ ([[grp.actions.cauchy]]), and this element can only be $-I$. Hence
+
+  $$-I \in S, \qquad \text{and } -I \text{ is the only element of order } 2 \text{ in } S .$$
+
+  A subgroup of order $2$ consists of the neutral element and an element of order $2$; so $S$ has exactly one subgroup of order $2$, namely $\lbrace I, -I \rbrace$. Here the classification of such groups applies: by [[grp.pgroups.unique-subgroup-of-order-p]], a group of order $2^n$ with exactly one subgroup of order $2$ is cyclic or is the generalised quaternion group $Q_{2^n}$. So
+
+  $$S \text{ is cyclic}, \qquad \text{or} \qquad S \cong Q_{2^n} .$$
+
+  This is the step that carries the proof: a fact about $2 \times 2$ matrices (the equation $A^2 = I$ has only the solutions $\pm I$ in $G$) has reduced the possible structures of $S$ to two, without any computation inside $S$.
+
+  **Step 7 ($S$ is not cyclic).** By parts 4 and 3 of [[grp.linear.quaternion-subgroup-of-sl2]], $G$ has a subgroup $H$ of order $8$ that is not abelian. $H$ is a $2$-subgroup of $G$, so it is contained in some Sylow $2$-subgroup, which is a conjugate of $S$ ([[grp.sylow.containment]]): $H \le g S g^{-1}$ for some $g \in G$. Then $g^{-1} H g \le S$ is a non-abelian subgroup of $S$. A cyclic group is abelian and so are all its subgroups; so $S$ is not cyclic. By Step 6, $S \cong Q_{2^n}$, and $-I$ is its only element of order $2$. This is part 3.
+
+  **Step 8 (the quotient $G/Z$).** Let $q$ be odd. By part 2 of [[grp.linear.centre-of-gl]], $Z(G) = \lbrace aI : a^2 = 1 \rbrace = \lbrace I, -I \rbrace = Z$, of order $2$.
+
+  *The prime $2$.* Let $S$ be a Sylow $2$-subgroup of $G$. By Step 6, $Z \le S$, so $SZ = S$. By parts (a) and (b) of [[grp.sylow.sylow-of-quotient]], the Sylow $2$-subgroups of $G/Z$ are exactly the groups $SZ/Z = S/Z$, and their order is $2^n/2 = 2^{n-1}$. To identify $S/Z$, use $S \cong Q_{2^n}$ (Step 7): in a generalised quaternion group the centre is the subgroup generated by the only element of order $2$, and the quotient by the centre is the dihedral group $D_{2^{n-2}}$ of order $2^{n-1}$ if $n \ge 4$ and the Klein four-group $V_4$ if $n = 3$ (parts 1 and 2 of [[grp.pgroups.generalised-quaternion-properties]]). An isomorphism $S \to Q_{2^n}$ preserves the orders of elements, so it carries the only element of order $2$ of $S$, which is $-I$, to the only element of order $2$ of $Q_{2^n}$. So that centre is $Z$, and $S/Z$ is $D_{2^{n-2}}$ or $V_4$ accordingly.
+
+  *When $n = 3$.* An odd $q$ is $\pm 1$ or $\pm 3$ modulo $8$. If $q = 8t \pm 3$, then $q^2 - 1 = 64t^2 \pm 48t + 8 \equiv 8 \pmod{16}$, so $n = 3$. If $q = 8t \pm 1$, then $q^2 - 1 = 64t^2 \pm 16t$ is divisible by $16$, so $n \ge 4$. So $n = 3$ exactly when $q \equiv 3$ or $5 \pmod 8$.
+
+  *Odd primes.* Let $\ell$ be an odd prime and $P$ a Sylow $\ell$-subgroup of $G$. The order of $P \cap Z$ divides $|P|$, which is odd, and divides $|Z| = 2$ ([[grp.cosets.lagrange]]); so $P \cap Z = \lbrace I \rbrace$. The quotient map $G \to G/Z$ restricted to $P$ has kernel $P \cap Z$ and image $PZ/Z$, so it is an isomorphism from $P$ onto $PZ/Z$ ([[grp.homs.first-isomorphism]]). By parts (a) and (b) of [[grp.sylow.sylow-of-quotient]], $PZ/Z$ is a Sylow $\ell$-subgroup of $G/Z$, and every Sylow $\ell$-subgroup of $G/Z$ has this form. This is part 4. $\blacksquare$
+
+  *Where the hypotheses were used.* Finiteness of the field gives the order of $G$ and makes the Sylow theorems available; it also gives the cyclic group $\mathbb{F}_q^\ast$, the non-split torus and the quaternion subgroup. Determinant $1$ enters in Step 4, where $A_2$ is the kernel of the determinant, and it is what makes $-I$ the only element of order $2$ (Step 6); in $GL_2(\mathbb{F}_q)$ the matrix $\operatorname{diag}(1, -1)$ is another. That $q$ is odd is used in Steps 6 to 8, for $1 \ne -1$. That $r \ne p$ and $r$ is odd is used in Step 5, to place $r$ in exactly one of $q - 1$, $q + 1$.
+
+  *Where the Sylow theorems enter.* For $p$ and for the odd primes a subgroup of the full prime power order is exhibited, so the existence theorem is not needed there. For the prime $2$ none is exhibited: Step 6 starts from an arbitrary Sylow $2$-subgroup and uses that it has order $2^n$. Conjugacy carries the structure of one Sylow subgroup to all, and containment places the quaternion subgroup of order $8$ inside a Sylow $2$-subgroup (Step 7).
+
+  *The remarks after the theorem.* If $q$ is even, then $1 = -1$ in $\mathbb{F}_q$ and $Z = \lbrace I \rbrace$. A dihedral group $D_m$ with $m \ge 3$ has at least $m$ elements of order $2$, its reflections, and $V_4$ has three; a generalised quaternion group has one. So the groups in part 3 are not dihedral and those in part 4 are not generalised quaternion. For $q = p^k$ with $k \ge 2$, every element of $U$ has order $1$ or $p$ and $|U| = p^k > p$, so $U$ is not cyclic.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 501
+  last: 501
+proves: grp.linear.sylow-subgroups-of-sl2
+scope_review: reconciled
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.actions.cauchy
+- grp.cosets.lagrange
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.first-isomorphism
+- grp.linear.centre-of-gl
+- grp.linear.elementary-matrix-relations
+- grp.linear.elements-of-order-two-in-sl2
+- grp.linear.nonsplit-torus-of-gl2
+- grp.linear.order-of-sl
+- grp.linear.quaternion-subgroup-of-sl2
+- grp.pgroups.generalised-quaternion-properties
+- grp.pgroups.unique-subgroup-of-order-p
+- grp.sylow.conjugacy
+- grp.sylow.containment
+- grp.sylow.counting
+- grp.sylow.first-facts
+- grp.sylow.maximal-has-full-order
+- grp.sylow.sylow-of-quotient
+steps:
+- id: sylow-p
+  inputs:
+  - x(a) x(b) = x(a + b) for the matrices x(a) with rows (1, a) and (0, 1)
+  - the special linear group of degree 2 over a field with q elements has q(q − 1)(q + 1) elements
+  output: U is a Sylow p-subgroup of G, elementary abelian of order q.
+- id: fixed-line
+  output: The vectors fixed by gUg⁻¹ form the line g⟨e₁⟩, so the normaliser of U is the group of upper triangular matrices of determinant 1.
+  after:
+  - sylow-p
+  technique: tech.stabilise-a-flag
+- id: count-p
+  inputs:
+  - the number of Sylow subgroups is the index of the normaliser of one of them
+  output: G has q + 1 Sylow p-subgroups, in bijection with the lines.
+  after:
+  - fixed-line
+  technique: tech.act-by-conjugation-on-subgroups
+- id: cyclic-overgroup
+  inputs:
+  - the multiplicative group of a finite field is cyclic
+  - there is a matrix without eigenvalue, and its centraliser in GL₂ is cyclic of order q² − 1
+  - the image of a homomorphism is isomorphic to the quotient by the kernel
+  output: G has a cyclic subgroup of order q − 1 and a cyclic subgroup of order divisible by q + 1.
+- id: sylow-r
+  inputs:
+  - a cyclic group has a subgroup of each order dividing its order, and its subgroups are cyclic
+  - all Sylow subgroups for one prime are conjugate
+  output: For an odd prime r other than p, every Sylow r-subgroup is cyclic.
+  after:
+  - cyclic-overgroup
+- id: one-involution
+  inputs:
+  - q is odd
+  - −I is the only element of order 2 in SL₂(F) when 1 ≠ −1
+  - a group of even order has an element of order 2
+  - a group of order 2^n with exactly one subgroup of order 2 is cyclic or generalised quaternion
+  output: 'Core step: a Sylow 2-subgroup S contains −I and has exactly one subgroup of order 2, so S is cyclic or generalised quaternion.'
+- id: not-cyclic
+  inputs:
+  - SL₂ over a finite field of odd order has a non-abelian subgroup of order 8
+  - every 2-subgroup lies in a conjugate of a given Sylow 2-subgroup
+  output: S contains a conjugate of a non-abelian subgroup of order 8, so S is generalised quaternion.
+  after:
+  - one-involution
+  technique: tech.eliminate-from-a-complete-list
+- id: quotient
+  inputs:
+  - the centre of SL₂(F) is the set of scalar matrices aI with a² = 1
+  - the Sylow subgroups of a quotient G/N are the images PN/N of the Sylow subgroups P of G
+  - the quotient of a generalised quaternion group of order 2^n by its centre is dihedral of order 2^(n−1), or a Klein four-group when n = 3
+  output: The Sylow 2-subgroups of G/Z are the S/Z, dihedral or Klein four-groups; the odd Sylow subgroups map isomorphically.
+  after:
+  - not-cyclic
+  technique: tech.follow-a-sylow-into-subgroup-or-quotient
+requires:
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: Gives the order q(q - 1)(q + 1), from which the order of each Sylow subgroup is read.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Part (c) makes a subgroup of the full prime power order a Sylow subgroup, and part (a) gives a Sylow 2-subgroup to start from.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: An arbitrary Sylow 2-subgroup has order 2^n, the full power of 2 dividing the order of the group; parts 3 and 4 use this order.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: All Sylow subgroups for one prime are conjugate, so the structure found for one holds for all.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: Part 1 shows that U is the image of the additive group of the field under a homomorphism.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Part 1 gives the number of Sylow p-subgroups as the index of the normaliser of U.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has a subgroup of each order dividing its order, and its subgroups are cyclic.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The multiplicative group of the finite field is cyclic, which makes the diagonal subgroup of determinant 1 cyclic of order q - 1.
+- atom: grp.linear.nonsplit-torus-of-gl2
+  capability: apply
+  reason: Parts 3 and 4 supply a cyclic subgroup of order q^2 - 1 of the general linear group, whose elements of determinant 1 give the cyclic subgroup of order divisible by q + 1.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The index of the kernel of the determinant on the torus is the order of its image, a subgroup of the multiplicative group of the field.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of that image divides q - 1, and the order of the intersection of a Sylow subgroup for an odd prime with the centre divides both orders.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: A Sylow 2-subgroup has even order, so it has an element of order 2.
+- atom: grp.linear.elements-of-order-two-in-sl2
+  capability: apply
+  reason: Part 1 says that -I is the only element of order 2 when q is odd.
+- atom: grp.pgroups.unique-subgroup-of-order-p
+  capability: apply
+  reason: A 2-group with exactly one subgroup of order 2 is cyclic or generalised quaternion.
+- atom: grp.linear.quaternion-subgroup-of-sl2
+  capability: apply
+  reason: Supplies a non-abelian subgroup of order 8, which rules out the cyclic case.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: The subgroup of order 8 lies in a conjugate of the given Sylow 2-subgroup.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: Part 2 identifies the centre of the special linear group in dimension 2 as the two scalar matrices I and -I.
+- atom: grp.sylow.sylow-of-quotient
+  capability: apply
+  reason: Parts (a) and (b) describe the Sylow subgroups of the quotient by the centre as the images of those of the group.
+- atom: grp.pgroups.generalised-quaternion-properties
+  capability: apply
+  reason: Parts 1 and 2 give the centre of the generalised quaternion group and identify the quotient by it as dihedral or a Klein four-group.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/SylowOfSL2ByOneInvolution.lean
+  declaration: Arche.Lessons.Linear.SylowOfSL2ByOneInvolution.partsOneTwo
+  partial: true
+  scope: 'Not yet certified: the formal proof follows the atom''s route and stops inside step one-involution. For a finite field F with q elements and characteristic p, the declaration partsOneTwo assembles steps sylow-p to sylow-r, which give parts 1 and 2 of the theorem. Step sylow-p is sylowP (with SylowOfSL2.unipotentMap, unipotentEquiv, unipotentPowChar, unipotentSylow and cardSL2). Step fixed-line is Fix, fixedU, fixedSpan, transport (equation (1)), column, normalizer (both inclusions as in the prose) and cardNormalizer. Step count-p is countP (Mathlib''s Sylow.card_eq_index_normalizer), lineOf, lineCount and linesBijective (the bijection with the lines). Step cyclic-overgroup is diag, split and nonsplit (the kernel of the determinant on the non-split torus of NonsplitTorus, with Mathlib''s first isomorphism theorem and Lagrange). Step sylow-r is oddFactor, cyclicSubgroup, inOvergroup and sylowR. Step one-involution, the core step, is formalised in oneInvolution up to its last sentence: n ≥ 3, a Sylow 2-subgroup S has order 2^n, contains −1 as its only element of order 2 and has exactly one subgroup of order 2. The obstacle is the quoted classification grp.pgroups.unique-subgroup-of-order-p (a group of order 2^n with one subgroup of order 2 is cyclic or generalised quaternion): it has no Lean certificate in the repository and is not in Mathlib, TauCeti or Hex, so the conclusion that S is cyclic or generalised quaternion is not formalised, and nothing is assumed in its place. Of the later steps the file proves, as separate lemmas, what does not rest on the classification: for not-cyclic, that S contains a conjugate of a non-abelian subgroup of order 8 and is not cyclic (notCyclic); for quotient, the centre {1, −1}, that the Sylow 2-subgroups of G/Z are the images S/Z of order 2^(n−1), that n = 3 exactly when q is 3 or 5 modulo 8, and the statement on odd primes (centre, quotientTwo, residue, quotientOdd). Not formalised: that S is generalised quaternion (part 3) and that S/Z is dihedral or a Klein four-group (part 4), the latter also resting on the quoted grp.pgroups.generalised-quaternion-properties.'

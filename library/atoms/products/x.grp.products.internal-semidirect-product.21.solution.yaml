@@ -32,6 +32,33 @@ references:
 - grp.products.semidirect-unique-factorisation
 - grp.solvable.schur-zassenhaus
 - tech.rewrite-to-a-normal-form
+steps:
+- id: cocycle
+  inputs:
+  - K is a complement of N, so each coset Nh contains exactly one element d(h)h of K
+  output: d(hh′) = d(h) φ_h(d(h′)) for all h, h′ in H.
+  technique: tech.rewrite-to-a-normal-form
+- id: average
+  inputs:
+  - the identity for d
+  - N is abelian
+  - h′ ↦ hh′ is a bijection of H
+  output: With m = |H| and u the product of the d(h′) over h′ in H, d(h)^m = u φ_h(u)⁻¹ for every h in
+    H.
+  after:
+  - cocycle
+  technique: tech.average-over-the-group
+- id: root
+  inputs:
+  - gcd(|N|, m) = 1
+  output: n ↦ n^m is a bijection of N. With v^m = u, d(h) = v φ_h(v)⁻¹.
+  after:
+  - average
+- id: conjugate
+  output: The element of K in the coset Nh is vhv⁻¹, so K = vHv⁻¹.
+  after:
+  - cocycle
+  - root
 annotations:
   technique_note:
   - None from the registry. The move is to multiply an identity over every element of a finite group and

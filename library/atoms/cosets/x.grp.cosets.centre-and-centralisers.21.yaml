@@ -12,3 +12,18 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Two centralisers are asked for.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question is whether they are cyclic.
+prerequisite_assessment:
+  assessor: Fable

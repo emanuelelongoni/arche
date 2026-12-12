@@ -22,3 +22,23 @@ relations:
   target: grp.cosets.product-formula
   reason: Proof A divides the product formula for L and K by the one for H and K; Proof B uses its count
     of the cosets of K in HK.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The formula is between indices.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The other factors count cosets inside the product sets HK and LK.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/IndexSplitsAcrossASubgroup.lean
+  declaration: Arche.Lessons.Cosets.Statements.IndexSplitsAcrossASubgroup.indexSplitsAcrossASubgroup
+  scope: In an arbitrary group with H ≤ L, each coset count is the Nat.card of left-coset classes whose
+    cosets are contained in the indicated pointwise product. Finite relative index of H ∩ K in L ensures
+    that every count and relative index in the identity is finite, so the zero convention for infinite
+    types does not apply. The theorem gives H = L when the two coset counts agree and the intersection
+    index is one, and it states the exact rational product-size ratio when L and K are finite.
+evidence_assessment:
+  value: certified
+  assessor: Sol

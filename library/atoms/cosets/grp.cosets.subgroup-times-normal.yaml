@@ -30,3 +30,27 @@ relations:
   target: grp.homs.second-isomorphism
   reason: The three facts HN is a subgroup, N is normal in HN, and H ∩ N is normal in H are exactly what
     is needed to state that HN/N is isomorphic to H/(H ∩ N); Exercise 9 counts both sides.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: One factor is normal, and each part concludes a normality.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: HN and NH are product sets.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The product is identified with the join of H and N.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/SubgroupTimesNormal.lean
+  declaration: Arche.Lessons.Cosets.Statements.SubgroupTimesNormal.subgroupTimesNormal
+  scope: For an arbitrary subgroup H and ambient normal subgroup N, the theorem equates left and right
+    translates of N and identifies the commuting pointwise products with the subgroup join. It states
+    the relative normality of N in the join and of the intersection in H using subgroupOf, and ambient
+    normality of the join if H is also normal. The size formula uses natural-number cardinalities with
+    both factors explicitly finite. The cited examples about the limits of these normality conclusions
+    are outside the declaration's scope.
+evidence_assessment:
+  value: certified
+  assessor: Sol

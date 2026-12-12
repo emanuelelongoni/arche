@@ -19,3 +19,21 @@ references:
 - grp.cosets.eg-centralisers-in-s3-d4-q8
 - grp.cosets.eg-centres-of-small-groups
 - grp.cosets.maximal-abelian-self-centralising
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Uses D_4 with the quarter turn r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.cosets.maximal-abelian-self-centralising
+  capability: apply
+  reason: An abelian subgroup equal to its centraliser is maximal abelian.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: 'Part 3: the centraliser of a set lies in the centraliser of each of its elements.'
+- atom: grp.cosets.eg-centres-of-small-groups
+  capability: apply
+  reason: Gives the centre of D_4.
+- atom: grp.cosets.eg-centralisers-in-s3-d4-q8
+  capability: apply
+  reason: Gives the centraliser of every element of D_4.
+prerequisite_assessment:
+  assessor: Fable

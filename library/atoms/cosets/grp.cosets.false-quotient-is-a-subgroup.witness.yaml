@@ -15,3 +15,21 @@ references:
 - grp.classification.order-up-to-7
 - grp.cosets.eg-quotients-by-centre-d4-q8
 - grp.products.complement
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: Uses the quaternion group with the elements i, j, k and their products.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Uses the Klein four-group and its three subgroups of order 2.
+- atom: grp.cosets.eg-quotients-by-centre-d4-q8
+  capability: apply
+  reason: Shows that Q_8 modulo {1, -1} is a four-group.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: 'Minimality: the list of groups of order at most 7, all abelian except S_3.'
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: 'Infinite witness: Z/2Z has order 2.'
+prerequisite_assessment:
+  assessor: Fable

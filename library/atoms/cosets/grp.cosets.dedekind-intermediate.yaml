@@ -11,3 +11,18 @@ source:
   first: 125
   last: 129
 references: []
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Hypothesis and conclusion are stated with product sets and factorisations.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/DedekindIntermediate.lean
+  declaration: Arche.Lessons.Cosets.Statements.DedekindIntermediate.dedekindIntermediate
+  scope: This uses subgroups H ≤ L in an arbitrary group and allows K to be any subset. It states the
+    restricted pointwise factorisation under L ⊆ HK and the global HK = G special case, including preservation
+    of the trivial intersection, written as the singleton {1}.
+evidence_assessment:
+  value: certified
+  assessor: Sol

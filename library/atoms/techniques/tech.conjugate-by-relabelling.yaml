@@ -18,7 +18,8 @@ details:
   - grp.permutations.generators-of-sn
   - grp.permutations.an-simple
   - grp.permutations.class-splitting-in-an
-  - grp.permutations.aut-of-sn
+  - grp.zoo.s3-automorphisms.proof-act-on-the-three-involutions
+  - grp.permutations.automorphisms-preserving-transpositions.proof-the-star-of-transpositions-goes-to-a-star
   near:
   - tech.transport-structure-along-an-isomorphism
   - tech.catch-one-generator-and-conjugate
@@ -33,6 +34,9 @@ requires:
 references: []
 relations:
 - relation: catalogue-instance
+  target: grp.permutations.automorphisms-preserving-transpositions.proof-the-star-of-transpositions-goes-to-a-star
+  reason: Step relabel conjugates each transposition (1 i) by the permutation read off from the image star, by applying it to the two entries; this is the step of the proof of the nominated theorem on the automorphisms of S_n, for every n other than 6, at which the automorphism is shown to be inner.
+- relation: catalogue-instance
   target: grp.permutations.an-simple
   reason: The technique author lists this mathematical unit as an instance of the move; the step-level
     occurrence is in grp.permutations.an-simple.proof-cases-on-cycle-type-down-to-a-3-cycle.
@@ -45,6 +49,10 @@ relations:
 - relation: catalogue-instance
   target: grp.permutations.generators-of-sn
   reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.zoo.s3-automorphisms.proof-act-on-the-three-involutions
+  reason: Step relabel computes the conjugate of a transposition by relabelling its entries, which shows
+    that the inner automorphisms of S₃ realise every permutation of the transpositions.
 - relation: confusable-with
   target: tech.catch-one-generator-and-conjugate
   reason: The technique catalogue identifies these moves as easily confused.

@@ -33,3 +33,18 @@ annotations:
   related_uses:
   - '[[grp.cosets.eg-every-element-a-square]] is part (c) for $\mathbb{C}^\times$; [[x.grp.cosets.index.10]]
     treats $\mathbb{Q}$ under addition. Exercise 20 shows that a finite group cannot have infinitely many.'
+requires:
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: A subgroup of index 2 contains every square.
+- atom: grp.cosets.eg-standard-index-two
+  capability: apply
+  reason: The positive reals have index 2 in the non-zero reals.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law forces equality with the subgroup of squares.
+- atom: grp.cosets.two-subgroups-of-index-two
+  capability: apply
+  reason: Two subgroups of index 2 give a third.
+prerequisite_assessment:
+  assessor: Fable

@@ -34,3 +34,15 @@ annotations:
   related_uses:
   - '[[grp.cosets.commuting-probability]] is the case $p = 2$; [[grp.pgroups.centre-nontrivial]] uses
     divisibility by $p$ of noncentral class sizes in a $p$-group.'
+requires:
+- atom: x.grp.cosets.centre-and-centralisers.22.solution
+  capability: apply
+  reason: A non-abelian group of order p^3 has p^2 + p - 1 classes.
+- atom: grp.cosets.commuting-probability
+  capability: apply
+  reason: Commuting pairs are counted by classes and by centralisers.
+- atom: grp.cosets.central-quotient-not-prime
+  capability: apply
+  reason: The index of the centre is neither 1 nor a prime.
+prerequisite_assessment:
+  assessor: Fable

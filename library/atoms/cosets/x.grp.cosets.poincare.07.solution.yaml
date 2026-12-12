@@ -25,3 +25,18 @@ annotations:
   related_uses:
   - '[[grp.cosets.false-product-size-divides-means-subgroup]] and [[grp.cosets.product-is-subgroup]] are
     about the same gap between a product set and a subgroup.'
+requires:
+- atom: grp.cosets.index-of-intersection
+  capability: apply
+  reason: Step 2 is that proposition, so it is correct.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In the witness HK has 4 elements, which does not divide 6, so it is not a subgroup.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness is in S_3.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness is in S_3.
+prerequisite_assessment:
+  assessor: Fable

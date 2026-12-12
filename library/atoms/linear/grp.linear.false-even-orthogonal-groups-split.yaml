@@ -1,0 +1,23 @@
+id: grp.linear.false-even-orthogonal-groups-split
+kind: refuted-claim
+cluster: linear
+status: draft
+body: |-
+  **False: "for every $n \ge 1$, $O(n)$ is the internal direct product of $SO(n)$ and $\lbrace I, -I \rbrace$" (part 3 of [[grp.linear.odd-orthogonal-groups-split]] without the hypothesis that $n$ is odd).**
+
+  *Why it is tempting.* $SO(n)$ is normal of index $2$ and $\lbrace I, -I \rbrace$ is a central subgroup of order $2$, so the orders seem to fit. In $O(3)$ every element is $\pm$ a rotation, and one expects the same in the plane.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 665
+  last: 665
+references:
+- grp.linear.odd-orthogonal-groups-split
+requires:
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The claim is about the orthogonal group and its subgroup of determinant 1.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The claim asserts an internal direct product of two subgroups.
+prerequisite_assessment:
+  assessor: Fable

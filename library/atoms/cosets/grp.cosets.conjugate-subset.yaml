@@ -21,3 +21,21 @@ source:
   last: 176
 references:
 - grp.cosets.set-product
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The conjugate gSg^{-1} is a set product.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Elements are conjugated one at a time, and the class of an element is one of the cases.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The example distinguishes a set that is not a subgroup from a family of subgroups.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The illustration is computed in a symmetric group on a few points.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The illustration writes and multiplies permutations in cycle notation.
+prerequisite_assessment:
+  assessor: Fable

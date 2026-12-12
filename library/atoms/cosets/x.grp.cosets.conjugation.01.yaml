@@ -19,3 +19,24 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Each part asks for a conjugate of an element.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (c) is set in D_4.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (d) is set in Q_8.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Part (e) is set in GL_2(Q).
+prerequisite_assessment:
+  assessor: Fable

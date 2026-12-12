@@ -30,3 +30,15 @@ annotations:
   related_uses:
   - The groups of order $4$ are told apart by element orders again in Exercise 3; the invariant that separates
     $N$ from $M$ inside $G$ (being twice an element) is the subject of [[grp.abelian.invariant-factors]].
+requires:
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: All subgroups of the abelian group are normal.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: The order of a coset is the least multiple landing in the subgroup.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: A group of order 4 is cyclic or V_4.
+prerequisite_assessment:
+  assessor: Fable

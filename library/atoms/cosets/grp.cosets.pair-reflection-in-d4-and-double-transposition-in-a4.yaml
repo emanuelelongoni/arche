@@ -36,3 +36,27 @@ references:
 - grp.cosets.eg-classes-of-small-groups
 - grp.cosets.subgroup-of-normal-cyclic
 - x.grp.cosets.normal-subgroups.07
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both cases are towers of normal inclusions.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Uses D_4 with the quarter turn r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: A_4 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Every subgroup of the abelian middle group is normal in it.
+- atom: grp.cosets.eg-classes-of-small-groups
+  capability: apply
+  reason: Gives the classes of D_4, of which V is a union.
+- atom: x.grp.cosets.normal-subgroups.07.solution
+  capability: apply
+  reason: Shows that V_4 is normal in A_4.
+prerequisite_assessment:
+  assessor: Fable

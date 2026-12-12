@@ -1,0 +1,25 @@
+id: grp.linear.false-tetrahedron-symmetry-is-a4-times-c2
+kind: refuted-claim
+cluster: linear
+status: draft
+body: |-
+  **False: "the full symmetry group of the regular tetrahedron is $A_4 \times C_2$."** Here the symmetry group is $\mathrm{Sym}(\mathsf{T}) = \lbrace g \in O(3) : g(\mathsf{T}) = \mathsf{T} \rbrace$ for the vertex set $\mathsf{T}$ of [[grp.linear.rotation-groups-of-the-solids]], and the claim is that it is isomorphic to the direct product of $A_4$ and a group of order $2$.
+
+  *Why it is tempting.* The rotation group of the tetrahedron is $A_4$, of index $2$ in the symmetry group, and the orders fit: $24 = 12 \cdot 2$. For the cube and the icosahedron the symmetry group is the rotation group times $\lbrace I, -I \rbrace$ ([[grp.linear.symmetry-groups-of-the-solids]]), and for every subgroup of $O(3)$ that contains $-I$ the same splitting holds ([[grp.linear.odd-orthogonal-groups-split]]).
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 717
+  last: 717
+references:
+- grp.linear.odd-orthogonal-groups-split
+- grp.linear.rotation-groups-of-the-solids
+- grp.linear.symmetry-groups-of-the-solids
+requires:
+- atom: grp.linear.rotation-groups-of-the-solids
+  capability: read
+  reason: The claim is about the tetrahedron defined there, whose rotation group is the alternating group of degree 4.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The claim asserts an isomorphism with a direct product of two groups.
+prerequisite_assessment:
+  assessor: Fable

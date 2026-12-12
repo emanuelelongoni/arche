@@ -41,3 +41,18 @@ annotations:
   related_uses:
   - The tables of subgroups are in [[grp.zoo.d4-subgroup-lattice]] and [[grp.zoo.q8-subgroup-lattice]];
     the comparison of $D_4$ with $Q_8$ continues in [[grp.zoo.q8-versus-d4]].
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Subgroups of index 2 are normal.
+- atom: grp.cosets.false-quotient-is-a-subgroup.witness
+  capability: apply
+  reason: Q_8 has no subgroup isomorphic to V_4.
+- atom: grp.zoo.s4-normal-series
+  capability: apply
+  reason: The normal subgroups of S_4.
+- atom: grp.cosets.eg-a4-s4-mod-v4
+  capability: apply
+  reason: The quotient of S_4 by V is S_3.
+prerequisite_assessment:
+  assessor: Fable

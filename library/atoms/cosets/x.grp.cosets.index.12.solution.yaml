@@ -31,3 +31,15 @@ annotations:
   - Subgroups of index $2$ are studied in [[grp.cosets.index-two-normal]] and [[grp.cosets.index-two-contains-squares]],
     which proves the first step again from normality. Part (b) is the case $n = 2$ of Exercise 17. The
     quaternion group is [[grp.zoo.q8]].
+requires:
+- atom: grp.cosets.power-lands-in-finite-index
+  capability: apply
+  reason: A subgroup of index 2 contains every square.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law compares the subgroup with the subgroup of squares or doubles.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: Part (b) uses a transversal of 2Z^2.
+prerequisite_assessment:
+  assessor: Fable

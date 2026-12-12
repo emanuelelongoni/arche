@@ -23,3 +23,12 @@ source:
 references:
 - grp.cosets.commuting-probability
 - grp.cosets.eg-centralisers-in-s3-d4-q8
+requires:
+- atom: grp.cosets.commuting-probability
+  capability: read
+  reason: Defines the set P of commuting pairs and states the bounds that the example tests.
+- atom: grp.cosets.eg-centralisers-in-s3-d4-q8
+  capability: apply
+  reason: Gives the order of every centraliser in the three groups.
+prerequisite_assessment:
+  assessor: Fable

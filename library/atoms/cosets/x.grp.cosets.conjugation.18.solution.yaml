@@ -30,3 +30,12 @@ annotations:
     of order $2$ ([[grp.foundations.even-order-has-involution]]). In the other direction, every element of
     $S_n$ is conjugate to its inverse (Exercise 9 for $D_n$; [[grp.permutations.conjugacy-is-cycle-type]]
     for $S_n$).
+requires:
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: 'Part 2: the conjugate of an inverse is the inverse of the conjugate.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of an element divides the odd order of G.
+prerequisite_assessment:
+  assessor: Fable

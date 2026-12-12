@@ -13,3 +13,12 @@ source:
 refutes: grp.cosets.false-tower-without-containment
 references:
 - grp.cosets.poincare
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+prerequisite_assessment:
+  assessor: Fable

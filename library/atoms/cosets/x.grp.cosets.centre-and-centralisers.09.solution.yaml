@@ -40,3 +40,12 @@ annotations:
     the same subgroups in that case. Equivalently, (a) is parts 2 and 3 of [[grp.cosets.centraliser]]:
     $C_G(x) = C_G(\langle x \rangle)$ by part 2 with $S = \lbrace x \rbrace$, and $C_G(\langle x \rangle)
     \subseteq C_G(x^k)$ by part 3, since $x^k \in \langle x \rangle$.'
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The example for (c) is a product of Z and S_3.
+- atom: grp.cosets.eg-centres-of-small-groups
+  capability: apply
+  reason: The centraliser of a 3-cycle in S_3 is A_3.
+prerequisite_assessment:
+  assessor: Fable

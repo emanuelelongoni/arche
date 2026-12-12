@@ -22,3 +22,15 @@ source_proof_group:
 - grp.cosets.index-multiplicative.proof-divide-orders
 references:
 - grp.cosets.transversal-product
+requires:
+- atom: grp.cosets.index-multiplicative.proof-refine-the-partition
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.index-multiplicative.proof-divide-orders
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.transversal-product
+  capability: read
+  reason: The comparison identifies that theorem with Proof A, the representatives kept.
+prerequisite_assessment:
+  assessor: Fable

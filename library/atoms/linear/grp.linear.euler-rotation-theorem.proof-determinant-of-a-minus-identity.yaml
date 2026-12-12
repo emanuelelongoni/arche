@@ -1,0 +1,71 @@
+id: grp.linear.euler-rotation-theorem.proof-determinant-of-a-minus-identity
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of Euler's rotation theorem: the determinant of $A - I$.**
+
+  *Idea.* A vector fixed by $A$ is a vector in the kernel of $A - I$, so a non-zero one exists as soon as $\det(A - I) = 0$. Because $A$ is orthogonal, multiplying $A - I$ by $A^{\mathsf T}$ gives the transpose of $I - A = -(A - I)$. Taking determinants gives $\det(A - I) = (-1)^3 \det(A - I)$, and since $3$ is odd this forces $\det(A - I) = 0$. Once a fixed unit vector is found, the proposition on rotations about a fixed unit vector gives everything else.
+
+  *Notation.* $I$ is the $3 \times 3$ identity matrix and $M^{\mathsf T}$ is the transpose of $M$. That $A \in SO(3)$ means $A^{\mathsf T} A = I$ and $\det A = 1$. For $x \in \mathbb{R}^3$, $|x| = \sqrt{x \cdot x}$ is its length.
+
+  **Step 1 (the core step: $\det(A - I) = 0$).** Multiply out, using $A^{\mathsf T} A = I$:
+
+  $$A^{\mathsf T}(A - I) = A^{\mathsf T} A - A^{\mathsf T} = I - A^{\mathsf T} = (I - A)^{\mathsf T} .$$
+
+  Now take determinants, using three laws ([[grp.linear.determinant-laws]]): the determinant of a product is the product of the determinants; a matrix and its transpose have the same determinant; and $\det(-M) = (-1)^3 \det M$ for a $3 \times 3$ matrix $M$, because $-M$ is obtained from $M$ by multiplying each of the three columns by $-1$ and the determinant is linear in each column.
+
+  - Left side: $\det A^{\mathsf T} \cdot \det(A - I) = \det A \cdot \det(A - I) = \det(A - I)$, because $\det A = 1$.
+  - Right side: $\det (I - A)^{\mathsf T} = \det(I - A) = \det\bigl(-(A - I)\bigr) = (-1)^3 \det(A - I) = -\det(A - I)$.
+
+  So $\det(A - I) = -\det(A - I)$, that is, $2\det(A - I) = 0$, and $\det(A - I) = 0$.
+
+  **Step 2 (a fixed unit vector; part 1).** A square matrix of determinant $0$ is not invertible ([[grp.linear.determinant-laws]]), hence not injective as a map of $\mathbb{R}^3$ to itself; so there is a non-zero $x \in \mathbb{R}^3$ with $(A - I)x = 0$, that is, $Ax = x$. Put $u = x/|x|$, which is possible because $|x| \ne 0$. Then $|u| = 1$, and $Au = Ax/|x| = x/|x| = u$ because $A$ is linear. This is part 1. Steps 1 and 2 are the case $n = 3$ of part 1 of [[grp.linear.fixed-vectors-of-orthogonal-matrices]].
+
+  **Step 3 (the rotation about $u$; parts 2 to 4).** Let $u$ be any unit vector with $Au = u$, and apply [[grp.linear.rotation-about-a-fixed-unit-vector]] to $A$ and $u$.
+
+  - *Part 2* is part 1 of that proposition.
+  - *Part 3.* Its part 3 is $\operatorname{tr} A = 1 + 2\cos t$, so $\cos t = (\operatorname{tr} A - 1)/2$ is determined by $A$. If $A = I$ then $\operatorname{tr} A = 3$. Conversely, if $\operatorname{tr} A = 3$ then $\cos t = 1$, hence $\sin t = 0$, and the two equations of part 2 read $Av = v$ and $Aw = w$. So $A$ fixes the three vectors $u, v, w$ of a basis, and $A = I$.
+  - *Part 4.* Let $A \ne I$. By its part 4 the vectors fixed by $A$ are the multiples of $u$. The unit vectors among the multiples $cu$ are those with $|c| = 1$, namely $u$ and $-u$; so a fixed unit vector is determined up to sign. By its part 2 the number $t$ is determined by $A$ and $u$ up to a multiple of $2\pi$, and by its part 5 the vector $-u$ goes with the number $-t$. $\blacksquare$
+
+  *Where the hypotheses were used.* $A^{\mathsf T} A = I$ gives the identity at the start of Step 1, and $\det A = 1$ removes the factor $\det A^{\mathsf T}$ there; both are also hypotheses of the proposition used in Step 3. The dimension enters through the sign $(-1)^3 = -1$ in Step 1: in an even dimension the same computation gives $\det(A - I) = \det(A - I)$, which says nothing.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 658
+  last: 658
+proves: grp.linear.euler-rotation-theorem
+scope_review: reconciled
+references:
+- grp.linear.determinant-laws
+- grp.linear.fixed-vectors-of-orthogonal-matrices
+- grp.linear.rotation-about-a-fixed-unit-vector
+steps:
+- id: singular
+  inputs:
+  - the determinant is multiplicative, unchanged by transposition and linear in each column
+  output: 'core step: Aᵀ(A − I) = (I − A)ᵀ gives det(A − I) = (−1)³ det(A − I), so det(A − I) = 0'
+- id: unit-vector
+  inputs:
+  - a matrix of determinant 0 is not invertible
+  output: A − I has a non-zero vector x in its kernel, and u = x/|x| is a unit vector with Au = u
+  after:
+  - singular
+- id: normal-form
+  inputs:
+  - an element of SO(3) with a fixed unit vector u is a rotation about u
+  output: In a positive orthonormal basis beginning with u, A is the rotation by t of the plane perpendicular to u; the trace, the axis and the angle follow.
+  after:
+  - unit-vector
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant is multiplicative, unchanged by transposition and changes sign under M -> -M in dimension 3; a matrix of determinant 0 has a non-zero kernel.
+- atom: grp.linear.rotation-about-a-fixed-unit-vector
+  capability: apply
+  reason: Once a fixed unit vector is found, that proposition gives the rotation of the perpendicular plane, the trace formula and the uniqueness of the axis and the angle.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/EulerRotation.lean
+  declaration: Arche.Lessons.Linear.EulerRotation.eulerByDeterminant
+  scope: Proves parts 1 to 4 for a real 3 by 3 matrix A in SO(3) by the steps of the atom in order, each a block of the proof named after the step. Step singular, the core step, computes Aᵀ(A − 1) = (1 − A)ᵀ and det(1 − A) = (−1)³ det(A − 1) directly in dimension 3, with Matrix.det_mul, Matrix.det_transpose and Matrix.det_neg for the quoted laws of the determinant; it does not call fixedVectors. Step unit-vector takes a kernel vector by Matrix.exists_mulVec_eq_zero_iff and divides it by its length. Step normal-form applies rotation, the certificate of the quoted proposition grp.linear.rotation-about-a-fixed-unit-vector, to every fixed unit vector; RotationFacts contains the rotation equations, the trace formula, A = 1 exactly when tr A = 3, the fixed line, the fixed unit vectors u and −u, the angle modulo 2π and the angle −t for −u. No step is left out.

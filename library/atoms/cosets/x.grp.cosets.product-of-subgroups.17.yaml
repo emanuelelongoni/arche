@@ -13,3 +13,12 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is on the indices of H and K.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The conclusion includes G = HK.
+prerequisite_assessment:
+  assessor: Fable

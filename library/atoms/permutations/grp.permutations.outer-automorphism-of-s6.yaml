@@ -1,0 +1,67 @@
+id: grp.permutations.outer-automorphism-of-s6
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (the automorphisms of $S_6$).** An automorphism of $S_6$ is *inner* if it is $x \mapsto \sigma x \sigma^{-1}$ for some $\sigma \in S_6$. The conjugacy classes of $S_6$ are the eleven sets of permutations of a given cycle type; they are named below by the lengths of the cycles, fixed points included.
+
+  1. $S_6$ has an automorphism that is not inner.
+  2. Let $\varphi$ be an automorphism of $S_6$ that is not inner. Then $\varphi$ exchanges the classes in each of the following three pairs, carrying each onto the other:
+
+     | class | size | | class | size |
+     |---|---|---|---|---|
+     | transpositions, $2,1,1,1,1$ | $15$ | $\leftrightarrow$ | products of three disjoint transpositions, $2,2,2$ | $15$ |
+     | $3$-cycles, $3,1,1,1$ | $40$ | $\leftrightarrow$ | products of two disjoint $3$-cycles, $3,3$ | $40$ |
+     | $6$-cycles, $6$ | $120$ | $\leftrightarrow$ | type $3,2,1$ | $120$ |
+
+     and $\varphi$ carries each of the other five classes onto itself: the identity; the products of two disjoint transpositions, type $2,2,1,1$ ($45$ elements); the $4$-cycles, type $4,1,1$ ($90$); type $4,2$ ($90$); and the $5$-cycles, type $5,1$ ($144$).
+  3. The composite of two automorphisms of $S_6$ that are not inner is inner. The inner automorphisms form a subgroup $\mathrm{Inn}(S_6)$ of index $2$ in $\mathrm{Aut}(S_6)$, isomorphic to $S_6$. So $\mathrm{Aut}(S_6)$ has order $1440$ and $\mathrm{Out}(S_6) = \mathrm{Aut}(S_6)/\mathrm{Inn}(S_6)$ has order $2$.
+
+  Part 2 holds for every automorphism that is not inner, not only for one constructed in a particular way. By part 3 any two of them differ by an inner automorphism, and an inner automorphism carries every class onto itself.
+
+  For $n \ne 6$ every automorphism of $S_n$ is inner ([[grp.permutations.aut-of-sn]]). A second description of an automorphism of $S_6$ that is not inner, through the projective line over the field of $5$ elements, is [[grp.linear.s6-outer-automorphism-from-pgl2-f5]].
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 781
+  last: 781
+references:
+- grp.permutations.aut-of-sn
+- grp.linear.s6-outer-automorphism-from-pgl2-f5
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The theorem describes the group of automorphisms of S_6.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The theorem separates the inner automorphisms from the others.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The classes in part 2 are named by cycle type.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: read
+  reason: The conjugacy classes of S_6 are the sets of permutations of a given cycle type.
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: Part 3 gives the order of the outer automorphism group.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 3 says that the inner automorphisms have index 2.
+relations:
+- relation: contrasts-with
+  target: grp.permutations.aut-of-sn
+  reason: For every other degree all automorphisms of S_n are inner; in degree 6 the inner ones are half of the automorphisms.
+- relation: illuminates
+  target: grp.linear.exceptional-isomorphisms
+  reason: The transitive subgroup of S_6 isomorphic to S_5 that produces the automorphism is PGL_2 over the field of 5 elements acting on the six points of the projective line.
+- relation: generalises
+  target: grp.linear.s6-outer-automorphism-from-pgl2-f5
+  reason: That theorem shows for one constructed automorphism that it carries transpositions to products of three disjoint transpositions; part 2 here gives the effect of every automorphism that is not inner on every conjugacy class.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfS6.lean
+  declaration: Arche.Lessons.Permutations.AutOfS6.outerAutomorphismOfS6
+  scope: 'Parts 1 to 3 for Perm (Fin 6), with inner meaning in the range of MulAut.conj. Part 1: an automorphism outside that range exists. Part 2: the cycle types are the eleven of the table, each class has the stated size, and for every automorphism that is not inner and every row, an element has the source type exactly when its image has the target type; Mathlib leaves fixed points out of the cycle type, so 3,2,1 appears as {3, 2}. Part 3: the composite of two automorphisms that are not inner is inner, the inner ones form a normal subgroup of index 2 isomorphic to Perm (Fin 6), the automorphism group has 1440 elements and the quotient has 2. The formal proof builds the automorphism from the Sylow 5-subgroups of Perm (Fin 5) and follows the proof by composing.'
+evidence_assessment:
+  value: certified
+  assessor: Sol

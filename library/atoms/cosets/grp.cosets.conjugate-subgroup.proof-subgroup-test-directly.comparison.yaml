@@ -16,3 +16,12 @@ source_proof_group:
 - grp.cosets.conjugate-subgroup.proof-image-under-conjugation
 - grp.cosets.conjugate-subgroup.proof-subgroup-test-directly
 references: []
+requires:
+- atom: grp.cosets.conjugate-subgroup.proof-image-under-conjugation
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.conjugate-subgroup.proof-subgroup-test-directly
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

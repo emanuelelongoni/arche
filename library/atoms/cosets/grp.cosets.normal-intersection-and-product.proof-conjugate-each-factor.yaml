@@ -65,12 +65,23 @@ annotations:
   packaging:
   - Direct, part by part.
 requires:
-- atom: grp.cosets.subgroup-times-normal
-  capability: apply
-  reason: Normal factors give a subgroup product.
 - atom: grp.cosets.join-of-permuting-family
   capability: apply
   reason: Describes the join by products from distinct members.
 - atom: grp.foundations.intersection-of-subgroups
   capability: apply
   reason: The intersection is already a subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conditions 2 and 3 are applied to each normal subgroup, and condition 2 gives the conclusions.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: NM = MN makes the product a subgroup and the join.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Part 2 conjugates a product factor by factor.
+- atom: grp.foundations.join-of-subgroups
+  capability: apply
+  reason: Part 4 uses that the join lies in every subgroup containing the members.
+prerequisite_assessment:
+  assessor: Fable

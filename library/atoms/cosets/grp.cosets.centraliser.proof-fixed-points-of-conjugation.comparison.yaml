@@ -17,3 +17,12 @@ source_proof_group:
 - grp.cosets.centraliser.proof-fixed-points-of-conjugation
 references:
 - grp.actions.stabiliser
+requires:
+- atom: grp.cosets.centraliser.proof-subgroup-test
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.centraliser.proof-fixed-points-of-conjugation
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

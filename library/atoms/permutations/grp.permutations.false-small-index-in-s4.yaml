@@ -1,0 +1,26 @@
+id: grp.permutations.false-small-index-in-s4
+kind: refuted-claim
+cluster: permutations
+status: draft
+body: |-
+  **False: "for every $n \ge 3$, the only proper subgroup of $S_n$ of index less than $n$ is $A_n$".**
+
+  *Why it is tempting.* It is true for every $n \ge 5$ ([[grp.permutations.small-index-in-sn]]), and it is true for $n = 3$. A subgroup of index $m$ gives an action of $S_n$ on $m$ points, and for $m < n$ the group $S_n$ looks too large to act on so few points except through the sign.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 631
+  last: 631
+references:
+- grp.permutations.small-index-in-sn
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The claim is about the subgroups of S_n.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: A_n is the one subgroup the claim allows.
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim bounds the index of a subgroup.
+prerequisite_assessment:
+  assessor: Fable

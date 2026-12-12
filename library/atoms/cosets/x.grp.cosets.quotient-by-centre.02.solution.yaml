@@ -31,3 +31,15 @@ annotations:
   - '[[tech.rule-out-cyclic-central-quotient]], in (a) and (e).'
   related_uses:
   - Exercise 21 settles, for every group of order at most $8$, whether it occurs as $G/Z(G)$.
+requires:
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: A cyclic quotient by the centre is trivial.
+- atom: grp.cosets.pair-d4-and-q8-central-quotients
+  capability: apply
+  reason: D_4 modulo its centre is a four-group.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The witness for (d) is the cyclic group of order 4.
+prerequisite_assessment:
+  assessor: Fable

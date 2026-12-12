@@ -30,3 +30,12 @@ annotations:
     if $G/Z(G)$ had prime order it would be cyclic, which forces $G$ abelian ([[grp.cosets.quotient-by-centre-cyclic]]).
     Exercise 22 uses (a) for groups of order $p^3$, and [[grp.pgroups.order-p-squared]] uses it for groups
     of order $p^2$.'
+requires:
+- atom: grp.cosets.centraliser-sandwich
+  capability: apply
+  reason: 'Part 3: a strict chain from the centre to G through a centraliser.'
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The index of the centre factors through the centraliser.
+prerequisite_assessment:
+  assessor: Fable

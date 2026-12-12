@@ -27,3 +27,12 @@ annotations:
   related_uses:
   - The same choice of representatives shows that a rule on cosets fails to be a function in [[grp.cosets.eg-squaring-on-residues]],
     and it is the second half of Proof A of [[grp.cosets.coset-multiplication-well-defined]].
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: bH = hbH exactly when b^{-1} h b lies in H.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The conjugate of h by b^{-1} is found by relabelling.
+prerequisite_assessment:
+  assessor: Fable

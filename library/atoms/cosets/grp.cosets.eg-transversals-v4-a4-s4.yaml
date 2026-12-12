@@ -12,3 +12,21 @@ source:
   last: 282
 references:
 - grp.cosets.transversal-product
+requires:
+- atom: grp.cosets.transversal-product
+  capability: apply
+  reason: The products of the two transversals form a transversal.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_4 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Elements are sorted into even and odd permutations.
+- atom: grp.cosets.pair-two-towers-of-index-six
+  capability: apply
+  reason: Its second table lists the left cosets of V_4 in A_4.
+prerequisite_assessment:
+  assessor: Fable

@@ -1,0 +1,20 @@
+id: grp.linear.false-special-orthogonal-matrices-fix-a-vector
+kind: refuted-claim
+cluster: linear
+status: draft
+body: |-
+  **False: "for every $n \ge 1$, every element of $SO(n)$ fixes a non-zero vector" ([[grp.linear.euler-rotation-theorem]], part 1, with $3$ replaced by an arbitrary $n$).**
+
+  *Why it is tempting.* In space every rotation has an axis, and one pictures a rotation in any dimension as turning about something. The proof for $n = 3$ uses an eigenvalue $1$, and an orthogonal matrix of determinant $1$ looks as if it should always have one.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 667
+  last: 667
+references:
+- grp.linear.euler-rotation-theorem
+requires:
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The claim is about the special orthogonal group in each dimension.
+prerequisite_assessment:
+  assessor: Fable

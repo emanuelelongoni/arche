@@ -38,3 +38,12 @@ annotations:
   related_uses:
   - The same translation proves that all cosets of a subgroup have the same size ([[grp.cosets.cosets-same-size]]),
     and the count of even and odd permutations in $S_n$ is the case $S = S_n$.
+requires:
+- atom: grp.cosets.index-two-parity
+  capability: apply
+  reason: Parts 1 and 2 decide whether a product lies in H.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A_n has index 2 in S_n.
+prerequisite_assessment:
+  assessor: Fable

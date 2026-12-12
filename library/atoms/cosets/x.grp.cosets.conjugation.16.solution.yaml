@@ -28,3 +28,12 @@ annotations:
   - 'The condition in (a) is exactly what is needed to build a group of order $mn$ from $a$ and $x$ ([[grp.products.semidirect-product]]);
     the group in (c) is $C_7 \rtimes C_3$, listed as [[grp.zoo.c7-c3]]. That $t$ is a unit modulo $n$
     is [[grp.homs.aut-of-cyclic]] in disguise: conjugation by $a$ is an automorphism of $\langle x \rangle$.'
+requires:
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: 'Part 3: conjugation commutes with taking powers.'
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: (x^t)^m = x^{tm}.
+prerequisite_assessment:
+  assessor: Fable

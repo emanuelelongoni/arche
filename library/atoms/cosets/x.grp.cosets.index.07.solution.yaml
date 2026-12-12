@@ -31,3 +31,12 @@ annotations:
     and torsion groups are defined in [[grp.foundations.torsion]]; the torsion elements of a group need
     not form a subgroup ([[grp.foundations.false-torsion-elements-form-subgroup]]), which is why the exercise
     is about all of $G$ at once.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Two equal cosets among the powers give a power of g in H.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: A power equal to e bounds the order.
+prerequisite_assessment:
+  assessor: Fable

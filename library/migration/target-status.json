@@ -2374,7 +2374,7 @@
     ]
   },
   "grp.linear.psl2-f7-is-gl3-f2.proof-build-a-fano-plane-from-subgroups-of-index-seven": {
-    "state": "not-a-target",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
     "description": "PSL_2(F_7) has two classes of subgroups S_4, each of 7 subgroups; call one class points and the other lines, with a point incident to a line when the two subgroups meet in a subgroup of order 8; then PSL_2(F_7) acts faithfully by collineations on a plane with 7 points",
@@ -2383,7 +2383,9 @@
       "grp.linear.eg-a-subgroup-of-index-seven",
       "grp.linear.eg-two-classes-of-s4-in-gl3-f2"
     ],
-    "reason": "Superseded. The lesson replaced this planned second proof by Proof B (the first successor), which maps PSL_2(F_7) into GL_3(F_2) through a three-dimensional space over F_2 built from subsets of the projective line and needs no list of subgroups; the example grp.linear.eg-a-subgroup-of-index-seven records the replacement. The theorem keeps two proofs, one from each side, as the blueprint planned. The two classes of seven subgroups S_4 are described in the examples; the construction of the plane from them is not written and is not planned."
+    "residual": [
+      "the proof that builds a plane with 7 points from the two classes of seven subgroups S_4 of PSL_2(F_7) (one class as points, the other as lines, incident when the two subgroups meet in a subgroup of order 8) and shows that PSL_2(F_7) acts on it faithfully by collineations, as a proof atom with its own Lean certificate (the first successor is a different argument, through a three-dimensional space over F_2 built from subsets of the projective line; the two examples describe the classes of subgroups and do not construct the plane)"
+    ]
   },
   "grp.linear.conjugacy-by-characteristic-polynomial": {
     "state": "resolved",
@@ -2433,22 +2435,28 @@
     ]
   },
   "grp.linear.false-order-divides-q-squared-minus-one": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
     "description": "every element of GL_2(F_q) has order dividing q^2 - 1",
     "successors": [
       "grp.linear.element-order-in-gl2-by-eigenvalues"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim with its witness atom (the successor is the theorem on element orders: by its part 3 a matrix that is not scalar and has one eigenvalue a has order p|a|, which divides p(q - 1) and not q^2 - 1; no atom states the failed claim or exhibits a matrix)"
     ]
   },
   "grp.linear.false-diagonalisable-over-an-extension": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
     "description": "every element of GL_2(F_q) is diagonalisable over the field with q^2 elements",
     "successors": [
       "grp.linear.false-fixing-a-point-means-diagonalisable.witness",
       "grp.linear.conjugacy-classes-of-gl2"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim with its witness atom (the first successor is the witness of another refuted claim, grp.linear.false-fixing-a-point-means-diagonalisable, about elements of PGL_2(F) with a fixed point: the matrix with rows (1, 1), (0, 1) is not scalar and has one eigenvalue, so it is not diagonalisable; the table of the second successor has the class with one eigenvalue; no atom states the claim for GL_2(F_q) and the field with q^2 elements)"
     ]
   },
   "grp.linear.conjugacy-by-characteristic-polynomial.proof-a-vector-that-is-not-an-eigenvector": {
@@ -2627,35 +2635,44 @@
     "description": "SO(3) acts transitively on the unit sphere with point stabiliser SO(2); two rotations are conjugate in SO(3) iff their angles agree up to sign"
   },
   "grp.linear.false-rotations-of-space-commute": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
     "description": "rotations of space about axes through the origin commute, as rotations of the plane do",
     "successors": [
       "grp.linear.eg-quaternions-of-half-quarter-and-third-turns"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim with its witness atom (the successor is an example that multiplies two quarter turns about different axes in both orders and finds that they do not commute)"
     ]
   },
   "grp.linear.false-involutions-of-o3-are-reflections": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
     "description": "an element of order 2 in O(3) is a reflection in a plane",
     "successors": [
       "grp.linear.eg-reflection-lengths-in-o2-and-o3"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim with its witness atom (the successor is an example whose table has a half turn and -I, of order 2 and products of 2 and 3 reflections, and which remarks that an element of order 2 in O(3) need not be a reflection)"
     ]
   },
   "grp.linear.false-rotations-have-finite-order": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
     "description": "every element of SO(2) has finite order",
     "successors": [
       "grp.zoo.circle-finite-subgroups",
       "grp.homs.circle-models"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim with its witness atom (the successors prove that t + Z has finite order in R/Z exactly when t is rational, and that R/Z is isomorphic to SO(2) by t + Z -> rotation by 2 pi t; together they give a rotation of infinite order, but no atom states the claim or the rotation)"
     ]
   },
   "grp.linear.finite-subgroups-of-o2.proof-smallest-positive-rotation-angle": {
-    "state": "not-a-target",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
     "description": "the rotation in the group with the smallest positive angle generates all the rotations in it, by division with remainder on angles; a group with a reflection is its rotation subgroup extended by that reflection",
@@ -2663,7 +2680,9 @@
       "grp.linear.finite-subgroups-of-o2.proof-restrict-the-determinant-and-use-the-circle",
       "grp.zoo.circle-finite-subgroups.proof-killed-by-n-means-denominator-n"
     ],
-    "reason": "Superseded. The blueprint plans one proof of this theorem and the catalogue has one, the first successor. It treats a group with a reflection as the blueprint does (the rotation subgroup extended by one reflection). For the rotation subgroup it identifies SO(2) with R/Z and quotes the uniqueness of the subgroup of order n of the circle, proved by Lagrange in the second successor, where the blueprint divides angles with remainder by the smallest positive one. The division argument is not written and is not planned."
+    "residual": [
+      "the proof that the rotation of the group with the smallest positive angle generates all its rotations, by division with remainder on angles, as a proof atom with its own Lean certificate (the first successor treats a group with a reflection as the blueprint does, but for the rotation subgroup it identifies SO(2) with R/Z and quotes the uniqueness of the subgroup of order n of the circle, which the second successor proves by Lagrange)"
+    ]
   },
   "grp.linear.conjugacy-in-so3.proof-move-the-axis": {
     "state": "planned",
@@ -2678,13 +2697,16 @@
     "description": "a finite subgroup of O(3) is a subgroup H of SO(3), or H x {I, -I}, or the union of H and {-g : g in K but not in H} for finite subgroups H < K of SO(3) with index 2; the last kind is isomorphic to K and does not contain -I"
   },
   "grp.linear.false-isomorphic-subgroups-of-o3-are-conjugate": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
     "description": "two isomorphic finite subgroups of O(3) are conjugate in O(3)",
     "successors": [
       "grp.linear.finite-subgroups-of-so3",
       "grp.linear.symmetry-groups-of-the-solids"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim with its witness atom (the closing remark of the first successor gives {I, -I} and the group generated by a half turn, isomorphic and not conjugate in O(3) because -I is central; the second successor is the theorem on the symmetry groups of the solids)"
     ]
   },
   "grp.linear.false-every-group-of-order-8-in-so3": {
@@ -2700,13 +2722,16 @@
     ]
   },
   "grp.linear.false-icosahedron-symmetry-is-s5": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
     "description": "the symmetry group of the icosahedron, of order 120, is S_5",
     "successors": [
       "grp.linear.symmetry-groups-of-the-solids",
       "grp.series.eg-three-groups-with-factors-c2-and-a5"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim with its witness atom (the first successor proves that the symmetry group is the direct product of the rotation group and {I, -I}, isomorphic to A_5 x C_2; the second, an example, tells A_5 x C_2 from S_5, which has trivial centre and no normal subgroup of order 2)"
     ]
   },
   "grp.linear.rotation-groups-of-the-solids.proof-icosahedral-group-is-simple-of-order-60": {
@@ -2722,12 +2747,15 @@
     "description": "-I is central in O(3), so g -> -g on the improper elements turns a subgroup without -I into a subgroup K of SO(3) with H of index 2"
   },
   "grp.linear.su2-is-the-unit-quaternions": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
     "description": "SU(2) is the set of matrices with rows (a, b), (-conj b, conj a) with |a|^2 + |b|^2 = 1, and it is isomorphic to the group of unit quaternions",
     "successors": [
       "grp.linear.quaternions"
+    ],
+    "residual": [
+      "a statement atom for this theorem, split out of the definition atom grp.linear.quaternions, which holds the proposition inline"
     ]
   },
   "grp.linear.conjugacy-in-su2": {
@@ -2788,13 +2816,16 @@
     ]
   },
   "grp.linear.false-polynomial-roots-in-quaternions": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
     "description": "a polynomial of degree n has at most n roots in the quaternions",
     "successors": [
       "grp.linear.quaternions",
       "grp.abelian.false-finite-subgroup-of-division-ring-cyclic.witness"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim with its witness atom (the first successor, a definition atom, remarks that every pure unit quaternion solves x^2 = -1; the second is the witness of another refuted claim, grp.abelian.false-finite-subgroup-of-division-ring-cyclic, and shows the six roots i, -i, j, -j, k, -k of X^2 + 1 and the step of the root count that fails)"
     ]
   },
   "grp.linear.false-finite-subgroups-of-division-rings-cyclic": {
@@ -2827,12 +2858,15 @@
     "description": "a normal subgroup with a non-identity rotation g contains g h g^-1 h^-1 for all h, rotations whose angles fill an interval starting at 0; conjugates give all rotations by those angles, and every rotation is a product of small ones"
   },
   "grp.linear.su2-is-the-unit-quaternions.proof-quaternions-as-complex-matrices": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
     "description": "a + bj with a, b complex acts on the quaternions as a 2-dimensional complex space by left multiplication; the matrices are exactly those of the stated shape",
     "successors": [
       "grp.linear.quaternions"
+    ],
+    "residual": [
+      "a proof atom for this argument, split out of the definition atom grp.linear.quaternions, which holds the proof inline; the proof atom needs its own Lean certificate"
     ]
   },
   "grp.linear.subgroups-of-psl2-statement": {
@@ -4105,7 +4139,7 @@
     ]
   },
   "grp.foundations.generalised-associativity.proof-rebracketing-terminates": {
-    "state": "not-a-target",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
     "description": "treat (xy)z -> x(yz) as a rewriting step; a weight that strictly drops shows every bracketing reaches the unique right-normed form",
@@ -4113,7 +4147,9 @@
       "grp.foundations.generalised-associativity.proof-compose-left-translations",
       "grp.foundations.generalised-associativity.proof-induction-on-the-last-product"
     ],
-    "reason": "Superseded. The lesson keeps two proofs of generalised associativity, as the blueprint planned, and replaced this planned second proof by Proof B (the first successor), which lets the factors act one at a time on a test element. The rewriting view is recorded in the comparison of the two proofs: Proof A (the second successor), read as a procedure, rewrites any bracketing into the left-normed product by finitely many uses of the associative law. A proof that rebracketing terminates by a weight that strictly drops is not written and is not planned."
+    "residual": [
+      "the proof that treats (xy)z -> x(yz) as a rewriting step and shows by a weight that strictly drops that every bracketing reaches the one right-normed form, as a proof atom with its own Lean certificate (the first successor lets the factors act one at a time on a test element, and the second is an induction on the last product; their comparison reads the second as a rewriting procedure but proves no termination by a weight)"
+    ]
   },
   "grp.foundations.inverse-in-monoid-unique.proof-bracket-l-a-r-two-ways": {
     "state": "resolved",
@@ -4249,12 +4285,15 @@
     ]
   },
   "grp.foundations.false-nonzero-determinant-over-integers": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
     "description": "the integer matrices with non-zero determinant form a group under multiplication",
     "successors": [
       "grp.linear.eg-integer-matrices"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim with its witness atom (the successor is an example: the matrix with rows (2, 0), (0, 1) has determinant 2 and no integer inverse, and GL_n(Z) is the set of integer matrices with determinant 1 or -1)"
     ]
   },
   "grp.foundations.integers-mod-n.proof-independent-of-representatives": {
@@ -4948,13 +4987,16 @@
     ]
   },
   "grp.products.false-wreath-is-direct": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
     "description": "A wr H is isomorphic to the direct product of |H| copies of A with H",
     "successors": [
       "grp.products.eg-centralisers-as-wreath-products",
       "grp.products.eg-iterated-wreath-products-of-cp"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim with its witness atom (the first successor, an example, shows that C_2 wr S_2 is dihedral of order 8 and is not the direct product of its base group and S_2, which would be abelian; the second computes C_2 wr C_2 and C_3 wr C_3)"
     ]
   },
   "grp.products.false-subgroup-of-finitely-generated": {
@@ -4984,13 +5026,16 @@
     ]
   },
   "grp.products.false-wreath-exponent": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
     "description": "C_p wr C_p has exponent p",
     "successors": [
       "grp.products.eg-iterated-wreath-products-of-cp",
       "grp.pgroups.false-elements-of-order-p-form-subgroup.witness"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim with its witness atom (the first successor, an example, finds an element of order 4 in C_2 wr C_2 and 36 elements of order 9 in C_3 wr C_3; the second is the witness of another refuted claim, grp.pgroups.false-elements-of-order-p-form-subgroup, and gives an element of order 9 in C_3 wr C_3 as a product of two elements of order 3)"
     ]
   },
   "grp.products.wreath-as-stabiliser-of-partition.proof-blocks-first-then-inside": {
@@ -5123,7 +5168,7 @@
     "description": "the Frattini subgroup of a finite group is abelian"
   },
   "grp.nilpotent.false-derived-in-frattini": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.nilpotent.yaml",
     "description": "G' <= Phi(G) in every finite group",
@@ -5131,6 +5176,9 @@
       "grp.pgroups.false-cyclic-iff-one-maximal-in-general.witness",
       "grp.nilpotent.eg-frattini-of-s3-a4-s4-a5-sl2-dic3",
       "grp.nilpotent.wielandt-derived-in-frattini"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim with its witness atom (the first successor is the witness of another refuted claim, grp.pgroups.false-cyclic-iff-one-maximal-in-general, and remarks that the Frattini subgroup of S_3 is trivial while its derived subgroup is A_3; the second computes the trivial Frattini subgroups of S_3, A_4, S_4 and A_5; the third is Wielandt's theorem that the inclusion holds exactly when the group is nilpotent)"
     ]
   },
   "grp.nilpotent.false-frattini-in-derived": {
@@ -5553,7 +5601,7 @@
     "description": "valid for infinite groups: G acts on the factors of the lower central series of N, each a quotient of a tensor power of N/N', nilpotently"
   },
   "grp.free.commuting-elements.proof-induction-on-total-length": {
-    "state": "not-a-target",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
     "description": "conjugate so that u is cyclically reduced; if u v has no cancellation then u v = v u as words and the shorter is a prefix of the longer, which lowers |u| + |v|; if there is cancellation replace v by u v or u^-1 v",
@@ -5562,7 +5610,9 @@
       "grp.free.commuting-elements.proof-common-axis-in-the-tree",
       "grp.free.rotations-of-a-word"
     ],
-    "reason": "Superseded. The blueprint planned two proofs of the theorem on commuting elements, this induction and the common axis in the tree. The lesson kept two: Proof B is the planned proof by the axis, and Proof A (the first successor) took the place of the induction. Proof A starts as the planned proof does, by conjugating until u is a cyclically reduced word c, and then reads v from the conjugacy theorem as c^k p with c = pq = qp as words. The case of the planned induction in which u v = v u holds as an equality of words is statement 3 of the lemma on periods of a word (the third successor), proved there through the subgroup of periods and not by induction on the total length. The descent that replaces v by u v or u^-1 v when there is cancellation is written nowhere and is not planned."
+    "residual": [
+      "the proof by induction on |u| + |v|: conjugate until u is cyclically reduced; if u v has no cancellation then u v = v u as words and the shorter is a prefix of the longer; if there is cancellation replace v by u v or u^-1 v, as a proof atom with its own Lean certificate (the first successor starts the same way and then reads v from the conjugacy theorem; the second is the proof by the common axis; the third proves the case u v = v u as words through the subgroup of periods, not by induction; the descent in the case with cancellation is written nowhere)"
+    ]
   },
   "grp.free.residually-finite-word-problem": {
     "state": "planned",
@@ -5584,13 +5634,16 @@
     ]
   },
   "grp.free.false-no-finite-quotients-means-trivial": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
     "description": "a group with no non-trivial finite quotient is trivial",
     "successors": [
       "grp.zoo.q-divisibility-consequences",
       "grp.zoo.q-divisibility-consequences.proof-divide-by-the-index"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim with its witness atom (the successors prove that every homomorphism from Q to a finite group is trivial, so (Q, +) is a witness; no atom states the claim)"
     ]
   },
   "grp.free.false-residually-finite-groups-are-hopfian": {
@@ -5605,12 +5658,15 @@
     ]
   },
   "grp.free.false-table-never-exceeds-the-index": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
     "description": "coset enumeration never defines more rows than the index",
     "successors": [
       "grp.free.eg-coset-enumeration-three-runs"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim with its witness atom (Run 2 of the successor, an example, reaches a complete table with two rows for a subgroup of index 1 and shows that no order of steps avoids a table with more rows than the index)"
     ]
   },
   "grp.free.false-quotients-of-residually-finite-groups": {
@@ -5705,13 +5761,16 @@
     ]
   },
   "grp.free.false-automorphisms-of-f2-are-determined-by-their-matrix": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
     "description": "an automorphism of F(a, b) inducing the identity matrix is the identity",
     "successors": [
       "grp.free.automorphisms-onto-gln-z",
       "grp.free.automorphisms-onto-gln-z.proof-lift-elementary-matrices"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim with its witness atom (statement 4 of the first successor: for n >= 2 conjugation by x_1 is not the identity and has the identity matrix; the second successor is a proof of that theorem)"
     ]
   },
   "grp.free.free-group-directly-indecomposable.proof-subgroup-generated-by-a-commuting-pair-is-cyclic": {
@@ -5757,7 +5816,7 @@
     ]
   },
   "grp.series.false-product-of-subnormal-subgroups-is-a-subgroup": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.series.yaml",
     "description": "if H and K are subnormal in G then the set H K is a subgroup",
@@ -5766,6 +5825,9 @@
       "grp.series.eg-subnormal-subgroups-of-d4",
       "x.grp.series.subnormal-series.08.solution",
       "x.grp.series.mixed-sheet.21.solution"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim with its witness atom (the second successor shows that <s> and <rs> are subnormal in D_4; part (b) of the third and part (c) of the fourth, both solutions, compute that their product set has four elements and is not a subgroup; the first is Wielandt's theorem that the generated subgroup is subnormal)"
     ]
   },
   "grp.series.false-overgroup-of-subnormal-is-subnormal": {
@@ -5828,14 +5890,14 @@
     "reason": "Superseded. The blueprint planned two proofs of this theorem and called this one a second packaging of the first. The catalogue has two proofs. Proof A (the first successor) already holds both ingredients of this item: it is an induction on the length of a chain from H to G, and its key step is that a normal subgroup of coprime order and index is the only subgroup of its order, hence characteristic. It removes the term next to H where this item removes the term next to G. The place of the second proof was taken by Proof B (the second successor), a different argument through the largest normal pi-subgroup, and the comparison atom (the third successor) sets the two side by side. The induction from the top is not written as a proof of its own and is not planned."
   },
   "grp.series.subnormal-times-normal.proof-multiply-the-chain-by-n": {
-    "state": "not-a-target",
+    "state": "resolved",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.series.yaml",
     "description": "H_i N is normal in H_(i+1) N because both H_(i+1) and N normalise it",
     "successors": [
-      "grp.series.subnormal-times-normal.proof-project-to-the-quotient-and-pull-back"
-    ],
-    "reason": "Superseded. The blueprint plans one proof of this theorem and the catalogue has one, the successor. It maps H to G/N, where the image is subnormal of defect at most d, and pulls the image back, which gives HN; it quotes the parts on images and preimages of the closure theorem. The chain it produces is the chain of the subgroups H_i N of this item, but the direct check that H_(i+1) and N both normalise H_i N is not written and is not planned."
+      "grp.series.subnormal-times-normal.proof-project-to-the-quotient-and-pull-back",
+      "x.grp.series.mixed-sheet.21.solution"
+    ]
   },
   "grp.series.subnormal-series": {
     "state": "resolved",
@@ -5953,7 +6015,7 @@
     ]
   },
   "grp.order.modular-chain-lengths.proof-refine-each-chain-by-the-other": {
-    "state": "not-a-target",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.order.yaml",
     "description": "insert x_(i-1) join (x_i meet y_j) into one chain and y_(j-1) join (y_j meet x_i) into the other; the modular law matches the new intervals in pairs, as in the refinement theorem for series, and maximal chains cannot be refined",
@@ -5963,6 +6025,8 @@
       "grp.order.modular-chain-lengths.proof-measure-both-sides-of-the-diamond.comparison",
       "grp.series.refinement-of-normal-series.proof-modular-lattice-perspectivity"
     ],
-    "reason": "Superseded. The blueprint planned two proofs that the finite maximal chains between two elements of a modular lattice have one length, and the catalogue has two: Proof A (the first successor) inducts across a diamond, as planned, and Proof B (the second successor), which joins every element of a chain with the first cover and uses cancellation, took the place of this refinement proof and proves more (no chain in the interval is longer). The comparison atom (the third successor) records that neither proof is the refinement argument of Schreier's theorem, which would also work. That argument is written in lattice form for the normal subgroups of a group in the fourth successor, where it refines two normal series; it is not written as a proof of equal chain lengths and is not planned."
+    "residual": [
+      "the proof that refines each of two maximal chains by the other (insert x_(i-1) join (x_i meet y_j) into one and y_(j-1) join (y_j meet x_i) into the other, match the new intervals in pairs by the modular law, and use that a maximal chain cannot be refined), as a proof atom with its own Lean certificate (the first two successors are the induction across a diamond and the proof that joins a chain with the first cover; the third records that neither is the refinement argument; the fourth writes that argument for two normal series of a group, not for chains of a modular lattice)"
+    ]
   }
 }

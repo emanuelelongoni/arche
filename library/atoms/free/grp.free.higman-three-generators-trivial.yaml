@@ -22,3 +22,10 @@ requires:
   reason: The second sentence is about the group presented by three generators and three relators.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/HigmanRelations.lean
+  declaration: Arche.Lessons.Free.HigmanRelations.threeGenerators
+  scope: 'The full proposition. First part: in any group G, with no finiteness or other hypothesis, for all a, b, c with a * b * a⁻¹ = b ^ 2, b * c * b⁻¹ = c ^ 2 and c * a * c⁻¹ = a ^ 2, all three are 1. Second part: every element of the presented group equals 1; the presentation is PresentedGroup (rels next) with generators indexed by Fin 3, next i = i + 1, and one relator for each i, which are the three relators of the prose. The remarks are not in the file. A finite replay (all 312 groups of order at most 60, and a coset enumeration of the presentation) is recorded in library/evidence/replays/grp.free.higman-relations-no-finite-quotients.sage.json.'
+evidence_assessment:
+  value: certified
+  assessor: Astra

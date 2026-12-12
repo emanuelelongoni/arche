@@ -104,6 +104,7 @@ import Arche.Lessons.Foundations.OrderOfPower
 import Arche.Lessons.Foundations.SubgroupLattice
 import Arche.Lessons.Foundations.Subgroups
 import Arche.Lessons.Foundations.SubgroupsOfCyclic
+import Arche.Lessons.Free.HigmanRelations
 import Arche.Lessons.Homomorphisms.AutOfCyclic
 import Arche.Lessons.Homomorphisms.Automorphisms
 import Arche.Lessons.Homomorphisms.Butterfly

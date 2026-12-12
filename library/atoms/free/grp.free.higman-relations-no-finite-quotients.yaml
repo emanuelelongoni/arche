@@ -38,3 +38,10 @@ requires:
   reason: The two forms of the theorem are matched by reading a homomorphism out of the presented group as a choice of elements satisfying the relations.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/HigmanRelations.lean
+  declaration: Arche.Lessons.Free.HigmanRelations.noFiniteQuotients
+  scope: 'The theorem in both forms, for n : ℕ with NeZero n (the prose n ≥ 1) and a finite group G. First part: for x : ZMod n → G with x i * x (i + 1) * (x i)⁻¹ = x (i + 1) ^ 2 for all i, every x i is 1; the prose generator numbered i is the residue i - 1, and addition in ZMod n reads the indices round the cycle. Second part: every homomorphism from Higman n to G sends every element to 1, where Higman n is PresentedGroup (rels next) on generators indexed by ZMod n with next i = i + 1 and one relator for each i. Third part: a normal subgroup N of Higman n with finite quotient is the whole group. There is no other hypothesis. Not in the file: the remarks on small n, on abelian groups and on the open chain, and the observation that finite order of the x i is enough. A finite replay (all 312 groups of order at most 60, n from 1 to 6) is recorded in library/evidence/replays/grp.free.higman-relations-no-finite-quotients.sage.json.'
+evidence_assessment:
+  value: certified
+  assessor: Astra

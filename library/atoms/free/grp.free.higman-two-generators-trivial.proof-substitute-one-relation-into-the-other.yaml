@@ -64,3 +64,7 @@ steps:
   - collapse
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/HigmanRelations.lean
+  declaration: Arche.Lessons.Free.HigmanRelations.twoGenerators
+  scope: 'Follows the four steps in order. Steps rules, product-is-identity and collapse are the three commented blocks of the private lemma twoElements, which twoGenerators takes as its first part. Step rules: rule₁ (ab = b²a) and rule₂ (ba = a²b). Step product-is-identity, the core step: the calc hab gives ab = b²a = b(ba) = b(a²b) = (ba²)b line by line, ha cancels b to get a = ba², and product is ba = 1. Step collapse: a = b⁻¹ is put into the first relation, giving b = b², and the lemma collapse turns x = x² into x = 1. Step presented-group is the second part of twoGenerators: the lemma relation (the relators hold in the presented group, from PresentedGroup.mk_eq_mk_of_mul_inv_mem) and the lemma generated (the generators generate, from PresentedGroup.generated_by) are the two quoted statements of grp.free.presentation-is-largest-model. No step is left out.'

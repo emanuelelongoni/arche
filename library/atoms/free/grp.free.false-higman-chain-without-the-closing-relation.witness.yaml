@@ -15,12 +15,13 @@ body: |-
 
   *The closing relation fails, as it must.* For $n = 2$ it would read $x_2 x_1 x_2^{-1} = x_1^2$; the left side is a conjugate of the transposition $x_1$, so it is not $e$, while $x_1^2 = e$. For $n \ge 3$ it would read $x_n x_1 x_n^{-1} = x_1^2$ with $x_n = e$, that is $x_1 = x_1^2 = e$.
 
-  *Against the proof of the theorem.* The orders are $|x_1| = 2$ and $|x_2| = 3$, and $3$ divides $2^2 - 1$. The smallest primes are $2 < 3$, as the core step of [[grp.free.higman-relations-no-finite-quotients.proof-smallest-prime-divisor-decreases-round-the-cycle]] requires. The descent stops at $x_1$ because no relation has $x_1$ on its right-hand side. No smaller group can serve for $n = 2$ with $x_2 \ne e$: the order of $x_2$ is odd and at least $3$, the order of $x_1$ is at least $2$, and $x_1$ does not commute with $x_2$, so the group is not abelian, and $S_3$ is the smallest group that is not abelian.
+  *Against the proof of the theorem.* The orders are $|x_1| = 2$ and $|x_2| = 3$, and $3$ divides $2^2 - 1$. The smallest primes are $2 < 3$, as the core step of [[grp.free.higman-relations-no-finite-quotients.proof-smallest-prime-divisor-decreases-round-the-cycle]] requires. The descent stops at $x_1$ because no relation has $x_1$ on its right-hand side. No smaller group can serve for $n = 2$ with $x_2 \ne e$: the order of $x_2$ is odd and at least $3$, the order of $x_1$ is at least $2$, and $x_1$ does not commute with $x_2$, so the group is not abelian, and a group that is not abelian has at least six elements ([[grp.zoo.smallest-nonabelian-group]]).
 source:
   path: library/migration/source/blueprint/grp.free.yaml
 refutes: grp.free.false-higman-chain-without-the-closing-relation
 references:
 - grp.zoo.s3
+- grp.zoo.smallest-nonabelian-group
 - grp.free.higman-relations-no-finite-quotients.proof-smallest-prime-divisor-decreases-round-the-cycle
 requires:
 - atom: grp.zoo.s3
@@ -29,5 +30,8 @@ requires:
 - atom: grp.permutations.cycle
   capability: apply
   reason: The product of the three cycles is found by following each point.
+- atom: grp.zoo.smallest-nonabelian-group
+  capability: apply
+  reason: The last paragraph bounds the order of a witness for n = 2 from below, since a group that is not abelian has at least six elements.
 prerequisite_assessment:
   assessor: Fable

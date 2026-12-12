@@ -114,3 +114,7 @@ steps:
   - collapse
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/HigmanRelations.lean
+  declaration: Arche.Lessons.Free.HigmanRelations.threeGenerators
+  scope: 'Follows the five steps in order. Steps moving-rules to collapse are the four commented blocks of the private lemma threeElements, which threeGenerators takes as its first part; negative powers are written as inverses of natural powers. Step moving-rules: M1, M2, M3, M4 and the pair M5, each with the equality of the prose. Step squares-relation, the core step: the calc second rewrites a²b(a²)⁻¹ through a² = cac⁻¹ and passes through the same intermediate products as the prose (M3, then M2 with the first relation, then M1, then the inner calc for c²b²c⁻¹ with M4 used twice), ending at a⁻²c⁻²b²; fourth compares it with b⁴ from M5, half cancels b², and S is b²c² = a⁻². Step b-squared-is-a-cubed: lhs is the conjugate of S by a computed with M5 and M2, conjugated compares it with S, reduced cancels b² and c, hc applies M1, and cube is b² = a³. Step collapse: fixed (a power of a commutes with a) against M5 gives b² = 1, then b, c and a in turn. Step presented-group is the second part of threeGenerators, by the lemmas relation and generated (the two quoted statements of grp.free.presentation-is-largest-model, from PresentedGroup.mk_eq_mk_of_mul_inv_mem and PresentedGroup.generated_by). No step is left out.'

@@ -50,3 +50,21 @@ annotations:
   - A group that occurs as $G/Z(G)$ is called *capable*; [[grp.extensions.central-extension]] studies
     the groups $G$ with a given central quotient. The construction of the group of order $64$ from a bilinear
     map is the same as for the unitriangular groups ([[grp.cosets.eg-unitriangular]]) and for [[grp.nilpotent.generalised-heisenberg]].
+requires:
+- atom: grp.cosets.pair-d4-and-q8-central-quotients
+  capability: apply
+  reason: D_4 modulo its centre is a four-group.
+- atom: grp.cosets.eg-centre-of-dn
+  capability: apply
+  reason: The centre of D_8.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Cyclic groups other than the trivial one do not occur.
+- atom: grp.cosets.commutator-powers
+  capability: apply
+  reason: 'Part 3: [x, y^2] = [x, y]^2 and [x^2, y] = [x, y]^2.'
+- atom: grp.cosets.quotient-inherits
+  capability: apply
+  reason: 'Part 2: commutators lie in Z when G/Z is abelian.'
+prerequisite_assessment:
+  assessor: Fable

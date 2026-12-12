@@ -17,3 +17,15 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The identities tested are about set products.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+prerequisite_assessment:
+  assessor: Fable

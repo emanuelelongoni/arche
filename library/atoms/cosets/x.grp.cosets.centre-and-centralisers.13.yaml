@@ -22,3 +22,15 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: C is the centraliser of x.
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: Line A speaks of a rule being well defined.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line H asserts that C is normal.
+prerequisite_assessment:
+  assessor: Fable

@@ -27,3 +27,12 @@ annotations:
   - In (b), keeping $T$ closed under inverses is what makes the infinite case safe; dropping the inverses
     from a generating set that is not closed under them is the error of [[grp.cosets.false-generator-test-without-inverses]]
     and Exercise 15. The same normal subgroup of translations, in the Euclidean group, is [[grp.linear.translations-normal-in-euclidean-group]].
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A subgroup of the rotation group is cyclic.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: Parts 1 and 2 are applied in (a) and examined in (b).
+prerequisite_assessment:
+  assessor: Fable

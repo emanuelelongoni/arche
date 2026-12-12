@@ -26,3 +26,12 @@ annotations:
   related_uses:
   - Reading off a quotient of $\mathbb{Z} \times \mathbb{Z}$ from generators of the subgroup is done in
     general by [[grp.abelian.smith-normal-form]]; the case of $(a)$ is [[grp.products.crt]] in disguise.
+requires:
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: The order of a coset is the least multiple landing in the subgroup.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: A group of order 4 with no element of order 4 is V_4.
+prerequisite_assessment:
+  assessor: Fable

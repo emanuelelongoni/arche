@@ -32,3 +32,15 @@ annotations:
     is not normal when $n \ge 3$, since conjugating it by $(n-1\ n)$ gives the permutations fixing $n
     - 1$. For $n = 3$ the factor $C$ is $A_3$, which is normal in $S_3$, so $S_3 = SC$ is a semidirect
     product; for $n \ge 4$ neither factor is normal.
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: '|SC| = (n-1)! n.'
+- atom: grp.cosets.factorisation-criterion
+  capability: apply
+  reason: SC = S_n gives CS = S_n.
+- atom: grp.cosets.product-fibres
+  capability: apply
+  reason: Trivial intersection makes the factorisation unique.
+prerequisite_assessment:
+  assessor: Fable

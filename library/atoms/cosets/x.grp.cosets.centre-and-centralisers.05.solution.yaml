@@ -33,3 +33,12 @@ annotations:
     + bX$ for one matrix $X$: for any $2 \times 2$ matrix that is not scalar this holds, which is part
     1 of [[grp.linear.centraliser-orders-in-gl2]]; in [[grp.linear.conjugacy-classes-of-gl2]] the class
     sizes are read off these centralisers.'
+requires:
+- atom: grp.cosets.eg-centraliser-of-diagonal-matrix
+  capability: apply
+  reason: The case n = 2 gives part (a).
+- atom: x.grp.cosets.centre-and-centralisers.04.solution
+  capability: apply
+  reason: The matrices commuting with the shear were found there.
+prerequisite_assessment:
+  assessor: Fable

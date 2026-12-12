@@ -14,3 +14,18 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: k is the number of conjugacy classes.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.zoo.a4
+  capability: read
+  reason: One count is in A_4.
+prerequisite_assessment:
+  assessor: Fable

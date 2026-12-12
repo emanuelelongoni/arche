@@ -21,3 +21,12 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The argument is about C_G(x).
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim is that the centraliser is normal.
+prerequisite_assessment:
+  assessor: Fable

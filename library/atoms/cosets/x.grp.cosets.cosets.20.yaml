@@ -17,3 +17,15 @@ task:
   form: compute
 references:
 - grp.cosets.eg-cosets-in-d4
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The problem is set in D_4.
+- atom: grp.cosets.eg-cosets-in-d4
+  capability: read
+  reason: The problem takes r and s from that example.
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: Part (b) asks for |aK/H|.
+prerequisite_assessment:
+  assessor: Fable

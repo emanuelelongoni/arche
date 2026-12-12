@@ -22,3 +22,18 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.poincare
+  capability: read
+  reason: Lines A and E cite Poincare's inequality.
+- atom: grp.cosets.index-multiplicative
+  capability: read
+  reason: Line A cites the tower law.
+- atom: grp.cosets.index-of-intersection-equality
+  capability: read
+  reason: Line F cites the equality criterion.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Line Y cites Lagrange's theorem.
+prerequisite_assessment:
+  assessor: Fable

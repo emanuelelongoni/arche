@@ -15,3 +15,24 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (a) is set in Q_8.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Part (b) is set in A_4.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Both parts ask for left and right cosets.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroups are given by a generator.
+prerequisite_assessment:
+  assessor: Fable

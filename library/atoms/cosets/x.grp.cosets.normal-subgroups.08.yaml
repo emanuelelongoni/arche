@@ -14,3 +14,12 @@ task:
   form: prove
 references:
 - grp.permutations.classes-of-a5
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The normal subgroups are to be determined.
+- atom: grp.permutations.classes-of-a5
+  capability: read
+  reason: The problem cites the class sizes of A_5 from that statement.
+prerequisite_assessment:
+  assessor: Fable

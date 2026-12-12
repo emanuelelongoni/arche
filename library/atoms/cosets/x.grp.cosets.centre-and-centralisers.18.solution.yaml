@@ -35,3 +35,12 @@ annotations:
   related_uses:
   - This is [[grp.pgroups.centre-nontrivial]], and the sum written above is the class equation [[grp.actions.class-equation]].
     The same count with any action of a $p$-group gives [[grp.actions.fixed-point-congruence]].
+requires:
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The size of a class divides the order of the group.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: A class has one element exactly when the element is central.
+prerequisite_assessment:
+  assessor: Fable

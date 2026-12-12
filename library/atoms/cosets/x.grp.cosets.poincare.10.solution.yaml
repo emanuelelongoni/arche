@@ -34,3 +34,18 @@ annotations:
   - '[[grp.cosets.two-subgroups-of-index-two]] continues this: the elements in both subgroups or in neither
     form a third subgroup of index $2$. [[grp.cosets.coprime-indices]] forces $HK = G$ by a count of the
     same kind.'
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law shows H is not contained in K.
+- atom: grp.cosets.index-of-intersection-equality
+  capability: apply
+  reason: HK = G gives index 4 for the intersection.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of index 2 is normal.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: A subgroup of index 2 contains every square.
+prerequisite_assessment:
+  assessor: Fable

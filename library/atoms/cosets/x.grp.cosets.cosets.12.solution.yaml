@@ -46,3 +46,15 @@ annotations:
     Part (c) is the case $b = a$ of the statement that two cosets of $H$ and $K$ meet in a coset of $H
     \cap K$ or not at all ([[grp.cosets.intersection-of-cosets]]). Part (b) is why [[grp.cosets.cosets-characterised]]
     can speak of *the* subgroup of which $S$ is a left coset.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: An element of a coset represents it, used in (a).
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Rules 1, 2 and 4 are used in (a) and (d).
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The one-step test shows a H a^{-1} is a subgroup.
+prerequisite_assessment:
+  assessor: Fable

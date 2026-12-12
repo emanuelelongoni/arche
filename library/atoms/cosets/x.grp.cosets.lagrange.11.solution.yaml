@@ -37,3 +37,21 @@ annotations:
   - The count is [[grp.foundations.elements-of-order-d-multiple-of-phi]] for $d = p$, where a cyclic subgroup
     of order $d$ holds $\varphi(d)$ elements of order $d$. It is how Sylow counts become counts of elements
     in [[grp.sylow.counting]] and in the arguments of [[grp.sylow.no-simple-below-60]].
+requires:
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The intersection of two subgroups is a subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the intersection divides p.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order p generates a subgroup of order p.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Each element other than e of a subgroup of order p generates it.
+- atom: grp.zoo.a4
+  capability: read
+  reason: A_4 has eight elements of order 3.
+prerequisite_assessment:
+  assessor: Fable

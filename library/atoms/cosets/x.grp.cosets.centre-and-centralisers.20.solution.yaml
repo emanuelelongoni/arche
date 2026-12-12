@@ -40,3 +40,18 @@ annotations:
     field with $3$ elements, the three centralisers found in Exercise 5 are maximal abelian subgroups
     of $GL_2$ of orders $4$, $6$ and $8$; compare [[grp.linear.centraliser-orders-in-gl2]],
     and for the two of orders $4$ and $8$ [[grp.linear.split-torus-of-gl2]] and [[grp.linear.nonsplit-torus-of-gl2]].'
+requires:
+- atom: grp.cosets.eg-centres-of-small-groups
+  capability: apply
+  reason: The centralisers of a transposition and a 3-cycle in S_3.
+- atom: grp.cosets.maximal-abelian-self-centralising
+  capability: apply
+  reason: An abelian subgroup equal to its centraliser is maximal abelian.
+- atom: grp.zoo.smallest-nonabelian-group
+  capability: apply
+  reason: Every group of order at most 5 is abelian.
+- atom: grp.cosets.eg-centralisers-in-s3-d4-q8
+  capability: apply
+  reason: The centralisers of the elements of Q_8.
+prerequisite_assessment:
+  assessor: Fable

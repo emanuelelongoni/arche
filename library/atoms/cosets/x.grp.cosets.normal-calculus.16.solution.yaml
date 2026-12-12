@@ -35,3 +35,15 @@ annotations:
   - The reduction to cyclic subgroups is part 3 of [[grp.cosets.permutable-subgroups]] in another setting;
     Proof B of [[grp.cosets.subgroup-of-normal-cyclic]] also realises a conjugate as a power; [[grp.nilpotent.dedekind-groups]]
     proves the converse.
+requires:
+- atom: x.grp.cosets.normal-subgroups.02.solution
+  capability: apply
+  reason: Every subgroup of Q_8 is normal.
+- atom: grp.products.crt
+  capability: apply
+  reason: Chooses k congruent to 3 modulo 4 and to 1 modulo m.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: 'Part 3: conjugation commutes with powers.'
+prerequisite_assessment:
+  assessor: Fable

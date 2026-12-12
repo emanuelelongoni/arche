@@ -1,0 +1,95 @@
+id: grp.products.hyperoctahedral.proof-factor-out-the-signs-and-test-on-vertices
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on the hyperoctahedral group: factor out the signs, then test a matrix on the vertices of the cube.**
+
+  *Idea.* A signed permutation matrix does two things to a vector: it permutes the coordinates and it changes some signs. Separating the two gives the factorisation $g = d P_\sigma$, and moving a sign matrix past a permutation matrix permutes its diagonal entries, which is the rule of the wreath product. For the cube, the point is that a linear map preserving the cube must permute its vertices, and a matrix that permutes the vectors with all entries $\pm 1$ can have only one non-zero entry in each row.
+
+  *Notation.* $e_1, \dots, e_n$ are the standard basis vectors, so $g e_j$ is the $j$-th column of a matrix $g$. For $d \in D$ write $d_1, \dots, d_n$ for its diagonal entries, so $d e_i = d_i e_i$. For $\sigma \in S_n$ and $d \in D$ write $\sigma \cdot d$ for the diagonal matrix whose $i$-th entry is $d_{\sigma^{-1}(i)}$.
+
+  **Step 1 (factorisation: every $g \in B_n$ is $d P_\sigma$ for exactly one pair).** Let $g \in B_n$. Column $j$ has exactly one non-zero entry; let $\sigma(j)$ be its row and $\varepsilon_j = \pm 1$ its value, so $g e_j = \varepsilon_j e_{\sigma(j)}$. The map $\sigma$ is injective, because a row contains only one non-zero entry, so two columns cannot have their non-zero entries in the same row. An injective map of $\lbrace 1, \dots, n \rbrace$ to itself is a permutation. Let $d$ be the diagonal matrix with $d_{\sigma(j)} = \varepsilon_j$. Then $d P_\sigma e_j = d e_{\sigma(j)} = \varepsilon_j e_{\sigma(j)} = g e_j$ for every $j$, so $g = d P_\sigma$. Conversely, for any $d \in D$ and $\sigma \in S_n$ the matrix $d P_\sigma$ has $j$-th column $d_{\sigma(j)} e_{\sigma(j)}$; its only non-zero entry in column $j$ is $\pm 1$ in row $\sigma(j)$, and since $\sigma$ is a bijection each row is used once. So $d P_\sigma \in B_n$. The pair is determined by the matrix: $\sigma(j)$ is the row of the non-zero entry of column $j$, and $d_{\sigma(j)}$ is that entry.
+
+  **Step 2 (the multiplication rule).** By part 2 of [[grp.linear.permutation-matrices-and-inversions]], $P_\sigma\, d\, P_\sigma^{-1} = \sigma \cdot d$ for $d \in D$. Hence, using $P_\sigma P_{\sigma'} = P_{\sigma\sigma'}$ (part 1 of the same lemma),
+
+  $$(d P_\sigma)(d' P_{\sigma'}) = d\,(P_\sigma d' P_\sigma^{-1})\,P_\sigma P_{\sigma'} = \bigl(d\,(\sigma \cdot d')\bigr)\, P_{\sigma\sigma'} . \qquad (\ast)$$
+
+  The matrix $d\,(\sigma \cdot d')$ is again in $D$. This formula is what makes $B_n$ closed under products and what will match the product of the wreath product.
+
+  **Step 3 (part 2: $\Psi$ is an isomorphism; part 1).** *$\Psi$ is a bijection onto $B_n$* by Step 1, since $f \mapsto \operatorname{diag}(f)$ is a bijection from the functions $\lbrace 1, \dots, n \rbrace \to \lbrace \pm 1 \rbrace$ to $D$. *$\Psi$ respects products:* $\operatorname{diag}(\sigma \cdot f') = \sigma \cdot \operatorname{diag}(f')$ by the two definitions of $\sigma \cdot$, and $\operatorname{diag}(f f') = \operatorname{diag}(f)\operatorname{diag}(f')$, so by $(\ast)$
+
+  $$\Psi(f, \sigma)\,\Psi(f', \sigma') = \operatorname{diag}\bigl(f \cdot (\sigma \cdot f')\bigr)\, P_{\sigma\sigma'} = \Psi\bigl((f, \sigma)(f', \sigma')\bigr) .$$
+
+  The wreath product is a group, and $\Psi$ is a bijection from it to $B_n$ that carries its product to the matrix product. So $B_n$ is closed under products and inverses and contains $\Psi(1, e) = I$: it is a group of invertible matrices and $\Psi$ is an isomorphism. Counting pairs, $|B_n| = 2^n\, n!$.
+
+  *$B_n \le O(n)$.* The columns of $g = dP_\sigma$ are the vectors $\pm e_{\sigma(j)}$, which have length $1$ and are perpendicular to one another. So $g^{\mathsf T} g = I$.
+
+  *The semidirect decomposition.* $D = \Psi(\lbrace (f, e) \rbrace)$ and $W = \Psi(\lbrace (1, \sigma) \rbrace)$ are the images of the base group and of the copy of $S_n$ in the wreath product, so they are subgroups, isomorphic to $C_2^n$ and to $S_n$. $D$ is normal: every element of $B_n$ is $d P_\sigma$ by Step 1, and by the conjugation formula of Step 2, $(d P_\sigma)\, d'\, (d P_\sigma)^{-1} = d\,(P_\sigma d' P_\sigma^{-1})\,d^{-1} = d\,(\sigma \cdot d')\,d^{-1} \in D$. $D \cap W = \lbrace I \rbrace$, since a diagonal permutation matrix is $I$. And $B_n = DW$ by Step 1. These are the conditions for $B_n = D \rtimes W$ ([[grp.products.semidirect-decomposition]]).
+
+  **Step 4 (part 3, (a) implies (b) and (c)).** Let $g = d P_\sigma \in B_n$ and $x \in \mathbb{R}^n$. Then $g x = \sum_j x_j\, d_{\sigma(j)} e_{\sigma(j)}$, so the coordinate of $gx$ in position $\sigma(j)$ is $\pm x_j$: the coordinates of $x$ are permuted and some signs are changed. Hence $|x_i| \le 1$ for all $i$ implies the same for $gx$, and $x_i = \pm 1$ for all $i$ implies the same for $gx$. So $g(Q) \subseteq Q$ and $g(V) \subseteq V$. The same holds for $g^{-1} \in B_n$, so $Q = g(g^{-1}(Q)) \subseteq g(Q)$, and likewise for $V$. Hence $g(Q) = Q$ and $g(V) = V$.
+
+  **Step 5, the core (part 3, (c) implies (a)).** Let $g$ be a real $n \times n$ matrix with $g(V) = V$; write $g_{ij}$ for its entries.
+
+  *Every entry of $g$ is $-1$, $0$ or $1$.* Fix $j$. Let $u = (1, 1, \dots, 1)$ and let $u'$ be $u$ with the $j$-th coordinate changed to $-1$. Both lie in $V$, and $u - u' = 2 e_j$. So $g e_j = \tfrac12 (g u - g u')$. The vectors $gu$ and $gu'$ lie in $V$, so in each coordinate their difference is $2$, $0$ or $-2$. Hence every entry of the column $g e_j$ is $1$, $0$ or $-1$.
+
+  *Every row has exactly one non-zero entry.* Fix a row $i$. Choose $v \in V$ with $v_j = 1$ if $g_{ij} \ge 0$ and $v_j = -1$ if $g_{ij} < 0$. Then $g_{ij} v_j = |g_{ij}|$ for each $j$, so the $i$-th coordinate of $gv$ is
+
+  $$\sum_j g_{ij} v_j = \sum_j |g_{ij}| ,$$
+
+  which, the entries being $0$ or $\pm 1$, is the number of non-zero entries in row $i$. But $gv \in V$, so this coordinate is $1$ or $-1$. A number of entries is not negative, so it is $1$: row $i$ has exactly one non-zero entry, equal to $\pm 1$.
+
+  *Every column has exactly one non-zero entry.* There are $n$ non-zero entries in all, one in each row. No column is zero: if $g e_j = 0$, then $g u = g u'$ for the two different vertices $u, u'$ above, so $g$ would not be injective on the finite set $V$ and could not map $V$ onto $V$. So each of the $n$ columns contains at least one of the $n$ non-zero entries, hence exactly one. Therefore $g \in B_n$.
+
+  **Step 6 (part 3, (b) implies (c)).** Let $g(Q) = Q$. *$g$ is invertible:* $Q$ contains $e_1, \dots, e_n$, so the image of $g$ contains $Q$ and hence a basis; a square matrix whose image is all of $\mathbb{R}^n$ is invertible. Then $g^{-1}(Q) = Q$ as well.
+
+  Call a point $x \in Q$ a *corner* if it is not the midpoint of two different points of $Q$: whenever $x = \tfrac12 (y + z)$ with $y, z \in Q$, then $y = z$. *The corners of $Q$ are exactly the points of $V$.* If $x \in V$ and $x = \tfrac12(y + z)$ with $y, z \in Q$, then for each $i$ the number $x_i = \pm 1$ is the average of two numbers $y_i, z_i$ in $[-1, 1]$, which forces $y_i = z_i = x_i$; so $y = z$. If $x \in Q$ is not in $V$, some coordinate has $|x_i| < 1$; with $\delta = 1 - |x_i| > 0$ the points $y = x + \delta e_i$ and $z = x - \delta e_i$ lie in $Q$, are different, and have midpoint $x$.
+
+  *$g$ maps corners to corners.* Let $x$ be a corner and suppose $g x = \tfrac12 (y + z)$ with $y, z \in Q$. Applying the linear map $g^{-1}$, $x = \tfrac12 (g^{-1} y + g^{-1} z)$ with $g^{-1}y, g^{-1}z \in Q$. Since $x$ is a corner, $g^{-1} y = g^{-1} z$, so $y = z$. Hence $g(V) \subseteq V$, and the same argument for $g^{-1}$ gives $g^{-1}(V) \subseteq V$. So $g(V) = V$.
+
+  Steps 4, 5 and 6 give (a) $\Rightarrow$ (b) $\Rightarrow$ (c) $\Rightarrow$ (a). The last sentence of part 3 follows: an orthogonal matrix with $g(Q) = Q$ lies in $B_n$ by (b) $\Rightarrow$ (a), and $B_n \le O(n)$ by Step 3. $\blacksquare$
+
+  *Where the hypotheses were used.* "One non-zero entry in each column" gave the map $\sigma$ in Step 1 and "one in each row" made it injective; "the entries are $\pm 1$" put $d$ in $D$. In part 3, linearity of $g$ was used in Step 5 to write $g e_j$ as half a difference of images of vertices, and in Step 6 to move midpoints through $g^{-1}$. No assumption that $g$ preserves distances was needed: preserving the cube is enough.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 723
+  last: 723
+proves: grp.products.hyperoctahedral
+scope_review: reconciled
+references:
+- grp.linear.permutation-matrices-and-inversions
+- grp.products.semidirect-decomposition
+requires:
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: apply
+  reason: Supplies the product rule for permutation matrices and the formula for conjugating a diagonal matrix by a permutation matrix.
+steps:
+- id: factorisation
+  inputs:
+  - one non-zero entry, 1 or -1, in each row and each column
+  output: every signed permutation matrix is d P_σ for exactly one diagonal sign matrix d and one permutation σ, and every such product is a signed permutation matrix
+- id: multiplication-rule
+  inputs:
+  - conjugating a diagonal matrix by P_σ permutes its diagonal entries
+  output: (d P_σ)(d' P_σ') = d (σ·d') P_σσ'
+  after:
+  - factorisation
+- id: wreath-isomorphism
+  output: Ψ(f, σ) = diag(f) P_σ is an isomorphism from the wreath product onto B_n; B_n is a subgroup of O(n) of order 2^n n!, the internal semidirect product of D by W
+  after:
+  - factorisation
+  - multiplication-rule
+- id: signed-permutations-preserve-the-cube
+  output: a signed permutation matrix maps Q onto Q and V onto V
+  after:
+  - wreath-isomorphism
+- id: vertices-force-a-signed-permutation
+  inputs:
+  - g is linear and g(V) = V
+  output: 'core step: the entries of g are 0, 1 or -1, each row has exactly one non-zero entry, and so has each column'
+- id: cube-forces-vertices
+  inputs:
+  - g is linear and g(Q) = Q
+  output: g is invertible and maps the corners of Q, which are the points of V, onto themselves
+prerequisite_assessment:
+  assessor: Fable

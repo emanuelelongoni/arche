@@ -127,10 +127,13 @@
     ]
   },
   "grp.products.centraliser-as-wreath": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "the centraliser in S_n of a permutation with c_m cycles of length m is the product over m of C_m wr S_(c_m), of order the product of m^(c_m) c_m!"
+    "description": "the centraliser in S_n of a permutation with c_m cycles of length m is the product over m of C_m wr S_(c_m), of order the product of m^(c_m) c_m!",
+    "successors": [
+      "grp.products.centraliser-as-wreath"
+    ]
   },
   "grp.products.wreath-product": {
     "state": "resolved",
@@ -1830,10 +1833,13 @@
     "document": "migration/lessons/groups/sylow/08-counting-elements.json"
   },
   "grp.products.iterated-wreath-of-cp": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "the k-fold iterated wreath product of C_p acts faithfully on p^k points and has order p^(1 + p + ... + p^(k-1)), the full power of p dividing (p^k)!"
+    "description": "the k-fold iterated wreath product of C_p acts faithfully on p^k points and has order p^(1 + p + ... + p^(k-1)), the full power of p dividing (p^k)!",
+    "successors": [
+      "grp.products.iterated-wreath-of-cp"
+    ]
   },
   "grp.permutations.index-n-subgroups": {
     "state": "resolved",
@@ -2085,10 +2091,14 @@
     "description": "the rotation group of the tetrahedron is A_4 (order 12), of the cube and the octahedron S_4 (order 24), of the dodecahedron and the icosahedron A_5 (order 60)"
   },
   "grp.products.hyperoctahedral": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "C_2 wr S_n is the group of signed permutation matrices, of order 2^n n!, the symmetry group of the n-cube; it is D_4 for n = 2 and S_4 x C_2 for n = 3"
+    "description": "C_2 wr S_n is the group of signed permutation matrices, of order 2^n n!, the symmetry group of the n-cube; it is D_4 for n = 2 and S_4 x C_2 for n = 3",
+    "successors": [
+      "grp.products.hyperoctahedral",
+      "grp.products.hyperoctahedral-centre-and-rotations"
+    ]
   },
   "grp.cosets.false-union-of-conjugates-infinite": {
     "state": "resolved",

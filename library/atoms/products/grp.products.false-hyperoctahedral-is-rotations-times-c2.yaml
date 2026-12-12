@@ -1,0 +1,25 @@
+id: grp.products.false-hyperoctahedral-is-rotations-times-c2
+kind: refuted-claim
+cluster: products
+status: draft
+body: |-
+  **False: "for every $n$, the group $B_n$ of signed permutation matrices is isomorphic to $B_n^+ \times C_2$, where $B_n^+$ is its subgroup of matrices of determinant $1$".**
+
+  *Why it is tempting.* For the cube, $n = 3$, it is true: the full symmetry group is the rotation group times $\lbrace I, -I \rbrace$, which gives $S_4 \times C_2$ ([[grp.products.hyperoctahedral-centre-and-rotations]]). The rotation subgroup always has index $2$, the element $-I$ is always central of order $2$, and the orders always agree: $|B_n| = 2\,|B_n^+|$.
+
+  *What is true.* The claim holds exactly when $n$ is odd. For even $n$ the central element $-I$ is itself a rotation, so it cannot serve as the second factor.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 723
+  last: 723
+references:
+- grp.products.hyperoctahedral-centre-and-rotations
+requires:
+- atom: grp.products.hyperoctahedral
+  capability: read
+  reason: The claim is about the group of signed permutation matrices.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The claimed conclusion is an isomorphism with a direct product.
+prerequisite_assessment:
+  assessor: Fable

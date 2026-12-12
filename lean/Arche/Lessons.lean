@@ -123,6 +123,7 @@ import Arche.Lessons.Linear.AffineTranslations
 import Arche.Lessons.Linear.AffineTwoTransitive
 import Arche.Lessons.Linear.ConjugacyInGL2
 import Arche.Lessons.Linear.EulerRotation
+import Arche.Lessons.Linear.FiniteOrderIntegerMatrices
 import Arche.Lessons.Linear.FiniteSubgroupsOfSO3
 import Arche.Lessons.Linear.OrthogonalSplit
 import Arche.Lessons.Linear.PoleCountingEquation

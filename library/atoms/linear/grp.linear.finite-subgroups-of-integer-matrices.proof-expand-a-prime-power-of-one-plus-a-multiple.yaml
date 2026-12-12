@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  *Idea.* A matrix congruent to $I$ can be written $h = I + p^k A$ with $p^k$ the exact power of $p$ that divides $h - I$. Raising $h$ to a prime power $r$ gives $I + r p^k A$ plus terms divisible by a higher power of $p$. So $h^r - I$ is divisible by $p$ exactly as often as $r p^k A$ is, and it cannot be zero. The only place where the higher terms can compete with $r p^k A$ is $p = 2$, $k = 1$, and that is where $-I$ lives.
+  *Idea.* A matrix $h \ne I$ congruent to $I$ modulo a prime $p$ can be written $h = I + p^k A$ with $p^k$ the exact power of $p$ that divides $h - I$. Raising $h$ to the $r$-th power, where $r$ is a prime, gives $I + r p^k A$ plus terms divisible by a higher power of $p$. So $h^r - I$ is divisible by $p$ exactly as often as $r p^k A$ is, and it cannot be zero. The only place where the higher terms can compete with $r p^k A$ is $p = 2$, $k = 1$, and that is where $-I$ lives.
 
   Notation: for an integer matrix $X$ and an integer $d \ge 1$, "$d$ divides $X$" means that $d$ divides every entry of $X$. If $d$ divides $X$, it divides $XY$ and $YX$ for every integer matrix $Y$, and it divides $X + X'$ when it divides $X'$ too.
 
@@ -17,7 +17,7 @@ body: |-
 
   and $p$ does not divide $A$: otherwise $p^{k+1}$ would divide $h - I$. If moreover $h \equiv I \pmod 4$ and $p = 2$, then $k \ge 2$.
 
-  *Step `expand` (the core step): no prime power of $h$ is $I$.* Claim: let $p$ be a prime, let $k \ge 1$, and if $p = 2$ let $k \ge 2$. Let $A$ be an integer matrix not divisible by $p$ and $h = I + p^k A$. Then $h^r \ne I$ for every prime $r$.
+  *Step `expand` (the core step): no power of $h$ with a prime exponent is $I$.* Claim: let $p$ be a prime, let $k \ge 1$, and if $p = 2$ let $k \ge 2$. Let $A$ be an integer matrix not divisible by $p$ and $h = I + p^k A$. Then $h^r \ne I$ for every prime $r$.
 
   The matrices $I$ and $p^k A$ commute, so the binomial theorem applies to them:
 
@@ -50,7 +50,7 @@ body: |-
 
   Part 3. Let $m \ge 3$. If an odd prime $p$ divides $m$, then $g \equiv I \pmod m$ implies $g \equiv I \pmod p$, so $\Gamma(m) \subseteq \Gamma(p)$ and part 1 applies. Otherwise $m$ is a power of $2$, and $m \ge 3$ gives $4 \mid m$, so $\Gamma(m) \subseteq \Gamma(4)$ and part 2 applies.
 
-  *Step `embed`: part 4.* Let $G$ be a finite subgroup of $GL_n(\mathbb{Z})$ and $p$ an odd prime. The kernel of the restriction of $\rho_p$ to $G$ is $G \cap \Gamma(p)$. Every element of the finite group $G$ has finite order ([[grp.foundations.finite-group-is-torsion]]), so by part 1 this kernel is $\lbrace I \rbrace$, and the restriction is injective ([[grp.homs.injective-iff-trivial-kernel]]). An injective homomorphism is an isomorphism onto its image, so $G \cong \rho_p(G)$, a subgroup of the finite group $GL_n(\mathbb{F}_p)$. By Lagrange's theorem ([[grp.cosets.lagrange]]) $|G| = |\rho_p(G)|$ divides $|GL_n(\mathbb{F}_p)|$, and this order is given by [[grp.linear.order-of-gl]]. Taking $p = 3$ gives the last sentence: $|G| \le |GL_n(\mathbb{F}_3)|$, a number that depends only on $n$.
+  *Step `embed`: part 4.* Let $G$ be a finite subgroup of $GL_n(\mathbb{Z})$ and $p$ an odd prime. The kernel of the restriction of $\rho_p$ to $G$ is $G \cap \Gamma(p)$. Every element of the finite group $G$ has finite order ([[grp.foundations.finite-group-is-torsion]]), so by part 1 this kernel is $\lbrace I \rbrace$, and the restriction is injective ([[grp.homs.injective-iff-trivial-kernel]]). An injective homomorphism is an isomorphism onto its image (part 2 of [[grp.homs.inverse-of-isomorphism]]), so $G \cong \rho_p(G)$, a subgroup of the finite group $GL_n(\mathbb{F}_p)$. By Lagrange's theorem ([[grp.cosets.lagrange]]) $|G| = |\rho_p(G)|$ divides $|GL_n(\mathbb{F}_p)|$, and this order is given by [[grp.linear.order-of-gl]]. Taking $p = 3$ gives the last sentence: $|G| \le |GL_n(\mathbb{F}_3)|$, a number that depends only on $n$.
 
   *Where the hypotheses were used.* Finite order gives an element of prime order (step `prime-order`); without it $I + pE_{12}$ is a counterexample. Integer entries make divisibility by $p$ meaningful and give the exact power $p^k$ (step `write`). That $p$ is odd, or that the congruence holds modulo $4$, is used once, for the last term $p^{pk}A^p$ in the case $r = p$ of step `expand`. Finiteness of $G$ is used in step `embed` to know that the elements of the kernel have finite order. $\blacksquare$
 source:
@@ -64,6 +64,7 @@ references:
 - grp.foundations.finite-group-is-torsion
 - grp.foundations.order-of-power
 - grp.homs.injective-iff-trivial-kernel
+- grp.homs.inverse-of-isomorphism
 - grp.linear.order-of-gl
 steps:
 - id: prime-order
@@ -92,6 +93,9 @@ requires:
 - atom: grp.homs.injective-iff-trivial-kernel
   capability: apply
   reason: Reduction modulo p is injective on the finite subgroup because its kernel there is trivial.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: An injective homomorphism is an isomorphism onto its image, so the finite subgroup is isomorphic to its reduction.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The order of the image of the finite subgroup divides the order of the general linear group over the field with p elements.
@@ -100,3 +104,8 @@ requires:
   reason: Gives the order of the general linear group over the field with p elements as a product.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/FiniteOrderIntegerMatrices.lean
+  declaration: Arche.Lessons.Linear.FiniteOrderIntegerMatrices.finiteOrderIntegerMatrices
+  scope: >-
+    All five named steps, in order. prime-order is primeOrder, which uses Mathlib's orderOf_pow_orderOf_div to get an element of prime order in the kernel of reduction. write is writeExact with factorEntries: the exponent is bounded by a non-zero entry and the greatest common power of p is taken out. expand is the theorem expand: Commute.add_pow, the constant and linear terms separated, and the rest shown divisible by p^(2k) when r ≠ p and by p^(k+2) when r = p, with Nat.Prime.dvd_choose_self for the middle coefficients and (p - 1)k ≥ 2 for the last term. conclude is exclude and conclude: the three lemmas are applied, an element congruent to I modulo 2 is squared into the subgroup modulo 4, and a modulus m ≥ 3 is split into an odd prime divisor or a multiple of 4. embed is the last part of finiteOrderIntegerMatrices, with isOfFinOrder_of_finite, injective_iff_map_eq_one, MonoidHom.ofInjective, Subgroup.card_subgroup_dvd_card and Mathlib's Matrix.card_GL_field for the quoted order formula. No step is omitted and no quoted result is a hypothesis. The small cases p = r = 3 and p = r = 2 of the prose are illustrations and are not formalised.

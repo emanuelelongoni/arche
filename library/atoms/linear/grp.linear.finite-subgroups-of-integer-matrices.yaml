@@ -47,3 +47,11 @@ requires:
   reason: Part 4 bounds the order of a finite subgroup by the order of the general linear group over a finite field.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/FiniteOrderIntegerMatrices.lean
+  declaration: Arche.Lessons.Linear.FiniteOrderIntegerMatrices.finiteOrderIntegerMatrices
+  scope: >-
+    All four parts, for Mathlib's GL (Fin n) ℤ with n any natural number (n = 0 included), and reduce m the map induced on GL by the ring homomorphism from ℤ to ZMod m. Congruence to I modulo m is stated as reduce m g = 1; the auxiliary theorem kernel_iff proves this equivalent to m dividing every entry of g - 1. Part 1 assumes p prime, p ≠ 2 and IsOfFinOrder g and concludes g = 1. Part 2 gives g = 1 modulo 4 and g² = 1 modulo 2. Part 3 is the same conclusion for every m ≥ 3. Part 4, for a finite subgroup G and a prime p ≠ 2, gives injectivity of reduction on G, an isomorphism of G with its image, that the order of G divides the order of GL (Fin n) (ZMod p), and the product formula for that order; the bound by the order of GL (Fin n) (ZMod 3) is a separate conjunct. There is no hypothesis beyond those of the prose. The remarks after part 4 (the matrix I + pE₁₂ of infinite order, the number 48 for n = 2) are not in the declaration.
+evidence_assessment:
+  value: certified
+  assessor: Astra

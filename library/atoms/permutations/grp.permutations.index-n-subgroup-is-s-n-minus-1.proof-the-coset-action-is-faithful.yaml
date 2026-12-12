@@ -1,0 +1,104 @@
+id: grp.permutations.index-n-subgroup-is-s-n-minus-1.proof-the-coset-action-is-faithful
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  *Idea.* Let $S_n$ act on the $n$ cosets of $H$ ([[tech.act-on-cosets]]). The kernel is a normal subgroup of $S_n$ inside $H$, and $S_n$ has too few normal subgroups for it to be anything but trivial ([[tech.list-the-possible-kernels]]). An injective map between two groups of order $n!$ is an isomorphism.
+
+  *The kernel is trivial.* By [[grp.actions.coset-action]], left multiplication is a homomorphism $\theta \colon S_n \to \mathrm{Sym}(X)$ whose kernel $K$ is a normal subgroup of $S_n$ contained in $H$. Since $[S_n : H] = n$ and $|S_n| = n!$ ([[grp.permutations.order-of-sn]]), $|H| = (n-1)!$ and $|K|$ divides $(n-1)!$ ([[grp.cosets.lagrange]]).
+
+  - $n \ge 5$. The normal subgroups of $S_n$ are $\lbrace e \rbrace$, $A_n$ and $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]). The last two have $n!/2$ ([[grp.permutations.alternating-group]]) and $n!$ elements, both more than $(n-1)!$ because $n > 2$. So $K = \lbrace e \rbrace$.
+  - $n = 4$. The normal subgroups of $S_4$ are $\lbrace e \rbrace$, $V$, $A_4$ and $S_4$, of orders $1$, $4$, $12$ and $24$ ([[grp.permutations.normal-subgroups-of-s4]]; $V$ has four elements by [[grp.permutations.klein-four-in-s4]], and $|A_4| = 12$). Only $1$ divides $3! = 6$. So $K = \lbrace e \rbrace$.
+  - $n = 3$. Here $|H| = 2$. If $K \ne \lbrace e \rbrace$ then $K = H = \lbrace e, \tau \rbrace$ with $\tau$ of order $2$. The elements of $S_3$ other than $e$ are the three transpositions and the two $3$-cycles, which have order $3$; so $\tau$ is a transposition $(a\,b)$. With $c$ the third point, $(b\,c)(a\,b)(b\,c)^{-1} = (a\,c) \notin K$, so $K$ is not normal. Hence $K = \lbrace e \rbrace$.
+  - $n \le 2$. Here $|H| = (n-1)! = 1$, so $K = \lbrace e \rbrace$.
+
+  *Part 1.* $\theta$ is injective, because its kernel is trivial ([[grp.homs.injective-iff-trivial-kernel]]). The set $X$ has $n$ elements, so $\mathrm{Sym}(X)$ has $n!$ elements, as many as $S_n$. An injective map between finite sets of the same size is a bijection. So $\theta$ is an isomorphism.
+
+  *Part 2.* The map $f \mapsto b \circ f \circ b^{-1}$ is an isomorphism from $\mathrm{Sym}(X)$ to $S_n$, so $\alpha$, its composite with $\theta$, is an isomorphism from $S_n$ to $S_n$. By part 4 of [[grp.actions.coset-action]] the stabiliser of the coset $H$ is $H$: for $g \in S_n$, $\theta(g)(H) = H$ exactly when $g \in H$. Now $\alpha(g)$ fixes the point $b(H)$ exactly when $\theta(g)$ fixes $H$. So, writing $P$ for the stabiliser of $b(H)$ in $S_n$, $\alpha(g) \in P$ exactly when $g \in H$. Since $\alpha$ is onto, $\alpha(H) = P$.
+
+  *Part 3.* With $b' = \pi \circ b$, $\alpha'(g) = \pi\, b\, \theta(g)\, b^{-1} \pi^{-1} = \pi\, \alpha(g)\, \pi^{-1}$. If $\alpha = c_\sigma$ then $\alpha' = c_{\pi\sigma}$, and if $\alpha' = c_\rho$ then $\alpha = c_{\pi^{-1}\rho}$ ([[grp.homs.conjugation-automorphism]]).
+
+  *Part 4.* By part 2, $\alpha$ restricts to an isomorphism from $H$ onto the stabiliser $P$ of a point $j$. A permutation fixing $j$ is the same thing as a permutation of the other $n - 1$ points, and composing is the same on both sides; so $P \cong S_{n-1}$, and $H \cong S_{n-1}$. $\blacksquare$
+
+  *What the argument does not give.* It moves $H$ to a point stabiliser by an automorphism, and nothing in it says that the automorphism is a conjugation.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 627
+  last: 627
+proves: grp.permutations.index-n-subgroup-is-s-n-minus-1
+scope_review: reconciled
+references:
+- grp.permutations.klein-four-in-s4
+- grp.permutations.alternating-group
+- tech.act-on-cosets
+- tech.list-the-possible-kernels
+- grp.actions.coset-action
+- grp.permutations.order-of-sn
+- grp.cosets.lagrange
+- grp.permutations.normal-subgroups-of-sn
+- grp.permutations.normal-subgroups-of-s4
+- grp.homs.injective-iff-trivial-kernel
+- grp.homs.conjugation-automorphism
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Left multiplication on the cosets is a homomorphism whose kernel is a normal subgroup inside H, and the stabiliser of the coset H is H.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: S_n has n! elements, so H has (n-1)! and the symmetric group of the n cosets has as many elements as S_n.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the kernel divides the order of H.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: apply
+  reason: For n at least 5 the kernel is trivial, A_n or S_n, and the last two are larger than H.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: For n = 4 the orders 4, 12 and 24 of the normal subgroups other than the trivial one do not divide 6.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: A homomorphism with trivial kernel is injective.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Composing a conjugation with a conjugation gives a conjugation, which is used to compare two numberings.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A_n has n!/2 elements, which is more than (n-1)! for n at least 5 and is 12 for n = 4.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The normal four-group of S_4 has four elements, and 4 does not divide 6.
+techniques:
+- atom: tech.act-on-cosets
+  citation: The subgroup of index $n$ is turned into a homomorphism from $S_n$ to the symmetric group of its $n$ cosets ([[tech.act-on-cosets]]).
+- atom: tech.list-the-possible-kernels
+  citation: The kernel is a normal subgroup of $S_n$ inside $H$, and the list of normal subgroups of $S_n$ leaves only the trivial one ([[tech.list-the-possible-kernels]]).
+steps:
+- id: coset-action
+  output: left multiplication on the n cosets of H is a homomorphism from S_n to Sym(X) whose kernel K is a normal subgroup of S_n contained in H
+  technique: tech.act-on-cosets
+- id: kernel
+  inputs:
+  - the normal subgroups of S_n
+  - the order of K divides (n-1)!
+  output: K is trivial
+  after:
+  - coset-action
+  technique: tech.list-the-possible-kernels
+- id: isomorphism
+  output: the action is an isomorphism from S_n onto Sym(X), since both have n! elements
+  after:
+  - kernel
+- id: point-stabiliser
+  output: after numbering the cosets, the automorphism carries H onto the stabiliser of the number of the coset H
+  after:
+  - isomorphism
+- id: numbering
+  output: another numbering changes the automorphism by a conjugation
+  after:
+  - isomorphism
+- id: s-n-minus-1
+  output: H is isomorphic to S_(n-1)
+  after:
+  - point-stabiliser
+prerequisite_assessment:
+  assessor: Fable

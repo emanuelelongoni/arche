@@ -1,0 +1,44 @@
+id: grp.permutations.automorphisms-preserving-point-stabilisers
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (an automorphism of $S_n$ that carries a point stabiliser to a point stabiliser is inner).** Let $n \ge 1$. For $1 \le i \le n$ let $P_i = \lbrace g \in S_n : g(i) = i \rbrace$ be the stabiliser of the point $i$. Let $\varphi$ be an automorphism of $S_n$.
+
+  1. If $\varphi(P_i) = P_j$ for some $i$ and $j$, then $\varphi$ is inner: there is $\sigma \in S_n$ with $\varphi(x) = \sigma x \sigma^{-1}$ for every $x \in S_n$.
+  2. Conversely, conjugation by $\sigma$ carries $P_i$ onto $P_{\sigma(i)}$ for every $i$.
+
+  So an automorphism of $S_n$ is inner exactly when it carries some point stabiliser onto a point stabiliser, and then it carries every point stabiliser onto a point stabiliser. An automorphism that is not inner carries each $P_i$ onto a subgroup of index $n$ that is not the stabiliser of any point.
+
+  No hypothesis on $n$ is needed. For $n \ne 6$ every automorphism is inner anyway ([[grp.permutations.aut-of-sn]]); the theorem has content for $n = 6$ ([[grp.permutations.index-n-subgroups]]).
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+references:
+- grp.permutations.aut-of-sn
+- grp.permutations.index-n-subgroups
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The map in the hypothesis is an automorphism of the group S_n.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The conclusion is that the automorphism is conjugation by an element of S_n.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroups P_i are the stabilisers of the points in the natural action of S_n.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The group is S_n acting on the points 1, ..., n.
+relations:
+- relation: same-idea-as
+  target: grp.permutations.automorphisms-preserving-transpositions
+  reason: Both recover the conjugating permutation from the way the automorphism permutes a family of objects attached to the points; there the transpositions through a point, here the point stabilisers.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfS6.lean
+  declaration: Arche.Lessons.Permutations.AutOfS6.pointStabilizerAutomorphisms
+  scope: 'Both parts for Perm (Fin n) and every n, with the claims about points vacuous at n = 0: an automorphism mapping the stabiliser of some point onto the stabiliser of some point is conjugation by a permutation, and conjugation by sigma maps the stabiliser of i onto the stabiliser of sigma i. The formal proof of part 1 uses the equivariance of the induced permutation of the point stabilisers, not the intersection of stabilisers that singles out a transposition.'
+evidence_assessment:
+  value: certified
+  assessor: Sol

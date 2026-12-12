@@ -132,6 +132,7 @@ import Arche.Lessons.Linear.ReflectionsGenerate
 import Arche.Lessons.Linear.SingerCycle
 import Arche.Lessons.Linear.SplitTorus
 import Arche.Lessons.Linear.SylowOfSL2
+import Arche.Lessons.Linear.SylowOfSL2ByOneInvolution
 import Arche.Lessons.Linear.TwoByTwoNormalForm
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Nilpotent.FittingSolvable

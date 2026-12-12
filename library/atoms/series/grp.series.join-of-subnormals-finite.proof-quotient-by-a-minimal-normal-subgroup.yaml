@@ -1,0 +1,104 @@
+id: grp.series.join-of-subnormals-finite.proof-quotient-by-a-minimal-normal-subgroup
+kind: proof
+cluster: series
+status: draft
+body: |-
+  *Idea.* Write $J = \langle H, K \rangle$. Choose a minimal normal subgroup $M$ of $G$. In the smaller group $G/M$ the theorem holds by induction, and pulling the result back to $G$ shows that $JM$ is subnormal in $G$. This is weaker than what is wanted, since $JM$ may be larger than $J$. The gap is closed by one fact: a minimal normal subgroup normalises every subnormal subgroup. So $M$ normalises $H$ and $K$, hence $J$, and $J$ is normal in $JM$. A normal subgroup of a subnormal subgroup is subnormal.
+
+  The proof is by strong induction on $|G|$ and has five steps. Step `normalise` carries the argument: it is the only step that is not a routine transfer between $G$ and $G/M$.
+
+  *Notation and known facts.* Throughout, $J = \langle H, K \rangle$ is the smallest subgroup of $G$ containing $H$ and $K$ ([[grp.foundations.join-of-subgroups]]). For a normal subgroup $M$ of $G$, the product $JM = \lbrace xm : x \in J, m \in M \rbrace$ is a subgroup of $G$ containing $J$ and $M$ (part 1 of [[grp.cosets.subgroup-times-normal]]), and $\pi : G \to G/M$, $\pi(g) = gM$, is the quotient map, a surjective homomorphism with kernel $M$ ([[grp.cosets.quotient-group]]). For a subgroup $\mathcal{S}$ of $G/M$, the preimage $\pi^{-1}(\mathcal{S}) = \lbrace g \in G : \pi(g) \in \mathcal{S} \rbrace$ is a subgroup of $G$ containing $M$ (part 1 of [[grp.homs.preimage-of-subgroup]]). The normaliser of a subgroup $X$ of $G$ is $N_G(X) = \lbrace g \in G : g X g^{-1} = X \rbrace$; it is a subgroup, and $X$ is normal in a subgroup $Y \ge X$ exactly when $Y \le N_G(X)$ ([[grp.cosets.normaliser-universal-property]]).
+
+  *Induction hypothesis.* The theorem holds for every finite group of order less than $|G|$. Let $H$ and $K$ be subnormal subgroups of $G$.
+
+  *Step `choose`: either $G$ is trivial, or $G$ has a minimal normal subgroup $M$, and then $|G/M| < |G|$.* If $G = 1$ then $J = G$, which is subnormal in $G$ with defect $0$. Otherwise $G$ is a non-trivial finite group, so it has a minimal normal subgroup $M$ (part 1 of [[grp.series.minimal-normal-subgroup-exists]], with $L = G$). Since $M \ne 1$, $|G/M| = |G| / |M| < |G|$ ([[grp.cosets.lagrange]]). From now on $G \ne 1$ and $M$ is fixed.
+
+  *Step `quotient`: the subgroup $\bar{J} = \langle \pi(H), \pi(K) \rangle$ of $G/M$ is subnormal in $G/M$.* The image of a subnormal subgroup under a surjective homomorphism is subnormal (part 4 of [[grp.series.subnormal-closure-properties]]), so $\pi(H)$ and $\pi(K)$ are subnormal in $G/M$. The group $G/M$ is finite of order less than $|G|$ (step `choose`), so the induction hypothesis applies to it and to its subnormal subgroups $\pi(H)$ and $\pi(K)$.
+
+  *Step `pull-back`: $JM$ is subnormal in $G$.* The preimage of a subnormal subgroup under a homomorphism is subnormal (part 5 of [[grp.series.subnormal-closure-properties]]), so $\pi^{-1}(\bar{J})$ is subnormal in $G$. We show $\pi^{-1}(\bar{J}) = JM$.
+
+  - $JM \le \pi^{-1}(\bar{J})$: the subgroup $\pi^{-1}(\bar{J})$ contains $H$ and $K$, because $\pi(H) \le \bar{J}$ and $\pi(K) \le \bar{J}$, so it contains $J$; and it contains $M$. Being a subgroup, it contains every product $xm$ with $x \in J$ and $m \in M$.
+  - $\pi^{-1}(\bar{J}) \le JM$: the image $\pi(J)$ is a subgroup of $G/M$ (part 2 of [[grp.homs.kernel-image-subgroups]]) that contains $\pi(H)$ and $\pi(K)$, so it contains $\bar{J}$. Let $g \in \pi^{-1}(\bar{J})$. Then $\pi(g) \in \bar{J} \le \pi(J)$, so $\pi(g) = \pi(x)$ for some $x \in J$, that is, $x^{-1} g \in M$, and $g = x (x^{-1} g) \in JM$.
+
+  *Step `normalise` (the core step): $J$ is a normal subgroup of $JM$.* By the theorem that a minimal normal subgroup of a finite group normalises every subnormal subgroup ([[grp.series.minimal-normal-normalises-subnormal]]), applied to $M$ and $H$ and then to $M$ and $K$: for every $m \in M$,
+
+  $$m H m^{-1} = H \qquad\text{and}\qquad m K m^{-1} = K .$$
+
+  Fix $m \in M$. The conjugate $m J m^{-1}$ is a subgroup of $G$, and it contains $m H m^{-1} = H$ and $m K m^{-1} = K$; since $J$ is the smallest subgroup containing $H$ and $K$, $J \le m J m^{-1}$. The same with $m^{-1} \in M$ in place of $m$ gives $J \le m^{-1} J m$, and conjugating by $m$ gives $m J m^{-1} \le J$. So $m J m^{-1} = J$, that is, $m \in N_G(J)$. Hence $M \le N_G(J)$. Also $J \le N_G(J)$. Since $N_G(J)$ is a subgroup, it contains every product $xm$ with $x \in J$ and $m \in M$: $JM \le N_G(J)$. So $J$ is normal in $JM$.
+
+  Nothing like this is available for $H$ and $K$ themselves in place of $M$: in general $K$ does not normalise $H$. What makes the step work is that $M$, being minimal normal, is forced to normalise each subnormal subgroup separately, and normalising both generators is enough to normalise what they generate.
+
+  *Step `conclude`: $J$ is subnormal in $G$.* By step `normalise`, $J \trianglelefteq JM$, so $J$ is subnormal in $JM$. By step `pull-back`, $JM$ is subnormal in $G$. Subnormality is transitive (part 1 of [[grp.series.subnormal-closure-properties]]), so $J$ is subnormal in $G$. This completes the induction. $\blacksquare$
+
+  *Where the hypotheses were used.* Finiteness of $G$ is used for the induction on the order, for the existence of a minimal normal subgroup in step `choose`, and inside the theorem quoted in step `normalise`. Subnormality of $H$ and of $K$ is used in step `quotient`, to make their images subnormal in $G/M$, and in step `normalise`, where the quoted theorem needs it.
+source:
+  path: library/migration/source/blueprint/grp.series.yaml
+  first: 20
+  last: 20
+proves: grp.series.join-of-subnormals-finite
+references:
+- grp.cosets.lagrange
+- grp.cosets.normaliser-universal-property
+- grp.cosets.quotient-group
+- grp.cosets.subgroup-times-normal
+- grp.foundations.join-of-subgroups
+- grp.homs.kernel-image-subgroups
+- grp.homs.preimage-of-subgroup
+- grp.series.minimal-normal-normalises-subnormal
+- grp.series.minimal-normal-subgroup-exists
+- grp.series.subnormal-closure-properties
+steps:
+- id: choose
+  output: Either G is trivial and the claim holds, or G has a minimal normal subgroup M, and G/M has smaller order than G.
+  technique: tech.take-a-minimal-normal-subgroup
+- id: quotient
+  output: The images of H and K in G/M are subnormal, so by the induction hypothesis the subgroup of G/M that they generate is subnormal in G/M.
+  technique: tech.induct-on-the-order
+  after:
+  - choose
+- id: pull-back
+  output: The preimage in G of the subgroup generated by the images of H and K is JM, where J is the subgroup generated by H and K; so JM is subnormal in G.
+  after:
+  - quotient
+- id: normalise
+  output: M normalises H and K because a minimal normal subgroup normalises every subnormal subgroup; so M normalises J, and J is normal in JM.
+  after:
+  - choose
+- id: conclude
+  output: J is normal in JM and JM is subnormal in G, so J is subnormal in G by transitivity.
+  after:
+  - pull-back
+  - normalise
+requires:
+- atom: grp.series.minimal-normal-normalises-subnormal
+  capability: apply
+  reason: The key lemma of step normalise, applied to the minimal normal subgroup M and to each of H and K.
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Part 1 gives a minimal normal subgroup of the non-trivial finite group G in step choose.
+- atom: grp.series.subnormal-closure-properties
+  capability: apply
+  reason: Part 4 makes the images of H and K subnormal in the quotient, part 5 makes the preimage JM subnormal in G, and part 1 is the transitivity used in step conclude.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The induction passes to the quotient group G/M through the quotient map.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: The preimage of a subgroup of G/M is a subgroup of G containing M; used in step pull-back.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image of J in G/M is a subgroup; used in step pull-back.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: JM is a subgroup because M is normal.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: The normaliser of J is a subgroup, and J is normal in JM once JM lies in that normaliser; used in step normalise.
+- atom: grp.foundations.join-of-subgroups
+  capability: apply
+  reason: The subgroup generated by two subgroups is the smallest subgroup containing both, which is how containments of J and of its image are checked.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The quotient by a non-trivial subgroup has smaller order, which is what lets the induction hypothesis be applied to G/M.
+prerequisite_assessment:
+  assessor: Fable

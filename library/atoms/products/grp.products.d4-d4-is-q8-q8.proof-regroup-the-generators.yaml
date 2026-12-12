@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  *Idea.* Inside $D_4 \circ D_4$, replace each reflection by its product with the quarter turn of the other factor. The quarter turn $r_1$ and the new element $s_1 r_2$ then satisfy the relations of $Q_8$; so do $r_2$ and $s_2 r_1$; and the two pairs commute with each other. That gives a homomorphism from $Q_8 \times Q_8$ onto $D_4 \circ D_4$, and a count shows that its kernel is exactly the subgroup by which $Q_8 \circ Q_8$ is formed.
+  *Idea.* Write $r_1, s_1$ for the images in $D_4 \circ D_4$ of the quarter turn and the reflection of the first factor, and $r_2, s_2$ for those of the second factor. Replace each reflection by its product with the quarter turn of the other factor. The quarter turn $r_1$ and the new element $s_1 r_2$ then satisfy the relations of $Q_8$; so do $r_2$ and $s_2 r_1$; and the two pairs commute with each other. That gives a homomorphism from $Q_8 \times Q_8$ onto $D_4 \circ D_4$, and a count shows that its kernel is exactly the subgroup by which $Q_8 \circ Q_8$ is formed.
 
   *Notation.* Write $P = D_4 \circ D_4$ and let
 
@@ -19,7 +19,7 @@ body: |-
 
   $$z = \pi(r^2, e) = \pi(e, r^2) .$$
 
-  It satisfies $z^2 = \pi(r^4, e) = e$. This $z$ is the common image of the two centres: it is what the amalgamation produces.
+  It satisfies $z^2 = \pi(r^4, e) = e$. This $z$ is the common image of the non-identity central elements of the two factors: it is what the amalgamation produces.
 
   **Step 1 (the core step): new generators with the quaternion relations.** Put
 
@@ -72,7 +72,7 @@ body: |-
 
   by the isomorphism $\overline{(x, y)} \mapsto \alpha(x) \beta(y)$. It sends $\overline{(A, I)}, \overline{(B, I)}, \overline{(I, A)}, \overline{(I, B)}$ to $u_1, v_1, u_2, v_2$, the four values in the statement. $\blacksquare$
 
-  *Where each hypothesis was used.* The relations of $D_4$ give Step 1 and, through (1), the last line of Step 2. The amalgamation of the two centres is used three times: for $u_i^2 = v_i^2$ in Step 1, for $v_1 v_2 = v_2 v_1$ in Step 2, and for $\Phi(-I, -I) = e$ in Step 5. The presentation of $Q_8$ is used in Step 3, and the orders $32$ of both central products in Step 5.
+  *Where each hypothesis was used.* The relations of $D_4$ give Step 1 and, through (1), the last line of Step 2. The amalgamation of the two centres is used three times: for $u_i^2 = v_i^2$ in Step 1, for $v_1 v_2 = v_2 v_1$ in Step 2, and for $\Phi(-I, -I) = e$ in Step 5. The presentation of $Q_8$ is used in Step 3. Step 5 uses the orders $|Q_8 \times Q_8| = 64$ and $|P| = 32$.
 
   *What the proof does not need.* It never shows that $\langle u_1, v_1 \rangle$ is a quaternion group. That follows afterwards: if $\alpha(x) = e$ then $(x, I) \in \ker \Phi$, so $x = I$; thus $\alpha$ is injective, and likewise $\beta$. So $D_4 \circ D_4$ is at once the internal central product of the two dihedral subgroups $\pi(D_4 \times e)$ and $\pi(e \times D_4)$, and of the two quaternion subgroups $\langle u_1, v_1 \rangle$ and $\langle u_2, v_2 \rangle$.
 source:
@@ -152,6 +152,10 @@ requires:
   reason: Supplies that the square of A is the central element -I.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Products/CentralProductD4D4.lean
+  declaration: Arche.Lessons.Products.CentralProductD4D4.regroupTheGenerators
+  scope: Formalises all five named steps in order, for Mathlib's DihedralGroup 4 and QuaternionGroup 2. quaternion-relations - the block relations proves the fourth powers, the common squares and the two conjugation identities in the quotient. pairs-commute - the block pairs proves the four commutations, the last through the subgroup divided out. two-homomorphisms - the block maps applies quaternionLift twice (the mapping property of the presentation of the quaternion group, proved in the same file for an arbitrary target group, standing for the quoted presentation and von Dyck's theorem), then quaternionRange and centralizePair to pass from commuting generators to commuting images through centralisers. product-homomorphism-onto - MonoidHom.noncommCoprod builds the product map, and the block onto recovers the two reflections and proves surjectivity from the generators of the dihedral group. kernel - quotientKerEquivOfSurjective with the orders 64 and 32 gives a kernel of order two, the common square puts (a 2, a 2) in it, and the induced isomorphism has the four prescribed values. No step is left out. The closing remarks on the internal central products are outside the certificate.
 techniques:
 - atom: tech.choose-better-generators
   citation: Step 1 swaps each reflection for its product with the quarter turn of the other factor ([[tech.choose-better-generators]]), which turns the dihedral relations into the quaternion ones.

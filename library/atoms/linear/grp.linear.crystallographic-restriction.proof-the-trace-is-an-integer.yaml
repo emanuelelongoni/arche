@@ -1,0 +1,100 @@
+id: grp.linear.crystallographic-restriction.proof-the-trace-is-an-integer
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* In a basis of the lattice the rotation is given by an integer matrix, so its trace is an integer. The trace does not depend on the basis, and for a rotation through $t$ it is $2\cos t$ in the plane and $1 + 2\cos t$ in space. So $2\cos t$ is an integer between $-2$ and $2$, which leaves five values of $\cos t$.
+
+  The proof has five steps. Step `trace` carries the argument. Notation: $B$ is the real $n \times n$ matrix whose columns are $b_1, \dots, b_n$. It is invertible, because its columns are a basis of $\mathbb{R}^n$.
+
+  *Step `integer-matrix`: the matrix of $A$ in the lattice basis.* Each $b_j$ lies in $L$, so $A b_j \in L$ by hypothesis: there are integers $m_{1j}, \dots, m_{nj}$ with
+
+  $$A b_j = m_{1j} b_1 + \dots + m_{nj} b_n .$$
+
+  Let $M = (m_{ij})$, an integer matrix. The $j$-th column of $AB$ is $A b_j$ and the $j$-th column of $BM$ is $\sum_i m_{ij} b_i$, so
+
+  $$AB = BM, \qquad\text{that is,}\qquad M = B^{-1} A B .$$
+
+  Hence $\det M = \det A = 1$, and $M$ is an integer matrix of determinant $1$: $M \in SL_n(\mathbb{Z})$. Its inverse has integer entries ([[grp.linear.eg-integer-matrices]]). From $A^{-1} B = B M^{-1}$ each $A^{-1} b_j$ is an integer combination of $b_1, \dots, b_n$, so $A^{-1} b_j \in L$; as $A^{-1}$ is linear and $L$ consists of the integer combinations of the $b_j$, $A^{-1}(L) \subseteq L$. Applying $A$ gives $L \subseteq A(L)$. So $A(L) = L$.
+
+  *Step `trace` (the core step): the trace of $A$ is an integer.* The entries of $A$ itself need not be integers, or even rational: the rotation through $\pi/3$ maps the hexagonal lattice to itself and has the entry $\sqrt{3}/2$. What is an integer is a number that does not change with the basis. For square matrices $X, Y$ of the same size, $\operatorname{tr}(XY) = \operatorname{tr}(YX)$, since both are $\sum_{i,j} x_{ij} y_{ji}$. Apply this with $X = B$ and $Y = M B^{-1}$:
+
+  $$\operatorname{tr} A = \operatorname{tr}(B M B^{-1}) = \operatorname{tr}(M B^{-1} B) = \operatorname{tr} M = m_{11} + \dots + m_{nn} \in \mathbb{Z} .$$
+
+  This is the move of [[tech.take-the-trace]]: a statement about a linear map (it preserves a lattice) becomes a statement about a number. Step `integer-matrix` and this step prove part 1.
+
+  *Step `angle`: part 2.* First we express $\operatorname{tr} A$ by an angle.
+
+  - $n = 2$. An element of $SO(2)$ is $\mathrm{Rot}(t)$ for some real $t$ ([[grp.linear.o2-rotations-and-reflections]]: it is a rotation or a reflection, and a reflection has determinant $-1$). So $\operatorname{tr} A = 2\cos t$.
+  - $n = 3$. By Euler's rotation theorem ([[grp.linear.euler-rotation-theorem]], part 1) there is a unit vector $u$ with $Au = u$. By [[grp.linear.rotation-about-a-fixed-unit-vector]], for a positive orthonormal basis $(u, v, w)$ with matrix $P$ there is a real $t$ with $P^{-1} A P = \begin{pmatrix} 1 & 0 \\ 0 & \mathrm{Rot}(t) \end{pmatrix}$, and $\operatorname{tr} A = 1 + 2\cos t$ (part 3 there).
+
+  In both cases $c = 2\cos t$ equals $\operatorname{tr} A - (n - 2)$, an integer by step `trace`. Since $-1 \le \cos t \le 1$, $c \in \lbrace 2, 1, 0, -1, -2 \rbrace$, so
+
+  $$\cos t \in \left\lbrace 1, \ \tfrac{1}{2}, \ 0, \ -\tfrac{1}{2}, \ -1 \right\rbrace = \left\lbrace \cos 0, \ \cos\tfrac{\pi}{3}, \ \cos\tfrac{\pi}{2}, \ \cos\tfrac{2\pi}{3}, \ \cos \pi \right\rbrace .$$
+
+  The cosine is even, has period $2\pi$ and is strictly decreasing on $[0, \pi]$. So for $t_0 \in [0, \pi]$, $\cos t = \cos t_0$ holds exactly when $t \equiv t_0$ or $t \equiv -t_0 \pmod{2\pi}$. Hence $t$ is congruent modulo $2\pi$ to $0$, $\pm\pi/3$, $\pm\pi/2$, $\pm 2\pi/3$ or $\pi$.
+
+  *Step `order`: part 3.* By rule (R1) of [[grp.linear.rotation-reflection-rules]], $\mathrm{Rot}(t)^k = \mathrm{Rot}(kt)$ for $k \ge 1$, and $\mathrm{Rot}(kt) = I$ exactly when $kt$ is a multiple of $2\pi$ (part 3 of [[grp.linear.o2-rotations-and-reflections]]). So the order of $\mathrm{Rot}(t)$ is the least $k \ge 1$ with $kt \in 2\pi\mathbb{Z}$: it is $1$ for $t \equiv 0$, $6$ for $t \equiv \pm\pi/3$, $4$ for $t \equiv \pm\pi/2$, $3$ for $t \equiv \pm 2\pi/3$ and $2$ for $t \equiv \pi$. For $n = 2$ this is the order of $A$. For $n = 3$,
+
+  $$A^k = P \begin{pmatrix} 1 & 0 \\ 0 & \mathrm{Rot}(t)^k \end{pmatrix} P^{-1} ,$$
+
+  which is $I$ exactly when $\mathrm{Rot}(t)^k = I$; so $A$ has the same order as $\mathrm{Rot}(t)$.
+
+  *Step `exclude`: part 4.* Let $A$ be a rotation of the plane or of space, that is, an element of $SO(2)$ or $SO(3)$, whose order is $5$, or finite and at least $7$, or infinite. If $A$ mapped a lattice into itself, its order would be $1, 2, 3, 4$ or $6$ by part 3. So it maps no lattice into itself. By part 4 of [[grp.linear.rotation-groups-of-the-solids]] the group $\mathrm{Rot}(\mathsf{I})$ contains an element of order $5$. That element maps no lattice of $\mathbb{R}^3$ into itself, so no lattice is mapped into itself by every element of $\mathrm{Rot}(\mathsf{I})$.
+
+  *Where the hypotheses were used.* That $b_1, \dots, b_n$ is a basis of $\mathbb{R}^n$ makes $B$ invertible, and $A(L) \subseteq L$ makes $M$ an integer matrix (step `integer-matrix`). That $A$ is orthogonal of determinant $1$ gives $\det M = 1$ and the description by an angle (step `angle`). The dimension is $2$ or $3$ because that description, with trace $2\cos t$ or $1 + 2\cos t$, is special to these dimensions. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 715
+  last: 715
+proves: grp.linear.crystallographic-restriction
+scope_review: reconciled
+references:
+- grp.linear.eg-integer-matrices
+- grp.linear.euler-rotation-theorem
+- grp.linear.o2-rotations-and-reflections
+- grp.linear.rotation-about-a-fixed-unit-vector
+- grp.linear.rotation-groups-of-the-solids
+- grp.linear.rotation-reflection-rules
+- tech.take-the-trace
+steps:
+- id: integer-matrix
+  output: With B the matrix of the lattice basis, AB = BM for an integer matrix M of determinant 1, and A maps the lattice onto itself.
+- id: trace
+  output: The trace of A equals the trace of M, because the trace of a product does not depend on the order of the factors; so it is an integer.
+  technique: tech.take-the-trace
+  after:
+  - integer-matrix
+- id: angle
+  output: A is a rotation through t with 2cos t an integer, so cos t is 1, 1/2, 0, -1/2 or -1 and t is 0, ±π/3, ±π/2, ±2π/3 or π modulo 2π.
+  after:
+  - trace
+- id: order
+  output: The order of A is the least k ≥ 1 with kt a multiple of 2π, which is 1, 6, 4, 3 or 2.
+  after:
+  - angle
+- id: exclude
+  output: A rotation of order 5, of finite order at least 7 or of infinite order preserves no lattice; the rotation group of the icosahedron has an element of order 5.
+  after:
+  - order
+requires:
+- atom: grp.linear.eg-integer-matrices
+  capability: apply
+  reason: An integer matrix of determinant 1 has an integer inverse, which gives that the rotation maps the lattice onto itself.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: An element of SO(2) is a rotation through some angle, and two rotations are equal exactly when the angles differ by a multiple of 2π.
+- atom: grp.linear.rotation-reflection-rules
+  capability: apply
+  reason: Rule (R1) gives the powers of a rotation of the plane.
+- atom: grp.linear.euler-rotation-theorem
+  capability: apply
+  reason: Supplies a unit vector fixed by an element of SO(3).
+- atom: grp.linear.rotation-about-a-fixed-unit-vector
+  capability: apply
+  reason: Gives the block form of an element of SO(3) in a positive orthonormal basis beginning with a fixed unit vector, and the trace 1 + 2cos t.
+- atom: grp.linear.rotation-groups-of-the-solids
+  capability: apply
+  reason: Part 4 gives an element of order 5 in the rotation group of the icosahedron.
+prerequisite_assessment:
+  assessor: Fable

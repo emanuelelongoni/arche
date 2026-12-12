@@ -1,0 +1,102 @@
+id: grp.linear.finite-subgroups-of-integer-matrices.proof-expand-a-prime-power-of-one-plus-a-multiple
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* A matrix congruent to $I$ can be written $h = I + p^k A$ with $p^k$ the exact power of $p$ that divides $h - I$. Raising $h$ to a prime power $r$ gives $I + r p^k A$ plus terms divisible by a higher power of $p$. So $h^r - I$ is divisible by $p$ exactly as often as $r p^k A$ is, and it cannot be zero. The only place where the higher terms can compete with $r p^k A$ is $p = 2$, $k = 1$, and that is where $-I$ lives.
+
+  Notation: for an integer matrix $X$ and an integer $d \ge 1$, "$d$ divides $X$" means that $d$ divides every entry of $X$. If $d$ divides $X$, it divides $XY$ and $YX$ for every integer matrix $Y$, and it divides $X + X'$ when it divides $X'$ too.
+
+  The proof has five steps. Step `expand` carries the argument.
+
+  *Step `prime-order`: it is enough to exclude elements of prime order.* Let $m \ge 2$ and suppose $g \in \Gamma(m)$ has finite order $d > 1$. Choose a prime $r$ dividing $d$ and put $h = g^{d/r}$. By part 1 of [[grp.foundations.order-of-power]], $h$ has order $d / (d/r) = r$. Since $\Gamma(m)$ is a subgroup, $h \in \Gamma(m)$. So if $\Gamma(m)$ contains an element of finite order other than $I$, it contains an element $h \ne I$ with $h^r = I$ for some prime $r$.
+
+  *Step `write`: the exact power of $p$ in $h - I$.* Let $p$ be a prime, and let $h \ne I$ be an integer matrix with $h \equiv I \pmod p$. The matrix $h - I$ has a non-zero entry, and a non-zero integer is divisible by only finitely many powers of $p$. So there is a largest integer $k$ such that $p^k$ divides $h - I$, and $k \ge 1$. Put $A = (h - I)/p^k$. Then $A$ is an integer matrix,
+
+  $$h = I + p^k A ,$$
+
+  and $p$ does not divide $A$: otherwise $p^{k+1}$ would divide $h - I$. If moreover $h \equiv I \pmod 4$ and $p = 2$, then $k \ge 2$.
+
+  *Step `expand` (the core step): no prime power of $h$ is $I$.* Claim: let $p$ be a prime, let $k \ge 1$, and if $p = 2$ let $k \ge 2$. Let $A$ be an integer matrix not divisible by $p$ and $h = I + p^k A$. Then $h^r \ne I$ for every prime $r$.
+
+  The matrices $I$ and $p^k A$ commute, so the binomial theorem applies to them:
+
+  $$h^r = \sum_{j=0}^{r} \binom{r}{j} p^{jk} A^j = I + r p^k A + \sum_{j=2}^{r} \binom{r}{j} p^{jk} A^j .$$
+
+  Suppose $h^r = I$. Then
+
+  $$r p^k A = - \sum_{j=2}^{r} \binom{r}{j} p^{jk} A^j . \qquad (\ast)$$
+
+  The plan is to show that the right side is divisible by a higher power of $p$ than the left side can be.
+
+  First a small case, to see the mechanism. For $p = r = 3$ and $k = 1$, $(\ast)$ reads $9A = -27A^2 - 27A^3$, so $A = -3(A^2 + A^3)$ and $3$ divides $A$, which was excluded. For $p = r = 2$ and $k = 1$, $(\ast)$ reads $4A = -4A^2$, that is $A = -A^2$: nothing is forced, and $A = -I$, $h = -I$ is a solution.
+
+  *Case $r \ne p$.* Every term on the right of $(\ast)$ has $j \ge 2$, so it is divisible by $p^{2k}$. Hence $p^{2k}$ divides $r p^k A$, so $p^k$ divides $rA$, and in particular $p$ divides $ra$ for every entry $a$ of $A$. As $p$ is a prime that does not divide the prime $r$, it divides $a$ (Euclid's lemma). So $p$ divides $A$, a contradiction.
+
+  *Case $r = p$.* The left side of $(\ast)$ is $p^{k+1} A$. We show that every term on the right is divisible by $p^{k+2}$.
+
+  - A term with $2 \le j \le p - 1$ (there are such terms only if $p \ge 3$). The binomial coefficient $\binom{p}{j}$ is divisible by $p$: in $\binom{p}{j}\, j!\, (p-j)! = p!$ the prime $p$ divides the right side and divides neither $j!$ nor $(p-j)!$, whose factors are all smaller than $p$. So the term is divisible by $p \cdot p^{jk} = p^{jk+1}$, and $jk + 1 \ge 2k + 1 \ge k + 2$ because $k \ge 1$.
+  - The term with $j = p$ is $p^{pk} A^p$. We need $pk \ge k + 2$, that is $(p - 1)k \ge 2$. For $p \ge 3$ this holds because $k \ge 1$. For $p = 2$ it holds because $k \ge 2$. This is the only place where the hypothesis on $p$ and $k$ is used.
+
+  So $p^{k+2}$ divides $p^{k+1}A$, hence $p$ divides $A$, a contradiction. In both cases $h^r \ne I$, which proves the claim.
+
+  *Step `conclude`: parts 1, 2 and 3.*
+
+  Part 1. Let $p$ be an odd prime and suppose $\Gamma(p)$ contains an element of finite order other than $I$. By step `prime-order` there are $h \in \Gamma(p)$, $h \ne I$, and a prime $r$ with $h^r = I$. By step `write`, $h = I + p^k A$ with $k \ge 1$ and $p$ not dividing $A$. By step `expand`, $h^r \ne I$. This is a contradiction.
+
+  Part 2, for $\Gamma(4)$. The same argument with $p = 2$: an element $h \in \Gamma(4)$ satisfies $h \equiv I \pmod 2$ and $h \equiv I \pmod 4$, so step `write` gives $k \ge 2$, and step `expand` applies.
+
+  Part 2, for $\Gamma(2)$. Let $g \in \Gamma(2)$ have finite order and write $g = I + 2A$ with $A$ an integer matrix. Then $g^2 = I + 4A + 4A^2 = I + 4(A + A^2)$, so $g^2 \in \Gamma(4)$. Also $g^2$ has finite order. By the case of $\Gamma(4)$, $g^2 = I$.
+
+  Part 3. Let $m \ge 3$. If an odd prime $p$ divides $m$, then $g \equiv I \pmod m$ implies $g \equiv I \pmod p$, so $\Gamma(m) \subseteq \Gamma(p)$ and part 1 applies. Otherwise $m$ is a power of $2$, and $m \ge 3$ gives $4 \mid m$, so $\Gamma(m) \subseteq \Gamma(4)$ and part 2 applies.
+
+  *Step `embed`: part 4.* Let $G$ be a finite subgroup of $GL_n(\mathbb{Z})$ and $p$ an odd prime. The kernel of the restriction of $\rho_p$ to $G$ is $G \cap \Gamma(p)$. Every element of the finite group $G$ has finite order ([[grp.foundations.finite-group-is-torsion]]), so by part 1 this kernel is $\lbrace I \rbrace$, and the restriction is injective ([[grp.homs.injective-iff-trivial-kernel]]). An injective homomorphism is an isomorphism onto its image, so $G \cong \rho_p(G)$, a subgroup of the finite group $GL_n(\mathbb{F}_p)$. By Lagrange's theorem ([[grp.cosets.lagrange]]) $|G| = |\rho_p(G)|$ divides $|GL_n(\mathbb{F}_p)|$, and this order is given by [[grp.linear.order-of-gl]]. Taking $p = 3$ gives the last sentence: $|G| \le |GL_n(\mathbb{F}_3)|$, a number that depends only on $n$.
+
+  *Where the hypotheses were used.* Finite order gives an element of prime order (step `prime-order`); without it $I + pE_{12}$ is a counterexample. Integer entries make divisibility by $p$ meaningful and give the exact power $p^k$ (step `write`). That $p$ is odd, or that the congruence holds modulo $4$, is used once, for the last term $p^{pk}A^p$ in the case $r = p$ of step `expand`. Finiteness of $G$ is used in step `embed` to know that the elements of the kernel have finite order. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 813
+  last: 813
+proves: grp.linear.finite-subgroups-of-integer-matrices
+scope_review: reconciled
+references:
+- grp.cosets.lagrange
+- grp.foundations.finite-group-is-torsion
+- grp.foundations.order-of-power
+- grp.homs.injective-iff-trivial-kernel
+- grp.linear.order-of-gl
+steps:
+- id: prime-order
+  output: If the subgroup of matrices congruent to I modulo m has an element of finite order other than I, it has an element h ≠ I with hʳ = I for a prime r.
+- id: write
+  output: An integer matrix h ≠ I congruent to I modulo p is I + pᵏA with k ≥ 1 and A an integer matrix not divisible by p; k ≥ 2 if p = 2 and h is congruent to I modulo 4.
+- id: expand
+  output: If p is a prime, k ≥ 1 (k ≥ 2 when p = 2) and p does not divide the integer matrix A, then (I + pᵏA)ʳ ≠ I for every prime r, by comparing powers of p in the binomial expansion.
+- id: conclude
+  output: Only I has finite order in the subgroup modulo an odd prime, modulo 4, and modulo any m ≥ 3; an element of finite order congruent to I modulo 2 has square I.
+  after:
+  - prime-order
+  - write
+  - expand
+- id: embed
+  output: Reduction modulo an odd prime p is injective on a finite subgroup G, so the order of G divides the order of GLₙ(𝔽ₚ).
+  after:
+  - conclude
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: A suitable power of an element of finite order greater than 1 has prime order.
+- atom: grp.foundations.finite-group-is-torsion
+  capability: apply
+  reason: Every element of the kernel of reduction on a finite subgroup has finite order, so part 1 applies to it.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Reduction modulo p is injective on the finite subgroup because its kernel there is trivial.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the image of the finite subgroup divides the order of the general linear group over the field with p elements.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Gives the order of the general linear group over the field with p elements as a product.
+prerequisite_assessment:
+  assessor: Fable

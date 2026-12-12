@@ -15,6 +15,7 @@ details:
   - grp.permutations.power-of-a-cycle.proof-model-the-cycle-as-addition-mod-k
   - x.grp.permutations.order-and-cycle-type.02
   - grp.permutations.centraliser-of-n-cycle
+  - grp.products.centraliser-as-wreath.proof-permute-cycles-and-rotate-them
   near:
   - tech.bezout-on-exponents
 requires:
@@ -26,6 +27,9 @@ requires:
   reason: Provides the cyclic translation model in which powers are repeated additions.
 references: []
 relations:
+- relation: catalogue-instance
+  target: grp.products.centraliser-as-wreath.proof-permute-cycles-and-rotate-them
+  reason: Step coordinates names the points of each cycle of the permutation by the residues modulo its length, so that the permutation adds 1 and a centralising permutation becomes a shuffle of the cycles followed by translations.
 - relation: catalogue-instance
   target: grp.permutations.centraliser-of-n-cycle
   reason: The technique author lists this mathematical unit as an instance of the move.

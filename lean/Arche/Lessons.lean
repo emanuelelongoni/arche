@@ -138,6 +138,8 @@ import Arche.Lessons.Permutations.Conjugacy
 import Arche.Lessons.Permutations.CycleOfAPoint
 import Arche.Lessons.Permutations.Cycles
 import Arche.Lessons.Permutations.OrderAndCycleType
+import Arche.Lessons.Permutations.PrimitiveByNormalSubgroup
+import Arche.Lessons.Permutations.PrimitiveByRelation
 import Arche.Lessons.Permutations.PrimitiveWithATransposition
 import Arche.Lessons.Permutations.RegularNormalSubgroup
 import Arche.Lessons.Permutations.SmallIndexInS4

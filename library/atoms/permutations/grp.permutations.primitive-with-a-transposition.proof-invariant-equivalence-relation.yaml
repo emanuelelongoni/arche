@@ -5,32 +5,39 @@ status: draft
 body: |-
   **Proof of the theorem on primitive groups containing a transposition or a $3$-cycle: an equivalence relation that $G$ preserves.**
 
-  *Idea.* Relate two points when a transposition of $G$ exchanges them, or, in part 2, when a $3$-cycle of $G$ moves both. This is an equivalence relation preserved by $G$, so its classes form a partition that $G$ carries to itself. One class has more than one point, so by primitivity there is only one class.
+  *Idea.* Relate two points when they are equal or a transposition of $G$ exchanges them; in part 2, when they are equal or a $3$-cycle of $G$ moves both. This is an equivalence relation, and $G$ preserves it, because a conjugate of a transposition or $3$-cycle of $G$ is again one. Its classes form a partition that $G$ carries to itself. One class has more than one point, so by primitivity there is only one class: any two points are exchanged by a transposition of $G$, or moved by a common $3$-cycle of $G$.
 
-  *A relation preserved by $G$ gives a partition carried to itself.* Let $\approx$ be an equivalence relation on $\lbrace 1, \dots, n \rbrace$ such that $i \approx j$ implies $g(i) \approx g(j)$ for all $g \in G$. Then each $g \in G$ maps the class $C$ of a point $i$ into the class $C'$ of $g(i)$, and $g^{-1}$ maps $C'$ into $C$; so $g(C) = C'$. Thus every element of $G$ carries the partition into classes to itself. Since $G$ is primitive, either every class is a single point or there is one class.
+  *Notation.* Permutations are composed from right to left. $(i\,j)$ is the transposition exchanging $i$ and $j$. A permutation *moves* a point if it does not fix it; a $3$-cycle moves exactly three points and permutes them cyclically. For a cycle $c$ and a permutation $g$, the conjugate $g c g^{-1}$ is the cycle of the same length obtained by applying $g$ to the entries of $c$ ([[grp.permutations.conjugation-relabels]]); so the points moved by $g c g^{-1}$ are the images under $g$ of the points moved by $c$ ([[tech.conjugate-by-relabelling]]).
 
-  **Part 1.** Let $G$ contain a transposition. Write $i \sim j$ if $i = j$ or $(i\,j) \in G$.
+  **Step 1 (a relation preserved by $G$ has one class, or all its classes are points).** Let $\approx$ be an equivalence relation on $\lbrace 1, \dots, n \rbrace$ such that $i \approx j$ implies $g(i) \approx g(j)$ for all $g \in G$. Let $g \in G$, let $C$ be the class of a point $i$ and $C'$ the class of $g(i)$. Then $g$ maps $C$ into $C'$, and $g^{-1} \in G$ maps $C'$ into $C$; so $g(C) = C'$. Thus every element of $G$ carries each class onto a class, that is, it carries the partition into classes to itself. Since $G$ is primitive, this partition is the partition into single points or the partition with one part ([[grp.linear.primitive-actions-and-blocks]]). So: *if some class has more than one point, there is only one class.*
 
-  - *Equivalence relation.* It is reflexive and symmetric by definition. Let $i \sim j$ and $j \sim k$. If two of $i, j, k$ are equal, $i \sim k$ is immediate. Otherwise $(i\,j)$ and $(j\,k)$ lie in $G$, and so does $(j\,k)(i\,j)(j\,k)^{-1} = (i\,k)$, by [[grp.permutations.conjugation-relabels]]: the permutation $(j\,k)$ fixes $i$ and sends $j$ to $k$.
-  - *Preserved by $G$.* If $(i\,j) \in G$ and $g \in G$, then $g(i\,j)g^{-1} = (g(i)\,g(j)) \in G$, again by [[grp.permutations.conjugation-relabels]] ([[tech.conjugate-by-relabelling]]).
-  - *One class.* $G$ contains some transposition $(a\,b)$, so the class of $a$ has at least two points. Hence there is one class: $(i\,j) \in G$ for all $i \ne j$.
+  **Part 1.** Let $G$ contain a transposition.
 
-  So $G$ contains every transposition, and the transpositions generate $S_n$ (case (i) of [[grp.permutations.generators-of-sn]]). Hence $G = S_n$.
+  **Step 2 (the relation for transpositions).** Write $i \sim j$ if $i = j$ or $(i\,j) \in G$.
 
-  **Part 2.** Let $G$ contain a $3$-cycle; in particular $n \ge 3$. Write $i \approx j$ if $i = j$ or some $3$-cycle of $G$ moves both $i$ and $j$.
+  - *Reflexive and symmetric* by definition, since $(i\,j) = (j\,i)$.
+  - *Transitive.* Let $i \sim j$ and $j \sim k$. If two of $i, j, k$ are equal, $i \sim k$ is immediate. Otherwise $(i\,j)$ and $(j\,k)$ lie in $G$. Conjugate the first by the second: $(j\,k)$ fixes $i$ and sends $j$ to $k$, so $(j\,k)(i\,j)(j\,k)^{-1} = (i\,k)$. This lies in $G$, so $i \sim k$.
+  - *Preserved by $G$.* Let $i \sim j$ with $i \ne j$ and $g \in G$. Then $g(i\,j)g^{-1} = (g(i)\,g(j))$ lies in $G$, so $g(i) \sim g(j)$.
+
+  **Step 3 (every transposition lies in $G$).** $G$ contains some transposition $(a\,b)$, so $a \sim b$ and the class of $a$ has at least two points. By Step 1 there is only one class: $(i\,j) \in G$ for all $i \ne j$. The transpositions generate $S_n$ (case (i) of [[grp.permutations.generators-of-sn]]). Hence $G = S_n$.
+
+  **Part 2.** Let $G$ contain a $3$-cycle; in particular $n \ge 3$.
+
+  **Step 4 (the core step: the relation for $3$-cycles).** Write $i \approx j$ if $i = j$ or some $3$-cycle of $G$ moves both $i$ and $j$.
 
   - *Reflexive and symmetric* by definition.
-  - *Transitive.* Let $i \approx j$ and $j \approx k$; if two of $i, j, k$ are equal, $i \approx k$ is immediate, so let them be distinct. Let $s \in G$ be a $3$-cycle moving $i$ and $j$, and $t \in G$ a $3$-cycle moving $j$ and $k$. If $s$ moves $k$, then $s$ moves $i$ and $k$ and we are done. Suppose $s(k) = k$. A $3$-cycle permutes its three points cyclically, and $i, j$ are two of the three points of $s$; so $s(j) = i$ or $s(i) = j$. Put $r = s$ in the first case and $r = s^{-1}$ in the second. Then $r \in G$, $r(j) = i$ and $r(k) = k$. By [[grp.permutations.conjugation-relabels]], $r t r^{-1}$ is a $3$-cycle, and the points it moves are the images under $r$ of the points that $t$ moves. Among them are $r(j) = i$ and $r(k) = k$. So $r t r^{-1}$ is a $3$-cycle of $G$ moving $i$ and $k$, and $i \approx k$.
-  - *Preserved by $G$.* If the $3$-cycle $s \in G$ moves $i$ and $j$ and $g \in G$, then $g s g^{-1}$ is a $3$-cycle of $G$ moving $g(i)$ and $g(j)$.
-  - *One class.* The three points of a $3$-cycle of $G$ are related to each other, so some class has at least three points. Hence there is one class: any two different points are moved by a common $3$-cycle of $G$.
+  - *Preserved by $G$.* If the $3$-cycle $s \in G$ moves $i$ and $j$ and $g \in G$, then $g s g^{-1}$ is a $3$-cycle of $G$ that moves $g(i)$ and $g(j)$.
+  - *Transitive.* This is where care is needed: for transpositions, $(i\,j)$ and $(j\,k)$ gave $(i\,k)$ at once, but two $3$-cycles through $j$ need not have any other point in common. Let $i \approx j$ and $j \approx k$. If two of $i, j, k$ are equal, $i \approx k$ is immediate; so let them be distinct. Let $s \in G$ be a $3$-cycle moving $i$ and $j$, and $t \in G$ a $3$-cycle moving $j$ and $k$.
 
-  Let $H$ be the subgroup generated by the $3$-cycles of $G$. It is transitive: for $i \ne j$ take a $3$-cycle $s \in G$ moving both; then $s(i) = j$ or $s^{-1}(i) = j$, and $s, s^{-1} \in H$. A transitive subgroup of $S_n$ generated by $3$-cycles is $A_n$ ([[grp.permutations.transitive-group-generated-by-3-cycles]]). So $A_n = H \le G$.
+    If $s$ moves $k$, then $s$ moves $i$ and $k$ and we are done. Suppose $s$ fixes $k$. The idea is to move $t$ by a conjugation that carries $j$ to $i$ and leaves $k$ alone. The $3$-cycle $s$ permutes its three points cyclically, and $i, j$ are two of them; so $s(j) = i$ or $s(i) = j$. Put $r = s$ in the first case and $r = s^{-1}$ in the second. In both cases $r \in G$, $r(j) = i$ and $r(k) = k$. Now $r t r^{-1}$ is a $3$-cycle of $G$, and the points it moves are the images under $r$ of the points that $t$ moves. Among them are $r(j) = i$ and $r(k) = k$. So $r t r^{-1}$ is a $3$-cycle of $G$ moving $i$ and $k$, and $i \approx k$.
 
-  *$G$ is $A_n$ or $S_n$.* Suppose $G \ne A_n$. Since $A_n \le G$, the group $G$ contains an odd permutation $\tau$. If $\sigma \in S_n$ is odd, then $\sigma\tau^{-1}$ is even because the sign is multiplicative ([[grp.permutations.sign]]), so $\sigma\tau^{-1} \in A_n \le G$ and $\sigma = (\sigma\tau^{-1})\tau \in G$. The even permutations lie in $G$ as well, so $G = S_n$. $\blacksquare$
+  **Step 5 (any two points are moved by a common $3$-cycle of $G$).** The three points of a $3$-cycle of $G$ are related to each other, so some class of $\approx$ has at least three points. By Step 1 there is only one class: for any two different points $i, j$ some $3$-cycle of $G$ moves both.
 
-  *Where primitivity is used.* Twice, each time to pass from "some class has more than one point" to "there is one class". For the square group in $S_4$ the classes of $\sim$ are the two pairs of opposite corners ([[grp.permutations.false-transitive-with-a-transposition-is-sn]]).
+  **Step 6 ($G$ contains $A_n$).** Let $H$ be the subgroup generated by the $3$-cycles of $G$; so $H \le G$. It is transitive: for $i \ne j$ take a $3$-cycle $s \in G$ moving both; then $s(i) = j$ or $s^{-1}(i) = j$, and $s, s^{-1} \in H$. A transitive subgroup of $S_n$ generated by $3$-cycles is $A_n$ ([[grp.permutations.transitive-group-generated-by-3-cycles]]). So $A_n = H \le G$. Note that Step 5 alone does not say that every $3$-cycle lies in $G$; that is the content of the theorem just quoted.
 
-  *The care needed in part 2.* For transpositions, $i \sim j$ and $j \sim k$ give $(i\,k)$ at once. For $3$-cycles the two given cycles need not have a third point in common, and the cycle moving $i$ and $k$ is a conjugate of one by the other or by its inverse. Also, one class does not by itself say that every $3$-cycle lies in $G$; that is the content of the theorem on transitive groups generated by $3$-cycles.
+  **Step 7 ($G$ is $A_n$ or $S_n$).** Suppose $G \ne A_n$. Since $A_n \le G$, the group $G$ contains a permutation $\tau$ that is not even, that is, an odd one. Let $\sigma \in S_n$ be odd. Then $\sigma\tau^{-1}$ is even, because the sign is multiplicative ([[grp.permutations.sign]]): $(-1)(-1) = 1$. So $\sigma\tau^{-1} \in A_n \le G$ and $\sigma = (\sigma\tau^{-1})\tau \in G$. The even permutations lie in $G$ as well, so $G = S_n$. $\blacksquare$
+
+  *Where the hypotheses were used.* Primitivity is used twice, in Steps 3 and 5, each time through Step 1, to pass from "some class has more than one point" to "there is one class". For the square group in $S_4$, which is transitive and not primitive, the classes of $\sim$ are the two pairs of opposite corners ([[grp.permutations.false-transitive-with-a-transposition-is-sn]]). That $G$ is a group is used for the conjugates in Steps 2 and 4. The given transposition, or $3$-cycle, is used to have a class with more than one point; the $3$-cycle also shows that $n \ge 3$, which the theorem quoted in Step 6 needs.
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 734
@@ -44,6 +51,7 @@ references:
 - grp.permutations.transitive-group-generated-by-3-cycles
 - grp.permutations.sign
 - grp.permutations.false-transitive-with-a-transposition-is-sn
+- grp.linear.primitive-actions-and-blocks
 requires:
 - atom: grp.linear.primitive-actions-and-blocks
   capability: apply
@@ -63,6 +71,9 @@ requires:
 - atom: grp.permutations.alternating-group
   capability: apply
   reason: A_n is the set of even permutations.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The subgroup generated by the 3-cycles of G is the smallest subgroup containing them, so it lies in G and contains each of them with its inverse.
 techniques:
 - atom: tech.conjugate-by-relabelling
   citation: The conjugate $g(i\,j)g^{-1} = (g(i)\,g(j))$ shows that the relation is preserved by $G$ ([[tech.conjugate-by-relabelling]]).
@@ -88,7 +99,7 @@ steps:
 - id: three-cycle-relation
   inputs:
   - conjugation relabels the entries of a cycle
-  output: i ≈ j, meaning i = j or some 3-cycle of G moves both, is an equivalence relation preserved by G
+  output: 'core step: i ≈ j, meaning i = j or some 3-cycle of G moves both, is an equivalence relation preserved by G; for transitivity one of the two 3-cycles is conjugated by the other or its inverse'
   technique: tech.conjugate-by-relabelling
 - id: common-three-cycles
   inputs:
@@ -111,3 +122,7 @@ steps:
   - contains-an
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/PrimitiveByRelation.lean
+  declaration: Arche.Lessons.Permutations.PrimitiveByRelation.primitiveCycles
+  scope: 'Proves both parts for a subgroup of the permutations of a finite type with decidable equality and at least two elements whose action is primitive (MulAction.IsPreprimitive), by the steps of the atom in order, each a block of the proof named in a comment; Mathlib''s Jordan theorems are not used. Step classes-are-a-partition is classes: an element of G carries the class of i onto the class of g i, so each class is a block, and MulAction.IsPreprimitive.isTrivialBlock_of_isBlock, which stands for the quoted grp.linear.primitive-actions-and-blocks, makes a class with two points everything. Step transposition-relation is relabel and swaps: transitivity by conjugating (i j) by (j k), invariance by conjugation, through Equiv.Perm.mul_swap_eq_swap_mul. Step all-transpositions is partOne, with Equiv.Perm.closure_isSwap for the quoted generation by transpositions. Step three-cycle-relation, the core step, is direction, move and triples: when s fixes k, r is s or its inverse with r j = i and r k = k, and r t r⁻¹ is a 3-cycle of G moving i and k, by the repository''s conjugacyRelabelPointMoves and conjugacyRelabelPreservesType. Step common-three-cycles is common. Step contains-an is contains: the closure of the 3-cycles of G is transitive, by a cycle or its inverse, and is the alternating group by TransitiveThreeCycles.closure_eq_alternatingGroup, the certificate of the quoted theorem. Step an-or-sn is the last block: an odd element τ of G, and an odd σ written as (σ τ⁻¹) τ. No step is left out.'

@@ -1,0 +1,28 @@
+id: grp.linear.reflections-generate-orthogonal-groups
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (reflections generate the orthogonal groups).** Let $n \ge 1$ and $A \in O(n)$. Write $\operatorname{Fix}(A) = \lbrace x \in \mathbb{R}^n : Ax = x \rbrace$, a subspace, and $d(A) = n - \dim \operatorname{Fix}(A)$. A *reflection* is a map $s_a$ as in [[grp.linear.reflection-in-a-hyperplane]]; the product of no reflections is $I$.
+
+  1. $A$ is a product of $d(A)$ reflections, and it is not a product of fewer than $d(A)$ reflections.
+  2. In particular every element of $O(n)$ is a product of at most $n$ reflections, and the reflections generate $O(n)$. The bound $n$ is attained: $-I$ is not a product of fewer than $n$ reflections.
+  3. A product of $k$ reflections has determinant $(-1)^k$. So $A \in SO(n)$ exactly when $d(A)$ is even.
+  4. *Dimension $3$.* Every element of $SO(3)$ is a product of two reflections: $I = s_a s_a$ for any non-zero $a$, and every other element is a product of two reflections and is not a reflection. Every element of $O(3)$ of determinant $-1$ is a reflection or a product of three reflections and of no fewer.
+
+  *Where the hypotheses are used.* The number $d(A)$ counts reflections in hyperplanes through $0$ in the given dimension. The bound is not $2$ in general: two reflections suffice for $SO(2)$ and $SO(3)$, while $-I \in SO(4)$ needs four.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 655
+  last: 655
+references:
+- grp.linear.reflection-in-a-hyperplane
+requires:
+- atom: grp.linear.reflection-in-a-hyperplane
+  capability: read
+  reason: The theorem is about products of the reflections defined there.
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The theorem describes the elements of the orthogonal group and of its subgroup of determinant 1.
+prerequisite_assessment:
+  assessor: Fable

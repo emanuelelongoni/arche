@@ -1,0 +1,39 @@
+id: grp.linear.euler-rotation-theorem
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (Euler's rotation theorem).** Let $A \in SO(3)$.
+
+  1. There is a unit vector $u \in \mathbb{R}^3$ with $Au = u$.
+  2. For such a $u$, let $(u, v, w)$ be an orthonormal basis of $\mathbb{R}^3$ for which the matrix with columns $u, v, w$ has determinant $1$. Then $A$ maps the plane $u^\perp$ to itself and acts on it as a rotation: there is a real number $t$ with
+
+     $$Av = \cos t\; v + \sin t\; w, \qquad Aw = -\sin t\; v + \cos t\; w .$$
+
+  3. $\operatorname{tr} A = 1 + 2\cos t$. So $\cos t$ is determined by $A$, and $A = I$ exactly when $\operatorname{tr} A = 3$.
+  4. If $A \ne I$, the vectors fixed by $A$ form the line $\mathbb{R}u$, the *axis* of $A$. So $u$ is determined up to sign; for a given $u$ the number $t$ is determined up to a multiple of $2\pi$, and replacing $u$ by $-u$ replaces $t$ by $-t$.
+
+  In words: every element of $SO(3)$ other than the identity is a rotation about a unique axis, by an angle $t$ with $\cos t = (\operatorname{tr} A - 1)/2$. Parts 2 to 4 hold for every unit vector fixed by $A$ ([[grp.linear.rotation-about-a-fixed-unit-vector]]); the content of the theorem is part 1.
+
+  *Where the hypotheses are used.* The dimension is odd: a quarter turn in $SO(2)$ and the matrix $-I$ in $SO(4)$ fix no non-zero vector ([[grp.linear.false-special-orthogonal-matrices-fix-a-vector]]), and part 1 holds in $SO(n)$ for every odd $n$ ([[grp.linear.fixed-vectors-of-orthogonal-matrices]]). The determinant is $1$: $-I \in O(3)$ fixes no non-zero vector.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 653
+  last: 653
+references:
+- grp.linear.false-special-orthogonal-matrices-fix-a-vector
+- grp.linear.fixed-vectors-of-orthogonal-matrices
+- grp.linear.rotation-about-a-fixed-unit-vector
+requires:
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The theorem is about the special orthogonal group in dimension 3 and uses orthonormal bases.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: read
+  reason: Part 2 says that the map acts on a plane as a rotation by an angle t, in the sense of the rotations of the plane.
+relations:
+- relation: uses
+  target: grp.linear.rotation-about-a-fixed-unit-vector
+  reason: Parts 2 to 4 are that proposition applied to the fixed unit vector that part 1 provides.
+prerequisite_assessment:
+  assessor: Fable

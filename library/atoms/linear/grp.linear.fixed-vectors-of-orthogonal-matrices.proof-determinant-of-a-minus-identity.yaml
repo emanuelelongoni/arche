@@ -1,0 +1,36 @@
+id: grp.linear.fixed-vectors-of-orthogonal-matrices.proof-determinant-of-a-minus-identity
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* Multiplying $A - \varepsilon I$ by $A^{\mathsf T}$ turns it into the transpose of $I - \varepsilon A$, which is $A - \varepsilon I$ up to the factor $-\varepsilon$. Taking determinants gives an equation that forces $\det(A - \varepsilon I) = 0$ in the three cases.
+
+  Let $\varepsilon \in \lbrace 1, -1 \rbrace$ and $D_\varepsilon = \det(A - \varepsilon I)$. Since $A^{\mathsf T} A = I$ and $\varepsilon^2 = 1$,
+
+  $$A^{\mathsf T}(A - \varepsilon I) = I - \varepsilon A^{\mathsf T} = (I - \varepsilon A)^{\mathsf T}, \qquad I - \varepsilon A = -\varepsilon\,(A - \varepsilon I).$$
+
+  Take determinants, using $\det A^{\mathsf T} = \det A$, multiplicativity, and $\det(cM) = c^n \det M$ for an $n \times n$ matrix $M$, which holds because the determinant is linear in each of the $n$ columns ([[grp.linear.determinant-laws]]):
+
+  $$\det A \cdot D_\varepsilon = (-\varepsilon)^n D_\varepsilon . \tag{1}$$
+
+  1. $n$ odd, $\det A = 1$, $\varepsilon = 1$: (1) reads $D_1 = -D_1$, so $D_1 = 0$.
+  2. $\det A = -1$, $\varepsilon = -1$: (1) reads $-D_{-1} = D_{-1}$, so $D_{-1} = 0$.
+  3. $n$ even, $\det A = -1$, $\varepsilon = 1$: (1) reads $-D_1 = D_1$, so $D_1 = 0$.
+
+  A square matrix of determinant $0$ is not invertible ([[grp.linear.determinant-laws]]), so its kernel is not zero. A non-zero $x$ in the kernel of $A - \varepsilon I$ satisfies $Ax = \varepsilon x$. $\blacksquare$
+
+  In the remaining case, $n$ even and $\det A = 1$, equation (1) reads $D_\varepsilon = D_\varepsilon$ for both signs and gives nothing.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 658
+  last: 658
+proves: grp.linear.fixed-vectors-of-orthogonal-matrices
+scope_review: reconciled
+references:
+- grp.linear.determinant-laws
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The proof uses that the determinant is multiplicative, unchanged by transposition and linear in each column, and that a matrix of determinant 0 is not invertible.
+prerequisite_assessment:
+  assessor: Fable

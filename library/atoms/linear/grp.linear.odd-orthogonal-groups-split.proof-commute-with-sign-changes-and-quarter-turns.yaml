@@ -1,0 +1,78 @@
+id: grp.linear.odd-orthogonal-groups-split.proof-commute-with-sign-changes-and-quarter-turns
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* A matrix that commutes with a diagonal matrix of signs preserves its eigenspaces; enough of these force it to be diagonal. Commuting with a quarter turn in a coordinate plane then makes two diagonal entries equal. So a central element is a scalar matrix, and an orthogonal scalar matrix is $\pm I$. The direct product is then read off from $\det(-I) = (-1)^n$.
+
+  *Notation.* For $1 \le i \le n$ let $d_i$ be the diagonal matrix with $-1$ in position $i$ and $1$ elsewhere; $d_i \in O(n)$ and $\det d_i = -1$, so $d_i d_j \in SO(n)$ for $i \ne j$. For $i \ne j$ let $r_{ij}$ be the matrix of the linear map with $e_i \mapsto e_j$, $e_j \mapsto -e_i$ and $e_k \mapsto e_k$ for $k \ne i, j$. Its columns are orthonormal, so $r_{ij} \in O(n)$; and $r_{ij}$ comes from $I$ by exchanging columns $i$ and $j$ and changing the sign of one of them, so $\det r_{ij} = 1$ ([[grp.linear.determinant-laws]]) and $r_{ij} \in SO(n)$.
+
+  *Step 1: a matrix commuting with these is scalar.* Let $Z$ be a real $n \times n$ matrix.
+
+  (a) If $Z$ commutes with $d_i$, then $d_i (Z e_i) = Z d_i e_i = -Z e_i$. The vectors $x$ with $d_i x = -x$ are the multiples of $e_i$, so $Z e_i \in \mathbb{R} e_i$.
+
+  (b) Let $n \ge 3$ and let $Z$ commute with $d_i d_j$ for all $i \ne j$. Fix $i$ and choose $j, k$ with $i, j, k$ distinct. As in (a), $Z e_i$ lies in the space of $x$ with $d_i d_j x = -x$, which is $\mathbb{R}e_i + \mathbb{R}e_j$, and in the same way in $\mathbb{R}e_i + \mathbb{R}e_k$. The intersection of these two planes is $\mathbb{R} e_i$, so $Z e_i \in \mathbb{R} e_i$.
+
+  (c) Let $Z e_i = z_i e_i$ for all $i$, and let $Z$ commute with $r_{ij}$. Then $Z r_{ij} e_i = Z e_j = z_j e_j$ and $r_{ij} Z e_i = z_i e_j$, so $z_i = z_j$.
+
+  *Part 1.* The matrices $I$ and $-I$ lie in $O(n)$ and commute with every matrix. Conversely let $Z \in Z(O(n))$. By (a) for every $i$, $Z$ is diagonal; by (c) for every pair $i \ne j$ (there is none if $n = 1$), $Z = zI$ for a real $z$. Then $Z^{\mathsf T} Z = z^2 I = I$ gives $z = \pm 1$.
+
+  *Part 2.* For $n = 1$, $SO(1) = \lbrace I \rbrace$. For $n = 2$, $SO(2)$ consists of the rotations $\mathrm{Rot}(\theta)$ ([[grp.linear.o2-rotations-and-reflections]]), which commute by rule (R1) of [[grp.linear.rotation-reflection-rules]]. Let $n \ge 3$ and $Z \in Z(SO(n))$. By (b), $Z$ is diagonal, and by (c), $Z = zI$ with $z = \pm 1$ as before. So $Z(SO(n)) \subseteq SO(n) \cap \lbrace I, -I \rbrace$, and the reverse inclusion is clear. Since $\det(-I) = (-1)^n$, the matrix $-I$ lies in $SO(n)$ exactly when $n$ is even.
+
+  *Part 3.* $SO(n)$ is normal in $O(n)$, as the kernel of the determinant ([[grp.linear.orthogonal-group]]), and $\lbrace I, -I \rbrace$ is normal because it is central (part 2 of [[grp.cosets.centre]]). Their intersection is trivial exactly when $-I \notin SO(n)$, that is, when $n$ is odd. So for $n$ even $O(n)$ is not their internal direct product. Let $n$ be odd and $A \in O(n)$. If $\det A = 1$, then $A = A \cdot I$. If $\det A = -1$, then $\det(-A) = (-1)^n \det A = 1$ and $A = (-A)(-I)$. So $SO(n) \lbrace I, -I \rbrace = O(n)$, and $O(n)$ is the internal direct product of $SO(n)$ and $\lbrace I, -I \rbrace$. By part 1 of [[grp.products.internal-direct-product]], multiplication is an isomorphism from $SO(n) \times \lbrace I, -I \rbrace$ onto $O(n)$; in particular each $A$ is $\pm B$ with $B \in SO(n)$ in exactly one way.
+
+  *Part 4.* Let $n$ be even. For $n = 2$, $SO(2) \times C_2$ is abelian, and $O(2)$ is not abelian ([[grp.linear.rotation-reflection-rules]]). For $n \ge 4$, $Z(SO(n) \times C_2) = Z(SO(n)) \times C_2$ by part 3 of [[grp.products.centre-of-product]], which has order $4$ by part 2, while $Z(O(n))$ has order $2$ by part 1. An isomorphism maps the centre onto the centre, so there is none.
+
+  Finally, suppose $O(n)$ were the internal direct product of $SO(n)$ and a subgroup $K$. Then $O(n) \cong SO(n) \times K$ by part 1 of [[grp.products.internal-direct-product]], and the cosets of $SO(n)$ in $O(n)$ are the sets $SO(n)k$ with $k \in K$, which are distinct for distinct $k$ because $K \cap SO(n)$ is trivial. As $SO(n)$ has index $2$, $K$ has order $2$, so $K \cong C_2$ and $O(n) \cong SO(n) \times C_2$, which was excluded. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 654
+  last: 654
+proves: grp.linear.odd-orthogonal-groups-split
+scope_review: reconciled
+references:
+- grp.cosets.centre
+- grp.linear.determinant-laws
+- grp.linear.o2-rotations-and-reflections
+- grp.linear.orthogonal-group
+- grp.linear.rotation-reflection-rules
+- grp.products.centre-of-product
+- grp.products.internal-direct-product
+steps:
+- id: diagonal
+  output: A matrix commuting with the sign changes dᵢ (or, for n ≥ 3, with all products dᵢdⱼ) maps each eᵢ to a multiple of itself.
+  technique: tech.eigenspaces-of-commuting-maps-are-invariant
+- id: scalar
+  output: A diagonal matrix commuting with the quarter turns rᵢⱼ is scalar, and an orthogonal scalar matrix is I or −I; this gives both centres.
+  after:
+  - diagonal
+- id: product
+  output: SO(n) and {I, −I} are normal, meet trivially exactly when n is odd, and then have product O(n).
+  after:
+  - scalar
+  technique: tech.recognise-a-product-from-inside
+- id: no-isomorphism
+  inputs:
+  - n is even
+  output: O(n) and SO(n) × C₂ differ in being abelian (n = 2) or in the order of the centre (n ≥ 4), so they are not isomorphic.
+  after:
+  - scalar
+  technique: tech.distinguish-by-an-invariant
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinants of the sign changes, of the quarter turns and of -A are computed from column operations and from linearity in each column.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: The elements of SO(2) are the rotations of the plane.
+- atom: grp.linear.rotation-reflection-rules
+  capability: apply
+  reason: Rule (R1) shows that SO(2) is abelian, and the theorem states that O(2) is not abelian.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Part 1 turns the internal direct product into an isomorphism with the external one, which gives the unique expression as plus or minus an element of SO(n) and is used again in part 4.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: Part 3 gives the centre of SO(n) x C_2 as the product of the centres, of order 4 when n is even and at least 4.
+prerequisite_assessment:
+  assessor: Fable

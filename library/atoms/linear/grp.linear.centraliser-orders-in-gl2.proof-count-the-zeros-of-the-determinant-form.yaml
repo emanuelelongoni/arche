@@ -3,28 +3,47 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  *Idea.* Everything commuting with a non-scalar $2 \times 2$ matrix $g$ is $\alpha I + \beta g$, and the determinant of that matrix is a quadratic form in $(\alpha, \beta)$ whose zeros are read off the roots of the characteristic polynomial.
+  **Proof of the orders of the centralisers of non-scalar matrices in $GL_2(\mathbb{F}_q)$: count the zeros of the determinant form.**
 
-  *Part 1.* By parts 2 and 3 of [[grp.zoo.two-by-two-normal-form]], which hold over every field, the matrices commuting with $g$ are exactly the $\alpha I + \beta g$ with $\alpha, \beta \in \mathbb{F}_q$, different pairs give different matrices, and
+  *Idea.* Everything that commutes with a non-scalar $2 \times 2$ matrix $g$ has the form $\alpha I + \beta g$, one matrix for each pair $(\alpha, \beta)$. So the centraliser in $GL_2(\mathbb{F}_q)$ is found by throwing away, among the $q^2$ pairs, those for which $\alpha I + \beta g$ is not invertible, that is, the zeros of the quadratic form $\det(\alpha I + \beta g)$. Those zeros are counted by the roots of the characteristic polynomial: every root gives a line of zeros.
 
-  $$\det(\alpha I + \beta g) = \alpha^2 + s\alpha\beta + \delta\beta^2 .$$
+  *Notation.* $q$ is a prime power, $G = GL_2(\mathbb{F}_q)$, and $g \in G$ is not scalar (not of the form $aI$). Its trace is $s$, its determinant is $\delta$, and $\chi_g(x) = x^2 - sx + \delta$. The number of different roots of $\chi_g$ in $\mathbb{F}_q$ is $r \in \lbrace 0, 1, 2 \rbrace$. $C(g)$ is the centraliser of $g$ in $G$. For $\alpha, \beta \in \mathbb{F}_q$ write
 
-  A matrix over a field is invertible exactly when its determinant is not $0$ ([[grp.linear.general-linear-group]]), which gives the description of $C(g)$. Two matrices $\alpha I + \beta g$ and $\alpha' I + \beta' g$ commute, because $g$ commutes with itself and with $I$. So $C(g)$ is abelian.
+  $$N(\alpha, \beta) = \alpha^2 + s\alpha\beta + \delta\beta^2 .$$
 
-  *Part 2.* Write $N(\alpha, \beta) = \alpha^2 + s\alpha\beta + \delta\beta^2$ and count the pairs $(\alpha, \beta) \in \mathbb{F}_q^2$ with $N(\alpha, \beta) = 0$.
+  **Step 1 (the centraliser is $\lbrace \alpha I + \beta g : N(\alpha, \beta) \ne 0 \rbrace$, and it is abelian).** By parts 2 and 3 of [[grp.zoo.two-by-two-normal-form]], which hold over every field: the $2 \times 2$ matrices commuting with the non-scalar matrix $g$ are exactly the matrices $\alpha I + \beta g$ with $\alpha, \beta \in \mathbb{F}_q$; different pairs $(\alpha, \beta)$ give different matrices; and $\det(\alpha I + \beta g) = N(\alpha, \beta)$. A matrix over a field lies in $G$ exactly when its determinant is not $0$ ([[grp.linear.general-linear-group]]). So
 
-  - If $\beta = 0$, then $N(\alpha, 0) = \alpha^2$, which is $0$ only for $\alpha = 0$. This gives the one pair $(0, 0)$.
-  - If $\beta \ne 0$, put $t = \alpha / \beta$. Then $N(\alpha, \beta) = \beta^2 (t^2 + s t + \delta) = \beta^2 \chi_g(-t)$. So $N(\alpha, \beta) = 0$ exactly when $-\alpha/\beta$ is a root of $\chi_g$, that is, when $\alpha = -\rho\beta$ for a root $\rho$ of $\chi_g$ in $\mathbb{F}_q$. For each of the $q - 1$ values of $\beta$ and each of the $r$ roots this is one pair, and different roots give different pairs. This gives $r(q - 1)$ pairs.
+  $$C(g) = \lbrace \alpha I + \beta g : \alpha, \beta \in \mathbb{F}_q,\ N(\alpha, \beta) \ne 0 \rbrace ,$$
 
-  So $N$ vanishes at $1 + r(q - 1)$ of the $q^2$ pairs, and $|C(g)| = q^2 - 1 - r(q - 1)$ by part 1. For $r = 0, 1, 2$ this is $q^2 - 1$, $q^2 - q = q(q - 1)$ and $q^2 - 2q + 1 = (q - 1)^2$.
+  with one element for each pair that is not a zero of $N$. Two matrices $\alpha I + \beta g$ and $\alpha' I + \beta' g$ commute, since both products equal $\alpha\alpha' I + (\alpha\beta' + \alpha'\beta) g + \beta\beta' g^2$. So $C(g)$ is abelian. This is part 1, and it reduces part 2 to counting the pairs with $N(\alpha, \beta) = 0$.
 
-  *Part 3.* By [[grp.actions.class-size-finite-order]] the class of $g$ has $|GL_2(\mathbb{F}_q)| / |C(g)|$ elements, and $|GL_2(\mathbb{F}_q)| = (q^2 - 1)(q^2 - q) = q(q-1)(q^2-1)$ by [[grp.linear.order-of-gl]] with $n = 2$. Dividing by the three values of part 2:
+  **Step 2 (zeros with $\beta = 0$).** $N(\alpha, 0) = \alpha^2$, which is $0$ only for $\alpha = 0$. So exactly one zero has $\beta = 0$, the pair $(0, 0)$.
+
+  **Step 3 (the core step: zeros with $\beta \ne 0$ correspond to roots of $\chi_g$).** Let $\beta \ne 0$. Dividing by $\beta^2$,
+
+  $$\frac{N(\alpha, \beta)}{\beta^2} = \Big(\frac{\alpha}{\beta}\Big)^2 + s\,\frac{\alpha}{\beta} + \delta = \chi_g\Big(-\frac{\alpha}{\beta}\Big) ,$$
+
+  because $\chi_g(-t) = t^2 + st + \delta$. As $\beta^2 \ne 0$, the pair $(\alpha, \beta)$ is a zero of $N$ exactly when $\rho = -\alpha/\beta$ is a root of $\chi_g$, that is, exactly when $\alpha = -\rho\beta$ for a root $\rho$ of $\chi_g$ in $\mathbb{F}_q$.
+
+  So the zeros with $\beta \ne 0$ are the pairs $(-\rho\beta, \beta)$ with $\rho$ a root and $\beta \ne 0$. Different choices of $(\rho, \beta)$ give different pairs, because $\beta$ is the second entry and $\rho = -\alpha/\beta$ is recovered from the pair. There are $r$ roots and $q - 1$ non-zero values of $\beta$. Hence exactly $r(q - 1)$ zeros have $\beta \ne 0$. In words: each root $\rho$ contributes the line through $(-\rho, 1)$, without its origin.
+
+  For example, over $\mathbb{F}_3$ the matrix $g = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ has $s = 2$, $\delta = 1$, $\chi_g = (x - 1)^2$, $r = 1$, and $N(\alpha, \beta) = \alpha^2 + 2\alpha\beta + \beta^2 = (\alpha + \beta)^2$ vanishes at $(0,0)$ and at the two pairs $(2, 1)$, $(1, 2)$ with $\alpha = -\beta \ne 0$.
+
+  **Step 4 (the order of the centraliser).** By Steps 2 and 3, $N$ vanishes at exactly $1 + r(q - 1)$ of the $q^2$ pairs. By Step 1,
+
+  $$|C(g)| = q^2 - 1 - r(q - 1) .$$
+
+  For $r = 0$ this is $q^2 - 1$; for $r = 1$ it is $q^2 - q = q(q - 1)$; for $r = 2$ it is $q^2 - 2q + 1 = (q - 1)^2$. This is part 2.
+
+  **Step 5 (the size of the class).** The conjugacy class of $g$ has $|G| / |C(g)|$ elements ([[grp.actions.class-size-finite-order]]), and $|G| = (q^2 - 1)(q^2 - q) = q(q - 1)(q^2 - 1)$ by [[grp.linear.order-of-gl]] with $n = 2$. Dividing by the three values of Step 4, and using $q^2 - 1 = (q - 1)(q + 1)$ in the last one:
 
   $$\frac{q(q-1)(q^2-1)}{q^2-1} = q(q-1), \qquad \frac{q(q-1)(q^2-1)}{q(q-1)} = q^2 - 1, \qquad \frac{q(q-1)(q-1)(q+1)}{(q-1)^2} = q(q+1) .$$
 
-  *Scalar matrices.* For $a \ne 0$ and every $x$, $x(aI) = ax = (aI)x$. So the centraliser of $aI$ is the whole group, of order $q(q-1)(q^2-1)$ by [[grp.linear.order-of-gl]], and $x(aI)x^{-1} = aI$ shows that its class is $\lbrace aI \rbrace$. $\blacksquare$
+  This is part 3.
 
-  *Where finiteness is used.* Part 1 holds over every field. Parts 2 and 3 count, and need $\mathbb{F}_q$.
+  **Step 6 (scalar matrices).** Let $a \ne 0$. For every $x \in G$, $x(aI) = ax = (aI)x$. So the centraliser of $aI$ is all of $G$, of order $q(q-1)(q^2-1)$ by [[grp.linear.order-of-gl]], and $x(aI)x^{-1} = aI$ shows that the class of $aI$ is $\lbrace aI \rbrace$. $\blacksquare$
+
+  *Where the hypotheses were used.* That $g$ is not scalar is used in Step 1, through the lemma that describes the commuting matrices; for a scalar matrix every matrix commutes (Step 6). Step 1 holds over every field. Step 2 also holds over every field. Finiteness is used from Step 3 on, where the $q - 1$ non-zero values of $\beta$ and then the pairs are counted, and the number $r$ of roots enters in Step 3 only.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 498
@@ -49,5 +68,35 @@ requires:
 - atom: grp.linear.order-of-gl
   capability: apply
   reason: Supplies the order q(q-1)(q^2-1) of the group for n = 2.
+steps:
+- id: commuting-matrices
+  inputs:
+  - the matrices commuting with a non-scalar 2 by 2 matrix g are the α I + β g, different for different pairs
+  - det(α I + β g) = α² + sαβ + δβ²
+  - a matrix over a field is invertible exactly when its determinant is not 0
+  output: the centraliser of g is the set of α I + β g with N(α, β) = α² + sαβ + δβ² not 0, one element for each such pair, and it is abelian
+- id: zeros-beta-zero
+  output: the only zero of N with β = 0 is (0, 0)
+- id: zeros-beta-nonzero
+  output: 'core step: for β ≠ 0, N(α, β) = β² χ_g(−α/β), so the zeros with β ≠ 0 are the pairs (−ρβ, β) with ρ a root of χ_g, and there are r(q − 1) of them'
+- id: order
+  output: N has 1 + r(q − 1) zeros, so the centraliser has q² − 1 − r(q − 1) elements, that is q² − 1, q(q − 1) or (q − 1)² for r = 0, 1, 2
+  after:
+  - commuting-matrices
+  - zeros-beta-zero
+  - zeros-beta-nonzero
+- id: class-size
+  inputs:
+  - the class of g has |G| / |C(g)| elements
+  - the group of invertible 2 by 2 matrices over a field with q elements has q(q − 1)(q² − 1) elements
+  output: the class of g has q(q − 1), q² − 1 or q(q + 1) elements for r = 0, 1, 2
+  after:
+  - order
+- id: scalar
+  output: a non-zero scalar matrix commutes with every matrix, so its centraliser is the whole group and its class has one element
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/CentraliserOrdersInGL2.lean
+  declaration: Arche.Lessons.Linear.CentraliserOrdersInGL2.centraliserOrders
+  scope: 'For a finite field F with q elements and a non-scalar g in GL₂(F), with r the number of roots in F of t² − (tr g) t + det g, by the steps of the atom in order. Step commuting-matrices is commutingMatrices with detN: a bijection from the pairs (α, β) with N(α, β) ≠ 0 onto the centraliser, sending a pair to α I + β g, and commutativity; it uses NonsplitTorus.normalForm, pairInjective and detPair for parts 2 and 3 of the quoted grp.zoo.two-by-two-normal-form and GeneralLinearOverRing.invertWithAdjugate for invertibility. Step zeros-beta-zero is zerosBetaZero. Step zeros-beta-nonzero, the core step, is factor (N(α, β) = β² χ(−α/β)), lines (the explicit bijection (ρ, β) ↦ (−ρβ, β) from roots times non-zero β onto the zeros with β ≠ 0) and zerosBetaNonzero (their number r(q − 1)). Step order is count, factors and orders, with rootBound for r ≤ 2. Step class-size is groupOrder (Mathlib''s Matrix.card_GL_field for the quoted grp.linear.order-of-gl) and classSize, which applies the repository certificate Arche.Lessons.Cosets.ClassSize.finiteClassSizeByLagrange of the quoted grp.actions.class-size-finite-order and divides. Step scalar is scalar. The final declaration centraliserOrders assembles them. No step is left out.'

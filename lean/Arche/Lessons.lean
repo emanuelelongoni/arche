@@ -119,6 +119,7 @@ import Arche.Lessons.Homomorphisms.SimpleGroups
 import Arche.Lessons.Linear.AffineTwoTransitive
 import Arche.Lessons.Linear.ConjugacyInGL2
 import Arche.Lessons.Linear.EulerRotation
+import Arche.Lessons.Linear.FiniteSubgroupsOfSO3
 import Arche.Lessons.Linear.OrthogonalSplit
 import Arche.Lessons.Linear.PoleCountingEquation
 import Arche.Lessons.Linear.PolesOfRotationGroup

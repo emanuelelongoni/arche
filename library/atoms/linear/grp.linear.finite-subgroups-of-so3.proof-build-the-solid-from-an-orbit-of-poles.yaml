@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  *Idea.* The pole equation leaves five possibilities for the orbits of poles. In each, take the orbit whose points have the largest stabilisers. The stabiliser of one of its points $p$ is a cyclic group of rotations about $p$ that moves the other points of the orbit freely, and this forces the shape of the orbit: one point, two opposite points, the corners of a regular tetrahedron, of a regular octahedron, or of a regular icosahedron. The group maps this orbit to itself, so it lies in the rotation group of that figure, and the orders agree.
+  *Idea.* The pole equation leaves five possibilities for the orbits of poles. In each, take the orbit whose points have the largest stabilisers. The stabiliser of one of its points $p$ is a cyclic group of rotations about $p$. Away from $p$ and $-p$ it moves every point through an orbit of the same size at a constant height above $p$, and this forces the shape of the orbit of poles: one point, two opposite points, the corners of a regular tetrahedron, of a regular octahedron, or of a regular icosahedron. In the first two cases the group is recovered directly from the stabiliser and its cosets. In the other three the group maps the solid to itself, so it lies in the rotation group of the solid, and the orders agree.
 
   The proof has nine steps. Steps `tetrahedron`, `octahedron` and `icosahedron` build the solids; step `icosahedron` is the core step and is the longest.
 
@@ -71,7 +71,7 @@ body: |-
 
   *Step `abstract`: part 4.* A finite subgroup of $SO(3)$ is isomorphic to a standard group, and these are cyclic, dihedral of order $2n$ with $n \ge 2$, or isomorphic to $A_4$, $S_4$, $A_5$. Conversely every such group is isomorphic to a standard group: a cyclic group of order $n$ to $\mathbf{Z}_n$, a dihedral group of order $2n$ to $\mathbf{D}_n$.
 
-  *Where the hypotheses were used.* Finiteness of $G$ gives the finite set of poles and the pole equation, and so the five cases. That $G$ lies in $SO(3)$ is used through the theorem on poles: each non-identity element fixes only two opposite unit vectors, which is fact (F2), and each stabiliser is a cyclic group of rotations about its point, which is fact (F1). Conjugation by matrices of determinant $1$ only: in steps `tetrahedron` and `octahedron` the sign of the determinant of $A$ is corrected by a reflection of the solid or a change of sign of one vector, and in step `icosahedron` the matrices $P$ and $P_0$ come from positive bases. $\blacksquare$
+  *Where the hypotheses were used.* Finiteness of $G$ gives the finite set of poles and the pole equation, and so the five cases. That $G$ lies in $SO(3)$ is used through the theorem on poles: each non-identity element fixes only two opposite unit vectors, which is fact (F2), and each stabiliser is a cyclic group of rotations about its point, which is fact (F1). The determinant $1$ is also used directly in step `dihedral`, where it forces the third diagonal entry of an element outside the stabiliser to be $-1$. Conjugation by matrices of determinant $1$ only: in steps `tetrahedron` and `octahedron` the sign of the determinant of $A$ is corrected by a reflection of the solid or a change of sign of one vector, and in step `icosahedron` the matrices $P$ and $P_0$ come from positive bases. $\blacksquare$
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 711
@@ -159,5 +159,25 @@ requires:
 - atom: grp.zoo.a5-icosahedron
   capability: apply
   reason: Part 1 gives a rotation of order 5 about the axis through each vertex of the standard icosahedron, which identifies the vertices with the orbit of 12 poles.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: In part (a) of the icosahedron step the sign homomorphism on an invariant line has image of order at most 2, so its kernel has order at least 30.
+- atom: grp.foundations.subgroups-of-cyclic-are-cyclic
+  capability: apply
+  reason: Part (e) of the icosahedron step excludes cyclic groups containing the standard icosahedral group, whose subgroups would all be cyclic.
+- atom: grp.cosets.index-of-intersection
+  capability: apply
+  reason: Part (e) of the icosahedron step bounds by 2 the index of the intersection of the icosahedral group with a cyclic subgroup of index 2.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: In the distinct step the largest order of an element is the same for isomorphic groups.
+- atom: grp.classification.order-complete-on-cyclic
+  capability: apply
+  reason: In the abstract step a cyclic group of order n is isomorphic to the standard cyclic group of order n.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/FiniteSubgroupsOfSO3.lean
+  declaration: Arche.Lessons.Linear.FiniteSubgroupsOfSO3.finiteSubgroupsOfSO3
+  scope: >-
+    The theorem and its lemmas follow the nine steps of the proof; the three catalogue isomorphisms tetraAction, cubeAction and icoAction, which the prose quotes through the theorem on the solids, are hypotheses and are not proved in Lean. standard: powers, generatorOrder, flip, slide, D, sizes, recognize, standard, listZ and klein. tools: dot, ends, tools, pick, trivialCase, atPole, opposite and offAxis, with the imported polesOfRotationGroup and poleCountingEquation. cyclic: frame and cyclic. dihedral: pair, perpendicular, complete, diagonal, halfTurn and dihedral, with the index-two argument, the determinant and the two cosets. tetrahedron: otherThree, noFixed, tetraGram, matchBasis, correctSign, tetraShape and tetrahedron. octahedron: equator, orient, octCard and octahedron. icosahedron (the core step): (a) bound, noLine, scalar and moment, by the invariant eigenspace, the kernel of the sign and the trace; (b) rings and heights; (c) Y, icoFrame and coordinates; (d) smallCyclic and icoRow; (e) spansY and fullIco, with the index bound on the intersection with the cyclic stabiliser; (f) vertices, solid and icosahedron. rows assembles the five cases and representative extracts the standard group. distinct: pairs, signature, movedIso, distinct. abstract: abstractGroups. All nine steps are formalised. Two differences of order, not of route: recognize proves the quoted recognition of the dihedral group in place of citing it, and vertices identifies the orbit of vertices of the standard icosahedral group before the conjugating matrix is assembled, where the prose does it at the end of (f).

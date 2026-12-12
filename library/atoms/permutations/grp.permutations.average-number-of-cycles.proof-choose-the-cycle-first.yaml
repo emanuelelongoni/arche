@@ -37,7 +37,7 @@ body: |-
 
   $$\sum_{\sigma \in S_n} c(\sigma) = \sum_{k=1}^{n} \sum_{\sigma \in S_n} c_k(\sigma) = \sum_{k=1}^{n} \frac{n!}{k} = n! \left( 1 + \frac12 + \cdots + \frac1n \right) . \qquad \blacksquare$$
 
-  *Where the hypotheses were used.* That the sum runs over *all* of $S_n$ is used in Step 2: every way of permuting the points outside $S$ gives a permutation that is counted. Over a subgroup only some of these completions belong to the group, and the count changes ([[grp.permutations.false-average-number-of-cycles-in-an]]). The bound $k \le n$ is used in Step 3: there are $k$-cycles only when $k \le n$. The case $k = 1$ is treated apart only because a fixed point is not a cycle in the sense of the decomposition; its count, each point being fixed by $(n-1)!$ permutations, is the count by points that proves the orbit counting theorem ([[grp.actions.orbit-counting.proof-count-pairs-two-ways]]), carried out for $S_n$.
+  *Where the hypotheses were used.* That the sum runs over *all* of $S_n$ is used in Step 2: every way of permuting the points outside $S$ gives a permutation that is counted. Over a proper subgroup some of these completions may be missing from the group, and then the count no longer holds ([[grp.permutations.false-average-number-of-cycles-in-an]]). The bound $k \le n$ is used in Step 3: there are $k$-cycles only when $k \le n$. The case $k = 1$ is treated apart only because a fixed point is not a cycle in the sense of the decomposition; its count, each point being fixed by $(n-1)!$ permutations, is the count by points that proves the orbit counting theorem ([[grp.actions.orbit-counting.proof-count-pairs-two-ways]]), carried out for $S_n$.
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 842
@@ -94,3 +94,7 @@ steps:
   - one-length
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AverageNumberOfCycles.lean
+  declaration: Arche.Lessons.Permutations.AverageNumberOfCycles.chooseTheCycleFirst
+  scope: Proves both parts and the fixed-point case for every finite type with at least one element, by the steps of the atom in order. Step pairs is the lemma agreement, which follows the orbit of a moved point to show that a cycle agreeing with σ on its support is a cycle of σ, with pairs and fixedPairs, which write the sums as counts of pairs. Step completions, the core step, is the lemma completions, which restricts a permutation to the complement of an invariant set and glues an arbitrary permutation of the complement to the prescribed part. Step count-cycles is countCycles, which quotes Equiv.Perm.card_of_cycleType_singleton, and countPoints for length 1. Step one-length is byLength, which exchanges the pair counts and applies completions in both cases, with fixedPointsTotal for k = 1. Step all-lengths is allCycles through sumLengths, which exchanges the finite sums. No step is left out. The file does not use the uniform cycle length theorem in this proof.

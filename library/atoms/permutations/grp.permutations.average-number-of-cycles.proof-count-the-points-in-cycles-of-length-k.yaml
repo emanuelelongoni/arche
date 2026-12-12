@@ -80,3 +80,7 @@ steps:
   - one-length
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AverageNumberOfCycles.lean
+  declaration: Arche.Lessons.Permutations.AverageNumberOfCycles.countThePointsInCyclesOfLengthK
+  scope: Proves both parts and the fixed-point case for every finite type with at least one element, by the steps of the atom in order. Step by-points is byPoints, which applies CycleOfAPoint.uniformLength to each point and sums to n!. Step by-permutations, the core step, is factorLength, which identifies the least return time of a moved point with the size of the support of its cycle, and byPermutations, which counts the disjoint union of the supports of the cycles of length k, fixed points being handled apart when k = 1; the block total sums this over the permutations. Step one-length is the block oneLength, which equates the two counts of the pairs. Step all-lengths applies sumLengths to this proof's own oneLength. No step is left out. The proof uses neither the lemma completions nor the count of k-cycles of Proof A. The one-line argument with weights at the end of the prose is not formalised.

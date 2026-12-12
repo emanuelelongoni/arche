@@ -15,7 +15,7 @@ body: |-
 
   *The form in which part 1 is used.* Let $a_1, \dots, a_r$ and $b_1, \dots, b_r$ be elements of $N$ and $h \in G_x$ with $h(\theta(a_i)) = \theta(b_i)$ for each $i$. Then $\theta(h a_i h^{-1}) = \theta(b_i)$, so $h a_i h^{-1} = b_i$ for each $i$, because $\theta$ is injective.
 
-  **Part 2.** Let $G$ be $2$-transitive and $a, b \in N \setminus \lbrace e \rbrace$. Then $\theta(a) \ne x$ and $\theta(b) \ne x$, so $(x, \theta(a))$ and $(x, \theta(b))$ are pairs of distinct points, and some $h \in G$ has $h(x) = x$ and $h(\theta(a)) = \theta(b)$. Thus $h \in G_x$ and $h a h^{-1} = b$. Conjugate elements have the same order.
+  **Part 2.** Let $G$ be $2$-transitive and $a, b \in N \setminus \lbrace e \rbrace$. Then $\theta(a) \ne x$ and $\theta(b) \ne x$, so $(x, \theta(a))$ and $(x, \theta(b))$ are pairs of distinct points, and some $h \in G$ has $h(x) = x$ and $h(\theta(a)) = \theta(b)$. Thus $h \in G_x$ and $h a h^{-1} = b$. Conjugate elements have the same order (part 4 of [[grp.cosets.conjugation-preserves-structure]]).
 
   **Part 3.** Let $G$ be $3$-transitive, so $|N| = |X| \ge 3$. Suppose $|N| \ne 3$, so $|N| \ge 4$, and suppose some $a \in N$ has $a^2 \ne e$. Then $e, a, a^{-1}$ are three different elements, and there is $c \in N$ different from all of them. The points $x, \theta(a), \theta(a^{-1})$ are distinct, and so are $x, \theta(a), \theta(c)$. By $3$-transitivity some $h \in G$ has
 
@@ -39,6 +39,7 @@ source:
 proves: grp.permutations.regular-normal-subgroup
 scope_review: reconciled
 references:
+- grp.cosets.conjugation-preserves-structure
 - grp.actions.regular-action
 - grp.cosets.normal-subgroup
 - grp.permutations.k-transitive-by-stabilisers
@@ -53,9 +54,9 @@ requires:
 - atom: grp.permutations.k-transitive
   capability: apply
   reason: The definition supplies an element of G fixing x and moving the chosen points as required.
-- atom: grp.homs.conjugation-automorphism
+- atom: grp.cosets.conjugation-preserves-structure
   capability: apply
-  reason: Conjugation by h respects products and inverses in N.
+  reason: Conjugation by h respects products and inverses, and conjugate elements have the same order.
 steps:
 - id: orbit-map
   inputs:

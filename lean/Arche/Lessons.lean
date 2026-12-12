@@ -130,6 +130,7 @@ import Arche.Lessons.Permutations.Conjugacy
 import Arche.Lessons.Permutations.Cycles
 import Arche.Lessons.Permutations.OrderAndCycleType
 import Arche.Lessons.Permutations.PrimitiveWithATransposition
+import Arche.Lessons.Permutations.RegularNormalSubgroup
 import Arche.Lessons.Permutations.SmallIndexInS4
 import Arche.Lessons.Permutations.SubgroupOrdersOfSn
 import Arche.Lessons.Permutations.SymmetricNormal

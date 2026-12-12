@@ -48,3 +48,11 @@ requires:
   reason: Fixes the meaning of the dihedral groups of orders 2 and 4 that occur in part 2.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/FiniteSubgroupsOfGL2Z.lean
+  declaration: Arche.Lessons.Linear.FiniteSubgroupsOfGL2Z.finiteSubgroupsOfGL2Z
+  scope: >-
+    Parts 1 and 2 for Mathlib's GL (Fin 2) ℤ. Part 1: for every g with IsOfFinOrder g, orderOf g is 1, 2, 3, 4 or 6. Part 2: for every subgroup G with Finite G, with plus G the kernel of the determinant on G (a subgroup of G, so that G = G⁺ reads plus G = ⊤) and n its cardinality: n is 1, 2, 3, 4 or 6; plus G is cyclic; if plus G = ⊤ then G is cyclic of order n; otherwise G has 2n elements, every element outside plus G has order 2 and conjugates every element of plus G to its inverse, and G is isomorphic to Mathlib's DihedralGroup n. There is no hypothesis beyond those of the prose. The list of nine groups and of orders follows from part 2 and is not a separate conjunct; that all nine occur is the example grp.linear.eg-symmetries-of-the-square-and-hexagonal-lattices, checked by the Sage replay and not by this declaration.
+evidence_assessment:
+  value: certified
+  assessor: Astra

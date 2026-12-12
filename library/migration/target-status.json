@@ -172,11 +172,15 @@
     ]
   },
   "grp.permutations.aut-of-sn": {
-    "state": "planned",
-    "incoming_atoms": 22,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "cluster": "grp.permutations",
     "description": "grp.permutations.aut-of-sn",
-    "plan": "migration/source/groups/zoo/plan.yaml"
+    "plan": "migration/source/groups/zoo/plan.yaml",
+    "successors": [
+      "grp.permutations.aut-of-sn",
+      "grp.linear.s6-outer-automorphism-from-pgl2-f5"
+    ]
   },
   "grp.zoo.infinite-dihedral": {
     "state": "resolved",
@@ -204,9 +208,15 @@
   },
   "grp.permutations.aut-of-an": {
     "state": "planned",
-    "incoming_atoms": 1,
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "for n >= 4 with n != 6, every automorphism of A_n is conjugation by an element of S_n, so Aut(A_n) is isomorphic to S_n; Aut(A_3) has order 2 and Aut(A_6) has order 1440"
+    "description": "for n >= 4 with n != 6, every automorphism of A_n is conjugation by an element of S_n, so Aut(A_n) is isomorphic to S_n; Aut(A_3) has order 2 and Aut(A_6) has order 1440",
+    "successors": [
+      "grp.permutations.aut-of-an"
+    ],
+    "residual": [
+      "Aut(A_6) has order 1440: for n = 6 the restriction map from S_6 to Aut(A_6) is injective and not onto. This belongs with the automorphism of S_6 that is not inner (grp.permutations.outer-automorphism-of-s6)."
+    ]
   },
   "grp.nilpotent.fitting-centralises-chief-factors": {
     "state": "planned",
@@ -372,10 +382,13 @@
     ]
   },
   "grp.permutations.automorphisms-preserving-transpositions": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "an automorphism of S_n that maps transpositions to transpositions is conjugation by an element of S_n"
+    "description": "an automorphism of S_n that maps transpositions to transpositions is conjugation by an element of S_n",
+    "successors": [
+      "grp.permutations.automorphisms-preserving-transpositions"
+    ]
   },
   "lesson.tech.pass-through-a-characteristic-subgroup": {
     "state": "source-document",
@@ -1176,10 +1189,13 @@
     ]
   },
   "grp.permutations.involution-class-sizes": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "the products of k disjoint transpositions form a class of size n!/(2^k k! (n-2k)!) in S_n; for k > 1 this equals n(n-1)/2 only when n = 6 and k = 3"
+    "description": "the products of k disjoint transpositions form a class of size n!/(2^k k! (n-2k)!) in S_n; for k > 1 this equals n(n-1)/2 only when n = 6 and k = 3",
+    "successors": [
+      "grp.permutations.involution-class-sizes"
+    ]
   },
   "grp.linear.translations-in-the-affine-group": {
     "state": "planned",

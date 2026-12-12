@@ -1,0 +1,82 @@
+id: grp.permutations.aut-of-an.proof-three-cycles-by-class-size-in-an
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  *Idea.* An automorphism of $A_n$ preserves the set of $3$-cycles: for $n \le 5$ because they are the elements of order $3$, and for $n \ge 7$ because their class is the only class of elements of order $3$ of its size. Then it is conjugation by a permutation.
+
+  *$r$ is a homomorphism.* For $s \in S_n$ the map $x \mapsto s x s^{-1}$ is an automorphism of $S_n$, and $s \mapsto (x \mapsto s x s^{-1})$ is a homomorphism ([[grp.homs.conjugation-automorphism]]). It maps the normal subgroup $A_n$ onto itself, so its restriction $r(s)$ is an automorphism of $A_n$, with inverse $r(s^{-1})$, and $r(st) = r(s) r(t)$.
+
+  *Part 1.* Let $n \ge 4$. If $r(s)$ is the identity, then $s$ commutes with every element of $A_n$, so $s = e$ by [[grp.permutations.centraliser-of-an-in-sn]].
+
+  *Part 2: $r$ is onto.* Let $n \ge 4$, $n \ne 6$, and let $\varphi \in \mathrm{Aut}(A_n)$. We show that $\varphi$ carries $3$-cycles to $3$-cycles.
+
+  - $n = 4$ or $n = 5$. A $3$-cycle has order $3$, so its image has order $3$ ([[grp.homs.isomorphism-preserves-element-orders]]). By part 1 of [[grp.permutations.order-three-class-sizes]] an element of order $3$ in $S_n$ is a product of $k$ disjoint $3$-cycles with $3k \le n \le 5$, so it is a $3$-cycle.
+  - $n \ge 7$. Let $D_k \subseteq A_n$ be the set of products of $k$ disjoint $3$-cycles, for $1 \le k \le n/3$. Each $D_k$ is a conjugacy class of $S_n$. It is also a single conjugacy class of $A_n$: by [[grp.permutations.class-splitting-in-an]] a class of $S_n$ inside $A_n$ splits only if the parts of the cycle type are odd and pairwise different, and the type $3^k 1^{n-3k}$ has the part $3$ twice when $k \ge 2$ and the part $1$ at least four times when $k = 1$. So the conjugacy classes of $A_n$ that consist of elements of order $3$ are exactly the sets $D_k$, with the sizes given in part 2 of [[grp.permutations.order-three-class-sizes]]. By [[grp.homs.automorphisms-permute-classes]], applied to the group $A_n$, $\varphi(D_1)$ is a conjugacy class of $A_n$ consisting of elements of order $3$, with $|D_1|$ elements. So $\varphi(D_1) = D_k$ with $|D_k| = |D_1|$, and part 3 of [[grp.permutations.order-three-class-sizes]] gives $k = 1$, because $n \ne 6$.
+
+  By [[grp.permutations.automorphisms-preserving-three-cycles]] with $G = A_n$ there is $\sigma \in S_n$ with $\varphi(g) = \sigma g \sigma^{-1}$ for every $g \in A_n$; that is, $\varphi = r(\sigma)$. With part 1, $r$ is an isomorphism, and $|\mathrm{Aut}(A_n)| = n!$.
+
+  *Part 2: the inner automorphisms.* The inner automorphisms of $A_n$ are by definition the maps $r(s)$ with $s \in A_n$. Since $r$ is an isomorphism and $A_n$ has index $2$ in $S_n$, they form a subgroup of index $2$ in $\mathrm{Aut}(A_n)$. If $s$ is odd and $r(s)$ were inner, $r(s) = r(h)$ with $h \in A_n$, then $s = h$ by injectivity, which is impossible.
+
+  *Part 3.* $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ is cyclic of order $3$. An automorphism fixes $e$ and permutes the two elements of order $3$, and it is determined by the image of the generator $(1\,2\,3)$; so there are at most two automorphisms. The identity is $r(e)$, and $r((1\,2))$ sends $(1\,2\,3)$ to $(2\,1\,3) = (1\,3\,2)$, so there are exactly two and $r$ is onto. Its kernel contains $A_3$, because $A_3$ is abelian, and is not $S_3$; having index at most $2$, it is $A_3$. For $n \le 2$, $A_n$ has one element. $\blacksquare$
+
+  *Where $n \ne 6$ is used.* Only for $k = 1$ in the case $n \ge 7$ of part 2. In $A_6$ the classes $D_1$ and $D_2$ both have $40$ elements and the argument leaves two possibilities for $\varphi(D_1)$. For $n = 4$ the $3$-cycles form two classes of $A_4$ of $4$ elements each, which is why that case is argued by the order of the elements and not by class sizes.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 795
+  last: 795
+proves: grp.permutations.aut-of-an
+scope_review: reconciled
+references:
+- grp.homs.conjugation-automorphism
+- grp.permutations.centraliser-of-an-in-sn
+- grp.homs.isomorphism-preserves-element-orders
+- grp.permutations.order-three-class-sizes
+- grp.permutations.class-splitting-in-an
+- grp.homs.automorphisms-permute-classes
+- grp.permutations.automorphisms-preserving-three-cycles
+- tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by s is an automorphism of S_n and s -> conjugation by s is a homomorphism; r is its restriction to A_n.
+- atom: grp.permutations.centraliser-of-an-in-sn
+  capability: apply
+  reason: For n at least 4 only the identity commutes with all of A_n, so r is injective.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: For n = 4 and 5 the image of a 3-cycle is an element of order 3.
+- atom: grp.permutations.order-three-class-sizes
+  capability: apply
+  reason: Describes the elements of order 3 by cycle type and shows that, outside degree 6, only the class of 3-cycles has its size.
+- atom: grp.permutations.class-splitting-in-an
+  capability: apply
+  reason: For n at least 7 no class of elements of order 3 splits in A_n, so the classes of A_n are those of S_n.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: An automorphism of A_n carries the class of 3-cycles onto a conjugacy class of A_n of elements of order 3 of the same size.
+- atom: grp.permutations.automorphisms-preserving-three-cycles
+  capability: apply
+  reason: An automorphism of A_n carrying 3-cycles to 3-cycles is conjugation by a permutation in S_n.
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: The order of an element and the size of its conjugacy class in $A_n$ are preserved by the automorphism ([[tech.transport-structure-along-an-isomorphism]]); for $n \le 5$ the order alone identifies the $3$-cycles.
+steps:
+- id: injective
+  output: for n at least 4 the map r is injective
+- id: three-cycles-preserved
+  output: for n at least 4 and other than 6 an automorphism of A_n carries 3-cycles to 3-cycles
+  technique: tech.transport-structure-along-an-isomorphism
+- id: onto
+  output: the automorphism is r(s) for a permutation s
+  after:
+  - three-cycles-preserved
+- id: inner-index-two
+  output: the inner automorphisms are the r(s) with s even, of index 2
+  after:
+  - injective
+  - onto
+- id: degree-three
+  output: Aut(A_3) has order 2 and r is onto with kernel A_3
+prerequisite_assessment:
+  assessor: Fable

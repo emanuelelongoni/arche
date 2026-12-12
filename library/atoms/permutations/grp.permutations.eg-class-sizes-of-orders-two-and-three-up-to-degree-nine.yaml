@@ -1,0 +1,38 @@
+id: grp.permutations.eg-class-sizes-of-orders-two-and-three-up-to-degree-nine
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example (the classes of elements of order 2 and 3 in $S_n$, $n \le 9$).** By [[grp.permutations.involution-class-sizes]] the products of $k$ disjoint transpositions form a class of $n!/(2^k k!\,(n-2k)!)$ elements, and by [[grp.permutations.order-three-class-sizes]] the products of $k$ disjoint $3$-cycles form a class of $n!/(3^k k!\,(n-3k)!)$ elements. The sizes, listed for $k = 1, 2, \dots$:
+
+  | $n$ | order 2 | order 3 |
+  |---|---|---|
+  | 2 | 1 | none |
+  | 3 | 3 | 2 |
+  | 4 | 6, 3 | 8 |
+  | 5 | 10, 15 | 20 |
+  | 6 | **15**, 45, **15** | **40**, **40** |
+  | 7 | 21, 105, 105 | 70, 280 |
+  | 8 | 28, 210, 420, 105 | 112, 1120 |
+  | 9 | 36, 378, 1260, 945 | 168, 3360, 2240 |
+
+  The first entry of each list is the class of transpositions, or of $3$-cycles. It is repeated later in its list only in the row $n = 6$, in both columns. That is the content of part 3 of the two theorems, and it is why the proofs that every automorphism of $S_n$ is inner ([[grp.permutations.aut-of-sn]]) stop at degree $6$.
+
+  Two things the table does not say. A repeated number elsewhere in a row is harmless: for $n = 7$ the classes of types $2^2 1^3$ and $2^3 1$ both have $105$ elements, and neither is the class of transpositions. And $n = 4$ is the one row where another class of elements of order $2$ is smaller than the class of transpositions; the three products of two disjoint transpositions, with the identity, form the normal four-group of $S_4$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 803
+  last: 803
+references:
+- grp.permutations.involution-class-sizes
+- grp.permutations.order-three-class-sizes
+- grp.permutations.aut-of-sn
+requires:
+- atom: grp.permutations.involution-class-sizes
+  capability: apply
+  reason: Supplies the formula for the middle column and the statement about its coincidences.
+- atom: grp.permutations.order-three-class-sizes
+  capability: apply
+  reason: Supplies the formula for the last column and the statement about its coincidences.
+prerequisite_assessment:
+  assessor: Fable

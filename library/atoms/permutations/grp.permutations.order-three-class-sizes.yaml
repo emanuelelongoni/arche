@@ -1,0 +1,38 @@
+id: grp.permutations.order-three-class-sizes
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (the classes of elements of order 3 in $S_n$).** Let $n \ge 3$. For each integer $k$ with $1 \le k \le n/3$ let $D_k$ be the set of permutations in $S_n$ that are products of $k$ disjoint $3$-cycles, that is, the permutations of cycle type $3^k 1^{n-3k}$. So $D_1$ is the set of $3$-cycles.
+
+  1. The elements of order $3$ in $S_n$ are exactly the elements of the sets $D_k$. Each $D_k$ is one conjugacy class of $S_n$ and lies in $A_n$.
+  2. For each such $k$,
+  $$|D_k| = \frac{n!}{3^k\, k!\, (n-3k)!} .$$
+  In particular $|D_1| = n(n-1)(n-2)/3$.
+  3. Let $k \ge 2$. Then $|D_k| = |D_1|$ exactly when $n = 6$ and $k = 2$, and in that case both classes have $40$ elements. For every other pair, $|D_k| > |D_1|$.
+
+  So for $n \ne 6$ the class of $3$-cycles is the only conjugacy class of elements of order $3$ in $S_n$ that has $n(n-1)(n-2)/3$ elements. For $n \le 5$ it is the only class of elements of order $3$ at all.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 787
+  last: 787
+references: []
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The sets D_k are defined by the cycle type 3^k 1^(n-3k).
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Part 1 says that each D_k is one conjugacy class of S_n.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part 1 places the sets D_k inside A_n.
+relations:
+- relation: specialises
+  target: grp.permutations.count-by-cycle-type
+  reason: Part 2 is the count of permutations of a given cycle type for the type with k cycles of length 3 and n - 3k fixed points.
+- relation: same-idea-as
+  target: grp.permutations.involution-class-sizes
+  reason: Both compare the size of the class of the shortest cycles of a prime length with the sizes of the other classes of elements of that order, and both find a single coincidence, in degree 6.
+prerequisite_assessment:
+  assessor: Fable

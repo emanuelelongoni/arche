@@ -1,0 +1,61 @@
+id: grp.permutations.aut-of-sn.proof-three-cycles-by-class-size
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  *Idea.* Use the elements of order $3$ in place of those of order $2$. For $n \ne 6$ the class of $3$-cycles is the only class of elements of order $3$ of its size, so an automorphism preserves it, and an automorphism preserving the $3$-cycles is conjugation by a permutation.
+
+  This proof gives part 1 of the theorem. Parts 2 and 3 follow from part 1 as in [[grp.permutations.aut-of-sn.proof-transpositions-by-class-size]].
+
+  *Degrees up to 3.* For $n \le 2$ the only automorphism is the identity map, as in the other proof. For $n = 3$ every automorphism of $S_3$ is inner by [[grp.homs.aut-of-s3]].
+
+  *Degrees from 4, other than 6.* Let $\varphi \in \mathrm{Aut}(S_n)$ and let $D_1$ be the conjugacy class of $3$-cycles. By [[grp.homs.automorphisms-permute-classes]], $\varphi(D_1)$ is a conjugacy class of $S_n$ consisting of elements of order $3$, with $|D_1|$ elements. By parts 1 and 2 of [[grp.permutations.order-three-class-sizes]] it is the class $D_k$ of products of $k$ disjoint $3$-cycles for some $k$ with $1 \le k \le n/3$, and $|D_k| = |D_1|$. By part 3 of that theorem, $k \ge 2$ would force $n = 6$. So $k = 1$, and $\varphi$ carries every $3$-cycle to a $3$-cycle. (For $n = 4$ and $n = 5$ the count is not needed: $k = 1$ is the only value.)
+
+  By [[grp.permutations.automorphisms-preserving-three-cycles]] with $G = S_n$, which requires $n \ge 4$, there is $\sigma \in S_n$ with $\varphi(g) = \sigma g \sigma^{-1}$ for every $g \in S_n$. $\blacksquare$
+
+  *Where $n \ne 6$ is used.* Only in the sentence "$k \ge 2$ would force $n = 6$". In $S_6$ the classes $D_1$ and $D_2$ both have $40$ elements.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 787
+  last: 787
+proves: grp.permutations.aut-of-sn
+scope_review: reconciled
+references:
+- grp.permutations.aut-of-sn.proof-transpositions-by-class-size
+- grp.homs.aut-of-s3
+- grp.homs.automorphisms-permute-classes
+- grp.permutations.order-three-class-sizes
+- grp.permutations.automorphisms-preserving-three-cycles
+- tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: Supplies degree 3, where the theorem on automorphisms preserving 3-cycles is not available for S_n.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: An automorphism carries the class of 3-cycles onto a conjugacy class of elements of order 3 of the same size.
+- atom: grp.permutations.order-three-class-sizes
+  capability: apply
+  reason: Lists the classes of elements of order 3 with their sizes and shows that, outside degree 6, only the 3-cycles have n(n-1)(n-2)/3 elements.
+- atom: grp.permutations.automorphisms-preserving-three-cycles
+  capability: apply
+  reason: For n at least 4, an automorphism of S_n carrying 3-cycles to 3-cycles is conjugation by a permutation.
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: The order of an element and the size of its conjugacy class are preserved by the automorphism, so the class of $3$-cycles goes to a class with the same two numbers ([[tech.transport-structure-along-an-isomorphism]]).
+steps:
+- id: small-degrees
+  output: for n up to 3 every automorphism is inner
+- id: class-goes-to-class
+  output: the image of the class of 3-cycles is a class of elements of order 3 with n(n-1)(n-2)/3 elements
+  technique: tech.transport-structure-along-an-isomorphism
+- id: only-one-class
+  output: for n other than 6 that class is the class of 3-cycles
+  after:
+  - class-goes-to-class
+- id: inner
+  output: for n at least 4 and other than 6 the automorphism is conjugation by a permutation
+  after:
+  - only-one-class
+prerequisite_assessment:
+  assessor: Fable

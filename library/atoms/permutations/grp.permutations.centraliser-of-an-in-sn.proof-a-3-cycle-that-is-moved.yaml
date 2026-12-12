@@ -1,0 +1,26 @@
+id: grp.permutations.centraliser-of-an-in-sn.proof-a-3-cycle-that-is-moved
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  *Idea.* If $g$ moves a point $i$ to $j$, take a $3$-cycle that moves $j$ and fixes $i$. Its conjugate by $g$ fixes $j$, so it is a different permutation.
+
+  Let $n \ge 4$ and let $g \in S_n$ with $g \ne e$. Choose a point $i$ with $j = g(i) \ne i$. Since $n \ge 4$ there are two different points $k, l$, both different from $i$ and from $j$. Put $x = (j\,k\,l)$. It is a $3$-cycle, it fixes $i$, and it moves $j$ to $k$. Then
+
+  $$(g x g^{-1})(j) = g(x(i)) = g(i) = j , \qquad x(j) = k \ne j ,$$
+
+  so $g x g^{-1} \ne x$, and $g$ does not commute with the $3$-cycle $x$. This proves the first assertion.
+
+  A $3$-cycle is even ([[grp.permutations.sign-of-a-cycle]]), so every $3$-cycle lies in $A_n$. An element of $C_{S_n}(A_n)$ therefore commutes with every $3$-cycle and is $e$. Finally $Z(A_n) = A_n \cap C_{S_n}(A_n) = \lbrace e \rbrace$. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+proves: grp.permutations.centraliser-of-an-in-sn
+scope_review: reconciled
+references:
+- grp.permutations.sign-of-a-cycle
+requires:
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: A cycle of length 3 is even, so the 3-cycle chosen in the proof lies in A_n.
+prerequisite_assessment:
+  assessor: Fable

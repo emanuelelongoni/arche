@@ -12,3 +12,12 @@ source:
   last: 494
 references:
 - grp.linear.sylow-subgroups-of-sl2
+requires:
+- atom: grp.linear.sylow-subgroups-of-sl2
+  capability: read
+  reason: The claim is part 2 of that theorem with the general linear group in place of the special linear group.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The claim is about the Sylow subgroups for an odd prime.
+prerequisite_assessment:
+  assessor: Fable

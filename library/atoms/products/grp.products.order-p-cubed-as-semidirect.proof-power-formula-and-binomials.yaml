@@ -3,47 +3,59 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  *Idea.* Each group is built from an automorphism of order $p$ of an abelian group of order $p^2$. The $p$-th power of an element is computed by the power formula of a semidirect product; the sum that appears contains the factor $0 + 1 + \dots + (p - 1) = p(p-1)/2$, which is divisible by $p$ exactly when $p$ is odd.
+  **Proof: the $p$-th power in a semidirect product is a sum over the powers of the acting automorphism, and the sum contains $0 + 1 + \dots + (p - 1)$.**
 
-  *Part 1.* The map $\sigma$ is additive, and $(x, y) \mapsto (x - y, y)$ is its inverse, so $\sigma$ is an automorphism of $(\mathbb{Z}/p)^2$. By induction on $k \ge 0$, $\sigma^k(x, y) = (x + ky, y)$: the step is $\sigma(x + ky, y) = (x + (k+1)y, y)$. So $\sigma^k$ is the identity exactly when $ky = 0$ for all $y \in \mathbb{Z}/p$, that is, when $p$ divides $k$: the order of $\sigma$ is $p$. By part 2 of [[grp.homs.homs-from-cyclic]] there is a homomorphism $\varphi : \mathbb{Z}/p \to \operatorname{Aut}\big((\mathbb{Z}/p)^2\big)$ with $\varphi_k = \sigma^k$. The product rule of [[grp.products.semidirect-product]] reads
+  *Idea.* Each group is built from an automorphism of order $p$ of an abelian group of order $p^2$: a shear of $(\mathbb{Z}/p)^2$ for $B_p$, multiplication by $1 + p$ on $\mathbb{Z}/p^2$ for $A_p$. The $p$-th power of an element $(n, h)$ of a semidirect product has first coordinate $n + \varphi_h(n) + \dots + \varphi_h^{p-1}(n)$. For both groups this sum contains the factor $0 + 1 + \dots + (p - 1) = p(p-1)/2$, which is divisible by $p$ exactly when $p$ is odd. For odd $p$ the factor disappears and the two groups show different exponents; for $p = 2$ it does not, and both groups are dihedral.
+
+  *Notation.* Both normal factors are written additively. In a semidirect product $N \rtimes_\varphi H$ with $N$ written additively the product is $(n, h)(n', h') = (n + \varphi_h(n'),\ h + h')$ ([[grp.products.semidirect-product]]). An element of $B_p$ is $\big((x, y), k\big)$ with $x, y, k \in \mathbb{Z}/p$, and an element of $A_p$ is $(a, k)$ with $a \in \mathbb{Z}/p^2$ and $k \in \mathbb{Z}/p$. Where $k \in \mathbb{Z}/p$ multiplies an element of $\mathbb{Z}/p^2$, as in $(1 + kp)\,b$, any integer representing $k$ may be used, because two representatives differ by a multiple of $p$ and $p \cdot p = 0$ in $\mathbb{Z}/p^2$. The *exponent* of a finite group is the least common multiple of the orders of its elements (part 3 of [[grp.foundations.exponent-and-element-orders]]).
+
+  **Step 1 (part 1: the shear, and the group $B_p$).** The map $\sigma \colon (x, y) \mapsto (x + y, y)$ is additive, and $(x, y) \mapsto (x - y, y)$ is its inverse, so $\sigma$ is an automorphism of $(\mathbb{Z}/p)^2$. By induction on $k \ge 0$, $\sigma^k(x, y) = (x + ky, y)$: the step is $\sigma(x + ky, y) = (x + (k+1)y, y)$. So $\sigma^k$ is the identity exactly when $ky = 0$ for all $y \in \mathbb{Z}/p$, that is, when $p$ divides $k$: the order of $\sigma$ is $p$. By part 2 of [[grp.homs.homs-from-cyclic]] there is a homomorphism $\varphi \colon \mathbb{Z}/p \to \operatorname{Aut}\big((\mathbb{Z}/p)^2\big)$ with $\varphi_k = \sigma^k$. The product rule reads
 
   $$\big((x, y), k\big)\big((x', y'), l\big) = \big((x, y) + \sigma^k(x', y'),\ k + l\big) = \big((x + x' + k y',\ y + y'),\ k + l\big) .$$
 
-  It is a group with $p^2 \cdot p$ elements ([[grp.products.semidirect-product-is-a-group]]). The action is not trivial, since $\sigma \ne \mathrm{id}$, so the group is not abelian ([[grp.products.semidirect-abelian-iff]]).
+  This is a group with $p^2 \cdot p$ elements ([[grp.products.semidirect-product-is-a-group]]). The action is not trivial, since $\sigma \ne \mathrm{id}$, so the group is not abelian ([[grp.products.semidirect-abelian-iff]]).
 
-  The map $\Theta : \big((x, y), k\big) \mapsto U(k, y, x)$ is a bijection from $B_p$ to $H_p$, because $(a, b, c) \mapsto U(a, b, c)$ is a bijection from $\mathbb{F}_p^3$ to $H_p$. By the product rule (H1) of [[grp.zoo.heisenberg-p]],
+  **Step 2 (part 1: $B_p$ is the Heisenberg group).** The map $\Theta \colon \big((x, y), k\big) \mapsto U(k, y, x)$ is a bijection from $B_p$ to $H_p$, because $(a, b, c) \mapsto U(a, b, c)$ is a bijection from $\mathbb{F}_p^3$ to $H_p$. By the product rule (H1) of [[grp.zoo.heisenberg-p]],
 
   $$U(k, y, x)\, U(l, y', x') = U(k + l,\ y + y',\ x + x' + k y'),$$
 
-  which is $\Theta$ of the product displayed above. So $\Theta$ is an isomorphism.
+  which is $\Theta$ of the product displayed in Step 1. So $\Theta$ is an isomorphism.
 
-  *Part 2.* By induction on $k \ge 0$, $(1 + p)^k \equiv 1 + kp \pmod{p^2}$: the step is $(1 + kp)(1 + p) = 1 + (k+1)p + kp^2$. So $(1 + p)^p \equiv 1 + p^2 \equiv 1 \pmod{p^2}$, and $(1 + p)^k \equiv 1 \pmod{p^2}$ exactly when $p$ divides $k$. In particular $1 + p$ is a unit modulo $p^2$, with $\gcd(1 + p, p^2) = 1$ and $(1 + p)^p \equiv 1$, so $C_{p^2} \rtimes_{1+p} C_p$ is defined in [[grp.products.semidirect-product]], with product $(a, k)(b, l) = (a + (1 + p)^k b,\ k + l) = (a + (1 + kp) b,\ k + l)$. It is a group with $p^2 \cdot p$ elements ([[grp.products.semidirect-product-is-a-group]]). The acting generator acts by multiplication by $1 + p \not\equiv 1 \pmod{p^2}$, so the action is not trivial and the group is not abelian ([[grp.products.semidirect-abelian-iff]]).
+  **Step 3 (part 2: multiplication by $1 + p$, and the group $A_p$).** By induction on $k \ge 0$, $(1 + p)^k \equiv 1 + kp \pmod{p^2}$: the step is $(1 + kp)(1 + p) = 1 + (k+1)p + kp^2$. So $(1 + p)^p \equiv 1 + p^2 \equiv 1 \pmod{p^2}$, and $(1 + p)^k \equiv 1 \pmod{p^2}$ exactly when $p$ divides $k$. In particular $1 + p$ is a unit modulo $p^2$ with $(1 + p)^p \equiv 1$, and multiplication by it is an automorphism of $\mathbb{Z}/p^2$ of order $p$. So $C_{p^2} \rtimes_{1+p} C_p$ is defined in [[grp.products.semidirect-product]], with product $(a, k)(b, l) = (a + (1 + p)^k b,\ k + l) = (a + (1 + kp) b,\ k + l)$. It is a group with $p^2 \cdot p$ elements ([[grp.products.semidirect-product-is-a-group]]). The acting generator acts by multiplication by $1 + p \not\equiv 1 \pmod{p^2}$, so the action is not trivial and the group is not abelian ([[grp.products.semidirect-abelian-iff]]).
 
-  Since $(a, 0)(b, 0) = (a + b, 0)$, the powers of $(1, 0)$ are $(1, 0)^m = (m, 0)$, and $(1, 0)$ has order $p^2$. By [[grp.cosets.order-of-element-divides]] the order of every element of $A_p$ divides $p^3$. No element has order $p^3$: it would generate $A_p$, which would then be cyclic, hence abelian ([[grp.foundations.cyclic-is-abelian]]). So every element has order dividing $p^2$, and one has order $p^2$. The exponent of a finite group is the least common multiple of the orders of its elements (part 3 of [[grp.foundations.exponent-and-element-orders]]), so the exponent of $A_p$ is $p^2$.
+  **Step 4 (part 2: the exponent of $A_p$ is $p^2$).** Since $(a, 0)(b, 0) = (a + b, 0)$, the powers of $(1, 0)$ are $(1, 0)^m = (m, 0)$, and $(1, 0)$ has order $p^2$. By [[grp.cosets.order-of-element-divides]] the order of every element of $A_p$ divides $p^3$. No element has order $p^3$: it would generate $A_p$, which would then be cyclic, hence abelian ([[grp.foundations.cyclic-is-abelian]]), contrary to Step 3. So every element has order dividing $p^2$, and one has order $p^2$: the exponent of $A_p$ is $p^2$.
 
-  *Part 3.* Let $p$ be odd. By [[grp.products.semidirect-inverse-and-powers]], written additively in the normal factor,
+  **Step 5 (the core step, part 3: $p$-th powers for odd $p$).** First the power formula of [[grp.products.semidirect-inverse-and-powers]], written additively in the normal factor: for $m \ge 1$,
 
-  $$(n, h)^p = \big(n + \varphi_h(n) + \varphi_{h}^{2}(n) + \dots + \varphi_{h}^{p-1}(n),\ ph\big),$$
+  $$(n, h)^m = \big(n + \varphi_h(n) + \varphi_h^{2}(n) + \dots + \varphi_h^{m-1}(n),\ mh\big) .$$
 
-  and $ph = 0$ in $\mathbb{Z}/p$. In $B_p$, with $n = (x, y)$ and $h = k$, $\varphi_h^{\,i}(n) = \sigma^{ik}(x, y) = (x + iky,\ y)$, and the sum is
+  It follows from the product rule by induction on $m$: if $(n, h)^m = (S_m, mh)$, then $(n, h)^{m+1} = (n, h)(S_m, mh) = (n + \varphi_h(S_m),\ (m + 1)h)$, and $\varphi_h(S_m) = \varphi_h(n) + \dots + \varphi_h^{m}(n)$ because $\varphi_h$ is additive. Take $m = p$; the second coordinate is $ph = 0$ in $\mathbb{Z}/p$.
 
-  $$\Big(px + ky\,\big(0 + 1 + \dots + (p-1)\big),\ py\Big) = \Big(ky \cdot \tfrac{p(p-1)}{2},\ 0\Big) = (0, 0),$$
+  *In $B_p$.* Take $n = (x, y)$ and $h = k$. By Step 1, $\varphi_h^{\,i}(n) = \sigma^{ik}(x, y) = (x + iky,\ y)$. Adding these for $i = 0, 1, \dots, p - 1$ gives
 
-  because $(p-1)/2$ is an integer, so $p$ divides $p(p-1)/2$. So $g^p = e$ for every $g \in B_p$. So the order of every element divides $p$ ([[grp.foundations.exponent-divisibility-criterion]]). As $B_p$ is not trivial, some element is not the identity, and its order divides $p$ and is not $1$, so it is $p$; the least common multiple of the element orders, which is the exponent of $B_p$, is $p$.
+  $$\Big(px + ky\,\big(0 + 1 + \dots + (p-1)\big),\ py\Big) = \Big(ky \cdot \tfrac{p(p-1)}{2},\ 0\Big) \quad \text{in } (\mathbb{Z}/p)^2 .$$
 
-  In $A_p$, with $n = a$ and $h = k$, $\varphi_h^{\,i}(n) = (1 + p)^{ik} a = (1 + ikp)\,a$ by part 2, and the sum is
+  Now let $p$ be odd. Then $(p-1)/2$ is an integer, so $p(p-1)/2 = p \cdot \frac{p-1}{2}$ is a multiple of $p$, and the sum is $(0, 0)$. So $g^p = e$ for every $g \in B_p$. Hence the order of every element divides $p$ ([[grp.foundations.exponent-divisibility-criterion]]). As $B_p$ is not trivial, some element is not the identity, and its order divides the prime $p$ and is not $1$, so it is $p$. So the exponent of $B_p$ is $p$.
 
-  $$pa + kp \cdot \tfrac{p(p-1)}{2} \cdot a = pa \quad \text{in } \mathbb{Z}/p^2,$$
+  *In $A_p$.* Take $n = a$ and $h = k$. By Step 3, $\varphi_h^{\,i}(n) = (1 + p)^{ik} a = (1 + ikp)\,a$. Adding these for $i = 0, 1, \dots, p - 1$ gives
 
-  because $p^2$ divides $p \cdot p(p-1)/2$. So $(a, k)^p = (pa, 0)$, which is the identity exactly when $p$ divides $a$. There are $p$ residues $a$ modulo $p^2$ divisible by $p$ and $p$ values of $k$, so $p^2$ elements satisfy $g^p = e$; removing the identity leaves $p^2 - 1$ elements, each of order dividing the prime $p$ ([[grp.foundations.exponent-divisibility-criterion]]) and not $1$, so of order $p$. Every other element has order dividing $p^2$ by part 2 and not dividing $p$, so it has order $p^2$; there are $p^3 - p^2$ of them. An isomorphism preserves the orders of elements ([[grp.homs.isomorphism-invariants]]); $A_p$ has an element of order $p^2$ and $B_p$ has none, so they are not isomorphic.
+  $$pa + kp \cdot \tfrac{p(p-1)}{2} \cdot a = pa \quad \text{in } \mathbb{Z}/p^2 ,$$
 
-  *Part 4.* Let $p = 2$. In $A_2 = \mathbb{Z}/4 \rtimes \mathbb{Z}/2$ the multiplier is $1 + 2 = 3 \equiv -1 \pmod 4$, so $A_2$ is $C_4 \rtimes_{-1} C_2$, which is isomorphic to $D_4$ by part 3 of [[grp.products.dihedral-as-semidirect]] with $n = 4$.
+  because for odd $p$ the number $p \cdot p(p-1)/2 = p^2 \cdot \frac{p-1}{2}$ is a multiple of $p^2$. So $(a, k)^p = (pa, 0)$.
 
-  In $B_2$ put $u = \big((0, 1), 1\big)$ and $v = \big((0, 0), 1\big)$. By the product rule, $u^2 = \big((0 + 0 + 1 \cdot 1,\ 1 + 1),\ 1 + 1\big) = \big((1, 0), 0\big)$, which is not the identity, and $u^4 = (u^2)^2 = \big((1 + 1, 0), 0\big) = e$. So $u$ has order $4$, and $\langle u \rangle = \lbrace e,\ u,\ u^2,\ u^3 \rbrace$ with $u^3 = u^2 u = \big((1, 0), 0\big)\big((0, 1), 1\big) = \big((1, 1), 1\big)$. The element $v$ is none of these four, and $v^2 = \big((0, 0), 0\big) = e$. By part 1, $B_2$ has order $8$ and is not abelian. By [[grp.zoo.d4-recognition]], in the form with "$G$ is not abelian" in place of the conjugation relation, $B_2 \cong D_4$.
+  For $p = 2$ the same sums are $ky \cdot 1$ and $2a + 2k \cdot 1 \cdot a$, and the term with $0 + 1 = 1$ does not vanish. This is the one place where the parity of $p$ matters.
 
-  $D_4$ has order $8$, has an element of order $4$ and is not cyclic; so, as in part 2, its exponent is $4$. $\blacksquare$
+  **Step 6 (part 3: the orders in $A_p$, and $A_p \not\cong B_p$).** Let $p$ be odd. By Step 5, $(a, k)^p = (pa, 0)$, which is the identity exactly when $pa = 0$ in $\mathbb{Z}/p^2$, that is, when $p$ divides $a$. There are $p$ residues $a$ modulo $p^2$ divisible by $p$ and $p$ values of $k$, so $p^2$ elements satisfy $g^p = e$; removing the identity leaves $p^2 - 1$ elements, each of order dividing the prime $p$ ([[grp.foundations.exponent-divisibility-criterion]]) and not $1$, so of order $p$. Every other element has order dividing $p^2$ by Step 4 and not dividing $p$, so it has order $p^2$; there are $p^3 - p^2$ of them. An isomorphism preserves the orders of elements ([[grp.homs.isomorphism-invariants]]); $A_p$ has an element of order $p^2$ and $B_p$ has none by Step 5, so they are not isomorphic.
 
-  *The remarks after the theorem.* The only step that needs $p$ odd is the divisibility of $p(p-1)/2$ by $p$. For $p = 2$ it fails, $2 \cdot 1 / 2 = 1$, and the element $u$ of part 4 is an element of $B_2$ whose square is not the identity.
+  **Step 7 (part 4: $p = 2$).** In $A_2 = \mathbb{Z}/4 \rtimes \mathbb{Z}/2$ the multiplier is $1 + 2 = 3 \equiv -1 \pmod 4$, so $A_2$ is $C_4 \rtimes_{-1} C_2$, which is isomorphic to $D_4$ by part 3 of [[grp.products.dihedral-as-semidirect]] with $n = 4$.
+
+  In $B_2$ put $u = \big((0, 1), 1\big)$ and $v = \big((0, 0), 1\big)$. By the product rule, $u^2 = \big((0 + 0 + 1 \cdot 1,\ 1 + 1),\ 1 + 1\big) = \big((1, 0), 0\big)$, which is not the identity, and $u^4 = (u^2)^2 = \big((1 + 1, 0), 0\big) = e$. So $u$ has order $4$, and $\langle u \rangle = \lbrace e,\ u,\ u^2,\ u^3 \rbrace$ with $u^3 = u^2 u = \big((1, 0), 0\big)\big((0, 1), 1\big) = \big((1, 1), 1\big)$. The element $v$ is none of these four, and $v^2 = \big((0, 0), 0\big) = e$. By Step 1, $B_2$ has order $8$ and is not abelian. By [[grp.zoo.d4-recognition]], in the form with "$G$ is not abelian" in place of the conjugation relation, $B_2 \cong D_4$.
+
+  $D_4$ has order $8$, has an element of order $4$ and is not cyclic; so, as in Step 4, its exponent is $4$, and so is the exponent of $A_2$ and of $B_2$. $\blacksquare$
+
+  *The remarks after the theorem.* The only step that needs $p$ odd is the divisibility of $p(p-1)/2$ by $p$ in Step 5. For $p = 2$ it fails, $2 \cdot 1 / 2 = 1$, and the element $u$ of Step 7 is an element of $B_2$ whose square is not the identity.
+
+  *Where each hypothesis is used.* That $p$ is prime is used in Steps 1 and 3 for the orders of the two automorphisms (in $\mathbb{Z}/p$, $ky = 0$ for all $y$ only if $p \mid k$), and in Steps 5 and 6 to pass from "the order divides $p$ and is not $1$" to "the order is $p$". That $p$ is odd is used in Step 5 only, and Step 6 depends on it through Step 5. Steps 1 to 4 hold for every prime, and Step 7 is the case $p = 2$.
 source:
   path: library/migration/source/blueprint/grp.products.yaml
   first: 630
@@ -109,6 +121,52 @@ requires:
 - atom: grp.zoo.d4-recognition
   capability: apply
   reason: Recognises the first construction at p = 2 as the dihedral group from an element of order 4, an involution outside the subgroup it generates, and non-commutativity.
+steps:
+- id: shear
+  inputs:
+  - a homomorphism out of the cyclic group Z/p may send the generator to any element whose order divides p
+  - a semidirect product is a group whose order is the product of the orders of the factors, and it is abelian only if the action is trivial
+  output: 'Part 1: the shear σ has order p with σ^k(x, y) = (x + ky, y), and B_p is a non-abelian group of order p³ with the stated product.'
+  technique: tech.build-a-semidirect-product
+- id: heisenberg
+  inputs:
+  - the product rule (H1) of the Heisenberg group
+  output: ((x, y), k) ↦ U(k, y, x) is an isomorphism from B_p onto the Heisenberg group.
+  after:
+  - shear
+- id: multiplier
+  output: 'Part 2: (1 + p)^k ≡ 1 + kp modulo p², multiplication by 1 + p is an automorphism of Z/p² of order p, and A_p is a non-abelian group of order p³ with the stated product.'
+- id: exponent-of-a
+  inputs:
+  - the order of an element divides the order of the group
+  - a cyclic group is abelian
+  output: (1, 0) has order p² in A_p, no element has order p³, and the exponent of A_p is p².
+  after:
+  - multiplier
+- id: power-sum
+  inputs:
+  - 'the power formula (n, h)^m = (n + φ_h(n) + … + φ_h^(m−1)(n), mh) of a semidirect product'
+  - p divides p(p − 1)/2 when p is odd
+  output: 'Core step, part 3: for odd p, g^p = e for every g in B_p, so B_p has exponent p; and (a, k)^p = (pa, 0) in A_p.'
+  after:
+  - shear
+  - multiplier
+- id: orders-in-a
+  inputs:
+  - isomorphic groups have elements of the same orders
+  output: For odd p, A_p has p² − 1 elements of order p and p³ − p² of order p², and A_p is not isomorphic to B_p.
+  after:
+  - exponent-of-a
+  - power-sum
+  technique: tech.distinguish-by-an-invariant
+- id: p-two
+  inputs:
+  - C_4 with the inverting action of C_2 is the dihedral group of order 8
+  - a non-abelian group of order 8 with an element of order 4 and an involution outside the subgroup it generates is dihedral
+  output: 'Part 4: A_2 and B_2 are both isomorphic to D_4, of exponent 4.'
+  after:
+  - shear
+  - multiplier
 prerequisite_assessment:
   assessor: Fable
 techniques:

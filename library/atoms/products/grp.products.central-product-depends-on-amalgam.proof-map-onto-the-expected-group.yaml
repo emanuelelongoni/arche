@@ -21,7 +21,7 @@ body: |-
 
   $$D_\theta = \lbrace (e, e),\ (a^2, (b^2)^{-1}) \rbrace = \lbrace (e, e),\ (a^2, b^2) \rbrace .$$
 
-  We want a homomorphism out of $\langle a \rangle \times \langle b \rangle$ that kills $(a^2, b^2)$ and nothing else except the identity. The simplest way to kill $(a^2, b^2)$ is to send both $(a, e)$ and $(e, b)$ to one element $x$ of order $4$, so that $(a^2, b^2) \mapsto x^2 x^2 = e$. That map alone, $(a^m, b^n) \mapsto x^{m+n}$, has a kernel of order $4$, too big; a second coordinate recording $n$ modulo $2$ cuts it down. So let $\langle x \rangle$ be cyclic of order $4$ and $\langle y \rangle$ cyclic of order $2$, and define
+  We want a homomorphism out of $\langle a \rangle \times \langle b \rangle$ that kills $(a^2, b^2)$ and nothing else except the identity. The simplest way to kill $(a^2, b^2)$ is to send both $(a, e)$ and $(e, b)$ to one element $x$ of order $4$, so that $(a^2, b^2) \mapsto x^2 x^2 = e$. That map alone, $(a^m, b^n) \mapsto x^{m+n}$, has a kernel of order $4$ (for each $n$ exactly one $m$, namely $m \equiv -n$, gives $x^{m+n} = e$), too big; a second coordinate recording $n$ modulo $2$ cuts it down. So let $\langle x \rangle$ be cyclic of order $4$ and $\langle y \rangle$ cyclic of order $2$, and define
 
   $$f : \langle a \rangle \times \langle b \rangle \to \langle x \rangle \times \langle y \rangle, \qquad f(a^m, b^n) = (x^{m + n},\ y^{n}) .$$
 
@@ -89,3 +89,7 @@ requires:
   reason: Groups of different orders are not isomorphic.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Products/CentralProductAmalgam.lean
+  declaration: Arche.Lessons.Products.CentralProductAmalgam.mapOntoTheExpectedGroup
+  scope: Formalises all five named steps in order, for two additive copies of ZMod 4. list-the-data - listTheData and fourDistinct classify the four triples from the uniqueness of the subgroup of each order in a cyclic group, a generator, homFromCyclic and signs, without enumerating the group. trivial-amalgam - trivialAmalgam uses the identity map. amalgam-of-order-two - sumKernel is the kernel of the sum map alone, of order 4, and amalgamOfOrderTwo proves that the map sending (m, n) to (m + n, n mod 2) is onto, from the two generator lifts, with kernel exactly D. whole-groups - wholeGroups treats the identity and the negation with the maps sending (m, n) to eps m + n. Each quotient is then identified by conclude, which is the first isomorphism theorem. distinct-orders - distinctOrders uses that an isomorphism preserves the number of elements. No step is left out.

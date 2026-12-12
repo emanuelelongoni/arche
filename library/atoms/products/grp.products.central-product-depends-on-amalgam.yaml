@@ -32,7 +32,14 @@ requires:
   reason: Names the cyclic groups of orders 4 and 2 that appear as factors and as answers.
 prerequisite_assessment:
   assessor: Fable
+evidence_assessment:
+  value: certified
+  assessor: Astra
+lean:
+  path: lean/Arche/Lessons/Products/CentralProductAmalgam.lean
+  declaration: Arche.Lessons.Products.CentralProductAmalgam.centralProductDependsOnAmalgam
+  scope: For two additive copies of ZMod 4, with m and n standing for a^m and b^n. A datum is a pair of arbitrary additive subgroups with an additive isomorphism between them, and D is the set of pairs (x, -theta(x)), the subgroup D_theta in additive notation. Proves that the four listed data are all the data and are distinct, identifies the four subgroups D, gives isomorphisms of the quotients with ZMod 4 x ZMod 4, ZMod 4 x ZMod 2 and ZMod 4 (for both isomorphisms in case 3) with the orders 16, 8, 4, 4, and that no two of the three target groups are isomorphic. The transport to arbitrary cyclic groups of order 4, the general order formula of a central product and the closing remark on the exercise with C_2 x D_4 are outside this declaration.
 relations:
 - relation: illuminates
   target: grp.pgroups.central-product
-  reason: Shows on the smallest instance why the definition carries the two central subgroups and the isomorphism between them as data.
+  reason: Shows on a small instance, the first with three different amalgams, why the definition carries the two central subgroups and the isomorphism between them as data.

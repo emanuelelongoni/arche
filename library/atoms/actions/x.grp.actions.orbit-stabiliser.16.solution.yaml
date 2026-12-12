@@ -33,6 +33,38 @@ references:
 - grp.pgroups.order-p-squared
 - tech.let-the-group-act
 - tech.orbit-sizes-divide-the-order
+steps:
+- id: act
+  inputs:
+  - a finite group G of order n, with no set given
+  output: G acts on itself by conjugation. The orbits are the conjugacy classes and the stabiliser of
+    x is C_G(x).
+  technique: tech.let-the-group-act
+- id: sizes
+  inputs:
+  - the finite orbit–stabiliser count
+  output: The class of e is {e}. The class of x ≠ e has n/|C_G(x)| elements, and |C_G(x)| ≥ 2.
+  after:
+  - act
+- id: two-classes
+  inputs:
+  - the classes partition G
+  output: With two classes, n − 1 divides n, so n = 2.
+  after:
+  - sizes
+  technique: tech.orbit-sizes-divide-the-order
+- id: three-classes
+  inputs:
+  - the classes partition G
+  output: With three classes, 1 = 1/n + 1/a + 1/b with n ≥ a ≥ b ≥ 2 and a, b dividing n, so n is 3, 4
+    or 6.
+  after:
+  - sizes
+  technique: tech.orbit-sizes-divide-the-order
+- id: identify
+  output: Among the groups of order 3, 4 and 6, exactly C₃ and S₃ have three classes.
+  after:
+  - three-classes
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]], [[tech.orbit-sizes-divide-the-order]].'

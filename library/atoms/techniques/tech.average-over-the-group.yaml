@@ -11,6 +11,14 @@ body: |-
   A transversal need not be preserved by translation. The transfer accounts for changes of representatives
   and uses an unnormalised product in the abelianisation. See
   [[grp.extensions.transfer-homomorphism-and-transversal-independence]].
+
+  A worked multiplicative occurrence is [[x.grp.products.internal-semidirect-product.21.solution]]. The
+  input is the identity $d(hh') = d(h)\,\varphi_h(d(h'))$ in an abelian normal subgroup $N$, which
+  compares a complement of $N$ with a given complement $H$. Multiplying it over all $h' \in H$ reindexes
+  the left side and gives $d(h)^{|H|} = u\,\varphi_h(u)^{-1}$, where $u$ is the product of the values of
+  $d$. Because $|H|$ is coprime to $|N|$, the power map $n \mapsto n^{|H|}$ of $N$ is invertible, and
+  the output is $d(h) = v\,\varphi_h(v)^{-1}$ with $v^{|H|} = u$: the complement is the conjugate of $H$
+  by $v$.
 source:
   path: lessons/techniques/registry.yaml
 details:
@@ -28,6 +36,7 @@ details:
   - grp.extensions.transfer
   - grp.solvable.schur-zassenhaus
   - grp.abelian.dual-group
+  - x.grp.products.internal-semidirect-product.21.solution
   near:
   - tech.bezout-on-exponents
   - tech.count-orbits-by-averaging
@@ -40,6 +49,7 @@ requires:
   reason: Explains why acting by a group element reindexes the terms of a finite group average.
 references:
 - grp.extensions.transfer-homomorphism-and-transversal-independence
+- x.grp.products.internal-semidirect-product.21.solution
 relations:
 - relation: catalogue-instance
   target: grp.abelian.dual-group
@@ -53,6 +63,10 @@ relations:
 - relation: catalogue-instance
   target: grp.solvable.schur-zassenhaus
   reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: x.grp.products.internal-semidirect-product.21.solution
+  reason: Step average multiplies the identity d(hh′) = d(h) φ_h(d(h′)) over all h′ in H and, since |H|
+    is coprime to |N|, divides out the exponent |H|.
 - relation: confusable-with
   target: tech.bezout-on-exponents
   reason: The technique catalogue identifies these moves as easily confused.

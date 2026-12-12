@@ -3,33 +3,69 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  *Idea.* List the subgroups of a cyclic group of order $4$ and the isomorphisms between them. For each choice write a homomorphism from $\langle a \rangle \times \langle b \rangle$ onto the expected group whose kernel is $D_\theta$, and apply the first isomorphism theorem.
+  *Idea.* First list every possible choice of amalgamated subgroups and identification: a cyclic group of order $4$ has only three subgroups, so there are few. Then, for each choice, write down a homomorphism from $\langle a \rangle \times \langle b \rangle$ onto the group we expect, check that its kernel is exactly the subgroup $D_\theta$ divided out, and apply the first isomorphism theorem. No coset has to be multiplied.
 
-  *The possible data.* A cyclic group of order $4$ has exactly three subgroups, one of each order $1$, $2$, $4$ ([[grp.zoo.cn-subgroup-lattice]]): in $\langle a \rangle$ they are $\lbrace e \rbrace$, $\lbrace e, a^2 \rbrace$ and $\langle a \rangle$. An isomorphism $\theta : A \to B$ needs $|A| = |B|$. Between trivial groups there is one map. Between $\lbrace e, a^2 \rbrace$ and $\lbrace e, b^2 \rbrace$ there is one isomorphism, $a^2 \mapsto b^2$. An isomorphism $\langle a \rangle \to \langle b \rangle$ is determined by the image of $a$, which must have order $4$, so it is $b$ or $b^{-1}$; both choices do give isomorphisms, $a^m \mapsto b^{m}$ and $a^m \mapsto b^{-m}$ ([[grp.homs.homs-from-cyclic]], part 2). So the list in the statement is complete.
+  *Notation.* Every element of $\langle a \rangle \times \langle b \rangle$ is $(a^m, b^n)$, where $m$ and $n$ are integers determined modulo $4$, and $(a^m, b^n)(a^{m'}, b^{n'}) = (a^{m + m'}, b^{n + n'})$. For an isomorphism $\theta : A \to B$ between subgroups, $D_\theta = \lbrace (x, \theta(x)^{-1}) : x \in A \rbrace$.
 
-  Throughout, an element of $\langle a \rangle \times \langle b \rangle$ is $(a^m, b^n)$ with $m$ and $n$ determined modulo $4$.
+  **Step 1: the possible data.** A cyclic group of order $4$ has exactly one subgroup of each order $1$, $2$ and $4$, and no others ([[grp.zoo.cn-subgroup-lattice]], part 2). In $\langle a \rangle$ they are $\lbrace e \rbrace$, $\lbrace e, a^2 \rbrace$ and $\langle a \rangle$, and likewise in $\langle b \rangle$. An isomorphism $\theta : A \to B$ is a bijection, so $|A| = |B|$, and there are three possibilities.
 
-  *Case 1.* $D_\theta = \lbrace (e, \theta(e)^{-1}) \rbrace = \lbrace (e, e) \rbrace$, and the quotient by the trivial subgroup is isomorphic to $\langle a \rangle \times \langle b \rangle = C_4 \times C_4$, of order $16$.
+  - $|A| = 1$. There is one map between trivial groups.
+  - $|A| = 2$. An isomorphism $\lbrace e, a^2 \rbrace \to \lbrace e, b^2 \rbrace$ sends $e$ to $e$, so it sends $a^2$ to $b^2$: one isomorphism.
+  - $|A| = 4$. A homomorphism $\langle a \rangle \to \langle b \rangle$ is determined by the image $b^j$ of $a$, and every $j$ gives one, $a^m \mapsto b^{jm}$ ([[grp.homs.homs-from-cyclic]], part 2, since $(b^j)^4 = e$). It is a bijection exactly when $b^j$ generates $\langle b \rangle$, that is, when $b^j$ has order $4$: $j = 1$ or $j = 3$, so $\theta(a) = b$ or $\theta(a) = b^{-1}$. Two isomorphisms.
 
-  *Case 2.* $D_\theta = \lbrace (e, e), (a^2, (b^2)^{-1}) \rbrace = \lbrace (e, e), (a^2, b^2) \rbrace$, because $b^2$ is its own inverse. Let $\langle x \rangle$ be cyclic of order $4$ and $\langle y \rangle$ cyclic of order $2$, and define
+  So the data are exactly the four of the statement: one in case 1, one in case 2, two in case 3.
+
+  **Step 2: case 1, trivial amalgam.** $D_\theta = \lbrace (e, \theta(e)^{-1}) \rbrace = \lbrace (e, e) \rbrace$. The quotient of a group by its trivial subgroup is isomorphic to the group: the identity map of $\langle a \rangle \times \langle b \rangle$ is onto with trivial kernel ([[grp.homs.first-isomorphism]]). So the central product is $C_4 \times C_4$, of order $16$.
+
+  **Step 3 (the core step): case 2, the subgroups of order $2$.** Here $\theta(a^2) = b^2$, and $b^2$ is its own inverse, so
+
+  $$D_\theta = \lbrace (e, e),\ (a^2, (b^2)^{-1}) \rbrace = \lbrace (e, e),\ (a^2, b^2) \rbrace .$$
+
+  We want a homomorphism out of $\langle a \rangle \times \langle b \rangle$ that kills $(a^2, b^2)$ and nothing else except the identity. The simplest way to kill $(a^2, b^2)$ is to send both $(a, e)$ and $(e, b)$ to one element $x$ of order $4$, so that $(a^2, b^2) \mapsto x^2 x^2 = e$. That map alone, $(a^m, b^n) \mapsto x^{m+n}$, has a kernel of order $4$, too big; a second coordinate recording $n$ modulo $2$ cuts it down. So let $\langle x \rangle$ be cyclic of order $4$ and $\langle y \rangle$ cyclic of order $2$, and define
 
   $$f : \langle a \rangle \times \langle b \rangle \to \langle x \rangle \times \langle y \rangle, \qquad f(a^m, b^n) = (x^{m + n},\ y^{n}) .$$
 
-  It is well defined, because changing $m$ or $n$ by a multiple of $4$ changes neither $x^{m+n}$ nor $y^n$. It is a homomorphism, because exponents add. It is onto: $f(a, e) = (x, e)$ and $f(a^{-1}, b) = (e, y)$. Its kernel consists of the $(a^m, b^n)$ with $n$ even and $m + n \equiv 0 \pmod 4$, that is, $(m, n) \equiv (0, 0)$ or $(2, 2)$: the kernel is $D_\theta$. By [[grp.homs.first-isomorphism]] the central product is isomorphic to $\langle x \rangle \times \langle y \rangle = C_4 \times C_2$, of order $8$.
+  - *Well defined.* Changing $m$ or $n$ by a multiple of $4$ changes $m + n$ by a multiple of $4$ and $n$ by an even number, so neither $x^{m+n}$ nor $y^n$ changes.
+  - *Homomorphism.* $f\bigl((a^m, b^n)(a^{m'}, b^{n'})\bigr) = (x^{m + m' + n + n'},\ y^{n + n'}) = f(a^m, b^n)\, f(a^{m'}, b^{n'})$.
+  - *Onto.* $f(a, e) = (x, e)$ and $f(a^{-1}, b) = (x^{0}, y) = (e, y)$, and $(x, e)$, $(e, y)$ generate $\langle x \rangle \times \langle y \rangle$.
+  - *Kernel.* $f(a^m, b^n) = (e, e)$ exactly when $n$ is even and $m + n \equiv 0 \pmod 4$. For $n \equiv 0$ this forces $m \equiv 0$; for $n \equiv 2$ it forces $m \equiv 2$. So the kernel is $\lbrace (e, e), (a^2, b^2) \rbrace = D_\theta$.
 
-  *Case 3.* Write $\theta(a) = b^{\varepsilon}$ with $\varepsilon = 1$ or $-1$. Then $\theta(a^m)^{-1} = b^{-\varepsilon m}$ and $D_\theta = \lbrace (a^m, b^{-\varepsilon m}) : m \text{ modulo } 4 \rbrace$. Let $\langle g \rangle$ be cyclic of order $4$ and define
+  By [[grp.homs.first-isomorphism]], $(\langle a \rangle \times \langle b \rangle)/D_\theta \cong \langle x \rangle \times \langle y \rangle = C_4 \times C_2$, of order $8$.
+
+  **Step 4: case 3, the whole groups.** Write $\theta(a) = b^{\varepsilon}$ with $\varepsilon = 1$ or $\varepsilon = -1$. Then $\theta(a^m) = b^{\varepsilon m}$, so $\theta(a^m)^{-1} = b^{-\varepsilon m}$ and
+
+  $$D_\theta = \lbrace (a^m, b^{-\varepsilon m}) : m \text{ modulo } 4 \rbrace ,$$
+
+  which is $\lbrace (a^m, b^{-m}) \rbrace$ for $\varepsilon = 1$ and $\lbrace (a^m, b^{m}) \rbrace$ for $\varepsilon = -1$, as in the statement. Let $\langle g \rangle$ be cyclic of order $4$ and define
 
   $$f_\varepsilon : \langle a \rangle \times \langle b \rangle \to \langle g \rangle, \qquad f_\varepsilon(a^m, b^n) = g^{\varepsilon m + n} .$$
 
-  It is well defined and a homomorphism for the same reasons, and onto since $f_\varepsilon(e, b) = g$. Its kernel consists of the $(a^m, b^n)$ with $n \equiv -\varepsilon m \pmod 4$, which is $D_\theta$. So the central product is isomorphic to $\langle g \rangle = C_4$, for both isomorphisms $\theta$.
+  It is well defined, since changing $m$ or $n$ by a multiple of $4$ changes $\varepsilon m + n$ by a multiple of $4$; a homomorphism, since $\varepsilon(m + m') + (n + n') = (\varepsilon m + n) + (\varepsilon m' + n')$; and onto, since $f_\varepsilon(e, b) = g$. Its kernel is the set of $(a^m, b^n)$ with $n \equiv -\varepsilon m \pmod 4$, which is $D_\theta$. By the first isomorphism theorem the central product is isomorphic to $\langle g \rangle = C_4$, of order $4$, for both isomorphisms $\theta$.
 
-  *Distinct.* The three groups have orders $16$, $8$ and $4$, and isomorphic groups have the same order ([[grp.homs.isomorphism-invariants]], part 1). $\blacksquare$
+  **Step 5: the three groups differ.** Their orders are $16$, $8$ and $4$, and isomorphic groups have the same number of elements ([[grp.homs.isomorphism-invariants]], part 1). $\blacksquare$
+
+  *Where each hypothesis was used.* That the two groups are cyclic of order $4$ gives the short list of Step 1 and the coordinates $(a^m, b^n)$ with exponents modulo $4$, on which every map is defined. The definition of $D_\theta$, with its inverse, gives the three kernels to be matched; the inverse is invisible in case 2, where $b^2$ is its own inverse, and visible in case 3.
 source:
   path: library/migration/source/blueprint/grp.products.yaml
   first: 673
   last: 673
 proves: grp.products.central-product-depends-on-amalgam
 scope_review: reconciled
+steps:
+- id: list-the-data
+  output: The subgroups A, B and isomorphisms theta are exactly four - trivial; order 2 with a^2 sent to b^2; order 4 with a sent to b or to b^-1.
+- id: trivial-amalgam
+  output: Over the trivial subgroups the central product is C_4 x C_4, of order 16.
+- id: amalgam-of-order-two
+  output: The map sending (a^m, b^n) to (x^(m+n), y^n) is a homomorphism onto C_4 x C_2 with kernel D_theta, so the central product over the subgroups of order 2 is C_4 x C_2. This is the core step.
+- id: whole-groups
+  output: For theta(a) = b^eps the map sending (a^m, b^n) to g^(eps m + n) is a homomorphism onto C_4 with kernel D_theta, so the central product is C_4 for both isomorphisms.
+- id: distinct-orders
+  output: The three groups have orders 16, 8, 4, so no two are isomorphic.
+  after:
+  - trivial-amalgam
+  - amalgam-of-order-two
+  - whole-groups
 references:
 - grp.homs.first-isomorphism
 - grp.homs.homs-from-cyclic

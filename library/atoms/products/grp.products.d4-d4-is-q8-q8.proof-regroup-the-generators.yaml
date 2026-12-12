@@ -9,7 +9,7 @@ body: |-
 
   $$\pi : D_4 \times D_4 \to P, \qquad \pi(g, h) = \overline{(g, h)}$$
 
-  be the quotient map. It is a surjective homomorphism with kernel $N = \lbrace (e, e), (r^2, r^2) \rbrace$, so two pairs have the same image exactly when they differ by an element of $N$: $\pi(g, h) = \pi(g', h')$ if and only if $(g', h')$ is $(g, h)$ or $(r^2 g, r^2 h)$ ([[grp.cosets.quotient-group]], part 4). By part 3 of the same theorem, $|P| = 64/2 = 32$ and $|Q_8 \circ Q_8| = 64/2 = 32$.
+  be the quotient map. It is a surjective homomorphism with kernel $N = \lbrace (e, e), (r^2, r^2) \rbrace$ ([[grp.homs.canonical-projection]]), so two pairs have the same image exactly when they differ by an element of $N$: $\pi(g, h) = \pi(g', h')$ if and only if $(g', h')$ is $(g, h)$ or $(r^2 g, r^2 h)$ ([[grp.cosets.quotient-group]], part 4). By part 3 of the same theorem, $|P| = 64/2 = 32$ and $|Q_8 \circ Q_8| = 64/2 = 32$.
 
   In $D_4$ we use the three relations $r^4 = e$, $s^2 = e$ and $s r s^{-1} = r^{-1}$ ([[grp.zoo.d4]]). Multiplying the last one on the right by $s$ gives $sr = r^{-1} s$. Since $r = r^2 \cdot r^{-1}$, also $rs = r^2 \cdot r^{-1} s = r^2 \cdot sr$, and multiplying by $r^2$ (which has square $e$) gives $sr = r^2 \cdot rs$. So:
 
@@ -150,6 +150,9 @@ requires:
 - atom: grp.zoo.q8-multiplication
   capability: apply
   reason: Supplies that the square of A is the central element -I.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The quotient map is a surjective homomorphism whose kernel is the subgroup divided out, used in every step.
 prerequisite_assessment:
   assessor: Fable
 lean:

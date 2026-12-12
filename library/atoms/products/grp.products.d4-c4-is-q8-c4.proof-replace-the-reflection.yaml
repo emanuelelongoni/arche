@@ -5,7 +5,7 @@ status: draft
 body: |-
   *Idea.* In $D_4 \circ C_4$ multiply the reflection $s$ by the central element $c$ of order $4$. The product $sc$ still inverts $r$ under conjugation, because $c$ is central; but its square is $c^2$, which the amalgamation has made equal to $r^2$. So $r$ and $sc$ satisfy the relations of $Q_8$. This gives a homomorphism from $Q_8 \times C_4$ onto $D_4 \circ C_4$, and a count identifies its kernel.
 
-  *Notation.* Write $P = D_4 \circ C_4$ and let $\pi : D_4 \times C_4 \to P$, $\pi(g, c^k) = \overline{(g, c^k)}$, be the quotient map, a surjective homomorphism with kernel $N = \lbrace (e, e), (r^2, c^2) \rbrace$. Two pairs have the same image exactly when they differ by an element of $N$ ([[grp.cosets.quotient-group]], part 4), and $|P| = 32/2 = 16$, $|Q_8 \circ C_4| = 32/2 = 16$ (part 3). In $D_4$ we use $r^4 = e$, $s^2 = e$ and $s r s^{-1} = r^{-1}$ ([[grp.zoo.d4]]).
+  *Notation.* Write $P = D_4 \circ C_4$ and let $\pi : D_4 \times C_4 \to P$, $\pi(g, c^k) = \overline{(g, c^k)}$, be the quotient map, a surjective homomorphism with kernel $N = \lbrace (e, e), (r^2, c^2) \rbrace$ ([[grp.homs.canonical-projection]]). Two pairs have the same image exactly when they differ by an element of $N$ ([[grp.cosets.quotient-group]], part 4), and $|P| = 32/2 = 16$, $|Q_8 \circ C_4| = 32/2 = 16$ (part 3). In $D_4$ we use $r^4 = e$, $s^2 = e$ and $s r s^{-1} = r^{-1}$ ([[grp.zoo.d4]]).
 
   The pairs $(r^2, e)$ and $(e, c^2)$ differ by $(r^2, c^2) \in N$, since $(r^2, e) = (e, c^2)(r^2, c^2)$ (recall $c^4 = e$). So they have the same image
 
@@ -40,14 +40,14 @@ body: |-
 
   So the kernel, a set of two elements, contains $(I, e)$ and $(-I, c^2)$: it is $\lbrace (I, e), (-I, c^2) \rbrace$, the subgroup by which $Q_8 \circ C_4$ is defined. Therefore $Q_8 \circ C_4 \cong P$ by $\overline{(x, c^k)} \mapsto \alpha(x) w^k$, which sends $\overline{(A, e)}, \overline{(B, e)}, \overline{(I, c)}$ to $u, t, w$: the three values in the statement. This proves part 1.
 
-  **Step 4: the elements of each order (part 2).** Count in $P = D_4 \circ C_4$. Each element is $\pi(g, c^k)$ for exactly two pairs, $(g, c^k)$ and $(r^2 g, c^{k+2})$. Its square is $\pi(g^2, c^{2k})$, which is the identity exactly when $(g^2, c^{2k}) \in N$, that is, when $(g^2, c^{2k})$ is $(e, e)$ or $(r^2, c^2)$. Now $c^{2k} = e$ for $k$ even and $c^{2k} = c^2$ for $k$ odd. In $D_4$, six elements have square $e$ and the two elements $r, r^3$ have square $r^2$ ([[grp.zoo.d4-elements-and-classes]], part 1). So the pairs with trivial square are:
+  **Step 4: the elements of each order (part 2).** Count in $P = D_4 \circ C_4$. Each element is $\pi(g, c^k)$, with $g \in D_4$ and $k \in \lbrace 0, 1, 2, 3 \rbrace$, for exactly two pairs, $(g, c^k)$ and $(r^2 g, c^{k+2})$. Its square is $\pi(g^2, c^{2k})$, which is the identity exactly when $(g^2, c^{2k}) \in N$, that is, when $(g^2, c^{2k})$ is $(e, e)$ or $(r^2, c^2)$. Now $c^{2k} = e$ for $k$ even and $c^{2k} = c^2$ for $k$ odd. In $D_4$, six elements have square $e$ and the two elements $r, r^3$ have square $r^2$ ([[grp.zoo.d4-elements-and-classes]], part 1). So the pairs with trivial square are:
 
   - $k$ even and $g^2 = e$: two values of $k$, six of $g$, so $12$ pairs;
   - $k$ odd and $g^2 = r^2$: two values of $k$, two of $g$, so $4$ pairs.
 
-  These $16$ pairs name $16/2 = 8$ elements with square $e$: the identity and $7$ elements of order $2$. Every element has $\pi(g, c^k)^4 = \pi(g^4, c^{4k}) = e$, so the other $16 - 8 = 8$ elements, whose order divides $4$ and is not $1$ or $2$, have order $4$. An isomorphism preserves the order of each element ([[grp.homs.isomorphism-invariants]], part 2), so by part 1 the group $Q_8 \circ C_4$ has the same numbers. $\blacksquare$
+  These $16$ pairs name $16/2 = 8$ elements with square $e$: the identity and $7$ elements of order $2$. Every element has $\pi(g, c^k)^4 = \pi(g^4, c^{4k}) = e$, so the other $16 - 8 = 8$ elements, whose order divides $4$ ([[grp.foundations.exponent-divisibility-criterion]]) and is not $1$ or $2$, have order $4$. An isomorphism preserves the order of each element ([[grp.homs.isomorphism-invariants]], part 2), so by part 1 the group $Q_8 \circ C_4$ has the same numbers. $\blacksquare$
 
-  *Where each hypothesis was used.* The relations of $D_4$ and the centrality of $c$ give Step 1. The amalgamation $\pi(r^2, e) = \pi(e, c^2)$ is used for $t^2 = u^2$ in Step 1 and for $\Psi(-I, c^2) = e$ in Step 3. That $c$ has order $4$, and not $2$, is what makes $t^2$ equal to $z$ and not to $e$. The orders $16$ of both central products are used in Step 3.
+  *Where each hypothesis was used.* The relations of $D_4$ and the centrality of $c$ give Step 1. The amalgamation $\pi(r^2, e) = \pi(e, c^2)$ is used for $t^2 = u^2$ in Step 1 and for $\Psi(-I, c^2) = e$ in Step 3. That $c$ has order $4$, and not $2$, is what makes $t^2$ equal to $z$ and not to $e$. Step 3 uses the orders $|Q_8 \times C_4| = 32$ and $|P| = 16$.
 
   *A check on part 2.* Counting directly in $Q_8 \circ C_4$: $k$ even and $x^2 = I$ gives $2 \cdot 2 = 4$ pairs, and $k$ odd and $x^2 = -I$ gives $2 \cdot 6 = 12$; again $16$ pairs and $8$ elements.
 
@@ -79,8 +79,10 @@ steps:
   - kernel
 references:
 - grp.cosets.quotient-group
+- grp.foundations.exponent-divisibility-criterion
 - grp.foundations.generated-subgroup
 - grp.free.von-dyck
+- grp.homs.canonical-projection
 - grp.homs.first-isomorphism
 - grp.homs.homs-from-cyclic
 - grp.homs.isomorphism-invariants
@@ -134,8 +136,18 @@ requires:
 - atom: grp.homs.isomorphism-invariants
   capability: apply
   reason: Carries the numbers of elements of each order across the isomorphism.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The quotient map is a surjective homomorphism whose kernel is the subgroup divided out, used throughout Steps 1 and 2.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From x^4 = e the order of x divides 4, so in Step 4 an element whose square is not e has order exactly 4.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Products/CentralProductD4C4.lean
+  declaration: Arche.Lessons.Products.CentralProductD4C4.replaceTheReflection
+  scope: Formalises all four named steps in order, for Mathlib's DihedralGroup 4, QuaternionGroup 2 and Multiplicative (ZMod 4). quaternion-relations - glued, zz and relations prove the identified squares, the fourth powers, the conjugation identity and that w is central. homomorphism-onto - quaternionLift (the mapping property of the presentation of the quaternion group, proved in the same file, standing for the quoted presentation and von Dyck's theorem) gives the map from the quaternion group, cyclicLift the map from the cyclic group from w^4 = 1, MonoidHom.noncommCoprod combines them, and the block onto recovers the reflection as t times the inverse of w and proves surjectivity from the generators. kernel - quotientKerEquivOfSurjective and the orders 32 and 16 give a kernel of order two, minus and kerEq identify it with the subgroup divided out, and the induced isomorphism has the three prescribed values. count-by-order - dTable, cyclicTable, matching, matchCount, twice and halve count 12 + 4 pairs and halve, removeOne, fourth and remaining give the exact orders, and transfer carries the counts across the isomorphism. No step is left out. The direct recount in the quaternion product and the remark on internal central products are outside the certificate.
 techniques:
 - atom: tech.choose-better-generators
   citation: Step 1 swaps the reflection s for sc ([[tech.choose-better-generators]]), which keeps the action on r and changes the square from e to the central element.

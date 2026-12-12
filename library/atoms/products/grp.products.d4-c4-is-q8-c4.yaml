@@ -41,6 +41,13 @@ requires:
   reason: Names the cyclic group of order 4 and its generator.
 prerequisite_assessment:
   assessor: Fable
+evidence_assessment:
+  value: certified
+  assessor: Astra
+lean:
+  path: lean/Arche/Lessons/Products/CentralProductD4C4.lean
+  declaration: Arche.Lessons.Products.CentralProductD4C4.centralProductIso
+  scope: Both numbered parts, for Mathlib's DihedralGroup 4, QuaternionGroup 2 and Multiplicative (ZMod 4), with c = ofAdd 1, A = a 1, B = xa 0 and -I = a 2. The two subgroups divided out are built from the stated central involutions. Proves that both quotients have 16 elements, an isomorphism from the quaternion product to the dihedral product with the three prescribed values, and exactly seven elements of order 2 and eight of order 4 in each. The identification of the Mathlib models with the square and the matrices, that D_4 and Q_8 are not isomorphic, and the remark on the Pauli group are outside this declaration.
 relations:
 - relation: same-idea-as
   target: x.grp.pgroups.extraspecial.11.solution

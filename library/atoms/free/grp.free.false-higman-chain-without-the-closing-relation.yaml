@@ -1,0 +1,17 @@
+id: grp.free.false-higman-chain-without-the-closing-relation
+kind: refuted-claim
+cluster: free
+status: draft
+body: |-
+  **False: "let $n \ge 2$ and let $x_1, \dots, x_n$ be elements of a finite group with $x_i x_{i+1} x_i^{-1} = x_{i+1}^2$ for $i = 1, \dots, n - 1$. Then $x_1 = \dots = x_n = e$."**
+
+  The claim is the theorem [[grp.free.higman-relations-no-finite-quotients]] with its last relation $x_n x_1 x_n^{-1} = x_1^2$ left out: the relations form a chain and not a closed cycle. For $n = 2$ it says that $a b a^{-1} = b^2$ in a finite group forces $a = b = e$.
+
+  *Why it is tempting.* The proof of the theorem works on one relation at a time, and it is natural to think that each relation already costs something. It does: if $x_{i+1} \ne e$ then $x_i \ne e$, and the smallest prime dividing the order of $x_i$ is smaller than that of $x_{i+1}$. But this only pushes the difficulty backwards along the chain. At $x_1$ nothing more is asked, and an element of order $2$ can stand there.
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+references:
+- grp.free.higman-relations-no-finite-quotients
+prerequisite_assessment:
+  assessor: Fable
+  reason: The claim is stated in the terms of the theorem it weakens, which is named in the text; reading it needs only products, inverses and powers in a group, and it is refuted by the witness, which carries its own list.

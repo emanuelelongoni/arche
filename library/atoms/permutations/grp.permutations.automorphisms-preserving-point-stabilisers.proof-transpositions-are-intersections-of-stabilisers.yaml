@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof that an automorphism of $S_n$ carrying a point stabiliser to a point stabiliser is inner: transpositions are intersections of point stabilisers.**
+  **Proof that an automorphism of $S_n$ carrying a point stabiliser to a point stabiliser is inner: intersections of point stabilisers single out the transpositions.**
 
   *Idea.* The point stabilisers are conjugate to one another, so an automorphism that carries one of them to a point stabiliser carries all of them to point stabilisers. This gives a permutation $\sigma$ of the points. To see what the automorphism does to elements, describe an element by the stabilisers it lies in: the transposition $(a\,b)$ is the only element other than $e$ that lies in the stabilisers of all the other $n - 2$ points. The automorphism carries this description along, so it sends $(a\,b)$ to $(\sigma(a)\,\sigma(b))$, exactly as conjugation by $\sigma$ does.
 
@@ -80,3 +80,7 @@ steps:
   - transpositions
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfS6.lean
+  declaration: Arche.Lessons.Permutations.AutOfS6.stabilizerIntersections
+  scope: Proves both parts for Perm (Fin n) and every n, by the steps of the atom in order. Step converse is conjugationMapsPointStabilizer. Step small-degrees is AutOfSn.smallDegreeIdentity. Step all-stabilisers is the transport block of preservingPointStabilizerIsInner. Step permutation is pointStabilizerInjective and the construction of the bijection of the points. Step transpositions, the core step, is offPair, which shows that the permutations fixing every point other than a and b are 1 and swap a b, followed by the blocks mem, intersection and swaps, which carry that intersection over and identify the image of swap a b. Step inner uses swap_apply_apply, Equiv.Perm.closure_isSwap and MonoidHom.eqOn_closure. No step is left out. The statement's declaration pointStabilizerAutomorphisms is a projection of this one.

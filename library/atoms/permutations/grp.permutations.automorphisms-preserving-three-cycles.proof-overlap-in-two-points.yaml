@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* The $3$-cycles $(1\,2\,3), (1\,2\,4), \dots, (1\,2\,n)$ generate $A_n$, and they all pass from the point $1$ to the point $2$. Whether two $3$-cycles pass through a common pair of points in the same direction can be read from the order of their product: it is $2$ in that case and in no other. An automorphism preserves orders, so the images pairwise pass through a common pair. The work is to show that it is the same pair for all of them. That pair and the third points then give the permutation to conjugate by.
 
-  *Notation.* $G$ is $A_n$ ($n \ge 3$) or $S_n$ ($n \ge 4$), and $\varphi$ is an automorphism of $G$ carrying $3$-cycles to $3$-cycles. A $3$-cycle is even ([[grp.permutations.sign-of-a-cycle]]), so both $A_n$ and $S_n$ contain every $3$-cycle, and the hypothesis makes sense. Permutations are composed from right to left. The $3$-cycle $(p\,q\,r)$ sends $p \mapsto q \mapsto r \mapsto p$ and *moves* the points $p, q, r$; note $(p\,q\,r) = (q\,r\,p) = (r\,p\,q)$. Put
+  *Notation.* The letter $e$ is used below for a point, so the identity permutation is called the identity. $G$ is $A_n$ ($n \ge 3$) or $S_n$ ($n \ge 4$), and $\varphi$ is an automorphism of $G$ carrying $3$-cycles to $3$-cycles. A $3$-cycle is even ([[grp.permutations.sign-of-a-cycle]]), so both $A_n$ and $S_n$ contain every $3$-cycle, and the hypothesis makes sense. Permutations are composed from right to left. The $3$-cycle $(p\,q\,r)$ sends $p \mapsto q \mapsto r \mapsto p$ and *moves* the points $p, q, r$; note $(p\,q\,r) = (q\,r\,p) = (r\,p\,q)$. Put
 
   $$x_i = (1\,2\,i), \qquad y_i = \varphi(x_i) \qquad (3 \le i \le n) .$$
 
@@ -21,7 +21,7 @@ body: |-
 
   - *No common point.* Then $u$ and $v$ are disjoint, $uv$ has cycle type $3, 3$, and its order is $3$ ([[grp.permutations.order-from-cycle-type]]).
   - *One common point $a$.* Write $u = (a\,b\,c)$ and $v = (a\,d\,e)$ with five different points. Then $uv$ sends $a \mapsto d$, $d \mapsto e$, $e \mapsto a \mapsto b$, $b \mapsto c$ and $c \mapsto a$, so $uv = (a\,d\,e\,b\,c)$, of order $5$.
-  - *Three common points.* There are only two $3$-cycles on three given points, each the inverse of the other. So $v = u$ or $v = u^{-1}$, and $uv$ is $u^2$, of order $3$, or $e$, of order $1$.
+  - *Three common points.* There are only two $3$-cycles on three given points, each the inverse of the other. So $v = u$ or $v = u^{-1}$, and $uv$ is $u^2$, of order $3$, or the identity, of order $1$.
   - *Two common points $a, b$.* The cycle $u$ moves $a$, $b$ and one more point $e$, so it is $(a\,b\,e)$ or $(a\,e\,b) = (b\,a\,e)$; exchanging the names $a$ and $b$ if necessary, $u = (a\,b\,e)$, that is, $u(a) = b$. The cycle $v$ moves $a$, $b$ and a point $f \ne e$, so $v$ is $(a\,f\,b)$ or $(a\,b\,f)$.
     - If $v = (a\,f\,b)$: $uv$ sends $a \mapsto f$, $f \mapsto b \mapsto e$, $e \mapsto a$ and $b \mapsto a \mapsto b$. So $uv = (a\,f\,e)$, of order $3$.
     - If $v = (a\,b\,f)$: $uv$ sends $a \mapsto b \mapsto e$, $e \mapsto a$, $b \mapsto f$ and $f \mapsto a \mapsto b$. So $uv = (a\,e)(b\,f)$, of order $2$.
@@ -66,9 +66,9 @@ body: |-
 
   Multiply by $g^{-1}$ on the left and by $\psi(g)$ on the right: $x\, g^{-1}\psi(g) = g^{-1}\psi(g)\, x$. So $g^{-1}\psi(g)$ commutes with every $x \in A_n$. For $n \ge 4$ only the identity does ([[grp.permutations.centraliser-of-an-in-sn]]), so $\psi(g) = g$. Hence $\psi$ is the identity map and $\varphi = c_\sigma$ on $S_n$.
 
-  **Step 6 (uniqueness, for $n \ge 4$).** If $\sigma g \sigma^{-1} = \sigma' g \sigma'^{-1}$ for every $g \in A_n$, then $\sigma^{-1}\sigma'$ commutes with every element of $A_n$, and is $e$ by [[grp.permutations.centraliser-of-an-in-sn]]. So $\sigma' = \sigma$. $\blacksquare$
+  **Step 6 (uniqueness, for $n \ge 4$).** If $\sigma g \sigma^{-1} = \sigma' g \sigma'^{-1}$ for every $g \in A_n$, then $\sigma^{-1}\sigma'$ commutes with every element of $A_n$, and is the identity by [[grp.permutations.centraliser-of-an-in-sn]]. So $\sigma' = \sigma$. $\blacksquare$
 
-  *Where the hypotheses were used.* That $\varphi$ carries $3$-cycles to $3$-cycles is used only to know that the $n - 2$ elements $y_i$ are $3$-cycles. That $\varphi$ is an isomorphism gives the orders $2$ and $5$ of the products in Step 2; that it is a homomorphism is used again in Steps 4 and 5. The bound $n \ge 4$ for $G = S_n$, and for uniqueness, is used through the fact that only the identity centralises $A_n$ (Steps 5 and 6), which fails for $n = 3$. For $G = A_3$ the argument stops after Step 4 and shows that an automorphism of $A_3$ is conjugation by $e$ or by $(1\,2)$, according to whether it fixes $(1\,2\,3)$ or sends it to $(1\,3\,2) = (2\,1\,3)$. Uniqueness fails in degree $3$ because conjugation by $(1\,2\,3)$ is the identity map of the abelian group $A_3$, as conjugation by $e$ is.
+  *Where the hypotheses were used.* That $\varphi$ carries $3$-cycles to $3$-cycles is used only to know that the $n - 2$ elements $y_i$ are $3$-cycles. That $\varphi$ is an isomorphism gives the orders $2$ and $5$ of the products in Step 2; that it is a homomorphism is used again in Steps 4 and 5. The bound $n \ge 4$ for $G = S_n$, and for uniqueness, is used through the fact that only the identity centralises $A_n$ (Steps 5 and 6), which fails for $n = 3$. For $G = A_3$ the argument stops after Step 4 and shows that an automorphism of $A_3$ is conjugation by the identity or by $(1\,2)$, according to whether it fixes $(1\,2\,3)$ or sends it to $(1\,3\,2) = (2\,1\,3)$. Uniqueness fails in degree $3$ because conjugation by $(1\,2\,3)$ is the identity map of the abelian group $A_3$, as conjugation by the identity is.
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 787
@@ -144,3 +144,7 @@ steps:
   - generators
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutPreservingThreeCycles.lean
+  declaration: Arche.Lessons.Permutations.AutPreservingThreeCycles.overlapInTwoPoints
+  scope: 'Proves both cases over Fin n, automorphisms of the alternating group for n at least 3 and of the symmetric group for n at least 4, with uniqueness for n at least 4, by the steps of the atom in order; the points 1, 2 of the prose are 0, 1 in Fin n. A 3-cycle is handled as Triple u a b c, recording its three successive images and that it fixes every other point. Step order-detects-overlap is overlap with oriented, fiveOrder, oppositeOrder and sameOrder, which compute the order of the product for no, one, three and two common points, in both directions. Step common-pair, the core step, is commonPair with twoInside, further and starFive, the orders being transported inside onAlternating: the unwanted pattern confines the triple product to four points, against the order 5 of the product of three of the original cycles. Step relabel is relabel and the block agree of onAlternating. Step generators is fixedPair, the quoted generation of the alternating group by the cycles through a fixed pair, proved here from Equiv.Perm.closure_three_cycles_eq_alternating, with the subgroup of agreement in onAlternating. Step extend is extend, through AutOfSn.centralizerAlternatingEqBot. Step unique is unique, through the same theorem. No step is left out.'

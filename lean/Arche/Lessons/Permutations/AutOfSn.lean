@@ -493,37 +493,55 @@ theorem centerAlternatingEqBot {α : Type*} [Fintype α] [DecidableEq α]
   rw [centralizerAlternatingEqBot hcard, Subgroup.mem_bot] at hc
   exact Subtype.ext hc
 
-/-- Source: grp.permutations.automorphisms-preserving-transpositions.
-Two noncommuting swaps share an endpoint. -/
-private theorem swapOverlap {α : Type*} [DecidableEq α] {a b u v : α}
-    (h : ¬ Commute (swap a b) (swap u v)) :
+-- small-degrees: the identity is fixed, so the sole remaining element is fixed too.
+theorem smallDegreeIdentity {n : ℕ} (hn : n < 3) (phi : MulAut (Perm (Fin n))) :
+    phi = MulAut.conj 1 := by
+  apply MulEquiv.ext
+  intro g
+  rcases (show n = 0 ∨ n = 1 ∨ n = 2 by omega) with rfl | rfl | rfl
+  · exact Subsingleton.elim _ _
+  · exact Subsingleton.elim _ _
+  have cases₂ : ∀ x : Perm (Fin 2), x = 1 ∨ x = swap 0 1 := by decide
+  rcases cases₂ g with rfl | rfl
+  · simp
+  rcases cases₂ (phi (swap 0 1)) with h | h
+  · exact (swap_eq_one_iff.mp (phi.injective (h.trans (map_one phi).symm)) |>
+      (by decide : (0 : Fin 2) ≠ 1)).elim
+  · simpa using h
+
+-- order-detects-overlap: (a b)(a c) = (a c b).
+private theorem sharedOrder {α : Type*} [Fintype α] [DecidableEq α] {a b c : α}
+    (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) :
+    orderOf (swap a b * swap a c) = 3 :=
+  (isThreeCycle_swap_mul_swap_same ab ac bc).orderOf
+
+theorem disjointOrder {α : Type*} [Fintype α] [DecidableEq α] {a b u v : α}
+    (ab : a ≠ b) (au : a ≠ u) (av : a ≠ v) (bu : b ≠ u) (bv : b ≠ v) :
+    orderOf (swap a b * swap u v) = 2 := by
+  have hc : Commute (swap a b) (swap u v) := by
+    change swap a b * swap u v = swap u v * swap a b
+    rw [mul_swap_eq_swap_mul, swap_apply_of_ne_of_ne au.symm bu.symm,
+      swap_apply_of_ne_of_ne av.symm bv.symm]
+  apply orderOf_eq_prime
+  · rw [hc.mul_pow, sq, sq, swap_mul_self, swap_mul_self, one_mul]
+  intro he
+  have := congrArg (fun g : Perm α => g a) he
+  simp only [Perm.mul_apply, swap_apply_of_ne_of_ne au av, swap_apply_left, one_apply] at this
+  exact ab this.symm
+
+private theorem swapOverlap {α : Type*} [Fintype α] [DecidableEq α] {a b u v : α}
+    (ab : a ≠ b) (h : orderOf (swap a b * swap u v) = 3) :
     a = u ∨ a = v ∨ b = u ∨ b = v := by
-  by_contra hn
-  simp only [not_or] at hn
-  apply h
-  change swap a b * swap u v = swap u v * swap a b
-  rw [mul_swap_eq_swap_mul, swap_apply_of_ne_of_ne (Ne.symm hn.1) (Ne.symm hn.2.2.1),
-    swap_apply_of_ne_of_ne (Ne.symm hn.2.1) (Ne.symm hn.2.2.2)]
+  by_contra! hn
+  have := disjointOrder ab hn.1 hn.2.1 hn.2.2.1 hn.2.2.2
+  omega
 
-/-- Source: grp.permutations.automorphisms-preserving-transpositions.
-Distinct swaps in a star do not commute. -/
-private theorem starNoncommute {α : Type*} [DecidableEq α] {o i j : α}
-    (hoi : o ≠ i) (hoj : o ≠ j) (hij : i ≠ j) :
-    ¬ Commute (swap o i) (swap o j) := by
-  intro hc
-  have h := congrArg (fun x : Perm α => x i) hc.eq
-  simp only [Perm.mul_apply, swap_apply_of_ne_of_ne (Ne.symm hoi) hij,
-    swap_apply_right, swap_apply_left] at h
-  exact hoj h
-
-/-- Source: grp.permutations.automorphisms-preserving-transpositions.
-Two noncommuting swaps can be written with their common endpoint first. -/
-private theorem commonEndpoint {α : Type*} [DecidableEq α] {s t : Perm α}
-    (hs : s.IsSwap) (ht : t.IsSwap) (h : ¬ Commute s t) :
+private theorem commonEndpoint {α : Type*} [Fintype α] [DecidableEq α] {s t : Perm α}
+    (hs : s.IsSwap) (ht : t.IsSwap) (h : orderOf (s * t) = 3) :
     ∃ a b c, a ≠ b ∧ a ≠ c ∧ s = swap a b ∧ t = swap a c := by
   obtain ⟨a, b, hab, rfl⟩ := hs
   obtain ⟨u, v, huv, rfl⟩ := ht
-  rcases swapOverlap h with rfl | rfl | rfl | rfl
+  rcases swapOverlap hab h with rfl | rfl | rfl | rfl
   · exact ⟨a, b, v, hab, huv, rfl, rfl⟩
   · exact ⟨a, b, u, hab, huv.symm, rfl, swap_comm _ _⟩
   · exact ⟨b, a, v, hab.symm, huv, swap_comm _ _, rfl⟩
@@ -541,15 +559,56 @@ private theorem agreeOnSwaps {α : Type*} [Fintype α] [DecidableEq α]
   rintro _ ⟨a, b, hab, rfl⟩
   exact h a b hab
 
-/-- Source: grp.permutations.automorphisms-preserving-transpositions.
-Rebuild the permutation of the points from the images of one star. To rule out a triangle,
-the formal proof uses injectivity on the relation expressing its third edge by conjugation. -/
+-- common-point: the original three edges give (o x j i).
+private theorem fourOrder {α : Type*} [DecidableEq α] {o i j x : α}
+    (oi : o ≠ i) (oj : o ≠ j) (ox : o ≠ x) (ij : i ≠ j) (ix : i ≠ x) (jx : j ≠ x) :
+    orderOf (swap o i * swap o j * swap o x) = 4 := by
+  let g := swap o i * swap o j * swap o x
+  have go : g o = x := by simp [g, swap_apply_def, ox.symm, ix.symm, jx.symm]
+  have gx : g x = j := by simp [g, swap_apply_def, oj.symm, ij.symm]
+  have gj : g j = i := by simp [g, swap_apply_def, oj.symm, jx]
+  have gi : g i = o := by simp [g, swap_apply_def, oi.symm, ix, ij]
+  refine orderOf_eq_prime_pow (x := g) (p := 2) (n := 1) ?_ ?_
+  · intro h
+    have := congrArg (fun p : Perm α => p o) h
+    simp only [pow_one, sq, Perm.mul_apply, go, gx, one_apply] at this
+    exact oj this.symm
+  ext t
+  change g (g (g (g t))) = t
+  have fixed (ht : t ≠ o) (hi : t ≠ i) (hj : t ≠ j) (hx : t ≠ x) : g t = t := by
+    simp [g, swap_apply_def, ht, hi, hj, hx]
+  by_cases ht : t = o
+  · subst t; simp [go, gx, gj, gi]
+  by_cases hi : t = i
+  · subst t; simp [go, gx, gj, gi]
+  by_cases hj : t = j
+  · subst t; simp [go, gx, gj, gi]
+  by_cases hx : t = x
+  · subst t; simp [go, gx, gj, gi]
+  simp [fixed ht hi hj hx]
+
+-- generators: grp.permutations.generators-of-sn (ii), in agreement form.
+private theorem agreeOnStar {α : Type*} [Fintype α] [DecidableEq α]
+    (phi psi : MulAut (Perm α)) (o : α)
+    (hstar : ∀ x, phi (swap o x) = psi (swap o x)) : ∀ x, phi x = psi x := by
+    apply agreeOnSwaps
+    intro x y hxy
+    by_cases hox : o = x
+    · subst x; exact hstar y
+    by_cases hoy : o = y
+    · subst y; rw [swap_comm x o]; exact hstar x
+    rw [swap_comm x y, ← swap_mul_swap_mul_swap (Ne.symm hox) hxy, swap_comm x o,
+      map_mul, map_mul, map_mul, map_mul, hstar x, hstar y]
+
+/-- Source: grp.permutations.automorphisms-preserving-transpositions. -/
 theorem preservingTranspositionsIsInner (n : ℕ) (phi : MulAut (Perm (Fin n)))
     (hphi : ∀ τ, τ.IsSwap → (phi τ).IsSwap) :
     ∃ σ : Perm (Fin n), ∀ x, phi x = σ * x * σ⁻¹ := by
   classical
-  by_cases hn : 3 ≤ n
-  · let o : Fin n := ⟨0, by omega⟩
+  by_cases hs : n < 3
+  · exact ⟨1, fun x => DFunLike.congr_fun (smallDegreeIdentity hs phi) x⟩
+  · have hn : 3 ≤ n := by omega
+    let o : Fin n := ⟨0, by omega⟩
     let i : Fin n := ⟨1, by omega⟩
     let j : Fin n := ⟨2, by omega⟩
     have hoi : o ≠ i := by
@@ -558,17 +617,17 @@ theorem preservingTranspositionsIsInner (n : ℕ) (phi : MulAut (Perm (Fin n)))
       intro h; exact (by decide : (0 : ℕ) ≠ 2) (congrArg Fin.val h)
     have hij : i ≠ j := by
       intro h; exact (by decide : (1 : ℕ) ≠ 2) (congrArg Fin.val h)
-    have hncomm {x y : Fin n} (hx : o ≠ x) (hy : o ≠ y) (hxy : x ≠ y) :
-        ¬ Commute (phi (swap o x)) (phi (swap o y)) := by
-      intro h
-      apply starNoncommute hx hy hxy
-      apply phi.injective
-      simpa only [map_mul] using h.eq
+    -- images-overlap: transport the product order.
+    have images {x y : Fin n} (hx : o ≠ x) (hy : o ≠ y) (hxy : x ≠ y) :
+        orderOf (phi (swap o x) * phi (swap o y)) = 3 := by
+      rw [← map_mul, phi.orderOf_eq, sharedOrder hx hy hxy]
     obtain ⟨a, b, c, hab, hac, hi, hj⟩ := commonEndpoint
-      (hphi _ ⟨o, i, hoi, rfl⟩) (hphi _ ⟨o, j, hoj, rfl⟩) (hncomm hoi hoj hij)
+      (hphi _ ⟨o, i, hoi, rfl⟩) (hphi _ ⟨o, j, hoj, rfl⟩) (images hoi hoj hij)
     have hbc : b ≠ c := by
       intro h
-      exact hncomm hoi hoj hij (by rw [hi, hj, h])
+      have he := phi.injective (hi.trans (by rw [h, hj]))
+      exact hij (by simpa using congrArg (fun p : Perm (Fin n) => p o) he)
+    -- common-point: a third edge avoiding a would close a triangle.
     have star (x : Fin n) : ∃ y, (y = a ↔ x = o) ∧ phi (swap o x) = swap a y := by
       by_cases hxo : x = o
       · subst x
@@ -587,8 +646,8 @@ theorem preservingTranspositionsIsInner (n : ℕ) (phi : MulAut (Perm (Fin n)))
       by_cases hav : a = v
       · subst v
         exact ⟨u, by simp [huv, hxo], hswap.trans (swap_comm _ _)⟩
-      have hb : a = u ∨ a = v ∨ b = u ∨ b = v := swapOverlap (by simpa only [hi, hswap] using hncomm hoi (Ne.symm hxo) (Ne.symm hxi))
-      have hc : a = u ∨ a = v ∨ c = u ∨ c = v := swapOverlap (by simpa only [hj, hswap] using hncomm hoj (Ne.symm hxo) (Ne.symm hxj))
+      have hb : a = u ∨ a = v ∨ b = u ∨ b = v := swapOverlap hab (by simpa only [hi, hswap] using images hoi (Ne.symm hxo) (Ne.symm hxi))
+      have hc : a = u ∨ a = v ∨ c = u ∨ c = v := swapOverlap hac (by simpa only [hj, hswap] using images hoj (Ne.symm hxo) (Ne.symm hxj))
       simp only [hau, hav, false_or] at hb hc
       have triangle : swap u v = swap c b := by
         rcases hb with hb | hb <;> rcases hc with hc | hc
@@ -597,12 +656,20 @@ theorem preservingTranspositionsIsInner (n : ℕ) (phi : MulAut (Perm (Fin n)))
         · rw [← hb, ← hc]
         · exact (hbc (hb.trans hc.symm)).elim
       have htriangle : phi (swap o x) = swap c b := hswap.trans triangle
-      have hthird : phi (swap j i) = swap c b := by
-        rw [← swap_mul_swap_mul_swap hoi.symm hij, swap_comm i o, map_mul, map_mul, hi, hj,
-          swap_comm a b, swap_mul_swap_mul_swap hab.symm hbc]
-      have h := congrArg (fun p : Perm (Fin n) => p o) (phi.injective (htriangle.trans hthird.symm))
-      simp only [swap_apply_left, swap_apply_of_ne_of_ne hoj hoi] at h
-      exact (hxo h).elim
+      have hfour := fourOrder hoi hoj (Ne.symm hxo) hij (Ne.symm hxi) (Ne.symm hxj)
+      rw [← phi.orderOf_eq, map_mul, map_mul, hi, hj, htriangle] at hfour
+      have tri : swap a b * swap a c * swap c b = swap a c := by
+        ext t
+        by_cases ta : t = a
+        · subst t; simp [swap_apply_def, hab, hac, hac.symm, hbc.symm]
+        by_cases tb : t = b
+        · subst t; simp [swap_apply_def, hab.symm, hbc]
+        by_cases tc : t = c
+        · subst t; simp [swap_apply_def, hab.symm, hbc]
+        simp [swap_apply_def, ta, tb, tc]
+      rw [tri, IsSwap.orderOf (show (swap a c).IsSwap from ⟨a,c,hac,rfl⟩)] at hfour
+      contradiction
+    -- relabel
     choose f hf hswap using star
     have hinj : Function.Injective f := by
       intro x y heq
@@ -615,30 +682,8 @@ theorem preservingTranspositionsIsInner (n : ℕ) (phi : MulAut (Perm (Fin n)))
       change phi (swap o x) = σ * swap o x * σ⁻¹
       rw [← swap_apply_apply, hσo]
       exact hswap x
-    refine ⟨σ, agreeOnSwaps phi (MulAut.conj σ) ?_⟩
-    intro x y hxy
-    by_cases hox : o = x
-    · subst x; exact hstar y
-    by_cases hoy : o = y
-    · subst y; rw [swap_comm x o]; exact hstar x
-    rw [swap_comm x y, ← swap_mul_swap_mul_swap (Ne.symm hox) hxy, swap_comm x o,
-      map_mul, map_mul, map_mul, map_mul, hstar x, hstar y]
-  · refine ⟨1, fun x => ?_⟩
-    suffices h : phi x = (MulAut.conj 1) x by exact h
-    apply agreeOnSwaps phi (MulAut.conj 1) _ x
-    intro a b hab
-    obtain ⟨u, v, huv, h⟩ := hphi _ ⟨a, b, hab, rfl⟩
-    change phi (swap a b) = 1 * swap a b * 1⁻¹
-    rw [h, one_mul, inv_one, mul_one]
-    have hpair (t : Fin n) : t = a ∨ t = b := by
-      have ab : a.val ≠ b.val := fun h => hab (Fin.ext h)
-      have ht : t.val = a.val ∨ t.val = b.val := by omega
-      exact ht.imp Fin.ext Fin.ext
-    rcases hpair u with rfl | rfl <;> rcases hpair v with rfl | rfl
-    · exact (huv rfl).elim
-    · rfl
-    · exact swap_comm _ _
-    · exact (huv rfl).elim
+    -- generators
+    exact ⟨σ, agreeOnStar phi (MulAut.conj σ) o hstar⟩
 
 /-- Source: grp.permutations.automorphisms-preserving-transpositions.
 On a type of size at least three, a permutation commuting with the swaps is the identity. -/
@@ -668,6 +713,7 @@ For n at least three, the permutation inducing the automorphism is unique. -/
 theorem preservingTranspositionsIsUniquelyInner (n : ℕ) (hn : 3 ≤ n)
     (phi : MulAut (Perm (Fin n))) (hphi : ∀ τ, τ.IsSwap → (phi τ).IsSwap) :
     ∃! σ : Perm (Fin n), ∀ x, phi x = σ * x * σ⁻¹ := by
+  -- unique: trivial centre
   obtain ⟨σ, hσ⟩ := preservingTranspositionsIsInner n phi hphi
   refine ⟨σ, hσ, fun τ hτ => ?_⟩
   have h : σ⁻¹ * τ = 1 := by
@@ -681,6 +727,16 @@ theorem preservingTranspositionsIsUniquelyInner (n : ℕ) (hn : 3 ≤ n)
   calc
     τ = σ * (σ⁻¹ * τ) := by group
     _ = σ := by rw [h, mul_one]
+
+/-- grp.permutations.automorphisms-preserving-transpositions.proof-the-star-of-transpositions-goes-to-a-star -/
+theorem starOfTranspositions (n : ℕ) (phi : MulAut (Perm (Fin n)))
+    (hphi : ∀ τ, τ.IsSwap → (phi τ).IsSwap) :
+    ∃ σ : Perm (Fin n), (∀ x, phi x = σ * x * σ⁻¹) ∧
+      (∀ a b, phi (swap a b) = swap (σ a) (σ b)) ∧
+      (3 ≤ n → ∀ τ : Perm (Fin n), (∀ x, phi x = τ * x * τ⁻¹) → τ = σ) := by
+  obtain ⟨σ, h⟩ := preservingTranspositionsIsInner n phi hphi
+  exact ⟨σ, h, fun a b => by rw [h, ← swap_apply_apply],
+    fun hn _ ht => (preservingTranspositionsIsUniquelyInner n hn phi hphi).unique ht h⟩
 
 /-- Source: grp.permutations.centraliser-of-an-in-sn.
 The moved-point argument and both consequences for cardinality at least four. -/

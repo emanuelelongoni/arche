@@ -6,6 +6,7 @@ namespace Arche.Lessons.Permutations.AutOfS6
 open Equiv
 
 /-- grp.permutations.automorphisms-preserving-point-stabilisers, part 2. -/
+-- converse
 theorem conjugationMapsPointStabilizer {n : ℕ} (σ : Perm (Fin n)) (i : Fin n) :
     (MulAction.stabilizer (Perm (Fin n)) i).map (MulAut.conj σ).toMonoidHom =
       MulAction.stabilizer (Perm (Fin n)) (σ i) := by
@@ -51,18 +52,53 @@ private theorem pointStabilizerInjective {n : ℕ} (hn : 3 ≤ n) :
   change swap b c b = b at hs
   exact hbc (by simpa using hs.symm)
 
-/-- grp.permutations.automorphisms-preserving-point-stabilisers, part 1.
-After identifying the point stabilizers with the points, use equivariance under
-conjugation directly, in place of reconstructing transpositions by intersections. -/
+-- transpositions: membership in the intersection is pointwise fixation off {a,b}.
+private theorem offPair {n : ℕ} (a b : Fin n) (g : Perm (Fin n)) :
+    (∀ k, k ≠ a → k ≠ b → g k = k) ↔ g = 1 ∨ g = swap a b := by
+  constructor
+  · intro h
+    have pair (k : Fin n) (hk : k = a ∨ k = b) : g k = a ∨ g k = b := by
+      by_contra! hne
+      have he := g.injective (h _ hne.1 hne.2)
+      exact hk.elim (fun ha => hne.1 (he.trans ha)) (fun hb => hne.2 (he.trans hb))
+    rcases pair a (.inl rfl) with ha | ha
+    · left
+      have hb : g b = b := (pair b (.inr rfl)).elim
+        (fun e => e.trans (g.injective (ha.trans e.symm))) id
+      apply Equiv.ext
+      intro k
+      by_cases ka : k = a
+      · subst k; exact ha
+      by_cases kb : k = b
+      · subst k; exact hb
+      exact h k ka kb
+    · right
+      have hb : g b = a := (pair b (.inr rfl)).elim id
+        (fun e => e.trans (g.injective (e.trans ha.symm)))
+      apply Equiv.ext
+      intro k
+      by_cases ka : k = a
+      · subst k; rw [ha, swap_apply_left]
+      by_cases kb : k = b
+      · subst k; rw [hb, swap_apply_right]
+      rw [h k ka kb, swap_apply_of_ne_of_ne ka kb]
+  · rintro (rfl | rfl) k ka kb
+    · rfl
+    · exact swap_apply_of_ne_of_ne ka kb
+
+/-- grp.permutations.automorphisms-preserving-point-stabilisers, part 1. -/
 theorem preservingPointStabilizerIsInner {n : ℕ} (φ : MulAut (Perm (Fin n)))
     (i j : Fin n)
     (hij : (MulAction.stabilizer (Perm (Fin n)) i).map φ.toMonoidHom =
       MulAction.stabilizer (Perm (Fin n)) j) :
     ∃ σ : Perm (Fin n), φ = MulAut.conj σ := by
   classical
-  by_cases hn : 3 ≤ n
-  · let P (a : Fin n) := MulAction.stabilizer (Perm (Fin n)) a
-    have hP : Function.Injective P := pointStabilizerInjective hn
+  -- small-degrees
+  by_cases hs : n < 3
+  · exact ⟨1, AutOfSn.smallDegreeIdentity hs φ⟩
+  · have hn : 3 ≤ n := by omega
+    -- all-stabilisers
+    let P (a : Fin n) := MulAction.stabilizer (Perm (Fin n)) a
     have transport (g : Perm (Fin n)) (a b : Fin n)
         (h : (P a).map φ.toMonoidHom = P b) :
         (P (g a)).map φ.toMonoidHom = P (φ g b) := by
@@ -75,6 +111,8 @@ theorem preservingPointStabilizerIsInner {n : ℕ} (φ : MulAut (Perm (Fin n)))
     have hex (a : Fin n) : ∃ b, (P a).map φ.toMonoidHom = P b := by
       refine ⟨φ (swap i a) j, ?_⟩
       simpa using transport (swap i a) i j hij
+    -- permutation
+    have hP : Function.Injective P := pointStabilizerInjective hn
     choose f hf using hex
     have hfinj : Function.Injective f := by
       intro a b h
@@ -83,30 +121,46 @@ theorem preservingPointStabilizerIsInner {n : ℕ} (φ : MulAut (Perm (Fin n)))
       rw [hf, hf, h]
     let σ : Perm (Fin n) := Equiv.ofBijective f
       ⟨hfinj, Finite.surjective_of_injective hfinj⟩
-    refine ⟨σ, ?_⟩
-    apply MulEquiv.ext
-    intro g
-    apply Equiv.ext
-    intro x
-    have he (a : Fin n) : σ (g a) = φ g (σ a) :=
-      hP ((hf (g a)).symm.trans (transport g a (f a) (hf a)))
-    change φ g x = σ (g (σ.symm x))
-    rw [he, σ.apply_symm_apply]
-  · have hip := i.isLt
-    have hn' : n = 1 ∨ n = 2 := by omega
-    obtain (rfl | rfl) := hn'
-    · have hsmall : ∀ g : Perm (Fin 1), g = 1 := by decide
-      exact ⟨1, by ext g; rw [hsmall g, map_one, map_one]⟩
-    · have hsmall : ∀ g : Perm (Fin 2), g = 1 ∨ g = swap 0 1 := by decide
-      have hs : (swap (0 : Fin 2) 1 : Perm (Fin 2)) ≠ 1 := by decide
-      refine ⟨1, ?_⟩
-      apply MulEquiv.ext
-      intro g
-      obtain (rfl | rfl) := hsmall g
-      · simp
-      · obtain (he | he) := hsmall (φ (swap 0 1))
-        · exact (hs (φ.injective (he.trans (map_one φ).symm))).elim
-        · simpa using he
+    -- transpositions (core)
+    have mem (g : Perm (Fin n)) (k : Fin n) : φ g (σ k) = σ k ↔ g k = k := by
+      change φ.toMonoidHom g ∈ P (f k) ↔ g ∈ P k
+      rw [← hf]
+      constructor
+      · rintro ⟨x, hx, he⟩
+        exact (φ.injective he : x = g) ▸ hx
+      · exact fun h => ⟨g, h, rfl⟩
+    have intersection (a b : Fin n) (g : Perm (Fin n)) :
+        (φ g = 1 ∨ φ g = swap (σ a) (σ b)) ↔ g = 1 ∨ g = swap a b := by
+      rw [← offPair, ← offPair]
+      constructor
+      · intro h k ka kb
+        exact (mem g k).mp (h _ (σ.injective.ne ka) (σ.injective.ne kb))
+      · intro h l la lb
+        obtain ⟨k, rfl⟩ := σ.surjective l
+        exact (mem g k).mpr (h _ (mt (congrArg σ) la) (mt (congrArg σ) lb))
+    have swaps (a b : Fin n) (hab : a ≠ b) : φ (swap a b) = swap (σ a) (σ b) := by
+      refine ((intersection a b _).mpr (.inr rfl)).resolve_left ?_
+      intro he
+      exact hab (swap_eq_one_iff.mp (φ.injective (he.trans (map_one φ).symm)))
+    -- inner
+    refine ⟨σ, MulEquiv.ext fun g => ?_⟩
+    have hg : g ∈ Subgroup.closure {x : Perm (Fin n) | x.IsSwap} := by
+      rw [Perm.closure_isSwap]; trivial
+    apply MonoidHom.eqOn_closure (f := φ.toMonoidHom) (g := (MulAut.conj σ).toMonoidHom) _ hg
+    rintro _ ⟨a, b, hab, rfl⟩
+    change φ (swap a b) = σ * swap a b * σ⁻¹
+    rw [swaps a b hab, ← swap_apply_apply]
+
+/-- grp.permutations.automorphisms-preserving-point-stabilisers.proof-transpositions-are-intersections-of-stabilisers -/
+theorem stabilizerIntersections (n : ℕ) :
+    (∀ (φ : MulAut (Perm (Fin n))) (i j : Fin n),
+      (MulAction.stabilizer (Perm (Fin n)) i).map φ.toMonoidHom =
+        MulAction.stabilizer (Perm (Fin n)) j →
+      ∃ σ : Perm (Fin n), φ = MulAut.conj σ) ∧
+    (∀ (σ : Perm (Fin n)) (i : Fin n),
+      (MulAction.stabilizer (Perm (Fin n)) i).map (MulAut.conj σ).toMonoidHom =
+        MulAction.stabilizer (Perm (Fin n)) (σ i)) :=
+  ⟨preservingPointStabilizerIsInner, conjugationMapsPointStabilizer⟩
 
 /-- grp.permutations.automorphisms-preserving-point-stabilisers, both directions. -/
 theorem pointStabilizerAutomorphisms (n : ℕ) :
@@ -117,7 +171,7 @@ theorem pointStabilizerAutomorphisms (n : ℕ) :
     (∀ (σ : Perm (Fin n)) (i : Fin n),
       (MulAction.stabilizer (Perm (Fin n)) i).map (MulAut.conj σ).toMonoidHom =
         MulAction.stabilizer (Perm (Fin n)) (σ i)) :=
-  ⟨preservingPointStabilizerIsInner, conjugationMapsPointStabilizer⟩
+  stabilizerIntersections n
 
 /-- grp.permutations.index-n-subgroup-is-s-n-minus-1 and
 grp.permutations.transitive-s5-in-s6 use the same kernel bound in degree at least five. -/

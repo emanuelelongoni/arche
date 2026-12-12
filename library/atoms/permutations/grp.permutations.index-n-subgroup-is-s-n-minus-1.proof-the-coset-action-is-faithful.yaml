@@ -7,9 +7,9 @@ body: |-
 
   *The kernel is trivial.* By [[grp.actions.coset-action]], left multiplication is a homomorphism $\theta \colon S_n \to \mathrm{Sym}(X)$ whose kernel $K$ is a normal subgroup of $S_n$ contained in $H$. Since $[S_n : H] = n$ and $|S_n| = n!$ ([[grp.permutations.order-of-sn]]), $|H| = (n-1)!$ and $|K|$ divides $(n-1)!$ ([[grp.cosets.lagrange]]).
 
-  - $n \ge 5$. The normal subgroups of $S_n$ are $\lbrace e \rbrace$, $A_n$ and $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]). The last two have $n!/2$ and $n!$ elements, both more than $(n-1)!$ because $n > 2$. So $K = \lbrace e \rbrace$.
-  - $n = 4$. The normal subgroups of $S_4$ are $\lbrace e \rbrace$, $V$, $A_4$ and $S_4$, of orders $1$, $4$, $12$ and $24$ ([[grp.permutations.normal-subgroups-of-s4]]). Only $1$ divides $3! = 6$. So $K = \lbrace e \rbrace$.
-  - $n = 3$. Here $|H| = 2$. If $K \ne \lbrace e \rbrace$ then $K = H = \lbrace e, \tau \rbrace$ with $\tau$ of order $2$, so $\tau$ is a transposition $(a\,b)$. With $c$ the third point, $(b\,c)(a\,b)(b\,c)^{-1} = (a\,c) \notin K$, so $K$ is not normal. Hence $K = \lbrace e \rbrace$.
+  - $n \ge 5$. The normal subgroups of $S_n$ are $\lbrace e \rbrace$, $A_n$ and $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]). The last two have $n!/2$ ([[grp.permutations.alternating-group]]) and $n!$ elements, both more than $(n-1)!$ because $n > 2$. So $K = \lbrace e \rbrace$.
+  - $n = 4$. The normal subgroups of $S_4$ are $\lbrace e \rbrace$, $V$, $A_4$ and $S_4$, of orders $1$, $4$, $12$ and $24$ ([[grp.permutations.normal-subgroups-of-s4]]; $V$ has four elements by [[grp.permutations.klein-four-in-s4]], and $|A_4| = 12$). Only $1$ divides $3! = 6$. So $K = \lbrace e \rbrace$.
+  - $n = 3$. Here $|H| = 2$. If $K \ne \lbrace e \rbrace$ then $K = H = \lbrace e, \tau \rbrace$ with $\tau$ of order $2$. The elements of $S_3$ other than $e$ are the three transpositions and the two $3$-cycles, which have order $3$; so $\tau$ is a transposition $(a\,b)$. With $c$ the third point, $(b\,c)(a\,b)(b\,c)^{-1} = (a\,c) \notin K$, so $K$ is not normal. Hence $K = \lbrace e \rbrace$.
   - $n \le 2$. Here $|H| = (n-1)! = 1$, so $K = \lbrace e \rbrace$.
 
   *Part 1.* $\theta$ is injective, because its kernel is trivial ([[grp.homs.injective-iff-trivial-kernel]]). The set $X$ has $n$ elements, so $\mathrm{Sym}(X)$ has $n!$ elements, as many as $S_n$. An injective map between finite sets of the same size is a bijection. So $\theta$ is an isomorphism.
@@ -28,6 +28,8 @@ source:
 proves: grp.permutations.index-n-subgroup-is-s-n-minus-1
 scope_review: reconciled
 references:
+- grp.permutations.klein-four-in-s4
+- grp.permutations.alternating-group
 - tech.act-on-cosets
 - tech.list-the-possible-kernels
 - grp.actions.coset-action
@@ -59,6 +61,12 @@ requires:
 - atom: grp.homs.conjugation-automorphism
   capability: apply
   reason: Composing a conjugation with a conjugation gives a conjugation, which is used to compare two numberings.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A_n has n!/2 elements, which is more than (n-1)! for n at least 5 and is 12 for n = 4.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The normal four-group of S_4 has four elements, and 4 does not divide 6.
 techniques:
 - atom: tech.act-on-cosets
   citation: The subgroup of index $n$ is turned into a homomorphism from $S_n$ to the symmetric group of its $n$ cosets ([[tech.act-on-cosets]]).

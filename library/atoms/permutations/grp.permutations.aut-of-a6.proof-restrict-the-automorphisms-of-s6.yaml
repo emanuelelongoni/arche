@@ -22,7 +22,7 @@ body: |-
 
   This proves part 1.
 
-  *Part 2.* $|\mathrm{Aut}(A_6)| = |\mathrm{Aut}(S_6)| = 1440$ and $\mathrm{Inn}(S_6)$ has index $2$ in $\mathrm{Aut}(S_6)$ (part 3 of [[grp.permutations.outer-automorphism-of-s6]]). The image of $r$ is $\rho(\mathrm{Inn}(S_6))$, so it has index $2$ and $720$ elements; hence $r$ is injective (this is also part 1 of [[grp.permutations.aut-of-an]]) and not onto. The inner automorphisms of $A_6$ are the $r(s)$ with $s \in A_6$ ([[grp.homs.inner-automorphism]]). As $r$ is injective and $[S_6 : A_6] = 2$, they have index $2$ in $r(S_6)$, hence index $2 \cdot 2 = 4$ in $\mathrm{Aut}(A_6)$ ([[grp.cosets.index-multiplicative]]).
+  *Part 2.* $|\mathrm{Aut}(A_6)| = |\mathrm{Aut}(S_6)| = 1440$ and $\mathrm{Inn}(S_6)$ has index $2$ in $\mathrm{Aut}(S_6)$ (part 3 of [[grp.permutations.outer-automorphism-of-s6]]). The image of $r$ is $\rho(\mathrm{Inn}(S_6))$, so it has index $2$ and $720$ elements; hence $r$ is injective (this is also part 1 of [[grp.permutations.aut-of-an]]) and not onto. The inner automorphisms of $A_6$ are the $r(s)$ with $s \in A_6$ ([[grp.homs.inner-automorphism]]). As $r$ is injective and $[S_6 : A_6] = 2$ ([[grp.permutations.alternating-group]]), they have index $2$ in $r(S_6)$, hence index $2 \cdot 2 = 4$ in $\mathrm{Aut}(A_6)$ ([[grp.cosets.index-multiplicative]]).
 
   *Part 3.* If $\psi = r(\sigma)$, then $\psi$ carries each $3$-cycle to a conjugate of it, a $3$-cycle. If $\psi \notin r(S_6)$, the first case above is excluded, so $\psi(D_1) = D_2$ and $\psi(D_2) = D_1$. $\blacksquare$
 source:
@@ -30,6 +30,7 @@ source:
 proves: grp.permutations.aut-of-a6
 scope_review: reconciled
 references:
+- grp.permutations.alternating-group
 - grp.permutations.unique-subgroup-of-index-two
 - grp.permutations.centraliser-of-an-in-sn
 - grp.permutations.order-three-class-sizes
@@ -69,6 +70,9 @@ requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: Index 2 inside a subgroup of index 2 gives index 4.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A_6 has index 2 in S_6, so the inner automorphisms of A_6 have index 2 among the conjugations by S_6.
 techniques:
 - atom: tech.transport-structure-along-an-isomorphism
   citation: An automorphism of $A_6$ respects the order of elements and conjugacy in $A_6$, so it permutes the two classes of elements of order $3$ ([[tech.transport-structure-along-an-isomorphism]]).

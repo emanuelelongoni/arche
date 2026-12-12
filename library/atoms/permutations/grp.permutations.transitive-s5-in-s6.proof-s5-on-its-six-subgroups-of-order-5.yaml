@@ -9,7 +9,7 @@ body: |-
 
   *Part 1: transitive.* If $Q$ is a subgroup of order $5$, so is $gQg^{-1}$, and $g \cdot Q = gQg^{-1}$ is an action of $S_5$ on the set $Y$ of the six subgroups. Let $Q = \langle x \rangle$ and $Q' = \langle y \rangle$ be two of them. The $5$-cycles $x$ and $y$ have the same cycle type, so $y = gxg^{-1}$ for some $g \in S_5$ ([[grp.permutations.conjugacy-is-cycle-type]]), and then $gQg^{-1} = \langle gxg^{-1} \rangle = Q'$.
 
-  *Part 2.* Let $b \colon Y \to \lbrace 1, \dots, 6 \rbrace$ be the numbering, and let $\Phi(g)$ be the permutation $b(Q) \mapsto b(gQg^{-1})$. Then $\Phi$ is a homomorphism. Fix $Q \in Y$. Its stabiliser is the normaliser $N = \lbrace g : gQg^{-1} = Q \rbrace$, and since the orbit of $Q$ has six elements, $|N| = 120/6 = 20$ ([[grp.actions.orbit-stabiliser-index]]). The kernel $K$ of $\Phi$ fixes $Q$, so $K \le N$ and $|K| \le 20$. But $K$ is a normal subgroup of $S_5$, hence one of $\lbrace e \rbrace$, $A_5$, $S_5$ ([[grp.permutations.normal-subgroups-of-sn]]), and the last two have $60$ and $120$ elements. So $K = \lbrace e \rbrace$ and $\Phi$ is injective ([[grp.homs.injective-iff-trivial-kernel]]).
+  *Part 2.* Let $b \colon Y \to \lbrace 1, \dots, 6 \rbrace$ be the numbering, and let $\Phi(g)$ be the permutation $b(Q) \mapsto b(gQg^{-1})$. Then $\Phi$ is a homomorphism. Fix $Q \in Y$. Its stabiliser is the normaliser $N = \lbrace g : gQg^{-1} = Q \rbrace$, and since the orbit of $Q$ has six elements, $|N| = 120/6 = 20$ ([[grp.actions.orbit-stabiliser-index]]). The kernel $K$ of $\Phi$ fixes $Q$, so $K \le N$ and $|K| \le 20$. But $K$ is a normal subgroup of $S_5$, hence one of $\lbrace e \rbrace$, $A_5$, $S_5$ ([[grp.permutations.normal-subgroups-of-sn]]), and the last two have $60$ ([[grp.permutations.alternating-group]]) and $120$ elements. So $K = \lbrace e \rbrace$ and $\Phi$ is injective ([[grp.homs.injective-iff-trivial-kernel]]).
 
   *Part 3.* Since $\Phi$ is injective, $H = \Phi(S_5)$ is isomorphic to $S_5$ and has $120$ elements, so its index in $S_6$ is $720/120 = 6$ ([[grp.permutations.order-of-sn]]). Given points $p = b(Q)$ and $p' = b(Q')$, part 1 gives $g$ with $gQg^{-1} = Q'$, and then $\Phi(g)(p) = p'$. So $H$ is transitive. A transitive group on six points fixes none of them, while the stabiliser of a point fixes that point; so $H$ is not the stabiliser of a point. $\blacksquare$
 
@@ -21,6 +21,7 @@ source:
 proves: grp.permutations.transitive-s5-in-s6
 scope_review: reconciled
 references:
+- grp.permutations.alternating-group
 - tech.build-a-set-to-act-on
 - tech.act-by-conjugation-on-subgroups
 - tech.list-the-possible-kernels
@@ -59,6 +60,9 @@ requires:
 - atom: grp.permutations.order-of-sn
   capability: apply
   reason: S_5 has 120 elements and S_6 has 720, which gives the index 6.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A_5 has 60 elements, more than the 20 that bound the kernel.
 techniques:
 - atom: tech.build-a-set-to-act-on
   citation: No action of $S_5$ on six points is given in advance; the six subgroups of order $5$ are a set of six built from the group for it to act on ([[tech.build-a-set-to-act-on]]).

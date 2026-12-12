@@ -27,7 +27,7 @@ body: |-
   - *Order 2.* $\varphi(T_1)$ is a class of $15$ elements of order $2$, so it is $T_1$ or $T_3$. If $\varphi(T_1) = T_1$, then $\varphi$ carries transpositions to transpositions and is inner by [[grp.permutations.automorphisms-preserving-transpositions]]. So $\varphi(T_1) = T_3$. Now $\varphi$ permutes the three classes $T_1, T_2, T_3$. Since $|T_2| = 45$, $\varphi(T_2) = T_2$, and then $\varphi(T_3) = T_1$.
   - *Order 3.* $\varphi$ permutes the two classes $D_1$ and $D_2$. If $\varphi(D_1) = D_1$, then $\varphi$ carries $3$-cycles to $3$-cycles and is inner by [[grp.permutations.automorphisms-preserving-three-cycles]], applied to $G = S_6$. So $\varphi(D_1) = D_2$ and $\varphi(D_2) = D_1$.
   - *Orders 1 and 5.* There is one class of each order, and $\varphi$ carries it onto itself.
-  - *Order 4.* $\varphi(A_6)$ is a subgroup of index $2$ in $S_6$, so $\varphi(A_6) = A_6$ ([[grp.permutations.unique-subgroup-of-index-two]]). Hence $\varphi$ carries even permutations to even ones and odd to odd. A $4$-cycle is odd, and a permutation of type $4,2$ is even. So $\varphi$ carries each of these two classes onto itself.
+  - *Order 4.* $\varphi(A_6)$ is a subgroup of index $2$ in $S_6$, so $\varphi(A_6) = A_6$ ([[grp.permutations.unique-subgroup-of-index-two]]). Hence $\varphi$ carries even permutations to even ones and odd to odd. A $4$-cycle is odd ([[grp.permutations.sign-of-a-cycle]]), and a permutation of type $4,2$ is the product of two odd cycles, so it is even. So $\varphi$ carries each of these two classes onto itself.
   - *Order 6.* $\varphi$ permutes the class of $6$-cycles and the class of type $3,2,1$. Let $x = (1\,2\,3\,4\,5\,6)$. Then $x^3 = (1\,4)(2\,5)(3\,6) \in T_3$, so $\varphi(x)^3 = \varphi(x^3) \in \varphi(T_3) = T_1$. The cube of a $6$-cycle is a conjugate of $x^3$ and lies in $T_3$; so $\varphi(x)$ is not a $6$-cycle, and it has type $3,2,1$. Therefore $\varphi$ exchanges the two classes.
 
   *Part 3.* Let $\varphi$ and $\psi$ be automorphisms that are not inner. By part 2, $\psi(\varphi(T_1)) = \psi(T_3) = T_1$. So $\psi \circ \varphi$ carries transpositions to transpositions and is inner by [[grp.permutations.automorphisms-preserving-transpositions]].
@@ -44,6 +44,7 @@ source:
 proves: grp.permutations.outer-automorphism-of-s6
 scope_review: reconciled
 references:
+- grp.permutations.sign-of-a-cycle
 - grp.permutations.transitive-s5-in-s6
 - grp.permutations.index-n-subgroup-is-s-n-minus-1
 - grp.permutations.conjugacy-is-cycle-type
@@ -100,6 +101,12 @@ requires:
 - atom: grp.permutations.order-of-sn
   capability: apply
   reason: S_6 has 720 elements.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: Gives the sizes 90, 90, 144, 120 and 120 of the classes of orders 4, 5 and 6 quoted in the statement.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: A cycle of even length is odd, which separates the 4-cycles from the permutations of type 4,2 by parity.
 techniques:
 - atom: tech.transport-structure-along-an-isomorphism
   citation: The order of an element, the size of its class, its parity and the class of its cube are all defined from the group operation, so the automorphism respects them; these four invariants locate the image of every class ([[tech.transport-structure-along-an-isomorphism]]).

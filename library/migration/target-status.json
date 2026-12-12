@@ -1682,10 +1682,13 @@
     "document": "migration/lessons/groups/foundations/14-cyclic-by-counting.json"
   },
   "grp.permutations": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/clusters.yaml",
-    "description": "Symmetric and alternating groups"
+    "description": "Symmetric and alternating groups",
+    "successors": [
+      "grp.permutations.symmetric-group"
+    ]
   },
   "lesson.grp.foundations.subgroups": {
     "state": "source-document",
@@ -2350,5 +2353,320 @@
     "successors": [
       "grp.products.central-products-of-d4-and-q8-involutions.proof-squaring-as-a-quadratic-form"
     ]
+  },
+  "grp.permutations.number-of-classes-of-sn.proof-classes-are-cycle-types": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "two permutations are conjugate exactly when they have the same cycle type, and the cycle types of elements of S_n are the partitions of n",
+    "successors": [
+      "grp.permutations.number-of-classes-of-sn.proof-classes-match-partitions"
+    ]
+  },
+  "grp.permutations.centraliser-of-n-cycle.proof-commuting-forces-a-power": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "if tau commutes with the n-cycle sigma and tau(1) = sigma^j(1) then tau(sigma^i(1)) = sigma^(i+j)(1) for every i, so tau = sigma^j; for an (n-1)-cycle tau must fix the fixed point, and the same argument runs on the other n-1 points",
+    "successors": [
+      "grp.permutations.centraliser-of-n-cycle.proof-follow-one-point-round-the-cycle"
+    ]
+  },
+  "grp.permutations.centraliser-of-n-cycle.proof-compare-with-the-order-formula": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "the cyclic group lies in the centraliser, and the formula for the order of a centraliser gives n for an n-cycle and n-1 for an (n-1)-cycle",
+    "successors": [
+      "grp.permutations.centraliser-of-n-cycle.proof-count-the-n-cycles"
+    ]
+  },
+  "grp.permutations.cycle-as-transpositions.proof-peel-off-one-transposition": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "(a_1 ... a_k) = (a_1 a_k)(a_1 ... a_(k-1)), and induct on k",
+    "successors": [
+      "grp.permutations.cycle-as-transpositions.proof-peel-off-the-last-point"
+    ]
+  },
+  "grp.permutations.sign.proof-determinant-of-the-permutation-matrix": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "send sigma to its permutation matrix and take the determinant; this is a proof only when det and its multiplicativity have been built without the sign, for example by cofactor expansion and row operations, and the lesson says so",
+    "successors": [
+      "grp.permutations.eg-sign-permutation-matrices"
+    ]
+  },
+  "grp.permutations.false-simple-subgroup-of-index-two-gives-three-normal-subgroups": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "a group with a simple normal subgroup of index 2 has exactly three normal subgroups"
+  },
+  "grp.permutations.an-simple.proof-element-of-smallest-support": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "choose x != e in N moving the fewest points; if x is not a 3-cycle, some g x g^-1 x^-1 is a non-identity element of N moving fewer points"
+  },
+  "grp.permutations.an-simple.proof-induct-through-a-point-stabiliser": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "for n >= 6 a suitable g x g^-1 x^-1 is a non-identity element of N fixing a point; N meets that point stabiliser, a copy of the simple group A_(n-1), in a non-trivial normal subgroup, hence contains it and so a 3-cycle; A_5 is the base"
+  },
+  "grp.permutations.actions-on-few-points": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "for n >= 5 and m < n, every homomorphism A_n -> S_m is trivial and every homomorphism S_n -> S_m has image of order at most 2",
+    "successors": [
+      "grp.permutations.homomorphic-images-of-sn"
+    ],
+    "residual": [
+      "The statement itself, for n >= 5 and m < n: every homomorphism A_n -> S_m is trivial, and every homomorphism S_n -> S_m has image of order at most 2. The successor gives 'injective, trivial, or kernel A_n' for an arbitrary codomain; it does not exclude the injective case when the codomain is S_m with m < n."
+    ]
+  },
+  "grp.permutations.false-small-index-in-a4": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "for every n >= 3, A_n has no proper subgroup of index less than n"
+  },
+  "grp.permutations.small-index-in-sn.proof-intersect-with-an": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "H intersect A_n has index at most [S_n : H] in A_n, so it is A_n by the theorem for A_n"
+  },
+  "grp.permutations.actions-on-few-points.proof-the-kernel-is-a-normal-subgroup-and-count": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "the kernel is 1, A_n or S_n, and it is not 1 because n!/2 > m!",
+    "successors": [
+      "grp.permutations.homomorphic-images-of-sn.proof-the-kernel-is-a-normal-subgroup"
+    ],
+    "residual": [
+      "The counting step as a proof of grp.permutations.actions-on-few-points: an injective homomorphism into S_m is impossible because n!/2 > m! for m < n and n >= 5 (already n!/2 > (n-1)! needs n > 2). The successor proves the list of possible kernels only."
+    ]
+  },
+  "grp.permutations.transitivity-of-sn-and-an": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "S_n is sharply n-transitive; for n >= 3, A_n is sharply (n-2)-transitive and not (n-1)-transitive"
+  },
+  "grp.permutations.false-transitive-is-2-transitive": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "a transitive group is 2-transitive",
+    "successors": [
+      "grp.permutations.false-primitive-is-2-transitive",
+      "grp.permutations.false-primitive-is-2-transitive.witness"
+    ],
+    "residual": [
+      "A refuted-claim record for the weaker hypothesis 'a transitive group is 2-transitive'. The successor refutes the claim with 'primitive' in place of 'transitive', by the blueprint's witness (C_3 on 3 points, order 3 not divisible by 6), which refutes this claim as well.",
+      "Degree 3 is the smallest possible: every transitive group of degree 2 is 2-transitive, and in degree 1 there are no pairs of distinct points. Not stated in the successor."
+    ]
+  },
+  "grp.permutations.false-2-transitive-is-3-transitive": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "a 2-transitive group is 3-transitive",
+    "successors": [
+      "grp.permutations.eg-regular-normal-subgroups-in-small-degrees"
+    ],
+    "residual": [
+      "A refuted-claim record for 'a 2-transitive group is 3-transitive' with the witness A_4 on 4 points. The successor shows that A_4 is 2-transitive on 4 points; no atom states that it is not 3-transitive (its order 12 is not divisible by 4*3*2 = 24, by grp.permutations.order-of-k-transitive-group).",
+      "Degree 4 is the smallest possible: a 2-transitive group of degree 3 has order divisible by 6, so it is S_3, which is 3-transitive; degree 2 has no triples of distinct points."
+    ]
+  },
+  "grp.permutations.false-normal-subgroup-of-transitive-is-transitive": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "a non-trivial normal subgroup of a transitive group is transitive",
+    "successors": [
+      "grp.actions.false-normal-subgroup-of-transitive-is-transitive",
+      "grp.actions.false-normal-subgroup-of-transitive-is-transitive.witness"
+    ]
+  },
+  "grp.permutations.false-transitive-contains-an-n-cycle": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "a transitive subgroup of S_n contains an n-cycle"
+  },
+  "grp.permutations.false-prime-degree-with-an-involution": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "a transitive subgroup of S_p that contains an element of order 2 is S_p"
+  },
+  "grp.permutations.transitivity-of-sn-and-an.proof-two-spare-points-repair-the-parity": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "a map defined on n-2 points extends to exactly two permutations, differing by the transposition of the two remaining points, and exactly one of them is even"
+  },
+  "grp.permutations.prime-degree-with-a-transposition.proof-classes-of-exchangeable-points": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "i ~ j iff i = j or (i j) lies in G is an equivalence relation preserved by G; its classes have equal size dividing p and one has at least two points, so every transposition lies in G",
+    "successors": [
+      "grp.permutations.primitive-with-a-transposition.proof-invariant-equivalence-relation",
+      "grp.permutations.block-size-divides-degree"
+    ]
+  },
+  "grp.permutations.orbits-of-a-normal-subgroup.proof-translate-an-orbit": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "g(N x) = N g(x) because gN = Ng, so g carries orbits of N to orbits of N, and transitivity of G moves any one to any other",
+    "successors": [
+      "grp.actions.normal-subgroup-orbits-equal-size.proof-translate-an-orbit"
+    ]
+  },
+  "grp.permutations.false-union-of-blocks-is-a-block": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "the union of two blocks with a common point is a block"
+  },
+  "grp.permutations.block-size-divides-degree.proof-translates-partition": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "the translates of a block are blocks of the same size, pairwise equal or disjoint, and cover X by transitivity",
+    "successors": [
+      "grp.permutations.block-size-divides-degree.proof-count-the-parts-of-the-block-system",
+      "grp.permutations.block"
+    ]
+  },
+  "grp.permutations.primitive-iff-stabiliser-maximal.proof-blocks-are-orbits-of-overgroups": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "check that the two constructions produce a subgroup containing G_x and a block containing x, and that they undo one another",
+    "successors": [
+      "grp.linear.primitive-iff-maximal-stabiliser.proof-blocks-are-orbits-of-overgroups"
+    ]
+  },
+  "grp.permutations.two-transitive-is-primitive.proof-break-a-would-be-block": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "if a block contains x and y and misses z, an element fixing x and sending y to z contradicts the definition",
+    "successors": [
+      "grp.linear.two-transitive-action-is-primitive.proof-intersect-a-block-with-its-translate"
+    ]
+  },
+  "grp.permutations.two-transitive-is-primitive.proof-stabiliser-is-maximal-by-double-cosets": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "2-transitivity gives G = G_x union G_x g G_x for any g outside G_x, so a subgroup properly containing G_x is G",
+    "successors": [
+      "grp.linear.normal-subgroups-of-primitive-groups.proof-two-transitive-through-the-stabiliser"
+    ]
+  },
+  "grp.permutations.normal-subgroup-of-primitive-group.proof-orbits-of-a-normal-subgroup-are-blocks": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "G permutes the orbits of N, so each orbit is a block; primitivity makes the orbits singletons or all of X",
+    "successors": [
+      "grp.linear.normal-subgroups-of-primitive-groups.proof-orbits-of-a-normal-subgroup-are-blocks"
+    ]
+  },
+  "grp.permutations.an-simple.proof-regular-normal-subgroup": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "induct on n: a non-trivial normal subgroup N of A_n is transitive and meets the simple point stabiliser A_(n-1) in 1 or everything; everything gives a 3-cycle; trivial makes N act with trivial point stabilisers, of order n >= 6, inside the 4-transitive group A_n, which the regular normal subgroup theorem forbids"
+  },
+  "grp.permutations.outer-automorphism-of-s6.proof-synthemes-and-totals": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "the 15 partitions of six points into three pairs can be grouped into six families of five that cover every pair once; S_6 permutes the six families, and a transposition acts on them as a triple transposition"
+  },
+  "grp.permutations.fifteen-puzzle": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "in the 15-puzzle a position with the blank in its home corner can be reached from the solved position iff the permutation of the fifteen tiles is even"
+  },
+  "grp.permutations.derangements": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "the number of permutations of n points with no fixed point is n! times the sum over k from 0 to n of (-1)^k / k!"
+  },
+  "grp.permutations.false-every-position-is-solvable": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "every arrangement of the fifteen tiles with the blank at home can be solved"
+  },
+  "grp.permutations.false-product-of-3-cycles-has-order-3": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "a product of two 3-cycles has order 1 or 3",
+    "successors": [
+      "grp.permutations.eg-alternating-products-of-3-cycles"
+    ],
+    "residual": [
+      "A refuted-claim record for 'a product of two 3-cycles has order 1 or 3' with the witness (1 2 3)(1 2 4) = (1 3)(2 4) in S_4, of order 2. The successor contains products of two 3-cycles of orders 2 and 5 ((1 3 2)(1 3 4) = (1 2)(3 4), (1 2 3)(3 4 5) = (1 2 3 4 5)) but does not state or refute the claim."
+    ]
+  },
+  "grp.permutations.false-involutions-generate-a-2-group": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "a subgroup of S_n generated by elements of order 2 has order a power of 2",
+    "successors": [
+      "grp.foundations.false-two-involutions-small"
+    ],
+    "residual": [
+      "A refuted-claim record for 'a subgroup of S_n generated by elements of order 2 has order a power of 2' with the witness <(1 2), (2 3)> = S_3 of order 6. The successor uses the same witness against a different claim (at most four elements)."
+    ]
+  },
+  "grp.permutations.fifteen-puzzle.proof-parity-invariant-and-3-cycles": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "each move is a transposition involving the blank and changes the colour of the blank's square on a chessboard colouring, so a closed tour of the blank is an even permutation; conversely short tours give 3-cycles of tiles, enough to generate A_15"
+  },
+  "grp.permutations.involution-recurrence.proof-condition-on-the-image-of-n": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "n is fixed, or it is exchanged with one of n-1 points and the rest is a solution on n-2 points; for the parity, the elements with x^2 != e pair off with their inverses and n! is even",
+    "successors": [
+      "grp.permutations.involution-recurrence.proof-fix-or-pair-the-last-point"
+    ],
+    "residual": [
+      "The parity argument of the blueprint: the elements of S_n with x^2 != e pair off with their inverses, so t_n and n! have the same parity, and n! is even for n >= 2. The successor proves the recurrence by the same case split on the image of n, and gets the parity by induction from the recurrence instead."
+    ]
+  },
+  "grp.permutations.derangements.proof-inclusion-exclusion": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "the permutations fixing a given set of k points number (n-k)!; alternate over the sets"
+  },
+  "grp.permutations.derangements.proof-recurrence-on-the-image-of-n": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.permutations.yaml",
+    "description": "d_n = (n-1)(d_(n-1) + d_(n-2)) according to whether n and its image are exchanged; then solve the recurrence"
   }
 }

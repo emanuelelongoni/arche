@@ -1921,10 +1921,29 @@
     "document": "migration/lessons/groups/permutations/05-sign.json"
   },
   "grp.permutations.cycle-statistics": {
-    "state": "planned",
+    "state": "resolved",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "over S_n the average number of fixed points is 1, the average number of cycles is 1 + 1/2 + ... + 1/n, and the point 1 lies in a cycle of length k with probability 1/n for each k from 1 to n"
+    "description": "over S_n the average number of fixed points is 1, the average number of cycles is 1 + 1/2 + ... + 1/n, and the point 1 lies in a cycle of length k with probability 1/n for each k from 1 to n",
+    "successors": [
+      "grp.permutations.average-number-of-cycles",
+      "grp.permutations.cycle-of-a-point-has-uniform-length"
+    ]
+  },
+  "grp.permutations.cycle-statistics.proof-count-pairs-in-two-ways": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.permutations.average-number-of-cycles.proof-choose-the-cycle-first"
+    ]
+  },
+  "grp.permutations.cycle-statistics.proof-where-the-cycle-of-1-closes": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.permutations.cycle-of-a-point-has-uniform-length.proof-choose-the-rest-of-the-cycle",
+      "grp.permutations.average-number-of-cycles.proof-count-the-points-in-cycles-of-length-k"
+    ]
   },
   "grp.permutations.a5-simple.proof-a-normal-subgroup-is-transitive": {
     "state": "source-reference-only",

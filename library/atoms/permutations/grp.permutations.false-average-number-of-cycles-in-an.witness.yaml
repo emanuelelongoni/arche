@@ -1,0 +1,37 @@
+id: grp.permutations.false-average-number-of-cycles-in-an.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $n = 3$. The group $A_3$ has three elements: the identity, with three cycles, and the $3$-cycles $(1\,2\,3)$ and $(1\,3\,2)$, with one cycle each. The average number of cycles is
+
+  $$\frac{3 + 1 + 1}{3} = \frac53 , \qquad \text{while} \qquad 1 + \frac12 + \frac13 = \frac{11}{6} .$$
+
+  So the claim fails for $n = 3$.
+
+  *What goes wrong.* The sign of $\sigma \in S_n$ is $(-1)^{n - c(\sigma)}$ ([[grp.permutations.sign-formulas]]). So the even permutations are exactly those whose number of cycles has the same parity as $n$: passing from $S_n$ to $A_n$ selects the elements by their number of cycles. In $S_3$ the even permutations have $3$ or $1$ cycles and the three odd ones, the transpositions, have exactly $2$. The averages are $\frac53$ over $A_3$ and $2$ over the odd permutations, and the average of these two, $\frac{11}{6}$, is the average over $S_3$.
+
+  *Length by length.* In $A_3$ the total number of fixed points is $3 + 0 + 0 = 3 = |A_3|$, so the average number of fixed points is $1$, as in $S_3$. The total number of cycles of length $2$ is $0$, where the average $\frac12$ would require $\frac32$; the total number of cycles of length $3$ is $2$, where the average $\frac13$ would require $1$.
+
+  *Other degrees.* For $n = 2$ the group $A_2$ is trivial and its one element has two cycles, against $1 + \frac12$. For $n = 4$, $A_4$ consists of the identity (four cycles), the three permutations of type $2^2$ (two cycles each) and the eight $3$-cycles (two cycles each, counting the fixed point), so the average is $(4 + 6 + 16)/12 = \frac{13}{6}$, against $\frac{25}{12}$ ([[grp.permutations.eg-cycle-statistics-of-s4]]). A machine count for $2 \le n \le 8$ finds that the average over $A_n$ minus $1 + \frac12 + \cdots + \frac1n$ equals $\frac{(-1)^n}{n(n-1)}$, so it is above the harmonic number in even degrees and below it in odd degrees; this formula is computed for those degrees and is not proved here. The claim is true for $n = 1$, where $A_1 = S_1$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+refutes: grp.permutations.false-average-number-of-cycles-in-an
+references:
+- grp.permutations.sign-formulas
+- grp.permutations.eg-cycle-statistics-of-s4
+requires:
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The sign is (-1) to the power n minus the number of cycles, so the even permutations are those whose number of cycles has the parity of n.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements of A_3 and A_4 are written in cycle notation.
+- atom: grp.permutations.eg-cycle-statistics-of-s4
+  capability: read
+  reason: Supplies the cycle counts of the elements of S_4 used for A_4 and the value 25/12.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: A_n is the group of even permutations, over which the average is taken.
+prerequisite_assessment:
+  assessor: Fable

@@ -31,3 +31,11 @@ requires:
 - atom: grp.foundations.abelian-group
   capability: apply
   reason: Commutativity allows the factors to be regrouped in inverse pairs.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The inverse of an inverse is the original element, so inversion is its own inverse and the
+    pairs are disjoint.
+- atom: grp.foundations.generalised-associativity
+  capability: apply
+  reason: Bracket the product of all elements freely so that, with commutativity, the factors regroup
+    into inverse pairs.

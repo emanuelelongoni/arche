@@ -1,0 +1,17 @@
+id: grp.nilpotent.false-proper-subgroups-nilpotent-means-nilpotent-or-prime-order
+kind: refuted-claim
+cluster: nilpotent
+status: draft
+body: |-
+  **False: "a finite group that is not nilpotent, all of whose proper subgroups are nilpotent, has order $pq$ for two primes $p$ and $q$."**
+
+  *Why it is tempting.* The first such groups one meets are $S_3$, $D_5$ and $D_7$, of orders $6$, $10$ and $14$, and a non-abelian group of order $pq$ always has this property, since its proper subgroups have order $1$, $p$ or $q$. What Schmidt's theorem gives is the order $p^a q^b$ with $a, b \ge 1$ ([[grp.nilpotent.schmidt-minimal-non-nilpotent]]), and the exponents can be larger than $1$.
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 693
+  last: 693
+references:
+- grp.nilpotent.schmidt-minimal-non-nilpotent
+prerequisite_assessment:
+  assessor: Fable
+  reason: The claim uses only the notions of a nilpotent group and of the order of a group, which the text names; its refutation is in the witness, which carries its own list.

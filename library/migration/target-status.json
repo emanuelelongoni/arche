@@ -1418,10 +1418,21 @@
     ]
   },
   "grp.nilpotent.schmidt-minimal-non-nilpotent": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.nilpotent.yaml",
-    "description": "a finite group all of whose proper subgroups are nilpotent is solvable; if it is not nilpotent its order is p^a q^b, one Sylow subgroup is normal and the other is cyclic"
+    "description": "a finite group all of whose proper subgroups are nilpotent is solvable; if it is not nilpotent its order is p^a q^b, one Sylow subgroup is normal and the other is cyclic",
+    "successors": [
+      "grp.nilpotent.proper-subgroups-nilpotent-implies-solvable",
+      "grp.nilpotent.schmidt-minimal-non-nilpotent"
+    ]
+  },
+  "grp.nilpotent.schmidt-minimal-non-nilpotent.proof-minimal-counterexample-and-intersecting-maximal-subgroups": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.nilpotent.proper-subgroups-nilpotent-implies-solvable.proof-minimal-counterexample-and-intersecting-maximal-subgroups"
+    ]
   },
   "grp.nilpotent.fitting-theorem": {
     "state": "resolved",

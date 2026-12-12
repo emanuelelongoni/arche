@@ -1,0 +1,34 @@
+id: grp.nilpotent.false-schmidt-shape-implies-minimal-non-nilpotent.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $G = C_3 \times S_3$, of order $18 = 2 \cdot 3^2$; here $p = 2$ and $q = 3$. Write $C_3 = \langle c \rangle$ and $A_3 = \langle (1\,2\,3) \rangle$.
+
+  *$G$ has the shape.* The subgroup $Q = C_3 \times A_3$ has order $9$ and index $2$, so it is a Sylow $3$-subgroup and it is normal. The subgroup $P = \lbrace e \rbrace \times \langle (1\,2) \rangle$ has order $2$, so it is a Sylow $2$-subgroup; it is cyclic, and its only proper subgroup is trivial, hence central. All Sylow $2$-subgroups are conjugate to $P$, so they have the same properties. And $G$ is not nilpotent: in a finite nilpotent group every Sylow subgroup is normal ([[grp.nilpotent.finite-characterisation]]), while $P$ is not normal, because
+
+  $$(e, (1\,2\,3)) \cdot (e, (1\,2)) \cdot (e, (1\,2\,3))^{-1} = (e, (2\,3)) \notin P .$$
+
+  *$G$ has a proper subgroup that is not nilpotent.* The subgroup $\lbrace e \rbrace \times S_3$ has order $6 < 18$. Its Sylow $2$-subgroup $P$ is not normal in it, by the same computation, so it is not nilpotent.
+
+  *Where the reading fails.* In a minimal non-nilpotent group the product of the Sylow $p$-subgroup $P$ with any normal $q$-subgroup $B$ is either the whole group or a nilpotent group in which $P$ commutes with $B$; that is the core step of the proof of Schmidt's theorem. Here $B = \lbrace e \rbrace \times A_3$ is a normal $3$-subgroup, $PB = \lbrace e \rbrace \times S_3$ is proper, and $P$ does not commute with $B$. Conditions on the Sylow subgroups alone do not see this.
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+refutes: grp.nilpotent.false-schmidt-shape-implies-minimal-non-nilpotent
+references:
+- grp.nilpotent.finite-characterisation
+requires:
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: A finite group with a Sylow subgroup that is not normal is not nilpotent; used for the group and for its subgroup of order 6.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: A subgroup of order 9 or 2 in a group of order 18 is a Sylow subgroup, and Sylow subgroups for one prime are conjugate.
+- atom: grp.nilpotent.schmidt-minimal-non-nilpotent
+  capability: read
+  reason: The witness is measured against the four conclusions of that theorem.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup of order 9 has index 2, which is what makes it normal.
+prerequisite_assessment:
+  assessor: Fable

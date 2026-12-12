@@ -7,7 +7,7 @@ body: |-
 
   The terms are those of [[grp.free.coset-enumeration]]. The claim differs from [[grp.free.coset-enumeration-correct]] in one point: the table is not required to have been reached by a run.
 
-  *Why it is tempting.* The test for stopping a coset enumeration looks only at the table in hand, and the conditions listed are exactly those of a closed table. It seems that a table passing the test should be as good as one produced by the procedure, for instance a table guessed or copied from elsewhere.
+  *Why it is tempting.* The test for stopping a coset enumeration looks only at the table in hand, and the conditions listed are those of a closed table, together with connectedness, which every table of a run has. It seems that a table passing the test should be as good as one produced by the procedure, for instance a table guessed or copied from elsewhere.
 source:
   path: library/migration/source/blueprint/grp.free.yaml
   first: 764
@@ -15,6 +15,9 @@ source:
 references:
 - grp.free.coset-enumeration
 - grp.free.coset-enumeration-correct
+requires:
+- atom: grp.free.coset-enumeration
+  capability: read
+  reason: The claim is stated in the terms defined there (coset table, scan, closed table, run).
 prerequisite_assessment:
   assessor: Fable
-  reason: The claim is stated in the terms of the definition of coset enumeration, which is named in the text; reading it needs nothing beyond that definition's own prerequisites, and it is refuted by the witness, which carries its own list.

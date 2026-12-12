@@ -27,3 +27,11 @@ requires:
   reason: The labelling takes values in the right cosets of the subgroup.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/CosetEnumeration.lean
+  declaration: Arche.Lessons.Free.CosetEnumeration.tablesAreSound
+  scope: >-
+    The statement as written, for every table of a finite run; finiteness of X, R and Y is not assumed. The only hypothesis is Reachable R Y T. The conclusion gives connectedness, the existence of a coset labelling, the formula c(ω) = H·value(w) for every labelling and every walk from row 1, and that two labellings agree on the rows. Model of the procedure in the file: letters are pairs of a symbol and a sign, words are lists, G is Mathlib's PresentedGroup on the classes of the relator words, H is Subgroup.closure of the values of the subgroup generators, and right cosets are the quotient by QuotientGroup.rightRel. A table has a finite set of rows in the natural numbers containing 1, a counter `last` holding the greatest row number ever used, and its entries as a functional graph obeying rule (T). A scan is given by a splitting of the word into the part read forwards, the unread middle and the part read backwards, with the two stopping conditions of the definition. The moves are relations between tables: a definition adds row last + 1, a deduction adds the two entries, and a coincidence is specified by the smallest equivalence relation containing the pair and closed under rule (C), with survivors the least rows and the new entries the images of the old ones. Reachable is the set of tables of finite runs from the one-row table, with no step taken from a closed table. The file does not prove that each move can be carried out (that a table satisfying the specification of a coincidence exists); the theorems hold for every table that satisfies the specifications. A labelling is a function on all natural numbers whose values off the rows are irrelevant, so uniqueness is stated on the rows.
+evidence_assessment:
+  value: certified
+  assessor: Astra

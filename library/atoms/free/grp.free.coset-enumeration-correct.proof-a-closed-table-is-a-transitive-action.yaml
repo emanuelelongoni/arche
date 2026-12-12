@@ -56,3 +56,8 @@ requires:
   reason: Applied to the rows and entries of the closed table; it gives the bijection and the index.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/CosetEnumeration.lean
+  declaration: Arche.Lessons.Free.CosetEnumeration.correct
+  scope: >-
+    All three named steps, in order. rows-carry-cosets applies tablesAreSound and restricts its labelling to the rows. closed-table-meets-the-four-hypotheses is the blocks rule, rel, sub, reaches and edge: total and total_iff turn completeness into maps obeying rule (T), closed_read shows that in a complete table a closing scan has read the whole word forwards, giving ω·r = ω and 1·y = 1, read_walk turns walks of the table into readings of the total maps for connectedness, and the labelling gives the fourth hypothesis at every pair. conclude applies soundClosed and converts the cardinality of the type of rows to the number of rows. The two lemmas are used exactly where the prose uses them. No step is omitted.

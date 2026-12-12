@@ -47,3 +47,11 @@ relations:
 - relation: uses
   target: grp.actions.transitive-is-coset-action
   reason: The lemma is the right-handed form, for a group given by a presentation, of the fact that a transitive action is the action on the cosets of a point stabiliser; hypotheses 2 and 4 together say that the stabiliser of the element 1 is H.
+lean:
+  path: lean/Arche/Lessons/Free/CosetEnumeration.lean
+  declaration: Arche.Lessons.Free.CosetEnumeration.soundClosed
+  scope: >-
+    The statement as written, with no finiteness hypothesis. X and Ω are arbitrary types and R, Y arbitrary sets of words. The data are a point p of Ω, total maps d for the letters and a map c to the right cosets; the hypotheses t, rel, sub, conn, base and edge are rule (T), hypotheses 1, 2 and 3, c(p) = H and c(ω·a) = c(ω)·value(a), and there is no other hypothesis. The conclusion gives that c is bijective, the formula for words, a two-sided inverse sending the coset of the value of w to p·w, and Nat.card Ω = index of H. Nat.card is 0 for an infinite type, as is Mathlib's index for infinite index, so for infinite Ω the equality of cardinalities is carried by the bijection and not by that last clause. The group is PresentedGroup, the subgroup Subgroup.closure, the right cosets the quotient by QuotientGroup.rightRel; Mathlib's index counts left cosets and is converted by quotientRightRelEquivQuotientLeftRel.
+evidence_assessment:
+  value: certified
+  assessor: Astra

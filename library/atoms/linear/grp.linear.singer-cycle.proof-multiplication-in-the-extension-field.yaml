@@ -9,7 +9,7 @@ body: |-
 
   *Notation.* $K$ is a field with $q^n$ elements and $F \subseteq K$ a subfield with $q$ elements. $K^\ast = K \setminus \lbrace 0 \rbrace$ is the multiplicative group of $K$. For $a \in K^\ast$, $m_a : K \to K$ is the map $m_a(x) = ax$. $GL_F(K)$ is the group of invertible $F$-linear maps $K \to K$ under composition. $S = \lbrace m_a : a \in K^\ast \rbrace$.
 
-  **Step 1 (the dimension of $K$ over $F$ is $n$).** $K$ is a vector space over $F$: vectors are added as elements of $K$, and a scalar $c \in F$ multiplies $x \in K$ to $cx$, the product in $K$; the vector space axioms are instances of the field axioms of $K$. As $K$ is finite, it is spanned by finitely many elements, so it has a finite basis, with $d$ elements say. Every element of $K$ is $c_1 b_1 + \cdots + c_d b_d$ for exactly one choice of coefficients $c_i \in F$, so $|K| = q^d$. Since $|K| = q^n$ and $q > 1$, $d = n$.
+  **Step 1 (the dimension of $K$ over $F$ is $n$).** $K$ is a vector space over $F$: vectors are added as elements of $K$, and a scalar $c \in F$ multiplies $x \in K$ to $cx$, the product in $K$; the vector space axioms are instances of the field axioms of $K$. As $K$ is finite, it is spanned by finitely many elements, so it has a finite basis; choose one, $b_1, \dots, b_d$, with $d$ elements. Every element of $K$ is $c_1 b_1 + \cdots + c_d b_d$ for exactly one choice of coefficients $c_i \in F$, so $|K| = q^d$. Since $|K| = q^n$ and $q > 1$, $d = n$. (In particular $n \ge 1$ needs no separate assumption: $|K| \ge 2$.)
 
   **Step 2 (each $m_a$ is an invertible linear map, and $a \mapsto m_a$ is an injective homomorphism).** Let $a \in K^\ast$. For $x, y \in K$ and $c \in F$, by the distributive law and by commutativity and associativity of multiplication in $K$,
 
@@ -92,3 +92,7 @@ steps:
   - regular
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/SingerCycle.lean
+  declaration: Arche.Lessons.Linear.SingerCycle.singerCycle
+  scope: 'For finite fields F and K with K an F-algebra (F a subfield of K), |K| = |F|^n, by the steps of the atom in order. Step dimension is dimension, using Mathlib''s Module.natCard_eq_pow_finrank for the quoted count of a finite vector space. Step linear is left (additivity by the distributive law, homogeneity by commutativity), compose, identity, multiplication (the inverse of m_a is m_(a⁻¹); the homomorphism) and linear (injectivity by evaluating at 1). Step cyclic-image is cyclicImage, using Mathlib''s cyclicity of the units of a finite field for the quoted grp.abelian.finite-subgroup-of-field-cyclic. Step regular, the core step, is solution (for non-zero x, y exactly one unit a with a x = y, namely y x⁻¹) and regular (exactly one element of S carries x to y; transitivity and trivial stabilisers read off). Step matrices is conjugate (h ↦ β⁻¹ h β is a group isomorphism), coords (Mathlib''s identification of the linear automorphisms of Fⁿ with GL_n(F), for the quoted grp.linear.general-linear-group), represent and matrices: for every basis the image subgroup of GL_n(F) is cyclic of order qⁿ − 1 and exactly one of its elements carries a given non-zero vector to another; an element of order qⁿ − 1 follows. The final declaration singerCycle assembles them. No step is left out. The existence of the fields, quoted in the statement, is outside.'

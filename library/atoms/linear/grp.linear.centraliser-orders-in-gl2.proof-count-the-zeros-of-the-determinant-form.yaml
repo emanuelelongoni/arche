@@ -43,7 +43,7 @@ body: |-
 
   **Step 6 (scalar matrices).** Let $a \ne 0$. For every $x \in G$, $x(aI) = ax = (aI)x$. So the centraliser of $aI$ is all of $G$, of order $q(q-1)(q^2-1)$ by [[grp.linear.order-of-gl]], and $x(aI)x^{-1} = aI$ shows that the class of $aI$ is $\lbrace aI \rbrace$. $\blacksquare$
 
-  *Where the hypotheses were used.* That $g$ is not scalar is used in Step 1, through the lemma that describes the commuting matrices; for a scalar matrix every matrix commutes (Step 6). Step 1 holds over every field. Finiteness is used from Step 2 on, where pairs are counted, and the number $r$ of roots enters in Step 3 only.
+  *Where the hypotheses were used.* That $g$ is not scalar is used in Step 1, through the lemma that describes the commuting matrices; for a scalar matrix every matrix commutes (Step 6). Step 1 holds over every field. Step 2 also holds over every field. Finiteness is used from Step 3 on, where the $q - 1$ non-zero values of $\beta$ and then the pairs are counted, and the number $r$ of roots enters in Step 3 only.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 498
@@ -96,3 +96,7 @@ steps:
   output: a non-zero scalar matrix commutes with every matrix, so its centraliser is the whole group and its class has one element
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/CentraliserOrdersInGL2.lean
+  declaration: Arche.Lessons.Linear.CentraliserOrdersInGL2.centraliserOrders
+  scope: 'For a finite field F with q elements and a non-scalar g in GL₂(F), with r the number of roots in F of t² − (tr g) t + det g, by the steps of the atom in order. Step commuting-matrices is commutingMatrices with detN: a bijection from the pairs (α, β) with N(α, β) ≠ 0 onto the centraliser, sending a pair to α I + β g, and commutativity; it uses NonsplitTorus.normalForm, pairInjective and detPair for parts 2 and 3 of the quoted grp.zoo.two-by-two-normal-form and GeneralLinearOverRing.invertWithAdjugate for invertibility. Step zeros-beta-zero is zerosBetaZero. Step zeros-beta-nonzero, the core step, is factor (N(α, β) = β² χ(−α/β)), lines (the explicit bijection (ρ, β) ↦ (−ρβ, β) from roots times non-zero β onto the zeros with β ≠ 0) and zerosBetaNonzero (their number r(q − 1)). Step order is count, factors and orders, with rootBound for r ≤ 2. Step class-size is groupOrder (Mathlib''s Matrix.card_GL_field for the quoted grp.linear.order-of-gl) and classSize, which applies the repository certificate Arche.Lessons.Cosets.ClassSize.finiteClassSizeByLagrange of the quoted grp.actions.class-size-finite-order and divides. Step scalar is scalar. The final declaration centraliserOrders assembles them. No step is left out.'

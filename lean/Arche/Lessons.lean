@@ -117,12 +117,15 @@ import Arche.Lessons.Homomorphisms.MapsFromCyclic
 import Arche.Lessons.Homomorphisms.SecondIsomorphism
 import Arche.Lessons.Homomorphisms.SimpleGroups
 import Arche.Lessons.Linear.AffineTwoTransitive
+import Arche.Lessons.Linear.CentraliserOrdersInGL2
 import Arche.Lessons.Linear.ConjugacyInGL2
 import Arche.Lessons.Linear.EulerRotation
 import Arche.Lessons.Linear.GeneralLinearOverRing
 import Arche.Lessons.Linear.NonsplitTorus
+import Arche.Lessons.Linear.NormaliserOfSplitTorus
 import Arche.Lessons.Linear.OrthogonalSplit
 import Arche.Lessons.Linear.ReflectionsGenerate
+import Arche.Lessons.Linear.SingerCycle
 import Arche.Lessons.Linear.SplitTorus
 import Arche.Lessons.Linear.SylowOfSL2
 import Arche.Lessons.Nilpotent.Fitting

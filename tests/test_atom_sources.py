@@ -52,3 +52,19 @@ def test_inventory_detects_a_stale_kind_count(archive):
     path.write_text(yaml.safe_dump(dict(atom, kind="explanation")))
     with pytest.raises(ValueError, match="test: cluster inventory"):
         validate_atoms.check()
+
+
+@pytest.mark.parametrize("key, fault", [
+    # A second copy of a top-level field, as a scripted rewrite of `steps` left behind.
+    ("steps", "steps:\n- id: stale\n  output: The argument before the rewrite.\n"
+              "steps:\n- id: only\n  output: The argument.\n"),
+    # A repeated key inside a nested mapping.
+    ("output", "steps:\n- id: only\n  output: First wording.\n  output: The argument.\n"),
+])
+def test_duplicated_mapping_key_is_rejected(archive, key, fault):
+    path, atom = archive
+    path.write_text(yaml.safe_dump(atom) + "steps:\n- id: only\n  output: The argument.\n")
+    validate_atoms.check()
+    path.write_text(yaml.safe_dump(atom) + fault)
+    with pytest.raises(ValueError, match=f"test.proposition.yaml: duplicated key '{key}'"):
+        validate_atoms.check()

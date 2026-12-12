@@ -128,6 +128,8 @@ import Arche.Lessons.Linear.ConjugacyInGL2
 import Arche.Lessons.Linear.CrystallographicRestriction
 import Arche.Lessons.Linear.ElementOrdersInGL2
 import Arche.Lessons.Linear.EulerRotation
+import Arche.Lessons.Linear.EulerByReflections
+import Arche.Lessons.Linear.EulerByCubic
 import Arche.Lessons.Linear.FiniteOrderIntegerMatrices
 import Arche.Lessons.Linear.FiniteSubgroupsOfGL2Z
 import Arche.Lessons.Linear.FiniteSubgroupsOfSO3
@@ -165,6 +167,8 @@ import Arche.Lessons.Permutations.Conjugacy
 import Arche.Lessons.Permutations.CycleOfAPoint
 import Arche.Lessons.Permutations.Cycles
 import Arche.Lessons.Permutations.OrderAndCycleType
+import Arche.Lessons.Permutations.PrimitiveByNormalSubgroup
+import Arche.Lessons.Permutations.PrimitiveByRelation
 import Arche.Lessons.Permutations.PrimitiveWithATransposition
 import Arche.Lessons.Permutations.RegularNormalSubgroup
 import Arche.Lessons.Permutations.SmallIndexInS4

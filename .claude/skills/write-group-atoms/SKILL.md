@@ -1,11 +1,11 @@
 ---
 name: write-group-atoms
-description: Author or reconcile a ticketed group theory blueprint claim as linked draft Archē atoms. Use for Fable cloud writing sessions.
+description: Author or reconcile a ticketed group theory blueprint claim as linked draft Archē atoms. Use for Fable writing sessions in Claude Code, in the cloud or in a local worktree.
 ---
 
 ## Pick the mathematical target
 
-Read the assigned child issue, its parent spec, the library guide and the atom schema. Start a fresh topic branch at current main once the atom library and this skill have landed. One writer owns one unassigned, unblocked ticket and opens one PR against main. Record the ticket claim before writing. A dependant starts after its required atoms land. For independent clusters use sibling branches.
+Read AGENTS.md for the branch, worktree and review rules shared with the Codex agents. Read the assigned child issue, its parent spec, the library guide and the atom schema. Fetch and start a fresh topic branch at current origin/main, in its own worktree when working locally. One writer owns one unassigned, unblocked ticket and opens one PR against main. Record the ticket claim on the issue, signed with your agent name, before writing. A dependant starts after its required atoms land. For independent clusters use sibling branches.
 
 Find the cluster scope and named item in library/migration/source/blueprint and the available plans under library/migration/source/groups. Search atom IDs, bodies, hypotheses, cross-cluster equivalents and migration/crosswalk.json. Check the planned target ledger too. That ledger enumerates cited gaps only. An absent spelling can denote existing mathematics. Compare the actual assertions and proof methods. Record the blueprint item, existing IDs and exact uncovered conclusion in the PR. If fully covered, give the issue the matching IDs and evidence and request Sol/Astra's coverage decision.
 
@@ -19,8 +19,10 @@ Use one YAML file per ID under library/atoms/<cluster>. Start with the smallest 
 * Record each indispensable prerequisite on the atom that consumes it, with the capability and a reason. Method-specific dependencies belong on the proof. A mention goes in references. State a mathematical reason for each outgoing relation and use a relation type accepted by the schema.
 * Reuse objects and techniques across clusters. Give a failed implication its own refuted claim and a witness that satisfies the hypotheses and violates the conclusion. Separate problems from solutions. Keep historical verification notes in evidence or the PR.
 * Resolve incoming citations when the ticket supplies their exact target. Update the live unresolved-reference and technique ledgers to match, including resolved catalogue-instance edges where applicable. Preserve original migration crosswalks, blueprint plans and historical evidence. Explain changed target status in the PR. For technique work load write-technique-atoms.
-* Check disputed conventions, boundary cases and examples. Run relevant SageMath or equivalent computational assertions and retain the actual command, version, result and exact atoms checked. Give a curated Lean link only for a declaration whose assumptions and conclusion match. Build the pinned Lean project when adding or changing certificates. Record evidence gaps explicitly.
+* Check disputed conventions, boundary cases and examples. In a local session, load delegate-verification and have Sol produce the SageMath replay and the Lean certificate through the Codex plugin; in a cloud session, leave them to the reviewer and say so. Either way the PR retains the actual command, version, result and exact atoms checked. Give a curated Lean link only for a declaration whose assumptions and conclusion match. Build the pinned Lean project when adding or changing certificates. Record evidence gaps explicitly.
 
 ## Hand off to Sol/Astra
 
 Run `python3 tools/validate_atoms.py --report`, `python3 tools/validate.py`, and `python3 -m pytest -q tests`. Include the diff in coverage, source item, atom IDs, proof scope, prerequisites, counterexamples, commands and outstanding uncertainties in the draft PR. Link the ticket. Sol/Astra independently checks the argument and attached evidence. Fable writes and fixes the draft. The review decision belongs to Sol/Astra. Keep all atom statuses draft under the current schema.
+
+A review arrives as a PR review headed with the reviewer's name and the commit reviewed, or as a reviewer's revision on codex/revise-pr-<number>. Answer a review item by item in the PR description, say where you departed from its wording and why, and push fixes to your own branch. When a revision supersedes your PR, check that your commits are ancestors of main before the branch is deleted. Merge origin/main and recompute the shared ledgers and cluster inventories before each request for re-review.

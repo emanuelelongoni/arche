@@ -45,6 +45,13 @@ requires:
   reason: Part 4 names the dihedral group of order 8.
 prerequisite_assessment:
   assessor: Fable
+evidence_assessment:
+  value: certified
+  assessor: Astra
+lean:
+  path: lean/Arche/Lessons/Products/OrderPCubed.lean
+  declaration: Arche.Lessons.Products.OrderPCubed.orderPCubed
+  scope: For an arbitrary prime p, with "p odd" written as 2 < p, and with the two groups defined as coordinate structures carrying the product rules of the statement and proved to be groups. Proves that both have p^3 elements, that (1, 0) has order p^2 in A_p and A_p has exponent p^2; for odd p that every p-th power in B_p is the identity, that B_p has exponent p, that (a, k)^p = (pa, 0) in A_p, the counts p^2 - 1 and p^3 - p^2 of elements of orders p and p^2 in A_p, and that A_p and B_p are not isomorphic; and for p = 2 that both groups are isomorphic to DihedralGroup 4 and B_2 has exponent 4. Companion declarations in the same file prove the congruence for powers of 1 + p (multiplier_pow), the formulas for and the order p of both automorphisms (shear_pow, scale_pow, shear_order, scale_order), that the two product rules are the semidirect product rules for these actions (lawA, lawB), that neither group is commutative (noncommA, noncommB), the square of ((0, 1), 1) in B_2 (exceptional_square), and that p divides the binomial coefficient p choose 2 exactly when p is odd (choose_iff). The isomorphism with the Heisenberg group is proved as a bijection carrying the product to the rule (H1) on triples (theta, theta_mul); the realisation of (H1) by unitriangular matrices is not formalised, and the replay checks it for p up to 7. Mathlib's SemidirectProduct type is not used. The closing remarks about the classification of the groups of order p^3 and about Q_8 are outside the certificate.
 relations:
 - relation: uses
   target: grp.zoo.heisenberg-p

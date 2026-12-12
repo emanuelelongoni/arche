@@ -9,7 +9,7 @@ body: |-
 
   $$\big((x, y), k\big)\big((x', y'), l\big) = \big((x, y) + \sigma^k(x', y'),\ k + l\big) = \big((x + x' + k y',\ y + y'),\ k + l\big) .$$
 
-  The group has $p^2 \cdot p$ elements. The action is not trivial, since $\sigma \ne \mathrm{id}$, so the group is not abelian ([[grp.products.semidirect-abelian-iff]]).
+  It is a group with $p^2 \cdot p$ elements ([[grp.products.semidirect-product-is-a-group]]). The action is not trivial, since $\sigma \ne \mathrm{id}$, so the group is not abelian ([[grp.products.semidirect-abelian-iff]]).
 
   The map $\Theta : \big((x, y), k\big) \mapsto U(k, y, x)$ is a bijection from $B_p$ to $H_p$, because $(a, b, c) \mapsto U(a, b, c)$ is a bijection from $\mathbb{F}_p^3$ to $H_p$. By the product rule (H1) of [[grp.zoo.heisenberg-p]],
 
@@ -17,9 +17,9 @@ body: |-
 
   which is $\Theta$ of the product displayed above. So $\Theta$ is an isomorphism.
 
-  *Part 2.* By induction on $k \ge 0$, $(1 + p)^k \equiv 1 + kp \pmod{p^2}$: the step is $(1 + kp)(1 + p) = 1 + (k+1)p + kp^2$. So $(1 + p)^p \equiv 1 + p^2 \equiv 1 \pmod{p^2}$, and $(1 + p)^k \equiv 1 \pmod{p^2}$ exactly when $p$ divides $k$. In particular $1 + p$ is a unit modulo $p^2$, with $\gcd(1 + p, p^2) = 1$ and $(1 + p)^p \equiv 1$, so $C_{p^2} \rtimes_{1+p} C_p$ is defined in [[grp.products.semidirect-product]], with product $(a, k)(b, l) = (a + (1 + p)^k b,\ k + l) = (a + (1 + kp) b,\ k + l)$. It has $p^2 \cdot p$ elements. The acting generator acts by multiplication by $1 + p \not\equiv 1 \pmod{p^2}$, so the action is not trivial and the group is not abelian ([[grp.products.semidirect-abelian-iff]]).
+  *Part 2.* By induction on $k \ge 0$, $(1 + p)^k \equiv 1 + kp \pmod{p^2}$: the step is $(1 + kp)(1 + p) = 1 + (k+1)p + kp^2$. So $(1 + p)^p \equiv 1 + p^2 \equiv 1 \pmod{p^2}$, and $(1 + p)^k \equiv 1 \pmod{p^2}$ exactly when $p$ divides $k$. In particular $1 + p$ is a unit modulo $p^2$, with $\gcd(1 + p, p^2) = 1$ and $(1 + p)^p \equiv 1$, so $C_{p^2} \rtimes_{1+p} C_p$ is defined in [[grp.products.semidirect-product]], with product $(a, k)(b, l) = (a + (1 + p)^k b,\ k + l) = (a + (1 + kp) b,\ k + l)$. It is a group with $p^2 \cdot p$ elements ([[grp.products.semidirect-product-is-a-group]]). The acting generator acts by multiplication by $1 + p \not\equiv 1 \pmod{p^2}$, so the action is not trivial and the group is not abelian ([[grp.products.semidirect-abelian-iff]]).
 
-  Since $(a, 0)(b, 0) = (a + b, 0)$, the powers of $(1, 0)$ are $(1, 0)^m = (m, 0)$, and $(1, 0)$ has order $p^2$. By [[grp.cosets.lagrange]] the order of every element of $A_p$ divides $p^3$. No element has order $p^3$: it would generate $A_p$, which would then be cyclic, hence abelian. So every element has order dividing $p^2$, and one has order $p^2$: the exponent of $A_p$ is $p^2$.
+  Since $(a, 0)(b, 0) = (a + b, 0)$, the powers of $(1, 0)$ are $(1, 0)^m = (m, 0)$, and $(1, 0)$ has order $p^2$. By [[grp.cosets.order-of-element-divides]] the order of every element of $A_p$ divides $p^3$. No element has order $p^3$: it would generate $A_p$, which would then be cyclic, hence abelian ([[grp.foundations.cyclic-is-abelian]]). So every element has order dividing $p^2$, and one has order $p^2$. The exponent of a finite group is the least common multiple of the orders of its elements (part 3 of [[grp.foundations.exponent-and-element-orders]]), so the exponent of $A_p$ is $p^2$.
 
   *Part 3.* Let $p$ be odd. By [[grp.products.semidirect-inverse-and-powers]], written additively in the normal factor,
 
@@ -29,13 +29,13 @@ body: |-
 
   $$\Big(px + ky\,\big(0 + 1 + \dots + (p-1)\big),\ py\Big) = \Big(ky \cdot \tfrac{p(p-1)}{2},\ 0\Big) = (0, 0),$$
 
-  because $(p-1)/2$ is an integer, so $p$ divides $p(p-1)/2$. So $g^p = e$ for every $g \in B_p$. As $B_p$ is not trivial, some element is not the identity, and its order divides $p$ and is not $1$; so the exponent of $B_p$ is $p$.
+  because $(p-1)/2$ is an integer, so $p$ divides $p(p-1)/2$. So $g^p = e$ for every $g \in B_p$. So the order of every element divides $p$ ([[grp.foundations.exponent-divisibility-criterion]]). As $B_p$ is not trivial, some element is not the identity, and its order divides $p$ and is not $1$, so it is $p$; the least common multiple of the element orders, which is the exponent of $B_p$, is $p$.
 
   In $A_p$, with $n = a$ and $h = k$, $\varphi_h^{\,i}(n) = (1 + p)^{ik} a = (1 + ikp)\,a$ by part 2, and the sum is
 
   $$pa + kp \cdot \tfrac{p(p-1)}{2} \cdot a = pa \quad \text{in } \mathbb{Z}/p^2,$$
 
-  because $p^2$ divides $p \cdot p(p-1)/2$. So $(a, k)^p = (pa, 0)$, which is the identity exactly when $p$ divides $a$. There are $p$ residues $a$ modulo $p^2$ divisible by $p$ and $p$ values of $k$, so $p^2$ elements satisfy $g^p = e$; removing the identity leaves $p^2 - 1$ elements of order $p$. Every other element has order dividing $p^2$ by part 2 and not dividing $p$, so it has order $p^2$; there are $p^3 - p^2$ of them. An isomorphism preserves the orders of elements ([[grp.homs.isomorphism-invariants]]); $A_p$ has an element of order $p^2$ and $B_p$ has none, so they are not isomorphic.
+  because $p^2$ divides $p \cdot p(p-1)/2$. So $(a, k)^p = (pa, 0)$, which is the identity exactly when $p$ divides $a$. There are $p$ residues $a$ modulo $p^2$ divisible by $p$ and $p$ values of $k$, so $p^2$ elements satisfy $g^p = e$; removing the identity leaves $p^2 - 1$ elements, each of order dividing the prime $p$ ([[grp.foundations.exponent-divisibility-criterion]]) and not $1$, so of order $p$. Every other element has order dividing $p^2$ by part 2 and not dividing $p$, so it has order $p^2$; there are $p^3 - p^2$ of them. An isomorphism preserves the orders of elements ([[grp.homs.isomorphism-invariants]]); $A_p$ has an element of order $p^2$ and $B_p$ has none, so they are not isomorphic.
 
   *Part 4.* Let $p = 2$. In $A_2 = \mathbb{Z}/4 \rtimes \mathbb{Z}/2$ the multiplier is $1 + 2 = 3 \equiv -1 \pmod 4$, so $A_2$ is $C_4 \rtimes_{-1} C_2$, which is isomorphic to $D_4$ by part 3 of [[grp.products.dihedral-as-semidirect]] with $n = 4$.
 
@@ -51,13 +51,17 @@ source:
 proves: grp.products.order-p-cubed-as-semidirect
 scope_review: reconciled
 references:
-- grp.cosets.lagrange
+- grp.cosets.order-of-element-divides
+- grp.foundations.cyclic-is-abelian
+- grp.foundations.exponent-and-element-orders
+- grp.foundations.exponent-divisibility-criterion
 - grp.homs.homs-from-cyclic
 - grp.homs.isomorphism-invariants
 - grp.products.dihedral-as-semidirect
 - grp.products.semidirect-abelian-iff
 - grp.products.semidirect-inverse-and-powers
 - grp.products.semidirect-product
+- grp.products.semidirect-product-is-a-group
 - grp.zoo.d4-recognition
 - grp.zoo.heisenberg-p
 - tech.build-a-semidirect-product
@@ -78,12 +82,24 @@ requires:
 - atom: grp.products.semidirect-inverse-and-powers
   capability: apply
   reason: Gives the p-th power of an element of a semidirect product as a sum over the powers of the acting automorphism.
-- atom: grp.cosets.lagrange
+- atom: grp.products.semidirect-product-is-a-group
+  capability: apply
+  reason: Each construction is a group, and its order is the product of the orders of the two factors.
+- atom: grp.cosets.order-of-element-divides
   capability: apply
   reason: The order of an element divides the order p^3 of the group.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: A non-abelian group of order p^3 has no element of order p^3, since it would be cyclic.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From g^p = e the order of g divides p, which gives the exact orders in part 3.
 - atom: grp.foundations.exponent-of-group
   capability: apply
   reason: The exponents are read off from the element orders.
+- atom: grp.foundations.exponent-and-element-orders
+  capability: apply
+  reason: The exponent of a finite group is the least common multiple of the orders of its elements.
 - atom: grp.homs.isomorphism-invariants
   capability: apply
   reason: Isomorphic groups have elements of the same orders, which separates the two groups for odd p.

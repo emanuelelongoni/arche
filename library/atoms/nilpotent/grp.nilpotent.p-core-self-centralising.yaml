@@ -1,0 +1,36 @@
+id: grp.nilpotent.p-core-self-centralising
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (when the Fitting subgroup is the $p$-core).** Let $G$ be a finite group and $p$ a prime. Write $O_p(G)$ for the $p$-core of $G$, its largest normal $p$-subgroup ([[grp.sylow.p-core]]). Consider the condition
+
+  $$(\ast) \qquad \text{the only normal subgroup of } G \text{ whose order is not divisible by } p \text{ is the trivial subgroup.}$$
+
+  1. If $(\ast)$ holds, then $F(G) = O_p(G)$.
+  2. If $(\ast)$ holds and $G$ is solvable, then $C_G(O_p(G)) \le O_p(G)$.
+  3. If $G$ is solvable and $F(G)$ is a $p$-group, then $(\ast)$ holds. So for a finite solvable group, $(\ast)$ holds if and only if $F(G) = O_p(G)$.
+
+  Condition $(\ast)$ is often written $O_{p'}(G) = 1$, where $O_{p'}(G)$ is the largest normal subgroup of $G$ of order prime to $p$. In part 2 neither hypothesis can be dropped. Without solvability: $A_5$ satisfies $(\ast)$ for $p = 2$, $3$ and $5$, because its only normal subgroups have orders $1$ and $60$, and $O_p(A_5) = 1$ has centraliser $A_5$ ([[grp.nilpotent.false-fitting-self-centralising-in-general]]). Without $(\ast)$: in the cyclic group $C_6$ with $p = 2$, $O_2(C_6)$ has order $2$ and its centraliser is $C_6$.
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 580
+  last: 580
+references:
+- grp.nilpotent.false-fitting-self-centralising-in-general
+- grp.sylow.p-core
+requires:
+- atom: grp.sylow.p-core
+  capability: read
+  reason: Defines O_p(G) as the largest normal p-subgroup.
+- atom: grp.nilpotent.fitting-subgroup-definition
+  capability: read
+  reason: Gives the meaning of F(G).
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Parts 2 and 3 assume that G is solvable.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part 2 is an inclusion of the centraliser of the subgroup O_p(G).
+prerequisite_assessment:
+  assessor: Fable

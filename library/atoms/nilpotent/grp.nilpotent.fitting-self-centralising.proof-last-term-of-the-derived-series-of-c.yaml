@@ -1,0 +1,87 @@
+id: grp.nilpotent.fitting-self-centralising.proof-last-term-of-the-derived-series-of-c
+kind: proof
+cluster: nilpotent
+status: draft
+proves: grp.nilpotent.fitting-self-centralising
+body: |-
+  **Proof B: the last term of the derived series of $C$ outside $F$.**
+
+  *Idea.* Go down the derived series of $C = C_G(F)$ and stop at the last term $D$ that is not inside $F$. Its derived subgroup lies in $F$, which $D$ centralises; so $D$ has class at most $2$ and must lie in $F$ after all.
+
+  Let $G$ be any group, finite or infinite, write $F = F(G)$ and $C = C_G(F)$, and suppose that $C$ is solvable. When $G$ is solvable this holds, because subgroups of solvable groups are solvable (part 1 of [[grp.solvable.closure-properties]]). The subgroup $F$ is normal in $G$ ([[grp.nilpotent.fitting-subgroup-characteristic]]), so $C$ is normal in $G$ ([[grp.cosets.centraliser-normal-in-normaliser]]).
+
+  Let $C = C^{(0)} \ge C^{(1)} \ge \cdots \ge C^{(n)} = 1$ be the derived series of $C$ ([[grp.solvable.derived-series]]); it reaches $1$ because $C$ is solvable. Each $C^{(i)}$ is characteristic in $C$ (part 3 of [[grp.solvable.derived-series-functorial]]), and $C$ is normal in $G$, so each $C^{(i)}$ is normal in $G$ ([[grp.homs.characteristic-in-normal]]).
+
+  Suppose, for a contradiction, that $C \not\le F$. Then $C^{(0)} \not\le F$, while $C^{(n)} = 1 \le F$. Let $k$ be the largest index with $C^{(k)} \not\le F$; so $k < n$ and $C^{(k+1)} \le F$. Put $D = C^{(k)}$. Then $D' = C^{(k+1)} \le F$. Every element of $D$ lies in $C$ and so commutes with every element of $F$, in particular with every element of $D'$. Hence $D' \le Z(D)$. The quotient $D/D'$ is abelian, so nilpotent of class at most $1$ ([[grp.nilpotent.nilpotent-group]]); by part 1 of [[grp.nilpotent.central-quotient-criterion]], $D$ is nilpotent, of class at most $2$.
+
+  So $D$ is a nilpotent normal subgroup of $G$, and $D \le F$ by the definition of $F$ ([[grp.nilpotent.fitting-subgroup-definition]]). This contradicts the choice of $k$. So $C \le F$. $\blacksquare$
+
+  *Where the hypotheses are used.* Solvability is used once, to make the derived series of $C$ reach $1$; only $C$ needs to be solvable. Finiteness is not used, and neither is the nilpotency of $F$.
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 586
+  last: 586
+references:
+- grp.cosets.centraliser-normal-in-normaliser
+- grp.homs.characteristic-in-normal
+- grp.nilpotent.central-quotient-criterion
+- grp.nilpotent.fitting-subgroup-characteristic
+- grp.nilpotent.fitting-subgroup-definition
+- grp.nilpotent.nilpotent-group
+- grp.solvable.closure-properties
+- grp.solvable.derived-series
+- grp.solvable.derived-series-functorial
+requires:
+- atom: grp.nilpotent.fitting-subgroup-characteristic
+  capability: apply
+  reason: Makes F normal in G in any group, so that its centraliser is normal.
+- atom: grp.cosets.centraliser-normal-in-normaliser
+  capability: apply
+  reason: The centraliser of the normal subgroup F is normal in N_G(F) = G.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: The subgroup C of the solvable group G is solvable.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The proof goes down the derived series of C, which ends at 1 because C is solvable.
+- atom: grp.solvable.derived-series-functorial
+  capability: apply
+  reason: Each term of the derived series of C is characteristic in C.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: A characteristic subgroup of the normal subgroup C is normal in G.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: An abelian group is nilpotent of class at most 1, the input of the central quotient criterion.
+- atom: grp.nilpotent.central-quotient-criterion
+  capability: apply
+  reason: A group whose quotient by a central subgroup is nilpotent is nilpotent; applied to D and D'.
+- atom: grp.nilpotent.fitting-subgroup-definition
+  capability: apply
+  reason: F contains every nilpotent normal subgroup of G, here D.
+prerequisite_assessment:
+  assessor: Fable
+steps:
+- id: series
+  inputs:
+  - C = C_G(F) is solvable and normal in G
+  output: The derived series of C ends at 1 and all its terms are normal in G.
+- id: last-outside
+  inputs:
+  - the assumption that C is not contained in F
+  output: A term D of the series with D not inside F and D' inside F.
+  after:
+  - series
+  technique: tech.first-term-of-a-series-outside
+- id: class-two
+  inputs:
+  - D centralises F
+  output: D' <= Z(D), so D is nilpotent of class at most 2.
+  after:
+  - last-outside
+- id: absorb
+  inputs:
+  - F contains every nilpotent normal subgroup of G
+  output: D <= F, a contradiction.
+  after:
+  - class-two

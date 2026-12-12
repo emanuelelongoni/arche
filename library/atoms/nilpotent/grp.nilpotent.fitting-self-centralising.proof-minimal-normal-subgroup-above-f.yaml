@@ -1,0 +1,106 @@
+id: grp.nilpotent.fitting-self-centralising.proof-minimal-normal-subgroup-above-f
+kind: proof
+cluster: nilpotent
+status: draft
+proves: grp.nilpotent.fitting-self-centralising
+body: |-
+  **Proof A: a minimal normal subgroup of $G/F$ inside $CF/F$.**
+
+  *Idea.* If the centraliser $C$ of $F$ stuck out of $F$, the quotient $G/F$ would have an abelian minimal normal subgroup $A/F$ inside $CF/F$. The part of $A$ that lies in $C$ is then a normal subgroup of class at most $2$, so it lies in $F$, and $A$ collapses to $F$.
+
+  Write $F = F(G)$ and $C = C_G(F)$. The subgroup $F$ is normal in $G$ ([[grp.nilpotent.fitting-subgroup-characteristic]]), so $N_G(F) = G$ and $C$ is normal in $G$ ([[grp.cosets.centraliser-normal-in-normaliser]]). Suppose, for a contradiction, that $C \not\le F$.
+
+  *Choose $A$.* The product $CF$ is a normal subgroup of $G$ that contains $F$ strictly, so $CF/F$ is a non-trivial normal subgroup of the finite group $G/F$. It contains a minimal normal subgroup of $G/F$ (part 1 of [[grp.series.minimal-normal-subgroup-exists]]). By the correspondence theorem ([[grp.homs.correspondence]]) this subgroup is $A/F$ for a normal subgroup $A$ of $G$ with $F < A \le CF$. The group $G/F$ is solvable (part 2 of [[grp.solvable.closure-properties]]), so its minimal normal subgroup $A/F$ is abelian ([[grp.solvable.minimal-normal-elementary-abelian]]).
+
+  *Split $A$.* Since $F \le A \le FC$, Dedekind's law ([[grp.cosets.dedekind-law]]) gives $A = A \cap FC = F(A \cap C)$. Put $B = A \cap C$. It is an intersection of two normal subgroups of $G$, so it is normal in $G$.
+
+  *$B$ is nilpotent.* Because $A/F$ is abelian, $A' \le F$ ([[grp.solvable.abelian-quotient-criterion]]), so $B' \le A' \le F$. Every element of $B$ lies in $C$ and so commutes with every element of $F$, in particular with every element of $B'$. Hence $B' \le Z(B)$. The quotient $B/B'$ is abelian, so nilpotent of class at most $1$ ([[grp.nilpotent.nilpotent-group]]), and $B' \le Z(B)$; by part 1 of [[grp.nilpotent.central-quotient-criterion]], $B$ is nilpotent, of class at most $2$.
+
+  *Conclusion.* $B$ is a nilpotent normal subgroup of $G$, so $B \le F$ by the definition of $F$ ([[grp.nilpotent.fitting-subgroup-definition]]). Then $A = FB = F$, contradicting $F < A$. So $C \le F$. $\blacksquare$
+
+  *Where the hypotheses are used.* Finiteness of $G$: to find a minimal normal subgroup of $G/F$ inside $CF/F$. Solvability of $G$: to know that this minimal normal subgroup is abelian. Of $F$ the proof uses only that it is normal and contains every nilpotent normal subgroup of $G$; that $F$ itself is nilpotent is not used.
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 585
+  last: 585
+references:
+- grp.cosets.centraliser-normal-in-normaliser
+- grp.cosets.dedekind-law
+- grp.homs.correspondence
+- grp.nilpotent.central-quotient-criterion
+- grp.nilpotent.fitting-subgroup-characteristic
+- grp.nilpotent.fitting-subgroup-definition
+- grp.nilpotent.nilpotent-group
+- grp.series.minimal-normal-subgroup-exists
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.closure-properties
+- grp.solvable.minimal-normal-elementary-abelian
+requires:
+- atom: grp.nilpotent.fitting-subgroup-characteristic
+  capability: apply
+  reason: Makes F normal in G, so that C_G(F), CF and G/F can be formed.
+- atom: grp.cosets.centraliser-normal-in-normaliser
+  capability: apply
+  reason: The centraliser of the normal subgroup F is normal in N_G(F) = G.
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Finds a minimal normal subgroup of the finite group G/F inside the non-trivial normal subgroup CF/F.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Writes that minimal normal subgroup as A/F with A normal in G and F < A <= CF.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: The quotient G/F of the solvable group G is solvable.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: A minimal normal subgroup of the finite solvable group G/F is abelian.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Gives A = F(A cap C) from F <= A <= FC.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Turns "A/F is abelian" into A' <= F.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: An abelian group is nilpotent of class at most 1, the input of the central quotient criterion.
+- atom: grp.nilpotent.central-quotient-criterion
+  capability: apply
+  reason: A group whose quotient by a central subgroup is nilpotent is nilpotent; applied to B and B'.
+- atom: grp.nilpotent.fitting-subgroup-definition
+  capability: apply
+  reason: F contains every nilpotent normal subgroup of G, here B.
+prerequisite_assessment:
+  assessor: Fable
+steps:
+- id: normal
+  inputs:
+  - F is characteristic in G
+  output: C = C_G(F) is a normal subgroup of G.
+- id: choose
+  inputs:
+  - the assumption that C is not contained in F
+  - G/F is finite and solvable
+  output: A normal subgroup A of G with F < A <= CF and A/F an abelian minimal normal subgroup of G/F.
+  after:
+  - normal
+  technique: tech.take-a-minimal-normal-subgroup
+- id: split
+  inputs:
+  - Dedekind's law for F <= A <= FC
+  output: A = FB with B = A ∩ C normal in G.
+  after:
+  - choose
+  technique: tech.apply-dedekind-modular-law
+- id: class-two
+  inputs:
+  - A' <= F
+  - B centralises F
+  output: B' <= Z(B), so B is nilpotent of class at most 2.
+  after:
+  - split
+- id: absorb
+  inputs:
+  - F contains every nilpotent normal subgroup of G
+  output: B <= F, hence A = F, a contradiction.
+  after:
+  - class-two

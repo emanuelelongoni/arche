@@ -1,0 +1,40 @@
+id: grp.nilpotent.fitting-centralises-chief-factors
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (the Fitting subgroup centralises the chief factors).** Let $G$ be a finite group and write $F = F(G)$ for its Fitting subgroup ([[grp.nilpotent.fitting-subgroup-definition]]).
+
+  1. $F$ centralises every minimal normal subgroup $N$ of $G$ ([[grp.series.minimal-normal-subgroup]]): every element of $F$ commutes with every element of $N$. More precisely, either $N \cap F = 1$, or $N \le Z(F)$.
+  2. For every chief factor $H/K$ of $G$ ([[grp.series.chief-series]]), $F \le C_G(H/K)$, where $C_G(H/K)$ is the centraliser of the factor ([[grp.series.centraliser-of-a-chief-factor]]). That is, $f h f^{-1} h^{-1} \in K$ for all $f \in F$ and $h \in H$.
+  3. Let $G = G_0 > G_1 > \cdots > G_n = 1$ be a chief series of $G$. Then
+  $$F = \bigcap_{i = 0}^{n-1} C_G(G_i / G_{i+1}) .$$
+  Consequently $F$ is the intersection of the centralisers of all the chief factors of $G$.
+
+  For $G = 1$ the chief series has length $n = 0$ and there are no chief factors; the empty intersection is read as $G$, and $F = G = 1$.
+
+  Part 3 describes $F(G)$ by the action of $G$ on its chief factors: an element lies in $F(G)$ exactly when it acts as the identity on every factor of one chief series, and then it does so on every chief factor. No solvability is assumed. Finiteness is used for the nilpotency of $F(G)$ and for the existence of chief series.
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 530
+  last: 530
+references:
+- grp.nilpotent.fitting-subgroup-definition
+- grp.series.centraliser-of-a-chief-factor
+- grp.series.chief-series
+- grp.series.minimal-normal-subgroup
+requires:
+- atom: grp.nilpotent.fitting-subgroup-definition
+  capability: read
+  reason: Gives the meaning of F(G).
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Part 1 is about the minimal normal subgroups of G.
+- atom: grp.series.chief-series
+  capability: read
+  reason: Parts 2 and 3 are about chief factors and chief series.
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: read
+  reason: Defines C_G(H/K), the subgroup that parts 2 and 3 compare with F(G).
+prerequisite_assessment:
+  assessor: Fable

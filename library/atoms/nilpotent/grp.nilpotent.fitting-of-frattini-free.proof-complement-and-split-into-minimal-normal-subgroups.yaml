@@ -1,0 +1,123 @@
+id: grp.nilpotent.fitting-of-frattini-free.proof-complement-and-split-into-minimal-normal-subgroups
+kind: proof
+cluster: nilpotent
+status: draft
+proves: grp.nilpotent.fitting-of-frattini-free
+body: |-
+  **Proof: complement the socle and show that nothing of $F$ is left in the complement.**
+
+  Write $F = F(G)$. Since $G$ is finite, $F$ is a nilpotent normal subgroup of $G$ containing every nilpotent normal subgroup, in particular every abelian normal subgroup ([[grp.nilpotent.fitting-subgroup]]).
+
+  *Part 1.* Because $F$ is finite and nilpotent, $F' \le \Phi(F)$ ([[grp.nilpotent.wielandt-derived-in-frattini]]). Because $F$ is normal in $G$, $\Phi(F) \le \Phi(G)$ (part 2 of [[grp.nilpotent.frattini-of-normal-subgroup]]). So $F' \le \Phi(G) = 1$, and $F$ is abelian ([[grp.solvable.abelian-quotient-criterion]], statement 4).
+
+  From now on let $G$ be solvable, and put $S = \operatorname{Soc}(G)$.
+
+  *$S \le F$.* Every minimal normal subgroup of the finite solvable group $G$ is abelian ([[grp.solvable.minimal-normal-elementary-abelian]]) and normal, so it lies in $F$. Hence the subgroup $S$ that they generate lies in $F$. In particular $S$ is abelian, by part 1, and it is normal in $G$ (part 1 of [[grp.series.socle]]).
+
+  *Complement $S$.* $S$ is an abelian normal subgroup of $G$ with $S \cap \Phi(G) = 1$, so it has a complement in $G$ ([[grp.nilpotent.abelian-normal-complemented]]): a subgroup $K$ with $G = SK$ and $S \cap K = 1$.
+
+  *$F \cap K$ is normal in $G$.* Since $F$ is normal in $G$, the subgroup $F \cap K$ is normalised by $K$. Since $F$ is abelian and $S \le F$, every element of $S$ commutes with every element of $F \cap K$. So $F \cap K$ is normalised by $S$ and by $K$, hence by $SK = G$.
+
+  *$F \cap K = 1$.* Otherwise the non-trivial normal subgroup $F \cap K$ of $G$ contains a minimal normal subgroup $M$ of $G$ (part 1 of [[grp.series.minimal-normal-subgroup-exists]]). Then $M \le S$ by the definition of the socle, and $M \le K$, so $M \le S \cap K = 1$, which is impossible.
+
+  *Part 2.* Since $S \le F \le SK$, Dedekind's law ([[grp.cosets.dedekind-law]]) gives $F = F \cap SK = S(F \cap K) = S$. By part 2 of [[grp.series.socle]], $S$ is the internal direct product of some minimal normal subgroups $M_1, \dots, M_r$ of $G$, and each of them is an elementary abelian $p_i$-group for a prime $p_i$ ([[grp.solvable.minimal-normal-elementary-abelian]]).
+
+  *Part 3.* $K$ is a complement of $S = F$.
+
+  *Part 4.* $F \le C_G(F)$ because $F$ is abelian, and $C_G(F) \le F$ because $G$ is finite and solvable ([[grp.nilpotent.fitting-self-centralising]]). So $C_G(F) = F$. Since $F$ is normal in $G$, conjugation is a homomorphism $G \to \operatorname{Aut}(F)$ with kernel $C_G(F) = F$ ([[grp.homs.n-over-c]]), so the induced homomorphism $G/F \to \operatorname{Aut}(F)$ is injective ([[grp.homs.first-isomorphism]]). $\blacksquare$
+
+  *Where solvability is used.* Twice: to know that every minimal normal subgroup is abelian, so that the socle lies in $F$; and for $C_G(F) \le F$ in part 4.
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 588
+  last: 588
+references:
+- grp.cosets.dedekind-law
+- grp.homs.first-isomorphism
+- grp.homs.n-over-c
+- grp.nilpotent.abelian-normal-complemented
+- grp.nilpotent.fitting-self-centralising
+- grp.nilpotent.fitting-subgroup
+- grp.nilpotent.frattini-of-normal-subgroup
+- grp.nilpotent.wielandt-derived-in-frattini
+- grp.series.minimal-normal-subgroup-exists
+- grp.series.socle
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.minimal-normal-elementary-abelian
+requires:
+- atom: grp.nilpotent.fitting-subgroup
+  capability: apply
+  reason: For finite G, F(G) is nilpotent, normal, and contains every abelian normal subgroup.
+- atom: grp.nilpotent.wielandt-derived-in-frattini
+  capability: apply
+  reason: The derived subgroup of the finite nilpotent group F lies in its Frattini subgroup.
+- atom: grp.nilpotent.frattini-of-normal-subgroup
+  capability: apply
+  reason: The Frattini subgroup of the normal subgroup F lies in the Frattini subgroup of G, which is trivial.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: A group with trivial derived subgroup is abelian.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: Minimal normal subgroups of a finite solvable group are elementary abelian, hence inside F.
+- atom: grp.series.socle
+  capability: apply
+  reason: The socle is normal and is an internal direct product of minimal normal subgroups.
+- atom: grp.nilpotent.abelian-normal-complemented
+  capability: apply
+  reason: The abelian normal subgroup Soc(G) meets the trivial Frattini subgroup trivially, so it has a complement.
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: A non-trivial normal subgroup of a finite group contains a minimal normal subgroup.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Gives F = S(F cap K) from S <= F <= SK.
+- atom: grp.nilpotent.fitting-self-centralising
+  capability: apply
+  reason: Gives C_G(F) <= F for the finite solvable group G in part 4.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Conjugation gives a homomorphism from G to Aut(F) with kernel C_G(F).
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The homomorphism induced on the quotient by the kernel is injective.
+prerequisite_assessment:
+  assessor: Fable
+steps:
+- id: abelian
+  inputs:
+  - F' <= Φ(F) <= Φ(G) = 1
+  output: F is abelian.
+- id: socle-inside
+  inputs:
+  - minimal normal subgroups of a finite solvable group are abelian
+  output: S = Soc(G) is an abelian normal subgroup of G inside F.
+  after:
+  - abelian
+- id: complement
+  inputs:
+  - S ∩ Φ(G) = 1
+  output: A subgroup K with G = SK and S ∩ K = 1.
+  after:
+  - socle-inside
+- id: nothing-left
+  inputs:
+  - F ∩ K is normal in G
+  - every minimal normal subgroup lies in S
+  output: F ∩ K = 1.
+  after:
+  - complement
+  technique: tech.take-a-minimal-normal-subgroup
+- id: dedekind
+  inputs:
+  - S <= F <= SK
+  output: F = S(F ∩ K) = S, with complement K.
+  after:
+  - nothing-left
+  technique: tech.apply-dedekind-modular-law
+- id: faithful
+  inputs:
+  - F is abelian and C_G(F) <= F
+  output: C_G(F) = F and G/F embeds in Aut(F).
+  after:
+  - dedekind

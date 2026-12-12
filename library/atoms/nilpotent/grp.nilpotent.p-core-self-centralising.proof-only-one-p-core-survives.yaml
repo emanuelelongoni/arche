@@ -1,0 +1,64 @@
+id: grp.nilpotent.p-core-self-centralising.proof-only-one-p-core-survives
+kind: proof
+cluster: nilpotent
+status: draft
+proves: grp.nilpotent.p-core-self-centralising
+body: |-
+  **Proof: only one of the cores $O_q(G)$ survives.**
+
+  *Part 1.* By [[grp.nilpotent.fitting-as-product-of-p-cores]], $F(G)$ is the product of the subgroups $O_q(G)$ over the primes $q$ dividing $|G|$. For $q \ne p$, the subgroup $O_q(G)$ is normal in $G$ and its order is a power of $q$, so not divisible by $p$; by $(\ast)$ it is trivial. If $p$ does not divide $|G|$, then $G$ itself is a normal subgroup of order not divisible by $p$, so $G = 1$ by $(\ast)$ and $F(G) = 1 = O_p(G)$. Otherwise $p$ divides $|G|$ and the product reduces to the single factor $O_p(G)$. In both cases $F(G) = O_p(G)$.
+
+  *Part 2.* By part 1, $O_p(G) = F(G)$. Since $G$ is finite and solvable, $C_G(F(G)) \le F(G)$ ([[grp.nilpotent.fitting-self-centralising]]).
+
+  *Part 3.* Let $G$ be solvable with $F(G)$ a $p$-group, and let $N$ be a normal subgroup of $G$ whose order is not divisible by $p$. Suppose $N \ne 1$. Then $N$ contains a minimal normal subgroup $M$ of $G$ (part 1 of [[grp.series.minimal-normal-subgroup-exists]]), and $M$ is an elementary abelian $q$-group for a prime $q$ ([[grp.solvable.minimal-normal-elementary-abelian]]). Since $|M|$ divides $|N|$ ([[grp.cosets.lagrange]]), $q \ne p$. But $M$ is an abelian normal subgroup of $G$, so $M \le F(G)$ ([[grp.nilpotent.fitting-subgroup]]), and then $|M|$, a power of $q$ greater than $1$, divides $|F(G)|$, a power of $p$. This is impossible. So $N = 1$, which is $(\ast)$.
+
+  For the last sentence of part 3: if $F(G) = O_p(G)$ then $F(G)$ is a $p$-group, so $(\ast)$ holds by what was just proved; the converse is part 1. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 580
+  last: 580
+references:
+- grp.cosets.lagrange
+- grp.nilpotent.fitting-as-product-of-p-cores
+- grp.nilpotent.fitting-self-centralising
+- grp.nilpotent.fitting-subgroup
+- grp.series.minimal-normal-subgroup-exists
+- grp.solvable.minimal-normal-elementary-abelian
+requires:
+- atom: grp.nilpotent.fitting-as-product-of-p-cores
+  capability: apply
+  reason: Writes F(G) as the product of the cores O_q(G), all but one of which the hypothesis makes trivial.
+- atom: grp.nilpotent.fitting-self-centralising
+  capability: apply
+  reason: Gives C_G(F(G)) <= F(G) for the finite solvable group G in part 2.
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: A non-trivial normal subgroup of a finite group contains a minimal normal subgroup, in part 3.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: That minimal normal subgroup is an abelian q-group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Compares the orders of M, N and F(G).
+- atom: grp.nilpotent.fitting-subgroup
+  capability: apply
+  reason: F(G) contains every abelian normal subgroup of G.
+prerequisite_assessment:
+  assessor: Fable
+steps:
+- id: kill-the-other-cores
+  inputs:
+  - F(G) is the product of the cores O_q(G)
+  - condition (∗)
+  output: O_q(G) = 1 for q ≠ p, so F(G) = O_p(G).
+  technique: tech.argue-one-prime-at-a-time
+- id: centraliser
+  inputs:
+  - C_G(F(G)) <= F(G) for finite solvable G
+  output: C_G(O_p(G)) <= O_p(G).
+  after:
+  - kill-the-other-cores
+- id: converse
+  inputs:
+  - a minimal normal subgroup of G inside a normal subgroup of order prime to p
+  output: If G is solvable and F(G) is a p-group then (∗) holds.

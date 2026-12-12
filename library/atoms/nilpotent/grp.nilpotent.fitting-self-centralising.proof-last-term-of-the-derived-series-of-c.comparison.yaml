@@ -1,0 +1,22 @@
+id: grp.nilpotent.fitting-self-centralising.proof-last-term-of-the-derived-series-of-c.comparison
+kind: comparison
+cluster: nilpotent
+status: draft
+body: |-
+  **Comparing the two proofs.** Both find, under the assumption $C = C_G(F) \not\le F$, a normal subgroup of $G$ inside $C$ whose derived subgroup lies in $F$. Such a subgroup centralises its own derived subgroup, so it is nilpotent of class at most $2$ and lies in $F$. They differ in where the subgroup comes from.
+
+  - Proof A takes it from the bottom of $G/F$: a minimal normal subgroup $A/F$ of $G/F$ inside $CF/F$, cut down to $A \cap C$. It needs $G$ finite, to have a minimal normal subgroup, and $G/F$ solvable, to know that it is abelian.
+  - Proof B takes it from the derived series of $C$: the last term not inside $F$. It needs only that $C$ is solvable, and it works for infinite groups.
+
+  So Proof B proves more. Proof A shows the pattern that recurs for finite solvable groups: pass to a quotient and take a minimal normal subgroup there.
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 585
+  last: 586
+source_proof_group:
+- grp.nilpotent.fitting-self-centralising.proof-minimal-normal-subgroup-above-f
+- grp.nilpotent.fitting-self-centralising.proof-last-term-of-the-derived-series-of-c
+references: []
+prerequisite_assessment:
+  assessor: Fable
+  reason: Compares the two proofs and uses nothing beyond what they state.

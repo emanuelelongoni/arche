@@ -1,0 +1,46 @@
+id: grp.linear.eg-conjugacy-classes-of-gl2-over-small-fields
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the classes of $GL_2(\mathbb{F}_q)$ for $q = 2, 3, 4$).** The table of [[grp.linear.conjugacy-classes-of-gl2]] gives the number of classes of each type and their sizes, and [[grp.linear.element-order-in-gl2-by-eigenvalues]] gives the orders.
+
+  | $q$ | $\lvert GL_2(\mathbb{F}_q) \rvert$ | scalar | one eigenvalue, not scalar | two eigenvalues in $\mathbb{F}_q$ | no eigenvalue in $\mathbb{F}_q$ | classes | exponent |
+  |---|---|---|---|---|---|---|---|
+  | $2$ | $6$ | $1$ of size $1$ | $1$ of size $3$ | none | $1$ of size $2$ | $3$ | $6$ |
+  | $3$ | $48$ | $2$ of size $1$ | $2$ of size $8$ | $1$ of size $12$ | $3$ of size $6$ | $8$ | $24$ |
+  | $4$ | $180$ | $3$ of size $1$ | $3$ of size $15$ | $3$ of size $20$ | $6$ of size $12$ | $15$ | $30$ |
+
+  In each row the sizes add up to the order of the group: $1 + 3 + 2 = 6$, $2 + 16 + 12 + 18 = 48$ and $3 + 45 + 60 + 72 = 180$. The number of classes is $q^2 - 1$ and the exponent is $p(q^2 - 1)$ ([[grp.linear.exponent-of-gl2]]).
+
+  *$q = 2$, the boundary case.* There is no class with two eigenvalues in the field, because $\mathbb{F}_2^\ast$ has one element. The three classes are those of $S_3$ under the isomorphism of [[grp.linear.eg-gl2-f2-is-s3]]: the identity; the three matrices with characteristic polynomial $(x - 1)^2$ other than $I$, of order $p \cdot 1 = 2$, which are the transpositions; and the two matrices with characteristic polynomial $x^2 + x + 1$, of order $3 = q^2 - 1$, which are the $3$-cycles. The exponent $6$ is not the order of an element.
+
+  *$q = 3$.* The eight classes are those of the table in [[grp.zoo.gl2-f3-data-sheet]]. The scalars are $I$ and $-I$. The two non-scalar classes with one eigenvalue have characteristic polynomials $(x - 1)^2$ and $(x + 1)^2$ and orders $3 \cdot 1 = 3$ and $3 \cdot 2 = 6$. The one class with two eigenvalues has polynomial $x^2 - 1$ and order $\operatorname{lcm}(1, 2) = 2$. The three irreducible polynomials are $x^2 + 1$, $x^2 - x - 1$ and $x^2 + x - 1$; their classes have orders $4$, $8$ and $8$, all dividing $q^2 - 1 = 8$ and none dividing $q - 1 = 2$. The centralisers have orders $48$, $6$, $4$ and $8$.
+
+  *$q = 4$.* Here $p = 2$, and the non-scalar matrices with one eigenvalue $a$ have order $2\,|a|$: $2$, $6$ and $6$ for the three $a \in \mathbb{F}_4^\ast$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 488
+  last: 488
+references:
+- grp.linear.conjugacy-classes-of-gl2
+- grp.linear.eg-gl2-f2-is-s3
+- grp.linear.element-order-in-gl2-by-eigenvalues
+- grp.linear.exponent-of-gl2
+- grp.zoo.gl2-f3-data-sheet
+requires:
+- atom: grp.linear.conjugacy-classes-of-gl2
+  capability: apply
+  reason: Each row of the table is the theorem evaluated at one value of q.
+- atom: grp.linear.element-order-in-gl2-by-eigenvalues
+  capability: apply
+  reason: The orders quoted for each class are computed from the eigenvalues by the four cases there.
+- atom: grp.linear.exponent-of-gl2
+  capability: apply
+  reason: The last column is the formula p(q^2 - 1).
+relations:
+- relation: illuminates
+  target: grp.linear.conjugacy-classes-of-gl2
+  reason: The class counts and sizes for the three smallest fields, including q = 2 where one of the four types does not occur.
+prerequisite_assessment:
+  assessor: Fable

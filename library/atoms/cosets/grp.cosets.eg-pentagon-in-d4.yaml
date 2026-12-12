@@ -16,3 +16,19 @@ source:
   last: 286
 references:
 - grp.cosets.false-modular-law-for-joins
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: D_4, given here by permutations of the corners of a square, is a group of permutations under
+    composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: The law is verified on H, K and L.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The joins of K with H and with L are computed.
+prerequisite_assessment:
+  assessor: Fable

@@ -11,3 +11,18 @@ source:
   first: 273
   last: 277
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The example computes an index.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: Five points are shown to form a transversal.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Decides when two points lie in the same coset.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group is a direct product, multiplied entry by entry.
+prerequisite_assessment:
+  assessor: Fable

@@ -18,3 +18,12 @@ relations:
   reason: The proof writes an element of the subgroup as a product of two outside elements that commute;
     for a subgroup that is not central the two factors need not commute, and the infinite dihedral group
     fails.
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Hypothesis and conclusion are about elements of finite order.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The hypothesis is about a proper subgroup.
+prerequisite_assessment:
+  assessor: Fable

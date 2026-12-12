@@ -63,3 +63,14 @@ requires:
 - atom: grp.foundations.order-of-element
   capability: apply
   reason: Determines the least exponent returning to the identity.
+- atom: grp.cosets.coset-partitions
+  capability: apply
+  reason: Part 1 writes G as a disjoint union of left cosets.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: Part 3 puts g^k in N and makes k divide the order of g.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Part 3 computes the order of g^k from the order of g.
+prerequisite_assessment:
+  assessor: Fable

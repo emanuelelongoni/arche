@@ -25,3 +25,12 @@ source_proof_group:
 - grp.cosets.fermat-euler.proof-multiply-all-units
 references:
 - grp.foundations.order-divides-group-order.proof-product-of-all-elements
+requires:
+- atom: grp.cosets.fermat-euler.proof-order-in-the-unit-group
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.fermat-euler.proof-multiply-all-units
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

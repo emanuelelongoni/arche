@@ -20,3 +20,21 @@ relations:
   target: grp.cosets.quotient-by-centre-cyclic
   reason: 'Proof A: a quotient G/Z(G) of prime order is cyclic, which the main theorem forbids unless
     it is trivial.'
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Each part is about the centre.
+- atom: grp.cosets.index
+  capability: read
+  reason: Parts 1 and 2 constrain the index of the centre.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 2 describes the group G/Z(G).
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts 2 and 3 assume G is not abelian.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part 2 concludes that the quotient is a four-group.
+prerequisite_assessment:
+  assessor: Fable

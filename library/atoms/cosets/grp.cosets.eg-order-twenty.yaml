@@ -15,3 +15,12 @@ source:
 references:
 - grp.actions.cauchy
 - grp.cosets.lagrange
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the intersection divides 5.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Gives |PQ| = 25 when the intersection is trivial.
+prerequisite_assessment:
+  assessor: Fable

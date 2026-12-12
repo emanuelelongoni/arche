@@ -1,0 +1,35 @@
+id: grp.linear.split-torus-of-gl2
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Proposition (the centraliser of a matrix with two eigenvalues in the field).** Let $F$ be a field and let $g \in GL_2(F)$ have two distinct eigenvalues $a, b \in F$. Let $v, w$ be eigenvectors for $a$ and $b$, and let $P$ be the matrix with columns $v, w$. Then $P \in GL_2(F)$, $P^{-1} g P$ is the diagonal matrix with entries $a, b$, and
+
+  $$C_{GL_2(F)}(g) = P\, T_2(F)\, P^{-1},$$
+
+  where $T_2(F)$ is the group of invertible diagonal matrices ([[grp.linear.triangular-and-diagonal-groups]]). So the centraliser is conjugate to the diagonal group, it consists of the invertible matrices having $v$ and $w$ as eigenvectors, and it is isomorphic to $F^\ast \times F^\ast$. For $F = \mathbb{F}_q$ its order is $(q - 1)^2$.
+
+  Such a subgroup is called a *split torus* of $GL_2(F)$. The centraliser does not depend on the eigenvalues $a \ne b$, only on the two eigenlines.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 489
+  last: 489
+references:
+- grp.linear.triangular-and-diagonal-groups
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The centraliser is described as a conjugate of the group of invertible diagonal matrices defined there.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The proposition identifies the set of group elements commuting with g.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/ConjugacyInGL2.lean
+  declaration: Arche.Lessons.Linear.ConjugacyInGL2.commuteWithDistinctDiagonal
+  scope: Over an arbitrary field, a 2 by 2 matrix commutes with the diagonal matrix with distinct entries a, b exactly when it is diagonal. This is the middle step of the proof. The change of basis, the isomorphism with the product of two copies of the multiplicative group and the order over a finite field are not formalised.
+evidence_assessment:
+  value: replayed
+  assessor: Sol
+  reason: The Lean declaration covers only the centraliser of a diagonal matrix with distinct entries, not the change of basis or the order. The Sage replay grp.linear.conjugacy-classes-of-gl2 checks the finite cases q = 2, 3, 4, 5, 7, 8, 9.

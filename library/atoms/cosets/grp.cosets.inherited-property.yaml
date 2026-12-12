@@ -14,3 +14,24 @@ references:
 - grp.cosets.quotient-inherits
 - grp.foundations.subgroups-of-cyclic
 - grp.free.fg-subgroup-not-fg
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Inheritance by quotients refers to the groups G/N for N normal.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Only properties preserved by isomorphism are considered.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Being abelian is one of the properties discussed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Being cyclic is one of the properties discussed.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: Being periodic and being torsion-free are among the properties discussed.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Being finitely generated is one of the properties discussed.
+prerequisite_assessment:
+  assessor: Fable

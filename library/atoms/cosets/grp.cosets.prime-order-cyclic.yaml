@@ -15,3 +15,9 @@ relations:
   target: grp.foundations.no-proper-subgroups
   reason: The two are converse to each other; together they say that a non-trivial group has no subgroups
     but itself and the trivial one exactly when its order is prime.
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion is that the group is cyclic and names its generators.
+prerequisite_assessment:
+  assessor: Fable

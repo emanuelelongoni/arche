@@ -3,27 +3,63 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  *Idea.* Outside the centre a class is the same thing as a characteristic polynomial. So the classes are counted by counting quadratic polynomials according to their roots, and each class size is the index of a centraliser that is already known.
+  **Proof of the classification of the conjugacy classes of $GL_2(\mathbb{F}_q)$: count polynomials and centralisers.**
 
-  *Step 1: scalar matrices.* A scalar matrix $aI$ with $a \ne 0$ lies in the centre of $G$ ([[grp.linear.centre-of-gl]]), so $x(aI)x^{-1} = aI$ for every $x \in G$. There are $q - 1$ of them, each a class of size $1$ with centraliser $G$, of order $q(q-1)(q^2-1)$ ([[grp.linear.order-of-gl]]). A conjugate of a non-scalar matrix is therefore not scalar.
+  *Idea.* A scalar matrix is a class by itself. Outside the scalar matrices, a class is the same thing as a characteristic polynomial: conjugate matrices have the same polynomial, two non-scalar matrices with the same polynomial are conjugate, and every polynomial $x^2 - sx + \delta$ with $\delta \ne 0$ occurs. So counting classes means counting such polynomials, and sorting the classes means sorting the polynomials by the number of their roots in $\mathbb{F}_q$. The size of each class is the index of a centraliser whose order is already known.
 
-  *Step 2: non-scalar matrices are classified by the characteristic polynomial.* If $g' = x g x^{-1}$, then $\operatorname{tr} g' = \operatorname{tr} g$ and $\det g' = \det g$, because $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ and the determinant is multiplicative. So conjugate matrices have the same characteristic polynomial. Conversely, two non-scalar matrices in $G$ with the same trace and the same determinant are conjugate in $G$, by part 1 of [[grp.zoo.two-by-two-normal-form]].
+  *Notation.* $q$ is a prime power, $G = GL_2(\mathbb{F}_q)$, and $\mathbb{F}_q^\ast$ is the set of the $q - 1$ non-zero elements of $\mathbb{F}_q$. For $g \in G$, $\chi_g(x) = x^2 - (\operatorname{tr} g)\,x + \det g$. A matrix is *scalar* if it equals $aI$ for some $a$. For $s \in \mathbb{F}_q$ and $\delta \in \mathbb{F}_q^\ast$ write
 
-  *Step 3: every polynomial occurs.* For $s \in \mathbb{F}_q$ and $\delta \in \mathbb{F}_q^\ast$ the matrix $\begin{pmatrix} 0 & -\delta \\ 1 & s \end{pmatrix}$ has trace $s$ and determinant $\delta \ne 0$, so it lies in $G$ ([[grp.linear.general-linear-group]]), and it is not scalar because its lower left entry is $1$. The determinant of an element of $G$ is never $0$. So $g \mapsto \chi_g$ induces a bijection from the set of classes of non-scalar elements onto the set of polynomials $x^2 - sx + \delta$ with $\delta \ne 0$, of which there are $q(q - 1)$. This proves part 1.
+  $$c(s, \delta) = \begin{pmatrix} 0 & -\delta \\ 1 & s \end{pmatrix} .$$
 
-  *Step 4: sort the polynomials by their roots.* If $x^2 - sx + \delta$ has a root $a \in \mathbb{F}_q$, then it equals $(x - a)(x - b)$ with $b = s - a \in \mathbb{F}_q$, and $\delta = ab$. So such a polynomial has $\delta \ne 0$ exactly when $a$ and $b$ are both non-zero.
+  **Step 1 (scalar matrices).** A scalar matrix $aI$ with $a \ne 0$ lies in the centre of $G$ ([[grp.linear.centre-of-gl]]), so $x(aI)x^{-1} = aI$ for every $x \in G$: its class is $\lbrace aI \rbrace$, and its centraliser is $G$, of order $q(q-1)(q^2-1)$ ([[grp.linear.order-of-gl]]). There are $q - 1$ such matrices, one for each $a \in \mathbb{F}_q^\ast$. Consequently a conjugate of a non-scalar matrix is not scalar, and the remaining classes consist of non-scalar matrices.
 
-  - Two distinct roots: the polynomials $(x - a)(x - b)$ with $\lbrace a, b \rbrace$ a set of two different elements of $\mathbb{F}_q^\ast$. There are $\binom{q-1}{2} = \tfrac{1}{2}(q-1)(q-2)$.
-  - 'One root: the polynomials $(x - a)^2$ with $a \in \mathbb{F}_q^\ast$. There are $q - 1$.'
-  - 'No root: the remaining $q(q-1) - (q-1) - \tfrac{1}{2}(q-1)(q-2) = \tfrac{1}{2}q(q-1)$ polynomials. A quadratic polynomial without a root is irreducible.'
+  **Step 2 (the core step: non-scalar matrices are conjugate exactly when they have the same characteristic polynomial).** Let $g, g' \in G$ be not scalar.
 
-  *Step 5: name the three kinds.* The roots of $\chi_g$ in $\mathbb{F}_q$ are the eigenvalues of $g$ in $\mathbb{F}_q$. If $\chi_g = (x-a)(x-b)$ with $a \ne b$, the diagonal matrix with entries $a, b$ is not scalar and has the same characteristic polynomial, so it represents the class (step 2). If $\chi_g = (x - a)^2$ and $g$ is not scalar, the matrix $\begin{pmatrix} a & 1 \\ 0 & a \end{pmatrix}$ represents the class for the same reason; and $g$ is not diagonalisable, since a diagonalisable matrix whose only eigenvalue is $a$ is $P(aI)P^{-1} = aI$. If $\chi_g$ has no root, the matrix of step 3 represents the class.
+  *Conjugate matrices have the same polynomial.* Let $g' = x g x^{-1}$. For any two $2 \times 2$ matrices, $\operatorname{tr}(AB) = \operatorname{tr}(BA)$; with $A = xg$ and $B = x^{-1}$ this gives $\operatorname{tr}(x g x^{-1}) = \operatorname{tr}(x^{-1} x g) = \operatorname{tr} g$. The determinant is multiplicative, so $\det(x g x^{-1}) = \det x \det g \,(\det x)^{-1} = \det g$. The polynomial $\chi_g$ is built from the trace and the determinant, so $\chi_{g'} = \chi_g$.
 
-  *Step 6: sizes.* By [[grp.linear.centraliser-orders-in-gl2]], with $r$ the number of roots of $\chi_g$ in $\mathbb{F}_q$: for $r = 2$ the centraliser has order $(q-1)^2$ and the class has $q(q+1)$ elements; for $r = 1$ they are $q(q-1)$ and $q^2 - 1$; for $r = 0$ they are $q^2 - 1$ and $q(q-1)$. This completes the table.
+  *Matrices with the same polynomial are conjugate.* Suppose $\chi_g = \chi_{g'} = x^2 - sx + \delta$, that is, $g$ and $g'$ have the same trace $s$ and the same determinant $\delta$. By part 1 of [[grp.zoo.two-by-two-normal-form]], a non-scalar matrix with trace $s$ and determinant $\delta$ has the matrix $c(s, \delta)$ in a suitable basis $v, gv$: there are $y, y' \in G$ with
 
-  *Step 7: the total.* There are $q - 1$ classes of scalar matrices and $q(q - 1)$ classes of non-scalar matrices, so $(q-1) + q(q-1) = q^2 - 1$ classes in all. $\blacksquare$
+  $$g = y\, c(s, \delta)\, y^{-1}, \qquad g' = y'\, c(s, \delta)\, y'^{-1} .$$
 
-  *Check.* Dividing the sum of the class sizes by $q - 1$ gives $1 + (q^2 - 1) + \tfrac{1}{2}q(q+1)(q-2) + \tfrac{1}{2}q^2(q-1) = q^2 + \tfrac{1}{2}(2q^3 - 2q^2 - 2q) = q^3 - q$, and $(q-1)(q^3 - q) = q(q-1)(q^2-1) = |G|$.
+  Solving the first equation for $c(s, \delta)$ and substituting into the second, $g' = (y' y^{-1})\, g\, (y' y^{-1})^{-1}$. So $g$ and $g'$ are conjugate in $G$.
+
+  The hypothesis "not scalar" cannot be dropped here: $I$ and $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ both have the polynomial $(x - 1)^2$ and are not conjugate, by Step 1.
+
+  **Step 3 (every polynomial occurs, so classes of non-scalar matrices correspond to polynomials).** Let $s \in \mathbb{F}_q$ and $\delta \in \mathbb{F}_q^\ast$. The matrix $c(s, \delta)$ has trace $0 + s = s$ and determinant $0 \cdot s - (-\delta) \cdot 1 = \delta \ne 0$. So it lies in $G$ ([[grp.linear.general-linear-group]]), its characteristic polynomial is $x^2 - sx + \delta$, and it is not scalar because its lower left entry is $1 \ne 0$. In the other direction, for every $g \in G$ the constant term $\det g$ of $\chi_g$ is not $0$.
+
+  By Step 2 the rule "class of $g$ $\mapsto$ $\chi_g$" is well defined and injective on the classes of non-scalar elements; by what was just said its values are polynomials $x^2 - sx + \delta$ with $\delta \ne 0$, and each of these is a value. So it is a bijection from the set of classes of non-scalar elements of $G$ onto the set of polynomials $x^2 - sx + \delta$ with $s \in \mathbb{F}_q$, $\delta \in \mathbb{F}_q^\ast$. There are $q$ choices for $s$ and $q - 1$ for $\delta$, so there are $q(q - 1)$ such classes. With Step 1 this proves part 1.
+
+  **Step 4 (sort the polynomials by their roots).** Let $f = x^2 - sx + \delta$ with $\delta \ne 0$. If $f$ has a root $a \in \mathbb{F}_q$, put $b = s - a$. Then $a^2 - sa + \delta = 0$ gives $\delta = a(s - a) = ab$, so
+
+  $$f = x^2 - (a + b)x + ab = (x - a)(x - b) ,$$
+
+  and the roots of $f$ in $\mathbb{F}_q$ are exactly $a$ and $b$ (a product in a field is $0$ only if a factor is). Both are non-zero because $ab = \delta \ne 0$. Conversely, for $a, b \in \mathbb{F}_q^\ast$ the polynomial $(x - a)(x - b)$ has constant term $ab \ne 0$. So the polynomials with a root correspond to their sets of roots $\lbrace a, b \rbrace \subseteq \mathbb{F}_q^\ast$:
+
+  - *two different roots:* one polynomial $(x - a)(x - b)$ for each set $\lbrace a, b \rbrace$ of two different elements of $\mathbb{F}_q^\ast$. There are $\binom{q-1}{2} = \tfrac{1}{2}(q-1)(q-2)$ of them.
+  - *one root:* one polynomial $(x - a)^2$ for each $a \in \mathbb{F}_q^\ast$. There are $q - 1$.
+  - *no root:* all the others. Their number is
+    $$q(q-1) - (q-1) - \tfrac{1}{2}(q-1)(q-2) = \tfrac{1}{2}(q-1)\big(2q - 2 - (q - 2)\big) = \tfrac{1}{2}q(q-1) .$$
+    A quadratic polynomial without a root has no factor of degree $1$, so it is irreducible.
+
+  **Step 5 (a representative for each kind).** The roots of $\chi_g$ in $\mathbb{F}_q$ are the eigenvalues of $g$ in $\mathbb{F}_q$. By Step 2, to represent the class with a given polynomial it is enough to exhibit one non-scalar matrix in $G$ with that polynomial.
+
+  - $\chi_g = (x - a)(x - b)$ with $a \ne b$ in $\mathbb{F}_q^\ast$: the diagonal matrix $\begin{pmatrix} a & 0 \\ 0 & b \end{pmatrix}$ has trace $a + b$ and determinant $ab$, and it is not scalar because $a \ne b$.
+  - $\chi_g = (x - a)^2$ and $g$ not scalar: the matrix $\begin{pmatrix} a & 1 \\ 0 & a \end{pmatrix}$ has trace $2a$ and determinant $a^2$, and it is not scalar. Such a $g$ is not diagonalisable: if $g = P \begin{pmatrix} \lambda & 0 \\ 0 & \mu \end{pmatrix} P^{-1}$, then $\lambda$ and $\mu$ are roots of $\chi_g$, so $\lambda = \mu = a$ and $g = P(aI)P^{-1} = aI$ would be scalar.
+  - $\chi_g = x^2 - sx + \delta$ without a root: the matrix $c(s, \delta)$ of Step 3.
+
+  A matrix whose polynomial has two different roots or no root is automatically not scalar, because the polynomial of $aI$ is $(x - a)^2$. So the three kinds, together with the scalar matrices, are the four rows of the table, and by Step 4 the rows contain $q - 1$, $q - 1$, $\tfrac{1}{2}(q-1)(q-2)$ and $\tfrac{1}{2}q(q-1)$ classes.
+
+  **Step 6 (sizes of classes and centralisers).** Let $g$ be not scalar and let $r$ be the number of roots of $\chi_g$ in $\mathbb{F}_q$. By [[grp.linear.centraliser-orders-in-gl2]]: for $r = 2$ the centraliser has order $(q-1)^2$ and the class has $q(q+1)$ elements; for $r = 1$ they are $q(q-1)$ and $q^2 - 1$; for $r = 0$ they are $q^2 - 1$ and $q(q-1)$. With Step 1 for the scalar matrices, this completes the table and part 2.
+
+  **Step 7 (the total number of classes).** There are $q - 1$ classes of scalar matrices (Step 1) and $q(q - 1)$ classes of non-scalar matrices (Step 3). In all,
+
+  $$(q - 1) + q(q - 1) = (q - 1)(q + 1) = q^2 - 1 .$$
+
+  This is part 3. $\blacksquare$
+
+  *Check.* The classes partition $G$, so their sizes must add up to $|G|$. Dividing the sum of (number of classes) $\times$ (size) over the four rows by $q - 1$ gives $1 + (q^2 - 1) + \tfrac{1}{2}q(q+1)(q-2) + \tfrac{1}{2}q^2(q-1) = q^2 + \tfrac{1}{2}(2q^3 - 2q^2 - 2q) = q^3 - q$, and $(q-1)(q^3 - q) = q(q-1)(q^2-1) = |G|$.
+
+  *Where the hypotheses were used.* "Not scalar" is needed in Step 2 for the normal form, and Step 1 is what treats the scalar matrices separately. Finiteness of the field is used only to count: the polynomials in Steps 3 and 4 and the orders in Step 6. Steps 1, 2 and 5 hold over every field.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 498
@@ -56,5 +92,41 @@ requires:
 techniques:
 - atom: tech.classify-matrices-by-canonical-form
   citation: Steps 2 and 3 label each class of non-scalar matrices by its characteristic polynomial and give one canonical matrix for each label ([[tech.classify-matrices-by-canonical-form]]); the count of classes is then a count of polynomials.
+steps:
+- id: scalar
+  inputs:
+  - the non-zero scalar matrices are central in the group of invertible matrices
+  - the group of invertible 2 by 2 matrices over a field with q elements has q(q − 1)(q² − 1) elements
+  output: each of the q − 1 non-zero scalar matrices is a class by itself with the whole group as centraliser, and a conjugate of a non-scalar matrix is not scalar
+- id: same-polynomial
+  inputs:
+  - a non-scalar 2 by 2 matrix with trace s and determinant δ is conjugate to the matrix with rows (0, −δ) and (1, s)
+  output: 'core step: conjugate matrices have the same trace and determinant, and two non-scalar invertible matrices with the same characteristic polynomial are both conjugate to the same matrix c(s, δ), hence to each other'
+- id: every-polynomial
+  inputs:
+  - a matrix over a field is invertible exactly when its determinant is not 0
+  output: c(s, δ) is a non-scalar invertible matrix with characteristic polynomial x² − s x + δ, so the classes of non-scalar matrices correspond to the q(q − 1) polynomials x² − s x + δ with δ ≠ 0
+  after:
+  - scalar
+  - same-polynomial
+- id: sort-polynomials
+  output: among the polynomials x² − s x + δ with δ ≠ 0 there are (q − 1)(q − 2)/2 with two roots, q − 1 with one root and q(q − 1)/2 with no root
+- id: representatives
+  output: the diagonal matrix with entries a ≠ b, the matrix with rows (a, 1) and (0, a), and c(s, δ) represent the classes with two, one and no eigenvalue in the field; a non-scalar matrix with one eigenvalue is not diagonalisable
+  after:
+  - same-polynomial
+  - every-polynomial
+- id: sizes
+  inputs:
+  - the centraliser of a non-scalar matrix has order (q − 1)², q(q − 1) or q² − 1 and its class has q(q + 1), q² − 1 or q(q − 1) elements, according as its characteristic polynomial has 2, 1 or 0 roots
+  output: the class sizes and centraliser orders in the table
+  after:
+  - representatives
+  - sort-polynomials
+- id: total
+  output: there are (q − 1) + q(q − 1) = q² − 1 classes
+  after:
+  - scalar
+  - every-polynomial
 prerequisite_assessment:
   assessor: Fable

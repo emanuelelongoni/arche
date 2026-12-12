@@ -105,6 +105,7 @@ import Arche.Lessons.Foundations.SubgroupLattice
 import Arche.Lessons.Foundations.Subgroups
 import Arche.Lessons.Foundations.SubgroupsOfCyclic
 import Arche.Lessons.Free.CosetEnumeration
+import Arche.Lessons.Free.CosetEnumerationTerminates
 import Arche.Lessons.Homomorphisms.AutOfCyclic
 import Arche.Lessons.Homomorphisms.Automorphisms
 import Arche.Lessons.Homomorphisms.Butterfly

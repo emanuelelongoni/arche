@@ -28,6 +28,11 @@ requires:
   reason: The hypothesis is that the index is finite.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/CosetEnumerationTerminates.lean
+  declaration: Arche.Lessons.Free.CosetEnumerationTerminates.terminates
+  scope: >-
+    The statement as written, with finiteness of R and Y dropped. X is a type with Finite X; T is a sequence of tables and ρ a sequence of survivor maps, in the model of lean/Arche/Lessons/Free/CosetEnumeration.lean (described in the scope on grp.free.coset-enumeration-correct; the moves are specified as relations between tables). The three hypotheses are Run (T 0 is the one-row table, every T (n+1) comes from T n by a step with survivor map ρ n, and no T n is closed), Fair, and that the index of H is finite, written (H R Y).index ≠ 0. A row is permanent when it is a row of every table from some time on, which the file shows to be the same as never being deleted. Fair is (F1), an entry at some time for every letter at every permanent row, and (F2), stated as: for every permanent row and every relator (at row 1 also every subgroup generator) some transition of the run is a closing scan, a deduction or a coincidence of that word at that row. A step in the model does not record which scan was chosen, so (F2) asks that some transition can be realised by such a scan; every run that is fair in the sense of the definition satisfies this, so the Lean hypothesis is no stronger than the prose one. The conclusion is False: there is no infinite fair run. The remarks after the theorem are not in the declaration.
 evidence_assessment:
-  value: replayed
+  value: certified
   assessor: Astra

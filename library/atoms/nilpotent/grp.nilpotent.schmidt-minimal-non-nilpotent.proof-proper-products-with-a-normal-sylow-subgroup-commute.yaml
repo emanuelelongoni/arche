@@ -1,0 +1,126 @@
+id: grp.nilpotent.schmidt-minimal-non-nilpotent.proof-proper-products-with-a-normal-sylow-subgroup-commute
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  *Idea.* In a nilpotent group, elements of coprime orders commute. So whenever a $p$-subgroup $A$ and a normal $q$-subgroup $B$ of $G$ have a product $AB$ that is not all of $G$, that product is nilpotent and $A$ commutes with $B$ element by element. The group $G$ is solvable, which supplies normal Sylow subgroups for all primes but one, $p$. If a Sylow $p$-subgroup $P$ commuted with all of them it would be normal and $G$ would be nilpotent. So for one prime $q$ the product $PQ$ must be all of $G$, and the same reasoning applied to subgroups of $P$ shows that $P$ is cyclic and its proper subgroups are central.
+
+  The proof has seven steps. Step `proper-products-commute` carries the argument: apart from the solvability of $G$ and the nilpotency of one normal subgroup in steps `prime-index` and `normal-sylows`, it is the only place where the hypothesis on proper subgroups is used.
+
+  *Notation and known facts.* For a prime $r$, an *$r$-subgroup* is a subgroup whose order is a power of $r$; by Lagrange's theorem ([[grp.cosets.lagrange]]) the order of each of its elements is a power of $r$. A Sylow $r$-subgroup of a finite group $H$ is a subgroup whose order is the largest power of $r$ dividing $|H|$; it exists, and any two are conjugate in $H$ ([[grp.sylow.sylow-theorems]]). If $A$ and $B$ are subgroups of $G$ and $B$ is normal, then $AB = \lbrace ab : a \in A, b \in B \rbrace$ is a subgroup ([[grp.cosets.subgroup-times-normal]]), and $|AB| = |A| |B| / |A \cap B|$ ([[grp.cosets.product-formula]]). If $|A|$ and $|B|$ are coprime then $A \cap B = \lbrace e \rbrace$ ([[grp.cosets.coprime-orders-meet-trivially]]), so $|AB| = |A| |B|$. For $H \le G$, $N_G(H) = \lbrace g \in G : gHg^{-1} = H \rbrace$ is the normaliser. Two facts about a finite nilpotent group $H$ are used: every Sylow subgroup of $H$ is normal in $H$, and conversely a finite group all of whose Sylow subgroups are normal is nilpotent ((a) $\Leftrightarrow$ (e) of [[grp.nilpotent.finite-characterisation]]); and two elements of $H$ of coprime orders commute (part 1 of [[grp.nilpotent.coprime-orders-commute]]).
+
+  Throughout, $G$ is a minimal non-nilpotent group.
+
+  *Step `proper-products-commute` (the core step): let $r \ne s$ be primes, $A$ an $r$-subgroup of $G$ and $B$ a normal $s$-subgroup of $G$. If $AB \ne G$, then $ab = ba$ for all $a \in A$ and $b \in B$.* The set $AB$ is a subgroup of $G$ because $B$ is normal. It is not $G$, so it is a proper subgroup, and by the hypothesis on $G$ it is nilpotent. Take $a \in A$ and $b \in B$. Both lie in $AB$. The order of $a$ is a power of $r$ and the order of $b$ is a power of $s$, so the two orders are coprime. In the nilpotent group $AB$, elements of coprime orders commute. So $ab = ba$.
+
+  The rest of the proof applies this step three times, each time to a product that is seen to be proper by counting its elements or by assumption.
+
+  *Step `prime-index`: $G$ has a normal subgroup $N$ whose index is a prime $p$, and $N$ is nilpotent.* Every proper subgroup of $G$ is nilpotent, so $G$ is solvable by [[grp.nilpotent.proper-subgroups-nilpotent-implies-solvable]]. The trivial group is nilpotent, so $G \ne \lbrace e \rbrace$. A non-trivial finite solvable group has a normal subgroup of prime index (part 2 of [[grp.solvable.maximal-normal-prime-index]]). Let $N$ be one and $p = [G : N]$, so $|G| = p |N|$. As $N \ne G$, the subgroup $N$ is nilpotent. This fixes the prime $p$.
+
+  *Step `normal-sylows`: for every prime $r \ne p$, $G$ has a normal Sylow $r$-subgroup.* Let $R$ be a Sylow $r$-subgroup of $N$. Since $N$ is nilpotent, $R$ is normal in $N$. A normal Sylow subgroup of a normal subgroup of $G$ is normal in $G$ ([[grp.sylow.normal-sylow-of-normal-subgroup]]); so $R$ is normal in $G$. Finally $|G| = p |N|$ with $r \ne p$, so the largest power of $r$ dividing $|G|$ is the largest power of $r$ dividing $|N|$, which is $|R|$. So $R$ is a Sylow $r$-subgroup of $G$. (If $r$ does not divide $|G|$, then $R = \lbrace e \rbrace$.) Since the Sylow $r$-subgroups of $G$ are conjugate to one another and $R$ is normal, $R$ is the only one.
+
+  *Step `sylow-p-not-normal`: no Sylow $p$-subgroup of $G$ is normal in $G$.* Suppose a Sylow $p$-subgroup were normal. By step `normal-sylows` the Sylow $r$-subgroups for $r \ne p$ are normal as well. Then every Sylow subgroup of $G$ is normal and $G$ is nilpotent, which it is not.
+
+  *Step `two-primes`: there is a prime $q \ne p$ such that, with $Q$ the normal Sylow $q$-subgroup of $G$, $PQ = G$ for every Sylow $p$-subgroup $P$; and parts 1 and 2 hold.* Fix a Sylow $p$-subgroup $P$ of $G$, and for each prime $r \ne p$ write $R_r$ for the normal Sylow $r$-subgroup of $G$. Suppose that $P R_r \ne G$ for every prime $r \ne p$. Apply step `proper-products-commute` with $A = P$ and $B = R_r$: every element of $R_r$ commutes with every element of $P$. In particular $b P b^{-1} = P$ for $b \in R_r$, that is, $R_r \le N_G(P)$. Also $P \le N_G(P)$. By Lagrange's theorem $|N_G(P)|$ is divisible by $|P|$ and by $|R_r|$ for every prime $r \ne p$; these are the largest powers of the various primes dividing $|G|$, so their product $|G|$ divides $|N_G(P)|$. Hence $N_G(P) = G$ and $P$ is normal in $G$, against step `sylow-p-not-normal`.
+
+  So there is a prime $q \ne p$ with $PQ = G$, where $Q = R_q$. As $|P|$ is a power of $p$ and $|Q|$ a power of $q$,
+
+  $$|G| = |PQ| = |P| \, |Q| = p^a q^b .$$
+
+  Here $a \ge 1$, because $p$ divides $|G| = p|N|$. And $b \ge 1$: if $b = 0$ then $G = P$ would have prime power order and so would be nilpotent ([[grp.nilpotent.p-groups-nilpotent]]). This is part 1, and $Q$ is the subgroup of part 2. If $P'$ is any Sylow $p$-subgroup of $G$, then $|P'Q| = |P'| |Q| = p^a q^b = |G|$, so $P'Q = G$ as well.
+
+  *Step `cyclic`: every Sylow $p$-subgroup $P$ of $G$ is cyclic (part 3).* By step `sylow-p-not-normal`, $P$ is not normal. First, some element of $P$ fails to commute with some element of $Q$. Otherwise every $y \in Q$ would satisfy $yPy^{-1} = P$, so $Q \le N_G(P)$; with $P \le N_G(P)$ this gives $G = PQ \le N_G(P)$, and $P$ would be normal. So choose
+
+  $$x \in P, \quad y \in Q \qquad\text{with}\qquad xy \ne yx .$$
+
+  We claim $P = \langle x \rangle$. Suppose not: $\langle x \rangle$ is a proper subgroup of $P$, so $|\langle x \rangle| < |P|$. It is a $p$-subgroup, and
+
+  $$|\langle x \rangle Q| = |\langle x \rangle| \, |Q| < |P| \, |Q| = |G| ,$$
+
+  so $\langle x \rangle Q \ne G$. Step `proper-products-commute` with $A = \langle x \rangle$ and $B = Q$ gives $xy = yx$, which is false. So $P = \langle x \rangle$ is cyclic.
+
+  *Step `central`: every proper subgroup $H$ of a Sylow $p$-subgroup $P$ lies in $Z(G)$ (part 4).* The equality $G = PQ$ is in step `two-primes`. Let $H$ be a proper subgroup of $P$ and $h \in H$. As in step `cyclic`, $|HQ| = |H| |Q| < |G|$, so $HQ \ne G$, and step `proper-products-commute` with $A = H$ and $B = Q$ shows that $h$ commutes with every element of $Q$. By step `cyclic`, $P$ is cyclic, hence abelian, so $h$ commutes with every element of $P$. Every element of $G = PQ$ is a product $uv$ with $u \in P$ and $v \in Q$, and $h(uv) = u h v = (uv)h$. So $h \in Z(G)$.
+
+  *Where the hypotheses were used.* Finiteness: for the Sylow subgroups, for the normal subgroup of prime index, and in every comparison of orders. That every proper subgroup is nilpotent: to know that $G$ is solvable and that $N$ is nilpotent (steps `prime-index` and `normal-sylows`), and in step `proper-products-commute`. That $G$ is not nilpotent: in step `sylow-p-not-normal`, and for $G \ne \lbrace e \rbrace$ and $b \ge 1$. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 681
+  last: 681
+proves: grp.nilpotent.schmidt-minimal-non-nilpotent
+scope_review: reconciled
+references:
+- grp.cosets.coprime-orders-meet-trivially
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.cosets.subgroup-times-normal
+- grp.nilpotent.coprime-orders-commute
+- grp.nilpotent.finite-characterisation
+- grp.nilpotent.p-groups-nilpotent
+- grp.nilpotent.proper-subgroups-nilpotent-implies-solvable
+- grp.solvable.maximal-normal-prime-index
+- grp.sylow.normal-sylow-of-normal-subgroup
+- grp.sylow.sylow-theorems
+steps:
+- id: proper-products-commute
+  output: If A is an r-subgroup and B a normal s-subgroup of G, for primes r ≠ s, and AB is not G, then AB is nilpotent and every element of A commutes with every element of B.
+- id: prime-index
+  output: G is solvable and non-trivial, so it has a normal subgroup N of prime index p; N is nilpotent.
+- id: normal-sylows
+  output: For every prime r ≠ p the Sylow r-subgroup of N is normal in G and is a Sylow r-subgroup of G.
+  after:
+  - prime-index
+- id: sylow-p-not-normal
+  output: No Sylow p-subgroup of G is normal, since otherwise all Sylow subgroups would be normal and G nilpotent.
+  after:
+  - normal-sylows
+- id: two-primes
+  output: For some prime q ≠ p the normal Sylow q-subgroup Q satisfies PQ = G for every Sylow p-subgroup P, so |G| = p^a q^b with a, b ≥ 1; otherwise every normal Sylow subgroup would normalise P.
+  after:
+  - proper-products-commute
+  - sylow-p-not-normal
+- id: cyclic
+  output: An element x of P that fails to commute with some element of Q generates P, because otherwise the product of the subgroup generated by x with Q would be proper.
+  after:
+  - proper-products-commute
+  - two-primes
+- id: central
+  output: A proper subgroup of P commutes with Q by the core step and with P because P is cyclic, so it lies in the centre of G = PQ.
+  after:
+  - proper-products-commute
+  - cyclic
+requires:
+- atom: grp.nilpotent.proper-subgroups-nilpotent-implies-solvable
+  capability: apply
+  reason: Gives that the group is solvable, which is what supplies a normal subgroup of prime index.
+- atom: grp.solvable.maximal-normal-prime-index
+  capability: apply
+  reason: Part 2 gives a normal subgroup of prime index in a non-trivial finite solvable group.
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: The equivalence of nilpotency with normality of all Sylow subgroups is used in both directions, for the normal subgroup of prime index and for the group itself.
+- atom: grp.nilpotent.coprime-orders-commute
+  capability: apply
+  reason: Part 1, that elements of coprime orders in a nilpotent group commute, is the key lemma of the core step.
+- atom: grp.sylow.normal-sylow-of-normal-subgroup
+  capability: apply
+  reason: Makes the Sylow subgroups of the normal subgroup of prime index normal in the whole group.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: Existence and order of Sylow subgroups, and their conjugacy, are used throughout.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: The product of a subgroup with a normal subgroup is a subgroup, to which the hypothesis on proper subgroups is applied.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The orders of the products of a p-subgroup with the normal Sylow q-subgroup are computed to see that they are proper or the whole group.
+- atom: grp.cosets.coprime-orders-meet-trivially
+  capability: apply
+  reason: Subgroups of coprime orders meet in the identity, which makes the product formula give the product of the orders.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Orders of elements and of subgroups divide the order of the group containing them.
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: Rules out that the group has prime power order.
+prerequisite_assessment:
+  assessor: Fable

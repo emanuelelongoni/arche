@@ -1,0 +1,134 @@
+id: grp.nilpotent.proper-subgroups-nilpotent-implies-solvable.proof-minimal-counterexample-and-intersecting-maximal-subgroups
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  *Idea.* Suppose the theorem fails and take a counterexample $G$ of least order. The hypothesis passes to quotients, so $G$ has to be simple. In a simple group the normaliser of a non-trivial proper subgroup is never the whole group, while inside a nilpotent group the normaliser of a proper subgroup is always strictly larger than the subgroup. Playing these two facts against each other shows that two different maximal subgroups of $G$ share only the identity. Then the conjugates of two maximal subgroups already contain more elements than $G$ has.
+
+  The proof has four steps. Step `maximal-subgroups-meet-trivially` carries the argument.
+
+  *Notation.* For a subgroup $H$ of $G$, $N_G(H) = \lbrace g \in G : gHg^{-1} = H \rbrace$ is its normaliser ([[grp.cosets.normaliser]]); it is a subgroup containing $H$, and $H$ is normal in $G$ exactly when $N_G(H) = G$. A subgroup $M$ of $G$ is *maximal* if $M \ne G$ and no subgroup lies strictly between $M$ and $G$ ([[grp.foundations.maximal-subgroup]]). In a finite group every proper subgroup $H$ lies in a maximal subgroup: among the proper subgroups that contain $H$, take one of largest order.
+
+  *Step `least-counterexample`: a counterexample of least order is simple and not abelian.* Suppose the theorem is false. Among the finite groups that are not solvable and all of whose proper subgroups are nilpotent, choose one, $G$, of least order, and write $n = |G|$. This is the move of [[tech.take-a-minimal-counterexample]]. An abelian group is solvable, so $G$ is not abelian. In particular $G \ne \lbrace e \rbrace$ and $G$ is not cyclic.
+
+  Let $N$ be a normal subgroup of $G$ with $N \ne G$. We show $N = \lbrace e \rbrace$. Suppose $N \ne \lbrace e \rbrace$.
+
+  - $N$ is a proper subgroup of $G$, so it is nilpotent, and therefore solvable ([[grp.nilpotent.nilpotent-implies-solvable]]).
+  - Every proper subgroup of $G/N$ is nilpotent. Indeed, by the correspondence theorem ([[grp.homs.correspondence]]) a proper subgroup of $G/N$ is $H/N$ for a subgroup $H$ of $G$ with $N \le H$ and $H \ne G$. Then $H$ is nilpotent, and a quotient of a nilpotent group is nilpotent (part 2 of [[grp.nilpotent.closure-properties]]).
+  - $|G/N| < |G|$ because $N \ne \lbrace e \rbrace$. By the choice of $G$, the group $G/N$ is not a counterexample; so $G/N$ is solvable.
+
+  A group with a solvable normal subgroup and solvable quotient is solvable (part 3 of [[grp.solvable.closure-properties]]). So $G$ is solvable, contrary to its choice. Hence $N = \lbrace e \rbrace$: the only normal subgroups of $G$ are $\lbrace e \rbrace$ and $G$, and $G$ is simple ([[grp.homs.simple-group]]).
+
+  *Step `maximal-subgroups-meet-trivially` (the core step): if $M_1 \ne M_2$ are maximal subgroups of $G$, then $M_1 \cap M_2 = \lbrace e \rbrace$.* Suppose some two different maximal subgroups have a non-trivial intersection. Among all pairs of different maximal subgroups choose a pair $M_1, M_2$ for which the order of
+
+  $$D = M_1 \cap M_2$$
+
+  is as large as possible ([[tech.choose-an-extremal-object]]). Then $D \ne \lbrace e \rbrace$. We derive a contradiction in four moves.
+
+  (i) *$D$ is a proper subgroup of $M_1$ and of $M_2$.* If $D = M_1$, then $M_1 \le M_2$. As $M_2 \ne G$ and $M_1$ is maximal, this forces $M_1 = M_2$, which is false. In the same way $D \ne M_2$.
+
+  (ii) *Inside each $M_i$ the normaliser of $D$ is larger than $D$.* The group $M_i$ is a proper subgroup of $G$, so it is nilpotent, and $D$ is a proper subgroup of it by (i). The normaliser condition ([[grp.nilpotent.normaliser-condition]]), applied to the nilpotent group $M_i$ and its proper subgroup $D$, says that $D$ is a proper subgroup of $N_{M_i}(D)$. So for $i = 1, 2$ there is an element
+
+  $$x_i \in M_i, \qquad x_i \notin D, \qquad x_i D x_i^{-1} = D .$$
+
+  (iii) *In $G$ the normaliser of $D$ is not everything.* We have $D \ne \lbrace e \rbrace$, and $D \ne G$ because $D \le M_1 \ne G$. As $G$ is simple, $D$ is not normal in $G$, that is, $N_G(D) \ne G$. So $N_G(D)$ lies in some maximal subgroup $M$ of $G$.
+
+  (iv) *The maximal subgroup $M$ equals both $M_1$ and $M_2$.* The element $x_1$ normalises $D$, so $x_1 \in N_G(D) \le M$; also $x_1 \in M_1$. And $D \le N_G(D) \le M$, $D \le M_1$. So $M \cap M_1$ contains $D$ and the element $x_1 \notin D$:
+
+  $$|M \cap M_1| > |D| .$$
+
+  If $M \ne M_1$, then $M, M_1$ would be a pair of different maximal subgroups whose intersection is larger than $D$, against the choice of $D$. So $M = M_1$. The same argument with $x_2$ gives $M = M_2$. Hence $M_1 = M_2$, which is false.
+
+  This contradiction proves the step. What makes it work: nilpotency of $M_1$ and of $M_2$ pushes the normaliser of $D$ outside $D$ in two directions at once, and simplicity of $G$ confines the whole normaliser of $D$ to a single maximal subgroup; that subgroup then meets $M_1$ and $M_2$ in more than $D$.
+
+  *Step `self-normalising`: for a maximal subgroup $M$ of $G$, write $U_M$ for the union of the conjugates $gMg^{-1}$, $g \in G$. Then $M \ne \lbrace e \rbrace$, and $|U_M| = 1 + n - n/|M|$.*
+
+  - $M \ne \lbrace e \rbrace$. Take $g \ne e$ in $G$. The cyclic subgroup $\langle g \rangle$ is not $G$, because $G$ is not cyclic. So $\lbrace e \rbrace \subsetneq \langle g \rangle \subsetneq G$, and $\lbrace e \rbrace$ is not a maximal subgroup.
+  - $N_G(M) = M$. The subgroup $N_G(M)$ contains $M$, so by maximality it is $M$ or $G$. If it were $G$, then $M$ would be a normal subgroup with $\lbrace e \rbrace \ne M \ne G$, which a simple group does not have.
+  - The number of conjugates of $M$ is $[G : N_G(M)] = [G : M] = n/|M|$ ([[grp.actions.number-of-conjugates]]).
+  - Every conjugate $gMg^{-1}$ is again a maximal subgroup of $G$, since conjugation by $g$ is a bijection of $G$ onto itself that carries subgroups to subgroups and preserves inclusions. So by step `maximal-subgroups-meet-trivially` two different conjugates of $M$ share only $e$.
+
+  Each of the $n/|M|$ conjugates has $|M| - 1$ elements other than $e$, and no such element lies in two conjugates. Counting $e$ once,
+
+  $$|U_M| = 1 + \frac{n}{|M|}\bigl(|M| - 1\bigr) = 1 + n - \frac{n}{|M|} .$$
+
+  *Step `count`: two families of conjugates do not fit into $G$.* As $G \ne \lbrace e \rbrace$, the proper subgroup $\lbrace e \rbrace$ lies in a maximal subgroup $M$. Put $k = n/|M|$. Then $k \ge 2$ because $M \ne G$, so $|U_M| = 1 + n - k \le n - 1$, and there is an element
+
+  $$x \in G, \qquad x \notin U_M .$$
+
+  In particular $x \ne e$. The subgroup $\langle x \rangle$ is not $G$, since $G$ is not cyclic; so $x$ lies in a maximal subgroup $L$. Now $L$ is not a conjugate of $M$, because $x \in L$ and $x$ lies in no conjugate of $M$. Hence no conjugate of $L$ equals a conjugate of $M$: from $aLa^{-1} = bMb^{-1}$ would follow $L = (a^{-1}b) M (a^{-1}b)^{-1}$. So a conjugate of $L$ and a conjugate of $M$ are different maximal subgroups, and by step `maximal-subgroups-meet-trivially` they share only $e$. Therefore $U_L \cap U_M = \lbrace e \rbrace$. With $l = n/|L|$, step `self-normalising` gives
+
+  $$|U_L \cup U_M| = |U_L| + |U_M| - 1 = 1 + (n - k) + (n - l) .$$
+
+  By step `self-normalising`, $|M| \ge 2$ and $|L| \ge 2$, so $k \le n/2$ and $l \le n/2$. Hence
+
+  $$|U_L \cup U_M| \ge 1 + \frac{n}{2} + \frac{n}{2} = n + 1 > |G| ,$$
+
+  which is impossible for a subset of $G$. So there is no counterexample, and the theorem holds.
+
+  *Where the hypotheses were used.* Finiteness of $G$: to choose a counterexample of least order, to find maximal subgroups above proper subgroups, to choose $D$ of largest order, and in the count. That proper subgroups are nilpotent: for $N$ and the subgroups $H$ in step `least-counterexample` (so that the hypothesis passes to $G/N$ and $N$ is solvable), and for $M_1$ and $M_2$ in move (ii) of the core step, where the normaliser condition is applied. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 687
+  last: 687
+proves: grp.nilpotent.proper-subgroups-nilpotent-implies-solvable
+scope_review: reconciled
+references:
+- grp.actions.number-of-conjugates
+- grp.cosets.normaliser
+- grp.foundations.maximal-subgroup
+- grp.homs.correspondence
+- grp.homs.simple-group
+- grp.nilpotent.closure-properties
+- grp.nilpotent.nilpotent-implies-solvable
+- grp.nilpotent.normaliser-condition
+- grp.solvable.closure-properties
+- tech.choose-an-extremal-object
+- tech.take-a-minimal-counterexample
+steps:
+- id: least-counterexample
+  output: A counterexample G of least order is not abelian (so not trivial and not cyclic) and is simple, because a proper non-trivial normal subgroup N would be solvable with G/N a smaller group satisfying the hypothesis, hence solvable.
+  technique: tech.take-a-minimal-counterexample
+- id: maximal-subgroups-meet-trivially
+  output: Two different maximal subgroups of G meet in the identity. For a pair with intersection D of largest order and D non-trivial, the normaliser condition in each of the two gives elements normalising D outside D, the normaliser of D in G lies in one maximal subgroup M by simplicity, and M then equals both.
+  technique: tech.choose-an-extremal-object
+  after:
+  - least-counterexample
+- id: self-normalising
+  output: A maximal subgroup M is non-trivial and equals its normaliser, so it has n/|M| conjugates, any two of them meeting in the identity, and their union has 1 + n - n/|M| elements.
+  after:
+  - maximal-subgroups-meet-trivially
+- id: count
+  output: An element outside the union of the conjugates of a maximal subgroup M lies in a maximal subgroup L not conjugate to M; the two unions share only the identity and together have at least n + 1 elements, a contradiction.
+  after:
+  - self-normalising
+requires:
+- atom: grp.nilpotent.nilpotent-implies-solvable
+  capability: apply
+  reason: A proper normal subgroup of the counterexample is nilpotent and must be known to be solvable.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: Part 2, that a quotient of a nilpotent group is nilpotent, passes the hypothesis to the quotient by a normal subgroup.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Identifies the proper subgroups of the quotient with the proper subgroups of the group that contain the normal subgroup.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Part 3, that an extension of a solvable group by a solvable group is solvable, gives the contradiction that makes the counterexample simple.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: The least counterexample is shown to be simple, and simplicity is what keeps normalisers of non-trivial proper subgroups proper.
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: The argument is about the maximal subgroups of the counterexample and uses the definition repeatedly.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The core step compares the normaliser of an intersection in the whole group with its normalisers in two maximal subgroups.
+- atom: grp.nilpotent.normaliser-condition
+  capability: apply
+  reason: Applied to each of two maximal subgroups, which are nilpotent, and their common proper subgroup; this is the key lemma of the core step.
+- atom: grp.actions.number-of-conjugates
+  capability: apply
+  reason: Gives the number of conjugates of a self-normalising maximal subgroup as its index.
+prerequisite_assessment:
+  assessor: Fable

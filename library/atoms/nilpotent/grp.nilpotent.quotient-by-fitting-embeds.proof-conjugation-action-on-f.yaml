@@ -85,23 +85,3 @@ steps:
   technique: tech.take-a-self-centralising-normal-subgroup
 prerequisite_assessment:
   assessor: Fable
-steps:
-- id: act
-  inputs:
-  - F is normal in G
-  - C_G(F) = Z(F)
-  output: Conjugation is a homomorphism from G to Aut(F) with kernel Z(F).
-  technique: tech.act-on-normal-subgroup-by-automorphisms
-- id: inner
-  inputs:
-  - C_G(F) <= F
-  output: Conjugation by g is inner on F exactly when g lies in F, so G/F embeds in Out(F).
-  after:
-  - act
-- id: bound
-  inputs:
-  - G/Z(F) is isomorphic to a subgroup of Aut(F)
-  output: The order of G divides |Z(F)| |Aut(F)| = |F| |Out(F)|.
-  after:
-  - act
-  technique: tech.take-a-self-centralising-normal-subgroup

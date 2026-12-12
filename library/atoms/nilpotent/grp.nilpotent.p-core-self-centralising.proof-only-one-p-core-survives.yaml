@@ -73,20 +73,3 @@ steps:
   output: If G is solvable and F(G) is a p-group then (∗) holds.
 prerequisite_assessment:
   assessor: Fable
-steps:
-- id: kill-the-other-cores
-  inputs:
-  - F(G) is the product of the cores O_q(G)
-  - condition (∗)
-  output: O_q(G) = 1 for q ≠ p, so F(G) = O_p(G).
-  technique: tech.argue-one-prime-at-a-time
-- id: centraliser
-  inputs:
-  - C_G(F(G)) <= F(G) for finite solvable G
-  output: C_G(O_p(G)) <= O_p(G).
-  after:
-  - kill-the-other-cores
-- id: converse
-  inputs:
-  - a minimal normal subgroup of G inside a normal subgroup of order prime to p
-  output: If G is solvable and F(G) is a p-group then (∗) holds.

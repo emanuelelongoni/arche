@@ -120,6 +120,7 @@ import Arche.Lessons.Linear.AffineTwoTransitive
 import Arche.Lessons.Linear.ConjugacyInGL2
 import Arche.Lessons.Linear.EulerRotation
 import Arche.Lessons.Linear.OrthogonalSplit
+import Arche.Lessons.Linear.PoleCountingEquation
 import Arche.Lessons.Linear.PolesOfRotationGroup
 import Arche.Lessons.Linear.ReflectionsGenerate
 import Arche.Lessons.Linear.SylowOfSL2

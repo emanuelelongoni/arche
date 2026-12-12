@@ -38,3 +38,11 @@ requires:
   reason: The terms of the equation are indexed by the orbits of the group on its poles.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/PoleCountingEquation.lean
+  declaration: Arche.Lessons.Linear.PoleCountingEquation.poleCountingEquation
+  scope: >-
+    Both parts, for every finite subgroup G of Mathlib's special orthogonal group of real 3 by 3 matrices with at least 2 elements; the poles and the action are those of PolesOfRotationGroup. The theorem proves that the stabiliser order is constant on each orbit of poles, lies between 2 and N, divides N, and that the orbit has N divided by it points. Equation gives the rational pole equation, the number of poles as the sum of the orbit sizes, and the form |P| = (k - 2)N + 2. Table gives the five alternatives for the sorted list of stabiliser orders, with the orbit sizes and the number of poles. The auxiliary theorem solve proves the arithmetic classification for every non-empty sorted list of natural numbers between 2 and N satisfying the equation, with no hypothesis on groups. That every row occurs is not part of this statement.
+evidence_assessment:
+  value: certified
+  assessor: Astra

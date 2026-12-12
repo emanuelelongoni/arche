@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  *Idea.* The identity fixes every pole and every other element fixes exactly two. The orbit counting lemma turns this into an equation between the number of orbits and the number of poles, and the number of poles is the sum of the orbit sizes $N/n_i$. The resulting equation has few solutions because each term $1 - 1/n_i$ is at least $1/2$ and the right side is less than $2$.
+  *Idea.* Write $N = |G|$, and $n_i$ for the order of the stabiliser of a point in the $i$-th orbit of poles. The identity fixes every pole and every other element fixes exactly two. The orbit counting lemma turns this into an equation between the number of orbits and the number of poles, and the number of poles is the sum of the orbit sizes $N/n_i$. The resulting equation has few solutions because each term $1 - 1/n_i$ is at least $1/2$ and the right side is less than $2$.
 
   The proof has four steps. Step `average` carries the argument.
 
@@ -15,7 +15,7 @@ body: |-
 
   $$k = \frac{1}{N} \sum_{g \in G} |\mathrm{Fix}(g)| = \frac{|\mathcal{P}| + 2(N - 1)}{N} .$$
 
-  This relates the two unknowns $k$ and $|\mathcal{P}|$. A second relation comes from step `orders`: the orbits partition $\mathcal{P}$ and $|O_i| = N/n_i$, so $|\mathcal{P}| = \sum_i N/n_i$. Substituting this into the displayed formula, the term $|\mathcal{P}|/N$ becomes $\sum_i 1/n_i$:
+  This relates the two unknowns $k$ and $|\mathcal{P}|$. A second relation comes from step `orders`: the orbits partition $\mathcal{P}$ ([[grp.actions.orbits-partition]]) and $|O_i| = N/n_i$, so $|\mathcal{P}| = \sum_i N/n_i$. Substituting this into the displayed formula, the term $|\mathcal{P}|/N$ becomes $\sum_i 1/n_i$:
 
   $$k = \sum_{i=1}^k \frac{1}{n_i} + 2 - \frac{2}{N}, \qquad\text{that is,}\qquad \sum_{i=1}^k \left( 1 - \frac{1}{n_i} \right) = 2 - \frac{2}{N} .$$
 
@@ -41,6 +41,7 @@ proves: grp.linear.pole-counting-equation
 scope_review: reconciled
 references:
 - grp.actions.orbit-counting
+- grp.actions.orbits-partition
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.stabilisers-conjugate
 - grp.linear.poles-of-a-finite-rotation-group
@@ -72,5 +73,13 @@ requires:
 - atom: grp.actions.stabilisers-conjugate
   capability: apply
   reason: Stabilisers of points of one orbit are conjugate, so they have the same order.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The orbits partition the set of poles, so the number of poles is the sum of the orbit sizes.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/PoleCountingEquation.lean
+  declaration: Arche.Lessons.Linear.PoleCountingEquation.poleCountingEquation
+  scope: >-
+    All four named steps, in order. orders uses the imported polesOfRotationGroup for the action on the finite set of poles, its non-emptiness and the criterion for a pole, Mathlib's stabilizerEquivStabilizer for conjugate stabilisers and orbitProdStabilizerEquivGroup for the product of orbit size and stabiliser order. fixedStep proves that the identity fixes every pole and every other element exactly its two opposite poles. average applies the orbit counting lemma, Mathlib's MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group, to the action on the poles, separates the term of the identity, sums the orbit sizes through selfEquivSigmaOrbits and derives both forms of the equation. The last step sorts the stabiliser orders and applies the arithmetic theorem solve, which excludes k = 1 and k >= 4, treats k = 2 by the bound 1/n >= 1/N, and k = 3 by forcing n_1 = 2, then n_2 = 2 or 3, then n_3 = 3, 4 or 5. No step is omitted. The second count of the prose, without the lemma, is a remark and is not formalised.

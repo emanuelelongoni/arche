@@ -204,4 +204,5 @@ import Arche.Lessons.Zoo.IcosahedronFaithful
 import Arche.Lessons.Zoo.IcosahedronOrbit
 import Arche.Lessons.Zoo.IcosahedronPerpendicular
 import Arche.Lessons.Zoo.IcosahedronRotations
+import Arche.Lessons.Zoo.TetrahedronDeterminantIsSign
 import Arche.Lessons.Zoo.TetrahedronRotations

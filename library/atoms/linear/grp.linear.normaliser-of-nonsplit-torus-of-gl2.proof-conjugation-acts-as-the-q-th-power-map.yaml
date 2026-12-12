@@ -3,23 +3,65 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  *Idea.* An element normalising $T$ sends $g$ to a matrix in the field $K$ with the same characteristic polynomial, that is, to a root of $\chi_g$ in $K$. A quadratic polynomial has at most two roots in a field, and they are $g$ and $g^q$.
+  **Proof that a non-split torus has index $2$ in its normaliser: conjugation acts as the $q$-th power map.**
 
-  Throughout, $\chi_g(x) = x^2 - sx + \delta$, a scalar $a \in \mathbb{F}_q$ is identified with $aI \in K$, and $p$ is the prime of which $q$ is a power. Two facts from algebra are quoted: in a commutative ring in which $p = 0$, $(x + y)^p = x^p + y^p$; and a non-zero polynomial of degree $d$ has at most $d$ roots in a field.
+  *Idea.* The matrices $\alpha I + \beta g$ form a field $K$ with $q^2$ elements, and in $K$ the matrix $g$ is a root of the quadratic polynomial $\chi_g$. A quadratic polynomial has at most two roots in a field. The $q$-th power map of $K$ respects sums and products and fixes the scalars, so it carries $g$ to a root again: the two roots are $g$ and $g^q$. An element that normalises the torus must send $g$ to a matrix of the torus with the same characteristic polynomial, hence to $g$ or to $g^q$. Those are the two cosets.
 
-  *Step 1: the map $\varphi(k) = k^q$ on $K$.* By [[grp.linear.nonsplit-torus-of-gl2]], $K$ is a field with $q^2$ elements, and $pI = 0$ in $K$. Applying the first quoted fact repeatedly, $\varphi(k + k') = \varphi(k) + \varphi(k')$; also $\varphi(kk') = \varphi(k)\varphi(k')$ because $K$ is commutative. If $\varphi(k) = \varphi(k')$ then $(k - k')^q = 0$, so $k = k'$: $\varphi$ is injective. For a scalar $a \ne 0$, $a^{q-1} = 1$ because $\mathbb{F}_q^\ast$ has order $q - 1$ ([[grp.foundations.order-divides-group-order]]), so $\varphi(aI) = aI$. The elements fixed by $\varphi$ are roots of $x^q - x$ in the field $K$, so there are at most $q$ of them; the $q$ scalars are fixed, so the fixed elements are exactly the scalars.
+  *Notation.* $q$ is a power of the prime $p$, $G = GL_2(\mathbb{F}_q)$, and $g \in G$ has no eigenvalue in $\mathbb{F}_q$; its trace is $s$, its determinant $\delta$, and $\chi_g(x) = x^2 - sx + \delta$. As in [[grp.linear.nonsplit-torus-of-gl2]], $K = \lbrace \alpha I + \beta g : \alpha, \beta \in \mathbb{F}_q \rbrace$ is a field with $q^2$ elements, $g$ is not scalar, and $T = C_G(g) = K \setminus \lbrace 0 \rbrace$. A scalar $a \in \mathbb{F}_q$ is identified with the scalar matrix $aI \in K$. $N_G(T) = \lbrace x \in G : xTx^{-1} = T \rbrace$ is the normaliser. Two facts from algebra are quoted: in a commutative ring in which $p \cdot 1 = 0$, $(x + y)^p = x^p + y^p$ (in the binomial formula every middle coefficient $\binom{p}{i}$, $0 < i < p$, is divisible by $p$); and a non-zero polynomial of degree $d$ over a field has at most $d$ roots in that field.
 
-  *Step 2: $g^q$.* Since $g$ is not scalar, $g^q = \varphi(g) \ne g$. If $g^q$ were a scalar $aI$, then $\varphi(g) = \varphi(aI)$ and injectivity would give $g = aI$; so $g^q$ is not scalar, and it lies in $T$ as a power of $g$. By [[grp.linear.two-by-two-trace-determinant-identity]], $g^2 - sg + \delta I = 0$. Applying $\varphi$, which respects sums and products and fixes $s$ and $\delta$,
+  **Step 1 (the $q$-th power map $\varphi$ of $K$).** Define $\varphi : K \to K$ by $\varphi(k) = k^q$. We collect four properties.
 
-  $$(g^q)^2 - s\, g^q + \delta I = 0 .$$
+  - *$\varphi$ respects products:* $\varphi(kk') = (kk')^q = k^q k'^q$, because $K$ is commutative.
+  - *$\varphi$ respects sums:* in $K$, $p \cdot I = 0$, because $p = 0$ in $\mathbb{F}_q$. By the first quoted fact $(k + k')^p = k^p + k'^p$. Since $q = p^e$ is a power of $p$, applying this $e$ times gives $(k + k')^q = k^q + k'^q$.
+  - *$\varphi$ is injective:* if $\varphi(k) = \varphi(k')$, then $(k - k')^q = k^q - k'^q = 0$ (a map that respects sums also respects differences), and in a field a power is $0$ only if the base is, so $k = k'$.
+  - *$\varphi$ fixes exactly the scalars:* for a scalar $a \ne 0$, $a^{q-1} = 1$ because the group $\mathbb{F}_q^\ast$ has order $q - 1$ ([[grp.foundations.order-divides-group-order]]); so $a^q = a$, and also $0^q = 0$. Thus the $q$ scalars are roots in $K$ of the polynomial $x^q - x$. By the second quoted fact this polynomial has at most $q$ roots in the field $K$. So an element $k \in K$ with $k^q = k$ is a scalar.
 
-  Let $s', \delta'$ be the trace and determinant of $g^q$, so that also $(g^q)^2 - s' g^q + \delta' I = 0$. Subtracting, $(s' - s) g^q = (\delta' - \delta) I$. As $g^q$ is not scalar, $s' = s$, and then $\delta' = \delta$. So $g$ and $g^q$ are non-scalar matrices with the same trace and determinant, and by part 1 of [[grp.zoo.two-by-two-normal-form]] there is $n \in GL_2(\mathbb{F}_q)$ with $n g n^{-1} = g^q$. This is part 1.
+  **Step 2 ($g^q$ is a second root of $\chi_g$ in $K$, and it is conjugate to $g$).** Since $g$ is not scalar, Step 1 gives $g^q = \varphi(g) \ne g$. Also $g^q$ is not scalar: if $g^q = aI$, then $\varphi(g) = aI = \varphi(aI)$, and injectivity would give $g = aI$. And $g^q \in T$, because it is a power of $g \in T$.
 
-  *Step 3: $n$ normalises $T$ and is not in it.* Conjugation by $n$ sends $\alpha I + \beta g$ to $\alpha I + \beta g^q \in K$. So $n K n^{-1} \subseteq K$, and equality holds because both sides have $q^2$ elements. Hence $n T n^{-1} = T$. Every element of $T$ commutes with $g$, and $n g n^{-1} = g^q \ne g$, so $n \notin T$.
+  By [[grp.linear.two-by-two-trace-determinant-identity]], $g^2 - sg + \delta I = 0$. Apply $\varphi$ to this equation. It respects sums and products and fixes the scalars $s$ and $\delta$, so
 
-  *Step 4: nothing else normalises $T$.* Let $m \in N(T)$ and put $g' = m g m^{-1} \in T \subseteq K$. It has trace $s$ and determinant $\delta$, so $g'^2 - s g' + \delta I = 0$ by [[grp.linear.two-by-two-trace-determinant-identity]]: $g'$ is a root in the field $K$ of the polynomial $x^2 - sx + \delta$. So are $g$ and $g^q$, which are different. By the second quoted fact, $g' = g$ or $g' = g^q$. In the first case $m \in C(g) = T$. In the second, $n^{-1} m$ commutes with $g$, so $m \in nT$. With step 3 this gives $N(T) = T \cup nT$, a union of two different cosets, and $|N(T)| = 2(q^2 - 1)$. This is part 2.
+  $$(g^q)^2 - s\, g^q + \delta I = 0 . \tag{1}$$
 
-  *Step 5: the action on $T$.* For $k = \alpha I + \beta g \in T$, $n k n^{-1} = \alpha I + \beta g^q = \varphi(\alpha I) + \varphi(\beta I)\varphi(g) = \varphi(k)$ by step 1. This is part 3. $\blacksquare$
+  Let $s'$ and $\delta'$ be the trace and the determinant of the matrix $g^q$. The same identity for $g^q$ reads $(g^q)^2 - s' g^q + \delta' I = 0$. Subtracting this from (1) gives
+
+  $$(s' - s)\, g^q = (\delta' - \delta)\, I .$$
+
+  If $s' \ne s$, this would make $g^q$ a scalar matrix. So $s' = s$, and then $\delta' = \delta$. Thus $g$ and $g^q$ are two non-scalar matrices in $G$ with the same trace and the same determinant, in other words with the same characteristic polynomial, and by part 1 of [[grp.zoo.two-by-two-normal-form]] they are conjugate: there is $n \in G$ with
+
+  $$n g n^{-1} = g^q .$$
+
+  This is part 1. From now on $n$ is any element of $G$ with this property.
+
+  **Step 3 ($n$ normalises $T$ and does not lie in $T$).** For $k = \alpha I + \beta g \in K$, conjugation by $n$ gives $n k n^{-1} = \alpha I + \beta\, n g n^{-1} = \alpha I + \beta g^q$, which lies in $K$. So $nKn^{-1} \subseteq K$. Conjugation is injective and $K$ is finite, so $nKn^{-1} = K$, and removing $0$ from both sides, $nTn^{-1} = T$: $n \in N_G(T)$. On the other hand every element of $T = C_G(g)$ commutes with $g$, while $n g n^{-1} = g^q \ne g$. So $n \notin T$.
+
+  **Step 4 (the core step: every element of the normaliser lies in $T$ or in $nT$).** Let $m \in N_G(T)$ and put $g' = m g m^{-1}$. We show that $g'$ can only be $g$ or $g^q$.
+
+  First, $g' \in T$, because $g \in T$ and $m$ normalises $T$. So $g'$ is an element of the field $K$. Secondly, a conjugate has the same trace and determinant: $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ gives $\operatorname{tr}(m g m^{-1}) = \operatorname{tr}(m^{-1} m g) = \operatorname{tr} g$, and $\det(AB) = \det A \det B$ gives $\det(m g m^{-1}) = \det g$. So $g'$ has trace $s$ and determinant $\delta$, and [[grp.linear.two-by-two-trace-determinant-identity]] for $g'$ reads
+
+  $$g'^2 - s\, g' + \delta I = 0 .$$
+
+  This says that $g'$ is a root, in the field $K$, of the polynomial $x^2 - sx + \delta$ (with the scalars $s, \delta$ read as elements of $K$). We already know two roots of this polynomial in $K$: $g$, and $g^q$ by (1); and they are different (Step 2). A polynomial of degree $2$ over a field has at most two roots in it (second quoted fact). Therefore
+
+  $$g' = g \qquad \text{or} \qquad g' = g^q .$$
+
+  It is essential here that all three matrices lie in one field, where the bound on the number of roots applies. In the ring of all $2 \times 2$ matrices the equation $x^2 - sx + \delta I = 0$ can have more than two solutions, since every conjugate of $g$ satisfies it.
+
+  - If $m g m^{-1} = g$, then $m$ commutes with $g$, so $m \in C_G(g) = T$.
+  - If $m g m^{-1} = g^q = n g n^{-1}$, then $(n^{-1} m)\, g\, (n^{-1} m)^{-1} = g$, so $n^{-1} m \in C_G(g) = T$, that is, $m \in nT$.
+
+  So $N_G(T) \subseteq T \cup nT$. Conversely $T \subseteq N_G(T)$ and $n \in N_G(T)$ (Step 3), so $nT \subseteq N_G(T)$. Hence
+
+  $$N_G(T) = T \cup nT .$$
+
+  Since $n \notin T$ (Step 3), $T$ and $nT$ are two different cosets of $T$. So $[N_G(T) : T] = 2$ and $|N_G(T)| = 2\,|T| = 2(q^2 - 1)$. This is part 2.
+
+  **Step 5 (conjugation by $n$ is the $q$-th power map on $T$).** Let $k = \alpha I + \beta g \in T$. By Step 3 and then Step 1 ($\varphi$ respects sums and products and fixes the scalars $\alpha, \beta$),
+
+  $$n k n^{-1} = \alpha I + \beta g^q = \varphi(\alpha I) + \varphi(\beta I)\,\varphi(g) = \varphi(\alpha I + \beta g) = k^q .$$
+
+  This is part 3. $\blacksquare$
+
+  *Where the hypotheses were used.* "No eigenvalue in $\mathbb{F}_q$" is used through [[grp.linear.nonsplit-torus-of-gl2]]: it makes $K$ a field, which is what bounds the number of roots in Steps 1 and 4 and gives injectivity of $\varphi$. That the field has $q$ elements and characteristic $p$ makes $\varphi$ additive and makes it fix the scalars (Step 1). No condition on $q$ is needed. For $q = 2$ the same argument applies and gives $|N_G(T)| = 2(2^2 - 1) = 6 = |GL_2(\mathbb{F}_2)|$, so the normaliser is the whole group, as the statement says.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 489
@@ -48,5 +90,41 @@ requires:
 - atom: grp.foundations.order-divides-group-order
   capability: apply
   reason: In the multiplicative group of order q - 1 every element satisfies a^(q-1) = 1, so the q-th power map fixes the scalars.
+steps:
+- id: frobenius
+  inputs:
+  - K = {α I + β g} is a field with q² elements
+  - in a commutative ring in which p = 0, (x + y)^p = x^p + y^p
+  - a^(q−1) = 1 for a non-zero element a of a field with q elements
+  - a non-zero polynomial of degree d over a field has at most d roots in that field
+  output: the map φ(k) = k^q on K respects sums and products, is injective, and fixes exactly the scalars
+- id: second-root
+  inputs:
+  - g² − s g + δ I = 0 for a 2 by 2 matrix g with trace s and determinant δ
+  - two non-scalar invertible 2 by 2 matrices with the same trace and determinant are conjugate
+  output: g^q lies in T, is not scalar, differs from g and satisfies (g^q)² − s g^q + δ I = 0; it has the trace and determinant of g, so n g n⁻¹ = g^q for some invertible n
+  after:
+  - frobenius
+- id: normalises
+  output: conjugation by n maps K into K, hence onto K, so n normalises T; and n is not in T because it does not commute with g
+  after:
+  - second-root
+- id: two-roots
+  inputs:
+  - the centraliser of g is T
+  - a non-zero polynomial of degree d over a field has at most d roots in that field
+  output: 'core step: for m in the normaliser, m g m⁻¹ lies in the field K and is a root of x² − s x + δ, whose roots in K are g and g^q; so m lies in T or in nT, and the normaliser is T ∪ nT of order 2(q² − 1)'
+  after:
+  - second-root
+  - normalises
+- id: action
+  output: n k n⁻¹ = k^q for every k in T
+  after:
+  - frobenius
+  - normalises
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/NormaliserOfNonsplitTorus.lean
+  declaration: Arche.Lessons.Linear.NormaliserOfNonsplitTorus.normaliserOfNonsplitTorus
+  scope: 'For a finite field F with q elements and g in GL₂(F) whose characteristic polynomial has no root, with K, T = C(g), |K| = q² and T cyclic of order q² − 1 from NonsplitTorus, by the steps of the atom in order. Step frobenius is frobenius: the q-th power map is multiplicative, additive (Mathlib''s add_pow_char_pow for the quoted identity in characteristic p), injective, fixes the scalars (ElementOrdersInGL2.scalarOrders) and fixes only them (exhaust with Mathlib''s Polynomial.card_roots'' on X^q − X, for the quoted root bound). Step second-root is inField, coefficients and secondRoot: the power map applied to the trace-determinant identity, the subtraction giving equal trace and determinant, and a conjugator from TwoByTwoNormalForm.conjugate (part 1 of the quoted grp.zoo.two-by-two-normal-form). Step normalises is onPair and normalises. Step two-roots, the core step, is quadratic, twoRoots and cosets: m g m⁻¹ lies in the field K and is a root of X² − sX + δ, which has only the roots g and g^q there; hence N(T) = T ∪ nT, index 2 and order 2(q² − 1). Step action is action. The final declaration normaliserOfNonsplitTorus holds for every n with n g n⁻¹ = g^q and includes the case q = 2. No step is left out.'

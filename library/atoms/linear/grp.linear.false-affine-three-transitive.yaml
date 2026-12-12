@@ -1,0 +1,26 @@
+id: grp.linear.false-affine-three-transitive
+kind: refuted-claim
+cluster: linear
+status: draft
+body: |-
+  **False: "for every field $F$ and every $n \ge 1$ such that $F^n$ has at least three points, the affine group $AGL_n(F)$ acts $3$-transitively on $F^n$".**
+
+  *Why it is tempting.* $AGL_n(F)$ is $2$-transitive for every field ([[grp.linear.affine-general-linear-two-transitive]]). Over $\mathbb{F}_2$ it is $3$-transitive in every dimension $n \ge 2$ ([[grp.linear.affine-three-transitive-over-f2]]). And on the three points of the line over $\mathbb{F}_3$ the six affine maps are all the permutations, so $AGL_1(\mathbb{F}_3)$ is $3$-transitive as well. An affine map of the line has two free coefficients, which is exactly enough to prescribe two values; a third value is one condition too many.
+
+  *What is true.* The claim holds exactly when $F = \mathbb{F}_2$ or $F^n$ has exactly three points (that is, $F = \mathbb{F}_3$ and $n = 1$). In every other case with at least three points it fails, because an affine map that fixes $0$ and a non-zero vector $v$ fixes every multiple $cv$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 558
+  last: 558
+references:
+- grp.linear.affine-general-linear-two-transitive
+- grp.linear.affine-three-transitive-over-f2
+requires:
+- atom: grp.products.affine-group
+  capability: read
+  reason: The claim is about the group of maps v -> Av + b with A invertible.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: The claimed conclusion is transitivity on ordered triples of different points.
+prerequisite_assessment:
+  assessor: Fable

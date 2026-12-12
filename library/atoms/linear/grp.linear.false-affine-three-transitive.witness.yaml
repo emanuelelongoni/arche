@@ -1,0 +1,36 @@
+id: grp.linear.false-affine-three-transitive.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $F = \mathbb{F}_4$ and $n = 1$: the twelve maps $x \mapsto cx + d$ of the four points of $\mathbb{F}_4$.
+
+  Write $\mathbb{F}_4 = \lbrace 0, 1, \omega, \omega + 1 \rbrace$ with $1 + 1 = 0$ and $\omega^2 = \omega + 1$. The group $AGL_1(\mathbb{F}_4) = \operatorname{Aff}(\mathbb{F}_4)$ consists of the maps $f(x) = cx + d$ with $c \ne 0$. The triples $(0, 1, \omega)$ and $(0, 1, \omega + 1)$ each consist of three different points. Suppose $f(0) = 0$ and $f(1) = 1$. The first equation gives $d = 0$, and then the second gives $c = 1$, so $f$ is the identity and $f(\omega) = \omega \ne \omega + 1$. Hence no element carries $(0, 1, \omega)$ to $(0, 1, \omega + 1)$, and the action on the four points is not $3$-transitive.
+
+  *The same by counting.* There are $4 \cdot 3 \cdot 2 = 24$ ordered triples of different points and only $4 \cdot 3 = 12$ maps, so the triples cannot form one orbit.
+
+  *Least number of points.* With three points the claim is true: over $\mathbb{F}_3$ the six maps $x \mapsto cx + d$ with $c = \pm 1$ are six different permutations of three points, hence all of them. With four points there are two affine groups: $AGL_2(\mathbb{F}_2)$, which is $3$-transitive ([[grp.linear.affine-three-transitive-over-f2]]), and $AGL_1(\mathbb{F}_4)$, which is not. So four is the least number of points for which the claim fails.
+
+  *Every other case.* Let $F$ have an element $c$ different from $0$ and $1$, let $v \in F^n$ be non-zero, and suppose $F^n$ has a point $w$ outside $\lbrace 0, v, cv \rbrace$; such a point exists unless $F^n$ has exactly three points. The points $0, v, cv$ are different, and so are $0, v, w$. An element $f$ of $AGL_n(F)$ with $f(0) = 0$ is an invertible linear map, so if also $f(v) = v$ then $f(cv) = c f(v) = cv \ne w$. So no element carries $(0, v, cv)$ to $(0, v, w)$.
+
+  *Where the tempting argument fails.* Three points on a line stay on a line, in the same ratio: $cv = (1 - c) \cdot 0 + c \cdot v$, and an affine map preserves such combinations. Over $\mathbb{F}_2$ a line has only two points, so this obstruction does not arise.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 558
+  last: 558
+refutes: grp.linear.false-affine-three-transitive
+references:
+- grp.linear.affine-three-transitive-over-f2
+requires:
+- atom: grp.linear.affine-stabiliser-of-zero
+  capability: apply
+  reason: An element of the affine group that fixes 0 is an invertible linear map, so it commutes with multiplication by a scalar.
+- atom: grp.linear.affine-three-transitive-over-f2
+  capability: apply
+  reason: In the paragraph on the least number of points, the other affine group on four points, that of the plane over the field of two elements, is 3-transitive by this theorem.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/AffineThreeTransitive.lean
+  declaration: Arche.Lessons.Linear.AffineThreeTransitive.tripleWitness
+  scope: For any vector space over any field, a scalar c other than 0 and 1, a non-zero v and a point w outside the set of 0, v and cv, proves that both triples consist of different points and that no affine map fixes 0 and v and carries cv to w; and for every field with four elements gives the triples (0, 1, ω) and (0, 1, ω + 1) on the line. The count 12 < 24, the least number of points and the statement of exactly when the claim holds are not in this declaration.

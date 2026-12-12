@@ -1,0 +1,40 @@
+id: grp.linear.affine-primitive-criterion
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (primitivity of an affine group is decided by the invariant additive subgroups).** Let $V$ be a vector space over a field $F$ with $V \ne \lbrace 0 \rbrace$, let $H$ be a subgroup of $GL(V)$, and let $A = A(V, H)$ be the group of maps $v \mapsto h(v) + b$ with $h \in H$ and $b \in V$ ([[grp.linear.affine-group-with-linear-part]]), acting on the points of $V$. The action is transitive, because $A$ contains the translations.
+
+  Call a subgroup $W$ of the additive group $(V, +)$ *$H$-invariant* if $h(W) \subseteq W$ for every $h \in H$. Then $h(W) = W$ for every $h \in H$, since also $h^{-1}(W) \subseteq W$. The subgroups $\lbrace 0 \rbrace$ and $V$ are always $H$-invariant. A subgroup of $(V, +)$ need not be a subspace: it is closed under addition and negation, not necessarily under multiplication by the scalars of $F$.
+
+  1. A subset $B$ of $V$ that contains $0$ is a block of $A$ ([[grp.permutations.block]]) if and only if it is an $H$-invariant subgroup of $(V, +)$. The blocks of $A$ are exactly the cosets $W + p$ of the $H$-invariant subgroups $W$, with $p \in V$.
+  2. The action of $A$ on $V$ is primitive ([[grp.linear.primitive-actions-and-blocks]]) if and only if $\lbrace 0 \rbrace$ and $V$ are the only $H$-invariant subgroups of $(V, +)$.
+  3. If $F = \mathbb{F}_p$ for a prime $p$, every subgroup of $(V, +)$ is a subspace. So over $\mathbb{F}_p$ the action is primitive if and only if $H$ preserves no subspace of $V$ other than $\lbrace 0 \rbrace$ and $V$.
+
+  Part 3 is special to the fields $\mathbb{F}_p$: over any other field "subgroup" cannot be replaced by "subspace" in part 2 ([[grp.linear.false-affine-primitive-iff-no-invariant-subspace]]).
+
+  *Comparison with $2$-transitivity.* If $H$ is transitive on the non-zero vectors, an $H$-invariant subgroup that contains one non-zero vector contains them all, so the condition of part 2 holds. This agrees with [[grp.linear.affine-two-transitive-criterion]] and the fact that a $2$-transitive action is primitive ([[grp.linear.two-transitive-action-is-primitive]]). The condition of part 2 is weaker: for $V = \mathbb{F}_5$ and $H = \lbrace \mathrm{id} \rbrace$ the group $A$ is the group of the five translations, which is primitive because $(\mathbb{F}_5, +)$ has no subgroups other than $\lbrace 0 \rbrace$ and itself, and is not $2$-transitive.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 545
+  last: 545
+references:
+- grp.linear.affine-group-with-linear-part
+- grp.permutations.block
+- grp.linear.primitive-actions-and-blocks
+- grp.linear.false-affine-primitive-iff-no-invariant-subspace
+- grp.linear.affine-two-transitive-criterion
+- grp.linear.two-transitive-action-is-primitive
+requires:
+- atom: grp.linear.affine-group-with-linear-part
+  capability: read
+  reason: The group whose action is tested consists of the maps v -> h(v) + b with h in H.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: Parts 1 and 2 are about the blocks of the action and about primitivity.
+relations:
+- relation: specialises
+  target: grp.linear.primitive-iff-maximal-stabiliser
+  reason: The subgroups between the stabiliser H of 0 and the whole group are the groups of maps h(v) + w with w in an H-invariant additive subgroup W, and the block that corresponds to such a group is W.
+prerequisite_assessment:
+  assessor: Fable

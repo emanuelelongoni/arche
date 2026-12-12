@@ -1,0 +1,86 @@
+id: grp.linear.affine-primitive-criterion.proof-blocks-through-zero-are-invariant-subgroups
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the primitivity criterion: a block through $0$ is an invariant additive subgroup.**
+
+  *Idea.* Primitivity is a statement about blocks, and since translations move any point to $0$, it is enough to know the blocks that contain $0$. Such a block $B$ is tested against two kinds of elements. A linear map $h \in H$ fixes $0$, so $h(B)$ meets $B$ and must equal $B$. A translation by an element $b$ of $B$ moves $0$ to $b$, so $B + b$ meets $B$ and must equal $B$. The first says that $B$ is $H$-invariant, the second that $B$ is closed under addition.
+
+  *Notation.* $A = A(V, H)$. For $b \in V$, $t_b$ is the translation $v \mapsto v + b$; it belongs to $A$. Every element of $A$ is $f = t_b \circ h$, the map $v \mapsto h(v) + b$, with $h \in H$ and $b \in V$. For a subset $S$ of $V$ and $f \in A$ write $f(S) = \lbrace f(s) : s \in S \rbrace$, and $S + p = t_p(S)$. A *block* is a non-empty subset $B$ of $V$ such that for every $f \in A$ either $f(B) = B$ or $f(B) \cap B = \varnothing$. The action is *primitive* if it is transitive, $V$ has at least two points, and the only blocks are the one-point sets and $V$.
+
+  **Step 1 (an invariant subgroup is a block).** Let $W$ be an $H$-invariant subgroup of $(V, +)$ and let $f = t_b \circ h \in A$. Since $h(W) = W$,
+
+  $$f(W) = h(W) + b = W + b .$$
+
+  If $b \in W$, then $W + b = W$, because $W$ is closed under addition and $w = (w - b) + b$ for each $w \in W$. If $b \notin W$, then $W + b$ is disjoint from $W$: an equation $w + b = w'$ with $w, w' \in W$ would give $b = w' - w \in W$. So $f(W)$ is $W$ or is disjoint from $W$. Also $W$ is not empty, since $0 \in W$. Hence $W$ is a block.
+
+  **Step 2, the core (a block that contains $0$ is an invariant subgroup).** Let $B$ be a block with $0 \in B$.
+
+  *$B$ is $H$-invariant.* Let $h \in H$. Then $h \in A$ and $h(0) = 0$, so the point $0$ lies in $h(B)$ and in $B$. The two sets meet, so by the definition of a block $h(B) = B$.
+
+  *$B$ is closed under addition.* Let $b \in B$. The translation $t_b$ is in $A$ and $t_b(0) = b$, so the point $b$ lies in $t_b(B) = B + b$ and in $B$. The two sets meet, so $B + b = B$. Hence for every $b' \in B$ the sum $b' + b$ lies in $B + b = B$.
+
+  *$B$ is closed under negation.* Let $b \in B$. We have just seen that $B + b = B$. Since $0 \in B$, there is $b' \in B$ with $b' + b = 0$, that is, $-b = b' \in B$.
+
+  So $B$ contains $0$ and is closed under addition and negation: it is a subgroup of $(V, +)$, and it is $H$-invariant. Together with Step 1 this is the first sentence of part 1.
+
+  **Step 3 (every block is a coset of a block through $0$).** First, a translate of a block is a block: let $B$ be a block, $p \in V$ and $f \in A$. Put $g = t_{-p} \circ f \circ t_p \in A$. Then
+
+  $$f(B + p) = f(t_p(B)) = t_p(g(B)) = g(B) + p .$$
+
+  As $g(B)$ is $B$ or is disjoint from $B$, and $t_p$ is a bijection, $f(B + p)$ is $B + p$ or is disjoint from $B + p$. Now let $B$ be any block and choose $p \in B$. Then $W = B - p$ is a block, and it contains $p - p = 0$, so by Step 2 it is an $H$-invariant subgroup, and $B = W + p$. Conversely, if $W$ is an $H$-invariant subgroup and $p \in V$, then $W$ is a block by Step 1 and so is its translate $W + p$. This is the second sentence of part 1.
+
+  **Step 4 (part 2).** The action is transitive, since $t_{w - v}(v) = w$, and $V$ has at least two points, since $V \ne \lbrace 0 \rbrace$. By Step 3 the blocks are the sets $W + p$ with $W$ an $H$-invariant subgroup. The set $W + p$ has one point exactly when $W = \lbrace 0 \rbrace$, and it is all of $V$ exactly when $W = V$. So all blocks are one-point sets or $V$ if and only if every $H$-invariant subgroup is $\lbrace 0 \rbrace$ or $V$.
+
+  **Step 5 (part 3: over $\mathbb{F}_p$ a subgroup is a subspace).** Let $F = \mathbb{F}_p$ and let $W$ be a subgroup of $(V, +)$. Each scalar is $c = 1 + \dots + 1$, a sum of $k$ ones for some integer $0 \le k < p$. So for $w \in W$,
+
+  $$c\,w = (1 + \dots + 1)\,w = w + \dots + w \quad (k \text{ summands}),$$
+
+  which lies in $W$. Hence $W$ is closed under multiplication by scalars and is a subspace. Conversely a subspace is a subgroup of $(V, +)$. So over $\mathbb{F}_p$ the $H$-invariant subgroups are the $H$-invariant subspaces, and part 3 follows from part 2. $\blacksquare$
+
+  *Where the hypotheses were used.* The translations in $A$ were used to make the action transitive, to move a block to one containing $0$ (Step 3), and to prove closure under addition (Step 2). That the elements of $H$ fix $0$ gave the invariance in Step 2, and that they are additive bijections gave $f(W) = W + b$ in Step 1. The hypothesis $V \ne \lbrace 0 \rbrace$ gave the two points that the definition of a primitive action asks for. Multiplication by scalars was not used before Step 5, which is why the criterion speaks of additive subgroups.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 545
+  last: 545
+proves: grp.linear.affine-primitive-criterion
+scope_review: reconciled
+references: []
+requires:
+- atom: grp.linear.affine-group-with-linear-part
+  capability: apply
+  reason: Every element is written as a translation after an element of H, and the translations and the elements of H are tested separately against a block.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: apply
+  reason: The definition of a block is applied to the elements of H and to translations, and the definition of a primitive action is applied to the list of all blocks.
+steps:
+- id: subgroup-is-block
+  inputs:
+  - an H-invariant additive subgroup W
+  output: every element of the group carries W to a coset W + b, which is W or disjoint from W, so W is a block
+- id: block-is-subgroup
+  inputs:
+  - a block B that contains 0
+  output: 'core step: every h in H fixes 0, so h(B) = B; every translation by an element b of B moves 0 into B, so B + b = B; hence B is an H-invariant additive subgroup'
+- id: translate-to-zero
+  inputs:
+  - translations belong to the group
+  output: a translate of a block is a block, so the blocks are exactly the cosets W + p of the H-invariant additive subgroups W
+  after:
+  - subgroup-is-block
+  - block-is-subgroup
+- id: primitive
+  inputs:
+  - V is not the zero space
+  output: the action is transitive on at least two points, and all blocks are one-point sets or V exactly when the only H-invariant additive subgroups are 0 and V
+  after:
+  - translate-to-zero
+- id: prime-field
+  inputs:
+  - the field is the field of p elements
+  output: every scalar is a sum of ones, so every additive subgroup is a subspace, and the criterion can be stated with invariant subspaces
+  after:
+  - primitive
+prerequisite_assessment:
+  assessor: Fable

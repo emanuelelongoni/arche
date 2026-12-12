@@ -1,0 +1,79 @@
+id: grp.linear.translations-minimal-normal-in-affine-group.proof-commutator-with-a-translation
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof that the translations are the unique minimal normal subgroup: take a commutator with a translation.**
+
+  *Idea.* Two things are needed. Inside $T$, the normal subgroups of $A$ correspond to the $H$-invariant subgroups of $V$, because conjugation acts on $T$ through the linear part. And a normal subgroup $N$ that contains an element $f$ outside $T$ cannot avoid $T$: the element $f \circ t_c \circ f^{-1} \circ t_c^{-1}$ lies in $N$ and is the translation by $h(c) - c$, which is not the identity for a suitable $c$. So every non-trivial normal subgroup meets $T$ non-trivially, and if $T$ has no smaller normal subgroups it must contain all of $T$.
+
+  *Notation.* $t_b$ is the translation $v \mapsto v + b$; $t_b \circ t_c = t_{b + c}$, $t_b^{-1} = t_{-b}$, and $t_b = t_c$ only if $b = c$. Every $f \in A$ is $t_b \circ h$ with $h \in H$ its *linear part*, and $f$ is a translation exactly when $h = \mathrm{id}$. We use the conjugation formula of part 1 of [[grp.linear.translations-self-centralising-in-affine-group]]: for $f \in A$ with linear part $h$ and $c \in V$,
+
+  $$f \circ t_c \circ f^{-1} = t_{h(c)} . \qquad (\ast)$$
+
+  **Step 1 (part 1: normal subgroups inside $T$).** Let $N$ be a subgroup of $T$ and put $W = \lbrace w \in V : t_w \in N \rbrace$, so that $N = T_W$. Because $t_w \circ t_{w'} = t_{w + w'}$ and $t_w^{-1} = t_{-w}$, and $N$ is a subgroup, $W$ is a subgroup of $(V, +)$; conversely $T_W$ is a subgroup of $T$ for every subgroup $W$ of $(V, +)$. By $(\ast)$, for $f \in A$ with linear part $h$ and $w \in W$, the conjugate $f \circ t_w \circ f^{-1}$ is $t_{h(w)}$, and it lies in $T_W$ exactly when $h(w) \in W$. Every $h \in H$ is the linear part of some element of $A$ (of $h$ itself), and every linear part lies in $H$. So $T_W$ is normal in $A$ if and only if $h(W) \subseteq W$ for every $h \in H$.
+
+  **Step 2, the core (part 2: a commutator with a translation).** Let $N$ be a normal subgroup of $A$, let $f \in N$ have linear part $h$, and let $c \in V$. Consider
+
+  $$k = f \circ \bigl(t_c \circ f^{-1} \circ t_c^{-1}\bigr) .$$
+
+  The element in brackets is a conjugate of $f^{-1} \in N$, so it lies in $N$ because $N$ is normal; hence $k \in N$. Bracketing the same product differently and using $(\ast)$,
+
+  $$k = \bigl(f \circ t_c \circ f^{-1}\bigr) \circ t_c^{-1} = t_{h(c)} \circ t_{-c} = t_{h(c) - c} .$$
+
+  So $N$ contains the translation by $h(c) - c$ for every $c \in V$.
+
+  Now let $N \ne 1$. If $N$ contains an element $f$ that is not a translation, its linear part $h$ is not the identity, so there is $c \in V$ with $h(c) \ne c$, and $t_{h(c) - c}$ is a translation in $N$ other than the identity. If every element of $N$ is a translation, any element of $N$ other than the identity will do. In both cases $N \cap T \ne 1$.
+
+  **Step 3 (part 3: when $T$ is minimal).** $T$ is normal in $A$ by $(\ast)$, and $T \ne 1$ because $V \ne \lbrace 0 \rbrace$. By Step 1 the normal subgroups of $A$ inside $T$ are the $T_W$ with $W$ an $H$-invariant subgroup, and $T_W = 1$ exactly when $W = \lbrace 0 \rbrace$, $T_W = T$ exactly when $W = V$. So the only normal subgroups of $A$ inside $T$ are $1$ and $T$, which is the definition of a minimal normal subgroup, if and only if the only $H$-invariant subgroups are $\lbrace 0 \rbrace$ and $V$.
+
+  **Step 4 (part 4: uniqueness).** Assume the only $H$-invariant subgroups are $\lbrace 0 \rbrace$ and $V$, and let $N \ne 1$ be a normal subgroup of $A$. The intersection $N \cap T$ of two normal subgroups is a normal subgroup of $A$, and it is contained in $T$. By Step 2 it is not $1$. By Step 3 it is therefore $T$, that is, $T \subseteq N$. Finally let $M$ be any minimal normal subgroup of $A$. Then $M \ne 1$, so $T \subseteq M$; and $T$ is a normal subgroup of $A$ inside $M$ with $T \ne 1$, so $T = M$ by the minimality of $M$. $\blacksquare$
+
+  *Where the hypotheses were used.* $V \ne \lbrace 0 \rbrace$ makes $T$ non-trivial. Normality of $N$ was used in Step 2 to keep the conjugate of $f^{-1}$ inside $N$. The hypothesis on invariant subgroups enters only in Steps 3 and 4. Steps 1 and 2 hold for every $H$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 554
+  last: 554
+proves: grp.linear.translations-minimal-normal-in-affine-group
+scope_review: reconciled
+references:
+- grp.linear.translations-self-centralising-in-affine-group
+- tech.linearise-commutators-on-an-abelian-normal-subgroup
+requires:
+- atom: grp.linear.translations-self-centralising-in-affine-group
+  capability: apply
+  reason: Part 1 gives the formula for the conjugate of a translation by an element with linear part h, used in every step.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: A normal subgroup contains the conjugates of its elements, and the intersection of two normal subgroups is normal.
+- atom: grp.series.minimal-normal-subgroup
+  capability: apply
+  reason: The definition of a minimal normal subgroup is checked for the translations and applied to an arbitrary minimal normal subgroup.
+techniques:
+- atom: tech.linearise-commutators-on-an-abelian-normal-subgroup
+  citation: In the additive coordinates of the abelian normal subgroup T, the commutator of an element f with the translation by c is the translation by (h - 1)(c), where h is the linear part of f ([[tech.linearise-commutators-on-an-abelian-normal-subgroup]]); it is non-trivial as soon as h moves c.
+steps:
+- id: normal-inside-translations
+  inputs:
+  - conjugation by an element with linear part h sends the translation by w to the translation by h(w)
+  output: the normal subgroups of the affine group contained in the translations are the groups of translations by the elements of an H-invariant additive subgroup
+- id: commutator
+  technique: tech.linearise-commutators-on-an-abelian-normal-subgroup
+  inputs:
+  - a normal subgroup N and an element f of N with linear part h
+  output: 'core step: for every c the product f t_c f^{-1} t_c^{-1} lies in N and equals the translation by h(c) - c; so a non-trivial normal subgroup contains a non-trivial translation'
+- id: minimal
+  inputs:
+  - V is not the zero space
+  output: the translations form a minimal normal subgroup exactly when the only H-invariant additive subgroups are 0 and V
+  after:
+  - normal-inside-translations
+- id: unique
+  inputs:
+  - the only H-invariant additive subgroups are 0 and V
+  output: the intersection of a non-trivial normal subgroup with the translations is a non-trivial normal subgroup inside the translations, hence all of them; so every non-trivial normal subgroup contains the translations, and they are the only minimal normal subgroup
+  after:
+  - commutator
+  - minimal
+prerequisite_assessment:
+  assessor: Fable

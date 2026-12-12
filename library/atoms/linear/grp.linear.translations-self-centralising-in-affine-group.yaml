@@ -1,0 +1,39 @@
+id: grp.linear.translations-self-centralising-in-affine-group
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the translations of an affine group are their own centraliser).** Let $V$ be a vector space over a field $F$, let $H$ be a subgroup of $GL(V)$, and let $A = A(V, H)$ be the group of maps $t_b \circ h : v \mapsto h(v) + b$ with $h \in H$ and $b \in V$ ([[grp.linear.affine-group-with-linear-part]]). Let $T = \lbrace t_b : b \in V \rbrace$ be its subgroup of translations.
+
+  1. $T$ is an abelian normal subgroup of $A$, and for $f = t_b \circ h \in A$ and $c \in V$,
+  $$f \circ t_c \circ f^{-1} = t_{h(c)} .$$
+  So $f$ commutes with $t_c$ exactly when $h(c) = c$.
+  2. The centraliser of $T$ in $A$ is $T$ itself: $C_A(T) = T$ ([[grp.cosets.centraliser]]).
+  3. The centre of $A$ consists of the translations by the vectors that every element of $H$ fixes:
+  $$Z(A) = \lbrace t_c : c \in V,\ h(c) = c \text{ for all } h \in H \rbrace .$$
+  In particular $Z(A)$ is trivial if $H$ is transitive on the non-zero vectors and $V$ has more than two elements.
+
+  No hypothesis on $H$ is needed in parts 1 and 2; they hold for $H = \lbrace \mathrm{id} \rbrace$, where $A = T$, and for $H = GL(V)$, where $A$ is the full affine group, in every dimension and over every field. For $V = F^n$ and $H = GL_n(F)$ this is the statement that the translation subgroup of $AGL_n(F)$ is abelian and equal to its own centraliser. The exception in part 3 is real: $AGL_1(\mathbb{F}_2)$ has two elements and is its own centre.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 546
+  last: 546
+references:
+- grp.linear.affine-group-with-linear-part
+- grp.cosets.centraliser
+requires:
+- atom: grp.linear.affine-group-with-linear-part
+  capability: read
+  reason: Defines the group, its translations and the unique way of writing an element as a translation after an element of H.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part 2 computes the centraliser of the subgroup of translations.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 3 computes the centre of the group.
+relations:
+- relation: illuminates
+  target: grp.products.centre-of-holomorph
+  reason: For a vector space V over the field of p elements and H = GL(V) the group is the holomorph of the additive group of V, and part 3 agrees with the description of the centre of a holomorph as the translations by the elements fixed by every automorphism.
+prerequisite_assessment:
+  assessor: Fable

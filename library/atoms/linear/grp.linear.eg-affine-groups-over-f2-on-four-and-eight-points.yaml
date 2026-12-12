@@ -1,0 +1,53 @@
+id: grp.linear.eg-affine-groups-over-f2-on-four-and-eight-points
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the affine groups of the plane and of $3$-space over $\mathbb{F}_2$).** Here $V = \mathbb{F}_2^n$, the group is $AGL_n(\mathbb{F}_2)$, the maps $v \mapsto h(v) + b$ with $h \in GL_n(\mathbb{F}_2)$ and $b \in V$, and $T$ is its subgroup of translations. In $V$ every vector satisfies $v + v = 0$.
+
+  *The plane, $n = 2$: four points.* The points are $0$, $e_1$, $e_2$ and $e_1 + e_2$, and their sum is $0$. So if $x, y, z$ are three different points, the fourth point is $x + y + z$: it is the sum of all four points minus $x + y + z$, and $-v = v$.
+
+  1. *Every permutation of the four points is affine.* Let $\pi$ be a permutation of $V$, and take three different points $x, y, z$. By part 1 of [[grp.linear.affine-three-transitive-over-f2]] there is an affine map $f$ with $f(x) = \pi(x)$, $f(y) = \pi(y)$, $f(z) = \pi(z)$. By part 2 of the same theorem $f$ sends the fourth point $x + y + z$ to $\pi(x) + \pi(y) + \pi(z)$, which is the fourth point of the triple $\pi(x), \pi(y), \pi(z)$, that is, $\pi(x + y + z)$. So $f = \pi$. Hence $AGL_2(\mathbb{F}_2)$ is the group of all $24$ permutations of $V$, isomorphic to $S_4$, in agreement with the order $|V| \cdot |GL_2(\mathbb{F}_2)| = 4 \cdot 6$.
+  2. *The translations.* $T$ has four elements, and each translation $t_b$ with $b \ne 0$ exchanges the points in two pairs: $t_{e_1}$ exchanges $0$ with $e_1$ and $e_2$ with $e_1 + e_2$. So under the identification with $S_4$, $T$ is the four-group of the three double transpositions and the identity. By [[grp.linear.translations-self-centralising-in-affine-group]] it is its own centraliser, and by [[grp.linear.translations-minimal-normal-in-affine-group]] it is the only minimal normal subgroup. The stabiliser of the point $0$ is $GL_2(\mathbb{F}_2)$, of order $6$, which permutes the three non-zero vectors in all six ways.
+  3. *Primitivity.* $GL_2(\mathbb{F}_2)$ is transitive on the three non-zero vectors, so the action is primitive ([[grp.linear.affine-primitive-criterion]]). If the linear parts are restricted to $H = \lbrace \mathrm{id} \rbrace$, each of the three subgroups $\lbrace 0, v \rbrace$ of $V$ is $H$-invariant, and the group $T$ alone is not primitive: $\lbrace 0, e_1 \rbrace$ and $\lbrace e_2, e_1 + e_2 \rbrace$ form a system of blocks.
+
+  *Space, $n = 3$: eight points.* $|GL_3(\mathbb{F}_2)| = 7 \cdot 6 \cdot 4 = 168$ ([[grp.linear.order-of-gl]]), so $|AGL_3(\mathbb{F}_2)| = 8 \cdot 168 = 1344$.
+
+  4. *$3$-transitive.* There are $8 \cdot 7 \cdot 6 = 336$ ordered triples of different points, and they form one orbit. The elements fixing $0$, $e_1$ and $e_2$ are the linear maps $h$ with $h(e_1) = e_1$ and $h(e_2) = e_2$; such a map is determined by $h(e_3)$, which can be any of the four vectors outside $\lbrace 0, e_1, e_2, e_1 + e_2 \rbrace$. So the stabiliser of a triple has $4$ elements, and $336 \cdot 4 = 1344$.
+  5. *Not $4$-transitive.* The four elements of item 4 all fix $e_1 + e_2$, and they move $e_3$ to each of the four remaining points. So the stabiliser of the triple $(0, e_1, e_2)$ has two orbits on the other five points, of sizes $1$ and $4$. This also follows from counting: there are $8 \cdot 7 \cdot 6 \cdot 5 = 1680$ ordered quadruples of different points, more than the $1344$ elements of the group.
+  6. *The translations.* $T \cong C_2^3$ has $8$ elements, it is its own centraliser, and it is the only minimal normal subgroup of $AGL_3(\mathbb{F}_2)$, because $GL_3(\mathbb{F}_2)$ is transitive on the seven non-zero vectors. The centre of $AGL_3(\mathbb{F}_2)$ is trivial.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 576
+  last: 577
+references:
+- grp.linear.affine-three-transitive-over-f2
+- grp.linear.translations-self-centralising-in-affine-group
+- grp.linear.translations-minimal-normal-in-affine-group
+- grp.linear.affine-primitive-criterion
+- grp.linear.order-of-gl
+requires:
+- atom: grp.linear.affine-three-transitive-over-f2
+  capability: apply
+  reason: Part 1 gives an affine map with three prescribed values, and part 2 decides its value at the sum of the three points.
+- atom: grp.linear.translations-self-centralising-in-affine-group
+  capability: apply
+  reason: Gives the centraliser of the translations and the trivial centre in dimension 3.
+- atom: grp.linear.translations-minimal-normal-in-affine-group
+  capability: apply
+  reason: Part 4 makes the translations the only minimal normal subgroup, since the general linear group is transitive on the non-zero vectors.
+- atom: grp.linear.affine-primitive-criterion
+  capability: apply
+  reason: Primitivity is read off from the invariant additive subgroups, for the full linear group and for the trivial one.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Supplies the order 168 of the general linear group of degree 3 over the field of two elements.
+- atom: grp.linear.affine-general-linear-two-transitive
+  capability: apply
+  reason: The general linear group is transitive on the non-zero vectors, which is the hypothesis used for primitivity and for the minimal normal subgroup.
+relations:
+- relation: illuminates
+  target: grp.linear.affine-three-transitive-over-f2
+  reason: Shows the theorem at its two smallest sizes; on four points the fourth-point identity makes the group the full symmetric group, and on eight points it is the obstruction to 4-transitivity.
+prerequisite_assessment:
+  assessor: Fable

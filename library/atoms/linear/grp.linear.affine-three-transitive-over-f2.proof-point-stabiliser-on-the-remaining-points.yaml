@@ -1,0 +1,83 @@
+id: grp.linear.affine-three-transitive-over-f2.proof-point-stabiliser-on-the-remaining-points
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the theorem on $3$-transitivity over $\mathbb{F}_2$: move one point to $0$ and work with the linear maps.**
+
+  *Idea.* A translation moves the first point of a triple to $0$. What is left is a pair of different non-zero vectors, and it has to be carried to another such pair by a linear map, which fixes $0$. Over $\mathbb{F}_2$ a pair of different non-zero vectors is automatically linearly independent, and invertible linear maps carry any independent pair to any other. That is the whole reason, and it is special to the field of two elements.
+
+  *Notation.* $V = \mathbb{F}_2^n$ with $n \ge 2$. In $\mathbb{F}_2$ we have $1 + 1 = 0$, so $v + v = (1 + 1)v = 0$ for every $v \in V$; in other words $-v = v$. For $b \in V$, $t_b$ is the translation $v \mapsto v + b$. Every element of $AGL_n(\mathbb{F}_2)$ is $t_b \circ h$, the map $v \mapsto h(v) + b$, for one $h \in GL_n(\mathbb{F}_2)$ and one $b \in V$, and every such map belongs to the group.
+
+  **Step 1, the core (two different non-zero vectors over $\mathbb{F}_2$ are linearly independent).** Let $u \ne v$ be non-zero vectors of $V$, and suppose $\alpha u + \beta v = 0$ with $\alpha, \beta \in \mathbb{F}_2$. We must show $\alpha = \beta = 0$. The scalars can only be $0$ or $1$, so there are four cases.
+
+  - $\alpha = 0$, $\beta = 0$: this is the conclusion.
+  - $\alpha = 1$, $\beta = 0$: the relation says $u = 0$, which is false.
+  - $\alpha = 0$, $\beta = 1$: the relation says $v = 0$, which is false.
+  - $\alpha = 1$, $\beta = 1$: the relation says $u + v = 0$, so $u = -v = v$, which is false because $u \ne v$.
+
+  So only the first case occurs. Over a larger field this fails: $v$ and $cv$ with $c \ne 0, 1$ are different, non-zero and dependent.
+
+  **Step 2 (a linear map between two such pairs).** Let $u \ne v$ be non-zero and let $u' \ne v'$ be non-zero. By Step 1 the pairs $(u, v)$ and $(u', v')$ are linearly independent. By part 2 of [[grp.linear.regular-action-on-bases]] with $k = 2$, which applies because $2 \le n$, the group $GL_n(\mathbb{F}_2)$ is transitive on linearly independent pairs: there is $h \in GL_n(\mathbb{F}_2)$ with $h(u) = u'$ and $h(v) = v'$. (Concretely: extend each pair to a basis of $V$ and let $h$ be the linear map carrying the first basis to the second in order.)
+
+  **Step 3 (part 1: assemble the affine map).** Let $x, y, z$ be three different points and $x', y', z'$ three different points. Put
+
+  $$u = y - x, \quad v = z - x, \qquad u' = y' - x', \quad v' = z' - x' .$$
+
+  Then $u \ne 0$ because $y \ne x$, $v \ne 0$ because $z \ne x$, and $u \ne v$ because $y \ne z$; in the same way $u'$ and $v'$ are non-zero and different. Step 2 gives $h \in GL_n(\mathbb{F}_2)$ with $h(u) = u'$ and $h(v) = v'$. Let $f = t_{x'} \circ h \circ t_{-x}$, the map $w \mapsto h(w - x) + x'$. Since $h$ is additive, $f(w) = h(w) + (x' - h(x))$, so $f \in AGL_n(\mathbb{F}_2)$. And
+
+  $$f(x) = h(0) + x' = x', \qquad f(y) = h(u) + x' = u' + x' = y', \qquad f(z) = h(v) + x' = v' + x' = z' .$$
+
+  In the language of point stabilisers ([[grp.permutations.k-transitive-by-stabilisers]]): the translations make the group transitive, the stabiliser of $0$ is $GL_n(\mathbb{F}_2)$ ([[grp.linear.affine-stabiliser-of-zero]]), and Steps 1 and 2 say that this stabiliser is $2$-transitive on the non-zero vectors.
+
+  **Step 4 (part 2: the fourth point).** Let $f = t_b \circ h$. For $x, y, z \in V$,
+
+  $$f(x) + f(y) + f(z) = h(x) + h(y) + h(z) + (b + b) + b = h(x + y + z) + b = f(x + y + z),$$
+
+  using that $h$ is additive and that $b + b = 0$. Now let $n \ge 3$, and let $e_1, e_2, e_3$ be the first three standard basis vectors. The four points $0, e_1, e_2, e_1 + e_2$ are different, and so are the four points $0, e_1, e_2, e_3$. If some $f \in AGL_n(\mathbb{F}_2)$ fixed $0$, $e_1$ and $e_2$, the identity just proved would give
+
+  $$f(e_1 + e_2) = f(0 + e_1 + e_2) = f(0) + f(e_1) + f(e_2) = e_1 + e_2 \ne e_3 .$$
+
+  So no element carries the quadruple $(0, e_1, e_2, e_1 + e_2)$ to the quadruple $(0, e_1, e_2, e_3)$, and the action is not $4$-transitive. $\blacksquare$
+
+  *Where the hypotheses were used.* The field of two elements entered twice: in Step 1, where the only scalars are $0$ and $1$ and $-v = v$, and in Step 4, where $b + b = 0$. The hypothesis $n \ge 2$ was used in Step 2, so that independent pairs exist and the transitivity of $GL_n$ on them applies. The hypothesis $n \ge 3$ in part 2 supplied a vector $e_3$ outside $\lbrace 0, e_1, e_2, e_1 + e_2 \rbrace$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 553
+  last: 553
+proves: grp.linear.affine-three-transitive-over-f2
+scope_review: reconciled
+references:
+- grp.linear.regular-action-on-bases
+- grp.permutations.k-transitive-by-stabilisers
+- grp.linear.affine-stabiliser-of-zero
+requires:
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: Part 2 with k = 2 carries any linearly independent pair of vectors to any other by an invertible matrix.
+- atom: grp.linear.affine-group-with-linear-part
+  capability: apply
+  reason: Every element is written as a translation after an invertible linear map, and the composite of a translation, a linear map and a translation is again of this form.
+steps:
+- id: independent
+  inputs:
+  - the only scalars are 0 and 1, and v + v = 0 for every vector v
+  output: 'core step: two different non-zero vectors over the field of two elements are linearly independent, by checking the four possible pairs of coefficients'
+- id: linear-part
+  inputs:
+  - the general linear group is transitive on linearly independent pairs when n is at least 2
+  output: for different non-zero u, v and different non-zero u', v' some invertible linear map sends u to u' and v to v'
+  after:
+  - independent
+- id: assemble
+  inputs:
+  - three different points x, y, z and three different points x', y', z'
+  output: the map w -> h(w - x) + x', with h sending y - x to y' - x' and z - x to z' - x', is affine and carries the first triple to the second
+  after:
+  - linear-part
+- id: fourth-point
+  inputs:
+  - b + b = 0 for every vector b
+  output: every affine map f has f(x + y + z) = f(x) + f(y) + f(z), so for n at least 3 no affine map carries (0, e1, e2, e1 + e2) to (0, e1, e2, e3)
+prerequisite_assessment:
+  assessor: Fable

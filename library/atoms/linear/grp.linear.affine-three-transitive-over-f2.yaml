@@ -1,0 +1,33 @@
+id: grp.linear.affine-three-transitive-over-f2
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (over the field of two elements the affine group is $3$-transitive).** Let $F = \mathbb{F}_2 = \lbrace 0, 1 \rbrace$ be the field with two elements, let $n \ge 2$, and let $AGL_n(\mathbb{F}_2)$ be the group of the maps $v \mapsto h(v) + b$ of $V = \mathbb{F}_2^n$ with $h \in GL_n(\mathbb{F}_2)$ and $b \in V$ ([[grp.products.affine-group]]; in the notation of [[grp.linear.affine-group-with-linear-part]] it is $A(V, GL(V))$). It acts on the $2^n \ge 4$ points of $V$.
+
+  1. The action is $3$-transitive: if $x, y, z \in V$ are three different points and $x', y', z' \in V$ are three different points, there is $f \in AGL_n(\mathbb{F}_2)$ with $f(x) = x'$, $f(y) = y'$ and $f(z) = z'$. One such map is $f(w) = h(w - x) + x'$, where $h \in GL_n(\mathbb{F}_2)$ is chosen with $h(y - x) = y' - x'$ and $h(z - x) = z' - x'$.
+  2. Every $f \in AGL_n(\mathbb{F}_2)$ satisfies $f(x + y + z) = f(x) + f(y) + f(z)$ for all $x, y, z \in V$. So the image of the point $x + y + z$ is decided by the images of $x$, $y$ and $z$, and for $n \ge 3$ the action is not $4$-transitive.
+
+  The field matters in part 1: over a field with more than two elements the affine group is not $3$-transitive as soon as there are at least four points ([[grp.linear.false-affine-three-transitive]]). The bound $n \ge 2$ only makes sure that three different points exist. For $n = 2$ there are four points and every permutation of them is affine ([[grp.linear.eg-affine-groups-over-f2-on-four-and-eight-points]]), so $n \ge 3$ is needed in the last sentence of part 2.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 545
+  last: 545
+references:
+- grp.products.affine-group
+- grp.linear.affine-group-with-linear-part
+- grp.linear.false-affine-three-transitive
+- grp.linear.eg-affine-groups-over-f2-on-four-and-eight-points
+requires:
+- atom: grp.products.affine-group
+  capability: read
+  reason: The group is the affine group of the coordinate space, the maps v -> Av + b with A invertible.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: Part 1 is transitivity on ordered triples of different points, and part 2 denies it for ordered quadruples.
+relations:
+- relation: specialises
+  target: grp.permutations.k-transitive-by-stabilisers
+  reason: This is the case k = 3 with base point 0, whose stabiliser GL_n(F_2) is 2-transitive on the non-zero vectors because two different non-zero vectors over the field of two elements are independent.
+prerequisite_assessment:
+  assessor: Fable

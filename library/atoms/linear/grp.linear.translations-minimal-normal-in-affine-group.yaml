@@ -1,0 +1,40 @@
+id: grp.linear.translations-minimal-normal-in-affine-group
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the translations as the unique minimal normal subgroup of an affine group).** Let $V$ be a vector space over a field $F$ with $V \ne \lbrace 0 \rbrace$, let $H$ be a subgroup of $GL(V)$, let $A = A(V, H)$ be the group of maps $t_b \circ h : v \mapsto h(v) + b$ with $h \in H$ and $b \in V$ ([[grp.linear.affine-group-with-linear-part]]), and let $T = \lbrace t_b : b \in V \rbrace$ be its subgroup of translations. Call a subgroup $W$ of the additive group $(V, +)$ *$H$-invariant* if $h(W) \subseteq W$ for every $h \in H$. For a subgroup $W$ of $(V, +)$ put $T_W = \lbrace t_w : w \in W \rbrace$.
+
+  1. The normal subgroups of $A$ that are contained in $T$ are exactly the groups $T_W$ with $W$ an $H$-invariant subgroup of $(V, +)$.
+  2. Every normal subgroup $N \ne 1$ of $A$ contains a translation other than the identity. More precisely, if $f \in N$ has linear part $h$ and $c \in V$, then $N$ contains the translation $t_{h(c) - c} = f \circ t_c \circ f^{-1} \circ t_c^{-1}$.
+  3. $T$ is a minimal normal subgroup of $A$ ([[grp.series.minimal-normal-subgroup]]) if and only if $\lbrace 0 \rbrace$ and $V$ are the only $H$-invariant subgroups of $(V, +)$.
+  4. If $\lbrace 0 \rbrace$ and $V$ are the only $H$-invariant subgroups of $(V, +)$, then every normal subgroup $N \ne 1$ of $A$ contains $T$. So $T$ is the only minimal normal subgroup of $A$.
+
+  The hypothesis of part 4 is the condition for $A$ to act primitively on $V$ ([[grp.linear.affine-primitive-criterion]]). It holds when $H$ is transitive on the non-zero vectors, because an invariant subgroup containing one non-zero vector then contains them all. In particular it holds for $H = GL_n(F)$ on $V = F^n$, for every field $F$ and every $n \ge 1$ ([[grp.linear.affine-general-linear-two-transitive]]): the translation subgroup of $AGL_n(F)$ is its unique minimal normal subgroup.
+
+  *The hypothesis of part 4 is needed.* For $V = \mathbb{F}_2^2$ and $H = \lbrace \mathrm{id} \rbrace$ the group $A = T$ has four elements, each of the three subgroups of order $2$ is a minimal normal subgroup, and $T$ is not one.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 546
+  last: 546
+references:
+- grp.linear.affine-group-with-linear-part
+- grp.series.minimal-normal-subgroup
+- grp.linear.affine-primitive-criterion
+- grp.linear.affine-general-linear-two-transitive
+requires:
+- atom: grp.linear.affine-group-with-linear-part
+  capability: read
+  reason: Defines the group, its translations and the linear part of an element.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts 1, 2 and 4 are about the normal subgroups of the group.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Parts 3 and 4 use the definition of a minimal normal subgroup.
+relations:
+- relation: illuminates
+  target: grp.series.minimal-normal-subgroup
+  reason: Under the hypothesis of part 4 the translations form an abelian minimal normal subgroup, isomorphic to the additive group of V, and it is the only minimal normal subgroup.
+prerequisite_assessment:
+  assessor: Fable

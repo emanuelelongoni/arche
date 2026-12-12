@@ -181,6 +181,7 @@ import Arche.Lessons.Products.InternalSemidirectProducts
 import Arche.Lessons.Products.IteratedWreathOfCp
 import Arche.Lessons.Products.OrderPCubed
 import Arche.Lessons.Products.OrderPQ
+import Arche.Lessons.Products.OrderPQClasses
 import Arche.Lessons.Products.ProductHomomorphisms
 import Arche.Lessons.Products.QuaternionNoProduct
 import Arche.Lessons.Products.SemidirectFamilies

@@ -92,3 +92,38 @@ def test_replayed_needs_a_replay_record_naming_the_atom(archive):
         validate_atoms.check()
     write_json("evidence/replays/test.json", {"atoms": ["test.proposition"]})
     validate_atoms.check()
+
+
+LESSON = {"lesson.test": {"state": "source-document", "document": "migration/lessons/test.json"}}
+
+
+def test_resolved_ledger_entry_needs_an_existing_successor(archive):
+    resolved = {"state": "resolved", "incoming_atoms": 0, "successors": ["test.proposition"]}
+    write_json("migration/target-status.json", dict(LESSON, **{"test.item": resolved}))
+    validate_atoms.check()
+    write_json("migration/target-status.json", dict(LESSON, **{"test.item": dict(resolved, successors=["test.absent"])}))
+    with pytest.raises(ValueError, match="test.item: resolved by a missing atom test.absent"):
+        validate_atoms.check()
+    write_json("migration/target-status.json", dict(LESSON, **{"test.item": dict(resolved, successors=[])}))
+    with pytest.raises(ValueError, match="test.item: resolved without a successor"):
+        validate_atoms.check()
+
+
+def test_recorded_citation_count_must_agree_with_the_atoms(archive):
+    path, atom = archive
+    write(path, dict(atom, references=["lesson.test", "test.planned"]))
+    write_json("migration/pending-references.json", {"test.planned": ["test.proposition"]})
+    write_json("migration/target-status.json", dict(LESSON, **{"test.planned": {"state": "planned", "incoming_atoms": 1}}))
+    validate_atoms.check()
+    write_json("migration/target-status.json", dict(LESSON, **{"test.planned": {"state": "planned", "incoming_atoms": 3}}))
+    with pytest.raises(ValueError, match="test.planned: 3 citing atoms recorded, 1 in the catalogue"):
+        validate_atoms.check()
+
+
+def test_decided_technique_proposal_names_its_outcome(archive):
+    proposal = {"proposal": {"id": "tech.test"}}
+    write_json("migration/technique-proposals.json", [proposal, dict(proposal, outcome={"state": "declined", "reason": "One use."})])
+    validate_atoms.check()
+    write_json("migration/technique-proposals.json", [dict(proposal, outcome={"state": "accepted", "atom": "test.proposition"})])
+    with pytest.raises(ValueError, match="tech.test: invalid technique proposal outcome"):
+        validate_atoms.check()

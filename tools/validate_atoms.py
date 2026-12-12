@@ -134,6 +134,24 @@ def check(emit_lean_checks=False, report=False):
     ledger = read_json(LIB / "migration/pending-references.json")
     if dict(missing) != {key: set(values) for key, values in ledger.items()}:
         raise ValueError("Unresolved citation ledger differs from atom references")
+    for name, target in status.items():
+        if target["state"] == "resolved" and not target.get("successors"):
+            raise ValueError(f"{name}: resolved without a successor")
+        for successor in target.get("successors", []):
+            if successor not in catalog:
+                raise ValueError(f"{name}: {target['state']} by a missing atom {successor}")
+        if target["state"] == "planned" and target["incoming_atoms"] != len(missing.get(name, ())):
+            raise ValueError(f"{name}: {target['incoming_atoms']} citing atoms recorded, "
+                             f"{len(missing.get(name, ()))} in the catalogue")
+    proposals_path = LIB / "migration/technique-proposals.json"
+    proposals = read_json(proposals_path) if proposals_path.is_file() else []
+    for record in proposals:
+        outcome = record.get("outcome")
+        if outcome is not None and not (
+            outcome.get("state") == "declined" and outcome.get("reason")
+            or outcome.get("state") == "accepted" and catalog.get(outcome.get("atom"), {}).get("kind") == "technique"
+        ):
+            raise ValueError(f"{record['proposal']['id']}: invalid technique proposal outcome")
     crosswalk = read_json(LIB / "migration/crosswalk.json")
     if markers != crosswalk.keys():
         raise ValueError("Source marker inventory differs from the crosswalk")

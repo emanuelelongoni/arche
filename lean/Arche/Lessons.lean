@@ -156,6 +156,7 @@ import Arche.Lessons.Linear.SymmetryGroupsOfSolids
 import Arche.Lessons.Linear.TwoByTwoNormalForm
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Nilpotent.FittingSolvable
+import Arche.Lessons.Nilpotent.FittingActions
 import Arche.Lessons.Nilpotent.ProperSubgroupsNilpotentSolvable
 import Arche.Lessons.Nilpotent.SchmidtMinimalNonNilpotent
 import Arche.Lessons.Permutations.AlternatingSimple
@@ -196,6 +197,7 @@ import Arche.Lessons.Products.InternalSemidirectProducts
 import Arche.Lessons.Products.IteratedWreathOfCp
 import Arche.Lessons.Products.OrderPCubed
 import Arche.Lessons.Products.OrderPQ
+import Arche.Lessons.Products.OrderPQClasses
 import Arche.Lessons.Products.ProductHomomorphisms
 import Arche.Lessons.Products.QuaternionNoProduct
 import Arche.Lessons.Products.SemidirectFamilies

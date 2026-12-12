@@ -3,37 +3,45 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  *Idea.* For each pair of factors, list the homomorphisms into the automorphism group of the normal factor; there are few, because that group has order $2$, $2$ or $6$. A trivial action gives a direct product. Each non-trivial action gives a group that is recognised by two generators and the relation between them.
+  **Proof: list the actions for each pair of factors, and name the group each one gives.**
 
-  Throughout, elements of $N \rtimes_\varphi H$ are pairs, with $(n_1, h_1)(n_2, h_2) = (n_1\, \varphi_{h_1}(n_2),\ h_1 h_2)$, written additively in a factor that is $\mathbb{Z}/m$. By part 5 of [[grp.products.semidirect-structure]], $(e, h)(n, e)(e, h)^{-1} = (\varphi_h(n), e)$.
+  *Idea.* For each pair of factors, list the homomorphisms from the acting group into the automorphism group of the normal factor; there are few, because that automorphism group has order $2$, $2$ or $6$. A trivial action gives a direct product. Each non-trivial action gives a group that is recognised either by two generators and the relation between them (Steps 2 and 3) or, for $A_4$, by a normal subgroup and a complement inside the group (Step 5). Where several non-trivial actions exist for the same pair of factors, they turn out to give one group.
 
-  *Trivial actions.* If $\varphi$ is trivial, $N \rtimes_\varphi H$ is the direct product $N \times H$ ([[grp.products.semidirect-direct-iff-trivial-action]]). Since $\gcd(3, 4) = 1$, $\mathbb{Z}/3 \times \mathbb{Z}/4 \cong \mathbb{Z}/4 \times \mathbb{Z}/3 \cong \mathbb{Z}/12$ by part (b) of [[grp.products.crt]]. Since $V_4 = C_2 \times C_2$ and $\mathbb{Z}/3 \times \mathbb{Z}/2 \cong \mathbb{Z}/6$ by the same theorem, $\mathbb{Z}/3 \times V_4 \cong V_4 \times \mathbb{Z}/3 \cong C_6 \times C_2$. These are rows 1, 3, 5 and 6.
+  *Notation.* Elements of $N \rtimes_\varphi H$ are pairs, with $(n_1, h_1)(n_2, h_2) = (n_1\, \varphi_{h_1}(n_2),\ h_1 h_2)$ ([[grp.products.semidirect-product]]), written additively in a factor that is $\mathbb{Z}/m$. By part 5 of [[grp.products.semidirect-structure]], $(e, h)(n, e)(e, h)^{-1} = (\varphi_h(n), e)$: conjugating by an element of the acting group applies the action. The rows of the table are numbered $1$ to $7$ from the top.
 
-  *$N = \mathbb{Z}/3$, $H = \mathbb{Z}/4$.* By [[grp.homs.aut-of-cyclic]], $\operatorname{Aut}(\mathbb{Z}/3)$ consists of the multiplications by the units $1$ and $-1$ modulo $3$. By part 2 of [[grp.homs.homs-from-cyclic]], a homomorphism $\varphi : \mathbb{Z}/4 \to \operatorname{Aut}(\mathbb{Z}/3)$ is fixed by $\varphi_1$, which may be any element whose fourth power is the identity; both elements qualify. So there are two actions, the trivial one and the one with $\varphi_1 = -1$, that is $\varphi_j = (-1)^j$.
+  **Step 1 (trivial actions: rows 1, 3, 5 and 6).** If $\varphi$ is trivial, $N \rtimes_\varphi H$ is the direct product $N \times H$ ([[grp.products.semidirect-direct-iff-trivial-action]]). Since $\gcd(3, 4) = 1$, $\mathbb{Z}/3 \times \mathbb{Z}/4 \cong \mathbb{Z}/4 \times \mathbb{Z}/3 \cong \mathbb{Z}/12$ by part (b) of [[grp.products.crt]]. Since $V_4 = C_2 \times C_2$ and $\mathbb{Z}/3 \times \mathbb{Z}/2 \cong \mathbb{Z}/6$ by the same theorem, $\mathbb{Z}/3 \times V_4 \cong V_4 \times \mathbb{Z}/3 \cong C_6 \times C_2$.
 
-  Let $P = \mathbb{Z}/3 \rtimes_\varphi \mathbb{Z}/4$ for the second. Put $X = (1, 0)$ and $Y = (0, 1)$. Then $X^i = (i, 0)$ and $Y^j = (0, j)$, so $X^3 = e$, $Y^4 = e$ and $X^i Y^j = (i, j)$: the elements $X$ and $Y$ generate $P$. Also $Y X Y^{-1} = (\varphi_1(1), 0) = (-1, 0) = X^2$. So the relators of the presentation $G_2 = \langle x, y \mid x^3 = e,\ y^4 = e,\ y x y^{-1} = x^2 \rangle$ hold for $X$ and $Y$, and by [[grp.free.von-dyck]] there is a homomorphism $G_2 \to P$ with $x \mapsto X$ and $y \mapsto Y$, which is onto because $X$ and $Y$ generate $P$. By part 2 of [[grp.classification.dic3-two-presentations]], $G_2$ has exactly $12$ elements, as $P$ has; so the homomorphism is a bijection, and $P \cong G_2$, which is $\mathrm{Dic}_3$ by the same theorem. This is row 2.
+  **Step 2 ($N = \mathbb{Z}/3$, $H = \mathbb{Z}/4$: two actions, and row 2).** By [[grp.homs.aut-of-cyclic]], $\operatorname{Aut}(\mathbb{Z}/3)$ consists of the multiplications by the units $1$ and $-1$ modulo $3$. By part 2 of [[grp.homs.homs-from-cyclic]], a homomorphism $\varphi \colon \mathbb{Z}/4 \to \operatorname{Aut}(\mathbb{Z}/3)$ is fixed by $\varphi_1$, which may be any element whose fourth power is the identity; both elements qualify. So there are two actions, the trivial one and the one with $\varphi_1 = -1$, that is $\varphi_j = (-1)^j$.
 
-  *$N = \mathbb{Z}/3$, $H = V_4$.* Again $\operatorname{Aut}(\mathbb{Z}/3) = \lbrace 1, -1 \rbrace$, a group of order $2$. Let $\varphi : V_4 \to \lbrace 1, -1 \rbrace$ be a non-trivial homomorphism. It is onto, so its kernel has index $2$ in $V_4$ ([[grp.homs.first-isomorphism]]), hence order $2$: the kernel is $\lbrace e, u \rbrace$ for one $u \in \lbrace a, b, ab \rbrace$, and $\varphi$ takes the value $-1$ at the two other elements. So $\varphi$ is determined by $u$. Conversely, for each $u \in \lbrace a, b, ab \rbrace$ the map that is $1$ on $\lbrace e, u \rbrace$ and $-1$ on the other two elements is a homomorphism: in $V_4$ the product of two elements outside $\lbrace e, u \rbrace$ is $e$ or $u$ (they are equal, or they are the two elements of $\lbrace a, b, ab \rbrace$ other than $u$, whose product is $u$), the product of $u$ with an element outside is outside, and $\lbrace e, u \rbrace$ is a subgroup. So there are exactly three non-trivial actions.
+  Let $P = \mathbb{Z}/3 \rtimes_\varphi \mathbb{Z}/4$ for the second. Put $X = (1, 0)$ and $Y = (0, 1)$. Then $X^i = (i, 0)$ and $Y^j = (0, j)$, so $X^3 = e$, $Y^4 = e$ and $X^i Y^j = (i, j)$: the elements $X$ and $Y$ generate $P$. Also $Y X Y^{-1} = (\varphi_1(1), 0) = (-1, 0) = X^2$. So the relators of the presentation $G_2 = \langle x, y \mid x^3 = e,\ y^4 = e,\ y x y^{-1} = x^2 \rangle$ hold for $X$ and $Y$, and by [[grp.free.von-dyck]] there is a homomorphism $G_2 \to P$ with $x \mapsto X$ and $y \mapsto Y$, which is onto because $X$ and $Y$ generate $P$. By part 2 of [[grp.classification.dic3-two-presentations]], $G_2$ has exactly $12$ elements, as $P$ has; a map from a set of $12$ elements onto a set of $12$ elements is a bijection, so $P \cong G_2$, which is $\mathrm{Dic}_3$ by the same theorem.
 
-  Fix one, with kernel $\lbrace e, u \rbrace$, let $v$ be an element of $V_4$ outside the kernel, and let $P = \mathbb{Z}/3 \rtimes_\varphi V_4$. Put $\rho = (1, u)$ and $\sigma = (0, v)$. Since $\varphi_u$ is the identity, $\rho^k = (k, u^k)$ for $k \ge 1$; this is the identity exactly when $3$ divides $k$ and $2$ divides $k$, so $\rho$ has order $6$. Since $v^2 = e$, $\sigma^2 = (0, e)$, and $\sigma$ has order $2$. Finally
+  **Step 3 ($N = \mathbb{Z}/3$, $H = V_4$: four actions, and row 4).** Again $\operatorname{Aut}(\mathbb{Z}/3) = \lbrace 1, -1 \rbrace$, a group of order $2$. Let $\varphi \colon V_4 \to \lbrace 1, -1 \rbrace$ be a non-trivial homomorphism. It is onto, so its kernel has index $2$ in $V_4$ ([[grp.homs.first-isomorphism]]), hence order $2$: the kernel is $\lbrace e, u \rbrace$ for one $u \in \lbrace a, b, ab \rbrace$, and $\varphi$ takes the value $-1$ at the two other elements. So $\varphi$ is determined by $u$. Conversely, for each $u \in \lbrace a, b, ab \rbrace$ the map that is $1$ on $\lbrace e, u \rbrace$ and $-1$ on the other two elements is a homomorphism: in $V_4$ the product of two elements outside $\lbrace e, u \rbrace$ is $e$ or $u$ (they are equal, or they are the two elements of $\lbrace a, b, ab \rbrace$ other than $u$, whose product is $u$), the product of $u$ with an element outside is outside, and $\lbrace e, u \rbrace$ is a subgroup ([[grp.zoo.v4]]). So there are exactly three non-trivial actions, and four actions in all.
+
+  Fix one of the three, with kernel $\lbrace e, u \rbrace$, let $v$ be an element of $V_4$ outside the kernel, and let $P = \mathbb{Z}/3 \rtimes_\varphi V_4$. Put $\rho = (1, u)$ and $\sigma = (0, v)$. Since $\varphi_u$ is the identity, $\rho^k = (k, u^k)$ for $k \ge 1$; this is the identity exactly when $3$ divides $k$ and $2$ divides $k$, so $\rho$ has order $6$. Since $v^2 = e$, $\sigma^2 = (0, e)$, and $\sigma$ has order $2$, so $\sigma^{-1} = \sigma$. Finally, using $\varphi_v = -1$ and $vuv = u$,
 
   $$\sigma \rho \sigma^{-1} = (0, v)(1, u)(0, v) = (\varphi_v(1), vu)(0, v) = (-1, vuv) = (-1, u) = \rho^5 = \rho^{-1} .$$
 
-  So $P$ is a group of order $12 = 2 \cdot 6$ with an element of order $6$ and an element of order $2$ inverting it. By part 1 of [[grp.classification.dihedral-from-inverting-involution]], with $n = 6$, $P \cong D_6$. This is row 4.
+  So $P$ is a group of order $12 = 2 \cdot 6$ with an element of order $6$ and an element of order $2$ inverting it. By part 1 of [[grp.classification.dihedral-from-inverting-involution]], with $n = 6$, $P \cong D_6$. The argument did not depend on which $u$ was chosen, so all three non-trivial actions give $D_6$.
 
-  *$N = \mathbb{Z}/4$, $H = \mathbb{Z}/3$.* By [[grp.homs.aut-of-cyclic]], $\operatorname{Aut}(\mathbb{Z}/4)$ has $\varphi(4) = 2$ elements. A homomorphism from $\mathbb{Z}/3$ sends $1$ to an element whose cube is the identity; in a group of order $2$ the cube of an element is the element itself, so $\varphi_1$ is the identity and $\varphi$ is trivial. This is row 5: there is no other action.
+  **Step 4 ($N = \mathbb{Z}/4$, $H = \mathbb{Z}/3$: only the trivial action, row 5).** By [[grp.homs.aut-of-cyclic]], $\operatorname{Aut}(\mathbb{Z}/4)$ has two elements, the multiplications by the units $1$ and $3$ modulo $4$. A homomorphism from $\mathbb{Z}/3$ sends $1$ to an element whose cube is the identity ([[grp.homs.homs-from-cyclic]], part 2); in a group of order $2$ the cube of an element is the element itself, so $\varphi_1$ is the identity and $\varphi$ is trivial. There is no other action.
 
-  *$N = V_4$, $H = \mathbb{Z}/3$.* By [[grp.homs.aut-of-v4]], $\operatorname{Aut}(V_4)$ is the group of all permutations of $\lbrace a, b, ab \rbrace$. A homomorphism $\varphi : \mathbb{Z}/3 \to \operatorname{Aut}(V_4)$ is fixed by $\varphi_1$, which may be any element whose cube is the identity ([[grp.homs.homs-from-cyclic]], part 2). Among the six permutations of three things, those are the identity and the two cyclic permutations $\tau : a \mapsto b \mapsto ab \mapsto a$ and $\tau^{-1}$; the three transpositions have order $2$. So there are three actions: the trivial one, $\varphi^+$ with $\varphi^+_1 = \tau$, and $\varphi^-$ with $\varphi^-_1 = \tau^{-1}$.
+  **Step 5 (the core step. $N = V_4$, $H = \mathbb{Z}/3$: three actions, and the two non-trivial ones both give $A_4$, row 7).** By [[grp.homs.aut-of-v4]], $\operatorname{Aut}(V_4)$ is the group of all permutations of $\lbrace a, b, ab \rbrace$. A homomorphism $\varphi \colon \mathbb{Z}/3 \to \operatorname{Aut}(V_4)$ is fixed by $\varphi_1$, which may be any element whose cube is the identity ([[grp.homs.homs-from-cyclic]], part 2). Among the six permutations of three things, those are the identity and the two cyclic permutations $\tau \colon a \mapsto b \mapsto ab \mapsto a$ and $\tau^{-1}$; the three transpositions have order $2$. So there are three actions: the trivial one, $\varphi^+$ with $\varphi^+_1 = \tau$, and $\varphi^-$ with $\varphi^-_1 = \tau^{-1}$.
 
-  The two non-trivial actions give isomorphic groups. Let $\beta$ be the automorphism $j \mapsto -j$ of $\mathbb{Z}/3$. Then $\varphi^-_{\beta(j)} = \tau^{-(-j)} = \tau^{j} = \varphi^+_j$ for every $j$, which is condition $(\mathrm{E})$ of [[grp.products.semidirect-isomorphism-criterion]] with $\alpha = \mathrm{id}$; by part 1 of that theorem, $(n, j) \mapsto (n, -j)$ is an isomorphism $V_4 \rtimes_{\varphi^+} \mathbb{Z}/3 \to V_4 \rtimes_{\varphi^-} \mathbb{Z}/3$.
+  *The two non-trivial actions give isomorphic groups.* They are different homomorphisms, but they differ only by the choice of generator of $\mathbb{Z}/3$. Let $\beta$ be the automorphism $j \mapsto -j$ of $\mathbb{Z}/3$. Then for every $j$,
 
-  One of them is $A_4$. By [[grp.products.s4-and-a4-split-over-klein-four]], $A_4$ is the internal semidirect product $V \rtimes \langle c \rangle$ with $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ and $c = (1\,2\,3)$. By [[grp.products.internal-semidirect-multiplication-isomorphism]], $A_4 \cong V \rtimes_\kappa \langle c \rangle$, where $\kappa$ is the action of $\langle c \rangle$ on $V$ by conjugation. This action is not trivial: $c\,(1\,2)(3\,4)\,c^{-1} = (2\,3)(1\,4) \ne (1\,2)(3\,4)$. The three elements of $V$ other than $e$ have order $2$ and $V$ has order $4$, so $V$ is not cyclic and there is an isomorphism $\alpha : V \to V_4$ ([[grp.classification.order-4]]); and $\beta : c^j \mapsto j$ is an isomorphism $\langle c \rangle \to \mathbb{Z}/3$. By [[grp.products.semidirect-relabel-factors]], $V \rtimes_\kappa \langle c \rangle \cong V_4 \rtimes_\psi \mathbb{Z}/3$ with $\psi_j = \alpha \kappa_{c^j} \alpha^{-1}$, and $\psi$ is not trivial because $\kappa$ is not. So $\psi$ is $\varphi^+$ or $\varphi^-$, and $A_4$ is isomorphic to one of the two products, hence to both. This is row 7.
+  $$\varphi^-_{\beta(j)} = (\tau^{-1})^{-j} = \tau^{j} = \varphi^+_j ,$$
 
-  *The count and the list.* The actions number $2 + 4 + 1 + 3 = 10$, and the groups named are $C_{12}$, $C_6 \times C_2$, $D_6$, $\mathrm{Dic}_3$ and $A_4$. They are pairwise non-isomorphic by [[grp.classification.order-12-five-distinct]]; one of the proofs there counts elements by order: the numbers of elements of order $2$ in $C_{12}$, $C_6 \times C_2$, $D_6$, $\mathrm{Dic}_3$, $A_4$ are $1, 3, 7, 1, 3$, the group $\mathrm{Dic}_3$ has elements of order $4$ and none of order $12$, and $A_4$ has no element of order $6$ while $C_6 \times C_2$ has six. $\blacksquare$
+  which is condition $(\mathrm{E})$ of [[grp.products.semidirect-isomorphism-criterion]] with $\alpha = \mathrm{id}$, $\varphi = \varphi^+$ and $\psi = \varphi^-$. By part 1 of that theorem, $(n, j) \mapsto (n, -j)$ is an isomorphism $V_4 \rtimes_{\varphi^+} \mathbb{Z}/3 \to V_4 \rtimes_{\varphi^-} \mathbb{Z}/3$.
 
-  *Arbitrary factors.* Let $N'$ and $H'$ be groups of orders $3$ and $4$ in either order and $\varphi' : H' \to \operatorname{Aut}(N')$ a homomorphism. Choose isomorphisms $\alpha$ and $\beta$ from $N'$ and $H'$ to the model groups of the same order among $\mathbb{Z}/3$, $\mathbb{Z}/4$, $V_4$; they exist because a group of order $3$ is cyclic ([[grp.cosets.prime-order-cyclic]]), a cyclic group of order $n$ is isomorphic to $\mathbb{Z}/n$ ([[grp.foundations.cyclic-classification]], part 3), and a group of order $4$ is isomorphic to $\mathbb{Z}/4$ or to $V_4$ ([[grp.classification.order-4]]). By [[grp.products.semidirect-relabel-factors]], $N' \rtimes_{\varphi'} H'$ is isomorphic to a product in the table.
+  *One of them is $A_4$.* By [[grp.products.s4-and-a4-split-over-klein-four]], $A_4$ is the internal semidirect product $V \rtimes \langle c \rangle$ with $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ and $c = (1\,2\,3)$. By [[grp.products.internal-semidirect-multiplication-isomorphism]], $A_4 \cong V \rtimes_\kappa \langle c \rangle$, where $\kappa$ is the action of $\langle c \rangle$ on $V$ by conjugation. This action is not trivial: $c\,(1\,2)(3\,4)\,c^{-1} = (2\,3)(1\,4) \ne (1\,2)(3\,4)$. The three elements of $V$ other than $e$ have order $2$ and $V$ has order $4$, so $V$ is not cyclic and there is an isomorphism $\alpha \colon V \to V_4$ ([[grp.classification.order-4]]); and $\beta' \colon c^j \mapsto j$ is an isomorphism $\langle c \rangle \to \mathbb{Z}/3$ ([[grp.foundations.cyclic-classification]], part 3). By [[grp.products.semidirect-relabel-factors]], $V \rtimes_\kappa \langle c \rangle \cong V_4 \rtimes_\psi \mathbb{Z}/3$ with $\psi_j = \alpha \kappa_{c^j} \alpha^{-1}$, and $\psi$ is not trivial because $\kappa$ is not. The only non-trivial actions are $\varphi^+$ and $\varphi^-$, so $\psi$ is one of them; hence $A_4$ is isomorphic to one of the two products, and by the previous paragraph to both.
+
+  **Step 6 (the count and the list).** The actions number $2 + 4 + 1 + 3 = 10$ by Steps 2 to 5, and the groups named in Steps 1 to 5 are $C_{12}$, $C_6 \times C_2$, $D_6$, $\mathrm{Dic}_3$ and $A_4$. They are pairwise non-isomorphic by [[grp.classification.order-12-five-distinct]]; one of the proofs there counts elements by order: the numbers of elements of order $2$ in $C_{12}$, $C_6 \times C_2$, $D_6$, $\mathrm{Dic}_3$, $A_4$ are $1, 3, 7, 1, 3$, the group $\mathrm{Dic}_3$ has elements of order $4$ and none of order $12$, and $A_4$ has no element of order $6$ while $C_6 \times C_2$ has six.
+
+  **Step 7 (arbitrary factors).** Let $N'$ and $H'$ be groups of orders $3$ and $4$ in either order and $\varphi' \colon H' \to \operatorname{Aut}(N')$ a homomorphism. Choose isomorphisms $\alpha$ and $\beta$ from $N'$ and $H'$ to the model groups of the same order among $\mathbb{Z}/3$, $\mathbb{Z}/4$, $V_4$; they exist because a group of order $3$ is cyclic ([[grp.cosets.prime-order-cyclic]]), a cyclic group of order $n$ is isomorphic to $\mathbb{Z}/n$ ([[grp.foundations.cyclic-classification]], part 3), and a group of order $4$ is isomorphic to $\mathbb{Z}/4$ or to $V_4$ ([[grp.classification.order-4]]). By [[grp.products.semidirect-relabel-factors]], $N' \rtimes_{\varphi'} H'$ is isomorphic to a product in the table, hence to one of the five groups, and to only one because no two of the five are isomorphic. $\blacksquare$
 
   *Where the features of the table come from.* $D_6$ and $\mathrm{Dic}_3$ do not arise with a normal factor of order $4$, and $A_4$ does not arise with a normal factor of order $3$, because rows 5 to 7 give only $C_{12}$, $C_6 \times C_2$ and $A_4$, rows 1 to 4 give only $C_{12}$, $\mathrm{Dic}_3$, $C_6 \times C_2$ and $D_6$, and the five groups are pairwise non-isomorphic.
+
+  *Where each hypothesis is used.* The orders $3$ and $4$ of the factors enter through the automorphism groups, of orders $2$, $2$ and $6$, and through the cyclic acting groups $\mathbb{Z}/4$ and $\mathbb{Z}/3$, whose homomorphisms are fixed by the image of $1$ (Steps 2, 4 and 5); for the acting group $V_4$, which is not cyclic, the homomorphisms are listed by their kernels instead (Step 3). That $3$ and $4$ are coprime is used in Step 1. That the factors are the model groups is removed in Step 7.
 source:
   path: library/migration/source/blueprint/grp.products.yaml
 proves: grp.products.semidirect-products-of-order-12
@@ -58,6 +66,8 @@ references:
 - grp.products.semidirect-relabel-factors
 - grp.products.semidirect-structure
 - tech.classify-actions-up-to-equivalence
+- grp.products.semidirect-product
+- grp.zoo.v4
 requires:
 - atom: grp.products.semidirect-product
   capability: apply
@@ -119,8 +129,59 @@ requires:
 - atom: grp.foundations.cyclic-classification
   capability: apply
   reason: Identifies a cyclic group of order 3 with Z/3, and the cyclic subgroup generated by the three-cycle with Z/3.
+steps:
+- id: trivial
+  inputs:
+  - with the trivial action the semidirect product is the direct product
+  - Z/3 x Z/4 is isomorphic to Z/12 and Z/3 x Z/2 to Z/6
+  output: 'Rows 1, 3, 5 and 6: the trivial actions give C_12 and C_6 x C_2.'
+- id: z3-by-z4
+  inputs:
+  - the automorphisms of Z/3 are the multiplications by 1 and −1
+  - a homomorphism out of a cyclic group is fixed by the image of the generator, which may be any element of suitable order
+  - a group generated by elements satisfying the relators of a presentation is a homomorphic image of the presented group
+  - the group presented by x³, y⁴, y x y⁻¹ = x² has exactly 12 elements and is the dicyclic group
+  output: 'Z/4 has two actions on Z/3; the non-trivial one gives Dic_3 (row 2).'
+- id: z3-by-v4
+  inputs:
+  - a homomorphism from the four-group onto a group of order 2 has a kernel of order 2
+  - a group of order 12 with an element of order 6 inverted by an involution is dihedral
+  output: 'V_4 has four actions on Z/3; each of the three non-trivial ones gives D_6 (row 4).'
+- id: z4-by-z3
+  inputs:
+  - the automorphism group of Z/4 has order 2
+  output: 'Z/3 has only the trivial action on Z/4 (row 5).'
+- id: v4-by-z3
+  inputs:
+  - the automorphism group of the four-group is the group of all permutations of its three involutions
+  - actions that differ by an automorphism of the acting group give isomorphic products
+  - A_4 is the internal semidirect product of its four-group by the subgroup generated by a 3-cycle
+  - an internal semidirect product is the external one for the conjugation action, and factors may be relabelled along isomorphisms
+  output: 'Core step: Z/3 has three actions on V_4; the two non-trivial ones differ by inversion of Z/3, so they give isomorphic groups, and that group is A_4 (row 7).'
+  technique: tech.classify-actions-up-to-equivalence
+- id: count
+  inputs:
+  - the five groups C_12, C_6 x C_2, D_6, Dic_3 and A_4 are pairwise non-isomorphic
+  output: There are 2 + 4 + 1 + 3 = 10 actions, and the products are exactly the five groups, up to isomorphism.
+  after:
+  - trivial
+  - z3-by-z4
+  - z3-by-v4
+  - z4-by-z3
+  - v4-by-z3
+- id: arbitrary-factors
+  inputs:
+  - a group of order 3 is isomorphic to Z/3 and a group of order 4 to Z/4 or V_4
+  - factors may be relabelled along isomorphisms
+  output: Every semidirect product of groups of orders 3 and 4, in either order, is isomorphic to exactly one of the five groups.
+  after:
+  - count
 prerequisite_assessment:
   assessor: Fable
 techniques:
 - atom: tech.classify-actions-up-to-equivalence
   citation: Rows 4 and 7 list all the non-trivial actions and then show that they give one group ([[tech.classify-actions-up-to-equivalence]]) - for the four-group acted on by Z/3 the two actions differ by an automorphism of the acting group.
+lean:
+  path: lean/Arche/Lessons/Products/SemidirectOrderTwelve.lean
+  declaration: Arche.Lessons.Products.SemidirectOrderTwelve.listTheActionsAndNameEachProduct
+  scope: 'Proves the seven rows, the count of ten actions, that the five groups are pairwise non-isomorphic, and that every semidirect product of arbitrary groups of orders 3 and 4, in either order, is isomorphic to one of the five, by the seven steps of the atom, on Mathlib''s SemidirectProduct for the factors Multiplicative (ZMod 3), Multiplicative (ZMod 4) and the product of two copies of Multiplicative (ZMod 2). Step trivial: trivialRows, with SemidirectProduct.mulEquivProd for the quoted grp.products.semidirect-direct-iff-trivial-action and ZMod.chineseRemainder for grp.products.crt (rows 1, 3, 5, 6). Step z3-by-z4: signs (the automorphism group of the group of order 3 has order 2, Mathlib''s IsCyclic.card_mulAut), genExt and twoSigns (a homomorphism from a cyclic group is fixed by the image of the generator), presentedRow (orders of the two generators, the conjugation relation and generation, from the product rule), then dyck₂ (PresentedGroup.toGroup, for the quoted von Dyck theorem) and dicPresentation, a proof in this file of the part needed of the quoted grp.classification.dic3-two-presentations, by bounding the number of normal forms and mapping onto QuaternionGroup 3 (Mathlib''s dicyclic group of order 12). Step z3-by-v4: fourKernels, kernelCharacter and kernelLabel list the four homomorphisms by their kernels (first isomorphism theorem through Subgroup.card_ker_mul_card_of_surjective); invertedRow gives the element of order 6, the involution and the inversion relation; dihedralRecognition, a proof in this file of part 1 of the quoted grp.classification.dihedral-from-inverting-involution for every n ≥ 3. Step z4-by-z3: onlyTrivial. Step v4-by-z3, the core step: permutationsV proves what is used of the quoted grp.homs.aut-of-v4; threeCycles excludes the automorphisms of order 2; reverseCycle shows the two non-trivial actions differ by inversion of the acting group and applies SemidirectProduct.congr; internalSplit proves the instance needed of the quoted grp.products.s4-and-a4-split-over-klein-four (Mathlib''s alternatingGroup.normal_kleinFour and Subgroup.isComplement''_of_coprime); alternatingRows uses SemidirectProduct.mulEquivSubgroup and transports the action with SemidirectProduct.congr''. Step count: the four bijections give 2, 4, 1, 3 and the sum 10; the existing distinct is the certificate of the quoted grp.classification.order-12-five-distinct. Step arbitrary-factors: modelThree (repository certificate primeOrderBySubgroupDivisors), cyclicModel (Mathlib''s zmodMulEquivOfGenerator), modelFour and kleinModel (proved in this file for the quoted grp.classification.order-4), transportRow (SemidirectProduct.congr''), with the conclusion Listed and uniqueness from PairwiseDistinct. The older coordinate isomorphisms for rows 2, 4 and 7 (modelTable) are not used for those rows. Not formalised: the identification of Mathlib''s five groups with the groups named in the zoo atoms.'

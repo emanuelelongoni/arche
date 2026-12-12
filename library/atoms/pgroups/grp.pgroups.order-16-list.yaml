@@ -23,3 +23,10 @@ requires:
   reason: Defines the nine non-abelian groups of the list by their product rules.
 prerequisite_assessment:
   assessor: Fable
+evidence_assessment:
+  value: certified
+  assessor: Astra
+lean:
+  path: lean/Arche/Lessons/PGroups/Order16List.lean
+  declaration: Arche.Lessons.PGroups.Order16List.order16List
+  scope: For a group G with Nat.card G = 16 and no other hypothesis, proves that there is exactly one label whose model is isomorphic to G. The labels are the five partitions of 4, read as products of Multiplicative (ZMod n), and the nine non-abelian models of Order16Models.lean; the lemma fourteen counts the labels and modelSize shows that each model has 16 elements. Uniqueness is of the model, not of the isomorphism. The identification of the nine models with the families of grp.classification.eg-order-16-families is outside this declaration.

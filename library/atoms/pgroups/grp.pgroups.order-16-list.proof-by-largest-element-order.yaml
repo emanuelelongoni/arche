@@ -11,13 +11,13 @@ body: |-
   $$4, \qquad 3 + 1, \qquad 2 + 2, \qquad 2 + 1 + 1, \qquad 1 + 1 + 1 + 1 .$$
   They give $C_{16}$, $C_8 \times C_2$, $C_4 \times C_4$, $C_4 \times C_2 \times C_2$ and $C_2^4$. So an abelian group of order $16$ is isomorphic to exactly one of these five.
 
-  **Step 2: the non-abelian groups with an element of order 8.** Let $G$ be non-abelian and let $g \in G$ have order $8$. Then $\langle g \rangle$ is a cyclic subgroup of order $8$, of index $16/8 = 2$. So $G$ is a non-abelian group of order $2^4$ with a cyclic subgroup of index $2$, and by [[grp.pgroups.cyclic-maximal-subgroup]] (the case $p = 2$, $n = 4$) it is isomorphic to exactly one of $D_8$, $Q_{16}$, $SD_{16}$, $M_{16}$. In that theorem the four groups are given by the data $(r, s)$ modulo $8$: $(-1, 0)$, $(-1, 4)$, $(3, 0)$, $(5, 0)$. These are the pairs $(\rho, \sigma)$ of the models (a) of [[grp.pgroups.order-16-invariants]].
+  **Step 2: the non-abelian groups with an element of order 8.** Let $G$ be non-abelian and let $g \in G$ have order $8$. Then $\langle g \rangle$ is a cyclic subgroup of order $8$ ([[grp.foundations.order-of-cyclic-group]], part 1), of index $16/8 = 2$. So $G$ is a non-abelian group of order $2^4$ with a cyclic subgroup of index $2$, and by [[grp.pgroups.cyclic-maximal-subgroup]] (the case $p = 2$, $n = 4$) it is isomorphic to exactly one of $D_8$, $Q_{16}$, $SD_{16}$, $M_{16}$. In that theorem the four groups are given by the data $(r, s)$ modulo $8$: $(-1, 0)$, $(-1, 4)$, $(3, 0)$, $(5, 0)$. These are the pairs $(\rho, \sigma)$ of the models (a) of [[grp.pgroups.order-16-invariants]].
 
   **Step 3 (the core step): the non-abelian groups with no element of order 8.** Let $G$ be non-abelian with no element of order $8$. This is the hypothesis of [[grp.pgroups.order-16-without-element-of-order-8]], which gives that $G$ is isomorphic to exactly one of $C_4 \rtimes C_4$, $(C_4 \times C_2) \rtimes C_2$, $C_2 \times D_4$, $C_2 \times Q_8$, $C_4 \circ D_4$.
 
   This is where the classification is decided, so we recall how that theorem is proved. $G$ has an abelian subgroup $A$ of order $8$, which is normal and not cyclic. One element $t$ outside $A$ is fixed. Conjugation by $t$ is an automorphism $\tau$ of $A$ of order $2$, and $t^2 = s$ is an element of $A$ fixed by $\tau$; the pair $(\tau, s)$ determines $G$. Replacing $t$ by $tx$ with $x \in A$ keeps $\tau$ and changes $s$ to $s\,\tau(x)\,x$. Listing the pairs $(\tau, s)$ up to this change and up to the choice of generators of $A$ leaves two cases for $A \cong C_2^3$ and six for $A \cong C_4 \times C_2$, and each is matched with one of the five models by checking its defining relations.
 
-  **Step 4: every group is on the list, exactly once.** Let $G$ be any group of order $16$. If $G$ is abelian, Step 1 applies. If not, $G$ has no element of order $16$, since a group with such an element is cyclic and so abelian ([[grp.foundations.cyclic-is-abelian]]); then either some element has order $8$ and Step 2 applies, or none has and Step 3 applies. So $G$ is isomorphic to one of the fourteen.
+  **Step 4: every group is on the list, exactly once.** Let $G$ be any group of order $16$. If $G$ is abelian, Step 1 applies. If not, $G$ has no element of order $16$, since a group of order $16$ with such an element is cyclic ([[grp.foundations.order-of-cyclic-group]], part 2) and so abelian ([[grp.foundations.cyclic-is-abelian]]); then either some element has order $8$ and Step 2 applies, or none has and Step 3 applies. So $G$ is isomorphic to one of the fourteen.
 
   It is isomorphic to only one. An abelian group is not isomorphic to a non-abelian one ([[grp.homs.isomorphism-invariants]]), and the nine groups of Steps 2 and 3 are non-abelian by [[grp.pgroups.order-16-invariants]]. Among the five abelian groups, Step 1 gives uniqueness. Among the nine non-abelian groups, no two are isomorphic by [[grp.pgroups.order-16-invariants]]. $\blacksquare$
 
@@ -47,6 +47,7 @@ references:
 - grp.abelian.finite-structure
 - grp.cosets.lagrange
 - grp.foundations.cyclic-is-abelian
+- grp.foundations.order-of-cyclic-group
 - grp.homs.isomorphism-invariants
 - grp.pgroups.cyclic-maximal-subgroup
 - grp.pgroups.order-16-invariants
@@ -71,8 +72,15 @@ requires:
 - atom: grp.foundations.cyclic-is-abelian
   capability: apply
   reason: A non-abelian group of order 16 has no element of order 16, used in Step 4.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order 8 generates a subgroup of order 8 (Step 2), and an element of order 16 makes the group cyclic (Step 4).
 - atom: grp.homs.isomorphism-invariants
   capability: apply
   reason: Commutativity is preserved by isomorphism, which separates the abelian groups from the others.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/PGroups/Order16List.lean
+  declaration: Arche.Lessons.PGroups.Order16List.byLargestElementOrder
+  scope: 'All four steps, with no hypothesis beyond Nat.card G = 16. abelian: Mathlib''s CommGroup.equiv_prod_multiplicative_zmod_of_finite gives the product of cyclic groups; Factors.split, tailOne, tailTwo, tailOnes and partitions match it with the five partitions of 4; counts, torsionCongr and partitionUnique distinguish the five products by counting solutions of x^2 = 1 and x^4 = 1, the count on which the uniqueness part of the structure theorem rests. element-of-order-8: grp.pgroups.cyclic-maximal-subgroup has no certificate of its own, so its case p = 2, n = 4 is proved in the file as cyclicMaximal16, along the argument of its proof by the action on the cyclic subgroup: indexTwo and admissible give the cyclic subgroup of index 2 and the data (r, s), correct and reduceData replace the outside element y by x^c y to reach the four listed pairs, and collectXY and recognizeXY build the isomorphism on normal forms. no-element-of-order-8: noElementOfOrder8 applies the certificate of grp.pgroups.order-16-without-element-of-order-8. exactly-once: cyclicIfSixteen excludes an element of order 16 in a non-commutative group, separate distinguishes commutative from non-commutative labels, and the certificate of grp.pgroups.order-16-invariants separates the nine non-commutative models.'

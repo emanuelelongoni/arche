@@ -22,7 +22,7 @@ body: |-
 
   For the last sentence of part 3: if $F(G) = O_p(G)$ then $F(G)$ is a $p$-group, so $(\ast)$ holds by what was just proved; the converse is Step 1. $\blacksquare$
 
-  *Where each hypothesis is used.* Finiteness of $G$ is used throughout: for the decomposition of $F(G)$ in Step 1, for the theorem quoted in Step 2, and for the minimal normal subgroup in Step 3. Condition $(\ast)$ is used in Step 1, once for each prime $q \ne p$ and once for $G$ itself when $p$ does not divide $|G|$. Solvability is not used in Step 1; it is used in Step 2 through the quoted theorem, and in Step 3 to know that a minimal normal subgroup is abelian.
+  *Where each hypothesis is used.* Finiteness of $G$ is used for the decomposition of $F(G)$ in Step 1, on which Step 2 rests, and for the minimal normal subgroup in Step 3. Condition $(\ast)$ is used in Step 1, once for each prime $q \ne p$ and once for $G$ itself when $p$ does not divide $|G|$. Solvability is not used in Step 1; it is used in Step 2 through the quoted theorem, and in Step 3 to know that a minimal normal subgroup is abelian.
 source:
   path: library/migration/source/blueprint/grp.nilpotent.yaml
   first: 580
@@ -73,3 +73,7 @@ steps:
   output: If G is solvable and F(G) is a p-group then (∗) holds.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FittingSolvable.lean
+  declaration: Arche.Lessons.Nilpotent.FittingSolvable.onlyOnePCoreSurvives
+  scope: 'Parts 1, 2 and 3 and the final equivalence for a finite group G and a prime p, by the steps of the atom; condition (∗) is: every normal subgroup whose order is not divisible by p is trivial. Step kill-the-other-cores, the core step: the quoted grp.nilpotent.fitting-as-product-of-p-cores is used through its repository certificates, in the form proved here as fittingCard (the order of F is the product of the orders of the cores over the primes dividing it) and coreFacts (each core is normal, a q-group and inside F, from Fitting.sylow_fittingSubgroup_eq_pCore); each core for q ≠ p has order prime to p and is trivial by (∗), and when p does not divide the order of G, (∗) applied to G makes G trivial; so F = O_p(G). The product runs over the primes dividing the order of F, not of G; the omitted factors are trivial. Step centraliser: fitting_self_centralising, the certificate of the quoted theorem. Step converse: a non-trivial normal subgroup N of order prime to p contains a minimal normal subgroup M (minimalNormalBelow, proved in the file for the quoted grp.series.minimal-normal-subgroup-exists), M is commutative of prime power order q^a, a > 0 (minimalNormalOfSolvable, proved in the file for what is used of the quoted grp.solvable.minimal-normal-elementary-abelian; that M has exponent q is not proved and not used), q ≠ p by Lagrange (repository certificate) in N, M ≤ F, and q divides a power of p, a contradiction. The older p_core_self_centralising, which goes through a Sylow q-subgroup of F, is not used. The examples A_5 and C_6 are not formalised.'

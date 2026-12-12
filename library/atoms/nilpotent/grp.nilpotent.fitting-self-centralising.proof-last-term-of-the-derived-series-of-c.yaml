@@ -104,3 +104,7 @@ steps:
   - class-two
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FittingSolvable.lean
+  declaration: Arche.Lessons.Nilpotent.FittingSolvable.lastTermOfTheDerivedSeriesOfC
+  scope: 'For any group G whose centraliser of the Fitting subgroup is solvable, with no finiteness assumption: the inclusion C_G(F) ≤ F and the form C_G(F) = Z(F), and both for solvable G. The four steps are the labelled blocks of centralizer_le_fittingSubgroup_of_solvable, which this declaration assembles. Step series: C is normal (the repository certificate centraliserNormalInNormaliser), its derived series reaches the trivial subgroup (Mathlib''s Group.isSolvable_def) and its terms, mapped into G, are normal (derived series characteristic, characteristic in normal). Step last-outside: Nat.find chooses the least m with the m-th term inside F; m ≠ 0, and D is the term at m − 1. Step class-two, the core step: the derived subgroup of D lies in F and D centralises F, so the derived subgroup of D is central in D; classTwoOfCentralQuotient, a proof in this file of the instance needed of the quoted grp.nilpotent.central-quotient-criterion, gives nilpotency of class at most 2 by the lower central series. Step absorb: Fitting.le_fittingSubgroup and the minimality of m. The centre form is centralizer_eq_center_of_solvable, with the centre of F taken as a subgroup of G.'

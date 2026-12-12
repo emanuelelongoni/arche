@@ -24,13 +24,17 @@ import Arche.Lessons.Cosets.Statements.CommutingProbability
 import Arche.Lessons.Cosets.Statements.CompatiblePartitionIsNormalCosets
 import Arche.Lessons.Cosets.Statements.ConjugatesOfSubgroupCount
 import Arche.Lessons.Cosets.Statements.Core
+import Arche.Lessons.Cosets.Statements.CosetEquality
 import Arche.Lessons.Cosets.Statements.CosetMultiplicationWellDefined
+import Arche.Lessons.Cosets.Statements.CosetsCharacterised
+import Arche.Lessons.Cosets.Statements.CosetsSameSize
 import Arche.Lessons.Cosets.Statements.CyclicOverCentral
 import Arche.Lessons.Cosets.Statements.DoubleCosetCounting
 import Arche.Lessons.Cosets.Statements.IndexMultiplicative
 import Arche.Lessons.Cosets.Statements.IndexOfIntersection
 import Arche.Lessons.Cosets.Statements.IndexOfIntersectionDivides
 import Arche.Lessons.Cosets.Statements.IntersectionOfCosets
+import Arche.Lessons.Cosets.Statements.LeftRightBijection
 import Arche.Lessons.Cosets.Statements.LiftingFromQuotient
 import Arche.Lessons.Cosets.Statements.MaximalAbelianSelfCentralising
 import Arche.Lessons.Cosets.Statements.NormalClosure
@@ -45,6 +49,8 @@ import Arche.Lessons.Cosets.Statements.PrimeIndexMaximal
 import Arche.Lessons.Cosets.Statements.QuotientGroup
 import Arche.Lessons.Cosets.Statements.QuotientInherits
 import Arche.Lessons.Cosets.Statements.QuotientOfCyclic
+import Arche.Lessons.Cosets.Statements.SetProductLaws
+import Arche.Lessons.Cosets.Statements.TransversalUniqueFactorisation
 import Arche.Lessons.Cosets.SubgroupProducts
 import Arche.Lessons.Foundations.BinaryOperations
 import Arche.Lessons.Foundations.CoprimeOrders

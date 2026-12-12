@@ -54,8 +54,8 @@ prerequisite_assessment:
   assessor: Fable
 lean:
   path: lean/Arche/Lessons/Permutations/AutOfSn.lean
-  declaration: Arche.Lessons.Permutations.AutOfSn.symmetricAutomorphismsInner
-  scope: 'Part 1 only: for n other than 6 (n = 0 included) every automorphism of Perm (Fin n) is conjugation by a permutation, proved by the route of the proof by transpositions. Parts 2 and 3 are not formalised; the replay checks them for n up to 7.'
+  declaration: Arche.Lessons.Permutations.AutOfSn.byTranspositions
+  scope: 'Parts 1 to 3 for Perm (Fin n) and every n other than 6, n = 0 included, proved by the route of the proof by transpositions. Part 1: MulAut.conj is onto. Part 2: for n other than 2 it is bijective, the automorphism group has n! elements and the centre is trivial, which with part 1 is completeness. Part 3: in degree 2 the automorphism group has one element and MulAut.conj is onto and not injective. The remarks on degree 6 are outside the declaration.'
 evidence_assessment:
-  value: replayed
-  assessor: Sol
+  value: certified
+  assessor: Astra

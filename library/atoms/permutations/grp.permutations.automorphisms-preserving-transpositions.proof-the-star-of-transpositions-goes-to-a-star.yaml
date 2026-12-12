@@ -3,30 +3,47 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  *Idea.* The transpositions $(1\,2), (1\,3), \dots, (1\,n)$ form a star: they all move the point $1$. Whether two transpositions share a point can be read from the order of their product, which an automorphism preserves. So the images again form a star, and the centre and the tips of the image star say which permutation to conjugate by.
+  **Proof that an automorphism of $S_n$ preserving the transpositions is inner: the star of transpositions through the point 1 goes to a star.**
 
-  *Small $n$.* $S_1$ is trivial. $S_2$ has two elements and its only automorphism is the identity map, which is conjugation by $e$. Let $n \ge 3$ from now on.
+  *Idea.* The transpositions $(1\,2), (1\,3), \dots, (1\,n)$ form a star: they all move the point $1$, and they generate $S_n$. Whether two transpositions share a point can be read from the order of their product, and an automorphism preserves orders. So the images of the star pairwise share a point. The work is to show that they all share the same point, that is, that the images again form a star and not a triangle. The centre and the tips of the image star then say which permutation to conjugate by.
 
-  *Step 1: sharing a point is seen by the order of the product.* Let $s \ne t$ be transpositions. If they move no common point, they commute ([[grp.permutations.disjoint-permutations-commutation]]) and $(st)^2 = s^2 t^2 = e$, so $st$ has order $2$. Otherwise they share exactly one point, $s = (a\,b)$ and $t = (a\,c)$ with $a, b, c$ different, and
-  $$(a\,b)(a\,c) = (a\,c\,b)$$
-  has order $3$. So two different transpositions share a point exactly when their product has order $3$.
+  *Notation.* $\varphi$ is an automorphism of $S_n$ that carries every transposition to a transposition. Permutations are composed from right to left. A transposition $(u\,v)$ *moves* the two points $u$ and $v$; two transpositions *share* a point if some point is moved by both. Two different transpositions share at most one point, since a transposition is determined by the two points it moves. For $n \ge 3$ put $t_i = \varphi((1\,i))$ for $2 \le i \le n$.
 
-  *Step 2: the images pairwise share exactly one point.* Put $t_i = \varphi((1\,i))$ for $2 \le i \le n$. These are transpositions by hypothesis, and they are different because $\varphi$ is injective. For $i \ne j$ the product $(1\,i)(1\,j) = (1\,j\,i)$ has order $3$, and $\varphi$ preserves the order of an element ([[grp.homs.isomorphism-preserves-element-orders]]), so $t_i t_j$ has order $3$. By Step 1, $t_i$ and $t_j$ share exactly one point.
+  **Step 1 (small degrees).** $S_1$ is trivial. $S_2$ has two elements; an automorphism fixes $e$, hence also the other element, so it is the identity map, which is conjugation by $e$. Let $n \ge 3$ from now on.
 
-  *Step 3: one point is common to all the images.* Write $t_2 = (a\,b_2)$ and $t_3 = (a\,b_3)$, where $a$ is the point they share; so $b_2 \ne b_3$. If $n = 3$ there is nothing more to show. Let $n \ge 4$ and $i \ge 4$, and suppose that $t_i$ does not move $a$. It shares a point with $t_2$ and a point with $t_3$, so it moves $b_2$ and $b_3$, and $t_i = (b_2\,b_3)$. Then
-  $$t_2 t_3 t_i = (a\,b_2)(a\,b_3)(b_2\,b_3) = (a\,b_3)$$
-  has order $2$. But $t_2 t_3 t_i$ is the image under $\varphi$ of
+  **Step 2 (sharing a point is seen by the order of the product).** *Claim: two different transpositions $s, t$ share a point exactly when $st$ has order $3$; if they share none, $st$ has order $2$.* This is what lets an automorphism, which knows nothing about points, see which transpositions share a point.
+
+  If $s$ and $t$ share no point, they commute ([[grp.permutations.disjoint-permutations-commutation]]), so $(st)^2 = s^2 t^2 = e$; and $st \ne e$ because $s \ne t = t^{-1}$. So $st$ has order $2$. If they share a point $a$, write $s = (a\,b)$ and $t = (a\,c)$ with $a, b, c$ different. Then $st$ sends $a \mapsto c$, $c \mapsto a \mapsto b$ and $b \mapsto a$:
+
+  $$(a\,b)(a\,c) = (a\,c\,b) ,$$
+
+  a $3$-cycle, of order $3$.
+
+  **Step 3 (the images pairwise share exactly one point).** The $t_i$ are transpositions by hypothesis, and they are different because $\varphi$ is injective. For $i \ne j$ the transpositions $(1\,i)$ and $(1\,j)$ share the point $1$, and $(1\,i)(1\,j) = (1\,j\,i)$ has order $3$. An isomorphism preserves the order of an element ([[grp.homs.isomorphism-preserves-element-orders]]), so $t_i t_j = \varphi((1\,i)(1\,j))$ has order $3$. By Step 2, $t_i$ and $t_j$ share a point, and exactly one since they are different.
+
+  **Step 4 (the core step: one point is common to all the images).** *Claim: there is a point $a$ moved by every $t_i$.* Pairwise sharing is not enough for this: the three transpositions $(a\,b), (a\,c), (b\,c)$ of a triangle pairwise share a point and have no point in common. The claim says that the images of the star do not contain such a triangle, and a second order computation excludes it.
+
+  By Step 3, $t_2$ and $t_3$ share exactly one point; call it $a$, and write $t_2 = (a\,b_2)$, $t_3 = (a\,b_3)$. Then $b_2 \ne b_3$, because $t_2 \ne t_3$. If $n = 3$ there is nothing more to show. Let $n \ge 4$ and $4 \le i \le n$, and suppose that $t_i$ does not move $a$. By Step 3, $t_i$ shares a point with $t_2 = (a\,b_2)$; as that point is not $a$, it is $b_2$. In the same way $t_i$ moves $b_3$. So $t_i = (b_2\,b_3)$, and $t_2, t_3, t_i$ form a triangle. Multiply them: the product sends $b_2 \mapsto b_3 \mapsto a \mapsto b_2$, sends $b_3 \mapsto b_2 \mapsto a$, and sends $a \mapsto b_3$, so
+
+  $$t_2\, t_3\, t_i = (a\,b_2)(a\,b_3)(b_2\,b_3) = (a\,b_3) ,$$
+
+  of order $2$. On the other hand $t_2 t_3 t_i$ is the image under $\varphi$ of the product of three transpositions of the star, which sends $1 \mapsto i \mapsto 3 \mapsto 2 \mapsto 1$:
+
   $$(1\,2)(1\,3)(1\,i) = (1\,i\,3\,2) ,$$
-  which has order $4$. This contradiction shows that $t_i$ moves $a$. So $t_i = (a\,b_i)$ for every $i$ with $2 \le i \le n$, where $b_i \ne a$, and the points $b_2, \dots, b_n$ are different because the $t_i$ are.
 
-  *Step 4: the permutation.* Define $\sigma(1) = a$ and $\sigma(i) = b_i$ for $2 \le i \le n$. The $n$ values are different, so $\sigma$ is a permutation of $\lbrace 1, \dots, n \rbrace$. Conjugation relabels the entries of a cycle ([[grp.permutations.conjugation-relabels]]), so
+  a $4$-cycle, of order $4$. Since $\varphi$ preserves orders, $t_2 t_3 t_i$ has order $4$, not $2$. This contradiction shows that $t_i$ moves $a$.
+
+  So for every $i$ with $2 \le i \le n$ we can write $t_i = (a\,b_i)$ with $b_i \ne a$. The points $b_2, \dots, b_n$ are different, because the transpositions $t_i$ are different.
+
+  **Step 5 (the permutation).** Define $\sigma(1) = a$ and $\sigma(i) = b_i$ for $2 \le i \le n$. By Step 4 the $n$ values are different, and a map from $\lbrace 1, \dots, n \rbrace$ to itself with $n$ different values is a permutation. So $\sigma \in S_n$. Conjugating a cycle by $\sigma$ applies $\sigma$ to its entries ([[grp.permutations.conjugation-relabels]]), so
+
   $$\sigma\,(1\,i)\,\sigma^{-1} = (\sigma(1)\,\sigma(i)) = (a\,b_i) = \varphi((1\,i)) \qquad (2 \le i \le n) .$$
 
-  *Step 5: agreement on generators.* The elements on which the two homomorphisms $\varphi$ and $x \mapsto \sigma x \sigma^{-1}$ agree form a subgroup of $S_n$. By Step 4 it contains $(1\,2), \dots, (1\,n)$, which generate $S_n$ (part (ii) of [[grp.permutations.generators-of-sn]]). So $\varphi(x) = \sigma x \sigma^{-1}$ for every $x$.
+  **Step 6 (agreement on generators).** Write $c_\sigma$ for the automorphism $x \mapsto \sigma x \sigma^{-1}$. The elements on which the two homomorphisms $\varphi$ and $c_\sigma$ agree form a subgroup of $S_n$. By Step 5 it contains $(1\,2), \dots, (1\,n)$, which generate $S_n$ (part (ii) of [[grp.permutations.generators-of-sn]]). So it is all of $S_n$: $\varphi(x) = \sigma x \sigma^{-1}$ for every $x$.
 
-  *Uniqueness.* If also $\varphi(x) = \sigma' x \sigma'^{-1}$ for every $x$, then $\sigma^{-1}\sigma'$ commutes with every $x$, so it lies in $Z(S_n)$, which is trivial for $n \ge 3$ ([[grp.permutations.centre-of-sn]]). The description of $\sigma$ in the statement is Step 4. $\blacksquare$
+  **Step 7 (uniqueness, for $n \ge 3$).** If also $\varphi(x) = \sigma' x \sigma'^{-1}$ for every $x$, then $\sigma x \sigma^{-1} = \sigma' x \sigma'^{-1}$, so $\sigma^{-1}\sigma'$ commutes with every $x \in S_n$. It lies in the centre of $S_n$, which is trivial for $n \ge 3$ ([[grp.permutations.centre-of-sn]]). So $\sigma' = \sigma$. The description of $\sigma$ in the statement is the definition in Step 5: $\sigma(1)$ is the common point $a$, and $\sigma(i)$ is the other point $b_i$ moved by $\varphi((1\,i))$. $\blacksquare$
 
-  *Where each hypothesis is used.* That $\varphi$ carries transpositions to transpositions is used once, in Step 2, to know that the $t_i$ are transpositions. That $\varphi$ is an injective homomorphism is used for the orders of products in Steps 2 and 3 and to make the $t_i$ different; that it is a homomorphism is used again in Step 5. Nothing is assumed about the images of the other transpositions: the hypothesis is needed only for the $n - 1$ transpositions $(1\,i)$.
+  *Where the hypotheses were used.* That $\varphi$ carries transpositions to transpositions is used once, in Step 3, to know that the $t_i$ are transpositions; it is needed only for the $n - 1$ transpositions $(1\,i)$, and nothing is assumed about the images of the others. That $\varphi$ is injective makes the $t_i$ different (Step 3). That $\varphi$ is an isomorphism gives the orders $3$ and $4$ of the products in Steps 3 and 4. That it is a homomorphism is used again in Step 6. No hypothesis on $n$ is needed for the existence of $\sigma$: the degrees $1$ and $2$ are Step 1, and the construction through the star, which needs the two different transpositions $(1\,2)$ and $(1\,3)$, starts at degree $3$. The uniqueness needs $n \ge 3$.
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 788
@@ -59,18 +76,22 @@ requires:
   reason: The centre of S_n is trivial for n at least 3, which makes the conjugating permutation unique.
 techniques:
 - atom: tech.conjugate-by-relabelling
-  citation: Step 4 computes the conjugate of each $(1\,i)$ by applying $\sigma$ to its two entries ([[tech.conjugate-by-relabelling]]); the permutation $\sigma$ is chosen so that the result is the given image.
+  citation: Step 5 computes the conjugate of each $(1\,i)$ by applying $\sigma$ to its two entries ([[tech.conjugate-by-relabelling]]); the permutation $\sigma$ is chosen so that the result is the given image.
 - atom: tech.check-on-generators
-  citation: Step 5 proves that two homomorphisms agree on $S_n$ by checking them on the generators $(1\,i)$ ([[tech.check-on-generators]]).
+  citation: Step 6 proves that two homomorphisms agree on $S_n$ by checking them on the generators $(1\,i)$ ([[tech.check-on-generators]]).
 steps:
+- id: small-degrees
+  output: for n = 1 and n = 2 the only automorphism is the identity map, which is conjugation by the identity
 - id: order-detects-overlap
-  output: two different transpositions share a point exactly when their product has order 3
+  output: two different transpositions share a point exactly when their product has order 3; if they share none the product has order 2
 - id: images-overlap
+  inputs:
+  - an isomorphism preserves the order of an element
   output: the images of (1 2), ..., (1 n) are different transpositions that pairwise share exactly one point
   after:
   - order-detects-overlap
 - id: common-point
-  output: the images are (a b_2), ..., (a b_n) with one common point a
+  output: 'core step: the images are (a b_2), ..., (a b_n) with one common point a; a triangle (a b_2), (a b_3), (b_2 b_3) is excluded because its product has order 2 while (1 2)(1 3)(1 i) has order 4'
   after:
   - images-overlap
 - id: relabel
@@ -83,5 +104,15 @@ steps:
   technique: tech.check-on-generators
   after:
   - relabel
+- id: unique
+  inputs:
+  - the centre of S_n is trivial for n at least 3
+  output: for n at least 3 the permutation s is unique
+  after:
+  - generators
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfSn.lean
+  declaration: Arche.Lessons.Permutations.AutOfSn.starOfTranspositions
+  scope: 'Proves the theorem for Perm (Fin n) and every n (degree 0 included), with the description of the permutation and its uniqueness for n at least 3, by the steps of the atom in order; the point 1 of the prose is 0 in Fin n. Step small-degrees is smallDegreeIdentity. Step order-detects-overlap is sharedOrder ((a b)(a c) is a 3-cycle, of order 3), disjointOrder (order 2 without a common point), swapOverlap and commonEndpoint. Step images-overlap is the block images inside preservingTranspositionsIsInner, which transports the order 3 with MulEquiv.orderOf_eq. Step common-point, the core step, is the block star there: a third image avoiding a would close the triangle, whose product swap a b * swap a c * swap c b = swap a c has order 2, against fourOrder, the order 4 of the product of three transpositions of the star. Step relabel builds the permutation from the common point and the tips and proves the conjugation on the star. Step generators is agreeOnStar with agreeOnSwaps. Step unique is preservingTranspositionsIsUniquelyInner with eqOneOfCommutesWithSwaps (trivial centre). No step is left out.'

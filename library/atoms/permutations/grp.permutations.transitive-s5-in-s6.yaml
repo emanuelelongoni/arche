@@ -42,8 +42,8 @@ prerequisite_assessment:
   assessor: Fable
 lean:
   path: lean/Arche/Lessons/Permutations/AutOfS6.lean
-  declaration: Arche.Lessons.Permutations.AutOfS6.transitiveS5InS6
-  scope: 'Parts 2 and 3: there is an injective homomorphism from Perm (Fin 5) to Perm (Fin 6) whose image has index 6 and is transitive on Fin 6. It is built from the conjugation action on the Sylow 5-subgroups, whose number is found from the Sylow congruence and divisibility and not by counting 5-cycles. That S_5 has exactly six subgroups of order 5 is used inside the proof and is not part of the formal conclusion; the replay checks it, and the whole finite statement, directly.'
+  declaration: Arche.Lessons.Permutations.AutOfS6.transitiveByFiveCycles
+  scope: All three parts. The subgroups of order 5 of Perm (Fin 5) are six in number and conjugation permutes them transitively. A numbering of them exists, and every numbering gives an injective homomorphism to Perm (Fin 6) that carries out that action. Its range has 120 elements and index 6, is isomorphic to Perm (Fin 5), is transitive on Fin 6, moves every point and is not the stabiliser of any point. The earlier declaration transitiveS5InS6, which finds the number six from the Sylow theorems, remains in the file.
 evidence_assessment:
-  value: replayed
-  assessor: Sol
+  value: certified
+  assessor: Astra

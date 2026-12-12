@@ -1,0 +1,76 @@
+id: grp.linear.translations-self-centralising-in-affine-group.proof-conjugate-a-translation
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof that the translations are their own centraliser: conjugate a translation and read off the linear part.**
+
+  *Idea.* Conjugating the translation by $c$ with an element $f$ of the group gives the translation by $h(c)$, where $h$ is the linear part of $f$. So $f$ commutes with every translation only if $h$ fixes every vector, that is, only if $f$ is itself a translation.
+
+  *Notation.* $t_b$ is the translation $v \mapsto v + b$. Every $f \in A$ is $t_b \circ h$ for exactly one pair $h \in H$, $b \in V$, and $f(v) = h(v) + b$. The translations compose by $t_b \circ t_c = t_{b + c}$, and $t_b = t_c$ only if $b = c$ (evaluate at $0$).
+
+  **Step 1 (the conjugation formula; part 1).** Since $t_b \circ t_c = t_{b + c} = t_{c + b} = t_c \circ t_b$, the group $T$ is abelian. Let $f = t_b \circ h \in A$ and $c \in V$. For every $u \in V$, because $h$ is additive,
+
+  $$f(u + c) = h(u + c) + b = h(u) + b + h(c) = f(u) + h(c) .$$
+
+  In terms of maps this says $f \circ t_c = t_{h(c)} \circ f$. Composing with $f^{-1}$ on the right gives
+
+  $$f \circ t_c \circ f^{-1} = t_{h(c)} .$$
+
+  The right side is a translation, so $T$ is normal in $A$. And $f$ commutes with $t_c$ exactly when $f \circ t_c \circ f^{-1} = t_c$, that is, when $t_{h(c)} = t_c$, that is, when $h(c) = c$.
+
+  **Step 2, the core (the centraliser; part 2).** By definition $C_A(T)$ is the set of $f \in A$ that commute with $t_c$ for every $c \in V$. Let $f = t_b \circ h \in A$. By Step 1, $f \in C_A(T)$ exactly when $h(c) = c$ for every $c \in V$, that is, when $h$ is the identity map. And $h = \mathrm{id}$ exactly when $f = t_b$ is a translation, because the linear part of $f$ is determined by $f$. So $C_A(T) = T$.
+
+  The point of the step is that the action of $A$ on $T$ by conjugation is, in the coordinates $c \leftrightarrow t_c$, the action of the linear part on $V$, and a linear map that fixes every vector is the identity.
+
+  **Step 3 (the centre; part 3).** An element of the centre commutes with everything, in particular with every translation, so $Z(A) \subseteq C_A(T) = T$. Let $c \in V$. The translation $t_c$ is central exactly when every $f = t_b \circ h \in A$ commutes with it, which by Step 1 means $h(c) = c$ for every $h \in H$ (every $h \in H$ occurs as a linear part, for instance of $f = h$). This is the formula of part 3.
+
+  For the last sentence, let $H$ be transitive on the non-zero vectors and let $V$ have more than two elements. Let $c \ne 0$. There is a non-zero vector $w \ne c$, since $V$ has at least three elements, and there is $h \in H$ with $h(c) = w \ne c$. So no non-zero $c$ is fixed by all of $H$, and $Z(A) = \lbrace t_0 \rbrace$ is trivial. $\blacksquare$
+
+  *Where the hypotheses were used.* Only that the elements of $H$ are additive maps (Step 1) and that the linear part of an element of $A$ is determined by the element (Step 2). Neither the field nor the dimension plays a part, and $H$ is arbitrary in parts 1 and 2. The extra hypotheses of the last sentence of part 3 were used to find, for each non-zero $c$, an element of $H$ that moves it.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 554
+  last: 554
+proves: grp.linear.translations-self-centralising-in-affine-group
+scope_review: reconciled
+references: []
+requires:
+- atom: grp.linear.affine-group-with-linear-part
+  capability: apply
+  reason: Uses the formula for an element as a translation after an additive map, and that the translation part and the linear part are determined by the element.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Membership of the centraliser is tested against each translation.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: A central element lies in the centraliser of the translations and is then tested against every element.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Step 1 concludes that the translations are normal because every conjugate of a translation is a translation.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Step 3 uses transitivity of H on the non-zero vectors to move a given non-zero vector to a different one.
+steps:
+- id: conjugation
+  inputs:
+  - the elements of H are additive
+  output: translations commute with one another, and conjugating the translation by c with an element of linear part h gives the translation by h(c)
+- id: centraliser
+  inputs:
+  - the linear part of an element is determined by the element
+  output: 'core step: an element commutes with every translation exactly when its linear part fixes every vector, that is, when it is a translation; so the centraliser of the translations is the group of translations'
+  after:
+  - conjugation
+- id: centre
+  inputs:
+  - for the last sentence, H is transitive on the non-zero vectors and V has more than two elements
+  output: the centre is the set of translations by vectors fixed by all of H, and it is trivial under the hypotheses of the last sentence
+  after:
+  - centraliser
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/AffineTranslations.lean
+  declaration: Arche.Lessons.Linear.AffineTranslations.conjugateATranslation
+  scope: All three steps are formalised on the same route. Step conjugation is the block conjugation, which gets f t_c = t_h(c) f from additivity of the linear part (AffineEquiv.map_vadd) and then the conjugate, normality and the commuting criterion. Step centraliser is the next block, which tests an element against every translation, concludes that its linear part fixes every vector and so is the identity, and uses the description of translations by their linear part. Step centre first places a central element among the translations, then tests it against each element of H, and under the extra hypotheses moves each non-zero vector to a different one.

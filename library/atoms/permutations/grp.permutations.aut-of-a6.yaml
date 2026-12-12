@@ -1,0 +1,50 @@
+id: grp.permutations.aut-of-a6
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (the automorphisms of $A_6$).** Every automorphism $\varphi$ of $S_6$ maps $A_6$ onto itself, so it restricts to an automorphism $\rho(\varphi)$ of $A_6$, and $\rho \colon \mathrm{Aut}(S_6) \to \mathrm{Aut}(A_6)$ is a homomorphism. For $s \in S_6$ let $r(s)$ be the automorphism $g \mapsto s g s^{-1}$ of $A_6$, as in [[grp.permutations.aut-of-an]]; it is the restriction of the inner automorphism of $S_6$ given by $s$.
+
+  1. $\rho$ is an isomorphism. So every automorphism of $A_6$ is the restriction of exactly one automorphism of $S_6$.
+  2. $\mathrm{Aut}(A_6)$ has order $1440$. The homomorphism $r \colon S_6 \to \mathrm{Aut}(A_6)$ is injective and not onto: its image has $720$ elements and index $2$. The inner automorphisms of $A_6$ are the $r(s)$ with $s$ even; they form a subgroup of index $4$ in $\mathrm{Aut}(A_6)$, so $\mathrm{Out}(A_6)$ has order $4$.
+  3. An automorphism of $A_6$ lies outside $r(S_6)$ exactly when it carries some $3$-cycle to a product of two disjoint $3$-cycles. Such an automorphism exchanges the set of $3$-cycles with the set of products of two disjoint $3$-cycles, each of $40$ elements.
+
+  This is the case left open in [[grp.permutations.aut-of-an]], where $r$ is an isomorphism for $n \ge 4$, $n \ne 6$. The theorem gives the order of $\mathrm{Out}(A_6)$ and does not say which group of order $4$ it is.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 783
+  last: 783
+references:
+- grp.permutations.aut-of-an
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The theorem describes the group of automorphisms of A_6 and compares it with that of S_6.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group is A_6, a normal subgroup of index 2 in S_6.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Part 2 locates the inner automorphisms of A_6.
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: Part 2 gives the order of the outer automorphism group.
+- atom: grp.permutations.aut-of-an
+  capability: read
+  reason: The map r and the question of whether it is onto are taken from that theorem.
+relations:
+- relation: contrasts-with
+  target: grp.permutations.aut-of-an
+  reason: For n at least 4 other than 6 conjugation by S_n gives every automorphism of A_n; for n = 6 it gives half of them.
+- relation: same-idea-as
+  target: grp.permutations.outer-automorphism-of-s6
+  reason: The automorphisms of A_6 outside the image of S_6 are the restrictions of the automorphisms of S_6 that are not inner, and they are recognised in the same way, by what they do to the 3-cycles.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfS6.lean
+  declaration: Arche.Lessons.Permutations.AutOfS6.automorphismsOfA6
+  scope: 'Parts 1 to 3 for alternatingGroup (Fin 6). Restriction from the automorphisms of Perm (Fin 6) is bijective and the automorphism group has 1440 elements; conjugation by Perm (Fin 6) is injective, not onto, with image of 720 elements and index 2; the inner automorphisms have index 4 and the quotient by them has 4 elements; an automorphism lies outside the conjugations exactly when it carries some 3-cycle to cycle type {3, 3}, and then it exchanges the two sets, of 40 elements each. Surjectivity of restriction is proved by a count of the possible images of two generators, checked by the kernel, and not by the argument of the atom through the two classes of elements of order 3.'
+evidence_assessment:
+  value: certified
+  assessor: Sol

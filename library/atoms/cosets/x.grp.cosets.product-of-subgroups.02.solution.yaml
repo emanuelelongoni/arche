@@ -29,3 +29,21 @@ annotations:
   - The same reflection subgroups appear in [[grp.zoo.false-product-of-subgroups-is-a-subgroup.witness]].
     See [[grp.cosets.false-product-size-divides-means-subgroup]] for the different claim with an order-eight
     witness.
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The example is in S_3.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The example is in S_3.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup of S_3 has order dividing 6, and HK has 4 elements.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: In an abelian group HK = KH, so HK is a subgroup.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: Every group of order at most 5 is abelian.
+prerequisite_assessment:
+  assessor: Fable

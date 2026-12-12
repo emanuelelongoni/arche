@@ -28,3 +28,15 @@ annotations:
   - 'For a normal subgroup the same rearrangement gives $(aN)(bN) = abN$ for all pairs: condition 7 of
     [[grp.cosets.normal-subgroup]], and the multiplication of [[grp.cosets.quotient-group]]. The rearrangement
     is [[grp.cosets.move-past-normal]] applied to a subgroup that is not normal.'
+requires:
+- atom: grp.cosets.eg-product-of-cosets-in-s3
+  capability: apply
+  reason: The coset (1 3)H is taken from that example.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Counts the product of a conjugate of H with H.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The conjugate of (1 2) by b^{-1} is found by relabelling.
+prerequisite_assessment:
+  assessor: Fable

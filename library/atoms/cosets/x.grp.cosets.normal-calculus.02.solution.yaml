@@ -40,3 +40,18 @@ annotations:
   related_uses:
   - The same five small groups supply the witnesses of [[grp.cosets.false-every-subgroup-normal]] and
     of [[grp.cosets.false-permuting-means-commuting]].
+requires:
+- atom: grp.cosets.false-normality-transitive.witness
+  capability: apply
+  reason: The chain in D_4 that refutes (a).
+- atom: grp.cosets.normality-is-relative
+  capability: apply
+  reason: A normal subgroup of G is normal in every subgroup containing it.
+- atom: grp.cosets.false-normal-product-has-normal-factor.witness
+  capability: apply
+  reason: Two subgroups of D_4, neither normal, with normal product.
+- atom: grp.cosets.eg-hn-in-s4
+  capability: apply
+  reason: In S_4 the subgroup HN contains an element moving H.
+prerequisite_assessment:
+  assessor: Fable

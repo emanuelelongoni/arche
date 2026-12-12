@@ -39,3 +39,15 @@ annotations:
   - '[[grp.zoo.gl2-f3]] for the classes of the next case; [[grp.linear.order-of-gl]] for the order of
     $GL_n(\mathbb{F}_q)$; [[grp.permutations.conjugacy-is-cycle-type]], where the cycle type plays the
     part of the canonical form.'
+requires:
+- atom: x.grp.cosets.conjugation.01.solution
+  capability: apply
+  reason: Exercise 1(e) computed the conjugate needed in (a).
+- atom: grp.cosets.eg-similar-matrices
+  capability: apply
+  reason: Conjugate matrices have the same determinant.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: The class of the identity matrix is a single element.
+prerequisite_assessment:
+  assessor: Fable

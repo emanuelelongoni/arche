@@ -46,3 +46,13 @@ annotations:
   - '[[grp.cosets.disjoint-normals-commute]] traps a commutator in two normal subgroups whose intersection
     is $\lbrace e \rbrace$; [[x.grp.cosets.normal-calculus.16]] builds Hamiltonian groups $Q_8 \times
     A$.'
+requires:
+- atom: grp.cosets.commutator-powers
+  capability: apply
+  reason: 'Parts 1 and 3: a commutator is trivial exactly when the elements commute, and [x, y^m] = [x,
+    y]^m.'
+- atom: grp.cosets.periodic-outside-centre
+  capability: apply
+  reason: 'Part 2: if every element outside the centre has finite order, so has every element.'
+prerequisite_assessment:
+  assessor: Fable

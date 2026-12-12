@@ -32,3 +32,12 @@ annotations:
   related_uses:
   - The same count shows that $A_4$ has no subgroup of index $2$ ([[grp.cosets.false-even-order-has-index-two]])
     and that $SL_2(\mathbb{F}_3)$ has none (Exercise 14). Part (a) is a first step towards [[grp.permutations.a5-simple]].
+requires:
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: A subgroup of index 2 contains every element of odd order and every square.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: apply
+  reason: The 3-cycles generate A_n.
+prerequisite_assessment:
+  assessor: Fable

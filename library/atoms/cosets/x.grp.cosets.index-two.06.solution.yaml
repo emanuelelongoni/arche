@@ -33,3 +33,18 @@ annotations:
   related_uses:
   - Exercise 5, for $n$ odd; Exercise 12(b); part (a) is the finite version of [[x.grp.cosets.index.12]],
     where the same method finds the three subgroups of index $2$ of $\mathbb{Z} \times \mathbb{Z}$.
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law gives the index of the subgroup of squares in H.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: A finite subset containing the identity and closed under the operation is a subgroup.
+- atom: grp.cosets.index-two-meets-subgroup
+  capability: apply
+  reason: Applied to the copy of A_4 in A_4 x C_2.
+- atom: grp.cosets.false-even-order-has-index-two.witness
+  capability: apply
+  reason: A_4 has no subgroup of index 2.
+prerequisite_assessment:
+  assessor: Fable

@@ -32,3 +32,12 @@ annotations:
     (c) is a standard first step in showing that few groups have a cyclic automorphism group; the full
     answer needs the automorphisms of abelian groups ([[grp.linear.aut-of-elementary-abelian]] for one
     family).
+requires:
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: A cyclic quotient by the centre forces G abelian.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A subgroup of a cyclic group is cyclic.
+prerequisite_assessment:
+  assessor: Fable

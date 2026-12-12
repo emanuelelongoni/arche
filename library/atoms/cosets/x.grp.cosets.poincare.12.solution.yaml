@@ -32,3 +32,18 @@ annotations:
   related_uses:
   - The two-subgroup identity in [[grp.cosets.eg-lcm-and-gcd-in-z]]; Exercise 11 has the same two-step
     shape for the bound.
+requires:
+- atom: grp.cosets.poincare
+  capability: apply
+  reason: The intersection of A and B has finite index.
+- atom: grp.cosets.index-of-intersection-divides
+  capability: apply
+  reason: Applied twice, to A, B and to A ∩ B, C.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: AB = BA makes AB a subgroup.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: The product of a subgroup with a normal subgroup is a subgroup.
+prerequisite_assessment:
+  assessor: Fable

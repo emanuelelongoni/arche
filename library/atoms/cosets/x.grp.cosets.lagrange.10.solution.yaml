@@ -31,3 +31,18 @@ annotations:
   - '$S_3$, of order $6$, is not abelian, so $5$ is the largest bound for which the statement holds; the
     groups of order up to $7$ are listed in [[grp.classification.order-up-to-7]]. The case of order $4$
     is the case $p = 2$ of [[grp.pgroups.order-p-squared]]: every group of order $p^2$ is abelian.'
+requires:
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Groups of order 2, 3 and 5 are cyclic.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: In a group of order 4 every element has order 1, 2 or 4.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order 4 generates the group.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: A group in which every element squares to e is abelian.
+prerequisite_assessment:
+  assessor: Fable

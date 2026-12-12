@@ -35,3 +35,12 @@ annotations:
     if a group acts on a set and $H$, $K$ are the stabilisers of points $x$ and $y$, then $HK$ is the
     set of elements $g$ with $g \cdot y$ in the orbit $H \cdot y$, by [[grp.actions.transporter-is-coset]].
     Here $y = 1$ and $H \cdot 1$ is the set with elements $1, 2, 3$.'
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: '|HK| = 36/2 = 18.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: 18 does not divide 24, so HK is not a subgroup.
+prerequisite_assessment:
+  assessor: Fable

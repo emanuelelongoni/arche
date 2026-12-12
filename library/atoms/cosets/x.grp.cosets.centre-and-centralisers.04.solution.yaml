@@ -34,3 +34,12 @@ annotations:
   - For every $n$ the centre of $GL_n(F)$ is the scalars ([[grp.linear.centre-of-gl]]), by the same method
     with the elementary matrices in place of $U$ and $L$. Dividing out these centres gives the projective
     groups of [[grp.linear.projective-groups-centreless]].
+requires:
+- atom: grp.cosets.centre-from-generators
+  capability: apply
+  reason: 'Part 1: a central element commutes with the two chosen matrices.'
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant of a scalar matrix aI is a^2.
+prerequisite_assessment:
+  assessor: Fable

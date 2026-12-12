@@ -31,3 +31,18 @@ annotations:
   related_uses:
   - '[[grp.cosets.false-gh-to-hg-well-defined]] records the same failure; the corrected rule $aH \mapsto
     H a^{-1}$ is [[grp.cosets.left-right-bijection]]. The same order-reversal is behind [[grp.foundations.false-inverse-of-product-keeps-the-order]].'
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Step (3) is wrong because the inverse of a product reverses the order.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The corrected step gives the left-coset criterion again, forms (ii) and (iv).
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness against the conclusion is in S_3.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness against the conclusion is in S_3.
+prerequisite_assessment:
+  assessor: Fable

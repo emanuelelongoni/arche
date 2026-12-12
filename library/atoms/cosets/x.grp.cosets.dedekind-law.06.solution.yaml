@@ -25,3 +25,12 @@ annotations:
   related_uses:
   - The same confusion of the join with the product set is [[grp.foundations.false-join-is-product-set]];
     compare [[grp.cosets.false-product-is-subgroup]].
+requires:
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Step (2) holds exactly when HK = KH.
+- atom: grp.cosets.eg-pentagon-in-d4
+  capability: apply
+  reason: The subgroups of D_4 for which step (2) and the conclusion fail.
+prerequisite_assessment:
+  assessor: Fable

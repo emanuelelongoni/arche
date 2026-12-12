@@ -32,3 +32,21 @@ annotations:
   - The squeeze in (c) is the step that makes a product of two subgroups of coprime orders direct in [[grp.products.internal-direct-product]],
     and the first step of [[grp.sylow.order-pq]]. The size of $HK$ when the intersection is not trivial
     is [[grp.cosets.product-formula]].
+requires:
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The intersection is a subgroup of both H and K.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the intersection divides both orders.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: Subgroups of coprime orders 4 and 3 meet trivially.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness for (b) is in S_4.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness for (b) is in S_4.
+prerequisite_assessment:
+  assessor: Fable

@@ -5,20 +5,37 @@ status: draft
 body: |-
   **Proof of the theorem on the cube: act on the four diagonals.**
 
-  *Idea.* The action on the diagonals is a homomorphism $R \to S_4$. A rotation fixing every diagonal sends each corner to itself or to its opposite, and linearity forces the same choice at all four, hence $\pm I$, and $-I$ is not a rotation. An injective map between two sets of $24$ elements is onto.
+  *Idea.* Each rotation permutes the four long diagonals, and this gives a homomorphism $R \to S_4$. A rotation that maps every diagonal to itself sends each corner to itself or to the opposite corner; linearity forces the same choice at all four diagonals, so the rotation is $I$ or $-I$, and $-I$ is not a rotation. So the homomorphism is injective. Both groups have $24$ elements, and an injective map between two sets of $24$ elements is onto.
 
-  *Order of $R$.* $R$ is the set of signed permutation matrices of determinant $1$, a group under multiplication (products and inverses of signed permutation matrices are signed permutation matrices, and the determinant is multiplicative). Counting the columns one at a time, as in the pair, gives $6 \cdot 4 \cdot 1 = 24$. The same number comes from [[grp.actions.orbit-stabiliser-finite-count]]: $R$ moves the face centre $e_3$ to each of the six face centres $\pm e_i$, and the rotations fixing $e_3$ are the four turns about the vertical axis.
+  *Notation.* Vectors are columns, $e_1, e_2, e_3$ are the standard basis vectors, and $I$ is the identity matrix. As in [[grp.zoo.pair-diagonals-and-pairings]], $R$ is the set of signed permutation matrices of determinant $1$: the $3 \times 3$ matrices in which each column is $e_j$ or $-e_j$ for some $j$, different columns having different $j$, and whose determinant is $1$. Such a matrix sends $(x_1, x_2, x_3)$ to a vector with the same coordinates in some order and with some signs changed. The corners of the cube are the eight points $(\pm 1, \pm 1, \pm 1)$. Put
 
-  *A homomorphism.* Each $g \in R$ is linear and permutes the corners, so it sends the diagonal through $\pm u$ to the diagonal through $\pm g u$. Let $\theta(g) \in S_4$ be the permutation with $g(d_i) = d_{\theta(g)(i)}$. Since $(gh)(d_i) = g(h(d_i))$, $\theta(gh) = \theta(g)\theta(h)$.
+  $$u_1 = (1,1,1), \qquad u_2 = (-1,1,1), \qquad u_3 = (1,-1,1), \qquad u_4 = (1,1,-1) .$$
 
-  *Injective.* Let $u_1 = (1,1,1)$, $u_2 = (-1,1,1)$, $u_3 = (1,-1,1)$, $u_4 = (1,1,-1)$, so $d_i$ is the diagonal through $\pm u_i$. Suppose $\theta(g) = e$. Then $g u_i = \varepsilon_i u_i$ with $\varepsilon_i \in \lbrace 1, -1 \rbrace$ for each $i$. Now $u_2 + u_3 + u_4 = u_1$, so applying $g$,
+  Every corner is $u_i$ or $-u_i$ for exactly one $i$. The long diagonal $d_i$ is the pair of opposite corners $\lbrace u_i, -u_i \rbrace$.
 
-  $$\varepsilon_2 u_2 + \varepsilon_3 u_3 + \varepsilon_4 u_4 = \varepsilon_1 u_1 = \varepsilon_1 u_2 + \varepsilon_1 u_3 + \varepsilon_1 u_4 .$$
+  The proof has four steps. Step `injective` is the core step.
 
-  The vectors $u_2, u_3, u_4$ are linearly independent (the matrix with these rows has determinant $4$), so $\varepsilon_2 = \varepsilon_3 = \varepsilon_4 = \varepsilon_1$. Then $g$ agrees with $\varepsilon_1 I$ on the basis $u_2, u_3, u_4$, so $g = \varepsilon_1 I$. But $\det(-I) = -1$, so $-I \notin R$, and $g = I$. So $\theta$ has trivial kernel and is injective.
+  *Step `order`: $R$ is a group with $24$ elements.* A product of two signed permutation matrices is a signed permutation matrix, and so is the inverse of one (the inverse is the transpose); the determinant is multiplicative. So $R$ is a group under multiplication. To count it, choose the columns one at a time. The first column is one of the $6$ vectors $\pm e_j$. The second is one of the $4$ vectors $\pm e_k$ with $k \ne j$. The third is $e_l$ or $-e_l$ for the remaining index $l$; these two choices give matrices with opposite determinants, because changing the sign of a column changes the sign of the determinant, and each determinant is $\pm 1$. So exactly one of the two has determinant $1$. Hence $|R| = 6 \cdot 4 \cdot 1 = 24$. This number is needed in the last step.
 
-  *Surjective.* $|R| = 24 = |S_4|$ and $\theta$ is injective, so it is a bijection. $\blacksquare$
+  The same number comes from [[grp.actions.orbit-stabiliser-finite-count]], as a check: $R$ moves the face centre $e_3$ to each of the six face centres $\pm e_j$, and the elements of $R$ fixing $e_3$ are the four turns about the vertical axis.
 
+  *Step `homomorphism`: the action on the diagonals is a homomorphism $\theta : R \to S_4$.* Let $g \in R$. It sends a corner to a corner, because it permutes the coordinates and changes some signs. It is linear, so $g(-u) = -g(u)$: it sends the diagonal $\lbrace u, -u \rbrace$ to the diagonal $\lbrace gu, -gu \rbrace$. So for each $i$ there is exactly one index $\theta(g)(i)$ with $g(d_i) = d_{\theta(g)(i)}$. The map $\theta(g)$ is a permutation of $\lbrace 1,2,3,4 \rbrace$, with inverse $\theta(g^{-1})$. Since $(gh)(d_i) = g(h(d_i))$, we get $\theta(gh) = \theta(g)\theta(h)$.
+
+  *Step `injective` (the core step): only the identity maps every diagonal to itself.* Write $e$ for the identity permutation, and suppose $\theta(g) = e$. Then $g$ maps each pair $\lbrace u_i, -u_i \rbrace$ to itself, so for each $i$
+
+  $$g u_i = \varepsilon_i u_i \qquad\text{with } \varepsilon_i \in \lbrace 1, -1 \rbrace .$$
+
+  A priori the four signs $\varepsilon_1, \dots, \varepsilon_4$ could be different. They are tied together by a linear relation among the $u_i$: adding coordinates, $u_2 + u_3 + u_4 = (1,1,1) = u_1$. Apply $g$ to both sides of this relation. The left side gives $\varepsilon_2 u_2 + \varepsilon_3 u_3 + \varepsilon_4 u_4$. The right side gives $\varepsilon_1 u_1$, which by the relation again is $\varepsilon_1 u_2 + \varepsilon_1 u_3 + \varepsilon_1 u_4$. So
+
+  $$\varepsilon_2 u_2 + \varepsilon_3 u_3 + \varepsilon_4 u_4 = \varepsilon_1 u_2 + \varepsilon_1 u_3 + \varepsilon_1 u_4 .$$
+
+  The vectors $u_2, u_3, u_4$ are linearly independent: the matrix with these rows has determinant $-1(1 - 1) - 1(-1 - 1) + 1(1 + 1) = 4 \ne 0$. A vector has only one expression in terms of linearly independent vectors, so the coefficients on the two sides are equal: $\varepsilon_2 = \varepsilon_3 = \varepsilon_4 = \varepsilon_1$. Call the common sign $\varepsilon$. Then $g$ and $\varepsilon I$ agree on the basis $u_2, u_3, u_4$, so $g = \varepsilon I$. Finally $\det(-I) = (-1)^3 = -1$, so $-I \notin R$, and $g = I$.
+
+  So the kernel of $\theta$ is trivial. If $\theta(g) = \theta(h)$ then $\theta(h^{-1}g) = e$, so $h^{-1}g = I$ and $g = h$: $\theta$ is injective.
+
+  *Step `surjective`: $\theta$ is onto.* By step `order`, $|R| = 24$, and $|S_4| = 4! = 24$. An injective map from a set of $24$ elements to a set of $24$ elements is a bijection. So $\theta$ is a bijective homomorphism, that is, an isomorphism $R \to S_4$. $\blacksquare$
+
+  *Where the hypotheses were used.* That the elements of $R$ are signed permutation matrices gives the count in step `order` and the action on corners in step `homomorphism`. The determinant is used twice: in step `order`, where it fixes the sign of the third column, and at the end of step `injective`, where it excludes $-I$. Without it the group would have $48$ elements and $-I$ would lie in the kernel of the action on the diagonals.
 
   The pair [[grp.zoo.pair-diagonals-and-pairings]] shows more than the theorem: rotations of each geometric kind go to one cycle type, so the five kinds are the five conjugacy classes of $R$.
 source:
@@ -40,7 +57,29 @@ annotations:
     in $\mathbb{R}^3$.'
   packaging:
   - 'Direct: a faithful action and a comparison of orders.'
+steps:
+- id: order
+  output: The signed permutation matrices of determinant 1 form a group R with 6 · 4 · 1 = 24 elements, counted column by column.
+- id: homomorphism
+  output: Each element of R maps long diagonals to long diagonals, and recording the permutation of the four diagonals is a homomorphism θ from R to S₄.
+- id: injective
+  output: An element of R mapping each diagonal to itself multiplies each uᵢ by a sign; the relation u₂ + u₃ + u₄ = u₁ makes the four signs equal, so the element is I or −I, and −I has determinant −1. So θ is injective.
+  after:
+  - homomorphism
+- id: surjective
+  output: An injective map between two sets of 24 elements is onto, so θ is an isomorphism.
+  technique: tech.compare-sizes-to-force-equality
+  after:
+  - order
+  - injective
 requires:
-- atom: grp.actions.orbit-stabiliser-finite-count
-  capability: apply
-  reason: Counting rotations by an orbit and its stabiliser gives the order needed for surjectivity.
+- atom: grp.zoo.pair-diagonals-and-pairings
+  capability: read
+  reason: It describes the 24 rotations as signed permutation matrices of determinant 1 and names the four diagonals.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Zoo/CubeRotations.lean
+  declaration: Arche.Lessons.Zoo.CubeRotations.actOnTheFourDiagonals
+  scope: >-
+    The theorem treats the four steps in order; R is Rot cube of SolidModels, and cubeStep there identifies it with the signed permutation matrices of determinant 1, the description quoted from grp.zoo.pair-diagonals-and-pairings. order: six and four count the possible first and second columns, countPairs multiplies them; remaining, orth, flipDet and completion show that the two candidates for the third column have opposite determinants and exactly one has determinant 1; readPair and pairBijective make the first two columns a bijection from the group onto the 24 pairs. homomorphism: corner, corners, distinct, vertices, labels, moves and recording build θ on the four antipodal pairs. injective (the core step): fixesDiagonals follows the prose, with the four signs, the relation u₂ + u₃ + u₄ = u₁ (combination), equal coefficients from the determinant 4, agreement with a scalar matrix on a basis (agree), and -1 excluded by its determinant. surjective: Nat.bijective_iff_injective_and_card compares the two sets of 24 elements. The second count by orbit and stabiliser, given in the prose as a check, is not formalised.

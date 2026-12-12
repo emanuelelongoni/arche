@@ -500,10 +500,10 @@ def Pairs : Prop :=
   (Nat.card (Rot ico) = 60 ∧ IsGreatest (orders (Rot ico)) 5)
 
 /-- grp.linear.finite-subgroups-of-so3.proof-build-the-solid-from-an-orbit-of-poles. Distinct, compute the maximum and check the pair in each case.
-The solid spectra come from rotationGroupsOfSolids with its three action hypotheses. -/
-theorem pairs (ht : tetraAction) (hc : cubeAction) (hi : icoAction)
+The solid spectra come from rotationGroupsOfSolids. -/
+theorem pairs
     : Pairs := by
-  obtain ⟨_,_,⟨_,ct⟩,⟨_,_,_,cc⟩,⟨_,_,ci⟩,⟨ot,oc,oi⟩,_⟩ := rotationGroupsOfSolids ht hc hi
+  obtain ⟨_,_,⟨_,ct⟩,⟨_,_,_,cc⟩,⟨_,_,ci⟩,⟨ot,oc,oi⟩,_⟩ := rotationGroupsOfSolids
   refine ⟨?_,?_,⟨ct,?_⟩,⟨cc,?_⟩,⟨ci,?_⟩⟩
   · intro n hn
     have card := (sizes n hn).1
@@ -535,10 +535,10 @@ theorem pairs (ht : tetraAction) (hc : cubeAction) (hi : icoAction)
     norm_num [IsGreatest, upperBounds]
 
 /-- grp.linear.finite-subgroups-of-so3.proof-build-the-solid-from-an-orbit-of-poles. Distinct, decode each pair. -/
-theorem signature (ht : tetraAction) (hc : cubeAction) (hi : icoAction)
+theorem signature
     {H : Subgroup S} (hs : Standard H) :
     ∃ m, IsGreatest (orders H) m ∧ H = decode (Nat.card H) m := by
-  obtain ⟨z,d,⟨ct,ot⟩,⟨cc,oc⟩,⟨ci,oi⟩⟩ := pairs ht hc hi
+  obtain ⟨z,d,⟨ct,ot⟩,⟨cc,oc⟩,⟨ci,oi⟩⟩ := pairs
   rcases hs with ⟨n,hn,rfl⟩ | ⟨n,hn,rfl⟩ | rfl | rfl | rfl
   · exact ⟨n,(z n hn).2,by simp [decode,(z n hn).1]⟩
   · exact ⟨n,(d n hn).2,by simp [decode,(d n hn).1,show 2*n ≠ n by omega]⟩
@@ -552,7 +552,7 @@ theorem movedIso {H K : Subgroup S} (hm : Moved H K) : Nonempty (K ≃* H) := by
   exact ⟨K.equivMapOfInjective _ (MulAut.conj A).injective⟩
 
 /-- grp.linear.finite-subgroups-of-so3.proof-build-the-solid-from-an-orbit-of-poles. Distinct, uniqueness and part 3 for subgroups with standard representatives. -/
-theorem distinct (ht : tetraAction) (hc : cubeAction) (hi : icoAction)
+theorem distinct
     {H K U W : Subgroup S} (hU : Standard U) (hW : Standard W)
     (hu : Moved H U) (hw : Moved K W) :
     (Nonempty (H ≃* K) → U = W) ∧ (Nonempty (H ≃* K) ↔ Moved K H) := by
@@ -561,8 +561,8 @@ theorem distinct (ht : tetraAction) (hc : cubeAction) (hi : icoAction)
     obtain ⟨a⟩ := movedIso hu
     obtain ⟨b⟩ := movedIso hw
     let e := (a.trans f).trans b.symm
-    obtain ⟨m,hm,em⟩ := signature ht hc hi hU
-    obtain ⟨n,hn,en⟩ := signature ht hc hi hW
+    obtain ⟨m,hm,em⟩ := signature hU
+    obtain ⟨n,hn,en⟩ := signature hW
     rw [transfer e] at hm
     rw [Nat.card_congr e.toEquiv, hm.unique hn] at em
     exact em.trans en.symm
@@ -1665,8 +1665,8 @@ def Rows : Prop :=
     (sortedOrders G = [2,3,5] ∧ SolidRow G 5 ico scaleI (Rot ico))))
 
 /-- grp.linear.finite-subgroups-of-so3.proof-build-the-solid-from-an-orbit-of-poles. Steps tools through icosahedron, applying the pole table in order. -/
-theorem rows (ht : tetraAction) (hc : cubeAction) (hi : icoAction) : Rows G := by
-  obtain ⟨_,_,⟨_,ct⟩,⟨_,_,_,cc⟩,⟨_,_,ci⟩,⟨_,_,oi⟩,_⟩ := rotationGroupsOfSolids ht hc hi
+theorem rows : Rows G := by
+  obtain ⟨_,_,⟨_,ct⟩,⟨_,_,_,cc⟩,⟨_,_,ci⟩,⟨_,_,oi⟩,_⟩ := rotationGroupsOfSolids
   -- tools
   by_cases hN : 2 ≤ Nat.card G
   · refine Or.inr ⟨hN,?_⟩
@@ -1713,16 +1713,16 @@ def Listed (K : Type*) [Group K] : Prop :=
     Nonempty (K ≃* alternatingGroup (Fin 5))
 
 /-- grp.linear.finite-subgroups-of-so3.proof-build-the-solid-from-an-orbit-of-poles. Abstract, pass to a standard group and conversely use its realization. -/
-theorem abstractGroups (ht : tetraAction) (hc : cubeAction) (hi : icoAction)
+theorem abstractGroups
     (K : Type*) [Group K] [Finite K] :
     (∃ H : Subgroup S, Nonempty (K ≃* H)) ↔ Listed K := by
-  obtain ⟨t,_⟩ := id ht
-  obtain ⟨c,_⟩ := id hc
-  obtain ⟨i,_⟩ := id hi
+  obtain ⟨t,_⟩ := tetraActs
+  obtain ⟨c,_⟩ := cubeActs
+  obtain ⟨i,_⟩ := icoActs
   constructor
   · rintro ⟨H,⟨e⟩⟩
     have := Finite.of_surjective e e.surjective
-    obtain ⟨U,hu,m⟩ := representative H (rows H ht hc hi)
+    obtain ⟨U,hu,m⟩ := representative H (rows H)
     obtain ⟨a⟩ := movedIso m
     let f := e.trans a.symm
     rcases hu with ⟨n,_,rfl⟩|⟨n,hn,rfl⟩|rfl|rfl|rfl
@@ -1753,10 +1753,10 @@ def StandardFacts : Prop :=
   Nonempty (Rot cube ≃* Equiv.Perm (Fin 4)) ∧ Nonempty (Rot ico ≃* alternatingGroup (Fin 5))
 
 /-- grp.linear.finite-subgroups-of-so3 and grp.linear.finite-subgroups-of-so3.proof-build-the-solid-from-an-orbit-of-poles.
-The standard groups and parts 1–4, conditional on exactly the three catalogue
-actions used by rotationGroupsOfSolids. The poles and table are imported theorems.
+The standard groups and parts 1–4, with no hypothesis. The three catalogue
+actions come through rotationGroupsOfSolids. The poles and table are imported theorems.
 No claim about the concluding comparison with O(3). -/
-theorem finiteSubgroupsOfSO3 (ht : tetraAction) (hc : cubeAction) (hi : icoAction) :
+theorem finiteSubgroupsOfSO3 :
     StandardFacts ∧
     (∃! U, Standard U ∧ Moved G U) ∧ Rows G ∧
     Pairs ∧ (∀ U W, Standard U → Standard W → Nonempty (U ≃* W) → U = W) ∧
@@ -1764,30 +1764,30 @@ theorem finiteSubgroupsOfSO3 (ht : tetraAction) (hc : cubeAction) (hi : icoActio
     ∀ (K : Type*) [Group K] [Finite K], (∃ H : Subgroup S, Nonempty (K ≃* H)) ↔ Listed K := by
   -- standard
   have facts : StandardFacts := by
-    obtain ⟨_,_,⟨⟨t,_⟩,_⟩,⟨co,_,⟨c,_⟩,_⟩,⟨idod,⟨i,_⟩,_⟩,_⟩ := rotationGroupsOfSolids ht hc hi
+    obtain ⟨_,_,⟨⟨t,_⟩,_⟩,⟨co,_,⟨c,_⟩,_⟩,⟨idod,⟨i,_⟩,_⟩,_⟩ := rotationGroupsOfSolids
     refine ⟨?_,klein,co,idod,⟨t⟩,⟨c⟩,⟨i⟩⟩
     intro n hn
     obtain ⟨z,card,gen,d⟩ := standard n hn
     exact ⟨z,card,gen,listZ n hn,d⟩
   -- tools, cyclic, dihedral, tetrahedron, octahedron, icosahedron (see rows)
-  have cases := rows G ht hc hi
+  have cases := rows G
   obtain ⟨U,hu,gu⟩ := representative G cases
   -- distinct
   have unique : ∃! W, Standard W ∧ Moved G W := by
     refine ⟨U,⟨hu,gu⟩,?_⟩
     rintro W ⟨hw,gw⟩
-    exact (distinct ht hc hi hw hu gw gu).1 ⟨MulEquiv.refl G⟩
+    exact (distinct hw hu gw gu).1 ⟨MulEquiv.refl G⟩
   have rigid (U W : Subgroup S) (a : Standard U) (b : Standard W)
       (e : Nonempty (U ≃* W)) : U = W := by
     have self (H : Subgroup S) : Moved H H := by
       exact ⟨1,by rw [show (MulAut.conj (1 : S)).toMonoidHom = MonoidHom.id S by
         ext1 x; simp,Subgroup.map_id]⟩
-    exact (distinct ht hc hi a b (self U) (self W)).1 e
+    exact (distinct a b (self U) (self W)).1 e
   have iff (H : Subgroup S) [Finite H] : Nonempty (G ≃* H) ↔ Moved H G := by
-    obtain ⟨W,hw,gw⟩ := representative H (rows H ht hc hi)
-    exact (distinct ht hc hi hu hw gu gw).2
+    obtain ⟨W,hw,gw⟩ := representative H (rows H)
+    exact (distinct hu hw gu gw).2
   -- abstract
-  exact ⟨facts,unique,cases,pairs ht hc hi,rigid,iff,abstractGroups ht hc hi⟩
+  exact ⟨facts,unique,cases,pairs,rigid,iff,abstractGroups⟩
 
 end
 end Arche.Lessons.Linear.FiniteSubgroupsOfSO3

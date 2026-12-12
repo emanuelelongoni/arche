@@ -317,10 +317,10 @@ theorem into : group24 ≤ (Rot tetra).comap pi := by
   exact (Rot tetra).mul_mem (h8 hg) ((Rot tetra).pow_mem preserve.2.2.2 r)
 
 /-- grp.linear.binary-tetrahedral-group-is-sl2-f3.proof-reduce-the-coordinates-modulo-three.
-Step solid, conditional on tetraAction as in catalogue.
+Step solid. The order 12 comes from tetraActs, as in catalogue.
 The two lifts of each rotation exhaust the preimage. -/
-theorem solid (ht : tetraAction) : group24 = (Rot tetra).comap pi := by
-  obtain ⟨ft,_⟩ := ht
+theorem solid : group24 = (Rot tetra).comap pi := by
+  obtain ⟨ft,_⟩ := tetraActs
   have size : Nat.card (Rot tetra) = 12 := by
     rw [Nat.card_congr ft.toEquiv,nat_card_alternatingGroup,Nat.card_fin]; rfl
   let T := (Rot tetra).comap pi
@@ -686,10 +686,10 @@ def induced : group24 ⧸ cover.ker ≃* SL ⧸ scalars :=
   QuotientGroup.congr _ _ iso rfl
 
 /-- grp.linear.binary-tetrahedral-group-is-sl2-f3.proof-reduce-the-coordinates-modulo-three.
-Step quotient. Conditional on tetraAction for the full preimage
+Step quotient. It uses tetraActs for the full preimage
 and the final identification. QuotientGroup.quotientKerEquivOfSurjective is the first
 isomorphism theorem for the restricted cover. -/
-theorem quotientStep (ht : tetraAction) :
+theorem quotientStep :
     Nonempty (SL ⧸ scalars ≃* group24 ⧸ cover.ker) ∧
     Nonempty (group24 ⧸ cover.ker ≃* Rot tetra) ∧
     Nonempty (Rot tetra ≃* alternatingGroup (Fin 4)) := by
@@ -697,10 +697,10 @@ theorem quotientStep (ht : tetraAction) :
     intro g
     obtain ⟨x,h⟩ := SU2CoversSO3.onto g.val
     have mem : x ∈ group24 := by
-      rw [solid ht,Subgroup.mem_comap,h]
+      rw [solid,Subgroup.mem_comap,h]
       exact g.property
     exact ⟨⟨x,mem⟩,Subtype.ext h⟩
-  obtain ⟨f,_⟩ := ht
+  obtain ⟨f,_⟩ := tetraActs
   exact ⟨⟨induced.symm⟩,⟨QuotientGroup.quotientKerEquivOfSurjective cover surj⟩,⟨f⟩⟩
 
 /-- grp.linear.binary-tetrahedral-group-is-sl2-f3. The real set is precisely the underlying set of group24. -/
@@ -719,9 +719,9 @@ theorem groupStep : H24.ncard = 24 ∧ Nat.card group24 = 24 ∧ q8 ≤ group24 
 
 /-- grp.linear.binary-tetrahedral-group-is-sl2-f3 and
 grp.linear.binary-tetrahedral-group-is-sl2-f3.proof-reduce-the-coordinates-modulo-three.
-Parts 1, 3 and 4 are unconditional. Only parts 2 and 5 use the quoted
-tetraAction hypothesis. The quotient subgroups are identified by their elements. -/
-theorem binaryTetrahedral (ht : tetraAction) :
+No hypothesis. Parts 2 and 5 use the quoted isomorphism
+tetraActs of RotationGroupsOfSolids. The quotient subgroups are identified by their elements. -/
+theorem binaryTetrahedral :
     (units24 = (q8 : Set Q) ∪ (layer 1 ∪ layer 2) ∧ Disjoint (layer 1) (layer 2) ∧
       units24.ncard = 24) ∧
     ((fun q : Q => q.val) '' (group24 : Set Q) = H24 ∧ H24.ncard = 24 ∧
@@ -746,14 +746,14 @@ theorem binaryTetrahedral (ht : tetraAction) :
   -- group
   have subgroup := groupStep
   -- solid
-  have preimage := solid ht
+  have preimage := solid
   -- reduce (core)
   have laws := reduce
   -- injective
   have identification : ∃ f : group24 ≃* SL, ∀ x : group24, (f x).val = Φ x.val.val :=
     ⟨iso,restrict⟩
   -- quotient
-  have quotients := quotientStep ht
+  have quotients := quotientStep
   exact ⟨decomposition,⟨realSet,subgroup⟩,
     ⟨preimage,halfTurns,actions.1,actions.2.1,actions.2.2.1,vertex⟩,
     ⟨domain,laws⟩,⟨identification,images⟩,⟨signKernel,scalarSet,quotients⟩⟩

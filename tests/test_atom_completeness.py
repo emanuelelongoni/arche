@@ -230,3 +230,51 @@ def test_report_counts_what_is_incomplete(archive, blueprint, capsys):
     assert section.count("| Total | 1 | 1 | 1 | 3 | 4 | 1 | 0 | 0 | 1 | 0 | 1 | 1 | 1 |") == 1
     assert section.count("| test | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |") == 1
     assert section.count("| Total | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |") == 1
+
+
+def audit_ledger(outcome, unit="test.unit", unchecked=3):
+    return {"unchecked": {"test": unchecked},
+            "units": {unit: {"cluster": "test", "atoms": {"test.proposition": outcome}}}}
+
+
+def test_audit_unit_outcome_must_match_the_atoms(archive):
+    write_json("migration/lessons/test.json", {"frontmatter": {"id": "lesson.test"}, "units": ["test.unit"]})
+    write_json("migration/crosswalk.json", {"test.unit": ["test.proposition"]})
+    reason = {"outcome": "not-machine-checkable", "reason": "A definition that asserts nothing."}
+    replay = {"outcome": "replayed", "replay": "library/evidence/replays/test.json", "cases": "S_3 with k = 5."}
+
+    for outcome, message in [
+        ({"outcome": "not-machine-checkable"}, "test.unit: test.proposition is not machine-checkable without a reason"),
+        (replay, "test.unit: no replay record library/evidence/replays/test.json names test.proposition"),
+        (dict(replay, cases=""), "test.unit: test.proposition is replayed without its finite cases"),
+        ({"outcome": "certified"}, "test.unit: test.proposition has no certified evidence assessment"),
+        ({"outcome": "checked"}, "test.unit: test.proposition has the unknown outcome checked"),
+    ]:
+        write_json("evidence/audit-units.json", audit_ledger(outcome))
+        with pytest.raises(ValueError, match=message):
+            validate_atoms.check()
+
+    write_json("evidence/audit-units.json", audit_ledger(reason, unit="test.other"))
+    with pytest.raises(ValueError, match="test.other: the audit ledger and the crosswalk name different atoms"):
+        validate_atoms.check()
+    write_json("evidence/audit-units.json", audit_ledger(reason, unchecked=0))
+    with pytest.raises(ValueError, match="test: 1 audit units recorded, 0 left unchecked by the audit"):
+        validate_atoms.check()
+
+    write_json("evidence/replays/test.json", {"atoms": ["test.proposition"]})
+    for outcome in (reason, replay):
+        write_json("evidence/audit-units.json", audit_ledger(outcome))
+        validate_atoms.check()
+
+
+def test_report_counts_audit_units_without_an_outcome(archive, capsys):
+    write_json("migration/lessons/test.json", {"frontmatter": {"id": "lesson.test"}, "units": ["test.unit"]})
+    write_json("migration/crosswalk.json", {"test.unit": ["test.proposition"]})
+    write_json("evidence/audit-units.json", audit_ledger(
+        {"outcome": "not-machine-checkable", "reason": "A definition that asserts nothing."}))
+
+    validate_atoms.check(report=True)
+
+    section = capsys.readouterr().out.split("left without a check")[1].splitlines()
+    assert section.count("| test | 3 | 2 | 0 | 0 | 1 |") == 1
+    assert section.count("| Total | 3 | 2 | 0 | 0 | 1 |") == 1

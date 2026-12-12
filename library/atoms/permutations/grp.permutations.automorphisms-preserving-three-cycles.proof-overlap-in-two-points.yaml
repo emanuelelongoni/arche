@@ -1,0 +1,107 @@
+id: grp.permutations.automorphisms-preserving-three-cycles.proof-overlap-in-two-points
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  *Idea.* The $3$-cycles $(1\,2\,3), (1\,2\,4), \dots, (1\,2\,n)$ generate $A_n$ and all pass through the pair $1, 2$ in the same direction. Whether two $3$-cycles pass through a common pair in the same direction can be read from the order of their product. So the images pass through one common pair, and that pair and the third points give the permutation to conjugate by.
+
+  Put $x_i = (1\,2\,i)$ and $y_i = \varphi(x_i)$ for $3 \le i \le n$. Each $y_i$ is a $3$-cycle by hypothesis. A $3$-cycle is even ([[grp.permutations.sign-of-a-cycle]]), so both $A_n$ and $S_n$ contain every $3$-cycle.
+
+  *Step 1: two 3-cycles whose product has order 2.* Let $u, v$ be $3$-cycles in $S_n$ such that $uv$ has order $2$. We claim that $u$ and $v$ move exactly two common points, and that if these are named $a, b$ with $u(a) = b$, then
+  $$u = (a\,b\,e), \qquad v = (a\,b\,f) \qquad \text{with } e \ne f .$$
+  Count the points moved by both.
+
+  - None: $u$ and $v$ are disjoint, $uv$ has cycle type $3, 3$ and order $3$.
+  - One: $u = (a\,b\,c)$ and $v = (a\,d\,e)$ with five different points, and $uv = (a\,d\,e\,b\,c)$ has order $5$.
+  - Three: $v = u$ or $v = u^{-1}$, and $uv$ is $u^2$, of order $3$, or $e$, of order $1$.
+  - Two, say $a$ and $b$. One of $u(a) = b$, $u(b) = a$ holds, because $u$ is a $3$-cycle on three points of which two are $a$ and $b$; name them so that $u(a) = b$. Then $u = (a\,b\,e)$, and $v$ is $(a\,b\,f)$ or $(a\,f\,b)$ with $f \ne e$. In the second case $uv = (a\,b\,e)(a\,f\,b) = (a\,f\,e)$ has order $3$. In the first case $uv = (a\,b\,e)(a\,b\,f) = (a\,e)(b\,f)$ has order $2$.
+
+  Only the last case gives order $2$, which is the claim.
+
+  *Step 2: the images pass through one pair.* If $n = 3$, write $y_3 = (a\,b\,e_3)$. Let $n \ge 4$. For $i \ne j$,
+  $$x_i x_j = (1\,2\,i)(1\,2\,j) = (1\,i)(2\,j)$$
+  has order $2$, so $y_i y_j = \varphi(x_i x_j)$ has order $2$ ([[grp.homs.isomorphism-preserves-element-orders]]). Apply Step 1 to $u = y_3$, $v = y_4$:
+  $$y_3 = (a\,b\,e_3), \qquad y_4 = (a\,b\,e_4), \qquad e_3 \ne e_4 .$$
+  Let $i \ge 5$. By Step 1, $y_i$ moves exactly two of the points $a, b, e_3$ and exactly two of the points $a, b, e_4$. Suppose it does not move both $a$ and $b$. Then it moves $e_3$, and $e_4$, and one of $a, b$; so all three points it moves lie in the four-element set $Q = \lbrace a, b, e_3, e_4 \rbrace$. Then $y_3 y_4 y_i$ fixes every point outside $Q$, so its cycles have length at most $4$, and its order, the least common multiple of the cycle lengths ([[grp.permutations.order-from-cycle-type]]), is not $5$. But it is the image under $\varphi$ of
+  $$x_3 x_4 x_i = (1\,2\,3)(1\,2\,4)(1\,2\,i) = (1\,4\,2\,i\,3) ,$$
+  which has order $5$. This contradiction shows that $y_i$ moves $a$ and $b$. These are then the two points moved by both $y_3$ and $y_i$, and Step 1 with $u = y_3$, $v = y_i$ gives $y_i = (a\,b\,e_i)$ with $e_i \ne e_3$.
+
+  So $y_i = (a\,b\,e_i)$ for all $i$ with $3 \le i \le n$. The points $e_3, \dots, e_n$ are different: for $i \ne j$ the cycles $y_i$ and $y_j$ move exactly two common points by Step 1, and these are $a$ and $b$. None of them is $a$ or $b$.
+
+  *Step 3: the permutation.* Define $\sigma(1) = a$, $\sigma(2) = b$ and $\sigma(i) = e_i$ for $3 \le i \le n$. The $n$ values are different, so $\sigma \in S_n$. Conjugation relabels the entries of a cycle ([[grp.permutations.conjugation-relabels]]), so
+  $$\sigma\,(1\,2\,i)\,\sigma^{-1} = (a\,b\,e_i) = \varphi((1\,2\,i)) \qquad (3 \le i \le n) .$$
+
+  *Step 4: agreement on $A_n$.* Write $c_\sigma$ for $g \mapsto \sigma g \sigma^{-1}$. The elements of $G$ on which the homomorphisms $\varphi$ and $c_\sigma$ agree form a subgroup. By Step 3 it contains every $x_i$, and the $x_i$ generate $A_n$ (part 1 of [[grp.permutations.smaller-generating-sets-of-an]]). So $\varphi(g) = \sigma g \sigma^{-1}$ for every $g \in A_n$. This finishes the case $G = A_n$.
+
+  *Step 5: from $A_n$ to $S_n$.* Let $G = S_n$ with $n \ge 4$, and put $\psi = c_\sigma^{-1} \circ \varphi$, an automorphism of $S_n$ that fixes every element of $A_n$. Let $g \in S_n$ and $x \in A_n$. Then $g x g^{-1} \in A_n$, because $A_n$ is normal, so
+  $$g x g^{-1} = \psi(g x g^{-1}) = \psi(g)\, x\, \psi(g)^{-1} .$$
+  Hence $g^{-1}\psi(g)$ commutes with every $x \in A_n$. By [[grp.permutations.centraliser-of-an-in-sn]] it is $e$, so $\psi(g) = g$. So $\psi$ is the identity and $\varphi = c_\sigma$.
+
+  *Uniqueness.* Let $n \ge 4$. If $\sigma g \sigma^{-1} = \sigma' g \sigma'^{-1}$ for every $g \in A_n$, then $\sigma^{-1}\sigma'$ commutes with every element of $A_n$, and is $e$ by [[grp.permutations.centraliser-of-an-in-sn]]. $\blacksquare$
+
+  *Where the hypotheses are used.* That $\varphi$ carries $3$-cycles to $3$-cycles is used only for the $n - 2$ cycles $x_i$. That $\varphi$ is an injective homomorphism is used for the orders of the products in Step 2. For $n = 3$ the argument shows that an automorphism of $A_3$ is conjugation by $e$ or by $(1\,2)$, according to whether it fixes $(1\,2\,3)$ or sends it to $(1\,3\,2) = (2\,1\,3)$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 787
+  last: 787
+proves: grp.permutations.automorphisms-preserving-three-cycles
+scope_review: reconciled
+references:
+- grp.permutations.sign-of-a-cycle
+- grp.homs.isomorphism-preserves-element-orders
+- grp.permutations.order-from-cycle-type
+- grp.permutations.conjugation-relabels
+- grp.permutations.smaller-generating-sets-of-an
+- grp.permutations.centraliser-of-an-in-sn
+- tech.conjugate-by-relabelling
+- tech.check-on-generators
+requires:
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: A cycle of length 3 is even, so the cycles (1 2 i) and their images lie in A_n.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: A permutation moving at most four points has cycles of length at most 4, so its order is not 5.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The products of the images have the same orders, 2 and 5, as the products of the cycles (1 2 i).
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Computes the conjugate of (1 2 i) by the permutation built from the images.
+- atom: grp.permutations.smaller-generating-sets-of-an
+  capability: apply
+  reason: The cycles (1 2 i) generate A_n, so agreement on them is agreement on A_n.
+- atom: grp.permutations.centraliser-of-an-in-sn
+  capability: apply
+  reason: For n at least 4 only the identity commutes with all of A_n; this extends the agreement from A_n to S_n and gives uniqueness.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A_n is normal in S_n, so a conjugate of an element of A_n is again fixed by the automorphism that fixes A_n pointwise.
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: Step 3 computes the conjugate of each $(1\,2\,i)$ by applying $\sigma$ to its three entries ([[tech.conjugate-by-relabelling]]); $\sigma$ is chosen so that the result is the given image.
+- atom: tech.check-on-generators
+  citation: Step 4 proves that two homomorphisms agree on $A_n$ by checking them on the generators $(1\,2\,i)$ ([[tech.check-on-generators]]).
+steps:
+- id: order-detects-overlap
+  output: if a product of two 3-cycles has order 2, they are (a b e) and (a b f) with e different from f
+- id: common-pair
+  output: the images of the cycles (1 2 i) are (a b e_i) with one common ordered pair a, b and different points e_i
+  after:
+  - order-detects-overlap
+- id: relabel
+  output: a permutation s with s (1 2 i) s^-1 equal to the image of (1 2 i) for every i
+  technique: tech.conjugate-by-relabelling
+  after:
+  - common-pair
+- id: generators
+  output: the automorphism equals conjugation by s on A_n
+  technique: tech.check-on-generators
+  after:
+  - relabel
+- id: extend
+  output: for G = S_n with n at least 4, the automorphism equals conjugation by s on S_n
+  after:
+  - generators
+prerequisite_assessment:
+  assessor: Fable

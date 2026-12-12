@@ -899,10 +899,13 @@
     ]
   },
   "grp.linear.odd-orthogonal-groups-split": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "O(n) is the direct product of SO(n) and {I, -I} iff n is odd; the centre of O(n) is {I, -I}; the centre of SO(n) is trivial for n odd"
+    "description": "O(n) is the direct product of SO(n) and {I, -I} iff n is odd; the centre of O(n) is {I, -I}; the centre of SO(n) is trivial for n odd",
+    "successors": [
+      "grp.linear.odd-orthogonal-groups-split"
+    ]
   },
   "grp.actions.regular-is-the-group-itself": {
     "state": "resolved",
@@ -1323,16 +1326,25 @@
     "plan": "migration/source/groups/zoo/plan.yaml"
   },
   "grp.linear.euler-rotation-theorem": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "every element of SO(3) fixes a non-zero vector, and acts on the plane perpendicular to it as a rotation by an angle t with trace 1 + 2 cos t"
+    "description": "every element of SO(3) fixes a non-zero vector, and acts on the plane perpendicular to it as a rotation by an angle t with trace 1 + 2 cos t",
+    "successors": [
+      "grp.linear.euler-rotation-theorem",
+      "grp.linear.rotation-about-a-fixed-unit-vector",
+      "grp.linear.fixed-vectors-of-orthogonal-matrices"
+    ]
   },
   "grp.linear.reflections-generate-orthogonal-groups": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "every element of O(n) is a product of at most n reflections in hyperplanes; elements of SO(3) are products of two reflections"
+    "description": "every element of O(n) is a product of at most n reflections in hyperplanes; elements of SO(3) are products of two reflections",
+    "successors": [
+      "grp.linear.reflections-generate-orthogonal-groups",
+      "grp.linear.reflection-in-a-hyperplane"
+    ]
   },
   "grp.linear.su2-covers-so3": {
     "state": "planned",

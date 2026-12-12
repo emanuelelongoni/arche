@@ -1,0 +1,23 @@
+id: grp.linear.false-special-orthogonal-matrices-fix-a-vector.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  Let $n$ be even. The matrix $-I$ satisfies $(-I)^{\mathsf T}(-I) = I$ and $\det(-I) = (-1)^n = 1$, so $-I \in SO(n)$. If $-x = x$ then $2x = 0$ and $x = 0$. So $-I$ fixes no non-zero vector, and the claim fails for every even $n$.
+
+  *Elements other than $-I$.* For $n = 2$ the quarter turn $J = \mathrm{Rot}(\pi/2) = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ sends $(x_1, x_2)$ to $(-x_2, x_1)$, which equals $(x_1, x_2)$ only for $x = 0$. For $n = 4$ the block matrix $\begin{pmatrix} J & 0 \\ 0 & J \end{pmatrix}$, a quarter turn in each of two perpendicular planes, lies in $SO(4)$ and fixes only $0$ for the same reason; it is neither $I$ nor $-I$.
+
+  *The step that fails.* For $A \in SO(n)$ the identity $A^{\mathsf T}(A - I) = (I - A)^{\mathsf T}$ gives $\det(A - I) = (-1)^n \det(A - I)$. For $n$ odd this forces $\det(A - I) = 0$ ([[grp.linear.fixed-vectors-of-orthogonal-matrices]]); for $n$ even it says nothing. So the claim is true exactly for the odd $n$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 667
+  last: 667
+refutes: grp.linear.false-special-orthogonal-matrices-fix-a-vector
+references:
+- grp.linear.fixed-vectors-of-orthogonal-matrices
+requires:
+- atom: grp.linear.fixed-vectors-of-orthogonal-matrices
+  capability: apply
+  reason: Part 1 shows that the claim does hold in every odd dimension, so the even dimensions are exactly where it fails.
+prerequisite_assessment:
+  assessor: Fable

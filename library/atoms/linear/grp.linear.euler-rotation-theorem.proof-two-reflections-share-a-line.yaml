@@ -1,0 +1,49 @@
+id: grp.linear.euler-rotation-theorem.proof-two-reflections-share-a-line
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* An element of $SO(3)$ is a product of two reflections. Two planes through $0$ in $\mathbb{R}^3$ have a line in common, and both reflections fix it.
+
+  *Part 1.* By part 4 of [[grp.linear.reflections-generate-orthogonal-groups]], $A = s_a s_b$ for non-zero vectors $a, b \in \mathbb{R}^3$. The linear map $\mathbb{R}^3 \to \mathbb{R}^2$, $x \mapsto (x \cdot a,\; x \cdot b)$, has image of dimension at most $2$, so by [[grp.linear.rank-nullity]] its kernel $a^\perp \cap b^\perp$ has dimension at least $1$. Take a non-zero $x$ in it. Then $s_b(x) = x$ and $s_a(x) = x$ (part 1 of [[grp.linear.reflection-in-a-hyperplane]]), so $Ax = x$. Put $u = x/|x|$.
+
+  *Parts 2 to 4.* Apply [[grp.linear.rotation-about-a-fixed-unit-vector]] to $A$ and $u$: its part 1 is part 2 here, its part 3 gives the trace, and its parts 2, 4 and 5 give part 4. For part 3, if $\operatorname{tr} A = 3$ then $\cos t = 1$, so $t \in 2\pi\mathbb{Z}$, $A$ fixes $u$, $v$ and $w$, and $A = I$. $\blacksquare$
+
+  *No circle.* The theorem on reflections is proved by induction on the codimension of the fixed space and by the determinant; it does not use the present theorem.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 660
+  last: 660
+proves: grp.linear.euler-rotation-theorem
+scope_review: reconciled
+references:
+- grp.linear.rank-nullity
+- grp.linear.reflection-in-a-hyperplane
+- grp.linear.reflections-generate-orthogonal-groups
+- grp.linear.rotation-about-a-fixed-unit-vector
+steps:
+- id: two-mirrors
+  output: A is a product of two reflections, in the planes perpendicular to a and to b.
+- id: common-line
+  output: The two planes have a non-zero vector in common, which both reflections fix; so A fixes a unit vector u.
+  after:
+  - two-mirrors
+- id: normal-form
+  output: In a positive orthonormal basis beginning with u, A is the rotation by t of the plane perpendicular to u; the trace, the axis and the angle follow.
+  after:
+  - common-line
+requires:
+- atom: grp.linear.reflections-generate-orthogonal-groups
+  capability: apply
+  reason: Part 4 writes every element of SO(3) as a product of two reflections.
+- atom: grp.linear.reflection-in-a-hyperplane
+  capability: apply
+  reason: Part 1 says that a reflection fixes every vector of its hyperplane, so both reflections fix the common vector.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Two planes through 0 in a space of dimension 3 are the kernel of a linear map to R^2, which has dimension at least 1.
+- atom: grp.linear.rotation-about-a-fixed-unit-vector
+  capability: apply
+  reason: Once a fixed unit vector is found, that proposition gives the rotation of the perpendicular plane, the trace formula and the uniqueness of the axis and the angle.
+prerequisite_assessment:
+  assessor: Fable

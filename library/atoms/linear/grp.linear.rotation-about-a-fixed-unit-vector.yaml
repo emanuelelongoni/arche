@@ -1,0 +1,40 @@
+id: grp.linear.rotation-about-a-fixed-unit-vector
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Proposition (an element of $SO(3)$ with a fixed unit vector is a rotation about it).** Let $A \in SO(3)$ and let $u \in \mathbb{R}^3$ be a unit vector with $Au = u$. Call an orthonormal basis $(u, v, w)$ of $\mathbb{R}^3$ *positive* if the matrix $P$ with columns $u, v, w$ has determinant $1$. Positive bases beginning with $u$ exist: take an orthonormal basis $v, w$ of the plane $u^\perp$ and exchange $v$ and $w$ if the determinant is $-1$.
+
+  1. For every positive orthonormal basis $(u, v, w)$ there is a real number $t$ with
+
+     $$Av = \cos t\; v + \sin t\; w, \qquad Aw = -\sin t\; v + \cos t\; w, \qquad\text{that is,}\qquad P^{-1} A P = \begin{pmatrix} 1 & 0 \\ 0 & \mathrm{Rot}(t) \end{pmatrix},$$
+
+     where $\mathrm{Rot}(t) = \begin{pmatrix} \cos t & -\sin t \\ \sin t & \cos t \end{pmatrix}$. So $A$ maps the plane $u^\perp$ to itself and acts on it as the rotation by $t$.
+  2. The number $t$ is determined up to a multiple of $2\pi$ by $A$ and $u$: it is the same for all positive orthonormal bases beginning with $u$.
+  3. $\operatorname{tr} A = 1 + 2\cos t$.
+  4. If $A \ne I$, then $t \notin 2\pi\mathbb{Z}$ and the vectors fixed by $A$ are exactly the multiples of $u$.
+  5. $A$ also fixes the unit vector $-u$, and $(-u, w, v)$ is a positive orthonormal basis; for it the number in part 1 is $-t$.
+
+  So $A$ determines $\cos t$, and when $A \ne I$ it determines the pair $(u, t)$ up to replacing it by $(-u, -t)$, with $t$ taken modulo $2\pi$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 653
+  last: 653
+references: []
+requires:
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The statement is about an element of the special orthogonal group in dimension 3 and uses orthonormal bases.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: read
+  reason: The conclusion is expressed with the rotation of the plane by an angle t.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/EulerRotation.lean
+  declaration: Arche.Lessons.Linear.EulerRotation.rotation
+  scope: >-
+    Parts 1 to 5 for a real 3 by 3 matrix A in SO(3) and a vector u with u . u = 1 and Au = u, collected in the proposition RotationFacts. A positive orthonormal basis beginning with u is a matrix P in SO(3) with first column u; such a P exists; for every such P, AP = P rot(t) and the two displayed equations hold for one t that does not depend on P, any other angle for the same P differs from t by a multiple of 2 pi, and the basis (-u, w, v) has angle -t; tr A = 1 + 2 cos t; for A != I, t is not a multiple of 2 pi, the fixed vectors are the multiples of u and the fixed unit vectors are u and -u. The formal proof classifies the block through Mathlib's description of SO(2) and the complex argument where the written proof uses the classification of plane isometries.
+evidence_assessment:
+  value: certified
+  assessor: Astra

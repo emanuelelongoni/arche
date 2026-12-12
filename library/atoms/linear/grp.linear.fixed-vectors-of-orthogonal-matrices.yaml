@@ -1,0 +1,32 @@
+id: grp.linear.fixed-vectors-of-orthogonal-matrices
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Proposition (when an orthogonal matrix has the eigenvalue $1$ or $-1$).** Let $n \ge 1$ and $A \in O(n)$.
+
+  1. If $n$ is odd and $\det A = 1$, there is a non-zero $x \in \mathbb{R}^n$ with $Ax = x$.
+  2. If $\det A = -1$, there is a non-zero $x \in \mathbb{R}^n$ with $Ax = -x$.
+  3. If $n$ is even and $\det A = -1$, there is also a non-zero $x \in \mathbb{R}^n$ with $Ax = x$.
+
+  The case left out is $n$ even and $\det A = 1$. There neither conclusion need hold: a quarter turn of the plane has no real eigenvalue ([[grp.linear.false-special-orthogonal-matrices-fix-a-vector]]).
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 658
+  last: 658
+references:
+- grp.linear.false-special-orthogonal-matrices-fix-a-vector
+requires:
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The statement is about the matrices of the orthogonal group and their determinants.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/EulerRotation.lean
+  declaration: Arche.Lessons.Linear.EulerRotation.fixedVectors
+  scope: >-
+    For a real orthogonal matrix A indexed by Fin n, the three implications of the statement with the same hypotheses on the parity of n and on det A, each giving a non-zero vector x with Ax = x or Ax = -x. The formal proof is the determinant argument of the written proof. It also allows n = 0, where the hypotheses cannot hold.
+evidence_assessment:
+  value: certified
+  assessor: Astra

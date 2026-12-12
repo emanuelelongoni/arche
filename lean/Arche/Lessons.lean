@@ -12,6 +12,7 @@ import Arche.Lessons.Cosets.NormalSubgroups
 import Arche.Lessons.Cosets.Poincare
 import Arche.Lessons.Cosets.QuotientByCentre
 import Arche.Lessons.Cosets.QuotientGroup
+import Arche.Lessons.Cosets.Statements.AbelianAllNormal
 import Arche.Lessons.Cosets.Statements.CentralQuotientNotPrime
 import Arche.Lessons.Cosets.Statements.CentraliserIsSubgroup
 import Arche.Lessons.Cosets.Statements.CentraliserNormalInNormaliser
@@ -52,7 +53,11 @@ import Arche.Lessons.Cosets.Statements.MaximalAbelianSelfCentralising
 import Arche.Lessons.Cosets.Statements.ModularIdentityForPermutingSubgroups
 import Arche.Lessons.Cosets.Statements.NormalClosure
 import Arche.Lessons.Cosets.Statements.NormalCoprimeIndexUnique
+import Arche.Lessons.Cosets.Statements.NormalSubgroupEquivalences
+import Arche.Lessons.Cosets.Statements.NormalUnionOfClasses
+import Arche.Lessons.Cosets.Statements.NormaliserUniversalProperty
 import Arche.Lessons.Cosets.Statements.NormalisingProduct
+import Arche.Lessons.Cosets.Statements.NormalityOnGenerators
 import Arche.Lessons.Cosets.Statements.OrderInQuotient
 import Arche.Lessons.Cosets.Statements.PeriodicOutsideCentre
 import Arche.Lessons.Cosets.Statements.Poincare

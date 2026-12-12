@@ -140,6 +140,10 @@ import Arche.Lessons.Permutations.SmallIndexInS4
 import Arche.Lessons.Permutations.SubgroupOrdersOfSn
 import Arche.Lessons.Permutations.SymmetricNormal
 import Arche.Lessons.Permutations.TransitiveThreeCycles
+import Arche.Lessons.Products.CentralProductAmalgam
+import Arche.Lessons.Products.CentralProductD4C4
+import Arche.Lessons.Products.CentralProductD4D4
+import Arche.Lessons.Products.CentralProductInvolutions
 import Arche.Lessons.Products.ChineseRemainder
 import Arche.Lessons.Products.ComplementsAndSplitting
 import Arche.Lessons.Products.DirectProduct

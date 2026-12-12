@@ -1,0 +1,34 @@
+id: grp.pgroups.order-16-without-element-of-order-8
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (the non-abelian groups of order 16 with no element of order 8).** Let $G$ be a non-abelian group of order $16$ in which no element has order $8$. Then $G$ is isomorphic to exactly one of the five groups
+
+  $$C_4 \rtimes C_4, \qquad (C_4 \times C_2) \rtimes C_2, \qquad C_2 \times D_4, \qquad C_2 \times Q_8, \qquad C_4 \circ D_4,$$
+
+  in the models (b) to (e) of [[grp.pgroups.order-16-invariants]]. Conversely, each of these five is a non-abelian group of order $16$ with no element of order $8$.
+
+  A group of order $16$ has no element of order $8$ and none of order $16$ exactly when $g^4 = e$ for all $g$, since the order of an element divides $16$ ([[grp.cosets.lagrange]]). The non-abelian groups of order $16$ that do have an element of order $8$ are the four of [[grp.pgroups.cyclic-maximal-subgroup]]; the two results together are assembled in [[grp.pgroups.order-16-list]].
+source:
+  path: library/migration/source/blueprint/grp.pgroups.yaml
+  first: 660
+  last: 660
+references:
+- grp.cosets.lagrange
+- grp.pgroups.cyclic-maximal-subgroup
+- grp.pgroups.order-16-invariants
+- grp.pgroups.order-16-list
+requires:
+- atom: grp.pgroups.order-16-invariants
+  capability: read
+  reason: Defines the five models by their product rules.
+prerequisite_assessment:
+  assessor: Fable
+evidence_assessment:
+  value: certified
+  assessor: Astra
+lean:
+  path: lean/Arche/Lessons/PGroups/Order16WithoutElementOfOrder8.lean
+  declaration: Arche.Lessons.PGroups.Order16WithoutElementOfOrder8.order16WithoutElementOfOrder8
+  scope: For a finite group G with Nat.card G = 16 that is not commutative and has no element of order 8, proves that exactly one of the model labels of exponent 4 admits a group isomorphism with G; the lemma fiveLabels shows that these labels are the five models (b) to (e) of Order16Models.lean. Also proves the converse, that each of the five models has 16 elements, is not commutative and has no element of order 8. No hypothesis on subgroups or actions is assumed. The remark on the groups with an element of order 8 is outside this declaration.

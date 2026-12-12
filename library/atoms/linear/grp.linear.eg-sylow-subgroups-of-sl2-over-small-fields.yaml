@@ -1,0 +1,46 @@
+id: grp.linear.eg-sylow-subgroups-of-sl2-over-small-fields
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the Sylow subgroups of $SL_2(\mathbb{F}_q)$ for small $q$).** Each row applies [[grp.linear.sylow-subgroups-of-sl2]] to $G = SL_2(\mathbb{F}_q)$, of order $q(q-1)(q+1)$. For $q$ odd, $2^n$ is the largest power of $2$ dividing $q^2 - 1$.
+
+  | $q$ | $\lvert G \rvert$ | Sylow $p$-subgroup | number of them | odd primes $r \ne p$ | Sylow $2$-subgroup of $G$ ($q$ odd) | Sylow $2$-subgroup of $PSL_2(\mathbb{F}_q)$ |
+  |---|---|---|---|---|---|---|
+  | $2$ | $6 = 2 \cdot 3$ | $C_2$ | $3$ | $C_3$, from $q + 1$ | | $C_2$ |
+  | $3$ | $24 = 2^3 \cdot 3$ | $C_3$ | $4$ | none | $Q_8$ | $V_4$ |
+  | $4$ | $60 = 2^2 \cdot 3 \cdot 5$ | $C_2^2$ | $5$ | $C_3$, from $q - 1$; $C_5$, from $q + 1$ | | $C_2^2$ |
+  | $5$ | $120 = 2^3 \cdot 3 \cdot 5$ | $C_5$ | $6$ | $C_3$, from $q + 1$ | $Q_8$ | $V_4$ |
+  | $7$ | $336 = 2^4 \cdot 3 \cdot 7$ | $C_7$ | $8$ | $C_3$, from $q - 1$ | $Q_{16}$ | $D_4$ |
+  | $8$ | $504 = 2^3 \cdot 3^2 \cdot 7$ | $C_2^3$ | $9$ | $C_9$, from $q + 1$; $C_7$, from $q - 1$ | | $C_2^3$ |
+  | $9$ | $720 = 2^4 \cdot 3^2 \cdot 5$ | $C_3^2$ | $10$ | $C_5$, from $q + 1$ | $Q_{16}$ | $D_4$ |
+  | $17$ | $4896 = 2^5 \cdot 3^2 \cdot 17$ | $C_{17}$ | $18$ | $C_9$, from $q + 1$ | $Q_{32}$ | $D_8$ |
+
+  For even $q$ the last column repeats the Sylow $p$-subgroup, because $p = 2$ and $PSL_2(\mathbb{F}_q) = G$.
+
+  *Boundary cases.*
+
+  - *$q = 3$ and $q = 5$:* $n = 3$, the least possible value, and the Sylow $2$-subgroups of $PSL_2$ are Klein four-groups and not dihedral groups of a polygon. This agrees with $PSL_2(\mathbb{F}_3) \cong A_4$ and $PSL_2(\mathbb{F}_5) \cong A_5$ ([[grp.linear.psl2-f5-is-a5]]), whose Sylow $2$-subgroups are Klein four-groups. For $q = 3$ the Sylow $2$-subgroup $Q_8$ is normal ([[grp.zoo.sl2-f3-unique-quaternion-sylow]]); for $q = 5$ it is not.
+  - *$q = 7$ and $q = 9$:* the first cases with $n = 4$. The Sylow $2$-subgroups of $PSL_2(\mathbb{F}_7)$, of order $168$, and of $PSL_2(\mathbb{F}_9) \cong A_6$ ([[grp.linear.psl2-f9-is-a6]]) are dihedral of order $8$.
+  - *$q = 8$ and $q = 9$:* an order divisible by $9$ in two ways. For $q = 8$ the prime $3$ is not $p$ and the Sylow $3$-subgroup is cyclic of order $9$. For $q = 9$ the prime $3$ is $p$ and the Sylow $3$-subgroup is $U \cong C_3 \times C_3$, which is not cyclic.
+  - *$q = 4$:* the Sylow $3$-subgroup of $SL_2(\mathbb{F}_4)$ is cyclic of order $3$, while that of $GL_2(\mathbb{F}_4)$ is $C_3 \times C_3$ ([[grp.linear.false-odd-sylow-of-gl2-cyclic]]).
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 494
+  last: 494
+references:
+- grp.linear.false-odd-sylow-of-gl2-cyclic
+- grp.linear.psl2-f5-is-a5
+- grp.linear.psl2-f9-is-a6
+- grp.linear.sylow-subgroups-of-sl2
+- grp.zoo.sl2-f3-unique-quaternion-sylow
+requires:
+- atom: grp.linear.sylow-subgroups-of-sl2
+  capability: apply
+  reason: Each row of the table is the theorem evaluated at one value of q.
+relations:
+- relation: illuminates
+  target: grp.linear.sylow-subgroups-of-sl2
+  reason: The Sylow subgroups for eight small fields, including the least quaternion order, the first dihedral quotients, and a pair of fields where a Sylow 3-subgroup of order 9 is cyclic in one and elementary abelian in the other.
+prerequisite_assessment:
+  assessor: Fable

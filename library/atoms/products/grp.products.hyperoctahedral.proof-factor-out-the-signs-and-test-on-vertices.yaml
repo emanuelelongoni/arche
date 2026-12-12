@@ -9,7 +9,7 @@ body: |-
 
   *Notation.* $e_1, \dots, e_n$ are the standard basis vectors, so $g e_j$ is the $j$-th column of a matrix $g$. For $d \in D$ write $d_1, \dots, d_n$ for its diagonal entries, so $d e_i = d_i e_i$. For $\sigma \in S_n$ and $d \in D$ write $\sigma \cdot d$ for the diagonal matrix whose $i$-th entry is $d_{\sigma^{-1}(i)}$.
 
-  **Step 1 (factorisation: every $g \in B_n$ is $d P_\sigma$ for exactly one pair).** Let $g \in B_n$. Column $j$ has exactly one non-zero entry; let $\sigma(j)$ be its row and $\varepsilon_j = \pm 1$ its value, so $g e_j = \varepsilon_j e_{\sigma(j)}$. The map $\sigma$ is injective, because a row contains only one non-zero entry, so two columns cannot have their non-zero entries in the same row. An injective map of $\lbrace 1, \dots, n \rbrace$ to itself is a permutation. Let $d$ be the diagonal matrix with $d_{\sigma(j)} = \varepsilon_j$. Then $d P_\sigma e_j = d e_{\sigma(j)} = \varepsilon_j e_{\sigma(j)} = g e_j$ for every $j$, so $g = d P_\sigma$. Conversely, for any $d \in D$ and $\sigma \in S_n$ the matrix $d P_\sigma$ has $j$-th column $d_{\sigma(j)} e_{\sigma(j)}$; its only non-zero entry in column $j$ is $\pm 1$ in row $\sigma(j)$, and since $\sigma$ is a bijection each row is used once. So $d P_\sigma \in B_n$. The pair is determined by the matrix: $\sigma(j)$ is the row of the non-zero entry of column $j$, and $d_{\sigma(j)}$ is that entry.
+  **Step 1 (factorisation: every $g \in B_n$ is $d P_\sigma$ for exactly one pair).** Let $g \in B_n$. Column $j$ has exactly one non-zero entry; let $\sigma(j)$ be its row and $\varepsilon_j = \pm 1$ its value, so $g e_j = \varepsilon_j e_{\sigma(j)}$. The map $\sigma$ is injective, because a row contains only one non-zero entry, so two columns cannot have their non-zero entries in the same row. An injective map of the finite set $\lbrace 1, \dots, n \rbrace$ to itself is a permutation ([[grp.order.finite-injective-iff-surjective]]). Let $d$ be the diagonal matrix with $d_{\sigma(j)} = \varepsilon_j$. Then $d P_\sigma e_j = d e_{\sigma(j)} = \varepsilon_j e_{\sigma(j)} = g e_j$ for every $j$, so $g = d P_\sigma$. Conversely, for any $d \in D$ and $\sigma \in S_n$ the matrix $d P_\sigma$ has $j$-th column $d_{\sigma(j)} e_{\sigma(j)}$; its only non-zero entry in column $j$ is $\pm 1$ in row $\sigma(j)$, and since $\sigma$ is a bijection each row is used once. So $d P_\sigma \in B_n$. The pair is determined by the matrix: $\sigma(j)$ is the row of the non-zero entry of column $j$, and $d_{\sigma(j)}$ is that entry.
 
   **Step 2 (the multiplication rule).** By part 2 of [[grp.linear.permutation-matrices-and-inversions]], $P_\sigma\, d\, P_\sigma^{-1} = \sigma \cdot d$ for $d \in D$. Hence, using $P_\sigma P_{\sigma'} = P_{\sigma\sigma'}$ (part 1 of the same lemma),
 
@@ -21,7 +21,7 @@ body: |-
 
   $$\Psi(f, \sigma)\,\Psi(f', \sigma') = \operatorname{diag}\bigl(f \cdot (\sigma \cdot f')\bigr)\, P_{\sigma\sigma'} = \Psi\bigl((f, \sigma)(f', \sigma')\bigr) .$$
 
-  The wreath product is a group, and $\Psi$ is a bijection from it to $B_n$ that carries its product to the matrix product. So $B_n$ is closed under products and inverses and contains $\Psi(1, e) = I$: it is a group of invertible matrices and $\Psi$ is an isomorphism. Counting pairs, $|B_n| = 2^n\, n!$.
+  The wreath product is a group, being a semidirect product ([[grp.products.semidirect-product-is-a-group]]), and $\Psi$ is a bijection from it to $B_n$ that carries its product to the matrix product. So $B_n$ is closed under products and contains $\Psi(1, e) = I$. It is closed under inverses: for $a$ in the wreath product, $\Psi(a)\Psi(a^{-1}) = \Psi(a a^{-1}) = \Psi(1, e) = I$, so $\Psi(a)$ is invertible with inverse $\Psi(a^{-1}) \in B_n$. Hence $B_n$ is a group of invertible matrices and $\Psi$ is an isomorphism. Counting pairs, with $2^n$ functions $f$ and $n!$ permutations $\sigma$ ([[grp.permutations.order-of-sn]]), $|B_n| = 2^n\, n!$.
 
   *$B_n \le O(n)$.* The columns of $g = dP_\sigma$ are the vectors $\pm e_{\sigma(j)}$, which have length $1$ and are perpendicular to one another. So $g^{\mathsf T} g = I$.
 
@@ -39,7 +39,7 @@ body: |-
 
   which, the entries being $0$ or $\pm 1$, is the number of non-zero entries in row $i$. But $gv \in V$, so this coordinate is $1$ or $-1$. A number of entries is not negative, so it is $1$: row $i$ has exactly one non-zero entry, equal to $\pm 1$.
 
-  *Every column has exactly one non-zero entry.* There are $n$ non-zero entries in all, one in each row. No column is zero: if $g e_j = 0$, then $g u = g u'$ for the two different vertices $u, u'$ above, so $g$ would not be injective on the finite set $V$ and could not map $V$ onto $V$. So each of the $n$ columns contains at least one of the $n$ non-zero entries, hence exactly one. Therefore $g \in B_n$.
+  *Every column has exactly one non-zero entry.* There are $n$ non-zero entries in all, one in each row. No column is zero: if $g e_j = 0$, then $g u = g u'$ for the two different vertices $u, u'$ above, so $g$ would not be injective on the finite set $V$, and a map of a finite set to itself that is not injective is not surjective ([[grp.order.finite-injective-iff-surjective]]); so $g$ could not map $V$ onto $V$. So each of the $n$ columns contains at least one of the $n$ non-zero entries, hence exactly one. Therefore $g \in B_n$.
 
   **Step 6 (part 3, (b) implies (c)).** Let $g(Q) = Q$. *$g$ is invertible:* $Q$ contains $e_1, \dots, e_n$, so the image of $g$ contains $Q$ and hence a basis; a square matrix whose image is all of $\mathbb{R}^n$ is invertible. Then $g^{-1}(Q) = Q$ as well.
 
@@ -59,10 +59,25 @@ scope_review: reconciled
 references:
 - grp.linear.permutation-matrices-and-inversions
 - grp.products.semidirect-decomposition
+- grp.order.finite-injective-iff-surjective
+- grp.products.semidirect-product-is-a-group
+- grp.permutations.order-of-sn
 requires:
 - atom: grp.linear.permutation-matrices-and-inversions
   capability: apply
   reason: Supplies the product rule for permutation matrices and the formula for conjugating a diagonal matrix by a permutation matrix.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: An injective map of a finite set to itself is bijective, used for the permutation of the rows and for the columns in the core step.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: There are n! permutations, which gives the order of the group.
+- atom: grp.products.semidirect-product-is-a-group
+  capability: apply
+  reason: The wreath product is a semidirect product, hence a group, and its group structure is carried to the matrices.
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: The three conditions of an internal semidirect product are checked for the sign matrices and the permutation matrices.
 steps:
 - id: factorisation
   inputs:
@@ -93,3 +108,7 @@ steps:
   output: g is invertible and maps the corners of Q, which are the points of V, onto themselves
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Products/Hyperoctahedral.lean
+  declaration: Arche.Lessons.Products.Hyperoctahedral.factorOutTheSignsAndTestOnVertices
+  scope: All six steps are formalised and follow the prose. Step factorisation uses the unique occupied row of each column and recovers its sign. Step multiplication-rule is slide and multiplicationRule, moving the diagonal matrix past the permutation matrix. Step wreath-isomorphism is pairs, psi, matMul, orderB, orthogonal, inclusion and wreathIsomorphism, for the group structure, orthogonality, the count and the complementary subgroups. Step signed-permutations-preserve-the-cube is signedPermutationsPreserveTheCube with the inclusion for the inverse. Step vertices-force-a-signed-permutation is verticesForceASignedPermutation, with the two vertices differing in one coordinate, the sign vector of a row, and the count of occupied columns; the count is expressed through a surjection between two copies of Fin n. Step cube-forces-vertices is corners and cubeForcesVertices, with the basis in the image, the midpoint criterion, the two opposite perturbations and the inverse linear map.

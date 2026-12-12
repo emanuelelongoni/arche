@@ -107,3 +107,7 @@ steps:
   - action
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Products/IteratedWreathOfCp.lean
+  declaration: Arche.Lessons.Products.IteratedWreathOfCp.compareWithLegendre
+  scope: All six steps are formalised and follow the prose. Step action is action_one and action, the identity and composition laws by induction with the computation at the destination block. Step faithful is faithful, by induction, first killing the shift and then each value of the function. Step order is order_step, which counts pairs through RegularWreathProduct.equivProd, then order, the induction on the exponent through the geometric sum, and quotient for the closed form. Step legendre is factorial_sum, which adds the valuations of the factors, legendre_step, which keeps exactly the multiples of p and removes one factor p from each, and legendre, the induction from b_0 = 0. Step sylow is sylow, using Sylow.ofCard at the full power of p and Sylow.equiv for conjugacy after relabelling the points. Step triangular is triangular, both inclusions by induction with explicit functions of the preceding digits. Mathlib's finished results on iterated wreath products and Legendre's formula are not used.

@@ -47,3 +47,10 @@ relations:
   reason: The iterated wreath product has the order of a Sylow p-subgroup of the symmetric group on p^k points, and its image is the group of triangular maps used there.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Products/IteratedWreathOfCp.lean
+  declaration: Arche.Lessons.Products.IteratedWreathOfCp.iteratedWreathOfCp
+  scope: All four parts for every prime p and k = n + 1 with n a natural number. The cyclic group is Multiplicative (ZMod p), so multiplication stands for addition of digits. W p 0 is that group and each successor is Mathlib's RegularWreathProduct of the preceding group by it, which has the product rule of the statement. Points are functions Fin (n+1) → C with the leading digit first. The conclusion contains both action laws, injectivity of the map to permutations, the isomorphism with the image, the number of points, the order of the group with both forms of the exponent, the exponent of p in the factorial, that the image is a Sylow p-subgroup, an isomorphism of every Sylow p-subgroup of the permutations of Fin (p^(n+1)) with W, and that the image is the set of all digit maps in which each digit is shifted by an arbitrary function of the preceding input digits. The numbering of points by integers in base p and the comparison with the theorem on Sylow subgroups of the symmetric groups are not in the file.
+evidence_assessment:
+  value: certified
+  assessor: Astra

@@ -11,3 +11,15 @@ source:
   last: 210
 references:
 - grp.zoo.pair-diagonals-and-pairings
+requires:
+- atom: grp.zoo.pair-diagonals-and-pairings
+  capability: read
+  reason: Case 1 of the pair describes the 24 rotations of the cube and names its four long diagonals.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The rotations are recorded as permutations of the four diagonals, elements of S₄.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion is that the recording map is an isomorphism.
+prerequisite_assessment:
+  assessor: Fable

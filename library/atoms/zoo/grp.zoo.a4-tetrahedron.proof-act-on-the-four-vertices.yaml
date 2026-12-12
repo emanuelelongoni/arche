@@ -5,17 +5,41 @@ status: draft
 body: |-
   **Proof A of the tetrahedron theorem: count by orbit and stabiliser, then name the image.**
 
-  *Idea.* $T$ moves $v_1$ to every vertex and fixes it by exactly three rotations, so $|T| = 4 \cdot 3 = 12$. The action on the vertices is faithful, so $T$ is a subgroup of order 12 in $S_4$, and there is only one.
+  *Idea.* A map in $T$ is known as soon as we know what it does to the four vertices, so $T$ is a copy of a subgroup of $S_4$. To find which subgroup, count. $T$ moves $v_1$ to each of the four vertices, and exactly three elements of $T$ fix $v_1$, so $|T| = 4 \cdot 3 = 12$. The only subgroup of $S_4$ with $12$ elements is $A_4$.
 
-  *$T$ is a group and $\rho$ is a homomorphism.* The identity is in $T$. A composite of two orthogonal maps of determinant 1 that permute the vertices is again one, and so is the inverse of one. If $g(v_i) = v_{\rho(g)(i)}$ and $h(v_i) = v_{\rho(h)(i)}$, then $gh(v_i) = g(v_{\rho(h)(i)}) = v_{\rho(g)(\rho(h)(i))}$, so $\rho(gh) = \rho(g)\rho(h)$ with permutations composed right to left.
+  *Notation.* The vertices are $v_1 = (1,1,1)$, $v_2 = (1,-1,-1)$, $v_3 = (-1,1,-1)$, $v_4 = (-1,-1,1)$. Write $x \cdot y$ for the dot product. A linear map $g$ is orthogonal when $g(x) \cdot g(y) = x \cdot y$ for all $x, y$; such a map preserves lengths and is injective. Write $D_1, D_2, D_3$ for the maps given by the diagonal matrices with diagonal entries $(1,-1,-1)$, $(-1,1,-1)$, $(-1,-1,1)$, and $C$ for the map $(x, y, z) \mapsto (z, x, y)$. All four are orthogonal: each permutes the coordinates or changes some signs, which does not change a dot product. All four have determinant $1$: for $D_i$ it is the product of the diagonal entries, and the matrix of $C$ is the identity matrix with its columns moved round a cycle of length $3$, which is two exchanges of columns.
 
-  *$\rho$ is injective.* The vectors $v_1, v_2, v_3$ are linearly independent: the determinant of the matrix with rows $v_1, v_2, v_3$ is $4$. A linear map fixing a basis is the identity, so $\rho(g) = e$ forces $g = \mathrm{id}$.
+  The proof has seven steps. Step `stabiliser` is the core step.
 
-  *The orbit of $v_1$.* The half turns about the three coordinate axes are the diagonal matrices with entries $(1, -1, -1)$, $(-1, 1, -1)$, $(-1, -1, 1)$. They are orthogonal of determinant 1, and they send $v_1$ to $v_2$, $v_3$, $v_4$ respectively, while permuting the four vertices (Case 2). So the orbit of $v_1$ is all four vertices.
+  *Step `group`: $T$ is a group and $\rho$ is a homomorphism.* The identity is in $T$. If $g$ and $h$ are orthogonal, have determinant $1$ and permute the vertices, the same holds for $gh$ and for $g^{-1}$. So $T$ is a group. Let $g \in T$. The four vertices are different points, so for each $i$ there is exactly one index $\rho(g)(i)$ with $g(v_i) = v_{\rho(g)(i)}$; and $\rho(g)$ is a permutation of $\lbrace 1,2,3,4 \rbrace$ because $g$ is injective. For $g, h \in T$,
 
-  *The stabiliser of $v_1$.* Let $T_1 = \lbrace g \in T : g(v_1) = v_1 \rbrace$. Each $g \in T_1$ permutes $v_2, v_3, v_4$, and by injectivity of $\rho$ different elements permute them differently; so $T_1$ is isomorphic to a subgroup of the six permutations of three things. It contains the map $(x, y, z) \mapsto (z, x, y)$, which cycles $v_2, v_3, v_4$, so it has an element of order 3. It contains no $g$ that swaps two of $v_2, v_3, v_4$: such a $g$ would fix $v_1$ and the third vertex, say $v_k$, which are linearly independent. Let $n$ be a non-zero vector orthogonal to both. As $g$ is orthogonal and fixes $v_1$ and $v_k$, it maps $n$ to a vector of the same length orthogonal to both, so $g(n) = \pm n$. In the basis $v_1, v_k, n$ the matrix of $g$ is diagonal with entries $1, 1, \pm 1$, and $\det g = 1$ forces $g(n) = n$; then $g$ fixes a basis, so $g = \mathrm{id}$, which swaps nothing. A subgroup of the permutations of three things with an element of order 3 and no transposition has order 3. So $|T_1| = 3$.
+  $$gh(v_i) = g(v_{\rho(h)(i)}) = v_{\rho(g)(\rho(h)(i))},$$
 
-  *Order and image.* By orbit–stabiliser ([[grp.actions.orbit-stabiliser-finite-count]]), $|T| = 4 \cdot 3 = 12$; this is [[tech.compute-order-by-orbit-and-stabiliser]]. So $\rho(T)$ is a subgroup of $S_4$ of order 12, which is $A_4$ by [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]]. The twelve rotations of Case 2 lie in $T$, so they are all of $T$. $\blacksquare$
+  so $\rho(gh) = \rho(g)\rho(h)$, with permutations composed from right to left. This step makes $\rho$ a homomorphism $T \to S_4$; the rest of the proof finds its kernel and its image.
+
+  *Step `injective`: $\rho$ is injective.* The vectors $v_1, v_2, v_3$ form a basis of $\mathbb R^3$: the matrix with rows $v_1, v_2, v_3$ has determinant $1(1+1) - 1(-1-1) + 1(1-1) = 4 \ne 0$. If $\rho(g) = \rho(h)$, the linear maps $g$ and $h$ take the same values on $v_1, v_2, v_3$, so $g = h$. In particular $T$ is finite, with at most $24$ elements.
+
+  *Step `orbit`: the orbit of $v_1$ is all four vertices.* Compute: $D_1$ exchanges $v_1$ with $v_2$ and $v_3$ with $v_4$; $D_2$ exchanges $v_1$ with $v_3$ and $v_2$ with $v_4$; $D_3$ exchanges $v_1$ with $v_4$ and $v_2$ with $v_3$. For instance $D_1(v_3) = (-1,-1,1) = v_4$. So $D_1, D_2, D_3 \in T$, and they send $v_1$ to $v_2, v_3, v_4$. With the identity, every vertex is reached from $v_1$.
+
+  *Step `stabiliser` (the core step): exactly three elements of $T$ fix $v_1$.* Let $T_1 = \lbrace g \in T : g(v_1) = v_1 \rbrace$, the stabiliser of $v_1$. An element of $T_1$ permutes the other three vertices $v_2, v_3, v_4$. There are six permutations of three things, so the question is which of them come from $T_1$. The answer rests on one fact, which is where the determinant enters.
+
+  (a) *Three elements.* $C(v_1) = v_1$, $C(v_2) = (-1,1,-1) = v_3$, $C(v_3) = (-1,-1,1) = v_4$ and $C(v_4) = (1,-1,-1) = v_2$. So $C \in T_1$, and $e$, $C$, $C^2$ are three different elements of $T_1$: they send $v_2$ to $v_2$, $v_3$, $v_4$.
+
+  (b) *An element of $T$ that fixes $v_1$ and one more vertex is the identity.* Let $g \in T$ with $g(v_1) = v_1$ and $g(v_k) = v_k$, where $k$ is $2$, $3$ or $4$. The vectors $v_1$ and $v_k$ are linearly independent, since neither is a multiple of the other. So the vectors orthogonal to both form a line through $O$; let $n \ne 0$ be one of them. As $g$ is orthogonal, $g(n) \cdot v_1 = g(n) \cdot g(v_1) = n \cdot v_1 = 0$, and in the same way $g(n) \cdot v_k = 0$. So $g(n)$ lies on that line: $g(n) = cn$ for a number $c$. Since $g$ preserves lengths, $c = 1$ or $c = -1$. Now $v_1, v_k, n$ form a basis, and in this basis the matrix of $g$ is diagonal with entries $1, 1, c$. The determinant of a linear map can be computed in any basis, so $\det g = c$. But $\det g = 1$. So $c = 1$, and $g$ fixes every vector of a basis: $g$ is the identity.
+
+  If $c = -1$ were allowed, $g$ would be the reflection in the plane through $O$, $v_1$ and $v_k$, which exchanges the other two vertices. That reflection is an orthogonal map permuting the vertices; only its determinant keeps it out of $T$.
+
+  (c) *No more than three.* Let $g, h \in T_1$ with $g(v_2) = h(v_2)$. Then $h^{-1}g \in T$ fixes $v_1$ and $v_2$, so $h^{-1}g = e$ by (b), that is, $g = h$. So an element of $T_1$ is determined by where it sends $v_2$, and it sends $v_2$ to one of $v_2, v_3, v_4$. Hence $|T_1| \le 3$.
+
+  By (a) and (c), $T_1 = \lbrace e, C, C^2 \rbrace$ and $|T_1| = 3$.
+
+  *Step `order`: $|T| = 12$.* $T$ is a finite group acting on the set of four vertices. By [[grp.actions.orbit-stabiliser-finite-count]], applied to the point $v_1$, the order of $T$ is the size of the orbit of $v_1$ times the order of its stabiliser: $|T| = 4 \cdot 3 = 12$. This way of counting is [[tech.compute-order-by-orbit-and-stabiliser]].
+
+  *Step `image`: the image of $\rho$ is $A_4$.* The image $\rho(T)$ is a subgroup of $S_4$, and it has $12$ elements because $\rho$ is injective. By [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]], $\rho(T) = A_4$. So $\rho$ is an injective homomorphism with image $A_4$, that is, an isomorphism from $T$ onto $A_4$.
+
+  *Step `list`: the twelve rotations.* The twelve maps $D C^k$, with $D \in \lbrace e, D_1, D_2, D_3 \rbrace$ and $k \in \lbrace 0, 1, 2 \rbrace$, lie in $T$, because $T$ is a group containing $C$ and the $D_i$. They are different: $D C^k$ sends $v_1$ to $D(v_1)$, which tells $D$, and then $C^k = D^{-1}(D C^k)$ tells $k$. As $|T| = 12$, they are all of $T$. They are the twelve rotations of Case 2: the identity, the three half turns $D_i$, and the eight elements $D C^k$ with $k \ne 0$. By step `image` and the injectivity of $\rho$, the permutations of these eight are the even permutations other than the identity and the three double transpositions $\rho(D_i)$, that is, the eight 3-cycles. So each of the eight fixes one vertex and moves the other three round a cycle, as a third of a turn about the line through that vertex does. $\blacksquare$
+
+  *Where the hypotheses were used.* That the maps permute the vertices defines $\rho$ (step `group`). That they are linear makes them determined by the vertices (step `injective`). That they are orthogonal and have determinant $1$ is used in part (b) of step `stabiliser`: orthogonality puts $g(n)$ on the line of $n$ with $c = \pm 1$, and the determinant excludes $c = -1$. Without the condition on the determinant the stabiliser of $v_1$ would have six elements and the group twenty-four.
 source:
   path: lessons/groups/zoo/09-alternating-group-a4.md
   first: 383
@@ -36,6 +60,34 @@ annotations:
   - '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]].'
   packaging:
   - Direct.
+steps:
+- id: group
+  output: T is a group, and recording the permutation of the four vertices is a homomorphism ρ from T to S₄.
+- id: injective
+  output: Three of the vertices form a basis, so ρ is injective and T is finite.
+  after:
+  - group
+- id: orbit
+  output: The three half turns about the coordinate axes lie in T and carry v₁ to the other three vertices, so the orbit of v₁ has four points.
+- id: stabiliser
+  output: An element of T fixing v₁ and one more vertex is the identity, because it is orthogonal of determinant 1; so the stabiliser of v₁ is {e, C, C²}, of order 3.
+- id: order
+  output: T has 4 · 3 = 12 elements.
+  technique: tech.compute-order-by-orbit-and-stabiliser
+  after:
+  - injective
+  - orbit
+  - stabiliser
+- id: image
+  output: The image of ρ is a subgroup of order 12 of S₄, so it is A₄, and ρ is an isomorphism from T onto A₄.
+  after:
+  - injective
+  - order
+- id: list
+  output: The twelve products of e, D₁, D₂, D₃ with e, C, C² are different elements of T, so they are all of T.
+  after:
+  - order
+  - image
 requires:
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
@@ -43,3 +95,5 @@ requires:
 - atom: grp.zoo.a4-unique-subgroup-of-order-12-in-s4
   capability: apply
   reason: The image on the vertices has order twelve, which determines it inside S₄.
+prerequisite_assessment:
+  assessor: Fable

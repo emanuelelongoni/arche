@@ -13,3 +13,18 @@ source:
   first: 214
   last: 216
 references: []
+requires:
+- atom: grp.zoo.pair-cycle-types-and-tetrahedron-axes
+  capability: read
+  reason: Case 2 of the pair gives the coordinates of the four vertices and the list of twelve rotations that the theorem refers to.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The theorem says that recording the permutation of the vertices is an injective homomorphism.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The image of the homomorphism is the alternating group of degree 4.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion is that the rotation group is isomorphic to A₄.
+prerequisite_assessment:
+  assessor: Fable

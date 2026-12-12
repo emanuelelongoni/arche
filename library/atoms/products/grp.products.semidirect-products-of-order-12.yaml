@@ -21,7 +21,7 @@ body: |-
 
   Here $D_6$ is the dihedral group of order $12$ ([[grp.zoo.dn]]), $\mathrm{Dic}_3$ is the dicyclic group of order $12$ ([[grp.zoo.dic3]]) and $A_4$ is the alternating group on four points ([[grp.zoo.a4]]). No two of the five are isomorphic ([[grp.classification.order-12-five-distinct]]).
 
-  Every group of order $3$ is isomorphic to $\mathbb{Z}/3$ ([[grp.cosets.prime-order-cyclic]]), every group of order $4$ is isomorphic to $\mathbb{Z}/4$ or to $V_4$ ([[grp.classification.order-4]]), and carrying an action along isomorphisms of the two factors does not change the product up to isomorphism ([[grp.products.semidirect-relabel-factors]]). So every semidirect product of a group of order $3$ by a group of order $4$, and of a group of order $4$ by a group of order $3$, is isomorphic to exactly one of the five groups.
+  Every group of order $3$ is cyclic ([[grp.cosets.prime-order-cyclic]]), hence isomorphic to $\mathbb{Z}/3$ ([[grp.foundations.cyclic-classification]], part 3), every group of order $4$ is isomorphic to $\mathbb{Z}/4$ or to $V_4$ ([[grp.classification.order-4]]), and carrying an action along isomorphisms of the two factors does not change the product up to isomorphism ([[grp.products.semidirect-relabel-factors]]). So every semidirect product of a group of order $3$ by a group of order $4$, and of a group of order $4$ by a group of order $3$, is isomorphic to exactly one of the five groups.
 
   The two abelian groups arise with either factor normal. $D_6$ and $\mathrm{Dic}_3$ arise only with the factor of order $3$ normal, and $A_4$ only with $V_4$ normal. Which of $D_6$ and $\mathrm{Dic}_3$ arises is decided by the acting group, $V_4$ or $\mathbb{Z}/4$, and not by the action: all the non-trivial actions of one acting group give the same group.
 
@@ -35,6 +35,7 @@ references:
 - grp.classification.order-12-five-distinct
 - grp.classification.order-4
 - grp.cosets.prime-order-cyclic
+- grp.foundations.cyclic-classification
 - grp.products.semidirect-product
 - grp.products.semidirect-relabel-factors
 - grp.zoo.a4
@@ -69,8 +70,18 @@ requires:
 - atom: grp.classification.order-12-five-distinct
   capability: read
   reason: The words "exactly one of the five" quote that the five groups are pairwise non-isomorphic.
+- atom: grp.foundations.cyclic-classification
+  capability: read
+  reason: The passage to arbitrary factors identifies a cyclic group of order 3 with Z/3.
 prerequisite_assessment:
   assessor: Fable
+evidence_assessment:
+  value: certified
+  assessor: Astra
+lean:
+  path: lean/Arche/Lessons/Products/SemidirectOrderTwelve.lean
+  declaration: Arche.Lessons.Products.SemidirectOrderTwelve.modelTable
+  scope: Proves the seven rows of the table for the factors Multiplicative (ZMod 3), Multiplicative (ZMod 4) and Multiplicative (ZMod 2) x Multiplicative (ZMod 2). It gives bijective lists of the homomorphisms for the four pairs of factors, with the counts 2, 4, 1, 3; identifies the listed actions as the trivial ones, inversion, the three with kernels of order 2 and the two acting by a three-cycle on the involutions; gives an isomorphism from the semidirect product for each of the ten actions to Multiplicative (ZMod 12), Multiplicative (ZMod 6) x Multiplicative (ZMod 2), DihedralGroup 6, QuaternionGroup 3 (Mathlib's dicyclic group of order 12) or alternatingGroup (Fin 4) as the table says; and proves that no two of these five groups are isomorphic. Not formalised - the descriptions of the automorphism groups in the third column as separate propositions, the passage from these model factors to arbitrary groups of orders 3 and 4, and the identification of Mathlib's five groups with the groups named in the zoo atoms. The formal proof uses explicit coordinate maps and finite checks, not the presentation and internal-decomposition arguments of the prose proof.
 relations:
 - relation: illuminates
   target: grp.classification.order-12

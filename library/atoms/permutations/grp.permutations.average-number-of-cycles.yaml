@@ -19,7 +19,7 @@ body: |-
 
   *Remarks.* The number $n!/k$ is an integer because $k \le n$. The average $1/k$ does not depend on $n$, as long as $n \ge k$: permutations of a million points have on average one fixed point, half a $2$-cycle and a third of a $3$-cycle. The average number of cycles grows very slowly: $H_4 = 25/12$ and $H_{10} = 7381/2520$, which is less than $3$. The table for $n = 4$ is [[grp.permutations.eg-cycle-statistics-of-s4]].
 
-  The statement about fixed points holds for every finite group acting transitively, by [[grp.actions.orbit-counting]]; for $S_n$ with $n \ge 2$ it is worked out in that way in [[grp.actions.eg-symmetric-group-moments]]. The statements about cycles are special to the whole of $S_n$: over $A_n$ the average number of cycles is not $H_n$ ([[grp.permutations.false-average-number-of-cycles-in-an]]). How the cycles are shared among the points is [[grp.permutations.cycle-of-a-point-has-uniform-length]]: a given point lies in a cycle of length $k$ in exactly $(n-1)!$ permutations, for each $k$.
+  The statement about fixed points holds for every finite group acting transitively, by [[grp.actions.orbit-counting]]; for $S_n$ with $n \ge 2$ it is worked out in that way in [[grp.actions.eg-symmetric-group-moments]]. The statements about cycles are special to the whole of $S_n$: over $A_n$ the average number of cycles is in general not $H_n$, for instance for $n = 3$ ([[grp.permutations.false-average-number-of-cycles-in-an]]). How the cycles are shared among the points is [[grp.permutations.cycle-of-a-point-has-uniform-length]]: a given point lies in a cycle of length $k$ in exactly $(n-1)!$ permutations, for each $k$.
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 837
@@ -50,3 +50,10 @@ relations:
   reason: The averages are taken over all of S_n; over A_n the average number of fixed points is still 1 for n at least 3, but the average number of cycles is no longer the harmonic number.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AverageNumberOfCycles.lean
+  declaration: Arche.Lessons.Permutations.AverageNumberOfCycles.averageNumberOfCycles
+  scope: For any finite type with decidable equality and cardinality n at least 1, proves both parts of the statement. For every k from 1 to n, k times the sum of the numbers of cycles of length k is n!. For k = 1 the count is the cardinality of the fixed-point set, and its sum is separately proved equal to n!. For k at least 2 the count is the number of members of cycleFactorsFinset with support of cardinality k. The total cycle count is the sum of these counts over lengths 1 through n, and its sum over all permutations is n! times harmonic n in the rationals. The averages, the numerical remarks and the comparison with A_n are not in the file.
+evidence_assessment:
+  value: certified
+  assessor: Astra

@@ -3,27 +3,55 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  *Idea.* Each of the four kinds of element has a form in which its powers can be written down: a scalar, a diagonal matrix, a scalar plus a matrix of square zero, or an element of a cyclic group of order $q^2 - 1$.
+  **Proof of the theorem on the orders of the elements of $GL_2(\mathbb{F}_q)$: read the orders off the normal forms.**
 
-  For $a \in \mathbb{F}_q^\ast$ the order $|a|$ divides $q - 1$ ([[grp.foundations.order-divides-group-order]]). In particular $p$ does not divide $|a|$, because $p$ divides $q$.
+  *Idea.* The order of $g$ is the least $k \ge 1$ with $g^k = I$, so it can be found whenever the powers of $g$ can be written down. Each of the four kinds of element has a form in which they can: a scalar; a diagonal matrix; a scalar plus a matrix $N$ with $N^2 = 0$, whose powers are given by a binomial formula with only two terms; and an element of a field with $q^2$ elements. The third kind is where the prime $p$ comes in.
 
-  *Case 1.* $(aI)^k = a^k I$, which is $I$ exactly when $a^k = 1$.
+  *Notation.* $q$ is a power of the prime $p$, so $p \cdot 1 = 0$ in $\mathbb{F}_q$, and an integer $k$ is $0$ in $\mathbb{F}_q$ exactly when $p$ divides $k$. $g \in GL_2(\mathbb{F}_q)$ has characteristic polynomial $\chi_g(x) = x^2 - (\operatorname{tr} g)x + \det g$. For $a \in \mathbb{F}_q^\ast$, $|a|$ is the order of $a$ in the group $\mathbb{F}_q^\ast$; so $a^k = 1$ exactly when $|a|$ divides $k$. In the same way $|g|$ is the order of $g$, and $g^k = I$ exactly when $|g|$ divides $k$.
 
-  *Case 2.* The diagonal matrix $d$ with entries $a, b$ is not scalar and has the same characteristic polynomial as $g$, so $g$ is conjugate to $d$ by part 1 of [[grp.zoo.two-by-two-normal-form]] ($a, b \ne 0$ because $ab = \det g$). Conjugate elements have the same order ([[grp.foundations.order-of-conjugate]]). And $d^k$ is the diagonal matrix with entries $a^k, b^k$, which is $I$ exactly when $|a|$ and $|b|$ both divide $k$. So $|g| = \operatorname{lcm}(|a|, |b|)$, and the least common multiple of two divisors of $q - 1$ divides $q - 1$.
+  **Step 1 (orders of scalars).** The group $\mathbb{F}_q^\ast$ has $q - 1$ elements, so $|a|$ divides $q - 1$ for every $a \in \mathbb{F}_q^\ast$ ([[grp.foundations.order-divides-group-order]]). The prime $p$ divides $q$, so it does not divide $q - 1$, and therefore it does not divide $|a|$: the numbers $p$ and $|a|$ are coprime. For the same reason $p$ does not divide $q^2 - 1$.
 
-  *Case 3.* Here $\operatorname{tr} g = 2a$ and $\det g = a^2 \ne 0$. Put $N = g - aI$. Then $N \ne 0$ because $g$ is not scalar, and by [[grp.linear.two-by-two-trace-determinant-identity]]
+  **Step 2 (case 1: $g = aI$).** $(aI)^k = a^k I$, and $a^k I = I$ exactly when $a^k = 1$. So $|g| = |a|$, which divides $q - 1$ by Step 1.
 
-  $$N^2 = g^2 - 2a g + a^2 I = 0 .$$
+  **Step 3 (case 2: $\chi_g = (x - a)(x - b)$ with $a \ne b$).** Comparing coefficients, $\operatorname{tr} g = a + b$ and $\det g = ab$; as $\det g \ne 0$, both $a$ and $b$ are non-zero. Let $d = \begin{pmatrix} a & 0 \\ 0 & b \end{pmatrix}$. It has the same trace and determinant as $g$, and it is not scalar because $a \ne b$. Also $g$ is not scalar: a scalar matrix $cI$ has characteristic polynomial $(x - c)^2$, with only one root. Two non-scalar matrices in $GL_2(\mathbb{F}_q)$ with the same trace and determinant are conjugate (part 1 of [[grp.zoo.two-by-two-normal-form]]), and conjugate elements have the same order ([[grp.foundations.order-of-conjugate]]). So $|g| = |d|$. Now $d^k = \begin{pmatrix} a^k & 0 \\ 0 & b^k \end{pmatrix}$, which is $I$ exactly when $a^k = 1$ and $b^k = 1$, that is, when $|a|$ and $|b|$ both divide $k$, that is, when $\operatorname{lcm}(|a|, |b|)$ divides $k$. Hence $|g| = \operatorname{lcm}(|a|, |b|)$. Both $|a|$ and $|b|$ divide $q - 1$ (Step 1), so their least common multiple divides $q - 1$.
 
-  Since $aI$ and $N$ commute and $N^2 = 0$, the binomial formula gives, for $k \ge 1$,
+  **Step 4 (case 3: a scalar plus a matrix of square zero).** Let $g$ be not scalar with $\chi_g = (x - a)^2 = x^2 - 2ax + a^2$. So $\operatorname{tr} g = 2a$ and $\det g = a^2$; as $\det g \ne 0$, $a \ne 0$. Put
 
-  $$g^k = (aI + N)^k = a^k I + k a^{k-1} N .$$
+  $$N = g - aI, \qquad \text{so that} \qquad g = aI + N .$$
 
-  The matrices $I$ and $N$ are linearly independent: if $N = cI$ then $c^2 = 0$, so $c = 0$ and $N = 0$. So $g^k = I$ exactly when $a^k = 1$ and $k a^{k-1} = 0$ in $\mathbb{F}_q$, that is, when $|a|$ divides $k$ and $p$ divides $k$. As $p$ and $|a|$ are coprime, this happens exactly when $p|a|$ divides $k$. So $|g| = p|a|$. It divides $p(q-1)$; it is divisible by $p$, and $p$ does not divide $q^2 - 1$, so it does not divide $q^2 - 1$.
+  Then $N \ne 0$, because $g$ is not scalar. By [[grp.linear.two-by-two-trace-determinant-identity]], $g^2 - (\operatorname{tr} g)\, g + (\det g)\, I = 0$, which here reads $g^2 - 2ag + a^2 I = 0$. The left side is $(g - aI)^2$, because $g$ commutes with $aI$. So
 
-  *Case 4.* By [[grp.linear.nonsplit-torus-of-gl2]], $g$ lies in its own centraliser $K \setminus \lbrace 0 \rbrace$, a group of order $q^2 - 1$, so $|g|$ divides $q^2 - 1$ ([[grp.foundations.order-divides-group-order]]). Suppose $g^{q-1} = I$. In the field $K$ the polynomial $x^{q-1} - 1$ has at most $q - 1$ roots, and the $q - 1$ non-zero scalars are roots. So $g$ would be scalar, which it is not. Hence $|g|$ does not divide $q - 1$.
+  $$N^2 = 0 .$$
 
-  *The consequence.* The four cases cover every element (a monic quadratic with a root in $\mathbb{F}_q$ splits there), $q - 1$ divides both $q^2 - 1$ and $p(q-1)$, and the orders in cases 3 and 4 divide $p(q-1)$ and $q^2 - 1$. $\blacksquare$
+  **Step 5 (the core step: the powers of $aI + N$, and the order $p\,|a|$).** We claim that for every $k \ge 1$
+
+  $$g^k = (aI + N)^k = a^k I + k a^{k-1} N . \tag{1}$$
+
+  For $k = 1$ this is $g = aI + N$. If (1) holds for $k$, multiply it by $g = aI + N$:
+
+  $$g^{k+1} = (a^k I + k a^{k-1} N)(aI + N) = a^{k+1} I + a^k N + k a^k N + k a^{k-1} N^2 = a^{k+1} I + (k + 1) a^k N ,$$
+
+  where the term with $N^2$ vanishes by Step 4. This is (1) for $k + 1$. (It is the binomial formula for $(aI + N)^k$, which applies because $aI$ and $N$ commute; all terms after the second contain $N^2$.) For instance $g^2 = a^2 I + 2aN$ and $g^3 = a^3 I + 3a^2 N$.
+
+  When is $g^k = I$? By (1), $g^k = I$ means
+
+  $$(a^k - 1)\, I + k a^{k-1} N = 0 . \tag{2}$$
+
+  We show that (2) forces both coefficients to be $0$. Multiply (2) by $N$: since $N^2 = 0$, this leaves $(a^k - 1) N = 0$, and $N \ne 0$, so $a^k - 1 = 0$. Then (2) reads $k a^{k-1} N = 0$, and again $N \ne 0$ gives $k a^{k-1} = 0$ in $\mathbb{F}_q$. As $a \ne 0$, this means $k = 0$ in $\mathbb{F}_q$. Conversely, if $a^k = 1$ and $k = 0$ in $\mathbb{F}_q$, then (2) holds. So
+
+  $$g^k = I \iff a^k = 1 \ \text{ and } \ k \cdot 1 = 0 \text{ in } \mathbb{F}_q \iff |a| \text{ divides } k \ \text{ and } \ p \text{ divides } k .$$
+
+  Since $p$ and $|a|$ are coprime (Step 1), a number is divisible by both exactly when it is divisible by their product. So $g^k = I$ exactly when $p\,|a|$ divides $k$, and therefore
+
+  $$|g| = p\,|a| .$$
+
+  This divides $p(q - 1)$, because $|a|$ divides $q - 1$. It does not divide $q^2 - 1$, because it is divisible by $p$ and $q^2 - 1$ is not (Step 1).
+
+  **Step 6 (case 4: $\chi_g$ has no root in $\mathbb{F}_q$).** By [[grp.linear.nonsplit-torus-of-gl2]], the set $K = \lbrace \alpha I + \beta g \rbrace$ is a field with $q^2$ elements, and $g$ lies in its multiplicative group $K \setminus \lbrace 0 \rbrace$, a group of order $q^2 - 1$. So $|g|$ divides $q^2 - 1$ ([[grp.foundations.order-divides-group-order]]). Suppose that $|g|$ divided $q - 1$. Then $g^{q-1} = I$: $g$ would be a root, in the field $K$, of the polynomial $x^{q-1} - 1$. This polynomial has degree $q - 1$, so it has at most $q - 1$ roots in $K$. The $q - 1$ non-zero scalar matrices $cI$ are roots, since $c^{q-1} = 1$ by Step 1. So they are all the roots, and $g$ would be scalar. But a scalar matrix $cI$ has the eigenvalue $c$, and $g$ has none. Hence $|g|$ does not divide $q - 1$.
+
+  **Step 7 (the consequence).** The four cases cover every $g$. Indeed, if $\chi_g$ has a root $a \in \mathbb{F}_q$, then $\chi_g = (x - a)(x - b)$ with $b = \operatorname{tr} g - a \in \mathbb{F}_q$; if $a \ne b$ this is case 2, and if $a = b$ it is case 1 or case 3 according as $g$ is scalar or not. If $\chi_g$ has no root, it is case 4. In cases 1 and 2 the order divides $q - 1$, which divides both $q^2 - 1$ and $p(q - 1)$. In case 3 it divides $p(q - 1)$ and in case 4 it divides $q^2 - 1$. So the order of every element divides $q^2 - 1$ or $p(q - 1)$. $\blacksquare$
+
+  *Where the hypotheses were used.* The characteristic $p$ enters in Step 5, where the coefficient $k$ of $N$ must vanish in $\mathbb{F}_q$; over a field of characteristic $0$ a matrix $aI + N$ with $a \ne 0$, $N \ne 0$, $N^2 = 0$ has infinite order. Invertibility of $g$ makes the eigenvalues $a, b$ non-zero in Steps 3 and 4, so that their orders $|a|, |b|$ are defined. Finiteness of the field gives $|a| \mid q - 1$ (Step 1) and the field $K$ of order $q^2$ (Step 6). "Not scalar" separates case 3 from case 1, and it is what makes $N \ne 0$.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 502
@@ -59,5 +87,49 @@ requires:
 techniques:
 - atom: tech.classify-matrices-by-canonical-form
   citation: 'The order is read off one canonical form for each kind of characteristic polynomial ([[tech.classify-matrices-by-canonical-form]]): a diagonal matrix in case 2, a scalar plus a matrix of square zero in case 3.'
+steps:
+- id: scalar-orders
+  inputs:
+  - the order of an element divides the order of the group
+  output: the order |a| of a non-zero element a of the field divides q − 1 and is coprime to p, and p does not divide q² − 1
+- id: case-scalar
+  output: a scalar matrix aI has order |a|
+  after:
+  - scalar-orders
+- id: case-two-eigenvalues
+  inputs:
+  - two non-scalar invertible 2 by 2 matrices with the same trace and determinant are conjugate
+  - conjugate elements have the same order
+  output: if χ_g = (x − a)(x − b) with a ≠ b, then g is conjugate to the diagonal matrix with entries a, b, and its order is lcm(|a|, |b|), a divisor of q − 1
+  after:
+  - scalar-orders
+- id: square-zero
+  inputs:
+  - g² − (tr g) g + (det g) I = 0 for a 2 by 2 matrix g
+  output: if g is not scalar and χ_g = (x − a)², then g = aI + N with N ≠ 0 and N² = 0
+- id: power-formula
+  output: 'core step: g^k = a^k I + k a^(k−1) N for k ≥ 1, so g^k = I exactly when a^k = 1 and p divides k, and the order of g is p|a|; it divides p(q − 1) and not q² − 1'
+  after:
+  - scalar-orders
+  - square-zero
+- id: case-no-eigenvalue
+  inputs:
+  - a matrix g without eigenvalue lies in a field K of q² elements made of the matrices α I + β g
+  - the order of an element divides the order of the group
+  - a non-zero polynomial of degree d over a field has at most d roots in that field
+  output: if χ_g has no root, the order of g divides q² − 1 and does not divide q − 1
+  after:
+  - scalar-orders
+- id: consequence
+  output: the four cases cover every element, so every order divides q² − 1 or p(q − 1)
+  after:
+  - case-scalar
+  - case-two-eigenvalues
+  - power-formula
+  - case-no-eigenvalue
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/ElementOrdersInGL2.lean
+  declaration: Arche.Lessons.Linear.ElementOrdersInGL2.elementOrders
+  scope: 'For a finite field F with q elements and characteristic p and g in GL₂(F), by the steps of the atom in order; eigenvalues are units of F and χ_g = (x − a)(x − b) is read as tr g = a + b, det g = ab. Step scalar-orders is scalarOrders and coprime (Mathlib''s orderOf_dvd_natCard for the quoted grp.foundations.order-divides-group-order). Step case-scalar is scalar. Step case-two-eigenvalues is distinct: g and the diagonal matrix are not scalar and have the same trace and determinant, so they are conjugate by TwoByTwoNormalForm.conjugate (part 1 of the quoted grp.zoo.two-by-two-normal-form, proved in that file through the companion matrix), Mathlib''s MulEquiv.orderOf_eq stands for the quoted grp.foundations.order-of-conjugate, and the order of the diagonal matrix is read from its powers. Step square-zero is squareZero, from NonsplitTorus.traceDet. Step power-formula, the core step, is repeated, which uses ConjugacyInGL2.squareZeroPower (the induction g^k = a^k I + k a^(k−1) N) and squareZeroPowerEqOne (multiplying by N to separate the two coefficients), then coprimality for the order p|a|. Step case-no-eigenvalue is rootless: g lies in the centraliser of order q² − 1 from NonsplitTorus, and exhaust (Mathlib''s Polynomial.card_roots'' for the quoted root bound) shows that a root of X^(q−1) − 1 in the field K is scalar. Step consequence is the case split in the final declaration elementOrders, whose structure Orders holds the four cases and the bound. No step is left out.'

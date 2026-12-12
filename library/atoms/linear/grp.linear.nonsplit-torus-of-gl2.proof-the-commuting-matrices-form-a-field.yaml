@@ -3,29 +3,52 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  *Idea.* The matrices $\alpha I + \beta g$ are closed under multiplication because $g^2$ is a combination of $g$ and $I$. Their determinants are values of a quadratic form that vanishes only at the roots of $\chi_g$, and there are none. So they form a field, and the centraliser is its multiplicative group.
+  **Proof that the matrices commuting with a matrix without eigenvalue form a field: the determinant of $\alpha I + \beta g$ is a quadratic form with no zero other than $(0, 0)$.**
 
-  *Part 1.* If $\delta = 0$ then $\chi_g(0) = 0$, and if $g = aI$ then $\chi_g(a) = a^2 - 2a \cdot a + a^2 = 0$. Both are excluded, so $\det g = \delta \ne 0$ and $g$ is not scalar.
+  *Idea.* The set $K$ of matrices $\alpha I + \beta g$ is closed under multiplication, because $g^2$ is again a combination of $g$ and $I$. What makes $K$ a field is that each of its non-zero elements is invertible, and this is where the hypothesis enters: $\det(\alpha I + \beta g)$ is, up to the factor $\beta^2$, a value of the characteristic polynomial of $g$, and that polynomial has no root. Everything else follows from $K$ being a field: its non-zero elements are the centraliser of $g$, and over $\mathbb{F}_q$ they form a cyclic group of order $q^2 - 1$ that moves every non-zero vector to every other.
 
-  $K$ contains $0$ and $I$ and is closed under addition and under multiplication by scalars. By [[grp.linear.two-by-two-trace-determinant-identity]], $g^2 = s g - \delta I$. Hence
+  *Notation.* $F$ is a field, $g$ is a $2 \times 2$ matrix over $F$ with trace $s$ and determinant $\delta$, and $\chi_g(x) = x^2 - sx + \delta$. The hypothesis is that $\chi_g(t) \ne 0$ for every $t \in F$. A matrix is *scalar* if it is $aI$ for some $a \in F$. $K = \lbrace \alpha I + \beta g : \alpha, \beta \in F \rbrace$. For $\alpha, \beta \in F$ write
 
-  $$(\alpha I + \beta g)(\alpha' I + \beta' g) = (\alpha\alpha' - \delta\beta\beta') I + (\alpha\beta' + \alpha'\beta + s\beta\beta') g \in K ,$$
+  $$N(\alpha, \beta) = \alpha^2 + s\alpha\beta + \delta\beta^2 .$$
 
-  and the product is symmetric in the two factors, so $K$ is a commutative ring. Let $k = \alpha I + \beta g \ne 0$. By part 3 of [[grp.zoo.two-by-two-normal-form]], $\det k = \alpha^2 + s\alpha\beta + \delta\beta^2$. If $\beta = 0$ this is $\alpha^2 \ne 0$. If $\beta \ne 0$ it is $\beta^2 \chi_g(-\alpha/\beta)$, which is not $0$ because $\chi_g$ has no root in $F$. So $\det k \ne 0$. Applying [[grp.linear.two-by-two-trace-determinant-identity]] to $k$ gives $k^2 - (\operatorname{tr} k) k + (\det k) I = 0$, so
+  **Step 1 ($g$ is invertible and not scalar).** If $\delta = 0$, then $\chi_g(0) = \delta = 0$, a root. If $g = aI$, then $s = 2a$ and $\delta = a^2$, so $\chi_g(a) = a^2 - 2a \cdot a + a^2 = 0$, a root. The hypothesis excludes both. So $\det g = \delta \ne 0$, which makes $g$ invertible, and $g$ is not scalar.
 
-  $$k^{-1} = (\det k)^{-1}\big( (\operatorname{tr} k) I - k \big) \in K .$$
+  It follows that different pairs give different elements of $K$: if $\alpha I + \beta g = \alpha' I + \beta' g$ with $\beta \ne \beta'$, then $g = \frac{\alpha' - \alpha}{\beta - \beta'} I$ would be scalar; so $\beta = \beta'$, and then $\alpha = \alpha'$. In other words $I$ and $g$ are linearly independent over $F$, and $K$ is a vector space of dimension $2$ over $F$ that contains the scalar matrices $\alpha I$.
 
-  So $K$ is a field. The matrices $I$ and $g$ are linearly independent over $F$ because $g$ is not scalar, so $K$ has dimension $2$ over the scalar matrices.
+  **Step 2 ($K$ is a commutative ring).** $K$ contains $0$ and $I$ and is closed under addition and subtraction. For products, the identity $g^2 = sg - \delta I$ holds for every $2 \times 2$ matrix ([[grp.linear.two-by-two-trace-determinant-identity]]). Multiplying out and replacing $g^2$,
 
-  *Part 2.* Since $g$ is not scalar, part 2 of [[grp.zoo.two-by-two-normal-form]] says that the matrices commuting with $g$ are exactly the elements of $K$. Those that are invertible are the non-zero ones, by part 1.
+  $$(\alpha I + \beta g)(\alpha' I + \beta' g) = \alpha\alpha' I + (\alpha\beta' + \alpha'\beta) g + \beta\beta' g^2 = (\alpha\alpha' - \delta\beta\beta')\, I + (\alpha\beta' + \alpha'\beta + s\beta\beta')\, g .$$
 
-  *Part 3.* Let $F = \mathbb{F}_q$. Different pairs $(\alpha, \beta)$ give different matrices, so $|K| = q^2$ and $C(g) = K \setminus \lbrace 0 \rbrace$ has $q^2 - 1$ elements. It is the multiplicative group of the finite field $K$, so it is cyclic by [[grp.abelian.finite-subgroup-of-field-cyclic]].
+  The right side lies in $K$, and it does not change when $(\alpha, \beta)$ and $(\alpha', \beta')$ are exchanged. So $K$ is closed under multiplication and any two of its elements commute.
 
-  The action on non-zero vectors is free: if $k \in K \setminus \lbrace 0 \rbrace$ and $kv = v$ with $v \ne 0$, then $k - I \in K$ kills a non-zero vector, so it is not invertible, so $k - I = 0$ by part 1. Hence every stabiliser is trivial, and by [[grp.actions.orbit-stabiliser-finite-count]] every orbit has $q^2 - 1$ elements. There are $q^2 - 1$ non-zero vectors, so there is one orbit: the action is transitive. It is regular ([[grp.actions.regular-action]]).
+  **Step 3 (the core step: a non-zero element of $K$ has non-zero determinant).** Let $k = \alpha I + \beta g$ with $(\alpha, \beta) \ne (0, 0)$. By part 3 of [[grp.zoo.two-by-two-normal-form]],
 
-  *Part 4.* A monic quadratic polynomial over $\mathbb{F}_q$ with a root in $\mathbb{F}_q$ is $(x - a)(x - b)$ for a set $\lbrace a, b \rbrace \subseteq \mathbb{F}_q$ of one or two elements. There are $q + \tfrac{1}{2}q(q-1) = \tfrac{1}{2}q(q+1)$ such sets and $q^2$ monic quadratic polynomials, and $\tfrac{1}{2}q(q+1) < q^2$ because $q > 1$. So some $x^2 - sx + \delta$ has no root in $\mathbb{F}_q$, and the matrix $\begin{pmatrix} 0 & -\delta \\ 1 & s \end{pmatrix}$ has it as characteristic polynomial. $\blacksquare$
+  $$\det k = N(\alpha, \beta) = \alpha^2 + s\alpha\beta + \delta\beta^2 .$$
 
-  *Where the hypothesis is used.* "No root in $F$" is used once, to show that $\det(\alpha I + \beta g) \ne 0$ for $(\alpha, \beta) \ne (0, 0)$. When $g$ is not scalar and $\chi_g$ has a root $\rho$, the matrix $g - \rho I$ is a non-zero element of $K$ that is not invertible, and $K$ is not a field. (When $g$ is scalar, $K$ is the set of scalar matrices.)
+  (For the matrix $g = \begin{pmatrix} g_{11} & g_{12} \\ g_{21} & g_{22} \end{pmatrix}$ this is the expansion of $(\alpha + \beta g_{11})(\alpha + \beta g_{22}) - \beta^2 g_{12} g_{21}$.) We show that $N(\alpha, \beta) \ne 0$, in two cases.
+
+  - If $\beta = 0$, then $\alpha \ne 0$ and $N(\alpha, 0) = \alpha^2 \ne 0$.
+  - If $\beta \ne 0$, divide by $\beta^2$ and put $t = -\alpha/\beta \in F$. Then
+    $$\frac{N(\alpha, \beta)}{\beta^2} = \Big(\frac{\alpha}{\beta}\Big)^2 + s\,\frac{\alpha}{\beta} + \delta = t^2 - st + \delta = \chi_g(t) .$$
+    So $N(\alpha, \beta) = \beta^2 \chi_g(t)$, a product of two non-zero elements of $F$: $\beta^2 \ne 0$ because $\beta \ne 0$, and $\chi_g(t) \ne 0$ because $\chi_g$ has no root in $F$.
+
+  So $\det k \ne 0$ in both cases. A concrete case: over $\mathbb{F}_3$ with $g = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$, $\chi_g = x^2 + 1$ has no root and $N(\alpha, \beta) = \alpha^2 + \beta^2$, which vanishes on $\mathbb{F}_3^2$ only at $(0, 0)$.
+
+  **Step 4 (the inverse lies in $K$, so $K$ is a field).** Let $k \in K$, $k \ne 0$. The identity of [[grp.linear.two-by-two-trace-determinant-identity]] applied to $k$ reads $k^2 - (\operatorname{tr} k)\, k + (\det k)\, I = 0$, that is, $k \big( (\operatorname{tr} k) I - k \big) = (\det k) I$. Since $\det k \ne 0$ by Step 3,
+
+  $$k^{-1} = (\det k)^{-1}\big( (\operatorname{tr} k)\, I - k \big) ,$$
+
+  and the right side is a combination of $I$ and $k$, so it lies in $K$. Together with Step 2: $K$ is a commutative ring in which every non-zero element has an inverse, that is, a field. This is part 1.
+
+  **Step 5 (the centraliser of $g$ is $K \setminus \lbrace 0 \rbrace$).** Since $g$ is not scalar (Step 1), part 2 of [[grp.zoo.two-by-two-normal-form]] says that the $2 \times 2$ matrices commuting with $g$ are exactly the elements of $K$. Among them the invertible ones are exactly the non-zero ones: a non-zero element is invertible by Step 3, and $0$ is not invertible. So $C_{GL_2(F)}(g) = K \setminus \lbrace 0 \rbrace$. This is part 2.
+
+  **Step 6 (over $\mathbb{F}_q$: a cyclic group of order $q^2 - 1$).** Let $F = \mathbb{F}_q$. By Step 1 the $q^2$ pairs $(\alpha, \beta)$ give $q^2$ different matrices, so $|K| = q^2$ and $C(g) = K \setminus \lbrace 0 \rbrace$ has $q^2 - 1$ elements. It is the multiplicative group of the finite field $K$, and a finite subgroup of the multiplicative group of a field is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]).
+
+  **Step 7 (the action on the non-zero vectors is regular).** The group $C(g)$ acts on the set of non-zero vectors of $\mathbb{F}_q^2$ by $k \cdot v = kv$. Suppose $kv = v$ for some $k \in C(g)$ and some $v \ne 0$. Then $(k - I)v = 0$, so the matrix $k - I$ is not invertible. But $k - I \in K$, and in $K$ every non-zero element is invertible (Step 3). So $k - I = 0$, that is, $k = I$: every stabiliser is trivial. By [[grp.actions.orbit-stabiliser-finite-count]] each orbit then has $|C(g)| = q^2 - 1$ elements. There are only $q^2 - 1$ non-zero vectors, so one orbit is everything: the action is transitive. Transitive with trivial stabilisers means regular ([[grp.actions.regular-action]]). This is part 3.
+
+  **Step 8 (such a matrix exists over every $\mathbb{F}_q$).** Count the monic quadratic polynomials $x^2 - sx + \delta$ over $\mathbb{F}_q$: there are $q^2$, one for each pair $(s, \delta)$. One that has a root $a \in \mathbb{F}_q$ equals $(x - a)(x - b)$ with $b = s - a$ (the sum of the roots is $a + b = s$, and $ab = sa - a^2 = \delta$ because $a^2 - sa + \delta = 0$), so it is determined by the set $\lbrace a, b \rbrace$ of its roots, a set of one or two elements of $\mathbb{F}_q$. There are $q$ sets of one element and $\tfrac{1}{2}q(q - 1)$ of two, in all $\tfrac{1}{2}q(q + 1)$. Since $q > 1$, $\tfrac{1}{2}q(q+1) < q^2$. So some $x^2 - sx + \delta$ has no root in $\mathbb{F}_q$. The matrix $\begin{pmatrix} 0 & -\delta \\ 1 & s \end{pmatrix}$ has trace $s$ and determinant $\delta$, so this polynomial is its characteristic polynomial, and it lies in $GL_2(\mathbb{F}_q)$ by Step 1. This is part 4. $\blacksquare$
+
+  *Where the hypothesis was used.* "No root in $F$" is used in Step 1 and, decisively, in Step 3, to show that $\det(\alpha I + \beta g) \ne 0$ for $(\alpha, \beta) \ne (0, 0)$; Steps 4 to 7 use it only through Steps 1 and 3 (Step 5 needs that $g$ is not scalar, and Step 6 that different pairs give different matrices). Without it Step 3 fails: when $g$ is not scalar and $\chi_g$ has a root $\rho$, the matrix $g - \rho I$ is a non-zero element of $K$ with determinant $N(-\rho, 1) = \chi_g(\rho) = 0$, and $K$ is not a field. Finiteness of $F$ is used in Steps 6, 7 and 8 only.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 489
@@ -54,9 +77,51 @@ requires:
 - atom: grp.actions.regular-action
   capability: read
   reason: The conclusion of part 3 is that the action is free and transitive.
+steps:
+- id: invertible-not-scalar
+  output: g has non-zero determinant and is not scalar, so different pairs (α, β) give different matrices α I + β g and K has dimension 2 over F
+- id: closed
+  inputs:
+  - g² = s g − δ I for a 2 by 2 matrix with trace s and determinant δ
+  output: the product of two elements of K is an element of K given by a formula symmetric in the two factors, so K is a commutative ring
+- id: determinant-form
+  inputs:
+  - det(α I + β g) = α² + sαβ + δβ²
+  output: 'core step: for (α, β) other than (0, 0) the determinant of α I + β g is α² when β = 0 and β² χ_g(−α/β) when β ≠ 0, and it is not 0 because χ_g has no root'
+- id: inverse
+  inputs:
+  - k² − (tr k) k + (det k) I = 0 for a 2 by 2 matrix k
+  output: a non-zero k in K has inverse (det k)⁻¹((tr k) I − k) in K, so K is a field
+  after:
+  - closed
+  - determinant-form
+- id: centraliser
+  inputs:
+  - the matrices commuting with a non-scalar 2 by 2 matrix g are the α I + β g
+  output: the centraliser of g in GL₂(F) is the set of non-zero elements of K
+  after:
+  - invertible-not-scalar
+  - determinant-form
+- id: cyclic
+  inputs:
+  - a finite subgroup of the multiplicative group of a field is cyclic
+  output: over a field with q elements K has q² elements and the centraliser is cyclic of order q² − 1
+  after:
+  - inverse
+  - centraliser
+- id: regular
+  inputs:
+  - an orbit has as many elements as the index of a stabiliser
+  output: the centraliser acts on the q² − 1 non-zero vectors with trivial stabilisers, hence transitively, hence regularly
+  after:
+  - cyclic
+- id: existence
+  output: over a field with q elements only q(q + 1)/2 of the q² monic quadratic polynomials have a root, so a matrix without eigenvalue exists
+  after:
+  - invertible-not-scalar
 prerequisite_assessment:
   assessor: Fable
 lean:
-  path: lean/Arche/Lessons/Linear/ConjugacyInGL2.lean
-  declaration: Arche.Lessons.Linear.ConjugacyInGL2.nonsplitCommute
-  scope: Under the no-root hypothesis over an arbitrary field, proves part 2 in the form that a matrix commutes with g exactly when it is alpha I + beta g, by comparing entries and not through the normal form. The companion declaration nonsplitDeterminant proves that alpha I + beta g has non-zero determinant unless alpha = beta = 0. Closure of K under products, cyclicity, regularity and existence over a finite field are not formalised.
+  path: lean/Arche/Lessons/Linear/NonsplitTorus.lean
+  declaration: Arche.Lessons.Linear.NonsplitTorus.nonsplitTorus
+  scope: 'For a 2 by 2 matrix g over any field with t² − (tr g) t + det g ≠ 0 for all t, by the steps of the atom in order. Step invertible-not-scalar is invertibleNotScalar (the roots 0 and a are exhibited) with pairInjective, coordinates and dimension. Step closed is product (the displayed product formula, from g² = s g − δ I), the subalgebra K and comm. Step determinant-form, the core step, is determinantForm: the cases β = 0 and β ≠ 0 with the factorisation β² χ_g(−α/β). Step inverse is inverseInK, inverseFormula and fieldK (K is a field). Step centraliser is centraliser, unitCriterion and unitsEquiv (the units of K are the centraliser of g in GL₂). Step cyclic is cyclic: |K| = q², the centraliser has q² − 1 elements and is cyclic, by Mathlib''s cyclicity of the units of a finite field for the quoted grp.abelian.finite-subgroup-of-field-cyclic. Step regular is fixed, vectorCount and regular: trivial stabilisers by the k − I argument, then Mathlib''s MulAction.orbitProdStabilizerEquivGroup for the quoted orbit count and the count q² − 1 of non-zero vectors. Step existence is rootRange, rootCount and existence: exactly q(q + 1)/2 monic quadratics have a root, fewer than q². The final declaration nonsplitTorus assembles parts 1 to 3 (structure Torus) and part 4. Quoted results proved in the file by other means: the trace-determinant identity (traceDet) and parts 2 and 3 of grp.zoo.two-by-two-normal-form (normalForm, by comparing entries, and detPair). No step is left out.'

@@ -3,17 +3,39 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  *Idea.* Multiplication by a non-zero element of the big field is a linear map over the small field, and the non-zero elements of a field act on themselves by multiplication with no fixed points and a single orbit.
+  **Proof of the theorem on Singer cycles: let the big field multiply itself.**
 
-  *Part 1.* $K$ is a vector space over $F$ under its own addition and multiplication by elements of $F$. It is finite, so it has a finite basis, with $d$ elements say; then $|K| = q^d$, so $d = n$. For $a \in K^\ast$, $x, y \in K$ and $c \in F$,
+  *Idea.* A field $K$ containing $F$ is a vector space over $F$, and multiplication by a fixed non-zero $a \in K$ is an invertible linear map of that space. So the multiplicative group $K^\ast$, which is cyclic, sits inside the group of invertible linear maps. And division in $K$ shows that exactly one multiplication carries a given non-zero $x$ to a given non-zero $y$, namely multiplication by $y x^{-1}$. That is regularity.
 
-  $$m_a(x + y) = ax + ay, \qquad m_a(cx) = a(cx) = c(ax) ,$$
+  *Notation.* $K$ is a field with $q^n$ elements and $F \subseteq K$ a subfield with $q$ elements. $K^\ast = K \setminus \lbrace 0 \rbrace$ is the multiplicative group of $K$. For $a \in K^\ast$, $m_a : K \to K$ is the map $m_a(x) = ax$. $GL_F(K)$ is the group of invertible $F$-linear maps $K \to K$ under composition. $S = \lbrace m_a : a \in K^\ast \rbrace$.
 
-  so $m_a$ is $F$-linear. Also $m_a m_b = m_{ab}$ and $m_1 = \mathrm{id}$, so $m_a$ is invertible with inverse $m_{a^{-1}}$, and $a \mapsto m_a$ is a homomorphism $K^\ast \to GL_F(K)$. It is injective because $m_a(1) = a$.
+  **Step 1 (the dimension of $K$ over $F$ is $n$).** $K$ is a vector space over $F$: vectors are added as elements of $K$, and a scalar $c \in F$ multiplies $x \in K$ to $cx$, the product in $K$; the vector space axioms are instances of the field axioms of $K$. As $K$ is finite, it is spanned by finitely many elements, so it has a finite basis; choose one, $b_1, \dots, b_d$, with $d$ elements. Every element of $K$ is $c_1 b_1 + \cdots + c_d b_d$ for exactly one choice of coefficients $c_i \in F$, so $|K| = q^d$. Since $|K| = q^n$ and $q > 1$, $d = n$. (In particular $n \ge 1$ needs no separate assumption: $|K| \ge 2$.)
 
-  *Part 2.* By part 1, $S$ is isomorphic to $K^\ast$, which has $q^n - 1$ elements and is cyclic by [[grp.abelian.finite-subgroup-of-field-cyclic]]. Let $x, y \in K$ be non-zero. Then $m_a(x) = y$ exactly when $a = y x^{-1}$. So there is exactly one element of $S$ carrying $x$ to $y$: the action of $S$ on $K \setminus \lbrace 0 \rbrace$ is transitive, and taking $y = x$ shows that every stabiliser is trivial. It is regular ([[grp.actions.regular-action]]).
+  **Step 2 (each $m_a$ is an invertible linear map, and $a \mapsto m_a$ is an injective homomorphism).** Let $a \in K^\ast$. For $x, y \in K$ and $c \in F$, by the distributive law and by commutativity and associativity of multiplication in $K$,
 
-  *Part 3.* Let $\beta : F^n \to K$ be the $F$-linear bijection $\beta(c_1, \dots, c_n) = c_1 b_1 + \cdots + c_n b_n$. The matrix of a linear map $h$ of $K$ in the basis $b_1, \dots, b_n$ is the matrix of $\beta^{-1} h \beta$, and $h \mapsto \beta^{-1} h \beta$ is an isomorphism from $GL_F(K)$ to the group of invertible linear maps of $F^n$, which is $GL_n(F)$ ([[grp.linear.general-linear-group]]). It carries $S$ to a cyclic subgroup $S'$ of order $q^n - 1$. Since $\beta$ is a bijection from the non-zero vectors of $F^n$ to $K \setminus \lbrace 0 \rbrace$ with $\beta\big((\beta^{-1} h \beta) v\big) = h(\beta v)$, the action of $S'$ on the non-zero vectors of $F^n$ is regular because that of $S$ on $K \setminus \lbrace 0 \rbrace$ is. A generator of $S'$ has order $q^n - 1$. $\blacksquare$
+  $$m_a(x + y) = a(x + y) = ax + ay = m_a(x) + m_a(y), \qquad m_a(cx) = a(cx) = c(ax) = c\, m_a(x) .$$
+
+  So $m_a$ is $F$-linear. For $a, b \in K^\ast$, $m_a(m_b(x)) = a(bx) = (ab)x$, so $m_a m_b = m_{ab}$; and $m_1$ is the identity map. Hence $m_a m_{a^{-1}} = m_{a^{-1}} m_a = m_1 = \mathrm{id}$: each $m_a$ is invertible, with inverse $m_{a^{-1}}$, so $m_a \in GL_F(K)$, and $a \mapsto m_a$ is a homomorphism $K^\ast \to GL_F(K)$. It is injective, because $a$ is recovered from $m_a$ as $m_a(1) = a$. This is part 1.
+
+  **Step 3 ($S$ is cyclic of order $q^n - 1$).** By Step 2, $S$ is the image of an injective homomorphism from $K^\ast$, so $S$ is a subgroup of $GL_F(K)$ isomorphic to $K^\ast$. The group $K^\ast$ has $q^n - 1$ elements, and it is cyclic, being a finite subgroup of the multiplicative group of a field ([[grp.abelian.finite-subgroup-of-field-cyclic]]). So $S$ is cyclic of order $q^n - 1$.
+
+  **Step 4 (the core step: $S$ acts regularly on $K \setminus \lbrace 0 \rbrace$).** The group $S$ acts on the set $K \setminus \lbrace 0 \rbrace$ by applying the map: $m_a$ sends $x \ne 0$ to $ax \ne 0$. Fix two non-zero elements $x, y \in K$ and ask which $m_a \in S$ send $x$ to $y$. The equation
+
+  $$m_a(x) = y, \quad \text{that is,} \quad ax = y ,$$
+
+  can be solved for $a$ because $x \ne 0$ has an inverse in the field $K$: multiplying both sides by $x^{-1}$ gives $a = y x^{-1}$, and conversely $(y x^{-1}) x = y$. Moreover $y x^{-1} \ne 0$. So there is exactly one $a \in K^\ast$, hence (by injectivity, Step 2) exactly one element of $S$, that carries $x$ to $y$.
+
+  Read in two ways, this is regularity ([[grp.actions.regular-action]]). "At least one" for all $x, y$ says that the action is transitive. "At most one" with $y = x$ says that only $m_1 = \mathrm{id}$ fixes $x$, that is, every stabiliser is trivial. With Step 3 this is part 2.
+
+  **Step 5 (matrices: a cyclic subgroup of $GL_n(F)$).** Let $b_1, \dots, b_n$ be a basis of $K$ over $F$ (Step 1) and let $\beta : F^n \to K$ be the map $\beta(c_1, \dots, c_n) = c_1 b_1 + \cdots + c_n b_n$. It is $F$-linear and bijective. For an $F$-linear map $h : K \to K$, the matrix of $h$ in the basis $b_1, \dots, b_n$ is the matrix of the linear map $\beta^{-1} h \beta : F^n \to F^n$. The map $h \mapsto \beta^{-1} h \beta$ respects composition, since $\beta^{-1} h h' \beta = (\beta^{-1} h \beta)(\beta^{-1} h' \beta)$, and it has the inverse $f \mapsto \beta f \beta^{-1}$. So it is an isomorphism from $GL_F(K)$ to the group of invertible linear maps of $F^n$, which is $GL_n(F)$ ([[grp.linear.general-linear-group]]). It carries $S$ to a subgroup $S'$ of $GL_n(F)$ isomorphic to $S$, so cyclic of order $q^n - 1$.
+
+  The bijection $\beta$ carries non-zero vectors of $F^n$ to non-zero elements of $K$, and it turns the action of $S'$ into that of $S$: for $h \in S$ and $v \in F^n$,
+
+  $$\beta\big( (\beta^{-1} h \beta)\, v \big) = h(\beta v) .$$
+
+  So $\beta^{-1} h \beta$ carries $v$ to $v'$ exactly when $h$ carries $\beta v$ to $\beta v'$, and by Step 4 exactly one $h \in S$ does that. Hence $S'$ acts regularly on the non-zero vectors of $F^n$. A generator of the cyclic group $S'$ is an element of $GL_n(F)$ of order $q^n - 1$. This is part 3. $\blacksquare$
+
+  *Where the hypotheses were used.* That $K$ is a field is used in Step 2 (commutativity and associativity, for linearity) and in Step 4 (the inverse $x^{-1}$). Finiteness of $K$ is used in Step 1 and for cyclicity in Step 3; the sizes $q$ and $q^n$ give the dimension $n$ and the order $q^n - 1$. Steps 2 and 4 would hold for any field extension.
 
   *What depends on the basis.* Another basis changes $\beta$ by an invertible matrix and replaces $S'$ by a conjugate subgroup of $GL_n(F)$.
 source:
@@ -43,5 +65,34 @@ requires:
 techniques:
 - atom: tech.realise-inside-a-concrete-group
   citation: A cyclic group of order q^n - 1 is produced inside the group of invertible matrices by letting the multiplicative group of the larger field act on that field by multiplication ([[tech.realise-inside-a-concrete-group]]).
+steps:
+- id: dimension
+  inputs:
+  - a finite vector space over a field with q elements has a finite basis, and with a basis of d elements it has q^d elements
+  output: K is a vector space of dimension n over F
+- id: linear
+  output: each multiplication m_a with a ≠ 0 is an invertible F-linear map with inverse m_(a⁻¹), and a ↦ m_a is an injective homomorphism from K* to the group of invertible F-linear maps of K
+- id: cyclic-image
+  inputs:
+  - a finite subgroup of the multiplicative group of a field is cyclic
+  output: the image S is a cyclic group of order q^n − 1
+  after:
+  - linear
+- id: regular
+  output: 'core step: for non-zero x, y the equation ax = y has the single solution a = y x⁻¹, so exactly one element of S carries x to y; the action of S on the non-zero elements of K is transitive with trivial stabilisers'
+  after:
+  - linear
+- id: matrices
+  inputs:
+  - the invertible linear maps of F^n form the group of invertible n by n matrices
+  output: writing the maps in a basis of K carries S to a cyclic subgroup of GL_n(F) of order q^n − 1 acting regularly on the non-zero vectors of F^n
+  after:
+  - dimension
+  - cyclic-image
+  - regular
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/SingerCycle.lean
+  declaration: Arche.Lessons.Linear.SingerCycle.singerCycle
+  scope: 'For finite fields F and K with K an F-algebra (F a subfield of K), |K| = |F|^n, by the steps of the atom in order. Step dimension is dimension, using Mathlib''s Module.natCard_eq_pow_finrank for the quoted count of a finite vector space. Step linear is left (additivity by the distributive law, homogeneity by commutativity), compose, identity, multiplication (the inverse of m_a is m_(a⁻¹); the homomorphism) and linear (injectivity by evaluating at 1). Step cyclic-image is cyclicImage, using Mathlib''s cyclicity of the units of a finite field for the quoted grp.abelian.finite-subgroup-of-field-cyclic. Step regular, the core step, is solution (for non-zero x, y exactly one unit a with a x = y, namely y x⁻¹) and regular (exactly one element of S carries x to y; transitivity and trivial stabilisers read off). Step matrices is conjugate (h ↦ β⁻¹ h β is a group isomorphism), coords (Mathlib''s identification of the linear automorphisms of Fⁿ with GL_n(F), for the quoted grp.linear.general-linear-group), represent and matrices: for every basis the image subgroup of GL_n(F) is cyclic of order qⁿ − 1 and exactly one of its elements carries a given non-zero vector to another; an element of order qⁿ − 1 follows. The final declaration singerCycle assembles them. No step is left out. The existence of the fields, quoted in the statement, is outside.'

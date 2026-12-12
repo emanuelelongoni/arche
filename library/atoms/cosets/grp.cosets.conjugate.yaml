@@ -21,3 +21,12 @@ relations:
   target: grp.actions.orbits-partition
   reason: The conjugacy classes are the orbits of G acting on itself by g · x = g x g^{-1}; the second
     proof that conjugacy is an equivalence relation is exactly this.
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Conjugacy classes are the classes of an equivalence relation.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The class of an element inside a subgroup is compared with its class in the group.
+prerequisite_assessment:
+  assessor: Fable

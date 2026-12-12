@@ -18,3 +18,12 @@ relations:
 - relation: uses
   target: grp.cosets.index-two-parity
   reason: The third subgroup of index 2 is the kernel of the product of the two parity maps.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The statement is about subgroups of index 2 and the index of their intersection.
+- atom: grp.cosets.index-two-parity
+  capability: read
+  reason: Part 3 uses the parity map of a subgroup of index 2, defined there.
+prerequisite_assessment:
+  assessor: Fable

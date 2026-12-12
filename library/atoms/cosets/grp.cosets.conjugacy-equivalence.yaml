@@ -12,7 +12,12 @@ requires:
 - atom: grp.cosets.conjugate
   capability: read
   reason: Defines the relation whose classes are identified.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The conclusion is that conjugacy is an equivalence relation and names its classes.
 relations:
 - relation: illuminates
   target: grp.cosets.conjugate
   reason: The relation groups all conjugates of an element into one equivalence class.
+prerequisite_assessment:
+  assessor: Fable

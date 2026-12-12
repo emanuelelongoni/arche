@@ -22,3 +22,12 @@ relations:
   target: grp.cosets.product-formula
   reason: Proof A divides the product formula for L and K by the one for H and K; Proof B uses its count
     of the cosets of K in HK.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The formula is between indices.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The other factors count cosets inside the product sets HK and LK.
+prerequisite_assessment:
+  assessor: Fable

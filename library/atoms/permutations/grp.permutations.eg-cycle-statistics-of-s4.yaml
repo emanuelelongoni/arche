@@ -1,0 +1,49 @@
+id: grp.permutations.eg-cycle-statistics-of-s4
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example (the cycles of the $24$ permutations of four points, counted together).** Sort $S_4$ by cycle type, with the numbers of elements from [[grp.permutations.eg-cycles-s3-and-s4-by-shape]]. For each type the table gives the numbers $c_1, c_2, c_3, c_4$ of cycles of each length, fixed points counting as cycles of length $1$, and the number of cycles $c = c_1 + c_2 + c_3 + c_4$.
+
+  | Type | Example | Number of elements | $c_1$ | $c_2$ | $c_3$ | $c_4$ | $c$ |
+  |---|---|---|---|---|---|---|---|
+  | $1^4$ | $e$ | $1$ | $4$ | $0$ | $0$ | $0$ | $4$ |
+  | $1^2 2^1$ | $(1\,2)$ | $6$ | $2$ | $1$ | $0$ | $0$ | $3$ |
+  | $2^2$ | $(1\,2)(3\,4)$ | $3$ | $0$ | $2$ | $0$ | $0$ | $2$ |
+  | $1^1 3^1$ | $(1\,2\,3)$ | $8$ | $1$ | $0$ | $1$ | $0$ | $2$ |
+  | $4^1$ | $(1\,2\,3\,4)$ | $6$ | $0$ | $0$ | $0$ | $1$ | $1$ |
+
+  *Totals over the group.* Multiply each entry by the number of elements of its type and add down the column:
+
+  - fixed points: $1 \cdot 4 + 6 \cdot 2 + 8 \cdot 1 = 24 = 4!/1$;
+  - cycles of length $2$: $6 \cdot 1 + 3 \cdot 2 = 12 = 4!/2$;
+  - cycles of length $3$: $8 = 4!/3$;
+  - cycles of length $4$: $6 = 4!/4$;
+  - all cycles: $1 \cdot 4 + 6 \cdot 3 + 3 \cdot 2 + 8 \cdot 2 + 6 \cdot 1 = 50 = 24 + 12 + 8 + 6$.
+
+  These are the values $n!/k$ of [[grp.permutations.average-number-of-cycles]] for $n = 4$. The averages are $1$, $\frac12$, $\frac13$, $\frac14$, and $50/24 = 25/12 = 1 + \frac12 + \frac13 + \frac14$ cycles.
+
+  *By number of cycles.* The numbers of elements of $S_4$ with $4, 3, 2, 1$ cycles are $1, 6, 11, 6$ (the $11$ is $3 + 8$), and $(1 \cdot 4 + 6 \cdot 3 + 11 \cdot 2 + 6 \cdot 1)/24 = 50/24$ again.
+
+  *The point $1$.* The point $1$ is fixed by $6$ permutations, and lies in a cycle of length $2$, $3$, $4$ in $6$, $6$, $6$ permutations ([[x.grp.permutations.cycles.20.solution]]). Each of the four points gives the same four numbers, so the number of pairs (permutation, point in a cycle of length $k$) is $4 \cdot 6 = 24$ for each $k$, and dividing by $k$ gives the totals $24, 12, 8, 6$ above. This is Proof B of the theorem.
+
+  *An average is not a typical value.* No permutation of four points has $25/12$ cycles. The most common number of cycles is $2$, for $11$ of the $24$. The average number of fixed points is $1$, but only the eight $3$-cycles have exactly one fixed point: $9$ permutations have none (the three of type $2^2$ and the six $4$-cycles), $6$ have two, and the identity has four. No permutation of $n$ points has exactly $n - 1$ fixed points, since the last point would have nowhere else to go.
+
+  *The smallest cases.* In $S_1$ the one permutation has one cycle, a fixed point: $1 = 1!\,H_1$. In $S_2$ the identity has two cycles and $(1\,2)$ has one: $3 = 2!\,(1 + \frac12)$. In $S_3$ the identity has three cycles, the three transpositions have two each and the two $3$-cycles have one each: $3 + 6 + 2 = 11 = 3!\,(1 + \frac12 + \frac13)$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 852
+  last: 852
+references:
+- grp.permutations.eg-cycles-s3-and-s4-by-shape
+- grp.permutations.average-number-of-cycles
+- x.grp.permutations.cycles.20.solution
+requires:
+- atom: grp.permutations.average-number-of-cycles
+  capability: read
+  reason: The example tabulates the sums of the theorem for n = 4 and compares them with n!/k and with the harmonic number.
+- atom: grp.permutations.eg-cycles-s3-and-s4-by-shape
+  capability: apply
+  reason: Supplies the list of the elements of S_4 by cycle type and the number of each type.
+prerequisite_assessment:
+  assessor: Fable

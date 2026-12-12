@@ -1,0 +1,22 @@
+id: grp.permutations.false-average-number-of-cycles-in-an
+kind: refuted-claim
+cluster: permutations
+status: draft
+body: |-
+  **False: "for $n \ge 2$, the average number of cycles of the elements of $A_n$ is $1 + \frac12 + \cdots + \frac1n$, as it is for $S_n$".** Fixed points count as cycles of length $1$, as in [[grp.permutations.average-number-of-cycles]].
+
+  *Why it is tempting.* $A_n$ is half of $S_n$, and for the fixed points the half behaves like the whole: for $n \ge 3$ the group $A_n$ is transitive on the $n$ points, because for distinct points $x, y, z$ the $3$-cycle $(x\,y\,z)$ is even and sends $x$ to $y$. So the average number of fixed points of an element of $A_n$ is $1$ ([[grp.actions.orbit-counting]]), exactly as in $S_n$. One expects the other cycle counts to average in the same way.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+references:
+- grp.permutations.average-number-of-cycles
+- grp.actions.orbit-counting
+requires:
+- atom: grp.permutations.average-number-of-cycles
+  capability: read
+  reason: The claim is the statement of that theorem about the number of cycles with A_n in place of S_n.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The average is taken over the even permutations.
+prerequisite_assessment:
+  assessor: Fable

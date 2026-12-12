@@ -1,0 +1,100 @@
+id: grp.permutations.average-number-of-cycles.proof-choose-the-cycle-first
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A of the theorem on the cycles of all permutations: count the pairs (permutation, cycle) by choosing the cycle first.**
+
+  *Idea.* The sum $\sum_\sigma c_k(\sigma)$ counts pairs: a permutation together with one of its cycles of length $k$. Count the same pairs the other way round ([[tech.count-two-ways]]): first choose the cycle, then count the permutations that have it among their cycles. The second count is easy, because such a permutation is free to do anything on the points outside the cycle.
+
+  *Notation.* $X = \lbrace 1, \dots, n \rbrace$, and $k$ is a fixed length with $1 \le k \le n$. For $k \ge 2$, a *cycle of $\sigma$* of length $k$ is one of the factors of the disjoint cycle decomposition of $\sigma$ ([[grp.permutations.cycle-decomposition]]); a cycle of $\sigma$ of length $1$ is a fixed point of $\sigma$. So $c_k(\sigma)$ is the number of cycles of $\sigma$ of length $k$. We use $0! = 1$.
+
+  **Step 1 (the pairs).** *Claim: for $k \ge 2$, a $k$-cycle $\gamma \in S_n$ is a cycle of $\sigma$ exactly when $\sigma(x) = \gamma(x)$ for every $x$ in the support of $\gamma$.* This turns "is a cycle of $\sigma$" into a condition that can be counted.
+
+  Write $\gamma = (a_1\,a_2\,\dots\,a_k)$ and $S = \lbrace a_1, \dots, a_k \rbrace$, its support. If $\gamma$ is one of the disjoint cycles of $\sigma$, the other cycles fix every point of $S$, so $\sigma$ and $\gamma$ agree on $S$. Conversely, suppose $\sigma$ agrees with $\gamma$ on $S$. Then $\sigma(a_1) = a_2$, $\sigma(a_2) = a_3$, …, $\sigma(a_k) = a_1$, so $S$ is the orbit of $a_1$ under $\sigma$, and the permutation that agrees with $\sigma$ on this orbit and fixes the other points is $(a_1\,\sigma(a_1)\,\dots\,\sigma^{k-1}(a_1)) = \gamma$ (part 3 of [[grp.permutations.orbits-of-a-permutation]]). The cycles of $\sigma$ are exactly the permutations obtained in this way from its orbits with at least two points (part 3 of [[grp.permutations.cycle-decomposition]]), so $\gamma$ is a cycle of $\sigma$.
+
+  Hence, for $k \ge 2$,
+
+  $$\sum_{\sigma \in S_n} c_k(\sigma) = \#\lbrace (\sigma, \gamma) : \gamma \text{ a } k\text{-cycle in } S_n,\ \sigma = \gamma \text{ on the support of } \gamma \rbrace ,$$
+
+  and for $k = 1$ the sum $\sum_\sigma c_1(\sigma) = \sum_\sigma |\operatorname{Fix}(\sigma)|$ is the number of pairs $(\sigma, x)$ with $\sigma(x) = x$.
+
+  **Step 2 (the core step: the permutations with a prescribed part).** *Claim: let $S \subseteq X$ have $k$ elements and let $\gamma$ be a permutation of $X$ that maps $S$ onto itself. Then exactly $(n-k)!$ permutations $\sigma$ of $X$ agree with $\gamma$ on $S$.* For $k \ge 2$ we apply this to a $k$-cycle $\gamma$ and its support $S$; for $k = 1$, to $\gamma = e$ and $S = \lbrace x \rbrace$.
+
+  Let $\sigma$ agree with $\gamma$ on $S$. Then $\sigma(S) = \gamma(S) = S$. As $\sigma$ is a bijection of $X$ and already maps $S$ onto $S$, it must map the complement $X \setminus S$ onto $X \setminus S$: a point outside $S$ cannot go into $S$, because every point of $S$ is already the image of a point of $S$; and every point outside $S$ is the image of some point, which cannot lie in $S$. So the restriction $\tau$ of $\sigma$ to $X \setminus S$ is a permutation of $X \setminus S$. Conversely, given any permutation $\tau$ of $X \setminus S$, define $\sigma$ to be $\gamma$ on $S$ and $\tau$ on $X \setminus S$. It is a bijection of $X$, being a bijection of $S$ and a bijection of $X \setminus S$ put together, and it agrees with $\gamma$ on $S$. The two rules $\sigma \mapsto \tau$ and $\tau \mapsto \sigma$ undo each other. So the permutations agreeing with $\gamma$ on $S$ are as many as the permutations of the $n - k$ points of $X \setminus S$, namely $(n-k)!$ ([[grp.permutations.order-of-sn]]; if $k = n$ the complement is empty, it has one permutation, and $0! = 1$).
+
+  For example, with $n = 5$ and $\gamma = (1\,2\,3)$, the permutations having $(1\,2\,3)$ among their cycles are $(1\,2\,3)$ and $(1\,2\,3)(4\,5)$: there are $2 = (5-3)!$ of them, one for each permutation of $\lbrace 4, 5 \rbrace$.
+
+  **Step 3 (the number of cycles to choose from).** For $k \ge 2$ the number of $k$-cycles in $S_n$ is $\dfrac{n!}{k\,(n-k)!}$ ([[grp.permutations.count-by-cycle-type]], the last sentence). For $k = 1$ there are $n$ points $x$ to choose.
+
+  **Step 4 (part 1).** Count the pairs of Step 1 by their second entry. For $k \ge 2$ there are $\frac{n!}{k\,(n-k)!}$ cycles $\gamma$ (Step 3), and each is a cycle of exactly $(n-k)!$ permutations (Step 2). So
+
+  $$\sum_{\sigma \in S_n} c_k(\sigma) = \frac{n!}{k\,(n-k)!} \cdot (n-k)! = \frac{n!}{k} .$$
+
+  For $k = 1$ there are $n$ points, and each is fixed by exactly $(n-1)!$ permutations (Step 2), so $\sum_\sigma |\operatorname{Fix}(\sigma)| = n \cdot (n-1)! = n! = n!/1$.
+
+  **Step 5 (part 2).** By definition $c(\sigma) = \sum_{k=1}^{n} c_k(\sigma)$. Exchange the two finite sums and use part 1 for each $k$:
+
+  $$\sum_{\sigma \in S_n} c(\sigma) = \sum_{k=1}^{n} \sum_{\sigma \in S_n} c_k(\sigma) = \sum_{k=1}^{n} \frac{n!}{k} = n! \left( 1 + \frac12 + \cdots + \frac1n \right) . \qquad \blacksquare$$
+
+  *Where the hypotheses were used.* That the sum runs over *all* of $S_n$ is used in Step 2: every way of permuting the points outside $S$ gives a permutation that is counted. Over a proper subgroup some of these completions may be missing from the group, and then the count no longer holds ([[grp.permutations.false-average-number-of-cycles-in-an]]). The bound $k \le n$ is used in Step 3: there are $k$-cycles only when $k \le n$. The case $k = 1$ is treated apart only because a fixed point is not a cycle in the sense of the decomposition; its count, each point being fixed by $(n-1)!$ permutations, is the count by points that proves the orbit counting theorem ([[grp.actions.orbit-counting.proof-count-pairs-two-ways]]), carried out for $S_n$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 842
+  last: 842
+proves: grp.permutations.average-number-of-cycles
+scope_review: reconciled
+references:
+- tech.count-two-ways
+- grp.permutations.cycle-decomposition
+- grp.permutations.orbits-of-a-permutation
+- grp.permutations.count-by-cycle-type
+- grp.permutations.order-of-sn
+- grp.permutations.false-average-number-of-cycles-in-an
+- grp.actions.orbit-counting.proof-count-pairs-two-ways
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: The cycles of a permutation are the factors of its disjoint cycle decomposition, and they are the cycles carried by its orbits with at least two points.
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: apply
+  reason: On an orbit with k points, k at least 2, a permutation acts as the k-cycle through any of its points, which identifies a k-cycle agreeing with the permutation on its support as one of its cycles.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The number of k-cycles in S_n is n!/(k (n-k)!).
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The n - k points outside the chosen cycle have (n-k)! permutations.
+techniques:
+- atom: tech.count-two-ways
+  citation: The pairs (permutation, one of its cycles of length $k$) are counted once permutation by permutation, which gives $\sum_\sigma c_k(\sigma)$, and once cycle by cycle, which gives $\frac{n!}{k(n-k)!} \cdot (n-k)!$ ([[tech.count-two-ways]]).
+steps:
+- id: pairs
+  inputs:
+  - the cycles of a permutation are carried by its orbits with at least two points
+  output: a k-cycle γ is a cycle of σ exactly when σ agrees with γ on the support of γ, so the sum of c_k over S_n counts the pairs (σ, γ) with this property; for k = 1 it counts the pairs (σ, x) with σ(x) = x
+- id: completions
+  inputs:
+  - a set of n - k points has (n-k)! permutations
+  output: 'core step: if γ maps a set S of k points onto itself, exactly (n-k)! permutations of the n points agree with γ on S'
+- id: count-cycles
+  inputs:
+  - the number of permutations of a given cycle type
+  output: there are n!/(k (n-k)!) cycles of length k in S_n for k at least 2, and n points for k = 1
+- id: one-length
+  output: counting the pairs by the cycle gives n!/k, which is part 1; for k = 1 it gives n times (n-1)!
+  technique: tech.count-two-ways
+  after:
+  - pairs
+  - completions
+  - count-cycles
+- id: all-lengths
+  output: summing n!/k over k from 1 to n gives part 2
+  after:
+  - one-length
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AverageNumberOfCycles.lean
+  declaration: Arche.Lessons.Permutations.AverageNumberOfCycles.chooseTheCycleFirst
+  scope: Proves both parts and the fixed-point case for every finite type with at least one element, by the steps of the atom in order. Step pairs is the lemma agreement, which follows the orbit of a moved point to show that a cycle agreeing with σ on its support is a cycle of σ, with pairs and fixedPairs, which write the sums as counts of pairs. Step completions, the core step, is the lemma completions, which restricts a permutation to the complement of an invariant set and glues an arbitrary permutation of the complement to the prescribed part. Step count-cycles is countCycles, which quotes Equiv.Perm.card_of_cycleType_singleton, and countPoints for length 1. Step one-length is byLength, which exchanges the pair counts and applies completions in both cases, with fixedPointsTotal for k = 1. Step all-lengths is allCycles through sumLengths, which exchanges the finite sums. No step is left out. The file does not use the uniform cycle length theorem in this proof.

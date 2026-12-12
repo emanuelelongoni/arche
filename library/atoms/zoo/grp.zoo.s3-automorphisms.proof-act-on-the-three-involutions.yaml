@@ -42,6 +42,31 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.zoo.s3-classes-and-centre
 - grp.zoo.s3-subgroup-lattice
+steps:
+- id: permute
+  inputs:
+  - an automorphism keeps the order of each element
+  output: Restriction to the set T of the three transpositions is a homomorphism Φ from Aut(S₃) to Sym(T).
+- id: injective
+  inputs:
+  - the transpositions generate S₃
+  output: Φ is injective.
+  after:
+  - permute
+- id: relabel
+  inputs:
+  - conjugation c_g by an element g
+  - the transposition t_k fixing the point k
+  output: c_g(t_k) = t_{g(k)}, so Φ maps the inner automorphisms onto Sym(T).
+  after:
+  - permute
+  technique: tech.conjugate-by-relabelling
+- id: inner
+  output: Φ is an isomorphism and every automorphism is inner. Since the centre is trivial, g ↦ c_g is
+    an isomorphism from S₃ to Aut(S₃).
+  after:
+  - injective
+  - relabel
 annotations:
   uses_note:
   - '[[grp.zoo.s3-subgroup-lattice]] (generation by transpositions), [[grp.zoo.s3-classes-and-centre]]

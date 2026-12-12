@@ -13,3 +13,18 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The example is about equality of left cosets.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The problem is set in A_4.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+prerequisite_assessment:
+  assessor: Fable

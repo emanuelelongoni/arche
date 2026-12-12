@@ -21,3 +21,12 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The relation is compared with equality of left cosets.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The lines deduce that the relation is an equivalence relation.
+prerequisite_assessment:
+  assessor: Fable

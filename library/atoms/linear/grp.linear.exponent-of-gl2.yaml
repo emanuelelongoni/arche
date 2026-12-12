@@ -1,0 +1,28 @@
+id: grp.linear.exponent-of-gl2
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the exponent of $GL_2(\mathbb{F}_q)$).** Let $q$ be a power of the prime $p$. Then
+
+  $$\exp\big(GL_2(\mathbb{F}_q)\big) = p\,(q^2 - 1) .$$
+
+  The group has an element of order $q^2 - 1$ and an element of order $p$, and it has no element of order $p(q^2 - 1)$: the exponent is not the order of an element.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 491
+  last: 491
+references: []
+requires:
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The theorem computes the exponent defined there.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The group is the group of invertible 2 by 2 matrices over the field with q elements.
+prerequisite_assessment:
+  assessor: Fable
+evidence_assessment:
+  value: replayed
+  assessor: Sol
+  reason: Not formalised. The pinned Mathlib can state it with Monoid.exponent, but it needs all four order bounds and an element of order q^2 - 1, which were not written. The Sage replay grp.linear.conjugacy-classes-of-gl2 checks the finite cases q = 2, 3, 4, 5, 7, 8, 9.

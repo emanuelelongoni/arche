@@ -19,3 +19,24 @@ source:
   last: 329
 references:
 - grp.cosets.coprime-indices
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_4 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Elements are sorted into even and odd permutations.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A_n is normal of index 2 in S_n.
+- atom: grp.cosets.index
+  capability: read
+  reason: The example compares indices.
+- atom: grp.cosets.coprime-indices
+  capability: apply
+  reason: Coprime indices give the index of the intersection and the factorisation.
+prerequisite_assessment:
+  assessor: Fable

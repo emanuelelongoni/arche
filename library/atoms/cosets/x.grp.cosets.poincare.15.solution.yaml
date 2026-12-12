@@ -33,3 +33,15 @@ annotations:
   related_uses:
   - '[[grp.cosets.false-proper-subgroup-infinite-index]], which contrasts $2\mathbb{Z}$ in $\mathbb{Z}$
     with $\mathbb{Q}$; [[grp.foundations.q-no-maximal-subgroup]].'
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups nZ of Z have finite index.
+- atom: grp.cosets.power-lands-in-finite-index
+  capability: apply
+  reason: Some multiple ky with k at most n lies in a subgroup of index n.
+- atom: grp.cosets.index-of-intersection
+  capability: apply
+  reason: The index of the intersection with the factor Q is finite.
+prerequisite_assessment:
+  assessor: Fable

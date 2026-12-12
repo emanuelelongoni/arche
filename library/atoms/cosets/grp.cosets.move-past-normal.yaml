@@ -14,3 +14,19 @@ source:
   last: 172
 references:
 - grp.cosets.false-normal-means-elementwise-commuting
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is that N is normal.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/NormalSubgroups.lean
+  declaration: Arche.Lessons.Cosets.NormalSubgroups.movePastNormalBySolving
+  scope: For a normal subgroup N of any group, the declaration takes arbitrary a in the group and n in
+    N. It gives both rearrangement equalities with the replacement elements written as explicit conjugates,
+    and shows that both conjugates lie in N. The linked counterexample about elementwise commutation is
+    outside its scope.
+evidence_assessment:
+  value: certified
+  assessor: Sol

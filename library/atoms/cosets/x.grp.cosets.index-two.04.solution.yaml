@@ -26,3 +26,12 @@ annotations:
   - The rule (R2) of [[grp.linear.rotation-reflection-rules]] gives the angle of the product, which the
     parity rule cannot; the same parity argument shows that a product of an odd number of transpositions
     is never the identity, from [[grp.permutations.sign]].
+requires:
+- atom: grp.cosets.index-two-parity
+  capability: apply
+  reason: 'Parts 2 and 3: products of elements inside and outside a subgroup of index 2.'
+- atom: grp.linear.rotation-reflection-rules
+  capability: apply
+  reason: SO_2 has index 2 in O_2 and its other coset is the reflections.
+prerequisite_assessment:
+  assessor: Fable

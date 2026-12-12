@@ -30,3 +30,15 @@ annotations:
   related_uses:
   - A Sylow subgroup is shown to be normal in the same way, by showing it is the only one ([[grp.sylow.normal-iff-unique]]).
     Uniqueness of a subgroup of given order inside a cyclic normal subgroup is the reason in [[grp.cosets.subgroup-of-normal-cyclic]].
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The intersection of two subgroups of order p has order 1.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Two such subgroups would have a product set of p^2 elements.
+- atom: grp.cosets.unique-subgroup-of-its-order-normal
+  capability: apply
+  reason: 'Part 1: the only subgroup of its order is normal.'
+prerequisite_assessment:
+  assessor: Fable

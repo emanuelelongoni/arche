@@ -1,0 +1,34 @@
+id: grp.linear.false-odd-sylow-of-gl2-cyclic.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  Take $q = 4$ and $r = 3$. By [[grp.linear.order-of-gl]], $|GL_2(\mathbb{F}_4)| = (4^2 - 1)(4^2 - 4) = 180 = 2^2 \cdot 3^2 \cdot 5$, so a Sylow $3$-subgroup has order $9$. The group $T_2(\mathbb{F}_4)$ of invertible diagonal matrices ([[grp.linear.triangular-and-diagonal-groups]]) has order $(4 - 1)^2 = 9$, so it is one. Every element $\operatorname{diag}(a, b)$ of it satisfies $\operatorname{diag}(a, b)^3 = \operatorname{diag}(a^3, b^3) = I$, because $\mathbb{F}_4^\ast$ has order $3$. So $T_2(\mathbb{F}_4)$ has no element of order $9$ and is not cyclic; it is isomorphic to $C_3 \times C_3$.
+
+  *The step that fails.* In $SL_2(\mathbb{F}_q)$ the factor $q - 1$ occurs once in the order, and a cyclic subgroup of order $q - 1$ contains a Sylow $r$-subgroup. In $GL_2(\mathbb{F}_q)$ the order is $q(q - 1)^2(q + 1)$. When $r$ divides $q - 1$, the largest power of $r$ dividing the order is the square of the largest power $r^e$ dividing $q - 1$, and the diagonal matrices whose entries have order dividing $r^e$ form a Sylow $r$-subgroup isomorphic to $C_{r^e} \times C_{r^e}$: the group $\mathbb{F}_q^\ast$ is cyclic of order $q - 1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]), so its elements of order dividing $r^e$ form a cyclic subgroup of order $r^e$, and each diagonal entry ranges over it. In the example, $SL_2(\mathbb{F}_4)$ has order $60$ and its Sylow $3$-subgroups have order $3$.
+
+  *No smaller field.* For $q = 2$ the group has order $6$ and its Sylow $3$-subgroup has order $3$. For $q = 3$ the group has order $48 = 2^4 \cdot 3$, and no odd prime other than $p = 3$ divides it. So $q = 4$ is the least prime power for which the claim fails.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 494
+  last: 494
+refutes: grp.linear.false-odd-sylow-of-gl2-cyclic
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.linear.order-of-gl
+- grp.linear.triangular-and-diagonal-groups
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Gives the order 180 of the group, and so the order 9 of its Sylow 3-subgroups.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: The diagonal matrices form a subgroup, which here has order 9.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: A subgroup of order 9 in a group of order 180 is a Sylow 3-subgroup.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The multiplicative group of the field is cyclic, so its elements of order dividing r^e form a cyclic subgroup of order r^e; this gives the general shape of the Sylow subgroup when r divides q - 1.
+prerequisite_assessment:
+  assessor: Fable

@@ -27,3 +27,15 @@ annotations:
   - The same unjustified swap is the flaw to look for in any claim that a set of products is closed; compare
     [[grp.cosets.false-permuting-means-commuting]], and the product of cosets in [[grp.cosets.coset-multiplication-well-defined]],
     where the swap is exactly what normality supplies.
+requires:
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: Step (6) is the subgroup test for finite subsets, so it is sound.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness against the claim is in S_3.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness against the claim is in S_3.
+prerequisite_assessment:
+  assessor: Fable

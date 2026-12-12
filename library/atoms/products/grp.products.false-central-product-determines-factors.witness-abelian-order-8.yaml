@@ -1,0 +1,55 @@
+id: grp.products.false-central-product-determines-factors.witness-abelian-order-8
+kind: witness
+cluster: products
+status: draft
+body: |-
+  Take $K = C_4 = \langle c \rangle$ and $C = \lbrace e, c^2 \rbrace$, with
+
+  - $H = C_4 = \langle a \rangle$, $A = \lbrace e, a^2 \rbrace$, $\theta(a^2) = c^2$;
+  - $H' = V_4 = \lbrace e, u, v, uv \rbrace$ ([[grp.zoo.v4]]), $A' = \lbrace e, u \rbrace$, $\theta'(u) = c^2$.
+
+  All four groups are abelian, so every subgroup is central. Let $\langle x \rangle$ be cyclic of order $4$ and $\langle y \rangle$ cyclic of order $2$.
+
+  *$H \circ_\theta K \cong C_4 \times C_2$.* This is case 2 of [[grp.products.central-product-depends-on-amalgam]].
+
+  *$H' \circ_{\theta'} K \cong C_4 \times C_2$.* Here $D_{\theta'} = \lbrace (e, e), (u, c^2) \rbrace$. Every element of $V_4 \times C_4$ is $(u^i v^j, c^n)$ with $i, j$ determined modulo $2$ and $n$ modulo $4$. Define
+
+  $$f : V_4 \times C_4 \to \langle x \rangle \times \langle y \rangle, \qquad f(u^i v^j, c^n) = (x^{2i + n},\ y^{j}) .$$
+
+  It is well defined, because $x^{2i}$ depends only on $i$ modulo $2$; it is a homomorphism, because exponents add; it is onto, because $f(e, c) = (x, e)$ and $f(v, e) = (e, y)$. Its kernel consists of the elements with $j$ even and $2i + n \equiv 0 \pmod 4$, that is, $(i, n) = (0, 0)$ or $(1, 2)$: the kernel is $D_{\theta'}$. By [[grp.homs.first-isomorphism]], $H' \circ_{\theta'} K \cong C_4 \times C_2$.
+
+  So the two central products are isomorphic, of order $8$, while $H = C_4$ is cyclic and $H' = V_4$ is not ([[grp.zoo.v4]], item 2).
+
+  *The order $8$ is the least possible among finite witnesses.* Suppose $H$, $H'$, $K$ are finite and satisfy the hypotheses of the claim, with $H \not\cong H'$. Both central products have order $|H|\,|K|/|C| = |H| \cdot [K : C]$ and $|H'| \cdot [K : C]$, so $|H| = |H'|$. Two groups of the same order at most $3$ are isomorphic, being trivial or cyclic of prime order ([[grp.cosets.prime-order-cyclic]]), so $|H| \ge 4$. If $[K : C] = 1$, then $K = C$ and the map
+
+  $$H \times C \to H, \qquad (h, k) \mapsto h\, \theta^{-1}(k)$$
+
+  is a homomorphism, since $\theta^{-1}(k)$ is central in $H$; it is onto, and its kernel is the set of $(h, k)$ with $h = \theta^{-1}(k)^{-1}$, which is $D_\theta$. So $H \circ_\theta K \cong H$, likewise $H' \circ_{\theta'} K \cong H'$, and $H \cong H'$, a contradiction. Hence $[K : C] \ge 2$ and the central product has order at least $4 \cdot 2 = 8$.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 681
+  last: 681
+refutes: grp.products.false-central-product-determines-factors
+references:
+- grp.cosets.prime-order-cyclic
+- grp.homs.first-isomorphism
+- grp.products.central-product-depends-on-amalgam
+- grp.zoo.v4
+requires:
+- atom: grp.products.central-product-depends-on-amalgam
+  capability: apply
+  reason: Its second case identifies the central product of two cyclic groups of order 4 over their subgroups of order 2.
+- atom: grp.pgroups.central-product
+  capability: apply
+  reason: The subgroup divided out is computed from the definition, and the order of a finite central product is used in the minimality argument.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: Supplies the elements of the Klein four-group and that it is not cyclic.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identifies each quotient with the image of a surjective homomorphism whose kernel is the subgroup divided out.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Groups of order 2 or 3 are cyclic, so two groups of the same order below 4 are isomorphic.
+prerequisite_assessment:
+  assessor: Fable

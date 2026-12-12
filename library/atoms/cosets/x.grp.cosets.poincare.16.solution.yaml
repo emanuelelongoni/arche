@@ -56,3 +56,21 @@ annotations:
   related_uses:
   - '[[grp.actions.n-factorial]] uses the same homomorphism to embed $G/\mathrm{core}(H)$ in $S_n$; [[grp.free.schreier-lemma]]
     works with a finitely generated group and a subgroup of finite index; Exercise 14.'
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Left multiplication permutes the left cosets of H.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The permutation of the cosets is a homomorphism to S_n, fixed by the images of the generators.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: xH = H exactly when x lies in H.
+- atom: grp.cosets.poincare-several-subgroups
+  capability: apply
+  reason: A finite intersection of subgroups of finite index has finite index.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Conjugation carries a subgroup of index k to one of index k.
+prerequisite_assessment:
+  assessor: Fable

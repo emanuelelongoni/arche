@@ -1,0 +1,65 @@
+id: grp.products.hyperoctahedral
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (the hyperoctahedral group).** Let $n \ge 1$. A *signed permutation matrix* is a real $n \times n$ matrix with exactly one non-zero entry in each row and exactly one in each column, each of these entries being $1$ or $-1$. Let $B_n$ be the set of signed permutation matrices, $D$ the set of diagonal matrices with diagonal entries $\pm 1$, and $W$ the set of permutation matrices $P_\sigma$, $\sigma \in S_n$, where $P_\sigma e_j = e_{\sigma(j)}$ for the standard basis vectors $e_1, \dots, e_n$ ([[grp.linear.permutation-matrices-and-inversions]]). For a function $f \colon \lbrace 1, \dots, n \rbrace \to \lbrace 1, -1 \rbrace$ write $\operatorname{diag}(f)$ for the diagonal matrix with entries $f(1), \dots, f(n)$.
+
+  1. *A group, and a semidirect product.* $B_n$ is a subgroup of the orthogonal group $O(n)$. Every element of $B_n$ is $d P_\sigma$ for exactly one $d \in D$ and one $\sigma \in S_n$. $D$ is a normal subgroup of $B_n$ isomorphic to $C_2^n$, $W$ is a subgroup isomorphic to $S_n$, and $B_n$ is the internal semidirect product of $D$ by $W$ ([[grp.products.semidirect-decomposition]]).
+
+  2. *A wreath product.* Let $C_2 = \lbrace 1, -1 \rbrace$ under multiplication and let $S_n$ act on $\lbrace 1, \dots, n \rbrace$ in the natural way. The wreath product $C_2 \wr S_n$ for this action ([[grp.products.wreath-product]]) is the set of pairs $(f, \sigma)$ with product $(f, \sigma)(f', \sigma') = (f \cdot (\sigma \cdot f'),\ \sigma\sigma')$, where $(\sigma \cdot f')(i) = f'(\sigma^{-1}(i))$ and functions are multiplied value by value. The map
+
+  $$\Psi \colon C_2 \wr S_n \to B_n, \qquad \Psi(f, \sigma) = \operatorname{diag}(f)\, P_\sigma$$
+
+  is an isomorphism of groups. In particular $|B_n| = 2^n\, n!$.
+
+  3. *The symmetries of the cube.* Let $Q = \lbrace x \in \mathbb{R}^n : |x_i| \le 1 \text{ for all } i \rbrace$ be the $n$-dimensional cube and $V = \lbrace x \in \mathbb{R}^n : x_i = \pm 1 \text{ for all } i \rbrace$ the set of its $2^n$ vertices. For a real $n \times n$ matrix $g$ the following are equivalent:
+
+     - (a) $g \in B_n$;
+     - (b) $g(Q) = Q$;
+     - (c) $g(V) = V$.
+
+  So $B_n$ is the group of all linear maps of $\mathbb{R}^n$ that carry the cube onto itself, and in particular the group of all orthogonal maps that do: $B_n = \lbrace g \in O(n) : g(Q) = Q \rbrace$.
+
+  The group $B_n$ is called the *hyperoctahedral group*. The name comes from the solid with vertices $\pm e_1, \dots, \pm e_n$ (for $n = 3$ the octahedron), which the same matrices carry onto itself, since they permute these $2n$ points. The centre of $B_n$, its rotation subgroup and the cases $n = 2$ and $n = 3$ are in [[grp.products.hyperoctahedral-centre-and-rotations]].
+
+  *On the word symmetry.* Here a symmetry of the cube is an orthogonal map carrying $Q$ onto $Q$, that is, a distance-preserving map that fixes the centre $0$. For $n = 2$ every distance-preserving map of the plane that carries the square onto itself fixes its centre ([[grp.linear.eg-symmetries-of-the-square-in-o2]]).
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 723
+  last: 723
+references:
+- grp.linear.permutation-matrices-and-inversions
+- grp.products.semidirect-decomposition
+- grp.products.wreath-product
+- grp.products.hyperoctahedral-centre-and-rotations
+- grp.linear.eg-symmetries-of-the-square-in-o2
+requires:
+- atom: grp.products.wreath-product
+  capability: read
+  reason: Part 2 identifies the group with the wreath product of C_2 by S_n acting on n points.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: Part 1 says the group is the internal semidirect product of the diagonal sign matrices by the permutation matrices.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: read
+  reason: Fixes the convention for the permutation matrix of a permutation.
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The group is a subgroup of the orthogonal group, and the symmetries of the cube are orthogonal maps.
+relations:
+- relation: specialises
+  target: grp.linear.monomial-group
+  reason: Over the real numbers the signed permutation matrices are the monomial matrices whose non-zero entries are 1 or -1; the semidirect decomposition is the one of the monomial group restricted to them.
+- relation: illuminates
+  target: grp.zoo.s4-cube
+  reason: For n = 3 the matrices of determinant 1 in this group are the 24 rotations of the cube.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Products/Hyperoctahedral.lean
+  declaration: Arche.Lessons.Products.Hyperoctahedral.hyperoctahedral
+  scope: All three numbered parts for every n at least 1. Matrices are real and indexed by Fin n, with exactly one non-zero entry in each row and each column, each such entry a sign; signs are the units of the integers embedded in the reals. The permutation matrix of the prose is Mathlib's permMatrix of the inverse permutation. The wreath product is a semidirect product defined in the file with the product rule of the statement. The file proves the unique factorisation, the multiplication rule, the group isomorphism, inclusion in the orthogonal group, the order, the internal semidirect decomposition, the number of vertices, and the equivalence of the three conditions on the cube for an arbitrary real matrix. The remarks on the name, on the solid with vertices ±e_i and on distance-preserving maps of the square are not in the file.
+evidence_assessment:
+  value: certified
+  assessor: Astra

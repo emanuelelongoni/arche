@@ -28,3 +28,21 @@ annotations:
   - '[[tech.squeeze-by-coprime-divisibility]]: $[NH : H]$ divides both $\lvert N \rvert$ and $[G:H]$.'
   related_uses:
   - '[[grp.cosets.coprime-indices]]; [[grp.sylow.order-pq]]; Exercise 11.'
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: 'Part 1: NH is the union of [N : N ∩ H] left cosets of H.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: '[N : N ∩ H] divides |N|.'
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law for H, NH, G.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness for (b) is in S_3.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness for (b) is in S_3.
+prerequisite_assessment:
+  assessor: Fable

@@ -23,3 +23,23 @@ relations:
   target: grp.permutations.sign
   reason: 'Applied to A_n in S_n, the parity map of the theorem is the sign: a permutation is even exactly
     when it lies in A_n, and the rule ''even times odd is odd'' is the parity rule.'
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that H has index 2.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Parts 4 and 5 are about homomorphisms onto {1, -1} and their kernels.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/IndexTwoParity.lean
+  declaration: Arche.Lessons.Cosets.Statements.IndexTwoParity.indexTwoParity
+  scope: In an arbitrary group, Subgroup.index = 2 asserts exactly two left cosets, and the two signs
+    are modelled by the multiplicative form of ZMod 2. The certificate gives inversion and binary parity,
+    counts outside factors in ordered list products, and gives a surjective sign homomorphism specified
+    by its values and kernel. It also recovers the index and parity map from any surjective sign homomorphism
+    and gives the stated inverse bijection.
+evidence_assessment:
+  value: certified
+  assessor: Sol

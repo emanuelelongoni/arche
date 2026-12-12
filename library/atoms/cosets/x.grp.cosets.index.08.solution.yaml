@@ -42,3 +42,12 @@ annotations:
     is the simplest case of [[grp.linear.primitive-iff-maximal-stabiliser]], where point stabilisers are maximal
     exactly when the action is primitive. [[grp.cosets.false-maximal-has-prime-index]] gives a witness
     of order $12$.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Identifies the left cosets of the point stabiliser by the image of 4.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The 4-cycle lies in the dihedral subgroup of order 8.
+prerequisite_assessment:
+  assessor: Fable

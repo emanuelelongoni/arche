@@ -18,3 +18,27 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: N is normal in each case.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The size and identity of HN are asked for.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Part (a) is set in A_4.
+- atom: grp.zoo.v4
+  capability: read
+  reason: N is V_4 in parts (a) and (d).
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: N is A_4 in part (c).
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part (b) is set in D_6.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Several subgroups are given by generators.
+prerequisite_assessment:
+  assessor: Fable

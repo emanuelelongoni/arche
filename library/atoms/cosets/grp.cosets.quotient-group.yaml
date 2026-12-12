@@ -25,3 +25,23 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: read
   reason: Normality of the denominator is what permits multiplication of its cosets.
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: The underlying set of the quotient group is G/N.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 3 gives the order of the quotient as the index.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/QuotientGroup.lean
+  declaration: Arche.Lessons.Cosets.Statements.QuotientGroup.quotientGroup
+  scope: For a normal subgroup, the certificate gives multiplication by representatives and the pointwise
+    set product of the corresponding left cosets, together with the group laws, identity, inverse, and
+    integer powers. It identifies the cardinality of the quotient with the cardinality of the range of
+    left cosets even at infinite index, and gives the size ratio for a finite ambient group. It states
+    the representative equality and identity criteria and also gives the addition, zero and negation formulas
+    in the additive version.
+evidence_assessment:
+  value: certified
+  assessor: Sol

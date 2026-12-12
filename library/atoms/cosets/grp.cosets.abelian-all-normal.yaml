@@ -14,3 +14,22 @@ source:
   last: 179
 references:
 - grp.cosets.centre
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each part concludes that a subgroup is normal.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part 3 is about abelian groups, and a central element is one commuting with every element.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/AbelianAllNormal.lean
+  declaration: Arche.Lessons.Cosets.Statements.AbelianAllNormal.normalSubgroupsForFree
+  scope: In any group the bottom and top subgroups are normal, and any subgroup whose elements each commute
+    with all ambient elements is normal. The centre is the Mathlib centre subgroup, and the theorem also
+    states normality of the centre itself and of every ambient subgroup contained in it. An explicit commutativity
+    hypothesis on the ambient group gives normality of all its subgroups.
+evidence_assessment:
+  value: certified
+  assessor: Sol

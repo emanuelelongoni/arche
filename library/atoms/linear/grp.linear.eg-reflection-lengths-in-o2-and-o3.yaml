@@ -1,0 +1,45 @@
+id: grp.linear.eg-reflection-lengths-in-o2-and-o3
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (how many reflections an element of $O(2)$ or $O(3)$ needs).** By part 1 of [[grp.linear.reflections-generate-orthogonal-groups]], the least number of reflections with product $A$ is $d(A) = n - \dim \operatorname{Fix}(A)$.
+
+  | Group | Element $A$ | $\operatorname{Fix}(A)$ | $d(A)$ | A shortest product |
+  |---|---|---|---|---|
+  | $O(2)$ | $I$ | the plane | $0$ | empty |
+  | $O(2)$ | $\mathrm{Ref}(\varphi)$ | the line at angle $\varphi$ | $1$ | itself |
+  | $O(2)$ | $\mathrm{Rot}(\theta)$, $\theta \notin 2\pi\mathbb{Z}$ | $\lbrace 0 \rbrace$ | $2$ | $\mathrm{Ref}(\theta/2)\,\mathrm{Ref}(0)$ |
+  | $O(3)$ | $I$ | the space | $0$ | empty |
+  | $O(3)$ | $s_a$ | the plane $a^\perp$ | $1$ | itself |
+  | $O(3)$ | $\operatorname{diag}(1, -1, -1)$, the half turn about the $x_1$-axis | the $x_1$-axis | $2$ | $s_{e_2} s_{e_3}$ |
+  | $O(3)$ | $-I$ | $\lbrace 0 \rbrace$ | $3$ | $s_{e_1} s_{e_2} s_{e_3}$ |
+  | $O(3)$ | $\begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix}$ | $\lbrace 0 \rbrace$ | $3$ | $s_{e_1 - e_2}\, s_{e_2}\, s_{e_3}$ |
+
+  *Checks.* In $O(2)$: $\mathrm{Ref}(\theta/2)\,\mathrm{Ref}(0) = \mathrm{Rot}(\theta)$ by rule (R2) of [[grp.linear.rotation-reflection-rules]], and $\mathrm{Rot}(\theta) - I$ has determinant $2 - 2\cos\theta$, which is non-zero when $\theta \notin 2\pi\mathbb{Z}$. In $O(3)$: $s_{e_i}$ changes the sign of the $i$-th coordinate, which gives the rows for the half turn and for $-I$. In the last row, $s_{e_1 - e_2}$ exchanges the first two coordinates, so $s_{e_1 - e_2} s_{e_2} s_{e_3}$ sends $(x_1, x_2, x_3)$ to $(-x_2, x_1, -x_3)$, which is the matrix shown: a quarter turn about the $x_3$-axis followed by the reflection in the plane $x_3 = 0$. It fixes only $0$, because $x_1 = -x_2$, $x_2 = x_1$ and $x_3 = -x_3$ force $x = 0$.
+
+  *Boundary cases.*
+
+  - *The elements of order $2$ in $O(3)$ need $1$, $2$ or $3$ reflections.* A reflection, a half turn and $-I$ all have order $2$. So an element of order $2$ in $O(3)$ need not be a reflection.
+  - *Determinant $-1$ does not mean "one reflection".* The last two rows have determinant $-1$ and fix no non-zero vector, so they are not reflections; the last one has order $4$.
+  - *The parity of $d(A)$ is the determinant* (part 3 of the theorem): the rows with $d(A)$ even are exactly those in $SO(2)$ or $SO(3)$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 655
+  last: 655
+references:
+- grp.linear.reflections-generate-orthogonal-groups
+- grp.linear.rotation-reflection-rules
+requires:
+- atom: grp.linear.reflections-generate-orthogonal-groups
+  capability: apply
+  reason: Each row evaluates the least number of reflections given by part 1 of the theorem.
+- atom: grp.linear.rotation-reflection-rules
+  capability: apply
+  reason: Rule (R2) writes a rotation of the plane as a product of two reflections.
+relations:
+- relation: illuminates
+  target: grp.linear.reflections-generate-orthogonal-groups
+  reason: The least number of reflections for each kind of element in dimensions 2 and 3, including the two kinds of element of determinant -1 in dimension 3 and the three kinds of element of order 2.
+prerequisite_assessment:
+  assessor: Fable

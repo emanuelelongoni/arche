@@ -1,0 +1,4622 @@
+{
+ "audit": {
+  "report": "lessons/audit/cas/REPORT.md",
+  "findings": "lessons/audit/cas/<cluster>-findings.md",
+  "date": "2026-12-09",
+  "note": "The report and findings files are source documents at the revision in library/migration/revision.json. 'unchecked' copies the column 'Units without' of the report's table (the two technique rows added). A unit is unchecked when it has no row in a table of its cluster's findings file."
+ },
+ "unchecked": {
+  "foundations": 326,
+  "cosets": 354,
+  "homomorphisms": 218,
+  "products": 198,
+  "permutations": 93,
+  "actions": 232,
+  "pgroups": 142,
+  "sylow": 154,
+  "abelian": 194,
+  "series": 131,
+  "solvable": 129,
+  "nilpotent": 153,
+  "free": 182,
+  "classification": 94,
+  "linear": 100,
+  "extensions": 127,
+  "zoo": 215,
+  "order": 379,
+  "techniques": 46
+ },
+ "units": {
+  "grp.cosets.set-product": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.set-product": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "every Small Groups library group of orders 1 through 24: empty factors and singleton translations by their element contributions; C2 with S=C2: squares are strictly contained in SS and SS^(-1) is C2, which has two elements"
+    }
+   }
+  },
+  "grp.cosets.set-product-laws": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.set-product-laws": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.coset": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.coset": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "every Small Groups library group of orders 1 through 24, every subgroup and representative: membership in its own left and right cosets"
+    },
+    "grp.cosets.left-cosets-partition": {
+     "outcome": "certified"
+    },
+    "grp.cosets.left-cosets-partition.proof": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof uses an arbitrary representative and a shared element to establish disjointness of distinct left cosets."
+    },
+    "grp.cosets.right-cosets-partition": {
+     "outcome": "certified"
+    },
+    "grp.cosets.right-cosets-partition.proof": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof uses identity membership and the equality criterion for arbitrary right cosets that share an element."
+    },
+    "grp.cosets.coset-partitions": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.coset-equality": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.coset-equality": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.cosets-same-size": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.cosets-same-size": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.coset-space": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.coset-space": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "every Small Groups library group of orders 1 through 24, every subgroup H: left and right counts and index formula, all subsets X by independent coset occupancies (cosets met, saturation and disjoint union), and saturation of KH for every subgroup K"
+    }
+   }
+  },
+  "grp.cosets.left-right-bijection": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.left-right-bijection": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.transversal": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.transversal": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "every Small Groups library group of orders 1 through 24, every subgroup: both factorisation tests for all subsets by independent coset occupancies, coset bijection, existence and every choice in the identity coset"
+    },
+    "grp.cosets.transversal-unique-factorisation": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.cosets-characterised": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.cosets-characterised": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.set-product-laws.proof-unwind-the-definitions": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.set-product-laws.proof-unwind-the-definitions": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof derives identities for arbitrary subsets by membership and cancellation, and its numbered rules are references."
+    }
+   }
+  },
+  "grp.cosets.coset.proof-equivalence-relation": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.coset.proof-equivalence-relation": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof derives the equivalence axioms for arbitrary group elements from the subgroup axioms."
+    }
+   }
+  },
+  "grp.cosets.coset.proof-overlapping-cosets-coincide": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.coset.proof-overlapping-cosets-coincide": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof cancels arbitrary factors in a common element of two cosets."
+    }
+   }
+  },
+  "grp.cosets.coset.proof-orbits-of-right-multiplication": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.coset.proof-orbits-of-right-multiplication": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof computes a symbolic action law and identifies its orbits for arbitrary groups and subgroups."
+    },
+    "grp.cosets.coset.proof-orbits-of-right-multiplication.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The comparison counts and contrasts three written arguments and refers out to counterexamples."
+    }
+   }
+  },
+  "grp.cosets.coset-equality.proof-absorb-into-h": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.coset-equality.proof-absorb-into-h": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof moves between general membership and equality criteria by absorbing arbitrary subgroup elements."
+    }
+   }
+  },
+  "grp.cosets.cosets-same-size.proof-translation-is-a-bijection": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.cosets-same-size.proof-translation-is-a-bijection": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof gives mutually inverse translation maps for an arbitrary subgroup and representative."
+    }
+   }
+  },
+  "grp.cosets.left-right-bijection.proof-inversion-swaps-sides": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.left-right-bijection.proof-inversion-swaps-sides": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof gives set inversion as a bijection on unspecified coset spaces."
+    }
+   }
+  },
+  "grp.cosets.left-right-bijection.proof-check-representatives": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.left-right-bijection.proof-check-representatives": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof checks independence of representatives symbolically using the coset equality criterion."
+    },
+    "grp.cosets.left-right-bijection.proof-check-representatives.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The comparison explains why a symbolic rule for arbitrary representatives can fail and cites a separate witness."
+    }
+   }
+  },
+  "grp.cosets.transversal.proof-one-representative-per-coset": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.transversal.proof-one-representative-per-coset": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof derives existence and uniqueness of an arbitrary element’s factorisation from the transversal condition and conversely."
+    }
+   }
+  },
+  "grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof uses the ternary closure criterion and translation to recover arbitrary subgroups, with no specified subset."
+    }
+   }
+  },
+  "grp.cosets.eg-residue-classes": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.eg-residue-classes": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "n=0: zero lattice has only 0; n=1 through 24: lattice indices, all quotient residues and representative pairs, left/right agreement in the additive quotients, and remainders of the listed representatives"
+    }
+   }
+  },
+  "grp.cosets.eg-geometric-cosets": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.eg-geometric-cosets": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The example characterises whole families of parallel lines, real cosets modulo the integers, circles and rays with no specified pair of representatives or points to compare."
+    }
+   }
+  },
+  "grp.cosets.eg-matrices-of-fixed-determinant": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.eg-matrices-of-fixed-determinant": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "all matrices in GL(1,2), GL(1,3), GL(2,2) and GL(2,3): both SL cosets equal every determinant fibre, with the diagonal representative for each nonzero determinant"
+    }
+   }
+  },
+  "grp.cosets.eg-odd-integers": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.eg-odd-integers": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "both residues modulo 2: the odd coset, exclusion of 0, 1 outside 2Z, sum of two odds and ternary closure of odds"
+    }
+   }
+  },
+  "grp.cosets.false-translates-of-a-submonoid-partition": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.false-translates-of-a-submonoid-partition": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The refuted claim gives a general assertion and a finite-group explanation for its plausibility, with the specific counterexample in its separate witness atom."
+    },
+    "grp.cosets.false-translates-of-a-submonoid-partition.witness": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "exact rational half-lines for N and 1+N, then integer points: 0 is in N, addition preserves the half-line, 1 lies in both translates, 0 lies only in N, and the difference 1-0 is in N while 0-1 is outside"
+    }
+   }
+  },
+  "x.grp.cosets.cosets.04": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.cosets.04": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The task asks for the missing inference after the equation equating an arbitrary product to the identity."
+    },
+    "x.grp.cosets.cosets.04.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The answer cancels an arbitrary subgroup element and observes uniqueness of the subgroup coset without specifying a group."
+    }
+   }
+  },
+  "x.grp.cosets.cosets.08": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.cosets.08": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The task asks for an ordering of proof lines and identification of a distractor, which concerns their logical dependencies."
+    },
+    "x.grp.cosets.cosets.08.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The answer orders the proof lines and diagnoses a general noncommuting product without naming a finite instance."
+    }
+   }
+  },
+  "x.grp.cosets.cosets.11": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.cosets.11": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The problem concerns full circles and rays in the infinite group of nonzero complex numbers, with no specified circle–ray intersection to compute."
+    },
+    "x.grp.cosets.cosets.11.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The answer names the unit circle and positive real ray as infinite transversals and gives the intersection formula for variable radii and directions."
+    }
+   }
+  },
+  "x.grp.cosets.cosets.12": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.cosets.12": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "every Small Groups library group of orders 1 through 24, all subgroup and representative pairs for inclusion, uniqueness, intersection and conjugation; S3 with H={e,(1 2)} admits the requested coset"
+    },
+    "x.grp.cosets.cosets.12.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "S3: (1 3) conjugates (1 2) to (2 3); (2 3)(1 3)=(1 2 3), the displayed left coset and all three right cosets of H, and {e,(2 3)} as the unique subgroup giving the displayed coset on the right"
+    }
+   }
+  },
+  "x.grp.cosets.cosets.13": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.cosets.13": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "every Small Groups library group of orders 1 through 24: all subset triples for both union equalities and both intersection inclusions by exhaustive output-membership states, plus every singleton multiplier and both subset inputs for the intersection equality by output preimage"
+    },
+    "x.grp.cosets.cosets.13.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The answer uses membership and cancellation for arbitrary subsets and refers the reader to another exercise for counterexamples."
+    }
+   }
+  },
+  "x.grp.cosets.cosets.16": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.cosets.16": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "abelian members of every Small Groups library group of orders 1 through 24, every positive power modulo the group exponent and every target: subgroup kernels and nonempty coset fibres; all residues in Z/12 and all subgroup cosets in S3 for the two named instances"
+    },
+    "x.grp.cosets.cosets.16.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "Z/12: kernel 0,3,6,9, coset 1,4,7,10 and all stated integer products and congruences; S3: full square-identity fibre, failure to be either coset, and both stated permutation calculations"
+    }
+   }
+  },
+  "x.grp.cosets.cosets.17": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.cosets.17": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "D3,D4,D5,D6: common cosets and element counts; every Small Groups library group of orders 1 through 24: every dihedral generating pair in D3 through D12, common cosets and exactly which elements give equal left and right cosets"
+    },
+    "x.grp.cosets.cosets.17.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "D3,D4,D5,D6: orders 6,8,10,12, rotations, reflections, the four table rows (k=0; 0,2; 0; 0,3), the corresponding left and right coset formulas, common cosets and element counts 2,4,2,4, and central half turns in D4 and D6"
+    }
+   }
+  },
+  "x.grp.cosets.cosets.18": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.cosets.18": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "every Small Groups library group of orders 1 through 24, every subgroup and element: normaliser subgroup and containment, its common cosets and their index count"
+    },
+    "x.grp.cosets.cosets.18.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "D3 through D12 for the stated reflection subgroup: normaliser element lists and quotient counts 1 for odd n and 2 for even n"
+    }
+   }
+  },
+  "x.grp.cosets.cosets.19": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.cosets.19": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "every Small Groups library group of orders 1 through 24, every subgroup: a maximum matching of the coset intersection graph yields a common transversal"
+    },
+    "x.grp.cosets.cosets.19.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.01-cosets.sage.json",
+     "cases": "S3: the two double cosets, both displayed left and right coset lists outside H, all four singleton intersections and all four common transversals, including {e,(1 3),(2 3)}"
+    }
+   }
+  },
+  "grp.cosets.euler-phi": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.euler-phi": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.02-lagrange.sage.json",
+     "cases": "phi(1)=1 and phi(12)=4 with representatives 1,5,7,11; coprimality, inverses, unit-group size and closure for every modulus with phi(n)<=24 (searched 1<=n<=1152), including prime and prime-power formulas and counts of multiples of p where applicable"
+    }
+   }
+  },
+  "grp.cosets.lagrange": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.lagrange": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.order-of-element-divides": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.order-of-element-divides": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.prime-order-cyclic": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.prime-order-cyclic": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.fermat-euler": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.fermat-euler": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.coprime-orders-meet-trivially": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.coprime-orders-meet-trivially": {
+     "outcome": "certified"
+    },
+    "grp.cosets.coprime-order-intersection": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.lagrange.proof-cosets-equal-size": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.lagrange.proof-cosets-equal-size": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof counts arbitrary cosets by an unspecified subgroup order and gives no numerical coset example."
+    }
+   }
+  },
+  "grp.cosets.lagrange.proof-free-action": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.lagrange.proof-free-action": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The action and its singleton stabilisers are described for arbitrary groups and points, with no particular action to compute."
+    },
+    "grp.cosets.lagrange.proof-free-action.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The comparison discusses the coset bijection and the scope of free actions and transversals without fixing a group or set."
+    }
+   }
+  },
+  "grp.cosets.order-of-element-divides.proof-lagrange-for-the-cyclic-subgroup": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.order-of-element-divides.proof-lagrange-for-the-cyclic-subgroup": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The cyclic subgroup and the alternative multiplication arguments involve only an arbitrary element of an unspecified group."
+    }
+   }
+  },
+  "grp.cosets.prime-order-cyclic.proof-subgroup-order-divides-p": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.prime-order-cyclic.proof-subgroup-order-divides-p": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The dichotomy between the trivial subgroup and the entire group is given for an unspecified prime p and no named group."
+    }
+   }
+  },
+  "grp.cosets.fermat-euler.proof-order-in-the-unit-group": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.fermat-euler.proof-order-in-the-unit-group": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The reduction to a unit-group order uses an unspecified modulus, prime and residue throughout."
+    }
+   }
+  },
+  "grp.cosets.fermat-euler.proof-multiply-all-units": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.fermat-euler.proof-multiply-all-units": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The product of all units is a symbolic product for an unspecified modulus and multiplier."
+    },
+    "grp.cosets.fermat-euler.proof-multiply-all-units.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The comparison discusses commutativity, cancellation and the binomial theorem without a particular product or modulus."
+    }
+   }
+  },
+  "grp.cosets.coprime-orders-meet-trivially.proof-intersection-is-a-subgroup-of-both": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.coprime-orders-meet-trivially.proof-intersection-is-a-subgroup-of-both": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The two divisibility deductions use unspecified subgroup orders and give no particular intersection."
+    }
+   }
+  },
+  "grp.cosets.coprime-orders-meet-trivially.proof-element-orders": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.coprime-orders-meet-trivially.proof-element-orders": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof deduces identity from an arbitrary element order dividing one, with no particular element or pair of subgroups."
+    },
+    "grp.cosets.coprime-orders-meet-trivially.proof-element-orders.comparison": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.02-lagrange.sage.json",
+     "cases": "V4 has order 4, every element order divides d=2, and 4 does not divide 2"
+    }
+   }
+  },
+  "grp.cosets.false-proper-subgroup-is-smaller": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.false-proper-subgroup-is-smaller": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The refuted assertion is about arbitrary groups and its finite half-size remark names no group or subgroup."
+    },
+    "grp.cosets.false-proper-subgroup-is-smaller.witness": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.02-lagrange.sage.json",
+     "cases": "2Z is proper (2 is in it and 1 is outside); doubling Z onto 2Z has invertible matrix [1] in their respective integer bases; index 2 and the even and odd cosets represented by residues 0 and 1 modulo 2"
+    }
+   }
+  },
+  "x.grp.cosets.lagrange.03": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.lagrange.03": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.02-lagrange.sage.json",
+     "cases": "all Small Groups of orders 4 and 9; subgroup existence and the two generator branches for every nonidentity element"
+    },
+    "x.grp.cosets.lagrange.03.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The missing-step argument computes the order of a power in terms of an unspecified prime p without a numerical example."
+    }
+   }
+  },
+  "x.grp.cosets.lagrange.05": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.lagrange.05": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The task asks for the logical ordering and exclusion of proof lines, and supplies no particular group or cosets."
+    },
+    "x.grp.cosets.lagrange.05.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.02-lagrange.sage.json",
+     "cases": "S3: H={e,(1 2)} is a subgroup; (1 3)H differs from H(1 3) in right-to-left composition and lacks the identity"
+    }
+   }
+  },
+  "x.grp.cosets.lagrange.10": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.lagrange.10": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.02-lagrange.sage.json",
+     "cases": "all six Small Groups of orders 1 through 5; every element pair commutes"
+    },
+    "x.grp.cosets.lagrange.10.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.02-lagrange.sage.json",
+     "cases": "all groups of the stated orders 1,2,3,4,5: trivial group, cyclic prime-order groups, both order-4 cases and abelianness"
+    }
+   }
+  },
+  "x.grp.cosets.lagrange.11": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.lagrange.11": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.02-lagrange.sage.json",
+     "cases": "all Small Groups of orders 1 through 24; all pairs of distinct equal prime-order subgroups, element counts for each prime dividing the group order, even count for order 3 and existence of a count of 8"
+    },
+    "x.grp.cosets.lagrange.11.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.02-lagrange.sage.json",
+     "cases": "A4: the eight elements of order 3 are its 3-cycles, each in exactly one of four order-3 subgroups"
+    }
+   }
+  },
+  "x.grp.cosets.lagrange.12": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.lagrange.12": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.02-lagrange.sage.json",
+     "cases": "all Small Groups of orders 1 through 24, every element and every coprime exponent class modulo the group order; S3 at k=5 and k=2"
+    },
+    "x.grp.cosets.lagrange.12.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.02-lagrange.sage.json",
+     "cases": "all six elements of S3: gcd(5,6)=1, fifth powers equal inverses and inversion is involutive; the square map has the stated three values and identity has four preimages"
+    }
+   }
+  },
+  "x.grp.cosets.lagrange.13": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.lagrange.13": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.02-lagrange.sage.json",
+     "cases": "every residue for prime moduli 2,3,5,7,11,13,17,19,23, checking both congruences on their stated domains"
+    },
+    "x.grp.cosets.lagrange.13.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The binomial induction fixes a = 0 for its base identity but leaves the exponent p unspecified and gives no numerical prime or modulus."
+    }
+   }
+  },
+  "x.grp.cosets.lagrange.15": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.lagrange.15": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.02-lagrange.sage.json",
+     "cases": "all Small Groups of orders 6,10,14,22; each has an element of order half the group order"
+    },
+    "x.grp.cosets.lagrange.15.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The four-element set arises inside a contradiction hypothesis on a group of unspecified order 2p, without a named group or elements to multiply."
+    }
+   }
+  },
+  "x.grp.cosets.lagrange.16": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.lagrange.16": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.02-lagrange.sage.json",
+     "cases": "all Small Groups of orders 2 through 24; size bound for every proper subgroup and union bound for every proper-subgroup pair at odd orders"
+    },
+    "x.grp.cosets.lagrange.16.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The index and union-size inequalities involve only unspecified subgroup orders and a variable least prime divisor."
+    }
+   }
+  },
+  "x.grp.cosets.lagrange.17": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.lagrange.17": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "All three decisions quantify over infinite ambient groups and the prompt supplies no particular finite witness or exact arithmetic instance."
+    },
+    "x.grp.cosets.lagrange.17.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.02-lagrange.sage.json",
+     "cases": "part (c): the exact rational products and inverses of 1 and -1 give a two-element subgroup of the nonzero reals"
+    }
+   }
+  },
+  "x.grp.cosets.lagrange.18": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.lagrange.18": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.02-lagrange.sage.json",
+     "cases": "all subgroups of all Small Groups of orders 1 through 24; 1 through 15 are converse orders except 12, and all prime powers and twice-odd-prime orders through 24 are converse orders"
+    },
+    "x.grp.cosets.lagrange.18.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.02-lagrange.sage.json",
+     "cases": "orders 1 through 15, including stated divisor lists, order-8 element and subgroup cases, A4 without an order-6 subgroup, cyclic order 15 with elements of orders 3 and 5, and the four count splits of 14; order 24: C24 and S4 have every divisor order, while SL(2,3) lacks an order-12 subgroup; all 24 matrices, stated element-order counts, squares and 18-element count"
+    }
+   }
+  },
+  "grp.cosets.index": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "all 74 Small Groups library groups of orders 1 through 24, every subgroup: left and right coset counts, order quotient, index one exactly for the whole group, and singleton cosets of the trivial subgroup"
+    },
+    "grp.cosets.index-left-right-cardinal": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.tower": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.tower": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It defines a chain, its length and strictness without asserting a proposition or giving a specific chain."
+    }
+   }
+  },
+  "grp.cosets.index-multiplicative": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-multiplicative": {
+     "outcome": "certified"
+    },
+    "grp.cosets.index-multiplicative-finite-group": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.transversal-product": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.transversal-product": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.prime-index-maximal": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.prime-index-maximal": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.power-lands-in-finite-index": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.power-lands-in-finite-index": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.index.proof-inversion-bijection": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index.proof-inversion-bijection": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It derives equality of left and right coset counts by inversion and the finite order quotient by Lagrange, using only arbitrary groups and cosets."
+    }
+   }
+  },
+  "grp.cosets.index-multiplicative.proof-refine-the-partition": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-multiplicative.proof-refine-the-partition": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "all 74 Small Groups library groups of orders 1 through 24, length-zero tower only: self-index and empty product both 1"
+    }
+   }
+  },
+  "grp.cosets.index-multiplicative.proof-divide-orders": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-multiplicative.proof-divide-orders": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It cancels symbolic group orders in the three finite index formulas without giving numerical orders or indices."
+    },
+    "grp.cosets.index-multiplicative.proof-divide-orders.comparison": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "6Z <= 2Z <= Z: quotient indices 2, 3, 6 by residues and all three groups of rank 1"
+    }
+   }
+  },
+  "grp.cosets.transversal-product.proof-unique-factorisation": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.transversal-product.proof-unique-factorisation": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It derives uniqueness of the products and their coset representatives for arbitrary transversals, with no specified products to evaluate."
+    }
+   }
+  },
+  "grp.cosets.prime-index-maximal.proof-tower-law-forces-a-trivial-factor": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.prime-index-maximal.proof-tower-law-forces-a-trivial-factor": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It uses an arbitrary prime and symbolic index factors to rule out an intermediate subgroup, with no particular prime or group."
+    }
+   }
+  },
+  "grp.cosets.power-lands-in-finite-index.proof-pigeonhole-on-cosets": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.power-lands-in-finite-index.proof-pigeonhole-on-cosets": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It applies pigeonhole to a symbolic list of powers and divides a symbolic factorial, with no specific exponent, element or group."
+    }
+   }
+  },
+  "grp.cosets.power-lands-in-finite-index.proof-exponents-form-a-subgroup-of-z": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.power-lands-in-finite-index.proof-exponents-form-a-subgroup-of-z": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It characterises good exponents and the coset orbit through the symbolic least exponent d, without specifying an element or a period."
+    },
+    "grp.cosets.power-lands-in-finite-index.proof-exponents-form-a-subgroup-of-z.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It compares symbolic exponent bounds and extends the arguments to arbitrary finite permutations and maps, without a specific permutation, map or index."
+    }
+   }
+  },
+  "grp.cosets.eg-infinite-index": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.eg-infinite-index": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It describes infinite quotients using arbitrary reciprocal pairs, circle radii and ray directions, without specifying a pair or other exact finite calculation."
+    }
+   }
+  },
+  "grp.cosets.false-proper-subgroup-infinite-index": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.false-proper-subgroup-infinite-index": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It states the false infinite-index claim and the cardinal-product intuition without including the witness."
+    },
+    "grp.cosets.false-proper-subgroup-infinite-index.witness": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "2Z < Z: quotient residues 0 and 1, giving index 2"
+    }
+   }
+  },
+  "x.grp.cosets.index.03": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index.03": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "all 74 Small Groups library groups of orders 1 through 24, all towers: (c) equality of indices forces equality in finite groups, and (d) divisibility; (a) and (b) have no finite ambient instances"
+    },
+    "x.grp.cosets.index.03.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "Z^2 witness: quotients by {0} x Z and {0} x 2Z have invariants Z and Z x C2, respectively, so both indices are countably infinite; the vertical unit vector distinguishes the two subgroups"
+    }
+   }
+  },
+  "x.grp.cosets.index.04": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index.04": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The task is to order proof lines and identify distractors, and their coset labels and counts are symbolic."
+    },
+    "x.grp.cosets.index.04.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The answer gives the line order and explains why D and H do not belong, without naming a group or supplying a numerical group invariant."
+    }
+   }
+  },
+  "x.grp.cosets.index.05": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index.05": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "all 74 Small Groups library groups of orders 1 through 24, all towers: finite order quotients and the tower-law conclusion; the finiteness inference has no finite counterexample"
+    },
+    "x.grp.cosets.index.05.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "6Z <= 2Z <= Z: successive indices 2 and 3 by residues and all three groups of rank 1"
+    }
+   }
+  },
+  "x.grp.cosets.index.06": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index.06": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "Both requests concern infinite groups and the prompt gives no specific nonzero subgroup of the integers whose index can be computed."
+    },
+    "x.grp.cosets.index.06.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "horizontal subgroup of Z^2 has rank 1 and quotient Z; the zero subgroup of Z has rank 0"
+    }
+   }
+  },
+  "x.grp.cosets.index.07": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index.07": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "all 74 Small Groups library groups of orders 1 through 24, every subgroup and element: (a) torsion implication, automatic for finite ambient groups; (b) has no finite witness"
+    },
+    "x.grp.cosets.index.07.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "Z with H={0}: H has one element of order 1, the generator 1 has infinite order, and Z/H is free of rank 1"
+    }
+   }
+  },
+  "x.grp.cosets.index.10": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index.10": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "all 74 Small Groups library groups of orders 1 through 24, every subgroup and power map over a full exponent period: (a) the hypothesis holds only for the trivial group, which has no proper subgroup; (b) Q/2Q has one element, ruling out an index-2 subgroup of Q"
+    },
+    "x.grp.cosets.index.10.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "Q as its own additive subgroup: index 1"
+    }
+   }
+  },
+  "x.grp.cosets.index.11": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index.11": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "all 74 Small Groups library groups of orders 1 through 24 with order > 1: maximum strict tower lengths, minimum generating-set sizes, and equality for elementary abelian 2-groups; Omega(12)=3"
+    },
+    "x.grp.cosets.index.11.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It argues with a symbolic order N and a variable-rank family of elementary abelian groups, without fixing a rank or giving a numerical instance."
+    }
+   }
+  },
+  "x.grp.cosets.index.14": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index.14": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "all 74 Small Groups library groups of orders 1 through 24, all towers and representatives: well-definedness and surjectivity of gK -> gH and both finite index inequalities"
+    },
+    "x.grp.cosets.index.14.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It derives equality of two coarse cosets from equality of two finer cosets with arbitrary representatives and nested subgroups."
+    }
+   }
+  },
+  "x.grp.cosets.index.16": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index.16": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "all 74 Small Groups library groups of orders 1 through 24, every subgroup: minimum generator counts verify the bound 2[G:H]|X| for every generating set X"
+    },
+    "x.grp.cosets.index.16.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "Z generated by {1}, H=2Z and T={0,1}: R={-2,0,2} and R_X={0,2}, both generating 2Z"
+    }
+   }
+  },
+  "x.grp.cosets.index.17": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index.17": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "Z^n for n=1,2,3 via the exact quotients modulo 2: 1, 3, 7 subgroups of index 2"
+    },
+    "x.grp.cosets.index.17.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.03-index.sage.json",
+     "cases": "Z^n for n=1,2,3: parity kernels give 1, 3, 7 index-2 subgroups; Z^2 modulo 3: 4 index-3 subgroups and 4 lines in F_3^2"
+    }
+   }
+  },
+  "x.grp.cosets.index.18": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index.18": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It asks for a determinant formula for a lattice generated by an unspecified pair of integer vectors, with no finite ambient group or concrete pair to compute."
+    },
+    "x.grp.cosets.index.18.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It uses symbolic row operations and a symbolic rectangle of coset representatives to treat both determinant cases, without any specified lattice."
+    }
+   }
+  },
+  "grp.cosets.product-set": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.product-set": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.04-product-of-subgroups.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, subset associativity and inverse reversal via every input element tuple, subgroup product and inverse rules for every subgroup, and containment for every subgroup pair"
+    },
+    "grp.cosets.product-set-basic-identities": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.product-fibres": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.product-fibres": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.product-formula": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.product-formula": {
+     "outcome": "certified"
+    },
+    "grp.cosets.finite-subgroup-product-cardinality": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.product-is-subgroup": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.product-is-subgroup": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.intersection-lower-bound": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.intersection-lower-bound": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.factorisation-criterion": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.factorisation-criterion": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.join-of-permuting-family": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.join-of-permuting-family": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.product-set.proof-unwind-the-definitions": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.product-set.proof-unwind-the-definitions": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It derives subset product and inverse rules from the corresponding identities for arbitrary elements."
+    }
+   }
+  },
+  "grp.cosets.product-fibres.proof-solve-for-the-overlap": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.product-fibres.proof-solve-for-the-overlap": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It parametrizes the fibre over an arbitrary product by the overlap without specifying an instance of either subgroup."
+    }
+   }
+  },
+  "grp.cosets.product-formula.proof-fibres-of-multiplication": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.product-formula.proof-fibres-of-multiplication": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It double-counts the domain of a generic multiplication map using symbolic cardinalities."
+    }
+   }
+  },
+  "grp.cosets.product-formula.proof-count-cosets-of-k-in-hk": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.product-formula.proof-count-cosets-of-k-in-hk": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It constructs a bijection of cosets of arbitrary subgroups and uses their symbolic indices."
+    },
+    "grp.cosets.product-formula.proof-count-cosets-of-k-in-hk.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It compares two counting methods and describes their generic right-coset and index consequences."
+    }
+   }
+  },
+  "grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It derives the subgroup equivalences and the join using identities for arbitrary subset products."
+    }
+   }
+  },
+  "grp.cosets.product-is-subgroup.proof-one-step-test": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.product-is-subgroup.proof-one-step-test": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It applies the one-step subgroup test to symbolic products of elements under an assumed inclusion."
+    },
+    "grp.cosets.product-is-subgroup.proof-one-step-test.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It compares the inversion and elementwise subgroup-test arguments without giving a finite example."
+    }
+   }
+  },
+  "grp.cosets.intersection-lower-bound.proof-product-set-fits-in-g": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.intersection-lower-bound.proof-product-set-fits-in-g": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It bounds a symbolic intersection order by comparing the size of an arbitrary product set with its ambient group."
+    }
+   }
+  },
+  "grp.cosets.factorisation-criterion.proof-count-and-invert": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.factorisation-criterion.proof-count-and-invert": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It uses inversion and symbolic cardinalities to characterize when an arbitrary product fills the ambient group."
+    }
+   }
+  },
+  "grp.cosets.join-of-permuting-family.proof-build-up-from-pairs": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.join-of-permuting-family.proof-build-up-from-pairs": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It proves closure and identifies the join by induction on the size of a generic subfamily."
+    }
+   }
+  },
+  "grp.cosets.join-of-permuting-family.proof-shorten-words": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.join-of-permuting-family.proof-shorten-words": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It reduces words in a generic subgroup family by moving and absorbing repeated factors."
+    },
+    "grp.cosets.join-of-permuting-family.proof-shorten-words.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It compares the two join constructions and specializes one to a symbolic pair of subgroups."
+    }
+   }
+  },
+  "x.grp.cosets.product-of-subgroups.03": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.product-of-subgroups.03": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It asks for the missing inverse-closure step in a supplied proof with arbitrary factors."
+    },
+    "x.grp.cosets.product-of-subgroups.03.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It fills the inverse-closure step by rewriting the inverse of an arbitrary product."
+    }
+   }
+  },
+  "x.grp.cosets.product-of-subgroups.09": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.product-of-subgroups.09": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It asks for the order of lines in a coset-bijection proof and the identification of two distractors."
+    },
+    "x.grp.cosets.product-of-subgroups.09.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It gives the proof-line order and explains why the subgroup assumption and right-coset criterion are distractors, without a named finite example."
+    }
+   }
+  },
+  "x.grp.cosets.product-of-subgroups.10": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.product-of-subgroups.10": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.04-product-of-subgroups.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, both uniqueness equivalences for every ordered subgroup pair via multiplication fibres"
+    },
+    "x.grp.cosets.product-of-subgroups.10.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It argues uniqueness by cancellation and illustrates failure with a variable element in the overlap."
+    }
+   }
+  },
+  "x.grp.cosets.product-of-subgroups.11": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.product-of-subgroups.11": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.04-product-of-subgroups.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, all subset pairs represented by perfect matchings for each target, with an explicit equality-case failure for each target"
+    },
+    "x.grp.cosets.product-of-subgroups.11.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.04-product-of-subgroups.sage.json",
+     "cases": "S3 with S=T=A3: subgroup order 3, size sum 6, and product A3"
+    }
+   }
+  },
+  "x.grp.cosets.product-of-subgroups.13": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.product-of-subgroups.13": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.04-product-of-subgroups.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, every prime divisor and every order-p subgroup, every distinct order-p pair in groups of order p^2, and SmallGroup(6,1) as a counterexample without m < p"
+    },
+    "x.grp.cosets.product-of-subgroups.13.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.04-product-of-subgroups.sage.json",
+     "cases": "S3 of order 6=2*3 with 3>2, and exactly three order-2 subgroups generated by the transpositions"
+    }
+   }
+  },
+  "x.grp.cosets.product-of-subgroups.14": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.product-of-subgroups.14": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.04-product-of-subgroups.sage.json",
+     "cases": "S2, S3 and S4 (all Sn with n>=2 and order at most 24), both product orders and every factorization in stabilizer-then-cycle order"
+    },
+    "x.grp.cosets.product-of-subgroups.14.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It derives the orders, cycle action and factorization symbolically in the parameter n, without taking a specific n."
+    }
+   }
+  },
+  "x.grp.cosets.product-of-subgroups.16": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.product-of-subgroups.16": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.04-product-of-subgroups.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, join permutability for every ordered subgroup triple satisfying the two hypotheses"
+    },
+    "x.grp.cosets.product-of-subgroups.16.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It moves a generic element of H past successive letters of an arbitrary word in K and L."
+    }
+   }
+  },
+  "x.grp.cosets.product-of-subgroups.17": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.product-of-subgroups.17": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.04-product-of-subgroups.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, intersection index and full product for every ordered subgroup pair of coprime indices"
+    },
+    "x.grp.cosets.product-of-subgroups.17.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It sandwiches the index of the intersection between symbolic bounds in the two subgroup indices."
+    }
+   }
+  },
+  "x.grp.cosets.product-of-subgroups.18": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.product-of-subgroups.18": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.04-product-of-subgroups.sage.json",
+     "cases": "D3 through D12 (all Dn with n>=3 and order at most 24), every ordered distinct reflection pair, both products, subgroup criterion, and exact mirror angles modulo pi"
+    },
+    "x.grp.cosets.product-of-subgroups.18.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.04-product-of-subgroups.sage.json",
+     "cases": "D3, D4, D5 and D6, every distinct reflection pair: product sets, respectively 0, 2, 0 and 3 working unordered pairs, with the D4 pairs {0,2} and {1,3}; also mirror angles, half turns, four-groups and join orders in those groups"
+    }
+   }
+  },
+  "x.grp.cosets.product-of-subgroups.19": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.product-of-subgroups.19": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.04-product-of-subgroups.sage.json",
+     "cases": "V4, S3 and C2^3, all qualifying ordered involution triples; all 74 Small Groups Library groups of orders 1 through 24, all ordered subgroup triples for the order-and-intersection data and both formulas under pairwise permutability"
+    },
+    "x.grp.cosets.product-of-subgroups.19.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.04-product-of-subgroups.sage.json",
+     "cases": "V4, S3 and C2^3 with the stated factors: subgroup and intersection orders, product sizes 4, 6 and 8, the candidate value 8 in all three, HK intersect L = L in V4, and the two stated factorization multiplicities in S3"
+    }
+   }
+  },
+  "grp.cosets.intersection-of-cosets": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.intersection-of-cosets": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.index-of-intersection": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-of-intersection": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.poincare": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.poincare": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.index-of-intersection-equality": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-of-intersection-equality": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.index-of-intersection-divides": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-of-intersection-divides": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.coprime-indices": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.coprime-indices": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.poincare-several-subgroups": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.poincare-several-subgroups": {
+     "outcome": "certified"
+    },
+    "grp.cosets.finite-intersection-index-bound": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.intersection-of-cosets.proof-translate-a-common-point": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.intersection-of-cosets.proof-translate-a-common-point": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It translates arbitrary cosets by a symbolic common point and rewrites membership using variable group elements."
+    }
+   }
+  },
+  "grp.cosets.index-of-intersection.proof-inject-cosets": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-of-intersection.proof-inject-cosets": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It constructs an injection between coset spaces of unspecified subgroups and describes its image through the symbolic set HK."
+    }
+   }
+  },
+  "grp.cosets.poincare.proof-tower-then-inject": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.poincare.proof-tower-then-inject": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It combines two symbolic indices in a tower and gives a generic induction with a one-subgroup base case."
+    }
+   }
+  },
+  "grp.cosets.poincare.proof-inject-into-pairs-of-cosets": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.poincare.proof-inject-into-pairs-of-cosets": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It compares symbolic coset representatives to build an injection into a Cartesian product with variable size."
+    },
+    "grp.cosets.poincare.proof-inject-into-pairs-of-cosets.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It compares a fibrewise count and a pair map, expressing the difference solely in symbolic indices."
+    }
+   }
+  },
+  "grp.cosets.index-of-intersection-equality.proof-tower": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-of-intersection-equality.proof-tower": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It cancels a symbolic index and uses inversion to exchange the two arbitrary subgroup factors."
+    }
+   }
+  },
+  "grp.cosets.index-of-intersection-equality.proof-onto-pairs": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-of-intersection-equality.proof-onto-pairs": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It characterizes surjectivity by membership of the variable element a⁻¹b in a symbolic product set."
+    },
+    "grp.cosets.index-of-intersection-equality.proof-onto-pairs.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It compares the two equality arguments and describes simultaneous congruences in Z with unspecified residues and moduli."
+    }
+   }
+  },
+  "grp.cosets.index-of-intersection-divides.proof-two-towers": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-of-intersection-divides.proof-two-towers": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It matches symbolic factors from two subgroup towers through HK and cites a failure without specifying its data."
+    }
+   }
+  },
+  "grp.cosets.coprime-indices.proof-both-indices-divide": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.coprime-indices.proof-both-indices-divide": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It compares the symbolic multiples of two coprime indices m and n and also gives a variant using a relative index."
+    }
+   }
+  },
+  "grp.cosets.poincare-several-subgroups.proof-inject-into-tuples": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.poincare-several-subgroups.proof-inject-into-tuples": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It characterizes the image of the coset-tuple map for an arbitrary subgroup family using a variable common representative."
+    }
+   }
+  },
+  "grp.cosets.poincare-several-subgroups.proof-induct-on-the-number": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.poincare-several-subgroups.proof-induct-on-the-number": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It applies the two-subgroup inequality at a symbolic induction step, with a tautological one-subgroup base case."
+    },
+    "grp.cosets.poincare-several-subgroups.proof-induct-on-the-number.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It contrasts the tuple criterion and the ordered induction criterion and points to exercises for the three-subgroup specialization."
+    }
+   }
+  },
+  "grp.cosets.false-infinite-intersection-finite-index": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.false-infinite-intersection-finite-index": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proposed claim drops the restriction to finite families and gives no specified family or concrete index in its own body."
+    },
+    "grp.cosets.false-infinite-intersection-finite-index.witness": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.05-poincare.sage.json",
+     "cases": "indices of nZ in Z for n=1 through 24 via exact residue quotients; the intersection over all n is outside this check"
+    }
+   }
+  },
+  "grp.cosets.false-equality-criterion-infinite-index": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.false-equality-criterion-infinite-index": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It proposes a cardinal-index implication without the finite-index hypothesis and gives no specified subgroups or indices in its own body."
+    },
+    "grp.cosets.false-equality-criterion-infinite-index.witness": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.05-poincare.sage.json",
+     "cases": "H=K={0} in Z: intersection and sum {0}, 1 outside the sum, free ranks 1 and 2 for the quotient and its square, and diagonal with zero kernel and (0,1) outside its image"
+    }
+   }
+  },
+  "x.grp.cosets.poincare.08": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.poincare.08": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.05-poincare.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, every ordered subgroup pair with HK=G and every left-coset pair: nonempty intersection"
+    },
+    "x.grp.cosets.poincare.08.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It supplies the symbolic choice g = ah and discusses swapping the factors in a general argument."
+    }
+   }
+  },
+  "x.grp.cosets.poincare.10": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.poincare.10": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.05-poincare.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, every ordered distinct index-2 subgroup pair: HK=G, intersection of index 4 and normal, and all quotient squares trivial"
+    },
+    "x.grp.cosets.poincare.10.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.05-poincare.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24: relative index 1 for nested index-2 pairs; the two cosets K and hK, intersection index and quotient order 4, and every nonidentity quotient element of order 2 for distinct index-2 pairs; order and nonidentity element orders of V4"
+    }
+   }
+  },
+  "x.grp.cosets.poincare.11": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.poincare.11": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.05-poincare.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, every ordered subgroup triple: index bound and the ordered equality criterion"
+    },
+    "x.grp.cosets.poincare.11.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.05-poincare.sage.json",
+     "cases": "Exercise 3 in Z^2 via exact reduction modulo 2: AB=G and (A intersect B)C is proper"
+    }
+   }
+  },
+  "x.grp.cosets.poincare.12": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.poincare.12": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.05-poincare.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, every ordered subgroup triple: index identity and divisibility when both products are subgroups, and divisibility when AB=BA and C is normal"
+    },
+    "x.grp.cosets.poincare.12.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.05-poincare.sage.json",
+     "cases": "cited S3 x S3 witness: all three pairwise products equal G and index 36 does not divide 54"
+    }
+   }
+  },
+  "x.grp.cosets.poincare.13": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.poincare.13": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.05-poincare.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, every ordered subgroup triple: all six orders of the equality criterion, the common-coset-point criterion, and failure of pairwise sufficiency; in Z all ordered triples of moduli 1 through 24 by exact gcd and lcm indices"
+    },
+    "x.grp.cosets.poincare.13.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.05-poincare.sage.json",
+     "cases": "V4 and Q8: stated subgroup orders, intersections, products and index comparisons; V4 also the stated coset and distributivity failure; every group of order 1, 2 or 3 for proper-subgroup counts; Exercise 3 in Z^2 via exact reduction modulo 2"
+    }
+   }
+  },
+  "x.grp.cosets.poincare.14": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.poincare.14": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.05-poincare.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, every subgroup: normal core contained in H with index at most n^n"
+    },
+    "x.grp.cosets.poincare.14.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It bounds the number of conjugates and the core index in terms of an unspecified index n."
+    }
+   }
+  },
+  "x.grp.cosets.poincare.15": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.poincare.15": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It asks for intersections over all finite-index subgroups in three specified infinite additive groups, with no fixed finite quotient or element instance."
+    },
+    "x.grp.cosets.poincare.15.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It computes three infinite-group residuals by quantifying over all finite-index subgroups and uses only variable moduli and variable rational elements."
+    }
+   }
+  },
+  "x.grp.cosets.poincare.16": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.poincare.16": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.05-poincare.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, every n from 1 through |G|: subgroup counts against (n!)^r at minimum generating rank, and M_n normal and of finite index; larger n have zero exact-index subgroups and the same intersection as n=|G|"
+    },
+    "x.grp.cosets.poincare.16.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.05-poincare.sage.json",
+     "cases": "coordinate-1 kernel in the binary sequence group: exact quotient F2 with two classes represented by zero and the coordinate unit sequence"
+    }
+   }
+  },
+  "grp.cosets.dedekind-law": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.dedekind-law": {
+     "outcome": "certified"
+    },
+    "grp.cosets.dedekind-law-for-subgroups": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.dedekind-intermediate": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.dedekind-intermediate": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.dedekind-cancellation": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.dedekind-cancellation": {
+     "outcome": "certified"
+    },
+    "grp.cosets.dedekind-cancellation-finite": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.modular-identity-for-permuting-subgroups": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.modular-identity-for-permuting-subgroups": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.index-splits-across-a-subgroup": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-splits-across-a-subgroup": {
+     "outcome": "certified"
+    },
+    "grp.cosets.index-splits-across-finite-subgroups": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.dedekind-law.proof-chase-an-element": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.dedekind-law.proof-chase-an-element": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It follows symbolic factors through two inclusions, inverses, and the extension to arbitrary subsets."
+    }
+   }
+  },
+  "grp.cosets.dedekind-law.proof-unions-of-right-cosets": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.dedekind-law.proof-unions-of-right-cosets": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It partitions a general product intersection into right cosets and expresses their count as a symbolic index."
+    },
+    "grp.cosets.dedekind-law.proof-unions-of-right-cosets.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It compares element and coset arguments through symbolic indices and cites a containment counterexample without stating its data."
+    }
+   }
+  },
+  "grp.cosets.dedekind-intermediate.proof-intersect-the-factorisation": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.dedekind-intermediate.proof-intersect-the-factorisation": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It intersects an arbitrary factorisation with an intermediate subgroup and deduces a trivial overlap under the given hypothesis."
+    }
+   }
+  },
+  "grp.cosets.dedekind-cancellation.proof-apply-the-law": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.dedekind-cancellation.proof-apply-the-law": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It absorbs a symbolic intersection into H and extends that step to subsets K containing the identity."
+    }
+   }
+  },
+  "grp.cosets.dedekind-cancellation.proof-count-with-the-product-formula": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.dedekind-cancellation.proof-count-with-the-product-formula": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It compares symbolic cardinalities using two product-formula substitutions."
+    },
+    "grp.cosets.dedekind-cancellation.proof-count-with-the-product-formula.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It compares the use of containment and finiteness and describes the unit index factors as a symbolic specialization without specifying subgroups."
+    }
+   }
+  },
+  "grp.cosets.modular-identity-for-permuting-subgroups.proof-products-are-joins": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.modular-identity-for-permuting-subgroups.proof-products-are-joins": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It identifies products of arbitrary permuting subgroups with their joins by a containment argument."
+    }
+   }
+  },
+  "grp.cosets.index-splits-across-a-subgroup.proof-product-formula-twice": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-splits-across-a-subgroup.proof-product-formula-twice": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It divides two symbolic product cardinalities and rewrites their quotient using general indices."
+    }
+   }
+  },
+  "grp.cosets.index-splits-across-a-subgroup.proof-two-towers": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-splits-across-a-subgroup.proof-two-towers": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "It compares two generic subgroup towers and identifies their symbolic indices with coset counts."
+    },
+    "grp.cosets.index-splits-across-a-subgroup.proof-two-towers.comparison": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.06-dedekind-law.sage.json",
+     "cases": "S4 Case 2 with square symmetry group L, H=<(1 3)> and K=Stab(1): orbit of 1 under L, HK not a subgroup, HK intersect L a subgroup, all three indices equal to 2, and LK=S4 with product sizes 24 and 12"
+    }
+   }
+  },
+  "x.grp.cosets.dedekind-law.02": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.dedekind-law.02": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The prompt asks for the missing right-factor step in a supplied proof using arbitrary subgroups."
+    },
+    "x.grp.cosets.dedekind-law.02.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The answer isolates k by right multiplication by the inverse of an arbitrary element h and uses subgroup closure."
+    }
+   }
+  },
+  "x.grp.cosets.dedekind-law.05": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.dedekind-law.05": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The task is to arrange candidate proof lines and identify the two distractors in the supplied text."
+    },
+    "x.grp.cosets.dedekind-law.05.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The answer gives the proof-line order and diagnoses the rejected steps using symbolic set products."
+    }
+   }
+  },
+  "x.grp.cosets.dedekind-law.08": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.dedekind-law.08": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.06-dedekind-law.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24; every subgroup L and every singleton pair for (a), equivalent to all subsets H and K; every singleton pair and membership trace of arbitrary L for (b), with witnesses in all 73 nontrivial groups"
+    },
+    "x.grp.cosets.dedekind-law.08.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.06-dedekind-law.sage.json",
+     "cases": "exact integer witness H={1}, K={-1,0}, L={0,1}: both sumsets, both intersections and the subtraction obstruction"
+    }
+   }
+  },
+  "x.grp.cosets.dedekind-law.09": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.dedekind-law.09": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.06-dedekind-law.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24; every exact subgroup factorisation and intermediate subgroup; named S4 factorisation, square symmetry group of order 8, and intersections with A4 and Stab(4)"
+    },
+    "x.grp.cosets.dedekind-law.09.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.06-dedekind-law.sage.json",
+     "cases": "S4: orders 3, 8 and 24, trivial C intersect D, full product CD, all even and odd elements of D, exact intersections with A4 and Stab(4), and product orders 12 and 6"
+    }
+   }
+  },
+  "x.grp.cosets.dedekind-law.10": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.dedekind-law.10": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.06-dedekind-law.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24; every subgroup pair with coprime order and index, checking the implication for subgroup products and finding a counterexample without that hypothesis in S3"
+    },
+    "x.grp.cosets.dedekind-law.10.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.06-dedekind-law.sage.json",
+     "cases": "S3: index 3, order 2, coprimality, noncontainment, right-to-left product (1 3)(1 2)=(1 2 3), and the exact four-element non-subgroup NH in the group of order 6"
+    }
+   }
+  },
+  "x.grp.cosets.dedekind-law.13": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.dedekind-law.13": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.06-dedekind-law.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24; every subgroup pair for permutability and every triple H<=L and K for modularity; all five named order-8 types and the S3 counterexample to the converse"
+    },
+    "x.grp.cosets.dedekind-law.13.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.06-dedekind-law.sage.json",
+     "cases": "all five order-8 types for both properties; Q8 element and subgroup lists, orders, intersections, products and generation; both named D4 and S3 product sets and S3 modularity; Q8 nonabelian with every subgroup normal and all groups of order below 8 for minimality and modularity; the order-27 affine group is nonabelian of exponent 9, with permuting subgroups and a nonnormal subgroup"
+    }
+   }
+  },
+  "x.grp.cosets.dedekind-law.14": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.dedekind-law.14": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.06-dedekind-law.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24; every triple H<=L and K for modularity and all maximal chains from the trivial subgroup to the whole group; lengths for Z/12, Q8, D4 and A4, with D4 refuting the converse"
+    },
+    "x.grp.cosets.dedekind-law.14.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.06-dedekind-law.sage.json",
+     "cases": "Z/12, Q8, D4, A4 and S3 maximal chain length sets; both named Z/12 chains and its divisor lattice covers, the named Q8 chain and containment, D4 containment and nonmodularity, both named A4 chains, orders, absence of an order-6 subgroup and the modularity witness; prime-factor counts for Z/12, Q8 and S3"
+    }
+   }
+  },
+  "grp.cosets.conjugate": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.conjugate": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, conjugacy equivalence and classes for every element, inclusion of every subgroup class in its ambient class, and existence of strict inclusion"
+    },
+    "grp.cosets.conjugacy-equivalence": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.conjugate-subset": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.conjugate-subset": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "S3, all conjugates of {e,(1 2)}, the three stated subgroups and their four-element union, which fails the subgroup test"
+    }
+   }
+  },
+  "grp.cosets.conjugation-preserves-structure": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.conjugation-preserves-structure": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.class-of-central-element": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.class-of-central-element": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.conjugate-of-coset": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.conjugate-of-coset": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.conjugate-subgroup": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.conjugate-subgroup": {
+     "outcome": "certified"
+    },
+    "grp.cosets.conjugate-subgroup-closure": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.conjugation-respects-meets-and-joins": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.conjugation-respects-meets-and-joins": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.conjugate.proof-three-axioms-from-e-inverse-product": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.conjugate.proof-three-axioms-from-e-inverse-product": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof deduces reflexivity, symmetry and transitivity from the group axioms without evaluating any named example."
+    }
+   }
+  },
+  "grp.cosets.conjugate.proof-orbits-of-conjugation": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.conjugate.proof-orbits-of-conjugation": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof identifies conjugacy classes with the orbits of an abstract action without naming a finite instance."
+    },
+    "grp.cosets.conjugate.proof-orbits-of-conjugation.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The comparison matches the two proof methods and points out a general orbit–stabiliser consequence without giving a particular class size."
+    }
+   }
+  },
+  "grp.cosets.conjugation-preserves-structure.proof-inner-factors-cancel": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.conjugation-preserves-structure.proof-inner-factors-cancel": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof cancels symbolic inner factors to derive identities for arbitrary elements and subsets of a group."
+    }
+   }
+  },
+  "grp.cosets.conjugation-preserves-structure.proof-carry-the-cyclic-subgroup": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.conjugation-preserves-structure.proof-carry-the-cyclic-subgroup": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The argument compares the cardinalities of two symbolic cyclic subgroups by a bijection without evaluating either cardinality."
+    },
+    "grp.cosets.conjugation-preserves-structure.proof-carry-the-cyclic-subgroup.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The comparison contrasts annihilating exponents with transport of a cyclic subgroup without giving a specific group or element order."
+    }
+   }
+  },
+  "grp.cosets.class-of-central-element.proof-unwind-the-definition": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.class-of-central-element.proof-unwind-the-definition": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The argument derives a singleton criterion and identifies the identity class in an arbitrary group without naming a finite group."
+    }
+   }
+  },
+  "grp.cosets.conjugate-of-coset.proof-insert-g-inverse-g": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.conjugate-of-coset.proof-insert-g-inverse-g": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof inserts a cancelling pair to rewrite symbolic left and right cosets without computing any particular coset."
+    }
+   }
+  },
+  "grp.cosets.conjugate-subgroup.proof-image-under-conjugation": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.conjugate-subgroup.proof-image-under-conjugation": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof transports abstract subgroups and cosets by a bijection without giving a particular subgroup order or index."
+    }
+   }
+  },
+  "grp.cosets.conjugate-subgroup.proof-subgroup-test-directly": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.conjugate-subgroup.proof-subgroup-test-directly": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The argument applies the subgroup test to symbolic conjugates of elements of an arbitrary subgroup."
+    },
+    "grp.cosets.conjugate-subgroup.proof-subgroup-test-directly.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The comparison discusses the reach of a pointwise subgroup test and an isomorphism argument without naming a group or coset."
+    }
+   }
+  },
+  "grp.cosets.conjugation-respects-meets-and-joins.proof-order-preserving-bijection": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.conjugation-respects-meets-and-joins.proof-order-preserving-bijection": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The argument uses inclusion to transport arbitrary intersections and generated subgroups without specifying concrete operands."
+    }
+   }
+  },
+  "grp.cosets.conjugation-respects-meets-and-joins.proof-conjugate-the-words": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.conjugation-respects-meets-and-joins.proof-conjugate-the-words": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof transports symbolic words and intersection membership without providing a concrete word in a named group."
+    },
+    "grp.cosets.conjugation-respects-meets-and-joins.proof-conjugate-the-words.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The comparison contrasts order arguments with elementwise word arguments without computing either a join or a meet."
+    }
+   }
+  },
+  "x.grp.cosets.conjugation.03": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.conjugation.03": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, every ordered pair (g,x), all exponent residues in both directions including zero, and every induction-step equality through the missing expression"
+    },
+    "x.grp.cosets.conjugation.03.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The solution supplies symbolic expressions for the induction blank and an inverse argument for negative powers without evaluating a power in a named group."
+    }
+   }
+  },
+  "x.grp.cosets.conjugation.04": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.conjugation.04": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, every subgroup and every ordered pair (x,y) for both equivalences, the normalizer subgroup and containment, and the conjugate count and coset index"
+    },
+    "x.grp.cosets.conjugation.04.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The solution derives the normalizer and coset criteria symbolically without exhibiting a particular normalizer or index."
+    }
+   }
+  },
+  "x.grp.cosets.conjugation.06": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.conjugation.06": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, every subgroup and each of its elements for inclusion and the centralizer-product equivalence, both requested kinds of witnesses, and both named A4 in S4 tests"
+    },
+    "x.grp.cosets.conjugation.06.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "S3 transposition and A3 3-cycle witnesses, both named A4 in S4 class and centralizer-product computations, and index-two splitting for all elements of A3, A4, and the rotation subgroups of D5 and D6 in their ambient groups"
+    }
+   }
+  },
+  "x.grp.cosets.conjugation.12": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.conjugation.12": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, every uniquely sized subgroup and every conjugator, all conjugates of the rotations in D3 through D12, and the three order-four subgroups of D4"
+    },
+    "x.grp.cosets.conjugation.12.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "D4, complete order-four subgroup list, the cyclic rotation subgroup and the two stated noncyclic subgroups, and order two for all reflections"
+    }
+   }
+  },
+  "x.grp.cosets.conjugation.13": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.conjugation.13": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, every subgroup and every element for the left/right coset criterion, and the named S3 left coset, conjugate subgroup and right cosets"
+    },
+    "x.grp.cosets.conjugation.13.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "S3, the named permutation products and conjugate subgroup, the left coset and its expression as a right coset of the conjugate subgroup, and all three original right cosets"
+    }
+   }
+  },
+  "x.grp.cosets.conjugation.14": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.conjugation.14": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, every ordered pair (g,x) for centralizer transport and equal square-root counts, and all square roots of (1 2 3) and (2 3 4) in S4"
+    },
+    "x.grp.cosets.conjugation.14.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "S4, the two complete square-root sets, the two stated conjugations by (1 2 3 4), and all cycle types and element orders"
+    }
+   }
+  },
+  "x.grp.cosets.conjugation.15": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.conjugation.15": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, divisibility of every conjugacy class size by testing each element"
+    },
+    "x.grp.cosets.conjugation.15.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "every conjugacy class in S3, S4, A4, D4, Q8 and the affine group of order 21 satisfies class-size divisibility"
+    }
+   }
+  },
+  "x.grp.cosets.conjugation.16": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.conjugation.16": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, every ordered pair (a,x) and every qualifying exponent residue modulo the order of x, exclusion of the order-3/order-5 case, and the two affine maps of Z/7 with their orders, conjugation and congruence"
+    },
+    "x.grp.cosets.conjugation.16.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "2 cubed modulo 5 and modulo 7, and all seven inputs of the affine maps of Z/7 for the stated inverse and conjugation, with both map orders"
+    }
+   }
+  },
+  "x.grp.cosets.conjugation.18": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.conjugation.18": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "every odd-order group among all 74 Small Groups Library groups of orders 1 through 24 checked by element for inverse conjugacy and by group for odd class count, plus the affine group of order 21 and its five classes"
+    },
+    "x.grp.cosets.conjugation.18.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "the affine group of order 21, the complete five-class list and its sizes, both inverse class pairs, and the inverse-conjugacy criterion for every element"
+    }
+   }
+  },
+  "x.grp.cosets.conjugation.19": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.conjugation.19": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1 through 24, every ordered subgroup pair and every conjugator for product transport, the subgroup implication and the permutability equivalence, plus the stated S3 product and its conjugate"
+    },
+    "x.grp.cosets.conjugation.19.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.07-conjugation.sage.json",
+     "cases": "S3, the two conjugations exchanging the named subgroups and their products, and both four-element products failing the subgroup test"
+    }
+   }
+  },
+  "grp.cosets.normal-subgroup": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.normal-subgroup": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1–24: all subgroups, seven conditions including both coset-family directions, and the conditional coset-product formula"
+    },
+    "grp.cosets.normal-subgroup-equivalences": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.move-past-normal": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.move-past-normal": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.abelian-all-normal": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.abelian-all-normal": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.normality-on-generators": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.normality-on-generators": {
+     "outcome": "certified"
+    },
+    "grp.cosets.normality-two-sided-generator-test": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.unique-subgroup-of-its-order-normal": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.unique-subgroup-of-its-order-normal": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.normal-union-of-classes": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.normal-union-of-classes": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.normal-subgroup.proof-cycle-of-implications": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.normal-subgroup.proof-cycle-of-implications": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof links seven symbolic conditions and contrasts two arguments for equality from inclusion without giving a named finite example."
+    }
+   }
+  },
+  "grp.cosets.move-past-normal.proof-solve-for-the-new-element": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.move-past-normal.proof-solve-for-the-new-element": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof solves for the two conjugates of an arbitrary element moved past a normal-subgroup factor."
+    }
+   }
+  },
+  "grp.cosets.abelian-all-normal.proof-conjugation-is-trivial": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.abelian-all-normal.proof-conjugation-is-trivial": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The argument uses the identity and arbitrary central elements to handle the trivial, whole and central subgroups uniformly."
+    }
+   }
+  },
+  "grp.cosets.normality-on-generators.proof-conjugators-form-a-subgroup": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.normality-on-generators.proof-conjugators-form-a-subgroup": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof uses an abstract normaliser and derives inverse recovery from hypotheses on arbitrary generators, order or index."
+    }
+   }
+  },
+  "grp.cosets.normality-on-generators.proof-induct-on-word-length": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.normality-on-generators.proof-induct-on-word-length": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof inducts on symbolic words, including the empty word, with no specified group or word to evaluate."
+    },
+    "grp.cosets.normality-on-generators.proof-induct-on-word-length.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The comparison contrasts the normaliser and word-induction arguments without supplying a finite example of either."
+    }
+   }
+  },
+  "grp.cosets.unique-subgroup-of-its-order-normal.proof-conjugate-has-the-same-order": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.unique-subgroup-of-its-order-normal.proof-conjugate-has-the-same-order": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof compares symbolic orders, indices and isomorphism types under conjugation and automorphisms."
+    }
+   }
+  },
+  "grp.cosets.normal-union-of-classes.proof-unwind-the-definition": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.normal-union-of-classes.proof-unwind-the-definition": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The proof identifies the identity class generically and sums unspecified conjugacy-class sizes inside an arbitrary normal subgroup."
+    }
+   }
+  },
+  "x.grp.cosets.normal-subgroups.04": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-subgroups.04": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1–24: all subgroups and conjugators for the two inclusions and the implication from condition 2 to condition 1"
+    },
+    "x.grp.cosets.normal-subgroups.04.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The answer supplies the substitution of the inverse into a universally quantified inclusion."
+    }
+   }
+  },
+  "x.grp.cosets.normal-subgroups.05": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-subgroups.05": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1–24: all subgroups and coset representatives for the proposed implication and failures of both discarded lines"
+    },
+    "x.grp.cosets.normal-subgroups.05.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The answer orders the proof lines and diagnoses two invalid inferences without giving a finite counterexample."
+    }
+   }
+  },
+  "x.grp.cosets.normal-subgroups.06": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-subgroups.06": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "the four listed elements form a normal subgroup V of S4"
+    },
+    "x.grp.cosets.normal-subgroups.06.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "S4 classes by cycle type, the listed identity and double-transposition classes, three partners of 1, both generating sets, the product of the V generators, all four stated conjugations, and normality of V"
+    }
+   }
+  },
+  "x.grp.cosets.normal-subgroups.08": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-subgroups.08": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "A5 conjugacy class sizes 1, 15, 20, 12, 12 and its two listed normal subgroups"
+    },
+    "x.grp.cosets.normal-subgroups.08.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "order 60 of A5, all 16 class selections and the stated distinct sums, all divisors of 60, their intersection {1, 60}, and the two normal subgroups"
+    }
+   }
+  },
+  "x.grp.cosets.normal-subgroups.10": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-subgroups.10": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1–24: (a) all 68778870 invariant subsets and (b) every element-order set and the squares; (c) the three generated subgroups in S4 and D4"
+    },
+    "x.grp.cosets.normal-subgroups.10.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "S4 squares by cycle type, counts of 3-cycles and double transpositions, all three named square identities and A4 as the square subgroup; all D4 rotation and reflection squares, its five involutions, (rs)s = r, and both generated subgroups"
+    }
+   }
+  },
+  "x.grp.cosets.normal-subgroups.11": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-subgroups.11": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1–24: all subgroups and representative pairs for mixed coset equality and the coset-partition criterion"
+    },
+    "x.grp.cosets.normal-subgroups.11.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The solution uses the coset containing an arbitrary representative and compares the two partitions symbolically."
+    }
+   }
+  },
+  "x.grp.cosets.normal-subgroups.12": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-subgroups.12": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1–24: all order-p subgroups for primes p with |G|/p < p"
+    },
+    "x.grp.cosets.normal-subgroups.12.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The solution derives the symbolic size of a product of two hypothetical prime-order subgroups to obtain a contradiction."
+    }
+   }
+  },
+  "x.grp.cosets.normal-subgroups.13": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-subgroups.13": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "all rotation subgroups of D3 through D12; infinite order of the named rational scaling q ↦ 2q, computed from its diagonal eigenvalue"
+    },
+    "x.grp.cosets.normal-subgroups.13.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "infinite order of m_2 from the exact multiplicative order of its rational eigenvalue 2"
+    }
+   }
+  },
+  "x.grp.cosets.normal-subgroups.14": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-subgroups.14": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1–24: all subgroups and conjugators for the finite obstruction in part (b), with no strict conjugate containment"
+    },
+    "x.grp.cosets.normal-subgroups.14.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "the transposition (0 1) has nonnegative support and moves 0; its inverse-shift conjugate sends −1 to 0, excluding the transposition from the conjugate subgroup"
+    }
+   }
+  },
+  "x.grp.cosets.normal-subgroups.17": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-subgroups.17": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1–24: all homomorphism kernels via epimorphisms to every possible image type up to target automorphisms, and all left-coset actions and their kernels for normal and nonnormal subgroups"
+    },
+    "x.grp.cosets.normal-subgroups.17.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Sol",
+     "reason": "The solution identifies a kernel and a core by symbolic homomorphism and coset-action identities."
+    }
+   }
+  },
+  "x.grp.cosets.normal-subgroups.18": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-subgroups.18": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "all normal subgroups in D3, D4, D5 and D6, and the divisor-count formula in D3 through D12"
+    },
+    "x.grp.cosets.normal-subgroups.18.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "the four stated normal-subgroup lists, counts 3, 6, 3, 7 and divisor counts 2, 3, 2, 4; rotation-subgroup lists, normal-subgroup counts, even-case subgroup sizes and indices, and centres in D3 through D12"
+    }
+   }
+  },
+  "x.grp.cosets.normal-subgroups.19": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-subgroups.19": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1–24: all normal subgroups of order equal to the smallest prime divisor, checked for centrality"
+    },
+    "x.grp.cosets.normal-subgroups.19.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "A3 normal of prime order 3 in S3 of order 6, smallest prime divisor 2, and noncommutation of (1 2 3) with (1 2)"
+    }
+   }
+  },
+  "x.grp.cosets.normal-subgroups.20": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-subgroups.20": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "all 74 Small Groups Library groups of orders 1–24: all normal subgroups with coprime order and index, compared with every subgroup of the same order"
+    },
+    "x.grp.cosets.normal-subgroups.20.solution": {
+     "outcome": "replayed",
+     "assessor": "Sol",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.08-normal-subgroups.sage.json",
+     "cases": "V4 normal of order 4 and index 3 in A4 and the only subgroup of order 4"
+    }
+   }
+  },
+  "grp.cosets.normal-intersection-and-product": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.normal-intersection-and-product": {
+     "outcome": "certified"
+    },
+    "grp.cosets.normal-intersections-and-joins": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.subgroup-times-normal": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.subgroup-times-normal": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.permutable-subgroups": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.permutable-subgroups": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.maximal-permutable-normal": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.maximal-permutable-normal": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.normal-lattice-modular": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.normal-lattice-modular": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.normality-is-relative": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.normality-is-relative": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.disjoint-normals-commute": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.disjoint-normals-commute": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.subgroup-of-normal-cyclic": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.subgroup-of-normal-cyclic": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.dedekind-group": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.dedekind-group": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "all 74 Small Groups Library types of orders 1–24, abelian and Hamiltonian classifications by subgroup normality and direct-product IDs, all Dedekind subgroup pairs and normal chains, types below 8, S3 transposition subgroup, Q8 signed units, ij and ji and all six subgroups"
+    }
+   }
+  },
+  "grp.cosets.normal-intersection-and-product.proof-conjugate-each-factor": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.normal-intersection-and-product.proof-conjugate-each-factor": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The proof pushes conjugation through arbitrary products and intersections, including the abstract bounds for an empty family."
+    }
+   }
+  },
+  "grp.cosets.normal-intersection-and-product.proof-conjugate-the-join": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.normal-intersection-and-product.proof-conjugate-the-join": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The proof applies preservation of meets and joins to an unspecified family of normal subgroups."
+    },
+    "grp.cosets.normal-intersection-and-product.proof-conjugate-the-join.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The comparison contrasts product descriptions with automorphism invariance and gives no particular lattice to compute."
+    }
+   }
+  },
+  "grp.cosets.subgroup-times-normal.proof-move-n-across-h": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.subgroup-times-normal.proof-move-n-across-h": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The factors moved past one another and the conjugators restricted to H are arbitrary."
+    }
+   }
+  },
+  "grp.cosets.permutable-subgroups.proof-union-of-cosets-both-ways": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.permutable-subgroups.proof-union-of-cosets-both-ways": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The proof compares unions of cosets and reduces permutability to cyclic subgroups without specifying a group or element."
+    }
+   }
+  },
+  "grp.cosets.maximal-permutable-normal.proof-product-with-a-conjugate": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.maximal-permutable-normal.proof-product-with-a-conjugate": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The maximality argument splits on two possible products and only refers elsewhere for an infinite containment example."
+    }
+   }
+  },
+  "grp.cosets.normal-lattice-modular.proof-apply-dedekind-law": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.normal-lattice-modular.proof-apply-dedekind-law": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The proof translates Dedekind’s law for three variable subgroups into lattice operations."
+    }
+   }
+  },
+  "grp.cosets.normality-is-relative.proof-restrict-the-conjugators": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.normality-is-relative.proof-restrict-the-conjugators": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The proof restricts the range of conjugators and cites the failure of transitivity without stating its witness."
+    }
+   }
+  },
+  "grp.cosets.disjoint-normals-commute.proof-commutator-lies-in-both": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.disjoint-normals-commute.proof-commutator-lies-in-both": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The commutator and the coprime orders are symbolic, and the counterexample is only a cross-reference."
+    }
+   }
+  },
+  "grp.cosets.subgroup-of-normal-cyclic.proof-unique-subgroup-of-its-order": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.subgroup-of-normal-cyclic.proof-unique-subgroup-of-its-order": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "in the additive infinite cyclic group Z, the d=0 generator gives the zero ideal and has order 1"
+    }
+   }
+  },
+  "grp.cosets.subgroup-of-normal-cyclic.proof-conjugate-the-generator": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.subgroup-of-normal-cyclic.proof-conjugate-the-generator": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The generator, conjugating element and power exponents in the calculation are all unspecified."
+    },
+    "grp.cosets.subgroup-of-normal-cyclic.proof-conjugate-the-generator.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The comparison discusses order, index and power subgroups in general, with no particular automorphism or group."
+    }
+   }
+  },
+  "x.grp.cosets.normal-calculus.06": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-calculus.06": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "all 74 Small Groups Library types of orders 1–24, divisibility for all finite normal-factor lists by closure of product and gcd states, plus all 27 ordered triples of order-2 subgroups of S3 for divisibility"
+    },
+    "x.grp.cosets.normal-calculus.06.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "S3, the three transposition subgroups, T1 T2 list, size 4 and nonclosure, (12)(13) and all four right products by (23), full six-element triple product and failure of 6 to divide 8"
+    }
+   }
+  },
+  "x.grp.cosets.normal-calculus.07": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-calculus.07": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "all 74 Small Groups Library types of orders 1–24, all ordered coprime normal pairs, every cross-element commutation and product size, cyclicity for orders 3 and 5 in order 15"
+    },
+    "x.grp.cosets.normal-calculus.07.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "the sole order-15 type, all normal pairs of orders 3 and 5 and all nonidentity choices a,b, orders 3,5,15 and generation by ab"
+    }
+   }
+  },
+  "x.grp.cosets.normal-calculus.08": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-calculus.08": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "all 74 Small Groups Library types of orders 1–24, all ordered normal pairs with trivial intersection and full product, every factorization and every pair of factorizations for the product rule"
+    },
+    "x.grp.cosets.normal-calculus.08.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "Uniqueness and entrywise multiplication are derived for abstract factors with trivial intersection."
+    }
+   }
+  },
+  "x.grp.cosets.normal-calculus.09": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-calculus.09": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "all 74 Small Groups Library types of orders 1–24, all H and normal N for both indices and all coprime order-index cases for containment"
+    },
+    "x.grp.cosets.normal-calculus.09.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The coset bijection and the index forced to be one by coprimality concern only unspecified subgroups and indices."
+    }
+   }
+  },
+  "x.grp.cosets.normal-calculus.11": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-calculus.11": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "all 74 Small Groups Library types of orders 1–24, all normal N and unique-order K in N, all normal chains for counterexamples to replacing uniqueness by normality, unique order-4 subgroup in A4 and V4 normal in S4"
+    },
+    "x.grp.cosets.normal-calculus.11.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "A4 cycle counts and orders, odd S4 four-cycles, unique V4 and A4 and V4 normal in S4, <(12)(34)> normal in V4 but moved by S4, three order-2 subgroups in V4"
+    }
+   }
+  },
+  "x.grp.cosets.normal-calculus.15": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-calculus.15": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "all 74 Small Groups Library types of orders 1–24, every proper H and every g for the product with its conjugate, S4 stabilizer of 4 and all distinct conjugates giving size 18"
+    },
+    "x.grp.cosets.normal-calculus.15.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "S4, (14) conjugates the stabilizer of 4 to that of 1, both orders 6, intersection {e,(23)}, product size 36/2 = 18 strictly between 12 and 24"
+    }
+   }
+  },
+  "x.grp.cosets.normal-calculus.16": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-calculus.16": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "all eligible abelian A among all 74 Small Groups Library types of orders 1–24, all subgroups normal and noncommutativity in every Q8 x A (product orders through 192)"
+    },
+    "x.grp.cosets.normal-calculus.16.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "Q8 signed units, all conjugations, inverses and cubes of order-4 units, embedded ij and ji for all eligible A through order 24, all subgroups and noncommutativity for Q8 x C_n (1 <= n <= 8, Hamiltonian except n=4,8) and Q8 x C2 x C2, CRT residues for element orders in eligible C_n through n=8"
+    }
+   }
+  },
+  "x.grp.cosets.normal-calculus.18": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-calculus.18": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "all types through order 12 for the seven nonabelian IDs, dicyclic presentation, T classification (only D4 and A4 fail) and criterion misses among T-groups (D6, C2 x C4, C2^3, C2 x C6), all 74 Small Groups Library types of orders 1–24 for every normal chain and the cyclic proper normal subgroup criterion"
+    },
+    "x.grp.cosets.normal-calculus.18.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "all types through order 12 for T failures, criterion coverage and misses, four-group witnesses, all Q8 and order-12 dicyclic subgroups, dicyclic conjugacy and central square, S3, D5 and D6 normal lists including normals inside both D6 copies of S3, D6 isomorphism and first non-Dedekind proper normal in a T-group, S3 x C_n for 1 <= n <= 12 with diagonal witnesses for 3 | n"
+    }
+   }
+  },
+  "x.grp.cosets.normal-calculus.19": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-calculus.19": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "all 74 Small Groups Library types of orders 1–24, every minimal normal against every normal for containment or trivial intersection, every cross-element pair in distinct minimal normals for commutation"
+    },
+    "x.grp.cosets.normal-calculus.19.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "D6 of order 12, exact minimal normals <r^3> and <r^2>, trivial intersection and all cross-element commutations"
+    }
+   }
+  },
+  "x.grp.cosets.normal-calculus.20": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.normal-calculus.20": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "all dihedral types of orders 6–24 (D_n, 3 <= n <= 12), every normal chain for transitivity iff 4 does not divide n"
+    },
+    "x.grp.cosets.normal-calculus.20.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.09-normal-calculus.sage.json",
+     "cases": "D_n for 3 <= n <= 16, all normal chains and normal lists, even n subgroups P and P', all 4 | n witnesses with sizes, generator conjugations and residues including K=<s> for n=4, odd half-order cases for the two dihedral subgroups"
+    }
+   }
+  },
+  "grp.cosets.index-two-subgroup": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-two-subgroup": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, every subgroup, equal left/right counts, order ratio and index 2 iff half size."
+    }
+   }
+  },
+  "grp.cosets.index-two-largest-proper": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-two-largest-proper": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.index-two-normal": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-two-normal": {
+     "outcome": "certified"
+    },
+    "grp.cosets.normality-at-index-two": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.index-two-parity": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-two-parity": {
+     "outcome": "certified"
+    },
+    "grp.cosets.index-two-binary-parity": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.index-two-contains-squares": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-two-contains-squares": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.index-two-meets-subgroup": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-two-meets-subgroup": {
+     "outcome": "certified"
+    },
+    "grp.cosets.index-two-meets-finite-subgroup-product": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.two-subgroups-of-index-two": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.two-subgroups-of-index-two": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.index-two-largest-proper.proof-a-second-coset": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-two-largest-proper.proof-a-second-coset": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The second coset is constructed from an arbitrary outsider and the size bound uses symbolic orders throughout."
+    }
+   }
+  },
+  "grp.cosets.index-two-normal.proof-complement-is-the-other-coset": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-two-normal.proof-complement-is-the-other-coset": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "Both complement equalities concern an unspecified subgroup and arbitrary coset representatives."
+    }
+   }
+  },
+  "grp.cosets.index-two-normal.proof-chase-a-conjugate": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-two-normal.proof-chase-a-conjugate": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The contradiction chases a hypothetical escaping conjugate without specifying any group elements."
+    }
+   }
+  },
+  "grp.cosets.index-two-normal.proof-action-on-the-two-cosets": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-two-normal.proof-action-on-the-two-cosets": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "Both permutations of two points, each possible fixed point forces the other fixed."
+    },
+    "grp.cosets.index-two-normal.proof-action-on-the-two-cosets.comparison": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "S2 has order 2, with signs +1 and -1."
+    }
+   }
+  },
+  "grp.cosets.index-two-parity.proof-only-two-cosets": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-two-parity.proof-only-two-cosets": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "All four sign products give +1 exactly for equal signs, and inverse -1 flips either sign."
+    }
+   }
+  },
+  "grp.cosets.index-two-parity.proof-multiply-in-the-quotient": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-two-parity.proof-multiply-in-the-quotient": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "Unique order-2 type, products EE, EC, CE, CC are E, C, C, E."
+    }
+   }
+  },
+  "grp.cosets.index-two-contains-squares.proof-parity-rule": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-two-contains-squares.proof-parity-rule": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "Four inside/outside assignments for a,b with matching inverse labels give outside counts 0, 2, 4."
+    }
+   }
+  },
+  "grp.cosets.index-two-contains-squares.proof-quotient-of-order-two": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-two-contains-squares.proof-quotient-of-order-two": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "Both squares and all four commutators in C2 are trivial, all pairs commute."
+    }
+   }
+  },
+  "grp.cosets.index-two-contains-squares.proof-powers-land": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-two-contains-squares.proof-powers-land": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The power bound and the product of three squares are identities or implications in arbitrary groups with no specified operands."
+    },
+    "grp.cosets.index-two-contains-squares.proof-powers-land.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The comparison discusses proof dependencies and a variable factorial exponent without giving a particular counterexample."
+    }
+   }
+  },
+  "grp.cosets.index-two-meets-subgroup.proof-inject-cosets": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-two-meets-subgroup.proof-inject-cosets": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The injection and its two possible indices describe arbitrary intersections without a particular pair of subgroups."
+    }
+   }
+  },
+  "grp.cosets.index-two-meets-subgroup.proof-restrict-the-parity-map": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-two-meets-subgroup.proof-restrict-the-parity-map": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "In the sign group -1 is self-inverse, (-1)(-1) = 1 and (-1)(1) = -1."
+    }
+   }
+  },
+  "grp.cosets.index-two-meets-subgroup.proof-product-formula": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.index-two-meets-subgroup.proof-product-formula": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The ratio of orders is deduced from the index hypothesis with all three subgroups or sets left symbolic."
+    },
+    "grp.cosets.index-two-meets-subgroup.proof-product-formula.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The discussion compares counting, restriction and injection methods without computing an example."
+    }
+   }
+  },
+  "grp.cosets.two-subgroups-of-index-two.proof-parity-in-each": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.two-subgroups-of-index-two.proof-parity-in-each": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "V4 as four sign pairs, all squares trivial, (-1,1)(1,-1)=(-1,-1), three distinct order-2 sign kernels."
+    }
+   }
+  },
+  "grp.cosets.eg-cut-in-half-without-counting": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.eg-cut-in-half-without-counting": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "Modulo 12, 3Z meets 2Z in 6Z with cosets 0,3 mod 6 and 4Z lies in 2Z. Modulo 2 the sum kernel is the diagonal, index 2 also on the first axis."
+    }
+   }
+  },
+  "grp.cosets.eg-every-element-a-square": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.eg-every-element-a-square": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "The real comparison witness -1 has no real square root (exact real roots of t^2+1)."
+    }
+   }
+  },
+  "x.grp.cosets.index-two.04": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index-two.04": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "Part a, D_n for n=1..12 (D1=C2), all cyclic rotation subgroups with involutory complement, all reflection pairs and both mixed orders."
+    },
+    "x.grp.cosets.index-two.04.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The dihedral orders depend on n and the remaining deductions concern arbitrary plane reflections and rotations."
+    }
+   }
+  },
+  "x.grp.cosets.index-two.07": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index-two.07": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "Part d, three distinct index-2 kernels in the full sign and v2 parity image of Q*, represented by 1,-1,2,-2."
+    },
+    "x.grp.cosets.index-two.07.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "Part d, v2(-1)=0 with negative sign, and positive sign, even v2 and equal bits select the three stated pairs of classes."
+    }
+   }
+  },
+  "x.grp.cosets.index-two.10": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index-two.10": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, every subgroup containing all squares and every index-2 subgroup normal, normal subgroups missing squares found."
+    },
+    "x.grp.cosets.index-two.10.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "C3 consists of e,c,c^2 and the normal trivial subgroup misses c=(c^2)^2."
+    }
+   }
+  },
+  "x.grp.cosets.index-two.11": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index-two.11": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, all index-2 H, subgroups S crossing H and outside multipliers in S, bijection and half count. All subgroups of S1 to S4 for sign counts."
+    },
+    "x.grp.cosets.index-two.11.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The bijection uses a variable multiplier and the alternating subgroup is invoked for general n without a specified degree."
+    }
+   }
+  },
+  "x.grp.cosets.index-two.12": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index-two.12": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "All subgroups of A5 exclude index 2, and all subgroups of S2 through S4 give only A_n at index 2."
+    },
+    "x.grp.cosets.index-two.12.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "A5 order 60, identity, 3-cycles, 5-cycles and double transpositions have counts 1,20,24,15 and orders 1,3,5,2. Odd orders total 45>30. S2 order 2, only A2 trivial at index 2."
+    }
+   }
+  },
+  "x.grp.cosets.index-two.13": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index-two.13": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, odd orders have all elements square, all-square groups lack index 2. A4 lacks index 2 but has nonsquares."
+    },
+    "x.grp.cosets.index-two.13.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "A4 has no index 2, squares are identity and eight 3-cycles, all three double transpositions including (12)(34) are nonsquares and square to identity."
+    }
+   }
+  },
+  "x.grp.cosets.index-two.16": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index-two.16": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, orders 2 mod 4, involutions exist, every involution acts by |G|/2 disjoint swaps, index 2 exists and proper nontrivial normal subgroup for |G|>2."
+    },
+    "x.grp.cosets.index-two.16.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "A4 order 12 = 2 times 6, no subgroup of index 2."
+    }
+   }
+  },
+  "x.grp.cosets.index-two.17": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index-two.17": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, every index-2 H and x in H, both centraliser cases and all outside conjugators. S4 classes 8=4+4 and 3 unsplit, S5 classes 20 unsplit and 24=12+12."
+    },
+    "x.grp.cosets.index-two.17.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "S4 (123) cyclic centraliser 3, 8=4+4, (12)(34) commutes with odd (12), 3 unsplit. S5 (123) commutes with odd (45), 20 unsplit, (12345) cyclic centraliser 5, 24=12+12."
+    }
+   }
+  },
+  "x.grp.cosets.index-two.18": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index-two.18": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "All 24 types through order 12, counts 0,1,3,7 for 8,9,6,1 types respectively. All 74 types through order 24 satisfy count [G:Q]-1, never 2, zero in odd order."
+    },
+    "x.grp.cosets.index-two.18.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "Square subgroups and index-2 counts for all 24 types through order 12. Zero for odd orders and A4, one for even cyclic, S3,D5,Dic3, three for V4,C4xC2,D4,Q8,C6xC2,D6, seven planes for C2^3. Dic3 generators of orders 3,4 with inversion, Q of order 6."
+    }
+   }
+  },
+  "x.grp.cosets.index-two.19": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index-two.19": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, every index-2 H, N normal in H and g outside H, conjugate normal in H and intersection normal in G equal to core. D4 gives {e,r^2s} and {e}."
+    },
+    "x.grp.cosets.index-two.19.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "D4, H={e,r^2,s,r^2s} abelian, rsr^-1=r^2s, N={e,s} and rNr^-1={e,r^2s} normal in H, N nonnormal in D4 with trivial intersection and core."
+    }
+   }
+  },
+  "x.grp.cosets.index-two.20": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index-two.20": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, square-generated Q normal, all quotient squares trivial and all pairs commute, index a power of 2, index-2 count [G:Q]-1 and positive iff Q proper."
+    },
+    "x.grp.cosets.index-two.20.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "F2 consists of 0 and 1, with zero and identity scalar actions on both field elements."
+    }
+   }
+  },
+  "x.grp.cosets.index-two.21": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.index-two.21": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, nonnormal indices encountered 3,4,5,6,7,8,9,10,11,12, all index-1, index-2 and least-prime-index subgroups normal, least-prime cores equal subgroups. Nonnormal point stabilisers in S3,S4 and S3 coset failures."
+    },
+    "x.grp.cosets.index-two.21.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.10-index-two.sage.json",
+     "cases": "S3 K={e,(12)}, other left cosets {(13),(123)}, {(23),(132)}, K(13)={(13),(132)}, (13)(12)(13)^-1=(23), (12)(13)=(132), (12) fixes K and swaps the others, trivial action kernel."
+    }
+   }
+  },
+  "grp.cosets.coset-multiplication-well-defined": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.coset-multiplication-well-defined": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.quotient-group": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.quotient-group": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.compatible-partition": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.compatible-partition": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, all 618 compatible partitions, all representative products, block triples, identities and inverses, plus P(m,p) for m+p <= 24 and the integer 0*2 versus 1*2 conflict."
+    }
+   }
+  },
+  "grp.cosets.compatible-partition-is-normal-cosets": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.compatible-partition-is-normal-cosets": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.order-in-quotient": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.order-in-quotient": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.inherited-property": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.inherited-property": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, 989 subgroups and 618 quotients, abelian, cyclic, finite and periodic inheritance, torsion-free subgroup case for trivial parent, quotient generation by generator images, Z a characteristic-zero domain, additive orders of 1 in Z and Z/2."
+    }
+   }
+  },
+  "grp.cosets.quotient-inherits": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.quotient-inherits": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.quotient-of-cyclic": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.quotient-of-cyclic": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.lifting-from-quotient": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.lifting-from-quotient": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.coset-multiplication-well-defined.proof-change-representatives": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.coset-multiplication-well-defined.proof-change-representatives": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "Both changes of representative use arbitrary elements and an unspecified subgroup."
+    }
+   }
+  },
+  "grp.cosets.coset-multiplication-well-defined.proof-through-compatible-partitions": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.coset-multiplication-well-defined.proof-through-compatible-partitions": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The argument identifies the identity block and applies set multiplication without specifying a group or cosets."
+    },
+    "grp.cosets.coset-multiplication-well-defined.proof-through-compatible-partitions.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The two representatives e and h describe the roles of variables in the proofs and give no numerical example."
+    }
+   }
+  },
+  "grp.cosets.quotient-group.proof-axioms-descend": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.quotient-group.proof-axioms-descend": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The descent of the axioms and the base exponents zero and one concern arbitrary cosets throughout."
+    }
+   }
+  },
+  "grp.cosets.quotient-group.proof-set-product-of-cosets": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.quotient-group.proof-set-product-of-cosets": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The set product calculation rearranges symbolic subsets of an arbitrary group."
+    },
+    "grp.cosets.quotient-group.proof-set-product-of-cosets.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The comparison discusses choices of representatives and applicability to monoids without giving an instance."
+    }
+   }
+  },
+  "grp.cosets.compatible-partition-is-normal-cosets.proof-block-of-the-identity": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.compatible-partition-is-normal-cosets.proof-block-of-the-identity": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The identity block, its conjugates and the three uses of inverses are steps in a general argument."
+    }
+   }
+  },
+  "grp.cosets.order-in-quotient.proof-coset-power-is-the-identity-coset": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.order-in-quotient.proof-coset-power-is-the-identity-coset": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The least exponent and the index are variables with no particular coset order supplied."
+    }
+   }
+  },
+  "grp.cosets.quotient-inherits.proof-push-generators-and-identities-down": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.quotient-inherits.proof-push-generators-and-identities-down": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The generator words and commutator identities have no specified inputs or group orders."
+    }
+   }
+  },
+  "grp.cosets.quotient-of-cyclic.proof-coset-of-a-generator-generates": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.quotient-of-cyclic.proof-coset-of-a-generator-generates": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "0Z and 1Z as integer ideals, singleton translates and their symbolic sum for modulus 0."
+    }
+   }
+  },
+  "grp.cosets.lifting-from-quotient.proof-a-power-lands-in-n": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.lifting-from-quotient.proof-a-power-lands-in-n": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The count, lifted generators and power calculation all use unspecified indices and orders."
+    }
+   }
+  },
+  "grp.cosets.false-compatible-partition-in-a-monoid": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.false-compatible-partition-in-a-monoid": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "All triples and representative changes on {0,1,2} with addition capped at 2, blocks {0},{1,2}, no translate of {0} equals {1,2}."
+    },
+    "grp.cosets.false-compatible-partition-in-a-monoid.witness": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "All four zero/positive sum classes via nonnegative polynomial coefficients, 1 and 2 positive, 1+{0}={1}, -1 outside N."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-group.09": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-group.09": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, all pairs and subgroups, 534 containing all commutators are normal with abelian quotient, minima A3 in S3 and <r^2> in D4."
+    },
+    "x.grp.cosets.quotient-group.09.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "Full commutator sets A3={e,(123),(132)} and {e,r^2}, normal with quotients C2 and V4, [(12),(13)]=(123) and [r,s]=r^2 generate them, s r^-1 s^-1=r."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-group.10": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-group.10": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, every coset of every normal subgroup, 2088 coprime cases with exact-order lifts and 311 noncoprime failures."
+    },
+    "x.grp.cosets.quotient-group.10.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "Z/4, N={0,2}, 1+N={1,3} of order 2, gcd(2,2)=2 and both lifts have order 4."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-group.11": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-group.11": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, every normal subgroup and primes <= 24, group orders and all element orders for p-powers, 31 failures for exact order p off the identity."
+    },
+    "x.grp.cosets.quotient-group.11.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "p=2,3 in Z/p^2, all multiples of p and quotient classes, both groups of order p with nonzero orders p, 1 of order p^2, 1+1=2 in Z/4."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-group.16": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-group.16": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, D1 through D12, 139 rotation-generator/subgroup pairs, normality and quotient type D_d of order 2d."
+    },
+    "x.grp.cosets.quotient-group.16.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "Boundary types D1=C2 and D2=V4 of orders 2 and 4, every square and every rotation/reflection pair in these types."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-group.17": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-group.17": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "D4,Q8,C12,S4, all normal subgroups, quotient types and subgroup matches. Equal quotient/subgroup type multiplicities for all 37 abelian SmallGroups types through order 24."
+    },
+    "x.grp.cosets.quotient-group.17.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "Exact normal lists (6,6,6,4) for D4,Q8,C12,S4. First two give parent,V4,3 C2,1 with 10 and 6 subgroups, only Q8 lacks V4. Four reflection conjugates, both centres, V4 and C2 embeddings in D4. C12 gives C12,C6,C4,C3,C2,1. S4 gives S4,S3,C2,1 with Stab(4) and <(12)> checked."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-group.18": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-group.18": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "Part (a), n=1..24, inverse image of Z under x -> nx on Q, n distinct residues with Z/n addition and a unique order-n subgroup in that kernel."
+    },
+    "x.grp.cosets.quotient-group.18.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The cyclic generator 1/n and the divisibility construction in Q/Z use variable denominators with no numerical instance."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-group.19": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-group.19": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The two requested isomorphisms concern entire infinite groups with no particular inputs specified."
+    },
+    "x.grp.cosets.quotient-group.19.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The solution manipulates general real angles and nonzero complex numbers without evaluating either map at named arguments."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-group.21": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-group.21": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, all 989 right-invariant equivalences versus every subgroup's right cosets, left and joint compatibility on each, three right-only S3 partitions including <(12)> cosets."
+    },
+    "x.grp.cosets.quotient-group.21.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "S3, nonnormal H={e,(12)}, all right translations, (13)(12)=(123), H(13)={(13),(132)} and H(23)={(23),(123)} distinct."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-group.23": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-group.23": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "Every P(m,p) with m+p <= 24, all class sums by symbolic tails, singleton zero for m>0 and Z/p addition for m=0."
+    },
+    "x.grp.cosets.quotient-group.23.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "Singleton zero for positive thresholds via symbolic tails, zero/nonzero products via ZZ being an integral domain, incompatible integer blocks from 0*2=0 and 1*2=2."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-group.24": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-group.24": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, 204 coprime normal subgroup/index cases compared with all subgroups of matching order."
+    },
+    "x.grp.cosets.quotient-group.24.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.11-quotient-group.sage.json",
+     "cases": "All three order-2 subgroups of V4 normal of index 2."
+    }
+   }
+  },
+  "grp.cosets.centraliser": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.centraliser": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, all 1162 elements, conjugation criterion, self-membership, subgroup and generation identities for every subset including empty by counted states, inclusion reversal for all nested generated subgroups, restrictions to all 989 subgroups."
+    },
+    "grp.cosets.centraliser-is-subgroup": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.centre": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.centre": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, full centraliser, intersection and singleton classes, abelian subgroup, normality of all central subgroups, whole group iff abelian."
+    },
+    "grp.cosets.centre-subgroup-properties": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.centre-from-generators": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.centre-from-generators": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.class-size-is-index": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.class-size-is-index": {
+     "outcome": "certified"
+    },
+    "grp.actions.class-size-finite-order": {
+     "outcome": "replayed",
+     "assessor": "Fable",
+     "replay": "library/evidence/replays/grp.actions.class-size-is-centraliser-index.sage.json",
+     "cases": "Named by an earlier replay record, whose scope reads: For every element in the finite groups sampled, verifies the three-way equality criterion on all pairs of representatives, the explicit left-coset bijection, the centraliser and conjugacy class against GAP, and the finite order and divisibility formulas."
+    }
+   }
+  },
+  "grp.cosets.centraliser-of-conjugate": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.centraliser-of-conjugate": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.centraliser-sandwich": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.centraliser-sandwich": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.maximal-abelian-self-centralising": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.maximal-abelian-self-centralising": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.centraliser.proof-subgroup-test": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.centraliser.proof-subgroup-test": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The subgroup test and the empty-set convention concern arbitrary ambient groups and specify no finite example."
+    }
+   }
+  },
+  "grp.cosets.centraliser.proof-fixed-points-of-conjugation": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.centraliser.proof-fixed-points-of-conjugation": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The fixed-point calculation uses abstract conjugation maps throughout."
+    },
+    "grp.cosets.centraliser.proof-fixed-points-of-conjugation.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The comparison relates commuting to stabilisers for an unspecified action without giving a finite action."
+    }
+   }
+  },
+  "grp.cosets.centre.proof-subgroup-test-then-conjugate": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.centre.proof-subgroup-test-then-conjugate": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The closure, normality and singleton-class arguments use only arbitrary central elements and subgroups."
+    }
+   }
+  },
+  "grp.cosets.centre-from-generators.proof-centraliser-of-generated-subgroup": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.centre-from-generators.proof-centraliser-of-generated-subgroup": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The argument identifies the centraliser of an unspecified generating set by citing the generated-subgroup property."
+    }
+   }
+  },
+  "grp.cosets.centre-from-generators.proof-induction-on-word-length": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.centre-from-generators.proof-induction-on-word-length": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The induction manipulates a generic word, with the empty word serving as the formal base case."
+    },
+    "grp.cosets.centre-from-generators.proof-induction-on-word-length.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The comparison discusses two descriptions of generation and their use in normality tests without instantiating either."
+    }
+   }
+  },
+  "grp.cosets.class-size-is-index.proof-coset-bijection": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.class-size-is-index.proof-coset-bijection": {
+     "outcome": "replayed",
+     "assessor": "Fable",
+     "replay": "library/evidence/replays/grp.actions.class-size-is-centraliser-index.sage.json",
+     "cases": "Named by an earlier replay record, whose scope reads: For every element in the finite groups sampled, verifies the three-way equality criterion on all pairs of representatives, the explicit left-coset bijection, the centraliser and conjugacy class against GAP, and the finite order and divisibility formulas."
+    },
+    "grp.actions.class-size-finite-order.proof-count-cosets-by-lagrange": {
+     "outcome": "replayed",
+     "assessor": "Fable",
+     "replay": "library/evidence/replays/grp.actions.class-size-is-centraliser-index.sage.json",
+     "cases": "Named by an earlier replay record, whose scope reads: For every element in the finite groups sampled, verifies the three-way equality criterion on all pairs of representatives, the explicit left-coset bijection, the centraliser and conjugacy class against GAP, and the finite order and divisibility formulas."
+    }
+   }
+  },
+  "grp.cosets.class-size-is-index.proof-orbit-stabiliser": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.class-size-is-index.proof-orbit-stabiliser": {
+     "outcome": "replayed",
+     "assessor": "Fable",
+     "replay": "library/evidence/replays/grp.actions.class-size-is-centraliser-index.sage.json",
+     "cases": "Named by an earlier replay record, whose scope reads: For every element in the finite groups sampled, verifies the three-way equality criterion on all pairs of representatives, the explicit left-coset bijection, the centraliser and conjugacy class against GAP, and the finite order and divisibility formulas."
+    },
+    "grp.cosets.class-size-is-index.proof-orbit-stabiliser.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The comparison connects the coset argument to orbit–stabiliser and its applications without naming a particular action or p-group."
+    },
+    "grp.actions.class-size-finite-order.proof-count-the-conjugation-orbit": {
+     "outcome": "replayed",
+     "assessor": "Fable",
+     "replay": "library/evidence/replays/grp.actions.class-size-is-centraliser-index.sage.json",
+     "cases": "Named by an earlier replay record, whose scope reads: For every element in the finite groups sampled, verifies the three-way equality criterion on all pairs of representatives, the explicit left-coset bijection, the centraliser and conjugacy class against GAP, and the finite order and divisibility formulas."
+    }
+   }
+  },
+  "grp.cosets.centraliser-of-conjugate.proof-conjugate-the-condition": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.centraliser-of-conjugate.proof-conjugate-the-condition": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The conjugation argument handles arbitrary subsets, including the empty intersection in an unspecified group."
+    }
+   }
+  },
+  "grp.cosets.centraliser-sandwich.proof-x-commutes-with-itself": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.centraliser-sandwich.proof-x-commutes-with-itself": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The strict inclusions use an arbitrary noncentral element as a symbolic witness without specifying a group or element."
+    }
+   }
+  },
+  "grp.cosets.maximal-abelian-self-centralising.proof-adjoin-a-commuting-element": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.maximal-abelian-self-centralising.proof-adjoin-a-commuting-element": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "Adjoining an unspecified commuting element and extending abelian subgroups by maximality gives no concrete finite group."
+    }
+   }
+  },
+  "x.grp.cosets.centre-and-centralisers.06": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.centre-and-centralisers.06": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, every central z and every g, g = z^-1 g z, inverse commutation and centrality."
+    },
+    "x.grp.cosets.centre-and-centralisers.06.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The solution supplies a symbolic equation and its simplifications for arbitrary z and g, together with a marking rule."
+    }
+   }
+  },
+  "x.grp.cosets.centre-and-centralisers.09": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.centre-and-centralisers.09": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, all elements and all exponent residues modulo element order, inclusion and coprime equality. Z x S3, (1,(123)) of infinite order, powers 0,1,2,3 with S3 centraliser factors S3,A3,A3,S3 for symbolic integer first coordinate."
+    },
+    "x.grp.cosets.centre-and-centralisers.09.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "Z x S3, (1,(123)) of infinite order, powers 0,1,2,3 with S3 centraliser factors S3,A3,A3,S3 for symbolic integer first coordinate, square cycle generates A3, integer units +/-1."
+    }
+   }
+  },
+  "x.grp.cosets.centre-and-centralisers.10": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.centre-and-centralisers.10": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, all involutions in the 21 unique-involution groups and all 38 normal order-three subgroups, centrality or index two."
+    },
+    "x.grp.cosets.centre-and-centralisers.10.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "Q8 unique central involution -1, S3 normal A3, (12) sends (123) to (132), centraliser A3 of index 2, central C3 x {e} in C3 x S3, both generators in each order-three subgroup."
+    }
+   }
+  },
+  "x.grp.cosets.centre-and-centralisers.13": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.centre-and-centralisers.13": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, every x,g,h, conjugation equivalences, left coset bijection and class size, line H fails for 291 choices of group and x."
+    },
+    "x.grp.cosets.centre-and-centralisers.13.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The solution orders proof lines by their logical dependencies and cites a false general assertion without exhibiting a counterexample."
+    }
+   }
+  },
+  "x.grp.cosets.centre-and-centralisers.14": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.centre-and-centralisers.14": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, centre index never prime and index at most three implies abelian."
+    },
+    "x.grp.cosets.centre-and-centralisers.14.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "Positive integers at most 3 are 1,2,3 and only 1 is nonprime."
+    }
+   }
+  },
+  "x.grp.cosets.centre-and-centralisers.15": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.centre-and-centralisers.15": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, all 989 subgroups, intersection with centraliser equals own centre, normality implication, 264 nonnormal subgroups with nonnormal centraliser."
+    },
+    "x.grp.cosets.centre-and-centralisers.15.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "S3, {e,(12)} equals its centraliser and that of (12), and is not normal."
+    }
+   }
+  },
+  "x.grp.cosets.centre-and-centralisers.16": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.centre-and-centralisers.16": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "SmallGroups dihedral types of orders 6,8,...,24 with every rotation/reflection generator pair, plus D_n for n=3..20, all centralisers, class sizes and counts, commuting pairs and comparison with order times class count."
+    },
+    "x.grp.cosets.centre-and-centralisers.16.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "D_n for n=3..20, all rotation and reflection centralisers, products, conjugates, class sizes and totals (3,5,4,6 for n=3..6), even vertex/edge axes, commuting counts and proportions, maximum 5/8 at n=4 in this range, both stated proportions at reciprocal parameter zero give 1/4."
+    }
+   }
+  },
+  "x.grp.cosets.centre-and-centralisers.17": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.centre-and-centralisers.17": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, all ordered pairs counted against class count times order. S3, A4, S4 respectively 3*6=18, 4*12=48, 5*24=120 commuting ordered pairs."
+    },
+    "x.grp.cosets.centre-and-centralisers.17.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "S3, A4, S4 respectively 3*6=18, 4*12=48, 5*24=120 commuting ordered pairs. S4 representatives e,(12),(12)(34),(123),(1234) and their cycle types."
+    }
+   }
+  },
+  "x.grp.cosets.centre-and-centralisers.18": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.centre-and-centralisers.18": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "All 32 SmallGroups types of prime-power orders 2-24, centre size greater than one."
+    },
+    "x.grp.cosets.centre-and-centralisers.18.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "D4, Q8, UT3(F2), UT3(F3), D4 x C2, centre sizes 2,2,2,3,4 respectively, all class sizes and centraliser indices."
+    }
+   }
+  },
+  "x.grp.cosets.centre-and-centralisers.19": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.centre-and-centralisers.19": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "SmallGroups representatives and permutation models of S1,S2,S3,S4, centres respectively whole, whole, trivial, trivial."
+    },
+    "x.grp.cosets.centre-and-centralisers.19.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "S1 and S2 of orders 1 and 2, both abelian and equal to their centres."
+    }
+   }
+  },
+  "x.grp.cosets.centre-and-centralisers.22": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.centre-and-centralisers.22": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "Both nonabelian prime-cube SmallGroups types through order 24 and named D4,Q8, centre size 2, every noncentral centraliser size 4, five classes."
+    },
+    "x.grp.cosets.centre-and-centralisers.22.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.12-centre-and-centralisers.sage.json",
+     "cases": "D4,Q8,UT3(F3), centre sizes 2,2,3, noncentral centraliser sizes 4,4,9, classes of sizes 1 or p with totals 5,5,11, commuting probabilities 5/8,5/8,11/27."
+    }
+   }
+  },
+  "grp.cosets.quotient-by-centre-cyclic": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.quotient-by-centre-cyclic": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.cyclic-over-central": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.cyclic-over-central": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.central-quotient-not-prime": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.central-quotient-not-prime": {
+     "outcome": "certified"
+    },
+    "grp.cosets.centre-index-not-prime": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.commutator-powers": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.commutator-powers": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.periodic-outside-centre": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.periodic-outside-centre": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.commuting-probability": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.commuting-probability": {
+     "outcome": "certified"
+    }
+   }
+  },
+  "grp.cosets.quotient-by-centre-cyclic.proof-power-times-central": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.quotient-by-centre-cyclic.proof-power-times-central": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The one-element quotient is the conclusion of the symbolic power-times-central argument for arbitrary G."
+    }
+   }
+  },
+  "grp.cosets.quotient-by-centre-cyclic.proof-centraliser-is-everything": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.quotient-by-centre-cyclic.proof-centraliser-is-everything": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The centraliser argument identifies the generator coset with the identity in an unspecified quotient."
+    },
+    "grp.cosets.quotient-by-centre-cyclic.proof-centraliser-is-everything.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The comparison contrasts multiplying arbitrary products with checking generators and gives no particular generating set."
+    }
+   }
+  },
+  "grp.cosets.cyclic-over-central.proof-power-times-central": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.cyclic-over-central.proof-power-times-central": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "Normality and the power decompositions are derived for arbitrary central subgroups N."
+    }
+   }
+  },
+  "grp.cosets.central-quotient-not-prime.proof-prime-order-is-cyclic": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.central-quotient-not-prime.proof-prime-order-is-cyclic": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "2 and 3 prime, divisors of 4, sole noncyclic order-4 type V4 with orders 1,2,2,2."
+    }
+   }
+  },
+  "grp.cosets.central-quotient-not-prime.proof-factor-through-a-centraliser": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.central-quotient-not-prime.proof-factor-through-a-centraliser": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "1 is not prime."
+    },
+    "grp.cosets.central-quotient-not-prime.proof-factor-through-a-centraliser.comparison": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The extra divisibility observation relates two variable indices without specifying a conjugacy class."
+    }
+   }
+  },
+  "grp.cosets.commutator-powers.proof-conjugate-a-power": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.commutator-powers.proof-conjugate-a-power": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The conjugation and commutator identities use arbitrary x, y and integer powers throughout."
+    }
+   }
+  },
+  "grp.cosets.periodic-outside-centre.proof-split-through-an-outside-element": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.periodic-outside-centre.proof-split-through-an-outside-element": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The splitting uses unspecified outside elements and an lcm of variable orders a and b."
+    }
+   }
+  },
+  "grp.cosets.commuting-probability.proof-bound-centralisers-and-centre": {
+   "cluster": "cosets",
+   "atoms": {
+    "grp.cosets.commuting-probability.proof-bound-centralisers-and-centre": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "(1+1/4)/2 = 5/8 and only factorisation of 4 with both factors >1 is 2 times 2."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-by-centre.08": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-by-centre.08": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, centre index <4 and centre size >|G|/4 implications, nontrivial prime-power centres and abelian prime-square cases (4,9)."
+    },
+    "x.grp.cosets.quotient-by-centre.08.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "Positive indices below 4 are 1,2,3 with primes 2,3."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-by-centre.09": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-by-centre.09": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, all conjugations, products, inverses, compositions and equal-map criteria on all elements, cyclic Inn and cyclic Aut implications."
+    },
+    "x.grp.cosets.quotient-by-centre.09.solution": {
+     "outcome": "not-machine-checkable",
+     "assessor": "Astra",
+     "reason": "The solution relates conjugation maps to cosets abstractly without specifying any group or automorphism."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-by-centre.14": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-by-centre.14": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, all noncentral element orders in each nonabelian group, maximum >2."
+    },
+    "x.grp.cosets.quotient-by-centre.14.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "Both S3 3-cycles, D4 rotations r^±1 and Q8 ±i,±j,±k exactly the noncentral elements of order >2, symbolic reflection t -> a-t has order 2."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-by-centre.15": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-by-centre.15": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, both nonabelian prime cubes D4,Q8 (also checked explicitly), centre, all quotient orders, powers, generated subgroups and centralisers, three order-4 subgroups over the centre and full coverage."
+    },
+    "x.grp.cosets.quotient-by-centre.15.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "Both nonabelian order-8 types D4,Q8, centres of order 2, V4 quotients, exact three listed subgroups each, UT3(F3) order 27 with four order-9 subgroups over its centre."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-by-centre.16": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-by-centre.16": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, all V4 central quotients, all squares, classes, commutator squares, central involution, three abelian index-2 subgroups over the centre, centralisers, coverage and divisibility by 8, no order-12 group with centre of order 3."
+    },
+    "x.grp.cosets.quotient-by-centre.16.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "V4 squares and three order-2 subgroups, 4 = 2 times 2, 12/3 = 4 and 3 odd."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-by-centre.17": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-by-centre.17": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, all normal subgroups, both centre inclusions, centreless extension, counterexamples to dropping either hypothesis and to the converse."
+    },
+    "x.grp.cosets.quotient-by-centre.17.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "C2 addition mod 2, both factors in C2 x S3, A3 in S3, first factor in S3 x S3, normality, centres, quotient types and product projections."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-by-centre.19": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-by-centre.19": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24 and UT3(F3), all pairs in nonabelian cases, least-prime bound (p^2+p-1)/p^3 with equality iff centre index p^2, odd-order bound 11/27, UT3(F3) 11/27 and centreless order-21 group with five classes 5/21."
+    },
+    "x.grp.cosets.quotient-by-centre.19.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "All pairs for S3,S4,A4,D4,D5,D6,D8,Q8,UT3(F3),UT3(F2),Dic3,D4 x C2,D4 x C3,Q8 x C3,S3 x C2,UT3(F5),D5,D6,C7:C3 (17 constructions, two repeats), least-prime bound and equality, 5/8 at p=2, 11 classes and 11/27 for UT3(F3), 5/21 for C7:C3."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-by-centre.20": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-by-centre.20": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, every cyclic subgroup in nonabelian types, all elements and pairs in qualifying types (orders, commutator membership and commutation), Q8 i,j, additive Z symbolic conjugation and unit multiple map."
+    },
+    "x.grp.cosets.quotient-by-centre.20.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "Additive Z symbolic conjugation and n times 1, Q8 inverses, [i,j]=k^2=i^2=j^2=-1 central of order 2, Q8 x Cn for n=1,2,3,5,6 all subgroups normal, all pairs in (a) and conjugation powers modulo the joint period."
+    }
+   }
+  },
+  "x.grp.cosets.quotient-by-centre.21": {
+   "cluster": "cosets",
+   "atoms": {
+    "x.grp.cosets.quotient-by-centre.21": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "All 74 SmallGroups types of orders 1-24, complete 14-type catalogue through 8, central quotients of size <=8 seen through ambient order 24 exactly C1,V4,S3,D4, plus C2^3 from the order-64 construction."
+    },
+    "x.grp.cosets.quotient-by-centre.21.solution": {
+     "outcome": "replayed",
+     "assessor": "Astra",
+     "replay": "library/evidence/replays/grp.cosets.audit-units.13-quotient-by-centre.sage.json",
+     "cases": "C1,S3,D4,D8 centres and quotients, D8 rotation, reflection, commutator and five quotient involutions, Q8 generators, squares and sole involution, C4 x C2 generators, order-64 model all beta sums, triples, identities, inverses, commuting pairs, stated noncommuting witnesses, order-8 centre and projection onto C2^3."
+    }
+   }
+  }
+ }
+}

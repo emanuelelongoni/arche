@@ -23,3 +23,36 @@ relations:
   reason: A normal subgroup permutes with every subgroup, which is part 1 of the theorem on a subgroup
     times a normal subgroup; the group of order 16 in the false statement on permutable subgroups shows
     that permutable is strictly weaker than normal.
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Permuting means HK = KH as product sets.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normal subgroups supply the main case and are compared with permutable ones.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The hypothesis of part 1 equates the cosets hK and Kh.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 3 reduces the test to cyclic subgroups.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The illustration is computed in a symmetric group on a few points.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The illustration writes and multiplies permutations in cycle notation.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/PermutableSubgroups.lean
+  declaration: Arche.Lessons.Cosets.Statements.PermutableSubgroups.permutableSubgroups
+  scope: For arbitrary groups, left and right cosets are left and right translates of the subgroup carrier,
+    and permutation is equality of pointwise set products. The theorem gives the equal-coset criterion,
+    its elementwise-commutation and normality cases, and normality implies permutation with every subgroup.
+    The cyclic test uses subgroups of integer powers and is stated in both directions. Concrete witnesses
+    certify a nonnormal permutable subgroup, failure of necessity in both orientations for a pair in S₄,
+    and failure of the original coset hypothesis even when the first subgroup is normal.
+evidence_assessment:
+  value: certified
+  assessor: Sol

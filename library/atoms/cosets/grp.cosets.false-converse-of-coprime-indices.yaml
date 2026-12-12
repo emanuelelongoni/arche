@@ -12,3 +12,12 @@ source:
   last: 386
 references:
 - grp.cosets.coprime-indices
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Hypothesis and conclusion are about the indices of H and K.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The hypothesis is the factorisation G = HK.
+prerequisite_assessment:
+  assessor: Fable

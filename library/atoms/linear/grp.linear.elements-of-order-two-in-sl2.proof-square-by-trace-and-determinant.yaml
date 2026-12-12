@@ -1,0 +1,38 @@
+id: grp.linear.elements-of-order-two-in-sl2.proof-square-by-trace-and-determinant
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* A $2 \times 2$ matrix of determinant $1$ satisfies $A^2 = \tau A - I$. So $A^2 = I$ is a linear condition on $A$: it says $\tau A = 2I$.
+
+  By [[grp.linear.two-by-two-trace-determinant-identity]], with $\det A = 1$,
+
+  $$A^2 = \tau A - I . \tag{1}$$
+
+  So $A^2 = I$ holds if and only if $\tau A = 2I$.
+
+  *Part 1.* Here $2 \ne 0$ in $F$. If $A^2 = I$, then $\tau A = 2I \ne 0$, so $\tau \ne 0$ and $A = (2/\tau) I$ is a scalar matrix $aI$. Then $a^2 I = A^2 = I$, so $(a - 1)(a + 1) = 0$ and $a = \pm 1$. Conversely $I^2 = (-I)^2 = I$. The matrix $-I$ has determinant $(-1)^2 = 1$ and is different from $I$, so it has order $2$, and no other element of $SL_2(F)$ has order $2$. A subgroup has at most the elements of order $2$ of the whole group.
+
+  *Part 2.* Here $2 = 0$ in $F$, so $A^2 = I$ holds if and only if $\tau A = 0$. As $A$ is invertible, $A \ne 0$, and $\tau A = 0$ holds if and only if $\tau = 0$.
+
+  Now let $F = \mathbb{F}_q$ with $q$ even. Since $-1 = 1$, a matrix of trace $0$ is $\begin{pmatrix} a & b \\ c & a \end{pmatrix}$, and its determinant is $a^2 - bc = a^2 + bc$. Count the triples $(a, b, c)$ with $a^2 + bc = 1$. If $b \ne 0$, then $a$ is arbitrary and $c = (1 - a^2)/b$: this gives $q(q - 1)$ triples. If $b = 0$, then $a^2 = 1$, that is $(a - 1)^2 = 0$, so $a = 1$, and $c$ is arbitrary: this gives $q$ triples. In all there are $q^2$ matrices of determinant $1$ and trace $0$. One of them is $I$, and the other $q^2 - 1$ are the elements of order $2$. $\blacksquare$
+
+  *The remarks.* A scalar matrix commutes with every matrix, so $-I$ is central. By part 2 of [[grp.linear.centre-of-gl]] the centre of $SL_2(F)$ is $\lbrace aI : a^2 = 1 \rbrace$. If $1 = -1$ in $F$, then $a^2 = 1$ means $(a - 1)^2 = 0$, so $a = 1$ and the centre is $\lbrace I \rbrace$; hence no element of order $2$ is central. For $\operatorname{diag}(1, -1)$ and $\operatorname{diag}(1, -1, -1)$ the square is $I$ by multiplying the diagonal entries, and the determinants are $-1$ and $1$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 501
+  last: 501
+proves: grp.linear.elements-of-order-two-in-sl2
+scope_review: reconciled
+references:
+- grp.linear.centre-of-gl
+- grp.linear.two-by-two-trace-determinant-identity
+requires:
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: Rewrites the square of a matrix of determinant 1 as its trace times the matrix minus the identity, which turns the equation A^2 = I into a linear one.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: Part 2 gives the centre of the special linear group as the scalar matrices aI with a^2 = 1, which is trivial when 1 = -1; so the elements of order 2 are then not central.
+prerequisite_assessment:
+  assessor: Fable

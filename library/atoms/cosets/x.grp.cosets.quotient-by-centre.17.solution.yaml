@@ -34,3 +34,12 @@ annotations:
   related_uses:
   - The same assembly gives [[grp.cosets.lifting-from-quotient]] for finiteness and periodicity; [[grp.cosets.false-abelian-by-abelian]]
     is a property that does not assemble.
+requires:
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: The centre of a product of C_2 and S_3.
+- atom: grp.cosets.eg-centres-of-small-groups
+  capability: apply
+  reason: The centre of S_3 is trivial.
+prerequisite_assessment:
+  assessor: Fable

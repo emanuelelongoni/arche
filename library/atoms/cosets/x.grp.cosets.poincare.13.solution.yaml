@@ -35,3 +35,21 @@ annotations:
   related_uses:
   - '[[grp.products.crt]] for the case of $\mathbb{Z}$; [[grp.foundations.false-lattice-distributive]],
     where the same three subgroups of $V_4$ are the witness.'
+requires:
+- atom: grp.cosets.poincare-several-subgroups
+  capability: apply
+  reason: Equality holds exactly when the map to triples of cosets is onto.
+- atom: x.grp.cosets.poincare.08.solution
+  capability: apply
+  reason: If AB = G then every coset of A meets every coset of B.
+- atom: grp.cosets.intersection-of-cosets
+  capability: apply
+  reason: Parts 1 and 3 handle the intersections of cosets.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness for (b).
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Sums and intersections of subgroups of Z are gcd and lcm.
+prerequisite_assessment:
+  assessor: Fable

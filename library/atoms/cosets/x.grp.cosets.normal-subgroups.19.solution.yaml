@@ -26,3 +26,15 @@ annotations:
   related_uses:
   - The case $p = 2$ is Exercise 3(d). The same choice of the smallest prime shows that a subgroup whose
     index is the smallest prime dividing $|G|$ is normal ([[grp.actions.smallest-prime-index]]).
+requires:
+- atom: grp.cosets.normal-union-of-classes
+  capability: apply
+  reason: N is a union of conjugacy classes.
+- atom: x.grp.cosets.conjugation.15.solution
+  capability: apply
+  reason: The size of a conjugacy class divides the order of the group.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: An element whose class is a single element is central.
+prerequisite_assessment:
+  assessor: Fable

@@ -45,3 +45,21 @@ annotations:
   - The same linear algebra counts the subgroups of index $2$ of $\mathbb{Z}^n$ in [[x.grp.cosets.index.17]],
     and the subgroups of each index in an elementary abelian $p$-group ([[grp.pgroups.elementary-abelian-subgroup-count]]).
     Exercise 18 found the pattern.
+requires:
+- atom: x.grp.cosets.index-two.10.solution
+  capability: apply
+  reason: A subgroup containing every square is normal.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: A finite abelian group of exponent 2 is a vector space over the field with two elements.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Subgroups containing Q correspond to subgroups of G/Q, with the same index.
+- atom: grp.cosets.index-two-parity
+  capability: apply
+  reason: 'Part 4: the parity map of a subgroup of index 2.'
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Linear maps are determined by their values on a basis.
+prerequisite_assessment:
+  assessor: Fable

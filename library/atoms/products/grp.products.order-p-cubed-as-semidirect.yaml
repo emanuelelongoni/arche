@@ -1,0 +1,67 @@
+id: grp.products.order-p-cubed-as-semidirect
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (two semidirect products of order $p^3$).** Let $p$ be a prime.
+
+  1. *An elementary abelian normal factor.* The shear $\sigma : (x, y) \mapsto (x + y,\ y)$ is an automorphism of the group $(\mathbb{Z}/p)^2$, of order $p$, with $\sigma^k(x, y) = (x + ky,\ y)$. So $k \mapsto \sigma^k$ is a homomorphism $\mathbb{Z}/p \to \operatorname{Aut}\big((\mathbb{Z}/p)^2\big)$, and the semidirect product
+
+     $$B_p = (\mathbb{Z}/p)^2 \rtimes \mathbb{Z}/p, \qquad \big((x, y), k\big)\big((x', y'), l\big) = \big((x + x' + k y',\ y + y'),\ k + l\big),$$
+
+     is a non-abelian group of order $p^3$. The map $\big((x, y), k\big) \mapsto U(k, y, x)$ is an isomorphism from $B_p$ onto the Heisenberg group $H_p$ ([[grp.zoo.heisenberg-p]]).
+  2. *A cyclic normal factor.* Multiplication by $1 + p$ is an automorphism of the group $\mathbb{Z}/p^2$, of order $p$, and $(1 + p)^k \equiv 1 + kp \pmod{p^2}$. So the semidirect product $C_{p^2} \rtimes_{1+p} C_p$ of [[grp.products.semidirect-product]],
+
+     $$A_p = \mathbb{Z}/p^2 \rtimes \mathbb{Z}/p, \qquad (a, k)(b, l) = \big(a + (1 + kp)\, b,\ k + l\big),$$
+
+     is defined, and it is a non-abelian group of order $p^3$. Its element $(1, 0)$ has order $p^2$, and $A_p$ has exponent $p^2$.
+  3. *Odd $p$.* If $p$ is odd, then $g^p = e$ for every $g \in B_p$, so $B_p$ has exponent $p$; and $(a, k)^p = (pa, 0)$ for every $(a, k) \in A_p$, so $A_p$ has exactly $p^2 - 1$ elements of order $p$, those with $p \mid a$ other than the identity, and $p^3 - p^2$ elements of order $p^2$. In particular $A_p$ and $B_p$ are not isomorphic.
+  4. *$p = 2$.* $A_2$ and $B_2$ are both isomorphic to the dihedral group $D_4$ of order $8$, so they are isomorphic to each other. Both have exponent $4$.
+
+  So for an odd prime the two constructions give two non-isomorphic non-abelian groups of order $p^3$, told apart by the exponent, and for $p = 2$ they give one. The oddness of $p$ is used at one point: $p$ divides $\binom{p}{2} = p(p-1)/2$ exactly when $p$ is odd. In $B_2$ the element $\big((0, 1), 1\big)$ has square $\big((1, 0), 0\big) \ne e$.
+
+  The theorem builds the groups. That for odd $p$ every non-abelian group of order $p^3$ is isomorphic to $A_p$ or $B_p$ is a different statement, proved from inside the group in [[grp.pgroups.non-abelian-order-p-cubed-odd]]; for $p = 2$ the second non-abelian group of order $8$ is $Q_8$, which is not a semidirect product of two proper subgroups ([[grp.products.q8-is-no-product]]).
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 623
+  last: 623
+references:
+- grp.pgroups.non-abelian-order-p-cubed-odd
+- grp.products.q8-is-no-product
+- grp.products.semidirect-product
+- grp.zoo.heisenberg-p
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Both groups are external semidirect products, and the notation for two cyclic factors with a multiplier is defined there.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: Part 1 names the matrices U(a, b, c) and their product rule to state the isomorphism with the first construction.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: Parts 2 to 4 state the exponents of the two groups.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part 4 names the dihedral group of order 8.
+prerequisite_assessment:
+  assessor: Fable
+evidence_assessment:
+  value: certified
+  assessor: Astra
+lean:
+  path: lean/Arche/Lessons/Products/OrderPCubed.lean
+  declaration: Arche.Lessons.Products.OrderPCubed.orderPCubed
+  scope: For an arbitrary prime p, with "p odd" written as 2 < p, and with the two groups defined as coordinate structures carrying the product rules of the statement and proved to be groups. Proves that both have p^3 elements, that (1, 0) has order p^2 in A_p and A_p has exponent p^2; for odd p that every p-th power in B_p is the identity, that B_p has exponent p, that (a, k)^p = (pa, 0) in A_p, the counts p^2 - 1 and p^3 - p^2 of elements of orders p and p^2 in A_p, and that A_p and B_p are not isomorphic; and for p = 2 that both groups are isomorphic to DihedralGroup 4 and B_2 has exponent 4. Companion declarations in the same file prove the congruence for powers of 1 + p (multiplier_pow), the formulas for and the order p of both automorphisms (shear_pow, scale_pow, shear_order, scale_order), that the two product rules are the semidirect product rules for these actions (lawA, lawB), that neither group is commutative (noncommA, noncommB), the square of ((0, 1), 1) in B_2 (exceptional_square), and that p divides the binomial coefficient p choose 2 exactly when p is odd (choose_iff). The isomorphism with the Heisenberg group is proved as a bijection carrying the product to the rule (H1) on triples (theta, theta_mul); the realisation of (H1) by unitriangular matrices is not formalised, and the replay checks it for p up to 7. Mathlib's SemidirectProduct type is not used. The closing remarks about the classification of the groups of order p^3 and about Q_8 are outside the certificate.
+relations:
+- relation: uses
+  target: grp.zoo.heisenberg-p
+  reason: The first construction is the Heisenberg group of order p^3, by the isomorphism of part 1.
+- relation: illuminates
+  target: grp.pgroups.order-p-cubed
+  reason: The two non-abelian groups of order p^3 for odd p in that classification are the two semidirect products built here.
+- relation: same-idea-as
+  target: grp.zoo.heisenberg-p-exponent
+  reason: The p-th power computation in the first construction is the power formula of the Heisenberg group read through the isomorphism of part 1, and both fail to give exponent p at p = 2 for the same reason.
+- relation: illuminates
+  target: grp.pgroups.modular-group
+  reason: For odd p the second construction is the modular group of order p^3.

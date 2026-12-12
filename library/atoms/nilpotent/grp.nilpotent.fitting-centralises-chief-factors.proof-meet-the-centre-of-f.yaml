@@ -1,0 +1,116 @@
+id: grp.nilpotent.fitting-centralises-chief-factors.proof-meet-the-centre-of-f
+kind: proof
+cluster: nilpotent
+status: draft
+proves: grp.nilpotent.fitting-centralises-chief-factors
+body: |-
+  **Proof: a minimal normal subgroup inside $F$ meets the centre of $F$.**
+
+  Write $F = F(G)$. Since $G$ is finite, $F$ is a nilpotent normal subgroup of $G$ that contains every nilpotent normal subgroup of $G$ ([[grp.nilpotent.fitting-subgroup]]).
+
+  *Part 1.* Let $N$ be a minimal normal subgroup of $G$. By part 1 of [[grp.series.minimal-normal-subgroups-commute]], applied to the normal subgroup $F$, either $N \cap F = 1$, and then every element of $N$ commutes with every element of $F$; or $N \le F$. In the second case $N$ is a non-trivial normal subgroup of the nilpotent group $F$, so $N \cap Z(F) \ne 1$ ([[grp.nilpotent.normal-meets-centre]]). The centre $Z(F)$ is characteristic in $F$ (part 1 of [[grp.homs.centre-characteristic]]) and $F$ is normal in $G$, so $Z(F)$ is normal in $G$ ([[grp.homs.characteristic-in-normal]]). Hence $N \cap Z(F)$ is a non-trivial normal subgroup of $G$ contained in $N$, and by minimality it is $N$. So $N \le Z(F)$, and again every element of $F$ commutes with every element of $N$.
+
+  *Part 2.* Let $H/K$ be a chief factor of $G$ and let $\pi \colon G \to G/K$ be the projection. Then $H/K$ is a minimal normal subgroup of $G/K$ (part 1 of [[grp.series.chief-iff-minimal-normal-factors]]). The image $\pi(F) = FK/K$ is nilpotent, being a homomorphic image of the nilpotent group $F$ (part 2 of [[grp.nilpotent.closure-properties]]), and it is normal in $G/K$ because $\pi$ is surjective (part 3 of [[grp.homs.image-of-normal-subgroup]]). So $\pi(F) \le F(G/K)$. By part 1 applied to the finite group $G/K$, every element of $F(G/K)$ commutes with every element of $H/K$. So for $f \in F$ and $h \in H$ the cosets $fK$ and $hK$ commute, which says $f h f^{-1} h^{-1} \in K$. Hence $F \le C_G(H/K)$.
+
+  *Part 3.* Let $G = G_0 > G_1 > \cdots > G_n = 1$ be a chief series and put $I = \bigcap_{i<n} C_G(G_i/G_{i+1})$, with $I = G$ when $n = 0$. By part 2, $F \le I$. Each $C_G(G_i/G_{i+1})$ is normal in $G$ (part 1 of [[grp.series.chief-factor-centraliser-properties]]), so $I$ is normal in $G$ (part 1 of [[grp.cosets.normal-intersection-and-product]]).
+
+  $I$ is nilpotent. Put $I_i = I \cap G_i$ for $0 \le i \le n$, so $I_0 = I$ and $I_n = 1$. Let $i < n$, $x \in I_i$ and $y \in I$. Then $y x y^{-1} x^{-1} \in G_{i+1}$, because $y \in C_G(G_i/G_{i+1})$ and $x \in G_i$; and $y x y^{-1} x^{-1} \in I$, because $x, y \in I$. So $y x y^{-1} x^{-1} \in I_{i+1}$. This says $[I_i, I] \le I_{i+1}$ for each $i < n$. Read from the bottom, $1 = I_n \le I_{n-1} \le \cdots \le I_0 = I$ is a central series of $I$ ([[grp.nilpotent.central-series-definition]], where repeated terms are allowed), so $I$ is nilpotent ([[grp.nilpotent.nilpotent-group]]).
+
+  So $I$ is a nilpotent normal subgroup of $G$, and $I \le F$. With $F \le I$ this gives $F = I$.
+
+  Finally let $J$ be the intersection of the centralisers of all the chief factors of $G$. By part 2, $F \le J$. A finite group has a chief series (part 2 of [[grp.series.chief-series-exists]]), and its factors are chief factors of $G$, so $J \le I = F$. Hence $J = F$. $\blacksquare$
+
+  *Where finiteness is used.* For the nilpotency of $F(G)$ and of $F(G/K)$, which part 1 needs in order to apply the theorem on normal subgroups meeting the centre; and for the existence of a chief series in the last step.
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 537
+  last: 537
+references:
+- grp.cosets.normal-intersection-and-product
+- grp.homs.centre-characteristic
+- grp.homs.characteristic-in-normal
+- grp.homs.image-of-normal-subgroup
+- grp.nilpotent.central-series-definition
+- grp.nilpotent.closure-properties
+- grp.nilpotent.fitting-subgroup
+- grp.nilpotent.nilpotent-group
+- grp.nilpotent.normal-meets-centre
+- grp.series.chief-factor-centraliser-properties
+- grp.series.chief-iff-minimal-normal-factors
+- grp.series.chief-series-exists
+- grp.series.minimal-normal-subgroups-commute
+requires:
+- atom: grp.nilpotent.fitting-subgroup
+  capability: apply
+  reason: For finite G, F(G) is nilpotent, normal, and contains every nilpotent normal subgroup.
+- atom: grp.series.minimal-normal-subgroups-commute
+  capability: apply
+  reason: A minimal normal subgroup either lies in the normal subgroup F or meets it trivially and commutes with it.
+- atom: grp.nilpotent.normal-meets-centre
+  capability: apply
+  reason: A non-trivial normal subgroup of the nilpotent group F meets Z(F) non-trivially.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: Z(F) is characteristic in F.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Z(F), characteristic in the normal subgroup F, is normal in G.
+- atom: grp.series.chief-iff-minimal-normal-factors
+  capability: apply
+  reason: A chief factor H/K is a minimal normal subgroup of G/K, which reduces part 2 to part 1.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: The image of the nilpotent group F in G/K is nilpotent.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: The image of the normal subgroup F under the surjection onto G/K is normal.
+- atom: grp.series.chief-factor-centraliser-properties
+  capability: apply
+  reason: The centraliser of a chief factor is a normal subgroup of G.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: An intersection of normal subgroups is normal.
+- atom: grp.nilpotent.central-series-definition
+  capability: apply
+  reason: The chain of subgroups I cap G_i satisfies the commutator condition of a central series of I.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: A group with a central series is nilpotent.
+- atom: grp.series.chief-series-exists
+  capability: apply
+  reason: A finite group has a chief series, used to pass from one chief series to all chief factors.
+prerequisite_assessment:
+  assessor: Fable
+steps:
+- id: inside-or-apart
+  inputs:
+  - N is a minimal normal subgroup and F is normal
+  output: Either N ∩ F = 1 and N commutes with F elementwise, or N <= F.
+- id: centre
+  inputs:
+  - N <= F, with F nilpotent
+  - Z(F) is normal in G
+  output: N ∩ Z(F) is a non-trivial normal subgroup of G inside N, so N <= Z(F).
+  after:
+  - inside-or-apart
+  technique: tech.find-a-central-element-in-a-normal-subgroup
+- id: quotient
+  inputs:
+  - H/K is a minimal normal subgroup of G/K
+  - FK/K <= F(G/K)
+  output: F <= C_G(H/K) for every chief factor H/K.
+  after:
+  - centre
+  technique: tech.work-in-a-quotient
+- id: central-series
+  inputs:
+  - a chief series of G
+  output: The intersection I of the centralisers of its factors is normal and has the central series I ∩ G_i, so I <= F.
+  after:
+  - quotient
+- id: equality
+  inputs:
+  - F <= I and I <= F
+  output: F = I, and F is also the intersection of the centralisers of all chief factors.
+  after:
+  - central-series

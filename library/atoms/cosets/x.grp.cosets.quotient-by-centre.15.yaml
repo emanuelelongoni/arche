@@ -19,3 +19,18 @@ task:
   form: prove
 references:
 - x.grp.cosets.centre-and-centralisers.22
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The whole problem is about Z(G).
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (a) is about G/Z(G).
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (d) checks D_4.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (d) checks Q_8.
+prerequisite_assessment:
+  assessor: Fable

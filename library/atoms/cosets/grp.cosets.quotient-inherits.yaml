@@ -18,3 +18,35 @@ source:
 references:
 - grp.cosets.lifting-from-quotient
 - grp.free.fg-subgroup-not-fg
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The statement is about the group G/N.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part 1 is about generating sets and finite generation.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 1 includes the cyclic case.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part 2 decides when the quotient is abelian.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 3 compares the order of a coset with the order of an element.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: Part 3 concludes that a quotient of a periodic group is periodic.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/QuotientInherits.lean
+  declaration: Arche.Lessons.Cosets.Statements.QuotientInherits.quotientInherits
+  scope: For any normal subgroup, the quotient map takes generators to generators, with explicit cyclic,
+    at-most-k, and finitely generated cases. The theorem gives the commutator-membership equivalence for
+    an abelian quotient and the consequence when the ambient group is abelian. It also states order divisibility
+    for finite-order elements, inheritance of periodicity and exponent identities, and quotient finiteness
+    and cardinal divisibility for finite groups.
+evidence_assessment:
+  value: certified
+  assessor: Sol

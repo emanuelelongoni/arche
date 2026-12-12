@@ -1,0 +1,37 @@
+id: grp.permutations.automorphisms-preserving-three-cycles
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (an automorphism that preserves 3-cycles is conjugation by a permutation).** Let $G$ be $A_n$ with $n \ge 3$, or $S_n$ with $n \ge 4$. Let $\varphi$ be an automorphism of $G$ such that $\varphi(x)$ is a $3$-cycle for every $3$-cycle $x$. Then there is a permutation $\sigma \in S_n$ with
+
+  $$\varphi(g) = \sigma g \sigma^{-1} \qquad \text{for every } g \in G .$$
+
+  For $n \ge 4$ the permutation $\sigma$ is unique.
+
+  When $G = A_n$ the permutation $\sigma$ may be odd, and then $\varphi$ need not be an inner automorphism of $A_n$; the theorem says that $\varphi$ is the restriction to $A_n$ of an inner automorphism of $S_n$. When $G = S_n$ it says that $\varphi$ is inner. The case $G = S_3$ is left out because the proof given for $S_n$ uses that only the identity commutes with every $3$-cycle, which fails in $S_3$; every automorphism of $S_3$ is inner by [[grp.homs.aut-of-s3]].
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 787
+  last: 787
+references:
+- grp.homs.aut-of-s3
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The map in the hypothesis is an automorphism of the group G.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group G is A_n or S_n, and A_n is normal in S_n, so conjugation by a permutation maps A_n to itself.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: The conclusion is that the automorphism is conjugation by a permutation, restricted to G.
+relations:
+- relation: same-idea-as
+  target: grp.permutations.automorphisms-preserving-transpositions
+  reason: 'Both rebuild the conjugating permutation from the images of chosen generators that are short cycles: the transpositions (1 i), whose images pass through a common point, there; the 3-cycles (1 2 i), whose images pass through a common ordered pair of points, here.'
+prerequisite_assessment:
+  assessor: Fable
+evidence_assessment:
+  value: replayed
+  assessor: Sol

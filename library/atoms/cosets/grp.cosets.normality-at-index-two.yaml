@@ -19,3 +19,14 @@ relations:
 - relation: specialises
   target: grp.cosets.index-two-normal
   reason: The kernel argument isolates normality from the accompanying description of both complements.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/IndexTwo.lean
+  declaration: Arche.Lessons.Cosets.IndexTwo.indexTwoNormalByBothComplements
+  scope: The declaration takes a subgroup of an arbitrary group and assumes Subgroup.index = 2, which
+    asserts exactly two left cosets. Subgroup.Normal expresses invariance under conjugation by each element
+    of the ambient group.
+evidence_assessment:
+  value: certified
+  assessor: Sol

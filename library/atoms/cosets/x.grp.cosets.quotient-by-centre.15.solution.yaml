@@ -39,3 +39,21 @@ annotations:
   - The groups of order $p^3$ are listed in [[grp.pgroups.order-p-cubed]]; (a) says the quotient is $C_p
     \times C_p$ ([[grp.pgroups.order-p-squared]]). The pairing of two cosets to a central commutator is
     [[grp.pgroups.class-two-commutator-pairing]].
+requires:
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: G/Z is not cyclic.
+- atom: grp.cosets.quotient-by-centre-cyclic.proof-power-times-central
+  capability: apply
+  reason: Products x^i z commute with each other.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Orders of elements of G/Z and of centralisers divide the group order.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: (gZ)^p = Z means g^p lies in Z.
+- atom: grp.cosets.centraliser-sandwich
+  capability: apply
+  reason: A_x lies in C_G(x), which is not G.
+prerequisite_assessment:
+  assessor: Fable

@@ -17,3 +17,15 @@ relations:
   target: grp.cosets.cyclic-over-central
   reason: With N abelian and normal but not central the conclusion fails in S_3 with N = A_3; the proof
     needs the elements of N to commute with the generator, not only with each other.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The hypothesis is about a normal subgroup N and the quotient G/N.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The quotient is assumed cyclic.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: N is assumed abelian and G is concluded to be abelian.
+prerequisite_assessment:
+  assessor: Fable

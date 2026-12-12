@@ -17,3 +17,24 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Each claim is about conjugate elements.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part (a) is set in D_n.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Part (b) is set in A_4.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) compares elements of the same order.
+prerequisite_assessment:
+  assessor: Fable

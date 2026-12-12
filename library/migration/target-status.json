@@ -87,22 +87,35 @@
     ]
   },
   "grp.products.order-pq-inside-affine-group": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "the non-abelian group of order pq is the group of maps x -> ax + b on F_q with a^p = 1; it has (q - 1)/p + p conjugacy classes, with class equation 1 + ((q - 1)/p) p + (p - 1) q"
+    "description": "the non-abelian group of order pq is the group of maps x -> ax + b on F_q with a^p = 1; it has (q - 1)/p + p conjugacy classes, with class equation 1 + ((q - 1)/p) p + (p - 1) q",
+    "successors": [
+      "grp.sylow.affine-group-of-order-pq",
+      "grp.sylow.nonabelian-order-pq-is-affine",
+      "grp.products.nonabelian-order-pq-class-equation",
+      "grp.products.affine-subgroup-conjugacy-classes"
+    ]
   },
   "grp.products.dihedral-direct-decomposition": {
-    "state": "planned",
-    "incoming_atoms": 6,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "for n >= 3, D_n is a direct product of two proper subgroups iff n is twice an odd number m, and then D_n is isomorphic to D_m x C_2"
+    "description": "for n >= 3, D_n is a direct product of two proper subgroups iff n is twice an odd number m, and then D_n is isomorphic to D_m x C_2",
+    "successors": [
+      "grp.series.dihedral-decomposition-classification",
+      "grp.products.dihedral-splitting-twice-odd"
+    ]
   },
   "grp.products.q8-is-no-product": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "Q_8 is neither a direct, a semidirect nor a central product of two proper subgroups"
+    "description": "Q_8 is neither a direct, a semidirect nor a central product of two proper subgroups",
+    "successors": [
+      "grp.products.q8-is-no-product"
+    ]
   },
   "grp.products.sn-indecomposable": {
     "state": "resolved",
@@ -114,10 +127,13 @@
     ]
   },
   "grp.products.centraliser-as-wreath": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "the centraliser in S_n of a permutation with c_m cycles of length m is the product over m of C_m wr S_(c_m), of order the product of m^(c_m) c_m!"
+    "description": "the centraliser in S_n of a permutation with c_m cycles of length m is the product over m of C_m wr S_(c_m), of order the product of m^(c_m) c_m!",
+    "successors": [
+      "grp.products.centraliser-as-wreath"
+    ]
   },
   "grp.products.wreath-product": {
     "state": "resolved",
@@ -172,11 +188,15 @@
     ]
   },
   "grp.permutations.aut-of-sn": {
-    "state": "planned",
-    "incoming_atoms": 22,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "cluster": "grp.permutations",
     "description": "grp.permutations.aut-of-sn",
-    "plan": "migration/source/groups/zoo/plan.yaml"
+    "plan": "migration/source/groups/zoo/plan.yaml",
+    "successors": [
+      "grp.permutations.aut-of-sn",
+      "grp.linear.s6-outer-automorphism-from-pgl2-f5"
+    ]
   },
   "grp.zoo.infinite-dihedral": {
     "state": "resolved",
@@ -203,16 +223,23 @@
     ]
   },
   "grp.permutations.aut-of-an": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "for n >= 4 with n != 6, every automorphism of A_n is conjugation by an element of S_n, so Aut(A_n) is isomorphic to S_n; Aut(A_3) has order 2 and Aut(A_6) has order 1440"
+    "description": "for n >= 4 with n != 6, every automorphism of A_n is conjugation by an element of S_n, so Aut(A_n) is isomorphic to S_n; Aut(A_3) has order 2 and Aut(A_6) has order 1440",
+    "successors": [
+      "grp.permutations.aut-of-an",
+      "grp.permutations.aut-of-a6"
+    ]
   },
   "grp.nilpotent.fitting-centralises-chief-factors": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.nilpotent.yaml",
-    "description": "F(G) centralises every minimal normal subgroup of G, and more generally every chief factor; F(G) is the intersection of the centralisers of the chief factors of G"
+    "description": "F(G) centralises every minimal normal subgroup of G, and more generally every chief factor; F(G) is the intersection of the centralisers of the chief factors of G",
+    "successors": [
+      "grp.nilpotent.fitting-centralises-chief-factors"
+    ]
   },
   "grp.actions.orbit-stabiliser": {
     "state": "split-source",
@@ -338,10 +365,13 @@
     "document": "migration/lessons/groups/homomorphisms/05-first-isomorphism.json"
   },
   "grp.permutations.homomorphic-images-of-sn": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "for n >= 5 a homomorphism from A_n is injective or trivial, and a homomorphism from S_n is injective, trivial, or has image of order 2"
+    "description": "for n >= 5 a homomorphism from A_n is injective or trivial, and a homomorphism from S_n is injective, trivial, or has image of order 2",
+    "successors": [
+      "grp.permutations.homomorphic-images-of-sn"
+    ]
   },
   "grp.foundations.integers-mod-n": {
     "state": "resolved",
@@ -372,10 +402,13 @@
     ]
   },
   "grp.permutations.automorphisms-preserving-transpositions": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "an automorphism of S_n that maps transpositions to transpositions is conjugation by an element of S_n"
+    "description": "an automorphism of S_n that maps transpositions to transpositions is conjugation by an element of S_n",
+    "successors": [
+      "grp.permutations.automorphisms-preserving-transpositions"
+    ]
   },
   "lesson.tech.pass-through-a-characteristic-subgroup": {
     "state": "source-document",
@@ -383,10 +416,13 @@
     "document": "migration/lessons/techniques/pass-through-a-characteristic-subgroup.json"
   },
   "grp.products.metacyclic-construction": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "for k with k^m = 1 mod n there is a group C_n x| C_m of order nm with generators a, b, relations a^n = b^m = 1, b a b^-1 = a^k, and every element a^i b^j in one way"
+    "description": "for k with k^m = 1 mod n there is a group C_n x| C_m of order nm with generators a, b, relations a^n = b^m = 1, b a b^-1 = a^k, and every element a^i b^j in one way",
+    "successors": [
+      "grp.free.metacyclic-model-exists"
+    ]
   },
   "lesson.grp.foundations.subgroup-lattice": {
     "state": "source-document",
@@ -550,10 +586,15 @@
     ]
   },
   "grp.products.false-central-product-determines-factors": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "if H o K and H' o K are isomorphic then H and H' are isomorphic"
+    "description": "if H o K and H' o K are isomorphic then H and H' are isomorphic",
+    "successors": [
+      "grp.products.false-central-product-determines-factors",
+      "grp.products.false-central-product-determines-factors.witness",
+      "grp.products.false-central-product-determines-factors.witness-abelian-order-8"
+    ]
   },
   "grp.pgroups.order-16-by-rank": {
     "state": "resolved",
@@ -587,10 +628,13 @@
     "incoming_atoms": 1
   },
   "grp.products.central-product-depends-on-amalgam": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "the central product depends on the amalgamated subgroup: C_4 and C_4 give C_4 x C_4 over the trivial group, C_4 x C_2 over C_2, and C_4 over C_4"
+    "description": "the central product depends on the amalgamated subgroup: C_4 and C_4 give C_4 x C_4 over the trivial group, C_4 x C_2 over C_2, and C_4 over C_4",
+    "successors": [
+      "grp.products.central-product-depends-on-amalgam"
+    ]
   },
   "grp.pgroups.false-abelian-subgroup-of-index-p": {
     "state": "resolved",
@@ -635,10 +679,15 @@
     "document": "migration/lessons/groups/pgroups/10-order-p-cubed.json"
   },
   "grp.products.d4-d4-is-q8-q8": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "with centres amalgamated, D_4 o D_4 is isomorphic to Q_8 o Q_8 (19 involutions) and not to D_4 o Q_8 (11 involutions); and D_4 o C_4 is isomorphic to Q_8 o C_4"
+    "description": "with centres amalgamated, D_4 o D_4 is isomorphic to Q_8 o Q_8 (19 involutions) and not to D_4 o Q_8 (11 involutions); and D_4 o C_4 is isomorphic to Q_8 o C_4",
+    "successors": [
+      "grp.products.d4-d4-is-q8-q8",
+      "grp.products.central-products-of-d4-and-q8-involutions",
+      "grp.products.d4-c4-is-q8-c4"
+    ]
   },
   "grp.products.central-product": {
     "state": "resolved",
@@ -687,10 +736,15 @@
     ]
   },
   "grp.products.nonabelian-group-of-order-pq": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "for primes p < q: if p divides q - 1 there is a non-abelian C_q x| C_p, and any two are isomorphic; if p does not divide q - 1 every C_q x| C_p is cyclic"
+    "description": "for primes p < q: if p divides q - 1 there is a non-abelian C_q x| C_p, and any two are isomorphic; if p does not divide q - 1 every C_q x| C_p is cyclic",
+    "successors": [
+      "grp.products.order-pq-semidirect-nonabelian-criterion",
+      "grp.products.order-pq-semidirect-nonabelian-unique",
+      "grp.sylow.affine-group-of-order-pq"
+    ]
   },
   "lesson.grp.products.holomorph": {
     "state": "source-document",
@@ -730,10 +784,15 @@
     ]
   },
   "grp.products.false-multiplier-order-determines-group": {
-    "state": "planned",
+    "state": "resolved",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "multipliers k, k' of the same order mod n give isomorphic C_n x| C_m"
+    "description": "multipliers k, k' of the same order mod n give isomorphic C_n x| C_m",
+    "successors": [
+      "grp.products.false-multiplier-order-determines-group",
+      "grp.products.false-multiplier-order-determines-group.witness",
+      "grp.products.metacyclic-equal-multiplier-subgroups"
+    ]
   },
   "lesson.grp.products.semidirect-product": {
     "state": "source-document",
@@ -741,16 +800,23 @@
     "document": "migration/lessons/groups/products/07-semidirect-product.json"
   },
   "grp.linear.conjugacy-classes-of-gl2": {
-    "state": "planned",
-    "incoming_atoms": 12,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "GL_2(F_q) has q^2 - 1 classes: q-1 central of size 1; q-1 with a repeated eigenvalue and not diagonalisable, of size q^2 - 1; (q-1)(q-2)/2 with two eigenvalues in F_q, of size q(q+1); q(q-1)/2 with no eigenvalue in F_q, of size q(q-1)"
+    "description": "GL_2(F_q) has q^2 - 1 classes: q-1 central of size 1; q-1 with a repeated eigenvalue and not diagonalisable, of size q^2 - 1; (q-1)(q-2)/2 with two eigenvalues in F_q, of size q(q+1); q(q-1)/2 with no eigenvalue in F_q, of size q(q-1)",
+    "successors": [
+      "grp.linear.conjugacy-classes-of-gl2",
+      "grp.linear.centraliser-orders-in-gl2"
+    ]
   },
   "grp.products.order-p-cubed-as-semidirect": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "for p odd, C_p^2 x| C_p with a shear and C_(p^2) x| C_p with multiplier 1 + p are non-abelian of order p^3, of exponents p and p^2; for p = 2 both constructions give D_4"
+    "description": "for p odd, C_p^2 x| C_p with a shear and C_(p^2) x| C_p with multiplier 1 + p are non-abelian of order p^3, of exponents p and p^2; for p = 2 both constructions give D_4",
+    "successors": [
+      "grp.products.order-p-cubed-as-semidirect"
+    ]
   },
   "grp.linear.affine-two-transitive": {
     "state": "planned",
@@ -787,16 +853,24 @@
     "document": "migration/lessons/groups/products/08-internal-semidirect-product.json"
   },
   "grp.permutations.regular-normal-subgroup": {
-    "state": "planned",
+    "state": "resolved",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "if a transitive group G has a normal subgroup N acting transitively with trivial point stabilisers, then G_x acts on N without e by conjugation exactly as it acts on X without x; so if G is 2-transitive the non-identity elements of N are all conjugate under G_x, and if G is 4-transitive then |N| <= 4"
+    "description": "if a transitive group G has a normal subgroup N acting transitively with trivial point stabilisers, then G_x acts on N without e by conjugation exactly as it acts on X without x; so if G is 2-transitive the non-identity elements of N are all conjugate under G_x, and if G is 4-transitive then |N| <= 4",
+    "successors": [
+      "grp.permutations.regular-normal-subgroup",
+      "grp.products.regular-normal-subgroup-stabiliser-action"
+    ]
   },
   "grp.products.semidirect-products-of-order-12": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "the groups of order 12 that arise as C_3 x| (order 4) or (order 4) x| C_3 are C_12, C_6 x C_2, D_6, the dicyclic group C_3 x| C_4 and A_4, pairwise non-isomorphic"
+    "description": "the groups of order 12 that arise as C_3 x| (order 4) or (order 4) x| C_3 are C_12, C_6 x C_2, D_6, the dicyclic group C_3 x| C_4 and A_4, pairwise non-isomorphic",
+    "successors": [
+      "grp.products.semidirect-products-of-order-12",
+      "grp.classification.order-12-five-distinct"
+    ]
   },
   "grp.homs.units-mod-p-cyclic": {
     "state": "resolved",
@@ -859,10 +933,13 @@
     ]
   },
   "grp.linear.odd-orthogonal-groups-split": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "O(n) is the direct product of SO(n) and {I, -I} iff n is odd; the centre of O(n) is {I, -I}; the centre of SO(n) is trivial for n odd"
+    "description": "O(n) is the direct product of SO(n) and {I, -I} iff n is odd; the centre of O(n) is {I, -I}; the centre of SO(n) is trivial for n odd",
+    "successors": [
+      "grp.linear.odd-orthogonal-groups-split"
+    ]
   },
   "grp.actions.regular-is-the-group-itself": {
     "state": "resolved",
@@ -1030,10 +1107,14 @@
     "description": "for n >= 2 the group with generators x_1, ..., x_n and relations x_i x_(i+1) x_i^-1 = x_(i+1)^2 (indices mod n) has no non-trivial finite quotient; for n = 2 and n = 3 it is trivial, and for n = 4 it is infinite (stated)"
   },
   "grp.linear.element-orders-in-gl2": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "the order of an element of GL_2(F_q) divides q^2 - 1 or p(q-1); the exponent of GL_2(F_q) is p(q^2 - 1)"
+    "description": "the order of an element of GL_2(F_q) divides q^2 - 1 or p(q-1); the exponent of GL_2(F_q) is p(q^2 - 1)",
+    "successors": [
+      "grp.linear.element-order-in-gl2-by-eigenvalues",
+      "grp.linear.exponent-of-gl2"
+    ]
   },
   "grp.foundations.latin-square": {
     "state": "resolved",
@@ -1128,10 +1209,13 @@
     ]
   },
   "grp.linear.singer-cycle": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "GL_n(F_q) contains a cyclic subgroup of order q^n - 1 acting regularly on the non-zero vectors: multiplication by the elements of the field with q^n elements"
+    "description": "GL_n(F_q) contains a cyclic subgroup of order q^n - 1 acting regularly on the non-zero vectors: multiplication by the elements of the field with q^n elements",
+    "successors": [
+      "grp.linear.singer-cycle"
+    ]
   },
   "grp.cosets.double-coset": {
     "state": "resolved",
@@ -1161,10 +1245,13 @@
     ]
   },
   "grp.permutations.outer-automorphism-of-s6": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "an automorphism of S_6 that is not inner exchanges the transpositions with the triple transpositions, the 3-cycles with the double 3-cycles, and the 6-cycles with the elements of type 3,2,1; the inner automorphisms have index 2 in Aut(S_6), which has order 1440"
+    "description": "an automorphism of S_6 that is not inner exchanges the transpositions with the triple transpositions, the 3-cycles with the double 3-cycles, and the 6-cycles with the elements of type 3,2,1; the inner automorphisms have index 2 in Aut(S_6), which has order 1440",
+    "successors": [
+      "grp.permutations.outer-automorphism-of-s6"
+    ]
   },
   "grp.cosets.double-coset-size": {
     "state": "resolved",
@@ -1176,10 +1263,13 @@
     ]
   },
   "grp.permutations.involution-class-sizes": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "the products of k disjoint transpositions form a class of size n!/(2^k k! (n-2k)!) in S_n; for k > 1 this equals n(n-1)/2 only when n = 6 and k = 3"
+    "description": "the products of k disjoint transpositions form a class of size n!/(2^k k! (n-2k)!) in S_n; for k > 1 this equals n(n-1)/2 only when n = 6 and k = 3",
+    "successors": [
+      "grp.permutations.involution-class-sizes"
+    ]
   },
   "grp.linear.translations-in-the-affine-group": {
     "state": "planned",
@@ -1206,10 +1296,15 @@
     ]
   },
   "grp.linear.sylow-subgroups-of-sl2": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "in SL_2(F_q): the Sylow p-subgroups are the q+1 conjugates of the group of matrices x_12(a), elementary abelian of order q; for an odd prime r other than p they are cyclic; for q odd the Sylow 2-subgroups are generalised quaternion, and those of PSL_2(F_q) are dihedral"
+    "description": "in SL_2(F_q): the Sylow p-subgroups are the q+1 conjugates of the group of matrices x_12(a), elementary abelian of order q; for an odd prime r other than p they are cyclic; for q odd the Sylow 2-subgroups are generalised quaternion, and those of PSL_2(F_q) are dihedral",
+    "successors": [
+      "grp.linear.sylow-subgroups-of-sl2",
+      "grp.linear.elements-of-order-two-in-sl2",
+      "grp.linear.quaternion-subgroup-of-sl2"
+    ]
   },
   "grp.actions.free-orbits": {
     "state": "resolved",
@@ -1265,16 +1360,25 @@
     "plan": "migration/source/groups/zoo/plan.yaml"
   },
   "grp.linear.euler-rotation-theorem": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "every element of SO(3) fixes a non-zero vector, and acts on the plane perpendicular to it as a rotation by an angle t with trace 1 + 2 cos t"
+    "description": "every element of SO(3) fixes a non-zero vector, and acts on the plane perpendicular to it as a rotation by an angle t with trace 1 + 2 cos t",
+    "successors": [
+      "grp.linear.euler-rotation-theorem",
+      "grp.linear.rotation-about-a-fixed-unit-vector",
+      "grp.linear.fixed-vectors-of-orthogonal-matrices"
+    ]
   },
   "grp.linear.reflections-generate-orthogonal-groups": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "every element of O(n) is a product of at most n reflections in hyperplanes; elements of SO(3) are products of two reflections"
+    "description": "every element of O(n) is a product of at most n reflections in hyperplanes; elements of SO(3) are products of two reflections",
+    "successors": [
+      "grp.linear.reflections-generate-orthogonal-groups",
+      "grp.linear.reflection-in-a-hyperplane"
+    ]
   },
   "grp.linear.su2-covers-so3": {
     "state": "planned",
@@ -1334,10 +1438,13 @@
     ]
   },
   "grp.nilpotent.fitting-of-frattini-free": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.nilpotent.yaml",
-    "description": "if G is finite solvable with Phi(G) = 1 then F(G) is abelian, is the product of all minimal normal subgroups of G (a direct product of some of them), has a complement, and G/F(G) acts faithfully on it"
+    "description": "if G is finite solvable with Phi(G) = 1 then F(G) is abelian, is the product of all minimal normal subgroups of G (a direct product of some of them), has a complement, and G/F(G) acts faithfully on it",
+    "successors": [
+      "grp.nilpotent.fitting-of-frattini-free"
+    ]
   },
   "grp.nilpotent.abelian-normal-complemented": {
     "state": "resolved",
@@ -1411,10 +1518,13 @@
     ]
   },
   "grp.nilpotent.quotient-by-fitting-embeds": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.nilpotent.yaml",
-    "description": "for G finite solvable, G/Z(F(G)) embeds in Aut(F(G)) and G/F(G) embeds in Out(F(G)); hence |G| <= |Z(F(G))| |Aut(F(G))|"
+    "description": "for G finite solvable, G/Z(F(G)) embeds in Aut(F(G)) and G/F(G) embeds in Out(F(G)); hence |G| <= |Z(F(G))| |Aut(F(G))|",
+    "successors": [
+      "grp.nilpotent.quotient-by-fitting-embeds"
+    ]
   },
   "grp.series.subnormal-coprime-is-normal": {
     "state": "resolved",
@@ -1628,11 +1738,14 @@
     "document": "migration/lessons/groups/solvable/04-closure-properties.json"
   },
   "grp.nilpotent.fitting-self-centralising": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "cluster": "grp.nilpotent",
     "description": "if G is a finite solvable group then C_G(F(G)) <= F(G); equivalently C_G(F(G)) = Z(F(G))",
-    "plan": "migration/source/blueprint/grp.nilpotent.yaml"
+    "plan": "migration/source/blueprint/grp.nilpotent.yaml",
+    "successors": [
+      "grp.nilpotent.fitting-self-centralising"
+    ]
   },
   "grp.actions.dodecahedron-is-a5": {
     "state": "resolved",
@@ -1653,10 +1766,13 @@
     ]
   },
   "grp.permutations.false-sn-has-subgroups-of-every-order": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "S_n has a subgroup of every order dividing n!"
+    "description": "S_n has a subgroup of every order dividing n!",
+    "successors": [
+      "grp.permutations.false-sn-has-subgroups-of-every-order"
+    ]
   },
   "grp.zoo.false-torsion-elements-form-a-subgroup": {
     "state": "resolved",
@@ -1730,16 +1846,24 @@
     "document": "migration/lessons/groups/sylow/08-counting-elements.json"
   },
   "grp.products.iterated-wreath-of-cp": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "the k-fold iterated wreath product of C_p acts faithfully on p^k points and has order p^(1 + p + ... + p^(k-1)), the full power of p dividing (p^k)!"
+    "description": "the k-fold iterated wreath product of C_p acts faithfully on p^k points and has order p^(1 + p + ... + p^(k-1)), the full power of p dividing (p^k)!",
+    "successors": [
+      "grp.products.iterated-wreath-of-cp"
+    ]
   },
   "grp.permutations.index-n-subgroups": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "for n != 6 every subgroup of index n in S_n is the stabiliser of a point; S_6 has exactly 12 subgroups of index 6, forming two conjugacy classes of 6 exchanged by the automorphisms that are not inner"
+    "description": "for n != 6 every subgroup of index n in S_n is the stabiliser of a point; S_6 has exactly 12 subgroups of index 6, forming two conjugacy classes of 6 exchanged by the automorphisms that are not inner",
+    "successors": [
+      "grp.permutations.index-n-subgroups",
+      "grp.permutations.index-n-subgroup-is-s-n-minus-1",
+      "grp.permutations.automorphisms-preserving-point-stabilisers"
+    ]
   },
   "lesson.grp.sylow.forcing-a-normal-sylow": {
     "state": "source-document",
@@ -1771,10 +1895,13 @@
     ]
   },
   "grp.permutations.primitive-with-a-transposition": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "a primitive subgroup of S_n containing a transposition is S_n, and one containing a 3-cycle contains A_n"
+    "description": "a primitive subgroup of S_n containing a transposition is S_n, and one containing a 3-cycle contains A_n",
+    "successors": [
+      "grp.permutations.primitive-with-a-transposition"
+    ]
   },
   "lesson.grp.permutations.order-and-cycle-type": {
     "state": "source-document",
@@ -1813,10 +1940,29 @@
     "document": "migration/lessons/groups/permutations/05-sign.json"
   },
   "grp.permutations.cycle-statistics": {
-    "state": "planned",
+    "state": "resolved",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "over S_n the average number of fixed points is 1, the average number of cycles is 1 + 1/2 + ... + 1/n, and the point 1 lies in a cycle of length k with probability 1/n for each k from 1 to n"
+    "description": "over S_n the average number of fixed points is 1, the average number of cycles is 1 + 1/2 + ... + 1/n, and the point 1 lies in a cycle of length k with probability 1/n for each k from 1 to n",
+    "successors": [
+      "grp.permutations.average-number-of-cycles",
+      "grp.permutations.cycle-of-a-point-has-uniform-length"
+    ]
+  },
+  "grp.permutations.cycle-statistics.proof-count-pairs-in-two-ways": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.permutations.average-number-of-cycles.proof-choose-the-cycle-first"
+    ]
+  },
+  "grp.permutations.cycle-statistics.proof-where-the-cycle-of-1-closes": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.permutations.cycle-of-a-point-has-uniform-length.proof-choose-the-rest-of-the-cycle",
+      "grp.permutations.average-number-of-cycles.proof-count-the-points-in-cycles-of-length-k"
+    ]
   },
   "grp.permutations.a5-simple.proof-a-normal-subgroup-is-transitive": {
     "state": "source-reference-only",
@@ -1872,10 +2018,16 @@
     ]
   },
   "grp.linear.tori-of-gl2": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "the centraliser of a matrix with two distinct eigenvalues in F_q is conjugate to the diagonal group, of order (q-1)^2; the centraliser of a matrix with no eigenvalue in F_q is cyclic of order q^2 - 1; their normalisers contain them with index 2"
+    "description": "the centraliser of a matrix with two distinct eigenvalues in F_q is conjugate to the diagonal group, of order (q-1)^2; the centraliser of a matrix with no eigenvalue in F_q is cyclic of order q^2 - 1; their normalisers contain them with index 2",
+    "successors": [
+      "grp.linear.split-torus-of-gl2",
+      "grp.linear.nonsplit-torus-of-gl2",
+      "grp.linear.normaliser-of-split-torus-of-gl2",
+      "grp.linear.normaliser-of-nonsplit-torus-of-gl2"
+    ]
   },
   "lesson.grp.cosets.cosets": {
     "state": "source-document",
@@ -1927,10 +2079,14 @@
     ]
   },
   "grp.foundations.general-linear-group": {
-    "state": "planned",
+    "state": "resolved",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "GL_n(F), the invertible n by n matrices over a field F; over a commutative ring, the matrices whose determinant is a unit"
+    "description": "GL_n(F), the invertible n by n matrices over a field F; over a commutative ring, the matrices whose determinant is a unit",
+    "successors": [
+      "grp.linear.general-linear-group",
+      "grp.linear.general-linear-group-over-a-commutative-ring"
+    ]
   },
   "grp.nilpotent.false-fitting-in-infinite-groups": {
     "state": "resolved",
@@ -1967,10 +2123,14 @@
     "description": "the rotation group of the tetrahedron is A_4 (order 12), of the cube and the octahedron S_4 (order 24), of the dodecahedron and the icosahedron A_5 (order 60)"
   },
   "grp.products.hyperoctahedral": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "C_2 wr S_n is the group of signed permutation matrices, of order 2^n n!, the symmetry group of the n-cube; it is D_4 for n = 2 and S_4 x C_2 for n = 3"
+    "description": "C_2 wr S_n is the group of signed permutation matrices, of order 2^n n!, the symmetry group of the n-cube; it is D_4 for n = 2 and S_4 x C_2 for n = 3",
+    "successors": [
+      "grp.products.hyperoctahedral",
+      "grp.products.hyperoctahedral-centre-and-rotations"
+    ]
   },
   "grp.cosets.false-union-of-conjugates-infinite": {
     "state": "resolved",
@@ -2012,10 +2172,14 @@
     ]
   },
   "grp.products.false-nonabelian-pq-always-exists": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "for any primes p < q there is a non-abelian group C_q x| C_p"
+    "description": "for any primes p < q there is a non-abelian group C_q x| C_p",
+    "successors": [
+      "grp.products.false-nonabelian-pq-always-exists",
+      "grp.products.false-nonabelian-pq-always-exists.witness"
+    ]
   },
   "grp.nilpotent.unitriangular-over-integers": {
     "state": "resolved",
@@ -2027,15 +2191,58 @@
     ]
   },
   "grp.permutations.false-small-index-in-s4": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "for every n >= 3 the only proper subgroup of S_n of index less than n is A_n"
+    "description": "for every n >= 3 the only proper subgroup of S_n of index less than n is A_n",
+    "successors": [
+      "grp.permutations.false-small-index-in-s4"
+    ]
   },
   "grp.nilpotent.p-core-self-centralising": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.nilpotent.yaml",
-    "description": "if G is finite solvable and G has no non-trivial normal subgroup of order prime to p, then F(G) = O_p(G) and C_G(O_p(G)) <= O_p(G)"
+    "description": "if G is finite solvable and G has no non-trivial normal subgroup of order prime to p, then F(G) = O_p(G) and C_G(O_p(G)) <= O_p(G)",
+    "successors": [
+      "grp.nilpotent.p-core-self-centralising"
+    ]
+  },
+  "grp.permutations.outer-automorphism-of-s6.proof-s5-on-its-six-subgroups-of-order-5": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.permutations.transitive-s5-in-s6.proof-s5-on-its-six-subgroups-of-order-5",
+      "grp.permutations.outer-automorphism-of-s6.proof-index-two-by-composing"
+    ]
+  },
+  "grp.permutations.outer-automorphism-of-s6.proof-projective-line-over-five-elements": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.linear.s6-outer-automorphism-from-pgl2-f5.proof-a-transitive-s5-is-not-a-point-stabiliser"
+    ]
+  },
+  "grp.products.dihedral-direct-decomposition.proof-list-the-normal-subgroups": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.series.decomposition-of-dihedral-groups.proof-inspect-the-normal-subgroups"
+    ]
+  },
+  "grp.products.semidirect-products-of-order-12.proof-distinguish-by-element-orders": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.classification.order-12-five-distinct.proof-order-statistics",
+      "grp.products.semidirect-products-of-order-12.proof-list-the-actions-and-name-each-product"
+    ]
+  },
+  "grp.products.d4-d4-is-q8-q8.proof-squaring-as-a-quadratic-form": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.products.central-products-of-d4-and-q8-involutions.proof-squaring-as-a-quadratic-form"
+    ]
   }
 }

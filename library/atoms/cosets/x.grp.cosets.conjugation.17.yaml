@@ -20,3 +20,12 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Each part asks whether two matrices are conjugate.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The groups are GL_2(Q) and GL_2(F_2).
+prerequisite_assessment:
+  assessor: Fable

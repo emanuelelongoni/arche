@@ -1,0 +1,45 @@
+id: grp.products.central-product-depends-on-amalgam
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (the central product depends on the amalgamated subgroup).** Let $\langle a \rangle$ and $\langle b \rangle$ be cyclic groups of order $4$. For subgroups $A \le \langle a \rangle$ and $B \le \langle b \rangle$ and an isomorphism $\theta : A \to B$, the central product is
+
+  $$\langle a \rangle \circ_\theta \langle b \rangle = (\langle a \rangle \times \langle b \rangle)/D_\theta, \qquad D_\theta = \lbrace (x, \theta(x)^{-1}) : x \in A \rbrace$$
+
+  ([[grp.pgroups.central-product]]; every subgroup is central, the groups being abelian). The possible data $(A, B, \theta)$ and the resulting groups are exactly these:
+
+  1. $A = \lbrace e \rbrace = B$. Then $D_\theta$ is trivial and the central product is $C_4 \times C_4$, of order $16$.
+  2. $A = \lbrace e, a^2 \rbrace$, $B = \lbrace e, b^2 \rbrace$, $\theta(a^2) = b^2$. Then $D_\theta = \lbrace (e, e), (a^2, b^2) \rbrace$ and the central product is isomorphic to $C_4 \times C_2$, of order $8$.
+  3. $A = \langle a \rangle$, $B = \langle b \rangle$, and $\theta(a) = b$ or $\theta(a) = b^{-1}$. Then $D_\theta = \lbrace (a^m, b^{-m}) \rbrace$ or $\lbrace (a^m, b^{m}) \rbrace$, with $m$ modulo $4$, and in both cases the central product is cyclic of order $4$.
+
+  The three groups have different orders, so no two are isomorphic. Hence "the central product of $G$ and $H$" is not determined by $G$ and $H$: the amalgamated subgroups are part of the data, and already the order $|G|\,|H|/|A|$ depends on them.
+
+  Two remarks on the boundary. In case 3 the two isomorphisms $\theta$ give isomorphic groups, and when the amalgamated subgroups have order $2$ there is only one $\theta$. In general the central product can depend on $\theta$ even when $A$ and $B$ are fixed: Exercise [[x.grp.pgroups.extraspecial.08]] has two central products of $C_2 \times D_4$ with itself, both over the whole centres, with derived subgroups of orders $2$ and $4$.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 673
+  last: 673
+references:
+- grp.pgroups.central-product
+- x.grp.pgroups.extraspecial.08
+requires:
+- atom: grp.pgroups.central-product
+  capability: read
+  reason: The statement lists the external central products of two given groups over every choice of central subgroups and identification.
+- atom: grp.zoo.cn
+  capability: read
+  reason: Names the cyclic groups of orders 4 and 2 that appear as factors and as answers.
+prerequisite_assessment:
+  assessor: Fable
+evidence_assessment:
+  value: certified
+  assessor: Astra
+lean:
+  path: lean/Arche/Lessons/Products/CentralProductAmalgam.lean
+  declaration: Arche.Lessons.Products.CentralProductAmalgam.centralProductDependsOnAmalgam
+  scope: For two additive copies of ZMod 4, with m and n standing for a^m and b^n. A datum is a pair of arbitrary additive subgroups with an additive isomorphism between them, and D is the set of pairs (x, -theta(x)), the subgroup D_theta in additive notation. Proves that the four listed data are all the data and are distinct, identifies the four subgroups D, gives isomorphisms of the quotients with ZMod 4 x ZMod 4, ZMod 4 x ZMod 2 and ZMod 4 (for both isomorphisms in case 3) with the orders 16, 8, 4, 4, and that no two of the three target groups are isomorphic. The transport to arbitrary cyclic groups of order 4, the general order formula of a central product and the closing remark on the exercise with C_2 x D_4 are outside this declaration.
+relations:
+- relation: illuminates
+  target: grp.pgroups.central-product
+  reason: Shows on a small instance, the first with three different amalgams, why the definition carries the two central subgroups and the isomorphism between them as data.

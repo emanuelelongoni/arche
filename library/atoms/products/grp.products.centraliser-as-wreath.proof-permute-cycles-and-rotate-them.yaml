@@ -1,0 +1,116 @@
+id: grp.products.centraliser-as-wreath.proof-permute-cycles-and-rotate-them
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on the centraliser as a product of wreath products: permute the cycles and rotate them.**
+
+  *Idea.* A permutation $\sigma$ that commutes with $\tau$ must send each cycle of $\tau$ onto a cycle of the same length, and on a cycle it is known as soon as the image of one point is known, because $\sigma(\tau^t(a)) = \tau^t(\sigma(a))$. So $\sigma$ is described by two pieces of data for each length $m$: which cycle goes to which (a permutation $\pi_m$ of the cycles of length $m$), and how far each cycle is turned (a number modulo $m$ for each cycle). The proof checks that these data multiply as in the wreath product.
+
+  *Notation.* As in the statement, $M$ is the set of cycle lengths of $\tau$, $a_{m,i}$ is the chosen point of the $i$-th cycle of length $m$, and an element of the product is $g = (f_m, \pi_m)_{m \in M}$. Write $[m, i, t]$ for the point $\tau^t(a_{m,i})$.
+
+  **Step 1 (coordinates).** *Every point is $[m, i, t]$ for exactly one triple with $m \in M$, $1 \le i \le c_m$, $t \in \mathbb{Z}/m$, and $\tau[m, i, t] = [m, i, t + 1]$.* The cycles of $\tau$, with one cycle of length $1$ for each fixed point, are the orbits of $\tau$, so each point lies in exactly one of them ([[grp.permutations.cycle-decomposition]]). The cycle of length $m$ through $a = a_{m,i}$ consists of the $m$ different points $a, \tau(a), \dots, \tau^{m-1}(a)$, and $\tau^m(a) = a$. Hence $\tau^t(a) = \tau^{s}(a)$ exactly when $t \equiv s \pmod m$, so $\tau^t(a)$ is defined for $t \in \mathbb{Z}/m$ and $t \mapsto \tau^t(a)$ is a bijection from $\mathbb{Z}/m$ to the cycle. Finally $\tau(\tau^t(a)) = \tau^{t+1}(a)$. This step is needed so that a map may be defined by saying what it does to triples.
+
+  **Step 2 ($\Phi(g)$ is a permutation that commutes with $\tau$).** In coordinates, $\Phi(g)$ is
+
+  $$[m, i, t] \longmapsto [m,\ \pi_m(i),\ t + f_m(\pi_m(i))] .$$
+
+  This is a bijection of the set of triples: the map $[m, j, s] \mapsto [m,\ \pi_m^{-1}(j),\ s - f_m(j)]$ undoes it, as one sees by putting $j = \pi_m(i)$ and $s = t + f_m(\pi_m(i))$. By Step 1 it is a permutation of $\lbrace 1, \dots, n \rbrace$. It commutes with $\tau$: applying $\tau$ first and then $\Phi(g)$ sends $[m, i, t]$ to $[m, \pi_m(i), t + 1 + f_m(\pi_m(i))]$, and applying $\Phi(g)$ first and then $\tau$ gives the same triple. So $\Phi$ maps into $C_{S_n}(\tau)$.
+
+  **Step 3 ($\Phi$ is a homomorphism).** Let $g = (f_m, \pi_m)_m$ and $g' = (f'_m, \pi'_m)_m$. The product in a direct product is taken coordinate by coordinate, so $g g' = (f_m + \pi_m \cdot f'_m,\ \pi_m \pi'_m)_m$. Fix $m$ and drop it from the notation. Applying $\Phi(g')$ and then $\Phi(g)$:
+
+  $$[i, t] \ \longmapsto\ [\pi'(i),\ t + f'(\pi'(i))] \ \longmapsto\ [\pi\pi'(i),\ t + f'(\pi'(i)) + f(\pi\pi'(i))] .$$
+
+  On the other hand $\Phi(g g')$ sends $[i, t]$ to $[\pi\pi'(i),\ t + (f + \pi \cdot f')(\pi\pi'(i))]$, and
+
+  $$(f + \pi \cdot f')(\pi\pi'(i)) = f(\pi\pi'(i)) + f'(\pi^{-1}\pi\pi'(i)) = f(\pi\pi'(i)) + f'(\pi'(i)) .$$
+
+  The two results agree, so $\Phi(g g') = \Phi(g)\Phi(g')$. This is the place where the twist $\pi \cdot f'$ in the wreath product is needed: the second factor's rotation of the cycle $\pi'(i)$ is carried along to the cycle $\pi\pi'(i)$.
+
+  **Step 4 ($\Phi$ is injective).** Suppose $\Phi(g)$ is the identity. Then $[m, \pi_m(i), f_m(\pi_m(i))] = [m, i, 0]$ for all $m$ and $i$. By the uniqueness in Step 1, $\pi_m(i) = i$ and $f_m(i) = 0$ in $\mathbb{Z}/m$. So $g$ is the identity of the product, and a homomorphism with trivial kernel is injective.
+
+  **Step 5, the core ($\Phi$ is surjective).** Let $\sigma \in S_n$ commute with $\tau$. Then $\sigma\tau^t = \tau^t\sigma$ for every integer $t$: for $t \ge 0$ by moving $\sigma$ past one factor $\tau$ at a time, and for $t < 0$ because $\sigma\tau^{-1} = \tau^{-1}(\tau\sigma)\tau^{-1} = \tau^{-1}(\sigma\tau)\tau^{-1} = \tau^{-1}\sigma$.
+
+  *$\sigma$ maps cycles onto cycles of the same length.* Fix $m \in M$ and $i$, and put $a = a_{m,i}$, $b = \sigma(a)$. The cycle of $\tau$ through $b$ is the set of the points $\tau^t(b) = \tau^t(\sigma(a)) = \sigma(\tau^t(a))$, that is, the image under $\sigma$ of the cycle through $a$. Since $\sigma$ is injective this image has $m$ points. So $b$ lies in a cycle of length $m$; let it be the $j$-th, and define $\pi_m(i) = j$.
+
+  *$\pi_m$ is a permutation.* If $\pi_m(i) = \pi_m(i') = j$, then $\sigma$ maps both the $i$-th and the $i'$-th cycle of length $m$ onto the $j$-th. Two different cycles are disjoint, and $\sigma$ is injective, so their images would be disjoint; hence $i = i'$. An injective map from the finite set $\lbrace 1, \dots, c_m \rbrace$ to itself is a bijection.
+
+  *The rotations.* The point $\sigma(a_{m,i})$ lies in the cycle through $a_{m,\pi_m(i)}$, so by Step 1 there is exactly one $r \in \mathbb{Z}/m$ with $\sigma(a_{m,i}) = \tau^{r}(a_{m,\pi_m(i)})$. Define $f_m(\pi_m(i)) = r$. Because $\pi_m$ is a bijection, this defines $f_m(j)$ for every $j$, once.
+
+  *$\sigma = \Phi(g)$ for $g = (f_m, \pi_m)_m$.* For every triple,
+
+  $$\sigma(\tau^t(a_{m,i})) = \tau^t(\sigma(a_{m,i})) = \tau^t\bigl(\tau^{f_m(\pi_m(i))}(a_{m,\pi_m(i)})\bigr) = \tau^{\,t + f_m(\pi_m(i))}(a_{m,\pi_m(i)}) ,$$
+
+  which is $\Phi(g)(\tau^t(a_{m,i}))$. So $\Phi$ is onto $C_{S_n}(\tau)$, and with Steps 3 and 4 it is an isomorphism. This proves part 1.
+
+  **Step 6 (the order, part 2).** As a set, $C_m \wr S_{c_m}$ is the set of pairs $(f, \pi)$: there are $m^{c_m}$ functions $f$ and $c_m!$ permutations $\pi$. So the product has $\prod_{m \in M} m^{c_m} c_m!$ elements, and $\Phi$ is a bijection onto the centraliser.
+
+  **Step 7 (the two subgroups, part 3).** If every $\pi_m = e$, then $\Phi(g)$ sends $[m, i, t]$ to $[m, i, t + f_m(i)]$: on the $i$-th cycle of length $m$ it is the power $f_m(i)$ of that cycle. So $\Phi(g)$ is the product over all cycles $c$ of $\tau$ of powers of $c$, and every such product arises. These products form the subgroup generated by the cycles, since disjoint cycles commute ([[grp.permutations.disjoint-permutations-commute]]): a product of powers of the cycles in any order can be rearranged so that the powers of each cycle stand together. If every $f_m = 0$, then $\Phi(g)$ sends $\tau^t(a_{m,i})$ to $\tau^t(a_{m,\pi_m(i)})$: it carries the $i$-th cycle onto the $\pi_m(i)$-th entry by entry, when each cycle is written starting from its chosen point. These are the elements $w_\pi$ of [[grp.permutations.centraliser-of-permutation]]. $\blacksquare$
+
+  *Where the hypotheses were used.* That $\sigma$ commutes with $\tau$ was used in Step 5, twice: to see that $\sigma$ maps a cycle onto a cycle, and to recover $\sigma$ on a whole cycle from its value at one point. That the set of points is finite was used for the cycle decomposition in Step 1 and to pass from "injective" to "bijective" for $\pi_m$ in Step 5. The choice of the points $a_{m,i}$ and of the numbering of the cycles changes $\Phi$ but not the conclusion.
+
+  *Another way to finish.* Steps 1 to 4 give an injective homomorphism into the centraliser. The order of the centraliser is known independently to be $\prod_m m^{c_m} c_m!$ ([[grp.permutations.centraliser-order-from-cycle-type]], by dividing $n!$ by the size of the conjugacy class). An injective map between finite sets of the same size is surjective, which gives Step 5 without the analysis of $\sigma$. The argument above does not use the class size, and so it proves the order formula again.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 731
+  last: 731
+proves: grp.products.centraliser-as-wreath
+scope_review: reconciled
+references:
+- grp.permutations.cycle-decomposition
+- grp.permutations.centraliser-of-permutation
+- grp.permutations.centraliser-order-from-cycle-type
+- tech.model-a-cycle-as-z-mod-k
+- grp.permutations.disjoint-permutations-commute
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: The cycles, with one of length 1 for each fixed point, are the orbits of the permutation, so each point lies in exactly one cycle and the points of a cycle of length m are the m images of one of them under the powers of the permutation.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: Disjoint cycles commute, so the subgroup they generate consists of the products of one power of each cycle.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Injectivity of the map is read off from its kernel.
+steps:
+- id: coordinates
+  inputs:
+  - the cycles of τ are its orbits
+  output: each point is τ^t(a_{m,i}) for exactly one triple (m, i, t) with t in Z/m, and τ adds 1 to t
+  technique: tech.model-a-cycle-as-z-mod-k
+- id: well-defined
+  output: Φ(g) is a permutation of the points and commutes with τ
+  after:
+  - coordinates
+- id: homomorphism
+  inputs:
+  - the product rule of the wreath product
+  output: Φ(g g') = Φ(g) Φ(g')
+  after:
+  - well-defined
+- id: injective
+  output: Φ(g) = e forces every π_m = e and every f_m = 0
+  after:
+  - coordinates
+  - homomorphism
+- id: surjective
+  inputs:
+  - σ commutes with τ
+  output: 'core step: σ maps the i-th cycle of length m onto another cycle of length m, numbered π_m(i), turning it by f_m(π_m(i)) places, and σ = Φ(g) for these data'
+  after:
+  - coordinates
+- id: order
+  output: the centraliser has the product over m of m^(c_m) c_m! elements
+  after:
+  - injective
+  - surjective
+- id: two-subgroups
+  output: the data with all π_m = e give the subgroup generated by the cycles, and the data with all f_m = 0 give the entry-by-entry shuffles of equal cycles
+  after:
+  - well-defined
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Products/CentraliserAsWreath.lean
+  declaration: Arche.Lessons.Products.CentraliserAsWreath.permuteCyclesAndRotateThemGeneral
+  scope: All seven steps are formalised for an arbitrary permutation of a finite type and follow the prose. Step coordinates is orbitChart, orbitChart_read, numbered and coordinates, which split the points into the orbits of the powers of τ, choose a base point in each, identify each orbit with the residues modulo its length, number the orbits of each length and prove that τ adds 1; the cycle decomposition quoted by the prose is taken from Mathlib as MulAction.selfEquivSigmaOrbits, MulAction.orbitZPowersEquiv and MulAction.zpow_smul_mod_minimalPeriod, and multiplicity_eq relates the orbit counts to the cycle type. Step well-defined is act, with the explicit inverse, and wellDefined. Step homomorphism is phi. Step injective is injective, reading the kernel at the base points. Step surjective is advance and surjective, with commutation with powers, the image of a whole cycle, equality of lengths, injectivity of the shuffle of cycles on a finite set, and the recovery of the rotations. Step order is order, counting functions and permutations through the isomorphism. Step two-subgroups is rotate, cycle, rotations and twoSubgroups. The declarations centralMap, cycleMap and transport carry the conclusions from the coordinate model back to τ. Mathlib's results on the centraliser of a permutation and its order are not used. The alternative finish by comparing orders, given as a remark, is not in the file.

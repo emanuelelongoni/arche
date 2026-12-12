@@ -33,3 +33,12 @@ annotations:
   related_uses:
   - Dropping the inverses from a theorem about groups also breaks orbit–stabiliser ([[grp.actions.false-monoid-orbit-stabiliser]])
     and the criterion for injectivity by the kernel ([[grp.homs.false-trivial-kernel-monoid]]).
+requires:
+- atom: grp.cosets.compatible-partition-is-normal-cosets
+  capability: apply
+  reason: In Z the compatible partitions are the coset partitions.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: The subgroups of Z are the nZ.
+prerequisite_assessment:
+  assessor: Fable

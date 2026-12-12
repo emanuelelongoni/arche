@@ -1,0 +1,64 @@
+id: grp.linear.sylow-subgroups-of-sl2
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the Sylow subgroups of $SL_2(\mathbb{F}_q)$).** Let $q$ be a power of the prime $p$ and $G = SL_2(\mathbb{F}_q)$, a group of order $q(q - 1)(q + 1)$ ([[grp.linear.order-of-sl]]).
+
+  1. *The prime $p$.* The group $U = \left\lbrace \begin{pmatrix} 1 & a \\ 0 & 1 \end{pmatrix} : a \in \mathbb{F}_q \right\rbrace$ is a Sylow $p$-subgroup of $G$. It has order $q$ and is isomorphic to the additive group of $\mathbb{F}_q$, so it is elementary abelian: it is abelian and $u^p = I$ for every $u \in U$. Its normaliser $N_G(U)$ is the group of upper triangular matrices of determinant $1$, of order $q(q - 1)$. So $G$ has exactly $q + 1$ Sylow $p$-subgroups, the conjugates of $U$. For each of them the vectors fixed by all its elements form a line of $\mathbb{F}_q^2$, and this is a bijection from $\operatorname{Syl}_p(G)$ onto the set of the $q + 1$ lines.
+  2. *An odd prime other than $p$.* Let $r$ be an odd prime, different from $p$, that divides $|G|$. Then $r$ divides exactly one of $q - 1$ and $q + 1$, and every Sylow $r$-subgroup of $G$ is cyclic, of order the largest power of $r$ dividing that number.
+  3. *The prime $2$, for $q$ odd.* Let $q$ be odd and let $2^n$ be the largest power of $2$ dividing $q^2 - 1$. Then $n \ge 3$, and every Sylow $2$-subgroup of $G$ is a generalised quaternion group $Q_{2^n}$ ([[grp.zoo.dicn]]). It contains $-I$, which is its only element of order $2$.
+  4. *$PSL_2(\mathbb{F}_q)$, for $q$ odd.* Let $q$ be odd, $Z = \lbrace I, -I \rbrace = Z(G)$ and $PSL_2(\mathbb{F}_q) = G/Z$ ([[grp.linear.projective-groups]]). The Sylow $2$-subgroups of $G/Z$ are the groups $S/Z$ with $S$ a Sylow $2$-subgroup of $G$. They have order $2^{n-1}$. If $n \ge 4$ they are dihedral groups $D_{2^{n-2}}$ of order $2^{n-1}$; if $n = 3$ they are Klein four-groups. The case $n = 3$ occurs exactly when $q \equiv 3$ or $5 \pmod 8$. For an odd prime $\ell$, the quotient map restricts to an isomorphism from each Sylow $\ell$-subgroup of $G$ onto a Sylow $\ell$-subgroup of $G/Z$, and every Sylow $\ell$-subgroup of $G/Z$ arises in this way.
+
+  The three parts 1, 2, 3 cover every prime dividing $|G|$. If $q$ is even, then $p = 2$, part 1 describes the Sylow $2$-subgroups, $Z$ is trivial and $PSL_2(\mathbb{F}_q) = G$.
+
+  *Where the hypotheses are used.* Part 2 is about determinant $1$: in $GL_2(\mathbb{F}_q)$ a Sylow $r$-subgroup need not be cyclic ([[grp.linear.false-odd-sylow-of-gl2-cyclic]]). In part 2 the prime $r$ is not $p$: for $q = p^k$ with $k \ge 2$ the Sylow $p$-subgroup $U \cong C_p^k$ is not cyclic. In part 3 the group is $G$ and not its quotient: the Sylow $2$-subgroups of $G$ are never dihedral ([[grp.linear.false-sylow-2-of-sl2-dihedral]]), those of $G/Z$ are never generalised quaternion.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 494
+  last: 494
+references:
+- grp.linear.false-odd-sylow-of-gl2-cyclic
+- grp.linear.false-sylow-2-of-sl2-dihedral
+- grp.linear.order-of-sl
+- grp.linear.projective-groups
+- grp.zoo.dicn
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The theorem describes the Sylow subgroups of a finite group for each prime.
+- atom: grp.linear.order-of-sl
+  capability: read
+  reason: The order q(q - 1)(q + 1) of the group fixes the order of each Sylow subgroup.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part 1 identifies the normaliser of the Sylow p-subgroup U.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 2 asserts that the Sylow subgroups for odd primes other than p are cyclic.
+- atom: grp.zoo.dicn
+  capability: read
+  reason: Part 3 names the generalised quaternion group of order 2^n, which is defined there.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: Part 4 is about the quotient of the special linear group by its centre.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part 4 names the dihedral group of order 2^(n-1).
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part 4 names the Klein four-group, which is the case n = 3.
+relations:
+- relation: uses
+  target: grp.pgroups.unique-subgroup-of-order-p
+  reason: A 2-group with one element of order 2 is cyclic or generalised quaternion; this identifies the Sylow 2-subgroups once -I is known to be the only element of order 2.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/SylowOfSL2.lean
+  declaration: Arche.Lessons.Linear.SylowOfSL2.countDefiningSylows
+  scope: Partial. Over a finite field of characteristic p, the number of Sylow p-subgroups of SL_2 is q + 1. Companion declarations in the same file prove, for part 1, the order of SL_2 (cardSL2), that U is isomorphic to the additive group, has exponent p and is a Sylow p-subgroup (unipotentEquiv, unipotentPowChar, unipotentSylow), and its normaliser and the order q(q - 1) of it (memUnipotentNormalizer, cardUnipotentNormalizer); for part 2, that r divides exactly one of q - 1 and q + 1 and the order of a Sylow r-subgroup (oddSylowCard); for part 3, the order of a Sylow 2-subgroup, that -1 is its only element of order 2, that it is not cyclic, and n >= 3 (sylowTwoCard, sylowTwoUniqueInvolution, sylowTwoNotCyclic, twoExponentBound); for part 4, the centre, that the Sylow 2-subgroups of the quotient are the images and have half the order, when n = 3, and the isomorphism on Sylow subgroups for odd primes (memCentreIff, cardCentreOdd, sylowTwoProjective, twoExponentBound, oddSylowProjective). Not formalised are the bijection with the lines in part 1, that the Sylow r-subgroups in part 2 are cyclic, that the Sylow 2-subgroups are generalised quaternion in part 3, and that their images are dihedral or Klein four-groups in part 4.
+evidence_assessment:
+  value: replayed
+  assessor: Sol
+  reason: The Lean certificate is partial. It leaves out the cyclicity of the Sylow subgroups for odd primes other than p, the bijection with the lines, and the isomorphism types in parts 3 and 4; the pinned Mathlib has no classification of the 2-groups with one element of order 2, on which the last two rest. The Sage replay grp.linear.sylow-subgroups-of-sl2 checks all four parts, with the isomorphism types, for q = 2, 3, 4, 5, 7, 8, 9, 11, 13, 17.

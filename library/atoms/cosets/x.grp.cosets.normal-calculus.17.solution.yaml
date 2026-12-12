@@ -29,3 +29,12 @@ annotations:
   - The classification in [[grp.cosets.dedekind-group]] predicts (b), since $C_n$ is of the form $E \times
     B$ exactly when $4 \nmid n$ ([[grp.products.crt]]). The passage from a subgroup to the whole group
     in (b) is also used in [[x.grp.cosets.normal-calculus.20]].
+requires:
+- atom: x.grp.cosets.normal-calculus.16.solution
+  capability: apply
+  reason: If 4 does not divide n, Exercise 16 applies.
+- atom: grp.cosets.normality-is-relative
+  capability: apply
+  reason: 'Part 2: a subgroup not normal in a subgroup is not normal in the group.'
+prerequisite_assessment:
+  assessor: Fable

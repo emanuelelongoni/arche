@@ -35,6 +35,30 @@ references:
 - grp.permutations.block
 - grp.linear.primitive-actions-and-blocks
 - tech.use-orbits-of-a-normal-subgroup-as-blocks
+steps:
+- id: carry
+  inputs:
+  - gN = Ng
+  output: 'g(N·x) = N·(g·x): every element of G carries each orbit of N onto an orbit of N.'
+- id: block
+  inputs:
+  - G transitive
+  - two orbits of N are equal or disjoint
+  output: Every orbit of N is a block.
+  after:
+  - carry
+  technique: tech.use-orbits-of-a-normal-subgroup-as-blocks
+- id: dichotomy
+  inputs:
+  - the action is primitive
+  output: N·x is X or {x}.
+  after:
+  - block
+- id: transitive-or-kernel
+  output: If N·x = X then N is transitive. If N·x = {x} then N fixes every point g·x, so N ≤ K.
+  after:
+  - carry
+  - dichotomy
 annotations:
   uses_note:
   - '[[grp.actions.orbits-partition]], [[grp.permutations.block]], [[grp.permutations.primitive-group]];

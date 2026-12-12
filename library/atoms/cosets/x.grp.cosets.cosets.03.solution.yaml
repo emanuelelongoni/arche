@@ -42,3 +42,18 @@ annotations:
   - Statement (a) is the well-definedness of [[grp.cosets.left-right-bijection]]. Statement (d) holds
     for every $c$ exactly when $H$ is normal, the condition under which cosets can be multiplied ([[grp.cosets.coset-multiplication-well-defined]]).
     Compare [[grp.cosets.false-same-coset-same-square]].
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Coset equality is turned into membership of a^{-1}b in H, on each side.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Rule 1 gives c(aH) = (ca)H in part (c).
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witnesses for (b) and (d) are permutations in S_3.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witnesses for (b) and (d) are permutations in S_3.
+prerequisite_assessment:
+  assessor: Fable

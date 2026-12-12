@@ -19,3 +19,18 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Each claim is about Z(G).
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Each claim is about a quotient.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts (a), (d), (e) are about cyclic quotients.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (b) asks for a four-group.
+prerequisite_assessment:
+  assessor: Fable

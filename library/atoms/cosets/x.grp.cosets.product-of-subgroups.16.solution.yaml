@@ -39,3 +39,12 @@ annotations:
     with every subgroup it is enough to check the cyclic subgroups: if it permutes with each, then for
     any $K$ and $k \in K$, $Hk \subseteq H \langle k \rangle = \langle k \rangle H \subseteq KH$, so $HK
     \subseteq KH$, and inverting gives equality.'
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Every element of the join is a finite product of elements of K and L.
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: The rules for inverses turn one inclusion into the other.
+prerequisite_assessment:
+  assessor: Fable

@@ -13,3 +13,15 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Subgroups of index 2 are to be found.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (c) is set in Q_8.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (b) is set in Z x Z.
+prerequisite_assessment:
+  assessor: Fable

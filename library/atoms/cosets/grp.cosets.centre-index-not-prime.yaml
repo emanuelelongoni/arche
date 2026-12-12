@@ -19,3 +19,14 @@ relations:
 - relation: specialises
   target: grp.cosets.central-quotient-not-prime
   reason: Only the first conclusion is asserted here.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/QuotientByCentre.lean
+  declaration: Arche.Lessons.Cosets.QuotientByCentre.centreIndexNotPrimeByCyclicQuotient
+  scope: The declaration uses Subgroup.index for the number of left cosets of the centre and assumes only
+    a group structure. Infinite index is represented by zero, which is not prime, so the convention preserves
+    the assertion that the index cannot equal a prime.
+evidence_assessment:
+  value: certified
+  assessor: Sol

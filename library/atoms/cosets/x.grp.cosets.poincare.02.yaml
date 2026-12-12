@@ -17,3 +17,24 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The index of each intersection is asked for.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Each part asks whether the product set is S_4.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: A_4 is one of the subgroups.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Three of the subgroups are given by generators.
+prerequisite_assessment:
+  assessor: Fable

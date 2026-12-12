@@ -15,3 +15,12 @@ source_proof_group:
 - grp.cosets.poincare-several-subgroups.proof-inject-into-tuples
 - grp.cosets.poincare-several-subgroups.proof-induct-on-the-number
 references: []
+requires:
+- atom: grp.cosets.poincare-several-subgroups.proof-inject-into-tuples
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.poincare-several-subgroups.proof-induct-on-the-number
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

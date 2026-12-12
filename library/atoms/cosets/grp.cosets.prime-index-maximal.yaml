@@ -18,3 +18,22 @@ relations:
   target: grp.cosets.index-multiplicative
   reason: A subgroup strictly between H and G would split the prime [G:H] into two factors, each greater
     than 1.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that the index is a prime.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The conclusion is that the subgroup is maximal.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/PrimeIndexMaximal.lean
+  declaration: Arche.Lessons.Cosets.Statements.PrimeIndexMaximal.primeIndexMaximal
+  scope: For prime p the declaration states both properness and absence of a strictly intermediate subgroup
+    when the index is p. It also says every subgroup is trivial or full when the group order is p. The
+    positive prime prevents the zero conventions for infinite `Subgroup.index` or `Nat.card` from changing
+    either hypothesis.
+evidence_assessment:
+  value: certified
+  assessor: Sol

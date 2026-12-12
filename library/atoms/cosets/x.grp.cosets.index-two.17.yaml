@@ -17,3 +17,24 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: H has index 2.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The cases are distinguished by the centraliser of x.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The classes of x in G and in H are compared.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The examples are in A_4 and A_5.
+prerequisite_assessment:
+  assessor: Fable

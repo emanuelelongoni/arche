@@ -1,0 +1,54 @@
+id: grp.products.nonabelian-order-pq-class-equation.proof-transport-from-the-affine-model
+kind: proof
+cluster: products
+status: draft
+body: |-
+  *Idea.* A non-abelian group of order $pq$ is a group of affine maps of $\mathbb{Z}/q$, where the classes have been found; an isomorphism carries classes to classes.
+
+  *Step 1: the model.* By part 1 of [[grp.sylow.order-pq-structure]], $G$ has exactly one subgroup $Q$ of order $q$, and it contains every element of order $q$. As $G$ is not abelian, parts 3 and 4 of that theorem give $n_p = q$, that $p$ divides $q - 1$, and that every element outside $Q$ has order $p$. Let $a$ generate $Q$ and let $b \in G$ have order $p$. By [[grp.sylow.nonabelian-order-pq-is-affine]] there is an isomorphism $F : G \to \mathrm{Aff}_p(q)$ with $F(a) = \alpha$, the translation $x \mapsto x + 1$. By [[grp.sylow.affine-group-of-order-pq]] and [[grp.sylow.roots-of-one-mod-q]], $\mathrm{Aff}_p(q)$ is the set of maps $x \mapsto cx + k$ of $\mathbb{Z}/q$ with $c$ in the group $R$ of $p$-th roots of one, and $R$ is a subgroup of order $p$ of $(\mathbb{Z}/q)^\times$. So $\mathrm{Aff}_p(q)$ is the group $G_U$ of [[grp.products.affine-subgroup-conjugacy-classes]] with $U = R$ and $d = p$.
+
+  *Step 2: an isomorphism carries classes to classes.* For $g, x \in G$, $F(g x g^{-1}) = F(g) F(x) F(g)^{-1}$, and every element of $\mathrm{Aff}_p(q)$ is $F(g)$ for some $g$. So $F$ maps the class of $x$ in $G$ onto the class of $F(x)$ in $\mathrm{Aff}_p(q)$, and $F^{-1}$ maps classes back to classes. Hence $F$ induces a bijection between the classes of the two groups that preserves the number of elements of each class.
+
+  *Step 3: read off.* By [[grp.products.affine-subgroup-conjugacy-classes]] with $d = p$, the classes of $\mathrm{Aff}_p(q)$ are the identity, $(q - 1)/p$ classes of $p$ elements whose union is the set of translations other than the identity, and $p - 1$ classes of $q$ elements whose union is the set of maps with multiplier other than $1$. The translations form the subgroup $\langle \alpha \rangle = F(Q)$, since $\alpha^i$ is $x \mapsto x + i$. So the classes of the second kind fill $F(Q) \setminus \lbrace \mathrm{id} \rbrace$ and those of the third kind fill the complement of $F(Q)$. Applying $F^{-1}$ gives the list for $G$, with $Q \setminus \lbrace e \rbrace$ the set of elements of order $q$ and $G \setminus Q$ the set of elements of order $p$ by Step 1.
+
+  *Step 4: the centre.* An element is central exactly when it equals all its conjugates, that is, when its class has one element ([[grp.actions.conjugacy-class]]). As $p \ge 2$ and $q \ge 3$, the only class with one element is the identity. $\blacksquare$
+
+  *The case $p = 2$.* Here $R = \lbrace 1, -1 \rbrace$. The cosets of $R$ are the pairs $\lbrace s, -s \rbrace$, which give the $(q - 1)/2$ classes $\lbrace \alpha^s, \alpha^{-s} \rbrace$, and the $q$ maps $x \mapsto -x + k$ form the one remaining class; they are the elements of order $2$.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 619
+  last: 619
+proves: grp.products.nonabelian-order-pq-class-equation
+scope_review: reconciled
+references:
+- grp.actions.conjugacy-class
+- grp.products.affine-subgroup-conjugacy-classes
+- grp.sylow.affine-group-of-order-pq
+- grp.sylow.nonabelian-order-pq-is-affine
+- grp.sylow.order-pq-structure
+- grp.sylow.roots-of-one-mod-q
+- tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: apply
+  reason: Step 2 uses that a class is the set of all conjugates of an element, and Step 4 that the central elements are those whose class has one element.
+- atom: grp.sylow.order-pq-structure
+  capability: apply
+  reason: Gives the unique subgroup of order q, the divisibility of q - 1 by p for a non-abelian group, and the orders of the elements inside and outside that subgroup.
+- atom: grp.sylow.nonabelian-order-pq-is-affine
+  capability: apply
+  reason: Supplies the isomorphism of the group onto the affine model that sends a generator of the subgroup of order q to the translation by 1.
+- atom: grp.sylow.affine-group-of-order-pq
+  capability: apply
+  reason: Describes the affine model as the maps with multiplier a p-th root of one and its translations as the powers of the translation by 1.
+- atom: grp.sylow.roots-of-one-mod-q
+  capability: apply
+  reason: The p-th roots of one modulo q form a subgroup of order p when p divides q - 1, so the model is one of the groups whose classes are known.
+- atom: grp.products.affine-subgroup-conjugacy-classes
+  capability: apply
+  reason: Lists the classes of the affine model with their sizes.
+prerequisite_assessment:
+  assessor: Fable
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: Step 1 replaces the abstract group by its copy among the affine maps of Z/q ([[tech.realise-inside-a-concrete-group]]), where conjugation is computed by two formulas.

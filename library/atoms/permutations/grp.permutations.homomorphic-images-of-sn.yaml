@@ -1,0 +1,57 @@
+id: grp.permutations.homomorphic-images-of-sn
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (homomorphisms out of $A_n$ and $S_n$ for $n \ge 5$).** Let $n \ge 5$ and let $G$ be any group, finite or infinite.
+
+  1. *Out of $A_n$.* Every homomorphism $f \colon A_n \to G$ is injective or trivial (trivial means $f(\sigma) = e$ for every $\sigma$).
+  2. *Out of $S_n$.* For every homomorphism $f \colon S_n \to G$ exactly one of the following holds.
+
+     - (a) $f$ is injective.
+     - (b) $\ker f = A_n$. Then $t = f((1\,2))$ satisfies $t \ne e$ and $t^2 = e$, and $f(\sigma) = e$ for every even $\sigma$ and $f(\sigma) = t$ for every odd $\sigma$. So the image of $f$ is $\lbrace e, t \rbrace$, of order $2$.
+     - (c) $f$ is trivial.
+
+  3. *Each case occurs.* The inclusion of $A_n$ in $S_n$ and the identity map of $S_n$ are injective. For every $t \in G$ with $t^2 = e$ and $t \ne e$, the rule "$\sigma \mapsto e$ if $\sigma$ is even, $\sigma \mapsto t$ if $\sigma$ is odd" is a homomorphism $S_n \to G$ of kind (b), and it is the only homomorphism of kind (b) that sends $(1\,2)$ to $t$.
+
+  *In terms of images.* An injective homomorphism is an isomorphism onto its image. So, up to isomorphism, the homomorphic images of $A_n$ are $A_n$ and the trivial group, and those of $S_n$ are $S_n$, the group of order $2$ and the trivial group. By part 3 the homomorphisms $S_n \to G$ that are not injective correspond exactly to the elements $t \in G$ with $t^2 = e$, the trivial homomorphism going with $t = e$.
+
+  *The range.* Part 1 is the simplicity of $A_n$ ([[grp.permutations.an-simple]]) read through [[grp.homs.homs-from-simple]], and part 2 is the list of normal subgroups of $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]) read through kernels. Both parts fail for $n = 4$, where $S_4$ maps onto a group of order $6$ and $A_4$ onto a group of order $3$. In the weaker form "a homomorphism out of $A_n$ is injective or trivial, and one out of $S_n$ is injective, trivial or has an image of order $2$" they hold in every degree other than $4$ ([[grp.permutations.false-homomorphic-images-of-sn-for-all-n]]). The words "exactly one" in part 2 need $n \ge 3$: in $S_2$ the subgroup $A_2$ is trivial, so (a) and the first sentence of (b) say the same, and in $S_1$ all three cases hold at once.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 571
+  last: 571
+references:
+- grp.permutations.an-simple
+- grp.homs.homs-from-simple
+- grp.permutations.normal-subgroups-of-sn
+- grp.permutations.false-homomorphic-images-of-sn-for-all-n
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The homomorphisms of part 2 are defined on S_n.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part 1 is about A_n, and part 2 sorts the permutations into even and odd.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The theorem classifies homomorphisms by kernel and image.
+relations:
+- relation: uses
+  target: grp.permutations.normal-subgroups-of-sn
+  reason: The kernel of a homomorphism out of S_n is a normal subgroup, so the three normal subgroups give the three cases of part 2.
+- relation: specialises
+  target: grp.homs.homs-from-simple
+  reason: Part 1 is that theorem for the simple group A_n, n at least 5.
+- relation: contrasts-with
+  target: grp.permutations.s4-and-a4-quotients-by-klein-four
+  reason: In degree four the normal subgroup V is a fourth possible kernel, and it gives the images S_4/V of order 6 and A_4/V of order 3 that the theorem excludes from degree five on.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/HomomorphicImages.lean
+  declaration: Arche.Lessons.Permutations.HomomorphicImages.homomorphicImagesFromFive
+  scope: For n at least 5, permutations of Fin n and a codomain group in any universe. Part 1 gives injectivity or triviality for maps from A_n. Part 2 gives the three mutually exclusive cases for maps from S_n and, in the case of kernel A_n, that the image t of the transposition is not the identity, that t * t = 1, the values on even and on odd permutations, and range cardinality two. The transposition (1 2) of the prose is the swap of 0 and 1 in Fin n. Part 3 gives existence and uniqueness of the homomorphism with kernel A_n for each t with t * t = 1 other than the identity. Not stated as separate conclusions are the inclusion and identity examples, the list of images up to isomorphism, and the correspondence that includes t = 1.
+evidence_assessment:
+  value: certified
+  assessor: Sol

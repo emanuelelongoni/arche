@@ -20,3 +20,12 @@ source_proof_group:
 references:
 - grp.cosets.false-cancellation-without-containment
 - tech.apply-dedekind-modular-law
+requires:
+- atom: grp.cosets.dedekind-cancellation.proof-apply-the-law
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.dedekind-cancellation.proof-count-with-the-product-formula
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

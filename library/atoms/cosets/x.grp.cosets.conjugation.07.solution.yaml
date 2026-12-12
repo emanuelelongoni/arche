@@ -27,3 +27,12 @@ annotations:
   - That $ab$ and $ba$ are conjugate gives them the same order, which is [[grp.foundations.order-of-conjugate]].
     In matrix groups it says that $AB$ and $BA$ have the same characteristic polynomial when $A$ is invertible
     ([[grp.cosets.eg-similar-matrices]]).
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness is in S_3.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness is in S_3.
+prerequisite_assessment:
+  assessor: Fable

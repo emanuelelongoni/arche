@@ -17,3 +17,9 @@ relations:
   target: grp.cosets.false-conjugate-into-is-equal
   reason: Both rest on the same witness, the translations by integers conjugated by q ↦ 2q; here the point
     is that the inclusion for one g does not give normality, while the inclusion for every g does.
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The conclusion is that g normalises H; the conjugate gHg^{-1} is reached through it.
+prerequisite_assessment:
+  assessor: Fable

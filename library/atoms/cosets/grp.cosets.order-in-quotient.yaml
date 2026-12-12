@@ -21,3 +21,26 @@ relations:
   reason: For any subgroup of index n some power g^k with 1 ≤ k ≤ n lies in it; for a normal subgroup
     of index n the fixed power g^n always does. Exercise 8 shows that g^n can fail to lie in a subgroup
     of index n that is not normal.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The statement is about the element gN of the group G/N.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Each part is about the order of a coset or of an element.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 3 assumes that the index is finite.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/OrderInQuotient.lean
+  declaration: Arche.Lessons.Cosets.Statements.OrderInQuotient.orderInQuotient
+  scope: With a normal subgroup and any representative, the certificate states the integer-power identity
+    criterion, the least positive returning exponent test, the infinite-order case, and the divisibility
+    criterion for integer exponents. It also gives finite coset order dividing finite representative order
+    and the finite-index divisibility and power-membership conclusions. The index is used only when the
+    quotient is finite, and the ambient group and subgroup can be infinite.
+evidence_assessment:
+  value: certified
+  assessor: Sol

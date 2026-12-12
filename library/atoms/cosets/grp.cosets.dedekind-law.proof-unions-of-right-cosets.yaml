@@ -48,3 +48,11 @@ requires:
 - atom: grp.cosets.set-product-laws
   capability: apply
   reason: Absorbs an H factor into the right coset and reverses factors on inversion.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The appended count decides when two right cosets Hk are equal.
+- atom: grp.cosets.index
+  capability: read
+  reason: The appended count is an index, counted on right cosets.
+prerequisite_assessment:
+  assessor: Fable

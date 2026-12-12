@@ -28,3 +28,12 @@ annotations:
   related_uses:
   - '[[grp.series.minimal-normal-subgroups-commute]]; the product of the minimal normal subgroups, the
     socle, is built in [[grp.series.minimal-normal-subgroup]].'
+requires:
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: 'Part 1: an intersection of normal subgroups is normal.'
+- atom: grp.cosets.disjoint-normals-commute
+  capability: apply
+  reason: Normal subgroups meeting trivially commute elementwise.
+prerequisite_assessment:
+  assessor: Fable

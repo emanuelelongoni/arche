@@ -15,5 +15,13 @@ requires:
 - atom: grp.foundations.order-of-element
   reason: An exponent annihilating the element is a multiple of its order.
   capability: apply
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: 'Normality makes G/N a group of order [G : N].'
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: An exponent killing x kills its coset, so the order of xN divides m.
 proves: grp.cosets.normal-coprime-index-unique
 scope_review: reconciled
+prerequisite_assessment:
+  assessor: Fable

@@ -23,3 +23,36 @@ references:
 - grp.linear.rotation-reflection-rules
 - grp.permutations.alternating-group
 - grp.permutations.sign
+requires:
+- atom: grp.cosets.index-two-parity
+  capability: apply
+  reason: 'Part 5: the kernel of a homomorphism onto {1, -1} has index 2.'
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of index 2 is normal.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign is a homomorphism onto {1, -1}.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The kernel of the sign is A_n.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Uses D_n with the rotation r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: Item 3 is about O_n and SO_n.
+- atom: grp.linear.rotation-reflection-rules
+  capability: apply
+  reason: For n = 2 the other coset is the set of reflections.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The ambient group is GL_n of a field.
+prerequisite_assessment:
+  assessor: Fable

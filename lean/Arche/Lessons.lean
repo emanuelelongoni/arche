@@ -124,8 +124,11 @@ import Arche.Lessons.Linear.AffineTwoTransitive
 import Arche.Lessons.Linear.CentraliserOrdersInGL2
 import Arche.Lessons.Linear.ConjugacyClassesOfGL2
 import Arche.Lessons.Linear.ConjugacyInGL2
+import Arche.Lessons.Linear.CrystallographicRestriction
 import Arche.Lessons.Linear.ElementOrdersInGL2
 import Arche.Lessons.Linear.EulerRotation
+import Arche.Lessons.Linear.FiniteOrderIntegerMatrices
+import Arche.Lessons.Linear.FiniteSubgroupsOfGL2Z
 import Arche.Lessons.Linear.FiniteSubgroupsOfSO3
 import Arche.Lessons.Linear.GeneralLinearOverRing
 import Arche.Lessons.Linear.InvolutionsAndQuaternionsInSL2

@@ -1064,16 +1064,22 @@
     "description": "a free group is not the direct product of two non-trivial groups; a free group of rank at least 2 has no non-trivial abelian normal subgroup"
   },
   "grp.linear.crystallographic-restriction": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "a rotation of finite order that preserves a lattice in the plane or in space has order 1, 2, 3, 4 or 6; so the rotation group of the icosahedron preserves no lattice"
+    "description": "a rotation of finite order that preserves a lattice in the plane or in space has order 1, 2, 3, 4 or 6; so the rotation group of the icosahedron preserves no lattice",
+    "successors": [
+      "grp.linear.crystallographic-restriction"
+    ]
   },
   "grp.linear.finite-subgroups-of-gl2-z": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "an element of finite order in GL_2(Z) has order 1, 2, 3, 4 or 6, and a finite subgroup of GL_2(Z) is cyclic or dihedral of order dividing 8 or 12"
+    "description": "an element of finite order in GL_2(Z) has order 1, 2, 3, 4 or 6, and a finite subgroup of GL_2(Z) is cyclic or dihedral of order dividing 8 or 12",
+    "successors": [
+      "grp.linear.finite-subgroups-of-gl2-z"
+    ]
   },
   "lesson.grp.free.nielsen-schreier": {
     "state": "source-document",
@@ -1685,10 +1691,13 @@
     "document": "migration/lessons/groups/extensions/03-factor-sets.json"
   },
   "grp.linear.finite-subgroups-of-integer-matrices": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "for an odd prime p the kernel of reduction GL_n(Z) -> GL_n(F_p) contains no element of finite order other than I; hence every finite subgroup of GL_n(Z) is isomorphic to a subgroup of GL_n(F_3); for p = 2 the elements of finite order in the kernel have order at most 2"
+    "description": "for an odd prime p the kernel of reduction GL_n(Z) -> GL_n(F_p) contains no element of finite order other than I; hence every finite subgroup of GL_n(Z) is isomorphic to a subgroup of GL_n(F_3); for p = 2 the elements of finite order in the kernel have order at most 2",
+    "successors": [
+      "grp.linear.finite-subgroups-of-integer-matrices"
+    ]
   },
   "lesson.grp.extensions.central-extensions": {
     "state": "source-document",

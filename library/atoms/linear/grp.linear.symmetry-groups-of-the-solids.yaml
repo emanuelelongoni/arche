@@ -34,3 +34,11 @@ requires:
   reason: Part 4 says that the determinant of a symmetry of the tetrahedron is the sign of its permutation of the vertices.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/SymmetryGroupsOfSolids.lean
+  declaration: Arche.Lessons.Linear.SymmetryGroupsOfSolids.symmetryGroupsOfSolids
+  scope: >-
+    Parts 1 to 4 and the index-two remark. Sym is the setwise stabiliser in Mathlib's orthogonal group of real 3 by 3 matrices; the vertex sets and rotation groups are those of RotationGroupsOfSolids. Parts 2 and 3 are conditional on the hypotheses cubeAction and icoAction, the isomorphisms of the rotation groups with S_4 and A_5 quoted from the catalogue, which Lean does not prove; the Sage replay grp.linear.rotation-groups-of-the-solids.sage.py checks them and the orders 24, 48, 120 for the displayed coordinates. The splitting of part 1 is proved for every set X with X = -X, with orders as Nat.card. Part 4 (the action on the vertices is an isomorphism with S_4, det equals sign, the reflections, the improper cycle types and their counts) is proved with no hypothesis.
+evidence_assessment:
+  value: certified
+  assessor: Astra

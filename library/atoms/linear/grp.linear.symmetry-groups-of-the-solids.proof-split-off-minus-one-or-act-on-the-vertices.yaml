@@ -15,7 +15,7 @@ body: |-
 
   So $\mathrm{Sym}(X)$ is the internal direct product of $H$ and $K$. By [[grp.products.internal-direct-product]], $(a, b) \mapsto ab$ is an isomorphism $H \times K \to \mathrm{Sym}(X)$, and $K$ is cyclic of order $2$. In particular $\mathrm{Sym}(X) = H \cup (-H)$, where $-H = \lbrace -a : a \in H \rbrace$, and $|\mathrm{Sym}(X)| = 2|H|$ when $H$ is finite.
 
-  *Step `cube`: part 2.* A matrix $g \in O(3)$ maps $\lbrace \pm e_1, \pm e_2, \pm e_3 \rbrace$ onto itself exactly when each column $g e_i$ is some $\pm e_j$, that is (as $g$ is invertible, the indices $j$ are different) when $g$ is a signed permutation matrix. So $\mathrm{Sym}(\mathsf{O})$ is the set $W$ of signed permutation matrices, which are orthogonal. There are $3! \cdot 2^3 = 48$ of them: choose the permutation of the three axes and then three signs. By step `split` with $X = \mathsf{O}$, $W = H \cup (-H)$ with $H = \mathrm{Rot}(\mathsf{O})$. Since $\mathsf{C} = -\mathsf{C}$ and $\mathrm{Rot}(\mathsf{C}) = \mathrm{Rot}(\mathsf{O}) = H$ (part 2 of [[grp.linear.rotation-groups-of-the-solids]]), step `split` with $X = \mathsf{C}$ gives $\mathrm{Sym}(\mathsf{C}) = H \cup (-H) = W$ as well. Finally $H \cong S_4$, so $W \cong S_4 \times C_2$.
+  *Step `cube`: part 2.* A matrix $g \in O(3)$ maps $\lbrace \pm e_1, \pm e_2, \pm e_3 \rbrace$ onto itself exactly when each column $g e_i$ is some $\pm e_j$, that is (the indices $j$ are different: if two columns were $\pm$ the same $e_j$ they would be linearly dependent, and $g$ is invertible) when $g$ is a signed permutation matrix. So $\mathrm{Sym}(\mathsf{O})$ is the set $W$ of signed permutation matrices, which are orthogonal. There are $3! \cdot 2^3 = 48$ of them: choose the permutation of the three axes and then three signs. By step `split` with $X = \mathsf{O}$, $W = H \cup (-H)$ with $H = \mathrm{Rot}(\mathsf{O})$. Since $\mathsf{C} = -\mathsf{C}$ and $\mathrm{Rot}(\mathsf{C}) = \mathrm{Rot}(\mathsf{O}) = H$ (part 2 of [[grp.linear.rotation-groups-of-the-solids]]), step `split` with $X = \mathsf{C}$ gives $\mathrm{Sym}(\mathsf{C}) = H \cup (-H) = W$ as well. Finally $H \cong S_4$, so $W \cong S_4 \times C_2$.
 
   *Step `icosahedron`: part 3.* $\mathsf{I} = -\mathsf{I}$ and $\mathsf{D} = -\mathsf{D}$, because both sets are defined with all choices of signs. Put $H = \mathrm{Rot}(\mathsf{I}) = \mathrm{Rot}(\mathsf{D})$, of order $60$ and isomorphic to $A_5$ (part 3 of the theorem on the rotation groups). By step `split`, $\mathrm{Sym}(\mathsf{I}) = H \cup (-H) = \mathrm{Sym}(\mathsf{D})$, of order $120$, isomorphic to $A_5 \times C_2$.
 
@@ -33,7 +33,7 @@ body: |-
 
   *Step `index-two`: the last remark.* If $g \in \mathrm{Sym}(\mathsf{T})$, then $g$ maps $\mathsf{T}$ to itself and, being linear, $-\mathsf{T}$ to itself; so it maps $\mathsf{C} = \mathsf{T} \cup -\mathsf{T}$ to itself. So $\mathrm{Sym}(\mathsf{T}) \le \mathrm{Sym}(\mathsf{C})$, of index $48/24 = 2$, and it is not $\mathrm{Rot}(\mathsf{C})$ because it contains reflections.
 
-  *Where the hypotheses were used.* The dimension $3$ is odd, which makes $\det(-I) = -1$ in step `split`; in even dimension $-I$ is a rotation and the splitting fails. The hypothesis $X = -X$ puts $-I$ in the symmetry group; the tetrahedron shows that it cannot be dropped. In step `tetrahedron` the equal dot products $v_i \cdot v_j = -1$ are what make every transposition of two vertices a reflection. $\blacksquare$
+  *Where the hypotheses were used.* The dimension $3$ is odd, which makes $\det(-I) = -1$ in step `split`; in even dimension $-I$ is a rotation and the splitting fails. The hypothesis $X = -X$ puts $-I$ in the symmetry group; the tetrahedron shows that it cannot be dropped. The splitting itself does not need $X$ to be finite; finiteness of the rotation group is used only to write the order as $2\,|\mathrm{Rot}(X)|$. In step `tetrahedron` the equal dot products $v_i \cdot v_j = -1$ are what make every transposition of two vertices a reflection. $\blacksquare$
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 707
@@ -85,5 +85,22 @@ requires:
 - atom: grp.zoo.s4-cycle-types
   capability: apply
   reason: The odd permutations of four objects are the six transpositions and the six 4-cycles.
+- atom: grp.linear.orthogonal-group
+  capability: apply
+  reason: The determinant of an orthogonal matrix is 1 or -1 and the determinant is a homomorphism; steps split and tetrahedron use both.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign is a homomorphism with value -1 on every transposition, which the tetrahedron step compares with the determinant.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The determinant and the sign agree on the reflections, which generate the symmetry group of the tetrahedron, so they agree everywhere.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The isomorphism with S_4 carries the orders of the elements, used to describe the improper symmetries of the tetrahedron.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/SymmetryGroupsOfSolids.lean
+  declaration: Arche.Lessons.Linear.SymmetryGroupsOfSolids.symmetryGroupsOfSolids
+  scope: >-
+    The theorem treats the five steps of the proof in order. split: splitStep proves that both factors are normal, meet trivially and multiply to the whole group, the multiplication isomorphism, that the inversion factor has order two, the union of the rotations and their negatives, and the formula for the order. cube: signedCount characterises the signed columns and counts the 48 choices, then the splitting and the imported cubeStep are applied. icosahedron: the imported equality of the two rotation groups and the splitting for both sets. tetrahedron (the core step): tetraStep, faithful, reflection and exchange build the action on the vertices, prove it injective, realise each transposition by a reflection, and prove surjectivity and det = sign by induction on transpositions; oddTypes and six give the two improper cycle types and their counts. index-two: the imported corners identity, the orders 48 and 24 and a reflection exchanging the two tetrahedra. All five steps are formalised; the isomorphisms cubeAction and icoAction quoted from the catalogue remain hypotheses, not proved in Lean.

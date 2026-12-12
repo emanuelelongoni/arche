@@ -125,6 +125,7 @@ import Arche.Lessons.Linear.PolesOfRotationGroup
 import Arche.Lessons.Linear.ReflectionsGenerate
 import Arche.Lessons.Linear.RotationGroupsOfSolids
 import Arche.Lessons.Linear.SylowOfSL2
+import Arche.Lessons.Linear.SymmetryGroupsOfSolids
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Nilpotent.FittingSolvable
 import Arche.Lessons.Permutations.AlternatingSimple

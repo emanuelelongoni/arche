@@ -5,33 +5,39 @@ status: draft
 body: |-
   **Proof A of the theorem on the cycles of all permutations: count the pairs (permutation, cycle) by choosing the cycle first.**
 
-  *Idea.* The sum $\sum_\sigma c_k(\sigma)$ counts pairs: a permutation together with one of its cycles of length $k$. Count the same pairs the other way round ([[tech.count-two-ways]]): choose the $k$ points of the cycle, then the cycle on them, then what the permutation does on the other $n - k$ points.
+  *Idea.* The sum $\sum_\sigma c_k(\sigma)$ counts pairs: a permutation together with one of its cycles of length $k$. Count the same pairs the other way round ([[tech.count-two-ways]]): first choose the cycle, then count the permutations that have it among their cycles. The second count is easy, because such a permutation is free to do anything on the points outside the cycle.
 
-  Write $X = \lbrace 1, \dots, n \rbrace$ and fix $k$ with $1 \le k \le n$.
+  *Notation.* $X = \lbrace 1, \dots, n \rbrace$, and $k$ is a fixed length with $1 \le k \le n$. For $k \ge 2$, a *cycle of $\sigma$* of length $k$ is one of the factors of the disjoint cycle decomposition of $\sigma$ ([[grp.permutations.cycle-decomposition]]); a cycle of $\sigma$ of length $1$ is a fixed point of $\sigma$. So $c_k(\sigma)$ is the number of cycles of $\sigma$ of length $k$. We use $0! = 1$.
 
-  *The pairs.* The cycles of $\sigma$ of length $k$, fixed points included, correspond one to one to the orbits of $\sigma$ with $k$ points: for $k \ge 2$ by part 3 of [[grp.permutations.cycle-decomposition]], which says that the supports of the cycles of $\sigma$ are the orbits with at least two points, and for $k = 1$ because the fixed points are the orbits with one point (part 3 of [[grp.permutations.orbits-of-a-permutation]]). So let
+  **Step 1 (the pairs).** *Claim: for $k \ge 2$, a $k$-cycle $\gamma \in S_n$ is a cycle of $\sigma$ exactly when $\sigma(x) = \gamma(x)$ for every $x$ in the support of $\gamma$.* This turns "is a cycle of $\sigma$" into a condition that can be counted.
 
-  $$Q_k = \lbrace (\sigma, O) : \sigma \in S_n,\ O \text{ an orbit of } \sigma \text{ with } |O| = k \rbrace .$$
+  Write $\gamma = (a_1\,a_2\,\dots\,a_k)$ and $S = \lbrace a_1, \dots, a_k \rbrace$, its support. If $\gamma$ is one of the disjoint cycles of $\sigma$, the other cycles fix every point of $S$, so $\sigma$ and $\gamma$ agree on $S$. Conversely, suppose $\sigma$ agrees with $\gamma$ on $S$. Then $\sigma(a_1) = a_2$, $\sigma(a_2) = a_3$, …, $\sigma(a_k) = a_1$, so $S$ is the orbit of $a_1$ under $\sigma$, and the permutation that agrees with $\sigma$ on this orbit and fixes the other points is $(a_1\,\sigma(a_1)\,\dots\,\sigma^{k-1}(a_1)) = \gamma$ (part 3 of [[grp.permutations.orbits-of-a-permutation]]). The cycles of $\sigma$ are exactly the permutations obtained in this way from its orbits with at least two points (part 3 of [[grp.permutations.cycle-decomposition]]), so $\gamma$ is a cycle of $\sigma$.
 
-  Sorting the pairs by $\sigma$ gives $|Q_k| = \sum_{\sigma \in S_n} c_k(\sigma)$.
+  Hence, for $k \ge 2$,
 
-  *The permutations with a given orbit.* Fix a subset $O \subseteq X$ with $k$ elements. Suppose that $O$ is an orbit of $\sigma$. Then $\sigma$ maps $O$ onto itself (part 3 of [[grp.permutations.orbits-of-a-permutation]]), and so it also maps $X \setminus O$ onto itself. Hence $\sigma$ restricts to a permutation $\gamma$ of $O$ and to a permutation $\tau$ of $X \setminus O$, and the orbits of $\gamma$ are the orbits of $\sigma$ inside $O$: $\gamma$ has the single orbit $O$. Conversely, let $\gamma$ be a permutation of $O$ whose only orbit is $O$, and $\tau$ any permutation of $X \setminus O$. The map $\sigma$ that agrees with $\gamma$ on $O$ and with $\tau$ on $X \setminus O$ is a permutation of $X$, and $O$ is one of its orbits. The two constructions undo each other. So the permutations $\sigma$ with $(\sigma, O) \in Q_k$ correspond one to one to the pairs $(\gamma, \tau)$.
+  $$\sum_{\sigma \in S_n} c_k(\sigma) = \#\lbrace (\sigma, \gamma) : \gamma \text{ a } k\text{-cycle in } S_n,\ \sigma = \gamma \text{ on the support of } \gamma \rbrace ,$$
 
-  *Counting $\gamma$.* If $k = 1$ there is one permutation of $O$. If $k \ge 2$, a permutation of the $k$ points of $O$ with the single orbit $O$ is a $k$-cycle (part 3 of [[grp.permutations.orbits-of-a-permutation]]), and a $k$-cycle on $O$ has the single orbit $O$. The number of $k$-cycles on a set of $k$ points is $(k-1)!$ ([[grp.permutations.count-by-cycle-type]], the last sentence, with the points of $O$ numbered from $1$ to $k$). In both cases there are $(k-1)!$ choices, with $0! = 1$.
+  and for $k = 1$ the sum $\sum_\sigma c_1(\sigma) = \sum_\sigma |\operatorname{Fix}(\sigma)|$ is the number of pairs $(\sigma, x)$ with $\sigma(x) = x$.
 
-  *Counting $\tau$.* There are $(n-k)!$ permutations of the $n - k$ points of $X \setminus O$ ([[grp.permutations.order-of-sn]]; for $k = n$ the set is empty and has one permutation, and $0! = 1$).
+  **Step 2 (the core step: the permutations with a prescribed part).** *Claim: let $S \subseteq X$ have $k$ elements and let $\gamma$ be a permutation of $X$ that maps $S$ onto itself. Then exactly $(n-k)!$ permutations $\sigma$ of $X$ agree with $\gamma$ on $S$.* For $k \ge 2$ we apply this to a $k$-cycle $\gamma$ and its support $S$; for $k = 1$, to $\gamma = e$ and $S = \lbrace x \rbrace$.
 
-  *Part 1.* There are $\binom{n}{k}$ subsets $O$ of $X$ with $k$ elements. Sorting the pairs of $Q_k$ by $O$,
+  Let $\sigma$ agree with $\gamma$ on $S$. Then $\sigma(S) = \gamma(S) = S$. As $\sigma$ is a bijection of $X$ and already maps $S$ onto $S$, it must map the complement $X \setminus S$ onto $X \setminus S$: a point outside $S$ cannot go into $S$, because every point of $S$ is already the image of a point of $S$; and every point outside $S$ is the image of some point, which cannot lie in $S$. So the restriction $\tau$ of $\sigma$ to $X \setminus S$ is a permutation of $X \setminus S$. Conversely, given any permutation $\tau$ of $X \setminus S$, define $\sigma$ to be $\gamma$ on $S$ and $\tau$ on $X \setminus S$. It is a bijection of $X$, being a bijection of $S$ and a bijection of $X \setminus S$ put together, and it agrees with $\gamma$ on $S$. The two rules $\sigma \mapsto \tau$ and $\tau \mapsto \sigma$ undo each other. So the permutations agreeing with $\gamma$ on $S$ are as many as the permutations of the $n - k$ points of $X \setminus S$, namely $(n-k)!$ ([[grp.permutations.order-of-sn]]; if $k = n$ the complement is empty, it has one permutation, and $0! = 1$).
 
-  $$\sum_{\sigma \in S_n} c_k(\sigma) = |Q_k| = \binom{n}{k}\,(k-1)!\,(n-k)! = \frac{n!}{k!\,(n-k)!}\,(k-1)!\,(n-k)! = \frac{n!}{k} .$$
+  For example, with $n = 5$ and $\gamma = (1\,2\,3)$, the permutations having $(1\,2\,3)$ among their cycles are $(1\,2\,3)$ and $(1\,2\,3)(4\,5)$: there are $2 = (5-3)!$ of them, one for each permutation of $\lbrace 4, 5 \rbrace$.
 
-  For $k = 1$ the cycles of length $1$ of $\sigma$ are its fixed points, so $c_1(\sigma) = |\operatorname{Fix}(\sigma)|$ and the sum is $n!$.
+  **Step 3 (the number of cycles to choose from).** For $k \ge 2$ the number of $k$-cycles in $S_n$ is $\dfrac{n!}{k\,(n-k)!}$ ([[grp.permutations.count-by-cycle-type]], the last sentence). For $k = 1$ there are $n$ points $x$ to choose.
 
-  *Part 2.* By definition $c(\sigma) = \sum_{k=1}^{n} c_k(\sigma)$. Exchange the two finite sums and use part 1:
+  **Step 4 (part 1).** Count the pairs of Step 1 by their second entry. For $k \ge 2$ there are $\frac{n!}{k\,(n-k)!}$ cycles $\gamma$ (Step 3), and each is a cycle of exactly $(n-k)!$ permutations (Step 2). So
+
+  $$\sum_{\sigma \in S_n} c_k(\sigma) = \frac{n!}{k\,(n-k)!} \cdot (n-k)! = \frac{n!}{k} .$$
+
+  For $k = 1$ there are $n$ points, and each is fixed by exactly $(n-1)!$ permutations (Step 2), so $\sum_\sigma |\operatorname{Fix}(\sigma)| = n \cdot (n-1)! = n! = n!/1$.
+
+  **Step 5 (part 2).** By definition $c(\sigma) = \sum_{k=1}^{n} c_k(\sigma)$. Exchange the two finite sums and use part 1 for each $k$:
 
   $$\sum_{\sigma \in S_n} c(\sigma) = \sum_{k=1}^{n} \sum_{\sigma \in S_n} c_k(\sigma) = \sum_{k=1}^{n} \frac{n!}{k} = n! \left( 1 + \frac12 + \cdots + \frac1n \right) . \qquad \blacksquare$$
 
-  *The case $k = 1$ by itself.* Here the pairs are the pairs $(\sigma, x)$ with $\sigma(x) = x$. Each of the $n$ points $x$ is fixed by $(n-1)!$ permutations, the permutations of the other $n - 1$ points, and $n \cdot (n-1)! = n!$. This is the count of the fixing pairs by points that proves the orbit counting theorem ([[grp.actions.orbit-counting.proof-count-pairs-two-ways]]), carried out for $S_n$.
+  *Where the hypotheses were used.* That the sum runs over *all* of $S_n$ is used in Step 2: every way of permuting the points outside $S$ gives a permutation that is counted. Over a subgroup only some of these completions belong to the group, and the count changes ([[grp.permutations.false-average-number-of-cycles-in-an]]). The bound $k \le n$ is used in Step 3: there are $k$-cycles only when $k \le n$. The case $k = 1$ is treated apart only because a fixed point is not a cycle in the sense of the decomposition; its count, each point being fixed by $(n-1)!$ permutations, is the count by points that proves the orbit counting theorem ([[grp.actions.orbit-counting.proof-count-pairs-two-ways]]), carried out for $S_n$.
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 842
@@ -44,42 +50,44 @@ references:
 - grp.permutations.orbits-of-a-permutation
 - grp.permutations.count-by-cycle-type
 - grp.permutations.order-of-sn
+- grp.permutations.false-average-number-of-cycles-in-an
 - grp.actions.orbit-counting.proof-count-pairs-two-ways
 requires:
-- atom: grp.permutations.orbits-of-a-permutation
-  capability: apply
-  reason: A permutation maps each of its orbits onto itself, its fixed points are the orbits with one point, and a permutation of k points, k at least 2, with a single orbit is a k-cycle.
 - atom: grp.permutations.cycle-decomposition
   capability: apply
-  reason: The cycles of length at least 2 of a permutation correspond to its orbits with at least two points, so counting cycles of length k is counting orbits with k points.
+  reason: The cycles of a permutation are the factors of its disjoint cycle decomposition, and they are the cycles carried by its orbits with at least two points.
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: apply
+  reason: On an orbit with k points, k at least 2, a permutation acts as the k-cycle through any of its points, which identifies a k-cycle agreeing with the permutation on its support as one of its cycles.
 - atom: grp.permutations.count-by-cycle-type
   capability: apply
-  reason: The number of k-cycles on k points is (k-1)!.
+  reason: The number of k-cycles in S_n is n!/(k (n-k)!).
 - atom: grp.permutations.order-of-sn
   capability: apply
-  reason: The n - k points outside the chosen orbit have (n-k)! permutations.
+  reason: The n - k points outside the chosen cycle have (n-k)! permutations.
 techniques:
 - atom: tech.count-two-ways
-  citation: The pairs (permutation, orbit with $k$ points) are counted once permutation by permutation, which gives $\sum_\sigma c_k(\sigma)$, and once orbit by orbit, which gives $\binom{n}{k}(k-1)!(n-k)!$ ([[tech.count-two-ways]]).
+  citation: The pairs (permutation, one of its cycles of length $k$) are counted once permutation by permutation, which gives $\sum_\sigma c_k(\sigma)$, and once cycle by cycle, which gives $\frac{n!}{k(n-k)!} \cdot (n-k)!$ ([[tech.count-two-ways]]).
 steps:
 - id: pairs
   inputs:
-  - the cycles of length k of a permutation, fixed points included, correspond to its orbits with k points
-  output: the sum of c_k over S_n is the number of pairs (σ, O) with O an orbit of σ of k points
-- id: fixed-orbit
+  - the cycles of a permutation are carried by its orbits with at least two points
+  output: a k-cycle γ is a cycle of σ exactly when σ agrees with γ on the support of γ, so the sum of c_k over S_n counts the pairs (σ, γ) with this property; for k = 1 it counts the pairs (σ, x) with σ(x) = x
+- id: completions
   inputs:
-  - a permutation maps each of its orbits onto itself
-  - the number of k-cycles on k points is (k-1)!
   - a set of n - k points has (n-k)! permutations
-  output: a given set O of k points is an orbit of exactly (k-1)!(n-k)! permutations
-- id: one-length
+  output: 'core step: if γ maps a set S of k points onto itself, exactly (n-k)! permutations of the n points agree with γ on S'
+- id: count-cycles
   inputs:
-  - there are n!/(k!(n-k)!) sets of k points
-  output: the number of pairs is n!/k, which is part 1; for k = 1 it is the number n! of pairs (σ, x) with σ(x) = x
+  - the number of permutations of a given cycle type
+  output: there are n!/(k (n-k)!) cycles of length k in S_n for k at least 2, and n points for k = 1
+- id: one-length
+  output: counting the pairs by the cycle gives n!/k, which is part 1; for k = 1 it gives n times (n-1)!
   technique: tech.count-two-ways
   after:
   - pairs
-  - fixed-orbit
+  - completions
+  - count-cycles
 - id: all-lengths
   output: summing n!/k over k from 1 to n gives part 2
   after:

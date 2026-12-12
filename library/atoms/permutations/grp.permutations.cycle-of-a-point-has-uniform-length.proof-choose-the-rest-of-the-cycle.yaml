@@ -3,18 +3,83 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  Write the cycle through $a$ starting at $a$. Choose its remaining $k-1$ entries as an ordered list of distinct points other than $a$. The complement can be permuted independently. The product of the two counts is $\frac{(n-1)!}{(n-k)!}(n-k)!=(n-1)!$. Dividing by $n!$ gives probability $1/n$.
+  **Proof that a point lies in a cycle of length $k$ in exactly $(n-1)!$ permutations: choose the rest of the cycle, then the rest of the permutation.**
+
+  *Idea.* Follow the point $a$ under $\sigma$: $a, \sigma(a), \sigma^2(a), \dots$ until it returns to $a$. If the cycle through $a$ has length $k$, this walk lists $k - 1$ other points, in order, before returning. Choose that list first; then $\sigma$ is known on the $k$ points of the cycle and is free on the other $n - k$ points ([[tech.count-by-successive-choices]]).
+
+  *Notation.* $X$ is the set of $n$ points, $a \in X$, and $1 \le k \le n$. For a permutation $\sigma$ of $X$, the length $\ell_\sigma(a)$ of the cycle through $a$ is the least $m \ge 1$ with $\sigma^m(a) = a$; the points $a, \sigma(a), \dots, \sigma^{m-1}(a)$ are then distinct and form the orbit of $a$ (part 2 of [[grp.permutations.orbits-of-a-permutation]]). For $m = 1$ the point $a$ is fixed, and for $m \ge 2$ the cycle of $\sigma$ through $a$ is $(a\,\sigma(a)\,\dots\,\sigma^{m-1}(a))$ ([[grp.permutations.cycle-decomposition]]). We use $0! = 1$.
+
+  **Step 1 (the walk from $a$).** Let $\ell_\sigma(a) = k$ and put $a_1 = a$ and $a_{i+1} = \sigma^{i}(a)$ for $1 \le i \le k - 1$. Then $(a_2, \dots, a_k)$ is a list of $k - 1$ distinct points, all different from $a$, and
+
+  $$\sigma(a_1) = a_2,\quad \sigma(a_2) = a_3,\quad \dots,\quad \sigma(a_{k-1}) = a_k,\quad \sigma(a_k) = a_1 . \tag{$*$}$$
+
+  The last equation says $\sigma^k(a) = a$. Call $(a_2, \dots, a_k)$ the *walk* of $\sigma$ from $a$. For $k = 1$ the walk is the empty list and $(*)$ reads $\sigma(a) = a$.
+
+  **Step 2 (the core step: the permutations with a given walk).** *Claim: let $(a_2, \dots, a_k)$ be any list of $k - 1$ distinct points of $X$ different from $a$, and put $a_1 = a$. The permutations $\sigma$ with $\ell_\sigma(a) = k$ and walk $(a_2, \dots, a_k)$ are exactly the permutations satisfying $(*)$, and there are exactly $(n-k)!$ of them.*
+
+  If $\sigma$ has $\ell_\sigma(a) = k$ and this walk, then $(*)$ holds by Step 1. Conversely let $\sigma$ satisfy $(*)$. Then $\sigma^i(a) = a_{i+1} \ne a$ for $1 \le i \le k - 1$ and $\sigma^k(a) = a$, so the least $m \ge 1$ with $\sigma^m(a) = a$ is $k$: thus $\ell_\sigma(a) = k$, and the walk of $\sigma$ is $(a_2, \dots, a_k)$.
+
+  Now count the permutations satisfying $(*)$. Let $S = \lbrace a_1, \dots, a_k \rbrace$, a set of $k$ points. Condition $(*)$ prescribes $\sigma$ on $S$, and the prescribed values $a_2, \dots, a_k, a_1$ are the points of $S$ again, each once. So such a $\sigma$ maps $S$ onto $S$; being a bijection of $X$, it then maps $X \setminus S$ onto $X \setminus S$, and its restriction $\tau$ to $X \setminus S$ is a permutation of $X \setminus S$. Conversely, for any permutation $\tau$ of $X \setminus S$, the map that is given by $(*)$ on $S$ and by $\tau$ on $X \setminus S$ is a bijection of $X$ satisfying $(*)$. These two rules undo each other, so the permutations satisfying $(*)$ are as many as the permutations of the $n - k$ points of $X \setminus S$: there are $(n-k)!$ ([[grp.permutations.order-of-sn]]; for $k = n$ the complement is empty and has one permutation).
+
+  For example, with $n = 5$, $a = 1$ and the walk $(4, 2)$, condition $(*)$ is $1 \mapsto 4 \mapsto 2 \mapsto 1$, and the permutations satisfying it are $(1\,4\,2)$ and $(1\,4\,2)(3\,5)$: there are $2 = (5-3)!$.
+
+  **Step 3 (the number of walks).** A list of $k - 1$ distinct points different from $a$ is chosen one entry at a time: $n - 1$ choices for $a_2$, then $n - 2$ for $a_3$, and so on down to $n - k + 1$ choices for $a_k$. So there are
+
+  $$(n-1)(n-2)\cdots(n-k+1) = \frac{(n-1)!}{(n-k)!}$$
+
+  walks (for $k = 1$ the product is empty and there is one walk, the empty list).
+
+  **Step 4 (multiply).** Every permutation with $\ell_\sigma(a) = k$ has exactly one walk (Step 1), each of the $\frac{(n-1)!}{(n-k)!}$ possible walks (Step 3) belongs to exactly $(n-k)!$ permutations (Step 2), and permutations with different walks are different. So the number of permutations in which $a$ lies in a cycle of length $k$ is
+
+  $$\frac{(n-1)!}{(n-k)!} \cdot (n-k)! = (n-1)! .$$
+
+  Dividing by $|S_n| = n!$ gives the probability $1/n$, the same for each $k$ from $1$ to $n$. $\blacksquare$
+
+  *Where the hypotheses were used.* The bound $k \le n$ is used in Step 3: a walk needs $k - 1$ distinct points among the $n - 1$ points other than $a$. That all permutations of $X$ are counted is used in Step 2, where every permutation of the complement gives a permutation that counts. As a check, adding $(n-1)!$ over the $n$ values of $k$ gives $n!$: every permutation is counted once.
 source:
   path: lessons/groups/permutations/01-cycles.md
   first: 976
   last: 1002
-references: []
+references:
+- tech.count-by-successive-choices
+- grp.permutations.orbits-of-a-permutation
+- grp.permutations.cycle-decomposition
+- grp.permutations.order-of-sn
 requires:
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: apply
+  reason: The length of the cycle through a is the least m at least 1 with the m-th power fixing a, and the points met before the return are distinct.
 - atom: grp.permutations.cycle-decomposition
   capability: apply
-  reason: Specify the cycle through a and a permutation of its complement independently.
+  reason: The cycle of a permutation through a moved point is the cycle carried by the orbit of that point, so its length is the least return time.
 - atom: grp.permutations.order-of-sn
   capability: apply
-  reason: Count the unrestricted permutations of the complement and of the full set.
+  reason: The n - k points outside the cycle have (n-k)! permutations.
 proves: grp.permutations.cycle-of-a-point-has-uniform-length
 scope_review: reconciled
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: The walk from $a$ is chosen one entry at a time, with $n - 1$, $n - 2$, …, $n - k + 1$ choices, and then the permutation of the remaining points; the numbers of choices are multiplied ([[tech.count-by-successive-choices]]).
+steps:
+- id: walk
+  inputs:
+  - the least m at least 1 with the m-th power fixing a is the size of the orbit of a, and the points met before are distinct
+  output: a permutation whose cycle through a has length k determines the list of the k - 1 points met from a before the return, and it sends each point of the walk to the next and the last back to a
+- id: completions
+  inputs:
+  - a set of n - k points has (n-k)! permutations
+  output: 'core step: for a given list of k - 1 distinct points other than a, the permutations with that walk are those sending each point to the next and the last back to a, and there are exactly (n-k)! of them'
+  after:
+  - walk
+- id: count-walks
+  output: there are (n-1)(n-2)...(n-k+1) = (n-1)!/(n-k)! lists of k - 1 distinct points other than a
+  technique: tech.count-by-successive-choices
+- id: multiply
+  output: the number of permutations in which a lies in a cycle of length k is (n-1)!/(n-k)! times (n-k)!, that is (n-1)!
+  technique: tech.count-by-successive-choices
+  after:
+  - walk
+  - completions
+  - count-walks
+prerequisite_assessment:
+  assessor: Fable

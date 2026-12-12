@@ -72,6 +72,22 @@ theorem stabiliserOfZero (H : Subgroup (V ≃ₗ[F] V)) (f : V ≃ᵃ[F] V) :
   · rintro ⟨h, hh, hf⟩
     exact ⟨⟨h, hh, 0, fun v => by simpa using hf v⟩, by simpa using hf 0⟩
 
+/-- Source: grp.linear.affine-stabiliser-of-zero, part 3. An element fixes `p` exactly when it
+is `v ↦ h (v - p) + p` for some `h ∈ H`. -/
+theorem stabiliserOfPoint (H : Subgroup (V ≃ₗ[F] V)) (f : V ≃ᵃ[F] V) (p : V) :
+    (f ∈ affineGroup H ∧ f p = p) ↔ ∃ h ∈ H, ∀ v, f v = h (v - p) + p := by
+  rw [mem_affineGroup_iff]
+  constructor
+  · rintro ⟨⟨h, hh, b, hf⟩, hp⟩
+    refine ⟨h, hh, fun v => ?_⟩
+    have hb : b = p - h p := by rw [hf p] at hp; exact eq_sub_of_add_eq' hp
+    rw [hf v, hb, map_sub]
+    abel
+  · rintro ⟨h, hh, hf⟩
+    refine ⟨⟨h, hh, p - h p, fun v => ?_⟩, by simpa using hf p⟩
+    rw [hf v, map_sub]
+    abel
+
 /-- Source: grp.linear.affine-two-transitive-criterion and its proof through the stabiliser
 of zero. The affine group with linear part in `H` carries any ordered pair of distinct points to
 any other exactly when `H` carries any non-zero vector to any other. -/

@@ -3,7 +3,7 @@ kind: example
 cluster: linear
 status: draft
 body: |-
-  **Example (the criterion on the line over a prime field and over a proper extension).** In each case $V = F$ is the line, a subgroup $H$ of linear parts is chosen, and [[grp.linear.affine-two-transitive-criterion]] is tested by looking at the orbits of $H$ on the non-zero elements.
+  **Example (the criterion on the line over a prime field and over a proper extension).** In each case a subgroup $H$ of linear parts is chosen and [[grp.linear.affine-two-transitive-criterion]] is tested by looking at the orbits of $H$ on the non-zero elements. In cases 1, 2, 4 and 6 the space $V = F$ is the line over the field. In case 5 the same four points are regarded as a plane over $\mathbb{F}_2$.
 
   *Over the prime field $\mathbb{F}_5$.*
 
@@ -32,7 +32,7 @@ requires:
 relations:
 - relation: example-of
   target: grp.linear.affine-group-with-linear-part
-  reason: Six affine groups of a line, with linear parts the full scalar group, a proper subgroup of it, the trivial group, and over F_4 the larger group of all additive automorphisms.
+  reason: Five affine groups. Four act on a line, with linear parts the full scalar group, a proper subgroup of it or the trivial group. The fifth acts on the four points of F_4 regarded as a plane over F_2, with linear parts all additive automorphisms.
 lean:
   path: lean/Arche/Lessons/Linear/AffineTwoTransitive.lean
   declaration: Arche.Lessons.Linear.AffineTwoTransitive.additiveMapOfPrimeFieldIsScalar

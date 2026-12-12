@@ -26,3 +26,10 @@ requires:
   reason: The theorem describes the elements of the orthogonal group and of its subgroup of determinant 1.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/ReflectionsGenerate.lean
+  declaration: Arche.Lessons.Linear.ReflectionsGenerate.reflectionLength
+  scope: For every linear isometry equivalence A of a finite-dimensional real inner product space E, there is a product of reflections with non-zero normals of length dim E - dim Fix(A) equal to A, no shorter product equals A, this length is at most dim E, and det A = 1 exactly when it is even. This is parts 1 and 3 and the bound of part 2, in the prose setting R^n and also in dimension 0. Companion declarations in the same file prove that a product of k reflections has determinant (-1)^k (detProduct), that -I has length dim E (negIdentity), and part 4 in dimension 3 (twoReflections, negativeLengths); the facts of the definition grp.linear.reflection-in-a-hyperplane are formula, mirrorFacts, scale and swap. The restatement of part 2 as generation of the group is not formalised separately.
+evidence_assessment:
+  value: certified
+  assessor: Astra

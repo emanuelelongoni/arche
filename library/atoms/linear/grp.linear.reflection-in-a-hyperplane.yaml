@@ -20,7 +20,7 @@ body: |-
 
   $$s_a(x) \cdot s_a(y) = x \cdot y - 2\lambda (x \cdot a)(y \cdot a) + \lambda^2 (x \cdot a)(y \cdot a)(a \cdot a) = x \cdot y ,$$
 
-  since $\lambda^2 (a \cdot a) = 2\lambda$. So $s_a$ preserves the dot product and $s_a \in O(n)$. Next, $s_a(x) \cdot a = x \cdot a - 2\, x \cdot a = -\, x \cdot a$, so $s_a(s_a(x)) = s_a(x) + \lambda (x \cdot a)\, a = x$. For the determinant, every vector is uniquely the sum of a vector of $a^\perp$ and a multiple of $a$ ([[grp.linear.orthogonal-complement-decomposition]] for the line $\mathbb{R}a$), so a basis $b_1, \dots, b_{n-1}$ of $a^\perp$ followed by $a$ is a basis of $\mathbb{R}^n$. Let $P$ be the matrix with these columns. By part 1, $P^{-1} s_a P = \operatorname{diag}(1, \dots, 1, -1)$, and $\det s_a = \det(P^{-1} s_a P) = -1$ because the determinant is multiplicative.
+  since $\lambda^2 (a \cdot a) = 2\lambda$. So $s_a$ preserves the dot product and $s_a \in O(n)$. Next, $s_a(x) \cdot a = x \cdot a - 2\, x \cdot a = -\, x \cdot a$, so $s_a(s_a(x)) = s_a(x) + \lambda (x \cdot a)\, a = x$. For the determinant, every vector is uniquely the sum of a vector of $a^\perp$ and a multiple of $a$ ([[grp.linear.orthogonal-complement-decomposition]] for the line $\mathbb{R}a$), so a basis $b_1, \dots, b_{n-1}$ of $a^\perp$ followed by $a$ is a basis of $\mathbb{R}^n$. Let $P$ be the matrix with these columns. By part 1, $P^{-1} s_a P = \operatorname{diag}(1, \dots, 1, -1)$, and $\det s_a = \det(P^{-1} s_a P) = -1$ because the determinant is multiplicative ([[grp.linear.determinant-laws]]).
 
   3. The factor $c$ occurs twice in the numerator $(x \cdot ca)\, ca$ and twice in the denominator $ca \cdot ca$.
 
@@ -36,6 +36,7 @@ source:
   first: 655
   last: 655
 references:
+- grp.linear.determinant-laws
 - grp.linear.o2-rotations-and-reflections
 - grp.linear.orthogonal-complement-decomposition
 requires:
@@ -45,5 +46,8 @@ requires:
 - atom: grp.linear.orthogonal-complement-decomposition
   capability: apply
   reason: The splitting of the space into the hyperplane and the line through a gives the basis in which the reflection is diagonal, from which its determinant is read.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant of the reflection is computed in a basis where it is diagonal, using that the determinant is multiplicative and so unchanged by conjugation.
 prerequisite_assessment:
   assessor: Fable

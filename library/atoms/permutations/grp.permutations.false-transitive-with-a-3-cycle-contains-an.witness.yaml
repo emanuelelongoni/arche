@@ -1,0 +1,61 @@
+id: grp.permutations.false-transitive-with-a-3-cycle-contains-an.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $n = 6$. Let $W$ be the set of permutations $\sigma \in S_6$ that carry the partition $\lbrace \lbrace 1, 2, 3 \rbrace, \lbrace 4, 5, 6 \rbrace \rbrace$ to itself: $\sigma$ maps each of the two parts onto a part.
+
+  *$W$ is a subgroup of order $72$.* The identity lies in $W$, and if $\sigma$ and $\rho$ map parts onto parts then so do $\sigma\rho$ and $\sigma^{-1}$. An element of $W$ either maps each part onto itself or exchanges the two parts. In each case it is given by a bijection from $\lbrace 1, 2, 3 \rbrace$ to its image and one from $\lbrace 4, 5, 6 \rbrace$ to its image, $3! \cdot 3! = 36$ choices. So $|W| = 36 + 36 = 72$.
+
+  *$W$ contains a $3$-cycle:* $(1\,2\,3)$ maps each part onto itself.
+
+  *$W$ is transitive.* The powers of $(1\,2\,3)$ send $1$ to $2$ and to $3$. The permutation $(1\,4)(2\,5)(3\,6)$ exchanges the parts, so it lies in $W$, and it sends $1$ to $4$; following it by the powers of $(4\,5\,6)$ sends $1$ to $5$ and to $6$. So the orbit of $1$ is everything.
+
+  *$W$ does not contain $A_6$.* $|A_6| = 360 > 72$ ([[grp.permutations.alternating-group]]). Explicitly, the even permutation $(1\,2\,4)$ maps $\lbrace 1, 2, 3 \rbrace$ onto $\lbrace 2, 4, 3 \rbrace$, which is not a part.
+
+  *$W$ is not primitive,* since it carries a partition into two parts of three points to itself. This is why [[grp.permutations.primitive-with-a-transposition]] does not apply. $W$ also contains the transposition $(1\,2)$, so it refutes the claim for transpositions as well, in degree $6$.
+
+  *The degrees in which the claim holds.* Let $G \le S_n$ be transitive and contain a $3$-cycle, so $n \ge 3$.
+
+  - $n = 3$: $G$ contains $\langle (1\,2\,3) \rangle = A_3$.
+  - $n = 4$: $|G|$ is divisible by $4$, the size of the orbit ([[grp.actions.orbit-stabiliser-index]]), and by $3$, the order of an element ([[grp.cosets.lagrange]]). So $|G|$ is $12$ or $24$, and $G$ is $S_4$ or a subgroup of index $2$, which is $A_4$ ([[grp.permutations.unique-subgroup-of-index-two]]).
+  - $n$ prime: $G$ is primitive ([[grp.permutations.block-size-divides-degree]]), so $A_n \le G$ by [[grp.permutations.primitive-with-a-transposition]].
+
+  *The degrees in which it fails.* Every composite $n \ge 6$ can be written $n = km$ with $k \ge 3$ and $m \ge 2$: take $m$ to be the least prime factor of $n$; then $k = n/m \ge m$, and $k = 2$ would force $n = 4$. Split $\lbrace 1, \dots, n \rbrace$ into $m$ parts of $k$ points and let $W_{k,m}$ be the group of permutations that carry this partition to itself. It contains a $3$-cycle on three points of one part. It is transitive, because it contains every permutation of the points of one part that fixes the other points, and for any two parts a permutation exchanging them. It does not contain the $3$-cycle $(a\,b\,x)$ with $a, b$ in one part $B$ and $x$ in another: the image of $B$ contains $b \in B$ and $x \notin B$. So the claim fails exactly when $n$ is composite and at least $6$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+refutes: grp.permutations.false-transitive-with-a-3-cycle-contains-an
+references:
+- grp.permutations.alternating-group
+- grp.permutations.primitive-with-a-transposition
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.lagrange
+- grp.permutations.unique-subgroup-of-index-two
+- grp.permutations.block-size-divides-degree
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A_6 has 360 elements, more than the witness has, and consists of the even permutations.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The images of points and of the parts under the named cycles are computed.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The 3-cycle (1 2 4) is even, so it lies in A_6 and not in the witness.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: In degree four the size 4 of the orbit divides the order of a transitive group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In degree four the order 3 of a 3-cycle divides the order of the group.
+- atom: grp.permutations.unique-subgroup-of-index-two
+  capability: apply
+  reason: A subgroup of order 12 in S_4 is A_4.
+- atom: grp.permutations.block-size-divides-degree
+  capability: apply
+  reason: A transitive group of prime degree is primitive.
+- atom: grp.permutations.primitive-with-a-transposition
+  capability: apply
+  reason: A primitive group containing a 3-cycle contains A_n, which settles the prime degrees.
+prerequisite_assessment:
+  assessor: Fable

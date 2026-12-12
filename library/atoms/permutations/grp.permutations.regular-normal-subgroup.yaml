@@ -1,0 +1,52 @@
+id: grp.permutations.regular-normal-subgroup
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (a regular normal subgroup and the point stabiliser).** Let $G$ be a group of permutations of a set $X$, finite or infinite, and let $N$ be a normal subgroup of $G$ that acts regularly on $X$: $N$ is transitive on $X$ and no element of $N$ other than $e$ fixes a point. Fix $x \in X$, write $G_x$ for its stabiliser in $G$, and let
+
+  $$\theta \colon N \to X, \qquad \theta(a) = a(x) .$$
+
+  1. *The stabiliser acts on $N$ as it acts on $X$.* $\theta$ is a bijection with $\theta(e) = x$, and
+  $$\theta(h a h^{-1}) = h(\theta(a)) \qquad \text{for all } h \in G_x,\ a \in N .$$
+  So $\theta$ carries the action of $G_x$ on $N \setminus \lbrace e \rbrace$ by conjugation to its action on $X \setminus \lbrace x \rbrace$.
+  2. *$G$ is $2$-transitive.* Then for any $a, b \in N \setminus \lbrace e \rbrace$ there is $h \in G_x$ with $h a h^{-1} = b$. In particular all elements of $N$ other than $e$ have the same order.
+  3. *$G$ is $3$-transitive.* Then $|N| = 3$, or $a^2 = e$ for every $a \in N$.
+  4. *$G$ is $4$-transitive.* Then $|N| = |X| = 4$.
+
+  Here $G$ is $k$-transitive if $X$ has at least $k$ points and any ordered $k$-tuple of distinct points can be sent to any other by an element of $G$ ([[grp.permutations.k-transitive]]).
+
+  *Consequences.* A $4$-transitive group on more than four points has no regular normal subgroup. For $n \ge 5$ this applies to $S_n$, which is $n$-transitive. In part 3 the second case makes $N$ abelian ([[grp.foundations.exponent-two-abelian]]). When $X$ is finite, part 2 makes $N$ an elementary abelian $p$-group for a prime $p$ ([[grp.products.regular-normal-subgroup-stabiliser-action]], which also states part 1).
+
+  *The bounds are attained.* $A_3$ in $S_3$ has three elements, and the four-group $V$ in $S_4$ has four ([[grp.permutations.eg-regular-normal-subgroups-in-small-degrees]]).
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 727
+  last: 727
+references:
+- grp.permutations.k-transitive
+- grp.foundations.exponent-two-abelian
+- grp.products.regular-normal-subgroup-stabiliser-action
+- grp.permutations.eg-regular-normal-subgroups-in-small-degrees
+requires:
+- atom: grp.permutations.permutation-group
+  capability: read
+  reason: G is a group of permutations of X, and G_x is the stabiliser of a point.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: N is a normal subgroup, so conjugation by G_x maps N to itself.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: N acts regularly, that is, transitively and with trivial point stabilisers.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: Parts 2 to 4 assume that G is 2-, 3- and 4-transitive.
+relations:
+- relation: generalises
+  target: grp.products.regular-normal-subgroup-stabiliser-action
+  reason: Part 1 is the correspondence stated there, and parts 3 and 4 add what 3- and 4-transitivity force; that statement in turn draws the elementary abelian conclusion from part 2 for finite X.
+- relation: illuminates
+  target: grp.pgroups.elementary-abelian
+  reason: A regular normal subgroup of a finite 2-transitive group is elementary abelian, because its non-identity elements are all conjugate under a point stabiliser.
+prerequisite_assessment:
+  assessor: Fable

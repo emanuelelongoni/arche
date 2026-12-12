@@ -1,0 +1,67 @@
+id: grp.permutations.eg-regular-normal-subgroups-in-small-degrees
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example (regular normal subgroups in degrees $3$, $4$ and $5$).** In each case $N$ is a regular normal subgroup of $G$, the base point is $x$, and $\theta(a) = a(x)$ labels the points by the elements of $N$, as in [[grp.permutations.regular-normal-subgroup]]. Conjugates of cycles are computed by [[grp.permutations.conjugation-relabels]].
+
+  **$A_3$ in $S_3$: the case $|N| = 3$ of part 3.** $N = A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ is normal in $S_3$, of index $2$. Its three elements send $1$ to $1, 2, 3$, so it is regular. With $x = 1$: $\theta((1\,2\,3)) = 2$ and $\theta((1\,3\,2)) = 3$. The stabiliser of $1$ is $\lbrace e, (2\,3) \rbrace$, and
+  $$(2\,3)(1\,2\,3)(2\,3)^{-1} = (1\,3\,2),$$
+  which matches $(2\,3) \colon 2 \mapsto 3$. $S_3$ is $3$-transitive on its three points, and $N$ has three elements, none of them of order $2$. So the case $|N| = 3$ in part 3 cannot be left out.
+
+  **$V$ in $A_4$: part 2.** $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ is a normal subgroup of $S_4$ inside $A_4$, and for any two points exactly one of its elements sends the first to the second ([[grp.permutations.klein-four-in-s4]]); so it is a regular normal subgroup of $A_4$ and of $S_4$. With $x = 1$:
+
+  | $a$ | $(1\,2)(3\,4)$ | $(1\,3)(2\,4)$ | $(1\,4)(2\,3)$ |
+  |---|---|---|---|
+  | $\theta(a)$ | $2$ | $3$ | $4$ |
+
+  The stabiliser of $1$ in $A_4$ is $\lbrace e, (2\,3\,4), (2\,4\,3) \rbrace$. Conjugation by $h = (2\,3\,4)$ gives
+  $$(1\,2)(3\,4) \mapsto (1\,3)(2\,4) \mapsto (1\,4)(2\,3) \mapsto (1\,2)(3\,4),$$
+  which is $h \colon 2 \mapsto 3 \mapsto 4 \mapsto 2$ read through $\theta$. This stabiliser is transitive on $\lbrace 2, 3, 4 \rbrace$, so $A_4$ is $2$-transitive ([[grp.permutations.k-transitive-by-stabilisers]]), and the three elements of $V$ other than $e$ are conjugate under it, as part 2 says.
+
+  **$V$ in $S_4$: the bound of part 4 is attained.** $S_4$ is $4$-transitive on four points, since any ordering of the four points is carried to any other by a permutation. $V$ is a regular normal subgroup with $|V| = 4$. The stabiliser of $1$ is the group of all permutations of $\lbrace 2, 3, 4 \rbrace$, and it permutes the three elements of $V$ other than $e$ in all six ways. This is possible only because every permutation of the three elements of $V \setminus \lbrace e \rbrace$ respects products: the product of two of them is the third.
+
+  **Translations modulo $5$: part 2 puts no bound on $|N|$.** Let $F$ be the group of the $20$ maps $\phi_{a,b} \colon i \mapsto ai + b$ of the residues modulo $5$, $a \ne 0$ ([[grp.permutations.eg-subgroup-orders-of-s5]]), and $N = \lbrace \phi_{1,b} \rbrace$ the five translations. $N$ is regular: $\phi_{1,j-i}$ is the only translation sending $i$ to $j$. It is normal:
+  $$\phi_{a,c}\,\phi_{1,b}\,\phi_{a,c}^{-1} = \phi_{1,ab},$$
+  because $\phi_{a,c}^{-1}(i) = a^{-1}(i - c)$ and $a(a^{-1}(i - c) + b) + c = i + ab$. With $x = 0$: $\theta(\phi_{1,b}) = b$, the stabiliser is $F_0 = \lbrace \phi_{a,0} \rbrace$, and conjugation by $\phi_{a,0}$ sends $\phi_{1,b}$ to $\phi_{1,ab}$, which matches $\phi_{a,0} \colon b \mapsto ab$. $F_0$ is transitive on the residues other than $0$, so $F$ is $2$-transitive and the four translations other than $e$ are conjugate under $F_0$. Here $|N| = 5$. $F$ is not $3$-transitive: it has $20$ elements and there are $5 \cdot 4 \cdot 3 = 60$ ordered triples of distinct residues. This agrees with part 3, since $|N| \ne 3$ and $\phi_{1,1}^2 = \phi_{1,2} \ne e$.
+
+  **The rotations of a square: part 1 without $2$-transitivity.** Let $r = (1\,2\,3\,4)$ and $s = (2\,4)$, and let $D = \langle r, s \rangle \le S_4$ be the square group, of order $8$ ([[grp.permutations.false-transitive-with-a-transposition-is-sn.witness]]). $N = \langle r \rangle$ is regular, since $r^k$ sends $1$ to $1 + k$ for $k = 0, 1, 2, 3$, and it is normal in $D$ because $s r s^{-1} = (1\,4\,3\,2) = r^{-1}$. With $x = 1$: $\theta(r) = 2$, $\theta(r^2) = 3$, $\theta(r^3) = 4$, and the stabiliser of $1$ in $D$ is $\lbrace e, s \rbrace$. Conjugation by $s$ exchanges $r$ and $r^3$ and fixes $r^2$, as $s$ exchanges $2$ and $4$ and fixes $3$. $D$ is not $2$-transitive, and $r$ and $r^2$ are not conjugate in $D$: they have orders $4$ and $2$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 761
+  last: 761
+references:
+- grp.permutations.regular-normal-subgroup
+- grp.permutations.conjugation-relabels
+- grp.permutations.klein-four-in-s4
+- grp.permutations.k-transitive-by-stabilisers
+- grp.permutations.eg-subgroup-orders-of-s5
+- grp.permutations.false-transitive-with-a-transposition-is-sn.witness
+requires:
+- atom: grp.permutations.regular-normal-subgroup
+  capability: apply
+  reason: The example checks the four parts of this theorem on five groups.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Each conjugate of a cycle or of a product of cycles is computed by relabelling the entries.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: V is normal in S_4, lies in A_4, and exactly one of its elements sends a given point to another.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A_3 is a normal subgroup of S_3 of index 2.
+- atom: grp.permutations.k-transitive-by-stabilisers
+  capability: apply
+  reason: A transitive group whose point stabiliser is transitive on the other points is 2-transitive.
+- atom: grp.permutations.eg-subgroup-orders-of-s5
+  capability: read
+  reason: Supplies the group of the 20 maps i to ai + b modulo 5 and its composition rule.
+- atom: grp.permutations.false-transitive-with-a-transposition-is-sn.witness
+  capability: read
+  reason: Supplies the square group of order 8 in S_4.
+relations:
+- relation: illuminates
+  target: grp.permutations.regular-normal-subgroup
+  reason: Each of the five groups has a regular normal subgroup, and the correspondence between conjugation and the action on points is computed for it.
+prerequisite_assessment:
+  assessor: Fable

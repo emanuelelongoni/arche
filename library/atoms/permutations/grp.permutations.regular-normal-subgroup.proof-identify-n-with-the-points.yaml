@@ -1,0 +1,91 @@
+id: grp.permutations.regular-normal-subgroup.proof-identify-n-with-the-points
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof of the theorem on a regular normal subgroup: identify $N$ with the points.**
+
+  *Idea.* Because $N$ is regular, each point is $a(x)$ for exactly one $a \in N$. Under this labelling of the points by $N$, an element of $G_x$ moves the points as conjugation moves the labels. Conjugation is an automorphism of $N$, so it respects inverses and products, and a highly transitive $G_x$ leaves no room for that.
+
+  **Part 1.** *$\theta$ is surjective* because $N$ is transitive. *$\theta$ is injective:* if $a(x) = b(x)$ with $a, b \in N$, then $b^{-1}a \in N$ fixes $x$, so $b^{-1}a = e$ ([[grp.actions.regular-action]]). Clearly $\theta(e) = x$. Let $h \in G_x$ and $a \in N$. Then $h a h^{-1} \in N$ because $N$ is normal in $G$ ([[grp.cosets.normal-subgroup]]), and since $h^{-1}(x) = x$,
+
+  $$\theta(h a h^{-1}) = h(a(h^{-1}(x))) = h(a(x)) = h(\theta(a)) .$$
+
+  Since $\theta$ is a bijection and $\theta(e) = x$, it maps $N \setminus \lbrace e \rbrace$ onto $X \setminus \lbrace x \rbrace$. For $h \in G_x$ the map $c_h \colon a \mapsto h a h^{-1}$ is an automorphism of $N$, and the displayed formula says $\theta \circ c_h = h \circ \theta$.
+
+  *The form in which part 1 is used.* Let $a_1, \dots, a_r$ and $b_1, \dots, b_r$ be elements of $N$ and $h \in G_x$ with $h(\theta(a_i)) = \theta(b_i)$ for each $i$. Then $\theta(h a_i h^{-1}) = \theta(b_i)$, so $h a_i h^{-1} = b_i$ for each $i$, because $\theta$ is injective.
+
+  **Part 2.** Let $G$ be $2$-transitive and $a, b \in N \setminus \lbrace e \rbrace$. Then $\theta(a) \ne x$ and $\theta(b) \ne x$, so $(x, \theta(a))$ and $(x, \theta(b))$ are pairs of distinct points, and some $h \in G$ has $h(x) = x$ and $h(\theta(a)) = \theta(b)$. Thus $h \in G_x$ and $h a h^{-1} = b$. Conjugate elements have the same order.
+
+  **Part 3.** Let $G$ be $3$-transitive, so $|N| = |X| \ge 3$. Suppose $|N| \ne 3$, so $|N| \ge 4$, and suppose some $a \in N$ has $a^2 \ne e$. Then $e, a, a^{-1}$ are three different elements, and there is $c \in N$ different from all of them. The points $x, \theta(a), \theta(a^{-1})$ are distinct, and so are $x, \theta(a), \theta(c)$. By $3$-transitivity some $h \in G$ has
+
+  $$h(x) = x, \qquad h(\theta(a)) = \theta(a), \qquad h(\theta(a^{-1})) = \theta(c) .$$
+
+  So $h \in G_x$, $h a h^{-1} = a$ and $h a^{-1} h^{-1} = c$. But $h a^{-1} h^{-1} = (h a h^{-1})^{-1} = a^{-1} \ne c$, a contradiction. Hence $a^2 = e$ for every $a \in N$.
+
+  **Part 4.** Let $G$ be $4$-transitive, so $|N| = |X| \ge 4$. Dropping the last entries of $4$-tuples shows that $G$ is $3$-transitive: two triples of distinct points extend to quadruples of distinct points because $|X| \ge 4$. By part 3, and since $|N| \ne 3$, every $a \in N$ has $a^2 = e$. Suppose $|N| \ge 5$. Take $a \ne b$ in $N \setminus \lbrace e \rbrace$. Then $ab \ne e$, since $ab = e$ would give $b = a^{-1} = a$; and $ab \ne a$, $ab \ne b$ because $a, b \ne e$. So $e, a, b, ab$ are four different elements, and there is $c \in N$ different from all of them. By $4$-transitivity some $h \in G$ has
+
+  $$h(x) = x, \qquad h(\theta(a)) = \theta(a), \qquad h(\theta(b)) = \theta(b), \qquad h(\theta(ab)) = \theta(c) .$$
+
+  So $h \in G_x$, $h a h^{-1} = a$, $h b h^{-1} = b$ and $h (ab) h^{-1} = c$. But $h (ab) h^{-1} = (h a h^{-1})(h b h^{-1}) = ab \ne c$, a contradiction. Hence $|N| \le 4$, and so $|N| = |X| = 4$. $\blacksquare$
+
+  *What each part uses.* Part 2 uses only that conjugation by $h$ maps $N$ to itself. Part 3 uses that it respects inverses, and part 4 that it respects products. The element $h$ of part 3 exists as soon as $G_x$ is $2$-transitive on the other points, and that of part 4 as soon as $G_x$ is $3$-transitive on them ([[grp.permutations.k-transitive-by-stabilisers]]).
+
+  *Part 1 elsewhere.* Part 1 is also proved in [[grp.products.regular-normal-subgroup-stabiliser-action.proof-identify-points-with-the-regular-subgroup]], which continues from part 2 to show that a finite $N$ is elementary abelian.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 735
+  last: 735
+proves: grp.permutations.regular-normal-subgroup
+scope_review: reconciled
+references:
+- grp.actions.regular-action
+- grp.cosets.normal-subgroup
+- grp.permutations.k-transitive-by-stabilisers
+- grp.products.regular-normal-subgroup-stabiliser-action.proof-identify-points-with-the-regular-subgroup
+requires:
+- atom: grp.actions.regular-action
+  capability: apply
+  reason: Transitivity of N makes the map a to a(x) surjective, and triviality of the stabilisers in N makes it injective.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conjugation by an element of G_x maps N to itself.
+- atom: grp.permutations.k-transitive
+  capability: apply
+  reason: The definition supplies an element of G fixing x and moving the chosen points as required.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by h respects products and inverses in N.
+steps:
+- id: orbit-map
+  inputs:
+  - N is regular
+  output: θ(a) = a(x) is a bijection from N to X with θ(e) = x
+- id: equivariance
+  inputs:
+  - N is normal in G
+  output: θ(h a h⁻¹) = h(θ(a)) for h in G_x, so h a_i h⁻¹ = b_i whenever h(θ(a_i)) = θ(b_i)
+  after:
+  - orbit-map
+- id: two-transitive
+  inputs:
+  - G is 2-transitive
+  output: any two non-identity elements of N are conjugate by an element of G_x
+  after:
+  - equivariance
+- id: three-transitive
+  inputs:
+  - G is 3-transitive
+  - conjugation respects inverses
+  output: N has three elements or every element of N squares to e
+  after:
+  - equivariance
+- id: four-transitive
+  inputs:
+  - G is 4-transitive
+  - conjugation respects products
+  output: N has four elements
+  after:
+  - three-transitive
+prerequisite_assessment:
+  assessor: Fable

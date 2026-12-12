@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof that the matrices commuting with a matrix without eigenvalue form a field: the determinant of $\alpha I + \beta g$ is a quadratic form with no zero.**
+  **Proof that the matrices commuting with a matrix without eigenvalue form a field: the determinant of $\alpha I + \beta g$ is a quadratic form with no zero other than $(0, 0)$.**
 
   *Idea.* The set $K$ of matrices $\alpha I + \beta g$ is closed under multiplication, because $g^2$ is again a combination of $g$ and $I$. What makes $K$ a field is that each of its non-zero elements is invertible, and this is where the hypothesis enters: $\det(\alpha I + \beta g)$ is, up to the factor $\beta^2$, a value of the characteristic polynomial of $g$, and that polynomial has no root. Everything else follows from $K$ being a field: its non-zero elements are the centraliser of $g$, and over $\mathbb{F}_q$ they form a cyclic group of order $q^2 - 1$ that moves every non-zero vector to every other.
 
@@ -48,7 +48,7 @@ body: |-
 
   **Step 8 (such a matrix exists over every $\mathbb{F}_q$).** Count the monic quadratic polynomials $x^2 - sx + \delta$ over $\mathbb{F}_q$: there are $q^2$, one for each pair $(s, \delta)$. One that has a root $a \in \mathbb{F}_q$ equals $(x - a)(x - b)$ with $b = s - a$ (the sum of the roots is $a + b = s$, and $ab = sa - a^2 = \delta$ because $a^2 - sa + \delta = 0$), so it is determined by the set $\lbrace a, b \rbrace$ of its roots, a set of one or two elements of $\mathbb{F}_q$. There are $q$ sets of one element and $\tfrac{1}{2}q(q - 1)$ of two, in all $\tfrac{1}{2}q(q + 1)$. Since $q > 1$, $\tfrac{1}{2}q(q+1) < q^2$. So some $x^2 - sx + \delta$ has no root in $\mathbb{F}_q$. The matrix $\begin{pmatrix} 0 & -\delta \\ 1 & s \end{pmatrix}$ has trace $s$ and determinant $\delta$, so this polynomial is its characteristic polynomial, and it lies in $GL_2(\mathbb{F}_q)$ by Step 1. This is part 4. $\blacksquare$
 
-  *Where the hypothesis was used.* "No root in $F$" is used in Step 1 and, decisively, in Step 3, to show that $\det(\alpha I + \beta g) \ne 0$ for $(\alpha, \beta) \ne (0, 0)$; Steps 4 to 7 use it only through Step 3. Without it Step 3 fails: when $g$ is not scalar and $\chi_g$ has a root $\rho$, the matrix $g - \rho I$ is a non-zero element of $K$ with determinant $N(-\rho, 1) = \chi_g(\rho) = 0$, and $K$ is not a field. Finiteness of $F$ is used in Steps 6, 7 and 8 only.
+  *Where the hypothesis was used.* "No root in $F$" is used in Step 1 and, decisively, in Step 3, to show that $\det(\alpha I + \beta g) \ne 0$ for $(\alpha, \beta) \ne (0, 0)$; Steps 4 to 7 use it only through Steps 1 and 3 (Step 5 needs that $g$ is not scalar, and Step 6 that different pairs give different matrices). Without it Step 3 fails: when $g$ is not scalar and $\chi_g$ has a root $\rho$, the matrix $g - \rho I$ is a non-zero element of $K$ with determinant $N(-\rho, 1) = \chi_g(\rho) = 0$, and $K$ is not a field. Finiteness of $F$ is used in Steps 6, 7 and 8 only.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 489
@@ -122,6 +122,6 @@ steps:
 prerequisite_assessment:
   assessor: Fable
 lean:
-  path: lean/Arche/Lessons/Linear/ConjugacyInGL2.lean
-  declaration: Arche.Lessons.Linear.ConjugacyInGL2.nonsplitCommute
-  scope: Under the no-root hypothesis over an arbitrary field, proves part 2 in the form that a matrix commutes with g exactly when it is alpha I + beta g, by comparing entries and not through the normal form. The companion declaration nonsplitDeterminant proves that alpha I + beta g has non-zero determinant unless alpha = beta = 0. Closure of K under products, cyclicity, regularity and existence over a finite field are not formalised.
+  path: lean/Arche/Lessons/Linear/NonsplitTorus.lean
+  declaration: Arche.Lessons.Linear.NonsplitTorus.nonsplitTorus
+  scope: 'For a 2 by 2 matrix g over any field with t² − (tr g) t + det g ≠ 0 for all t, by the steps of the atom in order. Step invertible-not-scalar is invertibleNotScalar (the roots 0 and a are exhibited) with pairInjective, coordinates and dimension. Step closed is product (the displayed product formula, from g² = s g − δ I), the subalgebra K and comm. Step determinant-form, the core step, is determinantForm: the cases β = 0 and β ≠ 0 with the factorisation β² χ_g(−α/β). Step inverse is inverseInK, inverseFormula and fieldK (K is a field). Step centraliser is centraliser, unitCriterion and unitsEquiv (the units of K are the centraliser of g in GL₂). Step cyclic is cyclic: |K| = q², the centraliser has q² − 1 elements and is cyclic, by Mathlib''s cyclicity of the units of a finite field for the quoted grp.abelian.finite-subgroup-of-field-cyclic. Step regular is fixed, vectorCount and regular: trivial stabilisers by the k − I argument, then Mathlib''s MulAction.orbitProdStabilizerEquivGroup for the quoted orbit count and the count q² − 1 of non-zero vectors. Step existence is rootRange, rootCount and existence: exactly q(q + 1)/2 monic quadratics have a root, fewer than q². The final declaration nonsplitTorus assembles parts 1 to 3 (structure Torus) and part 4. Quoted results proved in the file by other means: the trace-determinant identity (traceDet) and parts 2 and 3 of grp.zoo.two-by-two-normal-form (normalForm, by comparing entries, and detPair). No step is left out.'

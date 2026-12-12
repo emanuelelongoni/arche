@@ -13,7 +13,7 @@ body: |-
 
   $$\det(AB) = \det A \,\det B, \qquad A \operatorname{adj}(A) = \operatorname{adj}(A)\, A = (\det A)\, I .$$
 
-  These are theorems of linear algebra and are not proved here. They hold over every commutative ring and not only over a field, because each of them says that certain polynomials with integer coefficients in the entries of the matrices are equal. The second is the expansion of a determinant along a row or a column: the diagonal entries of $A \operatorname{adj}(A)$ are expansions of $\det A$, and the other entries are expansions of the determinant of a matrix with two equal rows, which is $0$.
+  These are theorems of linear algebra and are not proved here. They hold over every commutative ring and not only over a field, because each of them says that certain polynomials with integer coefficients in the entries of the matrices are equal. Such an equality holds with the entries taken as independent variables, and it is preserved when elements of any commutative ring are substituted for the variables. The second is the expansion of a determinant along a row or a column: the diagonal entries of $A \operatorname{adj}(A)$ are expansions of $\det A$, and the other entries are expansions of the determinant of a matrix with two equal rows, which is $0$.
 
   **Step 2 (from 1 to 2: an invertible matrix has a unit determinant).** Suppose $AB = I$ for some $B \in M_n(R)$. Taking determinants and using the first identity,
 
@@ -72,3 +72,7 @@ steps:
   - adjugate-inverse
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/GeneralLinearOverRing.lean
+  declaration: Arche.Lessons.Linear.GeneralLinearOverRing.invertWithAdjugate
+  scope: For square matrices over a commutative ring indexed by any finite type, by the steps of the atom in order. Step quoted-identities is identities, which quotes Mathlib's Matrix.det_mul, Matrix.mul_adjugate and Matrix.adjugate_mul. Step unit-determinant is detUnit, which takes determinants in AB = 1. Step adjugate-inverse, the core step, is adjugateInverse, which forms B = u⁻¹ adj(A), checks AB = 1 and BA = 1 from the two adjugate identities, and proves that every left inverse equals B by C = C(AB) = (CA)B. Step group is the final declaration invertWithAdjugate, which assembles the equivalence and builds the determinant homomorphism on the units of the matrix monoid; Mathlib's units stand for the quoted grp.foundations.units-of-a-monoid. Mathlib's determinant criterion for units and its matrix inverse are not used. No step is left out. The remarks on fields and on the integers are outside the declaration.

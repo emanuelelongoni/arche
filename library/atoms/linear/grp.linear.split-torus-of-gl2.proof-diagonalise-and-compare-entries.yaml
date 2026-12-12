@@ -15,6 +15,8 @@ body: |-
 
   $$P^{-1} g P = d, \qquad g = P d P^{-1} .$$
 
+  In particular $d$ is invertible, as a product of the invertible matrices $P^{-1}$, $g$ and $P$; so $d \in GL_2(F)$ and its centraliser in $GL_2(F)$ makes sense.
+
   **Step 3 (the core step: a matrix commuting with $d$ is diagonal).** Let $x = \begin{pmatrix} x_{11} & x_{12} \\ x_{21} & x_{22} \end{pmatrix}$ be any $2 \times 2$ matrix over $F$. Multiplying by $d$ on the right multiplies the first column by $a$ and the second by $b$; multiplying by $d$ on the left multiplies the first row by $a$ and the second by $b$:
 
   $$xd = \begin{pmatrix} a x_{11} & b x_{12} \\ a x_{21} & b x_{22} \end{pmatrix}, \qquad dx = \begin{pmatrix} a x_{11} & a x_{12} \\ b x_{21} & b x_{22} \end{pmatrix} .$$
@@ -33,7 +35,7 @@ body: |-
 
   **Step 6 (the isomorphism type and the order).** Diagonal matrices multiply entry by entry, $\operatorname{diag}(t_1, t_2) \operatorname{diag}(t_1', t_2') = \operatorname{diag}(t_1 t_1', t_2 t_2')$, and $\operatorname{diag}(t_1, t_2)$ is invertible exactly when $t_1 t_2 \ne 0$. So $\operatorname{diag}(t_1, t_2) \mapsto (t_1, t_2)$ is an isomorphism from $T_2(F)$ to $F^\ast \times F^\ast$. Conjugation by $P$ is an isomorphism from $T_2(F)$ to $P\,T_2(F)\,P^{-1}$. Hence $C(g) \cong F^\ast \times F^\ast$. If $F = \mathbb{F}_q$, then $F^\ast$ has $q - 1$ elements and $|C(g)| = (q - 1)^2$. $\blacksquare$
 
-  *Where the hypotheses were used.* $a \ne b$ is used twice: in Step 1, to make $v$ and $w$ independent, and in Step 3, to cancel $a - b$. That $F$ is a field is used for that cancellation. Finiteness is used only for the order in Step 6.
+  *Where the hypotheses were used.* $a \ne b$ is used twice: in Step 1, to make $v$ and $w$ independent, and in Step 3, to cancel $a - b$. That $F$ is a field is used for that cancellation. That $g$ is invertible is used in Step 2, to place $d$ in $GL_2(F)$. Finiteness is used only for the order in Step 6.
 
   *Agreement with the general count.* Here $\chi_g$ has two roots in $F$, and for $F = \mathbb{F}_q$ the order $(q-1)^2$ is the case $r = 2$ of [[grp.linear.centraliser-orders-in-gl2]].
 source:
@@ -45,6 +47,7 @@ scope_review: reconciled
 references:
 - grp.cosets.centraliser-of-conjugate
 - grp.linear.centraliser-orders-in-gl2
+- grp.linear.triangular-and-diagonal-groups
 requires:
 - atom: grp.cosets.centraliser-of-conjugate
   capability: apply
@@ -78,3 +81,7 @@ steps:
   - transport
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/SplitTorus.lean
+  declaration: Arche.Lessons.Linear.SplitTorus.splitTorus
+  scope: 'For g in GL₂(F) over any field, a ≠ b, and non-zero vectors v, w with g v = a v and g w = b w, by the steps of the atom in order. Step basis is basis: v is not a multiple of w by applying g, then the two coefficients of a linear relation vanish, so the matrix with columns v, w is a unit. Step diagonalise is byColumns and diagonalise (g P = P d by columns). Step centraliser-of-diagonal, the core step, is diagonalCentraliser, which uses the entry comparison ConjugacyInGL2.commuteWithDistinctDiagonal and memDiag. Step transport is transport, which applies the repository certificate Arche.Lessons.Cosets.Statements.CentraliserOfConjugate.centraliserOfConjugate of the quoted grp.cosets.centraliser-of-conjugate. Step eigenvectors is eigenvectors, both directions by column comparison. Step product-and-order is diagPair and productAndOrder: the isomorphism with Fˣ × Fˣ through the diagonal entries and conjugation by P, and the order (q − 1)² over a finite field. The final declaration splitTorus assembles them. No step is left out and no quoted result was reproved.'

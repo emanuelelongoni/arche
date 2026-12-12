@@ -1,0 +1,116 @@
+id: grp.products.d4-d4-is-q8-q8.proof-regroup-the-generators
+kind: proof
+cluster: products
+status: draft
+body: |-
+  *Idea.* Inside $D_4 \circ D_4$ replace each reflection by its product with the quarter turn of the other factor. The elements $r_1$ and $s_1 r_2$ then satisfy the relations of $Q_8$, so do $r_2$ and $s_2 r_1$, and the two pairs commute with each other. This gives a homomorphism from $Q_8 \times Q_8$ onto $D_4 \circ D_4$, and counting shows that its kernel is the subgroup by which $Q_8 \circ Q_8$ is formed.
+
+  *Notation.* Let $P = D_4 \circ D_4$ and let $\pi : D_4 \times D_4 \to P$, $\pi(g, h) = \overline{(g, h)}$, be the quotient map; its kernel is $N = \lbrace (e, e), (r^2, r^2) \rbrace$, so $\pi(g, h) = \pi(g', h')$ exactly when $(g', h')$ is $(g, h)$ or $(r^2 g, r^2 h)$ ([[grp.cosets.quotient-group]]). The orders are $|P| = 64 / 2 = 32$ and $|Q_8 \circ Q_8| = 64/2 = 32$. Since $(r^2, e) = (e, r^2)(r^2, r^2)$, the element
+
+  $$z = \pi(r^2, e) = \pi(e, r^2)$$
+
+  is well defined; $z^2 = \pi(r^4, e) = e$. In $D_4$ we use $r^4 = e$, $s^2 = e$ and $s r s^{-1} = r^{-1}$ ([[grp.zoo.d4]]). The last gives $sr = r^{-1} s$ and $rs = r^2 \cdot r^{-1} s = r^2 \cdot sr$, hence also $sr = r^2 \cdot rs$.
+
+  *Step 1: four elements and their relations.* Put
+
+  $$u_1 = \pi(r, e), \qquad v_1 = \pi(s, r), \qquad u_2 = \pi(e, r), \qquad v_2 = \pi(r, s) .$$
+
+  Then
+
+  - $u_1^2 = \pi(r^2, e) = z$ and $u_1^4 = z^2 = e$;
+  - $v_1^2 = \pi(s^2, r^2) = \pi(e, r^2) = z$;
+  - $v_1 u_1 v_1^{-1} = \pi(s r s^{-1},\ r e r^{-1}) = \pi(r^{-1}, e) = u_1^{-1}$.
+
+  Exchanging the two coordinates gives $u_2^2 = z$, $u_2^4 = e$, $v_2^2 = \pi(r^2, s^2) = z$ and $v_2 u_2 v_2^{-1} = \pi(r e r^{-1},\ s r s^{-1}) = u_2^{-1}$.
+
+  *Step 2: the two pairs commute.*
+
+  - $u_1 u_2 = \pi(r, r) = u_2 u_1$.
+  - $u_1 v_2 = \pi(r^2, s) = v_2 u_1$.
+  - $v_1 u_2 = \pi(s, r^2) = u_2 v_1$.
+  - $v_1 v_2 = \pi(sr, rs)$ and $v_2 v_1 = \pi(rs, sr)$. Since $sr = r^2 \cdot rs$ and $rs = r^2 \cdot sr$, we get $(sr, rs) = (r^2, r^2)(rs, sr)$, so $v_1 v_2 = v_2 v_1$.
+
+  This is the one place where the amalgamation is used for commuting: in $D_4 \times D_4$ the elements $(s, r)$ and $(r, s)$ do not commute.
+
+  *Step 3: two homomorphisms from $Q_8$.* By part 3 of [[grp.zoo.q8-generators]], $Q_8$ has the presentation $\langle a, b \mid a^4 = e,\ a^2 = b^2,\ b a b^{-1} = a^{-1} \rangle$ with $a \mapsto A$, $b \mapsto B$. By part 1 of [[grp.free.von-dyck]] and Step 1 there are homomorphisms
+
+  $$\alpha, \beta : Q_8 \to P, \qquad \alpha(A) = u_1,\ \alpha(B) = v_1, \qquad \beta(A) = u_2,\ \beta(B) = v_2 .$$
+
+  The image of $\alpha$ is $\langle u_1, v_1 \rangle$ and the image of $\beta$ is $\langle u_2, v_2 \rangle$. The elements of $P$ that commute with both $u_2$ and $v_2$ form a subgroup, an intersection of two centralisers ([[grp.cosets.centraliser-is-subgroup]]); it contains $u_1$ and $v_1$ by Step 2, so it contains $\langle u_1, v_1 \rangle$. Fix $x \in \langle u_1, v_1 \rangle$. The centraliser of $x$ is a subgroup containing $u_2$ and $v_2$, so it contains $\langle u_2, v_2 \rangle$. Hence every element of the image of $\alpha$ commutes with every element of the image of $\beta$.
+
+  *Step 4: the homomorphism from $Q_8 \times Q_8$.* By part 2 of [[grp.products.homs-out-of-product]],
+
+  $$\Phi : Q_8 \times Q_8 \to P, \qquad \Phi(x, y) = \alpha(x)\, \beta(y)$$
+
+  is a homomorphism. Its image is a subgroup containing $u_1$, $u_2$,
+
+  $$v_1 u_2^{-1} = \pi(s, r)\, \pi(e, r^{-1}) = \pi(s, e) \qquad\text{and}\qquad v_2 u_1^{-1} = \pi(r, s)\, \pi(r^{-1}, e) = \pi(e, s) .$$
+
+  The elements $(r, e)$, $(s, e)$, $(e, r)$, $(e, s)$ generate $D_4 \times D_4$ and $\pi$ is onto, so their images generate $P$. Thus $\Phi$ is onto.
+
+  *Step 5: the kernel.* By [[grp.homs.first-isomorphism]], $(Q_8 \times Q_8)/\ker \Phi \cong P$, so $|\ker \Phi| = 64 / 32 = 2$. Now $-I = A^2$ ([[grp.zoo.q8-multiplication]]), so $\alpha(-I) = u_1^2 = z$ and $\beta(-I) = u_2^2 = z$, and
+
+  $$\Phi(-I, -I) = z \cdot z = e .$$
+
+  So $\ker \Phi$ contains the two elements $(I, I)$ and $(-I, -I)$, and having order $2$ it is $\lbrace (I, I), (-I, -I) \rbrace$. Therefore
+
+  $$Q_8 \circ Q_8 = (Q_8 \times Q_8)/\lbrace (I, I), (-I, -I) \rbrace \cong P = D_4 \circ D_4 ,$$
+
+  by the isomorphism $\overline{(x, y)} \mapsto \alpha(x) \beta(y)$. It sends $\overline{(A, I)}, \overline{(B, I)}, \overline{(I, A)}, \overline{(I, B)}$ to $u_1, v_1, u_2, v_2$, which are the four values in the statement. $\blacksquare$
+
+  *What the proof does not need.* It never shows that $\langle u_1, v_1 \rangle$ is a quaternion group. That follows afterwards: $\ker \alpha \times \lbrace I \rbrace$ lies in $\ker \Phi$ and does not contain $(-I, -I)$, so $\alpha$ is injective, and likewise $\beta$. So $D_4 \circ D_4$ is at once the internal central product of two dihedral subgroups, $\pi(D_4 \times e)$ and $\pi(e \times D_4)$, and of two quaternion subgroups, $\langle u_1, v_1 \rangle$ and $\langle u_2, v_2 \rangle$.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 677
+  last: 677
+proves: grp.products.d4-d4-is-q8-q8
+scope_review: reconciled
+references:
+- grp.cosets.centraliser-is-subgroup
+- grp.cosets.quotient-group
+- grp.free.von-dyck
+- grp.homs.first-isomorphism
+- grp.products.homs-out-of-product
+- grp.zoo.d4
+- grp.zoo.q8-generators
+- grp.zoo.q8-multiplication
+- tech.choose-better-generators
+- tech.compare-sizes-to-force-equality
+- tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.pgroups.central-product
+  capability: apply
+  reason: Both groups are quotients of a direct product by the subgroup that identifies the two centres, and the proof computes in that quotient.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Gives the order of each quotient and the criterion for two pairs to have the same coset.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: Supplies the relations of r and s used in Steps 1 and 2.
+- atom: grp.zoo.q8-generators
+  capability: apply
+  reason: Its presentation of the quaternion group is what the two homomorphisms are defined from.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: A homomorphism out of a presented group exists once the images of the generators satisfy the relators.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: apply
+  reason: Passes from commuting generators to elementwise commuting subgroups in Step 3.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: Two homomorphisms with elementwise commuting images multiply to a homomorphism from the direct product.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Gives the order of the kernel from surjectivity and then the isomorphism of the quotient with the target.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: Supplies that the square of A is the central element -I.
+prerequisite_assessment:
+  assessor: Fable
+techniques:
+- atom: tech.choose-better-generators
+  citation: Step 1 swaps each reflection for its product with the quarter turn of the other factor ([[tech.choose-better-generators]]), which turns the dihedral relations into the quaternion ones.
+- atom: tech.define-on-generators-and-check-relations
+  citation: Step 3 defines the two homomorphisms from the quaternion group by checking its three relations on the images ([[tech.define-on-generators-and-check-relations]]).
+- atom: tech.compare-sizes-to-force-equality
+  citation: Step 5 finds the kernel by its order and one element in it ([[tech.compare-sizes-to-force-equality]]) instead of solving for it.

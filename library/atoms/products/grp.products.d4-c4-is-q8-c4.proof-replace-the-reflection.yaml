@@ -1,0 +1,106 @@
+id: grp.products.d4-c4-is-q8-c4.proof-replace-the-reflection
+kind: proof
+cluster: products
+status: draft
+body: |-
+  *Idea.* In $D_4 \circ C_4$ multiply the reflection $s$ by the central element $c$. The product still inverts $r$, and its square is $c^2 = r^2$, so $r$ and $sc$ satisfy the relations of $Q_8$. This gives a homomorphism from $Q_8 \times C_4$ onto $D_4 \circ C_4$, whose kernel is found by counting.
+
+  *Notation.* Let $P = D_4 \circ C_4$ and $\pi : D_4 \times C_4 \to P$ the quotient map, with kernel $\lbrace (e, e), (r^2, c^2) \rbrace$. The orders are $|P| = 32/2 = 16$ and $|Q_8 \circ C_4| = 32/2 = 16$ ([[grp.cosets.quotient-group]]). Since $(r^2, e) = (e, c^2)(r^2, c^2)$, the element $z = \pi(r^2, e) = \pi(e, c^2)$ is well defined, and $z^2 = \pi(r^4, e) = e$. Put
+
+  $$u = \pi(r, e), \qquad t = \pi(s, c), \qquad w = \pi(e, c) .$$
+
+  *Part 1, step 1: relations.* Using $r^4 = e$, $s^2 = e$, $s r s^{-1} = r^{-1}$ ([[grp.zoo.d4]]):
+
+  - $u^2 = \pi(r^2, e) = z$ and $u^4 = e$;
+  - $t^2 = \pi(s^2, c^2) = \pi(e, c^2) = z$;
+  - $t u t^{-1} = \pi(s r s^{-1},\ c e c^{-1}) = \pi(r^{-1}, e) = u^{-1}$;
+  - $w^4 = \pi(e, c^4) = e$, and $w$ commutes with every element of $P$, because $(e, c)$ is central in $D_4 \times C_4$ and $\pi$ is onto.
+
+  *Step 2: the homomorphism.* By part 3 of [[grp.zoo.q8-generators]] and part 1 of [[grp.free.von-dyck]], the first three relations give a homomorphism $\alpha : Q_8 \to P$ with $\alpha(A) = u$ and $\alpha(B) = t$. By part 2 of [[grp.homs.homs-from-cyclic]], $w^4 = e$ gives a homomorphism $\beta : C_4 \to P$ with $\beta(c^k) = w^k$. The image of $\beta$ consists of powers of the central element $w$, so it commutes elementwise with the image of $\alpha$. By part 2 of [[grp.products.homs-out-of-product]],
+
+  $$\Psi : Q_8 \times C_4 \to P, \qquad \Psi(x, c^k) = \alpha(x)\, w^k$$
+
+  is a homomorphism. Its image contains $u$, $w$ and $t w^{-1} = \pi(s, c)\,\pi(e, c^{-1}) = \pi(s, e)$. The elements $(r, e)$, $(s, e)$, $(e, c)$ generate $D_4 \times C_4$ and $\pi$ is onto, so $\Psi$ is onto.
+
+  *Step 3: the kernel.* By [[grp.homs.first-isomorphism]], $|\ker \Psi| = 32/16 = 2$. Since $-I = A^2$ ([[grp.zoo.q8-multiplication]]),
+
+  $$\Psi(-I, c^2) = \alpha(A)^2\, w^2 = u^2\, \pi(e, c^2) = z \cdot z = e .$$
+
+  So $\ker \Psi = \lbrace (I, e), (-I, c^2) \rbrace$, and $Q_8 \circ C_4 = (Q_8 \times C_4)/\ker \Psi \cong P$ by $\overline{(x, c^k)} \mapsto \alpha(x) w^k$. This isomorphism sends $\overline{(A, e)}, \overline{(B, e)}, \overline{(I, c)}$ to $u, t, w$, the three values in the statement.
+
+  *A by-product.* The subgroup $\ker \alpha \times \lbrace e \rbrace$ lies in $\ker \Psi$ and does not contain $(-I, c^2)$, so $\alpha$ is injective: $\langle u, t \rangle$ is a quaternion subgroup of $P$. Thus $P$ is the internal central product of $\langle w \rangle$ with the dihedral subgroup $\pi(D_4 \times e) = \langle u, \pi(s, e) \rangle$, and also with the quaternion subgroup $\langle u, t \rangle$.
+
+  *Part 2.* Count in $P = D_4 \circ C_4$. Each element is $\pi(g, c^k)$ for exactly two pairs with $g \in D_4$ and $k$ modulo $4$, namely $(g, c^k)$ and $(r^2 g, c^{k+2})$. Its square $\pi(g^2, c^{2k})$ is the identity exactly when $(g^2, c^{2k})$ is $(e, e)$ or $(r^2, c^2)$:
+
+  - $k$ even and $g^2 = e$: two values of $k$ and six of $g$, so $12$ pairs;
+  - $k$ odd and $g^2 = r^2$: two values of $k$ and the two elements $g = r, r^3$, so $4$ pairs
+
+  ([[grp.zoo.d4-elements-and-classes]], part 1). The $16$ pairs give $8$ elements with square $e$: the identity and $7$ elements of order $2$. Every element has $\pi(g, c^k)^4 = \pi(g^4, c^{4k}) = e$, so the other $8$ elements have order $4$. The isomorphic group $Q_8 \circ C_4$ has the same numbers ([[grp.homs.isomorphism-invariants]], part 2). $\blacksquare$
+
+  *A check on part 2.* Counting directly in $Q_8 \circ C_4$: $k$ even and $x^2 = I$ gives $2 \cdot 2 = 4$ pairs, $k$ odd and $x^2 = -I$ gives $2 \cdot 6 = 12$, again $16$ pairs and $8$ elements.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 671
+  last: 671
+proves: grp.products.d4-c4-is-q8-c4
+scope_review: reconciled
+references:
+- grp.cosets.quotient-group
+- grp.free.von-dyck
+- grp.homs.first-isomorphism
+- grp.homs.homs-from-cyclic
+- grp.homs.isomorphism-invariants
+- grp.products.homs-out-of-product
+- grp.zoo.d4
+- grp.zoo.d4-elements-and-classes
+- grp.zoo.q8-generators
+- grp.zoo.q8-multiplication
+- tech.choose-better-generators
+- tech.compare-sizes-to-force-equality
+- tech.count-elements-by-order
+- tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.pgroups.central-product
+  capability: apply
+  reason: Both groups are quotients of a direct product by the subgroup that identifies two central subgroups of order 2, and the proof computes in that quotient.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Gives the order of each quotient and which pairs have the same coset.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: Supplies the relations of r and s.
+- atom: grp.zoo.q8-generators
+  capability: apply
+  reason: Its presentation of the quaternion group is what the homomorphism from Q_8 is defined from.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: A homomorphism out of a presented group exists once the images of the generators satisfy the relators.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: A cyclic group of order 4 maps to any element whose fourth power is the identity.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: Two homomorphisms with elementwise commuting images multiply to a homomorphism from the direct product.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Gives the order of the kernel from surjectivity and then the isomorphism.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: Supplies that the square of A is -I, and the squares used in the check on part 2.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: Gives which elements of D_4 have square e and which have square r^2, for the count of part 2.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Carries the numbers of elements of each order across the isomorphism.
+prerequisite_assessment:
+  assessor: Fable
+techniques:
+- atom: tech.choose-better-generators
+  citation: Step 1 swaps the reflection s for sc ([[tech.choose-better-generators]]), which keeps the action on r and changes the square from e to the central element.
+- atom: tech.define-on-generators-and-check-relations
+  citation: Step 2 defines the homomorphism from the quaternion group by checking its relations on u and t ([[tech.define-on-generators-and-check-relations]]).
+- atom: tech.compare-sizes-to-force-equality
+  citation: Step 3 finds the kernel from its order and one element ([[tech.compare-sizes-to-force-equality]]).
+- atom: tech.count-elements-by-order
+  citation: Part 2 counts the solutions of x^2 = e on pairs and halves ([[tech.count-elements-by-order]]).

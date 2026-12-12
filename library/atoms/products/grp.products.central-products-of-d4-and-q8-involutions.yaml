@@ -1,0 +1,49 @@
+id: grp.products.central-products-of-d4-and-q8-involutions
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (involutions in the central products of $D_4$ and $Q_8$).** Let $D_4 = \langle r, s \rangle$ ([[grp.zoo.d4]]) with centre $\lbrace e, r^2 \rbrace$ and $Q_8 = \lbrace \pm I, \pm A, \pm B, \pm C \rbrace$ ([[grp.zoo.q8]]) with centre $\lbrace I, -I \rbrace$. For $G$ and $H$ each equal to $D_4$ or $Q_8$, with central elements $z_G$ and $z_H$ of order $2$, let
+
+  $$G \circ H = (G \times H)/\lbrace (e, e),\ (z_G, z_H) \rbrace$$
+
+  be the central product with the centres amalgamated ([[grp.pgroups.central-product]]). Each of these groups has order $32$, and every element $x$ of it satisfies $x^4 = e$. The numbers of elements are:
+
+  | group | with $x^2 = e$ | of order $2$ | of order $4$ |
+  |---|---|---|---|
+  | $D_4 \circ D_4$ | $20$ | $19$ | $12$ |
+  | $D_4 \circ Q_8$ | $12$ | $11$ | $20$ |
+  | $Q_8 \circ Q_8$ | $20$ | $19$ | $12$ |
+
+  Consequently $D_4 \circ Q_8$ is isomorphic neither to $D_4 \circ D_4$ nor to $Q_8 \circ Q_8$.
+
+  The equal rows for $D_4 \circ D_4$ and $Q_8 \circ Q_8$ do not by themselves show that these two groups are isomorphic, since non-isomorphic groups can have the same number of elements of each order ([[grp.classification.false-order-statistics-complete]]). They are isomorphic, by [[grp.products.d4-d4-is-q8-q8]].
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 671
+  last: 671
+references:
+- grp.classification.false-order-statistics-complete
+- grp.pgroups.central-product
+- grp.products.d4-d4-is-q8-q8
+- grp.zoo.d4
+- grp.zoo.q8
+requires:
+- atom: grp.pgroups.central-product
+  capability: read
+  reason: The three groups are external central products along the centres of their factors.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Names the dihedral group of order 8 and its central element.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Names the quaternion group and its central element.
+prerequisite_assessment:
+  assessor: Fable
+relations:
+- relation: specialises
+  target: grp.pgroups.extraspecial-models-distinct
+  reason: These are the counts 2^(2n) + 2^n - 1 and 2^(2n) - 2^n - 1 of that statement for n = 2, proved here without the classification of extraspecial groups.
+- relation: same-idea-as
+  target: grp.pgroups.pair-gluing-two-groups-of-order-8
+  reason: That comparison carries out the same count of pairs with matching squares as a motivating computation.

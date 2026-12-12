@@ -1,0 +1,45 @@
+id: grp.products.d4-d4-is-q8-q8
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem ($D_4 \circ D_4 \cong Q_8 \circ Q_8$).** Let $D_4 = \langle r, s \rangle$ be the dihedral group of order $8$ ([[grp.zoo.d4]]), with centre $\lbrace e, r^2 \rbrace$, and let $Q_8 = \lbrace \pm I, \pm A, \pm B, \pm C \rbrace$ be the quaternion group ([[grp.zoo.q8]]), with centre $\lbrace I, -I \rbrace$. Form the central products with the two centres amalgamated ([[grp.pgroups.central-product]]):
+
+  $$D_4 \circ D_4 = (D_4 \times D_4) / \lbrace (e, e),\ (r^2, r^2) \rbrace, \qquad Q_8 \circ Q_8 = (Q_8 \times Q_8) / \lbrace (I, I),\ (-I, -I) \rbrace .$$
+
+  A group of order $2$ has only one isomorphism onto another group of order $2$, so no choice of identification is involved. Write $\overline{(g, h)}$ for the coset of $(g, h)$.
+
+  Both groups have order $32$, and they are isomorphic. There is an isomorphism $Q_8 \circ Q_8 \to D_4 \circ D_4$ with
+
+  $$\overline{(A, I)} \mapsto \overline{(r, e)}, \qquad \overline{(B, I)} \mapsto \overline{(s, r)}, \qquad \overline{(I, A)} \mapsto \overline{(e, r)}, \qquad \overline{(I, B)} \mapsto \overline{(r, s)} .$$
+
+  The factors $D_4$ and $Q_8$ are not isomorphic ([[grp.zoo.q8-versus-d4]]), so a central product does not determine its factors up to isomorphism, even when the amalgamated subgroup is the whole centre of each. The third group of this kind, $D_4 \circ Q_8$, is not isomorphic to these two ([[grp.products.central-products-of-d4-and-q8-involutions]]).
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 671
+  last: 671
+references:
+- grp.pgroups.central-product
+- grp.products.central-products-of-d4-and-q8-involutions
+- grp.zoo.d4
+- grp.zoo.q8
+- grp.zoo.q8-versus-d4
+requires:
+- atom: grp.pgroups.central-product
+  capability: read
+  reason: Both groups are external central products, quotients of a direct product by a subgroup that identifies two central subgroups.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Names the generators r and s of the dihedral group of order 8 and its elements.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Names the eight matrices of the quaternion group.
+prerequisite_assessment:
+  assessor: Fable
+relations:
+- relation: same-idea-as
+  target: grp.pgroups.false-central-products-of-different-factors-differ.witness
+  reason: That witness regroups the same four generators inside the dihedral central product and reaches the isomorphism through the classification of the groups of order 8; here it is a theorem with the isomorphism written on generators.
+- relation: illuminates
+  target: grp.pgroups.extraspecial-central-product-models
+  reason: This is the first coincidence among central products of copies of D_4 and Q_8, the one that reduces every such product to at most one quaternion factor.

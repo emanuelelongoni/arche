@@ -98,3 +98,8 @@ requires:
   reason: Part 4 gives an element of order 5 in the rotation group of the icosahedron.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/CrystallographicRestriction.lean
+  declaration: Arche.Lessons.Linear.CrystallographicRestriction.crystallographicRestriction
+  scope: >-
+    All five named steps, in order. integer-matrix is integerMatrix: M is built column by column from the hypothesis, its determinant is 1, and its integer adjugate inverse gives that A maps the lattice onto itself. trace is traceStep, which applies Matrix.trace_mul_comm to B and M B⁻¹. angle: planeForm proves that an element of SO(2) is a rotation (the quoted part of grp.linear.o2-rotations-and-reflections, proved in the file), the imported EulerRotation.eulerRotation supplies the fixed unit vector and RotationFacts in dimension 3, and the theorem angle bounds the integer 2cos t and treats its five values. order: planePower and planeOne give the powers of a plane rotation and the test for the identity, blockPower and spacePower carry it through the block form in space, and firstReturn and orderStep find the least positive k in each row. exclude is byTrace for the forbidden orders, and the last conjunct applies the imported RotationGroupsOfSolids.onI and turnOrder to the element turn of order 5. No step is omitted and no quoted result is a hypothesis.

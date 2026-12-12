@@ -122,6 +122,7 @@ import Arche.Lessons.Linear.AffineThreeTransitive
 import Arche.Lessons.Linear.AffineTranslations
 import Arche.Lessons.Linear.AffineTwoTransitive
 import Arche.Lessons.Linear.ConjugacyInGL2
+import Arche.Lessons.Linear.CrystallographicRestriction
 import Arche.Lessons.Linear.EulerRotation
 import Arche.Lessons.Linear.FiniteOrderIntegerMatrices
 import Arche.Lessons.Linear.FiniteSubgroupsOfSO3

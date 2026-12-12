@@ -57,6 +57,7 @@ import Arche.Lessons.Products.Holomorph
 import Arche.Lessons.Products.InfiniteProducts
 import Arche.Lessons.Products.InternalDirectProduct
 import Arche.Lessons.Products.InternalSemidirectProducts
+import Arche.Lessons.Products.OrderPQ
 import Arche.Lessons.Products.ProductHomomorphisms
 import Arche.Lessons.Products.SemidirectFamilies
 import Arche.Lessons.Products.SemidirectIsomorphismCriterion

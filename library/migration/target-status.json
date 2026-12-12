@@ -87,10 +87,16 @@
     ]
   },
   "grp.products.order-pq-inside-affine-group": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "the non-abelian group of order pq is the group of maps x -> ax + b on F_q with a^p = 1; it has (q - 1)/p + p conjugacy classes, with class equation 1 + ((q - 1)/p) p + (p - 1) q"
+    "description": "the non-abelian group of order pq is the group of maps x -> ax + b on F_q with a^p = 1; it has (q - 1)/p + p conjugacy classes, with class equation 1 + ((q - 1)/p) p + (p - 1) q",
+    "successors": [
+      "grp.sylow.affine-group-of-order-pq",
+      "grp.sylow.nonabelian-order-pq-is-affine",
+      "grp.products.nonabelian-order-pq-class-equation",
+      "grp.products.affine-subgroup-conjugacy-classes"
+    ]
   },
   "grp.products.dihedral-direct-decomposition": {
     "state": "planned",
@@ -383,10 +389,13 @@
     "document": "migration/lessons/techniques/pass-through-a-characteristic-subgroup.json"
   },
   "grp.products.metacyclic-construction": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "for k with k^m = 1 mod n there is a group C_n x| C_m of order nm with generators a, b, relations a^n = b^m = 1, b a b^-1 = a^k, and every element a^i b^j in one way"
+    "description": "for k with k^m = 1 mod n there is a group C_n x| C_m of order nm with generators a, b, relations a^n = b^m = 1, b a b^-1 = a^k, and every element a^i b^j in one way",
+    "successors": [
+      "grp.free.metacyclic-model-exists"
+    ]
   },
   "lesson.grp.foundations.subgroup-lattice": {
     "state": "source-document",
@@ -687,10 +696,15 @@
     ]
   },
   "grp.products.nonabelian-group-of-order-pq": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "for primes p < q: if p divides q - 1 there is a non-abelian C_q x| C_p, and any two are isomorphic; if p does not divide q - 1 every C_q x| C_p is cyclic"
+    "description": "for primes p < q: if p divides q - 1 there is a non-abelian C_q x| C_p, and any two are isomorphic; if p does not divide q - 1 every C_q x| C_p is cyclic",
+    "successors": [
+      "grp.products.order-pq-semidirect-nonabelian-criterion",
+      "grp.products.order-pq-semidirect-nonabelian-unique",
+      "grp.sylow.affine-group-of-order-pq"
+    ]
   },
   "lesson.grp.products.holomorph": {
     "state": "source-document",
@@ -730,10 +744,15 @@
     ]
   },
   "grp.products.false-multiplier-order-determines-group": {
-    "state": "planned",
+    "state": "resolved",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "multipliers k, k' of the same order mod n give isomorphic C_n x| C_m"
+    "description": "multipliers k, k' of the same order mod n give isomorphic C_n x| C_m",
+    "successors": [
+      "grp.products.false-multiplier-order-determines-group",
+      "grp.products.false-multiplier-order-determines-group.witness",
+      "grp.products.metacyclic-equal-multiplier-subgroups"
+    ]
   },
   "lesson.grp.products.semidirect-product": {
     "state": "source-document",
@@ -2033,10 +2052,14 @@
     ]
   },
   "grp.products.false-nonabelian-pq-always-exists": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "for any primes p < q there is a non-abelian group C_q x| C_p"
+    "description": "for any primes p < q there is a non-abelian group C_q x| C_p",
+    "successors": [
+      "grp.products.false-nonabelian-pq-always-exists",
+      "grp.products.false-nonabelian-pq-always-exists.witness"
+    ]
   },
   "grp.nilpotent.unitriangular-over-integers": {
     "state": "resolved",

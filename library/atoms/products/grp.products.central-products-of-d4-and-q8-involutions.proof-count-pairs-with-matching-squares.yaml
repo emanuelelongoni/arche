@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  *Idea.* An element of $G \circ H$ is a pair $(g, h)$, with each element named by exactly two pairs. Its square is the identity exactly when the squares of the two coordinates "match": both are trivial, or both are the central element. So the count reduces to sorting the eight elements of $D_4$ and of $Q_8$ by their squares, multiplying, and halving.
+  *Idea.* An element of $G \circ H$ is represented by a pair $(g, h)$, and each element is represented by exactly two pairs. Its square is the identity exactly when the squares of the two coordinates "match": both are trivial, or both are the central element. So the count reduces to sorting the eight elements of $D_4$ and of $Q_8$ by their squares, multiplying, and halving.
 
   *Notation.* $G$ and $H$ are each $D_4$ or $Q_8$; $z_G$ and $z_H$ are their central elements of order $2$ (so $z_{D_4} = r^2$ and $z_{Q_8} = -I$); $N = \lbrace (e, e), (z_G, z_H) \rbrace$; and $\pi : G \times H \to G \circ H$, $\pi(g, h) = \overline{(g, h)}$, is the quotient map, a surjective homomorphism with kernel $N$.
 
@@ -32,7 +32,7 @@ body: |-
 
   The elements with $x^2 = e$ are the identity and the elements of order $2$. So there are $19$, $11$ and $19$ elements of order $2$.
 
-  **Step 4: all other elements have order $4$.** By Step 1 every $g \in G$ has $g^2 \in \lbrace e, z_G \rbrace$, so $g^4 = (g^2)^2 = e$. Hence $\pi(g, h)^4 = \pi(g^4, h^4) = e$ for every element $x$ of $G \circ H$: the order of $x$ divides $4$. If $x^2 \ne e$ the order is neither $1$ nor $2$, so it is $4$. That gives $32 - 20 = 12$, $32 - 12 = 20$ and $32 - 20 = 12$ elements of order $4$, and completes the table of the statement.
+  **Step 4: all other elements have order $4$.** By Step 1 every $g \in G$ has $g^2 \in \lbrace e, z_G \rbrace$, so $g^4 = (g^2)^2 = e$. Hence $\pi(g, h)^4 = \pi(g^4, h^4) = e$ for every element $x$ of $G \circ H$: the order of $x$ divides $4$ ([[grp.foundations.exponent-divisibility-criterion]]). If $x^2 \ne e$ the order is neither $1$ nor $2$, so it is $4$. That gives $32 - 20 = 12$, $32 - 12 = 20$ and $32 - 20 = 12$ elements of order $4$, and completes the table of the statement.
 
   **Step 5: $D_4 \circ Q_8$ is a different group.** An isomorphism maps the elements of order $2$ of one group bijectively onto those of the other ([[grp.homs.isomorphism-invariants]], part 2). Since $11 \ne 19$, $D_4 \circ Q_8$ is isomorphic neither to $D_4 \circ D_4$ nor to $Q_8 \circ Q_8$. $\blacksquare$
 
@@ -66,6 +66,7 @@ steps:
   - count-and-halve
 references:
 - grp.cosets.quotient-group
+- grp.foundations.exponent-divisibility-criterion
 - grp.homs.isomorphism-invariants
 - grp.zoo.d4-elements-and-classes
 - grp.zoo.q8-multiplication
@@ -84,11 +85,18 @@ requires:
 - atom: grp.zoo.q8-multiplication
   capability: apply
   reason: Gives the squares of the eight elements of Q_8.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From x^4 = e the order of x divides 4, so an element whose square is not e has order exactly 4.
 - atom: grp.homs.isomorphism-invariants
   capability: apply
   reason: Isomorphic groups have the same number of elements of order 2.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Products/CentralProductInvolutions.lean
+  declaration: Arche.Lessons.Products.CentralProductInvolutions.countPairs
+  scope: Formalises all five named steps in order, for Mathlib's DihedralGroup 4 and QuaternionGroup 2. squares-in-the-factors - dTable and jTable prove that every square is the identity or the central involution, with the counts 6, 2 and 2, 6; these are the only facts computed directly in the two factors. matching-squares-criterion - matching applies the quotient map to the square and tests membership in the two-element subgroup divided out. count-and-halve - sizeP, matchCount, twice and halve count the two disjoint rectangles of pairs and divide by the two representatives of each class, and removeOne removes the identity. fourth-powers - fourth squares the factor squares again, and remaining uses that the order divides 4 to count the complement. not-isomorphic - separate transports the elements of order 2 along an assumed isomorphism and contradicts the counts. No step is left out.
 techniques:
 - atom: tech.count-elements-by-order
   citation: Step 3 counts the solutions of x^2 = e in the quotient on pairs and halves ([[tech.count-elements-by-order]]).

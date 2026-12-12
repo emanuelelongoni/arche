@@ -11,16 +11,16 @@ import yaml
 LIBRARY = Path(__file__).resolve().parents[1] / "library"
 
 
-def candidates(cluster=None, catalogue=None):
+def candidates(cluster=None, catalogue=None, library=None):
     """Yield each named blueprint item that has no atom, no crosswalk successor and no ledger outcome."""
-    blueprint = LIBRARY / "migration" / "source" / "blueprint"
+    library = library or LIBRARY
+    blueprint = library / "migration" / "source" / "blueprint"
     if not (blueprint / "clusters.yaml").is_file():
         return
-    if catalogue is None:
-        catalogue = {path.stem for path in (LIBRARY / "atoms").glob("*/*.yaml")}
-    crosswalk = json.loads((LIBRARY / "migration" / "crosswalk.json").read_text())
-    status = json.loads((LIBRARY / "migration" / "target-status.json").read_text())
-    known = set(catalogue) | {key for key, ids in crosswalk.items() if catalogue.intersection(ids)} | status.keys()
+    catalogue = set(catalogue or (path.stem for path in (library / "atoms").glob("*/*.yaml")))
+    crosswalk = json.loads((library / "migration" / "crosswalk.json").read_text())
+    status = json.loads((library / "migration" / "target-status.json").read_text())
+    known = catalogue | {key for key, ids in crosswalk.items() if catalogue.intersection(ids)} | status.keys()
     for entry in yaml.safe_load((blueprint / "clusters.yaml").read_text())["clusters"]:
         if cluster and cluster not in (entry["id"], entry["directory"]):
             continue

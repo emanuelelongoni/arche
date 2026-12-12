@@ -146,3 +146,44 @@ def blueprint(archive, monkeypatch):
 def test_candidate_tool_prints_only_items_without_a_ledger_outcome(blueprint):
     printed = [row[3] for row in blueprint_candidates.candidates(None)]
     assert printed == ["test.unlisted", "test.proposition.proof-direct"]
+
+
+CATALOGUE = """\
+| Failed claim and its witness | Exhibit | Order | Least order or scope |
+|---|---|---|---|
+| Undecided. [[test.a.witness]] | $S_3$ | 6 | — |
+| Proved. [[test.b.witness]] | $S_3$ | 6 | Least finite order, by [[test.proposition]]. |
+| Marked open. [[test.c.witness]] | $D_4$ | 8 and family | Open: no lower-bound argument is recorded. |
+| Infinite. [[test.d.witness]] | $\\\\mathbb Q$ | Infinite | — |
+"""
+
+
+def test_report_counts_what_is_incomplete(archive, blueprint, capsys):
+    path, atom = archive
+    for key, fields in {
+        "test.proposition": {"references": ["lesson.test", "test.planned"]},
+        "test.second": {"prerequisite_assessment": {"assessor": "Sol", "reason": "Group axioms only."},
+                        **evidence("not-formalised", reason="Not attempted.")},
+        "test.problem": {"kind": "problem"},
+        "test.catalogue": {"kind": "definition", "body": CATALOGUE},
+        "test.technique": {"kind": "technique", "details": {"instances": ["test.gone"]}},
+        "test.object": {"kind": "object"},
+    }.items():
+        write(path.with_name(key + ".yaml"), dict(atom, id=key, **fields))
+    write_json("clusters/test.json", {"id": "test", "inventory": {
+        "statement": 2, "problem": 1, "definition": 1, "technique": 1, "object": 1}})
+    write_json("migration/pending-references.json", {"test.planned": ["test.proposition"]})
+    write_json("migration/target-status.json", dict(LESSON, **{"test.planned": {"state": "planned", "incoming_atoms": 1}}))
+    write_json("migration/pending-technique-links.json", [
+        {"technique": "test.technique", "field": "instances", "source_target": "test.gone"}])
+    proposal = {"source": "lessons/groups/test/proposals.yaml", "proposal": {"id": "tech.test"}}
+    write_json("migration/technique-proposals.json", [
+        proposal, dict(proposal, outcome={"state": "declined", "reason": "One use."})])
+
+    validate_atoms.check(report=True)
+
+    section = capsys.readouterr().out.split("## Completeness")[1].splitlines()
+    assert section.count("| test | 1 | 1 | 1 | 3 | 4 | 1 | 0 | 0 | 1 | 0 | 1 | 1 | 1 |") == 1
+    assert section.count("| Total | 1 | 1 | 1 | 3 | 4 | 1 | 0 | 0 | 1 | 0 | 1 | 1 | 1 |") == 1
+    assert section.count("| test | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |") == 1
+    assert section.count("| Total | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |") == 1

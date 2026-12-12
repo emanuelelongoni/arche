@@ -22,6 +22,8 @@ jobs:
           path: /tmp/atom-declarations.lean
       - name: Validate group atoms
         run: python3 tools/validate_atoms.py
+      - name: Completeness report
+        run: python3 tools/validate_atoms.py --report >> "$GITHUB_STEP_SUMMARY"
       - name: Validate graph
         run: python3 tools/validate.py --report-md report.md
       - name: Anchor file is up to date

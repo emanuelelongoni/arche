@@ -46,6 +46,12 @@ import Arche.Lessons.Cosets.Statements.IndexMultiplicative
 import Arche.Lessons.Cosets.Statements.IndexOfIntersection
 import Arche.Lessons.Cosets.Statements.IndexOfIntersectionDivides
 import Arche.Lessons.Cosets.Statements.IndexSplitsAcrossASubgroup
+import Arche.Lessons.Cosets.Statements.IndexTwoContainsSquares
+import Arche.Lessons.Cosets.Statements.IndexTwoLargestProper
+import Arche.Lessons.Cosets.Statements.IndexTwoMeetsFiniteSubgroupProduct
+import Arche.Lessons.Cosets.Statements.IndexTwoMeetsSubgroup
+import Arche.Lessons.Cosets.Statements.IndexTwoNormal
+import Arche.Lessons.Cosets.Statements.IndexTwoParity
 import Arche.Lessons.Cosets.Statements.IntersectionOfCosets
 import Arche.Lessons.Cosets.Statements.Lagrange
 import Arche.Lessons.Cosets.Statements.LeftRightBijection
@@ -76,6 +82,7 @@ import Arche.Lessons.Cosets.Statements.QuotientOfCyclic
 import Arche.Lessons.Cosets.Statements.SetProductLaws
 import Arche.Lessons.Cosets.Statements.SubgroupTimesNormal
 import Arche.Lessons.Cosets.Statements.TransversalUniqueFactorisation
+import Arche.Lessons.Cosets.Statements.TwoSubgroupsOfIndexTwo
 import Arche.Lessons.Cosets.SubgroupProducts
 import Arche.Lessons.Foundations.BinaryOperations
 import Arche.Lessons.Foundations.CoprimeOrders

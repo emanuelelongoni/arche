@@ -1,0 +1,43 @@
+id: grp.linear.affine-line-proper-in-holomorph-of-extension-field.proof-compare-orders
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* The affine group sits inside the holomorph, so it is enough to count: the additive group is $C_p^n$, and it has more automorphisms than the field has non-zero elements.
+
+  *Step 1: containment.* By parts 2 and 3 of [[grp.products.holomorph-as-normaliser]], applied to the group $(F, +)$, the holomorph inside $\mathrm{Sym}(F)$ is the set of maps $x \mapsto b + \varphi(x)$ with $b \in F$ and $\varphi \in \operatorname{Aut}(F, +)$, and distinct pairs $(b, \varphi)$ give distinct maps. For $a \ne 0$ the multiplication $m_a : x \mapsto ax$ is additive by the distributive law and has inverse $m_{a^{-1}}$, so $m_a \in \operatorname{Aut}(F, +)$. Hence every map $x \mapsto ax + b$ lies in the holomorph, and $\operatorname{Aff}(F)$, which is a group ([[grp.products.affine-group]]), is a subgroup of it.
+
+  *Step 2: the additive group is $C_p^n$.* Let $r$ be the order of $1$ in $(F, +)$. It is finite because $F$ is finite, and $r > 1$ because $1 \ne 0$. If $r = st$ with $1 < s, t < r$, then $(s \cdot 1)(t \cdot 1) = r \cdot 1 = 0$, so one factor is $0$ because $F$ is a field, against the choice of $r$. So $r$ is prime. For every $x \in F$, $r\,x = (r \cdot 1)\,x = 0$. Thus $(F, +)$ is a finite abelian group in which every element is killed by the prime $r$, and by [[grp.pgroups.elementary-abelian-classification]] it has order $r^m$ and is isomorphic to $C_r^m$ for some $m$. Since $r^m = p^n$ with $r$ and $p$ prime, $r = p$ and $m = n$.
+
+  *Step 3: the orders.* An isomorphism $\theta : (F, +) \to C_p^n$ gives a bijection $\varphi \mapsto \theta \varphi \theta^{-1}$ between the two automorphism groups, so by part 2 of [[grp.products.aut-of-elementary-abelian]]
+
+  $$|\operatorname{Aut}(F, +)| = (p^n - 1)(p^n - p) \cdots (p^n - p^{n-1}) .$$
+
+  By step 1 the holomorph has $q$ times this many elements. The affine group has $q\,(q - 1)$ elements ([[grp.products.affine-group]]), and $q - 1 = p^n - 1$ is the first factor of the product.
+
+  *Step 4: the index.* The index is the product of the remaining factors $p^n - p^i$ for $1 \le i \le n - 1$. Because $n \ge 2$ there is at least one such factor. Each is at least $p^n - p^{n-1} = p^{n-1}(p - 1) \ge 1$, and the factor with $i = 1$ is $p\,(p^{n-1} - 1) \ge p \ge 2$. So the index is at least $2$, and the affine group is a proper subgroup. A map $x \mapsto \varphi(x)$ of the holomorph lies in $\operatorname{Aff}(F)$ only if $\varphi$ is a multiplication, since it fixes $0$; so the count also shows that some additive automorphism is not a multiplication. $\blacksquare$
+
+  The argument does not name such an automorphism. For $q = 4$ one is the squaring map ([[grp.linear.false-affine-line-is-holomorph-for-prime-powers.witness]]).
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+proves: grp.linear.affine-line-proper-in-holomorph-of-extension-field
+scope_review: reconciled
+references:
+- grp.linear.false-affine-line-is-holomorph-for-prime-powers.witness
+- grp.pgroups.elementary-abelian-classification
+- grp.products.affine-group
+- grp.products.aut-of-elementary-abelian
+- grp.products.holomorph-as-normaliser
+requires:
+- atom: grp.products.holomorph-as-normaliser
+  capability: apply
+  reason: Gives the holomorph as the maps x -> b + phi(x), with distinct pairs giving distinct maps, so its order is q times the number of additive automorphisms.
+- atom: grp.pgroups.elementary-abelian-classification
+  capability: apply
+  reason: Identifies the additive group of the field, in which a prime kills every element, with C_p^n.
+- atom: grp.products.aut-of-elementary-abelian
+  capability: apply
+  reason: Part 2 counts the automorphisms of C_p^n.
+- atom: grp.products.affine-group
+  capability: apply
+  reason: The affine maps of the line form a group of order q(q - 1).

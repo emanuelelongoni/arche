@@ -11,7 +11,7 @@ body: |-
 
   (d) Let $G$ be finite and solvable. $G \ne \lbrace e \rbrace$, since it is transitive on at least two points. Among the non-trivial normal subgroups of $G$ choose one, $N$, of least order; it is a minimal normal subgroup. By [[grp.solvable.minimal-normal-elementary-abelian]], $N$ is abelian. Now (a) and (c) apply.
 
-  (e) (a) survives, with "$|X| = |N|$" read as "$n \mapsto n \cdot x$ is a bijection": its proof does not use finiteness. (b) survives too, but the proof above does not, since it compares orders. Argue instead: $L$ and $N$ are both regular by (a), and $L \le N$; for $n \in N$ choose $l \in L$ with $l \cdot x = n \cdot x$; then $l^{-1}n \in N$ fixes $x$, so $l^{-1}n = e$ and $n \in L$. (c) does not survive. Let $G$ be the group of maps $x \mapsto cx + k$ of $\mathbb{Q}$ with $c \in \mathbb{Q}^\ast$, $k \in \mathbb{Q}$, acting on $\mathbb{Q}$. It is faithful and $2$-transitive, by the formula in [[grp.linear.eg-frobenius-group-of-order-20]], hence primitive. The translations form an abelian normal subgroup $N \cong (\mathbb{Q}, +)$, in which no element other than the identity has finite order. The proof of (c) breaks at Cauchy's theorem: here $L = \lbrace e \rbrace$ for every $p$.
+  (e) (a) survives, with "$|X| = |N|$" read as "$n \mapsto n \cdot x$ is a bijection": its proof does not use finiteness. (b) survives too, but the proof above does not, since it compares orders. Argue instead: $L$ and $N$ are both regular by (a), and $L \le N$; for $n \in N$ choose $l \in L$ with $l \cdot x = n \cdot x$; then $l^{-1}n \in N$ fixes $x$, so $l^{-1}n = e$ and $n \in L$. (c) does not survive. Let $G$ be the group of maps $x \mapsto cx + k$ of $\mathbb{Q}$ with $c \in \mathbb{Q}^\ast$, $k \in \mathbb{Q}$, acting on $\mathbb{Q}$. It is faithful, because its elements are maps of $\mathbb{Q}$, and $2$-transitive, by [[grp.products.affine-line-sharp-two-transitivity]] for the field $\mathbb{Q}$, hence primitive. The translations form an abelian normal subgroup $N \cong (\mathbb{Q}, +)$, in which no element other than the identity has finite order. The proof of (c) breaks at Cauchy's theorem: here $L = \lbrace e \rbrace$ for every $p$.
 source:
   path: lessons/groups/linear/09-iwasawa.md
   first: 800
@@ -28,10 +28,10 @@ references:
 - grp.actions.abelian-faithful-transitive-is-regular
 - grp.actions.cauchy
 - grp.linear.affine-general-linear-two-transitive
-- grp.linear.eg-frobenius-group-of-order-20
 - grp.linear.normal-subgroups-of-primitive-groups
 - grp.linear.two-transitive-action-is-primitive
 - grp.products.affine-group
+- grp.products.affine-line-sharp-two-transitivity
 - grp.solvable.minimal-normal-elementary-abelian
 - tech.pass-through-a-characteristic-subgroup
 - tech.take-a-minimal-normal-subgroup

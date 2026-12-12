@@ -24,9 +24,9 @@ relations:
 - relation: specialises
   target: grp.linear.affine-two-transitive-criterion
   reason: It is the case V = F^n, H = GL_n(F), in which condition 2 of the criterion holds because a non-zero vector is the first vector of a basis.
-- relation: generalises
+- relation: same-idea-as
   target: grp.products.affine-line-sharp-two-transitivity
-  reason: For n = 1 it gives the existence of the affine map of the line carrying one pair to another; uniqueness is special to n = 1 and is not asserted here.
+  reason: For n = 1 the corollary recovers the existence of an affine map of the line carrying one pair to another. The sharp theorem adds uniqueness, which the corollary does not assert and which fails for n at least 2.
 lean:
   path: lean/Arche/Lessons/Linear/AffineTwoTransitive.lean
   declaration: Arche.Lessons.Linear.AffineTwoTransitive.affineGeneralLinearTwoTransitive

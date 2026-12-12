@@ -9,11 +9,11 @@ body: |-
 
   (i) $\Rightarrow$ (ii). Let $g, g' \ne e$. By (i) there is $\sigma \in N$ with $\sigma(e) = e$ and $\sigma(g) = g'$. An element of $N$ that fixes $e$ is an automorphism of $G$, by part 3 of the normaliser theorem.
 
-  (b) Automorphisms preserve orders, so by (ii) all non-identity elements of $G$ have the same order. $G$ is finite with more than one element, so some prime $p$ divides $|G|$ and $G$ has an element of order $p$ ([[grp.actions.cauchy]]). Hence every non-identity element has order $p$. If another prime $q$ divided $|G|$ there would be an element of order $q$; so $|G|$ is a power of $p$. A non-trivial finite $p$-group has a non-trivial centre ([[grp.pgroups.centre-nontrivial]]); let $z \ne e$ be central. Every automorphism carries $Z(G)$ to itself ([[grp.homs.centre-characteristic]]), and by (ii) every $g \ne e$ is $a(z)$ for some automorphism $a$; so every element is central. Thus $G$ is abelian with $x^p = e$ for all $x$, an elementary abelian $p$-group, and $G \cong C_p^n$ ([[grp.pgroups.elementary-abelian]]).
+  (b) An automorphism is an isomorphism from $G$ to itself, so it preserves the order of each element ([[grp.homs.isomorphism-preserves-element-orders]]); so by (ii) all non-identity elements of $G$ have the same order. $G$ is finite with more than one element, so some prime $p$ divides $|G|$ and $G$ has an element of order $p$ ([[grp.actions.cauchy]]). Hence every non-identity element has order $p$. If another prime $q$ divided $|G|$ there would be an element of order $q$; so $|G|$ is a power of $p$. A non-trivial finite $p$-group has a non-trivial centre ([[grp.pgroups.centre-nontrivial]]); let $z \ne e$ be central. Every automorphism carries $Z(G)$ to itself ([[grp.homs.centre-characteristic]]), and by (ii) every $g \ne e$ is $a(z)$ for some automorphism $a$; so every element is central. Thus $G$ is abelian with $x^p = e$ for all $x$: a finite elementary abelian $p$-group, which is a vector space over $\mathbb{F}_p$ ([[grp.pgroups.elementary-abelian]]). By the classification of these groups, $|G| = p^n$ and $G \cong C_p^n$ ([[grp.pgroups.elementary-abelian-classification]]), and $n \ge 1$ because $G$ has at least two elements.
 
   Finiteness was used twice: for the element of prime order, and for the non-trivial centre.
 
-  (c) Write $C_p^n$ as $V = \mathbb{F}_p^n$, with $e_1 = (1, 0, \dots, 0)$. Let $v \in V$ be non-zero. Choose $v_1 = v$ and then, for $k = 2, \dots, n$ in turn, some $v_k \notin \langle v_1, \dots, v_{k-1} \rangle$; this is possible because that subgroup has at most $p^{k-1} < p^n$ elements. By part 3 of [[grp.products.aut-of-elementary-abelian]] there is an automorphism $\varphi$ of $V$ with $\varphi(e_1) = v$. In the same way there is an automorphism $\varphi'$ with $\varphi'(e_1) = v'$ for any other non-zero $v'$, and $\varphi'\varphi^{-1}$ carries $v$ to $v'$.
+  (c) Write $C_p^n$ as $V = \mathbb{F}_p^n$, with $e_1 = (1, 0, \dots, 0)$. Let $v \in V$ be non-zero. Choose $v_1 = v$ and then, for $k = 2, \dots, n$ in turn, some $v_k \notin \langle v_1, \dots, v_{k-1} \rangle$; this is possible because that subgroup has at most $p^{k-1} < p^n$ elements. Indeed, $V$ is abelian and $p\,v_i = 0$ for each $i$, so every element of $\langle v_1, \dots, v_{k-1} \rangle$ is $c_1 v_1 + \dots + c_{k-1} v_{k-1}$ with each coefficient $c_i \in \lbrace 0, 1, \dots, p - 1 \rbrace$, and there are $p^{k-1}$ tuples $(c_1, \dots, c_{k-1})$ of such coefficients. By part 3 of [[grp.products.aut-of-elementary-abelian]] there is an automorphism $\varphi$ of $V$ with $\varphi(e_1) = v$. In the same way there is an automorphism $\varphi'$ with $\varphi'(e_1) = v'$ for any other non-zero $v'$, and $\varphi'\varphi^{-1}$ carries $v$ to $v'$.
 
   (d) $G = (\mathbb{Q}, +)$. For non-zero rationals $g, g'$, multiplication by $g'/g$ is an automorphism of $\mathbb{Q}$ carrying $g$ to $g'$. But $\mathbb{Q}$ is not $C_p^n$: it is infinite and its non-zero elements have infinite order.
 source:
@@ -31,11 +31,13 @@ techniques:
 references:
 - grp.actions.cauchy
 - grp.homs.centre-characteristic
+- grp.homs.isomorphism-preserves-element-orders
 - grp.linear.affine-general-linear-two-transitive
 - grp.linear.affine-two-transitive-criterion
 - grp.permutations.k-transitive-by-stabilisers
 - grp.pgroups.centre-nontrivial
 - grp.pgroups.elementary-abelian
+- grp.pgroups.elementary-abelian-classification
 - grp.products.aut-of-elementary-abelian
 - grp.products.holomorph-as-normaliser
 - grp.solvable.minimal-normal-elementary-abelian
@@ -67,9 +69,15 @@ requires:
 - atom: grp.homs.centre-characteristic
   capability: apply
   reason: In (b) every automorphism maps the centre to itself, so the images of a central element are central.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: In (b) an automorphism carrying g to g' forces g and g' to have the same order.
 - atom: grp.pgroups.elementary-abelian
   capability: apply
-  reason: In (b) an abelian group in which every element has order dividing p is recognised as C_p^n.
+  reason: In (b) an abelian group in which every element has order dividing p is recognised as a vector space over F_p.
+- atom: grp.pgroups.elementary-abelian-classification
+  capability: apply
+  reason: In (b) a finite elementary abelian p-group has order p^n and is isomorphic to C_p^n.
 - atom: grp.products.aut-of-elementary-abelian
   capability: apply
   reason: In (c) part 3 produces an automorphism of C_p^n carrying the first basis element to a prescribed non-zero element.

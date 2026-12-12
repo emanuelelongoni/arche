@@ -119,6 +119,9 @@ def main():
         print(f"F_{q}: {len(found)} additive automorphisms, all of them scalar")
     for q, expected in ((4, 6), (8, 168), (9, 48)):
         F, points, found, scalars = additive_automorphisms(q)
+        # The count is the order of GL_n(F_p) for q = p^n, and the index of the scalars is at least 2.
+        assert expected == GL(F.degree(), GF(F.characteristic())).order()
+        assert expected % (q - 1) == 0 and expected // (q - 1) >= 2
         assert len(found) == expected and len(scalars) == q - 1 and expected > q - 1
         print(f"F_{q}: {len(found)} additive automorphisms, {len(scalars)} scalar")
 

@@ -1,0 +1,27 @@
+id: grp.linear.affine-line-proper-in-holomorph-of-extension-field
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Proposition (over a proper extension field the affine line is smaller than the holomorph).** Let $p$ be a prime, let $n \ge 2$, and let $F$ be a field with $q = p^n$ elements. Inside $\mathrm{Sym}(F)$, the group $\operatorname{Aff}(F)$ of maps $x \mapsto ax + b$ with $a \ne 0$ is a proper subgroup of the holomorph of the additive group $(F, +)$, the group of maps $x \mapsto \varphi(x) + b$ with $\varphi$ an automorphism of $(F, +)$. Their orders are
+
+  $$|\operatorname{Aff}(F)| = q\,(q - 1), \qquad |\operatorname{Hol}(F, +)| = q\,(p^n - 1)(p^n - p) \cdots (p^n - p^{n-1}),$$
+
+  so the index is $(p^n - p)(p^n - p^2) \cdots (p^n - p^{n-1})$, which is at least $2$. Equivalently, some automorphism of $(F, +)$ is not multiplication by an element of $F$.
+
+  For $n = 1$ the product has the single factor $p - 1$ and the two groups coincide (part 2 of [[grp.products.holomorph-of-cyclic]]).
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+references:
+- grp.products.holomorph-of-cyclic
+requires:
+- atom: grp.products.affine-group
+  capability: read
+  reason: The smaller group is the group of maps x -> ax + b of the field with a non-zero.
+- atom: grp.products.holomorph-as-normaliser
+  capability: read
+  reason: The larger group is the holomorph realised as permutations, translations composed with additive automorphisms.
+relations:
+- relation: contrasts-with
+  target: grp.products.holomorph-of-cyclic
+  reason: Over a prime field the affine group of the line is the whole holomorph of the additive group; over a field of order p^n with n at least 2 it has index greater than 1.

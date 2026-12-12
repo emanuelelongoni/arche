@@ -1,0 +1,40 @@
+id: grp.linear.pole-counting-equation
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the pole equation and its solutions).** Let $G$ be a finite subgroup of $SO(3)$ of order $N \ge 2$, acting on its set $\mathcal{P}$ of poles ([[grp.linear.poles-of-a-finite-rotation-group]]). Let $O_1, \dots, O_k$ be the orbits of $G$ on $\mathcal{P}$. The stabilisers of the points of one orbit have the same order; let $n_i$ be the order of the stabiliser of a point of $O_i$. Then $n_i \ge 2$, $n_i$ divides $N$, and $|O_i| = N / n_i$.
+
+  1. *The pole equation.*
+
+     $$\sum_{i=1}^{k} \left( 1 - \frac{1}{n_i} \right) = 2 \left( 1 - \frac{1}{N} \right), \qquad\text{equivalently}\qquad |\mathcal{P}| = \sum_{i=1}^k \frac{N}{n_i} = (k - 2) N + 2 .$$
+
+  2. *Its solutions.* The number $k$ of orbits is $2$ or $3$. Number the orbits so that $n_1 \le n_2 \le \dots \le n_k$. Then exactly one row of this table holds.
+
+     | $k$ | $(n_1, \dots, n_k)$ | $N$ | Sizes of the orbits | $\lvert\mathcal{P}\rvert$ |
+     |---|---|---|---|---|
+     | $2$ | $(N, N)$ | any $N \ge 2$ | $1, 1$ | $2$ |
+     | $3$ | $(2, 2, n)$ with $n \ge 2$ | $2n$ | $n, n, 2$ | $2n + 2$ |
+     | $3$ | $(2, 3, 3)$ | $12$ | $6, 4, 4$ | $14$ |
+     | $3$ | $(2, 3, 4)$ | $24$ | $12, 8, 6$ | $26$ |
+     | $3$ | $(2, 3, 5)$ | $60$ | $30, 20, 12$ | $62$ |
+
+  Part 2 uses only part 1 and the facts that each $n_i$ is an integer with $2 \le n_i \le N$. It is a statement of arithmetic: for integers $N \ge 2$, $k \ge 1$ and $2 \le n_1 \le \dots \le n_k \le N$ satisfying the equation, $(k; n_1, \dots, n_k; N)$ is one of the rows.
+
+  The theorem gives necessary conditions only. That every row occurs, and which groups occur in it, is [[grp.linear.finite-subgroups-of-so3]].
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 703
+  last: 703
+references:
+- grp.linear.finite-subgroups-of-so3
+- grp.linear.poles-of-a-finite-rotation-group
+requires:
+- atom: grp.linear.poles-of-a-finite-rotation-group
+  capability: read
+  reason: The equation is about the action of a finite rotation group on its poles and the orders of the stabilisers of poles.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The terms of the equation are indexed by the orbits of the group on its poles.
+prerequisite_assessment:
+  assessor: Fable

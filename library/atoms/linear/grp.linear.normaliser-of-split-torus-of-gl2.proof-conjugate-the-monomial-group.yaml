@@ -3,15 +3,37 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  *Idea.* Conjugation by $P$ carries the diagonal group to $T$ and so carries the normaliser of the one to the normaliser of the other; the normaliser of the diagonal group is known.
+  **Proof that a split torus has index $2$ in its normaliser: conjugate the monomial group.**
 
-  *Normalisers of conjugate subgroups.* For a subgroup $H$ of a group $G$ and $P \in G$, an element $x$ satisfies $x (PHP^{-1}) x^{-1} = PHP^{-1}$ exactly when $(P^{-1}xP) H (P^{-1}xP)^{-1} = H$. So $N_G(PHP^{-1}) = P\, N_G(H)\, P^{-1}$.
+  *Idea.* The torus $T$ is the diagonal group $T_2(F)$ seen in another basis: $T = P\,T_2(F)\,P^{-1}$. Conjugation by $P$ is an isomorphism of $GL_2(F)$ with itself, so it carries everything known about the diagonal group to $T$, in particular its normaliser. And the normaliser of the diagonal group is known: it is the group of monomial matrices.
 
-  *The diagonal group.* Since $|F| \ge 3$, statement 3 of [[grp.linear.monomial-group]] with $n = 2$ gives $N_{GL_2(F)}(T_2(F)) = N$, the group of monomial matrices. By statement 1 there, every monomial matrix is $t P_w$ for exactly one diagonal $t$ and one permutation $w \in S_2$; the two permutation matrices are $I$ and $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. So $N$ is the union of the two cosets displayed and $[N : T_2(F)] = 2$.
+  *Notation.* $F$ is a field with at least three elements, $G = GL_2(F)$, and $g$, $v$, $w$, $P$ and $T = C_G(g) = P\,T_2(F)\,P^{-1}$ are as in the statement, with $Pe_1 = v$ and $Pe_2 = w$ for the standard basis vectors $e_1, e_2$. $T_2(F)$ is the group of invertible diagonal matrices. For a subgroup $H$ of $G$, $N_G(H) = \lbrace x \in G : xHx^{-1} = H \rbrace$ is its normaliser. Write $\sigma = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$; it exchanges $e_1$ and $e_2$. A matrix is *monomial* if each row and each column has exactly one non-zero entry, and $N$ is the group of monomial matrices in $G$.
 
-  *Conclusion.* With $H = T_2(F)$ this gives $N_{GL_2(F)}(T) = P N P^{-1}$, and conjugation by $P$ preserves the index, so $[N(T) : T] = 2$. A matrix $P\, t \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} P^{-1}$ sends $v = Pe_1$ to a multiple of $w = Pe_2$ and $w$ to a multiple of $v$; conversely an invertible matrix exchanging the two lines is of this form. For $F = \mathbb{F}_q$, $|T| = (q-1)^2$ by [[grp.linear.split-torus-of-gl2]], so $|N(T)| = 2(q-1)^2$. $\blacksquare$
+  **Step 1 (the core step: the normaliser of a conjugate subgroup is the conjugate of the normaliser).** Let $H \le G$ and $P \in G$. We claim $N_G(PHP^{-1}) = P\,N_G(H)\,P^{-1}$. Take $x \in G$ and put $y = P^{-1} x P$, so that $x = P y P^{-1}$. Then
 
-  *Where $|F| \ge 3$ is used.* Only inside statement 3 of [[grp.linear.monomial-group]], which needs a diagonal matrix with two different diagonal entries in order to recover the two coordinate lines from the diagonal group.
+  $$x\,(PHP^{-1})\,x^{-1} = P y P^{-1} \cdot P H P^{-1} \cdot P y^{-1} P^{-1} = P\,(y H y^{-1})\,P^{-1} .$$
+
+  Conjugation by $P$ is a bijection of $G$, so $P(yHy^{-1})P^{-1} = PHP^{-1}$ holds exactly when $yHy^{-1} = H$. Therefore
+
+  $$x \in N_G(PHP^{-1}) \iff y = P^{-1} x P \in N_G(H) \iff x \in P\,N_G(H)\,P^{-1} .$$
+
+  **Step 2 (the normaliser of the diagonal group).** Since $F$ has at least three elements, statement 3 of [[grp.linear.monomial-group]] with $n = 2$ gives $N_G(T_2(F)) = N$. By statement 1 of the same theorem, every monomial matrix is $t P_w$ for exactly one diagonal $t \in T_2(F)$ and one permutation matrix $P_w$; for $n = 2$ the permutation matrices are $I$ and $\sigma$. (Directly: a monomial $2 \times 2$ matrix is $\begin{pmatrix} t_1 & 0 \\ 0 & t_2 \end{pmatrix}$ or $\begin{pmatrix} 0 & t_1 \\ t_2 & 0 \end{pmatrix} = \begin{pmatrix} t_1 & 0 \\ 0 & t_2 \end{pmatrix} \sigma$ with $t_1 t_2 \ne 0$.) So
+
+  $$N = T_2(F) \,\cup\, T_2(F)\,\sigma ,$$
+
+  a union of two different cosets of $T_2(F)$, because $\sigma$ is not diagonal. Hence $[N : T_2(F)] = 2$.
+
+  **Step 3 (the normaliser of $T$ and its index).** Apply Step 1 with $H = T_2(F)$, and then Step 2:
+
+  $$N_G(T) = N_G\big(P\,T_2(F)\,P^{-1}\big) = P\,N_G(T_2(F))\,P^{-1} = P N P^{-1} = T \,\cup\, T\,(P\sigma P^{-1}) .$$
+
+  Conjugation by $P$ is an isomorphism from $N$ to $PNP^{-1}$ carrying $T_2(F)$ to $T$, so it carries the two cosets of $T_2(F)$ in $N$ to two cosets of $T$ in $N_G(T)$: $[N_G(T) : T] = 2$.
+
+  **Step 4 (the elements outside $T$ exchange the two lines).** An element of $N_G(T)$ outside $T$ is $x = P\,t\sigma\,P^{-1}$ with $t = \operatorname{diag}(t_1, t_2) \in T_2(F)$. Then $xv = P t \sigma e_1 = P t e_2 = t_2 w$ and $xw = P t \sigma e_2 = P t e_1 = t_1 v$: it sends $\langle v \rangle$ to $\langle w \rangle$ and $\langle w \rangle$ to $\langle v \rangle$. Conversely, let $x \in G$ with $xv = \mu w$ and $xw = \lambda v$. Then $P^{-1} x P$ sends $e_1$ to $\mu e_2$ and $e_2$ to $\lambda e_1$, so it is $\begin{pmatrix} 0 & \lambda \\ \mu & 0 \end{pmatrix} = \operatorname{diag}(\lambda, \mu)\,\sigma$, with $\lambda\mu \ne 0$ because $x$ is invertible. So $x \in P\,T_2(F)\sigma\,P^{-1}$.
+
+  **Step 5 (the order over $\mathbb{F}_q$).** If $F = \mathbb{F}_q$ with $q \ge 3$, then $|T| = (q - 1)^2$ by [[grp.linear.split-torus-of-gl2]], and by Step 3, $|N_G(T)| = 2\,|T| = 2(q - 1)^2$. $\blacksquare$
+
+  *Where the hypotheses were used.* $|F| \ge 3$ is used only in Step 2, inside statement 3 of [[grp.linear.monomial-group]]: that statement needs a diagonal matrix with two different diagonal entries, in order to recover the two coordinate lines from the diagonal group. The two eigenvalues of $g$ in $F$ are used through [[grp.linear.split-torus-of-gl2]], which gives $T = P\,T_2(F)\,P^{-1}$. Step 1 holds in every group.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 489
@@ -28,5 +50,34 @@ requires:
 - atom: grp.linear.split-torus-of-gl2
   capability: apply
   reason: Writes T as the conjugate of the diagonal group by P and gives its order over a finite field.
+steps:
+- id: conjugate-normaliser
+  output: 'core step: for a subgroup H and an element P of a group, x normalises P H P⁻¹ exactly when P⁻¹ x P normalises H, so the normaliser of P H P⁻¹ is P N(H) P⁻¹'
+- id: monomial
+  inputs:
+  - over a field with at least three elements the normaliser of the diagonal group is the group of monomial matrices
+  - every monomial matrix is a diagonal matrix times a permutation matrix, in one way
+  output: the normaliser of the diagonal group T₂(F) in GL₂(F) is N = T₂(F) ∪ T₂(F)σ, in which T₂(F) has index 2
+- id: normaliser
+  inputs:
+  - the centraliser T of g is P T₂(F) P⁻¹
+  output: the normaliser of T is P N P⁻¹ = T ∪ T(PσP⁻¹), and T has index 2 in it
+  after:
+  - conjugate-normaliser
+  - monomial
+- id: exchange
+  output: the elements of the normaliser outside T are the invertible matrices that send v to a multiple of w and w to a multiple of v
+  after:
+  - normaliser
+- id: order
+  inputs:
+  - over a field with q elements T has (q − 1)² elements
+  output: over a field with q ≥ 3 elements the normaliser has 2(q − 1)² elements
+  after:
+  - normaliser
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/NormaliserOfSplitTorus.lean
+  declaration: Arche.Lessons.Linear.NormaliserOfSplitTorus.normaliserOfSplitTorus
+  scope: 'For a field F with an element other than 0 and 1 (that is, at least three elements), g in GL₂(F) with eigenvalues a ≠ b and non-zero eigenvectors v, w, by the steps of the atom in order. Step conjugate-normaliser, the core step, is conjugateNormaliser, in an arbitrary group: with y = P⁻¹ x P it computes x (P h P⁻¹) x⁻¹ = P (y h y⁻¹) P⁻¹ and cancels the conjugation; no Mathlib lemma stating the result is used. Step monomial is diag, anti, swapNormalizes, monomial, monomialEntries, cosets and indexTwo: the normaliser of the diagonal subgroup is the set of monomial matrices, equal to T₂ ∪ T₂σ, of index 2; these are statements 3 and 1 of the quoted grp.linear.monomial-group for n = 2, proved in the file by conjugating diag(c, 1). Step normaliser is normaliser, with T = P T₂ P⁻¹ from SplitTorus.splitTorus. Step exchange is outside, exchangeColumns and exchange. Step order is order, with the order (q − 1)² from SplitTorus.splitTorus. The final declaration normaliserOfSplitTorus assembles them. No step is left out.'

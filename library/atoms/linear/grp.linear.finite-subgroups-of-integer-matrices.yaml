@@ -1,0 +1,57 @@
+id: grp.linear.finite-subgroups-of-integer-matrices
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (elements of finite order congruent to the identity; finite groups of integer matrices).** Let $n \ge 1$, and let $GL_n(\mathbb{Z})$ be the group of integer $n \times n$ matrices that have an integer inverse ([[grp.linear.eg-integer-matrices]]). For integer matrices $X, Y$ and an integer $m \ge 2$ write $X \equiv Y \pmod m$ when every entry of $X - Y$ is divisible by $m$. Put
+
+  $$\Gamma(m) = \lbrace g \in GL_n(\mathbb{Z}) : g \equiv I \pmod m \rbrace .$$
+
+  Replacing every entry of a matrix by its residue modulo $m$ is a homomorphism $\rho_m \colon GL_n(\mathbb{Z}) \to GL_n(\mathbb{Z}/m)$: an entry of a product is a sum of products of entries, and residues respect sums and products; the residue of $g^{-1}$ is an inverse of the residue of $g$. Its kernel is $\Gamma(m)$, so $\Gamma(m)$ is a normal subgroup of $GL_n(\mathbb{Z})$. For a prime $p$ the ring $\mathbb{Z}/p$ is the field $\mathbb{F}_p$.
+
+  1. *An odd prime.* Let $p$ be an odd prime. The only element of finite order in $\Gamma(p)$ is $I$.
+  2. *The prime $2$.* The only element of finite order in $\Gamma(4)$ is $I$. Every element $g$ of finite order in $\Gamma(2)$ satisfies $g^2 = I$.
+  3. *Every modulus from $3$ on.* For every integer $m \ge 3$ the only element of finite order in $\Gamma(m)$ is $I$.
+  4. *Finite subgroups.* Let $G$ be a finite subgroup of $GL_n(\mathbb{Z})$ and $p$ an odd prime. Then $\rho_p$ is injective on $G$. So $G$ is isomorphic to the subgroup $\rho_p(G)$ of $GL_n(\mathbb{F}_p)$, and
+
+     $$|G| \quad\text{divides}\quad |GL_n(\mathbb{F}_p)| = \prod_{i=0}^{n-1} (p^n - p^i) .$$
+
+     In particular every finite subgroup of $GL_n(\mathbb{Z})$ is isomorphic to a subgroup of $GL_n(\mathbb{F}_3)$, and for each $n$ the orders of the finite subgroups of $GL_n(\mathbb{Z})$ are bounded.
+
+  Part 2 cannot be improved to part 1: $-I$ lies in $\Gamma(2)$ and has order $2$ ([[grp.linear.false-kernel-modulo-two-torsion-free]]). Nor can "finite order" be dropped: for $n \ge 2$ the matrix $I + pE_{12}$, where $E_{12}$ has a single non-zero entry $1$ in row $1$ and column $2$, lies in $\Gamma(p)$ and has infinite order, since $(I + pE_{12})^k = I + kpE_{12}$.
+
+  For $n = 2$, part 4 with $p = 3$ says that the order of a finite subgroup of $GL_2(\mathbb{Z})$ divides $|GL_2(\mathbb{F}_3)| = 48$. The true orders are the divisors of $8$ and of $12$ ([[grp.linear.finite-subgroups-of-gl2-z]]).
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 808
+  last: 808
+references:
+- grp.linear.eg-integer-matrices
+- grp.linear.false-kernel-modulo-two-torsion-free
+- grp.linear.finite-subgroups-of-gl2-z
+requires:
+- atom: grp.linear.eg-integer-matrices
+  capability: read
+  reason: Defines the group of integer matrices with an integer inverse, in which the theorem takes place.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The target of reduction modulo a prime is the general linear group over the field with p elements.
+- atom: grp.homs.kernel-normal
+  capability: read
+  reason: The subgroup of matrices congruent to the identity is introduced as the kernel of the reduction homomorphism.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts 1 to 3 are about the elements of finite order.
+- atom: grp.linear.order-of-gl
+  capability: read
+  reason: Part 4 bounds the order of a finite subgroup by the order of the general linear group over a finite field.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/FiniteOrderIntegerMatrices.lean
+  declaration: Arche.Lessons.Linear.FiniteOrderIntegerMatrices.finiteOrderIntegerMatrices
+  scope: >-
+    All four parts, for Mathlib's GL (Fin n) ℤ with n any natural number (n = 0 included), and reduce m the map induced on GL by the ring homomorphism from ℤ to ZMod m. Congruence to I modulo m is stated as reduce m g = 1; the auxiliary theorem kernel_iff proves this equivalent to m dividing every entry of g - 1. Part 1 assumes p prime, p ≠ 2 and IsOfFinOrder g and concludes g = 1. Part 2 gives g = 1 modulo 4 and g² = 1 modulo 2. Part 3 is the same conclusion for every m ≥ 3. Part 4, for a finite subgroup G and a prime p ≠ 2, gives injectivity of reduction on G, an isomorphism of G with its image, that the order of G divides the order of GL (Fin n) (ZMod p), and the product formula for that order; the bound by the order of GL (Fin n) (ZMod 3) is a separate conjunct. There is no hypothesis beyond those of the prose. The remarks after part 4 (the matrix I + pE₁₂ of infinite order, the number 48 for n = 2) are not in the declaration.
+evidence_assessment:
+  value: certified
+  assessor: Astra

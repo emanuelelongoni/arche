@@ -1,0 +1,112 @@
+id: grp.linear.subgroups-of-affine-line-containing-translations.proof-read-off-the-multipliers
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the theorem on subgroups containing the translations: read off the set of multipliers.**
+
+  *Idea.* A subgroup $K$ that contains all the translations is determined by which multipliers occur in it: if one map with multiplier $c$ is in $K$, composing it with translations gives all $p$ maps with multiplier $c$. So $K$ is the set of all maps with multiplier in $U = \lambda(K)$. It remains to see that containing $T$ is the same as having order divisible by $p$, and to count the subgroups $U$ of the cyclic group $\mathbb{F}_p^\times$.
+
+  *Notation.* As in the statement: $f_{c,k}(x) = cx + k$, $t_s = f_{1,s}$, $T$ is the group of translations and $\lambda(f_{c,k}) = c$. Composition is $f_{c,k} \circ f_{c',k'} = f_{cc',\ ck' + k}$ ([[grp.zoo.affine-group-of-fp]]). In particular $\lambda$ is a homomorphism, $t_s \circ t_{s'} = t_{s + s'}$, and
+
+  $$t_s \circ f_{c,k} = f_{c,\ k + s} . \qquad (\ast)$$
+
+  **Step 1 (an element of order $p$ is a translation; (b) implies (a)).** Let $g \in G$ have order $p$ and put $c = \lambda(g)$. Since $\lambda$ is a homomorphism, $c^p = \lambda(g^p) = 1$. Also $c^{p-1} = 1$, because $c$ lies in the group $\mathbb{F}_p^\times$ of order $p - 1$ ([[grp.foundations.order-divides-group-order]]). Hence $c = c^p \cdot (c^{p-1})^{-1} = 1$, and $g = t_s$ is a translation; $s \ne 0$ because $g$ is not the identity. The powers of $t_s$ are $t_s^j = t_{js}$ for $j = 0, 1, \dots, p - 1$. As $s \ne 0$ in the field $\mathbb{F}_p$, the residues $js$ are $p$ different elements of $\mathbb{F}_p$, hence all of them. So $\langle g \rangle = T$.
+
+  Now let $K \le G$ with $p$ dividing $|K|$. By Cauchy's theorem ([[grp.actions.cauchy]]) $K$ has an element $g$ of order $p$, and then $T = \langle g \rangle \subseteq K$. This is (b) $\Rightarrow$ (a). Conversely, if $T \subseteq K$ then $|T| = p$ divides $|K|$ by Lagrange's theorem ([[grp.cosets.lagrange]]): (a) $\Rightarrow$ (b).
+
+  **Step 2, the core (a subgroup containing $T$ is the set of all maps with multiplier in $\lambda(K)$; (a) is equivalent to (d)).** Let $K \le G$ with $T \subseteq K$, and put $U = \lambda(K)$. It is a subgroup of $\mathbb{F}_p^\times$, being the image of a subgroup under a homomorphism.
+
+  *$K \subseteq G_U$.* If $g \in K$ then $\lambda(g) \in \lambda(K) = U$, which is the condition for $g$ to be in $G_U$.
+
+  *$G_U \subseteq K$.* Let $f_{c,k} \in G_U$, so $c \in U = \lambda(K)$. By the definition of the image there is an element of $K$ with multiplier $c$, say $f_{c,k'} \in K$. Its constant term $k'$ may differ from $k$, and the translations correct it: by $(\ast)$,
+
+  $$f_{c,k} = t_{k - k'} \circ f_{c,k'} .$$
+
+  Both factors are in $K$, the first because $T \subseteq K$. So $f_{c,k} \in K$.
+
+  Hence $K = G_U$ with $U = \lambda(K)$: (a) $\Rightarrow$ (d). Conversely every $G_U$ contains $T$, because $1 \in U$: (d) $\Rightarrow$ (a). Finally $\lambda(G_U) = U$, since $f_{c,0} \in G_U$ has multiplier $c$ for each $c \in U$; so in (d) the subgroup $U$ is $\lambda(K)$ and nothing else.
+
+  **Step 3 ((a) is equivalent to (c)).** If $T \subseteq K$, then for $x, y \in \mathbb{F}_p$ the element $t_{y - x} \in K$ carries $x$ to $y$, so $K$ is transitive. Conversely let $K$ be transitive on $\mathbb{F}_p$. By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-finite-count]]) the size $p$ of the orbit of the point $0$ divides $|K|$, which is (b), and (b) implies (a) by Step 1. This completes part 1.
+
+  **Step 4 (part 2).** By Step 2 the maps $U \mapsto G_U$ and $K \mapsto \lambda(K)$ are inverse to each other between the subgroups of $\mathbb{F}_p^\times$ and the subgroups of $G$ containing $T$: $\lambda(G_U) = U$ and $G_{\lambda(K)} = K$. If $U \subseteq U'$ then $G_U \subseteq G_{U'}$ by the definition, and if $G_U \subseteq G_{U'}$ then $U = \lambda(G_U) \subseteq \lambda(G_{U'}) = U'$. For normality let $g \in G$ and $f \in G_U$. Since $\mathbb{F}_p^\times$ is abelian,
+
+  $$\lambda(g \circ f \circ g^{-1}) = \lambda(g)\,\lambda(f)\,\lambda(g)^{-1} = \lambda(f) \in U,$$
+
+  so $g \circ f \circ g^{-1} \in G_U$.
+
+  **Step 5 (part 3: count).** The group $\mathbb{F}_p^\times$ is cyclic of order $p - 1$ ([[grp.foundations.units-mod-prime-cyclic]]). By part 2 of [[grp.foundations.subgroups-of-cyclic]] the order of each of its subgroups divides $p - 1$, and for each positive divisor $d$ of $p - 1$ it has exactly one subgroup of order $d$, namely $U_d = \lbrace c : c^d = 1 \rbrace$. If $d$ divides $e$ then $c^d = 1$ implies $c^e = 1$, so $U_d \subseteq U_e$; and if $U_d \subseteq U_e$ then $d = |U_d|$ divides $e = |U_e|$ by Lagrange's theorem.
+
+  The group $G_U$ has $p$ elements for each $c \in U$, so $|G_U| = p\,|U|$. Let $K \le G$ have order divisible by $p$. By part 1, $K = G_U$ with $U = \lambda(K)$, and $U = U_d$ for $d = |U|$, a divisor of $p - 1$; so $|K| = pd$ and $K = G_{U_d}$. Thus the subgroups of order divisible by $p$ are the groups $G_{U_d}$, one for each divisor $d$ of $p - 1$, of different orders $pd$; and by part 2, $G_{U_d} \subseteq G_{U_e}$ exactly when $U_d \subseteq U_e$, that is, when $d$ divides $e$. The semidirect decomposition $G_{U_d} = T \rtimes \lbrace f_{c,0} : c \in U_d \rbrace$ is part 3 of [[grp.zoo.affine-group-of-fp]]; the second factor is isomorphic to $U_d$, a subgroup of a cyclic group and so cyclic of order $d$. $\blacksquare$
+
+  *Where the hypotheses were used.* That $p$ is prime was used for Cauchy's theorem in Step 1 and to know that $\mathbb{F}_p$ is a field. The second gives that one non-zero translation generates all of $T$ (Step 1) and that $\mathbb{F}_p^\times$ is cyclic of order $p - 1$ (Step 5). The cancellation $c = c^p (c^{p-1})^{-1}$ needs nothing beyond the order $p - 1$ of the multiplier group. The hypothesis $T \subseteq K$ was used in Step 2 exactly once, to move the constant term.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 556
+  last: 556
+proves: grp.linear.subgroups-of-affine-line-containing-translations
+scope_review: reconciled
+references:
+- grp.zoo.affine-group-of-fp
+- grp.foundations.order-divides-group-order
+- grp.actions.cauchy
+- grp.cosets.lagrange
+- grp.actions.orbit-stabiliser-finite-count
+- grp.foundations.units-mod-prime-cyclic
+- grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.zoo.affine-group-of-fp
+  capability: apply
+  reason: Uses the composition rule of affine maps, the multiplier homomorphism, and the order and semidirect decomposition of the groups G_U.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: A subgroup of order divisible by p contains an element of order p.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The multiplier of any element has (p - 1)-th power 1, since it lies in a group of order p - 1.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order p of the translation subgroup divides the order of a subgroup containing it, and the order of a subgroup of the multiplier group divides the order of a larger one.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The order of a transitive group on p points is divisible by p.
+- atom: grp.foundations.units-mod-prime-cyclic
+  capability: apply
+  reason: The group of non-zero residues modulo p is cyclic of order p - 1.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group of order p - 1 has exactly one subgroup of each order d dividing p - 1, the set of solutions of c^d = 1.
+steps:
+- id: order-p-elements
+  inputs:
+  - p is prime, and the multiplier group has order p - 1
+  output: an element of order p has multiplier 1 and generates the translations; so a subgroup has order divisible by p exactly when it contains the translations
+- id: preimage
+  inputs:
+  - a subgroup K that contains the translations
+  output: 'core step: K is the set of all maps whose multiplier lies in the image U of K under the multiplier homomorphism, because a map with the right multiplier and the wrong constant term is corrected by a translation; conversely each G_U contains the translations and has multiplier set U'
+- id: transitive
+  inputs:
+  - the orbit-stabiliser theorem
+  output: a subgroup is transitive on the p points exactly when it contains the translations
+  after:
+  - order-p-elements
+- id: correspondence
+  inputs:
+  - the multiplier group is abelian
+  output: U -> G_U and K -> multipliers of K are inverse bijections that preserve inclusions in both directions, and every G_U is normal
+  after:
+  - preimage
+- id: count
+  inputs:
+  - the multiplier group is cyclic of order p - 1
+  output: there is exactly one subgroup of order pd for each divisor d of p - 1, these are all the subgroups of order divisible by p, they are ordered by divisibility of d, and each is a semidirect product of the translations by a cyclic group of order d
+  after:
+  - order-p-elements
+  - correspondence
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/AffineLineSubgroups.lean
+  declaration: Arche.Lessons.Linear.AffineLineSubgroups.readOffTheMultipliers
+  scope: All five steps are formalised on the same route, over ZMod p for every prime p. Step order-p-elements is order_p_elements, which compares the p-th and (p - 1)-th powers of the multiplier, generates every translation from one non-zero translation, and uses Cauchy's theorem and Lagrange's theorem. Step preimage is preimage, which corrects the constant term by multiplying on the left by the translation by k - k' and recovers U from the pure multiplications. Step transitive is transitive, with the translation by y - x and the orbit-stabiliser theorem at the point 0. Step correspondence is correspondence, which applies the multiplier map for the inclusions and computes the multiplier of a conjugate. Step count is count, which uses that the units of ZMod p are cyclic, the kernel of the d-th power map and the uniqueness of the subgroup of a given order in a cyclic group, and then the order formula, the list of all subgroups of order divisible by p, the divisibility criterion and the internal semidirect product with the cyclic complement of multiplications.

@@ -1,0 +1,58 @@
+id: grp.linear.finite-subgroups-of-gl2-z
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (elements of finite order and finite subgroups of $GL_2(\mathbb{Z})$).** Let $GL_2(\mathbb{Z})$ be the group of integer $2 \times 2$ matrices with determinant $1$ or $-1$ ([[grp.linear.eg-integer-matrices]]) and $SL_2(\mathbb{Z})$ its subgroup of matrices of determinant $1$.
+
+  1. *Orders of elements.* An element of finite order in $GL_2(\mathbb{Z})$ has order $1$, $2$, $3$, $4$ or $6$.
+  2. *Finite subgroups.* Let $G$ be a finite subgroup of $GL_2(\mathbb{Z})$. Put $G^+ = G \cap SL_2(\mathbb{Z})$ and $n = |G^+|$. Then $G^+$ is cyclic and $n \in \lbrace 1, 2, 3, 4, 6 \rbrace$. Moreover:
+     - if $G = G^+$, then $G$ is cyclic of order $n$;
+     - if $G \ne G^+$, then $|G| = 2n$, every element of $G \setminus G^+$ has order $2$, every $s \in G \setminus G^+$ and every $r \in G^+$ satisfy $s r s^{-1} = r^{-1}$, and $G$ is dihedral of order $2n$: $G \cong D_n$, with the conventions $D_1 \cong C_2$ and $D_2 \cong C_2 \times C_2$ of [[grp.zoo.eg-d1-and-d2]].
+
+  So a finite subgroup of $GL_2(\mathbb{Z})$ is isomorphic to one of the nine groups
+
+  $$C_1, \quad C_2, \quad C_3, \quad C_4, \quad C_6, \quad C_2 \times C_2, \quad D_3, \quad D_4, \quad D_6 ,$$
+
+  and its order is one of $1, 2, 3, 4, 6, 8, 12$: a divisor of $8$ or of $12$.
+
+  All nine groups occur, inside the symmetry groups of the square lattice and of the hexagonal lattice ([[grp.linear.eg-symmetries-of-the-square-and-hexagonal-lattices]]). The general bound of [[grp.linear.finite-subgroups-of-integer-matrices]] gives only that the order divides $48$. The list of orders in part 1 is the list of the crystallographic restriction ([[grp.linear.crystallographic-restriction]]), and for the same reason: the trace is an integer.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 809
+  last: 809
+references:
+- grp.linear.crystallographic-restriction
+- grp.linear.eg-integer-matrices
+- grp.linear.eg-symmetries-of-the-square-and-hexagonal-lattices
+- grp.linear.finite-subgroups-of-integer-matrices
+- grp.zoo.eg-d1-and-d2
+requires:
+- atom: grp.linear.eg-integer-matrices
+  capability: read
+  reason: Defines the group of integer matrices with determinant 1 or -1, whose finite subgroups are classified.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The subgroup of determinant 1 separates the cyclic case from the dihedral case.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 1 lists the possible orders of elements.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The subgroup of determinant 1 is asserted to be cyclic.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The second kind of finite subgroup is a dihedral group.
+- atom: grp.zoo.eg-d1-and-d2
+  capability: read
+  reason: Fixes the meaning of the dihedral groups of orders 2 and 4 that occur in part 2.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/FiniteSubgroupsOfGL2Z.lean
+  declaration: Arche.Lessons.Linear.FiniteSubgroupsOfGL2Z.finiteSubgroupsOfGL2Z
+  scope: >-
+    Parts 1 and 2 for Mathlib's GL (Fin 2) ℤ. Part 1: for every g with IsOfFinOrder g, orderOf g is 1, 2, 3, 4 or 6. Part 2: for every subgroup G with Finite G, with plus G the kernel of the determinant on G (a subgroup of G, so that G = G⁺ reads plus G = ⊤) and n its cardinality: n is 1, 2, 3, 4 or 6; plus G is cyclic; if plus G = ⊤ then G is cyclic of order n; otherwise G has 2n elements, every element outside plus G has order 2 and conjugates every element of plus G to its inverse, and G is isomorphic to Mathlib's DihedralGroup n. There is no hypothesis beyond those of the prose. The list of nine groups and of orders follows from part 2 and is not a separate conjunct; that all nine occur is the example grp.linear.eg-symmetries-of-the-square-and-hexagonal-lattices, checked by the Sage replay and not by this declaration.
+evidence_assessment:
+  value: certified
+  assessor: Astra

@@ -1,0 +1,25 @@
+id: grp.linear.false-affine-primitive-iff-no-invariant-subspace
+kind: refuted-claim
+cluster: linear
+status: draft
+body: |-
+  **False: "let $V \ne \lbrace 0 \rbrace$ be a vector space over a field $F$ and $H \le GL(V)$. If $H$ preserves no subspace of $V$ other than $\lbrace 0 \rbrace$ and $V$, then the group $A(V, H)$ of the maps $v \mapsto h(v) + b$ with $h \in H$, $b \in V$ acts primitively on $V$".**
+
+  *Why it is tempting.* Over the field $\mathbb{F}_p$ it is true, and there the condition is also necessary (part 3 of [[grp.linear.affine-primitive-criterion]]). The elements of $H$ are linear maps, so it is natural to test them on subspaces. And the other direction is true over every field: an invariant subspace other than $\lbrace 0 \rbrace$ and $V$ is an invariant additive subgroup, so its cosets are blocks.
+
+  *What is true.* The action is primitive exactly when $H$ preserves no subgroup of the additive group $(V, +)$ other than $\lbrace 0 \rbrace$ and $V$ (part 2 of the same theorem). Over a field other than $\mathbb{F}_p$ there are additive subgroups that are not subspaces, and $H$ may preserve one of them.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 545
+  last: 545
+references:
+- grp.linear.affine-primitive-criterion
+requires:
+- atom: grp.linear.affine-group-with-linear-part
+  capability: read
+  reason: The claim is about the group of maps v -> h(v) + b with h in H.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: The claimed conclusion is that the action is primitive.
+prerequisite_assessment:
+  assessor: Fable

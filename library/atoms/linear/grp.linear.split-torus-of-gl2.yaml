@@ -26,10 +26,10 @@ requires:
 prerequisite_assessment:
   assessor: Fable
 lean:
-  path: lean/Arche/Lessons/Linear/ConjugacyInGL2.lean
-  declaration: Arche.Lessons.Linear.ConjugacyInGL2.commuteWithDistinctDiagonal
-  scope: Over an arbitrary field, a 2 by 2 matrix commutes with the diagonal matrix with distinct entries a, b exactly when it is diagonal. This is the middle step of the proof. The change of basis, the isomorphism with the product of two copies of the multiplicative group and the order over a finite field are not formalised.
+  path: lean/Arche/Lessons/Linear/SplitTorus.lean
+  declaration: Arche.Lessons.Linear.SplitTorus.splitTorus
+  scope: 'For g in GL₂(F) over any field with distinct eigenvalues a, b and non-zero eigenvectors v, w: the matrix P with columns v, w is invertible, P⁻¹ g P is the diagonal matrix with entries a, b, the centraliser of g is the conjugate by P of the diagonal subgroup, it consists of the invertible matrices having v and w as eigenvectors, it is isomorphic to Fˣ × Fˣ, and over a finite field it has (q − 1)² elements. This is the whole proposition; that the centraliser depends only on the two eigenlines is read off the eigenvector criterion.'
 evidence_assessment:
-  value: replayed
-  assessor: Sol
-  reason: The Lean declaration covers only the centraliser of a diagonal matrix with distinct entries, not the change of basis or the order. The Sage replay grp.linear.conjugacy-classes-of-gl2 checks the finite cases q = 2, 3, 4, 5, 7, 8, 9.
+  value: certified
+  assessor: Astra
+  reason: The Lean declaration follows the proof by diagonalising and comparing entries and covers the whole proposition. The Sage replay grp.linear.conjugacy-classes-of-gl2 also checks the finite cases q = 2, 3, 4, 5, 7, 8, 9.

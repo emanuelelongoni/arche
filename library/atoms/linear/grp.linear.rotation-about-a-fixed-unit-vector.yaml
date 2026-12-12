@@ -30,3 +30,11 @@ requires:
   reason: The conclusion is expressed with the rotation of the plane by an angle t.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/EulerRotation.lean
+  declaration: Arche.Lessons.Linear.EulerRotation.rotation
+  scope: >-
+    Parts 1 to 5 for a real 3 by 3 matrix A in SO(3) and a vector u with u . u = 1 and Au = u, collected in the proposition RotationFacts. A positive orthonormal basis beginning with u is a matrix P in SO(3) with first column u; such a P exists; for every such P, AP = P rot(t) and the two displayed equations hold for one t that does not depend on P, any other angle for the same P differs from t by a multiple of 2 pi, and the basis (-u, w, v) has angle -t; tr A = 1 + 2 cos t; for A != I, t is not a multiple of 2 pi, the fixed vectors are the multiples of u and the fixed unit vectors are u and -u. The formal proof classifies the block through Mathlib's description of SO(2) and the complex argument where the written proof uses the classification of plane isometries.
+evidence_assessment:
+  value: certified
+  assessor: Astra

@@ -36,6 +36,9 @@ requires:
 - atom: grp.linear.reflections-generate-orthogonal-groups
   capability: apply
   reason: Part 4 writes every element of SO(3) as a product of two reflections.
+- atom: grp.linear.reflection-in-a-hyperplane
+  capability: apply
+  reason: Part 1 says that a reflection fixes every vector of its hyperplane, so both reflections fix the common vector.
 - atom: grp.linear.rank-nullity
   capability: apply
   reason: Two planes through 0 in a space of dimension 3 are the kernel of a linear map to R^2, which has dimension at least 1.

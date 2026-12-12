@@ -37,3 +37,11 @@ relations:
   reason: Parts 2 to 4 are that proposition applied to the fixed unit vector that part 1 provides.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/EulerRotation.lean
+  declaration: Arche.Lessons.Linear.EulerRotation.eulerRotation
+  scope: >-
+    For every real 3 by 3 matrix A in SO(3): a vector u with u . u = 1 and Au = u exists (part 1), and RotationFacts A u holds for every such u, which contains parts 2 to 4: the rotation equations in every positive orthonormal basis beginning with u, tr A = 1 + 2 cos t, A = I exactly when tr A = 3, and for A != I the fixed line, the uniqueness of the unit axis up to sign, the uniqueness of the angle modulo 2 pi and the change of sign of the angle under u -> -u. The fixed vector is obtained by the determinant argument; the proofs by the real root of the cubic and by two reflections are not formalised, nor is the remark on the complex eigenvalues.
+evidence_assessment:
+  value: certified
+  assessor: Astra

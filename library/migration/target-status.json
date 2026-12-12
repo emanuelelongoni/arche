@@ -5745,5 +5745,224 @@
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
     "description": "each equivalence is a theorem of an earlier lesson: grp.free.basis-criterion, grp.free.ping-pong with the action on reduced words, and grp.free.free-action-implies-free with grp.free.tree-of-reduced-words"
+  },
+  "grp.series.false-every-subgroup-is-subnormal": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.series.yaml",
+    "description": "every subgroup of a finite group is subnormal",
+    "successors": [
+      "grp.series.false-every-subgroup-subnormal",
+      "grp.series.false-every-subgroup-subnormal.witness"
+    ]
+  },
+  "grp.series.false-product-of-subnormal-subgroups-is-a-subgroup": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.series.yaml",
+    "description": "if H and K are subnormal in G then the set H K is a subgroup",
+    "successors": [
+      "grp.series.join-of-subnormals-finite",
+      "grp.series.eg-subnormal-subgroups-of-d4",
+      "x.grp.series.subnormal-series.08.solution",
+      "x.grp.series.mixed-sheet.21.solution"
+    ]
+  },
+  "grp.series.false-overgroup-of-subnormal-is-subnormal": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.series.yaml",
+    "description": "if H sn G and H <= K <= G then K sn G",
+    "successors": [
+      "grp.series.false-every-subgroup-subnormal",
+      "grp.series.false-every-subgroup-subnormal.witness"
+    ]
+  },
+  "grp.series.false-defect-at-most-two": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.series.yaml",
+    "description": "a subnormal subgroup is normal in a normal subgroup",
+    "successors": [
+      "grp.series.false-subnormal-defect-at-most-two",
+      "grp.series.false-subnormal-defect-at-most-two.witness"
+    ]
+  },
+  "grp.series.subnormal-closure-properties.proof-intersect-or-map-the-whole-chain": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.series.yaml",
+    "description": "apply the operation to every term of a subnormal series: intersecting with K, taking images or taking preimages keeps each term normal in the next",
+    "successors": [
+      "grp.series.subnormal-closure-properties.proof-intersect-and-project"
+    ]
+  },
+  "grp.series.normal-closure-series.proof-induction-down-a-given-series": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.series.yaml",
+    "description": "if H = K_d normal in ... normal in K_0 = G is any series, then H_i lies in K_i by induction, because K_(i+1) is a normal subgroup of K_i containing H and H_i lies in K_i",
+    "successors": [
+      "grp.series.normal-closure-series.proof-descend-at-least-as-fast"
+    ]
+  },
+  "grp.series.subnormal-coprime-is-normal.proof-characteristic-in-the-next-term": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.series.yaml",
+    "description": "if H is normal in H_1 with coprime order and index then H is the set of x in H_1 with x^|H| = e, so it is characteristic in H_1 and normal in H_2; repeat up the series",
+    "successors": [
+      "grp.series.subnormal-coprime-index-normal.proof-only-subgroup-of-its-order"
+    ]
+  },
+  "grp.series.subnormal-coprime-is-normal.proof-induction-on-defect-through-the-quotient": {
+    "state": "not-a-target",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.series.yaml",
+    "description": "a second packaging by induction on the defect: H is normal in the last term H_(d-1) by induction, and a normal subgroup of coprime order and index is the unique subgroup of its order there, so conjugation by G preserves it",
+    "successors": [
+      "grp.series.subnormal-coprime-index-normal.proof-only-subgroup-of-its-order",
+      "grp.series.subnormal-coprime-index-normal.proof-largest-normal-pi-subgroup",
+      "grp.series.subnormal-coprime-index-normal.proof-largest-normal-pi-subgroup.comparison"
+    ],
+    "reason": "Superseded. The blueprint planned two proofs of this theorem and called this one a second packaging of the first. The catalogue has two proofs. Proof A (the first successor) already holds both ingredients of this item: it is an induction on the length of a chain from H to G, and its key step is that a normal subgroup of coprime order and index is the only subgroup of its order, hence characteristic. It removes the term next to H where this item removes the term next to G. The place of the second proof was taken by Proof B (the second successor), a different argument through the largest normal pi-subgroup, and the comparison atom (the third successor) sets the two side by side. The induction from the top is not written as a proof of its own and is not planned."
+  },
+  "grp.series.subnormal-times-normal.proof-multiply-the-chain-by-n": {
+    "state": "not-a-target",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.series.yaml",
+    "description": "H_i N is normal in H_(i+1) N because both H_(i+1) and N normalise it",
+    "successors": [
+      "grp.series.subnormal-times-normal.proof-project-to-the-quotient-and-pull-back"
+    ],
+    "reason": "Superseded. The blueprint plans one proof of this theorem and the catalogue has one, the successor. It maps H to G/N, where the image is subnormal of defect at most d, and pulls the image back, which gives HN; it quotes the parts on images and preimages of the closure theorem. The chain it produces is the chain of the subgroups H_i N of this item, but the direct check that H_(i+1) and N both normalise H_i N is not written and is not planned."
+  },
+  "grp.series.subnormal-series": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.series.yaml",
+    "description": "a subnormal series of G is a chain G = G_0 >= G_1 >= ... >= G_n = 1 with each G_(i+1) normal in G_i; its factors are the quotients G_i / G_(i+1); it is a normal series if every G_i is normal in G; its length is the number of non-trivial factors",
+    "successors": [
+      "grp.series.subnormal-subgroup"
+    ]
+  },
+  "grp.series.maximal-normal-subgroup.proof-correspondence-of-normal-subgroups": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.series.yaml",
+    "description": "normal subgroups of G/N correspond to normal subgroups of G containing N",
+    "successors": [
+      "grp.homs.maximal-normal-subgroup.proof-correspondence-of-normal-subgroups",
+      "grp.series.maximal-normal-subgroup.proof-take-a-largest-proper-normal-subgroup"
+    ]
+  },
+  "grp.pgroups.false-order-statistics-determine-order-16": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.pgroups.yaml",
+    "description": "groups of order 16 with the same number of elements of each order are isomorphic",
+    "successors": [
+      "grp.classification.false-order-statistics-complete",
+      "grp.classification.false-order-statistics-complete.witness",
+      "grp.abelian.false-order-statistics-determine-nonabelian",
+      "grp.pgroups.order-16-invariants"
+    ]
+  },
+  "grp.pgroups.false-centre-of-order-2-dihedral": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.pgroups.yaml",
+    "description": "a group of order 16 with centre of order 2 is dihedral",
+    "successors": [
+      "grp.pgroups.order-16-invariants",
+      "grp.pgroups.eg-four-groups-of-order-16-with-element-of-order-8"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim, with its witness atom (the semidihedral group SD_16 and the generalised quaternion group Q_16: each has order 16 and centre of order 2, and neither is isomorphic to the dihedral group D_8). The facts are in the table of the first successor (centre of order 2 for D_8, Q_16 and SD_16; 9, 1 and 5 involutions; the nine groups pairwise not isomorphic) and in the table of the second, but no atom states the claim or draws the instance. The refuted claim should say what is true instead: a group of order 16 with centre of order 2 is one of D_8, Q_16, SD_16, which follows from the list of the fourteen groups and the column of centres"
+    ]
+  },
+  "grp.pgroups.false-order-16-cyclic-index-2-or-direct-product": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.pgroups.yaml",
+    "description": "a non-abelian group of order 16 has a cyclic subgroup of index 2 or is a direct product of smaller groups",
+    "successors": [
+      "grp.pgroups.order-16-invariants",
+      "grp.classification.eg-order-16-families"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim, with its witness atom (C_4 x| C_4, (C_4 x C_2) x| C_2 and the central product C_4 o D_4: each is non-abelian of order 16, has no cyclic subgroup of index 2 and is not the direct product of two proper subgroups). The first successor gives exponent 4 for the three groups, so none has an element of order 8. That none of them is a direct product of two proper subgroups is asserted in the second successor as a fact checked by its script, for the seven groups of its families 3 and 4, and is proved nowhere",
+      "a proof that the three groups are not direct products of two proper subgroups; for example from the table of invariants: in a non-abelian direct product of two proper subgroups of order 16 one factor is non-abelian, so of order 8, and the other has order 2, so the group is C_2 x D_4 or C_2 x Q_8; and the triples (d, number of involutions, exponent) of the three groups differ from those of C_2 x D_4 and C_2 x Q_8"
+    ]
+  },
+  "grp.pgroups.order-16-list.proof-outline-by-frattini-rank": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.pgroups.yaml",
+    "description": "d = 1 and d = 4 are immediate; for d = 3 the Frattini subgroup has order 2 and the squaring map is a quadratic map on F_2^3; for d = 2 the Frattini subgroup has order 4 and one sorts by whether an element of order 8 exists",
+    "residual": [
+      "a second proof atom of grp.pgroups.order-16-list that sorts the groups of order 16 by the rank d(G) = dim G/Phi(G): d = 1 gives C_16 and d = 4 gives C_2^4; for d = 3 the Frattini subgroup has order 2 and is central, the squaring map induces a map from G/Phi(G), a space of dimension 3 over F_2, to Phi(G) whose polar form is the commutator, and the classes of such maps give C_4 x C_2 x C_2, C_2 x D_4, C_2 x Q_8 and C_4 o D_4; for d = 2 the Frattini subgroup has order 4, and the eight groups are sorted by whether an element of order 8 exists (C_8 x C_2, D_8, Q_16, SD_16, M_16 with one; C_4 x C_4, C_4 x| C_4, (C_4 x C_2) x| C_2 without). Nothing of this route is written: the only proof of the list, grp.pgroups.order-16-list.proof-by-largest-element-order, sorts by abelian or not and then by the largest element order, and the exercise x.grp.pgroups.automorphisms.17 computes the Frattini subgroup of four of the groups with d = 2 only"
+    ]
+  },
+  "grp.pgroups.order-16-list.proof-outline-by-largest-element-order": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.pgroups.yaml",
+    "description": "exponent 16 or 2: one group each; exponent 8: the cyclic-maximal-subgroup theorem; exponent 4: choose a normal subgroup of order 8 containing an element of order 4 and analyse the action of an outside element",
+    "successors": [
+      "grp.pgroups.order-16-list.proof-by-largest-element-order",
+      "grp.pgroups.order-16-without-element-of-order-8.proof-act-on-an-abelian-subgroup-of-index-2"
+    ]
+  },
+  "grp.pgroups.order-16-with-element-of-order-8.proof-quote-the-cyclic-maximal-subgroup-theorem": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.pgroups.yaml",
+    "description": "an element of order 8 generates a subgroup of index 2",
+    "successors": [
+      "grp.pgroups.order-16-list.proof-by-largest-element-order",
+      "grp.pgroups.cyclic-maximal-subgroup",
+      "grp.pgroups.eg-four-groups-of-order-16-with-element-of-order-8"
+    ]
+  },
+  "grp.pgroups.order-p-fourth-abelian-subgroup.proof-centre-large-or-centralise-a-normal-subgroup": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.pgroups.yaml",
+    "description": "if the centre has order at least p^2 adjoin one element; otherwise take a normal subgroup N of order p^2, whose centraliser has index at most p, and adjoin to N an element of the centraliser",
+    "successors": [
+      "grp.pgroups.order-p-fourth-abelian-subgroup.proof-centralise-a-normal-subgroup-of-order-p-squared"
+    ]
+  },
+  "grp.pgroups.normal-abelian-subgroup-bound.proof-embed-the-quotient-in-automorphisms": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.pgroups.yaml",
+    "description": "for A maximal normal abelian of order p^a, G/A embeds in Aut(A), whose p-part is at most p^(a(a-1)/2) by the divisibility theorem for automorphism groups",
+    "successors": [
+      "grp.pgroups.normal-abelian-subgroup-bound.proof-count-generator-images-along-an-invariant-chain"
+    ]
+  },
+  "grp.pgroups.p-subgroups-of-gl-are-unitriangular.proof-fix-a-vector-then-induct-on-the-quotient-space": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.pgroups.yaml",
+    "description": "the p^n - 1 non-zero vectors cannot all lie in orbits of size divisible by p, so some line is fixed pointwise; the group acts on the quotient by that line, and induction builds the flag",
+    "successors": [
+      "grp.linear.p-subgroups-fix-a-vector.proof-fixed-point-congruence-on-a-finite-invariant-subspace"
+    ]
+  },
+  "grp.order.modular-chain-lengths.proof-refine-each-chain-by-the-other": {
+    "state": "not-a-target",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.order.yaml",
+    "description": "insert x_(i-1) join (x_i meet y_j) into one chain and y_(j-1) join (y_j meet x_i) into the other; the modular law matches the new intervals in pairs, as in the refinement theorem for series, and maximal chains cannot be refined",
+    "successors": [
+      "grp.order.modular-chain-lengths.proof-induct-across-a-diamond",
+      "grp.order.modular-chain-lengths.proof-push-the-chain-above-the-first-cover",
+      "grp.order.modular-chain-lengths.proof-measure-both-sides-of-the-diamond.comparison",
+      "grp.series.refinement-of-normal-series.proof-modular-lattice-perspectivity"
+    ],
+    "reason": "Superseded. The blueprint planned two proofs that the finite maximal chains between two elements of a modular lattice have one length, and the catalogue has two: Proof A (the first successor) inducts across a diamond, as planned, and Proof B (the second successor), which joins every element of a chain with the first cover and uses cancellation, took the place of this refinement proof and proves more (no chain in the interval is longer). The comparison atom (the third successor) records that neither proof is the refinement argument of Schreier's theorem, which would also work. That argument is written in lattice form for the normal subgroups of a group in the fourth successor, where it refines two normal series; it is not written as a proof of equal chain lengths and is not planned."
   }
 }

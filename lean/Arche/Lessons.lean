@@ -205,6 +205,7 @@ import Arche.Lessons.Products.SemidirectFamilies
 import Arche.Lessons.Products.SemidirectIsomorphismCriterion
 import Arche.Lessons.Products.SemidirectOrderTwelve
 import Arche.Lessons.Products.SemidirectProducts
+import Arche.Lessons.Series.JoinOfSubnormals
 import Arche.Lessons.Zoo.CubeRotations
 import Arche.Lessons.Zoo.IcosahedronAction
 import Arche.Lessons.Zoo.IcosahedronCells

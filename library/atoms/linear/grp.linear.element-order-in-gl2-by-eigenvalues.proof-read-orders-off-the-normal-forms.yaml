@@ -1,0 +1,63 @@
+id: grp.linear.element-order-in-gl2-by-eigenvalues.proof-read-orders-off-the-normal-forms
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* Each of the four kinds of element has a form in which its powers can be written down: a scalar, a diagonal matrix, a scalar plus a matrix of square zero, or an element of a cyclic group of order $q^2 - 1$.
+
+  For $a \in \mathbb{F}_q^\ast$ the order $|a|$ divides $q - 1$ ([[grp.foundations.order-divides-group-order]]). In particular $p$ does not divide $|a|$, because $p$ divides $q$.
+
+  *Case 1.* $(aI)^k = a^k I$, which is $I$ exactly when $a^k = 1$.
+
+  *Case 2.* The diagonal matrix $d$ with entries $a, b$ is not scalar and has the same characteristic polynomial as $g$, so $g$ is conjugate to $d$ by part 1 of [[grp.zoo.two-by-two-normal-form]] ($a, b \ne 0$ because $ab = \det g$). Conjugate elements have the same order ([[grp.foundations.order-of-conjugate]]). And $d^k$ is the diagonal matrix with entries $a^k, b^k$, which is $I$ exactly when $|a|$ and $|b|$ both divide $k$. So $|g| = \operatorname{lcm}(|a|, |b|)$, and the least common multiple of two divisors of $q - 1$ divides $q - 1$.
+
+  *Case 3.* Here $\operatorname{tr} g = 2a$ and $\det g = a^2 \ne 0$. Put $N = g - aI$. Then $N \ne 0$ because $g$ is not scalar, and by [[grp.linear.two-by-two-trace-determinant-identity]]
+
+  $$N^2 = g^2 - 2a g + a^2 I = 0 .$$
+
+  Since $aI$ and $N$ commute and $N^2 = 0$, the binomial formula gives, for $k \ge 1$,
+
+  $$g^k = (aI + N)^k = a^k I + k a^{k-1} N .$$
+
+  The matrices $I$ and $N$ are linearly independent: if $N = cI$ then $c^2 = 0$, so $c = 0$ and $N = 0$. So $g^k = I$ exactly when $a^k = 1$ and $k a^{k-1} = 0$ in $\mathbb{F}_q$, that is, when $|a|$ divides $k$ and $p$ divides $k$. As $p$ and $|a|$ are coprime, this happens exactly when $p|a|$ divides $k$. So $|g| = p|a|$. It divides $p(q-1)$; it is divisible by $p$, and $p$ does not divide $q^2 - 1$, so it does not divide $q^2 - 1$.
+
+  *Case 4.* By [[grp.linear.nonsplit-torus-of-gl2]], $g$ lies in its own centraliser $K \setminus \lbrace 0 \rbrace$, a group of order $q^2 - 1$, so $|g|$ divides $q^2 - 1$ ([[grp.foundations.order-divides-group-order]]). Suppose $g^{q-1} = I$. In the field $K$ the polynomial $x^{q-1} - 1$ has at most $q - 1$ roots, and the $q - 1$ non-zero scalars are roots. So $g$ would be scalar, which it is not. Hence $|g|$ does not divide $q - 1$.
+
+  *The consequence.* The four cases cover every element (a monic quadratic with a root in $\mathbb{F}_q$ splits there), $q - 1$ divides both $q^2 - 1$ and $p(q-1)$, and the orders in cases 3 and 4 divide $p(q-1)$ and $q^2 - 1$. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 502
+  last: 502
+proves: grp.linear.element-order-in-gl2-by-eigenvalues
+scope_review: reconciled
+references:
+- grp.foundations.order-divides-group-order
+- grp.foundations.order-of-conjugate
+- grp.linear.nonsplit-torus-of-gl2
+- grp.linear.two-by-two-trace-determinant-identity
+- grp.zoo.two-by-two-normal-form
+- tech.classify-matrices-by-canonical-form
+annotations:
+  uses_note:
+  - A non-zero polynomial of degree $d$ over a field has at most $d$ roots in that field.
+requires:
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Orders in the multiplicative group of the field divide q - 1, and orders in the centraliser of case 4 divide q^2 - 1.
+- atom: grp.zoo.two-by-two-normal-form
+  capability: apply
+  reason: Part 1 conjugates a matrix with two different eigenvalues in the field to a diagonal matrix.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: The order of g equals the order of the diagonal matrix it is conjugate to.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: Shows that g - aI has square zero when the characteristic polynomial is (x - a)^2.
+- atom: grp.linear.nonsplit-torus-of-gl2
+  capability: apply
+  reason: Places a matrix without eigenvalue in the field inside a field K whose multiplicative group has order q^2 - 1.
+techniques:
+- atom: tech.classify-matrices-by-canonical-form
+  citation: 'The order is read off one canonical form for each kind of characteristic polynomial ([[tech.classify-matrices-by-canonical-form]]): a diagonal matrix in case 2, a scalar plus a matrix of square zero in case 3.'
+prerequisite_assessment:
+  assessor: Fable

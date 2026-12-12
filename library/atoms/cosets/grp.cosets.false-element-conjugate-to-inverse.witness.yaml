@@ -13,3 +13,18 @@ source:
 refutes: grp.cosets.false-element-conjugate-to-inverse
 references:
 - grp.cosets.eg-classes-of-small-groups
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Uses the residues modulo n under addition.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: A_4 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.eg-classes-of-small-groups
+  capability: apply
+  reason: Gives the class of (1 2 3) in A_4.
+prerequisite_assessment:
+  assessor: Fable

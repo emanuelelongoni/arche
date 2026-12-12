@@ -21,3 +21,15 @@ relations:
   reason: The theorem on well-definedness starts from the partition into left cosets of a given subgroup;
     the theorem on compatible partitions starts from any partition and shows it must be such a coset partition,
     with the block of e normal.
+requires:
+- atom: grp.cosets.compatible-partition
+  capability: read
+  reason: The theorem classifies the compatible partitions of a group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The compatible partitions correspond to the normal subgroups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 1 identifies the group of blocks with G/N.
+prerequisite_assessment:
+  assessor: Fable

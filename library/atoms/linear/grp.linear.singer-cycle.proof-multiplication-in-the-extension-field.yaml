@@ -1,0 +1,47 @@
+id: grp.linear.singer-cycle.proof-multiplication-in-the-extension-field
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* Multiplication by a non-zero element of the big field is a linear map over the small field, and the non-zero elements of a field act on themselves by multiplication with no fixed points and a single orbit.
+
+  *Part 1.* $K$ is a vector space over $F$ under its own addition and multiplication by elements of $F$. It is finite, so it has a finite basis, with $d$ elements say; then $|K| = q^d$, so $d = n$. For $a \in K^\ast$, $x, y \in K$ and $c \in F$,
+
+  $$m_a(x + y) = ax + ay, \qquad m_a(cx) = a(cx) = c(ax) ,$$
+
+  so $m_a$ is $F$-linear. Also $m_a m_b = m_{ab}$ and $m_1 = \mathrm{id}$, so $m_a$ is invertible with inverse $m_{a^{-1}}$, and $a \mapsto m_a$ is a homomorphism $K^\ast \to GL_F(K)$. It is injective because $m_a(1) = a$.
+
+  *Part 2.* By part 1, $S$ is isomorphic to $K^\ast$, which has $q^n - 1$ elements and is cyclic by [[grp.abelian.finite-subgroup-of-field-cyclic]]. Let $x, y \in K$ be non-zero. Then $m_a(x) = y$ exactly when $a = y x^{-1}$. So there is exactly one element of $S$ carrying $x$ to $y$: the action of $S$ on $K \setminus \lbrace 0 \rbrace$ is transitive, and taking $y = x$ shows that every stabiliser is trivial. It is regular ([[grp.actions.regular-action]]).
+
+  *Part 3.* Let $\beta : F^n \to K$ be the $F$-linear bijection $\beta(c_1, \dots, c_n) = c_1 b_1 + \cdots + c_n b_n$. The matrix of a linear map $h$ of $K$ in the basis $b_1, \dots, b_n$ is the matrix of $\beta^{-1} h \beta$, and $h \mapsto \beta^{-1} h \beta$ is an isomorphism from $GL_F(K)$ to the group of invertible linear maps of $F^n$, which is $GL_n(F)$ ([[grp.linear.general-linear-group]]). It carries $S$ to a cyclic subgroup $S'$ of order $q^n - 1$. Since $\beta$ is a bijection from the non-zero vectors of $F^n$ to $K \setminus \lbrace 0 \rbrace$ with $\beta\big((\beta^{-1} h \beta) v\big) = h(\beta v)$, the action of $S'$ on the non-zero vectors of $F^n$ is regular because that of $S$ on $K \setminus \lbrace 0 \rbrace$ is. A generator of $S'$ has order $q^n - 1$. $\blacksquare$
+
+  *What depends on the basis.* Another basis changes $\beta$ by an invertible matrix and replaces $S'$ by a conjugate subgroup of $GL_n(F)$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 499
+  last: 499
+proves: grp.linear.singer-cycle
+scope_review: reconciled
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.actions.regular-action
+- grp.linear.general-linear-group
+- tech.realise-inside-a-concrete-group
+annotations:
+  uses_note:
+  - A finite vector space over a field with $q$ elements has a finite basis, and with a basis of $d$ elements it has $q^d$ elements.
+requires:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The multiplicative group of the finite field K is cyclic.
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: Identifies the invertible linear maps of F^n with the group of invertible n by n matrices, so that a choice of basis of K turns S into a subgroup of that group.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: The conclusion is that the action on non-zero vectors is transitive with trivial stabilisers.
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: A cyclic group of order q^n - 1 is produced inside the group of invertible matrices by letting the multiplicative group of the larger field act on that field by multiplication ([[tech.realise-inside-a-concrete-group]]).
+prerequisite_assessment:
+  assessor: Fable

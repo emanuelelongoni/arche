@@ -1,0 +1,41 @@
+id: grp.linear.general-linear-group-over-a-commutative-ring
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Proposition (the general linear group over a commutative ring).** Let $R$ be a commutative ring with $1$, let $n \ge 1$, and let $M_n(R)$ be the set of $n \times n$ matrices with entries in $R$, a monoid under matrix multiplication with neutral element $I$. Let $R^\times$ be the group of units of $R$. For $A \in M_n(R)$ the following are equivalent.
+
+  1. $A$ is invertible in $M_n(R)$: there is $B \in M_n(R)$ with $AB = BA = I$.
+  2. $\det A \in R^\times$.
+
+  When they hold, $A^{-1} = (\det A)^{-1} \operatorname{adj}(A)$, where $\operatorname{adj}(A)$ is the adjugate of $A$. The *general linear group* of degree $n$ over $R$ is
+
+  $$GL_n(R) = \lbrace A \in M_n(R) : A \text{ is invertible} \rbrace = \lbrace A \in M_n(R) : \det A \in R^\times \rbrace ,$$
+
+  a group under matrix multiplication, and $\det : GL_n(R) \to R^\times$ is a homomorphism.
+
+  If $R = F$ is a field, then $R^\times = F \setminus \lbrace 0 \rbrace$ and this is the group $GL_n(F)$ of [[grp.linear.general-linear-group]]. If $R = \mathbb{Z}$, condition 2 reads $\det A = \pm 1$ ([[grp.linear.eg-integer-matrices]]). Over a ring that is not a field, $\det A \ne 0$ is not enough: the integer matrix with rows $(2, 0)$ and $(0, 1)$ has determinant $2$ and no integer inverse.
+source:
+  path: library/migration/source/blueprint/grp.foundations.yaml
+  first: 124
+  last: 124
+references:
+- grp.linear.eg-integer-matrices
+- grp.linear.general-linear-group
+requires:
+- atom: grp.foundations.units-of-a-monoid
+  capability: read
+  reason: The group is defined as the set of invertible elements of the monoid of n by n matrices, and the units of R are the invertible elements of its multiplicative monoid.
+relations:
+- relation: generalises
+  target: grp.linear.general-linear-group
+  reason: Over a field the units are the non-zero elements, and the proposition becomes the description of the general linear group by non-zero determinant.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/ConjugacyInGL2.lean
+  declaration: Arche.Lessons.Linear.ConjugacyInGL2.matrixUnitAndInverse
+  scope: For a commutative ring and square matrices indexed by any finite type, including the empty one, a matrix is a unit exactly when its determinant is a unit, and then its inverse is the inverse of the determinant times the adjugate. The companion declaration determinantOnUnits is the determinant homomorphism on units. The remarks on fields and on the integers have no separate declarations.
+evidence_assessment:
+  value: certified
+  assessor: Sol

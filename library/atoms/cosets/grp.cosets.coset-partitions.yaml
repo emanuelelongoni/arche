@@ -12,6 +12,9 @@ requires:
 - atom: grp.cosets.coset
   capability: read
   reason: Defines both families of translates.
+- atom: grp.order.partition
+  capability: read
+  reason: The conclusion is that each family of cosets is a partition of the group.
 relations:
 - relation: implies-in-context
   target: grp.cosets.left-cosets-partition
@@ -19,3 +22,5 @@ relations:
 - relation: implies-in-context
   target: grp.cosets.right-cosets-partition
   reason: The second assertion is the partition by right cosets.
+prerequisite_assessment:
+  assessor: Fable

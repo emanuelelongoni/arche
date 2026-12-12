@@ -16,3 +16,12 @@ relations:
 - relation: same-idea-as
   target: grp.zoo.false-all-subgroups-normal-implies-abelian
   reason: The same false statement with the same witness, Q_8, recorded in the catalogue of standard groups.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is that every subgroup is normal.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The conclusion is that the group is abelian.
+prerequisite_assessment:
+  assessor: Fable

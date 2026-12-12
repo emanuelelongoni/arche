@@ -21,3 +21,21 @@ relations:
   target: grp.free.fg-quotients-and-extensions
   reason: 'Part 2 here and the extension statement there are the same argument: generators of N together
     with representatives of generators of G/N generate G.'
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Hypotheses are placed on the group G/N.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 1 assumes finite index.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part 2 is about generating sets and finite generation.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: Part 3 is about periodic groups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 3 relates the orders of g, gN and a power of g.
+prerequisite_assessment:
+  assessor: Fable

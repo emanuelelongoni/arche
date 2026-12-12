@@ -20,3 +20,30 @@ references:
 - grp.cosets.centre
 - grp.cosets.false-same-pieces-same-group
 - grp.cosets.quotient-by-centre-cyclic
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Uses D_4 with the quarter turn r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Uses the quaternion group with the elements i, j, k and their products.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The example computes two quotient groups.
+- atom: grp.foundations.commuting-with-generators
+  capability: apply
+  reason: An element commuting with r and s commutes with all of D_4.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: A subgroup of central elements is normal.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: A group of order 4 that is not cyclic is a four-group.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: A conclusion is that two groups are, or are not, isomorphic.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Groups with different numbers of elements of some order are not isomorphic.
+prerequisite_assessment:
+  assessor: Fable

@@ -17,3 +17,15 @@ source:
 references:
 - grp.cosets.false-periodic-outside-a-proper-subgroup
 - grp.foundations.torsion
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis is on the elements outside the centre.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusions are about orders of elements.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: Part 2 concludes that the group is periodic.
+prerequisite_assessment:
+  assessor: Fable

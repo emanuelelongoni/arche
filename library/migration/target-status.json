@@ -760,10 +760,14 @@
     "document": "migration/lessons/groups/products/07-semidirect-product.json"
   },
   "grp.linear.conjugacy-classes-of-gl2": {
-    "state": "planned",
-    "incoming_atoms": 12,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "GL_2(F_q) has q^2 - 1 classes: q-1 central of size 1; q-1 with a repeated eigenvalue and not diagonalisable, of size q^2 - 1; (q-1)(q-2)/2 with two eigenvalues in F_q, of size q(q+1); q(q-1)/2 with no eigenvalue in F_q, of size q(q-1)"
+    "description": "GL_2(F_q) has q^2 - 1 classes: q-1 central of size 1; q-1 with a repeated eigenvalue and not diagonalisable, of size q^2 - 1; (q-1)(q-2)/2 with two eigenvalues in F_q, of size q(q+1); q(q-1)/2 with no eigenvalue in F_q, of size q(q-1)",
+    "successors": [
+      "grp.linear.conjugacy-classes-of-gl2",
+      "grp.linear.centraliser-orders-in-gl2"
+    ]
   },
   "grp.products.order-p-cubed-as-semidirect": {
     "state": "planned",
@@ -1049,10 +1053,14 @@
     "description": "for n >= 2 the group with generators x_1, ..., x_n and relations x_i x_(i+1) x_i^-1 = x_(i+1)^2 (indices mod n) has no non-trivial finite quotient; for n = 2 and n = 3 it is trivial, and for n = 4 it is infinite (stated)"
   },
   "grp.linear.element-orders-in-gl2": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "the order of an element of GL_2(F_q) divides q^2 - 1 or p(q-1); the exponent of GL_2(F_q) is p(q^2 - 1)"
+    "description": "the order of an element of GL_2(F_q) divides q^2 - 1 or p(q-1); the exponent of GL_2(F_q) is p(q^2 - 1)",
+    "successors": [
+      "grp.linear.element-order-in-gl2-by-eigenvalues",
+      "grp.linear.exponent-of-gl2"
+    ]
   },
   "grp.foundations.latin-square": {
     "state": "resolved",
@@ -1147,10 +1155,13 @@
     ]
   },
   "grp.linear.singer-cycle": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "GL_n(F_q) contains a cyclic subgroup of order q^n - 1 acting regularly on the non-zero vectors: multiplication by the elements of the field with q^n elements"
+    "description": "GL_n(F_q) contains a cyclic subgroup of order q^n - 1 acting regularly on the non-zero vectors: multiplication by the elements of the field with q^n elements",
+    "successors": [
+      "grp.linear.singer-cycle"
+    ]
   },
   "grp.cosets.double-coset": {
     "state": "resolved",
@@ -1891,10 +1902,16 @@
     ]
   },
   "grp.linear.tori-of-gl2": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "the centraliser of a matrix with two distinct eigenvalues in F_q is conjugate to the diagonal group, of order (q-1)^2; the centraliser of a matrix with no eigenvalue in F_q is cyclic of order q^2 - 1; their normalisers contain them with index 2"
+    "description": "the centraliser of a matrix with two distinct eigenvalues in F_q is conjugate to the diagonal group, of order (q-1)^2; the centraliser of a matrix with no eigenvalue in F_q is cyclic of order q^2 - 1; their normalisers contain them with index 2",
+    "successors": [
+      "grp.linear.split-torus-of-gl2",
+      "grp.linear.nonsplit-torus-of-gl2",
+      "grp.linear.normaliser-of-split-torus-of-gl2",
+      "grp.linear.normaliser-of-nonsplit-torus-of-gl2"
+    ]
   },
   "lesson.grp.cosets.cosets": {
     "state": "source-document",
@@ -1946,10 +1963,14 @@
     ]
   },
   "grp.foundations.general-linear-group": {
-    "state": "planned",
+    "state": "resolved",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "GL_n(F), the invertible n by n matrices over a field F; over a commutative ring, the matrices whose determinant is a unit"
+    "description": "GL_n(F), the invertible n by n matrices over a field F; over a commutative ring, the matrices whose determinant is a unit",
+    "successors": [
+      "grp.linear.general-linear-group",
+      "grp.linear.general-linear-group-over-a-commutative-ring"
+    ]
   },
   "grp.nilpotent.false-fitting-in-infinite-groups": {
     "state": "resolved",

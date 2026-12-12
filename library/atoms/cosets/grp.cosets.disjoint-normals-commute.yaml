@@ -21,3 +21,9 @@ relations:
   target: grp.series.minimal-normal-subgroups-commute
   reason: Two different minimal normal subgroups meet only in the identity, so they commute elementwise
     by this theorem; Exercise 19 proves it.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is that both subgroups are normal.
+prerequisite_assessment:
+  assessor: Fable

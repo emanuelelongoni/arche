@@ -20,3 +20,12 @@ source:
   last: 183
 references:
 - grp.solvable.commutator
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The illustration is computed in a symmetric group on a few points.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The illustration writes and multiplies permutations in cycle notation.
+prerequisite_assessment:
+  assessor: Fable

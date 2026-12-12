@@ -17,3 +17,12 @@ relations:
   target: grp.extensions.false-kernel-and-quotient-determine-group
   reason: Both say that a normal subgroup and its quotient do not determine the group; the cluster on
     extensions studies what further data does.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The hypothesis compares the quotients G/N and G'/N'.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Hypotheses and conclusion are isomorphisms.
+prerequisite_assessment:
+  assessor: Fable

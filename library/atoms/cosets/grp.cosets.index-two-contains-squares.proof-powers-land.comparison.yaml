@@ -20,3 +20,15 @@ source_proof_group:
 - grp.cosets.index-two-contains-squares.proof-powers-land
 references:
 - grp.cosets.false-index-power-lands
+requires:
+- atom: grp.cosets.index-two-contains-squares.proof-parity-rule
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.index-two-contains-squares.proof-quotient-of-order-two
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.index-two-contains-squares.proof-powers-land
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

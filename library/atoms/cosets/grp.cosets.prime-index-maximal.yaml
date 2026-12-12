@@ -18,3 +18,12 @@ relations:
   target: grp.cosets.index-multiplicative
   reason: A subgroup strictly between H and G would split the prime [G:H] into two factors, each greater
     than 1.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that the index is a prime.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The conclusion is that the subgroup is maximal.
+prerequisite_assessment:
+  assessor: Fable

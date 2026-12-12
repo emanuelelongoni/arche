@@ -19,3 +19,21 @@ source:
   last: 429
 references:
 - grp.linear.general-linear-group
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The example computes a quotient group.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The ambient group is GL_n of a field.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The subgroup is SL_n, the matrices of determinant 1.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Decides when two matrices lie in the same coset of S.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: A conclusion is that two groups are, or are not, isomorphic.
+prerequisite_assessment:
+  assessor: Fable

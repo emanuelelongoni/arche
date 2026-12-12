@@ -42,7 +42,7 @@ Four things are different and none implies the next: the validators pass; a Sage
 Atoms are one ID per file under `library/atoms/<cluster>/`, and each atom owns its outgoing links, so two agents writing different atoms do not touch the same file. These shared files are where merges conflict:
 
 - `library/clusters/*.json` (inventories and counts per cluster)
-- `library/migration/target-status.json`, `pending-references.json`, `pending-technique-links.json`, `crosswalk.json`
+- `library/migration/target-status.json`, `pending-references.json`, `pending-technique-links.json`, `technique-link-decisions.json`, `crosswalk.json`
 - `library/evidence/*.json`
 - `library/README.md` and this file
 

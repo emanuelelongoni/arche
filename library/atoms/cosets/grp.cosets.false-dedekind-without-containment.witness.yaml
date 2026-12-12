@@ -12,3 +12,15 @@ source:
   last: 303
 refutes: grp.cosets.false-dedekind-without-containment
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Uses the Klein four-group and its three subgroups of order 2.
+prerequisite_assessment:
+  assessor: Fable

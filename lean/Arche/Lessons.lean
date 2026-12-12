@@ -41,7 +41,9 @@ import Arche.Lessons.Cosets.Statements.DedekindIntermediate
 import Arche.Lessons.Cosets.Statements.DedekindLaw
 import Arche.Lessons.Cosets.Statements.DisjointNormalsCommute
 import Arche.Lessons.Cosets.Statements.DoubleCosetCounting
+import Arche.Lessons.Cosets.Statements.FactorisationCriterion
 import Arche.Lessons.Cosets.Statements.FermatEuler
+import Arche.Lessons.Cosets.Statements.FiniteSubgroupProductCardinality
 import Arche.Lessons.Cosets.Statements.IndexMultiplicative
 import Arche.Lessons.Cosets.Statements.IndexOfIntersection
 import Arche.Lessons.Cosets.Statements.IndexOfIntersectionDivides
@@ -53,6 +55,7 @@ import Arche.Lessons.Cosets.Statements.IndexTwoMeetsSubgroup
 import Arche.Lessons.Cosets.Statements.IndexTwoNormal
 import Arche.Lessons.Cosets.Statements.IndexTwoParity
 import Arche.Lessons.Cosets.Statements.IntersectionOfCosets
+import Arche.Lessons.Cosets.Statements.JoinOfPermutingFamily
 import Arche.Lessons.Cosets.Statements.Lagrange
 import Arche.Lessons.Cosets.Statements.LeftRightBijection
 import Arche.Lessons.Cosets.Statements.LiftingFromQuotient
@@ -75,6 +78,8 @@ import Arche.Lessons.Cosets.Statements.Poincare
 import Arche.Lessons.Cosets.Statements.PoincareSeveralSubgroups
 import Arche.Lessons.Cosets.Statements.PowerLandsInFiniteIndex
 import Arche.Lessons.Cosets.Statements.PrimeIndexMaximal
+import Arche.Lessons.Cosets.Statements.ProductFibres
+import Arche.Lessons.Cosets.Statements.ProductFormula
 import Arche.Lessons.Cosets.Statements.ProductSetBasicIdentities
 import Arche.Lessons.Cosets.Statements.QuotientGroup
 import Arche.Lessons.Cosets.Statements.QuotientInherits

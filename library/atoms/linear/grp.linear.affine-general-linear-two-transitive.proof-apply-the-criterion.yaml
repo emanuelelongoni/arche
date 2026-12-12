@@ -30,3 +30,7 @@ requires:
 - atom: grp.linear.affine-group-with-linear-part
   capability: apply
   reason: Identifies AGL_n(F) with the affine group of F^n whose linear parts are all of GL_n(F).
+lean:
+  path: lean/Arche/Lessons/Linear/AffineTwoTransitive.lean
+  declaration: Arche.Lessons.Linear.AffineTwoTransitive.affineGeneralLinearTwoTransitive
+  scope: Applies the criterion to the full group of linear automorphisms. The vector-to-vector step is linearEquivTransitiveOnNonzero, which extends a map between two lines using a Mathlib lemma valid in every dimension instead of the finite basis extension of the prose.

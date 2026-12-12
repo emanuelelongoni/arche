@@ -43,3 +43,7 @@ relations:
 - relation: generalises
   target: grp.products.affine-group
   reason: Taking V = F^n and H = GL_n(F) gives AGL_n(F); a proper subgroup H restricts the linear parts and V need not have coordinates.
+lean:
+  path: lean/Arche/Lessons/Linear/AffineTwoTransitive.lean
+  declaration: Arche.Lessons.Linear.AffineTwoTransitive.mem_affineGroup_iff
+  scope: Models the group as the affine automorphisms of V whose linear part lies in H and proves that its elements are exactly the maps v -> h(v) + b with h in H. The composition and inverse formulas are Mathlib group laws and are not restated.

@@ -3,28 +3,64 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  *Idea.* The same comparison as for the elements of order $2$ ([[grp.permutations.involution-class-sizes.proof-compare-the-two-counts]]), with $3$ in place of $2$.
+  **Proof of the theorem on the classes of elements of order 3: read the classes off the cycle type, then compare the two counts through their quotient.**
 
-  *Parts 1 and 2.* The order of a permutation is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]). That is $3$ exactly when every cycle has length $1$ or $3$ and at least one has length $3$; so the elements of order $3$ are those of cycle type $3^k 1^{n-3k}$ with $1 \le k \le n/3$. The permutations of one cycle type form one conjugacy class of $S_n$ ([[grp.permutations.conjugacy-is-cycle-type]]). A $3$-cycle is even ([[grp.permutations.sign-of-a-cycle]]), so a product of $3$-cycles is even and $D_k \subseteq A_n$. By [[grp.permutations.count-by-cycle-type]] with $m_1 = n - 3k$ and $m_3 = k$,
-  $$|D_k| = \frac{n!}{1^{\,n-3k}\,(n-3k)!\;3^k\,k!} ,$$
-  and for $k = 1$ this is $n!/(3\,(n-3)!) = n(n-1)(n-2)/3$.
+  *Idea.* The plan is the one used for the elements of order $2$ ([[grp.permutations.involution-class-sizes.proof-compare-the-two-counts]]), with $3$ in place of $2$. The cycle type gives the order, the class, the parity and the count, which settles parts 1 and 2. For part 3, divide $|D_k|$ by $|D_1|$ and watch the quotient grow, first when fixed points are added and then when $3$-cycles are added. This time the quotient starts at $1$ and is above $1$ from then on.
 
-  *Part 3.* Let $k \ge 2$ and put $m = n - 3k \ge 0$. Then
-  $$\frac{|D_k|}{|D_1|} = \frac{(n-3)!}{3^{k-1}\,k!\,(n-3k)!} = \frac{(3k-3+m)!}{3^{k-1}\,k!\,m!} =: Q(k, m) .$$
+  *Notation.* $n \ge 3$. The cycle type $3^k 1^{n-3k}$ means $k$ cycles of length $3$ and $n - 3k$ fixed points, and $D_k$ is the set of permutations in $S_n$ of that type, for $1 \le k \le n/3$. In part 3, $k \ge 2$ and $m = n - 3k \ge 0$ is the number of fixed points of an element of $D_k$.
 
-  (i) *Growing $m$.* For $k \ge 2$,
-  $$\frac{Q(k, m+1)}{Q(k, m)} = \frac{3k-2+m}{m+1} > 1 ,$$
-  because $3k - 2 > 1$. So $Q(k, 0) < Q(k, 1) < Q(k, 2) < \cdots$.
+  **Step 1 (which permutations have order 3).** *Claim: $g \in S_n$ has order $3$ exactly when $g \in D_k$ for some $k$ with $1 \le k \le n/3$.* The order of a permutation is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]). That number is $3$ exactly when every cycle length divides $3$, so is $1$ or $3$, and at least one cycle has length $3$. With $k$ the number of cycles of length $3$, the cycle type is $3^k 1^{n-3k}$, and $k \ge 1$, $3k \le n$.
 
-  (ii) *Growing $k$ with $m = 0$.* For $k \ge 2$,
-  $$\frac{Q(k+1, 0)}{Q(k, 0)} = \frac{(3k)!}{3^{k}\,(k+1)!} \cdot \frac{3^{k-1}\,k!}{(3k-3)!} = \frac{3k\,(3k-1)(3k-2)}{3\,(k+1)} = \frac{k\,(3k-1)(3k-2)}{k+1} > 1 ,$$
-  because $k \ge 2$ gives $(3k-1)(3k-2) \ge 20$ and $k/(k+1) \ge 2/3$. The first value is
-  $$Q(2, 0) = \frac{3!}{3 \cdot 2!} = 1 ,$$
-  so $Q(k, 0) > 1$ for every $k \ge 3$.
+  **Step 2 (each $D_k$ is one class).** The permutations of one cycle type form one conjugacy class of $S_n$ ([[grp.permutations.conjugacy-is-cycle-type]]). So $D_k$ is one class, and it is not empty because $3k \le n$ leaves room for $k$ disjoint $3$-cycles.
 
-  By (i), $Q(2, m) > 1$ for $m \ge 1$; and by (i) and (ii), $Q(k, m) \ge Q(k, 0) > 1$ for $k \ge 3$. So $Q(k, m) = 1$ only for $(k, m) = (2, 0)$, that is, $n = 6$ and $k = 2$, where $|D_2| = 720/(9 \cdot 2) = 40 = |D_1|$; and $Q(k, m) > 1$ in every other case.
+  **Step 3 (each $D_k$ lies in $A_n$).** A cycle of length $3$ is even ([[grp.permutations.sign-of-a-cycle]]). An element of $D_k$ is a product of $k$ cycles of length $3$, and a product of even permutations is even. So $D_k \subseteq A_n$. Steps 1 to 3 are part 1.
 
-  *The last sentence.* If $n \le 5$ then $k \le 5/3$, so $k = 1$ is the only value. $\blacksquare$
+  **Step 4 (the size of $D_k$).** By [[grp.permutations.count-by-cycle-type]], with $m_1 = n - 3k$ cycles of length $1$ and $m_3 = k$ cycles of length $3$,
+
+  $$|D_k| = \frac{n!}{1^{\,n-3k}\,(n-3k)!\;3^k\,k!} = \frac{n!}{3^k\,k!\,(n-3k)!} ,$$
+
+  and for $k = 1$ this is $n!/(3\,(n-3)!) = n(n-1)(n-2)/3$. This is part 2.
+
+  **Step 5 (the quotient).** Let $k \ge 2$. Divide the two numbers of Step 4 and cancel $n!$:
+
+  $$\frac{|D_k|}{|D_1|} = \frac{n!}{3^k\,k!\,(n-3k)!} \cdot \frac{3\,(n-3)!}{n!} = \frac{(n-3)!}{3^{k-1}\,k!\,(n-3k)!} .$$
+
+  Since $n - 3 = 3k - 3 + m$, the quotient depends only on $k$ and $m$:
+
+  $$Q(k, m) = \frac{(3k-3+m)!}{3^{k-1}\,k!\,m!} .$$
+
+  So $|D_k|$ is equal to or larger than $|D_1|$ according as $Q(k, m)$ is equal to or larger than $1$; in other words, according as $(n-3)!$ is equal to or larger than $3^{k-1}\,k!\,(n-3k)!$. We must show that $Q(k, m) = 1$ only for $(k, m) = (2, 0)$ and that $Q(k, m) > 1$ otherwise.
+
+  **Step 6 (one more fixed point makes the quotient larger).** *Claim: $Q(k, m+1) > Q(k, m)$ for $k \ge 2$ and $m \ge 0$.* Going from $m$ to $m + 1$ multiplies the numerator $(3k-3+m)!$ by $3k - 2 + m$ and the denominator factor $m!$ by $m + 1$. So
+
+  $$\frac{Q(k, m+1)}{Q(k, m)} = \frac{3k-2+m}{m+1} ,$$
+
+  and $3k - 2 + m > m + 1$ because $3k - 2 \ge 4$. So $Q(k, 0) < Q(k, 1) < Q(k, 2) < \cdots$.
+
+  **Step 7 (the core step: with no fixed points, one more 3-cycle makes the quotient larger).** *Claim: $Q(k+1, 0) > Q(k, 0)$ for $k \ge 2$; and $Q(2, 0) = 1$.* By Step 6 everything depends on the numbers
+
+  $$Q(k, 0) = \frac{(3k-3)!}{3^{k-1}\,k!} ,$$
+
+  which compare $|D_k|$ with $|D_1|$ in degree $n = 3k$. Going from $k$ to $k + 1$ replaces $(3k-3)!$ by $(3k)! = 3k\,(3k-1)\,(3k-2)\,(3k-3)!$, replaces $3^{k-1}$ by $3^k = 3 \cdot 3^{k-1}$, and replaces $k!$ by $(k+1)! = (k+1)\,k!$. So
+
+  $$\frac{Q(k+1, 0)}{Q(k, 0)} = \frac{3k\,(3k-1)(3k-2)}{3\,(k+1)} = \frac{k\,(3k-1)(3k-2)}{k+1} .$$
+
+  For $k \ge 2$ we have $(3k-1)(3k-2) \ge 5 \cdot 4 = 20$, so the numerator is at least $20k$, and $20k > k + 1$. Hence the quotient is larger than $1$. The first value is computed directly:
+
+  $$Q(2, 0) = \frac{3!}{3 \cdot 2!} = \frac{6}{6} = 1 .$$
+
+  Since the sequence $Q(2, 0), Q(3, 0), \dots$ is strictly increasing and its first term is $1$, we get $Q(k, 0) > 1$ for every $k \ge 3$. (For instance $Q(3, 0) = 6!/(3^2 \cdot 3!) = 720/54 = 40/3$.) This is the step where degree $6$ appears: the value $1$ is taken at $k = 2$, that is, at $n = 3k = 6$.
+
+  **Step 8 (the cases).** Put Steps 6 and 7 together.
+
+  - $k = 2$. $Q(2, 0) = 1$; this is $n = 6$, where $|D_2| = 720/(9 \cdot 2) = 40 = |D_1|$. By Step 6, $Q(2, m) > Q(2, 0) = 1$ for $m \ge 1$.
+  - $k \ge 3$. By Step 6 and Step 7, $Q(k, m) \ge Q(k, 0) > 1$.
+
+  So $|D_k| = |D_1|$ exactly for $n = 6$, $k = 2$, and $|D_k| > |D_1|$ in every other case. This is part 3.
+
+  **Step 9 (degrees up to 5).** If $n \le 5$, then $3k \le n$ forces $k = 1$. By Step 1 the class of $3$-cycles is then the only class of elements of order $3$. $\blacksquare$
+
+  *Where the hypotheses were used.* $n \ge 3$ makes $D_1$ non-empty, so that dividing by $|D_1|$ in Step 5 is allowed. The bound $3k \le n$ makes $D_k$ non-empty (Step 2) and $m \ge 0$ (Step 5). The hypothesis $k \ge 2$ of part 3 is used in Steps 6 and 7, for the inequalities $3k - 2 > 1$ and $(3k-1)(3k-2) \ge 20$.
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 787
@@ -50,5 +86,45 @@ requires:
 - atom: grp.permutations.count-by-cycle-type
   capability: apply
   reason: Gives the number of permutations with k cycles of length 3 and n - 3k fixed points.
+steps:
+- id: order-three
+  inputs:
+  - the order of a permutation is the least common multiple of its cycle lengths
+  output: a permutation in S_n has order 3 exactly when its cycle type is 3^k 1^(n-3k) with 1 <= k and 3k <= n
+- id: one-class
+  inputs:
+  - two permutations are conjugate exactly when they have the same cycle type
+  output: each D_k is one conjugacy class of S_n, and it is not empty
+- id: even
+  inputs:
+  - a cycle of length 3 is even
+  output: each D_k lies in A_n
+  after:
+  - order-three
+- id: count
+  inputs:
+  - the number of permutations of a given cycle type
+  output: D_k has n!/(3^k k! (n-3k)!) elements, and D_1 has n(n-1)(n-2)/3
+- id: quotient
+  output: for k at least 2, comparing the sizes of D_k and D_1 is comparing (n-3)! with 3^(k-1) k! (n-3k)!, that is, comparing Q(k, m) = (3k-3+m)!/(3^(k-1) k! m!) with 1, where m = n - 3k
+  after:
+  - count
+- id: more-fixed-points
+  output: Q(k, m+1) is larger than Q(k, m), because the quotient of the two is (3k-2+m)/(m+1)
+  after:
+  - quotient
+- id: more-cycles
+  output: 'core step: Q(k+1, 0) is larger than Q(k, 0) for k at least 2, because the quotient of the two is k(3k-1)(3k-2)/(k+1); with Q(2, 0) = 1 this gives Q(k, 0) > 1 for k at least 3'
+  after:
+  - quotient
+- id: cases
+  output: Q(k, m) = 1 only for (k, m) = (2, 0), which is n = 6, and Q(k, m) > 1 otherwise
+  after:
+  - more-fixed-points
+  - more-cycles
+- id: small-degrees
+  output: for n at most 5 only k = 1 occurs, so the 3-cycles are the only class of elements of order 3
+  after:
+  - order-three
 prerequisite_assessment:
   assessor: Fable

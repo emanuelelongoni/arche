@@ -3,15 +3,27 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  *Idea.* If $g$ moves a point $i$ to $j$, take a $3$-cycle that moves $j$ and fixes $i$. Its conjugate by $g$ fixes $j$, so it is a different permutation.
+  **Proof that only the identity commutes with every 3-cycle: find a 3-cycle that the given permutation fails to commute with.**
 
-  Let $n \ge 4$ and let $g \in S_n$ with $g \ne e$. Choose a point $i$ with $j = g(i) \ne i$. Since $n \ge 4$ there are two different points $k, l$, both different from $i$ and from $j$. Put $x = (j\,k\,l)$. It is a $3$-cycle, it fixes $i$, and it moves $j$ to $k$. Then
+  *Idea.* If $g$ moves a point $i$ to $j$, pick a $3$-cycle $x$ that fixes $i$ and moves $j$. Then $gx$ sends $i$ to $j$, while $xg$ sends $i$ to $x(j) \ne j$. So $g$ and $x$ do not commute. A $3$-cycle through $j$ avoiding $i$ needs two more points, which is where $n \ge 4$ is used.
 
-  $$(g x g^{-1})(j) = g(x(i)) = g(i) = j , \qquad x(j) = k \ne j ,$$
+  *Notation.* $n \ge 4$. Permutations are composed from right to left: $(gx)(i) = g(x(i))$. The centraliser $C_{S_n}(A_n)$ is the set of permutations that commute with every element of $A_n$, and the centre $Z(A_n)$ is the set of elements of $A_n$ that commute with every element of $A_n$.
 
-  so $g x g^{-1} \ne x$, and $g$ does not commute with the $3$-cycle $x$. This proves the first assertion.
+  **Step 1 (four points).** Let $g \in S_n$ with $g \ne e$. Then $g$ moves some point: choose $i$ with $g(i) \ne i$ and put $j = g(i)$. Since $n \ge 4$, there are at least two points other than $i$ and $j$; choose two of them, $k \ne l$. So $i, j, k, l$ are four different points.
 
-  A $3$-cycle is even ([[grp.permutations.sign-of-a-cycle]]), so every $3$-cycle lies in $A_n$. An element of $C_{S_n}(A_n)$ therefore commutes with every $3$-cycle and is $e$. Finally $Z(A_n) = A_n \cap C_{S_n}(A_n) = \lbrace e \rbrace$. $\blacksquare$
+  **Step 2 (the core step: a 3-cycle that does not commute with $g$).** Put $x = (j\,k\,l)$, the $3$-cycle with $x(j) = k$, $x(k) = l$, $x(l) = j$. It fixes every other point; in particular $x(i) = i$, because $i$ is none of $j, k, l$. Evaluate the two products at $i$:
+
+  $$(gx)(i) = g(x(i)) = g(i) = j , \qquad (xg)(i) = x(g(i)) = x(j) = k .$$
+
+  Since $j \ne k$, the permutations $gx$ and $xg$ differ at the point $i$. So $gx \ne xg$: the permutation $g$ does not commute with the $3$-cycle $x$. (Said with conjugates: $g x g^{-1}$ sends $j = g(i)$ to $g(x(i)) = j$, so it fixes $j$, while $x$ moves $j$; hence $g x g^{-1} \ne x$.)
+
+  We have shown that every $g \ne e$ fails to commute with some $3$-cycle. Equivalently, a permutation that commutes with every $3$-cycle is $e$. This is the first assertion.
+
+  **Step 3 (the centraliser of $A_n$).** A cycle of length $3$ is even ([[grp.permutations.sign-of-a-cycle]]), so every $3$-cycle lies in $A_n$. Let $g \in C_{S_n}(A_n)$. Then $g$ commutes with every element of $A_n$, in particular with every $3$-cycle, so $g = e$ by Step 2. Hence $C_{S_n}(A_n) = \lbrace e \rbrace$.
+
+  **Step 4 (the centre of $A_n$).** An element of $Z(A_n)$ lies in $A_n$ and commutes with every element of $A_n$. So $Z(A_n) = A_n \cap C_{S_n}(A_n) = \lbrace e \rbrace$ by Step 3. $\blacksquare$
+
+  *Where the hypothesis was used.* $n \ge 4$ is used once, in Step 1, to find the two further points $k$ and $l$. With $n = 3$ the only $3$-cycles are $(1\,2\,3)$ and its inverse, both of which move every point, and a $3$-cycle fixing $i$ does not exist; indeed $(1\,2\,3)$ commutes with both.
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
 proves: grp.permutations.centraliser-of-an-in-sn
@@ -31,5 +43,22 @@ requires:
 - atom: grp.cosets.centre
   capability: apply
   reason: The centre of A_n is the set of elements of A_n commuting with all of A_n, that is, the intersection of A_n with its centraliser.
+steps:
+- id: four-points
+  output: for g other than the identity there are four different points i, j = g(i), k, l
+- id: three-cycle
+  output: 'core step: the 3-cycle x = (j k l) fixes i and moves j, so gx sends i to j and xg sends i to k; hence g does not commute with x'
+  after:
+  - four-points
+- id: centraliser
+  inputs:
+  - a cycle of length 3 is even
+  output: the centraliser of A_n in S_n is trivial, because A_n contains every 3-cycle
+  after:
+  - three-cycle
+- id: centre
+  output: the centre of A_n is trivial, being the intersection of A_n with its centraliser
+  after:
+  - centraliser
 prerequisite_assessment:
   assessor: Fable

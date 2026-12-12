@@ -29,3 +29,9 @@ annotations:
   - 'Part (b) holds for every group, finite or not, by a different argument: [[grp.foundations.union-of-two-subgroups]].
     The index of a proper subgroup is at least the smallest prime $p$ dividing $|G|$, and when it equals
     $p$ the subgroup is normal ([[grp.actions.smallest-prime-index]]); for $p = 2$ that is [[grp.cosets.index-two-normal]].'
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of G is the number of cosets times |H|.
+prerequisite_assessment:
+  assessor: Fable

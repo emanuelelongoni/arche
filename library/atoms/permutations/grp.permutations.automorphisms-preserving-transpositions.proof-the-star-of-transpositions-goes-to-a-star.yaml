@@ -1,0 +1,87 @@
+id: grp.permutations.automorphisms-preserving-transpositions.proof-the-star-of-transpositions-goes-to-a-star
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  *Idea.* The transpositions $(1\,2), (1\,3), \dots, (1\,n)$ form a star: they all move the point $1$. Whether two transpositions share a point can be read from the order of their product, which an automorphism preserves. So the images again form a star, and the centre and the tips of the image star say which permutation to conjugate by.
+
+  *Small $n$.* $S_1$ is trivial. $S_2$ has two elements and its only automorphism is the identity map, which is conjugation by $e$. Let $n \ge 3$ from now on.
+
+  *Step 1: sharing a point is seen by the order of the product.* Let $s \ne t$ be transpositions. If they move no common point, they commute ([[grp.permutations.disjoint-permutations-commutation]]) and $(st)^2 = s^2 t^2 = e$, so $st$ has order $2$. Otherwise they share exactly one point, $s = (a\,b)$ and $t = (a\,c)$ with $a, b, c$ different, and
+  $$(a\,b)(a\,c) = (a\,c\,b)$$
+  has order $3$. So two different transpositions share a point exactly when their product has order $3$.
+
+  *Step 2: the images pairwise share exactly one point.* Put $t_i = \varphi((1\,i))$ for $2 \le i \le n$. These are transpositions by hypothesis, and they are different because $\varphi$ is injective. For $i \ne j$ the product $(1\,i)(1\,j) = (1\,j\,i)$ has order $3$, and $\varphi$ preserves the order of an element ([[grp.homs.isomorphism-preserves-element-orders]]), so $t_i t_j$ has order $3$. By Step 1, $t_i$ and $t_j$ share exactly one point.
+
+  *Step 3: one point is common to all the images.* Write $t_2 = (a\,b_2)$ and $t_3 = (a\,b_3)$, where $a$ is the point they share; so $b_2 \ne b_3$. If $n = 3$ there is nothing more to show. Let $n \ge 4$ and $i \ge 4$, and suppose that $t_i$ does not move $a$. It shares a point with $t_2$ and a point with $t_3$, so it moves $b_2$ and $b_3$, and $t_i = (b_2\,b_3)$. Then
+  $$t_2 t_3 t_i = (a\,b_2)(a\,b_3)(b_2\,b_3) = (a\,b_3)$$
+  has order $2$. But $t_2 t_3 t_i$ is the image under $\varphi$ of
+  $$(1\,2)(1\,3)(1\,i) = (1\,i\,3\,2) ,$$
+  which has order $4$. This contradiction shows that $t_i$ moves $a$. So $t_i = (a\,b_i)$ for every $i$ with $2 \le i \le n$, where $b_i \ne a$, and the points $b_2, \dots, b_n$ are different because the $t_i$ are.
+
+  *Step 4: the permutation.* Define $\sigma(1) = a$ and $\sigma(i) = b_i$ for $2 \le i \le n$. The $n$ values are different, so $\sigma$ is a permutation of $\lbrace 1, \dots, n \rbrace$. Conjugation relabels the entries of a cycle ([[grp.permutations.conjugation-relabels]]), so
+  $$\sigma\,(1\,i)\,\sigma^{-1} = (\sigma(1)\,\sigma(i)) = (a\,b_i) = \varphi((1\,i)) \qquad (2 \le i \le n) .$$
+
+  *Step 5: agreement on generators.* The elements on which the two homomorphisms $\varphi$ and $x \mapsto \sigma x \sigma^{-1}$ agree form a subgroup of $S_n$. By Step 4 it contains $(1\,2), \dots, (1\,n)$, which generate $S_n$ (part (ii) of [[grp.permutations.generators-of-sn]]). So $\varphi(x) = \sigma x \sigma^{-1}$ for every $x$.
+
+  *Uniqueness.* If also $\varphi(x) = \sigma' x \sigma'^{-1}$ for every $x$, then $\sigma^{-1}\sigma'$ commutes with every $x$, so it lies in $Z(S_n)$, which is trivial for $n \ge 3$ ([[grp.permutations.centre-of-sn]]). The description of $\sigma$ in the statement is Step 4. $\blacksquare$
+
+  *Where each hypothesis is used.* That $\varphi$ carries transpositions to transpositions is used once, in Step 2, to know that the $t_i$ are transpositions. That $\varphi$ is an injective homomorphism is used for the orders of products in Steps 2 and 3 and to make the $t_i$ different; that it is a homomorphism is used again in Step 5. Nothing is assumed about the images of the other transpositions: the hypothesis is needed only for the $n - 1$ transpositions $(1\,i)$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 788
+  last: 788
+proves: grp.permutations.automorphisms-preserving-transpositions
+scope_review: reconciled
+references:
+- grp.permutations.disjoint-permutations-commutation
+- grp.homs.isomorphism-preserves-element-orders
+- grp.permutations.conjugation-relabels
+- grp.permutations.generators-of-sn
+- grp.permutations.centre-of-sn
+- tech.conjugate-by-relabelling
+- tech.check-on-generators
+requires:
+- atom: grp.permutations.disjoint-permutations-commutation
+  capability: apply
+  reason: Two transpositions with no common point commute, so their product has order 2.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The products of the images have the same orders, 3 and 4, as the products of the transpositions (1 i).
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Computes the conjugate of (1 i) by the permutation built from the image star.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The transpositions (1 2), ..., (1 n) generate S_n, so agreement on them is agreement everywhere.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The centre of S_n is trivial for n at least 3, which makes the conjugating permutation unique.
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: Step 4 computes the conjugate of each $(1\,i)$ by applying $\sigma$ to its two entries ([[tech.conjugate-by-relabelling]]); the permutation $\sigma$ is chosen so that the result is the given image.
+- atom: tech.check-on-generators
+  citation: Step 5 proves that two homomorphisms agree on $S_n$ by checking them on the generators $(1\,i)$ ([[tech.check-on-generators]]).
+steps:
+- id: order-detects-overlap
+  output: two different transpositions share a point exactly when their product has order 3
+- id: images-overlap
+  output: the images of (1 2), ..., (1 n) are different transpositions that pairwise share exactly one point
+  after:
+  - order-detects-overlap
+- id: common-point
+  output: the images are (a b_2), ..., (a b_n) with one common point a
+  after:
+  - images-overlap
+- id: relabel
+  output: a permutation s with s (1 i) s^-1 equal to the image of (1 i) for every i
+  technique: tech.conjugate-by-relabelling
+  after:
+  - common-point
+- id: generators
+  output: the automorphism equals conjugation by s on all of S_n
+  technique: tech.check-on-generators
+  after:
+  - relabel
+prerequisite_assessment:
+  assessor: Fable

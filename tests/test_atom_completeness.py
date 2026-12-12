@@ -129,6 +129,49 @@ def test_decided_technique_proposal_names_its_outcome(archive):
         validate_atoms.check()
 
 
+def test_technique_link_decision_must_match_the_atoms(archive):
+    path, atom = archive
+    technique = dict(atom, id="test.technique", kind="technique", details={"instances": ["test.proof"]},
+                     relations=[{"relation": "catalogue-instance", "target": "test.proof", "reason": "Step move."}])
+    proof = dict(atom, id="test.proof", kind="proof", proves="test.proposition",
+                 steps=[{"id": "move", "output": "Done.", "technique": "test.technique"}])
+    write(path.with_name("test.technique.yaml"), technique)
+    write(path.with_name("test.proof.yaml"), proof)
+    write_json("clusters/test.json", {"inventory": {"statement": 1, "technique": 1, "proof": 1}})
+    link = {"technique": "test.technique", "field": "instances", "source_target": "test.gone"}
+
+    def decide(**decision):
+        write_json("migration/technique-link-decisions.json", [dict(link, decision=decision)])
+
+    decide(state="step", atom="test.proof", step="move", reason="The move is the step.")
+    validate_atoms.check()
+    decide(state="replaced", atom="test.proof", reason="The successor of the split name.")
+    validate_atoms.check()
+    decide(state="removed", reason="The nominated theorem is not written.")
+    validate_atoms.check()
+    for decision in (
+        dict(state="step", atom="test.proof", step="absent", reason="No such step."),
+        dict(state="replaced", atom="test.proposition", reason="Not a catalogue instance."),
+        dict(state="removed"),
+        dict(state="postponed", reason="Not a decision."),
+    ):
+        decide(**decision)
+        with pytest.raises(ValueError, match="test.technique -> test.gone: invalid technique link decision"):
+            validate_atoms.check()
+
+
+def test_decided_technique_link_is_no_longer_pending(archive):
+    path, atom = archive
+    write(path.with_name("test.technique.yaml"),
+          dict(atom, id="test.technique", kind="technique", details={"instances": ["test.gone"]}))
+    write_json("clusters/test.json", {"inventory": {"statement": 1, "technique": 1}})
+    link = {"technique": "test.technique", "field": "instances", "source_target": "test.gone"}
+    write_json("migration/pending-technique-links.json", [link])
+    write_json("migration/technique-link-decisions.json", [dict(link, decision={"state": "removed", "reason": "Unwritten."})])
+    with pytest.raises(ValueError, match="test.technique -> test.gone: invalid technique link decision"):
+        validate_atoms.check()
+
+
 @pytest.fixture
 def blueprint(archive, monkeypatch):
     """A blueprint naming one live atom and three items that have no atom."""

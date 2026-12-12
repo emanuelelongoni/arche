@@ -18,3 +18,18 @@ references:
 - grp.cosets.order-of-element-divides
 - grp.cosets.prime-order-cyclic
 - grp.foundations.order-of-cyclic-group
+requires:
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The order of an element divides 15.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of a subgroup divides 15.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order 15 generates a subgroup of 15 elements.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Subgroups of order 3 or 5 are cyclic.
+prerequisite_assessment:
+  assessor: Fable

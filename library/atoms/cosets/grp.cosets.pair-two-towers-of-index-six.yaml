@@ -40,3 +40,21 @@ source:
   first: 74
   last: 107
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: Both cases sort cosets of a small subgroup into cosets of a larger one.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups used are the sets nZ of multiples in the integers under addition.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_4 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Elements are sorted into even and odd permutations.
+prerequisite_assessment:
+  assessor: Fable

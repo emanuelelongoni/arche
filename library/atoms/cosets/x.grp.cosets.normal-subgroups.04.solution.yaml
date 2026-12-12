@@ -25,3 +25,9 @@ annotations:
   - The same use of $g^{-1}$ closes Proof A of [[grp.cosets.normality-on-generators]] (the set $M$ is
     closed under inverses), and its absence is what breaks [[grp.cosets.false-one-sided-containment]]
     and [[grp.cosets.false-generator-test-without-inverses]].
+requires:
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: 'Part 7: conjugating by g^{-1} and then by g is the identity on subsets.'
+prerequisite_assessment:
+  assessor: Fable

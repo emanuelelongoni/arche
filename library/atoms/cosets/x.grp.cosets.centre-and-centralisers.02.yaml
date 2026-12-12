@@ -13,3 +13,21 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The centraliser of every element is asked for.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The conjugacy class of every element is asked for.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The problem is set in A_4.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+prerequisite_assessment:
+  assessor: Fable

@@ -44,3 +44,27 @@ annotations:
   related_uses:
   - $D_4$, $Q_8$ and $D_4 \times C_m$ are examples; Exercise 18 uses (e). For $p$ odd the analogue of
     (c) gives non-trivial commutators of order $p$ in the groups of Exercise 15.
+requires:
+- atom: grp.cosets.centraliser-sandwich
+  capability: apply
+  reason: A non-central element has a centraliser strictly between Z and G.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: '4 = [G : C(x)] [C(x) : Z].'
+- atom: grp.cosets.class-size-is-index
+  capability: apply
+  reason: 'The class of x has [G : C(x)] elements.'
+- atom: grp.cosets.quotient-inherits
+  capability: apply
+  reason: 'Part 2: commutators lie in Z when G/Z is abelian.'
+- atom: grp.cosets.commutator-powers
+  capability: apply
+  reason: 'Part 3: [x^2, y] = [x, y]^2 when the commutator commutes with x.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: An element of order 2 makes |Z| even.
+- atom: grp.cosets.central-quotient-not-prime
+  capability: apply
+  reason: 'Part 2: a central quotient of order 4 is a four-group.'
+prerequisite_assessment:
+  assessor: Fable

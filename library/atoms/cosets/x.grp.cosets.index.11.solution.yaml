@@ -29,3 +29,15 @@ annotations:
   related_uses:
   - Part (a) is [[grp.order.chain-length-bound]]. The least number of generators $d(G)$ is defined in
     [[grp.free.finitely-generated-group]]; for $p$-groups it is found exactly by [[grp.pgroups.burnside-basis]].
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Statement 2 multiplies the indices along the tower.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the last term divides N.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: Commuting elements of order 2 generate at most 2^j elements.
+prerequisite_assessment:
+  assessor: Fable

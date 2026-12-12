@@ -12,7 +12,21 @@ requires:
 - atom: grp.foundations.subgroup
   capability: read
   reason: Specifies the closure conditions for the image set.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: The set gHg^{-1} is the conjugate of the subset H.
 relations:
 - relation: specialises
   target: grp.cosets.conjugate-subgroup
   reason: This is the subgroup assertion without the isomorphism and index conclusions.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Cosets.lean
+  declaration: Arche.Lessons.Cosets.BasicCosets.conjugatedSetIsSubgroup
+  scope: For any group, subgroup H and element a, the declaration exhibits a subgroup whose carrier is
+    the left translate of H by a followed by right translation by a⁻¹, exactly the set aHa⁻¹. It also
+    identifies the right coset of that subgroup represented by a with the left coset aH.
+evidence_assessment:
+  value: certified
+  assessor: Sol

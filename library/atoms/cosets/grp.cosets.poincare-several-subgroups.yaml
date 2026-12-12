@@ -17,3 +17,22 @@ source:
   first: 151
   last: 161
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The bound is on the index of the intersection.
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: The map goes from G/D to a product of the sets G/H_i.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/PoincareSeveralSubgroups.lean
+  declaration: Arche.Lessons.Cosets.Statements.PoincareSeveralSubgroups.poincareSeveralSubgroups
+  scope: The family is indexed by `Fin n`, and each nonzero `Subgroup.index` expresses the finite-index
+    hypothesis. The declaration gives a quotient map with the required representative rule and injectivity,
+    and states finiteness and the product bound for the intersection. Equality is equivalent to surjectivity
+    of that map, which is equivalent to every tuple of left translates having a common element.
+evidence_assessment:
+  value: certified
+  assessor: Sol

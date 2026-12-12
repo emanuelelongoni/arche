@@ -27,3 +27,15 @@ annotations:
   - Groups in which every element is an $n$-th multiple for every $n$ are the divisible groups ([[grp.abelian.divisible-group]]);
     the argument of (b) shows that no divisible group has a proper subgroup of finite index. The same
     is true of $\mathbb{Q}$ ([[grp.zoo.q-no-minimal-or-maximal-subgroup]]).
+requires:
+- atom: grp.cosets.eg-residues-and-circle
+  capability: apply
+  reason: The coset of 1/n has order n in Q/Z.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of an element of B divides n.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: 'Part 3: n times any element lies in a normal subgroup of index n.'
+prerequisite_assessment:
+  assessor: Fable

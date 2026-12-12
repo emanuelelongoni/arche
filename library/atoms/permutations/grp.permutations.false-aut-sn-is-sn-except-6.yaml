@@ -1,0 +1,20 @@
+id: grp.permutations.false-aut-sn-is-sn-except-6
+kind: refuted-claim
+cluster: permutations
+status: draft
+body: |-
+  **False: "$\mathrm{Aut}(S_n)$ is isomorphic to $S_n$ for every $n$ other than $6$."**
+
+  *Why it is tempting.* For $n \ne 6$ every automorphism of $S_n$ is inner ([[grp.permutations.aut-of-sn]]), so $\sigma \mapsto (x \mapsto \sigma x \sigma^{-1})$ maps $S_n$ onto $\mathrm{Aut}(S_n)$, and $6$ is remembered as the only exceptional degree.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 798
+  last: 798
+references:
+- grp.permutations.aut-of-sn
+requires:
+- atom: grp.permutations.aut-of-sn
+  capability: read
+  reason: The claim is the conclusion of part 2 of the theorem with the hypothesis that n is not 2 left out.
+prerequisite_assessment:
+  assessor: Fable

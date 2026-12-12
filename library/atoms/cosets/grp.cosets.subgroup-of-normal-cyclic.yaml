@@ -18,3 +18,28 @@ relations:
   reason: Every subgroup of a cyclic group is characteristic in it, since an automorphism preserves order
     and index; a characteristic subgroup of a normal subgroup is normal. Proof A here is that argument
     for cyclic groups.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Hypothesis and conclusion are about normal subgroups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The normal subgroup is assumed cyclic.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The illustration is computed in a symmetric group on a few points.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The illustration writes and multiplies permutations in cycle notation.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/NormalCalculus.lean
+  declaration: Arche.Lessons.Cosets.NormalCalculus.subgroupOfNormalCyclicByUniqueness
+  scope: Cyclicity is IsCyclic on the normal subgroup C, and a subgroup of C is represented by an ambient
+    subgroup H with H ≤ C. The conclusion is normality of H in the ambient group, with no restriction
+    on the cardinality of C or H. The cited illustration about abelian subgroups is outside the declaration's
+    scope.
+evidence_assessment:
+  value: certified
+  assessor: Sol

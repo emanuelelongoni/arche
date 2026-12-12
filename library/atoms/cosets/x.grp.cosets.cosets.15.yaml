@@ -13,3 +13,18 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The condition gH = Hg compares left and right cosets.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The second half is set in D_4.
+prerequisite_assessment:
+  assessor: Fable

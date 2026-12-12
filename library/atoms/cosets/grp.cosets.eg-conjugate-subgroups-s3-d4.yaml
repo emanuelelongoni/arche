@@ -13,3 +13,21 @@ source:
   first: 391
   last: 397
 references: []
+requires:
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: The example lists conjugates of subgroups.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3, like S_4 here, is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Uses D_4 with the quarter turn r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.cosets.pair-square-reflection-and-relabelled-cycle
+  capability: apply
+  reason: 'The rule of the pair: a conjugate does at g(i) what the element does at i.'
+prerequisite_assessment:
+  assessor: Fable

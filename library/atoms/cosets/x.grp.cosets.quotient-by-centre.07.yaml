@@ -17,3 +17,12 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The argument adds up orders of centralisers.
+- atom: grp.cosets.index
+  capability: read
+  reason: Step (3) uses the index of a subgroup.
+prerequisite_assessment:
+  assessor: Fable

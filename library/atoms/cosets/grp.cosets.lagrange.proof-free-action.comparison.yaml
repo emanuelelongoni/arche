@@ -20,3 +20,12 @@ source_proof_group:
 - grp.cosets.lagrange.proof-free-action
 references:
 - grp.cosets.transversal
+requires:
+- atom: grp.cosets.lagrange.proof-cosets-equal-size
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.lagrange.proof-free-action
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

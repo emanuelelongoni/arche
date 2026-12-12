@@ -46,3 +46,15 @@ annotations:
   - $N$ is the core of $H$ ([[grp.cosets.core]]); [[grp.actions.n-factorial]] improves the bound to $n!$
     by letting $G$ act on the cosets of $H$; Exercise 16 uses the same pattern of a finite family closed
     under conjugation.
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: A conjugate of a subgroup is a subgroup of the same index.
+- atom: grp.cosets.poincare-several-subgroups
+  capability: apply
+  reason: The intersection of r subgroups of index n has index at most n^r.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Conjugation is a bijection, so it carries intersections to intersections.
+prerequisite_assessment:
+  assessor: Fable

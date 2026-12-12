@@ -1,0 +1,24 @@
+id: grp.permutations.false-aut-an-is-sn-for-all-n
+kind: refuted-claim
+cluster: permutations
+status: draft
+body: |-
+  **False: "$\mathrm{Aut}(A_n)$ is isomorphic to $S_n$ for every $n \ge 3$."**
+
+  *Why it is tempting.* $A_n$ is normal in $S_n$, so every permutation acts on $A_n$ by conjugation, and for $n = 4$ and $n = 5$ this gives all automorphisms and each of them once ([[grp.zoo.a4-automorphisms]], [[grp.zoo.a5-automorphisms]]).
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 801
+  last: 801
+references:
+- grp.zoo.a4-automorphisms
+- grp.zoo.a5-automorphisms
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The claim compares the automorphism group of A_n with S_n.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group in the claim is A_n.
+prerequisite_assessment:
+  assessor: Fable

@@ -19,3 +19,12 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The statement is that left cosets of H and K meet.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The hypothesis is G = HK.
+prerequisite_assessment:
+  assessor: Fable

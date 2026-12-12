@@ -32,3 +32,15 @@ annotations:
   - '[[grp.cosets.maximal-permutable-normal]]; a related fact, that a proper subgroup of finite index
     is not the union of its conjugates, is [[grp.actions.union-of-conjugates]]; the products in (b) were
     described in [[x.grp.cosets.product-of-subgroups.05]].'
+requires:
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Taking inverses reverses a product of sets.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: 'Part 7: conjugation by x is undone by conjugation by its inverse.'
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product set in (b) has 36/2 = 18 elements.
+prerequisite_assessment:
+  assessor: Fable

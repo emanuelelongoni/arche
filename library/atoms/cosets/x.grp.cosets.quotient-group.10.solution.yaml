@@ -38,3 +38,15 @@ annotations:
   - The same choice of exponent splits an element of order $mn$, with $m$ and $n$ coprime, into commuting
     parts of orders $m$ and $n$ ([[grp.foundations.commuting-coprime-orders]]); in the theory of complements
     it is the first case of [[grp.solvable.schur-zassenhaus]].
+requires:
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: g^k lies in N, and the order of xN divides the order of x.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of g^k divides |N|.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The example is in Z/4.
+prerequisite_assessment:
+  assessor: Fable

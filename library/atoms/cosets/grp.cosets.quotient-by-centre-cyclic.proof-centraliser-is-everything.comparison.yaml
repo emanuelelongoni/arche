@@ -20,3 +20,12 @@ source_proof_group:
 - grp.cosets.quotient-by-centre-cyclic.proof-centraliser-is-everything
 references:
 - tech.check-on-generators
+requires:
+- atom: grp.cosets.quotient-by-centre-cyclic.proof-power-times-central
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.quotient-by-centre-cyclic.proof-centraliser-is-everything
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

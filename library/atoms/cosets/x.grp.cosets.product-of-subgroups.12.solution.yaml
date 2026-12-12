@@ -27,3 +27,15 @@ annotations:
   related_uses:
   - Bounds of this kind are the first step in counting Sylow subgroups, as in [[grp.sylow.counting]];
     and [[grp.cosets.coprime-indices]] is the case where the indices are coprime.
+requires:
+- atom: grp.cosets.intersection-lower-bound
+  capability: apply
+  reason: '|H ∩ K| is at least |H||K|/|G|.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the intersection divides both orders.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: '|HK| = |H||K|/|H ∩ K|.'
+prerequisite_assessment:
+  assessor: Fable

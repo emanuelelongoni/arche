@@ -14,3 +14,17 @@ requires:
 - atom: grp.cosets.product-set
   reason: HK denotes the set of pairwise products.
   capability: read
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion is that H is normal in HK.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/NormalisingProduct.lean
+  declaration: Arche.Lessons.Cosets.Statements.NormalisingProduct.normalisingProduct
+  scope: For arbitrary subgroups H and K of G, K is assumed contained in the normaliser of H. The theorem
+    supplies a subgroup P with carrier equal to both pointwise set products HK and KH, and states that
+    H is contained and normal in P.
+evidence_assessment:
+  value: certified
+  assessor: Sol

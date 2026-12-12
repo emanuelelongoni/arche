@@ -20,3 +20,28 @@ relations:
   target: grp.cosets.centraliser-sandwich
   reason: Proof B notes that C_G(g) contains Z(G) and g, which generate G when gZ(G) generates G/Z(G);
     so g is central.
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The quotient is by the centre.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The hypothesis is on the group G/Z(G).
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis is that the quotient is cyclic.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The conclusion is that G is abelian.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/QuotientByCentre.lean
+  declaration: Arche.Lessons.Cosets.QuotientByCentre.cyclicQuotientByCentreByPowerProducts
+  scope: For an arbitrary group, the quotient by its centre is Mathlib’s quotient group. Cyclicity forces
+    pairwise commutativity, equality of the centre with the whole group, and a subsingleton quotient,
+    which is trivial because it has an identity. The contrapositive and the exclusion of every nontrivial
+    cyclic quotient by the centre follow directly.
+evidence_assessment:
+  value: certified
+  assessor: Sol

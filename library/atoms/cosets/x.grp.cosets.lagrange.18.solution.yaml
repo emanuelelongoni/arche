@@ -56,3 +56,25 @@ annotations:
   related_uses:
   - The search through small orders is that of [[tech.search-the-small-groups-first]]. The order $2p$ is classified
     in [[grp.classification.order-2p]], and the orders up to $15$ in [[grp.classification.order-up-to-15]].
+requires:
+- atom: x.grp.cosets.lagrange.03.solution
+  capability: apply
+  reason: Gives a subgroup of order p in a group of order p^2.
+- atom: x.grp.cosets.lagrange.15.solution
+  capability: apply
+  reason: Gives an element of order p in a group of order 2p, and the subgroup of order 4 used for n =
+    8.
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: A group of even order has an element of order 2.
+- atom: grp.cosets.false-converse-of-lagrange.witness
+  capability: apply
+  reason: A_4 has no subgroup of order 6, so 12 is not a converse order.
+- atom: x.grp.foundations.mixed-sheet.24.solution
+  capability: apply
+  reason: Every group of order 15 is cyclic.
+- atom: x.grp.cosets.lagrange.11.solution
+  capability: apply
+  reason: The counts of elements of order 3 and 5 that order counting leaves open for n = 15.
+prerequisite_assessment:
+  assessor: Fable

@@ -18,3 +18,18 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Every part is about indices in a tower K, H, G.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (b) uses A_4 as the even permutations of four points.
+prerequisite_assessment:
+  assessor: Fable

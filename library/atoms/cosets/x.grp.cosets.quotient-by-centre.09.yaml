@@ -17,3 +17,15 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (a) is about Z(G).
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The maps c_g are automorphisms, and part (c) is about Aut(G).
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts (b) and (c) assume a cyclic group.
+prerequisite_assessment:
+  assessor: Fable

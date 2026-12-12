@@ -18,3 +18,25 @@ relations:
   target: grp.sylow.normal-iff-unique
   reason: A Sylow p-subgroup that is the only one is the only subgroup of its order, hence normal; the
     converse in that statement needs Sylow's conjugacy theorem.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each part concludes that H is normal.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 2 compares indices of subgroups.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part 3 compares subgroups up to isomorphism.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/NormalSubgroups.lean
+  declaration: Arche.Lessons.Cosets.NormalSubgroups.subgroupWithoutRivalsIsNormal
+  scope: For any subgroup of any group, the declaration gives three separate implications to normality
+    from uniqueness by order, index or isomorphism type. Order and index use Cardinal.mk of the subgroup
+    and of the left-coset quotient, respectively, so equality means a bijection even in the infinite case.
+    Isomorphism is modelled by existence of a multiplicative equivalence.
+evidence_assessment:
+  value: certified
+  assessor: Sol

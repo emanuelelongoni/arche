@@ -20,3 +20,33 @@ relations:
   target: grp.cosets.quotient-by-centre-cyclic
   reason: 'Proof A: a quotient G/Z(G) of prime order is cyclic, which the main theorem forbids unless
     it is trivial.'
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Each part is about the centre.
+- atom: grp.cosets.index
+  capability: read
+  reason: Parts 1 and 2 constrain the index of the centre.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 2 describes the group G/Z(G).
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts 2 and 3 assume G is not abelian.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part 2 concludes that the quotient is a four-group.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/CentralQuotientNotPrime.lean
+  declaration: Arche.Lessons.Cosets.Statements.CentralQuotientNotPrime.centralQuotientNotPrime
+  scope: For an arbitrary group, the cardinality of the centre quotient cannot equal any natural prime.
+    For a nonabelian group the theorem distinguishes an infinite centre quotient from a finite index of
+    at least four, and index four forces the quotient to be a Klein four group. The prime-product clause
+    assumes a finite group of order p times q and noncommutativity, allows equal primes, and gives a trivial
+    centre. The natural index is used in the finite branch and in the test for index four, where its zero
+    convention for infinite index causes no ambiguity.
+evidence_assessment:
+  value: certified
+  assessor: Sol

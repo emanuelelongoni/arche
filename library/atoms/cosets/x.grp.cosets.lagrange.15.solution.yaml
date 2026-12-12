@@ -38,3 +38,21 @@ annotations:
     out a subgroup of order $4$. For $p = 2$ the conclusion still holds (a group of order $4$ has an element
     of order $2$, by [[x.grp.cosets.lagrange.03]]), but the last case of the argument reaches no contradiction:
     $V_4$ is a group of order $4$ in which every element squares to $e$.'
+requires:
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Every element has order 1, 2, p or 2p.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The square of an element of order 2p has order p.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: If all elements square to e the group is abelian.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: The four-element set closed under products is a subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup of order 4 would force 4 to divide 2p.
+prerequisite_assessment:
+  assessor: Fable

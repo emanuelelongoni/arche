@@ -1,0 +1,69 @@
+id: grp.permutations.automorphisms-preserving-point-stabilisers.proof-transpositions-are-intersections-of-stabilisers
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  *Idea.* The point stabilisers are conjugate to one another, so an automorphism that carries one of them to a point stabiliser carries all of them to point stabilisers. This gives a permutation $\sigma$ of the points. A transposition $(a\,b)$ is the only element other than $e$ in the intersection of the stabilisers of the other $n - 2$ points, so the automorphism carries $(a\,b)$ to $(\sigma(a)\,\sigma(b))$, as conjugation by $\sigma$ does.
+
+  *Part 2.* Let $\sigma \in S_n$ and $h \in S_n$. Then $h(i) = i$ exactly when $\sigma h \sigma^{-1}(\sigma(i)) = \sigma(i)$. So $\sigma P_i \sigma^{-1} = P_{\sigma(i)}$.
+
+  *Part 1, small degrees.* For $n = 1$ the group is trivial. For $n = 2$ it has two elements, and an automorphism fixes $e$, so it fixes the other element. In both cases the only automorphism is the identity map, which is conjugation by $e$.
+
+  *Part 1, $n \ge 3$.* Suppose $\varphi(P_i) = P_j$.
+
+  *Every point stabiliser goes to a point stabiliser.* Let $1 \le k \le n$ and choose $g \in S_n$ with $g(i) = k$. By part 2, $P_k = g P_i g^{-1}$, so
+  $$\varphi(P_k) = \varphi(g)\, \varphi(P_i)\, \varphi(g)^{-1} = \varphi(g)\, P_j\, \varphi(g)^{-1} = P_{\varphi(g)(j)} .$$
+
+  *The permutation $\sigma$.* For $a \ne b$ the subgroups $P_a$ and $P_b$ are different: as $n \ge 3$ there is a point $c$ other than $a$ and $b$, and $(b\,c)$ lies in $P_a$ and not in $P_b$. So for each $k$ there is exactly one point $\sigma(k)$ with $\varphi(P_k) = P_{\sigma(k)}$. The map $\sigma$ is injective: if $\sigma(k) = \sigma(l)$ then $\varphi(P_k) = \varphi(P_l)$, so $P_k = P_l$ because $\varphi$ is a bijection, so $k = l$. An injective map from $\lbrace 1, \dots, n \rbrace$ to itself is a permutation: $\sigma \in S_n$.
+
+  *Transpositions.* Let $a \ne b$. A permutation that fixes every point other than $a$ and $b$ is $e$ or $(a\,b)$, so
+  $$\bigcap_{k \ne a, b} P_k = \lbrace e, (a\,b) \rbrace .$$
+  A bijection carries an intersection of sets to the intersection of their images. So
+  $$\varphi\bigl(\lbrace e, (a\,b) \rbrace\bigr) = \bigcap_{k \ne a, b} P_{\sigma(k)} = \bigcap_{l \ne \sigma(a), \sigma(b)} P_l = \lbrace e, (\sigma(a)\,\sigma(b)) \rbrace ,$$
+  where the middle step uses that $\sigma$ is a bijection. Since $\varphi(e) = e$, $\varphi((a\,b)) = (\sigma(a)\,\sigma(b)) = \sigma (a\,b) \sigma^{-1}$ ([[grp.permutations.conjugation-relabels]]).
+
+  *Conclusion.* The automorphisms $\varphi$ and $c_\sigma \colon x \mapsto \sigma x \sigma^{-1}$ agree on every transposition. The transpositions generate $S_n$ ([[grp.permutations.generators-of-sn]]), and two homomorphisms that agree on a generating set are equal. So $\varphi = c_\sigma$. $\blacksquare$
+
+  *Why the intersection, and not the stabiliser itself.* Knowing that $\varphi$ permutes the point stabilisers does not by itself say what $\varphi$ does to an element. The transposition is singled out among the elements by the subgroups it lies in, and that description is carried along by $\varphi$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+proves: grp.permutations.automorphisms-preserving-point-stabilisers
+scope_review: reconciled
+references:
+- grp.permutations.conjugation-relabels
+- grp.permutations.generators-of-sn
+- tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating the transposition (a b) by a permutation gives the transposition of the two images.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The transpositions generate S_n, so an automorphism is determined by its values on them.
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: The transposition $(a\,b)$ is described from the point stabilisers alone, as the element other than $e$ in an intersection of them, and the automorphism carries that description to the corresponding one ([[tech.transport-structure-along-an-isomorphism]]).
+steps:
+- id: converse
+  output: conjugation by a permutation carries the stabiliser of i onto the stabiliser of the image of i
+- id: small-degrees
+  output: for n = 1 and n = 2 the only automorphism is the identity map
+- id: all-stabilisers
+  output: for n at least 3 the automorphism carries every point stabiliser onto a point stabiliser
+  after:
+  - converse
+- id: permutation
+  output: this defines a permutation of the points
+  after:
+  - all-stabilisers
+- id: transpositions
+  output: the automorphism carries the transposition (a b) to the transposition of the images of a and b
+  after:
+  - permutation
+  technique: tech.transport-structure-along-an-isomorphism
+- id: inner
+  output: the automorphism agrees with conjugation by that permutation on the transpositions, hence everywhere
+  after:
+  - transpositions
+prerequisite_assessment:
+  assessor: Fable

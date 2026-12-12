@@ -42,3 +42,15 @@ annotations:
   related_uses:
   - Exercise 16 applies the case $k\ge0$ with $a^m=e$. The affine maps here also give [[grp.cosets.false-conjugate-into-is-equal.witness]].
     The case $t=-1$ is the defining relation of [[grp.zoo.infinite-dihedral]].
+requires:
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: 'Part 3: conjugation commutes with taking powers.'
+- atom: grp.cosets.eg-affine-group-of-q
+  capability: apply
+  reason: The witness for k = -1 is in that affine group.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The order of x^t is n/gcd(n,t).
+prerequisite_assessment:
+  assessor: Fable

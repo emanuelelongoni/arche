@@ -37,3 +37,18 @@ annotations:
   related_uses:
   - '[[grp.cosets.poincare-several-subgroups]], Proof B, is the same induction for any number of subgroups;
     [[grp.cosets.core]] bounds the index of an intersection of many conjugates.'
+requires:
+- atom: grp.cosets.poincare
+  capability: apply
+  reason: The intersection of A and B has finite index at most the product.
+- atom: grp.cosets.index-of-intersection
+  capability: apply
+  reason: Bounds the index of the triple intersection in A ∩ B, with its equality case.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law through A ∩ B.
+- atom: grp.cosets.index-of-intersection-equality
+  capability: apply
+  reason: Equality for A and B holds exactly when AB = G.
+prerequisite_assessment:
+  assessor: Fable

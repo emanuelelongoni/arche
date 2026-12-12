@@ -1,0 +1,29 @@
+id: grp.permutations.false-aut-sn-is-sn-except-6.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $n = 2$. The group $S_2 = \lbrace e, (1\,2) \rbrace$ has order $2$. An automorphism fixes $e$, so it fixes the only other element; $\mathrm{Aut}(S_2)$ is trivial and is not isomorphic to $S_2$. This is the only failure: for $n = 1$ both groups are trivial, and for $n \ge 3$, $n \ne 6$, the claim holds by part 2 of [[grp.permutations.aut-of-sn]].
+
+  *Where the argument fails.* A map onto $\mathrm{Aut}(S_n)$ is an isomorphism only if it is injective. The kernel of $\sigma \mapsto (x \mapsto \sigma x \sigma^{-1})$ is the centre of $S_n$ ([[grp.homs.conjugation-automorphism]]), which is trivial for $n \ge 3$ and is all of $S_2$ for $n = 2$ ([[grp.permutations.centre-of-sn]]). "Every automorphism is inner" holds for $S_2$; "the group is isomorphic to its automorphism group" does not.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 798
+  last: 798
+refutes: grp.permutations.false-aut-sn-is-sn-except-6
+references:
+- grp.permutations.aut-of-sn
+- grp.homs.conjugation-automorphism
+- grp.permutations.centre-of-sn
+requires:
+- atom: grp.permutations.aut-of-sn
+  capability: apply
+  reason: Shows that degree 2 is the only failure among the degrees other than 6.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The kernel of the map to the automorphism group is the centre.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: S_2 is abelian, so its centre is the whole group, while the centre of S_n is trivial from degree 3.
+prerequisite_assessment:
+  assessor: Fable

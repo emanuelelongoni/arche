@@ -34,3 +34,12 @@ annotations:
     which there are only two here.'
   related_uses:
   - The intersection of all conjugates is the core [[grp.cosets.core]]; part (c) is the witness of [[grp.cosets.false-normality-transitive]].
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: H is normal in G, and G is the union of H and gH.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: g^2 lies in H.
+prerequisite_assessment:
+  assessor: Fable

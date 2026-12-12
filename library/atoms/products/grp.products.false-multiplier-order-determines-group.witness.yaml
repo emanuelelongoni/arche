@@ -1,0 +1,63 @@
+id: grp.products.false-multiplier-order-determines-group.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $n = 15$, $m = 2$, with $k = 4$, $11$ and $14$. Each has order $2$ modulo $15$: none is $\equiv 1$, and $4^2 = 16 = 15 + 1$, $11^2 = 121 = 8 \cdot 15 + 1$, $14^2 = 196 = 13 \cdot 15 + 1$. So the hypotheses of the claim hold for each pair, and the three groups $C_{15} \rtimes_k C_2$ have order $30$.
+
+  *They are pairwise non-isomorphic.* By [[grp.products.metacyclic-invariants]], with $a = (1, 0)$ and $b = (0, 1)$, the centre of $C_{15} \rtimes_k C_2$ consists of the $a^i b^j$ with $15 \mid i(k - 1)$ and $2 \mid j$, the order of $k$ modulo $15$ being $2$. So the centre is $\lbrace a^i : 15 \mid i(k - 1) \rbrace$:
+
+  | $k$ | condition on $i$ | centre | order of the centre |
+  |---|---|---|---|
+  | $4$ | $15 \mid 3i$, that is $5 \mid i$ | $\lbrace e, a^5, a^{10} \rbrace$ | $3$ |
+  | $11$ | $15 \mid 10i$, that is $3 \mid i$ | $\lbrace e, a^3, a^6, a^9, a^{12} \rbrace$ | $5$ |
+  | $14$ | $15 \mid 13i$, that is $15 \mid i$ | $\lbrace e \rbrace$ | $1$ |
+
+  An isomorphism maps the centre onto the centre ([[grp.homs.isomorphism-invariants]], part 4), so no two of the three groups are isomorphic ([[tech.distinguish-by-an-invariant]]).
+
+  *Which groups they are.* Under the isomorphism $\mathbb{Z}/15 \cong \mathbb{Z}/3 \times \mathbb{Z}/5$ of the Chinese remainder theorem ([[grp.products.crt]]), multiplication by $4$ is the identity on $\mathbb{Z}/3$ and inversion on $\mathbb{Z}/5$, multiplication by $11$ is inversion on $\mathbb{Z}/3$ and the identity on $\mathbb{Z}/5$, and multiplication by $14 \equiv -1$ is inversion on both. For $k = 4$ the product rule in these coordinates is $\bigl((u, v), j\bigr)\bigl((u', v'), l\bigr) = \bigl((u + u',\ v + (-1)^j v'),\ j + l\bigr)$, so $\bigl((u, v), j\bigr) \mapsto \bigl(u, (v, j)\bigr)$ is an isomorphism onto $\mathbb{Z}/3 \times (C_5 \rtimes_{-1} C_2)$, and $C_5 \rtimes_{-1} C_2 \cong D_5$ by part 3 of [[grp.products.dihedral-as-semidirect]]. In the same way the group for $k = 11$ is $\mathbb{Z}/5 \times (C_3 \rtimes_{-1} C_2) \cong C_5 \times D_3$, and $D_3 \cong S_3$; and the group for $k = 14$ is $C_{15} \rtimes_{-1} C_2 \cong D_{15}$. So the three groups are $C_3 \times D_5$, $C_5 \times S_3$ and the dihedral group $D_{15}$ of order $30$. The proof that they differ does not use these identifications.
+
+  *Least order.* The least order $nm$ of a witness is $16$, attained by $n = 8$, $m = 2$ with $k = 3, 5, 7$: all three have order $2$ modulo $8$, and the three groups of order $16$ have $5$, $3$ and $9$ elements of order $2$ ([[grp.sylow.false-same-group-for-composite-modulus.witness]]). No witness has $nm < 16$. If $(\mathbb{Z}/n)^\times$ is cyclic, the claim holds for that $n$ and every $m$, by the corollary in [[grp.products.metacyclic-equal-multiplier-subgroups]]. The $n \le 15$ for which $(\mathbb{Z}/n)^\times$ is not cyclic are $8$, $12$ and $15$ ([[grp.homs.cyclic-unit-groups]]), and for these $nm < 16$ forces $m = 1$; then $k \equiv k' \equiv 1 \pmod n$ and both groups are $C_n$.
+
+  *Where the argument fails.* In a cyclic group, elements of the same order generate the same subgroup. The units modulo $15$ are not a cyclic group: $4$, $11$ and $14$ are three elements of order $2$, generating three different subgroups. Changing the generator of $C_2$ cannot help, since $C_2$ has only one generator.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 635
+  last: 635
+refutes: grp.products.false-multiplier-order-determines-group
+references:
+- grp.homs.cyclic-unit-groups
+- grp.homs.isomorphism-invariants
+- grp.products.crt
+- grp.products.dihedral-as-semidirect
+- grp.products.metacyclic-equal-multiplier-subgroups
+- grp.products.metacyclic-invariants
+- grp.sylow.false-same-group-for-composite-modulus.witness
+- tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.metacyclic-invariants
+  capability: apply
+  reason: Gives the centre of the semidirect product of two cyclic groups in terms of the multiplier.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Isomorphic groups have centres of the same order.
+- atom: grp.products.metacyclic-equal-multiplier-subgroups
+  capability: apply
+  reason: The least-order paragraph uses that the claim holds whenever the units modulo n form a cyclic group.
+- atom: grp.homs.cyclic-unit-groups
+  capability: apply
+  reason: The least-order paragraph needs the list of moduli up to 15 whose group of units is not cyclic.
+- atom: grp.sylow.false-same-group-for-composite-modulus.witness
+  capability: apply
+  reason: Supplies the three pairwise non-isomorphic groups of order 16 with multipliers of order 2 modulo 8.
+- atom: grp.products.crt
+  capability: apply
+  reason: The identification of the three groups splits Z/15 as Z/3 x Z/5 and reads each multiplier on the two coordinates.
+- atom: grp.products.dihedral-as-semidirect
+  capability: apply
+  reason: The identification of the three groups recognises the semidirect product with multiplier -1 as a dihedral group.
+prerequisite_assessment:
+  assessor: Fable
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: The three groups are told apart by the order of the centre ([[tech.distinguish-by-an-invariant]]).

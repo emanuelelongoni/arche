@@ -40,3 +40,18 @@ annotations:
   related_uses:
   - '[[grp.cosets.eg-commuting-fractions]] for $S_3$, $D_4$ and $Q_8$; [[x.grp.cosets.centre-and-centralisers.16]]
     for all $D_n$.'
+requires:
+- atom: grp.cosets.commuting-probability
+  capability: apply
+  reason: The number of commuting pairs is the number of classes times the order.
+- atom: grp.cosets.eg-classes-of-small-groups
+  capability: apply
+  reason: The classes of A_4.
+- atom: grp.cosets.eg-classes-of-dn
+  capability: apply
+  reason: The classes of D_5.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The classes of S_4 are the cycle types.
+prerequisite_assessment:
+  assessor: Fable

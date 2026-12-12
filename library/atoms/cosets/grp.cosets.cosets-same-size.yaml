@@ -10,3 +10,19 @@ source:
   first: 136
   last: 138
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The bijections run from the subgroup onto its left and right cosets.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/CosetsSameSize.lean
+  declaration: Arche.Lessons.Cosets.Statements.CosetsSameSize.cosetsSameSize
+  scope: The subgroup and its translated cosets are subtypes of the ambient group. For every subgroup
+    and representative, the theorem gives equivalences with the stated left and right multiplication formulas
+    and equates the cardinalities using Cardinal.mk. It also gives both Nat.card equalities under the
+    explicit hypothesis that the subgroup is finite.
+evidence_assessment:
+  value: certified
+  assessor: Sol

@@ -12,3 +12,18 @@ source:
   last: 134
 references:
 - grp.cosets.false-cancellation-without-containment
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The hypothesis HK = LK is an equality of product sets.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/DedekindCancellation.lean
+  declaration: Arche.Lessons.Cosets.Statements.DedekindCancellation.dedekindCancellation
+  scope: The ambient group is arbitrary, with H ≤ L and K any subset containing 1. Equality of the intersections
+    and of the pointwise products implies H = L. Taking K to be the underlying set of a subgroup gives
+    the subgroup formulation.
+evidence_assessment:
+  value: certified
+  assessor: Sol

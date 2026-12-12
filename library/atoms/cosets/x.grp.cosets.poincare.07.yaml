@@ -19,3 +19,12 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Steps 2 to 4 use the product set HK.
+- atom: grp.cosets.index-multiplicative
+  capability: read
+  reason: Steps 1 and 4 cite the tower law.
+prerequisite_assessment:
+  assessor: Fable

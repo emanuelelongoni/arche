@@ -12,3 +12,25 @@ source:
   first: 193
   last: 198
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The sets conjugated are left and right cosets.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: Cosets and the subgroup are conjugated as subsets.
+- atom: grp.cosets.conjugate-subgroup-closure
+  capability: read
+  reason: Calling the result a coset presupposes that gHg^{-1} is a subgroup.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/ConjugateOfCoset.lean
+  declaration: Arche.Lessons.Cosets.Statements.ConjugateOfCoset.conjugateOfCoset
+  scope: The theorem uses images under x ↦ gxg⁻¹ and pointwise set multiplication by singletons to model
+    conjugation and left and right translates. For all a and g it gives both same-side identities and
+    aS = (aSa⁻¹)a for every subset S of an arbitrary group, as allowed by the prose. Taking S to be a
+    subgroup gives the coset identities.
+evidence_assessment:
+  value: certified
+  assessor: Sol

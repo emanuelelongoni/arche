@@ -13,3 +13,15 @@ source:
   first: 271
   last: 277
 references: []
+requires:
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: The identity of whole numbers is the law read in Z.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups used are the sets nZ of multiples in the integers under addition.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Gives intersections and sums of the subgroups mZ and nZ as lcm and gcd.
+prerequisite_assessment:
+  assessor: Fable

@@ -22,3 +22,21 @@ relations:
   reason: In Z with H = mZ and K = nZ the map g(H ∩ K) ↦ (gH, gK) is the map from Z/lcm(m,n) to Z/m ×
     Z/n, and the equality criterion says it is onto exactly when mZ + nZ = Z, that is when gcd(m, n) =
     1.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The first condition is an equality of indices.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The other conditions are HK = G and KH = G.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Poincare.lean
+  declaration: Arche.Lessons.Cosets.Poincare.poincareEqualityByTower
+  scope: The hypotheses require finite index of both subgroups, expressed as nonzero `Subgroup.index`.
+    The declaration gives the two successive equivalences between attaining the product bound and each
+    order of the pointwise product being the whole group.
+evidence_assessment:
+  value: certified
+  assessor: Sol

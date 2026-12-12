@@ -36,3 +36,15 @@ source:
   first: 82
   last: 111
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: Cosets of the intersection are sent to pairs of cosets.
+- atom: grp.cosets.index
+  capability: read
+  reason: The prompt and the answer compare indices.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups used are the sets nZ of multiples in the integers under addition.
+prerequisite_assessment:
+  assessor: Fable

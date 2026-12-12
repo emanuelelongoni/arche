@@ -34,3 +34,18 @@ annotations:
   - Statement (a) is used in [[grp.cosets.central-quotient-not-prime]] and in Exercise 14. The standard
     small groups supply the witnesses for the false statements of [[grp.cosets.false-centraliser-is-abelian]]
     and [[grp.cosets.false-every-subgroup-normal]].
+requires:
+- atom: grp.cosets.centraliser-sandwich
+  capability: apply
+  reason: Part 4, and the inclusion of part 1.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The instance for (b).
+- atom: x.grp.cosets.centre-and-centralisers.01.solution
+  capability: apply
+  reason: The centre of A_4 is trivial.
+- atom: x.grp.cosets.centre-and-centralisers.02.solution
+  capability: apply
+  reason: The centraliser of a double transposition in A_4 is V.
+prerequisite_assessment:
+  assessor: Fable

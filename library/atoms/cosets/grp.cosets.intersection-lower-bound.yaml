@@ -9,3 +9,19 @@ source:
   first: 131
   last: 133
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: H and K are subgroups of the finite group and the bound is on their intersection.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/SubgroupProducts.lean
+  declaration: Arche.Lessons.Cosets.SubgroupProducts.intersectionLowerBoundByFitsInGroup
+  scope: For two subgroups of a finite group, Nat.card counts elements and subgroup meet is intersection.
+    The theorem gives the bound after multiplying by the positive order of the ambient group, so the division
+    in the prose is interpreted exactly, and it explicitly gives nontrivial intersection when the product
+    of orders exceeds the ambient order.
+evidence_assessment:
+  value: certified
+  assessor: Sol

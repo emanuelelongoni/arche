@@ -1,0 +1,61 @@
+id: grp.permutations.aut-of-sn
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (the automorphisms of $S_n$, $n \ne 6$).** Let $n \ge 1$ with $n \ne 6$. For $\sigma \in S_n$ write $c_\sigma$ for the inner automorphism $x \mapsto \sigma x \sigma^{-1}$ of $S_n$.
+
+  1. Every automorphism of $S_n$ is inner: $\mathrm{Aut}(S_n) = \mathrm{Inn}(S_n)$.
+  2. If also $n \ne 2$, the map $\sigma \mapsto c_\sigma$ is an isomorphism from $S_n$ onto $\mathrm{Aut}(S_n)$. So $\mathrm{Aut}(S_n) \cong S_n$, the group $S_n$ has exactly $n!$ automorphisms, and $S_n$ is complete ([[grp.permutations.complete-group]]).
+  3. $\mathrm{Aut}(S_2)$ is trivial, while $S_2$ has order $2$: for $n = 2$ the map $\sigma \mapsto c_\sigma$ is onto and not injective.
+
+  The hypothesis $n \ne 6$ cannot be dropped from part 1: $S_6$ has an automorphism that is not inner ([[grp.linear.s6-outer-automorphism-from-pgl2-f5]]). Nothing is asserted here about $\mathrm{Aut}(S_6)$; it is described in [[grp.permutations.outer-automorphism-of-s6]].
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 780
+  last: 780
+references:
+- grp.permutations.outer-automorphism-of-s6
+- grp.permutations.complete-group
+- grp.linear.s6-outer-automorphism-from-pgl2-f5
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The theorem describes the group of automorphisms of S_n.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Part 1 says that every automorphism is inner.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: Part 2 is about the homomorphism sending a permutation to conjugation by it.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The group whose automorphisms are found is S_n.
+- atom: grp.permutations.complete-group
+  capability: read
+  reason: Part 2 concludes that S_n is complete.
+relations:
+- relation: generalises
+  target: grp.homs.aut-of-s3
+  reason: The case n = 3 is the theorem that every automorphism of S_3 is inner and Aut(S_3) is isomorphic to S_3.
+- relation: generalises
+  target: grp.zoo.s3-automorphisms
+  reason: The case n = 3, stated in the catalogue of small groups.
+- relation: uses
+  target: grp.homs.inner-automorphisms
+  reason: Inn(S_n) is isomorphic to S_n for n at least 3 because the centre is trivial.
+- relation: contrasts-with
+  target: grp.homs.aut-of-cyclic
+  reason: A cyclic group has only the trivial inner automorphism and, from order 3 on, automorphisms that are not inner; S_n for n other than 6 has only inner ones.
+- relation: contrasts-with
+  target: grp.linear.s6-outer-automorphism-from-pgl2-f5
+  reason: In degree 6, the one degree excluded, the action on the cosets of a transitive subgroup isomorphic to S_5 is an automorphism that is not inner.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfSn.lean
+  declaration: Arche.Lessons.Permutations.AutOfSn.symmetricAutomorphismsInner
+  scope: 'Part 1 only: for n other than 6 (n = 0 included) every automorphism of Perm (Fin n) is conjugation by a permutation, proved by the route of the proof by transpositions. Parts 2 and 3 are not formalised; the replay checks them for n up to 7.'
+evidence_assessment:
+  value: replayed
+  assessor: Sol

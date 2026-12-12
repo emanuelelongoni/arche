@@ -78,6 +78,50 @@ references:
 - grp.nilpotent.normal-meets-centre
 - grp.nilpotent.p-groups-nilpotent
 - grp.pgroups.maximal-normal-abelian-self-centralising.proof-enlarge-by-a-central-element-of-the-quotient
+steps:
+- id: centraliser
+  inputs:
+  - A abelian and normal in G
+  output: C = C_G(A) is a normal subgroup of G containing A.
+- id: central-element
+  inputs:
+  - C ≠ A
+  - G/A is nilpotent
+  - a non-trivial normal subgroup of a nilpotent group meets the centre
+  output: There is x in C outside A with xA central in G/A.
+  after:
+  - centraliser
+- id: enlarge
+  output: B = A⟨x⟩ is an abelian normal subgroup of G that contains A strictly.
+  after:
+  - central-element
+- id: self-centralising
+  inputs:
+  - A is maximal among the abelian normal subgroups of G
+  output: C_G(A) = A.
+  after:
+  - enlarge
+  technique: tech.take-a-self-centralising-normal-subgroup
+- id: embed
+  inputs:
+  - conjugation by the elements of G on the normal subgroup A
+  output: g ↦ (y ↦ gyg⁻¹) is a homomorphism from G to Aut(A) with kernel C_G(A) = A, so G/A is isomorphic
+    to a subgroup of Aut(A).
+  after:
+  - self-centralising
+  technique: tech.act-on-normal-subgroup-by-automorphisms
+- id: chain
+  inputs:
+  - '|G| = pⁿ'
+  - '|A| = pᵃ'
+  output: There are normal subgroups 1 = A₀ < A₁ < ⋯ < A_a = A of G with |A_j| = pʲ and [A_j, G] ≤ A_{j−1},
+    and elements x_j of A_j outside A_{j−1} that generate A.
+- id: bound
+  output: Ag ↦ (x₁^g, …, x_a^g) is an injective map from the right cosets of A into a set of p^{a(a−1)/2}
+    tuples, so n ≤ a(a+1)/2.
+  after:
+  - self-centralising
+  - chain
 annotations:
   uses_note:
   - '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.p-groups-nilpotent]],

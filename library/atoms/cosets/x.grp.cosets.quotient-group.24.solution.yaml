@@ -26,3 +26,12 @@ annotations:
   related_uses:
   - Exercise 8(c) is the step used here. A normal Sylow subgroup is the case where $|N|$ is the full power
     of a prime ([[grp.sylow.existence]]); the existence of a complement to such an $N$ is [[grp.solvable.schur-zassenhaus]].
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of h divides |H|.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: The order of hN divides |h| and the index.
+prerequisite_assessment:
+  assessor: Fable

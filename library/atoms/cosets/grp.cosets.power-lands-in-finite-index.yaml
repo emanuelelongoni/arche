@@ -12,3 +12,19 @@ source:
   last: 144
 references:
 - grp.cosets.false-index-power-lands
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is finite index, and the refinement counts cosets of H.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/PowerLandsInFiniteIndex.lean
+  declaration: Arche.Lessons.Cosets.Statements.PowerLandsInFiniteIndex.powerLandsInFiniteIndex
+  scope: The left coset quotient is assumed finite, so `Subgroup.index` counts its cosets. The declaration
+    states the bounded positive return exponent and the factorial return, and characterizes the integer
+    return exponents as the multiples of d. It identifies d with the cardinality of the range of cosets
+    of nonnegative powers and includes both bounds on d.
+evidence_assessment:
+  value: certified
+  assessor: Sol

@@ -3179,5 +3179,409 @@
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
     "description": "d_n = (n-1)(d_(n-1) + d_(n-2)) according to whether n and its image are exchanged; then solve the recurrence"
+  },
+  "grp.foundations.semigroup-monoid": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "semigroup (associative operation), monoid (semigroup with a two-sided identity), left and right identities, left and right inverses",
+    "successors": [
+      "grp.foundations.semigroup",
+      "grp.foundations.monoid",
+      "grp.foundations.neutral-element",
+      "grp.foundations.invertible-element"
+    ]
+  },
+  "grp.foundations.false-left-identity-unique": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "a semigroup has at most one left identity",
+    "successors": [
+      "grp.foundations.false-left-neutral-element-is-unique",
+      "grp.foundations.false-left-neutral-element-is-unique.witness"
+    ]
+  },
+  "grp.foundations.false-left-inverse-is-right-inverse": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "in a monoid an element with a left inverse has a right inverse",
+    "successors": [
+      "grp.foundations.false-one-sided-inverse-is-two-sided",
+      "grp.foundations.false-one-sided-inverse-is-two-sided.witness"
+    ]
+  },
+  "grp.foundations.identity-unique.proof-evaluate-e-f-two-ways": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "the product e f equals f because e is a left identity and equals e because f is a right identity",
+    "successors": [
+      "grp.foundations.neutral-element-unique.proof-evaluate-the-product-of-the-two"
+    ]
+  },
+  "grp.foundations.generalised-associativity.proof-induction-on-last-multiplication": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "strong induction on n: split a bracketing at its outermost multiplication and move it to the left-normed product with one use of associativity",
+    "successors": [
+      "grp.foundations.generalised-associativity.proof-induction-on-the-last-product"
+    ]
+  },
+  "grp.foundations.generalised-associativity.proof-rebracketing-terminates": {
+    "state": "not-a-target",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "treat (xy)z -> x(yz) as a rewriting step; a weight that strictly drops shows every bracketing reaches the unique right-normed form",
+    "successors": [
+      "grp.foundations.generalised-associativity.proof-compose-left-translations",
+      "grp.foundations.generalised-associativity.proof-induction-on-the-last-product"
+    ],
+    "reason": "Superseded. The lesson keeps two proofs of generalised associativity, as the blueprint planned, and replaced this planned second proof by Proof B (the first successor), which lets the factors act one at a time on a test element. The rewriting view is recorded in the comparison of the two proofs: Proof A (the second successor), read as a procedure, rewrites any bracketing into the left-normed product by finitely many uses of the associative law. A proof that rebracketing terminates by a weight that strictly drops is not written and is not planned."
+  },
+  "grp.foundations.inverse-in-monoid-unique.proof-bracket-l-a-r-two-ways": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "l = l(ar) = (la)r = r",
+    "successors": [
+      "grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways"
+    ]
+  },
+  "grp.foundations.inverse-unique": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "the identity and the inverse of each element are unique; (a^-1)^-1 = a",
+    "successors": [
+      "grp.foundations.identity-and-inverse-unique-left-identity",
+      "grp.foundations.identity-and-inverse-unique-right-identity",
+      "grp.foundations.identity-and-inverse-unique-left-inverse",
+      "grp.foundations.identity-and-inverse-unique-right-inverse",
+      "grp.foundations.inverse-of-product"
+    ]
+  },
+  "grp.foundations.equations-solvable": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "for all a, b the equations a x = b and y a = b have unique solutions; left and right translations are bijections",
+    "successors": [
+      "grp.foundations.cancellation-solve-left",
+      "grp.foundations.cancellation-solve-right",
+      "grp.foundations.translations-are-bijections"
+    ]
+  },
+  "grp.foundations.false-cancel-across-sides": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "ab = ca implies b = c",
+    "successors": [
+      "x.grp.foundations.mixed-sheet.04",
+      "x.grp.foundations.mixed-sheet.04.solution"
+    ],
+    "residual": [
+      "A refuted-claim atom 'in a group, ab = ca implies b = c' with its witness in S_3: a = (1 2), b = (1 2 3), c = (1 3 2), where ab = ca and b != c. The successors are an exercise (find the wrong step in a proof of the claim) and its solution, which gives this witness; no refuted-claim atom states the claim.",
+      "Where the claim does hold, to be stated with the refuted claim: ab = ca gives b = a^-1 c a, so b and c are conjugate and have the same order, and b = c exactly when a and c commute (in the exercise solution only)."
+    ]
+  },
+  "grp.foundations.inverse-unique.proof-bracket-b-a-c-two-ways": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "two inverses b, c of a satisfy b = b(ac) = (ba)c = c",
+    "successors": [
+      "grp.foundations.identity-and-inverse-unique-left-inverse.proof",
+      "grp.foundations.identity-and-inverse-unique-right-inverse.proof"
+    ]
+  },
+  "grp.foundations.inverse-of-product.proof-verify-then-uniqueness": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "multiply ab by b^-1 a^-1, see the middle collapse, and appeal to uniqueness of inverses",
+    "successors": [
+      "grp.foundations.inverse-of-product.proof-check-the-candidate"
+    ]
+  },
+  "grp.foundations.cancellation.proof-multiply-by-inverse": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "multiply both sides on the correct side by a^-1",
+    "successors": [
+      "grp.foundations.cancellation-left.proof",
+      "grp.foundations.cancellation-right.proof"
+    ]
+  },
+  "grp.foundations.equations-solvable.proof-exhibit-then-cancel": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "x = a^-1 b works, and cancellation shows nothing else does",
+    "successors": [
+      "grp.foundations.cancellation-solve-left.proof",
+      "grp.foundations.cancellation-solve-right.proof",
+      "grp.foundations.translations-are-bijections.proof-write-down-the-inverse-map"
+    ]
+  },
+  "grp.foundations.latin-square.proof-translation-is-a-bijection": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "row a lists the images of the bijection x -> a x, column a those of x -> x a",
+    "successors": [
+      "grp.foundations.cayley-table-latin.proof"
+    ]
+  },
+  "grp.foundations.idempotent-is-identity.proof-cancel-one-factor": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "x x = x e, cancel x",
+    "successors": [
+      "grp.foundations.idempotent-is-identity.proof-cancel"
+    ]
+  },
+  "grp.foundations.even-order-involution.proof-pair-with-inverse": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "pair each element with its inverse; the unpaired elements are the solutions of a a = e, so their number has the parity of the order of the group",
+    "successors": [
+      "grp.foundations.even-order-has-involution.proof-pair-each-element-with-its-inverse"
+    ]
+  },
+  "grp.foundations.units-of-monoid": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "the invertible elements of a monoid form a group under the monoid's operation",
+    "successors": [
+      "grp.foundations.units-of-a-monoid"
+    ]
+  },
+  "grp.foundations.false-nonzero-residues-form-group": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "the non-zero residues mod n form a group under multiplication",
+    "successors": [
+      "grp.zoo.false-residues-form-a-group-under-multiplication",
+      "grp.zoo.false-residues-form-a-group-under-multiplication.witness"
+    ]
+  },
+  "grp.foundations.false-nonzero-determinant-over-integers": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "the integer matrices with non-zero determinant form a group under multiplication",
+    "successors": [
+      "grp.linear.eg-integer-matrices"
+    ]
+  },
+  "grp.foundations.integers-mod-n.proof-independent-of-representatives": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "changing a and b by multiples of n changes a + b and ab by multiples of n",
+    "successors": [
+      "grp.foundations.eg-residues-under-addition"
+    ]
+  },
+  "grp.foundations.units-of-monoid.proof-closed-under-product-and-inverse": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "b^-1 a^-1 inverts ab, a inverts a^-1, and associativity is inherited",
+    "successors": [
+      "grp.foundations.units-of-a-monoid.proof-invertibles-are-closed"
+    ]
+  },
+  "grp.foundations.units-mod-n.proof-bezout": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "gcd(a, n) = 1 iff ua + vn = 1 for some integers u, v, and then u inverts a mod n",
+    "successors": [
+      "grp.foundations.units-mod-n-form-a-group.proof-bezout"
+    ]
+  },
+  "grp.foundations.units-mod-n.proof-injective-so-surjective": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "if gcd(a, n) = 1 then x -> a x is injective on the finite set Z/n, hence surjective, so 1 is a value",
+    "successors": [
+      "grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication"
+    ]
+  },
+  "grp.foundations.division-axioms": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "a non-empty semigroup in which a x = b and y a = b are solvable for all a, b is a group",
+    "successors": [
+      "grp.foundations.division-characterisation"
+    ]
+  },
+  "grp.foundations.unique-pseudo-inverse": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "a non-empty semigroup in which for each a there is exactly one x with a x a = a is a group"
+  },
+  "grp.foundations.false-left-identity-right-inverses": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "a semigroup with a left identity and right inverses is a group",
+    "successors": [
+      "grp.foundations.false-left-identity-with-right-inverses",
+      "grp.foundations.false-left-identity-with-right-inverses.witness"
+    ]
+  },
+  "grp.foundations.false-one-sided-cancellation-finite": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "a finite semigroup with left cancellation is a group",
+    "successors": [
+      "grp.foundations.false-one-sided-cancellation-suffices",
+      "grp.foundations.false-one-sided-cancellation-suffices.witness",
+      "grp.foundations.false-one-sided-division",
+      "grp.foundations.false-one-sided-division.witness"
+    ]
+  },
+  "grp.foundations.left-axioms-suffice.proof-invert-the-inverse": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "take a left inverse a'' of a' and compute a a' = (a'' a')(a a') = a'' (a' a) a' = e; then a e = a (a' a) = (a a') a = a",
+    "successors": [
+      "grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse"
+    ]
+  },
+  "grp.foundations.left-axioms-suffice.proof-idempotents-are-e": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "left inverses force every idempotent to equal e; a a' is idempotent",
+    "successors": [
+      "grp.foundations.one-sided-axioms.proof-only-idempotent-is-the-identity"
+    ]
+  },
+  "grp.foundations.division-axioms.proof-solve-for-identity-and-inverse": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "a solution of y a = a is a left identity for every b = a x; solving y b = e gives left inverses; then use the left-handed axioms",
+    "successors": [
+      "grp.foundations.division-characterisation.proof-reduce-to-one-sided-axioms"
+    ]
+  },
+  "grp.foundations.unique-pseudo-inverse.proof-idempotents-commute-and-coincide": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "uniqueness gives x a x = x, then that idempotents commute, then that there is only one idempotent, which is the identity"
+  },
+  "grp.foundations.laws-of-exponents.proof-induction-then-signs": {
+    "state": "not-a-target",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "induction on n for non-negative exponents, then a case split on signs using a^(-n) = (a^-1)^n",
+    "successors": [
+      "grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one",
+      "grp.foundations.powers-in-a-monoid.proof-induction-on-the-exponent"
+    ],
+    "reason": "Superseded. The lesson proves the laws of exponents by one argument (the first successor): multiplying by a or by a^-1 moves the exponent up or down by one whatever its sign, and each law then follows by induction upwards and downwards from 0, with no case split on signs. Its closing paragraph records the planned proof by cases on the signs of m and n as the same idea, cancelling one a against one a^-1 at a time, needing four cases where the written proof needs none. The induction for non-negative exponents, the first half of the planned proof, is the second successor. A proof by cases on signs is not planned."
+  },
+  "grp.foundations.conjugate-power.proof-inner-factors-cancel": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "in (g a g^-1)(g a g^-1)... every inner g^-1 g cancels",
+    "successors": [
+      "grp.foundations.conjugate-power.proof-cancel-inner-factors"
+    ]
+  },
+  "grp.foundations.false-infinite-group-infinite-order": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "an infinite group has an element of infinite order",
+    "successors": [
+      "grp.foundations.false-torsion-group-is-finite",
+      "grp.foundations.false-torsion-group-is-finite.witness"
+    ]
+  },
+  "grp.foundations.order-of-element.proof-division-algorithm": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "write k = qn + r with 0 <= r < n; then g^r = e, and minimality of n forces r = 0",
+    "successors": [
+      "grp.foundations.order-of-element.proof-divide-by-the-least-exponent"
+    ]
+  },
+  "grp.foundations.order-of-element.proof-exponents-closed-under-subtraction": {
+    "state": "not-a-target",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "the exponents k with g^k = e are closed under subtraction, so they are the multiples of their least positive member; the same division step, seen as a fact about sets of integers",
+    "successors": [
+      "grp.foundations.order-of-element.proof-divide-by-the-least-exponent",
+      "grp.foundations.subgroups-of-z"
+    ],
+    "reason": "Not a separate argument. The blueprint itself describes this proof as the same division step seen as a fact about sets of integers. The closing paragraph of the first successor records it in that form: the exponents of g form a subgroup of the integers under addition, the subgroups of the integers are the sets nZ (the second successor), and the proof of that theorem divides by the least positive element exactly as the proof of the criterion does, so the two packagings are one idea. One proof atom is kept."
+  },
+  "grp.foundations.distinct-powers.proof-cancel-to-a-smaller-exponent": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "g^i = g^j gives g^(i-j) = e; apply the divisibility criterion",
+    "successors": [
+      "grp.foundations.distinct-powers.proof-reduce-to-one-power"
+    ]
+  },
+  "grp.foundations.finite-group-finite-orders.proof-pigeonhole-on-powers": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "among e, g, ..., g^|G| two coincide; cancel",
+    "successors": [
+      "grp.foundations.finite-group-is-torsion.proof-two-powers-coincide"
+    ]
+  },
+  "grp.foundations.order-invariants.proof-conjugates-and-powers": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "(h g h^-1)^k = h g^k h^-1, and ba = a^-1 (ab) a is a conjugate of ab",
+    "successors": [
+      "grp.foundations.order-of-conjugate.proof-conjugate-the-powers"
+    ]
+  },
+  "grp.foundations.order-of-power.proof-divisibility-criterion": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "(g^k)^m = e iff n divides km iff n/d divides m, where d = gcd(n, k), because n/d and k/d are coprime",
+    "successors": [
+      "grp.foundations.order-of-power.proof-solve-the-divisibility"
+    ]
+  },
+  "grp.foundations.order-of-power.proof-reduce-to-a-divisor": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.foundations.yaml",
+    "description": "for d dividing n the order of g^d is visibly n/d; in general g^k and g^gcd(n, k) are powers of each other by Bezout, so they have the same order",
+    "successors": [
+      "grp.foundations.order-of-power.proof-divisor-case-then-bezout"
+    ]
   }
 }

@@ -21,3 +21,12 @@ relations:
   target: grp.cosets.conjugate
   reason: A normal subgroup contains the whole conjugacy class of each of its elements, so its order is
     a sum of class sizes.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is that N is normal.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The conclusion decomposes N into conjugacy classes.
+prerequisite_assessment:
+  assessor: Fable

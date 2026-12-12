@@ -83,3 +83,17 @@ requires:
 - atom: grp.cosets.order-in-quotient
   capability: apply
   reason: Finds the first power of the generator returning to the chosen subgroup.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Every subgroup of a cyclic, hence abelian, group is normal, so the quotients exist.
+- atom: grp.cosets.quotient-inherits
+  capability: apply
+  reason: Part 1 makes the coset of a generator generate the quotient.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: A cyclic group has as many elements as the order of its generator.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Two powers of g are equal exactly when the exponents agree modulo the order.
+prerequisite_assessment:
+  assessor: Fable

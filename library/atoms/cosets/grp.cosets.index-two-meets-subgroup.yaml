@@ -18,3 +18,15 @@ relations:
 - relation: uses
   target: grp.cosets.index-of-intersection
   reason: 'Proof A bounds [K : K ∩ H] by [G:H] = 2 with the injection of cosets from that theorem.'
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Hypothesis and case (b) are about index 2.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Case (b) concludes that K ∩ H is normal in K.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Case (b) concludes KH = HK = G.
+prerequisite_assessment:
+  assessor: Fable

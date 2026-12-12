@@ -13,3 +13,9 @@ relations:
 - relation: specialises
   target: grp.cosets.dedekind-cancellation
   reason: Restrict the indicated conclusion to the finite case used by this proof.
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The hypothesis HK = LK is an equality of product sets.
+prerequisite_assessment:
+  assessor: Fable

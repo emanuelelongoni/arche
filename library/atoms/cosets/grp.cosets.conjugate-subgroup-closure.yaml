@@ -12,7 +12,12 @@ requires:
 - atom: grp.foundations.subgroup
   capability: read
   reason: Specifies the closure conditions for the image set.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: The set gHg^{-1} is the conjugate of the subset H.
 relations:
 - relation: specialises
   target: grp.cosets.conjugate-subgroup
   reason: This is the subgroup assertion without the isomorphism and index conclusions.
+prerequisite_assessment:
+  assessor: Fable

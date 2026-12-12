@@ -310,7 +310,7 @@ theorem half (m : ℕ) (hm : 0 < m) (L : Subgroup Q) (le : L ≤ C (2*m))
     ((congrArg (Subgroup.map A.subtype) eq).trans (Subgroup.map_subgroupOf_eq_of_le sub))
 
 /-- grp.linear.finite-subgroups-of-su2.proof-only-one-element-of-order-two.
-Odd, parts 2 and 3. Only the three solid actions are assumed. -/
+Odd, parts 2 and 3. -/
 theorem odd
     (G : Subgroup Q) [Finite G] (ho : Odd (Nat.card G)) :
     Function.Injective (pi.comp G.subtype) ∧ IsCyclic G ∧
@@ -354,7 +354,7 @@ theorem odd
   exact ((C m).equivMapOfInjective _ (MulAut.conj a).injective).isCyclic.mp inferInstance
 
 /-- grp.linear.finite-subgroups-of-su2.proof-only-one-element-of-order-two.
-Even, part 3. Only the three solid actions are assumed. -/
+Even, part 3. -/
 theorem even
     (G : Subgroup Q) [Finite G] (ev : Even (Nat.card G)) :
     ∃ (K : Subgroup S) (a : Q), FiniteSubgroupsOfSO3.Standard K ∧

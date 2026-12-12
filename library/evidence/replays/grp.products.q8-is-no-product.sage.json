@@ -1,0 +1,25 @@
+{
+  "path": "library/evidence/replays/grp.products.q8-is-no-product.sage.py",
+  "sha256": "5d60a2a607b541fc190be364ed46a345e80abc6a96d3be4c4f74d058d7e0386d",
+  "exit": 0,
+  "output_lines": 8,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=build/dot_sage sage -python library/evidence/replays/grp.products.q8-is-no-product.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "grp.products.q8-is-no-product",
+    "grp.products.q8-is-no-product.proof-every-subgroup-contains-minus-one"
+  ],
+  "scope": "Covers the whole two-part statement for the eight matrices of grp.zoo.q8 over Q(i), hence the three product exclusions by their necessary conditions. Enumerates all six subgroups and tests all 25 ordered proper pairs, including trivial and equal factors. Checks the centralisers of A, B, C and the product, intersection and noncommutation example for <A>, <B>. For Sage DihedralGroup(4) of order eight, enumerates all ten subgroups and tests all 81 ordered proper pairs for a trivial-intersection cover and for the commuting obstruction. Does not check the classification of groups of order eight.",
+  "output": [
+    "Sage 10.10",
+    "Q8 subgroups: {I} {I,-I} {I,-I,C,-C} {I,-I,B,-B} {I,-I,A,-A} {I,-I,A,-A,B,-B,C,-C}",
+    "Q8 part 1: 9/25 pairs meet trivially, 0 of these cover the group",
+    "Q8 part 2: 19/25 pairs commute, none cover",
+    "Q8 centralisers of A, B, C equal their cyclic subgroups",
+    "Q8 <A><B> = Q8, intersection {I,-I}, AB != BA",
+    "D4 part 1: 53/81 pairs meet trivially, 16 of these cover the group",
+    "D4 part 2: 51/81 pairs commute, none cover"
+  ]
+}

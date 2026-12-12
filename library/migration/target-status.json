@@ -215,10 +215,13 @@
     "description": "for n >= 4 with n != 6, every automorphism of A_n is conjugation by an element of S_n, so Aut(A_n) is isomorphic to S_n; Aut(A_3) has order 2 and Aut(A_6) has order 1440"
   },
   "grp.nilpotent.fitting-centralises-chief-factors": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.nilpotent.yaml",
-    "description": "F(G) centralises every minimal normal subgroup of G, and more generally every chief factor; F(G) is the intersection of the centralisers of the chief factors of G"
+    "description": "F(G) centralises every minimal normal subgroup of G, and more generally every chief factor; F(G) is the intersection of the centralisers of the chief factors of G",
+    "successors": [
+      "grp.nilpotent.fitting-centralises-chief-factors"
+    ]
   },
   "grp.actions.orbit-stabiliser": {
     "state": "split-source",
@@ -1364,10 +1367,13 @@
     ]
   },
   "grp.nilpotent.fitting-of-frattini-free": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.nilpotent.yaml",
-    "description": "if G is finite solvable with Phi(G) = 1 then F(G) is abelian, is the product of all minimal normal subgroups of G (a direct product of some of them), has a complement, and G/F(G) acts faithfully on it"
+    "description": "if G is finite solvable with Phi(G) = 1 then F(G) is abelian, is the product of all minimal normal subgroups of G (a direct product of some of them), has a complement, and G/F(G) acts faithfully on it",
+    "successors": [
+      "grp.nilpotent.fitting-of-frattini-free"
+    ]
   },
   "grp.nilpotent.abelian-normal-complemented": {
     "state": "resolved",
@@ -1441,10 +1447,13 @@
     ]
   },
   "grp.nilpotent.quotient-by-fitting-embeds": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.nilpotent.yaml",
-    "description": "for G finite solvable, G/Z(F(G)) embeds in Aut(F(G)) and G/F(G) embeds in Out(F(G)); hence |G| <= |Z(F(G))| |Aut(F(G))|"
+    "description": "for G finite solvable, G/Z(F(G)) embeds in Aut(F(G)) and G/F(G) embeds in Out(F(G)); hence |G| <= |Z(F(G))| |Aut(F(G))|",
+    "successors": [
+      "grp.nilpotent.quotient-by-fitting-embeds"
+    ]
   },
   "grp.series.subnormal-coprime-is-normal": {
     "state": "resolved",
@@ -1658,11 +1667,14 @@
     "document": "migration/lessons/groups/solvable/04-closure-properties.json"
   },
   "grp.nilpotent.fitting-self-centralising": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "cluster": "grp.nilpotent",
     "description": "if G is a finite solvable group then C_G(F(G)) <= F(G); equivalently C_G(F(G)) = Z(F(G))",
-    "plan": "migration/source/blueprint/grp.nilpotent.yaml"
+    "plan": "migration/source/blueprint/grp.nilpotent.yaml",
+    "successors": [
+      "grp.nilpotent.fitting-self-centralising"
+    ]
   },
   "grp.actions.dodecahedron-is-a5": {
     "state": "resolved",
@@ -2077,9 +2089,12 @@
     "description": "for every n >= 3 the only proper subgroup of S_n of index less than n is A_n"
   },
   "grp.nilpotent.p-core-self-centralising": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.nilpotent.yaml",
-    "description": "if G is finite solvable and G has no non-trivial normal subgroup of order prime to p, then F(G) = O_p(G) and C_G(O_p(G)) <= O_p(G)"
+    "description": "if G is finite solvable and G has no non-trivial normal subgroup of order prime to p, then F(G) = O_p(G) and C_G(O_p(G)) <= O_p(G)",
+    "successors": [
+      "grp.nilpotent.p-core-self-centralising"
+    ]
   }
 }

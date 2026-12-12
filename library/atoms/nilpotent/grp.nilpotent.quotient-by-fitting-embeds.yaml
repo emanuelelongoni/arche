@@ -1,0 +1,53 @@
+id: grp.nilpotent.quotient-by-fitting-embeds
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (a finite solvable group acts on its Fitting subgroup with kernel $Z(F)$).** Let $G$ be a finite solvable group and $F = F(G)$. For $g \in G$ let $\gamma_g$ be the automorphism $x \mapsto g x g^{-1}$ of $F$.
+
+  1. The map $\gamma \colon G \to \operatorname{Aut}(F)$, $g \mapsto \gamma_g$, is a homomorphism with kernel $Z(F)$. So $G/Z(F)$ is isomorphic to a subgroup of $\operatorname{Aut}(F)$.
+  2. $\gamma_g$ is an inner automorphism of $F$ if and only if $g \in F$. So the composite of $\gamma$ with the projection $\operatorname{Aut}(F) \to \operatorname{Out}(F)$ ([[grp.homs.outer-automorphism-group]]) has kernel $F$, and $G/F$ is isomorphic to a subgroup of $\operatorname{Out}(F)$.
+  3. $|G|$ divides $|Z(F)| \cdot |\operatorname{Aut}(F)| = |F| \cdot |\operatorname{Out}(F)|$. In particular $|G| \le |Z(F)| \cdot |\operatorname{Aut}(F)|$.
+
+  So the order of a finite solvable group is bounded in terms of its Fitting subgroup alone. The bound can be attained: for $G = S_4$, $F = V_4$ ([[grp.nilpotent.eg-fitting-subgroups-of-s4-and-d6]]), $Z(F) = F$ has order $4$ and $\operatorname{Aut}(V_4) \cong S_3$ has order $6$ ([[grp.homs.aut-of-v4]]), and $|S_4| = 24 = 4 \cdot 6$.
+
+  Solvability enters only through $C_G(F) \le F$ ([[grp.nilpotent.fitting-self-centralising]]); all three parts hold for every finite group $G$ with $C_G(F(G)) \le F(G)$. For $A_5$, where $F = 1$, they all fail ([[grp.nilpotent.false-fitting-self-centralising-in-general]]).
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FittingSolvable.lean
+  declaration: Arche.Lessons.Nilpotent.FittingSolvable.conjugation_on_fittingSubgroup
+  scope: "The elementwise criteria behind parts 1 and 2, for any solvable G: conjugation by g is trivial on F exactly when g lies in Z(F), and agrees with conjugation by an element of F exactly when g lies in F. The homomorphisms to Aut(F) and Out(F), the embeddings and the order bound of part 3 are not formalised."
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 579
+  last: 579
+references:
+- grp.homs.aut-of-v4
+- grp.homs.outer-automorphism-group
+- grp.nilpotent.eg-fitting-subgroups-of-s4-and-d6
+- grp.nilpotent.false-fitting-self-centralising-in-general
+- grp.nilpotent.fitting-self-centralising
+requires:
+- atom: grp.nilpotent.fitting-subgroup-definition
+  capability: read
+  reason: Gives the meaning of F(G).
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The hypothesis on G is solvability.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Part 2 asks when conjugation by g is an inner automorphism of F.
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: Part 2 embeds G/F in Out(F).
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion names the centre Z(F) of the Fitting subgroup.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The conclusion maps into the automorphism group Aut(F).
+prerequisite_assessment:
+  assessor: Fable
+evidence_assessment:
+  value: replayed
+  assessor: Sol
+  reason: The Lean declaration covers the elementwise criteria behind parts 1 and 2; the remaining parts have the finite replay only.

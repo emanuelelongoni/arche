@@ -12,3 +12,59 @@ rev = "6ebcce37335bcb6bca64596e5d57bb3035648030"
 name = "Arche"
 # The imported certificates use legacy Lean headers with the pinned Mathlib.
 allowNonModules = true
+
+# Mathlib's own dependencies, pinned to the revisions the pinned Mathlib was built against.
+# Without these, the older pins inside Hex win the resolution and Batteries no longer builds
+# on this toolchain. Bump them together with Mathlib.
+[[require]]
+name = "plausible"
+git = "https://github.com/leanprover-community/plausible"
+rev = "0d8633efc105d6b15b59a8103614ae0291ee8827"
+
+[[require]]
+name = "LeanSearchClient"
+git = "https://github.com/leanprover-community/LeanSearchClient"
+rev = "146200e1ecbf7397e361475b5c0905adc5fe0670"
+
+[[require]]
+name = "importGraph"
+git = "https://github.com/leanprover-community/import-graph"
+rev = "cf947504529b8e2ee114e852133d13e4ac923e9b"
+
+[[require]]
+name = "proofwidgets"
+git = "https://github.com/leanprover-community/ProofWidgets4"
+rev = "197b8bdfd8bbfea6dff6ac04170a710b231c3aaa"
+
+[[require]]
+name = "aesop"
+git = "https://github.com/leanprover-community/aesop"
+rev = "637fdbb8689a3387a82568b07355231f892144d7"
+
+[[require]]
+name = "Qq"
+git = "https://github.com/leanprover-community/quote4"
+rev = "ad0c9f87cfe7b41b93446472004724a1646a22f4"
+
+[[require]]
+name = "batteries"
+git = "https://github.com/leanprover-community/batteries"
+rev = "1804c8a02e64fdd55b24db6de5738ffa128d1ec1"
+
+[[require]]
+name = "Cli"
+git = "https://github.com/leanprover/lean4-cli"
+rev = "c830de39b67d5d447d854a4e390fff9bb0a9c897"
+
+# TauCeti, a Lean library downstream of Mathlib. Pinned to the last commit before it moved past
+# the toolchain pinned here; bump together with Mathlib and lean-toolchain.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "1ecb9b509a56896eaedec5eaeb327d43ce3bf9b4"
+
+# Hex, verified computational algebra. The aggregator requires every released Hex library.
+[[require]]
+name = "hex"
+git = "https://github.com/leanprover/hex.git"
+rev = "v0.12.0"

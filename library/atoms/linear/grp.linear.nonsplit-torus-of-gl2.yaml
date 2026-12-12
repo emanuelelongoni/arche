@@ -1,0 +1,33 @@
+id: grp.linear.nonsplit-torus-of-gl2
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the centraliser of a matrix with no eigenvalue in the field).** Let $F$ be a field and let $g$ be a $2 \times 2$ matrix over $F$ whose characteristic polynomial $\chi_g(x) = x^2 - sx + \delta$ has no root in $F$. Put
+
+  $$K = \lbrace \alpha I + \beta g : \alpha, \beta \in F \rbrace .$$
+
+  1. $g$ is invertible and not scalar. $K$ is closed under addition and multiplication, it is commutative, and every non-zero element of $K$ is invertible with inverse in $K$. So $K$ is a field. It contains the scalar matrices, a copy of $F$, and has dimension $2$ over $F$.
+  2. $C_{GL_2(F)}(g) = K \setminus \lbrace 0 \rbrace$, the multiplicative group of the field $K$.
+  3. If $F = \mathbb{F}_q$, then $K$ has $q^2$ elements, $C_{GL_2(\mathbb{F}_q)}(g)$ is cyclic of order $q^2 - 1$, and it acts regularly on the $q^2 - 1$ non-zero vectors of $\mathbb{F}_q^2$.
+  4. For every prime power $q$ such a matrix $g$ exists in $GL_2(\mathbb{F}_q)$.
+
+  Such a subgroup is called a *non-split torus* of $GL_2(\mathbb{F}_q)$. By 3 it is a cyclic subgroup of the kind described for every $n$ in [[grp.linear.singer-cycle]], obtained here for $n = 2$ without assuming that a field with $q^2$ elements exists: the proof constructs one.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 489
+  last: 489
+references:
+- grp.linear.singer-cycle
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Parts 2 and 3 identify the set of group elements commuting with g.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 3 asserts that the centraliser is cyclic.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: Part 3 asserts that the action on the non-zero vectors is transitive and free.
+prerequisite_assessment:
+  assessor: Fable

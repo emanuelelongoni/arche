@@ -1,0 +1,32 @@
+id: grp.linear.normaliser-of-split-torus-of-gl2
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Proposition (the normaliser of a split torus).** Let $F$ be a field with at least three elements. Let $g \in GL_2(F)$ have two distinct eigenvalues in $F$, with eigenvectors $v, w$, let $P$ be the matrix with columns $v, w$, and let $T = C_{GL_2(F)}(g) = P\, T_2(F)\, P^{-1}$ as in [[grp.linear.split-torus-of-gl2]]. Then
+
+  $$N_{GL_2(F)}(T) = P\, N\, P^{-1}, \qquad N = T_2(F) \cup T_2(F) \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix},$$
+
+  where $N$ is the group of monomial matrices in $GL_2(F)$ ([[grp.linear.monomial-group]]). So $T$ has index $2$ in its normaliser, and the elements of the normaliser outside $T$ are the invertible matrices that exchange the lines $\langle v \rangle$ and $\langle w \rangle$. For $F = \mathbb{F}_q$ with $q \ge 3$ the normaliser has order $2(q-1)^2$.
+
+  The hypothesis $|F| \ge 3$ cannot be dropped: over $\mathbb{F}_2$ no matrix has two distinct non-zero eigenvalues, and the diagonal group itself is trivial with normaliser of order $6$ ([[grp.linear.false-normaliser-of-torus-over-f2]]).
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 489
+  last: 489
+references:
+- grp.linear.false-normaliser-of-torus-over-f2
+- grp.linear.monomial-group
+- grp.linear.split-torus-of-gl2
+requires:
+- atom: grp.linear.split-torus-of-gl2
+  capability: read
+  reason: The subgroup T whose normaliser is found is the centraliser described there.
+- atom: grp.linear.monomial-group
+  capability: read
+  reason: The normaliser is described as a conjugate of the group of monomial matrices defined there.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The proposition identifies the normaliser of T and the index of T in it.
+prerequisite_assessment:
+  assessor: Fable

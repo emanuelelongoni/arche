@@ -1,0 +1,36 @@
+id: grp.linear.singer-cycle
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (Singer cycles).** Let $n \ge 1$, let $K$ be a finite field with $q^n$ elements, and let $F \subseteq K$ be a subfield with $q$ elements. Regard $K$ as a vector space over $F$, and for $a \in K^\ast$ let $m_a : K \to K$ be multiplication by $a$, $m_a(x) = ax$.
+
+  1. $K$ has dimension $n$ over $F$, each $m_a$ is an invertible $F$-linear map, and $a \mapsto m_a$ is an injective homomorphism from $K^\ast$ to the group $GL_F(K)$ of invertible $F$-linear maps of $K$.
+  2. Its image $S = \lbrace m_a : a \in K^\ast \rbrace$ is a cyclic subgroup of $GL_F(K)$ of order $q^n - 1$, and it acts regularly on the set $K \setminus \lbrace 0 \rbrace$ of non-zero vectors.
+  3. For a basis $b_1, \dots, b_n$ of $K$ over $F$, writing each $m_a$ as a matrix in this basis gives a cyclic subgroup of $GL_n(F)$ of order $q^n - 1$ that acts regularly on the non-zero vectors of $F^n$. In particular $GL_n(F)$ has an element of order $q^n - 1$.
+
+  A generator of such a subgroup is called a *Singer cycle*.
+
+  *Existence.* For every prime power $q$ and every $n \ge 1$ there is a field with $q^n$ elements, and it contains a subfield with $q$ elements. This is a theorem of the theory of finite fields, which is quoted here and not proved. With it, the theorem says that $GL_n(\mathbb{F}_q)$ contains a cyclic subgroup of order $q^n - 1$ acting regularly on the non-zero vectors. For $n = 2$ no quotation is needed: [[grp.linear.nonsplit-torus-of-gl2]] constructs the field inside the $2 \times 2$ matrices.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 490
+  last: 490
+references:
+- grp.linear.nonsplit-torus-of-gl2
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The subgroup is found in the group of invertible linear maps of an n-dimensional space, identified with the invertible n by n matrices by a choice of basis.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The theorem asserts that the subgroup is cyclic.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: The theorem asserts that the action on the non-zero vectors is transitive and free.
+relations:
+- relation: uses
+  target: grp.foundations.cyclic-by-counting
+  reason: The multiplicative group of a finite field is cyclic because x^d = 1 has at most d solutions in a field.
+prerequisite_assessment:
+  assessor: Fable

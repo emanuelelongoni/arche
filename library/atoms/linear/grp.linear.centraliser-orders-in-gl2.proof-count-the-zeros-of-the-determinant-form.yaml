@@ -1,0 +1,51 @@
+id: grp.linear.centraliser-orders-in-gl2.proof-count-the-zeros-of-the-determinant-form
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* Everything commuting with a non-scalar $2 \times 2$ matrix $g$ is $\alpha I + \beta g$, and the determinant of that matrix is a quadratic form in $(\alpha, \beta)$ whose zeros are read off the roots of the characteristic polynomial.
+
+  *Part 1.* By parts 2 and 3 of [[grp.zoo.two-by-two-normal-form]], which hold over every field, the matrices commuting with $g$ are exactly the $\alpha I + \beta g$ with $\alpha, \beta \in \mathbb{F}_q$, different pairs give different matrices, and
+
+  $$\det(\alpha I + \beta g) = \alpha^2 + s\alpha\beta + \delta\beta^2 .$$
+
+  A matrix over a field is invertible exactly when its determinant is not $0$ ([[grp.linear.general-linear-group]]), which gives the description of $C(g)$. Two matrices $\alpha I + \beta g$ and $\alpha' I + \beta' g$ commute, because $g$ commutes with itself and with $I$. So $C(g)$ is abelian.
+
+  *Part 2.* Write $N(\alpha, \beta) = \alpha^2 + s\alpha\beta + \delta\beta^2$ and count the pairs $(\alpha, \beta) \in \mathbb{F}_q^2$ with $N(\alpha, \beta) = 0$.
+
+  - If $\beta = 0$, then $N(\alpha, 0) = \alpha^2$, which is $0$ only for $\alpha = 0$. This gives the one pair $(0, 0)$.
+  - If $\beta \ne 0$, put $t = \alpha / \beta$. Then $N(\alpha, \beta) = \beta^2 (t^2 + s t + \delta) = \beta^2 \chi_g(-t)$. So $N(\alpha, \beta) = 0$ exactly when $-\alpha/\beta$ is a root of $\chi_g$, that is, when $\alpha = -\rho\beta$ for a root $\rho$ of $\chi_g$ in $\mathbb{F}_q$. For each of the $q - 1$ values of $\beta$ and each of the $r$ roots this is one pair, and different roots give different pairs. This gives $r(q - 1)$ pairs.
+
+  So $N$ vanishes at $1 + r(q - 1)$ of the $q^2$ pairs, and $|C(g)| = q^2 - 1 - r(q - 1)$ by part 1. For $r = 0, 1, 2$ this is $q^2 - 1$, $q^2 - q = q(q - 1)$ and $q^2 - 2q + 1 = (q - 1)^2$.
+
+  *Part 3.* By [[grp.actions.class-size-finite-order]] the class of $g$ has $|GL_2(\mathbb{F}_q)| / |C(g)|$ elements, and $|GL_2(\mathbb{F}_q)| = (q^2 - 1)(q^2 - q) = q(q-1)(q^2-1)$ by [[grp.linear.order-of-gl]] with $n = 2$. Dividing by the three values of part 2:
+
+  $$\frac{q(q-1)(q^2-1)}{q^2-1} = q(q-1), \qquad \frac{q(q-1)(q^2-1)}{q(q-1)} = q^2 - 1, \qquad \frac{q(q-1)(q-1)(q+1)}{(q-1)^2} = q(q+1) . \qquad\blacksquare$$
+
+  *Where finiteness is used.* Part 1 holds over every field. Parts 2 and 3 count, and need $\mathbb{F}_q$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 498
+  last: 498
+proves: grp.linear.centraliser-orders-in-gl2
+scope_review: reconciled
+references:
+- grp.actions.class-size-finite-order
+- grp.linear.general-linear-group
+- grp.linear.order-of-gl
+- grp.zoo.two-by-two-normal-form
+requires:
+- atom: grp.zoo.two-by-two-normal-form
+  capability: apply
+  reason: Parts 2 and 3 identify the matrices commuting with a non-scalar g as the matrices alpha I + beta g, distinct for distinct pairs, and give their determinant.
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: A commuting matrix lies in the group exactly when its determinant is not zero.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: Turns the order of the centraliser into the size of the class.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Supplies the order q(q-1)(q^2-1) of the group for n = 2.
+prerequisite_assessment:
+  assessor: Fable

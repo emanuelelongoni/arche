@@ -1,0 +1,38 @@
+id: grp.linear.exponent-of-gl2.proof-two-orders-with-coprime-parts
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* Every element order divides $q^2 - 1$ or $p(q-1)$, hence divides $p(q^2 - 1)$; and the two orders $q^2 - 1$ and $p$ both occur and are coprime.
+
+  Write $G = GL_2(\mathbb{F}_q)$. By part 3 of [[grp.foundations.exponent-and-element-orders]], $\exp(G)$ is the least common multiple of the orders of the elements of $G$.
+
+  *Upper bound.* By [[grp.linear.element-order-in-gl2-by-eigenvalues]] the order of every element divides $q^2 - 1$ or $p(q - 1)$. Both divide $p(q^2 - 1)$. So $\exp(G)$ divides $p(q^2 - 1)$.
+
+  *Lower bound.* By parts 3 and 4 of [[grp.linear.nonsplit-torus-of-gl2]] there is $g \in G$ whose centraliser is cyclic of order $q^2 - 1$; a generator of it has order $q^2 - 1$. The matrix $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ is not scalar and has characteristic polynomial $(x - 1)^2$, so it has order $p$ by case 3 of [[grp.linear.element-order-in-gl2-by-eigenvalues]]. So $\exp(G)$ is a multiple of $q^2 - 1$ and of $p$. These are coprime, because $p$ divides $q^2$. So $\exp(G)$ is a multiple of $p(q^2 - 1)$.
+
+  Hence $\exp(G) = p(q^2 - 1)$.
+
+  *No element has this order.* The number $p(q^2 - 1)$ is larger than $q^2 - 1$ and larger than $p(q-1)$, so it divides neither, and by [[grp.linear.element-order-in-gl2-by-eigenvalues]] it is not the order of an element. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 502
+  last: 502
+proves: grp.linear.exponent-of-gl2
+scope_review: reconciled
+references:
+- grp.foundations.exponent-and-element-orders
+- grp.linear.element-order-in-gl2-by-eigenvalues
+- grp.linear.nonsplit-torus-of-gl2
+requires:
+- atom: grp.foundations.exponent-and-element-orders
+  capability: apply
+  reason: Part 3 identifies the exponent of a finite group with the least common multiple of its element orders.
+- atom: grp.linear.element-order-in-gl2-by-eigenvalues
+  capability: apply
+  reason: Bounds every element order by a divisor of q^2 - 1 or of p(q - 1), and gives the order p of the matrix with rows (1, 1) and (0, 1).
+- atom: grp.linear.nonsplit-torus-of-gl2
+  capability: apply
+  reason: Supplies a cyclic subgroup of order q^2 - 1, hence an element of that order.
+prerequisite_assessment:
+  assessor: Fable

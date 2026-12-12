@@ -1,0 +1,36 @@
+id: grp.linear.centraliser-orders-in-gl2
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Proposition (centralisers of non-scalar matrices in $GL_2(\mathbb{F}_q)$).** Let $q$ be a prime power, let $g \in GL_2(\mathbb{F}_q)$ be a matrix that is not scalar, with trace $s$ and determinant $\delta$, and let
+
+  $$\chi_g(x) = x^2 - s x + \delta$$
+
+  be its characteristic polynomial. Let $r \in \lbrace 0, 1, 2 \rbrace$ be the number of distinct roots of $\chi_g$ in $\mathbb{F}_q$.
+
+  1. The centraliser of $g$ in $GL_2(\mathbb{F}_q)$ is
+     $$C(g) = \lbrace \alpha I + \beta g : \alpha, \beta \in \mathbb{F}_q,\ \alpha^2 + s\alpha\beta + \delta\beta^2 \ne 0 \rbrace ,$$
+     and different pairs $(\alpha, \beta)$ give different matrices. It is abelian.
+  2. $|C(g)| = q^2 - 1 - r(q - 1)$. That is, $|C(g)| = q^2 - 1$ when $\chi_g$ has no root in $\mathbb{F}_q$, $|C(g)| = q(q - 1)$ when it has exactly one, and $|C(g)| = (q - 1)^2$ when it has two.
+  3. The conjugacy class of $g$ in $GL_2(\mathbb{F}_q)$ has $q(q - 1)$, $q^2 - 1$ or $q(q + 1)$ elements when $r = 0$, $1$ or $2$ respectively.
+
+  A scalar matrix $aI$ with $a \ne 0$ is central ([[grp.linear.centre-of-gl]]): its centraliser is the whole group, of order $q(q-1)(q^2-1)$, and its class is $\lbrace aI \rbrace$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 498
+  last: 498
+references:
+- grp.linear.centre-of-gl
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The group in which the centraliser is taken is the group of invertible 2 by 2 matrices over the field with q elements.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Parts 1 and 2 describe and count the set of group elements commuting with g.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Part 3 counts the conjugates of g.
+prerequisite_assessment:
+  assessor: Fable

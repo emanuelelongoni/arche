@@ -1,0 +1,56 @@
+id: grp.linear.conjugacy-classes-of-gl2.proof-count-polynomials-and-centralisers
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* Outside the centre a class is the same thing as a characteristic polynomial. So the classes are counted by counting quadratic polynomials according to their roots, and each class size is the index of a centraliser that is already known.
+
+  *Step 1: scalar matrices.* A scalar matrix $aI$ with $a \ne 0$ lies in the centre of $G$ ([[grp.linear.centre-of-gl]]), so $x(aI)x^{-1} = aI$ for every $x \in G$. There are $q - 1$ of them, each a class of size $1$ with centraliser $G$, of order $q(q-1)(q^2-1)$ ([[grp.linear.order-of-gl]]). A conjugate of a non-scalar matrix is therefore not scalar.
+
+  *Step 2: non-scalar matrices are classified by the characteristic polynomial.* If $g' = x g x^{-1}$, then $\operatorname{tr} g' = \operatorname{tr} g$ and $\det g' = \det g$, because $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ and the determinant is multiplicative. So conjugate matrices have the same characteristic polynomial. Conversely, two non-scalar matrices in $G$ with the same trace and the same determinant are conjugate in $G$, by part 1 of [[grp.zoo.two-by-two-normal-form]].
+
+  *Step 3: every polynomial occurs.* For $s \in \mathbb{F}_q$ and $\delta \in \mathbb{F}_q^\ast$ the matrix $\begin{pmatrix} 0 & -\delta \\ 1 & s \end{pmatrix}$ has trace $s$ and determinant $\delta \ne 0$, so it lies in $G$, and it is not scalar because its lower left entry is $1$. The determinant of an element of $G$ is never $0$. So $g \mapsto \chi_g$ induces a bijection from the set of classes of non-scalar elements onto the set of polynomials $x^2 - sx + \delta$ with $\delta \ne 0$, of which there are $q(q - 1)$. This proves part 1.
+
+  *Step 4: sort the polynomials by their roots.* If $x^2 - sx + \delta$ has a root $a \in \mathbb{F}_q$, then it equals $(x - a)(x - b)$ with $b = s - a \in \mathbb{F}_q$, and $\delta = ab$. So such a polynomial has $\delta \ne 0$ exactly when $a$ and $b$ are both non-zero.
+
+  - Two distinct roots: the polynomials $(x - a)(x - b)$ with $\lbrace a, b \rbrace$ a set of two different elements of $\mathbb{F}_q^\ast$. There are $\binom{q-1}{2} = \tfrac{1}{2}(q-1)(q-2)$.
+  - 'One root: the polynomials $(x - a)^2$ with $a \in \mathbb{F}_q^\ast$. There are $q - 1$.'
+  - 'No root: the remaining $q(q-1) - (q-1) - \tfrac{1}{2}(q-1)(q-2) = \tfrac{1}{2}q(q-1)$ polynomials. A quadratic polynomial without a root is irreducible.'
+
+  *Step 5: name the three kinds.* The roots of $\chi_g$ in $\mathbb{F}_q$ are the eigenvalues of $g$ in $\mathbb{F}_q$. If $\chi_g = (x-a)(x-b)$ with $a \ne b$, the diagonal matrix with entries $a, b$ is not scalar and has the same characteristic polynomial, so it represents the class (step 2). If $\chi_g = (x - a)^2$ and $g$ is not scalar, the matrix $\begin{pmatrix} a & 1 \\ 0 & a \end{pmatrix}$ represents the class for the same reason; and $g$ is not diagonalisable, since a diagonalisable matrix whose only eigenvalue is $a$ is $P(aI)P^{-1} = aI$. If $\chi_g$ has no root, the matrix of step 3 represents the class.
+
+  *Step 6: sizes.* By [[grp.linear.centraliser-orders-in-gl2]], with $r$ the number of roots of $\chi_g$ in $\mathbb{F}_q$: for $r = 2$ the centraliser has order $(q-1)^2$ and the class has $q(q+1)$ elements; for $r = 1$ they are $q(q-1)$ and $q^2 - 1$; for $r = 0$ they are $q^2 - 1$ and $q(q-1)$. This completes the table.
+
+  *Step 7: the total.* There are $q - 1$ classes of scalar matrices and $q(q - 1)$ classes of non-scalar matrices, so $(q-1) + q(q-1) = q^2 - 1$ classes in all. $\blacksquare$
+
+  *Check.* Dividing the sum of the class sizes by $q - 1$ gives $1 + (q^2 - 1) + \tfrac{1}{2}q(q+1)(q-2) + \tfrac{1}{2}q^2(q-1) = q^2 + \tfrac{1}{2}(2q^3 - 2q^2 - 2q) = q^3 - q$, and $(q-1)(q^3 - q) = q(q-1)(q^2-1) = |G|$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 498
+  last: 498
+proves: grp.linear.conjugacy-classes-of-gl2
+scope_review: reconciled
+references:
+- grp.linear.centraliser-orders-in-gl2
+- grp.linear.centre-of-gl
+- grp.linear.order-of-gl
+- grp.zoo.two-by-two-normal-form
+- tech.classify-matrices-by-canonical-form
+requires:
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: Scalar matrices are central, so each is a class by itself.
+- atom: grp.zoo.two-by-two-normal-form
+  capability: apply
+  reason: Part 1 shows that two non-scalar matrices with the same trace and determinant are conjugate in the group.
+- atom: grp.linear.centraliser-orders-in-gl2
+  capability: apply
+  reason: Gives the order of the centraliser and the size of the class of a non-scalar matrix from the number of roots of its characteristic polynomial.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Gives the order of the whole group, the centraliser of a scalar matrix.
+techniques:
+- atom: tech.classify-matrices-by-canonical-form
+  citation: Steps 2 and 3 label each class of non-scalar matrices by its characteristic polynomial and give one canonical matrix for each label ([[tech.classify-matrices-by-canonical-form]]); the count of classes is then a count of polynomials.
+prerequisite_assessment:
+  assessor: Fable

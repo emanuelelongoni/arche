@@ -1,0 +1,58 @@
+id: grp.linear.nonsplit-torus-of-gl2.proof-the-commuting-matrices-form-a-field
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* The matrices $\alpha I + \beta g$ are closed under multiplication because $g^2$ is a combination of $g$ and $I$. Their determinants are values of a quadratic form that vanishes only at the roots of $\chi_g$, and there are none. So they form a field, and the centraliser is its multiplicative group.
+
+  *Part 1.* If $\delta = 0$ then $\chi_g(0) = 0$, and if $g = aI$ then $\chi_g(a) = a^2 - 2a \cdot a + a^2 = 0$. Both are excluded, so $\det g = \delta \ne 0$ and $g$ is not scalar.
+
+  $K$ contains $0$ and $I$ and is closed under addition and under multiplication by scalars. By [[grp.linear.two-by-two-trace-determinant-identity]], $g^2 = s g - \delta I$. Hence
+
+  $$(\alpha I + \beta g)(\alpha' I + \beta' g) = (\alpha\alpha' - \delta\beta\beta') I + (\alpha\beta' + \alpha'\beta + s\beta\beta') g \in K ,$$
+
+  and the product is symmetric in the two factors, so $K$ is a commutative ring. Let $k = \alpha I + \beta g \ne 0$. By part 3 of [[grp.zoo.two-by-two-normal-form]], $\det k = \alpha^2 + s\alpha\beta + \delta\beta^2$. If $\beta = 0$ this is $\alpha^2 \ne 0$. If $\beta \ne 0$ it is $\beta^2 \chi_g(-\alpha/\beta)$, which is not $0$ because $\chi_g$ has no root in $F$. So $\det k \ne 0$. Applying [[grp.linear.two-by-two-trace-determinant-identity]] to $k$ gives $k^2 - (\operatorname{tr} k) k + (\det k) I = 0$, so
+
+  $$k^{-1} = (\det k)^{-1}\big( (\operatorname{tr} k) I - k \big) \in K .$$
+
+  So $K$ is a field. The matrices $I$ and $g$ are linearly independent over $F$ because $g$ is not scalar, so $K$ has dimension $2$ over the scalar matrices.
+
+  *Part 2.* Since $g$ is not scalar, part 2 of [[grp.zoo.two-by-two-normal-form]] says that the matrices commuting with $g$ are exactly the elements of $K$. Those that are invertible are the non-zero ones, by part 1.
+
+  *Part 3.* Let $F = \mathbb{F}_q$. Different pairs $(\alpha, \beta)$ give different matrices, so $|K| = q^2$ and $C(g) = K \setminus \lbrace 0 \rbrace$ has $q^2 - 1$ elements. It is the multiplicative group of the finite field $K$, so it is cyclic by [[grp.abelian.finite-subgroup-of-field-cyclic]].
+
+  The action on non-zero vectors is free: if $k \in K \setminus \lbrace 0 \rbrace$ and $kv = v$ with $v \ne 0$, then $k - I \in K$ kills a non-zero vector, so it is not invertible, so $k - I = 0$ by part 1. Hence every stabiliser is trivial, and by [[grp.actions.orbit-stabiliser-finite-count]] every orbit has $q^2 - 1$ elements. There are $q^2 - 1$ non-zero vectors, so there is one orbit: the action is transitive. It is regular ([[grp.actions.regular-action]]).
+
+  *Part 4.* A monic quadratic polynomial over $\mathbb{F}_q$ with a root in $\mathbb{F}_q$ is $(x - a)(x - b)$ for a set $\lbrace a, b \rbrace \subseteq \mathbb{F}_q$ of one or two elements. There are $q + \tfrac{1}{2}q(q-1) = \tfrac{1}{2}q(q+1)$ such sets and $q^2$ monic quadratic polynomials, and $\tfrac{1}{2}q(q+1) < q^2$ because $q > 1$. So some $x^2 - sx + \delta$ has no root in $\mathbb{F}_q$, and the matrix $\begin{pmatrix} 0 & -\delta \\ 1 & s \end{pmatrix}$ has it as characteristic polynomial. $\blacksquare$
+
+  *Where the hypothesis is used.* "No root in $F$" is used once, to show that $\det(\alpha I + \beta g) \ne 0$ for $(\alpha, \beta) \ne (0, 0)$. When $\chi_g$ has a root $\rho$, the matrix $g - \rho I$ is a non-zero element of $K$ that is not invertible, and $K$ is not a field.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 489
+  last: 489
+proves: grp.linear.nonsplit-torus-of-gl2
+scope_review: reconciled
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.regular-action
+- grp.linear.two-by-two-trace-determinant-identity
+- grp.zoo.two-by-two-normal-form
+requires:
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: Rewrites the square of g, and of any element k of K, as a combination of the matrix and the identity; this gives closure under multiplication and the inverse of k inside K.
+- atom: grp.zoo.two-by-two-normal-form
+  capability: apply
+  reason: Part 2 identifies the matrices commuting with the non-scalar matrix g with K, and part 3 gives the determinant of an element of K.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The multiplicative group of the finite field K is cyclic.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: With trivial stabilisers each orbit has as many elements as the group, which forces a single orbit.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: The conclusion of part 3 is that the action is free and transitive.
+prerequisite_assessment:
+  assessor: Fable

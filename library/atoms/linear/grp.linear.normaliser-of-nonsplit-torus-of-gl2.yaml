@@ -1,0 +1,27 @@
+id: grp.linear.normaliser-of-nonsplit-torus-of-gl2
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the normaliser of a non-split torus).** Let $q$ be a prime power and let $g \in GL_2(\mathbb{F}_q)$ have no eigenvalue in $\mathbb{F}_q$. Let $K = \lbrace \alpha I + \beta g \rbrace$ and $T = C_{GL_2(\mathbb{F}_q)}(g) = K \setminus \lbrace 0 \rbrace$, cyclic of order $q^2 - 1$, as in [[grp.linear.nonsplit-torus-of-gl2]].
+
+  1. The matrix $g^q$ lies in $T$, is different from $g$, and has the same characteristic polynomial as $g$. So there is $n \in GL_2(\mathbb{F}_q)$ with $n g n^{-1} = g^q$.
+  2. For every such $n$, $N_{GL_2(\mathbb{F}_q)}(T) = T \cup nT$, and $n \notin T$. So $T$ has index $2$ in its normaliser, which has order $2(q^2 - 1)$.
+  3. Conjugation by $n$ acts on $T$ as the $q$-th power map: $n k n^{-1} = k^q$ for every $k \in T$.
+
+  This holds for every prime power $q$, including $q = 2$, where $T$ has order $3$ and its normaliser is all of $GL_2(\mathbb{F}_2)$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 489
+  last: 489
+references:
+- grp.linear.nonsplit-torus-of-gl2
+requires:
+- atom: grp.linear.nonsplit-torus-of-gl2
+  capability: read
+  reason: The field K and the cyclic group T whose normaliser is found are defined and described there.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The theorem identifies the normaliser of T and the index of T in it.
+prerequisite_assessment:
+  assessor: Fable

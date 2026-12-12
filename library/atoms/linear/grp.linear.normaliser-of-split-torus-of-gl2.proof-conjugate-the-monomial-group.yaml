@@ -1,0 +1,32 @@
+id: grp.linear.normaliser-of-split-torus-of-gl2.proof-conjugate-the-monomial-group
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* Conjugation by $P$ carries the diagonal group to $T$ and so carries the normaliser of the one to the normaliser of the other; the normaliser of the diagonal group is known.
+
+  *Normalisers of conjugate subgroups.* For a subgroup $H$ of a group $G$ and $P \in G$, an element $x$ satisfies $x (PHP^{-1}) x^{-1} = PHP^{-1}$ exactly when $(P^{-1}xP) H (P^{-1}xP)^{-1} = H$. So $N_G(PHP^{-1}) = P\, N_G(H)\, P^{-1}$.
+
+  *The diagonal group.* Since $|F| \ge 3$, statement 3 of [[grp.linear.monomial-group]] with $n = 2$ gives $N_{GL_2(F)}(T_2(F)) = N$, the group of monomial matrices. By statement 1 there, every monomial matrix is $t P_w$ for exactly one diagonal $t$ and one permutation $w \in S_2$; the two permutation matrices are $I$ and $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. So $N$ is the union of the two cosets displayed and $[N : T_2(F)] = 2$.
+
+  *Conclusion.* With $H = T_2(F)$ this gives $N_{GL_2(F)}(T) = P N P^{-1}$, and conjugation by $P$ preserves the index, so $[N(T) : T] = 2$. A matrix $P\, t \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} P^{-1}$ sends $v = Pe_1$ to a multiple of $w = Pe_2$ and $w$ to a multiple of $v$; conversely an invertible matrix exchanging the two lines is of this form. For $F = \mathbb{F}_q$, $|T| = (q-1)^2$ by [[grp.linear.split-torus-of-gl2]], so $|N(T)| = 2(q-1)^2$. $\blacksquare$
+
+  *Where $|F| \ge 3$ is used.* Only inside statement 3 of [[grp.linear.monomial-group]], which needs a diagonal matrix with two different diagonal entries in order to recover the two coordinate lines from the diagonal group.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 489
+  last: 489
+proves: grp.linear.normaliser-of-split-torus-of-gl2
+scope_review: reconciled
+references:
+- grp.linear.monomial-group
+- grp.linear.split-torus-of-gl2
+requires:
+- atom: grp.linear.monomial-group
+  capability: apply
+  reason: Statement 3 identifies the normaliser of the diagonal group with the monomial group when the field has at least three elements, and statement 1 shows the diagonal group has index 2 in it for n = 2.
+- atom: grp.linear.split-torus-of-gl2
+  capability: apply
+  reason: Writes T as the conjugate of the diagonal group by P and gives its order over a finite field.
+prerequisite_assessment:
+  assessor: Fable

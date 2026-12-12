@@ -118,6 +118,9 @@ import Arche.Lessons.Homomorphisms.SecondIsomorphism
 import Arche.Lessons.Homomorphisms.SimpleGroups
 import Arche.Lessons.Linear.AffineTwoTransitive
 import Arche.Lessons.Linear.ConjugacyInGL2
+import Arche.Lessons.Linear.EulerRotation
+import Arche.Lessons.Linear.OrthogonalSplit
+import Arche.Lessons.Linear.ReflectionsGenerate
 import Arche.Lessons.Linear.SylowOfSL2
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Nilpotent.FittingSolvable
@@ -125,9 +128,12 @@ import Arche.Lessons.Permutations.AlternatingSimple
 import Arche.Lessons.Permutations.AutOfS6
 import Arche.Lessons.Permutations.AutOfSn
 import Arche.Lessons.Permutations.FinitaryAlternating
+import Arche.Lessons.Permutations.HomomorphicImages
 import Arche.Lessons.Permutations.Conjugacy
 import Arche.Lessons.Permutations.Cycles
 import Arche.Lessons.Permutations.OrderAndCycleType
+import Arche.Lessons.Permutations.SmallIndexInS4
+import Arche.Lessons.Permutations.SubgroupOrdersOfSn
 import Arche.Lessons.Permutations.SymmetricNormal
 import Arche.Lessons.Products.ChineseRemainder
 import Arche.Lessons.Products.ComplementsAndSplitting

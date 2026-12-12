@@ -1,0 +1,68 @@
+id: grp.linear.rotation-about-a-fixed-unit-vector.proof-restrict-to-the-perpendicular-plane
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* In a positive orthonormal basis beginning with $u$ the matrix of $A$ is again in $SO(3)$ and fixes $e_1$. Such a matrix is a block matrix with blocks $1$ and $C$, where $C \in SO(2)$, and the elements of $SO(2)$ are known.
+
+  *The block form.* Let $(u, v, w)$ be a positive orthonormal basis and $P$ the matrix with these columns. The entries of $P^{\mathsf T} P$ are the dot products of the columns, so $P^{\mathsf T} P = I$; with $\det P = 1$ this gives $P \in SO(3)$ and $P^{-1} = P^{\mathsf T}$. Put $B = P^{-1} A P$. Then $B \in SO(3)$, because $SO(3)$ is a group. Since $P e_1 = u$, we get $B e_1 = P^{-1} A u = P^{-1} u = e_1$, so the first column of $B$ is $e_1$. Also $B^{\mathsf T} = B^{-1}$ fixes $e_1$, so the first row of $B$ is $e_1^{\mathsf T}$. Hence
+
+  $$B = \begin{pmatrix} 1 & 0 \\ 0 & C \end{pmatrix}$$
+
+  for a real $2 \times 2$ matrix $C$. From $B^{\mathsf T} B = I$ we get $C^{\mathsf T} C = I$, and $\det C = \det B = \det A = 1$ by the rule for block matrices in [[grp.linear.determinant-laws]].
+
+  *Part 1.* The map $x \mapsto Cx$ of the plane fixes $0$ and preserves distance, since $|Cx - Cy|^2 = (x - y)^{\mathsf T} C^{\mathsf T} C (x - y) = |x - y|^2$. By part 1 of [[grp.linear.o2-rotations-and-reflections]] it is $\mathrm{Rot}(t)$ or $\mathrm{Ref}(\varphi)$, and by part 3 of that theorem $\det \mathrm{Ref}(\varphi) = -1$. So $C = \mathrm{Rot}(t)$ for a real $t$. Then $Av = APe_2 = PBe_2 = P(\cos t\; e_2 + \sin t\; e_3) = \cos t\; v + \sin t\; w$, and in the same way $Aw = PBe_3 = -\sin t\; v + \cos t\; w$.
+
+  *Part 3.* $\operatorname{tr} A = \operatorname{tr}(P B P^{-1}) = \operatorname{tr} B = 1 + 2\cos t$, by [[grp.extensions.elementary-trace-identities]].
+
+  *Part 2.* For the fixed basis, $t$ is determined up to a multiple of $2\pi$ by $C = \mathrm{Rot}(t)$ (part 3 of [[grp.linear.o2-rotations-and-reflections]]). Let $(u, v', w')$ be another positive orthonormal basis, with matrix $P'$. Then $Q = P^{-1} P'$ lies in $SO(3)$ and fixes $e_1$, so by the argument above $Q = \begin{pmatrix} 1 & 0 \\ 0 & \mathrm{Rot}(r) \end{pmatrix}$ for a real $r$. Hence
+
+  $$P'^{-1} A P' = Q^{-1} B Q = \begin{pmatrix} 1 & 0 \\ 0 & \mathrm{Rot}(-r)\,\mathrm{Rot}(t)\,\mathrm{Rot}(r) \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & \mathrm{Rot}(t) \end{pmatrix}$$
+
+  by rule (R1) of [[grp.linear.rotation-reflection-rules]].
+
+  *Part 4.* If $t \in 2\pi\mathbb{Z}$, then $B = I$ and $A = I$. So let $A \ne I$; then $\cos t \ne 1$. Write $x = Py$. Then $Ax = x$ exactly when $By = y$, that is, when $(\mathrm{Rot}(t) - I)\binom{y_2}{y_3} = 0$. Since $\det(\mathrm{Rot}(t) - I) = (\cos t - 1)^2 + \sin^2 t = 2 - 2\cos t \ne 0$, this holds exactly when $y_2 = y_3 = 0$, that is, when $x = y_1 u$.
+
+  *Part 5.* $A(-u) = -u$. The vectors $-u, w, v$ are orthonormal. The matrix with columns $-u, w, v$ comes from $P$ by changing the sign of one column and exchanging two columns; each operation changes the sign of the determinant, so the determinant is again $1$. Finally
+
+  $$Aw = \cos(-t)\; w + \sin(-t)\; v, \qquad Av = -\sin(-t)\; w + \cos(-t)\; v ,$$
+
+  which is part 1 for the basis $(-u, w, v)$ with $-t$ in place of $t$. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 653
+  last: 653
+proves: grp.linear.rotation-about-a-fixed-unit-vector
+scope_review: reconciled
+references:
+- grp.extensions.elementary-trace-identities
+- grp.linear.determinant-laws
+- grp.linear.o2-rotations-and-reflections
+- grp.linear.rotation-reflection-rules
+steps:
+- id: change-basis
+  output: In a positive orthonormal basis beginning with u, the matrix B of A lies in SO(3) and has first column and first row e₁.
+  technique: tech.classify-matrices-by-canonical-form
+- id: plane-block
+  output: The remaining 2 × 2 block C satisfies CᵀC = I and det C = 1, so it is Rot(t).
+  after:
+  - change-basis
+- id: read-off
+  output: The trace is 1 + 2 cos t, the angle does not depend on the basis, and for A ≠ I the fixed vectors are the multiples of u.
+  after:
+  - plane-block
+requires:
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: Parts 1 and 3 identify a distance-preserving linear map of the plane of determinant 1 as a rotation by an angle that is unique up to multiples of 2 pi.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant of the block matrix is the determinant of its 2 by 2 block, and a column exchange or sign change reverses the sign of a determinant.
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: The trace is unchanged by conjugation, so it can be computed from the block form.
+- atom: grp.linear.rotation-reflection-rules
+  capability: apply
+  reason: Rule (R1) shows that rotations of the plane commute, which makes the angle independent of the basis.
+prerequisite_assessment:
+  assessor: Fable

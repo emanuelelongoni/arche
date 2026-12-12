@@ -24,7 +24,9 @@ body: |-
   7. *Polar form.* For a pure unit quaternion $u$ and a real number $t$, the quaternion $\cos t + \sin t\, u$ is a unit quaternion, and $(\cos s + \sin s\, u)(\cos t + \sin t\, u) = \cos(s + t) + \sin(s + t)\, u$. So $(\cos t + \sin t\, u)^n = \cos nt + \sin nt\, u$ for every integer $n$. Every unit quaternion has this form for some $u$ and $t$.
   8. *One element of order $2$.* If $q \in \mathbb{H}$ and $q^2 = 1$, then $q = 1$ or $q = -1$. So $-1$ is the only element of order $2$ of $\mathbb{H}^\times$ and of $S^3$.
 
-  *Proof.* 1. Bilinearity holds because each term of the product formula is linear in $(a, x)$ and in $(b, y)$. Taking $a = 1$, $x = 0$ gives $1 \cdot (b + y) = b + y$, and the same on the other side. For a real number $a$, both $a(b + y)$ and $(b + y)a$ equal $ab + ay$. For the basis vectors the real parts vanish, so the formula reads $xy = -x \cdot y + x \times y$; and $e_1 \cdot e_1 = 1$, $e_1 \times e_1 = 0$, $e_1 \cdot e_2 = 0$, $e_1 \times e_2 = e_3 = -\,e_2 \times e_1$, with the other cases obtained by moving the indices $1 \to 2 \to 3 \to 1$.
+  *Proof.* The plan: part 1 is read off the product formula; part 2 compares quaternions with $2 \times 2$ complex matrices, and this comparison supplies associativity and, through the determinant, the multiplicativity of the norm; the remaining parts are short consequences.
+
+  1. Bilinearity holds because each term of the product formula is linear in $(a, x)$ and in $(b, y)$. Taking $a = 1$, $x = 0$ gives $1 \cdot (b + y) = b + y$, and the same on the other side. For a real number $a$, both $a(b + y)$ and $(b + y)a$ equal $ab + ay$. For the basis vectors the real parts vanish, so the formula reads $xy = -x \cdot y + x \times y$; and $e_1 \cdot e_1 = 1$, $e_1 \times e_1 = 0$, $e_1 \cdot e_2 = 0$, $e_1 \times e_2 = e_3 = -\,e_2 \times e_1$, with the other cases obtained by moving the indices $1 \to 2 \to 3 \to 1$.
 
   2. $\Psi$ is linear because $z$ and $w$ are linear in $(a, b, c, d)$, and injective because $z$ and $w$ determine $a, b, c, d$. Write $A = \Psi(i)$, $B = \Psi(j)$, $C = \Psi(k)$; these are the three matrices named $A$, $B$, $C$ in [[grp.zoo.q8]]:
 
@@ -40,7 +42,7 @@ body: |-
 
   6. This is the product formula with $a = b = 0$. For $y = x$ it gives $x^2 = -x \cdot x$, since $x \times x = 0$. If $x \cdot y = 0$, then $xy = x \times y$ and $yx = y \times x = -\,x \times y$.
 
-  7. Write $c = \cos t$, $s = \sin t$. Then $N(c + su) = c^2 + s^2\, u \cdot u = 1$. By bilinearity and $u^2 = -1$ (part 6), $(c' + s'u)(c + su) = (c'c - s's) + (c's + s'c)u$, and the addition formulas for cosine and sine give the product rule. The rule for powers follows by induction for $n \ge 0$, and for negative $n$ because $\cos(-nt) + \sin(-nt)u$ is the inverse of $\cos nt + \sin nt\, u$ by the product rule. Now let $q = a + x$ be a unit quaternion, so $a^2 + x \cdot x = 1$. If $x = 0$, then $a = \pm 1$, and $q = \cos t + \sin t\, u$ with $t = 0$ or $t = \pi$ and any pure unit $u$. If $x \ne 0$, put $r = \sqrt{x \cdot x} > 0$ and $u = x / r$; then $a^2 + r^2 = 1$, so there is $t$ with $a = \cos t$ and $r = \sin t$, and $q = \cos t + \sin t\, u$.
+  7. Write $c = \cos t$, $s = \sin t$. Then $N(c + su) = c^2 + s^2\, u \cdot u = 1$. For a second real number $s_0$ write $c' = \cos s_0$, $s' = \sin s_0$. By bilinearity and $u^2 = -1$ (part 6), $(c' + s'u)(c + su) = (c'c - s's) + (c's + s'c)u$, and the addition formulas for cosine and sine show that this is $\cos(s_0 + t) + \sin(s_0 + t)\, u$, which is the product rule. The rule for powers follows by induction for $n \ge 0$, and for negative $n$ because $\cos(-nt) + \sin(-nt)u$ is the inverse of $\cos nt + \sin nt\, u$ by the product rule. Now let $q = a + x$ be a unit quaternion, so $a^2 + x \cdot x = 1$. If $x = 0$, then $a = \pm 1$, and $q = \cos t + \sin t\, u$ with $t = 0$ or $t = \pi$ and any pure unit $u$. If $x \ne 0$, put $r = \sqrt{x \cdot x} > 0$ and $u = x / r$; then $a^2 + r^2 = 1$, so there is $t$ with $a = \cos t$ and $r = \sin t$, and $q = \cos t + \sin t\, u$.
 
   8. If $q^2 = 1$, then $(q - 1)(q + 1) = q^2 - 1 = 0$, using bilinearity and that $1$ commutes with $q$. By part 4, $q - 1 = 0$ or $q + 1 = 0$. And $-1 \ne 1$, $(-1)^2 = 1$. $\blacksquare$
 
@@ -55,6 +57,18 @@ requires:
 - atom: grp.foundations.group
   capability: read
   reason: The non-zero quaternions and the unit quaternions are shown to be groups under multiplication.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The unit quaternions are shown to be a subgroup of the group of non-zero quaternions.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The unit quaternions contain 1 and are closed under products and inverses, which is the test for a subgroup.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The unit quaternions are identified with SU(2) by an isomorphism of groups, and eight of them with the quaternion group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 8 is about the elements of order 2.
 - atom: grp.linear.positive-definite-inner-product
   capability: read
   reason: The product of two quaternions and the norm are written with the dot product of the vector parts.
@@ -66,3 +80,8 @@ requires:
   reason: The matrices of i, j, k are the three matrices that define the quaternion group, which identifies the eight quaternions ±1, ±i, ±j, ±k with it.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/SU2CoversSO3.lean
+  declaration: Arche.Lessons.Linear.SU2CoversSO3.quaternions
+  scope: >-
+    Parts 1 to 8 for Mathlib's real quaternions, with normSq as the norm N and the unit quaternions as Mathlib's unitary subgroup, shown to be the quaternions of norm 1. The declaration gives the product formula in real and vector parts, the rules for i, j, k, that real numbers commute with quaternions, the matrix map Psi (real-linear, injective, multiplicative, sending conjugates to conjugate transposes, with determinant the norm), the rule for the conjugate of a product, the multiplicative norm, the inverse and the absence of zero divisors, the eight quaternions 1, i, j, k and their negatives as a subgroup with its isomorphism onto its image under Psi, the isomorphism su2 of the unit quaternions onto Mathlib's special unitary group of degree 2, the product and square of pure quaternions, the polar form with its product and power rules and its existence for every unit quaternion, and that q squared is 1 exactly for q = 1 and q = -1. Bilinearity, associativity and the group of non-zero quaternions come from Mathlib's algebra and division ring structure, so the formal proof does not derive associativity from the matrices as the written proof does. The quaternion group is represented by the eight matrices, without a comparison with another definition of it. The remark on the solutions of x squared = -1 is not formalised.

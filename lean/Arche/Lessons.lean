@@ -117,14 +117,17 @@ import Arche.Lessons.Homomorphisms.MapsFromCyclic
 import Arche.Lessons.Homomorphisms.SecondIsomorphism
 import Arche.Lessons.Homomorphisms.SimpleGroups
 import Arche.Lessons.Linear.AffineTwoTransitive
+import Arche.Lessons.Linear.BinaryTetrahedral
 import Arche.Lessons.Linear.ConjugacyInGL2
 import Arche.Lessons.Linear.EulerRotation
 import Arche.Lessons.Linear.FiniteSubgroupsOfSO3
+import Arche.Lessons.Linear.FiniteSubgroupsOfSU2
 import Arche.Lessons.Linear.OrthogonalSplit
 import Arche.Lessons.Linear.PoleCountingEquation
 import Arche.Lessons.Linear.PolesOfRotationGroup
 import Arche.Lessons.Linear.ReflectionsGenerate
 import Arche.Lessons.Linear.RotationGroupsOfSolids
+import Arche.Lessons.Linear.SU2CoversSO3
 import Arche.Lessons.Linear.SylowOfSL2
 import Arche.Lessons.Linear.SymmetryGroupsOfSolids
 import Arche.Lessons.Nilpotent.Fitting

@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  *Idea.* Write the unit quaternion as $q = \cos t + \sin t\, u$. Conjugation by $q$ fixes $u$, because $u$ commutes with $q$. On the plane perpendicular to $u$ the product of quaternions is the cross product, and a direct multiplication shows that conjugation by $q$ turns this plane by $2t$: the angle is doubled because $q$ acts once from the left and once from the right. Once this is known, every rotation is reached by halving its angle, and the kernel is read off from the angle.
+  *Idea.* Write the unit quaternion as $q = \cos t + \sin t\, u$. Conjugation by $q$ fixes $u$, because $u$ commutes with $q$. For two perpendicular pure quaternions the product is the cross product, so in a positive orthonormal basis $(u, v, w)$ one has $uv = w$ and $uw = -v$. A direct multiplication then shows that conjugation by $q$ turns the plane of $v$ and $w$ by $2t$: the angle is doubled because $q$ acts once from the left and once from the right. Once this is known, every rotation is reached by halving its angle, and the kernel is read off from the angle.
 
   The proof has six steps. Step `rotation` is the core step.
 
@@ -104,3 +104,8 @@ requires:
   reason: A surjective homomorphism induces an isomorphism from the quotient by its kernel onto the image.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/SU2CoversSO3.lean
+  declaration: Arche.Lessons.Linear.SU2CoversSO3.su2CoversSO3
+  scope: >-
+    The theorem and its lemmas follow the six steps. pure: mat and pureStep, by the conjugate of a product, bilinearity, the multiplicative norm and polarisation, give a linear map of pure quaternions that is orthogonal. hom: homStep, by associativity. rotation (the core step): frameProducts proves (a), the products uv = w, vw = u, wu = v and their reverses in a positive orthonormal frame, with the sign taken from the determinant; rotationStep proves (b) that u is fixed, (c) the two displayed products with the double angle formulas, and (d) the block form and the equality with rho(u, 2t); mat_mem then gets determinant 1 for every unit quaternion from the polar form and this rotation. onto: onto, from EulerRotation.eulerRotation and EulerRotation.rotation, then halving the angle. kernel: kernel, from the polar form and the fact that rho is the identity exactly at multiples of 2 pi; fibers and ne_neg give the two different preimages. quotient: quotient is Mathlib's first isomorphism theorem for a surjection, and centre reduces a central element to the kernel through the pure unit quaternions. All six steps are formalised.

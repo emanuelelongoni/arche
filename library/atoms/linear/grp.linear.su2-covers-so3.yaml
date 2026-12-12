@@ -16,7 +16,7 @@ body: |-
 
   For example $i = \cos\tfrac{\pi}{2} + \sin\tfrac{\pi}{2}\, e_1$, so $\pi(i) = \rho(e_1, \pi) = \operatorname{diag}(1, -1, -1)$, the half turn about the first axis, although $i$ has order $4$ in $S^3$. The quaternion $-1 = \cos\pi + \sin\pi\, u$ is sent to the rotation by $2\pi$, which is the identity.
 
-  The norm $1$ is used to have $q^{-1} = \bar q$ and to make $\pi(q)$ preserve length. For a non-zero quaternion $q$ of any norm, $x \mapsto q x q^{-1}$ is the same map as for the unit quaternion $q / \sqrt{N(q)}$, because real numbers commute with every quaternion.
+  The norm $1$ is used to have $q^{-1} = \bar q$. It is not needed for the map itself: for a non-zero quaternion $q$ of any norm, $x \mapsto q x q^{-1}$ is the same map as for the unit quaternion $q / \sqrt{N(q)}$, because real numbers commute with every quaternion. So nothing is lost by restricting to unit quaternions.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 757
@@ -49,3 +49,11 @@ relations:
   reason: The unit quaternions form a central extension of a group of order 2 by the rotation group.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/SU2CoversSO3.lean
+  declaration: Arche.Lessons.Linear.SU2CoversSO3.su2CoversSO3
+  scope: >-
+    Parts 1 to 6 with no hypothesis beyond the statement. The unit quaternions are Mathlib's unitary subgroup of the real quaternions, identified with SU(2) by su2; pure quaternions are vectors through vec, in the order i, j, k. The homomorphism pi takes values in Mathlib's special orthogonal group of real 3 by 3 matrices and acts by x -> q x q*; linearity is expressed by the action of a matrix. The declaration gives that pi is a homomorphism, that pi(cos t + sin t u) is rho(u, 2t) for every unit vector u and real t, with rho the rotation of PolesOfRotationGroup, that pi is surjective, that pi(q) = 1 exactly for q = 1 and q = -1, that pi(p) = pi(q) exactly for p = q and p = -q, with q different from -q, the isomorphism from the quotient by the kernel onto SO(3), and that the centre is {1, -1}. The worked examples and the closing remark on quaternions of other norms are not part of the declaration.
+evidence_assessment:
+  value: certified
+  assessor: Astra

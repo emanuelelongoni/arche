@@ -3,24 +3,36 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  *Idea.* Let $S_n$ act on the $n$ cosets of $H$ ([[tech.act-on-cosets]]). The kernel is a normal subgroup of $S_n$ inside $H$, and $S_n$ has too few normal subgroups for it to be anything but trivial ([[tech.list-the-possible-kernels]]). An injective map between two groups of order $n!$ is an isomorphism.
+  **Proof that a subgroup of index $n$ in $S_n$ gives an automorphism of $S_n$: the action on the cosets is faithful.**
 
-  *The kernel is trivial.* By [[grp.actions.coset-action]], left multiplication is a homomorphism $\theta \colon S_n \to \mathrm{Sym}(X)$ whose kernel $K$ is a normal subgroup of $S_n$ contained in $H$. Since $[S_n : H] = n$ and $|S_n| = n!$ ([[grp.permutations.order-of-sn]]), $|H| = (n-1)!$ and $|K|$ divides $(n-1)!$ ([[grp.cosets.lagrange]]).
+  *Idea.* Let $S_n$ act on the $n$ cosets of $H$ by left multiplication ([[tech.act-on-cosets]]). This is a homomorphism from $S_n$ to the group of permutations of a set of $n$ elements, a group with as many elements as $S_n$. Its kernel is a normal subgroup of $S_n$ lying inside $H$, and $S_n$ has so few normal subgroups that the kernel must be trivial ([[tech.list-the-possible-kernels]]). An injective map between two finite sets of the same size is a bijection, so the action is an isomorphism; numbering the cosets turns it into an automorphism of $S_n$.
 
-  - $n \ge 5$. The normal subgroups of $S_n$ are $\lbrace e \rbrace$, $A_n$ and $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]). The last two have $n!/2$ ([[grp.permutations.alternating-group]]) and $n!$ elements, both more than $(n-1)!$ because $n > 2$. So $K = \lbrace e \rbrace$.
-  - $n = 4$. The normal subgroups of $S_4$ are $\lbrace e \rbrace$, $V$, $A_4$ and $S_4$, of orders $1$, $4$, $12$ and $24$ ([[grp.permutations.normal-subgroups-of-s4]]; $V$ has four elements by [[grp.permutations.klein-four-in-s4]], and $|A_4| = 12$). Only $1$ divides $3! = 6$. So $K = \lbrace e \rbrace$.
-  - $n = 3$. Here $|H| = 2$. If $K \ne \lbrace e \rbrace$ then $K = H = \lbrace e, \tau \rbrace$ with $\tau$ of order $2$. The elements of $S_3$ other than $e$ are the three transpositions and the two $3$-cycles, which have order $3$; so $\tau$ is a transposition $(a\,b)$. With $c$ the third point, $(b\,c)(a\,b)(b\,c)^{-1} = (a\,c) \notin K$, so $K$ is not normal. Hence $K = \lbrace e \rbrace$.
-  - $n \le 2$. Here $|H| = (n-1)! = 1$, so $K = \lbrace e \rbrace$.
+  *Notation.* $H \le S_n$ has index $n$, and $X$ is the set of its $n$ left cosets $xH$. $\mathrm{Sym}(X)$ is the group of permutations of the set $X$. For $g \in S_n$, $\theta(g)$ is the map $xH \mapsto gxH$ on $X$, and $K$ is the kernel of $\theta$. For a point $j$, $P_j$ is its stabiliser in $S_n$, and $c_\pi$ is conjugation by $\pi$.
 
-  *Part 1.* $\theta$ is injective, because its kernel is trivial ([[grp.homs.injective-iff-trivial-kernel]]). The set $X$ has $n$ elements, so $\mathrm{Sym}(X)$ has $n!$ elements, as many as $S_n$. An injective map between finite sets of the same size is a bijection. So $\theta$ is an isomorphism.
+  **Step 1 (the action on the cosets).** By [[grp.actions.coset-action]], $\theta$ is a homomorphism from $S_n$ to $\mathrm{Sym}(X)$, and its kernel $K$ is a normal subgroup of $S_n$ contained in $H$: an element of $K$ fixes every coset, in particular the coset $H$ itself, and $gH = H$ means $g \in H$. Since $[S_n : H] = n$ and $|S_n| = n!$ ([[grp.permutations.order-of-sn]]), we get $|H| = n!/n = (n-1)!$, and $|K|$ divides $(n-1)!$ ([[grp.cosets.lagrange]]).
 
-  *Part 2.* The map $f \mapsto b \circ f \circ b^{-1}$ is an isomorphism from $\mathrm{Sym}(X)$ to $S_n$, so $\alpha$, its composite with $\theta$, is an isomorphism from $S_n$ to $S_n$. By part 4 of [[grp.actions.coset-action]] the stabiliser of the coset $H$ is $H$: for $g \in S_n$, $\theta(g)(H) = H$ exactly when $g \in H$. Now $\alpha(g)$ fixes the point $b(H)$ exactly when $\theta(g)$ fixes $H$. So, writing $P$ for the stabiliser of $b(H)$ in $S_n$, $\alpha(g) \in P$ exactly when $g \in H$. Since $\alpha$ is onto, $\alpha(H) = P$.
+  **Step 2 (the core step: the kernel is trivial).** *Claim: $K = \lbrace e \rbrace$.* We know two things about $K$: it is normal in $S_n$, and its order divides $(n-1)!$. Go through the normal subgroups of $S_n$ and see which are small enough.
 
-  *Part 3.* With $b' = \pi \circ b$, $\alpha'(g) = \pi\, b\, \theta(g)\, b^{-1} \pi^{-1} = \pi\, \alpha(g)\, \pi^{-1}$. If $\alpha = c_\sigma$ then $\alpha' = c_{\pi\sigma}$, and if $\alpha' = c_\rho$ then $\alpha = c_{\pi^{-1}\rho}$ ([[grp.homs.conjugation-automorphism]]).
+  - *$n \ge 5$.* The normal subgroups of $S_n$ are $\lbrace e \rbrace$, $A_n$ and $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]). The last two have $n!/2$ ([[grp.permutations.alternating-group]]) and $n!$ elements. Both numbers are larger than $(n-1)!$, because $n!/2 = (n/2)\,(n-1)!$ and $n > 2$. A subgroup of $H$ has at most $(n-1)!$ elements. So $K = \lbrace e \rbrace$.
+  - *$n = 4$.* The normal subgroups of $S_4$ are $\lbrace e \rbrace$, the four-group $V$, $A_4$ and $S_4$ ([[grp.permutations.normal-subgroups-of-s4]]), of orders $1$, $4$ ([[grp.permutations.klein-four-in-s4]]), $12$ and $24$. Here $|K|$ divides $3! = 6$, and of the four orders only $1$ divides $6$. So $K = \lbrace e \rbrace$. (In this degree the size alone would not exclude $V$, since $4 < 6$; divisibility does.)
+  - *$n = 3$.* Here $|H| = 2$. Suppose $K \ne \lbrace e \rbrace$. Then $K = H = \lbrace e, \tau \rbrace$ with $\tau$ of order $2$. The elements of $S_3$ other than $e$ are the three transpositions and the two $3$-cycles, which have order $3$; so $\tau$ is a transposition $(a\,b)$. Let $c$ be the third point. Then $(b\,c)(a\,b)(b\,c)^{-1} = (a\,c)$ is not in $K$, so $K$ is not normal, a contradiction. Hence $K = \lbrace e \rbrace$.
+  - *$n \le 2$.* Here $|H| = (n-1)! = 1$, so $K = \lbrace e \rbrace$.
 
-  *Part 4.* By part 2, $\alpha$ restricts to an isomorphism from $H$ onto the stabiliser $P$ of a point $j$. A permutation fixing $j$ is the same thing as a permutation of the other $n - 1$ points, and composing is the same on both sides; so $P \cong S_{n-1}$, and $H \cong S_{n-1}$. $\blacksquare$
+  **Step 3 (part 1: the action is an isomorphism).** A homomorphism with trivial kernel is injective ([[grp.homs.injective-iff-trivial-kernel]]), so $\theta$ is injective by Step 2. The set $X$ has $n$ elements, so $\mathrm{Sym}(X)$ has $n!$ elements, as many as $S_n$. An injective map between finite sets of the same size is a bijection. So $\theta$ is an isomorphism.
 
-  *What the argument does not give.* It moves $H$ to a point stabiliser by an automorphism, and nothing in it says that the automorphism is a conjugation.
+  **Step 4 (part 2: the automorphism and the point stabiliser).** Let $b \colon X \to \lbrace 1, \dots, n \rbrace$ be a bijection. The map $f \mapsto b \circ f \circ b^{-1}$ is an isomorphism from $\mathrm{Sym}(X)$ to $S_n$: it only renames the elements of $X$ by their numbers. So $\alpha$, its composite with $\theta$, is an isomorphism from $S_n$ to $S_n$, an automorphism. Put $j = b(H)$, the number of the coset $H$. The permutation $\alpha(g) = b \circ \theta(g) \circ b^{-1}$ fixes $j$ exactly when $\theta(g)$ fixes the coset $H$, that is, when $gH = H$, that is, when $g \in H$ (part 4 of [[grp.actions.coset-action]]: the stabiliser of the coset $H$ is $H$). So $\alpha(g) \in P_j$ exactly when $g \in H$. Since $\alpha$ is a bijection, this says $\alpha(H) = P_j$.
+
+  **Step 5 (part 3: another numbering).** Let $b'$ be another numbering, $\pi = b' \circ b^{-1} \in S_n$, so $b' = \pi \circ b$. Then
+
+  $$\alpha'(g) = \pi\, b\, \theta(g)\, b^{-1} \pi^{-1} = \pi\, \alpha(g)\, \pi^{-1} ,$$
+
+  so $\alpha' = c_\pi \circ \alpha$. A composite of conjugations is a conjugation ([[grp.homs.conjugation-automorphism]]): if $\alpha = c_\sigma$ then $\alpha' = c_{\pi\sigma}$, and if $\alpha' = c_\rho$ then $\alpha = c_{\pi^{-1}\rho}$. So $\alpha$ is inner exactly when $\alpha'$ is.
+
+  **Step 6 (part 4: $H \cong S_{n-1}$).** By Step 4, $\alpha$ restricts to an isomorphism from $H$ onto $P_j$. A permutation of $\lbrace 1, \dots, n \rbrace$ fixing $j$ is the same thing as a permutation of the other $n - 1$ points, and composition is the same on both sides; so $P_j \cong S_{n-1}$. Hence $H \cong S_{n-1}$ (the trivial group for $n = 1$). $\blacksquare$
+
+  *Where the hypothesis was used.* That $H$ has index exactly $n$ is used twice. In Step 1 it bounds the kernel: $|K|$ divides $(n-1)!$. In Step 3 it makes $\mathrm{Sym}(X)$ exactly as large as $S_n$, so that injective implies bijective. For a subgroup of larger index the action is still faithful when the kernel is trivial, but it is only an embedding into a larger symmetric group.
+
+  *What the argument does not give.* It moves $H$ onto a point stabiliser by an automorphism, and nothing in it says that this automorphism is a conjugation. Whether it is one is the subject of [[grp.permutations.index-n-subgroups]].
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 627
@@ -39,6 +51,7 @@ references:
 - grp.permutations.normal-subgroups-of-s4
 - grp.homs.injective-iff-trivial-kernel
 - grp.homs.conjugation-automorphism
+- grp.permutations.index-n-subgroups
 requires:
 - atom: grp.actions.coset-action
   capability: apply
@@ -74,18 +87,18 @@ techniques:
   citation: The kernel is a normal subgroup of $S_n$ inside $H$, and the list of normal subgroups of $S_n$ leaves only the trivial one ([[tech.list-the-possible-kernels]]).
 steps:
 - id: coset-action
-  output: left multiplication on the n cosets of H is a homomorphism from S_n to Sym(X) whose kernel K is a normal subgroup of S_n contained in H
+  output: left multiplication on the n cosets of H is a homomorphism from S_n to Sym(X) whose kernel K is a normal subgroup of S_n contained in H, so the order of K divides (n-1)!
   technique: tech.act-on-cosets
 - id: kernel
   inputs:
   - the normal subgroups of S_n
   - the order of K divides (n-1)!
-  output: K is trivial
+  output: 'core step: K is trivial, by going through the normal subgroups of S_n in the cases n at least 5, n = 4, n = 3 and n at most 2'
   after:
   - coset-action
   technique: tech.list-the-possible-kernels
 - id: isomorphism
-  output: the action is an isomorphism from S_n onto Sym(X), since both have n! elements
+  output: the action is an isomorphism from S_n onto Sym(X), since it is injective and both groups have n! elements
   after:
   - kernel
 - id: point-stabiliser
@@ -93,7 +106,7 @@ steps:
   after:
   - isomorphism
 - id: numbering
-  output: another numbering changes the automorphism by a conjugation
+  output: another numbering changes the automorphism by a conjugation, so whether it is inner does not depend on the numbering
   after:
   - isomorphism
 - id: s-n-minus-1

@@ -1,0 +1,30 @@
+id: grp.linear.affine-stabiliser-of-zero
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Proposition (the stabiliser of zero in an affine group).** Let $V$ be a vector space over a field $F$, let $H \le GL(V)$, and let $A = A(V, H)$ act on $V$ as in [[grp.linear.affine-group-with-linear-part]].
+
+  1. The translations act transitively on $V$: for $v, w \in V$, $t_{w - v}(v) = w$. So $A$ is transitive on $V$.
+  2. The stabiliser of the point $0$ is $H$: an element $t_b \circ h$ fixes $0$ exactly when $b = 0$. The stabiliser acts on $V$ by $h \cdot v = h(v)$, its given linear action.
+  3. For every $p \in V$, the stabiliser of $p$ is the conjugate $t_p\, H\, t_p^{-1}$, the set of maps $v \mapsto h(v - p) + p$ with $h \in H$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 553
+  last: 553
+references:
+- grp.linear.affine-group-with-linear-part
+requires:
+- atom: grp.linear.affine-group-with-linear-part
+  capability: read
+  reason: The elements are the maps v -> h(v) + b with h in H, acting on V by evaluation.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Parts 2 and 3 identify the subgroup of elements fixing a chosen point.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Part 1 says that V is a single orbit of the translations.
+lean:
+  path: lean/Arche/Lessons/Linear/AffineTwoTransitive.lean
+  declaration: Arche.Lessons.Linear.AffineTwoTransitive.stabiliserOfZero
+  scope: Proves part 2, that an element fixes 0 exactly when it agrees with an element of H. Parts 1 and 3 are the separate declarations translationsTransitive and stabiliserOfPoint in the same file; part 3 is stated through the formula v -> h(v - p) + p, not as a conjugate subgroup.

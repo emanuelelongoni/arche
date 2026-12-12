@@ -754,9 +754,18 @@
   },
   "grp.linear.affine-two-transitive": {
     "state": "planned",
-    "incoming_atoms": 6,
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "AGL_n(F) acts 2-transitively on F^n; AGL_n(F_2) acts 3-transitively; a subgroup F^n x| H is 2-transitive iff H is transitive on non-zero vectors, and primitive iff H preserves no proper non-zero additive subgroup"
+    "description": "AGL_n(F) acts 2-transitively on F^n; AGL_n(F_2) acts 3-transitively; a subgroup F^n x| H is 2-transitive iff H is transitive on non-zero vectors, and primitive iff H preserves no proper non-zero additive subgroup",
+    "successors": [
+      "grp.linear.affine-two-transitive-criterion",
+      "grp.linear.affine-general-linear-two-transitive",
+      "grp.linear.affine-stabiliser-of-zero"
+    ],
+    "residual": [
+      "AGL_n(F_2) acts 3-transitively on F_2^n for n >= 2, so that there are at least three points (the field of two elements only; AGL_1(F_4) is not 3-transitive)",
+      "F^n x| H is primitive iff H preserves no proper non-zero additive subgroup of F^n"
+    ]
   },
   "grp.permutations.k-transitive-by-stabilisers": {
     "state": "resolved",
@@ -822,10 +831,14 @@
     ]
   },
   "grp.linear.false-affine-line-is-holomorph-for-prime-powers": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "AGL_1(F_q) is the holomorph of the additive group of F_q for every q"
+    "description": "AGL_1(F_q) is the holomorph of the additive group of F_q for every q",
+    "successors": [
+      "grp.linear.false-affine-line-is-holomorph-for-prime-powers",
+      "grp.linear.false-affine-line-is-holomorph-for-prime-powers.witness"
+    ]
   },
   "grp.foundations.conjugate-power": {
     "state": "resolved",

@@ -1,0 +1,36 @@
+id: grp.linear.affine-general-linear-two-transitive.proof-apply-the-criterion
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  Since $n \ge 1$, $F^n \ne \lbrace 0 \rbrace$. The invertible linear maps of $F^n$ are the maps $v \mapsto Mv$ with $M \in GL_n(F)$, so $AGL_n(F) = A(F^n, GL_n(F))$ in the notation of [[grp.linear.affine-group-with-linear-part]]. By [[grp.linear.affine-two-transitive-criterion]] it is enough to show that $GL_n(F)$ is transitive on the non-zero vectors of $F^n$.
+
+  *From one non-zero vector to another.* Let $v, w \in F^n$ be non-zero. A list consisting of one non-zero vector is linearly independent, since $cv = 0$ with $v \ne 0$ forces $c = 0$. Part 2 of [[grp.linear.regular-action-on-bases]], with $k = 1$, gives $g \in GL_n(F)$ with $gv = w$.
+
+  Written out: extend $v$ to an ordered basis $\mathcal{B} = (v, v_2, \dots, v_n)$ of $F^n$ and $w$ to an ordered basis $\mathcal{B}' = (w, w_2, \dots, w_n)$. Let $M_{\mathcal{B}}$ and $M_{\mathcal{B}'}$ be the matrices with these columns; both are invertible. Then $g = M_{\mathcal{B}'} M_{\mathcal{B}}^{-1}$ has $gv = M_{\mathcal{B}'} e_1 = w$. For $n = 1$ no extension is needed and $g$ is multiplication by $w/v$. $\blacksquare$
+
+  The dimension assumption enters only in this step: a non-zero vector must be the first vector of a basis, and here the basis is finite.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 553
+  last: 553
+proves: grp.linear.affine-general-linear-two-transitive
+scope_review: reconciled
+references:
+- grp.linear.affine-group-with-linear-part
+- grp.linear.affine-two-transitive-criterion
+- grp.linear.regular-action-on-bases
+requires:
+- atom: grp.linear.affine-two-transitive-criterion
+  capability: apply
+  reason: Reduces two-transitivity of the affine group to transitivity of GL_n(F) on the non-zero vectors.
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: Part 2 with k = 1 carries any non-zero vector, an independent 1-tuple, to any other by an invertible matrix.
+- atom: grp.linear.affine-group-with-linear-part
+  capability: apply
+  reason: Identifies AGL_n(F) with the affine group of F^n whose linear parts are all of GL_n(F).
+lean:
+  path: lean/Arche/Lessons/Linear/AffineTwoTransitive.lean
+  declaration: Arche.Lessons.Linear.AffineTwoTransitive.affineGeneralLinearTwoTransitive
+  scope: Applies the criterion to the full group of linear automorphisms. The vector-to-vector step is linearEquivTransitiveOnNonzero, which extends a map between two lines using a Mathlib lemma valid in every dimension instead of the finite basis extension of the prose.

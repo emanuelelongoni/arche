@@ -1,0 +1,29 @@
+id: grp.linear.false-affine-line-is-holomorph-for-prime-powers
+kind: refuted-claim
+cluster: linear
+status: draft
+body: |-
+  **False: "for every prime power $q$, the affine group of the line over $\mathbb{F}_q$ is the holomorph of the additive group of $\mathbb{F}_q$."**
+
+  Precisely, the claim is that inside $\mathrm{Sym}(\mathbb{F}_q)$ the group $\operatorname{Aff}(\mathbb{F}_q)$ of maps $x \mapsto ax + b$ with $a \ne 0$ equals the holomorph of $(\mathbb{F}_q, +)$, the group of maps $x \mapsto \varphi(x) + b$ with $\varphi$ an automorphism of the additive group ([[grp.products.holomorph-as-normaliser]]). Both groups contain all the translations, so the claim is equivalent to: every automorphism of the group $(\mathbb{F}_q, +)$ is multiplication by a non-zero element of $\mathbb{F}_q$.
+
+  *Why it is tempting.* For a prime $q = p$ it is true: $\operatorname{Hol}(C_p) = \operatorname{Aff}(\mathbb{F}_p)$ (part 2 of [[grp.products.holomorph-of-cyclic]]). Every multiplication by a non-zero element is an additive automorphism for every $q$, so $\operatorname{Aff}(\mathbb{F}_q)$ is always a subgroup of the holomorph. And both groups are $2$-transitive on $\mathbb{F}_q$, so the test of [[grp.linear.affine-two-transitive-criterion]] does not tell them apart.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 561
+  last: 561
+references:
+- grp.linear.affine-two-transitive-criterion
+- grp.products.holomorph-as-normaliser
+- grp.products.holomorph-of-cyclic
+requires:
+- atom: grp.products.affine-group
+  capability: read
+  reason: One side of the claimed equality is the group of maps x -> ax + b of the field with a non-zero.
+- atom: grp.products.holomorph-as-normaliser
+  capability: read
+  reason: The other side is the holomorph as a group of permutations, translations composed with additive automorphisms.
+relations:
+- relation: contrasts-with
+  target: grp.products.holomorph-of-elementary-abelian
+  reason: The holomorph of the additive group of F_q, q = p^n, is AGL_n(F_p), whose linear parts are all F_p-linear bijections; the affine line allows only the F_q-linear ones.

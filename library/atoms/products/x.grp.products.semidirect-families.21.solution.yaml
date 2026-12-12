@@ -36,7 +36,8 @@ techniques:
 references:
 - grp.actions.cauchy
 - grp.homs.centre-characteristic
-- grp.linear.affine-two-transitive
+- grp.linear.affine-general-linear-two-transitive
+- grp.products.affine-group
 - grp.products.regular-normal-subgroup-stabiliser-action
 - grp.pgroups.centre-nontrivial
 - grp.pgroups.elementary-abelian
@@ -52,8 +53,10 @@ annotations:
     to 4; [[tech.pass-through-a-characteristic-subgroup]] in step 4, with the centre of $K$.'
   related_uses:
   - The correspondence and its finite consequence are stated in [[grp.products.regular-normal-subgroup-stabiliser-action]]. The affine
-    groups $AGL_n(\mathbb{F}_p)$ acting on $\mathbb{F}_p^n$ show that every elementary abelian group does
-    occur ([[grp.linear.affine-two-transitive]]). The same conclusion, elementary abelian, is reached
+    groups $AGL_n(\mathbb{F}_p)$ acting on $\mathbb{F}_p^n$ show that every nontrivial finite elementary abelian
+    group does occur, because the translations are a normal subgroup ([[grp.products.affine-group]]) acting regularly, and the
+    action is $2$-transitive ([[grp.linear.affine-general-linear-two-transitive]]), so the stabiliser of
+    a point is transitive on the other points. The same conclusion, elementary abelian, is reached
     for a minimal normal subgroup of a finite solvable group in [[grp.solvable.minimal-normal-elementary-abelian]];
     there the lever is that a characteristic subgroup of a minimal normal subgroup is trivial or everything,
     and here it is a group of automorphisms that moves any non-identity element to any other. A normal

@@ -1,0 +1,35 @@
+id: grp.linear.affine-two-transitive-criterion
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (two-transitivity of an affine group is decided on the non-zero vectors).** Let $V$ be a vector space over a field $F$ with $V \ne \lbrace 0 \rbrace$, let $H$ be a subgroup of $GL(V)$, and let $A(V, H)$ be the group of maps $v \mapsto h(v) + b$ with $h \in H$ and $b \in V$ ([[grp.linear.affine-group-with-linear-part]]), acting on $V$. The following are equivalent.
+
+  1. $A(V, H)$ acts $2$-transitively on $V$: for all $x \ne y$ and $x' \ne y'$ in $V$ there is $f \in A(V, H)$ with $f(x) = x'$ and $f(y) = y'$.
+  2. $H$ acts transitively on the set $V \setminus \lbrace 0 \rbrace$ of non-zero vectors: for all non-zero $v, w \in V$ there is $h \in H$ with $h(v) = w$.
+
+  The dimension of $V$ may be finite or infinite. When 2 holds, a map as in 1 is $f = t_{x'} \circ h \circ t_{-x}$, where $h \in H$ is chosen with $h(y - x) = y' - x'$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 545
+  last: 545
+references:
+- grp.linear.affine-group-with-linear-part
+requires:
+- atom: grp.linear.affine-group-with-linear-part
+  capability: read
+  reason: The group whose action is tested consists of the maps v -> h(v) + b with h in H.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: Condition 1 is transitivity on ordered pairs of distinct points.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Condition 2 is transitivity of H on the non-empty set of non-zero vectors.
+relations:
+- relation: specialises
+  target: grp.permutations.k-transitive-by-stabilisers
+  reason: This is the case k = 2 with base point 0, after the stabiliser of 0 has been identified with H and transitivity on V has been supplied by the translations.
+lean:
+  path: lean/Arche/Lessons/Linear/AffineTwoTransitive.lean
+  declaration: Arche.Lessons.Linear.AffineTwoTransitive.affineTwoTransitiveCriterion
+  scope: For any vector space over a field and any subgroup H of its linear automorphisms, proves the equivalence with both conditions written as explicit quantifiers. It does not assume V non-zero, where both sides hold vacuously, and does not use Mathlib multiple-transitivity predicates.

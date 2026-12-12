@@ -1,0 +1,39 @@
+id: grp.linear.eg-affine-criterion-over-f5-and-f4
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the criterion on the line over a prime field and over a proper extension).** In each case a subgroup $H$ of linear parts is chosen and [[grp.linear.affine-two-transitive-criterion]] is tested by looking at the orbits of $H$ on the non-zero elements. In cases 1, 2, 4 and 6 the space $V = F$ is the line over the field. In case 5 the same four points are regarded as a plane over $\mathbb{F}_2$.
+
+  *Over the prime field $\mathbb{F}_5$.*
+
+  1. $H = \mathbb{F}_5^\times$, all four multiplications. For non-zero $v, w$ the multiplier $w/v$ carries $v$ to $w$, so $H$ is transitive on $\lbrace 1, 2, 3, 4 \rbrace$, and $A(\mathbb{F}_5, H) = \operatorname{Aff}(\mathbb{F}_5)$, of order $20$, is $2$-transitive. The map carrying $(x, y)$ to $(x', y')$ has multiplier $(y' - x')/(y - x)$.
+  2. $H = \lbrace 1, -1 \rbrace$. Its orbits on the non-zero elements are $\lbrace 1, 4 \rbrace$ and $\lbrace 2, 3 \rbrace$, so it is not transitive, and the group of the ten maps $x \mapsto \pm x + b$ is not $2$-transitive: a map in it that fixes $0$ sends $1$ to $1$ or to $4$, so none carries $(0, 1)$ to $(0, 2)$.
+  3. *Every additive automorphism is a multiplication.* An additive map $\varphi$ of $\mathbb{F}_5$ has $\varphi(k) = \varphi(1 + \dots + 1) = k\,\varphi(1)$, so it is multiplication by $\varphi(1)$. Hence the group in 1 is the whole holomorph of $(\mathbb{F}_5, +)$ ([[grp.products.holomorph-of-cyclic]], part 2), and there is no larger group of this kind acting on these five points.
+
+  *Over the extension field $\mathbb{F}_4 = \lbrace 0, 1, \omega, \omega + 1 \rbrace$, $\omega^2 = \omega + 1$.*
+
+  4. $H = \mathbb{F}_4^\times = \lbrace 1, \omega, \omega + 1 \rbrace$. Multiplication by $\omega$ carries $1 \mapsto \omega \mapsto \omega + 1 \mapsto 1$, so $H$ is transitive on the three non-zero elements and $\operatorname{Aff}(\mathbb{F}_4)$, of order $12$, is $2$-transitive.
+  5. *Not every additive automorphism is a multiplication.* Regard $\mathbb{F}_4$ as the plane $\mathbb{F}_2^2$ with basis $1, \omega$. The group $H' = GL_2(\mathbb{F}_2)$ of all additive automorphisms has order $6$ and contains $H$. It is transitive on the non-zero vectors, so $A(\mathbb{F}_2^2, H') = AGL_2(\mathbb{F}_2)$, of order $24$, is $2$-transitive as well ([[grp.linear.affine-general-linear-two-transitive]]). The squaring map $x \mapsto x^2$ exchanges $\omega$ and $\omega + 1$ and fixes $1$; it lies in $H'$ and not in $H$ ([[grp.linear.false-affine-line-is-holomorph-for-prime-powers.witness]]).
+  6. $H = \lbrace 1 \rbrace$. The group consists of the four translations, and it is not $2$-transitive, because the trivial group is not transitive on three points.
+
+  *What the two fields show.* The criterion sees only whether $H$ is transitive on the non-zero vectors. In 4 and 5 two groups of different orders both pass. The scalars already act transitively on the non-zero elements of any field, so the affine group of a line is always $2$-transitive; whether the scalars are all the additive automorphisms is a separate question, with answer yes over $\mathbb{F}_5$ and no over $\mathbb{F}_4$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+references:
+- grp.linear.affine-general-linear-two-transitive
+- grp.linear.affine-two-transitive-criterion
+- grp.linear.false-affine-line-is-holomorph-for-prime-powers.witness
+- grp.products.holomorph-of-cyclic
+requires:
+- atom: grp.linear.affine-two-transitive-criterion
+  capability: apply
+  reason: Each case is decided by checking whether the chosen H is transitive on the non-zero elements.
+relations:
+- relation: example-of
+  target: grp.linear.affine-group-with-linear-part
+  reason: Five affine groups. Four act on a line, with linear parts the full scalar group, a proper subgroup of it or the trivial group. The fifth acts on the four points of F_4 regarded as a plane over F_2, with linear parts all additive automorphisms.
+lean:
+  path: lean/Arche/Lessons/Linear/AffineTwoTransitive.lean
+  declaration: Arche.Lessons.Linear.AffineTwoTransitive.additiveMapOfPrimeFieldIsScalar
+  scope: 'Covers item 3 for every prime field: an additive map of Z/p is multiplication by its value at 1. The other items are finite computations checked in the Sage replay.'

@@ -25,7 +25,7 @@ body: |-
 
   *Part 4.* A monic quadratic polynomial over $\mathbb{F}_q$ with a root in $\mathbb{F}_q$ is $(x - a)(x - b)$ for a set $\lbrace a, b \rbrace \subseteq \mathbb{F}_q$ of one or two elements. There are $q + \tfrac{1}{2}q(q-1) = \tfrac{1}{2}q(q+1)$ such sets and $q^2$ monic quadratic polynomials, and $\tfrac{1}{2}q(q+1) < q^2$ because $q > 1$. So some $x^2 - sx + \delta$ has no root in $\mathbb{F}_q$, and the matrix $\begin{pmatrix} 0 & -\delta \\ 1 & s \end{pmatrix}$ has it as characteristic polynomial. $\blacksquare$
 
-  *Where the hypothesis is used.* "No root in $F$" is used once, to show that $\det(\alpha I + \beta g) \ne 0$ for $(\alpha, \beta) \ne (0, 0)$. When $\chi_g$ has a root $\rho$, the matrix $g - \rho I$ is a non-zero element of $K$ that is not invertible, and $K$ is not a field.
+  *Where the hypothesis is used.* "No root in $F$" is used once, to show that $\det(\alpha I + \beta g) \ne 0$ for $(\alpha, \beta) \ne (0, 0)$. When $g$ is not scalar and $\chi_g$ has a root $\rho$, the matrix $g - \rho I$ is a non-zero element of $K$ that is not invertible, and $K$ is not a field. (When $g$ is scalar, $K$ is the set of scalar matrices.)
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 489
@@ -56,3 +56,7 @@ requires:
   reason: The conclusion of part 3 is that the action is free and transitive.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/ConjugacyInGL2.lean
+  declaration: Arche.Lessons.Linear.ConjugacyInGL2.nonsplitCommute
+  scope: Under the no-root hypothesis over an arbitrary field, proves part 2 in the form that a matrix commutes with g exactly when it is alpha I + beta g, by comparing entries and not through the normal form. The companion declaration nonsplitDeterminant proves that alpha I + beta g has non-zero determinant unless alpha = beta = 0. Closure of K under products, cyclicity, regularity and existence over a finite field are not formalised.

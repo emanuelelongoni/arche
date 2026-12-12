@@ -34,3 +34,11 @@ relations:
   reason: The multiplicative group of a finite field is cyclic because x^d = 1 has at most d solutions in a field.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/ConjugacyInGL2.lean
+  declaration: Arche.Lessons.Linear.ConjugacyInGL2.singerMultiplication
+  scope: For a finite field K that is an algebra over a field F, multiplication by units is an injective homomorphism into the F-linear automorphisms of K, its image is cyclic, and the image acts freely and transitively on the non-zero elements, both written as explicit quantifiers. The companion declaration singerDimensionAndCard gives dimension n and image order q^n - 1 when F has q and K has q^n elements. Part 3, the transport to matrices in a basis, and the existence of the fields are not formalised.
+evidence_assessment:
+  value: replayed
+  assessor: Sol
+  reason: The Lean declarations cover parts 1 and 2. Part 3 is not formalised; the Sage replay checks it for (q, n) = (2,2), (2,3), (2,4), (2,5), (3,2), (3,3), (4,2), (5,2), (4,3). The existence of the fields is quoted.

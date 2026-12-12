@@ -25,3 +25,11 @@ requires:
   reason: The proposition identifies the set of group elements commuting with g.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/ConjugacyInGL2.lean
+  declaration: Arche.Lessons.Linear.ConjugacyInGL2.commuteWithDistinctDiagonal
+  scope: Over an arbitrary field, a 2 by 2 matrix commutes with the diagonal matrix with distinct entries a, b exactly when it is diagonal. This is the middle step of the proof. The change of basis, the isomorphism with the product of two copies of the multiplicative group and the order over a finite field are not formalised.
+evidence_assessment:
+  value: replayed
+  assessor: Sol
+  reason: The Lean declaration covers only the centraliser of a diagonal matrix with distinct entries, not the change of basis or the order. The Sage replay grp.linear.conjugacy-classes-of-gl2 checks the finite cases q = 2, 3, 4, 5, 7, 8, 9.

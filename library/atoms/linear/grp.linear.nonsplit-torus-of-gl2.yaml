@@ -31,3 +31,11 @@ requires:
   reason: Part 3 asserts that the action on the non-zero vectors is transitive and free.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/ConjugacyInGL2.lean
+  declaration: Arche.Lessons.Linear.ConjugacyInGL2.nonsplitCommute
+  scope: Under the no-root hypothesis over an arbitrary field, a matrix commutes with g exactly when it is alpha I + beta g; with nonsplitDeterminant, every such matrix other than 0 has non-zero determinant. This is the core of parts 1 and 2. That K is a field, and parts 3 and 4 over a finite field, are not formalised.
+evidence_assessment:
+  value: replayed
+  assessor: Sol
+  reason: The Lean declarations cover the commuting matrices and their determinants over any field, not the field structure of K or parts 3 and 4. The Sage replay grp.linear.conjugacy-classes-of-gl2 checks the finite cases q = 2, 3, 4, 5, 7, 8, 9.

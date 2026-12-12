@@ -21,7 +21,11 @@ references:
 - grp.linear.conjugacy-classes-of-gl2
 requires:
 - atom: grp.linear.conjugacy-classes-of-gl2
-  capability: read
-  reason: The last remark counts the failures over a finite field from the table of classes; the witness itself needs only that the identity is fixed by conjugation.
+  capability: apply
+  reason: The second paragraph counts the failures over a finite field from the table of classes. The witness itself needs only that the identity is fixed by conjugation.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/ConjugacyInGL2.lean
+  declaration: Arche.Lessons.Linear.ConjugacyInGL2.sameCharpolyWitness
+  scope: Over any field, the matrix with rows (1, 1), (0, 1) is a unit of the matrix ring with the same characteristic polynomial as the identity and is not conjugate to it in the group of units. The matrices a I and a u for other scalars, and the count over a finite field, are not formalised; the Sage replay checks them for q up to 9.

@@ -1,0 +1,60 @@
+id: grp.permutations.false-sn-has-subgroups-of-every-order.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $n = 5$ and $d = 40$. Here $|S_5| = 120$ ([[grp.permutations.order-of-sn]]) and $40$ divides $120$, but $S_5$ has no subgroup of order $40$. It has none of order $30$ or $15$ either.
+
+  *No subgroup of order $40$.* A subgroup $H$ of order $40$ would have index $120/40 = 3$ ([[grp.cosets.lagrange]]). It would be a proper subgroup of index less than $5$, so it would be $A_5$ ([[grp.permutations.small-index-in-sn]]). But $A_5$ has index $2$.
+
+  *No subgroup of order $15$.* Let $H \le S_5$ have order $15$. Since $A_5$ has index $2$ in $S_5$, either $H \subseteq A_5$ or exactly half of the elements of $H$ lie in $A_5$ ([[grp.cosets.index-two-meets-subgroup]]). The order $15$ is odd, so $H \subseteq A_5$. Then $H$ is a subgroup of $A_5$ of index $60/15 = 4$, a proper subgroup of index less than $5$. There is none ([[grp.permutations.small-index-in-an]]).
+
+  *No subgroup of order $30$.* Let $H \le S_5$ have order $30$. By the same dichotomy $H \cap A_5$ has order $30$ or $15$, so it is a subgroup of $A_5$ of index $2$ or $4$, again a proper subgroup of index less than $5$. There is none.
+
+  The index of a subgroup of order $15$ in $S_5$ would be $8$, which is not less than $5$; this is why the argument for $15$ first moves the subgroup into $A_5$. Every other divisor of $120$ is the order of a subgroup of $S_5$ ([[grp.permutations.eg-subgroup-orders-of-s5]]).
+
+  *Every degree from five on.* Let $n \ge 5$. Then $n!/3$ is a divisor of $n!$, and $S_n$ has no subgroup of order $n!/3$: it would have index $3 < n$ and would not be $A_n$, against [[grp.permutations.small-index-in-sn]]. The same argument excludes the order $n!/m$ for every $m$ dividing $n!$ with $2 < m < n$. So the claim fails for every $n \ge 5$.
+
+  *The degrees up to four.* The claim holds for $n \le 4$. $S_1$ has order $1$. $S_2$ has order $2$, with the subgroups $\lbrace e \rbrace$ and $S_2$. $S_3$ has subgroups of orders $1, 2, 3, 6$ ([[grp.zoo.s3-subgroup-lattice]]). $S_4$ has subgroups of orders $1, 2, 3, 4, 6, 8, 12, 24$ ([[grp.zoo.s4-subgroups]]): for instance $\lbrace e \rbrace$, $\langle (1\,2) \rangle$, $\langle (1\,2\,3) \rangle$, $\langle (1\,2\,3\,4) \rangle$, the stabiliser of the point $4$, the eight permutations that carry the partition $\lbrace \lbrace 1, 3 \rbrace, \lbrace 2, 4 \rbrace \rbrace$ to itself ([[grp.permutations.false-small-index-in-s4]]), $A_4$ and $S_4$.
+
+  So the claim holds exactly for $n \le 4$, and $n = 5$ is the smallest degree in which it fails. It is not the smallest group for which the converse of Lagrange's theorem fails: that is $A_4$, of order $12$, which has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]).
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 633
+  last: 633
+refutes: grp.permutations.false-sn-has-subgroups-of-every-order
+references:
+- grp.permutations.order-of-sn
+- grp.cosets.lagrange
+- grp.permutations.small-index-in-sn
+- grp.cosets.index-two-meets-subgroup
+- grp.permutations.small-index-in-an
+- grp.permutations.eg-subgroup-orders-of-s5
+- grp.zoo.s3-subgroup-lattice
+- grp.zoo.s4-subgroups
+- grp.permutations.false-small-index-in-s4
+- grp.permutations.a4-no-subgroup-of-order-6
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index of a subgroup of a finite group is the order of the group divided by the order of the subgroup.
+- atom: grp.permutations.small-index-in-sn
+  capability: apply
+  reason: For n at least 5 the only proper subgroup of S_n of index less than n is A_n; this excludes index 3.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A_n has index 2 in S_n and order n!/2, which is 60 for n = 5.
+- atom: grp.cosets.index-two-meets-subgroup
+  capability: apply
+  reason: A subgroup of S_5 lies in A_5 or meets it in exactly half of its elements.
+- atom: grp.permutations.small-index-in-an
+  capability: apply
+  reason: A_5 has no proper subgroup of index less than 5; this excludes the indices 2 and 4.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: Lists the subgroups of S_3, of orders 1, 2, 3 and 6.
+- atom: grp.zoo.s4-subgroups
+  capability: apply
+  reason: S_4 has a subgroup of every order dividing 24.
+prerequisite_assessment:
+  assessor: Fable

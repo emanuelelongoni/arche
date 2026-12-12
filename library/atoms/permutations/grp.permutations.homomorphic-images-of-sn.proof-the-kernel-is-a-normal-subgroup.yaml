@@ -1,0 +1,99 @@
+id: grp.permutations.homomorphic-images-of-sn.proof-the-kernel-is-a-normal-subgroup
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof of the theorem on homomorphisms out of $A_n$ and $S_n$, $n \ge 5$: the kernel is one of the known normal subgroups.**
+
+  *Idea.* The kernel of a homomorphism is a normal subgroup, and for $n \ge 5$ the normal subgroups of $A_n$ and of $S_n$ are all known: two and three of them. Go through the list ([[tech.list-the-possible-kernels]]).
+
+  *Part 1.* For $n \ge 5$ the group $A_n$ is simple ([[grp.permutations.an-simple]]), and a homomorphism out of a simple group is injective or trivial (part 1 of [[grp.homs.homs-from-simple]]).
+
+  *Part 2, the three kernels.* Let $f \colon S_n \to G$ be a homomorphism and $K = \ker f$. Then $K$ is a normal subgroup of $S_n$ (part 1 of [[grp.homs.kernel-normal]]), so $K$ is $\lbrace e \rbrace$, $A_n$ or $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]). These three subgroups are different, so exactly one case occurs.
+
+  - $K = \lbrace e \rbrace$. Then $f$ is injective ([[grp.homs.injective-iff-trivial-kernel]]). Conversely an injective $f$ has $K = \lbrace e \rbrace$, so (a) says the same as $K = \lbrace e \rbrace$.
+  - $K = S_n$. This says that $f(\sigma) = e$ for every $\sigma$, which is (c).
+  - $K = A_n$. This is the first sentence of (b); the rest of (b) is proved next.
+
+  *Part 2, the case $K = A_n$.* Put $\tau = (1\,2)$ and $t = f(\tau)$. The transposition $\tau$ is odd, so $\tau \notin K$ and $t \ne e$. Also $t^2 = f(\tau^2) = f(e) = e$. If $\sigma$ is even then $\sigma \in A_n = K$ and $f(\sigma) = e$. If $\sigma$ is odd then $\sigma$ lies in the coset $\tau A_n$, which consists of all the odd permutations (part 3 of [[grp.permutations.alternating-group]]); so $\sigma = \tau\alpha$ with $\alpha \in A_n$, and $f(\sigma) = f(\tau) f(\alpha) = t$. Hence the image of $f$ is $\lbrace e, t \rbrace$, and it has two elements because $t \ne e$.
+
+  *Part 3.* The inclusion $A_n \to S_n$ and the identity map of $S_n$ are injective homomorphisms. Let $t \in G$ with $t^2 = e$ and $t \ne e$. The map $u \colon \lbrace 1, -1 \rbrace \to G$ with $u(1) = e$ and $u(-1) = t$ is a homomorphism: the only product to check that involves no $1$ is $(-1)(-1) = 1$, and $u(-1)u(-1) = t^2 = e = u(1)$. The sign is a homomorphism $S_n \to \lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]), so $f = u \circ \operatorname{sgn}$ is a homomorphism $S_n \to G$. It sends even permutations to $e$ and odd ones to $t$. Its kernel is $A_n$ because $t \ne e$, so it is of kind (b), and $f((1\,2)) = t$. It is the only one: by (b), a homomorphism of kind (b) is determined by its value at $(1\,2)$.
+
+  *In terms of images.* In case (a) and in the injective case of part 1, $f$ is a bijective homomorphism from its domain onto its image, so the image is isomorphic to the domain. In case (b) the image has order $2$, and in the trivial case it has order $1$. For the last sentence of the statement: the homomorphisms that are not injective are the trivial one and those of kind (b), and by part 3 these correspond to $t = e$ and to the $t \ne e$ with $t^2 = e$. $\blacksquare$
+
+  *Where $n \ge 5$ is used.* Only in the two lists of normal subgroups. The treatment of each kernel is the same in every degree $n \ge 2$: whenever the kernel of a homomorphism out of $S_n$ is $A_n$, the image has order $2$ and the homomorphism is the sign followed by $-1 \mapsto t$. In degree $4$ the kernel can also be $V$ ([[grp.permutations.false-homomorphic-images-of-sn-for-all-n]]).
+
+  *The same result through quotients.* The first isomorphism theorem identifies the image with $S_n / K$, of order $n!$, $2$ or $1$; this is how the image orders are read off in [[grp.permutations.normal-subgroups-of-sn.proof-intersect-with-an]]. The argument above does not form a quotient, and it gives the homomorphism itself and not only the order of its image.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 579
+  last: 579
+proves: grp.permutations.homomorphic-images-of-sn
+scope_review: reconciled
+references:
+- tech.list-the-possible-kernels
+- grp.permutations.an-simple
+- grp.homs.homs-from-simple
+- grp.homs.kernel-normal
+- grp.permutations.normal-subgroups-of-sn
+- grp.homs.injective-iff-trivial-kernel
+- grp.permutations.alternating-group
+- grp.permutations.sign
+- grp.permutations.false-homomorphic-images-of-sn-for-all-n
+- grp.permutations.normal-subgroups-of-sn.proof-intersect-with-an
+requires:
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: A_n is simple for n at least 5, which is the hypothesis of the theorem on homomorphisms out of a simple group.
+- atom: grp.homs.homs-from-simple
+  capability: apply
+  reason: A homomorphism out of a simple group is injective or trivial; this is part 1.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of a homomorphism out of S_n is a normal subgroup of S_n.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: apply
+  reason: For n at least 5 the kernel is therefore trivial, A_n or S_n, and these three are different.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The kernel is trivial exactly when the homomorphism is injective.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The odd permutations form the single coset (1 2)A_n, so a homomorphism with kernel A_n takes one value on all of them.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign is a homomorphism onto a group of order 2 with kernel A_n; following it by -1 to t gives the homomorphisms of kind (b), and a transposition is odd.
+techniques:
+- atom: tech.list-the-possible-kernels
+  citation: The kernel of a homomorphism out of $S_n$ or $A_n$ is a normal subgroup, and for $n \ge 5$ the lists of normal subgroups have three and two members; each is examined in turn ([[tech.list-the-possible-kernels]]).
+steps:
+- id: out-of-an
+  inputs:
+  - A_n simple, n ≥ 5
+  output: a homomorphism out of A_n is injective or trivial
+  technique: tech.list-the-possible-kernels
+- id: kernels
+  inputs:
+  - the kernel is a normal subgroup of S_n
+  - the normal subgroups of S_n, n ≥ 5
+  output: the kernel of a homomorphism out of S_n is trivial, A_n or S_n, which are the cases injective, kernel A_n and trivial
+  technique: tech.list-the-possible-kernels
+- id: kernel-an
+  inputs:
+  - the odd permutations form the coset (1 2)A_n
+  output: a homomorphism with kernel A_n sends even permutations to e and odd ones to one element t of order 2, so its image has order 2
+  after:
+  - kernels
+- id: each-occurs
+  inputs:
+  - the sign is a homomorphism onto a group of order 2
+  output: for each t of order 2 the sign followed by -1 ↦ t is the one homomorphism of kind (b) sending (1 2) to t
+  after:
+  - kernel-an
+- id: images
+  output: up to isomorphism the images of A_n are A_n and 1, and those of S_n are S_n, a group of order 2 and 1
+  after:
+  - out-of-an
+  - each-occurs
+prerequisite_assessment:
+  assessor: Fable

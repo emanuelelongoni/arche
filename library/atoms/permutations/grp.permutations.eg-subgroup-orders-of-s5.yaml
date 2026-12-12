@@ -1,0 +1,72 @@
+id: grp.permutations.eg-subgroup-orders-of-s5
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example (the orders of the subgroups of $S_5$).** The number $120 = |S_5|$ has sixteen divisors:
+
+  $$1,\ 2,\ 3,\ 4,\ 5,\ 6,\ 8,\ 10,\ 12,\ 15,\ 20,\ 24,\ 30,\ 40,\ 60,\ 120 .$$
+
+  Thirteen of them are orders of subgroups of $S_5$. The other three, $15$, $30$ and $40$, are not ([[grp.permutations.false-sn-has-subgroups-of-every-order]]).
+
+  | order | index | a subgroup of that order |
+  |---|---|---|
+  | $1$ | $120$ | $\lbrace e \rbrace$ |
+  | $2$ | $60$ | $\langle (1\,2) \rangle$ |
+  | $3$ | $40$ | $\langle (1\,2\,3) \rangle$ |
+  | $4$ | $30$ | $\langle (1\,2\,3\,4) \rangle$ |
+  | $5$ | $24$ | $\langle (1\,2\,3\,4\,5) \rangle$ |
+  | $6$ | $20$ | $\langle (1\,2\,3)(4\,5) \rangle$ |
+  | $8$ | $15$ | the permutations that fix $5$ and carry the partition $\lbrace \lbrace 1, 3 \rbrace, \lbrace 2, 4 \rbrace \rbrace$ to itself |
+  | $10$ | $12$ | the maps $i \mapsto \pm i + b$ of the residues modulo $5$ |
+  | $12$ | $10$ | the even permutations that fix $5$ |
+  | $15$ | $8$ | none |
+  | $20$ | $6$ | the maps $i \mapsto ai + b$ of the residues modulo $5$, $a \ne 0$ |
+  | $24$ | $5$ | the permutations that fix $5$ |
+  | $30$ | $4$ | none |
+  | $40$ | $3$ | none |
+  | $60$ | $2$ | $A_5$ |
+  | $120$ | $1$ | $S_5$ |
+
+  *The cyclic ones.* A cycle of length $k$ has order $k$, and $(1\,2\,3)(4\,5)$ has order $\operatorname{lcm}(3, 2) = 6$ ([[grp.permutations.order-from-cycle-type]]). This gives the orders $1$ to $6$.
+
+  *Orders $24$, $12$ and $8$.* The permutations of $\lbrace 1, \dots, 5 \rbrace$ that fix $5$ form a subgroup, and restricting them to $\lbrace 1, 2, 3, 4 \rbrace$ is an isomorphism onto $S_4$. Under it the even permutations correspond to even permutations, which gives a copy of $A_4$, of order $12$; and the eight permutations preserving the partition $13 \mid 24$ form a subgroup of order $8$ ([[grp.permutations.false-small-index-in-s4]]).
+
+  *Orders $20$ and $10$.* Label the five points by the residues modulo $5$, with $5$ for the residue $0$. For residues $a \ne 0$ and $b$ let $\phi_{a,b}$ be the map $i \mapsto ai + b$. It is a permutation of the residues, with inverse $i \mapsto a^{-1}(i - b)$, where $a^{-1}$ is the inverse of $a$ modulo $5$. Since $\phi_{a,b}(0) = b$ and $\phi_{a,b}(1) - \phi_{a,b}(0) = a$, different pairs $(a, b)$ give different permutations: there are $4 \cdot 5 = 20$ of them. They form a subgroup $F$ of $S_5$, because $\phi_{a,b} \circ \phi_{c,d} = \phi_{ac,\, ad + b}$ and $\phi_{a,b}^{-1} = \phi_{a^{-1},\, -a^{-1}b}$. The ten maps with $a = \pm 1$ form a subgroup of $F$ by the same formulas. In cycle notation $\phi_{1,1} = (1\,2\,3\,4\,5)$, $\phi_{2,0} = (1\,2\,4\,3)$ and $\phi_{-1,0} = (1\,4)(2\,3)$.
+
+  *What the table shows.* The missing orders are those of index $3$, $4$ and $8$. Index $3$ and $4$ are excluded because they are less than $5$. Index $8$ is not less than $5$, and yet there is no subgroup of order $15$. On the other hand index $6$, which is more than $5$, does occur: $F$ has index $6$ and fixes no point, since $\phi_{1,1}$ moves every point. Inside $A_5$ the picture is different again: $A_5$ has no subgroup of order $20$ ([[grp.permutations.subgroups-of-a5]]), and indeed $F$ contains the odd permutation $(1\,2\,4\,3)$.
+
+  *Counts.* A machine enumeration finds that $S_5$ has $156$ subgroups in $19$ conjugacy classes, and that the numbers of subgroups of the orders $1, 2, 3, 4, 5, 6, 8, 10, 12, 20, 24, 60, 120$ are $1, 25, 10, 35, 6, 30, 15, 6, 15, 6, 5, 1, 1$. These counts are computed and are not proved here.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 635
+  last: 635
+references:
+- grp.permutations.false-sn-has-subgroups-of-every-order
+- grp.permutations.order-from-cycle-type
+- grp.permutations.false-small-index-in-s4
+- grp.permutations.subgroups-of-a5
+requires:
+- atom: grp.permutations.false-sn-has-subgroups-of-every-order.witness
+  capability: apply
+  reason: Shows that S_5 has no subgroup of order 15, 30 or 40.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The order of a permutation is the least common multiple of its cycle lengths, which gives the cyclic subgroups of orders 1 to 6.
+- atom: grp.permutations.false-small-index-in-s4.witness
+  capability: apply
+  reason: The eight permutations of four points that preserve the partition 13 | 24 form a subgroup of order 8.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A_5 has order 60, and the even permutations of four points form a subgroup of order 12.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: S_5 has 120 elements and S_4 has 24.
+- atom: grp.cosets.index
+  capability: read
+  reason: The table gives the index of each subgroup.
+- atom: grp.permutations.subgroups-of-a5
+  capability: read
+  reason: The last comparison uses the list of subgroup orders of A_5.
+prerequisite_assessment:
+  assessor: Fable

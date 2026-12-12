@@ -1,0 +1,59 @@
+id: grp.permutations.false-small-index-in-s4.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $n = 4$. Let $D$ be the set of permutations $\sigma \in S_4$ that carry the partition $\lbrace \lbrace 1, 3 \rbrace, \lbrace 2, 4 \rbrace \rbrace$ to itself: $\sigma$ maps each of the two blocks onto a block.
+
+  *$D$ is a subgroup of order $8$.* The identity lies in $D$, and if $\sigma$ and $\rho$ map blocks onto blocks then so do $\sigma\rho$ and $\sigma^{-1}$. An element of $D$ either maps each block onto itself or exchanges the two blocks. In each case there are two choices for the image of $1$ within the block it must go to, which fixes the image of $3$, and two choices for the image of $2$, which fixes the image of $4$. So $|D| = 4 + 4 = 8$:
+
+  $$D = \lbrace e,\ (1\,3),\ (2\,4),\ (1\,3)(2\,4),\ (1\,2)(3\,4),\ (1\,4)(2\,3),\ (1\,2\,3\,4),\ (1\,4\,3\,2) \rbrace .$$
+
+  The first four map each block onto itself and the last four exchange the blocks. $D$ is the group of symmetries of a square whose corners are labelled $1, 2, 3, 4$ in order, acting on the corners ([[grp.zoo.d4]]): $\lbrace 1, 3 \rbrace$ and $\lbrace 2, 4 \rbrace$ are the two pairs of opposite corners.
+
+  *$D$ refutes the claim.* $|S_4| = 24$ ([[grp.permutations.order-of-sn]]), so $[S_4 : D] = 24/8 = 3$ ([[grp.cosets.index]]). Thus $D$ is a proper subgroup of index $3 < 4$. It is not $A_4$: it has $8$ elements and $A_4$ has $12$, and it contains the odd permutation $(1\,3)$.
+
+  *All the subgroups of small index in $S_4$.* A proper subgroup of index less than $4$ has index $2$ or $3$, that is, order $12$ or $8$. The only one of index $2$ is $A_4$ ([[grp.permutations.unique-subgroup-of-index-two]]). There are exactly three of order $8$, the stabilisers of the three partitions of $\lbrace 1, 2, 3, 4 \rbrace$ into two pairs, of which $D$ is one ([[grp.zoo.s4-sylow-subgroups]]). So $S_4$ has four proper subgroups of index less than $4$, and the claim misses three of them.
+
+  *The other degrees.* For $n = 3$ a proper subgroup of index less than $3$ has index $2$, so it is $A_3$ ([[grp.permutations.unique-subgroup-of-index-two]]). For $n \ge 5$ the claim is [[grp.permutations.small-index-in-sn]]. So $n = 4$ is the only degree $n \ge 3$ in which the claim fails. (The claim is not made for $n \le 2$: there $S_n$ has no proper subgroup of index less than $n$, and $A_2$ has index $2$.)
+
+  *$D$ is not normal.* $(1\,2)(1\,3)(1\,2)^{-1} = (2\,3)$, and $(2\,3) \notin D$. No subgroup of index $3$ in $S_4$ is normal, because the normal subgroups of $S_4$ have orders $1$, $4$, $12$ and $24$ ([[grp.permutations.normal-subgroups-of-s4]]).
+
+  *What changes in degree four.* The proof for $n \ge 5$ lets $S_n$ act on the $m < n$ cosets of the subgroup and finds that the kernel, a normal subgroup of $S_n$ with more than one element, contains $A_n$ ([[grp.permutations.small-index-in-sn.proof-kernel-of-the-coset-action]]). For $D$, the action on the three cosets is a homomorphism $S_4 \to S_3$ whose kernel $K$ is a normal subgroup of $S_4$ inside $D$ ([[grp.actions.coset-action]]). Its image has at most $6$ elements, so $|K| \ge 4$, and $|K|$ divides $8$. The only normal subgroup of $S_4$ with $4$ or $8$ elements is $V$. So $K = V$: the kernel is a normal subgroup that does not contain $A_4$, which cannot happen for $n \ge 5$. The image has $24/4 = 6$ elements, so this action is a homomorphism of $S_4$ onto $S_3$, which is how $S_4/V \cong S_3$ arises ([[grp.permutations.s4-and-a4-quotients-by-klein-four]]).
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 631
+  last: 631
+refutes: grp.permutations.false-small-index-in-s4
+references:
+- grp.zoo.d4
+- grp.permutations.order-of-sn
+- grp.cosets.index
+- grp.permutations.unique-subgroup-of-index-two
+- grp.zoo.s4-sylow-subgroups
+- grp.permutations.small-index-in-sn
+- grp.permutations.normal-subgroups-of-s4
+- grp.permutations.small-index-in-sn.proof-kernel-of-the-coset-action
+- grp.actions.coset-action
+- grp.permutations.s4-and-a4-quotients-by-klein-four
+requires:
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: S_4 has 24 elements, so a subgroup of order 8 has index 3.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The eight elements of D are written in cycle notation.
+- atom: grp.permutations.unique-subgroup-of-index-two
+  capability: apply
+  reason: A_n is the only subgroup of index 2 in S_n, which settles index 2 in degrees three and four.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: S_4 has exactly three subgroups of order 8, the stabilisers of the three partitions into two pairs.
+- atom: grp.permutations.small-index-in-sn
+  capability: apply
+  reason: Shows that the claim holds from degree five on.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The normal subgroups of S_4 have orders 1, 4, 12 and 24, so none has index 3.
+prerequisite_assessment:
+  assessor: Fable

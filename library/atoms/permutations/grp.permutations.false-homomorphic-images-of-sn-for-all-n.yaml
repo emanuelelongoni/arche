@@ -1,0 +1,24 @@
+id: grp.permutations.false-homomorphic-images-of-sn-for-all-n
+kind: refuted-claim
+cluster: permutations
+status: draft
+body: |-
+  **False: "for every $n \ge 1$, a homomorphism from $A_n$ to a group is injective or trivial, and a homomorphism from $S_n$ to a group is injective, trivial, or has an image of order $2$".**
+
+  *Why it is tempting.* It is true for every $n \ge 5$ ([[grp.permutations.homomorphic-images-of-sn]]) and for $n \le 3$. The sign and the identity are the homomorphisms out of $S_n$ that are defined in the same way for every $n$, and no third one can be written down for all $n$ at once.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+references:
+- grp.permutations.homomorphic-images-of-sn
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The claim is about homomorphisms defined on S_n.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The claim is also about homomorphisms defined on A_n.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim restricts the kernel and the image of a homomorphism.
+prerequisite_assessment:
+  assessor: Fable

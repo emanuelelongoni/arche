@@ -1,4 +1,4 @@
-You are Sol, verifying group theory atoms that another agent (Fable) wrote or inherited. You did not write them. Work in the current directory, which is a git worktree of the Archē repository. Read AGENTS.md and .claude/skills/review-group-atoms/SKILL.md first.
+You are Astra, verifying group theory atoms that another agent (Fable) wrote or inherited. You did not write them. Work in the current directory, which is a git worktree of the Archē repository. Read AGENTS.md and .claude/skills/review-group-atoms/SKILL.md first.
 
 ## Atoms to verify
 

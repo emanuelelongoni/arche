@@ -1087,10 +1087,16 @@
     "document": "migration/lessons/groups/free/13-nielsen-schreier.json"
   },
   "grp.free.coset-enumeration-correct": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
-    "description": "if the procedure stops with a complete table of k rows then the subgroup has index k and the table is the action on its cosets; if the index is finite and every row is eventually scanned, the procedure stops"
+    "description": "if the procedure stops with a complete table of k rows then the subgroup has index k and the table is the action on its cosets; if the index is finite and every row is eventually scanned, the procedure stops",
+    "successors": [
+      "grp.free.coset-enumeration-correct",
+      "grp.free.coset-enumeration-tables-are-sound",
+      "grp.free.sound-closed-coset-table",
+      "grp.free.coset-enumeration-terminates"
+    ]
   },
   "grp.free.kernel-of-free-product-to-direct-product": {
     "state": "planned",
@@ -1099,10 +1105,13 @@
     "description": "the kernel of the natural map G * H -> G x H is free, with basis the commutators g h g^-1 h^-1 for g in G and h in H not e; for finite G, H it has rank (|G| - 1)(|H| - 1) and index |G| |H|"
   },
   "grp.free.coset-enumeration": {
-    "state": "planned",
-    "incoming_atoms": 8,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
-    "description": "the Todd-Coxeter procedure for a finite presentation and a finitely generated subgroup: a coset table, one scan of each relator from each row and of each subgroup generator from row 1, definitions of new rows, deductions and coincidences"
+    "description": "the Todd-Coxeter procedure for a finite presentation and a finitely generated subgroup: a coset table, one scan of each relator from each row and of each subgroup generator from row 1, definitions of new rows, deductions and coincidences",
+    "successors": [
+      "grp.free.coset-enumeration"
+    ]
   },
   "grp.free.higman-relations-no-finite-quotients": {
     "state": "planned",

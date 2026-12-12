@@ -1,0 +1,39 @@
+id: grp.free.coset-enumeration-correct
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (a coset enumeration that stops gives the index and the action on the cosets).** In the setting of [[grp.free.coset-enumeration]], let $X$ be a finite set, $R$ and $Y$ finite sets of words in $X$, $G = \langle X \mid R \rangle$ and $H = \langle \bar y : y \in Y \rangle \le G$. Suppose that a run of coset enumeration, with its steps taken in any order, reaches a closed table $T$, and let $T$ have $k$ rows. Then:
+
+  1. $[G : H] = k$. In particular $H$ has finite index in $G$.
+  2. There is a bijection $c$ from the rows of $T$ to the right cosets of $H$ in $G$ with $c(1) = H$ and $c(\omega \cdot a) = c(\omega)\,\bar a$ for every row $\omega$ and every letter $a$. So for each $x \in X$ the permutation $\omega \mapsto \omega \cdot x$ of the rows is the permutation $Hg \mapsto Hg\bar x$ of the cosets, written on the numbers of the rows: the table is the action of $G$ on the right cosets of $H$ by right multiplication.
+  3. The coset of a row is read off the table: $c(\omega) = H\bar w$ for any word $w$ with $1 \cdot w = \omega$, and every row is $1 \cdot w$ for some word $w$.
+
+  The run need not be fair. With $Y$ empty, $H$ is trivial, $k = \lvert G \rvert$, and the table is the regular action of $G$ on itself by right multiplication.
+
+  The hypothesis that $T$ is a table of a run cannot be replaced by the conditions that define a closed table: a complete table in which every scan closes may have fewer rows than the index ([[grp.free.false-closed-coset-table-gives-the-index]]). A table of a run that is not closed bounds the index in neither direction ([[grp.free.eg-coset-enumeration-three-runs]]). When a run is certain to reach a closed table is the subject of [[grp.free.coset-enumeration-terminates]].
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+  first: 757
+  last: 757
+references:
+- grp.free.coset-enumeration
+- grp.free.coset-enumeration-terminates
+- grp.free.eg-coset-enumeration-three-runs
+- grp.free.false-closed-coset-table-gives-the-index
+requires:
+- atom: grp.free.coset-enumeration
+  capability: apply
+  reason: The theorem is about a run of the procedure defined there and its closed table.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The conclusion identifies the rows with the right cosets of the subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: The conclusion gives the index.
+prerequisite_assessment:
+  assessor: Fable
+relations:
+- relation: uses
+  target: grp.actions.transitive-is-coset-action
+  reason: A closed table is a transitive action of the presented group in which the stabiliser of row 1 is the subgroup, hence the action on the cosets of that stabiliser.

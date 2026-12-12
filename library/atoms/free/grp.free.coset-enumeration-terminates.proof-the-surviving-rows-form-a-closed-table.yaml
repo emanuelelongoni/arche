@@ -1,0 +1,108 @@
+id: grp.free.coset-enumeration-terminates.proof-the-surviving-rows-form-a-closed-table
+kind: proof
+cluster: free
+status: draft
+body: |-
+  *Idea.* Suppose an infinite fair run exists. Row numbers only ever go down: a coincidence replaces a row by a smaller one, and nothing else renames a row. So each entry of a row that is never deleted changes only finitely often and then stays for ever. The rows that are never deleted, with these final entries, form a table "at infinity". Fairness makes it complete and makes every scan close in it, and it inherits soundness and connectedness from the tables of the run. By the lemma on sound closed tables it has exactly $[G:H]$ rows, a finite number. But then all its finitely many entries are already present at some finite time, and at that time the table of the run is this closed table, although an infinite run has no closed table.
+
+  The proof has six steps. Step `entries-settle` carries the argument.
+
+  *Notation.* The run is $T_0, T_1, T_2, \dots$, an infinite fair run, so no $T_n$ is closed; we shall reach a contradiction. $\Omega_n$ is the set of rows of $T_n$. For each $n$ let $\rho_n \colon \Omega_n \to \Omega_{n+1}$ be the *survivor map* of the step from $T_n$ to $T_{n+1}$: if the step is a coincidence, $\rho_n$ is the map $\rho$ of the definition, sending a row to the least row equivalent to it; for every other step $\rho_n(\omega) = \omega$. "In $T_n$" after an equation between rows means that the entries are those of $T_n$. A row is *permanent* if it is never deleted; let $P$ be the set of permanent rows.
+
+  *Step `survivor-maps`: three facts about one step.* For every $n$:
+
+  - (M1) $\rho_n(\omega) \le \omega$ for every $\omega \in \Omega_n$; and if $\omega$ is also a row of $T_{n+1}$, then $\rho_n(\omega) = \omega$.
+  - (M2) If $\omega \cdot u = \gamma$ in $T_n$ for a word $u$, then $\rho_n(\omega) \cdot u = \rho_n(\gamma)$ in $T_{n+1}$.
+  - (M3) A row deleted at some step is not a row of any later table.
+
+  For a step that is not a coincidence, $\rho_n$ is the identity, every row of $T_n$ is a row of $T_{n+1}$, and every entry of $T_n$ is an entry of $T_{n+1}$ (a definition and a deduction only add entries), so (M1) and (M2) hold. For a coincidence, $\rho_n(\omega)$ is the least row of the class of $\omega$, hence at most $\omega$; the rows of $T_{n+1}$ are exactly these least rows, so a row $\omega$ of $T_n$ that is still a row of $T_{n+1}$ is the least row of its own class, that is, $\rho_n(\omega) = \omega$. For (M2) with $u$ a single letter $a$: the new entry at the surviving row $\rho_n(\omega)$ and the letter $a$ is, by definition, $\rho_n(\omega \cdot a) = \rho_n(\gamma)$, computed from the row $\omega \approx \rho_n(\omega)$. For a longer word apply this to its letters one after another. (M3) holds because the only rows added to a table are the new rows of definitions, and these get numbers never used before.
+
+  It follows from (M1) and (M3) that a row $\omega$ of $T_m$ is permanent exactly when it is a row of $T_n$ for every $n \ge m$, and then $\rho_n(\omega) = \omega$ for every $n \ge m$. Row $1$ is permanent, because a coincidence never deletes it.
+
+  *Step `entries-settle` (the core step): for every permanent row $\omega$ and every letter $a$ there are a time $N$ and a permanent row $\beta$ such that $\omega \cdot a = \beta$ in $T_n$ for all $n \ge N$.* By (F1) there is a time $m$ at which the pair $(\omega, a)$ has an entry; say $\omega \cdot a = \beta_m$ in $T_m$. Apply (M2) to this entry and the step from $T_m$ to $T_{m+1}$: in $T_{m+1}$,
+
+  $$\rho_m(\omega) \cdot a = \rho_m(\beta_m) .$$
+
+  As $\omega$ is permanent, $\rho_m(\omega) = \omega$. So the pair $(\omega, a)$ still has an entry in $T_{m+1}$, namely $\beta_{m+1} = \rho_m(\beta_m)$, and $\beta_{m+1} \le \beta_m$ by (M1). Repeating this for the steps $m+1, m+2, \dots$ we get, for every $n \ge m$, an entry $\omega \cdot a = \beta_n$ in $T_n$, with
+
+  $$\beta_m \ge \beta_{m+1} \ge \beta_{m+2} \ge \cdots .$$
+
+  This is a sequence of positive integers that never increases. It can decrease at most $\beta_m - 1$ times, so from some time $N$ on it is constant: $\beta_n = \beta$ for all $n \ge N$. The row $\beta$ is a row of $T_n$ for every $n \ge N$, so it is permanent.
+
+  The point of the step is that an entry, once written, is never erased, and can change only by its value being replaced by a smaller number; so no entry of a permanent row can change for ever. This is the only place where the numbering of the rows matters: a new row always gets a new, larger number, and a coincidence always keeps the smaller one.
+
+  *The table at infinity.* For $\omega \in P$ and a letter $a$ write $\omega \ast a$ for the permanent row $\beta$ of this step, and for a word $u = a_1 \cdots a_n$ write $\omega \ast u = (\cdots(\omega \ast a_1) \cdots) \ast a_n$. So $\omega \mapsto \omega \ast a$ is a map from $P$ to $P$ for every letter $a$. If $\omega \ast u = \gamma$, then $\omega \cdot u = \gamma$ in $T_n$ for all sufficiently large $n$: take $n$ beyond the settling times of the finitely many entries used. Conversely, if $\omega \in P$ and $\omega \cdot u = \gamma$ in $T_n$ for all sufficiently large $n$, then $\omega \ast u = \gamma$, since the entries met on the way are the same in all large $T_n$ and so are the settled ones. In particular rule (T) holds for $\ast$: if $\omega \ast a = \beta$ then $\beta \cdot a^{-1} = \omega$ in $T_n$ for all large $n$, so $\beta \ast a^{-1} = \omega$; and symmetrically.
+
+  *Step `table-at-infinity-is-closed`: $\omega \ast r = \omega$ for every $\omega \in P$ and $r \in R$, and $1 \ast y = 1$ for every $y \in Y$.* Let $w = a_1 \cdots a_n$ be a relator and $\omega \in P$, or a subgroup generator and $\omega = 1$. By (F2) some step, say from $T_s$ to $T_{s+1}$, is the scan of $w$ at $\omega$ with outcome "closes", "deduction" or "coincidence". In each case $\omega \cdot w = \omega$ in $T_{s+1}$:
+
+  - *closes*: $\omega \cdot w = \omega$ in $T_s = T_{s+1}$;
+  - *deduction*: $T_s$ has $\omega \cdot a_1 \cdots a_i = \alpha$ and $\beta \cdot a_{i+2} \cdots a_n = \omega$, and $T_{s+1}$ has these entries and also $\alpha \cdot a_{i+1} = \beta$; so the walk from $\omega$ along $w$ passes through $\alpha$, then $\beta$, and returns to $\omega$;
+  - *coincidence*: $T_s$ has $\omega \cdot a_1 \cdots a_i = \alpha$ and $\beta \cdot a_{i+1} \cdots a_n = \omega$, and $\rho_s(\alpha) = \rho_s(\beta)$ because $\alpha \approx \beta$. By (M2), in $T_{s+1}$ we have $\rho_s(\omega) \cdot a_1 \cdots a_i = \rho_s(\alpha) = \rho_s(\beta)$ and $\rho_s(\beta) \cdot a_{i+1} \cdots a_n = \rho_s(\omega)$, so $\rho_s(\omega) \cdot w = \rho_s(\omega)$; and $\rho_s(\omega) = \omega$ because $\omega$ is permanent.
+
+  By (M2) and $\rho_n(\omega) = \omega$, the equation $\omega \cdot w = \omega$ then holds in $T_n$ for every $n > s$. By the remark on the table at infinity, $\omega \ast w = \omega$.
+
+  *Step `table-at-infinity-is-sound-and-connected`.* By [[grp.free.coset-enumeration-tables-are-sound]] every $T_n$ is connected and has a coset labelling $c_n$, with $c_n(\gamma) = H\bar u$ whenever $1 \cdot u = \gamma$ in $T_n$.
+
+  *Connected.* Let $\omega \in P$, and let $m$ be a time at which $\omega$ is a row. There is a word $u$ with $1 \cdot u = \omega$ in $T_m$. By (M2), and because $\rho_n(1) = 1$ and $\rho_n(\omega) = \omega$ for $n \ge m$, we get $1 \cdot u = \omega$ in $T_n$ for every $n \ge m$. Hence $1 \ast u = \omega$.
+
+  *Sound.* For $\omega \in P$ choose such a word $u$ and put $c(\omega) = H\bar u$. Since $1 \cdot u = \omega$ in $T_n$ for all large $n$, we have $c(\omega) = c_n(\omega)$ for all large $n$; in particular $c(\omega)$ does not depend on the choice of $u$. Then $c(1) = H$. If $\omega \ast a = \beta$, then $\omega \cdot a = \beta$ in $T_n$ for all large $n$, and for such an $n$ that is also large enough for $c(\omega) = c_n(\omega)$ and $c(\beta) = c_n(\beta)$,
+
+  $$c(\omega)\,\bar a = c_n(\omega)\,\bar a = c_n(\beta) = c(\beta) = c(\omega \ast a) .$$
+
+  *Step `finitely-many-permanent-rows`: $P$ has exactly $[G:H]$ elements.* The set $P$, its element $1$, the maps $\omega \mapsto \omega \ast a$ and the map $c$ satisfy all the hypotheses of [[grp.free.sound-closed-coset-table]]: rule (T) was checked above, hypotheses 1 and 2 are step `table-at-infinity-is-closed`, and hypotheses 3 and 4 are step `table-at-infinity-is-sound-and-connected`. That lemma allows an infinite set, which is needed here because nothing so far bounds $P$. It gives a bijection from $P$ to the right cosets of $H$. By hypothesis $[G:H]$ is finite, so $P$ is finite.
+
+  *Step `the-run-reaches-the-table-at-infinity`: some $T_N$ is closed.* The set $P$ is finite and there are finitely many letters. So there is a time $N$ such that every permanent row is a row of $T_N$, and for every $\omega \in P$ and every letter $a$ the entry has settled: $\omega \cdot a = \omega \ast a$ in $T_N$.
+
+  Every row of $T_N$ is permanent. Indeed $T_N$ is connected, so a row $\gamma$ of $T_N$ is $1 \cdot u$ in $T_N$ for a word $u$. The walk starts at the permanent row $1$, and at a permanent row $\omega$ the entry of $T_N$ for a letter $a$ is $\omega \ast a$, again a permanent row. So the walk stays in $P$ and $\gamma \in P$.
+
+  Therefore the rows of $T_N$ are exactly the elements of $P$ and its entries are exactly $\omega \cdot a = \omega \ast a$. So $T_N$ is complete; $\omega \cdot r = \omega \ast r = \omega$ for every row $\omega$ and relator $r$, so the scan of $r$ at $\omega$ reads the whole of $r$ and closes; and likewise the scan of each subgroup generator at row $1$ closes. So $T_N$ is closed. This contradicts the assumption that the run is infinite. Hence no infinite fair run exists.
+
+  *Where the hypotheses were used.* (F1): in step `entries-settle`, to get a first entry. (F2): in step `table-at-infinity-is-closed`. That $[G:H]$ is finite: in step `finitely-many-permanent-rows`, to make $P$ finite, without which no single time $N$ exists. The numbering of the rows (new rows get new larger numbers, coincidences keep the least row): in (M1) and (M3), and through them in step `entries-settle`. That the tables come from a run: for soundness and connectedness of every $T_n$. Finiteness of $X$: in the last step, for finitely many letters. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+  first: 757
+  last: 757
+proves: grp.free.coset-enumeration-terminates
+scope_review: reconciled
+references:
+- grp.free.coset-enumeration-tables-are-sound
+- grp.free.sound-closed-coset-table
+steps:
+- id: survivor-maps
+  output: At each step the survivor map sends a row to a row with a number at most as large, fixes every row that remains, and carries a walk of the old table to a walk of the new one; a deleted row never returns. So a permanent row is fixed by all later survivor maps.
+- id: entries-settle
+  output: An entry of a permanent row, once present, stays present and its value never increases, so it is eventually constant, and the constant value is a permanent row. The permanent rows with these settled entries form a complete table at infinity obeying rule (T).
+  after:
+  - survivor-maps
+- id: table-at-infinity-is-closed
+  output: After the scan of a relator at a permanent row with an outcome other than incomplete, the relator leads from the row back to it in every later table, hence in the table at infinity; likewise for the subgroup generators at row 1.
+  after:
+  - entries-settle
+- id: table-at-infinity-is-sound-and-connected
+  output: A word leading from row 1 to a permanent row in one table of the run does so in all later tables, hence in the table at infinity; the coset of its value is a coset labelling of the table at infinity.
+  after:
+  - entries-settle
+- id: finitely-many-permanent-rows
+  output: The lemma on sound closed tables, applied to the possibly infinite set of permanent rows, gives a bijection with the right cosets of H, so there are exactly [G:H] permanent rows, finitely many.
+  after:
+  - table-at-infinity-is-closed
+  - table-at-infinity-is-sound-and-connected
+- id: the-run-reaches-the-table-at-infinity
+  output: At a time when all permanent rows are present and all their entries have settled, connectedness shows that every row is permanent, so that table equals the table at infinity and is closed, contradicting that the run is infinite.
+  after:
+  - finitely-many-permanent-rows
+requires:
+- atom: grp.free.coset-enumeration
+  capability: apply
+  reason: The proof works with the survivor map of a coincidence, the numbering of new rows, the outcomes of a scan and the two fairness conditions.
+- atom: grp.free.coset-enumeration-tables-are-sound
+  capability: apply
+  reason: Every table of the run is connected and has a coset labelling given by words from row 1; both pass to the table at infinity.
+- atom: grp.free.sound-closed-coset-table
+  capability: apply
+  reason: Applied to the set of permanent rows, not yet known to be finite, with the settled entries; it counts the permanent rows.
+- atom: grp.cosets.index
+  capability: read
+  reason: The finiteness of the index is what bounds the number of permanent rows.
+prerequisite_assessment:
+  assessor: Fable

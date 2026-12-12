@@ -1,0 +1,94 @@
+id: grp.free.sound-closed-coset-table.proof-two-maps-inverse-to-each-other
+kind: proof
+cluster: free
+status: draft
+body: |-
+  *Idea.* Build a map the other way, from cosets to elements of $\Omega$, by $Hg \mapsto 1 \cdot g$. For this to make sense, the group $G$ must move the elements of $\Omega$, and $H$ must fix the element $1$. The first comes from von Dyck's theorem, because the relators trace closed walks; the second from hypothesis 2. Hypothesis 3 makes the new map onto, and hypothesis 4 makes $c$ undo it. Two maps of which one undoes the other, the first being onto, are inverse bijections.
+
+  The proof has four steps. Step `cosets-to-rows` carries the argument.
+
+  *Notation.* $\mathrm{Sym}(\Omega)$ is the group of bijections of $\Omega$ under composition, $(\sigma\tau)(\omega) = \sigma(\tau(\omega))$ ([[grp.actions.action]]). For a letter $a$ write $\pi_a \colon \Omega \to \Omega$ for the map $\omega \mapsto \omega \cdot a$. For a word $w = a_1 \cdots a_n$ write $\pi_w = \pi_{a_n} \circ \cdots \circ \pi_{a_1}$, so that $\pi_w(\omega) = \omega \cdot w$: the letters are applied from left to right.
+
+  *Step `table-acts`: $G$ acts on $\Omega$ on the right, with $\omega \cdot \bar w = \omega \cdot w$ for every word $w$.* By the rule relating $a$ and $a^{-1}$, $\pi_{a^{-1}}(\pi_a(\omega)) = \omega$ and $\pi_a(\pi_{a^{-1}}(\omega)) = \omega$ for all $\omega$. So each $\pi_a$ is a bijection and $\pi_{a^{-1}} = \pi_a^{-1}$.
+
+  Define $\varphi \colon X \to \mathrm{Sym}(\Omega)$ by $\varphi(x) = \pi_x^{-1}$. The inverse is taken because permutations are composed from right to left while a word is read from left to right. The value of a word $w = a_1 \cdots a_n$ under the assignment $\varphi$ is
+
+  $$w(\varphi) = \pi_{a_1}^{-1} \circ \pi_{a_2}^{-1} \circ \cdots \circ \pi_{a_n}^{-1} = (\pi_{a_n} \circ \cdots \circ \pi_{a_1})^{-1} = \pi_w^{-1} ;$$
+
+  for a letter $a = x^{-1}$ the factor is $\varphi(x)^{-1} = \pi_x = \pi_{a}^{-1}$, so the formula covers both kinds of letters. For a relator $r$, hypothesis 1 says $\pi_r = \mathrm{id}$, so $r(\varphi) = \mathrm{id}$. By von Dyck's theorem ([[grp.free.von-dyck]], parts 1 and 2, with the group $\mathrm{Sym}(\Omega)$ in the place of the target group) there is a homomorphism $f \colon G \to \mathrm{Sym}(\Omega)$ with $f(\bar w) = w(\varphi) = \pi_w^{-1}$ for every word $w$. This is the move [[tech.define-on-generators-and-check-relations]].
+
+  For $\omega \in \Omega$ and $g \in G$ put $\omega \cdot g = f(g)^{-1}(\omega)$. Then:
+
+  - $\omega \cdot \bar w = \pi_w(\omega) = \omega \cdot w$ for every word $w$; so the new notation agrees with the old one;
+  - $\omega \cdot e = \omega$, and $(\omega \cdot g) \cdot g' = f(g')^{-1}(f(g)^{-1}(\omega)) = (f(g) f(g'))^{-1}(\omega) = f(gg')^{-1}(\omega) = \omega \cdot (gg')$.
+
+  Every element of $G$ is $\bar w$ for some word $w$, because $G$ is a quotient of the free group $F(X)$, whose elements are reduced words ([[grp.free.presentation]]).
+
+  *Step `cosets-to-rows` (the core step): the rule $\psi(Hg) = 1 \cdot g$ is a well-defined map $\psi \colon H \backslash G \to \Omega$, and it is onto.* Let $S = \lbrace g \in G : 1 \cdot g = 1 \rbrace$. By the two properties of the action just proved, $S$ contains $e$, is closed under products, and is closed under inverses: if $1 \cdot g = 1$ then $1 \cdot g^{-1} = (1 \cdot g) \cdot g^{-1} = 1 \cdot e = 1$. So $S$ is a subgroup of $G$. By hypothesis 2, $1 \cdot \bar y = 1 \cdot y = 1$ for every $y \in Y$, so $S$ contains every generator of $H$, and therefore $H \le S$ ([[grp.foundations.generated-subgroup]]): every element of $H$ fixes $1$.
+
+  Now let $Hg = Hg'$. Then $g' = hg$ for some $h \in H$, and $1 \cdot g' = (1 \cdot h) \cdot g = 1 \cdot g$. So $1 \cdot g$ depends only on the coset $Hg$, and $\psi$ is well defined. It is onto: by hypothesis 3 an element $\omega \in \Omega$ is $1 \cdot w = 1 \cdot \bar w = \psi(H\bar w)$ for some word $w$.
+
+  This step is where a table could have too few rows: nothing so far prevents $\psi$ from sending two cosets to one element of $\Omega$, which happens exactly when $S$ is larger than $H$.
+
+  *Step `rows-to-cosets`: $c(\omega \cdot w) = c(\omega)\,\bar w$ for every word $w$, and $c(\psi(K)) = K$ for every coset $K$.* The first claim is induction on the length of $w$, the step being hypothesis 4: $c(\omega \cdot w'a) = c((\omega \cdot w') \cdot a) = c(\omega \cdot w')\,\bar a = c(\omega)\,\bar w'\,\bar a$. For the second, write $K = H\bar w$ for a word $w$. Then
+
+  $$c(\psi(K)) = c(1 \cdot w) = c(1)\,\bar w = H\bar w = K ,$$
+
+  using $c(1) = H$ from hypothesis 4.
+
+  *Step `inverse-maps`: $\psi$ and $c$ are inverse bijections.* Since $c \circ \psi$ is the identity of $H \backslash G$, the map $\psi$ is injective: $\psi(K) = \psi(K')$ gives $K = c(\psi(K)) = c(\psi(K')) = K'$. It is onto by step `cosets-to-rows`. So $\psi$ is a bijection, and $c = c \circ \psi \circ \psi^{-1} = \psi^{-1}$ is the inverse bijection. Its inverse $\psi$ sends $H\bar w$ to $1 \cdot w$. The equation $c(\omega \cdot w) = c(\omega)\,\bar w$ was proved in step `rows-to-cosets`; with $w = x$ it says that $c$ carries $\omega \mapsto \omega \cdot x$ to $Hg \mapsto Hg\bar x$. A bijection preserves the number of elements, so $\lvert \Omega \rvert = \lvert H \backslash G \rvert = [G:H]$, the index being the number of right cosets ([[grp.cosets.index]]).
+
+  *Where the hypotheses were used.* The rule relating $a$ and $a^{-1}$: to make each $\pi_a$ a bijection. Hypothesis 1 (relators): for von Dyck's theorem, which gives the action of $G$. Hypothesis 2 (subgroup generators fix $1$): to make $\psi$ well defined. Hypothesis 3 (connected): to make $\psi$ onto. Hypothesis 4 (sound): to make $c$ undo $\psi$, which is what makes $\psi$ injective. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+  first: 764
+  last: 764
+proves: grp.free.sound-closed-coset-table
+scope_review: reconciled
+references:
+- grp.actions.action
+- grp.cosets.index
+- grp.foundations.generated-subgroup
+- grp.free.presentation
+- grp.free.von-dyck
+- tech.define-on-generators-and-check-relations
+steps:
+- id: table-acts
+  output: Each letter acts on the set as a bijection; sending each generator to the inverse of its bijection satisfies the relators, so by von Dyck's theorem the group G acts on the set on the right, and the action of the value of a word is the walk along the word.
+  technique: tech.define-on-generators-and-check-relations
+- id: cosets-to-rows
+  output: The elements of G fixing the element 1 form a subgroup containing the generators of H, hence H; so Hg -> 1.g is a well-defined map from the right cosets to the set, and it is onto because the table is connected.
+  after:
+  - table-acts
+- id: rows-to-cosets
+  output: The labelling c satisfies c(omega.w) = c(omega) times the value of w for every word w, and c composed with the map of the previous step is the identity on cosets.
+  after:
+  - cosets-to-rows
+- id: inverse-maps
+  output: The map from cosets to the set is injective because c undoes it and onto by the second step, so it and c are inverse bijections; c carries the table to right multiplication, and the set has as many elements as the index.
+  after:
+  - rows-to-cosets
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Applied with target group the symmetric group of the set and the assignment sending each generator to the inverse of its map; it produces the action of the presented group.
+- atom: grp.free.presentation
+  capability: apply
+  reason: Every element of the presented group is the value of a word, and the value of a product of words is the product of the values.
+- atom: grp.actions.action
+  capability: apply
+  reason: The symmetric group of a set and its composition are used, and a right action is built from a homomorphism into it.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: A subgroup containing a generating set of H contains H.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The set of elements fixing the element 1 is shown to be a subgroup by checking identity, products and inverses.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Two right cosets Hg and Hg' are equal exactly when g' = hg with h in H.
+- atom: grp.cosets.index
+  capability: apply
+  reason: The index is the number of right cosets.
+prerequisite_assessment:
+  assessor: Fable

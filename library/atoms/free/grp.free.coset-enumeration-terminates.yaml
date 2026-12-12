@@ -1,0 +1,30 @@
+id: grp.free.coset-enumeration-terminates
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (a fair coset enumeration stops when the index is finite).** In the setting of [[grp.free.coset-enumeration]], let $X$ be a finite set, $R$ and $Y$ finite sets of words in $X$, $G = \langle X \mid R \rangle$ and $H = \langle \bar y : y \in Y \rangle \le G$. If the index $[G:H]$ is finite, then there is no infinite fair run of coset enumeration: every fair run reaches a closed table and stops.
+
+  Recall that an infinite run is fair when, for every row $\omega$ that is never deleted, (F1) every pair $(\omega, a)$ receives an entry at some time, and (F2) every relator, and for $\omega = 1$ every subgroup generator, is scanned at $\omega$ at some step with an outcome other than "incomplete".
+
+  By [[grp.free.coset-enumeration-correct]] the table at which the run stops has exactly $[G:H]$ rows and is the action of $G$ on the right cosets of $H$. Together the two theorems say: for a fair run, the run stops if and only if $[G:H]$ is finite. If the index is infinite no run stops, fair or not, since a closed table makes the index finite.
+
+  The theorem gives no bound on the number of steps, nor on the number of rows in the tables before the last one; that number can exceed the index ([[grp.free.eg-coset-enumeration-three-runs]]). Fairness cannot be dropped: a run that only makes definitions never stops ([[grp.free.false-every-coset-enumeration-stops]]).
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+  first: 757
+  last: 757
+references:
+- grp.free.coset-enumeration
+- grp.free.coset-enumeration-correct
+- grp.free.eg-coset-enumeration-three-runs
+- grp.free.false-every-coset-enumeration-stops
+requires:
+- atom: grp.free.coset-enumeration
+  capability: apply
+  reason: The theorem is about fair runs of the procedure defined there.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that the index is finite.
+prerequisite_assessment:
+  assessor: Fable

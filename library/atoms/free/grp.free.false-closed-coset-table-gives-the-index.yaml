@@ -1,0 +1,20 @@
+id: grp.free.false-closed-coset-table-gives-the-index
+kind: refuted-claim
+cluster: free
+status: draft
+body: |-
+  **False: "let $G = \langle X \mid R \rangle$ and $H = \langle \bar y : y \in Y \rangle$. If a coset table with $k$ rows is complete and connected, the scan of every relator closes at every row, and the scan of every subgroup generator closes at row $1$, then $[G : H] = k$."**
+
+  The terms are those of [[grp.free.coset-enumeration]]. The claim differs from [[grp.free.coset-enumeration-correct]] in one point: the table is not required to have been reached by a run.
+
+  *Why it is tempting.* The test for stopping a coset enumeration looks only at the table in hand, and the conditions listed are exactly those of a closed table. It seems that a table passing the test should be as good as one produced by the procedure, for instance a table guessed or copied from elsewhere.
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+  first: 764
+  last: 764
+references:
+- grp.free.coset-enumeration
+- grp.free.coset-enumeration-correct
+prerequisite_assessment:
+  assessor: Fable
+  reason: The claim is stated in the terms of the definition of coset enumeration, which is named in the text; reading it needs nothing beyond that definition's own prerequisites, and it is refuted by the witness, which carries its own list.

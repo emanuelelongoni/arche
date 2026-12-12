@@ -62,3 +62,7 @@ steps:
   - centraliser
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfSn.lean
+  declaration: Arche.Lessons.Permutations.AutOfSn.movedThreeCycle
+  scope: Proves the three assertions for the permutations of any finite type with at least four elements, by the steps of the atom in order. Step four-points is fourPoints, which chooses different points i, j = g i, k, l. Step three-cycle, the core step, is eqOneOfCommutesWithThreeCycles, which builds the 3-cycle x with x j = k, x k = l, x l = j, x i = i and compares (g x) i = j with (x g) i = k. Step centraliser is centralizerAlternatingEqBot, using that every 3-cycle lies in the alternating group. Step centre is centerAlternatingEqBot, which places a central element of the alternating group in that centraliser. No step is left out. The remarks of the statement on degrees below four are outside the declaration.

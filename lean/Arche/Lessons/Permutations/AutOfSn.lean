@@ -11,11 +11,21 @@ theorem primeOrderCycleType (n p : ℕ) (hp : p.Prime) (g : Perm (Fin n)) :
     orderOf g = p ↔ ∃ k, 1 ≤ k ∧ p * k ≤ n ∧ g.cycleType = Multiset.replicate k p := by
   constructor
   · intro order
-    obtain ⟨k, hk⟩ := cycleType_prime_order (σ := g) (order.symm ▸ hp)
-    rw [order] at hk
+    have hlcm := g.lcm_cycleType.trans order
+    have nonempty : 1 ≤ g.cycleType.card := by
+      by_contra! h
+      have empty := Multiset.card_eq_zero.mp (show g.cycleType.card = 0 by omega)
+      rw [empty, Multiset.lcm_zero] at hlcm
+      exact hp.ne_one hlcm.symm
+    have hk : g.cycleType = Multiset.replicate g.cycleType.card p := by
+      apply Multiset.eq_replicate_card.mpr
+      intro a ha
+      have dvd := Multiset.dvd_lcm ha
+      rw [hlcm] at dvd
+      exact (hp.eq_one_or_self_of_dvd a dvd).resolve_left (one_lt_of_mem_cycleType ha).ne'
     have size := g.sum_cycleType_le
     rw [hk, Multiset.sum_replicate, nsmul_eq_mul, Fintype.card_fin, mul_comm] at size
-    exact ⟨k + 1, by omega, size, hk⟩
+    exact ⟨_, nonempty, size, hk⟩
   · rintro ⟨k, hk, hfit, shape⟩
     rw [← g.lcm_cycleType, shape]
     obtain ⟨q, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : k ≠ 0)
@@ -74,16 +84,49 @@ theorem repeatedCycleTypeCard (n p k : ℕ) (hp : 2 ≤ p) (hk : 1 ≤ k) (hfit 
   exact (repeatedCycleTypeCardMul n p k hp hk hfit).symm
 
 /-- Source: grp.permutations.order-three-class-sizes, part 1.
-An order-three permutation is even since the sign homomorphism has codomain of order two. -/
+An order-three permutation is even because every cycle factor has sign +1. -/
 theorem orderThreeMemAlternating {n : ℕ} (g : Perm (Fin n)) (hg : orderOf g = 3) :
     g ∈ alternatingGroup (Fin n) := by
-  rw [mem_alternatingGroup]
-  have h3 : orderOf (sign g) ∣ 3 := hg ▸ orderOf_map_dvd sign g
-  have h2 : orderOf (sign g) ∣ 2 := by simpa using orderOf_dvd_card (x := sign g)
-  exact orderOf_eq_one_iff.mp (by simpa using Nat.dvd_gcd h2 h3)
+  obtain ⟨k, _, _, shape⟩ := (primeOrderCycleType n 3 Nat.prime_three g).mp hg
+  rw [mem_alternatingGroup, sign_of_cycleType', shape, Multiset.map_replicate,
+    Multiset.prod_replicate, show -(-1 : ℤˣ) ^ 3 = 1 by decide, one_pow]
+
+/-- Cardinality of the cycle type with k nontrivial cycles, all of length p. -/
+def classSize (n p k : ℕ) :=
+  (Finset.univ.filter fun g : Perm (Fin n) => g.cycleType = Multiset.replicate k p).card
+
+private theorem scaleCompare (a b c : ℕ) (hc : 0 < c) :
+    compare (a * c) (b * c) = compare a b := by
+  rcases lt_trichotomy a b with h | rfl | h
+  · rw [Nat.compare_eq_lt.mpr h, Nat.compare_eq_lt.mpr (Nat.mul_lt_mul_of_pos_right h hc)]
+  · simp
+  · rw [Nat.compare_eq_gt.mpr h, Nat.compare_eq_gt.mpr (Nat.mul_lt_mul_of_pos_right h hc)]
+
+-- quotient: equate both products to n!, then cancel p and compare on a common scale.
+private theorem classSizeQuotient (n p k : ℕ) (hp : 2 ≤ p) (hn : p ≤ n)
+    (hk : 2 ≤ k) (fit : p * k ≤ n) :
+    compare (classSize n p k) (classSize n p 1) =
+      compare (n - p).factorial (p ^ (k - 1) * k.factorial * (n - p * k).factorial) := by
+  let d := p ^ (k - 1) * k.factorial * (n - p * k).factorial
+  have single : classSize n p 1 * (p * (n - p).factorial) = n.factorial := by
+    simpa only [classSize, pow_one, Nat.factorial_one, mul_one] using
+      repeatedCycleTypeCardMul n p 1 hp le_rfl (by simpa using hn)
+  have pos : 0 < classSize n p 1 :=
+    Nat.pos_of_mul_pos_right (single.symm ▸ Nat.factorial_pos n)
+  have power : p ^ k = p * p ^ (k - 1) := by
+    conv_lhs => rw [show k = k - 1 + 1 by omega, pow_succ']
+  have cross : classSize n p k * d = classSize n p 1 * (n - p).factorial := by
+    apply Nat.mul_left_cancel (show 0 < p by omega)
+    have eq := (repeatedCycleTypeCardMul n p k hp (by omega) fit).trans single.symm
+    rw [power] at eq
+    unfold d
+    unfold classSize at *
+    convert eq using 1 <;> ring
+  rw [← scaleCompare (classSize n p k) _ d (by unfold d; positivity), cross,
+    mul_comm (classSize n p 1), mul_comm (classSize n p 1), scaleCompare _ _ _ pos]
 
 /-- Sources: grp.permutations.involution-class-sizes and grp.permutations.order-three-class-sizes.
-The part 3 comparison grows with the number m of fixed points. -/
+more-fixed-points: the part 3 comparison grows with the number m of fixed points. -/
 private theorem growFixedPoints (p k : ℕ) (h : 2 ≤ p * (k - 1)) (m : ℕ)
     (base : p ^ (k - 1) * k.factorial * m.factorial ≤ (p * (k - 1) + m).factorial) :
     p ^ (k - 1) * k.factorial * (m + 1).factorial < (p * (k - 1) + (m + 1)).factorial := by
@@ -94,31 +137,45 @@ private theorem growFixedPoints (p k : ℕ) (h : 2 ≤ p * (k - 1)) (m : ℕ)
     _ < _ := Nat.mul_lt_mul_of_pos_right (by omega) (Nat.factorial_pos _)
 
 /-- Sources: grp.permutations.involution-class-sizes and grp.permutations.order-three-class-sizes.
-With no fixed points the part 3 comparison grows with k. The formal proof bounds the
-factorial growth by a power of its smallest new factor. -/
+more-cycles: expand exactly the new factorial factors in each ratio. -/
 private theorem growCycleCount (p k : ℕ) (hp : p = 2 ∨ p = 3) (hk : 2 ≤ k)
     (base : p ^ (k - 1) * k.factorial ≤ (p * (k - 1)).factorial) :
     p ^ k * (k + 1).factorial < (p * k).factorial := by
-  have hlead : p * (k - 1) + 1 ≥ k + 1 := by rcases hp with rfl | rfl <;> omega
-  have hp' : p < p * (k - 1) + 1 := by rcases hp with rfl | rfl <;> omega
-  have bound : p * (k + 1) < (p * (k - 1) + 1) ^ p := by
-    calc
-      _ < (p * (k - 1) + 1) * (k + 1) := Nat.mul_lt_mul_of_pos_right hp' (by omega)
-      _ ≤ (p * (k - 1) + 1) * (p * (k - 1) + 1) := Nat.mul_le_mul_left _ hlead
-      _ ≤ _ := by
-        rw [← pow_two]
-        exact Nat.pow_le_pow_right (by omega) (by omega)
+  have factors : ∃ a, p * (k + 1) < a ∧
+      (p * k).factorial = a * (p * (k - 1)).factorial := by
+    rcases hp with rfl | rfl
+    · refine ⟨2 * k * (2 * k - 1), ?_, ?_⟩
+      · have gap : 4 ≤ 2 * k * (k - 1) :=
+          Nat.mul_le_mul (show 4 ≤ 2 * k by omega) (show 1 ≤ k - 1 by omega)
+        rw [show 2 * k - 1 = 2 * (k - 1) + 1 by omega]
+        nlinarith
+      · conv_lhs =>
+          rw [show 2 * k = 2 * (k - 1) + 1 + 1 by omega,
+            Nat.factorial_succ, Nat.factorial_succ]
+        rw [show 2 * k - 1 = 2 * (k - 1) + 1 by omega,
+          show 2 * (k - 1) + 1 + 1 = 2 * k by omega]
+        ac_rfl
+    · refine ⟨3 * k * (3 * k - 1) * (3 * k - 2), ?_, ?_⟩
+      · have bound : 20 ≤ (3 * k - 1) * (3 * k - 2) :=
+          Nat.mul_le_mul (show 5 ≤ 3 * k - 1 by omega) (show 4 ≤ 3 * k - 2 by omega)
+        rw [mul_assoc (3 * k)]
+        exact lt_of_lt_of_le (by omega : 3 * (k + 1) < 3 * k * 20)
+          (Nat.mul_le_mul_left _ bound)
+      · conv_lhs =>
+          rw [show 3 * k = 3 * (k - 1) + 1 + 1 + 1 by omega,
+            Nat.factorial_succ, Nat.factorial_succ, Nat.factorial_succ]
+        rw [show 3 * (k - 1) + 1 + 1 + 1 = 3 * k by omega,
+          show 3 * (k - 1) + 1 + 1 = 3 * k - 1 by omega,
+          show 3 * (k - 1) + 1 = 3 * k - 2 by omega]
+        ac_rfl
+  obtain ⟨a, larger, expansion⟩ := factors
   calc
-    _ = (p ^ (k - 1) * k.factorial) * (p * (k + 1)) := by
-      conv_lhs => rw [show k = k - 1 + 1 by omega, pow_succ]
-      rw [show k - 1 + 1 = k by omega, Nat.factorial_succ]
+    _ = p * (k + 1) * (p ^ (k - 1) * k.factorial) := by
+      rw [Nat.factorial_succ]
+      conv_lhs => lhs; rw [show k = k - 1 + 1 by omega, pow_succ']
       ring
-    _ ≤ (p * (k - 1)).factorial * (p * (k + 1)) := Nat.mul_le_mul_right _ base
-    _ < (p * (k - 1)).factorial * (p * (k - 1) + 1) ^ p :=
-      Nat.mul_lt_mul_of_pos_left bound (Nat.factorial_pos _)
-    _ ≤ _ := by
-      rw [show p * k = p * (k - 1) + p by rcases hp with rfl | rfl <;> omega]
-      exact Nat.factorial_mul_pow_le_factorial
+    _ ≤ p * (k + 1) * (p * (k - 1)).factorial := Nat.mul_le_mul_left _ base
+    _ < _ := by rw [expansion]; exact Nat.mul_lt_mul_of_pos_right larger (Nat.factorial_pos _)
 
 /-- Sources: grp.permutations.involution-class-sizes and grp.permutations.order-three-class-sizes.
 Once the zero-fixed-point comparison is strict, it stays strict at that k. -/
@@ -138,35 +195,45 @@ theorem involutionClassSizeComparison (n k : ℕ) (hk : 2 ≤ k) (hfit : 2 * k �
   have hn : n - 2 = 2 * (k - 1) + m := by dsimp [m]; omega
   change compare _ (_ * m.factorial) = _
   rw [hn]
+  -- more-cycles: R(2, 0) = 1/2 and R(3, 0) = 1.
+  have half : (2 : ℕ).factorial * 2 = 2 * (2 : ℕ).factorial := by decide
+  have below : (2 : ℕ).factorial < 2 * (2 : ℕ).factorial := by
+    rw [← half]
+    decide
+  have tie : 2 ^ (3 - 1) * (3 : ℕ).factorial = (2 * (3 - 1) : ℕ).factorial := by decide
   have hbound : ∀ k ≥ 4, 2 ^ (k - 1) * k.factorial < (2 * (k - 1)).factorial := by
     intro j hj
     induction j, hj using Nat.le_induction with
-    | base => decide
+    | base => exact growCycleCount 2 3 (Or.inl rfl) (by decide) tie.le
     | succ j hj ih =>
       simpa only [Nat.add_sub_cancel] using growCycleCount 2 j (Or.inl rfl) (by omega) ih.le
+  -- cases: k = 2, k = 3, k ≥ 4.
   rcases (by omega : k = 2 ∨ k = 3 ∨ 4 ≤ k) with rfl | rfl | h4
   · have hs : ∀ t, 2 ^ (2 - 1) * (2 : ℕ).factorial * (t + 1).factorial < (2 * (2 - 1) + (t + 1)).factorial := by
       intro t
       induction t with
-      | zero => decide
+      | zero =>
+        have ratio : 2 * (3 : ℕ).factorial = 3 * (2 * (2 : ℕ).factorial) := by decide
+        change 2 * (2 : ℕ).factorial < (3 : ℕ).factorial
+        omega
       | succ t ih => exact growFixedPoints 2 2 (by decide) (t + 1) ih.le
     cases hm : m with
     | zero =>
       have : n = 4 := by dsimp [m] at hm; omega
       subst n
-      decide
+      exact Nat.compare_eq_lt.mpr below
     | succ t =>
       have : n ≠ 4 := by dsimp [m] at hm; omega
       simpa [this] using Nat.compare_eq_gt.mpr (hs t)
   · have hs : ∀ t, 2 ^ (3 - 1) * (3 : ℕ).factorial * (t + 1).factorial < (2 * (3 - 1) + (t + 1)).factorial := by
       intro t
       induction t with
-      | zero => decide
+      | zero => exact growFixedPoints 2 3 (by decide) 0 (by simpa using tie.le)
       | succ t ih => exact growFixedPoints 2 3 (by decide) (t + 1) ih.le
     cases hm : m with
     | zero => have : n = 6 := by dsimp [m] at hm; omega
               subst n
-              decide
+              exact Nat.compare_eq_eq.mpr tie.symm
     | succ t =>
       have : n ≠ 6 := by dsimp [m] at hm; omega
       simpa [this] using Nat.compare_eq_gt.mpr (hs t)
@@ -182,22 +249,25 @@ theorem orderThreeClassSizeComparison (n k : ℕ) (hk : 2 ≤ k) (hfit : 3 * k �
   have hn : n - 3 = 3 * (k - 1) + m := by dsimp [m]; omega
   change compare _ (_ * m.factorial) = _
   rw [hn]
+  -- more-cycles: Q(2, 0) = 1.
+  have tie : 3 ^ (2 - 1) * (2 : ℕ).factorial = (3 * (2 - 1) : ℕ).factorial := by decide
   have hbound : ∀ k ≥ 3, 3 ^ (k - 1) * k.factorial < (3 * (k - 1)).factorial := by
     intro j hj
     induction j, hj using Nat.le_induction with
-    | base => decide
+    | base => exact growCycleCount 3 2 (Or.inr rfl) (by decide) tie.le
     | succ j hj ih =>
       simpa only [Nat.add_sub_cancel] using growCycleCount 3 j (Or.inr rfl) (by omega) ih.le
+  -- cases: k = 2, k ≥ 3.
   rcases eq_or_lt_of_le hk with rfl | h3
   · have hs : ∀ t, 3 ^ (2 - 1) * (2 : ℕ).factorial * (t + 1).factorial < (3 * (2 - 1) + (t + 1)).factorial := by
       intro t
       induction t with
-      | zero => decide
+      | zero => exact growFixedPoints 3 2 (by decide) 0 (by simpa using tie.le)
       | succ t ih => exact growFixedPoints 3 2 (by decide) (t + 1) ih.le
     cases hm : m with
     | zero => have : n = 6 := by dsimp [m] at hm; omega
               subst n
-              decide
+              exact Nat.compare_eq_eq.mpr tie.symm
     | succ t =>
       have : n ≠ 6 := by dsimp [m] at hm; omega
       simpa [this] using Nat.compare_eq_gt.mpr (hs t)
@@ -217,7 +287,52 @@ theorem singleCycleTypeCard (n p : ℕ) (hp : 2 ≤ p) (hfit : p ≤ n) :
   exact (Nat.div_eq_of_eq_mul_left (by omega) eq.symm).symm
 
 /-- Source: grp.permutations.involution-class-sizes.
-Parts 1 and 2, and the comparisons of part 3 in cancelled, cross-multiplied form. -/
+Proof by comparing the two counts, including the actual class sizes. -/
+theorem involutionCompareCounts (n : ℕ) (hn : 2 ≤ n) :
+    ((∀ g : Perm (Fin n), orderOf g = 2 ↔
+      ∃ k, 1 ≤ k ∧ 2 * k ≤ n ∧ g.cycleType = Multiset.replicate k 2) ∧
+    (∀ k, 1 ≤ k → 2 * k ≤ n →
+      (∃ g : Perm (Fin n), ∀ h : Perm (Fin n),
+        IsConj g h ↔ h.cycleType = Multiset.replicate k 2) ∧
+      (Finset.univ.filter fun g : Perm (Fin n) =>
+        g.cycleType = Multiset.replicate k 2).card =
+        n.factorial / (2 ^ k * k.factorial * (n - 2 * k).factorial)) ∧
+    (Finset.univ.filter fun g : Perm (Fin n) => g.cycleType = {2}).card =
+      n * (n - 1) / 2 ∧
+    (∀ k, 2 ≤ k → 2 * k ≤ n →
+      compare (n - 2).factorial (2 ^ (k - 1) * k.factorial * (n - 2 * k).factorial) =
+        if n = 6 ∧ k = 3 then .eq else if n = 4 ∧ k = 2 then .lt else .gt)) ∧
+    (∀ k, 2 ≤ k → 2 * k ≤ n →
+      compare (classSize n 2 k) (classSize n 2 1) =
+        if n = 6 ∧ k = 3 then .eq else if n = 4 ∧ k = 2 then .lt else .gt) ∧
+    (classSize 6 2 3 = 15 ∧ classSize 6 2 1 = 15) ∧
+    (classSize 4 2 2 = 3 ∧ classSize 4 2 1 = 6) := by
+  -- order-two
+  have orders := primeOrderCycleType n 2 Nat.prime_two
+  -- one-class
+  have classes := fun k => repeatedCycleTypeClass n 2 k (by decide)
+  -- count
+  have counts := fun k => repeatedCycleTypeCard n 2 k (by decide)
+  have one : (Finset.univ.filter fun g : Perm (Fin n) => g.cycleType = {2}).card =
+      n * (n - 1) / 2 := by
+    simpa [Nat.descFactorial_succ, mul_comm] using singleCycleTypeCard n 2 (by decide) hn
+  -- quotient
+  have quotient := fun k => classSizeQuotient n 2 k (by decide) hn
+  -- more-fixed-points: growFixedPoints propagates the comparison in m.
+  -- more-cycles: growCycleCount uses the exact factorial factors at m = 0.
+  -- cases: apply both steps in the cancelled comparison and transfer to counts.
+  have cancelled := involutionClassSizeComparison n
+  have actual := fun k hk fit => (quotient k hk fit).trans (cancelled k hk fit)
+  refine ⟨⟨orders, fun k hk fit => ⟨classes k hk fit, counts k hk fit⟩,
+    one, cancelled⟩, actual, ?_, ?_⟩
+  · rw [show classSize 6 2 3 = _ from repeatedCycleTypeCard 6 2 3 (by decide) (by decide) (by decide),
+      show classSize 6 2 1 = _ from repeatedCycleTypeCard 6 2 1 (by decide) (by decide) (by decide)]
+    decide
+  · rw [show classSize 4 2 2 = _ from repeatedCycleTypeCard 4 2 2 (by decide) (by decide) (by decide),
+      show classSize 4 2 1 = _ from repeatedCycleTypeCard 4 2 1 (by decide) (by decide) (by decide)]
+    decide
+
+/-- Statement projection retaining the cancelled comparison. -/
 theorem involutionClassSizes (n : ℕ) (hn : 2 ≤ n) :
     (∀ g : Perm (Fin n), orderOf g = 2 ↔
       ∃ k, 1 ≤ k ∧ 2 * k ≤ n ∧ g.cycleType = Multiset.replicate k 2) ∧
@@ -231,15 +346,67 @@ theorem involutionClassSizes (n : ℕ) (hn : 2 ≤ n) :
       n * (n - 1) / 2 ∧
     (∀ k, 2 ≤ k → 2 * k ≤ n →
       compare (n - 2).factorial (2 ^ (k - 1) * k.factorial * (n - 2 * k).factorial) =
-        if n = 6 ∧ k = 3 then .eq else if n = 4 ∧ k = 2 then .lt else .gt) := by
-  refine ⟨primeOrderCycleType n 2 (by decide), fun k hk hfit => ?_, ?_,
-    involutionClassSizeComparison n⟩
-  · exact ⟨repeatedCycleTypeClass n 2 k (by decide) hk hfit,
-      repeatedCycleTypeCard n 2 k (by decide) hk hfit⟩
-  · simpa [Nat.descFactorial_succ, mul_comm] using singleCycleTypeCard n 2 (by decide) hn
+        if n = 6 ∧ k = 3 then .eq else if n = 4 ∧ k = 2 then .lt else .gt) :=
+  (involutionCompareCounts n hn).1
 
 /-- Source: grp.permutations.order-three-class-sizes.
-Parts 1 and 2, and the comparisons of part 3 in cancelled, cross-multiplied form. -/
+Proof by comparing the two counts, including the actual class sizes. -/
+theorem orderThreeCompareCounts (n : ℕ) (hn : 3 ≤ n) :
+    ((∀ g : Perm (Fin n), orderOf g = 3 ↔
+      ∃ k, 1 ≤ k ∧ 3 * k ≤ n ∧ g.cycleType = Multiset.replicate k 3) ∧
+    (∀ g : Perm (Fin n), orderOf g = 3 → g ∈ alternatingGroup (Fin n)) ∧
+    (∀ k, 1 ≤ k → 3 * k ≤ n →
+      (∃ g : Perm (Fin n), ∀ h : Perm (Fin n),
+        IsConj g h ↔ h.cycleType = Multiset.replicate k 3) ∧
+      (Finset.univ.filter fun g : Perm (Fin n) =>
+        g.cycleType = Multiset.replicate k 3).card =
+        n.factorial / (3 ^ k * k.factorial * (n - 3 * k).factorial)) ∧
+    (Finset.univ.filter fun g : Perm (Fin n) => g.cycleType = {3}).card =
+      n * (n - 1) * (n - 2) / 3 ∧
+    (∀ k, 2 ≤ k → 3 * k ≤ n →
+      compare (n - 3).factorial (3 ^ (k - 1) * k.factorial * (n - 3 * k).factorial) =
+        if n = 6 ∧ k = 2 then .eq else .gt)) ∧
+    (∀ k, 2 ≤ k → 3 * k ≤ n →
+      compare (classSize n 3 k) (classSize n 3 1) =
+        if n = 6 ∧ k = 2 then .eq else .gt) ∧
+    (classSize 6 3 2 = 40 ∧ classSize 6 3 1 = 40) ∧
+    (n ≤ 5 → ∀ g : Perm (Fin n), orderOf g = 3 → g.cycleType = {3}) := by
+  -- order-three
+  have orders := primeOrderCycleType n 3 Nat.prime_three
+  -- one-class
+  have classes := fun k => repeatedCycleTypeClass n 3 k (by decide)
+  -- even
+  have parity := @orderThreeMemAlternating n
+  -- count
+  have counts := fun k => repeatedCycleTypeCard n 3 k (by decide)
+  have one : (Finset.univ.filter fun g : Perm (Fin n) => g.cycleType = {3}).card =
+      n * (n - 1) * (n - 2) / 3 := by
+    rw [singleCycleTypeCard n 3 (by decide) hn]
+    congr 1
+    rw [show 3 = 2 + 1 by decide, Nat.descFactorial_succ, show 2 = 1 + 1 by decide,
+      Nat.descFactorial_succ]
+    simp only [Nat.descFactorial_one]
+    ring
+  -- quotient
+  have quotient := fun k => classSizeQuotient n 3 k (by decide) hn
+  -- more-fixed-points: growFixedPoints propagates the comparison in m.
+  -- more-cycles: growCycleCount uses the exact factorial factors at m = 0.
+  -- cases: apply both steps in the cancelled comparison and transfer to counts.
+  have cancelled := orderThreeClassSizeComparison n
+  have actual := fun k hk fit => (quotient k hk fit).trans (cancelled k hk fit)
+  -- small-degrees
+  have small : n ≤ 5 → ∀ g : Perm (Fin n), orderOf g = 3 → g.cycleType = {3} := by
+    intro low g hg
+    obtain ⟨j, hj, fit, shape⟩ := (orders g).mp hg
+    rw [show j = 1 by omega, Multiset.replicate_one] at shape
+    exact shape
+  refine ⟨⟨orders, parity, fun k hk fit => ⟨classes k hk fit, counts k hk fit⟩,
+    one, cancelled⟩, actual, ?_, small⟩
+  · rw [show classSize 6 3 2 = _ from repeatedCycleTypeCard 6 3 2 (by decide) (by decide) (by decide),
+      show classSize 6 3 1 = _ from repeatedCycleTypeCard 6 3 1 (by decide) (by decide) (by decide)]
+    decide
+
+/-- Statement projection retaining the cancelled comparison. -/
 theorem orderThreeClassSizes (n : ℕ) (hn : 3 ≤ n) :
     (∀ g : Perm (Fin n), orderOf g = 3 ↔
       ∃ k, 1 ≤ k ∧ 3 * k ≤ n ∧ g.cycleType = Multiset.replicate k 3) ∧
@@ -254,26 +421,17 @@ theorem orderThreeClassSizes (n : ℕ) (hn : 3 ≤ n) :
       n * (n - 1) * (n - 2) / 3 ∧
     (∀ k, 2 ≤ k → 3 * k ≤ n →
       compare (n - 3).factorial (3 ^ (k - 1) * k.factorial * (n - 3 * k).factorial) =
-        if n = 6 ∧ k = 2 then .eq else .gt) := by
-  refine ⟨primeOrderCycleType n 3 (by decide), orderThreeMemAlternating,
-    fun k hk hfit => ?_, ?_, orderThreeClassSizeComparison n⟩
-  · exact ⟨repeatedCycleTypeClass n 3 k (by decide) hk hfit,
-      repeatedCycleTypeCard n 3 k (by decide) hk hfit⟩
-  · rw [singleCycleTypeCard n 3 (by decide) hn]
-    congr 1
-    rw [show 3 = 2 + 1 by decide, Nat.descFactorial_succ, show 2 = 1 + 1 by decide,
-      Nat.descFactorial_succ]
-    simp only [Nat.descFactorial_one]
-    ring
+        if n = 6 ∧ k = 2 then .eq else .gt) :=
+  (orderThreeCompareCounts n hn).1
 
 /-- Source: grp.permutations.centraliser-of-an-in-sn.
-Choose a three-cycle fixing i but moving g(i), using two swaps with a common point. -/
-theorem eqOneOfCommutesWithThreeCycles {α : Type*} [Fintype α] [DecidableEq α]
-    (hcard : 4 ≤ Fintype.card α) (g : Perm α)
-    (hcomm : ∀ x : Perm α, x.IsThreeCycle → Commute g x) : g = 1 := by
-  ext i
-  change g i = i
-  by_contra hji
+four-points: take a moved point and two points outside it and its image. -/
+private theorem fourPoints {α : Type*} [Fintype α] [DecidableEq α]
+    (hcard : 4 ≤ Fintype.card α) (g : Perm α) (hg : g ≠ 1) :
+    ∃ i j k l, g i = j ∧ j ≠ i ∧ k ≠ i ∧ k ≠ j ∧ l ≠ i ∧ l ≠ j ∧ l ≠ k := by
+  obtain ⟨i, hi⟩ : ∃ i, g i ≠ i := by
+    by_contra! h
+    exact hg (Equiv.ext h)
   have existsOutside (s : Finset α) (hs : s.card ≤ 3) : ∃ t, t ∉ s := by
     by_contra h
     simp only [not_exists, not_not] at h
@@ -287,20 +445,29 @@ theorem eqOneOfCommutesWithThreeCycles {α : Type*} [Fintype α] [DecidableEq α
       _ ≤ ({g i, k} : Finset α).card + 1 := Finset.card_insert_le _ _
       _ ≤ 3 := by have := Finset.card_le_two (a := g i) (b := k); omega)
   simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hk hl
-  let x := swap (g i) k * swap (g i) l
-  have three : x.IsThreeCycle := isThreeCycle_swap_mul_swap_same (Ne.symm hk.2) (Ne.symm hl.2.1) (Ne.symm hl.2.2)
-  have fixed : x i = i := by
-    simp only [x, Perm.mul_apply, swap_apply_of_ne_of_ne (Ne.symm hji) (Ne.symm hl.1),
-      swap_apply_of_ne_of_ne (Ne.symm hji) (Ne.symm hk.1)]
-  have moved : x (g i) = l := by
-    simp only [x, Perm.mul_apply, swap_apply_left, swap_apply_of_ne_of_ne hl.2.1 hl.2.2]
-  have equality := congrArg (fun y : Perm α => y i) (hcomm x three).eq
-  change g (x i) = x (g i) at equality
-  rw [fixed, moved] at equality
-  exact hl.2.1 equality.symm
+  exact ⟨i, g i, k, l, rfl, hi, hk.1, hk.2, hl⟩
+
+-- three-cycle (core): x = (j k l), so the two products disagree at i.
+theorem eqOneOfCommutesWithThreeCycles {α : Type*} [Fintype α] [DecidableEq α]
+    (hcard : 4 ≤ Fintype.card α) (g : Perm α)
+    (hcomm : ∀ x : Perm α, x.IsThreeCycle → Commute g x) : g = 1 := by
+  by_contra hg
+  obtain ⟨i, j, k, l, hij, hji, hki, hkj, hli, hlj, hlk⟩ := fourPoints hcard g hg
+  let x := swap j l * swap j k
+  have three : x.IsThreeCycle :=
+    isThreeCycle_swap_mul_swap_same hlj.symm hkj.symm hlk
+  have action : x j = k ∧ x k = l ∧ x l = j ∧ x i = i := by
+    simp only [x, Perm.mul_apply, swap_apply_left, swap_apply_right,
+      swap_apply_of_ne_of_ne hkj hlk.symm, swap_apply_of_ne_of_ne hlj hlk,
+      swap_apply_of_ne_of_ne hji.symm hki.symm, swap_apply_of_ne_of_ne hji.symm hli.symm,
+      and_self]
+  have gx : (g * x) i = j := by rw [Perm.mul_apply, action.2.2.2, hij]
+  have xg : (x * g) i = k := by rw [Perm.mul_apply, hij, action.1]
+  rw [(hcomm x three).eq, xg] at gx
+  exact hkj gx
 
 /-- Source: grp.permutations.centraliser-of-an-in-sn.
-For cardinality at least four the centraliser of the alternating subgroup is trivial. -/
+centraliser: the centraliser of the alternating subgroup is trivial. -/
 theorem centralizerAlternatingEqBot {α : Type*} [Fintype α] [DecidableEq α]
     (hcard : 4 ≤ Fintype.card α) :
     Subgroup.centralizer (alternatingGroup α : Set (Perm α)) = ⊥ := by
@@ -312,16 +479,19 @@ theorem centralizerAlternatingEqBot {α : Type*} [Fintype α] [DecidableEq α]
   exact (Subgroup.mem_centralizer_iff.mp hg x hx.mem_alternatingGroup).symm
 
 /-- Source: grp.permutations.centraliser-of-an-in-sn.
-For cardinality at least four the alternating group has trivial centre. -/
+centre: the alternating group has trivial centre. -/
 theorem centerAlternatingEqBot {α : Type*} [Fintype α] [DecidableEq α]
     (hcard : 4 ≤ Fintype.card α) : Subgroup.center (alternatingGroup α) = ⊥ := by
   apply le_antisymm _ bot_le
   intro g hg
   rw [Subgroup.mem_bot]
-  apply Subtype.ext
-  apply eqOneOfCommutesWithThreeCycles hcard
-  intro x hx
-  exact congrArg Subtype.val (Subgroup.mem_center_iff.mp hg ⟨x, hx.mem_alternatingGroup⟩).symm
+  -- g already lies in A. Its underlying permutation also lies in C(A).
+  have hc : (g : Perm α) ∈ Subgroup.centralizer (alternatingGroup α : Set (Perm α)) := by
+    apply Subgroup.mem_centralizer_iff.mpr
+    intro x hx
+    exact congrArg Subtype.val (Subgroup.mem_center_iff.mp hg ⟨x, hx⟩)
+  rw [centralizerAlternatingEqBot hcard, Subgroup.mem_bot] at hc
+  exact Subtype.ext hc
 
 /-- Source: grp.permutations.automorphisms-preserving-transpositions.
 Two noncommuting swaps share an endpoint. -/
@@ -514,13 +684,26 @@ theorem preservingTranspositionsIsUniquelyInner (n : ℕ) (hn : 3 ≤ n)
 
 /-- Source: grp.permutations.centraliser-of-an-in-sn.
 The moved-point argument and both consequences for cardinality at least four. -/
+theorem movedThreeCycle (α : Type*) [Fintype α] [DecidableEq α]
+    (hcard : 4 ≤ Fintype.card α) :
+    (∀ g : Perm α, (∀ x : Perm α, x.IsThreeCycle → Commute g x) → g = 1) ∧
+    Subgroup.centralizer (alternatingGroup α : Set (Perm α)) = ⊥ ∧
+    Subgroup.center (alternatingGroup α) = ⊥ := by
+  -- four-points: fourPoints supplies i, j, k, l.
+  -- three-cycle: compare the two products at i.
+  have identity := fun g : Perm α => eqOneOfCommutesWithThreeCycles hcard g
+  -- centraliser
+  have centraliser := centralizerAlternatingEqBot hcard
+  -- centre
+  have centre := centerAlternatingEqBot hcard
+  exact ⟨identity, centraliser, centre⟩
+
 theorem alternatingCentralizer (α : Type*) [Fintype α] [DecidableEq α]
     (hcard : 4 ≤ Fintype.card α) :
     (∀ g : Perm α, (∀ x : Perm α, x.IsThreeCycle → Commute g x) → g = 1) ∧
     Subgroup.centralizer (alternatingGroup α : Set (Perm α)) = ⊥ ∧
     Subgroup.center (alternatingGroup α) = ⊥ :=
-  ⟨fun g => eqOneOfCommutesWithThreeCycles hcard g, centralizerAlternatingEqBot hcard,
-    centerAlternatingEqBot hcard⟩
+  movedThreeCycle α hcard
 
 /-- Source: grp.permutations.aut-of-sn, part 1.
 The image of a conjugacy class has the same size, using Mathlib's description by cycle type. -/

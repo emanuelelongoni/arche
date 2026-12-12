@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the theorem on the classes of elements of order 2: read the classes off the cycle type, then compare the two counts through their quotient.**
 
-  *Idea.* The cycle type of a permutation tells its order, its conjugacy class and the number of permutations like it, so parts 1 and 2 only quote three known results. Part 3 compares two explicit numbers. Divide $|T_k|$ by $|T_1|$ and watch the quotient grow, first when fixed points are added and then when $2$-cycles are added. It starts below $1$, passes through $1$ exactly once, and stays above $1$ afterwards.
+  *Idea.* The cycle type of a permutation tells its order, its conjugacy class and the number of permutations like it, so parts 1 and 2 only quote three known results. Part 3 compares two explicit numbers. Divide $|T_k|$ by $|T_1|$ and watch the quotient grow, first when fixed points are added and then when $2$-cycles are added. With no fixed points the quotient starts below $1$, passes through $1$ exactly once, and stays above $1$ afterwards; with at least one fixed point it is always above $1$.
 
   *Notation.* $n \ge 2$. A cycle type is written with multiplicities, so $2^k 1^{n-2k}$ means $k$ cycles of length $2$ and $n - 2k$ fixed points. $T_k$ is the set of permutations in $S_n$ of that type, for $1 \le k \le n/2$. In part 3, $k \ge 2$ and $m = n - 2k \ge 0$ is the number of fixed points of an element of $T_k$.
 
@@ -110,3 +110,7 @@ steps:
   - more-cycles
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfSn.lean
+  declaration: Arche.Lessons.Permutations.AutOfSn.involutionCompareCounts
+  scope: Proves parts 1 to 3 for Perm (Fin n), n at least 2, by the steps of the atom in order; part 3 is proved both for the class sizes themselves and in the cancelled form, with the values 15, 15 (degree 6) and 3, 6 (degree 4). Step order-two is primeOrderCycleType, which argues from Equiv.Perm.lcm_cycleType that every part divides 2 and that there is at least one part (Mathlib leaves fixed points out of the cycle type). Step one-class is repeatedCycleTypeClass, quoting isConj_iff_cycleType_eq. Step count is repeatedCycleTypeCard and singleCycleTypeCard, quoting Equiv.Perm.card_of_cycleType_mul_eq. Step quotient is classSizeQuotient, which cancels n! and shows that comparing the two class sizes is comparing (n-2)! with 2^(k-1) k! (n-2k)!. Step more-fixed-points is growFixedPoints, the factor (2k-1+m)/(m+1) in multiplied form. Step more-cycles, the core step, is growCycleCount with the exact factors 2k(2k-1) and 2(k+1), and the base values R(2,0) = 1/2 and R(3,0) = 1 inside involutionClassSizeComparison. Step cases is the split k = 2, k = 3, k at least 4 in involutionClassSizeComparison. No step is left out. The statement's declaration involutionClassSizes is now a projection of this one.

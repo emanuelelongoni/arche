@@ -13,7 +13,7 @@ body: |-
 
   **Step 2 (each $D_k$ is one class).** The permutations of one cycle type form one conjugacy class of $S_n$ ([[grp.permutations.conjugacy-is-cycle-type]]). So $D_k$ is one class, and it is not empty because $3k \le n$ leaves room for $k$ disjoint $3$-cycles.
 
-  **Step 3 (each $D_k$ lies in $A_n$).** A cycle of length $3$ is even ([[grp.permutations.sign-of-a-cycle]]). An element of $D_k$ is a product of $k$ cycles of length $3$, and a product of even permutations is even. So $D_k \subseteq A_n$. Steps 1 to 3 are part 1.
+  **Step 3 (each $D_k$ lies in $A_n$).** A cycle of length $3$ is even ([[grp.permutations.sign-of-a-cycle]]). An element of $D_k$ is a product of $k$ cycles of length $3$, and a product of even permutations is even, because the sign is multiplicative. So $D_k$ lies in $A_n$, the group of even permutations ([[grp.permutations.alternating-group]]). Steps 1 to 3 are part 1.
 
   **Step 4 (the size of $D_k$).** By [[grp.permutations.count-by-cycle-type]], with $m_1 = n - 3k$ cycles of length $1$ and $m_3 = k$ cycles of length $3$,
 
@@ -73,6 +73,7 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.sign-of-a-cycle
 - grp.permutations.count-by-cycle-type
+- grp.permutations.alternating-group
 requires:
 - atom: grp.permutations.order-from-cycle-type
   capability: apply
@@ -86,6 +87,9 @@ requires:
 - atom: grp.permutations.count-by-cycle-type
   capability: apply
   reason: Gives the number of permutations with k cycles of length 3 and n - 3k fixed points.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A_n is the set of even permutations and is closed under products, so a product of even 3-cycles lies in A_n.
 steps:
 - id: order-three
   inputs:
@@ -128,3 +132,7 @@ steps:
   - order-three
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfSn.lean
+  declaration: Arche.Lessons.Permutations.AutOfSn.orderThreeCompareCounts
+  scope: Proves parts 1 to 3 and the remark on degrees up to 5 for Perm (Fin n), n at least 3, by the steps of the atom in order; part 3 is proved both for the class sizes themselves and in the cancelled form, with the value 40 for both classes in degree 6. Step order-three is primeOrderCycleType, arguing from Equiv.Perm.lcm_cycleType. Step one-class is repeatedCycleTypeClass. Step even is orderThreeMemAlternating, which multiplies the signs of the cycles through Equiv.Perm.sign_of_cycleType'. Step count is repeatedCycleTypeCard and singleCycleTypeCard, quoting Equiv.Perm.card_of_cycleType_mul_eq. Step quotient is classSizeQuotient. Step more-fixed-points is growFixedPoints. Step more-cycles, the core step, is growCycleCount with the exact factors 3k(3k-1)(3k-2) and 3(k+1), the bound (3k-1)(3k-2) at least 20, and the base value Q(2,0) = 1 inside orderThreeClassSizeComparison. Step cases is the split k = 2, k at least 3 in orderThreeClassSizeComparison. Step small-degrees is the block small, which forces k = 1 for n at most 5. No step is left out. The statement's declaration orderThreeClassSizes is now a projection of this one.

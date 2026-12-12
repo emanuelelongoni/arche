@@ -49,3 +49,11 @@ requires:
 - atom: grp.cosets.normal-subgroup-equivalences
   capability: apply
   reason: The coset product criterion gives well-definedness in the other direction.
+- atom: grp.cosets.coset-partitions
+  capability: apply
+  reason: The left cosets form the partition to which compatibility is applied.
+- atom: grp.cosets.compatible-partition
+  capability: read
+  reason: Well-definedness is recognised as compatibility of that partition.
+prerequisite_assessment:
+  assessor: Fable

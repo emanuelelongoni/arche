@@ -8,3 +8,12 @@ source:
   first: 122
   last: 126
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The blocks are the left cosets of the subgroup.
+- atom: grp.order.partition
+  capability: read
+  reason: The conclusion is that the left cosets form a partition.
+prerequisite_assessment:
+  assessor: Fable

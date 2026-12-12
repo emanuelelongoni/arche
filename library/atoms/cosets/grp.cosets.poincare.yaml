@@ -25,3 +25,9 @@ relations:
 - relation: illuminates
   target: grp.order.finite-index-sublattice
   reason: It is the statement that the subgroups of finite index are closed under meets of two.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The inequality is between indices.
+prerequisite_assessment:
+  assessor: Fable

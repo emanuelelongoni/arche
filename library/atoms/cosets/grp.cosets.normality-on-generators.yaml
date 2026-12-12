@@ -24,3 +24,18 @@ relations:
   target: grp.cosets.conjugation-respects-meets-and-joins
   reason: Proof A turns the condition on the generators of N into an inclusion of subgroups by g⟨S⟩g^{-1}
     = ⟨g S g^{-1}⟩.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement is a test for normality.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: N and G are given by generating sets S and T.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: One sufficient condition is that the elements of T have finite order.
+- atom: grp.cosets.index
+  capability: read
+  reason: One sufficient condition is that N has finite index.
+prerequisite_assessment:
+  assessor: Fable

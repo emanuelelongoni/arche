@@ -27,3 +27,18 @@ relations:
   reason: When N ≤ L and M are normal, M permutes with N and the products NM and N(M ∩ L) are joins, so
     the identity between joins for permuting subgroups becomes the modular law in the lattice of normal
     subgroups.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: N, M and L are normal subgroups.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The identity is between products of subsets.
+- atom: grp.foundations.lattice
+  capability: read
+  reason: The identity is read as the modular law in a lattice, with meets and joins.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: read
+  reason: Supplies the lattice of normal subgroups, with intersection as meet and product as join.
+prerequisite_assessment:
+  assessor: Fable

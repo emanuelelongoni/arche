@@ -13,7 +13,15 @@ requires:
 - atom: grp.cosets.centre
   capability: read
   reason: Provides the terminology used in the assertion.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The centre and its subgroups are asserted to be normal.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The centre is asserted abelian, and compared with G for abelian G.
 relations:
 - relation: illuminates
   target: grp.cosets.centre
   reason: Isolates the mathematical assertion accompanying the definition.
+prerequisite_assessment:
+  assessor: Fable

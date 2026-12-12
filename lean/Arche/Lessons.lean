@@ -129,6 +129,7 @@ import Arche.Lessons.Permutations.HomomorphicImages
 import Arche.Lessons.Permutations.Conjugacy
 import Arche.Lessons.Permutations.Cycles
 import Arche.Lessons.Permutations.OrderAndCycleType
+import Arche.Lessons.Permutations.SmallIndexInS4
 import Arche.Lessons.Permutations.SymmetricNormal
 import Arche.Lessons.Products.ChineseRemainder
 import Arche.Lessons.Products.ComplementsAndSplitting

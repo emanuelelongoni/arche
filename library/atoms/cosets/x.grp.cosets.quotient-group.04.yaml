@@ -18,3 +18,15 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Each claim relates G, N and G/N.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (a) and (b) are about abelian groups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (c) is about cyclic groups.
+prerequisite_assessment:
+  assessor: Fable

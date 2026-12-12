@@ -29,3 +29,15 @@ annotations:
     whose index is the product.'
   related_uses:
   - '[[grp.cosets.eg-s4-dihedral-meets-others]]; Hall subgroups of coprime index in [[grp.solvable.hall-existence]].'
+requires:
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Intersections and sums of the subgroups nZ are given by lcm and gcd.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The indices in (b) are quotients of orders.
+- atom: grp.cosets.coprime-indices
+  capability: apply
+  reason: Coprime indices 3 and 5 give index 15 for the intersection and G = HK.
+prerequisite_assessment:
+  assessor: Fable

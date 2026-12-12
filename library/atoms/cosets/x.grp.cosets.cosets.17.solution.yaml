@@ -43,3 +43,12 @@ annotations:
   related_uses:
   - 'Exercise 18 explains the count $|\lbrace g : gH = Hg \rbrace / H|$ in general. [[grp.cosets.eg-cosets-in-d4]]
     is the case $n = 4$. The dihedral groups are listed in [[grp.zoo.dn]].'
+requires:
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: Conjugating r^k by s gives r^{-k}.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: A left coset that is a right coset must be the right coset of its own representative.
+prerequisite_assessment:
+  assessor: Fable

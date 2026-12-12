@@ -14,3 +14,15 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The index of K ∩ H in K is asked for.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: Part (a) is set in Z.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (b) is set in Z x Z.
+prerequisite_assessment:
+  assessor: Fable

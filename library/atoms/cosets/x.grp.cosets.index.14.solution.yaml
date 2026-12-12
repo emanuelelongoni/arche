@@ -29,3 +29,9 @@ annotations:
   related_uses:
   - The same check that a rule on cosets does not depend on the representative is the heart of [[grp.cosets.coset-multiplication-well-defined]]
     and of [[grp.order.well-defined-map]]. The map $f$ is the one whose fibres Proof A counts.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Coset equality is turned into membership twice.
+prerequisite_assessment:
+  assessor: Fable

@@ -17,3 +17,15 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: The claims are about conjugates of subgroups and of their product.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: HK is the product set of two subgroups.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: H and K are given by generators.
+prerequisite_assessment:
+  assessor: Fable

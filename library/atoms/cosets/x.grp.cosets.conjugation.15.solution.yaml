@@ -36,3 +36,18 @@ annotations:
   related_uses:
   - This is [[grp.cosets.class-size-is-index]], and the orbit–stabiliser theorem [[grp.actions.orbit-stabiliser]]
     for the action by conjugation. Summed over the classes it gives the class equation [[grp.actions.class-equation]].
+requires:
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: 'Part 6: conjugating by h^{-1} and then comparing.'
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: h^{-1} g in C is the same as gC = hC.
+- atom: grp.cosets.index
+  capability: read
+  reason: The class is counted by the index of C.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index of C is |G|/|C|, which divides |G|.
+prerequisite_assessment:
+  assessor: Fable

@@ -13,3 +13,15 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients are to be identified.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The group is a product of Z/4 and Z/2.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group is a direct product.
+prerequisite_assessment:
+  assessor: Fable

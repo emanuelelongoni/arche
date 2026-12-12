@@ -37,3 +37,15 @@ annotations:
   - '[[grp.cosets.eg-matrices-of-fixed-determinant]] is a fibre of the determinant; the solutions of a
     system of linear equations form a translate of the solutions of the homogeneous system; the general
     statement is part of [[grp.homs.first-isomorphism]].'
+requires:
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: In an abelian group (xy)^n = x^n y^n.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The one-step test shows A[n] is a subgroup.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Membership of x_0^{-1} x in A[n] is membership of x in the coset x_0 A[n].
+prerequisite_assessment:
+  assessor: Fable

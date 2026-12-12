@@ -14,3 +14,15 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: N and M are normal.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: N and M are abelian and G is not.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: G = NM.
+prerequisite_assessment:
+  assessor: Fable

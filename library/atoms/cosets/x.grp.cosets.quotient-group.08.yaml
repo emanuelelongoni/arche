@@ -17,3 +17,12 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (b) and (c) assume N normal.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) is about the order of g.
+prerequisite_assessment:
+  assessor: Fable

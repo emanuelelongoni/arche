@@ -25,3 +25,15 @@ annotations:
     that [[grp.cosets.false-conjugate-in-subgroup]] makes for elements.
   related_uses:
   - '[[grp.cosets.false-normality-transitive]], whose "Where the argument fails" is the same gap; [[grp.cosets.false-conjugate-in-subgroup]].'
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The example in which step (5) fails.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conditions 2 and 5 justify steps (2) and (4).
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Conjugate elements have the same order, so step (3) is true.
+prerequisite_assessment:
+  assessor: Fable

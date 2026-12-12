@@ -34,3 +34,15 @@ annotations:
   related_uses:
   - The induction is the one in [[grp.cosets.poincare-several-subgroups.proof-induct-on-the-number]];
     for three subgroups that do not permute, divisibility statements also fail in [[grp.cosets.false-pairwise-products-give-three-subgroup-divisibility]].
+requires:
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: 'Part 3: a product of normal subgroups is a normal subgroup.'
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Associativity of set products.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: '|PN_m| |P ∩ N_m| = |P||N_m|.'
+prerequisite_assessment:
+  assessor: Fable

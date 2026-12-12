@@ -34,3 +34,12 @@ annotations:
   - $N$ is the normaliser of $H$ ([[grp.cosets.normaliser]]); $N = G$ exactly when $H$ is normal ([[grp.cosets.normal-subgroup]]).
     When $H$ is finite, $|N/H|$ is also the number of cosets $gH$ fixed by every element of $H$ acting
     on $G/H$ by left multiplication, a count used in [[grp.sylow.counting]].
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: A left coset gH equal to a right coset must equal Hg.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Rules 4 and 5 and associativity of set products.
+prerequisite_assessment:
+  assessor: Fable

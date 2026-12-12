@@ -33,3 +33,15 @@ annotations:
   related_uses:
   - The subgroups found are the normal subgroups ([[grp.cosets.normal-subgroup]]); observation 3 is [[grp.cosets.index-two-normal]];
     the same test for one reflection subgroup in every $D_n$ is Exercise 17.
+requires:
+- atom: grp.cosets.left-right-bijection
+  capability: apply
+  reason: A subgroup with two left cosets has two right cosets, so the cosets agree.
+- atom: grp.cosets.eg-cosets-in-s3
+  capability: apply
+  reason: The table there shows the subgroups of order 2 fail.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The list of the ten subgroups of D_4 and the relation s r = r^3 s.
+prerequisite_assessment:
+  assessor: Fable

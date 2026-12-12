@@ -28,3 +28,12 @@ annotations:
   related_uses:
   - The same bookkeeping along a chain of subgroups is used in [[grp.cosets.poincare]] and in the counting
     of [[grp.sylow.counting]].
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law, statement 1, relates the three indices.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The values in (d) occur for subgroups dZ of Z.
+prerequisite_assessment:
+  assessor: Fable

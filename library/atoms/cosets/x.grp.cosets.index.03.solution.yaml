@@ -35,3 +35,15 @@ annotations:
   related_uses:
   - Part (c) is the place where cardinal arithmetic differs from the arithmetic of positive integers;
     the same failure of cancellation appears in [[grp.products.cancellation]] and in [[grp.foundations.false-not-isomorphic-to-proper-subgroup]].
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Statements 1 and 3 of the tower law, for (a), (c) and (d).
+- atom: grp.cosets.eg-familiar-indices
+  capability: apply
+  reason: The index of nZ in Z is n.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness for (c) is Z x Z.
+prerequisite_assessment:
+  assessor: Fable

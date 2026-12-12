@@ -17,3 +17,18 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.tower
+  capability: read
+  reason: The bound is on the length of a strict tower.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part (b) bounds the number of generators.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) uses a product of k copies of C_2.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors in (c) are cyclic of order 2.
+prerequisite_assessment:
+  assessor: Fable

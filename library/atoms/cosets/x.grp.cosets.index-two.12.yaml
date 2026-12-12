@@ -14,3 +14,18 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Subgroups of index 2 are the subject.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_n is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The groups are A_5 and A_n.
+prerequisite_assessment:
+  assessor: Fable

@@ -18,3 +18,15 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Every claim is about normality.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) assumes N abelian.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts (b) and (d) assume N cyclic.
+prerequisite_assessment:
+  assessor: Fable

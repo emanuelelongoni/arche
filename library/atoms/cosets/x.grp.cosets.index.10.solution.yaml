@@ -28,3 +28,12 @@ annotations:
     a stronger statement than (b) proved by another argument. The examples $\mathbb{Q}$ and $\mathbb{Q}/\mathbb{Z}$
     are in [[grp.zoo.q-and-q-mod-z]]; the circle group [[grp.zoo.circle]] is a further example, since
     every complex number of absolute value $1$ has an $m$-th root of absolute value $1$.
+requires:
+- atom: grp.cosets.power-lands-in-finite-index
+  capability: apply
+  reason: The n!-th power of any element lies in a subgroup of index n.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: Q/Z is one of the two further groups named.
+prerequisite_assessment:
+  assessor: Fable

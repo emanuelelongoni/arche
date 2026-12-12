@@ -28,3 +28,12 @@ annotations:
     ([[grp.cosets.index-two-normal]]), it follows that $A_4$ has no subgroup of order $6$ at all, which
     is [[grp.permutations.a4-no-subgroup-of-order-6]]. The same method gives the normal subgroups of $S_4$
     in [[grp.cosets.eg-normal-subgroups-of-s4]].
+requires:
+- atom: grp.cosets.normal-union-of-classes
+  capability: apply
+  reason: A normal subgroup is a union of classes containing e.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of a subgroup divides 12.
+prerequisite_assessment:
+  assessor: Fable

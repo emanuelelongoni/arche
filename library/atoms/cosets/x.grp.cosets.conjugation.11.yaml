@@ -20,3 +20,12 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: K is the conjugate g H g^{-1}.
+- atom: grp.cosets.index
+  capability: read
+  reason: The indices of H and K are compared.
+prerequisite_assessment:
+  assessor: Fable

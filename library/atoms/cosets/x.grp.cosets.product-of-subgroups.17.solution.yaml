@@ -33,3 +33,12 @@ annotations:
     with a proof that injects the cosets of $H \cap K$ into pairs of cosets ([[grp.cosets.poincare]]).
     In $S_4$, a subgroup of order $8$ (index $3$) and $A_4$ (index $2$) are an instance: they meet in
     $V_4$, of index $6$, as in Exercise 12.'
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law through H and through K.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: '|HK| = |H||K|/|H ∩ K| bounds the index of the intersection.'
+prerequisite_assessment:
+  assessor: Fable

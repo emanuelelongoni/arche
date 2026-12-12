@@ -42,3 +42,15 @@ annotations:
     is not an order for which the converse of Lagrange''s theorem holds; the data sheet is [[grp.zoo.sl2-f3]].
     Part (a) shows that the hypothesis of [[grp.actions.smallest-prime-index]] cannot be dropped: $3$
     is not the smallest prime dividing $12$, and this subgroup of index $3$ is not normal.'
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The example for (a) is in D_6.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The example for (c) is SL_2(F_3).
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: A subgroup of index 2 contains every element of odd order and every square.
+prerequisite_assessment:
+  assessor: Fable

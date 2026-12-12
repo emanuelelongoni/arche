@@ -20,3 +20,15 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: N and M are normal.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Line F uses NM = MN.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Line E speaks of a cyclic subgroup.
+prerequisite_assessment:
+  assessor: Fable

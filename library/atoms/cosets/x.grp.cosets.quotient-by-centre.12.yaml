@@ -14,3 +14,15 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The quotient by the centre is the subject.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: G/Z(G) is to be abelian, or a four-group.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (b) asks for a four-group.
+prerequisite_assessment:
+  assessor: Fable

@@ -33,3 +33,15 @@ annotations:
   - 'The same double count for a general action is [[grp.actions.orbit-counting]]: for $G$ acting on itself
     by conjugation, the number of points fixed by $y$ is $|C_G(y)|$, and the number of orbits is $k$.
     Dividing by $|G|^2$ gives the probability that two elements commute, bounded in [[grp.cosets.commuting-probability]].'
+requires:
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The order of a centraliser is |G| over the size of the class.
+- atom: grp.cosets.eg-classes-of-small-groups
+  capability: apply
+  reason: The numbers of classes of S_3 and A_4.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The classes of S_4 are the cycle types.
+prerequisite_assessment:
+  assessor: Fable

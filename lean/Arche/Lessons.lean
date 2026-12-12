@@ -144,6 +144,7 @@ import Arche.Lessons.Linear.ReflectionsGenerate
 import Arche.Lessons.Linear.RotationGroupsOfSolids
 import Arche.Lessons.Linear.SU2CoversSO3
 import Arche.Lessons.Linear.SingerCycle
+import Arche.Lessons.Linear.SolidModels
 import Arche.Lessons.Linear.SplitTorus
 import Arche.Lessons.Linear.SylowOfSL2
 import Arche.Lessons.Linear.SylowOfSL2ByOneInvolution
@@ -193,3 +194,6 @@ import Arche.Lessons.Products.SemidirectFamilies
 import Arche.Lessons.Products.SemidirectIsomorphismCriterion
 import Arche.Lessons.Products.SemidirectOrderTwelve
 import Arche.Lessons.Products.SemidirectProducts
+import Arche.Lessons.Zoo.CubeRotations
+import Arche.Lessons.Zoo.IcosahedronOrbit
+import Arche.Lessons.Zoo.TetrahedronRotations

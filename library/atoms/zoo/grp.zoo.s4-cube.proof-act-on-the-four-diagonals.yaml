@@ -21,7 +21,7 @@ body: |-
 
   *Step `homomorphism`: the action on the diagonals is a homomorphism $\theta : R \to S_4$.* Let $g \in R$. It sends a corner to a corner, because it permutes the coordinates and changes some signs. It is linear, so $g(-u) = -g(u)$: it sends the diagonal $\lbrace u, -u \rbrace$ to the diagonal $\lbrace gu, -gu \rbrace$. So for each $i$ there is exactly one index $\theta(g)(i)$ with $g(d_i) = d_{\theta(g)(i)}$. The map $\theta(g)$ is a permutation of $\lbrace 1,2,3,4 \rbrace$, with inverse $\theta(g^{-1})$. Since $(gh)(d_i) = g(h(d_i))$, we get $\theta(gh) = \theta(g)\theta(h)$.
 
-  *Step `injective` (the core step): only the identity maps every diagonal to itself.* Suppose $\theta(g) = e$. Then $g$ maps each pair $\lbrace u_i, -u_i \rbrace$ to itself, so for each $i$
+  *Step `injective` (the core step): only the identity maps every diagonal to itself.* Write $e$ for the identity permutation, and suppose $\theta(g) = e$. Then $g$ maps each pair $\lbrace u_i, -u_i \rbrace$ to itself, so for each $i$
 
   $$g u_i = \varepsilon_i u_i \qquad\text{with } \varepsilon_i \in \lbrace 1, -1 \rbrace .$$
 
@@ -78,3 +78,8 @@ requires:
   reason: It describes the 24 rotations as signed permutation matrices of determinant 1 and names the four diagonals.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Zoo/CubeRotations.lean
+  declaration: Arche.Lessons.Zoo.CubeRotations.actOnTheFourDiagonals
+  scope: >-
+    The theorem treats the four steps in order; R is Rot cube of SolidModels, and cubeStep there identifies it with the signed permutation matrices of determinant 1, the description quoted from grp.zoo.pair-diagonals-and-pairings. order: six and four count the possible first and second columns, countPairs multiplies them; remaining, orth, flipDet and completion show that the two candidates for the third column have opposite determinants and exactly one has determinant 1; readPair and pairBijective make the first two columns a bijection from the group onto the 24 pairs. homomorphism: corner, corners, distinct, vertices, labels, moves and recording build θ on the four antipodal pairs. injective (the core step): fixesDiagonals follows the prose, with the four signs, the relation u₂ + u₃ + u₄ = u₁ (combination), equal coefficients from the determinant 4, agreement with a scalar matrix on a basis (agree), and -1 excluded by its determinant. surjective: Nat.bijective_iff_injective_and_card compares the two sets of 24 elements. The second count by orbit and stabiliser, given in the prose as a check, is not formalised.

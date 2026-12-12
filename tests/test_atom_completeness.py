@@ -240,11 +240,13 @@ def audit_ledger(outcome, unit="test.unit", unchecked=3):
 def test_audit_unit_outcome_must_match_the_atoms(archive):
     write_json("migration/lessons/test.json", {"frontmatter": {"id": "lesson.test"}, "units": ["test.unit"]})
     write_json("migration/crosswalk.json", {"test.unit": ["test.proposition"]})
-    reason = {"outcome": "not-machine-checkable", "reason": "A definition that asserts nothing."}
-    replay = {"outcome": "replayed", "replay": "library/evidence/replays/test.json", "cases": "S_3 with k = 5."}
+    reason = {"outcome": "not-machine-checkable", "assessor": "Astra", "reason": "A definition that asserts nothing."}
+    replay = {"outcome": "replayed", "assessor": "Astra", "replay": "library/evidence/replays/test.json", "cases": "S_3 with k = 5."}
 
     for outcome, message in [
-        ({"outcome": "not-machine-checkable"}, "test.unit: test.proposition is not machine-checkable without a reason"),
+        ({"outcome": "not-machine-checkable", "assessor": "Astra"},
+         "test.unit: test.proposition is not machine-checkable without a reason"),
+        ({"outcome": "not-machine-checkable", "reason": "A definition."}, "test.unit: test.proposition has no assessor"),
         (replay, "test.unit: no replay record library/evidence/replays/test.json names test.proposition"),
         (dict(replay, cases=""), "test.unit: test.proposition is replayed without its finite cases"),
         ({"outcome": "certified"}, "test.unit: test.proposition has no certified evidence assessment"),
@@ -271,7 +273,7 @@ def test_report_counts_audit_units_without_an_outcome(archive, capsys):
     write_json("migration/lessons/test.json", {"frontmatter": {"id": "lesson.test"}, "units": ["test.unit"]})
     write_json("migration/crosswalk.json", {"test.unit": ["test.proposition"]})
     write_json("evidence/audit-units.json", audit_ledger(
-        {"outcome": "not-machine-checkable", "reason": "A definition that asserts nothing."}))
+        {"outcome": "not-machine-checkable", "assessor": "Astra", "reason": "A definition that asserts nothing."}))
 
     validate_atoms.check(report=True)
 

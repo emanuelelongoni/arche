@@ -65,6 +65,8 @@ def audit_units(catalog, crosswalk):
             if outcome not in AUDIT_OUTCOMES:
                 raise ValueError(f"{unit}: {key} has the unknown outcome {outcome}")
             row[outcome] += 1
+            if outcome != "certified" and not entry.get("assessor"):
+                raise ValueError(f"{unit}: {key} has no assessor")
             if outcome == "not-machine-checkable" and not entry.get("reason"):
                 raise ValueError(f"{unit}: {key} is not machine-checkable without a reason")
             if outcome == "certified" and catalog[key].get("evidence_assessment", {}).get("value") != "certified":

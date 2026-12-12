@@ -46,7 +46,7 @@ body: |-
 
   The centre of $S_6$ is trivial ([[grp.permutations.centre-of-sn]]), so $\sigma \mapsto c_\sigma$ is an isomorphism from $S_6$ onto $\mathrm{Inn}(S_6)$ (part 3 of [[grp.homs.inner-automorphisms]]), and $|\mathrm{Inn}(S_6)| = 720$ ([[grp.permutations.order-of-sn]]). So $|\mathrm{Aut}(S_6)| = 2 \cdot 720 = 1440$, and the quotient $\mathrm{Out}(S_6)$ has order $2$. $\blacksquare$
 
-  *Where degree 6 enters.* Twice, through coincidences special to this degree. The existence in Step 1 needs a subgroup of index $n$ that is not a point stabiliser. The freedom in Step 3 needs a second class of elements of order $2$ with as many elements as the class of transpositions. For $n \ne 6$ there is neither ([[grp.permutations.aut-of-sn]]). The hypothesis that $\varphi$ is not inner is used in Steps 3 and 4, each time to exclude the possibility that a class of short cycles is preserved.
+  *Where degree 6 enters.* Twice, through coincidences special to this degree. The existence in Step 1 needs a subgroup of index $n$ that is not a point stabiliser; for $n \ne 6$ there is none, because every automorphism of $S_n$ is inner ([[grp.permutations.aut-of-sn]]) and the argument of Step 1 would produce one that is not. The freedom in Step 3 needs a second class of elements of order $2$ with as many elements as the class of transpositions; for $n \ne 6$ there is none (part 3 of [[grp.permutations.involution-class-sizes]]). The hypothesis that $\varphi$ is not inner is used in Steps 3 and 4, each time to exclude the possibility that a class of short cycles is preserved.
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 793
@@ -156,3 +156,7 @@ steps:
   - composite
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfS6.lean
+  declaration: Arche.Lessons.Permutations.AutOfS6.indexTwoByComposing
+  scope: 'Proves parts 1 to 3 for Perm (Fin 6) by the steps of the atom in order; Mathlib leaves fixed points out of the cycle type. Step existence is outerFromTransitive, from transitiveByFiveCycles and the coset automorphism of faithfulCosetAction (cosetImage). Step classes is cycleTypeS6Cases, classCounts, sameOrderRow and classAt, with the list of the eleven orders. Step order-two, the core step, is involutionImages: the class of 45 elements is excluded by its size, and the class of transpositions by innerOfSwapImage and AutOfSn.preservingTranspositionsIsInner. Step order-three is threeImages, through the symmetric group case of AutPreservingThreeCycles.overlapInTwoPoints. Step other-orders is alternatingImage (the alternating group is mapped onto itself), remainingFixed (orders 1, 5, and 4 by parity) and sixImages (order 6 by cubes); tableImages assembles the images of the eleven classes. Step composite is compositeInner. Step index-two is twoCosets, with the inverse of an automorphism that is not inner, the kernel of conjugation and the trivial centre: index 2, the isomorphism with S_6, order 1440 and a quotient of order 2. No step is left out. The statement''s earlier certificate outerAutomorphismOfS6 remains in the file and is not used here.'

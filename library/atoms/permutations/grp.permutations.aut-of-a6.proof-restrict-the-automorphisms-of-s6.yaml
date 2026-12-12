@@ -21,7 +21,7 @@ body: |-
 
   Let $\psi \in \mathrm{Aut}(A_6)$. It carries each conjugacy class of $A_6$ onto a conjugacy class of $A_6$ and preserves the order of elements ([[grp.homs.automorphisms-permute-classes]], applied to the group $A_6$). So it permutes the two classes $D_1, D_2$: either $\psi(D_1) = D_1$ and $\psi(D_2) = D_2$, or $\psi(D_1) = D_2$ and $\psi(D_2) = D_1$.
 
-  In the degrees $n \ne 6$ the corresponding count leaves only the first possibility ([[grp.permutations.aut-of-an]]). Here the two classes have the same size, both possibilities remain, and the proof must deal with each.
+  In the degrees $n \ge 4$ other than $6$, every automorphism of $A_n$ preserves the set of $3$-cycles ([[grp.permutations.aut-of-an]]): for $n = 4$ and $5$ because the $3$-cycles are the elements of order $3$, and for $n \ge 7$ because the comparison of class sizes leaves only the first possibility. Here the two classes have the same size, both possibilities remain, and the proof must deal with each.
 
   **Step 4 (part 1: $\rho$ is onto).** Let $\psi \in \mathrm{Aut}(A_6)$, and use the two cases of Step 3.
 
@@ -121,3 +121,7 @@ steps:
   - onto
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfS6.lean
+  declaration: Arche.Lessons.Permutations.AutOfS6.restrictTheAutomorphismsOfS6
+  scope: 'Proves parts 1 to 3 for alternatingGroup (Fin 6) by the steps of the atom in order, without the enumeration of the images of two generators that the statement''s earlier certificate uses. Step restriction is alternatingImage, restrictionAction and restrictToA6, through the uniqueness of the subgroup of index 2. Step injective is restrictToA6Injective, through the trivial centraliser. Step two-classes, the core step, is orderThreeSix, unsplitSix, AutOfSn.transportClass and twoClasses; the quoted splitting criterion is proved for the two types of degree 6 in unsplitSix from Mathlib''s centralizer_le_alternating_iff, by correcting an odd conjugating permutation with an odd centralising one. Step onto is preservingCase, through the alternating group case of AutPreservingThreeCycles.overlapInTwoPoints, and ontoByComposition, which composes with the restriction of an automorphism of S_6 that is not inner and uses its exchange of the two classes (threeImages). Step orders is restrictionOrders: 1440 automorphisms, the conjugations by S_6 of index 2 with 720 elements, r injective, and the inner automorphisms of index 4 by the multiplicativity of the index. Step outside is outsideByClasses with classSizesInSix, both sets having 40 elements. No step is left out.'

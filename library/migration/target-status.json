@@ -550,10 +550,16 @@
     ]
   },
   "grp.pgroups.order-16-list": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.pgroups.yaml",
-    "description": "there are fourteen groups of order 16: five abelian, and nine non-abelian: D_8, Q_16, SD_16, M_16, C_4 x| C_4, (C_4 x C_2) x| C_2, C_2 x D_4, C_2 x Q_8, C_4 o D_4. Completeness is proved in outline, with each case reduced to results of this cluster"
+    "description": "there are fourteen groups of order 16: five abelian, and nine non-abelian: D_8, Q_16, SD_16, M_16, C_4 x| C_4, (C_4 x C_2) x| C_2, C_2 x D_4, C_2 x Q_8, C_4 o D_4. Completeness is proved in outline, with each case reduced to results of this cluster",
+    "successors": [
+      "grp.pgroups.order-16-list",
+      "grp.pgroups.order-16-list.proof-by-largest-element-order",
+      "grp.pgroups.order-16-without-element-of-order-8",
+      "grp.pgroups.order-16-without-element-of-order-8.proof-act-on-an-abelian-subgroup-of-index-2"
+    ]
   },
   "grp.pgroups.false-same-order-same-centre-quotient": {
     "state": "resolved",
@@ -574,10 +580,14 @@
     ]
   },
   "grp.pgroups.order-16-invariants": {
-    "state": "planned",
-    "incoming_atoms": 6,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.pgroups.yaml",
-    "description": "the nine non-abelian groups are separated by (d(G), number of involutions, exponent): D_8 (2, 9, 8), Q_16 (2, 1, 8), SD_16 (2, 5, 8), M_16 (2, 3, 8), C_4 x| C_4 (2, 3, 4), (C_4 x C_2) x| C_2 (2, 7, 4), C_2 x D_4 (3, 11, 4), C_2 x Q_8 (3, 3, 4), C_4 o D_4 (3, 7, 4); the centre has order 2 for the first three and 4 for the rest"
+    "description": "the nine non-abelian groups are separated by (d(G), number of involutions, exponent): D_8 (2, 9, 8), Q_16 (2, 1, 8), SD_16 (2, 5, 8), M_16 (2, 3, 8), C_4 x| C_4 (2, 3, 4), (C_4 x C_2) x| C_2 (2, 7, 4), C_2 x D_4 (3, 11, 4), C_2 x Q_8 (3, 3, 4), C_4 o D_4 (3, 7, 4); the centre has order 2 for the first three and 4 for the rest",
+    "successors": [
+      "grp.pgroups.order-16-invariants",
+      "grp.pgroups.order-16-invariants.proof-compute-squares-and-centres"
+    ]
   },
   "grp.nilpotent.wielandt-derived-in-frattini": {
     "state": "resolved",

@@ -17,17 +17,17 @@ body: |-
 
   Then $H \cong M$.
 
-  *Proof of the claim.* Every element of $M$ is written in exactly one way as a normal form: $a^i b^j$; $a^i c^j d^k$; $u^{\varepsilon} r^i s^j$ (for the pair $(u^{\varepsilon}, r^i s^j)$, [[grp.zoo.d4]]); $u^{\varepsilon} A^i B^j$ with $0 \le i < 4$, $j \in \lbrace 0, 1 \rbrace$ (for the pair $(u^{\varepsilon}, A^i B^j)$; the eight products $A^i B^j$ are the eight elements of $Q_8$, [[grp.zoo.q8-generators]]); $w^k x^m y^n$. Define $f : M \to H$ by sending a normal form to the same expression in the chosen elements of $H$. The relations make the product rule of $M$ hold in $H$:
+  *Proof of the claim.* Every element of $M$ is written in exactly one way as a normal form: $a^i b^j$; $a^i c^j d^k$; $u^{\varepsilon} r^i s^j$ with $\varepsilon \in \lbrace 0, 1 \rbrace$ (for the pair $(u^{\varepsilon}, r^i s^j)$, [[grp.zoo.d4]]); $u^{\varepsilon} A^i B^j$ with $0 \le i < 4$, $j \in \lbrace 0, 1 \rbrace$ (for the pair $(u^{\varepsilon}, A^i B^j)$; the eight products $A^i B^j$ are the eight elements of $Q_8$, [[grp.zoo.q8-generators]]); $w^k x^m y^n$. Define $f : M \to H$ by sending a normal form to the same expression in the chosen elements of $H$. The relations make the product rule of $M$ hold in $H$:
 
   - (b): from $b a b^{-1} = a^{-1}$ we get $b^j a^k b^{-j} = a^{(-1)^j k}$, so $a^i b^j \cdot a^k b^l = a^i (b^j a^k b^{-j}) b^{j+l} = a^{i + (-1)^j k} b^{j+l}$, and exponents may be reduced modulo $4$ because $a^4 = b^4 = e$. The same computation with $r, s$ in place of $a, b$ and $s^2 = e$ gives the rule of $D_4$, and with $A, B$ and $B^2 = A^2$ the rule of $Q_8$; the central letter $u$ of order $2$ is collected in front.
   - (c): from $d a d^{-1} = ac$ with $c$ central of order $2$ we get $d a^{i'} d^{-1} = (ac)^{i'} = a^{i'} c^{i'}$, so $d^k a^{i'} = a^{i'} c^{k i'} d^k$ for $k \in \lbrace 0, 1 \rbrace$, and $a^i c^j d^k \cdot a^{i'} c^{j'} d^{k'} = a^{i+i'} c^{j + j' + k i'} d^{k + k'}$.
   - (e): from $yx = w^2 xy$ with $w$ central we get $y^n x^{m'} = w^{2nm'} x^{m'} y^n$ for $n, m' \in \lbrace 0, 1 \rbrace$, so $w^k x^m y^n \cdot w^{k'} x^{m'} y^{n'} = w^{k + k' + 2nm'} x^{m+m'} y^{n+n'}$.
 
-  So $f(g g') = f(g) f(g')$: $f$ is a homomorphism. Its image is a subgroup of $H$ containing the chosen generators, so $f$ is onto. As $\lvert M \rvert = \lvert H \rvert = 16$, a surjection $M \to H$ is a bijection, and $f$ is an isomorphism. $\square$
+  So $f(g g') = f(g) f(g')$: $f$ is a homomorphism. Its image is a subgroup of $H$ ([[grp.homs.kernel-image-subgroups]]) containing the chosen generators, so $f$ is onto. As $\lvert M \rvert = \lvert H \rvert = 16$, a surjection $M \to H$ is a bijection, and $f$ is an isomorphism. $\square$
 
   **Step 2: an abelian subgroup of index 2.** By [[grp.pgroups.order-p-fourth-abelian-subgroup]] with $p = 2$, $G$ has an abelian subgroup $A$ of order $8$. Its index is $2$, so $A$ is normal in $G$ ([[grp.cosets.index-two-normal]]). $A$ is not cyclic, because a generator would have order $8$. By [[grp.pgroups.abelian-order-p-cubed]], $A$ is isomorphic to $C_4 \times C_2$ or to $C_2^3$.
 
-  **Step 3 (the core step): one outside element, its action and its square.** Fix $t \in G \setminus A$. Since $A$ has index $2$, $G = A \cup tA$, and $t^2 \in A$ (the coset $t^2 A$ is the square of $tA$ in the group $G/A$ of order $2$). Put
+  **Step 3 (the core step): one outside element, its action and its square.** Fix $t \in G \setminus A$. Since $A$ has index $2$, $G = A \cup tA$, and $t^2 \in A$: otherwise $t^2$ would lie in the other coset $tA$, so $t^2 = tx$ with $x \in A$, giving $t = x \in A$. Put
   $$\tau(x) = t x t^{-1} \quad (x \in A), \qquad s = t^2 \in A .$$
   As $A$ is normal, $\tau$ is an automorphism of $A$ ([[grp.homs.conjugation-automorphism]]). We record four facts.
 
@@ -41,12 +41,12 @@ body: |-
 
   **Step 4: the case $A \cong C_2^3$.** Every element of $A$ is its own inverse. Let $F = \lbrace x \in A : \tau(x) = x \rbrace$.
 
-  *Choosing generators.* By fact 1 there is $e_3 \in A$ with $\tau(e_3) \ne e_3$. Put $e_1 = e_3 \tau(e_3)$. Then $e_1 \ne e$, and $\tau(e_1) = \tau(e_3) \tau^2(e_3) = \tau(e_3) e_3 = e_1$ by fact 2. The subgroup $V = \lbrace e, e_1, e_3, e_1 e_3 \rbrace$ has order $4$, and $e_1 e_3 = \tau(e_3)$. Its elements $e_3$ and $\tau(e_3)$ are not fixed by $\tau$ (they are exchanged), so $F \cap V = \lbrace e, e_1 \rbrace$. We now find a fixed element $e_2 \notin V$. Take any $y \in A \setminus V$.
+  *Choosing generators.* By fact 1 there is $e_3 \in A$ with $\tau(e_3) \ne e_3$. Put $e_1 = e_3 \tau(e_3)$. Then $e_1 \ne e$, and $\tau(e_1) = \tau(e_3) \tau^2(e_3) = \tau(e_3) e_3 = e_1$ by fact 2. Also $e_1 \ne e_3$, because $e_1$ is fixed by $\tau$ and $e_3$ is not. So $e_1$ and $e_3$ are two different commuting involutions, and $V = \lbrace e, e_1, e_3, e_1 e_3 \rbrace$ is a subgroup of order $4$; here $e_1 e_3 = \tau(e_3)$. Its elements $e_3$ and $\tau(e_3)$ are not fixed by $\tau$ (they are exchanged), so $F \cap V = \lbrace e, e_1 \rbrace$. We now find a fixed element $e_2 \notin V$. Take any $y \in A \setminus V$.
   - If $\tau(y) = y$, put $e_2 = y$.
   - If $\tau(y) \ne y$ and $y \tau(y) \ne e_1$, put $e_2 = y \tau(y)$. It is fixed (like $e_1$), it is not $e$ and not $e_1$, so it is not in $F \cap V$, hence not in $V$.
   - If $y \tau(y) = e_1$, put $e_2 = y e_3$. Then $\tau(y) = e_1 y$ and $\tau(e_3) = e_1 e_3$, so $\tau(e_2) = e_1 y e_1 e_3 = y e_3 = e_2$; and $e_2 \notin V$ because $y \notin V$.
 
-  So $A = V \cup e_2 V$: every element of $A$ is $e_1^{\alpha} e_2^{\beta} e_3^{\gamma}$ for unique $\alpha, \beta, \gamma \in \lbrace 0, 1 \rbrace$, and
+  Since $V$ has index $2$ in $A$ and $e_2 \notin V$, $A = V \cup e_2 V$ with the two cosets disjoint. An element lies in $V$ or in $e_2 V$, which fixes $\beta$, and is then one of the four different elements of that coset, which fixes $\alpha$ and $\gamma$. So every element of $A$ is $e_1^{\alpha} e_2^{\beta} e_3^{\gamma}$ for unique $\alpha, \beta, \gamma \in \lbrace 0, 1 \rbrace$, and
   $$\tau(e_1) = e_1, \qquad \tau(e_2) = e_2, \qquad \tau(e_3) = e_1 e_3 .$$
   Hence $\tau(e_1^{\alpha} e_2^{\beta} e_3^{\gamma}) = e_1^{\alpha + \gamma} e_2^{\beta} e_3^{\gamma}$, and $F = \lbrace e, e_1, e_2, e_1 e_2 \rbrace$.
 
@@ -61,7 +61,7 @@ body: |-
 
   **Step 5: the case $A \cong C_4 \times C_2$, the possible actions.** Choose $a \in A$ of order $4$ and $b \in A$ of order $2$ with $b \notin \langle a \rangle$, so that every element of $A$ is $a^i b^j$ for unique $i$ modulo $4$ and $j \in \lbrace 0, 1 \rbrace$. The elements of order $4$ are $a, a^3, ab, a^3 b$, and each has square $a^2$; the involutions are $a^2, b, a^2 b$.
 
-  An automorphism preserves orders, so $\tau(a)$ is one of $a, a^{-1}, ab, a^{-1} b$. Then $\tau(a^2) = \tau(a)^2 = a^2$, so the involution $\tau(b)$ is not $a^2$: it is $b$ or $a^2 b$. That is eight candidates. We compute $\tau^2(a)$ for each:
+  An automorphism preserves the order of each element ([[grp.homs.isomorphism-invariants]]), so $\tau(a)$ is one of $a, a^{-1}, ab, a^{-1} b$. Then $\tau(a^2) = \tau(a)^2 = a^2$, so the involution $\tau(b)$ is not $a^2$: it is $b$ or $a^2 b$. That is eight candidates. We compute $\tau^2(a)$ for each:
 
   | $\tau(a)$ | $\tau(b)$ | $\tau^2(a)$ | kept? |
   |---|---|---|---|
@@ -89,7 +89,7 @@ body: |-
   - $s = a^2$. Put $u = b$, $A = a$, $B = t$ (letters of the model): $u$ is central of order $2$ as before, $a^4 = e$, $t^2 = a^2$, $t a t^{-1} = a^{-1}$. By Step 1, $G \cong C_2 \times Q_8$.
   - $s = b$. The elements $a$ and $t$ satisfy $a^4 = e$, $t^4 = b^2 = e$, $t a t^{-1} = a^{-1}$, and they generate $a$, $t$ and $b = t^2$, hence $G$. By Step 1 with the letters $a, b$ of model (b) sent to $a, t$: $G \cong C_4 \rtimes C_4$.
 
-  *Form (II).* Here $\tau(a^i b^j) = a^{i + 2j} b^j$, which equals $a^i b^j$ exactly when $j = 0$. By fact 3, $s \in \langle a \rangle$. If $s$ were $a$ or $a^3$, then $t^2$ would have order $4$ and $t$ order $8$, which the hypothesis excludes. If $s = a^2$, replace $t$ by $tb$: by fact 4 the new square is $s\, \tau(b)\, b = a^2 \cdot a^2 b \cdot b = e$. So we may assume $s = e$. Put $w = a$, $x = b$, $y = t$: $w^4 = x^2 = y^2 = e$; $w$ commutes with $b$ and with $t$ (as $\tau(a) = a$); and $yx = tb = \tau(b) t = a^2 b t = w^2 xy$. They generate $G$. By Step 1, $G \cong C_4 \circ D_4$.
+  *Form (II).* Here $\tau(a^i b^j) = a^{i + 2j} b^j$, which equals $a^i b^j$ exactly when $j = 0$. By fact 3, $s \in \langle a \rangle$. If $s$ were $a$ or $a^3$, then $t^4 = s^2 = a^2 \ne e$ and $t^8 = a^4 = e$, so the order of $t$ would divide $8$ and not $4$: it would be $8$, which the hypothesis excludes. If $s = a^2$, replace $t$ by $tb$: by fact 4 the new square is $s\, \tau(b)\, b = a^2 \cdot a^2 b \cdot b = e$. So we may assume $s = e$. Put $w = a$, $x = b$, $y = t$: $w^4 = x^2 = y^2 = e$; $w$ commutes with $b$ and with $t$ (as $\tau(a) = a$); and $yx = tb = \tau(b) t = a^2 b t = w^2 xy$. They generate $G$. By Step 1, $G \cong C_4 \circ D_4$.
 
   *Form (III).* Here $\tau(a^i b^j) = a^i b^{i + j}$, which equals $a^i b^j$ exactly when $i$ is even. By fact 3, $s \in \lbrace e, a^2, b, a^2 b \rbrace$. By fact 4, replacing $t$ by $ta$ multiplies $s$ by $\tau(a) a = ab \cdot a = a^2 b$: this turns $a^2 b$ into $e$ and $a^2$ into $b$. So we may assume $s = e$ or $s = b$.
   - $s = e$. Put $c = b$, $d = t$, with $a$ as it is: $a^4 = c^2 = d^2 = e$, $c$ commutes with $a$ and with $d$ (as $\tau(b) = b$), and $d a d^{-1} = \tau(a) = ac$. By Step 1, $G \cong (C_4 \times C_2) \rtimes C_2$.
@@ -141,6 +141,8 @@ steps:
 references:
 - grp.cosets.index-two-normal
 - grp.homs.conjugation-automorphism
+- grp.homs.isomorphism-invariants
+- grp.homs.kernel-image-subgroups
 - grp.pgroups.abelian-order-p-cubed
 - grp.pgroups.cyclic-maximal-subgroup
 - grp.pgroups.order-16-invariants
@@ -166,6 +168,12 @@ requires:
 - atom: grp.homs.conjugation-automorphism
   capability: apply
   reason: Conjugation by t restricted to the normal subgroup A is an automorphism, so it preserves orders and products in Steps 4 and 5.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An automorphism preserves the order of each element, which limits the images of a and b in Step 5.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image of the map on normal forms is a subgroup, so it is everything once it contains generators (Step 1).
 - atom: grp.zoo.d4
   capability: apply
   reason: Supplies the normal form r^i s^j and product rule of the factor D_4 used in Step 1.
@@ -174,3 +182,7 @@ requires:
   reason: Supplies that the eight elements of Q_8 are the products A^i B^j and the relations of A and B, used in Step 1.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/PGroups/Order16WithoutElementOfOrder8.lean
+  declaration: Arche.Lessons.PGroups.Order16WithoutElementOfOrder8.actOnAbelianSubgroup
+  scope: 'All seven steps, with no hypothesis beyond those of the statement. recognition: collect and normalMap evaluate normal forms and prove multiplicativity from the listed relations; recognizeBy4, recognizeShear, recognizeTimesD, recognizeTimesQ and recognizeCentral get surjectivity from generation and bijectivity from the order 16 (lemma onto). abelian-subgroup: the two inherited atoms have no certificate of their own, so what the step needs is proved in the file. orderFourthAbelian (for grp.pgroups.order-p-fourth-abelian-subgroup, order 16 only) takes a normal subgroup of order 4 from Mathlib, bounds the index of its centraliser (centralizerIndex) and proves commutativity by a cyclic central quotient; abelianEight with basis42 (for grp.pgroups.abelian-order-p-cubed, the non-cyclic case of order 8 only) splits off an element of order 4. outside-element: outsideElement and Outside.moves, Outside.twice, Outside.fixes, Outside.squareFormula, Outside.replace are the four facts and the change of t. elementary-abelian-case: elementaryBasis makes the three choices of e_2, then elementaryCase, elementaryD and elementaryC treat the two squares. actions-on-c4-c2: Basis42.words, Basis42.changeA, Basis42.changeB and actions42 examine the eight candidates and make the two changes of generators. squares-on-c4-c2: squares42 with formI, formII, formIII (and inversionB, centralCase, shearCase, reversedCase) reduce the square and apply recognition in the six final cases. exactly-one: exactlyOne, from the certificate of grp.pgroups.order-16-invariants. In the recognition of model (b) the exponent of b is split into a power of the central element b^2 and a binary exponent, and Mathlib''s normal forms of D_4 and Q_8 are translated into those of the prose; these are changes of coordinates inside the same argument.'

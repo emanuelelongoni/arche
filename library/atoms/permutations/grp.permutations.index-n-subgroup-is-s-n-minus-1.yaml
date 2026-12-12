@@ -1,0 +1,48 @@
+id: grp.permutations.index-n-subgroup-is-s-n-minus-1
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (a subgroup of index $n$ in $S_n$ gives an automorphism of $S_n$).** Let $n \ge 1$, let $H$ be a subgroup of $S_n$ of index $n$, and let $X$ be the set of the $n$ left cosets of $H$ in $S_n$.
+
+  1. The action of $S_n$ on $X$ by left multiplication, $g \cdot xH = gxH$, is an isomorphism $\theta \colon S_n \to \mathrm{Sym}(X)$.
+  2. Choose a bijection $b \colon X \to \lbrace 1, \dots, n \rbrace$, that is, number the cosets. Then $\alpha(g) = b \circ \theta(g) \circ b^{-1}$ defines an automorphism $\alpha$ of $S_n$, and $\alpha(H)$ is the stabiliser in $S_n$ of the point $b(H)$, the number of the coset $H$ itself.
+  3. If $b'$ is another numbering and $\alpha'$ the automorphism it gives, then $\alpha' = c_\pi \circ \alpha$, where $\pi = b' \circ b^{-1} \in S_n$ and $c_\pi$ is conjugation by $\pi$. So whether $\alpha$ is inner does not depend on the numbering.
+  4. $H$ is isomorphic to $S_{n-1}$ (for $n = 1$, to the trivial group).
+
+  The theorem does not say that $H$ is the stabiliser of a point. It is one exactly when $\alpha$ is inner ([[grp.permutations.index-n-subgroups]]), and in $S_6$ there are subgroups of index $6$ for which $\alpha$ is not inner ([[grp.permutations.transitive-s5-in-s6]]).
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 620
+  last: 620
+references:
+- grp.permutations.index-n-subgroups
+- grp.permutations.transitive-s5-in-s6
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The group is S_n, and the conclusion compares it with the symmetric group of the set of cosets.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that H has n left cosets.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The isomorphism of part 1 is the action by left multiplication on the cosets of H.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part 2 produces an automorphism of S_n.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: Part 3 compares two numberings by a conjugation.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Part 2 says that the image of H is the stabiliser of a point.
+relations:
+- relation: specialises
+  target: grp.actions.coset-action
+  reason: It is the action on the cosets of a subgroup, for a subgroup of index n in S_n, where the action turns out to be an isomorphism onto the full symmetric group of the cosets.
+- relation: contrasts-with
+  target: grp.permutations.small-index-in-sn
+  reason: For n at least 5 a proper subgroup of index less than n is A_n, whose coset action has a large kernel; at index exactly n the coset action is faithful.
+prerequisite_assessment:
+  assessor: Fable

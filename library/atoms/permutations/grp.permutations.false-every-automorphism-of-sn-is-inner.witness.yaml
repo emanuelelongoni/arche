@@ -1,0 +1,33 @@
+id: grp.permutations.false-every-automorphism-of-sn-is-inner.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $n = 6$. Let $H \le S_6$ be the image of $S_5$ acting on its six subgroups of order $5$; it is a transitive subgroup of index $6$ ([[grp.permutations.transitive-s5-in-s6]]). The action of $S_6$ on the six cosets of $H$, with the cosets numbered, is an automorphism $\alpha$ of $S_6$ that carries $H$ onto the stabiliser of a point ([[grp.permutations.index-n-subgroup-is-s-n-minus-1]]). A conjugation carries a transitive subgroup to a transitive subgroup, so $\alpha$ is not inner. This is part 1 of [[grp.permutations.outer-automorphism-of-s6]].
+
+  $n = 6$ is the only failure: for $n \ne 6$ the claim is part 1 of [[grp.permutations.aut-of-sn]].
+
+  *Where the argument fails.* The class of transpositions in $S_n$ has $n(n-1)/2$ elements. The step "so its image is the class of transpositions" needs this to be the only class of elements of order $2$ of that size. In $S_6$ the products of three disjoint transpositions also form a class of $15$ elements ([[grp.permutations.involution-class-sizes]]), and $\alpha$ carries the transpositions to that class.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 797
+  last: 797
+refutes: grp.permutations.false-every-automorphism-of-sn-is-inner
+references:
+- grp.permutations.transitive-s5-in-s6
+- grp.permutations.index-n-subgroup-is-s-n-minus-1
+- grp.permutations.outer-automorphism-of-s6
+- grp.permutations.aut-of-sn
+- grp.permutations.involution-class-sizes
+requires:
+- atom: grp.permutations.outer-automorphism-of-s6
+  capability: apply
+  reason: Part 1 says that S_6 has an automorphism that is not inner, and part 2 that it carries transpositions to products of three disjoint transpositions.
+- atom: grp.permutations.aut-of-sn
+  capability: apply
+  reason: Shows that degree 6 is the only failure.
+- atom: grp.permutations.involution-class-sizes
+  capability: apply
+  reason: Gives the two classes of 15 elements of order 2 in S_6, where the tempting argument breaks.
+prerequisite_assessment:
+  assessor: Fable

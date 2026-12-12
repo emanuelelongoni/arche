@@ -1,0 +1,42 @@
+id: grp.permutations.transitive-s5-in-s6
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem ($S_5$ acting on its six subgroups of order 5).**
+
+  1. $S_5$ has exactly six subgroups of order $5$, and it permutes them transitively by conjugation, $g \cdot Q = g Q g^{-1}$.
+  2. Number the six subgroups by $1, \dots, 6$. The action then becomes a homomorphism $\Phi \colon S_5 \to S_6$, and $\Phi$ is injective.
+  3. The image $H = \Phi(S_5)$ is a subgroup of $S_6$ of order $120$ and index $6$, isomorphic to $S_5$, and it is transitive on $\lbrace 1, \dots, 6 \rbrace$. So $H$ fixes no point, and $H$ is not the stabiliser of a point.
+
+  The stabiliser of a point in $S_6$ is also a subgroup of index $6$ isomorphic to $S_5$. So $S_6$ contains two kinds of copy of $S_5$ of index $6$, one fixing a point and one transitive. They are not conjugate in $S_6$, because a conjugate of a subgroup that fixes a point fixes a point.
+
+  The cycle types of the permutations $\Phi(g)$ are worked out in [[grp.permutations.eg-s5-on-its-six-subgroups-of-order-5]].
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 790
+  last: 790
+references:
+- grp.permutations.eg-s5-on-its-six-subgroups-of-order-5
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The groups are S_5 and S_6.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The action is conjugation of subgroups.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Parts 1 and 3 say that two actions are transitive.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 3 gives the index of the image in S_6.
+relations:
+- relation: same-idea-as
+  target: grp.linear.s6-outer-automorphism-from-pgl2-f5
+  reason: Part 1 of that theorem finds a transitive subgroup of S_6 of index 6 isomorphic to S_5 as the fractional linear maps of the projective line over the field of 5 elements; here the six points are the six subgroups of order 5 of S_5.
+- relation: illuminates
+  target: grp.permutations.false-index-n-subgroup-fixes-a-point
+  reason: The image is a second subgroup of index 6 in S_6 that fixes no point, built without the projective line.
+prerequisite_assessment:
+  assessor: Fable

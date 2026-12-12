@@ -213,15 +213,13 @@
     ]
   },
   "grp.permutations.aut-of-an": {
-    "state": "planned",
+    "state": "resolved",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
     "description": "for n >= 4 with n != 6, every automorphism of A_n is conjugation by an element of S_n, so Aut(A_n) is isomorphic to S_n; Aut(A_3) has order 2 and Aut(A_6) has order 1440",
     "successors": [
-      "grp.permutations.aut-of-an"
-    ],
-    "residual": [
-      "Aut(A_6) has order 1440: for n = 6 the restriction map from S_6 to Aut(A_6) is injective and not onto. This belongs with the automorphism of S_6 that is not inner (grp.permutations.outer-automorphism-of-s6)."
+      "grp.permutations.aut-of-an",
+      "grp.permutations.aut-of-a6"
     ]
   },
   "grp.nilpotent.fitting-centralises-chief-factors": {
@@ -1207,10 +1205,13 @@
     ]
   },
   "grp.permutations.outer-automorphism-of-s6": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "an automorphism of S_6 that is not inner exchanges the transpositions with the triple transpositions, the 3-cycles with the double 3-cycles, and the 6-cycles with the elements of type 3,2,1; the inner automorphisms have index 2 in Aut(S_6), which has order 1440"
+    "description": "an automorphism of S_6 that is not inner exchanges the transpositions with the triple transpositions, the 3-cycles with the double 3-cycles, and the 6-cycles with the elements of type 3,2,1; the inner automorphisms have index 2 in Aut(S_6), which has order 1440",
+    "successors": [
+      "grp.permutations.outer-automorphism-of-s6"
+    ]
   },
   "grp.cosets.double-coset-size": {
     "state": "resolved",
@@ -1794,10 +1795,15 @@
     "description": "the k-fold iterated wreath product of C_p acts faithfully on p^k points and has order p^(1 + p + ... + p^(k-1)), the full power of p dividing (p^k)!"
   },
   "grp.permutations.index-n-subgroups": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "for n != 6 every subgroup of index n in S_n is the stabiliser of a point; S_6 has exactly 12 subgroups of index 6, forming two conjugacy classes of 6 exchanged by the automorphisms that are not inner"
+    "description": "for n != 6 every subgroup of index n in S_n is the stabiliser of a point; S_6 has exactly 12 subgroups of index 6, forming two conjugacy classes of 6 exchanged by the automorphisms that are not inner",
+    "successors": [
+      "grp.permutations.index-n-subgroups",
+      "grp.permutations.index-n-subgroup-is-s-n-minus-1",
+      "grp.permutations.automorphisms-preserving-point-stabilisers"
+    ]
   },
   "lesson.grp.sylow.forcing-a-normal-sylow": {
     "state": "source-document",
@@ -2111,6 +2117,21 @@
     "description": "if G is finite solvable and G has no non-trivial normal subgroup of order prime to p, then F(G) = O_p(G) and C_G(O_p(G)) <= O_p(G)",
     "successors": [
       "grp.nilpotent.p-core-self-centralising"
+    ]
+  },
+  "grp.permutations.outer-automorphism-of-s6.proof-s5-on-its-six-subgroups-of-order-5": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.permutations.transitive-s5-in-s6.proof-s5-on-its-six-subgroups-of-order-5",
+      "grp.permutations.outer-automorphism-of-s6.proof-index-two-by-composing"
+    ]
+  },
+  "grp.permutations.outer-automorphism-of-s6.proof-projective-line-over-five-elements": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.linear.s6-outer-automorphism-from-pgl2-f5.proof-a-transitive-s5-is-not-a-point-stabiliser"
     ]
   }
 }

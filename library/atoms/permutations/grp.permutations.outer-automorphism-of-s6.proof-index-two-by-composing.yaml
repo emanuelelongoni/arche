@@ -1,0 +1,134 @@
+id: grp.permutations.outer-automorphism-of-s6.proof-index-two-by-composing
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  *Idea.* A transitive subgroup of index $6$ gives an automorphism that carries it to a point stabiliser, which no conjugation does. For the rest, an automorphism permutes the classes of elements of a given order and preserves their sizes. If it carries transpositions to transpositions it is inner; otherwise it must carry them to the only other class of $15$ elements of order $2$. Two automorphisms of the second kind compose to one of the first kind.
+
+  Write $T_k$ for the class of products of $k$ disjoint transpositions ($k = 1, 2, 3$) and $D_k$ for the class of products of $k$ disjoint $3$-cycles ($k = 1, 2$). Write $c_\sigma$ for conjugation by $\sigma$.
+
+  *Part 1.* Let $H$ be a transitive subgroup of $S_6$ of index $6$ ([[grp.permutations.transitive-s5-in-s6]]). By part 2 of [[grp.permutations.index-n-subgroup-is-s-n-minus-1]] there is an automorphism $\alpha$ of $S_6$ such that $\alpha(H)$ is the stabiliser $P_j$ of a point $j$. Suppose $\alpha = c_\sigma$. Then $H = \sigma^{-1} P_j \sigma$ is the stabiliser of the point $\sigma^{-1}(j)$. But $H$ is transitive and fixes no point. So $\alpha$ is not inner.
+
+  *The classes of $S_6$.* The conjugacy classes are the sets of permutations of one cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), and the order of a permutation is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]). The eleven partitions of $6$ give:
+
+  | order | cycle types |
+  |---|---|
+  | $1$ | $1,1,1,1,1,1$ |
+  | $2$ | $2,1,1,1,1$ ($T_1$); $2,2,1,1$ ($T_2$); $2,2,2$ ($T_3$) |
+  | $3$ | $3,1,1,1$ ($D_1$); $3,3$ ($D_2$) |
+  | $4$ | $4,1,1$; $4,2$ |
+  | $5$ | $5,1$ |
+  | $6$ | $6$; $3,2,1$ |
+
+  By [[grp.permutations.involution-class-sizes]], $|T_1| = 15$, $|T_2| = 45$, $|T_3| = 15$. By [[grp.permutations.order-three-class-sizes]], $|D_1| = |D_2| = 40$. The other sizes in the statement are $6!/(4 \cdot 2!) = 90$, $6!/(4 \cdot 2) = 90$, $6!/5 = 144$, $6!/6 = 120$ and $6!/(3 \cdot 2) = 120$ ([[grp.permutations.count-by-cycle-type]]); they are not used in the argument.
+
+  *Part 2.* Let $\varphi$ be an automorphism that is not inner. By [[grp.homs.automorphisms-permute-classes]], $\varphi$ permutes the conjugacy classes, and it carries a class onto a class of the same size whose elements have the same order.
+
+  - *Order 2.* $\varphi(T_1)$ is a class of $15$ elements of order $2$, so it is $T_1$ or $T_3$. If $\varphi(T_1) = T_1$, then $\varphi$ carries transpositions to transpositions and is inner by [[grp.permutations.automorphisms-preserving-transpositions]]. So $\varphi(T_1) = T_3$. Now $\varphi$ permutes the three classes $T_1, T_2, T_3$. Since $|T_2| = 45$, $\varphi(T_2) = T_2$, and then $\varphi(T_3) = T_1$.
+  - *Order 3.* $\varphi$ permutes the two classes $D_1$ and $D_2$. If $\varphi(D_1) = D_1$, then $\varphi$ carries $3$-cycles to $3$-cycles and is inner by [[grp.permutations.automorphisms-preserving-three-cycles]], applied to $G = S_6$. So $\varphi(D_1) = D_2$ and $\varphi(D_2) = D_1$.
+  - *Orders 1 and 5.* There is one class of each order, and $\varphi$ carries it onto itself.
+  - *Order 4.* $\varphi(A_6)$ is a subgroup of index $2$ in $S_6$, so $\varphi(A_6) = A_6$ ([[grp.permutations.unique-subgroup-of-index-two]]). Hence $\varphi$ carries even permutations to even ones and odd to odd. A $4$-cycle is odd, and a permutation of type $4,2$ is even. So $\varphi$ carries each of these two classes onto itself.
+  - *Order 6.* $\varphi$ permutes the class of $6$-cycles and the class of type $3,2,1$. Let $x = (1\,2\,3\,4\,5\,6)$. Then $x^3 = (1\,4)(2\,5)(3\,6) \in T_3$, so $\varphi(x)^3 = \varphi(x^3) \in \varphi(T_3) = T_1$. The cube of a $6$-cycle is a conjugate of $x^3$ and lies in $T_3$; so $\varphi(x)$ is not a $6$-cycle, and it has type $3,2,1$. Therefore $\varphi$ exchanges the two classes.
+
+  *Part 3.* Let $\varphi$ and $\psi$ be automorphisms that are not inner. By part 2, $\psi(\varphi(T_1)) = \psi(T_3) = T_1$. So $\psi \circ \varphi$ carries transpositions to transpositions and is inner by [[grp.permutations.automorphisms-preserving-transpositions]].
+
+  The inner automorphisms form a subgroup $\mathrm{Inn}(S_6)$ of $\mathrm{Aut}(S_6)$ ([[grp.homs.inner-automorphisms]]). Fix $\varphi_0$ not inner, which exists by part 1. Its inverse is not inner either, because the inverse of an inner automorphism is inner. For any $\psi$ that is not inner, $\psi \circ \varphi_0^{-1}$ is a composite of two automorphisms that are not inner, so it is inner, and $\psi \in \mathrm{Inn}(S_6)\,\varphi_0$. So $\mathrm{Aut}(S_6)$ is the union of the two cosets $\mathrm{Inn}(S_6)$ and $\mathrm{Inn}(S_6)\,\varphi_0$, which are different because $\varphi_0$ is not inner. The index is $2$.
+
+  The centre of $S_6$ is trivial ([[grp.permutations.centre-of-sn]]), so $\sigma \mapsto c_\sigma$ is an isomorphism from $S_6$ onto $\mathrm{Inn}(S_6)$ (part 3 of [[grp.homs.inner-automorphisms]]), and $|\mathrm{Inn}(S_6)| = 720$ ([[grp.permutations.order-of-sn]]). So $|\mathrm{Aut}(S_6)| = 2 \cdot 720 = 1440$, and the quotient $\mathrm{Out}(S_6)$ has order $2$. $\blacksquare$
+
+  *Where degree 6 enters.* Twice, through the same coincidence. The existence in part 1 needs a subgroup of index $n$ that is not a point stabiliser, and the freedom in part 2 needs a second class of elements of order $2$ with as many elements as the class of transpositions; for $n \ne 6$ there is neither ([[grp.permutations.aut-of-sn]]).
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 793
+  last: 793
+proves: grp.permutations.outer-automorphism-of-s6
+scope_review: reconciled
+references:
+- grp.permutations.transitive-s5-in-s6
+- grp.permutations.index-n-subgroup-is-s-n-minus-1
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.order-from-cycle-type
+- grp.permutations.involution-class-sizes
+- grp.permutations.order-three-class-sizes
+- grp.permutations.count-by-cycle-type
+- grp.homs.automorphisms-permute-classes
+- grp.permutations.automorphisms-preserving-transpositions
+- grp.permutations.automorphisms-preserving-three-cycles
+- grp.permutations.unique-subgroup-of-index-two
+- grp.homs.inner-automorphisms
+- grp.permutations.centre-of-sn
+- grp.permutations.order-of-sn
+- grp.permutations.aut-of-sn
+- tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.permutations.transitive-s5-in-s6
+  capability: apply
+  reason: Supplies a transitive subgroup of S_6 of index 6.
+- atom: grp.permutations.index-n-subgroup-is-s-n-minus-1
+  capability: apply
+  reason: A subgroup of index 6 gives an automorphism of S_6 carrying it onto a point stabiliser.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The conjugacy classes of S_6 are the eleven cycle types.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Sorts the eleven cycle types by the order of their elements.
+- atom: grp.permutations.involution-class-sizes
+  capability: apply
+  reason: The classes of elements of order 2 in S_6 have 15, 45 and 15 elements.
+- atom: grp.permutations.order-three-class-sizes
+  capability: apply
+  reason: The elements of order 3 in S_6 form the two classes of 3-cycles and of products of two disjoint 3-cycles.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: An automorphism permutes the conjugacy classes, preserving the size of a class and the order of its elements.
+- atom: grp.permutations.automorphisms-preserving-transpositions
+  capability: apply
+  reason: An automorphism carrying transpositions to transpositions is inner; used for part 2 and for the composite in part 3.
+- atom: grp.permutations.automorphisms-preserving-three-cycles
+  capability: apply
+  reason: An automorphism of S_6 carrying 3-cycles to 3-cycles is inner.
+- atom: grp.permutations.unique-subgroup-of-index-two
+  capability: apply
+  reason: A_6 is the only subgroup of index 2, so an automorphism preserves the parity of a permutation.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The inner automorphisms form a subgroup, isomorphic to S_6 because the centre is trivial.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The centre of S_6 is trivial.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: S_6 has 720 elements.
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: The order of an element, the size of its class, its parity and the class of its cube are all defined from the group operation, so the automorphism respects them; these four invariants locate the image of every class ([[tech.transport-structure-along-an-isomorphism]]).
+steps:
+- id: existence
+  output: the automorphism given by the cosets of a transitive subgroup of index 6 is not inner
+- id: classes
+  output: the eleven classes of S_6 sorted by the order of their elements, with the sizes of the classes of orders 2 and 3
+- id: order-two
+  output: an automorphism that is not inner exchanges the transpositions with the products of three disjoint transpositions and preserves the class of type 2,2,1,1
+  after:
+  - classes
+  technique: tech.transport-structure-along-an-isomorphism
+- id: order-three
+  output: it exchanges the 3-cycles with the products of two disjoint 3-cycles
+  after:
+  - classes
+- id: other-orders
+  output: it preserves the classes of orders 1, 4 and 5 and exchanges the 6-cycles with the class of type 3,2,1
+  after:
+  - order-two
+- id: composite
+  output: the composite of two automorphisms that are not inner preserves the transpositions and is inner
+  after:
+  - order-two
+- id: index-two
+  output: the inner automorphisms have index 2 and Aut(S_6) has order 1440
+  after:
+  - existence
+  - composite
+prerequisite_assessment:
+  assessor: Fable

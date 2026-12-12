@@ -1,0 +1,46 @@
+id: grp.permutations.index-n-subgroups
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (the subgroups of index $n$ in $S_n$).** Let $n \ge 1$. For $1 \le i \le n$ let $P_i$ be the stabiliser of the point $i$ in $S_n$. Each $P_i$ is a subgroup of index $n$, and the $P_i$ are conjugate to one another.
+
+  1. *The link with automorphisms.* $S_n$ has a subgroup of index $n$ that is not the stabiliser of a point if and only if $S_n$ has an automorphism that is not inner. More precisely, if $H$ has index $n$ and $\alpha$ is an automorphism given by the action on the cosets of $H$ ([[grp.permutations.index-n-subgroup-is-s-n-minus-1]]), then $H$ is the stabiliser of a point exactly when $\alpha$ is inner.
+  2. *$n \ne 6$.* Every subgroup of index $n$ in $S_n$ is the stabiliser of a point. For $n \ge 3$ there are exactly $n$ of them, forming one conjugacy class.
+  3. *$n = 6$.* $S_6$ has exactly $12$ subgroups of index $6$. They form two conjugacy classes of six: the point stabilisers $P_1, \dots, P_6$, and six subgroups that are transitive on the six points. All twelve are isomorphic to $S_5$. Every automorphism of $S_6$ that is not inner carries each of the two classes onto the other.
+
+  For $n = 2$ the two point stabilisers coincide (both are trivial), and for $n = 1$ the only subgroup is $S_1$; so in those degrees there is one subgroup of index $n$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 782
+  last: 782
+references:
+- grp.permutations.index-n-subgroup-is-s-n-minus-1
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The theorem lists the subgroups with n left cosets.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroups P_i are the stabilisers of the points.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Parts 2 and 3 sort the subgroups into conjugacy classes.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Parts 1 and 3 are about automorphisms that are not inner.
+- atom: grp.permutations.index-n-subgroup-is-s-n-minus-1
+  capability: read
+  reason: Part 1 refers to the automorphism that a subgroup of index n gives.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Part 3 says that six of the subgroups are transitive.
+relations:
+- relation: equivalent-to
+  target: grp.permutations.aut-of-sn
+  reason: By part 1, a subgroup of index n that is not a point stabiliser exists exactly when S_n has an automorphism that is not inner; so part 2 here and part 1 of that theorem are the same fact for each n.
+- relation: contrasts-with
+  target: grp.permutations.small-index-in-sn
+  reason: Below index n the only proper subgroup is A_n, for n at least 5; at index n there are the n point stabilisers and, in degree 6 alone, six more.
+prerequisite_assessment:
+  assessor: Fable

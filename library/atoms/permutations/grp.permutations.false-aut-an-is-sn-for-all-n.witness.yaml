@@ -5,13 +5,14 @@ status: draft
 body: |-
   $n = 3$. The group $A_3$ is cyclic of order $3$ and has exactly two automorphisms, the identity and the map exchanging $(1\,2\,3)$ and $(1\,3\,2)$ (part 3 of [[grp.permutations.aut-of-an]]). So $\mathrm{Aut}(A_3)$ has order $2$, and $S_3$ has order $6$.
 
-  *Where the argument fails.* Conjugation by $S_n$ gives a homomorphism $r \colon S_n \to \mathrm{Aut}(A_n)$, and the claim needs it to be injective and onto. For $n = 3$ it is not injective: $A_3$ is abelian, so the three even permutations all act trivially. From $n = 4$ on it is injective ([[grp.permutations.centraliser-of-an-in-sn]]), and it is onto for every $n \ge 4$ other than $6$ ([[grp.permutations.aut-of-an]]). That theorem leaves $n = 6$ open, and this atom does not decide it; $n = 3$ alone refutes the claim.
+  *Where the argument fails.* Conjugation by $S_n$ gives a homomorphism $r \colon S_n \to \mathrm{Aut}(A_n)$, and the claim needs it to be injective and onto. For $n = 3$ it is not injective: $A_3$ is abelian, so the three even permutations all act trivially. From $n = 4$ on it is injective ([[grp.permutations.centraliser-of-an-in-sn]]), and it is onto for every $n \ge 4$ other than $6$ ([[grp.permutations.aut-of-an]]). For $n = 6$ it is injective and not onto: $\mathrm{Aut}(A_6)$ has order $1440$, twice the order of $S_6$ ([[grp.permutations.aut-of-a6]]). So the claim fails in exactly two degrees, $n = 3$ and $n = 6$, for opposite reasons.
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 801
   last: 801
 refutes: grp.permutations.false-aut-an-is-sn-for-all-n
 references:
+- grp.permutations.aut-of-a6
 - grp.permutations.aut-of-an
 - grp.permutations.centraliser-of-an-in-sn
 requires:
@@ -21,5 +22,8 @@ requires:
 - atom: grp.permutations.centraliser-of-an-in-sn
   capability: apply
   reason: Shows that the failure of injectivity is confined to degree 3 among the degrees from 3 on.
+- atom: grp.permutations.aut-of-a6
+  capability: apply
+  reason: Gives the order 1440 of Aut(A_6), the second degree in which the claim fails.
 prerequisite_assessment:
   assessor: Fable

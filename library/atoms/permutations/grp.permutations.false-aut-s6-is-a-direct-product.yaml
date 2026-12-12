@@ -1,0 +1,23 @@
+id: grp.permutations.false-aut-s6-is-a-direct-product
+kind: refuted-claim
+cluster: permutations
+status: draft
+body: |-
+  **False: "$\mathrm{Aut}(S_6)$ is isomorphic to $S_6 \times C_2$."**
+
+  *Why it is tempting.* $\mathrm{Aut}(S_6)$ has order $1440 = 720 \cdot 2$, it contains the normal subgroup $\mathrm{Inn}(S_6) \cong S_6$, and the quotient by it has order $2$ ([[grp.permutations.outer-automorphism-of-s6]]). The direct product $S_6 \times C_2$ has the same three properties.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 800
+  last: 800
+references:
+- grp.permutations.outer-automorphism-of-s6
+requires:
+- atom: grp.permutations.outer-automorphism-of-s6
+  capability: read
+  reason: The claim proposes a structure for the group of order 1440 found in that theorem.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group proposed is a direct product.
+prerequisite_assessment:
+  assessor: Fable

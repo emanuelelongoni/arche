@@ -1,0 +1,94 @@
+id: grp.permutations.index-n-subgroups.proof-automorphism-from-the-coset-action
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  *Idea.* A subgroup $H$ of index $n$ gives an automorphism $\alpha$ with $\alpha(H)$ a point stabiliser. If $\alpha$ is a conjugation, $H$ is itself a point stabiliser. In $S_6$ the automorphisms that are not inner form one coset of the inner ones, and this pins down the remaining subgroups as the images of the point stabilisers under one fixed automorphism that is not inner.
+
+  Write $c_\sigma$ for conjugation by $\sigma$. Recall $c_\sigma(P_i) = P_{\sigma(i)}$ (part 2 of [[grp.permutations.automorphisms-preserving-point-stabilisers]]).
+
+  *The point stabilisers.* $S_n$ is transitive on the $n$ points, so the orbit of $i$ has $n$ elements and $[S_n : P_i] = n$ ([[grp.actions.orbit-stabiliser-index]]). Given $i$ and $k$, choose $g$ with $g(i) = k$; then $g P_i g^{-1} = P_k$. For $n \ge 3$ and $a \ne b$ we have $P_a \ne P_b$: with $c$ a third point, $(b\,c) \in P_a$ and $(b\,c) \notin P_b$.
+
+  *Part 1.* Let $H$ have index $n$, and let $\alpha$ be an automorphism given by the action on the cosets of $H$, so that $\alpha(H) = P_j$ for some $j$ (part 2 of [[grp.permutations.index-n-subgroup-is-s-n-minus-1]]). If $\alpha = c_\sigma$, then $H = \sigma^{-1} P_j \sigma = P_{\sigma^{-1}(j)}$. Conversely, if $H = P_i$, then $\alpha(P_i) = P_j$ and $\alpha$ is inner by part 1 of [[grp.permutations.automorphisms-preserving-point-stabilisers]]. This is the second sentence of part 1.
+
+  If some subgroup $H$ of index $n$ is not a point stabiliser, its automorphism $\alpha$ is therefore not inner. In the other direction, let $\varphi$ be an automorphism that is not inner. Then $\varphi(P_1)$ is a subgroup of index $n$, because $\varphi$ is a bijection carrying subgroups to subgroups of the same order. If $\varphi(P_1)$ were some $P_j$, then $\varphi$ would be inner by [[grp.permutations.automorphisms-preserving-point-stabilisers]]. So $\varphi(P_1)$ is a subgroup of index $n$ that is not a point stabiliser.
+
+  *Part 2.* Let $n \ne 6$. Every automorphism of $S_n$ is inner (part 1 of [[grp.permutations.aut-of-sn]]), so by part 1 every subgroup of index $n$ is a point stabiliser. The count and the conjugacy were shown above.
+
+  *Part 3.* Let $n = 6$ and fix an automorphism $\varphi$ of $S_6$ that is not inner (part 1 of [[grp.permutations.outer-automorphism-of-s6]]). Put $Q_i = \varphi(P_i)$ for $1 \le i \le 6$.
+
+  - *Six new subgroups.* Each $Q_i$ has index $6$. They are six different subgroups, because $\varphi$ is a bijection and the $P_i$ are different. None of them is a point stabiliser, by [[grp.permutations.automorphisms-preserving-point-stabilisers]]. So there are at least twelve subgroups of index $6$.
+  - *They form a conjugacy class.* For $g \in S_6$ put $h = \varphi^{-1}(g)$. Then $g Q_i g^{-1} = \varphi(h P_i h^{-1}) = \varphi(P_{h(i)}) = Q_{h(i)}$. As $g$ runs through $S_6$ so does $h$, and $h(i)$ takes every value. So the conjugates of $Q_i$ are exactly $Q_1, \dots, Q_6$.
+  - *There are no others.* Let $H$ have index $6$, with automorphism $\alpha$ and $\alpha(H) = P_j$ as in part 1. If $\alpha$ is inner, $H$ is a point stabiliser. If not, $\alpha \circ \varphi$ is inner (part 3 of [[grp.permutations.outer-automorphism-of-s6]]), say $\alpha \circ \varphi = c_\sigma$. Then $\alpha^{-1} = \varphi \circ c_\sigma^{-1}$ and
+    $$H = \alpha^{-1}(P_j) = \varphi\bigl(\sigma^{-1} P_j \sigma\bigr) = \varphi\bigl(P_{\sigma^{-1}(j)}\bigr) = Q_{\sigma^{-1}(j)} .$$
+  - *All are isomorphic to $S_5$.* $P_6$ is the group of permutations of $\lbrace 1, \dots, 5 \rbrace$, the $P_i$ are conjugate to it, and $Q_i = \varphi(P_i) \cong P_i$. (Also part 4 of [[grp.permutations.index-n-subgroup-is-s-n-minus-1]].)
+  - *Each $Q_i$ is transitive.* If $Q_i$ fixed a point $k$, then $Q_i \le P_k$, and since both have $120$ elements $Q_i = P_k$, which is excluded. So $Q_i$ fixes no point. $P_i$ contains a $5$-cycle, and its image under $\varphi$ is an element of $Q_i$ of order $5$, hence a $5$-cycle, since $5$-cycles are the only elements of order $5$ in $S_6$ ([[grp.permutations.order-from-cycle-type]]). Its five points lie in one orbit of $Q_i$. The sixth point is not fixed by $Q_i$, so its orbit contains one of those five. So there is one orbit.
+  - *Automorphisms that are not inner exchange the classes.* Let $\psi$ be one. By part 3 of [[grp.permutations.outer-automorphism-of-s6]], $\psi \circ \varphi^{-1}$ and $\psi \circ \varphi$ are inner, say $c_\tau$ and $c_\rho$. Then $\psi(P_i) = c_\tau(\varphi(P_i)) = \tau Q_i \tau^{-1}$, which is one of the $Q$'s, and $\psi(Q_i) = \psi(\varphi(P_i)) = P_{\rho(i)}$. Since $\psi$ is a bijection on subgroups, it carries $\lbrace P_1, \dots, P_6 \rbrace$ onto $\lbrace Q_1, \dots, Q_6 \rbrace$ and back. $\blacksquare$
+
+  *Degrees up to 4 need no separate treatment.* The automorphism of [[grp.permutations.index-n-subgroup-is-s-n-minus-1]] exists for every $n \ge 1$, and [[grp.permutations.aut-of-sn]] covers every $n \ne 6$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 794
+  last: 794
+proves: grp.permutations.index-n-subgroups
+scope_review: reconciled
+references:
+- grp.permutations.automorphisms-preserving-point-stabilisers
+- grp.actions.orbit-stabiliser-index
+- grp.permutations.index-n-subgroup-is-s-n-minus-1
+- grp.permutations.aut-of-sn
+- grp.permutations.outer-automorphism-of-s6
+- grp.permutations.order-from-cycle-type
+- tech.act-on-cosets
+requires:
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The stabiliser of a point has index n because S_n is transitive on n points.
+- atom: grp.permutations.index-n-subgroup-is-s-n-minus-1
+  capability: apply
+  reason: A subgroup of index n gives an automorphism of S_n carrying it onto a point stabiliser.
+- atom: grp.permutations.automorphisms-preserving-point-stabilisers
+  capability: apply
+  reason: An automorphism carrying a point stabiliser to a point stabiliser is inner, and conjugation by a permutation carries point stabilisers to point stabilisers.
+- atom: grp.permutations.aut-of-sn
+  capability: apply
+  reason: For n other than 6 every automorphism of S_n is inner.
+- atom: grp.permutations.outer-automorphism-of-s6
+  capability: apply
+  reason: S_6 has an automorphism that is not inner, and the composite of two such automorphisms is inner.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: An element of order 5 in S_6 is a 5-cycle, which is used to show that the six new subgroups are transitive.
+techniques:
+- atom: tech.act-on-cosets
+  citation: Each subgroup of index $n$ is studied through the action of $S_n$ on its $n$ cosets, which is an automorphism of $S_n$ once the cosets are numbered ([[tech.act-on-cosets]]).
+steps:
+- id: point-stabilisers
+  output: the point stabilisers have index n and are conjugate; for n at least 3 they are n different subgroups
+- id: link
+  output: a subgroup of index n is a point stabiliser exactly when its automorphism is inner, and a subgroup of index n that is not a point stabiliser exists exactly when S_n has an automorphism that is not inner
+  after:
+  - point-stabilisers
+  technique: tech.act-on-cosets
+- id: not-six
+  output: for n other than 6 every subgroup of index n is a point stabiliser
+  after:
+  - link
+- id: six-new
+  output: in S_6 the images of the six point stabilisers under an automorphism that is not inner are six further subgroups of index 6, forming one conjugacy class
+  after:
+  - link
+- id: no-others
+  output: every subgroup of index 6 in S_6 is one of the twelve
+  after:
+  - six-new
+- id: transitive
+  output: the six new subgroups are transitive and isomorphic to S_5
+  after:
+  - six-new
+- id: exchange
+  output: every automorphism of S_6 that is not inner exchanges the two classes
+  after:
+  - six-new
+prerequisite_assessment:
+  assessor: Fable

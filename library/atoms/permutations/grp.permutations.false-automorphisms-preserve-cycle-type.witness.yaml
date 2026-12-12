@@ -1,0 +1,32 @@
+id: grp.permutations.false-automorphisms-preserve-cycle-type.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $n = 6$. Let $\varphi$ be an automorphism of $S_6$ that is not inner; one exists by part 1 of [[grp.permutations.outer-automorphism-of-s6]]. By part 2 of that theorem $\varphi$ carries the $3$-cycle $(1\,2\,3)$ to a product of two disjoint $3$-cycles, the transposition $(1\,2)$ to a product of three disjoint transpositions, and the $6$-cycle $(1\,2\,3\,4\,5\,6)$ to a permutation of type $3,2,1$. None of these keeps its cycle type.
+
+  This is the only degree in which the claim fails: for $n \ne 6$ every automorphism of $S_n$ is a conjugation ([[grp.permutations.aut-of-sn]]), and a conjugation keeps the cycle type ([[grp.permutations.conjugation-relabels]]).
+
+  *Where the reasoning fails.* The cycle type is defined from the action on the points, and an automorphism is only required to respect the multiplication. What it must preserve is whatever can be said in terms of the multiplication alone: the order of an element and the size of its conjugacy class ([[grp.homs.automorphisms-permute-classes]]). Two different cycle types can agree in both, as $2,1,1,1,1$ and $2,2,2$ do in $S_6$ (order $2$, class of $15$ elements).
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 799
+  last: 799
+refutes: grp.permutations.false-automorphisms-preserve-cycle-type
+references:
+- grp.permutations.outer-automorphism-of-s6
+- grp.permutations.aut-of-sn
+- grp.permutations.conjugation-relabels
+- grp.homs.automorphisms-permute-classes
+requires:
+- atom: grp.permutations.outer-automorphism-of-s6
+  capability: apply
+  reason: Supplies an automorphism of S_6 that is not inner and says which classes it exchanges.
+- atom: grp.permutations.aut-of-sn
+  capability: apply
+  reason: Shows that degree 6 is the only failure.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: A conjugation keeps the cycle type, so the claim holds in every degree where all automorphisms are inner.
+prerequisite_assessment:
+  assessor: Fable

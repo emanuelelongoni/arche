@@ -2340,5 +2340,516 @@
     "successors": [
       "grp.products.central-products-of-d4-and-q8-involutions.proof-squaring-as-a-quadratic-form"
     ]
+  },
+  "grp.linear.special-linear-group.proof-determinant-and-a-diagonal-section": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "the determinant is multiplicative and a -> diag(a, 1, ..., 1) is a homomorphism splitting it",
+    "successors": [
+      "grp.linear.sl-normal-in-gl.proof-kernel-of-determinant"
+    ]
+  },
+  "grp.linear.psl2-f7-is-gl3-f2.proof-build-a-fano-plane-from-subgroups-of-index-seven": {
+    "state": "not-a-target",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "PSL_2(F_7) has two classes of subgroups S_4, each of 7 subgroups; call one class points and the other lines, with a point incident to a line when the two subgroups meet in a subgroup of order 8; then PSL_2(F_7) acts faithfully by collineations on a plane with 7 points",
+    "successors": [
+      "grp.linear.psl2-f7-is-gl3-f2.proof-act-linearly-on-a-space-built-from-the-line",
+      "grp.linear.eg-a-subgroup-of-index-seven",
+      "grp.linear.eg-two-classes-of-s4-in-gl3-f2"
+    ],
+    "reason": "Superseded. The lesson replaced this planned second proof by Proof B (the first successor), which maps PSL_2(F_7) into GL_3(F_2) through a three-dimensional space over F_2 built from subsets of the projective line and needs no list of subgroups; the example grp.linear.eg-a-subgroup-of-index-seven records the replacement. The theorem keeps two proofs, one from each side, as the blueprint planned. The two classes of seven subgroups S_4 are described in the examples; the construction of the plane from them is not written and is not planned."
+  },
+  "grp.linear.conjugacy-by-characteristic-polynomial": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "a non-scalar 2 x 2 matrix over a field is conjugate to the companion matrix of its characteristic polynomial; so two non-scalar matrices in GL_2(F) are conjugate iff they have the same trace and determinant",
+    "successors": [
+      "grp.zoo.two-by-two-normal-form",
+      "grp.linear.conjugacy-classes-of-gl2"
+    ]
+  },
+  "grp.linear.class-numbers-of-sl2-and-psl2": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "the number of conjugacy classes is q+4 for SL_2(F_q) and (q+5)/2 for PSL_2(F_q) when q is odd, and q+1 for both when q is even; for PGL_2(F_q) it is q+2 when q is odd"
+  },
+  "grp.linear.partition-of-psl2": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "with d = gcd(2, q-1), every non-identity element of PSL_2(F_q) lies in exactly one conjugate of exactly one of three subgroups: one of order q, a cyclic one of order (q-1)/d, a cyclic one of order (q+1)/d"
+  },
+  "grp.linear.false-same-characteristic-polynomial-conjugate": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "two matrices in GL_2(F) with the same characteristic polynomial are conjugate",
+    "successors": [
+      "grp.linear.false-same-characteristic-polynomial-means-conjugate",
+      "grp.linear.false-same-characteristic-polynomial-means-conjugate.witness"
+    ]
+  },
+  "grp.linear.false-same-trace-conjugate-in-sl2": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "two non-central elements of SL_2(F_q) with the same trace are conjugate in SL_2(F_q)",
+    "successors": [
+      "grp.linear.false-transvections-conjugate-in-sl2",
+      "grp.linear.false-transvections-conjugate-in-sl2.witness",
+      "grp.linear.conjugacy-of-transvections"
+    ],
+    "residual": [
+      "the refuted claim in the form \"two non-central elements of SL_2(F_q) with the same trace are conjugate in SL_2(F_q)\", with the witness E_12(1), E_12(-1) in SL_2(F_3) (the successors refute the claim for transvections only and do not mention the trace)",
+      "the scope of the failure: two non-central elements of SL_2(F_q) with the same trace other than 2 and -2 are conjugate in SL_2(F_q), that is, a class of GL_2(F_q) inside SL_2(F_q) splits in SL_2(F_q) only when the trace is 2 or -2 and q is odd"
+    ]
+  },
+  "grp.linear.false-order-divides-q-squared-minus-one": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "every element of GL_2(F_q) has order dividing q^2 - 1",
+    "successors": [
+      "grp.linear.element-order-in-gl2-by-eigenvalues"
+    ]
+  },
+  "grp.linear.false-diagonalisable-over-an-extension": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "every element of GL_2(F_q) is diagonalisable over the field with q^2 elements",
+    "successors": [
+      "grp.linear.false-fixing-a-point-means-diagonalisable.witness",
+      "grp.linear.conjugacy-classes-of-gl2"
+    ]
+  },
+  "grp.linear.conjugacy-by-characteristic-polynomial.proof-a-vector-that-is-not-an-eigenvector": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "a non-scalar matrix A has a vector v with v, Av independent; in that basis A is the companion matrix",
+    "successors": [
+      "grp.zoo.two-by-two-normal-form.proof-cyclic-vector"
+    ]
+  },
+  "grp.linear.conjugacy-by-characteristic-polynomial.proof-sort-by-eigenvalues-over-an-extension": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "treat separately two eigenvalues in F, one repeated eigenvalue, and a pair of conjugate eigenvalues in a quadratic extension, giving a normal form in each case"
+  },
+  "grp.linear.partition-of-psl2.proof-each-element-is-unipotent-split-or-non-split": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "an element is represented by a matrix with a repeated eigenvalue, two eigenvalues in F_q or none, and its centraliser picks out the subgroup; the three families then account for all q(q^2-1)/d elements"
+  },
+  "grp.linear.element-orders-in-gl2.proof-read-orders-off-the-normal-forms": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "diagonalisable over F_q: order divides q-1; over the quadratic extension: divides q^2-1; a scalar times a transvection: divides p(q-1)",
+    "successors": [
+      "grp.linear.element-order-in-gl2-by-eigenvalues.proof-read-orders-off-the-normal-forms"
+    ]
+  },
+  "grp.linear.small-affine-groups": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "AGL_1(F_3) = S_3, AGL_1(F_4) = A_4, AGL_1(F_5) is the Frobenius group of order 20, AGL_2(F_2) = S_4, and AGL_3(F_2) has order 1344",
+    "successors": [
+      "x.grp.products.semidirect-families.10",
+      "x.grp.products.semidirect-families.10.solution",
+      "grp.linear.eg-affine-groups-over-f2-on-four-and-eight-points",
+      "grp.zoo.f20"
+    ]
+  },
+  "grp.linear.affine-inside-projective": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "the stabiliser in PGL_{n+1}(F) of a hyperplane of projective space acts on its complement as AGL_n(F)",
+    "successors": [
+      "grp.linear.stabilisers-on-the-line",
+      "grp.linear.finite-projective-line-affine-stabiliser"
+    ],
+    "residual": [
+      "for n >= 2: the stabiliser in PGL_(n+1)(F) of a hyperplane of the projective space P^n(F) acts faithfully on the complement of the hyperplane, and under the identification of the complement with F^n this action is that of AGL_n(F) (the successors give the case n = 1, the stabiliser of the point at infinity of the projective line)"
+    ]
+  },
+  "grp.linear.false-affine-is-direct-product": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "AGL_n(F) is the direct product of the translations and GL_n(F)",
+    "successors": [
+      "grp.linear.translations-self-centralising-in-affine-group",
+      "grp.products.affine-group"
+    ],
+    "residual": [
+      "a refuted-claim atom \"AGL_n(F) is the direct product of the translations and GL_n(F)\" and its witness AGL_1(F_3), isomorphic to S_3 and not to C_3 x C_2 (the successors prove C_A(T) = T and the conjugation rule, from which the internal product is direct only when GL_n(F) is trivial, but no atom states the failure or the witness)"
+    ]
+  },
+  "grp.linear.false-sharply-two-transitive-of-every-degree": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "for every n there is a group acting sharply 2-transitively on n points"
+  },
+  "grp.linear.false-complements-of-translations-conjugate": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "the complements of the translation subgroup in AGL_n(F_q) are all conjugate"
+  },
+  "grp.linear.affine-group-of-the-line.proof-solve-two-linear-equations": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "ax + b = x' and ay + b = y' have exactly one solution (a, b) with a non-zero when x differs from y and x' from y'",
+    "successors": [
+      "grp.products.affine-line-sharp-two-transitivity.proof-solve-the-two-equations"
+    ]
+  },
+  "grp.linear.affine-group-of-the-line.proof-translations-then-scalings": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "the translations are transitive and the stabiliser of 0, the scalings, acts regularly on the non-zero elements",
+    "successors": [
+      "grp.linear.affine-two-transitive-criterion.proof-stabiliser-of-zero",
+      "grp.linear.affine-stabiliser-of-zero.proof-evaluate-at-zero"
+    ],
+    "residual": [
+      "a second proof of grp.products.affine-line-sharp-two-transitivity through the stabiliser of 0: the translations are transitive, the stabiliser of 0 is the group of scalings, and it acts regularly on the non-zero elements, so exactly one affine map carries a given ordered pair of distinct points to another (the successors prove 2-transitivity by this route for any linear part H transitive on the non-zero vectors, without the uniqueness)"
+    ]
+  },
+  "grp.linear.affine-two-transitive.proof-point-stabiliser-on-the-remaining-points": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "the stabiliser of 0 is GL_n(F), transitive on non-zero vectors; over F_2 any two distinct non-zero vectors are independent, so GL_n(F_2) is 2-transitive on them",
+    "successors": [
+      "grp.linear.affine-stabiliser-of-zero.proof-evaluate-at-zero",
+      "grp.linear.affine-two-transitive-criterion.proof-stabiliser-of-zero",
+      "grp.linear.affine-general-linear-two-transitive.proof-apply-the-criterion",
+      "grp.linear.affine-three-transitive-over-f2.proof-point-stabiliser-on-the-remaining-points"
+    ]
+  },
+  "grp.linear.translations-in-the-affine-group.proof-commutator-with-a-translation": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "a normal subgroup containing a non-translation contains its commutators with translations, which are non-trivial translations; a GL_n-invariant additive subgroup of F_q^n is 0 or everything",
+    "successors": [
+      "grp.linear.translations-minimal-normal-in-affine-group.proof-commutator-with-a-translation",
+      "grp.linear.translations-self-centralising-in-affine-group.proof-conjugate-a-translation"
+    ]
+  },
+  "grp.linear.small-affine-groups.proof-faithful-action-and-order": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "each group acts faithfully on q^n points; compare orders with S_3, A_4, S_4, using 2- or 3-transitivity where the order alone does not decide",
+    "successors": [
+      "x.grp.products.semidirect-families.10.solution",
+      "grp.linear.eg-affine-groups-over-f2-on-four-and-eight-points"
+    ]
+  },
+  "grp.linear.subgroups-of-the-affine-group-of-a-prime-field.proof-normaliser-of-a-p-cycle": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "a permutation normalising x -> x + 1 sends it to x -> x + a, and composing with a translation one finds it is x -> ax + b",
+    "successors": [
+      "grp.products.holomorph-of-cyclic.proof-automorphisms-are-multiplications",
+      "grp.products.holomorph-as-normaliser.proof-fix-the-identity-then-read-off",
+      "grp.sylow.sylow-of-sp.proof-count-p-cycles"
+    ]
+  },
+  "grp.linear.so2-is-the-circle": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "SO(2) is the group of rotations of the plane; rotation by t is a homomorphism from R onto SO(2) with kernel 2 pi Z, so SO(2) is abelian and isomorphic to the group of complex numbers of modulus 1",
+    "successors": [
+      "grp.homs.circle-models",
+      "grp.linear.rotation-reflection-rules",
+      "grp.linear.o2-rotations-and-reflections"
+    ]
+  },
+  "grp.linear.structure-of-o2": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "the elements of O(2) outside SO(2) are the reflections in lines through 0; a reflection s inverts every rotation, s r s = r^-1; O(2) = SO(2) x| C_2; the product of two reflections is the rotation by twice the angle between their axes",
+    "successors": [
+      "grp.linear.o2-rotations-and-reflections",
+      "grp.linear.rotation-reflection-rules"
+    ],
+    "residual": [
+      "O(2) is the internal semidirect product of SO(2) by the subgroup of order 2 generated by any one reflection (the successors prove that the elements outside SO(2) are the reflections in lines through 0, that SO(2) has index 2, that a reflection inverts every rotation and that the product of two reflections is the rotation by twice the angle between their axes; the semidirect decomposition is stated nowhere)"
+    ]
+  },
+  "grp.linear.conjugacy-in-so3": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "SO(3) acts transitively on the unit sphere with point stabiliser SO(2); two rotations are conjugate in SO(3) iff their angles agree up to sign"
+  },
+  "grp.linear.false-rotations-of-space-commute": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "rotations of space about axes through the origin commute, as rotations of the plane do",
+    "successors": [
+      "grp.linear.eg-quaternions-of-half-quarter-and-third-turns"
+    ]
+  },
+  "grp.linear.false-involutions-of-o3-are-reflections": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "an element of order 2 in O(3) is a reflection in a plane",
+    "successors": [
+      "grp.linear.eg-reflection-lengths-in-o2-and-o3"
+    ]
+  },
+  "grp.linear.false-rotations-have-finite-order": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "every element of SO(2) has finite order",
+    "successors": [
+      "grp.zoo.circle-finite-subgroups",
+      "grp.homs.circle-models"
+    ]
+  },
+  "grp.linear.finite-subgroups-of-o2.proof-smallest-positive-rotation-angle": {
+    "state": "not-a-target",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "the rotation in the group with the smallest positive angle generates all the rotations in it, by division with remainder on angles; a group with a reflection is its rotation subgroup extended by that reflection",
+    "successors": [
+      "grp.linear.finite-subgroups-of-o2.proof-restrict-the-determinant-and-use-the-circle",
+      "grp.zoo.circle-finite-subgroups.proof-killed-by-n-means-denominator-n"
+    ],
+    "reason": "Superseded. The blueprint plans one proof of this theorem and the catalogue has one, the first successor. It treats a group with a reflection as the blueprint does (the rotation subgroup extended by one reflection). For the rotation subgroup it identifies SO(2) with R/Z and quotes the uniqueness of the subgroup of order n of the circle, proved by Lagrange in the second successor, where the blueprint divides angles with remainder by the smallest positive one. The division argument is not written and is not planned."
+  },
+  "grp.linear.conjugacy-in-so3.proof-move-the-axis": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "conjugating a rotation by g gives the rotation by the same angle about the image of the oriented axis; a half turn about a perpendicular line reverses the axis"
+  },
+  "grp.linear.finite-subgroups-of-o3": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "a finite subgroup of O(3) is a subgroup H of SO(3), or H x {I, -I}, or the union of H and {-g : g in K but not in H} for finite subgroups H < K of SO(3) with index 2; the last kind is isomorphic to K and does not contain -I"
+  },
+  "grp.linear.false-isomorphic-subgroups-of-o3-are-conjugate": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "two isomorphic finite subgroups of O(3) are conjugate in O(3)",
+    "successors": [
+      "grp.linear.finite-subgroups-of-so3",
+      "grp.linear.symmetry-groups-of-the-solids"
+    ]
+  },
+  "grp.linear.false-every-group-of-order-8-in-so3": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "every finite group of small order is isomorphic to a group of rotations of space",
+    "successors": [
+      "grp.linear.finite-subgroups-of-so3"
+    ],
+    "residual": [
+      "a refuted-claim atom and its witness: every group of order at most 7 is isomorphic to a subgroup of SO(3), and of the five groups of order 8 only C_8 and D_4 are; Q_8, C_4 x C_2 and C_2^3 are not (part 4 of the successor lists the abstract groups that occur; the three exclusions and the minimality of the order 8 are not written)"
+    ]
+  },
+  "grp.linear.false-icosahedron-symmetry-is-s5": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "the symmetry group of the icosahedron, of order 120, is S_5",
+    "successors": [
+      "grp.linear.symmetry-groups-of-the-solids",
+      "grp.series.eg-three-groups-with-factors-c2-and-a5"
+    ]
+  },
+  "grp.linear.rotation-groups-of-the-solids.proof-icosahedral-group-is-simple-of-order-60": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "for the icosahedron only: the class sizes 1, 15, 20, 12, 12 read off the axes show the group is simple, and a simple group of order 60 is A_5"
+  },
+  "grp.linear.finite-subgroups-of-o3.proof-multiply-the-improper-elements-by-minus-one": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "-I is central in O(3), so g -> -g on the improper elements turns a subgroup without -I into a subgroup K of SO(3) with H of index 2"
+  },
+  "grp.linear.su2-is-the-unit-quaternions": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "SU(2) is the set of matrices with rows (a, b), (-conj b, conj a) with |a|^2 + |b|^2 = 1, and it is isomorphic to the group of unit quaternions",
+    "successors": [
+      "grp.linear.quaternions"
+    ]
+  },
+  "grp.linear.conjugacy-in-su2": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "two unit quaternions are conjugate iff they have the same real part; the centre is {1, -1}, and -1 is the only element of order 2",
+    "successors": [
+      "grp.linear.su2-covers-so3",
+      "grp.linear.quaternions"
+    ],
+    "residual": [
+      "two unit quaternions are conjugate in the group of unit quaternions if and only if they have the same real part (the successors prove that the centre is {1, -1} and that -1 is the only element of order 2)"
+    ]
+  },
+  "grp.linear.so3-simple": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "SO(3) is a simple group; the only proper non-trivial normal subgroup of SU(2) is {1, -1}"
+  },
+  "grp.linear.so4-from-pairs-of-quaternions": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "in outline: (p, q) acts on the quaternions by x -> p x q^-1, giving a surjective homomorphism from SU(2) x SU(2) to SO(4) with kernel {(1,1), (-1,-1)}; so SO(4) modulo {I, -I} is SO(3) x SO(3)"
+  },
+  "grp.linear.false-q8-in-so3": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "the quaternion group is a group of rotations of space",
+    "successors": [
+      "grp.linear.finite-subgroups-of-so3",
+      "grp.linear.finite-subgroups-of-su2"
+    ],
+    "residual": [
+      "a refuted-claim atom \"the quaternion group is isomorphic to a group of rotations of space\" and its witness: Q_8 is none of the groups in part 4 of grp.linear.finite-subgroups-of-so3, and the covering homomorphism maps the subgroup {1, -1, i, -i, j, -j, k, -k} of SU(2) onto a Klein four-group of half turns with kernel {1, -1} (the second successor identifies this subgroup as the preimage of the group D_2; the failure itself is stated nowhere)"
+    ]
+  },
+  "grp.linear.false-so-n-simple": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "SO(n) is simple for every n >= 3"
+  },
+  "grp.linear.false-binary-octahedral-is-gl2-f3": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "the binary octahedral group is GL_2(F_3), both having order 48 and containing SL_2(F_3) with index 2",
+    "successors": [
+      "grp.linear.finite-subgroups-of-su2",
+      "grp.zoo.gl2-f3-data-sheet"
+    ],
+    "residual": [
+      "a refuted-claim atom \"the binary octahedral group is isomorphic to GL_2(F_3)\" and its witness by counting elements of order 2: one in the binary octahedral group (part 5 of the first successor), thirteen in GL_2(F_3) (the data sheet); also that both have order 48 and contain a subgroup of index 2 isomorphic to SL_2(F_3), which is what makes the claim tempting and is not written for the binary octahedral group"
+    ]
+  },
+  "grp.linear.false-polynomial-roots-in-quaternions": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "a polynomial of degree n has at most n roots in the quaternions",
+    "successors": [
+      "grp.linear.quaternions",
+      "grp.abelian.false-finite-subgroup-of-division-ring-cyclic.witness"
+    ]
+  },
+  "grp.linear.false-finite-subgroups-of-division-rings-cyclic": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "a finite subgroup of the multiplicative group of a division ring is cyclic, as for fields",
+    "successors": [
+      "grp.abelian.false-finite-subgroup-of-division-ring-cyclic",
+      "grp.abelian.false-finite-subgroup-of-division-ring-cyclic.witness",
+      "grp.foundations.false-finite-subgroup-of-division-ring"
+    ]
+  },
+  "grp.linear.su2-covers-so3.proof-reflections-as-quaternion-maps": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "for a pure unit quaternion u the map x -> u x u is the reflection in the plane perpendicular to u; a product of two reflections is conjugation by a unit quaternion, and every rotation is such a product"
+  },
+  "grp.linear.conjugacy-in-su2.proof-rotate-the-vector-part": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "conjugation fixes the real part and rotates the vector part, and the rotations are transitive on each sphere"
+  },
+  "grp.linear.so3-simple.proof-small-rotations-lie-in-a-normal-subgroup": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "a normal subgroup with a non-identity rotation g contains g h g^-1 h^-1 for all h, rotations whose angles fill an interval starting at 0; conjugates give all rotations by those angles, and every rotation is a product of small ones"
+  },
+  "grp.linear.su2-is-the-unit-quaternions.proof-quaternions-as-complex-matrices": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "a + bj with a, b complex acts on the quaternions as a 2-dimensional complex space by left multiplication; the matrices are exactly those of the stated shape",
+    "successors": [
+      "grp.linear.quaternions"
+    ]
+  },
+  "grp.linear.subgroups-of-psl2-statement": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "statement only (Dickson): with d = gcd(2, q-1), a subgroup of PSL_2(F_q) lies in the image of a Borel subgroup, or is cyclic of order dividing (q-1)/d or (q+1)/d, or dihedral of twice such an order, or is A_4, S_4 or A_5 (each for suitable q), or is PSL_2 or PGL_2 of a subfield"
+  },
+  "grp.linear.jordan-statement": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "statement only (Jordan): a finite subgroup of GL_n(C) has an abelian normal subgroup of index bounded by a function of n alone; for n = 2 this is checked from the list of finite subgroups of SU(2)"
+  },
+  "grp.linear.false-rational-matrices-of-every-order": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "GL_2(Q) has elements of every finite order"
+  },
+  "grp.linear.false-groups-of-order-24-with-a4": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "a group of order 24 with a quotient or subgroup A_4 is S_4",
+    "successors": [
+      "tech.distinguish-by-an-invariant.eg-three-groups-of-order-24",
+      "grp.sylow.false-four-sylow-3-means-s4.witness",
+      "grp.linear.false-sl2-f3-is-s4"
+    ]
+  },
+  "grp.linear.finite-subgroups-of-gl2-z.proof-embed-in-gl2-f3": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.linear.yaml",
+    "description": "a finite subgroup embeds in GL_2(F_3), so its order divides 48; the trace argument is still needed to exclude elements of order 8 and subgroups of order 16, 24 and 48",
+    "successors": [
+      "grp.linear.finite-subgroups-of-integer-matrices",
+      "grp.linear.finite-subgroups-of-integer-matrices.proof-expand-a-prime-power-of-one-plus-a-multiple",
+      "grp.linear.finite-subgroups-of-gl2-z.proof-integer-trace-and-averaged-inner-product"
+    ]
   }
 }

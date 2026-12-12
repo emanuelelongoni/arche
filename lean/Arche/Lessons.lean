@@ -104,6 +104,9 @@ import Arche.Lessons.Foundations.OrderOfPower
 import Arche.Lessons.Foundations.SubgroupLattice
 import Arche.Lessons.Foundations.Subgroups
 import Arche.Lessons.Foundations.SubgroupsOfCyclic
+import Arche.Lessons.Free.CosetEnumeration
+import Arche.Lessons.Free.CosetEnumerationTerminates
+import Arche.Lessons.Free.HigmanRelations
 import Arche.Lessons.Homomorphisms.AutOfCyclic
 import Arche.Lessons.Homomorphisms.Automorphisms
 import Arche.Lessons.Homomorphisms.Butterfly
@@ -128,6 +131,8 @@ import Arche.Lessons.Linear.ConjugacyInGL2
 import Arche.Lessons.Linear.CrystallographicRestriction
 import Arche.Lessons.Linear.ElementOrdersInGL2
 import Arche.Lessons.Linear.EulerRotation
+import Arche.Lessons.Linear.EulerByReflections
+import Arche.Lessons.Linear.EulerByCubic
 import Arche.Lessons.Linear.FiniteOrderIntegerMatrices
 import Arche.Lessons.Linear.FiniteSubgroupsOfGL2Z
 import Arche.Lessons.Linear.FiniteSubgroupsOfSO3
@@ -152,6 +157,9 @@ import Arche.Lessons.Linear.SymmetryGroupsOfSolids
 import Arche.Lessons.Linear.TwoByTwoNormalForm
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Nilpotent.FittingSolvable
+import Arche.Lessons.Nilpotent.FittingActions
+import Arche.Lessons.Nilpotent.ProperSubgroupsNilpotentSolvable
+import Arche.Lessons.Nilpotent.SchmidtMinimalNonNilpotent
 import Arche.Lessons.Permutations.AlternatingSimple
 import Arche.Lessons.Permutations.AutOfS6
 import Arche.Lessons.Permutations.AutOfSn
@@ -164,6 +172,8 @@ import Arche.Lessons.Permutations.Conjugacy
 import Arche.Lessons.Permutations.CycleOfAPoint
 import Arche.Lessons.Permutations.Cycles
 import Arche.Lessons.Permutations.OrderAndCycleType
+import Arche.Lessons.Permutations.PrimitiveByNormalSubgroup
+import Arche.Lessons.Permutations.PrimitiveByRelation
 import Arche.Lessons.Permutations.PrimitiveWithATransposition
 import Arche.Lessons.Permutations.RegularNormalSubgroup
 import Arche.Lessons.Permutations.SmallIndexInS4
@@ -188,6 +198,7 @@ import Arche.Lessons.Products.InternalSemidirectProducts
 import Arche.Lessons.Products.IteratedWreathOfCp
 import Arche.Lessons.Products.OrderPCubed
 import Arche.Lessons.Products.OrderPQ
+import Arche.Lessons.Products.OrderPQClasses
 import Arche.Lessons.Products.ProductHomomorphisms
 import Arche.Lessons.Products.QuaternionNoProduct
 import Arche.Lessons.Products.SemidirectFamilies

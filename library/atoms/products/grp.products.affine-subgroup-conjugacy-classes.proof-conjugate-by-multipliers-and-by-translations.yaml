@@ -3,23 +3,39 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  *Idea.* Conjugation multiplies the step of a translation by the multiplier of the conjugating map, and conjugation by a translation moves the constant term of a map whose multiplier is not $1$ through all of $\mathbb{F}_q$.
+  **Proof: conjugate by multipliers to move a translation, and by translations to move a constant term.**
 
-  The two formulas used are (F3) and (F4) of [[grp.zoo.affine-group-of-fp]]: for $c \in \mathbb{F}_q^\times$ and $k, s \in \mathbb{F}_q$,
+  *Idea.* Two formulas do everything. Conjugating a translation multiplies its step by the multiplier of the conjugating map, so inside $G_U$ the step of a translation can be moved only within its coset of $U$. Conjugating a map whose multiplier $c$ is not $1$ by a translation adds a multiple of $1 - c$ to its constant term, and since $1 - c$ is invertible the constant term can be moved to any value at all.
 
-  $$f_{c,k}\, t_s\, f_{c,k}^{-1} = t_{cs}, \qquad t_s\, f_{c,k}\, t_s^{-1} = f_{c,\ k + (1 - c)s} .$$
+  *Notation.* As in the statement, $f_{c,k}$ is the map $x \mapsto cx + k$ and $t_s = f_{1,s}$. The *multiplier* of $f_{c,k}$ is $c$ and its *constant term* is $k$; the map $f_{c,k}$ determines both, since $k = f_{c,k}(0)$ and $c = f_{c,k}(1) - k$. The *class* of an element $g$ of $G_U$ is its conjugacy class in $G_U$, the set $\lbrace h g h^{-1} : h \in G_U \rbrace$ ([[grp.actions.conjugacy-class]]).
 
-  *The identity.* Its class is itself.
+  **Step 1 (the two formulas).** By part 2 of [[grp.zoo.affine-group-of-fp]], for $c \in \mathbb{F}_q^\times$ and $k, s \in \mathbb{F}_q$,
 
-  *Translations.* Let $s \ne 0$. Every element of $G_U$ is $f_{c,k}$ with $c \in U$, so by (F3) the class of $t_s$ in $G_U$ is $\lbrace t_{cs} : c \in U \rbrace = \lbrace t_r : r \in sU \rbrace$. The map $c \mapsto cs$ is injective on $U$, because $s$ is invertible, and $t_r = t_{r'}$ only if $r = r'$; so the class has $d$ elements. Two cosets of $U$ in $\mathbb{F}_q^\times$ are equal or disjoint, and they cover $\mathbb{F}_q^\times$ ([[grp.cosets.lagrange]]); there are $(q - 1)/d$ of them. So the $q - 1$ translations other than the identity fall into $(q - 1)/d$ classes of $d$ elements, one for each coset.
+  $$f_{c,k}\, t_s\, f_{c,k}^{-1} = t_{cs} \quad \text{(F3)}, \qquad t_s\, f_{c,k}\, t_s^{-1} = f_{c,\ k + (1 - c)s} \quad \text{(F4)} .$$
 
-  *Maps with multiplier $c \ne 1$.* Let $c \in U$ with $c \ne 1$, and let $k \in \mathbb{F}_q$. The multiplier map $\lambda(f_{c,k}) = c$ is a homomorphism into the abelian group $\mathbb{F}_q^\times$ (part 2 of [[grp.zoo.affine-group-of-fp]]), so $\lambda(g f g^{-1}) = \lambda(g)\lambda(f)\lambda(g)^{-1} = \lambda(f)$: every conjugate of $f_{c,k}$ has multiplier $c$. Conversely, the translations $t_s$ lie in $G_U$, and by (F4) the conjugate of $f_{c,k}$ by $t_s$ is $f_{c,\ k + (1 - c)s}$. Since $1 - c \ne 0$ is invertible in the field $\mathbb{F}_q$, the constant term $k + (1 - c)s$ takes every value in $\mathbb{F}_q$ exactly once as $s$ runs through $\mathbb{F}_q$. So the class of $f_{c,k}$ is the set of all $q$ maps with multiplier $c$. There is one such class for each of the $d - 1$ elements $c \ne 1$ of $U$.
+  Both can be checked by evaluating at a point $x$. For (F3): $f_{c,k}^{-1}(x) = c^{-1}(x - k)$, then $t_s$ gives $c^{-1}(x - k) + s$, then $f_{c,k}$ gives $x - k + cs + k = x + cs$. For (F4): $t_s^{-1}(x) = x - s$, then $f_{c,k}$ gives $cx - cs + k$, then $t_s$ gives $cx + k + (1 - c)s$. The class of the identity is the identity alone, which is type 1 of the list.
 
-  *Count.* Every element of $G_U$ is the identity, a translation other than the identity, or a map with multiplier $c \ne 1$, so the list is complete. The number of classes is $1 + \frac{q-1}{d} + (d - 1) = \frac{q-1}{d} + d$, and the sizes add up to $1 + (q - 1) + (d - 1)q = qd$. $\blacksquare$
+  **Step 2 (the class of a translation $t_s$, $s \ne 0$, is $\lbrace t_r : r \in sU \rbrace$).** Every element of $G_U$ is $f_{c,k}$ with $c \in U$ and $k \in \mathbb{F}_q$. By (F3) its conjugate of $t_s$ is $t_{cs}$, whatever $k$ is. So the class of $t_s$ in $G_U$ is $\lbrace t_{cs} : c \in U \rbrace = \lbrace t_r : r \in sU \rbrace$. The map $c \mapsto cs$ is injective on $U$, because $s$ is invertible, and $t_r = t_{r'}$ only if $r = r'$; so the class has exactly $d = |U|$ elements.
+
+  Two cosets of $U$ in $\mathbb{F}_q^\times$ are equal or disjoint, they cover $\mathbb{F}_q^\times$, and each has $d$ elements; so there are $(q - 1)/d$ of them ([[grp.cosets.lagrange]]). Hence the $q - 1$ translations other than the identity fall into $(q - 1)/d$ classes of $d$ elements, one for each coset. This is type 2.
+
+  **Step 3 (the core step: for $c \ne 1$, the class of $f_{c,k}$ is the set of all $q$ maps with multiplier $c$).** Let $c \in U$ with $c \ne 1$, and let $k \in \mathbb{F}_q$.
+
+  *Every conjugate has multiplier $c$.* The multiplier map $\lambda(f_{c,k}) = c$ is a homomorphism into the abelian group $\mathbb{F}_q^\times$ (part 2 of [[grp.zoo.affine-group-of-fp]]), so for $g \in G_U$ and $f = f_{c,k}$, $\lambda(g f g^{-1}) = \lambda(g)\lambda(f)\lambda(g)^{-1} = \lambda(f) = c$.
+
+  *Every map with multiplier $c$ is a conjugate.* Let $k' \in \mathbb{F}_q$ be any constant term. The translations lie in $G_U$, because their multiplier $1$ lies in the subgroup $U$. By (F4) the conjugate of $f_{c,k}$ by $t_s$ is $f_{c,\ k + (1 - c)s}$. We want $k + (1 - c)s = k'$. Since $c \ne 1$, the element $1 - c$ of the field $\mathbb{F}_q$ is not zero, so it has an inverse, and
+
+  $$s = (1 - c)^{-1}(k' - k)$$
+
+  does it: $t_s\, f_{c,k}\, t_s^{-1} = f_{c,k'}$. So translations alone already carry $f_{c,k}$ to every map with multiplier $c$.
+
+  Together: the class of $f_{c,k}$ is $\lbrace f_{c,k'} : k' \in \mathbb{F}_q \rbrace$, which has $q$ elements, one for each constant term. There is one such class for each of the $d - 1$ elements $c \ne 1$ of $U$. This is type 3.
+
+  **Step 4 (the list is complete, and the count).** Every element of $G_U$ is the identity, a translation other than the identity, or a map with multiplier $c \ne 1$, and the classes found in Steps 1 to 3 contain all of these. So the list is complete. The number of classes is $1 + \frac{q-1}{d} + (d - 1) = \frac{q-1}{d} + d$, and the sizes add up to $1 + \frac{q-1}{d} \cdot d + (d - 1)q = qd$, the order of $G_U$. $\blacksquare$
 
   *The boundary cases.* For $d = 1$ there is no class of the third type, and the classes of the second type are single translations. For $d = q - 1$ there is one coset, so one class of $q - 1$ translations, and $q - 2$ classes of $q$ elements. For $q = 7$, $d = 3$: $1 + 2 \cdot 3 + 2 \cdot 7 = 21$.
 
-  *Where each hypothesis is used.* That $\mathbb{F}_q$ is a field is used to invert $1 - c$. That $q$ is prime is used only through [[grp.zoo.affine-group-of-fp]], which is stated for the field of residues modulo a prime; the argument itself uses (F3), (F4), the multiplier homomorphism, the invertibility of the non-zero elements $s$ and $1 - c$, and the number $q$ of elements of the field for the counts, so it applies to the corresponding subgroups of $\operatorname{Aff}(F)$ for any finite field $F$.
+  *Where each hypothesis is used.* That $\mathbb{F}_q$ is a field is used in Step 2, to cancel the non-zero step $s$, and in Step 3, to invert $1 - c$. That $U$ is a subgroup is used in Step 2, where the classes are its cosets, and in Step 3, where $1 \in U$ puts the translations in $G_U$. That $q$ is prime is used only through [[grp.zoo.affine-group-of-fp]], which is stated for the field of residues modulo a prime; the argument itself uses (F3), (F4), the multiplier homomorphism, the invertibility of the non-zero elements $s$ and $1 - c$, and the number $q$ of elements of the field for the counts, so it applies to the corresponding subgroups of $\operatorname{Aff}(F)$ for any finite field $F$.
 source:
   path: library/migration/source/blueprint/grp.products.yaml
   first: 619
@@ -29,6 +45,7 @@ scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.zoo.affine-group-of-fp
+- grp.actions.conjugacy-class
 requires:
 - atom: grp.zoo.affine-group-of-fp
   capability: apply
@@ -39,5 +56,32 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The cosets of U partition the non-zero residues into (q - 1)/d sets of d elements.
+steps:
+- id: formulas
+  inputs:
+  - the conjugation formulas (F3) and (F4) of the affine group
+  output: f t_s f⁻¹ = t_(cs) for f with multiplier c, and t_s f_(c,k) t_s⁻¹ = f_(c, k + (1 − c)s); the class of the identity is the identity alone.
+- id: translations
+  inputs:
+  - the cosets of U partition the non-zero elements of the field into (q − 1)/d sets of d elements
+  output: For s ≠ 0 the class of t_s is the set of t_r with r in the coset sU; it has d elements, and there are (q − 1)/d such classes.
+  after:
+  - formulas
+- id: sweep
+  inputs:
+  - the multiplier map is a homomorphism into an abelian group
+  - 1 − c is invertible when c ≠ 1
+  output: 'Core step: for c in U other than 1, the class of f_(c,k) is the set of all q maps with multiplier c; there are d − 1 such classes.'
+  after:
+  - formulas
+- id: count
+  output: The three families contain every element, so there are (q − 1)/d + d classes and the class equation is qd = 1 + ((q − 1)/d)·d + (d − 1)·q.
+  after:
+  - translations
+  - sweep
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Products/OrderPQClasses.lean
+  declaration: Arche.Lessons.Products.OrderPQClasses.conjugateByMultipliersAndByTranslations
+  scope: 'For a prime q and a subgroup U of the units modulo q, with d the order of U and G_U modelled as the semidirect product of Z/q by U (the pair (k, c) standing for x ↦ cx + k), proves the whole statement by the steps of the atom; classes are ConjClasses.carrier. Step formulas: `formulas` proves (F3) and (F4), quoted from grp.zoo.affine-group-of-fp, by computing in the semidirect product, and identityClass gives the class of the identity. Step translations: `translations` shows by (F3) that the class of t_s, s ≠ 0, is the set of t_(cs) with c in U and has d elements by cancellation; translationFamily indexes these classes by the cosets of U and counts (q − 1)/d of them (Mathlib''s Subgroup.card_eq_card_quotient_mul_card_subgroup for the quoted grp.cosets.lagrange, and ZMod.card_units). Step sweep, the core step: `sweep` shows that every conjugate of f_(c,k), c ≠ 1, has multiplier c because the multiplier is a homomorphism into a commutative group (SemidirectProduct.rightHom), and that conjugation by the translation with s = (1 − c)⁻¹(k'' − k) reaches every f_(c,k'') by (F4); the class has q elements, and sweepFamily counts d − 1 such classes. Step count: the three families cover the group and have disjoint class labels (separate), so there are (q − 1)/d + d classes, the group has qd elements and the class equation holds. Family S n m says that exactly n classes meet S and each lies in S and has m elements. The older affineConjugate_iff is not used. The boundary cases are not formalised.'

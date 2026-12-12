@@ -3,28 +3,48 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  *Idea.* The characteristic polynomial of $A$ is a real cubic. Its complex roots have modulus $1$ and product $\det A = 1$. A real cubic has a real root, and the two conditions then force one root to be $1$.
+  **Proof of Euler's rotation theorem: a real root of the characteristic cubic.**
 
-  *The roots.* Let $\chi(\lambda) = \det(\lambda I - A)$, a monic polynomial of degree $3$ with real coefficients. Over $\mathbb{C}$ it factors as $(\lambda - \lambda_1)(\lambda - \lambda_2)(\lambda - \lambda_3)$. Putting $\lambda = 0$ gives $-\lambda_1\lambda_2\lambda_3 = \det(-A) = -\det A$, so
+  *Idea.* A non-zero vector fixed by $A$ exists exactly when $1$ is a root of the characteristic polynomial of $A$. This polynomial is a real cubic. Its three complex roots have modulus $1$, because $A$ preserves length, and their product is $\det A = 1$. A real cubic has a real root, and the other two roots are real or complex conjugates of each other. In each case modulus $1$ and product $1$ force one root to be $1$.
+
+  *Notation.* $I$ is the $3 \times 3$ identity matrix. The characteristic polynomial of $A$ is $\chi(\lambda) = \det(\lambda I - A)$, a monic polynomial of degree $3$ with real coefficients. For a complex number $\lambda$, $\bar\lambda$ is its complex conjugate and $|\lambda|$ its modulus, so $\lambda\bar\lambda = |\lambda|^2$. For $z \in \mathbb{C}^3$, $\bar z$ is the vector of the conjugates of the entries of $z$.
+
+  **Step 1 (the three roots have product $1$).** Over $\mathbb{C}$ every polynomial is a product of linear factors, so
+
+  $$\chi(\lambda) = (\lambda - \lambda_1)(\lambda - \lambda_2)(\lambda - \lambda_3)$$
+
+  with complex numbers $\lambda_1, \lambda_2, \lambda_3$, the roots of $\chi$ counted with multiplicity. Put $\lambda = 0$. The right side is $(-\lambda_1)(-\lambda_2)(-\lambda_3) = -\lambda_1\lambda_2\lambda_3$. The left side is $\det(-A) = (-1)^3 \det A = -1$, because $\det A = 1$ ([[grp.linear.determinant-laws]]). So
 
   $$\lambda_1 \lambda_2 \lambda_3 = 1 .$$
 
-  *Each root has modulus $1$.* Let $\lambda$ be a root. Then $\lambda I - A$ is a singular complex matrix, so there is a non-zero $z \in \mathbb{C}^3$ with $Az = \lambda z$. As $A$ is real, $A\bar z = \bar\lambda \bar z$. Then
+  **Step 2 (each root has modulus $1$).** Let $\lambda$ be a complex root of $\chi$. Then $\det(\lambda I - A) = 0$, so the complex matrix $\lambda I - A$ is not invertible ([[grp.linear.determinant-laws]]). A linear map from a finite-dimensional space to itself that is not invertible is not injective, so there is a non-zero $z \in \mathbb{C}^3$ with $(\lambda I - A)z = 0$, that is, $Az = \lambda z$. Conjugating every entry and using that the entries of $A$ are real gives $A\bar z = \bar\lambda \bar z$. Since $A^{\mathsf T} A = I$,
 
-  $$\bar z^{\mathsf T} z = \bar z^{\mathsf T} A^{\mathsf T} A z = (A \bar z)^{\mathsf T} (A z) = \bar\lambda \lambda\; \bar z^{\mathsf T} z ,$$
+  $$\bar z^{\mathsf T} z = \bar z^{\mathsf T} A^{\mathsf T} A z = (A \bar z)^{\mathsf T} (A z) = (\bar\lambda \bar z)^{\mathsf T}(\lambda z) = \bar\lambda \lambda\; \bar z^{\mathsf T} z .$$
 
-  and $\bar z^{\mathsf T} z = |z_1|^2 + |z_2|^2 + |z_3|^2 > 0$, so $|\lambda|^2 = 1$.
+  Here $\bar z^{\mathsf T} z = |z_1|^2 + |z_2|^2 + |z_3|^2$ is a positive real number, because $z \ne 0$. Dividing by it gives $\bar\lambda\lambda = 1$, that is, $|\lambda| = 1$.
 
-  *One root is $1$.* A real polynomial of odd degree has a real root, because it takes values of both signs; let $\lambda_3$ be real. Then $\chi(\lambda) = (\lambda - \lambda_3)\, q(\lambda)$ with $q$ a real monic quadratic, whose roots $\lambda_1, \lambda_2$ are both real or are complex conjugates of each other and not real.
+  **Step 3 (the core step: one root is $1$).** *Claim: $\chi(1) = 0$.*
 
-  - If $\lambda_1$ and $\lambda_2$ are not real, then $\lambda_2 = \bar\lambda_1$ and $\lambda_1\lambda_2 = |\lambda_1|^2 = 1$, so $\lambda_3 = 1$.
-  - If all three roots are real, each is $1$ or $-1$. Their product is $1$, so the number of roots equal to $-1$ is even, hence at most $2$, and some root is $1$.
+  A real polynomial of odd degree has a real root: the cubic $\chi(\lambda)$ is positive for large positive $\lambda$ and negative for large negative $\lambda$, and it is continuous, so it takes the value $0$ in between. Number the roots so that $\lambda_3$ is real. By Step 2, $\lambda_3$ is $1$ or $-1$.
 
-  *Part 1.* In both cases $\chi(1) = \det(I - A) = 0$. So the real matrix $A - I$ is singular, and there is a non-zero $x \in \mathbb{R}^3$ with $Ax = x$. Put $u = x/|x|$.
+  Dividing by $\lambda - \lambda_3$ gives $\chi(\lambda) = (\lambda - \lambda_3)\, q(\lambda)$ with $q(\lambda) = (\lambda - \lambda_1)(\lambda - \lambda_2)$ a monic quadratic with real coefficients. If $\lambda_1$ is not real, then $\bar\lambda_1$ is also a root of $q$, because $q(\bar\lambda_1) = \overline{q(\lambda_1)} = 0$ for a polynomial with real coefficients; it is different from $\lambda_1$, so it is the other root: $\lambda_2 = \bar\lambda_1$. If $\lambda_1$ is real, then so is $\lambda_2$, because $\lambda_1 + \lambda_2$ is a coefficient of $q$ up to sign and is real. So there are two cases.
 
-  *Parts 2 to 4.* Apply [[grp.linear.rotation-about-a-fixed-unit-vector]] to $A$ and $u$: its part 1 is part 2 here, its part 3 gives the trace, and its parts 2, 4 and 5 give part 4. For part 3, if $\operatorname{tr} A = 3$ then $\cos t = 1$, so $t \in 2\pi\mathbb{Z}$, $A$ fixes $u$, $v$ and $w$, and $A = I$. $\blacksquare$
+  - *$\lambda_1$ and $\lambda_2$ are not real.* Then $\lambda_2 = \bar\lambda_1$ and $\lambda_1\lambda_2 = |\lambda_1|^2 = 1$ by Step 2. By Step 1, $\lambda_3 = \lambda_1\lambda_2\lambda_3 = 1$.
+  - *All three roots are real.* By Step 2 each of them is $1$ or $-1$. If all three were $-1$, their product would be $-1$, against Step 1. So some root is $1$.
 
-  *What the proof shows in addition.* The other two roots have product $1$ and sum $\operatorname{tr} A - 1 = 2\cos t$, so they are $\cos t \pm i \sin t$: the complex eigenvalues of $A$ are $1$, $e^{it}$ and $e^{-it}$.
+  In both cases $1$ is a root of $\chi$: $\chi(1) = \det(I - A) = 0$.
+
+  **Step 4 (a fixed unit vector; part 1).** $I - A$ is a real matrix of determinant $0$, so it is not invertible, hence not injective as a map of $\mathbb{R}^3$, and there is a non-zero $x \in \mathbb{R}^3$ with $(I - A)x = 0$, that is, $Ax = x$. Put $u = x/|x|$. Then $|u| = 1$ and $Au = u$. This is part 1.
+
+  **Step 5 (the rotation about $u$; parts 2 to 4).** Let $u$ be any unit vector with $Au = u$, and apply [[grp.linear.rotation-about-a-fixed-unit-vector]] to $A$ and $u$.
+
+  - *Part 2* is part 1 of that proposition.
+  - *Part 3.* Its part 3 is $\operatorname{tr} A = 1 + 2\cos t$, so $\cos t = (\operatorname{tr} A - 1)/2$ is determined by $A$. If $A = I$ then $\operatorname{tr} A = 3$. Conversely, if $\operatorname{tr} A = 3$ then $\cos t = 1$, hence $\sin t = 0$, and the two equations of part 2 read $Av = v$ and $Aw = w$. So $A$ fixes the three vectors $u, v, w$ of a basis, and $A = I$.
+  - *Part 4.* Let $A \ne I$. By its part 4 the vectors fixed by $A$ are the multiples of $u$. The unit vectors among the multiples $cu$ are those with $|c| = 1$, namely $u$ and $-u$; so a fixed unit vector is determined up to sign. By its part 2 the number $t$ is determined by $A$ and $u$ up to a multiple of $2\pi$, and by its part 5 the vector $-u$ goes with the number $-t$. $\blacksquare$
+
+  *Where the hypotheses were used.* $A^{\mathsf T} A = I$ gives the modulus $1$ of the roots in Step 2. $\det A = 1$ gives the product of the roots in Step 1. That $A$ is real is used three times: for $A\bar z = \bar\lambda \bar z$ in Step 2, for the real root and the conjugate pair in Step 3, and for a real vector $x$ in Step 4. The dimension $3$ is odd, which is what gives the real root; in $SO(2)$ the roots of a quarter turn are $i$ and $-i$.
+
+  *What the proof shows in addition.* The roots other than the root $1$ have product $1$. Their sum is $\operatorname{tr} A - 1 = 2\cos t$, because the coefficient of $\lambda^2$ in $\chi$ is $-(\lambda_1 + \lambda_2 + \lambda_3)$ from the factorisation and $-\operatorname{tr} A$ from the determinant. So they are $\cos t \pm i \sin t$: the complex eigenvalues of $A$ are $1$, $e^{it}$ and $e^{-it}$.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 659
@@ -33,17 +53,35 @@ proves: grp.linear.euler-rotation-theorem
 scope_review: reconciled
 references:
 - grp.linear.rotation-about-a-fixed-unit-vector
+- grp.linear.determinant-laws
 steps:
 - id: roots
-  output: The three complex roots of the characteristic polynomial have modulus 1 and product 1.
+  inputs:
+  - over the complex numbers a polynomial is a product of linear factors
+  output: The characteristic polynomial has three complex roots, counted with multiplicity, and their product is det A = 1.
+- id: modulus-one
+  inputs:
+  - a complex matrix of determinant 0 has a non-zero kernel
+  output: Each complex root λ has an eigenvector z, and comparing z̄ᵀz with (Az̄)ᵀ(Az) gives |λ| = 1.
 - id: root-one
-  output: One root is real; the other two are a conjugate pair of product 1, or real and equal to ±1; in both cases 1 is a root, so A fixes a unit vector u.
+  inputs:
+  - a real polynomial of odd degree has a real root
+  output: 'core step: one root is real; the other two are a conjugate pair of product 1, or real and equal to ±1; in both cases 1 is a root, so det(I − A) = 0.'
   after:
   - roots
-- id: normal-form
-  output: In a positive orthonormal basis beginning with u, A is the rotation by t of the plane perpendicular to u; the trace, the axis and the angle follow.
+  - modulus-one
+- id: unit-vector
+  inputs:
+  - a real matrix of determinant 0 has a non-zero kernel
+  output: There is a non-zero real x with Ax = x, and u = x/|x| is a unit vector with Au = u.
   after:
   - root-one
+- id: normal-form
+  inputs:
+  - an element of SO(3) with a fixed unit vector u is a rotation about u
+  output: In a positive orthonormal basis beginning with u, A is the rotation by t of the plane perpendicular to u; the trace, the axis and the angle follow.
+  after:
+  - unit-vector
 requires:
 - atom: grp.linear.determinant-laws
   capability: apply
@@ -53,3 +91,7 @@ requires:
   reason: Once a fixed unit vector is found, that proposition gives the rotation of the perpendicular plane, the trace formula and the uniqueness of the axis and the angle.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/EulerByCubic.lean
+  declaration: Arche.Lessons.Linear.EulerByCubic.eulerByCubic
+  scope: 'Proves parts 1 to 4, with the statement of EulerRotation.eulerRotation, for a real 3 by 3 matrix A in SO(3), by the steps of the atom in order. Step roots is threeRoots: the characteristic polynomial over ℂ is monic of degree 3 and splits (IsAlgClosed.splits), giving three factors with multiplicity, and their product is 1 by evaluation at 0 with Matrix.eval_charpoly and Matrix.det_neg. Step modulus-one is modulusOne: an eigenvector from Matrix.exists_mulVec_eq_zero_iff over ℂ, the conjugate equation, and the comparison of star z ⬝ᵥ z with its image under A from AᵀA = 1; no library theorem on eigenvalues of unitary matrices is used. Step root-one, the core step, is rootOne with renumber and quadratic: IsRealClosed.exists_isRoot_of_odd_natDegree is the quoted real root of a polynomial of odd degree; division by the linear factor gives the real quadratic; the conjugate of a root that is not real is the other root, and if one root is real so is the other, by the linear coefficient; then the two cases, conjugate pair of product 1 or three real signs not all −1, give det(1 − A) = 0. Step unit-vector takes a real kernel vector by Matrix.exists_mulVec_eq_zero_iff and normalises it. Step normal-form quotes EulerRotation.rotation, the certificate of grp.linear.rotation-about-a-fixed-unit-vector. No step is left out. The closing remark of the atom, that the other eigenvalues are e^{it} and e^{−it}, is outside the steps and is not formalised.'

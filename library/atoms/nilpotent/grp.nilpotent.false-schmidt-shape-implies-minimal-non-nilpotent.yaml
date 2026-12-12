@@ -1,0 +1,15 @@
+id: grp.nilpotent.false-schmidt-shape-implies-minimal-non-nilpotent
+kind: refuted-claim
+cluster: nilpotent
+status: draft
+body: |-
+  **False: "let $G$ be a finite group that is not nilpotent, of order $p^a q^b$ for primes $p \ne q$, with a normal Sylow $q$-subgroup and cyclic Sylow $p$-subgroups whose proper subgroups are central in $G$. Then every proper subgroup of $G$ is nilpotent."**
+
+  *Why it is tempting.* These are the conclusions of Schmidt's theorem ([[grp.nilpotent.schmidt-minimal-non-nilpotent]]) about a minimal non-nilpotent group, and all ten minimal non-nilpotent groups of order at most $24$ have this shape. It is easy to read the theorem as a description that singles those groups out.
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+references:
+- grp.nilpotent.schmidt-minimal-non-nilpotent
+prerequisite_assessment:
+  assessor: Fable
+  reason: The claim is stated in the terms of Schmidt's theorem, which is named in the text; reading it needs nothing beyond that statement's own prerequisites, and it is refuted by the witness, which carries its own list.

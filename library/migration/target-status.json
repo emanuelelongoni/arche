@@ -1087,10 +1087,16 @@
     "document": "migration/lessons/groups/free/13-nielsen-schreier.json"
   },
   "grp.free.coset-enumeration-correct": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
-    "description": "if the procedure stops with a complete table of k rows then the subgroup has index k and the table is the action on its cosets; if the index is finite and every row is eventually scanned, the procedure stops"
+    "description": "if the procedure stops with a complete table of k rows then the subgroup has index k and the table is the action on its cosets; if the index is finite and every row is eventually scanned, the procedure stops",
+    "successors": [
+      "grp.free.coset-enumeration-correct",
+      "grp.free.coset-enumeration-tables-are-sound",
+      "grp.free.sound-closed-coset-table",
+      "grp.free.coset-enumeration-terminates"
+    ]
   },
   "grp.free.kernel-of-free-product-to-direct-product": {
     "state": "planned",
@@ -1099,16 +1105,25 @@
     "description": "the kernel of the natural map G * H -> G x H is free, with basis the commutators g h g^-1 h^-1 for g in G and h in H not e; for finite G, H it has rank (|G| - 1)(|H| - 1) and index |G| |H|"
   },
   "grp.free.coset-enumeration": {
-    "state": "planned",
-    "incoming_atoms": 8,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
-    "description": "the Todd-Coxeter procedure for a finite presentation and a finitely generated subgroup: a coset table, one scan of each relator from each row and of each subgroup generator from row 1, definitions of new rows, deductions and coincidences"
+    "description": "the Todd-Coxeter procedure for a finite presentation and a finitely generated subgroup: a coset table, one scan of each relator from each row and of each subgroup generator from row 1, definitions of new rows, deductions and coincidences",
+    "successors": [
+      "grp.free.coset-enumeration"
+    ]
   },
   "grp.free.higman-relations-no-finite-quotients": {
-    "state": "planned",
-    "incoming_atoms": 5,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
-    "description": "for n >= 2 the group with generators x_1, ..., x_n and relations x_i x_(i+1) x_i^-1 = x_(i+1)^2 (indices mod n) has no non-trivial finite quotient; for n = 2 and n = 3 it is trivial, and for n = 4 it is infinite (stated)"
+    "description": "for n >= 2 the group with generators x_1, ..., x_n and relations x_i x_(i+1) x_i^-1 = x_(i+1)^2 (indices mod n) has no non-trivial finite quotient; for n = 2 and n = 3 it is trivial, and for n = 4 it is infinite (stated)",
+    "successors": [
+      "grp.free.higman-relations-no-finite-quotients",
+      "grp.free.higman-two-generators-trivial",
+      "grp.free.higman-three-generators-trivial",
+      "grp.free.eg-higman-group-on-four-generators"
+    ]
   },
   "grp.linear.element-orders-in-gl2": {
     "state": "resolved",
@@ -1418,10 +1433,21 @@
     ]
   },
   "grp.nilpotent.schmidt-minimal-non-nilpotent": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.nilpotent.yaml",
-    "description": "a finite group all of whose proper subgroups are nilpotent is solvable; if it is not nilpotent its order is p^a q^b, one Sylow subgroup is normal and the other is cyclic"
+    "description": "a finite group all of whose proper subgroups are nilpotent is solvable; if it is not nilpotent its order is p^a q^b, one Sylow subgroup is normal and the other is cyclic",
+    "successors": [
+      "grp.nilpotent.proper-subgroups-nilpotent-implies-solvable",
+      "grp.nilpotent.schmidt-minimal-non-nilpotent"
+    ]
+  },
+  "grp.nilpotent.schmidt-minimal-non-nilpotent.proof-minimal-counterexample-and-intersecting-maximal-subgroups": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.nilpotent.proper-subgroups-nilpotent-implies-solvable.proof-minimal-counterexample-and-intersecting-maximal-subgroups"
+    ]
   },
   "grp.nilpotent.fitting-theorem": {
     "state": "resolved",

@@ -15,9 +15,9 @@ body: |-
 
   Part 3 describes $F(G)$ by the action of $G$ on its chief factors: an element lies in $F(G)$ exactly when it acts as the identity on every factor of one chief series, and then it does so on every chief factor. No solvability is assumed. Finiteness is used for the nilpotency of $F(G)$ and for the existence of chief series.
 lean:
-  path: lean/Arche/Lessons/Nilpotent/FittingSolvable.lean
-  declaration: Arche.Lessons.Nilpotent.FittingSolvable.fitting_centralises_minimal_normal
-  scope: Part 1 only, for finite G. The minimality hypothesis also admits the trivial subgroup, for which the conclusions hold. Parts 2 and 3 are not formalised.
+  path: lean/Arche/Lessons/Nilpotent/FittingActions.lean
+  declaration: Arche.Lessons.Nilpotent.FittingActions.meetTheCentreOfF
+  scope: 'Parts 1 to 3 for every finite group G: for a minimal normal subgroup N (non-trivial), F centralises N, and N ∩ F = 1 or N ≤ Z(F); F lies in the centraliser of every chief factor; F equals the intersection of the centralisers of the factors of any one chief series, and the intersection of the centralisers of all chief factors. Minimal normal subgroups, chief factors, chief series and the centraliser of a chief factor are defined in the file; that a chief series exists is proved there, the trivial group included.'
 source:
   path: library/migration/source/blueprint/grp.nilpotent.yaml
   first: 530
@@ -46,6 +46,5 @@ requires:
 prerequisite_assessment:
   assessor: Fable
 evidence_assessment:
-  value: replayed
-  assessor: Sol
-  reason: The Lean declaration covers part 1; the remaining parts have the finite replay only.
+  value: certified
+  assessor: Astra

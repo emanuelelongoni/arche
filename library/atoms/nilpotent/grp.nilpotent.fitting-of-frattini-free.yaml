@@ -17,9 +17,9 @@ body: |-
 
   The hypothesis $\Phi(G) = 1$ cannot be dropped from parts 1 and 2. The quaternion group $Q_8$ is nilpotent, so it is its own Fitting subgroup ([[grp.nilpotent.fitting-subgroup]]), and it is not abelian. The cyclic group $C_4$ is its own Fitting subgroup, and its only minimal normal subgroup has order $2$, so its socle is not $F(C_4)$.
 lean:
-  path: lean/Arche/Lessons/Nilpotent/FittingSolvable.lean
-  declaration: Arche.Lessons.Nilpotent.FittingSolvable.fitting_of_frattini_free
-  scope: "Part 1 only: for finite G with trivial Frattini subgroup, F(G) is abelian. Parts 2 to 4 are not formalised."
+  path: lean/Arche/Lessons/Nilpotent/FittingActions.lean
+  declaration: Arche.Lessons.Nilpotent.FittingActions.complementAndSplitIntoMinimalNormalSubgroups
+  scope: 'Part 1 for every finite group with trivial Frattini subgroup; parts 2 to 4 under the further hypothesis that G is solvable: F equals the socle, defined in the file as the join of the minimal normal subgroups; there is a finite independent family of minimal normal subgroups generating F (the internal direct product, stated with iSupIndep and a supremum), each commutative, of prime power order and killed by that prime; there is a subgroup K with FK = G and F ∩ K = 1; C_G(F) = F, and the homomorphism G/F → Aut(F) induced by conjugation is injective. The examples S_4, Q_8 and C_4 are outside the certificate; the replay checks them.'
 source:
   path: library/migration/source/blueprint/grp.nilpotent.yaml
   first: 581
@@ -52,6 +52,5 @@ requires:
 prerequisite_assessment:
   assessor: Fable
 evidence_assessment:
-  value: replayed
-  assessor: Sol
-  reason: The Lean declaration covers part 1; the remaining parts have the finite replay only.
+  value: certified
+  assessor: Astra

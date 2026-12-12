@@ -183,4 +183,157 @@ theorem swap (x y : E) (h : ‖x‖ = ‖y‖) (_hne : x ≠ y) :
   have he : mirror (x - y) x = y := reflection_sub h
   exact ⟨he, (congrArg (mirror (x - y)) he.symm).trans (reflection_reflection _ _)⟩
 
+omit [FiniteDimensional ℝ E] in
+/-- grp.linear.reflections-generate-orthogonal-groups.proof-reflect-a-vector-back-and-induct.
+Coordinates of the simultaneous perpendicularity test. -/
+noncomputable def tests {k : ℕ} (a : Fin k → E) : E →ₗ[ℝ] (Fin k → ℝ) where
+  toFun x i := ⟪x, a i⟫
+  map_add' x y := by ext i; simp [inner_add_left]
+  map_smul' c x := by ext i; simp [real_inner_smul_left]
+
+/-- grp.linear.reflections-generate-orthogonal-groups.proof-reflect-a-vector-back-and-induct.
+lower-bound via the one map with all normals as rows. -/
+theorem simultaneousBound (l : List E) (hl : 0 ∉ l) : codim (mirrors l) ≤ l.length := by
+  let T := tests l.get
+  have inc : LinearMap.ker T ≤ fixed (mirrors l) := by
+    intro x hx
+    have perp (a : E) (ha : a ∈ l) : ⟪x, a⟫ = 0 := by
+      obtain ⟨i, rfl⟩ := List.mem_iff_get.mp ha
+      exact congrFun (LinearMap.mem_ker.mp hx) i
+    have all (t : List E) (ht : t ⊆ l) : mirrors t x = x := by
+      induction t with
+      | nil => rfl
+      | cons a t ih =>
+        have ha := ht List.mem_cons_self
+        have hn : a ≠ 0 := fun h => hl (h ▸ ha)
+        change mirror a (mirrors t x) = x
+        rw [ih (fun _ h => ht (List.mem_cons_of_mem _ h))]
+        exact ((mirrorFacts a hn).2.1 x).mpr (perp a ha)
+    exact sub_eq_zero.mpr (all l (fun _ h => h)).symm
+  have hr : finrank ℝ (LinearMap.range T) ≤ l.length := by
+    simpa using (LinearMap.range T).finrank_le
+  have := T.finrank_range_add_finrank_ker
+  have h := Submodule.finrank_mono inc
+  unfold codim
+  omega
+
+/-- grp.linear.reflections-generate-orthogonal-groups.proof-reflect-a-vector-back-and-induct.
+reflect-back (core), with no restriction on the moved vector. -/
+theorem reflectBack (A : E ≃ₗᵢ[ℝ] E) (x : E) (hx : A x ≠ x) :
+    codim (mirror (A x - x) * A) < codim A := by
+  let a := A x - x
+  let s := mirror a
+  have ha : a ≠ 0 := sub_ne_zero.mpr hx
+  have hit : s (A x) = x := (swap _ _ (A.norm_map x) hx).1
+  have inc : fixed A ≤ fixed (s * A) := by
+    intro w hw
+    have he : A w = w := (sub_eq_zero.mp hw).symm
+    have perp : ⟪w, a⟫ = 0 := by
+      have eq := A.inner_map_map w x
+      rw [he] at eq
+      rw [show a = A x - x from rfl, inner_sub_right, eq, sub_self]
+    have hs : s w = w := ((mirrorFacts a ha).2.1 w).mpr perp
+    change w - s (A w) = 0
+    rw [he, hs, sub_self]
+  have strict : fixed A < fixed (s * A) :=
+    lt_of_le_not_ge inc fun back =>
+      hx (sub_eq_zero.mp (back (show x ∈ fixed (s * A) from sub_eq_zero.mpr hit.symm))).symm
+  have dim := Submodule.finrank_lt_finrank_of_lt strict
+  have bound := (fixed (s * A)).finrank_le
+  change finrank ℝ E - finrank ℝ (fixed (s * A)) < finrank ℝ E - finrank ℝ (fixed A)
+  omega
+
+/-- grp.linear.reflections-generate-orthogonal-groups.proof-reflect-a-vector-back-and-induct.
+induct on the codimension itself and then apply the lower bound. -/
+theorem inductLength (A : E ≃ₗᵢ[ℝ] E) :
+    ∃ l : List E, 0 ∉ l ∧ l.length = codim A ∧ A = mirrors l := by
+  have upperBound (d : ℕ) (B : E ≃ₗᵢ[ℝ] E) (hd : codim B = d) :
+      ∃ l : List E, 0 ∉ l ∧ l.length ≤ d ∧ B = mirrors l := by
+    induction d using Nat.strong_induction_on generalizing B with
+    | ind d ih =>
+      by_cases hz : d = 0
+      · have full : fixed B = ⊤ := by
+          apply Submodule.eq_top_of_finrank_eq
+          have := (fixed B).finrank_le
+          unfold codim at hd
+          omega
+        have idB : B = 1 := by
+          ext x
+          have hx : x ∈ fixed B := by rw [full]; trivial
+          exact (sub_eq_zero.mp hx).symm
+        exact ⟨[], by simp, Nat.zero_le _, idB⟩
+      have moved : ∃ x, B x ≠ x := by
+        by_contra! h
+        have full : fixed B = ⊤ := top_unique fun x _ => sub_eq_zero.mpr (h x).symm
+        rw [codim, full, finrank_top, Nat.sub_self] at hd
+        exact hz hd.symm
+      obtain ⟨x, hx⟩ := moved
+      let a := B x - x
+      have ha : a ≠ 0 := sub_ne_zero.mpr hx
+      have lt : codim (mirror a * B) < d := (reflectBack B x hx).trans_eq hd
+      obtain ⟨l, hl, len, he⟩ := ih _ lt (mirror a * B) rfl
+      refine ⟨a :: l, by simp [hl, Ne.symm ha], by rw [List.length_cons]; omega, ?_⟩
+      change B = mirror a * mirrors l
+      rw [← he, ← mul_assoc, (mirrorFacts a ha).2.2, one_mul]
+  obtain ⟨l, hl, len, he⟩ := upperBound _ A rfl
+  exact ⟨l, hl, le_antisymm len (he.symm ▸ simultaneousBound l hl), he⟩
+
+/-- grp.linear.reflections-generate-orthogonal-groups.proof-reflect-a-vector-back-and-induct.
+Exact length, generation, sharpness, determinant and dimension-three consequences. -/
+theorem reflectBackAndInduct (A : E ≃ₗᵢ[ℝ] E) :
+    (∃ l : List E, 0 ∉ l ∧ l.length = codim A ∧ A = mirrors l) ∧
+    (∀ l : List E, 0 ∉ l → A = mirrors l → codim A ≤ l.length) ∧
+    codim A ≤ finrank ℝ E ∧
+    Subgroup.closure {s : E ≃ₗᵢ[ℝ] E | ∃ a : E, a ≠ 0 ∧ s = mirror a} = ⊤ ∧
+    codim (LinearIsometryEquiv.neg ℝ (E := E)) = finrank ℝ E ∧
+    (∀ l : List E, 0 ∉ l → LinearMap.det (mirrors l).toLinearMap = (-1 : ℝ)^l.length) ∧
+    LinearMap.det A.toLinearMap = (-1 : ℝ)^codim A ∧
+    (LinearMap.det A.toLinearMap = 1 ↔ Even (codim A)) ∧
+    (finrank ℝ E = 3 → LinearMap.det A.toLinearMap = 1 →
+      (∃ a b : E, a ≠ 0 ∧ b ≠ 0 ∧ A = mirror a * mirror b) ∧ (A ≠ 1 → codim A = 2)) ∧
+    (finrank ℝ E = 3 → LinearMap.det A.toLinearMap = -1 → codim A = 1 ∨ codim A = 3) := by
+  -- lower-bound
+  have minimal : ∀ l : List E, 0 ∉ l → A = mirrors l → codim A ≤ l.length := by
+    rintro l hl rfl
+    exact simultaneousBound l hl
+  -- reflect-back and induct: inductLength applies reflectBack at each descent.
+  obtain ⟨l, hl, len, he⟩ := inductLength A
+  -- at-most-n
+  have bound : codim A ≤ finrank ℝ E := Nat.sub_le _ _
+  let S := {s : E ≃ₗᵢ[ℝ] E | ∃ a : E, a ≠ 0 ∧ s = mirror a}
+  have generate : Subgroup.closure S = ⊤ := by
+    have words (t : List E) (ht : 0 ∉ t) : mirrors t ∈ Subgroup.closure S := by
+      induction t with
+      | nil => exact (Subgroup.closure S).one_mem
+      | cons a t ih =>
+        simp only [List.mem_cons, not_or] at ht
+        exact (Subgroup.closure S).mul_mem
+          (Subgroup.subset_closure (show mirror a ∈ S from ⟨a, Ne.symm ht.1, rfl⟩)) (ih ht.2)
+    apply top_unique
+    intro B _
+    obtain ⟨t, ht, _, rfl⟩ := inductLength B
+    exact words t ht
+  -- parity: detProduct multiplies determinants one factor at a time.
+  have sign : LinearMap.det A.toLinearMap = (-1 : ℝ)^codim A := by
+    rw [← len, he, detProduct l hl]
+  have parity : LinearMap.det A.toLinearMap = 1 ↔ Even (codim A) := by
+    rw [sign, neg_one_pow_eq_one_iff_even (by norm_num)]
+  refine ⟨⟨l, hl, len, he⟩, minimal, bound, generate, negIdentity, detProduct, sign, parity, ?_, ?_⟩
+  · intro hd hA
+    have ev := parity.mp hA
+    rw [Nat.even_iff] at ev
+    rcases (show l.length = 0 ∨ l.length = 2 by omega) with h | h
+    · have : Nontrivial E := nontrivial_of_finrank_pos (by omega : 0 < finrank ℝ E)
+      obtain ⟨a, ha⟩ := exists_ne (0 : E)
+      rw [List.length_eq_zero_iff.mp h] at he
+      change A = 1 at he
+      exact ⟨⟨a, a, ha, ha, he.trans (mirrorFacts a ha).2.2.symm⟩, fun hn => (hn he).elim⟩
+    · obtain ⟨a, b, rfl⟩ := List.length_eq_two.mp h
+      simp only [List.mem_cons, List.not_mem_nil, or_false, not_or] at hl
+      exact ⟨⟨a, b, Ne.symm hl.1, Ne.symm hl.2, by simpa [mirrors] using he⟩, fun _ => len.symm⟩
+  · intro hd hA
+    rw [hA, Nat.even_iff] at parity
+    norm_num at parity
+    omega
+
 end Arche.Lessons.Linear.ReflectionsGenerate

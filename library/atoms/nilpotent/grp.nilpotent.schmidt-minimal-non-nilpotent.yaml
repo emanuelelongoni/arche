@@ -1,0 +1,48 @@
+id: grp.nilpotent.schmidt-minimal-non-nilpotent
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (Schmidt: minimal non-nilpotent groups).** A finite group is *minimal non-nilpotent* if it is not nilpotent and every proper subgroup of it is nilpotent. Let $G$ be a minimal non-nilpotent group. Then there are two different primes $p$ and $q$ such that:
+
+  1. *The order.* $|G| = p^a q^b$ with $a \ge 1$ and $b \ge 1$.
+  2. *A normal Sylow subgroup.* $G$ has a normal Sylow $q$-subgroup $Q$. It is then the only Sylow $q$-subgroup of $G$.
+  3. *A cyclic Sylow subgroup.* Every Sylow $p$-subgroup $P$ of $G$ is cyclic, and it is not normal in $G$.
+  4. *What is central.* For every Sylow $p$-subgroup $P$ of $G$: $G = PQ$, and every proper subgroup of $P$ is contained in the centre $Z(G)$.
+
+  So the order of a minimal non-nilpotent group has exactly two prime divisors, exactly one of its two kinds of Sylow subgroup is normal, and the other kind is cyclic. By part 3 the primes cannot be exchanged: $q$ is the prime whose Sylow subgroup is normal.
+
+  A minimal non-nilpotent group is solvable: that is [[grp.nilpotent.proper-subgroups-nilpotent-implies-solvable]], and the proof of the present theorem starts from it. The ten minimal non-nilpotent groups of order at most $24$ are tabulated in the solution of Exercise 16 of the lesson on finite nilpotent groups ([[x.grp.nilpotent.finite-characterisation.16.solution]]); the smallest is $S_3$, with $p = 2$, $q = 3$.
+
+  The normal Sylow subgroup $Q$ need not be cyclic, or even abelian: in $A_4$ it is the four-group, and in $SL_2(\mathbb{F}_3)$ it is $Q_8$ (both are in that table). The theorem does not say that conditions 1 to 4 make a group minimal non-nilpotent, and they do not: [[grp.nilpotent.false-schmidt-shape-implies-minimal-non-nilpotent]].
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 681
+  last: 681
+references:
+- grp.nilpotent.false-schmidt-shape-implies-minimal-non-nilpotent
+- grp.nilpotent.proper-subgroups-nilpotent-implies-solvable
+- x.grp.nilpotent.finite-characterisation.16.solution
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The hypothesis is that the group is not nilpotent while every proper subgroup is.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Parts 2, 3 and 4 are about the Sylow subgroups of the group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 3 says that a Sylow subgroup is cyclic.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 4 says that certain subgroups lie in the centre.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Nilpotent/SchmidtMinimalNonNilpotent.lean
+  declaration: Arche.Lessons.Nilpotent.SchmidtMinimalNonNilpotent.schmidt
+  scope: >-
+    All four parts. G is a type with a group structure and Finite G, and the only further hypotheses are that G is not nilpotent and that every subgroup H ≠ ⊤ is nilpotent. The conclusion gives primes p ≠ q with Nat.card G = p ^ a * q ^ b for some a ≥ 1 and b ≥ 1 (part 1); every Sylow q-subgroup is normal, which is the same as the existence of a normal one, then the only one (part 2); every Sylow p-subgroup is cyclic and not normal (part 3); and for every Sylow p-subgroup P and Sylow q-subgroup Q the join P ⊔ Q is ⊤, which is the product PQ because Q is normal, and every subgroup H ≤ P with H ≠ P lies in Subgroup.center G (part 4). The remarks after the theorem (solvability, the table of small cases, the shape of Q, the failed converse) are not in the declaration.
+evidence_assessment:
+  value: certified
+  assessor: Astra

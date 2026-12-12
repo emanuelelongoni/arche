@@ -33,6 +33,29 @@ references:
 - grp.linear.finite-subgroups-of-so3
 - grp.zoo.s4-cube
 - tech.identify-by-a-faithful-action-and-order
+steps:
+- id: test
+  output: R has 9 elements of order 2, 8 of order 3 and 6 of order 4, as S₄ has. The invariant does not
+    separate the two groups.
+  technique: tech.distinguish-by-an-invariant
+- id: act
+  inputs:
+  - the four long diagonals of the cube
+  output: R permutes the four diagonals, which gives a homomorphism π from R to S₄.
+- id: faithful
+  inputs:
+  - v₄ = v₂ + v₃ − v₁
+  - a rotation has determinant 1
+  output: A rotation carrying each diagonal to itself is the identity, so π is injective.
+  after:
+  - act
+- id: compare
+  inputs:
+  - '|R| = 24 = |S₄|'
+  output: π is an isomorphism from R to S₄.
+  after:
+  - faithful
+  technique: tech.identify-by-a-faithful-action-and-order
 annotations:
   technique_note:
   - '[[tech.identify-by-a-faithful-action-and-order]]. The present move was used only as a test, and its

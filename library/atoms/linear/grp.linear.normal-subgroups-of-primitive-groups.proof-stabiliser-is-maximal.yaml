@@ -37,6 +37,33 @@ references:
 - grp.cosets.product-is-subgroup
 - grp.linear.primitive-iff-maximal-stabiliser
 - tech.supplement-a-maximal-subgroup
+steps:
+- id: maximal
+  inputs:
+  - the action is primitive
+  output: Gₓ is a maximal subgroup of G.
+- id: product
+  inputs:
+  - N normal in G
+  output: NGₓ is a subgroup of G containing Gₓ.
+- id: supplement
+  output: NGₓ = Gₓ or NGₓ = G.
+  after:
+  - maximal
+  - product
+  technique: tech.supplement-a-maximal-subgroup
+- id: inside
+  inputs:
+  - NGₓ = Gₓ
+  output: N ≤ Gₓ, hence N ≤ gGₓg⁻¹, the stabiliser of g·x, for every g. So N ≤ K.
+  after:
+  - supplement
+- id: transitive
+  inputs:
+  - NGₓ = G
+  output: X = G·x = N·(Gₓ·x) = N·x, so N is transitive.
+  after:
+  - supplement
 annotations:
   uses_note:
   - '[[grp.linear.primitive-iff-maximal-stabiliser]], [[grp.cosets.product-is-subgroup]], [[grp.actions.stabilisers-conjugate]],

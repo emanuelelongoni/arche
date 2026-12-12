@@ -32,6 +32,32 @@ scope_review: reconciled
 references:
 - grp.actions.transporter-is-coset
 - grp.cosets.lagrange
+steps:
+- id: sort
+  inputs:
+  - G finite
+  - the map g ↦ g·x from G to the orbit of x
+  output: 'G is the disjoint union of the sets T_y = {g : g·x = y}, one for each point y of the orbit.'
+- id: fibre
+  inputs:
+  - an element h with h·x = y
+  output: T_y = hGₓ.
+  after:
+  - sort
+  technique: tech.fibres-are-cosets
+- id: equal-piles
+  output: k ↦ hk is a bijection from Gₓ to hGₓ, so every T_y has |Gₓ| elements.
+  after:
+  - fibre
+- id: total
+  inputs:
+  - '|G| counted directly'
+  - '|G| counted as the sum of the |T_y| over the orbit'
+  output: '|G| = |G·x| |Gₓ|.'
+  after:
+  - sort
+  - equal-piles
+  technique: tech.count-two-ways
 annotations:
   uses_note:
   - '[[grp.actions.transporter-is-coset]] and nothing else; in particular not [[grp.cosets.lagrange]].'

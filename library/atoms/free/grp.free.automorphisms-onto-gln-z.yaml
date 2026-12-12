@@ -41,3 +41,10 @@ requires:
     way, with integer entries.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/AutomorphismsOntoGLnZ.lean
+  declaration: Arche.Lessons.Free.AutomorphismsOntoGLnZ.automorphismsOntoGLnZ
+  scope: 'All four statements, for the free group on any finite type ι with decidable equality; the prose takes n ≥ 1 and the Lean statement also covers the empty basis. M is defined in the file as a monoid homomorphism MulAut (FreeGroup ι) →* GL ι ℤ (statement 2 is carried by its type; composition is the product of MulAut as in the prose). The theorem gives: the formula (expSum (φ w)).toAdd = M φ *ᵥ (expSum w).toAdd (statement 1), where FreeGroup.expSum is TauCeti''s exponent-sum homomorphism with expSum (of j) the j-th basis vector; the entry formula (M φ) i j = coordinate i of expSum (φ (of j)), which is the prose''s definition of M by columns; Function.Surjective M (statement 3); M (MulAut.conj g) = 1 for every g, and for Nontrivial ι that conjugation by each basis element is not the identity automorphism and M is not injective (statement 4). The remarks (rank one, the free abelian group, the kernel of the exponent-sum map) are not in the file.'
+evidence_assessment:
+  value: certified
+  assessor: Astra

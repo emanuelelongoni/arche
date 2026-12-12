@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof that the kernel of $G \ast H \to G \times H$ is free on the commutators: normal forms.**
 
-  *Idea.* Two things have to be shown: the commutators generate the kernel, and no non-empty reduced word in them is $e$. For the first, the subgroup $N$ they generate is normal, by two identities for commutators; modulo $N$ every element can be sorted into the form $g h$; and $g h$ is in the kernel only if $g = h = e$. For the second, each commutator and each inverse of one is a reduced sequence of four terms, and when such sequences are multiplied the last two terms of the right-hand one are never touched. So a product of $m \ge 1$ of them is never the empty sequence.
+  *Idea.* Two things have to be shown: the commutators generate the kernel, and no non-empty reduced word in them is $e$. For the first, the subgroup $N$ they generate is normal, by two identities for commutators; modulo $N$ every element can be sorted into the form $g h$; and $g h$ is in the kernel only if $g = h = e$. For the second, each commutator and each inverse of one is a reduced sequence of four terms, and when the sequences of a reduced word in the commutators are multiplied, so that no letter is followed by its own inverse, the last two terms of the right-hand one are never touched. So the value of a non-empty reduced word is never the empty sequence.
 
   The notation $\pi$, $K$, $c(g, h)$, $C$ is that of the theorem. Elements of $G \ast H$ are reduced sequences $[a_1, \dots, a_k]$: the terms are not $e$ and neighbours come from different factors. The product of two reduced sequences is the reduced form of their concatenation, and the reduced form does not depend on how it is reached (statements 1 and 2 of [[grp.free.free-product-normal-form]]). Note that $c(g, h) = e$ when $g = e$ or $h = e$.
 
@@ -28,7 +28,7 @@ body: |-
 
   $$c(g, y)^{-1}\, c(g, yh) = y\, g\, y^{-1} g^{-1} \cdot g\, yh\, g^{-1} h^{-1} y^{-1} = y\, g h g^{-1} h^{-1}\, y^{-1} .$$
 
-  The right-hand sides of (a) and (b) are in $N$. So for $z \in G$ and for $z \in H$, conjugation by $z$ maps $C$ into $N$. Conjugation by $z$ is a homomorphism, so it maps every product of elements of $C$ and their inverses into $N$: $z N z^{-1} \subseteq N$. If $z N z^{-1} \subseteq N$ and $z' N z'^{-1} \subseteq N$, then $(z z') N (z z')^{-1} \subseteq z N z^{-1} \subseteq N$. Every element of $G \ast H$ is a product of elements of $G$ and of $H$. So $z N z^{-1} \subseteq N$ for every $z \in G \ast H$: $N$ is normal.
+  The right-hand sides of (a) and (b) are in $N$. So for $z \in G$ and for $z \in H$, conjugation by $z$ maps $C$ into $N$. Conjugation by $z$ respects products and inverses (part 2 of [[grp.cosets.conjugation-preserves-structure]]), so it maps every product of elements of $C$ and their inverses into $N$: $z N z^{-1} \subseteq N$. If $z N z^{-1} \subseteq N$ and $z' N z'^{-1} \subseteq N$, then $(z z') N (z z')^{-1} \subseteq z N z^{-1} \subseteq N$. Every element of $G \ast H$ is a product of elements of $G$ and of $H$. So $z N z^{-1} \subseteq N$ for every $z \in G \ast H$: $N$ is normal.
 
   **Step 3 ($N$ is all of $K$).** Let $S$ be the set of elements of $G \ast H$ of the form $n\, g\, h$ with $n \in N$, $g \in G$, $h \in H$. We show $S = G \ast H$. First, $e \in S$. Next, $S$ is closed under multiplying on the left by an element $x \in G$:
 
@@ -98,6 +98,7 @@ source:
 proves: grp.free.kernel-of-free-product-to-direct-product
 scope_review: reconciled
 references:
+- grp.cosets.conjugation-preserves-structure
 - grp.free.free-product-normal-form
 - grp.free.basis-criterion
 - grp.free.rank
@@ -113,6 +114,13 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Step 6 identifies the quotient by the kernel with the direct product to get the index.
+- atom: grp.free.rank
+  capability: apply
+  reason: Step 6 reads the rank of the kernel off the size of its free basis.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Step 2 extends a statement about conjugates of the generators to the subgroup they generate, using that
+    conjugation respects products and inverses.
 - atom: grp.solvable.commutator
   capability: read
   reason: The basis elements are commutators, and Step 2 uses two identities for commutators of products.
@@ -169,3 +177,7 @@ steps:
   - last-two-terms
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/KernelOfFreeProduct.lean
+  declaration: Arche.Lessons.Free.KernelOfFreeProduct.kernelOfFreeProduct
+  scope: 'Follows the six steps in order; the theorem assembles the private lemmas named here. Step in-kernel: inKernel computes the image of each commutator, puts the subgroup N they generate inside the kernel, and records that N contains c(g, h) also when g or h is the identity. Step normal: normal proves the identities (a) and (b) by expansion and cancellation, extends conjugation from the generators to N (extend), and shows that the set of z with z N z⁻¹ ⊆ N is closed under products; that the two factors generate is Mathlib''s Monoid.Coprod.induction_on. Step generate: generate proves by Monoid.Coprod.induction_on'' that every element is n g h with n in N (the lemma sort, by left multiplication by the factors, with y g = c(g, y)⁻¹ g y), then applies toProd to force g = h = 1. Step letters: kappa lists the four terms of a commutator and of its inverse, letters shows these lists are alternating, without identity letters and have the right value, and distinct gets statement 1; the quoted uniqueness of the reduced form is TauCeti''s Monoid.Coprod.mk_ofList_inj and Monoid.Coprod.mk_ofList_ne_one. Step last-two-terms, the core step: Ends is the invariant P_r (a reduced prefix followed by the last two terms of the current letter), start is the case r = 1, junction is the passage from r to r + 1 with Cases A, B and C of the prose (each in the two orientations of the letters; in Case C the hypothesis that the word is reduced excludes the second cancellation), ends_ne_one says a product with the invariant is not 1, and lastTwoTerms runs the induction along a reduced word (FreeGroup.IsReduced, FreeGroup.isReduced_cons_cons). Step basis-rank-index: faithful shows that the homomorphism from the free group on the pairs is injective, by applying lastTwoTerms to the reduced word of an element (FreeGroup.mk_toWord, FreeGroup.isReduced_toWord, FreeGroup.lift_mk); with its range equal to the kernel (FreeGroup.range_lift_eq_closure and generate) this is the quoted basis criterion, and FreeGroupBasis.ofRepr packages it; the first isomorphism theorem is QuotientGroup.quotientKerEquivOfSurjective, and the index and the count of pairs are computed from it. No step is left out. The prose writes both kinds of letter as κ(a, b) = [a⁻¹, b⁻¹, a, b]; the Lean file keeps a sign for the two orientations instead, so each of Cases A, B, C appears twice.'

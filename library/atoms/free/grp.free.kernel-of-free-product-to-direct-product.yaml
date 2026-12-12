@@ -46,3 +46,10 @@ relations:
     free basis and with it the rank.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/KernelOfFreeProduct.lean
+  declaration: Arche.Lessons.Free.KernelOfFreeProduct.kernelOfFreeProduct
+  scope: 'All three statements, for arbitrary groups G and H with no other hypothesis. K is the kernel of Monoid.Coprod.toProd : G ∗ H →* G × H, Pairs G H is the type of pairs of non-identity elements, and c p = ⁅inl g, inr h⁆ = g h g⁻¹ h⁻¹ is the prose''s c(g, h). Statement 1: c is injective and c p ≠ 1. Statement 2: there is a FreeGroupBasis of K indexed by Pairs G H whose value at p is c p; the rank is then the cardinality of Pairs G H, by the definition of rank and not by a separate Lean statement. Statement 3: toProd is surjective, the quotient by K is isomorphic to G × H, K.index = Nat.card G * Nat.card H (with Lean''s convention that Nat.card of an infinite type is 0, so this is the prose''s claim when G and H are finite), and for finite G and H the number of pairs is (Nat.card G - 1) * (Nat.card H - 1). The remarks are not in the file. A finite replay (eight pairs of small groups: index, abelian invariants and a presentation with no relators) is recorded in library/evidence/replays/grp.free.kernel-of-free-product-to-direct-product.sage.json.'
+evidence_assessment:
+  value: certified
+  assessor: Astra

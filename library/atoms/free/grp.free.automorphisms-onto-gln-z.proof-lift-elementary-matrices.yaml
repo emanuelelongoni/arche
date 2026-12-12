@@ -23,9 +23,9 @@ body: |-
 
   **Step 3 (generators of $GL_n(\mathbb{Z})$; quoted).** For $i \ne j$ and $c \in \mathbb{Z}$ let $E_{ij}(c)$ be the *elementary matrix* that has $1$ on the diagonal, $c$ in row $i$ and column $j$, and $0$ elsewhere. Its $j$-th column is $e_j + c\, e_i$ and its $k$-th column is $e_k$ for $k \ne j$. Let $D$ be the diagonal matrix with entries $-1, 1, \dots, 1$; then $D^2 = I$.
 
-  The following fact of integer linear algebra is quoted, not proved in this library: *every $n \times n$ integer matrix of determinant $1$ is a product of elementary matrices $E_{ij}(c)$.* (It is proved by Euclid's algorithm: adding integer multiples of one row to another makes the entries of a column smaller until only one is left, and then one argues by induction on $n$.)
+  The following fact of integer linear algebra is quoted, not proved in this library: *every $n \times n$ integer matrix of determinant $1$ is a product of elementary matrices $E_{ij}(c)$.* (In outline only: it is proved by Euclid's algorithm. Adding integer multiples of one row to another makes the entries of a column smaller until only one is left, and then one argues by induction on $n$. The outline leaves out how signs and the position of the remaining entry are dealt with; it is not used below.)
 
-  From it: every $A \in GL_n(\mathbb{Z})$ is a product of matrices $E_{ij}(c)$ and $D$. Indeed $\det A \cdot \det A^{-1} = \det I = 1$ with both factors integers, so $\det A$ is $1$ or $-1$. If $\det A = 1$, the quoted fact applies to $A$. If $\det A = -1$, then $\det(DA) = \det D \cdot \det A = 1$, so $DA$ is a product of elementary matrices, and $A = D \cdot (DA)$ because $D^2 = I$.
+  From it: every $A \in GL_n(\mathbb{Z})$ is a product of matrices $E_{ij}(c)$ and $D$. The determinant of an integer matrix is an integer, and the rules $\det(AB) = \det A \det B$, $\det I = 1$ and "the determinant of a diagonal matrix is the product of its diagonal entries" hold for integer matrices, because an integer matrix is also a matrix over the field $\mathbb{Q}$ with the same determinant ([[grp.linear.determinant-laws]]). So $\det D = -1$, and $\det A \cdot \det A^{-1} = \det I = 1$ with both factors integers, so $\det A$ is $1$ or $-1$. If $\det A = 1$, the quoted fact applies to $A$. If $\det A = -1$, then $\det(DA) = \det D \cdot \det A = 1$, so $DA$ is a product of elementary matrices, and $A = D \cdot (DA)$ because $D^2 = I$.
 
   **Step 4 (the core step: each generator is $M$ of an automorphism).** *The elementary matrices.* Fix $i \ne j$ and $c \in \mathbb{Z}$. By [[grp.free.universal-property]] there is a homomorphism $\tau_c \colon F_n \to F_n$ with
 
@@ -33,7 +33,9 @@ body: |-
 
   It changes the basis element $x_j$ and fixes the others; in particular $\tau_c(x_i) = x_i$, because $i \ne j$. We show that $\tau_{-c}$ is its inverse. The composite $\tau_c \circ \tau_{-c}$ is a homomorphism $F_n \to F_n$. It fixes $x_k$ for $k \ne j$, and
 
-  $$\tau_c(\tau_{-c}(x_j)) = \tau_c(x_j x_i^{-c}) = \tau_c(x_j)\, \tau_c(x_i)^{-c} = x_j x_i^{\,c} \cdot x_i^{-c} = x_j .$$
+  $$\tau_c(\tau_{-c}(x_j)) = \tau_c(x_j x_i^{-c}) = \tau_c(x_j)\, \tau_c(x_i)^{-c} = x_j x_i^{\,c} \cdot x_i^{-c} = x_j ,$$
+
+  where the second equality uses that a homomorphism sends powers to powers ([[grp.homs.hom-preserves-structure]]); the same rule gives $\varepsilon(x_i^{\,c}) = c\, \varepsilon(x_i)$ and $\varepsilon(g^{-1}) = -\varepsilon(g)$ below.
 
   So $\tau_c \circ \tau_{-c}$ and the identity agree on the basis, and are equal (the uniqueness in the universal property again). The same computation with $c$ and $-c$ exchanged gives $\tau_{-c} \circ \tau_c = \mathrm{id}$. So $\tau_c$ is a bijective homomorphism, that is, an automorphism of $F_n$. Its matrix: the $j$-th column of $M(\tau_c)$ is
 
@@ -55,12 +57,14 @@ body: |-
 
   because $\varepsilon$ is a homomorphism into $\mathbb{Z}^n$, where the order of the terms of a sum does not matter. So $M(\gamma_g) = I$: every inner automorphism is in the kernel of $M$. Now let $n \ge 2$. By statement 4 of [[grp.free.free-group-small-rank]] the centre of $F_n$ is trivial, so $x_1$ is not central: there is $w$ with $x_1 w \ne w x_1$, that is, $\gamma_{x_1}(w) = x_1 w x_1^{-1} \ne w$. So $\gamma_{x_1}$ is not the identity automorphism, while $M(\gamma_{x_1}) = I = M(\mathrm{id})$: $M$ is not injective. This is statement 4. $\blacksquare$
 
-  *Where the hypotheses were used.* That $x_1, \dots, x_n$ is a free basis is used each time a homomorphism out of $F_n$ is defined by its values on the $x_k$ (the $\sigma_i$, $\tau_c$ and $\delta$) and each time two homomorphisms are compared on the $x_k$. That the basis is finite makes $M(\varphi)$ a square matrix. The condition $i \ne j$ in Step 4 is what makes $\tau_c$ fix $x_i$. The hypothesis $n \ge 2$ is used only at the end of Step 6. The one ingredient taken from outside is the quoted fact of Step 3.
+  *Where the hypotheses were used.* That $x_1, \dots, x_n$ is a free basis is used each time a homomorphism out of $F_n$ is defined by its values on the $x_k$ (the $\sigma_i$, $\tau_c$ and $\delta$) and each time two homomorphisms are compared on the $x_k$. That the basis is finite makes $M(\varphi)$ a square matrix with finite sums in its products, and $n \ge 1$ provides the basis element $x_1$ that $\delta$ inverts. The condition $i \ne j$ in Step 4 is what makes $\tau_c$ fix $x_i$. The hypothesis $n \ge 2$ is used only at the end of Step 6. The one ingredient taken from outside is the quoted fact of Step 3.
 source:
   path: library/migration/source/blueprint/grp.free.yaml
 proves: grp.free.automorphisms-onto-gln-z
 scope_review: reconciled
 references:
+- grp.linear.determinant-laws
+- grp.homs.hom-preserves-structure
 - grp.free.universal-property
 - grp.free.free-group-small-rank
 requires:
@@ -68,6 +72,13 @@ requires:
   capability: apply
   reason: Step 4 defines the homomorphisms that change one basis element by giving their values on the basis; Steps
     1 and 4 use the uniqueness to prove that two homomorphisms out of the free group that agree on the basis are equal.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Step 3 uses that the determinant is multiplicative, that the identity has determinant 1 and that a diagonal
+    matrix has the product of its diagonal entries as determinant, for integer matrices viewed over the rationals.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Steps 4 and 6 use that a homomorphism sends inverses to inverses and powers to powers.
 - atom: grp.free.free-group-small-rank
   capability: apply
   reason: Step 6 uses that the centre of a free group on at least two symbols is trivial, to see that conjugation
@@ -118,3 +129,7 @@ steps:
   - homomorphism
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/AutomorphismsOntoGLnZ.lean
+  declaration: Arche.Lessons.Free.AutomorphismsOntoGLnZ.automorphismsOntoGLnZ
+  scope: 'Follows the six steps in order; the theorem assembles the private lemmas named here. Step formula: the lemma formula builds the two homomorphisms α and β of the prose and proves them equal on the basis by FreeGroup.ext_hom (the uniqueness in the universal property). Step homomorphism: columns_mul gets multiplicativity column by column from formula, columns_one is the identity, and the definition of M takes the inverse matrix from the inverse automorphism. Step generators: the lemma generators shows that a subgroup of GL ι ℤ containing every elementary matrix (TauCeti''s transvectionUnit) and one sign change D p is everything; the determinant of A is 1 or -1 (Matrix.det_mul), D p has determinant -1 (Matrix.det_diagonal) and squares to 1, and the quoted fact that an integer matrix of determinant 1 is a product of elementary matrices is TauCeti.elementarySubgroup_eq_ker_det_of_euclideanDomain, used through TauCeti.elementarySubgroup_le_iff. Step lifts, the core step: tau i j c is defined by FreeGroup.lift, tau_cancel proves tau c ∘ tau (-c) = id on the basis, liftE makes it an automorphism and computes its columns to be those of the elementary matrix, and delta and liftD do the same for the sign change. Step onto: the lemma onto applies generators to the range of M, a subgroup because M is multiplicative. Step inner: the lemma inner computes the columns of a conjugation, and nonidentity uses FreeGroup.center_eq_bot_of_nontrivial (statement 4 of grp.free.free-group-small-rank). No step is left out. Two differences from the prose: the sign change is taken at an arbitrary basis element p in place of the first, and the finite products of Steps 3 and 5 are expressed as membership in a subgroup.'

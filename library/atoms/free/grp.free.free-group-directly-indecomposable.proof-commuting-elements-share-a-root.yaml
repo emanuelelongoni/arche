@@ -14,7 +14,7 @@ body: |-
   - (C) If $u, v \in F$ commute, there are $t \in F$ and integers $i, j$ with $u = t^i$ and $v = t^j$. This is [[grp.free.commuting-elements]].
   - (T) If $u \in F$, $u \ne e$ and $m$ is an integer with $u^m = e$, then $m = 0$. This is [[grp.free.free-groups-torsion-free]].
 
-  Both hold in $A \times B$ as well, because $\theta$ is an isomorphism. For (C): if $u, v \in A \times B$ commute, then $\theta^{-1}(u)$ and $\theta^{-1}(v)$ commute in $F$, so they are $s^i$ and $s^j$ for some $s \in F$, and then $u = \theta(s)^i$ and $v = \theta(s)^j$. For (T): if $u \ne e$ and $u^m = e$ in $A \times B$, then $\theta^{-1}(u) \ne e$ and $\theta^{-1}(u)^m = e$ in $F$, so $m = 0$.
+  Both hold in $A \times B$ as well, because $\theta$ is an isomorphism; the isomorphisms $\theta$ and $\theta^{-1}$ send the identity to the identity and powers to powers ([[grp.homs.hom-preserves-structure]]). For (C): if $u, v \in A \times B$ commute, then $\theta^{-1}(u)$ and $\theta^{-1}(v)$ commute in $F$, so they are $s^i$ and $s^j$ for some $s \in F$, and then $u = \theta(s)^i$ and $v = \theta(s)^j$. For (T): if $u \ne e$ and $u^m = e$ in $A \times B$, then $\theta^{-1}(u) \ne e$ and $\theta^{-1}(u)^m = e$ in $F$, so $m = 0$.
 
   **Step 2 (a commuting pair and its common root).** Put $u = (a, e)$ and $v = (e, b)$ in $A \times B$. They commute:
 
@@ -42,6 +42,7 @@ source:
 proves: grp.free.free-group-directly-indecomposable
 scope_review: reconciled
 references:
+- grp.homs.hom-preserves-structure
 - grp.free.commuting-elements
 - grp.free.free-groups-torsion-free
 - grp.free.abelian-subgroups-cyclic
@@ -52,6 +53,10 @@ requires:
 - atom: grp.free.free-groups-torsion-free
   capability: apply
   reason: Step 4 concludes from a power being the identity that the exponent is zero.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Step 1 carries the two properties through the isomorphism and its inverse, which preserve the identity
+    and integer powers.
 - atom: grp.products.direct-product
   capability: apply
   reason: Steps 2 and 3 compute products and powers in the direct product coordinate by coordinate.
@@ -83,3 +88,7 @@ steps:
   - common-power
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Free/DirectlyIndecomposable.lean
+  declaration: Arche.Lessons.Free.DirectlyIndecomposable.directlyIndecomposable
+  scope: 'Follows the four steps in order, each a commented block of the one proof. Step transfer: the local facts C (commuting elements of A × B are powers of one element) and T (a non-identity element of A × B has no vanishing power except the zeroth) are obtained through the given isomorphism and its inverse; the quoted facts about F are Mathlib''s IsFreeGroup.commute_iff_exists_zpow (for grp.free.commuting-elements) and the torsion-freeness of free groups, FreeGroup.instHasUniqueRoots used through IsMulTorsionFree.zpow_eq_one_iff_right after IsFreeGroup.mulEquiv (for grp.free.free-groups-torsion-free). Step common-root: u = (a, 1) and v = (1, b) commute, and C gives t, i, j with u = t^i and v = t^j. Step common-power, the core step: the calc hp is u^j = t^(i*j) = v^i, haj compares first coordinates to get a^j = 1, and hu is u^j = 1. Step no-torsion: T gives j = 0, so v = t^0 = 1 and b = 1, against the choice of b. No step is left out. The closing remark of the prose (the other source of t) is not formalised.'

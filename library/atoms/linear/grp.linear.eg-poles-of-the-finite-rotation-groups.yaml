@@ -1,0 +1,43 @@
+id: grp.linear.eg-poles-of-the-finite-rotation-groups
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the poles of the standard finite groups of rotations).** For each standard group of [[grp.linear.finite-subgroups-of-so3]] the table lists the orbits of poles: what the poles are, how many, and the order of the stabiliser. In every row the number of poles in an orbit times the order of the stabiliser is the order $N$ of the group, and the total number of poles is $2$ for the cyclic groups and $N + 2$ otherwise, as [[grp.linear.pole-counting-equation]] requires.
+
+  | Group | $N$ | Orbits of poles (number of poles $\times$ order of the stabiliser) | Poles |
+  |---|---|---|---|
+  | $\mathbf{Z}_n$, $n \ge 2$ | $n$ | $e_1$ ($1 \times n$); $-e_1$ ($1 \times n$) | $2$ |
+  | $\mathbf{D}_n$, $n \ge 2$ | $2n$ | $\pm e_1$ ($2 \times n$); two orbits of $n$ points on the circle perpendicular to $e_1$ ($n \times 2$ each) | $2n + 2$ |
+  | $\mathbf{T}$ | $12$ | the $4$ vertices ($4 \times 3$); the $4$ opposite points, which are the centres of the faces ($4 \times 3$); the $6$ midpoints of the edges ($6 \times 2$) | $14 = 4 + 4 + 6$ |
+  | $\mathbf{O}$ | $24$ | the $6$ centres of the faces of the cube ($6 \times 4$); its $8$ vertices ($8 \times 3$); the $12$ midpoints of its edges ($12 \times 2$) | $26 = 6 + 8 + 12$ |
+  | $\mathbf{I}$ | $60$ | the $12$ vertices of the icosahedron ($12 \times 5$); the $20$ centres of its faces ($20 \times 3$); the $30$ midpoints of its edges ($30 \times 2$) | $62 = 12 + 20 + 30$ |
+
+  Each point named is to be moved to the unit sphere along its ray from $0$.
+
+  *The dihedral row.* The $2n$ poles on the circle are the unit vectors $(0, \cos(\pi j/n), \sin(\pi j/n))$ for $0 \le j < 2n$: the half turn $r_n^k h$ has axis through the points with $j = k$ and $j = k + n$. The rotation $r_n$ moves $j$ to $j + 2$, and a half turn about the axis $j = k$ moves $j$ to $2k - j$, which has the parity of $j$. So the poles with $j$ even form one orbit and those with $j$ odd the other. For $n$ odd the opposite point $j + n$ of a pole lies in the other orbit; for $n$ even it lies in the same orbit.
+
+  *A contrast between the rows.* In $\mathbf{T}$ the opposite point of a vertex is not a vertex, and the two orbits of $4$ poles are exchanged by $x \mapsto -x$; in $\mathbf{O}$ and $\mathbf{I}$ every orbit is mapped to itself by $x \mapsto -x$. This is the fact that $-I$ maps the cube and the icosahedron to themselves and does not map the tetrahedron to itself ([[grp.linear.symmetry-groups-of-the-solids]]).
+
+  *Non-example.* A right prism over a regular $n$-gon with $n \ne 4$, centred at $0$ with axis $e_1$, has rotation group $\mathbf{D}_n$ (conjugated by a rotation about $e_1$), not one of $\mathbf{T}$, $\mathbf{O}$, $\mathbf{I}$: a rotation of the prism maps the pair of $n$-gonal faces to itself, since for $n \ne 4$ the other faces have a different number of sides, so it maps $e_1$ to $\pm e_1$. For $n = 4$ with square side faces the prism is a cube.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 723
+  last: 727
+references:
+- grp.linear.finite-subgroups-of-so3
+- grp.linear.pole-counting-equation
+- grp.linear.symmetry-groups-of-the-solids
+requires:
+- atom: grp.linear.finite-subgroups-of-so3
+  capability: read
+  reason: The rows are the standard groups of the classification, and the stabiliser orders are those of its table.
+- atom: grp.linear.pole-counting-equation
+  capability: apply
+  reason: The numbers of poles and the orders of the stabilisers in each row are the rows of the table of solutions of the pole equation.
+relations:
+- relation: illuminates
+  target: grp.linear.pole-counting-equation
+  reason: Each row of the table of solutions is realised by a standard group, with its orbits of poles named as vertices, face centres and edge midpoints.
+prerequisite_assessment:
+  assessor: Fable

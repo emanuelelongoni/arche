@@ -1,0 +1,36 @@
+id: grp.linear.symmetry-groups-of-the-solids
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the full symmetry groups of the regular solids).** For a finite set $X \subset \mathbb{R}^3$ let
+
+  $$\mathrm{Sym}(X) = \lbrace g \in O(3) : g(X) = X \rbrace ,$$
+
+  the *symmetry group* of $X$; its elements of determinant $1$ form the rotation group $\mathrm{Rot}(X)$. Let $\mathsf{T}$, $\mathsf{C}$, $\mathsf{O}$, $\mathsf{I}$, $\mathsf{D}$ be the vertex sets of the five regular solids in [[grp.linear.rotation-groups-of-the-solids]].
+
+  1. *Solids with a centre of symmetry.* If $-x \in X$ for every $x \in X$, then $-I \in \mathrm{Sym}(X)$ and $\mathrm{Sym}(X)$ is the internal direct product of $\mathrm{Rot}(X)$ and $\lbrace I, -I \rbrace$. So $\mathrm{Sym}(X) \cong \mathrm{Rot}(X) \times C_2$ and $|\mathrm{Sym}(X)| = 2\,|\mathrm{Rot}(X)|$ when $\mathrm{Rot}(X)$ is finite.
+  2. *Cube and octahedron.* $\mathrm{Sym}(\mathsf{C}) = \mathrm{Sym}(\mathsf{O})$ is the group of all $48$ signed permutation matrices of size $3$. It is the internal direct product of the rotation group, of order $24$, and $\lbrace I, -I \rbrace$, and it is isomorphic to $S_4 \times C_2$.
+  3. *Icosahedron and dodecahedron.* $\mathrm{Sym}(\mathsf{I}) = \mathrm{Sym}(\mathsf{D})$ has order $120$. It is the internal direct product of the rotation group, of order $60$, and $\lbrace I, -I \rbrace$, and it is isomorphic to $A_5 \times C_2$.
+  4. *Tetrahedron.* $\mathrm{Sym}(\mathsf{T})$ has order $24$ and does not contain $-I$. Every permutation of the four vertices is made by exactly one element of $\mathrm{Sym}(\mathsf{T})$, so $\mathrm{Sym}(\mathsf{T}) \cong S_4$; the determinant of an element is the sign of its permutation; and the elements of determinant $-1$ are the six reflections exchanging two vertices and six elements of order $4$.
+
+  So the tetrahedron is the exception: its symmetry group is not the product of its rotation group with a group of order $2$ ([[grp.linear.false-tetrahedron-symmetry-is-a4-times-c2]]). The group $S_4$ appears twice, in different ways: $\mathrm{Rot}(\mathsf{C}) \cong S_4 \cong \mathrm{Sym}(\mathsf{T})$, and $\mathrm{Sym}(\mathsf{T})$ is a subgroup of index $2$ of $\mathrm{Sym}(\mathsf{C})$ different from $\mathrm{Rot}(\mathsf{C})$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 707
+  last: 707
+references:
+- grp.linear.false-tetrahedron-symmetry-is-a4-times-c2
+- grp.linear.rotation-groups-of-the-solids
+requires:
+- atom: grp.linear.rotation-groups-of-the-solids
+  capability: read
+  reason: The vertex sets of the five solids and their rotation groups are defined there.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Parts 1 to 3 assert that a group is the internal direct product of two of its subgroups.
+- atom: grp.permutations.sign
+  capability: read
+  reason: Part 4 says that the determinant of a symmetry of the tetrahedron is the sign of its permutation of the vertices.
+prerequisite_assessment:
+  assessor: Fable

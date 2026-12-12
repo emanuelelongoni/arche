@@ -5,13 +5,17 @@ status: draft
 body: |-
   *Idea.* The identity fixes every pole and every other element fixes exactly two. The orbit counting lemma turns this into an equation between the number of orbits and the number of poles, and the number of poles is the sum of the orbit sizes $N/n_i$. The resulting equation has few solutions because each term $1 - 1/n_i$ is at least $1/2$ and the right side is less than $2$.
 
-  *The numbers $n_i$.* The set $\mathcal{P}$ is finite and $G$ acts on it (parts 1 and 2 of [[grp.linear.poles-of-a-finite-rotation-group]]). It is not empty, because $N \ge 2$ and a non-identity element has poles; so $k \ge 1$. Stabilisers of points in one orbit are conjugate ([[grp.actions.stabilisers-conjugate]]), so they have the same order $n_i$. A pole has a stabiliser of order at least $2$ (part 3 of the theorem on poles), so $n_i \ge 2$. By [[grp.actions.orbit-stabiliser-finite-count]], $|O_i| \, n_i = N$; so $n_i$ divides $N$, $n_i \le N$ and $|O_i| = N/n_i$.
+  The proof has four steps. Step `average` carries the argument.
 
-  *Part 1.* For $g \in G$ let $\mathrm{Fix}(g)$ be the set of poles of $G$ fixed by $g$. $\mathrm{Fix}(I) = \mathcal{P}$. For $g \ne I$, the unit vectors fixed by $g$ are its two poles, and both lie in $\mathcal{P}$; so $|\mathrm{Fix}(g)| = 2$. By [[grp.actions.orbit-counting]],
+  *Step `orders`: the numbers $n_i$.* The set $\mathcal{P}$ is finite and $G$ acts on it (parts 1 and 2 of [[grp.linear.poles-of-a-finite-rotation-group]]). It is not empty, because $N \ge 2$ and a non-identity element has poles; so $k \ge 1$. Stabilisers of points in one orbit are conjugate ([[grp.actions.stabilisers-conjugate]]), so they have the same order $n_i$. A pole has a stabiliser of order at least $2$ (part 3 of the theorem on poles), so $n_i \ge 2$. By [[grp.actions.orbit-stabiliser-finite-count]], $|O_i| \, n_i = N$; so $n_i$ divides $N$, $n_i \le N$ and $|O_i| = N/n_i$.
+
+  *Step `fixed`: how many poles an element fixes.* For $g \in G$ let $\mathrm{Fix}(g) = \lbrace p \in \mathcal{P} : gp = p \rbrace$. The identity fixes everything, so $\mathrm{Fix}(I) = \mathcal{P}$. Let $g \ne I$. By part 1 of the theorem on poles the unit vectors fixed by $g$ are exactly its two poles $u$ and $-u$, and these are poles of $G$ by definition, so they lie in $\mathcal{P}$. Hence $|\mathrm{Fix}(g)| = 2$.
+
+  *Step `average` (the core step): part 1.* The orbit counting lemma [[grp.actions.orbit-counting]], applied to the finite group $G$ acting on the finite set $\mathcal{P}$, says that the number $k$ of orbits is the average number of fixed points. The sum has one term $|\mathcal{P}|$, for the identity, and $N - 1$ terms equal to $2$:
 
   $$k = \frac{1}{N} \sum_{g \in G} |\mathrm{Fix}(g)| = \frac{|\mathcal{P}| + 2(N - 1)}{N} .$$
 
-  The orbits partition $\mathcal{P}$, so $|\mathcal{P}| = \sum_i N/n_i$. Substituting and dividing by $N$,
+  This relates the two unknowns $k$ and $|\mathcal{P}|$. A second relation comes from step `orders`: the orbits partition $\mathcal{P}$ and $|O_i| = N/n_i$, so $|\mathcal{P}| = \sum_i N/n_i$. Substituting this into the displayed formula, the term $|\mathcal{P}|/N$ becomes $\sum_i 1/n_i$:
 
   $$k = \sum_{i=1}^k \frac{1}{n_i} + 2 - \frac{2}{N}, \qquad\text{that is,}\qquad \sum_{i=1}^k \left( 1 - \frac{1}{n_i} \right) = 2 - \frac{2}{N} .$$
 
@@ -19,14 +23,16 @@ body: |-
 
   *The same count without the lemma.* Count the pairs $(g, p)$ with $g \in G$, $g \ne I$, $p \in \mathcal{P}$ and $gp = p$. Each $g$ occurs in two pairs, so there are $2(N - 1)$. A pole $p$ in $O_i$ occurs in $n_i - 1$ pairs, and $O_i$ has $N/n_i$ points, so there are $\sum_i (N/n_i)(n_i - 1)$. Equating and dividing by $N$ gives the equation again.
 
-  *Part 2.* Each term $1 - 1/n_i$ lies in $[1/2, 1)$, since $n_i \ge 2$. The right side $2 - 2/N$ lies in $[1, 2)$, since $N \ge 2$.
+  *Step `solve`: part 2.* From here on only the equation and the bounds $2 \le n_i \le N$ of step `orders` are used. Each term $1 - 1/n_i$ lies in $[1/2, 1)$, since $n_i \ge 2$. The right side $2 - 2/N$ lies in $[1, 2)$, since $N \ge 2$.
 
   - $k = 1$ is impossible: the left side would be less than $1$.
   - $k \ge 4$ is impossible: the left side would be at least $2$.
   - $k = 2$. The equation reads $1/n_1 + 1/n_2 = 2/N$. As $n_i \le N$, each term is at least $1/N$, so both are equal to $1/N$: $n_1 = n_2 = N$.
   - $k = 3$. The equation reads $1/n_1 + 1/n_2 + 1/n_3 = 1 + 2/N > 1$. If $n_1 \ge 3$, the left side is at most $1$; so $n_1 = 2$, and $1/n_2 + 1/n_3 = 1/2 + 2/N > 1/2$. If $n_2 \ge 4$, the left side is at most $1/2$; so $n_2$ is $2$ or $3$. If $n_2 = 2$, then $1/n_3 = 2/N$, so $N = 2n_3$, and $n = n_3 \ge 2$ is arbitrary. If $n_2 = 3$, then $1/n_3 = 1/6 + 2/N > 1/6$, so $n_3 \in \lbrace 3, 4, 5 \rbrace$, and $2/N = 1/n_3 - 1/6$ is $1/6$, $1/12$ or $1/30$: $N$ is $12$, $24$ or $60$.
 
-  The rows are different, so exactly one holds. The orbit sizes are $N/n_i$ and $|\mathcal{P}|$ is their sum. $\blacksquare$
+  The rows are different, so exactly one holds. The orbit sizes are $N/n_i$ and $|\mathcal{P}|$ is their sum.
+
+  *Where the hypotheses were used.* $N \ge 2$ makes the set of poles non-empty and puts the right side in $[1, 2)$. Finiteness of $G$ makes $\mathcal{P}$ finite, which the orbit counting lemma and the orbit sizes $N/n_i$ need. That $G$ consists of rotations of space enters through the theorem on poles: a non-identity element fixes exactly two poles (step `fixed`) and a pole has a stabiliser of order at least $2$ (step `orders`). $\blacksquare$
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 710
@@ -39,21 +45,20 @@ references:
 - grp.actions.stabilisers-conjugate
 - grp.linear.poles-of-a-finite-rotation-group
 steps:
+- id: orders
+  output: Stabilisers along an orbit of poles have one order nᵢ, with 2 ≤ nᵢ ≤ N, and the orbit has N/nᵢ points.
 - id: fixed
   output: The identity fixes all the poles of G and every other element of G fixes exactly two of them.
 - id: average
-  output: The number k of orbits on the poles is (|P| + 2(N - 1))/N.
+  output: By the orbit counting lemma the number k of orbits on the poles is (|P| + 2(N - 1))/N; with |P| equal to the sum of the N/nᵢ, the sum of the 1 - 1/nᵢ is 2 - 2/N.
   technique: tech.count-orbits-by-averaging
   after:
+  - orders
   - fixed
-- id: sizes
-  output: The orbit with stabilisers of order nᵢ has N/nᵢ points, so the sum of the 1 - 1/nᵢ is 2 - 2/N.
-  after:
-  - average
 - id: solve
   output: With each nᵢ between 2 and N, the equation forces k = 2 with n₁ = n₂ = N, or k = 3 with (2, 2, n), (2, 3, 3), (2, 3, 4) or (2, 3, 5).
   after:
-  - sizes
+  - average
 requires:
 - atom: grp.linear.poles-of-a-finite-rotation-group
   capability: apply

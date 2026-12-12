@@ -123,6 +123,7 @@ import Arche.Lessons.Linear.OrthogonalSplit
 import Arche.Lessons.Linear.PoleCountingEquation
 import Arche.Lessons.Linear.PolesOfRotationGroup
 import Arche.Lessons.Linear.ReflectionsGenerate
+import Arche.Lessons.Linear.RotationGroupsOfSolids
 import Arche.Lessons.Linear.SylowOfSL2
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Nilpotent.FittingSolvable

@@ -15,7 +15,7 @@ body: |-
 
   the identity and the half turns about the three axes through centres of opposite faces. Each $D_i$ has square $I$ and $D_1 D_2 = D_3$, so the kernel is a Klein four-group ([[grp.zoo.v4]]). By the first isomorphism theorem ([[grp.homs.first-isomorphism]]) the image has $24/4 = 6$ elements, so the rotations make all $6$ permutations of the three pairs: the action is a surjective homomorphism $\mathrm{Rot}(\mathsf{C}) \to S_3$ with kernel of order $4$. Under the isomorphism with $S_4$ the kernel corresponds to a normal subgroup of order $4$, and $S_4$ has only one ([[grp.permutations.normal-subgroups-of-s4]]): the Klein four-group $V$ of the double transpositions, whose quotient is $S_3$ ([[grp.zoo.s4-quotient-by-v4]]).
 
-  *The step that fails.* A rotation that sends each face to itself fixes each $e_i$ and is the identity. Sending each pair of opposite faces to itself allows the two faces of a pair to be exchanged, and a half turn about a face axis exchanges the faces of the two other pairs. On the long diagonals the same freedom does no harm: a rotation that maps each diagonal to itself is $\pm I$ on a spanning set of vectors, and $-I$ is not a rotation.
+  *The step that fails.* A rotation that sends each face to itself fixes each $e_i$ and is the identity. Sending each pair of opposite faces to itself allows the two faces of a pair to be exchanged, and a half turn about a face axis exchanges the faces of the two other pairs. On the long diagonals the same freedom does no harm. A rotation $g$ that maps each diagonal to itself sends each of the four corners $v$ of $\mathsf{T}$ to $\varepsilon_v v$ with a sign $\varepsilon_v = \pm 1$. Two different corners $v, w$ of $\mathsf{T}$ have $v \cdot w = -1$, and $g$ preserves the dot product, so $\varepsilon_v \varepsilon_w (v \cdot w) = v \cdot w$ and the signs agree: $\varepsilon_v = \varepsilon_w$. The four corners span $\mathbb{R}^3$, so $g = I$ or $g = -I$, and $\det(-I) = -1$ shows that $-I$ is not a rotation.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 721
@@ -33,5 +33,19 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The order of the image of the action on the three pairs is the order of the group divided by the order of the kernel.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The kernel, four elements with every square the identity, is named as the Klein four-group.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The kernel corresponds to a normal subgroup of order 4 of S_4, and there is only one.
+- atom: grp.zoo.s4-quotient-by-v4
+  capability: apply
+  reason: The quotient of S_4 by the Klein four-group of double transpositions is S_3, which matches the image of the action on the three pairs.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/RotationGroupsOfSolids.lean
+  declaration: Arche.Lessons.Linear.RotationGroupsOfSolids.facePairs
+  scope: >-
+    Unconditional. Proves that diag(1,-1,-1) is in the rotation group of the cube, is not the identity and sends each pair of opposite unit vectors to itself, and that the rotations of the cube with this property are exactly the identity and the three diagonal half turns. The identification of the image with S_3, of the kernel inside S_4, and the remark on the long diagonals are not part of this declaration.

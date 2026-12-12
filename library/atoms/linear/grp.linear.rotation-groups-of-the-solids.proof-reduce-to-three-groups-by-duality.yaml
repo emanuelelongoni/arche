@@ -137,5 +137,22 @@ requires:
 - atom: grp.zoo.a5-classes
   capability: apply
   reason: Part 4 lists the orders of the elements of the alternating group of degree 5.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The catalogue step reads the element orders of the three rotation groups off the permutation groups they are isomorphic to; an isomorphism preserves the order of every element.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The equal step excludes the first row of the pole table because a cyclic group is abelian and two of the displayed generators do not commute.
+- atom: grp.foundations.subgroups-of-cyclic-are-cyclic
+  capability: apply
+  reason: The equal step excludes the second row of the pole table because the icosahedral group would be a subgroup of a cyclic stabiliser, hence cyclic.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: A generator of a finite cyclic stabiliser has order equal to the order of the stabiliser, which the equal step compares with the element orders 1, 2, 3, 5.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/RotationGroupsOfSolids.lean
+  declaration: Arche.Lessons.Linear.RotationGroupsOfSolids.rotationGroupsOfSolids
+  scope: >-
+    The theorem calls one lemma per step of the proof, in order. preliminaries: Rot, finiteRot and transport give the stabiliser, the restriction to a spanning set and the conjugacy. cube: octSigned, unitDiff and cubeStep use differences of adjacent corners to identify the signed permutation matrices. catalogue: the lemma catalogue takes the three quoted isomorphisms as hypotheses, as the prose quotes them, and transfers the element orders; spectra proves the order lists of the permutation groups. generators: onI, turnI, turnOrder, cycOrder, fourCard and generators give membership, the orders and divisibility by 4, 3 and 5. dual: turnD and dual check the five generators on the points of the dodecahedron. equal (the core step): finiteD, poleSize, countOrbit, noncommute and equal apply the imported poleCountingEquation and polesOfRotationGroup and exclude the first two rows of the table. face-sums: moveFace and faceSums carry one triple through the orbit. All seven steps are formalised; the three catalogue isomorphisms remain hypotheses, not proved in Lean.

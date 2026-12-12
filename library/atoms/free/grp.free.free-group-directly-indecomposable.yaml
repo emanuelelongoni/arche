@@ -1,0 +1,27 @@
+id: grp.free.free-group-directly-indecomposable
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (a free group is not a direct product).** Let $F$ be a free group, on a set of any size, and let $A$ and $B$ be groups such that $F$ is isomorphic to the direct product $A \times B$ ([[grp.products.direct-product]]). Then $A$ is trivial or $B$ is trivial.
+
+  Equivalently, for subgroups: if $A$ and $B$ are normal subgroups of a free group $F$ with $A \cap B = \lbrace e \rbrace$ and $AB = F$, then $A = \lbrace e \rbrace$ or $B = \lbrace e \rbrace$, because such an $F$ is isomorphic to $A \times B$ ([[grp.products.internal-direct-product]]).
+
+  *Remarks.* The theorem is about direct products only: $F(a, b)$ is the free product of $\langle a \rangle$ and $\langle b \rangle$ ([[grp.free.eg-free-groups-as-free-products]]). The special case that $F(a, b) \times \mathbb{Z}$ is not free is [[grp.free.false-free-times-z-is-free]]. A free group on at least two symbols also has no abelian normal subgroup other than $\lbrace e \rbrace$ ([[grp.free.abelian-normal-subgroups-trivial]]).
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+references:
+- grp.products.direct-product
+- grp.products.internal-direct-product
+- grp.free.eg-free-groups-as-free-products
+- grp.free.false-free-times-z-is-free
+- grp.free.abelian-normal-subgroups-trivial
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The hypothesis is that the group is free on some set.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The conclusion is about a decomposition as a direct product of two groups.
+prerequisite_assessment:
+  assessor: Fable

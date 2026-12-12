@@ -1,0 +1,120 @@
+id: grp.free.automorphisms-onto-gln-z.proof-lift-elementary-matrices
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the theorem on automorphisms of $F_n$ and integer matrices: lift the elementary matrices.**
+
+  *Idea.* The two maps $w \mapsto \varepsilon(\varphi(w))$ and $w \mapsto M(\varphi)\varepsilon(w)$ are homomorphisms that agree on the basis, so they are equal; this formula makes $M$ multiplicative. For "onto" it is enough to hit a generating set of $GL_n(\mathbb{Z})$. The generators are the simplest matrices there are, and each of them comes from an automorphism that changes one basis element of $F_n$ and fixes the others.
+
+  The notation $\sigma_i$, $\varepsilon$, $e_j$, $M(\varphi)$ is that of the theorem. Two matrices will be compared column by column: the $j$-th column of a matrix $A$ is $A e_j$.
+
+  **Step 1 (the formula $\varepsilon \circ \varphi = M(\varphi) \cdot \varepsilon$).** Fix an automorphism $\varphi$. The map $\alpha \colon w \mapsto \varepsilon(\varphi(w))$ is a homomorphism $F_n \to \mathbb{Z}^n$, being a composite of two homomorphisms. The map $\beta \colon w \mapsto M(\varphi)\varepsilon(w)$ is a homomorphism too, because $\varepsilon$ is one and multiplying by a fixed matrix is additive: $M(\varphi)(v + v') = M(\varphi)v + M(\varphi)v'$. On a basis element they agree:
+
+  $$\alpha(x_j) = \varepsilon(\varphi(x_j)) = \text{the $j$-th column of } M(\varphi) = M(\varphi) e_j = M(\varphi)\varepsilon(x_j) = \beta(x_j) .$$
+
+  The second equality is the definition of $M(\varphi)$. By [[grp.free.universal-property]] there is exactly one homomorphism $F_n \to \mathbb{Z}^n$ with given values on $x_1, \dots, x_n$; so two homomorphisms out of $F_n$ that agree on the basis are equal. Hence $\alpha = \beta$, which is statement 1.
+
+  **Step 2 ($M$ is a homomorphism into $GL_n(\mathbb{Z})$).** Let $\varphi, \psi$ be automorphisms. The $j$-th column of $M(\varphi\psi)$ is
+
+  $$\varepsilon(\varphi(\psi(x_j))) = M(\varphi)\, \varepsilon(\psi(x_j)) = M(\varphi) \cdot \big(\text{the $j$-th column of } M(\psi)\big) ,$$
+
+  where the first equality is Step 1 for $\varphi$ and the element $w = \psi(x_j)$. The right-hand side is the $j$-th column of the product $M(\varphi)M(\psi)$. So $M(\varphi\psi) = M(\varphi)M(\psi)$. The $j$-th column of $M(\mathrm{id})$ is $\varepsilon(x_j) = e_j$, so $M(\mathrm{id}) = I$. Taking $\psi = \varphi^{-1}$, and then the two in the other order, gives $M(\varphi)M(\varphi^{-1}) = I = M(\varphi^{-1})M(\varphi)$. So $M(\varphi)$ has an inverse with integer entries, namely $M(\varphi^{-1})$, and $M$ is a homomorphism $\mathrm{Aut}(F_n) \to GL_n(\mathbb{Z})$. This is statement 2.
+
+  **Step 3 (generators of $GL_n(\mathbb{Z})$; quoted).** For $i \ne j$ and $c \in \mathbb{Z}$ let $E_{ij}(c)$ be the *elementary matrix* that has $1$ on the diagonal, $c$ in row $i$ and column $j$, and $0$ elsewhere. Its $j$-th column is $e_j + c\, e_i$ and its $k$-th column is $e_k$ for $k \ne j$. Let $D$ be the diagonal matrix with entries $-1, 1, \dots, 1$; then $D^2 = I$.
+
+  The following fact of integer linear algebra is quoted, not proved in this library: *every $n \times n$ integer matrix of determinant $1$ is a product of elementary matrices $E_{ij}(c)$.* (It is proved by Euclid's algorithm: adding integer multiples of one row to another makes the entries of a column smaller until only one is left, and then one argues by induction on $n$.)
+
+  From it: every $A \in GL_n(\mathbb{Z})$ is a product of matrices $E_{ij}(c)$ and $D$. Indeed $\det A \cdot \det A^{-1} = \det I = 1$ with both factors integers, so $\det A$ is $1$ or $-1$. If $\det A = 1$, the quoted fact applies to $A$. If $\det A = -1$, then $\det(DA) = \det D \cdot \det A = 1$, so $DA$ is a product of elementary matrices, and $A = D \cdot (DA)$ because $D^2 = I$.
+
+  **Step 4 (the core step: each generator is $M$ of an automorphism).** *The elementary matrices.* Fix $i \ne j$ and $c \in \mathbb{Z}$. By [[grp.free.universal-property]] there is a homomorphism $\tau_c \colon F_n \to F_n$ with
+
+  $$\tau_c(x_j) = x_j x_i^{\,c}, \qquad \tau_c(x_k) = x_k \quad (k \ne j) .$$
+
+  It changes the basis element $x_j$ and fixes the others; in particular $\tau_c(x_i) = x_i$, because $i \ne j$. We show that $\tau_{-c}$ is its inverse. The composite $\tau_c \circ \tau_{-c}$ is a homomorphism $F_n \to F_n$. It fixes $x_k$ for $k \ne j$, and
+
+  $$\tau_c(\tau_{-c}(x_j)) = \tau_c(x_j x_i^{-c}) = \tau_c(x_j)\, \tau_c(x_i)^{-c} = x_j x_i^{\,c} \cdot x_i^{-c} = x_j .$$
+
+  So $\tau_c \circ \tau_{-c}$ and the identity agree on the basis, and are equal (the uniqueness in the universal property again). The same computation with $c$ and $-c$ exchanged gives $\tau_{-c} \circ \tau_c = \mathrm{id}$. So $\tau_c$ is a bijective homomorphism, that is, an automorphism of $F_n$. Its matrix: the $j$-th column of $M(\tau_c)$ is
+
+  $$\varepsilon(x_j x_i^{\,c}) = \varepsilon(x_j) + c\, \varepsilon(x_i) = e_j + c\, e_i ,$$
+
+  and for $k \ne j$ the $k$-th column is $\varepsilon(x_k) = e_k$. These are the columns of $E_{ij}(c)$. So $M(\tau_c) = E_{ij}(c)$.
+
+  *The matrix $D$.* Let $\delta \colon F_n \to F_n$ be the homomorphism with $\delta(x_1) = x_1^{-1}$ and $\delta(x_k) = x_k$ for $k \ne 1$. Then $\delta(\delta(x_1)) = (x_1^{-1})^{-1} = x_1$, so $\delta \circ \delta$ agrees with the identity on the basis and $\delta \circ \delta = \mathrm{id}$: $\delta$ is an automorphism, equal to its own inverse. The first column of $M(\delta)$ is $\varepsilon(x_1^{-1}) = -e_1$ and the $k$-th is $e_k$ for $k \ne 1$. So $M(\delta) = D$.
+
+  **Step 5 ($M$ is onto).** Let $A \in GL_n(\mathbb{Z})$. By Step 3, $A = B_1 B_2 \cdots B_m$ with each $B_r$ an elementary matrix or $D$. By Step 4 each $B_r$ is $M(\beta_r)$ for an automorphism $\beta_r$. By Step 2,
+
+  $$M(\beta_1 \beta_2 \cdots \beta_m) = M(\beta_1) M(\beta_2) \cdots M(\beta_m) = A .$$
+
+  This is statement 3.
+
+  **Step 6 (inner automorphisms).** Let $g \in F_n$ and let $\gamma_g$ be the inner automorphism $w \mapsto g w g^{-1}$. The $j$-th column of $M(\gamma_g)$ is
+
+  $$\varepsilon(g x_j g^{-1}) = \varepsilon(g) + \varepsilon(x_j) - \varepsilon(g) = e_j ,$$
+
+  because $\varepsilon$ is a homomorphism into $\mathbb{Z}^n$, where the order of the terms of a sum does not matter. So $M(\gamma_g) = I$: every inner automorphism is in the kernel of $M$. Now let $n \ge 2$. By statement 4 of [[grp.free.free-group-small-rank]] the centre of $F_n$ is trivial, so $x_1$ is not central: there is $w$ with $x_1 w \ne w x_1$, that is, $\gamma_{x_1}(w) = x_1 w x_1^{-1} \ne w$. So $\gamma_{x_1}$ is not the identity automorphism, while $M(\gamma_{x_1}) = I = M(\mathrm{id})$: $M$ is not injective. This is statement 4. $\blacksquare$
+
+  *Where the hypotheses were used.* That $x_1, \dots, x_n$ is a free basis is used each time a homomorphism out of $F_n$ is defined by its values on the $x_k$ (the $\sigma_i$, $\tau_c$ and $\delta$) and each time two homomorphisms are compared on the $x_k$. That the basis is finite makes $M(\varphi)$ a square matrix. The condition $i \ne j$ in Step 4 is what makes $\tau_c$ fix $x_i$. The hypothesis $n \ge 2$ is used only at the end of Step 6. The one ingredient taken from outside is the quoted fact of Step 3.
+source:
+  path: library/migration/source/blueprint/grp.free.yaml
+proves: grp.free.automorphisms-onto-gln-z
+scope_review: reconciled
+references:
+- grp.free.universal-property
+- grp.free.free-group-small-rank
+requires:
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Step 4 defines the homomorphisms that change one basis element by giving their values on the basis; Steps
+    1 and 4 use the uniqueness to prove that two homomorphisms out of the free group that agree on the basis are equal.
+- atom: grp.free.free-group-small-rank
+  capability: apply
+  reason: Step 6 uses that the centre of a free group on at least two symbols is trivial, to see that conjugation
+    by a basis element is not the identity.
+steps:
+- id: formula
+  inputs:
+  - the definition of M by columns
+  - two homomorphisms out of a free group that agree on the basis are equal
+  output: the exponent-sum vector of the image of w is M times the exponent-sum vector of w
+  technique: tech.check-on-generators
+- id: homomorphism
+  inputs:
+  - the formula applied to the image of a basis element
+  output: M is multiplicative, M of the identity is the identity matrix, and M maps into the invertible integer
+    matrices
+  after:
+  - formula
+- id: generators
+  inputs:
+  - 'quoted: an integer matrix of determinant 1 is a product of elementary matrices'
+  - the determinant of an invertible integer matrix is 1 or -1
+  output: the invertible integer matrices are generated by the elementary matrices and one sign change
+- id: lifts
+  inputs:
+  - the universal property of the free group
+  - i is different from j
+  output: 'core step: the homomorphism that multiplies one basis element by a power of another is an automorphism
+    with an elementary matrix as its matrix, and inverting one basis element gives the sign change'
+  after:
+  - homomorphism
+- id: onto
+  inputs:
+  - the generators
+  - their lifts
+  - M is multiplicative
+  output: every invertible integer matrix is the matrix of an automorphism
+  after:
+  - homomorphism
+  - generators
+  - lifts
+- id: inner
+  inputs:
+  - the exponent-sum map takes values in an abelian group
+  - the centre of a free group on at least two symbols is trivial
+  output: inner automorphisms have the identity matrix, and for n at least 2 one of them is not the identity
+  after:
+  - homomorphism
+prerequisite_assessment:
+  assessor: Fable

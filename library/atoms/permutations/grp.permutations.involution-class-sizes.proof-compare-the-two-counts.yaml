@@ -1,0 +1,54 @@
+id: grp.permutations.involution-class-sizes.proof-compare-the-two-counts
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  *Idea.* The classes and their sizes come from the cycle type. For the comparison, divide $|T_k|$ by $|T_1|$ and follow the quotient as $n$ grows with $k$ fixed, and then as $k$ grows.
+
+  *Parts 1 and 2.* The order of a permutation is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]). That is $2$ exactly when every cycle has length $1$ or $2$ and at least one has length $2$; so the elements of order $2$ are those of cycle type $2^k 1^{n-2k}$ with $1 \le k \le n/2$. Two permutations are conjugate in $S_n$ exactly when they have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), so each $T_k$ is one class. The number of permutations with $m_1 = n - 2k$ fixed points, $m_2 = k$ cycles of length $2$ and no other cycles is, by [[grp.permutations.count-by-cycle-type]],
+  $$\frac{n!}{1^{\,n-2k}\,(n-2k)!\;2^k\,k!} .$$
+  For $k = 1$ this is $n!/(2\,(n-2)!) = n(n-1)/2$.
+
+  *Part 3.* Let $k \ge 2$ and put $m = n - 2k \ge 0$. Dividing the formula for $|T_k|$ by $|T_1| = n!/(2\,(n-2)!)$ gives
+  $$\frac{|T_k|}{|T_1|} = \frac{(n-2)!}{2^{k-1}\,k!\,(n-2k)!} = \frac{(2k-2+m)!}{2^{k-1}\,k!\,m!} =: R(k, m) .$$
+  We must show that $R(k, m) = 1$ only for $(k, m) = (3, 0)$, that $R(2, 0) < 1$, and that $R(k, m) > 1$ otherwise.
+
+  (i) *Growing $m$.* For $k \ge 2$,
+  $$\frac{R(k, m+1)}{R(k, m)} = \frac{2k-1+m}{m+1} > 1 ,$$
+  because $2k - 1 > 1$. So $R(k, 0) < R(k, 1) < R(k, 2) < \cdots$.
+
+  (ii) *Growing $k$ with $m = 0$.* For $k \ge 2$,
+  $$\frac{R(k+1, 0)}{R(k, 0)} = \frac{(2k)!}{2^{k}\,(k+1)!} \cdot \frac{2^{k-1}\,k!}{(2k-2)!} = \frac{2k\,(2k-1)}{2\,(k+1)} = \frac{k\,(2k-1)}{k+1} > 1 ,$$
+  because $k(2k-1) - (k+1) = 2k^2 - 2k - 1 \ge 3$. The first values are
+  $$R(2, 0) = \frac{2!}{2 \cdot 2!} = \frac12 , \qquad R(3, 0) = \frac{4!}{4 \cdot 3!} = 1 ,$$
+  so $R(k, 0) > 1$ for every $k \ge 4$.
+
+  Now take the cases in turn.
+
+  - $k = 2$. $R(2, 0) = 1/2$ and $R(2, 1) = 3!/(2 \cdot 2! \cdot 1!) = 3/2$, so by (i) $R(2, m) \ge 3/2$ for $m \ge 1$. The value $1$ is not taken, and $R < 1$ only for $m = 0$, that is, $n = 4$.
+  - $k = 3$. $R(3, 0) = 1$, and by (i) $R(3, m) > 1$ for $m \ge 1$. The value $1$ is taken only for $m = 0$, that is, $n = 6$, where $|T_3| = 720/(8 \cdot 6) = 15 = |T_1|$.
+  - $k \ge 4$. By (i) and (ii), $R(k, m) \ge R(k, 0) > 1$.
+
+  $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 789
+  last: 789
+proves: grp.permutations.involution-class-sizes
+scope_review: reconciled
+references:
+- grp.permutations.order-from-cycle-type
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.count-by-cycle-type
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Reads off from the lcm of the cycle lengths which cycle types have order 2.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Shows that the permutations of one cycle type form one conjugacy class.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: Gives the number of permutations with k cycles of length 2 and n - 2k fixed points.
+prerequisite_assessment:
+  assessor: Fable

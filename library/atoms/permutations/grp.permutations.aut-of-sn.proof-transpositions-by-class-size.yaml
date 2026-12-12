@@ -1,0 +1,79 @@
+id: grp.permutations.aut-of-sn.proof-transpositions-by-class-size
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  *Idea.* An automorphism carries a conjugacy class of elements of order $2$ to a conjugacy class of elements of order $2$ of the same size. For $n \ne 6$ only one such class has the size of the class of transpositions, so transpositions go to transpositions, and an automorphism with that property is inner.
+
+  *Part 1.* For $n = 1$ the group is trivial. For $n = 2$ the group has two elements, an automorphism fixes $e$ and therefore the other element, so the only automorphism is the identity map $c_e$. Let $n \ge 3$, $n \ne 6$, and let $\varphi \in \mathrm{Aut}(S_n)$.
+
+  Let $T_1$ be the conjugacy class of transpositions. By [[grp.homs.automorphisms-permute-classes]], $\varphi(T_1)$ is a conjugacy class of $S_n$, it consists of elements of order $2$, and it has $|T_1|$ elements. By parts 1 and 2 of [[grp.permutations.involution-class-sizes]], $\varphi(T_1)$ is the class $T_k$ of products of $k$ disjoint transpositions for some $k$ with $1 \le k \le n/2$, and $|T_k| = |T_1|$. By part 3 of the same theorem, $k \ge 2$ would force $n = 6$. So $k = 1$: $\varphi$ carries every transposition to a transposition.
+
+  By [[grp.permutations.automorphisms-preserving-transpositions]], $\varphi = c_\sigma$ for some $\sigma \in S_n$.
+
+  *Part 2.* The map $c \colon \sigma \mapsto c_\sigma$ is a homomorphism $S_n \to \mathrm{Aut}(S_n)$ with kernel $Z(S_n)$ ([[grp.homs.conjugation-automorphism]]). By part 1 it is onto. For $n \ge 3$ the centre is trivial ([[grp.permutations.centre-of-sn]]), and for $n = 1$ the group is trivial; so for $n \ne 2$ the map $c$ is an isomorphism, and $|\mathrm{Aut}(S_n)| = |S_n| = n!$ ([[grp.permutations.order-of-sn]]). Trivial centre together with part 1 is the definition of a complete group ([[grp.permutations.complete-group]]).
+
+  *Part 3.* Shown at the start of part 1: $\mathrm{Aut}(S_2) = \lbrace c_e \rbrace$. Here $c_{(1\,2)} = c_e$ because $S_2$ is abelian. $\blacksquare$
+
+  *Where $n \ne 6$ is used.* Only in the sentence "$k \ge 2$ would force $n = 6$". In $S_6$ the classes $T_1$ and $T_3$ both have $15$ elements, and the argument leaves two possibilities for $\varphi(T_1)$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 786
+  last: 786
+proves: grp.permutations.aut-of-sn
+scope_review: reconciled
+references:
+- grp.homs.automorphisms-permute-classes
+- grp.permutations.involution-class-sizes
+- grp.permutations.automorphisms-preserving-transpositions
+- grp.homs.conjugation-automorphism
+- grp.permutations.centre-of-sn
+- grp.permutations.order-of-sn
+- grp.permutations.complete-group
+- tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: S_n has n! elements, which gives the number of automorphisms in part 2.
+- atom: grp.permutations.complete-group
+  capability: apply
+  reason: Part 2 checks the two conditions in the definition of a complete group.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: An automorphism carries the class of transpositions onto a conjugacy class of elements of order 2 of the same size.
+- atom: grp.permutations.involution-class-sizes
+  capability: apply
+  reason: Lists the classes of elements of order 2 with their sizes and shows that, outside degree 6, only the transpositions have n(n-1)/2 elements.
+- atom: grp.permutations.automorphisms-preserving-transpositions
+  capability: apply
+  reason: An automorphism carrying transpositions to transpositions is conjugation by a permutation.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The map from a permutation to conjugation by it is a homomorphism whose kernel is the centre.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The centre of S_n is trivial for n at least 3, so that homomorphism is injective.
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: The order of an element and the size of its conjugacy class are defined from the group operation alone, so the automorphism carries the class of transpositions to a class with the same two numbers ([[tech.transport-structure-along-an-isomorphism]]).
+steps:
+- id: small-degrees
+  output: for n = 1 and n = 2 the only automorphism is the identity map
+- id: class-goes-to-class
+  output: the image of the class of transpositions is a class of elements of order 2 with n(n-1)/2 elements
+  technique: tech.transport-structure-along-an-isomorphism
+- id: only-one-class
+  output: for n other than 6 that class is the class of transpositions
+  after:
+  - class-goes-to-class
+- id: inner
+  output: the automorphism is conjugation by a permutation
+  after:
+  - only-one-class
+- id: isomorphism
+  output: for n other than 2 and 6 the map from S_n to Aut(S_n) is an isomorphism
+  after:
+  - small-degrees
+  - inner
+prerequisite_assessment:
+  assessor: Fable

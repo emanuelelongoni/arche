@@ -1,0 +1,40 @@
+id: grp.permutations.involution-class-sizes
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (the classes of elements of order 2 in $S_n$).** Let $n \ge 2$. For each integer $k$ with $1 \le k \le n/2$ let $T_k$ be the set of permutations in $S_n$ that are products of $k$ disjoint transpositions, that is, the permutations of cycle type $2^k 1^{n-2k}$. So $T_1$ is the set of transpositions.
+
+  1. The elements of order $2$ in $S_n$ are exactly the elements of the sets $T_k$, and each $T_k$ is one conjugacy class of $S_n$.
+  2. For each such $k$,
+  $$|T_k| = \frac{n!}{2^k\, k!\, (n-2k)!} .$$
+  In particular $|T_1| = n(n-1)/2$.
+  3. Let $k \ge 2$. Then $|T_k| = |T_1|$ exactly when $n = 6$ and $k = 3$, and in that case both classes have $15$ elements. For every other pair, $|T_k| > |T_1|$, except that $|T_2| = 3 < 6 = |T_1|$ when $n = 4$.
+
+  So for $n \ne 6$ the class of transpositions is the only conjugacy class of elements of order $2$ in $S_n$ that has $n(n-1)/2$ elements. For $n = 6$ there are two: the transpositions and the products of three disjoint transpositions ([[grp.permutations.eg-conjugacy-equal-class-sizes-in-s6]]).
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 778
+  last: 778
+references:
+- grp.permutations.eg-conjugacy-equal-class-sizes-in-s6
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The sets T_k are defined by the cycle type 2^k 1^(n-2k).
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Part 1 says that each T_k is one conjugacy class of S_n.
+relations:
+- relation: specialises
+  target: grp.permutations.count-by-cycle-type
+  reason: Part 2 is the count of permutations of a given cycle type for the type with k cycles of length 2 and n - 2k fixed points.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfSn.lean
+  declaration: Arche.Lessons.Permutations.AutOfSn.involutionClassSizes
+  scope: 'For Perm (Fin n) with n at least 2. Part 1: order 2 exactly when the cycle type is k copies of 2 with 1 <= k and 2k <= n (Mathlib leaves fixed points out of the cycle type), and for each such k the permutations of that type are the conjugates of one of them. Part 2: their number is n!/(2^k k! (n-2k)!), and n(n-1)/2 for k = 1, with natural-number division. Part 3 is stated after cancelling n!/2 and cross-multiplying: (n-2)! compared with 2^(k-1) k! (n-2k)! is equal exactly for (n, k) = (6, 3), smaller exactly for (4, 2), larger otherwise. The value 15 is not a separate conclusion.'
+evidence_assessment:
+  value: certified
+  assessor: Sol

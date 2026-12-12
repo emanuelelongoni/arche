@@ -1,0 +1,49 @@
+id: grp.permutations.aut-of-an
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (the automorphisms of $A_n$, $n \ne 6$).** Let $n \ge 1$. For $s \in S_n$ let $r(s)$ be the map $g \mapsto s g s^{-1}$ on $A_n$. It is an automorphism of $A_n$ because $A_n$ is normal in $S_n$, and $r \colon S_n \to \mathrm{Aut}(A_n)$ is a homomorphism.
+
+  1. If $n \ge 4$, then $r$ is injective.
+  2. If $n \ge 4$ and $n \ne 6$, then $r$ is an isomorphism from $S_n$ onto $\mathrm{Aut}(A_n)$: every automorphism of $A_n$ is conjugation by exactly one permutation in $S_n$. So $\mathrm{Aut}(A_n) \cong S_n$ has order $n!$. The inner automorphisms of $A_n$ are the $r(s)$ with $s$ even; they form a subgroup of index $2$, and conjugation by an odd permutation, such as $(1\,2)$, is an automorphism of $A_n$ that is not inner.
+  3. For $n = 3$, $r$ is onto with kernel $A_3$, and $\mathrm{Aut}(A_3)$ has order $2$: its elements are the identity and $r((1\,2))$, which exchanges $(1\,2\,3)$ and $(1\,3\,2)$. For $n \le 2$ the group $A_n$ is trivial.
+
+  Nothing is asserted here about whether $r$ is onto when $n = 6$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 783
+  last: 783
+references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The theorem describes the group of automorphisms of A_n.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group is A_n, a normal subgroup of S_n, so conjugation by a permutation restricts to it.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: The map r restricts to A_n the conjugation automorphisms of S_n, and the homomorphism property comes from there.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Part 2 identifies the inner automorphisms of A_n inside the image of r.
+relations:
+- relation: generalises
+  target: grp.zoo.a4-automorphisms
+  reason: 'The case n = 4: conjugation by S_4 gives all 24 automorphisms of A_4.'
+- relation: generalises
+  target: grp.zoo.a5-automorphisms
+  reason: 'The case n = 5: conjugation by S_5 gives all 120 automorphisms of A_5.'
+- relation: same-idea-as
+  target: grp.permutations.aut-of-sn
+  reason: Both show that, outside degree 6, an automorphism is conjugation by a permutation of the points, by showing that it preserves a class of short cycles.
+prerequisite_assessment:
+  assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfSn.lean
+  declaration: Arche.Lessons.Permutations.AutOfSn.alternatingConjugationInjective
+  scope: 'Part 1 only: for n at least 4, degree 6 included, the conjugation homomorphism from Perm (Fin n) to the automorphism group of the alternating group is injective. Surjectivity (part 2) and part 3 are not formalised; the replay checks them for n up to 8.'
+evidence_assessment:
+  value: replayed
+  assessor: Sol

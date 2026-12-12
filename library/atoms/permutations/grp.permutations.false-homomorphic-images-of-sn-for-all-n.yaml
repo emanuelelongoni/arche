@@ -5,7 +5,7 @@ status: draft
 body: |-
   **False: "for every $n \ge 1$, a homomorphism from $A_n$ to a group is injective or trivial, and a homomorphism from $S_n$ to a group is injective, trivial, or has an image of order $2$".**
 
-  *Why it is tempting.* It is true for every $n \ge 5$ ([[grp.permutations.homomorphic-images-of-sn]]) and for $n \le 3$. The sign and the identity are the homomorphisms out of $S_n$ that are defined in the same way for every $n$, and no third one can be written down for all $n$ at once.
+  *Why it is tempting.* It is true for every $n \ge 5$ ([[grp.permutations.homomorphic-images-of-sn]]) and for $n \le 3$. The homomorphisms out of $S_n$ that come to mind are defined in the same way for every $n$: the identity, the sign and the trivial one. Their images are $S_n$, a group of order $2$ and the trivial group, which is the list in the claim.
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
 references:
@@ -19,6 +19,6 @@ requires:
   reason: The claim is also about homomorphisms defined on A_n.
 - atom: grp.homs.homomorphism
   capability: read
-  reason: The claim restricts the kernel and the image of a homomorphism.
+  reason: The claim says that a homomorphism is injective or trivial, or bounds the order of its image.
 prerequisite_assessment:
   assessor: Fable

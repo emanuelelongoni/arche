@@ -13,7 +13,7 @@ body: |-
   *The other degrees.* The claim holds for every $n \ne 4$.
 
   - $n \ge 5$: this is [[grp.permutations.homomorphic-images-of-sn]].
-  - $n = 3$: $A_3$ has order $3$, so by Lagrange's theorem ([[grp.cosets.lagrange]]) the kernel of a homomorphism out of $A_3$ has order $1$ or $3$, and the homomorphism is injective or trivial. The normal subgroups of $S_3$ are $\lbrace e \rbrace$, $A_3$ and $S_3$ ([[grp.zoo.s3-subgroup-lattice]]). A homomorphism $f$ out of $S_3$ with kernel $\lbrace e \rbrace$ is injective and one with kernel $S_3$ is trivial. If the kernel is $A_3$, then $f$ sends $A_3$ to $e$ and the other coset $(1\,2)A_3$, which consists of the odd permutations ([[grp.permutations.alternating-group]]), to the single element $f((1\,2)) \ne e$; so the image has order $2$.
+  - $n = 3$: $A_3$ has order $3$, so by Lagrange's theorem ([[grp.cosets.lagrange]]) the kernel of a homomorphism out of $A_3$ has order $1$ or $3$, and the homomorphism is injective or trivial. The normal subgroups of $S_3$ are $\lbrace e \rbrace$, $A_3$ and $S_3$ ([[grp.zoo.s3-subgroup-lattice]]). The kernel of a homomorphism $f$ out of $S_3$ is one of them ([[grp.homs.kernel-normal]]). If it is $\lbrace e \rbrace$ then $f$ is injective ([[grp.homs.injective-iff-trivial-kernel]]), and if it is $S_3$ then $f$ is trivial. If the kernel is $A_3$, then $f$ sends $A_3$ to $e$ and the other coset $(1\,2)A_3$, which consists of the odd permutations ([[grp.permutations.alternating-group]]), to the single element $f((1\,2)) \ne e$; so the image has order $2$.
   - $n \le 2$: $A_n$ is trivial, and $S_n$ has at most two elements, so the kernel of a homomorphism out of $S_n$ is $\lbrace e \rbrace$ or $S_n$.
 
   *What changes in degree four.* The proof for $n \ge 5$ lists the possible kernels. In degree $4$ the list of normal subgroups of $S_4$ is $\lbrace e \rbrace$, $V$, $A_4$, $S_4$ ([[grp.permutations.normal-subgroups-of-s4]]), and the list for $A_4$ is $\lbrace e \rbrace$, $V$, $A_4$. The new kernel $V$ gives exactly the two new images above. Since the image of a homomorphism is isomorphic to the quotient by its kernel ([[grp.homs.first-isomorphism]]), up to isomorphism the homomorphic images of $S_4$ are $S_4$, $S_3$, the group of order $2$ and the trivial group, and those of $A_4$ are $A_4$, the group of order $3$ and the trivial group.
@@ -24,6 +24,7 @@ references:
 - grp.permutations.klein-four-in-s4
 - grp.homs.kernel-normal
 - grp.homs.first-isomorphism
+- grp.homs.injective-iff-trivial-kernel
 - grp.permutations.s4-and-a4-quotients-by-klein-four
 - grp.permutations.homomorphic-images-of-sn
 - grp.cosets.lagrange
@@ -36,7 +37,10 @@ requires:
   reason: V is a normal subgroup of S_4 of order 4 lying in A_4, so the two quotients exist.
 - atom: grp.homs.kernel-normal
   capability: apply
-  reason: The projection onto the quotient by a normal subgroup is a homomorphism whose kernel is that subgroup.
+  reason: The projection onto the quotient by a normal subgroup is a homomorphism whose kernel is that subgroup; and the kernel of a homomorphism out of S_3 is a normal subgroup.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: In degrees up to three a homomorphism with trivial kernel is injective.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The image of a homomorphism is isomorphic to the quotient by its kernel, which turns the list of kernels in degree four into the list of images.
@@ -60,3 +64,7 @@ requires:
   reason: Gives the complete lists of normal subgroups of S_4 and of A_4, hence all the kernels in degree four.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/HomomorphicImages.lean
+  declaration: Arche.Lessons.Permutations.HomomorphicImages.witnessAtFour
+  scope: Constructs the quotient projections of S_4 and of A_4 by the Klein four-group, with ranges of cardinality six and three, and proves that neither map is injective or trivial. It does not state the isomorphism of S_4/V with S_3 or the complete lists of kernels and images in degree four. The same file proves the weaker conclusions for degrees up to three in alternatingThroughThree and symmetricThroughThree.

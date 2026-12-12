@@ -59,10 +59,10 @@ requires:
   reason: The kernel is trivial exactly when the homomorphism is injective.
 - atom: grp.permutations.alternating-group
   capability: apply
-  reason: The odd permutations form the single coset (1 2)A_n, so a homomorphism with kernel A_n takes one value on all of them.
+  reason: A_n is the kernel of the sign, and the odd permutations form the single coset (1 2)A_n, so a homomorphism with kernel A_n takes one value on all of them.
 - atom: grp.permutations.sign
   capability: apply
-  reason: The sign is a homomorphism onto a group of order 2 with kernel A_n; following it by -1 to t gives the homomorphisms of kind (b), and a transposition is odd.
+  reason: The sign is a homomorphism to the group of order 2 and a transposition is odd; following the sign by -1 to t gives the homomorphisms of kind (b).
 techniques:
 - atom: tech.list-the-possible-kernels
   citation: The kernel of a homomorphism out of $S_n$ or $A_n$ is a normal subgroup, and for $n \ge 5$ the lists of normal subgroups have three and two members; each is examined in turn ([[tech.list-the-possible-kernels]]).

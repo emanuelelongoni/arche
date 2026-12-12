@@ -127,3 +127,22 @@ def test_decided_technique_proposal_names_its_outcome(archive):
     write_json("migration/technique-proposals.json", [dict(proposal, outcome={"state": "accepted", "atom": "test.proposition"})])
     with pytest.raises(ValueError, match="tech.test: invalid technique proposal outcome"):
         validate_atoms.check()
+
+
+@pytest.fixture
+def blueprint(archive, monkeypatch):
+    """A blueprint naming one live atom and three items that have no atom."""
+    monkeypatch.setattr(blueprint_candidates, "LIBRARY", validate_atoms.LIB)
+    directory = validate_atoms.LIB / "migration/source/blueprint"
+    directory.mkdir(parents=True)
+    anchors = [{"id": key, "gist": "Planned."} for key in ("test.proposition", "test.recorded", "test.unlisted")]
+    (directory / "clusters.yaml").write_text(yaml.safe_dump(
+        {"clusters": [{"id": "grp.test", "directory": "test", "anchors": anchors}]}))
+    (directory / "grp.test.yaml").write_text(yaml.safe_dump({"route": [{"slug": "first", "proofs": [
+        {"of": "test.proposition", "slug": "proof-direct", "idea": "Planned."}]}]}))
+    write_json("migration/target-status.json", dict(LESSON, **{"test.recorded": {"state": "planned", "incoming_atoms": 0}}))
+
+
+def test_candidate_tool_prints_only_items_without_a_ledger_outcome(blueprint):
+    printed = [row[3] for row in blueprint_candidates.candidates(None)]
+    assert printed == ["test.unlisted", "test.proposition.proof-direct"]

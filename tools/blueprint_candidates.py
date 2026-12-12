@@ -1,4 +1,4 @@
-"""List named blueprint items without a matching atom ID or migrated successor."""
+"""List named blueprint items with no atom of the same ID, no migrated successor and no target-status entry."""
 import argparse
 import csv
 import json
@@ -9,20 +9,25 @@ import yaml
 
 
 LIBRARY = Path(__file__).resolve().parents[1] / "library"
-BLUEPRINT = LIBRARY / "migration" / "source" / "blueprint"
 
 
-def candidates(cluster):
-    catalogue = {path.stem for path in (LIBRARY / "atoms").glob("*/*.yaml")}
+def candidates(cluster=None, catalogue=None):
+    """Yield each named blueprint item that has no atom, no crosswalk successor and no ledger outcome."""
+    blueprint = LIBRARY / "migration" / "source" / "blueprint"
+    if not (blueprint / "clusters.yaml").is_file():
+        return
+    if catalogue is None:
+        catalogue = {path.stem for path in (LIBRARY / "atoms").glob("*/*.yaml")}
     crosswalk = json.loads((LIBRARY / "migration" / "crosswalk.json").read_text())
-    known = catalogue | {key for key, ids in crosswalk.items() if catalogue.intersection(ids)}
-    for entry in yaml.safe_load((BLUEPRINT / "clusters.yaml").read_text())["clusters"]:
+    status = json.loads((LIBRARY / "migration" / "target-status.json").read_text())
+    known = set(catalogue) | {key for key, ids in crosswalk.items() if catalogue.intersection(ids)} | status.keys()
+    for entry in yaml.safe_load((blueprint / "clusters.yaml").read_text())["clusters"]:
         if cluster and cluster not in (entry["id"], entry["directory"]):
             continue
         for anchor in entry["anchors"]:
             if anchor["id"] not in known:
                 yield entry["id"], "cluster anchors", "anchor", anchor["id"], anchor["gist"]
-        detail = BLUEPRINT / (entry["id"] + ".yaml")
+        detail = blueprint / (entry["id"] + ".yaml")
         if not detail.is_file():
             continue
         for item in yaml.safe_load(detail.read_text())["route"]:

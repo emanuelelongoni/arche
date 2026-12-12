@@ -5,7 +5,7 @@ status: draft
 body: |-
   *Idea.* For each prime, exhibit one subgroup of the right order and use that all Sylow subgroups are conjugate. For $p$ it is $U$; for an odd prime $r \ne p$ it lies in a cyclic subgroup of order $q - 1$ or of order divisible by $q + 1$. For the prime $2$ no explicit subgroup is needed: a Sylow $2$-subgroup has a single element of order $2$, so it is cyclic or generalised quaternion, and it is not cyclic because $G$ has a non-abelian subgroup of order $8$.
 
-  Throughout, $|G| = q(q - 1)(q + 1)$, by [[grp.linear.order-of-sl]] for $n = 2$. A subgroup whose order is the largest power of a prime $\ell$ dividing $|G|$ is a Sylow $\ell$-subgroup (part (c) of [[grp.sylow.first-facts]]), and all Sylow $\ell$-subgroups are conjugate ([[grp.sylow.conjugacy]]), so they are all isomorphic to it.
+  Throughout, $|G| = q(q - 1)(q + 1)$, by [[grp.linear.order-of-sl]] for $n = 2$. A subgroup whose order is the largest power of a prime $\ell$ dividing $|G|$ is a Sylow $\ell$-subgroup (part (c) of [[grp.sylow.first-facts]]); conversely every Sylow $\ell$-subgroup has that order ([[grp.sylow.maximal-has-full-order]]), and there is at least one (part (a) of [[grp.sylow.first-facts]]). All Sylow $\ell$-subgroups are conjugate ([[grp.sylow.conjugacy]]), so they are all isomorphic to it.
 
   *Part 1.* Write $x(a) = \begin{pmatrix} 1 & a \\ 0 & 1 \end{pmatrix}$. By part 1 of [[grp.linear.elementary-matrix-relations]], $x(a) x(b) = x(a + b)$, so $a \mapsto x(a)$ is an injective homomorphism from the additive group of $\mathbb{F}_q$ onto $U$. So $U$ is an abelian subgroup of $G$ of order $q$, and $x(a)^p = x(pa) = I$. Since $p$ divides neither $q - 1$ nor $q + 1$, $q$ is the largest power of $p$ dividing $|G|$, and $U$ is a Sylow $p$-subgroup.
 
@@ -37,7 +37,7 @@ body: |-
 
   *The remarks after the theorem.* If $q$ is even, then $1 = -1$ in $\mathbb{F}_q$ and $Z = \lbrace I \rbrace$. A dihedral group $D_m$ with $m \ge 3$ has at least $m$ elements of order $2$, its reflections, and $V_4$ has three; a generalised quaternion group has one. So the groups in part 3 are not dihedral and those in part 4 are not generalised quaternion. For $q = p^k$ with $k \ge 2$, every element of $U$ has order $1$ or $p$ and $|U| = p^k > p$, so $U$ is not cyclic.
 
-  *Where the Sylow theorems enter.* Existence is not used: each Sylow subgroup is exhibited, or, for the prime $2$, taken as given. Conjugacy carries the structure of one Sylow subgroup to all, and containment places the quaternion subgroup of order $8$ inside a Sylow $2$-subgroup.
+  *Where the Sylow theorems enter.* For $p$ and for the odd primes a Sylow subgroup is exhibited, so the existence of a subgroup of the full prime power order is not needed there. For the prime $2$ none is exhibited: the argument starts from an arbitrary Sylow $2$-subgroup and uses that it has order $2^n$, which is the theorem that a maximal $2$-subgroup has the full order. Conjugacy carries the structure of one Sylow subgroup to all, and containment places the quaternion subgroup of order $8$ inside a Sylow $2$-subgroup.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 501
@@ -62,6 +62,7 @@ references:
 - grp.sylow.containment
 - grp.sylow.counting
 - grp.sylow.first-facts
+- grp.sylow.maximal-has-full-order
 - grp.sylow.sylow-of-quotient
 steps:
 - id: sylow-p
@@ -102,7 +103,10 @@ requires:
   reason: Gives the order q(q - 1)(q + 1), from which the order of each Sylow subgroup is read.
 - atom: grp.sylow.first-facts
   capability: apply
-  reason: Part (c) makes a subgroup of the full prime power order a Sylow subgroup.
+  reason: Part (c) makes a subgroup of the full prime power order a Sylow subgroup, and part (a) gives a Sylow 2-subgroup to start from.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: An arbitrary Sylow 2-subgroup has order 2^n, the full power of 2 dividing the order of the group; parts 3 and 4 use this order.
 - atom: grp.sylow.conjugacy
   capability: apply
   reason: All Sylow subgroups for one prime are conjugate, so the structure found for one holds for all.

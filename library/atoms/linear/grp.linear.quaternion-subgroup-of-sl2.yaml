@@ -28,3 +28,10 @@ requires:
   reason: Part 3 identifies the subgroup with the quaternion group defined there.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/SylowOfSL2.lean
+  declaration: Arche.Lessons.Linear.SylowOfSL2.displayedQuaternionSubgroup
+  scope: Given x^2 + y^2 = -1 in a field, the set of the eight signed matrices is the carrier of a subgroup of SL_2 (part 2), and when 2 is not 0 there is a group isomorphism from Mathlib's QuaternionGroup 2 onto it sending the two standard generators to w and b (part 3; order 8 and non-commutativity are consequences of the isomorphism and are not stated separately). Part 1 is the companion quaternionRelations, and part 4 is existsQuaternionScalars and existsQuaternionSubgroup; the existence of x and y is taken from Mathlib's lemma on sums of two squares and not proved by the atom's count of squares. The remarks about the real and rational fields are not formalised.
+evidence_assessment:
+  value: certified
+  assessor: Sol

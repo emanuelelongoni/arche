@@ -17,7 +17,7 @@ body: |-
 
   Now let $F = \mathbb{F}_q$ with $q$ even. Since $-1 = 1$, a matrix of trace $0$ is $\begin{pmatrix} a & b \\ c & a \end{pmatrix}$, and its determinant is $a^2 - bc = a^2 + bc$. Count the triples $(a, b, c)$ with $a^2 + bc = 1$. If $b \ne 0$, then $a$ is arbitrary and $c = (1 - a^2)/b$: this gives $q(q - 1)$ triples. If $b = 0$, then $a^2 = 1$, that is $(a - 1)^2 = 0$, so $a = 1$, and $c$ is arbitrary: this gives $q$ triples. In all there are $q^2$ matrices of determinant $1$ and trace $0$. One of them is $I$, and the other $q^2 - 1$ are the elements of order $2$. $\blacksquare$
 
-  *The remarks.* A scalar matrix commutes with every matrix, so $-I$ is central. For $\operatorname{diag}(1, -1)$ and $\operatorname{diag}(1, -1, -1)$ the square is $I$ by multiplying the diagonal entries, and the determinants are $-1$ and $1$.
+  *The remarks.* A scalar matrix commutes with every matrix, so $-I$ is central. By part 2 of [[grp.linear.centre-of-gl]] the centre of $SL_2(F)$ is $\lbrace aI : a^2 = 1 \rbrace$. If $1 = -1$ in $F$, then $a^2 = 1$ means $(a - 1)^2 = 0$, so $a = 1$ and the centre is $\lbrace I \rbrace$; hence no element of order $2$ is central. For $\operatorname{diag}(1, -1)$ and $\operatorname{diag}(1, -1, -1)$ the square is $I$ by multiplying the diagonal entries, and the determinants are $-1$ and $1$.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 501
@@ -25,10 +25,14 @@ source:
 proves: grp.linear.elements-of-order-two-in-sl2
 scope_review: reconciled
 references:
+- grp.linear.centre-of-gl
 - grp.linear.two-by-two-trace-determinant-identity
 requires:
 - atom: grp.linear.two-by-two-trace-determinant-identity
   capability: apply
   reason: Rewrites the square of a matrix of determinant 1 as its trace times the matrix minus the identity, which turns the equation A^2 = I into a linear one.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: Part 2 gives the centre of the special linear group as the scalar matrices aI with a^2 = 1, which is trivial when 1 = -1; so the elements of order 2 are then not central.
 prerequisite_assessment:
   assessor: Fable

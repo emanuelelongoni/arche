@@ -54,3 +54,11 @@ relations:
   reason: A 2-group with one element of order 2 is cyclic or generalised quaternion; this identifies the Sylow 2-subgroups once -I is known to be the only element of order 2.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Linear/SylowOfSL2.lean
+  declaration: Arche.Lessons.Linear.SylowOfSL2.countDefiningSylows
+  scope: Partial. Over a finite field of characteristic p, the number of Sylow p-subgroups of SL_2 is q + 1. Companion declarations in the same file prove, for part 1, the order of SL_2 (cardSL2), that U is isomorphic to the additive group, has exponent p and is a Sylow p-subgroup (unipotentEquiv, unipotentPowChar, unipotentSylow), and its normaliser and the order q(q - 1) of it (memUnipotentNormalizer, cardUnipotentNormalizer); for part 2, that r divides exactly one of q - 1 and q + 1 and the order of a Sylow r-subgroup (oddSylowCard); for part 3, the order of a Sylow 2-subgroup, that -1 is its only element of order 2, that it is not cyclic, and n >= 3 (sylowTwoCard, sylowTwoUniqueInvolution, sylowTwoNotCyclic, twoExponentBound); for part 4, the centre, that the Sylow 2-subgroups of the quotient are the images and have half the order, when n = 3, and the isomorphism on Sylow subgroups for odd primes (memCentreIff, cardCentreOdd, sylowTwoProjective, twoExponentBound, oddSylowProjective). Not formalised are the bijection with the lines in part 1, that the Sylow r-subgroups in part 2 are cyclic, that the Sylow 2-subgroups are generalised quaternion in part 3, and that their images are dihedral or Klein four-groups in part 4.
+evidence_assessment:
+  value: replayed
+  assessor: Sol
+  reason: The Lean certificate is partial. It leaves out the cyclicity of the Sylow subgroups for odd primes other than p, the bijection with the lines, and the isomorphism types in parts 3 and 4; the pinned Mathlib has no classification of the 2-groups with one element of order 2, on which the last two rest. The Sage replay grp.linear.sylow-subgroups-of-sl2 checks all four parts, with the isomorphism types, for q = 2, 3, 4, 5, 7, 8, 9, 11, 13, 17.

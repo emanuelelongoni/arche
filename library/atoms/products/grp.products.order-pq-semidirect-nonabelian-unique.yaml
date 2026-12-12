@@ -1,0 +1,42 @@
+id: grp.products.order-pq-semidirect-nonabelian-unique
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (the non-abelian semidirect product of two groups of prime order is unique).** Let $p$ and $q$ be primes, and let $s$ and $t$ be integers of order $p$ modulo $q$; such integers exist exactly when $p$ divides $q - 1$ ([[grp.products.order-pq-semidirect-nonabelian-criterion]]). Then
+
+  $$C_q \rtimes_s C_p \cong C_q \rtimes_t C_p .$$
+
+  Explicitly, there is exactly one integer $k$ with $1 \le k \le p - 1$ and $s \equiv t^k \pmod q$, and the map
+
+  $$\theta : C_q \rtimes_s C_p \to C_q \rtimes_t C_p, \qquad \theta(y, j) = (y,\ kj) \qquad (y \in \mathbb{Z}/q,\ j \in \mathbb{Z}/p)$$
+
+  is an isomorphism. Here $C_q \rtimes_t C_p$ is $\mathbb{Z}/q \rtimes \mathbb{Z}/p$ with the product $(y, j)(y', l) = (y + t^j y',\ j + l)$ ([[grp.products.semidirect-product]]).
+
+  Consequently, for primes $p$ and $q$, any two non-abelian semidirect products of $\mathbb{Z}/q$ by $\mathbb{Z}/p$ are isomorphic: by parts 1 and 2 of [[grp.products.order-pq-semidirect-nonabelian-criterion]] each of them is $C_q \rtimes_t C_p$ for some $t$ of order $p$ modulo $q$.
+
+  The $p - 1$ actions are different homomorphisms $\mathbb{Z}/p \to \operatorname{Aut}(\mathbb{Z}/q)$, and for $s \not\equiv t$ the identity map of the set $\mathbb{Z}/q \times \mathbb{Z}/p$ is not an isomorphism between the two groups; the isomorphism $\theta$ changes the generator of the acting group from $1$ to $k$. That $q$ is prime is essential: with a composite modulus, two multipliers of the same order can give non-isomorphic groups ([[grp.products.false-multiplier-order-determines-group]]).
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 618
+  last: 618
+references:
+- grp.products.false-multiplier-order-determines-group
+- grp.products.order-pq-semidirect-nonabelian-criterion
+- grp.products.semidirect-product
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The two groups compared are semidirect products of two cyclic groups given by a multiplier, in the notation defined there.
+- atom: grp.products.order-pq-semidirect-nonabelian-criterion
+  capability: read
+  reason: Identifies the non-abelian semidirect products of Z/q by Z/p as those with a multiplier of order p modulo q.
+prerequisite_assessment:
+  assessor: Fable
+relations:
+- relation: specialises
+  target: grp.products.unique-nontrivial-action-of-prime
+  reason: This is parts 2 and 3 of that theorem for N cyclic of prime order q, whose automorphism group is cyclic, with the isomorphism written out.
+- relation: same-idea-as
+  target: grp.sylow.order-pq-presentation
+  reason: Part 3 of that theorem identifies the presented groups G_s and G_t by sending the second generator to its k-th power, the same change of generator that the map here makes in coordinates.

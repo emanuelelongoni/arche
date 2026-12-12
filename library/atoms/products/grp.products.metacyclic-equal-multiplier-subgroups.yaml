@@ -1,0 +1,35 @@
+id: grp.products.metacyclic-equal-multiplier-subgroups
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (multipliers generating the same subgroup of units give isomorphic groups).** Let $n, m \ge 1$ and let $k, k'$ be integers with $k^m \equiv 1$ and $k'^m \equiv 1 \pmod n$, so that the semidirect products $C_n \rtimes_k C_m$ and $C_n \rtimes_{k'} C_m$ of [[grp.products.semidirect-product]] are defined. Suppose the classes of $k$ and $k'$ generate the same subgroup of $(\mathbb{Z}/n)^\times$. Then
+
+  $$C_n \rtimes_k C_m \cong C_n \rtimes_{k'} C_m .$$
+
+  Explicitly, there is an integer $r$ prime to $m$ with $k \equiv k'^{\,r} \pmod n$, and for any such $r$ the map $(y, j) \mapsto (y, rj)$ is an isomorphism from $C_n \rtimes_k C_m$ onto $C_n \rtimes_{k'} C_m$.
+
+  *Corollary.* If $(\mathbb{Z}/n)^\times$ is cyclic and $k$, $k'$ have the same order modulo $n$, then $C_n \rtimes_k C_m \cong C_n \rtimes_{k'} C_m$. This applies when $n$ is $1$, $2$, $4$, a power of an odd prime, or twice a power of an odd prime ([[grp.homs.cyclic-unit-groups]]); among $n \le 15$ it applies to every $n$ other than $8$, $12$ and $15$.
+
+  The hypothesis is on the subgroups generated, not on the orders. When $(\mathbb{Z}/n)^\times$ is not cyclic, two multipliers of the same order can generate different subgroups, and the groups can differ ([[grp.products.false-multiplier-order-determines-group]]). The theorem gives a sufficient condition only; it does not say that isomorphic groups have multipliers generating the same subgroup.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 635
+  last: 635
+references:
+- grp.homs.cyclic-unit-groups
+- grp.products.false-multiplier-order-determines-group
+- grp.products.semidirect-product
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The groups compared are the semidirect products of two cyclic groups with a multiplier, defined there together with the condition on the multiplier.
+prerequisite_assessment:
+  assessor: Fable
+relations:
+- relation: specialises
+  target: grp.products.semidirect-cyclic-acting-group
+  reason: It is part 2 of that theorem for a cyclic normal factor, whose automorphism group is abelian, so that conjugate images are equal images.
+- relation: generalises
+  target: grp.products.order-pq-semidirect-nonabelian-unique
+  reason: For n = q and m = p prime, two multipliers of order p generate the one subgroup of order p of the cyclic group of units.

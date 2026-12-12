@@ -1,0 +1,46 @@
+id: grp.products.false-nonabelian-pq-always-exists.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $p = 3$, $q = 5$. The group $\operatorname{Aut}(\mathbb{Z}/5)$ consists of the multiplications by $1, 2, 3, 4$ and has order $4$ ([[grp.homs.aut-of-cyclic]]). A homomorphism $\varphi : \mathbb{Z}/3 \to \operatorname{Aut}(\mathbb{Z}/5)$ sends the generator $1$ to an element whose cube is the identity ([[grp.homs.homs-from-cyclic]]); the order of that element divides $3$, and it divides $4$ ([[grp.foundations.order-divides-group-order]]), so it is $1$. Hence $\varphi$ is trivial, and $\mathbb{Z}/5 \rtimes_\varphi \mathbb{Z}/3$ is the direct product $\mathbb{Z}/5 \times \mathbb{Z}/3$ ([[grp.products.semidirect-direct-iff-trivial-action]]), which is cyclic of order $15$ ([[grp.products.crt]]). So every semidirect product $C_5 \rtimes C_3$ is abelian.
+
+  More is true: every group of order $15$ is cyclic ([[grp.sylow.order-pq]], part 1), so no construction of any kind gives a non-abelian group of this order.
+
+  *Least order.* By [[grp.products.order-pq-semidirect-nonabelian-criterion]] the claim fails for the pair $p < q$ exactly when $p$ does not divide $q - 1$. For $p = 2$ it never fails, since $q$ is odd. So a failing pair has $p \ge 3$ and $q \ge 5$, and $pq \ge 15$, with equality only for $(3, 5)$. The order $15$ is the least order $pq$ at which the claim fails. The next failing pairs are $(3, 11)$, $(5, 7)$ and $(3, 17)$, of orders $33$, $35$ and $51$.
+
+  *Where the argument fails.* A non-trivial automorphism of $C_q$ is not enough. The image of $C_p$ under an action is a subgroup of $\operatorname{Aut}(C_q)$ of order $1$ or $p$, so an automorphism of order exactly $p$ is needed, and $\operatorname{Aut}(C_q)$, of order $q - 1$, has one only when $p$ divides $q - 1$.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 632
+  last: 632
+refutes: grp.products.false-nonabelian-pq-always-exists
+references:
+- grp.foundations.order-divides-group-order
+- grp.homs.aut-of-cyclic
+- grp.homs.homs-from-cyclic
+- grp.products.crt
+- grp.products.order-pq-semidirect-nonabelian-criterion
+- grp.products.semidirect-direct-iff-trivial-action
+- grp.sylow.order-pq
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The automorphism group of Z/5 has four elements, the multiplications by the units modulo 5.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: A homomorphism out of Z/3 sends the generator to an element whose cube is the identity.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The order of an element of the automorphism group divides 4.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: apply
+  reason: With the trivial action the semidirect product is the direct product.
+- atom: grp.products.crt
+  capability: apply
+  reason: Z/5 x Z/3 is cyclic because 3 and 5 are coprime.
+- atom: grp.products.order-pq-semidirect-nonabelian-criterion
+  capability: apply
+  reason: The least-order paragraph uses that the claim fails for a pair exactly when p does not divide q - 1.
+prerequisite_assessment:
+  assessor: Fable

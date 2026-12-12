@@ -43,6 +43,7 @@ import Arche.Lessons.Homomorphisms.SimpleGroups
 import Arche.Lessons.Linear.AffineTwoTransitive
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Permutations.AlternatingSimple
+import Arche.Lessons.Permutations.AutOfSn
 import Arche.Lessons.Permutations.FinitaryAlternating
 import Arche.Lessons.Permutations.Conjugacy
 import Arche.Lessons.Permutations.Cycles

@@ -36,3 +36,10 @@ relations:
   reason: Both compare the size of the class of the shortest cycles of a prime length with the sizes of the other classes of elements of that order, and both find a single coincidence, in degree 6.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfSn.lean
+  declaration: Arche.Lessons.Permutations.AutOfSn.orderThreeClassSizes
+  scope: 'For Perm (Fin n) with n at least 3. Part 1: order 3 exactly when the cycle type is k copies of 3 with 1 <= k and 3k <= n, such elements lie in the alternating group, and for each such k the permutations of that type are the conjugates of one of them. Part 2: their number is n!/(3^k k! (n-3k)!), and n(n-1)(n-2)/3 for k = 1, with natural-number division. Part 3 is stated after cancelling and cross-multiplying: (n-3)! compared with 3^(k-1) k! (n-3k)! is equal exactly for (n, k) = (6, 2) and larger otherwise. The value 40 and the remark on n at most 5 are not separate conclusions.'
+evidence_assessment:
+  value: certified
+  assessor: Sol

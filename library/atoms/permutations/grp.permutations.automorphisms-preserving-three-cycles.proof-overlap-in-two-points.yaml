@@ -5,7 +5,7 @@ status: draft
 body: |-
   *Idea.* The $3$-cycles $(1\,2\,3), (1\,2\,4), \dots, (1\,2\,n)$ generate $A_n$ and all pass through the pair $1, 2$ in the same direction. Whether two $3$-cycles pass through a common pair in the same direction can be read from the order of their product. So the images pass through one common pair, and that pair and the third points give the permutation to conjugate by.
 
-  Put $x_i = (1\,2\,i)$ and $y_i = \varphi(x_i)$ for $3 \le i \le n$. Each $y_i$ is a $3$-cycle by hypothesis. Both $A_n$ and $S_n$ contain every $3$-cycle.
+  Put $x_i = (1\,2\,i)$ and $y_i = \varphi(x_i)$ for $3 \le i \le n$. Each $y_i$ is a $3$-cycle by hypothesis. A $3$-cycle is even ([[grp.permutations.sign-of-a-cycle]]), so both $A_n$ and $S_n$ contain every $3$-cycle.
 
   *Step 1: two 3-cycles whose product has order 2.* Let $u, v$ be $3$-cycles in $S_n$ such that $uv$ has order $2$. We claim that $u$ and $v$ move exactly two common points, and that if these are named $a, b$ with $u(a) = b$, then
   $$u = (a\,b\,e), \qquad v = (a\,b\,f) \qquad \text{with } e \ne f .$$
@@ -22,7 +22,7 @@ body: |-
   $$x_i x_j = (1\,2\,i)(1\,2\,j) = (1\,i)(2\,j)$$
   has order $2$, so $y_i y_j = \varphi(x_i x_j)$ has order $2$ ([[grp.homs.isomorphism-preserves-element-orders]]). Apply Step 1 to $u = y_3$, $v = y_4$:
   $$y_3 = (a\,b\,e_3), \qquad y_4 = (a\,b\,e_4), \qquad e_3 \ne e_4 .$$
-  Let $i \ge 5$. By Step 1, $y_i$ moves exactly two of the points $a, b, e_3$ and exactly two of the points $a, b, e_4$. Suppose it does not move both $a$ and $b$. Then it moves $e_3$, and $e_4$, and one of $a, b$; so all three points it moves lie in the four-element set $Q = \lbrace a, b, e_3, e_4 \rbrace$. Then $y_3 y_4 y_i$ is a permutation of $Q$ fixing every other point, and its order divides $4! = 24$. But it is the image under $\varphi$ of
+  Let $i \ge 5$. By Step 1, $y_i$ moves exactly two of the points $a, b, e_3$ and exactly two of the points $a, b, e_4$. Suppose it does not move both $a$ and $b$. Then it moves $e_3$, and $e_4$, and one of $a, b$; so all three points it moves lie in the four-element set $Q = \lbrace a, b, e_3, e_4 \rbrace$. Then $y_3 y_4 y_i$ fixes every point outside $Q$, so its cycles have length at most $4$, and its order, the least common multiple of the cycle lengths ([[grp.permutations.order-from-cycle-type]]), is not $5$. But it is the image under $\varphi$ of
   $$x_3 x_4 x_i = (1\,2\,3)(1\,2\,4)(1\,2\,i) = (1\,4\,2\,i\,3) ,$$
   which has order $5$. This contradiction shows that $y_i$ moves $a$ and $b$. These are then the two points moved by both $y_3$ and $y_i$, and Step 1 with $u = y_3$, $v = y_i$ gives $y_i = (a\,b\,e_i)$ with $e_i \ne e_3$.
 
@@ -47,13 +47,21 @@ source:
 proves: grp.permutations.automorphisms-preserving-three-cycles
 scope_review: reconciled
 references:
+- grp.permutations.sign-of-a-cycle
 - grp.homs.isomorphism-preserves-element-orders
+- grp.permutations.order-from-cycle-type
 - grp.permutations.conjugation-relabels
 - grp.permutations.smaller-generating-sets-of-an
 - grp.permutations.centraliser-of-an-in-sn
 - tech.conjugate-by-relabelling
 - tech.check-on-generators
 requires:
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: A cycle of length 3 is even, so the cycles (1 2 i) and their images lie in A_n.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: A permutation moving at most four points has cycles of length at most 4, so its order is not 5.
 - atom: grp.homs.isomorphism-preserves-element-orders
   capability: apply
   reason: The products of the images have the same orders, 2 and 5, as the products of the cycles (1 2 i).

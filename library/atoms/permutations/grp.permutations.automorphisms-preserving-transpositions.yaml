@@ -32,3 +32,10 @@ relations:
   reason: In S_3 every automorphism preserves the transpositions, since they are the elements of order 2; the theorem then gives that every automorphism of S_3 is inner.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfSn.lean
+  declaration: Arche.Lessons.Permutations.AutOfSn.preservingTranspositionsIsUniquelyInner
+  scope: 'For every automorphism of Perm (Fin n) carrying swaps to swaps: preservingTranspositionsIsInner gives a conjugating permutation for every n, including n = 0, and this declaration gives existence and uniqueness for n at least 3. The description of the permutation by the common point of the image star is used in the formal proof and is not part of the formal conclusion. The formal proof rules out the triangle by injectivity and a conjugation relation, not by the order of a product of three transpositions.'
+evidence_assessment:
+  value: certified
+  assessor: Sol

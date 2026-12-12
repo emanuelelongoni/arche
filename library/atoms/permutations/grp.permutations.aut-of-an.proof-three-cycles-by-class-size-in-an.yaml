@@ -14,9 +14,9 @@ body: |-
   - $n = 4$ or $n = 5$. A $3$-cycle has order $3$, so its image has order $3$ ([[grp.homs.isomorphism-preserves-element-orders]]). By part 1 of [[grp.permutations.order-three-class-sizes]] an element of order $3$ in $S_n$ is a product of $k$ disjoint $3$-cycles with $3k \le n \le 5$, so it is a $3$-cycle.
   - $n \ge 7$. Let $D_k \subseteq A_n$ be the set of products of $k$ disjoint $3$-cycles, for $1 \le k \le n/3$. Each $D_k$ is a conjugacy class of $S_n$. It is also a single conjugacy class of $A_n$: by [[grp.permutations.class-splitting-in-an]] a class of $S_n$ inside $A_n$ splits only if the parts of the cycle type are odd and pairwise different, and the type $3^k 1^{n-3k}$ has the part $3$ twice when $k \ge 2$ and the part $1$ at least four times when $k = 1$. So the conjugacy classes of $A_n$ that consist of elements of order $3$ are exactly the sets $D_k$, with the sizes given in part 2 of [[grp.permutations.order-three-class-sizes]]. By [[grp.homs.automorphisms-permute-classes]], applied to the group $A_n$, $\varphi(D_1)$ is a conjugacy class of $A_n$ consisting of elements of order $3$, with $|D_1|$ elements. So $\varphi(D_1) = D_k$ with $|D_k| = |D_1|$, and part 3 of [[grp.permutations.order-three-class-sizes]] gives $k = 1$, because $n \ne 6$.
 
-  By [[grp.permutations.automorphisms-preserving-three-cycles]] with $G = A_n$ there is $\sigma \in S_n$ with $\varphi(g) = \sigma g \sigma^{-1}$ for every $g \in A_n$; that is, $\varphi = r(\sigma)$. With part 1, $r$ is an isomorphism, and $|\mathrm{Aut}(A_n)| = n!$.
+  By [[grp.permutations.automorphisms-preserving-three-cycles]] with $G = A_n$ there is $\sigma \in S_n$ with $\varphi(g) = \sigma g \sigma^{-1}$ for every $g \in A_n$; that is, $\varphi = r(\sigma)$. With part 1, $r$ is an isomorphism, and $|\mathrm{Aut}(A_n)| = |S_n| = n!$ ([[grp.permutations.order-of-sn]]).
 
-  *Part 2: the inner automorphisms.* The inner automorphisms of $A_n$ are by definition the maps $r(s)$ with $s \in A_n$. Since $r$ is an isomorphism and $A_n$ has index $2$ in $S_n$, they form a subgroup of index $2$ in $\mathrm{Aut}(A_n)$. If $s$ is odd and $r(s)$ were inner, $r(s) = r(h)$ with $h \in A_n$, then $s = h$ by injectivity, which is impossible.
+  *Part 2: the inner automorphisms.* The inner automorphisms of $A_n$ are by definition ([[grp.homs.inner-automorphism]]) the maps $r(s)$ with $s \in A_n$. Since $r$ is an isomorphism and $A_n$ has index $2$ in $S_n$ ([[grp.permutations.alternating-group]]), they form a subgroup of index $2$ in $\mathrm{Aut}(A_n)$. If $s$ is odd and $r(s)$ were inner, $r(s) = r(h)$ with $h \in A_n$, then $s = h$ by injectivity, which is impossible.
 
   *Part 3.* $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ is cyclic of order $3$. An automorphism fixes $e$ and permutes the two elements of order $3$, and it is determined by the image of the generator $(1\,2\,3)$; so there are at most two automorphisms. The identity is $r(e)$, and $r((1\,2))$ sends $(1\,2\,3)$ to $(2\,1\,3) = (1\,3\,2)$, so there are exactly two and $r$ is onto. Its kernel contains $A_3$, because $A_3$ is abelian, and is not $S_3$; having index at most $2$, it is $A_3$. For $n \le 2$, $A_n$ has one element. $\blacksquare$
 
@@ -35,8 +35,20 @@ references:
 - grp.permutations.class-splitting-in-an
 - grp.homs.automorphisms-permute-classes
 - grp.permutations.automorphisms-preserving-three-cycles
+- grp.permutations.order-of-sn
+- grp.homs.inner-automorphism
+- grp.permutations.alternating-group
 - tech.transport-structure-along-an-isomorphism
 requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A_n is normal of index 2 in S_n, with 3 elements for n = 3 and one element for n at most 2.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: S_n has n! elements, which gives the order of Aut(A_n) in part 2.
+- atom: grp.homs.inner-automorphism
+  capability: apply
+  reason: The inner automorphisms of A_n are the conjugations by elements of A_n.
 - atom: grp.homs.conjugation-automorphism
   capability: apply
   reason: Conjugation by s is an automorphism of S_n and s -> conjugation by s is a homomorphism; r is its restriction to A_n.

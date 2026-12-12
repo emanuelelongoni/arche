@@ -22,5 +22,14 @@ requires:
 - atom: grp.permutations.sign-of-a-cycle
   capability: apply
   reason: A cycle of length 3 is even, so the 3-cycle chosen in the proof lies in A_n.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A_n is the set of even permutations, so it contains every 3-cycle.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The centraliser of A_n consists of the permutations commuting with every element of A_n.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The centre of A_n is the set of elements of A_n commuting with all of A_n, that is, the intersection of A_n with its centraliser.
 prerequisite_assessment:
   assessor: Fable

@@ -31,3 +31,10 @@ relations:
   reason: Part 2 is the count of permutations of a given cycle type for the type with k cycles of length 2 and n - 2k fixed points.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfSn.lean
+  declaration: Arche.Lessons.Permutations.AutOfSn.involutionClassSizes
+  scope: 'For Perm (Fin n) with n at least 2. Part 1: order 2 exactly when the cycle type is k copies of 2 with 1 <= k and 2k <= n (Mathlib leaves fixed points out of the cycle type), and for each such k the permutations of that type are the conjugates of one of them. Part 2: their number is n!/(2^k k! (n-2k)!), and n(n-1)/2 for k = 1, with natural-number division. Part 3 is stated after cancelling n!/2 and cross-multiplying: (n-2)! compared with 2^(k-1) k! (n-2k)! is equal exactly for (n, k) = (6, 3), smaller exactly for (4, 2), larger otherwise. The value 15 is not a separate conclusion.'
+evidence_assessment:
+  value: certified
+  assessor: Sol

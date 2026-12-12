@@ -11,7 +11,7 @@ body: |-
 
   By [[grp.permutations.automorphisms-preserving-transpositions]], $\varphi = c_\sigma$ for some $\sigma \in S_n$.
 
-  *Part 2.* The map $c \colon \sigma \mapsto c_\sigma$ is a homomorphism $S_n \to \mathrm{Aut}(S_n)$ with kernel $Z(S_n)$ ([[grp.homs.conjugation-automorphism]]). By part 1 it is onto. For $n \ge 3$ the centre is trivial ([[grp.permutations.centre-of-sn]]), and for $n = 1$ the group is trivial; so for $n \ne 2$ the map $c$ is an isomorphism, and $|\mathrm{Aut}(S_n)| = n!$. Trivial centre together with part 1 is the definition of a complete group.
+  *Part 2.* The map $c \colon \sigma \mapsto c_\sigma$ is a homomorphism $S_n \to \mathrm{Aut}(S_n)$ with kernel $Z(S_n)$ ([[grp.homs.conjugation-automorphism]]). By part 1 it is onto. For $n \ge 3$ the centre is trivial ([[grp.permutations.centre-of-sn]]), and for $n = 1$ the group is trivial; so for $n \ne 2$ the map $c$ is an isomorphism, and $|\mathrm{Aut}(S_n)| = |S_n| = n!$ ([[grp.permutations.order-of-sn]]). Trivial centre together with part 1 is the definition of a complete group ([[grp.permutations.complete-group]]).
 
   *Part 3.* Shown at the start of part 1: $\mathrm{Aut}(S_2) = \lbrace c_e \rbrace$. Here $c_{(1\,2)} = c_e$ because $S_2$ is abelian. $\blacksquare$
 
@@ -28,8 +28,16 @@ references:
 - grp.permutations.automorphisms-preserving-transpositions
 - grp.homs.conjugation-automorphism
 - grp.permutations.centre-of-sn
+- grp.permutations.order-of-sn
+- grp.permutations.complete-group
 - tech.transport-structure-along-an-isomorphism
 requires:
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: S_n has n! elements, which gives the number of automorphisms in part 2.
+- atom: grp.permutations.complete-group
+  capability: apply
+  reason: Part 2 checks the two conditions in the definition of a complete group.
 - atom: grp.homs.automorphisms-permute-classes
   capability: apply
   reason: An automorphism carries the class of transpositions onto a conjugacy class of elements of order 2 of the same size.

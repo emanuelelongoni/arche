@@ -30,3 +30,16 @@ requires:
   reason: The conclusion decomposes N into conjugacy classes.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/NormalUnionOfClasses.lean
+  declaration: Arche.Lessons.Cosets.Statements.NormalUnionOfClasses.normalUnionOfClasses
+  scope: For any normal subgroup the declaration gives a union of the ambient conjugacy classes of its
+    elements, their pairwise disjointness, and the singleton identity class. Under finiteness of the subgroup
+    it counts the distinct classes using Nat.card, explicitly asserts each class is finite, and identifies
+    the identity summand of size one. Under finiteness of the ambient group it gives the same sum and
+    divisibility by the ambient order, and it includes the converse for any subgroup that is the union
+    of the classes of its elements. The linked counterexample about unions of classes that fail subgroup
+    closure is outside its scope.
+evidence_assessment:
+  value: certified
+  assessor: Sol

@@ -27,6 +27,13 @@ The writer of a piece of mathematics never reviews it. A reviewer who wants chan
 
 Four things are different and none implies the next: the validators pass; a Sage, GAP or Lean check passed for a stated scope; another agent reviewed the mathematics; the owner accepted it. Say which of these happened. Do not write "verified" for a structural check.
 
+## Proofs: two standing rules
+
+The owner set these on 12 December 2026. They apply to every proof atom written from then on, and the proofs written earlier under the group theory completion spec are being brought up to them.
+
+1. **Every proof has its own Lean certificate, and the certificate formalises that proof.** A proof atom carries a `lean` link to a declaration whose formal proof follows the atom's argument: the same decomposition, the same intermediate claims, the same key lemma at the same place. A certificate that reaches the statement by another route (a Mathlib theorem that already gives the result, a brute-force decision, a different induction) certifies the statement, not the proof, and does not meet this rule. A statement with three proofs needs three formal proofs. Results from Mathlib, and from the TauCeti and Hex Lean libraries, may be used for what the prose proof itself quotes or treats as known; cite the declaration used. They are not dependencies of this project, so a TauCeti or Hex result is restated here with its source named. Where a step cannot be formalised with what is available, the certificate stops there, the atom's `lean.scope` names the step and the reason, and the proof counts as not yet certified; never swap in another route silently.
+2. **A prose proof is written for a person learning the subject.** It opens with the idea in a sentence or two, then proceeds in a small number of named steps, each saying what it shows and why that is needed. The step that carries the argument is marked and explained in full, with no "clearly" or "it is easy to see" at that point. Notation is introduced before it is used, each hypothesis is used visibly, and the proof ends by saying where each hypothesis entered. The named steps are recorded in the atom's `steps`, and the Lean certificate's structure matches them.
+
 ## One topic, one branch, one worktree, one PR
 
 - Run `git fetch origin` and branch from `origin/main`. A local `main`, or the checkout you were started in, may be hundreds of commits behind.

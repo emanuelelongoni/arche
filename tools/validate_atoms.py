@@ -41,6 +41,48 @@ COMPLETENESS = (
     ("proposals", "Open technique proposals"),
 )
 UNASSIGNED = "(no cluster)"
+AUDIT_OUTCOMES = ("replayed", "certified", "not-machine-checkable")
+
+
+def audit_units(catalog, crosswalk):
+    """Check the outcomes recorded for source units the computer algebra audit left unchecked.
+
+    Returns, per cluster, the number the audit left unchecked, the number still without
+    an outcome, and the atoms with each outcome.
+    """
+    path = LIB / "evidence/audit-units.json"
+    ledger = read_json(path) if path.is_file() else {"unchecked": {}, "units": {}}
+    counts = defaultdict(Counter)
+    for cluster, unchecked in ledger["unchecked"].items():
+        counts[cluster]["unchecked"] = counts[cluster]["open"] = unchecked
+    for unit, record in ledger["units"].items():
+        if set(record["atoms"]) != set(crosswalk.get(unit, ())):
+            raise ValueError(f"{unit}: the audit ledger and the crosswalk name different atoms")
+        row = counts[record["cluster"]]
+        row["open"] -= 1
+        for key, entry in record["atoms"].items():
+            outcome = entry.get("outcome")
+            if outcome not in AUDIT_OUTCOMES:
+                raise ValueError(f"{unit}: {key} has the unknown outcome {outcome}")
+            row[outcome] += 1
+            if outcome != "certified" and not entry.get("assessor"):
+                raise ValueError(f"{unit}: {key} has no assessor")
+            if outcome == "not-machine-checkable" and not entry.get("reason"):
+                raise ValueError(f"{unit}: {key} is not machine-checkable without a reason")
+            if outcome == "certified" and catalog[key].get("evidence_assessment", {}).get("value") != "certified":
+                raise ValueError(f"{unit}: {key} has no certified evidence assessment")
+            if outcome == "replayed":
+                if not entry.get("cases"):
+                    raise ValueError(f"{unit}: {key} is replayed without its finite cases")
+                replay = LIB.parent / entry["replay"]
+                if (replay.parent != LIB / "evidence/replays" or not replay.is_file()
+                        or key not in read_json(replay)["atoms"]):
+                    raise ValueError(f"{unit}: no replay record {entry['replay']} names {key}")
+    for cluster, row in counts.items():
+        if row["open"] < 0:
+            raise ValueError(f"{cluster}: {row['unchecked'] - row['open']} audit units recorded, "
+                             f"{row['unchecked']} left unchecked by the audit")
+    return counts
 
 
 def undecided_minimality(body):
@@ -93,7 +135,7 @@ def completeness(catalog, status, missing, pending_techniques, proposals):
     return counts, kinds
 
 
-def print_completeness(counts, kinds):
+def print_completeness(counts, kinds, audit):
     def table(rows, fields, headings):
         print("| " + " | ".join(["Cluster", *headings]) + " |")
         print("|---" + "|---:" * len(fields) + "|")
@@ -114,6 +156,12 @@ def print_completeness(counts, kinds):
     print("Atoms without a prerequisite assessment, by kind:")
     print()
     table({cluster: kinds[cluster] for cluster in counts}, ASSESSED_KINDS, ASSESSED_KINDS)
+    print("Source units the December computer algebra audit left without a check, and the atoms of")
+    print("the units that now have an outcome:")
+    print()
+    table(audit, ["unchecked", "open", *AUDIT_OUTCOMES],
+          ["Units left unchecked", "Units without an outcome", "Atoms replayed", "Atoms certified",
+           "Atoms not machine-checkable"])
 
 
 def check(emit_lean_checks=False, report=False):
@@ -273,6 +321,7 @@ def check(emit_lean_checks=False, report=False):
     for key, ids in crosswalk.items():
         if not ids or any(i not in catalog for i in ids):
             raise ValueError(f"{key}: invalid crosswalk")
+    audit = audit_units(catalog, crosswalk)
     inventories = {path.stem: read_json(path)["inventory"] for path in (LIB / "clusters").glob("*.json")}
     actual = defaultdict(Counter)
     for atom in catalog.values():
@@ -298,7 +347,7 @@ def check(emit_lean_checks=False, report=False):
             fields = ("atoms", "proofs", "exact", "legacy", "requires", "links")
             print("| " + " | ".join([cluster, *(str(counts[f]) for f in fields)]) + " |")
         print()
-        print_completeness(*completeness(catalog, status, missing, pending_techniques, proposals))
+        print_completeness(*completeness(catalog, status, missing, pending_techniques, proposals), audit)
     if emit_lean_checks:
         print("import Arche")
         for declaration in sorted({a["lean"]["declaration"] for a in catalog.values() if "lean" in a}):

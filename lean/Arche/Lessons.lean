@@ -132,9 +132,12 @@ import Arche.Lessons.Permutations.HomomorphicImages
 import Arche.Lessons.Permutations.Conjugacy
 import Arche.Lessons.Permutations.Cycles
 import Arche.Lessons.Permutations.OrderAndCycleType
+import Arche.Lessons.Permutations.PrimitiveWithATransposition
+import Arche.Lessons.Permutations.RegularNormalSubgroup
 import Arche.Lessons.Permutations.SmallIndexInS4
 import Arche.Lessons.Permutations.SubgroupOrdersOfSn
 import Arche.Lessons.Permutations.SymmetricNormal
+import Arche.Lessons.Permutations.TransitiveThreeCycles
 import Arche.Lessons.Products.ChineseRemainder
 import Arche.Lessons.Products.ComplementsAndSplitting
 import Arche.Lessons.Products.DirectProduct
@@ -143,8 +146,11 @@ import Arche.Lessons.Products.Holomorph
 import Arche.Lessons.Products.InfiniteProducts
 import Arche.Lessons.Products.InternalDirectProduct
 import Arche.Lessons.Products.InternalSemidirectProducts
+import Arche.Lessons.Products.OrderPCubed
 import Arche.Lessons.Products.OrderPQ
 import Arche.Lessons.Products.ProductHomomorphisms
+import Arche.Lessons.Products.QuaternionNoProduct
 import Arche.Lessons.Products.SemidirectFamilies
 import Arche.Lessons.Products.SemidirectIsomorphismCriterion
+import Arche.Lessons.Products.SemidirectOrderTwelve
 import Arche.Lessons.Products.SemidirectProducts

@@ -36,3 +36,15 @@ requires:
   reason: The conclusion is that M lies in the normaliser of H.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Series/JoinOfSubnormals.lean
+  declaration: Arche.Lessons.Series.JoinOfSubnormals.normalises
+  scope: 'The theorem as stated. G is a type with a group structure and Finite G, M and H are subgroups
+    of G, and the only further hypotheses are MinimalNormal M and H.IsSubnormal. MinimalNormal is defined
+    in the file: M is normal, M is not ⊥, and every normal subgroup of G inside M is ⊥ or M. Subgroup.IsSubnormal
+    is Mathlib''s inductive predicate, which Subgroup.isSubnormal_iff identifies with the existence of
+    a finite chain of normal steps. The conclusion M ≤ normalizer H says that every element of M conjugates
+    H onto itself. The examples and remarks in the atom are not part of the declaration.'
+evidence_assessment:
+  value: certified
+  assessor: Astra

@@ -7,7 +7,7 @@ body: |-
 
   The proof is by strong induction on $|G|$ and has five steps. Step `normalise` carries the argument: it is the only step that is not a routine transfer between $G$ and $G/M$.
 
-  *Notation and known facts.* Throughout, $J = \langle H, K \rangle$ is the smallest subgroup of $G$ containing $H$ and $K$ ([[grp.foundations.join-of-subgroups]]). For a normal subgroup $M$ of $G$, the product $JM = \lbrace xm : x \in J, m \in M \rbrace$ is a subgroup of $G$ containing $J$ and $M$ (part 1 of [[grp.cosets.subgroup-times-normal]]), and $\pi : G \to G/M$, $\pi(g) = gM$, is the quotient map, a surjective homomorphism with kernel $M$ ([[grp.cosets.quotient-group]]). For a subgroup $\mathcal{S}$ of $G/M$, the preimage $\pi^{-1}(\mathcal{S}) = \lbrace g \in G : \pi(g) \in \mathcal{S} \rbrace$ is a subgroup of $G$ containing $M$ (part 1 of [[grp.homs.preimage-of-subgroup]]). The normaliser of a subgroup $X$ of $G$ is $N_G(X) = \lbrace g \in G : g X g^{-1} = X \rbrace$; it is a subgroup, and $X$ is normal in a subgroup $Y \ge X$ exactly when $Y \le N_G(X)$ ([[grp.cosets.normaliser-universal-property]]).
+  *Notation and known facts.* Throughout, $J = \langle H, K \rangle$ is the smallest subgroup of $G$ containing $H$ and $K$ ([[grp.foundations.join-of-subgroups]]). For a normal subgroup $M$ of $G$, the product $JM = \lbrace xm : x \in J, m \in M \rbrace$ is a subgroup of $G$ containing $J$ and $M$ (part 1 of [[grp.cosets.subgroup-times-normal]]), and $\pi : G \to G/M$, $\pi(g) = gM$, is the quotient map, a surjective homomorphism with kernel $M$ onto the quotient group ([[grp.cosets.quotient-group]], [[grp.homs.canonical-projection]]). For a subgroup $\mathcal{S}$ of $G/M$, the preimage $\pi^{-1}(\mathcal{S}) = \lbrace g \in G : \pi(g) \in \mathcal{S} \rbrace$ is a subgroup of $G$ containing $M$ (part 1 of [[grp.homs.preimage-of-subgroup]]). The normaliser of a subgroup $X$ of $G$ is $N_G(X) = \lbrace g \in G : g X g^{-1} = X \rbrace$; it is a subgroup, and $X$ is normal in a subgroup $Y \ge X$ exactly when $Y \le N_G(X)$ ([[grp.cosets.normaliser-universal-property]]).
 
   *Induction hypothesis.* The theorem holds for every finite group of order less than $|G|$. Let $H$ and $K$ be subnormal subgroups of $G$.
 
@@ -24,7 +24,7 @@ body: |-
 
   $$m H m^{-1} = H \qquad\text{and}\qquad m K m^{-1} = K .$$
 
-  Fix $m \in M$. The conjugate $m J m^{-1}$ is a subgroup of $G$, and it contains $m H m^{-1} = H$ and $m K m^{-1} = K$; since $J$ is the smallest subgroup containing $H$ and $K$, $J \le m J m^{-1}$. The same with $m^{-1} \in M$ in place of $m$ gives $J \le m^{-1} J m$, and conjugating by $m$ gives $m J m^{-1} \le J$. So $m J m^{-1} = J$, that is, $m \in N_G(J)$. Hence $M \le N_G(J)$. Also $J \le N_G(J)$. Since $N_G(J)$ is a subgroup, it contains every product $xm$ with $x \in J$ and $m \in M$: $JM \le N_G(J)$. So $J$ is normal in $JM$.
+  Fix $m \in M$. The conjugate $m J m^{-1}$ is a subgroup of $G$ (part 1 of [[grp.cosets.conjugate-subgroup]]), and it contains $m H m^{-1} = H$ and $m K m^{-1} = K$; since $J$ is the smallest subgroup containing $H$ and $K$, $J \le m J m^{-1}$. The same with $m^{-1} \in M$ in place of $m$ gives $J \le m^{-1} J m$, and conjugating by $m$ gives $m J m^{-1} \le J$. So $m J m^{-1} = J$, that is, $m \in N_G(J)$. Hence $M \le N_G(J)$. Also $J \le N_G(J)$. Since $N_G(J)$ is a subgroup, it contains every product $xm$ with $x \in J$ and $m \in M$: $JM \le N_G(J)$. So $J$ is normal in $JM$.
 
   Nothing like this is available for $H$ and $K$ themselves in place of $M$: in general $K$ does not normalise $H$. What makes the step work is that $M$, being minimal normal, is forced to normalise each subnormal subgroup separately, and normalising both generators is enough to normalise what they generate.
 
@@ -37,11 +37,13 @@ source:
   last: 20
 proves: grp.series.join-of-subnormals-finite
 references:
+- grp.cosets.conjugate-subgroup
 - grp.cosets.lagrange
 - grp.cosets.normaliser-universal-property
 - grp.cosets.quotient-group
 - grp.cosets.subgroup-times-normal
 - grp.foundations.join-of-subgroups
+- grp.homs.canonical-projection
 - grp.homs.kernel-image-subgroups
 - grp.homs.preimage-of-subgroup
 - grp.series.minimal-normal-normalises-subnormal
@@ -100,5 +102,27 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The quotient by a non-trivial subgroup has smaller order, which is what lets the induction hypothesis be applied to G/M.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The quotient map is a surjective homomorphism with kernel M, which is what parts 4 and 5 of the closure properties are applied to.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The conjugate of J by an element of M is a subgroup, so it contains J once it contains H and K; used in step normalise.
 prerequisite_assessment:
   assessor: Fable
+lean:
+  path: lean/Arche/Lessons/Series/JoinOfSubnormals.lean
+  declaration: Arche.Lessons.Series.JoinOfSubnormals.join
+  scope: 'Strong induction on the order of G over all finite groups, with the five named steps in order
+    inside the one theorem. choose: the trivial group by Subgroup.IsSubnormal.top; otherwise a minimal
+    normal subgroup M from the lemma findMinimal (part 1 of grp.series.minimal-normal-subgroup-exists,
+    proved in the file), and the quotient has smaller order by Subgroup.card_eq_card_quotient_mul_card_subgroup.
+    quotient: Subgroup.IsSubnormal.map along QuotientGroup.mk'' for the images of H and K (part 4 of grp.series.subnormal-closure-properties),
+    then the induction hypothesis in G ⧸ M. pull-back: Subgroup.IsSubnormal.comap (part 5 of the same
+    atom) and the lemma pullBack, which proves by the two inclusions of the prose that the preimage of
+    the join of the images is (H ⊔ K) ⊔ M; the product JM of the prose is written as this join (Subgroup.mem_sup_of_normal_right).
+    normalise: the theorem normalises of the same file is applied to M with H and to M with K, the lemma
+    normaliseJoin deduces that M normalises H ⊔ K by the two inclusions with m and with its inverse, and
+    Subgroup.normal_subgroupOf_iff_le_normalizer gives that H ⊔ K is normal in (H ⊔ K) ⊔ M. conclude:
+    Subgroup.Normal.isSubnormal and Subgroup.IsSubnormal.trans (part 1 of the closure properties). No
+    step is omitted and no quoted result is a hypothesis.'

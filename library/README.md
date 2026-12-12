@@ -2,7 +2,7 @@
 
 Author mathematical content under `atoms/<cluster>/<id>.yaml`. The ID survives a file move. Give each distinct mathematical conclusion and each argument for it its own record. A cluster describes scope and coverage. Cross-cluster links use the same IDs as local links.
 
-Writers (Fable, in Claude Code) use the [group atom skill](../.claude/skills/write-group-atoms/SKILL.md) and [technique skill](../.claude/skills/write-technique-atoms/SKILL.md). Reviewers and curators (Sol and Astra, in Codex) use the [review skill](../.claude/skills/review-group-atoms/SKILL.md) on each mathematical slice. [AGENTS.md](../AGENTS.md) has the rules all of them share: roles, branches and worktrees, and the shared files where parallel work collides.
+Writers (Fable, in Claude Code) use the [group atom skill](../.claude/skills/write-group-atoms/SKILL.md) and [technique skill](../.claude/skills/write-technique-atoms/SKILL.md). A local writer hands evidence to Sol with the [delegation skill](../.claude/skills/delegate-verification/SKILL.md). Reviewers and curators (Sol and Astra, in Codex) use the [review skill](../.claude/skills/review-group-atoms/SKILL.md) on each mathematical slice. [AGENTS.md](../AGENTS.md) has the rules all of them share: roles, branches and worktrees, and the shared files where parallel work collides.
 
 ## Reading a record
 

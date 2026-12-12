@@ -17,8 +17,11 @@ Work only the ticket or task named in your prompt. If you were given none, ask t
 | Name | Runs in | Does |
 |---|---|---|
 | Fable | Claude Code, in the cloud or in a local worktree | Writes new draft atoms for one ticket and fixes them after review. |
-| Sol, Astra | OpenAI Codex, in local worktrees | Curate the inherited catalogue (proof targets, prerequisites, citations) and review Fable's mathematics independently. |
+| Sol, as verifier | OpenAI Codex, called by a local Fable session through the Codex plugin for Claude Code | Gives the drafted atoms a first mathematical read and produces their evidence: the SageMath replay and the Lean certificate. Writes evidence files only, in Fable's worktree. |
+| Sol, Astra, as reviewers | OpenAI Codex, in their own local worktrees | Curate the inherited catalogue (proof targets, prerequisites, citations) and review Fable's mathematics independently on the PR. |
 | The owner | GitHub | Assigns tickets, samples the result, merges. Only the owner changes an atom's status away from `draft`. |
+
+Verification is delegated to keep each model on the work it does most cheaply: Fable does not write Sage replays or Lean certificates when the plugin is available. A plugin run is briefed by the writer and happens before the PR, so it does not count as the independent review. That review still happens on the PR, by a session the writer did not brief.
 
 The writer of a piece of mathematics never reviews it. A reviewer who wants changes either posts a review on the PR, headed with the reviewer's name and the commit reviewed ("Sol review of `<sha>`"), or publishes a corrected revision on `codex/revise-pr-<number>` and says in that PR what changed and why. All agents may post through the same GitHub account, so sign reviews and claims with your agent name.
 
@@ -28,7 +31,7 @@ Four things are different and none implies the next: the validators pass; a Sage
 
 - Run `git fetch origin` and branch from `origin/main`. A local `main`, or the checkout you were started in, may be hundreds of commits behind.
 - Branch names: `claude/issue-<number>-<slug>` for a ticket taken by Fable, `codex/<verb>-<topic>` for curation and tooling, `codex/revise-pr-<number>` for a reviewer's revision.
-- Each branch gets its own worktree. Codex keeps them at `~/.codex/worktrees/<topic>/arche`. Claude Code keeps them under `.claude/worktrees/` in the checkout it was started in. Never edit files in another agent's worktree and never push to another agent's branch. To change someone else's work, review it or revise it on your own branch.
+- Each branch gets its own worktree. Codex keeps them at `~/.codex/worktrees/<topic>/arche`. Claude Code keeps them under `.claude/worktrees/` in the checkout it was started in. Never edit files in another agent's worktree and never push to another agent's branch. The one exception is Sol called through the plugin, which writes the evidence files its brief names into the caller's worktree and nothing else. To change someone else's work, review it or revise it on your own branch.
 - Claim the ticket before you write: comment on the issue with your agent name, branch and intended scope.
 - Commit before you stop, even if unfinished, and push if the work should survive the session. Uncommitted files in a worktree are invisible to every other agent and are lost when the worktree is removed.
 - Before asking for review, merge `origin/main` into your branch and rerun the checks. After the PR merges, remove the worktree and delete the branch.
@@ -70,6 +73,7 @@ Skills are plain Markdown under `.claude/skills/<name>/SKILL.md`. Claude Code lo
 
 - [write-group-atoms](.claude/skills/write-group-atoms/SKILL.md): author or reconcile a ticketed blueprint claim as draft atoms.
 - [write-technique-atoms](.claude/skills/write-technique-atoms/SKILL.md): write a reusable technique and its occurrences.
+- [delegate-verification](.claude/skills/delegate-verification/SKILL.md): from Claude Code, hand the first read, the Sage replay and the Lean certificate to Sol through the Codex plugin, then check and commit what comes back.
 - [review-group-atoms](.claude/skills/review-group-atoms/SKILL.md): review another agent's atoms, or curate inherited ones, independently.
 
 ## Research assignments

@@ -3,7 +3,7 @@ name: review-group-atoms
 description: Independently review another agent's group theory atoms, or curate inherited ones (proof targets, prerequisites, citations). Use for Sol and Astra sessions in Codex, and for any agent asked to check mathematics it did not write.
 ---
 
-Read AGENTS.md first. You review only mathematics you did not write. Work in your own worktree: check out the PR head detached, or branch `codex/revise-pr-<number>` from it if you will publish a revision. Leave the writer's worktree and branch alone.
+Read AGENTS.md first. You review only mathematics you did not write. If a Fable session called you through the Codex plugin with a verification brief, follow that brief and its write limits; this skill is your standard for the mathematical read. A PR may already carry such a plugin report: treat it as the writer's evidence, replay it, and do not count it as your review. Work in your own worktree: check out the PR head detached, or branch `codex/revise-pr-<number>` from it if you will publish a revision. Leave the writer's worktree and branch alone.
 
 ## Review a writer's PR
 
@@ -22,7 +22,7 @@ Run the checks listed in AGENTS.md on the PR head merged with origin/main.
 
 Post a PR review headed "<your name> review of `<sha>`". Say first whether anything blocks merge. Number the required changes, each with the atom ID, what is wrong and what would settle it. Then list what you checked and found sound, and what you could not check. On re-review, head it "<your name> re-review of `<sha>`" and answer each earlier item.
 
-Publish a revision instead when the fixes are yours to make: commit them on `codex/revise-pr-<number>`, open a PR that names the original, and describe each review decision. The writer's commits must stay ancestors of the result. The merge decision is the owner's. Statuses stay `draft`.
+Outside a plugin run, publish a revision instead when the fixes are yours to make: commit them on `codex/revise-pr-<number>`, open a PR that names the original, and describe each review decision. The writer's commits must stay ancestors of the result. The merge decision is the owner's. Statuses stay `draft`.
 
 ## Curate inherited atoms
 

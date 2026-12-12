@@ -4457,5 +4457,349 @@
     "successors": [
       "grp.foundations.order-of-power.proof-divisor-case-then-bezout"
     ]
+  },
+  "grp.products.false-presentation-has-order-nm": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "the group with generators a, b and relations a^n = b^m = 1, b a b^-1 = a^k has order nm for every k",
+    "successors": [
+      "grp.free.false-order-is-the-product-of-exponents",
+      "grp.free.metacyclic-presentation"
+    ]
+  },
+  "grp.products.false-cyclic-by-cyclic-splits": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "a group with a cyclic normal subgroup and cyclic quotient is a semidirect product of two cyclic groups",
+    "successors": [
+      "grp.products.false-cyclic-quotient-splits",
+      "grp.products.false-cyclic-quotient-splits.witness",
+      "grp.classification.false-order-8-split",
+      "grp.classification.false-order-8-split.witness",
+      "grp.products.q8-is-no-product"
+    ]
+  },
+  "grp.products.nonabelian-group-of-order-pq.proof-element-of-order-p-among-units": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "the unit group of Z/q is cyclic of order q - 1, so it has an element of order p exactly when p divides q - 1; use it as the multiplier",
+    "successors": [
+      "grp.products.order-pq-semidirect-nonabelian-criterion.proof-element-of-order-p-among-units"
+    ]
+  },
+  "grp.products.nonabelian-group-of-order-pq.proof-inside-the-affine-group": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "take the preimage in the affine group of F_q of the subgroup of order p of F_q^x",
+    "successors": [
+      "grp.sylow.affine-group-of-order-pq.proof-compose-and-count"
+    ]
+  },
+  "grp.products.nonabelian-group-of-order-pq.proof-uniqueness-by-changing-the-generator": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "Aut(C_q) is cyclic, so it has one subgroup of order p, and two actions with the same image differ by an automorphism of C_p",
+    "successors": [
+      "grp.products.order-pq-semidirect-nonabelian-unique.proof-uniqueness-by-changing-the-generator"
+    ]
+  },
+  "grp.products.central-product-centre": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "the centre of a central product HK is Z(H)Z(K)",
+    "successors": [
+      "grp.pgroups.central-product-of-extraspecial-groups",
+      "grp.products.centre-of-product"
+    ],
+    "residual": [
+      "for a group G that is the internal central product of subgroups H and K (G = HK, with every element of H commuting with every element of K): Z(G) = Z(H)Z(K); the catalogue states this only when H and K are extraspecial with H cap K = Z(H) = Z(K) (first successor, where Z(G) = H cap K) and for a direct product (second successor)"
+    ]
+  },
+  "grp.products.central-product-of-order-p-cubed": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "a central product of r non-abelian groups of order p^3 with centres amalgamated has order p^(2r+1), centre of order p, and elementary abelian quotient by the centre",
+    "successors": [
+      "grp.pgroups.central-product-of-extraspecial-groups",
+      "grp.pgroups.non-abelian-order-p-cubed-shape",
+      "grp.pgroups.extraspecial-central-product-models",
+      "grp.pgroups.extraspecial-group"
+    ]
+  },
+  "grp.products.false-central-product-is-direct": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "H o K over a central subgroup C is isomorphic to H x (K/C)",
+    "successors": [
+      "grp.products.d4-c4-is-q8-c4",
+      "grp.products.false-inner-action-gives-direct-product.witness",
+      "x.grp.pgroups.extraspecial.11",
+      "x.grp.pgroups.extraspecial.11.solution"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim, with its witness atom (Q_8 o C_4 over the subgroups of order 2, against Q_8 x C_2); the two counts of involutions are stated, 7 in part 2 of the first successor and 3 in the second, but they are set side by side only in part (c) of the exercise solution"
+    ]
+  },
+  "grp.products.false-two-normal-subgroups-give-central-product": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "if G = HK with H and K normal then H and K commute elementwise",
+    "successors": [
+      "grp.products.false-normal-and-product-suffice",
+      "grp.products.false-normal-and-product-suffice.witness"
+    ]
+  },
+  "grp.products.central-product-recognition.proof-multiplication-map-and-its-kernel": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "commuting makes multiplication a homomorphism; hk = e forces h = k^-1 in the intersection, and an element of the intersection commutes with H and with K",
+    "successors": [
+      "grp.pgroups.central-product.proof-multiplication-map-and-its-kernel"
+    ]
+  },
+  "grp.products.central-product-centre.proof-test-against-each-factor": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "hk commutes with H iff h does (as k already does), and with K iff k does",
+    "successors": [
+      "grp.pgroups.central-product-of-extraspecial-groups.proof-test-against-each-factor"
+    ],
+    "residual": [
+      "a proof atom for the general statement Z(HK) = Z(H)Z(K); the argument is the paragraph on the centre in the successor, which shows for any internal central product that a central element hk has h in Z(H) and k in Z(K), but concludes only for extraspecial factors with H cap K = Z(H) = Z(K); the inclusion of Z(H)Z(K) in the centre is not written"
+    ]
+  },
+  "grp.products.central-product-of-order-p-cubed.proof-induction-on-the-number-of-factors": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "each new factor multiplies the order by p^3/p and the centre stays the amalgamated subgroup by the centre formula",
+    "successors": [
+      "grp.pgroups.extraspecial-classification.proof-identify-coincidences-among-central-products",
+      "grp.pgroups.central-product-of-extraspecial-groups.proof-test-against-each-factor"
+    ]
+  },
+  "grp.products.wreath-order-and-centre": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "for finite X the order is |A|^|X| |H|; if A is non-trivial and H acts faithfully, the centre is the set of functions X -> Z(A) constant on the orbits of H, so for transitive H it is the diagonal copy of Z(A)",
+    "successors": [
+      "grp.products.wreath-product",
+      "grp.products.hyperoctahedral",
+      "grp.products.hyperoctahedral-centre-and-rotations",
+      "grp.products.centraliser-as-wreath",
+      "grp.products.iterated-wreath-of-cp",
+      "grp.products.eg-iterated-wreath-products-of-cp"
+    ],
+    "residual": [
+      "for a group A and a group H acting on a finite set X, the wreath product of A by H has order |A|^|X| |H|; only the cases C_2 by S_n, C_m by S_c and the iterated products of C_p are stated",
+      "if A is non-trivial and H acts faithfully on X, the centre of the wreath product is the set of pairs (f, e) with f a function from X to Z(A) that is constant on each orbit of H; for transitive H it is the diagonal copy of Z(A); only the centre of C_2 wr S_n (part 2 of the third successor) and of C_3 wr C_3 (the example) are stated"
+    ]
+  },
+  "grp.products.wreath-imprimitive-action": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "if A acts on Y then the wreath product acts on Y x X by (f, h)(y, x) = (f(hx) y, hx); the action is faithful if both actions are, and the sets Y x {x} are blocks",
+    "successors": [
+      "grp.products.wreath-product",
+      "grp.products.iterated-wreath-of-cp"
+    ],
+    "residual": [
+      "for an action of A on a set Y and an action of H on X, the rule (f, h).(y, x) = (f(hx).y, hx) is an action of the wreath product on Y x X; the definition states the rule only for Y = A with left translation, and part 1 of the second successor proves it only for the iterated products of C_p",
+      "this action is faithful if A acts faithfully on Y, H acts faithfully on X and Y is not empty",
+      "the sets Y x {x} are permuted by the action, so when the action is transitive they form a block system"
+    ]
+  },
+  "grp.products.wreath-as-stabiliser-of-partition": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "the stabiliser in S_(mk) of a partition into k blocks of size m is S_m wr S_k, of order (m!)^k k!; a transitive group with a block system embeds in the wreath product of the block action by the action on blocks",
+    "residual": [
+      "the subgroup of S_(mk) of the permutations that carry a partition of the mk points into k parts of size m to itself is isomorphic to the wreath product of S_m by S_k acting on k points, and has order (m!)^k k!",
+      "a transitive permutation group G with a block system embeds in the wreath product of the group induced on a block by its setwise stabiliser by the group that G induces on the set of blocks"
+    ]
+  },
+  "grp.products.kaloujnine-krasner": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "if N is normal in G with quotient Q then G embeds in the unrestricted regular wreath product N wr Q",
+    "residual": [
+      "if N is a normal subgroup of G and Q = G/N, then G is isomorphic to a subgroup of the unrestricted regular wreath product of N by Q (the theorem of Kaloujnine and Krasner); nothing of it is stated. For a subgroup H of finite index n the map g -> M(g) in grp.extensions.transfer.proof-monomial-matrices is a homomorphism from G to the wreath product of H by S_n built the same way from a transversal, but that atom neither proves it injective nor uses a normal subgroup"
+    ]
+  },
+  "grp.products.false-wreath-commutative": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "A wr H is isomorphic to H wr A",
+    "successors": [
+      "grp.products.eg-centralisers-as-wreath-products"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim, with its witness atom (C_2 wr C_3 has order 2^3 . 3 = 24 and C_3 wr C_2 has order 3^2 . 2 = 18); the order 18 of C_3 wr S_2 is in the successor, the order of C_2 wr C_3 is nowhere"
+    ]
+  },
+  "grp.products.false-wreath-is-direct": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "A wr H is isomorphic to the direct product of |H| copies of A with H",
+    "successors": [
+      "grp.products.eg-centralisers-as-wreath-products",
+      "grp.products.eg-iterated-wreath-products-of-cp"
+    ]
+  },
+  "grp.products.false-subgroup-of-finitely-generated": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "a subgroup of a finitely generated group is finitely generated",
+    "successors": [
+      "grp.foundations.false-subgroups-of-finitely-generated-are-finitely-generated",
+      "grp.foundations.false-subgroups-of-finitely-generated-are-finitely-generated.witness",
+      "grp.free.false-subgroups-of-fg-are-fg",
+      "grp.free.false-subgroups-of-fg-are-fg.witness",
+      "grp.free.false-generator-number-monotone",
+      "grp.free.false-generator-number-monotone.witness"
+    ]
+  },
+  "grp.products.false-regular-wreath-associative": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "the regular wreath product is associative",
+    "successors": [
+      "grp.products.eg-iterated-wreath-products-of-cp"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim, with its witness atom (with three groups of order 2 and regular wreath products, (C_2 wr C_2) wr C_2 has order 8^2 . 2 = 128 and C_2 wr (C_2 wr C_2) has order 2^8 . 8 = 2048); the order 128 is in the successor, the order 2048 is nowhere"
+    ]
+  },
+  "grp.products.false-wreath-exponent": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "C_p wr C_p has exponent p",
+    "successors": [
+      "grp.products.eg-iterated-wreath-products-of-cp",
+      "grp.pgroups.false-elements-of-order-p-form-subgroup.witness"
+    ]
+  },
+  "grp.products.wreath-as-stabiliser-of-partition.proof-blocks-first-then-inside": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "an element preserving the partition induces a permutation of the blocks; after undoing it by a block-permuting element what remains acts inside each block",
+    "residual": [
+      "the proof: an element preserving the partition induces a permutation of the parts; after undoing it by a permutation that moves the parts onto each other entry by entry, what remains acts inside each part"
+    ]
+  },
+  "grp.products.wreath-as-stabiliser-of-partition.proof-count-the-partitions": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "S_(mk) acts transitively on the (mk)!/((m!)^k k!) partitions, so by orbit-stabiliser the stabiliser has the order of the wreath product, which it contains",
+    "residual": [
+      "the proof: S_(mk) acts transitively on the (mk)!/((m!)^k k!) partitions into k parts of size m, so by orbit and stabiliser the stabiliser of one of them has the order of the wreath product, which it contains"
+    ]
+  },
+  "grp.products.kaloujnine-krasner.proof-choose-a-transversal": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "fix a set-theoretic section t of G -> Q and send g to the function q -> t(q)^-1 g t(g^-1 q), which lies in N, paired with the image of g in Q",
+    "residual": [
+      "the proof: fix a map t from Q to G choosing one element in each coset of N, and send g to the pair of the function q -> t(q)^-1 g t(g^-1 q), whose values lie in N, and the image of g in Q"
+    ]
+  },
+  "grp.products.kaloujnine-krasner.proof-act-on-yourself-with-cosets-as-blocks": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "G acts faithfully on itself by left translation with the cosets of N as blocks, and the block stabiliser acts on a block through translations by N; apply the embedding of an imprimitive group",
+    "residual": [
+      "the proof: G acts faithfully on itself by left translation with the cosets of N as blocks, and the stabiliser of a block acts on it through translations by N; apply the embedding of a transitive group with a block system into a wreath product (second residual claim of grp.products.wreath-as-stabiliser-of-partition)"
+    ]
+  },
+  "grp.products.wreath-order-and-centre.proof-test-on-functions-supported-at-a-point": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "commuting with a function supported at one point forces the H-part to fix that point, hence to be trivial; commuting with H forces constancy on orbits",
+    "successors": [
+      "grp.products.hyperoctahedral-centre-and-rotations.proof-commute-with-sign-changes-and-permutations"
+    ],
+    "residual": [
+      "a proof atom for the general statement: commuting with a function supported at one point forces the H-part to fix that point, hence to be trivial when H is faithful; commuting with H forces the function to be constant on orbits; and commuting with the base group forces its values into Z(A). The successor is the same argument for C_2 wr S_n in matrix form (Step 2)"
+    ]
+  },
+  "grp.products.normal-prime-order-index-two": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "a group with a normal subgroup of odd prime order p and index 2 is isomorphic to C_2p or to D_p",
+    "successors": [
+      "grp.classification.order-2p"
+    ]
+  },
+  "grp.products.false-orders-multiply-so-split": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "if N is normal in G and H <= G with |N||H| = |G| then G = N x| H",
+    "successors": [
+      "grp.products.false-quotient-lifts-to-subgroup",
+      "grp.products.false-quotient-lifts-to-subgroup.witness"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim, with its witness atom (C_4 with N = H its subgroup of order 2: |N||H| = 4 and N cap H = N); the successors give C_4 with this N as a group whose subgroup N has no complement, but neither states the claim with the hypothesis |N||H| = |G| nor takes H = N"
+    ]
+  },
+  "grp.products.false-same-kernel-same-quotient": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "two groups with isomorphic normal subgroups N and isomorphic quotients by them are isomorphic",
+    "successors": [
+      "grp.extensions.false-kernel-and-quotient-determine-group",
+      "grp.extensions.false-kernel-and-quotient-determine-group.witness"
+    ]
+  },
+  "grp.products.false-central-involution-splits-off": {
+    "state": "planned",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "if G = C_n x| C_2 has a central element of order 2 then G is C_n x C_2 or has C_2 as a direct factor",
+    "successors": [
+      "grp.products.false-d2n-is-dn-times-c2",
+      "grp.products.false-d2n-is-dn-times-c2.witness",
+      "grp.series.dihedral-decomposition-classification"
+    ],
+    "residual": [
+      "a refuted-claim atom for this claim, with its witness atom (D_4 = C_4 x| C_2: the centre has order 2 and lies in every subgroup of order 4, so D_4 is not C_4 x C_2 and no subgroup of order 2 is a direct factor); the first two successors refute the neighbouring claim that D_2n is D_n x C_2 with the same witness, and the third gives that D_n is decomposable only for n = 2 mod 4, but the claim about a central element of order 2 in C_n x| C_2 is not stated"
+    ]
+  },
+  "grp.products.normal-prime-order-index-two.proof-involution-acts-by-plus-or-minus-one": {
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "plan": "migration/source/blueprint/grp.products.yaml",
+    "description": "an element of order 2 exists and lies outside N, so G = N x| C_2; the action is an automorphism of C_p of order at most 2, which is the identity or inversion",
+    "successors": [
+      "grp.classification.order-2p.proof-twist-is-plus-or-minus-one"
+    ]
   }
 }

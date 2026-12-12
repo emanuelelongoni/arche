@@ -22,3 +22,21 @@ source_proof_group:
 - grp.cosets.index-splits-across-a-subgroup.proof-product-formula-twice
 - grp.cosets.index-splits-across-a-subgroup.proof-two-towers
 references: []
+requires:
+- atom: grp.cosets.index-splits-across-a-subgroup.proof-product-formula-twice
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.index-splits-across-a-subgroup.proof-two-towers
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.dedekind-law.proof-unions-of-right-cosets
+  capability: apply
+  reason: 'Its count identifies [HK ∩ L : H] with [K ∩ L : H ∩ K].'
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law is applied to H ≤ HK ∩ L ≤ L.
+- atom: grp.cosets.pair-multiples-and-dihedral-in-s4
+  capability: read
+  reason: The closing illustration is Case 2 of that pair.
+prerequisite_assessment:
+  assessor: Fable

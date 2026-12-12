@@ -18,3 +18,21 @@ source:
   last: 367
 references:
 - grp.cosets.eg-conjugate-subgroups-s3-d4
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each item shows that a subgroup is not normal.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: D_4, like S_4 here, is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.eg-conjugate-subgroups-s3-d4
+  capability: apply
+  reason: Conjugation carries the stabiliser of i to the stabiliser of σ(i).
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The ambient group is GL_n of a field.
+prerequisite_assessment:
+  assessor: Fable

@@ -13,3 +13,21 @@ source:
 refutes: grp.cosets.false-abelian-by-abelian
 references:
 - grp.cosets.quotient-inherits
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A_3 has index 2 in S_3, so it is normal.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A_3 and S_3/A_3 have prime order, so they are cyclic, hence abelian.
+- atom: grp.zoo.smallest-nonabelian-group
+  capability: apply
+  reason: 'Minimality: every group of order less than 6 is abelian.'
+prerequisite_assessment:
+  assessor: Fable

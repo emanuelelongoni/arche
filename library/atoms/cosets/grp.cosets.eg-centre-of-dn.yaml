@@ -21,3 +21,15 @@ references:
 - grp.cosets.centre-from-generators
 - grp.zoo.dn
 - grp.zoo.dn-centre
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The example computes a centre.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Uses D_n with the rotation r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.cosets.centre-from-generators
+  capability: apply
+  reason: The centre is the intersection of the centralisers of the generators.
+prerequisite_assessment:
+  assessor: Fable

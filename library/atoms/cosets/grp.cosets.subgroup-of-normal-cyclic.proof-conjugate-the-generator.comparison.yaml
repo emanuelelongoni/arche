@@ -19,3 +19,12 @@ source_proof_group:
 - grp.cosets.subgroup-of-normal-cyclic.proof-conjugate-the-generator
 references:
 - grp.homs.characteristic-subgroup
+requires:
+- atom: grp.cosets.subgroup-of-normal-cyclic.proof-unique-subgroup-of-its-order
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.subgroup-of-normal-cyclic.proof-conjugate-the-generator
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

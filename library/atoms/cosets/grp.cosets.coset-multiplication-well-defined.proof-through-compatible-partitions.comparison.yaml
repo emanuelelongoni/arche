@@ -17,3 +17,12 @@ source_proof_group:
 - grp.cosets.coset-multiplication-well-defined.proof-change-representatives
 - grp.cosets.coset-multiplication-well-defined.proof-through-compatible-partitions
 references: []
+requires:
+- atom: grp.cosets.coset-multiplication-well-defined.proof-change-representatives
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.coset-multiplication-well-defined.proof-through-compatible-partitions
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

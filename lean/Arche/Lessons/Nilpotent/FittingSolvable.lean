@@ -1,3 +1,4 @@
+import Arche.Lessons.Cosets.Statements.DedekindLaw
 import Arche.Lessons.Cosets.Statements.CentraliserNormalInNormaliser
 import Arche.Lessons.Cosets.Statements.Lagrange
 import Arche.Lessons.Nilpotent.Fitting
@@ -420,5 +421,78 @@ theorem fitting_centralises_minimal_normal [Finite G] (N : Subgroup G) [N.Normal
   change (Subgroup.center F).map F.subtype ≤ Subgroup.centralizer (F : Set G)
   rw [← centralizer_inf_eq_center_map]
   exact inf_le_left
+
+open scoped Pointwise
+
+/-- grp.nilpotent.fitting-self-centralising.proof-minimal-normal-subgroup-above-f.
+Proof A, via an abelian minimal normal subgroup in the quotient. -/
+theorem minimalNormalSubgroupAboveF [Finite G] [Group.IsSolvable G] :
+    Subgroup.centralizer (fittingSubgroup G : Set G) ≤ fittingSubgroup G := by
+  let F := fittingSubgroup G
+  let C := Subgroup.centralizer (F : Set G)
+  let : F.Characteristic := fittingSubgroup_characteristic
+  -- normal
+  let : C.Normal := by
+    obtain ⟨hle, hn⟩ :=
+      Cosets.Statements.CentraliserNormalInNormaliser.centraliserNormalInNormaliser F
+    have h := (Subgroup.normal_subgroupOf_iff_le_normalizer hle).mp hn
+    rw [F.normalizer_eq_top, top_le_iff] at h
+    exact Subgroup.normalizer_eq_top_iff.mp h
+  by_contra outside
+  -- choose: Mathlib correspondence via comap_map_eq_self and map_comap_eq_self_of_surjective.
+  let π := QuotientGroup.mk' F
+  have sur := QuotientGroup.mk'_surjective F
+  have ker : π.ker = F := QuotientGroup.ker_mk' F
+  have strict : F < F ⊔ C := lt_of_le_not_ge le_sup_left fun h => outside (le_sup_right.trans h)
+  have nonzero : (F ⊔ C).map π ≠ ⊥ := by
+    rw [ne_eq, Subgroup.map_eq_bot_iff, ker]
+    exact strict.not_ge
+  obtain ⟨M, hm, hn, ne, minimal⟩ := minimalNormalBelow _
+    (Subgroup.Normal.map inferInstance π sur) nonzero
+  let L := M.comap π
+  have normalL : L.Normal := hn.comap π
+  have below : F < L := by
+    have h := (Subgroup.comap_lt_comap_of_surjective sur).mpr (bot_lt_iff_ne_bot.mpr ne)
+    exact (show (⊥ : Subgroup (G ⧸ F)).comap π = F from ker) ▸ h
+  have above : L ≤ F ⊔ C := (Subgroup.comap_mono (f := π) hm).trans
+    (Subgroup.comap_map_eq_self (by rw [ker]; exact le_sup_left)).le
+  have image : L.map π = M := Subgroup.map_comap_eq_self_of_surjective sur M
+  -- Mathlib supplies solvability of quotients.
+  have ab := (minimalNormalOfSolvable M hn ne minimal).1
+  -- split: Dedekind's law for the product of sets.
+  let B := L ⊓ C
+  have split : L = F ⊔ B := by
+    apply le_antisymm _ (sup_le below.le inf_le_left)
+    intro x hx
+    obtain ⟨f, hf, c, hc, eq⟩ := Subgroup.mem_sup_of_normal_right.mp (above hx)
+    have law := (Cosets.Statements.DedekindLaw.dedekindLaw L F C below.le).1
+    obtain ⟨y, hy, z, hz, e⟩ := Set.mem_mul.mp
+      (law.symm ▸ (show x ∈ _ from And.intro (Set.mem_mul.mpr ⟨f,hf,c,hc,eq⟩) hx) :
+        x ∈ (F : Set G) * ((C : Set G) ∩ (L : Set G)))
+    exact Subgroup.mem_sup_of_normal_right.mpr ⟨y,hy,z,⟨hz.2,hz.1⟩,e⟩
+  have normalB : B.Normal := by unfold B; infer_instance
+  -- class-two: Mathlib map_commutator and the abelian quotient criterion.
+  have derivedL : ⁅L,L⁆ ≤ F := by
+    rw [← ker, ← Subgroup.map_eq_bot_iff, Subgroup.map_commutator, image,
+      Subgroup.commutator_eq_bot_iff_le_centralizer]
+    exact Subgroup.le_centralizer_iff_isMulCommutative.mpr ab
+  have derivedB : ⁅B,B⁆ ≤ F :=
+    (Subgroup.commutator_mono inf_le_left inf_le_left).trans derivedL
+  have central : ⁅B,B⁆ ≤ Subgroup.centralizer (B : Set G) :=
+    Subgroup.le_centralizer_iff.mpr ((show B ≤ C from inf_le_right).trans
+      (Subgroup.centralizer_le derivedB))
+  have classTwo : B.lowerCentralSeries 2 = ⊥ := by
+    let D := commutator B
+    have quotient : IsMulCommutative (B ⧸ D) :=
+      Subgroup.Normal.quotient_commutative_iff_commutator_le.mpr le_rfl
+    have small := Group.IsNilpotent.nilpotencyClass_le_one_iff.mpr quotient
+    refine classTwoOfCentralQuotient B D ?_ small
+    unfold D commutator
+    rw [Subgroup.map_commutator, Subgroup.map_top, Subgroup.range_subtype]
+    exact central
+  -- absorb
+  have absorb : B ≤ F := le_fittingSubgroup B normalB
+    (Subgroup.isNilpotent_of_lowerCentralSeries_eq_bot classTwo)
+  exact below.ne (split.trans (sup_eq_left.mpr absorb)).symm
 
 end Arche.Lessons.Nilpotent.FittingSolvable

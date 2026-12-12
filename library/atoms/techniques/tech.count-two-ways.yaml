@@ -18,6 +18,8 @@ details:
   - grp.actions.orbit-stabiliser.proof-count-fibres
   - grp.sylow.existence
   - grp.pgroups.counting-subgroups
+  - grp.permutations.average-number-of-cycles.proof-choose-the-cycle-first
+  - grp.permutations.average-number-of-cycles.proof-count-the-points-in-cycles-of-length-k
   near:
   - tech.partition-and-compare-sizes
   - tech.count-orbits-by-averaging
@@ -44,6 +46,12 @@ relations:
   target: grp.actions.orbit-stabiliser.proof-count-fibres
   reason: Step total counts G once directly and once pile by pile, one pile of |Gₓ| elements for each
     point of the orbit.
+- relation: catalogue-instance
+  target: grp.permutations.average-number-of-cycles.proof-choose-the-cycle-first
+  reason: 'Step one-length: the pairs (permutation, orbit with k points) are counted permutation by permutation, giving the sum of c_k, and orbit by orbit, giving n!/k.'
+- relation: catalogue-instance
+  target: grp.permutations.average-number-of-cycles.proof-count-the-points-in-cycles-of-length-k
+  reason: 'Step one-length: the pairs (permutation, point in a cycle of length k) are counted point by point, giving n!, and permutation by permutation, giving k times the sum of c_k.'
 - relation: confusable-with
   target: tech.count-by-successive-choices
   reason: The technique catalogue identifies these moves as easily confused.

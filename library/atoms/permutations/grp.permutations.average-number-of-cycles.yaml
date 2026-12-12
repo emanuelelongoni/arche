@@ -1,0 +1,52 @@
+id: grp.permutations.average-number-of-cycles
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (the cycles of all the permutations of $n$ points, counted together).** Let $n \ge 1$. For $\sigma \in S_n$ and $1 \le k \le n$ let $c_k(\sigma)$ be the number of cycles of $\sigma$ of length $k$, each fixed point counting as a cycle of length $1$; this is the number $m_k(\sigma)$ of [[grp.permutations.cycle-type]]. Let $c(\sigma) = c_1(\sigma) + \cdots + c_n(\sigma)$ be the number of cycles of $\sigma$, which is the number of orbits of $\sigma$ on $\lbrace 1, \dots, n \rbrace$.
+
+  1. *Cycles of one length.* For every $k$ with $1 \le k \le n$,
+
+     $$\sum_{\sigma \in S_n} c_k(\sigma) = \frac{n!}{k} .$$
+
+     For $k = 1$ this reads $\sum_{\sigma \in S_n} |\operatorname{Fix}(\sigma)| = n!$.
+
+  2. *All cycles.*
+
+     $$\sum_{\sigma \in S_n} c(\sigma) = n! \left( 1 + \frac12 + \frac13 + \cdots + \frac1n \right) .$$
+
+  *In averages.* Divide by $|S_n| = n!$. Over the $n!$ permutations of $n$ points, the average number of cycles of length $k$ is $1/k$, the average number of fixed points is $1$, and the average number of cycles is the harmonic number $H_n = 1 + \frac12 + \cdots + \frac1n$. If a permutation is chosen at random, all $n!$ being equally likely, these are the expected values of $c_k$, of the number of fixed points and of $c$.
+
+  *Remarks.* The number $n!/k$ is an integer because $k \le n$. The average $1/k$ does not depend on $n$, as long as $n \ge k$: permutations of a million points have on average one fixed point, half a $2$-cycle and a third of a $3$-cycle. The average number of cycles grows very slowly: $H_4 = 25/12$ and $H_{10} = 7381/2520$, which is less than $3$. The table for $n = 4$ is [[grp.permutations.eg-cycle-statistics-of-s4]].
+
+  The statement about fixed points holds for every finite group acting transitively, by [[grp.actions.orbit-counting]]; for $S_n$ with $n \ge 2$ it is worked out in that way in [[grp.actions.eg-symmetric-group-moments]]. The statements about cycles are special to the whole of $S_n$: over $A_n$ the average number of cycles is not $H_n$ ([[grp.permutations.false-average-number-of-cycles-in-an]]). How the cycles are shared among the points is [[grp.permutations.cycle-of-a-point-has-uniform-length]]: a given point lies in a cycle of length $k$ in exactly $(n-1)!$ permutations, for each $k$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 837
+  last: 837
+references:
+- grp.permutations.cycle-type
+- grp.permutations.eg-cycle-statistics-of-s4
+- grp.actions.orbit-counting
+- grp.actions.eg-symmetric-group-moments
+- grp.permutations.false-average-number-of-cycles-in-an
+- grp.permutations.cycle-of-a-point-has-uniform-length
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The numbers c_k are the numbers m_k of cycles of each length defined there, with fixed points counted as cycles of length 1.
+- atom: grp.permutations.order-of-sn
+  capability: read
+  reason: The averages are the sums divided by the order n! of S_n.
+relations:
+- relation: specialises
+  target: grp.actions.orbit-counting
+  reason: The case k = 1 of part 1 is orbit counting for S_n acting on the n points - there is one orbit, so the average number of fixed points is 1.
+- relation: uses
+  target: grp.permutations.cycle-of-a-point-has-uniform-length
+  reason: Proof B obtains part 1 from the count of the permutations in which a given point lies in a cycle of length k.
+- relation: contrasts-with
+  target: grp.permutations.false-average-number-of-cycles-in-an
+  reason: The averages are taken over all of S_n; over A_n the average number of fixed points is still 1 for n at least 3, but the average number of cycles is no longer the harmonic number.
+prerequisite_assessment:
+  assessor: Fable

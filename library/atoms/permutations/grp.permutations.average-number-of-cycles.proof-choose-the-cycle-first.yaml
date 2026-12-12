@@ -1,0 +1,88 @@
+id: grp.permutations.average-number-of-cycles.proof-choose-the-cycle-first
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A of the theorem on the cycles of all permutations: count the pairs (permutation, cycle) by choosing the cycle first.**
+
+  *Idea.* The sum $\sum_\sigma c_k(\sigma)$ counts pairs: a permutation together with one of its cycles of length $k$. Count the same pairs the other way round ([[tech.count-two-ways]]): choose the $k$ points of the cycle, then the cycle on them, then what the permutation does on the other $n - k$ points.
+
+  Write $X = \lbrace 1, \dots, n \rbrace$ and fix $k$ with $1 \le k \le n$.
+
+  *The pairs.* The cycles of $\sigma$ of length $k$, fixed points included, correspond one to one to the orbits of $\sigma$ with $k$ points: for $k \ge 2$ by part 3 of [[grp.permutations.cycle-decomposition]], which says that the supports of the cycles of $\sigma$ are the orbits with at least two points, and for $k = 1$ because the fixed points are the orbits with one point (part 3 of [[grp.permutations.orbits-of-a-permutation]]). So let
+
+  $$Q_k = \lbrace (\sigma, O) : \sigma \in S_n,\ O \text{ an orbit of } \sigma \text{ with } |O| = k \rbrace .$$
+
+  Sorting the pairs by $\sigma$ gives $|Q_k| = \sum_{\sigma \in S_n} c_k(\sigma)$.
+
+  *The permutations with a given orbit.* Fix a subset $O \subseteq X$ with $k$ elements. Suppose that $O$ is an orbit of $\sigma$. Then $\sigma$ maps $O$ onto itself (part 3 of [[grp.permutations.orbits-of-a-permutation]]), and so it also maps $X \setminus O$ onto itself. Hence $\sigma$ restricts to a permutation $\gamma$ of $O$ and to a permutation $\tau$ of $X \setminus O$, and the orbits of $\gamma$ are the orbits of $\sigma$ inside $O$: $\gamma$ has the single orbit $O$. Conversely, let $\gamma$ be a permutation of $O$ whose only orbit is $O$, and $\tau$ any permutation of $X \setminus O$. The map $\sigma$ that agrees with $\gamma$ on $O$ and with $\tau$ on $X \setminus O$ is a permutation of $X$, and $O$ is one of its orbits. The two constructions undo each other. So the permutations $\sigma$ with $(\sigma, O) \in Q_k$ correspond one to one to the pairs $(\gamma, \tau)$.
+
+  *Counting $\gamma$.* If $k = 1$ there is one permutation of $O$. If $k \ge 2$, a permutation of the $k$ points of $O$ with the single orbit $O$ is a $k$-cycle (part 3 of [[grp.permutations.orbits-of-a-permutation]]), and a $k$-cycle on $O$ has the single orbit $O$. The number of $k$-cycles on a set of $k$ points is $(k-1)!$ ([[grp.permutations.count-by-cycle-type]], the last sentence, with the points of $O$ numbered from $1$ to $k$). In both cases there are $(k-1)!$ choices, with $0! = 1$.
+
+  *Counting $\tau$.* There are $(n-k)!$ permutations of the $n - k$ points of $X \setminus O$ ([[grp.permutations.order-of-sn]]; for $k = n$ the set is empty and has one permutation, and $0! = 1$).
+
+  *Part 1.* There are $\binom{n}{k}$ subsets $O$ of $X$ with $k$ elements. Sorting the pairs of $Q_k$ by $O$,
+
+  $$\sum_{\sigma \in S_n} c_k(\sigma) = |Q_k| = \binom{n}{k}\,(k-1)!\,(n-k)! = \frac{n!}{k!\,(n-k)!}\,(k-1)!\,(n-k)! = \frac{n!}{k} .$$
+
+  For $k = 1$ the cycles of length $1$ of $\sigma$ are its fixed points, so $c_1(\sigma) = |\operatorname{Fix}(\sigma)|$ and the sum is $n!$.
+
+  *Part 2.* By definition $c(\sigma) = \sum_{k=1}^{n} c_k(\sigma)$. Exchange the two finite sums and use part 1:
+
+  $$\sum_{\sigma \in S_n} c(\sigma) = \sum_{k=1}^{n} \sum_{\sigma \in S_n} c_k(\sigma) = \sum_{k=1}^{n} \frac{n!}{k} = n! \left( 1 + \frac12 + \cdots + \frac1n \right) . \qquad \blacksquare$$
+
+  *The case $k = 1$ by itself.* Here the pairs are the pairs $(\sigma, x)$ with $\sigma(x) = x$. Each of the $n$ points $x$ is fixed by $(n-1)!$ permutations, the permutations of the other $n - 1$ points, and $n \cdot (n-1)! = n!$. This is the count of the fixing pairs by points that proves the orbit counting theorem ([[grp.actions.orbit-counting.proof-count-pairs-two-ways]]), carried out for $S_n$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 842
+  last: 842
+proves: grp.permutations.average-number-of-cycles
+scope_review: reconciled
+references:
+- tech.count-two-ways
+- grp.permutations.cycle-decomposition
+- grp.permutations.orbits-of-a-permutation
+- grp.permutations.count-by-cycle-type
+- grp.permutations.order-of-sn
+- grp.actions.orbit-counting.proof-count-pairs-two-ways
+requires:
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: apply
+  reason: A permutation maps each of its orbits onto itself, its fixed points are the orbits with one point, and a permutation of k points, k at least 2, with a single orbit is a k-cycle.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: The cycles of length at least 2 of a permutation correspond to its orbits with at least two points, so counting cycles of length k is counting orbits with k points.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The number of k-cycles on k points is (k-1)!.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The n - k points outside the chosen orbit have (n-k)! permutations.
+techniques:
+- atom: tech.count-two-ways
+  citation: The pairs (permutation, orbit with $k$ points) are counted once permutation by permutation, which gives $\sum_\sigma c_k(\sigma)$, and once orbit by orbit, which gives $\binom{n}{k}(k-1)!(n-k)!$ ([[tech.count-two-ways]]).
+steps:
+- id: pairs
+  inputs:
+  - the cycles of length k of a permutation, fixed points included, correspond to its orbits with k points
+  output: the sum of c_k over S_n is the number of pairs (σ, O) with O an orbit of σ of k points
+- id: fixed-orbit
+  inputs:
+  - a permutation maps each of its orbits onto itself
+  - the number of k-cycles on k points is (k-1)!
+  - a set of n - k points has (n-k)! permutations
+  output: a given set O of k points is an orbit of exactly (k-1)!(n-k)! permutations
+- id: one-length
+  inputs:
+  - there are n!/(k!(n-k)!) sets of k points
+  output: the number of pairs is n!/k, which is part 1; for k = 1 it is the number n! of pairs (σ, x) with σ(x) = x
+  technique: tech.count-two-ways
+  after:
+  - pairs
+  - fixed-orbit
+- id: all-lengths
+  output: summing n!/k over k from 1 to n gives part 2
+  after:
+  - one-length
+prerequisite_assessment:
+  assessor: Fable

@@ -1,0 +1,70 @@
+id: grp.permutations.average-number-of-cycles.proof-count-the-points-in-cycles-of-length-k
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B of the theorem on the cycles of all permutations: count the points that lie in cycles of length $k$.**
+
+  *Idea.* A cycle of length $k$ contains $k$ points. So the number of cycles of length $k$ is the number of points lying in such cycles, divided by $k$. Summed over all permutations, the number of those points is known: each point lies in a cycle of length $k$ in exactly $(n-1)!$ permutations ([[grp.permutations.cycle-of-a-point-has-uniform-length]]).
+
+  Write $X = \lbrace 1, \dots, n \rbrace$ and fix $k$ with $1 \le k \le n$. For $\sigma \in S_n$ and $x \in X$ let $\ell_\sigma(x)$ be the length of the cycle of $\sigma$ through $x$, with $\ell_\sigma(x) = 1$ when $x$ is fixed. It is the number of points of the orbit of $x$ under $\sigma$ ([[grp.permutations.cycle-decomposition]], part 3). Let
+
+  $$R_k = \lbrace (\sigma, x) : \sigma \in S_n,\ x \in X,\ \ell_\sigma(x) = k \rbrace ,$$
+
+  and count $R_k$ in two ways ([[tech.count-two-ways]]).
+
+  *By points.* For each of the $n$ points $x$ there are exactly $(n-1)!$ permutations $\sigma$ with $\ell_\sigma(x) = k$ ([[grp.permutations.cycle-of-a-point-has-uniform-length]]). So $|R_k| = n \cdot (n-1)! = n!$.
+
+  *By permutations.* Fix $\sigma$. Every point lies in exactly one cycle of $\sigma$, fixed points counted as cycles of length $1$, because the orbits of $\sigma$ partition $X$ ([[grp.permutations.orbits-of-a-permutation]], part 4). The points $x$ with $\ell_\sigma(x) = k$ are the points of the $c_k(\sigma)$ cycles of length $k$, and these cycles are disjoint with $k$ points each. So there are $k\, c_k(\sigma)$ such points, and $|R_k| = \sum_{\sigma \in S_n} k\, c_k(\sigma)$.
+
+  *Part 1.* Setting the two counts equal, $k \sum_{\sigma} c_k(\sigma) = n!$, that is, $\sum_\sigma c_k(\sigma) = n!/k$. For $k = 1$, $c_1(\sigma) = |\operatorname{Fix}(\sigma)|$.
+
+  *Part 2.* As $c(\sigma) = \sum_{k=1}^{n} c_k(\sigma)$, summing part 1 over $k$ gives $\sum_\sigma c(\sigma) = \sum_{k=1}^{n} n!/k = n! \left( 1 + \frac12 + \cdots + \frac1n \right)$. $\blacksquare$
+
+  *The same argument in one line.* Give each point $x$ the weight $1/\ell_\sigma(x)$. The $k$ points of a cycle of length $k$ have total weight $1$, so $c(\sigma) = \sum_{x \in X} 1/\ell_\sigma(x)$. For a random permutation the length $\ell_\sigma(x)$ takes each value $1, \dots, n$ with probability $1/n$, so the expected weight of each point is $\frac1n \left( 1 + \frac12 + \cdots + \frac1n \right) = H_n/n$, and the $n$ points together give $H_n$. The weights $1/|\text{orbit}|$ are the ones that count the orbits of any group action in part 3 of [[grp.actions.fixing-pairs-count]].
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 843
+  last: 843
+proves: grp.permutations.average-number-of-cycles
+scope_review: reconciled
+references:
+- grp.permutations.cycle-of-a-point-has-uniform-length
+- grp.permutations.cycle-decomposition
+- tech.count-two-ways
+- grp.permutations.orbits-of-a-permutation
+- grp.actions.fixing-pairs-count
+requires:
+- atom: grp.permutations.cycle-of-a-point-has-uniform-length
+  capability: apply
+  reason: Each point lies in a cycle of length k in exactly (n-1)! permutations; this is one of the two counts of the pairs.
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: apply
+  reason: The orbits of a permutation partition the points, so every point lies in exactly one cycle and the cycles of length k are disjoint.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: The cycle through a moved point is supported on the orbit of that point, so its length is the number of points of the orbit.
+techniques:
+- atom: tech.count-two-ways
+  citation: The pairs (permutation, point in a cycle of length $k$) are counted point by point, which gives $n \cdot (n-1)!$, and permutation by permutation, which gives $\sum_\sigma k\, c_k(\sigma)$ ([[tech.count-two-ways]]).
+steps:
+- id: by-points
+  inputs:
+  - a given point lies in a cycle of length k in exactly (n-1)! permutations
+  output: there are n! pairs (σ, x) in which x lies in a cycle of σ of length k
+- id: by-permutations
+  inputs:
+  - the cycles of a permutation, fixed points included, partition the points
+  output: for a fixed σ the number of such pairs is k c_k(σ)
+- id: one-length
+  output: k times the sum of c_k over S_n is n!, which is part 1
+  technique: tech.count-two-ways
+  after:
+  - by-points
+  - by-permutations
+- id: all-lengths
+  output: summing n!/k over k from 1 to n gives part 2
+  after:
+  - one-length
+prerequisite_assessment:
+  assessor: Fable

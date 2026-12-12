@@ -3,43 +3,72 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  *Idea.* The $3$-cycles $(1\,2\,3), (1\,2\,4), \dots, (1\,2\,n)$ generate $A_n$ and all pass through the pair $1, 2$ in the same direction. Whether two $3$-cycles pass through a common pair in the same direction can be read from the order of their product. So the images pass through one common pair, and that pair and the third points give the permutation to conjugate by.
+  **Proof that an automorphism preserving the 3-cycles is conjugation by a permutation: the 3-cycles through the pair 1, 2 go to 3-cycles through one pair.**
 
-  Put $x_i = (1\,2\,i)$ and $y_i = \varphi(x_i)$ for $3 \le i \le n$. Each $y_i$ is a $3$-cycle by hypothesis. A $3$-cycle is even ([[grp.permutations.sign-of-a-cycle]]), so both $A_n$ and $S_n$ contain every $3$-cycle.
+  *Idea.* The $3$-cycles $(1\,2\,3), (1\,2\,4), \dots, (1\,2\,n)$ generate $A_n$, and they all pass from the point $1$ to the point $2$. Whether two $3$-cycles pass through a common pair of points in the same direction can be read from the order of their product: it is $2$ in that case and in no other. An automorphism preserves orders, so the images pairwise pass through a common pair. The work is to show that it is the same pair for all of them. That pair and the third points then give the permutation to conjugate by.
 
-  *Step 1: two 3-cycles whose product has order 2.* Let $u, v$ be $3$-cycles in $S_n$ such that $uv$ has order $2$. We claim that $u$ and $v$ move exactly two common points, and that if these are named $a, b$ with $u(a) = b$, then
+  *Notation.* $G$ is $A_n$ ($n \ge 3$) or $S_n$ ($n \ge 4$), and $\varphi$ is an automorphism of $G$ carrying $3$-cycles to $3$-cycles. A $3$-cycle is even ([[grp.permutations.sign-of-a-cycle]]), so both $A_n$ and $S_n$ contain every $3$-cycle, and the hypothesis makes sense. Permutations are composed from right to left. The $3$-cycle $(p\,q\,r)$ sends $p \mapsto q \mapsto r \mapsto p$ and *moves* the points $p, q, r$; note $(p\,q\,r) = (q\,r\,p) = (r\,p\,q)$. Put
+
+  $$x_i = (1\,2\,i), \qquad y_i = \varphi(x_i) \qquad (3 \le i \le n) .$$
+
+  Each $y_i$ is a $3$-cycle by hypothesis.
+
+  **Step 1 (two 3-cycles whose product has order 2).** *Claim: let $u, v$ be $3$-cycles in $S_n$ such that $uv$ has order $2$. Then exactly two points are moved by both, and if these are named $a, b$ so that $u(a) = b$, then*
+
   $$u = (a\,b\,e), \qquad v = (a\,b\,f) \qquad \text{with } e \ne f .$$
-  Count the points moved by both.
 
-  - None: $u$ and $v$ are disjoint, $uv$ has cycle type $3, 3$ and order $3$.
-  - One: $u = (a\,b\,c)$ and $v = (a\,d\,e)$ with five different points, and $uv = (a\,d\,e\,b\,c)$ has order $5$.
-  - Three: $v = u$ or $v = u^{-1}$, and $uv$ is $u^2$, of order $3$, or $e$, of order $1$.
-  - Two, say $a$ and $b$. One of $u(a) = b$, $u(b) = a$ holds, because $u$ is a $3$-cycle on three points of which two are $a$ and $b$; name them so that $u(a) = b$. Then $u = (a\,b\,e)$, and $v$ is $(a\,b\,f)$ or $(a\,f\,b)$ with $f \ne e$. In the second case $uv = (a\,b\,e)(a\,f\,b) = (a\,f\,e)$ has order $3$. In the first case $uv = (a\,b\,e)(a\,b\,f) = (a\,e)(b\,f)$ has order $2$.
+  This is the tool that lets an automorphism see how two $3$-cycles overlap. To prove it, go through the possible numbers of points moved by both $u$ and $v$, and compute the order of $uv$ in each case.
 
-  Only the last case gives order $2$, which is the claim.
+  - *No common point.* Then $u$ and $v$ are disjoint, $uv$ has cycle type $3, 3$, and its order is $3$ ([[grp.permutations.order-from-cycle-type]]).
+  - *One common point $a$.* Write $u = (a\,b\,c)$ and $v = (a\,d\,e)$ with five different points. Then $uv$ sends $a \mapsto d$, $d \mapsto e$, $e \mapsto a \mapsto b$, $b \mapsto c$ and $c \mapsto a$, so $uv = (a\,d\,e\,b\,c)$, of order $5$.
+  - *Three common points.* There are only two $3$-cycles on three given points, each the inverse of the other. So $v = u$ or $v = u^{-1}$, and $uv$ is $u^2$, of order $3$, or $e$, of order $1$.
+  - *Two common points $a, b$.* The cycle $u$ moves $a$, $b$ and one more point $e$, so it is $(a\,b\,e)$ or $(a\,e\,b) = (b\,a\,e)$; exchanging the names $a$ and $b$ if necessary, $u = (a\,b\,e)$, that is, $u(a) = b$. The cycle $v$ moves $a$, $b$ and a point $f \ne e$, so $v$ is $(a\,f\,b)$ or $(a\,b\,f)$.
+    - If $v = (a\,f\,b)$: $uv$ sends $a \mapsto f$, $f \mapsto b \mapsto e$, $e \mapsto a$ and $b \mapsto a \mapsto b$. So $uv = (a\,f\,e)$, of order $3$.
+    - If $v = (a\,b\,f)$: $uv$ sends $a \mapsto b \mapsto e$, $e \mapsto a$, $b \mapsto f$ and $f \mapsto a \mapsto b$. So $uv = (a\,e)(b\,f)$, of order $2$.
 
-  *Step 2: the images pass through one pair.* If $n = 3$, write $y_3 = (a\,b\,e_3)$. Let $n \ge 4$. For $i \ne j$,
-  $$x_i x_j = (1\,2\,i)(1\,2\,j) = (1\,i)(2\,j)$$
-  has order $2$, so $y_i y_j = \varphi(x_i x_j)$ has order $2$ ([[grp.homs.isomorphism-preserves-element-orders]]). Apply Step 1 to $u = y_3$, $v = y_4$:
+  The order is $2$ only in the very last case, which is the claim.
+
+  **Step 2 (the core step: the images pass through one pair).** *Claim: there are points $a \ne b$ and different points $e_3, \dots, e_n$, none of them $a$ or $b$, with $y_i = (a\,b\,e_i)$ for every $i$.*
+
+  If $n = 3$ there is only $y_3$; name its points so that $y_3 = (a\,b\,e_3)$. Let $n \ge 4$.
+
+  *The products have order 2.* For $i \ne j$ the product $x_i x_j$ sends $1 \mapsto 2 \mapsto i$, $i \mapsto 1$, $2 \mapsto j$ and $j \mapsto 1 \mapsto 2$, so
+
+  $$x_i x_j = (1\,2\,i)(1\,2\,j) = (1\,i)(2\,j) ,$$
+
+  of order $2$. An isomorphism preserves the order of an element ([[grp.homs.isomorphism-preserves-element-orders]]), so $y_i y_j = \varphi(x_i x_j)$ has order $2$.
+
+  *The first two images.* Apply Step 1 to $u = y_3$, $v = y_4$:
+
   $$y_3 = (a\,b\,e_3), \qquad y_4 = (a\,b\,e_4), \qquad e_3 \ne e_4 .$$
-  Let $i \ge 5$. By Step 1, $y_i$ moves exactly two of the points $a, b, e_3$ and exactly two of the points $a, b, e_4$. Suppose it does not move both $a$ and $b$. Then it moves $e_3$, and $e_4$, and one of $a, b$; so all three points it moves lie in the four-element set $Q = \lbrace a, b, e_3, e_4 \rbrace$. Then $y_3 y_4 y_i$ fixes every point outside $Q$, so its cycles have length at most $4$, and its order, the least common multiple of the cycle lengths ([[grp.permutations.order-from-cycle-type]]), is not $5$. But it is the image under $\varphi$ of
+
+  This fixes the points $a$ and $b$ for the rest of the proof. If $n = 4$ the claim is proved.
+
+  *Every further image moves $a$ and $b$.* Let $5 \le i \le n$. By Step 1 applied to $y_3, y_i$ and to $y_4, y_i$, the cycle $y_i$ moves exactly two of the three points $a, b, e_3$ and exactly two of the three points $a, b, e_4$. Pairwise overlap alone allows a second pattern besides the wanted one: $y_i$ could move $e_3$, $e_4$ and only one of $a, b$. Suppose that $y_i$ does not move both $a$ and $b$. Then the two points of $\lbrace a, b, e_3 \rbrace$ that it moves are $e_3$ and one of $a, b$, and in the same way it moves $e_4$. So the three points moved by $y_i$ lie in the set $Q = \lbrace a, b, e_3, e_4 \rbrace$ of four points, and so do the points moved by $y_3$ and by $y_4$. Hence $y_3 y_4 y_i$ fixes every point outside $Q$. Its cycles then have length at most $4$, and its order is the least common multiple of these lengths ([[grp.permutations.order-from-cycle-type]]); since $5$ is prime, a least common multiple of numbers smaller than $5$ is not $5$. So $y_3 y_4 y_i$ does not have order $5$. But it is the image under $\varphi$ of $x_3 x_4 x_i$, which sends $1 \mapsto 2 \mapsto 4$, $4 \mapsto 1 \mapsto 2$, $2 \mapsto i$, $i \mapsto 1 \mapsto 2 \mapsto 3$ and $3 \mapsto 1$:
+
   $$x_3 x_4 x_i = (1\,2\,3)(1\,2\,4)(1\,2\,i) = (1\,4\,2\,i\,3) ,$$
-  which has order $5$. This contradiction shows that $y_i$ moves $a$ and $b$. These are then the two points moved by both $y_3$ and $y_i$, and Step 1 with $u = y_3$, $v = y_i$ gives $y_i = (a\,b\,e_i)$ with $e_i \ne e_3$.
 
-  So $y_i = (a\,b\,e_i)$ for all $i$ with $3 \le i \le n$. The points $e_3, \dots, e_n$ are different: for $i \ne j$ the cycles $y_i$ and $y_j$ move exactly two common points by Step 1, and these are $a$ and $b$. None of them is $a$ or $b$.
+  a $5$-cycle, of order $5$; and $\varphi$ preserves orders. This contradiction shows that $y_i$ moves both $a$ and $b$.
 
-  *Step 3: the permutation.* Define $\sigma(1) = a$, $\sigma(2) = b$ and $\sigma(i) = e_i$ for $3 \le i \le n$. The $n$ values are different, so $\sigma \in S_n$. Conjugation relabels the entries of a cycle ([[grp.permutations.conjugation-relabels]]), so
-  $$\sigma\,(1\,2\,i)\,\sigma^{-1} = (a\,b\,e_i) = \varphi((1\,2\,i)) \qquad (3 \le i \le n) .$$
+  *The shape of $y_i$.* The cycles $y_3$ and $y_i$ move exactly two common points, and we now know that these are $a$ and $b$. Step 1 with $u = y_3 = (a\,b\,e_3)$, for which $u(a) = b$, and $v = y_i$ gives $y_i = (a\,b\,e_i)$ with $e_i \ne e_3$.
 
-  *Step 4: agreement on $A_n$.* Write $c_\sigma$ for $g \mapsto \sigma g \sigma^{-1}$. The elements of $G$ on which the homomorphisms $\varphi$ and $c_\sigma$ agree form a subgroup. By Step 3 it contains every $x_i$, and the $x_i$ generate $A_n$ (part 1 of [[grp.permutations.smaller-generating-sets-of-an]]). So $\varphi(g) = \sigma g \sigma^{-1}$ for every $g \in A_n$. This finishes the case $G = A_n$.
+  *The third points.* For $i \ne j$ the cycles $y_i = (a\,b\,e_i)$ and $y_j = (a\,b\,e_j)$ move exactly two common points by Step 1, and these are $a$ and $b$; so $e_i \ne e_j$. Each $e_i$ differs from $a$ and $b$, being the third point of a $3$-cycle.
 
-  *Step 5: from $A_n$ to $S_n$.* Let $G = S_n$ with $n \ge 4$, and put $\psi = c_\sigma^{-1} \circ \varphi$, an automorphism of $S_n$ that fixes every element of $A_n$. Let $g \in S_n$ and $x \in A_n$. Then $g x g^{-1} \in A_n$, because $A_n$ is normal, so
-  $$g x g^{-1} = \psi(g x g^{-1}) = \psi(g)\, x\, \psi(g)^{-1} .$$
-  Hence $g^{-1}\psi(g)$ commutes with every $x \in A_n$. By [[grp.permutations.centraliser-of-an-in-sn]] it is $e$, so $\psi(g) = g$. So $\psi$ is the identity and $\varphi = c_\sigma$.
+  **Step 3 (the permutation).** Define $\sigma(1) = a$, $\sigma(2) = b$ and $\sigma(i) = e_i$ for $3 \le i \le n$. By Step 2 the $n$ values are different, so $\sigma \in S_n$. Conjugating a cycle by $\sigma$ applies $\sigma$ to its entries ([[grp.permutations.conjugation-relabels]]), so
 
-  *Uniqueness.* Let $n \ge 4$. If $\sigma g \sigma^{-1} = \sigma' g \sigma'^{-1}$ for every $g \in A_n$, then $\sigma^{-1}\sigma'$ commutes with every element of $A_n$, and is $e$ by [[grp.permutations.centraliser-of-an-in-sn]]. $\blacksquare$
+  $$\sigma\,(1\,2\,i)\,\sigma^{-1} = (\sigma(1)\,\sigma(2)\,\sigma(i)) = (a\,b\,e_i) = \varphi((1\,2\,i)) \qquad (3 \le i \le n) .$$
 
-  *Where the hypotheses are used.* That $\varphi$ carries $3$-cycles to $3$-cycles is used only for the $n - 2$ cycles $x_i$. That $\varphi$ is an injective homomorphism is used for the orders of the products in Step 2. For $n = 3$ the argument shows that an automorphism of $A_3$ is conjugation by $e$ or by $(1\,2)$, according to whether it fixes $(1\,2\,3)$ or sends it to $(1\,3\,2) = (2\,1\,3)$.
+  **Step 4 (agreement on $A_n$).** Write $c_\sigma$ for $g \mapsto \sigma g \sigma^{-1}$. The elements of $A_n$ on which the homomorphisms $\varphi$ and $c_\sigma$ agree form a subgroup. By Step 3 it contains every $x_i$, and the $x_i$ generate $A_n$ (part 1 of [[grp.permutations.smaller-generating-sets-of-an]]). So $\varphi(g) = \sigma g \sigma^{-1}$ for every $g \in A_n$. This finishes the case $G = A_n$.
+
+  **Step 5 (from $A_n$ to $S_n$).** Let $G = S_n$ with $n \ge 4$. Put $\psi = c_\sigma^{-1} \circ \varphi$, that is, $\psi(g) = \sigma^{-1} \varphi(g) \sigma$. It is an automorphism of $S_n$, and by Step 4 it fixes every element of $A_n$. Let $g \in S_n$ and $x \in A_n$. Then $g x g^{-1} \in A_n$, because $A_n$ is normal in $S_n$, so $\psi$ fixes both $x$ and $g x g^{-1}$:
+
+  $$g x g^{-1} = \psi(g x g^{-1}) = \psi(g)\, \psi(x)\, \psi(g)^{-1} = \psi(g)\, x\, \psi(g)^{-1} .$$
+
+  Multiply by $g^{-1}$ on the left and by $\psi(g)$ on the right: $x\, g^{-1}\psi(g) = g^{-1}\psi(g)\, x$. So $g^{-1}\psi(g)$ commutes with every $x \in A_n$. For $n \ge 4$ only the identity does ([[grp.permutations.centraliser-of-an-in-sn]]), so $\psi(g) = g$. Hence $\psi$ is the identity map and $\varphi = c_\sigma$ on $S_n$.
+
+  **Step 6 (uniqueness, for $n \ge 4$).** If $\sigma g \sigma^{-1} = \sigma' g \sigma'^{-1}$ for every $g \in A_n$, then $\sigma^{-1}\sigma'$ commutes with every element of $A_n$, and is $e$ by [[grp.permutations.centraliser-of-an-in-sn]]. So $\sigma' = \sigma$. $\blacksquare$
+
+  *Where the hypotheses were used.* That $\varphi$ carries $3$-cycles to $3$-cycles is used only to know that the $n - 2$ elements $y_i$ are $3$-cycles. That $\varphi$ is an isomorphism gives the orders $2$ and $5$ of the products in Step 2; that it is a homomorphism is used again in Steps 4 and 5. The bound $n \ge 4$ for $G = S_n$, and for uniqueness, is used through the fact that only the identity centralises $A_n$ (Steps 5 and 6), which fails for $n = 3$. For $G = A_3$ the argument stops after Step 4 and shows that an automorphism of $A_3$ is conjugation by $e$ or by $(1\,2)$, according to whether it fixes $(1\,2\,3)$ or sends it to $(1\,3\,2) = (2\,1\,3)$. Uniqueness fails in degree $3$ because conjugation by $(1\,2\,3)$ is the identity map of the abelian group $A_3$, as conjugation by $e$ is.
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 787
@@ -84,9 +113,11 @@ techniques:
   citation: Step 4 proves that two homomorphisms agree on $A_n$ by checking them on the generators $(1\,2\,i)$ ([[tech.check-on-generators]]).
 steps:
 - id: order-detects-overlap
-  output: if a product of two 3-cycles has order 2, they are (a b e) and (a b f) with e different from f
+  output: if a product uv of two 3-cycles has order 2, then exactly two points are moved by both, and u = (a b e), v = (a b f) with e different from f; with no, one or three common points the product has order 3, 5, or 3 or 1
 - id: common-pair
-  output: the images of the cycles (1 2 i) are (a b e_i) with one common ordered pair a, b and different points e_i
+  inputs:
+  - an isomorphism preserves the order of an element
+  output: 'core step: the images of the cycles (1 2 i) are (a b e_i) with one common ordered pair a, b and different points e_i; the other pattern of pairwise overlap is excluded because it confines y_3 y_4 y_i to four points while (1 2 3)(1 2 4)(1 2 i) has order 5'
   after:
   - order-detects-overlap
 - id: relabel
@@ -95,12 +126,20 @@ steps:
   after:
   - common-pair
 - id: generators
+  inputs:
+  - the cycles (1 2 i) generate A_n
   output: the automorphism equals conjugation by s on A_n
   technique: tech.check-on-generators
   after:
   - relabel
 - id: extend
+  inputs:
+  - for n at least 4 only the identity commutes with every element of A_n
   output: for G = S_n with n at least 4, the automorphism equals conjugation by s on S_n
+  after:
+  - generators
+- id: unique
+  output: for n at least 4 the permutation s is unique
   after:
   - generators
 prerequisite_assessment:

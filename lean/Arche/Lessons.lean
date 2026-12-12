@@ -139,6 +139,7 @@ import Arche.Lessons.Products.InternalDirectProduct
 import Arche.Lessons.Products.InternalSemidirectProducts
 import Arche.Lessons.Products.OrderPQ
 import Arche.Lessons.Products.ProductHomomorphisms
+import Arche.Lessons.Products.QuaternionNoProduct
 import Arche.Lessons.Products.SemidirectFamilies
 import Arche.Lessons.Products.SemidirectIsomorphismCriterion
 import Arche.Lessons.Products.SemidirectProducts

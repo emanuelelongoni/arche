@@ -1,0 +1,72 @@
+id: grp.nilpotent.quotient-by-fitting-embeds.proof-conjugation-action-on-f
+kind: proof
+cluster: nilpotent
+status: draft
+proves: grp.nilpotent.quotient-by-fitting-embeds
+body: |-
+  **Proof: let $G$ act on $F$ by conjugation.**
+
+  Write $F = F(G)$. It is normal in $G$ ([[grp.nilpotent.fitting-subgroup-characteristic]]). Since $G$ is finite and solvable, $C_G(F) \le F$, that is $C_G(F) = Z(F)$ ([[grp.nilpotent.fitting-self-centralising]]). Nothing else about $G$ is used below.
+
+  *Part 1.* Because $F$ is normal in $G$, the map $\gamma \colon G \to \operatorname{Aut}(F)$ is a homomorphism with kernel $C_G(F)$, and $G/C_G(F)$ is isomorphic to a subgroup of $\operatorname{Aut}(F)$ ([[grp.homs.n-over-c]]). Here $C_G(F) = Z(F)$.
+
+  *Part 2.* If $g \in F$, then $\gamma_g$ is conjugation by an element of $F$, an inner automorphism of $F$. Conversely, suppose $\gamma_g$ is inner: there is $f \in F$ with $g x g^{-1} = f x f^{-1}$ for all $x \in F$. Then $f^{-1} g$ commutes with every $x \in F$, so $f^{-1} g \in C_G(F) \le F$, and $g = f \cdot f^{-1} g \in F$. So $\gamma^{-1}(\operatorname{Inn}(F)) = F$.
+
+  Let $q \colon \operatorname{Aut}(F) \to \operatorname{Out}(F)$ be the projection, whose kernel is $\operatorname{Inn}(F)$. The kernel of $q \circ \gamma$ is $\gamma^{-1}(\operatorname{Inn}(F)) = F$. By item 2 of [[grp.homs.first-isomorphism]], $G/F$ is isomorphic to a subgroup of $\operatorname{Out}(F)$.
+
+  *Part 3.* By part 1 and Lagrange's theorem ([[grp.cosets.lagrange]]), $|G|/|Z(F)| = |G/Z(F)|$ divides $|\operatorname{Aut}(F)|$. So $|G|$ divides $|Z(F)| \cdot |\operatorname{Aut}(F)|$, and a positive divisor of a positive integer is at most that integer. Finally $|\operatorname{Aut}(F)| = |\operatorname{Inn}(F)| \cdot |\operatorname{Out}(F)|$, and $|\operatorname{Inn}(F)| = |F|/|Z(F)|$ (part 3 of [[grp.homs.inner-automorphisms]]), so $|Z(F)| \cdot |\operatorname{Aut}(F)| = |F| \cdot |\operatorname{Out}(F)|$. $\blacksquare$
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 587
+  last: 587
+references:
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.homs.inner-automorphisms
+- grp.homs.n-over-c
+- grp.nilpotent.fitting-self-centralising
+- grp.nilpotent.fitting-subgroup-characteristic
+requires:
+- atom: grp.nilpotent.fitting-subgroup-characteristic
+  capability: apply
+  reason: F is normal in G, so G acts on it by conjugation.
+- atom: grp.nilpotent.fitting-self-centralising
+  capability: apply
+  reason: Identifies the kernel C_G(F) of the action with Z(F), and puts C_G(F) inside F for part 2.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Conjugation gives a homomorphism from G to Aut(F) with kernel C_G(F).
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: Out(F) is Aut(F)/Inn(F), so the projection has kernel Inn(F).
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient by the kernel of the map to Out(F) is isomorphic to a subgroup of Out(F).
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of a subgroup of Aut(F) divides the order of Aut(F), and orders of quotients are indices.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Gives |Inn(F)| = |F|/|Z(F)|, which converts the bound into |F| |Out(F)|.
+prerequisite_assessment:
+  assessor: Fable
+steps:
+- id: act
+  inputs:
+  - F is normal in G
+  - C_G(F) = Z(F)
+  output: Conjugation is a homomorphism from G to Aut(F) with kernel Z(F).
+  technique: tech.act-on-normal-subgroup-by-automorphisms
+- id: inner
+  inputs:
+  - C_G(F) <= F
+  output: Conjugation by g is inner on F exactly when g lies in F, so G/F embeds in Out(F).
+  after:
+  - act
+- id: bound
+  inputs:
+  - G/Z(F) is isomorphic to a subgroup of Aut(F)
+  output: The order of G divides |Z(F)| |Aut(F)| = |F| |Out(F)|.
+  after:
+  - act
+  technique: tech.take-a-self-centralising-normal-subgroup

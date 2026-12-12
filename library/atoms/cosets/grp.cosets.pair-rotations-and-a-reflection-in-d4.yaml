@@ -40,3 +40,25 @@ source:
   last: 148
 references:
 - grp.cosets.conjugate-of-coset
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: D_4, given here by permutations of the corners of a square, is a group of permutations under
+    composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Both cases compare left and right cosets.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Cosets are multiplied as sets.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: Both cases compute the conjugates of the subgroup.
+- atom: grp.cosets.conjugate-of-coset
+  capability: apply
+  reason: A left coset of H is a right coset of a conjugate of H.
+prerequisite_assessment:
+  assessor: Fable

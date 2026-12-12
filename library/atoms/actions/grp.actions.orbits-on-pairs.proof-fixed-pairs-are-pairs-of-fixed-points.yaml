@@ -35,6 +35,28 @@ references:
 - grp.actions.orbit-counting
 - grp.actions.stabiliser
 - grp.actions.transitive-action
+steps:
+- id: fixed-pairs
+  output: g fixes the pair (x, y) exactly when it fixes x and y, so it fixes |Fix(g)|² pairs.
+- id: average
+  inputs:
+  - the action of G on the finite set X × X
+  output: The number of orbits on X × X is the average of |Fix(g)|² over the elements of G.
+  after:
+  - fixed-pairs
+  technique: tech.count-orbits-by-averaging
+- id: stabiliser-orbits
+  inputs:
+  - G transitive
+  - a point x of X
+  output: Sending an orbit Q of Gₓ on X to the orbit of the pairs (x, y) with y in Q is a bijection onto
+    the orbits of G on X × X.
+- id: two-orbits
+  inputs:
+  - G transitive
+  - '|X| ≥ 2'
+  output: The diagonal is one orbit and its complement is a non-empty union of orbits. So there are at
+    least 2 orbits on pairs, and exactly 2 when G is transitive on the pairs of distinct points.
 annotations:
   uses_note:
   - '[[grp.actions.orbit-counting]], [[grp.actions.transitive-action]], [[grp.actions.stabiliser]].'

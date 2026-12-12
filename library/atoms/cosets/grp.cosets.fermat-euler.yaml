@@ -18,3 +18,9 @@ relations:
   target: grp.cosets.order-of-element-divides
   reason: Proof A of Euler's theorem applies g^{|G|} = e to the residue of a in the unit group modulo
     n, which has phi(n) elements.
+requires:
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The exponent is the value of Euler's function.
+prerequisite_assessment:
+  assessor: Fable

@@ -1,0 +1,48 @@
+id: grp.linear.conjugacy-classes-of-gl2
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the conjugacy classes of $GL_2(\mathbb{F}_q)$).** Let $q$ be a prime power and $G = GL_2(\mathbb{F}_q)$. For $g \in G$ write $\chi_g(x) = x^2 - (\operatorname{tr} g)\,x + \det g$ for its characteristic polynomial.
+
+  1. A scalar matrix $aI$ is conjugate only to itself. Two elements of $G$ that are not scalar are conjugate in $G$ if and only if they have the same characteristic polynomial. Every polynomial $x^2 - sx + \delta$ with $s \in \mathbb{F}_q$ and $\delta \in \mathbb{F}_q^\ast$ is the characteristic polynomial of a non-scalar element of $G$, for instance of $\begin{pmatrix} 0 & -\delta \\ 1 & s \end{pmatrix}$.
+  2. The classes are the following, sorted by the roots of $\chi_g$ in $\mathbb{F}_q$.
+
+  | Type of $g$ | Representative | Number of classes | Size of each class | Order of the centraliser |
+  |---|---|---|---|---|
+  | scalar | $\begin{pmatrix} a & 0 \\ 0 & a \end{pmatrix}$, $a \in \mathbb{F}_q^\ast$ | $q - 1$ | $1$ | $q(q-1)(q^2-1)$ |
+  | not scalar, $\chi_g = (x - a)^2$ (one eigenvalue; not diagonalisable) | $\begin{pmatrix} a & 1 \\ 0 & a \end{pmatrix}$, $a \in \mathbb{F}_q^\ast$ | $q - 1$ | $q^2 - 1$ | $q(q - 1)$ |
+  | $\chi_g = (x - a)(x - b)$ with $a \ne b$ in $\mathbb{F}_q^\ast$ (two eigenvalues in $\mathbb{F}_q$) | $\begin{pmatrix} a & 0 \\ 0 & b \end{pmatrix}$, one for each set $\lbrace a, b \rbrace$ | $\dfrac{(q-1)(q-2)}{2}$ | $q(q + 1)$ | $(q - 1)^2$ |
+  | $\chi_g$ has no root in $\mathbb{F}_q$ (no eigenvalue in $\mathbb{F}_q$) | $\begin{pmatrix} 0 & -\delta \\ 1 & s \end{pmatrix}$, one for each irreducible $x^2 - sx + \delta$ | $\dfrac{q(q-1)}{2}$ | $q(q - 1)$ | $q^2 - 1$ |
+
+  3. In total $G$ has $q^2 - 1$ conjugacy classes.
+
+  For $q = 2$ the third row is empty, since $\mathbb{F}_2^\ast$ has only one element. The characteristic polynomial alone does not separate the first two rows ([[grp.linear.false-same-characteristic-polynomial-means-conjugate]]). The class sizes add up to the order of the group:
+
+  $$(q-1) + (q-1)(q^2-1) + \tfrac{1}{2}(q-1)(q-2)\,q(q+1) + \tfrac{1}{2}q(q-1)\,q(q-1) = q(q-1)(q^2-1) .$$
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 488
+  last: 488
+references:
+- grp.linear.false-same-characteristic-polynomial-means-conjugate
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The group whose classes are listed is the group of invertible 2 by 2 matrices over the field with q elements.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The theorem lists the conjugacy classes and their sizes.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The last column of the table gives the order of the centraliser of a representative.
+relations:
+- relation: same-idea-as
+  target: grp.permutations.conjugacy-is-cycle-type
+  reason: In both a normal form labels the classes, the cycle type there and the characteristic polynomial together with scalar or not here.
+prerequisite_assessment:
+  assessor: Fable
+evidence_assessment:
+  value: replayed
+  assessor: Sol
+  reason: Not formalised. The pinned Mathlib has conjugacy classes, characteristic polynomials and finite cardinalities, but no classification of the classes of the general linear group of degree 2 over a finite field, and the count by companion forms was not written. The Sage replay grp.linear.conjugacy-classes-of-gl2 checks the finite cases q = 2, 3, 4, 5, 7, 8, 9.

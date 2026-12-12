@@ -22,3 +22,12 @@ relations:
   target: grp.foundations.false-join-is-product-set
   reason: The join of H and K always contains HK, and the theorem says the two are equal exactly when
     HK = KH; the false statement is the case where this condition is forgotten.
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The conditions compare the product sets HK and KH.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The product is identified with the join of H and K.
+prerequisite_assessment:
+  assessor: Fable

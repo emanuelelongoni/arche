@@ -16,7 +16,7 @@ details:
   - grp.homs.simple-group
   - grp.permutations.normal-subgroups-of-sn
   - grp.sylow.simple-of-order-60
-  - grp.permutations.aut-of-sn
+  - grp.linear.s6-outer-automorphism-from-pgl2-f5.proof-a-transitive-s5-is-not-a-point-stabiliser
   - grp.linear.exceptional-isomorphisms
   near:
   - tech.compare-the-order-with-n-factorial
@@ -27,9 +27,6 @@ requires:
   reason: Explains why only normal subgroups can occur as kernels.
 references: []
 relations:
-- relation: catalogue-instance
-  target: grp.permutations.aut-of-sn
-  reason: The technique author lists the blueprint lesson of this name as an instance of the move. The proofs of the theorem for degrees other than 6 contain no step of this kind; the move occurs in the lesson's degree-six part, where the action of S_6 on six cosets is faithful because its kernel is a normal subgroup of S_6 inside a subgroup of index 6 (grp.linear.s6-outer-automorphism-from-pgl2-f5).
 - relation: catalogue-instance
   target: grp.homs.simple-group
   reason: The technique author lists this mathematical unit as an instance of the move.
@@ -42,6 +39,10 @@ relations:
 - relation: catalogue-instance
   target: grp.permutations.normal-subgroups-of-sn
   reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.linear.s6-outer-automorphism-from-pgl2-f5.proof-a-transitive-s5-is-not-a-point-stabiliser
+  reason: 'Step kernel shows the action of S₆ on the six cosets of PGL₂(𝔽₅) is faithful: the kernel is
+    a normal subgroup of S₆ with at most 120 elements, so it is trivial.'
 - relation: confusable-with
   target: tech.compare-the-order-with-n-factorial
   reason: The technique catalogue identifies these moves as easily confused.

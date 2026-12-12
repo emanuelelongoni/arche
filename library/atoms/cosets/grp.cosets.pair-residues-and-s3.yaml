@@ -36,3 +36,18 @@ source:
   first: 72
   last: 101
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Both cases shift a subgroup by the elements of the group.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups used are the sets nZ of multiples in the integers under addition.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+prerequisite_assessment:
+  assessor: Fable

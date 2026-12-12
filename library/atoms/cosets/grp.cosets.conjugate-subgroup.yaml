@@ -19,3 +19,21 @@ relations:
   target: grp.cosets.conjugation-preserves-structure
   reason: Proof A that g H g^{-1} is a subgroup of the same order and index carries H, and its cosets,
     across the bijection x ↦ g x g^{-1}, which preserves products and inverses.
+requires:
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: The subgroup gHg^{-1} is a conjugate of a subset.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Part 3 matches the left cosets of H with those of its conjugate.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 3 concludes that the two indices are equal.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part 2 concludes that H and its conjugate are isomorphic.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Part 4 says that conjugacy of subgroups is an equivalence relation.
+prerequisite_assessment:
+  assessor: Fable

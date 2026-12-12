@@ -1,0 +1,37 @@
+id: grp.linear.general-linear-group-over-a-commutative-ring.proof-invert-with-the-adjugate
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* The determinant is multiplicative, which gives one direction; the adjugate is an inverse up to the factor $\det A$, which gives the other.
+
+  Two identities of linear algebra are quoted. They hold for matrices over every commutative ring, because each is an identity between polynomials with integer coefficients in the entries of the matrices: for $A, B \in M_n(R)$,
+
+  $$\det(AB) = \det A \,\det B, \qquad A \operatorname{adj}(A) = \operatorname{adj}(A)\, A = (\det A)\, I ,$$
+
+  where $\operatorname{adj}(A)$ is the matrix whose $(i, j)$ entry is $(-1)^{i+j}$ times the determinant of $A$ with row $j$ and column $i$ removed (for $n = 1$, $\operatorname{adj}(A) = I$). Its entries lie in $R$.
+
+  *From 1 to 2.* If $AB = I$, then $\det A \det B = \det I = 1$, so $\det A$ is a unit of $R$ with inverse $\det B$.
+
+  *From 2 to 1.* If $u = \det A$ is a unit, put $B = u^{-1} \operatorname{adj}(A) \in M_n(R)$. Then $AB = u^{-1} u I = I$ and $BA = I$ in the same way.
+
+  *The group.* The invertible elements of the monoid $M_n(R)$ form a group by [[grp.foundations.units-of-a-monoid]], and by the equivalence it is the set of matrices with unit determinant. On it $\det$ takes values in $R^\times$ and is multiplicative, so it is a homomorphism to $R^\times$. $\blacksquare$
+
+  *Where commutativity is used.* In the definition of the determinant and in both quoted identities.
+source:
+  path: library/migration/source/blueprint/grp.foundations.yaml
+  first: 124
+  last: 124
+proves: grp.linear.general-linear-group-over-a-commutative-ring
+scope_review: reconciled
+references:
+- grp.foundations.units-of-a-monoid
+annotations:
+  uses_note:
+  - Over a commutative ring, $\det(AB) = \det A \det B$ and $A \operatorname{adj}(A) = \operatorname{adj}(A) A = (\det A) I$.
+requires:
+- atom: grp.foundations.units-of-a-monoid
+  capability: apply
+  reason: The invertible elements of the monoid of matrices form a group.
+prerequisite_assessment:
+  assessor: Fable

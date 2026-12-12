@@ -19,3 +19,16 @@ relations:
   target: grp.actions.stabilisers-conjugate
   reason: The formula C_G(g x g^{-1}) = g C_G(x) g^{-1} is the formula G_{g·x} = g G_x g^{-1} for the
     action by conjugation.
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Both sides are centralisers.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The element whose centraliser is taken is a conjugate.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The right side is a conjugate subgroup, and the remark uses that conjugate subgroups are isomorphic
+    of equal index.
+prerequisite_assessment:
+  assessor: Fable

@@ -18,3 +18,12 @@ references:
 - grp.cosets.left-right-bijection
 - grp.cosets.product-formula
 - grp.cosets.quotient-group
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The sets G/H and H\G consist of the left and right cosets.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The condition XH = X and the set KH are products of subsets.
+prerequisite_assessment:
+  assessor: Fable

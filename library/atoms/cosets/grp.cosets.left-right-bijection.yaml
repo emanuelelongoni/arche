@@ -19,3 +19,15 @@ relations:
   reason: Inversion carries gH onto H g^{-1} for every subgroup, whereas the rule gH -> Hg is a map exactly
     when Hg does not depend on which representative g of gH is used; for H = {e,(1 2)} in S_3 it does
     depend on it.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The identity relates a left coset to a right coset.
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: The bijection runs from G/H to H\G.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The map sends a coset to its set of inverses.
+prerequisite_assessment:
+  assessor: Fable

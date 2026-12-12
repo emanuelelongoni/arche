@@ -20,3 +20,18 @@ refutes: grp.cosets.false-centraliser-is-abelian
 references:
 - grp.actions.class-size-finite-order
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_4 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The conjugacy classes of S_4 are its cycle types.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The order of the centraliser is 24 divided by the size of the class.
+prerequisite_assessment:
+  assessor: Fable

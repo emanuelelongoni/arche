@@ -23,3 +23,15 @@ relations:
   reason: Both rest on the rule h(H ∩ K) ↦ hK, which matches the left cosets of H ∩ K in H with the left
     cosets of K inside the product set HK; the product formula counts elements with it, this lesson counts
     cosets.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The conclusions compare two indices.
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: The map goes from H/(H ∩ K) to G/K.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The image consists of the cosets inside the product set HK.
+prerequisite_assessment:
+  assessor: Fable

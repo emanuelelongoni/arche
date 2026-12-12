@@ -1,0 +1,43 @@
+id: grp.nilpotent.false-fitting-self-centralising-in-general.witness
+kind: witness
+cluster: nilpotent
+status: draft
+refutes: grp.nilpotent.false-fitting-self-centralising-in-general
+body: |-
+  **Witness: $A_5$.** The group $A_5$ is simple ([[grp.permutations.a5-simple]]), so its normal subgroups are $1$ and $A_5$.
+
+  *$F(A_5) = 1$.* The Fitting subgroup is normal, so it is $1$ or $A_5$. If it were $A_5$, then $A_5$ would be nilpotent ([[grp.nilpotent.fitting-subgroup]]), and its centre would be non-trivial (part 1 of [[grp.nilpotent.normal-meets-centre]]). The centre is a normal subgroup, so it would be all of $A_5$, and $A_5$ would be abelian. It is not: composing from right to left, $(1\,2\,3)\,(1\,2)(3\,4) = (1\,3\,4)$ and $(1\,2)(3\,4)\,(1\,2\,3) = (2\,4\,3)$. So $F(A_5) = 1$.
+
+  *The centraliser.* $C_{A_5}(1) = A_5$, of order $60$, which is not contained in $F(A_5) = 1$.
+
+  *Least order.* Every group of order less than $60$ is solvable ([[grp.solvable.order-below-60-solvable]]), so it satisfies $C_G(F(G)) \le F(G)$ by [[grp.nilpotent.fitting-self-centralising]]. Hence $60$ is the least order of a witness.
+
+  *Where the proofs fail.* Proof A of the theorem needs an abelian minimal normal subgroup of $G/F$; here $G/F = A_5$, whose only minimal normal subgroup is $A_5$ itself. Proof B needs the derived series of $C_G(F) = A_5$ to reach $1$; but $A_5' $ is a normal subgroup other than $1$, since $A_5$ is not abelian, so $A_5' = A_5$ and the series is constant.
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 591
+  last: 591
+references:
+- grp.nilpotent.fitting-self-centralising
+- grp.nilpotent.fitting-subgroup
+- grp.nilpotent.normal-meets-centre
+- grp.permutations.a5-simple
+- grp.solvable.order-below-60-solvable
+requires:
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: The only normal subgroups of A_5 are the trivial subgroup and A_5.
+- atom: grp.nilpotent.fitting-subgroup
+  capability: apply
+  reason: For a finite group, F(G) = G forces G to be nilpotent.
+- atom: grp.nilpotent.normal-meets-centre
+  capability: apply
+  reason: A non-trivial nilpotent group has non-trivial centre, which rules out F(A_5) = A_5.
+- atom: grp.solvable.order-below-60-solvable
+  capability: apply
+  reason: Groups of order below 60 are solvable, which with the theorem shows that 60 is the least order of a witness.
+- atom: grp.nilpotent.fitting-self-centralising
+  capability: apply
+  reason: Solvable groups satisfy the claim, so no group of order below 60 is a witness.
+prerequisite_assessment:
+  assessor: Fable

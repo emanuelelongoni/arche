@@ -15,3 +15,21 @@ references:
 - grp.classification.order-up-to-7
 - grp.cosets.conjugate-subgroup
 - grp.cosets.prime-order-cyclic
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: A conjugate of a cycle is found by relabelling its entries.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: 'Minimality: groups of prime order are cyclic, hence abelian.'
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: 'Minimality: the list of groups of order at most 7, all abelian except S_3.'
+prerequisite_assessment:
+  assessor: Fable

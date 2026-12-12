@@ -14,3 +14,12 @@ source:
   last: 179
 references:
 - grp.cosets.centre
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each part concludes that a subgroup is normal.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part 3 is about abelian groups, and a central element is one commuting with every element.
+prerequisite_assessment:
+  assessor: Fable

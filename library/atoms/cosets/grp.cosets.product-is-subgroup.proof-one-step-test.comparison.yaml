@@ -19,3 +19,12 @@ source_proof_group:
 - grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors
 - grp.cosets.product-is-subgroup.proof-one-step-test
 references: []
+requires:
+- atom: grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.cosets.product-is-subgroup.proof-one-step-test
+  capability: read
+  reason: One of the proofs compared.
+prerequisite_assessment:
+  assessor: Fable

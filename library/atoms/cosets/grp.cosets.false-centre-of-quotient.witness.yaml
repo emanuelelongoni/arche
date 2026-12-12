@@ -17,3 +17,24 @@ references:
 - grp.permutations.alternating-group
 - grp.cosets.false-centre-of-quotient
 - grp.zoo.smallest-nonabelian-group
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A_n is normal of index 2 in S_n.
+- atom: grp.cosets.eg-centres-of-small-groups
+  capability: apply
+  reason: Gives the centres of S_3 and of D_4.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Uses D_4 with the quarter turn r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.zoo.smallest-nonabelian-group
+  capability: apply
+  reason: 'Minimality: every group of order less than 6 is abelian.'
+prerequisite_assessment:
+  assessor: Fable

@@ -13,3 +13,18 @@ source:
 references:
 - grp.cosets.false-permutable-is-normal
 - grp.zoo.q-and-q-mod-z
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion is that M is normal.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The hypothesis is that M permutes with each conjugate.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The hypothesis concerns the conjugate subgroups of M.
+- atom: grp.cosets.permutable-subgroups
+  capability: read
+  reason: The last sentence uses the term permutable, defined there.
+prerequisite_assessment:
+  assessor: Fable

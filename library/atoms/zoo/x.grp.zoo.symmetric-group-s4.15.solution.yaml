@@ -31,6 +31,38 @@ references:
 - grp.zoo.s4-quotient-by-v4
 - tech.build-a-set-to-act-on
 - tech.list-the-possible-kernels
+steps:
+- id: kernel-list
+  inputs:
+  - an action of Sₙ on m < n points, n ≥ 5
+  - the normal subgroups of Sₙ are 1, Aₙ and Sₙ
+  output: The kernel of the action is 1, Aₙ or Sₙ.
+  technique: tech.list-the-possible-kernels
+- id: not-faithful
+  inputs:
+  - n! > m!
+  output: The kernel contains Aₙ, so the image has at most two elements.
+  after:
+  - kernel-list
+- id: exception
+  output: The list of normal subgroups is different only for n = 4, where V is normal and S₄/V ≅ S₃ acts
+    faithfully on three objects.
+  after:
+  - kernel-list
+- id: splittings
+  inputs:
+  - the six points 1, …, 6
+  output: S₆ acts on the 15 splittings of the six points into three pairs and on the 10 splittings into
+    two triples.
+  technique: tech.build-a-set-to-act-on
+- id: faithful
+  inputs:
+  - the normal subgroups of S₆ are 1, A₆ and S₆
+  - (1 2 3) moves the splittings 12/34/56 and 124/356
+  output: Neither kernel contains A₆, so both kernels are trivial and both actions are faithful.
+  after:
+  - splittings
+  technique: tech.list-the-possible-kernels
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]]; [[tech.build-a-set-to-act-on]] in (c).'

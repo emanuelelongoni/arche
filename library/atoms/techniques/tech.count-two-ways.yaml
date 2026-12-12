@@ -15,7 +15,7 @@ details:
   instances:
   - grp.actions.orbit-counting
   - grp.cosets.product-formula
-  - grp.actions.orbit-stabiliser
+  - grp.actions.orbit-stabiliser.proof-count-fibres
   - grp.sylow.existence
   - grp.pgroups.counting-subgroups
   near:
@@ -40,6 +40,10 @@ relations:
 - relation: catalogue-instance
   target: grp.sylow.existence
   reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.actions.orbit-stabiliser.proof-count-fibres
+  reason: Step total counts G once directly and once pile by pile, one pile of |Gₓ| elements for each
+    point of the orbit.
 - relation: confusable-with
   target: tech.count-by-successive-choices
   reason: The technique catalogue identifies these moves as easily confused.

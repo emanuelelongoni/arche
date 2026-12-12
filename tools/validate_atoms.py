@@ -229,6 +229,23 @@ def check(emit_lean_checks=False, report=False):
     }:
         raise ValueError("Technique relations or pending ledger differ from the catalogue")
 
+    # A decision records what became of a link that was once pending: tied to a proof step,
+    # replaced by the atom that holds the mathematics, or removed with a reason.
+    decisions_path = LIB / "migration/technique-link-decisions.json"
+    for record in read_json(decisions_path) if decisions_path.is_file() else []:
+        link = (record["technique"], record["field"], record["source_target"])
+        decision = record.get("decision", {})
+        state, target = decision.get("state"), decision.get("atom")
+        edge = (link[0], "catalogue-instance", target)
+        if link in pending_techniques or not decision.get("reason") or not (
+            state == "removed" and target is None
+            or state == "replaced" and edge in technique_edges
+            or state == "step" and edge in technique_edges and any(
+                step["id"] == decision.get("step") and step.get("technique") == link[0]
+                for step in catalog[target].get("steps", []))
+        ):
+            raise ValueError(f"{link[0]} -> {link[2]}: invalid technique link decision")
+
     ledger = read_json(LIB / "migration/pending-references.json")
     if dict(missing) != {key: set(values) for key, values in ledger.items()}:
         raise ValueError("Unresolved citation ledger differs from atom references")

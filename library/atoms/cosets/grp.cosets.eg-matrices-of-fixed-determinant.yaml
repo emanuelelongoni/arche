@@ -14,3 +14,15 @@ source:
   last: 395
 references:
 - grp.homs.homomorphism
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The example describes left and right cosets.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The ambient group is GL_n of a field.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The subgroup is SL_n, the matrices of determinant 1.
+prerequisite_assessment:
+  assessor: Fable

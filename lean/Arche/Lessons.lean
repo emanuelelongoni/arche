@@ -41,7 +41,9 @@ import Arche.Lessons.Homomorphisms.MapsFromCyclic
 import Arche.Lessons.Homomorphisms.SecondIsomorphism
 import Arche.Lessons.Homomorphisms.SimpleGroups
 import Arche.Lessons.Linear.AffineTwoTransitive
+import Arche.Lessons.Linear.ConjugacyInGL2
 import Arche.Lessons.Nilpotent.Fitting
+import Arche.Lessons.Nilpotent.FittingSolvable
 import Arche.Lessons.Permutations.AlternatingSimple
 import Arche.Lessons.Permutations.AutOfSn
 import Arche.Lessons.Permutations.FinitaryAlternating
@@ -57,6 +59,7 @@ import Arche.Lessons.Products.Holomorph
 import Arche.Lessons.Products.InfiniteProducts
 import Arche.Lessons.Products.InternalDirectProduct
 import Arche.Lessons.Products.InternalSemidirectProducts
+import Arche.Lessons.Products.OrderPQ
 import Arche.Lessons.Products.ProductHomomorphisms
 import Arche.Lessons.Products.SemidirectFamilies
 import Arche.Lessons.Products.SemidirectIsomorphismCriterion

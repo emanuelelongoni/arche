@@ -1,0 +1,42 @@
+id: grp.linear.false-su2-is-so3-times-c2.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  The witness is a count of the elements of order $2$ on the two sides.
+
+  *In $SU(2)$ there is one.* If a quaternion $q$ has $q^2 = 1$, then $(q - 1)(q + 1) = 0$ and $q = \pm 1$, because a product of non-zero quaternions is not zero (part 8 of [[grp.linear.quaternions]]). So $-1$ is the only element of order $2$ of $S^3 = SU(2)$.
+
+  *In $SO(3) \times C_2$ there are at least three.* Let $d = \operatorname{diag}(1, -1, -1) \in SO(3)$, the half turn about the first axis, and let $C_2 = \lbrace e, z \rbrace$. Then $d \ne I$ and $d^2 = I$, and the three elements
+
+  $$(d, e), \qquad (I, z), \qquad (d, z)$$
+
+  are different from one another and from the identity $(I, e)$, and each has square $(I, e)$. So each has order $2$.
+
+  *Conclusion.* An isomorphism is a bijection that preserves the orders of elements ([[grp.homs.isomorphism-preserves-element-orders]]), so isomorphic groups have the same number of elements of order $2$. Hence $SU(2) \not\cong SO(3) \times C_2$. The same count shows that $SU(2)$ is not isomorphic to $SO(3) \times A$ for any group $A$, since $(d, e)$ and $(d', e)$ with $d' = \operatorname{diag}(-1, 1, -1)$ are already two elements of order $2$.
+
+  *The step that fails.* A group $G$ with a normal subgroup $N$ is a direct product of $N$ and a subgroup isomorphic to $G/N$ only if $N$ has a complement, a subgroup that $G \to G/N$ maps bijectively onto $G/N$. In $O(3)$ the subgroup $SO(3)$ is a complement of $\lbrace I, -I \rbrace$. In $SU(2)$ a complement of $\lbrace 1, -1 \rbrace$ would be a subgroup isomorphic to $SO(3)$, and it would contain elements of order $2$ other than $-1$; there are none (part 5 of [[grp.linear.finite-subgroups-of-su2]]). The half turn $d$ is $\pi(i)$, and its two preimages $i$ and $-i$ have order $4$, not $2$: the relation $d^2 = I$ in $SO(3)$ becomes $i^2 = -1$ in $SU(2)$.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 769
+  last: 769
+refutes: grp.linear.false-su2-is-so3-times-c2
+references:
+- grp.homs.isomorphism-preserves-element-orders
+- grp.linear.finite-subgroups-of-su2
+- grp.linear.quaternions
+requires:
+- atom: grp.linear.quaternions
+  capability: apply
+  reason: Part 8 gives that -1 is the only element of order 2 among the unit quaternions.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism preserves the number of elements of order 2, which differs on the two sides.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The orders of the three displayed elements are computed coordinatewise in the direct product.
+- atom: grp.linear.finite-subgroups-of-su2
+  capability: read
+  reason: The closing remark quotes part 5, that the kernel of the covering homomorphism has no complement.
+prerequisite_assessment:
+  assessor: Fable

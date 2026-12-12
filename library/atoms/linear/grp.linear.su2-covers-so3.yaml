@@ -1,0 +1,51 @@
+id: grp.linear.su2-covers-so3
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the unit quaternions cover the rotation group twice).** Use the notation of [[grp.linear.quaternions]]: $S^3$ is the group of unit quaternions, identified with $SU(2)$, and a pure quaternion $x_1 i + x_2 j + x_3 k$ is the vector $(x_1, x_2, x_3)$ of $\mathbb{R}^3$. For a unit vector $u$ and a real number $t$, $\rho(u, t) \in SO(3)$ is the rotation about $u$ by $t$, as in [[grp.linear.poles-of-a-finite-rotation-group]]. For $q \in S^3$ define
+
+  $$\pi(q) : \mathbb{R}^3 \to \mathbb{R}^3, \qquad \pi(q)(x) = q\, x\, q^{-1} = q\, x\, \bar q .$$
+
+  1. *Rotations.* For every pure quaternion $x$ the quaternion $q x q^{-1}$ is pure, the map $\pi(q)$ is linear, and its matrix lies in $SO(3)$.
+  2. *Homomorphism.* $\pi(pq) = \pi(p)\pi(q)$ for all $p, q \in S^3$. So $\pi : S^3 \to SO(3)$ is a homomorphism of groups.
+  3. *Axis and angle.* If $q = \cos t + \sin t\, u$ with $u$ a unit vector and $t$ real, then $\pi(q) = \rho(u, 2t)$: the rotation about $u$ by **twice** the angle $t$.
+  4. *Onto.* Every element of $SO(3)$ is $\pi(q)$ for some $q \in S^3$: the rotation $\rho(u, \theta)$ is $\pi\bigl(\cos\tfrac{\theta}{2} + \sin\tfrac{\theta}{2}\, u\bigr)$.
+  5. *Kernel.* $\pi(q) = I$ exactly when $q = 1$ or $q = -1$. So $\pi(p) = \pi(q)$ exactly when $p = q$ or $p = -q$, and every rotation is $\pi(q)$ for exactly two unit quaternions, $q$ and $-q$.
+  6. *Quotient and centre.* $\pi$ induces an isomorphism $S^3 / \lbrace 1, -1 \rbrace \cong SO(3)$, that is, $SU(2) / \lbrace I, -I \rbrace \cong SO(3)$. The centre of $S^3$ is $\lbrace 1, -1 \rbrace$.
+
+  For example $i = \cos\tfrac{\pi}{2} + \sin\tfrac{\pi}{2}\, e_1$, so $\pi(i) = \rho(e_1, \pi) = \operatorname{diag}(1, -1, -1)$, the half turn about the first axis, although $i$ has order $4$ in $S^3$. The quaternion $-1 = \cos\pi + \sin\pi\, u$ is sent to the rotation by $2\pi$, which is the identity.
+
+  The norm $1$ is used to have $q^{-1} = \bar q$ and to make $\pi(q)$ preserve length. For a non-zero quaternion $q$ of any norm, $x \mapsto q x q^{-1}$ is the same map as for the unit quaternion $q / \sqrt{N(q)}$, because real numbers commute with every quaternion.
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 757
+  last: 757
+references:
+- grp.linear.poles-of-a-finite-rotation-group
+- grp.linear.quaternions
+requires:
+- atom: grp.linear.quaternions
+  capability: read
+  reason: The map is conjugation of pure quaternions by a unit quaternion, and the group mapped is the group of unit quaternions identified with SU(2).
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The target of the homomorphism is the special orthogonal group in dimension 3.
+- atom: grp.linear.poles-of-a-finite-rotation-group
+  capability: read
+  reason: Parts 3 and 4 use the notation defined there for the rotation about a unit vector by a given angle.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part 2 says that the map is a homomorphism of groups, and part 5 describes its kernel.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 6 identifies the rotation group with a quotient of the group of unit quaternions.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 6 determines the centre of the group of unit quaternions.
+relations:
+- relation: illuminates
+  target: grp.extensions.central-extension
+  reason: The unit quaternions form a central extension of a group of order 2 by the rotation group.
+prerequisite_assessment:
+  assessor: Fable

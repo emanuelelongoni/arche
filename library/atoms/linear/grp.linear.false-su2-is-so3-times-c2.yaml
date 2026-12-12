@@ -1,0 +1,25 @@
+id: grp.linear.false-su2-is-so3-times-c2
+kind: refuted-claim
+cluster: linear
+status: draft
+body: |-
+  **False: "$SU(2)$ is isomorphic to $SO(3) \times C_2$."** Here $SU(2)$ is the group of unit quaternions $S^3$ ([[grp.linear.quaternions]]) and $C_2$ is a group of order $2$.
+
+  *Why it is tempting.* The homomorphism $\pi : SU(2) \to SO(3)$ of [[grp.linear.su2-covers-so3]] is onto, and its kernel $\lbrace 1, -1 \rbrace$ is central of order $2$. So $SU(2)$ is built from $SO(3)$ and a group of order $2$, with the group of order $2$ in the centre. The group $O(3)$ is built from the same two pieces in the same way, the determinant taking the place of $\pi$, and there the conclusion is true: $O(3) = SO(3) \times \lbrace I, -I \rbrace$ ([[grp.linear.odd-orthogonal-groups-split]]).
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 769
+  last: 769
+references:
+- grp.linear.odd-orthogonal-groups-split
+- grp.linear.quaternions
+- grp.linear.su2-covers-so3
+requires:
+- atom: grp.linear.su2-covers-so3
+  capability: read
+  reason: The claim is suggested by the surjective homomorphism from SU(2) onto SO(3) with central kernel of order 2.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The claim asserts an isomorphism with a direct product of two groups.
+prerequisite_assessment:
+  assessor: Fable

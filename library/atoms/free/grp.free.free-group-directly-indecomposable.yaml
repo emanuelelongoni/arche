@@ -3,7 +3,7 @@ kind: statement
 cluster: free
 status: draft
 body: |-
-  **Theorem (a free group is not a direct product).** Let $F$ be a free group, on a set of any size, and let $A$ and $B$ be groups such that $F$ is isomorphic to the direct product $A \times B$ ([[grp.products.direct-product]]). Then $A$ is trivial or $B$ is trivial.
+  **Theorem (a free group is not a direct product of two nontrivial groups).** Let $F$ be a free group, on a set of any size, and let $A$ and $B$ be groups such that $F$ is isomorphic to the direct product $A \times B$ ([[grp.products.direct-product]]). Then $A$ is trivial or $B$ is trivial.
 
   Equivalently, for subgroups: if $A$ and $B$ are normal subgroups of a free group $F$ with $A \cap B = \lbrace e \rbrace$ and $AB = F$, then $A = \lbrace e \rbrace$ or $B = \lbrace e \rbrace$, because such an $F$ is isomorphic to $A \times B$ ([[grp.products.internal-direct-product]]).
 
@@ -17,6 +17,12 @@ references:
 - grp.free.false-free-times-z-is-free
 - grp.free.abelian-normal-subgroups-trivial
 requires:
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The normality, intersection and product conditions give the direct product decomposition in the equivalent formulation.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup formulation assumes that both factors are normal.
 - atom: grp.free.free-group
   capability: read
   reason: The hypothesis is that the group is free on some set.
@@ -24,7 +30,7 @@ requires:
   capability: read
   reason: The conclusion is about a decomposition as a direct product of two groups.
 prerequisite_assessment:
-  assessor: Fable
+  assessor: Astra
 lean:
   path: lean/Arche/Lessons/Free/DirectlyIndecomposable.lean
   declaration: Arche.Lessons.Free.DirectlyIndecomposable.directlyIndecomposable

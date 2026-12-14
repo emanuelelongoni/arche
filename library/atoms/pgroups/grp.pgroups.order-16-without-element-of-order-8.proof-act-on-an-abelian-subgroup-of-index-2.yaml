@@ -153,6 +153,18 @@ references:
 - tech.define-on-generators-and-check-relations
 - tech.distinguish-by-an-invariant
 requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In Step 2 the subgroup of order eight has index two in the group of order sixteen.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: A generator of a cyclic group of order eight would have order eight, contrary to the hypothesis.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: In form II the order of t divides eight but does not divide four, so it must be eight.
+- atom: grp.foundations.exponent-and-element-orders
+  capability: apply
+  reason: Step 7 excludes order eight because each element order divides the exponent four.
 - atom: grp.pgroups.order-16-invariants
   capability: apply
   reason: Supplies the product rules of the five models for Step 1, and in Step 7 that they are pairwise non-isomorphic, non-abelian and of exponent 4.
@@ -181,7 +193,7 @@ requires:
   capability: apply
   reason: Supplies that the eight elements of Q_8 are the products A^i B^j and the relations of A and B, used in Step 1.
 prerequisite_assessment:
-  assessor: Fable
+  assessor: Astra
 lean:
   path: lean/Arche/Lessons/PGroups/Order16WithoutElementOfOrder8.lean
   declaration: Arche.Lessons.PGroups.Order16WithoutElementOfOrder8.actOnAbelianSubgroup

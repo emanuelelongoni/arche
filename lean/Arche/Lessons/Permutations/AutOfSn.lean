@@ -127,22 +127,39 @@ private theorem classSizeQuotient (n p k : ℕ) (hp : 2 ≤ p) (hn : p ≤ n)
   rw [← scaleCompare (classSize n p k) _ d (by unfold d; positivity), cross,
     mul_comm (classSize n p 1), mul_comm (classSize n p 1), scaleCompare _ _ _ pos]
 
-/-- Sources: grp.permutations.involution-class-sizes and grp.permutations.order-three-class-sizes.
-more-fixed-points: the part 3 comparison grows with the number m of fixed points. -/
-private theorem growFixedPoints (p k : ℕ) (h : 2 ≤ p * (k - 1)) (m : ℕ)
-    (base : p ^ (k - 1) * k.factorial * m.factorial ≤ (p * (k - 1) + m).factorial) :
-    p ^ (k - 1) * k.factorial * (m + 1).factorial < (p * (k - 1) + (m + 1)).factorial := by
-  rw [Nat.factorial_succ, ← Nat.add_assoc, Nat.factorial_succ]
-  calc
-    _ = (m + 1) * (p ^ (k - 1) * k.factorial * m.factorial) := by ac_rfl
-    _ ≤ (m + 1) * (p * (k - 1) + m).factorial := Nat.mul_le_mul_left _ base
-    _ < _ := Nat.mul_lt_mul_of_pos_right (by omega) (Nat.factorial_pos _)
+-- Compare consecutive quotients by cross multiplication. If the numerator
+-- grows by a larger factor than the denominator, the quotient strictly grows.
+private theorem ratioGrowth {n d a b : ℕ} (hn : 0 < n) (hd : 0 < d) (lt : b < a) :
+    n * (b * d) < a * n * d := by
+  rw [mul_left_comm n b d, mul_assoc a n d]
+  exact Nat.mul_lt_mul_of_pos_right lt (Nat.mul_pos hn hd)
+
+private theorem nextAboveOne {n d n' d' : ℕ} (growth : n * d' < n' * d) (base : d ≤ n) :
+    d' < n' := by
+  by_contra! h
+  exact growth.not_ge (by rw [mul_comm n' d]; exact Nat.mul_le_mul base h)
 
 /-- Sources: grp.permutations.involution-class-sizes and grp.permutations.order-three-class-sizes.
-more-cycles: expand exactly the new factorial factors in each ratio. -/
-private theorem growCycleCount (p k : ℕ) (hp : p = 2 ∨ p = 3) (hk : 2 ≤ k)
-    (base : p ^ (k - 1) * k.factorial ≤ (p * (k - 1)).factorial) :
-    p ^ k * (k + 1).factorial < (p * k).factorial := by
+more-fixed-points: strict growth in m, even when the starting quotient is below one. -/
+private theorem fixedPointRatioGrowth (p k : ℕ) (h : 2 ≤ p * (k - 1)) (m : ℕ) :
+    (p * (k - 1) + m).factorial * (p ^ (k - 1) * k.factorial * (m + 1).factorial) <
+      (p * (k - 1) + (m + 1)).factorial * (p ^ (k - 1) * k.factorial * m.factorial) := by
+  have hp : 0 < p := Nat.pos_of_ne_zero (by intro e; rw [e, zero_mul] at h; omega)
+  rw [Nat.factorial_succ, ← Nat.add_assoc, Nat.factorial_succ,
+    mul_left_comm (p ^ (k - 1) * k.factorial) (m + 1)]
+  exact ratioGrowth (Nat.factorial_pos _) (Nat.mul_pos
+    (Nat.mul_pos (pow_pos hp _) (Nat.factorial_pos _)) (Nat.factorial_pos _)) (by omega)
+
+private theorem growFixedPoints (p k : ℕ) (h : 2 ≤ p * (k - 1)) (m : ℕ)
+    (base : p ^ (k - 1) * k.factorial * m.factorial ≤ (p * (k - 1) + m).factorial) :
+    p ^ (k - 1) * k.factorial * (m + 1).factorial < (p * (k - 1) + (m + 1)).factorial :=
+  nextAboveOne (fixedPointRatioGrowth p k h m) base
+
+/-- Sources: grp.permutations.involution-class-sizes and grp.permutations.order-three-class-sizes.
+more-cycles: strict growth in k at m = 0, including the first step from k = 2. -/
+private theorem cycleCountRatioGrowth (p k : ℕ) (hp : p = 2 ∨ p = 3) (hk : 2 ≤ k) :
+    (p * (k - 1)).factorial * (p ^ k * (k + 1).factorial) <
+      (p * k).factorial * (p ^ (k - 1) * k.factorial) := by
   have factors : ∃ a, p * (k + 1) < a ∧
       (p * k).factorial = a * (p * (k - 1)).factorial := by
     rcases hp with rfl | rfl
@@ -171,13 +188,18 @@ private theorem growCycleCount (p k : ℕ) (hp : p = 2 ∨ p = 3) (hk : 2 ≤ k)
           show 3 * (k - 1) + 1 = 3 * k - 2 by omega]
         ac_rfl
   obtain ⟨a, larger, expansion⟩ := factors
-  calc
-    _ = p * (k + 1) * (p ^ (k - 1) * k.factorial) := by
-      rw [Nat.factorial_succ]
-      conv_lhs => lhs; rw [show k = k - 1 + 1 by omega, pow_succ']
-      ring
-    _ ≤ p * (k + 1) * (p * (k - 1)).factorial := Nat.mul_le_mul_left _ base
-    _ < _ := by rw [expansion]; exact Nat.mul_lt_mul_of_pos_right larger (Nat.factorial_pos _)
+  have denom : p ^ k * (k + 1).factorial = p * (k + 1) * (p ^ (k - 1) * k.factorial) := by
+    rw [Nat.factorial_succ]
+    conv_lhs => lhs; rw [show k = k - 1 + 1 by omega, pow_succ']
+    ring
+  rw [expansion, denom]
+  exact ratioGrowth (Nat.factorial_pos _) (Nat.mul_pos
+    (pow_pos (by omega : 0 < p) _) (Nat.factorial_pos _)) larger
+
+private theorem growCycleCount (p k : ℕ) (hp : p = 2 ∨ p = 3) (hk : 2 ≤ k)
+    (base : p ^ (k - 1) * k.factorial ≤ (p * (k - 1)).factorial) :
+    p ^ k * (k + 1).factorial < (p * k).factorial :=
+  nextAboveOne (cycleCountRatioGrowth p k hp hk) base
 
 /-- Sources: grp.permutations.involution-class-sizes and grp.permutations.order-three-class-sizes.
 Once the zero-fixed-point comparison is strict, it stays strict at that k. -/

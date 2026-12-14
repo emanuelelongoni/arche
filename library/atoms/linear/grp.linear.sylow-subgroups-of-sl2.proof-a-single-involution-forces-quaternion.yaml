@@ -151,6 +151,9 @@ steps:
   - not-cyclic
   technique: tech.follow-a-sylow-into-subgroup-or-quotient
 requires:
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Step 8 identifies the image of −I under the isomorphism by its order, so the two central quotients correspond.
 - atom: grp.linear.order-of-sl
   capability: apply
   reason: Gives the order q(q - 1)(q + 1), from which the order of each Sylow subgroup is read.
@@ -209,7 +212,7 @@ requires:
   capability: apply
   reason: Parts 1 and 2 give the centre of the generalised quaternion group and identify the quotient by it as dihedral or a Klein four-group.
 prerequisite_assessment:
-  assessor: Fable
+  assessor: Astra
 lean:
   path: lean/Arche/Lessons/Linear/SylowOfSL2ByOneInvolution.lean
   declaration: Arche.Lessons.Linear.SylowOfSL2ByOneInvolution.partsOneTwo

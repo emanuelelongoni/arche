@@ -77,13 +77,40 @@ theorem normalises [Finite G] (hM : MinimalNormal M) (hH : H.IsSubnormal) :
   generalize hn : Nat.card G = n
   induction n using Nat.strong_induction_on generalizing G with
   | ind n ih =>
-    -- reduce. Mathlib extracts a proper normal overgroup. IsSubnormal.comap
-    -- restricts the chain along N.subtype without choosing a shortest chain.
+    -- reduce. Take the penultimate term in a shortest ascending chain.
     by_cases he : H = ⊤
     · subst H
       exact le_normalizer_iff.mpr fun _ _ _ _ => mem_top _
-    obtain ⟨N, hN, hHN, hlt⟩ := hH.exists_normal_and_le_and_lt_top_of_ne he
-    have hsub : (H.subgroupOf N).IsSubnormal := hH.comap N.subtype
+    classical
+    have chain := IsSubnormal.isSubnormal_iff.mp hH
+    obtain ⟨f, mono, normal, start, finish⟩ := Nat.find_spec chain
+    have pos : 0 < Nat.find chain := by
+      by_contra! h
+      rw [Nat.eq_zero_of_le_zero h, start] at finish
+      exact he finish
+    let j := Nat.find chain - 1
+    let N := f j
+    have hlt : N < ⊤ := lt_top_iff_ne_top.mpr fun h =>
+      Nat.find_min chain (show j < Nat.find chain by unfold j; omega)
+        ⟨f, mono, normal, start, h⟩
+    have hHN : H ≤ N := start ▸ mono (Nat.zero_le j)
+    have hN : N.Normal := by
+      have hn := normal j
+      rw [normal_subgroupOf_iff_le_normalizer (mono (Nat.le_succ j)),
+          show j.succ = Nat.find chain by unfold j; omega,
+          finish, top_le_iff, normalizer_eq_top_iff] at hn
+      exact hn
+    -- Restrict the same chain to N. Its jth term is now the top subgroup.
+    have hsub : (H.subgroupOf N).IsSubnormal := by
+      refine IsSubnormal.isSubnormal_iff.mpr ⟨j, fun i => (f i).comap N.subtype,
+        fun _ _ h => comap_mono (mono h), ?_, by change (f 0).comap N.subtype = _; rw [start]; rfl, ?_⟩
+      · intro i
+        have hn := normal i
+        have le := mono (Nat.le_succ i)
+        rw [normal_subgroupOf_iff_le_normalizer le] at hn
+        rw [normal_subgroupOf_iff_le_normalizer (comap_mono le)]
+        exact (comap_mono hn).trans (le_normalizer_comap N.subtype)
+      · exact top_le_iff.mp fun x _ => x.property
     have : M.Normal := hM.1
     -- apart. Subgroup.commute_of_normal_of_disjoint gives elementwise commutation.
     by_cases hd : M ⊓ N = ⊥

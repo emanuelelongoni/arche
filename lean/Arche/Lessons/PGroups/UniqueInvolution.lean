@@ -279,8 +279,8 @@ private theorem allInvert (four : 4 ∣ orderOf x) (g : H) (out : g ∉ zpowers 
   exact (action g (nall.symm ▸ mem_top g) out).1
 
 include hp hu in
-theorem classify {n : ℕ} (card : Nat.card H = 2^n) (hn : 3 ≤ n)
-    : IsCyclic H ∨ Nonempty (H ≃* QuaternionGroup (2^(n-2))) := by
+theorem classify {n : ℕ} (card : Nat.card H = 2^n) (positive : 1 ≤ n)
+    : IsCyclic H ∨ (3 ≤ n ∧ Nonempty (H ≃* QuaternionGroup (2^(n-2)))) := by
   classical
   by_cases cy : IsCyclic H
   · exact .inl cy
@@ -303,6 +303,17 @@ theorem classify {n : ℕ} (card : Nat.card H = 2^n) (hn : 3 ≤ n)
     rcases (show orderOf u = 1 ∨ orderOf u = 2 by omega) with e|e
     · exact ne ((orderOf_eq_one_iff.mp e).symm ▸ (zpowers a).one_mem)
     · exact ne ((hu u a e ha).symm ▸ mem_zpowers a)
+  -- A proper cyclic subgroup of order at least four forces |H| ≥ 8.
+  have hn : 3 ≤ n := by
+    have lt := Subgroup.card_lt_of_lt (show zpowers x < ⊤ from
+      lt_top_iff_ne_top.mpr fun h => cy (isCyclic_iff_exists_zpowers_eq_top.mpr ⟨x,h⟩))
+    rw [Nat.card_zpowers, Subgroup.card_top, card] at lt
+    have low := Nat.le_of_dvd (orderOf_pos x) four
+    by_contra! h
+    have upper := Nat.pow_le_pow_right (by decide : 0 < 2) (show n ≤ 2 by omega)
+    norm_num at upper
+    omega
+  refine ⟨hn, ?_⟩
   have invertAll := allInvert hp hu x mx four
   obtain ⟨y,_,out⟩ := Set.exists_of_ssubset (show zpowers x < ⊤ from
     lt_top_iff_ne_top.mpr fun h => cy (isCyclic_iff_exists_zpowers_eq_top.mpr ⟨x,h⟩))
@@ -331,4 +342,22 @@ theorem classify {n : ℕ} (card : Nat.card H = 2^n) (hn : 3 ≤ n)
     rw [orderOf_pow_of_dvd (by unfold m; positivity) (by rw [hx]; simp), hx,
       Nat.mul_div_cancel _ (by unfold m; positivity)]
   exact model x y hx (hu _ _ sq xo) rel out cm
+/-- The order-two subgroup formulation used in the Sylow argument. -/
+theorem ofUniqueSubgroup {n : ℕ} (card : Nat.card H = 2^n) (positive : 1 ≤ n)
+    (unique : ∃! K : Subgroup H, Nat.card K = 2) :
+    IsCyclic H ∨ (3 ≤ n ∧ Nonempty (H ≃* QuaternionGroup (2^(n-2)))) := by
+  refine classify (IsPGroup.of_card card) ?_ card positive
+  intro a b ha hb
+  have eq : zpowers a = zpowers b :=
+    unique.unique ((Nat.card_zpowers a).trans ha) ((Nat.card_zpowers b).trans hb)
+  have mem : a ∈ zpowers b := eq ▸ mem_zpowers a
+  obtain ⟨k,hk⟩ := (Submonoid.mem_powers_iff _ _).mp
+    ((isOfFinOrder_of_finite b).mem_powers_iff_mem_zpowers.mpr mem)
+  rw [← pow_mod_orderOf b k, hb] at hk
+  rcases Nat.mod_two_eq_zero_or_one k with h | h
+  · rw [h, pow_zero] at hk
+    exact ((orderOf_eq_prime_iff.mp ha).2 hk.symm).elim
+  · rw [h, pow_one] at hk
+    exact hk.symm
+
 end Arche.Lessons.PGroups.UniqueInvolution

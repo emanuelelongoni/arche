@@ -573,10 +573,9 @@ theorem twoAndQuotient (h : (2 : F) ≠ 0) :
   refine ⟨hn,residue q Finite.one_lt_card (oddCard h),(centre h).1,(quotientTwo h).1,?_,
     fun r _ hr => quotientOdd h r hr⟩
   intro S
-  obtain ⟨_,hc,hm,only,_⟩ := oneInvolution h S
-  have dichotomy := UniqueInvolution.classify (IsPGroup.of_card hc)
-    (fun a b ha hb => Subtype.ext (((only a).mp ha).trans ((only b).mp hb).symm)) hc hn
-  obtain ⟨e⟩ := dichotomy.resolve_left (notCyclic h S).2
+  obtain ⟨_,hc,hm,only,unique⟩ := oneInvolution h S
+  have dichotomy := UniqueInvolution.ofUniqueSubgroup hc (le_trans (by decide : 1 ≤ 3) hn) unique
+  obtain ⟨_,⟨e⟩⟩ := dichotomy.resolve_left (notCyclic h S).2
   obtain ⟨le,⟨iso⟩,count⟩ := (quotientTwo h).2 S
   have bound : 2 ≤ 2^(n-2) := Nat.pow_le_pow_right (by decide : 0 < 2)
     (show 1 ≤ n-2 by change 3 ≤ n at hn; omega)

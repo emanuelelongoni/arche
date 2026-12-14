@@ -192,4 +192,14 @@ theorem kleinEquiv :
   have := klein
   exact IsKleinFour.nonempty_mulEquiv
 
+/-- The centre and both quotient descriptions in part 2, with m = 2^(n−2). -/
+theorem centreAndQuotient (hm : 2 ≤ m) :
+    (∀ g : QuaternionGroup m, g ∈ center (QuaternionGroup m) ↔ g = 1 ∨ g = a m) ∧
+    Nat.card (CentralQuotient m) = 2*m ∧
+    Nonempty (CentralQuotient m ≃* DihedralGroup m) ∧
+    (m = 2 → Nonempty (CentralQuotient m ≃* Multiplicative (ZMod 2 × ZMod 2))) := by
+  refine ⟨memCentre hm, quotientCard hm, ⟨quotientEquiv hm⟩, ?_⟩
+  rintro rfl
+  exact kleinEquiv
+
 end Arche.Lessons.PGroups.QuaternionQuotient

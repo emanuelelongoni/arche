@@ -57,6 +57,9 @@ steps:
   after:
   - unit-vector
 requires:
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: A singular square matrix has image of smaller dimension than the domain, so its kernel contains a nonzero vector.
 - atom: grp.linear.determinant-laws
   capability: apply
   reason: The determinant is multiplicative, unchanged by transposition and changes sign under M -> -M in dimension 3; a matrix of determinant 0 has a non-zero kernel.
@@ -64,7 +67,7 @@ requires:
   capability: apply
   reason: Once a fixed unit vector is found, that proposition gives the rotation of the perpendicular plane, the trace formula and the uniqueness of the axis and the angle.
 prerequisite_assessment:
-  assessor: Fable
+  assessor: Astra
 lean:
   path: lean/Arche/Lessons/Linear/EulerRotation.lean
   declaration: Arche.Lessons.Linear.EulerRotation.eulerByDeterminant

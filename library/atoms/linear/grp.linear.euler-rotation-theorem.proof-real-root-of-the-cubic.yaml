@@ -83,6 +83,9 @@ steps:
   after:
   - unit-vector
 requires:
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: A singular square matrix has image of smaller dimension than the domain, so its kernel contains a nonzero vector.
 - atom: grp.linear.determinant-laws
   capability: apply
   reason: The characteristic polynomial is a determinant; its value at 0 is -det A, and a matrix of determinant 0, real or complex, has a non-zero kernel.
@@ -90,7 +93,7 @@ requires:
   capability: apply
   reason: Once a fixed unit vector is found, that proposition gives the rotation of the perpendicular plane, the trace formula and the uniqueness of the axis and the angle.
 prerequisite_assessment:
-  assessor: Fable
+  assessor: Astra
 lean:
   path: lean/Arche/Lessons/Linear/EulerByCubic.lean
   declaration: Arche.Lessons.Linear.EulerByCubic.eulerByCubic

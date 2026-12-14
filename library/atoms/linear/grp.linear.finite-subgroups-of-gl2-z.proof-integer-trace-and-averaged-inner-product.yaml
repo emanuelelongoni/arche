@@ -89,6 +89,9 @@ steps:
   - classify
   - trace
 requires:
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: Cyclicity of trace gives the same trace after a change of basis.
 - atom: grp.linear.determinant-laws
   capability: apply
   reason: The change of basis is invertible because its determinant is nonzero. Multiplicativity preserves the determinant under conjugation.

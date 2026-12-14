@@ -52,6 +52,9 @@ references:
 - grp.zoo.s4-cube
 - grp.cosets.lagrange
 requires:
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The determinant-one elements form a normal subgroup as the kernel of the determinant.
 - atom: grp.products.hyperoctahedral
   capability: apply
   reason: Uses the unique factorisation of a signed permutation matrix as a sign matrix times a permutation matrix, the conjugation rule, and the order of the group.
@@ -111,7 +114,7 @@ steps:
   after:
   - odd-splits
 prerequisite_assessment:
-  assessor: Fable
+  assessor: Astra
 lean:
   path: lean/Arche/Lessons/Products/HyperoctahedralCentre.lean
   declaration: Arche.Lessons.Products.HyperoctahedralCentre.commuteWithSignChangesAndPermutations

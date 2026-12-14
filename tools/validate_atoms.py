@@ -1,5 +1,6 @@
 """Validate the public atom catalogue, migration crosswalk and unresolved citation ledger."""
 import argparse
+import hashlib
 import json
 import re
 from collections import Counter, defaultdict
@@ -55,6 +56,14 @@ def replay_atoms(path):
     record = read_json(path)
     if "atoms" not in record:
         raise ValueError(f"{path.relative_to(LIB).as_posix()}: replay record without atoms")
+    label = path.relative_to(LIB).as_posix()
+    if record.get("executed") is not True or record.get("exit") != 0 or record.get("failures") != 0:
+        raise ValueError(f"{label}: no successful replay recorded")
+    script = LIB.parent / record.get("path", "")
+    if script.parent != path.parent or not script.is_file():
+        raise ValueError(f"{label}: missing replay script in {path.parent.name}")
+    if hashlib.sha256(script.read_bytes()).hexdigest() != record.get("sha256"):
+        raise ValueError(f"{label}: replay script checksum differs from the recorded run")
     return record["atoms"]
 
 
@@ -96,7 +105,7 @@ def audit_units(catalog, crosswalk):
     for cluster, unchecked in ledger["unchecked"].items():
         counts[cluster]["unchecked"] = counts[cluster]["open"] = unchecked
     for unit, record in ledger["units"].items():
-        if set(record["atoms"]) != set(crosswalk.get(unit, ())):
+        if unit not in crosswalk or set(record["atoms"]) != set(crosswalk[unit]):
             raise ValueError(f"{unit}: the audit ledger and the crosswalk name different atoms")
         row = counts[record["cluster"]]
         row["open"] -= 1

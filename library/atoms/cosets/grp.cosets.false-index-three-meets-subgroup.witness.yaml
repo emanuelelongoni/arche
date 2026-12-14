@@ -13,6 +13,9 @@ source:
 refutes: grp.cosets.false-index-three-meets-subgroup
 references: []
 requires:
+- atom: grp.cosets.index-of-intersection
+  capability: apply
+  reason: Part 1 with the subgroups interchanged bounds the index of K ∩ H in K by three.
 - atom: grp.permutations.symmetric-group
   capability: read
   reason: S_3 is a group of permutations under composition.
@@ -20,4 +23,4 @@ requires:
   capability: read
   reason: The permutations are written and multiplied in cycle notation.
 prerequisite_assessment:
-  assessor: Fable
+  assessor: Astra

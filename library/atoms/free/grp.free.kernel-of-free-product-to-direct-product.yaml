@@ -27,6 +27,18 @@ references:
 - grp.free.kernel-to-z2-infinite-rank
 - grp.free.free-product-to-direct-product-has-free-kernel
 requires:
+- atom: grp.free.free-product-factors-embed
+  capability: apply
+  reason: Injectivity of the canonical maps lets us treat each factor as a subgroup when forming commutators.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 3 identifies the quotient by the kernel.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 3 gives the index of the kernel for finite factors.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map from the free product is specified on its factors as a homomorphism.
 - atom: grp.free.free-product
   capability: read
   reason: The statement is about the free product of two groups and the homomorphism out of it given on the factors.
@@ -45,7 +57,7 @@ relations:
   reason: That statement says the kernel is free and has index |G||H| for finite factors; this one adds an explicit
     free basis and with it the rank.
 prerequisite_assessment:
-  assessor: Fable
+  assessor: Astra
 lean:
   path: lean/Arche/Lessons/Free/KernelOfFreeProduct.lean
   declaration: Arche.Lessons.Free.KernelOfFreeProduct.kernelOfFreeProduct

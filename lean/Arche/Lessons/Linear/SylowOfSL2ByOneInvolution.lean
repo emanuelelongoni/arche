@@ -1,11 +1,13 @@
 import Mathlib
+import Arche.Lessons.PGroups.UniqueInvolution
+import Arche.Lessons.PGroups.QuaternionQuotient
 import Arche.Lessons.Linear.InvolutionsAndQuaternionsInSL2
 import Arche.Lessons.Linear.NonsplitTorus
 import Arche.Lessons.Linear.SylowOfSL2
 
-/-! Partial proof certificate for
+/-! Proof certificate for
 grp.linear.sylow-subgroups-of-sl2.proof-a-single-involution-forces-quaternion.
-The classification at one-involution is unavailable. -/
+The two auxiliary files establish the classification implication and central quotient used here. -/
 
 namespace Arche.Lessons.Linear.SylowOfSL2ByOneInvolution
 
@@ -406,9 +408,6 @@ theorem oneInvolution (h : (2 : F) ≠ 0) (S : Sylow 2 G) :
   exact (Subgroup.eq_of_le_of_card_ge (Subgroup.zpowers_le.mpr (e ▸ y.property))
     (by rw [hH, Nat.card_zpowers, hx])).symm
 
--- STOP: grp.pgroups.unique-subgroup-of-order-p is missing. No classification
--- hypothesis is introduced. The following independent lemmas are for later steps.
-
 -- not-cyclic: grp.sylow.containment via IsPGroup.exists_le_sylow and conjugacy.
 theorem notCyclic (h : (2 : F) ≠ 0) (S : Sylow 2 G) :
     (∃ (H : Subgroup G) (g : G), Nat.card H = 8 ∧ (∃ u v : H, u*v ≠ v*u) ∧
@@ -521,6 +520,101 @@ theorem quotientOdd (h : (2 : F) ≠ 0) (r : ℕ) [Fact r.Prime] (hr : r ≠ 2) 
     ((QuotientGroup.quotientMulEquivOfEq hk.symm).trans
       ((QuotientGroup.quotientKerEquivRange f).trans (MulEquiv.subgroupCongr he)))
   exact ⟨hi,e,fun _ => rfl⟩
+
+open Arche.Lessons.PGroups
+
+-- The only involution determines the subgroup killed by the projection.
+private theorem transportCentre (h : (2 : F) ≠ 0) (S : Sylow 2 G)
+    {m : ℕ} (hm : 2 ≤ m) (e : S ≃* QuaternionGroup m) :
+    Nonempty ((S ⧸ (Z).subgroupOf S.toSubgroup) ≃* QuaternionQuotient.CentralQuotient m) := by
+  let f := (QuotientGroup.mk' (Subgroup.center (QuaternionGroup m))).comp e.toMonoidHom
+  have sur : Function.Surjective f := (QuotientGroup.mk'_surjective _).comp e.surjective
+  have ho : orderOf (QuaternionGroup.a m : QuaternionGroup m) = 2 := by
+    rw [← QuaternionGroup.a_one_pow,orderOf_pow_of_dvd (by omega)
+      (by rw [QuaternionGroup.orderOf_a_one]; simp),QuaternionGroup.orderOf_a_one,
+      Nat.mul_div_cancel _ (by omega)]
+  obtain ⟨_,_,_,only,_⟩ := oneInvolution h S
+  have pre : (e.symm (QuaternionGroup.a m)).val = -1 :=
+    (only _).mp ((e.symm.orderOf_eq _).trans ho)
+  have hk : (Z).subgroupOf S.toSubgroup = f.ker := by
+    ext x
+    change x.val ∈ Z ↔ QuotientGroup.mk (e x) = (1 : QuaternionQuotient.CentralQuotient m)
+    rw [memCentreIff,QuotientGroup.eq_one_iff,QuaternionQuotient.memCentre hm]
+    constructor
+    · rintro (hx|hx)
+      · exact .inl ((congrArg e (show x = 1 from Subtype.ext hx)).trans (map_one e))
+      · exact .inr ((congrArg e (Subtype.ext (hx.trans pre.symm))).trans (e.apply_symm_apply _))
+    · rintro (hx|hx)
+      · exact .inl (congrArg Subtype.val (e.injective (hx.trans (map_one e).symm)))
+      · exact .inr ((congrArg Subtype.val (e.injective (hx.trans (e.apply_symm_apply _).symm))).trans pre)
+  exact ⟨(QuotientGroup.quotientMulEquivOfEq hk).trans
+    (QuotientGroup.quotientKerEquivOfSurjective f sur)⟩
+
+/-- Parts 3 and 4. First classify from the unique involution. Then exclude the
+cyclic case by the copy of Q₈ and transport the central quotient. -/
+theorem twoAndQuotient (h : (2 : F) ≠ 0) :
+    let n := (q^2-1).factorization 2
+    let image := fun S : Sylow 2 G => S.mapSurjective (QuotientGroup.mk'_surjective Z)
+    3 ≤ n ∧ (n = 3 ↔ q % 8 = 3 ∨ q % 8 = 5) ∧
+    (Z : Set G) = {1,-1} ∧ Function.Surjective image ∧
+    (∀ S : Sylow 2 G, Nat.card S = 2^n ∧ (-1 : G) ∈ S ∧
+      (∀ x : S, orderOf x = 2 ↔ x.val = -1) ∧
+      Nonempty (S ≃* QuaternionGroup (2^(n-2))) ∧ Z ≤ S.toSubgroup ∧
+      Nonempty ((S ⧸ (Z).subgroupOf S.toSubgroup) ≃* image S) ∧
+      Nat.card (image S) = 2^(n-1) ∧
+      (4 ≤ n → Nonempty (image S ≃* DihedralGroup (2^(n-2)))) ∧
+      (n = 3 → Nonempty (image S ≃* Multiplicative (ZMod 2 × ZMod 2)))) ∧
+    (∀ r : ℕ, ∀ [Fact r.Prime], r ≠ 2 →
+      let proj := fun P : Sylow r G => P.mapSurjective (QuotientGroup.mk'_surjective Z)
+      Function.Surjective proj ∧ ∀ P : Sylow r G, P.toSubgroup ⊓ Z = ⊥ ∧
+        ∃ e : P ≃* proj P, ∀ x : P, (e x).val = QuotientGroup.mk' Z x.val) := by
+  intro n image
+  have hn := lowerBound q Finite.one_lt_card (oddCard h)
+  refine ⟨hn,residue q Finite.one_lt_card (oddCard h),(centre h).1,(quotientTwo h).1,?_,
+    fun r _ hr => quotientOdd h r hr⟩
+  intro S
+  obtain ⟨_,hc,hm,only,unique⟩ := oneInvolution h S
+  have dichotomy := UniqueInvolution.ofUniqueSubgroup hc (le_trans (by decide : 1 ≤ 3) hn) unique
+  obtain ⟨_,⟨e⟩⟩ := dichotomy.resolve_left (notCyclic h S).2
+  obtain ⟨le,⟨iso⟩,count⟩ := (quotientTwo h).2 S
+  have bound : 2 ≤ 2^(n-2) := Nat.pow_le_pow_right (by decide : 0 < 2)
+    (show 1 ≤ n-2 by change 3 ≤ n at hn; omega)
+  obtain ⟨eqv⟩ := transportCentre h S bound e
+  let f := iso.symm.trans eqv
+  refine ⟨hc,hm,only,⟨e⟩,le,⟨iso⟩,count,fun _ => ⟨f.trans (QuaternionQuotient.quotientEquiv bound)⟩,?_⟩
+  intro small
+  obtain ⟨k⟩ := QuaternionQuotient.kleinEquiv
+  have fe : Nonempty (image S ≃* QuaternionQuotient.CentralQuotient (2^(n-2))) := ⟨f⟩
+  rw [small] at fe
+  exact ⟨fe.some.trans k⟩
+
+/-- All four parts of grp.linear.sylow-subgroups-of-sl2. -/
+theorem sylowSubgroups :
+    (Defining F p ∧
+    (∀ g : G, g ∈ Subgroup.normalizer (U : Set G) ↔ g.val 1 0 = 0) ∧
+    Nat.card (Subgroup.normalizer (U : Set G)) = q*(q-1) ∧
+    Nat.card (Sylow p G) = q+1 ∧
+    (∀ P : Sylow p G, ∃ g : G, g • unipotentSylow p = P) ∧
+    Nat.card Lines = q+1 ∧
+    (∃ f : Sylow p G → Lines, Function.Bijective f ∧
+      ∀ P, ((f P).submodule : Set (V)) = Fix P.toSubgroup) ∧ OddPart F p) ∧
+    ((2 : F) ≠ 0 →
+    let n := (q^2-1).factorization 2
+    let image := fun S : Sylow 2 G => S.mapSurjective (QuotientGroup.mk'_surjective Z)
+    3 ≤ n ∧ (n = 3 ↔ q % 8 = 3 ∨ q % 8 = 5) ∧
+    (Z : Set G) = {1,-1} ∧ Function.Surjective image ∧
+    (∀ S : Sylow 2 G, Nat.card S = 2^n ∧ (-1 : G) ∈ S ∧
+      (∀ x : S, orderOf x = 2 ↔ x.val = -1) ∧
+      Nonempty (S ≃* QuaternionGroup (2^(n-2))) ∧ Z ≤ S.toSubgroup ∧
+      Nonempty ((S ⧸ (Z).subgroupOf S.toSubgroup) ≃* image S) ∧
+      Nat.card (image S) = 2^(n-1) ∧
+      (4 ≤ n → Nonempty (image S ≃* DihedralGroup (2^(n-2)))) ∧
+      (n = 3 → Nonempty (image S ≃* Multiplicative (ZMod 2 × ZMod 2)))) ∧
+    (∀ r : ℕ, ∀ [Fact r.Prime], r ≠ 2 →
+      let proj := fun P : Sylow r G => P.mapSurjective (QuotientGroup.mk'_surjective Z)
+      Function.Surjective proj ∧ ∀ P : Sylow r G, P.toSubgroup ⊓ Z = ⊥ ∧
+        ∃ e : P ≃* proj P, ∀ x : P, (e x).val = QuotientGroup.mk' Z x.val)) :=
+  ⟨partsOneTwo p, twoAndQuotient⟩
 
 end
 end Arche.Lessons.Linear.SylowOfSL2ByOneInvolution

@@ -74,6 +74,9 @@ references:
 - grp.zoo.two-by-two-normal-form
 - tech.classify-matrices-by-canonical-form
 requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Multiplicativity cancels the determinants of the change of basis and its inverse.
 - atom: grp.linear.centre-of-gl
   capability: apply
   reason: Scalar matrices are central, so each is a class by itself.
@@ -129,7 +132,7 @@ steps:
   - scalar
   - every-polynomial
 prerequisite_assessment:
-  assessor: Fable
+  assessor: Astra
 lean:
   path: lean/Arche/Lessons/Linear/ConjugacyClassesOfGL2.lean
   declaration: Arche.Lessons.Linear.ConjugacyClassesOfGL2.conjugacyClasses

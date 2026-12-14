@@ -63,6 +63,12 @@ references:
 - grp.products.semidirect-product-is-a-group
 - grp.permutations.order-of-sn
 requires:
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Step 6 uses surjectivity in equal finite dimensions to deduce trivial kernel.
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: Part 2 identifies invertibility of a square matrix with invertibility of its linear map.
 - atom: grp.linear.permutation-matrices-and-inversions
   capability: apply
   reason: Supplies the product rule for permutation matrices and the formula for conjugating a diagonal matrix by a permutation matrix.
@@ -107,7 +113,7 @@ steps:
   - g is linear and g(Q) = Q
   output: g is invertible and maps the corners of Q, which are the points of V, onto themselves
 prerequisite_assessment:
-  assessor: Fable
+  assessor: Astra
 lean:
   path: lean/Arche/Lessons/Products/Hyperoctahedral.lean
   declaration: Arche.Lessons.Products.Hyperoctahedral.factorOutTheSignsAndTestOnVertices

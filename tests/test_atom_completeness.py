@@ -2,6 +2,7 @@
 
 Each test plants one fault in a small library and checks the validator names it.
 """
+import hashlib
 import json
 
 import pytest
@@ -84,13 +85,42 @@ def test_certified_needs_a_linked_lean_declaration(archive, tmp_path, monkeypatc
     validate_atoms.check()
 
 
+def replay_record(**changes):
+    script = validate_atoms.LIB / "evidence/replays/test.py"
+    script.parent.mkdir(parents=True, exist_ok=True)
+    script.write_text("print(1)\n")
+    record = dict(path="library/evidence/replays/test.py",
+                  sha256=hashlib.sha256(script.read_bytes()).hexdigest(),
+                  executed=True, exit=0, failures=0, atoms=["test.proposition"])
+    return {**record, **changes}
+
+
+@pytest.mark.parametrize("change", [{"executed": False}, {"exit": 1}, {"failures": 1},
+                                    {"sha256": "stale"}, {"path": "library/evidence/replays/missing.py"},
+                                    {"exit": False}, {"failures": False}, {"path": None},
+                                    {"atoms": "test.proposition"}])
+def test_unsuccessful_or_stale_replay_cannot_supply_evidence(archive, change):
+    path, atom = archive
+    write(path, dict(atom, **evidence("replayed")))
+    write_json("evidence/replays/test.json", replay_record(**change))
+    with pytest.raises(ValueError, match="evidence/replays/test.json"):
+        validate_atoms.check()
+
+
+def test_unknown_empty_unit_cannot_reduce_the_audit_backlog(archive):
+    write_json("evidence/audit-units.json", {
+        "unchecked": {"test": 1}, "units": {"unknown": {"cluster": "test", "atoms": {}}}})
+    with pytest.raises(ValueError, match="unknown: the audit ledger"):
+        validate_atoms.check()
+
+
 def test_replayed_needs_a_replay_record_naming_the_atom(archive):
     path, atom = archive
     write(path, dict(atom, **evidence("replayed")))
-    write_json("evidence/replays/other.json", {"atoms": ["test.another"]})
+    write_json("evidence/replays/other.json", replay_record(atoms=["test.another"]))
     with pytest.raises(ValueError, match="test.proposition: replayed without a replay record naming the atom"):
         validate_atoms.check()
-    write_json("evidence/replays/test.json", {"atoms": ["test.proposition"]})
+    write_json("evidence/replays/test.json", replay_record())
     validate_atoms.check()
 
 
@@ -340,6 +370,21 @@ def audit_ledger(outcome, unit="test.unit", unchecked=3):
             "units": {unit: {"cluster": "test", "atoms": {"test.proposition": outcome}}}}
 
 
+def test_audit_counts_the_source_lesson_even_after_an_atom_moves(archive):
+    write_json("migration/lessons/groups/original/source.json",
+               {"frontmatter": {"id": "lesson.original"}, "units": ["test.unit"]})
+    write_json("migration/crosswalk.json", {"test.unit": ["test.proposition"]})
+    ledger = audit_ledger({"outcome": "not-machine-checkable", "assessor": "Astra",
+                           "reason": "A definition."})
+    ledger["unchecked"]["original"] = 1
+    write_json("evidence/audit-units.json", ledger)
+    with pytest.raises(ValueError, match="test.unit: audit unit belongs to original"):
+        validate_atoms.check()
+    ledger["units"]["test.unit"]["cluster"] = "original"
+    write_json("evidence/audit-units.json", ledger)
+    validate_atoms.check()
+
+
 def test_audit_unit_outcome_must_match_the_atoms(archive):
     write_json("migration/lessons/test.json", {"frontmatter": {"id": "lesson.test"}, "units": ["test.unit"]})
     write_json("migration/crosswalk.json", {"test.unit": ["test.proposition"]})
@@ -368,7 +413,7 @@ def test_audit_unit_outcome_must_match_the_atoms(archive):
     with pytest.raises(ValueError, match="test: 1 audit units recorded, 0 left unchecked by the audit"):
         validate_atoms.check()
 
-    write_json("evidence/replays/test.json", {"atoms": ["test.proposition"]})
+    write_json("evidence/replays/test.json", replay_record())
     for outcome in (reason, replay):
         write_json("evidence/audit-units.json", audit_ledger(outcome))
         validate_atoms.check()

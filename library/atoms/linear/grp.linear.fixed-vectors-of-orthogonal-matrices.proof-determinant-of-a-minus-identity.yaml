@@ -66,11 +66,14 @@ steps:
   after:
   - three-cases
 requires:
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: A singular square matrix has image of smaller dimension than the domain, so its kernel contains a nonzero vector.
 - atom: grp.linear.determinant-laws
   capability: apply
   reason: The proof uses that the determinant is multiplicative, unchanged by transposition and linear in each column, and that a matrix of determinant 0 is not invertible.
 prerequisite_assessment:
-  assessor: Fable
+  assessor: Astra
 lean:
   path: lean/Arche/Lessons/Linear/EulerRotation.lean
   declaration: Arche.Lessons.Linear.EulerRotation.fixedVectors

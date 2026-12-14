@@ -53,6 +53,9 @@ annotations:
   uses_note:
   - A finite vector space over a field with $q$ elements has a finite basis, and with a basis of $d$ elements it has $q^d$ elements.
 requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Part 2 gives an element of order qⁿ − 1 from the cyclic subgroup of that order.
 - atom: grp.abelian.finite-subgroup-of-field-cyclic
   capability: apply
   reason: The multiplicative group of the finite field K is cyclic.
@@ -91,7 +94,7 @@ steps:
   - cyclic-image
   - regular
 prerequisite_assessment:
-  assessor: Fable
+  assessor: Astra
 lean:
   path: lean/Arche/Lessons/Linear/SingerCycle.lean
   declaration: Arche.Lessons.Linear.SingerCycle.singerCycle

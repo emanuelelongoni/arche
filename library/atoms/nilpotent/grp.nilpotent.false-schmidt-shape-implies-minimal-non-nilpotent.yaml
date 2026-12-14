@@ -10,6 +10,21 @@ source:
   path: library/migration/source/blueprint/grp.nilpotent.yaml
 references:
 - grp.nilpotent.schmidt-minimal-non-nilpotent
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Both the hypothesis and the proposed conclusion refer to nilpotence.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypotheses describe the Sylow subgroups at both primes.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The Sylow p-subgroups are assumed cyclic.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proper subgroups of each Sylow p-subgroup must lie in the centre of G.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The Sylow q-subgroup is assumed normal in G.
 prerequisite_assessment:
-  assessor: Fable
-  reason: The claim is stated in the terms of Schmidt's theorem, which is named in the text; reading it needs nothing beyond that statement's own prerequisites, and it is refuted by the witness, which carries its own list.
+  assessor: Astra

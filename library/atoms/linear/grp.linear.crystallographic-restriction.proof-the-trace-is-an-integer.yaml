@@ -78,6 +78,9 @@ steps:
   after:
   - order
 requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Taking determinants in AB = BM and cancelling the nonzero determinant of B identifies det A with det M.
 - atom: grp.linear.eg-integer-matrices
   capability: apply
   reason: An integer matrix of determinant 1 has an integer inverse, which gives that the rotation maps the lattice onto itself.
@@ -97,7 +100,7 @@ requires:
   capability: apply
   reason: Part 4 gives an element of order 5 in the rotation group of the icosahedron.
 prerequisite_assessment:
-  assessor: Fable
+  assessor: Astra
 lean:
   path: lean/Arche/Lessons/Linear/CrystallographicRestriction.lean
   declaration: Arche.Lessons.Linear.CrystallographicRestriction.crystallographicRestriction

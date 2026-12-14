@@ -397,54 +397,141 @@ private theorem conjugateImageExponent {H N : Type*} [Group H] [Finite H] [Group
   obtain ⟨k, hc, hk⟩ := liftPower ((orderOf_map_dvd ψ x).trans (orderOf_dvd_natCard x)) h
   exact ⟨k, hc, hk.symm⟩
 
-/-- Source: grp.products.metacyclic-equal-multiplier-subgroups.proof-apply-the-cyclic-acting-group-criterion.
-grp.homs.cyclic-unit-groups via Mathlib's classification ZMod.isCyclic_units_iff
-and its obstructions for multiples of four and coprime odd factors. -/
+-- Check that the displayed residue generates every unit by its first n powers.
+private theorem byGenerator (n a : ℕ) [NeZero n] (ha : a.Coprime n)
+    (test : ∀ i : Fin n, i.val.Coprime n → ∃ j : Fin n, (a : ZMod n) ^ j.val = i.val) :
+    IsCyclic (ZMod n)ˣ := by
+  refine ⟨ZMod.unitOfCoprime a ha, fun x => ?_⟩
+  obtain ⟨j,hj⟩ := test ⟨x.val.val,x.val.val_lt⟩ (ZMod.val_coe_unit_coprime x)
+  refine ⟨(j.val : ℤ), ?_⟩
+  dsimp only at hj ⊢
+  rw [zpow_natCast]
+  apply Units.ext
+  rw [Units.val_pow_eq_pow_val, ZMod.coe_unitOfCoprime, hj, ZMod.natCast_zmod_val]
+
+private theorem fourSquares (n : ℕ) [NeZero n] (card : n.totient = 4)
+    (test : ∀ i : Fin n, i.val.Coprime n → (i.val : ZMod n) ^ 2 = 1) :
+    ¬ IsCyclic (ZMod n)ˣ := by
+  intro h
+  obtain ⟨x,hx⟩ := IsCyclic.exists_generator (α := (ZMod n)ˣ)
+  have sq : x ^ 2 = 1 := by
+    have e := test ⟨x.val.val,x.val.val_lt⟩ (ZMod.val_coe_unit_coprime x)
+    apply Units.ext
+    simpa using e
+  have hd := orderOf_dvd_iff_pow_eq_one.mpr sq
+  rw [orderOf_eq_card_of_forall_mem_zpowers hx, Nat.card_eq_fintype_card,
+    ZMod.card_units_eq_totient, card] at hd
+  exact (by decide : ¬ 4 ∣ 2) hd
+
+private theorem threeInvolutions : ¬ IsCyclic (ZMod 15)ˣ := by
+  let a := ZMod.unitOfCoprime 4 (by decide : Nat.Coprime 4 15)
+  let b := ZMod.unitOfCoprime 11 (by decide : Nat.Coprime 11 15)
+  let c := ZMod.unitOfCoprime 14 (by decide : Nat.Coprime 14 15)
+  have ha : orderOf a = 2 := orderOf_eq_prime (by decide) (by decide)
+  have hb : orderOf b = 2 := orderOf_eq_prime (by decide) (by decide)
+  have hc : orderOf c = 2 := orderOf_eq_prime (by decide) (by decide)
+  intro h
+  have same (x : (ZMod 15)ˣ) (hx : orderOf x = 2) : x ∈ zpowers a := by
+    have e : zpowers x = zpowers a := IsCyclic.subgroup_eq_iff_card_eq.mpr
+      (by rw [Nat.card_zpowers, Nat.card_zpowers, hx, ha])
+    rw [← e]; exact mem_zpowers x
+  have card : Nat.card (zpowers a) = 2 := by rw [Nat.card_zpowers, ha]
+  let u : zpowers a := ⟨a,mem_zpowers a⟩
+  let v : zpowers a := ⟨b,same b hb⟩
+  let w : zpowers a := ⟨c,same c hc⟩
+  obtain ⟨y,_,uniq⟩ := (Nat.card_eq_two_iff' u).mp card
+  have e : v = w := (uniq v (fun e => (by decide : b ≠ a) (congrArg Subtype.val e))).trans (uniq w (fun e => (by decide : c ≠ a) (congrArg Subtype.val e))).symm
+  exact (by decide : b ≠ c) (congrArg Subtype.val e)
+
 private theorem smallCyclicUnits (n : ℕ) (lo : 1 ≤ n) (hi : n ≤ 15) :
     IsCyclic (ZMod n)ˣ ↔ n ∉ ({8, 12, 15} : Set ℕ) := by
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
   constructor
   · intro h
     rintro (rfl | rfl | rfl)
-    · exact ZMod.not_isCyclic_units_eight h
-    · exact (by decide : ¬ (3 = 0 ∨ 3 = 1)) ((ZMod.isCyclic_units_four_mul_iff 3).mp h)
-    · exact ZMod.not_isCyclic_units_of_mul_coprime 3 5 (by norm_num) (by decide)
-        (by norm_num) (by decide) (by decide) h
+    · exact fourSquares 8 (by decide) (by decide) h
+    · exact fourSquares 12 (by decide) (by decide) h
+    · exact threeInvolutions h
   · intro h
-    rw [ZMod.isCyclic_units_iff]
     interval_cases n
+    · exact byGenerator 1 1 (by decide) (by decide)
+    · exact byGenerator 2 1 (by decide) (by decide)
+    · exact byGenerator 3 2 (by decide) (by decide)
+    · exact byGenerator 4 3 (by decide) (by decide)
+    · exact byGenerator 5 2 (by decide) (by decide)
+    · exact byGenerator 6 5 (by decide) (by decide)
+    · exact byGenerator 7 3 (by decide) (by decide)
     · omega
+    · exact byGenerator 9 2 (by decide) (by decide)
+    · exact byGenerator 10 3 (by decide) (by decide)
+    · exact byGenerator 11 2 (by decide) (by decide)
     · omega
-    · right; right; right; right; exact ⟨3, 1, by norm_num, by norm_num, by decide, by decide⟩
+    · exact byGenerator 13 2 (by decide) (by decide)
+    · exact byGenerator 14 3 (by decide) (by decide)
     · omega
-    · right; right; right; right; exact ⟨5, 1, by norm_num, by norm_num, by decide, by decide⟩
-    · right; right; right; right; exact ⟨3, 1, by norm_num, by norm_num, by decide, by decide⟩
-    · right; right; right; right; exact ⟨7, 1, by norm_num, by norm_num, by decide, by decide⟩
-    · omega
-    · right; right; right; right; exact ⟨3, 2, by norm_num, by norm_num, by decide, by decide⟩
-    · right; right; right; right; exact ⟨5, 1, by norm_num, by norm_num, by decide, by decide⟩
-    · right; right; right; right; exact ⟨11, 1, by norm_num, by norm_num, by decide, by decide⟩
-    · omega
-    · right; right; right; right; exact ⟨13, 1, by norm_num, by norm_num, by decide, by decide⟩
-    · right; right; right; right; exact ⟨7, 1, by norm_num, by norm_num, by decide, by decide⟩
-    · omega
+
+-- Step 1: the integer congruence gives an explicit inverse k^(m-1).
+def integerMultiplier {m n : ℕ} [NeZero m] (k : ℤ)
+    (h : k ^ m ≡ 1 [ZMOD (n : ℤ)]) : (ZMod n)ˣ := by
+  have inv : (k : ZMod n) * (k : ZMod n) ^ (m - 1) = 1 := by
+    rw [← pow_succ', Nat.sub_add_cancel (NeZero.pos m), ← Int.cast_pow]
+    simpa using (ZMod.intCast_eq_intCast_iff _ _ n).mpr h
+  exact ⟨k, (k : ZMod n) ^ (m - 1), inv, (mul_comm _ _).trans inv⟩
+
+theorem integerMultiplierOrder {m n : ℕ} [NeZero m] (k : ℤ)
+    (h : k ^ m ≡ 1 [ZMOD (n : ℤ)]) : orderOf (integerMultiplier k h) ∣ m := by
+  apply orderOf_dvd_iff_pow_eq_one.mpr
+  apply Units.ext
+  rw [Units.val_pow_eq_pow_val]
+  change (k : ZMod n) ^ m = 1
+  simpa using (ZMod.intCast_eq_intCast_iff _ _ n).mpr h
+
+-- For negative r as well, reduction modulo m preserves both powers.
+private theorem integerPairChange {m n : ℕ} [NeZero m] {s t : (ZMod n)ˣ}
+    (hs : orderOf s ∣ m) (ht : orderOf t ∣ m) (r : ℤ)
+    (hc : IsCoprime r (m : ℤ)) (hr : s = t ^ r) :
+    ∃ e : Multiplicative (ZMod n) ⋊[multiplierAction s hs] Multiplicative (ZMod m)
+        ≃* Multiplicative (ZMod n) ⋊[multiplierAction t ht] Multiplicative (ZMod m),
+      ∀ g, e g = ⟨g.left, g.right ^ r⟩ := by
+  let k := (r : ZMod m).val
+  have eq : (k : ZMod m) = (r : ZMod m) := ZMod.natCast_zmod_val _
+  have cop : k.Coprime m := by
+    rw [← ZMod.isUnit_iff_coprime, eq]
+    apply isCoprime_zero_right.mp
+    simpa using hc.map (Int.castRingHom (ZMod m))
+  have modr : (k : ℤ) ≡ r [ZMOD (m : ℤ)] :=
+    (ZMod.intCast_eq_intCast_iff _ _ m).mp (by simpa using eq)
+  have reduce {G : Type} [Group G] (x : G) (d : orderOf x ∣ m) : x ^ k = x ^ r := by
+    rw [← zpow_natCast]
+    exact zpow_eq_zpow_iff_modEq.mpr (modr.of_dvd (Int.natCast_dvd_natCast.mpr d))
+  obtain ⟨e,he⟩ := pairChange hs ht cop (hr.trans (reduce t ht).symm)
+  refine ⟨e,fun g => ?_⟩
+  have d : orderOf g.right ∣ m := by
+    simpa [Nat.card_eq_fintype_card, ZMod.card] using _root_.orderOf_dvd_natCard g.right
+  rw [he, reduce g.right d]
 
 /-- Source: grp.products.metacyclic-equal-multiplier-subgroups.proof-apply-the-cyclic-acting-group-criterion.
 The corollary is independent of the equal-subgroup hypothesis of the main implication. -/
 theorem applyTheCyclicActingGroupCriterion {m n : ℕ} [NeZero m] [NeZero n]
-    {s t : (ZMod n)ˣ} (hs : orderOf s ∣ m) (ht : orderOf t ∣ m) :
+    (k k' : ℤ) (hk : k ^ m ≡ 1 [ZMOD (n : ℤ)]) (hk' : k' ^ m ≡ 1 [ZMOD (n : ℤ)]) :
+    let s := integerMultiplier k hk
+    let t := integerMultiplier k' hk'
+    let hs := integerMultiplierOrder k hk
+    let ht := integerMultiplierOrder k' hk'
     let φ := multiplierAction s hs
     let ψ := multiplierAction t ht
     let S := Multiplicative (ZMod n) ⋊[φ] Multiplicative (ZMod m)
     let T := Multiplicative (ZMod n) ⋊[ψ] Multiplicative (ZMod m)
     (zpowers s = zpowers t →
-      φ.range = ψ.range ∧ (∃ r : ℕ, r.Coprime m ∧ s = t ^ r) ∧
-      (∀ r : ℕ, r.Coprime m → s = t ^ r → ∃ e : S ≃* T, ∀ g, e g = ⟨g.left, g.right ^ r⟩) ∧
+      φ.range = ψ.range ∧ (∃ r : ℤ, IsCoprime r (m : ℤ) ∧ s = t ^ r) ∧
+      (∀ r : ℤ, IsCoprime r (m : ℤ) → s = t ^ r → ∃ e : S ≃* T, ∀ g, e g = ⟨g.left, g.right ^ r⟩) ∧
       Nonempty (S ≃* T)) ∧
     (IsCyclic (ZMod n)ˣ → orderOf s = orderOf t →
       zpowers s = zpowers t ∧ Nonempty (S ≃* T)) ∧
+    (IsCyclic (ZMod n)ˣ ↔ n = 1 ∨ n = 2 ∨ n = 4 ∨ ∃ p l : ℕ,
+      p.Prime ∧ Odd p ∧ 1 ≤ l ∧ (n = p ^ l ∨ n = 2 * p ^ l)) ∧
     (n ≤ 15 → (IsCyclic (ZMod n)ˣ ↔ n ∉ ({8, 12, 15} : Set ℕ))) := by
-  intro φ ψ S T
+  intro s t hs ht φ ψ S T
   -- actions: grp.homs.aut-of-cyclic via unitAut, with generator images μ_s and μ_t.
   have actions (u : (ZMod n)ˣ) (hu : orderOf u ∣ m) :
       (multiplierAction u hu).range = (zpowers u).map (unitAut n).toMonoidHom := by
@@ -463,13 +550,17 @@ theorem applyTheCyclicActingGroupCriterion {m n : ℕ} [NeZero m] [NeZero n]
     refine ⟨r, by simpa [Nat.card_eq_fintype_card, ZMod.card] using hc, (unitAut n).injective ?_⟩
     simpa [φ, ψ, multiplierAction_generator, map_pow] using hr.symm
   -- any-exponent: first the bijection, then the product comparison in pairChange.
-  have anyExp (r : ℕ) (hc : r.Coprime m) (hr : s = t ^ r) :
-      ∃ e : S ≃* T, ∀ g, e g = ⟨g.left, g.right ^ r⟩ := pairChange hs ht hc hr
+  have integerExp (he : zpowers s = zpowers t) : ∃ r : ℤ, IsCoprime r (m : ℤ) ∧ s = t ^ r := by
+    obtain ⟨r,hc,hr⟩ := exponent he
+    exact ⟨r, Nat.isCoprime_iff_coprime.mpr hc, by rw [zpow_natCast, hr]⟩
+  have anyExp (r : ℤ) (hc : IsCoprime r (m : ℤ)) (hr : s = t ^ r) :
+      ∃ e : S ≃* T, ∀ g, e g = ⟨g.left, g.right ^ r⟩ := integerPairChange hs ht r hc hr
   have iso (he : zpowers s = zpowers t) : Nonempty (S ≃* T) := by
-    obtain ⟨r, hc, hr⟩ := exponent he
+    obtain ⟨r, hc, hr⟩ := integerExp he
     exact ⟨(anyExp r hc hr).choose⟩
   -- corollary: grp.foundations.subgroups-of-cyclic via IsCyclic.subgroup_eq_iff_card_eq.
-  refine ⟨fun he => ⟨same he, exponent he, anyExp, iso he⟩, ?_, smallCyclicUnits n (NeZero.pos n)⟩
+  refine ⟨fun he => ⟨same he, integerExp he, anyExp, iso he⟩, ?_,
+    by simpa only [NeZero.ne n, false_or] using ZMod.isCyclic_units_iff n, smallCyclicUnits n (NeZero.pos n)⟩
   intro hcyc hord
   have he : zpowers s = zpowers t :=
     IsCyclic.subgroup_eq_iff_card_eq.mpr (by rw [Nat.card_zpowers, Nat.card_zpowers, hord])

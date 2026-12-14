@@ -111,10 +111,10 @@ lean:
   path: lean/Arche/Lessons/Series/JoinOfSubnormals.lean
   declaration: Arche.Lessons.Series.JoinOfSubnormals.normalises
   scope: 'Strong induction on the order of G over all finite groups, with the five named steps in order
-    inside the one theorem. reduce: the case H = ⊤, and otherwise a normal N < ⊤ containing H from Mathlib''s
-    Subgroup.IsSubnormal.exists_normal_and_le_and_lt_top_of_ne, with H subnormal in N by Subgroup.IsSubnormal.comap
-    along the inclusion of N; this is the one place where the method differs from the prose, which cuts
-    a chain of least length at its first term below G. apart: Subgroup.commute_of_normal_of_disjoint,
+    inside the one theorem. reduce: the case H = ⊤, and otherwise a chain of least length by
+    IsSubnormal.isSubnormal_iff and Nat.find. Its penultimate term N is normal in G and proper by
+    minimality. Restricting the same chain along the inclusion of N up to that term proves that H
+    is subnormal in N. apart: Subgroup.commute_of_normal_of_disjoint,
     the Mathlib form of the quoted part 2 of grp.cosets.disjoint-normals-commute. inside: the dichotomy
     of grp.series.minimal-normal-subgroups-commute part 1 is proved in place from MinimalNormal and Subgroup.normal_inf_normal,
     and M is restricted to a non-trivial normal subgroup of N. generate is the lemma generate: a minimal

@@ -41,6 +41,9 @@ references:
 - grp.linear.element-order-in-gl2-by-eigenvalues
 - grp.linear.nonsplit-torus-of-gl2
 requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Part 2 supplies a generator of order q² − 1 in the cyclic subgroup of that size.
 - atom: grp.foundations.exponent-and-element-orders
   capability: apply
   reason: Part 3 identifies the exponent of a finite group with the least common multiple of its element orders.
@@ -85,7 +88,7 @@ steps:
   - the order of every element of GL₂ over a field with q elements divides q² − 1 or p(q − 1)
   output: p(q² − 1) exceeds both q² − 1 and p(q − 1), so no element has order p(q² − 1)
 prerequisite_assessment:
-  assessor: Fable
+  assessor: Astra
 lean:
   path: lean/Arche/Lessons/Linear/ElementOrdersInGL2.lean
   declaration: Arche.Lessons.Linear.ElementOrdersInGL2.exponentOfGL2

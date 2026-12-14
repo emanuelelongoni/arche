@@ -106,6 +106,15 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.rewrite-to-a-normal-form
 requires:
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: The squares form a subgroup of the centre, so this subgroup is normal and the quotient in Step 4 is defined.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: The reverse inequality for the least size of a generating set applies the same argument to the inverse isomorphism.
+- atom: grp.foundations.exponent-and-element-orders
+  capability: apply
+  reason: Part 3 expresses the exponent as the least common multiple of the element orders preserved by the isomorphism.
 - atom: grp.cosets.centre-from-generators
   capability: apply
   reason: Step 3 tests centrality against the generators only.
@@ -137,7 +146,7 @@ requires:
   capability: apply
   reason: Step 5 needs that an isomorphism preserves the order of each element.
 prerequisite_assessment:
-  assessor: Fable
+  assessor: Astra
 lean:
   path: lean/Arche/Lessons/PGroups/Order16Invariants.lean
   declaration: Arche.Lessons.PGroups.Order16Invariants.computeSquaresAndCentres

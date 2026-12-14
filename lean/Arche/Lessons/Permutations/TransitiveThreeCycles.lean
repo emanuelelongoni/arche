@@ -216,21 +216,82 @@ private theorem orient {u : Perm α} (hu : u.IsThreeCycle)
     swap_apply_of_ne_of_ne (show a ≠ b by grind) (show a ≠ x by grind), swap_comm b x]
   exact e
 
--- quoted result: grp.permutations.smaller-generating-sets-of-an, part 1, on a subset
-/-- Source: grp.permutations.transitive-group-generated-by-3-cycles.proof-grow-a-full-set. -/
-private theorem fixedPairOn {S : Finset α} (_ha : a ∈ S) (_hb : b ∈ S) (_ : a ≠ b)
-    (star : ∀ y ∈ S, y ≠ a → y ≠ b → swap a b * swap b y ∈ H) : Full H S := by
-  have sub : ∀ p ∈ S, p ∈ region H a b := by
-    intro p hp
-    by_cases h : p = a
+-- grp.permutations.smaller-generating-sets-of-an, part 1, on the numbered set.
+-- Any subgroup containing the fixed-pair generators contains A_m.
+private theorem numberedPair {m : ℕ} (K : Subgroup (Perm (Fin m))) (i j : Fin m)
+    (gens : ∀ k, k ≠ i → k ≠ j → swap i j * swap j k ∈ K) :
+    alternatingGroup (Fin m) ≤ K := by
+  have allmem : ∀ p, p ∈ region K i j := by
+    intro p
+    by_cases h : p = i
     · subst p; exact left_mem
-    exact star p hp h
-  intro g hg hs
+    exact gens p h
+  rw [← closure_three_cycles_eq_alternating, closure_le]
+  intro g (hg : g.IsThreeCycle)
   obtain ⟨p,hp⟩ := Finset.card_pos.mp (show 0 < g.support.card by rw [hg.card_support]; decide)
   have hq := apply_mem_support.mpr hp
   rw [hg.eq_swap_mul_swap_iff_mem_support.mpr hp]
-  exact reanchor (sub p (hs hp)) (sub _ (hs hq)) (mem_support.mp hp).symm
-    (sub _ (hs (apply_mem_support.mpr hq))) (mem_support.mp hq)
+  exact reanchor (allmem p) (allmem _) (mem_support.mp hp).symm (allmem _) (mem_support.mp hq)
+
+-- The extension sends a swap to the swap of the corresponding labels.
+omit [Fintype α] in
+private theorem transportSwap {S : Finset α} (f : Fin S.card ≃ ↥S) (i j : Fin S.card) :
+    extendDomainHom f (swap i j) = swap (f i).val (f j).val := by
+  rw [extendDomainHom_apply]
+  ext x
+  by_cases hx : x ∈ S
+  · obtain ⟨k,hk⟩ := f.surjective ⟨x,hx⟩
+    have e : (f k).val = x := congrArg Subtype.val hk
+    rw [← e, extendDomain_apply_image, swap_apply_def, swap_apply_def]
+    simp only [Subtype.val_inj, f.injective.eq_iff]
+    split_ifs <;> rfl
+  · have ne (k) : x ≠ (f k).val := fun e => hx (e.symm ▸ (f k).property)
+    rw [extendDomain_apply_not_subtype _ _ hx, swap_apply_of_ne_of_ne (ne i) (ne j)]
+
+/-- Source: grp.permutations.transitive-group-generated-by-3-cycles.proof-grow-a-full-set. -/
+private theorem fixedPairOn {S : Finset α} (ha : a ∈ S) (hb : b ∈ S) (ab : a ≠ b)
+    (star : ∀ y ∈ S, y ≠ a → y ≠ b → swap a b * swap b y ∈ H) : Full H S := by
+  -- Number the points with a and b first (indices 0 and 1).
+  have hm := Finset.one_lt_card.mpr ⟨a,ha,b,hb,ab⟩
+  let i : Fin S.card := ⟨0, by omega⟩
+  let j : Fin S.card := ⟨1, hm⟩
+  have ij : i ≠ j := by intro e; have := congrArg Fin.val e; contradiction
+  let A : ↥S := ⟨a,ha⟩
+  let B : ↥S := ⟨b,hb⟩
+  have AB : A ≠ B := fun h => ab (congrArg Subtype.val h)
+  let e := S.equivFin.symm
+  let d := e.trans (swap (e i) A)
+  have di : d i = A := swap_apply_left _ _
+  have dj : A ≠ d j := di ▸ d.injective.ne ij
+  let f := d.trans (swap (d j) B)
+  have fi : f i = A := by
+    change swap (d j) B (d i) = A
+    rw [di, swap_apply_of_ne_of_ne dj AB]
+  have fj : f j = B := swap_apply_left _ _
+  -- The preimage of H under σ ↦ σ̂ contains the fixed-pair generators.
+  have gen : alternatingGroup (Fin S.card) ≤ H.comap (extendDomainHom f) := by
+    apply numberedPair _ i j
+    intro k ki kj
+    rw [Subgroup.mem_comap, map_mul, transportSwap, transportSwap, fi, fj]
+    exact star _ (f k).property (fun h => ki (f.injective ((Subtype.ext h : f k = A).trans fi.symm)))
+      (fun h => kj (f.injective ((Subtype.ext h : f k = B).trans fj.symm)))
+  -- Lift the three moved points to the numbered set and transport their cycle back.
+  intro g hg hs
+  obtain ⟨p,hp⟩ := Finset.card_pos.mp (show 0 < g.support.card by rw [hg.card_support]; decide)
+  have hq := apply_mem_support.mpr hp
+  obtain ⟨u,hu⟩ := f.surjective ⟨p,hs hp⟩
+  obtain ⟨v,hv⟩ := f.surjective ⟨g p,hs hq⟩
+  obtain ⟨w,hw⟩ := f.surjective ⟨g (g p),hs (apply_mem_support.mpr hq)⟩
+  let t := swap u v * swap v w
+  have back : extendDomainHom f t = g := by
+    unfold t
+    rw [map_mul, transportSwap, transportSwap, hu, hv, hw]
+    exact (hg.eq_swap_mul_swap_iff_mem_support.mpr hp).symm
+  have ht : t.IsThreeCycle := by
+    rw [← back, extendDomainHom_apply, IsThreeCycle, cycleType_extendDomain] at hg
+    exact hg
+  rw [← back]
+  exact gen ht.mem_alternatingGroup
 
 set_option maxHeartbeats 600000 in
 /-- Source: grp.permutations.transitive-group-generated-by-3-cycles.proof-grow-a-full-set. -/

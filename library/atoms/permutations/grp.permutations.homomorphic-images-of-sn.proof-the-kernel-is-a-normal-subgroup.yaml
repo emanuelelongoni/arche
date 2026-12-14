@@ -78,6 +78,9 @@ requires:
 - atom: grp.permutations.sign
   capability: apply
   reason: The sign is a homomorphism to the group of order 2 and a transposition is odd; following the sign by -1 to t gives the homomorphisms of kind (b).
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Step 5 uses part 2 to identify each injective homomorphism’s domain with its image.
 techniques:
 - atom: tech.list-the-possible-kernels
   citation: The kernel of a homomorphism out of $S_n$ or $A_n$ is a normal subgroup, and for $n \ge 5$ the lists of normal subgroups have three and two members; each is examined in turn ([[tech.list-the-possible-kernels]]).
@@ -107,12 +110,14 @@ steps:
   after:
   - kernel-an
 - id: images
+  inputs:
+  - an injective homomorphism is an isomorphism onto its image
   output: up to isomorphism the images of A_n are A_n and 1, and those of S_n are S_n, a group of order 2 and 1
   after:
   - out-of-an
   - each-occurs
 prerequisite_assessment:
-  assessor: Fable
+  assessor: Astra
 lean:
   path: lean/Arche/Lessons/Permutations/HomomorphicImages.lean
   declaration: Arche.Lessons.Permutations.HomomorphicImages.kernelIsNormalSubgroup

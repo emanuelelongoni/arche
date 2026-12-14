@@ -3,7 +3,7 @@ kind: solution
 cluster: cosets
 status: draft
 body: |-
-  (a) For every $k \ge 0$, $a^k x a^{-k} = x^{t^k}$, by induction on $k$: the case $k = 0$ is $x = x^1$, and if it holds for $k$ then $a^{k+1} x a^{-(k+1)} = a x^{t^k} a^{-1} = (a x a^{-1})^{t^k} = (x^t)^{t^k} = x^{t^{k+1}}$, by part 3 of [[grp.cosets.conjugation-preserves-structure]] and the laws of exponents. Take $k = m$: since $a^m = e$, the left side is $x$. So $x = x^{t^m}$, that is $x^{t^m - 1} = e$, and the order $n$ of $x$ divides $t^m - 1$ ([[grp.foundations.order-of-element]]).
+  (a) For every $k \ge 0$, $a^k x a^{-k} = x^{t^k}$, by induction on $k$: the case $k = 0$ is $x = x^1$, and if it holds for $k$ then $a^{k+1} x a^{-(k+1)} = a x^{t^k} a^{-1} = (a x a^{-1})^{t^k} = (x^t)^{t^k} = x^{t^{k+1}}$, by part 3 of [[grp.cosets.conjugation-preserves-structure]] and the laws of exponents. Take $k = m$: since $a^m = e$, the left side is $x$. So $x = x^{t^m}$, that is $x^{t^m - 1} = e$, and the order $n$ of $x$ divides $t^m - 1$ ([[grp.foundations.exponent-divisibility-criterion]]).
 
   (b) Part (a) would give $2^3 \equiv 1 \pmod 5$, but $2^3 = 8 \equiv 3 \pmod 5$.
 
@@ -16,7 +16,7 @@ solves: x.grp.cosets.conjugation.16
 techniques: []
 references:
 - grp.cosets.conjugation-preserves-structure
-- grp.foundations.order-of-element
+- grp.foundations.exponent-divisibility-criterion
 - grp.homs.aut-of-cyclic
 - grp.products.semidirect-product
 - grp.zoo.c7-c3
@@ -35,5 +35,8 @@ requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
   reason: (x^t)^m = x^{tm}.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since x has order n, x^(t^m-1) = e implies that n divides t^m-1.
 prerequisite_assessment:
-  assessor: Fable
+  assessor: Astra

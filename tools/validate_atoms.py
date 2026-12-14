@@ -1,5 +1,6 @@
 """Validate the public atom catalogue, migration crosswalk and unresolved citation ledger."""
 import argparse
+import hashlib
 import json
 import re
 from collections import Counter, defaultdict
@@ -55,6 +56,20 @@ def replay_atoms(path):
     record = read_json(path)
     if "atoms" not in record:
         raise ValueError(f"{path.relative_to(LIB).as_posix()}: replay record without atoms")
+    label = path.relative_to(LIB).as_posix()
+    if not isinstance(record["atoms"], list) or not record["atoms"] or not all(
+            isinstance(atom, str) and atom for atom in record["atoms"]):
+        raise ValueError(f"{label}: expected a nonempty list of atom IDs")
+    if record.get("executed") is not True or any(
+            type(record.get(k)) is not int or record[k] != 0 for k in ("exit", "failures")):
+        raise ValueError(f"{label}: no successful replay recorded")
+    if not isinstance(record.get("path"), str):
+        raise ValueError(f"{label}: missing replay script path")
+    script = LIB.parent / record["path"]
+    if script.parent != path.parent or not script.is_file():
+        raise ValueError(f"{label}: missing replay script in {path.parent.name}")
+    if hashlib.sha256(script.read_bytes()).hexdigest() != record.get("sha256"):
+        raise ValueError(f"{label}: replay script checksum differs from the recorded run")
     return record["atoms"]
 
 
@@ -84,7 +99,7 @@ LEDGER_STATES = ("resolved", "planned", "not-a-target", "split-source", "source-
                  "source-reference-only")
 
 
-def audit_units(catalog, crosswalk):
+def audit_units(catalog, crosswalk, source_clusters):
     """Check the outcomes recorded for source units the computer algebra audit left unchecked.
 
     Returns, per cluster, the number the audit left unchecked, the number still without
@@ -96,8 +111,10 @@ def audit_units(catalog, crosswalk):
     for cluster, unchecked in ledger["unchecked"].items():
         counts[cluster]["unchecked"] = counts[cluster]["open"] = unchecked
     for unit, record in ledger["units"].items():
-        if set(record["atoms"]) != set(crosswalk.get(unit, ())):
+        if unit not in crosswalk or set(record["atoms"]) != set(crosswalk[unit]):
             raise ValueError(f"{unit}: the audit ledger and the crosswalk name different atoms")
+        if unit in source_clusters and record["cluster"] != source_clusters[unit]:
+            raise ValueError(f"{unit}: audit unit belongs to {source_clusters[unit]}")
         row = counts[record["cluster"]]
         row["open"] -= 1
         for key, entry in record["atoms"].items():
@@ -223,6 +240,7 @@ def check(emit_lean_checks=False, report=False):
     # edge above or below still resolves exclusively through the live atom catalogue.
     documents = {}
     markers = set()
+    source_clusters = {}
     for path in (LIB / "migration/lessons").rglob("*.json"):
         record = read_json(path)
         doc_id = record["frontmatter"]["id"]
@@ -230,6 +248,10 @@ def check(emit_lean_checks=False, report=False):
             raise ValueError(f"{path}: ambiguous source document ID {doc_id}")
         documents[doc_id] = path.relative_to(LIB).as_posix()
         markers.update(record["units"])
+        # An atom can move to another cluster. The audit counts its source lesson.
+        lesson = path.relative_to(LIB / "migration/lessons")
+        if len(lesson.parts) > 1:
+            source_clusters.update(dict.fromkeys(record["units"], lesson.parent.name))
 
     status = read_json(LIB / "migration/target-status.json")
     for doc_id, target in status.items():
@@ -373,7 +395,7 @@ def check(emit_lean_checks=False, report=False):
     for key, ids in crosswalk.items():
         if not ids or any(i not in catalog for i in ids):
             raise ValueError(f"{key}: invalid crosswalk")
-    audit = audit_units(catalog, crosswalk)
+    audit = audit_units(catalog, crosswalk, source_clusters)
     inventories = {path.stem: read_json(path)["inventory"] for path in (LIB / "clusters").glob("*.json")}
     actual = defaultdict(Counter)
     for atom in catalog.values():

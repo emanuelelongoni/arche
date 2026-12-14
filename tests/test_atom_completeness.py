@@ -96,7 +96,9 @@ def replay_record(**changes):
 
 
 @pytest.mark.parametrize("change", [{"executed": False}, {"exit": 1}, {"failures": 1},
-                                    {"sha256": "stale"}, {"path": "library/evidence/replays/missing.py"}])
+                                    {"sha256": "stale"}, {"path": "library/evidence/replays/missing.py"},
+                                    {"exit": False}, {"failures": False}, {"path": None},
+                                    {"atoms": "test.proposition"}])
 def test_unsuccessful_or_stale_replay_cannot_supply_evidence(archive, change):
     path, atom = archive
     write(path, dict(atom, **evidence("replayed")))
@@ -366,6 +368,21 @@ def test_partial_certificate_does_not_certify(archive, tmp_path, monkeypatch, ca
 def audit_ledger(outcome, unit="test.unit", unchecked=3):
     return {"unchecked": {"test": unchecked},
             "units": {unit: {"cluster": "test", "atoms": {"test.proposition": outcome}}}}
+
+
+def test_audit_counts_the_source_lesson_even_after_an_atom_moves(archive):
+    write_json("migration/lessons/groups/original/source.json",
+               {"frontmatter": {"id": "lesson.original"}, "units": ["test.unit"]})
+    write_json("migration/crosswalk.json", {"test.unit": ["test.proposition"]})
+    ledger = audit_ledger({"outcome": "not-machine-checkable", "assessor": "Astra",
+                           "reason": "A definition."})
+    ledger["unchecked"]["original"] = 1
+    write_json("evidence/audit-units.json", ledger)
+    with pytest.raises(ValueError, match="test.unit: audit unit belongs to original"):
+        validate_atoms.check()
+    ledger["units"]["test.unit"]["cluster"] = "original"
+    write_json("evidence/audit-units.json", ledger)
+    validate_atoms.check()
 
 
 def test_audit_unit_outcome_must_match_the_atoms(archive):

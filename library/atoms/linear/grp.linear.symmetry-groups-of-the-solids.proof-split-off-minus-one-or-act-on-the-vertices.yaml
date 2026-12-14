@@ -67,6 +67,9 @@ steps:
   - cube
   - tetrahedron
 requires:
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The orientation-preserving symmetries form a normal subgroup as the kernel of the determinant restricted to the symmetry group.
 - atom: grp.linear.rotation-groups-of-the-solids
   capability: apply
   reason: Parts 2 and 3 give the rotation groups of the cube and the octahedron, and of the icosahedron and the dodecahedron, with their orders and isomorphism types.

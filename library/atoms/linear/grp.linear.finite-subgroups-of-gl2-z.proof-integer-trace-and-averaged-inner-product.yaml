@@ -89,6 +89,9 @@ steps:
   - classify
   - trace
 requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The change of basis is invertible because its determinant is nonzero. Multiplicativity preserves the determinant under conjugation.
 - atom: grp.linear.orthogonal-group
   capability: apply
   reason: After the change of basis the group consists of matrices A with AᵀA = I, and its elements of determinant 1 form its intersection with SO(2).

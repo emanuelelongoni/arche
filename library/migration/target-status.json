@@ -1500,12 +1500,15 @@
     ]
   },
   "grp.nilpotent.false-maximal-abelian-normal-self-centralising-in-solvable": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.nilpotent.yaml",
     "description": "a maximal abelian normal subgroup of a finite solvable group contains its centraliser",
     "successors": [
       "grp.nilpotent.false-maximal-abelian-normal-self-centralising-in-any-group.witness"
+    ],
+    "residual": [
+      "Record the claim restricted to finite solvable groups and link its own witness. The existing witness includes SL₂(F₃), but refutes a claim about arbitrary groups."
     ]
   },
   "grp.nilpotent.fitting-of-frattini-free": {
@@ -5919,7 +5922,7 @@
     ]
   },
   "grp.pgroups.false-order-statistics-determine-order-16": {
-    "state": "resolved",
+    "state": "planned",
     "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.pgroups.yaml",
     "description": "groups of order 16 with the same number of elements of each order are isomorphic",
@@ -5928,6 +5931,9 @@
       "grp.classification.false-order-statistics-complete.witness",
       "grp.abelian.false-order-statistics-determine-nonabelian",
       "grp.pgroups.order-16-invariants"
+    ],
+    "residual": [
+      "Record the claim restricted to order 16 and link a witness of that order. The general claims about order statistics do not have this restriction."
     ]
   },
   "grp.pgroups.false-centre-of-order-2-dihedral": {

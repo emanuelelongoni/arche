@@ -990,6 +990,24 @@ theorem order16WithoutElementOfOrder8 [Finite G] (size : Nat.card G = 16)
     (nc : ¬ IsMulCommutative G) (no8 : ∀ x : G, orderOf x ≠ 8) : Conclusion G :=
   actOnAbelianSubgroup size nc no8
 
+/-- The order criterion in the statement applies also to abelian groups. -/
+theorem classificationAndFourthPowers [Finite G] (size : Nat.card G = 16) :
+    (¬ IsMulCommutative G → (∀ x : G, orderOf x ≠ 8) → Conclusion G) ∧
+    ((∀ x : G, orderOf x ≠ 8 ∧ orderOf x ≠ 16) ↔ ∀ x : G, x^4 = 1) := by
+  refine ⟨order16WithoutElementOfOrder8 size, ?_, ?_⟩
+  · intro h x
+    have d := orderOf_dvd_natCard x
+    rw [size] at d
+    have small : ∀ k : ℕ, k ∣ 16 → k ≠ 8 → k ≠ 16 → k ∣ 4 := by
+      intro k hk
+      have := Nat.le_of_dvd (by decide : 0 < 16) hk
+      interval_cases k <;> norm_num at *
+    exact orderOf_dvd_iff_pow_eq_one.mp (small _ d (h x).1 (h x).2)
+  · intro h x
+    have := Nat.le_of_dvd (by decide : 0 < 4) (orderOf_dvd_iff_pow_eq_one.mpr (h x))
+    omega
+
+#print axioms classificationAndFourthPowers
 #print axioms actOnAbelianSubgroup
 #print axioms order16WithoutElementOfOrder8
 

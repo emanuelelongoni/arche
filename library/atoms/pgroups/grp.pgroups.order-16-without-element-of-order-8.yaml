@@ -9,26 +9,29 @@ body: |-
 
   in the models (b) to (e) of [[grp.pgroups.order-16-invariants]]. Conversely, each of these five is a non-abelian group of order $16$ with no element of order $8$.
 
-  A group of order $16$ has no element of order $8$ and none of order $16$ exactly when $g^4 = e$ for all $g$, since the order of an element divides $16$ ([[grp.cosets.lagrange]]). The non-abelian groups of order $16$ that do have an element of order $8$ are the four of [[grp.pgroups.cyclic-maximal-subgroup]]; the two results together are assembled in [[grp.pgroups.order-16-list]].
+  A group of order $16$ has no element of order $8$ and none of order $16$ exactly when $g^4 = e$ for all $g$, since the order of an element divides $16$ ([[grp.cosets.order-of-element-divides]]). The non-abelian groups of order $16$ that do have an element of order $8$ are the four of [[grp.pgroups.cyclic-maximal-subgroup]]; the two results together are assembled in [[grp.pgroups.order-16-list]].
 source:
   path: library/migration/source/blueprint/grp.pgroups.yaml
   first: 660
   last: 660
 references:
-- grp.cosets.lagrange
+- grp.cosets.order-of-element-divides
 - grp.pgroups.cyclic-maximal-subgroup
 - grp.pgroups.order-16-invariants
 - grp.pgroups.order-16-list
 requires:
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The fourth-power criterion uses that every element order divides sixteen.
 - atom: grp.pgroups.order-16-invariants
   capability: read
   reason: Defines the five models by their product rules.
 prerequisite_assessment:
-  assessor: Fable
+  assessor: Astra
 evidence_assessment:
   value: certified
   assessor: Astra
 lean:
   path: lean/Arche/Lessons/PGroups/Order16WithoutElementOfOrder8.lean
-  declaration: Arche.Lessons.PGroups.Order16WithoutElementOfOrder8.order16WithoutElementOfOrder8
-  scope: For a finite group G with Nat.card G = 16 that is not commutative and has no element of order 8, proves that exactly one of the model labels of exponent 4 admits a group isomorphism with G; the lemma fiveLabels shows that these labels are the five models (b) to (e) of Order16Models.lean. Also proves the converse, that each of the five models has 16 elements, is not commutative and has no element of order 8. No hypothesis on subgroups or actions is assumed. The remark on the groups with an element of order 8 is outside this declaration.
+  declaration: Arche.Lessons.PGroups.Order16WithoutElementOfOrder8.classificationAndFourthPowers
+  scope: For a finite group G with Nat.card G = 16 that is not commutative and has no element of order 8, proves that exactly one of the model labels of exponent 4 admits a group isomorphism with G; the lemma fiveLabels shows that these labels are the five models (b) to (e) of Order16Models.lean. Also proves the converse, that each of the five models has 16 elements, is not commutative and has no element of order 8. No hypothesis on subgroups or actions is assumed. For every group of order 16 the declaration also proves the fourth-power criterion. The separate list of groups containing an element of order eight belongs to the cited classification.

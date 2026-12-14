@@ -106,6 +106,9 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.rewrite-to-a-normal-form
 requires:
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: The squares form a subgroup of the centre, so this subgroup is normal and the quotient in Step 4 is defined.
 - atom: grp.homs.inverse-of-isomorphism
   capability: apply
   reason: The reverse inequality for the least size of a generating set applies the same argument to the inverse isomorphism.

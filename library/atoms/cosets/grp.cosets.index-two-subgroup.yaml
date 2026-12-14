@@ -14,6 +14,9 @@ references:
 - grp.cosets.index
 - grp.cosets.lagrange
 requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Part 2 converts index two into the half-order test for a finite group.
 - atom: grp.cosets.index
   capability: read
   reason: The definition is that the index equals 2.

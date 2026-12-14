@@ -17,6 +17,12 @@ references:
 - grp.cosets.index-two-contains-squares
 - grp.permutations.a4-no-subgroup-of-order-6
 requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: An index-two subgroup of the group of order 12 would have six elements.
+- atom: grp.classification.order-up-to-15
+  capability: apply
+  reason: The list makes the check of groups of smaller even order exhaustive.
 - atom: grp.zoo.a4
   capability: read
   reason: 'Uses A_4 as the twelve even permutations of four points: the identity, three double transpositions

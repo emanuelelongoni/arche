@@ -147,10 +147,13 @@ test('compare the two certificates against the same target and distinguish the c
   await absent(page, 'byColumns')
 })
 
+const fixingTable = /fixing table.*row.*move.*column.*counter/is
+
 test('division and integer recovery have separate answers even without a prior example', async t => {
   const page = await open(t, '#projection', { omit: true })
   await follow(page, /change.*field/i)
   assert.match(await read(page), /swaps?.*first two.*2, 3 and 5.*0 ≤ N ≤ 4/is)
+  assert.match(await read(page), fixingTable)
   await box(page, /field notes/i).fill('Does nonzero order suffice?')
   await absent(page, 'invertible')
   await page.getByText(/hint.*two tests/i).press('Enter')
@@ -257,6 +260,34 @@ test('without script, follow the basis link and back, and open every local resou
       const file = new URL(link, page.url())
       assert.equal(file.protocol, 'file:')
       assert.ok((await readFile(file)).length, link)
+    }
+  }
+})
+
+test('every direct entry offers a named return and retains its own writing', async t => {
+  const page = await open(t)
+  const base = page.url()
+  for (const [anchor, visit, label] of [
+    ['basis', /read proof C/i, /return to your basis argument/i],
+    ['table', /try a projection/i, /return to your table attempt/i],
+    ['projection', /change the field/i, /return to your projection argument/i],
+    ['compare', /practise on the sign line/i, /return to your comparison/i],
+    ['fields', /read proof C/i, /return to your field notes/i],
+    ['matrix', /change the field/i, /return to your prediction/i],
+    ['line', /compare the proofs/i, /return to your sign line argument/i],
+    ['start', /start with the fixing table/i, /return to the choice of starts/i]
+  ]) {
+    await page.goto('about:blank')
+    await page.goto(base + '#' + anchor)
+    if (anchor === 'fields') assert.match(await read(page), fixingTable)
+    const attempt = page.getByRole('article').getByRole('textbox')
+    if (anchor !== 'start') await attempt.fill('Draft at ' + anchor)
+    await follow(page, visit)
+    assert.doesNotMatch(await read(page), /undefined/i, anchor)
+    await follow(page, label)
+    if (anchor !== 'start') {
+      await focused(attempt)
+      assert.equal(await attempt.inputValue(), 'Draft at ' + anchor)
     }
   }
 })

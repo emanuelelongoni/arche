@@ -5,7 +5,8 @@
   const returns = document.getElementById('returns')
   const labels = {
     start: 'the choice of starts', table: 'your table attempt', projection: 'your projection argument',
-    lists: 'the two lists in Proof C', fields: 'your field notes', compare: 'your comparison',
+    lists: 'the two lists in Proof C', basis: 'your basis argument',
+    fields: 'your field notes', compare: 'your comparison',
     matrix: 'your prediction', line: 'your sign line argument'
   }
   // Keep the nested evidence controls too, before reader.js detaches spoilers.

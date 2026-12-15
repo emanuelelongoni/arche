@@ -33,3 +33,17 @@ def test_follow_the_adjunction_definition_to_both_changes_and_original_practice(
     parts = report["detail"]["passage_maps"]["B.p090-093.adjunction"]["parts"]
     for part in ["assembly", "display"]:
         assert parts[part]["solutions"] == [f"x.top.exponential.{part}.solution"]
+
+
+def test_public_import_report_keeps_the_identity_and_specialised_top_proofs_separate():
+    for unit, names in [
+        ("B.p098-101", ["identity"]),
+        ("B.p090-093", ["trips", "left", "right", "natural"]),
+    ]:
+        result = run_tool("work.py", "coverage", "--edition", "B", "--unit", unit)
+        assert result.returncode == 0, result.stderr + result.stdout
+        checks = json.loads(result.stdout)["formal"]["checks"]
+        for name in names:
+            proof = checks[f"top.exponential.{name}.proof"]
+            assert proof["status"] == "scope-limited"
+            assert proof["test"] == "tests/functions.lean"

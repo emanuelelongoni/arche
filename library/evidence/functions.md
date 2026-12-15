@@ -159,7 +159,18 @@ lake env lean --stdin < ../tests/evaluation.lean
 lake env lean --stdin < ../build/atom-declarations.lean
 ```
 
-The public tests guard the printed axiom sets against changes from
+The [criterion import](../../commission/coverage/B.p098-101.identity.json)
+and [four specialised imports](../../commission/coverage/B.p090-093.adjunction.json)
+index the five proof atoms at `20bf30fa`. The pointwise witness
+and both solutions are checked by the same import tests and remain
+outside that count. These reports fingerprint each proof, target,
+certificate, test and Lake pins. A change to a prerequisite module
+or the assembled prose requires a fresh check even if those narrow
+fingerprints survive. The local run reused an isolated copy of the
+pinned dependency cache. It built the project and the two TauCeti
+targets and ran all three public import tests. Source resolution
+matched both editions by digest. The public tests guard the
+printed axiom sets against changes from
 `propext`, `Classical.choice` and `Quot.sound`. The proofs use the
 pinned project including TauCeti. No finite replay is offered for
 arbitrary spaces or the real examples. The earlier finite rehearsal

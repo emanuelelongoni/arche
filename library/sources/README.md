@@ -77,3 +77,10 @@ Try `python3 tools/source.py B.p083-086.pushout` for the whole record, or
 `python3 tools/work.py coverage --edition B --unit B.p079-082` to see
 `passage_maps` and both original exercises. Neither changes the numbered
 start count or claims completion of the block.
+
+For the continuation, try
+`python3 tools/work.py coverage --edition B --passage B.p083-086`.
+The row’s `backlinks` name the owning passage and the map carrying the
+printed occurrences on 83 and 86. The link leaves the block’s own
+survey open. Only the owner contributes the map’s atoms, problems and
+proofs to the totals.

@@ -182,13 +182,26 @@ def edition_rows(inventory, units, rows, result, args):
     edition = inventory["editions"][args.edition]
     informal = []
     passage_maps = []
+    blocks = {k: v for k, v in units.items() if v["kind"] == "passage"}
     for _, record in sources(LIB):
         unit = record["unit"]
         passage = record["passage"]
-        if unit not in units and passage not in units:
-            continue
         prompt = record["occurrences"][unit]
-        block = units[passage]
+        # An occurrence may continue beyond its owner's four-page block.
+        # Link from every affected block, including a filtered view of just that
+        # block. Only the owner contributes successors, practice or proof counts.
+        backlinks = {}
+        if prompt["role"] == "passage" and passage.startswith(args.edition + "."):
+            for key, occurrence in record["occurrences"].items():
+                if "pdf" not in occurrence:
+                    continue
+                first, last = occurrence["pdf"]
+                for other, block in blocks.items():
+                    if other != passage and first <= block["through"] and last >= block["page"]:
+                        backlinks.setdefault(other, []).append(key)
+        if unit not in units and passage not in units and not backlinks:
+            continue
+        block = inventory["units"][passage]
         numbered = unit in units
         if numbered:
             start = units[unit]
@@ -202,6 +215,10 @@ def edition_rows(inventory, units, rows, result, args):
                 or any(record["edition"][k] != edition[k] for k in ("sha256", "pages"))):
             raise ValueError(f"{unit}: map differs from commissioned heading")
 
+        for other, names in backlinks.items():
+            rows[other].setdefault("backlinks", {})[unit] = dict(owner=passage, occurrences=names)
+        if passage not in units:
+            continue
         rows[passage]["source"] = "partial"
         expected.update(record["successors"].values())
         detail = exercise_detail(record, atoms, result["formal"], result["review"]["readings"])

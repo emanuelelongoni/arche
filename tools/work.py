@@ -62,10 +62,25 @@ def main():
         sub.add_argument("--limit", default=5, type=int)
         sub.add_argument("--unit", action="append", default=[], help="focus on this unit (repeatable)")
         sub.add_argument("--all", action="store_true", help="include every state")
+    coverage = commands.add_parser("coverage", help="compare source maps and current work")
+    coverage.add_argument("journal", type=Path, nargs="?")
+    coverage.add_argument("--sources", default="", help="accessible edition codes, e.g. ABR")
+    scope = coverage.add_mutually_exclusive_group(required=True)
+    scope.add_argument("--edition", help="commissioned edition code, e.g. F")
+    scope.add_argument("--cluster", help="legacy return cluster, e.g. actions")
+    coverage.add_argument("--passage", help="only starts in this passage range")
+    coverage.add_argument("--unit", dest="focus", help="inspect one row, preserving the list")
+    coverage.add_argument("--part", help="inspect one part of that row")
+    coverage.add_argument("--summary", action="store_true", help="omit the list of units")
     args = parser.parse_args()
     try:
         report = inventory()
-        if args.command == "replay":
+        if args.command == "coverage":
+            from work_coverage import coverage_report, selection
+            units = selection(report, args)
+            focus = argparse.Namespace(**vars(args), unit=list(units), all=True, limit=5)
+            report = coverage_report(report, units, replay(report["units"], focus), args)
+        elif args.command == "replay":
             report = replay(report["units"], args)
         elif args.command == "record":
             # Use a separate lock inode so atomic journal replacement cannot release it.

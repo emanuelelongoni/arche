@@ -1,0 +1,55 @@
+{
+  "guide": "library/evidence/finite-towers.md",
+  "parts": {
+    "field": {
+      "step": {
+        "argument": "fld.finite.union-field.proof",
+        "id": "together",
+        "remaining": "Check exactly where divisibility puts the two elements in a common stage. Compare the argument with both printed occurrences."
+      },
+      "matches": {
+        "F.x11.19": "The field part of the task asks for closure of the union. Strict growth is unused.",
+        "F.x11.19.answer": "Only the common-stage argument in the answer is matched. The comparison by size belongs to a different step."
+      },
+      "match_sha256": "319e9d444c959fcbd85a8e36c18b9383f7f846d3490d8fb40d1ccca575d05c6f"
+    },
+    "closure": {
+      "status": "disputed",
+      "step": {
+        "argument": "fld.finite.directed-exhaustion.witness",
+        "id": "generator",
+        "requires": "fld.finite.quoted-primitive",
+        "remaining": "Size alone does not give divisibility. Check the missing cubic against strict growth and directedness. Supply the teaching proof of the quoted primitive element theorem used by fld.finite.generator.proof. The draft witness already uses that theorem from Mathlib."
+      }
+    }
+  },
+  "imports": {
+    "fld.finite.union-field.proof": {
+      "revision": "f2df63e502ffff18f2ca35a1c57048449c36f16f",
+      "test": "tests/finite_towers.lean",
+      "result": "passed",
+      "declaration": "Arche.FiniteTowers.unionField",
+      "sha256": "05171d9f733f80a5f2bcae178b017cf97f585cbc74454e2515c5bdeeb6dc76b4",
+      "evidence": "https://github.com/emanuelelongoni/arche/pull/271",
+      "scope": "Pinned public import at the recorded revision. The test checks the intermediate field with exactly the stated membership under directedness. No proof-route review or later build inferred."
+    }
+  },
+  "readings": {
+    "x.fld.finite.directed-union.field": {
+      "revision": "c19d10d7c068e19ba57f859f636ea8829620704b",
+      "integration": "e66d5a7bcb1911c0a65c3917bc0e44484bb1b1c8",
+      "role": "independent",
+      "evidence": "https://github.com/emanuelelongoni/arche/pull/271",
+      "scope": "Recheck of explicit directedness in the standalone task.",
+      "sha256": "bc074f839bde330d89dcd52d65b1b1d97bcdf0ddabac05c4d876e1f19e6f7a28"
+    },
+    "fld.finite.fixed-field": {
+      "revision": "c19d10d7c068e19ba57f859f636ea8829620704b",
+      "integration": "e66d5a7bcb1911c0a65c3917bc0e44484bb1b1c8",
+      "role": "independent",
+      "evidence": "https://github.com/emanuelelongoni/arche/pull/271",
+      "scope": "Recheck of both implications of the fixed-point criterion.",
+      "sha256": "a7498432cfdaba31a4be0c16c9b61247341a59ad08ff16fa9c03030aff880664"
+    }
+  }
+}

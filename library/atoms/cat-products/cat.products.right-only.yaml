@@ -1,0 +1,20 @@
+id: cat.products.right-only
+kind: example
+cluster: cat-products
+status: draft
+body: |-
+  For a cue asking for the right lamp alone, first require the left
+  lamp to be off. This leaves North and East. North leaves the right lamp
+  off too, while East lights it. Thus the cue singles out East.
+source:
+  path: library/study/pair-codes.html
+references: []
+requires:
+- atom: cat.products.dial
+  capability: apply
+  reason: Check the left column first and the right column only for the surviving stops.
+object: cat.products.dial
+lean:
+  declaration: Arche.PairCodes.rightOnly
+  path: lean/Arche/Lessons/Category/PairCodes.lean
+  scope: The two surviving rows after the first test and the unique row after the second.

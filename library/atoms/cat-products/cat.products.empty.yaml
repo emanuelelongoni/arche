@@ -1,0 +1,16 @@
+id: cat.products.empty
+kind: definition
+cluster: cat-products
+status: draft
+body: |-
+  An empty or nullary product in a category is an object T with
+  no projections. For each object S and the empty family of instructions
+  there must be exactly one arrow S → T satisfying every projection equation.
+  A terminal object T is one receiving exactly one arrow from each S.
+source:
+  path: library/study/pair-codes.html
+references: []
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The test asks for an arrow from every source and compares parallel arrows.

@@ -1,0 +1,31 @@
+id: cat.products.readings.solution
+kind: solution
+cluster: cat-products
+status: draft
+body: |-
+  **Idea.** Give both arrows a single request to satisfy.
+  Set a = p₁ ∘ u and b = p₂ ∘ u. The arrow u satisfies the two equations
+  by construction. The first hypothesis gives p₁ ∘ v = a and the second
+  gives p₂ ∘ v = b. Thus v also satisfies them. By uniqueness at S we get u = v.
+source:
+  path: library/sources/S.p132-135.q01.json
+  part: solution
+references: [S.p132-135.q01.answer]
+requires:
+- atom: cat.products.binary
+  capability: apply
+  reason: The last step uses uniqueness for the two composites chosen from u.
+solves: cat.products.readings
+steps:
+- id: request
+  output: u solves its own pair of instructions.
+- id: rival
+  after: [request]
+  output: The two hypotheses give v the same readings.
+- id: unique
+  after: [request, rival]
+  output: The mediating arrows are equal.
+lean:
+  declaration: Arche.PairCodes.sameReadings
+  path: lean/Arche/Lessons/Category/PairCodes.lean
+  scope: Both projection equalities imply equality for any common source and any binary product.

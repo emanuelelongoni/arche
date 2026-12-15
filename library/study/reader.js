@@ -7,6 +7,8 @@ for (const disclosure of document.querySelectorAll('details')) {
     if (disclosure.open) disclosure.append(content)
     else content.remove()
   }
-  disclosure.addEventListener('toggle', sync)
+  // A queued toggle event can arrive after the next Find, reopening a
+  // just-closed answer. Sync as soon as the open attribute changes.
+  new MutationObserver(sync).observe(disclosure, { attributeFilter: ['open'] })
   sync()
 }

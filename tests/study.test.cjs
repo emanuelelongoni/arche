@@ -123,3 +123,20 @@ test('both routes lead to the draft proof, a step map and actual sources', async
     assert.doesNotMatch(await read(), /orbitPairing|injective|surjective/i)
   }
 })
+
+test('closing a worked answer immediately hides it from Find across study routes', async t => {
+  const page = await openQuestion(t)
+  for (const [route, button, term] of [
+    ['orbit-stabiliser', /show solution/i, 'injective'],
+    ['pair-codes', /check the wiring/i, 'North and East both give'],
+    ['two-point-action', /worked solution/i, 'permutation'],
+    ['unique-left-identity', /independent solution/i, 'd = b − be'],
+  ]) {
+    await page.goto(new URL(route + '.html', entry).href)
+    const toggle = page.getByText(button)
+    await toggle.press('Enter')
+    await page.getByText(term).first().waitFor()
+    await toggle.press('Enter')
+    assert.equal(await page.evaluate(text => window.find(text), term), false, route)
+  }
+})

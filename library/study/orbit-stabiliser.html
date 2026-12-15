@@ -6,6 +6,30 @@
   <title>Who else gets there? · Orbit–stabiliser · Archē</title>
   <link rel="stylesheet" href="reader.css">
   <script defer src="reader.js"></script>
+  <script defer src="orbit-attempt.js"></script>
+  <style>
+    .bookmark {
+      border: 1px solid var(--line); padding: 1rem; border-radius: .5rem;
+      background: #edf2eb; margin-block: .6rem 1.2rem;
+    }
+    button, select {
+      font: 600 .95rem/1.45 system-ui, sans-serif; color: var(--green); background: var(--paper);
+      padding: .6rem .8rem; border: 1px solid var(--green); border-radius: .4rem; cursor: pointer;
+    }
+    select { display: block; width: 100%; margin-top: .35rem; font-weight: 400; color: var(--ink) }
+    .bookmark label { display: block }
+    .choices { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)) }
+    .choices > div { min-width: 0 }
+    .bookmark .note { margin-bottom: 0 }
+    .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem }
+    .save { background: var(--green); color: white }
+    .public { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; margin-block: 1rem }
+    #history { margin-top: .75rem }
+    main:not(:has(#lamp[open])) .with-lamp { display: none }
+    @media print {
+      #bookmark, #pause, #attempt, [for="attempt"], #privacy, #return-goal, .public { display: none }
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -14,8 +38,8 @@
   </header>
   <main>
     <div class="meta">Orbit–stabiliser <span>Draft</span></div>
-    <h1>Who else gets there?</h1>
-    <p class="lead">You’ve found one move, <var>h</var>, that takes <var>x</var> to <var>y</var>.
+    <h1 data-public>Who else gets there?</h1>
+    <p data-public class="lead">You’ve found one move, <var>h</var>, that takes <var>x</var> to <var>y</var>.
       How could you find <em>every</em> move that does the same job?</p>
 
     <svg viewBox="0 0 360 128" role="img" aria-label="Two arrows from x to y. The move h is known. Which other moves g could take the same trip?">
@@ -28,7 +52,7 @@
       <text x="180" y="16">h</text><text x="180" y="126">g ?</text>
     </svg>
 
-    <p>Let a group <var>G</var> act on a set <var>X</var> on the left. Fix <var>x</var> in <var>X</var>
+    <p data-public>Let a group <var>G</var> act on a set <var>X</var> on the left. Fix <var>x</var> in <var>X</var>
       and <var>h</var> in <var>G</var>. Write <var>y</var> = <var>h</var> · <var>x</var>.
       Allow <var>y</var> to be <var>x</var> itself.
       The <em>orbit</em> <var>G</var> · <var>x</var> consists of all the points we can reach from <var>x</var>.
@@ -40,37 +64,85 @@
       <label><input type="radio" name="cosets" value="known"> I know left cosets</label>
     </fieldset>
     <p class="note">Readiness is unassessed. Both paths assume groups, subgroups, maps and the laws of a left action.</p>
-    <p class="guided">A left coset <var>gH</var> is the set of all products <var>gk</var> with <var>k</var> in <var>H</var>.
-      We call <var>g</var> a representative. You’ll need to tell when two names describe the same set.
+    <p class="guided"><span data-public>A left coset <var>gH</var> is the set of all products <var>gk</var> with <var>k</var> in <var>H</var>.
+      We call <var>g</var> a representative.</span> You’ll need to tell when two names describe the same set.
       The detour below shows you how.</p>
     <p class="short">We write <var>gH</var> for the left coset with representative <var>g</var> and
       <var>G/H</var> for the set of left cosets. Use the coset equality criterion when you compare two representatives.</p>
 
     <section>
       <h2 id="question" tabindex="-1">Try it</h2>
-      <p>Describe all <var>g</var> in <var>G</var> for which <var>g</var> · <var>x</var> = <var>y</var>.
+      <p data-public>Describe all <var>g</var> in <var>G</var> for which <var>g</var> · <var>x</var> = <var>y</var>.
         Then pair the left cosets of <var>H</var> with the points of the orbit, one to one.
         Explain why your rule works even if someone changes the representative.</p>
       <label for="attempt">Your attempt</label>
       <textarea id="attempt" rows="3" autocomplete="off" spellcheck="false" aria-describedby="privacy"></textarea>
-      <p class="note" id="privacy">Private to this page. No grading or saving.</p>
+      <p class="note" id="privacy">Ungraded. Only saved when you ask.</p>
       <a class="guided" href="#cosets">Take a detour through cosets ↓</a>
-      <details>
+      <details class="guided" id="lamp">
+        <summary>Try a lamp</summary>
+        <p>A toggle has two instructions. Do nothing, or press once to switch the light.
+          Two presses count as doing nothing. Start in the dark.
+          With <var>x</var> = off, <var>h</var> = press and <var>y</var> = on,
+          which instructions fix <var>x</var>? Which take you to <var>y</var>?</p>
+      </details>
+      <div class="bookmark" id="bookmark" hidden>
+        <div class="choices">
+          <div>
+            <label for="goal">My open question</label>
+            <select id="goal">
+              <option value="moves">Which moves take x to y?</option>
+              <option value="representative">Can I rename a coset?</option>
+              <option value="pairing">How do I pair the two sets?</option>
+            </select>
+          </div>
+          <div>
+            <label for="report">Self-report (optional)</label>
+            <select id="report">
+              <option value="">No report</option>
+              <option value="unsure">Still unsure</option>
+              <option value="help">Finished with help</option>
+              <option value="alone">Finished on my own</option>
+            </select>
+          </div>
+        </div>
+        <p class="note" id="help-seen"></p>
+        <p class="note">Each save keeps a revision with your words, choices and help opened.
+          Anyone using this browser profile can resume it. Save again after edits.</p>
+        <div id="history" hidden>
+          <label for="revision">Revision to resume</label>
+          <select id="revision"></select>
+        </div>
+        <div class="controls">
+          <button class="save" id="save">Save attempt</button>
+          <button id="resume">Resume saved attempt</button>
+          <button id="discard">Discard all attempts</button>
+        </div>
+        <p class="note" role="status" id="notice"></p>
+      </div>
+      <div class="public">
+        <button id="export" hidden>Download the public question</button>
+        <noscript><a href="orbit-question.html">Open the public question</a></noscript>
+        <span class="note">Just the task, without your work or history.</span>
+      </div>
+      <details id="first">
         <summary>First hint</summary>
         <p>Suppose <var>g</var> gets you to <var>y</var>. You know one way home.
           Undo <var>h</var> after doing <var>g</var>. Where do you finish?</p>
       </details>
-      <details>
+      <details id="second">
         <summary>Second hint</summary>
         <p>Which subgroup contains <var>h</var>⁻¹<var>g</var>? Reverse the trip, too.
           If you begin by fixing <var>x</var> and then apply <var>h</var>, where do you land?</p>
       </details>
-      <details class="solution">
+      <details class="solution" id="solution">
         <summary>Show solution</summary>
         <div>
           <p><em>Idea.</em> Sort the moves by destination. If every pile is a whole coset,
             knowing the pile and knowing the destination amount to the same thing.</p>
 
+          <p class="with-lamp">For your lamp, there are just two choices. Doing nothing fixes off.
+            A press sends off to on. Which part of that observation could survive with many more moves?</p>
           <h3>1 · The transporter</h3>
           <p>Suppose <var>g</var> · <var>x</var> = <var>h</var> · <var>x</var>. Apply <var>h</var>⁻¹ to both sides.
             The left action law combines two moves into one, with the last move written first.</p>
@@ -131,6 +203,9 @@
                 <a href="../atoms/cosets/grp.cosets.coset-equality.proof-absorb-into-h.yaml">coset equality</a>.
                 In <a href="../../lean/Arche/Lessons/Cosets/Cosets.lean">Cosets.lean</a> see
                 <code>leftAbsorption</code>, <code>leftCosetEquality</code> and <code>leftCosetRepresentative</code>.</p>
+              <p class="with-lamp">For the <a href="../atoms/actions/grp.actions.two-point-action.yaml">toggle</a>,
+                see <code>toggle</code> in <a href="../../lean/Arche/Lessons/Actions/TwoPointAction.lean">TwoPointAction.lean</a>.
+                It checks the two choices, the idle move and the effect of pressing.</p>
               <p>These links show the source. Run the study checks to test this checkout. Independent review and owner acceptance remain open.
                 Prerequisites are unassessed beyond the assumptions listed here.</p>
             </div>
@@ -163,7 +238,17 @@
         <mo>=</mo><mi>a</mi><mo>(</mo><mi>k</mi><mi>H</mi><mo>)</mo><mo>=</mo><mi>a</mi><mi>H</mi>
       </math>
       <p>So any element of a coset can serve as its representative. We write <var>G/H</var> for the set of these left cosets.</p>
+      <p>Back in the action, take <var>a</var> = <var>h</var> and <var>b</var> = <var>g</var>.
+        The subgroup <var>H</var> consists of moves fixing <var>x</var>.
+        What would you need to check to use a different representative?</p>
+      <p class="with-lamp">For your lamp, <var>x</var> is off and <var>h</var> is one press.
+        You were trying to reach <var>y</var>, the light on.</p>
+      <p class="note" id="return-goal"></p>
       <a href="#question">↑ Return to your question</a>
+      <div id="pause" hidden>
+        <button id="save-detour">Save attempt at this detour</button>
+        <p class="note" role="status" id="detour-notice"></p>
+      </div>
     </section>
   </main>
 </body>

@@ -20,6 +20,19 @@ The first command rebuilds the 4,133 original units. Add `--all` for their keys 
 
 Omit a source code to leave that edition visible as `missing-source`. No source access is assumed. The stable key is assignment/unit/demand/route. Each initial survey names its first demand or the scope to inspect. Split a large survey before undertaking a proof. Use repeated `--unit` flags for a focused list, or `--all` for every state. The first four examples take priority, then open keys sort lexically. Set `--limit` to the number of offers needed.
 
+## Find the missing proof
+
+After trying the [finite tower problem](../library/study/finite-towers.html),
+follow the [coverage report](coverage/README.md) from Roman IV to an
+unfinished splitting-field argument. From the repository root run
+
+```sh
+python3 tools/work.py coverage --edition F --summary | python3 -m json.tool
+```
+
+This report reads the catalogue and uses the same optional journal as
+`replay`. It never records an event or changes an atom.
+
 ## Rehearse a handoff
 
 The [simulation](../tests/fixtures/work/simulation.jsonl) is isolated test data. All decisions, names, claims and evidence in it are fictional. It uses real unit keys.

@@ -1,0 +1,211 @@
+"""Navigate the public commission report without a private edition."""
+import json
+import shutil
+import subprocess
+import sys
+
+from conftest import REPO, run_tool
+
+
+def coverage(*args):
+    result = run_tool("work.py", "coverage", *args)
+    assert result.returncode == 0, result.stderr
+    return json.loads(result.stdout)
+
+
+RANGE = ("--edition", "F", "--passage", "F.p212-215", "--sources", "F")
+
+
+def test_find_printed_answers_without_counting_them_as_more_exercises():
+    edition = coverage("--edition", "F")
+    assert edition["source"]["starts"] == {"of": 151, "mapped": 3, "missing": 148}
+    assert edition["source"]["pages"] == 236
+    assert "F.x11.19.answer" not in edition["rows"]
+    region = coverage(*RANGE)
+    assert region["source"]["starts"] == {"of": 20, "mapped": 3, "missing": 17}
+    assert region["source"]["answers"] == {"of": 20, "with_printed_answer": 3}
+    assert region["allocation"]["states"] == {"of": 21, "open": 21}
+    assert region["rows"]["F.x11.19"]["assignment"] == "M047"
+    assert region["rows"]["F.x11.1"]["source"] == "missing"
+
+
+def test_follow_the_disputed_step_and_return_to_the_same_filtered_list():
+    exercise = coverage(*RANGE, "--unit", "F.x11.19")
+    parts = exercise["detail"]["parts"]
+    assert parts["closure"]["status"] == "disputed"
+    assert parts["field"]["occurrences"] == ["F.x11.19", "F.x11.19.answer"]
+    assert parts["repair"]["occurrences"] == ["arche.finite.cofinality"]
+    detail = coverage(*RANGE, "--unit", "F.x11.19", "--part", "closure")
+    assert detail["detail"]["problem"] == "x.fld.finite.directed-union.closure"
+    assert detail["detail"]["solutions"] == ["x.fld.finite.directed-union.closure.solution"]
+    step = detail["detail"]["step"]
+    assert step["argument"] == "fld.finite.directed-exhaustion.witness"
+    assert step["id"] == "generator"
+    assert step["requires"] == "fld.finite.quoted-primitive"
+    assert "primitive" in step["remaining"]
+    assert detail["rows"] == coverage(*detail["return_to"])["rows"]
+    assert "F.x11.1" in detail["rows"] and "F.x1.1" not in detail["rows"]
+    open_part = coverage(*RANGE, "--unit", "F.x11.18", "--part", "splitting-field")
+    assert open_part["detail"]["status"] == "missing"
+    assert "2.24" in open_part["detail"]["step"]["remaining"]
+
+
+def isolated_report(root):
+    """Fault injection in a disposable copy of the public field material."""
+    for folder in ("tools", "schema", "commission", "library/sources", "library/clusters",
+                   "library/atoms/finite-fields"):
+        shutil.copytree(REPO / folder, root / folder)
+    for path in ("tests/finite_towers.lean", "lean/Arche/Lessons/FiniteTowers.lean", "lean/lean-toolchain",
+                 "lean/lakefile.toml", "lean/lake-manifest.json", "library/migration/crosswalk.json",
+                 "library/migration/target-status.json"):
+        (root / path).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(REPO / path, root / path)
+
+    def report(*args):
+        return json.loads(subprocess.check_output(
+            [sys.executable, "tools/work.py", "coverage", "--edition", "F", *args], cwd=root))
+    return report
+
+
+def test_removing_a_solution_reopens_the_split_part_at_the_edition_total(tmp_path):
+    report = isolated_report(tmp_path)
+    before = report()
+    assert before["practice"] == {"of": 7, "with_solution": 7, "missing": 0}
+    assert before["release"]["completed"] == 0
+    assert before["release"]["of"] == 212  # 61 restarted passage blocks and 151 exercise starts
+    (tmp_path / "library/atoms/finite-fields/x.fld.finite.directed-union.closure.solution.yaml").unlink()
+    after = report("--unit", "F.x11.19", "--part", "closure")
+    assert after["practice"] == {"of": 7, "with_solution": 6, "missing": 1}
+    assert after["mathematics"]["atoms"] == {"of": 45, "draft": 44, "missing": 1}
+    assert after["rows"]["F.x11.19"]["unsolved"] == ["closure"]
+    assert after["detail"]["solutions"] == []
+    assert after["source"] == before["source"]
+    assert after["release"]["completed"] == 0
+
+
+def test_an_alias_and_new_group_ids_do_not_fill_a_blocked_return_batch():
+    report = coverage("tests/fixtures/work/simulation.jsonl", "--cluster", "actions",
+                      "--unit", "G.actions.030")
+    assert report["source"]["baseline_ids"] == {"of": 891, "present": 891}
+    assert "grp.actions.two-point-action" in report["source"]["added"]
+    assert report["release"]["of"] == 75
+    assert report["release"]["completed"] == 0
+    assert report["allocation"]["states"] == {"of": 75, "open": 74, "blocked": 1}
+    assert report["detail"]["allocation"]["M083/G.actions.030/survey/return"] == "blocked"
+    assert "grp.actions.orbit-stabiliser-bijection" in report["detail"]["parts"]
+    assert report["blueprint"]["actions"]["anchors"] == {"of": 14, "direct": 13, "alias": 1}
+    assert report["blueprint"]["actions"]["aliases"]["grp.actions.orbit-stabiliser"] == [
+        "grp.actions.orbit-stabiliser-bijection", "grp.actions.orbit-stabiliser-index",
+        "grp.actions.orbit-stabiliser-finite-count"]
+
+
+def test_one_pinned_import_can_serve_two_printed_occurrences_once():
+    report = coverage(*RANGE, "--unit", "F.x11.19", "--part", "field")
+    proof = report["detail"]["step"]["argument"]
+    assert proof == "fld.finite.union-field.proof"
+    assert report["formal"]["proofs"] == {"of": 8, "linked": 8, "import_checked": 1}
+    assert report["formal"]["matched_occurrences"] == {"of": 2, "import_checked": 2}
+    assert set(report["detail"]["matches"]) == {"F.x11.19", "F.x11.19.answer"}
+    check = report["formal"]["checks"][proof]
+    assert check["status"] == "scope-limited"
+    assert check["declaration"] == "Arche.FiniteTowers.unionField"
+    assert check["revision"].startswith("f2df63e5")
+    assert report["release"]["completed"] == 0
+
+
+def test_changed_statement_and_pin_invalidate_only_the_relevant_reading_or_import(tmp_path):
+    report = isolated_report(tmp_path)
+    before = report()
+    problem = "x.fld.finite.directed-union.field"
+    review = before["review"]
+    assert review["atoms"] == {"of": 45, "scope-limited": 2, "unassessed": 43}
+    assert review["readings"][problem]["revision"].startswith("c19d10d7")
+    assert review["readings"][problem]["integration"].startswith("e66d5a7b")
+    assert review["readings"][problem]["role"] == "independent"
+    changed = tmp_path / "library/atoms/finite-fields" / (problem + ".yaml")
+    changed.write_text(changed.read_text().replace("aⱼ ∣ aₖ", "aₖ ∣ aⱼ"))
+    repaired = report()
+    assert repaired["review"]["readings"][problem]["status"] == "stale"
+    assert repaired["review"]["readings"]["fld.finite.fixed-field"]["status"] == "scope-limited"
+    assert repaired["formal"]["proofs"]["import_checked"] == 1
+    assert repaired["formal"]["matched_occurrences"]["import_checked"] == 0
+    (tmp_path / "lean/lean-toolchain").write_text("changed pin")
+    stale = report()
+    assert stale["formal"]["proofs"]["import_checked"] == 0
+    assert stale["formal"]["checks"]["fld.finite.union-field.proof"]["status"] == "stale"
+    assert stale["review"] == repaired["review"]
+
+
+def test_a_missing_argument_is_named_even_while_the_solution_file_exists(tmp_path):
+    report = isolated_report(tmp_path)
+    (tmp_path / "library/atoms/finite-fields/fld.finite.union-field.proof.yaml").unlink()
+    result = report("--unit", "F.x11.19", "--part", "field")
+    assert result["rows"]["F.x11.19"]["parts"]["field"] == "missing"
+    assert result["detail"]["step"]["argument"] == "fld.finite.union-field.proof"
+    assert result["detail"]["step"]["id"] == "together"
+    assert result["formal"]["checks"]["fld.finite.union-field.proof"]["status"] == "stale"
+    assert result["formal"]["matched_occurrences"]["import_checked"] == 0
+    assert result["practice"]["with_solution"] == 7
+    assert result["mathematics"]["parts"] == {"of": 8, "missing": 2, "draft": 5, "disputed": 1}
+
+
+def test_smiths_informal_prompt_belongs_to_a_passage_without_a_numbered_start():
+    report = coverage("--edition", "S", "--passage", "S.p132-135", "--unit", "S.p132-135")
+    assert report["source"]["starts"] == {"of": 0}
+    assert report["source"]["informal"] == ["S.p132-135.q01"]
+    assert report["release"]["of"] == 1
+    assert report["mathematics"]["atoms"] == {"of": 2, "draft": 2}
+    assert report["detail"]["informal"]["S.p132-135.q01"]["parts"]["intact"]["solutions"] == [
+        "cat.products.readings.solution"]
+
+
+def test_journal_disposition_is_separate_from_release_and_lost_source_access(tmp_path):
+    journal = tmp_path / "private-work-log"
+    shutil.copy(REPO / "tests/fixtures/work/simulation.jsonl", journal)
+    region = ("--edition", "R", "--passage", "R.p037-040")
+    focused = coverage(str(journal), *region, "--unit", "R.x1.6")
+    allocation = focused["rows"]["R.x1.6"]["allocation"]
+    assert allocation["M037/R.x1.6/identity/direct"] == "finished"
+    assert allocation["M037/R.x1.6/pairing/source"] == "missing-source"
+    assert focused["allocation"]["next"] == []
+    assert focused["release"]["completed"] == 0
+    assert "private-work-log" not in json.dumps(focused)
+    accessible = coverage(str(journal), *focused["return_to"], "--sources", "R")
+    assert "M037/R.x1.6/pairing/source" in accessible["allocation"]["next"]
+    assert accessible["release"] == focused["release"]
+
+
+def test_unfinished_source_reconstruction_is_visible_from_the_short_edition_report():
+    report = coverage("--edition", "F", "--summary")
+    assert "rows" not in report
+    assert "splitting-field" in report["unsolved"]["F.x11.18"]
+    assert report["mathematics"]["parts"] == {"of": 8, "missing": 1, "disputed": 1, "draft": 6}
+    assert report["source"]["passages"] == {"of": 61, "partial": 1, "missing": 60}
+    assert report["release"]["unassessed"] == 212
+
+
+def test_a_legacy_id_can_be_inspected_without_changing_the_list():
+    atom = "grp.actions.orbit-counting.proof-count-pairs-two-ways"
+    focused = coverage("--cluster", "actions", "--unit", "G.actions.030", "--part", atom)
+    assert focused["detail"]["id"] == atom
+    assert focused["detail"]["kind"] == "proof"
+    assert focused["detail"]["proves"] == "grp.actions.orbit-counting"
+    assert focused["rows"] == coverage(*focused["return_to"])["rows"]
+
+
+def test_a_failed_import_and_a_writer_briefed_reading_keep_their_own_scope(tmp_path):
+    report = isolated_report(tmp_path)
+    path = tmp_path / "commission/coverage/F.x11.19.json"
+    fixture = json.loads(path.read_text())
+    proof = "fld.finite.union-field.proof"
+    task = "x.fld.finite.directed-union.field"
+    fixture["imports"][proof]["result"] = "failed"
+    fixture["readings"][task]["role"] = "writer-briefed"
+    path.write_text(json.dumps(fixture))
+    outcome = report()
+    assert outcome["formal"]["checks"][proof]["status"] == "failed"
+    assert outcome["formal"]["proofs"]["import_checked"] == 0
+    assert outcome["formal"]["matched_occurrences"]["import_checked"] == 0
+    assert outcome["review"]["atoms"]["writer-briefed"] == 1
+    assert outcome["review"]["atoms"]["scope-limited"] == 1
+    assert outcome["release"]["completed"] == 0

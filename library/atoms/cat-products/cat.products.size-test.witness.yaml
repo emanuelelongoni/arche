@@ -1,0 +1,41 @@
+id: cat.products.size-test.witness
+kind: witness
+cluster: cat-products
+status: draft
+body: |-
+  **Idea.** Keep every stop while making the two readings inseparable.
+  Let both sets of readings be {off, on}. Use the original four stops Q
+  with both functions equal to the left reading.
+  The old table still gives a bijection between ordered pairs and stops.
+  Yet there is no stop with left off and right on.
+  Take the set of switch settings as source and ask for its two coordinates.
+  A mediating function would have to assign some stop to (off, on)
+  with those two readings, which is impossible.
+source:
+  path: library/study/pair-codes.html
+references: []
+requires:
+- atom: cat.products.wiring.solution
+  capability: apply
+  reason: Use the unchanged size and missing setting with different readings.
+- atom: cat.products.binary
+  capability: apply
+  reason: Choose the switch settings as source to contradict existence of the mediator.
+object: cat.products.dial
+refutes: cat.products.size-test
+steps:
+- id: count
+  output: The unchanged lookup bijects settings with stops.
+- id: missing
+  output: No stop has unequal readings.
+- id: obstruction
+  after: [count, missing]
+  output: A translation from the settings would have to realise the missing request.
+relations:
+- relation: non-example-of
+  target: cat.products.binary
+  reason: Using the left projection twice prevents the first and second coordinates being recovered independently.
+lean:
+  declaration: Arche.PairCodes.rewired
+  path: lean/Arche/Lessons/Category/PairCodes.lean
+  scope: Original bijection and precise failure of Binary for the duplicated left reading.

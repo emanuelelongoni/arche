@@ -1,0 +1,22 @@
+id: cat.products.wiring
+kind: problem
+cluster: cat-products
+status: draft
+body: |-
+  Keep all four stops of the dial and its left reading.
+  Change only the right lamp so it copies the left. For the request
+  “right only”, first test the left lamp. Where does the search fail?
+  How many stops now give “both off”? In each case distinguish existence
+  from uniqueness. Can counting stops alone decide whether this works?
+source:
+  path: library/study/pair-codes.html
+references: []
+requires:
+- atom: cat.products.dial
+  capability: read
+  reason: The change keeps the left column and replaces the right one.
+task:
+  method: Use the table alone.
+  hints:
+  - Cover the right column. What survives the left-hand test?
+  - Copy the remaining column. Look for an unequal pair and for repetitions of the dark pair.

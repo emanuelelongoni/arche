@@ -1,0 +1,22 @@
+id: cat.products.comparison
+kind: statement
+cluster: cat-products
+status: draft
+body: |-
+  In any category let (P, p₁, p₂) and (Q, q₁, q₂) be binary
+  products of the same two objects X and Y in that order. There is exactly
+  one isomorphism f : P → Q with q₁ ∘ f = p₁ and q₂ ∘ f = p₂.
+source:
+  path: library/study/pair-codes.html
+references: []
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: Both triples must have the product property for the same ordered pair.
+- atom: cat.products.arrows
+  capability: read
+  reason: The conclusion asks for an arrow with a two-sided inverse.
+relations:
+- relation: illuminates
+  target: grp.products.product-unique-with-projections
+  reason: Compare its specified ordinary group product with two arbitrary products in any category.

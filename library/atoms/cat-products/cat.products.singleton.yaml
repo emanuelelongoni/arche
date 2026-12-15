@@ -1,0 +1,22 @@
+id: cat.products.singleton
+kind: example
+cluster: cat-products
+status: draft
+body: |-
+  For any set S send every input to the sole member of a singleton.
+  Any rival function must give that same value at each input, so it agrees
+  with the first function. This makes the singleton terminal.
+source:
+  path: library/study/pair-codes.html
+references: []
+requires:
+- atom: cat.products.empty
+  capability: apply
+  reason: To check terminality take every source S.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Identify the functions by their values on every input.
+lean:
+  declaration: Arche.PairCodes.singletonTerminal
+  path: lean/Arche/Lessons/Category/PairCodes.lean
+  scope: Unit as the singleton with every small type as possible source.

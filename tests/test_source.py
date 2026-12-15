@@ -191,3 +191,17 @@ def test_inclusion_criterion_can_use_the_fixed_point_characterisation_backwards(
     statement = "".join(trace(key)["atoms"][key]["body"].split())
     assert "x∈Ω" in statement
     assert "x∈K(d)↔x^(qᵈ)=x" in statement
+
+
+def test_smith_why_keeps_the_chosen_bit_group_and_integer_retest_in_the_reconstruction():
+    key = "S.p116-119.q01"
+    report = trace(key)
+    prompt = report["occurrences"][key]
+    assert (prompt["section"], prompt["pdf"], prompt["printed"], prompt["y"]) == (
+        "12.1(b)", [116, 116], [98, 98], 118.0
+    )
+    assert report["successors"]["intact"] == "x.grp.products.point-requests"
+    assert report["atoms"][report["successors"]["solution"]]["kind"] == "solution"
+    back = trace("grp.products.terminal-probe.witness")
+    assert back["appearances"] == ["arche.products.point-retest"]
+    assert back["occurrences"]["arche.products.point-retest"]["role"] == "independent-solution"

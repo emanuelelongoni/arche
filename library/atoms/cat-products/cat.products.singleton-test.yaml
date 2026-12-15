@@ -1,0 +1,19 @@
+id: cat.products.singleton-test
+kind: statement
+cluster: cat-products
+status: draft
+body: |-
+  In sets, let p ∶ P → X and q ∶ P → Y be functions. If the binary
+  product test holds with one fixed singleton as source then it holds with
+  every set as source.
+source:
+  path: library/study/one-probe.html
+references: []
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: Specialise the equations of the binary product property to functions.
+relations:
+- relation: contrasts-with
+  target: grp.products.terminal-probe.witness
+  reason: A function can send the sole input anywhere whereas a group homomorphism must preserve identity.

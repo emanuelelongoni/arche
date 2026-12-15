@@ -17,6 +17,8 @@ The [technique families](clusters/techniques.json) index moves in the seed regis
 
 The [concrete group counterexample catalogue](atoms/zoo/grp.zoo.counterexamples.yaml) indexes witnesses by failed property and exhibited group order. Follow each witness to its refuted claim and use the linked lower-bound arguments to check minimum orders.
 
+For a book exercise, [trace the prompt, supplied answer and proposed repair](sources/README.md). Run `python3 tools/source.py F.x11.19` or enter a draft successor ID to find its appearances.
+
 ## Worked paths through the data
 
 1. Start at the [coset bijection](atoms/actions/grp.actions.orbit-stabiliser-bijection.yaml). Its [proof](atoms/actions/grp.actions.orbit-stabiliser.proof-coset-bijection.yaml) uses the transporter lemma and the coset equality criterion. Applying cardinality gives the [index formula](atoms/actions/grp.actions.orbit-stabiliser-index.yaml). Counting finite fibres directly yields a second proof of the [finite count](atoms/actions/grp.actions.orbit-stabiliser-finite-count.yaml).

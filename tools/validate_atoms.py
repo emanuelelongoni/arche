@@ -9,6 +9,8 @@ from pathlib import Path
 import yaml
 from jsonschema import Draft202012Validator
 
+from source import sources
+
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "library"
 
@@ -44,13 +46,33 @@ def check(emit_lean_checks=False, report=False):
     for doc_id, target in status.items():
         if target["state"] == "source-document" and documents.get(doc_id) != target["document"]:
             raise ValueError(f"{doc_id}: invalid archived document location")
+    occurrences = set()
+    mapped = defaultdict(set)
+    for path, record in sources(LIB):
+        path_key = path.relative_to(LIB.parent).as_posix()
+        for part, key in record["successors"].items():
+            if key not in catalog or catalog[key]["source"] != {"path": path_key, "part": part}:
+                raise ValueError(f"{record['unit']}: invalid successor for {part} ({key})")
+        for name, row in record["occurrences"].items():
+            if name in documents or name in catalog or name in occurrences:
+                raise ValueError(f"{path}: ambiguous source occurrence {name}")
+            occurrences.add(name)
+            for part in row["parts"]:
+                key = record["successors"].get(part)
+                if key is None:
+                    raise ValueError(f"{name}: missing successor for {part}")
+                mapped[key].add(name)
+    cited_occurrences = set()
     cited_documents = set()
     missing = defaultdict(set)
     for key, atom in catalog.items():
+        if "part" in atom["source"]:
+            if key not in mapped or mapped[key] != occurrences.intersection(atom["references"]):
+                raise ValueError(f"{key}: invalid source correspondence for {atom['source']['part']}")
         for field, targets in (("proves", {"statement"}), ("solves", {"problem"}),
                                ("refutes", {"refuted-claim"}), ("object", {"object"}),
                                ("about", {"object"})):
-            if field in atom and catalog[atom[field]]["kind"] not in targets:
+            if field in atom and catalog.get(atom[field], {}).get("kind") not in targets:
                 raise ValueError(f"{key}: invalid {field} target")
         for field in ("compares", "source_proof_group"):
             for ref in atom.get(field, []):
@@ -62,6 +84,8 @@ def check(emit_lean_checks=False, report=False):
         for ref in atom["references"]:
             if ref in documents:
                 cited_documents.add(ref)
+            elif ref in occurrences:
+                cited_occurrences.add(ref)
             elif ref not in catalog:
                 missing[ref].add(key)
         link = atom.get("lean")
@@ -160,7 +184,7 @@ def check(emit_lean_checks=False, report=False):
         for declaration in sorted({a["lean"]["declaration"] for a in catalog.values() if "lean" in a}):
             print(f"#check {declaration}")
     else:
-        print(f"{len(catalog)} atoms, {len(markers)} source markers, {len(missing)} unresolved citation targets, {len(cited_documents)} cited source documents")
+        print(f"{len(catalog)} atoms, {len(markers)} source markers, {len(missing)} unresolved citation targets, {len(cited_documents)} cited source documents, {len(cited_occurrences)} cited source occurrences")
 
 
 if __name__ == "__main__":

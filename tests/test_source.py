@@ -1,0 +1,130 @@
+"""Public work route for locating a claim. No private edition is needed."""
+import json
+from pathlib import Path
+
+import pytest
+
+from conftest import run_tool
+
+
+UNIT = "F.x11.19"
+ANSWER = UNIT + ".answer"
+REPAIR = "arche.finite.cofinality"
+TASK = "x.fld.finite.directed-union"
+SHA = "3430442f020d6384413eaf9d63de56a938bca5e6fc94f37db7b18245eb151e68"
+
+
+def trace(key, *args, status=0):
+    result = run_tool("source.py", key, *args)
+    assert result.returncode == status, result.stdout + result.stderr
+    return json.loads(result.stdout)
+
+
+def test_trace_disputed_prompt_through_split_to_all_appearances():
+    report = trace(UNIT)
+    assert report["edition"]["code"] == "F"
+    assert report["edition"]["version"] == "2.0.0"
+    assert report["edition"]["sha256"] == SHA
+    prompt = report["occurrences"][UNIT]
+    assert (prompt["pdf"], prompt["printed"], prompt["y"]) == ([215, 215], [222, 222], 158.4)
+    assert prompt["role"] == "prompt"
+    assert report["occurrences"][ANSWER]["y"] == 206.9
+    assert report["occurrences"][ANSWER]["role"] == "supplied-answer"
+    assert report["occurrences"][REPAIR]["role"] == "suggested-correction"
+    assert "pdf" not in report["occurrences"][REPAIR]
+    assert report["private"] == "not-requested"
+    assert report["assignment"] == "M047"
+    assert "witness" in report["gaps"]
+    assert {TASK, TASK + ".field", TASK + ".repair"} <= set(report["atoms"])
+    assert report["atoms"][TASK]["status"] == "draft"
+    assert report["atoms"][TASK]["kind"] == "problem"
+    assert report["atoms"][TASK]["body"]
+    back = trace(TASK + ".field")
+    assert set(back["appearances"]) == {UNIT, ANSWER}
+    assert back["occurrences"] == report["occurrences"]
+    assert trace(TASK + ".repair")["appearances"] == [REPAIR]
+
+
+def test_private_copy_failure_preserves_the_public_route_without_echoing_input(tmp_path):
+    copy = tmp_path / "secret-edition.pdf"
+    absent = trace(UNIT, "--copy", str(copy), status=1)
+    assert absent["private"] == "unavailable"
+    copy.write_bytes(b"private edition text")
+    changed = trace(UNIT, "--copy", str(copy), status=1)
+    assert changed["private"] == "changed-edition"
+    for report in absent, changed:
+        assert report["occurrences"][UNIT]["pdf"] == [215, 215]
+        assert "locator" not in report
+        assert "private edition text" not in str(report)
+        assert "secret-edition" not in str(report)
+
+
+HEADING = "tests/fixtures/source/heading.json"
+READING = "tests/fixtures/source/reading.json"
+
+
+def test_reconcile_independent_imports_in_either_order_without_counting_twice():
+    result = trace(UNIT, "--import", HEADING, "--import", READING)
+    assert result["aliases"]["roman-iv.11.19.task"] == UNIT
+    assert result["aliases"]["roman-iv.11.19.reply"] == ANSWER
+    assert result["missing"] == {}
+    assert result == trace(UNIT, "--import", READING, "--import", HEADING, "--import", READING)
+    assert result["gaps"]["witness"]
+
+
+def test_import_exposes_the_missing_part_separately_from_mathematical_gaps():
+    result = trace(UNIT, "--import", READING, status=1)
+    assert result["missing"] == {UNIT: ["intact"]}
+    assert "witness" in result["gaps"]
+
+
+def test_changed_edition_cannot_keep_a_locator_even_if_every_heading_matches(tmp_path):
+    other = tmp_path / "other.json"
+    reading = json.loads(Path(READING).read_text())
+    reading["sha256"] = "1" * 64
+    other.write_text(json.dumps(reading))
+    result = trace(UNIT, "--import", HEADING, "--import", str(other), status=1)
+    assert result["error"] == "changed-edition"
+    assert "aliases" not in result
+
+
+@pytest.mark.parametrize("change, error", [
+    ({"y": 206.9}, "unmatched-heading"),
+    ({"pdf": [215, 216]}, "unmatched-heading"),
+    ({"id": UNIT}, "conflicting-alias"),
+    ({"parts": {"field": TASK + ".repair"}}, "conflicting-target"),
+    ({"id": "/secret/example.pdf"}, "invalid-import"),
+])
+def test_conflicting_import_cannot_redirect_a_source(tmp_path, change, error):
+    reading = json.loads(Path(READING).read_text())
+    row = reading["occurrences"][1 if "id" in change else 0]
+    row.update(change)
+    candidate = tmp_path / "import.json"
+    candidate.write_text(json.dumps(reading))
+    result = trace(UNIT, "--import", HEADING, "--import", str(candidate), status=1)
+    assert result["error"] == error
+    assert "secret" not in str(result)
+    assert "aliases" not in result
+
+
+def test_malformed_import_never_echoes_a_path_or_text(tmp_path):
+    path = tmp_path / "secret.json"
+    for data in (None, "secret text", '{"occurrences":[]}', '{"code":"F", "code":"F"}'):
+        if data:
+            path.write_text(data)
+        result = run_tool("source.py", UNIT, "--import", str(path))
+        assert result.returncode == 1
+        assert "secret" not in result.stdout + result.stderr
+        assert json.loads(result.stdout)["error"] == "invalid-import"
+
+
+def test_follow_an_archived_group_label_and_its_live_successor():
+    document = "lesson.grp.actions.orbit-stabiliser"
+    marker = "grp.actions.orbit-stabiliser"
+    atom = "grp.actions.orbit-stabiliser-bijection"
+    for key in document, marker, atom:
+        report = trace(key)
+        assert report["archive"][document]["successors"][marker] == [
+            atom, "grp.actions.orbit-stabiliser-index", "grp.actions.orbit-stabiliser-finite-count"
+        ]
+        assert report["revision"] == "376511c977fee306c899b705f2258dd47a11c44e"

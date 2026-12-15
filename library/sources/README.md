@@ -1,0 +1,53 @@
+# Where did the claim come from?
+
+Start with the [whole challenge](../atoms/finite-fields/x.fld.finite.directed-union.yaml). Fix a finite field and an algebraic closure. You choose an increasing list of extension degrees. Any two entries divide a common entry on the list. Roman asks you to reach every element of the closure by taking the union of the corresponding finite fields.
+
+Before opening the source notes, write down what you would need to know about **one particular element** to find it in that union.
+
+<details>
+<summary>Compare the printed answer with Archē’s proposed repair</summary>
+
+Roman IV, *Field and Galois Theory* 2.0.0, exercise 11.19 and its answer share printed page 222, physical PDF page 215. The [public record](F.x11.19.json) separates the two occurrences. It paraphrases the disputed request and identifies the comparison in the supplied answer.
+
+1. [Is the union a field?](../atoms/finite-fields/x.fld.finite.directed-union.field.yaml) Try to bring any two elements into one stage.
+2. [Does the union exhaust the closure?](../atoms/finite-fields/x.fld.finite.directed-union.closure.yaml) The printed answer compares sizes of degrees. What comparison did you actually need?
+3. [Try Archē’s proposal](../atoms/finite-fields/x.fld.finite.directed-union.repair.yaml) from #170 and M047. Does every positive degree divide some entry? Test the proposal on your chosen element.
+4. [Return to the intact task](../atoms/finite-fields/x.fld.finite.directed-union.yaml). Which condition did the author give you, and which one did you introduce?
+
+All four entries are draft questions. The split records two demands in the argument and a separate proposed correction. It preserves one printed problem. M047 owns the subfield criterion, both directions of the repair, the witness, practice, formal evidence and inspection of later uses. See the open demands under `gaps`. No prerequisite assessment, mathematical verdict or solution is supplied here.
+
+</details>
+
+## Trace a question
+
+From the repository root with Python 3, PyYAML and jsonschema installed, run
+
+```sh
+python3 tools/source.py F.x11.19
+python3 tools/source.py x.fld.finite.directed-union.field
+python3 tools/source.py x.fld.finite.directed-union.repair
+python3 tools/source.py grp.actions.orbit-stabiliser-bijection
+```
+
+The first report identifies the edition by SHA-256, the passage batch and the exercise unit. Follow each occurrence’s ordered `parts` through `successors` to a draft in `atoms`. A reverse lookup gives its `appearances` alongside the whole record. The field question occurs at the prompt and the supplied answer. The suggested correction has an Archē origin and no printed location. The last command follows an older group atom through its archived lesson and original revision. Try the historical marker `grp.actions.orbit-stabiliser` or document ID `lesson.grp.actions.orbit-stabiliser` too.
+
+These are public reports. To resolve a private copy locally, set `PDF` to your file and add `--copy "$PDF"` to the first command. Only an exact byte match returns a private `locator`. It gives a one-based physical page and the heading’s distance from the top in points. A missing or changed copy exits 1 with the public fallback. Never transfer a locator to a new edition by label. Give the new edition a fresh identity and inspect the alignment separately.
+
+## Reconcile independent imports
+
+The [heading](../../tests/fixtures/source/heading.json) and [reading](../../tests/fixtures/source/reading.json) are deliberately partial test inputs for the same exercise. The first carries the intact heading. The second uses separate labels for the prompt and reply, and identifies the split questions. Neither supplies evidence or changes the live catalogue.
+
+```sh
+python3 tools/source.py F.x11.19 --import tests/fixtures/source/heading.json --import tests/fixtures/source/reading.json
+python3 tools/source.py F.x11.19 --import tests/fixtures/source/reading.json
+```
+
+The first combines the readings in memory. Repeating either import changes nothing. The second exits 1 and reports the missing `intact` mapping under `missing`. The open mathematical demands remain in both reports.
+
+Use public IDs for imports. Match edition code and digest, role, section, label, inclusive physical and printed intervals, and heading position rounded to tenths of a point. Only exact part-to-atom mappings may be combined. A conflicting identity, changed fingerprint or moved heading exits 1 without accepting aliases. Imported aliases are local to the comparison. A match checks agreement with the recorded attribution. A reviewer still needs to read the mathematics and compare the source.
+
+## Add a public record
+
+Use one [source map](../../schema/source.schema.json) per exercise, named by its stable unit ID. The [Roman example](F.x11.19.json) uses the commission’s F digest, `F.p212-215` and `F.x11.19`. Preserve the prompt and answer separately even where the number agrees. Use concise original summaries and public identifiers only. Each successor atom gives its map in `source.path`, a stable `source.part` and all its occurrence labels in `references`. An occurrence may cite several parts and a part may appear in several occurrences. Document and occurrence labels are valid citations only. Live prerequisites and proof targets require live atoms.
+
+Run `python3 tools/validate_atoms.py --report`, `python3 tools/validate.py`, `python3 tools/gen_anchor_check.py --check` and `python3 -m pytest -q tests`. The structural checks cover identities, inventories, mappings and citation boundaries. They make no judgement about the proposed repair.

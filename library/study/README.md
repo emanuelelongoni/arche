@@ -2,7 +2,13 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
-## Try both starts
+Or open [What does pressing twice do?](two-point-action.html) in the same browser.
+Predict both paths, try the two buttons and compare the results with doing nothing.
+Open the worked solution to read one of the actions as a functor. The [evidence guide](../evidence/two-point-action.md)
+maps the proof steps and the changed law to the pinned Lean declarations and finite replay.
+The controls require JavaScript. The complete task, hints, worked traces and source links work without it.
+
+## Try both starts for orbit–stabiliser
 
 1. **Without coset equality**, keep *Walk me through cosets*. Try an answer, follow *Take a detour through cosets*, read why one element suffices, then return to the same question. Your attempt stays in the text box on this page.
 2. **With coset equality**, select *I know left cosets*. Keep the notation and skip that argument. Neither selection assesses your readiness.
@@ -17,7 +23,7 @@ Only the browser tests need Node.js and Playwright. From the repository root on 
 ```sh
 npm install --prefix build/study --no-save playwright@1.65.2
 build/study/node_modules/.bin/playwright install chromium
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/study.test.cjs
+NODE_PATH="$PWD/build/study/node_modules" node --test tests/study.test.cjs tests/two-point-action.test.cjs
 ```
 
 The tests use the same local HTML as the reader. They cover keyboard focus on return, a narrow viewport, a search before disclosure, progressive help, both routes and the downloadable draft proof. For the independent catalogue, frozen graph and formal checks run
@@ -31,6 +37,7 @@ cd lean
 lake exe cache get
 lake build
 lake env lean ../tests/orbit_stabiliser.lean
+lake env lean ../tests/two_point_action.lean
 ```
 
 ## Mathematical scope

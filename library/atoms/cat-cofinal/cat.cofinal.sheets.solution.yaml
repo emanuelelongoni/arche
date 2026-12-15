@@ -1,0 +1,29 @@
+id: cat.cofinal.sheets.solution
+kind: solution
+cluster: cat-cofinal
+status: draft
+body: |-
+  For powers of two use the all-blue file. The two completions in
+  the witness differ exactly at label 3 and both keep the file.
+  For factorials copy any requested sheet d from d!. Using the
+  larger factorial index reconciles any two sources. Use e! to
+  fill both ends of d ∣ e, and the original sheet at a retained
+  degree. Every colour is forced by the copy into d!.
+source:
+  path: library/study/cofinal-stages.html
+references: []
+solves: cat.cofinal.sheets
+requires:
+- atom: cat.cofinal.degrees
+  capability: apply
+  reason: Transitivity makes the label-preserving copies composable, including the identity copy.
+- atom: cat.cofinal.growth.witness
+  capability: apply
+  reason: Use both full colourings with the same restriction.
+- atom: cat.cofinal.factorials.proof
+  capability: apply
+  reason: Apply the explicit rule to the set of boxes and the two colours.
+lean:
+  declaration: Arche.CofinalStages.sheetsAnswer
+  path: lean/Arche/Lessons/Category/CofinalStages.lean
+  scope: Failure of uniqueness on powers for the blue file and unique extension on factorials for every compatible colouring.

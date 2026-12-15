@@ -51,6 +51,13 @@ hint to reconstruct the inclusion test, or use the short route. Try another
 family and return through 11.20. The [evidence guide](../evidence/finite-towers.md)
 separates the printed claims, the repairs and the two forms of evidence.
 
+[Which sheets would you keep?](cofinal-stages.html) starts with two colours.
+Try two files, then replace colours by arrows. Compare two paths across
+a grid with a missing diagonal. The optional field tower opens in a new
+tab. Close it and use *Resume my grid argument*. The
+[replay guide](../evidence/cofinal-stages.md) traces the upper bound
+argument and its limits. All disclosures work offline without scripts.
+
 In [Which pairs can you tell apart?](topology.html), try two spaces
 with only two points each. Defend two square diagrams and test a gluing
 over a nonempty space. Open *Compare with the book* separately when ready.
@@ -229,6 +236,7 @@ lake env lean ../tests/one_probe.lean
 lake env lean ../tests/basis_extension.lean
 lake env lean ../tests/lattice_probe.lean
 lake env lean ../tests/finite_towers.lean
+lake env lean ../tests/cofinal_stages.lean
 lake env lean ../tests/unique_left_identity.lean
 lake env lean ../tests/topology.lean
 lake env lean ../tests/attachment.lean

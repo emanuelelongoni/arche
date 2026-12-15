@@ -27,8 +27,9 @@
     <p>We want a rule T giving the <em>change</em> in height. Changes add when you join
       walks. Scaling a walk should scale the change by the same factor. A map obeying
       these two laws is called <em>linear</em>. The starting height plays no part.</p>
-    <p>Write e = (1, 0), n = (0, 1) and d = (1, 1). Ask for a linear T from ℚ² to ℚ
-      with T(e) = 2, T(n) = 3 and T(d) = 6. Can it exist? Keeping the first two
+    <p id="survey" tabindex="-1">Take an east step e = (1, 0), a north step n = (0, 1)
+      and a diagonal d = (1, 1). Can the rise be a linear map T from ℚ² to ℚ
+      with T(e) = 2, T(n) = 3 and T(d) = 6? Keeping the first two
       readings, find every possible diagonal reading and justify your answer.
       Then find the rise for (2, 1) using first e and n, then e and d.</p>
     <label for="prediction">Your prediction and reasoning</label>
@@ -174,7 +175,8 @@
   <section id="functional">
     <div class="meta">Try it · Linear functionals</div>
     <h2>Listen to one coefficient</h2>
-    <p>A linear map from V to its scalar field K is called a <em>linear functional</em>.
+    <p>Let V be a vector space over a field K. A linear map from V to K is
+      called a <em>linear functional</em>.
       Choose an index j in an arbitrary basis (bᵢ) of V. Build a functional by
       extension which reads off just the jth coefficient of each vector.
       Prove it works even when j is missing from the expansion. Show that your
@@ -198,17 +200,19 @@
           equal to 1 if i = j and 0 otherwise. The extension theorem supplies
           a unique linear functional φ with φ(bᵢ) = δᵢⱼ.</p>
         <p><strong>Read back.</strong> For v with coordinates aᵢ the extension
-          gives φ(v) = ∑ aᵢδᵢⱼ over the support. If j occurs, the sole surviving
+          gives φ(v) = ∑ aᵢδᵢⱼ over the support, the finite set of indices
+          with nonzero coefficients. If j occurs, the sole surviving
           term gives aⱼ. If j is outside the support every term is zero,
           so the sum is zero, again aⱼ. This includes the empty sum.</p>
         <a href="#notes">Return to your functional</a>
       </div>
     </details>
-    <p class="guided">Return to the hillside. In your first attempt, mark where
-      you needed to know a walk was possible and where you needed to know
-      its coordinates were unique.</p>
-    <a class="guided" href="#prediction">Revisit the survey</a>
-    <a class="short" href="#extension">Revisit your general argument</a>
+    <p class="guided">Try a hillside survey. Compare two ways of describing
+      a walk, first by east and north steps, then by east and diagonal steps.
+      If you have already tried it, look in your notes for where you used
+      the existence of coordinates and where you used uniqueness.</p>
+    <a class="guided" href="#survey">Open the hillside survey</a>
+    <a href="#basis">Open the extension question</a>
   </section>
   <details class="evidence">
     <summary>Sources and evidence</summary>

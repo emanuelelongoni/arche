@@ -13,9 +13,10 @@ This guide contains solutions.
   Try the direct sum before opening its proof and return to the same
   extension argument. No prior survey calculation is assumed.
 * [Start at the functional](../study/basis-extension.html#functional).
-  If necessary revisit [extension](../study/basis-extension.html#basis).
-  Check both cases of support membership. A coordinate reader can miss
-  the chosen direction entirely in a particular expansion.
+  Check both cases of support membership. Choose **Open the extension
+  question** to work through the rule, or **Open the hillside survey**
+  to try the full question. Both links work on a first visit. Use the
+  browser’s Back command to return to the coefficient problem.
 
 These are draft readings for comparison with your own work. The page
 neither grades nor saves attempts. In a scriptless browser, Find may

@@ -55,3 +55,11 @@ def test_trace_consumer_can_find_the_two_basis_proofs_without_a_completion_claim
         assert evidence["declaration"] == f"Arche.BasisExtension.{name}"
         assert evidence["status"] == "scope-limited"
     assert block["release"]["completed"] == 0
+
+
+def test_survey_claim_identifies_the_map_before_the_chapter_three_terminology():
+    source = read("source.py", "arche.lin.survey")
+    claim = source["atoms"][source["successors"]["false"]]
+    assert claim["kind"] == "refuted-claim"
+    assert "ℚ² → ℚ" in claim["body"]
+    assert "functional" not in claim["body"]

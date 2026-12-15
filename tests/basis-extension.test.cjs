@@ -3,13 +3,13 @@ const { test } = require('node:test')
 const { pathToFileURL } = require('node:url')
 const { chromium } = require('playwright')
 
-async function study(t, javaScriptEnabled = true) {
+async function study(t, javaScriptEnabled = true, entry = '') {
   const browser = await chromium.launch()
   t.after(() => browser.close())
   const page = await browser.newPage({ javaScriptEnabled, viewport: { width: 320, height: 720 } })
   page.on('request', request => assert.equal(new URL(request.url()).protocol, 'file:'))
   page.setDefaultTimeout(3000)
-  await page.goto(pathToFileURL('library/study/basis-extension.html').href)
+  await page.goto(pathToFileURL('library/study/basis-extension.html').href + entry)
   return page
 }
 
@@ -53,23 +53,41 @@ test('skip the survey, derive the arbitrary extension and return from the two-su
   assert.equal(await attempt.inputValue(), 'Does the support change when two vectors cancel?')
 })
 
-test('solve the coefficient problem straight from chapter three without scripts', async t => {
-  const page = await study(t, false)
-  const read = () => page.getByRole('main').innerText()
-  const notes = page.getByRole('textbox', { name: /functional/i })
-  await notes.fill('What if the chosen index is absent?')
-  assert.doesNotMatch(await read(), /Kronecker|T\(d\) = 2/)
-  await page.getByText(/hint 1.*single/i).press('Enter')
-  assert.doesNotMatch(await read(), /δ|Kronecker/)
-  await page.getByText(/hint 2.*support/i).press('Enter')
-  await page.getByText(/solve.*coefficient/i).press('Enter')
-  assert.match(await read(), /Kronecker/)
-  assert.match(await read(), /outside.*support/i)
-  assert.doesNotMatch(await read(), /T\(d\) = 2/)
-  await page.getByRole('link', { name: /return.*functional/i }).press('Enter')
-  assert.equal(await notes.evaluate(box => box === document.activeElement), true)
-  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
-})
+for (const scripts of [true, false]) {
+  test(`start at chapter three and open the whole survey with scripts ${scripts ? 'on' : 'off'}`, async t => {
+    const page = await study(t, scripts, '#functional')
+    const heading = page.getByRole('heading', { name: /one coefficient/i })
+    assert.ok(await heading.evaluate(h => h.getBoundingClientRect().top >= 0 &&
+      h.getBoundingClientRect().bottom <= innerHeight))
+    const read = () => page.getByRole('main').innerText()
+    const notes = page.getByRole('textbox', { name: /functional/i })
+    await notes.fill('What if the chosen index is absent?')
+    assert.doesNotMatch(await read(), /Kronecker|T\(d\) = 2/)
+    await page.getByText(/hint 1.*single/i).press('Enter')
+    assert.doesNotMatch(await read(), /δ|Kronecker/)
+    await page.getByText(/hint 2.*support/i).press('Enter')
+    await page.getByText(/solve.*coefficient/i).press('Enter')
+    assert.match(await read(), /Kronecker/)
+    assert.match(await read(), /outside.*support/i)
+    assert.doesNotMatch(await read(), /T\(d\) = 2/)
+    await page.getByRole('link', { name: /return.*functional/i }).press('Enter')
+    assert.equal(await notes.evaluate(box => box === document.activeElement), true)
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+    await page.getByRole('link', { name: /survey/i }).press('Enter')
+    const question = page.getByText(/T\(e\) = 2.*T\(d\) = 6/)
+    const bounds = await question.boundingBox()
+    assert.ok(bounds.y >= 0 && bounds.y + bounds.height <= page.viewportSize().height,
+      'The first visit must show the whole survey prompt above the empty answer box')
+    assert.doesNotMatch(await read(), /your first attempt|return to the hillside/i)
+    assert.doesNotMatch(await read(), /T\(d\) = 2|2x \+ 3y/)
+    await page.keyboard.press('Tab')
+    const box = page.getByRole('textbox', { name: /prediction/i })
+    assert.equal(await box.evaluate(el => el === document.activeElement), true)
+    assert.equal(await box.inputValue(), '')
+    await page.goBack()
+    assert.equal(await notes.inputValue(), 'What if the chosen index is absent?')
+  })
+}
 
 test('inspect the two-summand evidence without opening either worked answer', async t => {
   const page = await study(t)

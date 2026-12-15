@@ -110,3 +110,30 @@ test('the rebuilt inspector preserves both orbit proofs and their return links',
     await solution.press('Enter')
   }
 })
+
+
+test('a misplaced answer stays closed even in a direct visit to an edited page', async t => {
+  const browser = await chromium.launch()
+  t.after(() => browser.close())
+  const page = await browser.newPage()
+  page.setDefaultTimeout(3000)
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  const source = readFileSync('library/study/conjugators.html', 'utf8')
+  const broken = source.replace('<div data-scope="one">', 'TEMP')
+    .replace('<div data-scope="every">', '<div data-scope="one">')
+    .replace('TEMP', '<div data-scope="every">')
+  await page.route('https://study.invalid/**', route => {
+    const path = new URL(route.request().url()).pathname
+    return path === '/conjugators.html'
+      ? route.fulfill({ contentType: 'text/html', body: broken })
+      : route.fulfill({ path: 'library/study' + path })
+  })
+  await page.goto('https://study.invalid/conjugators.html?scope=every')
+  assert.equal(await page.getByText(/show solution/i).count(), 0)
+  assert.equal(await page.getByRole('button', { name: /save attempt/i }).count(), 0)
+  assert.match(await page.getByRole('main').innerText(), /question.*unavailable/i)
+  await page.getByText(/finite subgroup/i).first().press('Enter')
+  await page.getByText(/same number of elements/i).waitFor()
+  assert.deepEqual(errors, [])
+})

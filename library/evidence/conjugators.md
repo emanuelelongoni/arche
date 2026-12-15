@@ -41,8 +41,11 @@ argument assumes finiteness of H and uses one inclusion throughout.
 Change a sentence after the assumption in the exercise and compare with
 the preceding JSON. This reopens the writing and the transition. A changed
 assumption without a corresponding versioned clause stops publication.
-The comparison checks the explicit clauses and links. Human reading is still
-needed to detect a change of meaning elsewhere.
+The comparison checks the explicit clauses and links. It follows the scope
+selectors around each marked exercise, hint and solution. If a pair is
+misplaced or ambiguous the build stops. Even in a direct visit with scripts
+enabled, swapping the answer wrappers leaves only the finite route available.
+Human reading is still needed to detect a change of meaning elsewhere.
 
 ## Follow an inspected proof
 
@@ -60,7 +63,10 @@ A different proof receives a different review key. Older reports supply
 comparison inputs only. They cannot confer a verdict, even for an
 unchanged key.
 
-The formal comparison follows the certificate module, its local direct and
+The formal comparison checks the current explicit import path from each
+test through `Arche` and `Arche.Lessons` to the certificate. Removing a link
+stops the build, even if a sibling lesson happens to import the module.
+The report tracks both indexes, the certificate, its local direct and
 transitive imports in the current one-import-per-line format, the import test,
 Lean toolchain, Lake file and manifest. Changed pins call for a replay.
 The command neither runs Lean nor authenticates a review. Rebuild the

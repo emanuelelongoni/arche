@@ -61,7 +61,25 @@ class Reading:
         if (endpoint not in (ROOT / source).read_text(encoding="utf-8") or
                 endpoint not in (ROOT / test).read_text(encoding="utf-8")):
             raise ValueError(f"{key}: missing import check for {endpoint}")
-        inputs = {test: "Replay the import."}
+        # These checks enter through Arche and the public Lessons index.
+        # Require the declared path explicitly, even when a sibling module
+        # happens to import the certificate too. A changed index needs replay.
+        inputs = {}
+        module = ".".join(Path(source).relative_to("lean").with_suffix("").parts)
+        for importer, imported in ((test, "Arche"), ("lean/Arche.lean", "Arche.Lessons"),
+                                   ("lean/Arche/Lessons.lean", module)):
+            header = (ROOT / importer).read_text(encoding="utf-8").splitlines()
+            for line in header:
+                command = line.partition("--")[0].strip()
+                if not command:
+                    continue
+                if command == f"import {imported}":
+                    break
+                if not command.startswith("import "):
+                    raise ValueError(f"{importer}: expected import {imported} in the header")
+            else:
+                raise ValueError(f"{importer}: missing import {imported}")
+            inputs[importer] = f"Replay the import of {imported}."
         for pin in ("lean-toolchain", "lakefile.toml", "lake-manifest.json"):
             inputs["lean/" + pin] = "Rebuild with the changed pin."
         # The local certificate modules use one import per line. External
@@ -101,8 +119,73 @@ class Reading:
             row["causes"] = list(dict.fromkeys(causes))
 
 
+class QuestionScopes(HTMLParser):
+    """Match the reading markers to the elements kept by conjugators.js."""
+
+    def __init__(self):
+        super().__init__()
+        self.stack = []
+        self.events = []
+
+    def handle_starttag(self, tag, attrs):
+        fields = dict(attrs)
+        if len(fields) != len(attrs):
+            raise ValueError(f"Ambiguous scope or control attributes on {tag}")
+        role = None
+        if tag == "main":
+            if (fields.get("data-question") != "conjugators" or
+                    'data-default="every"' not in self.get_starttag_text()):
+                raise ValueError("Missing or ambiguous default scope for the conjugation question")
+            role = "main"
+        elif "data-scope" in fields:
+            scope = fields["data-scope"]
+            if tag == "a":
+                role = f'link {scope} {fields.get("href")}'
+            elif tag == "div":
+                role = ("task " if "data-public" in fields else "help ") + str(scope)
+            else:
+                raise ValueError(f"Unexpected scope on {tag}")
+        elif "data-help" in fields:
+            role = f'{tag} {fields["data-help"]}'
+        if role:
+            self.events.append(role)
+        if tag not in ("meta", "link", "input", "br", "hr", "img"):
+            self.stack.append((tag, role))
+
+    def handle_endtag(self, tag):
+        if not self.stack or self.stack[-1][0] != tag:
+            raise ValueError(f"Unmatched {tag} in scoped reading")
+        _, role = self.stack.pop()
+        if role:
+            self.events.append("/" + role)
+
+    def handle_comment(self, data):
+        marker = re.fullmatch(r"(/?)reading:((?:one|every)-[a-z]+)", data.strip())
+        if marker:
+            self.events.append(marker[1] + marker[2])
+
+    def check(self, page):
+        self.feed(page)
+        self.close()
+        expected = ["main"]
+        for current, other in (("every", "one"), ("one", "every")):
+            link = f"link {current} ?scope={other}#question"
+            expected.extend([link, "/" + link])
+        for scope in ("one", "every"):
+            expected.extend([f"{scope}-exercise", f"task {scope}", f"/task {scope}", f"/{scope}-exercise"])
+        for scope in ("one", "every"):
+            expected.extend([f"help {scope}", f"{scope}-hints",
+                             "details first", "/details first", "details second", "/details second",
+                             f"/{scope}-hints", f"{scope}-solution", "details solution",
+                             "/details solution", f"/{scope}-solution", f"/help {scope}"])
+        expected.append("/main")
+        if self.stack or self.events != expected:
+            raise ValueError("Check the scope of each question, link, hint and solution against its markers")
+
+
 def validate_conjugators(page, spec, lookup):
     """Check the selected problem, witness and answer against the live drafts."""
+    QuestionScopes().check(page)
     targets = spec["successors"]
     if (set(targets) != {"one", "every"} or targets.keys() != spec["assumptions"].keys() or
             len(set(targets.values())) != 2 or

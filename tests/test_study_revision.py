@@ -14,11 +14,13 @@ def checkout(tmp_path):
     for folder in ("tools", "library/study", "library/evidence/revisions",
                    "library/evidence/routes", "library/atoms/actions"):
         shutil.copytree(REPO / folder, tmp_path / folder)
-    (tmp_path / "library/atoms/cosets").symlink_to(REPO / "library/atoms/cosets")
+    for cluster in ("cosets", "techniques", "linear", "extensions", "linear-maps"):
+        (tmp_path / "library/atoms" / cluster).symlink_to(REPO / "library/atoms" / cluster)
     (tmp_path / "lean").mkdir()
-    for path in ("lean/Arche", "lean/Arche.lean", "tests"):
+    (tmp_path / "lean/Arche").mkdir()
+    for path in ("lean/Arche/Lessons", "tests"):
         (tmp_path / path).symlink_to(REPO / path)
-    for pin in ("lean-toolchain", "lakefile.toml", "lake-manifest.json"):
+    for pin in ("lean-toolchain", "lakefile.toml", "lake-manifest.json", "Arche.lean", "Arche/Lessons.lean"):
         shutil.copyfile(REPO / "lean" / pin, tmp_path / "lean" / pin)
     return tmp_path
 
@@ -144,3 +146,44 @@ def test_an_old_report_cannot_inject_notes_into_a_shared_rebuild(checkout):
     result = build(checkout, "--route", "orbit-counting", "--since", before)
     assert result.returncode != 0
     assert "private-note" not in result.stderr
+
+
+@pytest.mark.parametrize("edit", ["swapped", "duplicate", "ambiguous", "misplaced", "wrong-help", "default"])
+def test_a_rebuild_refuses_help_that_the_browser_would_show_for_the_wrong_question(checkout, edit):
+    _, before, _ = read(checkout, "--scope", "every")
+    page = checkout / "library/study/conjugators.html"
+    source = page.read_text()
+    one, every = '<div data-scope="one">', '<div data-scope="every">'
+    if edit == "swapped":
+        altered = source.replace(one, "TEMP").replace(every, one).replace("TEMP", every)
+    elif edit == "duplicate":
+        altered = source.replace(one, one + "</div>" + one)
+    elif edit == "ambiguous":
+        altered = source.replace(every, '<div data-scope="one" data-scope="every">')
+    elif edit == "misplaced":
+        altered = source.replace("<!-- reading:every-solution -->",
+                                 "</div><!-- reading:every-solution -->").replace(
+                                     "<!-- /reading:every-solution -->", "<!-- /reading:every-solution --><div>")
+    elif edit == "default":
+        altered = source.replace('data-default="every"', 'data-default="one"')
+    else:
+        altered = source.replace('data-help="first"', 'data-help="second"', 1)
+    page.write_text(altered)
+    result = build(checkout, "--scope", "every", "--since", before)
+    assert result.returncode != 0 and "scope" in result.stderr
+    assert list((checkout / "build/study").glob("*.html")) == [before.with_suffix(".html")]
+
+
+@pytest.mark.parametrize("route,importer,missing", [
+    ((), "Arche.lean", "Arche.Lessons"),
+    (("--route", "orbit-counting"), "Arche.lean", "Arche.Lessons"),
+    (("--route", "orbit-trace"), "Arche/Lessons.lean", "Arche.Lessons.Actions.OrbitTrace"),
+])
+def test_a_disconnected_project_import_stops_the_preview(checkout, route, importer, missing):
+    _, before, _ = read(checkout, *route)
+    path = checkout / "lean" / importer
+    path.write_text(path.read_text().replace(f"import {missing}\n", ""))
+    result = build(checkout, *route, "--since", before)
+    assert result.returncode != 0
+    assert "import" in result.stderr and missing in result.stderr
+    assert list((checkout / "build/study").glob("*.html")) == [before.with_suffix(".html")]

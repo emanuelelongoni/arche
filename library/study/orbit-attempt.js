@@ -1,5 +1,5 @@
 // Save only on request. The public page starts the same for every visitor.
-{
+if (document.getElementById('attempt')) {
   const byId = id => document.getElementById(id)
   // file: links can navigate instead of downloading. Make an offline copy
   // from just the published paragraphs, before any interaction or storage read.

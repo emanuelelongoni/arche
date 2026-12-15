@@ -1,24 +1,26 @@
 // Save only on request. The public page starts the same for every visitor.
-{
+if (document.getElementById('attempt')) {
   const byId = id => document.getElementById(id)
   // file: links can navigate instead of downloading. Make an offline copy
   // from just the published paragraphs, before any interaction or storage read.
   const prompt = [...document.querySelectorAll('[data-public]')].map(node => node.outerHTML).join('\n')
-  const question = new Blob([`<!doctype html>
+  if (byId('export')) {
+    const question = new Blob([`<!doctype html>
 <html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Who else gets there? · Archē</title>
 <style>body{max-width:35em;margin:3rem auto;padding:0 1rem;color:#1c302c;background:#fcfbf6;font:1.2rem/1.6 Georgia,serif}</style>
 <header>Archē · Orbit–stabiliser · Draft</header><main>${prompt}</main></html>`], { type: 'text/html' })
-  byId('export').onclick = () => {
-    const link = document.createElement('a')
-    link.href = URL.createObjectURL(question)
-    link.download = 'orbit-question.html'
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+    byId('export').onclick = () => {
+      const link = document.createElement('a')
+      link.href = URL.createObjectURL(question)
+      link.download = 'orbit-question.html'
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+    }
+    byId('export').hidden = false
   }
-  byId('export').hidden = false
 
-  const key = 'arche.orbit-stabiliser'
+  const key = 'arche.' + (document.querySelector('main').dataset.question || 'orbit-stabiliser')
   const attempt = byId('attempt')
   // Capture the nested evidence and authored help before reader.js detaches
   // spoilers. Control IDs alone cannot distinguish replacement content.
@@ -44,12 +46,12 @@
   function showGoal() {
     byId('return-goal').textContent = 'On your return · ' + goal.selectedOptions[0].label
   }
-  goal.onchange = showGoal
-  for (const route of [short, guided]) {
+  if (goal) goal.onchange = showGoal
+  for (const route of [short, guided].filter(Boolean)) {
     // Clicking the already-selected route also makes an explicit choice.
     route.onclick = () => {
       chosen = true
-      if (short.checked && lamp) lamp.open = false
+      if (short?.checked && lamp) lamp.open = false
     }
   }
 
@@ -77,7 +79,7 @@
   function valid(record) {
     return typeof record.text === 'string' && typeof record.short === 'boolean' &&
       ['cosets', 'question'].includes(record.stop) &&
-      [...goal.options].some(option => option.value === record.goal) &&
+      (goal ? [...goal.options].some(option => option.value === record.goal) : record.goal === '') &&
       [...report.options].some(option => option.value === record.report) &&
       (record.editions === undefined || (record.editions && typeof record.editions === 'object' &&
         !Array.isArray(record.editions) && Object.values(record.editions).every(text => typeof text === 'string'))) &&
@@ -116,8 +118,9 @@
       const open = folds.filter(id => byId(id).open)
       const used = new Set([...open, ...seen])
       revisions.push({
-        stop, short: short.checked, text: attempt.value, goal: goal.value, report: report.value,
-        open, seen: [...seen],
+        stop, short: short?.checked ?? false, text: attempt.value, goal: goal?.value ?? '', report: report.value,
+        // A keyboard save can precede the queued toggle event.
+        open, seen: [...used].filter(id => Object.hasOwn(labels, id)),
         editions: Object.fromEntries([...used].map(id => [id, editions.get(id)]))
       })
       localStorage.setItem(key, JSON.stringify({ version: 1, prompt, revisions }))
@@ -130,7 +133,7 @@
   }
 
   byId('save').onclick = () => save('question')
-  byId('save-detour').onclick = () => save('cosets')
+  if (byId('save-detour')) byId('save-detour').onclick = () => save('cosets')
   byId('resume').onclick = () => {
     try {
       const revisions = historyHere()
@@ -146,9 +149,11 @@
       }
       if (attempt.value !== savedText && !confirm('Replace your unsaved writing with the saved attempt?')) return
       // An explicit choice on this visit takes precedence over a bookmark.
-      if (!chosen) (record.short ? short : guided).checked = true
-      goal.value = record.goal
-      showGoal()
+      if (goal) {
+        if (!chosen) (record.short ? short : guided).checked = true
+        goal.value = record.goal
+        showGoal()
+      }
       report.value = record.report
       savedText = attempt.value = record.text
       // A revision without edition information can still restore the writing.
@@ -158,12 +163,12 @@
       showHelp()
       closeDisclosures()
       for (const id of folds) byId(id).open = record.open.includes(id) && unchanged(id)
-      if (short.checked && lamp) lamp.open = false
+      if (short?.checked && lamp) lamp.open = false
       listRevisions(revisions.length)
       revision.value = String(number)
       notice.textContent = 'Resumed revision ' + number + '.' +
         (sameHelp ? '' : ' Some help has changed or is unavailable. Only unchanged help was restored.')
-      byId(!short.checked && record.stop === 'cosets' ? 'cosets' : 'question').focus()
+      byId(short && !short.checked && record.stop === 'cosets' ? 'cosets' : 'question').focus()
     } catch {
       notice.textContent = 'Could not resume. Your work remains on this page.'
     }
@@ -180,15 +185,18 @@
     if (!confirm(warning)) return
     // Clearing the open page must work even after storage permission changes.
     savedText = attempt.value = ''
-    goal.selectedIndex = report.selectedIndex = 0
-    byId('return-goal').textContent = ''
+    report.selectedIndex = 0
+    if (goal) {
+      goal.selectedIndex = 0
+      byId('return-goal').textContent = ''
+      byId('detour-notice').textContent = ''
+      chosen = false
+      guided.checked = true
+    }
     seen.clear()
     showHelp()
     closeDisclosures()
     listRevisions(0)
-    byId('detour-notice').textContent = ''
-    chosen = false
-    guided.checked = true
     if (keepOtherVersion) {
       notice.textContent = 'Page cleared. Saved attempts for the other version were kept.'
       return
@@ -200,5 +208,6 @@
       notice.textContent = 'Page cleared. Could not erase saved attempts in this browser.'
     }
   }
-  byId('bookmark').hidden = byId('pause').hidden = false
+  byId('bookmark').hidden = false
+  if (byId('pause')) byId('pause').hidden = false
 }

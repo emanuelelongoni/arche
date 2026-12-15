@@ -1,0 +1,29 @@
+id: fld.frobenius.separate.proof
+kind: proof
+cluster: frobenius
+status: draft
+body: Suppose there were an isomorphism from G(Ω) to G(U). Send φ across and take a cube
+  root of its image, possible because every element of G(U) is a cube. The inverse isomorphism
+  preserves cubing, so it would give a cube root of φ on Ω. The cubic stage forbids this.
+source:
+  path: library/study/frobenius.html
+references: []
+proves: fld.frobenius.separate
+requires:
+- atom: fld.frobenius.cube-onto
+  capability: apply
+  reason: Take a cube root on U of the image of φ under a supposed isomorphism.
+- atom: fld.frobenius.cube
+  capability: apply
+  reason: Rule out the resulting cube root on Ω by the obstruction at degree 3.
+steps:
+- id: solve
+  output: The image of φ has a cube root in G(U).
+- id: transport
+  output: An isomorphism would solve the impossible equation on Ω.
+  after:
+  - solve
+lean:
+  declaration: Arche.Frobenius.distinguish
+  path: lean/Arche/Lessons/Frobenius.lean
+  scope: Apply cubeRootOf to the image of φ. Transport its cube root back and invoke noRoot.

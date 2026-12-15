@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you take a cube root of Frobenius? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<header><strong>Archē</strong> Fields and topology</header>
+<main>
+<div class="meta">An investigation <span>Draft</span></div>
+<h1>Can you take a cube root of Frobenius?</h1>
+<p class="lead">I have a machine that raises each element of a field to its
+<i>q</i>th power. Can you give me a machine that does the same job
+in three turns?</p>
+<p>Fix a finite field F of size <i>q</i> and one algebraic closure Ω.
+Write K(d) for the field of size q<sup>d</sup> inside Ω, for d positive.
+Take two unions. In the first, use every positive degree. In the second,
+keep just degrees 1, 2, 4, 8, … . Call this smaller list the doubling tower.</p>
+<p>On each union let φ be Frobenius, x ↦ x<sup>q</sup>. Does there exist
+an automorphism σ fixing F with <strong>σ³ = φ</strong>?
+Three turns means composition. Decide both cases, describe all the
+automorphisms and ask whether integral powers of φ give them all. What
+can you tell from any finite list of observations? Which elements do
+all those powers fix?</p>
+<label for="prediction">Your prediction and the first test you would make</label>
+<textarea id="prediction" rows="3"></textarea>
+<p class="note">Notes stay on this open page. Compare your reasoning yourself.
+This reading assumes field extensions, automorphisms, congruences and
+basic topology for the last part. Each detour opens a new tab.</p>
+<details><summary>Hint 1 · Test the cube on one field</summary><div>
+<p>On K(4), try a power of φ. Count the turns after cubing.
+Which exponents would work if you could throw away blocks of four?</p>
+</div></details>
+<details><summary>Hint 2 · Where might the cube fail?</summary><div>
+<p>On K(d), φ has period d and every F-automorphism is a power of φ.
+Try K(3). Is that field available in both unions? What will you need
+to check before using a different exponent at each stage?</p>
+<a href="finite-towers.html#attempt" target="_blank" rel="noopener">Investigate the missing cubic</a>
+</div></details>
+<a href="#prediction">Resume your prediction</a>
+<section id="comparison">
+<h2>A different answer on each field?</h2>
+<p>Suppose I tell you how to act on every K(d) in the list. You pick an
+element, look up a field containing it and use my instruction there.
+What might go wrong on your second visit to that same element?</p>
+<fieldset>
+<legend>Choose an entry</legend>
+<label><input name="depth" type="radio" value="learn" checked> Start with inclusions</label>
+<label><input name="depth" type="radio" value="known"> I know the finite field test</label>
+</fieldset>
+<p class="guided">The test for K(d) ⊆ K(e) is d ∣ e. For instance, on
+the full list we can compare any two instructions on a field whose degree
+is their product. On the doubling list take the later index. In each
+case any two stages fit in one. This is what <em>directed</em> means here.</p>
+<p class="short">Use K(d) ⊆ K(e) exactly for d ∣ e. Both lists are directed
+by divisibility.</p>
+<p>We use the finite field theorem. On K(d), φ has order d and generates
+the F-automorphism group. We also use the fact that φ is an
+automorphism on every algebraic extension of F. A handy description of K(d) inside Ω is the set
+of solutions of x<sup>q<sup>d</sup></sup> = x.</p>
+<p><a href="residues.html#all" target="_blank" rel="noopener">Recall compatible residues</a> ·
+<a href="cofinal-stages.html" target="_blank" rel="noopener">Try changing the list of stages</a></p>
+<details class="solution"><summary>Read and assemble an automorphism</summary><div>
+<h3>Read the instructions</h3>
+<p>We want to give every element just one image. First ask what an
+honest automorphism σ would have to report. It takes solutions of the
+power equation to solutions, since it preserves powers. Its inverse
+does too. So it acts on K(d) as a power of φ.</p>
+<p>Which power? Two exponents give the same action on the whole
+field exactly when they agree modulo d, by the order d. Record
+one class a(d) in ℤ/dℤ. If d divides e, the instruction at e must give
+the same images on K(d). So <strong>a(e) reduces to a(d)</strong>.</p>
+<p>For example, one turn and three turns give identical images on
+K(2), since 1 and 3 agree modulo 2. On K(4) they give different
+maps, since 1 and 3 differ modulo 4. A report of 1 at degree two
+therefore allows either of these choices at degree four.</p>
+<h3>Run the instructions</h3>
+<p>Now start with any family obeying that rule. Find a stage K(d)
+containing x, pick a nonnegative representative n of a(d) and send x
+to φ<sup>n</sup>(x). The order test handles changes of representative.
+If a second stage also contains x, put them in a common stage.
+The instruction there gives each earlier instruction on restriction.
+Hence both give the very same image of x.</p>
+<p>That common stage does another job. Put x and y together
+and use one power there for x, y, x + y and xy. This proves both
+operation laws, and every power fixes F. The image of x stays in its
+stage, so we can compose two instructions there. Composition adds
+their residues. The zero family acts identically, so negating all
+the residues gives a two-sided inverse.</p>
+<h3>Check both returns</h3>
+<p>Read back the assembled map. On each whole field it uses the
+prescribed class, which the order test recovers uniquely.
+Assemble the reports from σ instead and you recover σ on every
+element, since each belongs to a stage. Thus the group is precisely
+the additive group of compatible families, called the inverse limit.</p>
+<p class="note"><a href="../../lean/Arche/Lessons/Frobenius.lean">Lean construction</a></p>
+</div></details>
+</section>
+<section id="topology">
+<h2>How much can a test tell you?</h2>
+<p>You may name as many elements as you like, provided your list
+ends. I will tell you their images under an automorphism. Could
+you ever rule out my having used an ordinary power of φ?</p>
+<details class="solution"><summary>Compare finite observations</summary><div>
+<h3>Turn a test into a neighbourhood</h3>
+<p>Keep one automorphism σ in mind. Its basic neighbourhoods for
+the <strong>Krull topology</strong> ask for agreement on a finite
+extension of F inside the union. At the identity this is pointwise
+fixing. Translate by σ to obtain agreement with σ.</p>
+<p>Why can we work with the listed stages alone? A finite extension
+of a finite field has only finitely many elements. Put each in a
+stage and combine two stages at a time until one contains the lot.
+Even for the empty list we could take a stage containing zero.
+Agreement there passes every original test. Conversely each stage is
+itself a finite extension, so its agreement test is allowed.</p>
+<h3>Read the same test twice</h3>
+<p>Give each residue group the discrete topology and take the subspace
+topology on compatible families inside the product. A basic
+neighbourhood specifies finitely many coordinates. We use two
+continuity tests. A map into any indexed product is continuous exactly
+when each coordinate map is continuous. For a map into a subspace we
+can check continuity after including the values in the ambient space.</p>
+<p>Fix a degree d. By the order test the coordinate at d stays
+unchanged exactly when the maps agree on K(d). This agreement
+defines a neighbourhood, so the coordinate is locally constant.
+Both continuity tests now give continuity of recording.</p>
+<p>In reverse, the preimage under assembly of agreement on K(d)
+asks only for the prescribed coordinate at d, an open condition.
+This proves assembly is continuous too.</p>
+<h3>Imitate σ</h3>
+<p>Take any neighbourhood. Choose one stage whose agreement
+test suffices. Read off σ's exponent there and use that single
+power of φ everywhere. It passes. So even these nonnegative
+powers meet every neighbourhood, and the subgroup of integral
+powers is dense. Did the exponent have to stay the same as
+the test became harder?</p>
+<h3>Read the fixed field</h3>
+<p>Anything fixed by the subgroup is fixed by φ itself. Hence
+x<sup>q</sup> = x, putting x in K(1), the base field because its
+degree is one. Every F-automorphism fixes each scalar. Thus both
+groups have exactly F as fixed field. This still leaves open whether
+the groups are equal.</p>
+</div></details>
+</section>
+<section id="answer">
+<h2>Back to three turns</h2>
+<p>If one exponent had to work everywhere, what equation would it
+satisfy? If many exponents are allowed, where must they agree?</p>
+<details class="solution"><summary>Answer the cube question and test equality</summary><div>
+<h3>Choose the right limit</h3>
+<p>On the full list, every x in Ω belongs to a finite simple extension
+of F, hence to a listed field. The doubling union U is a field by
+directedness. Its stages are the very same subfields as before. Indeed
+the equation x<sup>q<sup>d</sup></sup> = x has the same solutions inside
+U as in Ω whenever the whole K(d) lies in U. But a generator of K(3)
+cannot belong to U, since 3 divides no power of two.</p>
+<p>Thus on Ω we have the additive group of the <strong>profinite
+integers</strong> ℤ̂, using every positive modulus. On U we have the
+additive group of the <strong>2-adic integers</strong> ℤ₂, using powers
+of two, including the forced zero class modulo one. Here 2 comes from
+the degrees. The field characteristic can be different.</p>
+<h3>Try to divide one turn by three</h3>
+<p>One turn has class 1 everywhere. The report for a cube is
+a(d) + a(d) + a(d). So the test at d is
+<strong>3a(d) = 1 in ℤ/dℤ</strong>. At d = 3 it fails outright.
+There is no cube root on Ω.</p>
+<p>At d = 2<sup>r</sup> the class of 3 is a unit by coprimality.
+Multiply by its inverse. Each equation now has a unique answer.
+Reduce any higher answer to a lower stage. It still solves the
+equation there, so by uniqueness it is the lower answer. This
+is the compatibility we needed. Assemble the family to get the
+unique cube root on U.</p>
+<h3>Could the root be a familiar power?</h3>
+<p>An integral power φ<sup>k</sup> has class k everywhere by the
+group law, including for negative k. If it gave our root,
+<strong>3k − 1</strong> would be divisible by every power of two.
+Three divides 3k but cannot divide 1. So 3k − 1 is nonzero.
+Choosing a power of two greater than its
+absolute value gives a contradiction. So the dense subgroup on U
+is proper.</p>
+<h3>Return to Ω</h3>
+<p>Under the two identifications, restricting to U just picks
+out the power-of-two coordinates. To check this on x, find one
+doubling stage containing x. Both maps use the same power there.</p>
+<p>We need one further result, the extension theorem for embeddings.
+View an F-automorphism of U as an embedding into Ω. Since Ω/U is
+algebraic and Ω is algebraically closed, the embedding extends to an
+F-embedding of Ω in itself. Every such embedding of an algebraic
+extension into itself over its base is onto. So every binary family
+lifts to a full one. In particular lift the root to τ. It cannot be
+an integral power either, since its selected coordinates would
+then give that same integer on U. This proves properness on Ω.</p>
+<p>The maps τ³ and φ agree on every doubling stage. On K(3)
+the cube has report 0 while φ has report 1. Thus restriction loses
+information.</p>
+<h3>Was there anything special about one turn?</h3>
+<p>Keep the binary family b of inverses of 3. Pick any binary family a.
+Their product ba is compatible, since reduction preserves multiplication.
+And <strong>3(ba) = (3b)a = a</strong>. So we can divide any binary
+family by three.</p>
+<p>Now pick an arbitrary F-automorphism σ of U. Take its report for a,
+assemble ba and cube the result. Its report is a again, hence this
+cube is σ. In short, every automorphism of U over F is a cube.</p>
+<p>This distinguishes the two groups even if we forget their topologies.
+A group isomorphism would allow us to send φ on Ω across, solve the cube
+equation there and bring a solution back. The cubic stage forbids it.</p>
+<h3>Would factorials do better?</h3>
+<p>Yes. Regard the restrictions of two automorphisms as functions
+from each K(d) to the common target Ω. Following an inclusion and then applying
+the map gives exactly the original restriction,
+so each system is a cocone. The change-of-stages theorem says a
+cocone on the positive factorial degrees has a unique extension to
+all degrees, since d divides d! and any two factorials divide the one
+with larger index. Thus agreement on the factorial fields gives
+agreement at every stage and hence everywhere. Equal maps of course
+pass all these tests.</p>
+<p><a href="#prediction">Revisit your first test</a></p>
+</div></details>
+</section>
+<section id="pair">
+<h2>A test you can run by hand</h2>
+<p>On Ω, two people offer φ³ and φ¹¹ as approximations to a
+cube root. Would testing the maps on K(8) tell them apart?
+Would K(16)? Which offers pass the cube test on each of those
+two fields? Can you distinguish the maps on K(6)? Explain your
+tests using the order of Frobenius.</p>
+<label for="practice">Your test of the pair</label>
+<textarea id="practice" rows="3"></textarea>
+<a href="#practice">Resume the pair after a detour</a>
+<details><summary>Hint 1 · Compare the pair</summary><div>
+<p>On K(d), compare the exponents modulo d. For the cube test,
+which exponents should you compare with 1?</p>
+</div></details>
+<details><summary>Hint 2 · Make three turns with each of the pair</summary><div>
+<p>Multiply each exponent by three before reducing. Keep the two
+questions separate. Can two maps agree and both fail the test?</p>
+</div></details>
+<details class="solution"><summary>Check the pair</summary><div>
+<p>Use the order d twice, for equality and then for the cube.
+Modulo 8 the exponents 3 and 11 agree. Modulo 16 they differ,
+and modulo 6 they differ too. So the first test cannot separate
+the maps. Either of the other fields can.</p>
+<p>The cubes have exponents 9 and 33. Both are 1 modulo 8.
+Only 33 is 1 modulo 16. Thus on K(16) keep φ¹¹. If you compared
+the original exponents directly with 1, you tested for a single
+turn. Revisit the question about three turns.</p>
+<a href="#prediction">Return to the first question</a>
+</div></details>
+</section>
+<details class="evidence"><summary>Sources and proofs</summary><div>
+<p>This is an original investigation. The starting results are
+<a href="../sources/F.p208-211.frobenius.json">Roman IV, Theorem 11.13</a>
+and the correction to <a href="../sources/F.x11.19.json">Roman IV, exercise 11.19</a>.
+The two residue systems come from
+<a href="../sources/A.xVIII.1.19.json">Aluffi VIII.1.19</a> and
+<a href="../sources/A.xVIII.1.20.json">Aluffi VIII.1.20</a>.</p>
+<ul>
+<li><a href="../atoms/frobenius/fld.frobenius.group.proof.yaml">Two maps and the group law</a> ·
+<a href="../atoms/frobenius/fld.frobenius.towers.yaml">Two towers</a> ·
+<a href="../atoms/frobenius/fld.frobenius.towers.proof.yaml">Two unions</a></li>
+<li><a href="../atoms/frobenius/fld.frobenius.krull.proof.yaml">Krull neighbourhoods</a> ·
+<a href="../atoms/frobenius/fld.frobenius.indexed-product.yaml">Indexed product criterion</a> ·
+<a href="../atoms/top-limits/top.limits.quoted-subspace.yaml">Subspace criterion</a> ·
+<a href="../atoms/frobenius/fld.frobenius.continuity.proof.yaml">Continuity both ways</a></li>
+<li><a href="../atoms/frobenius/fld.frobenius.dense.proof.yaml">Density</a> ·
+<a href="../atoms/frobenius/fld.frobenius.strict.proof.yaml">Properness</a> ·
+<a href="../atoms/frobenius/fld.frobenius.fixed.proof.yaml">Fixed field</a></li>
+<li><a href="../atoms/frobenius/fld.frobenius.question.solution.yaml">Cube solution</a> ·
+<a href="../atoms/frobenius/fld.frobenius.restriction.proof.yaml">Restriction</a> ·
+<a href="../atoms/frobenius/fld.frobenius.injective.witness.yaml">Lost information</a></li>
+<li><a href="../atoms/frobenius/fld.frobenius.divide-family.proof.yaml">Division of any family</a> ·
+<a href="../atoms/frobenius/fld.frobenius.cube-onto.proof.yaml">Every cube target on U</a></li>
+<li><a href="../atoms/frobenius/fld.frobenius.separate.proof.yaml">Different groups</a> ·
+<a href="../atoms/frobenius/fld.frobenius.factorials.proof.yaml">Factorials</a> ·
+<a href="../atoms/frobenius/fld.frobenius.pair.yaml">Pair problem</a> ·
+<a href="../atoms/frobenius/fld.frobenius.pair.solution.yaml">Pair solution</a></li>
+</ul>
+<p><a href="../evidence/frobenius.md">Replay guide</a> ·
+<a href="../../lean/Arche/Lessons/Frobenius.lean">Formal proofs</a> ·
+<a href="../../tests/frobenius.lean">Import checks</a></p>
+</div></details>
+</main>
+</html>

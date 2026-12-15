@@ -78,6 +78,14 @@ tab. Close it and use *Resume my grid argument*. The
 [replay guide](../evidence/cofinal-stages.md) traces the upper bound
 argument and its limits. All disclosures work offline without scripts.
 
+In [Can you take a cube root of Frobenius?](frobenius.html), predict
+what three turns can do on two field towers. Compare your instructions
+with [the residues](residues.html#all), then ask what a finite test
+would miss. Try a [new pair of powers](frobenius.html#pair) before
+opening the answer. Notes last for the open page. The offline
+[proof guide](../evidence/frobenius.md) maps the arguments and
+the return via factorials.
+
 In [Which pairs can you tell apart?](topology.html), try two spaces
 with only two points each. Defend two square diagrams and test a gluing
 over a nonempty space. Open *Compare with the book* separately when ready.

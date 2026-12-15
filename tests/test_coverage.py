@@ -189,7 +189,7 @@ def test_unfinished_source_reconstruction_is_visible_from_the_short_edition_repo
     assert "rows" not in report
     assert "splitting-field" in report["unsolved"]["F.x11.18"]
     assert report["mathematics"]["parts"] == {"of": 11, "missing": 1, "disputed": 1, "draft": 9}
-    assert report["source"]["passages"] == {"of": 61, "partial": 3, "missing": 58}
+    assert report["source"]["passages"] == {"of": 61, "partial": 4, "missing": 57}
     assert report["release"]["unassessed"] == 212
 
 
@@ -298,3 +298,16 @@ def test_later_square_pages_refer_back_without_recounting_the_owner():
     assert edition["rows"][later]["backlinks"][unit] == link
     assert edition["source"]["passage_maps"].count(unit) == 1
     assert edition["source"]["starts"]["of"] == 82
+
+
+def test_finite_generator_quote_keeps_the_printed_argument_open():
+    unit = "F.p208-211.frobenius"
+    report = coverage("--edition", "F", "--unit", "F.p208-211", "--passage", "F.p208-211")
+    passage = report["detail"]["passage_maps"][unit]
+    theorem = passage["occurrences"][unit]
+    assert (theorem["pdf"], theorem["printed"], theorem["label"]) == (
+        [208, 209], [215, 216], "Theorem 11.13")
+    assert "proof" in passage["gaps"]
+    assert passage["guide"] == "library/evidence/frobenius.md"
+    assert report["formal"]["proofs"]["of"] == 0
+    assert report["release"]["completed"] == 0

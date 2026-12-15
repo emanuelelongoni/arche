@@ -1,0 +1,18 @@
+id: fld.frobenius.two-tests
+kind: example
+cluster: frobenius
+status: draft
+body: One and three turns give equal maps on K(2) because 1 and 3 agree modulo 2. They give
+  distinct maps on K(4) because they differ modulo 4. Thus a report of 1 in degree two allows
+  either choice in degree four.
+source:
+  path: library/study/frobenius.html
+references: []
+requires:
+- atom: fld.frobenius.group.proof
+  capability: apply
+  reason: Use the order test on each of the two fields.
+lean:
+  declaration: Arche.Frobenius.twoTests
+  path: lean/Arche/Lessons/Frobenius.lean
+  scope: Equality on degree two and failure of equality on degree four for one and three turns.

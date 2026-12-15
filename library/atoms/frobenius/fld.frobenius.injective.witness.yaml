@@ -1,0 +1,42 @@
+id: fld.frobenius.injective.witness
+kind: witness
+cluster: frobenius
+status: draft
+body: Lift the binary root family to a full family and let τ be its automorphism. Compare τ³
+  and φ. Their reports agree at every doubling degree because tripling the chosen class gives
+  one. On K(3) the first report is zero and the second is one, so they disagree there.
+source:
+  path: library/study/frobenius.html
+references: []
+refutes: fld.frobenius.injective
+requires:
+- atom: fld.frobenius.restriction
+  capability: apply
+  reason: Lift a chosen binary instruction.
+- atom: fld.frobenius.cube.proof
+  capability: apply
+  reason: Triple the given root at doubling stages and compare modulo 3.
+- atom: fld.frobenius.group.proof
+  capability: apply
+  reason: Pass from a whole-stage equality to equality of coordinates and back.
+steps:
+- id: lift
+  output: Choose a lift τ.
+- id: agree
+  output: The cube agrees with φ on U.
+  after:
+  - lift
+- id: differ
+  output: At degree 3 the reports differ.
+  after:
+  - lift
+lean:
+  declaration: Arche.Frobenius.witness
+  path: lean/Arche/Lessons/Frobenius.lean
+  scope: Actual maps agreeing throughout U and disagreeing on K(3). lost is the corresponding
+    residue witness.
+relations:
+- relation: contrasts-with
+  target: fld.frobenius.factorials
+  reason: The factorial fields determine the full map while the doubling fields lose a cubic
+    test.

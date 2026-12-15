@@ -1,0 +1,34 @@
+id: fld.frobenius.question.solution
+kind: solution
+cluster: frobenius
+status: draft
+body: Report one class on each stage. The class of a cube is three times the class of its root.
+  Modulo three this cannot give one. Modulo each power of two division by three works uniquely
+  and is compatible under reduction, so the doubling union has exactly one cube root. Every
+  finite test is passed by a suitable power, yet no integral power gives that root or any lift
+  to Ω. Testing φ itself shows that the common fixed field is F in both cases.
+source:
+  path: library/study/frobenius.html
+references: []
+solves: fld.frobenius.question
+requires:
+- atom: fld.frobenius.group
+  capability: apply
+  reason: Describe the whole group by its compatible classes.
+- atom: fld.frobenius.cube.proof
+  capability: apply
+  reason: Decide existence and uniqueness on the two diagrams.
+- atom: fld.frobenius.strict.proof
+  capability: apply
+  reason: Exclude integral powers using 3k − 1 and lift the obstruction.
+- atom: fld.frobenius.dense.proof
+  capability: apply
+  reason: Imitate an arbitrary automorphism on any finite test.
+- atom: fld.frobenius.fixed
+  capability: apply
+  reason: Identify exactly the fixed elements for the cyclic subgroup.
+lean:
+  declaration: Arche.Frobenius.answer
+  path: lean/Arche/Lessons/Frobenius.lean
+  scope: The cube answers, both density results, powers omitted in each tower and fixed fields.
+    Tower.comparison describes all automorphisms for full and binary.

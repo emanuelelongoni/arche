@@ -1,0 +1,22 @@
+id: x.ring.witt.sixty-four.sylow
+cluster: wedderburn
+kind: problem
+status: draft
+body: |-
+  Use Sylow in the unit group of order 63 to obtain an abelian subgroup G of order
+  9.
+source:
+  path: library/sources/A.xIV.2.17.json
+  part: sylow
+references:
+- A.xIV.2.17
+- x.ring.witt.sixty-four
+requires:
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Obtain a Sylow 3-subgroup among the units.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Establish commutativity of the order-nine subgroup.
+task:
+  context: x.ring.witt.sixty-four

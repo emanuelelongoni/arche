@@ -1,0 +1,25 @@
+id: x.ring.witt.size
+cluster: wedderburn
+kind: problem
+status: draft
+body: |-
+  Prove the following. For positive integers a, n with a > 1, if Φₙ(a) divides a −
+  1 then n = 1. Consider the size of the product over primitive roots.
+source:
+  path: library/sources/A.xVII.5.12.json
+  part: intact
+references:
+- A.xVII.5.12
+requires:
+- atom: ring.witt.cyclotomic
+  capability: read
+  reason: Interpret Φₙ as the product indexed by primitive roots.
+task:
+  hints:
+  - ask: Find the nearest point
+    assumes:
+    - ring.witt.distance-tools
+  - ask: Estimate the product
+    assumes:
+    - ring.witt.cyclotomic
+    - ring.witt.distance-tools

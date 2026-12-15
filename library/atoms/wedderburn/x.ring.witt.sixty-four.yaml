@@ -1,0 +1,28 @@
+id: x.ring.witt.sixty-four
+cluster: wedderburn
+kind: problem
+status: draft
+body: |-
+  Prove that a division ring R with 64 elements is commutative.
+
+  1. Use Sylow in the unit group of order 63 to obtain an abelian subgroup G of
+  order 9.
+  2. Show that no proper division subring of R contains G.
+  3. Prove that all ring elements commuting with every member of G form a division
+  subring containing G.
+  4. Place G in the centre and use the centre as a division subring to finish.
+source:
+  path: library/sources/A.xIV.2.17.json
+  part: intact
+references:
+- A.xIV.2.17
+- x.ring.witt.square
+task:
+  parts:
+  - x.ring.witt.sixty-four.sylow
+  - x.ring.witt.sixty-four.unique
+  - x.ring.witt.sixty-four.centraliser
+  - x.ring.witt.sixty-four.centre
+details:
+  comparison: The prime square case illustrates the same conclusion under a different order
+    hypothesis.

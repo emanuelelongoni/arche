@@ -1,0 +1,19 @@
+id: x.ring.witt.sixty-four.centraliser
+cluster: wedderburn
+kind: problem
+status: draft
+body: |-
+  Prove that all ring elements commuting with every member of G form a division
+  subring containing G.
+source:
+  path: library/sources/A.xIV.2.17.json
+  part: centraliser
+references:
+- A.xIV.2.17
+- x.ring.witt.sixty-four
+requires:
+- atom: ring.witt.centraliser-division
+  capability: adapt
+  reason: Extend III.2.10 from one centraliser to their intersection.
+task:
+  context: x.ring.witt.sixty-four

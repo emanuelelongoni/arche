@@ -1,0 +1,22 @@
+id: ring.witt.centre-field
+cluster: wedderburn
+kind: statement
+status: draft
+body: |-
+  The centre of a division ring with 0 ≠ 1 is a field under its inherited
+  operations.
+source:
+  path: library/sources/A.xIII.2.9.json
+  part: field-result
+references:
+- A.xIII.2.9
+- arche.witt.centre-repair
+- x.ring.witt.centre-facts.field
+requires:
+- atom: ring.witt.division-literal
+  capability: read
+  reason: Use the inverse condition exactly as printed in III.1.13.
+- atom: ring.witt.field
+  capability: read
+  reason: Check the distinct identities as well as commutativity and inverses in the
+    centre.

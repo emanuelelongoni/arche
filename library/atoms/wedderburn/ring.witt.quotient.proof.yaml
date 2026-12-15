@@ -1,0 +1,50 @@
+id: ring.witt.quotient.proof
+cluster: wedderburn
+kind: proof
+status: draft
+body: |-
+  V.2.13 yields d ∣ n since a > 1. Collect from the cyclotomic product for n all
+  indices dividing d. They give Xᵈ − 1. The remaining product P includes Φₙ since n
+  ∣ n but n ∤ d. At a the removed factor is positive, so P(a) is exactly the given
+  quotient. Its factors are integers and include Φₙ(a).
+source:
+  path: library/sources/A.xVII.5.13.json
+  part: quotient-proof
+references:
+- arche.witt.quotient
+requires:
+- atom: ring.witt.read-exponents
+  capability: apply
+  reason: Read d ∣ n from the numerical divisibility at a > 1.
+- atom: ring.witt.product
+  capability: apply
+  reason: Partition Xᵐ − 1 by the positive divisors of m.
+- atom: ring.witt.integral
+  capability: apply
+  reason: Interpret evaluated factors and their products as integers.
+steps:
+- id: read
+  output: Infer d ∣ n.
+  inputs:
+  - ring.witt.read-exponents
+- id: collect
+  output: Write Xⁿ − 1 = (Xᵈ − 1)P(X) using the unused indices for P.
+  after:
+  - read
+  inputs:
+  - ring.witt.product
+- id: retain
+  output: The index n occurs in P by strict inequality.
+  after:
+  - collect
+- id: evaluate
+  output: Since aᵈ − 1 > 0, the quotient is P(a), divisible by Φₙ(a).
+  after:
+  - retain
+  inputs:
+  - ring.witt.integral
+lean:
+  declaration: Arche.Witt.quotientFactor
+  path: lean/Arche/Lessons/Rings/Witt.lean
+  scope: readExponents, setAside, keepTop and exact division after evaluation in ℤ.
+proves: ring.witt.quotient

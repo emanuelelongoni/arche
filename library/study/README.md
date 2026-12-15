@@ -50,6 +50,12 @@ over a nonempty space. Open *Compare with the book* separately when ready.
 The [proof guide](../evidence/topology.md) follows the argument through
 both diagrams, the trials and the transfer.
 
+In [Which factor survives?](witt.html), follow Aluffi’s divisibility
+problem to a class equation. Try the entire ring problem first or start
+with the quotient. Withdraw one result and locate the broken inference.
+The [proof guide](../evidence/witt.md) traces the two separate arguments
+and the work outstanding for each.
+
 In [Can fixed points count orbits?](orbit-counting.html), count the marks
 first or split the grid first. Open either proof’s evidence and return to
 your attempt. The [replay guide](../evidence/orbit-counting.md) explains
@@ -147,6 +153,8 @@ lake env lean ../tests/lattice_probe.lean
 lake env lean ../tests/finite_towers.lean
 lake env lean ../tests/unique_left_identity.lean
 lake env lean ../tests/topology.lean
+lake env lean ../tests/witt.lean
+lake env lean ../tests/witt_conventions.lean
 ```
 
 ## Mathematical scope

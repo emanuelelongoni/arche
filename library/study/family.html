@@ -24,7 +24,7 @@ spoil that continuity by sliding the sensor as you turn the dial?</p>
 <a href="#transpose">Begin with families</a>
 </nav>
 <p class="note">The experiment uses continuous real functions,
-ordinary arithmetic and open intervals. The rectangle needs only
+open intervals and the two topology tests stated below. The rectangle needs
 elementary topology and the stated shrinking theorem. You can try
 either one first.</p>
 <section id="diagonal" aria-labelledby="sensor-title">
@@ -35,10 +35,12 @@ Write C(ℝ, ℝ) for the set of these possible calibrations, all continuous
 real functions on the line.</p>
 <p>Give that set the <strong>pointwise topology</strong>. Regard each
 function as its list of values, one for each x, in the product of copies
-of ℝ. Give the continuous functions the subspace topology. By the
-subspace test, we can check the family in the full product. By the
-product test, continuity there means precisely that t ↦ fₜ(x)
-is continuous for each fixed x.</p>
+of ℝ. Give the continuous functions the subspace topology.</p>
+<p>Use two standard tests. For a map into a subspace, continuity
+is equivalent to continuity after including it in the ambient space.
+For a map into a product, it is equivalent to continuity of each
+coordinate. So to check t ↦ fₜ, first view the family in the full
+product and then check t ↦ fₜ(x) for each fixed x.</p>
 <p>Can you satisfy all these tests while t ↦ fₜ(t) is discontinuous at zero?
 Check that your functions really are continuous in x. Decide whether
 the reader</p>
@@ -80,8 +82,10 @@ counts as a nondiscrete source.</p>
 by the two coordinate tests. A reader continuous at (f₀, 0) would
 therefore give a continuous reading there along the path.
 The isolated dip at zero rules that out.</p>
-<p class="note">A different example works if both kinds of fixed slices
-pass and one continuous path of pairs fails. Check all three demands.</p>
+<p class="note">Check a different formula against the same three demands.
+Do both kinds of fixed slices pass? Does the diagonal reading fail
+at zero? Another continuous path of pairs could refute continuity of
+the reader while leaving the diagonal question open.</p>
 </div></details>
 <a href="#trial">Retry the sensor experiment</a>
 </section>
@@ -136,7 +140,7 @@ Nest one inside the other.</p>
 set of positions at which f reads in U, is open and contains x.</p>
 <p><strong>Shrink.</strong> Here we use local compactness together
 with Hausdorffness. By the shrinking theorem (2.19), choose V open
-and K equal to its compact closure with</p>
+and take K to be its compact closure, the smallest closed set containing V. Then</p>
 <p class="formula">x ∈ V ⊆ K ⊆ f⁻¹(U).</p>
 <p>Why insist on a neighbourhood? On the real line the singleton {0}
 is compact, yet no open interval about zero fits inside it.
@@ -162,6 +166,12 @@ e gives the continuous reader E in the other order.</p>
 functions we still have two questions. Let X be the positions, Y the
 readings and Z any space of settings. Use the compact-open topology on
 C(X, Y) and ordinary products throughout.</p>
+<details><summary>Entering here? Recall the function test</summary><div>
+<p>C(X, Y) consists of the continuous maps from X to Y. For K compact
+in X and U open in Y, S(K, U) asks a map to send all of K into U.
+These sets form a subbasis for the compact-open topology. Use
+e(x, f) = f(x) for point-first evaluation.</p>
+</div></details>
 <p>A family a assigns each z in Z a continuous map a(z) from X to Y.
 A log g records one value in Y at each pair (x, z) in X × Z.
 The rule linking them is</p>
@@ -194,7 +204,8 @@ x ↦ g(x, z). Call this calibration a(z).
 Making a this way is <em>currying</em>.</p>
 <p><strong>Ask one question about a whole row.</strong> We need
 a continuous map a into C(X, Y). By the subbasis test it suffices to
-pull back each S(K, U) to an open set. Pick z in that inverse image.
+pull back each S(K, U) to an open set. Take K compact and U open,
+then pick z in that inverse image.
 Every x in K gives g(x, z) ∈ U. Can we vary the setting by an amount
 that works for all those x together?</p>
 <p><strong>Widen the slice.</strong> We use the Tube Lemma. In a product,
@@ -212,7 +223,7 @@ K came with the test. We never had to find a compact neighbourhood.</p>
 <section id="return" aria-labelledby="shift">
 <h2 id="shift">Set the sensor in motion again</h2>
 <p>Use the usual real line for both inputs and for the readings.
-Use compact-open on the calibrations. First take the log
+Give the continuous calibrations the compact-open topology. First take the log
 g(x, t) = x + t. Use the two directions to get a continuous family
 and recover a continuous log. What happens when x = t?</p>
 <p>Then take any assignment of calibrations b(t) whose reading b(t)(t)
@@ -231,7 +242,7 @@ consequence you can test.</p>
 <details><summary>Practice hint 2 · Track the path</summary><div>
 <p>The real line is locally compact Hausdorff. Apply splitting to
 addition, conjoining to its family. For the last question, if b
-were continuous at zero, what would happen on applying E to (b(t), t)?</p>
+were continuous at zero, what would happen on evaluating the pair (b(t), t)?</p>
 </div></details>
 <details class="solution"><summary>Compare the two readings</summary><div>
 <p><strong>Add.</strong> Addition of the two projections is continuous.
@@ -246,8 +257,9 @@ reading by compact-open evaluation. This contradicts the observed
 discontinuity. In the first experiment, any family giving that discontinuity
 therefore fails the compact-open continuity test at zero.
 Changing the topology changes which families qualify.
-The numerical readings stay the same. For the ratio example the
-diagonal reads one away from zero and zero at zero. That rules out
+The numerical readings stay the same. In the worked example
+fₜ(x) = 2tx / (t² + x²) away from the origin with f₀(0) = 0.
+The diagonal reads one away from zero and zero at zero. That rules out
 compact-open continuity of the family there.</p>
 <a href="#trial">Compare with your original prediction</a>
 </div></details>

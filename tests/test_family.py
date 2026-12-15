@@ -36,3 +36,11 @@ def test_the_sensor_is_original_practice_and_does_not_close_exercise_5_3():
         assert practice[part]["solutions"] == [f"x.top.family.{part}.solution"]
     assert witness["unit"] == "B.p102-105.family"
     assert "B.x5.3" not in witness["occurrences"]
+
+
+def test_public_report_records_the_six_imports_with_their_scopes():
+    report = read("work.py", "coverage", "--edition", "B", "--unit", "B.p102-105")
+    for result in ["evaluate", "split", "join", "test", "reverse", "detect"]:
+        check = report["formal"]["checks"][f"top.family.{result}.proof"]
+        assert check["status"] == "scope-limited"
+        assert check["test"] == "tests/family.lean"

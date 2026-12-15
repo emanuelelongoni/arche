@@ -1,0 +1,67 @@
+{
+  "edition": {
+    "code": "R",
+    "name": "Steven Roman, Abstract Algebra, A Comprehensive Introduction, Volume 3, Ring Theory",
+    "version": "2.0.0",
+    "pages": 226,
+    "sha256": "88fedae5ee9db96f74ed52d280ed35f6ed1c667918df2a357b4453b7e55b997f"
+  },
+  "assignment": "M037",
+  "unit": "R.x1.6",
+  "passage": "R.p037-040",
+  "conventions": "Roman generally includes a unit (printed p. 2). Exercise 6 explicitly suspends that requirement. Multiplication remains associative and need not commute.",
+  "occurrences": {
+    "R.x1.6": {
+      "role": "prompt",
+      "section": "1 Exercises",
+      "label": "6",
+      "pdf": [37, 37],
+      "printed": [26, 26],
+      "y": 191.3,
+      "order": 1,
+      "summary": "Show that the unique left identity of a possibly nonunital ring is a two-sided identity. One proof request without subparts.",
+      "parts": ["intact"]
+    },
+    "R.x1.6.answer": {
+      "role": "supplied-answer",
+      "section": "1 Exercises",
+      "label": "7",
+      "pdf": [37, 37],
+      "printed": [26, 26],
+      "y": 215.3,
+      "order": 2,
+      "summary": "The blue answer proposes be − b − e as a left identity, identifies it with e by uniqueness and concludes be = e. Both the proposed test and the final inference fail in general.",
+      "pairing": {
+        "prompt": "R.x1.6",
+        "reason": "The answer uses the unique left identity e of 6, testing a candidate on arbitrary a to constrain the right product be for every b. Exercise 5 uses inverses, and 8 asks about sequences. Between the black headings 6 and 8 there is only this blue answer label, with no separate prompt 7."
+      },
+      "parts": ["test", "inference"]
+    },
+    "arche.ring.unique-left-identity": {
+      "role": "independent-solution",
+      "origin": "Archē M004, the difference b − be",
+      "order": 3,
+      "summary": "Find a difference invisible to multiplication on the right and add it to e.",
+      "parts": ["solution"]
+    },
+    "arche.ring.blue-seven": {
+      "role": "suggested-correction",
+      "origin": "Archē M004, tests of the supplied argument and a proposed repair",
+      "order": 4,
+      "summary": "Test the first line over the integers and the inference modulo two. Change the last sign of the candidate to plus and conclude be = b.",
+      "parts": ["integers", "parity", "repair"]
+    }
+  },
+  "successors": {
+    "intact": "x.ring.unique-left-identity",
+    "test": "ring.left-identity.false-test",
+    "inference": "ring.left-identity.false-inference",
+    "solution": "x.ring.unique-left-identity.solution",
+    "integers": "ring.left-identity.false-test.witness",
+    "parity": "ring.left-identity.false-inference.witness",
+    "repair": "x.ring.unique-left-identity.repair"
+  },
+  "gaps": {
+    "neighbours": "M037 retains the surrounding passage, the other exercises including 5 and all three parts of 8, and a check for later uses."
+  }
+}

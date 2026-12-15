@@ -1,0 +1,15 @@
+id: ring.left-identity.false-inference
+kind: refuted-claim
+cluster: ring-identities
+status: draft
+body: |-
+  In an associative ring with unique left identity e, for any b, the equality
+  be − b − e = e implies be = e. This is the last inference in the supplied answer.
+requires:
+- atom: ring.one-sided-identity
+  capability: read
+  reason: The antecedent assumes uniqueness of the element satisfying the left law.
+source:
+  path: library/sources/R.x1.6.json
+  part: inference
+references: [R.x1.6.answer]

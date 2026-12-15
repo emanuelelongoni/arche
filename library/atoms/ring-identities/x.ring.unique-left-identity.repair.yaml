@@ -1,0 +1,38 @@
+id: x.ring.unique-left-identity.repair
+kind: solution
+cluster: ring-identities
+status: draft
+solves: x.ring.unique-left-identity
+body: |-
+  **Idea.** Keep the order of the first two terms in the supplied answer.
+  End the candidate with +e so that its product with a contributes +a.
+
+  **Check it.** For arbitrary b and every a, distributivity gives
+  (be − b + e)a = (be)a − ba + ea. By associativity and ea = a this is
+  b(ea) − ba + a = ba − ba + a = a.
+
+  **Read off the result.** Thus be − b + e is a left identity. Uniqueness
+  gives be − b + e = e. Cancelling e additively gives be − b = 0, so
+  be = b. Together with eb = b this is the two-sided law.
+steps:
+- id: candidate
+  output: The corrected candidate be − b + e fixes every a on the left.
+- id: cancel
+  after: [candidate]
+  output: Equating that element to e and cancelling proves the missing law be = b.
+relations:
+- relation: same-idea-as
+  target: x.ring.unique-left-identity.solution
+  reason: Both add a difference to e. Here the difference is be − b and the terms follow the supplied order.
+requires:
+- atom: ring.one-sided-identity
+  capability: apply
+  reason: Test the corrected candidate by distributivity and associativity and cancel e additively.
+source:
+  path: library/sources/R.x1.6.json
+  part: repair
+references: [arche.ring.blue-seven, ring.left-identity.false-test, ring.left-identity.false-inference]
+lean:
+  declaration: Arche.LeftIdentity.repair
+  path: lean/Arche/Lessons/Rings/LeftIdentity.lean
+  scope: Both laws via the corrected candidate be − b + e.

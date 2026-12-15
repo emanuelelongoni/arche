@@ -1,0 +1,27 @@
+id: ring.left-identity.false-test.witness
+kind: witness
+cluster: ring-identities
+status: draft
+refutes: ring.left-identity.false-test
+body: |-
+  **Test just one input.** In the integers 1 is a left identity and any
+  left identity u satisfies u = u·1 = 1. Set e = 1 and b = 0. At a = 1,
+  (be − b − e)a = (0·1 − 0 − 1)·1 = −1, different from 1.
+steps:
+- id: uniqueness
+  output: In the integers 1 fixes everything on the left and any left identity fixes 1.
+- id: test
+  after: [uniqueness]
+  output: At b = 0 and a = 1 the product is −1, which differs from a.
+requires:
+- atom: ring.one-sided-identity
+  capability: apply
+  reason: Check the left law and uniqueness in the integers before testing a single input.
+source:
+  path: library/sources/R.x1.6.json
+  part: integers
+references: [arche.ring.blue-seven, grp.foundations.identity-and-inverse-unique-left-identity]
+lean:
+  declaration: Arche.LeftIdentity.integerTest
+  path: lean/Arche/Lessons/Rings/LeftIdentity.lean
+  scope: The left identity law, uniqueness and the failed product in ℤ.

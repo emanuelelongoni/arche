@@ -1,0 +1,39 @@
+id: x.ring.unique-left-identity.solution
+kind: solution
+cluster: ring-identities
+status: draft
+solves: x.ring.unique-left-identity
+body: |-
+  **Idea.** To use uniqueness we need a second candidate for left identity.
+  Can we change e by exactly the amount we want to prove is zero?
+
+  **Find the difference.** Fix b and put d = b − be. For arbitrary a,
+  da = ba − (be)a = ba − b(ea) = ba − ba = 0 by distributivity,
+  associativity and the given left identity law.
+
+  **Try adding it.** Hence (e + d)a = ea + da = a + 0 = a. This works
+  for every a with the same d, so e + d is a left identity.
+
+  **Use uniqueness.** Now e + d = e. Additive cancellation gives d = 0,
+  so b = be. As b was arbitrary and eb = b already, e is two-sided.
+steps:
+- id: difference
+  output: For fixed b the difference d = b − be satisfies da = 0 for every a.
+- id: candidate
+  after: [difference]
+  output: The element e + d is a left identity.
+- id: uniqueness
+  after: [candidate]
+  output: Equality with e forces d = 0 and hence be = b, while eb = b holds by assumption.
+requires:
+- atom: ring.one-sided-identity
+  capability: apply
+  reason: Distribute and reassociate in the difference step, test all right factors, then cancel in the additive group.
+source:
+  path: library/sources/R.x1.6.json
+  part: solution
+references: [arche.ring.unique-left-identity]
+lean:
+  declaration: Arche.LeftIdentity.twoSided
+  path: lean/Arche/Lessons/Rings/LeftIdentity.lean
+  scope: Both laws for the given e in any associative ring, using e + (b − be).

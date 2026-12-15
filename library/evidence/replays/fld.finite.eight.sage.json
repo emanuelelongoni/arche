@@ -1,0 +1,22 @@
+{
+  "path": "library/evidence/replays/fld.finite.eight.sage.py",
+  "sha256": "8a6383acc2c9a3de59574da62c05c8ee9c466608f8e5d66e66b52379b773ece5",
+  "exit": 0,
+  "output_lines": 4,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=\"$PWD/build/dot_sage\" timeout 60 sage -python library/evidence/replays/fld.finite.eight.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "fld.finite.eight",
+    "fld.finite.inclusion",
+    "fld.finite.directed-exhaustion.witness"
+  ],
+  "scope": "Enumerate all elements of the Conway field of order 4096. Compare the Frobenius fixed sets at the six divisors of 12 and test where each non-base element of the cubic occurs. Covers only q = 2 and the listed degrees. The infinite tower and all-parameter results are separate Lean proofs.",
+  "output": [
+    "Sage 10.10",
+    "Sizes at degrees (1, 2, 3, 4, 6, 12) = [2, 4, 8, 16, 64, 4096]",
+    "All 36 ordered inclusion tests passed",
+    "All six non-base cubic elements miss degrees 1, 2 and 4 and occur at 3! = 6"
+  ]
+}

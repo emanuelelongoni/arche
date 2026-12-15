@@ -11,3 +11,10 @@ source:
   path: library/sources/F.x11.19.json
   part: closure
 references: [F.x11.19, F.x11.19.answer, x.fld.finite.directed-union]
+requires:
+  - atom: fld.finite.context
+    capability: read
+    reason: "Use the fixed base F, its cardinality q and the chosen closure Ω."
+  - atom: x.fld.finite.directed-union
+    capability: read
+    reason: "Use the family, notation and hypotheses from the intact question."

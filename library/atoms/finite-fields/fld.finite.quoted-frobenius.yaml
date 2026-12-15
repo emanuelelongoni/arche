@@ -1,0 +1,17 @@
+id: fld.finite.quoted-frobenius
+cluster: finite-fields
+kind: statement
+status: draft
+body: |-
+  Raising to the qth power on Ω is a field endomorphism fixing F.
+source:
+  path: library/sources/F.x11.19.json
+  part: quoted-frobenius
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.context
+    capability: read
+    reason: "Use the fixed base F, its cardinality q and the chosen closure Ω."
+annotations:
+  quoted:
+    - "Assumed at this point. See the pinned Mathlib declaration FiniteField.frobeniusAlgHom."

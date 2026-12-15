@@ -1,0 +1,16 @@
+id: fld.finite.splitting
+cluster: finite-fields
+kind: refuted-claim
+status: draft
+body: |-
+  For an irreducible polynomial over F of degree d, knowing that
+  the coefficients lie in K(n) suffices to identify its splitting field
+  over F with K(dn).
+source:
+  path: library/sources/F.x11.18.json
+  part: splitting
+references: [arche.finite.all-degrees]
+requires:
+  - atom: fld.finite.context
+    capability: read
+    reason: "Use the fixed base F, its cardinality q and the chosen closure Ω."

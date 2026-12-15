@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can one point see enough? · Products · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    #rule { display: block; width: 100%; height: auto; font: 1.15rem/1.5 Georgia, serif;
+      color: var(--ink); padding: .6rem; border: 1px solid #87978e; border-radius: .4rem }
+    button { font: 600 1rem/1.5 system-ui; padding: .7rem 1rem; margin: .6rem 0;
+      border-radius: .4rem; border: 0; background: var(--green); color: white; cursor: pointer }
+    output:not([hidden]) { display: block; color: var(--green); padding: .8rem 1rem;
+      background: #edf2eb; border-radius: .45rem; font-weight: 500 }
+    #lamps label::after { content: ""; margin-left: auto; width: 1.2rem; height: 1.2rem;
+      border-radius: 50%; border: .1rem solid var(--quiet); background: var(--paper) }
+    #lamps label:has(:checked)::after { background: #ffd05c; border-color: #9e581e }
+  </style>
+  <script defer src="product-test.js"></script>
+  <script defer src="reader.js"></script>
+</head>
+<body>
+<header><strong>Archē</strong> <span>Products in sets and groups</span></header>
+<main>
+  <div class="meta">Definition <span>Draft fixture</span></div>
+  <h1>Can one point see enough?</h1>
+  <p class="lead">Left lamp on, right lamp off. You send a single code to the lighting desk.
+    What must the desk promise you?</p>
+  <p>It needs a code for that request. It also needs a code for each of the other three.
+    And if the operator reads you back both lamp settings, you want to know which code you sent.
+    So the job is to provide <strong>exactly one code for each pair</strong>.</p>
+  <p class="note">Try this practice example privately. Your readiness is unassessed.
+    Start with functions. The second part assumes groups and homomorphisms.</p>
+
+  <section>
+    <div class="meta">First proposal · Sets</div>
+    <h2>Send one point</h2>
+    <p>Call the set of codes P. Two functions p₁ and p₂ read off the settings in X and Y,
+      the sets of possible left and right readings. In our example both are {0, 1},
+      with 1 for on.</p>
+    <p>Use a set with a single point ★ as our source. Call this set <strong>1</strong>.
+      A function a from <strong>1</strong> to X picks a left reading, namely a(★).
+      We call such an arrow a <em>global element</em> of X.
+      Use b to pick the right reading and u to pick the code.</p>
+    <svg viewBox="0 0 310 160" role="img"
+      aria-label="From 1 via the unknown arrow u to P, then via p₁ to X and p₂ to Y. Direct arrows a and b give the requested readings.">
+      <text x="155" y="21" style="font-style: normal; font-weight: bold">1</text>
+      <text x="155" y="146">P</text><text x="17" y="146">X</text><text x="293" y="146">Y</text>
+      <path d="M140 21L26 122m1 -13l-1 13l13 -1 M170 21L284 122m-1 -13l1 13l-13 -1"/>
+      <path d="M155 33V118" stroke-dasharray="5 6"/>
+      <path d="M149 107l6 11l6 -11 M136 139H39l11 -6m-11 6l11 6 M174 139H271l-11 -6m11 6l-11 6"/>
+      <text x="66" y="63">a</text><text x="244" y="63">b</text><text x="174" y="84">u</text>
+      <text x="91" y="123">p₁</text><text x="219" y="123">p₂</text>
+    </svg>
+    <p><strong>The test.</strong> For each <var>a : 1 → X</var> and <var>b : 1 → Y</var>, require exactly one
+      <var>u : 1 → P</var> with</p>
+    <p class="lead">p₁ ∘ u = a &nbsp; and &nbsp; p₂ ∘ u = b.</p>
+    <p>Follow u first, then read the result. For our request, p₁ must read 1 and p₂ must read 0
+      on the code u(★). That single input settles both equations.
+      Any setting can be the value of a function on ★, so the test lets us ask for every pair.</p>
+  </section>
+
+  <section>
+    <div class="meta">Your turn · Groups</div>
+    <h2>Would you trust this test?</h2>
+    <p>Keep the diagram. Now P, X and Y are groups, the arrows are homomorphisms
+      and <strong>1</strong> is the one-element group. In both settings we use a
+      <em>terminal object</em> as our source. This means there is exactly one arrow
+      from each object <em>into</em> <strong>1</strong>. Our test uses arrows <em>out</em> of <strong>1</strong>.</p>
+    <p>For a product of groups we also need the codes to combine correctly.
+      Multiplying codes must multiply their readings in each group.</p>
+    <p>Will our test recognise a product of groups? Could a desk pass and still miss a pair
+      of settings, or have two codes for one pair? Try to settle the question.
+      If the test lets a bad desk through, keep the equations and propose a better test.</p>
+    <label for="prediction">Your prediction and reasoning</label>
+    <textarea id="prediction" rows="3" autocomplete="off"></textarea>
+    <p class="note">You can edit these notes at any time. The page never sends, saves or grades them.</p>
+    <details>
+      <summary>Hint 1 · What can you ask for?</summary>
+      <div>
+        <p>Let each lamp use the group C₂, with settings 0 and 1 added modulo two.
+          What value can a homomorphism from the one-element group take at its only element?
+          Think about what happens to the identity for addition, zero.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Hint 2 · Compare two lists</summary>
+      <div>
+        <p>Take X and Y both equal to C₂, the group {0, 1} under addition modulo two.
+          Try P = 1, the one-element group, and let both readings be zero.
+          Make two lists. Which pairs can the arrows a and b request?
+          Which settings could the operator ask you for?</p>
+      </div>
+    </details>
+    <details class="solution">
+      <summary>Try the desk · See the outcome</summary>
+      <div>
+        <h3>A desk with just one code passes</h3>
+        <p>Take X and Y both equal to C₂, the group {0, 1} under addition modulo two.
+          Use the one-element group for P. Both readings send its only code to 0.</p>
+        <p><strong>Count requests.</strong> Homomorphisms preserve the identity.
+          The only element of the source group is its identity, so a and b must both
+          send it to 0. Those constant maps do preserve addition.
+          The only request the test sees is (0, 0).</p>
+        <p><strong>Count answers.</strong> There is exactly one u between the two one-element groups.
+          It sends the lone input to our lone code. Both readings give 0, as required.</p>
+        <div id="lamps" hidden>
+          <fieldset>
+            <legend>Now ask the operator for a setting. Tick a lamp to turn it on.</legend>
+            <label><input id="left" type="checkbox" checked> Left lamp</label>
+            <label><input id="right" type="checkbox"> Right lamp</label>
+          </fieldset>
+          <output aria-label="Desk response" for="left right" aria-live="polite"></output>
+        </div>
+        <p><strong>Compare with the job.</strong> Ask for (1, 0). The first reading would have
+          to be 1. No code can do that. We lost existence before we even got to uniqueness.
+          The test accepted the desk because it could never ask that question.</p>
+        <p class="note">This checks one example in groups. The job in sets still makes sense.
+          Can you see what changed about the arrows?</p>
+        <a href="#prediction">Return to your prediction</a>
+      </div>
+    </details>
+  </section>
+
+  <details>
+    <summary>Propose a new test</summary>
+    <div>
+      <h2>Which requests will you admit?</h2>
+      <p>Replace the top of the diagram by a group S. For each S you choose, and each
+        <var>a : S → X</var> and <var>b : S → Y</var>, still demand exactly one <var>u : S → P</var>
+        with <var>p₁ ∘ u = a</var> and <var>p₂ ∘ u = b</var>.</p>
+      <p>Which source or sources would you use to recognise products in groups?
+        Could a desk still hide a missing pair? Could it hide a spare code?</p>
+      <form hidden autocomplete="off">
+        <label for="rule">Your source rule</label>
+        <p class="note" id="format">Enter a group name, symbol or short phrase.
+          This fixture recognises a few rules. Keep your reasoning in your notes above.</p>
+        <input id="rule" type="text" required aria-describedby="format">
+        <button>Check my rule</button>
+        <output aria-label="Source rule feedback" for="rule" hidden aria-live="polite"></output>
+      </form>
+      <details>
+        <summary>Hint · Try a different source</summary>
+        <div>
+          <p>Pick a particular element s in your source. Can you prescribe the value of a(s)
+            freely, or do the group laws already limit your choice? Ask the same question about b(s).</p>
+        </div>
+      </details>
+      <details class="solution">
+        <summary>Compare two repairs · Includes answers</summary>
+        <div>
+          <p class="note">These are the two accepted rules in this fixture.
+            Catching one bad desk is not a proof that a rule works in general.</p>
+          <h3>Ask from every source</h3>
+          <p>Keep both equations and insist on exactly one answer for every pair of arrows
+            from every group S. In any category, use every object S. This is the definition
+            of a binary product.</p>
+          <p>Try it on the one-code desk with both lamps in C₂. Use C₂ itself as S.
+            Ask the left lamp to copy the input and the right to stay off.
+            These homomorphisms are the identity and the zero map.
+            At input 1 you need (1, 0), so there is no possible u.</p>
+          <h3>Ask from the integers</h3>
+          <p>For groups, try just the infinite cyclic group ℤ under addition.
+            Keep <em>all</em> pairs of homomorphisms out of it and still require
+            exactly one u for each pair.</p>
+          <p>For the same desk, let the left reading be the remainder modulo two
+            and the right reading be zero. Both respect addition.
+            At input 1 you again demand (1, 0).</p>
+          <p><strong>What remains to prove?</strong> If you know where 1 goes,
+            where must a homomorphism send 2, 0 and −1? Try extending a chosen image
+            to all the integers. To justify this test for groups you still need to recover
+            a unique code for each pair and show that encoding pairs respects multiplication.</p>
+          <p>Look back at your test. Can you make it ask for the missing setting?
+            What would you do with a desk that has <em>two</em> codes for the same pair?</p>
+          <a href="#prediction">Back to your notes</a>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <details class="evidence">
+    <summary>Sources and scope · Includes answers</summary>
+    <div>
+      <p>Peter Smith, <cite>Introducing Category Theory</cite>, third edition 3.4a,
+        §12.1(a–b), printed pages 97–98 (PDF 115–116). The first test, the one-element
+        group and Definition 47 come from this passage. The lamp experiment and the
+        suggestion to try the integers are Archē additions.</p>
+      <p>The <a href="../atoms/cat-products/cat.products.binary.yaml" download>draft definition</a>
+        gives the general test. The <a href="pair-codes.html">dial lesson</a>
+        studies its two equations. Neither is required to try this question.</p>
+      <p>This fixture has no Lean certificate for its examples or for the group rule.
+        A match compares a source name with the examples here. It adds no theorem,
+        prerequisite or study credit.</p>
+    </div>
+  </details>
+</main>
+</body>
+</html>

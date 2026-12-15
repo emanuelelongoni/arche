@@ -1,0 +1,15 @@
+id: x.fld.finite.change-base
+cluster: finite-fields
+kind: problem
+status: draft
+body: |-
+  For positive m and n, compare the algebraic closures of K(m) and
+  K(n) in Ω. Inspect the first term in the proposed common family.
+source:
+  path: library/sources/F.x11.20.json
+  part: intact
+references: [F.x11.20, F.x11.20.answer]
+requires:
+  - atom: fld.finite.context
+    capability: read
+    reason: "Use the fixed base F, its cardinality q and the chosen closure Ω."

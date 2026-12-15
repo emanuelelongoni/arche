@@ -1,0 +1,35 @@
+id: x.fld.finite.directed-union.solution
+cluster: finite-fields
+kind: solution
+status: draft
+solves: x.fld.finite.directed-union
+body: |-
+  The request fails. The terms 2ⁱ meet the hypotheses. A generator
+  of K(3) cannot occur since 3 divides no such term. The union is
+  a field, but the answer's comparison with factorials confuses size
+  with divisibility. Requiring every positive d to divide a term
+  is necessary and sufficient. The factorial family passes this test.
+source:
+  path: library/sources/F.x11.19.json
+  part: solution
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.directed-exhaustion.witness
+    capability: exhibit
+    reason: "Refute the printed request."
+  - atom: x.fld.finite.directed-union.field.solution
+    capability: explain
+    reason: "Retain the valid field argument."
+  - atom: x.fld.finite.directed-union.closure.solution
+    capability: diagnose
+    reason: "Identify the failed comparison."
+  - atom: x.fld.finite.directed-union.repair.solution
+    capability: prove
+    reason: "Give the exact repair."
+  - atom: fld.finite.factorials
+    capability: apply
+    reason: "Contrast Roman’s successful factorial family."
+lean:
+  path: lean/Arche/Lessons/FiniteTowers.lean
+  declaration: Arche.FiniteTowers.missingCubic
+  scope: "Counterexample to the intact request. The linked component solutions use unionField, largerDegree, repair and factorials."

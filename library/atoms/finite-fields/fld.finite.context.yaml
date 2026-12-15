@@ -1,0 +1,18 @@
+id: fld.finite.context
+cluster: finite-fields
+kind: definition
+status: draft
+body: |-
+  Let F be a field of finite order q. Fix one algebraic closure Ω of F.
+  A stage K(d) means the subfield of Ω of size qᵈ, for d positive.
+  Degrees are over F. F(x) denotes the least subfield containing F and x.
+  For a list a₀, a₁, … of positive integers write U(a) for the union of
+  K(aᵢ). The list is directed if any two entries divide a common entry.
+source:
+  path: library/sources/F.x11.19.json
+  part: context
+references: [arche.finite.directed-union]
+lean:
+  path: lean/Arche/Lessons/FiniteTowers.lean
+  declaration: Arche.FiniteTowers.stages
+  scope: "An ordinary set union of the fixed fields K, indexed from zero. The definition has meaning for all naturals, and size claims require positive degrees."

@@ -1,0 +1,22 @@
+id: fld.finite.eight
+cluster: finite-fields
+kind: example
+status: draft
+body: |-
+  For q = 2 the doubled degrees begin with fields of sizes 2, 4,
+  16 and 256. K(3) has eight elements and is missing from this union.
+source:
+  path: library/sources/F.x11.19.json
+  part: eight
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.directed-exhaustion.witness
+    capability: apply
+    reason: "Specialise the absent generator to a base of size two."
+  - atom: fld.finite.fixed-field
+    capability: compute
+    reason: "Read each size as two raised to its degree."
+lean:
+  path: lean/Arche/Lessons/FiniteTowers.lean
+  declaration: Arche.FiniteTowers.eight
+  scope: "Size and non-containment of K(3) under q = 2. firstSizes evaluates the four displayed stages."

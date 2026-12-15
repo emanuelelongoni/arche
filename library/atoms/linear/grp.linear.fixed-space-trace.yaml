@@ -1,0 +1,23 @@
+id: grp.linear.fixed-space-trace
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Let ρ be a representation of a finite group G on a finite-dimensional
+  K-vector space V. Assume that the field element n = |G|·1 is nonzero.
+  Then P = n⁻¹∑_g ρ(g) is a projection onto V^G and
+  tr P = (dim V^G)·1 = n⁻¹∑_g tr ρ(g) in K.
+source:
+  path: library/study/orbit-trace.html
+references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: interpret
+  reason: The representation laws specify composition and define the simultaneous fixed space.
+- atom: grp.extensions.elementary-trace-identities
+  capability: read
+  reason: Read the trace of an endomorphism as a scalar in the coefficient field.
+relations:
+- relation: illuminates
+  target: grp.extensions.fixed-space-dimension
+  reason: Over the complex numbers this gives the average trace equality before identifying the character inner product.

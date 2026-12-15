@@ -61,6 +61,12 @@ first or split the grid first. Open either proof’s evidence and return to
 your attempt. The [replay guide](../evidence/orbit-counting.md) explains
 how to inspect a dated local build and the rejected proof substitutions.
 
+[What survives the average?](orbit-trace.html) starts with four counters.
+Try to predict which numbers survive a swap. Follow the columns or go
+straight to Proof C, change the field and try the sign line. The basis
+detour opens in a new tab. Close it to keep your attempt in view. The
+[trace replay guide](../evidence/orbit-trace.md) includes spoilers.
+
 ## Carry a question between sets and groups · M091
 
 From the repository root run `python3 tools/product_reading.py`, then open

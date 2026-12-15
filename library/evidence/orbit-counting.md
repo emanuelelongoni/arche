@@ -52,7 +52,7 @@ The [historical run](computational-runs.json) lists the statement and lemma
 under `orbit_counting.py`. Those source-unit labels provide no new calculation
 for either proof. The claim here covers the finite formula at lines 125–133.
 The infinite-action commentary, Proof C and the comparison starting at line
-219 have separate obligations. The trace return belongs to #245.
+219 have separate obligations. Follow [the trace return](orbit-trace.md) for #245.
 Independent review of `b99ce25b` found that a coordinated change could swap
 proofs or remove a hypothesis without detection. It also found that direct
 entry to B assumed the grid had been explained. This revision binds the

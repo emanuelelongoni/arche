@@ -1,0 +1,31 @@
+id: x.grp.linear.sign-line.solution
+kind: solution
+solves: x.grp.linear.sign-line
+cluster: linear
+status: draft
+body: |-
+  The identity leaves both maps alone under composition. Two negations
+  cancel, as s² = 1 requires. The traces are 1 and −1, and no finite
+  set has size −1. The fixed dimension is their mean, zero. Directly,
+  a fixed t must satisfy −t = t, so 2t = 0 and hence t = 0 in ℚ.
+  Conversely both maps fix zero.
+source:
+  path: library/study/orbit-trace.html
+references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: Use the two multiplication laws and test both actions on t.
+- atom: grp.linear.fixed-space-trace
+  capability: apply
+  reason: Average the traces over ℚ to recover dimension without a point basis.
+steps:
+- id: signRep
+  output: Negation realises the nonidentity move.
+- id: signLine
+  after: [signRep]
+  output: A negative trace precludes a fixed-point count, and the mean and fixed equation agree.
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitTrace.lean
+  declaration: Arche.OrbitTrace.signLine
+  scope: Both traces, the impossibility of a natural count for s, dimension and the full fixed-vector test for the sign action.

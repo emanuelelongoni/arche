@@ -1,0 +1,40 @@
+id: grp.homs.evaluate-at-one.proof
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Idea.** Specify the value at 1 and recover every value, including
+  the ones at negative inputs.
+
+  **Build.** For k in K, the formula n ↦ kⁿ gives a homomorphism since
+  k⁰ = e and k^(m+n) = kᵐkⁿ. Its value at 1 is k.
+
+  **Recover.** For any homomorphism f ∶ ℤ → K the integer n is n
+  times 1 in the additive source. Preservation of integer powers gives
+  f(n) = f(1)ⁿ. Thus rebuilding from the value at 1 returns f itself.
+source:
+  path: library/study/one-probe.html
+references: [x.grp.homs.maps-from-cyclic.02.solution]
+proves: grp.homs.evaluate-at-one
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The sum law makes the proposed inverse produce homomorphisms for every k.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Use integer powers of the generator, including negative powers, to recover f.
+steps:
+- id: build
+  output: The powers of k give a homomorphism with value k at 1.
+- id: recover
+  after: [build]
+  technique: tech.pin-down-a-map-by-generator-images
+  output: Building from f(1) recovers f on the whole source.
+relations:
+- relation: contrasts-with
+  target: x.grp.homs.maps-from-cyclic.02.solution
+  reason: Here preservation of integer powers is quoted. The exercise works through cancellation, induction and inverses and also treats arbitrary infinite cyclic sources.
+lean:
+  declaration: Arche.OneProbe.evaluation
+  path: lean/Arche/Lessons/Products/OneProbe.lean
+  scope: Direct equivalence of sets, with exponentHom for the power law and map_zpow for recovery.

@@ -1,0 +1,18 @@
+id: grp.products.terminal-probe
+kind: refuted-claim
+cluster: products
+status: draft
+body: |-
+  For all groups G, H, P with homomorphisms q₁ ∶ P → G and q₂ ∶ P → H,
+  if the binary product property holds for requests from the trivial group,
+  then it holds for requests from every group.
+source:
+  path: library/study/one-probe.html
+references: []
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: Compare the two source quantifiers in the product property.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read the arrows as maps preserving multiplication.

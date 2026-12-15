@@ -1,0 +1,46 @@
+id: grp.products.terminal-probe.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  **Idea.** Demand one nonzero entry. Give P = 𝟙 two zero maps to
+  the additive group C₂. From 𝟙 both requests must be zero and the only
+  lift meets them. From C₂ take the identity and the zero map. Both
+  are homomorphisms but at 1 the requested pair is (1, 0) and P supplies
+  only (0, 0). Thus P fails the all-source property.
+  From ℤ take reduction modulo two and the zero map. Reduction
+  respects addition and at 1 the very same pair is missing.
+source:
+  path: library/sources/S.p116-119.q01.json
+  part: witness
+references: [arche.products.point-retest]
+refutes: grp.products.terminal-probe
+requires:
+- atom: x.grp.products.point-requests.solution
+  capability: apply
+  reason: Test the implication's hypothesis with both targets C₂.
+- atom: grp.foundations.eg-standard-cyclic-groups
+  capability: apply
+  reason: Use addition modulo two, distinguishing residue 1 from identity 0.
+- atom: cat.products.binary
+  capability: apply
+  reason: A single unliftable request from C₂ contradicts the conclusion.
+steps:
+- id: passes
+  output: The two zero requests have a unique lift at 𝟙.
+- id: missing
+  output: No element of P has readings (1, 0).
+- id: fails
+  after: [missing]
+  output: Identity and zero at C₂ cannot lift.
+- id: retest
+  after: [missing]
+  output: Parity and zero at ℤ cannot lift either.
+relations:
+- relation: non-example-of
+  target: cat.products.binary
+  reason: Both pairs of requested arrows fail existence despite passing the one-point test.
+lean:
+  declaration: Arche.OneProbe.missedRow
+  path: lean/Arche/Lessons/Products/OneProbe.lean
+  scope: Both concrete nonexistence claims, the positive point test and failure of the full group property.

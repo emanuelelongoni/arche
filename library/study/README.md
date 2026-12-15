@@ -26,6 +26,12 @@ when you're ready. The switches and the local check of short source descriptions
 need JavaScript. Keep your reasoning in the notes box to compare it yourself.
 Without scripts, the example and both proposals still open by keyboard.
 
+[Can one group detect a product?](one-probe.html) starts with familiar
+homomorphisms. Choose the guided calculation or go straight to testing
+sources. Try two unfamiliar projections, then compare your argument with
+direct products exercise 11. The [proof guide](../evidence/one-probe.md)
+includes the set comparison and the exercise's method restriction.
+
 In [Can a growing tower miss a field of eight elements?](finite-towers.html),
 try Roman IV 11.18–19 before looking at his proposed proof. Take the second
 hint to reconstruct the inclusion test, or use the short route. Try another
@@ -63,6 +69,7 @@ lake build
 lake env lean ../tests/orbit_stabiliser.lean
 lake env lean ../tests/two_point_action.lean
 lake env lean ../tests/pair_codes.lean
+lake env lean ../tests/one_probe.lean
 lake env lean ../tests/finite_towers.lean
 lake env lean ../tests/unique_left_identity.lean
 ```
@@ -107,12 +114,12 @@ and addition modulo two. The diagram and the two equations stand alone.
    [M017 map](../evidence/pair-codes.md) and
    [draft definition](../atoms/cat-products/cat.products.binary.yaml).
    The lamps, specific groups and second repair are additions.
-4. Production obligations remain separate. M084 (#246) owns the group
-   arguments. Reconcile the one-element desk with two zero readings in C₂,
-   the identity and zero request from C₂, and parity and zero from ℤ.
-   Check the evaluation-at-one proof and its inverse separately from the
-   existing kernel solution. M091 (#263) should join the certified material
-   to the actual attempt, keeping the open question on both return routes.
+4. Under *Sources and scope* open the [group proof](one-probe.html) in a
+   new tab. M084 (#246) tests the two zero readings against identity and
+   zero from C₂, then parity and zero from ℤ. Compare evaluation at one
+   with the existing kernel argument. Close that tab to return here.
+   M091 (#263) should join the certified material to the actual attempt,
+   keeping the open question on both return routes.
    No fixture supplies proof evidence or resolves source coverage.
 
 </details>

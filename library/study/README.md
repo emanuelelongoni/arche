@@ -67,6 +67,11 @@ straight to Proof C, change the field and try the sign line. The basis
 detour opens in a new tab. Close it to keep your attempt in view. The
 [trace replay guide](../evidence/orbit-trace.md) includes spoilers.
 
+In [Can the teams work apart?](gluing.html), decide what two teams have
+to agree on. Compare a linear map on a direct sum with a continuous map
+on a glued space. The [merge rehearsal](../../commission/rehearsal.md)
+checks the two lessons together and records the limits of the analogy.
+
 ## Return to orbit counting · M092
 
 From the repository root run `python3 tools/orbit_reading.py`, then open

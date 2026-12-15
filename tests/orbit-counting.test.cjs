@@ -40,6 +40,7 @@ test('open B directly offline, then inspect A without borrowing the transitive h
   const page = await openQuestion(t, false)
   const read = () => page.getByRole('main').innerText()
   await page.getByText(/proof B .*split/i).press('Enter')
+  assert.match(await read(), /row.*move.*column.*point.*mark.*fix/is)
   await page.getByText(/evidence for B/i).press('Enter')
   assert.match(await read(), /oneOrbitTotal/)
   assert.match(await read(), /Nonempty/)

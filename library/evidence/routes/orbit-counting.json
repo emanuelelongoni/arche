@@ -1,5 +1,28 @@
-[
-  "grp.actions.fixing-pairs-count.proof-sort-the-pairs",
-  "grp.actions.orbit-counting.proof-count-pairs-two-ways",
-  "grp.actions.orbit-counting.proof-reduce-to-one-orbit"
-]
+{
+  "grp.actions.fixing-pairs-count.proof-sort-the-pairs": {
+    "proves": "grp.actions.fixing-pairs-count",
+    "steps": [
+      ["Arche.OrbitCounting.rows"],
+      ["Arche.OrbitCounting.columns"],
+      ["Arche.OrbitCounting.columnSize"],
+      ["Arche.OrbitCounting.fixingPairs"]
+    ]
+  },
+  "grp.actions.orbit-counting.proof-count-pairs-two-ways": {
+    "proves": "grp.actions.orbit-counting",
+    "steps": [
+      ["Arche.OrbitCounting.orbitWeight"],
+      ["Arche.OrbitCounting.totalWeight"],
+      ["Arche.OrbitCounting.countFirst"]
+    ]
+  },
+  "grp.actions.orbit-counting.proof-reduce-to-one-orbit": {
+    "proves": "grp.actions.orbit-counting",
+    "steps": [
+      ["Arche.OrbitCounting.splitRow"],
+      ["Arche.OrbitCounting.splitRows"],
+      ["Arche.OrbitCounting.oneOrbitTotal", "Nonempty X", "IsPretransitive G X"],
+      ["Arche.OrbitCounting.splitFirst"]
+    ]
+  }
+}

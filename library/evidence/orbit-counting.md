@@ -53,25 +53,43 @@ under `orbit_counting.py`. Those source-unit labels provide no new calculation
 for either proof. The claim here covers the finite formula at lines 125–133.
 The infinite-action commentary, Proof C and the comparison starting at line
 219 have separate obligations. The trace return belongs to #245.
-The next M006 task is independent reading at the proposed revision.
+Independent review of `b99ce25b` found that a coordinated change could swap
+proofs or remove a hypothesis without detection. It also found that direct
+entry to B assumed the grid had been explained. This revision binds the
+evidence to the import test and introduces the grid on entry to B.
+The next M006 task is independent reading of those changes.
 
 ## Check another proof map
 
-For a page named `example-route.html`, register its ordered proof IDs in
-`library/evidence/routes/example-route.json`, as in [this list](routes/orbit-counting.json).
+For a page named `example-route.html`, register its proof IDs in reading order
+in `library/evidence/routes/example-route.json`. Follow the
+[orbit-counting witness](routes/orbit-counting.json). Each proof names
+its target and lists its steps in order. The first entry of each step is
+the fully qualified declaration, followed by any local hypotheses. The last
+step supplies the certificate for that proof.
+
 Each evidence list uses `<ol data-proof="…">`. Link the draft and its target
 first, the direct prerequisites next and the Lean file last. In the list,
 put the step IDs and any local inputs in `code` elements in reading order.
 Give the final step its fully qualified declaration name. The catalogue
 validator compares those displayed values and destinations to the live
-records. It checks structure only. Supply a matching `tests/example_route.lean`
-that imports `Arche`, checks types, dependencies and allowed axioms, and
-prints the axiom report of every endpoint.
+records and the registered witness. It checks structure only.
+
+Supply a matching `tests/example_route.lean` that imports `Arche`, checks
+types, dependencies and allowed axioms and prints each endpoint’s axiom
+report. In the [orbit-counting test](../../tests/orbit_counting.lean),
+`proofWitness` assigns each proof ID to the declarations actually imported.
+It reads the extra class and proposition arguments from each declaration’s
+type outside the shared finite-action context. Lean compares the resulting
+map with the registered one and emits a single `Proof evidence` line carrying
+that JSON. The snapshot command also requires this line and checks it against
+the witness it used to validate the page.
 
 To inspect a candidate page without a build, pass its path to `--study`,
 keeping the same filename. The [negative tests](../../tests/test_study_evidence.py)
-alter only temporary copies. One borrows B's certificate and another drops
-the local nonemptiness condition. Lean independently rejects the same-typed
+alter only temporary copies. They swap the two certificates or drop the
+local nonemptiness condition, first in the page and then in matching drafts
+and page together. Lean independently rejects the same-typed
 substitution and the incomplete type in the import test. The negative
 fixtures never enter the library.
 

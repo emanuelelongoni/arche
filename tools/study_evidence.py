@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 import subprocess
 
+from source import unique
+
 
 class ProofLists(HTMLParser):
     def __init__(self):
@@ -44,7 +46,7 @@ def check_page(page, proofs, catalog):
     reader = ProofLists()
     reader.feed(page.read_text(encoding="utf-8"))
     reader.close()
-    if not proofs or reader.current or list(reader.maps) != proofs:
+    if not isinstance(proofs, dict) or not proofs or reader.current or list(reader.maps) != list(proofs):
         raise ValueError(f"{page.name}: expected ordered proof maps for {proofs}")
 
     def link(key):
@@ -58,8 +60,14 @@ def check_page(page, proofs, catalog):
         required = [link(item["atom"]) for item in atom.get("requires", [])]
         links = [link(key), link(atom["proves"]), *required, "../../" + certificate["path"]]
         steps = atom["steps"]
-        if steps[-1]["id"] != certificate["declaration"].split(".")[-1]:
+        # The independent import test also checks this witness. The HTML
+        # and the catalogue cannot authorise each other's coordinated edits.
+        prefix, _, endpoint = certificate["declaration"].rpartition(".")
+        if steps[-1]["id"] != endpoint:
             raise ValueError(f"{key}: final step disagrees with certificate")
+        actual_steps = [[f"{prefix}.{step['id']}", *step.get("inputs", [])] for step in steps]
+        if proofs[key] != {"proves": atom["proves"], "steps": actual_steps}:
+            raise ValueError(f"{key}: expected import witness {proofs[key]}")
         names = [name for step in steps[:-1] for name in (step["id"], *step.get("inputs", []))]
         names.extend([certificate["declaration"], *steps[-1].get("inputs", [])])
         if actual["steps"] != names:
@@ -75,7 +83,7 @@ def check_routes(library, catalog, study=None):
     for record in sorted((library / "evidence/routes").glob("*.json")):
         slug = record.stem
         page = library / "study" / (slug + ".html")
-        proofs = json.loads(record.read_text(encoding="utf-8"))
+        proofs = json.loads(record.read_text(encoding="utf-8"), object_pairs_hook=unique)
         check_page(page, proofs, catalog)
         routes[slug] = proofs
     for page in (library / "study").glob("*.html"):
@@ -113,6 +121,13 @@ def build_snapshot(root, slug, proofs, catalog):
                             stdout=subprocess.PIPE, text=True)
     print(replay.stdout, end="")
     replay.check_returncode()
+    # Require the map produced by the actual import, even if a stale test
+    # prints the right theorem names but never inspects their local premises.
+    prefix = "Proof evidence: "
+    witnesses = [json.loads(line[len(prefix):], object_pairs_hook=unique)
+                 for line in replay.stdout.splitlines() if line.startswith(prefix)]
+    if witnesses != [proofs]:
+        raise ValueError(f"{slug}: missing or mismatched Lean proof witness")
     for key in proofs:
         declaration = catalog[key]["lean"]["declaration"]
         if f"'{declaration}' depends on axioms:" not in replay.stdout:

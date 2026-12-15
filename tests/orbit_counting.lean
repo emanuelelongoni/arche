@@ -42,13 +42,47 @@ def requireUses (name : Name) (steps : List Name) : Elab.Command.CommandElabM Un
     unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
       throwError "{name} depends on {ax}"
 
-run_cmd requireUses ``fixingPairs [``rows, ``columns, ``columnSize]
-run_cmd requireUses ``columnSize [``card_orbit_mul_card_stabilizer_eq_card_group]
-run_cmd requireUses ``totalWeight [``selfEquivSigmaOrbits', ``orbitWeight]
-run_cmd requireUses ``countFirst [``fixingPairs, ``totalWeight]
-run_cmd requireUses ``splitRows [``splitRow]
-run_cmd requireUses ``oneOrbitTotal [``rows, ``columns, ``columnSize, ``orbit_eq_univ]
-run_cmd requireUses ``splitFirst [``splitRows, ``oneOrbitTotal]
+-- Build the independent map from imported theorem names and their actual
+-- local premises. The common finite-action context is checked above.
+open Lean Elab.Command Meta in
+def proofWitness (proofId target : String) (steps : List (Name × List Name)) :
+    CommandElabM (String × Json) := do
+  let checked ← steps.mapM fun (name, deps) => do
+    requireUses name deps
+    let info ← getConstInfo name
+    let inputs ← liftTermElabM <| forallTelescope info.type fun xs _ => do
+      let mut localInputs := #[]
+      for x in xs do
+        let decl ← x.fvarId!.getDecl
+        if decl.binderInfo.isInstImplicit || (← isProp decl.type) then
+          unless [``Group, ``MulAction, ``Fintype].any (decl.type.isAppOf ·) do
+            localInputs := localInputs.push (← ppExpr decl.type).pretty
+      return localInputs
+    return #[name.toString] ++ inputs
+  return (proofId, Json.mkObj [("proves", toJson target), ("steps", toJson checked)])
+
+open Lean in
+run_cmd do
+  let pairs ← proofWitness "grp.actions.fixing-pairs-count.proof-sort-the-pairs"
+    "grp.actions.fixing-pairs-count"
+    [(``rows, []), (``columns, []),
+     (``columnSize, [``card_orbit_mul_card_stabilizer_eq_card_group]),
+     (``fixingPairs, [``rows, ``columns, ``columnSize])]
+  let count ← proofWitness "grp.actions.orbit-counting.proof-count-pairs-two-ways"
+    "grp.actions.orbit-counting"
+    [(``orbitWeight, []), (``totalWeight, [``selfEquivSigmaOrbits', ``orbitWeight]),
+     (``countFirst, [``fixingPairs, ``totalWeight])]
+  let split ← proofWitness "grp.actions.orbit-counting.proof-reduce-to-one-orbit"
+    "grp.actions.orbit-counting"
+    [(``splitRow, []), (``splitRows, [``splitRow]),
+     (``oneOrbitTotal, [``rows, ``columns, ``columnSize, ``orbit_eq_univ]),
+     (``splitFirst, [``splitRows, ``oneOrbitTotal])]
+  let actual := Json.mkObj [pairs, count, split]
+  let source ← IO.FS.readFile "../library/evidence/routes/orbit-counting.json"
+  let .ok expected := Json.parse source | throwError "Invalid proof witness"
+  unless expected == actual do
+    throwError "The route witness differs from the imported proofs: {actual.compress}"
+  IO.println s!"Proof evidence: {actual.compress}"
 
 -- A same-typed substitution and a transitive case missing a necessary hypothesis
 -- must fail here. Neither fixture introduces a declaration in the library.

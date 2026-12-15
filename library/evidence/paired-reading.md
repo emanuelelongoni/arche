@@ -15,7 +15,7 @@ comparison. I read the two entry screens and challenges, inspected the
 archived lessons and followed the arguments, hints and detours in offline
 Chromium. I already knew the results, had the commission’s examples and
 saw both writers’ solutions. The histories below are simulations auditing
-what the page supplies. They are neither blind attempts nor learner data.
+what the page supplies. There were no blind attempts or learner data.
 A second rendering checks navigation, never independent discovery.
 
 ## Repeat the reading
@@ -71,11 +71,11 @@ the prohibition on constructing a map back from G × H. Neither the
 two-composite proof (313–325) nor Astra’s integer-only test is a matched
 answer. Even a correct proof can miss that brief.
 
-* **Direct visit.** Assume groups, composition, homomorphisms and
+* **Direct visit.** Assume groups, subgroups, composition, homomorphisms and
   coordinatewise multiplication. Skip all examples. Fable’s answer
   immediately cites part (a). Without that page I must supply the pairing
   check myself. Lines 293–305 resolve it. Astra spells out the check
-  and tells me which arrow to apply first. Both then spend a fact absent
+  and tells me which arrow to apply first. Both then rely on a fact absent
   from this history when they use the kernel as a subgroup. At the end
   of injectivity Fable goes straight from the trivial kernel to the
   conclusion. Astra names the criterion. I still need to know it.
@@ -103,7 +103,7 @@ Write in the exercise, visit the desk, try a source, follow the proof,
 attempt the mixed readings and return to the exercise. My writing survived
 and the solution stayed closed. Visiting the proof gives away the power
 maps. Reading exercise 11 first has already suggested ℤ. The desk on
-this journey tests explanation of a choice, not spontaneous invention.
+this journey asks me to explain a choice I have already encountered.
 The mixed task changes the maps and asks where commutativity matters,
 but names the test. It gives practice applying it. Fable’s line 824
 points onwards without setting a fresh task. Neither yields a score.
@@ -125,7 +125,7 @@ a column count against that of linear algebra.
   The marks are already entered. The first hint largely repeats the
   diagram and the second supplies the grouping. Fable’s square and
   three-point cases (91–101) give totals and orbit counts before asking
-  for a reason. Opening 104–108 spends the key idea. So does reading
+  for a reason. Opening 104–108 reveals the key idea. So does reading
   the lemma first. Record either as help.
 * **Return.** Supply rational linear algebra, trace linearity and
   invariance, bases of subspaces and direct sums, kernels, dimension,
@@ -133,7 +133,7 @@ a column count against that of linear algebra.
   Withhold the table and orbit–stabiliser on both sides. Compare 220–240
   with `orbit-return.html#projection`. Fable reveals the point basis
   immediately in the idea, computes rank, then returns to the diagonal.
-  Astra asks which action to use. Its first hint spends that choice and
+  Astra asks which action to use. Its first hint gives away that choice and
   its second directs attention to coordinates on an orbit. Starting
   with the diagonal made the second reading of the trace feel necessary
   to me. Neither proof needed a stabiliser calculation or an unsupported
@@ -181,9 +181,129 @@ each fragment in a fresh tab. The [browser checks](../../tests/paired-reading.te
 also exercise matched prompts, distinct disclosures, the evidence for C
 and explicit failure without the archive. They do not measure learning.
 
-**Open at the first reading.** I found entry and disclosure issues, no
-false conclusion in these sampled arguments. Recheck the product
-assumptions on direct and menu entry and the table-to-projection
-transition after author repair. Require a separate mathematical reader
-on the revised work, including any changed proof or hint. This report
-adds no solution, formal evidence or assertion of owner acceptance.
+## Second reading after both author repairs
+
+I reopened both routes at `0123b933c1f2e54ecb890b02dab5066731e93854`
+against the same Fable extracts. The returns and their builders are
+unchanged through `139f9ece`. I rebuilt both HTML files at the earlier
+revision and checked that the later outputs matched byte for byte.
+The two missing transitions are **resolved for these histories**. I
+still knew the answers from the first reading. I completed this rereading
+before requesting the independent mathematical assessment below.
+
+**Product, `c99cd041`.** I assumed familiarity with the meaning of
+subgroup on both sides, since the prompt requires choosing one. I
+withheld the kernel facts and power laws on direct entry. In the menu,
+at `#groups` and in the standalone
+[exercise](../study/one-probe.html#exercise-11), I could see what I
+would need before committing to a proof. I could not find “kernel”
+in the assembled exercise before asking for help.
+
+* Opening the first reminder tells me which subgroup to suspect.
+  It supplies both the subgroup fact and the direction of the injectivity
+  criterion I need. I still have to choose two maps and show that their
+  composites agree. Opening the second makes the power maps easier to
+  find. Both are help. The solution now explains why N can serve as S
+  and checks the addition law even with both reminders closed.
+* On the return I left the reminders shut. I could start at `#probe`,
+  skip the introduction, read the integer proof and then choose
+  *Take on exercise 11*. The same orientation survived. That journey
+  supplies surjectivity in advance. It leaves the subgroup argument
+  to me. In the other direction I left the exercise, tried ℤ at the
+  desk and came back to the same writing with the help folded away.
+
+Fable’s lines 810–820 remain an economical answer for a reader who
+knows the quoted facts. Astra’s reminders now let the less prepared
+reader choose what to bring in. Neither gives a first course on subgroups.
+My preference for deferring the integer-test comparison still stands.
+
+**Orbit counting, `2920240b`.** I first stopped at A with the table
+background alone. It still needs no linear algebra. I then supplied the
+linear prerequisites but withheld the previous averaging example. I
+could leave the table attempt or start afresh at `#projection`, including
+the build without the optional example. Both ways, the new question
+defines P over ℚ and asks me to try applying it twice and to compare
+its image with the fixed vectors. I no longer have to remember studying
+this map. The title of C still suggests the answer to the yes/no part.
+It leaves the choice of action and the proof to me. The header alone
+is therefore a clue, as is the prompt about the image.
+
+Returning with the projection familiar, I could go straight to the
+choice of action. The excursion to joining bases restored my position
+at the exact question, then my projection notes and, on the table
+journey, my original attempt. Fable’s line 222 makes the choice up
+front. It serves a reader seeking the plan of a proof particularly well.
+For a reader trying to invent the action I would pause before that line.
+
+**Independent mathematics.** Astra (merge170h), a separate mathematical
+reader, rederived the arguments before seeing this report or the authors’
+repair notes. Their comparison of `0123b933` against `376511c9` covered
+product lines 805–820 and orbit lines 114–130, 175–201 and 220–245.
+They found no blocking mathematical defect in either revised transition.
+Their targeted declaration-body check and reading distinguished these
+points.
+
+* Exercise 11 uses uniqueness on the kernel and existence at ℤ.
+  The integer-only argument builds a multiplicative inverse and fails
+  the required method. Both reminders now expose the applicable facts.
+* A covers the three fixing-pair counts, including the empty-set
+  boundary. C uses left translation, fixed coordinates on orbits and a
+  basis completed by kernel vectors. The order of the trace calculations
+  changes across versions. Only the column shortcut still needs
+  orbit–stabiliser among the two matrix arguments.
+* In the [four-counter task](orbit-return.md), 2 defeats division, 3
+  leaves 0 and 3 indistinguishable by trace and bound alone, and 5
+  distinguishes the count. The reader separately checked the stronger
+  sufficient bound for recovering equality of the integer totals.
+  Nonemptiness would resolve the ambiguity at 3. That extra information
+  lies outside the question’s permitted data.
+
+This was a scoped review of the two lessons. The mathematical reader
+also reported a pinned build, nine scoped Lean imports and three Sage
+replays at `0525f697`, with the same lesson and Lean inputs. Those
+checks belong to that revision. They do not certify every inherited
+result, this comparison or any learner’s success.
+
+## Reproduce the changed transitions
+
+To keep the earlier and repaired standalone returns side by side,
+run the following from the repository root with both commits available.
+
+```sh
+for rev in a1044ad4 0123b933; do
+  out="build/study/m099-$rev"
+  mkdir -p "$out"
+  git archive "$rev" library/study tools/product_reading.py tools/orbit_reading.py | tar -xf - -C "$out"
+  python3 "$out/tools/product_reading.py"
+  python3 "$out/tools/orbit_reading.py"
+done
+```
+
+Open each copy under `build/study/m099-<rev>/build/study/`. These
+small copies omit the evidence files. Follow evidence links from a
+complete checkout of the corresponding revision. Compare the
+closed and opened reminders at `product-return.html#groups`, then the
+first question at `orbit-return.html#projection` and upon leaving the
+table. The [product](../../tests/product-return.test.cjs) and
+[orbit](../../tests/orbit-return.test.cjs) browser tests cover these
+regressions on the current checkout. The paired page also keeps the
+prior encounter folded so the new question can be attempted first.
+
+With the [browser dependencies](../study/README.md) installed, repeat
+the paired checks with the historical passages explicitly selected.
+
+```sh
+ARCHE_M099_ARCHIVE=1 NODE_PATH="$PWD/build/study/node_modules" node --test tests/paired-reading.test.cjs
+```
+
+The ordinary browser suite uses the current drafts. Both modes also
+deny access to the archive in one isolated failure test. On the M099
+checkout after integrating `139f9ece`, the catalogue, frozen graph and
+anchor checks passed, as did 163 Python tests and 106 browser tests.
+The four paired browser tests also passed with archive selection.
+I did not run Lean or Sage for this editorial comparison.
+
+The source lessons and draft atoms are unchanged. Any future change
+to either prompt, reminder, proof or transition needs a new reading of
+that part. Independent review of the comparison itself and owner
+acceptance are separate decisions.

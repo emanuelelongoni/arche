@@ -4,8 +4,11 @@ const { test } = require('node:test')
 const { pathToFileURL } = require('node:url')
 const { chromium } = require('playwright')
 
+const archive = process.env.ARCHE_M099_ARCHIVE === '1'
+
 async function reading(t) {
-  const built = execFileSync('python3', ['tools/paired_reading.py'], { encoding: 'utf8' }).trim()
+  const args = archive ? ['--archive'] : []
+  const built = execFileSync('python3', ['tools/paired_reading.py', ...args], { encoding: 'utf8' }).trim()
   const browser = await chromium.launch()
   t.after(() => browser.close())
   const page = await browser.newPage({ offline: true, viewport: { width: 320, height: 740 } })
@@ -28,7 +31,11 @@ async function visit(page, name) {
 
 test('exercise 11 retains the forbidden map, separate answers and the first attempt across editions', async t => {
   const page = await reading(t)
-  assert.match(await read(page), /catalogue.*archive.*unchecked/is)
+  if (archive) {
+    assert.match(await read(page), /376511c9.*both lesson digests match/is)
+  } else {
+    assert.match(await read(page), /catalogue.*archive.*unchecked/is)
+  }
   await reveal(page, /Fable.*exercise 11/i)
   assert.match(await read(page), /subgroup.*integers.*without constructing any map/is)
   const attempt = page.getByRole('textbox', { name: /exercise 11/i })
@@ -82,4 +89,17 @@ test('a missing historical lesson cannot silently become a comparison against cu
   assert.notEqual(result.status, 0)
   assert.match(result.stderr, /376511c9.*unavailable.*catalogue/is)
   assert.equal(result.stdout, '')
+})
+
+test('both sides share the reader’s starting knowledge without disclosing the two constructions', async t => {
+  const page = await reading(t)
+  assert.match(await read(page), /subgroups.*coordinatewise multiplication/is)
+  assert.doesNotMatch(await read(page), /kernel|integer powers|orbit sums/i)
+  await reveal(page, /Returning reader.*prior knowledge/i)
+  assert.match(await read(page), /injectivity.*integer powers/is)
+  await reveal(page, /Returning reader.*linear algebra/i)
+  assert.match(await read(page), /without.*prior.*averag/is)
+  assert.doesNotMatch(await read(page), /inclusion|orbit sums|fixed space/i)
+  await reveal(page, /Prior encounter.*clue/i)
+  assert.match(await read(page), /averaging projection.*fixed space/is)
 })

@@ -283,3 +283,13 @@ and addition modulo two. The diagram and the two equations stand alone.
    see M091 above. A source-name match supplies no proof evidence.
 
 </details>
+
+## Compare the two returns with the earlier group lessons · M099
+
+Run `python3 tools/paired_reading.py --archive` and open
+`build/study/paired-reading-archive.html`. This offline reviewer page
+requires the local Git revision `376511c9`. It checks both source lessons
+and rebuilds the two returns in this checkout. Without that revision, use
+`python3 tools/paired_reading.py` and open `build/study/paired-reading.html`
+for current catalogue extracts only. Try one side before opening help.
+The [reading record](../evidence/paired-reading.md) includes spoilers.

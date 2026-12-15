@@ -33,6 +33,11 @@ def sources(library):
         if len({row["order"] for row in rows.values()}) != len(rows):
             raise ValueError(f"{path.stem}: duplicate reading position")
         for key, row in rows.items():
+            if row["role"] == "supplied-answer":
+                # Never infer a mismatched pairing from adjacency or numbering.
+                if row["label"] != rows[path.stem]["label"] or "pairing" in row:
+                    if row.get("pairing", {}).get("prompt") != path.stem:
+                        raise ValueError(f"{key}: unresolved answer for {path.stem}")
             if "pdf" in row:
                 first, last = row["pdf"]
                 if not first <= last <= record["edition"]["pages"] or row["printed"][0] > row["printed"][1]:

@@ -63,6 +63,18 @@
           "y": {"type": "number", "minimum": 0}
         }
       },
+      "allOf": [{
+        "if": {"properties": {"role": {"const": "supplied-answer"}}},
+        "then": {"properties": {
+          "pairing": {
+            "type": "object", "required": ["prompt", "reason"], "additionalProperties": false,
+            "properties": {
+              "prompt": {"$ref": "#/$defs/id"},
+              "reason": {"type": "string", "pattern": "\\S"}
+            }
+          }
+        }}
+      }],
       "unevaluatedProperties": false
     }
   }

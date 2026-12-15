@@ -54,7 +54,7 @@ def frontier(work, args, displaced_builds):
         unit = task["unit"]
         if choices and unit not in choices:
             continue
-        if task["state"] == "open" and unit[1:3] in (".x", ".p") and unit[0] not in args.sources:
+        if task["state"] == "open" and task["kind"] in ("passage", "exercise") and unit[0] not in args.sources:
             task = dict(task, state="missing-source")
         if task["state"] == "claimed" and not independent(task, task["claim"]["actor"]):
             task = dict(task, review_conflict=task["claim"]["id"])
@@ -249,6 +249,8 @@ def advance(work, event, blocked):
         split(work, event)
     elif kind == "finish":
         text(event, "evidence")
+        if "exclusion" in event:
+            text(event, "exclusion")
         task.update(state="finished", disposition=event)
     else:
         raise ValueError("unknown event type")

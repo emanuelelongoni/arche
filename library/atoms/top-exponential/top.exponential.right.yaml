@@ -1,0 +1,22 @@
+id: top.exponential.right
+kind: statement
+cluster: top-exponential
+status: draft
+body: |-
+  Fix locally compact Hausdorff X. With the compact-open topology on R(Y) = C(X, Y),
+  postcomposition R(v)(f) = v ∘ f defines a functor Top → Top.
+source:
+  path: library/sources/B.p090-093.adjunction.json
+  part: right
+references:
+- arche.wire.compatibility
+requires:
+- atom: top.exponential.job
+  capability: read
+  reason: The action on rows must preserve identities and composition.
+- atom: top.family.open
+  capability: read
+  reason: Read the topology on both source and target of R(v).
+- atom: top.family.compact
+  capability: read
+  reason: Read the two hypotheses on X.

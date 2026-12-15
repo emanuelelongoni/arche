@@ -1,0 +1,22 @@
+id: top.exponential.job
+kind: definition
+cluster: top-exponential
+status: draft
+body: |-
+  In Top a functor acts on spaces and continuous maps and preserves identities and
+  composition. For two such functors L and R, an adjunction L ⊣ R consists of
+  bijections T from Top(L(Z), Y) to Top(Z, R(Y)), natural in Z and Y. This means
+  that for arrows u from W to Z, g from L(Z) to Y and v from Y to D we require T(v ∘
+  g ∘ L(u)) = R(v) ∘ T(g) ∘ u. Each Top(A, B) denotes a set.
+source:
+  path: library/sources/B.p090-093.adjunction.json
+  part: job
+references:
+- B.p090-093.adjunction
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the composites with the rightmost arrow first.
+- atom: top.limits.continuity
+  capability: read
+  reason: The arrows used here are the continuous maps between spaces.

@@ -1,0 +1,60 @@
+id: top.exponential.trips.proof
+kind: proof
+cluster: top-exponential
+status: draft
+body: |-
+  Use the same two checks as in sets once the arrows are available. By splitting, each
+  continuous log gives a continuous family, valid for arbitrary spaces. Reading a family
+  gives a continuous log by conjoining, using the hypotheses on X at evaluation. Put
+  the setting first in the chart. The chart trip at (z, x) gives J(T(g))(x, z) =
+  g(x, z). For the family trip undo the exchange in the logbook. At each z every
+  value x agrees, so the two rows agree. The rows agree for every z, proving T(J(a))
+  = a. These are inverse bijections.
+source:
+  path: library/sources/B.p090-093.adjunction.json
+  part: trips.proof
+references:
+- arche.wire.compatibility
+requires:
+- atom: top.family.split
+  capability: apply
+  reason: At take, use compact slices to see each log gives a continuous family.
+- atom: top.family.join
+  capability: apply
+  reason: At read, use evaluation via the compact neighbourhood to obtain a continuous log.
+- atom: cat.exponentials.trips
+  capability: apply
+  reason: At chart, apply the first trip to the chart with parameter first.
+- atom: x.cat.exponentials.log.solution
+  capability: apply
+  reason: At family, restore the input order and use the recovered set family.
+proves: top.exponential.trips
+steps:
+- id: take
+  output: Taking rows gives an arrow into the compact-open space.
+- id: read
+  output: Reading a family gives an arrow on the ordinary product.
+- id: chart
+  output: At each pair the recovered log agrees with g.
+  after:
+  - take
+  - read
+- id: family
+  output: Each recovered row agrees pointwise, hence the whole family agrees.
+  after:
+  - take
+  - read
+- id: inverse
+  output: Both composites are identities.
+  after:
+  - chart
+  - family
+relations:
+- relation: same-idea-as
+  target: cat.exponentials.trips.proof
+  reason: The pointwise comparisons survive the swap. In Top both the family and the log must also be continuous.
+lean:
+  declaration: Arche.FunctionSpace.inverseTrips
+  path: lean/Arche/Lessons/FunctionSpace.lean
+  scope: Both equations and bijectivity. The equivalence correspondence needs no inhabitants. Its two
+    directions use split and joinFamily, and its inverse proofs use chartTrip and logbook.

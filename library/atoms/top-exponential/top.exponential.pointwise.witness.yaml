@@ -1,0 +1,37 @@
+id: top.exponential.pointwise.witness
+kind: witness
+cluster: top-exponential
+status: draft
+body: |-
+  The identity on H is continuous. If its point-first log were continuous, first
+  swapping (f, x) to (x, f) and then taking that log would yield a continuous
+  function-first reader. The swap is continuous because its coordinates are
+  projections. But the ratio family rules out continuity of that reader at
+  (f₀, 0), hence also globally.
+source:
+  path: library/sources/B.p098-101.identity.json
+  part: pointwise.witness
+references: [arche.wire.swap]
+requires:
+- atom: top.exponential.composite
+  capability: apply
+  reason: At identity and swap, use the identity and composition of continuous maps.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: At swap, the reversed coordinates are both projections.
+- atom: top.family.pointwise.witness
+  capability: apply
+  reason: At contradiction, the moving ratio excludes the function-first reader even at one pair.
+refutes: top.exponential.pointwise
+steps:
+- id: identity
+  output: The identity family is continuous.
+- id: swap
+  output: Continuity of the point-first log would imply continuity with the function first.
+- id: contradiction
+  after: [swap]
+  output: The ratio witness contradicts continuity at the zero pair.
+lean:
+  declaration: Arche.FunctionSpace.pointwiseIdentity
+  path: lean/Arche/Lessons/FunctionSpace.lean
+  scope: Identity continuity and point-first failure on the real line with the induced pointwise topology.

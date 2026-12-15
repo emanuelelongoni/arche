@@ -54,6 +54,12 @@ example : (∀ σ : Gal(Ω/F), σ ^ 3 ≠ phi F Ω) ∧
     (∃! σ : Gal((U F Ω)/F), σ ^ 3 = phi F (U F Ω)) :=
   ⟨noRoot F Ω, root F Ω⟩
 
+example (a : Binary) : 3 * (third * a) = a := divideFamily a
+
+example (σ : Gal((U F Ω)/F)) :
+    ((binary F Ω).glue (third * (binary F Ω).record σ)) ^ 3 = σ :=
+  cubeRootOf F Ω σ
+
 example : ¬ Nonempty (Gal(Ω/F) ≃* Gal((U F Ω)/F)) := distinguish F Ω
 
 example (σ τ : Gal(Ω/F)) :
@@ -73,7 +79,8 @@ open Lean in
 run_cmd do
   for (decl, steps) in [
       (``Tower.powerTest, [``FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic, ``pow_eq_pow_iff_modEq]),
-      (``Tower.readStage, [``stable, ``FiniteField.bijective_frobeniusAlgHom_pow]),
+      (``Tower.readStage, [``stable, ``AlgEquiv.symm_apply_apply, ``AlgEquiv.apply_symm_apply,
+        ``FiniteField.bijective_frobeniusAlgEquivOfAlgebraic_pow]),
       (``Tower.actAt, [``Tower.powerTest, ``Tower.reduceAt]),
       (``Tower.add, [``Tower.actAt, ``stable]),
       (``Tower.record_glue, [``Tower.powerTest, ``Tower.atStage]),
@@ -87,13 +94,16 @@ run_cmd do
       (``onto, [``IsAlgClosed.surjective_domRestrict_of_isAlgebraic, ``square]),
       (``factorialTest, [``Arche.CofinalStages.fieldReturn]),
       (``root, [``Tower.cube, ``divideThree, ``third_eq]),
+      (``divideFamily, [``solves]),
+      (``cubeRootOf, [``Tower.triple, ``Tower.record_glue, ``divideFamily]),
+      (``distinguish, [``cubeRootOf, ``noRoot]),
       (``fullOutside, [``onto, ``Tower.integer, ``noInteger]),
       (``Arche.Frobenius.practice, [``Tower.powerTest])] do
     let .thmInfo info ← getConstInfo decl | throwError "expected a theorem"
     for step in steps do
       unless info.value.getUsedConstants.contains step do throwError "{decl} must use {step}"
   for decl in [``Tower.comparison, ``Tower.homeomorphism, ``Tower.fixedField, ``full, ``binary,
-      ``answer, ``witness, ``lost, ``distinguish, ``factorialTest, ``Arche.Frobenius.practice] do
+      ``answer, ``witness, ``lost, ``divideFamily, ``cubeRootOf, ``distinguish, ``factorialTest, ``Arche.Frobenius.practice] do
     for ax in ← collectAxioms decl do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{decl} depends on {ax}"

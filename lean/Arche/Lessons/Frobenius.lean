@@ -73,14 +73,19 @@ theorem readStage (σ : Gal(E/F)) (i : I) :
     ∃ a : ℕ, ∀ x ∈ K F E (s.d i), σ x = (phi F E ^ a) x := by
   let L := K F E (s.d i)
   let : Finite L := T.finite i
-  let f : L →ₐ[F] L := (σ.toAlgHom.comp L.val).codRestrict L.toSubalgebra
-    (fun x => stable σ x.property)
-  obtain ⟨a, ha⟩ := (bijective_frobeniusAlgHom_pow F L).surjective f
+  let f : Gal(L/F) :=
+    { toFun := fun x => ⟨σ x, stable σ x.property⟩
+      invFun := fun x => ⟨σ.symm x, stable σ.symm x.property⟩
+      left_inv := fun x => Subtype.ext (σ.symm_apply_apply x)
+      right_inv := fun x => Subtype.ext (σ.apply_symm_apply x)
+      map_mul' := fun x y => Subtype.ext (map_mul σ x.val y.val)
+      map_add' := fun x y => Subtype.ext (map_add σ x.val y.val)
+      map_smul' := fun c x => Subtype.ext (map_smul σ c x.val) }
+  obtain ⟨a, ha⟩ := (bijective_frobeniusAlgEquivOfAlgebraic_pow F L).surjective f
   refine ⟨a.val, fun x hx => ?_⟩
-  have e := congrArg (fun g : L →ₐ[F] L => (g ⟨x, hx⟩ : E)) ha.symm
-  rw [turns]
-  simp only [AlgHom.coe_pow, coe_frobeniusAlgHom, pow_iterate, IntermediateField.coe_pow] at e
-  exact e
+  have e := congrArg (fun g : Gal(L/F) => (g ⟨x, hx⟩ : E)) ha.symm
+  change σ x = ((phi F L ^ a.val) ⟨x, hx⟩ : E) at e
+  simpa only [turns, IntermediateField.coe_pow] using e
 
 def exponent (σ : Gal(E/F)) (i : I) : ℕ := (T.readStage σ i).choose
 
@@ -525,18 +530,24 @@ end Answers
 
 theorem solves : 3 * third = 1 := Subtype.ext (funext third_eq)
 
+theorem divideFamily (a : Binary) : 3 * (third * a) = a := by
+  rw [← mul_assoc, solves, one_mul]
+
 section Test
 variable (F Ω : Type*) [Field F] [Fintype F] [Field Ω] [Algebra F Ω] [IsAlgClosure F Ω]
 
+theorem cubeRootOf (σ : Gal((U F Ω)/F)) :
+    ((binary F Ω).glue (third * (binary F Ω).record σ)) ^ 3 = σ := by
+  let T := binary F Ω
+  apply T.homeomorphism.symm.injective
+  change T.record ((T.glue (third * T.record σ)) ^ 3) = T.record σ
+  rw [T.triple, T.record_glue, divideFamily]
+
 theorem distinguish : ¬ Nonempty (Gal(Ω/F) ≃* Gal((U F Ω)/F)) := by
   rintro ⟨e⟩
-  let T := binary F Ω
   let σ := e (phi F Ω)
-  let τ := T.glue (third * T.record σ)
-  have h : τ ^ 3 = σ := by
-    apply T.homeomorphism.symm.injective
-    change T.record (τ ^ 3) = T.record σ
-    rw [T.triple, show τ = T.glue (third * T.record σ) from rfl, T.record_glue, ← mul_assoc, solves, one_mul]
+  let τ := (binary F Ω).glue (third * (binary F Ω).record σ)
+  have h : τ ^ 3 = σ := cubeRootOf F Ω σ
   exact noRoot F Ω (e.symm τ) (by rw [← map_pow, h]; exact e.symm_apply_apply _)
 
 theorem twoTests :

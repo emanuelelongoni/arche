@@ -14,8 +14,11 @@ requires:
   capability: apply
   reason: Identify the roots and the degree of the first stage.
 - atom: fld.frobenius.context
+  capability: read
+  reason: Interpret G(E) as automorphisms fixing the scalars from F.
+- atom: fld.frobenius.algebraic
   capability: apply
-  reason: Use that each automorphism is over F and that φ lies in each group.
+  reason: Use algebraicity of the union over F to place φ itself in G(E).
 steps:
 - id: necessary
   output: The power equation forces membership in K(1).

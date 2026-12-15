@@ -19,9 +19,14 @@ requires:
   capability: apply
   reason: Test continuity of assembly on a neighbourhood basis at every point.
 - atom: fld.frobenius.topologies
+  capability: read
+  reason: Use discrete residue groups and the Krull topology on automorphisms.
+- atom: fld.frobenius.indexed-product
   capability: apply
-  reason: Check coordinate continuity into discrete spaces, then use the product and subspace
-    criteria.
+  reason: Combine the locally constant coordinates into a continuous map to the entire product.
+- atom: top.limits.quoted-subspace
+  capability: apply
+  reason: Pass between the product and the subspace of compatible families via its inclusion.
 steps:
 - id: criterion
   output: One coordinate equals one agreement test.

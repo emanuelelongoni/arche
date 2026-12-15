@@ -116,10 +116,14 @@ itself a finite extension, so its agreement test is allowed.</p>
 <h3>Read the same test twice</h3>
 <p>Give each residue group the discrete topology and take the subspace
 topology on compatible families inside the product. A basic
-neighbourhood specifies finitely many coordinates. Recording is
-continuous because each coordinate is locally constant. Indeed its
-value is unchanged exactly when the whole corresponding stage has
-the same images, by the order test.</p>
+neighbourhood specifies finitely many coordinates. We use two
+continuity tests. A map into any indexed product is continuous exactly
+when each coordinate map is continuous. For a map into a subspace we
+can check continuity after including the values in the ambient space.</p>
+<p>Fix a degree d. By the order test the coordinate at d stays
+unchanged exactly when the maps agree on K(d). This agreement
+defines a neighbourhood, so the coordinate is locally constant.
+Both continuity tests now give continuity of recording.</p>
 <p>In reverse, the preimage under assembly of agreement on K(d)
 asks only for the prescribed coordinate at d, an open condition.
 This proves assembly is continuous too.</p>
@@ -188,10 +192,18 @@ an integral power either, since its selected coordinates would
 then give that same integer on U. This proves properness on Ω.</p>
 <p>The maps τ³ and φ agree on every doubling stage. On K(3)
 the cube has report 0 while φ has report 1. Thus restriction loses
-information. The two groups can even be distinguished abstractly.
-Tripling is onto for the binary families by the same multiplication by
-the inverse of 3 at each stage. On the full families it misses 1. An isomorphism would allow us to send
-φ across, solve the cube equation and bring a solution back.</p>
+information.</p>
+<h3>Was there anything special about one turn?</h3>
+<p>Keep the binary family b of inverses of 3. Pick any binary family a.
+Their product ba is compatible, since reduction preserves multiplication.
+And <strong>3(ba) = (3b)a = a</strong>. So we can divide any binary
+family by three.</p>
+<p>Now pick an arbitrary F-automorphism σ of U. Take its report for a,
+assemble ba and cube the result. Its report is a again, hence this
+cube is σ. In short, every automorphism of U over F is a cube.</p>
+<p>This distinguishes the two groups even if we forget their topologies.
+A group isomorphism would allow us to send φ on Ω across, solve the cube
+equation there and bring a solution back. The cubic stage forbids it.</p>
 <h3>Would factorials do better?</h3>
 <p>Yes. Regard the restrictions of two automorphisms as functions
 from each K(d) to the common target Ω. Following an inclusion and then applying
@@ -244,8 +256,11 @@ The two residue systems come from
 <a href="../sources/A.xVIII.1.20.json">Aluffi VIII.1.20</a>.</p>
 <ul>
 <li><a href="../atoms/frobenius/fld.frobenius.group.proof.yaml">Two maps and the group law</a> ·
+<a href="../atoms/frobenius/fld.frobenius.towers.yaml">Two towers</a> ·
 <a href="../atoms/frobenius/fld.frobenius.towers.proof.yaml">Two unions</a></li>
 <li><a href="../atoms/frobenius/fld.frobenius.krull.proof.yaml">Krull neighbourhoods</a> ·
+<a href="../atoms/frobenius/fld.frobenius.indexed-product.yaml">Indexed product criterion</a> ·
+<a href="../atoms/top-limits/top.limits.quoted-subspace.yaml">Subspace criterion</a> ·
 <a href="../atoms/frobenius/fld.frobenius.continuity.proof.yaml">Continuity both ways</a></li>
 <li><a href="../atoms/frobenius/fld.frobenius.dense.proof.yaml">Density</a> ·
 <a href="../atoms/frobenius/fld.frobenius.strict.proof.yaml">Properness</a> ·
@@ -253,8 +268,11 @@ The two residue systems come from
 <li><a href="../atoms/frobenius/fld.frobenius.question.solution.yaml">Cube solution</a> ·
 <a href="../atoms/frobenius/fld.frobenius.restriction.proof.yaml">Restriction</a> ·
 <a href="../atoms/frobenius/fld.frobenius.injective.witness.yaml">Lost information</a></li>
+<li><a href="../atoms/frobenius/fld.frobenius.divide-family.proof.yaml">Division of any family</a> ·
+<a href="../atoms/frobenius/fld.frobenius.cube-onto.proof.yaml">Every cube target on U</a></li>
 <li><a href="../atoms/frobenius/fld.frobenius.separate.proof.yaml">Different groups</a> ·
 <a href="../atoms/frobenius/fld.frobenius.factorials.proof.yaml">Factorials</a> ·
+<a href="../atoms/frobenius/fld.frobenius.pair.yaml">Pair problem</a> ·
 <a href="../atoms/frobenius/fld.frobenius.pair.solution.yaml">Pair solution</a></li>
 </ul>
 <p><a href="../evidence/frobenius.md">Replay guide</a> ·

@@ -1,0 +1,39 @@
+{
+  "guide": "library/evidence/residues.md",
+  "parts": {
+    "representatives": {
+      "step": {
+        "argument": "ring.residues.representatives.proof",
+        "id": "return",
+        "remaining": "Pass to classes and back, including the forced blank level."
+      }
+    },
+    "digits": {
+      "step": {
+        "argument": "ring.residues.digits.proof",
+        "id": "recover-digits",
+        "remaining": "Use the strict prefix bound to recover each digit, in addition to the return from a given reading."
+      }
+    }
+  },
+  "imports": {
+    "ring.residues.representatives.proof": {
+      "revision": "4299f9ac7ed41d766ecd6bce1aad44fe0788b083",
+      "test": "tests/residues.lean",
+      "result": "passed",
+      "declaration": "Arche.Residues.representatives",
+      "sha256": "cfd1dba4059fce952b7775ad5a52dd28b1b9a7da71c6a3d390f4bccc36166e61",
+      "evidence": "library/evidence/residues.md",
+      "scope": "A coordinatewise equivalence for p > 0. The lemma blank and the positive-index equivalence withBlank handle r = 0."
+    },
+    "ring.residues.digits.proof": {
+      "revision": "4299f9ac7ed41d766ecd6bce1aad44fe0788b083",
+      "test": "tests/residues.lean",
+      "result": "passed",
+      "declaration": "Arche.Residues.digitsEquiv",
+      "sha256": "b31d371fc7290241118b3409f13e8b6e2b1fd16ab2bb209996e8aa3f6981bea0",
+      "evidence": "library/evidence/residues.md",
+      "scope": "Both inverse functions at p > 0. See uniqueDigits for existence and uniqueness and representatives for the translation to classes."
+    }
+  }
+}

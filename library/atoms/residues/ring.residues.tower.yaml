@@ -11,6 +11,14 @@ source:
 references:
 - arche.residues.digits
 requires:
-- atom: ring.residues.system
-  capability: read
-  reason: Use the integer powers diagram with its maps from higher levels to lower.
+- atom: ring.residues.division
+  capability: apply
+  reason: Read reduction of integer representatives as taking the smaller remainder.
+relations:
+- relation: specialises
+  target: ring.residues.system
+  reason: For the optional ring detour, specialise R to ℤ and I to (p).
+lean:
+  declaration: Arche.Residues.classBlank
+  path: lean/Arche/Lessons/Rings/Residues.lean
+  scope: The forced class at level zero. See stage and stageReduction for the quotient interpretation.

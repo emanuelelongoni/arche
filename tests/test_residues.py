@@ -53,3 +53,15 @@ def test_find_the_slip_repair_and_column_practice_without_making_more_book_exerc
         assert practice["occurrences"][practice["appearances"][0]]["role"] == "original-practice"
         answer = read("work.py", "coverage", "--edition", "A", "--unit", unit, "--part", part)
         assert answer["detail"]["solutions"] == [f"x.ring.residues.{part}.solution"]
+
+
+def test_public_report_links_imports_and_keeps_owner_status_open():
+    for index, parts in ((17, ("cone", "kernel")), (19, ("representatives", "digits"))):
+        unit = f"A.xVIII.1.{index}"
+        report = read("work.py", "coverage", "--edition", "A", "--unit", unit)
+        for part in parts:
+            step = report["detail"]["parts"][part]["step"]
+            check = report["formal"]["checks"][step["argument"]]
+            assert check["status"] == "scope-limited"
+            assert check["test"] == "tests/residues.lean"
+        assert report["release"]["completed"] == 0

@@ -81,8 +81,8 @@ From the repository root run `python3 tools/orbit_reading.py`, then open
   A or B. You can finish with the grid alone. To go further, try the
   projection and follow the link about joining two bases. Use the return
   links to resume that line and then your earlier attempt.
-* Start with **a familiar projection**. Look for an action whose trace
-  explains the count. Compare the proofs and inspect A and C together.
+* Start with **projections**. Try averaging the maps of a linear action.
+  What would a second average do? Compare the proofs and inspect A and C together.
   Change the field, then try the sign line without any counters to follow.
 * For a fresh reading without the optional matrix example, run
   `python3 tools/orbit_reading.py --without-example` and open
@@ -164,6 +164,22 @@ root and open the printed file to inspect the changes. The
 [replay guide](../evidence/conjugators.md) also traces a proof edit through
 the orbit-counting inspector.
 
+## Recognise a repeat · M010
+
+Save a hint or an answer reveal at [Who else gets there?](orbit-stabiliser.html).
+Use *Save exposure* for a visit without writing. Under *Another try* choose
+the map formulation. *Compare saved encounters* shows the common task and
+prior help, without reopening the answer. Try the homomorphism question
+and compare again. You can also start with either alternative.
+Switching uses JavaScript. The [text version and evidence](../evidence/orbit-transfer.md)
+give both prompts without it.
+
+Use *More about this attempt* to report progress, your answer check and tools.
+To correct a report, resume that wording, edit it and save another revision.
+Discard applies to that wording only. The optional private JSON download
+includes writing and help from all three questions. Keep this file private.
+The public question download remains separate.
+
 ## Reproduce the checks
 
 Only the browser tests need Node.js and Playwright. From the repository root on macOS or Linux, using Node.js 22 or later, run
@@ -187,6 +203,7 @@ cd lean
 lake exe cache get
 lake build
 lake env lean ../tests/orbit_stabiliser.lean
+lake env lean ../tests/orbit_transfer.lean
 lake env lean ../tests/conjugators.lean
 lake env lean ../tests/orbit_counting.lean
 lake env lean ../tests/two_point_action.lean

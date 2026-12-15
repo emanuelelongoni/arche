@@ -4,23 +4,28 @@ if (document.getElementById('attempt')) {
   // file: links can navigate instead of downloading. Make an offline copy
   // from just the published paragraphs, before any interaction or storage read.
   const prompt = [...document.querySelectorAll('[data-public]')].map(node => node.outerHTML).join('\n')
+  function download(blob, name) {
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(blob)
+    link.download = name
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+  }
   if (byId('export')) {
+    const fibre = document.querySelector('main').dataset.question === 'orbit-fibre'
+    const title = fibre ? 'Which inputs look alike?' : 'Who else gets there?'
+    const subject = fibre ? 'Homomorphisms' : 'Orbit–stabiliser'
     const question = new Blob([`<!doctype html>
 <html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Who else gets there? · Archē</title>
+<title>${title} · Archē</title>
 <style>body{max-width:35em;margin:3rem auto;padding:0 1rem;color:#1c302c;background:#fcfbf6;font:1.2rem/1.6 Georgia,serif}</style>
-<header>Archē · Orbit–stabiliser · Draft</header><main>${prompt}</main></html>`], { type: 'text/html' })
-    byId('export').onclick = () => {
-      const link = document.createElement('a')
-      link.href = URL.createObjectURL(question)
-      link.download = 'orbit-question.html'
-      link.click()
-      setTimeout(() => URL.revokeObjectURL(link.href), 1000)
-    }
+<header>Archē · ${subject} · Draft</header><main>${prompt}</main></html>`], { type: 'text/html' })
+    byId('export').onclick = () => download(question, fibre ? 'fibre-question.html' : 'orbit-question.html')
     byId('export').hidden = false
   }
 
   const key = 'arche.' + (document.querySelector('main').dataset.question || 'orbit-stabiliser')
+  const practice = typeof orbitPractice === 'undefined' ? null : orbitPractice
   const attempt = byId('attempt')
   // Capture the nested evidence and authored help before reader.js detaches
   // spoilers. Control IDs alone cannot distinguish replacement content.
@@ -64,22 +69,25 @@ if (document.getElementById('attempt')) {
   }
   for (const id of Object.keys(labels)) {
     if (!editions.has(id)) continue
-    byId(id).ontoggle = () => {
-      if (byId(id).open) {
+    // Rapid keyboard reveals can be folded and saved before a queued toggle.
+    const disclosure = byId(id)
+    new MutationObserver(() => {
+      if (disclosure.open) {
         seen.add(id)
         showHelp()
       }
-    }
+    }).observe(disclosure, { attributeFilter: ['open'] })
   }
 
   // Check the whole snapshot before applying even the first field. The
   // optional illustration is independent of the question and its symbols.
   const changed = 'The question has changed. Open the original version to resume. No changes were saved.'
   const aids = ['lamp', 'first', 'second']
-  function valid(record) {
+  const goals = goal ? [...goal.options].map(option => option.value) : ['']
+  function valid(record, allowedGoals) {
     return typeof record.text === 'string' && typeof record.short === 'boolean' &&
       ['cosets', 'question'].includes(record.stop) &&
-      (goal ? [...goal.options].some(option => option.value === record.goal) : record.goal === '') &&
+      allowedGoals.includes(record.goal) && (!practice || practice.valid(record)) &&
       [...report.options].some(option => option.value === record.report) &&
       (record.editions === undefined || (record.editions && typeof record.editions === 'object' &&
         !Array.isArray(record.editions) && Object.values(record.editions).every(text => typeof text === 'string'))) &&
@@ -87,14 +95,16 @@ if (document.getElementById('attempt')) {
       Array.isArray(record.seen) && record.seen.every(id => Object.hasOwn(labels, id))
   }
 
-  function historyHere() {
-    const raw = localStorage.getItem(key)
+  function historyHere(form = { key, prompt, goals }) {
+    const raw = localStorage.getItem(form.key)
     if (raw === null) return []
     const record = JSON.parse(raw)
-    if (record.version !== 1 || record.prompt !== prompt) return null
-    if (!Array.isArray(record.revisions) || !record.revisions.every(valid)) throw Error()
+    if (record.version !== 1 || record.prompt !== form.prompt) return null
+    if (!Array.isArray(record.revisions) || !record.revisions.every(item => valid(item, form.goals))) throw Error()
     return record.revisions
   }
+
+  practice?.init(historyHere, labels, download)
 
   function listRevisions(count) {
     revision.replaceChildren()
@@ -103,12 +113,17 @@ if (document.getElementById('attempt')) {
   }
 
   const folds = aids.filter(byId)
-  function save(stop) {
+  function save(stop, exposure = false) {
     const status = stop === 'cosets' ? byId('detour-notice') : notice
-    if (!attempt.value.trim()) {
+    if (exposure && attempt.value.trim()) {
+      status.textContent = 'Save your writing with Save attempt, or clear the box to save just the visit.'
+      return
+    }
+    if (!exposure && !attempt.value.trim()) {
       status.textContent = 'Write an idea or question in your attempt before saving.'
       return
     }
+    practice?.close()
     try {
       const revisions = historyHere()
       if (!revisions) {
@@ -118,7 +133,9 @@ if (document.getElementById('attempt')) {
       const open = folds.filter(id => byId(id).open)
       const used = new Set([...open, ...seen])
       revisions.push({
-        stop, short: short?.checked ?? false, text: attempt.value, goal: goal?.value ?? '', report: report.value,
+        stop, short: short?.checked ?? false, text: exposure ? '' : attempt.value,
+        goal: goal?.value ?? '', report: exposure ? '' : report.value,
+        reflection: practice?.capture(exposure),
         // A keyboard save can precede the queued toggle event.
         open, seen: [...used].filter(id => Object.hasOwn(labels, id)),
         editions: Object.fromEntries([...used].map(id => [id, editions.get(id)]))
@@ -126,15 +143,17 @@ if (document.getElementById('attempt')) {
       localStorage.setItem(key, JSON.stringify({ version: 1, prompt, revisions }))
       savedText = attempt.value
       listRevisions(revisions.length)
-      status.textContent = 'Revision ' + revisions.length + ' saved in this browser.'
+      status.textContent = (exposure ? 'Exposure only · Revision ' : 'Revision ') + revisions.length + ' saved in this browser.'
     } catch {
       status.textContent = 'Could not save this revision. Keep this page open.'
     }
   }
 
   byId('save').onclick = () => save('question')
+  if (practice) byId('exposure').onclick = () => save('question', true)
   if (byId('save-detour')) byId('save-detour').onclick = () => save('cosets')
   byId('resume').onclick = () => {
+    practice?.close()
     try {
       const revisions = historyHere()
       if (!revisions) {
@@ -155,6 +174,7 @@ if (document.getElementById('attempt')) {
         showGoal()
       }
       report.value = record.report
+      practice?.restore(record)
       savedText = attempt.value = record.text
       // A revision without edition information can still restore the writing.
       const unchanged = id => editions.has(id) && record.editions?.[id] === editions.get(id)
@@ -167,6 +187,7 @@ if (document.getElementById('attempt')) {
       listRevisions(revisions.length)
       revision.value = String(number)
       notice.textContent = 'Resumed revision ' + number + '.' +
+        (record.reflection?.exposure ? ' Exposure only.' : '') +
         (sameHelp ? '' : ' Some help has changed or is unavailable. Only unchanged help was restored.')
       byId(short && !short.checked && record.stop === 'cosets' ? 'cosets' : 'question').focus()
     } catch {
@@ -186,6 +207,7 @@ if (document.getElementById('attempt')) {
     // Clearing the open page must work even after storage permission changes.
     savedText = attempt.value = ''
     report.selectedIndex = 0
+    practice?.restore()
     if (goal) {
       goal.selectedIndex = 0
       byId('return-goal').textContent = ''

@@ -247,9 +247,12 @@
   <!-- /reading:probe -->
 
   <!-- reading:exercise -->
-  <section>
+  <section id="exercise-11">
     <div class="meta">Direct products · Exercise 11</div>
     <h2>Which proof would you hand in?</h2>
+    <p class="note">Start with homomorphisms, subgroups and coordinatewise multiplication.
+      The proof uses a test for injectivity and a fact about maps from ℤ.
+      Try the whole exercise first. The optional reminders below give clues.</p>
     <p>Let P, G and H be groups. You have two homomorphisms q₁ ∶ P → G and
       q₂ ∶ P → H. Suppose that for every group S and every pair of homomorphisms
       a ∶ S → G, b ∶ S → H there is exactly one homomorphism u ∶ S → P with</p>
@@ -277,21 +280,42 @@
       <div><p>For a fixed pair (g, h), which two homomorphisms from ℤ give
         those values at 1? What can you do with a lift of that request?</p></div>
     </details>
+    <details>
+      <summary>Reminder · Testing injectivity</summary>
+      <div>
+        <p>Let f ∶ A → B be a group homomorphism. Its <em>kernel</em> consists
+          of the elements of A that f sends to the identity of B.</p>
+        <p>You may use two facts. The kernel is a subgroup of A. If its only
+          element is the identity of A, then f is injective.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Reminder · Maps from ℤ</summary>
+      <div>
+        <p>Recall the laws of integer powers. For any element x of a group
+          with identity e, we have x⁰ = e, x¹ = x and
+          x<sup>m+n</sup> = xᵐxⁿ for all integers m and n, including negative ones.</p>
+      </div>
+    </details>
     <details class="solution">
       <summary>Compare with the exercise</summary>
       <div>
         <p>Use uniqueness to rule out collisions and existence to reach a given
           pair. First, θ is a homomorphism since its two coordinates are
           homomorphisms and multiplication in G × H is coordinatewise.</p>
-        <p><strong>Injectivity from a subgroup.</strong> Write e for the identity in each group. Let N be the kernel of θ,
-          the subgroup of elements whose two readings are identities.
-          Both the inclusion N → P and the constant map to the identity of P
+        <p><strong>Injectivity from a subgroup.</strong> Write e for the identity in each group.
+          Let N be the kernel of θ, the elements of P whose two readings are identities.
+          The kernel of a group homomorphism is a subgroup of its source.
+          So we can take N itself as the group S in the hypothesis.</p>
+        <p>Both the inclusion N → P and the constant map to the identity of P
           are homomorphisms. Their two projections are trivial, by the definition
           of N for the first map and preservation of identity for the second. Use uniqueness at N for those
           trivial requests. The two maps agree, so every element of N is the identity.
           The trivial-kernel criterion makes θ injective.</p>
-        <p><strong>Surjectivity from ℤ.</strong> Take (g, h), ask for n ↦ gⁿ
-          and n ↦ hⁿ. These are homomorphisms by the laws of integer powers.
+        <p><strong>Surjectivity from ℤ.</strong> Take (g, h). Ask for n ↦ gⁿ
+          and n ↦ hⁿ. The laws of integer powers make these homomorphisms.
+          For x equal to g or h, we have x⁰ = e and x<sup>m+n</sup> = xᵐxⁿ,
+          so adding integers multiplies the outputs.
           Take a lift u. Its value at 1 satisfies θ(u(1)) = (g¹, h¹) = (g, h).
           Only existence at ℤ was used here, and we never built an inverse.</p>
         <p><strong>What changed?</strong> This solution calls in N for uniqueness.
@@ -301,6 +325,9 @@
           That gives a stronger theorem, but handing it in here would skip the
           required subgroup argument and construct a forbidden map.</p>
         <a href="#exercise">Return to your exercise proof</a>
+        <p class="note">For the quoted facts, see the
+          <a href="../../lean/Arche/Lessons/Homomorphisms/Homomorphisms.lean" download target="_blank" rel="noopener">subgroup and injectivity certificate</a>
+          and the <a href="../../lean/Arche/Lessons/Foundations/FirstConsequences.lean" download target="_blank" rel="noopener">exponent law certificate</a>.</p>
       </div>
     </details>
   </section>

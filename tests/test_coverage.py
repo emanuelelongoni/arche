@@ -277,8 +277,12 @@ def test_later_square_pages_refer_back_without_recounting_the_owner():
     child = coverage("--edition", "B", "--passage", later)
     link = child["rows"][later]["backlinks"][unit]
     assert link == {"owner": owner, "occurrences": [later + ".pushout", later + ".general"]}
-    assert child["practice"]["of"] == child["mathematics"]["atoms"]["of"] == 0
-    assert child["source"]["starts"]["of"] == child["formal"]["proofs"]["of"] == 0
+    # Only the later, independent attachment map contributes here.
+    assert child["source"]["passage_maps"] == [later + ".attachment"]
+    assert child["source"]["starts"]["of"] == 0
+    assert child["practice"] == {"of": 2, "with_solution": 2, "missing": 0}
+    assert child["mathematics"]["atoms"] == {"draft": 7, "of": 7}
+    assert child["formal"]["proofs"]["of"] == 1
     result = coverage("--edition", "B", "--passage", link["owner"], "--unit", link["owner"])
     printed = result["detail"]["passage_maps"][unit]["occurrences"]
     assert [printed[key]["pdf"] for key in link["occurrences"]] == [[83, 83], [86, 86]]

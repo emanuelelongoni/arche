@@ -1,0 +1,26 @@
+id: top.limits.attachment.transfer
+kind: statement
+cluster: top-limits
+status: draft
+body: |-
+  Let f and i be continuous from S to X and D respectively and let r and s
+  be continuous from A and B respectively to T. Write Q for the pushout
+  quotient and P for the pullback subspace. Assume Q′ and P′ are topologies
+  on those sets keeping both class maps into Q′ and both projections out of
+  P′ continuous. Every continuous h from Q′ to P′ is continuous from Q to P.
+source:
+  path: library/sources/B.p083-086.attachment.json
+  part: transfer
+references:
+- arche.attachment.transfer
+requires:
+- atom: top.limits.pushout
+  capability: read
+  reason: Identify the source quotient and the class maps.
+- atom: top.limits.pullback
+  capability: read
+  reason: Identify the target subspace and the projections.
+relations:
+- relation: illuminates
+  target: top.limits.attachment
+  reason: The source in the disc application has S the rim and i the inclusion.

@@ -223,3 +223,15 @@ def test_topology_passage_preserves_the_dispute_without_attributing_the_repair()
         atom = square["successors"][repair]
         assert set(trace(atom)["appearances"]) == {"B.p083-086.general", "arche.topology.repair"}
         assert trace(atom + ".proof")["appearances"] == ["arche.topology.proofs"]
+
+
+def test_attachment_keeps_the_diagram_separate_from_the_added_transfer():
+    page = trace("B.p083-086.attachment")
+    attachment = page["occurrences"]["B.p083-086.attachment"]
+    assert attachment["pdf"] == attachment["printed"] == [83, 83]
+    assert attachment["role"] == "passage" and attachment["y"] == 290.2
+    assert attachment["parts"] == ["attachment"]
+    assert trace("top.limits.attachment")["appearances"] == ["B.p083-086.attachment"]
+    for part in ["transfer", "transfer.proof", "switches", "switches.solution"]:
+        origin, = trace(page["successors"][part])["appearances"]
+        assert origin.startswith("arche.") and "pdf" not in page["occurrences"][origin]

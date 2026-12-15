@@ -1,0 +1,19 @@
+id: cat.size.ends
+kind: definition
+cluster: cat-size
+status: draft
+body: |-
+  For a category C write Hom(A, B) for the arrows with source A and
+  target B. Specify a general arrow by the triple (A, B, f) with
+  f in Hom(A, B). The category supplies identities, composites at
+  matching endpoints, associativity and the two identity laws.
+  Full selection of objects means keeping every arrow between
+  selected objects with the same identities and composition.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: ends
+references: [S.p056-059.category]
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The two labels on a composite are the outer endpoints of the given arrows.

@@ -1,0 +1,48 @@
+id: cat.size.practice.solution
+kind: solution
+cluster: cat-size
+status: draft
+body: |-
+  **Fix both ends.** The assignments in a functor between
+  fixed small categories are at U. Varying the endpoints,
+  the records live at V and the triples at V. The first
+  mistake is inferring a small index for those endpoints.
+
+  **Force a missing category.** The discrete category on
+  integer functions on the tagged pool has no listed match,
+  even by bijection of object types. Projecting sources
+  of all triples would cover every object by its identity,
+  so the triples also have no small copy.
+
+  **Keep the bound.** Cat(U) is outside the proposed
+  object range. It does fit as an object when categories
+  may have objects at V and individual Hom types at U.
+  This says nothing about an unrestricted totality.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: practice.solution
+references: [arche.size.practice.answer]
+solves: cat.size.practice
+requires:
+- atom: cat.size.all.witness
+  capability: apply
+  reason: Use the discrete obstruction after checking the functor data.
+- atom: cat.size.sources
+  capability: apply
+  reason: Pass from the failure of every small object list to failure for all arrows.
+- atom: cat.size.small
+  capability: apply
+  reason: Relax only the bound on objects for the repair.
+steps:
+- id: fix
+  output: Each fixed functor box is small.
+- id: miss
+  after: [fix]
+  output: No small list of objects or total arrows is possible.
+- id: bound
+  after: [miss]
+  output: Allow the objects of a category to live one level higher.
+lean:
+  declaration: Arche.GroupSize.categorySizes
+  path: lean/Arche/Lessons/Category/GroupSize.lean
+  scope: missingCategory supplies the witness, noLists handles both sizes, and bounded packages Cat.{0,0} in Cat.{0,1}.

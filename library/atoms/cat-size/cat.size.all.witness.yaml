@@ -1,0 +1,47 @@
+id: cat.size.all.witness
+kind: witness
+cluster: cat-size
+status: draft
+body: |-
+  **Fix two categories.** A functor uses only small object
+  and arrow assignments with laws. Thus the boxes are small
+  and the constituent categories meet the stated bounds.
+
+  **Vary the endpoints.** The records range over types at U,
+  placing the objects of Cat(U) at V. For any small family
+  of such records pool the tagged objects into X. Use the
+  discrete category on X → ℤ. Its objects and individual Hom
+  types are at U. A match of object types by bijection is
+  impossible by tagging, so no small list is exhaustive.
+  A small copy of the objects would give such a list.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: all.witness
+references: [arche.size.practice.answer]
+refutes: cat.size.all
+requires:
+- atom: cat.size.functor
+  capability: apply
+  reason: Check smallness of the functor data once both ends are fixed.
+- atom: cat.size.discrete
+  capability: apply
+  reason: Give the escaping type just the identities to form a category at the stated levels.
+- atom: cat.size.pool
+  capability: apply
+  reason: Rule out a bijection with the object type of each listed category.
+- atom: cat.size.sources
+  capability: apply
+  reason: An exact match would give a bijection, so no small object copy exists.
+steps:
+- id: fix
+  output: Cat(U) has individual functor types at U.
+- id: vary
+  after: [fix]
+  output: Pool the tagged objects and use the discrete category of integer functions.
+- id: miss
+  after: [vary]
+  output: No listed object type can be in bijection with the new one.
+lean:
+  declaration: Arche.GroupSize.missingCategory
+  path: lean/Arche/Lessons/Category/GroupSize.lean
+  scope: Discrete integer-function objects escape every proposed family. categorySizes excludes small copies. The import checks type each fixed Hom at Type 0.

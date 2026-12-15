@@ -1,0 +1,30 @@
+id: cat.size.index.solution
+kind: solution
+cluster: cat-size
+status: draft
+body: |-
+  Use the argument for Grp(U). Pool the carriers with their
+  tags and take all integer functions on the pool. Any match
+  would give addresses for all these functions in the pool.
+  Making a new function disagree at every assigned address
+  rules this out. A list of all triples would give every
+  object by projecting sources, since each has an identity.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: index.solution
+references: [arche.size.index.answer]
+solves: cat.size.index
+requires:
+- atom: cat.size.groups.proof
+  capability: apply
+  reason: Carry out the pool, changed-value and source steps for the offered index.
+steps:
+- id: pool
+  output: The integer functions exclude every offered carrier.
+- id: project
+  after: [pool]
+  output: An arrow list would cover the objects.
+lean:
+  declaration: Arche.GroupSize.groupSizes
+  path: lean/Arche/Lessons/Category/GroupSize.lean
+  scope: Same argument as groups.proof, including missingGroup for matches by arbitrary carrier bijection.

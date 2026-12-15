@@ -1,0 +1,57 @@
+id: cat.size.groups.proof
+kind: proof
+cluster: cat-size
+status: draft
+body: |-
+  **Type the choices.** Choosing a carrier at U is a choice
+  at V. Fixing both carriers leaves a function between small
+  types and the group map equations. Thus a Hom is at U
+  but a triple over all endpoints is written at V.
+
+  **Outgrow any list.** For a proposed list Gᵢ form X from
+  all pairs (i, x) with x in Gᵢ. Use the usual group of
+  integer functions on X under pointwise addition. Its
+  carrier is at U. The tagging argument rules out every
+  listed carrier bijection, hence every group isomorphism.
+
+  **Read sources.** A surjection onto the groups would
+  give an exact match and hence a carrier bijection. This
+  is impossible. The identity triples then rule out a
+  small copy of the total arrows too.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: groups.proof
+references: [arche.size.index.answer]
+proves: cat.size.groups
+requires:
+- atom: cat.size.small
+  capability: apply
+  reason: A function type at fixed ends stays at U. The carrier choice varies over U.
+- atom: grp.products.eg-functions-into-a-group
+  capability: apply
+  reason: At the build step take ℤ as the target group, so all functions X → ℤ form a group under pointwise addition even if the tagged pool X is empty.
+- atom: cat.size.pool
+  capability: apply
+  reason: Use the family of underlying group carriers to rule out each candidate bijection.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: apply
+  reason: Forget the operation in a proposed isomorphism to obtain a carrier bijection.
+- atom: cat.size.sources
+  capability: apply
+  reason: Exclude a small copy of the objects and then of the triples.
+steps:
+- id: type
+  output: Separate the carrier, object, Hom and triple levels.
+- id: build
+  after: [type]
+  output: Take all integer functions on the tagged pool under pointwise addition.
+- id: exclude
+  after: [build]
+  output: The pool argument forbids a match even by carrier bijection.
+- id: sources
+  after: [exclude]
+  output: Object equality would give a match. Identity arrows recover their sources.
+lean:
+  declaration: Arche.GroupSize.missingGroup
+  path: lean/Arche/Lessons/Category/GroupSize.lean
+  scope: The group of functions escapes up to carrier bijection. missingIso treats group isomorphisms. groupSizes excludes both small copies.

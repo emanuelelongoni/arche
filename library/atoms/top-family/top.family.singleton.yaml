@@ -1,0 +1,27 @@
+id: top.family.singleton
+kind: example
+cluster: top-family
+status: draft
+body: |-
+  The real singleton {0} is compact. It is no neighbourhood of zero, since an open
+  interval about zero contains a point strictly between zero and its right endpoint.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: singleton
+references:
+- arche.family.order
+requires:
+- atom: top.family.line
+  capability: apply
+  reason: At the interval test, choose a positive point by order density.
+steps:
+- id: compact
+  output: Apply compactness of a singleton.
+- id: room
+  output: Use density inside an interval to contradict the neighbourhood condition.
+  after:
+  - compact
+lean:
+  declaration: Arche.MapFamily.singletonTest
+  path: lean/Arche/Lessons/Family.lean
+  scope: Apply isCompact_singleton and noRoom on the real line.

@@ -1,0 +1,21 @@
+id: top.family.tube
+kind: statement
+cluster: top-family
+status: draft
+body: |-
+  Let K be compact in X and z a point of Z. If an open O in the ordinary product X ×
+  Z contains K × {z}, then there are opens V and W with K ⊆ V, z ∈ W and V × W ⊆ O.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: tube
+references:
+- B.p051-054.tube
+- B.p102-105.split
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: Read compactness of the entire slice.
+annotations:
+  quoted:
+  - Tube Lemma, with both inclusions explicit even when K is empty. Mathlib generalized_tube_lemma with
+    isCompact_singleton.

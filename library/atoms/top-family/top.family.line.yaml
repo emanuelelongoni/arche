@@ -1,0 +1,22 @@
+id: top.family.line
+kind: statement
+cluster: top-family
+status: draft
+body: |-
+  Use the ordinary real line. Its neighbourhoods contain open intervals about their
+  points and it is densely ordered, locally compact and Hausdorff. Addition,
+  multiplication and polynomial operations are continuous, as is division where the
+  denominator is nonzero.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: line
+references:
+- B.p051-054.reals
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: Identify the local and separation properties of the line.
+annotations:
+  quoted:
+  - Assumed real analysis. See mem_nhds_iff_exists_Ioo_subset, exists_between, the real topology instances
+    and Continuous.div.

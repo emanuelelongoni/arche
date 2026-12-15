@@ -1,0 +1,18 @@
+id: top.family.compact
+kind: definition
+cluster: top-family
+status: draft
+body: |-
+  A neighbourhood contains an open set about its point. A set is compact if every
+  open cover has a finite subcover. Local compactness means that each point has a
+  compact neighbourhood. In a Hausdorff space distinct points admit disjoint open
+  neighbourhoods. The closure of a set is the smallest closed set containing it.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: compact
+references:
+- B.p051-054.local
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open covers, neighbourhoods and closed complements.

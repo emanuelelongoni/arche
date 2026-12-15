@@ -1,0 +1,18 @@
+id: x.top.family.sensor
+kind: problem
+cluster: top-family
+status: draft
+body: |-
+  Use the ordinary real line. Can continuous calibrations fₜ vary continuously with
+  t at each fixed position while the reading at x = t is discontinuous at zero?
+  Verify the calibrations and decide continuity of evaluation for the ordinary
+  product of the pointwise function space with ℝ.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: sensor
+references:
+- arche.family.sensor
+requires:
+- atom: top.family.test
+  capability: read
+  reason: Distinguish a fixed point of the source from a varying point.

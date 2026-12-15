@@ -1,0 +1,17 @@
+id: top.family.open
+kind: definition
+cluster: top-family
+status: draft
+body: |-
+  Write C(X, Y) for all continuous maps X → Y. The compact-open topology has
+  subbasic opens S(K, U) = {g ∈ C(X, Y) | g(K) ⊆ U} for K compact in X and U open in
+  Y. Opens are unions of finite intersections of these sets.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: open
+references:
+- B.p102-105.family
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: The condition on K is compactness in X.

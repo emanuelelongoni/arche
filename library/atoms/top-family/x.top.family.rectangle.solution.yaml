@@ -1,0 +1,27 @@
+id: x.top.family.rectangle.solution
+kind: solution
+cluster: top-family
+status: draft
+body: |-
+  Use the evaluation proof. Shrinking inside f⁻¹(U) produces V about x with K its
+  compact closure. The point can move in V, while the function must send all of K
+  into U. This yields the open rectangle V × S(K, U) inside the inverse image at
+  each pair.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: rectangle.solution
+references:
+- arche.family.order
+requires:
+- atom: top.family.evaluate.proof
+  capability: apply
+  reason: Apply the shrink and protect steps before proving openness.
+- atom: top.family.singleton
+  capability: apply
+  reason: At the warning, contrast the open side with mere containment of the point.
+solves: x.top.family.rectangle
+lean:
+  declaration: Arche.MapFamily.rectangle
+  path: lean/Arche/Lessons/Family.lean
+  scope: The existential witness, closure constraint, openness, membership and all readings. Theorem evaluate
+    concludes continuity and singletonTest checks the warning.

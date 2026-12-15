@@ -33,6 +33,12 @@ beats, then return [with the point first](evaluation.html#point-first).
 The [proof guide](../evidence/evaluation.md) maps the arguments and
 explains where the question of continuity begins.
 
+[What if the sensor moves?](family.html) puts the point-first log to
+work on the real line. Try fixed positions, [build an open rectangle](family.html#rectangle)
+or [start with a family](family.html#transpose). Use ordinary products
+and return to a moving reading. The [proof guide](../evidence/family.md)
+distinguishes the compact neighbourhood from the compact slice.
+
 [Can one point see enough?](product-test.html) asks what a pair of lamp
 settings should tell you about the code that produced them. Make a prediction,
 try the desk or propose your own test first. You can compare two proposals
@@ -264,6 +270,7 @@ lake env lean ../tests/two_point_action.lean
 lake env lean ../tests/round_trips.lean
 lake env lean ../tests/pair_codes.lean
 lake env lean ../tests/evaluation.lean
+lake env lean ../tests/family.lean
 lake env lean ../tests/one_probe.lean
 lake env lean ../tests/basis_extension.lean
 lake env lean ../tests/lattice_probe.lean

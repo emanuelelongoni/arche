@@ -1,0 +1,50 @@
+id: top.family.evaluate.proof
+kind: proof
+cluster: top-family
+status: draft
+body: |-
+  Control a whole neighbourhood of the point in a single test. If U is open about
+  f(x), continuity of f makes f⁻¹(U) open about x. By local compactness and
+  Hausdorffness, shrink to an open V about x whose closure K is compact and
+  contained in f⁻¹(U). Thus f ∈ S(K, U). The open rectangle V × S(K, U) contains (x,
+  f). For any pair (y, g) there, y ∈ V ⊆ K, so g(y) ∈ U. This puts a neighbourhood
+  around every point of the inverse image of U inside that inverse image.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: evaluate.proof
+references:
+- B.p102-105.evaluate
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: At pullback, apply continuity of the given calibration to U.
+- atom: top.family.shrink
+  capability: apply
+  reason: At shrink, choose a compact closure inside the prescribed inverse image.
+- atom: top.family.open
+  capability: apply
+  reason: At protect, allow only maps taking all of K into U.
+- atom: top.family.background
+  capability: apply
+  reason: At rectangle and finish, use openness of rectangles and the neighbourhood test.
+proves: top.family.evaluate
+steps:
+- id: pullback
+  output: The permitted positions form an open neighbourhood of x.
+- id: shrink
+  output: Choose V open with x ∈ V ⊆ K = closure V ⊆ f⁻¹(U) and K compact.
+  after:
+  - pullback
+- id: protect
+  output: The pair lies in the open rectangle V × S(K, U).
+  after:
+  - shrink
+- id: read
+  output: Every pair there evaluates into U, proving the inverse image open.
+  after:
+  - protect
+lean:
+  declaration: Arche.MapFamily.evaluate
+  path: lean/Arche/Lessons/Family.lean
+  scope: Point first, ordinary product, WeaklyLocallyCompactSpace and T2Space on X. The auxiliary theorem
+    rectangle retains V and its actual closure.

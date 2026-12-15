@@ -1,0 +1,20 @@
+id: top.family.split
+kind: statement
+cluster: top-family
+status: draft
+body: |-
+  For arbitrary spaces X, Y, Z every continuous g : X × Z → Y on the ordinary
+  product gives a continuous family z ↦ (x ↦ g(x, z)) into C(X, Y) with the
+  compact-open topology.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: split
+references:
+- B.p102-105.split
+requires:
+- atom: top.family.directions
+  capability: read
+  reason: Identify currying and the setting kept fixed.
+- atom: top.family.open
+  capability: read
+  reason: Read the topology on the target.

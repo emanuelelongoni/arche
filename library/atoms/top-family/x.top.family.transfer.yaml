@@ -1,0 +1,22 @@
+id: x.top.family.transfer
+kind: problem
+cluster: top-family
+status: draft
+body: |-
+  Use compact-open on the continuous real calibrations. From g(x, t) = x + t obtain
+  a continuous family and recover the continuous log using both directions. Compute
+  the moving reading at x = t. For any assignment b whose diagonal reading is
+  discontinuous at zero, decide compact-open continuity at zero. Apply this to the
+  sensor experiment.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: transfer
+references:
+- arche.family.transfer
+requires:
+- atom: top.family.directions
+  capability: read
+  reason: Recognise the two required operations.
+- atom: top.family.open
+  capability: read
+  reason: Choose the compact-open topology.

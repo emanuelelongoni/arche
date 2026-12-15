@@ -1,0 +1,35 @@
+id: top.family.detect.proof
+kind: proof
+cluster: top-family
+status: draft
+body: |-
+  Assume b continuous at zero. Pair b with the identity, obtaining a map continuous
+  at zero into the ordinary product. Function-first evaluation would make the
+  diagonal reading continuous there, a contradiction.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: detect.proof
+references:
+- arche.family.return
+requires:
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: At path, pair the presumed continuous family with the identity at zero.
+- atom: top.family.line
+  capability: apply
+  reason: At read, use that the line is locally compact Hausdorff.
+- atom: top.family.reverse
+  capability: apply
+  reason: At read, preserve continuity along the path.
+proves: top.family.detect
+steps:
+- id: path
+  output: The pair would be continuous at zero.
+- id: read
+  output: Following with the compact-open reader contradicts the hypothesis.
+  after:
+  - path
+lean:
+  declaration: Arche.MapFamily.detectJump
+  path: lean/Arche/Lessons/Family.lean
+  scope: All assignments of continuous real functions. The premise and the conclusion both concern zero.

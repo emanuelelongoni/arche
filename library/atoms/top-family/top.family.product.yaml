@@ -1,0 +1,21 @@
+id: top.family.product
+kind: definition
+cluster: top-family
+status: draft
+body: |-
+  Give C(X, Y), the set of continuous maps X → Y, the topology induced by its
+  inclusion in the product of copies of Y indexed by X. This is the pointwise
+  topology.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: product
+references:
+- B.p102-105.product
+requires:
+- atom: top.limits.quoted-subspace
+  capability: read
+  reason: Read the inclusion of continuous functions in the space of all functions.
+lean:
+  declaration: Arche.MapFamily.pointwise
+  path: lean/Arche/Lessons/Family.lean
+  scope: The topology induced by coercion to functions. No local hypotheses.

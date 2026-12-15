@@ -1,0 +1,50 @@
+id: top.family.split.proof
+kind: proof
+cluster: top-family
+status: draft
+body: |-
+  Find a neighbourhood of settings that works for an entire compact slice. First x ↦
+  (x, z) has continuous coordinates, hence following by g gives a continuous
+  calibration. Test S(K, U). At each z in its inverse image, K × {z} lies in the
+  open g⁻¹(U). The Tube Lemma gives opens V and W about K and z with V × W inside
+  g⁻¹(U). For all w in W and x in K, g(x, w) lies in U. Thus W lies inside the
+  inverse image of the test. This proves it open.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: split.proof
+references:
+- B.p102-105.split
+requires:
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: At freeze, pair the identity with a constant.
+- atom: top.family.open
+  capability: apply
+  reason: At test, use compactness of the given K and openness of U.
+- atom: top.family.tube
+  capability: apply
+  reason: At widen, get one open W that works for every x in K.
+- atom: top.family.background
+  capability: apply
+  reason: At finish, use the subbasis and neighbourhood tests.
+proves: top.family.split
+steps:
+- id: freeze
+  output: Each row is a continuous map.
+- id: test
+  output: The prescribed open contains the image of the entire slice.
+  after:
+  - freeze
+- id: widen
+  output: One open W about z works on all of K.
+  after:
+  - test
+- id: finish
+  output: Each subbasic inverse image is open.
+  after:
+  - widen
+lean:
+  declaration: Arche.MapFamily.split
+  path: lean/Arche/Lessons/Family.lean
+  scope: Arbitrary spaces. The construction rows bundles the fixed-setting map. The tube uses the supplied
+    compact K and a singleton.

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What can two readings tell you? · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <!-- include pair-codes:style -->
+  <!-- include product-test:style -->
+  <style>
+    nav { margin: 1.5rem 0; border-top: 1px solid var(--line); display: grid }
+    nav[hidden], nav a[hidden] { display: none }
+    nav a { padding-block: .9rem; border-bottom: 1px solid var(--line) }
+    /* The script-free reading has two independent choices on one page. */
+    article:has([value="learn"]:checked) .guided,
+    article:has([value="known"]:checked) .short { display: block }
+    article:focus { outline: none }
+    .join { border-left: 3px solid var(--green); margin: 1.6rem 0; padding-left: 1rem }
+    .join p { font-size: 1.12rem }
+  </style>
+  <script defer src="product-test.js"></script>
+  <script defer src="reader.js"></script>
+  <script defer src="product-return.js"></script>
+</head>
+<body>
+<header><strong>Archē</strong> Products in sets and groups · Draft</header>
+<main>
+  <label for="question">Your open question</label>
+  <textarea id="question" rows="2" autocomplete="off" placeholder="What are you trying to find out?"></textarea>
+  <p class="note">Editable throughout this reading. Your writing stays in this tab.
+    Reloading starts afresh. No grading or study credit.</p>
+  <article id="start" tabindex="-1">
+    <h1>What can two readings tell you?</h1>
+    <p class="lead">Someone has hidden a pair inside a single object.
+      If you can read out both entries, what have you learnt about the object?</p>
+    <nav aria-label="Choose a start">
+      <a href="#sets">Start with sets · A dial and two switches</a>
+      <a href="#groups">Start with groups · Exercise 11</a>
+      <a href="#point">I know pairing · Try one point</a>
+    </nav>
+    <p class="note">The dial starts from a table. For the one-point question you need functions.
+      The groups route assumes homomorphisms and coordinatewise multiplication.</p>
+  </article>
+  <article id="sets" tabindex="-1">
+    <!-- include pair-codes:dial -->
+    <details class="evidence">
+      <summary>Sources and evidence · Includes answers</summary>
+      <div>
+        <p>Peter Smith, <cite>Introducing Category Theory</cite>, third edition 3.4a,
+          §§11.2–12.1, motivates the coding question. The lamps are an Archē example.</p>
+        <p><a href="../atoms/cat-products/cat.products.table.yaml" download target="_blank" rel="noopener">Dial table</a> ·
+          <a href="../atoms/cat-products/cat.products.wiring.solution.yaml" download target="_blank" rel="noopener">Wiring solution</a> ·
+          <a href="../atoms/cat-products/cat.products.switches.yaml" download target="_blank" rel="noopener">Switch pairing</a> ·
+          <a href="../atoms/cat-products/cat.products.dial-product.yaml" download target="_blank" rel="noopener">Dial pairing</a></p>
+        <p><a href="../../lean/Arche/Lessons/Category/PairCodes.lean" download target="_blank" rel="noopener">Pairing certificate</a>
+          uses <code>table</code>, <code>rewired</code>, <code>switches</code> and <code>dial</code>.
+          The <a href="../evidence/replays/cat.products.dial.sage.json" download target="_blank" rel="noopener">finite replay</a>
+          counts stops on the two circuits only.</p>
+        <p><a href="../evidence/product-return.md" download target="_blank" rel="noopener">Route guide and scope</a> · Draft records</p>
+      </div>
+    </details>
+    <div class="join">
+      <p>Trim the script down to a single cue. You can still ask for either lamp
+        to be on or off. Could this very small script tell you everything you need
+        to know about a desk?</p>
+      <p>Keep the order left, right. In the next experiment 0 means off and 1 means on.
+        The desk might use any set of codes in place of the dial.</p>
+    </div>
+    <nav><a href="#point">Try one point</a></nav>
+  </article>
+  <article id="point" tabindex="-1">
+    <!-- include product-test:point -->
+    <details class="evidence">
+      <summary>Sources and evidence · Includes answers</summary>
+      <div>
+        <p>Smith 3.4a, §12.1(a–b), printed 97–98, diagram (P) and Definition 47.
+          See <a href="../sources/S.p116-119.q01.json" download target="_blank" rel="noopener">Smith’s question</a> and
+          the <a href="../atoms/cat-products/cat.products.binary.yaml" download target="_blank" rel="noopener">all-source definition</a>.</p>
+        <p><a href="../atoms/cat-products/cat.products.singleton-test.proof.yaml" download target="_blank" rel="noopener">Singleton argument</a> ·
+          <a href="../atoms/products/x.grp.products.point-requests.solution.yaml" download target="_blank" rel="noopener">One-element group</a> ·
+          <a href="../atoms/products/grp.products.terminal-probe.witness.yaml" download target="_blank" rel="noopener">Failed test</a></p>
+        <p>The <a href="../../lean/Arche/Lessons/Products/OneProbe.lean" download target="_blank" rel="noopener">point certificate</a>
+          gives <code>singletonTest</code>, <code>pointTest</code> and <code>missedRow</code>.
+          The last checks the two retests as well. A match here concerns only the source name.</p>
+        <p><a href="../evidence/product-return.md" download target="_blank" rel="noopener">Route guide and scope</a> · Draft records</p>
+      </div>
+    </details>
+    <div class="join">
+      <p>Which requests can the source actually make? Write down one you want
+        to be allowed to make, and keep it in mind when you change the source.</p>
+    </div>
+    <nav>
+      <a href="#probe">Follow the proof · Reveals two proposals</a>
+      <a href="#sets">See pairing in a theatre script</a>
+    </nav>
+  </article>
+  <article id="groups" tabindex="-1">
+    <h1>Do the readings determine the code?</h1>
+    <!-- include one-probe:exercise -->
+    <details class="evidence">
+      <summary>Sources and evidence · Includes answers</summary>
+      <div>
+        <p>Archē, direct products, exercise 11, archived lines 804–827.
+          <a href="../atoms/products/x.grp.products.direct-product.11.yaml" download target="_blank" rel="noopener">Original challenge</a> ·
+          <a href="../atoms/products/x.grp.products.direct-product.11.solution.yaml" download target="_blank" rel="noopener">Kernel solution</a> ·
+          <a href="../atoms/products/grp.products.cyclic-probe.comparison.yaml" download target="_blank" rel="noopener">Comparison</a></p>
+        <p>Find <code>directExerciseProductMapByKernelAndIntegers</code> in the
+          <a href="../../lean/Arche/Lessons/Products/DirectProduct.lean" download target="_blank" rel="noopener">exercise certificate</a>.
+          Check the subgroup step and the use of ℤ without a map back.</p>
+        <p><a href="../evidence/product-return.md" download target="_blank" rel="noopener">Route guide and scope</a> · Draft records</p>
+      </div>
+    </details>
+    <div class="join">
+      <p>Keep this proof open. How much freedom do you have to choose
+        the two maps in a request? A lighting desk gives you a place to try.</p>
+      <p>On the desk, read X and Y in place of G and H, and p₁, p₂ in place
+        of q₁, q₂. The letters a, b still name the request. Start with
+        functions between sets, then switch to homomorphisms again.</p>
+    </div>
+    <nav>
+      <a href="#point">Visit the desk</a>
+      <a href="#sets">Build up from the two switches</a>
+    </nav>
+  </article>
+  <article id="probe" tabindex="-1">
+    <div class="join" id="from-desk" hidden>
+      <p>Write G and H for the two groups of readings and q₁ and q₂ for
+        the reading maps called p₁ and p₂ on the desk. A code is an element
+        of P. Keep both promises in view. Who can ask for a pair?
+        Who can tell two answers apart?</p>
+      <p class="note">If you tried the one-code desk, that example is a revisit.</p>
+    </div>
+    <p class="note">Assumes homomorphisms and the laws of integer powers.
+      Try the mixed readings separately before opening their solution.</p>
+    <!-- include one-probe:probe -->
+    <details class="evidence">
+      <summary>Sources and evidence · Includes answers</summary>
+      <div>
+        <p>The singleton question comes from Smith 3.4a, §12.1.
+          Archē supplies the C₂ example and the integer argument.
+          <a href="../atoms/homomorphisms/grp.homs.evaluate-at-one.proof.yaml" download target="_blank" rel="noopener">Evaluation proof</a> ·
+          <a href="../atoms/products/grp.products.cyclic-probe.proof-evaluation.yaml" download target="_blank" rel="noopener">Integer proof</a> ·
+          <a href="../atoms/products/x.grp.products.mixed-readings.solution.yaml" download target="_blank" rel="noopener">Mixed solution</a></p>
+        <p>In the <a href="../../lean/Arche/Lessons/Products/OneProbe.lean" download target="_blank" rel="noopener">integer certificate</a>,
+          follow <code>evaluation</code>, <code>entries</code>, <code>inverseMap</code>,
+          <code>allSources</code> and <code>oneSourceIff</code>. Only the practice
+          <code>mixedReadings</code> assumes an abelian factor.
+          The <a href="../evidence/replays/grp.products.probes.sage.json" download target="_blank" rel="noopener">finite replay</a>
+          covers the small groups only.</p>
+        <p><a href="../evidence/product-return.md" download target="_blank" rel="noopener">Route guide and scope</a> · Draft records</p>
+      </div>
+    </details>
+    <div class="join">
+      <p>Try a proof with rules about which requests you may use.
+        As you write, mark each place where you need existence or uniqueness.
+        Would the same proof work under those rules?</p>
+    </div>
+    <nav>
+      <a href="#groups">Take on exercise 11</a>
+      <a href="#point">Try the desk</a>
+    </nav>
+  </article>
+  <nav id="returns" aria-label="Return to earlier attempts" hidden></nav>
+</main>
+</body>
+</html>

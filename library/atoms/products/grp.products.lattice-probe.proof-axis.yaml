@@ -1,0 +1,54 @@
+id: grp.products.lattice-probe.proof-axis
+kind: proof
+cluster: products
+status: draft
+proves: grp.products.lattice-probe
+body: |-
+  **Specialise.** The product property at every source includes ℤ × ℤ.
+
+  **Find the axis.** Conversely suppose the lattice test passes. Use
+  π(m, n) = m and i(m) = (m, 0). Both preserve addition coordinate by
+  coordinate, and π(i(m)) = m.
+
+  **Extend and restrict.** For homomorphisms a ∶ ℤ → G, b ∶ ℤ → H ask
+  for a ∘ π and b ∘ π. The lattice supplies a unique lift u. Then u ∘ i
+  lifts a and b since q₁(u(i(m))) = a(π(i(m))) = a(m) and likewise
+  q₂(u(i(m))) = b(m).
+
+  **Test a rival.** If v lifts a and b, then v ∘ π lifts a ∘ π and
+  b ∘ π. Hence v ∘ π = u by uniqueness on the lattice. Evaluating at
+  i(m) gives v(m) = u(i(m)) for every m.
+
+  **Conclude.** This proves the test at ℤ. By the integer test we have
+  the product property at every source.
+source:
+  path: library/study/product-test.html
+references: []
+requires:
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: Project onto the first coordinate and pair the identity with zero to include the first axis.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Precompose two requests and a rival with π and restrict the lift along i.
+- atom: grp.products.cyclic-probe
+  capability: apply
+  reason: Once all integer requests have unique lifts, infer the property for every source group.
+steps:
+- id: specialise
+  output: An arbitrary source includes the integer lattice.
+- id: axis
+  output: Projecting after including the first axis returns each integer.
+- id: restrict
+  after: [axis]
+  output: Restrict the lattice lift of the extended requests to get an integer lift.
+- id: rival
+  after: [restrict]
+  output: Extend any rival integer lift to the lattice and restrict the forced equality.
+- id: conclude
+  after: [rival]
+  output: The integer test supplies the product property for every group.
+lean:
+  declaration: Arche.OneProbe.latticeIff
+  path: lean/Arche/Lessons/Products/LatticeProbe.lean
+  scope: Both directions for all small sources. firstAxis and allSources give the reverse implication at an arbitrary source universe.

@@ -45,6 +45,7 @@ import Arche.Lessons.Homomorphisms.MapsFromCyclic
 import Arche.Lessons.Homomorphisms.SecondIsomorphism
 import Arche.Lessons.Homomorphisms.SimpleGroups
 import Arche.Lessons.Linear.AffineTwoTransitive
+import Arche.Lessons.Linear.BasisExtension
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Permutations.AlternatingSimple
 import Arche.Lessons.Permutations.FinitaryAlternating

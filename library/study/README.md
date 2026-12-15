@@ -32,6 +32,12 @@ sources. Try two unfamiliar projections, then compare your argument with
 direct products exercise 11. The [proof guide](../evidence/one-probe.md)
 includes the set comparison and the exercise's method restriction.
 
+[Can three readings agree?](basis-extension.html) asks which changes of
+height could describe one walk. Try the survey or start with a supplied
+basis. Then join two families and construct a functional. The
+[evidence guide](../evidence/basis-extension.md) marks the exact result
+available for a trace calculation.
+
 In [Can a growing tower miss a field of eight elements?](finite-towers.html),
 try Roman IV 11.18–19 before looking at his proposed proof. Take the second
 hint to reconstruct the inclusion test, or use the short route. Try another
@@ -136,6 +142,7 @@ lake env lean ../tests/orbit_counting.lean
 lake env lean ../tests/two_point_action.lean
 lake env lean ../tests/pair_codes.lean
 lake env lean ../tests/one_probe.lean
+lake env lean ../tests/basis_extension.lean
 lake env lean ../tests/lattice_probe.lean
 lake env lean ../tests/finite_towers.lean
 lake env lean ../tests/unique_left_identity.lean

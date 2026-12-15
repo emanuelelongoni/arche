@@ -1,0 +1,35 @@
+id: lin.maps.false-spanning.witness
+kind: witness
+cluster: linear-maps
+status: draft
+body: Test a repeated instruction. Let e = (1, 0), n = (0, 1) and d = (1, 1). Every (x, y) equals
+  xe + yn. The nontrivial relation e + n − d = 0 makes the list dependent. Readings 2, 3 and
+  6 cannot extend because linearity gives T(d) = T(e) + T(n) = 5.
+source:
+  path: library/sources/L.p113-116.directions.json
+  part: false.witness
+references:
+- arche.lin.survey.answer
+refutes: lin.maps.false-spanning
+requires:
+- atom: grp.linear.linear-span
+  capability: apply
+  reason: The first two directions generate the rational plane.
+- atom: grp.linear.linear-independence
+  capability: apply
+  reason: Read the nonzero relation among the three directions.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Compare the height changes under addition and rational scaling.
+steps:
+- id: diagonal
+  output: The diagonal is the sum of the two axes.
+- id: obstruction
+  output: The spanning triple forces an incompatible reading.
+  after:
+  - diagonal
+lean:
+  path: lean/Arche/Lessons/Linear/BasisExtension.lean
+  declaration: Arche.BasisExtension.obstruction
+  scope: Specific spanning formula, dependence relation and nonexistence of a rational linear
+    map with readings 2, 3 and 6.

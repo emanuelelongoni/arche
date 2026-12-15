@@ -1,0 +1,37 @@
+id: lin.maps.existence.proof
+kind: proof
+cluster: linear-maps
+status: draft
+body: |-
+  Keep the coefficients when replacing each bᵢ by wᵢ. Unique finite coordinates make T(v) = ∑ aᵢwᵢ well defined.
+  For x,y with coordinates aᵢ,cᵢ, work over the union of their supports. Fill absent entries with zeroes. If r,t belong to K, then T(rx + ty) = ∑(raᵢ + tcᵢ)wᵢ = rT(x) + tT(y) by distributivity. Take r = t = 1 for addition and t = 0 for scaling. The unit coordinate at i gives T(bᵢ) = wᵢ.
+source:
+  path: library/sources/L.p093-096.extension.json
+  part: existence.proof
+references:
+- L.p093-096.construction
+proves: lin.maps.existence
+requires:
+- atom: lin.maps.coordinates
+  capability: apply
+  reason: Pad the two supports and identify the coordinates of the combined input and each basis
+    vector.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Specialise the combination law to check both defining laws.
+steps:
+- id: pad
+  output: Padding a support contributes only zero terms.
+- id: mix
+  output: The weighted sum distributes over the common finite set.
+  after:
+  - pad
+- id: existsExtension
+  output: The resulting linear map has the specified readings and formula.
+  after:
+  - mix
+lean:
+  path: lean/Arche/Lessons/Linear/BasisExtension.lean
+  declaration: Arche.BasisExtension.existsExtension
+  scope: Any field, independent index and space universes. The sum uses only the finite support
+    of the input.

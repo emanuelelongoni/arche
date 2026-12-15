@@ -1,0 +1,19 @@
+id: lin.maps.directions
+kind: statement
+cluster: linear-maps
+status: draft
+body: Let T from V to Y be K-linear. For two K-bases (bᵢ) and (cⱼ) of V, let aᵢ and dⱼ be the
+  respective coordinates of any v. Then ∑ aᵢT(bᵢ) and ∑ dⱼT(cⱼ) both equal T(v).
+source:
+  path: library/sources/L.p113-116.directions.json
+  part: directions
+references:
+- L.p113-116.directions
+- arche.lin.directions
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: The same map supplies both sets of readings.
+- atom: lin.maps.coordinates
+  capability: read
+  reason: Use the unique finite expansion in the chosen basis each time.

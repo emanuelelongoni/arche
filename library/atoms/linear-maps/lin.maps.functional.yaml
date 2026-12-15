@@ -1,0 +1,14 @@
+id: lin.maps.functional
+kind: definition
+cluster: linear-maps
+status: draft
+body: For a vector space V over a field K, a linear functional is a K-linear map from V to K.
+source:
+  path: library/sources/L.p145-148.dual.json
+  part: functional
+references:
+- L.p145-148.functional
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Specialise the codomain of a linear map to the ground field.

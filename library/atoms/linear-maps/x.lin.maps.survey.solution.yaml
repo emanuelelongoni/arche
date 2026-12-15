@@ -1,0 +1,32 @@
+id: x.lin.maps.survey.solution
+kind: solution
+cluster: linear-maps
+status: draft
+body: |-
+  The diagonal test rules out 6. Every linear map with the first two readings satisfies T(x, y) = 2x + 3y by applying it to xe + yn. The rule works because 2(x+u) + 3(y+v) = (2x+3y) + (2u+3v) and 2(rx) + 3(ry) = r(2x+3y). It gives 2, 3 and 5 on e, n and d.
+  In the first pair of directions (x, y) has just the coefficients x,y. In the second, ae + bd = (a+b, b) equals (x, y) exactly for a = x−y, b = y. Thus 2(x−y)+5y = 2x+3y gives the same map on every walk. For (2, 1) the new coordinates are (1, 1) and both readings give 7.
+source:
+  path: library/sources/L.p113-116.directions.json
+  part: survey.solution
+references:
+- arche.lin.survey.answer
+solves: x.lin.maps.survey
+requires:
+- atom: lin.maps.false-spanning.witness
+  capability: apply
+  reason: Use the exact obstruction and the spanning formula for the first two directions.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Compare the height changes under addition and rational scaling.
+steps:
+- id: forced
+  output: The first two readings force the formula, which obeys both linearity laws.
+- id: survey
+  output: Recover both coordinate pairs uniquely, compare all inputs and evaluate at (2, 1).
+  after:
+  - forced
+lean:
+  path: lean/Arche/Lessons/Linear/BasisExtension.lean
+  declaration: Arche.BasisExtension.survey
+  scope: The repaired functional, uniqueness, two coordinate equivalences, both formulas for
+    all inputs and the test walk. Uses obstruction for the forbidden reading.

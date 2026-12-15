@@ -1,0 +1,45 @@
+id: lin.maps.glue.proof
+kind: proof
+cluster: linear-maps
+status: draft
+body: Use the joined basis as one list of instructions. Prescribe f(bᵢ) and g(cⱼ) on its two
+  sides and extend to a linear F. The restriction to U agrees with f on the basis of U, so it
+  equals f. Similarly the restriction to W equals g. By additivity F(u + w) = f(u) + g(w). Any
+  other linear map with these restrictions has the same prescribed values on the joined basis,
+  so uniqueness of extension gives equality.
+source:
+  path: library/sources/L.p105-108.direct.json
+  part: glue.proof
+references:
+- arche.lin.joining
+proves: lin.maps.glue
+requires:
+- atom: lin.maps.concatenate
+  capability: apply
+  reason: Identify the prescribed domain vectors as a basis of V with both original families.
+- atom: lin.maps.extension
+  capability: apply
+  reason: Construct the map once on that basis and compare every competitor there.
+- atom: lin.maps.agreement
+  capability: apply
+  reason: Check each restriction on its original basis before using additivity.
+steps:
+- id: values
+  output: Extend on the tagged basis.
+- id: onU
+  output: Check the left restriction.
+  after:
+  - values
+- id: onW
+  output: Check the right restriction.
+  after:
+  - onU
+- id: glue
+  output: Add the two evaluations, then compare any other map on the same basis.
+  after:
+  - onW
+lean:
+  path: lean/Arche/Lessons/Linear/BasisExtension.lean
+  declaration: Arche.BasisExtension.glue
+  scope: The two restrictions, evaluation at each sum and uniqueness for all competing linear
+    maps.

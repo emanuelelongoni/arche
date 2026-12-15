@@ -1,0 +1,24 @@
+id: lin.maps.dual
+kind: definition
+cluster: linear-maps
+status: draft
+body: Given a basis (bᵢ) of V over K, the dual vector at j is the functional taking bᵢ to 1
+  if i = j and to 0 otherwise. Its construction and evaluation are the subject of the coefficient
+  exercise.
+source:
+  path: library/sources/L.p145-148.dual.json
+  part: dual
+references:
+- L.p145-148.dual
+- L.p145-148.evaluation
+requires:
+- atom: lin.maps.functional
+  capability: read
+  reason: The requested output is a scalar in the same field.
+- atom: lin.maps.coordinates
+  capability: read
+  reason: Identify the coefficient even at an index outside the finite support.
+relations:
+- relation: illuminates
+  target: x.lin.maps.coefficient.solution
+  reason: The exercise supplies the map and checks uniqueness and evaluation.

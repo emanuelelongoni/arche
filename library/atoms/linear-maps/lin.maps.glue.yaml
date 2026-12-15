@@ -1,0 +1,22 @@
+id: lin.maps.glue
+kind: statement
+cluster: linear-maps
+status: draft
+body: Let V = U ⊕ W over a field K with bases given on U and W. Given linear f from U to Y and
+  g from W to the same K-space Y, there is a unique linear F from V to Y restricting to f and
+  g. For every u in U and w in W it satisfies F(u + w) = f(u) + g(w).
+source:
+  path: library/sources/L.p105-108.direct.json
+  part: glue
+references:
+- L.p105-108.direct
+requires:
+- atom: lin.maps.direct
+  capability: read
+  reason: Distinguish spanning by the two subspaces from the zero-intersection requirement.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Read the independence and spanning hypotheses for each supplied basis.
+- atom: lin.maps.linear
+  capability: read
+  reason: Both restrictions are linear over the same field.

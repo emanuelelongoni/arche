@@ -1,0 +1,42 @@
+id: lin.maps.concatenate.proof
+kind: proof
+cluster: linear-maps
+status: draft
+body: |-
+  Tag each index with its side. For ordered finite lists put the left block first. Each side still spans its original subspace in V, so the combined span contains U + W = V.
+  To prove independence, split any finite zero relation as x + y = 0, where x is the sum of the left terms in U and y that of the right terms in W. Then x = −y is in the intersection. Hence x = 0 and y = 0. Independence on each side makes every coefficient zero. This also covers either index set empty.
+source:
+  path: library/sources/L.p105-108.direct.json
+  part: concatenate.proof
+references:
+- arche.lin.joining
+proves: lin.maps.concatenate
+requires:
+- atom: lin.maps.direct
+  capability: apply
+  reason: Use the sum in the spanning step and the intersection only after splitting the zero
+    relation.
+- atom: grp.linear.vector-space-basis
+  capability: apply
+  reason: Each block spans its subspace. Independence there also works after inclusion into
+    V because the inclusion is injective.
+steps:
+- id: spans
+  output: Each included family spans its summand, and the sum fills V.
+- id: split
+  output: Collect the two sides of a finite relation.
+  after:
+  - spans
+- id: independent
+  output: The common vector is zero, so both families have only zero coefficients.
+  after:
+  - split
+- id: concatenate
+  output: Package a basis retaining both indexed families.
+  after:
+  - independent
+lean:
+  path: lean/Arche/Lessons/Linear/BasisExtension.lean
+  declaration: Arche.BasisExtension.concatenate
+  scope: Any field and dimensions, including zero. Internal complements and the two given bases
+    are hypotheses. No averaging or trace conclusion.

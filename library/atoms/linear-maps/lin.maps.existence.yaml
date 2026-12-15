@@ -1,0 +1,18 @@
+id: lin.maps.existence
+kind: statement
+cluster: linear-maps
+status: draft
+body: Given a basis (bᵢ) of V and arbitrary vectors wᵢ in Y over the same field K, there is
+  a linear T with T(bᵢ) = wᵢ for every i and T(v) = ∑ aᵢwᵢ for every v with coordinates aᵢ.
+source:
+  path: library/sources/L.p093-096.extension.json
+  part: existence
+references:
+- L.p093-096.construction
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: The maps must preserve both vector addition and scalar multiplication over K.
+- atom: lin.maps.coordinates
+  capability: read
+  reason: The input family is a supplied basis with a finite expansion of each vector.

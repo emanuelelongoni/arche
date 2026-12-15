@@ -1,0 +1,15 @@
+id: lin.maps.linear
+kind: definition
+cluster: linear-maps
+status: draft
+body: For vector spaces V and Y over one field K, T from V to Y is K-linear when T(x + y) =
+  T(x) + T(y) and T(rx) = rT(x) for all x,y in V and r in K.
+source:
+  path: library/sources/L.p093-096.extension.json
+  part: linear
+references:
+- L.p093-096.linear
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Both identities compare addition and scaling in vector spaces over the same field.

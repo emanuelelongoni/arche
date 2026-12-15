@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can three readings agree? · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+<header><strong>Archē</strong> Linear algebra</header>
+<main>
+  <div class="meta">Linear maps <span>Draft</span></div>
+  <h1>Can three readings agree?</h1>
+  <p class="lead">Walk one step east and the ground rises two metres. Walk one step north and
+    it rises three. A surveyor says a single diagonal step, one east and one north together,
+    gains six metres. Can you draw that hillside as a tilted plane?</p>
+  <fieldset>
+    <legend>Where would you like to begin?</legend>
+    <label><input type="radio" name="start" value="learn" checked> Try the survey</label>
+    <label><input type="radio" name="start" value="known"> I know coordinates</label>
+  </fieldset>
+  <div class="guided">
+    <p>Model a walk by a displacement (x, y) in ℚ². The two entries count east and
+      north steps, allowing fractions and negative steps. Add displacements entry by
+      entry. Multiply both entries by the same rational number to scale a walk.</p>
+    <p>We want a rule T giving the <em>change</em> in height. Changes add when you join
+      walks. Scaling a walk should scale the change by the same factor. A map obeying
+      these two laws is called <em>linear</em>. The starting height plays no part.</p>
+    <p id="survey" tabindex="-1">Take an east step e = (1, 0), a north step n = (0, 1)
+      and a diagonal d = (1, 1). Can the rise be a linear map T from ℚ² to ℚ
+      with T(e) = 2, T(n) = 3 and T(d) = 6? Keeping the first two
+      readings, find every possible diagonal reading and justify your answer.
+      Then find the rise for (2, 1) using first e and n, then e and d.</p>
+    <label for="prediction">Your prediction and reasoning</label>
+    <textarea id="prediction" rows="3" autocomplete="off"></textarea>
+    <p class="note">Notes stay in the open page. Archē does not save or grade them.</p>
+    <details>
+      <summary>Hint 1 · Compare two walks</summary>
+      <div><p>Can you reach the same endpoint with a different set of steps?
+        What does it mean for T to be a function of displacement?</p></div>
+    </details>
+    <details>
+      <summary>Hint 2 · Replace the diagonal</summary>
+      <div><p>Write d as e + n. What does additivity force? To see whether that
+        answer works, write an arbitrary walk as xe + yn.</p></div>
+    </details>
+    <details class="solution">
+      <summary>Compare the readings</summary>
+      <div>
+        <h2>One destination, two readings</h2>
+        <p><strong>Test the extra instruction.</strong> The diagonal d = e + n must
+          give T(d) = 2 + 3 = 5. Six is impossible. The three steps span the plane,
+          since (x, y) = xe + yn. They are dependent, since e + n − d = 0 has
+          nonzero coefficients. The third instruction has to respect that relation.</p>
+        <p><strong>Check the repair.</strong> Linearity forces T(x, y) = 2x + 3y.
+          This rule works. Adding two inputs gives
+          2(x + u) + 3(y + v) = (2x + 3y) + (2u + 3v).
+          Scaling gives 2(rx) + 3(ry) = r(2x + 3y).
+          Substitution gives 2, 3 and 5 on e, n and d respectively.</p>
+        <h3>Change the directions</h3>
+        <p>Keep the diagonal and drop north. A walk of a east steps and b diagonal steps
+          ends at (a + b, b). To reach (x, y), we must take b = y and a = x − y.
+          They work on substitution. Thus every walk has exactly one such pair of
+          coordinates, just as it has the unique pair (x, y) in the old directions.</p>
+        <p>The row of readings changes from (2, 3) to (2, 5). In the new coordinates
+          the rise is 2(x − y) + 5y = 2x + 3y. The walk and the map stayed fixed.
+          For (2, 1) the new coordinates are (1, 1) and both calculations give 7.</p>
+        <a href="#prediction">Return to your prediction</a>
+      </div>
+    </details>
+  </div>
+  <section id="basis">
+    <h2>Which instructions can we choose freely?</h2>
+    <p class="guided">Suppose you can get everywhere using a list of directions.
+      What else would make it safe to choose a reading for each direction
+      before thinking about any of the others?</p>
+    <p class="note">Here we assume the vector space laws and finite sums.
+      In particular, we can distribute a scalar over a finite sum and
+      regroup terms. We allow the empty basis of the zero space.</p>
+    <details>
+      <summary>Recall the vector space laws</summary>
+      <div><p>Vector addition is commutative and associative. It has a zero
+        and each vector has an additive inverse. For scalars r and s in K
+        and vectors v and w, scaling obeys 1v = v, (rs)v = r(sv),
+        (r + s)v = rv + sv and r(v + w) = rv + rw.
+        A subspace contains zero and is closed under addition and scaling.</p></div>
+    </details>
+    <p>Let V and Y be vector spaces over the same field K. A K-linear map
+      preserves addition and multiplication by scalars in K.
+      Suppose we are given a basis of V, written bᵢ with i running through an
+      index set I. It spans V, so every vector is a finite sum of multiples
+      of its members. It is independent, so a finite sum of those multiples
+      can be zero only if every coefficient is zero.</p>
+    <p>Choose any vector wᵢ in Y for each i. Can you build a linear T from V to Y
+      with T(bᵢ) = wᵢ? Could two maps do the job? Try the questions separately.
+      No basis for Y is supplied.</p>
+    <label for="extension">Your extension and uniqueness argument</label>
+    <textarea id="extension" rows="3" autocomplete="off"></textarea>
+    <p class="note">Your writing stays in this tab.</p>
+    <details class="solution">
+      <summary>Proof of the extension theorem</summary>
+      <div>
+        <p><strong>Keep the coefficients.</strong> Use the same weights on the new
+          vectors that built the old vector. For v in V, let aᵢ be its coordinates.
+          In symbols,</p>
+        <math display="block" aria-label="If v is the sum of a i times b i, set T of v to the sum of a i times w i">
+          <mi>v</mi><mo>=</mo><mo>∑</mo><msub><mi>a</mi><mi>i</mi></msub><msub><mi>b</mi><mi>i</mi></msub>
+          <mo>⇒</mo><mi>T</mi><mo>(</mo><mi>v</mi><mo>)</mo><mo>=</mo><mo>∑</mo><msub><mi>a</mi><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub>
+        </math>
+        <p>Only finitely many aᵢ are nonzero. Their indices are the <em>support</em>.
+          Take as given the coordinate property of a basis. Once missing entries
+          count as zero, the coordinates are unique. Thus the rule gives a single
+          answer even for an infinite basis.</p>
+        <p><strong>Existence.</strong> Check the rule is linear. For v and u with
+          coordinates aᵢ and cᵢ, work over the union of their supports. Fill gaps
+          with zeroes. For r and s in K, the coordinates of rv + su are
+          raᵢ + scᵢ, including any cancellations. So</p>
+        <p>T(rv + su) = ∑ (raᵢ + scᵢ)wᵢ<br>
+          = r ∑ aᵢwᵢ + s ∑ cᵢwᵢ<br>
+          = rT(v) + sT(u).</p>
+        <p>Take r = s = 1 for addition and s = 0 for scaling.
+          On bᵢ the lone coefficient 1 gives exactly wᵢ.</p>
+        <p><strong>Uniqueness.</strong> If two linear maps agree on each bᵢ, apply
+          each to the same expansion of v. Move each map inside the finite sum
+          and past the scalars. The terms now agree one by one. This works for
+          every v, so the maps coincide. In particular only one map extends
+          our instructions.</p>
+        <h3>What if I change basis?</h3>
+        <p>Fix a linear map T and an input v. Extend the actual readings T(bᵢ)
+          by the finite sum rule. The resulting map agrees with T on the bᵢ,
+          hence everywhere. So the sum gives T(v). Start afresh with any other
+          basis cⱼ and its readings T(cⱼ). Using v’s coordinates in that
+          basis now gives the very same T(v).</p>
+      </div>
+    </details>
+  </section>
+  <section id="sum">
+    <h2>Can two teams work separately?</h2>
+    <p>One team has defined a linear map f on a subspace U of V. Another has
+      defined g on a subspace W. Both take values in Y. Suppose V = U ⊕ W.
+      This is an <em>internal direct sum</em>. It means U + W = V, so every
+      vector is a sum u + w with u in U and w in W, and U ∩ W = {0}.</p>
+    <p>A subspace contains zero and is closed under addition and scaling.
+      Each team hands you a basis of its subspace. How would you make one
+      basis of V? How would you build a single linear map F agreeing with
+      both teams? You can use the extension theorem above.</p>
+    <details class="solution">
+      <summary>Join the bases and the maps</summary>
+      <div>
+        <p><strong>Tag and span.</strong> Write the bases as bᵢ in U and cⱼ in W.
+          Regard both families as vectors of V. Label each index left or right
+          to keep even identically named indices apart. For ordered finite lists,
+          put the left list first. Their combined span contains U and W, so it
+          contains U + W = V.</p>
+        <p><strong>Split a relation.</strong> Suppose a finite combination is zero.
+          Collect its left terms as x in U and its right terms as y in W.
+          Then x = −y belongs to both subspaces. The intersection condition gives
+          x = 0, hence y = 0 too. Now independence within U kills each left
+          coefficient, and independence within W kills each right one.
+          This proves the combined family is a basis.</p>
+        <p><strong>Extend, then check the teams.</strong> Assign f(bᵢ) on the left
+          and g(cⱼ) on the right. Extend once on the combined basis. Restrict
+          the result F to U. It agrees with f on the left basis, hence everywhere
+          on U by uniqueness. The same argument gives g on W. Thus</p>
+        <p>F(u + w) = f(u) + g(w).</p>
+        <p>Any linear map with those restrictions agrees on the combined basis,
+          so it is F. This proof accepts arbitrary dimensions and any field K.
+          For the later trace calculation, take two finite lists, even an empty
+          list for a zero summand. No division by a group order enters here.</p>
+        <a href="#extension">Return to your extension argument</a>
+      </div>
+    </details>
+  </section>
+  <section id="functional">
+    <div class="meta">Try it · Linear functionals</div>
+    <h2>Listen to one coefficient</h2>
+    <p>Let V be a vector space over a field K. A linear map from V to K is
+      called a <em>linear functional</em>.
+      Choose an index j in an arbitrary basis (bᵢ) of V. Build a functional by
+      extension which reads off just the jth coefficient of each vector.
+      Prove it works even when j is missing from the expansion. Show that your
+      values on the basis determine the functional uniquely.</p>
+    <label for="notes">Your functional and proof</label>
+    <textarea id="notes" rows="3" autocomplete="off"></textarea>
+    <details>
+      <summary>Hint 1 · Test a single basis vector</summary>
+      <div><p>What coefficient should you read when handed bⱼ alone?
+        What about another bᵢ?</p></div>
+    </details>
+    <details>
+      <summary>Hint 2 · Watch the support</summary>
+      <div><p>Assign 1 to bⱼ and 0 to the others. In the extension sum,
+        which term could survive? Can the sum be empty?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Solve the coefficient problem</summary>
+      <div>
+        <p><strong>Choose the readings.</strong> Use the Kronecker delta δᵢⱼ,
+          equal to 1 if i = j and 0 otherwise. The extension theorem supplies
+          a unique linear functional φ with φ(bᵢ) = δᵢⱼ.</p>
+        <p><strong>Read back.</strong> For v with coordinates aᵢ the extension
+          gives φ(v) = ∑ aᵢδᵢⱼ over the support, the finite set of indices
+          with nonzero coefficients. If j occurs, the sole surviving
+          term gives aⱼ. If j is outside the support every term is zero,
+          so the sum is zero, again aⱼ. This includes the empty sum.</p>
+        <a href="#notes">Return to your functional</a>
+      </div>
+    </details>
+    <p class="guided">Try a hillside survey. Compare two ways of describing
+      a walk, first by east and north steps, then by east and diagonal steps.
+      If you have already tried it, look in your notes for where you used
+      the existence of coordinates and where you used uniqueness.</p>
+    <a class="guided" href="#survey">Open the hillside survey</a>
+    <a href="#basis">Open the extension question</a>
+  </section>
+  <details class="evidence">
+    <summary>Sources and evidence</summary>
+    <div>
+      <p>Steven Roman, <cite>Linear Algebra</cite> 2.2.0, chapters 2 and 3.
+        Read the <a href="../sources/L.p093-096.extension.json">Theorem 2.4 map</a>
+        or the <a href="../sources/L.p105-108.direct.json">Roman 2.33 map</a>.
+        We use a different argument for two summands with bases.
+        The <a href="../sources/L.p113-116.directions.json">coordinate map</a> and
+        <a href="../sources/L.p145-148.dual.json">dual vector map</a> distinguish
+        the book’s examples from our problems.</p>
+      <p>Draft arguments with answers are in the
+        <a href="../atoms/linear-maps/lin.maps.extension.proof.yaml">extension proof</a>,
+        <a href="../atoms/linear-maps/lin.maps.concatenate.proof.yaml">joined basis proof</a>
+        and <a href="../atoms/linear-maps/lin.maps.glue.proof.yaml">restriction proof</a>.
+        The <a href="../../lean/Arche/Lessons/Linear/BasisExtension.lean">Lean source</a>
+        and <a href="../evidence/basis-extension.md">replay guide</a>
+        include both exercises. Independent review remains open.</p>
+    </div>
+  </details>
+</main>
+</body>
+</html>

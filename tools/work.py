@@ -1,0 +1,90 @@
+"""Allocate continuing work for the mathematics commission (#170)."""
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import tempfile
+
+from allocation import frontier, reconcile
+from commission import ROOT, edition_delta, group_delta, inventory
+
+
+def insert(events, event):
+    identity = event["id"]
+    if events.setdefault(identity, event) != event:
+        raise ValueError(f"reused event ID {identity}")
+
+
+def replay(units, args, event=None):
+    events = {}
+    if args.journal and (event is None or args.journal.exists()):
+        for line in args.journal.read_text(encoding="utf-8").splitlines():
+            insert(events, json.loads(line))
+    if event is not None:
+        if event["type"] == "claim" and event["id"] not in events:
+            if not isinstance(event["key"], str):
+                raise ValueError("invalid work key")
+            unit = event["key"].split("/")[1]
+            if unit[1:3] in (".x", ".p") and unit[0] not in args.sources:
+                raise ValueError(f"missing source {unit[0]}")
+        insert(events, event)
+    tasks, conflicts, holds = reconcile(units, list(events.values()))
+    report = frontier(tasks, args)
+    report.update(conflicts=conflicts, holds=holds)
+    if event is not None:
+        with tempfile.NamedTemporaryFile(mode="w", dir=args.journal.parent, delete=False) as out:
+            for entry in events.values():
+                print(json.dumps(entry, sort_keys=True), file=out)
+            out.flush()
+            os.fsync(out.fileno())
+        os.replace(out.name, args.journal)
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    listing = commands.add_parser("inventory", help="reconstruct the initial 4,133 units")
+    listing.add_argument("--all", action="store_true", help="include all keys and locators")
+    listing.add_argument("--compare", type=Path, help="compare a full edition census (JSON)")
+    listing.add_argument("--catalogue", type=Path, default=ROOT / "library/atoms",
+                         help="compare another checkout's library/atoms directory")
+    for name in ("replay", "record"):
+        sub = commands.add_parser(name, help="show the frontier" if name == "replay"
+                                  else "atomically record one JSON event and show the frontier")
+        if name == "record":
+            sub.add_argument("journal", type=Path)
+            sub.add_argument("event")
+        else:
+            sub.add_argument("journal", type=Path, nargs="?")
+        sub.add_argument("--sources", default="", help="accessible edition codes, e.g. ABR")
+        sub.add_argument("--limit", default=5, type=int)
+        sub.add_argument("--unit", action="append", default=[], help="focus on this unit (repeatable)")
+        sub.add_argument("--all", action="store_true", help="include every state")
+    args = parser.parse_args()
+    try:
+        report = inventory()
+        if args.command == "replay":
+            report = replay(report["units"], args)
+        elif args.command == "record":
+            # Use a separate lock inode so atomic journal replacement cannot release it.
+            with Path(str(args.journal) + ".lock").open("a") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                entry = json.loads(args.event)
+                if not isinstance(entry, dict):
+                    raise ValueError("event must be a JSON object")
+                report = replay(report["units"], args, entry)
+        else:
+            report["group_delta"] = group_delta(report["units"], args.catalogue)
+            if args.compare:
+                report["delta"] = edition_delta(report, json.loads(args.compare.read_text()))
+            if not args.all:
+                del report["units"]
+        print(json.dumps(report, ensure_ascii=False, sort_keys=True))
+    except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
+        parser.error(str(error))
+
+
+if __name__ == "__main__":
+    main()

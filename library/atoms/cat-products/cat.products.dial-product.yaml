@@ -1,0 +1,33 @@
+id: cat.products.dial-product
+kind: example
+cluster: cat-products
+status: draft
+body: |-
+  Let S be any set and a, b functions from S to {off, on}.
+  For each s choose the stop in the row for (a(s), b(s)). The original
+  table has such a row for each pair, so reading its two columns returns
+  a(s) and b(s). Any rival solution must at s pick a stop with that pair
+  of readings. The row is unique, so the functions agree everywhere.
+  Thus the dial with its original readings passes the product test.
+source:
+  path: library/study/pair-codes.html
+references: []
+requires:
+- atom: cat.products.table
+  capability: apply
+  reason: Use read after lookup for existence and lookup after reading for uniqueness.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Identify functions by their values on every cue.
+- atom: cat.products.binary
+  capability: apply
+  reason: Solve both equations at an arbitrary common source.
+object: cat.products.dial
+relations:
+- relation: example-of
+  target: cat.products.binary
+  reason: The rows give both existence and uniqueness of the mediating function.
+lean:
+  declaration: Arche.PairCodes.dial
+  path: lean/Arche/Lessons/Category/PairCodes.lean
+  scope: For any small source, lookup proves both equations and table forces the chosen row.

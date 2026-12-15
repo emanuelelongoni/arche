@@ -1,0 +1,20 @@
+id: cat.products.readings
+kind: problem
+cluster: cat-products
+status: draft
+body: |-
+  In any category let P with p₁ : P → X and p₂ : P → Y be a product.
+  Suppose u and v are arrows S → P such that p₁ ∘ u = p₁ ∘ v
+  and p₂ ∘ u = p₂ ∘ v. Show that u = v.
+source:
+  path: library/sources/S.p132-135.q01.json
+  part: intact
+references: [S.p132-135.q01, S.p132-135.q01.answer]
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: The two hypotheses compare the projection equations for arrows with one source.
+task:
+  hints:
+  - Ask which part of the product property lets you identify arrows.
+  - Set the two instructions using u. Where does each hypothesis let v replace u?

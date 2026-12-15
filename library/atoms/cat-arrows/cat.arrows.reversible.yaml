@@ -1,0 +1,30 @@
+id: cat.arrows.reversible
+kind: statement
+cluster: cat-arrows
+status: draft
+body: |-
+  For a homomorphism f from a group G to a group H, these are equivalent.
+
+  1. The underlying function of f is bijective.
+  2. There is a homomorphism r from H to G such that
+     r ∘ f = id_G and f ∘ r = id_H.
+
+  Allow every group homomorphism in the return direction.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: reversible
+references: [S.p029-032.bijection, S.p033-036.inverse]
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Both f and the requested r must preserve their respective products.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Use just the group isomorphism clause, with bijective meaning injective and surjective.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the two inverse equations as the isomorphism test by arrows.
+relations:
+- relation: illuminates
+  target: grp.homs.inverse-of-isomorphism
+  reason: The forward direction concerns the inverse in part 1. The image subgroup in part 2 is a separate result.

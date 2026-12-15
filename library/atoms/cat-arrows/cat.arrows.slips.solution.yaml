@@ -1,0 +1,35 @@
+id: cat.arrows.slips.solution
+kind: solution
+cluster: cat-arrows
+status: draft
+body: |-
+  **Trace each start.** The slip (4, 8) reads 4. Every written slip
+  reads 2n − n = n, so g ∘ f = id. But (4, 7) reads 3 and f(3) = (3, 6),
+  so f ∘ g is not the identity.
+
+  **Combine inputs.** Writing a + b gives (a + b, 2a + 2b), the sum
+  of the two slips. Reading the sum of (x, y) and (u, v) gives
+  (y + v) − (x + u) = (y − x) + (v − u). Both maps preserve addition.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: slips.solution
+references: [arche.round-trips.slips.answer]
+solves: cat.arrows.slips
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Check the first composite pointwise and disprove the second identity on a single input.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: For each rule compare combining before and after the map in additive notation.
+steps:
+- id: integer
+  output: The reading returns the input for every integer.
+- id: pair
+  output: The starting pair (4, 7) changes to (3, 6).
+- id: addition
+  output: Doubling distributes and the two differences add.
+lean:
+  declaration: Arche.RoundTrips.slips
+  path: lean/Arche/Lessons/Category/RoundTrips.lean
+  scope: Both addition laws, the trace at 4, one identity and failure of the other on the specified slip.

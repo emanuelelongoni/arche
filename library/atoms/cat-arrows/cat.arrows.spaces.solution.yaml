@@ -1,0 +1,26 @@
+id: cat.arrows.spaces.solution
+kind: solution
+cluster: cat-arrows
+status: draft
+body: |-
+  The two-point witness gives a continuous bijection and rules out any
+  return arrow. In the group argument a product of outputs could be
+  rewritten as the output of one product. Continuity controls inverse
+  images of opens. Here a reverse continuity test would require the
+  open singleton in D to give an open singleton in I, which fails.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: spaces.solution
+references: [arche.round-trips.spaces.answer]
+solves: cat.arrows.spaces
+requires:
+- atom: cat.arrows.continuous.witness
+  capability: apply
+  reason: The label map supplies the forward tests and the specific obstruction in reverse.
+- atom: cat.arrows.reversible.proof
+  capability: apply
+  reason: Compare the reverse continuity demand with the exact use of the forward product equation.
+lean:
+  declaration: Arche.RoundTrips.spaces
+  path: lean/Arche/Lessons/Category/RoundTrips.lean
+  scope: The two-point tests. Compare inverseRule for the use of product preservation.

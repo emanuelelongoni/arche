@@ -1,0 +1,60 @@
+id: cat.arrows.reversible.proof
+kind: proof
+cluster: cat-arrows
+status: draft
+body: |-
+  **Idea.** Put f into the calculation for the other map by inserting
+  one round trip. Remove the other round trip at the end.
+
+  **Find the return function.** Given a bijection f, let r(x) be the
+  unique preimage of x. Surjectivity supplies it and injectivity forces
+  uniqueness. Then f(r(x)) = x and r(f(a)) = a for a in G.
+
+  **Make room for f.** For x, y in H use both inverse equations and,
+  in between them, the product rule for f in reverse.
+
+  r(x · y) = r(f(r(x)) · f(r(y)))
+  = r(f(r(x) · r(y))) = r(x) · r(y).
+
+  **Go the other way.** Given a return arrow satisfying the equations,
+  apply r to f(a) = f(b) to get a = b. Each x has preimage r(x).
+  This gives injectivity and surjectivity respectively.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: reversible.proof
+references: [S.p033-036.round-trips]
+proves: cat.arrows.reversible
+requires:
+- atom: grp.homs.kinds-of-homomorphism
+  capability: apply
+  reason: The forward direction extracts a unique preimage and the converse checks both tests for bijectivity.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The middle line uses the product rule for f backwards to form f of one product.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use the inverse equations on elements and recover equalities of functions pointwise.
+relations:
+- relation: contrasts-with
+  target: grp.homs.inverse-of-isomorphism.proof-pull-back-through-f
+  reason: Part 1 there compares images by injectivity. This argument inserts the inverse equations into r of the product.
+steps:
+- id: preimage
+  output: The unique preimages define a function with both inverse equations.
+- id: insert
+  after: [preimage]
+  output: Replace both factors in H by images of their preimages.
+- id: combine
+  after: [insert]
+  output: Recognise f of one product in G.
+- id: remove
+  after: [combine]
+  output: The remaining inverse equation gives the product rule for r.
+- id: inject
+  output: The left inverse separates inputs.
+- id: reach
+  output: The right inverse supplies preimages.
+lean:
+  declaration: Arche.RoundTrips.reversible
+  path: lean/Arche/Lessons/Category/RoundTrips.lean
+  scope: Both directions for unbundled functions. The helper inverseRule performs insert, combine and remove.

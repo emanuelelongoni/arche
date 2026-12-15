@@ -1,0 +1,22 @@
+id: fld.frobenius.divide-family.proof
+kind: proof
+cluster: frobenius
+status: draft
+body: Reuse the family b obtained for the cube root of Frobenius. It satisfies 3b = 1. Compatibility
+  of products makes ba a binary family and associativity gives 3(ba) = (3b)a = a.
+source:
+  path: library/study/frobenius.html
+references: []
+proves: fld.frobenius.divide-family
+requires:
+- atom: fld.frobenius.cube.proof
+  capability: apply
+  reason: Take the compatible family of inverses of 3 at all doubling degrees.
+- atom: ring.residues.cone.proof
+  capability: apply
+  reason: Use the subring step to multiply compatible tuples within the limit.
+lean:
+  declaration: Arche.Frobenius.divideFamily
+  path: lean/Arche/Lessons/Frobenius.lean
+  scope: solves gives 3b = 1. The conclusion computes a preimage under tripling for every binary
+    family.

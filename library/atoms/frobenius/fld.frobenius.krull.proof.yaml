@@ -1,0 +1,39 @@
+id: fld.frobenius.krull.proof
+kind: proof
+cluster: frobenius
+status: draft
+body: Start with a finite set and use a stage containing zero if the set is empty. Insert one
+  element at a time. Take a common stage of the old one and any stage containing the newcomer.
+  At the identity, the Krull test fixes some finite extension pointwise. It has finitely many
+  elements because F is finite, so agreement on a sufficiently large stage suffices. Each listed
+  stage itself gives an allowed test. At σ translate by left multiplication, since σ⁻¹τ fixes
+  a field exactly when τ agrees with σ there.
+source:
+  path: library/study/frobenius.html
+references: []
+proves: fld.frobenius.krull
+requires:
+- atom: fld.frobenius.topologies
+  capability: apply
+  reason: Use the defining neighbourhoods at the identity.
+- atom: fld.finite.quoted-cardinality
+  capability: apply
+  reason: Pass from a finite degree to finitely many elements.
+- atom: fld.finite.inclusion
+  capability: apply
+  reason: Insert the next element by taking a common multiple in the list.
+steps:
+- id: insert
+  output: One stage contains a given finite set.
+- id: refine
+  output: Every finite extension fits in a listed stage.
+  after:
+  - insert
+- id: translate
+  output: Translate the fixing test to agreement at an arbitrary map.
+  after:
+  - refine
+lean:
+  declaration: Arche.Frobenius.Tower.krull
+  path: lean/Arche/Lessons/Frobenius.lean
+  scope: finiteTest proves finite containment. krull treats all neighbourhoods at all automorphisms.

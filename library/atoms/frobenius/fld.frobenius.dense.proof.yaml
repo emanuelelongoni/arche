@@ -1,0 +1,30 @@
+id: fld.frobenius.dense.proof
+kind: proof
+cluster: frobenius
+status: draft
+body: Imitate one map for just one test. Inside any neighbourhood of σ demand agreement on a
+  suitable listed stage. Read a nonnegative exponent of σ there and use that single power of
+  φ on the whole union. It passes the test and belongs to the subgroup.
+source:
+  path: library/study/frobenius.html
+references: []
+proves: fld.frobenius.dense
+requires:
+- atom: fld.frobenius.krull
+  capability: apply
+  reason: Refine the given neighbourhood to an agreement test.
+- atom: fld.frobenius.group.proof
+  capability: apply
+  reason: Recover a nonnegative representative on the chosen stage.
+steps:
+- id: test
+  output: Choose a stage whose agreement test suffices.
+- id: imitate
+  output: Use a power realising the recorded class.
+  after:
+  - test
+lean:
+  declaration: Arche.Frobenius.Tower.dense
+  path: lean/Arche/Lessons/Frobenius.lean
+  scope: imitate realises a natural exponent in every Krull neighbourhood. dense includes those
+    witnesses in the integral powers.

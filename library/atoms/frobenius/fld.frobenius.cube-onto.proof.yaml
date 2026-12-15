@@ -1,0 +1,22 @@
+id: fld.frobenius.cube-onto.proof
+kind: proof
+cluster: frobenius
+status: draft
+body: Solve the problem in the reports. Assemble ba and cube the resulting map. Its report is
+  3(ba) = a by the group law and division. Equality of reports implies equality of the maps.
+source:
+  path: library/study/frobenius.html
+references: []
+proves: fld.frobenius.cube-onto
+requires:
+- atom: fld.frobenius.divide-family
+  capability: apply
+  reason: Recover any prescribed family by tripling the product with b.
+- atom: fld.frobenius.group
+  capability: apply
+  reason: Use both inverse laws and identify the report of a cube by tripling.
+lean:
+  declaration: Arche.Frobenius.cubeRootOf
+  path: lean/Arche/Lessons/Frobenius.lean
+  scope: An explicit cube root for every target in G(U), independently of any comparison with
+    G(Ω).

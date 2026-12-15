@@ -1,0 +1,39 @@
+id: fld.frobenius.strict.proof
+kind: proof
+cluster: frobenius
+status: draft
+body: Test the cube root on U. A single exponent k would give class k on every stage, including
+  for negative k by the group law. Thus every power of two would divide the nonzero integer
+  3k − 1. Take a power larger than its absolute value. For Ω lift the binary family of this
+  root. An integral power giving that lift would again satisfy all the binary congruences, which
+  is impossible.
+source:
+  path: library/study/frobenius.html
+references: []
+proves: fld.frobenius.strict
+requires:
+- atom: fld.frobenius.cube.proof
+  capability: apply
+  reason: Use the unique family solving the cube equations at every doubling stage.
+- atom: fld.frobenius.group
+  capability: apply
+  reason: Evaluate an integral power in all coordinates by the group law.
+- atom: fld.frobenius.restriction
+  capability: apply
+  reason: Lift the root family to the full limit.
+steps:
+- id: integer
+  output: An integral power has constant integer representative.
+- id: bound
+  output: Unbounded powers of two cannot divide a nonzero fixed difference.
+  after:
+  - integer
+- id: lift
+  output: A lift on Ω would give the same forbidden integer on U.
+  after:
+  - bound
+lean:
+  declaration: Arche.Frobenius.fullOutside
+  path: lean/Arche/Lessons/Frobenius.lean
+  scope: Tower.integer includes negative exponents. noInteger excludes simultaneous congruences.
+    outside gives the specified root in U and fullOutside lifts it.

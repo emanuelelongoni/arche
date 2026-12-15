@@ -73,6 +73,7 @@ import Arche.Lessons.Products.SemidirectIsomorphismCriterion
 import Arche.Lessons.Products.SemidirectProducts
 import Arche.Lessons.OrderTransport
 import Arche.Lessons.FiniteTowers
+import Arche.Lessons.Frobenius
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment

@@ -44,6 +44,16 @@ existing pointwise and lifted groups and its categories of groups,
 discrete objects and categories with functors. These are inputs. Records
 do not assert readiness or confer credit.
 
+The [drawing](../atoms/cat-size/cat.size.dots.yaml),
+[index](../atoms/cat-size/cat.size.index.yaml) and
+[transfer](../atoms/cat-size/cat.size.practice.yaml) tasks record
+what each optional hint uses. Either index hint can be taken first.
+The first uses tagged pairs. The second defines X again and uses
+[functions into a group](../atoms/products/grp.products.eg-functions-into-a-group.yaml)
+with target ℤ, including the empty domain case. This is also the input
+at the group proof’s `build` step. Only the pointwise group structure
+is used, as in [the product definition, part 2](../atoms/products/grp.products.infinite-direct-product.yaml).
+
 | Consumer | Move and exact declaration |
 | --- | --- |
 | [Two loops](../atoms/cat-size/cat.size.one.witness.yaml) | Use [the operation rule](../atoms/homomorphisms/grp.homs.homomorphism.yaml) on a sum. `loops` constructs both arrows, states their behaviour on every input and separates them at 1. `PUnit` represents T and `Multiplicative ℤ` writes addition as multiplication with the old zero as unit. |

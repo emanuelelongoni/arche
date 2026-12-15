@@ -38,6 +38,18 @@ test('try the full subcategory, switch to a familiar route and keep the attempt'
 })
 
 for (const javaScript of [true, false]) {
+  test('go directly to the second index hint and identify X before using it, scripts ' + javaScript, async t => {
+    const page = await open(t, javaScript)
+    const attempt = page.getByRole('textbox', { name: /objection/i })
+    await attempt.fill('What are the addresses?')
+    await page.getByText(/^second hint.*index/i).press('Enter')
+    const visible = await read(page)
+    assert.match(visible, /X[^.]*\(i, x\)[^.]*Gᵢ.*?X → ℤ/s)
+    assert.doesNotMatch(visible, /d\(j\(d\)\)/)
+    assert.equal(await attempt.inputValue(), 'What are the addresses?')
+    assert.ok(await narrow(page))
+  })
+
   test('unpack the lift, visit group arrows and return to the size objection, scripts ' + javaScript, async t => {
     const page = await open(t, javaScript)
     const attempt = page.getByRole('textbox', { name: /objection/i })
@@ -94,8 +106,12 @@ test('inspect the source, counterexamples and exact scope without a private book
   for (const [label, expected] of [
     [/Smith.*map/i, 'S.p056-059.category'],
     [/loop witness/i, 'Arche.GroupSize.loops'],
+    [/drawing hints/i, 'grp.homs.homomorphism'],
+    [/index hints/i, 'grp.products.eg-functions-into-a-group'],
+    [/transfer hints/i, 'cat.size.discrete'],
     [/lift proof/i, 'Arche.GroupSize.liftBox'],
     [/group proof/i, 'Arche.GroupSize.missingGroup'],
+    [/group proof/i, 'grp.products.eg-functions-into-a-group'],
     [/category witness/i, 'Arche.GroupSize.missingCategory'],
     [/Lean source/i, 'theorem diagonal'],
     [/replay guide/i, 'group_size.lean'],

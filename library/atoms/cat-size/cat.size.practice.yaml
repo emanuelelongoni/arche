@@ -24,3 +24,21 @@ requires:
 - atom: cat.size.small
   capability: read
   reason: The bounds on the objects and on each Hom are separate.
+task:
+  hints:
+  - prompt: Compare the choices in a functor between fixed categories with those for an arbitrary arrow in Cat(U).
+    requires:
+    - atom: cat.size.functor
+      capability: apply
+      reason: List the object and arrow assignments once the two categories are fixed.
+    - atom: cat.size.ends
+      capability: apply
+      reason: Include both endpoints when the functor can run between any two categories.
+  - prompt: Use just identities on a type of labels. Pool the object types on the proposed list with their tags.
+    requires:
+    - atom: cat.size.discrete
+      capability: apply
+      reason: Give an arbitrary small type of labels a category structure with only identities.
+    - atom: cat.size.small
+      capability: apply
+      reason: Combine the small index and the listed object types into one small type of tagged pairs.

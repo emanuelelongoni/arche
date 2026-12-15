@@ -18,3 +18,18 @@ requires:
 - atom: cat.size.ends
   capability: read
   reason: Identify what an exhaustive list of triples would have to contain.
+task:
+  hints:
+  - prompt: Give each element of Gᵢ the tag i. How do the carriers fit into a single small type?
+    requires:
+    - atom: cat.size.small
+      capability: apply
+      reason: Use the small index and small carriers to form tagged pairs and keep each carrier embedded.
+  - prompt: Let X consist of pairs (i, x) with i in I and x in Gᵢ. Try the group of all functions X → ℤ. Can one function disagree with each function at its assigned address?
+    requires:
+    - atom: cat.size.small
+      capability: apply
+      reason: Form the tagged pairs and then the function type at U without assuming the first hint was opened.
+    - atom: grp.products.eg-functions-into-a-group
+      capability: apply
+      reason: Use pointwise addition into ℤ to obtain a group on all these functions, even when X is empty.

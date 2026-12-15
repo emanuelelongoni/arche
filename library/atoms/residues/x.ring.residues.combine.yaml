@@ -1,0 +1,21 @@
+id: x.ring.residues.combine
+cluster: residues
+kind: problem
+status: draft
+body: Obtain a compatible family of ring maps B → ℤ/nℤ for all positive integers n using the
+  given prime power maps.
+source:
+  path: library/sources/A.xVIII.1.21.json
+  part: combine
+references:
+- A.xVIII.1.21
+- x.ring.residues.prime-product
+task:
+  context: x.ring.residues.prime-product
+requires:
+- atom: ring.residues.tower
+  capability: read
+  reason: Identify the given power cones.
+- atom: ring.residues.all
+  capability: read
+  reason: Interpret compatibility along all divisibility pairs.

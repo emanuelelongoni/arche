@@ -1,0 +1,23 @@
+id: x.ring.residues.binary
+cluster: residues
+kind: problem
+status: draft
+body: Base two digits, units first, read 1, 0, 1, 1. Find the four reports, check the digits
+  and explain the consequences of dropping a repeated report with or without its column label.
+source:
+  path: library/sources/A.xVIII.1.19.json
+  part: binary
+references:
+- arche.residues.practice
+task:
+  hints:
+  - ask: Label the columns by 2, 4, 8, 16.
+    assumes:
+    - ring.residues.readings
+  - ask: What is the quotient of the second reading by two?
+    assumes:
+    - ring.residues.division
+requires:
+- atom: ring.residues.readings
+  capability: read
+  reason: Watch which modulus is attached to each column.

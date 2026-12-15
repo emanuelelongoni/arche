@@ -1,0 +1,15 @@
+id: ring.residues.readings
+cluster: residues
+kind: definition
+status: draft
+body: A reading in base p is a sequence Aᵣ of whole numbers with Aᵣ < pʳ and Aᵣ % pˢ = Aₛ
+  for s ≤ r. A₀ denotes the blank report modulo one.
+source:
+  path: library/sources/A.xVIII.1.19.json
+  part: readings
+references:
+- arche.residues.digits
+requires:
+- atom: ring.residues.division
+  capability: read
+  reason: Read the reduction equation using remainders.

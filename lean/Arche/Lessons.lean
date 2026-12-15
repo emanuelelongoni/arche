@@ -75,3 +75,4 @@ import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
 import Arche.Lessons.Rings.Witt
 import Arche.Lessons.Rings.WittConventions
+import Arche.Lessons.Rings.Residues

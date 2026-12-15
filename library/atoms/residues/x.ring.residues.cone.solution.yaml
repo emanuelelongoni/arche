@@ -1,0 +1,24 @@
+id: x.ring.residues.cone.solution
+cluster: residues
+kind: solution
+status: draft
+body: Since Iʳ ⊆ Iˢ for s ≤ r, reduction is a ring map. It preserves representatives through
+  composition and at equal indices. Compatible tuples contain zero and one and are closed
+  under sums, negatives and products since the reductions preserve these. Pack b into (fᵣ(b))ᵣ.
+  Compatibility gives membership and each ring equation holds coordinatewise. Every coordinate
+  is prescribed, hence the map is unique.
+source:
+  path: library/sources/A.xVIII.1.17.json
+  part: cone-solution
+references:
+- arche.residues.cone
+solves: x.ring.residues.cone
+requires:
+- atom: ring.residues.cone.proof
+  capability: apply
+  reason: Use the named argument in full for this demand.
+lean:
+  declaration: Arche.Residues.uniqueLift
+  path: lean/Arche/Lessons/Rings/Residues.lean
+  scope: For every ring diagram given by arrows. Apply to reduceIdeal, whose laws are idealArrows.
+    See families, project and pack.

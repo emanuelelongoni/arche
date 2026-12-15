@@ -1,0 +1,18 @@
+id: x.ring.residues.injective
+cluster: residues
+kind: problem
+status: draft
+body: When I is proper, deduce J = 0 for an integral domain and for a local ring. Deduce injectivity
+  of the completion map in both cases.
+source:
+  path: library/sources/A.xVIII.1.18.json
+  part: injective
+references:
+- A.xVIII.1.18
+- x.ring.residues.krull
+task:
+  context: x.ring.residues.krull
+requires:
+- atom: ring.residues.kernel
+  capability: apply
+  reason: Identify the intersection with the kernel of the completion map.

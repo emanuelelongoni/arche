@@ -1,0 +1,33 @@
+id: ring.residues.restriction.proof
+cluster: residues
+kind: proof
+status: draft
+body: Since pˢ divides pʳ for s ≤ r, each required compatibility equation is one of the original
+  equations. The selected coordinates preserve ring operations individually.
+source:
+  path: library/sources/A.xVIII.1.20.json
+  part: restriction-proof
+references:
+- arche.residues.moduli
+proves: ring.residues.restriction
+requires:
+- atom: ring.residues.all
+  capability: read
+  reason: Use the equations in the full diagram.
+- atom: ring.residues.tower
+  capability: read
+  reason: Check the selected equations against the target tower.
+lean:
+  declaration: Arche.Residues.restrict
+  path: lean/Arche/Lessons/Rings/Residues.lean
+  scope: The bundled ring map for p > 0. See restrictAt for the coordinate formula.
+steps:
+- id: select
+  output: The selected coordinates still reduce correctly.
+  inputs:
+  - ring.residues.all
+  - ring.residues.tower
+- id: operations
+  output: Selection preserves ring operations.
+  after:
+  - select

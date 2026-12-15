@@ -1,0 +1,50 @@
+id: ring.residues.digits.proof
+cluster: residues
+kind: proof
+status: draft
+body: Divide Aᵣ₊₁ by pʳ. Compatibility forces remainder Aᵣ and the upper bound makes the quotient
+  aᵣ smaller than p. Conversely append pʳaᵣ to Sᵣ starting with zero. Induction gives Sᵣ₊₁
+  < pʳ(1 + aᵣ) ≤ pʳ⁺¹ and earlier remainders persist because the new term is a multiple of
+  each earlier modulus. Starting with readings, the division equation rebuilds them by induction.
+  Starting with digits, Sᵣ < pʳ forces the quotient of Sᵣ₊₁ by pʳ to be aᵣ. This gives existence
+  and uniqueness.
+source:
+  path: library/sources/A.xVIII.1.19.json
+  part: digits-proof
+references:
+- arche.residues.digits
+proves: ring.residues.digits
+requires:
+- atom: ring.residues.readings
+  capability: read
+  reason: Take the smaller report as the exact remainder and recover the empty report.
+- atom: ring.residues.division
+  capability: read
+  reason: Identify the quotient and use uniqueness when reading back.
+lean:
+  declaration: Arche.Residues.digitsEquiv
+  path: lean/Arche/Lessons/Rings/Residues.lean
+  scope: Both inverse functions at p > 0. See uniqueDigits for existence and uniqueness and
+    representatives for the translation to classes.
+steps:
+- id: divide
+  output: Each step recovers a digit by bounded division.
+  inputs:
+  - ring.residues.division
+  - ring.residues.readings
+- id: append
+  output: Prefix sums lie in range.
+  after:
+  - divide
+- id: forget
+  output: The remainder at every smaller level is unchanged.
+  after:
+  - append
+- id: recover-readings
+  output: Division and induction recover the input reading.
+  after:
+  - forget
+- id: recover-digits
+  output: The forced quotient recovers every input digit.
+  after:
+  - recover-readings

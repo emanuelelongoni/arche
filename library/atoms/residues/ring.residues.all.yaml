@@ -1,0 +1,16 @@
+id: ring.residues.all
+cluster: residues
+kind: definition
+status: draft
+body: Use the positive integers ordered by divisibility. For m ∣ n take the ring homomorphism
+  ℤ/nℤ → ℤ/mℤ induced by sending each integer representative to itself. Denote the ring of
+  compatible tuples by ℤ̂.
+source:
+  path: library/sources/A.xVIII.1.20.json
+  part: all
+references:
+- arche.residues.moduli
+requires:
+- atom: ring.residues.quotient
+  capability: read
+  reason: Use divisibility to compare the two integer ideals.

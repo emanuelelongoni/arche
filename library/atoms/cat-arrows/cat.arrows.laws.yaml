@@ -1,0 +1,24 @@
+id: cat.arrows.laws
+kind: statement
+cluster: cat-arrows
+status: draft
+body: |-
+  Take groups as objects and all homomorphisms between them as arrows.
+  For arrows f from G to H and g from H to K, g ∘ f from G to K is
+  an arrow. With h from K to L, h ∘ (g ∘ f) = (h ∘ g) ∘ f.
+  Each identity function is an arrow and f ∘ id_G = f = id_H ∘ f.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: laws
+references: [S.p029-032.rule, S.p029-032.arrows]
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The hypothesis and the closure conclusion both use preservation of products.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the composites and both idle stages at their specified endpoints.
+relations:
+- relation: illuminates
+  target: grp.homs.composite-of-homomorphisms
+  reason: The first clause is its closure assertion. The statements address different further laws.

@@ -1,0 +1,15 @@
+id: cat.arrows.bare
+kind: refuted-claim
+cluster: cat-arrows
+status: draft
+body: |-
+  Every bijective function from the additive group of integers to itself
+  is a homomorphism.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: bare
+references: [arche.round-trips.shift]
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The demanded property is preservation of integer addition.

@@ -1,0 +1,23 @@
+id: cat.arrows.repair
+kind: problem
+cluster: cat-arrows
+status: draft
+body: |-
+  Replace an integer slip (x, y) by (x, y − x). With entrywise addition,
+  does this respect addition? Can you reconstruct every slip in both
+  directions by an arrow? Explain the benefit of keeping the first entry.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: repair
+references: [arche.round-trips.repair]
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The task asks for two inverse equations.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The proposed return must also preserve addition.
+task:
+  hints:
+  - For an output (x, d), what gave d?
+  - Try adding the two received entries and check both composites.

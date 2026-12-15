@@ -1,0 +1,18 @@
+id: cat.arrows.continuous
+kind: refuted-claim
+cluster: cat-arrows
+status: draft
+body: |-
+  Every continuous bijection between topological spaces admits a
+  continuous two-sided inverse.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: continuous
+references: [arche.round-trips.spaces.answer]
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Continuity is required for the proposed inverse as well as the original function.
+- atom: cat.products.arrows
+  capability: read
+  reason: Both composites must be identities on their respective spaces.

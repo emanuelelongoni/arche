@@ -38,6 +38,11 @@ hint to reconstruct the inclusion test, or use the short route. Try another
 family and return through 11.20. The [evidence guide](../evidence/finite-towers.md)
 separates the printed claims, the repairs and the two forms of evidence.
 
+In [Can fixed points count orbits?](orbit-counting.html), count the marks
+first or split the grid first. Open either proof’s evidence and return to
+your attempt. The [replay guide](../evidence/orbit-counting.md) explains
+how to inspect a dated local build and the rejected proof substitutions.
+
 ## Try both starts for orbit–stabiliser
 
 1. **Without coset equality**, keep *Walk me through cosets*. Try an answer, follow *Take a detour through cosets*, read why one element suffices, then return to the same question. Your attempt stays in the text box on this page.
@@ -100,6 +105,7 @@ cd lean
 lake exe cache get
 lake build
 lake env lean ../tests/orbit_stabiliser.lean
+lake env lean ../tests/orbit_counting.lean
 lake env lean ../tests/two_point_action.lean
 lake env lean ../tests/pair_codes.lean
 lake env lean ../tests/one_probe.lean
@@ -120,7 +126,7 @@ This original passage for M002 reuses the actions and cosets drafts at [the cata
 
 The type check requires the full transporter set and the bijective map with its value on every representative. Inspect the printed axioms too. The transporter uses `propext` and `Quot.sound`. The pairing additionally reports `Classical.choice` in its Lean dependencies. These are formal dependencies of the declarations.
 
-The argument assumes a left action of a group on a set with a chosen point. The subgroup property of the stabiliser is quoted. The detour uses only the left-hand criterion. No claim is made here about the alternative counting proof, assessment of all prerequisites, independent review or owner acceptance. Comparing proof evidence remains separate (M006).
+The argument assumes a left action of a group on a set with a chosen point. The subgroup property of the stabiliser is quoted. The detour uses only the left-hand criterion. No claim is made here about the alternative counting proof, assessment of all prerequisites, independent review or owner acceptance. M006 compares two elementary orbit-counting proofs.
 
 M007 (#255) uses this same question and the
 [two-point toggle](../evidence/two-point-action.md) as an optional example.

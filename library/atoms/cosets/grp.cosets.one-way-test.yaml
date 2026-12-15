@@ -1,0 +1,16 @@
+id: grp.cosets.one-way-test
+kind: definition
+cluster: cosets
+status: draft
+body: For H ≤ G let M(H) = {x ∈ G | xHx⁻¹ ⊆ H}. Say x passes for H if x ∈ M(H).
+source:
+  path: library/evidence/one-way.md
+references:
+- grp.cosets.normality-on-generators.proof-conjugators-form-a-subgroup
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Treat H as a subgroup inside G, with the inherited product and inverse.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: Read xHx⁻¹ as the full image of H under conjugation by x.

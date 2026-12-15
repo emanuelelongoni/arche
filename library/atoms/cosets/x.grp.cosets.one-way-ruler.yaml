@@ -1,0 +1,20 @@
+id: x.grp.cosets.one-way-ruler
+kind: problem
+cluster: cosets
+status: draft
+body: For H ≤ G let M be the x with xHx⁻¹ ⊆ H. First test d(q) = 2q and its inverse on the integer
+  translations in the rational affine group. Must every allowed instruction be reachable? Then in
+  arbitrary G test identity, products and inverses for M. Characterise its units by reachability.
+source:
+  path: library/evidence/one-way.md
+references: []
+requires:
+- atom: grp.cosets.one-way-test
+  capability: read
+  reason: Interpret passing as containment of the entire image in H.
+- atom: grp.foundations.subgroup-tests
+  capability: recognise
+  reason: Separate the identity, product and inverse checks.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Ask for a two-sided inverse inside M.

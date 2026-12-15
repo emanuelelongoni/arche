@@ -201,6 +201,15 @@ root and open the printed file to inspect the changes. The
 [replay guide](../evidence/conjugators.md) also traces a proof edit through
 the orbit-counting inspector.
 
+## What did the missing inverse buy us? · M082
+
+Start with [Which moves can we undo?](one-way.html). Try a change of
+scale and save a proposal. Recall the subgroup tests or go straight to
+[generators](one-way.html#letters). Follow the two shorter questions
+in new tabs and close them to resume. Try the [coset challenge](one-way.html#sides)
+before opening its hints. The [evidence guide](../evidence/one-way.md)
+gives the original locations, the import test and the correction replay.
+
 ## Recognise a repeat · M010
 
 Save a hint or an answer reveal at [Who else gets there?](orbit-stabiliser.html).

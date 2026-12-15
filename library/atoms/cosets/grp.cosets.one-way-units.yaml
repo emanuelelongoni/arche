@@ -1,0 +1,18 @@
+id: grp.cosets.one-way-units
+kind: statement
+cluster: cosets
+status: draft
+body: For H ≤ G the group of units of M(H) is isomorphic to N_G(H) by forgetting the inverse.
+source:
+  path: library/evidence/one-way.md
+references: []
+requires:
+- atom: grp.cosets.one-way-monoid
+  capability: apply
+  reason: Take units in the submonoid M(H).
+- atom: grp.foundations.units-of-a-monoid
+  capability: read
+  reason: View invertible members as a group under the same multiplication.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Identify the changes whose conjugated image is exactly H.

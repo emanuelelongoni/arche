@@ -14,7 +14,7 @@ def checkout(tmp_path):
     for folder in ("tools", "library/study", "library/evidence/revisions",
                    "library/evidence/routes", "library/atoms/actions"):
         shutil.copytree(REPO / folder, tmp_path / folder)
-    for cluster in ("cosets", "techniques", "linear", "extensions", "linear-maps"):
+    for cluster in ("cosets", "foundations", "techniques", "linear", "extensions", "linear-maps"):
         (tmp_path / "library/atoms" / cluster).symlink_to(REPO / "library/atoms" / cluster)
     (tmp_path / "lean").mkdir()
     (tmp_path / "lean/Arche").mkdir()
@@ -246,3 +246,24 @@ def test_a_changed_open_set_reminder_reopens_the_reading_without_invalidating_le
     _, _, checks = read(checkout, *route, "--since", before)
     assert checks["return"]["state"] == "recheck"
     assert checks["transfer.lean"]["state"] == "unchanged"
+
+
+def test_one_way_unit_test_cannot_be_substituted_for_the_generator_proof(tmp_path):
+    page = tmp_path / "one-way.html"
+    source = (REPO / "library/study" / page.name).read_text()
+    page.write_text(source.replace("OneWay.symmetricTest", "OneWay.reversible"))
+    result = run_tool("validate_atoms.py", "--study", str(page))
+    assert result.returncode != 0
+    assert "OneWay.symmetricTest" in result.stderr
+
+
+def test_changed_inverse_exercise_reopens_the_return_but_not_the_unit_group(checkout):
+    route = ("--route", "one-way")
+    _, before, prior = read(checkout, *route)
+    source = checkout / "library/study/conjugators.html"
+    source.write_text(source.read_text().replace("Fill in the missing inclusion", "Supply the missing inclusion"))
+    _, _, after = read(checkout, *route, "--since", before)
+    assert after["repairs"]["state"] == "recheck"
+    assert after["repairs"]["basis"] != prior["repairs"]["basis"]
+    assert after["grp.cosets.one-way-units.proof"]["state"] == "unchanged"
+    assert after["grp.cosets.one-way-units.proof.lean"]["state"] == "unchanged"

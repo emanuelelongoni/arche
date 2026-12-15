@@ -64,3 +64,5 @@ jobs:
         run: lake env lean --stdin < "$RUNNER_TEMP/atom-declarations/atom-declarations.lean"
       - name: Check action translation, composition order and Yoneda through Arche
         run: lake env lean --stdin < ../tests/two_point_action.lean
+      - name: Check both orbit-counting routes through Arche
+        run: lake env lean --stdin < ../tests/orbit_counting.lean

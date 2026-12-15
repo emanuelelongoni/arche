@@ -1,0 +1,86 @@
+const assert = require('node:assert/strict')
+const { test } = require('node:test')
+const { pathToFileURL } = require('node:url')
+const { readFile } = require('node:fs/promises')
+const { chromium } = require('playwright')
+
+async function openQuestion(t, javaScriptEnabled = true) {
+  const browser = await chromium.launch()
+  t.after(() => browser.close())
+  const page = await browser.newPage({ javaScriptEnabled, viewport: { width: 320, height: 800 } })
+  page.on('request', request => assert.equal(new URL(request.url()).protocol, 'file:'))
+  page.setDefaultTimeout(3000)
+  await page.goto(pathToFileURL('library/study/orbit-counting.html').href)
+  return page
+}
+
+test('count first, follow the fixing-pairs lemma and return to the same attempt', async t => {
+  const page = await openQuestion(t)
+  const answer = page.getByRole('textbox', { name: /attempt/i })
+  await answer.fill('Sort by columns.')
+  assert.equal(await page.evaluate(() => window.find('reciprocal')), false)
+  await page.getByText(/first hint/i).press('Enter')
+  await page.getByText(/row.*column/i).first().waitFor()
+  await page.getByText(/proof A .*count/i).press('Enter')
+  await page.getByRole('heading', { name: /reciprocal/i }).waitFor()
+  await page.getByText(/evidence for A/i).press('Enter')
+  const lemma = page.getByRole('link', { name: /fixing.pairs proof/i })
+  const href = await lemma.getAttribute('href')
+  const source = await readFile(new URL(href, page.url()), 'utf8')
+  assert.match(source, /proves: grp.actions.fixing-pairs-count/)
+  assert.match(source, /Arche\.OrbitCounting\.fixingPairs/)
+  assert.doesNotMatch(await page.getByRole('main').innerText(), /oneOrbitTotal/)
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+  await page.getByRole('link', { name: /return.*attempt/i }).press('Enter')
+  assert.equal(await answer.inputValue(), 'Sort by columns.')
+  assert.equal(await answer.evaluate(field => field === document.activeElement), true)
+})
+
+test('open B directly offline, then inspect A without borrowing the transitive hypothesis', async t => {
+  const page = await openQuestion(t, false)
+  const read = () => page.getByRole('main').innerText()
+  await page.getByText(/proof B .*split/i).press('Enter')
+  await page.getByText(/evidence for B/i).press('Enter')
+  assert.match(await read(), /oneOrbitTotal/)
+  assert.match(await read(), /Nonempty/)
+  assert.match(await read(), /IsPretransitive/)
+  assert.match(await read(), /splitFirst/)
+  assert.doesNotMatch(await read(), /countFirst/)
+  assert.match(await read(), /structure/i)
+  assert.match(await read(), /computation.*historical/i)
+  assert.match(await read(), /build.*unknown/i)
+  assert.match(await read(), /independent reading.*pending/i)
+  assert.match(await read(), /owner acceptance.*pending/i)
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+  await page.getByText(/proof B .*split/i).press('Enter')
+  await page.getByText(/proof A .*count/i).press('Enter')
+  await page.getByText(/evidence for A/i).press('Enter')
+  assert.match(await read(), /orbitWeight/)
+  assert.match(await read(), /countFirst/)
+  assert.doesNotMatch(await read(), /oneOrbitTotal|IsPretransitive|splitFirst/)
+})
+
+// Opt in to the pinned Lake job. The regular browser suite needs no Lean cache.
+if (process.env.ARCHE_REBUILD === '1') {
+  test('inspect the local build snapshot, keep the historical check separate and return', async t => {
+    const report = require('node:child_process').execFileSync(
+      'python3', ['tools/validate_atoms.py', '--study', 'orbit-counting'], { encoding: 'utf8' })
+    const snapshot = report.trim().split('\n').at(-1)
+    assert.match(snapshot, /^build\/study\/.*\.html$/)
+    const page = await openQuestion(t)
+    await page.goto(pathToFileURL(snapshot).href)
+    for (const proof of ['A', 'B']) {
+      const button = page.getByText(new RegExp('Proof ' + proof + ' ·'))
+      await button.press('Enter')
+      await page.getByText('Evidence for ' + proof).press('Enter')
+      const text = await page.getByRole('main').innerText()
+      assert.match(text, /snapshot.*UTC/i)
+      assert.match(text, /Lean.*passed/i)
+      assert.match(text, /historical run/i)
+      assert.match(text, /independent reading pending/i)
+      await page.getByRole('link', { name: /return.*attempt/i }).press('Enter')
+      assert.equal(await page.getByRole('textbox').evaluate(field => field === document.activeElement), true)
+      await button.press('Enter')
+    }
+  })
+}

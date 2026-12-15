@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can fixed points count orbits? · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <header><strong>Archē</strong> Group actions</header>
+  <main>
+    <div class="meta">Orbit counting <span>Draft</span></div>
+    <h1>Can fixed points count orbits?</h1>
+    <p class="lead">One point may visit a huge orbit while another never moves. How can counting
+      the points that stay put give every orbit exactly the same weight?</p>
+    <p>Let a finite group <var>G</var> act on a finite set <var>X</var> on the left.
+      Write Fix(<var>g</var>) for the points left in place by <var>g</var>.
+      Write <var>N</var> for the number of orbits, the different sets of points
+      reachable from a starting point. Prove the <a href="../atoms/actions/grp.actions.orbit-counting.yaml">orbit-counting formula</a>.</p>
+    <math display="block">
+      <mi>N</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mo>|</mo><mi>G</mi><mo>|</mo></mrow></mfrac>
+      <munder><mo>∑</mo><mrow><mi>g</mi><mo>∈</mo><mi>G</mi></mrow></munder>
+      <mo>|</mo><mi>Fix</mi><mo>(</mo><mi>g</mi><mo>)</mo><mo>|</mo>
+    </math>
+    <p>In words, average the fixed-point counts over all the moves.</p>
+    <p class="note">Both proofs assume finite sums, left actions and the finite
+      <a href="../atoms/actions/grp.actions.orbit-stabiliser-finite-count.yaml">orbit–stabiliser formula</a>.
+      At a point <var>x</var>, the number of destinations |<var>G</var>·<var>x</var>|
+      times the number of moves fixing it |<var>G</var><sub>x</sub>| equals |<var>G</var>|.
+      Readiness is unassessed.</p>
+    <section>
+      <h2>Try a count</h2>
+      <label for="attempt">Your attempt</label>
+      <textarea id="attempt" rows="3" autocomplete="off" spellcheck="false"></textarea>
+      <p class="note">Private to this page. No saving or grading.</p>
+      <details>
+        <summary>First hint</summary>
+        <p>Give each move a row and each point a column. Mark a square when that move
+          fixes that point. What do the row totals count? And the column totals?</p>
+      </details>
+      <details>
+        <summary>Second hint</summary>
+        <p>Put the columns belonging to a single orbit side by side.
+          How does the number of marks per column change as the orbit size grows?</p>
+      </details>
+    </section>
+    <section>
+      <h2>Two ways through the grid</h2>
+      <details class="solution">
+        <summary>Proof A · Count first</summary>
+        <div>
+          <h3>1 · Read the marks twice</h3>
+          <p>Take all the pairs (<var>g</var>, <var>x</var>) with
+            <var>g</var>·<var>x</var> = <var>x</var>. Call this set <var>F</var>.
+            Every pair belongs to just one row. The row labelled <var>g</var> has
+            |Fix(<var>g</var>)| marks, so the sum we want to average is |<var>F</var>|.</p>
+          <p>Every pair also belongs to just one column. The marks in column <var>x</var>
+            pick out precisely its stabiliser <var>G</var><sub>x</sub>. So we can add
+            the stabiliser sizes instead.</p>
+          <h3>2 · Give each point a reciprocal weight</h3>
+          <p>Divide |<var>G</var>| by the size of the orbit of <var>x</var>. By orbit–stabiliser
+            this gives the number of marks in column <var>x</var>. Pull |<var>G</var>| outside the sum.</p>
+          <math display="block">
+            <mo>|</mo><mi>F</mi><mo>|</mo><mo>=</mo><mo>|</mo><mi>G</mi><mo>|</mo>
+            <munder><mo>∑</mo><mrow><mi>x</mi><mo>∈</mo><mi>X</mi></mrow></munder>
+            <mfrac><mn>1</mn><mrow><mo>|</mo><mi>G</mi><mo>·</mo><mi>x</mi><mo>|</mo></mrow></mfrac>
+          </math>
+          <h3>3 · Collect the weights</h3>
+          <p>The orbits partition <var>X</var>. In an orbit of size <var>m</var>,
+            every point has that same orbit. Add <var>m</var> copies of 1/<var>m</var>
+            and you get one. Each orbit contains a point, so this division is safe.</p>
+          <p>The weights therefore add up to <var>N</var>. The row total is
+            |<var>F</var>| = |<var>G</var>|<var>N</var>. Divide by |<var>G</var>|,
+            which is positive since the group contains its identity.</p>
+          <details class="evidence">
+            <summary>Evidence for A · Count first</summary>
+            <div>
+              <p>Finite group, finite set, left action. Rational weights.
+                No assumption that the set has a point.</p>
+              <ol data-proof="grp.actions.fixing-pairs-count.proof-sort-the-pairs">
+                <li><a href="../atoms/actions/grp.actions.fixing-pairs-count.proof-sort-the-pairs.yaml">Fixing-pairs proof</a> of the
+                  <a href="../atoms/actions/grp.actions.fixing-pairs-count.yaml">three counts</a>.</li>
+                <li>Sort by <a href="../atoms/actions/grp.actions.fixed-points.yaml">fixed points</a>
+                  (<code>rows</code>) and <a href="../atoms/actions/grp.actions.stabiliser.yaml">stabilisers</a>
+                  (<code>columns</code>).</li>
+                <li>Use <a href="../atoms/actions/grp.actions.orbit-stabiliser-finite-count.yaml">orbit–stabiliser</a> for
+                  <code>columnSize</code>. Assemble the three counts in
+                  <a href="../../lean/Arche/Lessons/Actions/OrbitCounting.lean"><code>Arche.OrbitCounting.fixingPairs</code></a>.</li>
+              </ol>
+              <ol data-proof="grp.actions.orbit-counting.proof-count-pairs-two-ways">
+                <li><a href="../atoms/actions/grp.actions.orbit-counting.proof-count-pairs-two-ways.yaml">Draft proof A</a> of
+                  <a href="../atoms/actions/grp.actions.orbit-counting.yaml">orbit counting</a>.</li>
+                <li>The <a href="../atoms/actions/grp.actions.orbits-partition.yaml">orbit partition</a>
+                  gives one unit per orbit (<code>orbitWeight</code>) and the sum (<code>totalWeight</code>).</li>
+                <li>Substitute in the <a href="../atoms/actions/grp.actions.fixing-pairs-count.yaml">fixing-pairs counts</a>
+                  and divide in <a href="../../lean/Arche/Lessons/Actions/OrbitCounting.lean"><code>Arche.OrbitCounting.countFirst</code></a>.</li>
+              </ol>
+              <p>Structure <output data-check="catalogue">unknown here</output>.
+                Lean build <output data-check="build">unknown here</output>.
+                <a href="../../tests/orbit_counting.lean">Types, named steps and axioms</a>
+                <output data-check="lean">await a local replay</output>.</p>
+              <p>Computation · <a href="../evidence/computational-runs.json">Historical run</a> only.
+                No new finite computation. Independent reading pending. Owner acceptance pending.</p>
+              <p>For a dated copy, run <code>python3 tools/validate_atoms.py --study orbit-counting</code>
+                from the repository root. See the <a href="../evidence/orbit-counting.md">replay guide and limits</a>.</p>
+            </div>
+          </details>
+          <a href="#attempt">Return to your attempt ↑</a>
+        </div>
+      </details>
+      <details class="solution">
+        <summary>Proof B · Split first</summary>
+        <div>
+          <h3>1 · Cut the grid into strips</h3>
+          <p>Group the columns by orbit. Each move carries every orbit to itself.
+            The action on a single orbit is transitive. For a given move <var>g</var>, its fixed points
+            split into disjoint sets, one per strip. The set in strip <var>O</var>
+            is precisely what <var>g</var> fixes when we restrict the action to <var>O</var>.</p>
+          <p>So we can add the marks down each strip, then add the strip totals.
+            We need each strip to contribute |<var>G</var>| marks.</p>
+          <h3>2 · Zoom in on one orbit</h3>
+          <p>Take any strip <var>O</var>. Its action is transitive, meaning we can reach
+            any point of <var>O</var> from any other. Write <var>m</var> = |<var>O</var>|.
+            It is positive because an orbit contains its starting point.</p>
+          <p>The sum of the row counts in this strip counts its fixing pairs.
+            Instead, count them by point. The marks in a column are the moves fixing
+            its point. Every point has the whole strip as its orbit, so by orbit–stabiliser
+            this column always has |<var>G</var>|/<var>m</var> marks.</p>
+          <math display="block">
+            <mi>m</mi><mo>×</mo><mfrac><mrow><mo>|</mo><mi>G</mi><mo>|</mo></mrow><mi>m</mi></mfrac>
+            <mo>=</mo><mo>|</mo><mi>G</mi><mo>|</mo>
+          </math>
+          <h3>3 · Add the strips</h3>
+          <p>There are <var>N</var> strips, so the sum of all the fixed-point counts is
+            <var>N</var>|<var>G</var>|. Divide by the positive group order to get the average.</p>
+          <details class="evidence">
+            <summary>Evidence for B · Split first</summary>
+            <div>
+              <p>Finite group, finite set, left action. The nonempty transitive case
+                applies inside one strip only. The original set may be empty.</p>
+              <ol data-proof="grp.actions.orbit-counting.proof-reduce-to-one-orbit">
+                <li><a href="../atoms/actions/grp.actions.orbit-counting.proof-reduce-to-one-orbit.yaml">Draft proof B</a> of
+                  <a href="../atoms/actions/grp.actions.orbit-counting.yaml">orbit counting</a>.</li>
+                <li>Use the <a href="../atoms/actions/grp.actions.decomposition-into-transitive-actions.yaml">decomposition into orbits</a>
+                  in <code>splitRow</code>, then change summation order in <code>splitRows</code>.</li>
+                <li>For <code>oneOrbitTotal</code>, assume <code>Nonempty X</code> and
+                  <code>IsPretransitive G X</code>. Count rows and columns on this piece using
+                  <a href="../atoms/actions/grp.actions.orbit-stabiliser-finite-count.yaml">orbit–stabiliser</a>.</li>
+                <li>Discharge both conditions on each actual orbit, add and divide in
+                  <a href="../../lean/Arche/Lessons/Actions/OrbitCounting.lean"><code>Arche.OrbitCounting.splitFirst</code></a>.</li>
+              </ol>
+              <p>Structure <output data-check="catalogue">unknown here</output>.
+                Lean build <output data-check="build">unknown here</output>.
+                <a href="../../tests/orbit_counting.lean">Types, named steps and axioms</a>
+                <output data-check="lean">await a local replay</output>.</p>
+              <p>Computation · <a href="../evidence/computational-runs.json">Historical run</a> only.
+                No new finite computation. Independent reading pending. Owner acceptance pending.</p>
+              <p>For a dated copy, run <code>python3 tools/validate_atoms.py --study orbit-counting</code>
+                from the repository root. See the <a href="../evidence/orbit-counting.md">replay guide and limits</a>.</p>
+            </div>
+          </details>
+          <a href="#attempt">Return to your attempt ↑</a>
+        </div>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

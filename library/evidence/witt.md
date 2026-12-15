@@ -20,6 +20,8 @@ to its ordered parts and each atom to its own outgoing links.
 
 | Source in reading order | Printed / PDF | What to recover |
 | --- | --- | --- |
+| [Example III.1.3](../sources/A.p142-145.zero-ring.json) | 121 / 144 | The one-element ring is permitted. |
+| [Definitions III.1.13 and III.1.14](../sources/A.p146-149.wedderburn.json) | 123 / 146 | The division-ring condition quantifies over nonzero elements. The field condition also requires a nonzero ring. |
 | [Remark III.1.16](../sources/A.p146-149.wedderburn.json) | 124 / 147 | Announcement after Proposition 1.15. Points ahead to the exercise which supplies the proof. |
 | [III.2.9](../sources/A.xIII.2.9.json) and [III.2.10](../sources/A.xIII.2.10.json) | 137 / 160 | Centre, single-element ring centralisers and their intersection. III.2.9 is explicitly cited in VII.5.14. A ring centraliser and its unit group still need to be related. |
 | [III.2.11](../sources/A.xIII.2.11.json) | 137 / 160 | Special case of order p². The scan has r ∉ C. The negation disappeared in plain text extraction. |
@@ -29,6 +31,14 @@ to its ordered parts and each atom to its own outgoing links.
 | [VII.5.12](../sources/A.xVII.5.12.json) and [VII.5.13](../sources/A.xVII.5.13.json) | 452 / 475 | Size and survival of the top factor. Both list VII.5.14 as their consumer. |
 | [VII.5.14](../sources/A.xVII.5.14.json) | 452–453 / 475–476 | Witt’s route. The fourth bullet uses the quotient lemma first, then the size lemma. The end reference to §III.1.2 closes the opening promise. |
 | [VII.5.16](../sources/A.xVII.5.16.json) | 453–454 / 476–477 | Aluffi attributes this route to Nicolas Lichiardopol. It invokes both special cases before using an assumed primitive divisor theorem. The postscript proposes a further shortcut in Witt’s equation. It needs a separate check of the exceptions. |
+
+**Convention check.** The literal wording of III.1.13 does not exclude
+the zero ring. In the [one-element trial](../atoms/wedderburn/ring.witt.literal-centre.witness.yaml)
+there are no nonzero elements and zero is a unit. Commutativity holds.
+The centre has only one element and fails III.1.14. For the field
+assertion in III.2.9 and the routes in VII.5.14 and VII.5.16 we explicitly
+add 0 ≠ 1. This is Archē’s repair. The corrected centre result still needs
+a proof. The claim of commutativity alone keeps its original scope.
 
 **Reconciliation.** The inherited
 [class equation](../atoms/actions/grp.actions.class-equation.yaml)
@@ -50,6 +60,9 @@ leave the group work and owner statuses intact.
 [Public import tests](../../tests/witt.lean) ·
 [Cluster inventory](../clusters/wedderburn.json)
 
+[Convention proofs](../../lean/Arche/Lessons/Rings/WittConventions.lean) ·
+[Unit and centre import checks](../../tests/witt_conventions.lean)
+
 The namespace is `Arche.Witt`. Natural parameters encode nonnegative
 integers with explicit strict bounds. Evaluations, divisibility, quotient,
 sum and subtraction are in ℤ. Every use of division on the route has an
@@ -57,10 +70,11 @@ exactness condition. Here are the consumer steps in study order.
 
 | Draft and step | Declaration and scope |
 | --- | --- |
+| [One-element ring](../atoms/wedderburn/ring.witt.zero.yaml) and [unit criterion](../atoms/wedderburn/ring.witt.units.proof.yaml) | `zeroRing` checks the literal condition, the exceptional unit, commutativity and failure of `IsField` on the centre of ℤ/1ℤ. `unitsIff` uses `IsUnit.ne_zero` under 0 ≠ 1 and invokes the given inverse condition for the other direction. |
 | [VII.5.13](../atoms/wedderburn/ring.witt.quotient.proof.yaml) · read | `readExponents` translates the exact divisibility and applies the relevant half of `Nat.pow_sub_one_dvd_pow_sub_one_iff`. The hypotheses include a > 1. V.2.13 remains a quotation. |
 | Collect, retain, evaluate | `setAside` uses the subset of divisor indices, the quoted product formula twice and the product over a set difference. `keepTop` puts n in that difference using d < n. `quotientFactor` evaluates the identity and cancels the positive denominator. No coprimality between evaluated factors is assumed. |
 | [VII.5.12](../atoms/wedderburn/ring.witt.small-divisor.proof.yaml) · strict | `farther` rules out a common ray with every primitive root when n > 1. The equality case of the reverse triangle inequality, unit modulus and the description of argument zero are quoted. |
-| Multiply and compare | `productBound` exhibits a primitive root, compares the products of positive factors and transports the complex norm to integer absolute value. `smallDivisor` uses the positive upper bound on a divisor. |
+| Multiply and compare | `productBound` exhibits a primitive root, compares the products of positive factors and transports the complex norm to integer absolute value. Integrality applies to the whole product Φₙ(a). `smallDivisor` uses the positive upper bound on a divisor. |
 | [VII.5.14, part 4](../atoms/wedderburn/ring.witt.equation.proof.yaml) · total, classes, subtract, size | `classEquation` evaluates the standard top-factor lemma, applies `quotientFactor` to each summand, removes the sum and applies `smallDivisor`. The list indexed by `Fin r` can be empty or have repeated entries. The class equation, exact divisions, positive dimensions and strict inequalities are **inputs**. This theorem gives both divisibility and n = 1. |
 | [Ordinary division](../atoms/wedderburn/ring.witt.false-cancel.witness.yaml) and [shared prime](../atoms/wedderburn/ring.witt.shared-prime.yaml) | `lostFour` checks both divisors of 12 and the failure at 6. `shareTwo` evaluates the first two polynomials at 3 and checks both even. |
 | [Change of base](../atoms/wedderburn/x.ring.witt.transfer.solution.yaml) and [boundary](../atoms/wedderburn/ring.witt.false-equal.witness.yaml) | `newBase` reuses the quotient proof, calculates the example and evaluates Φ₃(4) by the prime formula. `equalIndices` sets d = n = 3 and checks the failed conclusion. |
@@ -89,6 +103,7 @@ python3 tools/validate_atoms.py --report
 cd lean
 lake build
 lake env lean ../tests/witt.lean
+lake env lean ../tests/witt_conventions.lean
 ```
 
 See [study setup](../study/README.md) for Playwright. The pinned project
@@ -109,12 +124,15 @@ intact solution stays missing even when one part has a solution.
 
 | Continuing key | Next work and residuals |
 | --- | --- |
-| `M094/M094.q01/prime-square/centraliser` | M050 (#213), III.2.9–11. First prove the centre is a subring and a field in a division ring. Supply all three centraliser facts, then all four prime-square steps. M051 (#214) has the independent order-64 route with all four parts, including the intersection for a whole subgroup. |
+| `M094/M094.q01/nonzero/uses` | M050 and M054. Trace further uses of III.1.13, especially nonzero-element counts, through both chapters. Check each convention before importing a target. |
+| `M094/M094.q01/prime-square/centraliser` | M050 (#213), III.2.9–11. First prove the centre is a subring and, for a division ring with 0 ≠ 1, a field. Supply all three centraliser facts, then all four prime-square steps. M051 (#214) has the independent order-64 route with all four parts, including the intersection for a whole subgroup. |
 | `M094/M094.q02/class-sizes/witt` | M054 (#217), VII.5.14. Establish the finite centre identification and dimension count, then the unit centralisers, noncentral strictness, exact indices and class equation. After part 4 prove equality with the centre and finish commutativity. Assemble the five-part solution. |
 | `M094/M094.q02/quotations/witt` | M052 (#215), V.2.13 needs both directions in both rings by the suggested remainder method. M054 needs the primitive root facts, complex distance background, product formula and integrality proofs. Preserve separate exercise and corollary identities. |
 | `M094/M094.q03/exception-cases/primitive` | VII.5.16 supplies a second route conditional on Birkhoff–Vandiver. Establish the arithmetic context in VII.5.15, account for the primitive divisor theorem and all exceptions, solve all seven steps, audit the closing suggestion, then compare the complete routes. Keep hypotheses and the two bases distinct. |
 | `M094/M094.q04/locate/homological` | Identify a cross-chapter homological-algebra chain in the supplied edition. Inspect the actual consumer and preserve its method and all intermediate demands before authoring. No such chain is mapped here. |
 
-Author checks only. The three historical import records identify the exact
-revision they cover. Independent mathematical and teaching readings of the
-assembled revision remain due. No atom has owner acceptance.
+The independent review of `d14c6459` identified the zero-ring issue,
+prime index wording, the scope of integrality and the direction of the
+remainder hint. The author corrected all four. Import records identify
+the checked revisions. The repaired mathematics and teaching route need
+a fresh independent reading. No atom has owner acceptance.

@@ -154,6 +154,7 @@ lake env lean ../tests/finite_towers.lean
 lake env lean ../tests/unique_left_identity.lean
 lake env lean ../tests/topology.lean
 lake env lean ../tests/witt.lean
+lake env lean ../tests/witt_conventions.lean
 ```
 
 ## Mathematical scope

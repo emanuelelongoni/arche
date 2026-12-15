@@ -19,6 +19,13 @@ Choose the short route if you already know composition. Smith's challenge
 can be attempted separately. The [evidence guide](../evidence/pair-codes.md)
 links each proof to the source records and the pinned Lean checks.
 
+[Can one point see enough?](product-test.html) asks what a pair of lamp
+settings should tell you about the code that produced them. Make a prediction,
+try the desk or propose your own test first. You can compare two proposals
+when you're ready. The switches and the local check of short source descriptions
+need JavaScript. Keep your reasoning in the notes box to compare it yourself.
+Without scripts, the example and both proposals still open by keyboard.
+
 In [Can a growing tower miss a field of eight elements?](finite-towers.html),
 try Roman IV 11.18–19 before looking at his proposed proof. Take the second
 hint to reconstruct the inclusion test, or use the short route. Try another
@@ -40,7 +47,7 @@ Only the browser tests need Node.js and Playwright. From the repository root on 
 ```sh
 npm install --prefix build/study --no-save playwright@1.65.2
 build/study/node_modules/.bin/playwright install chromium
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/study.test.cjs tests/two-point-action.test.cjs tests/pair-codes.test.cjs tests/unique-left-identity.test.cjs tests/finite-towers.test.cjs
+NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/*.test.cjs
 ```
 
 The tests use the same local HTML as the reader. They cover keyboard focus on return, a narrow viewport, a search before disclosure, progressive help, both routes and the downloadable draft proof. For the independent catalogue, frozen graph and formal checks run
@@ -74,3 +81,38 @@ This original passage for M002 reuses the actions and cosets drafts at [the cata
 The type check requires the full transporter set and the bijective map with its value on every representative. Inspect the printed axioms too. The transporter uses `propext` and `Quot.sound`. The pairing additionally reports `Classical.choice` in its Lean dependencies. These are formal dependencies of the declarations.
 
 The argument assumes a left action of a group on a set with a chosen point. The subgroup property of the stabiliser is quoted. The detour uses only the left-hand criterion. No claim is made here about the alternative counting proof, assessment of all prerequisites, independent review or owner acceptance. Follow-on work includes comparing proof evidence (M006) and resuming a private attempt across visits (M007).
+
+## Product question · M005 fixture
+
+Start at [the question](product-test.html) before reading the replay below.
+The [browser tests](../../tests/product-test.test.cjs) use a clean, offline
+visit. The fixture neither reads nor writes the catalogue. It keeps notes
+and proposals on the open page and awards no credit. Unrecognised wording
+remains ungraded. The worked example assumes functions, then homomorphisms
+and addition modulo two. The diagram and the two equations stand alone.
+
+<details>
+<summary>Replay, source and handoff · Includes answers</summary>
+
+1. Search for “integers” before and after each hint. The repairs stay
+   hidden. In the worked desk compare (1, 0) with (0, 0) using Space on
+   the left lamp. Return to the prediction. Try closing a disclosure and
+   searching again immediately.
+2. Choose *Propose a new test*. Enter `1`, then `all sources`, then `ℤ`.
+   The first fails for groups. The next two match distinct rules. Try
+   `ℤ × ℤ` to see an ungraded proposal. Only the comparison reveals both
+   repairs at once. A name match does not assess the argument.
+3. Source key `M005/S.p115-116/product-test/discovery` spans Smith 3.4a
+   §12.1(a–b), printed 97–98, diagram (P) and Definition 47. See the
+   [M017 map](../evidence/pair-codes.md) and
+   [draft definition](../atoms/cat-products/cat.products.binary.yaml).
+   The lamps, specific groups and second repair are additions.
+4. Production obligations remain separate. M084 (#246) owns the group
+   arguments. Reconcile the one-element desk with two zero readings in C₂,
+   the identity and zero request from C₂, and parity and zero from ℤ.
+   Check the evaluation-at-one proof and its inverse separately from the
+   existing kernel solution. M091 (#263) should join the certified material
+   to the actual attempt, keeping the open question on both return routes.
+   No fixture supplies proof evidence or resolves source coverage.
+
+</details>

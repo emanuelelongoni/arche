@@ -81,8 +81,8 @@ From the repository root run `python3 tools/orbit_reading.py`, then open
   A or B. You can finish with the grid alone. To go further, try the
   projection and follow the link about joining two bases. Use the return
   links to resume that line and then your earlier attempt.
-* Start with **a familiar projection**. Look for an action whose trace
-  explains the count. Compare the proofs and inspect A and C together.
+* Start with **projections**. Try averaging the maps of a linear action.
+  What would a second average do? Compare the proofs and inspect A and C together.
   Change the field, then try the sign line without any counters to follow.
 * For a fresh reading without the optional matrix example, run
   `python3 tools/orbit_reading.py --without-example` and open

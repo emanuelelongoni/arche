@@ -13,7 +13,7 @@ Build with `python3 tools/orbit_reading.py` and open
    try the projection, open C and follow the link just before putting the
    lists together. Try the basis problem. Return to the exact line and
    finish the proof. Go back to your table attempt.
-2. Open afresh with `#projection`. Start with a familiar projection.
+2. Open afresh with `#projection`. Try applying the average twice.
    Explain how a point can contribute to a trace. Compare the proofs.
    Ask for A and C’s certificates together. Which one uses orbit–stabiliser?
    Practise on the sign line. Return to the comparison and then to your
@@ -43,8 +43,9 @@ open answers.
 
 The table entry uses a finite left action and finite sums. The projection
 entry also uses the orbit partition, rational coordinates and subspaces,
-including a basis for a finite-dimensional kernel. It starts with the
-averaging projection as familiar and proves its properties again. Either
+including a basis for a finite-dimensional kernel. The opening defines
+a projection by P² = P and asks whether the average has this property.
+Proof C derives the image and idempotence from the action laws. Either
 set of prerequisites is a reader choice. Readiness is unassessed.
 
 | Passage | Required at this step | What to inspect |
@@ -109,17 +110,24 @@ LEAN_NUM_THREADS=2 python3 tools/validate_atoms.py --study orbit-trace
 The writer reran the validators, anchor check, rehearsal and both
 [revision reports](conjugators.md) after integrating da26b6df.
 All five registered proof maps matched the catalogue. The rehearsal
-retained 58 drafts and 14 recorded imports. The offline browser suite
-passed 92 tests including ten [return journeys](../../tests/orbit-return.test.cjs)
-at 320 pixels. One regression catches a jump over the basis detour that
+retained 58 drafts and 14 recorded imports. One regression catches
+a jump over the basis detour that
 previously left the projection solution open on a fresh visit.
 
 Review of the first assembly found a missing return label when starting
 at `#basis` and an unexplained table when starting at `#fields`. The
 revised reading names the basis attempt and introduces both rows and
 columns in the field question. Tests check all eight direct entries and
-the route from the projection without opening its proof. The revised
-passages still need an independent reading.
+the route from the projection without opening its proof.
+
+The matched reading of a1044ad4 found a further assumption on both
+ways into Proof C. The opening spoke as if the reader had already
+studied the averaging projection. The new question introduces P locally
+and leaves the comparison with the fixed vectors to the reader. The
+offline browser suite passed 93 tests, including eleven
+[return journeys](../../tests/orbit-return.test.cjs) at 320 pixels.
+These cover both direct entry and switching from the table before
+opening any proof. Independent re-reading of this change remains open.
 
 See the [count import](../../tests/orbit_counting.lean), [trace import](../../tests/orbit_trace.lean)
 and [basis import](../../tests/basis_extension.lean) for exact types,

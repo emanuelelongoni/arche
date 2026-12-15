@@ -35,6 +35,7 @@ test('exercise 11 stands alone with both method constraints and no solution in s
   const task = await read(page)
   assert.match(task, /every group/i)
   assert.match(task, /q₁ ∘ u = a.*q₂ ∘ u = b/is)
+  assert.match(task, /q₂ ∘ u = b.*\bu\b.*\blift\b.*\(a, b\).*θ/is)
   assert.match(task, /injective.*subgroup.*surjective.*ℤ/is)
   assert.match(task, /without.*map from G × H to P/is)
   assert.equal(await question.inputValue(), 'Which half needs uniqueness?')
@@ -140,6 +141,7 @@ test('leave the restricted proof, compare both repairs, practise, and return wit
 test('a lattice proposal carries its own proof and links back from its integer prerequisite', async t => {
   const page = await open(t, '#point')
   await page.getByText(/propose a new test/i).press('Enter')
+  assert.match(await read(page), /u : S → P.*p₂ ∘ u = b.*\bu\b.*\blift\b.*\(a, b\)/is)
   const rule = box(page, /source rule/i)
   await rule.fill('ℤ × ℤ')
   await rule.press('Enter')

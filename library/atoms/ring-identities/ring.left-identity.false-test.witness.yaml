@@ -13,6 +13,10 @@ steps:
 - id: test
   after: [uniqueness]
   output: At b = 0 and a = 1 the product is −1, which differs from a.
+requires:
+- atom: ring.one-sided-identity
+  capability: apply
+  reason: Check the left law and uniqueness in the integers before testing a single input.
 source:
   path: library/sources/R.x1.6.json
   part: integers

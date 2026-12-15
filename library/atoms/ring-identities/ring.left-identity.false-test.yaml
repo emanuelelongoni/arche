@@ -5,6 +5,10 @@ status: draft
 body: |-
   In every associative ring with unique left identity e, for every b in the
   ring the element be − b − e satisfies (be − b − e)a = a for every a.
+requires:
+- atom: ring.one-sided-identity
+  capability: read
+  reason: The printed test asserts the left law for its candidate on every input.
 source:
   path: library/sources/R.x1.6.json
   part: test

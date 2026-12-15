@@ -24,6 +24,19 @@
     <p class="note">Use any method. The hints use the ring laws and additive cancellation.
       The optional source comparison also uses arithmetic modulo 2.</p>
 
+    <details>
+      <summary>Which rules can I use?</summary>
+      <div>
+        <p>Under addition the elements form an abelian group. You can subtract
+          and cancel equal summands. Multiplication is associative and distributes
+          over addition on both sides. You have no general permission to swap
+          the factors of a product.</p>
+        <p>A left identity satisfies <var>ea = a</var> for all <var>a</var>.
+          A right identity satisfies <var>ae = a</var> for all <var>a</var>.
+          We want one element to do both jobs.</p>
+      </div>
+    </details>
+
     <section>
       <h2>Try it first</h2>
       <label for="work">Your attempt</label>
@@ -128,7 +141,9 @@
         <div>
           <p>Steven Roman, <em>Abstract Algebra III, Ring Theory</em> 2.0.0.
             The <a href="../sources/R.x1.6.json" download>source map</a> keeps exercise 6
-            and answer 7 separate. Compare the draft
+            and answer 7 separate. See the
+            <a href="../atoms/ring-identities/ring.one-sided-identity.yaml" download>ring convention</a>.
+            Compare the draft
             <a href="../atoms/ring-identities/x.ring.unique-left-identity.yaml" download>problem</a>
             and <a href="../atoms/ring-identities/x.ring.unique-left-identity.solution.yaml" download>our own solution</a>
             with <code>Arche.LeftIdentity.twoSided</code>.</p>

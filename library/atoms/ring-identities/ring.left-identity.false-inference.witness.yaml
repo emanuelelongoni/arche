@@ -17,6 +17,10 @@ steps:
 - id: failure
   after: [premise]
   output: The product be is zero and differs from e.
+requires:
+- atom: ring.one-sided-identity
+  capability: apply
+  reason: Use the left law at 1 to establish uniqueness modulo two before checking the premise.
 source:
   path: library/sources/R.x1.6.json
   part: parity

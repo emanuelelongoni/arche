@@ -26,7 +26,8 @@ the printed argument is sound or tell us how the mistakes arose.
 ## Check the mathematics
 
 Roman's default convention on printed page 2 includes a multiplicative
-identity. This exercise expressly relaxes that assumption. In
+identity. This exercise expressly relaxes that assumption. See the
+[one-sided laws](../atoms/ring-identities/ring.one-sided-identity.yaml). In
 [the Lean file](../../lean/Arche/Lessons/Rings/LeftIdentity.lean),
 `NonUnitalRing R` permits a unit without supplying one. In particular
 there is no nontriviality restriction. The hypotheses give a specific e
@@ -84,7 +85,9 @@ For M037, `R.x1.6` in `R.p037-040` has no other subparts. The draft covers
 repair above. The allocation simulation in the tests is fictional.
 [Continue with M037](https://github.com/emanuelelongoni/arche/issues/200)
 for the surrounding passage, the other starts, later uses and the wider
-ring conventions. The next black heading here is `R.x1.8`. Retain its
-three parts together and compare them to the separate blue 8. Prerequisite
+ring conventions. The next black heading here is `R.x1.8`. For `M037/R.x1.8/subrings/direct`
+retain its three parts together and compare them to the separate blue 8.
+`M037/R.p037-040/survey/source` still needs the passage inventory, including
+the answer to `R.x1.5` from PDF 36. Prerequisite
 readiness, independent mathematical and teaching review, and owner acceptance
 are separate from these writer checks.

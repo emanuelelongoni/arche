@@ -24,6 +24,10 @@ relations:
 - relation: same-idea-as
   target: x.ring.unique-left-identity.solution
   reason: Both add a difference to e. Here the difference is be − b and the terms follow the supplied order.
+requires:
+- atom: ring.one-sided-identity
+  capability: apply
+  reason: Test the corrected candidate by distributivity and associativity and cancel e additively.
 source:
   path: library/sources/R.x1.6.json
   part: repair

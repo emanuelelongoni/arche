@@ -25,6 +25,10 @@ steps:
 - id: uniqueness
   after: [candidate]
   output: Equality with e forces d = 0 and hence be = b, while eb = b holds by assumption.
+requires:
+- atom: ring.one-sided-identity
+  capability: apply
+  reason: Distribute and reassociate in the difference step, test all right factors, then cancel in the additive group.
 source:
   path: library/sources/R.x1.6.json
   part: solution

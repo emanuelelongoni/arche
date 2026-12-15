@@ -11,7 +11,14 @@ task:
   purpose: Recover the other side of a one-sided identity from uniqueness.
   method: No method is prescribed.
   parts: [Prove the two-sided identity law for the given e.]
+  hints:
+  - Which test would a second candidate have to pass before you could use uniqueness?
+  - Fix b and compare ba with (be)a. What could you add to e?
   discovery: Offer the whole challenge before the hints and the source comparison.
+requires:
+- atom: ring.one-sided-identity
+  capability: read
+  reason: Distinguish the given left law from the required right law without assuming a unit.
 source:
   path: library/sources/R.x1.6.json
   part: intact

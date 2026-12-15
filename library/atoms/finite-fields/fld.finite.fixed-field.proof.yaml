@@ -1,0 +1,50 @@
+id: fld.finite.fixed-field.proof
+cluster: finite-fields
+kind: proof
+status: draft
+proves: fld.finite.fixed-field
+body: |-
+  Recognise the elements before counting them.
+  The q-power map is an F-endomorphism. The fixed points of its dth
+  iterate form a field containing F and solve X^(qᵈ) − X = 0.
+  The characteristic divides q, hence qᵈ, so the derivative is −1.
+  Splitting in Ω therefore gives qᵈ distinct roots. Every element
+  of any subfield of size qᵈ satisfies the same equation by the finite
+  field power identity. Inclusion and equal finite sizes give equality.
+  A degree-r extension has size qʳ, so the degree must be d.
+source:
+  path: library/sources/F.x11.19.json
+  part: fixed-field.proof
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.context
+    capability: read
+    reason: "Use the fixed base F, its cardinality q and the chosen closure Ω."
+  - atom: fld.finite.quoted-frobenius
+    capability: apply
+    reason: "The dth iterate has an intermediate field of fixed points."
+  - atom: fld.finite.quoted-power-identity
+    capability: apply
+    reason: "Show every element of any candidate subfield belongs to the fixed set."
+  - atom: fld.finite.quoted-cardinality
+    capability: apply
+    reason: "Recover the degree from the count of distinct roots."
+  - atom: fld.finite.quoted-root-count
+    capability: apply
+    reason: "Count the roots after checking that the derivative is −1."
+steps:
+  - id: fixed
+    output: "Fixing x after d applications is the root condition."
+  - id: stageCard
+    after: [fixed]
+    output: "Separable and split gives qᵈ roots."
+  - id: uniqueSubfield
+    after: [stageCard]
+    output: "Every subfield of that size exhausts the roots."
+  - id: stageDegree
+    after: [uniqueSubfield]
+    output: "Compare the two powers of q."
+lean:
+  path: lean/Arche/Lessons/FiniteTowers.lean
+  declaration: Arche.FiniteTowers.uniqueSubfield
+  scope: "Any subfield of size qᵈ equals the fixed field. See fixed, stageCard and stageDegree for the equation, count and degree."

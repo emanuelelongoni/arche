@@ -1,0 +1,29 @@
+id: x.fld.finite.all-degrees.solution
+cluster: finite-fields
+kind: solution
+status: draft
+solves: x.fld.finite.all-degrees
+body: |-
+  Discard degree zero. It would require q⁰ = 1 element and a field has
+  distinct 0 and 1. Every x in Ω lies in its own simple extension K(d)
+  of positive degree, giving the union starting at one. Conversely every
+  stage lies in Ω. Roman's common stage for degrees d and n is K(dn).
+  It works since both divide dn. The splitting-field step needs care.
+source:
+  path: library/sources/F.x11.18.json
+  part: solution
+references: [arche.finite.all-degrees]
+requires:
+  - atom: fld.finite.locate
+    capability: apply
+    reason: "Take the finite simple extension of one element of Ω and identify its degree."
+  - atom: fld.finite.inclusion
+    capability: apply
+    reason: "Translate divisibility of positive degrees into actual inclusion, or read the required divisibility back."
+  - atom: fld.finite.splitting.witness
+    capability: explain
+    reason: "See why the final identification in the supplied answer cannot be inferred."
+lean:
+  path: lean/Arche/Lessons/FiniteTowers.lean
+  declaration: Arche.FiniteTowers.allPositive
+  scope: "Union over successors. noOrderOne excludes the printed first term. positiveDirected gives the common stage to unionField."

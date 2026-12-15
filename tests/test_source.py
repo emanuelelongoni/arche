@@ -128,3 +128,21 @@ def test_follow_an_archived_group_label_and_its_live_successor():
             atom, "grp.actions.orbit-stabiliser-index", "grp.actions.orbit-stabiliser-finite-count"
         ]
         assert report["revision"] == "376511c977fee306c899b705f2258dd47a11c44e"
+
+def test_roman_tower_questions_have_separate_answer_and_independent_routes():
+    for key, start, answer in [
+        ("F.x11.18", [214, 214], 73.9),
+        ("F.x11.19", [215, 215], 206.9),
+        ("F.x11.20", [215, 215], 322.5),
+    ]:
+        report = trace(key)
+        assert report["edition"]["sha256"] == SHA
+        rows = report["occurrences"]
+        assert rows[key]["pdf"] == start
+        assert rows[key + ".answer"]["y"] == answer
+        assert rows[key + ".answer"]["role"] == "supplied-answer"
+        route, = [name for name, row in rows.items() if row["role"] == "independent-solution"]
+        assert "pdf" not in rows[route]
+        solution = report["successors"]["solution"]
+        assert report["atoms"][solution]["kind"] == "solution"
+        assert trace(solution)["appearances"] == [route]

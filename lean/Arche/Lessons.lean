@@ -62,3 +62,4 @@ import Arche.Lessons.Products.ProductHomomorphisms
 import Arche.Lessons.Products.SemidirectFamilies
 import Arche.Lessons.Products.SemidirectIsomorphismCriterion
 import Arche.Lessons.Products.SemidirectProducts
+import Arche.Lessons.FiniteTowers

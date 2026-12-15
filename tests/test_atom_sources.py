@@ -91,7 +91,8 @@ def with_source(archive):
     lib = validate_atoms.LIB
     library = validate_atoms.ROOT / "library"
     (lib / "sources").mkdir()
-    for name in ("sources/F.x11.19.json", "clusters/finite-fields.json"):
+    for name in ("sources/F.x11.18.json", "sources/F.x11.19.json", "sources/F.x11.20.json",
+                 "clusters/finite-fields.json"):
         shutil.copyfile(library / name, lib / name)
     shutil.copytree(library / "atoms/finite-fields", lib / "atoms/finite-fields")
     return archive
@@ -101,7 +102,7 @@ def test_occurrence_and_legacy_mentions_can_coexist(with_source, capsys):
     validate_atoms.check()
     report = capsys.readouterr().out
     assert "0 unresolved citation targets, 1 cited source documents" in report
-    assert "3 cited source occurrences" in report
+    assert "10 cited source occurrences" in report
 
 
 @pytest.mark.parametrize("edge, error", [

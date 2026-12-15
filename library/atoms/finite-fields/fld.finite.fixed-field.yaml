@@ -1,0 +1,15 @@
+id: fld.finite.fixed-field
+cluster: finite-fields
+kind: statement
+status: draft
+body: |-
+  K(d) exists and is unique as a subfield of Ω for each d > 0.
+  Its elements satisfy x^(qᵈ) = x, and its degree over F is d.
+source:
+  path: library/sources/F.x11.19.json
+  part: fixed-field
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.context
+    capability: read
+    reason: "Use the fixed base F, its cardinality q and the chosen closure Ω."

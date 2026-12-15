@@ -128,8 +128,10 @@ across stages. Check the returned assignment before work begins.
    revision, scope, reproducible evidence, exclusions and result. A
    `passed` check opens a `reviewer` assignment. An interruption needs a
    checkpoint with the assigned revision and exact remaining work.
-3. Use a fresh reader who received no writer briefing. Recorded writers
-   and verifiers, including those replaced, cannot review this key.
+3. Use a fresh reader who received no writer briefing. The journal
+   treats everyone who claimed writing or verification on this key as a
+   contributor, even after recovery or a lost race. Check `contributors`
+   before arranging a reading. These actors cannot review this key.
    Record `review` with the same fields as `verify`, plus findings and
    resolution. A `passed` review finishes this allocation only. Owner
    acceptance stays unassessed. For either check, `changes` with findings
@@ -145,6 +147,19 @@ across stages. Check the returned assignment before work begins.
    above. On either path a verifier requires `build_inactive: true` after
    inspecting the build. If the process is active or uncertain, leave
    the claim in place and select other work. Reclaim with a fresh event ID.
+
+A late winning claim can displace an entire chain of handoffs. Inspect
+`displaced` for the losing submission, any dependent checks and repairs.
+Replay follows their key, role, revision and intended IDs. An identical
+handoff on the live branch takes priority. The losing records cannot
+supply a verdict for the winning claim.
+
+Check `displaced_builds` even after the winning build has finished.
+A checkpoint on a losing verifier claim counts as a possible running
+process and holds the shared slot. Each entry gives the claim and latest
+checkpoint. Record its completed check, the worker’s explicit withdrawal
+or a recovery with the same inactivity checks. The displaced events stay
+in the history when the slot clears.
 
 Declare shared files separately in the claim's optional `indexes` list.
 `shared_indexes` reports paths used on multiple branches across active

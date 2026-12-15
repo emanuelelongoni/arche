@@ -40,7 +40,7 @@ def shared_indexes(work):
             for path, branches in indexes.items() if len(branches) > 1}
 
 
-def frontier(work, args):
+def frontier(work, args, displaced_builds):
     if args.limit < 1:
         raise ValueError("limit must be positive")
     choices = set(args.unit)
@@ -78,8 +78,10 @@ def frontier(work, args):
             assigned.setdefault(task["claim"]["actor"], []).append(key)
     active_build = next((t["claim"] for t in work.values() if t["state"] == "claimed"
                          and t["claim"]["role"] == "verifier"), None)
+    if not active_build and displaced_builds:
+        active_build = next(iter(displaced_builds.values()))["claim"]
     return dict(next=offers, assigned=assigned, active_build=active_build,
-                shared_indexes=shared_indexes(work),
+                shared_indexes=shared_indexes(work), displaced_builds=displaced_builds,
                 counts=Counter(x["state"] for x in selected.values()),
                 work=selected if choices or args.all else {k: selected[k] for k in offers})
 
@@ -116,7 +118,8 @@ def split(work, event):
         child = f"{task['assignment']}/{task['unit']}/{part['demand']}/{part['route']}"
         if child in work:
             raise ValueError(f"duplicate work {child}")
-        work[child] = {k: v for k, v in task.items() if k not in ("claim", "checkpoints", "recoveries")}
+        work[child] = {k: v for k, v in task.items()
+                       if k not in ("claim", "checkpoints", "recoveries", "contributors")}
         work[child].update(state="open", parent=key, task=part["task"])
         if task["kind"] == "return":
             work[child]["ids"] = part["ids"]
@@ -127,9 +130,13 @@ def split(work, event):
 def independent(task, actor):
     if task["role"] != "reviewer":
         return True
-    participants = [*task["history"], *(r["former_claim"] for r in task.get("recoveries", []))]
-    return all(actor.strip().casefold() != e["actor"].strip().casefold()
-               for e in participants if e.get("role") in ("writer", "verifier"))
+    return all(actor.strip().casefold() != name.strip().casefold()
+               for name in task.get("contributors", []))
+
+
+def handoff(task):
+    if "head" in task:
+        return task["role"], task["head"]["revision"], frozenset(task["intended_ids"])
 
 
 def check_assignment(task, event):
@@ -248,10 +255,12 @@ def reconcile(units, events):
     conflicts = {}
     rejected = {}
     displaced_children = {}
+    displaced_handoffs = {}
     displaced = {}
     owners = {}
     holds = {}
     build = None
+    displaced_builds = {}
 
     # Keep the actual shared IDs. Their owners can change or release the work.
     overlaps = {}
@@ -263,8 +272,10 @@ def reconcile(units, events):
             reservation = work[key].get("reservation")
             blocked.extend(sorted({owners[i] for i in targets if i in owners
                                    and owners[i] != reservation}))
-            if build and work[key]["role"] == "verifier":
-                blocked.append(build)
+            if work[key]["role"] == "verifier":
+                if build:
+                    blocked.append(build)
+                blocked.extend(displaced_builds)
         return blocked
 
     for event in events:
@@ -291,10 +302,21 @@ def reconcile(units, events):
             holds.pop(event["hold"])
             continue
         key = event["key"]
+        # A race changes ownership, never the history of writing or briefing.
+        if kind == "claim" and key in work and event["role"] in ("writer", "verifier"):
+            contributors = work[key].setdefault("contributors", [])
+            if event["actor"] not in contributors:
+                contributors.append(event["actor"])
         # Validate a losing branch in isolation. Keep even its later splits and
         # child claims available without taking IDs or credit from the winner.
         if kind == "claim":
             previous = displaced_children.get(key) if key not in work else None
+            # Claims following a submit, repair or verdict use the same key.
+            # Follow an exact displaced handoff only if the live branch cannot
+            # supply it. An identical live submission keeps its own checks.
+            requested = event["role"], event["revision"], frozenset(event["ids"])
+            if requested != handoff(work.get(key, {})):
+                previous = displaced_handoffs.get((key, requested), previous)
         else:
             previous = event["claim"]
         if previous in rejected:
@@ -303,13 +325,21 @@ def reconcile(units, events):
             if kind == "claim":
                 # Each contender has its own dependent records. The split's
                 # child remains a template for every claim on that child.
-                child = dict(branch[key], state="claimed", claim=event)
+                check_assignment(branch[key], event)
+                child = dict(deepcopy(branch[key]), state="claimed", claim=event)
                 rejected[event["id"]] = losing, {**branch, key: child}
             else:
                 advance(branch, event, [])
+                # Losing a race cannot stop a process already using the cache.
+                if kind == "checkpoint" and branch[key]["claim"]["role"] == "verifier":
+                    displaced_builds[previous] = dict(claim=branch[key]["claim"], checkpoint=event)
+                elif kind in ("verify", "recover", "withdraw"):
+                    displaced_builds.pop(previous, None)
                 if kind == "split":
                     for child in branch[key]["parts"]:
                         displaced_children[child] = previous
+                elif branch[key]["state"] == "open" and "head" in branch[key]:
+                    displaced_handoffs[key, handoff(branch[key])] = previous
             displaced.setdefault(root, [losing]).append(event)
             conflicts[event["id"]] = conflicts[root]
             continue
@@ -355,4 +385,4 @@ def reconcile(units, events):
             task.update(blocked_by=blocked)
             if task["state"] == "open":
                 task["state"] = "blocked"
-    return work, conflicts, holds, displaced
+    return work, conflicts, holds, displaced, displaced_builds

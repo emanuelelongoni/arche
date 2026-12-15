@@ -1,7 +1,7 @@
 """Rehearse fictional handoffs on the public allocation and coverage routes."""
 import json
 
-from conftest import run_tool
+from conftest import REPO, run_tool
 
 
 FIELD = "M047/F.x11.19/survey/source"
@@ -259,3 +259,78 @@ def test_rehearsal_offers_one_exact_assignment_per_role_without_certifying_a_gap
                   "--part", "splitting-field")
     assert report["detail"]["status"] == "missing"
     assert report["release"]["completed"] == 0
+
+
+def rehearsal(path, through):
+    rows = (REPO / "tests/fixtures/work/recovery-simulation.jsonl").read_text().splitlines()
+    events = {e["id"]: e for e in map(json.loads, rows)}
+    path.write_text("\n".join(rows[:list(events).index(through) + 1]) + "\n")
+    return events
+
+
+def test_displaced_contributors_cannot_independently_review_the_winning_draft(tmp_path):
+    path = tmp_path / "events"
+    events = rehearsal(path, "long")
+    will = dict(events["long"], id="will", actor="Will", issue=900, branch="codex/sim-will")
+    cal_check = dict(events["pair-check"], id="cal-check", claim="long", actor="Cal", at=11)
+    record(path, cal_check, will,
+           dict(events["pair-check"], claim="will", actor="Will", at=12))
+    assert replay(path)["displaced"]["long"] == [events["long"], cal_check]
+    assert replay(path, "--role", "reviewer", "--actor", "Cal")["next"] == []
+    refuse(path, dict(events["read"], actor="Cal"), "independent")
+    record(path, events["read"])
+    assert replay(path)["assigned"] == {"Fay": [events["pair"]["key"]]}
+
+
+def test_displaced_writer_remains_ineligible_on_an_identical_submission(tmp_path):
+    path = tmp_path / "events"
+    winner = dict(AUTHOR, id="win", actor="Will", issue=900, branch="codex/sim-will")
+    record(path, AUTHOR, SUBMIT, winner, dict(SUBMIT, id="same", actor="Will", claim="win"),
+           BUILD, CHECK)
+    assert replay(path)["displaced"]["write"] == [AUTHOR, SUBMIT]
+    assert replay(path, "--actor", "Ada")["next"] == []
+    refuse(path, dict(READ, actor="Ada"), "independent")
+
+
+def test_displaced_checkpoint_blocks_new_builds_even_after_the_winner_finishes(tmp_path):
+    path = tmp_path / "events"
+    events = rehearsal(path, "pause")
+    winner = dict(events["check-degree"], at=10, issue=900)
+    record(path, winner, dict(events["degree-check"], at=12))
+    report = replay(path, "--role", "verifier")
+    assert report["displaced"]["long"] == [events["long"], events["pause"]]
+    assert report["next"] == []
+    assert report["active_build"] == events["long"]
+    assert report["displaced_builds"]["long"]["checkpoint"] == events["pause"]
+    record(path, dict(events["resume"], id="premature", at=13))
+    assert replay(path)["conflicts"]["premature"] == "long"
+    refuse(path, dict(events["recover"], at=14), "expired")
+    refuse(path, dict(events["recover"], build_inactive=False), "inactive")
+    assert replay(path)["active_build"] == events["long"]
+    record(path, events["recover"], events["resume"])
+    report = replay(path)
+    assert report["displaced_builds"] == {}
+    assert report["active_build"] == events["resume"]
+    assert report["assigned"] == {"Eve": [events["pair"]["key"]]}
+
+
+def test_late_writer_keeps_the_entire_displaced_review_and_repair_branch(tmp_path):
+    path = tmp_path / "events"
+    events = rehearsal(path, "degree-check")
+    winner = dict(events["pair"], id="first", actor="Will", issue=900, branch="codex/sim-first")
+    record(path, winner)
+    report = replay(path, "--unit", "F.x11.18")
+    key = winner["key"]
+    assert report["work"][key]["claim"] == winner
+    assert "head" not in report["work"][key]
+    assert report["assigned"] == {"Will": [key]}
+    chain = ["pair", "pair-head", "long", "pause", "recover", "resume", "pair-check",
+             "read", "changes", "fix", "fix-head"]
+    assert report["displaced"]["pair"] == [events[name] for name in chain]
+    assert all(report["conflicts"][name] == "first" for name in chain)
+    assert report["conflicts"]["too-early"] == "long"
+    assert report["displaced_builds"] == {}
+    assert report["work"][events["degree"]["key"]]["writer_briefed"] == events["degree-check"]
+    record(path, dict(events["pair-head"], id="current", actor="Will", at=27,
+                      claim="first", revision="sim-current"))
+    assert replay(path)["next"] == [key]

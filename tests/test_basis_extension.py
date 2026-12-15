@@ -44,3 +44,14 @@ def test_preserve_the_change_of_coordinates_step_as_a_reusable_argument():
     assert report["appearances"] == ["arche.lin.directions"]
     assert report["atoms"]["lin.maps.directions"]["kind"] == "statement"
     assert report["occurrences"]["arche.lin.directions"]["role"] == "independent-solution"
+
+
+def test_trace_consumer_can_find_the_two_basis_proofs_without_a_completion_claim():
+    block = read("work.py", "coverage", "--edition", "L", "--passage", "L.p105-108",
+                 "--unit", "L.p105-108")
+    checks = block["formal"]["checks"]
+    for proof, name in (("concatenate", "concatenate"), ("glue", "glue")):
+        evidence = checks[f"lin.maps.{proof}.proof"]
+        assert evidence["declaration"] == f"Arche.BasisExtension.{name}"
+        assert evidence["status"] == "scope-limited"
+    assert block["release"]["completed"] == 0

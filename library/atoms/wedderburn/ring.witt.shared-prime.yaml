@@ -1,0 +1,22 @@
+id: ring.witt.shared-prime
+cluster: wedderburn
+kind: example
+status: draft
+body: |-
+  At 3, Φ₁ = X − 1 and Φ₂ = X + 1 give 2 and 4. Both have the prime factor 2.
+source:
+  path: library/sources/A.xVII.5.13.json
+  part: shared
+references:
+- arche.witt.tests
+requires:
+- atom: ring.witt.prime
+  capability: apply
+  reason: Evaluate the linear prime case p = 2.
+- atom: ring.witt.cyclotomic
+  capability: read
+  reason: Interpret Φₙ as the product indexed by primitive roots.
+lean:
+  declaration: Arche.Witt.shareTwo
+  path: lean/Arche/Lessons/Rings/Witt.lean
+  scope: Values and both divisibilities by 2.

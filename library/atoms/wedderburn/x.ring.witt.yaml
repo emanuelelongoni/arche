@@ -1,0 +1,30 @@
+id: x.ring.witt
+cluster: wedderburn
+kind: problem
+status: draft
+body: |-
+  Given a finite division ring R with centre C and 0 ≠ 1, prove commutativity
+  along the following route.
+
+  1. Use III.2.9 to identify C up to isomorphism as 𝔽q for a prime power q.
+  Establish |R| = qⁿ for positive n.
+  2. For each x in R show the group of units commuting with x has size qᵈ − 1 for
+  some positive d ≤ n.
+  3. Use the class equation to obtain positive integers dᵢ < n with qⁿ − 1 = q − 1
+  + ∑ᵢ (qⁿ − 1)/(q^(dᵢ) − 1). Explain why the divisions are exact.
+  4. From that equation and the exact divisions, use Exercises VII.5.12 and
+  VII.5.13 to show Φₙ(q) ∣ q − 1 and then n = 1.
+  5. Deduce R = C and hence that R is commutative.
+source:
+  path: library/sources/A.xVII.5.14.json
+  part: intact
+references:
+- A.xVII.5.14
+- ring.witt.wedderburn
+task:
+  parts:
+  - x.ring.witt.centre
+  - x.ring.witt.centralisers
+  - x.ring.witt.classes
+  - x.ring.witt.deduction
+  - x.ring.witt.conclude

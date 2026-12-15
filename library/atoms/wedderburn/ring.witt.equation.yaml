@@ -1,0 +1,17 @@
+id: ring.witt.equation
+cluster: wedderburn
+kind: statement
+status: draft
+body: |-
+  Let q > 1 and n > 0 be integers. For a finite list of positive integers dᵢ < n
+  suppose each q^(dᵢ) − 1 divides qⁿ − 1 and qⁿ − 1 = q − 1 + ∑ᵢ (qⁿ − 1)/(q^(dᵢ) −
+  1). Then Φₙ(q) ∣ q − 1 and n = 1.
+source:
+  path: library/sources/A.xVII.5.14.json
+  part: deduction-statement
+references:
+- arche.witt.equation
+requires:
+- atom: ring.witt.cyclotomic
+  capability: read
+  reason: Interpret Φₙ as the product indexed by primitive roots.

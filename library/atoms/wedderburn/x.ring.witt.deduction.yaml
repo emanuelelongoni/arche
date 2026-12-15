@@ -1,0 +1,28 @@
+id: x.ring.witt.deduction
+cluster: wedderburn
+kind: problem
+status: draft
+body: |-
+  Take q > 1, n positive and a finite list 0 < dᵢ < n with qⁿ − 1 = q − 1 + ∑ᵢ (qⁿ
+  − 1)/(q^(dᵢ) − 1) and every division exact. Use VII.5.12 and VII.5.13 to deduce
+  Φₙ(q) ∣ q − 1 and n = 1.
+source:
+  path: library/sources/A.xVII.5.14.json
+  part: deduction
+references:
+- A.xVII.5.14
+- x.ring.witt
+- x.ring.witt.classes
+requires:
+- atom: ring.witt.cyclotomic
+  capability: read
+  reason: Interpret Φₙ as the product indexed by primitive roots.
+task:
+  context: x.ring.witt
+  hints:
+  - ask: Look for a common factor
+    assumes:
+    - ring.witt.product
+  - ask: Check a single summand
+    assumes:
+    - ring.witt.quotient

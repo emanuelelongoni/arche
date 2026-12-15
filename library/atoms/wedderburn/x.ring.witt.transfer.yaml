@@ -1,0 +1,23 @@
+id: x.ring.witt.transfer
+cluster: wedderburn
+kind: problem
+status: draft
+body: |-
+  Compute the quotient and test divisibility by Φ₃(4) for a = 4, n = 3 and d = 1.
+  Repeat with d = 3. Which part of the proof changes?
+source:
+  path: library/sources/A.xVII.5.13.json
+  part: practice
+references:
+- arche.witt.trials
+requires:
+- atom: ring.witt.cyclotomic
+  capability: read
+  reason: Interpret Φₙ as the product indexed by primitive roots.
+task:
+  hints:
+  - ask: Check the two divisions separately
+    assumes: []
+  - ask: Use the prime case
+    assumes:
+    - ring.witt.prime

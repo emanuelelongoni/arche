@@ -1,0 +1,19 @@
+id: ring.witt.literal-centre
+cluster: wedderburn
+kind: refuted-claim
+status: draft
+body: |-
+  Under the literal inverse condition of III.1.13 alone, the centre of every such
+  ring is a field in the sense of III.1.14.
+source:
+  path: library/sources/A.xIII.2.9.json
+  part: literal
+references:
+- A.xIII.2.9
+requires:
+- atom: ring.witt.division-literal
+  capability: read
+  reason: Use the inverse condition exactly as printed in III.1.13.
+- atom: ring.witt.field
+  capability: read
+  reason: The target requires distinct zero and one.

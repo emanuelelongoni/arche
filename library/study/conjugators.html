@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can a subgroup lose a step? · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="conjugators.js"></script>
+  <script defer src="orbit-attempt.js"></script>
+  <script defer src="reader.js"></script>
+  <style>
+    main { overflow-wrap: anywhere }
+    button, select {
+      color: var(--green); background: var(--paper); border: 1px solid var(--green);
+      border-radius: .4rem; cursor: pointer; font: 600 .95rem/1.45 system-ui, sans-serif;
+      padding: .6rem .8rem; margin-block: .3rem; max-width: 100%;
+    }
+    #save { color: white; background: var(--green) }
+    @media print { #bookmark, textarea { display: none } }
+  </style>
+</head>
+<body>
+<header><strong>Archē</strong> Group theory</header>
+<main data-question="conjugators" data-default="every">
+  <!-- reading:entry -->
+  <div class="meta">Normal subgroups <span>Draft</span></div>
+  <h1 data-public>Can a subgroup lose a step?</h1>
+  <p data-public class="lead">Change the scale of a ruler. A whole step on the old scale
+    might still be a whole number of steps on the new one. Can you reach every mark?</p>
+  <p data-public>Let H be a subgroup of a group G. Write xHx⁻¹ for the set of
+    all xhx⁻¹ with h ∈ H. We want to know when inclusion forces equality.</p>
+  <p class="note">Assume the group laws and images of sets. Readiness is unassessed.
+    Choose a question. Save any writing you want to keep before switching.</p>
+  <!-- /reading:entry -->
+  <!-- reading:join -->
+  <nav aria-label="Compare the hypotheses">
+    <a data-scope="every" href="?scope=one#question">Earlier question · One conjugator</a>
+    <a data-scope="one" href="?scope=every#question">Revised question · Every conjugator</a>
+  </nav>
+  <!-- /reading:join -->
+
+  <section>
+    <h2 tabindex="-1" id="question">Which marks can we reach?</h2>
+    <!-- reading:one-exercise -->
+    <div data-scope="one" data-public>
+      <p>For one chosen g ∈ G you know gHg⁻¹ ⊆ H. Must gHg⁻¹ = H?</p>
+      <p>Test your answer in the group of invertible affine maps q ↦ aq + b on
+        the rationals, with a ≠ 0 and b rational. Compose right to left.
+        Take the subgroup H of integer translations tₘ(q) = q + m
+        and g(q) = 2q. Check the inclusion and decide whether t₁ can be reached.</p>
+    </div>
+    <!-- /reading:one-exercise -->
+    <!-- reading:every-exercise -->
+    <div data-scope="every" data-public>
+      <p>Assume xHx⁻¹ ⊆ H for every x ∈ G. Pick any g ∈ G.
+        Must gHg⁻¹ = H? Which part of the argument would you lose
+        if you only knew the inclusion for g?</p>
+      <p>Try normal subgroups exercise 4. We already have gHg⁻¹ ⊆ H.
+        Fill in the missing inclusion that, conjugated by g, gives H ⊆ gHg⁻¹.
+        Explain both uses of the hypothesis.</p>
+    </div>
+    <!-- /reading:every-exercise -->
+    <label for="attempt">Your attempt</label>
+    <textarea id="attempt" rows="4" autocomplete="off" spellcheck="false"></textarea>
+    <div hidden id="bookmark">
+      <p class="note">Ungraded. Save only on a private browser profile.
+        Each save keeps a revision with your words and the help you opened for this question.</p>
+      <label for="report">Self-report (optional)</label>
+      <select id="report">
+        <option value="">No report</option>
+        <option value="unsure">Still unsure</option>
+        <option value="help">Finished with help</option>
+        <option value="alone">Finished on my own</option>
+      </select>
+      <p class="note" id="help-seen"></p>
+      <div id="history" hidden>
+        <label for="revision">Revision to resume</label>
+        <select id="revision"></select>
+      </div>
+      <button id="save">Save attempt</button>
+      <button id="resume">Resume saved attempt</button>
+      <button id="discard">Discard all attempts for this question</button>
+      <p role="status" id="notice" class="note"></p>
+    </div>
+    <div data-scope="one">
+      <!-- reading:one-hints -->
+      <details data-help="first">
+        <summary>First hint · Reverse the change of scale</summary>
+        <p>What does g⁻¹ do to q? Apply that map first, then translate, then double.</p>
+      </details>
+      <details data-help="second">
+        <summary>Second hint · Aim for a single step</summary>
+        <p>At q = 0 which integer m would send you to 1 after the three operations?</p>
+      </details>
+      <!-- /reading:one-hints -->
+      <!-- reading:one-solution -->
+      <details class="solution" data-help="solution">
+        <summary>Show solution · One conjugator</summary>
+        <div>
+          <p>Follow the size of one step through the change of scale.</p>
+          <p><strong>Double.</strong> Since g⁻¹(q) = q/2, conjugating tₘ gives
+            q ↦ 2(q/2 + m) = q + 2m. As m runs through the integers we get
+            precisely the translations by even integers. Each belongs to H.</p>
+          <p><strong>Miss.</strong> The translation t₁ belongs to H. At zero its
+            value is 1. No integer m has 2m = 1. Thus the inclusion is strict.</p>
+          <p><strong>Reverse.</strong> Try g⁻¹ in place of g. Now t₁ becomes
+            q ↦ (2q + 1)/2 = q + 1/2. This translation lies outside H.
+            The same example fails the revised hypothesis.</p>
+          <details class="evidence">
+            <summary>Evidence for the witness</summary>
+            <div>
+              <p><a href="../atoms/cosets/grp.cosets.false-one-sided-containment.witness.yaml">Dilation witness</a>
+                against the <a href="../atoms/cosets/grp.cosets.false-one-sided-containment.yaml">one-element claim</a>.
+                <a href="../../lean/Arche/Lessons/Cosets/NormalSubgroups.lean">rationalAffineConjugationProperWithEqualCountableCardinality</a>
+                checks strict inclusion and failure at the inverse.</p>
+            </div>
+          </details>
+          <a href="#attempt">Return to your attempt</a>
+        </div>
+      </details>
+      <!-- /reading:one-solution -->
+    </div>
+    <div data-scope="every">
+      <!-- reading:every-hints -->
+      <details data-help="first">
+        <summary>First hint · Which direction?</summary>
+        <p>The hypothesis already goes one way. What could you conjugate by g to obtain H?</p>
+      </details>
+      <details data-help="second">
+        <summary>Second hint · Work backwards</summary>
+        <p>Conjugate the desired inclusion H ⊆ gHg⁻¹ by g⁻¹.
+          Can you recognise the inclusion you need?</p>
+      </details>
+      <!-- /reading:every-hints -->
+      <!-- reading:every-solution -->
+      <details class="solution" data-help="solution">
+        <summary>Show solution · Every conjugator</summary>
+        <div>
+          <p>Undo a conjugation before doing it. That lets us use the same
+            hypothesis to get both directions.</p>
+          <p><strong>Go forward.</strong> Taking x = g gives gHg⁻¹ ⊆ H.</p>
+          <p><strong>Fill the gap.</strong> Take x = g⁻¹. We may do this because
+            the assumption applies to every group element. We get g⁻¹Hg ⊆ H.</p>
+          <p><strong>Carry it back.</strong> Taking images under conjugation by g preserves
+            inclusion. On the left each h ∈ H goes to g(g⁻¹hg)g⁻¹ = h.
+            On the right we obtain gHg⁻¹. Thus H ⊆ gHg⁻¹ and the two sets are equal.
+            With only the first test, the missing line would have no justification.</p>
+          <details class="evidence">
+            <summary>Evidence for the repair</summary>
+            <div>
+              <p><a href="../atoms/cosets/x.grp.cosets.normal-subgroups.04.yaml">Exercise 4</a>
+                and <a href="../atoms/cosets/x.grp.cosets.normal-subgroups.04.solution.yaml">missing step</a>.
+                <a href="../../lean/Arche/Lessons/Cosets/NormalSubgroups.lean">exercise04BothContainments</a>
+                takes both images and cancels. It works for any subset.</p>
+            </div>
+          </details>
+          <a href="#attempt">Return to your attempt</a>
+        </div>
+      </details>
+      <!-- /reading:every-solution -->
+    </div>
+  </section>
+  <!-- reading:finite -->
+  <section id="finite">
+    <h2>One more try</h2>
+    <p>Keep only gHg⁻¹ ⊆ H. Would it help to know H is finite?
+      You may use the fact that conjugate subgroups have the same size.</p>
+    <details>
+      <summary>Try a finite subgroup · Counting proof</summary>
+      <div>
+        <p>Count instead of reversing. By the
+          <a href="../atoms/cosets/grp.cosets.conjugate-subgroup.yaml">conjugate subgroup theorem</a>,
+          gHg⁻¹ and H have the same number of elements. As H is finite,
+          no proper subset can have that many. Hence the inclusion is equality.</p>
+        <p class="note">See the <a href="../atoms/cosets/grp.cosets.normal-subgroup.proof-cycle-of-implications.yaml">finite remark after the equivalences</a>
+          and <a href="../../lean/Arche/Lessons/Cosets/NormalSubgroups.lean">finiteConjugateInclusionGivesEquality</a>.</p>
+        <a href="#attempt">Back to the question</a>
+      </div>
+    </details>
+  </section>
+  <!-- /reading:finite -->
+  <!-- revisions -->
+  <p class="note">These drafts reuse
+    <a href="../../tests/conjugators.lean">three Lean results</a>.
+    No build status, independent review or owner acceptance is asserted here.</p>
+</main>
+</body>
+</html>

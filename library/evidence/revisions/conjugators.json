@@ -1,0 +1,72 @@
+{
+  "assumptions": {
+    "one": "For one chosen g ∈ G you know gHg⁻¹ ⊆ H.",
+    "every": "Assume xHx⁻¹ ⊆ H for every x ∈ G."
+  },
+  "retired": "M009.which-marks",
+  "successors": {
+    "one": "grp.cosets.false-one-sided-containment",
+    "every": "x.grp.cosets.normal-subgroups.04"
+  },
+  "lean": "lean/Arche/Lessons/Cosets/NormalSubgroups.lean",
+  "checks": {
+    "hypothesis": {"name": "Hypothesis"},
+    "entry": {"name": "Introduction", "passage": "entry"},
+    "witness": {
+      "endpoint": "rationalAffineConjugationProperWithEqualCountableCardinality",
+      "name": "Witness fit",
+      "atom": "grp.cosets.false-one-sided-containment.witness",
+      "refutes": "one",
+      "uses": {"hypothesis": "Check the antecedent before applying the dilation witness."}
+    },
+    "proof": {
+      "endpoint": "exercise04BothContainments",
+      "name": "Proof fit",
+      "atom": "x.grp.cosets.normal-subgroups.04.solution",
+      "solves": "every",
+      "uses": {"hypothesis": "Check that the inverse is among the permitted tests."}
+    },
+    "exercise": {
+      "name": "Exercise",
+      "passage": "{scope}-exercise",
+      "uses": {"hypothesis": "Ask for the conclusion under precisely this assumption."}
+    },
+    "hint": {
+      "name": "Hints",
+      "passage": "{scope}-hints",
+      "uses": {"exercise": "Each hint must address a step of the selected task."}
+    },
+    "solution": {
+      "name": "Worked answer",
+      "passage": "{scope}-solution",
+      "uses": {
+        "witness": "Check which question the counterexample settles.",
+        "proof": "Check which question permits the missing step.",
+        "exercise": "Keep all parts of the question."
+      }
+    },
+    "join": {
+      "name": "Return join",
+      "passage": "join",
+      "uses": {
+        "entry": "Keep the symbols for the subgroup and conjugator.",
+        "exercise": "Return to this question and its own history."
+      }
+    },
+    "lesson": {
+      "name": "Assembled lesson",
+      "uses": {
+        "join": "Check the route between questions.",
+        "hint": "Keep help behind disclosures.",
+        "solution": "Compare the worked answer with the attempt."
+      }
+    },
+    "finite": {
+      "endpoint": "finiteConjugateInclusionGivesEquality",
+      "name": "Finite subgroup route",
+      "atom": "grp.cosets.conjugate-subgroup",
+      "passage": "finite",
+      "uses": {"entry": "Use the same notation for the image."}
+    }
+  }
+}

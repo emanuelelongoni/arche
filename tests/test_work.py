@@ -162,10 +162,18 @@ def test_existing_group_ownership_excludes_batch_and_overlapping_inquiry(tmp_pat
     inquiry = "M066/M066.q01/survey/investigation"
     result = record(path, claim("a", "Ada", inquiry, 2, 222, old))
     assert result["conflicts"]["a"] == "old"
+    assert inquiry not in work("replay", str(path))["next"]
+    focused = work("replay", str(path), "--unit", "M066.q01")
+    assert focused["work"][inquiry]["blocked_by"] == ["old"]
+    assert focused["work"][inquiry]["state"] == "blocked"
+    assert focused["next"] == []
+    retry = claim("d", "Dan", inquiry, 3, 224, "other")
+    assert record(path, retry)["conflicts"]["d"] == "old"
     assert record(path, claim("b", "Ben", GROUP, 3, 223, "another"))["conflicts"]["b"] == "old"
     record(path, dict(type="release", id="rel", actor="Steward", at=4, hold="old",
                       evidence="Simulation of a checked successor"))
     assert work("replay", str(path), "--unit", "G.actions.030")["next"] == [GROUP]
+    assert work("replay", str(path), "--unit", "M066.q01")["next"] == [inquiry]
 
 
 def test_new_catalogue_does_not_renumber_the_original_batches(tmp_path):
@@ -173,7 +181,10 @@ def test_new_catalogue_does_not_renumber_the_original_batches(tmp_path):
     cluster.mkdir()
     (cluster / "grp.actions.a-new-atom.yaml").touch()
     (cluster / "grp.actions.orbit.yaml").touch()
+    (tmp_path / "categories").mkdir()
+    (tmp_path / "categories" / "cat.foo.yaml").touch()
     report = work("inventory", "--all", "--catalogue", str(tmp_path))
+    assert "categories" not in report["group_delta"]
     assert report["units"]["G.actions.030"]["ids"][0] == "grp.actions.orbit"
     delta = report["group_delta"]["actions"]
     assert delta["added"] == ["grp.actions.a-new-atom"]
@@ -244,3 +255,44 @@ def test_late_overlap_stops_a_claimed_disposition_without_erasing_the_owner(tmp_
     report = work("replay", str(path), "--unit", "G.actions.030")
     assert report["assigned"] == {"Ada": [GROUP]}
     assert report["work"][GROUP]["blocked_by"] == ["old"]
+
+
+def test_late_winner_preserves_the_displaced_checkpoint_without_adopting_it(tmp_path):
+    path = tmp_path / "events"
+    first = claim("ada-1", "Ada", CROSS, 2, 902, "sim.faithful")
+    winner = claim("ben-1", "Ben", CROSS, 2, 901, "sim.faithful")
+    stop = dict(type="checkpoint", id="stop", actor="Ada", at=4, claim="ada-1", key=CROSS,
+                remaining="Check both directions on page 523", revision="ca3c72a9", expires=8)
+    record(path, first)
+    record(path, stop)
+    report = record(path, winner)
+    assert report["assigned"] == {"Ben": [CROSS]}
+    assert report["conflicts"] == {"ada-1": "ben-1", "stop": "ben-1"}
+    assert report["displaced"] == {"ada-1": [first, stop]}
+    focused = work("replay", str(path), "--unit", "A.xVIII.1.24")
+    assert focused["work"][CROSS]["claim"] == winner
+    assert "checkpoints" not in focused["work"][CROSS]
+    for wrong in (dict(actor="Mallory"), dict(claim="imaginary"), dict(key=PROOF)):
+        fake = dict(stop, id="fake", **wrong)
+        result = run_tool("work.py", "record", str(path), json.dumps(fake))
+        assert result.returncode
+    assert work("replay", str(path), "--sources", "ABR") == report
+
+
+def test_displaced_split_keeps_child_work_out_of_the_winners_active_tasks(tmp_path):
+    path = tmp_path / "events"
+    first = claim("a", "Ada", ANSWER, 1, 202, "ring.exercise")
+    winner = claim("b", "Ben", ANSWER, 1, 201, "ring.exercise")
+    parts = [dict(demand="identity", route="direct", task="Derive the right identity"),
+             dict(demand="pairing", route="source", task="Check the pairing")]
+    split = dict(type="split", id="s", actor="Ada", at=2, claim="a", key=ANSWER, parts=parts)
+    child = claim("c", "Cy", "M037/R.x1.6/identity/direct", 3, 203, "ring.identity")
+    finish = dict(type="finish", id="done", actor="Cy", at=4, claim="c", key=child["key"],
+                  evidence="Simulation only")
+    for event in (first, split, child, finish, winner):
+        record(path, event)
+    focused = work("replay", str(path), "--unit", "R.x1.6")
+    assert focused["displaced"] == {"a": [first, split, child, finish]}
+    assert focused["conflicts"] == {"a": "b", "s": "b", "c": "b", "done": "b"}
+    assert list(focused["work"]) == [ANSWER]
+    assert focused["work"][ANSWER]["claim"] == winner

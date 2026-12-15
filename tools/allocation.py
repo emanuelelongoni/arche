@@ -96,14 +96,56 @@ def split(work, event):
     task.update(state="split", parts=children)
 
 
+def advance(work, event, blocked):
+    key, kind = event["key"], event["type"]
+    task = work[key]
+    if task["state"] != "claimed" or task["claim"]["id"] != event["claim"]:
+        raise ValueError(f"{key} needs a live matching claim")
+    if kind == "recover":
+        text(event, "checks")
+        last = task.get("checkpoints", [{}])[-1]
+        if (event["checkpoint"] != last.get("id") or last.get("claim") != event["claim"]
+                or event["at"] < last["expires"]):
+            raise ValueError("need the latest expired checkpoint for this claim")
+        if event["claims_inactive"] is not True or event["branch_inactive"] is not True:
+            raise ValueError("confirm both the claim and branch are inactive")
+        former = task.pop("claim")
+        task.setdefault("recoveries", []).append(dict(event, former_claim=former))
+        task["state"] = "open"
+        return
+    if task["claim"]["actor"] != event["actor"]:
+        raise ValueError(f"{key} belongs to another author")
+    if blocked and kind in ("finish", "split"):
+        raise ValueError(f"{key} blocked by {blocked}")
+    if kind == "checkpoint":
+        text(event, "remaining", "revision")
+        if type(event["expires"]) is not int or event["expires"] <= event["at"]:
+            raise ValueError("checkpoint expiry must be later than its timestamp")
+        task.setdefault("checkpoints", []).append(event)
+    elif kind == "split":
+        split(work, event)
+    elif kind == "finish":
+        text(event, "evidence")
+        task.update(state="finished", disposition=event)
+    else:
+        raise ValueError("unknown event type")
+
+
 def reconcile(units, events):
     work = initial_work(units)
     conflicts = {}
+    rejected = {}
+    displaced_children = {}
+    displaced = {}
     owners = {}
     holds = {}
 
-    def blockers(targets):
-        return [i for i, hold in holds.items() if not targets.isdisjoint(hold["ids"])]
+    # A rejected claim may be the only link between an inquiry and a held atom.
+    overlaps = {}
+
+    def blockers(key, targets):
+        known = overlaps.get(key, ())
+        return [i for i, hold in holds.items() if i in known or not targets.isdisjoint(hold["ids"])]
 
     for event in events:
         text(event, "type", "id", "actor")
@@ -126,60 +168,58 @@ def reconcile(units, events):
             holds.pop(event["hold"])
             continue
         key = event["key"]
+        # Validate a losing branch in isolation. Keep even its later splits and
+        # child claims available without taking IDs or credit from the winner.
+        if kind == "claim":
+            previous = displaced_children.get(key) if key not in work else None
+        else:
+            previous = event["claim"]
+        if previous in rejected:
+            losing, branch = rejected[previous]
+            root = losing["id"]
+            if kind == "claim":
+                if branch[key]["state"] != "open":
+                    raise ValueError(f"{key} already claimed in displaced history")
+                branch[key].update(state="claimed", claim=event)
+                rejected[event["id"]] = losing, branch
+            else:
+                advance(branch, event, [])
+                if kind == "split":
+                    for child in branch[key]["parts"]:
+                        displaced_children[child] = root
+            displaced.setdefault(root, [losing]).append(event)
+            conflicts[event["id"]] = conflicts[root]
+            continue
         task = work[key]
         if kind == "claim":
             targets = [key, *event["ids"], *task.get("ids", [])]
-            blocked = blockers(set(targets))
+            blocked = blockers(key, set(targets))
+            if blocked:
+                overlaps.setdefault(key, set()).update(blocked)
             winner = next((owners[i] for i in targets if i in owners), None)
             if blocked or winner:
                 conflicts[event["id"]] = blocked[0] if blocked else winner
+                branch = dict(task, state="claimed", claim=event, checkpoints=[], recoveries=[])
+                rejected[event["id"]] = event, {key: branch}
                 continue
             task.update(state="claimed", claim=event)
             for target in targets:
                 owners[target] = event["id"]
             continue
-        if task["state"] != "claimed" or task["claim"]["id"] != event["claim"]:
-            raise ValueError(f"{key} needs a live matching claim")
-        if kind == "recover":
-            text(event, "checks")
-            last = task.get("checkpoints", [{}])[-1]
-            if (event["checkpoint"] != last.get("id") or last.get("claim") != event["claim"]
-                    or event["at"] < last["expires"]):
-                raise ValueError("need the latest expired checkpoint for this claim")
-            if event["claims_inactive"] is not True or event["branch_inactive"] is not True:
-                raise ValueError("confirm both the claim and branch are inactive")
-            former = task.pop("claim")
-            task.setdefault("recoveries", []).append(dict(event, former_claim=former))
-            task["state"] = "open"
-            for target in {key, *former["ids"], *task.get("ids", [])}:
+        targets = {*task.get("claim", {}).get("ids", []), *task.get("ids", [])} - {key}
+        advance(work, event, blockers(key, targets | {key}))
+        if kind in ("split", "recover"):
+            for target in targets:
                 owners.pop(target)
-            continue
-        if task["claim"]["actor"] != event["actor"]:
-            raise ValueError(f"{key} belongs to another author")
-        blocked = blockers({key, *task["claim"]["ids"], *task.get("ids", [])})
-        if blocked and kind in ("finish", "split"):
-            raise ValueError(f"{key} blocked by {blocked}")
-        if kind == "checkpoint":
-            text(event, "remaining", "revision")
-            if type(event["expires"]) is not int or event["expires"] <= event["at"]:
-                raise ValueError("checkpoint expiry must be later than its timestamp")
-            task.setdefault("checkpoints", []).append(event)
-        elif kind == "split":
-            split(work, event)
-            for target in {*task["claim"]["ids"], *task.get("ids", [])} - {key}:
-                owners.pop(target)
-        elif kind == "finish":
-            text(event, "evidence")
-            task.update(state="finished", disposition=event)
-        else:
-            raise ValueError("unknown event type")
+            if kind == "recover":
+                owners.pop(key)
     for key, task in work.items():
         targets = {key, *task.get("ids", []), *task.get("claim", {}).get("ids", [])}
-        blocked = blockers(targets)
+        blocked = blockers(key, targets)
         if task["state"] == "open":
             blocked.extend(sorted({owners[i] for i in targets if i in owners}))
         if blocked:
             task.update(blocked_by=blocked)
             if task["state"] == "open":
                 task["state"] = "blocked"
-    return work, conflicts, holds
+    return work, conflicts, holds, displaced

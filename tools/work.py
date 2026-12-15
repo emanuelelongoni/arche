@@ -29,9 +29,9 @@ def replay(units, args, event=None):
             if unit[1:3] in (".x", ".p") and unit[0] not in args.sources:
                 raise ValueError(f"missing source {unit[0]}")
         insert(events, event)
-    tasks, conflicts, holds = reconcile(units, list(events.values()))
+    tasks, conflicts, holds, displaced = reconcile(units, list(events.values()))
     report = frontier(tasks, args)
-    report.update(conflicts=conflicts, holds=holds)
+    report.update(conflicts=conflicts, holds=holds, displaced=displaced)
     if event is not None:
         with tempfile.NamedTemporaryFile(mode="w", dir=args.journal.parent, delete=False) as out:
             for entry in events.values():

@@ -143,8 +143,9 @@ def group_delta(units, catalogue):
     for key, task in units.items():
         if task["kind"] == "return":
             pinned[key.split(".")[1]].update(task["ids"])
-    live = defaultdict(set)
-    for path in catalogue.glob("*/*.yaml"):
-        live[path.parent.name].add(path.stem)
-    return {c: dict(added=sorted(live[c] - pinned[c]), missing=sorted(pinned[c] - live[c]))
-            for c in pinned.keys() | live.keys() if pinned[c] != live[c]}
+    changes = {}
+    for cluster, baseline in pinned.items():
+        live = {path.stem for path in (catalogue / cluster).glob("*.yaml")}
+        if live != baseline:
+            changes[cluster] = dict(added=sorted(live - baseline), missing=sorted(baseline - live))
+    return changes

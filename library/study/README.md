@@ -8,6 +8,11 @@ Open the worked solution to read one of the actions as a functor. The [evidence 
 maps the proof steps and the changed law to the pinned Lean declarations and finite replay.
 The controls require JavaScript. The complete task, hints, worked traces and source links work without it.
 
+[Can the identity change sides?](unique-left-identity.html) gives you Roman III exercise 1.6 whole.
+Try the proof, then compare the printed answer with your own work. The
+[evidence guide](../evidence/unique-left-identity.md) traces the two printed labels
+and the arguments to check. The page works with or without JavaScript.
+
 ## Try both starts for orbit–stabiliser
 
 1. **Without coset equality**, keep *Walk me through cosets*. Try an answer, follow *Take a detour through cosets*, read why one element suffices, then return to the same question. Your attempt stays in the text box on this page.

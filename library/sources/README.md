@@ -33,6 +33,18 @@ The first report identifies the edition by SHA-256, the passage batch and the ex
 
 These are public reports. To resolve a private copy locally, set `PDF` to your file and add `--copy "$PDF"` to the first command. Only an exact byte match returns a private `locator`. It gives a one-based physical page and the heading’s distance from the top in points. A missing or changed copy exits 1 with the public fallback. Never transfer a locator to a new edition by label. Give the new edition a fresh identity and inspect the alignment separately.
 
+## When the answer has a different number
+
+Try [Roman III 1.6](../study/unique-left-identity.html) first. Then compare
+`python3 tools/source.py R.x1.6` and `python3 tools/source.py R.x1.6.answer`.
+Both resolve through the [same exercise map](R.x1.6.json). The supplied answer
+retains its own label. When labels differ, the catalogue requires an explicit
+`pairing` with the exercise key under `prompt` and a mathematical `reason`.
+Without it the answer remains unresolved and the map fails validation.
+A reviewer still needs to check the reason against the argument.
+Use `independent-solution` with an Archē origin for our own solution. Keep
+any repair of the supplied argument under `suggested-correction`.
+
 ## Reconcile independent imports
 
 The [heading](../../tests/fixtures/source/heading.json) and [reading](../../tests/fixtures/source/reading.json) are deliberately partial test inputs for the same exercise. The first carries the intact heading. The second uses separate labels for the prompt and reply, and identifies the split questions. Neither supplies evidence or changes the live catalogue.

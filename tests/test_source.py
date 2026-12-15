@@ -129,6 +129,7 @@ def test_follow_an_archived_group_label_and_its_live_successor():
         ]
         assert report["revision"] == "376511c977fee306c899b705f2258dd47a11c44e"
 
+
 def test_roman_tower_questions_have_separate_answer_and_independent_routes():
     for key, start, answer in [
         ("F.x11.18", [214, 214], 73.9),
@@ -146,3 +147,31 @@ def test_roman_tower_questions_have_separate_answer_and_independent_routes():
         solution = report["successors"]["solution"]
         assert report["atoms"][solution]["kind"] == "solution"
         assert trace(solution)["appearances"] == [route]
+
+
+def test_roman_iii_one_challenge_two_printed_labels_and_an_independent_solution():
+    task = "x.ring.unique-left-identity"
+    report = trace("R.x1.6")
+    assert report["passage"] == "R.p037-040"
+    assert report["assignment"] == "M037"
+    assert report["edition"]["sha256"] == "88fedae5ee9db96f74ed52d280ed35f6ed1c667918df2a357b4453b7e55b997f"
+    rows = report["occurrences"]
+    assert [(row["role"], row["label"], row["pdf"], row["printed"], row["y"])
+            for row in rows.values() if "pdf" in row] == [
+        ("prompt", "6", [37, 37], [26, 26], 191.3),
+        ("supplied-answer", "7", [37, 37], [26, 26], 215.3),
+    ]
+    assert rows["R.x1.6"]["parts"] == ["intact"]
+    assert report["successors"]["intact"] == task
+    answer = trace("R.x1.6.answer")
+    assert answer["occurrences"] == rows
+    assert rows["R.x1.6.answer"]["pairing"]["prompt"] == "R.x1.6"
+    for part in rows["R.x1.6.answer"]["parts"]:
+        atom = report["successors"][part]
+        assert report["atoms"][atom]["kind"] == "refuted-claim"
+        assert trace(atom)["appearances"] == ["R.x1.6.answer"]
+    assert trace(task)["appearances"] == ["R.x1.6"]
+    solution, = trace(task + ".solution")["appearances"]
+    assert rows[solution]["role"] == "independent-solution"
+    assert "pdf" not in rows[solution]
+    assert trace("R.x1.7", status=1)["error"] == "unknown-source"

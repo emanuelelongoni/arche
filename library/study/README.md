@@ -8,6 +8,11 @@ Open the worked solution to read one of the actions as a functor. The [evidence 
 maps the proof steps and the changed law to the pinned Lean declarations and finite replay.
 The controls require JavaScript. The complete task, hints, worked traces and source links work without it.
 
+[Can the identity change sides?](unique-left-identity.html) gives you Roman III exercise 1.6 whole.
+Try the proof, then compare the printed answer with your own work. The
+[evidence guide](../evidence/unique-left-identity.md) traces the two printed labels
+and the arguments to check. The page works with or without JavaScript.
+
 In [Can one dial replace two switches?](pair-codes.html), try a lighting cue,
 change a wire, then translate a script using the two projection equations.
 Choose the short route if you already know composition. Smith's challenge
@@ -35,7 +40,7 @@ Only the browser tests need Node.js and Playwright. From the repository root on 
 ```sh
 npm install --prefix build/study --no-save playwright@1.65.2
 build/study/node_modules/.bin/playwright install chromium
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/study.test.cjs tests/two-point-action.test.cjs tests/pair-codes.test.cjs tests/finite-towers.test.cjs
+NODE_PATH="$PWD/build/study/node_modules" node --test tests/study.test.cjs tests/two-point-action.test.cjs tests/pair-codes.test.cjs tests/unique-left-identity.test.cjs tests/finite-towers.test.cjs
 ```
 
 The tests use the same local HTML as the reader. They cover keyboard focus on return, a narrow viewport, a search before disclosure, progressive help, both routes and the downloadable draft proof. For the independent catalogue, frozen graph and formal checks run
@@ -52,6 +57,7 @@ lake env lean ../tests/orbit_stabiliser.lean
 lake env lean ../tests/two_point_action.lean
 lake env lean ../tests/pair_codes.lean
 lake env lean ../tests/finite_towers.lean
+lake env lean ../tests/unique_left_identity.lean
 ```
 
 ## Mathematical scope

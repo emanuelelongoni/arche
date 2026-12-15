@@ -172,3 +172,20 @@ def test_independent_solution_has_an_origin_and_no_printed_locator(with_source):
     source.write_text(json.dumps(data))
     with pytest.raises(ValueError, match="F.x11.19"):
         validate_atoms.check()
+
+
+def test_changed_answer_label_needs_an_explicit_pairing(with_source):
+    source = validate_atoms.LIB / "sources/F.x11.19.json"
+    data = json.loads(source.read_text())
+    answer = data["occurrences"]["F.x11.19.answer"]
+    answer["label"] = "20"
+    source.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="unresolved answer"):
+        validate_atoms.check()
+    answer["pairing"] = {"prompt": "F.x11.19", "reason": "Both discuss exhaustion by a directed family."}
+    source.write_text(json.dumps(data))
+    validate_atoms.check()
+    answer["pairing"]["prompt"] = "F.x11.20"
+    source.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="unresolved answer"):
+        validate_atoms.check()

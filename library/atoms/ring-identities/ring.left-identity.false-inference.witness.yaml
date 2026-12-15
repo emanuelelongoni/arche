@@ -1,0 +1,31 @@
+id: ring.left-identity.false-inference.witness
+kind: witness
+cluster: ring-identities
+status: draft
+refutes: ring.left-identity.false-inference
+body: |-
+  **Make the earlier step succeed.** In the ring of residues modulo two,
+  1 is a left identity and any left identity u satisfies u = u·1 = 1.
+  Take e = 1 and b = 0. Then be − b − e = −1 = 1, so the proposed element
+  really does fix every a on the left. Yet be = 0 ≠ 1 = e.
+steps:
+- id: uniqueness
+  output: Modulo two, 1 fixes everything on the left and any left identity fixes 1.
+- id: premise
+  after: [uniqueness]
+  output: At b = 0 the proposed element equals e and fixes every a on the left.
+- id: failure
+  after: [premise]
+  output: The product be is zero and differs from e.
+requires:
+- atom: ring.one-sided-identity
+  capability: apply
+  reason: Use the left law at 1 to establish uniqueness modulo two before checking the premise.
+source:
+  path: library/sources/R.x1.6.json
+  part: parity
+references: [arche.ring.blue-seven, grp.foundations.identity-and-inverse-unique-left-identity]
+lean:
+  declaration: Arche.LeftIdentity.parityTest
+  path: lean/Arche/Lessons/Rings/LeftIdentity.lean
+  scope: Unique left identity, true premise, proposed left law and false conclusion modulo two.

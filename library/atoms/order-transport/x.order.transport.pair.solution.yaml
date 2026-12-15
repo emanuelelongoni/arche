@@ -1,0 +1,33 @@
+id: x.order.transport.pair.solution
+kind: solution
+cluster: order-transport
+status: draft
+body: Send both inequalities into Q to make f(a ∨ b) an upper bound. Any upper bound is f(t) by
+  surjectivity. Reflect both comparisons to get a, b ≤ t, so a ∨ b ≤ t. Send this forward to establish
+  leastness. For the meet, send a ∧ b ≤ a, b forward. Write any lower bound as f(s), reflect to
+  get s ≤ a, b, and send s ≤ a ∧ b forward. Antisymmetry identifies the two extrema.
+source:
+  path: library/sources/L.xB.9.json
+  part: solution
+references:
+- arche.transport.L.bounds
+- arche.transport.R.bounds
+- arche.transport.F.bounds
+- grp.order.isomorphism-invariants.proof-transport-the-defining-property
+solves: x.order.transport.pair
+requires:
+- atom: grp.order.lattice
+  capability: state
+  reason: Read binary joins as least upper bounds and meets as greatest lower bounds.
+- atom: order.transport.test
+  capability: apply
+  reason: Move each comparison forward, lift every rival by surjectivity, then reflect its two inequalities.
+steps:
+- id: join
+  output: The image of the join is the least upper bound.
+- id: meet
+  output: The image of the meet is the greatest lower bound.
+lean:
+  path: lean/Arche/Lessons/OrderTransport.lean
+  declaration: Arche.OrderTransport.pair
+  scope: Both binary identities by testing arbitrary rivals.

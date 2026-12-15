@@ -1,0 +1,30 @@
+id: order.transport.embedding.proof
+kind: proof
+cluster: order-transport
+status: draft
+body: Suppose f is onto. Equal images compare in both directions. Reflect both inequalities and
+  apply antisymmetry to recover equal inputs. Thus f is injective too. Conversely a bijection is
+  onto by definition.
+source:
+  path: library/sources/L.xB.9.json
+  part: embedding-proof
+references:
+- arche.transport.agreement
+- grp.order.order-isomorphism.proof-embedding-is-injective
+proves: order.transport.embedding
+requires:
+- atom: grp.order.poset
+  capability: state
+  reason: Read the order and use antisymmetry to recover equality from two comparisons.
+- atom: order.transport.test
+  capability: apply
+  reason: Reflect both inequalities at the equal images.
+steps:
+- id: reflect
+  output: Equality of the inputs gives injectivity.
+- id: converse
+  output: The reverse implication uses the surjective component of bijectivity.
+lean:
+  path: lean/Arche/Lessons/OrderTransport.lean
+  declaration: Arche.OrderTransport.embedding
+  scope: Both directions in arbitrary posets.

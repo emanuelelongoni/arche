@@ -1,0 +1,25 @@
+id: x.order.transport.quotient.solution
+kind: solution
+cluster: order-transport
+status: draft
+body: Use the correspondence theorem in the direction H ↦ π(H), from the interval above N to the
+  subgroups of G/N. This is an order isomorphism. The pair result carries join to join and meet
+  to meet, both calculated in their indicated lattices.
+source:
+  path: library/sources/L.xB.9.json
+  part: interval
+references:
+- arche.transport.interval
+- grp.order.correspondence-lattice-isomorphism.proof-an-order-isomorphism-keeps-all-bounds
+solves: x.order.transport.quotient
+requires:
+- atom: x.order.transport.pair.solution
+  capability: apply
+  reason: Use both binary identities in the interval.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Supply the order isomorphism with inverse preimage.
+lean:
+  path: lean/Arche/Lessons/OrderTransport.lean
+  declaration: Arche.OrderTransport.quotient
+  scope: Binary interval operations via the inverse of comapMk’OrderIso.

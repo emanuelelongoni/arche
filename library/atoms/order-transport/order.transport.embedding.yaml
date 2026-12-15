@@ -1,0 +1,15 @@
+id: order.transport.embedding
+kind: statement
+cluster: order-transport
+status: draft
+body: For a function between posets with x ≤ y iff f(x) ≤ f(y), being onto is equivalent to being
+  bijective.
+source:
+  path: library/sources/L.xB.9.json
+  part: embedding
+references:
+- arche.transport.agreement
+requires:
+- atom: order.transport.test
+  capability: state
+  reason: Retain the two directions of comparison.

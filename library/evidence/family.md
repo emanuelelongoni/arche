@@ -15,8 +15,10 @@ can compare where the compact set came from.
 * [Sensor](../study/family.html#diagonal). Read a function as a list
   with one coordinate for each position. The
   [subspace test](../atoms/top-limits/top.limits.quoted-subspace.yaml)
-  passes to the ambient product. The arbitrary product criterion
-  tests its coordinates. Hint 1 asks how the fixed slices differ
+  passes to the ambient product. The
+  [indexed product criterion](../atoms/frobenius/fld.frobenius.indexed-product.yaml)
+  tests its coordinates, one for each x in X. Only the topology
+  result from the Frobenius reading is needed here. Hint 1 asks how the fixed slices differ
   from the diagonal. Hint 2 supplies a formula and requires real
   arithmetic. At the two slices use division away from zero. At the
   diagonal use the [neighbourhood criterion](../atoms/top-family/top.family.at-point.yaml),

@@ -138,6 +138,7 @@ test('direct access protects both solutions and gives a public route to the exac
   const { readFile } = await import('node:fs/promises')
   for (const [label, expected] of [
     ['Rectangle proof', /top\.family\.shrink/],
+    ['Indexed product test', /fld\.frobenius\.indexed-product/],
     ['Continuity at a point', /ContinuousAt\.prodMk/],
     ['Pointwise failure', /top\.family\.pointwise\.witness/],
     ['Lean source', /theorem rectangle/],

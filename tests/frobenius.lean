@@ -1,4 +1,5 @@
 import Arche
+
 noncomputable section
 
 open Arche.Residues Arche.FiniteTowers Arche.Frobenius
@@ -26,6 +27,9 @@ example (σ : Gal(Ω/F)) (V : Set Gal(Ω/F)) : V ∈ 𝓝 σ ↔
 example (σ : Gal((U F Ω)/F)) (V : Set Gal((U F Ω)/F)) : V ∈ 𝓝 σ ↔
     ∃ i : ℕ, ∀ τ : Gal((U F Ω)/F), (∀ x ∈ K F (U F Ω) (2^i), τ x = σ x) → τ ∈ V :=
   (binary F Ω).krull σ V
+
+example (σ : Gal(Ω/F)) (V : Set Gal(Ω/F)) (h : V ∈ 𝓝 σ) :
+    ∃ n : ℕ, phi F Ω ^ n ∈ V := (full F Ω).imitate σ V h
 
 example : Dense (Subgroup.zpowers (phi F Ω) : Set Gal(Ω/F)) ∧
     ∃ σ : Gal(Ω/F), σ ∉ Subgroup.zpowers (phi F Ω) :=
@@ -56,6 +60,10 @@ example (σ τ : Gal(Ω/F)) :
     σ = τ ↔ ∀ n : ℕ, 0 < n → ∀ x ∈ K F Ω n.factorial, σ x = τ x :=
   factorialTest F Ω σ τ
 
+example :
+    (∀ x ∈ K F Ω 2, phi F Ω x = (phi F Ω ^ 3) x) ∧
+    ¬ (∀ x ∈ K F Ω 4, phi F Ω x = (phi F Ω ^ 3) x) :=
+  twoTests F Ω
 
 example : ∃ τ : Gal(Ω/F), (∀ x ∈ U F Ω, (τ ^ 3) x = phi F Ω x) ∧
     ¬ ∀ x ∈ K F Ω 3, (τ ^ 3) x = phi F Ω x := witness F Ω
@@ -73,7 +81,8 @@ run_cmd do
       (``Tower.krull, [``krullTopology_mem_nhds_one_iff, ``Tower.finiteTest]),
       (``Tower.continuous_record, [``Tower.krull, ``Tower.sameStage]),
       (``Tower.continuous_glue, [``Tower.krull, ``Tower.record_glue, ``Tower.sameStage]),
-      (``Tower.dense, [``Tower.krull, ``Tower.readAt]),
+      (``Tower.imitate, [``Tower.krull, ``Tower.readAt]),
+      (``Tower.dense, [``Tower.imitate]),
       (``square, [``inStage, ``Tower.atStage]),
       (``onto, [``IsAlgClosed.surjective_domRestrict_of_isAlgebraic, ``square]),
       (``factorialTest, [``Arche.CofinalStages.fieldReturn]),

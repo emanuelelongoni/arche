@@ -32,7 +32,7 @@ basic topology for the last part. Each detour opens a new tab.</p>
 Which exponents would work if you could throw away blocks of four?</p>
 </div></details>
 <details><summary>Hint 2 · Where might the cube fail?</summary><div>
-<p>On a field K(d) every F-automorphism is a power of φ, with period d.
+<p>On K(d), φ has period d and every F-automorphism is a power of φ.
 Try K(3). Is that field available in both unions? What will you need
 to check before using a different exponent at each stage?</p>
 <a href="finite-towers.html#attempt" target="_blank" rel="noopener">Investigate the missing cubic</a>
@@ -55,7 +55,8 @@ case any two stages fit in one. This is what <em>directed</em> means here.</p>
 <p class="short">Use K(d) ⊆ K(e) exactly for d ∣ e. Both lists are directed
 by divisibility.</p>
 <p>We use the finite field theorem. On K(d), φ has order d and generates
-the F-automorphism group. A handy description of K(d) inside Ω is the set
+the F-automorphism group. We also use the fact that φ is an
+automorphism on every algebraic extension of F. A handy description of K(d) inside Ω is the set
 of solutions of x<sup>q<sup>d</sup></sup> = x.</p>
 <p><a href="residues.html#all" target="_blank" rel="noopener">Recall compatible residues</a> ·
 <a href="cofinal-stages.html" target="_blank" rel="noopener">Try changing the list of stages</a></p>
@@ -69,6 +70,10 @@ does too. So it acts on K(d) as a power of φ.</p>
 field exactly when they agree modulo d, by the order d. Record
 one class a(d) in ℤ/dℤ. If d divides e, the instruction at e must give
 the same images on K(d). So <strong>a(e) reduces to a(d)</strong>.</p>
+<p>For example, one turn and three turns give identical images on
+K(2), since 1 and 3 agree modulo 2. On K(4) they give different
+maps, since 1 and 3 differ modulo 4. A report of 1 at degree two
+therefore allows either of these choices at degree four.</p>
 <h3>Run the instructions</h3>
 <p>Now start with any family obeying that rule. Find a stage K(d)
 containing x, pick a nonnegative representative n of a(d) and send x
@@ -151,8 +156,8 @@ additive group of the <strong>2-adic integers</strong> ℤ₂, using powers
 of two, including the forced zero class modulo one. Here 2 comes from
 the degrees. The field characteristic can be different.</p>
 <h3>Try to divide one turn by three</h3>
-<p>One turn has class 1 everywhere. Composing three times adds
-a(d) to itself three times. So the test at d is
+<p>One turn has class 1 everywhere. The report for a cube is
+a(d) + a(d) + a(d). So the test at d is
 <strong>3a(d) = 1 in ℤ/dℤ</strong>. At d = 3 it fails outright.
 There is no cube root on Ω.</p>
 <p>At d = 2<sup>r</sup> the class of 3 is a unit by coprimality.
@@ -165,7 +170,8 @@ unique cube root on U.</p>
 <p>An integral power φ<sup>k</sup> has class k everywhere by the
 group law, including for negative k. If it gave our root,
 <strong>3k − 1</strong> would be divisible by every power of two.
-This integer is nonzero, and choosing a power of two greater than its
+Three divides 3k but cannot divide 1. So 3k − 1 is nonzero.
+Choosing a power of two greater than its
 absolute value gives a contradiction. So the dense subgroup on U
 is proper.</p>
 <h3>Return to Ω</h3>
@@ -180,14 +186,16 @@ extension into itself over its base is onto. So every binary family
 lifts to a full one. In particular lift the root to τ. It cannot be
 an integral power either, since its selected coordinates would
 then give that same integer on U. This proves properness on Ω.</p>
-<p>Something quite striking has happened. The maps τ³ and φ agree
-on every doubling stage and disagree on K(3). Thus restriction loses
+<p>The maps τ³ and φ agree on every doubling stage. On K(3)
+the cube has report 0 while φ has report 1. Thus restriction loses
 information. The two groups can even be distinguished abstractly.
 Tripling is onto for the binary families by the same multiplication by
-the inverse of 3 at each stage. On the full families it misses 1.</p>
+the inverse of 3 at each stage. On the full families it misses 1. An isomorphism would allow us to send
+φ across, solve the cube equation and bring a solution back.</p>
 <h3>Would factorials do better?</h3>
 <p>Yes. Regard the restrictions of two automorphisms as functions
-from each K(d) to the common target Ω. They agree with inclusion,
+from each K(d) to the common target Ω. Following an inclusion and then applying
+the map gives exactly the original restriction,
 so each system is a cocone. The change-of-stages theorem says a
 cocone on the positive factorial degrees has a unique extension to
 all degrees, since d divides d! and any two factorials divide the one

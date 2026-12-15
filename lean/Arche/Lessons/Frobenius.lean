@@ -249,13 +249,18 @@ def homeomorphism : Limit s ≃ₜ Gal(E/F) where
   continuous_invFun := T.continuous_record
 
 include T in
+theorem imitate (σ : Gal(E/F)) (V : Set Gal(E/F)) (hV : V ∈ 𝓝 σ) :
+    ∃ n : ℕ, phi F E ^ n ∈ V := by
+  obtain ⟨i, hi⟩ := (T.krull σ V).mp hV
+  exact ⟨T.exponent σ i, hi _ fun _ hx => (T.readAt σ i hx).symm⟩
+
+include T in
 theorem dense : Dense (Subgroup.zpowers (phi F E) : Set Gal(E/F)) := by
   intro σ
   apply mem_closure_iff_nhds.mpr
   intro V hV
-  obtain ⟨i, hi⟩ := (T.krull σ V).mp hV
-  exact ⟨phi F E ^ T.exponent σ i, hi _ fun _ hx => (T.readAt σ i hx).symm,
-    Subgroup.npow_mem_zpowers _ _⟩
+  obtain ⟨n, hn⟩ := T.imitate σ V hV
+  exact ⟨_, hn, Subgroup.npow_mem_zpowers _ _⟩
 
 include T in
 theorem fixedField (i : I) (hi : s.d i = 1) (x : E) :
@@ -533,6 +538,17 @@ theorem distinguish : ¬ Nonempty (Gal(Ω/F) ≃* Gal((U F Ω)/F)) := by
     change T.record (τ ^ 3) = T.record σ
     rw [T.triple, show τ = T.glue (third * T.record σ) from rfl, T.record_glue, ← mul_assoc, solves, one_mul]
   exact noRoot F Ω (e.symm τ) (by rw [← map_pow, h]; exact e.symm_apply_apply _)
+
+theorem twoTests :
+    (∀ x ∈ K F Ω 2, phi F Ω x = (phi F Ω ^ 3) x) ∧
+    ¬ (∀ x ∈ K F Ω 4, phi F Ω x = (phi F Ω ^ 3) x) := by
+  have test (d : ℕ) (hd : 0 < d) :
+      (∀ x ∈ K F Ω d, phi F Ω x = (phi F Ω ^ 3) x) ↔ 1 % d = 3 % d := by
+    have e := ((full F Ω).powerTest ⟨d,hd⟩ 1 3).trans (ZMod.natCast_eq_natCast_iff' _ _ _)
+    rw [pow_one] at e
+    exact e
+  rw [test 2 (by decide), test 4 (by decide)]
+  decide
 
 theorem practice :
     let agree := fun (d : ℕ) (σ τ : Gal(Ω/F)) => ∀ x ∈ K F Ω d, σ x = τ x

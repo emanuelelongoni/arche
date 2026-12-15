@@ -42,6 +42,7 @@ test('a prediction about a cube survives hints and the missing cubic detour', as
 test('the two inverse assignments come with their formal construction', async t => {
   const page = await openQuestion(t)
   await page.getByText(/assemble.*automorphism/i).press('Enter')
+  assert.match(await read(page), /K\(2\).*K\(4\)/s)
   assert.match(await read(page), /common stage/i)
   assert.match(await read(page), /negative|negat(e|ing)/i)
   assert.match(await read(page), /composition/i)

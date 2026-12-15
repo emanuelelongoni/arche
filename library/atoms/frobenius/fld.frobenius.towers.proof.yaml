@@ -1,0 +1,59 @@
+id: fld.frobenius.towers.proof
+kind: proof
+cluster: frobenius
+status: draft
+body: On the full list, product degrees give common stages. Every element of Ω is in a finite
+  simple extension, hence in one of these fields. On the doubling list take the larger index
+  to combine two stages. The union is a field but misses a generator of K(3). At every listed
+  degree the solutions of the power equation inside the union are the very same elements as
+  in Ω because all the roots already belong to the union. Hence the finite degrees are unchanged.
+  Apply the group comparison and continuity theorem. The reductions are precisely the all-moduli
+  and power-of-two systems respectively.
+source:
+  path: library/study/frobenius.html
+references: []
+proves: fld.frobenius.towers
+requires:
+- atom: fld.finite.locate
+  capability: apply
+  reason: Place any element of the closure in a finite stage.
+- atom: fld.finite.union-field
+  capability: apply
+  reason: Build U as the literal directed union.
+- atom: fld.finite.directed-exhaustion.witness
+  capability: apply
+  reason: Retain a cubic generator outside U.
+- atom: fld.finite.fixed-field
+  capability: apply
+  reason: Identify the stages via the same power equation after passage to U.
+- atom: fld.frobenius.group
+  capability: apply
+  reason: Assemble automorphisms on the two fields.
+- atom: fld.frobenius.continuity
+  capability: apply
+  reason: Apply continuity in both directions.
+- atom: ring.residues.full
+  capability: apply
+  reason: Use the all-moduli limit and product refinements.
+- atom: ring.residues.tower
+  capability: apply
+  reason: Use the power system at p = 2 including index zero.
+steps:
+- id: full
+  output: Every element of Ω is in a listed field.
+- id: doubling
+  output: The doubling union is a field missing a cubic generator.
+- id: identify
+  output: The same equations identify each listed stage inside its union.
+  after:
+  - full
+  - doubling
+- id: compare
+  output: Apply both comparison results to the two residue diagrams.
+  after:
+  - identify
+lean:
+  declaration: Arche.Frobenius.binary
+  path: lean/Arche/Lessons/Frobenius.lean
+  scope: full and binary instantiate Tower and hence comparison and homeomorphism. FiniteTowers.missingCubic
+    proves properness. The public import checks both actual residue types.

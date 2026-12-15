@@ -1,0 +1,70 @@
+id: fld.frobenius.group.proof
+kind: proof
+cluster: frobenius
+status: draft
+body: Ask what an automorphism must do on a whole stage. It and its inverse preserve the roots
+  of x^(q^d) = x. It therefore restricts to a power of φ. Two powers agree there exactly when
+  their exponents agree modulo d. Restricting the same map at a larger stage proves compatibility.
+  Conversely, act on x using a representative at any stage containing x. The order test removes
+  dependence on the representative. At a second stage containing x, both prescriptions are restrictions
+  of one at a common stage. A common stage for x and y also contains their sum and product,
+  so the resulting map preserves both operations. All powers fix F. Each image stays in the
+  same stage, so composition adds the classes. Zero acts identically and the negative family
+  supplies the inverse. Reading back gives each prescribed class by the order test. Reassembling
+  the reports of a given map gives that map on each element by coverage.
+source:
+  path: library/study/frobenius.html
+references: []
+proves: fld.frobenius.group
+requires:
+- atom: fld.finite.union-field
+  capability: apply
+  reason: Use closure of the directed union for the domain of the assembled map.
+- atom: fld.finite.fixed-field
+  capability: apply
+  reason: Identify the stages by the power equation and carry their sizes and degrees into E.
+- atom: fld.finite.inclusion
+  capability: apply
+  reason: Use divisibility to compare both choices at one larger stage.
+- atom: fld.frobenius.finite
+  capability: apply
+  reason: Read a power at every stage and identify the period.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Use the finite-order clause to compare exponents by congruence.
+- atom: ring.residues.cone.proof
+  capability: apply
+  reason: Use the subring step for the indicated reductions to add and negate compatible tuples.
+steps:
+- id: restrict
+  output: Every stage is preserved and has a unique exponent class.
+- id: reduce
+  output: Restriction compares reports by reduction.
+  after:
+  - restrict
+- id: choose
+  output: Common stages make the pointwise assignment independent of choices.
+  after:
+  - reduce
+- id: operate
+  output: A common stage suffices for both field operations.
+  after:
+  - choose
+- id: compose
+  output: The image stays in the stage, so addition models composition.
+  after:
+  - choose
+- id: inverse
+  output: Negation reverses the action on both sides.
+  after:
+  - compose
+- id: recover
+  output: Both returns follow from uniqueness and coverage.
+  after:
+  - inverse
+  - operate
+lean:
+  declaration: Arche.Frobenius.Tower.comparison
+  path: lean/Arche/Lessons/Frobenius.lean
+  scope: Multiplicative tags the additive group. The maps are glue and record. ofUnion supplies
+    the stage hypotheses for an actual union.

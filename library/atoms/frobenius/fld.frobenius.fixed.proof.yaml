@@ -1,0 +1,28 @@
+id: fld.frobenius.fixed.proof
+kind: proof
+cluster: frobenius
+status: draft
+body: It suffices to test a single member. A common fixed point is fixed by φ itself, so satisfies
+  xᑫ = x. Hence it lies in K(1), the base by degree one. Conversely every F-automorphism fixes
+  all scalars.
+source:
+  path: library/study/frobenius.html
+references: []
+proves: fld.frobenius.fixed
+requires:
+- atom: fld.finite.fixed-field
+  capability: apply
+  reason: Identify the roots and the degree of the first stage.
+- atom: fld.frobenius.context
+  capability: apply
+  reason: Use that each automorphism is over F and that φ lies in each group.
+steps:
+- id: necessary
+  output: The power equation forces membership in K(1).
+- id: sufficient
+  output: Both groups fix all scalars.
+lean:
+  declaration: Arche.Frobenius.Tower.fixedField
+  path: lean/Arche/Lessons/Frobenius.lean
+  scope: Both equivalences with membership in the range of the scalar map, for every element,
+    with degree one present.

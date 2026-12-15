@@ -1,0 +1,20 @@
+id: fld.frobenius.towers
+kind: statement
+cluster: frobenius
+status: draft
+body: Taking every positive degree gives Ω and its automorphism group corresponds to the additive
+  profinite integers ℤ̂. Taking degrees 2ʳ for r ≥ 0 gives a proper subfield U and its automorphism
+  group corresponds to the additive 2-adic integers ℤ₂. Both correspondences are homeomorphisms.
+source:
+  path: library/study/frobenius.html
+references: []
+requires:
+- atom: fld.frobenius.context
+  capability: read
+  reason: Work with the given degrees inside one closure.
+- atom: ring.residues.all
+  capability: read
+  reason: Read the all-moduli target.
+- atom: ring.residues.tower
+  capability: read
+  reason: Read the doubling target with the blank entry.

@@ -1,0 +1,18 @@
+id: fld.frobenius.extend
+kind: statement
+cluster: frobenius
+status: draft
+body: For an algebraic tower Ω/U/F with Ω algebraically closed, every F-embedding of U into
+  Ω extends to an F-embedding of Ω into itself. An F-embedding of an algebraic extension of
+  F into itself is surjective.
+source:
+  path: library/study/frobenius.html
+references: []
+requires:
+- atom: fld.finite.context
+  capability: read
+  reason: Read Ω as the chosen algebraic closure, and view U as an intermediate field.
+annotations:
+  quoted:
+  - Use IsAlgClosed.surjective_domRestrict_of_isAlgebraic and Algebra.IsAlgebraic.algEquivEquivAlgHom
+    in the pinned Mathlib.

@@ -1,0 +1,47 @@
+id: fld.frobenius.cube.proof
+kind: proof
+cluster: frobenius
+status: draft
+body: Divide one turn by three. The report of φ is 1 everywhere. A cube has three times the
+  report, by the composition law. At degree 3 no class solves 3a = 1. At every power of two
+  including one, 3 is invertible by coprimality. Each equation has a unique answer. A higher
+  answer reduces to an answer below because reduction preserves multiplication and one. Uniqueness
+  forces agreement. The assembled family gives a cube root and any other root would have those
+  same entries.
+source:
+  path: library/study/frobenius.html
+references: []
+proves: fld.frobenius.cube
+requires:
+- atom: fld.frobenius.towers
+  capability: apply
+  reason: Use the two actual diagrams and recover a map from a specified tuple.
+- atom: fld.frobenius.group.proof
+  capability: apply
+  reason: Translate composition to coordinatewise addition and compare reports.
+- atom: ring.residues.quotient
+  capability: apply
+  reason: Reduce a multiplicative inverse using the ring map.
+- atom: fld.frobenius.unit
+  capability: apply
+  reason: Invert 3 modulo every power of two by coprimality.
+steps:
+- id: equation
+  output: The cube condition is 3a = 1 in every residue group.
+- id: fail
+  output: At degree 3 no solution exists.
+  after:
+  - equation
+- id: solve
+  output: Each power of two admits a unique answer.
+  after:
+  - equation
+- id: assemble
+  output: Uniqueness after reduction allows exactly one assembled root.
+  after:
+  - solve
+lean:
+  declaration: Arche.Frobenius.root
+  path: lean/Arche/Lessons/Frobenius.lean
+  scope: noRoot at degree 3. Tower.cube, divideThree, third, third_eq and root prove existence
+    and uniqueness on U.

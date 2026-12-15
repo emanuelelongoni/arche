@@ -44,3 +44,17 @@ requires:
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: Replace the stabiliser order by the group order divided by the orbit size.
+steps:
+- id: rows
+  output: Each row g has |Fix(g)| pairs.
+- id: columns
+  output: Each column x has |Gₓ| pairs.
+- id: columnSize
+  output: Divide the finite orbit–stabiliser equation by the positive orbit size.
+- id: fixingPairs
+  after: [rows, columns, columnSize]
+  output: Keep both counts and factor the group order out of the sum of column sizes.
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitCounting.lean
+  declaration: Arche.OrbitCounting.fixingPairs
+  scope: All three counts for a finite group acting on a finite set. The reciprocal sum is rational.

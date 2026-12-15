@@ -38,3 +38,16 @@ requires:
 - atom: grp.actions.orbits-partition
   capability: apply
   reason: Sum once over each orbit by giving its members reciprocal orbit-size weights.
+steps:
+- id: orbitWeight
+  output: Each orbit of m points contributes m copies of 1/m.
+- id: totalWeight
+  after: [orbitWeight]
+  output: Sum over the disjoint union of the orbits to obtain N.
+- id: countFirst
+  after: [totalWeight]
+  output: Compare the row and reciprocal counts of F and divide by the positive group order.
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitCounting.lean
+  declaration: Arche.OrbitCounting.countFirst
+  scope: The finite average in ℚ via fixing pairs and reciprocal weights. Excludes comments on infinite actions.

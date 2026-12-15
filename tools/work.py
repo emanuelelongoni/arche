@@ -26,7 +26,7 @@ def replay(units, args, event=None):
             if not isinstance(event["key"], str):
                 raise ValueError("invalid work key")
             unit = event["key"].split("/")[1]
-            if unit[1:3] in (".x", ".p") and unit[0] not in args.sources:
+            if units[unit]["kind"] in ("passage", "exercise") and unit[0] not in args.sources:
                 raise ValueError(f"missing source {unit[0]}")
         insert(events, event)
     tasks, conflicts, holds, displaced, displaced_builds = reconcile(units, list(events.values()))
@@ -50,9 +50,12 @@ def main():
     listing.add_argument("--compare", type=Path, help="compare a full edition census (JSON)")
     listing.add_argument("--catalogue", type=Path, default=ROOT / "library/atoms",
                          help="compare another checkout's library/atoms directory")
-    for name in ("replay", "record"):
-        sub = commands.add_parser(name, help="show the frontier" if name == "replay"
-                                  else "atomically record one JSON event and show the frontier")
+    for name, help_text in (
+        ("replay", "show the frontier"),
+        ("record", "atomically record one JSON event and show the frontier"),
+        ("programme", "audit continuing work across the whole commission"),
+    ):
+        sub = commands.add_parser(name, help=help_text)
         if name == "record":
             sub.add_argument("journal", type=Path)
             sub.add_argument("event")
@@ -64,7 +67,16 @@ def main():
         sub.add_argument("--actor", help="exclude reviews this actor cannot undertake independently")
         sub.add_argument("--limit", default=5, type=int)
         sub.add_argument("--unit", action="append", default=[], help="focus on this unit (repeatable)")
-        sub.add_argument("--all", action="store_true", help="include every state")
+        if name == "programme":
+            sub.add_argument("--compare", type=Path, help="check an independent physical page and heading census")
+            sub.add_argument("--summary", action="store_true", help="show totals and offers without the full ledger")
+            sub.add_argument("--miniature", type=Path, help="also replay an isolated gluing verdict simulation")
+            sub.add_argument("--assume-openings-closed", action="store_true",
+                             help="simulate closure of all opening issues")
+            sub.add_argument("--require-complete", action="store_true",
+                             help="exit 1 after reporting unfinished work")
+        else:
+            sub.add_argument("--all", action="store_true", help="include every state")
     rehearsal = commands.add_parser("rehearse", help="combine two gluing lessons in a disposable copy")
     rehearsal.add_argument("journal", type=Path, nargs="?",
                            default=ROOT / "tests/fixtures/work/merge-simulation.jsonl")
@@ -89,6 +101,14 @@ def main():
             units = selection(report, args)
             focus = argparse.Namespace(**vars(args), unit=list(units), all=True, limit=5)
             report = coverage_report(report, units, replay(report["units"], focus), args)
+        elif args.command == "programme":
+            from work_programme import programme
+            whole = argparse.Namespace(**dict(vars(args), unit=[], all=True))
+            report = programme(report, replay(report["units"], whole), args)
+            if args.miniature:
+                from work_programme import miniature
+                whole.journal = args.miniature
+                report["miniature"] = miniature(whole, replay)
         elif args.command == "replay":
             report = replay(report["units"], args)
         elif args.command == "record":
@@ -106,6 +126,8 @@ def main():
             if not args.all:
                 del report["units"]
         print(json.dumps(report, ensure_ascii=False, sort_keys=True))
+        if args.command == "programme" and args.require_complete and not report["complete"]:
+            raise SystemExit(1)
     except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
         parser.error(str(error))
 

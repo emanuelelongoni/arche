@@ -20,6 +20,13 @@ The first command rebuilds the 4,133 original units. Add `--all` for their keys 
 
 Omit a source code to leave that edition visible as `missing-source`. No source access is assumed. The stable key is assignment/unit/demand/route. Each initial survey names its first demand or the scope to inspect. Split a large survey before undertaking a proof. Use repeated `--unit` flags for a focused list, or `--all` for every state. The first four examples take priority, then open keys sort lexically. Set `--limit` to the number of offers needed.
 
+## Check the whole commission
+
+Run `python3 tools/work.py programme --summary` for the six editions,
+group returns, inquiries and named residuals. The [completion guide](programme.md)
+shows how to test the result after every opening ticket closes, resume a
+stopped build and withdraw a proof witness from a closed miniature inquiry.
+
 ## Find the missing proof
 
 After trying the [finite tower problem](../library/study/finite-towers.html),

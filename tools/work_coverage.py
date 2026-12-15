@@ -176,7 +176,7 @@ def blueprints(clusters):
     return report
 
 
-def edition_rows(inventory, units, rows, result, args):
+def edition_rows(inventory, units, rows, result, args, inspect):
     expected = set()
     atoms = {}
     edition = inventory["editions"][args.edition]
@@ -238,6 +238,8 @@ def edition_rows(inventory, units, rows, result, args):
             row = rows[passage]
             if passage == args.focus:
                 result.setdefault("detail", {}).setdefault(group, {})[unit] = detail
+        if inspect:
+            inspect(row, record, detail, atoms, result["formal"]["checks"], result["review"]["readings"])
         for key, part in detail["parts"].items():
             label = key if numbered else f"{unit}/{key}"
             row.setdefault("parts", {})[label] = part["status"]
@@ -257,7 +259,7 @@ def edition_rows(inventory, units, rows, result, args):
     return expected, atoms
 
 
-def coverage_report(inventory, units, allocation, args):
+def coverage_report(inventory, units, allocation, args, *, inspect=None):
     rows = {k: dict(kind=u["kind"], assignment=u["assignment"], issue=u["issue"],
                     source="missing") for k, u in units.items()}
     if args.part and not args.focus:
@@ -276,7 +278,7 @@ def coverage_report(inventory, units, allocation, args):
     if args.cluster:
         result["source"], expected, atoms = return_rows(units, rows, args)
     else:
-        expected, atoms = edition_rows(inventory, units, rows, result, args)
+        expected, atoms = edition_rows(inventory, units, rows, result, args, inspect)
     result["blueprint"] = blueprints({a["cluster"] for a in atoms.values()})
     status = Counter(atoms[key]["status"] if key in atoms else "missing" for key in expected)
     result["mathematics"] = dict(atoms=dict(status, of=len(expected)))

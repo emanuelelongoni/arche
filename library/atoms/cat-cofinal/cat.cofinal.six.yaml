@@ -1,0 +1,20 @@
+id: cat.cofinal.six
+kind: example
+cluster: cat-cofinal
+status: draft
+body: |-
+  Sheet 6 has the four labels 1, 2, 3 and 6. Every positive divisor
+  of 6 is at most 6, so test the integers from 1 to 6. The powers
+  of two begin 1, 2, 4, 8, 16. The factorials beginning at 1!
+  give 1, 2, 6, 24, 120.
+source:
+  path: library/study/cofinal-stages.html
+references: []
+requires:
+- atom: cat.cofinal.degrees
+  capability: compute
+  reason: Identify the labels with the positive divisors of the sheet number.
+lean:
+  declaration: Arche.CofinalStages.firstSheets
+  path: lean/Arche/Lessons/Category/CofinalStages.lean
+  scope: All positive divisor labels at 6 and the two displayed initial segments.

@@ -1,0 +1,37 @@
+id: cat.cofinal.grid.solution
+kind: solution
+cluster: cat-cofinal
+status: draft
+body: |-
+  **Check reachability.** The grid has (0, 0), and coordinatewise
+  maxima give upper bounds. Stay put off the diagonal and move
+  from (r, r) to (r + 1, r) on it. Hence extension is unique.
+
+  **Compare two choices.** Set i = (4, 4), j = (5, 4), k = (4, 5).
+  Neither j nor k reaches the other, and their coordinatewise
+  maximum (5, 5) was erased. Take u = (6, 5) instead. Substituting
+  the retained equations through u and composing gives
+  aⱼ ∘ D(i, j) = aᵤ ∘ D(i, u) = aₖ ∘ D(i, k).
+source:
+  path: library/study/cofinal-stages.html
+references: []
+solves: cat.cofinal.grid
+requires:
+- atom: cat.cofinal.extension
+  capability: apply
+  reason: Apply the theorem using the grid bounds and the move off the diagonal.
+- atom: cat.cofinal.extension.proof
+  capability: apply
+  reason: Use the comparison through the explicit retained u to recover the leg at i.
+steps:
+- id: grid
+  output: Each erased point can move one step right.
+- id: choice
+  output: The two candidates are incomparable and their maximum has no leg.
+- id: compare
+  after: [grid, choice]
+  output: The route through (6, 5) gives one arrow for both choices.
+lean:
+  declaration: Arche.CofinalStages.grid
+  path: lean/Arche/Lessons/Category/CofinalStages.lean
+  scope: Arbitrary grid diagram and target. Unique extension, incomparability, missing maximum and equality through the retained stage (6, 5).

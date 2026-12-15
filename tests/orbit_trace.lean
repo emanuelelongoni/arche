@@ -64,12 +64,32 @@ example :
         ![(v 0 + v 1)/2, (v 0 + v 1)/2, v 2, v 3] :=
   fourCounters
 
+local instance : Fact (Nat.Prime 3) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
+
+example : Module.finrank K (fixed (perm Switch (Fin 4) K)) = 3 :=
+  counterDimension K
+
+example (h : (Nat.card Switch : K) ≠ 0) :
+    Module.finrank K (LinearMap.range (average (perm Switch (Fin 4) K) h)) = 3 :=
+  counterRank K h
+
+example (h : (Nat.card Switch : K) ≠ 0) :
+    LinearMap.trace K _ (average (perm Switch (Fin 4) K) h) = (4 + 2 : K) / 2 :=
+  counterTrace K h
+
 example :
     (Nat.card Switch : ZMod 2) = 0 ∧
-    (Nat.card Switch : ZMod 3) ≠ 0 ∧
-    (Nat.card (orbitRel.Quotient Switch (Fin 4)) : ZMod 3) = 0 ∧
-    (Nat.card Switch : ZMod 5) ≠ 0 ∧
-    (∀ n : ℕ, n ≤ 4 → (n : ZMod 5) = 3 → n = 3) :=
+    Module.finrank (ZMod 2) (fixed (perm Switch (Fin 4) (ZMod 2))) = 3 ∧
+    ∃ (h₃ : (Nat.card Switch : ZMod 3) ≠ 0) (h₅ : (Nat.card Switch : ZMod 5) ≠ 0),
+      let P₃ := average (perm Switch (Fin 4) (ZMod 3)) h₃
+      let P₅ := average (perm Switch (Fin 4) (ZMod 5)) h₅
+      LinearMap.trace (ZMod 3) _ P₃ = 0 ∧
+      Module.finrank (ZMod 3) (LinearMap.range P₃) = 3 ∧
+      (3 : ZMod 3) = 0 ∧
+      LinearMap.trace (ZMod 5) _ P₅ = 3 ∧
+      Module.finrank (ZMod 5) (LinearMap.range P₅) = 3 ∧
+      ∀ n : ℕ, n ≤ 4 → (n : ZMod 5) = LinearMap.trace (ZMod 5) _ P₅ → n = 3 :=
   changeField
 
 example :
@@ -119,6 +139,7 @@ def route (key : String) (steps : List (Name × List Name)) : CommandElabM (Stri
         let decl ← x.fvarId!.getDecl
         if decl.type.isAppOf ``Ne then flags := flags.push "nonzero order in K"
         else if decl.type.isAppOf ``FiniteDimensional then flags := flags.push "finite-dimensional V"
+        else if decl.type.isAppOf ``Module.Basis then flags := flags.push "supplied basis of U"
         else if ← isProp decl.type then
           unless decl.binderInfo.isInstImplicit do throwError "{name} has a further assumption"
       return flags
@@ -141,9 +162,16 @@ run_cmd do
       (``onFixed, [``Finset.sum_const]), (``splitSpace, [``project, ``onFixed]),
       (``fixedSpaceTrace, [``project, ``adaptedTrace, ``traceAverage]),
       (``modular, [``byRank]), (``recover, [``modular, ``countBound]),
-      (``fourCounters, [``byProjection, ``counterRows]), (``changeField, [``fourCounters]),
+      (``fourCounters, [``byProjection, ``counterRows]),
+      (``counterTrace, [``rows, ``sumSwitch, ``counterRows]),
+      (``counterDimension, [``orbitBasis, ``fourCounters]),
+      (``counterRank, [``project, ``counterDimension]),
+      (``changeField, [``counterTrace, ``counterDimension, ``counterRank]),
       (``signLine, [``fixedSpaceTrace, ``sumSwitch])] do
     checkStep decl steps
+  let .thmInfo field ← getConstInfo ``changeField | throwError "expected a field comparison"
+  if field.value.getUsedConstants.contains ``fourCounters then
+    throwError "Compute traces directly in each field instead of casting the rational count"
   let columns ← route "diagonal"
     [(``row, [``mark, ``traceInBasis]), (``rows, [``row, ``traceAverage]),
      (``diagonal, [``mark]), (``byColumns, [``rows, ``diagonal, ``Arche.OrbitCounting.columnSize,
@@ -152,9 +180,14 @@ run_cmd do
     [(``column, [``moveBasis]), (``project, [``absorb, ``onFixed]),
      (``orbitBasis, [``asSum, ``constantOnOrbits, ``readCoordinate]),
      (``adaptedTrace, [``splitSpace, ``Arche.BasisExtension.concatenate, ``onFixed, ``traceInBasis]),
-     (``rows, [``row, ``traceAverage]), (``byRank, [``orbitBasis, ``fixedSpaceTrace, ``rows]),
+     (``rows, [``row, ``traceAverage]), (``byRank, [``orbitBasis, ``adaptedTrace, ``rows]),
      (``byProjection, [``byRank])]
-  discard <| checkRankRoute ``byProjection
+  let visited ← checkRankRoute ``byProjection
+  if visited.contains ``fixedSpaceTrace then
+    throwError "The permutation proof must supply its own orbit sums, without choosing a new basis"
+  let .thmInfo rank ← getConstInfo ``byRank | throwError "expected the rank theorem"
+  if rank.value.getUsedConstants.contains ``Module.finBasis then
+    throwError "The rank proof cannot replace the supplied orbit-sum basis"
   let actual := Json.mkObj [columns, projection]
   let source ← IO.FS.readFile "../library/evidence/routes/orbit-trace.json"
   let .ok expected := Json.parse source | throwError "Invalid proof witness"
@@ -199,10 +232,14 @@ example {V : Type*} [AddCommGroup V] [Module K V]
     ∀ v, average ρ h (average ρ h v) = average ρ h v :=
   project ρ h
 
-example {V : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
-    (ρ : G →* Module.End K V) (h : (Nat.card G : K) ≠ 0) :
-    LinearMap.trace K V (average ρ h) = (Module.finrank K (fixed ρ) : K) :=
-  adaptedTrace ρ h
+example {V I : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V] [Fintype I]
+    (ρ : G →* Module.End K V) (h : (Nat.card G : K) ≠ 0)
+    (u : Module.Basis I K (fixed ρ)) :
+    let W := LinearMap.ker (average ρ h)
+    ∃ w : Module.Basis (Fin (Module.finrank K W)) K W, ∃ B : Module.Basis (I ⊕ Fin (Module.finrank K W)) K V,
+      (∀ i, B (.inl i) = ↑(u i)) ∧ (∀ j, B (.inr j) = ↑(w j)) ∧
+      LinearMap.trace K V (average ρ h) = (Module.finrank K (fixed ρ) : K) :=
+  adaptedTrace ρ h u
 
 example (v : X → K) :
     v ∈ fixed (perm G X K) ↔

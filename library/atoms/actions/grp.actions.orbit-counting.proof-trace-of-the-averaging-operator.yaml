@@ -87,9 +87,9 @@ steps:
 - id: orbitBasis
   output: Orbit sums form a basis, with no division.
 - id: adaptedTrace
-  inputs: [nonzero order in K, finite-dimensional V]
-  after: [project]
-  output: Joined bases read the trace as fixed dimension.
+  inputs: [nonzero order in K, finite-dimensional V, supplied basis of U]
+  after: [project, orbitBasis]
+  output: Join the supplied orbit sums to a kernel basis and read the trace as fixed dimension.
 - id: rows
   inputs: [nonzero order in K]
   after: [column]

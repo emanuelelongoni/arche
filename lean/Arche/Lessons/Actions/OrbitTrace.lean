@@ -161,26 +161,30 @@ theorem splitSpace : IsCompl (fixed ρ) (LinearMap.ker (average ρ h)) := by
 
 variable [FiniteDimensional K V]
 
-theorem adaptedTrace :
-    LinearMap.trace K V (average ρ h) = (finrank K (fixed ρ) : K) := by
-  let U := fixed ρ
+/-- Keep the supplied fixed family on the left of the joined basis. -/
+theorem adaptedTrace {I : Type*} [Fintype I] (u : Basis I K (fixed ρ)) :
+    let W := LinearMap.ker (average ρ h)
+    ∃ w : Basis (Fin (finrank K W)) K W, ∃ B : Basis (I ⊕ Fin (finrank K W)) K V,
+      (∀ i, B (.inl i) = ↑(u i)) ∧ (∀ j, B (.inr j) = ↑(w j)) ∧
+      LinearMap.trace K V (average ρ h) = (finrank K (fixed ρ) : K) := by
   let W := LinearMap.ker (average ρ h)
-  obtain ⟨b, left, right⟩ := BasisExtension.concatenate (splitSpace ρ h)
-    (finBasis K U) (finBasis K W)
-  have ones (i : Fin (finrank K U)) : average ρ h (b (.inl i)) = b (.inl i) := by
+  obtain ⟨b, left, right⟩ := BasisExtension.concatenate (splitSpace ρ h) u (finBasis K W)
+  refine ⟨finBasis K W, b, left, right, ?_⟩
+  have ones (i : I) : average ρ h (b (.inl i)) = b (.inl i) := by
     rw [left]
-    exact onFixed ρ h _ (finBasis K U i).property
+    exact onFixed ρ h _ (u i).property
   have zeros (j : Fin (finrank K W)) : average ρ h (b (.inr j)) = 0 := by
     rw [right]
     exact (finBasis K W j).property
-  rw [traceInBasis K b, Fintype.sum_sum_type]
-  simp [ones, zeros, U]
+  rw [traceInBasis K b, Fintype.sum_sum_type, finrank_eq_card_basis u]
+  simp [ones, zeros]
 
 theorem fixedSpaceTrace :
     (LinearMap.range (average ρ h) = fixed ρ ∧ ∀ v, average ρ h (average ρ h v) = average ρ h v) ∧
     LinearMap.trace K V (average ρ h) = (finrank K (fixed ρ) : K) ∧
-    (finrank K (fixed ρ) : K) = (1 / (Nat.card G : K)) * ∑ g, LinearMap.trace K V (ρ g) :=
-  ⟨project ρ h, adaptedTrace ρ h, (adaptedTrace ρ h).symm.trans (traceAverage ρ h)⟩
+    (finrank K (fixed ρ) : K) = (1 / (Nat.card G : K)) * ∑ g, LinearMap.trace K V (ρ g) := by
+  obtain ⟨_, _, _, _, tr⟩ := adaptedTrace ρ h (finBasis K (fixed ρ))
+  exact ⟨project ρ h, tr, tr.symm.trans (traceAverage ρ h)⟩
 end Projection
 
 local notation "Ω" => orbitRel.Quotient G X
@@ -245,10 +249,11 @@ end OrbitSums
 theorem byRank (h : (Nat.card G : K) ≠ 0) :
     (Nat.card Ω : K) =
       (1 / (Nat.card G : K)) * ∑ g : G, (Nat.card (fixedBy X g) : K) := by
-  obtain ⟨_, _, rank⟩ := orbitBasis G X K
+  obtain ⟨sums, _, rank⟩ := orbitBasis G X K
+  obtain ⟨_, _, _, _, tr⟩ := adaptedTrace (perm G X K) h sums
   calc
     _ = (finrank K (fixed (perm G X K)) : K) := by rw [rank]
-    _ = LinearMap.trace K _ (average (perm G X K) h) := (fixedSpaceTrace _ h).2.1.symm
+    _ = LinearMap.trace K _ (average (perm G X K) h) := tr.symm
     _ = _ := rows G X K h
 
 theorem byProjection :
@@ -339,15 +344,48 @@ theorem counterFreedom (a c d : ℚ) :
   rw [fourCounters.2]
   simp [show (a + a) / 2 = a by ring]
 
+/-- The three orbits give three vectors over every field, including characteristic two. -/
+theorem counterDimension : finrank K (fixed (perm Switch (Fin 4) K)) = 3 := by
+  obtain ⟨_, _, rank⟩ := orbitBasis Switch (Fin 4) K
+  exact rank.trans fourCounters.1
+
+theorem counterRank (h : (Nat.card Switch : K) ≠ 0) :
+    finrank K (LinearMap.range (average (perm Switch (Fin 4) K) h)) = 3 := by
+  rw [(project _ h).1, counterDimension]
+
+/-- Count rows inside K. No orbit count enters the trace calculation. -/
+theorem counterTrace (h : (Nat.card Switch : K) ≠ 0) :
+    LinearMap.trace K _ (average (perm Switch (Fin 4) K) h) = (4 + 2 : K) / 2 := by
+  rw [rows, sumSwitch, counterRows.1, counterRows.2.1, orderSwitch]
+  push_cast
+  ring
+
+local instance three : Fact (Nat.Prime 3) := ⟨by decide⟩
+local instance five : Fact (Nat.Prime 5) := ⟨by decide⟩
+
 theorem changeField :
     (Nat.card Switch : ZMod 2) = 0 ∧
-    (Nat.card Switch : ZMod 3) ≠ 0 ∧
-    (Nat.card (orbitRel.Quotient Switch (Fin 4)) : ZMod 3) = 0 ∧
-    (Nat.card Switch : ZMod 5) ≠ 0 ∧
-    (∀ n : ℕ, n ≤ 4 → (n : ZMod 5) = 3 → n = 3) := by
-  rw [orderSwitch, fourCounters.1]
-  refine ⟨by decide, by decide, by decide, by decide, ?_⟩
+    finrank (ZMod 2) (fixed (perm Switch (Fin 4) (ZMod 2))) = 3 ∧
+    ∃ (h₃ : (Nat.card Switch : ZMod 3) ≠ 0) (h₅ : (Nat.card Switch : ZMod 5) ≠ 0),
+      let P₃ := average (perm Switch (Fin 4) (ZMod 3)) h₃
+      let P₅ := average (perm Switch (Fin 4) (ZMod 5)) h₅
+      LinearMap.trace (ZMod 3) _ P₃ = 0 ∧
+      finrank (ZMod 3) (LinearMap.range P₃) = 3 ∧
+      (3 : ZMod 3) = 0 ∧
+      LinearMap.trace (ZMod 5) _ P₅ = 3 ∧
+      finrank (ZMod 5) (LinearMap.range P₅) = 3 ∧
+      ∀ n : ℕ, n ≤ 4 → (n : ZMod 5) = LinearMap.trace (ZMod 5) _ P₅ → n = 3 := by
+  have h₃ : (Nat.card Switch : ZMod 3) ≠ 0 := by rw [orderSwitch]; decide
+  have h₅ : (Nat.card Switch : ZMod 5) ≠ 0 := by rw [orderSwitch]; decide
+  have mod3 : LinearMap.trace (ZMod 3) _ (average (perm Switch (Fin 4) (ZMod 3)) h₃) = 0 := by
+    rw [counterTrace, show (4 + 2 : ZMod 3) = 0 by decide, zero_div]
+  have mod5 : LinearMap.trace (ZMod 5) _ (average (perm Switch (Fin 4) (ZMod 5)) h₅) = 3 := by
+    rw [counterTrace, div_eq_iff (by decide : (2 : ZMod 5) ≠ 0)]
+    decide
+  refine ⟨by rw [orderSwitch]; decide, counterDimension (ZMod 2), h₃, h₅, mod3,
+    counterRank _ h₃, by decide, mod5, counterRank _ h₅, ?_⟩
   intro n hn he
+  rw [mod5] at he
   have eq : (3 : ℕ) ≡ n [MOD 5] :=
     (ZMod.natCast_eq_natCast_iff _ _ _).mp (by simpa using he.symm)
   exact (eq.eq_of_lt_of_lt (by decide) (by omega)).symm
@@ -395,8 +433,6 @@ theorem trivialCollision (p : ℕ) [Fact p.Prime] :
   have count := (Nat.card_eq_of_bijective q ⟨injective, Quotient.mk_surjective⟩).symm
   rw [Nat.card_fin] at count
   exact ⟨count, by rw [count, ZMod.natCast_self]⟩
-
-local instance five : Fact (Nat.Prime 5) := ⟨by decide⟩
 
 theorem swapModuloFive : Nat.card (orbitRel.Quotient Switch Switch) = 1 := by
   have idle : Nat.card (fixedBy Switch (1 : Switch)) = 2 := by

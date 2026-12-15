@@ -5,6 +5,7 @@ from conftest import REPO, run_tool
 
 @pytest.mark.parametrize("old,new,missing", [
     ("Arche.OrbitTrace.byProjection", "Arche.OrbitTrace.byColumns", "byProjection"),
+    ("<code>supplied basis of U</code>", "", "supplied basis of U"),
     ("<code>finite-dimensional V</code>", "", "finite-dimensional V"),
     ("<code>nonzero order in K</code>", "", "nonzero order in K"),
 ])

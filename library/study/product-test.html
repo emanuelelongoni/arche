@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Can one point see enough? · Products · Archē</title>
   <link rel="stylesheet" href="reader.css">
+  <!-- reading:style -->
   <style>
     #rule { display: block; width: 100%; height: auto; font: 1.15rem/1.5 Georgia, serif;
       color: var(--ink); padding: .6rem; border: 1px solid #87978e; border-radius: .4rem }
@@ -16,12 +17,14 @@
       border-radius: 50%; border: .1rem solid var(--quiet); background: var(--paper) }
     #lamps label:has(:checked)::after { background: #ffd05c; border-color: #9e581e }
   </style>
+  <!-- /reading:style -->
   <script defer src="product-test.js"></script>
   <script defer src="reader.js"></script>
 </head>
 <body>
 <header><strong>Archē</strong> <span>Products in sets and groups</span></header>
 <main>
+  <!-- reading:point -->
   <div class="meta">Definition <span>Draft fixture</span></div>
   <h1>Can one point see enough?</h1>
   <p class="lead">Left lamp on, right lamp off. You send a single code to the lighting desk.
@@ -55,7 +58,8 @@
     <p><strong>The test.</strong> For each <var>a : 1 → X</var> and <var>b : 1 → Y</var>, require exactly one
       <var>u : 1 → P</var> with</p>
     <p class="lead">p₁ ∘ u = a &nbsp; and &nbsp; p₂ ∘ u = b.</p>
-    <p>Follow u first, then read the result. For our request, p₁ must read 1 and p₂ must read 0
+    <p>Follow u first, then read the result. A function u giving both requested
+      readings is a <em>lift</em> of (a, b). For our request, p₁ must read 1 and p₂ must read 0
       on the code u(★). That single input settles both equations.
       Any setting can be the value of a function on ★, so the test lets us ask for every pair.</p>
   </section>
@@ -126,9 +130,10 @@
     <summary>Propose a new test</summary>
     <div>
       <h2>Which requests will you admit?</h2>
-      <p>Replace the top of the diagram by a group S. For each S you choose, and each
-        <var>a : S → X</var> and <var>b : S → Y</var>, still demand exactly one <var>u : S → P</var>
-        with <var>p₁ ∘ u = a</var> and <var>p₂ ∘ u = b</var>.</p>
+      <p>Replace the top of the diagram by a group S. For each S you choose and each pair
+        of homomorphisms <var>a : S → X</var> and <var>b : S → Y</var>, demand exactly one
+        homomorphism <var>u : S → P</var> with <var>p₁ ∘ u = a</var> and <var>p₂ ∘ u = b</var>.
+        Such a u is a <em>lift</em> of the request (a, b).</p>
       <p>Which source or sources would you use to recognise products in groups?
         Could a desk still hide a missing pair? Could it hide a spare code?</p>
       <form hidden autocomplete="off">
@@ -139,6 +144,51 @@
         <button>Check my rule</button>
         <output aria-label="Source rule feedback" for="rule" hidden aria-live="polite"></output>
       </form>
+      <details id="lattice">
+        <summary>Examine another proposal · Includes a source</summary>
+        <div>
+          <h3>Two counters, one test</h3>
+          <p>Try the lattice ℤ × ℤ. Add the two integer coordinates separately.
+            Suppose every pair of requests from this group has exactly one lift.
+            Does that give the product property? Prove both directions.
+            You may use the test at ℤ if you can recover it.</p>
+          <details>
+            <summary>Hint 1 · Ignore a coordinate</summary>
+            <div><p>How could you play a request from ℤ on the lattice,
+              letting the second counter run without affecting either reading?</p></div>
+          </details>
+          <details>
+            <summary>Hint 2 · Keep just one line</summary>
+            <div><p>Read the lift at (m, 0). If somebody offers you a different
+              lift on ℤ, can you put that one on the lattice too?</p></div>
+          </details>
+          <details class="solution">
+            <summary>Prove the lattice test</summary>
+            <div>
+              <p><strong>Specialise.</strong> If the test works for every group, we can
+                certainly ask it on the lattice. For the converse, use the lattice as
+                a place to try out requests from ℤ.</p>
+              <p><strong>Find the first axis.</strong> Let π(m, n) = m and i(m) = (m, 0).
+                Both preserve addition coordinate by coordinate. Project after including
+                the axis and you get back the integer you started with, π(i(m)) = m.</p>
+              <p><strong>Extend and restrict.</strong> For homomorphisms a ∶ ℤ → X and
+                b ∶ ℤ → Y, ask the lattice for a ∘ π and b ∘ π. Let u be its unique lift
+                to P. The map u ∘ i is a homomorphism, as are all these composites.
+                It does the job on ℤ since p₁(u(i(m))) = a(π(i(m))) = a(m)
+                and p₂(u(i(m))) = b(m).</p>
+              <p><strong>Test a rival.</strong> Uniqueness was promised on the whole
+                lattice. To use it, take any rival v on ℤ and extend it. Its readings
+                at (m, n) are a(m) and b(m), so v ∘ π = u. Read this equality at
+                (m, 0). It says v(m) = u(i(m)) for every m.</p>
+              <p><strong>Conclude.</strong> Every integer request now has a unique lift.
+                The <a href="one-probe.html" target="_blank" rel="noopener">integer test for groups</a>
+                gives the property for every source.</p>
+              <p class="note"><a href="../atoms/products/grp.products.lattice-probe.proof-axis.yaml" download target="_blank" rel="noopener">Axis proof</a> ·
+                <a href="../../lean/Arche/Lessons/Products/LatticeProbe.lean" download target="_blank" rel="noopener">Lattice certificate</a></p>
+            </div>
+          </details>
+        </div>
+      </details>
       <details>
         <summary>Hint · Try a different source</summary>
         <div>
@@ -149,7 +199,7 @@
       <details class="solution">
         <summary>Compare two repairs · Includes answers</summary>
         <div>
-          <p class="note">These are the two accepted rules in this fixture.
+          <p class="note">Here are two ways to repair the test.
             Catching one bad desk is not a proof that a rule works in general.</p>
           <h3>Ask from every source</h3>
           <p>Keep both equations and insist on exactly one answer for every pair of arrows
@@ -178,6 +228,7 @@
     </div>
   </details>
 
+  <!-- /reading:point -->
   <details class="evidence">
     <summary>Sources and scope · Includes answers</summary>
     <div>
@@ -185,7 +236,7 @@
         §12.1(a–b), printed pages 97–98 (PDF 115–116). The first test, the one-element
         group and Definition 47 come from this passage. The lamp experiment and the
         suggestion to try the integers are Archē additions.</p>
-      <p>The <a href="../atoms/cat-products/cat.products.binary.yaml" download>draft definition</a>
+      <p>The <a href="../atoms/cat-products/cat.products.binary.yaml" download target="_blank" rel="noopener">draft definition</a>
         gives the general test. The <a href="pair-codes.html">dial lesson</a>
         studies its two equations. Neither is required to try this question.</p>
       <p>Ready to justify the rule? Open the <a href="one-probe.html" target="_blank" rel="noopener">group proof in a new tab</a>.

@@ -12,9 +12,15 @@ python3 tools/work.py coverage --edition F --passage F.p212-215 | python3 -m jso
 ```
 
 Find `unsolved` and follow `F.x11.18`. Its independent solution starts with a
-simple extension. The requested reconstruction of the printed splitting-field
-argument still needs the step using irreducibility and Theorem 2.24. Open
-`detail` first on the whole exercise and then on that step.
+simple extension. To reconstruct the printed argument on PDF 215, show that
+every irreducible over F has a root and splits in the union. Try n = 1 to
+keep the base F. If you choose a larger coefficient field, can you still use
+irreducibility there? Open `detail` first on the whole exercise and then on
+that step.
+
+The citation of Theorem 2.24 belongs to Theorem 11.17 on PDF 213. Read its
+normality criterion on PDF 74 carefully. It concerns irreducibles that
+already have a root in the extension. Where would the first root come from?
 
 ```sh
 python3 tools/work.py coverage --edition F --passage F.p212-215 --unit F.x11.18
@@ -79,8 +85,11 @@ recorded scope. Record an import result as `passed`, `failed` or `interrupted` a
 reading role as `independent` or `writer-briefed`. The report cannot
 authenticate those observations. The digest is SHA-256 over sorted relative UTF-8 filenames,
 each followed by a zero byte and the raw SHA-256 of that file. A reading
-covers its atom. A match covers the source map, problem and exact solutions.
-An import covers its proof, target, Lean module, public test, toolchain,
+covers its atom. A match covers the source map, problem, exact solutions,
+proof including the step output, and target statement. For a match, append
+the compact UTF-8 JSON object with keys `argument` (proof ID), `id` (step ID)
+and `matches` (the occurrence reasons), sorting keys at every level and
+preserving Unicode. An import covers its proof, target, Lean module, public test, toolchain,
 Lake manifest and lakefile. Changed bytes mark that scope stale. Read again
 or rebuild on the proposed revision before recording fresh evidence.
 

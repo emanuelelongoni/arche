@@ -47,7 +47,11 @@ def test_follow_the_disputed_step_and_return_to_the_same_filtered_list():
     assert "F.x11.1" in detail["rows"] and "F.x1.1" not in detail["rows"]
     open_part = coverage(*RANGE, "--unit", "F.x11.18", "--part", "splitting-field")
     assert open_part["detail"]["status"] == "missing"
-    assert "2.24" in open_part["detail"]["step"]["remaining"]
+    gap = open_part["detail"]["step"]
+    assert "every irreducible" in gap["remaining"] and "n = 1" in gap["remaining"]
+    assert "2.24" not in gap["remaining"]
+    assert "11.17" in gap["cross_reference"] and "2.24" in gap["cross_reference"]
+    assert "already" in gap["cross_reference"]
 
 
 def isolated_report(root):
@@ -209,3 +213,27 @@ def test_a_failed_import_and_a_writer_briefed_reading_keep_their_own_scope(tmp_p
     assert outcome["review"]["atoms"]["writer-briefed"] == 1
     assert outcome["review"]["atoms"]["scope-limited"] == 1
     assert outcome["release"]["completed"] == 0
+
+
+def test_moving_a_printed_match_to_another_step_loses_both_uses(tmp_path):
+    report = isolated_report(tmp_path)
+    path = tmp_path / "commission/coverage/F.x11.19.json"
+    fixture = json.loads(path.read_text())
+    fixture["parts"]["field"]["step"]["id"] = "field"
+    path.write_text(json.dumps(fixture))
+    outcome = report("--unit", "F.x11.19", "--part", "field")
+    assert outcome["detail"]["match_status"] == "stale"
+    assert outcome["formal"]["matched_occurrences"] == {"of": 2, "import_checked": 0}
+    assert outcome["formal"]["proofs"]["import_checked"] == 1
+
+
+def test_a_changed_step_output_invalidates_the_occurrence_match_itself(tmp_path):
+    report = isolated_report(tmp_path)
+    proof = "fld.finite.union-field.proof"
+    path = tmp_path / "library/atoms/finite-fields" / (proof + ".yaml")
+    path.write_text(path.read_text().replace("admits both inputs", "admits only one input"))
+    outcome = report("--unit", "F.x11.19", "--part", "field")
+    assert outcome["detail"]["step"]["output"] == "The common multiple admits only one input."
+    assert outcome["detail"]["match_status"] == "stale"
+    assert outcome["formal"]["checks"][proof]["status"] == "stale"
+    assert outcome["formal"]["matched_occurrences"]["import_checked"] == 0

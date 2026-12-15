@@ -27,7 +27,7 @@ def selection(inventory, args):
     return units
 
 
-def digest(paths):
+def digest(paths, *, match=None):
     """Fingerprint exact public inputs, including the names of the files."""
     h = hashlib.sha256()
     for path in sorted(paths):
@@ -37,6 +37,8 @@ def digest(paths):
         if not file.is_file():
             return None
         h.update(path.encode() + b"\x00" + hashlib.sha256(file.read_bytes()).digest())
+    if match is not None:
+        h.update(json.dumps(match, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode())
     return h.hexdigest()
 
 
@@ -80,9 +82,13 @@ def attach_step(unit, part, note, atoms, formal):
         return
     matches = note["matches"]
     paths = [f"library/sources/{unit}.json"]
-    paths.extend(atom_path(atoms[s]) for s in [part["problem"], *part["solutions"]] if s in atoms)
-    current = (linked and len(outputs) == 1 and set(matches) <= set(part["occurrences"])
-               and digest(paths) == note["match_sha256"])
+    # Include the full proof (in particular the output of this step) and its target.
+    target = atoms.get(proof, {}).get("proves")
+    inputs = [part["problem"], *part["solutions"], proof, target]
+    paths.extend(atom_path(atoms[key]) for key in inputs if key in atoms)
+    match = dict(argument=proof, id=step["id"], matches=matches)
+    current = (linked and target in atoms and len(outputs) == 1 and set(matches) <= set(part["occurrences"])
+               and digest(paths, match=match) == note["match_sha256"])
     part.update(matches=matches, match_status="matched" if current else "stale")
     formal["matched_occurrences"]["of"] += len(matches)
     if current and formal["checks"].get(proof, {}).get("status") == "scope-limited":

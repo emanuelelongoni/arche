@@ -14,6 +14,12 @@ Choose the short route if you already know composition. Smith's challenge
 can be attempted separately. The [evidence guide](../evidence/pair-codes.md)
 links each proof to the source records and the pinned Lean checks.
 
+In [Can a growing tower miss a field of eight elements?](finite-towers.html),
+try Roman IV 11.18–19 before looking at his proposed proof. Take the second
+hint to reconstruct the inclusion test, or use the short route. Try another
+family and return through 11.20. The [evidence guide](../evidence/finite-towers.md)
+separates the printed claims, the repairs and the two forms of evidence.
+
 ## Try both starts for orbit–stabiliser
 
 1. **Without coset equality**, keep *Walk me through cosets*. Try an answer, follow *Take a detour through cosets*, read why one element suffices, then return to the same question. Your attempt stays in the text box on this page.
@@ -29,7 +35,7 @@ Only the browser tests need Node.js and Playwright. From the repository root on 
 ```sh
 npm install --prefix build/study --no-save playwright@1.65.2
 build/study/node_modules/.bin/playwright install chromium
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/study.test.cjs tests/two-point-action.test.cjs tests/pair-codes.test.cjs
+NODE_PATH="$PWD/build/study/node_modules" node --test tests/study.test.cjs tests/two-point-action.test.cjs tests/pair-codes.test.cjs tests/finite-towers.test.cjs
 ```
 
 The tests use the same local HTML as the reader. They cover keyboard focus on return, a narrow viewport, a search before disclosure, progressive help, both routes and the downloadable draft proof. For the independent catalogue, frozen graph and formal checks run
@@ -45,6 +51,7 @@ lake build
 lake env lean ../tests/orbit_stabiliser.lean
 lake env lean ../tests/two_point_action.lean
 lake env lean ../tests/pair_codes.lean
+lake env lean ../tests/finite_towers.lean
 ```
 
 ## Mathematical scope

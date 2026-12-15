@@ -65,6 +65,10 @@ test('without scripting follow the downstream answer and inspect the proof behin
   await page.getByText(/worked solution/i).press('Enter')
   await page.getByText(/11\.20.*base/i).press('Enter')
   assert.match(await page.getByRole('main').innerText(), /kmn/)
+  await page.getByText(/hint .*one polynomial/i).press('Enter')
+  assert.doesNotMatch(await page.getByRole('main').innerText(), /choose k = d/i)
+  await page.getByText(/check the change of base/i).press('Enter')
+  assert.match(await page.getByRole('main').innerText(), /choose k = d/i)
   await page.getByText(/sources and evidence/i).press('Enter')
   for (const [label, expected] of [
     [/printed.*11\.18/i, 'F.x11.18.answer'],
@@ -74,6 +78,8 @@ test('without scripting follow the downstream answer and inspect the proof behin
     [/cubic witness/i, 'Arche.FiniteTowers.missingCubic'],
     [/repair proof/i, 'Arche.FiniteTowers.repair'],
     [/Lean source/i, 'theorem commonMultiples'],
+    [/Sage replay/i, '36 ordered inclusion tests passed'],
+    [/proof and prerequisite guide/i, 'positiveDirected'],
   ]) {
     const href = await page.getByRole('link', { name: label }).getAttribute('href')
     const text = await require('node:fs/promises').readFile(new URL(href, page.url()), 'utf8')

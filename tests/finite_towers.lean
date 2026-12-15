@@ -56,6 +56,22 @@ example (m n : ℕ) (hm : 0 < m) (hn : 0 < n) :
     stages F Ω (fun i ↦ i.succ * (m * n)) = Set.univ :=
   commonMultiples F Ω hm hn
 
+-- Check the joins in the supplied arguments at the actual stages.
+example : ∃ U : IntermediateField F Ω, ∀ x : Ω, x ∈ U ↔ ∃ i : ℕ, x ∈ K F Ω i.succ :=
+  unionField F Ω Nat.succ Nat.succ_pos positiveDirected
+
+example : ¬ (K F Ω (Nat.factorial 3) : Set Ω) ⊆ stages F Ω (fun i ↦ 2 ^ i) := by
+  obtain ⟨z, hz, miss⟩ := (missingCubic F Ω).2.2.1
+  have h : K F Ω 3 ≤ K F Ω (Nat.factorial 3) :=
+    (inclusionTest F Ω (by decide) (Nat.factorial_pos 3)).mpr (by decide)
+  exact fun sub ↦ miss (sub (h (hz ▸ mem_adjoin_simple_self F z)))
+
+example (m n k : ℕ) (hm : 0 < m) (hn : 0 < n) (hk : 0 < k) :
+    K F Ω m ≤ K F Ω (k * (m * n)) ∧ K F Ω n ≤ K F Ω (k * (m * n)) := by
+  have hp := Nat.mul_pos hk (Nat.mul_pos hm hn)
+  exact ⟨(inclusionTest F Ω hm hp).mpr (dvd_mul_of_dvd_right (dvd_mul_right m n) k),
+    (inclusionTest F Ω hn hp).mpr (dvd_mul_of_dvd_right (dvd_mul_left n m) k)⟩
+
 #print axioms Arche.FiniteTowers.inclusionTest
 #print axioms Arche.FiniteTowers.uniqueSubfield
 #print axioms Arche.FiniteTowers.unionField

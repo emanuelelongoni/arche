@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can one group detect a product? · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+<header><strong>Archē</strong> Group theory</header>
+<main>
+  <div class="meta">A return to direct products <span>Draft</span></div>
+  <h1>Can one group detect a product?</h1>
+  <p class="lead">Hand me a pair in G × H and I can read off its two entries.
+    Now take the labels off the pairs. Give me just a group P and two
+    homomorphisms q₁ ∶ P → G and q₂ ∶ P → H. How can I tell whether they
+    really are the two projections of a product?</p>
+
+  <fieldset>
+    <legend>Where would you like to start?</legend>
+    <label><input type="radio" name="start" value="learn" checked> Build the test with me</label>
+    <label><input type="radio" name="start" value="known"> I know the product property</label>
+  </fieldset>
+  <div class="guided">
+    <p>Think of a homomorphism a ∶ S → G as a list of entries indexed by a group S.
+      The list obeys a rule, a(st) = a(s)a(t). If we have a second such list
+      b ∶ S → H, we can zip the two together. Write r(s) = (a(s), b(s)).</p>
+    <p>Multiply two rows. The direct product multiplies entry by entry, so
+      r(s)r(t) = (a(s)a(t), b(s)b(t)) = (a(st), b(st)) = r(st).
+      And any list of pairs giving us back a and b has to agree with r on every row.
+      Those are two separate promises, existence and uniqueness.</p>
+    <p>Now imagine asking P to do that job.</p>
+  </div>
+  <p><strong>The test at S.</strong> For every pair of homomorphisms
+    a ∶ S → G and b ∶ S → H, is there exactly one homomorphism u ∶ S → P
+    such that</p>
+  <math display="block" aria-label="q one after u equals a and q two after u equals b">
+    <msub><mi>q</mi><mn>1</mn></msub><mo>∘</mo><mi>u</mi><mo>=</mo><mi>a</mi><mo>,</mo>
+    <mspace width="0.5em"></mspace>
+    <msub><mi>q</mi><mn>2</mn></msub><mo>∘</mo><mi>u</mi><mo>=</mo><mi>b</mi><mo>?</mo>
+  </math>
+  <p>Read the first equation from right to left along the composite.
+    Apply u, then q₁, and get the same answer as applying a directly.
+    The second equation does the same for b. Call such a u a <em>lift</em>.
+    Passing for <em>every</em> group S is the binary product property in groups.</p>
+
+  <section>
+    <h2>Could we inspect one row?</h2>
+    <p>In sets, a function out of a singleton can pick out any entry we like.
+      Try that idea in groups. Take the one-element group 𝟙 as S.
+      Would passing just this test guarantee a product?</p>
+    <p>Try P = 𝟙 and G = H = C₂, the group {0, 1} under addition modulo two.
+      Both maps from P send its only element to 0.
+      Decide what the test says here. Then repeat with S = C₂.
+      Name a pair of maps that decides the issue.</p>
+    <label for="prediction">Your prediction</label>
+    <textarea id="prediction" rows="3" autocomplete="off"></textarea>
+    <p class="note">Your writing stays on this page. Archē does not save or grade it.</p>
+    <details>
+      <summary>Hint 1 · What is special about the point?</summary>
+      <div><p>Which element of the source must a homomorphism always send to the identity?</p></div>
+    </details>
+    <details>
+      <summary>Hint 2 · Give the point a neighbour</summary>
+      <div><p>With source C₂, try asking the first coordinate to copy the input
+        while the second stays at zero. What must u do to 1?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Test the proposal</summary>
+      <div>
+        <p><strong>Why it works for sets.</strong> Suppose the singleton test passes for functions.
+          Ask for constant functions with values g and h. Evaluating their lift at the point gives
+          an entry of P with those readings. Any rival entry gives another constant lift,
+          so the entry is unique. For any set S and functions a and b, take that unique
+          entry at (a(s), b(s)) for each s. This defines a function, and any rival
+          agrees at every s.</p>
+        <p><strong>What changes in groups?</strong> There is just one map of groups
+          into 𝟙 from any group, since the constant map to its identity works and
+          there is no other value. This makes 𝟙 a <em>terminal object</em>.
+          Now reverse the arrow. A homomorphism <em>from</em> 𝟙 also has no choice.
+          It sends the identity to the identity. Both requests are therefore zero maps
+          and the only map into P = 𝟙 fulfils both. The test passes.</p>
+        <p><strong>The missing row.</strong> With S = C₂, take the identity map
+          and the zero map. Both preserve addition. At input 1 we need (1, 0), yet
+          P only supplies (0, 0). There is no lift. The trouble was the choice of
+          source. One element in a set is free to go anywhere. The sole element
+          of a group is already spoken for.</p>
+        <a href="#prediction">Return to your prediction</a>
+      </div>
+    </details>
+  </section>
+</main>
+</body>
+</html>

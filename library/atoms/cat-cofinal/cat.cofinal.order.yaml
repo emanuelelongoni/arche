@@ -1,0 +1,16 @@
+id: cat.cofinal.order
+kind: definition
+cluster: cat-cofinal
+status: draft
+body: |-
+  A directed poset I is nonempty and every two stages in it have
+  a common upper bound. Give any set of retained stages J the
+  induced order, keeping every comparison between them. Call J
+  cofinal if for each i in I there is j in J with i ≤ j.
+source:
+  path: library/study/cofinal-stages.html
+references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Read upper bounds and the induced order with equality permitted.

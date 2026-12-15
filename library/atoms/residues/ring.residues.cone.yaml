@@ -1,0 +1,18 @@
+id: ring.residues.cone
+cluster: residues
+kind: statement
+status: draft
+body: The compatible tuples in the product of the quotient rings form a commutative ring L.
+  For every cone f from B there is exactly one ring map F into L whose rth coordinate is fᵣ.
+source:
+  path: library/sources/A.xVIII.1.17.json
+  part: cone-statement
+references:
+- arche.residues.cone
+requires:
+- atom: ring.residues.system
+  capability: read
+  reason: Use the cone equations to prove that the packed tuple lands in the subring.
+- atom: ring.residues.quotient
+  capability: read
+  reason: Check that composites of reductions preserve representatives.

@@ -1,0 +1,25 @@
+id: x.ring.residues.binary.solution
+cluster: residues
+kind: solution
+status: draft
+body: From zero add 1, 0, 4 and 8 to get 1, 1, 5, 13. Dividing by 1, 2, 4, 8 returns quotients
+  1, 0, 1, 1 with remainders 0, 1, 1, 5. Moving 5 under 4 breaks the bound. If labels are
+  retained, the missing report is 5 % 4 = 1.
+source:
+  path: library/sources/A.xVIII.1.19.json
+  part: repeat
+references:
+- arche.residues.answers
+solves: x.ring.residues.binary
+requires:
+- atom: ring.residues.digits.proof
+  capability: apply
+  reason: Use the append equation and recover each quotient from the new report.
+- atom: ring.residues.readings
+  capability: read
+  reason: Restore the second column from the third by compatibility.
+lean:
+  declaration: Arche.Residues.binarySlip
+  path: lean/Arche/Lessons/Rings/Residues.lean
+  scope: Computations for the four digits including the failed bound. See restoreColumn for
+    a compatible family.

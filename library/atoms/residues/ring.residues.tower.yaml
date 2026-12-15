@@ -1,0 +1,24 @@
+id: ring.residues.tower
+cluster: residues
+kind: definition
+status: draft
+body: For a positive prime p, a p-adic integer is a tuple of classes in ℤ/pʳℤ, r ≥ 1, compatible
+  under reduction for every s ≤ r. Operations are coordinatewise. We may include the forced
+  class modulo one.
+source:
+  path: library/sources/A.xVIII.1.19.json
+  part: tower
+references:
+- arche.residues.digits
+requires:
+- atom: ring.residues.division
+  capability: apply
+  reason: Read reduction of integer representatives as taking the smaller remainder.
+relations:
+- relation: specialises
+  target: ring.residues.system
+  reason: For the optional ring detour, specialise R to ℤ and I to (p).
+lean:
+  declaration: Arche.Residues.classBlank
+  path: lean/Arche/Lessons/Rings/Residues.lean
+  scope: The forced class at level zero. See stage and stageReduction for the quotient interpretation.

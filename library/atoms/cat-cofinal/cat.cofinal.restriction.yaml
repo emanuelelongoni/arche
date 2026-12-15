@@ -1,0 +1,18 @@
+id: cat.cofinal.restriction
+kind: statement
+cluster: cat-cofinal
+status: draft
+body: |-
+  For any diagram D on a directed poset and a cofinal subposet J
+  with the inherited order, a cocone on D is a colimit exactly when
+  its restriction to J is a colimit.
+source:
+  path: library/study/cofinal-stages.html
+references: []
+requires:
+- atom: cat.cofinal.order
+  capability: read
+  reason: Keep the direction of cofinality towards the retained stages.
+- atom: cat.cofinal.colimit
+  capability: read
+  reason: Test all cocones with the same diagram and arbitrary targets.

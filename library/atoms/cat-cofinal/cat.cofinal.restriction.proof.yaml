@@ -1,0 +1,44 @@
+id: cat.cofinal.restriction.proof
+kind: proof
+cluster: cat-cofinal
+status: draft
+body: |-
+  **Keep the same candidates.** For full cocones c to L and b to X
+  and an arrow f from L to X, the family f ∘ cᵢ is compatible by
+  associativity and the equations for c. If it agrees with b on J,
+  uniqueness of extension gives agreement everywhere. Full agreement
+  implies retained agreement immediately.
+
+  **From full to retained.** Extend any retained cocone b.
+  Its unique mediator for the full diagram works on J and is unique
+  there because the qualifying arrows are unchanged.
+
+  **From retained to full.** Restrict any full cocone. Its unique
+  mediator on J works everywhere, and any competitor also works on J.
+source:
+  path: library/study/cofinal-stages.html
+references: []
+proves: cat.cofinal.restriction
+requires:
+- atom: cat.cofinal.extension
+  capability: apply
+  reason: Extend the retained test cocone and detect equality of full cocones from retained agreement.
+- atom: cat.cofinal.colimit
+  capability: apply
+  reason: Use existence and uniqueness once for each direction of the universal property.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Reassociate f with the two arrows of a compatibility equation.
+steps:
+- id: factors
+  output: Exactly the same arrows satisfy both sets of equations.
+- id: restrict
+  after: [factors]
+  output: Extending test cocones transfers universality to J.
+- id: recover
+  after: [factors]
+  output: Restricting test cocones recovers universality on I.
+lean:
+  declaration: Arche.CofinalStages.colimitTest
+  path: lean/Arche/Lessons/Category/CofinalStages.lean
+  scope: The factor condition is unchanged by restriction in factorsIff. Both implications quantify over all target objects in the given category.

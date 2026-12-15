@@ -1,0 +1,50 @@
+id: cat.cofinal.growth.witness
+kind: witness
+cluster: cat-cofinal
+status: draft
+body: |-
+  **Change one colour.** On divisor sheets, keep the powers of
+  two from 1. The all-blue rule and the rule colouring just label
+  3 red are both compatible because each copy preserves the label.
+  They differ on sheet 3. But 3 occurs on no retained sheet, since
+  a prime dividing a power divides its base and 3 does not divide 2.
+  In particular the selection misses all multiples of 3.
+
+  **Check the selection.** Any two stages of the ambient poset reach
+  their product. The selection contains 1 and two powers reach the
+  power at the larger exponent. Starting from 1, each doubling adds
+  at least one, so 2ⁿ ≥ n + 1. Thus the compatible all-blue file
+  admits two distinct completions despite numerical unboundedness.
+source:
+  path: library/study/cofinal-stages.html
+references: []
+refutes: cat.cofinal.growth
+requires:
+- atom: cat.cofinal.degrees
+  capability: apply
+  reason: Use transitivity of divisibility to copy any box and check the label at 3.
+- atom: fld.finite.quoted-divides-power
+  capability: apply
+  reason: Show that no retained sheet has the exceptional label.
+- atom: cat.cofinal.cocone
+  capability: apply
+  reason: Disprove uniqueness by constructing two compatible families with identical restrictions.
+steps:
+- id: two
+  output: At the label 3 on sheet 3 the two colourings differ.
+- id: prime
+  after: [two]
+  output: No retained sheet contains label 3, so both restrict to the blue file.
+- id: growth
+  output: Both directedness conditions and numerical unboundedness hold.
+- id: fail
+  after: [prime, growth]
+  output: At least two extensions exist for the same retained cocone.
+relations:
+- relation: same-idea-as
+  target: fld.finite.directed-exhaustion.witness
+  reason: The missed degree is the same. A remembered colour here replaces the field generator.
+lean:
+  declaration: Arche.CofinalStages.lostColour
+  path: lean/Arche/Lessons/Category/CofinalStages.lean
+  scope: Directed ambient poset and retained bounds, numerical unboundedness, missed cofinality and failure of unique extension for the specified blue file.

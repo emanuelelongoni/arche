@@ -1,0 +1,24 @@
+id: x.ring.residues.slip
+cluster: residues
+kind: problem
+status: draft
+body: A coin count gives leftovers 2, 5, 14, 50 in piles of size 3, 9, 27, 81 respectively.
+  Find the first inconsistency. Repair just one reading while keeping the last. Could any
+  further readings repair the original clash?
+source:
+  path: library/sources/A.xVIII.1.19.json
+  part: slip
+references:
+- arche.residues.practice
+task:
+  hints:
+  - ask: Compare neighbouring piles.
+    assumes:
+    - ring.residues.division
+  - ask: Remove full piles of 27 from 50.
+    assumes:
+    - ring.residues.division
+requires:
+- atom: ring.residues.division
+  capability: read
+  reason: Take remainders for each pile size.

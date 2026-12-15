@@ -1,0 +1,19 @@
+id: cat.cofinal.extension
+kind: statement
+cluster: cat-cofinal
+status: draft
+body: |-
+  Let J be a cofinal subposet with inherited order in a directed
+  poset I. For any diagram D on I in any category and any object
+  X, every cocone on the restricted diagram with vertex X extends
+  to exactly one cocone on D with vertex X.
+source:
+  path: library/study/cofinal-stages.html
+references: []
+requires:
+- atom: cat.cofinal.order
+  capability: read
+  reason: Read the reachability condition on J and the upper bound condition on I.
+- atom: cat.cofinal.cocone
+  capability: read
+  reason: Restriction keeps exactly the legs for indices in J.

@@ -1,0 +1,39 @@
+{
+  "guide": "library/evidence/residues.md",
+  "parts": {
+    "cone": {
+      "step": {
+        "argument": "ring.residues.cone.proof",
+        "id": "pack",
+        "remaining": "The maps must agree after each reduction. Check the prescribed projections and uniqueness before moving to the kernel."
+      }
+    },
+    "kernel": {
+      "step": {
+        "argument": "ring.residues.kernel.proof",
+        "id": "zero",
+        "remaining": "Test each quotient coordinate without imposing injectivity."
+      }
+    }
+  },
+  "imports": {
+    "ring.residues.cone.proof": {
+      "revision": "4299f9ac7ed41d766ecd6bce1aad44fe0788b083",
+      "test": "tests/residues.lean",
+      "result": "passed",
+      "declaration": "Arche.Residues.uniqueLift",
+      "sha256": "b305cba48cc5a579bc37513d19a67a72e674191c211fb1db1b3828ffae5ee5cf",
+      "evidence": "library/evidence/residues.md",
+      "scope": "For every ring diagram given by arrows. Apply to reduceIdeal, whose laws are idealArrows. See families, project and pack."
+    },
+    "ring.residues.kernel.proof": {
+      "revision": "4299f9ac7ed41d766ecd6bce1aad44fe0788b083",
+      "test": "tests/residues.lean",
+      "result": "passed",
+      "declaration": "Arche.Residues.kernel",
+      "sha256": "b98dd541f5e3d42e63591a91d30727eb6ab53913e4f647c0d5826e1cdc2f7307",
+      "evidence": "library/evidence/residues.md",
+      "scope": "Both implications for all commutative rings and ideals. The cone itself is complete."
+    }
+  }
+}

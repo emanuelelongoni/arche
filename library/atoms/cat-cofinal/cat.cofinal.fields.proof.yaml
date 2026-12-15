@@ -1,0 +1,41 @@
+id: cat.cofinal.fields.proof
+kind: proof
+cluster: cat-cofinal
+status: draft
+body: |-
+  Use the field inclusion test to send each element to itself
+  along an arrow d ∣ e. Identities and composites follow because
+  the element never changes. Use d! and the larger factorial index
+  as in the factorial proof. For the other selection, inclusion of
+  K(3) in K(2ⁿ) would imply 3 ∣ 2ⁿ and hence 3 ∣ 2.
+source:
+  path: library/study/cofinal-stages.html
+references: []
+proves: cat.cofinal.fields
+requires:
+- atom: fld.finite.inclusion
+  capability: apply
+  reason: Construct the diagram from divisibility and read containment back as divisibility for the cubic.
+- atom: cat.cofinal.factorials.proof
+  capability: apply
+  reason: Apply the same retained bound and explicit stage choice to these underlying sets.
+- atom: fld.finite.quoted-divides-power
+  capability: apply
+  reason: Exclude the cubic using primality of 3.
+steps:
+- id: inclusions
+  output: The inclusion test produces composable set maps.
+- id: extend
+  after: [inclusions]
+  output: The factorial argument applies at every target set.
+- id: cubic
+  after: [inclusions]
+  output: No power of two is divisible by 3.
+relations:
+- relation: contrasts-with
+  target: fld.finite.directed-exhaustion.witness
+  reason: The stronger assertion about an element missed by the union uses a generator.
+lean:
+  declaration: Arche.CofinalStages.fieldReturn
+  path: lean/Arche/Lessons/Category/CofinalStages.lean
+  scope: Underlying sets in a fixed algebraic closure. Unique factorial extension and no containment of the cubic at any power of two.

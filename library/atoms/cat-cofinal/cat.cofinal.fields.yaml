@@ -1,0 +1,20 @@
+id: cat.cofinal.fields
+kind: statement
+cluster: cat-cofinal
+status: draft
+body: |-
+  Fix an algebraic closure of a finite field F of size q. Use the
+  underlying sets of the subfields K(d) of size qᵈ with arrows
+  given by inclusion for d ∣ e. For every target set, compatible
+  functions on the factorial fields extend uniquely to all stages.
+  No field K(2ⁿ) with n ≥ 0 contains K(3).
+source:
+  path: library/study/cofinal-stages.html
+references: []
+requires:
+- atom: fld.finite.context
+  capability: read
+  reason: Work with the specific subfields in a common closure and positive degrees.
+- atom: cat.cofinal.cocone
+  capability: read
+  reason: Take the target set as the common vertex.

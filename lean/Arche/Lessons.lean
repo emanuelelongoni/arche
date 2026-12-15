@@ -2,6 +2,7 @@ import Arche.Lessons.Abelian.ProductOfAllElements
 import Arche.Lessons.Actions.OrbitCounting
 import Arche.Lessons.Actions.OrbitTrace
 import Arche.Lessons.Actions.TwoPointAction
+import Arche.Lessons.Category.CofinalStages
 import Arche.Lessons.Category.Evaluation
 import Arche.Lessons.Category.PairCodes
 import Arche.Lessons.Category.RoundTrips
@@ -76,3 +77,4 @@ import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
 import Arche.Lessons.Rings.Witt
 import Arche.Lessons.Rings.WittConventions
+import Arche.Lessons.Rings.Residues

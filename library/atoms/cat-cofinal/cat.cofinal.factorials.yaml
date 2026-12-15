@@ -1,0 +1,18 @@
+id: cat.cofinal.factorials
+kind: statement
+cluster: cat-cofinal
+status: draft
+body: |-
+  For any diagram on the positive integers ordered by divisibility,
+  with values in any category, and for every fixed target, a cocone
+  on the factorial degrees n! for n ≥ 1 extends uniquely.
+source:
+  path: library/study/cofinal-stages.html
+references: []
+requires:
+- atom: cat.cofinal.degrees
+  capability: read
+  reason: Read the index order as divisibility on positive integers.
+- atom: cat.cofinal.cocone
+  capability: read
+  reason: Keep all comparisons between the factorial stages.

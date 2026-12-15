@@ -1,0 +1,18 @@
+id: x.ring.residues.valuation
+cluster: residues
+kind: problem
+status: draft
+body: Prove that ℤₚ is a discrete valuation ring. Compare V.2.19 and consider the valuation
+  on ℚₚ.
+source:
+  path: library/sources/A.xVIII.1.19.json
+  part: valuation
+references:
+- A.xVIII.1.19
+- x.ring.residues.padic
+task:
+  context: x.ring.residues.padic
+requires:
+- atom: ring.residues.tower
+  capability: read
+  reason: Identify the ring whose valuation is sought.

@@ -180,7 +180,7 @@ lake env lean --stdin < ../build/atom-declarations.lean
 ```
 
 The [coverage record](../../commission/coverage/B.p102-105.family.json)
-indexes the six proof imports for `8b897ec9`. The pointwise witness,
+indexes the six proof imports for `76bc7d0e`. The pointwise witness,
 singleton example and solutions share the same import tests and remain
 outside the count of six. The public tests inspect the hypotheses, product order, topology,
 formulae and conclusions. They guard the printed axiom sets of the main declarations

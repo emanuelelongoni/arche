@@ -48,9 +48,40 @@ both diagrams, the trials and the transfer.
 
 1. **Without coset equality**, keep *Walk me through cosets*. Try an answer, follow *Take a detour through cosets*, read why one element suffices, then return to the same question. Your attempt stays in the text box on this page.
 2. **With coset equality**, select *I know left cosets*. Keep the notation and skip that argument. Neither selection assesses your readiness.
-3. Try finding “injective” in the browser before asking for help. With scripts enabled the answer is absent even from Find. Open the first hint, then the second, then the solution independently. Expand *Sources and evidence* to inspect the draft records and Lean source. Return to your attempt and compare it with the proof. The page never grades, sends or saves it.
+3. Try finding “injective” in the browser before asking for help. With scripts enabled the answer is absent even from Find. Open the first hint, then the second, then the solution independently. Expand *Sources and evidence* to inspect the draft records and Lean source. Return to your attempt and compare it with the proof. The page never grades or sends your work.
 
 Tab moves among controls, arrow keys change the choice and Enter follows a link or toggles a disclosure. Without JavaScript the native disclosures still work, though browser Find can open them. The diagram has a text equivalent and the equations are explained in the paragraphs.
+
+### Pick up a private attempt · M007
+
+1. Open *Try a lamp*, ask for the first hint and write an idea in *Your attempt*.
+   Choose *Can I rename a coset?* as your open question. Follow the detour
+   and use *Save attempt at this detour*. You can also save at the question.
+2. Reload the page. It opens without your writing. Choose *Resume saved attempt*,
+   then follow the return link. Check the same question, the lamp and the first hint.
+   The solution and its evidence each need a fresh request. The reader checks
+   each saved hint and example against its original content. If one changed or
+   disappeared, you can still resume your work with the unchanged help.
+3. Edit your attempt and save again. Select an earlier revision and resume it to
+   compare. Your self-report is optional. Reading or opening help earns no credit.
+4. Reload, select *I know left cosets*, then resume. Your new choice skips the detour
+   and the lamp. The question still uses the original symbols. If the question itself
+   has changed, open the original version to resume its history.
+
+Save only on a private browser profile. Each explicit save keeps an unencrypted
+revision in browser storage, including which help you opened. Anyone with access
+to that profile can read it. Local file storage depends on the browser and the
+file location. Check the save message before leaving. If storage is unavailable,
+keep the tab open. *Discard all attempts* asks before clearing the current draft
+and erasing this version’s history. It keeps another version’s saved work.
+If erasure fails, the page still clears and warns that saved attempts may remain.
+Close other copies of the page too.
+
+For sharing, use *Download the public question* or the
+[standalone question](orbit-question.html) without scripts. Both give the task
+alone. The download is built from published paragraphs before interaction.
+Neither option exports your local history. Share the question file itself,
+since screenshots or the address of a local file can include private details.
 
 ## Reproduce the checks
 
@@ -62,7 +93,9 @@ build/study/node_modules/.bin/playwright install chromium
 NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/*.test.cjs
 ```
 
-The tests use the same local HTML as the reader. They cover keyboard focus on return, a narrow viewport, a search before disclosure, progressive help, both routes and the downloadable draft proof. For the independent catalogue, frozen graph and formal checks run
+The tests use the same local HTML as the reader. Two test-only routes serve local files
+through Playwright interception to simulate a browser denying storage and an edited
+passage. No server is needed. They cover keyboard focus on return, a narrow viewport, a search before disclosure, progressive help, both routes and the downloadable draft proof. For the independent catalogue, frozen graph and formal checks run
 
 ```sh
 python3 tools/validate_atoms.py --report
@@ -94,7 +127,17 @@ This original passage for M002 reuses the actions and cosets drafts at [the cata
 
 The type check requires the full transporter set and the bijective map with its value on every representative. Inspect the printed axioms too. The transporter uses `propext` and `Quot.sound`. The pairing additionally reports `Classical.choice` in its Lean dependencies. These are formal dependencies of the declarations.
 
-The argument assumes a left action of a group on a set with a chosen point. The subgroup property of the stabiliser is quoted. The detour uses only the left-hand criterion. No claim is made here about the alternative counting proof, assessment of all prerequisites, independent review or owner acceptance. Follow-on work includes comparing proof evidence (M006) and resuming a private attempt across visits (M007).
+The argument assumes a left action of a group on a set with a chosen point. The subgroup property of the stabiliser is quoted. The detour uses only the left-hand criterion. No claim is made here about the alternative counting proof, assessment of all prerequisites, independent review or owner acceptance. Comparing proof evidence remains separate (M006).
+
+M007 (#255) uses this same question and the
+[two-point toggle](../evidence/two-point-action.md) as an optional example.
+The two moves and their readings at off are the `states`, `idle` and `off`
+steps of `Arche.TwoPointAction.toggle`. The coset detour substitutes
+`a = h` and `b = g` in the same representative test.
+This slice saves the orbit question only. It adds no capability assessment,
+cross-device recovery or new proof. A product return (M091) needs its own
+task, examples and history. Recheck the assembled joins and independent
+review on the proposed revision.
 
 ## Product question · M005 fixture
 

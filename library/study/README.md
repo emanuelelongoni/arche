@@ -8,6 +8,12 @@ Open the worked solution to read one of the actions as a functor. The [evidence 
 maps the proof steps and the changed law to the pinned Lean declarations and finite replay.
 The controls require JavaScript. The complete task, hints, worked traces and source links work without it.
 
+In [Can one dial replace two switches?](pair-codes.html), try a lighting cue,
+change a wire, then translate a script using the two projection equations.
+Choose the short route if you already know composition. Smith's challenge
+can be attempted separately. The [evidence guide](../evidence/pair-codes.md)
+links each proof to the source records and the pinned Lean checks.
+
 ## Try both starts for orbit–stabiliser
 
 1. **Without coset equality**, keep *Walk me through cosets*. Try an answer, follow *Take a detour through cosets*, read why one element suffices, then return to the same question. Your attempt stays in the text box on this page.
@@ -23,7 +29,7 @@ Only the browser tests need Node.js and Playwright. From the repository root on 
 ```sh
 npm install --prefix build/study --no-save playwright@1.65.2
 build/study/node_modules/.bin/playwright install chromium
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/study.test.cjs tests/two-point-action.test.cjs
+NODE_PATH="$PWD/build/study/node_modules" node --test tests/study.test.cjs tests/two-point-action.test.cjs tests/pair-codes.test.cjs
 ```
 
 The tests use the same local HTML as the reader. They cover keyboard focus on return, a narrow viewport, a search before disclosure, progressive help, both routes and the downloadable draft proof. For the independent catalogue, frozen graph and formal checks run
@@ -38,6 +44,7 @@ lake exe cache get
 lake build
 lake env lean ../tests/orbit_stabiliser.lean
 lake env lean ../tests/two_point_action.lean
+lake env lean ../tests/pair_codes.lean
 ```
 
 ## Mathematical scope

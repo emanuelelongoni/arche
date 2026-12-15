@@ -1,0 +1,60 @@
+id: cat.products.comparison.proof-equations
+kind: proof
+cluster: cat-products
+status: draft
+body: |-
+  **Idea.** Translate in each direction and check both round trips
+  by asking what each projection sees.
+
+  **Stay at home.** For any product P the identity has pᵢ ∘ id_P = pᵢ
+  for both indices i. The product test at source P with instructions p₁
+  and p₂ makes it the only such arrow P → P.
+
+  **Travel each way.** Let Q receive P with instructions p₁, p₂.
+  It gives exactly one f : P → Q satisfying qᵢ ∘ f = pᵢ for both i.
+  The test for P at Q likewise gives exactly one g : Q → P
+  satisfying pᵢ ∘ g = qᵢ for both i.
+
+  **Check both round trips.** By associativity,
+  pᵢ ∘ (g ∘ f) = (pᵢ ∘ g) ∘ f = qᵢ ∘ f = pᵢ.
+  For i = 1 and 2 this gives precisely the two equations forcing
+  g ∘ f = id_P by the first step. In the other direction,
+  qᵢ ∘ (f ∘ g) = (qᵢ ∘ f) ∘ g = pᵢ ∘ g = qᵢ.
+  The first step at Q gives f ∘ g = id_Q.
+
+  **Which uniqueness?** These equations make f an isomorphism,
+  and the second step already made it unique among all arrows satisfying
+  both projection equations.
+source:
+  path: library/study/pair-codes.html
+references: []
+requires:
+- atom: cat.products.binary
+  capability: apply
+  reason: Test P at itself and at Q, and Q at itself and at P. Each use fixes both instructions.
+- atom: cat.products.arrows
+  capability: apply
+  reason: The self-map uses the identity laws, the round trips use associativity and the conclusion uses both inverse equations.
+proves: cat.products.comparison
+steps:
+- id: stay
+  output: Any self-map preserving both readings of a product is the identity.
+- id: travel
+  output: Each receiving product supplies one compatible translation.
+- id: homeP
+  after: [stay, travel]
+  output: Reading through both pᵢ forces g ∘ f = id_P.
+- id: homeQ
+  after: [stay, travel]
+  output: Reading through both qᵢ forces f ∘ g = id_Q.
+- id: unique
+  after: [travel, homeP, homeQ]
+  output: The translations are inverse, and compatibility already determines the forward arrow.
+relations:
+- relation: same-idea-as
+  target: grp.products.product-universal-property.proof-uniqueness-by-two-maps
+  reason: Each argument uses uniqueness after projecting the two round trips. The group route builds one map on elements.
+lean:
+  declaration: Arche.PairCodes.comparison
+  path: lean/Arche/Lessons/Category/PairCodes.lean
+  scope: Smith 39, first argument, with stay for the self-map step. Arbitrary object and arrow universes, no other products assumed.

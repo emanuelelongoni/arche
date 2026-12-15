@@ -1,0 +1,19 @@
+id: cat.products.binary
+kind: definition
+cluster: cat-products
+status: draft
+body: |-
+  In a category fix objects X and Y. A binary product of X and Y
+  consists of an object P and arrows p₁ : P → X and p₂ : P → Y,
+  called projections, with the following property.
+
+  For each object S and each a : S → X and b : S → Y there exists
+  an arrow u : S → P with p₁ ∘ u = a and p₂ ∘ u = b. Any two such
+  arrows agree. Write ⟨a, b⟩_P for this pairing.
+source:
+  path: library/study/pair-codes.html
+references: []
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The two equations compare paths from S to X and Y by composition.

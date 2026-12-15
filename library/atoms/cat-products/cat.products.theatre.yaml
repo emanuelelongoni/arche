@@ -1,0 +1,38 @@
+id: cat.products.theatre
+kind: example
+cluster: cat-products
+status: draft
+body: |-
+  The switches and dial with their original readings are products
+  of the same two sets. The comparison gives precisely one isomorphism f
+  preserving both projections. Looking up the switch settings in the table
+  has those projections, so uniqueness into the dial gives that formula for f.
+  To see its inverse, follow each equation qᵢ ∘ f = pᵢ back along the inverse g.
+  Then pᵢ ∘ g = qᵢ ∘ f ∘ g = qᵢ. Reading a stop's two columns gives those same
+  coordinates, so uniqueness into the switches identifies g with that reading.
+source:
+  path: library/study/pair-codes.html
+references: []
+requires:
+- atom: cat.products.switches
+  capability: apply
+  reason: The switch product supplies uniqueness for the inverse.
+- atom: cat.products.dial-product
+  capability: apply
+  reason: The dial product identifies the forward map with lookup.
+- atom: cat.products.comparison
+  capability: apply
+  reason: The two systems are products of the same readings in the same order.
+steps:
+- id: compare
+  output: The two systems admit one projection-preserving isomorphism.
+- id: forward
+  after: [compare]
+  output: The forward map is lookup.
+- id: back
+  after: [compare]
+  output: The inverse reads the lamp columns.
+lean:
+  declaration: Arche.PairCodes.theatre
+  path: lean/Arche/Lessons/Category/PairCodes.lean
+  scope: Apply comparison, recover both rules from their projection equations and preserve uniqueness.

@@ -1,0 +1,22 @@
+{
+  "path": "library/evidence/replays/cat.products.dial.sage.py",
+  "sha256": "08528fcd381dfdf5a26b120696594a00f9540f49bf98246ac5573f5551cf32a3",
+  "exit": 0,
+  "output_lines": 3,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=\"$PWD/build/dot_sage\" timeout 60 sage -python library/evidence/replays/cat.products.dial.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "cat.products.right-only",
+    "cat.products.table",
+    "cat.products.wiring.solution",
+    "cat.products.size-test.witness"
+  ],
+  "scope": "For each of four left/right requests (off = 0), list all matching stops in compass order under each circuit. NE means North and East, SW means South and West. This checks finite row counts and the unchanged first column. The all-source obstruction is a Lean step.",
+  "output": [
+    "Sage 10.10",
+    "Original (00, 01, 10, 11): N, E, W, S",
+    "Copied (00, 01, 10, 11): NE, none, none, SW"
+  ]
+}

@@ -1,0 +1,24 @@
+id: x.top.limits.attachment.solution
+kind: solution
+cluster: top-limits
+status: draft
+body: |-
+  Yes. Transfer h along the identity from the quotient to Q′ and the identity
+  from P′ to the subspace. Use both class maps at the first step and both
+  projections at the second. The argument applies to every continuous i from
+  any S to any D, including the boundary inclusion.
+source:
+  path: library/sources/B.p083-086.attachment.json
+  part: reading.solution
+references:
+- arche.attachment.transfer
+requires:
+- atom: top.limits.attachment.transfer.proof
+  capability: apply
+  reason: Run the two identity arguments with j and k as the class maps. No property of the rim is used.
+lean:
+  declaration: Arche.TopologyTests.carryReading
+  path: lean/Arche/Lessons/Attachment.lean
+  scope: Both changes by continuous identities, for arbitrary spaces X, D, A, B and functions f, i, r, s. The
+    construction in Top assumes diagram continuity, unnecessary for this comparison alone.
+solves: x.top.limits.attachment

@@ -72,5 +72,6 @@ import Arche.Lessons.Products.SemidirectProducts
 import Arche.Lessons.FiniteTowers
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.TopologyTests
+import Arche.Lessons.Attachment
 import Arche.Lessons.Rings.Witt
 import Arche.Lessons.Rings.WittConventions

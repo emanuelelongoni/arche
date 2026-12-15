@@ -1,0 +1,58 @@
+id: cat.size.lift.proof
+kind: proof
+cluster: cat-size
+status: draft
+body: |-
+  **Wrap.** Write ↑x for the copy of x and ↓ for unwrapping.
+  Operations, including the unit, act inside the wrapper.
+  The lifted T still has one element and ↑0 differs from ↑1
+  in the lifted integer group.
+
+  **Carry the maps.** For f downstairs use ↑x ↦ ↑(f(x)).
+  It sends ↑(x · y) to ↑(f(x) · f(y)). For h upstairs use
+  x ↦ ↓(h(↑x)). Since h takes ↑x · ↑y to h(↑x) · h(↑y),
+  unwrapping gives the product rule below. Wrapping or
+  unwrapping the unit equation gives the unit equation.
+
+  **Check both trips.** Lowering a lift gives f(x) at x and
+  lifting a lowered map gives h(↑x) at every wrapped input.
+  The lifted identity fixes ↑x and the lifted arrows in
+  succession give ↑(g(f(x))). Keep the labels and use these
+  bijections on the third entries to carry all triples.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: lift.proof
+references: [arche.size.lift]
+proves: cat.size.lift
+requires:
+- atom: cat.size.dots.solution
+  capability: apply
+  reason: Each original box contains exactly the ambient group maps between those labels.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Check the product rule for both directions of transport.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Test each composite by evaluating at an arbitrary input.
+- atom: cat.size.bundle
+  capability: apply
+  reason: Transport the unit equation included in the bundled group arrow.
+steps:
+- id: wrap
+  output: The copies of the chosen groups are distinct.
+- id: carry
+  after: [wrap]
+  output: Lifting and lowering both preserve the group map equations.
+- id: trips
+  after: [carry]
+  output: Both round trips preserve every input.
+- id: laws
+  after: [trips]
+  output: Lifting respects identities and matching composites.
+- id: total
+  after: [laws]
+  output: Keep the two labels and transport the third entry.
+lean:
+  declaration: Arche.GroupSize.liftBox
+  path: lean/Arche/Lessons/Category/GroupSize.lean
+  scope: One fixed lift from Type 0 to Type 1. differentCopies, liftIdle, liftComposite and liftTriples cover distinctness, the arrow laws and the total bijection.

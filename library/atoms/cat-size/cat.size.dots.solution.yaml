@@ -1,0 +1,49 @@
+id: cat.size.dots.solution
+kind: solution
+cluster: cat-size
+status: draft
+body: |-
+  **Separate the loops.** The identity and the zero map on ℤ
+  preserve sums and differ at 1. One arrow per pair fails.
+
+  **Keep the ends.** A group identity is a homomorphism on
+  the selected group. A composite of matching homomorphisms
+  is one from the first group to the last. Both ends are
+  selected so fullness includes the composite. Associativity
+  and the identity laws hold as in the ambient category.
+
+  **Record the arrow.** Store (A, B, f) with f in Hom(A, B).
+  T and ℤ are distinct since T has one element and 0 and 1
+  differ in ℤ. The two labels and individual boxes of maps
+  are at U, so the triples are at U.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: dots.solution
+references: [arche.size.dots.answer]
+solves: cat.size.dots
+requires:
+- atom: cat.size.one.witness
+  capability: apply
+  reason: Two maps suffice to rule out one slot at the integer pair.
+- atom: cat.arrows.laws
+  capability: apply
+  reason: Identities, composites and equations are inherited from group arrows.
+- atom: cat.size.ends
+  capability: apply
+  reason: Fullness places the composite back in the selected family.
+- atom: cat.size.small
+  capability: apply
+  reason: Choose two labels and then a map with those endpoints.
+steps:
+- id: separate
+  output: Two loops occupy the same box.
+- id: keep
+  after: [separate]
+  output: The ambient identities and composites are present.
+- id: record
+  after: [keep]
+  output: The small label type and small maps give a small type of triples.
+lean:
+  declaration: Arche.GroupSize.inherited
+  path: lean/Arche/Lessons/Category/GroupSize.lean
+  scope: Dots and keepAll give the full boxes on two labels distinguished by differentDots. Identities and composites agree by inherited. See loops for the obstruction.

@@ -1,0 +1,31 @@
+id: cat.size.one.witness
+kind: witness
+cluster: cat-size
+status: draft
+body: |-
+  Use the pair (ℤ, ℤ). The identity preserves each sum and
+  the constant zero map does too, since 0 + 0 = 0.
+  At input 1 the identity returns 1 and the other map returns
+  0. These are distinct arrows with the same endpoints.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: one.witness
+references: [arche.size.dots.answer]
+refutes: cat.size.one
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Test both functions on every sum before comparing their values at 1.
+- atom: cat.size.ends
+  capability: apply
+  reason: Fullness retains both loops.
+steps:
+- id: laws
+  output: Both functions preserve addition.
+- id: split
+  after: [laws]
+  output: Input 1 distinguishes them.
+lean:
+  declaration: Arche.GroupSize.loops
+  path: lean/Arche/Lessons/Category/GroupSize.lean
+  scope: The two endomorphisms of the selected integer group, their values at 1 and their inequality.

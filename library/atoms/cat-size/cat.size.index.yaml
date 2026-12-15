@@ -1,0 +1,20 @@
+id: cat.size.index
+kind: problem
+cluster: cat-size
+status: draft
+body: |-
+  A small index I carries groups Gᵢ at U. Could every group
+  in Grp(U) occur, even if a bijection between carriers suffices
+  for a match? What if the list indexed all arrow triples
+  instead?
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: index
+references: [arche.size.index]
+requires:
+- atom: cat.size.small
+  capability: read
+  reason: Allow an arbitrary small type of labels.
+- atom: cat.size.ends
+  capability: read
+  reason: Identify what an exhaustive list of triples would have to contain.

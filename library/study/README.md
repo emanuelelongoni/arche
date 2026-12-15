@@ -20,6 +20,13 @@ Visit the inverse images reminder in another tab, close it and resume.
 The [replay guide](../evidence/round-trips.md) locates Smith’s argument
 and each new example. No script is needed to read the lesson.
 
+In [How large is the category of groups?](size.html), try drawing
+all arrows on two dots. Lift the groups, propose an index and check
+what happens if a category tries to include itself. The detour to
+group arrows opens a new tab. Close it and resume your objection.
+The [replay guide](../evidence/size.md) separates Smith’s conventions
+from the two levels in the formal example.
+
 In [Can one dial replace two switches?](pair-codes.html), try a lighting cue,
 change a wire, then translate a script using the two projection equations.
 Choose the short route if you already know composition. Smith's challenge

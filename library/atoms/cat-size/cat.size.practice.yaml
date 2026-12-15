@@ -1,0 +1,26 @@
+id: cat.size.practice
+kind: problem
+cluster: cat-size
+status: draft
+body: |-
+  A friend proposes Cat(U) with all U-small categories and
+  all functors between them. Since each object is small
+  and each collection of functors between a fixed pair is
+  small, the whole category should itself be small. Include
+  it on its own list, then continue to all categories.
+
+  Find the first unjustified step. Give the levels of objects,
+  individual Hom types and total arrows. Exclude a small
+  list even allowing bijections of object types. Repair the
+  construction. You may use the argument on integer functions.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: practice
+references: [arche.size.practice]
+requires:
+- atom: cat.size.functor
+  capability: read
+  reason: Identify the data in a fixed Hom of Cat(U).
+- atom: cat.size.small
+  capability: read
+  reason: The bounds on the objects and on each Hom are separate.

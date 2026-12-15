@@ -1,0 +1,21 @@
+id: cat.size.discrete
+kind: definition
+cluster: cat-size
+status: draft
+body: |-
+  To form a discrete category on a type, take one object per
+  element and include only the identity at each object.
+  The composite of two matching identities is that identity.
+  Both bracketings and both identity laws reduce to it.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: discrete
+references: [S.p060-063.discrete]
+requires:
+- atom: cat.size.ends
+  capability: apply
+  reason: Only one identity can occur in a composable chain of arrows.
+lean:
+  declaration: Arche.GroupSize.onlyIdentities
+  path: lean/Arche/Lessons/Category/GroupSize.lean
+  scope: Discrete encodes the arrow by equality. Identity composition and the category laws belong to discreteCategory.

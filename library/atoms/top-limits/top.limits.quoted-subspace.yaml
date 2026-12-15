@@ -1,0 +1,19 @@
+id: top.limits.quoted-subspace
+kind: statement
+cluster: top-limits
+status: draft
+body: |-
+  A function from W to a subspace is continuous exactly when its composite with
+  the inclusion into the ambient space is continuous.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: quoted-subspace
+references:
+- arche.topology.solutions
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Distinguish a map from the result of composing it with the specified structure map.
+annotations:
+  quoted:
+  - Assumed here. See pinned Mathlib declarations continuous_induced_rng, continuous_subtypeVal.

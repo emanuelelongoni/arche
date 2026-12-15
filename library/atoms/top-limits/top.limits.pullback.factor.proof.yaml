@@ -1,0 +1,34 @@
+id: top.limits.pullback.factor.proof
+kind: proof
+cluster: top-limits
+status: draft
+body: |-
+  The coordinates prescribe the answer. Send w to (a(w), b(w)), which lies in P
+  by compatibility evaluated at w. The two projections are a and b, so the map
+  is continuous. Each rival has identical coordinates at every input and hence
+  agrees.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: pullback.factor.proof
+references:
+- arche.topology.proofs
+requires:
+- atom: top.limits.pullback.test
+  capability: apply
+  reason: The reverse implication supplies continuity of the pair.
+steps:
+- id: pair
+  output: Compatibility puts the pair in P.
+- id: test
+  output: Apply the two-leg criterion.
+  after:
+  - pair
+- id: unique
+  output: Compare each coordinate pointwise.
+  after:
+  - test
+lean:
+  declaration: Arche.TopologyTests.pullLift
+  path: lean/Arche/Lessons/TopologyTests.lean
+  scope: Existence, both factorisation equations and uniqueness for every compatible pair.
+proves: top.limits.pullback.factor

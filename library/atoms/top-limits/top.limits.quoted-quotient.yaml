@@ -1,0 +1,20 @@
+id: top.limits.quoted-quotient
+kind: statement
+cluster: top-limits
+status: draft
+body: |-
+  A function from a quotient to W is continuous exactly when its composite with
+  the quotient map is continuous. In the quotient topology a subset is open
+  exactly when its full inverse image is open.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: quoted-quotient
+references:
+- arche.topology.solutions
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Distinguish a map from the result of composing it with the specified structure map.
+annotations:
+  quoted:
+  - Assumed here. See pinned Mathlib declarations continuous_coinduced_dom, continuous_quot_mk, isOpen_coinduced.

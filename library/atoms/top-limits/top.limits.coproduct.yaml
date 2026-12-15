@@ -1,0 +1,19 @@
+id: top.limits.coproduct
+kind: definition
+cluster: top-limits
+status: draft
+body: |-
+  A binary coproduct in Top has two continuous maps into a common space. For
+  each space W and two continuous maps to W, one on each piece, exactly one
+  continuous map from the common space to W restricts to them. Use the disjoint
+  union with its two inclusions. A subset is open precisely when its parts on
+  both sides are open.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: coproduct
+references:
+- B.p079-082.coproduct
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: The two inclusions and the extension must be continuous.

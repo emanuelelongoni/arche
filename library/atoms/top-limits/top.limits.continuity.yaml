@@ -1,0 +1,20 @@
+id: top.limits.continuity
+kind: definition
+cluster: top-limits
+status: draft
+body: |-
+  A topology is a family of open subsets containing the empty set and the whole
+  set, closed under arbitrary unions and finite intersections. More opens means
+  finer. In a discrete space every subset is open. In an indiscrete space only
+  the empty set and the whole space are open. A function is continuous when the
+  inverse image of each open set is open. The inverse image consists of all
+  inputs sent into that set.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: continuity
+references:
+- arche.topology.solutions
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Use the sets and functions convention to read inverse images and compose the maps.

@@ -1,0 +1,42 @@
+id: x.top.limits.squares.solution
+kind: solution
+cluster: top-limits
+status: draft
+body: |-
+  The two points allow independent lamp settings, forcing the discrete answer
+  among the two candidates. The record of the indiscrete input must admit the
+  unchanged reading, excluding discrete P. In general postcompose with the
+  projections and test via the product and subspace. Precompose with the
+  coprojections and test via the disjoint union and quotient. Pair compatible
+  readings or descend compatible values. Test the identity into the subspace or
+  from the quotient to obtain the coarsest and finest choices respectively.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: squares.solution
+references:
+- arche.topology.solutions
+requires:
+- atom: top.limits.lamps
+  capability: apply
+  reason: Use the explicit failed lamp and unique extension.
+- atom: top.limits.pullback.finest.witness
+  capability: apply
+  reason: Use the unchanged reading to reject the discrete record.
+- atom: top.limits.pullback.factor.proof
+  capability: apply
+  reason: Construct the unique matching pair.
+- atom: top.limits.pushout.factor.proof
+  capability: apply
+  reason: Descend the function through the quotient.
+- atom: top.limits.pullback.coarsest.proof
+  capability: apply
+  reason: Test the identity into the subspace.
+- atom: top.limits.pushout.finest.proof
+  capability: apply
+  reason: Test the identity from the quotient.
+lean:
+  declaration: Arche.TopologyTests.pairRecord
+  path: lean/Arche/Lessons/TopologyTests.lean
+  scope: Positive record for arbitrary readings. Other steps reuse the six listed arguments and their
+    linked declarations.
+solves: x.top.limits.squares

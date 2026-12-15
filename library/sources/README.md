@@ -63,3 +63,17 @@ Use public IDs for imports. Match edition code and digest, role, section, label,
 Use one [source map](../../schema/source.schema.json) per exercise, named by its stable unit ID. The [Roman example](F.x11.19.json) uses the commission’s F digest, `F.p212-215` and `F.x11.19`. Preserve the prompt and answer separately even where the number agrees. Use concise original summaries and public identifiers only. Each successor atom gives its map in `source.path`, a stable `source.part` and all its occurrence labels in `references`. An occurrence may cite several parts and a part may appear in several occurrences. Document and occurrence labels are valid citations only. Live prerequisites and proof targets require live atoms.
 
 Run `python3 tools/validate_atoms.py --report`, `python3 tools/validate.py`, `python3 tools/gen_anchor_check.py --check` and `python3 -m pytest -q tests`. The structural checks cover identities, inventories, mappings and citation boundaries. They make no judgement about the proposed repair.
+
+## Trace a printed passage
+
+For a construction without an exercise number, use the passage unit and
+a descriptive suffix. The [two squares](B.p079-082.squares.json) start in
+`B.p079-082` and continue in the next block. The heading and related printed
+records have role `passage`. Keep actual printed questions under `prompt`.
+`original-practice` names Archē’s own tasks and takes an origin instead of
+a printed locator. Supplied answers still need a prompt.
+
+Try `python3 tools/source.py B.p083-086.pushout` for the whole record, or
+`python3 tools/work.py coverage --edition B --unit B.p079-082` to see
+`passage_maps` and both original exercises. Neither changes the numbered
+start count or claims completion of the block.

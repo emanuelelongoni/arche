@@ -1,0 +1,30 @@
+id: top.limits.pushout.finest.proof
+kind: proof
+cluster: top-limits
+status: draft
+body: |-
+  Compare using the identity from the quotient. Into any topology keeping both
+  coprojections continuous the identity passes the two-piece test. The inverse
+  image of every rival open is itself, so the quotient topology contains every
+  rival open.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: pushout.finest.proof
+references:
+- arche.topology.proofs
+requires:
+- atom: top.limits.pushout.test
+  capability: apply
+  reason: Test the identity into the competing topology.
+steps:
+- id: identity
+  output: Use the competing topology at the target.
+- id: inclusion
+  output: The identity is continuous, so each competing open is quotient open.
+  after:
+  - identity
+lean:
+  declaration: Arche.TopologyTests.finest
+  path: lean/Arche/Lessons/TopologyTests.lean
+  scope: The quotient is finer than each competitor, with Lean ordering reversed.
+proves: top.limits.pushout.finest

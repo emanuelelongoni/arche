@@ -237,3 +237,20 @@ def test_a_changed_step_output_invalidates_the_occurrence_match_itself(tmp_path)
     assert outcome["detail"]["match_status"] == "stale"
     assert outcome["formal"]["checks"][proof]["status"] == "stale"
     assert outcome["formal"]["matched_occurrences"]["import_checked"] == 0
+
+
+def test_topology_passage_keeps_original_practice_separate_from_numbered_starts():
+    region = ("--edition", "B", "--passage", "B.p079-082", "--unit", "B.p079-082")
+    report = coverage(*region)
+    assert report["source"]["starts"] == {"of": 0}
+    assert report["source"]["informal"] == []
+    assert report["source"]["passage_maps"] == ["B.p079-082.squares"]
+    rows = report["detail"]["passage_maps"]["B.p079-082.squares"]["occurrences"]
+    assert rows["arche.topology.practice"]["role"] == "original-practice"
+    assert "pdf" not in rows["arche.topology.practice"]
+    assert report["rows"]["B.p079-082"]["source"] == "partial"
+    assert report["practice"] == {"of": 2, "with_solution": 2, "missing": 0}
+    part = coverage(*region, "--part", "B.p079-082.squares/gluing")
+    assert part["detail"]["problem"] == "x.top.limits.gluing"
+    assert part["detail"]["solutions"] == ["x.top.limits.gluing.solution"]
+    assert coverage("--edition", "B")["source"]["starts"]["of"] == 82

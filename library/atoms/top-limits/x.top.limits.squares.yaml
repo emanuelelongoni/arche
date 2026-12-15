@@ -1,0 +1,24 @@
+id: x.top.limits.squares
+kind: problem
+cluster: top-limits
+status: draft
+body: |-
+  Take the disjoint union C of two points and the matching pairs P for the
+  indiscrete pair I → ★ ← ★. Try both extreme topologies on each carrier. Check
+  both fixed legs, then the universal extension from C and the universal pairing
+  into P for every W. Give maps and an open set for every failure. For arbitrary
+  continuous cospans and spans construct the pullback and pushout. Give the
+  types of their legs, prove the two-way tests, produce the unique maps and
+  determine which extremum works.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: squares
+references:
+- arche.topology.practice
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: Test each candidate against inverse images.
+- atom: cat.products.arrows
+  capability: read
+  reason: Compose compatible maps in both directions.

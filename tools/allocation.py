@@ -140,12 +140,15 @@ def reconcile(units, events):
     owners = {}
     holds = {}
 
-    # A rejected claim may be the only link between an inquiry and a held atom.
+    # Keep the actual shared IDs. Their owners can change or release the work.
     overlaps = {}
 
-    def blockers(key, targets):
-        known = overlaps.get(key, ())
-        return [i for i, hold in holds.items() if i in known or not targets.isdisjoint(hold["ids"])]
+    def blockers(key, targets, *, check_owners=False):
+        targets = set(targets).union(overlaps.get(key, ()))
+        blocked = [i for i, hold in holds.items() if not targets.isdisjoint(hold["ids"])]
+        if check_owners:
+            blocked.extend(sorted({owners[i] for i in targets if i in owners}))
+        return blocked
 
     for event in events:
         text(event, "type", "id", "actor")
@@ -178,27 +181,29 @@ def reconcile(units, events):
             losing, branch = rejected[previous]
             root = losing["id"]
             if kind == "claim":
-                if branch[key]["state"] != "open":
-                    raise ValueError(f"{key} already claimed in displaced history")
-                branch[key].update(state="claimed", claim=event)
-                rejected[event["id"]] = losing, branch
+                # Each contender has its own dependent records. The split's
+                # child remains a template for every claim on that child.
+                child = dict(branch[key], state="claimed", claim=event)
+                rejected[event["id"]] = losing, {**branch, key: child}
             else:
                 advance(branch, event, [])
                 if kind == "split":
                     for child in branch[key]["parts"]:
-                        displaced_children[child] = root
+                        displaced_children[child] = previous
             displaced.setdefault(root, [losing]).append(event)
             conflicts[event["id"]] = conflicts[root]
             continue
         task = work[key]
         if kind == "claim":
             targets = [key, *event["ids"], *task.get("ids", [])]
-            blocked = blockers(key, set(targets))
+            blocked = blockers(key, targets, check_owners=True)
             if blocked:
-                overlaps.setdefault(key, set()).update(blocked)
-            winner = next((owners[i] for i in targets if i in owners), None)
-            if blocked or winner:
-                conflicts[event["id"]] = blocked[0] if blocked else winner
+                if task["state"] == "open":
+                    shared = overlaps.setdefault(key, set())
+                    shared.update(i for i in targets if i in owners)
+                    for hold in holds.values():
+                        shared.update(set(targets).intersection(hold["ids"]))
+                conflicts[event["id"]] = blocked[0]
                 branch = dict(task, state="claimed", claim=event, checkpoints=[], recoveries=[])
                 rejected[event["id"]] = event, {key: branch}
                 continue
@@ -215,9 +220,7 @@ def reconcile(units, events):
                 owners.pop(key)
     for key, task in work.items():
         targets = {key, *task.get("ids", []), *task.get("claim", {}).get("ids", [])}
-        blocked = blockers(key, targets)
-        if task["state"] == "open":
-            blocked.extend(sorted({owners[i] for i in targets if i in owners}))
+        blocked = blockers(key, targets, check_owners=task["state"] == "open")
         if blocked:
             task.update(blocked_by=blocked)
             if task["state"] == "open":

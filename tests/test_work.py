@@ -296,3 +296,51 @@ def test_displaced_split_keeps_child_work_out_of_the_winners_active_tasks(tmp_pa
     assert focused["conflicts"] == {"a": "b", "s": "b", "c": "b", "done": "b"}
     assert list(focused["work"]) == [ANSWER]
     assert focused["work"][ANSWER]["claim"] == winner
+
+
+def test_overlapping_inquiry_stays_blocked_while_another_author_owns_the_atom(tmp_path):
+    path = tmp_path / "events"
+    inquiry = "M066/M066.q01/survey/investigation"
+    atom = "grp.actions.orbit-stabiliser-bijection"
+    record(path, claim("ben-1", "Ben", CROSS, 1, 901, atom))
+    report = record(path, claim("ada-1", "Ada", inquiry, 2, 902, atom))
+    assert report["conflicts"]["ada-1"] == "ben-1"
+    focused = work("replay", str(path), "--unit", "M066.q01")
+    assert focused["next"] == []
+    assert focused["work"][inquiry]["blocked_by"] == ["ben-1"]
+    retry = claim("d", "Dan", inquiry, 3, 905, "other")
+    assert record(path, retry)["conflicts"]["d"] == "ben-1"
+    record(path, dict(type="checkpoint", at=4, id="cp", actor="Ben", key=CROSS, claim="ben-1",
+                      expires=6, remaining="Compare the nonzero morphism test", revision="abcde345"))
+    record(path, dict(type="recover", at=7, id="rec", actor="Steward", key=CROSS, claim="ben-1",
+                      checkpoint="cp", checks="Rechecked the tracker and codex/Ben",
+                      claims_inactive=True, branch_inactive=True))
+    assert work("replay", str(path), "--unit", "M066.q01")["next"] == [inquiry]
+
+
+def test_late_parent_winner_preserves_both_competing_child_claims(tmp_path):
+    path = tmp_path / "events"
+    first = claim("ben-2", "Ben", ANSWER, 12, 904, "sim.identity")
+    prior = claim("prior-author", "Dee", ANSWER, 12, 888, "sim.identity")
+    parts = [dict(demand="identity", route="direct", task="Derive the right identity"),
+             dict(demand="pairing", route="source", task="Check the pairing")]
+    split = dict(type="split", id="parts", actor="Ben", at=13, claim="ben-2", key=ANSWER,
+                 parts=parts)
+    child = claim("ben-3", "Ben", "M037/R.x1.6/identity/direct", 14, 904, "sim.identity.direct")
+    competitor = claim("other-child", "Dan", child["key"], 14, 905, "sim.identity.direct")
+    finish = dict(type="finish", id="done", actor="Ben", at=15, claim="ben-3",
+                  key=child["key"], evidence="Simulation only")
+    for event in (first, split, child, competitor, finish):
+        record(path, event)
+    assert work("replay", str(path))["conflicts"]["other-child"] == "ben-3"
+    report = record(path, prior)
+    assert report["assigned"] == {"Dee": [ANSWER]}
+    assert report["displaced"] == {"ben-2": [first, split, child, competitor, finish]}
+    wrong = dict(finish, id="mismatch", claim="other-child")
+    assert run_tool("work.py", "record", str(path), json.dumps(wrong)).returncode
+    dan = dict(finish, id="dan-finish", actor="Dan", claim="other-child", at=16)
+    record(path, dan)
+    focused = work("replay", str(path), "--unit", "R.x1.6")
+    assert focused["displaced"]["ben-2"][-1] == dan
+    assert list(focused["work"]) == [ANSWER]
+    assert focused["work"][ANSWER]["claim"] == prior

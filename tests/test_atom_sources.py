@@ -1,6 +1,7 @@
 """Archived document IDs resolve citations without becoming mathematical targets."""
 import json
 from pathlib import Path
+import shutil
 import sys
 
 import pytest
@@ -75,4 +76,84 @@ def test_inventory_detects_a_stale_kind_count(archive):
     path, atom = archive
     path.write_text(yaml.safe_dump(dict(atom, kind="explanation")))
     with pytest.raises(ValueError, match="test: cluster inventory"):
+        validate_atoms.check()
+
+
+def test_archived_document_cannot_be_proved(archive):
+    path, atom = archive
+    path.write_text(yaml.safe_dump(dict(atom, kind="proof", proves="lesson.test")))
+    with pytest.raises(ValueError, match="invalid proves target"):
+        validate_atoms.check()
+
+
+@pytest.fixture
+def with_source(archive):
+    lib = validate_atoms.LIB
+    library = validate_atoms.ROOT / "library"
+    (lib / "sources").mkdir()
+    for name in ("sources/F.x11.19.json", "clusters/finite-fields.json"):
+        shutil.copyfile(library / name, lib / name)
+    shutil.copytree(library / "atoms/finite-fields", lib / "atoms/finite-fields")
+    return archive
+
+
+def test_occurrence_and_legacy_mentions_can_coexist(with_source, capsys):
+    validate_atoms.check()
+    report = capsys.readouterr().out
+    assert "0 unresolved citation targets, 1 cited source documents" in report
+    assert "3 cited source occurrences" in report
+
+
+@pytest.mark.parametrize("edge, error", [
+    ({"kind": "proof", "proves": "F.x11.19"}, "invalid proves target"),
+    ({"requires": [{"atom": "F.x11.19.answer", "capability": "read", "reason": "Test."}]},
+     "invalid required atom"),
+])
+def test_occurrence_cannot_be_a_mathematical_edge(with_source, edge, error):
+    path, atom = with_source
+    path.write_text(yaml.safe_dump(dict(atom, **edge)))
+    with pytest.raises(ValueError, match=error):
+        validate_atoms.check()
+
+
+def test_preserve_exact_split_correspondence(with_source):
+    source = validate_atoms.LIB / "sources/F.x11.19.json"
+    data = json.loads(source.read_text())
+    data["successors"]["field"] = "test.proposition"
+    source.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="field"):
+        validate_atoms.check()
+
+
+def test_source_atom_cannot_be_orphaned_by_a_removed_part(with_source):
+    source = validate_atoms.LIB / "sources/F.x11.19.json"
+    data = json.loads(source.read_text())
+    del data["successors"]["field"]
+    for row in data["occurrences"].values():
+        if "field" in row["parts"]:
+            row["parts"].remove("field")
+    source.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="field"):
+        validate_atoms.check()
+
+
+@pytest.mark.parametrize("bad", [
+    {"pdf": [215, 237]}, {"pdf": [215, 214]}, {"y": -1},
+    {"private_path": "private-copy.pdf"}, {"order": 2}, {"parts": []},
+])
+def test_invalid_or_private_locators_cannot_be_published(with_source, bad):
+    source = validate_atoms.LIB / "sources/F.x11.19.json"
+    data = json.loads(source.read_text())
+    data["occurrences"]["F.x11.19"].update(bad)
+    source.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="F.x11.19"):
+        validate_atoms.check()
+
+
+def test_each_split_keeps_all_its_recorded_appearances(with_source):
+    source = validate_atoms.LIB / "sources/F.x11.19.json"
+    data = json.loads(source.read_text())
+    data["occurrences"]["F.x11.19.answer"]["parts"].remove("field")
+    source.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="field"):
         validate_atoms.check()

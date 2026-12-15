@@ -1,0 +1,154 @@
+"""Follow a public source occurrence or a draft atom back to its source."""
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+
+import yaml
+from jsonschema import Draft202012Validator
+
+
+LIB = Path(__file__).resolve().parents[1] / "library"
+
+
+def unique(items):
+    result = dict(items)
+    if len(result) != len(items):
+        raise ValueError("Duplicate source key")
+    return result
+
+
+def sources(library):
+    schema = LIB.parent / "schema/source.schema.json"
+    validator = Draft202012Validator(json.loads(schema.read_text(encoding="utf-8")))
+    for path in sorted((library / "sources").glob("*.json")):
+        record = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+        error = next(validator.iter_errors(record), None)
+        if error:
+            raise ValueError(f"{path.stem}: invalid public source at {error.json_path}")
+        rows = record["occurrences"]
+        if path.stem != record["unit"] or rows.get(path.stem, {}).get("role") != "prompt":
+            raise ValueError(f"{path.stem}: missing exercise heading")
+        if len({row["order"] for row in rows.values()}) != len(rows):
+            raise ValueError(f"{path.stem}: duplicate reading position")
+        for key, row in rows.items():
+            if "pdf" in row:
+                first, last = row["pdf"]
+                if not first <= last <= record["edition"]["pages"] or row["printed"][0] > row["printed"][1]:
+                    raise ValueError(f"{key}: invalid page interval")
+        yield path, record
+
+
+def trace(key):
+    for path, record in sources(LIB):
+        occurrences = record["occurrences"]
+        successors = record["successors"]
+        if key in occurrences:
+            appearances = [key]
+        elif key in successors.values():
+            appearances = [name for name, row in occurrences.items()
+                           if any(successors[p] == key for p in row["parts"])]
+        else:
+            continue
+        atoms = {}
+        for target in successors.values():
+            file, = (LIB / "atoms").glob(f"*/{target}.yaml")
+            atom = yaml.safe_load(file.read_text(encoding="utf-8"))
+            atoms[target] = {field: atom[field] for field in ("kind", "status", "body")}
+        return dict(record, appearances=appearances, atoms=atoms, private="not-requested")
+    # A legacy document, marker or live successor resolves through the original
+    # crosswalk. Keep this archive separate from edition and PDF attribution.
+    root = LIB / "migration"
+    walk = json.loads((root / "crosswalk.json").read_text(encoding="utf-8"))
+    labels = {label for label, ids in walk.items() if label == key or key in ids}
+    archive = {}
+    for path in sorted((root / "lessons").rglob("*.json")):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        name = record["frontmatter"]["id"]
+        links = {k: walk[k] for k in record["units"] if name == key or k in labels}
+        if links or name == key:
+            archive[name] = dict(path=path.relative_to(LIB.parent).as_posix(), successors=links)
+    if not archive:
+        return {"error": "unknown-source"}
+    revision = json.loads((root / "revision.json").read_text(encoding="utf-8"))
+    return dict(archive=archive, revision=revision["revision"])
+
+
+def reconcile(report, imports):
+    """Match independent observations to public occurrences without changing the map."""
+    printed = {k: v for k, v in report["occurrences"].items() if "pdf" in v}
+    remaining = {k: set(v["parts"]) for k, v in printed.items()}
+    aliases = {}
+    for path in imports:
+        data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+        if any(data[k] != report["edition"][k] for k in ("code", "sha256")):
+            return "changed-edition"
+        for row in data["occurrences"]:
+            fields = ("role", "section", "label", "pdf", "printed", "y")
+            matches = [name for name, old in printed.items()
+                       if all(row[k] == old[k] for k in fields)]
+            if len(matches) != 1:
+                return "unmatched-heading"
+            key, = matches
+            alias = row["id"]
+            if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9.-]*", alias):
+                return "invalid-import"
+            if (alias in report["atoms"] or (alias in report["occurrences"] and alias != key)
+                    or aliases.setdefault(alias, key) != key):
+                return "conflicting-alias"
+            if not isinstance(row["parts"], dict):
+                return "invalid-import"
+            for part, target in row["parts"].items():
+                if part not in printed[key]["parts"] or report["successors"][part] != target:
+                    return "conflicting-target"
+                remaining[key].discard(part)
+    report["aliases"] = dict(sorted(aliases.items()))
+    report["missing"] = {k: sorted(v) for k, v in remaining.items() if v}
+
+
+def resolve(report, copy):
+    digest = hashlib.sha256()
+    try:
+        with copy.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+    except OSError:
+        return "unavailable"
+    if digest.hexdigest() != report["edition"]["sha256"]:
+        return "changed-edition"
+    report["locator"] = {
+        name: {"page": row["pdf"][0], "y": row["y"]}
+        for name, row in report["occurrences"].items() if "pdf" in row
+    }
+    return "matched"
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("key")
+    parser.add_argument("--copy", type=Path, help="check the fingerprint of a private PDF")
+    parser.add_argument("--import", dest="imports", action="append", type=Path,
+                        help="compare one or more independent source readings")
+    args = parser.parse_args()
+    try:
+        report = trace(args.key)
+    except (OSError, KeyError, TypeError, ValueError, yaml.YAMLError):
+        report = {"error": "invalid-public-map"}
+    if "edition" not in report:
+        if (args.copy or args.imports) and "archive" in report:
+            report["error"] = "no-edition"
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        raise SystemExit("error" in report)
+    if args.imports:
+        try:
+            error = reconcile(report, args.imports)
+        except (OSError, KeyError, TypeError, ValueError):
+            error = "invalid-import"
+        if error:
+            report["error"] = error
+    if args.copy and "error" not in report:
+        report["private"] = resolve(report, args.copy)
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+    raise SystemExit("error" in report or bool(report.get("missing"))
+                     or report["private"] not in ("matched", "not-requested"))

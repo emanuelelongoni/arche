@@ -43,6 +43,27 @@ first or split the grid first. Open either proof’s evidence and return to
 your attempt. The [replay guide](../evidence/orbit-counting.md) explains
 how to inspect a dated local build and the rejected proof substitutions.
 
+## Carry a question between sets and groups · M091
+
+From the repository root run `python3 tools/product_reading.py`, then open
+`build/study/product-return.html` in the same checkout. The command assembles
+the passages above into a single offline reading. Run it again after changing
+the lessons. The template is an input to the command.
+
+* Start with **sets**. Try the dial, change the wiring and follow *Try one point*.
+  Make a request at the desk and propose a test. Follow the proof when ready.
+* Start with **groups** for direct products exercise 11. Write an idea before
+  asking for hints. Follow *Visit the desk*, try a rule, then practise on the
+  mixed readings. Return directly to your exercise proof or revisit your rule.
+* If you know pairing, go straight to the one-point question. Change your
+  source after testing it. The feedback belongs only to the current proposal.
+
+Use the links in the reading to return. Your open question and attempts stay
+in the tab. Reloading starts a fresh reading. There is no save or upload.
+Without JavaScript the same passages form a linear reading with local links,
+native disclosures and manual practice. Browser Find can then open answers.
+The [evidence guide](../evidence/product-return.md) includes spoilers.
+
 ## Try both starts for orbit–stabiliser
 
 1. **Without coset equality**, keep *Walk me through cosets*. Try an answer, follow *Take a detour through cosets*, read why one element suffices, then return to the same question. Your attempt stays in the text box on this page.
@@ -109,6 +130,7 @@ lake env lean ../tests/orbit_counting.lean
 lake env lean ../tests/two_point_action.lean
 lake env lean ../tests/pair_codes.lean
 lake env lean ../tests/one_probe.lean
+lake env lean ../tests/lattice_probe.lean
 lake env lean ../tests/finite_towers.lean
 lake env lean ../tests/unique_left_identity.lean
 ```
@@ -134,9 +156,8 @@ The two moves and their readings at off are the `states`, `idle` and `off`
 steps of `Arche.TwoPointAction.toggle`. The coset detour substitutes
 `a = h` and `b = g` in the same representative test.
 This slice saves the orbit question only. It adds no capability assessment,
-cross-device recovery or new proof. A product return (M091) needs its own
-task, examples and history. Recheck the assembled joins and independent
-review on the proposed revision.
+cross-device recovery or new proof. The product reading keeps its attempts
+in memory only and never uses the orbit history.
 
 ## Product question · M005 fixture
 
@@ -156,8 +177,8 @@ and addition modulo two. The diagram and the two equations stand alone.
    searching again immediately.
 2. Choose *Propose a new test*. Enter `1`, then `all sources`, then `ℤ`.
    The first fails for groups. The next two match distinct rules. Try
-   `ℤ × ℤ` to see an ungraded proposal. Only the comparison reveals both
-   repairs at once. A name match does not assess the argument.
+   `ℤ × ℤ` for a third proposal with its own proof. Try `ℤ × C₂` for
+   an ungraded proposal. A name match does not assess the argument.
 3. Source key `M005/S.p115-116/product-test/discovery` spans Smith 3.4a
    §12.1(a–b), printed 97–98, diagram (P) and Definition 47. See the
    [M017 map](../evidence/pair-codes.md) and
@@ -167,8 +188,7 @@ and addition modulo two. The diagram and the two equations stand alone.
    new tab. M084 (#246) tests the two zero readings against identity and
    zero from C₂, then parity and zero from ℤ. Compare evaluation at one
    with the existing kernel argument. Close that tab to return here.
-   M091 (#263) should join the certified material to the actual attempt,
-   keeping the open question on both return routes.
-   No fixture supplies proof evidence or resolves source coverage.
+   For the assembled reading with a return to the exact attempt,
+   see M091 above. A source-name match supplies no proof evidence.
 
 </details>

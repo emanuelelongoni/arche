@@ -10,6 +10,7 @@
 <body>
 <header><strong>Archē</strong> Group theory</header>
 <main>
+  <!-- reading:probe -->
   <div class="meta">A return to direct products <span>Draft</span></div>
   <h1>Can one group detect a product?</h1>
   <p class="lead">Hand me a pair in G × H and I can read off its two entries.
@@ -243,42 +244,66 @@
     </details>
   </section>
 
+  <!-- /reading:probe -->
+
+  <!-- reading:exercise -->
   <section>
-    <div class="meta">Back to group theory</div>
+    <div class="meta">Direct products · Exercise 11</div>
     <h2>Which proof would you hand in?</h2>
-    <p>Here is the challenge from direct products, exercise 11.
-      As above, θ sends x to (q₁(x), q₂(x)).
-      Suppose P passes the test at every group. Prove θ is injective by testing
-      on a subgroup of P, then prove it is surjective by testing on ℤ.
-      Do this without constructing any map from G × H to P.</p>
-    <p>Did your argument above meet those instructions? Which use of the
-      hypothesis could you now dispense with if the instructions were lifted?</p>
+    <p>Let P, G and H be groups. You have two homomorphisms q₁ ∶ P → G and
+      q₂ ∶ P → H. Suppose that for every group S and every pair of homomorphisms
+      a ∶ S → G, b ∶ S → H there is exactly one homomorphism u ∶ S → P with</p>
+    <p class="lead">q₁ ∘ u = a &nbsp; and &nbsp; q₂ ∘ u = b.</p>
+    <p>Read u first, then q₁ or q₂. Let θ ∶ P → G × H be given by
+      θ(x) = (q₁(x), q₂(x)). Prove that θ is injective by applying the property
+      to a subgroup of P, then prove it is surjective by applying it to the
+      integers ℤ. Do this <strong>without constructing any map from G × H to P</strong>.</p>
+    <label for="exercise">Your proof of exercise 11</label>
+    <textarea id="exercise" rows="5" autocomplete="off"></textarea>
     <details>
-      <summary>Hint · Where did both entries disappear?</summary>
-      <div><p>Collect the elements sent to (e, e). Find two maps from that
-        subgroup into P that agree after each projection.</p></div>
+      <summary>Hint 1 · What can uniqueness compare?</summary>
+      <div><p>Choose your subgroup as the source. What would let you identify
+        two different-looking maps from it to P?</p></div>
+    </details>
+    <details>
+      <summary>Hint 2 · Where did both entries disappear?</summary>
+      <div><p>Write e for the identity of each group. Collect the elements sent to
+        (e, e). Which two maps from that subgroup have both readings constantly e?</p></div>
+    </details>
+    <details>
+      <summary>Hint 3 · One preimage at a time</summary>
+      <div><p>For a fixed pair (g, h), which two homomorphisms from ℤ give
+        those values at 1? What can you do with a lift of that request?</p></div>
     </details>
     <details class="solution">
       <summary>Compare with the exercise</summary>
       <div>
+        <p>Use uniqueness to rule out collisions and existence to reach a given
+          pair. First, θ is a homomorphism since its two coordinates are
+          homomorphisms and multiplication in G × H is coordinatewise.</p>
         <p><strong>Injectivity from a subgroup.</strong> Write e for the identity in each group. Let N be the kernel of θ,
           the subgroup of elements whose two readings are identities.
           Both the inclusion N → P and the constant map to the identity of P
-          have precisely the same two projections. Use uniqueness at N for those
+          are homomorphisms. Their two projections are trivial, by the definition
+          of N for the first map and preservation of identity for the second. Use uniqueness at N for those
           trivial requests. The two maps agree, so every element of N is the identity.
           The trivial-kernel criterion makes θ injective.</p>
         <p><strong>Surjectivity from ℤ.</strong> Take (g, h), ask for n ↦ gⁿ
-          and n ↦ hⁿ, then evaluate a lift at 1. Its image under θ is (g, h).
+          and n ↦ hⁿ. These are homomorphisms by the laws of integer powers.
+          Take a lift u. Its value at 1 satisfies θ(u(1)) = (g¹, h¹) = (g, h).
           Only existence at ℤ was used here, and we never built an inverse.</p>
-        <p><strong>What changed?</strong> The old solution calls in N for uniqueness.
-          The new one asks uniqueness at ℤ to compare the powers of two proposed entries.
-          We can now certify a product using a source chosen before we even see P.
-          That gives a stronger theorem, but handing in the new proof alone
-          would skip the required subgroup argument and construct a forbidden map.</p>
-        <a href="#proof">Look again at your proof</a>
+        <p><strong>What changed?</strong> This solution calls in N for uniqueness.
+          In the alternative integer test one assumes the property only for ℤ.
+          Uniqueness there compares the power maps of two proposed entries.
+          The proof then builds an inverse to reach every group.
+          That gives a stronger theorem, but handing it in here would skip the
+          required subgroup argument and construct a forbidden map.</p>
+        <a href="#exercise">Return to your exercise proof</a>
       </div>
     </details>
   </section>
+
+  <!-- /reading:exercise -->
 
   <details class="evidence">
     <summary>Sources and evidence · Includes answers</summary>

@@ -1,0 +1,23 @@
+{
+  "path": "library/evidence/replays/ring.residues.sage.py",
+  "sha256": "0fc45edc725433bf964cb3d7e44b68ca0ba2e1495f1a999aef7308085745bfaa",
+  "exit": 0,
+  "output_lines": 3,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=\"$PWD/build/dot_sage\" timeout 60 sage -python library/evidence/replays/ring.residues.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "ring.residues.digits",
+    "ring.residues.bounds.witness",
+    "ring.residues.noncofinal.witness",
+    "x.ring.residues.slip.solution",
+    "x.ring.residues.binary.solution"
+  ],
+  "scope": "Every four-digit tuple in bases 2, 3, 5 and 7. Check all reductions through level 4 including the blank level, recover each digit and compare the final prefix with the integer. Check the missed modulus only through level 4. Replay the two examples. No infinite conclusion follows. No diagnostics.",
+  "output": [
+    "Sage 10.10",
+    "3123 four-digit prefixes in bases 2, 3, 5 and 7. Modulus p + 1 missed through level 4.",
+    "First clash at 81 to 27. Repaired slip and binary practice passed."
+  ]
+}

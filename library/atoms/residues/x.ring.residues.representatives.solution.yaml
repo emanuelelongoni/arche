@@ -1,0 +1,23 @@
+id: x.ring.residues.representatives.solution
+cluster: residues
+kind: solution
+status: draft
+body: Choose the unique remainder in each class. Reducing the class gives the same number
+  as taking the smaller remainder. Conversely take classes of the readings. These agree under
+  reduction by the defining equations. Each class is recovered by the class of its representative
+  and each representative by the bound. The blank level has the unique value 0.
+source:
+  path: library/sources/A.xVIII.1.19.json
+  part: representatives-solution
+references:
+- arche.residues.digits
+solves: x.ring.residues.representatives
+requires:
+- atom: ring.residues.representatives.proof
+  capability: apply
+  reason: Use the named argument in full for this demand.
+lean:
+  declaration: Arche.Residues.representatives
+  path: lean/Arche/Lessons/Rings/Residues.lean
+  scope: A coordinatewise equivalence for p > 0. The lemma blank and the positive-index equivalence
+    withBlank handle r = 0.

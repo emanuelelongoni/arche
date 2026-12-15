@@ -1,0 +1,42 @@
+id: ring.residues.full.proof
+cluster: residues
+kind: proof
+status: draft
+body: A multiple of n is a multiple of each divisor m. Hence reduction of an integer representative
+  is independent of the representative, preserves ring operations, gives the identity at equal
+  moduli and composes. Every target class has an integer representative to lift. A product
+  refines either factor. Pack compatible maps into tuples and use coordinate uniqueness as
+  for ideal powers.
+source:
+  path: library/sources/A.xVIII.1.20.json
+  part: full-proof
+references:
+- arche.residues.moduli
+proves: ring.residues.full
+requires:
+- atom: ring.residues.all
+  capability: read
+  reason: Take reductions for all divisibility pairs of positive moduli.
+- atom: ring.residues.cone.proof
+  capability: apply
+  reason: Reuse the tuple argument with this diagram in place of ideal powers.
+lean:
+  declaration: Arche.Residues.allLimit
+  path: lean/Arche/Lessons/Rings/Residues.lean
+  scope: Universal property specialised to positive moduli. See fullArrows for composition
+    and surjectivity and common for directedness.
+steps:
+- id: arrows
+  output: Use the same integer at every level to obtain surjectivity and composition.
+  inputs:
+  - ring.residues.all
+- id: common
+  output: The product is a common multiple.
+  after:
+  - arrows
+- id: tuples
+  output: Pack every cone uniquely.
+  after:
+  - common
+  inputs:
+  - ring.residues.cone.proof

@@ -1,0 +1,35 @@
+id: cat.cofinal.reach.witness
+kind: witness
+cluster: cat-cofinal
+status: draft
+body: |-
+  Take two isolated indices, both mapping to the sole object
+  of the one-object category with only its identity. Identities
+  go to identities. This functor hits the only object. The original
+  diagram assigns the singleton to it. Colour the two independent
+  copies red and blue respectively. The only required equations
+  concern identities. Any original leg would give one colour on
+  both copies, contradicting their different values.
+source:
+  path: library/study/cofinal-stages.html
+references: []
+refutes: cat.cofinal.reach
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use the identity laws for the two isolated indices.
+- atom: cat.cofinal.cocone
+  capability: apply
+  reason: One original leg would have to yield both legs after reindexing.
+steps:
+- id: hit
+  output: The functor reaches the sole target index.
+- id: two
+  output: Each colour separately respects the identity.
+- id: fail
+  after: [hit, two]
+  output: No one colour induces both.
+lean:
+  declaration: Arche.CofinalStages.duplicate
+  path: lean/Arche/Lessons/Category/CofinalStages.lean
+  scope: Discrete two-object source and one-object target. The two colours form a cocone which no single leg induces.

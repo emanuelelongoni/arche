@@ -1,0 +1,17 @@
+id: x.ring.residues.units
+cluster: residues
+kind: problem
+status: draft
+body: Prove that a p-adic integer is invertible exactly when a₀ ≠ 0.
+source:
+  path: library/sources/A.xVIII.1.19.json
+  part: units
+references:
+- A.xVIII.1.19
+- x.ring.residues.padic
+task:
+  context: x.ring.residues.padic
+requires:
+- atom: ring.residues.digits
+  capability: apply
+  reason: Read the first digit of a p-adic integer.

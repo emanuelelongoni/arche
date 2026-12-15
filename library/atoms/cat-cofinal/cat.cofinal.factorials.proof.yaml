@@ -1,0 +1,38 @@
+id: cat.cofinal.factorials.proof
+kind: proof
+cluster: cat-cofinal
+status: draft
+body: |-
+  **Pick a sheet.** For d positive use d! because it has factor d.
+  **Compare retained choices.** Two factorials both divide the
+  factorial at the larger index. Use this retained upper bound
+  in the extension proof. Choices agree there. For d ∣ e use e!
+  at both stages. At a retained stage the identity works, and any
+  extension has to agree with the route through d!.
+source:
+  path: library/study/cofinal-stages.html
+references: []
+proves: cat.cofinal.factorials
+requires:
+- atom: cat.cofinal.extension.proof
+  capability: apply
+  reason: Use the reconstruction step with the displayed upper bound and the explicit choice at each stage.
+- atom: cat.cofinal.degrees
+  capability: apply
+  reason: Translate d ∣ d! into a diagram arrow.
+steps:
+- id: pick
+  output: Each degree reaches its own factorial.
+- id: meet
+  output: Two factorial stages meet at the factorial of the larger index.
+- id: reconstruct
+  after: [pick, meet]
+  output: The agreement, identity and uniqueness checks apply to these choices.
+relations:
+- relation: illuminates
+  target: fld.finite.factorials.proof
+  reason: Compare the same choice d! for the separate field exhaustion question.
+lean:
+  declaration: Arche.CofinalStages.factorialExtension
+  path: lean/Arche/Lessons/Category/CofinalStages.lean
+  scope: Apply reconstruct with d ↦ d! and factorialMeets using the maximum index. No choice of a factorisation through an arbitrary functor.

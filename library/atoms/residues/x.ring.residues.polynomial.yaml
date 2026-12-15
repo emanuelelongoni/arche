@@ -1,0 +1,18 @@
+id: x.ring.residues.polynomial
+cluster: residues
+kind: problem
+status: draft
+body: Apply the construction to (x) in R[x] and identify the completion as the formal power
+  series ring R[[x]] of III.1.3.
+source:
+  path: library/sources/A.xVIII.1.17.json
+  part: polynomial
+references:
+- A.xVIII.1.17
+- x.ring.residues.completion
+task:
+  context: x.ring.residues.completion
+requires:
+- atom: ring.residues.system
+  capability: read
+  reason: Use the arrows for powers of the polynomial variable.

@@ -1,0 +1,17 @@
+id: cat.cofinal.cocone
+kind: definition
+cluster: cat-cofinal
+status: draft
+body: |-
+  For a diagram D, give a vertex X and a leg bᵢ from D(i) to X
+  for each index i. Along every arrow from i to j the leg bᵢ
+  equals that diagram arrow followed by bⱼ. For a poset this reads
+  bᵢ = bⱼ ∘ D(i, j) for each i ≤ j.
+source:
+  path: library/sources/S.p190-193.cocone.json
+  part: cocone
+references: [S.p190-193.cocone]
+requires:
+- atom: cat.cofinal.diagram
+  capability: read
+  reason: Identify the source and target of each arrow used in the leg equation.

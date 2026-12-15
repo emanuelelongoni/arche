@@ -1,0 +1,16 @@
+id: ring.residues.system
+cluster: residues
+kind: definition
+status: draft
+body: Use the diagram of quotient rings R/Iʳ. For s ≤ r the reduction sends the class of x
+  to the class of x in R/Iˢ. A cone from B has ring maps fᵣ to the reports whose composites
+  with these reductions are the corresponding lower maps.
+source:
+  path: library/sources/A.xVIII.1.17.json
+  part: system
+references:
+- arche.residues.cone
+requires:
+- atom: ring.residues.quotient
+  capability: read
+  reason: Read the quotient and the maps induced by containment of ideals.

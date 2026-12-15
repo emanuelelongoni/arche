@@ -1,0 +1,93 @@
+{
+  "id": "ring.residues",
+  "scope": "Ideal powers and integer residues. Distinguish the fixed prime tower from divisibility over all positive moduli.",
+  "blueprint": "library/evidence/residues.md",
+  "anchors": [
+    {
+      "id": "x.ring.residues.completion",
+      "gist": "Take a commutative ring R and an ideal I. For s ≤ r use Iʳ ⊆ Iˢ to reduce R/Iʳ to R/Iˢ."
+    },
+    {
+      "id": "ring.residues.quotient",
+      "gist": "Use commutative rings with identity and ring maps preserving 1. A class in R/J identifies elements whose difference lies in J. The projection preserves ring operations. A quotient map through a larger ideal keeps the same representative."
+    },
+    {
+      "id": "ring.residues.system",
+      "gist": "Use the diagram of quotient rings R/Iʳ. For s ≤ r the reduction sends the class of x to the class of x in R/Iˢ. A cone from B has ring maps fᵣ to the reports whose composites with these reductions are the corresponding lower maps."
+    },
+    {
+      "id": "ring.residues.cone",
+      "gist": "The compatible tuples in the product of the quotient rings form a commutative ring L. For every cone f from B there is exactly one ring map F into L whose rth coordinate is fᵣ."
+    },
+    {
+      "id": "ring.residues.kernel",
+      "gist": "The canonical map from R to the I-adic completion has kernel exactly the intersection of the powers of I."
+    },
+    {
+      "id": "x.ring.residues.padic",
+      "gist": "For a positive prime p, let ℤₚ be the inverse limit of ℤ/pʳℤ under reduction, r ≥ 1. Write ℚₚ for its field of fractions."
+    },
+    {
+      "id": "ring.residues.tower",
+      "gist": "For a positive prime p, a p-adic integer is a tuple of classes in ℤ/pʳℤ, r ≥ 1, compatible under reduction for every s ≤ r. Operations are coordinatewise. We may include the forced class modulo one."
+    },
+    {
+      "id": "ring.residues.division",
+      "gist": "Use Euclidean division of a natural number x by a positive m. The unique outputs q and b satisfy x = b + mq and 0 ≤ b < m. We write x % m for b."
+    },
+    {
+      "id": "ring.residues.readings",
+      "gist": "A reading in base p is a sequence Aᵣ of whole numbers with Aᵣ < pʳ and Aᵣ % pˢ = Aₛ for s ≤ r. A₀ denotes the blank report modulo one."
+    },
+    {
+      "id": "ring.residues.representatives",
+      "gist": "The compatible classes at powers of p correspond bijectively to bounded readings."
+    },
+    {
+      "id": "ring.residues.digits",
+      "gist": "For a positive prime p each bounded reading has exactly one digit sequence aᵢ in [0,p) with Aᵣ = ∑_{i<r} pⁱaᵢ for every r. Every such sequence gives a reading."
+    },
+    {
+      "id": "ring.residues.bounds",
+      "gist": "Every choice of four nonnegative reports below 3, 9, 27 and 81 respectively extends to a compatible family at powers of three."
+    },
+    {
+      "id": "x.ring.residues.krull",
+      "gist": "Let I be an ideal of a commutative Noetherian ring R and J the intersection of its powers. Assume IJ = J."
+    },
+    {
+      "id": "x.ring.residues.endomorphisms",
+      "gist": "Let ℤ̂ be the limit of ℤ/nℤ over positive integers under reduction along divisibility. Prove a ring isomorphism with End of the additive group ℚ/ℤ. Determine the image of 1/n by a numerator modulo n and examine compatibility when m divides n."
+    },
+    {
+      "id": "ring.residues.all",
+      "gist": "Use the positive integers ordered by divisibility. For m ∣ n take the ring homomorphism ℤ/nℤ → ℤ/mℤ induced by sending each integer representative to itself. Denote the ring of compatible tuples by ℤ̂."
+    },
+    {
+      "id": "ring.residues.full",
+      "gist": "The divisibility system has onto reductions and common refinements. Its compatible tuples satisfy the inverse limit property."
+    },
+    {
+      "id": "ring.residues.restriction",
+      "gist": "For a positive prime p, selecting the entries of ℤ̂ at powers of p defines a ring map to ℤₚ."
+    },
+    {
+      "id": "ring.residues.noncofinal",
+      "gist": "For a fixed positive prime p, every positive integer divides some power pʳ."
+    },
+    {
+      "id": "x.ring.residues.prime-product",
+      "gist": "Let B be a commutative ring with compatible maps to ℤ/pʳℤ for every prime p and every positive exponent r."
+    }
+  ],
+  "inventory": {
+    "problem": 19,
+    "definition": 6,
+    "statement": 6,
+    "proof": 6,
+    "solution": 6,
+    "refuted-claim": 2,
+    "witness": 2,
+    "construction": 1
+  }
+}

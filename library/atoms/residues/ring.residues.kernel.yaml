@@ -1,0 +1,15 @@
+id: ring.residues.kernel
+cluster: residues
+kind: statement
+status: draft
+body: The canonical map from R to the I-adic completion has kernel exactly the intersection
+  of the powers of I.
+source:
+  path: library/sources/A.xVIII.1.17.json
+  part: kernel-statement
+references:
+- arche.residues.cone
+requires:
+- atom: ring.residues.quotient
+  capability: read
+  reason: Convert a zero class to ideal membership and back.

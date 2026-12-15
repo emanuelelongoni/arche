@@ -1,0 +1,25 @@
+id: x.ring.residues.digits
+cluster: residues
+kind: problem
+status: draft
+body: Show that p-adic integers amount to unique infinite expansions with digits 0 ≤ aᵢ <
+  p. The first r places give Aᵣ = ∑_{i<r} pⁱaᵢ.
+source:
+  path: library/sources/A.xVIII.1.19.json
+  part: digits
+references:
+- A.xVIII.1.19
+- x.ring.residues.padic
+task:
+  context: x.ring.residues.padic
+  hints:
+  - ask: Compare two lengths and locate the part lost on reduction.
+    assumes:
+    - ring.residues.readings
+  - ask: Divide the longer report by the smaller modulus and use the upper bound.
+    assumes:
+    - ring.residues.division
+requires:
+- atom: ring.residues.readings
+  capability: read
+  reason: Interpret each finite prefix as its bounded reading.

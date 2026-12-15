@@ -53,7 +53,9 @@ Tab moves among controls, arrow keys change the choice and Enter follows a link 
    and use *Save attempt at this detour*. You can also save at the question.
 2. Reload the page. It opens without your writing. Choose *Resume saved attempt*,
    then follow the return link. Check the same question, the lamp and the first hint.
-   The solution stays closed even if you opened it before saving.
+   The solution and its evidence each need a fresh request. The reader checks
+   each saved hint and example against its original content. If one changed or
+   disappeared, you can still resume your work with the unchanged help.
 3. Edit your attempt and save again. Select an earlier revision and resume it to
    compare. Your self-report is optional. Reading or opening help earns no credit.
 4. Reload, select *I know left cosets*, then resume. Your new choice skips the detour
@@ -64,8 +66,10 @@ Save only on a private browser profile. Each explicit save keeps an unencrypted
 revision in browser storage, including which help you opened. Anyone with access
 to that profile can read it. Local file storage depends on the browser and the
 file location. Check the save message before leaving. If storage is unavailable,
-keep the tab open. *Discard all attempts* asks before erasing this question’s
-revisions and clearing the current draft. Close other copies of the page too.
+keep the tab open. *Discard all attempts* asks before clearing the current draft
+and erasing this version’s history. It keeps another version’s saved work.
+If erasure fails, the page still clears and warns that saved attempts may remain.
+Close other copies of the page too.
 
 For sharing, use *Download the public question* or the
 [standalone question](orbit-question.html) without scripts. Both give the task

@@ -349,9 +349,29 @@ test('after the example is withdrawn the same question can resume without a stal
   })
   await next.goto('https://study.invalid/orbit-stabiliser.html')
   await next.getByText(/try a lamp/i).click()
+  await next.getByText(/first hint/i).click()
+  await next.getByText(/second hint/i).click()
+  await next.getByText(/show solution/i).click()
   const note = 'I have a candidate for H.'
   await next.getByRole('textbox').fill(note)
   await next.getByRole('button', { name: /^save attempt$/i }).click()
+
+  // Test-only replacements reuse the same controls but change the help.
+  const source = html
+  html = source.replace('Start in the dark.', 'Start with the lamp lit.')
+    .replace('You know one way home.', 'Try a different way home.')
+    .replace('Sort the moves by destination.', 'Look at each destination in turn.')
+  await next.reload()
+  await next.getByRole('button', { name: /resume/i }).click()
+  assert.equal(await next.getByRole('textbox').inputValue(), note)
+  const updated = await next.getByRole('main').innerText()
+  assert.doesNotMatch(updated, /lamp lit|your lamp|different way home|help opened · .*first hint|help opened · .*solution/i)
+  assert.match(updated, /help opened · second hint/i)
+  assert.match(updated, /reverse the trip/i)
+  assert.match(updated, /help has changed/i)
+  await next.getByText(/first hint/i).click()
+  assert.match(await next.getByRole('main').innerText(), /different way home/i)
+  html = source
   // Test-only edition omitting the entire optional example.
   html = html.replace(/<details[^>]*>\s*<summary>Try a lamp<\/summary>[\s\S]*?<\/details>/, '')
   await next.reload()
@@ -367,9 +387,71 @@ test('after the example is withdrawn the same question can resume without a stal
   await next.getByRole('button', { name: /resume/i }).click()
   assert.equal(await next.getByRole('textbox').inputValue(), '')
   assert.match(await next.getByRole('main').innerText(), /question has changed/i)
+  await next.getByRole('textbox').fill('A different starting point.')
+  next.once('dialog', dialog => dialog.accept())
+  await next.getByRole('button', { name: /discard/i }).click()
+  assert.equal(await next.getByRole('textbox').inputValue(), '')
+  assert.match(await next.getByRole('main').innerText(), /other version.*kept/i)
   html = original
   await next.reload()
   await next.getByRole('button', { name: /resume/i }).click()
   assert.equal(await next.getByRole('textbox').inputValue(), note)
   assert.deepEqual(errors, [])
+})
+
+test('discard after storage is revoked still clears the screen and explains what survived', async t => {
+  const page = await openQuestion(t)
+  const draft = page.getByRole('textbox')
+  const note = 'I keep a private-541 sketch at file:///journal-718.'
+  await draft.fill(note)
+  await page.getByRole('combobox', { name: /open question/i }).selectOption({ label: 'Can I rename a coset?' })
+  await page.getByRole('combobox', { name: /self-report/i }).selectOption({ label: 'Still unsure' })
+  await page.getByText(/first hint/i).click()
+  await page.getByText(/try a lamp/i).click()
+  await page.getByRole('button', { name: /^save attempt$/i }).click()
+  await page.reload()
+  await page.getByRole('button', { name: /resume/i }).click()
+  assert.equal(await draft.inputValue(), note)
+  await page.getByText(/show solution/i).click()
+  // Browser storage can become inaccessible while a restored attempt is on screen.
+  await page.evaluate(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() { throw new DOMException('file:///journal-718', 'SecurityError') }
+    })
+  })
+  page.once('dialog', dialog => dialog.accept())
+  await page.getByRole('button', { name: /discard/i }).click()
+  assert.equal(await draft.inputValue(), '')
+  const read = await page.getByRole('main').innerText()
+  assert.doesNotMatch(read, /on your return|your lamp|help opened ·|undo|injective|file:\/\/|journal-718|private-541/i)
+  assert.match(read, /cleared.*could not.*saved/i)
+  for (const name of [/open question/i, /self-report/i]) {
+    assert.equal(await page.getByRole('combobox', { name }).evaluate(box => box.selectedIndex), 0)
+  }
+  await page.reload()
+  await page.getByRole('button', { name: /resume/i }).click()
+  assert.equal(await draft.inputValue(), note)
+})
+
+test('discard and resume each require a fresh request to inspect nested evidence', async t => {
+  const page = await openQuestion(t)
+  const solution = () => page.getByText(/show solution/i).click()
+  const evidence = () => page.getByText(/sources and evidence/i).click()
+  const read = () => page.getByRole('main').innerText()
+  await page.getByRole('textbox').fill('Compare destinations.')
+  await page.getByRole('button', { name: /^save attempt$/i }).click()
+  await solution()
+  await evidence()
+  assert.match(await read(), /orbitPairing/)
+  // Folding the solution detaches its contents while the evidence is open.
+  await solution()
+  await page.getByRole('button', { name: /resume/i }).click()
+  await solution()
+  assert.doesNotMatch(await read(), /orbitPairing/)
+  await evidence()
+  assert.match(await read(), /orbitPairing/)
+  page.once('dialog', dialog => dialog.accept())
+  await page.getByRole('button', { name: /discard/i }).click()
+  await solution()
+  assert.doesNotMatch(await read(), /orbitPairing/)
 })

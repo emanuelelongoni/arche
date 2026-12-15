@@ -20,6 +20,16 @@
 
   const key = 'arche.orbit-stabiliser'
   const attempt = byId('attempt')
+  // Capture the nested evidence and authored help before reader.js detaches
+  // spoilers. Control IDs alone cannot distinguish replacement content.
+  const disclosures = document.querySelectorAll('details')
+  const editions = new Map()
+  for (const disclosure of disclosures) {
+    if (disclosure.id) editions.set(disclosure.id, disclosure.outerHTML)
+  }
+  function closeDisclosures() {
+    for (const disclosure of disclosures) disclosure.open = false
+  }
   const lamp = byId('lamp')
   const goal = byId('goal')
   const report = byId('report')
@@ -51,6 +61,7 @@
       : ''
   }
   for (const id of Object.keys(labels)) {
+    if (!editions.has(id)) continue
     byId(id).ontoggle = () => {
       if (byId(id).open) {
         seen.add(id)
@@ -68,6 +79,8 @@
       ['cosets', 'question'].includes(record.stop) &&
       [...goal.options].some(option => option.value === record.goal) &&
       [...report.options].some(option => option.value === record.report) &&
+      (record.editions === undefined || (record.editions && typeof record.editions === 'object' &&
+        !Array.isArray(record.editions) && Object.values(record.editions).every(text => typeof text === 'string'))) &&
       Array.isArray(record.open) && record.open.every(id => aids.includes(id)) &&
       Array.isArray(record.seen) && record.seen.every(id => Object.hasOwn(labels, id))
   }
@@ -100,9 +113,12 @@
         status.textContent = changed
         return
       }
+      const open = folds.filter(id => byId(id).open)
+      const used = new Set([...open, ...seen])
       revisions.push({
         stop, short: short.checked, text: attempt.value, goal: goal.value, report: report.value,
-        open: folds.filter(id => byId(id).open), seen: [...seen]
+        open, seen: [...seen],
+        editions: Object.fromEntries([...used].map(id => [id, editions.get(id)]))
       })
       localStorage.setItem(key, JSON.stringify({ version: 1, prompt, revisions }))
       savedText = attempt.value
@@ -135,34 +151,53 @@
       showGoal()
       report.value = record.report
       savedText = attempt.value = record.text
-      seen = new Set(record.seen)
+      // A revision without edition information can still restore the writing.
+      const unchanged = id => editions.has(id) && record.editions?.[id] === editions.get(id)
+      const sameHelp = [...record.seen, ...record.open].every(unchanged)
+      seen = new Set(record.seen.filter(unchanged))
       showHelp()
-      byId('solution').open = false
-      for (const id of folds) byId(id).open = record.open.includes(id)
+      closeDisclosures()
+      for (const id of folds) byId(id).open = record.open.includes(id) && unchanged(id)
       if (short.checked && lamp) lamp.open = false
       listRevisions(revisions.length)
       revision.value = String(number)
-      notice.textContent = 'Resumed revision ' + number + '.'
+      notice.textContent = 'Resumed revision ' + number + '.' +
+        (sameHelp ? '' : ' Some help has changed or is unavailable. Only unchanged help was restored.')
       byId(!short.checked && record.stop === 'cosets' ? 'cosets' : 'question').focus()
     } catch {
       notice.textContent = 'Could not resume. Your work remains on this page.'
     }
   }
   byId('discard').onclick = () => {
-    if (!confirm('Erase this attempt and all its saved revisions in this browser?')) return
+    let keepOtherVersion = false
+    let warning = 'Clear this page and erase all saved attempts for this question in this browser?'
+    try {
+      keepOtherVersion = historyHere() === null
+      if (keepOtherVersion) warning = 'Clear this page? Saved attempts for the other version will be kept.'
+    } catch {
+      warning = 'Saved history could not be read. Clear this page and try to erase all attempts for this question?'
+    }
+    if (!confirm(warning)) return
+    // Clearing the open page must work even after storage permission changes.
+    savedText = attempt.value = ''
+    goal.selectedIndex = report.selectedIndex = 0
+    byId('return-goal').textContent = ''
+    seen.clear()
+    showHelp()
+    closeDisclosures()
+    listRevisions(0)
+    byId('detour-notice').textContent = ''
+    chosen = false
+    guided.checked = true
+    if (keepOtherVersion) {
+      notice.textContent = 'Page cleared. Saved attempts for the other version were kept.'
+      return
+    }
     try {
       localStorage.removeItem(key)
-      savedText = attempt.value = ''
-      goal.selectedIndex = report.selectedIndex = 0
-      byId('return-goal').textContent = ''
-      seen.clear()
-      showHelp()
-      for (const id of [...folds, 'solution']) byId(id).open = false
-      listRevisions(0)
-      byId('detour-notice').textContent = ''
       notice.textContent = 'All attempts for this question discarded.'
     } catch {
-      notice.textContent = 'Browser storage unavailable. Could not discard saved attempts.'
+      notice.textContent = 'Page cleared. Could not erase saved attempts in this browser.'
     }
   }
   byId('bookmark').hidden = byId('pause').hidden = false

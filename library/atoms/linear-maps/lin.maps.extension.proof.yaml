@@ -1,0 +1,30 @@
+id: lin.maps.extension.proof
+kind: proof
+cluster: linear-maps
+status: draft
+body: Construct the map by the finite sum rule. Any other extension agrees with it on bᵢ because
+  both take the prescribed value wᵢ. Agreement on the basis gives equality on V.
+source:
+  path: library/sources/L.p093-096.extension.json
+  part: extension.proof
+references:
+- L.p093-096.construction
+proves: lin.maps.extension
+requires:
+- atom: lin.maps.existence
+  capability: apply
+  reason: Obtain a linear map with every requested value.
+- atom: lin.maps.agreement
+  capability: apply
+  reason: Compare an arbitrary competitor with the constructed map.
+steps:
+- id: obtain
+  output: Use existence with the specified assignment.
+- id: uniqueExtension
+  output: Apply agreement to the two extensions.
+  after:
+  - obtain
+lean:
+  path: lean/Arche/Lessons/Linear/BasisExtension.lean
+  declaration: Arche.BasisExtension.uniqueExtension
+  scope: Theorem 2.4(1), with the separate agreement proof for clause 2.

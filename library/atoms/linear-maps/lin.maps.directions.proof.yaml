@@ -1,0 +1,32 @@
+id: lin.maps.directions.proof
+kind: proof
+cluster: linear-maps
+status: draft
+body: Keep T fixed. First extend the values T(bᵢ) by the finite sum rule. The resulting map
+  agrees with T on the bᵢ and thus everywhere. Its sum evaluates to T(v). Repeat this argument
+  with the cⱼ, using their own coefficients throughout.
+source:
+  path: library/sources/L.p113-116.directions.json
+  part: directions.proof
+references:
+- arche.lin.directions
+proves: lin.maps.directions
+requires:
+- atom: lin.maps.existence
+  capability: apply
+  reason: Build an extension with its formula in each basis.
+- atom: lin.maps.agreement
+  capability: apply
+  reason: Compare each extension to T on its own basis.
+steps:
+- id: oneBasis
+  output: Extend the actual readings, then identify the map by agreement.
+- id: sameMap
+  output: Evaluate in both bases at the same input.
+  after:
+  - oneBasis
+lean:
+  path: lean/Arche/Lessons/Linear/BasisExtension.lean
+  declaration: Arche.BasisExtension.sameMap
+  scope: Two arbitrary bases of one space, one linear map and evaluations at any input. The
+    ordered finite case uses implicit zero coefficients.

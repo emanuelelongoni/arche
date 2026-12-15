@@ -1,0 +1,24 @@
+id: lin.maps.concatenate
+kind: statement
+cluster: linear-maps
+status: draft
+body: Let U,W be complementary subspaces of V over a field K. Given K-bases (bᵢ) of U and (cⱼ)
+  of W, the family in V on the disjoint union of their index sets, with original bᵢ on the left
+  and cⱼ on the right, is a K-basis. Arbitrary dimensions, including zero, are allowed.
+source:
+  path: library/sources/L.p105-108.direct.json
+  part: concatenate
+references:
+- arche.lin.joining
+requires:
+- atom: lin.maps.direct
+  capability: read
+  reason: Distinguish spanning by the two subspaces from the zero-intersection requirement.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Read the independence and spanning hypotheses for each supplied basis.
+relations:
+- relation: illuminates
+  target: grp.extensions.fixed-space-dimension.proof-trace-of-the-averaging-projection
+  reason: Step 4 needs exactly the two finite families in the fixed subspace and kernel after
+    Step 3 has supplied the complement.

@@ -1,0 +1,36 @@
+id: lin.maps.agreement.proof
+kind: proof
+cluster: linear-maps
+status: draft
+body: Compare both maps on the same expansion. For any v write v = ∑ aᵢbᵢ. Linearity moves both
+  maps past the finite sum and the scalars. Each term aᵢf(bᵢ) equals aᵢg(bᵢ) by agreement, so
+  f(v) = g(v) for every v.
+source:
+  path: library/sources/L.p093-096.extension.json
+  part: agreement.proof
+references:
+- L.p093-096.construction
+proves: lin.maps.agreement
+requires:
+- atom: lin.maps.coordinates
+  capability: apply
+  reason: Recover v by its finite expansion.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Pass each map through a finite sum of scalar multiples.
+steps:
+- id: expand
+  output: Write v as a finite combination of basis vectors.
+- id: agree
+  output: Both images agree term by term.
+  after:
+  - expand
+relations:
+- relation: illuminates
+  target: grp.linear.regular-action-on-bases.proof-matrix-with-given-columns
+  reason: The change-of-basis matrix argument uses equality on the basis. Invertibility requires
+    more.
+lean:
+  path: lean/Arche/Lessons/Linear/BasisExtension.lean
+  declaration: Arche.BasisExtension.agree
+  scope: Full equality of two arbitrary linear maps agreeing on the supplied basis.

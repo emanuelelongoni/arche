@@ -1,0 +1,26 @@
+id: lin.maps.coordinates
+kind: representation
+cluster: linear-maps
+status: draft
+body: Use the coordinate property of a supplied basis (bᵢ) of V over K. A vector v has unique
+  coefficients aᵢ with v = ∑ aᵢbᵢ and only finitely many aᵢ nonzero. Their indices are the support.
+  We take the standard coordinate laws as given, including coordinatewise addition and scaling,
+  the unit coordinate vector for bᵢ and recovery by summation.
+source:
+  path: library/sources/L.p093-096.extension.json
+  part: coordinates
+references:
+- L.p093-096.construction
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Interpret the coefficients and finite sums in the given vector space.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Interpret the supplied family as an independent spanning family, with distinct vectors
+    at distinct indices.
+relations:
+- relation: illuminates
+  target: grp.order.basis-exists
+  reason: Only the final coordinate property is used. Constructing a basis by choice is a separate
+    problem.

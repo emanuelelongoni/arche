@@ -1,0 +1,15 @@
+id: lin.maps.direct
+kind: definition
+cluster: linear-maps
+status: draft
+body: For subspaces U,W of a K-vector space V, the internal direct sum V = U ⊕ W means both
+  U + W = V and U ∩ W = {0}. The sum consists of all u + w with u in U and w in W.
+source:
+  path: library/sources/L.p105-108.direct.json
+  part: direct
+references:
+- L.p105-108.direct
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Both subspaces must be closed under scaling and addition in the ambient space.

@@ -1,0 +1,22 @@
+id: x.lin.maps.coefficient
+kind: problem
+cluster: linear-maps
+status: draft
+body: Choose an index j in an arbitrary basis (bᵢ) of a K-vector space V. Construct by extension
+  a linear functional reading off the jth coefficient of each vector. Include the missing-index
+  case and prove that the prescription on the basis determines the functional uniquely.
+source:
+  path: library/sources/L.p145-148.dual.json
+  part: coefficient
+references:
+- arche.lin.coefficient
+requires:
+- atom: lin.maps.functional
+  capability: read
+  reason: The requested output is a scalar in the same field.
+- atom: lin.maps.coordinates
+  capability: read
+  reason: Identify the coefficient even at an index outside the finite support.
+- atom: lin.maps.extension
+  capability: apply
+  reason: Use the specified method of extending values on the basis.

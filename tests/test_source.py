@@ -175,3 +175,19 @@ def test_roman_iii_one_challenge_two_printed_labels_and_an_independent_solution(
     assert rows[solution]["role"] == "independent-solution"
     assert "pdf" not in rows[solution]
     assert trace("R.x1.7", status=1)["error"] == "unknown-source"
+
+
+def test_field_question_from_search_gives_both_divisibilities_at_one_stage():
+    key = TASK + ".field"
+    report = trace(key)
+    assert set(report["appearances"]) == {UNIT, ANSWER}
+    # Read only this prompt. The context defines directedness but cannot assume it.
+    prompt = "".join(report["atoms"][key]["body"].split())
+    assert "aᵢ∣aₖ" in prompt and "aⱼ∣aₖ" in prompt
+
+
+def test_inclusion_criterion_can_use_the_fixed_point_characterisation_backwards():
+    key = "fld.finite.fixed-field"
+    statement = "".join(trace(key)["atoms"][key]["body"].split())
+    assert "x∈Ω" in statement
+    assert "x∈K(d)↔x^(qᵈ)=x" in statement

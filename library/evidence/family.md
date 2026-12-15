@@ -19,12 +19,16 @@ can compare where the compact set came from.
   tests its coordinates. Hint 1 asks how the fixed slices differ
   from the diagonal. Hint 2 supplies a formula and requires real
   arithmetic. At the two slices use division away from zero. At the
-  diagonal use the interval basis and density. At the reader use
+  diagonal use the [neighbourhood criterion](../atoms/top-family/top.family.at-point.yaml),
+  interval basis and density. At the reader use
   [pairing](../atoms/top-limits/top.limits.quoted-product.yaml)
-  and composition at a point. [The line](../atoms/top-family/top.family.line.yaml)
+  for a continuous path, then specialise to zero and compose there.
+  [The line](../atoms/top-family/top.family.line.yaml)
   lists the quoted real analysis. An alternative example should
-  exhibit continuous calibrations, a pointwise continuous family and a
-  discontinuous reading along a continuous path of pairs.
+  exhibit continuous calibrations, continuity at each fixed sensor and
+  discontinuity of t ↦ fₜ(t) at zero. Discontinuity along another
+  continuous path of pairs can refute continuity of the reader but
+  leaves the requested diagonal test open.
 * [Rectangle](../study/family.html#rectangle). The task states the
   subbasis and both hypotheses on X. Its reminder gives the open-set
   vocabulary. Hint 1 needs [inverse images](../atoms/top-limits/top.limits.continuity.yaml).
@@ -45,8 +49,11 @@ can compare where the compact set came from.
   [Transfer](../study/family.html#return) gives the spaces afresh.
   The first hint separates the given log from a possible family,
   the second supplies local compactness of the line and points to
-  the order for E. The general negative test stands without the
-  earlier ratio. The optional specialisation uses precisely its discontinuity at zero.
+  the input order for evaluation. The general negative test stands without the
+  earlier ratio. At zero, use [local pairing](../atoms/top-family/top.family.at-point.yaml)
+  with the identity. Specialise the continuous reader to (b(0), 0)
+  and compose at zero. This step assumes nothing about b elsewhere.
+  The optional specialisation uses the ratio’s discontinuity at zero.
 
 In each case lengths of study, success, prior reading and alternative
 solutions remain unassessed. The original questions keep their own IDs.

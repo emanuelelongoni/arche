@@ -44,3 +44,14 @@ def test_public_report_records_the_six_imports_with_their_scopes():
         check = report["formal"]["checks"][f"top.family.{result}.proof"]
         assert check["status"] == "scope-limited"
         assert check["test"] == "tests/family.lean"
+
+
+def test_pointwise_and_compact_open_trials_share_the_local_rules():
+    local = read("source.py", "top.family.at-point")
+    assert set(local["appearances"]) == {"arche.family.ratio", "arche.family.return"}
+    rules = local["atoms"]["top.family.at-point"]
+    assert rules["kind"] == "statement"
+    assert "neighbourhood" in rules["body"]
+    for key, part in [("arche.family.ratio", "pointwise.witness"),
+                      ("arche.family.return", "detect.proof")]:
+        assert {part, "at-point"} <= set(local["occurrences"][key]["parts"])

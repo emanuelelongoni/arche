@@ -3,24 +3,27 @@ kind: proof
 cluster: top-family
 status: draft
 body: |-
-  Assume b continuous at zero. Pair b with the identity, obtaining a map continuous
-  at zero into the ordinary product. Function-first evaluation would make the
-  diagonal reading continuous there, a contradiction.
+  Suppose b is continuous at zero. Both b and the identity are continuous
+  there, so their pair t ↦ (b(t), t) is continuous at zero in the ordinary
+  product. Function-first evaluation is continuous on the product, hence
+  at (b(0), 0). Composing at zero would make the diagonal reading continuous
+  there, a contradiction.
 source:
   path: library/sources/B.p102-105.family.json
   part: detect.proof
 references:
 - arche.family.return
 requires:
-- atom: top.limits.quoted-product
+- atom: top.family.at-point
   capability: apply
-  reason: At path, pair the presumed continuous family with the identity at zero.
+  reason: At path, pair b and the identity using continuity at zero alone. At read, specialise
+    continuous evaluation to (b(0), 0) and compose there.
 - atom: top.family.line
   capability: apply
   reason: At read, use that the line is locally compact Hausdorff.
 - atom: top.family.reverse
   capability: apply
-  reason: At read, preserve continuity along the path.
+  reason: At read, supply global continuity of function-first evaluation in the compact-open topology.
 proves: top.family.detect
 steps:
 - id: path

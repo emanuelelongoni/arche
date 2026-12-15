@@ -60,16 +60,43 @@ test('from the compact-open challenge, the shrinking step is available where nee
   }
 })
 
+for (const scripted of [true, false]) {
+  test(`cold logbook detour keeps both names and the untried sensor clear, scripts ${scripted}`, async t => {
+    const p = await visit(t, '#transpose', scripted)
+    const notes = p.getByRole('textbox', { name: /directions/i })
+    const trial = p.getByRole('textbox', { name: /sensor/i })
+    await notes.fill('Which letter is the family?')
+    assert.equal(await trial.inputValue(), '')
+    const navigation = p.getByRole('region', { name: /two directions/i })
+    const [book] = await Promise.all([p.waitForEvent('popup'), follow(p, /logbook in sets/i)])
+    await book.waitForLoadState()
+    assert.match(book.url(), /evaluation\.html#point-first$/)
+    assert.doesNotMatch(await read(book), /go back to your first rule|keep both round trips in view/i)
+    assert.doesNotMatch(await read(book), /g\(z\)\(x\)/)
+    const order = book.getByRole('textbox', {name: /input order/i})
+    await order.fill('Hold z fixed.')
+    await book.getByText(/^Check the order/).press('Enter')
+    assert.match(await read(book), /L\(x, z\) = g\(z\)\(x\)/)
+    await fits(book)
+    await follow(book, /return to your input order/i)
+    assert.equal(await order.inputValue(), 'Hold z fixed.')
+    await follow(book, /family challenge/i)
+    assert.match(book.url(), /#family$/)
+    await book.close()
+    assert.match(await navigation.innerText(), /family a.*family g.*log g.*log L/is)
+    assert.equal(await notes.inputValue(), 'Which letter is the family?')
+    await follow(p, /test a new calibration/i)
+    await p.getByText(/^Compare the two/).press('Enter')
+    assert.doesNotMatch(await read(p), /compare with your original prediction/i)
+    await follow(p, /try or revisit the sensor/i)
+    assert.match(p.url(), /#diagonal$/)
+    assert.equal(await trial.inputValue(), '')
+    await fits(p)
+  })
+}
+
 test('from sets, keep the point first and decide which direction needs local compactness', async t => {
   const p = await visit(t, '#transpose')
-  const notes = p.getByRole('textbox', { name: /directions/i })
-  await notes.fill('I need the tube for the way into the function space.')
-  const [book] = await Promise.all([p.waitForEvent('popup'), follow(p, /logbook in sets/i)])
-  await book.waitForLoadState()
-  assert.match(book.url(), /evaluation\.html#point-first$/)
-  assert.match(await read(book), /sensor/i)
-  await book.close()
-  assert.match(await notes.inputValue(), /tube/)
   await p.getByText(/^Take a family/).press('Enter')
   assert.match(await read(p), /a\(z\)\(x\)/)
   assert.equal(await find(p, 'Tube Lemma'), false)
@@ -88,6 +115,18 @@ test('from sets, keep the point first and decide which direction needs local com
   assert.match(p.url(), /#trial$/)
 })
 
+test('local tests apply at zero even if no continuity elsewhere is given', async t => {
+  const p = await visit(t, '#return')
+  const practice = p.getByRole('region', {name: /in motion/i})
+  await p.getByText(/^Compare the two/).press('Enter')
+  assert.match(await practice.innerText(), /both coordinates.*at zero.*\(b\(0\), 0\)/is)
+  await p.getByText(/^Move both/).press('Enter')
+  const sensor = p.getByRole('region', {name: /in step/i})
+  assert.match(await sensor.innerText(), /inverse image.*neighbourhood.*\{0\}/is)
+  assert.match(await sensor.innerText(), /at zero.*\(f₀, 0\).*composite/is)
+  await fits(p)
+})
+
 test('direct access protects both solutions and gives a public route to the exact proof', async t => {
   const p = await visit(t)
   await follow(p, /start at the rectangle/i)
@@ -99,6 +138,7 @@ test('direct access protects both solutions and gives a public route to the exac
   const { readFile } = await import('node:fs/promises')
   for (const [label, expected] of [
     ['Rectangle proof', /top\.family\.shrink/],
+    ['Continuity at a point', /ContinuousAt\.prodMk/],
     ['Pointwise failure', /top\.family\.pointwise\.witness/],
     ['Lean source', /theorem rectangle/],
     ['Import checks', /pointwiseFails/],

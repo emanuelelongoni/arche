@@ -1,0 +1,25 @@
+id: x.grp.products.mixed-readings
+kind: problem
+cluster: products
+status: draft
+body: |-
+  Let A be an abelian group written multiplicatively. Give P = A × A
+  the usual multiplication and set q₁(x, y) = x, q₂(x, y) = xy.
+  Are these the projections of a product of A with A? Check both
+  homomorphisms, use the test at ℤ and identify the use of commutativity.
+source:
+  path: library/study/one-probe.html
+references: []
+task:
+  form: prove
+  marking: judged
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Read xy as a product in a commutative group.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The multiplication on the pairs is fixed even though the second reading changes.
+- atom: grp.products.cyclic-probe
+  capability: read
+  reason: The problem prescribes the single-source test.

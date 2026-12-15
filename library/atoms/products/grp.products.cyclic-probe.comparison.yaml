@@ -1,0 +1,53 @@
+id: grp.products.cyclic-probe.comparison
+kind: comparison
+cluster: products
+status: draft
+body: |-
+  Start with homomorphisms q₁ ∶ P → G and q₂ ∶ P → H and set
+  θ(x) = (q₁(x), q₂(x)). The direct-product exercise asks for
+  bijectivity under the product property for every source.
+
+  The exercise solution takes N = ker θ. The inclusion N → P and the trivial
+  map have the same two trivial composites, so uniqueness at N equates
+  them. Thus N is trivial and θ is injective. For (g, h) use existence
+  at ℤ with their power maps. Evaluating the lift at 1 gives a preimage.
+  This respects the exercise's ban on constructing a map from G × H to P.
+
+  The evaluation proof starts with just the test at ℤ. It uses existence
+  there to find the same preimage, then uniqueness there to compare the
+  power maps of two proposed entries. It constructs an inverse to reach
+  the all-source property. The stronger conclusion does not satisfy the
+  original instruction to prove injectivity via a subgroup.
+source:
+  path: library/study/one-probe.html
+references: [x.grp.products.direct-product.11, x.grp.products.direct-product.11.solution, grp.products.cyclic-probe.proof-evaluation]
+requires:
+- atom: grp.products.cyclic-probe.proof-evaluation
+  capability: follow
+  reason: Locate the comparison of two lifts on the single generator and the construction of the inverse.
+- atom: x.grp.products.direct-product.11.solution
+  capability: follow
+  reason: The two maps out of N explain where the older proof uses uniqueness.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: Use the coordinate rule to see that θ is a homomorphism in the kernel argument.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Take the kernel as a group in its own right when choosing the source N.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Each projection sends the value of the trivial map N → P to the identity.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: In the exercise alone, infer injectivity from triviality of N.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The old surjectivity argument needs power maps from the integers.
+relations:
+- relation: illuminates
+  target: x.grp.products.direct-product.11
+  reason: The solution must respect both prescribed sources and the ban on building an inverse.
+lean:
+  declaration: Arche.Lessons.Products.DirectProduct.directExerciseProductMapByKernelAndIntegers
+  path: lean/Arche/Lessons/Products/DirectProduct.lean
+  scope: Kernel then integers under the full property. The other input is separately certified by Arche.OneProbe.oneSourceIff, entries and inverseMap.

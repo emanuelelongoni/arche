@@ -1,0 +1,30 @@
+id: grp.products.cyclic-probe
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Let P, G and H be groups and q₁ ∶ P → G and q₂ ∶ P → H
+  homomorphisms. The following conditions are equivalent.
+
+  1. For every group S and homomorphisms a ∶ S → G and b ∶ S → H
+     there is exactly one homomorphism u ∶ S → P with q₁ ∘ u = a
+     and q₂ ∘ u = b.
+  2. The same condition holds with source ℤ under addition, still
+     for all a and b.
+source:
+  path: library/study/one-probe.html
+references: []
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: Read the two projection equations with the same source.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: All requests, projections and lifts must preserve the group operation.
+relations:
+- relation: specialises
+  target: cat.products.binary
+  reason: The first condition is the product property specialised to groups.
+- relation: contrasts-with
+  target: grp.products.terminal-probe.witness
+  reason: A homomorphism on ℤ can take any prescribed value at 1. A homomorphism from the trivial group has its only value forced.

@@ -1,0 +1,49 @@
+# Study preview
+
+Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
+
+## Try both starts
+
+1. **Without coset equality**, keep *Walk me through cosets*. Try an answer, follow *Take a detour through cosets*, read why one element suffices, then return to the same question. Your attempt stays in the text box on this page.
+2. **With coset equality**, select *I know left cosets*. Keep the notation and skip that argument. Neither selection assesses your readiness.
+3. Try finding “injective” in the browser before asking for help. With scripts enabled the answer is absent even from Find. Open the first hint, then the second, then the solution independently. Expand *Sources and evidence* to inspect the draft records and Lean source. Return to your attempt and compare it with the proof. The page never grades, sends or saves it.
+
+Tab moves among controls, arrow keys change the choice and Enter follows a link or toggles a disclosure. Without JavaScript the native disclosures still work, though browser Find can open them. The diagram has a text equivalent and the equations are explained in the paragraphs.
+
+## Reproduce the checks
+
+Only the browser tests need Node.js and Playwright. From the repository root on macOS or Linux, using Node.js 22 or later, run
+
+```sh
+npm install --prefix build/study --no-save playwright@1.65.2
+build/study/node_modules/.bin/playwright install chromium
+NODE_PATH="$PWD/build/study/node_modules" node --test tests/study.test.cjs
+```
+
+The tests use the same local HTML as the reader. They cover keyboard focus on return, a narrow viewport, a search before disclosure, progressive help, both routes and the downloadable draft proof. For the independent catalogue, frozen graph and formal checks run
+
+```sh
+python3 tools/validate_atoms.py --report
+python3 tools/validate.py
+python3 tools/gen_anchor_check.py --check
+python3 -m pytest -q tests
+cd lean
+lake exe cache get
+lake build
+lake env lean ../tests/orbit_stabiliser.lean
+```
+
+## Mathematical scope
+
+This original passage for M002 reuses the actions and cosets drafts at [the catalogue source revision](../migration/revision.json). The entry problem asks for the two existing arguments in sequence. Both hints are questions about steps in the first argument.
+
+| Part | Draft record | Lean correspondence |
+| --- | --- | --- |
+| Setting | [Action](../atoms/actions/grp.actions.action.yaml), [orbit](../atoms/actions/grp.actions.orbit.yaml), [stabiliser](../atoms/actions/grp.actions.stabiliser.yaml), [quoted subgroup fact](../atoms/actions/grp.actions.stabiliser-is-subgroup.yaml) | `MulAction`, `MulAction.orbit`, `MulAction.stabilizer` |
+| Detour | [Left coset](../atoms/cosets/grp.cosets.coset.yaml), [absorption proof](../atoms/cosets/grp.cosets.coset-equality.proof-absorb-into-h.yaml) | [Cosets.lean](../../lean/Arche/Lessons/Cosets/Cosets.lean) · `leftAbsorption`, `leftTranslationsAssociate`, `leftCosetEquality`, `leftCosetRepresentative` |
+| Transporter | [Undo and recover](../atoms/actions/grp.actions.transporter-is-coset.proof-translate-back.yaml) | [OrbitStabiliser.lean](../../lean/Arche/Lessons/Actions/OrbitStabiliser.lean) · `undo`, `transporter` |
+| Bijection | [Statement](../atoms/actions/grp.actions.orbit-stabiliser-bijection.yaml), [coset proof](../atoms/actions/grp.actions.orbit-stabiliser.proof-coset-bijection.yaml) | `sameDestination` identifies equality in the quotient with equality of actual cosets, then of destinations. `orbitPairing` gives the representative rule and both halves of bijectivity. |
+
+The type check requires the full transporter set and the bijective map with its value on every representative. Inspect the printed axioms too. The transporter uses `propext` and `Quot.sound`. The pairing additionally reports `Classical.choice` in its Lean dependencies. These are formal dependencies of the declarations.
+
+The argument assumes a left action of a group on a set with a chosen point. The subgroup property of the stabiliser is quoted. The detour uses only the left-hand criterion. No claim is made here about the alternative counting proof, assessment of all prerequisites, independent review or owner acceptance. Follow-on work includes comparing proof evidence (M006) and resuming a private attempt across visits (M007).

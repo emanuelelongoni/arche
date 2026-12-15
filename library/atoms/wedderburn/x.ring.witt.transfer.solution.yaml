@@ -1,0 +1,28 @@
+id: x.ring.witt.transfer.solution
+cluster: wedderburn
+kind: solution
+status: draft
+body: |-
+  With d = 1 the denominator 3 divides 63. The quotient lemma applies and indeed
+  the quotient 21 equals Φ₃(4) = 4² + 4 + 1. With d = 3 the denominator takes the
+  top index too, giving quotient 1 and failure.
+source:
+  path: library/sources/A.xVII.5.13.json
+  part: transfer
+references:
+- arche.witt.tests
+requires:
+- atom: ring.witt.quotient.proof
+  capability: apply
+  reason: Check d = 1 against each condition.
+- atom: ring.witt.prime
+  capability: apply
+  reason: Evaluate Φ₃.
+- atom: ring.witt.false-equal.witness
+  capability: apply
+  reason: Contrast the self-division at d = n.
+lean:
+  declaration: Arche.Witt.newBase
+  path: lean/Arche/Lessons/Rings/Witt.lean
+  scope: First trial and evaluation. The second trial has the separate certificate equalIndices.
+solves: x.ring.witt.transfer

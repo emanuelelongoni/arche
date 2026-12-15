@@ -1,0 +1,15 @@
+id: ring.witt.integral
+cluster: wedderburn
+kind: statement
+status: draft
+body: |-
+  For n > 0, Φₙ(X) belongs to ℤ[X].
+source:
+  path: library/sources/A.p468-471.cyclotomic.json
+  part: integral
+references:
+- A.p468-471.integral
+requires:
+- atom: ring.witt.cyclotomic
+  capability: read
+  reason: Interpret Φₙ as the product indexed by primitive roots.

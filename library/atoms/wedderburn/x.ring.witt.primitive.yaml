@@ -1,0 +1,32 @@
+id: x.ring.witt.primitive
+cluster: wedderburn
+kind: problem
+status: draft
+body: |-
+  Take a finite division ring R. For a > 1, use the primitive prime divisor
+  criterion of VII.5.15 as context. Assume the Birkhoff–Vandiver theorem gives a
+  primitive prime divisor of aⁿ − 1 for n positive outside (a,n) = (2,1), n = 2
+  with a + 1 a power of two, and (2,6). Prove commutativity.
+
+  1. Find a prime p and positive n with |R| = pⁿ.
+  2. Treat n = 1 by identifying the prime field. Use III.2.11 for n = 2 and IV.2.17
+  for (p,n) = (2,6).
+  3. For every remaining case obtain a primitive prime divisor ℓ of pⁿ − 1.
+  4. Find a unit a of order ℓ.
+  5. Show that only R among its division subrings contains a.
+  6. Show the ring centraliser of a is R and place a in the centre.
+  7. Prove that the centre is R and conclude commutativity.
+source:
+  path: library/sources/A.xVII.5.16.json
+  part: intact
+references:
+- A.xVII.5.16
+task:
+  parts:
+  - x.ring.witt.primitive.order
+  - x.ring.witt.primitive.exceptions
+  - x.ring.witt.primitive.prime
+  - x.ring.witt.primitive.element
+  - x.ring.witt.primitive.unique
+  - x.ring.witt.primitive.centraliser
+  - x.ring.witt.primitive.centre

@@ -1,0 +1,42 @@
+id: ring.witt.small-divisor.proof
+cluster: wedderburn
+kind: proof
+status: draft
+body: |-
+  For n > 1 equality in |a − ζ| ≥ a − 1 would put a primitive root ζ on the
+  positive ray, hence at 1, of order one. Each distance therefore exceeds a − 1 ≥
+  1. Their nonempty product |Φₙ(a)| exceeds a − 1 too, impossible for an integer
+  divisor of that positive number.
+source:
+  path: library/sources/A.xVII.5.12.json
+  part: size-proof
+references:
+- arche.witt.size
+requires:
+- atom: ring.witt.distance-tools
+  capability: apply
+  reason: Use strictness away from the positive ray and a nonempty product of distances.
+- atom: ring.witt.integral
+  capability: apply
+  reason: Interpret evaluated factors and their products as integers.
+steps:
+- id: strict
+  output: For n > 1 every distance exceeds a − 1.
+  inputs:
+  - ring.witt.distance-tools
+- id: multiply
+  output: Taking moduli gives |Φₙ(a)| > a − 1.
+  after:
+  - strict
+- id: compare
+  output: Divisibility contradicts that strict bound. Hence n = 1.
+  after:
+  - multiply
+  inputs:
+  - ring.witt.integral
+lean:
+  declaration: Arche.Witt.smallDivisor
+  path: lean/Arche/Lessons/Rings/Witt.lean
+  scope: Apply farther to each primitive root, productBound to their nonempty product, then
+    compare the absolute value of a divisor.
+proves: ring.witt.small-divisor

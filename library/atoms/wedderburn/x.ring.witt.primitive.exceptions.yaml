@@ -1,0 +1,22 @@
+id: x.ring.witt.primitive.exceptions
+cluster: wedderburn
+kind: problem
+status: draft
+body: |-
+  Treat n = 1 by identifying the prime field. Use III.2.11 for n = 2 and IV.2.17
+  for (p,n) = (2,6).
+source:
+  path: library/sources/A.xVII.5.16.json
+  part: exceptions
+references:
+- A.xVII.5.16
+- x.ring.witt.primitive
+requires:
+- atom: ring.witt.square
+  capability: apply
+  reason: Handle n = 2 before asking for a primitive divisor.
+- atom: ring.witt.sixty-four
+  capability: apply
+  reason: Handle p = 2, n = 6 by the order-64 result.
+task:
+  context: x.ring.witt.primitive

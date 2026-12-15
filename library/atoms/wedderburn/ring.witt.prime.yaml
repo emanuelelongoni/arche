@@ -1,0 +1,15 @@
+id: ring.witt.prime
+cluster: wedderburn
+kind: statement
+status: draft
+body: |-
+  For prime p the polynomial Φₚ(X) is 1 + X + ⋯ + X^(p−1).
+source:
+  path: library/sources/A.p468-471.cyclotomic.json
+  part: prime
+references:
+- A.p468-471.prime
+requires:
+- atom: ring.witt.cyclotomic
+  capability: read
+  reason: Interpret Φₙ as the product indexed by primitive roots.

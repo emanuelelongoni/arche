@@ -1,0 +1,19 @@
+id: x.ring.witt.centre
+cluster: wedderburn
+kind: problem
+status: draft
+body: |-
+  Use III.2.9 to identify C up to isomorphism as 𝔽q for a prime power q. Establish
+  |R| = qⁿ for positive n.
+source:
+  path: library/sources/A.xVII.5.14.json
+  part: centre
+references:
+- A.xVII.5.14
+- x.ring.witt
+task:
+  context: x.ring.witt
+requires:
+- atom: ring.witt.centre-field
+  capability: apply
+  reason: Use the field structure of the centre from III.2.9.

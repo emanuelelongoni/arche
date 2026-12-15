@@ -1,0 +1,16 @@
+id: ring.witt.product
+cluster: wedderburn
+kind: statement
+status: draft
+body: |-
+  For each positive integer m the product of Φₑ(X) over positive divisors e of m is
+  Xᵐ − 1.
+source:
+  path: library/sources/A.p468-471.cyclotomic.json
+  part: product
+references:
+- A.p468-471.partition
+requires:
+- atom: ring.witt.cyclotomic
+  capability: read
+  reason: Interpret Φₙ as the product indexed by primitive roots.

@@ -1,0 +1,17 @@
+id: ring.witt.false-cancel.witness
+cluster: wedderburn
+kind: witness
+status: draft
+body: |-
+  Take F = 4, D = 2 and N = 12. Both divide 12 but the quotient 6 is not divisible
+  by 4.
+source:
+  path: library/sources/A.xVII.5.13.json
+  part: loss
+references:
+- arche.witt.tests
+lean:
+  declaration: Arche.Witt.lostFour
+  path: lean/Arche/Lessons/Rings/Witt.lean
+  scope: Both divisibilities, exact quotient and failed conclusion in ℤ.
+refutes: ring.witt.false-cancel

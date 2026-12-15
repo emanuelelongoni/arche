@@ -9,7 +9,7 @@
   "assignment": "M050",
   "unit": "A.xIII.2.9",
   "passage": "A.p158-161",
-  "conventions": "The hook marks reference by another exercise. Brackets list other places referring back here.",
+  "conventions": "The hook marks reference by another exercise. Brackets list other places referring back here. The printed centre question uses III.1.13. Archē adds 0 ≠ 1 for the field assertion, as III.1.14 requires a field to be nonzero.",
   "occurrences": {
     "A.xIII.2.9": {
       "role": "prompt",
@@ -30,6 +30,19 @@
         "intact",
         "subring",
         "field",
+        "field-result",
+        "literal"
+      ]
+    },
+    "arche.witt.centre-repair": {
+      "role": "suggested-correction",
+      "origin": "Archē M094, zero-ring test of the literal wording",
+      "order": 2,
+      "summary": "Check the one-element ring and add 0 ≠ 1 to the field part only.",
+      "parts": [
+        "counterexample",
+        "intact",
+        "field",
         "field-result"
       ]
     }
@@ -38,9 +51,12 @@
     "intact": "x.ring.witt.centre-facts",
     "subring": "x.ring.witt.centre-facts.subring",
     "field": "x.ring.witt.centre-facts.field",
-    "field-result": "ring.witt.centre-field"
+    "field-result": "ring.witt.centre-field",
+    "literal": "ring.witt.literal-centre",
+    "counterexample": "ring.witt.literal-centre.witness"
   },
   "gaps": {
-    "proof": "Both parts need solutions and certificates."
+    "proof": "Both parts need solutions and certificates.",
+    "nonzero": "Prove the corrected field assertion under 0 ≠ 1. The zero-ring witness checks the need for the repair, not its sufficiency."
   }
 }

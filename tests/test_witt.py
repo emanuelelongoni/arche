@@ -68,3 +68,17 @@ def test_remove_the_quotient_proof_and_find_the_broken_sum(tmp_path):
     assert "VII.5.13" in interrupted["detail"]["step"]["remaining"]
     assert interrupted["formal"]["proofs"]["import_checked"] == 2
     assert interrupted["rows"]["A.xVII.5.12"]["parts"]["intact"] == "draft"
+
+
+def test_literal_unit_requirement_and_the_nonzero_repair_have_different_scopes():
+    source = read("source.py", "A.xIII.2.9")
+    assert "0 ≠ 1" in source["atoms"]["ring.witt.centre-field"]["body"]
+    assert "0 ≠ 1" in source["atoms"]["x.ring.witt.centre-facts.field"]["body"]
+    assert source["atoms"]["ring.witt.literal-centre"]["kind"] == "refuted-claim"
+    assert source["atoms"]["ring.witt.literal-centre.witness"]["kind"] == "witness"
+    for unit, atom in [("A.xVII.5.14", "x.ring.witt"), ("A.xVII.5.16", "x.ring.witt.primitive")]:
+        mapped = read("source.py", unit)
+        assert "0 ≠ 1" in mapped["atoms"][atom]["body"]
+        assert "III.1.13" in mapped["conventions"]
+    statement = read("source.py", "ring.witt.wedderburn")["atoms"]["ring.witt.wedderburn"]
+    assert "0 ≠ 1" not in statement["body"]

@@ -9,8 +9,46 @@
   "assignment": "M050",
   "unit": "A.p146-149.wedderburn",
   "passage": "A.p146-149",
-  "conventions": "Division rings need not commute by definition. The reference anticipates the result.",
+  "conventions": "Preserve the printed definitions. The commutativity announcement has no extra condition. Archē adds 0 ≠ 1 for the field and unit-group uses in III.2.9 and VII.5.14–16.",
   "occurrences": {
+    "A.p146-149.division-ring": {
+      "role": "passage",
+      "section": "III.1.2",
+      "label": "Definition 1.13",
+      "pdf": [
+        146,
+        146
+      ],
+      "printed": [
+        123,
+        123
+      ],
+      "y": 478.6,
+      "order": 1,
+      "summary": "Require every nonzero element to be a two-sided unit. No separate nonzero-ring clause appears.",
+      "parts": [
+        "division"
+      ]
+    },
+    "A.p146-149.field": {
+      "role": "passage",
+      "section": "III.1.2",
+      "label": "Definition 1.14",
+      "pdf": [
+        146,
+        146
+      ],
+      "printed": [
+        123,
+        123
+      ],
+      "y": 539.5,
+      "order": 2,
+      "summary": "A field is required to be nonzero as well as commutative with all nonzero elements invertible.",
+      "parts": [
+        "field"
+      ]
+    },
     "A.p146-149.wedderburn": {
       "role": "passage",
       "section": "III.1.2",
@@ -24,17 +62,32 @@
         124
       ],
       "y": 219.4,
-      "order": 1,
+      "order": 3,
       "summary": "The author points beyond Proposition 1.15 to the finite division ring theorem. Exercise VII.5.14 will provide the proof.",
       "parts": [
         "remark"
       ]
+    },
+    "arche.witt.units": {
+      "role": "independent-solution",
+      "origin": "Archē M094, unit test for the repaired ring setting",
+      "order": 4,
+      "summary": "Identify the units with the nonzero elements when 0 ≠ 1.",
+      "parts": [
+        "units",
+        "units-proof"
+      ]
     }
   },
   "successors": {
-    "remark": "ring.witt.wedderburn"
+    "remark": "ring.witt.wedderburn",
+    "division": "ring.witt.division-literal",
+    "field": "ring.witt.field",
+    "units": "ring.witt.units",
+    "units-proof": "ring.witt.units.proof"
   },
   "gaps": {
-    "proof": "The complete theorem awaits assembly. No argument is supplied in this remark."
+    "proof": "The complete theorem awaits assembly. No argument is supplied in this remark.",
+    "uses": "Trace the distinction through the rest of Chapters III and VII. The present check covers the centre, units and the scope of the two proposed proofs."
   }
 }

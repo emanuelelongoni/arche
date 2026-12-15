@@ -1,0 +1,29 @@
+id: ring.witt.literal-centre.witness
+cluster: wedderburn
+kind: witness
+status: draft
+body: |-
+  Take the one-element ring ℤ/1ℤ. There are no nonzero elements, so the inverse
+  condition is vacuous. Zero equals one and is a unit. All products commute. The
+  centre has only one element and fails the nontriviality condition for a field.
+source:
+  path: library/sources/A.xIII.2.9.json
+  part: counterexample
+references:
+- arche.witt.centre-repair
+refutes: ring.witt.literal-centre
+requires:
+- atom: ring.witt.division-literal
+  capability: read
+  reason: Use the inverse condition exactly as printed in III.1.13.
+- atom: ring.witt.field
+  capability: read
+  reason: Use the nonzero condition of III.1.14.
+- atom: ring.witt.zero
+  capability: read
+  reason: Test the allowed ring from III.1.3.
+lean:
+  declaration: Arche.Witt.zeroRing
+  path: lean/Arche/Lessons/Rings/WittConventions.lean
+  scope: In ZMod 1 the literal inverse condition holds, zero is a unit, multiplication commutes
+    and the centre is a singleton that fails IsField.

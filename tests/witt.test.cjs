@@ -96,3 +96,19 @@ test('change the denominator, then return to the ring with the size bound and bo
     await fits(page)
   }
 })
+
+test('the nonzero convention is visible before using the field and the unit group', async t => {
+  const page = await visit(t)
+  await page.goto(url + '#whole')
+  const task = await read(page)
+  assert.match(task, /0 ≠ 1[\s\S]*prime power/)
+  assert.match(task, /III\.1\.13/)
+  assert.match(task, /III\.1\.14/)
+  assert.doesNotMatch(task, /0 = 1/)
+  await page.getByText(/try the zero ring/i).press('Enter')
+  const trial = await read(page)
+  assert.match(trial, /0 = 1/)
+  assert.match(trial, /no nonzero element/i)
+  assert.match(trial, /centre.*field/is)
+  await fits(page)
+})

@@ -334,3 +334,65 @@ def test_late_writer_keeps_the_entire_displaced_review_and_repair_branch(tmp_pat
     record(path, dict(events["pair-head"], id="current", actor="Will", at=27,
                       claim="first", revision="sim-current"))
     assert replay(path)["next"] == [key]
+
+
+def test_review_loses_independence_mid_claim_then_another_reader_can_take_it(tmp_path):
+    path = tmp_path / "events"
+    events = rehearsal(path, "long")
+    key = events["pair"]["key"]
+    record(path,
+           dict(events["pair"], id="first", actor="Will", issue=900, branch="codex/sim-first"),
+           dict(events["pair-head"], id="current", actor="Will", claim="first", at=7,
+                revision="sim-current"),
+           claim("vic", "Vic", "verifier", 8, "sim-current", key),
+           dict(CHECK, id="checked", actor="Vic", claim="vic", at=9, revision="sim-current", key=key),
+           claim("cal-read", "Cal", "reviewer", 9, "sim-current", key),
+           dict(CHECK, id="old-check", actor="Cal", claim="long", at=11, revision="sim-draft", key=key))
+    approval = dict(REVIEW, actor="Cal", claim="cal-read", at=12, revision="sim-current", key=key)
+    refuse(path, approval, "independent")
+    assert replay(path)["work"][key]["review_conflict"] == "cal-read"
+    record(path, dict(type="withdraw", id="return", key=key, actor="Cal", claim="cal-read",
+                      remaining="Find a reader without a prior briefing", at=13))
+    assert replay(path, "--role", "reviewer", "--actor", "Cal")["next"] == []
+    record(path, claim("fresh", "Rae", "reviewer", 14, "sim-current", key),
+           dict(approval, actor="Rae", claim="fresh", at=15))
+    assert replay(path)["work"][key]["independent_review"]["actor"] == "Rae"
+
+
+def restore_field_child(path, through):
+    events = rehearsal(path, through)
+    winner = dict(events["inspect19"], id="inspect-first", actor="Will", issue=900,
+                  branch="codex/sim-inspect-first")
+    key = events["pair"]["key"]
+    record(path, winner,
+           dict(events["parts19"], id="restore", actor="Will", claim="inspect-first", at=27),
+           claim("ed", "Ed", "writer", 28, "sim-draft", key),
+           dict(events["pair-head"], id="restored", claim="ed", actor="Ed", at=29))
+    return key
+
+
+def test_restored_child_remembers_the_displaced_writer_before_it_existed(tmp_path):
+    path = tmp_path / "events"
+    key = restore_field_child(path, "pair-head")
+    record(path, claim("vic", "Vic", "verifier", 30, "sim-draft", key),
+           dict(CHECK, actor="Vic", claim="vic", at=31, revision="sim-draft", key=key))
+    assert replay(path, "--role", "reviewer", "--actor", "Ada")["next"] == []
+    refuse(path, claim("ada", "Ada", "reviewer", 32, "sim-draft", key), "independent")
+    record(path, claim("fresh", "Rae", "reviewer", 33, "sim-draft", key))
+    assert replay(path)["assigned"] == {"Rae": [key]}
+
+
+def test_fresh_live_writer_has_priority_over_an_old_displaced_repair_slot(tmp_path):
+    path = tmp_path / "events"
+    key = restore_field_child(path, "degree-check")
+    report = replay(path, "--role", "verifier")
+    assert report["next"] == [key]
+    assert report["work"][key]["head"]["id"] == "restored"
+    assert report["displaced"]["inspect19"][-1]["id"] == "fix-head"
+    assert report["displaced_builds"] == {}
+    record(path, claim("vic", "Vic", "verifier", 30, "sim-draft", key))
+    assert replay(path)["active_build"]["id"] == "vic"
+    record(path, dict(CHECK, actor="Vic", claim="vic", at=31, revision="sim-draft", key=key))
+    for actor in ("Ada", "Cal", "Eve", "Fay", "Ed", "Vic"):
+        assert replay(path, "--role", "reviewer", "--actor", actor)["next"] == []
+    assert replay(path, "--role", "reviewer", "--actor", "Rae")["next"] == [key]

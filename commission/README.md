@@ -131,7 +131,10 @@ across stages. Check the returned assignment before work begins.
 3. Use a fresh reader who received no writer briefing. The journal
    treats everyone who claimed writing or verification on this key as a
    contributor, even after recovery or a lost race. Check `contributors`
-   before arranging a reading. These actors cannot review this key.
+   before arranging a reading. This history follows a key through a
+   delayed split. The journal checks independence again at the verdict.
+   If `review_conflict` names a live claim, the reader must withdraw
+   or the steward must recover it before assigning another reader.
    Record `review` with the same fields as `verify`, plus findings and
    resolution. A `passed` review finishes this allocation only. Owner
    acceptance stays unassessed. For either check, `changes` with findings
@@ -151,8 +154,9 @@ across stages. Check the returned assignment before work begins.
 A late winning claim can displace an entire chain of handoffs. Inspect
 `displaced` for the losing submission, any dependent checks and repairs.
 Replay follows their key, role, revision and intended IDs. An identical
-handoff on the live branch takes priority. The losing records cannot
-supply a verdict for the winning claim.
+handoff on the live branch takes priority. A newly opened child takes
+its first live writer even if the losing branch had reached repair.
+The losing records cannot supply a verdict for the winning claim.
 
 Check `displaced_builds` even after the winning build has finished.
 A checkpoint on a losing verifier claim counts as a possible running

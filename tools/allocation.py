@@ -56,6 +56,8 @@ def frontier(work, args, displaced_builds):
             continue
         if task["state"] == "open" and unit[1:3] in (".x", ".p") and unit[0] not in args.sources:
             task = dict(task, state="missing-source")
+        if task["state"] == "claimed" and not independent(task, task["claim"]["actor"]):
+            task = dict(task, review_conflict=task["claim"]["id"])
         selected[key] = task
 
     def priority(key):
@@ -178,6 +180,8 @@ def submit(task, event):
 
 
 def verdict(task, event):
+    # A later briefing on another branch can disqualify an assigned reader.
+    check_assignment(task, task["claim"])
     expected = {"verifier": "verify", "reviewer": "review", "writer": "submit"}[task["role"]]
     if event["type"] != expected or expected == "submit":
         raise ValueError(f"expected a {expected} event for this claim")
@@ -258,6 +262,7 @@ def reconcile(units, events):
     displaced_handoffs = {}
     displaced = {}
     owners = {}
+    contributors = {}
     holds = {}
     build = None
     displaced_builds = {}
@@ -302,20 +307,26 @@ def reconcile(units, events):
             holds.pop(event["hold"])
             continue
         key = event["key"]
-        # A race changes ownership, never the history of writing or briefing.
-        if kind == "claim" and key in work and event["role"] in ("writer", "verifier"):
-            contributors = work[key].setdefault("contributors", [])
-            if event["actor"] not in contributors:
-                contributors.append(event["actor"])
+        # A displaced split may introduce a key before the live one does.
+        # Keep the history of briefing and authorship on the key itself.
+        if kind == "claim" and event["role"] in ("writer", "verifier"):
+            names = contributors.setdefault(key, [])
+            if event["actor"] not in names:
+                names.append(event["actor"])
+            if key in work:
+                work[key]["contributors"] = names
         # Validate a losing branch in isolation. Keep even its later splits and
         # child claims available without taking IDs or credit from the winner.
         if kind == "claim":
             previous = displaced_children.get(key) if key not in work else None
             # Claims following a submit, repair or verdict use the same key.
-            # Follow an exact displaced handoff only if the live branch cannot
-            # supply it. An identical live submission keeps its own checks.
+            # A fresh live child takes its first writer before it has a head.
+            # Later stages match the exact live revision and intended IDs.
+            live = work.get(key, {})
+            fresh_writer = (event["role"] == "writer" and live.get("state") == "open"
+                            and "head" not in live)
             requested = event["role"], event["revision"], frozenset(event["ids"])
-            if requested != handoff(work.get(key, {})):
+            if not fresh_writer and requested != handoff(live):
                 previous = displaced_handoffs.get((key, requested), previous)
         else:
             previous = event["claim"]
@@ -370,6 +381,10 @@ def reconcile(units, events):
             continue
         targets = {*task.get("claim", {}).get("ids", []), *task.get("ids", [])} - {key}
         advance(work, event, blockers(key, targets | {key}))
+        if kind == "split":
+            for child in task["parts"]:
+                if child in contributors:
+                    work[child]["contributors"] = contributors[child]
         if event["claim"] == build and task["state"] != "claimed":
             build = None
         if kind in ("split", "recover", "withdraw") and "head" not in task:

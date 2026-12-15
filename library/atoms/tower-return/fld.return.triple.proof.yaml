@@ -1,0 +1,47 @@
+id: fld.return.triple.proof
+kind: proof
+cluster: tower-return
+status: draft
+body: Put y = f(x) to get x ≤ gf(x) and exchange sides to get y ≤ fg(y). For x ≤ x′ compare x
+  with gf(x′) and use the rule to reverse the comparison. Exchange sides for g. Apply f to x ≤
+  gf(x), then compare with extensivity at f(x). Antisymmetry gives fgf = f. The same argument
+  gives gfg = g. Two reversals preserve order and applying g to fgf = f gives idempotence of gf.
+source:
+  path: library/study/tower-return.html
+references: []
+proves: fld.return.triple
+requires:
+- atom: grp.order.galois-connection
+  capability: read
+  reason: Use the comparison with both orders written in their original directions.
+- atom: grp.order.poset
+  capability: apply
+  reason: Use reflexivity, transitivity and antisymmetry in the two original orders.
+- atom: grp.order.closure-operator
+  capability: apply
+  reason: Test extensivity, monotonicity and idempotence of the composite.
+steps:
+- id: out
+  output: Both composites are extensive.
+- id: reverse
+  output: Both maps reverse order.
+  after:
+  - out
+- id: triple
+  output: The opposite inequalities coincide.
+  after:
+  - out
+  - reverse
+- id: repeat
+  output: Repeating gf changes nothing.
+  after:
+  - triple
+lean:
+  path: lean/Arche/Lessons/TowerReturn.lean
+  declaration: Arche.TowerReturn.triples
+  scope: Both identities. extensive, reverse and roundTrip give the inequalities, reversal and
+    three axioms.
+relations:
+- relation: same-idea-as
+  target: grp.order.galois-closure.proof-apply-the-maps-three-times
+  reason: The first two steps and the gf part of step three are reused without the later conclusions.

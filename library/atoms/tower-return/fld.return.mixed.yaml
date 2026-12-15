@@ -1,0 +1,33 @@
+id: fld.return.mixed
+kind: problem
+cluster: tower-return
+status: draft
+body: Replace the list by 3 · 2ⁿ for n ≥ 0. Is its union V a field? Does it contain K(3) and K(9)?
+  Find two maps in G(Ω) agreeing on V and disagreeing on K(9), or show there are none. Is the
+  pointwise fixing subgroup of V closed, nontrivial or the whole group?
+source:
+  path: library/study/tower-return.html
+references: []
+requires:
+- atom: fld.frobenius.context
+  capability: read
+  reason: Use actual stages and automorphisms fixing the finite base field.
+- atom: fld.return.fixing
+  capability: read
+  reason: Interpret f and g as the fixed field and the pointwise fixing subgroup.
+- atom: ring.residues.tower
+  capability: read
+  reason: Use the auxiliary readings b(n) with 3b(n) = 1 modulo 2ⁿ.
+- atom: fld.frobenius.topologies
+  capability: read
+  reason: Interpret closedness on G(Ω).
+task:
+  method: Use the finite field tests, a lift of the binary root family and the proved double fixing
+    theorem.
+  hints:
+  - Try a common stage at the larger index. Which degree occurs at index zero?
+  - Read the lift at 3 · 2ⁿ and reduce to 2ⁿ. Multiply through by three including the modulus.
+  hintRequires:
+  - - fld.finite.inclusion
+  - - ring.residues.quotient
+    - fld.frobenius.group

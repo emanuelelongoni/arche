@@ -1,0 +1,45 @@
+id: fld.return.separation.witness
+kind: witness
+cluster: tower-return
+status: draft
+body: Take a lift τ of the binary root family. At degree 3 · 2ⁿ let a represent its reading. Reduction
+  gives 3a ≡ 1 modulo 2ⁿ. Multiplying the congruence by three gives 9a ≡ 3 modulo 3 · 2ⁿ. Thus
+  τ⁹ and φ³ agree on V. Modulo nine the readings are zero and three, so they disagree on K(9).
+source:
+  path: library/study/tower-return.html
+references: []
+refutes: fld.return.separation
+requires:
+- atom: fld.frobenius.restriction
+  capability: apply
+  reason: Lift a compatible binary family and read back its restrictions.
+- atom: fld.frobenius.group
+  capability: apply
+  reason: Read powers on an entire finite subfield by multiplying the recorded exponent.
+- atom: fld.frobenius.cube.proof
+  capability: apply
+  reason: Supply a compatible b(n) with 3b(n) = 1 modulo 2ⁿ.
+- atom: ring.residues.quotient
+  capability: apply
+  reason: Scale the congruence, including its modulus.
+- atom: fld.finite.union-field
+  capability: apply
+  reason: Regard V as a field since any two stages fit in the later one.
+steps:
+- id: reduce
+  output: Read at the mixed stage then reduce to the binary one.
+- id: scale
+  output: Multiplying by three preserves the extra factor in the modulus.
+  after:
+  - reduce
+- id: agree
+  output: The maps agree on every mixed stage.
+  after:
+  - scale
+- id: differ
+  output: They disagree at degree nine.
+lean:
+  path: lean/Arche/Lessons/TowerReturn.lean
+  declaration: Arche.TowerReturn.mixed
+  scope: agreeMixed and differentNine give both map comparisons for any lift. liftExists and Frobenius.third_eq
+    supply the inputs.

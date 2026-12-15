@@ -1,0 +1,16 @@
+id: fld.return.stage
+kind: statement
+cluster: tower-return
+status: draft
+body: On a directed tower of finite fields over F with union E, σ is in the Krull closure of H
+  ≤ G(E) iff every listed stage admits a member of H agreeing with σ there.
+source:
+  path: library/study/tower-return.html
+references: []
+requires:
+- atom: fld.frobenius.context
+  capability: read
+  reason: Use actual stages and automorphisms fixing the finite base field.
+- atom: fld.frobenius.topologies
+  capability: read
+  reason: Use the neighbourhood criterion for closure.

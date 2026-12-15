@@ -211,18 +211,69 @@ def validate_conjugators(page, spec, lookup):
             raise ValueError(f'{key}: expected {check["endpoint"]}')
 
 
+EXTREMA = (
+    ("pushout", "coarsest", "finest", "lamp"),
+    ("pullback", "finest", "coarsest", "record"),
+)
+
+
+def validate_attachment(page, lookup):
+    """Match both visible rules to live proofs and keep refutations out of prerequisites."""
+    for section in ("construction", "task", "help", "record", "lamp", "practice", "history"):
+        passage(page, section)
+    transfer = lookup("top.limits.attachment.transfer.proof")
+    solution = lookup("x.top.limits.switches.solution")
+    if not transfer or not solution:
+        raise ValueError("Missing attachment argument or practice")
+    inputs = {edge["atom"] for edge in transfer.get("requires", [])}
+    evidence = passage(page, "evidence")
+    for index, (shape, old, repair, _) in enumerate(EXTREMA):
+        prefix = "top.limits." + shape + "."
+        candidate, correction = prefix + old, prefix + repair
+        # Both worked passages first leave the quotient, then enter the
+        # subspace. Merely finding both labels would accept an exchange.
+        for block in ("transfer", "rules"):
+            rules = re.findall(r'<strong data-rule="([^"]+)">([^<]+)</strong>', passage(page, block))
+            if len(rules) != len(EXTREMA) or rules[index] != (correction, repair):
+                raise ValueError(f"Check {correction} in the attachment {block}")
+        if (correction not in inputs or candidate in inputs or
+                (lookup(correction + ".proof") or {}).get("proves") != correction or
+                (lookup(candidate + ".witness") or {}).get("refutes") != candidate):
+            raise ValueError(f"Check {correction} and the rejected {candidate} in the attachment")
+        for key in (candidate + ".witness", correction + ".proof"):
+            if f'../atoms/top-limits/{key}.yaml"' not in evidence:
+                raise ValueError(f"Missing evidence for {key}")
+    for draft, field, target, endpoint in (
+        (transfer, "proves", "top.limits.attachment.transfer", "carryReading"),
+        (solution, "solves", "x.top.limits.switches", "twoSwitches"),
+    ):
+        cert = draft.get("lean", {})
+        if (draft.get(field) != target or cert.get("declaration") != "Arche.TopologyTests." + endpoint or
+                f'../../{cert["path"]}">{endpoint}</a>' not in evidence or
+                f'../atoms/top-limits/{draft["id"]}.yaml"' not in evidence or
+                any(lookup(e["atom"])["kind"] == "refuted-claim" for e in draft["requires"])):
+            raise ValueError(f"Check {target} against {endpoint}")
+
+
 def check_revision_pages(library, catalog, candidate):
     """Participate in ordinary validation and the candidate HTML check."""
+    addition = library / "study/attachment.html"
+    matched = False
+    if addition.exists() or "top.limits.attachment.transfer.proof" in catalog:
+        validate_attachment(addition.read_text(encoding="utf-8"), catalog.get)
+        if candidate and Path(candidate).name == addition.name:
+            validate_attachment(Path(candidate).read_text(encoding="utf-8"), catalog.get)
+            matched = True
     registration = library / "evidence/revisions/conjugators.json"
     page = library / "study/conjugators.html"
     if not (page.exists() or registration.exists()):
-        return False
+        return matched
     spec = load(registration)
     validate_conjugators(page.read_text(encoding="utf-8"), spec, catalog.get)
     if candidate and Path(candidate).name == page.name:
         validate_conjugators(Path(candidate).read_text(encoding="utf-8"), spec, catalog.get)
         return True
-    return False
+    return matched
 
 
 def conjugators(page, spec, scope):
@@ -246,11 +297,69 @@ def conjugators(page, spec, scope):
     return reading
 
 
+def attachment(page, *, disputed=False):
+    """Compare two choices of input on today's lesson. Never publish the rejected rules."""
+    reading = Reading()
+    reading.add("construction", "The attaching square and matching pairs", [
+        passage(page, "construction"), atom("top.limits.attachment"),
+        atom("top.limits.pushout"), atom("top.limits.pullback")], {})
+    reading.add("task", "The continuous reading", [
+        passage(page, "task"), atom("x.top.limits.attachment")],
+        {"construction": "Keep the class maps and both projections."})
+    reading.add("help", "Hints", passage(page, "help"),
+                {"task": "Check the identity hints against the requested direction."})
+
+    rules = {}
+    for shape, old, repair, trial in EXTREMA:
+        family = "top.limits." + shape + "."
+        candidate, correction = family + old, family + repair
+        witness = atom(candidate + ".witness")
+        proof = atom(correction + ".proof")
+        selected = atom(candidate if disputed else correction)
+        rules[shape] = [selected, proof, atom(family + "test.proof")]
+        reading.add(shape, f"{shape.title()} · {selected['id']}", rules[shape],
+                    {"construction": "Check admissibility on the fixed legs."})
+        reading.add(trial, f"Test the {trial}", [
+            passage(page, trial), atom(candidate), witness, atom(family + "factor.proof")],
+            {shape: "Check exactly which inclusion fails."})
+        for key, draft in ((shape, proof), (trial, witness)):
+            cert = draft["lean"]
+            reading.formal("topology", key, cert["path"], cert["declaration"].split(".")[-1],
+                           [draft, selected if key == shape else atom(candidate)])
+
+    reading.add("rules", "Derivation of the two rules", passage(page, "rules"),
+                {"pushout": "Test the identity out.", "pullback": "Test the identity in."})
+    proof = atom("top.limits.attachment.transfer.proof")
+    transfer = [proof, atom(proof["proves"]), atom("x.top.limits.attachment.solution")]
+    reading.add("transfer", "Attachment · transport the reading", [passage(page, "transfer"), transfer],
+                {"task": "Use the given middle map.", "pushout": "Leave the quotient at j and k.",
+                 "pullback": "Enter the subspace at both projections."})
+    reading.formal("attachment", "transfer", proof["lean"]["path"], "carryReading", [transfer, rules])
+
+    solution = atom("x.top.limits.switches.solution")
+    practice = [atom(solution["solves"]), solution]
+    reading.add("practice", "Revisit the four cases", [passage(page, "practice"), practice],
+                {"record": "Use the matching pairs.", "lamp": "Encode the lamp as a pair."})
+    # This solution uses the quotient directly, not the finest rule.
+    reading.formal("attachment", "practice", solution["lean"]["path"], "twoSwitches",
+                   [practice, rules["pullback"], atom("top.limits.pushout.factor.proof")])
+    # Also track the page as a whole. A detour or an entry link can change
+    # without changing a proof or any of the marked answer passages.
+    reading.add("return", "Correction and return", [page, atom("top.limits.labels")],
+                {"rules": "Compare the directions with page 86.", "practice": "Revisit the switches.",
+                 "transfer": "Return to the two identities.", "help": "Keep the proof optional."})
+    return reading
+
+
 def report(revision):
     links = " · ".join(f'<a href="?scope={scope}#question">{scope} · {escape(key)}</a>'
                        for scope, key in revision["successors"].items())
     disposition = (f'Retired {escape(revision["retired"])} · {links}'
                    if "retired" in revision else f'Original target · {escape(revision["target"])}')
+    if revision["route"] == "attachment":
+        heading = revision["comparison"]
+    else:
+        heading = f'Comparison for {revision["scope"]} conjugator · {disposition}'
     changes = []
     for key, row in revision["checks"].items():
         if "/" in key and row["state"] == "unchanged":
@@ -268,7 +377,7 @@ def report(revision):
     return f"""<details class="evidence">
       <summary>Inspect the changes · Includes answers</summary>
       <div>
-        <p>Comparison for {revision["scope"]} conjugator · {disposition}</p>
+        <p>{heading}</p>
         <p>Follow each reason back to its source. Unchanged inputs carry no automatic
           review, study credit or owner acceptance.</p>
         <ul>{''.join(changes)}</ul>
@@ -365,6 +474,14 @@ def assemble(route, scope, since):
         if scope == "every":
             revision.update(target=spec["successors"][scope], retired=spec["retired"],
                             successors=spec["successors"])
+    elif route == "attachment":
+        validate_attachment(page, atom)
+        reading = attachment(page)
+        previous = attachment(page, disputed=True).checks if not since else {}
+        comparison = ("Compare with the supplied earlier attachment report." if since else
+                      "What if the two refuted rules were used in today’s lesson? "
+                      "This comparison models a change of inputs. It records no past visit or build.")
+        revision = dict(target="x.top.limits.attachment", successors={}, comparison=comparison)
     else:
         reading = inspected(path, route)
         previous = {}
@@ -384,6 +501,7 @@ def assemble(route, scope, since):
     page = re.sub(r'(href|src)="(?![#?])', r'\1="../../library/study/', page)
     if route == "conjugators":
         page = page.replace('data-default="every"', f'data-default="{scope}"')
+    if route in {"conjugators", "attachment"}:
         page = page.replace("<!-- revisions -->", report(revision))
     else:
         page = annotate(page, revision)
@@ -400,7 +518,7 @@ if __name__ == "__main__":
     routes = sorted(path.stem for path in (LIB / "evidence/routes").glob("*.json"))
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--scope", choices=("one", "every"), default="every")
-    modes.add_argument("--route", choices=routes, help="reassemble a registered proof inspector")
+    modes.add_argument("--route", choices=["attachment", *routes], help="reassemble a registered reading")
     parser.add_argument("--since", type=Path, help="compare with the JSON beside an earlier preview")
     args = parser.parse_args()
     try:

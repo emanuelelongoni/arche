@@ -282,7 +282,10 @@ def test_later_square_pages_refer_back_without_recounting_the_owner():
     assert child["source"]["starts"]["of"] == 0
     assert child["practice"] == {"of": 2, "with_solution": 2, "missing": 0}
     assert child["mathematics"]["atoms"] == {"draft": 7, "of": 7}
-    assert child["formal"]["proofs"]["of"] == 1
+    assert child["formal"]["proofs"] == {"of": 1, "linked": 1, "import_checked": 1}
+    check = child["formal"]["checks"]["top.limits.attachment.transfer.proof"]
+    assert check["status"] == "scope-limited"
+    assert check["declaration"] == "Arche.TopologyTests.carryReading"
     result = coverage("--edition", "B", "--passage", link["owner"], "--unit", link["owner"])
     printed = result["detail"]["passage_maps"][unit]["occurrences"]
     assert [printed[key]["pdf"] for key in link["occurrences"]] == [[83, 83], [86, 86]]

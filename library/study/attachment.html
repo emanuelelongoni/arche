@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can I keep my reading? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<header><strong>Archē</strong> Topology · Changing a topology</header>
+<main>
+  <div class="meta">Two squares <span>Draft</span></div>
+  <h1>Can I keep my reading?</h1>
+  <p class="lead">You’ve checked continuity on a space you built by gluing.
+    A colleague used exactly the same points but different open sets. Will you have
+    to start again?</p>
+  <p class="note">Use sets, functions and ordered pairs. Read v ∘ u as “first u, then v”.
+    <a href="#opens">Remind me about opens</a> ·
+    <a href="#question">I know the two squares</a></p>
+  <p class="note"><a href="#history">Coming from pages 81 or 83? Check a correction</a> ·
+    <a href="#checks">Try the small examples</a> · <a href="#practice">Practise both changes</a></p>
+  <!-- reading:construction -->
+  <section>
+    <h2>Attach a disc</h2>
+    <p>Think of a disc D and its rim S. A continuous map f tells you where
+      to stick each point of the rim on a space X. Write i for the inclusion
+      of S into D. In the disjoint union of X and D identify f(z) with i(z)
+      for every z in S. Make every further identification forced by
+      equivalence. Call the resulting set of classes Q.</p>
+    <svg viewBox="0 0 250 140" role="img" aria-label="Rim S goes to X by f and to D by i. X goes to Q by j and D to Q by k.">
+      <text x="50" y="24">S</text><text x="198" y="24">X</text>
+      <text x="50" y="125">D</text><text x="198" y="125">Q</text>
+      <path d="M66 18H175l-7 -5m7 5l-7 5 M66 119H175l-7 -5m7 5l-7 5 M50 38V97l-5 -7m5 7l5 -7 M198 38V97l-5 -7m5 7l5 -7"/>
+      <text x="121" y="38">f</text><text x="121" y="109">k</text>
+      <text x="29" y="73">i</text><text x="218" y="73">j</text>
+    </svg>
+    <p>The class maps j from X and k from D now satisfy j ∘ f = k ∘ i.
+      Give Q the quotient topology of this disjoint union. That’s our pushout.</p>
+    <h2>Take a reading</h2>
+    <p>Imagine two instruments with scales A and B. Each reports to a common
+      scale T by continuous maps r from A and s from B. Keep just the pairs
+      (a, b) with r(a) = s(b). Give this set P the subspace topology from A × B.
+      That’s our pullback. Its projections πA and πB read the two instruments.
+      They satisfy r ∘ πA = s ∘ πB.</p>
+  </section>
+  <!-- /reading:construction -->
+  <!-- reading:task -->
+  <section id="question" tabindex="-1" aria-labelledby="job">
+    <h2 id="job">One reading, two changes</h2>
+    <p class="note">Q is the pushout of the rim maps f : S → X and i : S → D
+      into a space and a disc. Here f is continuous and i is the inclusion.
+      Write j and k for the class maps. P is the subspace of A × B where
+      r(a) = s(b), for continuous r and s to a common T. Write πA and πB
+      for its projections.</p>
+    <p>A function h sends each class in Q to a matching pair in P.
+      You know it is continuous from Q′ to P′. Primes mean the same sets
+      with other topologies. All four of these maps are continuous too.</p>
+    <p>j : X → Q′ &nbsp; k : D → Q′<br>πA : P′ → A &nbsp; πB : P′ → B</p>
+    <p>Must h be continuous from the quotient Q to the subspace P?
+      Justify each change separately. Could you replace the disc and its
+      rim by any continuous map i : S → D?</p>
+    <p class="note">You may use the two continuity tests for subspaces of
+      products and quotients of disjoint unions.
+      <a href="topology.html" target="_blank" rel="noopener">Derive the tests in Top (new tab)</a>.
+      Close that tab to keep your work here. No prior visit is assumed.</p>
+    <div id="attempt" tabindex="-1">
+      <label for="notes">My argument</label>
+      <textarea id="notes" rows="4" autocomplete="off"></textarea>
+    </div>
+    <p class="note">Your notes stay in this tab until reload. Nothing is saved, sent or graded.</p>
+  </section>
+  <!-- /reading:task -->
+  <!-- reading:help -->
+  <details>
+    <summary>Hint 1 · What hasn’t changed?</summary>
+    <div><p>Write Q, Q′, P′, P in a row. You already have the middle arrow.
+      What functions could you put on either side without changing a single reading?</p></div>
+  </details>
+  <details>
+    <summary>Hint 2 · Track one open set</summary>
+    <div><p>Pull an open set of P back through the row, moving left.
+      What inclusion of open sets would let you start? Which inclusion would let you finish?</p></div>
+  </details>
+  <!-- /reading:help -->
+  <!-- reading:transfer -->
+  <details class="solution">
+    <summary>Follow the reading · worked proof</summary>
+    <div>
+      <p>Yes. Put an identity on each side of the map you already understand.
+        An identity can change which sets are open without moving any point.
+        To check its continuity, ask which opens have to survive.</p>
+      <p>Q → Q′ → P′ → P<br>First identity, then h, then identity.</p>
+      <p><b>Leave the attachment.</b> Use the pushout rule. Among topologies
+        keeping j and k continuous, the quotient is the <strong data-rule="top.limits.pushout.finest">finest</strong>.
+        Q′ qualifies. Every open of Q′ is therefore open in Q, so the first
+        identity is continuous.</p>
+      <p><b>Enter the matching pairs.</b> Use the pullback rule. Among topologies
+        keeping πA and πB continuous, the subspace is the <strong data-rule="top.limits.pullback.coarsest">coarsest</strong>.
+        P′ qualifies. Every open of P is open in P′, so the last identity
+        is continuous too.</p>
+      <p><b>Keep the reading.</b> The middle arrow is continuous by assumption.
+        The composite is continuous and still sends each class to h of that class.
+        We used only the class maps of the attachment. Any continuous map i
+        from any space S to any space D works just as well.</p>
+      <a href="#attempt">Compare with my argument</a>
+    </div>
+  </details>
+  <!-- /reading:transfer -->
+  <section id="checks" tabindex="-1">
+    <h2>Could the arrows run backwards?</h2>
+    <p>Try two smaller diagrams. The symbol ★ denotes a one-point space.
+      A discrete space makes every subset open.
+      An indiscrete space makes just the empty set and the whole space open.
+      In each case keep the two named legs continuous. Try both extremes.
+      Can you break the promise of the square?</p>
+    <p><b>A record.</b> Map the indiscrete pair I = {0, 1} and ★ to a common ★.
+      The matching pairs are (0, ★) and (1, ★). The legs are the projections
+      onto I and ★. For every space W, can you continuously record any two
+      continuous readings W → I and W → ★ as a pair?</p>
+    <p><b>A lamp.</b> Glue two discrete copies of {0, 1} by identifying
+      their zeros along a one-point space. The legs send each point in each
+      piece to its class. Can you continuously light just
+      the left 1, using a discrete lamp with settings on and off?</p>
+    <label for="trials">My two choices and a test map for each</label>
+    <textarea id="trials" rows="3" autocomplete="off"></textarea>
+    <!-- reading:record -->
+    <details class="solution">
+      <summary>Test the record</summary>
+      <div>
+        <p>Both projections work even from a discrete pair. But try recording
+          the input of I unchanged alongside ★. The two readings are continuous
+          and agree in ★. They force i ↦ (i, ★). With a discrete target the
+          open singleton {(0, ★)} pulls back to {0}, which isn’t open in I.</p>
+        <p>The indiscrete target works. The only opens pull back to the
+          empty set and the whole space, and the two coordinates fix every value. The subspace
+          has this topology by the coarsest rule below, since the projections
+          work even for the indiscrete candidate. If it were finest,
+          every discrete open would be a subspace open and the same record would
+          survive the switch to discrete. It didn’t.</p>
+      </div>
+    </details>
+    <!-- /reading:record -->
+    <!-- reading:lamp -->
+    <details class="solution">
+      <summary>Test the lamp</summary>
+      <div>
+        <p>The class maps work even into the indiscrete space. Copy the
+          left input to the lamp, taking 1 to on, and stay off on the right.
+          These continuous instructions agree at zero. From the quotient they
+          give one continuous map by the pushout property. In fact every subset
+          of the quotient pulls back to open sets on both discrete pieces,
+          so the quotient is discrete.</p>
+        <p>From the indiscrete rival the inverse image of {on} would be nonempty
+          and proper. It contains the left 1 and misses the right 1.
+          A coarsest quotient would have all its opens in the rival, so the lamp
+          would still work. It can’t.</p>
+      </div>
+    </details>
+    <!-- /reading:lamp -->
+    <!-- reading:rules -->
+    <details class="solution">
+      <summary>Recover the two rules from the squares</summary>
+      <div>
+        <p>Keep the original constructions. We’ll use the ordinary continuity
+          tests for disjoint unions, quotients, products and subspaces.
+          In a pushout Q use j and k for the class maps. In a pullback P
+          use πA and πB for the projections. Primes mean any other topologies
+          that keep these maps continuous.</p>
+        <p><b>Out of Q.</b> Composing with j and k gives continuous restrictions
+          of a continuous map. Both class maps are continuous by inclusion into
+          the disjoint union followed by the quotient map. Conversely,
+          continuous restrictions give continuity on the disjoint union,
+          then on Q by the quotient test. Given continuous instructions on
+          the pieces that agree along the overlap, use the value on any
+          representative. Agreement on
+          each generating pair survives reversing and chaining, and
+          representatives leave no choice. This gives exactly one continuous map.</p>
+        <p>Now test the identity from Q to Q′. Its restrictions are the two
+          class maps into Q′. So it is continuous. All opens of Q′ are opens
+          of Q. This proves the <strong data-rule="top.limits.pushout.finest">finest</strong> rule.</p>
+        <p><b>Into P.</b> Both projections are continuous by inclusion into
+          the product followed by its projections. A continuous map to P
+          therefore has continuous readings. Conversely, continuous readings
+          give continuity into the product, then into P by the subspace test.
+          Continuous readings with equal reports to the common scale give a
+          pair in P at each input. This makes the required continuous map
+          and forces it uniquely.</p>
+        <p>Test the identity from P′ to P. Its readings are the projections
+          from P′. So it is continuous. All opens of P are opens of P′.
+          This proves the <strong data-rule="top.limits.pullback.coarsest">coarsest</strong> rule.</p>
+      </div>
+    </details>
+    <!-- /reading:rules -->
+    <a href="#attempt">Retry the attachment</a>
+  </section>
+  <!-- reading:practice -->
+  <section id="practice" tabindex="-1">
+    <h2>Can one mistake hide another?</h2>
+    <p>Start afresh. Discrete means every subset is open, indiscrete means
+      only the empty set and the whole space are open. Let Q be two discrete
+      copies of {0, 1} glued at 0
+      along a point. Let P consist of the matching pairs (i, ★), with i in
+      the indiscrete pair {0, 1} and ★ the sole point of a one-point space.
+      Both entries map to a common point.
+      Give Q the quotient topology of the disjoint union and P the subspace
+      topology of the product.</p>
+    <p>Make a function from Q to P giving (1, ★) at the left 1 and (0, ★)
+      everywhere else. Check that it is continuous. Now try the indiscrete
+      topology on Q, the discrete one on P, then both switches together.
+      Do the class maps and projections survive? Does your function?</p>
+    <label for="double">My four cases</label>
+    <textarea id="double" rows="4" autocomplete="off"></textarea>
+    <details>
+      <summary>Practice hint 1 · Build the function</summary>
+      <div><p>First make a discrete lamp with one instruction on each piece.
+        Where must the instructions agree? Can you turn the lamp setting into a pair?</p></div>
+    </details>
+    <details>
+      <summary>Practice hint 2 · Keep a list of opens</summary>
+      <div><p>Which piece of your original argument survives each switch?
+        Try the singleton containing just the reading at the left 1.</p></div>
+    </details>
+    <details class="solution">
+      <summary>Compare the four cases</summary>
+      <div>
+        <p><b>Check the legs.</b> Originally both class maps and both projections
+          are continuous by construction. The new class maps land in an
+          indiscrete space. The projections still land in spaces where only
+          the empty set and the whole space are open. Each still works, whichever other switch you make.</p>
+        <p><b>Build one function.</b> Copy the bit on the left and always
+          give 0 on the right. These instructions on discrete pieces
+          are continuous and agree at zero. The quotient gives a lamp on Q.
+          Pair its bit with ★. The result is nonconstant, with (1, ★) at
+          the left 1 and (0, ★) on every other representative.</p>
+        <p><b>Original pair.</b> Every subset of Q is open, by checking its
+          inverse images in both discrete pieces. Hence our function is continuous.</p>
+        <p><b>Change Q alone.</b> P is indiscrete. Even the indiscrete candidate
+          lets both projections out, so the coarsest rule gives that very
+          topology. The only opens to pull back are everything and nothing.
+          Continuity survives.</p>
+        <p><b>Change P alone.</b> Every inverse image is still open in Q.</p>
+        <p><b>Change both.</b> Now {(1, ★)} is open but its inverse image
+          contains the left 1 and misses the right 1. This is impossible for
+          an open set in the indiscrete source. So the function fails.
+          One successful reading can easily conceal a wrong rule.</p>
+      </div>
+    </details>
+    <a href="#attempt">Return to my first reading</a>
+  </section>
+  <!-- /reading:practice -->
+  <!-- reading:history -->
+  <section id="history" tabindex="-1">
+    <h2>Revisit pages 81 and 83</h2>
+    <p>Did you use one of the local rules in your notes? Both need a correction.
+      Keep your original attempt while you compare. This page knows nothing
+      about an earlier visit.</p>
+    <label for="past">My earlier claim or attempt · stays in this tab until reload</label>
+    <textarea id="past" rows="3" autocomplete="off"></textarea>
+    <details class="evidence">
+      <summary>Compare with the supplied edition · includes answers</summary>
+      <div>
+        <p>Bradley, Bryson and Terilla, <i>Topology</i>, §4.3.3. PDF and print
+          agree here. Two <strong>refuted</strong> claims are on page 81
+          (pullback “finest”) and page 83 (pushout “coarsest”). A slip in
+          wording is possible. We cannot infer the cause.</p>
+        <p>Keep the authors’ general directions on page 86 in §4.4. For
+          these diagrams use the coarsest admissible pullback and the
+          finest admissible pushout. The record and lamp below the first
+          problem test the disputed words independently.</p>
+        <p>In the pullback let P denote matching pairs. For a map into P,
+          compose afterwards with the two projections. Let Q denote the pushout.
+          Page 82’s span exchanges the labels f and g relative to the prose.
+          We follow the prose, with f towards X. On page 83 one occurrence
+          of “pullback” in the quotient discussion should read “pushout”.
+          For a map out of Q, compose first with the two class maps.
+          The original diagram arrows cannot generally do either job.</p>
+        <p><b>Where this matters.</b> The attachment on page 83 stands intact.
+          Its iX and iY are our class maps j and k. The arrows f to X and i
+          into the disc from the rim test agreement of the instructions.
+          Use j and k to restrict the result.</p>
+        <p>In <a href="#question">our added question</a> h goes from the
+          attachment Q to matching pairs P, with primes marking other
+          topologies on the same sets. The disputed words would point the identities
+          from Q′ to Q and from P to P′. Neither fits around h from Q′ to P′.
+          Use Q → Q′ before h and P′ → P after it. The book doesn’t make that
+          mistaken deduction.</p>
+        <a href="#checks">Try the two checks</a> · <a href="#practice">Revisit the four cases</a>
+      </div>
+    </details>
+  </section>
+  <!-- /reading:history -->
+  <!-- reading:evidence -->
+  <details class="evidence">
+    <summary>Inspect the arguments · includes answers</summary>
+    <div>
+      <p>Locate the <a href="../sources/B.p079-082.squares.json">two disputed passages</a>
+        and the separate <a href="../sources/B.p083-086.attachment.json">attachment</a>.
+        Return to <a href="topology.html#prediction" target="_blank" rel="noopener">the original prediction</a>
+        or <a href="topology.html#glue" target="_blank" rel="noopener">the gluing exercise</a>
+        in a fresh tab. Keep any earlier tab open for its own notes.</p>
+      <p>Check the
+        <a href="../atoms/top-limits/top.limits.pullback.finest.witness.yaml">record counterexample</a> and
+        <a href="../atoms/top-limits/top.limits.pushout.coarsest.witness.yaml">lamp counterexample</a>.
+        Compare the <a href="../atoms/top-limits/top.limits.pullback.coarsest.proof.yaml">pullback proof</a>
+        and <a href="../atoms/top-limits/top.limits.pushout.finest.proof.yaml">pushout proof</a>
+        with the <a href="../../lean/Arche/Lessons/TopologyTests.lean">square certificates</a>.</p>
+      <p>For the <a href="../atoms/top-limits/top.limits.attachment.transfer.proof.yaml">two identities</a>
+        see <a href="../../lean/Arche/Lessons/Attachment.lean">carryReading</a>.
+        For the <a href="../atoms/top-limits/x.top.limits.switches.solution.yaml">practice</a>
+        see <a href="../../lean/Arche/Lessons/Attachment.lean">twoSwitches</a>.
+        Inspect the <a href="../../tests/attachment.lean">public import checks</a> and
+        <a href="../evidence/attachment.md">proof guide</a>. All drafts await independent review
+        and owner acceptance.</p>
+      <a href="#attempt">Back to the attachment</a>
+    </div>
+  </details>
+  <!-- /reading:evidence -->
+  <!-- revisions -->
+  <section id="opens" tabindex="-1">
+    <h2>Follow one open set</h2>
+    <p>A topology lists the open sets. It contains the empty set and the
+      whole space and is closed under arbitrary unions and finite intersections.
+      A finer topology contains all the opens of a coarser one.</p>
+    <p>For a map to be continuous, every open set in its target must have open
+      inverse image. Gather <em>all</em> points going into that set. For the
+      identity the set of points stays the same. For two continuous maps
+      in succession, pull back first through the second and then through
+      the first. Each step gives an open set.</p>
+    <a href="#attempt">Resume my argument</a>
+  </section>
+</main>
+</html>

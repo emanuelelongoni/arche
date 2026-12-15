@@ -1,0 +1,16 @@
+id: ring.residues.tower
+cluster: residues
+kind: definition
+status: draft
+body: For a positive prime p, a p-adic integer is a tuple of classes in ℤ/pʳℤ, r ≥ 1, compatible
+  under reduction for every s ≤ r. Operations are coordinatewise. We may include the forced
+  class modulo one.
+source:
+  path: library/sources/A.xVIII.1.19.json
+  part: tower
+references:
+- arche.residues.digits
+requires:
+- atom: ring.residues.system
+  capability: read
+  reason: Use the integer powers diagram with its maps from higher levels to lower.

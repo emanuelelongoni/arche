@@ -1,0 +1,27 @@
+id: ring.residues.counts
+cluster: residues
+kind: construction
+status: draft
+body: Use the cone of integer reduction maps to obtain the ring map from ℤ into compatible
+  classes at powers of p. In base three, 50 gives initial readings 2, 5, 23, 50 and digits
+  2, 1, 2, 1.
+source:
+  path: library/sources/A.xVIII.1.19.json
+  part: counts
+references:
+- arche.residues.answers
+requires:
+- atom: ring.residues.cone.proof
+  capability: apply
+  reason: Pack the integer reductions and identify the map by its coordinates.
+- atom: ring.residues.representatives.proof
+  capability: apply
+  reason: Read each residue by its least representative.
+- atom: ring.residues.digits.proof
+  capability: apply
+  reason: Extract the four quotients.
+lean:
+  declaration: Arche.Residues.fixedSlip
+  path: lean/Arche/Lessons/Rings/Residues.lean
+  scope: See integerCone and integerUnique for the universal map, then the four values and
+    digits of 50.

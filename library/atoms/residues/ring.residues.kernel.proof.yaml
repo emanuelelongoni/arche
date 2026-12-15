@@ -1,0 +1,35 @@
+id: ring.residues.kernel.proof
+cluster: residues
+kind: proof
+status: draft
+body: Pack the quotient maps, compatible since reduction preserves representatives. Its value
+  at x vanishes precisely when each class is zero. At level r this is equivalent to x ∈ Iʳ.
+  These simultaneous conditions describe the intersection.
+source:
+  path: library/sources/A.xVIII.1.17.json
+  part: kernel-proof
+references:
+- arche.residues.cone
+proves: ring.residues.kernel
+requires:
+- atom: ring.residues.cone.proof
+  capability: apply
+  reason: Pack the quotient maps as the unique specialisation of the cone.
+- atom: ring.residues.quotient
+  capability: read
+  reason: Convert a zero class to ideal membership and back.
+lean:
+  declaration: Arche.Residues.kernel
+  path: lean/Arche/Lessons/Rings/Residues.lean
+  scope: Both implications for all commutative rings and ideals. The cone itself is complete.
+steps:
+- id: canonical
+  output: The tuple of quotient maps factors the cone.
+  inputs:
+  - ring.residues.cone.proof
+- id: zero
+  output: Read zero coordinatewise in both directions.
+  after:
+  - canonical
+  inputs:
+  - ring.residues.quotient

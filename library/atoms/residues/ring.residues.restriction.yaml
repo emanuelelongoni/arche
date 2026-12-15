@@ -1,0 +1,18 @@
+id: ring.residues.restriction
+cluster: residues
+kind: statement
+status: draft
+body: For a positive prime p, selecting the entries of ℤ̂ at powers of p defines a ring map
+  to ℤₚ.
+source:
+  path: library/sources/A.xVIII.1.20.json
+  part: restriction-statement
+references:
+- arche.residues.moduli
+requires:
+- atom: ring.residues.all
+  capability: read
+  reason: Use the equations in the full diagram.
+- atom: ring.residues.tower
+  capability: read
+  reason: Check the selected equations against the target tower.

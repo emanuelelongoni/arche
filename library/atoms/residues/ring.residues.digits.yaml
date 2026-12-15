@@ -1,0 +1,15 @@
+id: ring.residues.digits
+cluster: residues
+kind: statement
+status: draft
+body: For a positive prime p each bounded reading has exactly one digit sequence aᵢ in [0,p)
+  with Aᵣ = ∑_{i<r} pⁱaᵢ for every r. Every such sequence gives a reading.
+source:
+  path: library/sources/A.xVIII.1.19.json
+  part: digits-statement
+references:
+- arche.residues.digits
+requires:
+- atom: ring.residues.readings
+  capability: read
+  reason: Take the smaller report as the exact remainder and recover the empty report.

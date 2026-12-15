@@ -1,0 +1,17 @@
+id: ring.residues.representatives
+cluster: residues
+kind: statement
+status: draft
+body: The compatible classes at powers of p correspond bijectively to bounded readings.
+source:
+  path: library/sources/A.xVIII.1.19.json
+  part: representatives-statement
+references:
+- arche.residues.digits
+requires:
+- atom: ring.residues.tower
+  capability: read
+  reason: Select a representative of every coordinate.
+- atom: ring.residues.readings
+  capability: read
+  reason: Use the reduction equations to reconstruct the tuple.

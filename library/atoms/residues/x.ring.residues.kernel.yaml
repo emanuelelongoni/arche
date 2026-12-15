@@ -1,0 +1,18 @@
+id: x.ring.residues.kernel
+cluster: residues
+kind: problem
+status: draft
+body: Identify the kernel of the unique map from R inducing the quotient maps as the intersection
+  of all Iʳ.
+source:
+  path: library/sources/A.xVIII.1.17.json
+  part: kernel
+references:
+- A.xVIII.1.17
+- x.ring.residues.completion
+task:
+  context: x.ring.residues.completion
+requires:
+- atom: ring.residues.cone
+  capability: apply
+  reason: Use the limit and its canonical projections.

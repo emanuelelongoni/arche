@@ -1,0 +1,21 @@
+id: x.ring.residues.kernel.solution
+cluster: residues
+kind: solution
+status: draft
+body: Pack the quotient maps, compatible since reduction preserves representatives. Its value
+  at x vanishes precisely when each class is zero. At level r this is equivalent to x ∈ Iʳ.
+  These simultaneous conditions describe the intersection.
+source:
+  path: library/sources/A.xVIII.1.17.json
+  part: kernel-solution
+references:
+- arche.residues.cone
+solves: x.ring.residues.kernel
+requires:
+- atom: ring.residues.kernel.proof
+  capability: apply
+  reason: Use the named argument in full for this demand.
+lean:
+  declaration: Arche.Residues.kernel
+  path: lean/Arche/Lessons/Rings/Residues.lean
+  scope: Both implications for all commutative rings and ideals. The cone itself is complete.

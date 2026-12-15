@@ -1,0 +1,25 @@
+id: ring.residues.noncofinal.witness
+cluster: residues
+kind: witness
+status: draft
+body: For each prime p take p + 1 > 1. It is coprime to p and hence to every power of p. If
+  it divided a power it would equal 1, a contradiction.
+source:
+  path: library/sources/A.xVIII.1.20.json
+  part: failure
+references:
+- arche.residues.miss
+refutes: ring.residues.noncofinal
+relations:
+- relation: illuminates
+  target: fld.finite.directed-exhaustion.witness
+  reason: Compare the missing degree when p = 2. Field inclusions travel in the opposite direction
+    to residue reductions.
+requires:
+- atom: ring.residues.all
+  capability: read
+  reason: Test the existence of a reduction from the restricted indices.
+lean:
+  declaration: Arche.Residues.miss
+  path: lean/Arche/Lessons/Rings/Residues.lean
+  scope: For every positive p, the modulus p + 1 is greater than one and divides no pʳ.

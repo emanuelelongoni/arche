@@ -1,0 +1,17 @@
+id: order.transport.reversal
+kind: definition
+cluster: order-transport
+status: draft
+body: The bare comparison is x ≤ y iff f(y) ≤ f(x). An order anti-isomorphism in this route also
+  has to be onto, as in the bijective group-library convention.
+source:
+  path: library/sources/R.xB.9.json
+  part: reverse-test
+references:
+- R.order.reverse
+- F.order.reverse
+- grp.order.order-isomorphism
+requires:
+- atom: grp.order.poset
+  capability: state
+  reason: Read the order and use antisymmetry to recover equality from two comparisons.

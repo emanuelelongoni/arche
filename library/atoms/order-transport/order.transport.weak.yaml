@@ -1,0 +1,17 @@
+id: order.transport.weak
+kind: refuted-claim
+cluster: order-transport
+status: draft
+body: For maps between lattices, x ≤ y iff f(y) ≤ f(x) suffices for both reversal laws even on pairs.
+source:
+  path: library/sources/F.x5.13.json
+  part: weak
+references:
+- arche.transport.missing
+requires:
+- atom: grp.order.lattice
+  capability: state
+  reason: Read binary joins as least upper bounds and meets as greatest lower bounds.
+- atom: order.transport.reversal
+  capability: state
+  reason: Remove only surjectivity.

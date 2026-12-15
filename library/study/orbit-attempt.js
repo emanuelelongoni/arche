@@ -61,7 +61,7 @@ if (document.getElementById('attempt')) {
   }
 
   // Keep the fact that help was opened even after the reader folds it away.
-  const labels = { first: 'first hint', second: 'second hint', solution: 'solution' }
+  const labels = { first: 'first hint', second: 'second hint', solution: 'solution', ...practice?.aids }
   function showHelp() {
     byId('help-seen').textContent = seen.size
       ? 'Help opened · ' + [...seen].map(id => labels[id]).join(', ')

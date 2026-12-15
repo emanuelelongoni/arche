@@ -1,0 +1,23 @@
+id: order.transport.test
+kind: definition
+cluster: order-transport
+status: draft
+body: An order isomorphism is a bijection f with x ≤ y iff f(x) ≤ f(y). An order embedding has this
+  comparison test. For a surjective embedding the remaining obligation is injectivity.
+source:
+  path: library/sources/L.xB.9.json
+  part: test
+references:
+- L.order.use
+- L.order.poset
+- L.order.definition
+- R.order.use
+- R.order.poset
+- R.order.definition
+- F.order.poset
+- F.order.definition
+- grp.order.order-isomorphism
+requires:
+- atom: grp.order.poset
+  capability: state
+  reason: Read the order and use antisymmetry to recover equality from two comparisons.

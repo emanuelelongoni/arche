@@ -1,0 +1,25 @@
+id: order.transport.field-input
+kind: explanation
+cluster: order-transport
+status: draft
+body: In the closed lattices of the Galois correspondence joins are taken among closed objects.
+  Here take the finite Galois correspondence as given. K ↦ H(K), the subgroup fixing K pointwise,
+  is an order anti-isomorphism of intermediate fields onto all subgroups.
+source:
+  path: library/sources/F.x5.13.json
+  part: field-input
+references:
+- F.order.closed
+- F.order.finite
+requires:
+- atom: grp.order.subgroup-lattice
+  capability: state
+  reason: Interpret the subgroup order as inclusion with intersection and generated join.
+- atom: order.transport.reversal
+  capability: state
+  reason: Use the full correspondence only under the finite Galois hypotheses.
+lean:
+  path: lean/Arche/Lessons/OrderTransport.lean
+  declaration: Arche.OrderTransport.fieldInput
+  scope: Finite Galois instance only. Quoted correspondence, without the general closed-lattice
+    theory.

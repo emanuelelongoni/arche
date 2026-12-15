@@ -1,0 +1,19 @@
+id: x.order.transport.reverse
+kind: problem
+cluster: order-transport
+status: draft
+body: Let λ be an order anti-isomorphism between lattices. For an arbitrary indexed family, show
+  that λ carries its meet to the join of its images and its join to their meet. Read each assertion
+  when the source extremum exists, with λ onto as the inverse step presupposes.
+source:
+  path: library/sources/F.x5.13.json
+  part: intact
+references:
+- F.x5.13
+requires:
+- atom: grp.order.supremum
+  capability: apply
+  reason: Test each candidate against all bounds, including for families with no indices.
+- atom: order.transport.reversal
+  capability: state
+  reason: Read the comparison in reverse with surjectivity.

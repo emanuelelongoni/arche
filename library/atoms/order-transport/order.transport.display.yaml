@@ -1,0 +1,19 @@
+id: order.transport.display
+kind: refuted-claim
+cluster: order-transport
+status: draft
+body: Even a bijective order anti-isomorphism of lattices carries every existing join to the join
+  of the images.
+source:
+  path: library/sources/R.xB.9.json
+  part: display
+references:
+- R.order.display
+- F.order.display
+requires:
+- atom: grp.order.supremum
+  capability: apply
+  reason: Test each candidate against all bounds, including for families with no indices.
+- atom: order.transport.reversal
+  capability: state
+  reason: The witness must satisfy even the stronger convention.

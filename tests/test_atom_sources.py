@@ -238,3 +238,24 @@ def test_a_passage_cannot_stand_in_for_an_answered_prompt(printed_passage):
     path.write_text(yaml.safe_dump(atom))
     with pytest.raises(ValueError, match="unresolved answer"):
         validate_atoms.check()
+
+
+def test_a_second_edition_cannot_reuse_a_different_successor(printed_passage):
+    source, path, atom = printed_passage
+    data = json.loads(source.read_text())
+    key = "L.p093-096.square"
+    data.update(unit=key, passage="L.p093-096", reuses={"square": source.stem})
+    data["edition"]["code"] = "L"
+    data["occurrences"] = {key: data["occurrences"][source.stem]}
+    data["occurrences"][key]["pdf"] = [93, 93]
+    second = source.with_name(key + ".json")
+    second.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="source correspondence"):
+        validate_atoms.check()
+    atom["references"].append(key)
+    path.write_text(yaml.safe_dump(atom))
+    validate_atoms.check()
+    data["successors"]["square"] = "unrelated"
+    second.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="unresolved reuse"):
+        validate_atoms.check()

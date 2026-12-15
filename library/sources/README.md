@@ -84,3 +84,20 @@ The row’s `backlinks` name the owning passage and the map carrying the
 printed occurrences on 83 and 86. The link leaves the block’s own
 survey open. Only the owner contributes the map’s atoms, problems and
 proofs to the totals.
+
+## Trace one exercise across editions
+
+Run `python3 tools/source.py x.order.transport.pair` to see the three
+exercise starts in `appearances`. The owning unit is L.xB.9. Its
+`occurrences` and private copy checks stay local to that edition.
+`other_editions` gives the other units, fingerprints and matches.
+Look up `R.xB.9` or `F.xA.9` directly for their individual copies and
+conventions. Compare `F.x5.13` for the different family problem.
+
+For a matching part of another book, put its live ID in `successors`
+as usual and its owning unit in `reuses`, indexed by the same part key.
+The owner must map that part directly to the same ID. Each atom retains
+its primary source and cites every occurrence. Read both tasks and their
+restrictions before deciding to share a part. The validator checks the
+mapping. The [order reading](../study/order-return.html) uses the problem
+IDs to compare saved encounters, and the exercise starts to keep them apart.

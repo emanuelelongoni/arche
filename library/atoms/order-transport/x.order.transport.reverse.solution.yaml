@@ -1,0 +1,31 @@
+id: x.order.transport.reverse.solution
+kind: solution
+cluster: order-transport
+status: draft
+body: The image of a meet bounds all images above. Write any upper bound as λ(t). Reversing the
+  comparisons makes t a lower bound of the original family, hence t ≤ meet. Reverse again to establish
+  leastness. The image of a join bounds all images below. Write any lower bound as λ(s). Then every
+  member is ≤ s, so join ≤ s. Thus λ(s) ≤ λ(join), establishing greatestness. No member was chosen.
+source:
+  path: library/sources/F.x5.13.json
+  part: solution
+references:
+- arche.transport.bounds
+- grp.order.isomorphism-invariants
+solves: x.order.transport.reverse
+requires:
+- atom: grp.order.supremum
+  capability: apply
+  reason: Test each candidate against all bounds, including for families with no indices.
+- atom: order.transport.reversal
+  capability: apply
+  reason: Reverse both comparisons and lift an arbitrary target bound using surjectivity.
+steps:
+- id: upper
+  output: The image of the given meet is a least upper bound.
+- id: lower
+  output: The image of the given join is a greatest lower bound.
+lean:
+  path: lean/Arche/Lessons/OrderTransport.lean
+  declaration: Arche.OrderTransport.reverseFamily
+  scope: Each existing extremum separately, for every index type.

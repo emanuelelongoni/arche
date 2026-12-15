@@ -25,6 +25,12 @@
       "propertyNames": {"$ref": "#/$defs/id"},
       "additionalProperties": {"$ref": "#/$defs/occurrence"}
     },
+    "reuses": {
+      "description": "Part to owning unit in a different edition, with the same part and atom ID.",
+      "type": "object", "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/id"}
+    },
     "successors": {
       "type": "object", "minProperties": 1,
       "propertyNames": {"$ref": "#/$defs/id"},

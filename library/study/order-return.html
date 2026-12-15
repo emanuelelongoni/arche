@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can we change the labels? · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="practice-history.js"></script>
+  <script defer src="order-return.js"></script>
+  <script defer src="orbit-attempt.js"></script>
+  <script defer src="reader.js"></script>
+  <style>
+    main { overflow-wrap: anywhere }
+    .meta { text-transform:none }
+    nav:not([hidden]) { display:flex; flex-wrap:wrap; gap:.3rem 1rem }
+    button, select { font: inherit; background:var(--paper); color:var(--green);
+      border:1px solid; border-radius:.4rem; padding:.45rem; max-width:100%; cursor:pointer }
+    .controls { display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0 }
+    #bookmark { margin:1rem 0; padding:1rem; background:#edf2eb; border-radius:.5rem }
+    #bookmark label, select { display:block }
+    select { width:100%; margin:.3rem 0 }
+    #comparison li { margin-bottom:.8rem }
+    summary { line-height:1.45 }
+    @media print { #bookmark, textarea { display:none } }
+  </style>
+</head>
+<body>
+<header><strong>Archē</strong> <span>Order · Draft</span></header>
+<main>
+  <nav aria-label="Change the exercise" hidden>
+    <a href="?practice=L.xB.9" data-task="L.xB.9">Roman I · B.9</a>
+    <a href="?practice=R.xB.9" data-task="R.xB.9">Roman III · B.9</a>
+    <a href="?practice=F.xA.9" data-task="F.xA.9">Roman IV · A.9</a>
+    <a href="?practice=F.x5.13" data-task="F.x5.13">Roman IV · 5.13</a>
+  </nav>
+  <noscript><p>Roman I B.9, III B.9 and IV A.9 share the exercise below.
+    <a href="#family">Go to IV 5.13</a>. Notes stay on the page. Saving requires scripts.</p></noscript>
+  <p class="note" id="switch" hidden>Save before changing exercise. Choose Compare saved encounters
+    to see earlier help across volumes. Saved work stays in this browser.</p>
+  <div id="pair">
+    <div class="meta" id="edition">Roman I · L.xB.9</div>
+    <h1>Can we change the labels?</h1>
+    <p class="lead">I can give you four bags, or I can give you four numbers.
+      If you pick two bags and pack their contents together, can I predict the label
+      on the smallest bag that will do?</p>
+    <a href="#question">Go straight to exercise 9</a>
+    <p>A bag contains a subset of the letters a and b. We write one bit for each letter,
+      in that order. Write 1 for present and 0 for absent.
+      So 10 holds just a. My labels for 00, 10, 01 and 11 are 1, 3, 5 and 15.
+      Compare bags by inclusion. Compare labels by divisibility. Try 10 and 01 first.</p>
+    <details id="diagram">
+      <summary>Compare the four bags</summary>
+      <div>
+        <p>Read upwards. Each line says that the bag below fits in the bag above,
+          and its label divides the label above.</p>
+        <svg viewBox="0 0 320 210" role="img" aria-label="Bottom 00 labelled 1. Middle 10 labelled 3 and 01 labelled 5, incomparable. Top 11 labelled 15. Both middle bags sit between bottom and top.">
+          <path d="M160 35L64 105L160 175L256 105Z"/>
+          <text x="160" y="24">11 · 15</text><text x="32" y="112">10 · 3</text>
+          <text x="288" y="112">01 · 5</text><text x="160" y="199">00 · 1</text>
+        </svg>
+        <p>Count each bag itself. The empty one fits everywhere. Each single letter
+          fits in its own bag and in 11. The full bag fits only in itself.
+          Division gives the same four lists. Each label occurs once.</p>
+        <p>Only 11 is above both middle bags, and only 00 is below both.
+          You can read off 15 and 1 without opening either bag.
+          Would this trick survive a diagram with several upper bounds?</p>
+      </div>
+    </details>
+    <p>In a partially ordered set, comparisons are reflexive, transitive and
+      antisymmetric. In a <em>lattice</em> each pair has a least upper bound,
+      its <em>join</em> ∨, and a greatest lower bound, its <em>meet</em> ∧.</p>
+    <details id="conventions">
+      <summary>Read the three conventions</summary>
+      <div>
+        <p>The Roman appendices take nonempty posets. Archē’s group library also
+          allows the empty one. The pair problem starts by taking two elements.</p>
+        <p>I uses a bijection f satisfying x ≤ y exactly when f(x) ≤ f(y).
+          III and IV ask for an onto embedding, meaning that same comparison
+          test and an image covering the target. Why does that suffice?</p>
+        <p>Equal images compare both ways. Reflect both inequalities.
+          Antisymmetry gives equal inputs. Thus the embedding is injective too.
+          Conversely a bijection already hits every target.</p>
+      </div>
+    </details>
+    <details id="uses">
+      <summary>What are we comparing in each book?</summary>
+      <div>
+        <p>In I, theorem 3.34 compares subspaces containing a chosen subspace
+          W with subspaces of the quotient by W. In III, theorem 3.7 makes two
+          lists for a ring with identity. Follow subrings containing the chosen
+          ideal, or follow ideals containing it. Match each list with the
+          corresponding objects of the quotient.</p>
+        <p>Both passages ask you to read inclusions in the same direction.
+          In IV, theorem 5.14 pairs closed intermediate fields with closed
+          subgroups and turns the picture upside down. Notice which lists
+          you get to search for rival bounds. These are places to revisit
+          the rule, with their own correspondence theorems as inputs.</p>
+      </div>
+    </details>
+    <section>
+      <h2 id="question" tabindex="-1">Try both operations</h2>
+      <p data-public>Take lattices P and Q. Write ∨ for join and ∧ for meet. An order isomorphism f from P to Q
+        is a bijection with x ≤ y exactly when f(x) ≤ f(y).
+        Prove both equations for any a and b in P.</p>
+      <p data-public>f(a ∨ b) = f(a) ∨ f(b)<br>f(a ∧ b) = f(a) ∧ f(b)</p>
+      <p class="note" data-public>Allowed tools · The order axioms, bijection and the definitions of join and meet.</p>
+      <label for="attempt">Your attempt</label>
+      <textarea id="attempt" rows="3" autocomplete="off"></textarea>
+      <p class="note">Ungraded. Save only on a private browser profile. Others using it can read saved work.</p>
+      <div class="bookmark" id="bookmark" hidden>
+        <div class="choices">
+          <div>
+            <label for="report">Self-report (optional)</label>
+            <select id="report">
+              <option value="">No report</option>
+              <option value="unsure">Still unsure</option>
+              <option value="help">Finished with help</option>
+              <option value="alone">Finished on my own</option>
+            </select>
+          </div>
+        </div>
+        <details id="reflection">
+          <summary>More about this attempt</summary>
+          <div class="choices">
+            <div>
+              <label for="progress">Progress</label>
+              <select id="progress">
+                <option value="">Progress unreported</option>
+                <option value="started">Started</option>
+                <option value="first">First part only</option>
+                <option value="second">Second part only</option>
+                <option value="both">Both parts complete</option>
+              </select>
+            </div>
+            <div>
+              <label for="outcome">My answer check</label>
+              <select id="outcome">
+                <option value="">Unchecked</option>
+                <option value="correct">Looks correct</option>
+                <option value="error">I found an error</option>
+                <option value="unknown">Unsure</option>
+              </select>
+            </div>
+            <div>
+              <label for="tools">Tools used outside this page</label>
+              <select id="tools">
+                <option value="">Tools unreported</option>
+                <option value="allowed">Allowed tools only</option>
+                <option value="other">Other help too</option>
+              </select>
+            </div>
+          </div>
+        </details>
+        <p class="note" id="help-seen"></p>
+        <p class="note">Each save keeps a revision with your words, choices and help opened.
+          Anyone using this browser profile can resume it. Save again after edits.
+          With a blank attempt you can save just your visit and any help you opened.</p>
+        <div id="history" hidden>
+          <label for="revision">Revision to resume</label>
+          <select id="revision"></select>
+        </div>
+        <div class="controls">
+          <button class="save" id="save">Save attempt</button>
+          <button id="exposure">Save exposure</button>
+          <button id="resume">Resume saved attempt</button>
+          <button id="discard">Discard all attempts for this occurrence</button>
+        </div>
+        <p class="note" role="status" id="notice"></p>
+        <button id="compare" aria-expanded="false" aria-controls="comparison">Compare saved encounters</button>
+        <div id="comparison" role="region" aria-label="Private history" class="note" hidden></div>
+      </div>
+      <details id="first"><summary>First hint</summary>
+        <p>If you can show that a bag is large enough, how much of the job is left?</p>
+      </details>
+      <details id="second"><summary>Second hint</summary>
+        <p>A rival upper bound lives in Q. Which hypothesis lets you name it f(t)?
+          Use surjectivity, then try the backwards direction of the comparison test.</p>
+      </details>
+      <details id="solution" class="solution"><summary>Show solution</summary>
+        <div>
+          <p>To recognise a least upper bound in Q, compare it with every rival. We know how to do that in P.</p>
+          <h3>1 · Test the join</h3>
+          <p>Both a and b lie below a ∨ b, so both images lie below f(a ∨ b).
+            Now take <em>any</em> upper bound in Q. Surjectivity writes it as f(t).
+            Reflect f(a) ≤ f(t) and f(b) ≤ f(t). Thus a and b lie below t.
+            By leastness, a ∨ b ≤ t. Sending this forward gives f(a ∨ b) ≤ f(t).
+            Our upper bound lies below every rival, so it is the join.</p>
+          <h3>2 · Test the meet</h3>
+          <p>Send a ∧ b ≤ a and a ∧ b ≤ b forward. The image is a lower bound.
+            Write any lower bound as f(s), again using surjectivity.
+            Reflect to get s ≤ a and s ≤ b. Then s ≤ a ∧ b,
+            so f(s) ≤ f(a ∧ b). This gives the greatest lower bound.
+            In each case two claimed extrema would lie below each other,
+            so antisymmetry gives equality.</p>
+          <a href="#quotient">Try the quotient</a>
+        </div>
+      </details>
+    </section>
+    <section>
+      <h2 id="quotient" tabindex="-1">Which subgroups compete?</h2>
+      <p>Take a group G and a normal subgroup N. Write π for the projection
+        to G/N. Use the correspondence theorem. For subgroups H and K containing
+        N, how can you compute the join and the meet of π(H) and π(K) in the quotient?</p>
+      <details id="intervalHint"><summary>Hint for the interval</summary>
+        <p>Try naming every rival subgroup downstairs by its preimage upstairs.
+          Where must that preimage lie?</p></details>
+      <details id="interval"><summary>Check the interval</summary>
+        <div>
+          <p><strong>Choose the right lattice.</strong> The correspondence theorem
+            gives an order isomorphism from the interval [N,G] of subgroups containing
+            N onto the subgroups of G/N. It sends H to π(H) and returns by preimage.
+            Normality is what lets us form the quotient group.</p>
+          <p><strong>Use both comparisons.</strong> Join H and K in that interval
+            and project. The result is π(H) ∨ π(K). Meet them there and project
+            to get π(H) ∧ π(K). This is the binary part of step 2 in
+            <a href="../atoms/order/grp.order.correspondence-lattice-isomorphism.proof-an-order-isomorphism-keeps-all-bounds.yaml" target="_blank" rel="noopener">the group proof</a>.
+            Can you point to the line that would fail if some rival had no preimage?</p>
+        </div>
+      </details>
+      <details class="evidence" id="pairGuide"><summary>Sources and evidence</summary>
+        <div>
+          <p>Roman I example B.11 and exercise B.9, III example B.8 and exercise B.9,
+            IV example A.11 and exercise A.9. Compare
+            <a href="../sources/L.xB.9.json">I</a>, <a href="../sources/R.xB.9.json">III</a>,
+            <a href="../sources/F.xA.9.json">IV</a> and the
+            <a href="../atoms/order-transport/x.order.transport.pair.solution.yaml">shared draft solution</a>.</p>
+          <p><a href="../../lean/Arche/Lessons/OrderTransport.lean">OrderTransport</a>
+            checks table, embedding, pair and quotient. The last uses
+            <code>QuotientGroup.comapMk'OrderIso</code> backwards.
+            See the <a href="../../tests/order_return.lean">import tests</a> and
+            <a href="../evidence/order-return.md">proof and review guide</a>.</p>
+        </div>
+      </details>
+      <p><a href="#fixing" class="field-link">Return through the field lattice</a>
+        after saving, or <a href="#question">stay with the pair</a>.</p>
+      <a href="#question">Return to my attempt</a>
+    </section>
+  </div>
+  <div id="reverse">
+    <div class="meta">Roman IV · F.x5.13</div>
+    <h1>Which way is up?</h1>
+    <p class="lead">Knowing more elements of a field means asking an automorphism
+      to fix more things. What might this do to the set of possible automorphisms?</p>
+    <p>First leave the fields aside. In a lattice, every pair has a least upper
+      bound (join ∨) and a greatest lower bound (meet ∧). For a whole family,
+      use these same tests whenever the indicated bound exists.</p>
+    <section>
+      <h2 id="family" tabindex="-1">Try exercise 5.13</h2>
+      <p data-public>Let λ from P to Q be an order anti-isomorphism of lattices.
+        Take an indexed family (aᵢ) in P. Prove that λ takes its meet to the
+        join of its images and its join to the meet of its images.</p>
+      <p data-public>λ(⋀ᵢ aᵢ) = ⋁ᵢ λ(aᵢ)<br>λ(⋁ᵢ aᵢ) = ⋀ᵢ λ(aᵢ)</p>
+      <p data-public>Read each formula when its source bound exists.
+        Use the convention implicit in the supplied answer. The map is onto
+        and x ≤ y exactly when λ(y) ≤ λ(x).</p>
+      <p data-public><strong>Archē follow-up.</strong> Does the comparison alone suffice?</p>
+      <p class="note" data-public>Allowed tools · Order axioms and bounds.
+        The family can be infinite or empty. The argument uses no field theory.</p>
+      <label for="field-attempt">Your attempt at 5.13</label>
+      <textarea id="field-attempt" rows="3" autocomplete="off"></textarea>
+      <p class="note" id="field-privacy">Ungraded. Save only on a private browser profile. Others using it can read saved work.</p>
+      <details data-help="first"><summary>First hint</summary>
+        <p>Draw one arrow from the meet to a member. Where does its image start?</p>
+      </details>
+      <details data-help="second"><summary>Second hint</summary>
+        <p>A rival is a bound for <em>all</em> images. Give that rival
+          a name in P before using the defining property there.</p>
+      </details>
+      <details data-help="solution" class="solution"><summary>Show solution</summary>
+        <div>
+          <p>Reverse the arrows twice. First find a bound. Then bring a rival
+            back across the map to decide which bound wins.</p>
+          <h3>1 · Start below</h3>
+          <p>Suppose m is the meet. For each i, m ≤ aᵢ gives λ(aᵢ) ≤ λ(m).
+            Any upper bound is λ(t) because λ is onto. Each λ(aᵢ) ≤ λ(t)
+            says t ≤ aᵢ. Hence t ≤ m. Reverse that final comparison to get
+            λ(m) ≤ λ(t). This exhibits the least upper bound in Q.</p>
+          <h3>2 · Start above</h3>
+          <p>Suppose j is the join. For each i, aᵢ ≤ j gives λ(j) ≤ λ(aᵢ).
+            Any lower bound is λ(s). Each λ(s) ≤ λ(aᵢ) says aᵢ ≤ s.
+            Hence j ≤ s and λ(s) ≤ λ(j). This exhibits the greatest lower bound.
+            Neither step picked a member of the family.</p>
+          <p>We used “onto” twice. Try the four-bit test below to see whether
+            you could have done without it.</p>
+          <a href="#fixing">Try the field lattice</a>
+        </div>
+      </details>
+      <details id="blue"><summary>Compare the blue answer</summary>
+        <div>
+          <p>Roman’s answer on printed page 139 takes a target join u as available.
+            The image of the meet m bounds the images above, so u ≤ λ(m).
+            The inverse step takes λ⁻¹(u). Since λ(aᵢ) ≤ u for every i,
+            that preimage lies below every aᵢ, hence below m.
+            Reversing gives λ(m) ≤ u. This proves the first equality.
+            The second calculation and the construction of the target extremum
+            are left to the reader.</p>
+        </div>
+      </details>
+    </section>
+    <section>
+      <h2>Put the rule under pressure</h2>
+      <p>Order bit strings coordinate by coordinate, with 0 below 1.
+        Start with the two incomparable inputs 10 and 01.
+        Try these two changes separately.</p>
+      <ol>
+        <li>Complement both bits. Should a join go to a join, as in the
+          second display of Roman III B.11(2) and IV A.14(2)?</li>
+        <li>Complement both bits, then append the smaller and the larger of
+          the two resulting bits. Do both laws of exercise 5.13 still work
+          in the whole four-bit lattice?</li>
+      </ol>
+      <details id="bitsHint"><summary>Hint for the extra bits</summary>
+        <p>List all four outputs. Take the coordinatewise maximum
+          of the two middle outputs. Where is it on your list?</p>
+      </details>
+      <details id="bits"><summary>Check the two failures</summary>
+        <div>
+          <h3>1 · A genuine bijection</h3>
+          <p>Complementing twice restores every bit. All four comparisons
+            of two single bits reverse exactly, so the coordinatewise test
+            reverses in both directions. But 10 ∨ 01 = 11 maps to 00.
+            The images 01 and 10 have join 11. The second display in both
+            appendices needs a meet on the right, as the exercise asks.</p>
+          <h3>2 · A missing rival</h3>
+          <p>Map the two-bit lattice into the four-bit lattice.
+            The complete list is 00 → 1111, 10 → 0101, 01 → 1001, 11 → 0000.
+            The bottom now sits above everything on the list, the top below
+            everything, and the middle two still cannot be compared.
+            These are exactly the reversed comparisons.</p>
+          <p>The images of 10 and 01 have join <strong>1101</strong> and
+            meet <strong>0001</strong>. Neither has a preimage. Yet their
+            source meet 00 maps to 1111 and their source join 11 maps to 0000.
+            Both answers miss. The bare test in III and IV concerns only
+            comparisons among images. Taking an onto map brings every
+            rival into the proof.</p>
+        </div>
+      </details>
+    </section>
+    <section>
+      <h2 id="fixing" tabindex="-1">The field lattice</h2>
+      <p>Take a finite Galois extension E/k. Order its intermediate fields
+        by inclusion. Write H(K) for the subgroup of k-automorphisms of E
+        fixing every element of K. Use the finite Galois correspondence,
+        which gives a bijection reversing comparisons both ways.</p>
+      <p>For intermediate fields K and L, express the fixing subgroups
+        of their meet and join in terms of H(K) and H(L).</p>
+      <details id="fieldHint"><summary>Hint for the field lattice</summary>
+        <p>Read the subgroup order backwards. What does “least among
+          all the upper bounds” now mean in ordinary inclusion?</p>
+      </details>
+      <details id="fieldCheck"><summary>Check the fixing subgroups</summary>
+        <div>
+          <p>With the target order reversed, H is an ordinary order isomorphism.
+            The least upper bound in that order is the greatest lower bound
+            for inclusion. The greatest lower bound there is the least upper
+            bound for inclusion. Apply the two binary identities of exercise 9.</p>
+          <p>H(K ∧ L) = H(K) ∨ H(L)<br>H(K ∨ L) = H(K) ∧ H(L)</p>
+          <p>Here the subgroup meet is intersection and the join is the subgroup
+            generated by both. Roman IV 5.14 discusses closed objects.
+            In that setting, look for rivals in the specified closed lattices.
+            This calculation uses the finite Galois theorem to work with all
+            intermediate fields and all subgroups.</p>
+          <p><a href="#question" class="pair-link">Revisit A.9 with the subgroup order reversed</a>.
+            Save this attempt first if you want to resume it later.</p>
+        </div>
+      </details>
+      <details class="evidence" id="fieldGuide"><summary>Field evidence</summary>
+        <div>
+          <p>Compare the <a href="../sources/F.x5.13.json">question and answer</a>,
+            <a href="../atoms/order-transport/x.order.transport.reverse.solution.yaml">two extremum arguments</a>,
+            <a href="../atoms/order-transport/order.transport.weak.witness.yaml">witness</a> and
+            <a href="../atoms/order-transport/x.order.transport.fields.solution.yaml">field application</a>.</p>
+          <p>In <a href="../../lean/Arche/Lessons/OrderTransport.lean">OrderTransport</a>
+            inspect printed and reverseFamily, flipTest and extraBits, then fields
+            with the finite correspondence from Mathlib. See the
+            <a href="../../tests/order_return.lean">import tests</a> and
+            <a href="../evidence/order-return.md">proof and review guide</a>.</p>
+        </div>
+      </details>
+      <a href="#family">Return to exercise 5.13</a>
+    </section>
+  </div>
+</main>
+</body>
+</html>

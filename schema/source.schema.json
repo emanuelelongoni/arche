@@ -46,12 +46,12 @@
       "type": "object",
       "required": ["role", "order", "summary", "parts"],
       "properties": {
-        "role": {"enum": ["prompt", "supplied-answer", "suggested-correction"]},
+        "role": {"enum": ["prompt", "supplied-answer", "suggested-correction", "independent-solution"]},
         "order": {"type": "integer", "minimum": 1},
         "summary": {"$ref": "#/$defs/text"},
         "parts": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}
       },
-      "if": {"properties": {"role": {"const": "suggested-correction"}}},
+      "if": {"properties": {"role": {"enum": ["suggested-correction", "independent-solution"]}}},
       "then": {"required": ["origin"], "properties": {"origin": {"$ref": "#/$defs/text"}}},
       "else": {
         "required": ["section", "label", "pdf", "printed", "y"],

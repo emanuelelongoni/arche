@@ -157,3 +157,17 @@ def test_each_split_keeps_all_its_recorded_appearances(with_source):
     source.write_text(json.dumps(data))
     with pytest.raises(ValueError, match="field"):
         validate_atoms.check()
+
+
+def test_independent_solution_has_an_origin_and_no_printed_locator(with_source):
+    source = validate_atoms.LIB / "sources/F.x11.19.json"
+    data = json.loads(source.read_text())
+    # This fixture tests attribution only. It adds no live solution or proof.
+    note = data["occurrences"]["arche.finite.cofinality"]
+    note["role"] = "independent-solution"
+    source.write_text(json.dumps(data))
+    validate_atoms.check()
+    note["pdf"] = [215, 215]
+    source.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="F.x11.19"):
+        validate_atoms.check()

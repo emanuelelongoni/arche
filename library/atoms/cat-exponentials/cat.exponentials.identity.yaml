@@ -1,0 +1,23 @@
+id: cat.exponentials.identity
+kind: construction
+cluster: cat-exponentials
+status: draft
+body: |-
+  Let the set of names be E = Cᴮ itself. Give each card h to itself.
+  Uncurrying that family leaves precisely the operation needed to read a
+  card at an input. Write ev = U(id) : E × B → C. Then
+  ev(h,b) = id(h)(b) = h(b). Both B and C are fixed in the notation ev.
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: identity
+references:
+- S.p164-167.reverse
+- arche.cards.reader
+requires:
+- atom: cat.exponentials.cards
+  capability: apply
+  reason: Uncurry the identity family with the card itself as parameter.
+lean:
+  declaration: Arche.Evaluation.identityCard
+  path: lean/Arche/Lessons/Category/Evaluation.lean
+  scope: The value of U(id) on every pair. The definition of ev is U id.

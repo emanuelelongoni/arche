@@ -1,0 +1,20 @@
+id: cat.exponentials.finite
+kind: statement
+cluster: cat-exponentials
+status: draft
+body: |-
+  For finite B and C, the set E = Cᴮ is finite, as is E × B.
+  For every finite A, A × B is finite and each chart on it has a
+  unique family making the ordinary reader give the required signals.
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: finite
+references:
+- S.p164-167.finset
+requires:
+- atom: cat.exponentials.test
+  capability: read
+  reason: Require a finite object and the full test restricted to finite sources.
+- atom: cat.exponentials.identity
+  capability: read
+  reason: Specify the ordinary reader.

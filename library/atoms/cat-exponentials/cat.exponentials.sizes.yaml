@@ -1,0 +1,22 @@
+id: cat.exponentials.sizes
+kind: statement
+cluster: cat-exponentials
+status: draft
+body: |-
+  Background facts used in the boundary tests. A finite product of
+  finite sets is finite, including for no factors. A product of two
+  at most countable sets is at most countable. A nonempty at most
+  countable set admits a listing by natural numbers, allowing repeats.
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: sizes
+references:
+- arche.cards.boundary
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: A listing is a function hitting every member of its target.
+annotations:
+  quoted:
+  - Mathlib Pi.finite, binary product instances for Finite and Countable, and exists_surjective_nat. Their
+    proofs are not taught here.

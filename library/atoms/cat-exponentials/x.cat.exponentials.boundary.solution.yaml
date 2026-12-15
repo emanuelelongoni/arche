@@ -1,0 +1,44 @@
+id: x.cat.exponentials.boundary.solution
+kind: solution
+cluster: cat-exponentials
+status: draft
+body: |-
+  **Silence.** With no beats or signals there is one empty card and one
+  empty chart, with no possible disagreement. Every name gets that sole
+  card. One beat would need a signal, so no card survives that change.
+
+  **Finite sets.** The choices of a signal for each beat form a finite
+  product of finite sets. Both pair sets remain finite. Keep the same
+  reader and the unique family of rows.
+
+  **Count.** With just one name every sequence gives a chart.
+  All-off forces a code, so the code set admits a listing q. Request the
+  opposite of r(q(n),n) at every n. A code for this sequence at position k
+  would have to disagree with itself on beat k. No candidate can work.
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: boundary.solution
+references:
+- arche.cards.tests
+requires:
+- atom: cat.exponentials.silent
+  capability: apply
+  reason: Use the empty function and rule out a signal at the added beat.
+- atom: cat.exponentials.finite
+  capability: apply
+  reason: Keep the same reader and both products in the finite category.
+- atom: cat.exponentials.count.witness
+  capability: apply
+  reason: Use the singleton against every candidate, including the empty one.
+solves: x.cat.exponentials.boundary
+steps:
+- id: silence
+  output: The three unique functions and one impossible card.
+- id: finite
+  output: The finite reader passes.
+- id: count
+  output: No countable code set works for these beats and signals.
+lean:
+  declaration: Arche.Evaluation.boundaries
+  path: lean/Arche/Lessons/Category/Evaluation.lean
+  scope: Combines silent, finiteReader and countFailure without identifying their different hypotheses.

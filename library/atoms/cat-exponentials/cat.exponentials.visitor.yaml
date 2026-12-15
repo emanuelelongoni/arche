@@ -1,0 +1,23 @@
+id: cat.exponentials.visitor
+kind: example
+cluster: cat-exponentials
+status: draft
+body: |-
+  Blue is dark on the first beat and lit on the second.
+  Exchanging the row and column numbers gives Amber’s second signal, on.
+  Reading the visitor’s card gives on then off. It occurs in neither row
+  since both rows end in on.
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: visitor
+references:
+- arche.cards.reader
+requires:
+- atom: cat.exponentials.lamps
+  capability: read
+  reason: Check the two cells, then compare the ending of the third card with each row.
+object: cat.exponentials.lamps
+lean:
+  declaration: Arche.Evaluation.visitor
+  path: lean/Arche/Lessons/Category/Evaluation.lean
+  scope: The four entries, the visitor’s two readings and exclusion from both rows by their second beat.

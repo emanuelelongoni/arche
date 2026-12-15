@@ -26,6 +26,13 @@ Choose the short route if you already know composition. Smith's challenge
 can be attempted separately. The [evidence guide](../evidence/pair-codes.md)
 links each proof to the source records and the pinned Lean checks.
 
+In [What goes on the card?](evaluation.html), give a lamp its instructions
+before the beat arrives. Try the identity family or begin with the
+rehearsal. Check a silent performance, test a code for infinitely many
+beats, then return [with the point first](evaluation.html#point-first).
+The [proof guide](../evidence/evaluation.md) maps the arguments and
+explains where the question of continuity begins.
+
 [Can one point see enough?](product-test.html) asks what a pair of lamp
 settings should tell you about the code that produced them. Make a prediction,
 try the desk or propose your own test first. You can compare two proposals
@@ -247,6 +254,7 @@ lake env lean ../tests/orbit_counting.lean
 lake env lean ../tests/two_point_action.lean
 lake env lean ../tests/round_trips.lean
 lake env lean ../tests/pair_codes.lean
+lake env lean ../tests/evaluation.lean
 lake env lean ../tests/one_probe.lean
 lake env lean ../tests/basis_extension.lean
 lake env lean ../tests/lattice_probe.lean

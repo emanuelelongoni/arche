@@ -1,0 +1,44 @@
+id: cat.exponentials.finite.proof
+kind: proof
+cluster: cat-exponentials
+status: draft
+body: |-
+  **Idea.** Check the objects before reusing the calculation with functions.
+
+  **Size.** Choose one member of C for each b in B. This is a finite
+  product of finite sets, so Cᴮ is finite. Thus Cᴮ × B and A × B are
+  finite for every finite A.
+
+  **Arrows.** Every function between allowed objects is still available.
+  Use the ordinary reader. Assign the card b ↦ f(a,b) at a. Its entries
+  give back f. Reading any rival gives the same chart, so taking rows
+  gives back that very same family by the second trip.
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: finite.proof
+references:
+- S.p164-167.finset
+- arche.cards.tests
+requires:
+- atom: cat.exponentials.sizes
+  capability: apply
+  reason: Use finiteness of the product indexed by B, then the two binary products.
+- atom: cat.exponentials.set
+  capability: apply
+  reason: The same reader and unique family work since all these functions remain available.
+proves: cat.exponentials.finite
+steps:
+- id: cards
+  output: The indexed product is finite.
+- id: products
+  output: Both pair sets are allowed.
+  after:
+  - cards
+- id: reader
+  output: Use the ordinary unique transpose.
+  after:
+  - products
+lean:
+  declaration: Arche.Evaluation.finiteReader
+  path: lean/Arche/Lessons/Category/Evaluation.lean
+  scope: Finite function set and both finite products. Apply setReader for every finite source and chart.

@@ -1,0 +1,20 @@
+id: cat.exponentials.cards
+kind: definition
+cluster: cat-exponentials
+status: draft
+body: |-
+  Think of each h : B → C as a card waiting for a beat.
+  Use ordinary sets with all function sets and put E = Cᴮ, the set of cards.
+  A family g : A → E assigns a card to each name a. An entry of a chart
+  f : A × B → C uses a pair in that order. To uncurry g, set U(g)(a,b) = g(a)(b).
+  To curry f, let K(f)(a) be the function b ↦ f(a,b). Holding a still
+  leaves b free to vary.
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: cards
+references:
+- S.p164-167.cards
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Read each function with its source and target, including the card returned by g.

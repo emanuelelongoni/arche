@@ -1,5 +1,6 @@
 import Arche.Lessons.Abelian.ProductOfAllElements
 import Arche.Lessons.Actions.OrbitCounting
+import Arche.Lessons.Actions.OrbitTrace
 import Arche.Lessons.Actions.TwoPointAction
 import Arche.Lessons.Category.PairCodes
 import Arche.Lessons.Cosets.CentreAndCentralisers

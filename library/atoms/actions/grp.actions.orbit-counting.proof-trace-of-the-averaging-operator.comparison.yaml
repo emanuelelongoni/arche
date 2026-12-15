@@ -36,3 +36,17 @@ source_proof_group:
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.weighted-orbit-counting
+compares:
+- grp.actions.orbit-counting.proof-count-pairs-two-ways
+- grp.actions.orbit-counting.proof-reduce-to-one-orbit
+- grp.actions.orbit-counting.proof-trace-of-the-averaging-operator
+requires:
+- atom: grp.actions.orbit-counting.proof-count-pairs-two-ways
+  capability: interpret
+  reason: Locate the reciprocal weights after counting the pairs.
+- atom: grp.actions.orbit-counting.proof-reduce-to-one-orbit
+  capability: interpret
+  reason: Locate the same stabiliser calculation inside a transitive piece.
+- atom: grp.actions.orbit-counting.proof-trace-of-the-averaging-operator
+  capability: interpret
+  reason: Identify which step uses division and which one recovers an integer from a scalar.

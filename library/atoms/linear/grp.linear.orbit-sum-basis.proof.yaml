@@ -1,0 +1,46 @@
+id: grp.linear.orbit-sum-basis.proof
+kind: proof
+proves: grp.linear.orbit-sum-basis
+cluster: linear
+status: draft
+body: |-
+  Idea. Give a vector a single control for each orbit. Can two controls
+  ever interfere at a coordinate?
+
+  The coordinate of ρ(g)v at y is v(g⁻¹y). If v is fixed, use g⁻¹ at x
+  to obtain v(gx) = v(x). Conversely, g⁻¹y and y always share an orbit,
+  so constancy suffices. For each orbit O take its indicator. It is fixed
+  and equals ∑_{x∈O} eₓ, as evaluation at any point shows.
+
+  Evaluating ∑_O c_O s_O at x reads off just c_{Gx}. Thus a zero combination
+  has every coefficient zero, since an orbit contains a point. For a fixed
+  vector v choose c_O to be its value anywhere in O. Reading each coordinate
+  gives v back. This proves independence and spanning, even for the empty family.
+source:
+  path: library/study/orbit-trace.html
+references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: Use the inverse-coordinate formula from clause 7 to test fixedness.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Each evaluation reads one coefficient and every orbit supplies an evaluation point.
+- atom: grp.linear.vector-space-basis
+  capability: apply
+  reason: Independence and spanning certify a basis whose size computes the fixed dimension.
+steps:
+- id: constantOnOrbits
+  output: Fixed vectors are precisely the functions constant on each orbit.
+- id: asSum
+  after: [constantOnOrbits]
+  output: The indicator of an orbit is its sum of point vectors.
+- id: readCoordinate
+  output: Evaluation reads off just one orbit coefficient.
+- id: orbitBasis
+  after: [constantOnOrbits, asSum, readCoordinate]
+  output: The disjoint indicators are independent and span, giving the dimension.
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitTrace.lean
+  declaration: Arche.OrbitTrace.orbitBasis
+  scope: The fixed-space basis and dimension for any group and finite X over any field. The characterisation is constantOnOrbits.

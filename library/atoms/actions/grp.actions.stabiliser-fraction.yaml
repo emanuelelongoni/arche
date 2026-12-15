@@ -1,0 +1,19 @@
+id: grp.actions.stabiliser-fraction
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  Let a finite group G act on a finite set X, and let K be a field
+  in which |G| is nonzero. On K^X use ρ(g)eₓ = e_{gx}.
+  For each x the diagonal entry at x of P = |G|⁻¹ ∑_g ρ(g) in this basis
+  is |Gₓ|/|G|, with both counts read in K.
+source:
+  path: library/study/orbit-trace.html
+references: []
+requires:
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Gₓ denotes the moves keeping x in place.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: Clause 7 specifies the permutation action in the point basis.

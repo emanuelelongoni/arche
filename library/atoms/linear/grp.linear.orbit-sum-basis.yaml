@@ -1,0 +1,26 @@
+id: grp.linear.orbit-sum-basis
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Let any group G act on a finite set X. Over any field K, give K^X its
+  permutation action ρ(g)eₓ = e_{gx}. A vector is fixed by G exactly when
+  its coordinates are constant on each orbit. The orbit sums s_O = ∑_{x∈O} eₓ
+  form a basis of the fixed subspace. Its dimension is the number of orbits.
+source:
+  path: library/study/orbit-trace.html
+references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: interpret
+  reason: Read fixed vectors and the permutation action on point coordinates in clauses 5 and 7.
+- atom: grp.linear.vector-space-basis
+  capability: interpret
+  reason: Read the claim about a spanning independent family in a subspace.
+- atom: grp.actions.orbit
+  capability: interpret
+  reason: The nonzero entries of a proposed basis vector are indexed by one orbit.
+relations:
+- relation: illuminates
+  target: grp.extensions.permutation-character
+  reason: This gives the fixed dimension calculation in part 2 over an arbitrary field, without requiring a character or division.

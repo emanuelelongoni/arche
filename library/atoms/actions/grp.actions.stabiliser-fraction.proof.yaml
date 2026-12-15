@@ -1,0 +1,33 @@
+id: grp.actions.stabiliser-fraction.proof
+kind: proof
+proves: grp.actions.stabiliser-fraction
+cluster: actions
+status: draft
+body: |-
+  Follow a single basis vector. Its column under g is e_{gx}, so its
+  entry in row x is one precisely for gx = x and zero otherwise.
+  Averaging at this entry adds a one for each g in Gₓ and multiplies
+  by the inverse of |G|. Thus Pₓₓ = |Gₓ|/|G| in K.
+source:
+  path: library/study/orbit-trace.html
+references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: Compute each column by applying the permutation operator to the point vector.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Identify the set of moves contributing one in the marked column.
+steps:
+- id: column
+  output: The point vector at x moves to the point vector at gx.
+- id: mark
+  after: [column]
+  output: The corresponding diagonal element records exactly the fixing pair.
+- id: diagonal
+  after: [mark]
+  output: Average the coordinate to recover the stabiliser fraction.
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitTrace.lean
+  declaration: Arche.OrbitTrace.diagonal
+  scope: The entry in the point basis over any field with nonzero group order.

@@ -63,3 +63,45 @@ requires:
 - atom: grp.actions.orbits-partition
   capability: apply
   reason: Build one independent fixed vector per orbit from the disjoint sets of basis elements.
+- atom: grp.actions.fixed-points
+  capability: interpret
+  reason: Read the diagonal ones for g as exactly the points in Fix(g).
+- atom: grp.linear.orbit-sum-basis
+  capability: apply
+  reason: Compute the rank by one freely chosen coefficient per orbit, before using any trace.
+- atom: grp.linear.fixed-space-trace
+  capability: apply
+  reason: Identify the trace of the average with fixed dimension in the fixed and kernel bases.
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: Use basis independence and linearity to compare the adapted basis with the point basis.
+- atom: lin.maps.agreement
+  capability: apply
+  reason: Equality on the point basis proves both laws for the linear action.
+steps:
+- id: column
+  output: The point basis is permuted by the action.
+- id: project
+  inputs: [nonzero order in K]
+  output: Translation and cancellation identify the invariant projection.
+- id: orbitBasis
+  output: Orbit sums form a basis, with no division.
+- id: adaptedTrace
+  inputs: [nonzero order in K, finite-dimensional V]
+  after: [project]
+  output: Joined bases read the trace as fixed dimension.
+- id: rows
+  inputs: [nonzero order in K]
+  after: [column]
+  output: In the point basis the trace is the mean number of fixed points.
+- id: byRank
+  inputs: [nonzero order in K]
+  after: [orbitBasis, adaptedTrace, rows]
+  output: Compare the two trace calculations as scalars.
+- id: byProjection
+  after: [byRank]
+  output: Specialise to ℚ for the exact average.
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitTrace.lean
+  declaration: Arche.OrbitTrace.byProjection
+  scope: Proof C for finite actions over ℚ via the invariant projection, with byRank as its field-valued version.

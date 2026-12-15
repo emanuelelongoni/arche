@@ -51,8 +51,7 @@
       Those first three readings could even come from 14 coins. But
       50 = 27 + 23. The third reading would have to be 23, instead of 14.</p>
     <p><strong>Repair.</strong> Change 14 to 23. Indeed 23 = 2 × 9 + 5.
-      With 50 coins the whole row now works. Is 50 essential?
-      What if the slip kept going for ever?</p>
+      With 50 coins the whole row now works. What if the slip kept going for ever?</p>
     <a href="#slip">Return to the readings</a>
   </div></details>
 
@@ -123,7 +122,7 @@
       <p class="line">A<sub>r+1</sub> = A<sub>r</sub> + p<sup>r</sup>a<sub>r</sub>.</p>
       <p>In the repaired row 2, 5, 23, 50, division by 1, 3, 9, 27
         gives <strong>2, 1, 2, 1</strong> in that order. The first is the
-        units digit. The list grows at the expensive end.</p>
+        units digit. Each new digit belongs to a higher power of three.</p>
       <h3>Build the reports</h3>
       <p><strong>Append.</strong> Start instead with arbitrary digits and
         S₀ = 0. Set S<sub>r+1</sub> = S<sub>r</sub> + p<sup>r</sup>a<sub>r</sub>.
@@ -166,7 +165,8 @@
         class as reducing directly. Keep just the compatible tuples in the
         product ring. Their sums, negatives and products still agree after
         reduction, as do the constant zero and one tuples, since reductions
-        preserve each operation. This subring L has coordinate projections π<sub>r</sub>.</p>
+        preserve each operation. This subring L has coordinate projections π<sub>r</sub>.
+        Each π<sub>r</sub> sends a tuple to its entry in R/I<sup>r</sup>.</p>
       <p><strong>Pack the maps.</strong> Suppose a commutative ring B has
         unital ring maps f<sub>r</sub> to the reports. They form a
         <em>cone</em> when reducing f<sub>r</sub> to level s gives f<sub>s</sub>.
@@ -232,8 +232,11 @@
         integer read modulo m. This is well defined since multiples of n
         are multiples of m. Every target class has an integer representative,
         so the map is onto. Any two sizes have a common refinement,
-        their product. Packing compatible ring maps as above now gives the
-        limit over all sizes, written ℤ̂.</p>
+        their product. Collect all tuples whose entries
+        agree under these reductions. Reading each ring operation in each
+        coordinate gives a ring ℤ̂. A compatible family of ring maps into
+        the reports packs uniquely into a map to ℤ̂, since each entry is prescribed.
+        This is the limit over all sizes.</p>
       <p><strong>Restrict.</strong> Keep only the entries at powers of p.
         Since p<sup>s</sup> divides p<sup>r</sup> for s ≤ r,
         this gives a compatible family in ℤ<sub>p</sub>. The selection

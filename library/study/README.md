@@ -51,6 +51,13 @@ hint to reconstruct the inclusion test, or use the short route. Try another
 family and return through 11.20. The [evidence guide](../evidence/finite-towers.md)
 separates the printed claims, the repairs and the two forms of evidence.
 
+[Can the last reading be right?](residues.html) starts with four counts
+of the same hoard. Keep the last reading and try repairing just one other.
+Or start at the [digit challenge](residues.html#challenge). Compare the
+two ways back, try a repeated report, then change which pile sizes count.
+The [proof guide](../evidence/residues.md) maps the exercises to the
+arguments and the remaining work.
+
 In [Which pairs can you tell apart?](topology.html), try two spaces
 with only two points each. Defend two square diagrams and test a gluing
 over a nonempty space. Open *Compare with the book* separately when ready.

@@ -298,4 +298,44 @@ theorem restoreColumn : ∀ A : Readings 2, A.val 3 = 5 → A.val 2 = 1 := by
 
 end Instances
 
+section Translation
+
+def stage (p r : ℕ) :
+    ℤ ⧸ (Ideal.span {(p : ℤ)}) ^ r ≃+* ZMod (p^r) :=
+  (Ideal.quotEquivOfEq (powerIdeal p r)).trans <|
+    RingHom.quotientKerEquivOfRightInverse <|
+      show Function.RightInverse ZMod.cast (Int.castRingHom (ZMod (p^r))) from
+        ZMod.intCast_zmod_cast
+
+theorem stageReduction (p s r : ℕ) (h : s ≤ r) (z : ℤ) :
+    reducePower p s r h (stage p r (Ideal.Quotient.mk _ z)) =
+      stage p s (reduceIdeal (Ideal.span {(p : ℤ)}) s r h (Ideal.Quotient.mk _ z)) :=
+  map_intCast (reducePower p s r h) z
+
+def reducePositive (p s r : ℕ) (h : s ≤ r) :
+    ZMod (p ^ (r+1)) →+* ZMod (p ^ (s+1)) :=
+  reducePower p (s+1) (r+1) (Nat.succ_le_succ h)
+
+/-- Insert or remove the unique residue modulo one. -/
+def classBlank (p : ℕ) : families (reducePositive p) ≃ families (reducePower p) where
+  toFun x := ⟨fun r => Nat.casesOn (motive := fun i => ZMod (p^i)) r 0 x.val, by
+    rintro (_|s) r h
+    · have : Subsingleton (ZMod (p^0)) := ZMod.subsingleton_iff.mpr (pow_zero p)
+      exact Subsingleton.elim _ _
+    · cases r with
+      | zero => exact absurd h (Nat.not_succ_le_zero _)
+      | succ r => exact x.property s r (Nat.le_of_succ_le_succ h)⟩
+  invFun x := ⟨fun r => x.val (r+1), fun _ _ h => x.property _ _ (Nat.succ_le_succ h)⟩
+  left_inv _ := rfl
+  right_inv x := by
+    apply Subtype.ext
+    funext r
+    cases r with
+    | zero =>
+      have : Subsingleton (ZMod (p^0)) := ZMod.subsingleton_iff.mpr (pow_zero p)
+      exact Subsingleton.elim _ _
+    | succ r => rfl
+
+end Translation
+
 end Arche.Residues

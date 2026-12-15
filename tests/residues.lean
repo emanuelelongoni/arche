@@ -1,4 +1,4 @@
-import Arche.Lessons.Rings.Residues
+import Arche
 
 open Arche.Residues
 

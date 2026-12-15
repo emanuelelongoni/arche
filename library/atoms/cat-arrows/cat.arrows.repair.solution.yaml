@@ -1,0 +1,42 @@
+id: cat.arrows.repair.solution
+kind: solution
+cluster: cat-arrows
+status: draft
+body: |-
+  **Keep the first entry.** It adds directly, and the difference adds
+  by (y + v) − (x + u) = (y − x) + (v − u).
+
+  **Recover the second.** Send (x, d) to (x, x + d). This is additive,
+  since (x + u) + (d + e) = (x + d) + (u + e).
+
+  **Check both starts.** The first entry stays fixed, and the second
+  is restored since x + (y − x) = y and (x + d) − x = d.
+  The distinct slips (4, 7) and (3, 6) both read 3, but now give
+  (4, 3) and (3, 3) respectively.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: repair.solution
+references: [arche.round-trips.repair.answer]
+solves: cat.arrows.repair
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Verify the additive rule separately for subtraction and reconstruction by addition.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Check the two composites on arbitrary pairs to obtain an isomorphism.
+steps:
+- id: keep
+  output: The retained coordinate and the difference are additive.
+- id: restore
+  output: The return rule adds the entries and respects addition.
+- id: inverse
+  after: [keep, restore]
+  output: Each composite is the identity on pairs.
+- id: compare
+  after: [keep]
+  output: The outputs of the two test slips differ in the retained entry.
+lean:
+  declaration: Arche.RoundTrips.repair
+  path: lean/Arche/Lessons/Category/RoundTrips.lean
+  scope: Both additive laws, both inverse equations and the two distinct outputs.

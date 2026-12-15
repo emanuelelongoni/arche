@@ -1,0 +1,18 @@
+id: cat.arrows.one-way
+kind: refuted-claim
+cluster: cat-arrows
+status: draft
+body: |-
+  For homomorphisms f from G to H and g from H to G,
+  g ∘ f = id_G implies f ∘ g = id_H.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: one-way
+references: [arche.round-trips.slips.answer]
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Both given maps must respect the operations.
+- atom: cat.products.arrows
+  capability: read
+  reason: Keep track of which object each composite acts on.

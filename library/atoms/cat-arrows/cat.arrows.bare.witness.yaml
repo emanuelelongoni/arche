@@ -1,0 +1,28 @@
+id: cat.arrows.bare.witness
+kind: witness
+cluster: cat-arrows
+status: draft
+body: |-
+  Move each integer up one place. Moving down one place reverses this
+  in either order, so the function is bijective. At 0 and 0, moving the
+  sum gives 1 while summing the moved entries gives 2.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: bare.witness
+references: [arche.round-trips.shift]
+refutes: cat.arrows.bare
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: A single unequal pair of outputs disproves the additive rule.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use the inverse equations to separate inputs and supply preimages.
+relations:
+- relation: contrasts-with
+  target: grp.homs.false-bijection-is-isomorphism.witness
+  reason: The four-element witness also fixes the identity. Translation here does not.
+lean:
+  declaration: Arche.RoundTrips.shift
+  path: lean/Arche/Lessons/Category/RoundTrips.lean
+  scope: Translation by one on all integers is bijective and fails the addition law at zero twice.

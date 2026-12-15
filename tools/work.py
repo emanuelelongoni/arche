@@ -59,6 +59,9 @@ def main():
         else:
             sub.add_argument("journal", type=Path, nargs="?")
         sub.add_argument("--sources", default="", help="accessible edition codes, e.g. ABR")
+        sub.add_argument("--role", choices=("writer", "verifier", "reviewer"),
+                         help="offer only work for this role")
+        sub.add_argument("--actor", help="exclude reviews this actor cannot undertake independently")
         sub.add_argument("--limit", default=5, type=int)
         sub.add_argument("--unit", action="append", default=[], help="focus on this unit (repeatable)")
         sub.add_argument("--all", action="store_true", help="include every state")

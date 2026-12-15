@@ -1,5 +1,6 @@
 """Reproducible work selection for #170 §VII."""
 from collections import Counter
+from copy import deepcopy
 import re
 
 # First inspection questions. Each leaves the rest of its unit in scope.
@@ -16,11 +17,27 @@ def initial_work(units):
     for unit, item in units.items():
         route = "source" if item["kind"] in ("passage", "exercise") else item["kind"]
         key = f"{item['assignment']}/{unit}/survey/{route}"
-        work[key] = dict(item, unit=unit, state="open", task=OPENING.get(unit, item["task"]))
+        work[key] = dict(item, unit=unit, state="open", role="writer",
+                         task=OPENING.get(unit, item["task"]))
         if "continuations" in item:
             work[key]["backlinks"] = [f"{units[u]['assignment']}/{u}/survey/source"
                                       for u in item["continuations"]]
     return work
+
+
+def shared_indexes(work):
+    """Keep both contributions visible even when the offer list is filtered."""
+    indexes = {}
+    for key, task in work.items():
+        claims = [task["claim"]] if task["state"] == "claimed" else []
+        if "head" in task:
+            claims.extend(e for e in task["history"] if e["id"] == task["head"]["claim"])
+        for claim in claims:
+            for path in claim.get("indexes", []):
+                by_branch = indexes.setdefault(path, {})
+                by_branch.setdefault(claim["branch"], set()).add(key)
+    return {path: {branch: sorted(keys) for branch, keys in branches.items()}
+            for path, branches in indexes.items() if len(branches) > 1}
 
 
 def frontier(work, args):
@@ -42,17 +59,28 @@ def frontier(work, args):
         selected[key] = task
 
     def priority(key):
-        unit = selected[key]["unit"]
+        task = selected[key]
+        unit = task["unit"]
         rank = list(OPENING).index(unit) if unit in OPENING else len(OPENING)
-        return rank, key
+        # Finish readings and repairs first, then builds and fresh surveys.
+        return ({"reviewer": 0, "writer": 1, "verifier": 2}[task["role"]]
+                if "head" in task else 3), rank, key
 
-    available = sorted((k for k, v in selected.items() if v["state"] == "open"), key=priority)
+    role = getattr(args, "role", None)
+    actor = getattr(args, "actor", None)
+    available = sorted((k for k, v in selected.items() if v["state"] == "open"
+                        and (not role or v["role"] == role)
+                        and (not actor or independent(v, actor))), key=priority)
     offers = available[:args.limit]
     assigned = {}
     for key, task in selected.items():
         if task["state"] == "claimed":
             assigned.setdefault(task["claim"]["actor"], []).append(key)
-    return dict(next=offers, assigned=assigned, counts=Counter(x["state"] for x in selected.values()),
+    active_build = next((t["claim"] for t in work.values() if t["state"] == "claimed"
+                         and t["claim"]["role"] == "verifier"), None)
+    return dict(next=offers, assigned=assigned, active_build=active_build,
+                shared_indexes=shared_indexes(work),
+                counts=Counter(x["state"] for x in selected.values()),
                 work=selected if choices or args.all else {k: selected[k] for k in offers})
 
 
@@ -96,11 +124,82 @@ def split(work, event):
     task.update(state="split", parts=children)
 
 
+def independent(task, actor):
+    if task["role"] != "reviewer":
+        return True
+    participants = [*task["history"], *(r["former_claim"] for r in task.get("recoveries", []))]
+    return all(actor.strip().casefold() != e["actor"].strip().casefold()
+               for e in participants if e.get("role") in ("writer", "verifier"))
+
+
+def check_assignment(task, event):
+    if event["role"] != task["role"]:
+        raise ValueError(f"expected a {task['role']} claim")
+    if "head" in task:
+        if event["revision"] != task["head"]["revision"]:
+            raise ValueError("stale revision")
+        if set(event["ids"]) != set(task["intended_ids"]):
+            raise ValueError("claim the exact intended IDs")
+        if not independent(task, event["actor"]):
+            raise ValueError("need an independent reviewer, free of authorship and writer briefing")
+
+
+def submit(task, event):
+    text(event, "revision", "scope", "evidence")
+    if event["type"] == "head":
+        head = task["head"]
+        if head["actor"] != event["actor"] or head["claim"] != event["claim"]:
+            raise ValueError("the head must be updated by its author")
+        if event["supersedes"] != head["id"]:
+            raise ValueError("supersedes must identify the current head")
+    else:
+        author = task.pop("claim")
+        task.setdefault("history", []).append(author)
+        task.update(intended_ids=author["ids"], reservation=author["id"])
+    if "head" in task:
+        if event["revision"] == task["head"]["revision"]:
+            raise ValueError("a repair requires a new revision")
+        for field in ("writer_briefed", "independent_review"):
+            if field in task:
+                task.setdefault("stale", []).append(task.pop(field))
+    task["history"].append(event)
+    task.update(head=event, owner_acceptance="unassessed")
+    if "claim" in task:
+        task["stale_assignment"] = task["claim"]["id"]
+    else:
+        task.update(state="open", role="verifier")
+
+
+def verdict(task, event):
+    expected = {"verifier": "verify", "reviewer": "review", "writer": "submit"}[task["role"]]
+    if event["type"] != expected or expected == "submit":
+        raise ValueError(f"expected a {expected} event for this claim")
+    text(event, "revision", "scope", "evidence", "exclusions")
+    if event["revision"] != task["head"]["revision"]:
+        raise ValueError("stale revision")
+    if event["result"] not in ("passed", "changes"):
+        raise ValueError("invalid result")
+    task["history"].extend([task.pop("claim"), event])
+    if expected == "verify":
+        task.update(state="open", role="reviewer", writer_briefed=event)
+    else:
+        text(event, "findings", "resolution")
+        task.update(state="finished", independent_review=event)
+    if event["result"] == "changes":
+        text(event, "findings")
+        task.update(state="open", role="writer")
+
+
 def advance(work, event, blocked):
     key, kind = event["key"], event["type"]
     task = work[key]
+    if kind == "head":
+        submit(task, event)
+        return
     if task["state"] != "claimed" or task["claim"]["id"] != event["claim"]:
         raise ValueError(f"{key} needs a live matching claim")
+    if kind != "recover" and task["claim"]["actor"] != event["actor"]:
+        raise ValueError(f"{key} belongs to another worker")
     if kind == "recover":
         text(event, "checks")
         last = task.get("checkpoints", [{}])[-1]
@@ -109,19 +208,32 @@ def advance(work, event, blocked):
             raise ValueError("need the latest expired checkpoint for this claim")
         if event["claims_inactive"] is not True or event["branch_inactive"] is not True:
             raise ValueError("confirm both the claim and branch are inactive")
+    if kind == "withdraw":
+        text(event, "remaining")
+    if kind in ("recover", "withdraw"):
+        if task["claim"]["role"] == "verifier" and event.get("build_inactive") is not True:
+            raise ValueError("confirm the build is inactive")
         former = task.pop("claim")
         task.setdefault("recoveries", []).append(dict(event, former_claim=former))
+        if task.pop("stale_assignment", None):
+            task["role"] = "verifier"
         task["state"] = "open"
         return
-    if task["claim"]["actor"] != event["actor"]:
-        raise ValueError(f"{key} belongs to another author")
-    if blocked and kind in ("finish", "split"):
+    if "stale_assignment" in task and kind != "checkpoint":
+        raise ValueError("stale assignment on a changed head")
+    if blocked and kind != "checkpoint":
         raise ValueError(f"{key} blocked by {blocked}")
     if kind == "checkpoint":
         text(event, "remaining", "revision")
+        if task["role"] != "writer" and event["revision"] != task["claim"]["revision"]:
+            raise ValueError("checkpoint the assigned revision")
         if type(event["expires"]) is not int or event["expires"] <= event["at"]:
             raise ValueError("checkpoint expiry must be later than its timestamp")
         task.setdefault("checkpoints", []).append(event)
+    elif kind == "submit" and task["role"] == "writer":
+        submit(task, event)
+    elif "head" in task:
+        verdict(task, event)
     elif kind == "split":
         split(work, event)
     elif kind == "finish":
@@ -139,6 +251,7 @@ def reconcile(units, events):
     displaced = {}
     owners = {}
     holds = {}
+    build = None
 
     # Keep the actual shared IDs. Their owners can change or release the work.
     overlaps = {}
@@ -147,7 +260,11 @@ def reconcile(units, events):
         targets = set(targets).union(overlaps.get(key, ()))
         blocked = [i for i, hold in holds.items() if not targets.isdisjoint(hold["ids"])]
         if check_owners:
-            blocked.extend(sorted({owners[i] for i in targets if i in owners}))
+            reservation = work[key].get("reservation")
+            blocked.extend(sorted({owners[i] for i in targets if i in owners
+                                   and owners[i] != reservation}))
+            if build and work[key]["role"] == "verifier":
+                blocked.append(build)
         return blocked
 
     for event in events:
@@ -157,6 +274,9 @@ def reconcile(units, events):
         if event["type"] == "claim":
             text(event, "role", "branch", "revision", "overlap")
             check_targets(event)
+            indexes = event.get("indexes", [])
+            if not isinstance(indexes, list) or not all(isinstance(i, str) and i.strip() for i in indexes):
+                raise ValueError("list the shared indexes as paths")
         elif event["type"] == "hold":
             text(event, "reason")
             check_targets(event)
@@ -195,8 +315,11 @@ def reconcile(units, events):
             continue
         task = work[key]
         if kind == "claim":
+            check_assignment(task, event)
             targets = [key, *event["ids"], *task.get("ids", [])]
-            blocked = blockers(key, targets, check_owners=True)
+            blocked = blockers(key, targets, check_owners=task["state"] == "open")
+            if task["state"] != "open":
+                blocked.append(owners[key])
             if blocked:
                 if task["state"] == "open":
                     shared = overlaps.setdefault(key, set())
@@ -204,22 +327,29 @@ def reconcile(units, events):
                     for hold in holds.values():
                         shared.update(set(targets).intersection(hold["ids"]))
                 conflicts[event["id"]] = blocked[0]
-                branch = dict(task, state="claimed", claim=event, checkpoints=[], recoveries=[])
+                branch = dict(deepcopy(task), state="claimed", claim=event, checkpoints=[])
                 rejected[event["id"]] = event, {key: branch}
                 continue
             task.update(state="claimed", claim=event)
+            if event["role"] == "verifier":
+                build = event["id"]
+            if "head" in task:
+                task["reservation"] = event["id"]
             for target in targets:
                 owners[target] = event["id"]
             continue
         targets = {*task.get("claim", {}).get("ids", []), *task.get("ids", [])} - {key}
         advance(work, event, blockers(key, targets | {key}))
-        if kind in ("split", "recover"):
+        if event["claim"] == build and task["state"] != "claimed":
+            build = None
+        if kind in ("split", "recover", "withdraw") and "head" not in task:
             for target in targets:
                 owners.pop(target)
-            if kind == "recover":
+            if kind in ("recover", "withdraw"):
                 owners.pop(key)
     for key, task in work.items():
-        targets = {key, *task.get("ids", []), *task.get("claim", {}).get("ids", [])}
+        targets = {key, *task.get("ids", []), *task.get("claim", {}).get("ids", []),
+                   *task.get("intended_ids", [])}
         blocked = blockers(key, targets, check_owners=task["state"] == "open")
         if blocked:
             task.update(blocked_by=blocked)

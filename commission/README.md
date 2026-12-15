@@ -1,6 +1,6 @@
 # Choosing continuing work
 
-Run from the repository root with Python 3 on macOS or Linux. This is the offline allocation tool for #175 (M008), following #170 §§VI–VII. Its input is a shared journal of observations and claims. It does not contact GitHub, alter branches or set atom statuses.
+Run from the repository root with Python 3 on macOS or Linux. This is the offline allocation tool for #175 (M008) and #257 (M012), following #170 §§VI–VII. Its input is a shared journal of observations and claims. It does not contact GitHub, alter branches or set atom statuses.
 
 ## Inspect the commission
 
@@ -67,6 +67,93 @@ Each line is one JSON object with a unique string `id`, `type`, `actor` and inte
 * A `claim` specifies `key`, `issue`, `role`, `branch`, `revision`, intended `ids` and the `overlap` check. The earliest live claim wins, then lower issue, then event ID. A recorded event can lose. Re-read `assigned`, `conflicts` and the exact unit before writing. A loser retains a record and selects from `next` with a fresh event ID. If a winning claim arrives after a checkpoint or split, inspect `displaced` for the losing claim and dependent records. Competing child claims keep their own records, separate from the winner’s active work. Reconcile cross-machine races against the authoritative issue history.
 * A `checkpoint` names the current `key`, `claim` event ID, `revision`, `remaining` work and `expires` timestamp. A `recover` names that key, claim and latest expired `checkpoint`, records `checks` and requires both `claims_inactive` and `branch_inactive` to be true. The old claim and checkpoint remain available. No timed takeover occurs.
 * The claimant may `split` a key with its `claim` and ordered `parts`. Give each part a stable `demand` slug, `route` slug and exact `task`. Group parts must partition the batch's `ids`. The original remains linked to every part. A `finish` applies only to its named key and claim and requires `evidence` describing the disposition. It records allocation progress. Formal checking, independent review, integration and owner acceptance remain separate.
+
+## Resume a build or independent reading
+
+Start at [the finite tower problem](../library/study/finite-towers.html).
+In Roman IV, exercises 11.18–19 (PDF 214–215), locating one algebraic
+element, putting two elements in a common stage and proving that a union
+is a splitting field are distinct demands. Follow the [coverage report](coverage/README.md)
+to the field step and the missing splitting argument. The
+[recovery rehearsal](../tests/fixtures/work/recovery-simulation.jsonl)
+uses those targets. Every actor, revision, branch, issue, check, finding
+and dependency in the rehearsal is fictional. It adds no catalogue evidence.
+
+```sh
+demo=tests/fixtures/work/recovery-simulation.jsonl
+python3 tools/work.py replay "$demo" --sources F --actor Quinn \
+  --unit F.x11.18 --unit F.x11.19 | python3 -m json.tool
+python3 tools/work.py coverage "$demo" --edition F --unit F.x11.18 \
+  --part splitting-field | python3 -m json.tool
+```
+
+In the first command add `--role reviewer`, `--role verifier` or
+`--role writer` to restrict `next`. The unfiltered order favours independent
+reading, repairs, verification and then fresh writing. An actor filter
+applies to offers. The journal always checks the actor on the actual claim.
+
+| Offer for Quinn | What remains |
+| --- | --- |
+| `M047/F.x11.18/locate/degree` | Read the finite-degree step independently. Dee recorded only a writer-briefed import. |
+| `M047/F.x11.19/field/together` | Verify Fay’s new head `sim-repair`. The old check and review are stale. |
+| `M047/F.x11.18/splitting/irreducibles` | Supply the missing splitting argument. The coverage report still shows the gap. |
+
+The cubic witness is held for a prerequisite. The expired build remained
+assigned to Cal until the explicit recovery. See `conflicts.too-early`,
+`checkpoints` and `recoveries`. To reproduce a rejected independent claim
+by the writer-briefed verifier, work on a disposable copy.
+
+```sh
+journal="$(mktemp)"
+cp "$demo" "$journal"
+python3 tools/work.py record "$journal" --sources F \
+  '{"id":"self","type":"claim","at":27,"actor":"Dee","role":"reviewer","issue":902,"key":"M047/F.x11.18/locate/degree","revision":"sim-draft","ids":["fld.finite.locate.proof"],"branch":"codex/sim-self","overlap":"Simulation only"}'
+```
+
+### Record a real handoff
+
+Use the existing `record` command with the event shapes in the rehearsal.
+Use a stable identity per participant, the exact commit for `revision`
+and one bounded work key per independently changeable argument. Split a
+survey first to keep its other demands visible. On each handoff claim
+the same key, current revision and exact intended IDs. They stay reserved
+across stages. Check the returned assignment before work begins.
+
+1. A `writer` records `submit` with the writing claim ID, revision, scope
+   and evidence. This opens a `verifier` assignment. Keep `finish` for
+   allocation-only dispositions such as an already-covered survey.
+2. One verifier claim reserves the shared build slot across this journal,
+   even outside a filtered view. Check `active_build` and actual host
+   activity. Record a completed writer-briefed check with `verify`, the
+   revision, scope, reproducible evidence, exclusions and result. A
+   `passed` check opens a `reviewer` assignment. An interruption needs a
+   checkpoint with the assigned revision and exact remaining work.
+3. Use a fresh reader who received no writer briefing. Recorded writers
+   and verifiers, including those replaced, cannot review this key.
+   Record `review` with the same fields as `verify`, plus findings and
+   resolution. A `passed` review finishes this allocation only. Owner
+   acceptance stays unassessed. For either check, `changes` with findings
+   offers a repair to a writer. A reader who authors the repair takes a
+   writer claim and submits a new revision. Both checks restart.
+4. If the submitting author changes the branch outside that cycle,
+   record `head` with the original writing claim, `supersedes` set to the
+   current head event ID, a new revision, scope and evidence. Old verdicts
+   move to `stale`. A `stale_assignment` cannot pass, even with a relabelled
+   verdict. It stays assigned until returned or recovered.
+5. A live worker can `withdraw` their claim with `remaining`. For an absent
+   worker use the latest expired checkpoint and the inactivity checks
+   above. On either path a verifier requires `build_inactive: true` after
+   inspecting the build. If the process is active or uncertain, leave
+   the claim in place and select other work. Reclaim with a fresh event ID.
+
+Declare shared files separately in the claim's optional `indexes` list.
+`shared_indexes` reports paths used on multiple branches across active
+claims and current submissions. Preserve each contribution and regenerate
+the index from both at integration. For a real dependency use a `hold`
+on the key or intended IDs until the required result has been checked.
+The journal relies on recorded observations. Refresh heads, participants,
+holds and process state before acting. A replay neither inspects Git
+nor runs Lake or authenticates an independent reading.
 
 ## Reconcile a revision
 

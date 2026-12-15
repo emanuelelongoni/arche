@@ -1,0 +1,18 @@
+id: cat.exponentials.count
+kind: refuted-claim
+cluster: cat-exponentials
+status: draft
+body: |-
+  In Count, the full subcategory of sets with at most countably many
+  elements, some allowed code set D and reader r : D × ℕ → {off,on}
+  pass the exponential test for B = ℕ and C = {off,on}.
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: count
+references:
+- arche.cards.boundary
+requires:
+- atom: cat.exponentials.test
+  capability: read
+  reason: Only countable parameter sets may be used, but every code set and reader of the stated kind
+    is a candidate.

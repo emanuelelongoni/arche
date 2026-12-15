@@ -1,0 +1,53 @@
+id: x.cat.exponentials.challenge.solution
+kind: solution
+cluster: cat-exponentials
+status: draft
+body: |-
+  **Rehearse.** Blue gets off then on. Both rows end in on, yet the same
+  reader can read the visitor’s on then off by following its own entries.
+
+  **Discover.** Hold a still and feed the beat to its card. Thus
+  U(g)(a,b) = g(a)(b). With the identity family this gives ev(h,b) = h(b).
+
+  **Rebuild.** For f give a the row b ↦ f(a,b). Comparing all pairs gives
+  U(K(f)) = f. Comparing cards on each b and then comparing families
+  on each a gives K(U(g)) = g. The first equation makes K(f) work.
+  The second gives g = K(f) for every g with U(g) = f, so the family is unique.
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: challenge.solution
+references:
+- arche.cards.reader
+requires:
+- atom: cat.exponentials.identity
+  capability: apply
+  reason: Read the family indexed by cards themselves.
+- atom: cat.exponentials.trips
+  capability: apply
+  reason: Check the family trip on individual cards before comparing names.
+- atom: cat.exponentials.set
+  capability: apply
+  reason: Identify any successful family by the uniqueness clause.
+solves: x.cat.exponentials.challenge
+relations:
+- relation: uses
+  target: cat.exponentials.visitor
+  reason: Only the optional rehearsal needs the two readings and comparison with the visitor.
+steps:
+- id: rehearsal
+  output: Use the second beat to exclude the visitor from both rows.
+- id: identity
+  output: Uncurrying the identity reads a card.
+- id: trips
+  output: Copy rows and check the two directions by equality on inputs.
+  after:
+  - identity
+- id: unique
+  output: The first equation gives existence, the second uniqueness.
+  after:
+  - trips
+lean:
+  declaration: Arche.Evaluation.setReader
+  path: lean/Arche/Lessons/Category/Evaluation.lean
+  scope: Uses chartTrip and familyTrip for every chart. The companion steps are visitor, identityCard
+    and trips.

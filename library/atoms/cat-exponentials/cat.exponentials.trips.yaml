@@ -1,0 +1,21 @@
+id: cat.exponentials.trips
+kind: statement
+cluster: cat-exponentials
+status: draft
+body: |-
+  For arbitrary sets A, B and C, every f : A × B → C and every
+  g : A → Cᴮ satisfy U(K(f)) = f and K(U(g)) = g.
+  In particular K(ev) is the identity on Cᴮ.
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: trips
+references:
+- S.p164-167.cards
+- S.p164-167.reverse
+requires:
+- atom: cat.exponentials.cards
+  capability: read
+  reason: Distinguish a chart from the result of holding its first input fixed.
+- atom: cat.exponentials.identity
+  capability: read
+  reason: The last family has the card set as its parameter set.

@@ -14,6 +14,7 @@
     <h1>Can fixed points count orbits?</h1>
     <p class="lead">One point may visit a huge orbit while another never moves. How can counting
       the points that stay put give every orbit exactly the same weight?</p>
+<!-- reading:theorem -->
     <p>Let a finite group <var>G</var> act on a finite set <var>X</var> on the left.
       Write Fix(<var>g</var>) for the points left in place by <var>g</var>.
       Write <var>N</var> for the number of orbits, the different sets of points
@@ -24,6 +25,8 @@
       <mo>|</mo><mi>Fix</mi><mo>(</mo><mi>g</mi><mo>)</mo><mo>|</mo>
     </math>
     <p>In words, average the fixed-point counts over all the moves.</p>
+<!-- /reading:theorem -->
+<!-- reading:grid -->
     <p class="note">Both proofs assume finite sums, left actions and the finite
       <a href="../atoms/actions/grp.actions.orbit-stabiliser-finite-count.yaml">orbit–stabiliser formula</a>.
       At a point <var>x</var>, the number of destinations |<var>G</var>·<var>x</var>|
@@ -73,6 +76,7 @@
           <p>The weights therefore add up to <var>N</var>. The row total is
             |<var>F</var>| = |<var>G</var>|<var>N</var>. Divide by |<var>G</var>|,
             which is positive since the group contains its identity.</p>
+<!-- reading:count-proof -->
           <details class="evidence">
             <summary>Evidence for A · Count first</summary>
             <div>
@@ -106,6 +110,7 @@
                 from the repository root. See the <a href="../evidence/orbit-counting.md">replay guide and limits</a>.</p>
             </div>
           </details>
+<!-- /reading:count-proof -->
           <a href="#attempt">Return to your attempt ↑</a>
         </div>
       </details>
@@ -166,6 +171,7 @@
         </div>
       </details>
     </section>
+<!-- /reading:grid -->
     <section>
       <h2>After the grid</h2>
       <p>Want a different way to give every orbit weight one?

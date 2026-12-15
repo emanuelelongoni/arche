@@ -13,6 +13,13 @@ Try the proof, then compare the printed answer with your own work. The
 [evidence guide](../evidence/unique-left-identity.md) traces the two printed labels
 and the arguments to check. The page works with or without JavaScript.
 
+In [Can you run it backwards?](round-trips.html), write down an integer
+and its double. Try a slip someone else wrote. Check the two ways of
+returning in groups, then test a map between two topological spaces.
+Visit the inverse images reminder in another tab, close it and resume.
+The [replay guide](../evidence/round-trips.md) locates Smith’s argument
+and each new example. No script is needed to read the lesson.
+
 In [Can one dial replace two switches?](pair-codes.html), try a lighting cue,
 change a wire, then translate a script using the two projection equations.
 Choose the short route if you already know composition. Smith's challenge
@@ -207,6 +214,7 @@ lake env lean ../tests/orbit_transfer.lean
 lake env lean ../tests/conjugators.lean
 lake env lean ../tests/orbit_counting.lean
 lake env lean ../tests/two_point_action.lean
+lake env lean ../tests/round_trips.lean
 lake env lean ../tests/pair_codes.lean
 lake env lean ../tests/one_probe.lean
 lake env lean ../tests/basis_extension.lean

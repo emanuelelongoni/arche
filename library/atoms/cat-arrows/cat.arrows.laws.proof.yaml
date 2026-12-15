@@ -1,0 +1,46 @@
+id: cat.arrows.laws.proof
+kind: proof
+cluster: cat-arrows
+status: draft
+body: |-
+  **Idea.** Follow one input. To test multiplication feed in a product.
+
+  **Pass the product along.** For a, b in G,
+  g(f(a · b)) = g(f(a) · f(b)) = g(f(a)) · g(f(b)).
+  Use the inner rule and then the outer rule.
+
+  **Watch one input.** Each bracketing takes a to h(g(f(a))).
+  The functions have the same endpoints and agree at every input.
+
+  **Do nothing.** Both sides of the product rule for id_G are a · b.
+  This works for any group. Inserting id_G before f or id_H after f
+  still sends each a to f(a), giving both identities.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: laws.proof
+references: [S.p029-032.sketch]
+proves: cat.arrows.laws
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Expand f first in the product calculation, then g, and test the identity on the same pair.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use pointwise equality of functions to compare bracketings and the two insertions.
+relations:
+- relation: same-idea-as
+  target: grp.homs.composite-of-homomorphisms.proof-apply-the-rule-twice
+  reason: Only the first step is shared. The further assertions here are about associativity and identities.
+steps:
+- id: composite
+  output: Pass a product first through f and then through g.
+- id: regroup
+  after: [composite]
+  output: Both bracketings have value h(g(f(a))).
+- id: idle
+  after: [composite]
+  output: The identity preserves the product and leaves every output unchanged.
+lean:
+  declaration: Arche.RoundTrips.composite
+  path: lean/Arche/Lessons/Category/RoundTrips.lean
+  scope: The first clause uses the product rule alone. The following declarations regroup and idle prove the remaining equations.

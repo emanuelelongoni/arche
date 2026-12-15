@@ -1,0 +1,22 @@
+id: cat.arrows.slips
+kind: problem
+cluster: cat-arrows
+status: draft
+body: |-
+  Write an integer n as f(n) = (n, 2n). Read any integer pair by
+  g(x, y) = y − x. Try writing and reading 4, then an arbitrary n.
+  What happens if you start by reading (4, 7) and write the result?
+  Does either order always restore the input? Finally check both rules
+  respect addition, using entrywise addition for slips.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: slips
+references: [arche.round-trips.slips]
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Feed the result of the first function into the second in each order.
+task:
+  hints:
+  - Start by writing the double alongside 4.
+  - Replace the starting number by n. The opposite start allows any pair.

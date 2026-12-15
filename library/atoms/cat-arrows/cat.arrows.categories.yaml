@@ -1,0 +1,24 @@
+id: cat.arrows.categories
+kind: definition
+cluster: cat-arrows
+status: draft
+body: |-
+  Choose groups and homomorphisms between the chosen groups.
+  To form a category of groups, include every chosen group’s identity
+  and every composite of chosen arrows whose endpoints match.
+  Use ordinary composition with its associativity and two identity laws.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: categories
+references: [S.p037-039.categories]
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The chosen arrows are functions preserving the group operations.
+- atom: cat.products.arrows
+  capability: read
+  reason: An identity belongs at each chosen object, and the middle endpoints must match.
+relations:
+- relation: illuminates
+  target: cat.arrows.laws
+  reason: Even if the equations are inherited, a selection still has to contain the required arrows.

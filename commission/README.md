@@ -33,6 +33,13 @@ python3 tools/work.py coverage --edition F --summary | python3 -m json.tool
 This report reads the catalogue and uses the same optional journal as
 `replay`. It never records an event or changes an atom.
 
+## Combine two lessons
+
+Try [Can the teams work apart?](../library/study/gluing.html) and run
+`python3 tools/work.py rehearse`. The [merge rehearsal](rehearsal.md)
+for M098 combines two reviewed lesson revisions in a temporary directory.
+It also shows how to reproduce a proposed identity conflict.
+
 ## Rehearse a handoff
 
 The [simulation](../tests/fixtures/work/simulation.jsonl) is isolated test data. All decisions, names, claims and evidence in it are fictional. It uses real unit keys.

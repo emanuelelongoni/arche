@@ -27,12 +27,12 @@ def selection(inventory, args):
     return units
 
 
-def digest(paths, *, match=None):
+def digest(paths, *, match=None, root=ROOT):
     """Fingerprint exact public inputs, including the names of the files."""
     h = hashlib.sha256()
     for path in sorted(paths):
-        file = ROOT / path
-        if not file.resolve().is_relative_to(ROOT):
+        file = root / path
+        if not file.resolve().is_relative_to(root):
             raise ValueError("use only public files in the checkout")
         if not file.is_file():
             return None

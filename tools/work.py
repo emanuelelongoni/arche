@@ -65,6 +65,9 @@ def main():
         sub.add_argument("--limit", default=5, type=int)
         sub.add_argument("--unit", action="append", default=[], help="focus on this unit (repeatable)")
         sub.add_argument("--all", action="store_true", help="include every state")
+    rehearsal = commands.add_parser("rehearse", help="combine two gluing lessons in a disposable copy")
+    rehearsal.add_argument("journal", type=Path, nargs="?",
+                           default=ROOT / "tests/fixtures/work/merge-simulation.jsonl")
     coverage = commands.add_parser("coverage", help="compare source maps and current work")
     coverage.add_argument("journal", type=Path, nargs="?")
     coverage.add_argument("--sources", default="", help="accessible edition codes, e.g. ABR")
@@ -78,7 +81,10 @@ def main():
     args = parser.parse_args()
     try:
         report = inventory()
-        if args.command == "coverage":
+        if args.command == "rehearse":
+            from work_rehearsal import rehearse
+            report = rehearse(args.journal)
+        elif args.command == "coverage":
             from work_coverage import coverage_report, selection
             units = selection(report, args)
             focus = argparse.Namespace(**vars(args), unit=list(units), all=True, limit=5)

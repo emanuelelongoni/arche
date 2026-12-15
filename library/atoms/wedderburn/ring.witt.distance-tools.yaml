@@ -1,0 +1,18 @@
+id: ring.witt.distance-tools
+cluster: wedderburn
+kind: explanation
+status: draft
+body: |-
+  We quote the reverse triangle inequality with its equality case for nonzero
+  complex numbers. Equality in |u − v| ≥ |u| − |v| requires the same ray from zero.
+  Primitive nth roots have modulus one, and exp(2πi/n) is one such root for n
+  positive. Use multiplicativity of modulus for a finite product.
+source:
+  path: library/sources/A.xVII.5.12.json
+  part: geometry
+references:
+- arche.witt.size
+requires:
+- atom: ring.witt.cyclotomic
+  capability: read
+  reason: Interpret Φₙ as the product indexed by primitive roots.

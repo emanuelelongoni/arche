@@ -1,0 +1,20 @@
+id: x.ring.witt.classes
+cluster: wedderburn
+kind: problem
+status: draft
+body: |-
+  Use the class equation to obtain positive integers dᵢ < n with qⁿ − 1 = q − 1 +
+  ∑ᵢ (qⁿ − 1)/(q^(dᵢ) − 1). Explain why the divisions are exact.
+source:
+  path: library/sources/A.xVII.5.14.json
+  part: classes
+references:
+- A.xVII.5.14
+- x.ring.witt
+task:
+  context: x.ring.witt
+requires:
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: Count noncentral conjugacy classes in the group of units. The identification of the
+    central term and the exact indices is still required.

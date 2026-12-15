@@ -1,0 +1,18 @@
+id: ring.witt.read-exponents
+cluster: wedderburn
+kind: statement
+status: draft
+body: |-
+  For positive integers a, d, n with a > 1, if aᵈ − 1 divides aⁿ − 1 then d divides
+  n. This is the integer inference quoted in VII.5.13.
+source:
+  path: library/sources/A.xV.2.13.json
+  part: read
+references:
+- A.xV.2.13
+- x.ring.witt.exponents.integer
+lean:
+  declaration: Arche.Witt.readExponents
+  path: lean/Arche/Lessons/Rings/Witt.lean
+  scope: Quote Nat.pow_sub_one_dvd_pow_sub_one_iff after translating integer divisibility. No
+    teaching proof of V.2.13.

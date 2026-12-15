@@ -1,0 +1,23 @@
+id: x.ring.witt.quotient.solution
+cluster: wedderburn
+kind: solution
+status: draft
+body: |-
+  V.2.13 yields d ∣ n since a > 1. Collect from the cyclotomic product for n all
+  indices dividing d. They give Xᵈ − 1. The remaining product P includes Φₙ since n
+  ∣ n but n ∤ d. At a the removed factor is positive, so P(a) is exactly the given
+  quotient. Its factors are integers and include Φₙ(a).
+source:
+  path: library/sources/A.xVII.5.13.json
+  part: quotient-solution
+references:
+- arche.witt.quotient
+requires:
+- atom: ring.witt.quotient.proof
+  capability: apply
+  reason: Follow these steps in order with the data of the exercise.
+lean:
+  declaration: Arche.Witt.quotientFactor
+  path: lean/Arche/Lessons/Rings/Witt.lean
+  scope: readExponents, setAside, keepTop and exact division after evaluation in ℤ.
+solves: x.ring.witt.quotient

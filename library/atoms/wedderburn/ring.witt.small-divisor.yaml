@@ -1,0 +1,15 @@
+id: ring.witt.small-divisor
+cluster: wedderburn
+kind: statement
+status: draft
+body: |-
+  For positive integers a, n with a > 1, if Φₙ(a) divides a − 1 then n = 1.
+source:
+  path: library/sources/A.xVII.5.12.json
+  part: size-statement
+references:
+- arche.witt.size
+requires:
+- atom: ring.witt.cyclotomic
+  capability: read
+  reason: Interpret Φₙ as the product indexed by primitive roots.

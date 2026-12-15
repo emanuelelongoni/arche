@@ -1,0 +1,18 @@
+id: x.ring.witt.square.centre
+cluster: wedderburn
+kind: problem
+status: draft
+body: |-
+  Assume R is noncommutative. Show that its proper centre C has order p.
+source:
+  path: library/sources/A.xIII.2.11.json
+  part: centre
+references:
+- A.xIII.2.11
+- x.ring.witt.square
+requires:
+- atom: ring.witt.centre-field
+  capability: apply
+  reason: Apply the corrected III.2.9 field assertion under 0 ≠ 1.
+task:
+  context: x.ring.witt.square

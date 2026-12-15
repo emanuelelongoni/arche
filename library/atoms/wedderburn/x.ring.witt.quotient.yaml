@@ -1,0 +1,24 @@
+id: x.ring.witt.quotient
+cluster: wedderburn
+kind: problem
+status: draft
+body: |-
+  Prove the following. Let a, d, n be positive integers, a > 1 and d < n. If aᵈ − 1
+  ∣ aⁿ − 1 then Φₙ(a) ∣ (aⁿ − 1)/(aᵈ − 1).
+source:
+  path: library/sources/A.xVII.5.13.json
+  part: intact
+references:
+- A.xVII.5.13
+requires:
+- atom: ring.witt.cyclotomic
+  capability: read
+  reason: Interpret Φₙ as the product indexed by primitive roots.
+task:
+  hints:
+  - ask: Read the exponents
+    assumes:
+    - ring.witt.read-exponents
+  - ask: Keep X until the end
+    assumes:
+    - ring.witt.product

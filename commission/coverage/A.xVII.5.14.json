@@ -1,0 +1,28 @@
+{
+  "guide": "library/evidence/witt.md",
+  "parts": {
+    "deduction": {
+      "step": {
+        "argument": "ring.witt.equation.proof",
+        "id": "classes",
+        "remaining": "VII.5.13 is needed for each summand. Divisibility of the numerator alone is insufficient. Supply the actual class count and exact divisions in part 3, then use VII.5.12 after subtraction.",
+        "requires": "ring.witt.quotient.proof"
+      },
+      "matches": {
+        "A.xVII.5.14": "Bullet four invokes VII.5.13 once per noncentral class. The list may be empty. VII.5.12 enters after the sum is removed."
+      },
+      "match_sha256": "980dcc98fd465e1bc0414d88441080bcf5ff905f26a2136a9d8c8819223959f8"
+    }
+  },
+  "imports": {
+    "ring.witt.equation.proof": {
+      "revision": "cadc908f97155333f74c700862204a91cf820737",
+      "test": "tests/witt.lean",
+      "result": "passed",
+      "declaration": "Arche.Witt.classEquation",
+      "sha256": "84ad75f5c0fad792e8e28006f3c10e8baf34b249a37193b1a514219b6d834508",
+      "evidence": "library/evidence/witt.md",
+      "scope": "Public import through Arche. Both conclusions under explicit bounds, exact divisions and the equation. No claim about its derivation."
+    }
+  }
+}

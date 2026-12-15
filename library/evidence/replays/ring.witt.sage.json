@@ -1,0 +1,25 @@
+{
+  "path": "library/evidence/replays/ring.witt.sage.py",
+  "sha256": "0cbe4ee0c2f60f7ac93e2f03e2b299fef3e962b25479e2e5eead050cbd10f53b",
+  "exit": 0,
+  "output_lines": 3,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=\"$PWD/build/dot_sage\" timeout 60 sage -python library/evidence/replays/ring.witt.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "ring.witt.small-divisor",
+    "ring.witt.read-exponents",
+    "ring.witt.quotient",
+    "ring.witt.false-cancel.witness",
+    "ring.witt.shared-prime",
+    "x.ring.witt.transfer.solution",
+    "ring.witt.false-equal.witness"
+  ],
+  "scope": "Exact evaluations in bases 2 through 12 and indices 1 through 12. Check the strict size bound for n > 1, equality for n = 1, the divisibility test for 0 < d < n and the quotient when exact. Also check the fixed cancellation, shared-prime and transfer examples. No general theorem or ring count. No diagnostics.",
+  "output": [
+    "Sage 10.10",
+    "132 size tests, 726 strict exponent pairs with base, 253 exact quotients",
+    "Loss at 12/2, common factor at 3 and both trials at 4 passed"
+  ]
+}

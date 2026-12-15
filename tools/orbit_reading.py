@@ -5,6 +5,20 @@ import re
 from product_reading import ROOT, STUDY, passage
 
 
+def orbit_passage(match):
+    if match.groups() != ("basis-extension", "join"):
+        return passage(match)
+    # #266 fingerprints the whole reviewed page. Use its existing named steps
+    # without inserting markers or including the following extension argument.
+    lesson = (STUDY / "basis-extension.html").read_text(encoding="utf-8")
+    blocks = re.findall(
+        r"<p><strong>Tag and span\.</strong>[^<]+</p>\s*"
+        r"<p><strong>Split a relation\.</strong>[^<]+</p>", lesson)
+    if len(blocks) != 1:
+        raise ValueError("basis-extension: missing or ambiguous joined basis proof")
+    return blocks[0]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--without-example", action="store_true", help="omit the optional matrix example")
@@ -12,7 +26,7 @@ def main():
     source = (STUDY / "orbit-return.template.html").read_text(encoding="utf-8")
     if args.without_example:
         source = re.sub("<!-- example -->.*?<!-- /example -->", "", source, flags=re.DOTALL)
-    html = re.sub(r"<!-- include ([\w-]+):([\w-]+) -->", passage, source)
+    html = re.sub(r"<!-- include ([\w-]+):([\w-]+) -->", orbit_passage, source)
     # Inspect the original records without navigating away from a private attempt.
     html = re.sub(r'<a href="(?!#)', '<a target="_blank" rel="noopener" download href="', html)
     html = re.sub(r'((?:href|src)=")(?!#)', r'\1../../library/study/', html)

@@ -68,9 +68,13 @@ arguments, with a separate comparison under C. The live diagonal argument
 and sign problem come from #245. This reading reuses #193’s two-list
 proof. The older records, ledgers and proof registrations are unchanged.
 No new theorem, proof, source batch or accepted atom is claimed.
-#261 owns revision evidence. The assembly adds only passage markers to
-the three originals. #120, #167–169 and the outstanding M083 work on
-basis independence and scalar extension remain separate.
+#261 owns revision evidence. The assembly adds passage markers only to
+the two orbit pages. For the basis detour it reads the adjacent named
+steps “Tag and span” and “Split a relation” directly from the reviewed
+lesson. Missing or ambiguous steps stop assembly. The lesson retains
+its exact bytes at 3ff5bfaa and the [merge rehearsal](../../commission/rehearsal.md)
+keeps its original fingerprints. #120, #167–169 and the outstanding M083
+work on basis independence and scalar extension remain separate.
 
 * M092.q01 has this shared object, the fixing table read via a projection.
   Keep the table, matrix and point basis conventions aligned on revision.
@@ -94,6 +98,7 @@ Run the build jobs serially, including the project’s TauCeti imports.
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
+python3 tools/work.py rehearse
 python3 -m pytest -q tests
 NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/*.test.cjs
 LEAN_NUM_THREADS=2 python3 tools/validate_atoms.py --study orbit-counting

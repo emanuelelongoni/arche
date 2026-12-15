@@ -43,6 +43,7 @@ if (document.getElementById('attempt')) {
   const report = byId('report')
   const revision = byId('revision')
   const notice = byId('notice')
+  const detourNotice = byId('detour-notice')
   const short = document.querySelector('input[value="known"]')
   const guided = document.querySelector('input[value="learn"]')
   let chosen = false
@@ -123,7 +124,7 @@ if (document.getElementById('attempt')) {
 
   const folds = aids.filter(byId)
   function save(stop, exposure = false) {
-    const status = stop === detour ? byId('detour-notice') : notice
+    const status = stop === detour ? detourNotice : notice
     if (exposure && attempt.value.trim()) {
       status.textContent = 'Save your writing with Save attempt, or clear the box to save just the visit.'
       return
@@ -217,10 +218,10 @@ if (document.getElementById('attempt')) {
     savedText = attempt.value = ''
     report.selectedIndex = 0
     practice?.restore()
+    if (detourNotice) detourNotice.textContent = ''
     if (goal) {
       goal.selectedIndex = 0
       byId('return-goal').textContent = ''
-      byId('detour-notice').textContent = ''
       chosen = false
       guided.checked = true
     }

@@ -26,10 +26,11 @@ reading. A direct visit to the mixed problem does not require the other
 solution. It allows the closure theorem as an input. An earlier solution
 may suggest a method, so the comparison awards no independent credit.
 
-The seven [offline browser checks](../../tests/tower-return.test.cjs) use local files,
+The nine [offline browser checks](../../tests/tower-return.test.cjs) use local files,
 a 320-pixel viewport, native keyboard activation and both script modes.
 They include a saved stop with one hint, resumed writing and focus, a return
-after a different pair of maps, a cancelled switch with unsaved writing,
+after a different pair of maps, discarding detour saves on both routes,
+a cancelled switch with unsaved writing,
 a fresh request for previously opened evidence, visits to five earlier studies,
 and a return from Frobenius with its original prediction still in place. The public page has no attempt data. Storage availability
 and file origins depend on the browser. Closing a tab discards unsaved work.

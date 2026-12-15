@@ -180,3 +180,24 @@ test('entering from the topology question preserves the earlier Frobenius predic
   await other.close()
   assert.equal(await prediction.inputValue(), 'Separate private Frobenius prediction')
 })
+
+for (const family of ['binary', 'mixed']) {
+  test('discarding a topology bookmark clears its save message on ' + family, async t => {
+    const page = await open(t, '?practice=' + family)
+    await writing(page).fill('Which stage should I test?')
+    await follow(page, /visit the topology/i)
+    await press(page, /save attempt at this detour/i)
+    const saved = page.getByRole('status').filter({ hasText: /revision 1 saved/i })
+    assert.equal(await saved.count(), 1)
+    await follow(page, /return to my attempt/i)
+    page.once('dialog', dialog => dialog.accept())
+    await press(page, /discard all attempts/i)
+    assert.match(await read(page), /all attempts for this question discarded/i)
+    await follow(page, /visit the topology/i)
+    assert.equal(await saved.count(), 0)
+    await page.reload()
+    await press(page, /resume saved attempt/i)
+    assert.match(await read(page), /no saved attempt here/i)
+    assert.equal(await writing(page).inputValue(), '')
+  })
+}

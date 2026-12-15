@@ -1,0 +1,28 @@
+id: top.limits.labels
+kind: explanation
+cluster: top-limits
+status: draft
+body: |-
+  For u from W to P postcompose with πX and πY. The maps f and g instead start
+  at X and Y. For v from Q to W precompose with iX and iY. The span maps f and g
+  instead end at X and Y. Neither printed substitution type-checks in general.
+  Follow the p. 83 square for the span labels and call the quotient a pushout.
+  The p. 82 display interchanges f and g relative to that convention.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: labels
+references:
+- B.p079-082.pullback
+- B.p079-082.span
+- B.p083-086.pushout
+- arche.topology.repair
+requires:
+- atom: top.limits.pullback
+  capability: apply
+  reason: Read the domains of the projections.
+- atom: top.limits.pushout
+  capability: apply
+  reason: Read the codomains of the coprojections.
+details:
+  contract: tests/topology.lean rejects all four general substitutions. The transcription and diagnosis
+    are editorial.

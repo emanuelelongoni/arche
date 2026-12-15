@@ -1,0 +1,17 @@
+id: top.limits.pullback.factor
+kind: statement
+cluster: top-limits
+status: draft
+body: |-
+  Given any W and continuous a from W to X and b from W to Y satisfying f ∘ a =
+  g ∘ b, there is exactly one continuous u from W to P with πX ∘ u = a and πY ∘
+  u = b.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: pullback.factor
+references:
+- arche.topology.proofs
+requires:
+- atom: top.limits.pullback
+  capability: read
+  reason: The required equations use its projections.

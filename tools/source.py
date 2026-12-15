@@ -28,12 +28,17 @@ def sources(library):
         if error:
             raise ValueError(f"{path.stem}: invalid public source at {error.json_path}")
         rows = record["occurrences"]
-        if path.stem != record["unit"] or rows.get(path.stem, {}).get("role") != "prompt":
+        heading = rows.get(path.stem, {}).get("role")
+        if path.stem != record["unit"] or heading not in {"prompt", "passage"}:
             raise ValueError(f"{path.stem}: missing exercise heading")
+        if heading == "passage" and not path.stem.startswith(record["passage"] + "."):
+            raise ValueError(f"{path.stem}: passage heading outside its passage unit")
         if len({row["order"] for row in rows.values()}) != len(rows):
             raise ValueError(f"{path.stem}: duplicate reading position")
         for key, row in rows.items():
             if row["role"] == "supplied-answer":
+                if heading != "prompt":
+                    raise ValueError(f"{key}: unresolved answer for {path.stem}")
                 # Never infer a mismatched pairing from adjacency or numbering.
                 if row["label"] != rows[path.stem]["label"] or "pairing" in row:
                     if row.get("pairing", {}).get("prompt") != path.stem:

@@ -181,25 +181,44 @@ def edition_rows(inventory, units, rows, result, args):
     atoms = {}
     edition = inventory["editions"][args.edition]
     informal = []
+    passage_maps = []
+    blocks = {k: v for k, v in units.items() if v["kind"] == "passage"}
     for _, record in sources(LIB):
         unit = record["unit"]
         passage = record["passage"]
-        if unit not in units and passage not in units:
-            continue
         prompt = record["occurrences"][unit]
-        block = units[passage]
+        # An occurrence may continue beyond its owner's four-page block.
+        # Link from every affected block, including a filtered view of just that
+        # block. Only the owner contributes successors, practice or proof counts.
+        backlinks = {}
+        if prompt["role"] == "passage" and passage.startswith(args.edition + "."):
+            for key, occurrence in record["occurrences"].items():
+                if "pdf" not in occurrence:
+                    continue
+                first, last = occurrence["pdf"]
+                for other, block in blocks.items():
+                    if other != passage and first <= block["through"] and last >= block["page"]:
+                        backlinks.setdefault(other, []).append(key)
+        if unit not in units and passage not in units and not backlinks:
+            continue
+        block = inventory["units"][passage]
         numbered = unit in units
         if numbered:
             start = units[unit]
             located = (start["passage"] == passage and
                        (start["page"], start["y"]) == (prompt["pdf"][0], prompt["y"]))
         else:
-            located = unit.startswith(passage + ".q") and block["page"] <= prompt["pdf"][0] <= block["through"]
+            prefix = passage + ("." if prompt["role"] == "passage" else ".q")
+            located = unit.startswith(prefix) and block["page"] <= prompt["pdf"][0] <= block["through"]
         if (not located or record["assignment"] != block["assignment"]
                 or record["edition"]["code"] != args.edition
                 or any(record["edition"][k] != edition[k] for k in ("sha256", "pages"))):
             raise ValueError(f"{unit}: map differs from commissioned heading")
 
+        for other, names in backlinks.items():
+            rows[other].setdefault("backlinks", {})[unit] = dict(owner=passage, occurrences=names)
+        if passage not in units:
+            continue
         rows[passage]["source"] = "partial"
         expected.update(record["successors"].values())
         detail = exercise_detail(record, atoms, result["formal"], result["review"]["readings"])
@@ -210,10 +229,15 @@ def edition_rows(inventory, units, rows, result, args):
             if unit == args.focus:
                 result["detail"] = detail
         else:
-            informal.append(unit)
+            if prompt["role"] == "passage":
+                passage_maps.append(unit)
+                group = "passage_maps"
+            else:
+                informal.append(unit)
+                group = "informal"
             row = rows[passage]
             if passage == args.focus:
-                result.setdefault("detail", {}).setdefault("informal", {})[unit] = detail
+                result.setdefault("detail", {}).setdefault(group, {})[unit] = detail
         for key, part in detail["parts"].items():
             label = key if numbered else f"{unit}/{key}"
             row.setdefault("parts", {})[label] = part["status"]
@@ -227,6 +251,8 @@ def edition_rows(inventory, units, rows, result, args):
         passages=dict(Counter(row["source"] for row in passages), of=len(passages)),
         starts=dict(Counter(row["source"] for row in starts), of=len(starts)),
         answers=dict(of=len(starts), with_printed_answer=sum(bool(r.get("answers")) for r in starts)))
+    if passage_maps:
+        source["passage_maps"] = passage_maps
     result["source"] = source
     return expected, atoms
 
@@ -285,9 +311,10 @@ def coverage_report(inventory, units, allocation, args):
             result["detail"] = dict(rows[args.focus], parts=parts)
         detail = result.setdefault("detail", rows[args.focus])
         if args.part:
-            if "informal" in detail:
+            if "informal" in detail or "passage_maps" in detail:
                 name, _, part = args.part.partition("/")
-                result["detail"] = detail["informal"][name]["parts"][part]
+                group = "passage_maps" if name in detail.get("passage_maps", {}) else "informal"
+                result["detail"] = detail[group][name]["parts"][part]
             else:
                 result["detail"] = detail["parts"][args.part]
         back = []

@@ -205,3 +205,21 @@ def test_smith_why_keeps_the_chosen_bit_group_and_integer_retest_in_the_reconstr
     back = trace("grp.products.terminal-probe.witness")
     assert back["appearances"] == ["arche.products.point-retest"]
     assert back["occurrences"]["arche.products.point-retest"]["role"] == "independent-solution"
+
+
+def test_topology_passage_preserves_the_dispute_without_attributing_the_repair():
+    square = trace("B.p079-082.pullback")
+    assert square["assignment"] == "M063"
+    assert square["edition"]["code"] == "B"
+    assert square["occurrences"]["B.p079-082.pullback"]["role"] == "passage"
+    assert square["occurrences"]["B.p083-086.pushout"]["pdf"] == [83, 83]
+    for part, page in (("pullback.finest", "B.p079-082.pullback"),
+                       ("pushout.coarsest", "B.p083-086.pushout")):
+        atom = square["successors"][part]
+        assert square["atoms"][atom]["kind"] == "refuted-claim"
+        assert trace(atom)["appearances"] == [page]
+        assert square["atoms"][atom + ".witness"]["kind"] == "witness"
+    for repair in ("pullback.coarsest", "pushout.finest"):
+        atom = square["successors"][repair]
+        assert set(trace(atom)["appearances"]) == {"B.p083-086.general", "arche.topology.repair"}
+        assert trace(atom + ".proof")["appearances"] == ["arche.topology.proofs"]

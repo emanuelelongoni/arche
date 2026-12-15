@@ -189,3 +189,52 @@ def test_changed_answer_label_needs_an_explicit_pairing(with_source):
     source.write_text(json.dumps(data))
     with pytest.raises(ValueError, match="unresolved answer"):
         validate_atoms.check()
+
+
+@pytest.fixture
+def printed_passage(archive):
+    path, atom = archive
+    key = "B.p079-082.pullback"
+    source = validate_atoms.LIB / "sources" / f"{key}.json"
+    source.parent.mkdir()
+    source.write_text(json.dumps({
+        "unit": key, "assignment": "M063", "passage": "B.p079-082",
+        "edition": {"code": "B", "name": "Fixture", "version": "trial",
+                    "pages": 153, "sha256": "0" * 64},
+        "conventions": "Functions compose right to left.",
+        "occurrences": {
+            key: {"role": "passage", "section": "4.3.3", "label": "Pullback square",
+                  "pdf": [81, 81], "printed": [81, 81], "y": 360.1, "order": 1,
+                  "summary": "The diagram has two projections.", "parts": ["square"]},
+        },
+        "successors": {"square": "test.proposition"}, "gaps": {},
+    }))
+    atom.update(source={"path": f"library/sources/{key}.json", "part": "square"}, references=[key])
+    path.write_text(yaml.safe_dump(atom))
+    return source, path, atom
+
+
+def test_a_printed_passage_can_anchor_a_correction_without_inventing_an_exercise(printed_passage):
+    validate_atoms.check()
+
+
+def test_numbered_question_cannot_be_relabelled_as_a_passage(with_source):
+    source = validate_atoms.LIB / "sources/F.x11.19.json"
+    data = json.loads(source.read_text())
+    data["occurrences"]["F.x11.19"]["role"] = "passage"
+    source.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="F.x11.19"):
+        validate_atoms.check()
+
+
+def test_a_passage_cannot_stand_in_for_an_answered_prompt(printed_passage):
+    source, path, atom = printed_passage
+    data = json.loads(source.read_text())
+    rows = data["occurrences"]
+    answer = source.stem + ".answer"
+    rows[answer] = dict(rows[source.stem], role="supplied-answer", order=2, y=400)
+    source.write_text(json.dumps(data))
+    atom["references"].append(answer)
+    path.write_text(yaml.safe_dump(atom))
+    with pytest.raises(ValueError, match="unresolved answer"):
+        validate_atoms.check()

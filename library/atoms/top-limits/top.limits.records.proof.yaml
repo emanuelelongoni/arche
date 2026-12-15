@@ -1,0 +1,32 @@
+id: top.limits.records.proof
+kind: proof
+cluster: top-limits
+status: draft
+body: |-
+  Write the two readings side by side. Send w to (a(w), ★).
+  The second reading is b(w) since ★ has only one point. This map is
+  continuous because the target is indiscrete. Every rival has these same
+  two coordinates at every input and therefore agrees.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: records.proof
+references:
+- arche.topology.solutions
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: Only the whole space and empty set need to be pulled back.
+steps:
+- id: record
+  output: Construct the pair directly and check the second coordinate.
+- id: indiscrete
+  output: Use the chosen target topology to prove continuity.
+  after: [record]
+- id: unique
+  output: Compare both coordinates at every input.
+  after: [indiscrete]
+lean:
+  declaration: Arche.TopologyTests.elementaryRecord
+  path: lean/Arche/Lessons/TopologyTests.lean
+  scope: Arbitrary source and readings with explicitly indiscrete target, by continuous_top and pointwise uniqueness.
+proves: top.limits.records

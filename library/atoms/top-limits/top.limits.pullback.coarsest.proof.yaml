@@ -1,0 +1,30 @@
+id: top.limits.pullback.coarsest.proof
+kind: proof
+cluster: top-limits
+status: draft
+body: |-
+  Compare using the identity into the subspace. From any topology keeping both
+  projections continuous this identity passes the two-coordinate test. The
+  inverse image of each subspace open is itself, so every competing topology
+  includes every subspace open.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: pullback.coarsest.proof
+references:
+- arche.topology.proofs
+requires:
+- atom: top.limits.pullback.test
+  capability: apply
+  reason: Test the identity with the competing source topology.
+steps:
+- id: identity
+  output: Use the competing topology at the source.
+- id: inclusion
+  output: The identity is continuous, so subspace opens belong to every competitor.
+  after:
+  - identity
+lean:
+  declaration: Arche.TopologyTests.coarsest
+  path: lean/Arche/Lessons/TopologyTests.lean
+  scope: Every competing topology is finer, with Lean ordering reversed.
+proves: top.limits.pullback.coarsest

@@ -1,0 +1,17 @@
+id: top.limits.pushout.factor
+kind: statement
+cluster: top-limits
+status: draft
+body: |-
+  Given any W and continuous a from X to W and b from Y to W satisfying a ∘ f =
+  b ∘ g, there is exactly one continuous v from Q to W with v ∘ iX = a and v ∘
+  iY = b.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: pushout.factor
+references:
+- arche.topology.proofs
+requires:
+- atom: top.limits.pushout
+  capability: read
+  reason: The required equations use its coprojections.

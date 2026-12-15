@@ -38,6 +38,12 @@ hint to reconstruct the inclusion test, or use the short route. Try another
 family and return through 11.20. The [evidence guide](../evidence/finite-towers.md)
 separates the printed claims, the repairs and the two forms of evidence.
 
+In [Which pairs can you tell apart?](topology.html), try two spaces
+with only two points each. Defend two square diagrams and test a gluing
+over a nonempty space. Open *Compare with the book* separately when ready.
+The [proof guide](../evidence/topology.md) follows the argument through
+both diagrams, the trials and the transfer.
+
 In [Can fixed points count orbits?](orbit-counting.html), count the marks
 first or split the grid first. Open either proof’s evidence and return to
 your attempt. The [replay guide](../evidence/orbit-counting.md) explains
@@ -111,6 +117,7 @@ lake env lean ../tests/pair_codes.lean
 lake env lean ../tests/one_probe.lean
 lake env lean ../tests/finite_towers.lean
 lake env lean ../tests/unique_left_identity.lean
+lake env lean ../tests/topology.lean
 ```
 
 ## Mathematical scope

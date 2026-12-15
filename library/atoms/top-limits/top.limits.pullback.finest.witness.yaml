@@ -1,0 +1,45 @@
+id: top.limits.pullback.finest.witness
+kind: witness
+cluster: top-limits
+status: draft
+body: |-
+  Read the indiscrete pair I unchanged. For I → ★ ← ★ the matching-pair subspace
+  is indiscrete since even the indiscrete topology admits both projections.
+  Discrete P also admits both projections. Use W = I with the identity and the
+  constant reading. The forced record i ↦ (i, ★) cannot be continuous into
+  discrete P because {(0, ★)} pulls back to {0}. If the subspace were finest it
+  would contain every discrete open and the continuous record would still work.
+  This contradicts the failed test.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: pullback.finest.witness
+references:
+- arche.topology.trials
+requires:
+- atom: top.limits.pullback.coarsest
+  capability: apply
+  reason: Use admissibility of the indiscrete topology to identify the subspace.
+- atom: top.limits.pullback.factor
+  capability: apply
+  reason: Apply the unique record property to the identity and the star map.
+steps:
+- id: candidate
+  output: The discrete competitor keeps both legs continuous.
+- id: record
+  output: Both requested readings are compatible and continuous.
+  after:
+  - candidate
+- id: reject
+  output: A singleton has a nonopen inverse image.
+  after:
+  - record
+- id: compare
+  output: The proposed inclusion of opens would preserve the record.
+  after:
+  - reject
+lean:
+  declaration: Arche.TopologyTests.pullNotFinest
+  path: lean/Arche/Lessons/TopologyTests.lean
+  scope: Uses pairRecord and brokenRecord to exclude the exact order inequality. See recordTopology
+    for the subspace computation.
+refutes: top.limits.pullback.finest

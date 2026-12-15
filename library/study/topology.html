@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which pairs can you tell apart? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<header><strong>Archē</strong> Topology · Limits and colimits</header>
+<main>
+  <div class="meta">A question about maps <span>Draft</span></div>
+  <h1>Which pairs can you tell apart?</h1>
+  <p class="lead">Two ways of making a pair of points. In each, try declaring
+    just one point open. Who could object?</p>
+  <fieldset>
+    <legend>Choose an entry</legend>
+    <label><input type="radio" name="entry" value="learn" checked>Start with sets and functions</label>
+    <label><input type="radio" name="entry" value="known">I know continuity</label>
+  </fieldset>
+  <p class="note">Use ordinary sets, functions and ordered pairs. Read v ∘ u as “first u, then v”.
+    We’ll use ★ for a one-point space. A discrete space allows every subset as open.
+    An indiscrete space allows just the empty set and the whole space.</p>
+  <p class="guided">A continuous map must pull every open set back to an open set.
+    So you can disqualify one with a single badly behaved open set.</p>
+  <p class="short">Work in Top. Arrows must be continuous, including the unique arrow
+    requested in each test. Try the questions directly, or open the proof when ready.</p>
+
+  <section>
+    <div class="meta">The whole challenge</div>
+    <h2>Make two points</h2>
+    <p><b>1 · Keep two copies apart.</b> Take a left ★ and a right ★.
+      Their disjoint union C has a left point and a right point. Each copy maps to
+      its own point. Give C a topology so that these maps are continuous and for
+      <em>every</em> space W any two continuous maps ★ → W extend to exactly one
+      continuous map C → W. This job is called a coproduct.</p>
+    <p><b>2 · Keep two readings together.</b> Let I be the indiscrete pair {0, 1}.
+      Map I and ★ to a common ★. The pairs with equal images form P,
+      namely (0, ★) and (1, ★). Give P a topology making both coordinate maps
+      continuous. For <em>every</em> W, continuous readings W → I and W → ★
+      with equal composites to the common ★ must be the coordinates of
+      exactly one continuous map W → P. This job is called a pullback.</p>
+    <p>For each, try both extreme topologies. Where a proposal fails,
+      give actual maps and an open set that catches it. Can you justify the
+      successful rule for arbitrary pullbacks and for gluing two spaces by a
+      pushout? Give the types of the maps you need.</p>
+    <p class="note">You can <a href="#prediction">try the two pairs now</a> and
+      return to the general question later. For the squares assume familiarity
+      with subspaces, products, disjoint unions and quotient spaces. Readiness
+      is unassessed.</p>
+    <h2>3 · Two squares to defend</h2>
+    <p>Let X, Y and Z be spaces. In each picture start with continuous maps
+      f and g, and follow both paths around the square. The labels f and g
+      start afresh in the second picture.</p>
+    <svg viewBox="0 0 260 135" role="img" aria-label="Pullback. πX takes P to X, πY takes P to Y. f and g take X and Y respectively to Z.">
+      <text x="50" y="24">P</text><text x="210" y="24">X</text>
+      <text x="50" y="126">Y</text><text x="210" y="126">Z</text>
+      <path d="M70 18H187l-7 -5m7 5l-7 5 M70 120H187l-7 -5m7 5l-7 5"/>
+      <path d="M50 38V97l-5 -7m5 7l5 -7 M210 38V97l-5 -7m5 7l5 -7"/>
+      <text x="130" y="43">πX</text><text x="130" y="108">g</text>
+      <text x="25" y="74">πY</text><text x="235" y="74">f</text>
+    </svg>
+    <p><b>Pullback.</b> Here f sends X to Z and g sends Y to Z. Take P to
+      be the pairs (x, y) in X × Y with f(x) = g(y). The projections
+      πX from P to X and πY from P to Y read the two coordinates.
+      Thus f ∘ πX = g ∘ πY. Which topology on P lets you combine all
+      compatible readings into a unique continuous map <em>into</em> P?</p>
+    <svg viewBox="0 0 260 135" role="img" aria-label="Pushout. f and g take Z to X and Y respectively. iX takes X to Q, iY takes Y to Q.">
+      <text x="50" y="24">Z</text><text x="210" y="24">X</text>
+      <text x="50" y="126">Y</text><text x="210" y="126">Q</text>
+      <path d="M70 18H187l-7 -5m7 5l-7 5 M70 120H187l-7 -5m7 5l-7 5"/>
+      <path d="M50 38V97l-5 -7m5 7l5 -7 M210 38V97l-5 -7m5 7l5 -7"/>
+      <text x="130" y="43">f</text><text x="130" y="108">iY</text>
+      <text x="25" y="74">g</text><text x="235" y="74">iX</text>
+    </svg>
+    <p><b>Pushout.</b> Now f sends Z to X and g sends Z to Y. Make Q by
+      taking the disjoint union of X and Y and identifying f(z) with g(z)
+      for each z in Z. Use the equivalence relation these pairs generate.
+      The coprojections iX from X to Q and iY from Y to Q send points to
+      their classes. Thus iX ∘ f = iY ∘ g. Which topology on Q lets you
+      combine any continuous maps from X and Y to a common space that agree
+      along Z into a unique continuous map <em>out of</em> Q?</p>
+    <p>In each square prove the two-way continuity test for any function
+      in the requested direction. Among topologies keeping the two fixed
+      legs continuous, does your choice allow the most opens or the fewest?</p>
+    <div id="prediction" tabindex="-1">
+      <label for="notes">My prediction and the map that could defeat it</label>
+      <textarea id="notes" rows="4" autocomplete="off"></textarea>
+      <p class="note">Keep notes on this open page. Nothing here saves, sends or marks your work.</p>
+    </div>
+    <a class="guided" href="#open-sets">Take a detour through inverse images</a>
+    <p class="note">For a detour through sets, try
+      <a href="pair-codes.html" target="_blank" rel="noopener">Pair codes (new tab)</a>.
+      Close that tab when ready. In the pullback, can you choose any pair
+      of readings as freely as in a set product? Check where f and g take them.</p>
+    <a href="#prediction">Resume my prediction</a>
+  </section>
+
+  <details>
+    <summary>First hint · the direction of travel</summary>
+    <div><p>Cover up the names of the constructions. Draw arrows between
+      C and W, and between P and W, in the directions the tasks demand.
+      In which space will you have to look for an open inverse image?</p></div>
+  </details>
+  <details>
+    <summary>Second hint · choose a space W</summary>
+    <div><p>For C try lighting a lamp on the left alone. Its settings form a
+      discrete pair. For P try taking the first reading from I itself, unchanged.</p></div>
+  </details>
+  <details class="solution">
+    <summary>Compare the two trials</summary>
+    <div>
+      <h3>One lamp, two instructions</h3>
+      <p>Take W to be a discrete lamp with two settings. Ask for on at the left point and off at the right. Each instruction
+        alone is continuous. Its source is a point, so inverse images can
+        only be empty or everything. This also explains why both maps from
+        ★ into C work whichever topology you try.</p>
+      <p><b>Test the extension.</b> Only one function can give these readings.
+        The open set {on} pulls back to the singleton consisting of the left
+        point. If C is indiscrete, that rules the function out. With C discrete
+        every inverse image is open. Whatever the two requests, give each
+        point its requested value. This defines a continuous extension and
+        leaves no value free.</p>
+
+      <h3>Two readings, one record</h3>
+      <p>Both projections out of P work even with P discrete. They land in
+        spaces where only the empty set and the whole space are open. Now
+        put I in the role of W. Report the input unchanged and always report
+        ★ for the second reading. Both are continuous, and the two reports
+        necessarily agree in the common ★.</p>
+      <p><b>Test the record.</b> At input i the coordinates force (i, ★).
+        If P is discrete, {(0, ★)} is open but its inverse image {0} in I
+        is not. With P indiscrete even this obstruction disappears. For arbitrary readings a and b, send w to (a(w), ★).
+        Its second reading must equal b(w), the only possible point.
+        Every map into this P is continuous. Any rival agrees in both
+        coordinates at each input, so it is the same map.</p>
+      <p>If you checked only the two fixed arrows in each problem, you had
+        good reasons for accepting both proposals. The objection came from
+        a third arrow, the one the job <em>promised</em> to produce.</p>
+      <a href="#prediction">Back to my prediction</a>
+    </div>
+  </details>
+  <details>
+    <summary>Hint for the squares · the last comparison</summary>
+    <div><p>Suppose you have proved the continuity test. Keep the same points,
+      change their topology and try the identity function. Which way can
+      you apply the test?</p></div>
+  </details>
+  <details class="solution">
+    <summary>Solve the two squares</summary>
+    <div>
+      <p>First arrange for continuity to be detectable on the two legs.
+        Then the equation round each square can do a different job. It
+        tells us exactly when we can construct a function at all.</p>
+      <p class="note">We use four standard topology rules. Maps into a product
+        are tested by their coordinates, and maps into a subspace by composing
+        with its inclusion. Maps out of a disjoint union are tested on both
+        summands, and maps out of a quotient by composing with the quotient
+        map. A set is open in a quotient exactly when its full inverse image
+        is open, and in a disjoint union exactly when both parts are open.
+        These rules are assumed here.</p>
+      <h3>Pullback · read the coordinates</h3>
+      <p><b>Put P inside the product.</b> Give it the subspace topology.
+        Inclusion followed by a product projection is continuous, so both
+        πX and πY are continuous. Their composites with f and g agree
+        because we kept only pairs with equal images. Both paths are continuous.</p>
+      <p><b>Check both directions.</b> For a function u from any space W
+        to P, continuity gives continuous maps πX ∘ u to X and πY ∘ u to Y.
+        Conversely, suppose these two maps are continuous. They are exactly
+        the coordinates of u viewed as a map into X × Y. The product test
+        gives continuity there, then the subspace test gives continuity into P.</p>
+      <p><b>Build the promised arrow.</b> Given continuous a from W to X
+        and b from W to Y, the equation f ∘ a = g ∘ b puts
+        (a(w), b(w)) in P for every w. Set u(w) equal to that pair.
+        Its coordinates are a and b, so the test applies. Any rival has
+        both coordinates prescribed at every w, hence is the same function.</p>
+      <p><b>Compare topologies.</b> Try another topology on P making the
+        projections continuous. The identity <em>from that rival to our
+        subspace</em> passes the test because its two readings are just
+        those projections. Every subspace open must therefore already be
+        open in the rival. Our topology is the <strong>coarsest</strong>.</p>
+
+      <h3>Pushout · read the pieces</h3>
+      <p><b>Give Q the quotient topology.</b> Write q for the map from the disjoint
+        union to Q. Including a piece then applying q is continuous.
+        This gives both iX and iY. Their composites with f and g agree because
+        we identified the two images of each z. Both paths are continuous.</p>
+      <p><b>Check both directions.</b> For a function v from Q to any W,
+        continuity gives continuous maps v ∘ iX from X and v ∘ iY from Y.
+        Conversely, if these are continuous then v ∘ q is continuous on
+        the disjoint union by the two-piece test. The quotient test now
+        gives continuity of v.</p>
+      <p><b>Build the promised arrow.</b> Given continuous a from X to W
+        and b from Y to W, use a or b according to the tag of a representative.
+        The equation a ∘ f = b ∘ g gives equal values for each generating
+        identification. Equality survives reversing or chaining such steps.
+        We therefore get one well-defined value per class. This function
+        is continuous by the test. Every class has a representative in one
+        of the two pieces, so there is no freedom to define a rival.</p>
+      <p><b>Compare topologies.</b> Give Q any rival topology keeping iX
+        and iY continuous. Test the identity <em>from our quotient to the
+        rival</em>. It passes because its restrictions are the two
+        coprojections. Every rival open is therefore open in our quotient.
+        Our topology is the <strong>finest</strong>.</p>
+      <p>Why did the identity turn round? Look at the one space on which we
+        knew the test worked. For the pullback it had to be the target.
+        For the pushout it had to be the source.</p>
+      <a href="#prediction">Revisit my choices</a>
+    </div>
+  </details>
+  <section class="guided" id="open-sets" tabindex="-1">
+    <h2>Follow the points backwards</h2>
+    <p>A topology lists the open subsets. Include the empty set and the whole
+      space, and close the list under arbitrary unions and finite intersections.
+      Adding opens makes the topology finer. Removing them makes it coarser.</p>
+    <p>Given u from S to T, circle an open set V of T. In S circle
+      <em>all</em> points sent into V. This is the inverse image
+      <math aria-label="inverse image of V under u"><msup><mi>u</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>V</mi><mo>)</mo></math>.
+      There is no need to invert u. For continuity the circled set in S must be open
+      for every such V. If you have two maps in succession, work back through
+      the second and then the first.</p>
+    <a href="#prediction">Return to my prediction</a>
+  </section>
+
+  <section id="glue" tabindex="-1">
+    <div class="meta">Another try</div>
+    <h2>Join two pairs</h2>
+    <p>Take two discrete copies X and Y of {0, 1}. From a nonempty
+      space Z, send every point to 0 in X and to 0 in Y. Build the
+      pushout Q. How many points survive? Prove it. Determine the
+      open sets of Q and show why the opposite extreme fails, even
+      though both maps into Q are continuous. Where did you use
+      nonemptiness?</p>
+    <label for="practice">My gluing argument</label>
+    <textarea id="practice" rows="4" autocomplete="off"></textarea>
+    <details>
+      <summary>Gluing hint 1 · trace the identifications</summary>
+      <div><p>Choose just one z. Which two representatives does it join?
+        List a representative for every possible class. Are your names
+        necessarily distinct?</p></div>
+    </details>
+    <details>
+      <summary>Gluing hint 2 · distinguish the survivors</summary>
+      <div><p>Try a lamp with settings 0 and 1, given the discrete topology.
+        Copy the input on one piece and keep the lamp off on the other.
+        Can the same lamp also detect a problem with continuity?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Gluing solution</summary>
+      <div>
+        <p>We can use functions as labels. If two representatives get
+          different labels from a function defined on Q, their classes differ.</p>
+        <p><b>Find the candidates.</b> Both original maps from Z are constant,
+          hence continuous. Choose z in Z. It joins the two zeros, so call
+          their class the centre. Call the classes of the two ones the left
+          tip and right tip. This list exhausts all representatives.
+          Choosing z is the sole use of nonemptiness.</p>
+        <p><b>Check every subset.</b> Use the quotient of the disjoint union.
+          For any subset of Q its inverse images in X and Y are open since
+          both pieces are discrete. Its inverse image in their disjoint union
+          is therefore open, so the set itself is open in Q.</p>
+        <p><b>Separate the tips.</b> Use a discrete lamp with 0 for off and
+          1 for on. Copy X and give a constant 0 on Y. Both maps are continuous
+          and agree along Z because the two zeros give 0. The pushout test
+          gives a unique continuous lamp on Q, on at the left tip and off
+          at the centre and right tip. Swap the roles of the pieces to
+          distinguish the right tip from the centre. There are exactly
+          three points.</p>
+        <p><b>Break the promise.</b> Give the same set the indiscrete
+          topology. Both coprojections remain continuous. Any extension
+          of the first lamp would still be on at the left tip and off at
+          the right one. The inverse image of {1} would be nonempty and
+          proper. There is no continuous extension.</p>
+        <p>Return to the first two trials. Which map would have to be
+          continuous if the rival topology really were the required extreme?
+          Compare the two topologies using the identity. In the pullback,
+          changing the target to a supposed finer answer would preserve the
+          promised record if its opens were already subspace opens. In the
+          pushout, changing the source to a supposed coarser answer would
+          preserve the lamp if every quotient open were still open.
+          Recall the unchanged reading i ↦ (i, ★). For a discrete
+          target the inverse image of {(0, ★)} would be {0}, which is
+          not open in I. This and the failed lamp rule out those inclusions.</p>
+        <a href="#prediction">Return to the two trials</a>
+      </div>
+    </details>
+  </section>
+  <details class="evidence">
+    <summary>Compare with the book · includes answers and evidence</summary>
+    <div>
+      <p>Bradley, Bryson and Terilla, <i>Topology</i>, chapter 4. The printed
+        and PDF page numbers agree on these pages. The two trials,
+        the gluing exercise and the identity comparisons are Archē’s.
+        Here is the discrepancy in §4.3.3 as it appears on the pages.</p>
+      <ul>
+        <li>On p. 81 the subspace and square work. The word “finest” fails
+          the unchanged-reading trial. For a map to P, postcompose with
+          πX and πY. The printed f and g start at X and Y, so they cannot
+          in general follow a map ending at P.</li>
+        <li>On p. 82 the drawn span puts g towards X and f towards Y.
+          The subsequent construction interchanges those labels. We use
+          the convention of that construction and the next square.</li>
+        <li>On p. 83 the quotient is called a pullback once, but it is the
+          pushout. The word “coarsest” fails the gluing trial. Precompose
+          with iX and iY. The printed f and g end at X and Y, so they
+          cannot in general feed a function starting at Q. Both printed
+          compatibility equations for the given data still work.</li>
+        <li>On p. 86, §4.4 gives the finest admissible topology on the
+          quotient and the coarsest on the subspace. This agrees with
+          the two-square argument. Whether the earlier slips were
+          typographical is uncertain.</li>
+      </ul>
+      <p>For a later use, look at the attaching square on p. 83. One
+        piece is a disc and the other is the original space. The maps
+        into the result have the roles iX and iY. The map along the
+        boundary supplies the agreement condition. Try tracing the same
+        roles in <a href="#glue">the gluing exercise</a>.</p>
+      <p><a href="../sources/B.p079-082.squares.json">Source map</a> ·
+        <a href="../atoms/top-limits/top.limits.lamps.yaml">Lamp trial</a> ·
+        <a href="../atoms/top-limits/top.limits.records.proof.yaml">Elementary record proof</a> ·
+        <a href="../atoms/top-limits/top.limits.pullback.test.proof.yaml">Pullback proof</a> ·
+        <a href="../atoms/top-limits/top.limits.pushout.test.proof.yaml">Pushout proof</a> ·
+        <a href="../atoms/top-limits/x.top.limits.gluing.solution.yaml">Gluing solution</a></p>
+      <p>The point argument is <code>pointPreimage</code> and
+        <code>pointInclusions</code>. For the record trial see
+        <code>recordLegs</code>, <code>brokenRecord</code> and
+        <code>elementaryRecord</code>. For the later argument inspect <code>pullTest</code>, <code>pushTest</code> and the two
+        identity arguments in the
+        <a href="../../lean/Arche/Lessons/TopologyTests.lean">Lean source</a>.
+        The <a href="../../tests/topology.lean">import tests</a> reject the
+        four wrong composites at general types. The
+        <a href="../evidence/topology.md">proof guide</a> names the quoted
+        facts and the limits of these checks. Independent review and owner
+        acceptance are open.</p>
+    </div>
+  </details>
+</main>
+</html>

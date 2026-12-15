@@ -11,6 +11,7 @@ from jsonschema import Draft202012Validator
 
 from source import sources
 from study_evidence import build_snapshot, check_routes
+from study_revision import check_revision_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "library"
@@ -164,7 +165,8 @@ def check(emit_lean_checks=False, report=False, study=None):
         if recorded is None or Counter(recorded) != actual[cluster]:
             raise ValueError(f"{cluster}: cluster inventory {recorded} differs from actual {dict(actual[cluster])}")
 
-    routes = check_routes(LIB, catalog, study)
+    revision_page = check_revision_pages(LIB, catalog, study)
+    routes = check_routes(LIB, catalog, None if revision_page else study)
     if report:
         for slug, proofs in routes.items():
             print(f"{slug}: {len(proofs)} proof maps matched to live drafts (structure only)")

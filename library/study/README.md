@@ -153,6 +153,17 @@ alone. The download is built from published paragraphs before interaction.
 Neither option exports your local history. Share the question file itself,
 since screenshots or the address of a local file can include private details.
 
+## Reassemble after a correction · M009
+
+Open [Can a subgroup lose a step?](conjugators.html). Try one conjugator,
+save an attempt, then ask what changes for every conjugator. Both questions
+use the private revision controls above, with separate histories. Return
+to the original question to resume it. Try the finite subgroup argument
+from either start. Run `python3 tools/study_revision.py` from the repository
+root and open the printed file to inspect the changes. The
+[replay guide](../evidence/conjugators.md) also traces a proof edit through
+the orbit-counting inspector.
+
 ## Reproduce the checks
 
 Only the browser tests need Node.js and Playwright. From the repository root on macOS or Linux, using Node.js 22 or later, run
@@ -176,6 +187,7 @@ cd lean
 lake exe cache get
 lake build
 lake env lean ../tests/orbit_stabiliser.lean
+lake env lean ../tests/conjugators.lean
 lake env lean ../tests/orbit_counting.lean
 lake env lean ../tests/two_point_action.lean
 lake env lean ../tests/pair_codes.lean

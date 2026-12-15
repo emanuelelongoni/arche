@@ -1,0 +1,31 @@
+id: fld.finite.cofinality.proof
+cluster: finite-fields
+kind: proof
+status: draft
+proves: fld.finite.cofinality
+body: |-
+  Test the whole union one finite field at a time.
+  If U(a) is Ω, it contains K(d) for every positive d, so each d divides
+  some term. Conversely take any x in Ω, identify F(x) with some K(d),
+  and use a listed multiple of d to put that field in U(a).
+source:
+  path: library/sources/F.x11.19.json
+  part: cofinality.proof
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.capture
+    capability: apply
+    reason: "Determine membership of an entire K(d) by finding a listed multiple."
+  - atom: fld.finite.locate
+    capability: apply
+    reason: "Take the finite simple extension of one element of Ω and identify its degree."
+steps:
+  - id: necessity
+    output: "Test all finite fields with one generator each."
+  - id: sufficiency
+    after: [necessity]
+    output: "Reach x by reaching its finite simple extension."
+lean:
+  path: lean/Arche/Lessons/FiniteTowers.lean
+  declaration: Arche.FiniteTowers.repair
+  scope: "Positive degrees only, arbitrary lists. Necessity uses captured. Sufficiency uses locate and the reverse direction of captured."

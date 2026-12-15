@@ -11,3 +11,10 @@ source:
   path: library/sources/F.x11.19.json
   part: repair
 references: [arche.finite.cofinality, x.fld.finite.directed-union]
+requires:
+  - atom: fld.finite.context
+    capability: read
+    reason: "Use the fixed base F, its cardinality q and the chosen closure Ω."
+  - atom: x.fld.finite.directed-union
+    capability: read
+    reason: "Keep the same list and ambient field while testing the new condition."

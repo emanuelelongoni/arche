@@ -14,7 +14,7 @@ Roman IV, *Field and Galois Theory* 2.0.0, exercise 11.19 and its answer share p
 3. [Try Archē’s proposal](../atoms/finite-fields/x.fld.finite.directed-union.repair.yaml) from #170 and M047. Does every positive degree divide some entry? Test the proposal on your chosen element.
 4. [Return to the intact task](../atoms/finite-fields/x.fld.finite.directed-union.yaml). Which condition did the author give you, and which one did you introduce?
 
-All four entries are draft questions. The split records two demands in the argument and a separate proposed correction. It preserves one printed problem. M047 owns the subfield criterion, both directions of the repair, the witness, practice, formal evidence and inspection of later uses. See the open demands under `gaps`. No prerequisite assessment, mathematical verdict or solution is supplied here.
+The four original questions retain their IDs. The [study route](../study/finite-towers.html) keeps the answer behind a disclosure. It joins [11.18](F.x11.18.json) to 11.19 and checks the next use in [11.20](F.x11.20.json). Find Archē’s own argument under `independent-solution` in each map. The [evidence guide](../evidence/finite-towers.md) records its scope and open review, separately from the printed answer.
 
 </details>
 
@@ -29,7 +29,7 @@ python3 tools/source.py x.fld.finite.directed-union.repair
 python3 tools/source.py grp.actions.orbit-stabiliser-bijection
 ```
 
-The first report identifies the edition by SHA-256, the passage batch and the exercise unit. Follow each occurrence’s ordered `parts` through `successors` to a draft in `atoms`. A reverse lookup gives its `appearances` alongside the whole record. The field question occurs at the prompt and the supplied answer. The suggested correction has an Archē origin and no printed location. The last command follows an older group atom through its archived lesson and original revision. Try the historical marker `grp.actions.orbit-stabiliser` or document ID `lesson.grp.actions.orbit-stabiliser` too.
+The first report identifies the edition by SHA-256, the passage batch and the exercise unit. Follow each occurrence’s ordered `parts` through `successors` to a draft in `atoms`. A reverse lookup gives its `appearances` alongside the whole record. The field question occurs at the prompt and the supplied answer. Both the suggested correction and the independent solution have Archē origins and no printed locations. The last command follows an older group atom through its archived lesson and original revision. Try the historical marker `grp.actions.orbit-stabiliser` or document ID `lesson.grp.actions.orbit-stabiliser` too.
 
 These are public reports. To resolve a private copy locally, set `PDF` to your file and add `--copy "$PDF"` to the first command. Only an exact byte match returns a private `locator`. It gives a one-based physical page and the heading’s distance from the top in points. A missing or changed copy exits 1 with the public fallback. Never transfer a locator to a new edition by label. Give the new edition a fresh identity and inspect the alignment separately.
 
@@ -54,7 +54,7 @@ python3 tools/source.py F.x11.19 --import tests/fixtures/source/heading.json --i
 python3 tools/source.py F.x11.19 --import tests/fixtures/source/reading.json
 ```
 
-The first combines the readings in memory. Repeating either import changes nothing. The second exits 1 and reports the missing `intact` mapping under `missing`. The open mathematical demands remain in both reports.
+The first combines the readings in memory. Repeating either import changes nothing. The second exits 1 and reports the missing `intact` mapping under `missing`. The open review demands remain in both reports.
 
 Use public IDs for imports. Match edition code and digest, role, section, label, inclusive physical and printed intervals, and heading position rounded to tenths of a point. Only exact part-to-atom mappings may be combined. A conflicting identity, changed fingerprint or moved heading exits 1 without accepting aliases. Imported aliases are local to the comparison. A match checks agreement with the recorded attribution. A reviewer still needs to read the mathematics and compare the source.
 

@@ -130,6 +130,25 @@ def test_follow_an_archived_group_label_and_its_live_successor():
         assert report["revision"] == "376511c977fee306c899b705f2258dd47a11c44e"
 
 
+def test_roman_tower_questions_have_separate_answer_and_independent_routes():
+    for key, start, answer in [
+        ("F.x11.18", [214, 214], 73.9),
+        ("F.x11.19", [215, 215], 206.9),
+        ("F.x11.20", [215, 215], 322.5),
+    ]:
+        report = trace(key)
+        assert report["edition"]["sha256"] == SHA
+        rows = report["occurrences"]
+        assert rows[key]["pdf"] == start
+        assert rows[key + ".answer"]["y"] == answer
+        assert rows[key + ".answer"]["role"] == "supplied-answer"
+        route, = [name for name, row in rows.items() if row["role"] == "independent-solution"]
+        assert "pdf" not in rows[route]
+        solution = report["successors"]["solution"]
+        assert report["atoms"][solution]["kind"] == "solution"
+        assert trace(solution)["appearances"] == [route]
+
+
 def test_roman_iii_one_challenge_two_printed_labels_and_an_independent_solution():
     task = "x.ring.unique-left-identity"
     report = trace("R.x1.6")
@@ -156,3 +175,19 @@ def test_roman_iii_one_challenge_two_printed_labels_and_an_independent_solution(
     assert rows[solution]["role"] == "independent-solution"
     assert "pdf" not in rows[solution]
     assert trace("R.x1.7", status=1)["error"] == "unknown-source"
+
+
+def test_field_question_from_search_gives_both_divisibilities_at_one_stage():
+    key = TASK + ".field"
+    report = trace(key)
+    assert set(report["appearances"]) == {UNIT, ANSWER}
+    # Read only this prompt. The context defines directedness but cannot assume it.
+    prompt = "".join(report["atoms"][key]["body"].split())
+    assert "aᵢ∣aₖ" in prompt and "aⱼ∣aₖ" in prompt
+
+
+def test_inclusion_criterion_can_use_the_fixed_point_characterisation_backwards():
+    key = "fld.finite.fixed-field"
+    statement = "".join(trace(key)["atoms"][key]["body"].split())
+    assert "x∈Ω" in statement
+    assert "x∈K(d)↔x^(qᵈ)=x" in statement

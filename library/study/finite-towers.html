@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can a growing tower miss a field of eight elements? · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+<header><strong>Archē</strong> Field theory / finite fields</header>
+<main>
+  <div class="meta">Roman IV · 11.18–19 <span>Draft</span></div>
+  <h1>Can a growing tower miss a field of eight elements?</h1>
+  <p class="lead">Start with two elements. Double the degree at every step.
+    Your fields have 2, 4, 16, 256, … elements. Is the field of eight elements
+    hiding inside one of them?</p>
+  <p>Work inside one algebraic closure Ω of a finite field F with <var>q</var>
+    elements. For a positive integer <var>d</var>, write K(d) for the subfield
+    of Ω with <var>q<sup>d</sup></var> elements. Its degree over F is <var>d</var>.
+    Our opening question takes <var>q = 2</var>.</p>
+  <p class="note">You’ll use fields, polynomial roots, extension degrees and divisibility.
+    A detour below supplies the finite subfield argument. Readiness is unassessed.</p>
+
+  <section>
+    <h2>Try Roman’s two questions</h2>
+    <p><b>11.18.</b> Take the union of K(n) for every integer n starting at 0.
+      Roman asks you to show that this gives Ω. Check the starting term too.</p>
+    <p><b>11.19.</b> Choose a strictly increasing infinite sequence
+      a₀, a₁, … of positive integers. For each pair of terms there is a term
+      divisible by both. Prove, if you can, that the union of the K(aᵢ) is Ω.</p>
+    <p>If you think either request needs changing, say exactly where, and
+      keep as much of the argument as you can.</p>
+    <label for="attempt">Your first attempt</label>
+    <textarea id="attempt" rows="4" autocomplete="off"></textarea>
+    <p class="note">Use this page as scratch paper. Nothing is sent, saved or graded.</p>
+    <fieldset>
+      <legend>How much help with finite fields?</legend>
+      <label><input type="radio" name="route" value="learn" checked> Offer me the detour</label>
+      <label><input type="radio" name="route" value="known"> I know the inclusion test</label>
+    </fieldset>
+
+    <details>
+      <summary>First hint · separate the jobs</summary>
+      <div>
+        <p>Try adding a pair of elements taken from different stages.
+          Which hypothesis lets you do the sum in a single field?
+          Now pick one element in Ω. What tells you that it ever entered?</p>
+      </div>
+    </details>
+    <details>
+      <summary>Second hint · look for one element</summary>
+      <div>
+        <p>Look for an element of degree three in the opening tower. If it
+          turns up, what happens to the field it generates over F?</p>
+        <p class="short">Use K(d) ⊆ K(m) exactly when d divides m.</p>
+        <div class="guided">
+          <a href="#inclusions">Take the detour through field inclusions</a>
+          <h3 id="inclusions" tabindex="-1">Which field is K(d)?</h3>
+          <p>There could be many ways to draw an abstract field inside Ω.
+            We need to recognise its elements on sight. Try the test</p>
+          <math display="block" aria-label="x to the power q to the d equals x">
+            <msup><mi>x</mi><msup><mi>q</mi><mi>d</mi></msup></msup><mo>=</mo><mi>x</mi>
+          </math>
+          <p><b>Count the fixed points.</b> We use the finite-field fact that
+            raising to the qth power is a field endomorphism fixing F.
+            Iterating it d times gives the displayed power. Its fixed points
+            form a field containing F since the map preserves the field operations.
+            They are the roots of X<sup>q<sup>d</sup></sup> − X.
+            In Ω it splits. The characteristic divides q, hence also q<sup>d</sup>
+            as d is positive. The derivative is therefore −1, so the roots
+            are distinct. There are exactly q<sup>d</sup> of them.</p>
+          <p><b>Identify the field.</b> Every element of a finite field raised
+            to the size of that field equals itself. So any subfield here of
+            that size lies among those roots and by counting must equal K(d).
+            Recall that a finite extension of degree r has q<sup>r</sup> elements.
+            Thus K(d) really has degree d.</p>
+          <p><b>Test inclusion.</b> If K(d) lies inside K(m), the tower law
+            multiplies d by the degree of K(m) over K(d) to give m.
+            Conversely, if m = dr, repeat the d steps r times. An element
+            that returned after one block returns after all of them.
+            It lies in K(m). That is why d dividing m is the exact test.</p>
+          <a href="#attempt">Back to your first attempt</a>
+        </div>
+      </div>
+    </details>
+    <details class="solution">
+      <summary>Worked solution · how much of the argument survives?</summary>
+      <div>
+        <h3>11.18 · Fix the starting line</h3>
+        <p>Degree zero would demand a field with q⁰ = 1 element.
+          But 0 and 1 are distinct in a field. Start at <b>degree one</b>.
+          Here and below we use the inclusion test
+          <strong>K(d) ⊆ K(m) exactly when d divides m</strong>.
+          <span class="guided">The second hint contains its proof.</span></p>
+        <p><b>Locate one element.</b> Pick any x in Ω. Algebraicity tells us
+          that adjoining x to F gives a finite extension F(x). Call its degree d.
+          This field has q<sup>d</sup> elements, so inside Ω it is precisely K(d).
+          Thus the union over all positive degrees contains x. The other
+          inclusion was built into the choice of Ω.</p>
+        <p>Roman’s answer brings two elements together by multiplying their
+          degrees. That works. Its final claim about splitting fields needs care.
+          Knowing that an irreducible polynomial over F of degree d has coefficients in K(n) does
+          not make K(dn) its splitting field. Take X over F, with d = 1 and n = 2.
+          Its only root is already 0 in F, so its splitting field over F is F
+          itself. K(2) has degree two. The answer says “some” n. This example
+          rules out using an arbitrary coefficient field. It leaves open a
+          deliberate choice such as n = 1. Locating x avoids that step.</p>
+
+        <h3>11.19 · What directedness buys</h3>
+        <p><b>Bring a pair together.</b> Call the proposed union U. If x lies in
+          K(aᵢ) and y in K(aⱼ), choose a term aₖ divisible by both degrees.
+          Then K(aₖ) contains x and y, hence their sum and product.
+          Additive negatives and inverses of nonzero elements stay in their
+          original stage. Every stage contains F. So U is a field.
+          Here we used directedness. We haven’t used growth.</p>
+        <p><b>Look for the cubic.</b> Take aᵢ = 2ⁱ. The terms strictly increase
+          and the term with the larger index is a multiple of both.
+          Use the finite-field primitive element theorem to choose a generator
+          z of K(3) over F. This means F(z) = K(3). If z appeared at stage i,
+          then all of K(3) would be there. That would make 3 divide 2ⁱ.
+          A prime dividing a power must divide its base, and 3 does not divide 2.</p>
+        <p>So a genuine field is missing from this tower. Over the two-element
+          field, K(3) has eight elements. Even the jump to sixteen elements
+          can’t admit its generator.</p>
+
+        <h3>Where the printed comparison slips</h3>
+        <p>Roman compares a term with n!, the product from 1 to n, using 0! = 1.
+          Here is the whole issue with n = 3. The degree 8 exceeds 3! = 6.
+          But 6 does not divide 8, so K(6) can’t lie in K(8).
+          And the missing cubic shows that waiting longer need never help.</p>
+        <p>What would you ask of the list if I could name <em>any</em>
+          field K(d) in advance and insist on seeing it somewhere?</p>
+        <p><b>Archē’s repair.</b> Every positive integer d must divide some
+          term aᵢ. This is called <em>cofinality for divisibility</em>.</p>
+        <p><b>Enough.</b> Pick x in Ω. As in 11.18, F(x) is K(d) for some
+          positive d. Pick a multiple aᵢ of d. Then x is in K(aᵢ).</p>
+        <p><b>Necessary.</b> Suppose U = Ω. For each d choose a generator
+          of K(d) over F. Its membership in U gives <em>one</em> stage
+          containing the generator and hence the whole field. So d divides
+          that stage’s degree. This works even without directedness or
+          growth. It also tells us exactly which K(d) a partial union contains.</p>
+        <p><b>Why factorials work.</b> Every positive d divides d!, so Roman’s
+          factorial family really does fill Ω. The first two degrees,
+          0! and 1!, coincide. Drop the first to get a strictly increasing
+          list. Each new term multiplies its predecessor by at least two.</p>
+
+        <h3>Try a different family</h3>
+        <p>Choose another strictly increasing directed list that misses some
+          fields. Which K(d) does its union contain? Give a rule that decides
+          every positive d, and name one it misses.</p>
+        <label for="another">Another family and your test</label>
+        <textarea id="another" rows="3" autocomplete="off"></textarea>
+        <details>
+          <summary>A nudge</summary>
+          <div><p>Keep the idea of powers. Which prime do you want to allow?</p></div>
+        </details>
+        <details>
+          <summary>Compare with one family</summary>
+          <div>
+            <p>Take powers of three, starting with 1. Each step triples the degree
+              and the later term is a multiple of the earlier. The union contains
+              K(d) exactly when d divides a power of 3, by the generator test.
+              The divisors of 3ⁱ are precisely the powers 3ʲ for 0 ≤ j ≤ i.
+              Thus every power occurs and every other degree is missed, including 2.
+              The cubic now appears at the second stage.</p>
+            <p>For a different list, check both directions. Can you exhibit
+              a multiple for every degree you allowed? Can you rule one out
+              for each degree you excluded?</p>
+          </div>
+        </details>
+        <details>
+          <summary>11.20 · change the base</summary>
+          <div>
+            <p>Roman now asks whether the closures of K(m) and K(n) coincide,
+              for positive m and n. Interpret both in Ω. His answer takes
+              the common stages K(kmn) from k = 0. Where would you start?
+              Why should both bases work?</p>
+            <details>
+              <summary>Hint · one polynomial</summary>
+              <div><p>Take a polynomial over F witnessing algebraicity.
+                Can you still read its coefficients over the larger field?</p></div>
+            </details>
+            <details>
+              <summary>Check the change of base</summary>
+              <div>
+                <p>Every x in Ω stays algebraic over either larger field,
+                  since its nonzero polynomial over F is still a nonzero
+                  polynomial there. Ω is algebraically closed, so it serves
+                  as an algebraic closure of both.</p>
+                <p>Start at k = 1 to avoid degree zero. Each degree kmn
+                  is a multiple of m and n, so each stage contains both
+                  fields. Given any positive d, choose k = d. Now d divides
+                  kmn and the repair gives the whole of Ω again.</p>
+              </div>
+            </details>
+          </div>
+        </details>
+
+        <details class="evidence">
+          <summary>Sources and evidence</summary>
+          <div>
+            <p>Steven Roman, <i>Field and Galois Theory</i> 2.0.0, chapter 11.
+              The factorial construction precedes Theorem 11.17 on pp. 219–220.
+              The exercise maps distinguish the printed prompts, supplied
+              answers and Archē’s solutions.</p>
+            <ul>
+              <li><a href="../sources/F.x11.18.json">Printed 11.18</a>, pp. 221–222 ·
+                <code>noOrderOne</code>, <code>allPositive</code> and <code>linearCounterexample</code>.</li>
+              <li><a href="../sources/F.x11.19.json">Printed 11.19</a>, p. 222 ·
+                <a href="../atoms/finite-fields/fld.finite.inclusion.proof.yaml">inclusion proof</a>,
+                <a href="../atoms/finite-fields/fld.finite.union-field.proof.yaml">directed union</a>,
+                <a href="../atoms/finite-fields/fld.finite.directed-exhaustion.witness.yaml">cubic witness</a>
+                and <a href="../atoms/finite-fields/fld.finite.cofinality.proof.yaml">repair proof</a>.</li>
+              <li><a href="../sources/F.x11.20.json">Printed 11.20</a>, p. 222 ·
+                <code>commonMultiples</code>.</li>
+              <li>Compare <code>factorials</code> with <code>thirds</code> and
+                <code>practice</code> in the
+                <a href="../../lean/Arche/Lessons/FiniteTowers.lean">Lean source</a>.
+                See the <a href="../evidence/finite-towers.md">proof and prerequisite guide</a>
+                for the individual arguments.</li>
+            </ul>
+            <p>The <a href="../evidence/replays/fld.finite.eight.sage.json">Sage replay</a>
+              tests just the six degrees dividing 12 over the two-element field.</p>
+            <p>Draft. Formal checks, independent review and owner acceptance are separate.</p>
+          </div>
+        </details>
+        <h3>Return to Roman</h3>
+        <p>Go back to the sum and to the missing field of eight elements.
+          Which question let you choose the two inputs <em>from the list</em>?
+          Which let someone else choose a degree <em>outside it</em>?</p>
+        <a href="#attempt">Return to your first attempt</a>
+      </div>
+    </details>
+  </section>
+</main>
+</body>
+</html>

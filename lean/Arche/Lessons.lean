@@ -54,6 +54,7 @@ import Arche.Lessons.Permutations.SymmetricNormal
 import Arche.Lessons.Products.ChineseRemainder
 import Arche.Lessons.Products.ComplementsAndSplitting
 import Arche.Lessons.Products.DirectProduct
+import Arche.Lessons.Products.OneProbe
 import Arche.Lessons.Products.Goursat
 import Arche.Lessons.Products.Holomorph
 import Arche.Lessons.Products.InfiniteProducts

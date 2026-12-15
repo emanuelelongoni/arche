@@ -1,0 +1,20 @@
+id: x.grp.products.point-requests
+kind: problem
+cluster: products
+status: draft
+body: |-
+  Take any groups G and H. Use the trivial group 𝟙 as both source
+  and candidate P, and the only possible homomorphisms q₁ ∶ P → G
+  and q₂ ∶ P → H. For any homomorphisms a ∶ 𝟙 → G and b ∶ 𝟙 → H,
+  why is there exactly one u ∶ 𝟙 → P making q₁ ∘ u = a and q₂ ∘ u = b?
+source:
+  path: library/sources/S.p116-119.q01.json
+  part: intact
+references: [S.p116-119.q01]
+task:
+  form: explain
+  marking: judged
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read both composites as maps of groups and distinguish the source from P.

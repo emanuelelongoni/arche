@@ -1,0 +1,33 @@
+id: x.grp.products.point-requests.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Idea.** Look at the only input. Any homomorphism from 𝟙 sends
+  it to the identity of its target. The map constantly equal to the identity
+  does preserve multiplication. Thus exactly one u goes to P and both
+  composites have the same values as the requests, for arbitrary G and H.
+  In fact the argument works for any group P and any two homomorphisms
+  out of it.
+source:
+  path: library/sources/S.p116-119.q01.json
+  part: solution
+references: [arche.products.point-retest]
+solves: x.grp.products.point-requests
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Every arrow out of the one-element group has its only value fixed by preservation of identity.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Compare each composite with a homomorphism from the same one-element source.
+steps:
+- id: point
+  output: Every map from 𝟙 is the constant identity homomorphism.
+- id: match
+  after: [point]
+  output: There is exactly one lift and both composites agree with the requests.
+lean:
+  declaration: Arche.OneProbe.pointTest
+  path: lean/Arche/Lessons/Products/OneProbe.lean
+  scope: Arbitrary G, H and P. The exercise specialises P to the one-element group.

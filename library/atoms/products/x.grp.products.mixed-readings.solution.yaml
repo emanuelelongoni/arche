@@ -1,0 +1,47 @@
+id: x.grp.products.mixed-readings.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Idea.** Recover the hidden entry by division after checking that
+  both readings preserve multiplication.
+
+  **Multiply.** The product of (x, y) and (s, t) is (xs, yt). The
+  first reading is xs as required. The second gives (xs)(yt) = (xy)(st)
+  by interchanging s and y. This is the use of commutativity.
+
+  **Recover.** For requested generator values (g, h), the entry
+  (g, g⁻¹h) works since g(g⁻¹h) = h. Conversely any such (x, y)
+  has x = g and gy = h. Multiplying on the left by g⁻¹ forces y = g⁻¹h.
+
+  **Conclude.** By the entry criterion the test at ℤ passes. The
+  integer test now gives the product property for every source.
+source:
+  path: library/study/one-probe.html
+references: []
+solves: x.grp.products.mixed-readings
+requires:
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Interchange the middle factors in the second reading.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Multiply inputs one coordinate at a time.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Use associativity and inverses to recover the second entry by left multiplication.
+- atom: grp.products.cyclic-probe.proof-evaluation
+  capability: apply
+  reason: Translate unique entries into unique lifts at ℤ, then lift from any source.
+steps:
+- id: multiply
+  output: Both readings are homomorphisms because the middle factors commute.
+- id: recover
+  output: The sole entry for (g, h) is (g, g⁻¹h).
+- id: conclude
+  after: [multiply, recover]
+  output: The test at ℤ passes, so the two readings are product projections.
+lean:
+  declaration: Arche.OneProbe.mixedReadings
+  path: lean/Arche/Lessons/Products/OneProbe.lean
+  scope: mix verifies the product law, then unique entries give the test for an arbitrary source without assuming it abelian.

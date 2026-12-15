@@ -1,0 +1,71 @@
+id: grp.products.cyclic-probe.proof-evaluation
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Idea.** Read a request from ℤ at its generator. Recover the
+  underlying entries first, then check what happens to products.
+
+  **Specialise.** The condition for every group includes ℤ.
+
+  **Translate.** For the converse assume the test at ℤ. Put
+  θ(x) = (q₁(x), q₂(x)). For z = (g, h) ask for n ↦ gⁿ and n ↦ hⁿ.
+  A lift u gives θ(u(1)) = z. If θ(x) = z, then the projections of
+  n ↦ xⁿ agree at 1 with the requests, hence agree everywhere by the
+  evaluation bijections for G and H. Uniqueness forces this lift to
+  equal u. At 1 we obtain x = u(1).
+
+  Conversely, if every pair has a unique entry, arbitrary requests
+  a and b from ℤ have a lift given by powers of the entry for
+  (a(1), b(1)). The composites agree at 1 with a and b. Any rival
+  has that very entry at 1, hence is the same map by evaluation for P.
+
+  **Multiply.** Write r(z) for the unique entry giving z.
+  Then θ(r(z)) = z and r(θ(x)) = x. The map θ is a homomorphism
+  by componentwise multiplication. Thus θ(r(z)r(w)) = zw and uniqueness
+  gives r(zw) = r(z)r(w). Hence r is a homomorphism.
+
+  **Lift.** Now take arbitrary S and homomorphisms a ∶ S → G and
+  b ∶ S → H. Compose s ↦ (a(s), b(s)) with r. This is a homomorphism
+  and θ(r(z)) = z gives both projection equations. For any rival v,
+  θ(v(s)) = (a(s), b(s)). Apply r to see v(s) = r(a(s), b(s)) on
+  every input, proving uniqueness.
+source:
+  path: library/study/one-probe.html
+references: [x.grp.products.direct-product.11.solution]
+proves: grp.products.cyclic-probe
+requires:
+- atom: grp.homs.evaluate-at-one
+  capability: apply
+  reason: In the translation, prescribe each request by its value at 1 and compare rival lifts at 1.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: Assemble θ from q₁ and q₂ and later pair a and b for an arbitrary S.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Evaluate the composites as homomorphisms, and after the multiplication check compose the pair with r.
+steps:
+- id: specialise
+  output: Testing every source permits ℤ.
+- id: entries
+  output: Testing ℤ is equivalent to having a unique entry with any prescribed pair of readings.
+- id: inverse
+  after: [entries]
+  output: The map from pairs to entries is a two-sided inverse.
+- id: multiply
+  after: [inverse]
+  output: The inverse preserves multiplication by uniqueness at zw.
+- id: lift
+  after: [multiply]
+  output: The inverse applied to a pair of homomorphisms gives the unique lift from any group.
+relations:
+- relation: contrasts-with
+  target: x.grp.products.direct-product.11.solution
+  reason: The injectivity step uses uniqueness from ℤ alone. The older solution tests uniqueness at the kernel.
+- relation: illuminates
+  target: grp.homs.inverse-of-isomorphism
+  reason: The multiplication step proves the first part for θ by identifying the unique entry above zw.
+lean:
+  declaration: Arche.OneProbe.oneSourceIff
+  path: lean/Arche/Lessons/Products/OneProbe.lean
+  scope: Equivalence for all small sources. The separately universe-polymorphic allSources uses entries and inverseMap for any source universe.

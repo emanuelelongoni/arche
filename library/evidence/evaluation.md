@@ -127,7 +127,7 @@ The project import includes the action and Yoneda checks.
 NODE_PATH="$PWD/build/study/node_modules" node --test tests/evaluation.test.cjs
 python3 tools/source.py S.p164-167.cards
 python3 tools/source.py cat.exponentials.count.witness
-python3 tools/work.py coverage --edition S --unit S.p164-167
+python3 tools/work.py coverage --edition S --passage S.p164-167 --unit S.p164-167
 python3 tools/validate_atoms.py --report
 mkdir -p build/dot_sage
 DOT_SAGE="$PWD/build/dot_sage" timeout 60 sage -python library/evidence/replays/cat.exponentials.cards.sage.py
@@ -135,11 +135,14 @@ python3 tools/validate_atoms.py --lean-checks > build/atom-declarations.lean
 cd lean
 export LEAN_NUM_THREADS=2
 lake exe cache get
-lake build
+lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda
 lake env lean --stdin < ../tests/evaluation.lean
 lake env lean --stdin < ../build/atom-declarations.lean
 ```
 
+The [coverage record](../../commission/coverage/S.p164-167.cards.json)
+indexes the three proof imports at `c5c58bdf`. The same public test also
+checks solutions, the witness and the axiom sets outside that count.
 All author records remain draft. Independent reconstruction of the
 mathematics and certificates, an independent assembled reading and
 owner acceptance are separate outstanding decisions.

@@ -150,7 +150,7 @@ what has to stay finite as well as what has to be unique.</p></li>
 <li><p>In Count let B be the natural numbers 0, 1, 2, … and let C
 be {off, on}. A technician offers to encode every possible sequence
 of signals. Could <em>any</em> choice of D and r work? Saying the
-obvious set of cards is too big would leave that question open.</p></li>
+full set of cards is too big would leave that question open.</p></li>
 </ol>
 <p class="note">You may use the listing fact above, closure of finite and
 countable sets under binary products, and finiteness of products of
@@ -186,8 +186,11 @@ there is <em>no</em> card. What could it output at that beat?</p>
 The set of such choices is a finite product of finite sets, so
 E = C<sup>B</sup> is finite. Thus E × B and A × B are still allowed.
 All functions between these sets are allowed too. Use r(h, b) = h(b).
-Give a the row b ↦ f(a, b). This works at every beat, and any other
-assignment must give the same row at every name, by equality on inputs.</p>
+Give each name a the row b ↦ f(a, b). Reading it at b recovers
+f(a, b). Doing this for every pair gives back the chart f. Any rival
+must produce this same f. Taking rows again recovers the rival,
+since each of its cards agrees on every beat with the corresponding
+row of f. Thus our family is unique.</p>
 
 <h3>A request the technician can't honour</h3>
 <p><strong>Ask for one sequence.</strong> Both the beats and the
@@ -217,7 +220,8 @@ before we had to ask about uniqueness.</p>
 <h2>What if the point arrives first?</h2>
 <p>A sensor has a calibration for each setting z in a set Z.
 Each calibration sends points of X to readings in Y. Write
-g : Z → Y<sup>X</sup> for this family.
+g : Z → Y<sup>X</sup> for this family, where Y<sup>X</sup> means
+the set of all functions X → Y.
 The logbook lists the <em>point</em> first, then the setting.
 Give the recorder a single rule on X × Z and recover g from its
 log. Which input must be held still?</p>
@@ -241,12 +245,12 @@ L(x, z) = g(z)(x). To recover the family, turn the pair back,
 making a chart F(z, x) = L(x, z). Take its rows.
 The recovered card at z sends each x to g(z)(x),
 so it is g(z). This holds for every z.</p>
-<p>In topology we would ask for continuous maps. A separate question
-arises at the last act of reading a signal. If the cards are continuous
-maps X → Y, can we topologise their set so that sending a card and a
-point to the reading is continuous on the ordinary product? Equality
-of these values settles only the set calculation. Leave continuity
-open here.</p>
+<p>Now imagine working in topology. Keep only the continuous cards
+X → Y, call their set H and choose a topology on it. Use ordinary
+products of spaces. Can we make <em>both</em> steps continuous?
+We want a continuous reader H × X → Y. We also want every continuous
+chart on Z × X to give a continuous family Z → H. These are new tests.
+The calculation above only checks what the readings are.</p>
 <a href="#order">Return to your input order</a>
 </div></details>
 <p>Go back to your first rule. Check it on a family in which

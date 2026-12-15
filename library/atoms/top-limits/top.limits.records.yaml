@@ -1,0 +1,18 @@
+id: top.limits.records
+kind: statement
+cluster: top-limits
+status: draft
+body: |-
+  Let I be the indiscrete pair and ★ a one-point space. Choose the indiscrete
+  topology on the set P of pairs (i, ★). For any space W and any functions
+  a from W to I and b from W to ★, exactly one continuous map W → P has
+  coordinates a and b.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: records
+references:
+- arche.topology.solutions
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Give P the explicitly chosen topology before considering other constructions.

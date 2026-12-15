@@ -1,0 +1,31 @@
+id: top.limits.pullback
+kind: construction
+cluster: top-limits
+status: draft
+body: |-
+  For continuous f from X to Z and g from Y to Z take the subspace P of X × Y
+  given by f(x) = g(y). The projections πX from P to X and πY from P to Y are
+  continuous as restrictions of the product projections. The defining equation
+  makes f ∘ πX = g ∘ πY and both composites are continuous.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: pullback
+references:
+- B.p079-082.squares
+- B.p079-082.pullback
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Compose each coordinate projection with the subspace inclusion.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: The two coordinate projections are continuous.
+- atom: top.limits.quoted-subspace
+  capability: apply
+  reason: The inclusion of the matching pairs is continuous.
+lean:
+  declaration: Arche.TopologyTests.pullSquare
+  path: lean/Arche/Lessons/TopologyTests.lean
+  scope: Continuous legs, commuting equality and continuity of both paths.
+details:
+  assumes: Product projections and subspace inclusions are continuous.

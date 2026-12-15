@@ -1,0 +1,41 @@
+id: top.limits.pushout.coarsest.witness
+kind: witness
+cluster: top-limits
+status: draft
+body: |-
+  Light just one tip. Let both maps from a nonempty Z land at 0 in two discrete
+  pairs. Copy the first pair to a discrete lamp and send the second constantly
+  to 0. The restrictions agree at the identified zeros and extend continuously
+  from the quotient. Both coprojections into the indiscrete competitor are still
+  continuous. Any extension would have inverse image of {1} containing the first
+  tip but missing the second, impossible there. A coarsest quotient would have
+  all its opens in the competitor and would preserve that extension.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: pushout.coarsest.witness
+references:
+- arche.topology.trials
+requires:
+- atom: top.limits.pushout.factor
+  capability: apply
+  reason: Use compatibility at zero to obtain the quotient lamp.
+steps:
+- id: candidate
+  output: Both legs to the indiscrete competitor are continuous.
+- id: lamp
+  output: Agree at zero and extend from the quotient.
+  after:
+  - candidate
+- id: reject
+  output: An inverse image is nonempty and proper.
+  after:
+  - lamp
+- id: compare
+  output: The proposed inclusion of opens would preserve the lamp.
+  after:
+  - reject
+lean:
+  declaration: Arche.TopologyTests.pushNotCoarsest
+  path: lean/Arche/Lessons/TopologyTests.lean
+  scope: Uses transfer and brokenTransfer. The failed order inequality also holds for empty Z.
+refutes: top.limits.pushout.coarsest

@@ -237,3 +237,52 @@ def test_a_changed_step_output_invalidates_the_occurrence_match_itself(tmp_path)
     assert outcome["detail"]["match_status"] == "stale"
     assert outcome["formal"]["checks"][proof]["status"] == "stale"
     assert outcome["formal"]["matched_occurrences"]["import_checked"] == 0
+
+
+def test_topology_passage_keeps_original_practice_separate_from_numbered_starts():
+    region = ("--edition", "B", "--passage", "B.p079-082", "--unit", "B.p079-082")
+    report = coverage(*region)
+    assert report["source"]["starts"] == {"of": 0}
+    assert report["source"]["informal"] == []
+    assert report["source"]["passage_maps"] == ["B.p079-082.squares"]
+    rows = report["detail"]["passage_maps"]["B.p079-082.squares"]["occurrences"]
+    assert rows["arche.topology.practice"]["role"] == "original-practice"
+    assert "pdf" not in rows["arche.topology.practice"]
+    assert report["rows"]["B.p079-082"]["source"] == "partial"
+    assert report["practice"] == {"of": 2, "with_solution": 2, "missing": 0}
+    part = coverage(*region, "--part", "B.p079-082.squares/gluing")
+    assert part["detail"]["problem"] == "x.top.limits.gluing"
+    assert part["detail"]["solutions"] == ["x.top.limits.gluing.solution"]
+    assert coverage("--edition", "B")["source"]["starts"]["of"] == 82
+
+
+def test_topology_public_imports_remain_separate_from_independent_review():
+    report = coverage("--edition", "B", "--passage", "B.p079-082")
+    checks = report["formal"]["checks"]
+    for proof, declaration in [
+        ("pullback.test", "pullTest"), ("pushout.test", "pushTest"),
+        ("pullback.factor", "pullLift"), ("pushout.factor", "pushDesc"),
+        ("pullback.coarsest", "coarsest"), ("pushout.finest", "finest"),
+        ("gluing.points", "threePoints"), ("records", "elementaryRecord"),
+    ]:
+        check = checks[f"top.limits.{proof}.proof"]
+        assert check["status"] == "scope-limited"
+        assert check["declaration"] == "Arche.TopologyTests." + declaration
+    assert report["release"]["completed"] == 0
+
+
+def test_later_square_pages_refer_back_without_recounting_the_owner():
+    owner, later = "B.p079-082", "B.p083-086"
+    unit = owner + ".squares"
+    child = coverage("--edition", "B", "--passage", later)
+    link = child["rows"][later]["backlinks"][unit]
+    assert link == {"owner": owner, "occurrences": [later + ".pushout", later + ".general"]}
+    assert child["practice"]["of"] == child["mathematics"]["atoms"]["of"] == 0
+    assert child["source"]["starts"]["of"] == child["formal"]["proofs"]["of"] == 0
+    result = coverage("--edition", "B", "--passage", link["owner"], "--unit", link["owner"])
+    printed = result["detail"]["passage_maps"][unit]["occurrences"]
+    assert [printed[key]["pdf"] for key in link["occurrences"]] == [[83, 83], [86, 86]]
+    edition = coverage("--edition", "B")
+    assert edition["rows"][later]["backlinks"][unit] == link
+    assert edition["source"]["passage_maps"].count(unit) == 1
+    assert edition["source"]["starts"]["of"] == 82

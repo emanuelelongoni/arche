@@ -1,0 +1,35 @@
+id: top.limits.gluing.points.proof
+kind: proof
+cluster: top-limits
+status: draft
+body: |-
+  Choose a point of Z to identify the zeros. Every representative is a zero or
+  one in a specified summand, giving only the centre and the two tips. Copy the
+  first input to a discrete lamp and keep the second piece dark. These
+  continuous restrictions agree at zero. This lamp separates the left tip from
+  the other two. Exchanging the pieces separates the right tip from the centre.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: gluing.points.proof
+references:
+- arche.topology.solutions
+requires:
+- atom: top.limits.pushout.factor
+  capability: apply
+  reason: Create both lamps as functions on classes.
+steps:
+- id: identify
+  output: Use one point of Z.
+- id: exhaust
+  output: Distinguish four possible representatives.
+  after:
+  - identify
+- id: separate
+  output: Two descended lamps witness three distinct classes.
+  after:
+  - exhaust
+lean:
+  declaration: Arche.TopologyTests.threePoints
+  path: lean/Arche/Lessons/TopologyTests.lean
+  scope: Equality of zero classes, exhaustive disjunction and all three inequalities.
+proves: top.limits.gluing.points

@@ -1,0 +1,19 @@
+id: top.limits.quoted-product
+kind: statement
+cluster: top-limits
+status: draft
+body: |-
+  A function from a space W into a product X × Y with the product topology is
+  continuous exactly when both coordinate functions are continuous.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: quoted-product
+references:
+- arche.topology.solutions
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Distinguish a map from the result of composing it with the specified structure map.
+annotations:
+  quoted:
+  - Assumed here. See pinned Mathlib declarations continuous_prodMk, continuous_fst, continuous_snd.

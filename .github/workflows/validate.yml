@@ -62,3 +62,5 @@ jobs:
           path: ${{ runner.temp }}/atom-declarations
       - name: Check curated atom declarations by qualified name
         run: lake env lean --stdin < "$RUNNER_TEMP/atom-declarations/atom-declarations.lean"
+      - name: Check action translation, composition order and Yoneda through Arche
+        run: lake env lean --stdin < ../tests/two_point_action.lean

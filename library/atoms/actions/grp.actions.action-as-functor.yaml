@@ -1,0 +1,22 @@
+id: grp.actions.action-as-functor
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  Let a group G act on a set X on the left, with permutation representation ρ.
+  Use the category with one object ★, one loop for each element of G, identity e
+  and composite h ≫ g labelled gh (first h, then g). Write F for the associated
+  functor to sets sending ★ to X and k to the map x ↦ k·x.
+
+  For every g, h in G and x in X,
+  F(g)(x) = ρ(g)(x), F(id★)(x) = x and F(h ≫ g)(x) = ρ(g)(ρ(h)(x)).
+source:
+  path: library/study/two-point-action.html
+references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Fixes the left action convention for the product gh.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Identifies ρ(g) as a permutation of X.

@@ -44,16 +44,19 @@ theorem point (a : PointGroup →* G) : a = 1 := MonoidHom.ext fun x => by
   rw [Subsingleton.elim x (1 : PointGroup)]
   exact a.map_one
 
+/-- Smith §12.1(b). Both requests and the only possible lift are forced. -/
+theorem pointTest (p : P →* G) (q : P →* H) : Test PointGroup p q := by
+  intro a b
+  refine ⟨1, ⟨(point _).trans (point a).symm, (point _).trans (point b).symm⟩, ?_⟩
+  exact fun f _ => point f
+
 theorem missedRow :
     Test PointGroup toBits toBits ∧
     (¬ ∃ f : BitGroup →* PointGroup,
       toBits.comp f = MonoidHom.id BitGroup ∧ toBits.comp f = 1) ∧
     (¬ ∃ f : Integers →* PointGroup, toBits.comp f = parity ∧ toBits.comp f = 1) ∧
     ¬ HasProductProperty toBits toBits := by
-  have passes : Test PointGroup toBits toBits := by
-    intro a b
-    refine ⟨1, ⟨(point _).trans (point a).symm, (point _).trans (point b).symm⟩, ?_⟩
-    exact fun f _ => (terminal PointGroup).unique trivial trivial
+  have passes := pointTest toBits toBits
   let bit := Multiplicative.ofAdd (1 : ZMod 2)
   have missing : ∀ t, (toBits t, toBits t) ≠ (bit, (1 : BitGroup)) := by
     intro t h

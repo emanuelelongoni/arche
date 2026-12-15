@@ -1,0 +1,36 @@
+id: cat.products.singleton-test.proof
+kind: proof
+cluster: cat-products
+status: draft
+body: |-
+  **Idea.** Solve one row at a time.
+  Fix g in X and h in Y. Apply the singleton hypothesis to the constant
+  functions with these values. Evaluating the lift at the point gives
+  t in P with p(t) = g and q(t) = h. Every other such entry would give
+  another constant lift, so the entry is unique.
+
+  Now take functions a ∶ S → X and b ∶ S → Y. Define u(s) to be the
+  unique entry for (a(s), b(s)). Both equations hold on every input.
+  Any other lift agrees on each input by uniqueness of the entry,
+  hence is the same function.
+source:
+  path: library/study/one-probe.html
+references: []
+proves: cat.products.singleton-test
+requires:
+- atom: cat.products.binary
+  capability: apply
+  reason: Invoke existence and uniqueness on the two constant functions from the singleton.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Equality of functions follows from equality at all inputs.
+steps:
+- id: entry
+  output: Each pair of target values has one and only one preimage.
+- id: lift
+  after: [entry]
+  output: The function assembled pointwise is the only one with the prescribed composites.
+lean:
+  declaration: Arche.OneProbe.singletonTest
+  path: lean/Arche/Lessons/Products/OneProbe.lean
+  scope: The fixed singleton is Unit. All remaining sets, including S, may be empty.

@@ -11,6 +11,9 @@ example (p : P → X) (q : P → Y)
   singletonTest p q test a b
 end
 
+example {P G H : Type*} [Group P] [Group G] [Group H] (p : P →* G) (q : P →* H) :
+    Test PointGroup p q := pointTest p q
+
 example :
     Test PointGroup toBits toBits ∧
     (¬ ∃ f : BitGroup →* PointGroup, toBits.comp f = MonoidHom.id BitGroup ∧ toBits.comp f = 1) ∧
@@ -34,6 +37,9 @@ variable (p : P →* G) (q : P →* H)
   (test : ∀ (a : Multiplicative ℤ →* G) (b : Multiplicative ℤ →* H),
     ∃! u : Multiplicative ℤ →* P, p.comp u = a ∧ q.comp u = b)
 
+example : Test Integers p q ↔ ∀ z : G × H, ∃! x : P, (p x, q x) = z :=
+  entries p q
+
 include test in
 example : ∃ r : G × H →* P, (∀ x, r (p x, q x) = x) ∧ (∀ z, (p (r z), q (r z)) = z) :=
   inverseMap p q test
@@ -45,6 +51,8 @@ example (a : S →* G) (b : S →* H) :
 example : (∀ (K : Type) [Group K], Test K p q) ↔ Test (Multiplicative ℤ) p q :=
   oneSourceIff p q
 end
+
+example (A : Type*) [CommGroup A] (x y : A) : mix A (x, y) = x * y := rfl
 
 example (A S : Type*) [CommGroup A] [Group S] :
     Test S (MonoidHom.fst A A) (mix A) := mixedReadings A S
@@ -64,6 +72,9 @@ example {P G H : Type} [Group P] [Group G] [Group H]
 /-- info: 'Arche.OneProbe.point' depends on axioms: [Quot.sound] -/
 #guard_msgs in
 #print axioms Arche.OneProbe.point
+/-- info: 'Arche.OneProbe.pointTest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms Arche.OneProbe.pointTest
 /-- info: 'Arche.OneProbe.missedRow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Arche.OneProbe.missedRow

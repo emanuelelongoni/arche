@@ -6,6 +6,7 @@
   <title>What survives the average? · Archē</title>
   <link rel="stylesheet" href="reader.css">
   <script defer src="reader.js"></script>
+<!-- reading:style -->
   <style>
     table { margin: 1.5rem auto; border-collapse: collapse; width: min(100%, 24rem) }
     caption { font-size: .9rem; color: var(--quiet); margin-bottom: .6rem }
@@ -18,12 +19,14 @@
     fieldset:not(:has([value="3"]:checked)) ~ .p3,
     fieldset:not(:has([value="5"]:checked)) ~ .p5 { display: none }
   </style>
+<!-- /reading:style -->
 </head>
 <body>
   <header><strong>Archē</strong> Group actions · Linear groups</header>
   <main>
     <div class="meta">Return to orbit counting <span>Draft</span></div>
     <h1>What survives the average?</h1>
+<!-- reading:counter-task -->
     <p class="lead">Put four counters in a row. A move either leaves them alone or swaps
       the first two. Give each counter a number. Now average the two possible rows of numbers,
       position by position. How many numbers can you still choose freely?</p>
@@ -32,9 +35,11 @@
       for <em>every</em> finite group acting on a finite set?</p>
     <label for="prediction">Your prediction and reason</label>
     <textarea id="prediction" rows="3" autocomplete="off"></textarea>
+<!-- /reading:counter-task -->
     <p class="note">Your writing stays in this tab. No saving or grading.
       Prefer to count by hand? <a href="orbit-counting.html" target="_blank" rel="noopener">Open the grid proofs in a new tab</a>.
       Close the new tab to resume here.</p>
+<!-- reading:counter-help -->
     <details>
       <summary>First hint · Try two identical neighbours</summary>
       <p>Write (a,a,c,d) on the counters. Which of your four positions
@@ -45,13 +50,16 @@
       <p>Set all but one number to zero. Follow the 1 through each move.
         For the average at its starting point, which moves matter?</p>
     </details>
+<!-- /reading:counter-help -->
     <details class="solution">
       <summary>Open the four counters</summary>
       <div>
+<!-- reading:counter-answer -->
         <p>Take rational numbers a, b, c and d. The two rows are (a,b,c,d)
           and (b,a,c,d). The result is (u,u,c,d), where u = (a+b)/2.
           We can prescribe all three values freely. Put u in both first
           positions before the swap.</p>
+<!-- reading:marks -->
         <table>
           <caption>A 1 means the counter stays put</caption>
           <thead><tr><th>Move</th><th>A</th><th>B</th><th>C</th><th>D</th><th>Total</th></tr></thead>
@@ -60,10 +68,12 @@
             <tr><th>Swap</th><td>0</td><td>0</td><td>1</td><td>1</td><td>2</td></tr>
           </tbody>
         </table>
+<!-- /reading:marks -->
         <p>Four marks, then two. Their mean is three. The first pair
           shares one number, while each untouched counter keeps a number
           to itself. These are precisely the three orbits. Can we explain
           that agreement without counting how many moves fix each counter?</p>
+<!-- /reading:counter-answer -->
       </div>
     </details>
     <section>
@@ -77,6 +87,7 @@
         dimension and kernels. Assume that each subspace of a finite-dimensional
         space has a basis and that trace is linear and independent of basis.
         If these are unfamiliar, the grid proofs remain available above.</p>
+<!-- reading:rows -->
       <p>Let a vector v record one number v(x) per point. Write eₓ for the
         vector with just one 1, at x, and zeros elsewhere. A move g takes
         eₓ to e<sub>gx</sub>. Call the resulting linear map ρ(g).</p>
@@ -97,6 +108,7 @@
       </math>
       <p>By linearity, tr P is the average of the row sums. We are one
         calculation away. How else could we find tr P?</p>
+<!-- /reading:rows -->
     </section>
     <section>
       <h2>Choose a second reading</h2>
@@ -105,6 +117,7 @@
       <details class="solution">
         <summary>Columns · Read one diagonal entry</summary>
         <div>
+<!-- reading:columns -->
           <p>Each row of our table is a diagonal. What happens to a
             <em>column</em> when we average the matrices?</p>
           <h3>1 · Keep one point in view</h3>
@@ -143,12 +156,14 @@
                 <code>columnSize</code> and <code>totalWeight</code>.</p>
             </div>
           </details>
+<!-- /reading:columns -->
           <a href="#prediction">Return to your prediction ↑</a>
         </div>
       </details>
       <details class="solution">
         <summary>Proof C · Read the projection in a new basis</summary>
         <div>
+<!-- reading:fixed -->
           <p>Forget the table for a moment. We want a basis in which P
             either keeps a vector or wipes it out. Start by finding what it keeps.</p>
           <h3>1 · Mix, then move</h3>
@@ -183,9 +198,11 @@
           <p>The first part lies in U. Applying P to the second gives
             Pv − P²v = 0. A vector u belonging to both subspaces satisfies
             u = Pu = 0. This proves both conditions for a direct sum.</p>
+<!-- /reading:fixed -->
           <p class="note"><a href="basis-extension.html#sum" target="_blank" rel="noopener">Why can we join the bases?</a>
             This is where the zero intersection matters. Close the new tab
             to return to the two lists here.</p>
+<!-- reading:finish -->
           <p>Put the orbit sums first and follow them with a basis of the
             kernel. P keeps the first list and kills the second, so the
             diagonal consists of N ones and then zeros. Thus tr P = N.
@@ -196,6 +213,8 @@
             steps 1 and 3 still work with a basis of U. The mean trace
             gives the fixed dimension. Step 2 told us what that
             dimension meant for a permutation action.</p>
+<!-- /reading:finish -->
+<!-- reading:rank-proof -->
           <details class="evidence">
             <summary>Evidence for C · Projection</summary>
             <div>
@@ -223,12 +242,14 @@
                 or the <a href="../atoms/linear-maps/lin.maps.concatenate.proof.yaml">concatenation proof</a>.</p>
             </div>
           </details>
+<!-- /reading:rank-proof -->
           <a href="#prediction">Return to your prediction ↑</a>
         </div>
       </details>
     </section>
     <section>
       <h2>Change the arithmetic</h2>
+<!-- reading:fields -->
       <p>Keep the four counters. Now do arithmetic in the field of residues
         modulo a prime p. Try p = 2, 3 and 5. In each case can you form the
         average? If so, find its trace. From the trace and the bound
@@ -278,12 +299,14 @@
           <a href="#field-notes">Return to your field notes ↑</a>
         </div>
       </details>
+<!-- /reading:fields -->
     </section>
     <section>
       <h2>Where has the table gone?</h2>
       <p>Give the same two moves a different job. On the rational line,
         let the identity keep t and let s send t to −t. This is the whole
         action, with s² equal to the identity.</p>
+<!-- reading:sign-task -->
       <p>Check that these linear maps respect multiplication. Could the
         two traces be the fixed-point counts of an action on some finite
         set? Use both traces to find the dimension of the space fixed
@@ -314,6 +337,7 @@
           <a href="#sign">Return to your sign line argument ↑</a>
         </div>
       </details>
+<!-- /reading:sign-task -->
     </section>
     <section>
       <h2>Back to the counters</h2>
@@ -348,6 +372,7 @@
             <code>recover</code> and <code>signLine</code>. Compare the
             <a href="../atoms/linear/x.grp.linear.sign-line.yaml">intact task</a> and
             <a href="../atoms/linear/x.grp.linear.sign-line.solution.yaml">sign solution</a>.</p>
+<!-- reading:checks -->
           <p>Catalogue <output data-check="catalogue">unknown here</output>.
             Build <output data-check="build">unknown here</output>.
             <a href="../../tests/orbit_trace.lean">Lean types, steps and axioms</a>
@@ -355,6 +380,7 @@
             <a href="../evidence/orbit-trace.md">Replay guide and scope</a>.
             <a href="../evidence/replays/grp.actions.orbit-trace.sage.json">Sage calculations</a>
             cover only the four counters and sign line. Independent reading and owner acceptance pending.</p>
+<!-- /reading:checks -->
         </div>
       </details>
       <a href="#prediction">Revisit your first idea ↑</a>

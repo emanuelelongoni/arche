@@ -72,6 +72,27 @@ to agree on. Compare a linear map on a direct sum with a continuous map
 on a glued space. The [merge rehearsal](../../commission/rehearsal.md)
 checks the two lessons together and records the limits of the analogy.
 
+## Return to orbit counting · M092
+
+From the repository root run `python3 tools/orbit_reading.py`, then open
+`build/study/orbit-return.html` in the same checkout.
+
+* Start with **the fixing table**. Try counting by point before opening
+  A or B. You can finish with the grid alone. To go further, try the
+  projection and follow the link about joining two bases. Use the return
+  links to resume that line and then your earlier attempt.
+* Start with **a familiar projection**. Look for an action whose trace
+  explains the count. Compare the proofs and inspect A and C together.
+  Change the field, then try the sign line without any counters to follow.
+* For a fresh reading without the optional matrix example, run
+  `python3 tools/orbit_reading.py --without-example` and open
+  `build/study/orbit-return-short.html#projection`.
+
+Rerun the builder after changing any lesson. The open question and attempts
+live in this tab only. Reloading clears them. With JavaScript off, use
+ordinary page links and native disclosures. Browser Find may open an answer.
+The [evidence guide](../evidence/orbit-return.md) includes spoilers.
+
 ## Carry a question between sets and groups · M091
 
 From the repository root run `python3 tools/product_reading.py`, then open

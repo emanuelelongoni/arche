@@ -59,6 +59,36 @@ questions. The mathematical steps keep the hypotheses in the cited proofs.
 | [Practice](../atoms/products/x.grp.products.mixed-readings.solution.yaml) | Use the direct-product law in hint 1 and left division in hint 2. Only commuting the middle factors needs the abelian assumption on A. The conclusion needs the entry criterion backwards and the integer test. | `mix` and `mixedReadings` in OneProbe. The source group is arbitrary. |
 | [Exercise 11](../atoms/products/x.grp.products.direct-product.11.yaml) | Hint 1 asks for two lifts of one request. Hint 2 needs the kernel subgroup and identity preservation. Hint 3 uses integer power maps. The [solution](../atoms/products/x.grp.products.direct-product.11.solution.yaml) uses the trivial-kernel criterion, uniqueness on the subgroup and existence at ℤ. | [DirectProduct](../../lean/Arche/Lessons/Products/DirectProduct.lean), `directExerciseProductMapByKernelAndIntegers`, from `first`, `second`, `same`, `trivialKernel` to the lifted generator. The [comparison](../atoms/products/grp.products.cyclic-probe.comparison.yaml) keeps the inverse construction out of this task. |
 
+## Exercise 11 after the matched reading
+
+At `a1044ad4` the M099 reading found that the entry listed homomorphisms
+and coordinatewise multiplication while the solution also relied on two
+kernel facts and integer powers. Opening `#groups` skipped even that list.
+This was an omission in the explanation of the prerequisites. The exercise,
+its constraints and the two proofs are unchanged.
+
+For the next independent reading, compare direct `#groups` entry with arrival
+after studying the integer test. Also try *Start with groups* from the menu
+and the [standalone exercise](../study/one-probe.html#exercise-11). Each reader
+now gets the same local orientation. Try the entire challenge before using
+the reminders. Record each reminder separately as help. Seeing the integer
+argument earlier may already have supplied the idea for surjectivity.
+
+* For the first reminder, the [kernel subgroup fact](../atoms/homomorphisms/grp.homs.kernel-image-subgroups.yaml)
+  permits N as a source. The [injectivity criterion](../atoms/homomorphisms/grp.homs.injective-iff-trivial-kernel.yaml)
+  is applied only after proving N trivial. In [Homomorphisms](../../lean/Arche/Lessons/Homomorphisms/Homomorphisms.lean)
+  inspect `kernelBySubgroupTest`, `kernelBySubgroupTestAgrees` and
+  `homInjectiveIffTrivialKernelByCollision`. The exercise certificate itself
+  uses the subgroup `θ.ker` and the implication `θ.ker_eq_bot_iff.mp`.
+* The second reminder quotes [integer powers](../atoms/foundations/grp.foundations.laws-of-exponents.yaml).
+  See [FirstConsequences](../../lean/Arche/Lessons/Foundations/FirstConsequences.lean)
+  for `addExponents`. The two requests in DirectProduct use `exponentHom`
+  with `zpow_zero` and `zpow_add`, then `zpow_one` at the generator.
+  The solution spells out the multiplication law even with both reminders closed.
+
+This is the writer's account of the repair. M099 owns the second reading
+on the revised text and the comparison of the two histories.
+
 ## A third proposal
 
 The new [statement](../atoms/products/grp.products.lattice-probe.yaml) and

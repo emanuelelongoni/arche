@@ -52,15 +52,31 @@ test('the fixing table opens both grid proofs with no linear prerequisites', asy
   await fits(page)
 })
 
-test('from a known projection the theorem stands alone, even without the matrix example', async t => {
+async function checkProjectionQuestion(page) {
+  const question = await page.getByRole('article').innerText()
+  assert.match(question, /finite group.*finite set.*projection.*P².*P/is)
+  assert.doesNotMatch(question, /projection you know|prove (?:this|it) again|projects onto the (?:common )?fixed/i)
+  assert.match(question, /average.*fixed vectors.*every move/is)
+  await absent(page, 'orbit sums')
+  await absent(page, 'reciprocal')
+}
+
+test('a reader who starts from the table can try averaging before opening any proof', async t => {
+  const page = await open(t)
+  await follow(page, /start.*fixing table/i)
+  await follow(page, /try a projection/i)
+  await checkProjectionQuestion(page)
+  await box(page, /projection argument/i).fill('Does a second average change anything?')
+  await page.getByText(/proof C .*projection/i).press('Enter')
+  assert.match(await read(page), /left multiplication.*image is exactly.*P² = P/is)
+})
+
+test('the projection question stands alone, even without the matrix example', async t => {
   const page = await open(t, '#projection', { omit: true })
   const theorem = page.getByRole('link', { name: /orbit.counting formula/i })
   assert.match(await theorem.getAttribute('href'), /grp.actions.orbit-counting.yaml$/)
-  assert.match(await read(page), /finite group.*finite set.*projection.*P².*P/is)
-  assert.match(await read(page), /average.*fixed vectors/is)
+  await checkProjectionQuestion(page)
   assert.doesNotMatch(await read(page), /orbit.stabiliser|counter|example|previous|proof A/i)
-  await absent(page, 'orbit sums')
-  await absent(page, 'reciprocal')
   await box(page, /projection argument/i).fill('Which dimension would tell me the number of orbits?')
   await page.getByText(/first hint/i).press('Enter')
   await absent(page, 'orbit sums')

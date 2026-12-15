@@ -1,0 +1,42 @@
+id: grp.actions.action-as-functor.proof-read-arrows
+kind: proof
+cluster: actions
+status: draft
+proves: grp.actions.action-as-functor
+body: |-
+  **Idea.** Follow one point x through a labelled loop. We can check the laws
+  on points without comparing two large sets of functions.
+
+  **Read a loop.** For any k in G the rule for F gives F(k)(x) = k·x.
+  This is precisely ρ(k)(x) by the definition of the permutation representation.
+  In particular this holds for k = g.
+
+  **Stay put.** The identity loop has label e. Thus F(id★)(x) = e·x = x
+  by the identity law.
+
+  **Follow two loops.** The arrow h ≫ g has label gh. Reading it once gives
+  F(h ≫ g)(x) = (gh)·x. The left action law gives g·(h·x), which is
+  ρ(g)(ρ(h)(x)). Here x was arbitrary.
+source:
+  path: library/study/two-point-action.html
+references: []
+requires:
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Reading a loop uses the formula ρ(k)(x) = k·x.
+- atom: grp.actions.action
+  capability: apply
+  reason: The second and third steps use the identity and product laws respectively.
+steps:
+- id: read
+  output: For every k the loop acts on x by ρ(k).
+- id: identity
+  after: [read]
+  output: The label e fixes x.
+- id: compose
+  after: [read]
+  output: The label gh acts first by ρ(h) and then by ρ(g).
+lean:
+  declaration: Arche.TwoPointAction.translation
+  path: lean/Arche/Lessons/Actions/TwoPointAction.lean
+  scope: Pointwise translation, identity and ordered composition for any left group action.

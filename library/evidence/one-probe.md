@@ -127,9 +127,9 @@ abelian categories.
 Return `S.p116-119.q01` to [M017](https://github.com/emanuelelongoni/arche/issues/180)
 for the remaining §12.1 discussion and §12.2 examples. Hand
 `M091/M084.q01/product-test/return` to [#263](https://github.com/emanuelelongoni/arche/issues/263).
-The current link keeps two pages open. Assembling both starts around
-a resumable open question, transferring the precise notation and
-qualifying repeated work remain there. Independent mathematics and
+The standalone link keeps two pages open. The
+[assembled reading](product-return.md) keeps both starts, attempts and
+the open question in one tab. It carries no history across reloads. Independent mathematics and
 assembled reading reviews on the proposed revision, and owner acceptance,
 are separate outstanding judgements. These are draft records only.
 

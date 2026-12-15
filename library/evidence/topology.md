@@ -52,8 +52,9 @@ is unnecessary there. No claim concerns arbitrary diagram shapes.
 
 | Draft and step | Declaration and scope |
 | --- | --- |
-| [Lamp trial](../atoms/top-limits/top.limits.lamps.yaml) | `lampTopology` checks the discrete topology and both inclusions. `lampExtension` assigns both values and compares by cases. `brokenLamp` keeps the inclusions and two requests continuous but rules out every continuous extension by the inverse image of {on}. |
-| [Pullback trial](../atoms/top-limits/top.limits.pullback.finest.witness.yaml) | `Fog` is the indiscrete two-point type. `recordTopology` uses coarseness with the indiscrete competitor. `pairRecord` specialises pairing to arbitrary readings. `brokenRecord` checks both discrete-source projections and the compatible request, then the open singleton of (0, ★). `pullNotFinest` shows the false inclusion would preserve that record. |
+| [Lamp trial](../atoms/top-limits/top.limits.lamps.yaml) | `pointPreimage` splits into empty and whole by testing the sole point. `pointMap` and `pointInclusions` apply this to every target topology. `lampTopology` specialises to the discrete case. `lampExtension` assigns both values and compares by cases. `brokenLamp` keeps the inclusions and two requests continuous but rules out every continuous extension by the inverse image of {on}. |
+| [Elementary record](../atoms/top-limits/top.limits.records.proof.yaml) | `Fog` is the indiscrete pair. `recordLegs` checks both projections for arbitrary source topology using the indiscrete and one-point targets. `brokenRecord` tests the unchanged reading with the open singleton of (0, ★). `elementaryRecord` constructs (a(w), ★) directly, applies `continuous_top` to the explicitly indiscrete candidate and checks both coordinates for uniqueness. The import rejects direct use of the later tests in this proof. |
+| [Later comparison](../atoms/top-limits/top.limits.pullback.finest.witness.yaml) | Once the general tests are available, `recordTopology` identifies the subspace topology via coarseness. `pairRecord` specialises the general pairing theorem to arbitrary readings. `pullNotFinest` shows the false inclusion would preserve the record. |
 | [Pullback](../atoms/top-limits/top.limits.pullback.yaml) and [test](../atoms/top-limits/top.limits.pullback.test.proof.yaml) | `Pull` is the subtype of matching pairs. `pullLegs` restricts both projections, `pullSquare` records equality pointwise. `pullTest` composes outwards, then quotes `continuous_prodMk` and `continuous_induced_rng` in the reverse implication. |
 | [Pair](../atoms/top-limits/top.limits.pullback.factor.proof.yaml) and [compare](../atoms/top-limits/top.limits.pullback.coarsest.proof.yaml) | `pullLift` uses agreement at each input, the test and coordinate equality. `coarsest` applies that test to the identity from a competitor and uses `continuous_id_iff_le`. |
 | [Pushout](../atoms/top-limits/top.limits.pushout.yaml) and [test](../atoms/top-limits/top.limits.pushout.test.proof.yaml) | `Seam` lists generating identifications on the tagged sum. `Push` is its `Quot`. `pushLegs` composes both inclusions with the quotient map. `pushSquare` uses `Quot.sound`. `pushTest` composes, then quotes `continuous_sum_dom` and `continuous_coinduced_dom`. |
@@ -82,6 +83,7 @@ Use [the preview setup](../study/README.md) for Playwright. From the root run
 NODE_PATH="$PWD/build/study/node_modules" node --test tests/topology.test.cjs
 python3 tools/source.py B.p079-082.pullback
 python3 tools/source.py top.limits.pushout.finest
+python3 tools/work.py coverage --edition B --passage B.p083-086
 python3 tools/work.py coverage --edition B --passage B.p079-082 --unit B.p079-082 --part B.p079-082.squares/gluing
 python3 tools/validate_atoms.py --report
 python3 tools/validate.py

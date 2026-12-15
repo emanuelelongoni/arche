@@ -168,3 +168,54 @@ end
 #print axioms Arche.TopologyTests.pullTest
 #print axioms Arche.TopologyTests.pushSquare
 #print axioms Arche.TopologyTests.pushTest
+
+-- The elementary trial explicitly chooses the indiscrete candidate.
+-- No subspace or product test is available to this argument.
+example (a : W → Fog) (b : W → Unit) :
+    ∃! u : W → Pull readStar id, Continuous[‹TopologicalSpace W›, ⊤] u ∧
+      px readStar id ∘ u = a ∧ py readStar id ∘ u = b :=
+  elementaryRecord a b
+
+open Lean in
+run_cmd do
+  let .thmInfo info ← getConstInfo ``elementaryRecord | throwError "expected a theorem"
+  let uses := info.value.getUsedConstants
+  unless uses.contains ``continuous_top do
+    throwError "the chosen target is indiscrete"
+  for deferred in [``pairRecord, ``pullLift, ``pullTest, ``recordTopology, ``coarsest] do
+    if uses.contains deferred then throwError "trial depends on {deferred}"
+
+#print axioms Arche.TopologyTests.elementaryRecord
+
+example (t : TopologicalSpace (Pull readStar id)) :
+    Continuous[t, ⊤] (px readStar id) ∧ Continuous[t, ⊥] (py readStar id) :=
+  recordLegs t
+
+open Lean in
+run_cmd do
+  let .thmInfo info ← getConstInfo ``brokenRecord | throwError "expected a theorem"
+  unless info.value.getUsedConstants.contains ``recordLegs do
+    throwError "check both projections independently of the source topology"
+
+#print axioms Arche.TopologyTests.recordLegs
+
+example (u : Unit → W) (V : Set W) :
+    u ⁻¹' V = ∅ ∨ u ⁻¹' V = Set.univ :=
+  pointPreimage u V
+
+example (t : TopologicalSpace (Unit ⊕ Unit)) :
+    Continuous[⊥, t] (@Sum.inl Unit Unit) ∧ Continuous[⊥, t] (@Sum.inr Unit Unit) :=
+  pointInclusions t
+
+open Lean in
+run_cmd do
+  for (proof, step) in [(``pointMap, ``pointPreimage), (``pointInclusions, ``pointMap),
+      (``brokenLamp, ``pointInclusions), (``brokenLamp, ``pointMap),
+      (``lampTopology, ``pointInclusions)] do
+    let .thmInfo info ← getConstInfo proof | throwError "expected a theorem"
+    unless info.value.getUsedConstants.contains step do
+      throwError "{proof} must use {step}"
+
+#print axioms Arche.TopologyTests.pointPreimage
+#print axioms Arche.TopologyTests.pointMap
+#print axioms Arche.TopologyTests.pointInclusions

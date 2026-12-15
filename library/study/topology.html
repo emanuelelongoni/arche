@@ -128,9 +128,10 @@
         necessarily agree in the common ★.</p>
       <p><b>Test the record.</b> At input i the coordinates force (i, ★).
         If P is discrete, {(0, ★)} is open but its inverse image {0} in I
-        is not. With P indiscrete even this obstruction disappears. Any pair
-        of readings gives a unique record at each input, and every map into
-        this P is continuous.</p>
+        is not. With P indiscrete even this obstruction disappears. For arbitrary readings a and b, send w to (a(w), ★).
+        Its second reading must equal b(w), the only possible point.
+        Every map into this P is continuous. Any rival agrees in both
+        coordinates at each input, so it is the same map.</p>
       <p>If you checked only the two fixed arrows in each problem, you had
         good reasons for accepting both proposals. The objection came from
         a third arrow, the one the job <em>promised</em> to produce.</p>
@@ -313,10 +314,15 @@
         boundary supplies the agreement condition. Try tracing the same
         roles in <a href="#glue">the gluing exercise</a>.</p>
       <p><a href="../sources/B.p079-082.squares.json">Source map</a> ·
+        <a href="../atoms/top-limits/top.limits.lamps.yaml">Lamp trial</a> ·
+        <a href="../atoms/top-limits/top.limits.records.proof.yaml">Elementary record proof</a> ·
         <a href="../atoms/top-limits/top.limits.pullback.test.proof.yaml">Pullback proof</a> ·
         <a href="../atoms/top-limits/top.limits.pushout.test.proof.yaml">Pushout proof</a> ·
         <a href="../atoms/top-limits/x.top.limits.gluing.solution.yaml">Gluing solution</a></p>
-      <p>Inspect <code>pullTest</code>, <code>pushTest</code> and the two
+      <p>The point argument is <code>pointPreimage</code> and
+        <code>pointInclusions</code>. For the record trial see
+        <code>recordLegs</code>, <code>brokenRecord</code> and
+        <code>elementaryRecord</code>. For the later argument inspect <code>pullTest</code>, <code>pushTest</code> and the two
         identity arguments in the
         <a href="../../lean/Arche/Lessons/TopologyTests.lean">Lean source</a>.
         The <a href="../../tests/topology.lean">import tests</a> reject the

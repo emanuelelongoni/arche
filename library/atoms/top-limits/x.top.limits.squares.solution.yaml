@@ -19,6 +19,9 @@ requires:
 - atom: top.limits.lamps
   capability: apply
   reason: Use the explicit failed lamp and unique extension.
+- atom: top.limits.records.proof
+  capability: apply
+  reason: Use the indiscrete topology directly before the general product and subspace argument.
 - atom: top.limits.pullback.finest.witness
   capability: apply
   reason: Use the unchanged reading to reject the discrete record.
@@ -35,8 +38,7 @@ requires:
   capability: apply
   reason: Test the identity from the quotient.
 lean:
-  declaration: Arche.TopologyTests.pairRecord
+  declaration: Arche.TopologyTests.elementaryRecord
   path: lean/Arche/Lessons/TopologyTests.lean
-  scope: Positive record for arbitrary readings. Other steps reuse the six listed arguments and their
-    linked declarations.
+  scope: Elementary construction for arbitrary readings. The remaining arguments use their own linked declarations.
 solves: x.top.limits.squares

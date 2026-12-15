@@ -131,6 +131,8 @@ test('source notes preserve the two local discrepancies and link the actual proo
       assert.ok(printed.includes('atom: top.limits.quoted-' + rule))
     }
   }
+  assert.match(sources['top.limits.records.proof.yaml'], /declaration: Arche\.TopologyTests\.elementaryRecord/)
+  assert.doesNotMatch(sources['top.limits.records.proof.yaml'], /atom: top\.limits\.pullback/)
   const record = JSON.parse(sources['B.p079-082.squares.json'])
   assert.deepEqual(record.occurrences['B.p079-082.pullback'].pdf, [81, 81])
   assert.deepEqual(record.occurrences['B.p083-086.pushout'].pdf, [83, 83])

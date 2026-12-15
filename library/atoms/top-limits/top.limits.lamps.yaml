@@ -4,9 +4,11 @@ cluster: top-limits
 status: draft
 body: |-
   Take a left and right point. Both inclusions into their disjoint union are
-  continuous. Give each point the value requested of its own copy. This yields a
-  continuous function into any space because the union is discrete, and gives
-  the only possible function. If instead the union is indiscrete both inclusions
+  continuous for any target topology because an inverse image in one point
+  can only be empty or everything. Give each point the value requested of
+  its own copy. With the discrete topology on the union this gives a
+  continuous extension to any target, and both values are forced.
+  If instead the union is indiscrete both inclusions
   still work. Request on at left and off at right in a discrete pair. Each
   request is continuous but the inverse image of {on} would be the left
   singleton, so no continuous extension exists.
@@ -20,7 +22,10 @@ requires:
   capability: apply
   reason: Prescribe each value and test whether a continuous extension exists.
 steps:
+- id: point
+  output: Every inverse image in a point is empty or everything.
 - id: assign
+  after: [point]
   output: Give each point its requested value.
 - id: unique
   output: No values remain to change.
@@ -33,5 +38,5 @@ steps:
 lean:
   declaration: Arche.TopologyTests.brokenLamp
   path: lean/Arche/Lessons/TopologyTests.lean
-  scope: Both continuous inclusions and requests, no extension from the indiscrete candidate. See
-    lampTopology and lampExtension for the discrete answer.
+  scope: pointPreimage, pointMap and pointInclusions give both legs and requests. The indiscrete
+    candidate fails. See lampTopology and lampExtension for the discrete answer.

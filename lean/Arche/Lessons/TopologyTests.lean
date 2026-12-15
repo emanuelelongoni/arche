@@ -122,6 +122,32 @@ theorem cannotSeparate {A B : Type*} [t : TopologicalSpace B] (u : A → B) (a b
     exact ha
   · exact no (show b ∈ u ⁻¹' V from all.symm ▸ Set.mem_univ _)
 
+theorem pointPreimage (u : Unit → W) (V : Set W) :
+    u ⁻¹' V = ∅ ∨ u ⁻¹' V = Set.univ := by
+  by_cases h : u () ∈ V
+  · right
+    ext x
+    cases x
+    simp [h]
+  · left
+    ext x
+    cases x
+    simp [h]
+
+theorem pointMap (t : TopologicalSpace W) (u : Unit → W) :
+    Continuous[⊥, t] u := by
+  apply continuous_def.mpr
+  intro V _
+  rcases pointPreimage u V with empty | full
+  · rw [empty]
+    exact isOpen_empty
+  · rw [full]
+    exact isOpen_univ
+
+theorem pointInclusions (t : TopologicalSpace (Unit ⊕ Unit)) :
+    Continuous[⊥, t] (@Sum.inl Unit Unit) ∧ Continuous[⊥, t] (@Sum.inr Unit Unit) :=
+  ⟨pointMap t _, pointMap t _⟩
+
 theorem lampExtension [TopologicalSpace W] (a b : Unit → W) :
     ∃! v : Unit ⊕ Unit → W, Continuous v ∧ v ∘ Sum.inl = a ∧ v ∘ Sum.inr = b := by
   refine ⟨Sum.elim a b, ⟨continuous_of_discreteTopology, rfl, rfl⟩, ?_⟩
@@ -136,7 +162,7 @@ theorem brokenLamp :
     Continuous (fun _ : Unit ↦ true) ∧ Continuous (fun _ : Unit ↦ false) ∧
     ¬ ∃ v : Unit ⊕ Unit → Bool, Continuous[⊤, ⊥] v ∧
       v ∘ Sum.inl = (fun _ ↦ true) ∧ v ∘ Sum.inr = (fun _ ↦ false) := by
-  refine ⟨continuous_bot, continuous_bot, continuous_const, continuous_const, ?_⟩
+  refine ⟨(pointInclusions ⊤).1, (pointInclusions ⊤).2, pointMap _ _, pointMap _ _, ?_⟩
   rintro ⟨v, hv, hl, hr⟩
   have yes : v (.inl ()) = true := congrFun hl ()
   have off : v (.inr ()) = false := congrFun hr ()
@@ -146,9 +172,25 @@ inductive Fog | zero | one
 instance : TopologicalSpace Fog := ⊤
 def readStar (_ : Fog) : Unit := ()
 
+/-- The projections land in the indiscrete pair and a singleton respectively. -/
+theorem recordLegs (t : TopologicalSpace (Pull readStar id)) :
+    Continuous[t, ⊤] (px readStar id) ∧ Continuous[t, ⊥] (py readStar id) :=
+  ⟨continuous_top, @continuous_const _ _ t ⊥ ()⟩
+
+/-- Choose the indiscrete target directly, before any general topology tests. -/
+theorem elementaryRecord [t : TopologicalSpace W] (a : W → Fog) (b : W → Unit) :
+    ∃! u : W → Pull readStar id, Continuous[t, ⊤] u ∧
+      px readStar id ∘ u = a ∧ py readStar id ∘ u = b := by
+  let record : W → Pull readStar id := fun w ↦ ⟨(a w, ()), rfl⟩
+  have star : py readStar id ∘ record = b := funext fun _ ↦ Subsingleton.elim _ _
+  refine ⟨record, ⟨continuous_top, rfl, star⟩, ?_⟩
+  rintro rival ⟨_, hx, hy⟩
+  exact funext fun w ↦ Subtype.ext (Prod.ext (congrFun hx w) (congrFun (hy.trans star.symm) w))
+
+/-- Later, compare this choice with the matching-pair subspace. -/
 theorem recordTopology : (inferInstance : TopologicalSpace (Pull readStar id)) = ⊤ := by
   apply top_unique
-  exact coarsest readStar id ⊤ continuous_top (@continuous_const _ _ ⊤ ⊥ ())
+  exact coarsest readStar id ⊤ (recordLegs ⊤).1 (recordLegs ⊤).2
 
 theorem brokenRecord :
     Continuous readStar ∧ Continuous (@id Unit) ∧
@@ -156,7 +198,7 @@ theorem brokenRecord :
     Continuous (@id Fog) ∧ Continuous readStar ∧ readStar ∘ id = id ∘ readStar ∧
     ¬ ∃ u : Fog → Pull readStar id, Continuous[⊤, ⊥] u ∧
       px readStar id ∘ u = id ∧ py readStar id ∘ u = readStar := by
-  refine ⟨continuous_const, continuous_id, continuous_bot, continuous_bot,
+  refine ⟨continuous_const, continuous_id, (recordLegs ⊥).1, (recordLegs ⊥).2,
     continuous_id, continuous_const, rfl, ?_⟩
   rintro ⟨u, hu, hx, _⟩
   let z : Pull readStar id := ⟨(.zero, ()), rfl⟩
@@ -230,7 +272,7 @@ end Gluing
 
 theorem lampTopology : (inferInstance : TopologicalSpace (Unit ⊕ Unit)) = ⊥ ∧
     Continuous (@Sum.inl Unit Unit) ∧ Continuous (@Sum.inr Unit Unit) :=
-  ⟨DiscreteTopology.eq_bot, continuous_inl, continuous_inr⟩
+  ⟨DiscreteTopology.eq_bot, pointInclusions _⟩
 
 theorem pairRecord [TopologicalSpace W] (a : W → Fog) (b : W → Unit) :
     ∃! u : W → Pull readStar id, Continuous u ∧ px readStar id ∘ u = a ∧

@@ -1,0 +1,50 @@
+id: cat.exponentials.trips.proof
+kind: proof
+cluster: cat-exponentials
+status: draft
+body: |-
+  **Idea.** Check one entry at a time. Recovering a family requires two
+  uses of equality on inputs.
+
+  **Chart.** Start at any (a,b). The long route gives
+  U(K(f))(a,b) = ev(K(f)(a),b) = K(f)(a)(b) = f(a,b).
+  Equality on pairs gives U(K(f)) = f.
+
+  **Card.** Hold a fixed. For every b,
+  K(U(g))(a)(b) = U(g)(a,b) = g(a)(b). Hence K(U(g))(a) = g(a).
+
+  **Family.** Since this holds at every a, K(U(g)) = g. Taking g to be
+  the identity on Cᴮ gives K(ev) = id.
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: trips.proof
+references:
+- arche.cards.reader
+requires:
+- atom: cat.exponentials.cards
+  capability: apply
+  reason: Substitute the two rules in the order dictated by each starting point.
+- atom: cat.exponentials.identity
+  capability: apply
+  reason: Read the long route as applying ev and take g = id at the end.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compare charts on pairs and families by comparing whole cards, then names.
+proves: cat.exponentials.trips
+steps:
+- id: chart
+  output: The two paths agree on every pair.
+- id: card
+  output: At fixed a the two cards agree on every b.
+- id: family
+  output: Equality at each name recovers the family.
+  after:
+  - card
+- id: identity
+  output: The identity family gives K(ev) = id.
+  after:
+  - family
+lean:
+  declaration: Arche.Evaluation.trips
+  path: lean/Arche/Lessons/Category/Evaluation.lean
+  scope: Both inverse equations and K(ev) = id via chartTrip, familyTrip and identityTrip.

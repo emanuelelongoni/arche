@@ -1,0 +1,26 @@
+id: x.cat.exponentials.challenge
+kind: problem
+cluster: cat-exponentials
+status: draft
+body: |-
+  At rehearsal make Blue’s card. What does it do on the first beat?
+  Can the lamp also read the visitor’s card? Then take arbitrary sets A
+  of names, B of beats and C of signals. Given a family g : A → Cᴮ,
+  make a chart on A × B. Take the family naming each card by itself to
+  find one reader. Can you rebuild any chart with it? Can two different
+  families give the same chart? Check both ways of coming back.
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: challenge
+references:
+- arche.cards.challenge
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: A family returns a function for each input.
+relations:
+- relation: uses
+  target: cat.exponentials.lamps
+  reason: Only the optional rehearsal asks for the two rows and visitor.
+details:
+  short: Omit the rehearsal and its two concrete questions. Start with g.

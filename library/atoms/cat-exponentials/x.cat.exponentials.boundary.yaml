@@ -1,0 +1,28 @@
+id: x.cat.exponentials.boundary
+kind: problem
+cluster: cat-exponentials
+status: draft
+body: |-
+  Use ordinary sets with all functions between the allowed objects.
+
+  1. With B and C both empty, how many cards, charts and families are
+  there for a given A? Change B to a singleton, keeping C empty.
+  How many cards now?
+  2. In FinSet use only finite sets. Does the ordinary reader pass
+  the test for every B and C? Check sizes and uniqueness.
+  3. In Count use only at most countable sets. For B = ℕ and
+  C = {off,on}, could any allowed D and r : D × B → C pass the test?
+  You may use finite products of finite sets, countability of binary
+  products and listings of nonempty countable sets.
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: boundary
+references:
+- arche.cards.boundary
+requires:
+- atom: cat.exponentials.test
+  capability: read
+  reason: The third part quantifies over allowed sources and arbitrary readers.
+- atom: cat.products.arrows
+  capability: read
+  reason: In part 1 count functions with a specified source and target.

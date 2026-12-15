@@ -1,0 +1,20 @@
+id: cat.exponentials.set
+kind: statement
+cluster: cat-exponentials
+status: draft
+body: |-
+  Take arbitrary sets A, B and C. The ordinary card set Cᴮ with
+  ev(h,b) = h(b) passes the exponential test. For every f : A × B → C,
+  exactly one g : A → Cᴮ satisfies ev(g(a),b) = f(a,b) on every pair.
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: set
+references:
+- S.p164-167.set
+requires:
+- atom: cat.exponentials.test
+  capability: read
+  reason: Apply the all-source test in sets.
+- atom: cat.exponentials.identity
+  capability: read
+  reason: Specify the proposed reader on a pair.

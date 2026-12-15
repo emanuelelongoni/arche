@@ -1,0 +1,25 @@
+id: cat.exponentials.silent
+kind: example
+cluster: cat-exponentials
+status: draft
+body: |-
+  Fix any A and take B = C = ∅. There is one empty card. It exists
+  with no entries, and any rival agrees since it has no input at
+  which to differ. For the same reason there is one chart, since A × ∅
+  has no pair. Give every name the sole card. Any rival family agrees
+  at each name, even if there are none. With B a singleton and C still
+  empty there is no card, since its value on the sole beat would be
+  an element of ∅.
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: silent
+references:
+- arche.cards.tests
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Build the functions with empty domain and compare candidates at every input.
+lean:
+  declaration: Arche.Evaluation.silent
+  path: lean/Arche/Lessons/Category/Evaluation.lean
+  scope: Unique empty card, chart and family at arbitrary A. No card for one beat without signals.

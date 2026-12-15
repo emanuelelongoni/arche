@@ -1,0 +1,43 @@
+id: x.cat.exponentials.log.solution
+kind: solution
+cluster: cat-exponentials
+status: draft
+body: |-
+  **Idea.** Identify the setting by its job before deciding the input order.
+  The parameter z selects the calibration. Exchange (x,z) for (z,x)
+  to record L(x,z) = U(g)(z,x) = g(z)(x). Exchange the pair back to
+  get F(z,x) = L(x,z). The recovered row at z agrees with g(z) at
+  each x, so K(F) = g by the family trip.
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: log.solution
+references:
+- arche.cards.logbook
+requires:
+- atom: cat.exponentials.cards
+  capability: apply
+  reason: The recorder must place the setting first when applying U.
+- atom: cat.exponentials.trips
+  capability: apply
+  reason: After undoing the swap, taking rows restores the original family.
+solves: x.cat.exponentials.log
+relations:
+- relation: illuminates
+  target: top.limits.continuity
+  reason: A return to spaces asks for continuity of the reader on a product. No such claim follows from
+    the set calculation here.
+steps:
+- id: swap
+  output: The second logged component selects the calibration.
+- id: restore
+  output: Exchanging the components again restores U(g).
+  after:
+  - swap
+- id: recover
+  output: The family trip gives g.
+  after:
+  - restore
+lean:
+  declaration: Arche.Evaluation.logbook
+  path: lean/Arche/Lessons/Category/Evaluation.lean
+  scope: The rule on point-first pairs and the recovered family in arbitrary sets. No topology assumed.

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What goes on the card? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<style>
+  table { width: 100%; border-collapse: collapse; margin-block: 1.5rem }
+  th, td { padding: .6rem .4rem; border-bottom: 1px solid var(--line); text-align: left }
+  td { font: 1.12rem Georgia, serif }
+  tbody tr:nth-child(even) { background: #e6f3eb }
+  .equation { color: var(--green); margin-block: 1.2rem; text-align: center }
+</style>
+<header><strong>Archē</strong> Sets · Functions</header>
+<main>
+<div class="meta">Smith 18–19 <span>Draft</span></div>
+<h1>What goes on the card?</h1>
+<p class="lead">Two lamps are meant to flash in time to the music.
+At rehearsal you have a chart. On stage you can put one card in each
+lamp. Each lamp hears the beat, but it has no idea which lamp it is.</p>
+
+<fieldset>
+<legend>Choose a start</legend>
+<label><input name="start" type="radio" value="learn" checked> Try the rehearsal</label>
+<label><input name="start" type="radio" value="known"> I know function notation</label>
+</fieldset>
+<div class="guided">
+<table>
+<caption>Rehearsal chart</caption>
+<thead><tr><th scope="col">Lamp</th><th scope="col">First beat</th><th scope="col">Second beat</th></tr></thead>
+<tbody>
+<tr><th scope="row">Amber</th><td>on</td><td>on</td></tr>
+<tr><th scope="row">Blue</th><td>off</td><td>on</td></tr>
+</tbody>
+</table>
+<p>Make Blue’s card. What does it do on the first beat? Now a visitor
+hands you a card marked “on, off”. Can the very same lamp follow it even
+though it never appeared in the chart?</p>
+<p>A function gives one answer for every input. Two functions between
+the same sets are equal if they agree at every input. An arrow
+B → C means a function from B to C. Here B is the set of beats,
+C is {off, on} and a card is a function B → C.</p>
+</div>
+
+<h2 id="family">The challenge</h2>
+<p>Take any sets A of names, B of beats and C of possible signals.
+Write E = C<sup>B</sup> for the set of <em>all</em> functions B → C.
+A family g : A → E gives one card g(a) to each name a.
+A chart f : A × B → C takes an ordered pair (a, b) to a signal.
+The row at a records f(a, b) for every b.</p>
+<p>How can you perform a family as a chart? Now let the names be
+the cards themselves and hand each card to itself. What rule for
+a lamp have you just discovered? Can you rebuild <em>any</em> chart
+with that one rule, and could two different families give the same chart?
+Test both ways of starting and coming back.</p>
+<label for="rule">Your own rule and the two checks</label>
+<textarea id="rule" rows="3" autocomplete="off"></textarea>
+<p class="note">Keep this tab open. Notes last until reload. No grading or
+upload. Readiness is unassessed.</p>
+
+<details><summary>Hint 1 · What belongs on a card?</summary><div>
+<p>Pick a row. You’ve already chosen the name, so what should the
+reader still be free to vary? Keep the order of the beats.</p>
+</div></details>
+<details><summary>Hint 2 · Try the identity</summary><div>
+<p>Write one instruction for the pair (a, b), using g(a).
+Now take A = E and g = id, the function with id(h) = h for every card h.
+What remains of that instruction on (h, b)?</p>
+</div></details>
+<details class="solution"><summary>Compare your rule and both checks</summary><div>
+<div class="guided">
+<p>Blue’s card says “off, on”. At the first beat the lamp stays dark.
+Taking the first <em>row</em> and second <em>column</em> instead
+would give Amber’s second signal, on. With the visitor’s card
+the lamp lights on the first beat and goes dark on the second.
+Both rows on our chart end in on, so neither can be the visitor’s card. The lamp can read the card
+without having seen the chart.</p>
+</div>
+
+<h3>Give the name its job</h3>
+<p>Fix the parameter a. It chooses the card g(a). The beat is the variable
+still free to change. To see the signal <em>at</em> b, feed b to that card.
+Making one chart out of the family is called <strong>uncurrying</strong>.</p>
+<p class="equation">U(g)(a, b) = g(a)(b).</p>
+<p>Let each card name itself. The choice of card now does nothing.
+What remains is exactly the rule built into the lamp,
+<strong>evaluation</strong>.</p>
+<p class="equation">ev = U(id) &nbsp; with &nbsp; ev(h, b) = h(b).</p>
+<p>Its input is a single pair in E × B. For fixed B and C we can keep
+this same reader, whatever set A supplies the names.</p>
+
+<h3>Make the cards</h3>
+<p>Start instead with f. Hold a still and copy everything its row
+says, one b at a time. This gives a function from B to C for each a.
+We call the resulting family K(f) : A → E the <strong>curry</strong>
+or <strong>transpose</strong> of f.</p>
+<p class="equation">K(f)(a) is the function b ↦ f(a, b).</p>
+<svg viewBox="0 0 310 162" role="img" aria-label="From A × B go down by K(f) × id to E × B and across by ev to C. The direct arrow f gives the same signal.">
+  <text x="54" y="23">A × B</text><text x="54" y="154">E × B</text>
+  <text x="284" y="90">C</text>
+  <path d="M54 33 V128 m-5 -9 5 9 5 -9"/>
+  <text x="124" y="89">K(f) × id</text>
+  <path d="M94 20 L264 76 m-10 2 10 -2 -7 -8"/>
+  <text x="188" y="35">f</text>
+  <path d="M94 146 L264 90 m-10 -2 10 2 -7 8"/>
+  <text x="188" y="139">ev</text>
+</svg>
+<p>The downward arrow changes a to K(f)(a) and carries b along
+unchanged. We can now check both trips.</p>
+<p><strong>From a chart.</strong> At any pair (a, b) the long way gives
+ev(K(f)(a), b) = K(f)(a)(b) = f(a, b), exactly the direct signal.
+This checks every entry, so U(K(f)) = f.</p>
+<p><strong>From a family.</strong> Compare the two cards at an arbitrary
+name a. For every b their signals agree, since
+K(U(g))(a)(b) = U(g)(a, b) = g(a)(b).
+Thus the cards agree as functions on B. Now <em>all</em> the cards
+agree, one per name, so K(U(g)) = g. In particular K(ev) = id,
+even when B is empty.</p>
+
+<h3>Why check the second trip?</h3>
+<p>The first trip says we can make the chart. The second catches
+any rival family g that also gives f. Applying K to U(g) = f gives
+g = K(f). That’s the <em>unique</em> family making the triangle agree.</p>
+<p>This is the job of an <strong>exponential</strong> of C by B in sets.
+It consists of an object E and a reader ev : E × B → C.
+For every A and f : A × B → C there must be exactly one g : A → E
+with ev(g(a), b) = f(a, b) for every pair. A different coding can
+try for this job. It has to pass the same test.</p>
+<a href="#rule">Return to your own rule</a>
+</div></details>
+<section id="boundary">
+<div class="meta">Practice · Change the room</div>
+<h2>Which cards are allowed?</h2>
+<p>Keep ordinary pairs and all functions between the allowed sets.
+In <strong>FinSet</strong> use only finite sets. In <strong>Count</strong>
+allow sets with at most countably many elements. That includes the
+empty set and all finite sets. If a countable set is nonempty we can
+list its members starting at 0, with repeats allowed.</p>
+<p>Here's the test in full. Fix allowed B and C. Find an allowed set
+D of codes and a reader r : D × B → C. For <em>every</em> allowed A
+and chart f : A × B → C we need exactly one assignment
+g : A → D such that r(g(a), b) = f(a, b) for every a and b.</p>
+<ol>
+<li><p>First a silent rehearsal. In sets, take B and C both empty.
+How many cards B → C are there? How many charts and families for a
+given A? Now give B one beat but keep C empty. What changes for the cards?</p></li>
+<li><p>Can FinSet always use the ordinary cards and reader? Check
+what has to stay finite as well as what has to be unique.</p></li>
+<li><p>In Count let B be the natural numbers 0, 1, 2, … and let C
+be {off, on}. A technician offers to encode every possible sequence
+of signals. Could <em>any</em> choice of D and r work? Saying the
+full set of cards is too big would leave that question open.</p></li>
+</ol>
+<p class="note">You may use the listing fact above, closure of finite and
+countable sets under binary products, and finiteness of products of
+finitely many finite sets, including the empty product.</p>
+<label for="boundary-note">Your boundary tests</label>
+<textarea id="boundary-note" rows="3" autocomplete="off"></textarea>
+<details><summary>Hint 1 · When B is empty</summary><div>
+<p>How many instructions must you write? Could two supposed cards
+differ on any beat? For the finiteness question, give yourself one
+copy of C for each beat and choose one entry from each copy.</p>
+</div></details>
+<details><summary>Hint 2 · Just one name</summary><div>
+<p>Try a singleton A = {★}. You can still ask for an entire infinite
+sequence. What must a successful reader do with the request to stay
+dark forever?</p>
+</div></details>
+<details><summary>Hint 3 · Challenge the list</summary><div>
+<p>Suppose the codes have been listed. Use beat 0 to defeat code
+number 0 and beat 1 to defeat code number 1. Can you do all of this
+with one request?</p>
+</div></details>
+<details class="solution"><summary>Solve the three boundary tests</summary><div>
+<h3>Silence</h3>
+<p>Write nothing. That gives one empty card. There is no beat where
+a rival could differ, even with no signals available. There is also
+exactly one chart, since A × ∅ has no pair on which to fill in a
+signal. Every name must get the empty card, giving exactly one
+family, including when A is empty. With a single beat and no signals
+there is <em>no</em> card. What could it output at that beat?</p>
+
+<h3>Finitely many choices</h3>
+<p>Make a card by choosing one signal in C for each b in B.
+The set of such choices is a finite product of finite sets, so
+E = C<sup>B</sup> is finite. Thus E × B and A × B are still allowed.
+All functions between these sets are allowed too. Use r(h, b) = h(b).
+Give each name a the row b ↦ f(a, b). Reading it at b recovers
+f(a, b). Doing this for every pair gives back the chart f. Any rival
+must produce this same f. Taking rows again recovers the rival,
+since each of its cards agrees on every beat with the corresponding
+row of f. Thus our family is unique.</p>
+
+<h3>A request the technician can't honour</h3>
+<p><strong>Ask for one sequence.</strong> Both the beats and the
+two signals are allowed in Count. So is A = {★}. Given any sequence
+s, ask for f(★, n) = s(n). Even the existence clause forces a code
+g(★) whose readings agree with s at every n.</p>
+<p><strong>Start the list.</strong> The all-off request alone forces
+D to be nonempty. As D is countable, list every code as
+q(0), q(1), … . Imagine one row for each position in the list,
+one column per beat. Row n, column n contains r(q(n), n).</p>
+<p><strong>Flip the diagonal.</strong> Give the technician this one
+sequence, where flip exchanges on and off.</p>
+<p class="equation">d(n) = flip(r(q(n), n)).</p>
+<p>There's no size restriction on the collection of <em>requests</em>
+we may consider. This one is an ordinary chart on {★} × B, so the
+reader must handle it. Its code occurs at some position k. Thus r(q(k), k) = d(k). On beat k
+we would have</p>
+<p class="equation">d(k) = flip(r(q(k), k)) = flip(d(k)).</p>
+<p>Neither signal equals its opposite. This contradiction rules out
+every countable code set with every possible reader. Existence failed
+before we had to ask about uniqueness.</p>
+<a href="#boundary-note">Return to your boundary tests</a>
+</div></details>
+</section>
+<section id="point-first">
+<div class="meta">Return · A question for topology</div>
+<h2>What if the point arrives first?</h2>
+<p>A sensor has a calibration for each setting z in a set Z.
+Each calibration sends points of X to readings in Y. Write
+g : Z → Y<sup>X</sup> for this family, where Y<sup>X</sup> means
+the set of all functions X → Y.
+The logbook lists the <em>point</em> first, then the setting.
+Give the recorder a single rule on X × Z and recover g from its
+log. Which input must be held still?</p>
+<p class="note">Work with sets. If you also study spaces, mark where
+you would need to prove a reader continuous. For a reminder,
+<a href="topology.html#open-sets" target="_blank" rel="noopener">visit
+inverse images in topology</a> in a new tab. Close it to resume here.</p>
+<label for="order">Your input order and reconstruction</label>
+<textarea id="order" rows="2" autocomplete="off"></textarea>
+<details><summary>Hint 1 · Which input selects a rule?</summary><div>
+<p>Find the input to g before looking at the order in the log.</p>
+</div></details>
+<details><summary>Hint 2 · Turn the pair around</summary><div>
+<p>Make the recorder read (x, z) as (z, x). Undo that exchange
+before you make the cards.</p>
+</div></details>
+<details class="solution"><summary>Check the order</summary><div>
+<p>Hold z still. It's the parameter, even though it came second.
+Turn (x, z) into (z, x). The recorder writes
+L(x, z) = g(z)(x). To recover the family, turn the pair back,
+making a chart F(z, x) = L(x, z). Take its rows.
+The recovered card at z sends each x to g(z)(x),
+so it is g(z). This holds for every z.</p>
+<p>Now imagine working in topology. Keep only the continuous cards
+X → Y, call their set H and choose a topology on it. Use ordinary
+products of spaces. Can we make <em>both</em> steps continuous?
+We want a continuous reader H × X → Y. We also want every continuous
+chart on Z × X to give a continuous family Z → H. These are new tests.
+The calculation above only checks what the readings are.</p>
+<a href="#order">Return to your input order</a>
+</div></details>
+<p>Go back to your first rule. Check it on a family in which
+each card names itself. Keep both round trips in view.</p>
+<a href="#rule">Revisit the family challenge</a>
+</section>
+<details class="evidence"><summary>Sources and evidence · contains solutions</summary><div>
+<p>Smith, <em>Introducing Category Theory</em>, third edition 3.4a,
+§§18.1–18.3 and the diagonal in §19.5. We reverse the discovery
+order and supply a proof for two signals in Count.</p>
+<ul>
+<li><a href="../sources/S.p164-167.cards.json" download>Source map</a> ·
+<a href="../evidence/evaluation.md" download>Proof and replay guide</a></li>
+<li><a href="../atoms/cat-exponentials/cat.exponentials.visitor.yaml" download>Visitor</a> ·
+<a href="../atoms/cat-exponentials/cat.exponentials.identity.yaml" download>Identity</a> ·
+<a href="../atoms/cat-exponentials/cat.exponentials.trips.proof.yaml" download>Inverse proof</a> ·
+<a href="../atoms/cat-exponentials/cat.exponentials.set.proof.yaml" download>Unique family proof</a></li>
+<li><a href="../atoms/cat-exponentials/cat.exponentials.silent.yaml" download>Empty rehearsal</a> ·
+<a href="../atoms/cat-exponentials/cat.exponentials.finite.proof.yaml" download>Finite proof</a> ·
+<a href="../atoms/cat-exponentials/cat.exponentials.count.witness.yaml" download>Count witness</a> ·
+<a href="../atoms/cat-exponentials/x.cat.exponentials.log.solution.yaml" download>Log solution</a></li>
+<li><a href="../../lean/Arche/Lessons/Category/Evaluation.lean" download>Lean source</a> ·
+<a href="../../tests/evaluation.lean" download>Import tests</a> ·
+<a href="../evidence/replays/cat.exponentials.cards.sage.json" download>Finite replay</a></li>
+</ul>
+<p>In <code>Arche.Evaluation</code>, follow <code>chartTrip</code>,
+<code>familyTrip</code> and <code>setReader</code>.
+For Count follow <code>countFailure</code> into <code>noListing</code>.
+The finite check covers only two lamps, two beats and two signals.
+Independent review and owner acceptance remain open.</p>
+<a href="#rule">Revisit your first answer</a>
+</div></details>
+</main>
+</html>

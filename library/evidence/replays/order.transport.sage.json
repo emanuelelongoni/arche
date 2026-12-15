@@ -1,0 +1,21 @@
+{
+  "path": "library/evidence/replays/order.transport.sage.py",
+  "sha256": "2710e2363da42cb5f5da95ff7c58fa78825dc3324448371d236cd2d252f72c7a",
+  "exit": 0,
+  "output_lines": 3,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=\"$PWD/build/dot_sage\" timeout 60 sage -python library/evidence/replays/order.transport.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "order.transport.table",
+    "order.transport.flip",
+    "order.transport.weak.witness"
+  ],
+  "scope": "Two membership bits in a,b order. Check all 16 comparisons and the two middle inputs for both failures. The four-bit outputs append minimum and maximum after complementation. No minimality or general transport claim. No diagnostics.",
+  "output": [
+    "Sage 10.10",
+    "16 ordered pairs agree on divisibility and both reversed comparisons.",
+    "Complement exchanges extrema. Both four-bit rivals are absent."
+  ]
+}

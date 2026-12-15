@@ -1,0 +1,18 @@
+id: x.order.transport.fields
+kind: problem
+cluster: order-transport
+status: draft
+body: In a finite Galois extension E/k and for intermediate fields K and L, express the fixing subgroups
+  of their meet and join in terms of H(K) and H(L).
+source:
+  path: library/sources/F.x5.13.json
+  part: fields
+references:
+- arche.transport.fields
+requires:
+- atom: grp.order.lattice
+  capability: state
+  reason: Read binary joins as least upper bounds and meets as greatest lower bounds.
+- atom: order.transport.field-input
+  capability: state
+  reason: Specify the map on intermediate fields.

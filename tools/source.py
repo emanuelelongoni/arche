@@ -22,6 +22,7 @@ def unique(items):
 def sources(library):
     schema = LIB.parent / "schema/source.schema.json"
     validator = Draft202012Validator(json.loads(schema.read_text(encoding="utf-8")))
+    records = {}
     for path in sorted((library / "sources").glob("*.json")):
         record = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
         error = next(validator.iter_errors(record), None)
@@ -47,11 +48,27 @@ def sources(library):
                 first, last = row["pdf"]
                 if not first <= last <= record["edition"]["pages"] or row["printed"][0] > row["printed"][1]:
                     raise ValueError(f"{key}: invalid page interval")
+        # A successor belongs to this edition only if it occurs here. Another
+        # edition can reuse it, but cannot supply the owner's missing occurrence.
+        local = {part for row in rows.values() for part in row["parts"]}
+        missing = record["successors"].keys() - local
+        if missing:
+            raise ValueError(f"{path.stem}: no local occurrence for {sorted(missing)}")
+        records[path.stem] = (path, record)
+    for path, record in records.values():
+        for part, unit in record.get("reuses", {}).items():
+            owner = records.get(unit)
+            if (not owner or part not in record["successors"]
+                    or part in owner[1].get("reuses", {})
+                    or owner[1]["edition"]["code"] == record["edition"]["code"]
+                    or owner[1]["successors"].get(part) != record["successors"][part]):
+                raise ValueError(f"{path.stem}: unresolved reuse of {unit}/{part}")
         yield path, record
 
 
 def trace(key):
-    for path, record in sources(LIB):
+    records = [record for _, record in sources(LIB)]
+    for record in records:
         occurrences = record["occurrences"]
         successors = record["successors"]
         if key in occurrences:
@@ -61,12 +78,27 @@ def trace(key):
                            if any(successors[p] == key for p in row["parts"])]
         else:
             continue
+        related = []
+        if key in successors.values():
+            if any(successors[p] == key for p in record.get("reuses", {})):
+                continue  # Keep private lookup and import matching on the owning edition.
+            for other in records:
+                if other is record or key not in other["successors"].values():
+                    continue
+                names = [name for name, row in other["occurrences"].items()
+                         if any(other["successors"][p] == key for p in row["parts"])]
+                appearances.extend(names)
+                related.append(dict(unit=other["unit"], edition=other["edition"],
+                                    occurrences={n: other["occurrences"][n] for n in names}))
         atoms = {}
         for target in successors.values():
             file, = (LIB / "atoms").glob(f"*/{target}.yaml")
             atom = yaml.safe_load(file.read_text(encoding="utf-8"))
             atoms[target] = {field: atom[field] for field in ("kind", "status", "body")}
-        return dict(record, appearances=appearances, atoms=atoms, private="not-requested")
+        report = dict(record, appearances=appearances, atoms=atoms, private="not-requested")
+        if related:
+            report["other_editions"] = related
+        return report
     # A legacy document, marker or live successor resolves through the original
     # crosswalk. Keep this archive separate from edition and PDF attribution.
     root = LIB / "migration"
@@ -89,6 +121,12 @@ def reconcile(report, imports):
     """Match independent observations to public occurrences without changing the map."""
     printed = {k: v for k, v in report["occurrences"].items() if "pdf" in v}
     remaining = {k: set(v["parts"]) for k, v in printed.items()}
+    # An import is local to one edition. Its aliases must still respect every
+    # published occurrence and successor, including those absent from this trace.
+    reserved = {path.stem for path in (LIB / "atoms").glob("*/*.yaml")}
+    for _, record in sources(LIB):
+        reserved.update(record["occurrences"])
+        reserved.update(record["successors"].values())
     aliases = {}
     for path in imports:
         data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
@@ -104,8 +142,7 @@ def reconcile(report, imports):
             alias = row["id"]
             if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9.-]*", alias):
                 return "invalid-import"
-            if (alias in report["atoms"] or (alias in report["occurrences"] and alias != key)
-                    or aliases.setdefault(alias, key) != key):
+            if (alias != key and alias in reserved) or aliases.setdefault(alias, key) != key:
                 return "conflicting-alias"
             if not isinstance(row["parts"], dict):
                 return "invalid-import"

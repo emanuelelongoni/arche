@@ -217,6 +217,22 @@ Discard applies to that wording only. The optional private JSON download
 includes writing and help from all three questions. Keep this file private.
 The public question download remains separate.
 
+## Take the same question through three books · M095
+
+Open [Can we change the labels?](order-return.html) offline. Compare the
+two single-letter bags, or go straight to exercise 9. Try both operations.
+Open a hint, save the attempt and switch to Roman III. **Compare saved
+encounters** shows the earlier help without opening the solution. Save
+a visit to IV A.9 separately. Follow the field lattice to
+[Roman IV 5.13](order-return.html?practice=F.x5.13), try reversing
+the comparisons and return to the pair question.
+
+Use the same explicit save, correction, download and discard controls as
+M010. Save before switching exercise. Only saved visits in this browser
+are compared. Without scripts both exercises and the hints appear together
+with native disclosures. The [proof guide](../evidence/order-return.md)
+includes the two corrections and spoilers.
+
 ## Reproduce the checks
 
 Only the browser tests need Node.js and Playwright. From the repository root on macOS or Linux, using Node.js 22 or later, run
@@ -241,6 +257,7 @@ lake exe cache get
 lake build
 lake env lean ../tests/orbit_stabiliser.lean
 lake env lean ../tests/orbit_transfer.lean
+lake env lean ../tests/order_return.lean
 lake env lean ../tests/conjugators.lean
 lake env lean ../tests/orbit_counting.lean
 lake env lean ../tests/two_point_action.lean

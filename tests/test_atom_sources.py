@@ -238,3 +238,49 @@ def test_a_passage_cannot_stand_in_for_an_answered_prompt(printed_passage):
     path.write_text(yaml.safe_dump(atom))
     with pytest.raises(ValueError, match="unresolved answer"):
         validate_atoms.check()
+
+
+@pytest.fixture
+def second_edition(printed_passage):
+    source, path, atom = printed_passage
+    data = json.loads(source.read_text())
+    key = "L.p093-096.square"
+    data.update(unit=key, passage="L.p093-096", reuses={"square": source.stem})
+    data["edition"]["code"] = "L"
+    data["occurrences"] = {key: data["occurrences"][source.stem]}
+    data["occurrences"][key]["pdf"] = [93, 93]
+    second = source.with_name(key + ".json")
+    second.write_text(json.dumps(data))
+    return source, path, atom, second
+
+
+def test_a_second_edition_cannot_reuse_a_different_successor(second_edition):
+    source, path, atom, second = second_edition
+    key = second.stem
+    data = json.loads(second.read_text())
+    with pytest.raises(ValueError, match="source correspondence"):
+        validate_atoms.check()
+    atom["references"].append(key)
+    path.write_text(yaml.safe_dump(atom))
+    validate_atoms.check()
+    data["successors"]["square"] = "unrelated"
+    second.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="unresolved reuse"):
+        validate_atoms.check()
+
+
+def test_a_second_edition_cannot_supply_a_missing_owner_occurrence(second_edition):
+    source, path, atom, second = second_edition
+    # The first edition only presents a different claim. Its square successor
+    # is still listed and has a genuine occurrence in the second edition.
+    data = json.loads(source.read_text())
+    data["occurrences"][source.stem]["parts"] = ["other"]
+    data["successors"]["other"] = "test.other"
+    source.write_text(json.dumps(data))
+    other = dict(atom, id="test.other", source=dict(atom["source"], part="other"))
+    path.with_name("test.other.yaml").write_text(yaml.safe_dump(other))
+    (validate_atoms.LIB / "clusters/test.json").write_text(json.dumps({"inventory": {"statement": 2}}))
+    atom["references"] = [second.stem]
+    path.write_text(yaml.safe_dump(atom))
+    with pytest.raises(ValueError, match="square"):
+        validate_atoms.check()

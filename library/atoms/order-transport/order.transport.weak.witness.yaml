@@ -1,0 +1,25 @@
+id: order.transport.weak.witness
+kind: witness
+cluster: order-transport
+status: draft
+body: Map two bits to four, both ordered coordinatewise. Complement both bits, then append their
+  minimum and maximum after complementation. The four outputs at 00, 10, 01, 11 are 1111, 0101,
+  1001, 0000. The order comparisons reverse exactly. The images of the middle pair have join 1101
+  and meet 0001, both missing. The source meet and join map to 1111 and 0000 instead.
+source:
+  path: library/sources/F.x5.13.json
+  part: failure
+references:
+- arche.transport.bits
+refutes: order.transport.weak
+requires:
+- atom: grp.order.product-order
+  capability: apply
+  reason: Compare the membership bits coordinate by coordinate with zero below one.
+- atom: grp.order.lattice
+  capability: state
+  reason: Read binary joins as least upper bounds and meets as greatest lower bounds.
+lean:
+  path: lean/Arche/Lessons/OrderTransport.lean
+  declaration: Arche.OrderTransport.extraBits
+  scope: Both reversal laws fail, both rival extrema are absent from the image.

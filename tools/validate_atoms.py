@@ -51,8 +51,9 @@ def check(emit_lean_checks=False, report=False, study=None):
     occurrences = set()
     mapped = defaultdict(set)
     for path, record in sources(LIB):
-        path_key = path.relative_to(LIB.parent).as_posix()
         for part, key in record["successors"].items():
+            owner = record.get("reuses", {}).get(part, path.stem)
+            path_key = path.with_name(owner + ".json").relative_to(LIB.parent).as_posix()
             if key not in catalog or catalog[key]["source"] != {"path": path_key, "part": part}:
                 raise ValueError(f"{record['unit']}: invalid successor for {part} ({key})")
         for name, row in record["occurrences"].items():

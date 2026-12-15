@@ -3,7 +3,8 @@ kind: problem
 cluster: order-transport
 status: draft
 body: For a normal subgroup N of G, which two operations on the interval of subgroups containing
-  N correspond to binary join and meet in G/N? Use the quotient correspondence.
+  N correspond to binary join and meet in G/N? Write π(g) = gN for the projection and use the
+  quotient correspondence.
 source:
   path: library/sources/L.xB.9.json
   part: quotient
@@ -16,3 +17,6 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: state
   reason: Normality permits the quotient.
+- atom: grp.cosets.quotient-group
+  capability: state
+  reason: Read G/N as the group of cosets and π(g) as the coset gN when comparing subgroups downstairs.

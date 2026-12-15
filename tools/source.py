@@ -48,6 +48,12 @@ def sources(library):
                 first, last = row["pdf"]
                 if not first <= last <= record["edition"]["pages"] or row["printed"][0] > row["printed"][1]:
                     raise ValueError(f"{key}: invalid page interval")
+        # A successor belongs to this edition only if it occurs here. Another
+        # edition can reuse it, but cannot supply the owner's missing occurrence.
+        local = {part for row in rows.values() for part in row["parts"]}
+        missing = record["successors"].keys() - local
+        if missing:
+            raise ValueError(f"{path.stem}: no local occurrence for {sorted(missing)}")
         records[path.stem] = (path, record)
     for path, record in records.values():
         for part, unit in record.get("reuses", {}).items():
@@ -55,8 +61,7 @@ def sources(library):
             if (not owner or part not in record["successors"]
                     or part in owner[1].get("reuses", {})
                     or owner[1]["edition"]["code"] == record["edition"]["code"]
-                    or owner[1]["successors"].get(part) != record["successors"][part]
-                    or not any(part in row["parts"] for row in record["occurrences"].values())):
+                    or owner[1]["successors"].get(part) != record["successors"][part]):
                 raise ValueError(f"{path.stem}: unresolved reuse of {unit}/{part}")
         yield path, record
 
@@ -116,6 +121,12 @@ def reconcile(report, imports):
     """Match independent observations to public occurrences without changing the map."""
     printed = {k: v for k, v in report["occurrences"].items() if "pdf" in v}
     remaining = {k: set(v["parts"]) for k, v in printed.items()}
+    # An import is local to one edition. Its aliases must still respect every
+    # published occurrence and successor, including those absent from this trace.
+    reserved = {path.stem for path in (LIB / "atoms").glob("*/*.yaml")}
+    for _, record in sources(LIB):
+        reserved.update(record["occurrences"])
+        reserved.update(record["successors"].values())
     aliases = {}
     for path in imports:
         data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
@@ -131,8 +142,7 @@ def reconcile(report, imports):
             alias = row["id"]
             if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9.-]*", alias):
                 return "invalid-import"
-            if (alias in report["atoms"] or (alias in report["occurrences"] and alias != key)
-                    or aliases.setdefault(alias, key) != key):
+            if (alias != key and alias in reserved) or aliases.setdefault(alias, key) != key:
                 return "conflicting-alias"
             if not isinstance(row["parts"], dict):
                 return "invalid-import"

@@ -1,0 +1,36 @@
+id: fld.return.binary
+kind: problem
+cluster: tower-return
+status: draft
+body: Suppose b(n) satisfies 3b(n) = 1 modulo 2ⁿ and the family is compatible. Lift to τ in G(Ω).
+  Compare τ³ and φ on U and K(3), determine whether K(3) lies in U, and test whether the positive
+  factorial fields determine a full map. For E = U and Ω, decide whether taking a fixed field
+  then a fixing subgroup recovers each subgroup. Connect this with finite tests and try the integral
+  powers of φ.
+source:
+  path: library/study/tower-return.html
+references: []
+requires:
+- atom: fld.frobenius.context
+  capability: read
+  reason: Use actual stages and automorphisms fixing the finite base field.
+- atom: fld.return.fixing
+  capability: read
+  reason: Interpret f and g as the fixed field and the pointwise fixing subgroup.
+- atom: ring.residues.tower
+  capability: read
+  reason: Include the unique reading modulo one at n = 0.
+- atom: fld.frobenius.topologies
+  capability: read
+  reason: Understand the comparison with finite tests.
+task:
+  method: Use the finite correspondence, restriction of compatible families, the change of stages
+    for functions, and the known maps outside the powers.
+  hints:
+  - At degree two, what does cubing the lift do to its reading?
+  - Read the cube at degree three. How would containment affect equality? Restrict the entire
+    subgroup to one stage.
+  hintRequires:
+  - - fld.frobenius.group
+  - - fld.frobenius.group
+    - order.transport.field-input

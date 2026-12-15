@@ -1,0 +1,21 @@
+id: top.family.shrink
+kind: statement
+cluster: top-family
+status: draft
+body: |-
+  In a locally compact Hausdorff space, for every point x of every open O there
+  exists an open V about x whose closure is compact and contained in O.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: shrink
+references:
+- B.p051-054.shrink
+- B.p102-105.evaluate
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: Read the quantifiers on neighbourhoods and the separation hypothesis.
+annotations:
+  quoted:
+  - Theorem 2.19 in its open-set use at Theorem 5.6. In Mathlib use exists_open_between_and_isCompact_closure
+    at a singleton.

@@ -1,0 +1,34 @@
+id: top.family.join.proof
+kind: proof
+cluster: top-family
+status: draft
+body: |-
+  Arrive at the two inputs needed for evaluation. Send (x, z) to (x, a(z)). The
+  first projection is continuous and so is the second projection followed by a.
+  Their pair is continuous. Following with evaluation gives the required continuous
+  log.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: join.proof
+references:
+- B.p098-101.conjoining
+requires:
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: At assemble, combine the projection with the selected calibration.
+- atom: top.family.evaluate
+  capability: apply
+  reason: At read, use local compactness and Hausdorffness on X.
+proves: top.family.join
+steps:
+- id: assemble
+  output: The pair (x, a(z)) depends continuously on (x, z).
+- id: read
+  output: The continuous composite has reading a(z)(x).
+  after:
+  - assemble
+lean:
+  declaration: Arche.MapFamily.joinFamily
+  path: lean/Arche/Lessons/Family.lean
+  scope: The conjoining direction of Lemma 5.1 specialised to compact-open under the hypotheses of Theorem
+    5.6.

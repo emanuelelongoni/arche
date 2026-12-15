@@ -1,0 +1,16 @@
+id: top.family.test
+kind: statement
+cluster: top-family
+status: draft
+body: |-
+  For any spaces X, Y, Z a family a from Z to C(X, Y) with the pointwise topology is
+  continuous exactly when z ↦ a(z)(x) is continuous for every fixed x.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: test
+references:
+- arche.family.test
+requires:
+- atom: top.family.product
+  capability: read
+  reason: Identify the topology being tested.

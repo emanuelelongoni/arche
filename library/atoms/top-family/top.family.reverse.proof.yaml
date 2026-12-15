@@ -1,0 +1,31 @@
+id: top.family.reverse.proof
+kind: proof
+cluster: top-family
+status: draft
+body: |-
+  Exchange the inputs. The map (f, x) ↦ (x, f) is continuous by its two projections.
+  Follow it by point-first evaluation.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: reverse.proof
+references:
+- arche.family.order
+requires:
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: At exchange, use continuity of the two projections.
+- atom: top.family.evaluate
+  capability: apply
+  reason: At read, apply the point-first result to the exchanged inputs.
+proves: top.family.reverse
+steps:
+- id: exchange
+  output: The swap is continuous.
+- id: read
+  output: The composite evaluates with the function first.
+  after:
+  - exchange
+lean:
+  declaration: Arche.MapFamily.functionFirst
+  path: lean/Arche/Lessons/Family.lean
+  scope: The same hypotheses as evaluate, now on the opposite ordered product.

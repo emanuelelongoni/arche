@@ -1,0 +1,55 @@
+id: top.family.pointwise.witness
+kind: witness
+cluster: top-family
+status: draft
+body: |-
+  Let fₜ(x) = 2tx / (t² + x²) off the origin and give the origin value zero. Fixing
+  either input gives a continuous slice. It is zero when the fixed input is zero and
+  otherwise has strictly positive denominator. Hence t ↦ fₜ is continuous pointwise.
+  But fₜ(t) is one for t nonzero and zero at zero. The open ray below one pulls back
+  to {0}, which contains no open interval about zero by density. This violates
+  the neighbourhood criterion at zero. The path t ↦ (fₜ, t) is continuous by
+  its coordinates, hence continuous at zero. If E were continuous at (f₀, 0),
+  composition at zero would make the diagonal reading continuous there.
+  Failure at (f₀, 0) rules out global continuity of E.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: pointwise.witness
+references:
+- arche.family.ratio
+requires:
+- atom: top.family.line
+  capability: apply
+  reason: At both slices use real division away from zero. At the diagonal every interval about zero contains
+    another point.
+- atom: top.family.test
+  capability: apply
+  reason: At the fixed sensor, combine the individual tests into continuity of the family.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: At the moving pair, combine the family with the identity.
+- atom: top.family.at-point
+  capability: apply
+  reason: At move, pull the neighbourhood below one back to zero. At compose, specialise the
+    continuous path to zero and use continuity of E at its image to test the composite.
+refutes: top.family.pointwise
+steps:
+- id: freeze
+  output: Each calibration is continuous.
+- id: fix
+  output: Every fixed sensor passes, hence the family is continuous pointwise.
+  after:
+  - freeze
+- id: move
+  output: The diagonal reading is discontinuous at zero.
+  after:
+  - fix
+- id: compose
+  output: Continuity of evaluation at the indicated pair would contradict that discontinuity.
+  after:
+  - move
+lean:
+  declaration: Arche.MapFamily.pointwiseAnswer
+  path: lean/Arche/Lessons/Family.lean
+  scope: On the nondiscrete real line, discontinuity at (sensor 0, 0) in the induced pointwise topology.
+    Uses sensor, fixedSensor, moving, noRoom and jump.

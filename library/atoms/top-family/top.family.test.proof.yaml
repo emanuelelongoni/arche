@@ -1,0 +1,35 @@
+id: top.family.test.proof
+kind: proof
+cluster: top-family
+status: draft
+body: |-
+  First include the family into the full product. By the subspace test this
+  preserves and reflects continuity. In the product the coordinate tests are
+  precisely continuity with x held fixed.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: test.proof
+references:
+- arche.family.test
+requires:
+- atom: top.family.product
+  capability: apply
+  reason: At inclusion, identify the induced topology.
+- atom: top.limits.quoted-subspace
+  capability: apply
+  reason: At inclusion, test the composite in the ambient space in both directions.
+- atom: fld.frobenius.indexed-product
+  capability: apply
+  reason: At coordinates, apply the indexed product test with one copy of Y for every x in X.
+proves: top.family.test
+steps:
+- id: include
+  output: The composite into the product is continuous exactly when the family is.
+- id: coordinates
+  output: This is equivalent to continuity at every fixed position.
+  after:
+  - include
+lean:
+  declaration: Arche.MapFamily.pointTest
+  path: lean/Arche/Lessons/Family.lean
+  scope: All spaces and all families, with both implications for the induced topology.

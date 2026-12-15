@@ -1,0 +1,26 @@
+id: top.family.at-point
+kind: statement
+cluster: top-family
+status: draft
+body: |-
+  A neighbourhood of a point contains an open set about it. A map f is
+  continuous at p exactly when the inverse image of each neighbourhood of
+  f(p) is a neighbourhood of p. A continuous map is continuous at each
+  point. The identity is continuous at every point. If u and v are
+  continuous at p then x ↦ (u(x), v(x)) is continuous there for the
+  ordinary product. If u is continuous at p and w is continuous at u(p),
+  then w ∘ u is continuous at p.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: at-point
+references:
+- arche.family.ratio
+- arche.family.return
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read neighbourhoods via opens and compare the local inverse-image test with global continuity.
+annotations:
+  quoted:
+  - Use continuousAt_def, ContinuousAt.preimage_mem_nhds, Continuous.continuousAt,
+    continuousAt_id, ContinuousAt.prodMk and ContinuousAt.comp in the pinned Mathlib.

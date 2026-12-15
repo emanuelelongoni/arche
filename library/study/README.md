@@ -64,6 +64,15 @@ over a nonempty space. Open *Compare with the book* separately when ready.
 The [proof guide](../evidence/topology.md) follows the argument through
 both diagrams, the trials and the transfer.
 
+In [Can I keep my reading?](attachment.html), attach a disc and carry
+one reading across two changes of topology. If you have notes from
+Bradley, Bryson and Terilla pages 81 or 83, [start at the correction](attachment.html#history).
+Keep the original tab open. You can compare an earlier attempt with the
+two tests and try all four cases. Notes last until reload. To inspect
+what depends on each rule, run `python3 tools/study_revision.py --route attachment`
+and open the printed file. The [guide](../evidence/attachment.md) traces
+the reading, practice and proofs.
+
 In [Which factor survives?](witt.html), follow Aluffi’s divisibility
 problem to a class equation. Try the entire ring problem first or start
 with the quotient. Withdraw one result and locate the broken inference.
@@ -229,6 +238,7 @@ lake env lean ../tests/lattice_probe.lean
 lake env lean ../tests/finite_towers.lean
 lake env lean ../tests/unique_left_identity.lean
 lake env lean ../tests/topology.lean
+lake env lean ../tests/attachment.lean
 lake env lean ../tests/witt.lean
 lake env lean ../tests/witt_conventions.lean
 ```

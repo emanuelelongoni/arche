@@ -187,3 +187,62 @@ def test_a_disconnected_project_import_stops_the_preview(checkout, route, import
     assert result.returncode != 0
     assert "import" in result.stderr and missing in result.stderr
     assert list((checkout / "build/study").glob("*.html")) == [before.with_suffix(".html")]
+
+
+def test_attachment_rechecks_both_identities_but_preserves_the_printed_construction(checkout):
+    shutil.copytree(REPO / "library/atoms/top-limits", checkout / "library/atoms/top-limits")
+    route = ("--route", "attachment")
+    html, before, checks = read(checkout, *route)
+    assert "refuted" in html and "recheck" in html
+    assert checks["construction"]["state"] == "unchanged"
+    for key in ("pushout", "pullback", "transfer", "practice"):
+        assert checks[key]["state"] == "recheck"
+    # A subsequent change on only one side must follow the actual dependency.
+    old = checkout / "library/atoms/top-limits/top.limits.pullback.coarsest.yaml"
+    old.write_text(old.read_text().replace("coarsest topology", "coarsest admissible topology"))
+    _, _, changed = read(checkout, *route, "--since", before)
+    for key in ("pullback", "transfer", "transfer.lean", "practice", "practice.lean"):
+        assert changed[key]["state"] == "recheck"
+    for key in ("construction", "pushout", "lamp"):
+        assert changed[key]["state"] == "unchanged"
+
+
+def test_catalogue_rejects_reversing_the_extremum_in_the_repaired_answer(tmp_path):
+    page = tmp_path / "attachment.html"
+    source = (REPO / "library/study" / page.name).read_text()
+    page.write_text(source.replace(">finest</strong>", ">coarsest</strong>", 1))
+    result = run_tool("validate_atoms.py", "--study", str(page))
+    assert result.returncode != 0 and "top.limits.pushout.finest" in result.stderr
+
+
+def test_a_refuted_claim_cannot_be_a_live_input_to_the_transfer(checkout):
+    folder = checkout / "library/atoms/top-limits"
+    shutil.copytree(REPO / "library/atoms/top-limits", folder)
+    proof = folder / "top.limits.attachment.transfer.proof.yaml"
+    proof.write_text(proof.read_text().replace("pullback.coarsest", "pullback.finest"))
+    result = build(checkout, "--route", "attachment")
+    assert result.returncode != 0 and "pullback.coarsest" in result.stderr
+    assert not (checkout / "build/study").exists()
+
+
+def test_swapped_rule_labels_cannot_leave_the_wrong_identities_in_place(checkout):
+    shutil.copytree(REPO / "library/atoms/top-limits", checkout / "library/atoms/top-limits")
+    page = checkout / "library/study/attachment.html"
+    into = '<strong data-rule="top.limits.pullback.coarsest">coarsest</strong>'
+    out = '<strong data-rule="top.limits.pushout.finest">finest</strong>'
+    source = page.read_text().replace(into, "SWAP", 1).replace(out, into, 1)
+    page.write_text(source.replace("SWAP", out))
+    result = build(checkout, "--route", "attachment")
+    assert result.returncode != 0 and "attachment" in result.stderr
+    assert not (checkout / "build/study").exists()
+
+
+def test_a_changed_open_set_reminder_reopens_the_reading_without_invalidating_lean(checkout):
+    shutil.copytree(REPO / "library/atoms/top-limits", checkout / "library/atoms/top-limits")
+    route = ("--route", "attachment")
+    _, before, _ = read(checkout, *route)
+    page = checkout / "library/study/attachment.html"
+    page.write_text(page.read_text().replace("Gather <em>all</em>", "Collect <em>all</em>"))
+    _, _, checks = read(checkout, *route, "--since", before)
+    assert checks["return"]["state"] == "recheck"
+    assert checks["transfer.lean"]["state"] == "unchanged"

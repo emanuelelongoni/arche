@@ -50,8 +50,8 @@ and pending citations retain their previous meanings.
 ## Exact origins
 
 The [archived group lessons](../migration/revision.json) use inclusive line
-numbers at 376511c9. The batches below are the original lists in
-[groups.csv](../../commission/groups.csv) at ca3c72a9. Each row selects a
+numbers at 376511c9. The batches in [groups.csv](../../commission/groups.csv)
+use the IDs at ca3c72a9, sorted in byte order within each cluster and grouped by twelves. Each row selects a
 part of a batch. It makes no claim about the other IDs. Paths are relative
 to `lessons/groups/`.
 
@@ -59,13 +59,16 @@ to `lessons/groups/`.
 | --- | --- | --- |
 | G.foundations.041, .039, .038 | foundations/01-binary-operations.md 125–129, 153–157, 158–163 | Monoid, invertible element, uniqueness of inverses |
 | G.foundations.036, .055 | foundations/02-group-axioms.md 88–114, 136–138 | Group laws, group of units |
-| G.foundations.038 | foundations/03-first-consequences.md 98–112 | Uniqueness of a right inverse and reverse product order |
-| G.foundations.049, .050 | foundations/07-subgroups.md 157–174, 180–189 | Subgroup, three checks |
-| G.foundations.036, .003 | foundations/08-generated-subgroup.md 141–159 | Smallest subgroup, words and powers |
+| G.foundations.037 | foundations/03-first-consequences.md 98–105 | [Uniqueness of a right inverse](../atoms/foundations/grp.foundations.identity-and-inverse-unique-right-inverse.yaml) |
+| G.foundations.038 | foundations/03-first-consequences.md 177–196, 106–112, 197–216 | [Right inverse proof](../atoms/foundations/grp.foundations.identity-and-inverse-unique-right-inverse.proof.yaml), [reverse product order](../atoms/foundations/grp.foundations.inverse-of-product.yaml) and [its proof](../atoms/foundations/grp.foundations.inverse-of-product.proof-check-the-candidate.yaml) |
+| G.foundations.049, .050 | foundations/07-subgroups.md 157–174, 180–189, 250–267 | Subgroup, three checks and the criterion proof |
+| G.foundations.036, .003 | foundations/08-generated-subgroup.md 141–159, 212–235, 236–255 | Smallest subgroup, words and powers, word description and minimality arguments |
 | G.cosets.007 | cosets/01-cosets.md 122–126 | Left and right translates of the same subgroup |
 | G.cosets.004 | cosets/07-conjugation.md 163–176, 199–206 | Conjugated subset, equal cardinalities |
 | G.cosets.035 | cosets/08-normal-subgroups.md 151–165, 210–247, 270–293 | Normality, finite remark, normaliser as a subgroup |
-| G.cosets.036, .019 | cosets/08-normal-subgroups.md 180–191, 270–293, 418–428 | Compare the existing generator test and its first counterexample |
+| G.cosets.036 | cosets/08-normal-subgroups.md 180–191, 270–293 | Generator test and the subgroup argument |
+| G.cosets.019 | cosets/08-normal-subgroups.md 418–428 | [Claim with inverse checks omitted](../atoms/cosets/grp.cosets.false-generator-test-without-inverses.yaml) |
+| G.cosets.020 | cosets/08-normal-subgroups.md 418–428 | [First counterexample using a dilation and a translation](../atoms/cosets/grp.cosets.false-generator-test-without-inverses.witness.yaml) |
 | G.cosets.023, .069 | cosets/08-normal-subgroups.md 409–417, 503–520 | Earlier witness and exercise 4 |
 
 The [cosets blueprint](../migration/source/blueprint/grp.cosets.yaml)

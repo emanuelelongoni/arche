@@ -1,0 +1,20 @@
+id: grp.cosets.one-way-generators
+kind: statement
+cluster: cosets
+status: draft
+body: For H ≤ G and T ⊆ G closed under inversion, if all t ∈ T pass, then xHx⁻¹ = H for all x ∈
+  ⟨T⟩. If ⟨T⟩ = G, then H is normal in G.
+source:
+  path: library/evidence/one-way.md
+references:
+- grp.cosets.normality-on-generators
+requires:
+- atom: grp.cosets.one-way-test
+  capability: read
+  reason: Interpret passing as containment of the entire image in H.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Allow inverses in words in T.
+- atom: grp.cosets.normal-subgroup
+  capability: recognise
+  reason: Use the equality criterion with every element of the specified ambient group.

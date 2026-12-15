@@ -1,0 +1,15 @@
+id: grp.cosets.one-way-monoid
+kind: statement
+cluster: cosets
+status: draft
+body: For H ≤ G, M(H) is a submonoid of G.
+source:
+  path: library/evidence/one-way.md
+references: []
+requires:
+- atom: grp.cosets.one-way-test
+  capability: read
+  reason: Interpret passing as containment of the entire image in H.
+- atom: grp.foundations.monoid
+  capability: read
+  reason: Recognise the inherited associative operation and identity.

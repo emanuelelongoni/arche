@@ -1,0 +1,25 @@
+id: grp.cosets.one-way-inverse.proof
+kind: proof
+cluster: cosets
+status: draft
+body: Seek a preimage. Under the two tests, any h ∈ H has the allowed preimage k = x⁻¹hx, since
+  xkx⁻¹ = h. The test for x gives the other inclusion. Conversely equality implies the forward test
+  and supplies k ∈ H with h = xkx⁻¹ for every h ∈ H. Then x⁻¹hx = k ∈ H.
+source:
+  path: library/evidence/one-way.md
+references: []
+requires:
+- atom: grp.cosets.one-way-test
+  capability: read
+  reason: Interpret passing as containment of the entire image in H.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Cancel the adjacent inverse pairs in both preimage computations.
+proves: grp.cosets.one-way-inverse
+steps:
+- id: inverseTest
+  output: Use x⁻¹hx as the preimage and recover the inverse test from an arbitrary preimage.
+lean:
+  path: lean/Arche/Lessons/Cosets/OneWay.lean
+  declaration: Arche.Lessons.Cosets.OneWay.inverseTest
+  scope: For H ≤ G and x ∈ G, x and x⁻¹ both pass if and only if xHx⁻¹ = H.

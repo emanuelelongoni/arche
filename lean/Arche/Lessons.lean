@@ -16,6 +16,7 @@ import Arche.Lessons.Cosets.IndexTwo
 import Arche.Lessons.Cosets.Lagrange
 import Arche.Lessons.Cosets.NormalCalculus
 import Arche.Lessons.Cosets.NormalSubgroups
+import Arche.Lessons.Cosets.OneWay
 import Arche.Lessons.Cosets.Poincare
 import Arche.Lessons.Cosets.QuotientByCentre
 import Arche.Lessons.Cosets.QuotientGroup

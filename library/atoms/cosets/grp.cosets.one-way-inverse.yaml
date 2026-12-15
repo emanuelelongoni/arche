@@ -1,0 +1,12 @@
+id: grp.cosets.one-way-inverse
+kind: statement
+cluster: cosets
+status: draft
+body: For H ≤ G and x ∈ G, x and x⁻¹ both pass if and only if xHx⁻¹ = H.
+source:
+  path: library/evidence/one-way.md
+references: []
+requires:
+- atom: grp.cosets.one-way-test
+  capability: read
+  reason: Interpret passing as containment of the entire image in H.

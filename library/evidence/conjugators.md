@@ -102,6 +102,7 @@ assumption, a successor, a proof, a solution link and a certificate away
 from the actual library. The import reported only `propext`, `Classical.choice`
 and `Quot.sound` for the three endpoints. No new computation or acceptance
 is claimed. Independent reading of the assembled change remains due.
-The monoid and generator questions remain with M082. M097 can use the same
+[M082](one-way.md) follows the monoid and generator questions through to
+a new coset exercise. M097 can use the same
 dependency comparison for the topology correction once the original,
 repaired and unaffected uses are identified.

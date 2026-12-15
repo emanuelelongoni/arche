@@ -1,0 +1,29 @@
+id: grp.cosets.one-way-generators.proof
+kind: proof
+cluster: cosets
+status: draft
+body: Find a subgroup containing T. Both t and t⁻¹ pass by symmetry and the given tests. The inverse
+  criterion puts t in N_G(H). This subgroup contains ⟨T⟩ by minimality. Hence each x ∈ ⟨T⟩ carries
+  H onto H, which gives normality when ⟨T⟩ = G.
+source:
+  path: library/evidence/one-way.md
+references: []
+requires:
+- atom: grp.cosets.one-way-inverse
+  capability: apply
+  reason: Pair each letter with its inverse to obtain equality.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: Use the subgroup of normalising changes and its whole-group normality criterion.
+- atom: grp.foundations.check-on-generators
+  capability: apply
+  reason: Part 1 puts the generated subgroup inside the normaliser by minimality.
+proves: grp.cosets.one-way-generators
+steps:
+- id: symmetricTest
+  output: Include the generators, apply subgroup minimality, then specialise to generation of G.
+lean:
+  path: lean/Arche/Lessons/Cosets/OneWay.lean
+  declaration: Arche.Lessons.Cosets.OneWay.symmetricTest
+  scope: For H ≤ G and T ⊆ G closed under inversion, if all t ∈ T pass, then xHx⁻¹ = H for all x
+    ∈ ⟨T⟩. If ⟨T⟩ = G, then H is normal in G.

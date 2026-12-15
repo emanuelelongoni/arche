@@ -352,13 +352,13 @@ def attachment(page, *, disputed=False):
 
 
 def report(revision):
-    links = " · ".join(f'<a href="?scope={scope}#question">{scope} · {escape(key)}</a>'
-                       for scope, key in revision["successors"].items())
-    disposition = (f'Retired {escape(revision["retired"])} · {links}'
-                   if "retired" in revision else f'Original target · {escape(revision["target"])}')
-    if revision["route"] == "attachment":
+    if revision["route"] in ("attachment", "one-way"):
         heading = revision["comparison"]
     else:
+        links = " · ".join(f'<a href="?scope={scope}#question">{scope} · {escape(key)}</a>'
+                           for scope, key in revision["successors"].items())
+        disposition = (f'Retired {escape(revision["retired"])} · {links}'
+                       if "retired" in revision else f'Original target · {escape(revision["target"])}')
         heading = f'Comparison for {revision["scope"]} conjugator · {disposition}'
     changes = []
     for key, row in revision["checks"].items():
@@ -438,9 +438,35 @@ def inspected(page, route):
         evidence = [proof, catalog[proof["proves"]], inputs, steps]
         reading.formal(route, key, cert["path"], cert["declaration"].split(".")[-1], evidence)
         reading.add(key, f"Independent reading of {key}", evidence, {})
-    for key, (passage, keys) in solutions.answers.items():
-        reading.add(key + ".lesson", f"Worked answer for {key}", passage,
+    for key, (answer_text, keys) in solutions.answers.items():
+        reading.add(key + ".lesson", f"Worked answer for {key}", answer_text,
                     {proof: f"Re-read this use of {proof}." for proof in keys})
+    if route == "one-way":
+        # Both exercises are reachable in the same visit, with different
+        # versions of the hypothesis. Track the actual detours, even when
+        # the starting point was the generator or coset question.
+        detour = (LIB / "study/conjugators.html").read_text(encoding="utf-8")
+        spec = load(LIB / "evidence/revisions/conjugators.json")
+        validate_conjugators(detour, spec, atom)
+        document = page.read_text(encoding="utf-8")
+        for scope in ("one", "every"):
+            if f'href="conjugators.html?scope={scope}#question"' not in document:
+                raise ValueError(f"Missing return to {scope} conjugator")
+            checks = conjugators(detour, spec, scope).checks
+            reading.add("visit-" + scope, f"Question for {scope} conjugator",
+                        [checks["lesson"]["basis"], checks["finite"]["basis"]], {})
+        reading.add("repairs", "Compare the repairs", passage(document, "repairs"), {
+            "visit-one": "Try one change, then make the subgroup finite.",
+            "visit-every": "Check the hypothesis used at the inverse."})
+        for name, key in (("ruler", "units"), ("letters", "generators"), ("transfer", "sides")):
+            task = "x.grp.cosets.one-way-" + name
+            answer = atom(task + ".solution")
+            inputs = ["grp.cosets.one-way-" + key + ".proof.lesson"]
+            if name != "letters":
+                inputs.append("repairs")
+            reading.add(task, "Task and return · " + name,
+                        [passage(document, name), atom(task), answer, atom("grp.cosets.one-way-dilation")],
+                        {k: "Check the wording and the return." for k in inputs})
     return reading
 
 
@@ -505,6 +531,9 @@ def assemble(route, scope, since):
         page = page.replace("<!-- revisions -->", report(revision))
     else:
         page = annotate(page, revision)
+        if route == "one-way":
+            revision["comparison"] = "One change, every change and the return to cosets."
+            page = page.replace("<!-- revisions -->", report(revision))
     output = ROOT / "build/study" / (route + "-" + digest([revision, page])[:16])
     output.parent.mkdir(exist_ok=True, parents=True)
     output.with_suffix(".json").write_text(json.dumps(revision, indent=2, ensure_ascii=False) + "\n",

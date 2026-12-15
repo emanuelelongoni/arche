@@ -1,0 +1,32 @@
+id: grp.cosets.one-way-dilation
+kind: witness
+cluster: cosets
+status: draft
+body: Take the integer translations H in the affine group of ℚ and d(q) = 2q. Conjugation by d sends
+  tₘ(q) = q + m to t₂ₘ by halving, adding m and doubling. It misses t₁, as evaluation at zero gives
+  2m ≠ 1. Conjugation by d⁻¹ takes t₁ to translation by 1/2, outside H. Thus d passes, d⁻¹ fails
+  and d lies outside the normaliser.
+source:
+  path: migration/source/blueprint/grp.cosets.yaml
+  first: 663
+  last: 663
+references: []
+requires:
+- atom: grp.cosets.one-way-test
+  capability: read
+  reason: Interpret passing as containment of the entire image in H.
+- atom: grp.cosets.false-one-sided-containment.witness
+  capability: apply
+  reason: Use the integer translations, even image and failure at the inverse.
+- atom: grp.cosets.one-way-inverse
+  capability: apply
+  reason: Failure of the second test rules out equality.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Identify the changes whose conjugated image is exactly H.
+refutes: grp.cosets.false-one-sided-normaliser
+lean:
+  path: lean/Arche/Lessons/Cosets/OneWay.lean
+  declaration: Arche.Lessons.Cosets.OneWay.dilation
+  scope: Specialise the strict affine witness to failure of inverse closure and inequality with
+    the normaliser.

@@ -1,0 +1,26 @@
+id: x.grp.cosets.one-way-transfer.solution
+kind: solution
+cluster: cosets
+status: draft
+body: Right multiplication by x⁻¹ turns the two tests into inclusion and equality for xHx⁻¹ against
+  H, with inverse right multiplication by x. Thus dH ⊆ Hd by doubling. We have t₁d ∈ Hd. If dh =
+  t₁d then h is translation by a half, impossible in H. For finite H, equality of conjugate subgroup
+  sizes makes inclusion equality. Transport this back to the cosets.
+source:
+  path: library/evidence/one-way.md
+references: []
+requires:
+- atom: grp.cosets.one-way-sides
+  capability: apply
+  reason: Transport the two questions separately.
+- atom: grp.cosets.one-way-dilation
+  capability: apply
+  reason: Use the missing inverse to exclude t₁d from dH.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Use equal sizes only when H is finite.
+solves: x.grp.cosets.one-way-transfer
+lean:
+  path: lean/Arche/Lessons/Cosets/OneWay.lean
+  declaration: Arche.Lessons.Cosets.OneWay.sideWork
+  scope: The two equivalences, separated cosets and the finite-subgroup conclusion.

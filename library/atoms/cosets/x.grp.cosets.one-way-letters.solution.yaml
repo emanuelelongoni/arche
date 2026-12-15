@@ -1,0 +1,32 @@
+id: x.grp.cosets.one-way-letters.solution
+kind: solution
+cluster: cosets
+status: draft
+body: The letter d passes but d⁻¹ ∈ ⟨d⟩ fails on t₁. In K = ⟨d,t₁⟩, H = ⟨t₁⟩ lies in K and t₁ passes
+  by subgroup closure. Yet d⁻¹ ∈ K still fails, ruling out normality. For symmetric T the inverse
+  of each tested letter is tested too. All letters normalise H, hence so does the subgroup they
+  generate. If it is G then H is normal.
+source:
+  path: library/evidence/one-way.md
+references: []
+requires:
+- atom: grp.cosets.one-way-dilation
+  capability: apply
+  reason: Give the failed inverse letter in the cyclic group of changes.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Use closure under inverses and minimality amongst subgroups containing the specified letters.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Treat H as a subgroup inside G, with the inherited product and inverse.
+- atom: grp.cosets.normal-subgroup
+  capability: recognise
+  reason: Use the equality criterion with every element of the specified ambient group.
+- atom: grp.cosets.one-way-generators
+  capability: apply
+  reason: Extend the tests when both letters in each inverse pair are available.
+solves: x.grp.cosets.one-way-letters
+lean:
+  path: lean/Arche/Lessons/Cosets/OneWay.lean
+  declaration: Arche.Lessons.Cosets.OneWay.lettersWork
+  scope: Combine the cyclic and two-generator failures with the symmetric sufficient test.

@@ -1,0 +1,20 @@
+id: fld.finite.count-hint1
+kind: explanation
+cluster: finite-fields
+status: draft
+body: What can you build from 1 by repeated addition? Factor both orders as prime powers.
+source:
+  path: library/sources/F.x11.1.json
+  part: count-hint1
+references:
+- arche.finite.count
+requires:
+- atom: x.fld.finite.count
+  capability: read
+  reason: Consider both ambient fields in the same attempt.
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Read 𝔽ₚ as residues modulo the positive prime p.

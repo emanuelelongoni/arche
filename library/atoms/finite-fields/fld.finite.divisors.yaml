@@ -1,0 +1,22 @@
+id: fld.finite.divisors
+kind: statement
+cluster: finite-fields
+status: draft
+body: For E of order pⁿ with p prime and n positive, order gives a bijection from actual subfields
+  to the powers pᵈ for positive d dividing n. Different d give different powers. For subfields of orders
+  pᵃ and pᵇ with a,b positive the first lies in the second exactly when a divides b.
+source:
+  path: library/sources/F.x11.1.json
+  part: divisors
+references:
+- arche.finite.count
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Read 𝔽ₚ as residues modulo the positive prime p.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Measure a subfield by its dimension over the indicated base.

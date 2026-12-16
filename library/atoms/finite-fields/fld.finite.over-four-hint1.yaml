@@ -1,0 +1,17 @@
+id: fld.finite.over-four-hint1
+kind: explanation
+cluster: finite-fields
+status: draft
+body: In the two inclusions B ⊆ S ⊆ E, which did the first list already test?
+source:
+  path: library/sources/F.x11.1.json
+  part: over-four-hint1
+references:
+- arche.finite.over-four
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.
+- atom: x.fld.finite.over-four
+  capability: read
+  reason: Retain the specified B in E throughout both counts.

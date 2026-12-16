@@ -1,0 +1,68 @@
+id: fld.finite.divisors.proof
+kind: proof
+cluster: finite-fields
+status: draft
+body: Move all the subsets together. Each subfield has order pᵈ with d positive over the prime base.
+  Embed E over this base into one algebraic closure. The image of E is K(n) and that of a subfield
+  of order pᵈ is K(d). Inclusion forces d to divide n. Conversely each positive divisor d gives K(d)
+  inside K(n). Its inverse image under the embedding is a subfield mapping onto K(d), of size pᵈ. Injectivity
+  recovers a subset from its image, so no second copy is possible. Powers of p are strictly increasing.
+  Comparing the two images K(a), K(b) also tests nesting because the embedding reflects inclusion.
+source:
+  path: library/sources/F.x11.1.json
+  part: divisors.proof
+references:
+- arche.finite.count
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Read 𝔽ₚ as residues modulo the positive prime p.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Measure a subfield by its dimension over the indicated base.
+- atom: fld.finite.context
+  capability: read
+  reason: Work with the positive stages K(d) in one fixed algebraic closure, taking q = p.
+- atom: fld.choices.embedding
+  capability: read
+  reason: Distinguish an injective unital map from its set of values.
+- atom: fld.finite.prime-base.proof
+  capability: apply
+  reason: Take the prime field common to all candidates and obtain a positive degree for each.
+- atom: fld.finite.quoted-embedding
+  capability: apply
+  reason: Choose one embedding for the entire ambient field before comparing any subsets.
+- atom: fld.finite.fixed-field
+  capability: apply
+  reason: Identify the image of a field of order pᵈ with the unique K(d) of that order.
+- atom: fld.finite.inclusion
+  capability: apply
+  reason: Translate actual inclusion in that closure to divisibility of degrees and back.
+steps:
+- id: image
+  output: One embedding sends every subfield to the unique stage of its order.
+- id: inject
+  output: Two subfields of the same size have identical images and are equal.
+  after:
+  - image
+- id: degree
+  output: Every represented degree divides n.
+  after:
+  - inject
+- id: pulled
+  output: Each permitted stage pulls back to a unique subfield of E.
+  after:
+  - degree
+- id: nest
+  output: Order inclusion agrees with degree divisibility for any two such fields.
+  after:
+  - pulled
+lean:
+  path: lean/Arche/Lessons/Subfields.lean
+  declaration: Arche.Subfields.classification
+  scope: Injective powers and orders, every subfield accounted for, unique realisation at each divisor
+    and both directions of inclusion.
+proves: fld.finite.divisors

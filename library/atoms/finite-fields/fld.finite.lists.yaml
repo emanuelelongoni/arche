@@ -1,0 +1,15 @@
+id: fld.finite.lists
+kind: statement
+cluster: finite-fields
+status: draft
+body: The fields of orders 1024 and 729 each have four subfields. Their respective orders are 2, 4,
+  32, 1024 and 3, 9, 27, 729.
+source:
+  path: library/sources/F.x11.1.json
+  part: lists
+references:
+- arche.finite.count
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.

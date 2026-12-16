@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict')
 const { test } = require('node:test')
+const { readFile } = require('node:fs/promises')
 const { pathToFileURL } = require('node:url')
 const { chromium } = require('playwright')
 
@@ -119,19 +120,52 @@ test('follow the exact draft arguments after a cofinality detour and return', as
   await book.close()
   assert.equal(await find(page, 'fromTail'), false)
   await page.getByText(/^Sources and evidence/).press('Enter')
-  const { readFile } = await import('node:fs/promises')
-  for (const [label, expected] of [
-    ['Page map', /B\.x3\.5\.d/], ['Dated frames', /Arche\.FilterNet\.replay/],
-    ['Common stage', /Arche\.FilterNet\.index/], ['Into the record', /fromMember/],
-    ['Out of the record', /fromTail/], ['Open sets', /Arche\.FilterNet\.convergence/],
-    ['Switch solution', /switchTest/], ['Archive solution', /FilterNet\.archive/],
-    ['Proof guide', /B\.x3\.14/], ['Lean source', /theorem fromTail/], ['Import checks', /import Arche/]
-  ]) {
-    const href = await page.getByRole('link', { name: label, exact: true }).getAttribute('href')
-    const body = await readFile(new URL(href, page.url()), 'utf8')
-    assert.match(body, expected)
-  }
   await fits(page)
   await follow(page, /resume the whole/i)
   assert.match(await note.inputValue(), /one-to-one/)
 })
+
+for (const scripted of [true, false]) {
+  test('inspect evidence by keyboard and keep the open hint and notes · scripts ' + scripted, async t => {
+    const page = await open(t, '#challenge', scripted)
+    const original = page.url()
+    const task = region(page, /3\.5/)
+    const note = task.getByRole('textbox')
+    await note.fill('Does a common later set have a point?')
+    await task.getByText(/^Hint b/).press('Enter')
+    await page.getByText(/^Sources and evidence/).press('Enter')
+    for (const [label, expected] of [
+      ['Page map', /B\.x3\.5\.d/], ['Whole task', /x\.top\.net\.intact/],
+      ['Filter conventions', /bookProper/], ['Strict indices', /FilterNet\.subsequence/],
+      ['Dated frames', /Arche\.FilterNet\.replay/], ['Common stage', /Arche\.FilterNet\.index/],
+      ['Tail test', /recordProper/], ['Into the record', /fromMember/],
+      ['Out of the record', /fromTail/], ['Open sets', /Arche\.FilterNet\.convergence/],
+      ['Switch solution', /switchTest/], ['Archive solution', /FilterNet\.archive/],
+      ['Proof guide', /B\.x3\.14/], ['Lean source', /theorem fromTail/], ['Import checks', /import Arche/]
+    ]) {
+      const [result] = await Promise.all([
+        Promise.race([
+          page.waitForEvent('popup').then(tab => ({ tab })),
+          page.waitForEvent('download').then(download => ({ download })),
+          page.waitForEvent('framenavigated').then(() => assert.fail(label + ' replaced the lesson'))
+        ]),
+        page.getByRole('link', { name: label, exact: true }).press('Enter')
+      ])
+      if (result.tab) {
+        assert.equal(await result.tab.evaluate(() => window.opener === null), true)
+        assert.match(await result.tab.locator('body').innerText(), expected)
+        await result.tab.close()
+      } else {
+        const path = await result.download.path()
+        assert.match(await readFile(path, 'utf8'), expected)
+      }
+      assert.equal(page.url(), original)
+      assert.ok(await page.getByRole('link', { name: 'Page map', exact: true }).isVisible())
+      assert.equal(await note.inputValue(), 'Does a common later set have a point?')
+      assert.match(await task.innerText(), /owe a point/)
+      assert.doesNotMatch(await task.innerText(), /A ∩ B/)
+    }
+    await follow(page, /resume the whole/i)
+    assert.equal(await note.evaluate(el => document.activeElement === el), true)
+  })
+}

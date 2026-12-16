@@ -1,0 +1,22 @@
+id: cat.receipts.choice
+kind: definition
+cluster: cat-receipts
+status: draft
+body: The choice principle C1 asks that for each epic p ∶ A → B there be a right inverse s ∶ B
+  → A with p ∘ s = id_B.
+source:
+  path: library/sources/S.p490-493.choice.json
+  part: choice
+references:
+- S.p490-493.choice
+requires:
+- atom: cat.cancel.epi
+  capability: read
+  reason: Identify the arrows quantified over.
+- atom: cat.cancel.section
+  capability: read
+  reason: Read the right inverse equation.
+relations:
+- relation: contrasts-with
+  target: cat.receipts.points
+  reason: Compare splitting an epic with distinguishing two arrows by points.

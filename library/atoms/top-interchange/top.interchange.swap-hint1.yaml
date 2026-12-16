@@ -1,0 +1,18 @@
+id: top.interchange.swap-hint1
+kind: explanation
+cluster: top-interchange
+status: draft
+body: Can one light distinguish two permutations? Try input 0.
+source:
+  path: library/sources/B.x6.4.json
+  part: swap-hint1
+references:
+- arche.interchange.hints
+requires:
+- atom: x.top.interchange.swap
+  reason: Keep the full question and its conventions in view.
+  capability: read
+- atom: grp.permutations.cycle
+  reason: Each switch exchanges its two named positions and fixes the third, reading products rightmost
+    first.
+  capability: compute

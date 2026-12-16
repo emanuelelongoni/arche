@@ -15,6 +15,7 @@ import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.InternalGroups
 import Arche.Lessons.Category.PairCodes
 import Arche.Lessons.Category.Polarity
+import Arche.Lessons.Category.Receipts
 import Arche.Lessons.Category.Recursion
 import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.SetQuotients
@@ -115,6 +116,7 @@ import Arche.Lessons.Rings.IdealChains
 import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
 import Arche.Lessons.Loops
+import Arche.Lessons.Interchange
 import Arche.Lessons.Family
 import Arche.Lessons.CountableBase
 import Arche.Lessons.Baire

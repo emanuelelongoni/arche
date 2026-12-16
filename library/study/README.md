@@ -2,6 +2,19 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+[Can a blank change the order?](interchange.html) ties
+[Exercise 6.4](interchange.html#loops) in Bradley, Bryson and Terilla
+to [two tiles](interchange.html#tiles) and [two switches on three lights](interchange.html#switches).
+Try the algebra on its own or bring it back to a loop of loops. The page
+works offline without scripts. Keep the tab open to retain your notes.
+The [proof guide](../evidence/interchange.md) contains answers.
+
+[Can you issue a negative receipt?](receipts.html) follows an unsigned form.
+Try [two desks](receipts.html#desk), [a possible refusal](receipts.html#fork)
+or [the arrow category](receipts.html#arrows). Both tasks work offline
+without scripts. Close the survey or proof tab to return to your notes
+before reloading. The [proof guide](../evidence/receipts.md) contains answers.
+
 [Which keys came back?](polarity.html) starts with a receipt for a bunch
 of keys. Start instead at [the rectangle](polarity.html#comparison) or the
 [book club](polarity.html#return). The three questions work offline with

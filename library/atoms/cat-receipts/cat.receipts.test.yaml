@@ -1,0 +1,20 @@
+id: cat.receipts.test
+kind: definition
+cluster: cat-receipts
+status: draft
+body: In a family of permitted subsets, A ⇒ B denotes the greatest permitted X such that X ∩ A
+  ⊆ B, whenever it exists. We seek the two-way test X ⊆ (A ⇒ B) exactly when X ∩ A ⊆ B, for every
+  permitted X.
+source:
+  path: library/sources/S.p474-477.relative.json
+  part: test
+references:
+- S.p474-477.relative
+requires:
+- atom: cat.receipts.both
+  capability: read
+  reason: Read inclusion, intersection and greatestness.
+relations:
+- relation: illuminates
+  target: cat.receipts.negative
+  reason: Try B = ∅ to recover the disjointness question.

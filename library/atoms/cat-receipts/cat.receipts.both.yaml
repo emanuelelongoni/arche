@@ -1,0 +1,16 @@
+id: cat.receipts.both
+kind: definition
+cluster: cat-receipts
+status: draft
+body: For subsets of a fixed set T, write ∅ for the empty set, X ⊆ Y for inclusion allowing equality,
+  X ∩ Y for the members in both and X ∪ Y for those in at least one. Disjoint means having empty
+  intersection. The greatest qualifying set qualifies and contains all the others.
+source:
+  path: library/sources/S.p470-473.disjoint.json
+  part: both
+references:
+- arche.receipts.sets
+requires:
+- atom: cat.quotients.sets
+  capability: read
+  reason: Use membership and the equality test for sets.

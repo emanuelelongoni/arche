@@ -1,0 +1,37 @@
+id: top.interchange.unit.proof
+kind: proof
+cluster: top-interchange
+status: draft
+body: Erase a pause in the outer clock first. At the class level the two fixed-end homotopies yield
+  H(e,x) = x = H(x,e). The clock on the representative was rescaled. Now V(e,x) = T(H(Te,Tx)) = T(Tx)
+  = x since Te = e. Likewise V(x,e) = T(H(Tx,Te)) = T(Tx) = x.
+source:
+  path: library/sources/B.x6.4.json
+  part: unit.proof
+references:
+- arche.interchange.clock
+requires:
+- atom: top.interchange.square
+  reason: Read f(s,t), the outer and inner times, the four edges, H and the transposed operation V.
+  capability: read
+- atom: top.interchange.descent
+  reason: Treat H,V and the involution T as operations on classes independently of representatives.
+  capability: apply
+- atom: grp.foundations.neutral-element
+  reason: Erase e in either input position for either join.
+  capability: read
+- atom: top.interchange.paths
+  reason: Remove an initial or final pause through fixed-end homotopy.
+  capability: apply
+proves: top.interchange.unit
+steps:
+- id: pause
+  output: Remove either pause up to homotopy for H.
+- id: transpose
+  output: The fixed blank and T² = id give both unit equations for V.
+  after:
+  - pause
+lean:
+  declaration: Arche.Interchange.units
+  path: lean/Arche/Lessons/Interchange.lean
+  scope: Four class identities from pause and twice. The raw constant square is fixed by transposition.

@@ -1,0 +1,29 @@
+id: top.interchange.shift
+kind: statement
+cluster: top-interchange
+status: draft
+body: Use B Theorem 6.4, πₙ(X,b) ≃ πₙ₋₁(ΩX,k) for n ≥ 1 and constant loop k, and its iteration for n
+  = m + 2. Writing Y = ΩᵐX, with Ω⁰X = X and a constant loop as each new point, take F from based sphere
+  classes to π₁(ΩY,k) where k is now constant in Y. Use the group law transported along this bijection.
+source:
+  path: library/sources/B.x6.4.json
+  part: shift
+references:
+- B.p126-129.shift
+- B.p126-129.iteration
+- B.p126-129.group
+requires:
+- atom: top.interchange.spheres
+  reason: Work with based sphere classes, holding the marked point fixed during homotopy.
+  capability: read
+- atom: top.loops.paths
+  reason: Read a loop class at the indicated point with both ends fixed. Products run the right factor
+    first.
+  capability: read
+- atom: grp.foundations.transport-of-structure
+  reason: Pull multiplication back by F using F⁻¹ on the product of the two images.
+  capability: apply
+annotations:
+  quoted:
+  - The identification following B Theorem 6.4 is the explicit input F to sphere, with the interval
+    model of loops. The adjunction and sphere identifications are separate obligations.

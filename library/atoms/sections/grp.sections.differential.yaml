@@ -14,10 +14,13 @@ references:
 requires:
 - atom: grp.foundations.abelian-group
   capability: read
-  reason: Write the commuting kernel law additively.
+  reason: Add and subtract the three values in the abelian coefficient group A.
+- atom: grp.actions.action
+  capability: read
+  reason: Interpret x · c(y) using the given left action of Q on A.
 - atom: grp.homs.automorphism-group
   capability: read
-  reason: Interpret a left action by automorphisms and composition order.
+  reason: Read the maps on A as additive automorphisms under composition.
 - atom: grp.homs.homomorphism
   capability: read
-  reason: Read preservation of the group operation and the kernel.
+  reason: Read preservation of addition in A by each map a ↦ x · a.

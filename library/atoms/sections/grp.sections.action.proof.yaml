@@ -19,9 +19,12 @@ requires:
 - atom: grp.extensions.section
   capability: read
   reason: Read πs = id and the lift of the identity.
+- atom: grp.actions.action
+  capability: apply
+  reason: Check the identity and product laws using lifts, then verify the right action law after inversion.
 - atom: grp.homs.automorphism-group
   capability: read
-  reason: Interpret a left action by automorphisms and composition order.
+  reason: Compose the additive automorphisms of A in the order of the conjugating lifts.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: Project the product and its inverses, and map zero and negation through i.

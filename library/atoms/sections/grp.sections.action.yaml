@@ -21,9 +21,12 @@ requires:
 - atom: grp.foundations.abelian-group
   capability: read
   reason: Write the commuting kernel law additively.
+- atom: grp.actions.action
+  capability: read
+  reason: Read the left action laws on A and the reversed order for the right action a ◁ x.
 - atom: grp.homs.automorphism-group
   capability: read
-  reason: Interpret a left action by automorphisms and composition order.
+  reason: Read each map on A as a bijective additive homomorphism, with composition in Aut(A).
 - atom: grp.cosets.conjugate
   capability: read
   reason: Read the order of the conjugating elements.

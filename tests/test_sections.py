@@ -1,7 +1,9 @@
 """A factor-set reader can trace the printed sign separately from the two new tasks."""
 import json
 
-from conftest import run_tool
+import yaml
+
+from conftest import REPO, run_tool
 
 
 def read(key):
@@ -69,3 +71,30 @@ def test_published_imports_are_scoped_to_four_proofs_and_leave_the_passage_open(
         assert row["declaration"] == "Arche.Sections." + end
         assert row["test"] == "tests/sections.lean"
     assert report["release"]["completed"] == 0
+
+
+def atom(key):
+    return yaml.safe_load((REPO / "library/atoms/sections" / (key + ".yaml")).read_text())
+
+
+def test_each_action_consumer_distinguishes_the_laws_from_the_automorphisms():
+    for part, capability in (("action", "read"), ("action.proof", "apply"), ("differential", "read")):
+        links = {e["atom"]: e for e in atom("grp.sections." + part)["requires"]}
+        assert links["grp.actions.action"]["capability"] == capability
+        assert links["grp.homs.automorphism-group"]["capability"] == "read"
+        if part == "differential":
+            assert not any(key.startswith("grp.extensions.") for key in links)
+            assert all("kernel" not in e["reason"] for e in links.values())
+
+
+def test_each_hint_draws_on_the_matching_problem_without_assuming_the_solution():
+    for part, extra in (("lifts", "grp.extensions.section"), ("right", "grp.sections.differential")):
+        parent = atom("x.grp.sections." + part)
+        needs = {e["atom"]: e["capability"] for e in parent["requires"]}
+        first, second = parent["task"]["hints"]
+        core = {"grp.sections.room", "grp.foundations.eg-residues-under-addition"}
+        for hint, expected in ((first, core), (second, core | {extra})):
+            assert set(hint["requires"]) == set(hint["reasons"]) == expected <= needs.keys()
+            assert all(hint["reasons"][key] for key in expected)
+        assert all(needs[key] == "apply" for key in core)
+        assert needs[extra] == ("read" if part == "lifts" else "apply")

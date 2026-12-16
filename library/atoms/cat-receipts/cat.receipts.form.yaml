@@ -1,0 +1,21 @@
+id: cat.receipts.form
+kind: object
+cluster: cat-receipts
+status: draft
+body: Write 1 for a singleton. In the arrow category take I to be its identity 1 → 1.
+source:
+  path: library/sources/S.p438-441.arrows.json
+  part: form
+references:
+- arche.receipts.probes
+requires:
+- atom: cat.receipts.square
+  capability: read
+  reason: Use a function as an object.
+- atom: cat.cancel.functions
+  capability: read
+  reason: Locate the sole entry at either end.
+lean:
+  path: lean/Arche/Lessons/Category/Receipts.lean
+  declaration: Arche.Receipts.form
+  scope: Identity on PUnit in Type u.

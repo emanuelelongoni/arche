@@ -1,0 +1,22 @@
+id: top.interchange.sphere
+kind: statement
+cluster: top-interchange
+status: draft
+body: For every space X, b in X and n ≥ 2, the group πₙ(X,b) of based sphere classes with the group
+  law transported as in B Corollary 6.4.1 is abelian.
+source:
+  path: library/sources/B.x6.4.json
+  part: sphere
+references:
+- B.p126-129.promise
+- B.p134-137.higher
+requires:
+- atom: top.interchange.spheres
+  reason: Work with based sphere classes, holding the marked point fixed during homotopy.
+  capability: read
+- atom: top.interchange.shift
+  reason: Specify exactly which group operation the statement concerns.
+  capability: read
+- atom: grp.foundations.commutative-operation
+  reason: Ask for equality on reversing an arbitrary ordered pair.
+  capability: read

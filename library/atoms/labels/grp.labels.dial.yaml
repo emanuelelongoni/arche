@@ -1,0 +1,35 @@
+id: grp.labels.dial
+kind: example
+cluster: labels
+status: draft
+body: In any two-element subgroup {0, t}, t + t belongs to the pair and cannot equal t by cancellation.
+  Only 0 and 2 double to zero modulo four. Thus any order-two subgroup of C₄ is {0, 2}.
+source:
+  path: library/study/labels.html
+  first: 72
+  last: 76
+references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Use additive notation with identity zero and additive inverses.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Count all elements of the ambient group or of a subgroup, including zero.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Use the same addition on a subgroup and its ambient group.
+- atom: grp.foundations.subgroup-identity
+  capability: apply
+  reason: Every subgroup must contain the ambient identity.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Cancel the left t in t + t = t + 0 to rule out t ≠ 0 in that case.
+- atom: grp.zoo.cn
+  capability: compute
+  reason: Use just the additive model of Cₙ, reducing each sum modulo n.
+lean:
+  declaration: Arche.Labels.dialMiss
+  path: lean/Arche/Lessons/Labels.lean
+  scope: cancels extracts the second element and rules out t + t = t. doubles tests the four residues
+    for zero double. dialMiss identifies every possible pair.

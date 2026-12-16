@@ -1,0 +1,60 @@
+id: fld.draw.block.proof
+kind: proof
+cluster: straightedge
+status: draft
+body: Look immediately before z first appears. Degree four rules out the base. Over the preceding
+  field F write z²+bz+c = 0 by dimension and freshness. Subtract (z²−bz+b²−c)(z²+bz+c) from z⁴−2z−2.
+  The remainder is Az+B with A = −b³+2bc−2 and B = c²−b²c−2. If A ≠ 0 then z = −B/A lies in F. Thus
+  A = B = 0. Squaring −b³+2bc = 2 gives 4 = b⁶+4b²(c²−b²c) = b⁶+8b². Then b² in F is constructible
+  but satisfies the forbidden cubic.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: block.proof
+references:
+- arche.draw.return.answer
+proves: fld.draw.block
+steps:
+- id: first
+  output: Exclude the base.
+  after: []
+- id: reduce
+  output: Use the new quadratic equation.
+  after:
+  - first
+- id: force
+  output: Force both remainder coefficients to vanish.
+  after:
+  - reduce
+- id: eliminate
+  output: Recover a forbidden cubic in the preceding field.
+  after:
+  - force
+requires:
+- atom: fld.draw.tower
+  capability: read
+  reason: Read inclusions of real fields starting at ℚ with degree exactly two at each step.
+- atom: fld.choices.generator
+  capability: read
+  reason: Read the least generated field and minimal polynomial.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use closure under real field operations and divide only by a nonzero number.
+- atom: fld.draw.bounds
+  capability: apply
+  reason: Use the minimal polynomial degree bound and exclude degree one outside the field.
+- atom: fld.draw.quartic
+  capability: apply
+  reason: Rule out the rational base.
+- atom: fld.tower.obstruction
+  capability: apply
+  reason: Insert the generated field into the finite top field.
+- atom: fld.draw.reverse
+  capability: apply
+  reason: Mark the earlier element b².
+- atom: fld.draw.resolvent
+  capability: apply
+  reason: Exclude this mark by its cubic.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.noQuartic
+  scope: Every tower and real quartic root, by induction with extraction of the cubic in the predecessor.

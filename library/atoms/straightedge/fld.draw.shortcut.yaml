@@ -1,0 +1,20 @@
+id: fld.draw.shortcut
+kind: refuted-claim
+cluster: straightedge
+status: draft
+body: Every real number algebraic of power-of-two degree over ℚ is constructible.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: shortcut
+references:
+- arche.draw.return
+requires:
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+- atom: fld.choices.generator
+  capability: read
+  reason: Read the least generated field and minimal polynomial.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Interpret the degree as dimension over the indicated field.

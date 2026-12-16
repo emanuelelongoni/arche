@@ -1,0 +1,35 @@
+id: top.interchange.higher.proof
+kind: proof
+cluster: top-interchange
+status: draft
+body: Leave the first m iterations untouched. Take their resulting based space Y and apply the double
+  loop result at its basepoint. It requires no further property of Y, so also covers m = 0.
+source:
+  path: library/sources/B.x6.4.json
+  part: higher.proof
+references:
+- arche.interchange.return
+requires:
+- atom: top.loops.paths
+  reason: Read a loop class at the indicated point with both ends fixed. Products run the right factor
+    first.
+  capability: read
+- atom: top.interchange.spheres
+  reason: Use the constant loop as each new basepoint.
+  capability: read
+- atom: top.interchange.double
+  reason: Apply commutativity of the fundamental group of a loop space at the constant loop.
+  capability: apply
+proves: top.interchange.higher
+steps:
+- id: iterate
+  output: Form ΩᵐX.
+- id: apply
+  output: Use the square theorem there.
+  after:
+  - iterate
+lean:
+  declaration: Arche.Interchange.higher
+  path: lean/Arche/Lessons/Interchange.lean
+  scope: Unconditional commutativity of the iterated loop model at m+2 for every natural m and every
+    based space.

@@ -1,0 +1,52 @@
+id: x.fld.draw.build.solution
+kind: solution
+cluster: straightedge
+status: draft
+body: Reflect about a half for subtraction, project the height u−u/s on x = 1 for division, and
+  use reciprocals for products. The diameter from −r to 1 gives either square root on the vertical
+  axis. Over each earlier field a new element satisfies a monic quadratic by dimension, so square
+  completion marks it.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: build.solution
+references:
+- arche.draw.build.answer
+solves: x.fld.draw.build
+requires:
+- atom: x.fld.draw.build
+  capability: read
+  reason: Retain the intact task and inputs.
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+- atom: fld.draw.tower
+  capability: read
+  reason: Read inclusions of real fields starting at ℚ with degree exactly two at each step.
+- atom: fld.draw.plane
+  capability: read
+  reason: Read Cartesian points, the line and circle equations and field of definition.
+- atom: fld.draw.arithmetic
+  capability: apply
+  reason: Implement real field operations and extraction using actual marks.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use closure under real field operations and divide only by a nonzero number.
+- atom: fld.draw.square-root
+  capability: apply
+  reason: Take opposite heights for the midpoint construction.
+- atom: fld.draw.reverse
+  capability: apply
+  reason: Repeat through the supplied stages.
+- atom: fld.draw.bounds
+  capability: apply
+  reason: Use the minimal polynomial degree bound and exclude degree one outside the field.
+- atom: fld.draw.square
+  capability: apply
+  reason: Recover the element by completing the square.
+- atom: fld.choices.generator
+  capability: read
+  reason: Read the least generated field and minimal polynomial.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.workshop
+  scope: All arithmetic instructions and the general tower conclusion.

@@ -2,6 +2,19 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+[Can a blank change the order?](interchange.html) ties
+[Exercise 6.4](interchange.html#loops) in Bradley, Bryson and Terilla
+to [two tiles](interchange.html#tiles) and [two switches on three lights](interchange.html#switches).
+Try the algebra on its own or bring it back to a loop of loops. The page
+works offline without scripts. Keep the tab open to retain your notes.
+The [proof guide](../evidence/interchange.md) contains answers.
+
+[Can you issue a negative receipt?](receipts.html) follows an unsigned form.
+Try [two desks](receipts.html#desk), [a possible refusal](receipts.html#fork)
+or [the arrow category](receipts.html#arrows). Both tasks work offline
+without scripts. Close the survey or proof tab to return to your notes
+before reloading. The [proof guide](../evidence/receipts.md) contains answers.
+
 [Which keys came back?](polarity.html) starts with a receipt for a bunch
 of keys. Start instead at [the rectangle](polarity.html#comparison) or the
 [book club](polarity.html#return). The three questions work offline with
@@ -133,6 +146,12 @@ that [just adds](word-counts.html#counts), then check a proposed shortcut
 on the [six-hour clock](word-counts.html#clock). The page works offline
 with or without scripts. Keep the tab open to retain your attempt.
 The [proof guide](../evidence/word-counts.md) contains answers.
+
+[Which subgroup did I mean?](labels.html#labels) asks you to restore
+a faded mark on a group table. Try a [least-order question](labels.html#minimum)
+or start with [two panels](labels.html#extension). The three problems
+work offline without scripts. Close the other tab to return to your notes
+before reloading. The [proof guide](../evidence/labels.md) contains answers.
 
 [Which seat can you keep?](fixed-points.html) changes the moves on
 three seats. You can enter at [the orbit count](fixed-points.html#count)
@@ -329,6 +348,13 @@ height could describe one walk. Try the survey or start with a supplied
 basis. Then join two families and construct a functional. The
 [evidence guide](../evidence/basis-extension.md) marks the exact result
 available for a trace calculation.
+
+[How far can a compass reach?](straightedge.html) asks for two
+edges. Enter at [Aluffi VII, exercise 3.5](straightedge.html#ink),
+[the workshop](straightedge.html#build) or [a new order](straightedge.html#return).
+All four questions work offline with or without scripts. Close the other
+tab to resume the same notes before reload. The
+[proof guide](../evidence/straightedge.md) contains answers.
 
 [Can you send a root round a corner?](cube-routes.html) starts with
 the real cube root of two. Enter at [the missing number](cube-routes.html#missing),

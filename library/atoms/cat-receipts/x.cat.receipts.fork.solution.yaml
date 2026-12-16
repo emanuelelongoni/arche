@@ -1,0 +1,39 @@
+id: x.cat.receipts.fork.solution
+kind: solution
+cluster: cat-receipts
+status: draft
+body: To miss s, omit b too, since b leads to s. The record {r} has no later demands and works.
+  It is the greatest possibility, hence ¬A = {r}. Now omit r, again excluding b. This makes {s}
+  the greatest remaining possibility, so ¬¬A = A. The union {s, r} omits b. Refusal permits a
+  negative receipt at r but the possibility of reaching s still excludes it at b.
+source:
+  path: library/sources/S.p474-477.relative.json
+  part: fork.solution
+references:
+- arche.receipts.fork.answer
+requires:
+- atom: cat.receipts.branch
+  capability: apply
+  reason: Distinguish b from the final desks.
+- atom: cat.receipts.negative
+  capability: apply
+  reason: Test both greatest records and the claimed coverage.
+- atom: cat.receipts.fork.witness
+  capability: apply
+  reason: Apply the two exclusions before testing the union.
+solves: x.cat.receipts.fork
+steps:
+- id: first
+  output: Omit s then b.
+- id: second
+  output: Omit r then b.
+  after:
+  - first
+- id: coverage
+  output: Test b.
+  after:
+  - second
+lean:
+  path: lean/Arche/Lessons/Category/Receipts.lean
+  declaration: Arche.Receipts.fork
+  scope: Both disjointness and greatestness tests, recovery, union and the missing starting desk.

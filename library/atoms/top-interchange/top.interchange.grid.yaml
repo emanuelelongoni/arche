@@ -1,0 +1,15 @@
+id: top.interchange.grid
+kind: definition
+cluster: top-interchange
+status: draft
+body: For binary operations H and V on one set, interchange means H(V(a,c),V(b,d)) = V(H(a,b),H(c,d))
+  for all a,b,c,d. Think of a,b above c,d. Compare columns first with rows first.
+source:
+  path: library/sources/B.x6.4.json
+  part: grid
+references:
+- arche.interchange.blanks
+requires:
+- atom: grp.foundations.operation
+  reason: Each of H and V takes an ordered pair in one set to an element of that same set.
+  capability: read

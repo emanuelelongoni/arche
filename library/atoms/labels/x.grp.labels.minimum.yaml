@@ -1,0 +1,69 @@
+id: x.grp.labels.minimum
+kind: problem
+cluster: labels
+status: draft
+body: Among finite abelian groups determine separately the least order violating each assertion.
+  Every positive divisor of the order occurs as a subgroup size exactly once. Every subgroup is
+  characteristic. Give examples and rule out every smaller order.
+source:
+  path: library/study/labels.html
+  first: 98
+  last: 127
+references:
+- grp.zoo.false-abelian-one-subgroup-per-divisor
+- grp.zoo.false-subgroups-of-abelian-groups-are-characteristic
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Use additive notation with identity zero and additive inverses.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Check that addition commutes in the proposed example.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Count all elements of the ambient group or of a subgroup, including zero.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Use the same addition on a subgroup and its ambient group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Check a sum before and after the map. Composites act rightmost first.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: An automorphism must be both additive and bijective on the entire group.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Test membership of f(x) in the original subgroup for every automorphism and every member
+    x.
+task:
+  tools: You may use the divisibility conclusion of Lagrange’s theorem.
+  hints:
+  - prompt: Would at most one subgroup of each possible size settle both parts of the divisor assertion?
+    requires:
+    - atom: grp.foundations.subgroup
+      capability: read
+      reason: Use the same addition on a subgroup and its ambient group.
+    - atom: grp.foundations.order-of-group
+      capability: read
+      reason: Count all elements of the ambient group or of a subgroup, including zero.
+  - prompt: Try independent switches for an example. Use Lagrange and inspect subgroups of sizes
+      one and the whole group order.
+    requires:
+    - atom: grp.foundations.group
+      capability: read
+      reason: Use additive notation with identity zero and additive inverses.
+    - atom: grp.foundations.order-of-group
+      capability: read
+      reason: Count all elements of the ambient group or of a subgroup, including zero.
+    - atom: grp.foundations.subgroup
+      capability: read
+      reason: Use the same addition on a subgroup and its ambient group.
+    - atom: grp.zoo.cn
+      capability: compute
+      reason: Use just the additive model of Cₙ, reducing each sum modulo n.
+    - atom: grp.products.direct-product
+      capability: compute
+      reason: Add coordinates separately using the modulus of that factor.
+    - atom: grp.cosets.lagrange
+      capability: apply
+      reason: Use part 2 only. The order of any subgroup divides the finite group order.

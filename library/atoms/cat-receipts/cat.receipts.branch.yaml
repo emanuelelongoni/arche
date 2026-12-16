@@ -1,0 +1,19 @@
+id: cat.receipts.branch
+kind: object
+cluster: cat-receipts
+status: draft
+body: Desk b may send a form to either final desk, s or r. A permitted record is a subset of {b,
+  s, r} containing both s and r whenever it contains b.
+source:
+  path: library/sources/S.p474-477.relative.json
+  part: branch
+references:
+- arche.receipts.fork
+requires:
+- atom: cat.quotients.sets
+  capability: read
+  reason: Read the stage labels as three distinct elements.
+lean:
+  path: lean/Arche/Lessons/Category/Receipts.lean
+  declaration: Arche.Receipts.Persists
+  scope: The branching rule, with no further conditions at s and r.

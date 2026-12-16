@@ -1,0 +1,40 @@
+id: x.top.interchange.tiles.solution
+kind: solution
+cluster: top-interchange
+status: draft
+body: Make each inner join erase exactly one blank. Put x,e above e,y. Both columns and rows leave x
+  then y, so interchange gives H(x,y) = V(x,y) for every pair. Put e,y above x,e. The columns leave
+  x then y while the rows leave y then x. Hence H(x,y) = V(y,x) = H(y,x) by the first result on the
+  reversed pair. Since V = H it commutes too.
+source:
+  path: library/sources/B.x6.4.json
+  part: tiles.solution
+references:
+- arche.interchange.diagonals
+requires:
+- atom: top.interchange.grid
+  reason: Keep a,b on the top row and c,d below, reading H across and V down.
+  capability: read
+- atom: grp.foundations.neutral-element
+  reason: Erase e in either input position for either join.
+  capability: read
+- atom: grp.foundations.commutative-operation
+  reason: Ask for equality on reversing an arbitrary ordered pair.
+  capability: read
+solves: x.top.interchange.tiles
+steps:
+- id: agree
+  output: The rows x,e and e,y give H(x,y) = V(x,y).
+- id: cross
+  output: The rows e,y and x,e give H(x,y) = V(y,x).
+  after:
+  - agree
+- id: reverse
+  output: The first equality on the reversed pair yields H(y,x), so both operations commute.
+  after:
+  - cross
+lean:
+  declaration: Arche.Interchange.diagonals
+  path: lean/Arche/Lessons/Interchange.lean
+  scope: Two diagonal fillings, equality of operations and both commutativity laws on an arbitrary type.
+    No associativity assumed.

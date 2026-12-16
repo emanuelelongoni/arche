@@ -1,0 +1,20 @@
+id: cat.receipts.terminal
+kind: statement
+cluster: cat-receipts
+status: draft
+body: The arrow I is terminal in the arrow category of sets.
+source:
+  path: library/sources/S.p438-441.arrows.json
+  part: terminal
+references:
+- arche.receipts.probes
+requires:
+- atom: cat.receipts.form
+  capability: read
+  reason: Fix the target of every square.
+- atom: cat.receipts.square
+  capability: read
+  reason: Read arbitrary morphisms to I as pairs of functions.
+- atom: cat.products.empty
+  capability: read
+  reason: Require exactly one arrow from every source.

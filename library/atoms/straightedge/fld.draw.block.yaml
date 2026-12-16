@@ -1,0 +1,17 @@
+id: fld.draw.block
+kind: statement
+cluster: straightedge
+status: draft
+body: No real root z of X⁴−2X−2 lies in any real quadratic tower.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: block
+references:
+- arche.draw.return.answer
+requires:
+- atom: fld.draw.tower
+  capability: read
+  reason: Read inclusions of real fields starting at ℚ with degree exactly two at each step.
+- atom: fld.choices.generator
+  capability: read
+  reason: Read the least generated field and minimal polynomial.

@@ -1,0 +1,39 @@
+id: fld.draw.circles.proof
+kind: proof
+cluster: straightedge
+status: draft
+body: Subtract normalised equations. If both linear terms vanished the constant would vanish as
+  well at a common point. This would give identical equations. Use the resulting line with the first
+  circle.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: circles.proof
+references:
+- arche.draw.double.answer
+proves: fld.draw.circles
+steps:
+- id: subtract
+  output: Cancel both squares.
+  after: []
+- id: check
+  output: Rule out a degenerate line.
+  after:
+  - subtract
+- id: cut
+  output: Apply line and circle intersection.
+  after:
+  - check
+requires:
+- atom: fld.draw.plane
+  capability: read
+  reason: Read Cartesian points, the line and circle equations and field of definition.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use closure under real field operations and divide only by a nonzero number.
+- atom: fld.draw.cut
+  capability: apply
+  reason: Cross the recovered line with one of the circles.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.cancelCircles
+  scope: Any common point and distinct coefficient triples.

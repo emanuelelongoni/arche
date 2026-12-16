@@ -1,0 +1,22 @@
+id: top.interchange.higher
+kind: statement
+cluster: top-interchange
+status: draft
+body: For any based space X and any m ≥ 0 take Y = ΩᵐX, with Ω⁰X = X and a constant loop as each new
+  point. The loop model for dimension m+2, namely π₁(ΩY,k) with k the constant loop in Y, is abelian.
+source:
+  path: library/sources/B.x6.4.json
+  part: higher
+references:
+- arche.interchange.return
+requires:
+- atom: top.loops.paths
+  reason: Read a loop class at the indicated point with both ends fixed. Products run the right factor
+    first.
+  capability: read
+- atom: top.interchange.spheres
+  reason: Iterate Ω at the current basepoint.
+  capability: read
+- atom: grp.foundations.commutative-operation
+  reason: Ask for equality on reversing an arbitrary ordered pair.
+  capability: read

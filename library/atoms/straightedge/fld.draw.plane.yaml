@@ -1,0 +1,17 @@
+id: fld.draw.plane
+kind: definition
+cluster: straightedge
+status: draft
+body: Use real coordinates. For a subfield F of ℝ, a line or circle is defined over F if it has
+  an equation ax + by + c = 0 (a,b not both zero) or x² + y² + ax + by + c = 0 respectively with
+  a,b,c in F. A circle with centre (u,v) through (s,t) satisfies (x−u)² + (y−v)² = (s−u)² + (t−v)².
+  Nonparallel lines with normals (a,b) and (e,f) have af−be ≠ 0.
+source:
+  path: library/sources/A.xVII.3.5.json
+  part: plane
+references:
+- arche.draw.ink.help
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Restrict the allowed real arithmetic to a subfield.

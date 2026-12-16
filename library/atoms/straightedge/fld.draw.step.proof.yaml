@@ -1,0 +1,45 @@
+id: fld.draw.step.proof
+kind: proof
+cluster: straightedge
+status: draft
+body: Trap the degree. The monic polynomial X² − x² over F vanishes at x, so the minimal polynomial
+  has degree at most two. The missing element rules out degree one. Read this degree on the simple
+  extension.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: step.proof
+references:
+- arche.draw.double.answer
+proves: fld.draw.step
+steps:
+- id: bound
+  output: Use the monic witness.
+  after: []
+- id: exclude
+  output: Use freshness.
+  after:
+  - bound
+- id: read
+  output: Interpret the degree.
+  after:
+  - exclude
+requires:
+- atom: fld.choices.generator
+  capability: read
+  reason: Read the least generated field and minimal polynomial.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Interpret the degree as dimension over the indicated field.
+- atom: fld.draw.bounds
+  capability: apply
+  reason: Use the minimal polynomial degree bound and exclude degree one outside the field.
+- atom: fld.choices.powers
+  capability: apply
+  reason: Read a simple extension degree from its minimal polynomial.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use closure under real field operations and divide only by a nonzero number.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.quadratic
+  scope: Exactly two for any real subfield and fresh square root.

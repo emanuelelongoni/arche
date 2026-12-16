@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which subgroup did I mean? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<style>
+  main { overflow-wrap: anywhere }
+  @media (scripting: enabled) { main:has(section:target, section :target) section:not(:target):not(:has(:target)),
+  main:not(:has(section:target, section :target)) section:not(:first-of-type) { display: none } }
+  nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem }
+</style>
+<header><strong>Archē</strong> Group theory</header>
+<main>
+  <div class="meta">Counterexamples <span>Draft</span></div>
+  <h1>Which subgroup did I mean?</h1>
+  <nav aria-label="Questions">
+    <a href="#labels">Two labels</a>
+    <a href="#minimum">How small?</a>
+    <a href="#extension">The larger panel</a>
+  </nav>
+  <p class="note">Each question stands alone. The larger panel gives away a candidate.
+    Edit or erase notes here until reload. Nothing is sent or marked.
+    Keep this tab open when visiting another reading.</p>
+  <section id="labels" aria-labelledby="two" tabindex="-1">
+    <h2 id="two">Two labels, one group</h2>
+    <p class="lead">I marked a subgroup on a group table. The ink has faded.
+      I still know its size. Can you put the mark back?</p>
+    <p>Now suppose the ink survived, but someone has renamed all the
+      elements. The new names still obey the old addition table. Must
+      every marked element have received the name of another marked
+      element, or kept its own?</p>
+    <ol>
+      <li>Does every finite abelian group have exactly one subgroup of
+        order d for each positive divisor d of its order?</li>
+      <li>In an abelian group, is every subgroup characteristic?</li>
+    </ol>
+    <p>Settle both. Try to break both promises with one group.
+      Say what someone would need to check in each case. Save the question of
+      the least possible group order for a separate attempt.</p>
+    <details>
+      <summary>What does a change of names have to do?</summary>
+      <div>
+        <p>Use an abelian group, written with commutative addition and identity 0.
+          A subgroup contains 0 and is closed under addition and negatives.
+          Order means the number of elements. A legal renaming is an automorphism,
+          a bijection f of the group to itself with f(x + y) = f(x) + f(y).</p>
+        <p>H is characteristic if for every such f and every x in H,
+          f(x) belongs to H. One name may change to another inside H.</p>
+      </div>
+    </details>
+    <label for="ink">What information have I lost?</label>
+    <textarea id="ink" rows="3" autocomplete="off"></textarea>
+    <details>
+      <summary>First hint · weigh the promises</summary>
+      <div><p>For a chosen divisor, try producing two rivals.
+        For the second question, which map and which element would
+        let someone else check the failure?</p></div>
+    </details>
+    <details>
+      <summary>Second hint · concentrate the search</summary>
+      <div><p>Could the mark cover just 0 and one other element t?
+        Where could t + t land? Test a dial with four positions.
+        Then spend the same four positions on two independent switches.</p></div>
+    </details>
+    <details class="solution">
+      <summary>Check both promises</summary>
+      <div>
+        <p>Design the failure first. To get two rival pairs, look for
+          two different nonzero elements that cancel themselves.</p>
+        <p><strong>Keep the miss.</strong> In a subgroup {0, t} with t ≠ 0,
+          t + t must lie in the pair. It cannot equal t, by cancellation.
+          On the dial C₄, add modulo 4. Test 0, 1, 2, 3.
+          Only 0 and 2 double to zero. Only 2 qualifies. This rules out two rival pairs
+          on that dial. It says nothing about a different table of the same size.</p>
+        <p><strong>Change the table.</strong> Add two bits separately modulo 2.
+          The Klein four-group V = C₂ × C₂ is abelian, with elements
+          00, 10, 01, 11. The pairs A = {00, 10} and B = {00, 01}
+          are subgroups. Each contains zero, and each extra element is its
+          own negative and adds to itself to give zero. They differ at 10.
+          Since 2 divides 4, the first promise fails.</p>
+        <p><strong>Make a move.</strong> Two rivals leave a question open.
+          Could a table really be renamed to move one onto the other?
+          Swap the bits. Adding before the swap or after it gives the same
+          pair of sums in reversed order. A second swap undoes the first.
+          So this is an automorphism. It sends 10 to 01, outside A,
+          and 00 to itself. It takes A onto B. A is not characteristic.</p>
+        <p>For the first question, two subgroups sufficed. For the second,
+          keep the map as part of your answer. On the larger panel you can
+          test how much freedom two rival marks really give you.</p>
+        <p class="note">Know kernels? Compare <a href="carry.html#switch" target="_blank" rel="noopener">two clicks on these tables</a>. Close that tab to return.</p><a href="#ink">Revisit my two answers</a>
+        <a href="#minimum">Try the size question</a>
+        <a href="#extension">Try a change of panel</a>
+      </div>
+    </details>
+  </section>
+  <section id="minimum" aria-labelledby="least" tabindex="-1">
+    <h2 id="least">How small could a failure be?</h2>
+    <p>Work with finite abelian groups. For each of these promises find the
+      least possible order of a group where it fails. Give a counterexample
+      and rule out <em>all</em> smaller orders. The minima could differ.</p>
+    <ol>
+      <li>Each positive divisor of the group order occurs as a subgroup
+        order exactly once.</li>
+      <li>Every subgroup is characteristic.</li>
+    </ol>
+    <p class="note">Write addition with identity 0. Order counts elements.
+      A subgroup contains 0 and is closed under addition and negatives.
+      An automorphism is an additive bijection of a group to itself.
+      Characteristic means that every automorphism carries each member
+      back into the subgroup. You may quote Lagrange’s theorem.</p>
+    <label for="bound">My examples and my exclusions</label>
+    <textarea id="bound" rows="3" autocomplete="off"></textarea>
+    <details>
+      <summary>First hint · what has to be excluded?</summary>
+      <div><p>Suppose you know that there are never two subgroups of a
+        given size in a smaller group. Which part of the first promise
+        still needs checking?</p></div>
+    </details>
+    <details>
+      <summary>Second hint · inspect the ends</summary>
+      <div><p>Try a pair of independent switches to get an upper bound.
+        For the lower bound use Lagrange’s theorem. The size of a subgroup
+        divides the size of its group. Which subgroups have sizes 1 and
+        the whole group order?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Compare the two minima</summary>
+      <div>
+        <p>Use a single example for two upper bounds. Then work with
+          sizes alone, so that no smaller table can slip through.</p>
+        <p><strong>Reach four.</strong> In the abelian Klein four-group,
+          add two bits separately modulo 2. Both {00, 10} and {00, 01}
+          contain zero, and each extra element cancels itself. These are
+          distinct subgroups of size 2, a divisor of 4. Swapping the bits
+          preserves addition coordinate by coordinate and undoes itself.
+          It takes 10 outside the first subgroup.</p>
+        <p><strong>Exhaust the divisors.</strong> Below four, the group
+          order n is 1, 2 or 3. Every positive divisor is 1 or n.
+          The only subgroup of order 1 is {0} since every subgroup
+          contains zero. The only subgroup of order n is the whole
+          group since a subset of a finite set with the same size is
+          that set. Both exist. At n = 1 they coincide and there is
+          just one divisor to consider.</p>
+        <p><strong>Exhaust the subgroups.</strong> By Lagrange, every
+          subgroup has one of those orders. Every automorphism fixes zero
+          and carries the whole group into itself. So both are characteristic.
+          Each minimum is four. We used commutativity to qualify the example.
+          The exclusion works even without it.</p>
+        <a href="#ink">Return to my labels</a>
+        <a href="#extension">Change the panel</a>
+      </div>
+    </details>
+  </section>
+  <section id="extension" aria-labelledby="larger" tabindex="-1">
+    <h2 id="larger">A larger panel</h2>
+    <p class="lead">Two switches make a small panel V. A new model replaces
+      the first switch by a dial. Its opposite positions play the part of
+      off and on. Can you keep your old shortcuts?</p>
+    <p>Write Cₙ for the residues with addition modulo n. In V = C₂ × C₂
+      and W = C₄ × C₂ add each coordinate separately. Put h(0) = 0 and
+      h(1) = 2 in C₄. Install the old panel by j(x, y) = (h(x), y).
+      Check that j is injective and preserves addition.</p>
+    <p>Check that both shortcuts are automorphisms of V.</p>
+    <ul>
+      <li>s(x, y) = (y, x)</li>
+      <li>t(x, y) = (x + y, y)</li>
+    </ul>
+    <p>For each shortcut f, decide if an automorphism F of W can extend
+      it. Construct F or show why none exists. You need</p>
+    <p class="formula">F(j(v)) = j(f(v)) for every v in V.</p>
+    <svg viewBox="0 0 258 152" role="img"
+      aria-label="From V to W take first f then j, or first j then F. The two results must agree on every input.">
+      <text x="35" y="26">V</text><text x="223" y="26">V</text>
+      <text x="35" y="145">W</text><text x="223" y="145">W</text>
+      <path d="M56 19 H199 l-7 -5 m7 5 l-7 5 M56 138 H199 l-7 -5 m7 5 l-7 5"/>
+      <path d="M35 41 V112 l-5 -7 m5 7 l5 -7 M223 41 V112 l-5 -7 m5 7 l5 -7"/>
+      <text x="129" y="12">f</text><text x="129" y="128">F</text>
+      <text x="20" y="78">j</text><text x="208" y="78">j</text>
+    </svg>
+    <fieldset>
+      <legend>Reading the square</legend>
+      <label><input name="prior" type="radio" value="learn" checked> Walk round the square</label>
+      <label><input name="prior" type="radio" value="known"> I know how to compose maps</label>
+    </fieldset>
+    <div class="guided">
+      <p>Start at the upper left with any pair of bits. Going right then down
+        uses the shortcut first. Going down then right uses its proposed
+        replacement on the larger panel. Check both routes end at the same
+        setting. An injective map keeps distinct inputs distinct.
+        An automorphism is an additive bijection from a group to itself.</p>
+      <p class="note"><a href="forget.html" target="_blank" rel="noopener">Visit the lamp controller</a>
+        for a shorter question about preserving an operation. Close the other tab
+        and <a href="#install">resume the panel</a>.</p>
+    </div>
+    <p class="short">Seek an additive bijection W → W with F ∘ j = j ∘ f.</p>
+    <label for="install">My two designs or obstructions</label>
+    <textarea id="install" rows="3" autocomplete="off"></textarea>
+    <details>
+      <summary>First hint · ask more of the picture</summary>
+      <div><p>What does an additive map do to a double z + z?
+        Which old settings can you reach on the new panel by doing the
+        same thing twice?</p></div>
+    </details>
+    <details>
+      <summary>Second hint · test one input</summary>
+      <div><p>Follow (1, 0) along each route. For a construction, try
+        turning the dial by an amount that depends on the second switch.
+        What should that amount be when the switch is on?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Compare the two shortcuts</summary>
+      <div>
+        <p>Look for a relation with one of the <em>new</em> settings.
+          Preserving just the sums on the old panel may miss it.</p>
+        <p><strong>Install.</strong> The two values of h differ. It preserves
+          addition when one bit is zero, and 2 + 2 = 0 modulo 4 handles
+          the two ones. Thus j preserves sums and is injective, coordinate
+          by coordinate.</p>
+        <p><strong>Test locally.</strong> The swap s preserves sums by exchanging
+          coordinates and is its own inverse. For t, the first coordinate of
+          the transformed sum is (x + x′) + (y + y′). This equals
+          (x + y) + (x′ + y′) by commutativity and associativity.
+          The second coordinate is untouched. Applying t twice adds y twice,
+          which adds zero. Both are automorphisms of V.</p>
+        <p><strong>Obstruct s.</strong> On W, j(1, 0) = (2, 0) is twice (1, 0).
+          An additive F must send this to twice F(1, 0). Every double in W
+          has second coordinate zero. But j(s(1, 0)) = (0, 1).
+          So s cannot extend even to an additive map.</p>
+        <p><strong>Extend t.</strong> Set F(u, y) = (u + h(y), y).
+          This preserves sums because h does and addition in C₄ commutes.
+          It undoes itself because h(y) is 0 or 2. On input j(x, y),
+          its first coordinate is h(x) + h(y) = h(x + y). Its second is y.
+          This is exactly j(t(x, y)).</p>
+        <p><strong>Back to the faded mark.</strong> In V mark {00, 10} and
+          {00, 01}. Each extra element cancels itself, so these are subgroups.
+          Their images are subgroups by additivity of j, of order two by
+          injectivity. Could an automorphism of W take the first image onto
+          the second? It would have to hit (0, 1) from zero or (2, 0).
+          It fixes zero and the other input is a double. Neither works.
+          Even the identity fails, so the marks are distinct.</p>
+        <p>Two rivals tell you about size. To move a mark you need a
+          symmetry of the <em>whole</em> table.</p>
+        <a href="#ink">Return to my labels</a>
+      </div>
+    </details>
+  </section>
+  <details class="evidence">
+    <summary>Inspect the evidence · contains answers</summary>
+    <div>
+      <p>Open each file separately. If your browser downloads it, open it as text.
+        Close the visitor to return to this tab.</p>
+      <ul>
+        <li>Two labels · <a target="_blank" rel="noopener" href="../atoms/labels/x.grp.labels.ink.solution.yaml">Search</a>,
+          <a target="_blank" rel="noopener" href="../atoms/labels/grp.labels.rivals.yaml">Rival pairs</a>,
+          <a target="_blank" rel="noopener" href="../atoms/labels/grp.labels.move.yaml">Moving a mark</a>.
+          See the <a target="_blank" rel="noopener" href="../atoms/techniques/tech.search-the-small-groups-first.yaml">technique</a>
+          and the <a target="_blank" rel="noopener" href="../atoms/zoo/grp.zoo.v4.yaml">group table</a>.</li>
+        <li>Two tables only · <a target="_blank" rel="noopener" href="../evidence/replays/labels.json">Sage search record</a>.</li>
+        <li>Least order · <a target="_blank" rel="noopener" href="../atoms/labels/grp.labels.bound.proof.yaml">Size proof</a>
+          and <a target="_blank" rel="noopener" href="../atoms/labels/x.grp.labels.minimum.solution.yaml">both minima</a>.</li>
+        <li>Panel · <a target="_blank" rel="noopener" href="../atoms/labels/x.grp.labels.extension.solution.yaml">Extension</a>
+          and <a target="_blank" rel="noopener" href="../atoms/labels/grp.labels.return.yaml">Return</a>.</li>
+        <li><a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Labels.lean">Lean source</a>,
+          <a target="_blank" rel="noopener" href="../../tests/labels.lean">Type checks</a>,
+          <a target="_blank" rel="noopener" href="../evidence/labels.md">Proof guide</a>.</li>
+      </ul>
+      <nav aria-label="Resume an attempt">
+        <a href="#ink">Resume my labels</a>
+        <a href="#bound">Resume my exclusions</a>
+        <a href="#install">Resume my designs</a>
+      </nav>
+    </div>
+  </details>
+</main>
+</html>

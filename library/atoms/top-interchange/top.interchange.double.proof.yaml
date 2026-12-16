@@ -1,0 +1,43 @@
+id: top.interchange.double.proof
+kind: proof
+cluster: top-interchange
+status: draft
+body: Take arbitrary classes x and y, either or both possibly equal to e. Put x,e above e,y,
+  then e,y above x,e. Use interchange on classes with the common two-sided unit.
+  The Eckmann–Hilton argument gives H = V and both commute. In the fundamental group
+  xy = H(y,x) = H(x,y) = yx because the right factor travels first.
+source:
+  path: library/sources/B.x6.4.json
+  part: double.proof
+references:
+- arche.interchange.return
+requires:
+- atom: top.interchange.square
+  reason: Read f(s,t), the outer and inner times, the four edges, H and the transposed operation V.
+  capability: read
+- atom: top.loops.paths
+  reason: Read a loop class at the indicated point with both ends fixed. Products run the right factor
+    first.
+  capability: read
+- atom: top.interchange.unit
+  reason: Supply the class of the all-constant square for every unit law.
+  capability: apply
+- atom: top.interchange.cuts
+  reason: Supply equality of both readings for every four classes.
+  capability: apply
+- atom: top.interchange.laws
+  reason: Use both diagonal fillings to obtain H = V and commutativity of H.
+  capability: apply
+proves: top.interchange.double
+steps:
+- id: fill
+  output: Apply both diagonal fillings to classes.
+- id: read
+  output: Read the right factor first to translate to the group operation.
+  after:
+  - fill
+lean:
+  declaration: Arche.Interchange.doubleLoops
+  path: lean/Arche/Lessons/Interchange.lean
+  scope: Commutativity in the actual fundamental group of the loop space at the constant loop. See squares
+    for equality and commutativity of both joins.

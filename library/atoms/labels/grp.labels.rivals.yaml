@@ -1,0 +1,51 @@
+id: grp.labels.rivals
+kind: witness
+cluster: labels
+status: draft
+body: Add two bits separately modulo two. This abelian group has four elements. A = {00, 10} and
+  B = {00, 01} contain zero. In each, the other element cancels itself, so sums and negatives stay
+  in the pair. They differ at 10 and both have order two, a divisor of four.
+source:
+  path: library/study/labels.html
+  first: 77
+  last: 82
+references:
+- grp.zoo.false-abelian-one-subgroup-per-divisor.witness
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Use additive notation with identity zero and additive inverses.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Check that addition commutes in the proposed example.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Count all elements of the ambient group or of a subgroup, including zero.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Use the same addition on a subgroup and its ambient group.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Check zero, sums and negatives to certify a marked pair as a subgroup.
+- atom: grp.zoo.cn
+  capability: compute
+  reason: Use just the additive model of Cₙ, reducing each sum modulo n.
+- atom: grp.products.direct-product
+  capability: compute
+  reason: Add coordinates separately using the modulus of that factor.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Use the two-bit model of the Klein four-group with 00 as identity.
+refutes: grp.zoo.false-abelian-one-subgroup-per-divisor
+steps:
+- id: pairs
+  output: The two marked sets pass the subgroup test.
+- id: size
+  output: They have the same size two but differ at 10. Two divides four.
+  after:
+  - pairs
+lean:
+  declaration: Arche.Labels.rivals
+  path: lean/Arche/Lessons/Labels.lean
+  scope: Two subgroups, with distinctness and failure of the universal existence-and-uniqueness
+    claim on V. No subgroup count or minimality inferred.

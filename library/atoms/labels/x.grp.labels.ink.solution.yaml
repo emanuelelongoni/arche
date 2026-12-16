@@ -1,0 +1,85 @@
+id: x.grp.labels.ink.solution
+kind: solution
+cluster: labels
+status: draft
+body: Aim for two distinct subgroups of size two. In C₄ only 2 is nonzero with zero double. Try
+  two independent switches instead. In C₂ × C₂ the distinct subgroups A = {00, 10} and B = {00,
+  01} have size two dividing four. To defeat the second promise, use the additive involution exchanging
+  coordinates. It takes 10 outside A.
+source:
+  path: library/study/labels.html
+  first: 68
+  last: 91
+references:
+- tech.search-the-small-groups-first
+- grp.zoo.counterexamples
+- grp.carry.machines
+relations:
+- relation: illuminates
+  target: grp.carry.machines
+  reason: The two tables reappear with maps marking hidden moves. Compare the doubles of allowed lifts.
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Use additive notation with identity zero and additive inverses.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Check that addition commutes in the proposed example.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Count all elements of the ambient group or of a subgroup, including zero.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Use the same addition on a subgroup and its ambient group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Check a sum before and after the map. Composites act rightmost first.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: An automorphism must be both additive and bijective on the entire group.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Test membership of f(x) in the original subgroup for every automorphism and every member
+    x.
+- atom: grp.zoo.cn
+  capability: compute
+  reason: Use just the additive model of Cₙ, reducing each sum modulo n.
+- atom: grp.products.direct-product
+  capability: compute
+  reason: Add coordinates separately using the modulus of that factor.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Use the two-bit model of the Klein four-group with 00 as identity.
+- atom: grp.labels.dial
+  capability: apply
+  reason: Check why the four-position dial cannot supply two rival pairs.
+- atom: grp.labels.rivals
+  capability: apply
+  reason: Use the distinct pairs of size two in the same four-element abelian group.
+- atom: grp.labels.move
+  capability: apply
+  reason: The swap of the two bits takes a member outside its marked pair.
+solves: x.grp.labels.ink
+steps:
+- id: miss
+  output: The dial has only one eligible nonzero element.
+  inputs:
+  - grp.labels.dial
+- id: search
+  output: Replace a cyclic table by two independent switches to obtain rival pairs.
+  technique: tech.search-the-small-groups-first
+  after:
+  - miss
+  inputs:
+  - grp.labels.rivals
+- id: rename
+  output: Exchange the bits to carry 10 outside A.
+  after:
+  - search
+  inputs:
+  - grp.labels.move
+lean:
+  declaration: Arche.Labels.rivals
+  path: lean/Arche/Lessons/Labels.lean
+  scope: The two-subgroup step. dialMiss records the earlier failure and moveMark gives the separate
+    automorphism witness.

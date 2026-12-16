@@ -35,6 +35,11 @@ steps:
   output: The four divisors of 6 give the four orders in GF(729).
   after:
   - binary
+- id: count
+  output: Each list gives exactly four actual subfields, including the two endpoints.
+  after:
+  - binary
+  - ternary
 lean:
   path: lean/Arche/Lessons/Subfields.lean
   declaration: Arche.Subfields.both

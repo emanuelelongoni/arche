@@ -46,6 +46,13 @@ is assumed in the count.
 | [Change of base](../atoms/finite-fields/x.fld.finite.over-four.solution.yaml) | `changeBase` starts with **any** B in E of the indicated size. `allOrders` counts all six subfields of GF(4096). The second use of `listOrders` filters by 2 dividing d. Its domain is the actual set of subfields containing B. The last conjunct supplies [the size counterexample](../atoms/finite-fields/fld.finite.threshold.witness.yaml) by taking degree three. |
 | [Return to the tower](../study/finite-towers.html) | The question about doubling degrees reuses [the missing cubic](../atoms/finite-fields/fld.finite.eight.yaml), `Arche.FiniteTowers.missingCubic` and `eight`. A generator must occur in a single stage. A comparison with one finite upper field would not suffice to test a union. |
 
+The coverage report binds the four proof records to the import test.
+Its hash check covers the statement, proof, certificate, test and pins.
+The two solutions and two witnesses have their own Lean links. The
+programme report still lists them as unassessed because the import
+ledger recognises proof records only. Use the rows above and the
+public test to check their scope.
+
 ## Check and continue
 
 At `6b5be1cc` the pinned Lake build completed 18,607 jobs using a local

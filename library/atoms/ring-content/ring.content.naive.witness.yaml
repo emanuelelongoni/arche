@@ -1,0 +1,43 @@
+id: ring.content.naive.witness
+kind: witness
+cluster: ring-content
+status: draft
+body: Take the degree one polynomial 6X + 9. In ℤ[X] the split into 3 and 2X + 3 uses two nonunits.
+  In ℚ[X] the same split has the unit 3 and the line is irreducible by the degree argument.
+source:
+  path: library/sources/R.p155-158.gauss.json
+  part: naive.witness
+references:
+- arche.content.line.answer
+requires:
+- atom: ring.content.extract.proof
+  capability: apply
+  reason: Supply the integer split.
+- atom: ring.content.units
+  capability: apply
+  reason: Test the constant 3 and the line in the two rings.
+- atom: ring.content.maps
+  capability: apply
+  reason: Preserve the product under coefficient change.
+- atom: ring.forced.rationals
+  capability: apply
+  reason: Take 1/3 as an inverse in ℚ.
+- atom: ring.content.linear.proof
+  capability: apply
+  reason: Prove irreducibility over ℚ for every possible split.
+refutes: ring.content.naive
+lean:
+  path: lean/Arche/Lessons/Rings/Content.lean
+  declaration: Arche.RingContent.failedTransfer
+  scope: Exhibit the positive degree, rational irreducibility and integer failure via overRationals
+    and overIntegers.
+steps:
+- id: integer
+  output: Split into nonunits over ℤ.
+- id: rational
+  output: Degree one proves rational irreducibility.
+- id: failure
+  output: The hypothesis holds and the conclusion fails.
+  after:
+  - integer
+  - rational

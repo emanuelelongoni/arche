@@ -1,0 +1,23 @@
+id: ring.content.gcd
+kind: definition
+cluster: ring-content
+status: draft
+body: Use the positive gcd of the coefficients of a nonzero integer polynomial as its content. A
+  primitive polynomial has content 1. Equivalently, every integer dividing all coefficients is a
+  unit. The primitive part is obtained by dividing out the content.
+source:
+  path: library/sources/R.p151-154.polynomials.json
+  part: gcd
+references:
+- R.p151-154.gcd
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read integer coefficients and ignore trailing zeroes.
+- atom: ring.content.criteria
+  capability: read
+  reason: Recognise a common divisor and a unit in the integer ring.
+annotations:
+  quoted:
+  - Use ordinary integer gcd arithmetic and scaling. Lean uses Polynomial.isPrimitive_iff_content_eq_one
+    and Polynomial.C_dvd_iff_dvd_coeff to identify the two tests.

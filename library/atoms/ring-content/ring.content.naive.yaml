@@ -1,0 +1,20 @@
+id: ring.content.naive
+kind: refuted-claim
+cluster: ring-content
+status: draft
+body: Every nonconstant integer polynomial that is irreducible over ℚ is irreducible over ℤ.
+source:
+  path: library/sources/R.p155-158.gauss.json
+  part: naive
+references:
+- arche.content.line
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret irreducibility in each ring.
+- atom: ring.forced.rationals
+  capability: read
+  reason: Use the inclusion into ℚ.
+- atom: ring.content.maps
+  capability: read
+  reason: Apply it to each coefficient.

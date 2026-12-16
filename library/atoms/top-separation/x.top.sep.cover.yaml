@@ -1,0 +1,21 @@
+id: x.top.sep.cover
+kind: problem
+cluster: top-separation
+status: draft
+body: In a Hausdorff space construct disjoint opens about x and a compact K missing x. Include
+  K empty and deduce that K is closed. You may choose one pair for each forbidden reading.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: cover
+references:
+- arche.sep.compact
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: Use compactness for ambient open covers and the disjoint-open test.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read finite intersections and arbitrary unions.
+- atom: top.family.background
+  capability: read
+  reason: Use the pointwise test for openness in the last part.

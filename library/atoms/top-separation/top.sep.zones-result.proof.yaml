@@ -1,0 +1,37 @@
+id: top.sep.zones-result.proof
+kind: proof
+cluster: top-separation
+status: draft
+body: Both closed sets are compact. Apply the two-team construction, then the closed-set
+  shrinking criterion.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: zones-result.proof
+references:
+- arche.sep.zones.answer
+requires:
+- atom: top.sep.cut
+  capability: apply
+  reason: At prepare get compactness from closedness.
+- atom: top.sep.teams
+  capability: apply
+  reason: At separate apply the compact pair result.
+- atom: top.sep.normal
+  capability: apply
+  reason: At return obtain the shrinking rule.
+proves: top.sep.zones-result
+steps:
+- id: prepare
+  output: Both closed sets are compact.
+- id: separate
+  output: Disjoint compact sets have disjoint open neighbourhoods.
+  after:
+  - prepare
+- id: return
+  output: Shrink around the entire closed set.
+  after:
+  - separate
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.zones
+  scope: Each closed A satisfies Protect and Shrink with only ambient compactness and T₂.

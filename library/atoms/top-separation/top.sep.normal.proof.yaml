@@ -1,0 +1,32 @@
+id: top.sep.normal.proof
+kind: proof
+cluster: top-separation
+status: draft
+body: Hold a closed A fixed. Use shrinking at A in X ∖ F and complement the closure. Conversely
+  separate A from X ∖ O with V,W. The closed container X ∖ W forces cl(V) ⊆ O, with all of
+  A still in V.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: normal.proof
+references:
+- arche.sep.shrink.answer
+requires:
+- atom: top.sep.regions
+  capability: apply
+  reason: At both steps use a single open covering the entire set A.
+- atom: top.family.compact
+  capability: apply
+  reason: Use closedness and minimality of closure.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Complement opens and closed sets in the same ambient space.
+proves: top.sep.normal
+steps:
+- id: pay
+  output: One second alarm covers the whole forbidden region.
+- id: recover
+  output: The same container argument works for the entire first region.
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.regionCriterion
+  scope: The equivalence holds at any fixed A. Restrict it to closed A for normality.

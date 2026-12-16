@@ -1,0 +1,32 @@
+id: top.sep.closed.proof
+kind: proof
+cluster: top-separation
+status: draft
+body: Make the complement open point by point. For x outside K separate x from K by disjoint
+  opens. The open around x misses K because its partner covers K. Every exterior point therefore
+  has an open neighbourhood inside the complement.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: closed.proof
+references:
+- arche.sep.compact.answer
+requires:
+- atom: top.sep.compact
+  capability: apply
+  reason: At avoid obtain both opens for the exterior point.
+- atom: top.family.background
+  capability: apply
+  reason: At finish test openness of the complement at each of its points.
+proves: top.sep.closed
+steps:
+- id: avoid
+  output: A neighbourhood of x avoids K.
+- id: finish
+  output: The complement is open.
+  after:
+  - avoid
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.closedCompact
+  scope: Uses pointCompact and the open neighbourhood test on Kᶜ. No pre-existing compact-closed
+    implication.

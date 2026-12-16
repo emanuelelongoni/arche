@@ -1,0 +1,33 @@
+id: x.top.sep.alarms.solution
+kind: solution
+cluster: top-separation
+status: draft
+body: Forget the overlap guarantee, then forget one direction. The two readings defeat the
+  second reversal and the cofinite natural numbers defeat the first. Finiteness lets the
+  singleton complement test be repeated for every unwanted reading at once.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: alarms.solution
+references:
+- arche.sep.alarms.answer
+requires:
+- atom: top.sep.silence.proof
+  capability: apply
+  reason: For T₂ ⇒ T₁ use disjointness.
+- atom: top.sep.forget.proof
+  capability: apply
+  reason: For T₁ ⇒ T₀ retain one witness.
+- atom: top.sep.orient.witness
+  capability: apply
+  reason: Test forced orientation on two readings.
+- atom: top.sep.cofinite.witness
+  capability: apply
+  reason: Defeat disjointness while keeping both orientations.
+- atom: top.sep.finite.proof
+  capability: apply
+  reason: Settle the finite rescue.
+solves: x.top.sep.alarms
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.finiteRescue
+  scope: Last part. For the other parts use silence, forget, twoReadings and cofiniteFailure.

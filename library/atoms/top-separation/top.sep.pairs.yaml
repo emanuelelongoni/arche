@@ -1,0 +1,21 @@
+id: top.sep.pairs
+kind: definition
+cluster: top-separation
+status: draft
+body: Test every pair of distinct points x,y. In T₀ an open detects exactly one of the pair.
+  In T₁ there is an open containing x but missing y and another containing y but missing
+  x. T₂ means Hausdorff, with disjoint opens about x and y.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: pairs
+references:
+- B.p047-050.separation
+- B.p055-058.pairs
+- B.p055-058.disjoint
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the open sets for each detection test.
+- atom: top.family.compact
+  capability: read
+  reason: Use the disjoint-open convention for Hausdorffness.

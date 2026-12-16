@@ -1,0 +1,17 @@
+id: top.sep.singletons
+kind: statement
+cluster: top-separation
+status: draft
+body: Single points are closed in any T₁ space.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: singletons
+references:
+- arche.sep.alarms.answer
+requires:
+- atom: top.sep.pairs
+  capability: read
+  reason: Read the T₁ hypothesis.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read closedness by open complement.

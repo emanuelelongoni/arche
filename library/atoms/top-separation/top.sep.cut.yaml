@@ -1,0 +1,19 @@
+id: top.sep.cut
+kind: statement
+cluster: top-separation
+status: draft
+body: A compact set stays compact on intersection with a closed set. In particular removing
+  an open set preserves compactness. In a compact space all closed sets are compact.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: cut
+references:
+- B.p047-050.subset
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: Read compactness using covers of subsets by ambient opens.
+annotations:
+  quoted:
+  - Use IsCompact.inter_right, IsCompact.diff, IsCompact.of_isClosed_subset and IsClosed.isCompact.
+    The ambient compact case is B Theorem 2.17. The other forms are supplied background here.

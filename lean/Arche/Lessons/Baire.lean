@@ -155,6 +155,30 @@ theorem noLimit (q : ℕ → ℚ) (hq : Function.Surjective q) {U : Set ℚ} {t 
   rw [erased q hq] at inside
   exact inside
 
+theorem anyList (q : ℕ → ℚ) (hq : Function.Surjective q) :
+      (∀ n, IsOpen ({q n}ᶜ : Set ℚ) ∧ Dense ({q n}ᶜ : Set ℚ)) ∧
+      (⋂ n, ({q n}ᶜ : Set ℚ)) = ∅ ∧ ¬ Dense (⋂ n, ({q n}ᶜ : Set ℚ)) ∧
+      (∃ s : ℕ → Move ℚ, Plan univ (fun n => {q n}ᶜ) s ∧
+        CauchySeq (fun n => (s n).centre) ∧
+        (∀ n i, n ≤ i → (s i).centre ≠ q n) ∧
+        ¬ ∃ p : ℚ, Tendsto (fun n => (s n).centre) atTop (𝓝 p)) ∧
+      ¬ CompleteSpace ℚ := by
+  have localTest (n : ℕ) := puncture (q n)
+  have he := erased q hq
+  have hn : ¬ Dense (⋂ n, ({q n}ᶜ : Set ℚ)) := by
+    intro hd
+    obtain ⟨_, _, hp⟩ := dense_iff_inter_open.mp hd univ isOpen_univ ⟨0, trivial⟩
+    rw [he] at hp
+    exact hp
+  obtain ⟨s, hs⟩ := build (G := fun n => ({q n}ᶜ : Set ℚ)) isOpen_univ ⟨0, trivial⟩
+    (fun n => (localTest n).1) (fun n => (localTest n).2)
+  have hc := cauchy hs
+  have ha := avoid hs
+  have hl := noLimit q hq hs
+  refine ⟨localTest, he, hn, ⟨s, hs, hc, ha, hl⟩, ?_⟩
+  intro complete
+  exact hl (cauchySeq_tendsto_of_complete hc)
+
 theorem lost :
     ∃ q : ℕ → ℚ, Function.Surjective q ∧
       (∀ n, IsOpen ({q n}ᶜ : Set ℚ) ∧ Dense ({q n}ᶜ : Set ℚ)) ∧
@@ -165,19 +189,7 @@ theorem lost :
         ¬ ∃ p : ℚ, Tendsto (fun n => (s n).centre) atTop (𝓝 p)) ∧
       ¬ CompleteSpace ℚ := by
   obtain ⟨q, hq⟩ := exists_surjective_nat ℚ
-  have he := erased q hq
-  have hn : ¬ Dense (⋂ n, ({q n}ᶜ : Set ℚ)) := by
-    intro hd
-    obtain ⟨_, _, hp⟩ := dense_iff_inter_open.mp hd univ isOpen_univ ⟨0, trivial⟩
-    rw [he] at hp
-    exact hp
-  obtain ⟨s, hs⟩ := build (G := fun n => ({q n}ᶜ : Set ℚ)) isOpen_univ ⟨0, trivial⟩
-    (fun n => (puncture (q n)).1) (fun n => (puncture (q n)).2)
-  have hc := cauchy hs
-  have hl := noLimit q hq hs
-  refine ⟨q, hq, fun n => puncture (q n), he, hn, ⟨s, hs, hc, avoid hs, hl⟩, ?_⟩
-  intro complete
-  exact hl (cauchySeq_tendsto_of_complete hc)
+  exact ⟨q, hq, anyList q hq⟩
 
 theorem strip (f : ℕ → ℝ) (a b : ℝ) (h : a < b) :
     ∃ p ∈ Ioo a b, ∀ n, p ≠ f n := by

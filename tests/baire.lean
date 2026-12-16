@@ -79,3 +79,15 @@ example {U G : Set X} (hu : IsOpen U) (hne : U.Nonempty) (hg : IsOpen G) (hd : D
       let r := min (δ/2) (1/(n + 1 : ℝ))
       0 < r ∧ r ≤ 1/(n + 1 : ℝ) ∧ closure (ball x r) ⊆ closedBall x r ∧
       closedBall x r ⊆ U ∩ G := fit hu hne hg hd n
+
+-- The learner may start with any enumeration, including one with repeats.
+example (q : ℕ → ℚ) (hq : Function.Surjective q) :
+    (∀ n, IsOpen ({q n}ᶜ : Set ℚ) ∧ Dense ({q n}ᶜ : Set ℚ)) ∧
+    (⋂ n, ({q n}ᶜ : Set ℚ)) = ∅ ∧ ¬ Dense (⋂ n, ({q n}ᶜ : Set ℚ)) ∧
+    (∃ s : ℕ → Move ℚ, Plan univ (fun n => {q n}ᶜ) s ∧
+      CauchySeq (fun n => (s n).centre) ∧
+      (∀ n i, n ≤ i → (s i).centre ≠ q n) ∧
+      ¬ ∃ p : ℚ, Tendsto (fun n => (s n).centre) atTop (𝓝 p)) ∧
+    ¬ CompleteSpace ℚ := anyList q hq
+
+#print axioms Arche.Baire.anyList

@@ -2,7 +2,7 @@ id: x.top.baire.rational.solution
 kind: solution
 cluster: top-baire
 status: draft
-body: Every one-point deletion leaves a dense open in ℚ, but the list deletes every point. The
+body: For any given exhaustive list, each one-point deletion leaves a dense open in ℚ, but the list deletes every point. The
   nested construction still produces Cauchy centres eventually avoiding each entry. A rational
   limit would be trapped in every closure and hence in every permitted set. The unavailable step
   is taking the limit in ℚ.
@@ -29,10 +29,10 @@ requires:
   reason: Locate the failed hypothesis.
 - atom: top.baire.lost.witness
   capability: apply
-  reason: Use the explicit plan, avoidance and impossibility of a limit.
+  reason: Use the witness argument for a fixed arbitrary surjection, before choosing a list.
 solves: x.top.baire.rational
 lean:
   path: lean/Arche/Lessons/Baire.lean
-  declaration: Arche.Baire.lost
-  scope: The construction works before completeness. The more general noLimit excludes a rational
-    limit for any plan for a surjective list.
+  declaration: Arche.Baire.anyList
+  scope: All surjective lists, with repeats allowed. The helper noLimit excludes a rational
+    limit for every corresponding plan.

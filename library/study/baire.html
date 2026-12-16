@@ -46,7 +46,8 @@ two optional hints. Without scripts, browser search may reveal answers.</p>
 exercise 10, page 72. Restated here in full.</p>
 <p class="rule">In a complete metric space X, take any countable family
 of open dense subsets. Prove that their intersection is dense.</p>
-<p>Dense means meeting every nonempty open set. Completeness means that every Cauchy sequence converges in X.
+<p>Dense means meeting every nonempty open set. Completeness means
+that every Cauchy sequence converges in X.
 A sequence is Cauchy if for every ε &gt; 0 all pairs of sufficiently
 late terms are less than ε apart. It converges to p if, for every
 ε &gt; 0, all sufficiently late terms are within ε of p. Allow finite
@@ -54,7 +55,8 @@ families and even the empty family.</p>
 <label for="book-note">What must a single point do?</label>
 <textarea id="book-note" rows="4" autocomplete="off"></textarea>
 <details><summary>Hint 1 · Set a target</summary><div>
-<p>Fix a nonempty open W. Call the first open dense set G₀.
+<p>Fix a nonempty open W. Try a sequence first. Call the first
+open dense set G₀.
 Where can you make your first mark? What room do you have to move it?</p>
 </div></details>
 <details><summary>Hint 2 · Leave room for the end</summary><div>
@@ -65,9 +67,8 @@ at move n to get a Cauchy sequence?</p>
 </div></details>
 <details class="solution"><summary>Full solution · Compare your proof</summary><div>
 <h3>Keep a promise to your future self</h3>
-<p>Instead of promising to stay at a point, give yourself a whole ball
-to move in. Each new ball must protect every promise so far, even
-if the final mark lands on its edge.</p>
+<p>Give yourself a whole ball to move in. Make sure that even
+its boundary respects every promise so far.</p>
 <p>Here’s Archē’s argument by nested balls. The book asks for the
 conclusion and leaves the method to you. Start with a sequence of
 open dense sets G₀, G₁, … and a nonempty open W in X.
@@ -80,15 +81,16 @@ What would rule out a limit exactly δ away?</p>
 <p class="rule">At move n use rₙ = min(δ/2, 1/(n + 1)), where δ is the
 radius available at that move. Write Bₙ = B(xₙ,rₙ).</p>
 <p>The radius is positive. A set is closed when its complement is open.
-The closure of a set is the smallest closed set containing it. The closed ball given by distance ≤ rₙ
+The closure of a set is the smallest closed set containing it. The
+closed ball given by distance ≤ rₙ
 is closed and contains Bₙ, so it contains the closure of Bₙ. Since
 rₙ &lt; δ, even that closed ball fits. This uses only containment of
 the closure, never equality with the closed ball.</p>
 <h3>Decide where to move</h3>
-<p>At move 1 you can start anywhere in B₀ ∩ G₁. Indeed B₀ is open
+<p>At move 1 choose the new centre x₁ in B₀ ∩ G₁. Indeed B₀ is open
 and contains x₀, so density gives a point there and openness
-gives fresh room around it. Repeat the same rule with the preceding
-ball in place of W. Each choice depends on the last ball. We use
+gives fresh room around it. Repeat the same rule at each move n
+to choose a centre xₙ, using the preceding ball in place of W. Each choice depends on the last ball. We use
 classical choice to fix a rule selecting an allowed move, then recurse.</p>
 <p class="rule">closure B₀ ⊆ W ∩ G₀<br>
 closure Bₙ₊₁ ⊆ Bₙ ∩ Gₙ₊₁</p>
@@ -101,7 +103,7 @@ than ε. The triangle inequality makes the centres Cauchy.
 You used the size at just one stage to control an entire tail.</p>
 <h3>Place the mark</h3>
 <p>Now use completeness. The centres converge to a point p in X.
-For each n, a whole tail lies in Bₙ, hence in its closed closure.
+For each n, a whole tail lies in Bₙ, hence in its closure.
 A closed set keeps limits of sequences eventually inside it.
 So p lies in every closure. The first puts p in W, and the one at
 move n puts p in Gₙ. Since W was arbitrary, this proves density. In the book’s
@@ -132,8 +134,10 @@ that eventually avoids each forbidden position, yet has no limit in ℚ?
 Where does the complete-space proof break?</p>
 <p>Dense means meeting every nonempty open. Cauchy means that for
 any positive tolerance all sufficiently late pairs are closer than
-that tolerance. A limit is a position that all late terms approach
-within any given positive tolerance.</p>
+that tolerance. A limit is a point such that, for every positive
+tolerance, all sufficiently late terms are closer to the point than
+that tolerance.
+Completeness would guarantee such a limit for every Cauchy sequence.</p>
 <label for="rational-note">Which moves still work in ℚ?</label>
 <textarea id="rational-note" rows="4" autocomplete="off"></textarea>
 <p class="note">What does “no omissions” mean for the map n ↦ qₙ?
@@ -166,9 +170,10 @@ which contains 0.</p>
 <p>Start with W = ℚ. Meet G₀ inside W and take a ball around
 that point inside their open intersection. A ball of radius r contains exactly
 the points at distance less than r from its centre. If the available radius
-is δ, use min(δ/2, 1/(n + 1)) at turn n. The closed ball of this
+is δ, take r = min(δ/2, 1/(n + 1)) at turn n. The closed ball of this
 radius uses distance ≤ r, so it contains the open ball. Being closed,
-it contains the closure (the smallest closed superset) and fits inside the available ball.
+it contains the closure (the smallest closed superset). It fits
+inside the available ball since r &lt; δ.
 Repeat with the preceding open ball and the next Gₙ, using classical
 choice to fix a rule for the moves. Each ball contains its own centre.</p>
 <p>From turn n on, all centres are in that turn’s ball by inclusion.

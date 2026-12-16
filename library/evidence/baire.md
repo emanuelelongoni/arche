@@ -55,8 +55,7 @@ tab only, with no grading, storage or certification of mastery.
 * M067, #230, supplies `top.sep.closed-set` and
   `top.sep.singletons`. Its [shrinking test](../study/separation.html#shrink)
   also uses closure as the least closed superset, recorded in
-  `top.family.compact`. General regularity alone supplies no
-  quantitative estimate on centre distances here.
+  `top.family.compact`. Here we also require a quantitative bound on centre distances.
 * M068, #231, supplies the [choice principle](../atoms/top-tube/top.tube.choice.yaml).
   We fix a response to each admissible pair of stage and current
   open, then recurse. Countable choice on an already fixed list of
@@ -94,7 +93,7 @@ without the final `.proof`.
 | [nested](../atoms/top-baire/top.baire.nested.proof.yaml) | `sequence` fixes W and invokes `build`, `cauchy`, completion of that sequence and `keep`. `nested` handles empty indices and reindexes any nonempty countable family by a surjection. X and the indices have independent universes. |
 | [book solution](../atoms/top-baire/x.top.baire.book.solution.yaml) | `book` returns the very same proof to the closure formulation in §3.1. No general Baire instance supplies the result. |
 | [puncture](../atoms/top-baire/top.baire.puncture.proof.yaml) | `puncture` uses a closed singleton, keeps an undeleted point or moves right within an interval. The same proof works in either line, formally in any dense linear order without endpoints with its order topology. |
-| [rational witness](../atoms/top-baire/top.baire.lost.witness.yaml) and [solution](../atoms/top-baire/x.top.baire.rational.solution.yaml) | `lost` takes a surjection to ℚ. `erased` rules out each candidate, then testing the whole space gives failure of density. `build` and `cauchy` still work. `avoid` proves exclusion from turn n on. `noLimit` applies `keep` to any proposed rational limit for any such plan. Thus the construction itself witnesses incompleteness. |
+| [rational witness](../atoms/top-baire/top.baire.lost.witness.yaml) and [solution](../atoms/top-baire/x.top.baire.rational.solution.yaml) | `anyList` works for every surjection to ℚ. `lost` selects one by countability. `erased` rules out each candidate, then testing the whole space gives failure of density. `build` and `cauchy` still work. `avoid` proves exclusion from turn n on. `noLimit` applies `keep` to any proposed rational limit for any such plan. Thus the construction itself witnesses incompleteness. |
 | [strip solution](../atoms/top-baire/x.top.baire.strip.solution.yaml) | `strip` uses `puncture` and `nested` on ℝ and tests the intersection on the specified interval. It produces membership and avoidance of every entry, including repeats. |
 
 The prompts and six hint records retain their own prerequisites.

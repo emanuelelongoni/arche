@@ -45,6 +45,7 @@ import Arche.Lessons.Foundations.OrderOfPower
 import Arche.Lessons.Foundations.SubgroupLattice
 import Arche.Lessons.Foundations.Subgroups
 import Arche.Lessons.Foundations.SubgroupsOfCyclic
+import Arche.Lessons.Free.Mirror
 import Arche.Lessons.Free.WordCounts
 import Arche.Lessons.Homomorphisms.AutOfCyclic
 import Arche.Lessons.Homomorphisms.Automorphisms

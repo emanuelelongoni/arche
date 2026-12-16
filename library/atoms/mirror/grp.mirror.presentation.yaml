@@ -1,0 +1,24 @@
+id: grp.mirror.presentation
+kind: definition
+cluster: mirror
+status: draft
+body: For a word with class r in F, write P = ⟨x, y | r⟩ for the quotient of F by the normal closure
+  N of {r}. Let π from F onto P be the projection. Write x,y also for the one-letter classes.
+source:
+  path: library/sources/A.p092-095.extension.json
+  part: presentation
+references:
+- A.p120-123.pair
+- arche.mirror.quotient
+- grp.tally.lists
+requires:
+- atom: grp.mirror.choice
+  capability: read
+  reason: Identify the map j, the two names and the spelling of a class.
+- atom: grp.free.presentation
+  capability: read
+  reason: Distinguish the listed word from the subgroup by which we quotient.
+relations:
+- relation: specialises
+  target: grp.free.presentation
+  reason: Use one word on two names.

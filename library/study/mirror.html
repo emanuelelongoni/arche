@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a mirror undo a step? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<style>
+  main { overflow-wrap: anywhere }
+  .rule { color: var(--green); text-align: center; margin: 1em auto }
+  .rule strong { display: inline-block; padding: 0 .45rem }
+</style>
+<header><strong>Archē</strong> Maps out of groups</header>
+<main>
+  <div class="meta">Aluffi II <span>Draft</span></div>
+  <h1>Can a mirror undo a step?</h1>
+  <p class="lead">Stand on an integer. One button takes you a step to the
+    right. The other drops you at your reflection across zero. A friend
+    writes long strings of button presses. Can you tell her how the whole
+    string moves you, wherever you start?</p>
+  <p class="rule"><strong>x sends n to n + 1</strong> <strong>y sends n to −n</strong></p>
+  <p>Write x⁻¹ for an undo, and likewise for y. Use the order of composition
+    of functions. In xy, press y first. The empty string does nothing.
+    Your friend may rub out a move next to its undo in either order,
+    or insert such a pair anywhere.</p>
+  <p><b>The whole challenge.</b> What does xyy⁻¹x do? Turn the button
+    assignments into a homomorphism from the free group F on x and y to
+    the group of permutations of ℤ. Explain why edits never spoil the
+    answer and why there can be only one such map. Would the same rule
+    work if your friend could also use the edit yxy⁻¹ = x⁻¹ in either direction?
+    Prove that your answer holds on the group with that relation imposed.</p>
+  <label for="prediction">My prediction for the line and my reason</label>
+  <textarea id="prediction" rows="4" autocomplete="off"></textarea>
+  <p class="note">Keep the tab open for your notes. Reloading may lose them.
+    Nothing is sent or graded. Use group laws and composition. The last
+    step quotes the normal kernel and quotient theorems.</p>
+  <nav class="note"><a href="#clock">Go to the clock</a> ·
+    <a href="#settings">Resume my settings</a></nav>
+  <fieldset id="proof">
+    <legend>What would help?</legend>
+    <label><input type="radio" name="entry" value="learn" checked>Remind me about words</label>
+    <label><input type="radio" name="entry" value="known">I already know word classes</label>
+  </fieldset>
+  <div class="guided">
+    <p><b>Word reminder.</b> At first x⁻¹ is just another mark on paper.
+      Group together the strings connected by your friend’s original
+      edits. Such a class is one element of F. The product joins strings.
+      We take this group structure as given. A homomorphism must send
+      a product to the product of its images.</p>
+  </div>
+  <p class="short">Use F in its word-class model. Keep the two stages
+    separate, first inverse-pair edits and then the extra relation.</p>
+  <p class="note">Why check the choice of spelling? In sets, which
+    names in a folder must a printer treat alike?
+    <a href="forks.html#maps" target="_blank" rel="noopener">Visit the folders in a new tab</a>.
+    Close it and <a href="#prediction">resume my prediction</a>. Here
+    the output must also preserve group multiplication.</p>
+  <details><summary>First hint for the line · Work backwards</summary><div>
+    <p>Write a starting n under the rightmost letter. After each press,
+      write the new position one space to the left. What would reversing
+      the sign twice do?</p>
+  </div></details>
+  <details><summary>Second hint for the line · Separate the edits</summary><div>
+    <p>Try replacing each letter by its assigned permutation and
+      multiplying. Which edits disappear in <em>every</em> group?
+      For the extra edit, test the single string yxy⁻¹x. What must
+      happen to it if there is to be a map on the quotient?</p>
+  </div></details>
+  <details class="solution"><summary>Build the map and test the edit</summary><div>
+    <p>An edit that leaves the answer alone lets us give one answer to
+      many spellings. Start with the edits we can allow without even
+      knowing what the buttons do.</p>
+    <h3>1 · Make the choice once</h3>
+    <p>Let A be the two names x and y. Choose <em>any</em> function
+      f from A into a group H. The images can coincide. A name has
+      no multiplication table to obey. A homomorphism, on the other hand,
+      must preserve products, the identity and inverses.</p>
+    <p>Take F in its word model. A word is a finite string in x, y, x⁻¹, y⁻¹.
+      Write [w] for all spellings obtainable from w by finitely many
+      inverse-pair edits. We use the group of these classes, with
+      [u][v] = [uv], the class of the empty word giving the identity,
+      and [x⁻¹] = [x]⁻¹ and likewise for y. This group structure is our
+      starting point. Let j send each name to its one-letter class.</p>
+    <p>The arrows we need are j from A to F, f from A to H and a group
+      map Φ from F to H. Taking the two-step path should give the chosen
+      function on names.</p>
+    <p class="rule">Φ ∘ j = f</p>
+    <h3>2 · Check every spelling</h3>
+    <p>Give x the value f(x) and x⁻¹ the value f(x)⁻¹, and do the same for y.
+      Multiply the values in written order to get V(w). Give the empty
+      word the value 1, the identity in H. Splitting the product at the
+      join gives V(uv) = V(u)V(v) by associativity.</p>
+    <p>If a button has value a, an edited pair contributes either
+      aa⁻¹ or a⁻¹a, both 1. So deletion leaves V unchanged, and the same
+      equality read backwards handles insertion. Following the edits one
+      at a time gives a single value for the entire class.</p>
+    <p class="rule">Φ([w]) = V(w)</p>
+    <p>Now Φ([u][v]) = V(uv) = Φ([u])Φ([v]). The empty word and one-letter
+      words give the identity and the required generator values.</p>
+    <h3>3 · Leave no second choice</h3>
+    <p>Another homomorphism with these values has to agree on the empty
+      word. It agrees on single letters, even the negative ones, because
+      it preserves inverses. Peel off the first letter. If it agrees on
+      the shorter tail then preservation of products forces agreement on
+      the whole word. Induction reaches every spelling, hence every class.
+      This is the universal property of a free group on A.</p>
+    <h3>4 · Put the buttons back</h3>
+    <p>Take H to be the permutations of ℤ. The inverse of a step is one
+      step left, and reflection is its own inverse. These two choices
+      therefore give our unique Φ. From now on x and y also denote the
+      one-letter classes. In xyy⁻¹x the middle pair disappears. Two
+      steps take n to n + 2.</p>
+    <p>Now read yxy⁻¹ from the right, with n still arbitrary.</p>
+    <p class="rule">n ↦ −n ↦ −n + 1 ↦ n − 1</p>
+    <p>That is exactly x⁻¹ on the line. Multiplying on the right by x
+      makes the test word r = yxy⁻¹x act as the identity. Conversely
+      r acting as the identity gives the desired equality by cancelling x.
+      Why does checking this single word settle <em>all</em> the new
+      identifications?</p>
+    <h3>5 · Get through the quotient</h3>
+    <p>For any word r, imposing r = 1 gives the presentation
+      ⟨x, y | r⟩. This means P = F/N, where N is the normal closure of
+      {r}, the smallest normal subgroup containing r. Write π from F
+      onto P for the quotient map. Its kernel is N. Our new question
+      is whether Φ descends, meaning that a homomorphism g from P to H satisfies</p>
+    <p class="rule">g ∘ π = Φ.</p>
+    <p><b>Necessary.</b> Even asking only for the chosen values on
+      π(x) and π(y) forces that equation. The composite g ∘ π is a
+      homomorphism with the prescribed values, so step 3 identifies it
+      with Φ. Since π(r) = 1, we get Φ(r) = g(1) = 1.</p>
+    <p><b>Sufficient.</b> Suppose Φ(r) = 1. The kernel of Φ is normal
+      and contains r. By minimality it contains all of N. The quotient
+      theorem now gives a homomorphism by the rule g(π(w)) = Φ(w)
+      for every w in F. Since π is onto, that rule fixes every value
+      of g.</p>
+    <p>For the line, step 4 passed this test. The answer survives the
+      extra edit, with exactly one map on the presented group. The
+      mirror can undo the direction of a step. Could a pair of advances
+      on a clock have the same privilege?</p>
+    <a href="#prediction">Return to my prediction</a>
+  </div></details>
+  <section id="clock" aria-labelledby="try-clock">
+    <h2 id="try-clock">Replace the line by a four-hour clock</h2>
+    <p>Set x to advance u hours and y to advance v, using the additive
+      group of residues 0, 1, 2, 3 modulo four. An inverse means a retreat.
+      Begin with the free group F on x and y. Think of a word as a
+      list of instructions to the clock.</p>
+    <p>Suppose we insist on yxy⁻¹ = x⁻¹. Which settings give a homomorphism
+      on the presented group and how many maps realise each such setting?
+      Test (1, 1) and (2, 2) explicitly. Does giving both buttons the same
+      job cause the trouble?</p>
+    <label for="settings">My settings and a test for all of them</label>
+    <textarea id="settings" rows="3" autocomplete="off"></textarea>
+    <p class="note">Use addition modulo four. Keep this tab open.
+      <a href="#proof">Recover the word and quotient proof</a>, then
+      follow the link back to your settings above the hints.</p>
+    <details><summary>First hint for the clock · Choose a test</summary><div>
+      <p>Find a string that must do nothing. Which value means
+        “do nothing” in addition modulo four?</p>
+    </div></details>
+    <details><summary>Second hint for the clock · Substitute</summary><div>
+      <p>Take r = yxy⁻¹x. Which two terms in its sum will always cancel?
+        Try the four possible values of the other setting.</p>
+    </div></details>
+    <details class="solution"><summary>Check the clock and return</summary><div>
+      <p><b>Use the quotient test.</b> By the word argument, each pair
+        gives a unique map on F by substituting and adding. By the
+        single-relation test it induces a unique map on the presentation
+        exactly when it sends r = yxy⁻¹x to zero. Otherwise no map with
+        those button values exists. Here is the whole test in hours.</p>
+      <p class="rule">v + u − v + u = 2u</p>
+      <p><b>Try all four.</b> In the order 0, 1, 2, 3, the doubled
+        readings are 0, 2, 0, 2. Hence u must be 0 or 2 and every v
+        works with either. Each allowed pair gives exactly one map.</p>
+      <p><b>Diagnose the failure.</b> For (1, 1) we get 2 ≠ 0, so no
+        map on the presentation. For (2, 2) the reading is zero and
+        the map exists. Both choices identify the buttons, and both
+        extend on F. Clock advances commute, so v cancels with −v
+        even with a step between them.</p>
+      <p>Back on the line, compare yxy⁻¹ with x again. Where did the
+        sign change come from? Trace the mirror before and after the
+        step, then mark the exact place where a clock would behave
+        differently.</p>
+      <a href="#prediction">Back to the line and my prediction</a>
+    </div></details>
+  </section>
+  <section aria-labelledby="more">
+    <h2 id="more">One more edit?</h2>
+    <p>Keep the question “What must disappear?” and change the
+      list of words. Can a board with reversible buttons obey one list
+      but disobey a second list with the same signed counts,
+      subtracting one for each undo?</p>
+    <a href="word-counts.html#lists" target="_blank" rel="noopener">Try the two lists in a new tab</a>
+    <p class="note">Close that tab to return here. On the board,
+      r and the clock settings are chosen afresh.</p>
+  </section>
+  <details class="evidence"><summary>Inspect the sources and evidence · Includes answers</summary><div>
+    <p>Aluffi II §§5.2–3, Proposition 5.2 and §8.2. The
+      <a href="../sources/A.p092-095.extension.json" target="_blank" rel="noopener">source map</a>
+      separates reduced words in the book from this argument with classes.
+      The two button problems are original.</p>
+    <ul>
+      <li><a href="../atoms/mirror/grp.mirror.extension.proof.yaml" target="_blank" rel="noopener">Word proof</a>
+        · <code>Arche.Mirror.extension</code> uses <code>erasePair</code>
+        and <code>forced</code> to check edits and uniqueness.</li>
+      <li><a href="../atoms/mirror/grp.mirror.descent.proof.yaml" target="_blank" rel="noopener">Single relation</a>
+        · <code>Arche.Mirror.descent</code> uses the normal kernel and projection.</li>
+      <li><a href="../atoms/mirror/x.grp.mirror.line.solution.yaml" target="_blank" rel="noopener">Line solution</a>
+        · <code>traceLine</code> and <code>line</code> follow every integer.</li>
+      <li><a href="../atoms/mirror/x.grp.mirror.clock.solution.yaml" target="_blank" rel="noopener">Clock solution</a>
+        · <code>clock</code> classifies the settings and
+        <a href="../atoms/mirror/grp.mirror.automatic.witness.yaml" target="_blank" rel="noopener">the witness</a>
+        uses <code>obstruction</code>.</li>
+    </ul>
+    <p><a href="../../lean/Arche/Lessons/Free/Mirror.lean" target="_blank" rel="noopener">Lean source</a> ·
+      <a href="../../tests/mirror.lean" target="_blank" rel="noopener">Public import</a> ·
+      <a href="../evidence/mirror.md" target="_blank" rel="noopener">Proof guide</a></p>
+  </div></details>
+</main>
+</html>

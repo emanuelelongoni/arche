@@ -1,0 +1,21 @@
+id: grp.mirror.automatic
+kind: refuted-claim
+cluster: mirror
+status: draft
+body: Every homomorphism from the free group on x,y to the additive group of residues modulo four
+  factors through the quotient imposing yxy⁻¹ = x⁻¹.
+source:
+  path: library/sources/A.p092-095.extension.json
+  part: automatic
+references:
+- arche.mirror.clock
+requires:
+- atom: grp.mirror.presentation
+  capability: read
+  reason: Fix the single word r, quotient P and projection π.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Interpret a homomorphism as a map preserving the binary operation.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: compute
+  reason: Add advances and subtract retreats modulo four, with zero as identity.

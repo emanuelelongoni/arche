@@ -1,0 +1,27 @@
+id: grp.mirror.descent
+kind: statement
+cluster: mirror
+status: draft
+body: Given f from A to any group H, let Φ be its extension on F. A homomorphism g from P to H taking
+  π(j(a)) to f(a) for every a exists exactly when Φ(r) = 1. In that case it is unique. For every such
+  g and w in F, g(π(w)) = Φ(w).
+source:
+  path: library/sources/A.p092-095.extension.json
+  part: descent
+references:
+- arche.mirror.quotient
+requires:
+- atom: grp.mirror.presentation
+  capability: read
+  reason: Fix the single word r, quotient P and projection π.
+- atom: grp.mirror.extension
+  capability: read
+  reason: Read Φ as the map extending the chosen values.
+relations:
+- relation: specialises
+  target: grp.free.von-dyck
+  reason: Take the existence, uniqueness and value clauses for two names and a single word.
+- relation: same-idea-as
+  target: grp.tally.descent
+  reason: The kernel test there is for either of two fixed lists. Here one arbitrary word and prescribed
+    generator values are in play.

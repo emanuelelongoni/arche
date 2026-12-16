@@ -1,0 +1,53 @@
+id: grp.mirror.extension.proof
+kind: proof
+cluster: mirror
+status: draft
+body: Multiply the letter values. Associativity gives V(uv) = V(u)V(v). Each inverse pair contributes
+  1, in either order. Deletion or insertion therefore leaves V unchanged, and so does a finite chain
+  of edits. Thus Φ([w]) = V(w) makes sense and preserves products. On one-letter classes it gives
+  f. Any other extension must agree on the empty word and on both signs of each name. Peel off the
+  first letter. Agreement on the tail forces agreement on the product, so induction gives agreement
+  on every class.
+source:
+  path: library/sources/A.p092-095.extension.json
+  part: extension.proof
+references:
+- arche.mirror.argument
+- grp.free.universal-property.proof-evaluate-words
+- grp.free.free-group-exists-without-normal-forms.proof-words-modulo-free-equivalence
+proves: grp.mirror.extension
+requires:
+- atom: grp.mirror.choice
+  capability: read
+  reason: Identify the map j, the two names and the spelling of a class.
+- atom: grp.free.free-group-from-free-equivalence-classes
+  capability: apply
+  reason: Use only the group structure on word classes, concatenation and the one-letter classes.
+    Freeness is proved here.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Regroup a product and cancel either order of a move with its inverse.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Evaluate the identity and the inverse letters under a group map.
+steps:
+- id: join
+  output: Concatenating multiplies the values.
+- id: edits
+  output: Either inverse pair can be deleted or inserted without changing the product.
+  after:
+  - join
+  technique: tech.check-well-definedness
+- id: define
+  output: The class map preserves multiplication and extends f.
+  after:
+  - edits
+- id: force
+  output: Induction on the spelling forces every value of any extension.
+  after:
+  - define
+lean:
+  declaration: Arche.Mirror.extension
+  path: lean/Arche/Lessons/Free/Mirror.lean
+  scope: All assignments into any group. joinWords, erasePair, extend and forced implement the steps.
+    The word-class group structure is quoted.

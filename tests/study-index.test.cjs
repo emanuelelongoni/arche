@@ -23,7 +23,7 @@ test('browse every standalone reading offline, even without scripts', async t =>
   const page = await enter(t, 320, false)
   const links = await page.getByRole('region', {name: /find/i})
     .getByRole('link').evaluateAll(all => all.map(a => a.href))
-  const destinations = new Set(links.map(link => link.split('#')[0]))
+  const destinations = new Set(links.map(link => link.split(/[?#]/)[0]))
   destinations.delete(index)
   assert.deepEqual(destinations, new Set(readings.map(file => pathToFileURL(study + file).href)))
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -33,6 +33,9 @@ test('every destination, even inside a disclosure, exists and opens at a visible
   const page = await enter(t, 1180)
   const links = await page.evaluate(() => [...new Set(Array.from(document.links, a => a.href))])
   const allowed = new Set([index, ...readings.map(file => pathToFileURL(study + file).href)])
+  for (const task of ['L.xB.9', 'R.xB.9', 'F.xA.9', 'F.x5.13']) {
+    allowed.add(new URL('order-return.html?practice=' + task, index).href)
+  }
   for (const link of links) {
     const [url, id] = link.split('#')
     assert.ok(allowed.has(url), link)
@@ -43,6 +46,70 @@ test('every destination, even inside a disclosure, exists and opens at a visible
   }
 })
 
+async function results(page, query) {
+  await page.getByRole('searchbox').fill(query)
+  return page.getByRole('region', {name: /find/i}).getByRole('link').evaluateAll(all => [...new Set(all
+    .map(a => a.pathname.split('/').pop()).filter(f => f !== 'index.html'))])
+}
+
+test('match each exercise only in the edition where it occurs', async t => {
+  const page = await enter(t, 1180)
+  for (const id of ['L.xB.9', 'R.xB.9', 'F.xA.9', 'F.x5.13', 'Roman I B.9', 'Roman III B.9',
+    'Roman IV A.9', 'Roman IV 5.13']) {
+    assert.deepEqual(await results(page, id), ['order-return.html'], id)
+  }
+  for (const id of ['B 5.13', 'Roman III 5.13', 'Roman IV B.9', 'R.xA.9', 'L.x5.13', 'R.x7.23']) {
+    assert.deepEqual(await results(page, id), [], id)
+  }
+})
+
+test('open the selected exercise instead of the default on a shared reading', async t => {
+  const page = await enter(t, 320)
+  for (const [id, label] of [['L.xB.9', 'Roman I B.9'], ['R.xB.9', 'Roman III B.9'],
+    ['F.xA.9', 'Roman IV A.9'], ['F.x5.13', 'Roman IV 5.13']]) {
+    await page.goto(index)
+    await page.getByRole('searchbox').fill(id)
+    await page.getByRole('link', {name: label, exact: true}).press('Enter')
+    await page.waitForURL(/order-return\.html/)
+    assert.ok((await page.getByRole('main').innerText()).includes(id), id)
+  }
+  const native = await enter(t, 320, false)
+  await native.getByRole('link', {name: 'Roman IV 5.13'}).press('Enter')
+  await native.waitForURL(/order-return\.html.*#reverse$/)
+  assert.ok(await native.getByRole('textbox', {name: /5\.13/}).isVisible())
+})
+
+test('use book codes without matching articles or possessives in unrelated readings', async t => {
+  const page = await enter(t, 1180)
+  for (const [code, author, sample] of [
+    ['A', 'Aluffi', 'mirror'], ['B', 'Bradley', 'sine-curve'], ['S', 'Smith', 'pair-codes'],
+    ['L', 'Roman I', 'rail'], ['R', 'Roman III', 'unique-left-identity'], ['F', 'Roman IV', 'fixing']
+  ]) {
+    const files = await results(page, code)
+    assert.ok(files.includes(sample + '.html'), code)
+    assert.deepEqual(files, await results(page, author), code)
+  }
+  for (const id of ['A 4.9', 'A.x0', 'A.x1', 'A topology']) {
+    assert.deepEqual(await results(page, id), [], id)
+  }
+  assert.deepEqual(await results(page, 'B topology'), await results(page, 'B'))
+  assert.deepEqual(await results(page, 'A III'), ['zero-divisors.html', 'balance.html'])
+  assert.deepEqual(await results(page, 'a subgroup lose a step'), ['conjugators.html'])
+})
+
+test('warn before sending a reader past the solution to reach 11.20', async t => {
+  const page = await enter(t, 320)
+  assert.deepEqual(await results(page, 'F.x11.20'), ['finite-towers.html'])
+  const row = page.getByRole('listitem').filter({ hasText: /11\.20/ })
+  assert.match(await row.innerText(), /worked solution/i)
+  await row.getByRole('link').press('Enter')
+  await page.waitForURL(/finite-towers\.html$/)
+  const next = page.getByText(/^11\.20/)
+  assert.ok(!await next.isVisible())
+  await page.getByText(/^Worked solution/).press('Enter')
+  await next.waitFor({state: 'visible'})
+})
+
 test('find an exercise by edition or name and recover from an empty search', async t => {
   const page = await enter(t, 1180)
   const search = page.getByRole('searchbox')
@@ -51,12 +118,11 @@ test('find an exercise by edition or name and recover from an empty search', asy
     ['Roman I Exercise 7.23', 'involution'], ['F.x11.19', 'finite-towers'],
     ['Aluffi VII.3.5', 'straightedge'], ['B 3.5', 'filter-net'],
     ['R.x1.6', 'unique-left-identity'], ['B.3.5', 'filter-net'],
+    ['partitions of unity', 'weights'], ['circle coverings', 'dial'],
+    ['Smith 48', 'product-swap'], ['R.x1.8', 'sequence-rings'], ['F.x11.1', 'subfields'],
     ['Sierpinski', 'sierpinski'], ['subgroup lose a step', 'conjugators']
   ]) {
-    await search.fill(query)
-    const files = await page.getByRole('region', {name: /find/i}).getByRole('link').evaluateAll(all => [...new Set(all
-      .map(a => a.pathname.split('/').pop()).filter(f => f !== 'index.html'))])
-    assert.deepEqual(files, [lesson + '.html'], query)
+    assert.deepEqual(await results(page, query), [lesson + '.html'], query)
   }
   await search.fill('B 99.99')
   assert.match(await page.getByRole('status').innerText(), /no |0 /i)

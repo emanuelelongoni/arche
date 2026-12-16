@@ -804,6 +804,10 @@ Add one list item to the appropriate section of [index.html](index.html).
 Link the title to the standalone file. In the adjoining span name the topic
 and any exercise you can enter here. Use a fragment for a later exercise.
 Keep the task intact and leave hints and conclusions in the lesson.
+Search uses the book code in the section heading. For a reading with
+several editions, put each visit in its own `data` element, for example
+`<data value="R">Roman III B.9</data>`. Include the volume every time.
+Flag any earlier solution a reader must open to reach an exercise.
 If a technique is worth seeking out, link its name to the same file under
 *Browse by technique*. Search uses this list too. For a route assembled
 from several files, include direct alternatives and the command under

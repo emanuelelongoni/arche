@@ -107,27 +107,60 @@ test('dualise the quantifiers and test the tempting converse on slips without sc
   assert.ok(await narrow(page))
 })
 
-test('follow the original slip problem to the new square and public proof steps offline', async t => {
-  const { readFile } = require('node:fs/promises')
+test('follow the original slip problem to the new square offline', async t => {
   const slips = await open(t, false)
   await slips.goto(pathToFileURL('library/study/round-trips.html').href)
   const popup = slips.waitForEvent('popup')
   await slips.getByRole('link', { name: /temperature/i }).press('Enter')
   const page = await popup
-  page.setDefaultTimeout(2500)
-  await page.getByRole('heading', { name: /temperature change/i }).waitFor()
-  await reveal(page, /^Sources and evidence/)
-  for (const [label, expected] of [
-    [/Smith.*map/i, 'S.p079-082.slice'],
-    [/order.*proof/i, 'Arche.SlipSquare.reversed'],
-    [/six triangles/i, 'Arche.SlipSquare.triangles'],
-    [/writer witness/i, 'Arche.SlipSquare.writers'],
-    [/Lean source/i, 'theorem initialIdentity'],
-    [/replay guide/i, 'tests/opposite.lean'],
-  ]) {
-    const link = page.getByRole('link', { name: label })
-    const body = await readFile(new URL(await link.getAttribute('href'), page.url()), 'utf8')
-    assert.ok(body.includes(expected), String(label))
-  }
+  await page.getByRole('heading', { name: /temperature change/i }).waitFor({ timeout: 2500 })
   assert.ok(await narrow(page))
 })
+
+for (const scripts of [true, false]) {
+  test('inspect evidence and resume all five attempts and the open hint, scripts ' + scripts, async t => {
+    const page = await open(t, scripts)
+    const attempts = [
+      'The order matters', 'Check the ends', 'Keep the display',
+      'Try the idle device', 'Choose the first entry',
+    ]
+    const fields = page.getByRole('textbox')
+    for (const [i, attempt] of attempts.entries()) await fields.nth(i).fill(attempt)
+    await reveal(page, /^First hint.*slip/)
+    await reveal(page, /^Sources and evidence/)
+    const resume = page.getByRole('link', { name: 'Return to my writers' })
+    for (const [name, expected] of [
+      ['Smith passage map', 'S.p079-082.slice'],
+      ['Lean source', 'theorem initialIdentity'],
+      ['replay guide', 'tests/opposite.lean'],
+      ['order of composition proof', 'Arche.SlipSquare.reversed'],
+      ['six triangles', 'Arche.SlipSquare.triangles'],
+      ['terminal proof', 'Arche.SlipSquare.terminalIdentity'],
+      ['initial proof', 'Arche.SlipSquare.initialIdentity'],
+      ['two-writer witness', 'Arche.SlipSquare.writers'],
+    ]) {
+      // File associations can cause a download instead of a readable tab.
+      const pending = Promise.race([
+        page.waitForEvent('popup').then(tab => ({ tab })),
+        page.waitForEvent('download').then(download => ({ download })),
+      ])
+      await page.getByRole('link', { name }).press('Enter')
+      const { tab, download } = await pending
+      if (tab) {
+        assert.equal(await tab.evaluate(() => window.opener === null), true)
+        assert.ok((await tab.locator('body').innerText()).includes(expected), name)
+        await tab.close()
+      } else {
+        let text = ''
+        for await (const chunk of await download.createReadStream()) text += chunk
+        assert.ok(text.includes(expected), name)
+      }
+      assert.deepEqual(await fields.evaluateAll(nodes => nodes.map(node => node.value)), attempts, name)
+      assert.match(await read(page), /Cover the bottom row/)
+      assert.ok(await resume.isVisible())
+    }
+    await resume.press('Enter')
+    assert.ok(await focused(page.getByRole('textbox', { name: /return.*reader/i })))
+    assert.ok(await narrow(page))
+  })
+}

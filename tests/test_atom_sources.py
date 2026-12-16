@@ -178,7 +178,19 @@ def test_occurrence_and_legacy_mentions_can_coexist(with_source, capsys):
     validate_atoms.check()
     report = capsys.readouterr().out
     assert "0 unresolved citation targets, 1 cited source documents" in report
-    assert "10 cited source occurrences" in report
+    # 11.18 and 11.20 have three each. 11.19 adds a proposed correction
+    # and two separate Archē occurrences for the extra task and its answer.
+    assert "12 cited source occurrences" in report
+    lib = validate_atoms.LIB
+    rows = json.loads((lib / "sources/F.x11.19.json").read_text())["occurrences"]
+    for key, occurrence, role in (
+        ("x.fld.finite.another-family", "arche.finite.another-family", "original-practice"),
+        ("x.fld.finite.another-family.solution", "arche.finite.another-family.answer", "independent-solution"),
+    ):
+        atom = yaml.safe_load((lib / f"atoms/finite-fields/{key}.yaml").read_text())
+        assert occurrence in atom["references"]
+        assert rows[occurrence]["role"] == role
+        assert rows[occurrence]["origin"] == "Archē M047, library/study/finite-towers.html"
 
 
 @pytest.mark.parametrize("edge, error", [

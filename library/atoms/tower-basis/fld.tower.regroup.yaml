@@ -1,0 +1,16 @@
+id: fld.tower.regroup
+kind: statement
+cluster: tower-basis
+status: draft
+body: |-
+  With the two keys of the grid, every family c on I × J with values in F
+  satisfies ∑ᵢⱼ cᵢⱼ(βⱼαᵢ) = ∑ᵢ (∑ⱼ cᵢⱼβⱼ)αᵢ.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: regroup
+references:
+- F.p017-020.independent
+requires:
+- atom: fld.tower.grid
+  capability: read
+  reason: Read the order of the indices and the coefficient fields.

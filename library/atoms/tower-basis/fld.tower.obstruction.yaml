@@ -1,0 +1,21 @@
+id: fld.tower.obstruction
+kind: statement
+cluster: tower-basis
+status: draft
+body: |-
+  Let K and E be fields containing F in a common extension. Suppose
+  E has finite degree over F. If K ⊆ E then [K : F] divides [E : F].
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: obstruction
+references:
+- arche.tower.relay.answer
+requires:
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: The potential relay is a specified subfield, and the large degree is finite.
+relations:
+- relation: illuminates
+  target: fld.finite.quoted-tower
+  reason: Apply this to actual subfields of one closure for the necessity step of the finite-field
+    inclusion test.

@@ -1,0 +1,36 @@
+"""Trace Roman IV's field tower from the public study catalogue."""
+import json
+
+from conftest import run_tool
+
+
+def read(key):
+    result = run_tool("source.py", key)
+    assert result.returncode == 0, result.stderr + result.stdout
+    return json.loads(result.stdout)
+
+
+def test_trace_the_two_tests_and_the_restricted_degree_count():
+    report = read("F.p017-020.tower")
+    assert report["assignment"] == "M042"
+    assert report["occurrences"]["F.p017-020.product"]["pdf"] == [18, 18]
+    assert report["occurrences"]["F.p017-020.product"]["printed"] == [19, 19]
+    for part in ["independent", "spanning", "degree"]:
+        proof = report["successors"][part + ".proof"]
+        assert report["atoms"][proof]["kind"] == "proof"
+        assert "F.p017-020." + part in read(proof)["appearances"]
+    assert report["occurrences"]["arche.tower.message"]["role"] == "original-practice"
+    assert report["successors"]["message.solution"] == "x.fld.tower.message.solution"
+
+
+def test_distinguish_the_finite_count_from_the_infinite_base_witness():
+    letters = read("fld.tower.count")
+    assert letters["occurrences"]["F.p204-207.letters"]["pdf"] == [204, 204]
+    assert letters["occurrences"]["arche.tower.message.answer"]["role"] == "independent-solution"
+    for part in ["relay", "proposal"]:
+        proof = read(f"x.fld.tower.{part}.solution")
+        assert proof["appearances"] == [f"arche.tower.{part}.answer"]
+    failure = read("fld.tower.converse.witness")
+    assert failure["atoms"]["fld.tower.converse"]["kind"] == "refuted-claim"
+    assert failure["appearances"] == ["arche.tower.proposal.answer"]
+    assert failure["occurrences"]["F.p029-032.simple"]["printed"] == [31, 31]

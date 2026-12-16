@@ -1,0 +1,67 @@
+{
+  "guide": "library/evidence/straightedge.md",
+  "imports": {
+    "fld.draw.cross.proof": {
+      "revision": "3a549f9277b241c03cf2058671426cab8d0f973e",
+      "test": "tests/straightedge.lean",
+      "result": "passed",
+      "declaration": "Arche.Straightedge.cross",
+      "sha256": "ff0a150028c4c090b9867d4c46f5d8d9f7a27842aff08b41f8ab968c8247961d",
+      "evidence": "library/evidence/straightedge.md",
+      "scope": "Both formulas and both field memberships for the given intersection."
+    },
+    "fld.draw.join.proof": {
+      "revision": "3a549f9277b241c03cf2058671426cab8d0f973e",
+      "test": "tests/straightedge.lean",
+      "result": "passed",
+      "declaration": "Arche.Straightedge.join",
+      "sha256": "eead09f09fa9f954a4178a903d6401004c8b86b49da6586cc512b63aba63f871",
+      "evidence": "library/evidence/straightedge.md",
+      "scope": "Coefficients, nonzero normal and both incidences."
+    },
+    "fld.draw.swing.proof": {
+      "revision": "3a549f9277b241c03cf2058671426cab8d0f973e",
+      "test": "tests/straightedge.lean",
+      "result": "passed",
+      "declaration": "Arche.Straightedge.swing",
+      "sha256": "5e7acd4aeda03955731fb358476909973638c28bcfd4276f31006025d0c4e0f3",
+      "evidence": "library/evidence/straightedge.md",
+      "scope": "Field membership and equation equivalence for all test points."
+    }
+  },
+  "parts": {
+    "ink-join": {
+      "step": {
+        "argument": "fld.draw.join.proof",
+        "id": "test",
+        "remaining": "Independent reading of the source and proof route remains open."
+      },
+      "matches": {
+        "A.xVII.3.5": "The first part requires coefficients for the line through the two points. The proof states the necessary distinctness convention."
+      },
+      "match_sha256": "0295f07e813fdc68b1b54c2c2a895b2f70fa4e01e6871e4dec3c9aa32b84f7a4"
+    },
+    "ink-swing": {
+      "step": {
+        "argument": "fld.draw.swing.proof",
+        "id": "expand",
+        "remaining": "Independent reading of the source and proof route remains open."
+      },
+      "matches": {
+        "A.xVII.3.5": "The second part fixes the centre at the first point and the perimeter point at the second. The equation uses both in that order."
+      },
+      "match_sha256": "eea404b771529e33ab70aef4e56b683fbba96be6a9472182c3e91d8e45f67b84"
+    },
+    "ink-cross": {
+      "step": {
+        "argument": "fld.draw.cross.proof",
+        "id": "divide",
+        "remaining": "Independent reading of the source and proof route remains open."
+      },
+      "matches": {
+        "A.xVII.3.5": "The third part needs both coordinates in the given field. The nonparallel hypothesis permits division by the determinant."
+      },
+      "match_sha256": "6e136c66e33532c719b283ef1913df3b2353917eab9e12ba9a5be95dfbd675d4"
+    }
+  }
+}

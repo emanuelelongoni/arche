@@ -1,0 +1,17 @@
+id: fld.draw.reverse
+kind: statement
+cluster: straightedge
+status: draft
+body: Every element of the last field of any real quadratic tower is constructible.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: reverse
+references:
+- A.draw.back
+requires:
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+- atom: fld.draw.tower
+  capability: read
+  reason: Read inclusions of real fields starting at ℚ with degree exactly two at each step.

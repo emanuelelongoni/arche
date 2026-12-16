@@ -1,0 +1,31 @@
+id: fld.draw.size.proof
+kind: proof
+cluster: straightedge
+status: draft
+body: Start at degree one. A degree-two inclusion doubles the preceding degree by the tower law.
+  Induct on the list.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: size.proof
+references:
+- arche.draw.double.answer
+proves: fld.draw.size
+steps:
+- id: start
+  output: Use degree one.
+  after: []
+- id: multiply
+  output: Apply the finite tower law.
+  after:
+  - start
+requires:
+- atom: fld.draw.tower
+  capability: read
+  reason: Read inclusions of real fields starting at ℚ with degree exactly two at each step.
+- atom: fld.tower.degree
+  capability: apply
+  reason: Multiply successive finite degrees.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.towerSize
+  scope: Power-of-two finrank, including zero steps.

@@ -1,0 +1,22 @@
+id: fld.draw.bounds
+kind: explanation
+cluster: straightedge
+status: draft
+body: Quote three minimal polynomial facts. It divides every polynomial vanishing at the element.
+  In a finite extension its degree is bounded by the extension degree. Outside the base the degree
+  is at least two.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: bounds
+references:
+- arche.draw.double.answer
+requires:
+- atom: fld.choices.generator
+  capability: read
+  reason: Read the least generated field and minimal polynomial.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Interpret the degree as dimension over the indicated field.
+annotations:
+  quoted:
+  - minpoly.dvd, Polynomial.natDegree_le_of_dvd, minpoly.natDegree_le and minpoly.two_le_natDegree_iff.

@@ -1,0 +1,14 @@
+id: fld.draw.size
+kind: statement
+cluster: straightedge
+status: draft
+body: The degree over ℚ of the last field in a real quadratic tower is a power of two.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: size
+references:
+- A.draw.product
+requires:
+- atom: fld.draw.tower
+  capability: read
+  reason: Read inclusions of real fields starting at ℚ with degree exactly two at each step.

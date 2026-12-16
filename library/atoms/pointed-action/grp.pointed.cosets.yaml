@@ -1,0 +1,51 @@
+id: grp.pointed.cosets
+kind: problem
+cluster: pointed-action
+status: draft
+body: In G = S₃, take H and K to be the subgroups fixing 1 and 2 respectively. Let G act by left translation
+  on each coset space. Number each space by 1, 2, 3 so each permutation acts as itself. Find all equivariant
+  functions G/H → G/K, give their formula on cosets and decide which are bijective. Can H go to K? Are
+  H and K equal, conjugate, both or neither? What does this tell you about the possible partners of R1
+  in the blue row?
+source:
+  path: library/study/pointed-action.html
+  first: 178
+  last: 213
+references:
+- grp.permutations.permutation-group
+- grp.classification.order-6
+requires:
+- atom: grp.actions.natural-action-s3
+  capability: read
+  reason: Read g(i) and the two stabilisers.
+- atom: grp.actions.left-coset-action-transitive
+  capability: read
+  reason: Read just the action on both left coset spaces.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: Require the same permutation on both sides.
+- atom: grp.pointed.lamps
+  capability: read
+  reason: Use the row convention only for the final return.
+task:
+  tools: Use the pointed orbit map and the one-image test, or argue directly.
+  hints:
+  - prompt: Which starting number has H as stabiliser? Where does g send it?
+    requires:
+    - atom: grp.actions.stabiliser
+      capability: apply
+      reason: Find the point marked by H.
+  - prompt: Which label is fixed by the swap exchanging the two numbers other than 1? Find a command
+      taking 2 to it.
+    requires:
+    - atom: grp.permutations.cycle
+      capability: compute
+      reason: Determine the fixed number of a transposition.
+    - atom: grp.actions.equivariant-map
+      capability: apply
+      reason: Test what must happen to the partner.
+relations:
+- relation: illuminates
+  target: grp.classification.order-6.proof-coset-action
+  reason: Steps 3 and 4 use a numbering of three cosets to study the group. Here the group is given and
+    we ask what happens to that numbering on changing subgroups.

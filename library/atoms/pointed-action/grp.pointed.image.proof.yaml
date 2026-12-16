@@ -1,0 +1,47 @@
+id: grp.pointed.image.proof
+kind: proof
+cluster: pointed-action
+status: draft
+body: Equivariance forces f(g·x) = g·f(x) on all of X because X is transitive. If h fixes x then h·f(x)
+  = f(h·x) = f(x). Conversely take y fixed by Stab(x). When g·x = t·x, undo t to see t⁻¹g ∈ Stab(x) ≤ Stab(y). Reapplying
+  t gives g·y = t·y. Thus the forced rule makes sense. It sends x to y by taking g = 1. Applying k on
+  either side gives (kg)·y = k·(g·y), proving equivariance.
+source:
+  path: library/study/pointed-action.html
+  first: 137
+  last: 148
+references:
+- grp.actions.maps-between-coset-spaces.proof-determined-by-the-image-of-the-base-coset
+proves: grp.pointed.image
+requires:
+- atom: grp.actions.equivariant-map
+  capability: apply
+  reason: Force all outputs from one and test each h fixing x.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Write every input as g·x for uniqueness and construction.
+- atom: grp.actions.transporter-is-coset
+  capability: apply
+  reason: Use the undo test first on x, then in reverse on y to show consistency.
+- atom: grp.actions.action
+  capability: apply
+  reason: Evaluate at 1 and compose k with g.
+steps:
+- id: force
+  output: Equivariance fixes the output on every name.
+- id: keep
+  output: Each source stabiliser element must fix the image.
+- id: undo
+  output: The inclusion makes the rule independent of names.
+  after:
+  - keep
+- id: run
+  output: The rule takes x to y and respects k, proving existence and hence bijectivity of evaluation.
+  after:
+  - force
+  - undo
+lean:
+  declaration: Arche.Pointed.classify
+  path: lean/Arche/Lessons/Actions/Pointed.lean
+  scope: The actual evaluation on the subtype of equivariant functions. evalFixes checks the inclusion
+    and prescribe chooses names and proves the rule independent of them via OrbitStabiliser.undo.

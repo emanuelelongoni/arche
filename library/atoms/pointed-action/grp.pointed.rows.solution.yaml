@@ -1,0 +1,37 @@
+id: grp.pointed.rows.solution
+kind: solution
+cluster: pointed-action
+status: draft
+body: Match equal numbers. Both members move from number i to g(i), and changing colour back gives the
+  inverse. Any two numbers are linked by a swap, or the identity for the same number. Colour never changes,
+  so no command crosses rows. The commands fixing R1 are exactly those fixing B1. But (2 3) fixes R1
+  and moves B2 to B3. Pairing R1 with B2 would require two partners for R1 even if several red lamps
+  could share a partner.
+source:
+  path: library/study/pointed-action.html
+  first: 51
+  last: 61
+references: []
+solves: grp.pointed.rows
+requires:
+- atom: grp.pointed.lamps
+  capability: apply
+  reason: Apply each command on both rows.
+- atom: grp.permutations.cycle
+  capability: compute
+  reason: Exchange a specified pair while leaving the third number alone.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: At number 1, use the commands fixing that number on each board.
+steps:
+- id: pair
+  output: Matching equal numbers respects every command.
+- id: cross
+  output: All and only lamps of a given colour are reachable.
+- id: circles
+  output: The swap of 2 and 3 would give R1 two partners.
+lean:
+  declaration: Arche.Pointed.rows
+  path: lean/Arche/Lessons/Actions/Pointed.lean
+  scope: Equivariant change of colour on disjoint orbits with equal stabilisers at 1. See obstruction
+    for impossibility even without injectivity and reach for the swap and identity.

@@ -13,8 +13,8 @@ The first choice is what two buttons do. The next is what the writer
 of an instruction may rub out. Keep these questions separate until the
 reader has a reason to compare them.
 
-* Enter with composition, integers and inverses. A move acts on the
-  rightmost input first. The first hint follows one position. The
+* Enter with composition, integers and inverses. In a product, apply the
+  rightmost permutation first. The first hint follows one position. The
   second uses group multiplication to turn a proposed edit into one
   test. The reminder supplies the word-class convention. A reader who
   already knows it can skip the reminder. In both paths step 1 binds
@@ -117,3 +117,94 @@ indecomposability. No changes to those drafts, #120, #168, the held
 work or any pin. The occurrence of `tech.check-well-definedness`
 is on the edit step. M019 retains the coequaliser in sets and M086
 retains the comparison of presentations with coequalisers in groups.
+
+## Reproduce the checks
+
+Use the [study setup](../study/README.md#reproduce-the-checks). From
+the checkout root, with the project’s pinned dependencies, run
+
+```sh
+python3 tools/source.py A.p092-095.extension
+python3 tools/source.py grp.mirror.extension
+python3 tools/source.py grp.mirror.automatic.witness
+python3 tools/validate.py
+python3 tools/gen_anchor_check.py --check
+python3 tools/validate_atoms.py --report
+python3 -m pytest -q tests
+NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/mirror.test.cjs
+(cd lean && export LEAN_NUM_THREADS=2 && lake exe cache get && lake build && lake env lean ../tests/mirror.lean && lake env lean ../tests/two_point_action.lean)
+python3 tools/work.py coverage --edition A --passage A.p092-095
+python3 tools/work.py coverage --edition A --passage A.p096-099
+python3 tools/work.py coverage --edition A --passage A.p120-123
+```
+
+Writer checks at `32ceef43` on integration `d1b9775f` used an isolated
+copy of a matching cache. The pinned Lean 4.37.0-rc1 project built
+incrementally (18,515 jobs). Both importer checks passed with the action
+and Yoneda modules available. The five printed axiom lists contain
+`propext`, `Quot.sound` and, except for `extension`, `Classical.choice`.
+The [scoped record](../../commission/coverage/A.p092-095.extension.json)
+fingerprints the two proof and statement pairs, Lean module, type checks,
+toolchain, manifest and Lake configuration. Each solution and the witness
+has its own declaration checked in the same import. The small finite
+cases are kernel checked in Lean. No separate Sage replay or claim of
+minimality.
+
+The frozen graph and anchor checks passed. The catalogue reports twelve
+drafts, two exact proof targets, twelve prerequisite lists and five
+reasoned links. The 64 pending citation targets are unrelated. Both
+original problems have solutions. The new map leaves the one M086 proof
+import on PDF 96–99 and all nine on PDF 120–123 under their existing
+owners. All six [offline browser journeys](../../tests/mirror.test.cjs)
+passed in Chromium with Playwright 1.65.2 at 320 pixels. The line and
+worked solution were also inspected at 360 pixels. These are writer
+checks. Independent mathematical and teaching readings of the actual
+revision and owner acceptance remain open.
+
+## Continue the assignment
+
+All 169 starting units under M049 retain their stable
+`M049/<unit>/survey/source` keys. These are the twenty passage units
+`A.p064-067` through `A.p140-141` and all 149 numbered starts
+`A.xII.<section>.<number>`. In section order the starts number 15, 19,
+9, 18, 10, 16, 14, 25, 18 and 5. The three touched passages are
+partial. All other passages and every numbered exercise retain their
+survey. This demonstration closes no whole passage or printed exercise.
+
+* Next take `M049/A.xII.5.3/injective/separate`, PDF 101, printed 78,
+  y 218.3. Give the complete problem before its hint. Compare the
+  injectivity clause in [G.free.032](../atoms/free/grp.free.free-group-unique.proof-two-extensions-compose-to-the-identity.yaml).
+  The task quantifies over arbitrary sets and asks for a deduction
+  from the mapping property. Separate the chosen map on names from
+  j. Make the distinct-pair condition explicit. The typeset hint
+  has f(a) ≠ f(b). Its slash and equals sign overlap at x 399.85,
+  y 242.5 and plain text extraction loses the slash.
+* `M050/A.p190-193/free-module/injectivity` is a later consumer.
+  III §6.3, PDF 191, printed 168, invokes II.5.3 for injectivity of
+  the map into a free module. Test the separation argument against
+  [the permitted zero ring](../sources/A.p142-145.zero-ring.json)
+  on two names before transporting it. Keep the printed scope and
+  any required repair separate. This cross-reference stays open.
+* `M049/A.xII.5.4/reduction/associativity` on PDF 101, y 275.7, asks
+  for independence of cancellation order and then associativity.
+  The latter step in II §5.3 on PDF 96 points **to** this exercise.
+  Reconcile G.free.044’s several routes, including the diamond proof,
+  with the author’s leftmost reduction. Retain the length bound,
+  stopping convention, identity, inverse and concrete examples under
+  `M049/A.p096-099/construction/reduced-words`. The current proof of
+  invariance of a value settles neither exercise demand.
+* In II §5, retain exercises 1–2 on finality and the trivial candidate,
+  5 on the group axioms, 6–8 on coproducts, 9 on the countable sum and
+  10 on the quotient and rank comparison. For
+  `M049/A.xII.5.6/coproduct/two-inclusions`, compare
+  [the free product](../atoms/free/grp.free.free-product.yaml) and
+  [the rank-one case](../atoms/free/grp.free.free-group-small-rank.yaml).
+  The proposed extension on two names must still be related to a pair
+  of homomorphisms from ℤ. Keep the visualisation in Example 5.3 and
+  A.xII.8.6, the full abelian argument in II §5.4 and the later
+  A.xII.7.13 distinct.
+* `M049/A.p120-123/presentation/quotient` retains the general
+  quotient argument, concrete examples, word-problem discussion and
+  use in A.xII.8.7. Compare [the general solution test](../atoms/free/grp.free.homs-out-of-a-presentation.yaml).
+  M086 keeps its own coequaliser and signed-count work. Reuse the
+  existing map and fresh backlinks before adding any new occurrence.

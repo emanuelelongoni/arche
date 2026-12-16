@@ -107,22 +107,50 @@ test('change the measuring rule and return to the original hook', async t => {
   await fits(p)
 })
 
-test('choose the direct exercise from the study page and inspect its evidence offline', async t => {
-  const p = await entry(t, '')
-  await follow(p, /^Exercise 6.14$/)
-  assert.match(p.url(), /#adjoint$/)
-  assert.doesNotMatch(await p.getByRole('main').innerText(), /⟨Px, Py⟩/)
-  await open(p, /^Sources and evidence/)
-  for (const [label, expected] of [[/exercise record/i, /L\.x6\.14/],
-    [/projection proof/i, /proves: lin\.rail\.move/],
-    [/line proof/i, /proves: lin\.rail\.closest/], [/lost uniqueness/i, /refutes: lin\.rail\.unique/],
-    [/Lean certificate/i, /theorem closest/], [/import checks/i, /import Arche/],
-    [/proof guide/i, /M032\/L\.x6\.14/]]) {
-    const href = await p.getByRole('link', {name: label}).getAttribute('href')
-    assert.match(await readFile(new URL(href, p.url()), 'utf8'), expected)
-  }
-  await fits(p)
-})
+for (const scripts of [true, false]) {
+  test('inspect evidence by keyboard and retain the exercise and first hint, scripts ' + scripts, async t => {
+    const p = await entry(t, '', scripts)
+    await follow(p, /^Exercise 6.14$/)
+    const original = p.url()
+    assert.match(original, /#adjoint$/)
+    const task = p.getByRole('region', {name: /6\.14/})
+    const note = task.getByRole('textbox')
+    await note.fill('What happens to the residual?')
+    await open(task, /^Adjoint hint 1/)
+    await open(p, /^Sources and evidence/)
+    for (const [name, expected] of [
+      ['Theorem 5.39', /Theorem 5\.39/], ['exercise record', /L\.x6\.14/],
+      ['projection proof', /proves: lin\.rail\.move/], ['line proof', /proves: lin\.rail\.closest/],
+      ['lost uniqueness', /refutes: lin\.rail\.unique/], ['Lean certificate', /theorem closest/],
+      ['import checks', /import Arche/], ['proof guide', /M032\/L\.x6\.14/]
+    ]) {
+      const link = p.getByRole('link', {name, exact: true})
+      const [result] = await Promise.all([
+        Promise.race([
+          p.waitForEvent('popup').then(tab => ({tab})),
+          p.waitForEvent('download').then(download => ({download})),
+          p.waitForEvent('framenavigated').then(() => assert.fail(name + ' replaced the lesson'))
+        ]),
+        link.press('Enter')
+      ])
+      if (result.tab) {
+        assert.equal(await result.tab.evaluate(() => window.opener === null), true)
+        assert.match(await result.tab.locator('body').innerText(), expected)
+        await result.tab.close()
+      } else {
+        assert.match(await readFile(await result.download.path(), 'utf8'), expected)
+      }
+      assert.equal(p.url(), original)
+      assert.ok(await link.isVisible())
+      assert.equal(await note.inputValue(), 'What happens to the residual?')
+      assert.match(await task.innerText(), /which of the four vectors/i)
+      assert.doesNotMatch(await task.innerText(), /⟨Px, Py⟩/)
+    }
+    await follow(task, /resume my adjoint proof/i)
+    assert.ok(await note.evaluate(el => el === document.activeElement))
+    await fits(p)
+  })
+}
 
 test('take a second projection without mistaking the extra question for 6.14', async t => {
   const page = await entry(t, 'adjoint', false)

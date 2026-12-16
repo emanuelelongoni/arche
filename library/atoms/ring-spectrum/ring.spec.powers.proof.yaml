@@ -1,0 +1,39 @@
+id: ring.spec.powers.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+body: Remove one copy of x at a time. If xⁿ⁺¹ belongs, primality puts either x or xⁿ in P. Apply induction
+  to the latter. At exponent zero the premise would say 1 belongs to P, impossible. A vanishing power
+  belongs to P since 0 does.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: powers.proof
+references:
+- arche.spec.thickening.answer
+requires:
+- atom: ring.spec.prime
+  capability: apply
+  reason: Split xⁿ·x and exclude 1 in the base case.
+- atom: ring.spec.nil
+  capability: apply
+  reason: Choose a vanishing power.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Use membership of zero.
+proves: ring.spec.powers
+lean:
+  path: lean/Arche/Lessons/Rings/Spectrum.lean
+  declaration: Arche.RingSpectrum.powerTest
+  scope: Induction includes the impossible zero exponent. invisible instantiates powerTest on any
+    vanishing power.
+steps:
+- id: split
+  output: Split off one factor by primality.
+- id: base
+  output: Exclude membership of the unit.
+  after:
+  - split
+- id: zero
+  output: Apply to a vanishing power.
+  after:
+  - base

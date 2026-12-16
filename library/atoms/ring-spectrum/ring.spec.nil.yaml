@@ -1,0 +1,16 @@
+id: ring.spec.nil
+kind: definition
+cluster: ring-spectrum
+status: draft
+body: A nilpotent element has a positive power equal to zero. A ring is reduced if the only nilpotent
+  is zero. Here a square-zero thickening is a surjective unital ring map q whose kernel has xy = 0
+  for any two kernel elements. A lift of b is an element sent to b.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: nil
+references:
+- arche.spec.thickening
+requires:
+- atom: ring.residues.quotient
+  capability: read
+  reason: Read the ring and unital map conventions.

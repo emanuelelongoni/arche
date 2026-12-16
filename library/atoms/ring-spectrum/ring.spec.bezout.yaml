@@ -1,0 +1,15 @@
+id: ring.spec.bezout
+kind: explanation
+cluster: ring-spectrum
+status: draft
+body: Quote the Bézout rule for powers in a commutative ring with identity. If xa + yb = 1 for some
+  ring elements x,y then for each positive n there exist u,v with uaⁿ + vbⁿ = 1.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: bezout
+references:
+- arche.spec.reverse
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Use commutativity in addition to the unital ring laws.

@@ -1,0 +1,48 @@
+id: ring.spec.factors.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+body: Write one digit at a time. Modulo 15, 10² = 10 and 1 − 10 = 6, so these complementary idempotents
+  are orthogonal. C is a pair of ring maps. Reading 10 gives (1,0) and reading 6 gives (0,1), hence
+  10u + 6v reads as (u,v). Conversely on 0 through 14 the multiples of 10 repeat 0,10,5 and those
+  of 6 repeat 0,6,12,3,9. So recombination gives 10r + 6r = r. Multiplying pairs by the two selectors
+  gives the claimed projections.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: factors.proof
+references:
+- arche.spec.fifteen.answer
+requires:
+- atom: ring.residues.full.proof
+  capability: apply
+  reason: Use only the reduction rules for 3 and 5 dividing 15.
+- atom: ring.residues.division
+  capability: apply
+  reason: Take the digits in 0 through 2 and 0 through 4.
+- atom: ring.split.product.proof
+  capability: apply
+  reason: Use the complementary product calculation.
+- atom: ring.split.additive.proof
+  capability: apply
+  reason: Use the rejoining equality after the two residue calculations.
+proves: ring.spec.factors
+lean:
+  path: lean/Arche/Lessons/Rings/Spectrum.lean
+  declaration: Arche.RingSpectrum.factors
+  scope: selectors, ten, six, forward on the fifteen pairs, palette and sheets on the representatives,
+    back via rejoin, coordinates and axes. The two maps are the actual castHom reductions.
+steps:
+- id: digits
+  output: Read 10 and 6 as the two coordinate units.
+- id: forward
+  output: Read every weighted sum back.
+  after:
+  - digits
+- id: back
+  output: Check the two cycles and rejoin.
+  after:
+  - forward
+- id: axes
+  output: Multiply coordinates by each selector.
+  after:
+  - back

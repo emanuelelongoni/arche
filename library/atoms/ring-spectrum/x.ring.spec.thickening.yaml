@@ -1,0 +1,34 @@
+id: x.ring.spec.thickening
+kind: problem
+cluster: ring-spectrum
+status: draft
+body: For q reducing ℤ/12ℤ to ℤ/6ℤ check surjectivity, find the kernel and check that all pairwise
+  products in it vanish. Test idempotence of 3 downstairs and of the lift 3 upstairs. Do the upstairs
+  slips 3 and 1 − 3 give complementary opens? Find an idempotent with the same reduction and the same
+  open as the lift.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: thickening
+references:
+- arche.spec.thickening
+requires:
+- atom: ring.residues.all
+  capability: read
+  reason: Read the reduction to the divisor 6.
+- atom: ring.spec.nil
+  capability: read
+  reason: Read the kernel test and the lift.
+- atom: ring.spec.open
+  capability: read
+  reason: Compare the upstairs opens.
+- atom: ring.split.notation
+  capability: read
+  reason: Test both squares.
+task:
+  hints:
+  - Can any prime omit a square-zero element?
+  - Can a prime distinguish x from x²? Try squaring the lift.
+  hintRequires:
+  - - ring.spec.prime
+  - - ring.spec.prime
+    - ring.split.ideals

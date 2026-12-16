@@ -1,0 +1,32 @@
+id: ring.spec.axes.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+body: Use the two projection formulas. Each image lies on its axis. A pair on the axis has a preimage
+  r, and multiplying r by the corresponding selector preserves that pair. The central splitting gives
+  the two internal identities since multiplication modulo 15 commutes.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: axes.proof
+references:
+- arche.spec.fifteen.answer
+requires:
+- atom: ring.spec.factors.proof
+  capability: apply
+  reason: Use surjectivity and the two multiplication formulas.
+- atom: ring.split.product.proof
+  capability: apply
+  reason: Apply the internal unit laws to the central idempotent 10 and complement 6.
+proves: ring.spec.axes
+lean:
+  path: lean/Arche/Lessons/Rings/Spectrum.lean
+  declaration: Arche.RingSpectrum.ranges
+  scope: ranges proves equality of the two images with the axes via surjectivity. internalUnits applies
+    RingSplitting.ringProduct to this pair.
+steps:
+- id: onto
+  output: Project a preimage of a pair on the axis.
+- id: units
+  output: Specialise the central identity laws.
+  after:
+  - onto

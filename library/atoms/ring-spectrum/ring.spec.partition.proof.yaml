@@ -1,0 +1,45 @@
+id: ring.spec.partition.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+body: Force a silence with the product and a sound with the sum. For f = 1 − e, ef = e − e² = 0. Primality
+  puts at least one of e,f in P. Both would put 1 in P and hence every r = r·1 in P. Thus exactly
+  one is outside. D(f) is the complement of D(e) and both are open, so each is also closed.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: partition.proof
+references:
+- arche.spec.bells.answer
+requires:
+- atom: ring.split.product.proof
+  capability: apply
+  reason: Use only the initial calculation of the complement and its mixed product.
+- atom: ring.spec.prime
+  capability: apply
+  reason: Split membership of the product and exclude the whole ring.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Add the two entries and multiply 1 by r inside the ideal.
+- atom: ring.spec.open
+  capability: apply
+  reason: Translate nonmembership to an open set.
+- atom: top.sep.closed-set
+  capability: apply
+  reason: Use the other open as the complement.
+proves: ring.spec.partition
+lean:
+  path: lean/Arche/Lessons/Rings/Spectrum.lean
+  declaration: Arche.RingSpectrum.partition
+  scope: RingSplitting.complement supplies the sum and annihilation. bells splits the product and
+    invokes apart to exclude a common prime, then proves both clopen conclusions.
+steps:
+- id: silence
+  output: The mixed product vanishes, forcing a member.
+- id: sound
+  output: The sum would put all r·1 in P if both belonged.
+  after:
+  - silence
+- id: regions
+  output: The two basic opens are complementary, hence clopen.
+  after:
+  - sound

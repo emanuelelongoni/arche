@@ -1,0 +1,33 @@
+id: cat.pullback.contrast.solution
+kind: solution
+cluster: cat-pullback
+status: draft
+body: Both homomorphisms must send identity to identity, giving the pair
+  (1, 1). The singleton sailing map can select dusk even though no train
+  arrives then. The lists have no match.
+source:
+  path: library/sources/S.p194-197.tickets.json
+  part: contrast.solution
+references:
+- arche.ferry.return.answer
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Use identity preservation for both homomorphisms.
+- atom: cat.pullback.pair
+  capability: apply
+  reason: Form the pair of identity elements.
+- atom: cat.pullback.list.solution
+  capability: apply
+  reason: Exclude every train for tomorrow’s sailing.
+solves: cat.pullback.contrast
+steps:
+- id: identity
+  output: Two identity elements always give a match in groups.
+- id: contrast
+  output: The singleton sailing selects dusk and the trains miss that slot.
+lean:
+  declaration: Arche.Ferry.backAtDusk
+  path: lean/Arche/Lessons/Category/Ferry.lean
+  scope: The identity pair in every group instance and absence of matching
+    tickets at dusk.

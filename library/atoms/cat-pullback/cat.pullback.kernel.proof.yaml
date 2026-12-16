@@ -1,0 +1,51 @@
+id: cat.pullback.kernel.proof
+kind: proof
+cluster: cat-pullback
+status: draft
+body: Every value in Y is its identity, sent by g to 1. Both paths from the kernel therefore
+  give 1. If f ∘ a = g ∘ b then f(a(t)) = 1 for every t. Restrict a to the kernel without
+  changing its values or products. Inclusion returns a and the singleton target forces
+  the other projection to be b. Inclusion already determines the lift at each t.
+source:
+  path: library/sources/S.p194-197.tickets.json
+  part: kernel.proof
+references:
+- S.p194-197.restrict
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Use the kernel membership equation and the inherited product.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Use only that the kernel is a subgroup.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The identity of Y maps to the identity of Z.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Evaluate the commuting square and the inclusion equation pointwise.
+proves: cat.pullback.kernel
+steps:
+- id: identity
+  output: The singleton map lands at the identity.
+- id: commute
+  output: Both paths give 1.
+  after:
+  - identity
+- id: land
+  output: The first leg of every cone lands in the kernel.
+  after:
+  - identity
+- id: restrict
+  output: Change its target and check both legs.
+  after:
+  - land
+- id: unique
+  output: The inclusion fixes all values.
+  after:
+  - restrict
+lean:
+  declaration: Arche.Ferry.kernelSquare
+  path: lean/Arche/Lessons/Category/Ferry.lean
+  scope: Every homomorphism from a singleton group on the right, with the actual kernel
+    as vertex.

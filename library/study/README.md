@@ -108,6 +108,13 @@ The product detour opens in another tab. Close it to resume your
 attempt. Notes last until reload. The [proof guide](../evidence/set-quotients.md)
 traces the two arguments and the failed triangle.
 
+[Which trains meet the ferry?](ferry.html) asks you to print a through
+ticket and then move the sailing. [Start with arrows](ferry.html#corner)
+or [try the group case](ferry.html#groups). Follow the paired switches
+or the matching rows in another tab and close it to resume your notes.
+The page works offline without scripts. Notes last until reload. The
+[proof guide](../evidence/ferry.md) includes the solutions.
+
 In [What goes on the card?](evaluation.html), give a lamp its instructions
 before the beat arrives. Try the identity family or begin with the
 rehearsal. Check a silent performance, test a code for infinitely many

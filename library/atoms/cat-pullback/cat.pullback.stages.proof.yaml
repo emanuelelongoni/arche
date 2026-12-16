@@ -1,0 +1,29 @@
+id: cat.pullback.stages.proof
+kind: proof
+cluster: cat-pullback
+status: draft
+body: A stage of any compatible tour would have a ticket by the booking rule, impossible.
+  Conversely take the two empty lists on an empty set of stages. There is no input at which
+  the two paths could disagree.
+source:
+  path: library/sources/S.p194-197.tickets.json
+  part: stages.proof
+references:
+- arche.ferry.tour.answer
+requires:
+- atom: cat.pullback.book.proof
+  capability: apply
+  reason: A compatible tour gives a ticket at every stage.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Check the two empty functions pointwise.
+proves: cat.pullback.stages
+steps:
+- id: necessity
+  output: A stage would give a ticket.
+- id: sufficiency
+  output: The empty lists satisfy compatibility.
+lean:
+  declaration: Arche.Ferry.emptyTour
+  path: lean/Arche/Lessons/Category/Ferry.lean
+  scope: Exact existence criterion for compatible data under an empty pullback.

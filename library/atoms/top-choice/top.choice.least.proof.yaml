@@ -1,0 +1,37 @@
+id: top.choice.least.proof
+kind: proof
+cluster: top-choice
+status: draft
+body: Compare the lists of opens. Every inverse image needed for continuity is subbasic, so both
+  readers pass. Any competitor admitting both must include every member of either family. It contains
+  X and is closed under intersections of two and arbitrary unions. It therefore includes every
+  generated open.
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: least.proof
+references:
+- arche.choice.initial
+requires:
+- atom: top.choice.initial
+  capability: apply
+  reason: At admit use the two kinds of generators.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At force use the competitor’s two continuity assumptions, then at close use its axioms.
+proves: top.choice.least
+steps:
+- id: admit
+  output: Each required inverse image is open.
+- id: force
+  output: Any admissible topology contains the subbasis.
+  after:
+  - admit
+- id: close
+  output: Each generating rule preserves membership in that topology.
+  after:
+  - force
+lean:
+  path: lean/Arche/Lessons/TwoMaps.lean
+  declaration: Arche.TwoMaps.least
+  scope: Both legs and inclusion of the generated opens in any competitor. No topology assumed
+    on X.

@@ -1,0 +1,20 @@
+id: top.choice.final
+kind: construction
+cluster: top-choice
+status: draft
+body: 'For spaces A and B and functions i : A → X and j : B → X to a set X, keep precisely the
+  W ⊆ X such that i⁻¹(W) and j⁻¹(W) are both open. Call this the final topology of the pair.'
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: final
+references:
+- arche.choice.final
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: Apply the inverse-image test simultaneously to the two entrances.
+lean:
+  path: lean/Arche/Lessons/TwoMaps.lean
+  declaration: Arche.TwoMaps.finalSpace
+  scope: The two tests define the opens. The structure fields check the whole space, binary intersections
+    and arbitrary unions.

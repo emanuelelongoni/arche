@@ -1,0 +1,25 @@
+id: x.top.choice.cards.solution
+kind: solution
+cluster: top-choice
+status: draft
+body: Every subset is open under the proposal, so both readers pass. The copy has continuous reports
+  yet fails on {0}. Keep just ∅, {1}, C. Copying now tests the machine itself, while the spare
+  always passes.
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: cards.solution
+references:
+- arche.choice.cards
+requires:
+- atom: top.choice.finest.witness
+  capability: apply
+  reason: Use the failed singleton test on the proposed topology.
+- atom: top.choice.copy.proof
+  capability: apply
+  reason: Check the repaired test for every source.
+solves: x.top.choice.cards
+lean:
+  path: lean/Arche/Lessons/TwoMaps.lean
+  declaration: Arche.TwoMaps.copyTest
+  scope: The repair follows the direct copying argument. wrongChoice supplies all parts of the
+    rejected proposal.

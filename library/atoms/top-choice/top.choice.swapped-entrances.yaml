@@ -1,0 +1,19 @@
+id: top.choice.swapped-entrances
+kind: statement
+cluster: top-choice
+status: draft
+body: 'For the copying and swapping entrances S → C the final topology on the two cards is indiscrete.
+  An exit k : C → Z into any space Z is continuous from indiscrete C exactly when k after copying
+  and k after swapping are continuous from S.'
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: swapped-entrances
+references:
+- arche.choice.wire
+requires:
+- atom: top.choice.final
+  capability: read
+  reason: Read the final topology on the card set.
+- atom: top.sep.example
+  capability: read
+  reason: Take S as the entrance source.

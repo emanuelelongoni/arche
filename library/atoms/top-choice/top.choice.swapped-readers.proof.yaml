@@ -1,0 +1,38 @@
+id: top.choice.swapped-readers.proof
+kind: proof
+cluster: top-choice
+status: draft
+body: Use the flash twice. The pullbacks of {1} along copying and swapping are {1} and {0}, so
+  both are open. With ∅ and C this exhausts the subsets of C. The initial test therefore applies
+  with the discrete topology.
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: swapped-readers.proof
+references:
+- arche.choice.wire
+requires:
+- atom: top.choice.initial
+  capability: apply
+  reason: At force use both kinds of generators.
+- atom: top.sep.example
+  capability: apply
+  reason: At force choose the open flash.
+- atom: top.choice.map-in
+  capability: apply
+  reason: At test substitute the computed topology.
+proves: top.choice.swapped-readers
+steps:
+- id: force
+  output: Both singletons are subbasic.
+- id: list
+  output: The four possible subsets are open.
+  after:
+  - force
+- id: test
+  output: The criterion applies to machines into discrete cards.
+  after:
+  - list
+lean:
+  path: lean/Arche/Lessons/TwoMaps.lean
+  declaration: Arche.TwoMaps.newReaders
+  scope: flashSets and readerSpace compute both fibres and all opens. newReaders transports mapIn.

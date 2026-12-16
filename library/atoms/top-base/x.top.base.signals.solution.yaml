@@ -1,0 +1,38 @@
+id: x.top.base.signals.solution
+kind: solution
+cluster: top-base
+status: draft
+body: The diagonal in the reader problem gives uncountably many signals. For exact requests
+  the discrete singleton test gives first countability and rules out separability and second
+  countability. For finite requests, playing a word then remaining off gives a countable dense
+  supply. The prefix metric now permits the marked-ball construction, so there is a countable
+  base. No card achieves always-on.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: top.base.many.proof
+  capability: apply
+  reason: For the diagonal hint specialise the earlier request to ordinary evaluation.
+- atom: top.base.local.witness
+  capability: apply
+  reason: At exact requests test every singleton.
+- atom: top.base.cards.proof
+  capability: apply
+  reason: At finite requests match any prefix but miss always-on.
+- atom: top.base.prefix
+  capability: apply
+  reason: Use the given distance inducing the prefix topology.
+- atom: top.base.construct
+  capability: apply
+  reason: Use the played words as marked centres for one countable base.
+solves: x.top.base.signals
+lean:
+  path: lean/Arche/Lessons/CountableBase.lean
+  declaration: Arche.CountableBase.signalAnswer
+  scope: The exact failure uses the discrete topology. The supply and countable base use the
+    product topology and its prefix metric.
+relations:
+- relation: illuminates
+  target: top.family.test
+  reason: Compare testing fixed coordinates of a list with testing a family at fixed sensor positions. The sensor question asks about continuity.

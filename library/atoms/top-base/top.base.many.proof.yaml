@@ -1,0 +1,30 @@
+id: top.base.many.proof
+kind: proof
+cluster: top-base
+status: draft
+body: Use the reader obstruction with signals themselves as codes and ordinary evaluation at
+  a beat. Each requested signal could serve as its own code. If countable, this would contradict
+  the diagonal argument, which lists the codes after demanding all-off, then flips the nth code
+  at beat n.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: cat.exponentials.count.witness
+  capability: apply
+  reason: Apply the list and diagonal steps, which rule out even existence on singleton requests.
+- atom: cat.exponentials.sizes
+  capability: apply
+  reason: At list use the all-off signal before listing a nonempty countable set.
+proves: top.base.many
+steps:
+- id: read
+  output: A signal can serve as its own code.
+- id: diagonal
+  output: The list and flip contradiction applies even to this reader.
+  after:
+  - read
+lean:
+  path: lean/Arche/Lessons/CountableBase.lean
+  declaration: Arche.CountableBase.tooMany
+  scope: Use Arche.Evaluation.noListing with ordinary evaluation on ℕ → Bool.

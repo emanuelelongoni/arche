@@ -1,0 +1,16 @@
+id: top.base.reciprocal
+kind: statement
+cluster: top-base
+status: draft
+body: Every metric space is first countable. At x take the balls B(x,1/(n + 1)) for natural
+  n.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: Read the ball formula.
+- atom: top.base.lists
+  capability: read
+  reason: Read first countability as a local test.

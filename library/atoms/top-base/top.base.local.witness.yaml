@@ -1,0 +1,41 @@
+id: top.base.local.witness
+kind: witness
+cluster: top-base
+status: draft
+body: Use an uncountable discrete space. At each x the single open {x} fits inside every open
+  about x. Density would require marking each x because {x} is open. Thus no countable dense
+  subset exists. Any countable base would give such a subset by selection.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: At singleton every subset is open.
+- atom: top.base.lists
+  capability: apply
+  reason: At local use the one entry containing x.
+- atom: top.base.sizes
+  capability: apply
+  reason: A singleton list is countable.
+- atom: top.base.dense
+  capability: apply
+  reason: At mark test every singleton.
+- atom: top.base.choose
+  capability: apply
+  reason: At contradiction obtain a countable dense set from a hypothetical countable base.
+refutes: top.base.local
+steps:
+- id: singleton
+  output: Each local test passes with one open.
+- id: mark
+  output: Density forces all points.
+- id: contradiction
+  output: Uncountability rules out countable marks and hence a countable base.
+  after:
+  - mark
+lean:
+  path: lean/Arche/Lessons/CountableBase.lean
+  declaration: Arche.CountableBase.singletonTest
+  scope: Every discrete topology on an uncountable type. The signals in signalAnswer give a
+    concrete instance.

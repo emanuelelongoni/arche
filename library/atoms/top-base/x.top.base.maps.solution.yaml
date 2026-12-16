@@ -1,0 +1,32 @@
+id: x.top.base.maps.solution
+kind: solution
+cluster: top-base
+status: draft
+body: First fix a centre to see what the radii do. Use the marked balls and allow two short
+  legs for each call. Conversely choose simultaneously after removing empty entries. This direction
+  works in any space. On the empty space take no marks and make no choices.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: top.base.reciprocal.proof
+  capability: apply
+  reason: The first hint fixes x before varying the radius.
+- atom: top.base.construct.proof
+  capability: apply
+  reason: The second hint budgets half of ε to move the centre.
+- atom: top.base.choose.proof
+  capability: apply
+  reason: For both reverse hints keep exactly the eligible entries.
+- atom: top.base.empty
+  capability: apply
+  reason: Check both empty constructions.
+- atom: top.base.equivalence.proof
+  capability: apply
+  reason: Compare the two directions with the stated hypotheses.
+solves: x.top.base.maps
+lean:
+  path: lean/Arche/Lessons/CountableBase.lean
+  declaration: Arche.CountableBase.maps
+  scope: The equivalence uses makeBase and makeMarks. See fixedCentre for the first hint and
+    noCallers for the empty example.

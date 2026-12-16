@@ -1,0 +1,19 @@
+id: top.base.construct
+kind: statement
+cluster: top-base
+status: draft
+body: For any countable dense subset D of a metric space, the balls B(a,1/(n + 1)) for a ∈ D
+  and natural n form a countable base.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: Read the radius and centre.
+- atom: top.base.dense
+  capability: read
+  reason: Apply the standing density hypothesis to D.
+- atom: top.base.lists
+  capability: read
+  reason: Read the goal as a single family of opens.

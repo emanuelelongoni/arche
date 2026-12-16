@@ -1,0 +1,43 @@
+id: top.base.cards.proof
+kind: proof
+cluster: top-base
+status: draft
+body: The supply is the image of the countable set of finite words. Every nonempty open contains
+  an entire prefix test. Play exactly its prescribed first n beats, then remain off. This works
+  even for n = 0. No such card produces always-on, since at the beat indexed by its own length
+  it is off.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: top.base.words
+  capability: apply
+  reason: Count all possible lengths and words.
+- atom: top.base.sizes
+  capability: apply
+  reason: Take the image under playback.
+- atom: top.base.prefix
+  capability: apply
+  reason: Refine a nonempty open by a prefix test.
+- atom: top.base.dense
+  capability: apply
+  reason: Meet the arbitrary nonempty open by padding with off.
+proves: top.base.cards
+steps:
+- id: size
+  output: Count the played words.
+- id: copy
+  output: For any n copy the first n beats, then stay off.
+- id: meet
+  output: Each nonempty open contains a matching card.
+  after:
+  - copy
+- id: omit
+  output: Test each card at its length.
+  after:
+  - copy
+lean:
+  path: lean/Arche/Lessons/CountableBase.lean
+  declaration: Arche.CountableBase.supply
+  scope: Combines padWords and missing. Theorem request checks each of the copied and padded
+    beats.

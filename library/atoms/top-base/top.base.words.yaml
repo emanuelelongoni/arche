@@ -1,0 +1,16 @@
+id: top.base.words
+kind: statement
+cluster: top-base
+status: draft
+body: Finite binary words form a countable set, including the empty word.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Read a word of length n as a function on the first n natural numbers.
+annotations:
+  quoted:
+  - Use the pinned countability instance for a sigma type over natural lengths with finite function
+    fibres.

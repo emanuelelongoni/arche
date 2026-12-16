@@ -1,0 +1,38 @@
+id: top.base.reciprocal.proof
+kind: proof
+cluster: top-base
+status: draft
+body: Fix x before making the list. Every listed ball is open and contains x. Given an open
+  U about x fit B(x,ε) inside it. Choose a reciprocal radius less than ε. The corresponding
+  listed ball fits inside U.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: top.base.scale
+  capability: apply
+  reason: At shrink use a positive radius smaller than ε.
+- atom: top.base.metric
+  capability: apply
+  reason: At fit take a ball inside U and compare distances.
+- atom: top.base.sizes
+  capability: apply
+  reason: The image of the natural numbers is countable.
+- atom: top.base.lists
+  capability: apply
+  reason: At each x supply its own list of open neighbourhoods.
+proves: top.base.reciprocal
+steps:
+- id: fix
+  output: Use reciprocal radii with centre x.
+- id: fit
+  output: Put a ball B(x,ε) inside U.
+- id: shrink
+  output: Take the smaller listed ball.
+  after:
+  - fit
+  - fix
+lean:
+  path: lean/Arche/Lessons/CountableBase.lean
+  declaration: Arche.CountableBase.fixedCentre
+  scope: Supplies the specified local base at every x. Example 3.8 on PDF 59 gives this family.

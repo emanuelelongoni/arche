@@ -104,7 +104,7 @@ example :
 open Lean in
 run_cmd do
   for (decl, steps) in [
-      (``exactOrder, [``orderOf_eq_prime_iff]),
+      (``exactOrder, [``orderOf_eq_iff, ``pow_one]),
       (``forwardSquare, [``forwardExpansion]),
       (``inverseSquare, [``inverseExpansion]),
       (``cancelForward, [``leftReturn]),
@@ -125,6 +125,8 @@ run_cmd do
       (``planeTwo, [``planeSum, ``planeOrder, ``Arche.Involution.collapse]),
       (``plane, [``planeOrder, ``planeHalf, ``planeTwo])] do
     let .thmInfo info ← getConstInfo decl | throwError "expected theorem {decl}"
+    if decl == ``exactOrder && info.value.getUsedConstants.contains ``orderOf_eq_prime_iff then
+      throwError "exactOrder must test the earlier positive exponent directly"
     for step in steps do
       unless info.value.getUsedConstants.contains step do throwError "{decl} must use {step}"
     for ax in ← collectAxioms decl do

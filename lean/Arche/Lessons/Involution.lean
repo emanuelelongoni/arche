@@ -10,8 +10,19 @@ namespace Arche.Involution
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
-theorem exactOrder (J : Module.End K V) : orderOf J = 2 ↔ J^2 = 1 ∧ J ≠ 1 :=
-  orderOf_eq_prime_iff
+theorem exactOrder (J : Module.End K V) : orderOf J = 2 ↔ J^2 = 1 ∧ J ≠ 1 := by
+  rw [orderOf_eq_iff (show 0 < (2 : ℕ) by decide)]
+  constructor
+  · rintro ⟨square, earlier⟩
+    have first := earlier 1 (by decide) (by decide)
+    rw [pow_one] at first
+    exact ⟨square, first⟩
+  · rintro ⟨square, moves⟩
+    refine ⟨square, ?_⟩
+    intro m before positive
+    have onlyOne : m = 1 := Nat.le_antisymm (Nat.le_of_lt_succ before) positive
+    rw [onlyOne, pow_one]
+    exact moves
 
 def forward (Q : Module.End K V) := (2 : K) • Q - 1
 

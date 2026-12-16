@@ -12,12 +12,16 @@ references:
 requires:
 - atom: lin.maps.linear
   capability: apply
-  reason: Read powers as repeated composition and the zeroth action as identity.
+  reason: Read powers as repeated composition, in particular J¹ = J.
 proves: lin.involution.order
 lean:
   path: lean/Arche/Lessons/Involution.lean
   declaration: Arche.Involution.exactOrder
-  scope: orderOf_eq_prime_iff at 2 in the monoid of linear endomorphisms.
+  scope: Apply orderOf_eq_iff at 2 and identify the only smaller positive exponent in both directions.
 steps:
 - id: test
-  output: Check powers two and one.
+  output: If the least positive exponent is two, the square is I and the first power differs from I.
+- id: converse
+  after:
+  - test
+  output: Given the square and J ≠ I, any positive m below two satisfies 1 ≤ m ≤ 1, so Jᵐ = J ≠ I.

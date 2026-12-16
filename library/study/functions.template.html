@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can I send you just the rows? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<style>
+  .formula, .equation { color: var(--green); text-align: center; font-style: italic }
+  main { overflow-wrap: anywhere }
+  nav a, p a { display: inline }
+  nav { line-height: 2 }
+  table { width: 100%; border-collapse: collapse }
+  th, td { padding: .5rem .3rem; border-bottom: 1px solid var(--line); text-align: left }
+  #audit:not(:has(#local:checked)) .with-local,
+  #audit:not(:has(#alone:checked)) .without-local { display: none }
+</style>
+<header><strong>Archē</strong> Functions · Sets and spaces</header>
+<main>
+<div class="meta">Two ways in <span>Draft</span></div>
+<h1>Can I send you just the rows?</h1>
+<p class="lead">I record the temperature at every point along a wire,
+at every setting of a dial. I send you one row of readings per setting.
+You can recover all the numbers. Can you tell from the rows whether
+the temperature changes continuously when both controls move?</p>
+<nav aria-label="Ways in">
+<a href="#rectangle">Start with neighbourhoods</a> ·
+<a href="#adjunction">Start with the adjunction</a>
+</nav>
+<p class="note">You’ll use open sets, compactness and products. The
+rectangle includes a reminder. Your writing stays in this tab until
+reload. Use the worked answers for comparison. No grading or upload.</p>
+<!-- include family:rectangle -->
+<a href="#transpose">Put the rectangle to work</a>
+<!-- include family:transpose -->
+<a href="#box">Resume my rectangle</a> ·
+<a href="#audit">Withdraw one assumption</a>
+<section id="audit" aria-labelledby="edit">
+<h2 id="edit">Erase two words</h2>
+<p>An editor deletes “locally compact” from the rectangle argument.
+You still have compact-open tests, the Tube Lemma and a Hausdorff X.
+Try both trips. Which exact line would you ask the editor to justify?</p>
+<label for="scratch">The last step I trust</label>
+<textarea id="scratch" rows="2" autocomplete="off"></textarea>
+<fieldset>
+<legend>Check the argument under one assumption on X</legend>
+<label><input id="alone" type="radio" name="local"> Hausdorff alone</label>
+<label><input id="local" type="radio" name="local"> Locally compact and Hausdorff</label>
+</fieldset>
+<div aria-live="polite">
+<p class="without-local"><strong>Stop at Shrink.</strong> Pulling U
+back gives an open neighbourhood of x. The missing input to the
+shrinking theorem is the existence of some compact neighbourhood at
+each point. Without it this proof has no licence to choose V with
+compact closure inside f⁻¹(U). This diagnoses a gap in the argument.
+It leaves open whether a particular reader might still be continuous.</p>
+<p class="with-local"><strong>Proceed at Shrink.</strong> Each point
+has some compact neighbourhood. Together with Hausdorffness, that
+lets us invoke the shrinking theorem to shrink inside f⁻¹(U). Put
+the compact closure of the resulting open V in the function test.</p>
+</div>
+<details><summary>What about the opposite trip?</summary><div>
+<p>The Tube Lemma still works. For a log, the compact K comes free
+with S(K, U). We only need room to change z near the given slice.
+We never have to fit a compact neighbourhood of x into anything.</p>
+</div></details>
+<a href="#ways">Revisit my two directions</a>
+</section>
+<a href="#together">Assemble the adjunction</a>
+<section id="together" aria-labelledby="turn">
+<h2 id="turn">Changing the dial without rewriting the instructions</h2>
+<p>A different dial has settings w in a space W. Its wiring sends
+w to the old setting u(w). A new display converts readings by v.
+Imagine your colleague has the whole log and you have just the rows.
+Can you do the rewiring independently and be sure of agreeing?</p>
+<p><strong>In Set</strong> we allow all functions. Take a set Z
+of settings, a set X of positions and a set Y of readings. A chart
+F : Z × X → Y puts the setting first. A family b assigns a function
+b(z) : X → Y to each z. Match them when F(z, x) = b(z)(x).
+Can you recover the chart from its rows and the rows from their chart?</p>
+<p><strong>In Top</strong> use continuous maps and ordinary products.
+Let X be locally compact Hausdorff. Each point has some compact
+neighbourhood and distinct points have disjoint open neighbourhoods.
+Put R(Y) = C(X, Y), the space of continuous maps X → Y with the
+compact-open topology. Let L(Z) = X × Z.
+Write Top(A, B) for the set of continuous maps from A to B. Our goal is</p>
+<p class="formula">Top(L(Z), Y) ↔ Top(Z, R(Y)).</p>
+<p>For any spaces W, Z, Y, D, take continuous u : W → Z and v : Y → D.
+Match a log g : X × Z → Y to a family a : Z → R(Y) when
+g(x, z) = a(z)(x). Show the two trips undo each other. Which steps
+from the calculation on sets still work? What needs proving now?</p>
+<p>A functor acts on objects and arrows, preserving identities and
+composition. Give the actions L(u) and R(v) on arrows and check these
+laws. Prove you can change the setting and display either before
+taking rows or afterwards.</p>
+<label for="bridge">My two trips and the two orders of rewiring</label>
+<textarea id="bridge" rows="4" autocomplete="off"></textarea>
+<p class="note">Optional practice in sets. Try the
+<a href="#cards">setting-first chart</a> with lamps, where the name
+plays the part of z, the beat is x and the signal is the reading.
+Or try the <a href="#point-first">point-first logbook</a>, where
+g names the family and L names the log. Follow <em>Back to my wiring</em>
+after either task. Here g is the log and L is the product functor.</p>
+<p class="note">Use the <a href="#transpose">two continuity arguments</a>
+if needed. If you know them, carry on with the point x first and
+setting z second. The elementary facts we use include continuity of
+identities, projections, pairing and composition. Maps agree if they
+agree on every input.</p>
+<details><summary>Bridge hint 1 · What is a new row?</summary><div>
+<p>What should the new row at w read at position x? Write that
+down without introducing any arrows between function spaces.</p>
+</div></details>
+<details><summary>Bridge hint 2 · Is a conversion continuous on rows?</summary><div>
+<p>You’re given continuity of v on single values. To use it on
+whole rows, try the log on X × R(Y) that reads a row, then
+converts the answer. Where could you use the Tube Lemma?</p>
+</div></details>
+<details class="solution"><summary>Check the two trips and the wiring</summary><div>
+<p>First compare entries. Then check which functions are continuous.</p>
+<h3>Keep the order straight</h3>
+<p>In sets, taking the row at z and reading it at x gives back
+F(z, x). Going the other way, the recovered row agrees with b(z)
+at every x, so it is b(z). This works for each z, recovering b.</p>
+<p>The log puts the point first. Its chart is F(z, x) = g(x, z).
+The setting still picks the row. Now we need that row to be
+continuous, and we need the rows together to form a continuous
+family a. We also need a continuous log on the way back.</p>
+<p><strong>Take rows.</strong> Let T(g)(z) be the map x ↦ g(x, z).
+The <a href="#transpose">compact slice argument</a> shows that
+each row and T(g) itself are continuous for continuous g. No
+condition on X entered here.</p>
+<p><strong>Read rows.</strong> Let J(a)(x, z) = a(z)(x).
+For a continuous family this is continuous by pairing and the
+<a href="#rectangle">evaluation rectangle</a>. Here we need the
+two hypotheses on X to shrink.</p>
+<p><strong>Undo each trip.</strong> For each pair (x, z), reading
+the selected row gives T(g)(z)(x) = g(x, z). Thus J(T(g)) = g.
+Starting with a, fix z. For every x the recovered row reads
+J(a)(x, z) = a(z)(x). That proves equality of the two maps on X.
+It holds for every z, so T(J(a)) = a. These are precisely the two
+checks in sets, with the input order restored. They make T and J
+inverse bijections.</p>
+<h3>Can you convert a whole row?</h3>
+<p><strong>Rewire.</strong> L(u) sends (x, w) to (x, u(w)).
+This is continuous by the projection and pairing tests.
+R(v) sends f to v ∘ f. Each new row is a composite of continuous
+maps. To prove continuity of R(v) itself, evaluate on X × R(Y),
+then apply v. This log is continuous. Taking its rows by T gives
+exactly R(v), now a continuous map from R(Y) to R(D).</p>
+<p><strong>Check the functors.</strong> L leaves the point
+alone and applies the given map to the second coordinate. The identity
+fixes both entries. Successive changes u then u′ : Z → A give
+(x, u′(u(w))), just the action of u′ ∘ u. For R the identity
+leaves every value of f alone. Conversions v then v′ : D → B give the
+value v′(v(f(x))) at each x, exactly the row for v′ ∘ v.
+Thus L and R are functors from Top to Top.</p>
+<h3>Compare the two routes</h3>
+<p>First rewire the log. Follow X × W by L(u) into X × Z,
+then g into Y and v into D. Take rows. Or first take rows of g,
+then follow u by T(g) and R(v). The proposed equality is</p>
+<p class="formula">T(v ∘ g ∘ L(u)) = R(v) ∘ T(g) ∘ u.</p>
+<p>Both are continuous maps W → R(D). At w and then x,
+the left route reads v(g(x, u(w))). The right selects u(w),
+takes the old row there, then applies v to its value at x.
+It gives exactly the same reading. Equality at each x and then
+each w proves the equation. This is naturality in both variables,
+including either change on its own by taking the other map to be
+the identity. We have the adjunction X × − ⊣ C(X, −) in Top.</p>
+<p class="note">The bijection is between sets of arrows.
+A homeomorphism of spaces of arrows would be a further result.
+For the compactly generated weakly Hausdorff category (CGWH),
+the book distinguishes its product from the ordinary Top product
+and uses the k-ification of compact-open as mapping space. We
+have used neither change. That version needs its own argument.</p>
+<a href="#bridge">Compare my wiring</a>
+</div></details>
+<a href="#proposal">Back to the adjunction problem</a> ·
+<a href="#box">Revisit my open sides</a>
+</section>
+<a href="#rewire">Try the changed dial</a>
+<section id="rewire" aria-labelledby="temperature">
+<h2 id="temperature">A new display on the old wire</h2>
+<p>Use the ordinary real line for all inputs and outputs, ordinary
+products and the compact-open topology on C(ℝ, ℝ), the
+space of continuous maps from the line to itself. The log is
+g(x, t) = x + t. We replace the dial so setting s selects t = s²,
+and replace the display so reading y becomes −y.</p>
+<p>Use the adjunction twice. Convert the log and take its rows.
+Separately, start with the old family of translations and make
+both changes on that side. Show the two new families are continuous
+and agree. Recover the changed log from the new family. If the
+sensor now moves with x = s, what will you see? Explain why that
+reading depends continuously on s.</p>
+<label for="display">My new rows and moving reading</label>
+<textarea id="display" rows="3" autocomplete="off"></textarea>
+<p class="note"><a href="#return">Practise with translations</a> below
+if needed. Or <a href="#together">recover the wiring rule</a>.</p>
+<details><summary>Rewiring hint 1 · Inside or outside?</summary><div>
+<p>One change decides which old row to read. The other changes the
+value that comes out. Which one should you make first on the log?</p>
+</div></details>
+<details><summary>Rewiring hint 2 · Two meanings of “new”</summary><div>
+<p>Use u(s) = s² and v(y) = −y. First take the transpose of
+v ∘ g ∘ L(u). Compare with R(v) after the old family after u.
+The ordinary real line is locally compact Hausdorff. For the last
+part, what pair belongs in the recovered log?</p>
+</div></details>
+<details class="solution"><summary>Compare the two displays</summary><div>
+<p>Do the changes on both sides before letting the sensor move.</p>
+<p><strong>From the log.</strong> The old log adds the two projections.
+Addition, squaring and negation are continuous on the line. In the
+order u, g, v, the changed log at (x, s) reads −(x + s²).
+It is continuous as v ∘ g ∘ L(u). Taking rows gives a continuous
+family whose row at s sends x to −(x + s²).</p>
+<p><strong>From translations.</strong> Taking rows of the old log
+gives the continuous translation family t ↦ (x ↦ x + t).
+Select its row at u(s), then apply R(v). The composite is continuous
+since R(v) is continuous on the compact-open space by our evaluation
+and splitting argument for locally compact Hausdorff X, here ℝ.
+The naturality equation identifies this family with the first one.</p>
+<p><strong>Read again.</strong> By the log round trip the continuous
+log of this second family is the changed log. Follow the continuous
+pair of identity maps s ↦ (s, s) by that log. The reading is
+−(s + s²), continuous by composition. If you got −(s² + s²),
+check the first coordinate. We rewired the setting alone.</p>
+<a href="#display">Recheck my moving point</a>
+</div></details>
+<p>Return to <a href="#box">the neighbourhood question</a> and mark
+where a compact closure protects all positions in one test. Or return to
+<a href="#proposal">the question about the reader</a> and say why
+you needed continuity of a map on whole rows to change the display.</p>
+<details><summary>What can I tell from the rows?</summary><div>
+<p>On the real wire, knowing each row is continuous and checking
+one fixed position at a time can miss a jump. Try the
+<a href="#diagonal">moving sensor</a>. With compact-open tests
+you can decide the original question exactly. On any locally compact
+Hausdorff wire, a continuous log gives a continuous family by the
+compact slice argument. Conversely, a continuous family gives a
+continuous log by the rectangle argument. The very same numbers
+now answer the question about joint motion.</p>
+</div></details>
+</section>
+<!-- include family:return -->
+<a href="#display">Resume the display problem</a>
+<section id="adjunction" aria-labelledby="job">
+<h2 id="job">Which space would do the job?</h2>
+<p>Fix the space X of positions. Allow any space Z of dial settings
+and any space Y of readings. Work in <strong>Top</strong>, where arrows
+are continuous maps and products have the ordinary product topology.
+Write Top(A, B) for the <em>set</em> of arrows A → B.</p>
+<p>Put all continuous maps X → Y in a set H. How should we choose its
+topology? We want to trade a log for a family of rows, and back again.</p>
+<p class="formula">Top(X × Z, Y) ↔ Top(Z, H)</p>
+<p>Match the log g to the family a when g(x, z) = a(z)(x). We want
+a bijection that still works when we change settings before recording
+or convert readings afterwards. A bijection compatible with both changes
+is called <em>natural</em>. Such a correspondence for two functors
+is an <em>adjunction</em>. We’ll work out their action on maps too.</p>
+<p>First try the trip from right to left. The reader takes (x, f) in
+X × H to the value of f at x. Which single family would
+force the reader to be continuous? Conversely, can that one test
+give you a continuous log for <em>every</em> continuous family?
+Try this for any topology on H.</p>
+<label for="proposal">My correspondence and one decisive family</label>
+<textarea id="proposal" rows="3" autocomplete="off"></textarea>
+<p class="note">In sets every function is allowed. To try that first,
+<a href="#cards">rehearse in sets</a> with the parameter first,
+or <a href="#point-first">try point first</a>. Translate the logbook’s
+family g to a and its log L to g here. Keep the two continuity questions open.</p>
+<details><summary>Family hint 1 · We get to choose Z</summary><div>
+<p>Could the settings themselves be all the calibrations in H?
+Which map would then let each calibration speak for itself?</p>
+</div></details>
+<details><summary>Family hint 2 · Leave x alone</summary><div>
+<p>For a general a, change just the second entry in X × Z so the
+same reader could be used. How do you show a map into a product continuous?</p>
+</div></details>
+<details class="solution"><summary>Check the decisive family</summary><div>
+<p><strong>Ask for everything at once.</strong> Take Z = H. The
+log then has domain X × H. The identity on H is continuous for
+whatever topology we chose. Its log is exactly evaluation,</p>
+<p class="formula">e(x, f) = f(x).</p>
+<p>So the demand for continuous logs already requires this reader to
+be continuous.</p>
+<p><strong>Feed one family through it.</strong> Conversely, suppose
+e is continuous. Given continuous a, send (x, z) to (x, a(z)). The
+first coordinate is a projection. The second follows the other
+projection by a. Both are continuous, so by the product test the
+pair is continuous. Following by e now gives the continuous log.
+This is the whole family-to-log test. We have yet to check the other direction.</p>
+<a href="#proposal">Revisit the family you chose</a>
+</div></details>
+<p>Perhaps we could test changes of calibration one position at a
+time. <a href="#diagonal">Test this reader on the line</a>, or
+<a href="#rectangle">try compact-open neighbourhoods</a>.</p>
+<p class="note">Once both directions are available,
+<a href="#together">compare the two changes of controls</a>.</p>
+</section>
+<!-- include family:diagonal -->
+<section aria-labelledby="switch">
+<h2 id="switch">Does the order of the pair matter?</h2>
+<p>The sensor question writes E with the function first. Could the
+point-first reader e escape a failure of E?</p>
+<details><summary>Check the change of order</summary><div>
+<p>If e were continuous, first swapping (f, x) to (x, f), then applying
+e would give a continuous E. The swap has two continuous projections
+as coordinates. So the failure with the function first also rules out e.
+In particular the identity family for this pointwise topology cannot
+give a continuous log. The topology matters even for the usual real line.</p>
+</div></details>
+<a href="#proposal">Return to the family test</a> ·
+<a href="#rectangle">Try the compact-open challenge</a>
+</section>
+<section id="cards" aria-label="Sets">
+<h2>Set aside continuity</h2>
+<!-- include evaluation:cards -->
+<a href="#bridge">Back to my wiring from the chart</a> ·
+<a href="#point-first">Reverse the inputs in the logbook</a>
+</section>
+<!-- include evaluation:point-first -->
+<a href="#bridge">Back to my wiring from the logbook</a> ·
+<a href="#proposal">Resume my correspondence</a> ·
+<a href="#ways">Back to the two directions</a>
+<details class="evidence"><summary>Sources and evidence · contains solutions</summary><div>
+<p>Bradley, Bryson and Terilla, <em>Topology</em>, Definition 5.1
+(PDF 91, printed 92), Lemma 5.1 (101–102, printed 102–103) and
+Theorems 5.5–6 (105, printed 106). Compare Smith, <em>Introducing
+Category Theory</em>, §18.2, Definition 72 and the second remark
+(PDF 166, printed 148). The changed display is original practice.</p>
+<p>For the proof in <code>Arche.FunctionSpace</code>, read
+<code>identityTest</code>, <code>correspondence</code>,
+<code>naturality</code> and <code>assembly</code>. For the last
+problem see <code>changedDisplay</code>.</p>
+<ul>
+<li><a href="../sources/B.p090-093.adjunction.json" download>Source map</a> ·
+<a href="../sources/B.p098-101.identity.json" download>Identity criterion</a> ·
+<a href="../sources/S.p164-167.cards.json" download>Smith’s sources</a> ·
+<a href="../sources/B.p102-105.family.json" download>Topology sources</a></li>
+<li><a href="../atoms/top-exponential/top.exponential.identity.proof.yaml" download>Family test</a> ·
+<a href="../atoms/top-exponential/top.exponential.pointwise.witness.yaml" download>Swap failure</a> ·
+<a href="../atoms/top-exponential/top.exponential.natural.proof.yaml" download>Naturality</a> ·
+<a href="../atoms/top-exponential/x.top.exponential.display.solution.yaml" download>Changed display</a></li>
+<li><a href="../evidence/functions.md" download>Proof guide</a> ·
+<a href="../../lean/Arche/Lessons/FunctionSpace.lean" download>Lean source</a> ·
+<a href="../../lean/Arche/Lessons/Category/Evaluation.lean" download>Set comparison</a> ·
+<a href="../../lean/Arche/Lessons/Family.lean" download>Rectangle and tube</a> ·
+<a href="../../tests/functions.lean" download>Import checks</a></li>
+</ul>
+<p>These are drafts. Independent reading and owner acceptance remain open.</p>
+<a href="#bridge">Back to the two routes</a>
+</div></details>
+</main>
+</html>

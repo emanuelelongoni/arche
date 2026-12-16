@@ -1,0 +1,56 @@
+id: x.top.exponential.assembly.solution
+kind: solution
+cluster: top-exponential
+status: draft
+body: |-
+  Restore the order of the pair to use the two Set computations. Compact slices
+  make T(g) a continuous family and the evaluation rectangle gives the continuous
+  log J(a). Both pointwise inverse checks give inverse arrows between the two
+  hom-sets in Set. L changes only the second input and R postcomposes the row,
+  continuously by evaluating and then splitting the converted log. Both respect
+  identity and composition by their values. The two routes give v(g(x, u(w))) at
+  every w and x. This proves naturality in both variables, hence L ⊣ R.
+source:
+  path: library/sources/B.p090-093.adjunction.json
+  part: assembly.solution
+references:
+- arche.wire.compatibility
+requires:
+- atom: top.exponential.trips.proof
+  capability: apply
+  reason: At trips, use both Set comparisons after establishing the two continuity properties.
+- atom: top.exponential.left.proof
+  capability: apply
+  reason: At inputs, preserve both laws by fixing the point.
+- atom: top.exponential.right.proof
+  capability: apply
+  reason: At outputs, use a whole continuous family for the conversion.
+- atom: top.exponential.natural.proof
+  capability: apply
+  reason: At compare, use equality of readings in the two orders.
+- atom: top.exponential.job
+  capability: apply
+  reason: At conclude, recognise the hom-set definition of adjunction.
+solves: x.top.exponential.assembly
+steps:
+- id: trips
+  output: Both pointwise comparisons apply to the continuous maps.
+- id: inputs
+  output: The product action is functorial.
+- id: outputs
+  output: The action on rows is functorial.
+- id: compare
+  output: The naturality square commutes.
+  after:
+  - trips
+  - inputs
+  - outputs
+- id: conclude
+  output: The bijections exhibit the adjunction in Top.
+  after:
+  - compare
+lean:
+  declaration: Arche.FunctionSpace.assembly
+  path: lean/Arche/Lessons/FunctionSpace.lean
+  scope: The hom-set formulation with ordinary products, compact-open mapping spaces, both inverse laws,
+    bijectivity, four functor laws and naturality. Does not assert a homeomorphism.

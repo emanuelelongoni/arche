@@ -278,6 +278,17 @@ are compared. Without scripts both exercises and the hints appear together
 with native disclosures. The [proof guide](../evidence/order-return.md)
 includes the two corrections and spoilers.
 
+## Follow the rows from either side · M096
+
+Run `python3 tools/function_reading.py` from the root and open
+`build/study/functions.html` offline in the checkout. Start with
+neighbourhoods and put the rectangle to work, or start with the
+adjunction and try the reader on the real line. Rehearse in sets or
+go straight to the two directions. Erase a hypothesis, try the new
+dial and return to your original explanation. Notes last until reload.
+Without scripts, native disclosures work but Find can open answers.
+The [proof guide](../evidence/functions.md) includes spoilers.
+
 ## Reproduce the checks
 
 Only the browser tests need Node.js and Playwright. From the repository root on macOS or Linux, using Node.js 22 or later, run
@@ -311,6 +322,7 @@ lake env lean ../tests/round_trips.lean
 lake env lean ../tests/pair_codes.lean
 lake env lean ../tests/evaluation.lean
 lake env lean ../tests/family.lean
+lake env lean ../tests/functions.lean
 lake env lean ../tests/one_probe.lean
 lake env lean ../tests/basis_extension.lean
 lake env lean ../tests/lattice_probe.lean

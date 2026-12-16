@@ -1,0 +1,28 @@
+id: x.top.exponential.assembly
+kind: problem
+cluster: top-exponential
+status: draft
+body: |-
+  In Top, fix locally compact Hausdorff X. Use ordinary products L(Z) = X × Z and
+  compact-open R(Y) = C(X, Y). Match g to a by g(x, z) = a(z)(x). Show that taking
+  rows and reading rows undo each other. Check the functor laws and prove that
+  changing the settings by u from W to Z and converting by v from Y to D commutes
+  with taking rows. Identify the surviving Set calculations.
+source:
+  path: library/sources/B.p090-093.adjunction.json
+  part: assembly
+references:
+- arche.wire.bridge
+requires:
+- atom: top.exponential.job
+  capability: read
+  reason: The required naturality concerns all setting and display spaces.
+- atom: top.family.directions
+  capability: read
+  reason: Identify the functions to be matched.
+- atom: top.family.compact
+  capability: read
+  reason: Read the hypotheses on X.
+- atom: top.family.open
+  capability: read
+  reason: Identify the mapping topology.

@@ -269,19 +269,23 @@ over a short interval after that? Which horizontal coordinates must
 be visited during this very interval?</p>
 </div></details>
 <details class="solution"><summary>Check the crossing</summary><div>
-<p>Give the pen even more room. Allow the same wall and graph for <em>all</em> x &gt; 0 on the graph. Every route in K still works here since we only removed an upper bound. Trap the pen in a narrow horizontal strip of heights.
+<p>Give the pen even more room. Keep W and extend the graph to
+<em>all</em> x &gt; 0. Call this larger space F. Every route in K is still
+a route in F. We’ll trap the pen in a narrow horizontal strip of heights.
 Then ask where it has to go before it can make even a little progress
 to the right.</p>
 <p><strong>1 · Find the last zero.</strong> Suppose a path makes the
-journey. Its coordinates x(t), y(t) are continuous. The set of times
-with x(t) = 0 contains 0 and is closed by continuity. It is compact
+journey in F. Its coordinates x(t), y(t) are continuous. The set of
+times with x(t) = 0 contains 0. It is closed because the singleton {0}
+is closed in ℝ and continuous maps pull closed sets back to closed sets.
+It is compact
 because the <em>time interval</em> is compact. Take its greatest member s.
 Since x(1) = 1, we have s &lt; 1.</p>
 <p><strong>2 · Shorten the trip.</strong> Continuity at s lets us take
 b &gt; s so close that for every t in [s, b],</p>
 <p class="formula">y(s) − 1 &lt; y(t) &lt; y(s) + 1.</p>
 <p>At b the horizontal coordinate is strictly positive.
-It cannot be zero after s, and K has no negative first coordinates.</p>
+It cannot be zero after s, and F has no negative first coordinates.</p>
 <p><strong>3 · Force both heights.</strong> Use the aiming argument
 from the closure calculation with a = x(b). For each of the heights
 v = 1 and v = −1 take θ = arcsin v + 2πn &gt; 1/x(b) with n a large
@@ -292,8 +296,8 @@ then off W, so the equation of the positive graph forces its height there.
 No assumption about the order of those two visits is needed.</p>
 <p><strong>4 · Read the contradiction.</strong> Visiting 1 gives
 1 &lt; y(s) + 1, so y(s) &gt; 0. Visiting −1 gives y(s) − 1 &lt; −1,
-so y(s) &lt; 0. The proposed path cannot exist.
-Thus K is connected and compact yet fails to be path connected.</p>
+so y(s) &lt; 0. The proposed path cannot exist in F. In particular it
+cannot exist in K. Thus K is connected and compact yet fails to be path connected.</p>
 <p>Look back at any attempt to draw the journey. Which two heights
 would it have to visit during this short trip? The proof allows every
 possible time schedule. Compactness of K itself never supplied a path.</p>

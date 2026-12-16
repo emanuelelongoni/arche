@@ -78,7 +78,12 @@ def needs(part):
 def test_the_clock_has_a_compact_cut_and_the_crossing_uses_the_graph():
     last = needs("top.trace.last.proof")
     assert last["top.sep.cut"] == "apply"
+    assert last["top.family.line"] == "apply"
+    assert last["top.sep.silence"] == "apply"
     assert last["top.sep.singletons"] == "apply"
+    record = REPO / "library/atoms/top-trace/top.trace.last.proof.yaml"
+    assert any("IsClosed.preimage" in rule for rule in yaml.safe_load(
+        record.read_text())["annotations"]["quoted"])
     assert "top.trace.curve" not in last
     crossing = needs("top.trace.obstruction.proof")
     for capability in ("top.trace.last", "top.trace.aim", "top.trace.full",
@@ -97,3 +102,16 @@ def test_direct_tasks_do_not_require_their_answers_or_the_optional_lamp():
         assert task + ".solution" not in needs(task)
     assert "top.trace.test" not in needs("x.top.trace.colour")
     assert "top.sierpinski.test" not in needs("x.top.trace.fold.solution")
+
+
+def test_composition_and_optional_tools_belong_to_their_proof_consumers():
+    image = needs("top.trace.image.proof")
+    assert image["top.exponential.composite"] == "apply"
+    assert needs("top.trace.forward.proof")["top.exponential.composite"] == "apply"
+    assert image["top.limits.quoted-subspace"] == "apply"
+    assert "top.limits.quoted-subspace" not in needs("x.top.trace.journey")
+    wall = needs("x.top.trace.wall")
+    for tool, proof in (("angles", "aim"), ("image", "whole"), ("clock", "obstruction"),
+                        ("box", "compact")):
+        assert f"top.trace.{tool}" not in wall
+        assert needs(f"top.trace.{proof}.proof")[f"top.trace.{tool}"] == "apply"

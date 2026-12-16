@@ -2,24 +2,28 @@ id: top.trace.last.proof
 kind: proof
 cluster: top-trace
 status: draft
-body: Keep every visit to zero until the last one is located. The inverse image of the closed singleton
-  {0} is closed by continuity. It is compact in the compact interval and contains 0. Take the greatest
-  time s in it. The final time is excluded and no later time is a zero.
+body: Keep every visit to zero until the last one is located. The ordinary real line is Hausdorff,
+  hence T₁, so {0} is closed. Continuous maps pull closed sets back to closed sets. Thus the zero
+  times form a closed subset of the compact time interval. This subset is compact and contains 0.
+  Take its greatest time s. The final time is excluded and no later time is a zero.
 source:
   path: library/sources/B.p039-042.trace.json
   part: last.proof
 references:
 - arche.trace.obstruction
 requires:
-- atom: top.limits.continuity
+- atom: top.family.line
   capability: apply
-  reason: At collect, use continuity on the time interval.
+  reason: At collect, use the Hausdorff property of the usual real line.
+- atom: top.sep.silence
+  capability: apply
+  reason: At collect, pass from Hausdorff to T₁ before taking the singleton.
 - atom: top.sep.singletons
   capability: apply
   reason: At collect, use closedness of {0} on the usual real line, a T₁ space.
-- atom: top.sep.closed-set
-  capability: apply
-  reason: At collect, take the closed singleton under inverse image.
+- atom: top.limits.continuity
+  capability: read
+  reason: At collect, recognise the continuous map x in the closed inverse image rule.
 - atom: top.trace.box
   capability: apply
   reason: At collect, use compactness of [0, 1].
@@ -46,3 +50,7 @@ lean:
   declaration: Arche.SineCurve.lastZero
   scope: The endpoint hypotheses involve only the horizontal coordinate. The ambient curve does not
     occur.
+annotations:
+  quoted:
+  - At collect, a continuous map pulls every closed set back to a closed set. Use IsClosed.preimage
+    for the singleton {0} under x.

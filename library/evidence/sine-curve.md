@@ -67,14 +67,20 @@ graph remains frozen. Keep the following live work distinct.
   [M060](two-maps.md) tests a composite with two fixed readers. Here the
   target topology is given and the colouring is arbitrary.
 * [M063](topology.md) supplies `top.limits.continuity`, the subspace
-  criterion and the coordinate criterion. [M064](family.md) supplies
+  criterion and the coordinate criterion. Both colour composites use
+  [continuity of composition](../atoms/top-exponential/top.exponential.composite.yaml).
+  The journey hint about the subspace target belongs to the image proof.
+  The pen hints draw on the angles, image, clock and box tools at the
+  respective proof steps. These tools do not gate the initial attempt.
+  [M064](family.md) supplies
   `top.family.compact` and `top.family.line`. M066 supplies
   `top.base.metric`. We quote the sequence criterion in the metric plane
   only. This use leaves general sequential closure with M066 and M069.
 * [M067](separation.md) already maps B.p047-050. Reuse
-  `top.sep.singletons` and `top.sep.closed-set` for the zero set and
-  `top.sep.cut` for the two
-  compact cuts. M061 keeps the original proof of Theorem 2.17 open.
+  `top.sep.silence` to get T₁ from the Hausdorff property in
+  `top.family.line`, then `top.sep.singletons` for {0}. The zero set
+  uses the quoted closed inverse image rule `IsClosed.preimage`.
+  Use `top.sep.cut` for both compact cuts. M061 keeps the original proof of Theorem 2.17 open.
   Local connectedness in Example 2.3 and path components remain outside
   the new proof. Check M070 before developing them.
 
@@ -100,7 +106,7 @@ are the subspace convention of `top.limits.quoted-subspace`.
 | whole, compact | `curveConnected` uses `imageTest` on (0, 1], supplies an endpoint and pulls both ambient opens back to the trace by the neighbourhood test. `curveCompact` separately cuts the compact rectangle by the closed set. |
 | full, included | `full` uses (0, ∞). `included` and `carry` drop the upper bound without changing any point or time. |
 | last | `lastZero` takes the closed fibre in a compact time interval, uses the initial zero and excludes time 1. Its statement has no sine, sign or monotonicity premise. |
-| obstruction | `obstruction` starts with **F**. Use `lastZero`, choose a strip around the height there, then a later b whose entire closed time interval stays inside. Positivity at b uses the last zero and the domain. For each requested height use `nearWall`, then `intermediate_value_Icc`, then the positive graph equation. Heights ±1 force opposite strict signs on the centre. |
+| obstruction | `obstruction` starts with **F**. Use `lastZero`, choose a strip around the height there, then a later b whose entire closed time interval stays inside. Positivity at b uses the last zero and nonnegativity in F. For each requested height use `nearWall`, then `intermediate_value_Icc`, then the positive graph equation. Heights ±1 force opposite strict signs on the centre. |
 | converse.witness, wall | `endpoints` checks both members. `noCrossing` transports a proposed path to F. `continuum` joins connectedness, compactness and failure of path connectedness. The earlier closure equality has its own check. |
 | extension, escape, printed | `printedConnected` applies `imageTest` on the entire positive interval, uses overlap at x = 1 and proves the union equality. `escapes` projects, takes a greatest coordinate m and tests m + 1. Only the first two conjuncts of `printed` are the book claim. |
 | reverse.witness, descend, fold | `fold` has the continuous map, connected domain, exact image and its connectedness, connected singleton and exact disconnected inverse image. Test the latter by two open rays. `sameReport` evaluates both signs before any proposed colouring. |

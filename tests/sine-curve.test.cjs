@@ -67,6 +67,7 @@ for (const scripts of [true, false]) {
     await reveal(page, /^Path hint 2/)
     await reveal(page, /^Check the crossing/)
     assert.match(await task.innerText(), /last zero.*compact.*strictly positive.*intermediate value.*contradiction/is)
+    assert.match(await task.innerText(), /larger space F.*journey in F.*strictly positive.*F has no negative/is)
     await follow(page, /resume my pen route/i)
     assert.equal(await note.inputValue(), 'What if the pen doubles back?')
     await fits(page)

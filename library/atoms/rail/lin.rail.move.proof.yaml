@@ -1,0 +1,35 @@
+id: lin.rail.move.proof
+kind: proof
+cluster: rail
+status: draft
+body: The residual y − Py pairs to zero with Px in S. Swap the slots, then subtract to get ⟨Px,y⟩
+  = ⟨Px,Py⟩. The residual x − Px pairs to zero with Py in S, giving ⟨x,Py⟩ = ⟨Px,Py⟩. Combine.
+source:
+  path: library/sources/L.x6.14.json
+  part: move.proof
+references:
+- arche.rail.move
+proves: lin.rail.move
+requires:
+- atom: lin.rail.projection
+  capability: apply
+  reason: Test both residuals against the other projected vector.
+- atom: lin.rail.inner
+  capability: apply
+  reason: Swap a zero reading by conjugate symmetry and subtract in each slot.
+steps:
+- id: left
+  output: Pair Px against y − Py, swapping the zero reading.
+- id: right
+  output: Pair x − Px against Py.
+  after:
+  - left
+- id: adjoint
+  output: Identify the middle term and conclude.
+  after:
+  - right
+lean:
+  path: lean/Arche/Lessons/Linear/Rail.lean
+  declaration: Arche.Rail.adjoint
+  scope: Both intermediate equalities and the final identity for every given linear projection,
+    arbitrary subspace and inputs.

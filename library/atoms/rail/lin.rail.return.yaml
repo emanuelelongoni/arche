@@ -1,0 +1,18 @@
+id: lin.rail.return
+kind: statement
+cluster: rail
+status: draft
+body: For x = (5,0) and u = (2,1) under ordinary distance, projection gives the unique closest
+  point (4,2) with orthogonal residual (1,−2) of squared length 5.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: return
+references:
+- arche.rail.changed
+requires:
+- atom: lin.rail.real
+  capability: read
+  reason: Read the rail, the difference of real pairs and the squared distance.
+- atom: lin.rail.direction
+  capability: read
+  reason: Allow exactly the multiples of the fixed nonzero u over the chosen field.

@@ -100,3 +100,28 @@ example (a : ℝ) (x y : E) [InnerProductSpace ℝ E] :
 #print axioms Arche.Rail.uniquePoint
 #print axioms Arche.Rail.swapped
 #print axioms Arche.Rail.realSlot
+
+example (r u : E) :
+    inner K u r = 0 ↔ ∀ t : K, inner K (t • u) r = 0 :=
+  probes r u
+
+example (x u : E) (hu : u ≠ 0) :
+    inner K u (x - project K u x) = 0 :=
+  residual K x u hu
+
+example (x u : E) (hu : u ≠ 0) (t : K) :
+    ‖x - t • u‖ ^ 2 = ‖x - project K u x‖ ^ 2 + ‖project K u x - t • u‖ ^ 2 :=
+  penalty K x u hu t
+
+example (x y u : E) (a : K) :
+    project K u (x + y) = project K u x + project K u y ∧
+    project K u (a • x) = a • project K u x :=
+  ⟨map_add _ _ _, map_smul _ _ _⟩
+
+example (t : ℝ) : meter (railPoint t) = 0 ∧ price t = 25 := hidden t
+
+#print axioms Arche.Rail.residual
+#print axioms Arche.Rail.penalty
+#print axioms Arche.Rail.strict
+#print axioms Arche.Rail.hidden
+#print axioms Arche.Rail.project

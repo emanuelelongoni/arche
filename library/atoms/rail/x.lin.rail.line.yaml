@@ -1,0 +1,26 @@
+id: x.lin.rail.line
+kind: problem
+cluster: rail
+status: draft
+body: Given x and u ≠ 0 in a real or complex inner product space, find a by requiring x − au orthogonal
+  to u. Prove this tests the whole line and characterises a closest point. Can a different point
+  tie?
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: line
+references:
+- arche.rail.line
+requires:
+- atom: lin.rail.direction
+  capability: read
+  reason: Allow exactly the multiples of the fixed nonzero u over the chosen field.
+- atom: lin.rail.right
+  capability: read
+  reason: Interpret a zero bracket with every vector of the indicated subspace.
+- atom: lin.rail.distance
+  capability: read
+  reason: Read closest as a comparison against every allowed point.
+details:
+  hints:
+  - Which slot keeps the unknown linear?
+  - Pass from another point q to x by way of your candidate p. How do the legs meet?

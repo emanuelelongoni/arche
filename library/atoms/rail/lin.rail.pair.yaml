@@ -1,0 +1,21 @@
+id: lin.rail.pair
+kind: definition
+cluster: rail
+status: draft
+body: For complex pairs use ⟨(a,b),(c,d)⟩ = a conj(c) + b conj(d). For real s,t the conjugate of
+  s + ti is s − ti. Add and scale pairs entrywise.
+source:
+  path: library/sources/L.p202-205.slots.json
+  part: pair
+references:
+- L.p202-205.standard
+requires:
+- atom: lin.turn.fields
+  capability: apply
+  reason: Use real and complex field arithmetic and i² = −1 where needed.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read addition, scalar multiplication and the subspace conditions over a fixed field.
+annotations:
+  entry:
+  - Assume the field laws for conjugation. This is the two-entry convention of Example 5.2(2).

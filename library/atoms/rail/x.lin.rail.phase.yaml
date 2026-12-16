@@ -1,0 +1,32 @@
+id: x.lin.rail.phase
+kind: problem
+cluster: rail
+status: draft
+body: In ℂ² with u = (1,i) and x = (0,2), compare coefficients ⟨x,u⟩ / ⟨u,u⟩ and ⟨u,x⟩ / ⟨u,u⟩.
+  Find the closest multiple of u and test the other residual against u.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: phase
+references:
+- arche.rail.phase
+requires:
+- atom: lin.rail.pair
+  capability: read
+  reason: Read the complex two-coordinate convention.
+- atom: lin.rail.direction
+  capability: read
+  reason: Allow exactly the multiples of the fixed nonzero u over the chosen field.
+- atom: lin.rail.distance
+  capability: read
+  reason: Read closest as a comparison against every allowed point.
+details:
+  hints:
+  - Where does i occur in the conjugated slot?
+  - Use the line criterion. The winning coefficient gives zero residual reading.
+annotations:
+  help:
+  - The second hint uses lin.rail.closest. The intact problem gives both formulas as proposals.
+relations:
+- relation: illuminates
+  target: lin.turn.families
+  reason: Take the same (1,i) direction without requiring the eigenvector calculation.

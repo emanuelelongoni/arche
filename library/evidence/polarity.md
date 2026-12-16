@@ -129,21 +129,27 @@ lake env lean ../tests/polarity.lean
 lake env lean --stdin < ../build/polarity-imports.lean
 ```
 
-With a separate copy of the pinned Lake cache, Lean 4.37.0-rc1, Mathlib
-`6ebcce37335b` and TauCeti `1ecb9b509a56`, the project and both TauCeti
-targets built on the integration base `092714a5`. The public import passed
-with 18 axiom inspections. Only `propext`, `Quot.sound` and `Classical.choice`
+At `1569897a` with integration base `12c39fac`, the project and both TauCeti
+targets built with a separate copy of the pinned Lake cache, Lean 4.37.0-rc1,
+Mathlib `6ebcce37335b` and TauCeti `1ecb9b509a56`. The public import passed
+with 19 axiom inspections. Only `propext`, `Quot.sound` and `Classical.choice`
 appeared. The rectangle itself needed none. The witness and the finite
 exhaustion are Lean proofs. There was no separate finite replay.
 
-The proof records fingerprint 15 proof imports at `4acee208`. The Lean
-inputs are unchanged since the build at `28b44ad9`, and the generated
-declaration list matches the list checked there. All seven source maps
-matched the supplied edition by digest, with 25 printed positions checked
-against the text. The catalogue and frozen graph passed, as did the anchor
-check. The new cluster has 45 drafts with explicit requirements, 15 proofs
-with exact targets and 13 reasoned links. Five focused Python tests and
-eight narrow offline browser tests exercise the public route, the
-three direct entries, both scripting modes, graduated hints, the order
-and field detours and keyboard visits to the evidence with notes intact.
-The full Python suite is left to integration.
+The proof records fingerprint 15 proof imports at `1569897a`. The generated
+declaration list passed. All seven source maps matched the supplied edition
+by digest, with 25 printed positions checked against the text. The catalogue
+and frozen graph passed, as did the anchor check. The cluster has 45 drafts
+with explicit requirements, 15 proofs with exact targets and 13 reasoned
+links. Six focused Python tests and eight narrow offline browser tests
+exercise the public route, the three direct entries, both scripting modes,
+graduated hints, the order and field detours and keyboard visits to the
+evidence with notes intact. Integration handles the full Python suite.
+
+Independent review of `ce086ee0` identified missing prerequisites, copied
+reasons, a missing definition and a hint that could presume the existence
+of a reader. The revised task states the fixed-set test and splits on
+membership, including when there are no readers. The unit naturality
+proof now uses uniqueness of parallel arrows directly in the monad,
+matching the proof on the page. A fresh independent review of these
+repairs and human acceptance are pending.

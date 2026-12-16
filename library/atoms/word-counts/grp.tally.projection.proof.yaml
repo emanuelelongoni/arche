@@ -1,0 +1,48 @@
+id: grp.tally.projection.proof
+kind: proof
+cluster: word-counts
+status: draft
+body: The inclusion e(N_L) ⊆ ker E allows the descent q(π(w))=E(e(w)). To reach any output pick a
+  preimage (i,j) under E, then take the class of xⁱyʲ. Substituting (1,0) and (0,1) gives the two
+  generator values.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: projection.proof
+references:
+- arche.tally.counter
+proves: grp.tally.projection
+requires:
+- atom: grp.tally.lists
+  capability: read
+  reason: Fix the list, the word order, the normal subgroup and its projection.
+- atom: grp.tally.counts
+  capability: read
+  reason: Use the signed tallies on x and y and the order of the two coordinates.
+- atom: grp.tally.image
+  capability: apply
+  reason: Use the inclusion in ker E to descend.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Descend a homomorphism when the quotient subgroup lies in its kernel.
+- atom: grp.tally.encode
+  capability: apply
+  reason: Choose a pair for any required output and evaluate the axes.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Evaluate e(xⁱyʲ)=i e(x)+j e(y) for arbitrary integer exponents.
+steps:
+- id: descend
+  output: The composite induces q.
+- id: lift
+  output: xⁱyʲ realises (i,j), so q is onto.
+  after:
+  - descend
+- id: values
+  output: The two classes have the prescribed images.
+  after:
+  - lift
+lean:
+  declaration: Arche.WordCounts.counter
+  path: lean/Arche/Lessons/Free/WordCounts.lean
+  scope: Both generator values and surjectivity. projection is the formula on every representative
+    and realise gives every pair.

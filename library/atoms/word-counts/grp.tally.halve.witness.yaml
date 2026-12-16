@@ -1,0 +1,19 @@
+id: grp.tally.halve.witness
+kind: witness
+cluster: word-counts
+status: draft
+body: In C₆ take a=1,d=2. Then twice the sum is zero but the sum is 3, which is nonzero.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: halve.witness
+references:
+- arche.tally.hours
+refutes: grp.tally.halve
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: compute
+  reason: Compare integer sums modulo the stated number of positions.
+lean:
+  declaration: Arche.WordCounts.half
+  path: lean/Arche/Lessons/Free/WordCounts.lean
+  scope: In C₆, twice the sum is zero while the sum is nonzero.

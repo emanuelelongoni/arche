@@ -1,0 +1,46 @@
+id: grp.tally.same.witness
+kind: witness
+cluster: word-counts
+status: draft
+body: The two lists have the same rows (2,2),(4,4). Take x=(1 2), y=(2 3). Both squares are 1, hence
+  r and r² vanish. Following 1 through c gives 1→1→2→3→3. Thus r²c survives. The kernel contains N_P
+  yet misses r²c, which belongs to N_Q.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: same.witness
+references:
+- arche.tally.board
+refutes: grp.tally.same
+object: grp.tally.lists
+requires:
+- atom: grp.tally.lists
+  capability: read
+  reason: Fix the list, the word order, the normal subgroup and its projection.
+- atom: grp.tally.rows
+  capability: apply
+  reason: Check equality of the two ordered matrices.
+- atom: grp.tally.cancel
+  capability: apply
+  reason: Reduce the second test to the commutator.
+- atom: grp.tally.descent
+  capability: apply
+  reason: A kernel killing P contains all of N_P.
+- atom: grp.permutations.cycle
+  capability: compute
+  reason: Apply the two transpositions and their inverses rightmost first.
+steps:
+- id: same
+  output: Both matrices have the same rows.
+- id: swaps
+  output: The swaps kill both P words and move 1 on the second Q word.
+  after:
+  - same
+- id: separate
+  output: That word lies in exactly one of the two normal closures.
+  after:
+  - swaps
+lean:
+  declaration: Arche.WordCounts.lostOrder
+  path: lean/Arche/Lessons/Free/WordCounts.lean
+  scope: The common second row and strict membership difference. The first row is literally the same
+    word. swaps and different give the three-point witness and argument.

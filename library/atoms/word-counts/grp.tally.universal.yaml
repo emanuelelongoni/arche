@@ -1,0 +1,22 @@
+id: grp.tally.universal
+kind: statement
+cluster: word-counts
+status: draft
+body: For either L, every abelian group A and every homomorphism f:G_L→A there exists a unique homomorphism
+  k:C₂×ℤ→A such that k ∘ q=f.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: universal
+references:
+- arche.tally.counter
+requires:
+- atom: grp.tally.lists
+  capability: read
+  reason: Fix the list, the word order, the normal subgroup and its projection.
+- atom: grp.tally.projection
+  capability: read
+  reason: Use the specified q and its domain.
+relations:
+- relation: same-idea-as
+  target: grp.solvable.abelianisation-universal-property
+  reason: Test the concrete counter against exactly the maps tested by the derived quotient.

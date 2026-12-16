@@ -1,0 +1,18 @@
+id: grp.tally.cancel
+kind: statement
+cluster: word-counts
+status: draft
+body: For every group homomorphism f on F with f(r)=1, the second P word maps to 1 and the second
+  Q word maps to f(c). The latter equals 1 exactly when f(x) and f(y) commute.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: cancel
+references:
+- arche.tally.board
+requires:
+- atom: grp.tally.lists
+  capability: read
+  reason: Fix the list, the word order, the normal subgroup and its projection.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Interpret f(r)=1 and f(c) in the target group.

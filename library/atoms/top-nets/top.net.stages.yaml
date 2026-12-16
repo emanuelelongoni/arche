@@ -1,0 +1,24 @@
+id: top.net.stages
+kind: definition
+cluster: top-nets
+status: draft
+body: A preorder has reflexive and transitive comparisons. For a directed set require a nonempty
+  preorder in which any two elements have a common upper bound. Antisymmetry is optional. A net
+  is a function η from such a set I to X.
+source:
+  path: library/sources/B.x3.5.json
+  part: stages
+references:
+- B.x3.5.net
+- arche.net.convention
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Distinguish the two retained order axioms from antisymmetry.
+- atom: cat.products.arrows
+  capability: read
+  reason: Use stages as the domain of η.
+relations:
+- relation: illuminates
+  target: cat.cofinal.order
+  reason: The common-stage test and nonemptiness agree. The cocone exercise assumes a partial order.

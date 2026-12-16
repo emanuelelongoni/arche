@@ -1,0 +1,38 @@
+id: top.net.directed.proof
+kind: proof
+cluster: top-nets
+status: draft
+body: Read inclusion backwards. Reflexivity and transitivity survive reversal. Enlarge any member
+  to X and mark a point of X. For two marked sets mark a point of their intersection, another member
+  by intersection closure. Both choices are possible because properness excludes an empty member.
+  Only local existence is used.
+source:
+  path: library/sources/B.x3.5.json
+  part: directed.proof
+references:
+- arche.net.bounds
+requires:
+- atom: top.net.marks
+  capability: apply
+  reason: At compare reverse the inclusion chain. At bound attach a point to the intersection.
+- atom: top.net.filter
+  capability: apply
+  reason: At start use nonemptiness and upward closure. At bound use binary intersection. Both stages
+    need properness.
+- atom: top.net.stages
+  capability: apply
+  reason: At bound check both comparisons in the preorder.
+proves: top.net.directed
+steps:
+- id: compare
+  output: A later patch is smaller.
+- id: start
+  output: X admits a mark.
+- id: bound
+  output: A marked intersection follows both stages.
+  after:
+  - compare
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.index
+  scope: markOrder checks the preorder. start and common use pointExists locally.

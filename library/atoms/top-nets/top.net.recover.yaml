@@ -1,0 +1,20 @@
+id: top.net.recover
+kind: statement
+cluster: top-nets
+status: draft
+body: For every proper F, E(π) = F.
+source:
+  path: library/sources/B.x3.5.json
+  part: recover
+references:
+- arche.net.recovery
+requires:
+- atom: top.net.marks
+  capability: read
+  reason: Bind π and D.
+- atom: top.net.record
+  capability: read
+  reason: Read membership using all later stages.
+- atom: top.net.filter
+  capability: read
+  reason: Read equality of families.

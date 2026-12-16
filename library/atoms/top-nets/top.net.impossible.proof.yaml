@@ -1,0 +1,25 @@
+id: top.net.impossible.proof
+kind: proof
+cluster: top-nets
+status: draft
+body: Test just ∅. The starting stage is later than itself. Its value would have to belong to ∅.
+source:
+  path: library/sources/B.x3.5.json
+  part: impossible.proof
+references:
+- arche.net.switches
+requires:
+- atom: top.net.record
+  capability: apply
+  reason: At start retain the first reading of the tail.
+- atom: top.net.stages
+  capability: apply
+  reason: At start use reflexivity.
+proves: top.net.impossible
+steps:
+- id: start
+  output: A tail in ∅ would begin in ∅.
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.impossible
+  scope: Via neverEmpty for any preorder, including an empty one.

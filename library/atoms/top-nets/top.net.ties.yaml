@@ -1,0 +1,17 @@
+id: top.net.ties
+kind: refuted-claim
+cluster: top-nets
+status: draft
+body: For every proper filter the marked stages form a partial order.
+source:
+  path: library/sources/B.x3.5.json
+  part: ties
+references:
+- arche.net.switches
+requires:
+- atom: top.net.marks
+  capability: read
+  reason: Use comparisons of marked pairs.
+- atom: grp.order.poset
+  capability: read
+  reason: Test antisymmetry.

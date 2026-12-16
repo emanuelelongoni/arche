@@ -1,0 +1,19 @@
+id: x.top.net.switch
+kind: problem
+cluster: top-nets
+status: draft
+body: On X = {off, on} list only X. Can two marked stages be later than one another but distinct?
+  Keep only off and compare the record. Then list every subset. Test directedness of the marked
+  pairs and decide whether any net can have that record.
+source:
+  path: library/sources/B.x3.5.json
+  part: switch
+references:
+- arche.net.tests
+requires:
+- atom: top.net.marks
+  capability: read
+  reason: Try both families with the marked-pair rule.
+- atom: top.net.record
+  capability: read
+  reason: Compare the three proposed records.

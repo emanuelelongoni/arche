@@ -1,0 +1,15 @@
+id: top.net.record
+kind: definition
+cluster: top-nets
+status: draft
+body: E(η) consists of all U ⊆ X such that some i satisfies η(j) ∈ U for every j ≥ i. Include the
+  starting stage in its tail.
+source:
+  path: library/sources/B.x3.5.json
+  part: record
+references:
+- B.x3.5.net
+requires:
+- atom: top.net.stages
+  capability: read
+  reason: Bind both stages in the domain of η.

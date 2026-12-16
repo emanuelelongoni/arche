@@ -1,0 +1,17 @@
+id: top.net.directed
+kind: statement
+cluster: top-nets
+status: draft
+body: For every proper filter the marked stages form a nonempty directed preorder.
+source:
+  path: library/sources/B.x3.5.json
+  part: directed
+references:
+- arche.net.bounds
+requires:
+- atom: top.net.marks
+  capability: read
+  reason: Use the reverse-inclusion rule.
+- atom: top.net.filter
+  capability: read
+  reason: Assume properness.

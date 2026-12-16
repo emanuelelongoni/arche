@@ -1,0 +1,22 @@
+id: top.net.limits
+kind: definition
+cluster: top-nets
+status: draft
+body: For a topology on X a filter F converges to x if every open containing x belongs to F. A net
+  converges to x when its record meets the same test.
+source:
+  path: library/sources/B.x3.5.json
+  part: limits
+references:
+- B.p059-062.open-tests
+- B.x3.5.net
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Range over open subsets of the given topology.
+- atom: top.net.filter
+  capability: read
+  reason: Use membership of whole sets in F.
+- atom: top.net.record
+  capability: read
+  reason: Use membership in E for the net test.

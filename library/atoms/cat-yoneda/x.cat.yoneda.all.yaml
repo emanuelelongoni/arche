@@ -40,6 +40,8 @@ task:
     requires:
     - cat.yoneda.core
     - cat.products.arrows
+    - cat.yoneda.identity
     reasons:
       cat.yoneda.core: Reconstruct evaluation at a.
       cat.products.arrows: Compare functions after applying the inverse.
+      cat.yoneda.identity: The decoder takes values in X because the target functor keeps X unchanged.

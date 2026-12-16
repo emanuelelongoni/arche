@@ -1,0 +1,21 @@
+id: top.loops.prediction
+kind: statement
+cluster: top-loops
+status: draft
+body: For the two cuts the piece and overlap groups at p are trivial. Both overlap maps take identity
+  to identity and their pushout is trivial.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: prediction
+references:
+- arche.loops.journey
+requires:
+- atom: top.loops.stops
+  capability: read
+  reason: Use the two specified cuts and the same basepoint p in every group.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with classes relative to both endpoints, transported along inclusions.
+- atom: top.loops.span
+  capability: read
+  reason: Check equality of the two composites and uniqueness of a factor.

@@ -1,0 +1,18 @@
+id: top.loops.functor-span
+kind: definition
+cluster: top-loops
+status: draft
+body: A groupoid is a category in which every arrow is invertible. Use functors as maps of groupoids.
+  Given i from D to U and j from D to V, a pushout has functors u from U and v from V into one groupoid
+  P with ui = vj. For every groupoid H, any functors f from U and g from V into H satisfying fi = gj
+  give exactly one functor h from P to H satisfying hu = f and hv = g. The equalities concern objects
+  and arrows.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: functor-span
+references:
+- arche.loops.journey
+requires:
+- atom: cat.size.functor
+  capability: read
+  reason: Read a functor as preserving the endpoints, identity arrows and composites of its domain.

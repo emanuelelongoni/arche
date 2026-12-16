@@ -1,0 +1,49 @@
+id: top.loops.drum.maps.proof
+kind: proof
+cluster: top-loops
+status: draft
+body: Openness is by strict height bounds and the bounds overlap at zero and cover. On all four spaces
+  (x,r) ↦ (x,tr) slides to the ring at height zero since intervals are convex. This fixes the station.
+  The ring section and projection induce inverse maps. Each inclusion leaves the projected loop literally
+  unchanged, so winding reads n on each side of every arrow.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: drum.maps.proof
+references:
+- arche.loops.silo
+requires:
+- atom: top.loops.drum
+  capability: read
+  reason: Keep the same height bounds, orientation and station for all four spaces.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: Check continuity separately on the two coordinates of each slide.
+- atom: top.limits.quoted-subspace
+  capability: apply
+  reason: After checking membership, use continuity in the ambient space for the restricted slide.
+- atom: top.loops.interval
+  capability: apply
+  reason: Keep the linear slide inside the strict bounds throughout and use continuity in both parameters.
+- atom: top.loops.slide
+  capability: apply
+  reason: Read the slide as a path to the core and as a homotopy on each based loop.
+- atom: top.loops.winding
+  capability: apply
+  reason: Convert the projected classes to increasing integer turns.
+proves: top.loops.drum.maps
+steps:
+- id: cover
+  output: The bands are open, cover and meet at the station.
+- id: slide
+  output: Each space slides onto the same ring.
+  after:
+  - cover
+- id: arrows
+  output: Each of the four composites agrees with the corresponding winding projection.
+  after:
+  - slide
+lean:
+  declaration: Arche.Loops.bandMaps
+  path: lean/Arche/Lessons/Loops.lean
+  scope: All four actual inclusion maps agree with projection and winding for every loop class. See
+    bandsOpen, scaleLow, scaleHigh, band and cylinder for the cover and deformations.

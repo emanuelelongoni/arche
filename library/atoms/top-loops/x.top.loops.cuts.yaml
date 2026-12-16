@@ -1,0 +1,35 @@
+id: x.top.loops.cuts
+kind: problem
+cluster: top-loops
+status: draft
+body: Compute the loop groups at p of U,V,D and both inclusion maps. What would their group pushout
+  predict? Check the cover hypothesis which fails. Find a full turn as the composite of two arrows between
+  p and q and check it by lifting.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: cuts
+references:
+- arche.loops.scores
+requires:
+- atom: top.loops.stops
+  capability: read
+  reason: Use the two specified cuts and the same basepoint p in every group.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with classes relative to both endpoints, transported along inclusions.
+- atom: top.loops.span
+  capability: read
+  reason: Check equality of the two composites and uniqueness of a factor.
+- atom: top.loops.pointed
+  capability: read
+  reason: Identify the overlap condition to test.
+- atom: top.loops.winding
+  capability: read
+  reason: Interpret the requested full turn.
+- atom: top.loops.interval
+  capability: read
+  reason: Use intermediate values on a real coordinate.
+task:
+  hints:
+  - Use the U chart to check whether a trip in D can change sign.
+  - Split the rising line from −1 to 3 at 1. Check each segment against its cut.

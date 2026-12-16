@@ -1,0 +1,18 @@
+id: top.loops.identify
+kind: statement
+cluster: top-loops
+status: draft
+body: For the two identity homomorphisms from ℤ to ℤ the pushout is ℤ with identity legs. Compatibility
+  of f and g into an arbitrary group is equivalent to f = g and to agreement on 1.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: identify
+references:
+- arche.loops.silo
+requires:
+- atom: top.loops.span
+  capability: read
+  reason: Check equality of the two composites and uniqueness of a factor.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: All maps between groups must preserve multiplication.

@@ -1,0 +1,22 @@
+id: top.loops.free
+kind: statement
+cluster: top-loops
+status: draft
+body: The station loop group, with maps from two copies of ℤ obtained by including the intact axes in
+  winding coordinates, is their free product.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: free
+references:
+- B.p138-141.wedge
+- arche.loops.station
+requires:
+- atom: top.loops.tracks
+  capability: read
+  reason: Keep the axes, the removed antipodes and the station fixed.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with classes relative to both endpoints, transported along inclusions.
+- atom: grp.free.free-product
+  capability: read
+  reason: Read the binary universal property only.

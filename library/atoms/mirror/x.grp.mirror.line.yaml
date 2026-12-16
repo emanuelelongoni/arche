@@ -1,0 +1,27 @@
+id: x.grp.mirror.line
+kind: problem
+cluster: mirror
+status: draft
+body: On the integer line x sends n to n + 1 and y sends n to −n. Products act rightmost first. Evaluate
+  xyy⁻¹x. Build and justify the unique homomorphism from F to the permutation group on ℤ with these
+  assignments by evaluating words, allowing all inverse-pair edits. If yxy⁻¹ = x⁻¹ is imposed, does
+  the map descend? Prove your answer.
+source:
+  path: library/sources/A.p092-095.extension.json
+  part: line
+references:
+- A.p092-095.alphabet
+- arche.mirror.line
+requires:
+- atom: grp.mirror.choice
+  capability: read
+  reason: Identify the map j, the two names and the spelling of a class.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Interpret a homomorphism as a map preserving the binary operation.
+- atom: grp.permutations.symmetric-group
+  capability: compute
+  reason: Compose bijections on the integer line rightmost first and identify the inverse moves.
+- atom: grp.mirror.presentation
+  capability: read
+  reason: Fix the single word r, quotient P and projection π.

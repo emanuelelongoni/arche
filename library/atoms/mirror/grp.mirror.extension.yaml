@@ -1,0 +1,26 @@
+id: grp.mirror.extension
+kind: statement
+cluster: mirror
+status: draft
+body: For every group H and every function f from A = {x, y} to H, precisely one homomorphism Φ from
+  F to H satisfies Φ ∘ j = f. On every word it is given by Φ([w]) = V(w).
+source:
+  path: library/sources/A.p092-095.extension.json
+  part: extension
+references:
+- A.p092-095.extension
+- A.p096-099.prop-5-2
+requires:
+- atom: grp.mirror.choice
+  capability: read
+  reason: Identify the map j, the two names and the spelling of a class.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Interpret a homomorphism as a map preserving the binary operation.
+relations:
+- relation: specialises
+  target: grp.free.free-group-from-free-equivalence-classes
+  reason: Take the evaluation and uniqueness clauses for two names in the class model.
+- relation: same-idea-as
+  target: grp.free.universal-property
+  reason: Evaluation on all spellings replaces reduction before evaluation. No image clause is requested.

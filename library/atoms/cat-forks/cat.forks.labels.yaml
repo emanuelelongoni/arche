@@ -1,0 +1,18 @@
+id: cat.forks.labels
+kind: statement
+cluster: cat-forks
+status: draft
+body: For f, g ∶ X → Y and k ∶ Y → Z, if k ∘ f = k ∘ g then k agrees on every pair in the
+  equivalence projection of f and g.
+source:
+  path: library/sources/S.p149-152.forks.json
+  part: labels
+references:
+- S.p149-152.commuting
+requires:
+- atom: cat.forks.generated
+  capability: read
+  reason: Identify the relation on Y.
+- atom: cat.quotients.triangle
+  capability: read
+  reason: Evaluate both composites from X to Z.

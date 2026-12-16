@@ -1,0 +1,21 @@
+id: cat.forks.folders
+kind: statement
+cluster: cat-forks
+status: draft
+body: The classes of the generated relation on the names are exactly {a, b, c} and {d}.
+  The quotient map sends a, b and c to the first, d to the second.
+source:
+  path: library/sources/S.p149-152.forks.json
+  part: folders
+references:
+- arche.forks.filing.answer
+requires:
+- atom: cat.forks.ledger
+  capability: read
+  reason: Use all four names.
+- atom: cat.forks.generated
+  capability: read
+  reason: Merge just the pairs forced by the rows.
+- atom: cat.quotients.classes
+  capability: read
+  reason: Interpret each value of the quotient map as a subset.

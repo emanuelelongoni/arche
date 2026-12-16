@@ -1,0 +1,18 @@
+id: cat.forks.sampled
+kind: refuted-claim
+cluster: cat-forks
+status: draft
+body: On the ledger, every red or blue order agreeing on photos 1 and 3 descends to one
+  label per folder.
+source:
+  path: library/sources/S.p149-152.forks.json
+  part: sampled
+references:
+- arche.forks.filing
+requires:
+- atom: cat.forks.ledger
+  capability: read
+  reason: Identify the two sampled rows.
+- atom: cat.quotients.triangle
+  capability: read
+  reason: A labelling of folders must recover the order on names.

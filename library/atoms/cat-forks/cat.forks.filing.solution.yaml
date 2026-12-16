@@ -1,0 +1,43 @@
+id: cat.forks.filing.solution
+kind: solution
+cluster: cat-forks
+status: draft
+body: The raw list (a, b), (b, c), (d, d) misses (a, c). The first two links force one folder
+  for a, b and c. Assigning d to a second sitter satisfies all rows, so {d} stays separate.
+  The labels fail on a and c in the same folder, already visibly at row 2. Only photo 3
+  has equal entries.
+source:
+  path: library/sources/S.p149-152.forks.json
+  part: filing.solution
+references:
+- arche.forks.filing.answer
+requires:
+- atom: cat.forks.raw.witness
+  capability: apply
+  reason: Locate the missing composite link.
+- atom: cat.forks.folders.proof
+  capability: apply
+  reason: Force the matches and show no additional match is required.
+- atom: cat.forks.sampled.witness
+  capability: apply
+  reason: Check the labels at the forced pair and on row 2.
+- atom: cat.forks.ledger
+  capability: apply
+  reason: Compare entries in all three rows.
+solves: cat.forks.filing
+steps:
+- id: raw
+  output: Check the row list and transitivity.
+- id: classes
+  output: Justify the two folders.
+- id: order
+  output: Diagnose the proposed colours.
+  after:
+  - classes
+- id: photos
+  output: Compare each row with itself across columns.
+lean:
+  declaration: Arche.Forks.filing
+  path: lean/Arche/Lessons/Category/Forks.lean
+  scope: Combine the raw relation, the exact quotient and all images, the failed order and
+    the agreement subset.

@@ -1,0 +1,34 @@
+id: cat.forks.raw.witness
+kind: witness
+cluster: cat-forks
+status: draft
+body: Photos 1 and 2 give (a, b) and (b, c). Photo 1 ends at b, photo 2 starts at b and
+  photo 3 starts at d. None supplies (a, c), so the raw relation is not transitive.
+source:
+  path: library/sources/S.p149-152.forks.json
+  part: raw.witness
+references:
+- arche.forks.filing.answer
+requires:
+- atom: cat.forks.ledger
+  capability: apply
+  reason: Check all three rows.
+- atom: cat.forks.row
+  capability: apply
+  reason: Use a single photo to witness each pair.
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: Test the transitivity implication.
+refutes: cat.forks.raw
+steps:
+- id: links
+  output: Use rows 1 and 2.
+- id: missing
+  output: Rule out a direct row by cases.
+  after:
+  - links
+lean:
+  declaration: Arche.Forks.missing
+  path: lean/Arche/Lessons/Category/Forks.lean
+  scope: Exhaust the three inputs and disprove transitivity for this ordered relation.
+object: cat.forks.ledger

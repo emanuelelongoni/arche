@@ -1,0 +1,21 @@
+id: cat.forks.cofork
+kind: definition
+cluster: cat-forks
+status: draft
+body: For f, g ∶ X → Y, a cofork is k ∶ Y → Z with k ∘ f = k ∘ g. A cofork q ∶ Y → Q is
+  a coequaliser when every such k, to any Z, has exactly one u ∶ Q → Z with u ∘ q = k.
+source:
+  path: library/sources/S.p161-163.labels.json
+  part: cofork
+references:
+- S.p161-163.labels
+- S.p161-163.universal
+- S.p161-163.direction
+requires:
+- atom: cat.quotients.triangle
+  capability: read
+  reason: Form the two composites and the comparison triangle in Set.
+relations:
+- relation: contrasts-with
+  target: cat.forks.fork
+  reason: Here Q receives the map q. For a fork, e starts at E.

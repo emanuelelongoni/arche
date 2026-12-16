@@ -88,6 +88,27 @@ lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTh
 lake env lean ../tests/zero_divisors.lean
 ```
 
+## Writer checks
+
+At `97474913`, with the pinned dependency cache cloned locally, the project
+build of Arche and both TauCeti targets passed, followed by the public
+Lean import. The six scoped proof records cover
+[three Aluffi arguments](../../commission/coverage/A.p142-145.divisors.json),
+[the collapse](../../commission/coverage/R.p013-016.zero.json) and
+[two Roman translations](../../commission/coverage/R.p021-024.divisors.json).
+See the proof map above for the witnesses, hints, detour and solutions
+outside the proof count. No dependency pins changed.
+
+The catalogue reported 29 drafts in this cluster, including six proofs
+with six live statement targets. The graph and anchor checks passed.
+The Python suite passed 189 tests. The
+[browser checks](../../tests/zero-divisors.test.cjs) cover five local file
+visits at 320 pixels, including a script-free visit, and a public origin
+served from these files in the browser test. The latter follows real
+links to both books’ occurrence maps, the Lean file and Roman 1.6.
+There is no deployment step. All four new source maps also matched
+their supplied editions using the private lookup.
+
 ## Continue without duplicating an exercise
 
 M037 spans 11 passage batches and 27 exercise starts. The surveys stay

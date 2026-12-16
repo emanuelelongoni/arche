@@ -106,3 +106,36 @@ test('without scripting the intact tasks, solutions, proof routes and returns re
   assert.match(await read(page), /leftTest.*romanTest/is)
   await narrow(page)
 })
+
+test('a public visit can inspect the printed occurrence and certificate without exporting the draft', async t => {
+  const browser = await chromium.launch()
+  t.after(() => browser.close())
+  const page = await browser.newPage()
+  page.setDefaultTimeout(3000)
+  await page.context().route('**/*', route => {
+    const url = new URL(route.request().url())
+    assert.equal(url.origin, 'https://study.invalid')
+    assert.match(url.pathname, /^\/(library|lean)\//)
+    const contentType = url.pathname.endsWith('.lean') ? 'text/plain' : undefined
+    return route.fulfill({ path: '.' + url.pathname, contentType })
+  })
+  await page.goto('https://study.invalid/library/study/zero-divisors.html')
+  await writing(page).fill('KEEP MY NOTE HERE')
+  await reveal(page, 'Proofs and sources')
+  for (const [link, expected] of [
+    [/Roman III, printed/i, /R\.p021-024\.divisors/],
+    [/Aluffi III/i, /A\.p142-145\.subtract/],
+    [/Lean file/i, /theorem romanTest/],
+    [/Roman’s exercise/i, /identity change sides/i],
+  ]) {
+    const popup = page.waitForEvent('popup')
+    await follow(page, link)
+    const other = await popup
+    await other.waitForLoadState()
+    const content = await other.locator('body').innerText()
+    assert.match(content, expected)
+    assert.doesNotMatch(content, /KEEP MY NOTE HERE/)
+    await other.close()
+    assert.equal(await writing(page).inputValue(), 'KEEP MY NOTE HERE')
+  }
+})

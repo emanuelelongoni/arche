@@ -1,0 +1,31 @@
+id: fld.draw.square.proof
+kind: proof
+cluster: straightedge
+status: draft
+body: Avoid choosing signs. The square of 2Ax+B is B²−4AC in K. Thus 2Ax+B lies in K. Subtract B
+  and divide by 2A.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: square.proof
+references:
+- arche.draw.double.answer
+proves: fld.draw.square
+steps:
+- id: complete
+  output: Form the square.
+  after: []
+- id: solve
+  output: Use the nonzero leading coefficient.
+  after:
+  - complete
+requires:
+- atom: fld.draw.plane
+  capability: read
+  reason: Read Cartesian points, the line and circle equations and field of definition.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use closure under real field operations and divide only by a nonzero number.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.squareTrick
+  scope: Any real root including a repeated one.

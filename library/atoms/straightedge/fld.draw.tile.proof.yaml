@@ -1,0 +1,54 @@
+id: fld.draw.tile.proof
+kind: proof
+cluster: straightedge
+status: draft
+body: Use a circle with diameter −2 to 1. Its centre is −1/2. At the positive vertical crossing
+  (1/2)²+y² = (3/2)² gives y = √2. Copy the height to the positive horizontal axis. The polynomial
+  X²−2 bounds the degree by two and irrationality excludes one.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: tile.proof
+references:
+- arche.draw.double.answer
+proves: fld.draw.tile
+steps:
+- id: circle
+  output: Take the upper vertical crossing.
+  after: []
+- id: copy
+  output: Transfer it to the horizontal axis.
+  after:
+  - circle
+- id: degree
+  output: Bound and exclude.
+  after:
+  - copy
+requires:
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Interpret the degree as dimension over the indicated field.
+- atom: fld.draw.arithmetic
+  capability: apply
+  reason: Implement real field operations and extraction using actual marks.
+- atom: fld.draw.plane
+  capability: read
+  reason: Read Cartesian points, the line and circle equations and field of definition.
+- atom: fld.draw.square-root
+  capability: apply
+  reason: Use existence of nonnegative real square roots and the irrationality of √2 where needed.
+- atom: fld.choices.generator
+  capability: read
+  reason: Read the least generated field and minimal polynomial.
+- atom: fld.draw.bounds
+  capability: apply
+  reason: Use the minimal polynomial degree bound and exclude degree one outside the field.
+- atom: fld.choices.powers
+  capability: apply
+  reason: Read a simple extension degree from its minimal polynomial.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.squareOrder
+  scope: The square equation, the actual construction and the rational degree.

@@ -1,0 +1,31 @@
+id: fld.draw.swing.proof
+kind: proof
+cluster: straightedge
+status: draft
+body: Use squared distances. Write A = (u,v) and B = (s,t). Expand to obtain a = −2u, b = −2v and
+  c = u²+v²−(s−u)²−(t−v)² in F. The identity still holds at radius zero.
+source:
+  path: library/sources/A.xVII.3.5.json
+  part: swing.proof
+references:
+- arche.draw.ink.answer
+proves: fld.draw.swing
+steps:
+- id: square
+  output: Use the squared distance to B.
+  after: []
+- id: expand
+  output: Identify all coefficients.
+  after:
+  - square
+requires:
+- atom: fld.draw.plane
+  capability: read
+  reason: Read Cartesian points, the line and circle equations and field of definition.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use closure under real field operations and divide only by a nonzero number.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.swing
+  scope: Field membership and equation equivalence for all test points.

@@ -1,0 +1,20 @@
+id: fld.draw.resolvent
+kind: statement
+cluster: straightedge
+status: draft
+body: No real root of Y³+8Y−4 is constructible.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: resolvent
+references:
+- arche.draw.return.answer
+requires:
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+- atom: fld.choices.generator
+  capability: read
+  reason: Read the least generated field and minimal polynomial.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Interpret the degree as dimension over the indicated field.

@@ -27,8 +27,9 @@ def main():
     if args.without_example:
         source = re.sub("<!-- example -->.*?<!-- /example -->", "", source, flags=re.DOTALL)
     html = re.sub(r"<!-- include ([\w-]+):([\w-]+) -->", orbit_passage, source)
-    # Inspect the original records without navigating away from a private attempt.
-    html = re.sub(r'<a href="(?!#)', '<a target="_blank" rel="noopener" download href="', html)
+    # Keep the downloads for both template links and already protected lesson links.
+    html = re.sub(r'<a (?:target="_blank" rel="noopener" )?href="(?!#)',
+                  '<a target="_blank" rel="noopener" download href="', html)
     html = re.sub(r'((?:href|src)=")(?!#)', r'\1../../library/study/', html)
     name = "orbit-return-short.html" if args.without_example else "orbit-return.html"
     output = ROOT / "build/study" / name

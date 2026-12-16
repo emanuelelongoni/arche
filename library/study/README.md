@@ -507,6 +507,28 @@ dial and return to your original explanation. Notes last until reload.
 Without scripts, native disclosures work but Find can open answers.
 The [proof guide](../evidence/functions.md) includes spoilers.
 
+## Keep an attempt open while checking a proof
+
+Keep the lesson tab open. An evidence link can download a file or open
+it in another tab. Close that tab to resume the same hint and notes.
+Reloading can still erase unsaved writing.
+
+When writing a lesson, give every local evidence link a separate tab and
+no opener, even inside hints, answers and generated passages. For example,
+`<a href="../evidence/family.md" download target="_blank" rel="noopener">Proof guide</a>`.
+Keep `download` where a download is intended. A browser can display the
+file instead under `file:`. Keep local returns such as `href="#attempt"`
+in the current tab.
+
+After the setup below, run
+`NODE_PATH="$PWD/build/study/node_modules" node --test tests/evidence-notes.test.cjs`.
+The test discovers lessons here, types in their note boxes and follows
+the evidence with Enter both with and without scripts. Add new builders
+to `lessons()` and any separate scripted question URLs to `variants`.
+Set `ARCHE_M099_ARCHIVE=1` to include the historical comparison when
+its pinned Git revision is present. With the pinned Lean cache available,
+`ARCHE_REBUILD=1` also builds and visits each dated proof snapshot.
+
 ## Reproduce the checks
 
 Only the browser tests need Node.js and Playwright. From the repository root on macOS or Linux, using Node.js 22 or later, run

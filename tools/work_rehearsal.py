@@ -1,5 +1,6 @@
 """Combine the two gluing lessons in an isolated projection. No Git operations."""
 from collections import Counter
+from hashlib import sha256
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -19,10 +20,12 @@ LESSONS = {
               maps=["L.p093-096.extension", "L.p105-108.direct", "L.p113-116.directions", "L.p145-148.dual"],
               revision="3ff5bfaac6390db061164afd390d8069642e2141", integration="a080b134",
               sha256="5ccf9293d31859aeaaa54bac96628fc9f4dc5c71ab180364530852f8a1c7eb18",
+              offline_page_sha256="76dd1aef2126de8c2e4577da073e948a87d94ce26ef145b7abd98f29de3da858",
               target="lin.maps.glue", step="glue", module="Linear/BasisExtension", test="basis_extension"),
     "B": dict(cluster="top-limits", lesson="topology", key="M063/B.p079-082/glue/quotient",
               revision="92b4d1d0be84376e4e5a0e1c0604e36bb430f821", integration="93516381",
               sha256="3dc6f7f9643dfd159b429aa94a07ad9285747bbc2c9061a9b0273bf8dbddefc1",
+              offline_page_sha256="11b461a7199776022f60a1e264679326e7cdd96337869234aebf6c54716878a6",
               maps=["B.p079-082.squares"], target="top.limits.pushout.factor", step="unique",
               module="TopologyTests", test="topology"),
 }
@@ -58,7 +61,17 @@ def stage(root, side):
     record = json.loads(index.read_text())
     record["inventory"] = counts
     index.write_text(json.dumps(record))
-    return counts, digest(files, root=root)
+    # The reviewed #266 inputs predate the separate-tab links. Require exact
+    # bytes for today's page before reconstructing the historical page in
+    # this disposable copy. The original aggregate hash must still match.
+    page = root / files[0]
+    current = page.read_bytes()
+    if sha256(current).hexdigest() != side["offline_page_sha256"]:
+        raise ValueError(f"{side['key']}: page changed since {side['revision']}. Obtain fresh independent review")
+    page.write_bytes(current.replace(b'<a target="_blank" rel="noopener" href="../', b'<a href="../'))
+    fingerprint = digest(files, root=root)
+    page.write_bytes(current)
+    return counts, fingerprint
 
 
 def work(root, *args):
@@ -188,6 +201,7 @@ def rehearse(journal):
             if fingerprints[code] != side["sha256"]:
                 raise ValueError(f"{key}: changed since {side['revision']}. Obtain fresh independent review")
             coverage[code] = dict(revision=side["revision"], integration=side["integration"],
+                                  offline_page=dict(sha256=side["offline_page_sha256"], review="unassessed"),
                                   atoms=report["mathematics"]["atoms"], proofs=report["formal"]["proofs"],
                                   practice=report["practice"], release=report["release"])
         return dict(inventory=sum(counts.values(), Counter()), recomputed=counts, assignment=assignment,

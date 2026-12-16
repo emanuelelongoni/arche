@@ -166,7 +166,7 @@ python3 tools/work.py coverage --edition F --passage F.p180-183 --unit F.p180-18
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
-python3 -m pytest -q tests/test_indets.py tests/test_coverage.py tests/test_source.py
+python3 -m pytest -q tests/test_indets.py tests/test_coverage.py tests/test_source.py tests/test_atom_sources.py
 mkdir -p build
 python3 tools/validate_atoms.py --lean-checks > build/indets-catalogue.lean
 cd lean
@@ -184,3 +184,29 @@ selected named dependencies and the axiom footprint. No finite replay
 is used. The draft still needs independent mathematical and teaching
 review of the proposed revision. No learning outcome or owner acceptance
 is inferred.
+
+### Writer checkpoint
+
+At `b6bb1b05`, including integration `569964db`, the graph and anchor
+checks passed. The catalogue reports 52 draft atoms in this cluster,
+13 proofs with exact targets, 51 nonempty prerequisite lists and
+three reasoned links. The editorial history note has an explicitly
+empty list. All ten printed locators resolved against the supplied
+edition. The edition report gives 29 parts, 27 draft, one disputed
+and one missing, with 11 of 61 passage ranges partial. No numbered
+exercise start was consumed.
+
+An initial build was interrupted by a host process limit. The complete
+project and both named TauCeti targets subsequently built. The public
+test and all 19 distinct catalogue declarations in this cluster passed.
+The four printed axiom reports show only `propext`, `Classical.choice`
+and `Quot.sound`. The [import records](../../commission/coverage/F.p180-183.indets.json)
+cover 13 proof targets. The two witnesses and three solution declarations
+are also exercised in the public test. No broader theorem about all
+possible bases or all pairs is inferred from this example.
+
+Eight focused Chromium checks passed offline at 320 pixels with scripts
+enabled and disabled. They include direct entry to each exercise,
+keyboard visits to the four evidence links and the ring detour, and
+return to the three notes. The four focused Python suites passed
+67 checks. Full-suite integration and independent review remain open.

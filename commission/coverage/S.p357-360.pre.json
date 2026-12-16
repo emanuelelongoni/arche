@@ -1,0 +1,32 @@
+{
+  "guide": "library/evidence/yoneda.md",
+  "imports": {
+    "cat.yoneda.hom.proof": {
+      "revision": "23143acebf9b727c803ac0e3988efd7e16bffbcb",
+      "test": "tests/yoneda.lean",
+      "result": "passed",
+      "declaration": "Arche.Yoneda.post",
+      "sha256": "9cc5e1a6c113b2640ed0b4b0fe99cf877250c9fe4584984be2455e225d69ab0e",
+      "evidence": "library/evidence/yoneda.md",
+      "scope": "Use coyoneda at op A. Compute its action and prove both equations on every arrow g."
+    },
+    "cat.yoneda.prepend.proof": {
+      "revision": "23143acebf9b727c803ac0e3988efd7e16bffbcb",
+      "test": "tests/yoneda.lean",
+      "result": "passed",
+      "declaration": "Arche.Yoneda.pre",
+      "sha256": "6429e58000b9f6a369544d645f5ca9f940010aa8b9941d7f0347816537b9a2d4",
+      "evidence": "library/evidence/yoneda.md",
+      "scope": "prepend proves the square by associativity. pre checks the action on every input and the identity computation."
+    },
+    "cat.yoneda.restricted.proof": {
+      "revision": "23143acebf9b727c803ac0e3988efd7e16bffbcb",
+      "test": "tests/yoneda.lean",
+      "result": "passed",
+      "declaration": "Arche.Yoneda.restricted",
+      "sha256": "7a6ac818d93bba15200588475e1985713bc70402d1ae34b67365ee2fa91955d1",
+      "evidence": "library/evidence/yoneda.md",
+      "scope": "Use core and chase at H B to recover f and evaluate the proposed formula at the identity for uniqueness. pre checks generation for every f."
+    }
+  }
+}

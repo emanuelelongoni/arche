@@ -1,0 +1,29 @@
+id: top.sep.orient.witness
+kind: witness
+cluster: top-separation
+status: draft
+body: The open {1} distinguishes the two readings, giving T₀. Every open containing 0 contains
+  1, so T₁ fails.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: orient.witness
+references:
+- arche.sep.alarms.answer
+requires:
+- atom: top.sep.pairs
+  capability: apply
+  reason: At reverse require detection of 0 while missing 1.
+- atom: top.sep.example
+  capability: apply
+  reason: At detect use the singleton, then inspect every open through 0.
+refutes: top.sep.orient
+steps:
+- id: detect
+  output: '{1} detects one reading.'
+- id: reverse
+  output: No open detects only 0.
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.twoReadings
+  scope: Exact three-open classification and successful T₀ and failed T₁ tests for the same
+    topology.

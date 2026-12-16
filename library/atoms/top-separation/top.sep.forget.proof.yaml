@@ -1,0 +1,22 @@
+id: top.sep.forget.proof
+kind: proof
+cluster: top-separation
+status: draft
+body: Keep only the open detecting the first point and missing the second.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: forget.proof
+references:
+- arche.sep.alarms.answer
+requires:
+- atom: top.sep.pairs
+  capability: apply
+  reason: At keep use just one T₁ witness for the pair.
+proves: top.sep.forget
+steps:
+- id: keep
+  output: Detecting the first point suffices.
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.forget
+  scope: Choose the first disjunct in OneWay.

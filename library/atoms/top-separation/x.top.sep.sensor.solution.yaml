@@ -1,0 +1,29 @@
+id: x.top.sep.sensor.solution
+kind: solution
+cluster: top-separation
+status: draft
+body: Cut away C ∖ O by disjoint opens and trap the closure in C as well. This gives the
+  prescribed compact closure and hence regularity.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: sensor.solution
+references:
+- arche.sep.sensor.answer
+requires:
+- atom: top.sep.sensor.proof
+  capability: apply
+  reason: At cut use the unsafe part within a compact neighbourhood.
+- atom: top.sep.sensor-regular.proof
+  capability: apply
+  reason: At return apply the point criterion.
+relations:
+- relation: illuminates
+  target: top.family.open
+  reason: The optional rectangle application takes the compact closure as the input set
+    of a subbasic compact-open test.
+solves: x.top.sep.sensor
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.sensorProtection
+  scope: Uses sensor for the compact closure and pay for regularity. The optional compact-open
+    test is the protect step of Arche.MapFamily.rectangle.

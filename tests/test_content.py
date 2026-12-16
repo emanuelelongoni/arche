@@ -72,3 +72,14 @@ def test_same_passage_distinguishes_roman_proof_and_original_tasks():
     parts = json.loads(result.stdout)["detail"]["passage_maps"]["R.p155-158.gauss"]["parts"]
     for part in ["line", "product"]:
         assert parts[part]["solutions"] == ["x.ring.content." + part + ".solution"]
+
+
+def test_public_imports_cover_content_degree_and_gauss():
+    result = run_tool("work.py", "coverage", "--edition", "R", "--passage", "R.p155-158")
+    assert result.returncode == 0, result.stderr + result.stdout
+    checks = json.loads(result.stdout)["formal"]["checks"]
+    for part, declaration in [("extract", "extractThree"), ("linear", "linear"), ("gauss", "gauss")]:
+        item = checks["ring.content." + part + ".proof"]
+        assert item["status"] == "scope-limited"
+        assert item["declaration"] == "Arche.RingContent." + declaration
+        assert item["test"] == "tests/content.lean"

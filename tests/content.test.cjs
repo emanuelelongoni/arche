@@ -82,6 +82,8 @@ for (const scripts of [true,false]) {
 test('offline evidence identifies the proof, both tasks, transfer witness and source slips', async t => {
   const page = await open(t,'#product',false)
   const { readFile } = require('node:fs/promises')
+  const note = page.getByRole('textbox',{name:/prediction/})
+  await note.fill('Test divisibility at both ends')
   await reveal(page, /^Sources and checks/)
   for (const [name, pattern] of [
     ['Roman 5', /Theorem 5\.6/],
@@ -96,7 +98,14 @@ test('offline evidence identifies the proof, both tasks, transfer witness and so
     ['Proof guide', /R\.x6\.2.*417\.3.*R\.x6\.17.*172\.8/s]
   ]) {
     const link = page.getByRole('link',{name,exact:true})
+    assert.equal(await link.getAttribute('target'), '_blank')
+    assert.match(await link.getAttribute('rel'), /noopener/)
     assert.match(await readFile(new URL(await link.getAttribute('href'), page.url()),'utf8'),pattern)
   }
+  const [tab] = await Promise.all([page.waitForEvent('popup'), follow(page,/Roman 6/)])
+  await tab.waitForLoadState()
+  assert.match(tab.url(), /R\.p155-158\.gauss\.json$/)
+  await tab.close()
+  assert.equal(await note.inputValue(), 'Test divisibility at both ends')
   await fits(page)
 })

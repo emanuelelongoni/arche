@@ -1,0 +1,21 @@
+id: ring.reduction.top
+kind: statement
+cluster: ring-reduction
+status: draft
+body: For nonzero f in ℤ[X] and prime p, the reduction is nonzero of the same degree exactly when
+  p does not divide the leading coefficient.
+source:
+  path: library/sources/A.p310-313.reduction.json
+  part: top
+references:
+- arche.reduction.top
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Compare the degrees of the original and the reduced polynomial.
+- atom: ring.content.maps
+  capability: read
+  reason: Keep X fixed in the coefficient change.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Use a prime field as the target.

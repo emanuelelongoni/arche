@@ -1,0 +1,56 @@
+id: x.ring.reduction.three.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+body: Read the odd coefficients. All images are X² + X + 1, irreducible by the two evaluations.
+  The split B = 3A loses the nonunit scalar 3. The split C = (2X + 1)A loses a nonconstant factor
+  through a drop in degree. To preserve both nonunits require primitivity and full degree. A constant
+  nonunit cannot divide all coefficients and the two reduced degrees cannot fall because their sum
+  is unchanged. Apply this test to A using the two outer ones.
+source:
+  path: library/sources/A.p310-313.reduction.json
+  part: three.solution
+references:
+- arche.reduction.three.answer
+requires:
+- atom: ring.content.maps
+  capability: apply
+  reason: Compare the three coefficient lists after reduction.
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Read odd and even coefficients modulo 2.
+- atom: ring.reduction.binary.proof
+  capability: apply
+  reason: Settle the common reduction.
+- atom: ring.reduction.content.witness
+  capability: apply
+  reason: Explain the constant factor of B.
+- atom: ring.reduction.degree.witness
+  capability: apply
+  reason: Explain the degree loss for C.
+- atom: ring.reduction.test.proof
+  capability: apply
+  reason: Reconstruct the sufficient test using both upper bounds.
+- atom: ring.reduction.success.proof
+  capability: apply
+  reason: Apply the test to A.
+solves: x.ring.reduction.three
+lean:
+  path: lean/Arche/Lessons/Rings/Reduction.lean
+  declaration: Arche.Reduction.threeCheck
+  scope: Complete verdicts on the three originals and their common image via firstCheck, contentTrap
+    and degreeTrap. firstCheck uses testPrime.
+steps:
+- id: parity
+  output: The three reductions agree and are irreducible.
+- id: failures
+  output: B and C each split, for different reasons.
+- id: test
+  output: Primitivity rules out constant nonunits. Equal total degree forces both factors to keep
+    their degrees.
+- id: apply
+  output: Only A is irreducible.
+  after:
+  - parity
+  - failures
+  - test

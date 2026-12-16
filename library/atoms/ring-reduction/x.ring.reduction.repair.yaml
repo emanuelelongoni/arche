@@ -1,0 +1,38 @@
+id: x.ring.reduction.repair
+kind: problem
+cluster: ring-reduction
+status: draft
+body: Construct one primitive quadratic in ℤ[X]. At 3 lose one degree and identify the lost term.
+  Repair the test at a different prime of your choice, for instance 2. Prove that the image is irreducible
+  of full degree and deduce irreducibility over ℤ. Keep degree two at 5 but exhibit a genuine split.
+  What does this say about the converse for a fixed prime?
+source:
+  path: library/sources/A.p310-313.reduction.json
+  part: repair
+references:
+- arche.reduction.repair
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read the formal polynomials and their degrees.
+- atom: ring.content.maps
+  capability: read
+  reason: Interpret a change of coefficients with X held fixed.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Use arithmetic modulo the specified prime.
+- atom: ring.content.criteria
+  capability: read
+  reason: Distinguish a genuine split from a factorisation involving a unit.
+- atom: ring.content.units
+  capability: read
+  reason: Recognise the units of each polynomial ring.
+- atom: ring.content.gcd
+  capability: read
+  reason: Choose a primitive quadratic.
+task:
+  allowed: Ordinary polynomial and residue arithmetic. May quote Aluffi V.5.3 for quadratics and
+    V.5.15.
+  hints:
+  - ring.reduction.repair-hint1
+  - ring.reduction.repair-hint2

@@ -1,0 +1,18 @@
+id: ring.reduction.root
+kind: definition
+cluster: ring-reduction
+status: draft
+body: To evaluate a polynomial at a field element, substitute it for X and perform the indicated
+  operations. A root is an input giving zero.
+source:
+  path: library/sources/A.p302-305.binary.json
+  part: root
+references:
+- arche.reduction.root
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Take the operations and the zero of the specified field.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read the formal coefficients and exponents before substitution.

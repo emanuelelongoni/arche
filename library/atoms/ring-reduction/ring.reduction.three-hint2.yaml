@@ -1,0 +1,30 @@
+id: ring.reduction.three-hint2
+kind: explanation
+cluster: ring-reduction
+status: draft
+body: Try A as a divisor of B and C. Suppose f = gh is a genuine split. Could one factor be constant
+  if the coefficients of f have gcd 1? Could one lose degree if the product kept its degree?
+source:
+  path: library/sources/A.p310-313.reduction.json
+  part: three-hint2
+references:
+- arche.reduction.three
+requires:
+- atom: x.ring.reduction.three
+  capability: read
+  reason: Identify A, B and C.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Ask whether a split uses a unit.
+- atom: ring.content.gcd
+  capability: apply
+  reason: Use a common divisor to probe constant factors.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Compare sums of degrees.
+- atom: ring.content.maps
+  capability: apply
+  reason: Reduce the product as a product.
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Read coefficient changes in the residue field.

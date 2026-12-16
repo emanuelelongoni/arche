@@ -1,0 +1,35 @@
+id: ring.reduction.top.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+body: Inspect the highest exponent of f. No higher term can appear under coefficient reduction.
+  The original top coefficient stays nonzero exactly when p does not divide it, which is exactly
+  when the degree is retained.
+source:
+  path: library/sources/A.p310-313.reduction.json
+  part: top.proof
+references:
+- arche.reduction.top
+requires:
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Identify the highest nonzero coefficient.
+- atom: ring.content.maps
+  capability: apply
+  reason: A coefficient above that exponent remains zero.
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Test vanishing of the top coefficient by divisibility.
+proves: ring.reduction.top
+lean:
+  path: lean/Arche/Lessons/Rings/Reduction.lean
+  declaration: Arche.Reduction.topTerm
+  scope: For every nonzero integer polynomial and positive prime. Degree includes bottom for the
+    zero image. Use degree_map_eq_iff and the residue zero test.
+steps:
+- id: ceiling
+  output: Only the original top term can retain that degree.
+- id: divide
+  output: Its image is nonzero precisely for a nondivisor.
+  after:
+  - ceiling

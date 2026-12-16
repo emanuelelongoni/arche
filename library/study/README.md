@@ -108,6 +108,12 @@ or enter [Roman III 7.3](ideal-chains.html#variables) directly. These work
 offline with or without scripts. Close a detour tab to return to the same
 unsaved attempt. The [proof guide](../evidence/ideal-chains.md) has spoilers.
 
+[Three originals, one remainder](reduction.html) asks how much you can
+tell from the parity of the coefficients. [Compare the three](reduction.html#three)
+or [choose a new prime](reduction.html#repair). Both questions work
+offline without scripts. Close the detour or evidence tab to resume
+your notes. The [proof guide](../evidence/reduction.md) includes answers.
+
 [Can a line still be factored?](content.html#line) follows one polynomial
 through a change of coefficients. You can also start with
 [the product problem](content.html#product) and open the proof by reduction.

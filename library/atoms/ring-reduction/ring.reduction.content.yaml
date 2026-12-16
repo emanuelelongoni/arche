@@ -1,0 +1,24 @@
+id: ring.reduction.content
+kind: refuted-claim
+cluster: ring-reduction
+status: draft
+body: For every integer polynomial and positive prime, an irreducible reduction of the same degree
+  implies irreducibility over the integers.
+source:
+  path: library/sources/A.p310-313.reduction.json
+  part: content
+references:
+- arche.reduction.three.answer
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Compare the degrees of the original and the reduced polynomial.
+- atom: ring.content.maps
+  capability: read
+  reason: Keep X fixed in the coefficient change.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Use a prime field as the target.
+- atom: ring.content.criteria
+  capability: read
+  reason: Test irreducibility in each polynomial ring.

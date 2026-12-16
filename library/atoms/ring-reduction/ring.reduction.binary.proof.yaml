@@ -1,0 +1,41 @@
+id: ring.reduction.binary.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+body: Test every possible input. At 0 the value is 1. At 1 it is 1 + 1 + 1 = 1 in 𝔽₂. There are
+  no further inputs, so there is no root. The leading 1 gives degree two. Apply the quadratic criterion.
+source:
+  path: library/sources/A.p302-305.binary.json
+  part: binary.proof
+references:
+- A.p302-305.binary
+requires:
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Enumerate the two residues and add modulo 2.
+- atom: ring.reduction.root
+  capability: apply
+  reason: Substitute 0 and 1 and exclude zero in each case.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Read degree two from the leading 1.
+- atom: ring.reduction.quadratic
+  capability: apply
+  reason: Use the absence of roots to obtain irreducibility.
+proves: ring.reduction.binary
+lean:
+  path: lean/Arche/Lessons/Rings/Reduction.lean
+  declaration: Arche.Reduction.binaryCheck
+  scope: Exact degree, both evaluations, no root and irreducibility in 𝔽₂[X] by the quoted small-degree
+    criterion.
+steps:
+- id: evaluate
+  output: Both evaluations give 1.
+- id: exhaust
+  output: Every field element is covered.
+  after:
+  - evaluate
+- id: criterion
+  output: The quadratic is irreducible.
+  after:
+  - exhaust

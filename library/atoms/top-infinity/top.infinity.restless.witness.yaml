@@ -1,0 +1,55 @@
+id: top.infinity.restless.witness
+kind: witness
+cluster: top-infinity
+status: draft
+body: Read zero at even times and n at odd times n. In any proposed tail starting at N, times
+  2N and 2N + 1 give unequal readings. No old limit is possible. Lamp zero still appears at time
+  2N, so even the finite set {0} fails eventual avoidance.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: restless.witness
+references:
+- arche.infinity.lamps-answer
+requires:
+- atom: top.infinity.tail
+  capability: read
+  reason: Read convergence with a cutoff for each open.
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read opens, preimages, the discrete topology and continuity.
+- atom: top.infinity.flash
+  capability: apply
+  reason: At compare compute both readings.
+- atom: top.net.arithmetic
+  capability: apply
+  reason: At compare test 2N and 2N + 1 against N.
+- atom: top.infinity.stays.proof
+  capability: apply
+  reason: At compare rule out every old address.
+- atom: top.infinity.old-limits.proof
+  capability: apply
+  reason: At reflect exclude convergence in ℕ itself.
+- atom: top.infinity.dark.proof
+  capability: apply
+  reason: At revisit use the finite set {0}.
+refutes: top.infinity.restless
+steps:
+- id: compare
+  output: Rule out an old destination.
+- id: revisit
+  output: Rule out ∞.
+  after:
+  - compare
+- id: reflect
+  output: Rule out limits in ℕ.
+  after:
+  - revisit
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.restless
+  scope: returns excludes every point in the extension. restless proves the antecedent in ℕ itself
+    and failure of the consequent.
+object: top.infinity.flash

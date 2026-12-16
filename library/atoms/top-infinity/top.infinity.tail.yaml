@@ -1,0 +1,22 @@
+id: top.infinity.tail
+kind: definition
+cluster: top-infinity
+status: draft
+body: A sequence in X is indexed by the natural numbers starting at zero. It converges to x if,
+  for every open set about x, there is a cutoff N such that the term at each n ≥ N belongs to
+  that set.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: tail
+references:
+- arche.infinity.travel
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read opens, preimages, the discrete topology and continuity.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Use the order of natural indices starting at zero.
+annotations:
+  quoted:
+  - Use tendsto_atTop_nhds. This is the natural-number instance of the open test in top.net.limits.

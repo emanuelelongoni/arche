@@ -1,0 +1,24 @@
+id: top.infinity.build-hint2
+kind: explanation
+cluster: top-infinity
+status: draft
+body: Use compactness of closed sets in compact spaces and closedness of compact sets in Hausdorff
+  spaces. Which member of a cover would you choose first?
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: build-hint2
+references:
+- arche.infinity.build
+requires:
+- atom: top.infinity.target
+  capability: read
+  reason: Read the embedding, one-point remainder and density condition.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.sep.cut
+  capability: apply
+  reason: Use the closed-subset fact.
+- atom: top.sep.closed
+  capability: apply
+  reason: Use the compact-subset fact.

@@ -1,0 +1,46 @@
+id: top.infinity.dark.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: Use separation by distinct singletons in D. Test eventual avoidance of each compact subset.
+  In a discrete space this ranges over precisely the finite subsets.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: dark.proof
+references:
+- arche.infinity.lamps-answer
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read opens, preimages, the discrete topology and continuity.
+- atom: top.infinity.tail
+  capability: read
+  reason: Read convergence with a cutoff for each open.
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.infinity.singletons.proof
+  capability: apply
+  reason: At separate use the singleton separation of D.
+- atom: top.infinity.escape.proof
+  capability: apply
+  reason: At test apply the criterion at ∞.
+- atom: top.infinity.finite.proof
+  capability: apply
+  reason: At translate change compact to finite.
+proves: top.infinity.dark
+steps:
+- id: separate
+  output: Use Hausdorffness of D.
+- id: test
+  output: Apply the escape test.
+  after:
+  - separate
+- id: translate
+  output: Range over finite sets.
+  after:
+  - test
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.dark
+  scope: Both directions via escape and finiteTest.

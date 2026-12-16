@@ -1,0 +1,22 @@
+id: x.top.infinity.travel
+kind: problem
+cluster: top-infinity
+status: draft
+body: Take locally compact Hausdorff X. In X* use the old opens and complements of old compact
+  sets. For any sequence in X compare old limits, give a test in X for convergence to ∞ and decide
+  directly whether a sequence converging in X can pass it.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: travel
+references:
+- arche.infinity.travel
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.infinity.tail
+  capability: read
+  reason: Read convergence with a cutoff for each open.

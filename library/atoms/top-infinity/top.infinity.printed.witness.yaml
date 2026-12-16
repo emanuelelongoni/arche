@@ -1,0 +1,41 @@
+id: top.infinity.printed.witness
+kind: witness
+cluster: top-infinity
+status: draft
+body: Take the singleton. Distinct points never arise. Its whole space is a neighbourhood of its
+  sole point and one member of any open cover suffices. A dense one-point extension into a compact
+  Hausdorff space would contradict the necessary noncompactness.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: printed.witness
+references:
+- arche.infinity.witness
+requires:
+- atom: top.infinity.target
+  capability: read
+  reason: Read the embedding, one-point remainder and density condition.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.base.dense
+  capability: read
+  reason: Test the image against every nonempty open.
+- atom: top.infinity.recover.proof
+  capability: apply
+  reason: At contradiction use the necessary noncompactness for any proposed target.
+refutes: top.infinity.printed
+steps:
+- id: single
+  output: Check compactness with one member.
+- id: local
+  output: Check separation and a compact neighbourhood.
+  after:
+  - single
+- id: contradiction
+  output: Exclude every dense one-point compactification.
+  after:
+  - local
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.singletonFailure
+  scope: Unit with all three positive properties and no AddsOne embedding into any universe.

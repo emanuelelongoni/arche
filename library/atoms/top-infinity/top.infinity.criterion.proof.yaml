@@ -1,0 +1,54 @@
+id: top.infinity.criterion.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: Necessity follows by separating the old points from the remaining point and testing density.
+  Conversely take X* with the trace rule. It is compact, the two types of pairs separate, the
+  old copy is embedded with one point left over and noncompactness gives density.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: criterion.proof
+references:
+- arche.infinity.construction
+requires:
+- atom: top.infinity.target
+  capability: read
+  reason: Read the embedding, one-point remainder and density condition.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.infinity.recover.proof
+  capability: apply
+  reason: At necessity recover all three conditions.
+- atom: top.infinity.copy.proof
+  capability: apply
+  reason: At build use the open embedding and identify the remainder.
+- atom: top.infinity.cover.proof
+  capability: apply
+  reason: At build obtain compactness of X*.
+- atom: top.infinity.separate.proof
+  capability: apply
+  reason: At build use local compactness for separation.
+- atom: top.infinity.density.proof
+  capability: apply
+  reason: At finish use noncompactness for density.
+proves: top.infinity.criterion
+steps:
+- id: necessity
+  output: Recover the hypotheses.
+- id: build
+  output: Assemble the one-point model.
+  after:
+  - necessity
+- id: finish
+  output: Verify density.
+  after:
+  - build
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.criterion
+  scope: The construction chooses Y in the universe of X. For the necessary conditions,
+    recover allows the universe of Y to vary independently of the universe of X.

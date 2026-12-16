@@ -1,0 +1,41 @@
+id: top.infinity.density.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: The singleton has empty trace and misses the whole old space. Thus it is open exactly when
+  X is compact. If open it contradicts density. Conversely the only possible nonempty open missing
+  all old points is this singleton.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: density.proof
+references:
+- arche.infinity.construction
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.infinity.valid.proof
+  capability: apply
+  reason: Apply the rule to the empty trace.
+- atom: top.base.dense
+  capability: apply
+  reason: Test for a nonempty open missing the copy.
+proves: top.infinity.density
+steps:
+- id: isolate
+  output: Test the singleton.
+- id: obstruct
+  output: Use it against density.
+  after:
+  - isolate
+- id: only
+  output: Rule out every other obstruction.
+  after:
+  - obstruct
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.density
+  scope: isolated then density, including empty X, without assuming separation.

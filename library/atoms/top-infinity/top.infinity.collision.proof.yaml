@@ -1,0 +1,44 @@
+id: top.infinity.collision.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: Choose a compact neighbourhood of the old limit. Convergence puts a tail in the open about
+  the limit inside the neighbourhood. Escape puts a tail outside that neighbourhood. At the larger
+  cutoff both conditions hold, a contradiction.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: collision.proof
+references:
+- arche.infinity.travel-answer
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.infinity.tail
+  capability: read
+  reason: Read convergence with a cutoff for each open.
+- atom: top.family.compact
+  capability: apply
+  reason: At trap find a compact neighbourhood and an inner open.
+- atom: top.infinity.escape.proof
+  capability: apply
+  reason: At avoid apply escape to just that compact set.
+- atom: top.net.arithmetic
+  capability: apply
+  reason: At collide take the larger index.
+proves: top.infinity.collision
+steps:
+- id: trap
+  output: Obtain an inner tail.
+- id: avoid
+  output: Obtain an outer tail.
+  after:
+  - trap
+- id: collide
+  output: Test the larger cutoff.
+  after:
+  - avoid
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.collision
+  scope: Direct contradiction, without a uniqueness theorem.

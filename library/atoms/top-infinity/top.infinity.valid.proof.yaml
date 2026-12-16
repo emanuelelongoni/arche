@@ -1,0 +1,48 @@
+id: top.infinity.valid.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: The whole trace is open and the empty omission compact. For binary intersections intersect
+  traces and unite omissions if both sets contain ∞. Arbitrary unions have open traces. When the
+  union contains ∞ a member containing ∞ witnesses compactness of its own omission. The union
+  misses a closed subset of that compact set. The empty union is allowed.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: valid.proof
+references:
+- arche.infinity.construction
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Use the complement convention for closed sets.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Take finite intersections and arbitrary unions of the traces.
+- atom: top.infinity.compact-laws
+  capability: apply
+  reason: Use compactness of the empty set.
+- atom: top.infinity.unite
+  capability: apply
+  reason: At meet take the union of compact omissions.
+- atom: top.sep.cut
+  capability: apply
+  reason: At union pass to the closed subset of the chosen compact omission.
+proves: top.infinity.valid
+steps:
+- id: whole
+  output: Check the whole space.
+- id: meet
+  output: Handle binary intersection.
+  after:
+  - whole
+- id: union
+  output: Handle the arbitrary union.
+  after:
+  - meet
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.extension
+  scope: The TopologicalSpace fields check the three operations, including the empty union.

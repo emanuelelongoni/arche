@@ -1,0 +1,33 @@
+id: top.infinity.ordinary.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: Trace an inner open about the old point. Conversely lift an inner open in X unchanged. Its
+  image lies in the proposed neighbourhood because it lay in the trace.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: ordinary.proof
+references:
+- arche.infinity.construction
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.infinity.copy.proof
+  capability: apply
+  reason: At trace use continuity of the inclusion and at lift use that it is open.
+proves: top.infinity.ordinary
+steps:
+- id: trace
+  output: Take the trace of an inner open.
+- id: lift
+  output: Lift an inner open of the trace.
+  after:
+  - trace
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.ordinary
+  scope: Both neighbourhood tests without separation or local compactness.

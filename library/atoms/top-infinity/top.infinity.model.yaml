@@ -1,0 +1,24 @@
+id: top.infinity.model
+kind: construction
+cluster: top-infinity
+status: draft
+body: Form X* from an old copy of X and a single new point ∞. The trace of U is the set of old
+  points it contains. Declare U open when the trace is open and, if ∞ belongs to U, the missed
+  old set is compact. Neighbourhoods need only contain opens about their point.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: model
+references:
+- B.p098-101.converse
+- arche.infinity.construction
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read opens, preimages, the discrete topology and continuity.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.rule
+  scope: WithPole has constructors old and pole. rule unfolds the two conditions of extension.

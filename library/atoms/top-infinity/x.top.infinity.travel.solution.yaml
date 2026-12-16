@@ -1,0 +1,36 @@
+id: x.top.infinity.travel.solution
+kind: solution
+cluster: top-infinity
+status: draft
+body: Old limits correspond by lifting old opens and taking traces. A limit at ∞ is exactly eventual
+  escape from each compact set. For an old limit use its compact neighbourhood and compare cutoffs
+  to rule out escape.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: travel.solution
+references:
+- arche.infinity.travel-answer
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.infinity.tail
+  capability: read
+  reason: Read convergence with a cutoff for each open.
+- atom: top.infinity.old-limits.proof
+  capability: apply
+  reason: Compare old limits.
+- atom: top.infinity.escape.proof
+  capability: apply
+  reason: Obtain the exact test at ∞.
+- atom: top.infinity.collision.proof
+  capability: apply
+  reason: Resolve the collision directly.
+solves: x.top.infinity.travel
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.travel
+  scope: All three assertions for a single arbitrary sequence in locally compact Hausdorff X.

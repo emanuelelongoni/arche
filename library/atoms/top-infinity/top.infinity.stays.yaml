@@ -1,0 +1,21 @@
+id: top.infinity.stays
+kind: statement
+cluster: top-infinity
+status: draft
+body: In discrete D a sequence converges to an old point x in D* exactly when it is eventually
+  constant at x.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: stays
+references:
+- arche.infinity.lamps-answer
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read opens, preimages, the discrete topology and continuity.
+- atom: top.infinity.tail
+  capability: read
+  reason: Read convergence with a cutoff for each open.
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.

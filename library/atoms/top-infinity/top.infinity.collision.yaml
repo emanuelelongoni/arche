@@ -1,0 +1,20 @@
+id: top.infinity.collision
+kind: statement
+cluster: top-infinity
+status: draft
+body: In locally compact Hausdorff X, a sequence converging in X cannot converge to ∞ in X*.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: collision
+references:
+- arche.infinity.travel-answer
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.infinity.tail
+  capability: read
+  reason: Read convergence with a cutoff for each open.

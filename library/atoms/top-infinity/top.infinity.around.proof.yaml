@@ -1,0 +1,42 @@
+id: top.infinity.around.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: An open containing ∞ has compact omission by the rule. Conversely compactness of this omission
+  makes it closed in X, so the trace is open. Use the definition of neighbourhood for arbitrary
+  supersets.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: around.proof
+references:
+- arche.infinity.construction
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.infinity.valid.proof
+  capability: apply
+  reason: Use the rule for an open containing ∞.
+- atom: top.sep.closed
+  capability: apply
+  reason: At trace a compact omission is closed in Hausdorff X.
+proves: top.infinity.around
+steps:
+- id: omit
+  output: Read compact omission.
+- id: trace
+  output: Recover the open trace.
+  after:
+  - omit
+- id: neighbourhood
+  output: Take supersets of the resulting opens.
+  after:
+  - trace
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.around
+  scope: around for all sets containing pole and outside for explicit compact complements. See
+    neighbourhood for supersets.

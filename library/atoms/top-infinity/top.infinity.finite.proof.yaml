@@ -1,0 +1,37 @@
+id: top.infinity.finite.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: Cover K by open singleton sets. A finite subcover contains only finitely many points. Conversely
+  apply the compactness law for finite sets.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: finite.proof
+references:
+- arche.infinity.lamps-answer
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: At singletons use openness of every subset.
+- atom: top.family.compact
+  capability: apply
+  reason: At trim take a finite subcover.
+- atom: top.infinity.compact-laws
+  capability: apply
+  reason: At reverse use the finite-set law.
+proves: top.infinity.finite
+steps:
+- id: singletons
+  output: Cover by singletons.
+- id: trim
+  output: Keep only finitely many points.
+  after:
+  - singletons
+- id: reverse
+  output: Apply finite compactness.
+  after:
+  - trim
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.finiteTest
+  scope: The singleton cover is indexed by the whole space, including empty D.

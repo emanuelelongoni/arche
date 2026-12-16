@@ -127,3 +127,51 @@ used. No whole passage or numbered exercise is discharged.
    localisation questions, the categorical preliminaries, complexes
    of projectives and injectives, resolutions and derived categories
    in the full passage surveys.
+
+## Reproduce the checks
+
+Use the [browser setup](../study/README.md#reproduce-the-checks).
+For a private byte comparison append `--copy "$PDF"` to the source
+command. The public route is self-contained.
+
+```sh
+python3 tools/source.py mod.cone.chase
+python3 tools/work.py coverage --edition A --unit A.p626-629
+python3 tools/validate.py
+python3 tools/gen_anchor_check.py --check
+python3 tools/validate_atoms.py --report
+python3 -m pytest -q tests/test_cone.py
+export NODE_PATH="$PWD/build/study/node_modules"
+node --test tests/cone.test.cjs
+ARCHE_EVIDENCE_READING=cone node --test tests/evidence-notes.test.cjs
+mkdir -p lean/.lake
+python3 tools/validate_atoms.py --lean-checks > lean/.lake/cone-atoms.lean
+cd lean
+export LEAN_NUM_THREADS=2
+lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda
+lake env lean ../tests/cone.lean
+lake env lean --stdin < .lake/cone-atoms.lean
+```
+
+## Author checks and release status
+
+On the inputs at bf78edc6 over 48cf6752 an isolated copy of the
+matching dependency cache supported the pinned Lake build of Arche
+and both TauCeti modules. It completed 18,593 jobs. The pins are
+Lean 4.37.0-rc1, Mathlib 6ebcce37 and TauCeti 1ecb9b50.
+The public importer checked the displayed types, dependencies of 25
+declarations and an axiom allowlist of `propext`, `Quot.sound`
+and `Classical.choice`. The aggregate importer checked 927 names.
+[The coverage record](../../commission/coverage/A.p626-629.cone.json)
+fingerprints the eight proof claims. The importer separately exercises
+all three witnesses and both solutions. All integer calculations are
+Lean proofs. There was no separate finite replay.
+
+The graph and anchor checks passed. The catalogue reports 37 drafts,
+eight exact proof targets and 37 prerequisite lists. The supplied
+edition matched the source locator. Six focused Chromium checks cover
+direct entry, keyboard operation and narrow screens with and without
+scripts. The focused evidence traversal checks retention of both
+notes on 17 visits in each mode. Recheck the integrated build after
+merging 370e6cea. Independent mathematical and teaching readings of the
+proposed revision, integration and owner acceptance remain open.

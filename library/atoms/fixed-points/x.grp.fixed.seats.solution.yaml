@@ -1,0 +1,48 @@
+id: x.grp.fixed.seats.solution
+kind: solution
+cluster: fixed-points
+status: draft
+body: With 3 held still the images of 1 and 2 have only two orders. The identity and their swap give
+  the orbit {1, 2} and just one safe seat, 3. With all six moves, 1 can reach any seat and each seat
+  can be dislodged by a swap. This defeats the guess. On two seats the two moves include a swap of
+  both, giving zero fixed points at residue zero.
+source:
+  path: library/study/fixed-points.html
+  first: 51
+  last: 68
+references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Read a move as a bijection of seats and compose rightmost first.
+- atom: grp.permutations.cycle
+  capability: compute
+  reason: Exchange a specified pair while leaving other entries unchanged.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Count the unrestricted permutations of a row using its factorial.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Require a point to be fixed by every element of the acting group.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Identify the seats reachable from the first one.
+- atom: grp.fixed.protect
+  capability: apply
+  reason: Use the exact subgroup and destinations with 3 occupied.
+- atom: grp.fixed.even.witness
+  capability: apply
+  reason: Compare the even order with the odd orbit size after allowing all moves.
+solves: x.grp.fixed.seats
+steps:
+- id: protect
+  output: The subgroup fixing 3 has two moves and fixes only 3.
+- id: release
+  output: Under all six moves the seats form a single orbit with no fixed point.
+- id: shorten
+  output: The swap on two seats moves both points.
+lean:
+  declaration: Arche.FixedPoints.protect
+  path: lean/Arche/Lessons/Actions/FixedPoints.lean
+  scope: The two allowed moves, orbit and fixed set on three seats. The unrestricted cases are release,
+    evenFailure and shorten.

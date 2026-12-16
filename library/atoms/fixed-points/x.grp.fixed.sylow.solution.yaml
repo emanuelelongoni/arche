@@ -1,0 +1,59 @@
+id: x.grp.fixed.sylow.solution
+kind: solution
+cluster: fixed-points
+status: draft
+body: Use one Sylow p-subgroup acting on all of them. The normaliser test and maximality leave exactly
+  itself, giving a count congruent to one modulo p. A point fixed by all of G would have to equal
+  every Sylow subgroup. In S₃, H fixing 3 has order two, the full power of two dividing six. Thus
+  H is Sylow, and its conjugate by (1 3) is another. That conjugate contains (1 3)(1 2)(1 3)⁻¹ which
+  takes 3 to 2, so differs from H. The set has odd size. H fixes exactly H, while S₃ fixes none.
+source:
+  path: library/study/fixed-points.html
+  first: 209
+  last: 239
+references:
+- grp.sylow.pair-one-sylow-conjugating-the-others
+requires:
+- atom: grp.fixed.sylow.proof
+  capability: apply
+  reason: Choose the acting subgroup and count using its unique fixed point.
+- atom: grp.fixed.all.proof
+  capability: apply
+  reason: Apply the two-subgroup contradiction after exhibiting the conjugate.
+- atom: grp.fixed.protect
+  capability: apply
+  reason: Use the two moves fixing seat 3, also given at direct entry.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Compute the full power of two in 3! = 6.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Use part (c) for the full power of two and part (b) for the conjugate of H.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Read the point gRg⁻¹ as the set of images grg⁻¹ for r in R.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Read a move as a bijection of seats and compose rightmost first.
+- atom: grp.permutations.cycle
+  capability: compute
+  reason: Exchange a specified pair while leaving other entries unchanged.
+solves: x.grp.fixed.sylow
+steps:
+- id: choose
+  output: The number is congruent to one modulo p by restricting to one Sylow subgroup.
+- id: enlarge
+  output: Two distinct Sylow subgroups exclude a point fixed by G.
+- id: seat
+  output: H has the full 2-part of six and its conjugate by (1 3) contains a move taking 3 to 2.
+- id: return
+  output: H fixes only H and S₃ fixes no subgroup on the same odd set.
+  after:
+  - seat
+  - choose
+  - enlarge
+lean:
+  declaration: Arche.FixedPoints.seatsAgain
+  path: lean/Arche/Lessons/Actions/FixedPoints.lean
+  scope: Explicit S₃ witness with both fixed sets and odd cardinality. The general answers use countSylows,
+    allSylows and allMoves.

@@ -1,0 +1,22 @@
+id: grp.fixed.even
+kind: refuted-claim
+cluster: fixed-points
+status: draft
+body: Every action of a finite group of even order on a finite set of odd size has a point fixed by
+  the whole group.
+source:
+  path: library/study/fixed-points.html
+  first: 32
+  last: 38
+references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Read the left action laws on the set being counted.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Require a point to be fixed by every element of the acting group.
+relations:
+- relation: contrasts-with
+  target: grp.actions.fixed-point-exists
+  reason: The valid p = 2 conclusion assumes a power of two as the group order.

@@ -1,0 +1,22 @@
+id: x.top.sierpinski.change
+kind: problem
+cluster: top-sierpinski
+status: draft
+body: The key now has opens ∅, {0}, R. For a continuous row into R, what can you guarantee about
+  the ones? Could they fail to form an open? Test on the sites 0 and 1 with opens ∅, {1}, {0, 1}.
+  Repair both reading and writing for arbitrary X including the empty survey.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: change
+references:
+- arche.sierpinski.change
+requires:
+- atom: top.sierpinski.reverse
+  capability: read
+  reason: Read the new singleton convention.
+- atom: top.limits.continuity
+  capability: read
+  reason: In the first hint inspect continuity at {0}.
+- atom: top.sep.example
+  capability: read
+  reason: In the second hint leave the sites unchanged when constructing the row.

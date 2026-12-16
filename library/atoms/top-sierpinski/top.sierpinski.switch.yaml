@@ -1,0 +1,17 @@
+id: top.sierpinski.switch
+kind: refuted-claim
+cluster: top-sierpinski
+status: draft
+body: For every space X and every continuous g from X to R the set g⁻¹({1}) is open.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: switch
+references:
+- arche.sierpinski.change
+requires:
+- atom: top.sierpinski.reverse
+  capability: read
+  reason: Keep the reading rule after the open singleton changes.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read openness and continuity.

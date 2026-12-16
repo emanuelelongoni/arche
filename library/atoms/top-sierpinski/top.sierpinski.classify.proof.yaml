@@ -1,0 +1,43 @@
+id: top.sierpinski.classify.proof
+kind: proof
+cluster: top-sierpinski
+status: draft
+body: Start with either side and insist on returning to it. Reading a continuous row gives an open.
+  Writing an open gives a continuous row and reading it recovers that open. For a row f, a site
+  with value 1 belongs to the patch and is given back 1. A site with value 0 stays outside and
+  gets 0. These are all the sites, so the rewritten function is f. Thus a patch determines its
+  row uniquely.
+source:
+  path: library/sources/B.p022-025.sierpinski.json
+  part: classify.proof
+references:
+- arche.sierpinski.reconstruct
+requires:
+- atom: top.sierpinski.test
+  capability: apply
+  reason: At read extract openness from continuity.
+- atom: top.sierpinski.record
+  capability: apply
+  reason: At write recover the given open and produce a qualifying row.
+- atom: top.sierpinski.write
+  capability: apply
+  reason: At return inspect the value on and off the patch.
+- atom: cat.products.arrows
+  capability: apply
+  reason: At return compare functions on every input.
+proves: top.sierpinski.classify
+steps:
+- id: read
+  output: Every row in Top(X, S) yields an open.
+- id: write
+  output: The characteristic row qualifies and returns its patch.
+  after:
+  - read
+- id: return
+  output: Rewriting a row restores it in each column, proving uniqueness.
+  after:
+  - write
+lean:
+  path: lean/Arche/Lessons/Sierpinski.lean
+  declaration: Arche.Sierpinski.classify
+  scope: Take b = true. readWrite and writeRead are the two inverse laws of the exhibited equivalence.

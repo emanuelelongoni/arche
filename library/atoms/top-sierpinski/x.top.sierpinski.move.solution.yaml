@@ -1,0 +1,25 @@
+id: x.top.sierpinski.move.solution
+kind: solution
+cluster: top-sierpinski
+status: draft
+body: Yes. The inverse image of an open under a copied row is taken first through the row and then
+  through h. Conversely the row of any open U in Y is continuous and its copy marks exactly h⁻¹(U),
+  forcing that set open if every copy qualifies. When it fails to be open, this very row catches
+  h.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: move.solution
+references:
+- arche.sierpinski.audit
+requires:
+- atom: top.sierpinski.audit.proof
+  capability: apply
+  reason: Argue both directions for every row or every open as appropriate.
+- atom: top.sierpinski.catch.proof
+  capability: apply
+  reason: Construct a row for the specified offending inverse image.
+solves: x.top.sierpinski.move
+lean:
+  path: lean/Arche/Lessons/Sierpinski.lean
+  declaration: Arche.Sierpinski.audit
+  scope: The equivalence is audit. The offending row is checked by catchRow.

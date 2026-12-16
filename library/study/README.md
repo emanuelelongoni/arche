@@ -109,6 +109,12 @@ beats, then return [with the point first](evaluation.html#point-first).
 The [proof guide](../evidence/evaluation.md) maps the arguments and
 explains where the question of continuity begins.
 
+[What survived the survey?](sierpinski.html) asks you to rebuild the
+list of open patches from rows of zeroes and ones. [Change the key](sierpinski.html#switch),
+[try a new set of sites](sierpinski.html#move) or [read a column](sierpinski.html#column).
+The [proof guide](../evidence/sierpinski.md) links the inverse-image
+definition in chapter 0 to the Sierpiński example in chapter 1.
+
 [What if the sensor moves?](family.html) puts the point-first log to
 work on the real line. Try fixed positions, [build an open rectangle](family.html#rectangle)
 or [start with a family](family.html#transpose). Use ordinary products
@@ -439,6 +445,7 @@ lake env lean ../tests/internal_groups.lean
 lake env lean ../tests/forks.lean
 lake env lean ../tests/set_quotients.lean
 lake env lean ../tests/evaluation.lean
+lake env lean ../tests/sierpinski.lean
 lake env lean ../tests/family.lean
 lake env lean ../tests/functions.lean
 lake env lean ../tests/one_probe.lean

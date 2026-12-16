@@ -1,0 +1,17 @@
+id: top.sierpinski.test
+kind: statement
+cluster: top-sierpinski
+status: draft
+body: A function f from any space X to S is continuous exactly when f⁻¹({1}) is open.
+source:
+  path: library/sources/B.p022-025.sierpinski.json
+  part: test
+references:
+- arche.sierpinski.reconstruct
+requires:
+- atom: top.sierpinski.rows
+  capability: read
+  reason: Read the key and its opens.
+- atom: top.limits.continuity
+  capability: read
+  reason: Interpret the inverse image.

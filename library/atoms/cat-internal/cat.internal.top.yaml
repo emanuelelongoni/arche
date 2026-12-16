@@ -1,0 +1,26 @@
+id: cat.internal.top
+kind: statement
+cluster: cat-internal
+status: draft
+body: |-
+  Let G be a topological space. Prescribe functions m ∶ G × G → G, e ∶ {★} → G
+  and i ∶ G → G. Use the product topology and one-point terminal space. These
+  functions implement an internal group in Top exactly when the three operations
+  form an ordinary group with identity e(★), m is jointly continuous and i is
+  continuous. No separation requirement is imposed.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: top
+references:
+- S.p143-146.top
+- arche.internal.moving.answer
+requires:
+- atom: cat.internal.group
+  capability: read
+  reason: Ask for the same equations among arrows in Top.
+- atom: grp.foundations.group
+  capability: read
+  reason: Use the ordinary group convention (b).
+- atom: top.limits.continuity
+  capability: read
+  reason: Read continuity as a condition on each specified map.

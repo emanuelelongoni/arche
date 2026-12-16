@@ -1,0 +1,22 @@
+id: cat.internal.set
+kind: statement
+cluster: cat-internal
+status: draft
+body: |-
+  In Set take ordered pairs and 1 = {★}. Fix a set G with functions m ∶ G × G →
+  G, e ∶ 1 → G and i ∶ G → G. These form an internal group exactly when xy =
+  m((x,y)), a = e(★) and i are the operations of an ordinary group. Use the
+  convention of a specified identity and inverse operation.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: set
+references:
+- S.p143-146.set
+- arche.internal.paths.answer
+requires:
+- atom: cat.internal.group
+  capability: read
+  reason: Read the five diagram equations.
+- atom: grp.foundations.group
+  capability: read
+  reason: Use only formulation (b), which specifies all three operations.

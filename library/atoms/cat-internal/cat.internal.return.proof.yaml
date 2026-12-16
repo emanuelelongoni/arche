@@ -1,0 +1,40 @@
+id: cat.internal.return.proof
+kind: proof
+cluster: cat-internal
+status: draft
+body: |-
+  Forget the topology of any proposed implementation. The ordinary group laws
+  would hold and thus the two Set multiplication paths would agree. But on
+  ((6,4),1) their values are 1 and 3. No topology changes those functions.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: return.proof
+references:
+- arche.internal.moving.answer
+requires:
+- atom: cat.internal.top.proof
+  capability: apply
+  reason: An implementation in Top gives the ordinary laws for exactly those functions.
+- atom: cat.internal.set.proof
+  capability: apply
+  reason: The ordinary laws force agreement of both paths in Set.
+- atom: cat.internal.automatic.witness
+  capability: apply
+  reason: The outputs on the exhibited integer triple differ.
+proves: cat.internal.return
+steps:
+- id: forget
+  output: Any such implementation would give the ordinary laws.
+- id: sets
+  output: The Set paths would agree.
+  after:
+  - forget
+- id: contradiction
+  output: The same integer triple still gives 1 and 3.
+  after:
+  - sets
+lean:
+  declaration: Arche.InternalGroups.noTopology
+  path: lean/Arche/Lessons/Category/InternalGroups.lean
+  scope: All topologies on the integers, all point and inverse functions and all Top arrows
+    with these functions.

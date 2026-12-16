@@ -1,0 +1,36 @@
+id: cat.internal.paths
+kind: problem
+cluster: cat-internal
+status: draft
+body: |-
+  For integer subtraction, pack 6, 4, 1 in order, first grouping the first two,
+  then the last two. Replace each inner pair by its difference and subtract
+  again.
+
+  In any category with chosen binary products and terminal object, take m ∶ G ×
+  G → G and i ∶ G → G. Write ! ∶ G → 1 for the unique arrow. Starting with (G ×
+  G) × G, write two paths to G that multiply neighbouring entries first. Explain
+  why repacking is reversible and decide from subtraction whether the paths must
+  agree. What arrow supplies a unit? Give all the group equations and show that
+  in Set they recover precisely an associative operation with specified two-
+  sided unit and inverse.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: paths
+references:
+- arche.internal.paths
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Read each path in composition order.
+- atom: cat.products.binary
+  capability: read
+  reason: The two inputs to an operation have one product as source.
+- atom: cat.products.empty
+  capability: read
+  reason: Interpret the symbol !.
+task:
+  hints:
+  - Find the three readings of ((x,y),z) by projection. Can you pair them in a different order
+    of brackets?
+  - Which arrow forgets the input? Which direction would supply a unit?

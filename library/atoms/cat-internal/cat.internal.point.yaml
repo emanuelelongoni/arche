@@ -1,0 +1,16 @@
+id: cat.internal.point
+kind: statement
+cluster: cat-internal
+status: draft
+body: |-
+  For each a in a set X there is exactly one function e ∶ {★} → X with e(★) = a.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: point
+references:
+- S.p143-146.data
+- arche.internal.paths.answer
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Read a function with just one input.

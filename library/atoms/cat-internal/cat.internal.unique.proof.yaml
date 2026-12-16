@@ -1,0 +1,52 @@
+id: cat.internal.unique.proof
+kind: proof
+cluster: cat-internal
+status: draft
+body: |-
+  Use terminality where the codomain is 1. For any x ∶ 1 → G, the composite ! ∘
+  x is the identity by uniqueness of arrows from 1 to 1. Thus (e ∘ !) ∘ x = e.
+
+  For arrows a,b starting at G, the projections of ⟨a,b⟩ ∘ x are a ∘ x and b ∘ x
+  by associativity. Uniqueness gives ⟨a,b⟩ ∘ x = ⟨a ∘ x,b ∘ x⟩. Feed x into the
+  left and right unit laws to obtain m ∘ ⟨e,x⟩ = x and m ∘ ⟨x,e⟩ = x.
+
+  Use f as a right unit at e and e as a left unit at f. Then e = m ∘ ⟨e,f⟩ = f.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: unique.proof
+references:
+- S.p143-146.unique
+- arche.internal.unit.answer
+requires:
+- atom: cat.internal.unique
+  capability: read
+  reason: Use the two unit equations for each candidate.
+- atom: cat.products.empty
+  capability: apply
+  reason: Force the composite 1 → 1 to be the identity.
+- atom: cat.products.binary
+  capability: apply
+  reason: Precompose the pairing and use uniqueness for its two projections.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Reassociate the point composites and cancel identities.
+proves: cat.internal.unique
+steps:
+- id: reset
+  output: Terminality gives ! ∘ x = id, so the composite returns e.
+- id: feed
+  output: Precompose a pairing by checking its projections.
+- id: point
+  output: Both laws hold after feeding in x.
+  after:
+  - reset
+  - feed
+- id: compare
+  output: Use the same pair ⟨e,f⟩ and the two different unit laws.
+  after:
+  - point
+lean:
+  declaration: Arche.InternalGroups.Products.unitUnique
+  path: lean/Arche/Lessons/Category/InternalGroups.lean
+  scope: Any two points satisfying both unit laws for one multiplication in a finite-product
+    category. No associativity of m, inverse or point-separation hypothesis.

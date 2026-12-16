@@ -1,0 +1,17 @@
+id: cat.internal.automatic
+kind: refuted-claim
+cluster: cat-internal
+status: draft
+body: |-
+  Every function m ∶ ℤ × ℤ → ℤ makes the two paths m ∘ A and m ∘ B ∘ α equal on
+  (ℤ × ℤ) × ℤ, where A multiplies the first two entries and B the last two after
+  regrouping by α.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: automatic
+references:
+- arche.internal.paths
+requires:
+- atom: cat.internal.regroup
+  capability: read
+  reason: Keep the order of the three entries fixed while changing brackets.

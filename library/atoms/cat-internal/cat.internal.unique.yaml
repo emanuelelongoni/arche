@@ -1,0 +1,21 @@
+id: cat.internal.unique
+kind: statement
+cluster: cat-internal
+status: draft
+body: |-
+  Fix m ∶ G × G → G in a category with chosen binary products and terminal
+  object 1. For e ∶ 1 → G the two unit laws are m ∘ ⟨id,e ∘ !⟩ = id and m ∘ ⟨e ∘
+  !,id⟩ = id, where ! ∶ G → 1. If e and f both satisfy these laws then e = f.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: unique
+references:
+- S.p143-146.unique
+- arche.internal.unit.answer
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: Read the two pairings into G × G.
+- atom: cat.products.empty
+  capability: read
+  reason: Use the same arrow ! in both composites.

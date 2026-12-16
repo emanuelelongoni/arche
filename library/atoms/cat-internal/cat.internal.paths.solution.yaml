@@ -1,0 +1,65 @@
+id: cat.internal.paths.solution
+kind: solution
+cluster: cat-internal
+status: draft
+body: |-
+  The two differences inside give 2 and 3. The final answers are 1 and 3, so
+  neighbouring first steps can disagree.
+
+  Set L = (G × G) × G, R = G × (G × G). Pair the projections into α = ⟨p ∘ p, ⟨q
+  ∘ p,q⟩⟩ from L to R. Reverse with β = ⟨⟨p,p ∘ q⟩,q ∘ q⟩. The readings of β ∘ α
+  are the pair with readings p ∘ p, q ∘ p and the final q, hence p and q. On α ∘
+  β they are p and the pair with readings p ∘ q, q ∘ q, hence p and q again.
+  Uniqueness forces both identities.
+
+  Demand m ∘ ⟨m ∘ p,q⟩ = m ∘ ⟨p,m ∘ q⟩ ∘ α. Supply e ∶ 1 → G, put c = e ∘ ! and
+  demand m ∘ ⟨id,c⟩ = id = m ∘ ⟨c,id⟩ and m ∘ ⟨id,i⟩ = c = m ∘ ⟨i,id⟩.
+
+  In Set, give e its only possible value for a prescribed unit a, namely e(★) =
+  a. On ((x,y),z) the first paths give (xy)z and x(yz). On x the last paths give
+  xa = x = ax and x i(x) = a = i(x) x. Conversely these cover every possible
+  input, so these laws force the function equalities.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: paths.solution
+references:
+- arche.internal.paths.answer
+requires:
+- atom: cat.internal.automatic.witness
+  capability: apply
+  reason: Test the two subtraction paths on the same triple.
+- atom: cat.internal.regroup.proof
+  capability: apply
+  reason: Check all three coordinates in both directions.
+- atom: cat.internal.group
+  capability: apply
+  reason: Assemble the five parallel paths.
+- atom: cat.internal.point.proof
+  capability: apply
+  reason: Name the prescribed unit.
+- atom: cat.internal.set.proof
+  capability: apply
+  reason: Evaluate all paths and reverse the argument by function equality.
+solves: cat.internal.paths
+steps:
+- id: failure
+  output: Subtraction gives two unequal outputs.
+- id: repack
+  output: The two changes of brackets are inverse by the projection test.
+- id: law
+  output: Ask for equality of the paths after repacking.
+  after:
+  - failure
+  - repack
+- id: unit
+  output: Name the unit and use the constant composite.
+- id: sets
+  output: Evaluation and function equality identify all five laws.
+  after:
+  - law
+  - unit
+lean:
+  declaration: Arche.InternalGroups.paths
+  path: lean/Arche/Lessons/Category/InternalGroups.lean
+  scope: One subtraction obstruction, both regrouping identities, naming a unit uniquely and
+    the five-law Set equivalence.

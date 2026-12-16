@@ -1,0 +1,25 @@
+id: cat.internal.unit
+kind: problem
+cluster: cat-internal
+status: draft
+body: |-
+  With binary products and a terminal object, keep m ∶ G × G → G fixed. Does
+  terminality give uniqueness of the unit directly? Prove uniqueness using only
+  the two unit equations, without assuming that testing on points detects equal
+  arrows.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: unit
+references:
+- arche.internal.unit
+requires:
+- atom: cat.internal.group
+  capability: read
+  reason: Use just the two unit triangles, with neither of the other laws.
+- atom: cat.products.empty
+  capability: read
+  reason: Check which direction of arrow is unique.
+task:
+  hints:
+  - Which end of the arrow is 1?
+  - Try the product of the two proposed units in a fixed order.

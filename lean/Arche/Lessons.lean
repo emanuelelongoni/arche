@@ -17,6 +17,7 @@ import Arche.Lessons.Category.Recursion
 import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.SetQuotients
 import Arche.Lessons.Category.SlipSquare
+import Arche.Lessons.Category.Yoneda
 import Arche.Lessons.Cosets.CentreAndCentralisers
 import Arche.Lessons.Cosets.ClassSize
 import Arche.Lessons.Cosets.Conjugation

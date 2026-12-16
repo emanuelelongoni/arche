@@ -1,7 +1,9 @@
 """Visit a reading through Smith or through a new proof and keep their scopes separate."""
 import json
 
-from conftest import run_tool
+import yaml
+
+from conftest import REPO, run_tool
 
 
 def read(key):
@@ -63,3 +65,40 @@ def test_find_each_proof_import_and_the_four_solutions_with_survey_still_open():
             assert any(row["parts"].get(task, {}).get("solutions") ==
                        [f"cat.forget.{task}.solution"] for row in maps)
         assert data["release"]["completed"] == 0
+
+
+def atom(key):
+    (path,) = (REPO / "library/atoms").glob(f"*/{key}.yaml")
+    return yaml.safe_load(path.read_text())
+
+
+def needs(part):
+    record = atom("cat.forget." + part)
+    return {edge["atom"]: edge["capability"] for edge in record["requires"]}
+
+
+def test_the_two_hom_set_tests_use_injectivity_and_surjectivity_at_fixed_ends():
+    assert needs("tests")["cat.cancel.functions"] == "read"
+    for part in ("faithful", "full"):
+        assert needs(part)["cat.forget.tests"] == "read"
+    assert "cat.forget.tests" not in needs("switch")
+
+
+def test_bijectivity_supplies_preimages_at_each_consumer_without_later_algebra():
+    definition = "cat.quotients.bijection"
+    for part in ("ticket", "clock", "transport", "ticket.solution"):
+        requirements = needs(part)
+        assert requirements[definition] == ("apply" if part == "ticket.solution" else "read")
+        assert "grp.homs.kinds-of-homomorphism" not in requirements
+    hint = atom("cat.forget.ticket")["task"]["hints"][0]
+    assert definition in hint["requires"]
+    assert "grp.homs.kinds-of-homomorphism" not in hint["requires"]
+
+    pending = {definition, "cat.cancel.functions"}
+    seen = set()
+    while pending:
+        key = pending.pop()
+        seen.add(key)
+        record = atom(key)
+        assert record["kind"] == "definition", key
+        pending.update(edge["atom"] for edge in record["requires"] if edge["atom"] not in seen)

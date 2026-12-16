@@ -17,14 +17,14 @@ requires:
 - atom: cat.forget.reflects
   capability: read
   reason: Specify the implication to check.
-- atom: grp.homs.kinds-of-homomorphism
+- atom: cat.quotients.bijection
   capability: read
   reason: Read bijective as one preimage per target element.
 task:
   hints:
   - ask: Write down the two inverse equations.
     requires:
-    - grp.homs.kinds-of-homomorphism
+    - cat.quotients.bijection
     - cat.products.arrows
   - ask: Inside the return function, write each factor as an image.
     requires:

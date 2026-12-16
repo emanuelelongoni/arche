@@ -24,7 +24,7 @@ def test_separate_the_projected_relation_from_the_generated_one():
 
 
 def coverage(unit):
-    result = run_tool("work.py", "coverage", "--edition", "S", "--unit", unit)
+    result = run_tool("work.py", "coverage", "--edition", "S", "--passage", unit, "--unit", unit)
     assert result.returncode == 0, result.stderr + result.stdout
     return json.loads(result.stdout)
 
@@ -53,6 +53,9 @@ def test_keep_the_six_proofs_at_their_consuming_passages():
         ("S.p161-163", {"coequaliser": "coequaliser", "descent": "descends"}),
     ]:
         checks = coverage(unit)["formal"]["checks"]
+        assert {k for k in checks if k.startswith("cat.forks.")} == {
+            f"cat.forks.{name}.proof" for name in names
+        }
         for name, declaration in names.items():
             entry = checks["cat.forks." + name + ".proof"]
             assert entry["status"] == "scope-limited"

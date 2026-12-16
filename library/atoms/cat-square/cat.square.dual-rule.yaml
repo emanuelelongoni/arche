@@ -1,0 +1,18 @@
+id: cat.square.dual-rule
+kind: definition
+cluster: cat-square
+status: draft
+body: |-
+  For the arrow formulas used here, dualise by interchanging sources and
+  targets and reversing the order of every composite. Keep the identity
+  at the same object and keep the quantifiers. We check the resulting
+  assertion directly.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: dual-rule
+references:
+- S.p079-082.dual
+requires:
+- atom: cat.square.opposite
+  capability: read
+  reason: Translate the identity and composition in the new order.

@@ -1,0 +1,21 @@
+id: cat.square.slice
+kind: definition
+cluster: cat-square
+status: draft
+body: |-
+  In C/X the objects are arrows f : A → X. A morphism f → g, where g : B
+  → X, contains the whole triangle (f, j, g) with j : A → B and g ∘ j =
+  f. The shorthand j : f → g retains the endpoints. Smith initially
+  proposes recording j alone and revises this in §7.3(c). Use the usual
+  slice category, with matching triangles composed via their connecting
+  arrows.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: slice
+references:
+- S.p079-082.attempt
+- S.p079-082.slice
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Check both paths from A to X.

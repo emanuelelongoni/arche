@@ -1,0 +1,27 @@
+id: cat.square.paths
+kind: definition
+cluster: cat-square
+status: draft
+body: |-
+  A diagram draws objects as vertices and arrows as directed edges. A
+  path gives a composite by matching ends. Read g ∘ f as f followed by
+  g. For a square with the two edges out of one corner leading in two
+  steps to the opposite corner, ask whether these two composites are
+  equal.
+
+  Smith’s first convention compares all paths between fixed vertices.
+  His revision compares a pair only when at least one path has more than
+  one edge. Our two routes have two edges apiece. Repeating an object
+  label need not introduce a new object.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: paths
+references:
+- S.p071-074.picture
+- S.p071-074.edges
+- S.p071-074.paths
+- S.p071-074.revised
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Follow an arrow from its source to its target before composing.

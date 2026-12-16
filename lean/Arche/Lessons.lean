@@ -8,6 +8,7 @@ import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.PairCodes
 import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.SetQuotients
+import Arche.Lessons.Category.SlipSquare
 import Arche.Lessons.Cosets.CentreAndCentralisers
 import Arche.Lessons.Cosets.ClassSize
 import Arche.Lessons.Cosets.Conjugation

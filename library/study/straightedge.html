@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How far can a compass reach? · Archē</title>
+<title>How far can a compass reach? · Archē</title><script defer src="reader.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:auto;max-width:40em;padding:1.2em;color:#202b31;background:#fffdf7;
@@ -58,11 +58,11 @@ Mark intersections of two distinct figures. Either crossing is yours to
 choose. Repeat as often as you like, but finish in finitely many moves.</p>
 <label for="orders">Your promise, and a reason you could defend</label>
 <textarea id="orders" rows="4"></textarea>
-<details><summary>Orders hint 1 · What is being doubled?</summary>
+<details><summary>Orders hint 1 · What is being doubled?</summary><div>
 <p>Write s² = 2 for the square and t³ = 2 for the cube. Both answers
 are real lengths. If you have marked 2 on the number line, can a
-circle turn that horizontal distance into the right height for the tile?</p></details>
-<details><summary>Orders hint 2 · Keep a list of numbers</summary>
+circle turn that horizontal distance into the right height for the tile?</p></div></details>
+<details><summary>Orders hint 2 · Keep a list of numbers</summary><div>
 <p>Let F be a subfield of ℝ containing the coordinates used so far.
 Try substituting y = mx + r in a circle equation. How much larger a field
 would you need for both crossings? Think about what happens to field
@@ -70,8 +70,8 @@ degrees as you repeat.</p>
 <p>New to [E : F], the dimension of E as a vector space over F?
 Try <a href="tower-basis.html#relay" target="_blank" rel="noopener">the relay</a>
 for the divisibility step. Here the base field will be ℚ. Return to the
-question of what can enter the list.</p></details>
-<details class="answer"><summary>Compare the two orders</summary>
+question of what can enter the list.</p></div></details>
+<details class="answer"><summary>Compare the two orders</summary><div>
 <h3>A mark for the tiler</h3>
 <p>Make a circle do the squaring. If the ends of its horizontal
 diameter are −2 and 1, its centre is −½. At the vertical axis its
@@ -149,7 +149,7 @@ containing z suffices, as <a href="#build">the workshop</a> proves.
 A degree alone supplies no such sequence. Test that gap on
 <a href="#return">a new order</a>.</p>
 <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Straightedge.lean">Orders certificate</a>
-</details>
+</div></details>
 <a href="#orders">Resume the two orders</a>
 </section>
 <section id="ink" tabindex="-1">
@@ -165,15 +165,15 @@ coordinates of their intersection lie in F.</li>
 </ol>
 <label for="scratch">Which divisions can you justify?</label>
 <textarea id="scratch" rows="3"></textarea>
-<details><summary>Ink hint 1 · Keep the vertical line</summary>
+<details><summary>Ink hint 1 · Keep the vertical line</summary><div>
 <p>Try a line equation without picking a slope. For a circle,
 which is easier to write down from the points, its radius or the square
-of its radius?</p></details>
-<details><summary>Ink hint 2 · Two cancellations</summary>
+of its radius?</p></div></details>
+<details><summary>Ink hint 2 · Two cancellations</summary><div>
 <p>For the last part write ax + by + c = 0 and ex + fy + g = 0.
 Multiply the first by f and the second by b. Now eliminate x instead.
-What does the common denominator detect?</p></details>
-<details class="answer"><summary>Compare the three calculations</summary>
+What does the common denominator detect?</p></div></details>
+<details class="answer"><summary>Compare the three calculations</summary><div>
 <p>Our aim is to stay inside the field using only arithmetic. Write
 A = (u,v), B = (s,t). We need A and B distinct for the join.
 One point alone would leave the line unspecified.</p>
@@ -194,7 +194,7 @@ division by D is allowed.</p>
 <p>Try your calculation on a vertical first line. If you had to assume
 b ≠ 0, where could you have waited before dividing?</p>
 <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Straightedge.lean">Ink certificate</a>
-</details>
+</div></details>
 <a href="#double">Back to the two orders</a>
 </section>
 <section id="build" tabindex="-1">
@@ -212,15 +212,15 @@ of a nonnegative input. Use them to justify every step of the certificate.
 Explain where multiplication enters.</p>
 <label for="desk">Which operation do you want to build first?</label>
 <textarea id="desk" rows="4"></textarea>
-<details><summary>Workshop hint 1 · Make a vertical</summary>
+<details><summary>Workshop hint 1 · Make a vertical</summary><div>
 <p>Two distinct marks on the horizontal axis can serve as centres.
 Draw a circle at each through the other. Where is the line through
-the crossings? Which two verticals would be useful for division?</p></details>
-<details><summary>Workshop hint 2 · Force the quotient</summary>
+the crossings? Which two verticals would be useful for division?</p></div></details>
+<details><summary>Workshop hint 2 · Force the quotient</summary><div>
 <p>Take s ≠ 0 on the horizontal axis and u on the vertical.
 Where does their joining line cut x = 1? For the square root
-of r try putting −r and 1 at opposite ends of a diameter.</p></details>
-<details class="answer"><summary>Build the instructions</summary>
+of r try putting −r and 1 at opposite ends of a diameter.</p></div></details>
+<details class="answer"><summary>Build the instructions</summary><div>
 <p>Let a mark for u mean (u,0). We will make the marked numbers
 into a field and then spend one square root on each new element.</p>
 <p><strong>Subtract.</strong> Join the initial points for the horizontal
@@ -262,7 +262,7 @@ from ℚ now reaches z, even if the last field contains much more than z.</p>
 <p>You can stop here. To test what the list of fields contributed,
 try <a href="#return">a new order</a> supplied with just one degree.</p>
 <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Straightedge.lean">Workshop certificate</a>
-</details>
+</div></details>
 <a href="#double">Back to the two orders</a>
 </section>
 <section id="return" tabindex="-1">
@@ -282,15 +282,15 @@ some finite tower from ℚ of successive degree-two real extensions.
 In particular its degree must divide a power of two.</p>
 <label for="ticket">Your verdict, with a reason for each implication</label>
 <textarea id="ticket" rows="4"></textarea>
-<details><summary>New hint 1 · Where could it enter?</summary>
+<details><summary>New hint 1 · Where could it enter?</summary><div>
 <p>Use continuity for existence. Can you apply Eisenstein at 2 to this nonconstant polynomial?
 If a tower works, look at its first field containing a chosen root z.
-What degree does z have over the preceding field F?</p></details>
-<details><summary>New hint 2 · Keep just two terms</summary>
+What degree does z have over the preceding field F?</p></div></details>
+<details><summary>New hint 2 · Keep just two terms</summary><div>
 <p>Write z² = −bz − c with b,c in F. Reduce f(z) to Az + B.
 If A is nonzero, where was z already? What can you eliminate
-from the two resulting equations?</p></details>
-<details class="answer"><summary>Check the new order</summary>
+from the two resulting equations?</p></div></details>
+<details class="answer"><summary>Check the new order</summary><div>
 <p>Look for a number in an <em>earlier</em> field whose degree
 would already have made the drawing impossible.</p>
 <p><strong>Check the offer.</strong> The polynomial is continuous,
@@ -329,7 +329,7 @@ so the required edge is ∛2. There the forbidden degree was on the
 order itself. Here it emerged from a hypothetical drawing.</p>
 <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Straightedge.lean">New order certificate</a>
 · <a target="_blank" rel="noopener" href="../evidence/straightedge.md">Proof guide</a>
-</details>
+</div></details>
 <a href="#double">Return to the box maker</a>
 </section>
 </main>

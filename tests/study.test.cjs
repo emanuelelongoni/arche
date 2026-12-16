@@ -129,11 +129,14 @@ test('closing a worked answer immediately hides it from Find across study routes
   for (const [route, button, term] of [
     ['orbit-stabiliser', /show solution/i, 'injective'],
     ['pair-codes', /check the wiring/i, 'North and East both give'],
+    ['indets', /compare the pairs with the triple/i, 'undo a substitution'],
+    ['straightedge', /compare the two orders/i, 'the tiler'],
     ['finite-towers', /worked solution/i, 'cofinality for divisibility'],
     ['two-point-action', /worked solution/i, 'permutation'],
     ['unique-left-identity', /independent solution/i, 'd = b − be'],
   ]) {
     await page.goto(new URL(route + '.html', entry).href)
+    assert.equal(await page.evaluate(text => window.find(text), term), false, route)
     const toggle = page.getByText(button)
     await toggle.press('Enter')
     await page.getByText(term).first().waitFor()

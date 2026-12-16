@@ -416,6 +416,7 @@ lake env lean ../tests/unique_left_identity.lean
 lake env lean ../tests/topology.lean
 lake env lean ../tests/attachment.lean
 lake env lean ../tests/countable_base.lean
+lake env lean ../tests/separation.lean
 lake env lean ../tests/witt.lean
 lake env lean ../tests/witt_conventions.lean
 ```

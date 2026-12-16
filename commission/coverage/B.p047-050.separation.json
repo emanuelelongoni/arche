@@ -1,0 +1,131 @@
+{
+  "guide": "library/evidence/separation.md",
+  "imports": {
+    "top.sep.closed.proof": {
+      "revision": "c47695b0fee377926bd4583dfdc3ae3f01ed1f21",
+      "test": "tests/separation.lean",
+      "result": "passed",
+      "declaration": "Arche.Separation.closedCompact",
+      "sha256": "3b6ddf5ab362b02c00ef5376f56518990e279a2ac907073faf001f4f758b0694",
+      "evidence": "library/evidence/separation.md",
+      "scope": "Uses pointCompact and the open neighbourhood test on Kᶜ. No pre-existing compact-closed implication."
+    },
+    "top.sep.compact.proof": {
+      "revision": "c47695b0fee377926bd4583dfdc3ae3f01ed1f21",
+      "test": "tests/separation.lean",
+      "result": "passed",
+      "declaration": "Arche.Separation.pointCompact",
+      "sha256": "58b2eb4054c23c863325fd01faf381d32968de08fcc1c32ce0b7d84c177ca044",
+      "evidence": "library/evidence/separation.md",
+      "scope": "Arbitrary Hausdorff X, K possibly empty. Uses cutDown and combine with fixed region {x}. The empty operations are tested by noRows."
+    },
+    "top.sep.finite.proof": {
+      "revision": "c47695b0fee377926bd4583dfdc3ae3f01ed1f21",
+      "test": "tests/separation.lean",
+      "result": "passed",
+      "declaration": "Arche.Separation.finiteRescue",
+      "sha256": "464e769fa6c6b78b9232e0bdf355045a88fae2349f3191e046725d8acb3543ab",
+      "evidence": "library/evidence/separation.md",
+      "scope": "Every finite type with BothWays, using keep for the explicit singleton opens."
+    },
+    "top.sep.forget.proof": {
+      "revision": "c47695b0fee377926bd4583dfdc3ae3f01ed1f21",
+      "test": "tests/separation.lean",
+      "result": "passed",
+      "declaration": "Arche.Separation.forget",
+      "sha256": "77bca51c9da1ffefc6d941c5089d96ea234ae4c1bcc50793456a5f48188b672b",
+      "evidence": "library/evidence/separation.md",
+      "scope": "Choose the first disjunct in OneWay."
+    },
+    "top.sep.normal.proof": {
+      "revision": "c47695b0fee377926bd4583dfdc3ae3f01ed1f21",
+      "test": "tests/separation.lean",
+      "result": "passed",
+      "declaration": "Arche.Separation.regionCriterion",
+      "sha256": "5b3e436358f4285da859f7e97c9d3f55b252c8ca1336d075ef872f269d3addc9",
+      "evidence": "library/evidence/separation.md",
+      "scope": "The equivalence holds at any fixed A. Restrict it to closed A for normality."
+    },
+    "top.sep.point.proof": {
+      "revision": "c47695b0fee377926bd4583dfdc3ae3f01ed1f21",
+      "test": "tests/separation.lean",
+      "result": "passed",
+      "declaration": "Arche.Separation.pointCriterion",
+      "sha256": "20e469dcb4bf37fe6e0d2d2b7e38dda12418dcfd27d5d84eef689aa0f8be6aba",
+      "evidence": "library/evidence/separation.md",
+      "scope": "The equivalence at each x with actual open sets, via regionCriterion for {x}. No T₁ premise."
+    },
+    "top.sep.points.proof": {
+      "revision": "c47695b0fee377926bd4583dfdc3ae3f01ed1f21",
+      "test": "tests/separation.lean",
+      "result": "passed",
+      "declaration": "Arche.Separation.regularToT2",
+      "sha256": "67b26ca06b18964ee6b470f91891f8fd1f9e391cf37592eb751cc82a2405f875",
+      "evidence": "library/evidence/separation.md",
+      "scope": "Use the closed singleton as the second region."
+    },
+    "top.sep.reduce.proof": {
+      "revision": "c47695b0fee377926bd4583dfdc3ae3f01ed1f21",
+      "test": "tests/separation.lean",
+      "result": "passed",
+      "declaration": "Arche.Separation.normalToRegular",
+      "sha256": "53160f1d5a8f379a38d7d8827f44eb416393457ba1398e33d85e853d16497fa1",
+      "evidence": "library/evidence/separation.md",
+      "scope": "Use the closed singleton as the first region."
+    },
+    "top.sep.sensor-regular.proof": {
+      "revision": "c47695b0fee377926bd4583dfdc3ae3f01ed1f21",
+      "test": "tests/separation.lean",
+      "result": "passed",
+      "declaration": "Arche.Separation.sensorProtection",
+      "sha256": "f64d292c09965c691e59c776df9ed553c855707327d65e30e89042a4062cce4f",
+      "evidence": "library/evidence/separation.md",
+      "scope": "Use sensor then pay at {x}."
+    },
+    "top.sep.sensor.proof": {
+      "revision": "c47695b0fee377926bd4583dfdc3ae3f01ed1f21",
+      "test": "tests/separation.lean",
+      "result": "passed",
+      "declaration": "Arche.Separation.sensor",
+      "sha256": "cbc2d029bdba2eb7cae1bc76f481b25e238b626f84c1a0e21e16574dfce99083",
+      "evidence": "library/evidence/separation.md",
+      "scope": "Exact open-budget version of top.family.shrink. Weak local compactness and Hausdorffness, producing an open V and its actual compact closure."
+    },
+    "top.sep.silence.proof": {
+      "revision": "c47695b0fee377926bd4583dfdc3ae3f01ed1f21",
+      "test": "tests/separation.lean",
+      "result": "passed",
+      "declaration": "Arche.Separation.silence",
+      "sha256": "17fc439e1ca6c452bf0ac021a3cbc7e0870b4828bf0257a3644c5093a36ba0a5",
+      "evidence": "library/evidence/separation.md",
+      "scope": "Every T₂ space passes BothWays, with distinctness required throughout."
+    },
+    "top.sep.singletons.proof": {
+      "revision": "c47695b0fee377926bd4583dfdc3ae3f01ed1f21",
+      "test": "tests/separation.lean",
+      "result": "passed",
+      "declaration": "Arche.Separation.closedPoint",
+      "sha256": "6e41344dcef9937273671cc2ed05be3e14a46a801f83156a87627da1db773a07",
+      "evidence": "library/evidence/separation.md",
+      "scope": "BothWays implies closedness of each singleton by testing its complement."
+    },
+    "top.sep.teams.proof": {
+      "revision": "c47695b0fee377926bd4583dfdc3ae3f01ed1f21",
+      "test": "tests/separation.lean",
+      "result": "passed",
+      "declaration": "Arche.Separation.twoTeams",
+      "sha256": "1500930d3489ef9f2c02628486c7f05222d795dc5c0d6ca556555074c233331d",
+      "evidence": "library/evidence/separation.md",
+      "scope": "Both compact sets may be empty. Choose the pairs by pointCompact and reuse cutDown."
+    },
+    "top.sep.zones-result.proof": {
+      "revision": "c47695b0fee377926bd4583dfdc3ae3f01ed1f21",
+      "test": "tests/separation.lean",
+      "result": "passed",
+      "declaration": "Arche.Separation.zones",
+      "sha256": "c9ae7054e8d2a24f07dbc74e42542fc3af8c9e34add97743e301b395a735a102",
+      "evidence": "library/evidence/separation.md",
+      "scope": "Each closed A satisfies Protect and Shrink with only ambient compactness and T₂."
+    }
+  }
+}

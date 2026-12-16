@@ -2,6 +2,7 @@
 from collections import Counter
 import hashlib
 import json
+import re
 
 import yaml
 
@@ -46,11 +47,32 @@ def atom_path(atom):
     return f"library/atoms/{atom['cluster']}/{atom['id']}.yaml"
 
 
+def proof_statement(atom, atoms):
+    """Resolve the target for hashing only. Its owning map keeps all counts."""
+    key = atom.get("proves")
+    if atom.get("kind") != "proof" or not key:
+        return None
+    target = atoms.get(key)
+    if target is None:
+        # A proof can supply a result quoted in a different passage. Look up
+        # only the exact live ID, never a source marker or alias.
+        if not re.fullmatch(r"[a-zA-Z0-9._-]+", key):
+            return None
+        paths = list((LIB / "atoms").glob(f"*/{key}.yaml"))
+        if len(paths) != 1:
+            return None
+        target = yaml.safe_load(paths[0].read_text())
+        if (not isinstance(target, dict) or target.get("id") != key
+                or target.get("cluster") != paths[0].parent.name):
+            return None
+    return target if target.get("kind") == "statement" else None
+
+
 def proof_imports(notes, atoms, formal):
     for key, check in notes.get("imports", {}).items():
         atom = atoms.get(key, {})
         lean = atom.get("lean", {})
-        target = atoms.get(atom.get("proves"))
+        target = proof_statement(atom, atoms)
         state = "stale"
         if target and lean.get("declaration") == check["declaration"]:
             files = [atom_path(atom), atom_path(target)]

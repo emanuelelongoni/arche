@@ -1,0 +1,32 @@
+id: x.fld.tower.relay.solution
+kind: solution
+cluster: tower-basis
+status: draft
+body: |-
+  Test the number of whole rows first. With K intermediate we
+  would need [K : F] to divide [E : F] by the product count.
+  Here 3 does not divide 8, ruling K out. K has 2³ = 8 elements
+  and E has 2⁸ = 256. Comparing the sizes alone misses this failure.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: relay.solution
+references:
+- arche.tower.relay.answer
+requires:
+- atom: fld.tower.obstruction.proof
+  capability: apply
+  reason: Require a whole number of rows before testing 3 against 8.
+- atom: fld.tower.count
+  capability: compute
+  reason: Raise the size of the base to the two degrees.
+solves: x.fld.tower.relay
+relations:
+- relation: illuminates
+  target: fld.finite.eight
+  reason: This forbids the cubic stage inside the degree-eight stage. The union needs a separate
+    argument at every stage.
+lean:
+  path: lean/Arche/Lessons/TowerBasis.lean
+  declaration: Arche.TowerBasis.relay
+  scope: Two specified extensions of degrees three and eight over a field of size two. Both sizes,
+    strict inequality and failure of inclusion.

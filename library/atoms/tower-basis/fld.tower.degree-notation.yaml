@@ -1,0 +1,24 @@
+id: fld.tower.degree-notation
+kind: definition
+cluster: tower-basis
+status: draft
+body: |-
+  Scale an element of E by an element of F using multiplication in E.
+  A basis for E over F is a basis with these scalars. In finite dimension
+  write [E : F] for the number of its positions.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: degree-notation
+references:
+- F.p017-020.tower
+- F.p017-020.bases
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Use the inclusion to multiply in the larger field.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read the larger field as a vector space.
+- atom: lin.coords.basis
+  capability: read
+  reason: Interpret an indexed basis and its two tests.

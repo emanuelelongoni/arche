@@ -1,0 +1,42 @@
+id: fld.tower.quadratic.proof
+kind: proof
+cluster: tower-basis
+status: draft
+body: |-
+  Trap the minimal degree between two bounds.
+
+  **Above.** Put r = z² in ℚ. The monic polynomial X² − r
+  vanishes at z. Its degree is two, so the minimal polynomial
+  has degree at most two.
+
+  **Below.** Since z is not rational, its minimal polynomial
+  has degree at least two. The bounds agree. The simple extension
+  theorem now gives finite degree two.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: quadratic.proof
+references:
+- arche.tower.proposal.answer
+requires:
+- atom: fld.tower.polynomial
+  capability: apply
+  reason: Use divisibility for the upper bound and non-rationality for the lower bound.
+- atom: fld.tower.simple
+  capability: apply
+  reason: Transfer the polynomial degree to the generated extension.
+proves: fld.tower.quadratic
+steps:
+- id: root
+  output: The element is a root of a monic quadratic.
+- id: bounds
+  output: The minimal polynomial has degree two.
+  after:
+  - root
+- id: transfer
+  output: The generated field has degree two.
+  after:
+  - bounds
+lean:
+  path: lean/Arche/Lessons/TowerBasis.lean
+  declaration: Arche.TowerBasis.quadratic
+  scope: Any z in ℂ outside the image of ℚ with square equal to a specified rational.

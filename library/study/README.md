@@ -9,6 +9,13 @@ Test [IX.9.9](column-lift.html#deadline) separately. All three questions
 work offline with or without scripts. Close a detour tab
 to resume your notes. The [proof guide](../evidence/column-lift.md) contains answers.
 
+[Which needle moved?](dial.html) follows a visible turn through a gear.
+Start with [the film](dial.html#lap) or [a repair](dial.html#repair).
+The repair gives away part of the film puzzle. Both questions work
+offline without scripts. Close the detour or proof tab to return to
+the notes in your open tab. The [proof guide](../evidence/dial.md)
+includes answers.
+
 [Can a blank change the order?](interchange.html) ties
 [Exercise 6.4](interchange.html#loops) in Bradley, Bryson and Terilla
 to [two tiles](interchange.html#tiles) and [two switches on three lights](interchange.html#switches).

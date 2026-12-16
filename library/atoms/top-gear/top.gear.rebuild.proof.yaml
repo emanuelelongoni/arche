@@ -1,0 +1,63 @@
+id: top.gear.rebuild.proof
+kind: proof
+cluster: top-gear
+status: draft
+body: Allow real positions with the same periods H = 3ℤ. Translate by j on ℝ/3ℤ, then rescale from
+  period three to one. This homeomorphism agrees at each integer k with the partner of k + H. Tripling
+  gives [j + s] = [s] everywhere. Setting s = k + t yields [(j + k + t)/3], the one-turn lift starting
+  at e(j + k), with endpoint e(j + k + 1).
+source:
+  path: library/study/dial.html
+  first: 193
+  last: 206
+references: []
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: top.gear.log
+  capability: read
+  reason: Read the marked ring of teeth and count signed steps in the old orientation.
+- atom: top.limits.quoted-quotient
+  capability: read
+  reason: Use the quotient topology on classes modulo the given period.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with continuous paths on the unit interval and loop classes relative to both endpoints,
+    right factor first.
+- atom: grp.pointed.pointing
+  capability: read
+  reason: Read the mark condition at the identity coset as well as equivariance.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: Read only the action by left translation, in additive notation.
+- atom: top.gear.marked.proof
+  capability: apply
+  reason: Extend the matched integer names k + H ↦ e(j + k) to real positions.
+- atom: top.gear.rescale
+  capability: apply
+  reason: Translate on the long circle, then use the rescaling homeomorphism with periods three and
+    one.
+- atom: top.gear.follow.proof
+  capability: apply
+  reason: Evaluate the continuous lift of the n-turn film at both endpoints.
+- atom: top.gear.lifting
+  capability: apply
+  reason: Transport the covering p along the homeomorphism from the long circle.
+proves: top.gear.rebuild
+steps:
+- id: extend
+  output: Translate and rescale to give F.
+- id: project
+  output: Check integers and every real s.
+  after:
+  - extend
+- id: trace
+  output: Between ticks recover exactly the earlier lift.
+  after:
+  - project
+lean:
+  declaration: Arche.Gear.reconstruction
+  path: lean/Arche/Lessons/Gear.lean
+  scope: draw composes the two homeomorphisms. drawing gives the representative formula. rebuild checks
+    the covering, projection and integer restriction. strip checks all times and the endpoint.

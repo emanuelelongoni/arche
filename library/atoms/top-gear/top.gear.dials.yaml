@@ -1,0 +1,24 @@
+id: top.gear.dials
+kind: object
+cluster: top-gear
+status: draft
+body: Use C = ℝ/ℤ in turns, positive anticlockwise from the top. Read [r] as the class of r. The hidden
+  dial projects to the visible one by p([r]) = [3r]. A fibre consists of all hidden positions giving
+  a specified reading.
+source:
+  path: library/study/dial.html
+  first: 32
+  last: 43
+references: []
+requires:
+- atom: top.limits.quoted-quotient
+  capability: read
+  reason: Use the quotient topology on classes modulo the given period.
+- atom: grp.cosets.eg-residues-and-circle
+  capability: read
+  reason: Identify positions of the real line differing by an integer, using only the ℝ/ℤ convention.
+lean:
+  declaration: Arche.Gear.triple
+  path: lean/Arche/Lessons/Gear.lean
+  scope: The integer scalar action on AddCircle 1 gives this formula for every representative. See
+    readings for equality.

@@ -1,0 +1,27 @@
+id: top.gear.rescale
+kind: statement
+cluster: top-gear
+status: draft
+body: For positive periods a and b, [s] modulo a ↦ [sb/a] modulo b is a homeomorphism, meaning a continuous
+  bijection with continuous inverse. Translation on a circle is also a homeomorphism, inverted by
+  the opposite translation.
+source:
+  path: library/study/dial.html
+  first: 160
+  last: 163
+references: []
+requires:
+- atom: top.limits.quoted-quotient
+  capability: read
+  reason: Use the quotient topology on classes modulo the given period.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets, inverse images and continuity of maps.
+annotations:
+  quoted:
+  - Mathlib AddCircle.homeomorphAddCircle and Homeomorph.addLeft. Translation on the source circle
+    occurs at the start of the construction at lines 197–198.
+lean:
+  declaration: Arche.Gear.rescale
+  path: lean/Arche/Lessons/Gear.lean
+  scope: Both homeomorphisms, with the rescaling formula at all real inputs and both translation directions.

@@ -31,10 +31,22 @@ def test_the_printed_projection_and_the_new_line_argument_have_separate_origins(
     assert line["occurrences"]["arche.rail.compare"]["role"] == "independent-solution"
     assert "pdf" not in line["occurrences"]["arche.rail.compare"]
     assert needs("lin.rail.closest.proof")["lin.rail.pythagoras"] == "apply"
-    assert "lin.rail.pythagoras" not in needs("x.lin.rail.line")
     assert "lin.rail.closest" not in needs("x.lin.rail.line")
     assert "lin.turn.fields" not in needs("x.lin.rail.hook")
     assert "lin.coords.basis" not in needs("x.lin.rail.line")
+
+
+def test_return_reads_projection_and_orthogonality_after_the_unaided_task():
+    assert needs("lin.rail.return")["lin.rail.projection"] == "read"
+    assert needs("lin.rail.projection")["lin.rail.right"] == "read"
+    for part in ("hook", "meter", "line"):
+        assert "lin.rail.projection" not in needs(f"x.lin.rail.{part}")
+
+
+def test_pythagoras_enters_at_the_line_solution():
+    assert needs("x.lin.rail.line.solution")["lin.rail.pythagoras"] == "apply"
+    for part in ("hook", "meter", "line"):
+        assert "lin.rail.pythagoras" not in needs(f"x.lin.rail.{part}")
 
 
 def test_614_asks_about_given_projections_not_only_lines():

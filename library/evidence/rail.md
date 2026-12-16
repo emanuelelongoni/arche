@@ -184,3 +184,16 @@ scripts, retention of notes and local evidence links.
 
 Independent mathematical, source and teaching review of this revision
 and owner acceptance remain open. No learner outcomes have been measured.
+
+## Prerequisites after review of `124271b8`
+
+The [return statement](../atoms/rail/lin.rail.return.yaml) now requires
+the definition of projection, which in turn supplies orthogonality.
+The [line solution](../atoms/rail/x.lin.rail.line.solution.yaml) now
+requires applying Pythagoras when adding the squared gap. The unaided
+hook, line and meter problems still require neither result.
+
+Only the return proof’s fingerprint changed because it includes its
+target record. The statement text, proof, Lean module, public import
+and pins match the run at `5875fe25`. The updated fingerprint retains
+that build revision. No fresh Lean run or independent verdict is claimed.

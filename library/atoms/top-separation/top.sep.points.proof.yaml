@@ -1,0 +1,28 @@
+id: top.sep.points.proof
+kind: proof
+cluster: top-separation
+status: draft
+body: For x distinct from y take the forbidden closed set {y} and use regularity.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: points.proof
+references:
+- arche.sep.shrink.answer
+requires:
+- atom: top.sep.singletons
+  capability: apply
+  reason: At substitute make the forbidden set closed.
+- atom: top.sep.regions
+  capability: apply
+  reason: Apply regularity at x.
+- atom: top.sep.pairs
+  capability: apply
+  reason: Read the resulting disjoint opens as the T₂ test.
+proves: top.sep.points
+steps:
+- id: substitute
+  output: Separate two distinct points.
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.regularToT2
+  scope: Use the closed singleton as the second region.

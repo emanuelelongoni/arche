@@ -1,0 +1,21 @@
+id: x.top.sep.zones
+kind: problem
+cluster: top-separation
+status: draft
+body: In a Hausdorff space separate disjoint compact teams K,L by opens. When X itself is
+  compact, deduce normality and the shrinking rule for closed sets.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: zones
+references:
+- arche.sep.zones
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: Read compactness of the teams and later of X.
+- atom: top.sep.regions
+  capability: read
+  reason: Read the final two demands.
+- atom: top.sep.cut
+  capability: read
+  reason: Use compactness of closed sets in a compact space.

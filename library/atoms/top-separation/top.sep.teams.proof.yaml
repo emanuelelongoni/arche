@@ -1,0 +1,38 @@
+id: top.sep.teams.proof
+kind: proof
+cluster: top-separation
+status: draft
+body: For each y in L separate y and K. Swap sides to keep K on the left. Retain finitely
+  many rows covering L. Intersect their left opens and unite their right opens. All of K
+  survives, and any reading in the union fails the matching test in the intersection.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: teams.proof
+references:
+- arche.sep.zones.answer
+requires:
+- atom: top.sep.compact
+  capability: apply
+  reason: At pair invoke separation since y ∉ K.
+- atom: top.family.compact
+  capability: apply
+  reason: At select use compactness of L on the right opens.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At combine the same finite labels give opens on both sides.
+proves: top.sep.teams
+steps:
+- id: pair
+  output: Swap the opens for y and K.
+- id: select
+  output: Cut down using compactness of L.
+  after:
+  - pair
+- id: combine
+  output: Intersect about K and unite about L, checking the same index.
+  after:
+  - select
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.twoTeams
+  scope: Both compact sets may be empty. Choose the pairs by pointCompact and reuse cutDown.

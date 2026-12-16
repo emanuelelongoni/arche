@@ -1,0 +1,17 @@
+id: top.sep.closed
+kind: statement
+cluster: top-separation
+status: draft
+body: Every compact subset of a Hausdorff space is closed.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: closed
+references:
+- B.p047-050.closed
+requires:
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read the conclusion on K as openness of its complement.
+- atom: top.family.compact
+  capability: read
+  reason: Read compactness and separation in the same ambient space.

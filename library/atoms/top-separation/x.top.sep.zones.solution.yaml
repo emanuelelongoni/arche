@@ -1,0 +1,24 @@
+id: x.top.sep.zones.solution
+kind: solution
+cluster: top-separation
+status: draft
+body: Hold K fixed. Use the paired alarms against each point of L. Cut down on the L side.
+  Then in compact Hausdorff X apply this to closed sets and recover shrinking.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: zones.solution
+references:
+- arche.sep.zones.answer
+requires:
+- atom: top.sep.teams.proof
+  capability: apply
+  reason: Retain the finite matching pairs.
+- atom: top.sep.zones-result.proof
+  capability: apply
+  reason: Use ambient compactness only for the second part.
+solves: x.top.sep.zones
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.zones
+  scope: The general pair construction is twoTeams. Its application to closed sets uses ambient
+    compactness.

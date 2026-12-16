@@ -1,0 +1,30 @@
+id: top.sep.sensor-regular.proof
+kind: proof
+cluster: top-separation
+status: draft
+body: For every open budget at x take the compact-closure neighbourhood. Retain the closure
+  containment, then complement that closure to separate x from a closed set.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: sensor-regular.proof
+references:
+- arche.sep.sensor.answer
+requires:
+- atom: top.family.shrink
+  capability: apply
+  reason: At shrink obtain the open neighbourhood inside the prescribed open budget.
+- atom: top.sep.point
+  capability: apply
+  reason: At separate apply shrinking ⇒ regularity.
+proves: top.sep.sensor-regular
+steps:
+- id: shrink
+  output: Take the closure containment for every open budget.
+- id: separate
+  output: Apply the shrinking rule at x.
+  after:
+  - shrink
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.sensorProtection
+  scope: Use sensor then pay at {x}.

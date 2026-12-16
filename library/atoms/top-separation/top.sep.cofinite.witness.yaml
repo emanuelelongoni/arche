@@ -1,0 +1,37 @@
+id: top.sep.cofinite.witness
+kind: witness
+cluster: top-separation
+status: draft
+body: On ℕ with the cofinite topology, exclude either unwanted reading by taking its singleton
+  complement. In any two nonempty opens the missed sets are finite. A natural number outside
+  their union triggers both alarms. In particular no disjoint pair separates 0 and 1.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: cofinite.witness
+references:
+- arche.sep.alarms.answer
+requires:
+- atom: top.sep.pairs
+  capability: apply
+  reason: At refute test two distinct points.
+- atom: top.sep.cofinite-space
+  capability: apply
+  reason: At silence open a singleton complement. At overlap bound both missed sets.
+- atom: top.sep.alarms-facts
+  capability: apply
+  reason: At overlap take a number outside their finite union.
+refutes: top.sep.cofinite
+steps:
+- id: silence
+  output: Exclude either unwanted reading.
+- id: overlap
+  output: Every two nonempty opens meet.
+- id: refute
+  output: Even 0 and 1 lack disjoint opens.
+  after:
+  - overlap
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.cofiniteFailure
+  scope: BothWays and failure of T₂ with the same cofinite topology on ℕ. See missOne and
+    overlap.

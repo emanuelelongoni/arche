@@ -75,3 +75,18 @@ def test_signal_and_switch_practice_do_not_become_printed_questions_or_proof_gat
     assert {"top.base.many.proof", "top.base.sizes"} <= deps
     assert "top.base.many.proof" not in {
         edge["atom"] for edge in atom("x.top.net.intact.solution")["requires"]}
+
+
+def test_public_imports_follow_the_two_inclusions_and_each_other_proof():
+    routes = {
+        "book": "bookProper", "proper": "recordProper", "strict": "subsequence",
+        "directed": "index", "inward": "fromMember", "outward": "fromTail",
+        "recover": "recover", "agree": "convergence", "impossible": "impossible",
+    }
+    report = block()
+    for part, name in routes.items():
+        check = report["formal"]["checks"][f"top.net.{part}.proof"]
+        assert check["status"] == "scope-limited"
+        assert check["declaration"] == "Arche.FilterNet." + name
+        assert check["test"] == "tests/filter_net.lean"
+    assert report["release"]["completed"] == 0

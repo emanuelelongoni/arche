@@ -1,0 +1,86 @@
+{
+  "guide": "library/evidence/filter-net.md",
+  "imports": {
+    "top.net.agree.proof": {
+      "revision": "478fcbd6b8e5dc6e08ee13a8a205ed21d99c4817",
+      "test": "tests/filter_net.lean",
+      "result": "passed",
+      "declaration": "Arche.FilterNet.convergence",
+      "sha256": "e0f121b19b967d969ae2d101d74e82b78b673ce3fe032f387aa51976a4216e60",
+      "evidence": "library/evidence/filter-net.md",
+      "scope": "No separation or countability hypotheses."
+    },
+    "top.net.book.proof": {
+      "revision": "478fcbd6b8e5dc6e08ee13a8a205ed21d99c4817",
+      "test": "tests/filter_net.lean",
+      "result": "passed",
+      "declaration": "Arche.FilterNet.bookProper",
+      "sha256": "199464c6978d3e0d440c98d58f1e7eed072ed33e170cbe651d8766a0e36141ef",
+      "evidence": "library/evidence/filter-net.md",
+      "scope": "bookLaws proves the underlying filter equivalence without assuming properness."
+    },
+    "top.net.directed.proof": {
+      "revision": "478fcbd6b8e5dc6e08ee13a8a205ed21d99c4817",
+      "test": "tests/filter_net.lean",
+      "result": "passed",
+      "declaration": "Arche.FilterNet.index",
+      "sha256": "7847c4a07eec970aca815d40d064aa6d01352bfda02764a58550f5230d4667af",
+      "evidence": "library/evidence/filter-net.md",
+      "scope": "markOrder checks the preorder. start and common use pointExists locally."
+    },
+    "top.net.impossible.proof": {
+      "revision": "478fcbd6b8e5dc6e08ee13a8a205ed21d99c4817",
+      "test": "tests/filter_net.lean",
+      "result": "passed",
+      "declaration": "Arche.FilterNet.impossible",
+      "sha256": "5a7055cba196a3002dc59cbdd4f7f63ea7af43540c99e8eb420e53eb7dbd7bc9",
+      "evidence": "library/evidence/filter-net.md",
+      "scope": "Via neverEmpty for any preorder, including an empty one."
+    },
+    "top.net.inward.proof": {
+      "revision": "478fcbd6b8e5dc6e08ee13a8a205ed21d99c4817",
+      "test": "tests/filter_net.lean",
+      "result": "passed",
+      "declaration": "Arche.FilterNet.fromMember",
+      "sha256": "ec3f7fccb40bbc3cfbd136689683aaaf090629f6a751da4f6bd554cc4db7a46c",
+      "evidence": "library/evidence/filter-net.md",
+      "scope": "F ⊆ E(π) without any topology."
+    },
+    "top.net.outward.proof": {
+      "revision": "478fcbd6b8e5dc6e08ee13a8a205ed21d99c4817",
+      "test": "tests/filter_net.lean",
+      "result": "passed",
+      "declaration": "Arche.FilterNet.fromTail",
+      "sha256": "f28b5b327b9f58bfba3208c407df0ba591e305d35937b1e352af060407d21328",
+      "evidence": "library/evidence/filter-net.md",
+      "scope": "E(π) ⊆ F as a test of subsets even if D fails directedness."
+    },
+    "top.net.proper.proof": {
+      "revision": "478fcbd6b8e5dc6e08ee13a8a205ed21d99c4817",
+      "test": "tests/filter_net.lean",
+      "result": "passed",
+      "declaration": "Arche.FilterNet.recordProper",
+      "sha256": "ffee8dafbbb44268523733f589f4f89b2b06711083afecf6be0f5e1490270b6e",
+      "evidence": "library/evidence/filter-net.md",
+      "scope": "Independent index and value universes. neverEmpty isolates exclusion."
+    },
+    "top.net.recover.proof": {
+      "revision": "478fcbd6b8e5dc6e08ee13a8a205ed21d99c4817",
+      "test": "tests/filter_net.lean",
+      "result": "passed",
+      "declaration": "Arche.FilterNet.recover",
+      "sha256": "c57646f8517f56df305a9f3a047209398a02dea24e6c8fdda07506f20ee10b8c",
+      "evidence": "library/evidence/filter-net.md",
+      "scope": "Family equality by the two inclusions."
+    },
+    "top.net.strict.proof": {
+      "revision": "478fcbd6b8e5dc6e08ee13a8a205ed21d99c4817",
+      "test": "tests/filter_net.lean",
+      "result": "passed",
+      "declaration": "Arche.FilterNet.subsequence",
+      "sha256": "6d9b3e5e97a9963635a185de5eaad289f8a675489c7606b3004564c9d2c8b47d",
+      "evidence": "library/evidence/filter-net.md",
+      "scope": "Includes directedness of ℕ, monotonicity, cofinality and the actual composite."
+    }
+  }
+}

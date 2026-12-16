@@ -1,0 +1,68 @@
+id: cat.products.desks.solution
+kind: solution
+cluster: cat-products
+status: draft
+body: |-
+  **Idea.** Keep L, R, the dial readings in physical left, right order.
+  Write turn for table lookup. Change which entry of the message each
+  reading must recover.
+
+  **Original desk.** The same-order comparison gives (x, y) ↦ turn(x, y)
+  and t ↦ (L(t), R(t)).
+  **Borrowed desk.** Apply the swap to the switch and dial products.
+  The required readings are y, x. Lookup gives them at turn(y, x).
+  The return pair (R(t), L(t)) also has the required two entries.
+  By uniqueness into the dial and into the switches respectively these
+  are the two arrows of the swap, so both inverse equations hold.
+  **Check.** The message (off, on) selected East and now selects West.
+  To get East again send (on, off), which the old rule would send to West.
+  Both rules take the same type of input and give stops, yet differ
+  on this cue.
+source:
+  path: library/sources/S.p132-135.q02.json
+  part: desks.solution
+references: [S.p132-135.q02.desks.solution]
+requires:
+- atom: cat.products.dial
+  capability: read
+  reason: Read the physical columns, original desk order and four stops.
+- atom: cat.products.theatre
+  capability: apply
+  reason: Read both original translations from the comparison with the same order.
+- atom: cat.products.switches
+  capability: apply
+  reason: Use the switch product for the swap and to identify its return map.
+- atom: cat.products.dial-product
+  capability: apply
+  reason: Use the dial product for the swap and to identify its forward map.
+- atom: cat.products.crossed.proof
+  capability: apply
+  reason: Obtain both sets of reversed equations and both inverse laws.
+- atom: cat.products.binary
+  capability: apply
+  reason: Identify the two formulas by uniqueness at their respective targets.
+- atom: cat.products.table
+  capability: apply
+  reason: Lookup recovers the requested readings and selects the two stops on unequal inputs.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Distinguish functions with the same types by their values on a cue.
+solves: cat.products.desks
+steps:
+- id: old
+  output: The original comparison supplies lookup and reading.
+- id: swap
+  output: Apply the direct swap to switches and dial.
+- id: forward
+  after: [swap]
+  output: Lookup with reversed arguments has the required readings.
+- id: inverse
+  after: [swap]
+  output: The reversed pair gives the return readings.
+- id: cue
+  after: [old, forward, inverse]
+  output: Compare the stops for both messages and distinguish the translations.
+lean:
+  declaration: Arche.ProductSwap.desks
+  path: lean/Arche/Lessons/Category/ProductSwap.lean
+  scope: The old desk isomorphism and the swapped one with all formulas, both new composites, both unequal messages and distinct forward maps.

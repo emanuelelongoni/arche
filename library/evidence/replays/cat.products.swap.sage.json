@@ -1,0 +1,23 @@
+{
+  "path": "library/evidence/replays/cat.products.swap.sage.py",
+  "sha256": "95fef992d7565e5f4451abddae80d0f2b0c49b5fd03d2e946def4a61fd7827cc",
+  "exit": 0,
+  "output_lines": 5,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=\"$PWD/build/dot_sage\" timeout 60 sage -python library/evidence/replays/cat.products.swap.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "cat.products.left-alone.witness",
+    "cat.products.right-alone.witness",
+    "cat.products.desks.solution"
+  ],
+  "scope": "A single cue sent to North and East, then North and West. Compare both columns. For each of the four messages in lexicographic order (off = 0), find the stop in old or borrowed order. Check both round trips on every message and every stop. No search for smaller examples or general product claim.",
+  "output": [
+    "Sage 10.10",
+    "Only column 1: N and E agree",
+    "Only column 2: N and W agree",
+    "Old (00, 01, 10, 11): NEWS, both trips OK",
+    "Borrowed (00, 01, 10, 11): NWES, both trips OK"
+  ]
+}

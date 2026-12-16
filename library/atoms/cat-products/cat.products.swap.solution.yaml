@@ -1,0 +1,40 @@
+id: cat.products.swap.solution
+kind: solution
+cluster: cat-products
+status: draft
+body: |-
+  **Idea.** Use the two products for the chosen X and Y in opposite
+  orders. The crossed projection calculation needs only this pair.
+  In its notation f = ⟨p₂, p₁⟩_Q and g = ⟨q₂, q₁⟩_P. The construction
+  gives q₁ ∘ f = p₂, q₂ ∘ f = p₁, p₁ ∘ g = q₂ and p₂ ∘ g = q₁.
+  The two pasted diagrams in that proof give g ∘ f = id_P by
+  uniqueness into P and f ∘ g = id_Q by uniqueness into Q.
+  Thus f swaps the order and is an isomorphism with inverse g.
+source:
+  path: library/sources/S.p132-135.q02.json
+  part: solution
+references: [S.p132-135.q02.answer]
+requires:
+- atom: cat.products.binary
+  capability: apply
+  reason: Choose one product in each order and read the two pairings.
+- atom: cat.products.crossed.proof
+  capability: apply
+  reason: Use both constructions and the two pasted diagrams for these products.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Interpret the identities in both orders as a two-sided inverse.
+solves: cat.products.swap
+steps:
+- id: choose
+  output: Use the chosen products over X, Y and Y, X.
+- id: paste
+  after: [choose]
+  output: Apply the four-triangle proof at just these products.
+- id: conclude
+  after: [paste]
+  output: The swaps satisfy both inverse laws.
+lean:
+  declaration: Arche.ProductSwap.triangles
+  path: lean/Arche/Lessons/Category/ProductSwap.lean
+  scope: The solution instantiates the direct four-triangle argument at the two given products.

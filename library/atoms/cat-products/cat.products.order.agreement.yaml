@@ -1,0 +1,47 @@
+id: cat.products.order.agreement
+kind: comparison
+cluster: cat-products
+status: draft
+body: |-
+  **Idea.** Fix the same cones in both arguments and compare the
+  forward arrows. For P over X, Y and Q over Y, X, Theorem 40
+  describes P with p₂, p₁ and gets h : P → Q from Theorem 39.
+  Theorem 48 builds f : P → Q and its inverse and checks both composites.
+  In either case the forward arrow from P to Q has composite p₂
+  with q₁ and p₁ with q₂. Thus the two arrows h and f answer one
+  request at Q, so uniqueness gives h = f.
+source:
+  path: library/sources/S.p120-123.order.json
+  part: agreement
+references: [S.p120-123.order.agreement]
+requires:
+- atom: cat.products.order.proof
+  capability: read
+  reason: Read h and its two equations after changing the description of P.
+- atom: cat.products.crossed.proof
+  capability: read
+  reason: Read f and its equations from the direct construction before the two round trips.
+- atom: cat.products.binary
+  capability: apply
+  reason: At Q compare the two forward arrows for the same ordered request.
+- atom: cat.products.arrows
+  capability: read
+  reason: Align both composites from P through Q before comparing them.
+steps:
+- id: read
+  output: Put the two pairs of projection equations in the same order.
+- id: identify
+  after: [read]
+  output: Uniqueness at Q gives equality of the forward arrows.
+compares: [cat.products.order.proof, cat.products.crossed.proof]
+relations:
+- relation: uses
+  target: cat.products.order.proof
+  reason: The earlier comparison supplies h and its equations.
+- relation: uses
+  target: cat.products.crossed.proof
+  reason: The direct construction supplies f and its equations.
+lean:
+  declaration: Arche.ProductSwap.agree
+  path: lean/Arche/Lessons/Category/ProductSwap.lean
+  scope: Any two forward arrows satisfying both crossed equations coincide. Only Q needs to be a product for this last step.

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many fields fit inside? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<header><strong>Archē</strong> Field theory · Draft</header>
+<main>
+<h1>How many fields fit inside?</h1>
+<p class="lead">If two people find a field of the same size in different ways, have they found the same elements?</p>
+<p class="note">You’ll use fields, extension degree, divisibility and algebraic closures. A detour recalls the finite field test. Write privately in the boxes. Notes last until you reload or close this tab.</p>
+<section id="roman" aria-labelledby="question">
+<h2 id="question">Roman IV · Exercise 11.1</h2>
+<p>How many subfields does GF(1024) have? How many does GF(729) have?</p>
+<p>GF(N) means a field with N elements. Count actual subsets with the inherited field operations and the same 1. Include the whole field. Beside your two answers put the sizes you found and a reason you can stop.</p>
+<label for="counts">Both counts and your stopping rule</label>
+<textarea id="counts" rows="4" autocomplete="off"></textarea>
+<details><summary>Hint 1 · What is compulsory?</summary><div>
+<p>Start with 1 and keep adding 1. Which prime field must lie in every subfield? Write each of the two orders as a power of a prime.</p>
+</div></details>
+<details><summary>Hint 2 · Two directions</summary><div>
+<p>Use the prime field as base. Which degree divides which by the tower law? That rules some sizes out. How will you put the remaining fields in, and why only once?</p>
+</div></details>
+<details><summary>Why the inclusion test works</summary><div>
+<p>Fix an algebraic closure Ω of the prime field with p elements. We use the finite field theorem that for every positive d the elements satisfying x<sup>p<sup>d</sup></sup> = x form the unique subfield K(d) of Ω of order p<sup>d</sup>, of degree d. You can <a href="finite-towers.html" target="_blank" rel="noopener">open the fixed point argument</a> in the second hint of the tower question.</p>
+<p>If K(d) lies in K(n), the tower law gives n as d times the degree of K(n) over K(d). Conversely, if d divides n, repeat the d applications of the pth power map in blocks. Each block brings every element of K(d) back to itself. After n applications it still returns, so it lies in K(n).</p>
+<a href="#counts">Back to your counts</a>
+</div></details>
+<details class="solution"><summary>Compare both answers</summary><div>
+<h3>Begin with 1</h3>
+<p>We want to give each subfield a number that no other subfield can use. The right unit of measurement is already in the field.</p>
+<p>Write the order of the field E as p<sup>n</sup>, with p prime. We use the fact that its characteristic is p. The prime field 𝔽<sub>p</sub> consists of the multiples of 1, all of which belong to every subfield since each contains 1 and is closed under addition. Thus each subfield S has a positive degree d over this same base and hence p<sup>d</sup> elements by the size formula for finite vector spaces.</p>
+<h3>Can you use the number twice?</h3>
+<p>Choose one embedding of E into an algebraic closure Ω of 𝔽<sub>p</sub>. This uses the usual embedding theorem for algebraic extensions, applicable since E is finite. We can now compare every subset in one place. The unique field there of order p<sup>r</sup> is called K(r). So E goes onto K(n) and S goes onto K(d).</p>
+<p>By the inclusion test, K(d) lies in K(n) exactly when d divides n. Conversely, for <em>each</em> positive divisor d take all the elements of E sent into K(d). This subfield maps onto K(d) because the entire K(d) lies in the image of E. And taking the inverse image recovers S exactly, since our embedding is injective. This is why a second subfield of the same order cannot occur.</p>
+<p>Distinct positive divisors give distinct powers of p. There is one subfield for each such power, from d = 1 for the prime field to d = n for E.</p>
+<h3>Read the two lists</h3>
+<p><strong>1024 = 2¹⁰.</strong> The positive divisors of 10 are 1, 2, 5, 10. Their powers of two give <strong>2, 4, 32, 1024</strong>. Four subfields.</p>
+<p><strong>729 = 3⁶.</strong> The positive divisors of 6 are 1, 2, 3, 6. Their powers of three give <strong>3, 9, 27, 729</strong>. Four again.</p>
+<h3>What if you counted maps?</h3>
+<p>Take the four-element subfield of GF(1024). Include its elements as they stand, or square them before including them. Over 𝔽₂, squaring on this quadratic field is a Frobenius automorphism of order two by the finite field automorphism theorem. It moves some element, so the embeddings differ. It also permutes the four elements, so the two images are identical. Counting each embedding would already count this subfield twice.</p>
+<a href="#counts">Revise your two lists</a>
+</div></details>
+<a href="#base">Try changing the base</a>
+</section>
+<section id="base" aria-labelledby="change">
+<h2 id="change">Change the base</h2>
+<p>In a field E of order 4096 you are given a particular subfield B of four elements. List and count all subfields of E. Then do it again, this time keeping only those containing B. Include both ends in each count. Explain which fields disappeared and why.</p>
+<p>Would requiring at least four elements have done the same job?</p>
+<label for="relative">Two lists and a test for staying on the second</label>
+<textarea id="relative" rows="4" autocomplete="off"></textarea>
+<details><summary>Hint 1 · What changed?</summary><div>
+<p>Draw the two inclusion signs in B ⊆ S ⊆ E. Which one have you already tested in making the first list?</p>
+</div></details>
+<details><summary>Hint 2 · Keep one scale</summary><div>
+<p>Measure every degree over the prime field. In a common algebraic closure, a finite field of degree a lies in one of degree b exactly when a divides b. Can you apply this twice?</p>
+<a href="#roman">Find the inclusion argument below Roman’s hints</a>
+</div></details>
+<details class="solution"><summary>Check the change of base</summary><div>
+<p>Keep the prime field as our scale even when we change the admission rule. Since 4096 = 2¹², the characteristic is two and the multiples of 1 give 𝔽₂ in every subfield. A degree d subfield has 2<sup>d</sup> elements. In a fixed embedding into an algebraic closure of 𝔽₂ there is a unique such field, and it lies in the image of E precisely when d divides 12. Pulling it back gives the unique subfield in E of that order.</p>
+<p>The divisors 1, 2, 3, 4, 6, 12 give the six orders <strong>2, 4, 8, 16, 64, 4096</strong>.</p>
+<p>Now B has degree 2. In that same embedding the inclusion B ⊆ S holds exactly when 2 divides d. Keep 2, 4, 6, 12. This leaves four orders <strong>4, 16, 64, 4096</strong>, from B to E.</p>
+<p>The prime field is too small. The field of eight elements is larger than B but does not contain B, since 2 does not divide 3. That is the field you would accidentally keep by checking size alone.</p>
+<a href="#relative">Return to the two lists</a>
+</div></details>
+<p>What if the upper field keeps growing? Start over the field of two elements and double the degree at every step. Can an eight-element field turn up anywhere in the union?</p>
+<p><a href="finite-towers.html" target="_blank" rel="noopener">Follow the directed tower question · 11.19</a></p>
+<p class="note">Close the tower tab to resume your notes. If you have already used the same test above, treat this as another use of it.</p>
+<a href="#roman">Return to Roman’s two fields</a>
+</section>
+</main>
+</html>

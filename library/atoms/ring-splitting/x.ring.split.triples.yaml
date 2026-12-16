@@ -1,0 +1,32 @@
+id: x.ring.split.triples
+kind: problem
+cluster: ring-splitting
+status: draft
+body: In A³ with coordinatewise operations keep the two outside entries and replace the middle
+  one by zero. Find the only multiplier on the right that does this. Can two people keeping the
+  outside and middle respectively multiply separately even if A is noncommutative? What becomes
+  of both identities for a singleton A? Return to the column test in M₂(ℤ) with P = [1,0] [0,0],
+  Q = [0,0] [0,1], N = [0,0] [1,0]. Compare the shares for Q times N.
+source:
+  path: library/sources/R.x2.25.json
+  part: triples
+references:
+- arche.split.triples
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Use products of triples in order.
+- atom: ring.divisors.rows
+  capability: apply
+  reason: For the return only, read two-by-two integer matrices by row.
+task:
+  hints:
+  - What output is required on (1,1,1)?
+  - Try both orders on a general triple. Which entries actually need to move?
+  hintRequires:
+  - - ring.divisors.ring
+  - - ring.divisors.laws
+relations:
+- relation: illuminates
+  target: ring.divisors.matrix
+  reason: Reuse only the column calculation. The test here concerns separate multiplication.

@@ -1,0 +1,38 @@
+id: ring.divisors.matrix
+kind: problem
+cluster: zero-divisors
+status: draft
+body: Use P = [1, 0] [0, 0] and N = [0, 0] [1, 0]. Compute PN and NP. Does N witness both sides for
+  P? Check both sides in both books, supplying another witness if needed, and test injectivity on
+  each side. Then prove Aluffi’s right cancellation criterion in an arbitrary ring.
+source:
+  path: library/sources/R.p021-024.divisors.json
+  part: matrix
+references:
+- arche.divisors.matrix
+requires:
+- atom: ring.divisors.aluffi
+  capability: read
+  reason: Check for a nonzero witness on the correct side.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Check the additional condition on the candidate.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Interpret cancellation as equality of inputs with equal outputs.
+- atom: ring.divisors.rows
+  capability: apply
+  reason: Compute products row by column.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Use additive cancellation, absorption at zero and the two distributive laws.
+task:
+  method: Use the ring laws and row-by-column multiplication.
+  hints:
+  - Locate P in each product. Does one failed witness settle an existence question?
+  - Look at the first column of X if XP = 0. For cancellation start from ba = ca.
+  hintRequires:
+  - - ring.divisors.roman
+    - ring.divisors.aluffi
+  - - ring.divisors.rows
+    - ring.divisors.laws

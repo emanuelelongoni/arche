@@ -1,0 +1,15 @@
+id: fld.choices.pure
+kind: definition
+cluster: root-choices
+status: draft
+body: An algebraic element is purely inseparable over K if its minimal polynomial has just one distinct
+  root in the closure. An algebraic extension is purely inseparable if every element is.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: pure
+references:
+- F.p081-083.pure
+requires:
+- atom: fld.choices.splitting
+  capability: read
+  reason: Allow repeated copies of that root.

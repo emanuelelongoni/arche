@@ -1,0 +1,22 @@
+id: mod.tor.swap-hint2
+kind: explanation
+cluster: cyclic-tor
+status: draft
+body: Write d = gcd(m,n), m = dm′, n = dn′. What can you cancel in n dividing mx? How many steps between
+  solutions bring you back to zero?
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: swap-hint2
+references:
+- arche.tor.swap
+requires:
+- atom: x.mod.tor.swap
+  capability: read
+  reason: Use the original counts and retain both predictions.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Lift a residue to an integer and use the divisibility test for zero.
+annotations:
+  quoted:
+  - Use ordinary integer divisibility, coprimality after dividing by a positive gcd, and Euclid’s
+    lemma.

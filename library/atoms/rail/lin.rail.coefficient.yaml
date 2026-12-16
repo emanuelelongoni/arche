@@ -1,0 +1,20 @@
+id: lin.rail.coefficient
+kind: statement
+cluster: rail
+status: draft
+body: For u ≠ 0 the residual x − au is orthogonal to u exactly when a = ⟨x,u⟩ / ⟨u,u⟩.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: coefficient
+references:
+- arche.rail.compare
+requires:
+- atom: lin.rail.direction
+  capability: read
+  reason: Allow exactly the multiples of the fixed nonzero u over the chosen field.
+- atom: lin.rail.inner
+  capability: read
+  reason: Read the first-slot convention and positive definiteness.
+- atom: lin.rail.right
+  capability: read
+  reason: Interpret a zero bracket with every vector of the indicated subspace.

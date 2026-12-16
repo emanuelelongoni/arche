@@ -1,0 +1,40 @@
+id: top.trace.printed.proof
+kind: proof
+cluster: top-trace
+status: draft
+body: Use the entire positive graph and the wall. Restore connectedness by joining the positive graph
+  to K. Both endpoints already belong to K and hence F. The obstruction forbids joining them in F.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: printed.proof
+references:
+- arche.trace.extend
+requires:
+- atom: top.trace.extension
+  capability: apply
+  reason: At restore, use connectedness of the union.
+- atom: top.trace.included
+  capability: apply
+  reason: At points, include the two points of K in F.
+- atom: top.trace.curve
+  capability: apply
+  reason: At points, use the origin on W and the endpoint of G.
+- atom: top.trace.obstruction
+  capability: apply
+  reason: At exclude, use the obstruction already proved in F.
+proves: top.trace.printed
+steps:
+- id: restore
+  output: F is connected.
+- id: points
+  output: Both specified points lie in F.
+  after:
+  - restore
+- id: exclude
+  output: They admit no path in F.
+  after:
+  - points
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.printed
+  scope: First two conjuncts only. The additional compactness comparison is proved separately by escapes.

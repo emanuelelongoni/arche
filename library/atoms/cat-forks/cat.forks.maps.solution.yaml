@@ -1,0 +1,56 @@
+id: cat.forks.maps.solution
+kind: solution
+cluster: cat-forks
+status: draft
+body: Take the least equivalence relation containing the rows. Every successful labelling
+  agrees on it because its equal-output relation contains every row. Use classes as folders.
+  The unique factor on them must give [y] the label of y, a consistent rule by the class
+  test. Any factor passes every row since the two classes there agree. For the equaliser,
+  include the subset of matching rows and restrict each entering map to it. Its values are
+  fixed by inclusion. On the ledger the folder map groups a, b and c together and leaves
+  d apart. Inclusion sends the sole matching row 3 to itself.
+source:
+  path: library/sources/S.p161-163.labels.json
+  part: maps.solution
+references:
+- arche.forks.maps.answer
+requires:
+- atom: cat.forks.coequaliser.proof
+  capability: apply
+  reason: Force a unique map on the classes from every cofork.
+- atom: cat.forks.descent.proof
+  capability: apply
+  reason: Recover the row test from an arbitrary factor.
+- atom: cat.forks.equaliser.proof
+  capability: apply
+  reason: Change the target of an entering map.
+- atom: cat.forks.folders.proof
+  capability: apply
+  reason: Read the exact class table.
+- atom: cat.forks.ledger
+  capability: apply
+  reason: Test the three inputs for agreement.
+solves: cat.forks.maps
+steps:
+- id: closure
+  output: Enforce the least equivalence relation.
+- id: labels
+  output: Force and check each output.
+  after:
+  - closure
+- id: necessity
+  output: Any factor works row by row.
+  after:
+  - labels
+- id: restrict
+  output: Keep matching inputs with unchanged values.
+- id: ledger
+  output: Apply both constructions.
+  after:
+  - labels
+  - restrict
+lean:
+  declaration: Arche.Forks.bothTests
+  path: lean/Arche/Lessons/Category/Forks.lean
+  scope: Both general universal properties, the factor criterion, the two class values with
+    exhaustion and the exact fixed row.

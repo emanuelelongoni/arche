@@ -1,0 +1,37 @@
+id: lin.coords.tracks.proof
+kind: proof
+cluster: coordinates
+status: draft
+body: |-
+  Compare the entries of the track and the weights.
+
+  **Forward.** Every track made by the pulses has its weights as entries.
+  Hence the track has finite support.
+
+  **Back.** If the track has finite support, use its entries as the
+  weights. They are allowed and the resulting track agrees at every position.
+source:
+  path: library/sources/L.p073-076.pulses.json
+  part: tracks.proof
+references:
+- arche.coords.track.answer
+requires:
+- atom: lin.coords.solo
+  capability: apply
+  reason: Identify entries with weights in both directions.
+- atom: lin.coords.settings
+  capability: apply
+  reason: Use finiteness to admit the proposed weights.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Translate between span membership and a setting.
+proves: lin.coords.tracks
+steps:
+- id: forward
+  output: The entries inherit the finite support of the weights.
+- id: back
+  output: Use the entries as weights and recover the original track.
+lean:
+  path: lean/Arche/Lessons/Linear/Coordinates.lean
+  declaration: Arche.Coordinates.tracks
+  scope: The full membership equivalence for all rational tracks indexed by ℕ.

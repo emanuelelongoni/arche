@@ -1,0 +1,18 @@
+id: fld.draw.tower
+kind: definition
+cluster: straightedge
+status: draft
+body: A real quadratic tower starts at ℚ and has finitely many successive inclusions of real fields,
+  each of degree two. The empty sequence of steps is allowed.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: tower
+references:
+- A.draw.criterion
+requires:
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Interpret the degree as dimension over the indicated field.
+- atom: fld.tower.extension
+  capability: read
+  reason: Read intermediate fields with their given inclusions.

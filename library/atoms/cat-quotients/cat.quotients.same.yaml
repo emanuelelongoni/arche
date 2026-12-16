@@ -1,0 +1,27 @@
+id: cat.quotients.same
+kind: construction
+cluster: cat-quotients
+status: draft
+body: For f from A to B set a ∼ b when f(a) = f(b). Reflexivity, symmetry and transitivity follow by
+  applying each law of equality to the outputs.
+source:
+  path: library/sources/A.p037-040.decomposition.json
+  part: same
+references:
+- A.p037-040.kernel
+- S.p149-152.kernel
+requires:
+- atom: cat.quotients.maps
+  capability: read
+  reason: Compare outputs in the fixed target.
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: Check all three laws.
+relations:
+- relation: illuminates
+  target: grp.order.kernel-of-a-map
+  reason: This uses the equivalence part only. It also names the defining relation for both comparisons.
+lean:
+  declaration: Arche.SetQuotients.same
+  path: lean/Arche/Lessons/Category/SetQuotients.lean
+  scope: Setoid with the relation given by equality of f-values and all three equivalence laws.

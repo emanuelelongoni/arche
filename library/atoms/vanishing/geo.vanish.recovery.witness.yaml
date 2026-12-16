@@ -1,0 +1,75 @@
+id: geo.vanish.recovery.witness
+kind: witness
+cluster: vanishing
+status: draft
+body: Take B = (X² + 1) over ℝ. Positive values everywhere mean Vℝ(B) = ∅ and hence Iℝ(Vℝ(B)) is
+  all of ℝ[X]. The polynomial has degree two and no real root. It is irreducible, so B is prime and
+  therefore radical and proper. Thus √B = B is strictly smaller than the returned ideal.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: recovery.witness
+references:
+- A.p432-435.real
+- arche.vanish.field.answer
+requires:
+- atom: geo.vanish.dictionary
+  capability: read
+  reason: Keep the domains of I and V distinct, with all coordinates in the indicated field.
+- atom: geo.vanish.principal
+  capability: apply
+  reason: Convert membership to a multiple and test the generator itself.
+- atom: geo.vanish.power
+  capability: read
+  reason: Interpret radical membership by the existence of a nonnegative exponent.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read formal polynomials with the indicated coefficient ring.
+- atom: geo.vanish.substitution
+  capability: apply
+  reason: Evaluate sums, products and powers pointwise, fixing coefficients.
+- atom: lin.turn.fields
+  capability: apply
+  reason: Use nonnegativity of the square of a real input.
+- atom: ring.reduction.quadratic
+  capability: apply
+  reason: Infer irreducibility from degree two and the absence of real roots.
+- atom: ring.spec.prime
+  capability: read
+  reason: Read properness and the product test in a commutative ring.
+- atom: geo.vanish.prime-generator
+  capability: apply
+  reason: Pass from the irreducible real quadratic to a proper prime ideal.
+- atom: geo.vanish.prime
+  capability: apply
+  reason: Remove the radical of a prime ideal.
+refutes: geo.vanish.recovery
+steps:
+- id: noRoot
+  output: Every real value is positive.
+  after: []
+- id: empty
+  output: Testing the generator excludes every real point.
+  after:
+  - noRoot
+- id: vacuous
+  output: The vanishing condition on the empty set is vacuous.
+  after:
+  - empty
+- id: irreducibleInk
+  output: Use the degree two test.
+  after:
+  - noRoot
+- id: realFailure
+  output: The prime ideal is proper and radical. Compare it with the unit ideal.
+  after:
+  - vacuous
+  - irreducibleInk
+lean:
+  path: lean/Arche/Lessons/Vanishing.lean
+  declaration: Arche.Vanishing.realFailure
+  scope: The same quadratic supplies positivity, the empty point set, the full returned ideal, degree,
+    irreducibility and primality, radical equality and strict failure.
+relations:
+- relation: illuminates
+  target: lin.turn.spectrum
+  reason: Compare the same real obstruction after eliminating a coordinate in the quarter turn.

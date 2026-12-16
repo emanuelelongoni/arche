@@ -1,0 +1,18 @@
+id: top.infinity.bounds
+kind: statement
+cluster: top-infinity
+status: draft
+body: Every finite set of natural numbers has an upper bound. Each initial segment of the form
+  n < N is finite.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: bounds
+references:
+- arche.infinity.lamps-answer
+requires:
+- atom: top.net.arithmetic
+  capability: read
+  reason: Use the order of natural indices starting at zero.
+annotations:
+  quoted:
+  - Set.Finite.bddAbove and Set.finite_Iio.

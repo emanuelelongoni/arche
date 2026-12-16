@@ -1,0 +1,39 @@
+id: mod.cone.parity
+kind: statement
+cluster: cone
+status: draft
+body: For the integer square with rows ×3, ×6 and verticals id, ×2 the cone has zero H⁻¹ and H⁰,
+  and H¹ is isomorphic by reduction to ℤ/2, with [1] nonzero. Other terms vanish.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: parity
+references:
+- arche.cone.cohomology
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: read
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: mod.cone.grading
+  capability: read
+  reason: Use a single commuting square in cochain degrees 0 and 1.
+- atom: mod.cone.shift
+  capability: read
+  reason: Read the source one place to the left with its differential negated.
+- atom: mod.cone.arrows
+  capability: read
+  reason: Use the shifted-source-first order of the two coordinates.
+- atom: mod.cone.square
+  capability: read
+  reason: Read the rows as multiplication by three and six and the verticals as identity and doubling.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Read the two components of a direct sum independently.
+- atom: mod.balance.homology
+  capability: read
+  reason: Read cohomology as the quotient at the indicated term, using incoming and outgoing arrows.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Read [k] as an additive residue, with modulus given by the differential or target.

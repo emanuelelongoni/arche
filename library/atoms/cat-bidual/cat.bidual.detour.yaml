@@ -1,0 +1,21 @@
+id: cat.bidual.detour
+kind: refuted-claim
+cluster: cat-bidual
+status: draft
+body: For all finite-dimensional real vector spaces V one can choose linear isomorphisms φ_V
+  ∶ V → V* such that f* ∘ φ_W ∘ f = φ_V for every linear map f ∶ V → W.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: detour
+references:
+- S.p305-308.forced
+requires:
+- atom: cat.bidual.pull
+  capability: read
+  reason: Read the map from W* to V*.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read isomorphism and composition.
+- atom: cat.bidual.level
+  capability: read
+  reason: Quantify over a category including the real line.

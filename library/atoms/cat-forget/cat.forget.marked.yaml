@@ -1,0 +1,19 @@
+id: cat.forget.marked
+kind: statement
+cluster: cat-forget
+status: draft
+body: There are just two singleton marks on S. Reset after either mark gives the mark e. From
+  P and E respectively the marked paths are P → E → E and E → E → E with composite the direct
+  marked reset. Both marked identities have group component id.
+source:
+  path: library/sources/S.p286-289.points.json
+  part: marked
+references:
+- arche.forget.marks.answer
+requires:
+- atom: cat.forget.point
+  capability: read
+  reason: Fix the two marked ends.
+- atom: cat.forget.reset
+  capability: read
+  reason: Read d on S.

@@ -1,0 +1,85 @@
+{
+  "guide": "library/evidence/bidual.md",
+  "imports": {
+    "cat.bidual.forward.proof": {
+      "revision": "a1a2f3b7c5f0d4d0885ef46c456ccc1ee79ec6c1",
+      "test": "tests/bidual.lean",
+      "result": "passed",
+      "declaration": "Arche.Bidual.forward",
+      "sha256": "314adfc9712deec4d79eea5540d0a163d36ced54ff5e9add652e7e61c8881fe0",
+      "local_imports": {"version": 1, "sha256": "04a476bc9a9074eb6bbbbbd581f0c9ec7967f9a7608ee08e453094fcffa2f476"},
+      "evidence": "library/evidence/bidual.md",
+      "scope": "forwardId and forward check both laws on linear equivalences by evaluation at every functional and vector."
+    },
+    "cat.bidual.invertible.proof": {
+      "revision": "a1a2f3b7c5f0d4d0885ef46c456ccc1ee79ec6c1",
+      "test": "tests/bidual.lean",
+      "result": "passed",
+      "declaration": "Arche.Bidual.reversible",
+      "sha256": "2892d785a3d9be3c4347ced6f9cc02eb489fc6916e091a618fda6ab67f005e40",
+      "local_imports": {"version": 1, "sha256": "04a476bc9a9074eb6bbbbbd581f0c9ec7967f9a7608ee08e453094fcffa2f476"},
+      "evidence": "library/evidence/bidual.md",
+      "scope": "twoMatches identifies the composite for any supplied finite basis. reversible chooses a finite basis and uses both bijections."
+    },
+    "cat.bidual.linear.proof": {
+      "revision": "a1a2f3b7c5f0d4d0885ef46c456ccc1ee79ec6c1",
+      "test": "tests/bidual.lean",
+      "result": "passed",
+      "declaration": "Arche.Bidual.readAt",
+      "sha256": "2ab3a0a3a20e57827ae3551812624a9e11c2ab312401489a9a0e15c732513aa8",
+      "local_imports": {"version": 1, "sha256": "04a476bc9a9074eb6bbbbbd581f0c9ec7967f9a7608ee08e453094fcffa2f476"},
+      "evidence": "library/evidence/bidual.md",
+      "scope": "Both pointwise laws and then the two vector laws, definitionally the same map as Dual.eval."
+    },
+    "cat.bidual.matching.proof": {
+      "revision": "a1a2f3b7c5f0d4d0885ef46c456ccc1ee79ec6c1",
+      "test": "tests/bidual.lean",
+      "result": "passed",
+      "declaration": "Arche.Bidual.roundTrips",
+      "sha256": "342c536a58d9a9f1fcde8985c1ef3d4c3dec72e9a7be3806b117773f9176ad89",
+      "local_imports": {"version": 1, "sha256": "04a476bc9a9074eb6bbbbbd581f0c9ec7967f9a7608ee08e453094fcffa2f476"},
+      "evidence": "library/evidence/bidual.md",
+      "scope": "reverse uses Basis.constr, matching packages the forward and return maps."
+    },
+    "cat.bidual.slide.proof": {
+      "revision": "a1a2f3b7c5f0d4d0885ef46c456ccc1ee79ec6c1",
+      "test": "tests/bidual.lean",
+      "result": "passed",
+      "declaration": "Arche.Bidual.projection",
+      "sha256": "269b1d44755ea470682393b2a09edee0e635668565c5a21de31282ae31074286",
+      "local_imports": {"version": 1, "sha256": "04a476bc9a9074eb6bbbbbd581f0c9ec7967f9a7608ee08e453094fcffa2f476"},
+      "evidence": "library/evidence/bidual.md",
+      "scope": "The first conjunct uses only the supplied sliding identity, with ruler taking the printed slots in reverse Lean order."
+    },
+    "cat.bidual.split.proof": {
+      "revision": "22bbdff09ecfe7314b0ca318cb50c634d8ff4196",
+      "test": "tests/bidual.lean",
+      "result": "passed",
+      "declaration": "Arche.Bidual.forced",
+      "sha256": "c58b876bd7d22c6193cffbab8cb185dd1a15b7a815db5ad8e406b77ad0a6e22c",
+      "local_imports": {"version": 1, "sha256": "04a476bc9a9074eb6bbbbbd581f0c9ec7967f9a7608ee08e453094fcffa2f476"},
+      "evidence": "library/evidence/bidual.md",
+      "scope": "Exhibits the left inverse in the stated order with both component isomorphisms supplied."
+    },
+    "cat.bidual.square.proof": {
+      "revision": "a1a2f3b7c5f0d4d0885ef46c456ccc1ee79ec6c1",
+      "test": "tests/bidual.lean",
+      "result": "passed",
+      "declaration": "Arche.Bidual.square",
+      "sha256": "342855f0249caaafddaef91c75b063d1d2e13b35ba476de918ff514679615423",
+      "local_imports": {"version": 1, "sha256": "04a476bc9a9074eb6bbbbbd581f0c9ec7967f9a7608ee08e453094fcffa2f476"},
+      "evidence": "library/evidence/bidual.md",
+      "scope": "readings checks both routes. Two linear-map extensionalities turn readings into the equality."
+    },
+    "cat.bidual.variance.proof": {
+      "revision": "a1a2f3b7c5f0d4d0885ef46c456ccc1ee79ec6c1",
+      "test": "tests/bidual.lean",
+      "result": "passed",
+      "declaration": "Arche.Bidual.doubleComp",
+      "sha256": "62417f96a1a5efac62249b32eea7fd462bbd7fcede6cb7f423812085e5ba5ab3",
+      "local_imports": {"version": 1, "sha256": "04a476bc9a9074eb6bbbbbd581f0c9ec7967f9a7608ee08e453094fcffa2f476"},
+      "evidence": "library/evidence/bidual.md",
+      "scope": "LinearMap.dualMap implements precomposition. singleId, singleComp, doubleId and doubleComp have no dimension bound."
+    }
+  }
+}

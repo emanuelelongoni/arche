@@ -1,0 +1,23 @@
+{
+  "grp.actions.orbit-counting.proof-diagonal": {
+    "proves": "grp.actions.orbit-counting",
+    "steps": [
+      ["Arche.OrbitTrace.row"],
+      ["Arche.OrbitTrace.rows", "nonzero order in K"],
+      ["Arche.OrbitTrace.diagonal", "nonzero order in K"],
+      ["Arche.OrbitTrace.byColumns"]
+    ]
+  },
+  "grp.actions.orbit-counting.proof-trace-of-the-averaging-operator": {
+    "proves": "grp.actions.orbit-counting",
+    "steps": [
+      ["Arche.OrbitTrace.column"],
+      ["Arche.OrbitTrace.project", "nonzero order in K"],
+      ["Arche.OrbitTrace.orbitBasis"],
+      ["Arche.OrbitTrace.adaptedTrace", "nonzero order in K", "finite-dimensional V", "supplied basis of U"],
+      ["Arche.OrbitTrace.rows", "nonzero order in K"],
+      ["Arche.OrbitTrace.byRank", "nonzero order in K"],
+      ["Arche.OrbitTrace.byProjection"]
+    ]
+  }
+}

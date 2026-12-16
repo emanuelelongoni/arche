@@ -1,0 +1,24 @@
+id: lin.pivot.unique-hint2
+kind: explanation
+cluster: pivots
+status: draft
+body: Write S = PR. What does an earlier common column eₖ say about column k of P? Which rows can
+  contribute at a free column?
+source:
+  path: library/sources/L.p377-380.unique.json
+  part: unique-task-hint2
+references:
+- arche.pivot.unique
+requires:
+- atom: x.lin.pivot.unique
+  capability: read
+  reason: Keep the original task and permitted moves in view.
+- atom: lin.pivot.reduced
+  capability: apply
+  reason: Identify rows with an earlier pivot and the isolated unit column of each.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Expand the matrix product as sums of row entries with the indicated coefficients.
+- atom: lin.pivot.space
+  capability: apply
+  reason: Take combinations in the direction determined by which matrix has a free column.

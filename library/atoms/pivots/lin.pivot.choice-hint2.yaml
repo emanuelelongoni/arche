@@ -1,0 +1,21 @@
+id: lin.pivot.choice-hint2
+kind: explanation
+cluster: pivots
+status: draft
+body: Try a three by three U with only the top left entry nonzero. What could you alter in the third
+  row of L?
+source:
+  path: library/sources/L.x12.6.json
+  part: choice-hint2
+references:
+- arche.pivot.choice.hints
+requires:
+- atom: x.lin.pivot.choice
+  capability: read
+  reason: Keep the original task and permitted moves in view.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Expand the matrix product as sums of row entries with the indicated coefficients.
+- atom: lin.pivot.lu
+  capability: apply
+  reason: Check the triangular shapes, lower diagonal and which matrix is their product.

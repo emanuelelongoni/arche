@@ -1,0 +1,20 @@
+id: cat.polarity.reflect
+kind: statement
+cluster: cat-polarity
+status: draft
+body: For any relation and any GF-closed A and A′ we have A ⊆ A′ iff F(A′) ⊆ F(A).
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: reflect
+references:
+- S.p396-399.ranges
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF(A) as the rows matching every column of F(A).
+- atom: grp.order.closure-operator
+  capability: read
+  reason: Use only the three closure axioms and the definition of a closed input.
+- atom: cat.quotients.symbols
+  capability: read
+  reason: Compare by ordinary inclusion on both sides.

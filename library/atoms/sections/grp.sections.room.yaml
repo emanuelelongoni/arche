@@ -1,0 +1,37 @@
+id: grp.sections.room
+kind: object
+cluster: sections
+status: draft
+body: Use the semidirect product with A = ℤ/7, Q = ℤ/3 and multipliers m(0), m(1), m(2) equal to 1, 2,
+  4. Use (a, x)(b, y) = (a + m(x)b, x + y), inclusion i(a) = (a, 0) and projection π(a, x) = x. Call a
+  the room and x the floor. For a section h define fₕ by h(x)h(y) = i(fₕ(x, y))h(x + y).
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: room
+references:
+- arche.sections.lifts
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute both addition and multiplication of residues, keeping moduli 7 and 3 separate.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Use the cyclic factors convention with multiplier 2 modulo 7.
+- atom: grp.products.semidirect-product-is-a-group
+  capability: apply
+  reason: Take the group law and identity for the semidirect product as given.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read the injective kernel map i, the projection π and exactness at G.
+- atom: grp.extensions.section
+  capability: read
+  reason: Read πs = id and the lift of the identity.
+relations:
+- relation: specialises
+  target: grp.extensions.factor-set
+  reason: Only the defining equation, written in room coordinates, with Q additive.
+lean:
+  declaration: Arche.Sections.Room.product
+  path: lean/Arche/Lessons/Sections.lean
+  scope: The multiplication in the actual semidirect product. Room.turn encodes the action and Room.extension
+    is its short exact sequence.

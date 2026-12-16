@@ -1,0 +1,21 @@
+id: cat.bidual.slide
+kind: statement
+cluster: cat-bidual
+status: draft
+body: For a real inner product space V put k_y(x) = ⟨x, y⟩. If a linear P ∶ V → V satisfies ⟨Px,
+  y⟩ = ⟨x, Py⟩ for all x,y then P*(k_y) = k_(Py).
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: slide
+references:
+- arche.bidual.rail.answer
+requires:
+- atom: lin.rail.inner
+  capability: read
+  reason: Use a bracket linear in its first slot.
+- atom: cat.bidual.pull
+  capability: read
+  reason: Precompose by P.
+- atom: lin.maps.functional
+  capability: read
+  reason: Read k_y as a linear functional.

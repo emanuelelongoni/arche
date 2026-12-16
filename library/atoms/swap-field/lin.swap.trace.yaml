@@ -1,0 +1,22 @@
+id: lin.swap.trace
+kind: statement
+cluster: swap-field
+status: draft
+body: Write field trace values inside K via the scalar inclusion. For z in K the field trace
+  down to k becomes T(z) = z + z².
+source:
+  path: library/study/swap-field.html
+references: []
+requires:
+- atom: lin.swap.field
+  capability: read
+  reason: Fix the quadratic field with base 𝔽₂.
+lean:
+  path: lean/Arche/Lessons/SwapField.lean
+  declaration: Arche.SwapField.traceFormula
+  scope: The actual Algebra.trace followed by algebraMap, using FiniteField.algebraMap_trace_eq_sum_pow
+    and GaloisField.finrank at degree two.
+annotations:
+  quoted:
+  - Use the finite-field formula for the trace, a sum of the iterates of Frobenius from exponent
+    zero to one below the degree. Its general derivation is separate.

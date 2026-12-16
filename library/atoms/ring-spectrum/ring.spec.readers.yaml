@@ -1,0 +1,21 @@
+id: ring.spec.readers
+kind: statement
+cluster: ring-spectrum
+status: draft
+body: In ℤ/15ℤ the only primes are the distinct kernels P₃ and P₅ of reduction modulo 3 and 5. The
+  clopens D(10) and D(6) are respectively {P₃} and {P₅}.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: readers
+references:
+- arche.spec.fifteen.answer
+requires:
+- atom: ring.spec.open
+  capability: read
+  reason: Read a basic open as a set of primes.
+- atom: ring.spec.factors
+  capability: read
+  reason: Distinguish the ordered pair of reductions.
+- atom: ring.spec.field
+  capability: read
+  reason: Read the two kernel notations.

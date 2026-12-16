@@ -1,0 +1,44 @@
+id: lin.turn.shear-min.proof
+kind: proof
+cluster: quarter-turn
+status: draft
+body: Let N = S − I. For every (x, y) we have N(x, y) = (y, 0), then N(y, 0) = (0, 0). Thus (t
+  − 1)² annihilates S. The only monic constant gives I. Every monic linear candidate t + c leaves
+  a 1 above the diagonal.
+source:
+  path: library/sources/L.x4.9.json
+  part: shear-min.proof
+references:
+- arche.turn.displacement
+proves: lin.turn.shear-min
+requires:
+- atom: lin.turn.shear
+  capability: read
+  reason: Use the real shear with its 1 above the diagonal.
+- atom: lin.turn.minimal
+  capability: apply
+  reason: Check annihilation by substitution and exclude all lower monic degrees.
+relations:
+- relation: illuminates
+  target: lin.involution.shift
+  reason: Compare a square-zero displacement. That correspondence assumes characteristic two and
+    says nothing about a real involution.
+steps:
+- id: displacement
+  output: Compute S − I on a column.
+- id: squareZero
+  output: Follow the result through N again.
+  after:
+  - displacement
+- id: quadraticMin
+  output: Exclude both lower degrees by the constant and top right tests.
+  after:
+  - squareZero
+- id: shearMin
+  output: Identify the minimal polynomial.
+  after:
+  - quadraticMin
+lean:
+  path: lean/Arche/Lessons/Linear/QuarterTurn.lean
+  declaration: Arche.QuarterTurn.shearMin
+  scope: Square-zero displacement followed by exclusion of lower monic degrees.

@@ -1,0 +1,55 @@
+id: x.mod.balance.transfer.solution
+kind: solution
+cluster: balance
+status: draft
+body: Reconstruct the instruction. The maps are ℤ-linear and q(p(n)) = n + (−n) = 0 for each n,
+  so im p ⊆ ker q. Conversely, x + y = 0 forces y = −x, so (x,y) = p(x). Thus im p = ker q = {(x,−x)
+  ∣ x ∈ ℤ} in ℤ². Exactness makes ker q / im p trivial. For the counters reaching (t,t) from home
+  instead requires 2n = t.
+source:
+  path: library/sources/A.p194-197.complex.json
+  part: transfer.solution
+references:
+- arche.balance.recover
+solves: x.mod.balance.transfer
+requires:
+- atom: grp.products.direct-product
+  capability: compute
+  reason: Add and subtract pairs of integers one coordinate at a time.
+- atom: mod.balance.linear
+  capability: read
+  reason: Use ker g for the inputs killed by g and im f for the outputs attained by f.
+- atom: mod.balance.test
+  capability: apply
+  reason: Use the zero composite to include the image in the kernel before forming a quotient.
+- atom: mod.balance.exact
+  capability: read
+  reason: Test equality of the incoming image and outgoing kernel at the indicated term.
+- atom: mod.balance.homology
+  capability: read
+  reason: Identify the numerator, denominator and representative of a middle class.
+- atom: mod.balance.vanishing
+  capability: apply
+  reason: Turn equality at the pair into vanishing of every middle class.
+steps:
+- id: run
+  output: Each transfer passes the audit.
+- id: recover
+  output: The first entry reconstructs the transfer on the kernel.
+- id: quotient
+  output: The two inclusions force every middle class to vanish.
+  after:
+  - run
+  - recover
+- id: return
+  output: Reaching a diagonal counter pair requires twice the input to equal its common entry.
+lean:
+  declaration: Arche.Balance.transfer
+  path: lean/Arche/Lessons/Balance.lean
+  scope: Composite, kernel membership, reconstruction by the first entry, equality and all classes
+    zero. The return is fromHome.
+relations:
+- relation: contrasts-with
+  target: x.mod.balance.counters.solution
+  reason: For the optional return, compare the reverse inclusion for a transfer with that for the
+    stated double step.

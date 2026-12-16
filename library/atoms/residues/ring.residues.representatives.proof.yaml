@@ -1,0 +1,45 @@
+id: ring.residues.representatives.proof
+cluster: residues
+kind: proof
+status: draft
+body: Choose the unique remainder in each class. Reducing the class gives the same number
+  as taking the smaller remainder. Conversely take classes of the readings. These agree under
+  reduction by the defining equations. Each class is recovered by the class of its representative
+  and each representative by the bound. The blank level has the unique value 0.
+source:
+  path: library/sources/A.xVIII.1.19.json
+  part: representatives-proof
+references:
+- arche.residues.digits
+proves: ring.residues.representatives
+requires:
+- atom: ring.residues.tower
+  capability: read
+  reason: Select a representative of every coordinate.
+- atom: ring.residues.readings
+  capability: read
+  reason: Use the reduction equations to reconstruct the tuple.
+- atom: ring.residues.division
+  capability: read
+  reason: Use the range to prove both returns.
+lean:
+  declaration: Arche.Residues.representatives
+  path: lean/Arche/Lessons/Rings/Residues.lean
+  scope: A coordinatewise equivalence for p > 0. The lemma blank and the positive-index equivalence
+    withBlank handle r = 0.
+steps:
+- id: choose
+  output: Remainders are bounded and reduce correctly.
+  inputs:
+  - ring.residues.tower
+  - ring.residues.division
+- id: classes
+  output: Their converse gives compatible classes.
+  after:
+  - choose
+  inputs:
+  - ring.residues.readings
+- id: return
+  output: Both composites act as the identity.
+  after:
+  - classes

@@ -1,0 +1,28 @@
+id: grp.pointed.rows
+kind: problem
+cluster: pointed-action
+status: draft
+body: Match each red lamp with a different blue lamp. Every command must carry a matched pair to a matched
+  pair. Is it possible? Can R1 and B2 be partners? Can a command carry R1 to its partner?
+source:
+  path: library/study/pointed-action.html
+  first: 18
+  last: 46
+references: []
+requires:
+- atom: grp.pointed.lamps
+  capability: read
+  reason: Keep the colours, command rule and two circles fixed.
+task:
+  tools: Use only the switchboard rule.
+  hints:
+  - prompt: Cover the circles. What information does a command read and what can it never change?
+    requires:
+    - atom: grp.pointed.lamps
+      capability: read
+      reason: Read the effect on colour and number.
+  - prompt: Light only the circles. Can a command keep red still and move blue?
+    requires:
+    - atom: grp.permutations.cycle
+      capability: compute
+      reason: Use just the definition of a transposition to test the two circles.

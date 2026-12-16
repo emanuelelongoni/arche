@@ -1,0 +1,62 @@
+id: x.grp.labels.extension
+kind: problem
+cluster: labels
+status: draft
+body: Let V = C₂ × C₂ and W = C₄ × C₂ with coordinate addition. Set h(0) = 0 and h(1) = 2 in C₄.
+  Check that j(x,y) = (h(x),y) is an injective homomorphism. Show that s(x,y) = (y,x) and t(x,y)
+  = (x+y,y) are automorphisms of V. For each f among s and t, construct an automorphism F of W satisfying
+  F(j(v)) = j(f(v)) for every v in V or prove that none exists.
+source:
+  path: library/study/labels.html
+  first: 156
+  last: 211
+references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Use additive notation with identity zero and additive inverses.
+- atom: grp.zoo.cn
+  capability: compute
+  reason: Use just the additive model of Cₙ, reducing each sum modulo n.
+- atom: grp.products.direct-product
+  capability: compute
+  reason: Add coordinates separately using the modulus of that factor.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Check a sum before and after the map. Composites act rightmost first.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: An automorphism must be both additive and bijective on the entire group.
+task:
+  tools: Use sums and explicit maps. Prove the installation and both local symmetries before the
+    extension tests.
+  hints:
+  - prompt: What happens to z + z under an additive map? Which installed settings are doubles?
+    requires:
+    - atom: grp.foundations.group
+      capability: read
+      reason: Use additive notation with identity zero and additive inverses.
+    - atom: grp.zoo.cn
+      capability: compute
+      reason: Use just the additive model of Cₙ, reducing each sum modulo n.
+    - atom: grp.products.direct-product
+      capability: compute
+      reason: Add coordinates separately using the modulus of that factor.
+    - atom: grp.homs.homomorphism
+      capability: read
+      reason: Check a sum before and after the map. Composites act rightmost first.
+  - prompt: Follow (1,0) around the square. For a construction, try a turn that depends on the second
+      switch.
+    requires:
+    - atom: grp.zoo.cn
+      capability: compute
+      reason: Use just the additive model of Cₙ, reducing each sum modulo n.
+    - atom: grp.products.direct-product
+      capability: compute
+      reason: Add coordinates separately using the modulus of that factor.
+    - atom: grp.homs.homomorphism
+      capability: read
+      reason: Check a sum before and after the map. Composites act rightmost first.
+    - atom: grp.homs.kinds-of-homomorphism
+      capability: read
+      reason: An automorphism must be both additive and bijective on the entire group.

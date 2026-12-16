@@ -1,0 +1,59 @@
+id: top.infinity.recover.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: Inherit Hausdorffness from the ambient space. Separate i(x) and p by disjoint opens. The
+  preimage of the first gives an open about x inside the compact set missed by the second. If
+  X were compact its image would be closed. The singleton complement would be a nonempty open
+  missing the dense image.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: recover.proof
+references:
+- B.p098-101.recovery
+requires:
+- atom: top.infinity.target
+  capability: read
+  reason: Read the embedding, one-point remainder and density condition.
+- atom: top.infinity.embedding
+  capability: read
+  reason: Interpret the topology on the copy, the injection and its traces.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.infinity.transport
+  capability: apply
+  reason: At restrict inherit separation via the embedding. At exclude preserve compactness.
+- atom: top.sep.pairs
+  capability: apply
+  reason: At split separate the old point from p.
+- atom: top.infinity.forced.proof
+  capability: apply
+  reason: At trap apply the open-to-compact direction.
+- atom: top.sep.closed
+  capability: apply
+  reason: At exclude close the image and open its complement.
+- atom: top.base.dense
+  capability: apply
+  reason: At exclude test the complement of the image.
+proves: top.infinity.recover
+steps:
+- id: restrict
+  output: Inherit Hausdorffness.
+- id: split
+  output: Take disjoint neighbourhoods.
+  after:
+  - restrict
+- id: trap
+  output: Produce a compact neighbourhood of x.
+  after:
+  - split
+- id: exclude
+  output: Rule out compactness.
+  after:
+  - trap
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.recover
+  scope: For Y in any universe, recover proves that each point of X has at least one
+    compact neighbourhood.

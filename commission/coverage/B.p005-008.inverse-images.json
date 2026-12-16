@@ -1,0 +1,65 @@
+{
+  "guide": "library/evidence/sierpinski.md",
+  "imports": {
+    "top.sierpinski.audit.proof": {
+      "revision": "a34ebaab7a63024b1d4e20da986967ee295ec9aa",
+      "test": "tests/sierpinski.lean",
+      "result": "passed",
+      "declaration": "Arche.Sierpinski.audit",
+      "sha256": "a4587655a73801fd95b741b816e514d2522cf3c4840d71917f0ae0c807fe2508",
+      "local_imports": {"version": 1, "sha256": "77d34fe2bf38afdbdcb38da2b83446ffafb979cba9540574ed9d872dd5622c88"},
+      "evidence": "library/evidence/sierpinski.md",
+      "scope": "Arbitrary source and target spaces. copyOnes identifies the pulled-back patch using readWrite."
+    },
+    "top.sierpinski.catch.proof": {
+      "revision": "a34ebaab7a63024b1d4e20da986967ee295ec9aa",
+      "test": "tests/sierpinski.lean",
+      "result": "passed",
+      "declaration": "Arche.Sierpinski.catchRow",
+      "sha256": "b5bcf9275cae502bcd04d4064c2b2b80a41b9a0142f8b405da67955e3335d28e",
+      "local_imports": {"version": 1, "sha256": "77d34fe2bf38afdbdcb38da2b83446ffafb979cba9540574ed9d872dd5622c88"},
+      "evidence": "library/evidence/sierpinski.md",
+      "scope": "The specific row and its specific failed copy, for every offending U."
+    },
+    "top.sierpinski.columns.proof": {
+      "revision": "a34ebaab7a63024b1d4e20da986967ee295ec9aa",
+      "test": "tests/sierpinski.lean",
+      "result": "passed",
+      "declaration": "Arche.Sierpinski.columns",
+      "sha256": "12dadd35fefa10f10b180f7acc90c1bae1429610c0defe5d61e65c3d277e4d87",
+      "local_imports": {"version": 1, "sha256": "77d34fe2bf38afdbdcb38da2b83446ffafb979cba9540574ed9d872dd5622c88"},
+      "evidence": "library/evidence/sierpinski.md",
+      "scope": "Uses Arche.MapFamily.pointTest with the pointwise topology specified explicitly. No joint continuity is asserted."
+    },
+    "top.sierpinski.repair.proof": {
+      "revision": "a34ebaab7a63024b1d4e20da986967ee295ec9aa",
+      "test": "tests/sierpinski.lean",
+      "result": "passed",
+      "declaration": "Arche.Sierpinski.classify",
+      "sha256": "dee1a55ca2d3b8e23e95dead696778e2ba9e841308fb6c94251c3f03dc957066",
+      "local_imports": {"version": 1, "sha256": "77d34fe2bf38afdbdcb38da2b83446ffafb979cba9540574ed9d872dd5622c88"},
+      "evidence": "library/evidence/sierpinski.md",
+      "scope": "Take b = false, exchanging both operations. noSites false checks the empty survey."
+    },
+    "top.sierpinski.wrong.proof": {
+      "revision": "a34ebaab7a63024b1d4e20da986967ee295ec9aa",
+      "test": "tests/sierpinski.lean",
+      "result": "passed",
+      "declaration": "Arche.Sierpinski.wrongFibre",
+      "sha256": "0f06f99232ba79dc64c9a43a894e600201192faeec79051270eaa88728408fa1",
+      "local_imports": {"version": 1, "sha256": "77d34fe2bf38afdbdcb38da2b83446ffafb979cba9540574ed9d872dd5622c88"},
+      "evidence": "library/evidence/sierpinski.md",
+      "scope": "Applies test false after identifying the complement on both possible outputs."
+    },
+    "top.sierpinski.zero.proof": {
+      "revision": "a34ebaab7a63024b1d4e20da986967ee295ec9aa",
+      "test": "tests/sierpinski.lean",
+      "result": "passed",
+      "declaration": "Arche.Sierpinski.test",
+      "sha256": "99a3873246713e9d40edce46978497a079261d71e83bad7c8a8bc9849705d8fa",
+      "local_imports": {"version": 1, "sha256": "77d34fe2bf38afdbdcb38da2b83446ffafb979cba9540574ed9d872dd5622c88"},
+      "evidence": "library/evidence/sierpinski.md",
+      "scope": "Take b = false. The source space is arbitrary."
+    }
+  }
+}

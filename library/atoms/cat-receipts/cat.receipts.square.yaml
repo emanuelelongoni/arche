@@ -1,0 +1,15 @@
+id: cat.receipts.square
+kind: definition
+cluster: cat-receipts
+status: draft
+body: In the arrow category of sets, an object is a function f ∶ A₀ → A₁. An arrow from f to g
+  ∶ B₀ → B₁ consists of functions u ∶ A₀ → B₀ and v ∶ A₁ → B₁ with g ∘ u = v ∘ f. Compose componentwise.
+source:
+  path: library/sources/S.p438-441.arrows.json
+  part: square
+references:
+- S.p438-441.arrows
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the two routes across a square and compose functions.

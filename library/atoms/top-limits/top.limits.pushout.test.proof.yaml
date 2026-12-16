@@ -1,0 +1,48 @@
+id: top.limits.pushout.test.proof
+kind: proof
+cluster: top-limits
+status: draft
+body: |-
+  Check the two restrictions before removing the quotient map. Continuity of v
+  gives both restrictions by composition. Conversely, if they are continuous,
+  the composite of the quotient map with v is continuous by the disjoint union
+  test. The quotient test then gives continuity of v.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: pushout.test.proof
+references:
+- arche.topology.proofs
+requires:
+- atom: top.limits.pushout
+  capability: apply
+  reason: Compose with both continuous coprojections.
+- atom: top.limits.coproduct
+  capability: apply
+  reason: Use both pieces to test the map out of their disjoint union.
+- atom: top.limits.quoted-sum
+  capability: apply
+  reason: In reverse, recover continuity on the disjoint union from both restrictions.
+- atom: top.limits.quoted-quotient
+  capability: apply
+  reason: In reverse, remove the quotient map.
+steps:
+- id: forward
+  output: Compose with each coprojection.
+- id: pieces
+  output: Use the disjoint union test.
+  after:
+  - forward
+- id: descend
+  output: Use the quotient source test.
+  after:
+  - pieces
+lean:
+  declaration: Arche.TopologyTests.pushTest
+  path: lean/Arche/Lessons/TopologyTests.lean
+  scope: Both directions for all targets and functions. The defining functions need no continuity
+    for this test alone.
+proves: top.limits.pushout.test
+details:
+  quoted:
+  - continuous_sum_dom
+  - continuous_coinduced_dom

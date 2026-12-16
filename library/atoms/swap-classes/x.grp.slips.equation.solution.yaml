@@ -1,0 +1,23 @@
+id: x.grp.slips.equation.solution
+kind: solution
+cluster: swap-classes
+status: draft
+body: The identity has its own class and is the whole centre. One cycle accounts for both cycles
+  and one swap for all three swaps. Their centraliser indices 2 and 3 therefore occur once each.
+source:
+  path: library/sources/A.p214-217.q02.json
+  part: equation.solution
+references:
+- arche.slips.return
+requires:
+- atom: grp.slips.formula
+  capability: apply
+  reason: Identify the classes, centre and both indices.
+- atom: grp.slips.equation.proof
+  capability: apply
+  reason: Use the enumeration and centraliser tests in the check.
+solves: x.grp.slips.equation
+lean:
+  path: lean/Arche/Lessons/Actions/SwapClasses.lean
+  declaration: Arche.SwapClasses.equation
+  scope: The S₃ case only, including the two specific indices. allClasses checks the choice of representatives.

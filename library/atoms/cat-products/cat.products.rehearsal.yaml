@@ -1,0 +1,25 @@
+id: cat.products.rehearsal
+kind: problem
+cluster: cat-products
+status: draft
+body: |-
+  Let L = {off, on}. A desk records (l, n) in L × ℕ and a printer
+  takes (n, l) in ℕ × L, where n is a cue number. Write a, b for the
+  first and second desk projections and c, d for the printer projections.
+  Is c ∘ F = a a possible equation for a converter F from desk to printer?
+  Give both converters F and G, preserving the values, and all four
+  projection equations. Trace (on, 7) there and back and check both trips
+  on arbitrary inputs.
+source:
+  path: library/sources/S.p132-135.q02.json
+  part: rehearsal
+references: [S.p132-135.q02.rehearsal]
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The proposed comparison requires the targets of the composite and the direct arrow.
+- atom: cat.products.binary
+  capability: read
+  reason: Read the two coordinate projections in each order.
+task:
+  hints: [cat.products.rehearsal-hint1, cat.products.rehearsal-hint2]

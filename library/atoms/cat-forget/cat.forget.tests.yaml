@@ -1,0 +1,18 @@
+id: cat.forget.tests
+kind: definition
+cluster: cat-forget
+status: draft
+body: For a fixed pair G, H, test the function on arrows Grp(G, H) → Set(UG, UH). Faithfulness
+  asks for injectivity at every pair. Fullness asks for surjectivity at every pair.
+source:
+  path: library/sources/S.p270-273.tests.json
+  part: tests
+references:
+- S.p270-273.tests
+requires:
+- atom: cat.forget.underlying
+  capability: read
+  reason: Fix both endpoints before testing their tables.
+- atom: cat.cancel.functions
+  capability: read
+  reason: Test whether equal tables force equal arrows and whether every table is reached.

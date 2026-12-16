@@ -1,0 +1,35 @@
+id: cat.polarity.triangles
+kind: statement
+cluster: cat-polarity
+status: draft
+body: For these relation-induced poset functors, η and ε have the arrows of the two bounds as components.
+  F applied to η at A followed by ε at F(A) is the identity of F(A). The unit at G(B) followed by
+  G applied to ε at B is the identity of G(B).
+source:
+  path: library/sources/S.p416-419.triangles.json
+  part: triangles
+references:
+- S.p416-419.triangles
+- S.p416-419.two-paths
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: cat.polarity.adjunction
+  capability: read
+  reason: Read the natural bijection in the relation-induced poset categories.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the composite from matching endpoints and compare with an identity.
+- atom: cat.polarity.units
+  capability: read
+  reason: Identify each component.
+- atom: cat.polarity.bounds
+  capability: read
+  reason: Interpret the original two inclusions.
+- atom: cat.polarity.dual
+  capability: read
+  reason: Read the second arrow in the reversed order.
+- atom: cat.forget.functor
+  capability: read
+  reason: Apply F and G to the indicated components.

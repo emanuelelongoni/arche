@@ -1,0 +1,16 @@
+id: lin.swap.lines
+kind: statement
+cluster: swap-field
+status: draft
+body: For the swap S on V the diagonal D is fixed pointwise. The first axis A complements D,
+  but no S-stable subspace complements D.
+source:
+  path: library/study/swap-field.html
+references: []
+requires:
+- atom: lin.swap.context
+  capability: read
+  reason: Identify the two axes and the diagonal.
+- atom: lin.maps.direct
+  capability: read
+  reason: Read a complement as a direct sum.

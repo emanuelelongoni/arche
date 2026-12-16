@@ -1,0 +1,18 @@
+id: x.grp.cosets.one-way-transfer
+kind: problem
+cluster: cosets
+status: draft
+body: For H ≤ G compare xH ⊆ Hx and xH = Hx with conjugation tests. Can the inclusion be strict?
+  For the integer translations on ℚ, d(q) = 2q and t₁(q) = q + 1, locate t₁d relative to dH and
+  Hd. Give a hypothesis on H alone ruling out strict inclusion.
+source:
+  path: library/evidence/one-way.md
+references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: Distinguish multiplication of every member of H on the left from multiplication on the
+    right.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: Read xHx⁻¹ as the full image of H under conjugation by x.

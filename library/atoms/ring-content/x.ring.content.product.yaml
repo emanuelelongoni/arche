@@ -1,0 +1,20 @@
+id: x.ring.content.product
+kind: problem
+cluster: ring-content
+status: draft
+body: In ℤ[X] predict the content of (6X + 9)(6X + 4). Justify the exact answer without expanding,
+  identifying where Gauss’s lemma applies. Then expand and take the gcd of the three coefficients.
+source:
+  path: library/sources/R.p155-158.gauss.json
+  part: product
+references:
+- arche.content.product
+requires:
+- atom: ring.content.gcd
+  capability: read
+  reason: Seek positive content in the integer polynomial ring.
+task:
+  allowed: Gauss’s lemma and integer gcd arithmetic. Expand only in the second part.
+  hints:
+  - ring.content.product-hint1
+  - ring.content.product-hint2

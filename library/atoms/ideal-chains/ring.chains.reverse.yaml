@@ -1,0 +1,17 @@
+id: ring.chains.reverse
+kind: statement
+cluster: ideal-chains
+status: draft
+body: If every two-sided ideal of a ring is finitely generated, the ring satisfies ACC.
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: reverse
+references:
+- R.p183-186.criteria
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Read the sequence condition on all two-sided ideals.
+- atom: ring.chains.generation
+  capability: read
+  reason: Recognise finite generation inside the ambient ring.

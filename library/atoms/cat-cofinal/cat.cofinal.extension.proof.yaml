@@ -1,0 +1,52 @@
+id: cat.cofinal.extension.proof
+kind: proof
+cluster: cat-cofinal
+status: draft
+body: |-
+  **Borrow an answer.** Write a for the given legs. At i choose a
+  retained j ≥ i and set bᵢ = aⱼ ∘ D(i, j). Any extension needs this
+  equation. We must show we can use it without specifying j.
+
+  **Compare.** For two choices j and k use directedness in I to
+  reach a common stage, then cofinality to reach a retained u.
+  Both j ≤ u and k ≤ u remain comparisons in J. Replace aⱼ by
+  aᵤ ∘ D(j, u), regroup and compose the two diagram arrows.
+  This gives aᵤ ∘ D(i, u) through either j or k.
+
+  **Check.** For i ≤ h choose one retained j ≥ h. The same choice
+  works at i, giving bₕ ∘ D(i, h) = aⱼ ∘ D(i, j) = bᵢ.
+  For a retained i use i itself and the identity arrow. Hence the
+  extension keeps the given legs. The forced formula gives uniqueness.
+source:
+  path: library/study/cofinal-stages.html
+references: []
+proves: cat.cofinal.extension
+requires:
+- atom: cat.cofinal.order
+  capability: apply
+  reason: Choose a retained stage above each input and lift a common bound into J.
+- atom: cat.cofinal.cocone
+  capability: apply
+  reason: Rewrite retained legs through u and force any full leg through j.
+- atom: cat.cofinal.diagram
+  capability: apply
+  reason: Compose via j or k, then check compatibility via h and use the identity at i.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Reassociate the three arrows before applying the diagram law.
+steps:
+- id: borrow
+  output: The proposed formula goes from D(i) to X.
+- id: meet
+  after: [borrow]
+  output: The two retained choices have a common retained upper bound.
+- id: independent
+  after: [meet]
+  output: The resulting arrows agree by factoring both through u.
+- id: check
+  after: [independent]
+  output: The legs agree along every arrow, restrict correctly and are forced.
+lean:
+  declaration: Arche.CofinalStages.extension
+  path: lean/Arche/Lessons/Category/CofinalStages.lean
+  scope: Fixed vertex in an arbitrary category. retainedBound, through, independent and reconstruct implement the four steps.

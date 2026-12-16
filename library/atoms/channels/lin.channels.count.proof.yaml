@@ -1,0 +1,48 @@
+id: lin.channels.count.proof
+kind: proof
+cluster: channels
+status: draft
+body: The coordinates forced to vanish are exactly those past the first k in each row. Each later
+  slot reappears k places to its left. Read the remaining entries as a free array. Invert the reading
+  by zero padding. These linear maps are inverse on the kernel. Sum the dimensions of the free arrays.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: count.proof
+references:
+- arche.channels.read
+proves: lin.channels.count
+requires:
+- atom: lin.channels.iterate
+  capability: apply
+  reason: Read off exactly which inputs are forced to be zero.
+- atom: lin.channels.rows
+  capability: read
+  reason: Use one row for each zero block and number slots from the left.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.maps.coordinates
+  capability: apply
+  reason: Read off arbitrary free coordinates and put them back with zero padding.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Check the two coordinate operations preserve addition and scaling.
+steps:
+- id: silent
+  output: Every later slot must vanish and that suffices.
+- id: freeSlots
+  output: Restrict to the free slots and invert by zero padding.
+  after:
+  - silent
+- id: count
+  output: Sum the dimensions of these coordinate spaces.
+  after:
+  - freeSlots
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.count
+  scope: The actual kernel dimension, via the explicit linear equivalence freeSlots.
+annotations:
+  quoted:
+  - Use invariance under linear equivalence and the finite product dimension formulas Module.finrank_pi_fintype
+    and Module.finrank_pi.

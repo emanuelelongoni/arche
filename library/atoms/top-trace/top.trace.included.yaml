@@ -1,0 +1,20 @@
+id: top.trace.included
+kind: statement
+cluster: top-trace
+status: draft
+body: K ⊆ F, so any path inside K stays in F.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: included
+references:
+- arche.trace.extend
+requires:
+- atom: top.trace.curve
+  capability: read
+  reason: Read the cutoff.
+- atom: top.trace.full
+  capability: read
+  reason: Read the positive domain.
+- atom: top.trace.paths
+  capability: read
+  reason: Read pointwise path containment.

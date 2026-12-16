@@ -1,0 +1,38 @@
+id: mod.present.colours
+kind: statement
+cluster: presentation
+status: draft
+body: For strides with columns (2,2),(4,10), two points are joined exactly when their labels (x
+  mod 2,(y−x) mod 6) agree. This linear labelling identifies the cokernel with C₂ × C₆ of order
+  12. The abelian row presentation with those two rows has the same relations and invariant factors
+  2 and 6.
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: colours
+references:
+- arche.present.walk.answer
+requires:
+- atom: mod.present.bases
+  capability: read
+  reason: Read the ordered columns of the move matrix.
+- atom: mod.present.cokernel
+  capability: read
+  reason: Compare classes of positions.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Read each cyclic residue label.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Read the pair of labels as a group.
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: Use part 1 to interpret the transposed relation matrix.
+- atom: grp.abelian.invariant-factors
+  capability: read
+  reason: Use the convention of part 2.
+- atom: mod.balance.linear
+  capability: read
+  reason: Read the claim of linearity for the label map.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Identify the group by a bijection on classes.

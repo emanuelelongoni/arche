@@ -1,0 +1,21 @@
+id: ring.witt.false-equal.witness
+cluster: wedderburn
+kind: witness
+status: draft
+body: |-
+  Set a = 4 and d = n = 3. We divide 63 by itself. The quotient is 1, which Φ₃(4) =
+  21 does not divide.
+source:
+  path: library/sources/A.xVII.5.13.json
+  part: equal
+references:
+- arche.witt.tests
+requires:
+- atom: ring.witt.prime
+  capability: apply
+  reason: Compute Φ₃(4) from X² + X + 1.
+lean:
+  declaration: Arche.Witt.equalIndices
+  path: lean/Arche/Lessons/Rings/Witt.lean
+  scope: Exact self-division, quotient and failure with Φ₃(4) evaluated by newBase.
+refutes: ring.witt.false-equal

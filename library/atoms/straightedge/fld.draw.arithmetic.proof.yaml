@@ -1,0 +1,53 @@
+id: fld.draw.arithmetic.proof
+kind: proof
+cluster: straightedge
+status: draft
+body: Reflect s about u with a circle to obtain 2u−s. For distinct u,s the two circles centred at
+  the ends through each other meet at horizontal coordinate (u+s)/2 and heights ±d with d² = 3(s−u)²/4,
+  by substitution. Join them for a vertical and cross the baseline. Halve u using 0 and reflect
+  s in the half for u−s. Use an existing mark for coincident inputs. Bisect at −1,1 and 0,2 for
+  the vertical axis and x = 1. Copy numbers between axes with circles centred at the origin. For
+  s ≠ 0 join (s,0) to (0,u) to meet x = 1 at height h = u−u/s. Circles about (0,0) and (0,1) through
+  (1,h) also give (−1,h). Join and cross the vertical axis to copy h home. Subtract h from u. Divide
+  by the reciprocal for multiplication, handling zero directly. Thus all rationals are available.
+  For r ≥ 0 take centre ((1−r)/2,0) through (1,0). On the vertical axis the equation reduces to
+  y² = r. Copy either sign home.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: arithmetic.proof
+references:
+- arche.draw.build.answer
+proves: fld.draw.arithmetic
+steps:
+- id: bisect
+  output: Use reflection and the two circles.
+  after: []
+- id: divide
+  output: Use the unit post and project the height.
+  after:
+  - bisect
+- id: multiply
+  output: Use the reciprocal.
+  after:
+  - divide
+- id: extract
+  output: Use the diameter with endpoints −r and 1.
+  after:
+  - multiply
+requires:
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+- atom: fld.draw.plane
+  capability: read
+  reason: Read Cartesian points, the line and circle equations and field of definition.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use closure under real field operations and divide only by a nonzero number.
+- atom: fld.draw.square-root
+  capability: apply
+  reason: Obtain nonzero opposite heights when the endpoints are distinct.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.arithmetic
+  scope: Rational marks, subtraction, products, nonzero division and both signs of square roots.

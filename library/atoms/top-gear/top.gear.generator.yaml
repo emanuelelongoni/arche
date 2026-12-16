@@ -1,0 +1,35 @@
+id: top.gear.generator
+kind: statement
+cluster: top-gear
+status: draft
+body: In the logged ring the new generator −1 acts by 0 → 2 → 1 → 0. Command n in the new convention
+  acts by −n and the return subgroup is unchanged. Three old turns act trivially and fail to generate
+  ℤ.
+source:
+  path: library/study/dial.html
+  first: 187
+  last: 192
+references: []
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: top.gear.log
+  capability: read
+  reason: Read the marked ring of teeth and count signed steps in the old orientation.
+- atom: grp.actions.action
+  capability: read
+  reason: Read the identity and product laws for a left action in form 1.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Read the fixing condition at a specified point.
+- atom: grp.cosets.eg-residue-classes
+  capability: read
+  reason: Read a coset of a subgroup of integer multiples as a residue class.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Ask whether every winding is an integer multiple of the proposed generator.
+relations:
+- relation: illuminates
+  target: grp.zoo.z-automorphisms
+  reason: See the effect of the sign choice on a fixed set of three positions.

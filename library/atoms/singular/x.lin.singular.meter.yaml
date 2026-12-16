@@ -1,0 +1,23 @@
+id: x.lin.singular.meter
+kind: problem
+cluster: singular
+status: draft
+body: With A of rows (9,12,0) and (−12,−16,0), send v · X along one real cable and output g(v ·
+  X)u. Find unit v in ℝ³, positive gain g and unit u in ℝ² working for every X. Which outputs occur
+  and which inputs give silence? If familiar, record the pairing as a simple tensor.
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: meter
+references:
+- arche.singular.meter
+requires:
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: read
+  reason: Read real pairs and triples, dot products and unit vectors.
+details:
+  hints:
+  - Try just the first control, then just the second. Can one output arrow serve both before normalisation?
+  - Try (3,−4) as output. Find the scalar it needs. What does each normalisation cost?

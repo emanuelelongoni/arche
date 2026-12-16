@@ -1,0 +1,24 @@
+id: mod.tor.flat
+kind: definition
+cluster: cyclic-tor
+status: draft
+body: Call the left ℤ-module N flat if tensoring on the right by N takes every exact row of right
+  ℤ-modules to an exact row.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: flat
+references:
+- A.p527-530.flat
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Interpret the right and left scalar actions by integer multiples.
+- atom: mod.balance.linear
+  capability: read
+  reason: Read linear arrows between ℤ-modules, including their input and output groups.
+- atom: mod.tor.tensor
+  capability: read
+  reason: Read the tensor sign over ℤ with the second module held fixed.
+- atom: mod.balance.exact
+  capability: read
+  reason: Use the image and kernel criterion for exactness.

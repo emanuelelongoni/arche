@@ -1,0 +1,50 @@
+{
+  "guide": "library/evidence/yoneda.md",
+  "imports": {
+    "cat.yoneda.build.proof": {
+      "revision": "23143acebf9b727c803ac0e3988efd7e16bffbcb",
+      "test": "tests/yoneda.lean",
+      "result": "passed",
+      "declaration": "Arche.Yoneda.build",
+      "sha256": "772980e6c9dfd499e03559de99630e46ac23ad1776dcd6da8ce1904c8bdeb092",
+      "evidence": "library/evidence/yoneda.md",
+      "scope": "The natural lemma evaluates F.map_comp on e and build uses that equality for each naturality square."
+    },
+    "cat.yoneda.read.proof": {
+      "revision": "23143acebf9b727c803ac0e3988efd7e16bffbcb",
+      "test": "tests/yoneda.lean",
+      "result": "passed",
+      "declaration": "Arche.Yoneda.readBuilt",
+      "sha256": "2415390820079755f36591bddee30e8e7717e992e2893432174b21125afdf423",
+      "evidence": "library/evidence/yoneda.md",
+      "scope": "Use the identity map law on e at arbitrary A and F."
+    },
+    "cat.yoneda.recover.proof": {
+      "revision": "23143acebf9b727c803ac0e3988efd7e16bffbcb",
+      "test": "tests/yoneda.lean",
+      "result": "passed",
+      "declaration": "Arche.Yoneda.buildRead",
+      "sha256": "a74ed97951c9c25d740bce885f83b9c27f400c504547b9ba03c19ceeeeca1afd",
+      "evidence": "library/evidence/yoneda.md",
+      "scope": "chase uses the given naturality equation at id_A, removes that identity and buildRead compares all component functions."
+    },
+    "cat.yoneda.core.proof": {
+      "revision": "23143acebf9b727c803ac0e3988efd7e16bffbcb",
+      "test": "tests/yoneda.lean",
+      "result": "passed",
+      "declaration": "Arche.Yoneda.core",
+      "sha256": "a12f0ac0eb722e039582365c0e5a40a4cbba83bbcd39c2a2ce12690bfe943f71",
+      "evidence": "library/evidence/yoneda.md",
+      "scope": "The equivalence at fixed A and F uses build, readBuilt and buildRead. tau compares it with the canonical TauCeti specialisation."
+    },
+    "cat.yoneda.repairs.proof": {
+      "revision": "23143acebf9b727c803ac0e3988efd7e16bffbcb",
+      "test": "tests/yoneda.lean",
+      "result": "passed",
+      "declaration": "Arche.Yoneda.classify",
+      "sha256": "8879d841a82e2299d46d424a727a34d51f36f4f9911766cf66e1724c24972e3d",
+      "evidence": "library/evidence/yoneda.md",
+      "scope": "Bundle the change equation and recover the fixed tile. Conversely use naturality of poster. The gallery theorem distinguishes the rules, splits the name at Bool and applies evaluate to addGreen."
+    }
+  }
+}

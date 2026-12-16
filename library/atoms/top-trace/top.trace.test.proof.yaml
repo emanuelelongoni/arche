@@ -1,0 +1,33 @@
+id: top.trace.test.proof
+kind: proof
+cluster: top-trace
+status: draft
+body: Pass from each failure to the other. Different colours occur at two inputs, so the two fibres
+  are nonempty. Both are open by continuity and discreteness. They partition X. Conversely colour
+  one piece of a separation blue and the other red. Both occur, and inverse images are open since
+  the two singletons recover the pieces while ∅ and the whole target pull back to ∅ and X.
+source:
+  path: library/sources/B.x2.1.json
+  part: test.proof
+references:
+- arche.trace.colours
+requires:
+- atom: top.trace.connected
+  capability: apply
+  reason: At read, exclude a partition by two nonempty open sets.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At read and write, test the two singletons, ∅ and the whole target.
+proves: top.trace.test
+steps:
+- id: read
+  output: The two fibres of distinct outputs would separate X.
+- id: write
+  output: A separation gives a continuous nonconstant function.
+  after:
+  - read
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.twoColours
+  scope: Arbitrary X. The reverse implication colours the first open true and the second false. The
+    discrete fibre criterion includes the empty and whole inverse images.

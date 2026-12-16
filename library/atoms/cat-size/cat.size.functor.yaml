@@ -1,0 +1,20 @@
+id: cat.size.functor
+kind: definition
+cluster: cat-size
+status: draft
+body: |-
+  A functor assigns an object to each object and an arrow
+  to each arrow, between the corresponding assigned endpoints.
+  It preserves each identity and every composite. Use functors
+  as the arrows in Cat(U), the category of U-small categories.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: functor
+references: [arche.size.convention]
+requires:
+- atom: cat.size.ends
+  capability: read
+  reason: Specify the endpoints and both preservation requirements.
+- atom: cat.size.small
+  capability: read
+  reason: Use the two fixed levels in describing Cat(U).

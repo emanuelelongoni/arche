@@ -1,0 +1,21 @@
+id: lin.channels.spaces
+kind: definition
+cluster: channels
+status: draft
+body: The eigenspace at z of a complex operator T consists of every v with Tv = zv. An eigenvalue
+  requires this subspace to contain some nonzero vector.
+source:
+  path: library/sources/L.p314-317.eigenbasis.json
+  part: spaces
+references:
+- arche.channels.gather
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Read a linear operator on a single space over a fixed field.
+- atom: lin.turn.eigen
+  capability: read
+  reason: Read Tv = zv and require nonzero v when calling it an eigenvector.
+- atom: lin.turn.fields
+  capability: read
+  reason: Use complex entries including zero and the complex field operations.

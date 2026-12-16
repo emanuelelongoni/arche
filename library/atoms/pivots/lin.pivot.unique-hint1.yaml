@@ -1,0 +1,17 @@
+id: lin.pivot.unique-hint1
+kind: explanation
+cluster: pivots
+status: draft
+body: If the first differing column contains two corresponding pivots, which rows are still waiting?
+source:
+  path: library/sources/L.p377-380.unique.json
+  part: unique-task-hint1
+references:
+- arche.pivot.unique
+requires:
+- atom: x.lin.pivot.unique
+  capability: read
+  reason: Keep the original task and permitted moves in view.
+- atom: lin.pivot.reduced
+  capability: apply
+  reason: Identify rows with an earlier pivot and the isolated unit column of each.

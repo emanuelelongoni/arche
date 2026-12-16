@@ -1,0 +1,28 @@
+id: cat.forget.roles
+kind: explanation
+cluster: cat-forget
+status: draft
+body: In the action reading of the lamp, the press is a loop label and its permutation acts
+  on states. In the lift problem the source and target are whole groups and the proposed arrow
+  must preserve products of instructions. Ask which role the same table is playing before testing
+  it.
+source:
+  path: library/sources/S.p258-261.action.json
+  part: roles
+references:
+- S.p258-261.action
+requires:
+- atom: cat.forget.labels
+  capability: read
+  reason: Read the press on the two states.
+- atom: cat.forget.underlying
+  capability: read
+  reason: Identify the second role of a table.
+- atom: grp.actions.action-as-functor
+  capability: read
+  reason: Read a command as a loop with the product in the stated order.
+relations:
+- relation: illuminates
+  target: grp.actions.action-as-functor.proof-read-arrows
+  reason: M003 starts with a given action and reads each labelled loop. Smith starts with the
+    functor.

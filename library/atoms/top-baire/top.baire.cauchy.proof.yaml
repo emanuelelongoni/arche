@@ -1,0 +1,44 @@
+id: top.baire.cauchy.proof
+kind: proof
+cluster: top-baire
+status: draft
+body: Control two late terms from one stage. For ε > 0 choose n with 1/(n+1) < ε/2. For i,j ≥
+  n, both centres are in Bₙ. Their distance is bounded by the trip through xₙ, of length less
+  than 2rₙ ≤ 2/(n+1) < ε.
+source:
+  path: library/sources/B.x3.10.json
+  part: cauchy.proof
+references:
+- arche.baire.method
+requires:
+- atom: top.base.scale
+  capability: apply
+  reason: At choose take one reciprocal less than ε/2.
+- atom: top.baire.plan
+  capability: apply
+  reason: At estimate bound the radius by that reciprocal.
+- atom: top.baire.tail.proof
+  capability: apply
+  reason: At trap place both centres in the same earlier ball.
+- atom: top.base.metric
+  capability: apply
+  reason: At estimate use symmetry and the triangle inequality.
+- atom: top.baire.sequences
+  capability: apply
+  reason: At estimate conclude the pairwise tail bound.
+proves: top.baire.cauchy
+steps:
+- id: choose
+  output: Pick a single stage at scale ε/2.
+- id: trap
+  output: Put both late terms in Bₙ.
+  after:
+  - choose
+- id: estimate
+  output: Travel via xₙ to bound the distance strictly by ε.
+  after:
+  - trap
+lean:
+  path: lean/Arche/Lessons/Baire.lean
+  declaration: Arche.Baire.cauchy
+  scope: The pairwise Metric.cauchySeq_iff, with explicit trip via the nth centre.

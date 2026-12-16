@@ -1,0 +1,16 @@
+id: cat.cancel.epi
+kind: definition
+cluster: cat-cancel
+status: draft
+body: |-
+  An arrow f : A → B is epic (an epimorphism) if, for every object Y and g, h :
+  B → Y, the equation g ∘ f = h ∘ f implies g = h.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: epi
+references:
+- S.p084-087.epi
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Locate the common first arrow and compare parallel arrows.

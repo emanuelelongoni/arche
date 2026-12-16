@@ -1,0 +1,36 @@
+id: grp.tally.identify.proof
+kind: proof
+cluster: word-counts
+status: draft
+body: Apply the usual abelianisation property to q and the counter property to the usual projection.
+  Each composite agrees with the identity after the corresponding projection. Uniqueness forces both
+  composites to be identities, giving the required isomorphism.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: identify.proof
+references:
+- arche.tally.counter
+proves: grp.tally.identify
+requires:
+- atom: grp.tally.universal
+  capability: apply
+  reason: Factor the usual projection through the counter.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: Factor the counter through the usual projection.
+- atom: grp.tally.projection
+  capability: apply
+  reason: Compare endomorphisms after precomposition with q.
+steps:
+- id: compare
+  output: The projections induce arrows in opposite directions.
+  technique: tech.universal-property-uniqueness
+- id: invert
+  output: The composites agree with the identities on all projected elements.
+  after:
+  - compare
+lean:
+  declaration: Arche.WordCounts.quotient
+  path: lean/Arche/Lessons/Free/WordCounts.lean
+  scope: An actual multiplicative equivalence using both universal properties. compareQuotient checks
+    compatibility on every element.

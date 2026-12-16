@@ -1,0 +1,36 @@
+id: cat.square.reverse.proof
+kind: proof
+cluster: cat-square
+status: draft
+body: |-
+  Read each route as a single starred arrow. The reader r★ : N → P can
+  follow n★ : N → N, giving (n ∘ r)★ = d★. The swap s★ : P → P can
+  follow r★, giving (r ∘ s)★ = d★. The two paths therefore agree.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: reverse.proof
+references:
+- arche.square.note.answer
+proves: cat.square.reverse
+requires:
+- atom: cat.square.commute
+  capability: apply
+  reason: Substitute d separately for each old path.
+- atom: cat.square.opposite
+  capability: apply
+  reason: Convert both new composites to stars of the corresponding old composites.
+steps:
+- id: up
+  output: The upper route is (n ∘ r)★ = d★.
+- id: left
+  output: The lower route is (r ∘ s)★ = d★.
+- id: equal
+  after:
+  - up
+  - left
+  output: Both paths agree in Setᵒᵖ.
+lean:
+  declaration: Arche.SlipSquare.reversed
+  path: lean/Arche/Lessons/Category/SlipSquare.lean
+  scope: Both composites as starred diagonals and their equality. The public import also rejects the ill-typed
+    order.

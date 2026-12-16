@@ -1,0 +1,24 @@
+id: cat.cancel.initial
+kind: definition
+cluster: cat-cancel
+status: draft
+body: |-
+  An object I is initial in a category when for every object X there exists
+  exactly one arrow I → X. A terminal object receives exactly one arrow from
+  every X. Test X equal to the candidate too.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: initial
+references:
+- S.p100-103.ends
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Bind both ends of each arrow.
+- atom: cat.products.empty
+  capability: read
+  reason: Compare the existing terminal definition with the outgoing test.
+relations:
+- relation: illuminates
+  target: cat.square.initial
+  reason: The adapter proof in a coslice is a different application of the outgoing test.

@@ -1,0 +1,26 @@
+id: x.lin.involution.plane
+kind: problem
+cluster: involution
+status: draft
+body: Take t ≠ 0 and J(a,b) = (a + tb,−b). Check linearity and exact order two. Over the rationals
+  recover Q with Q² = Q and 2Q − I = J. Over the two-element field take t = 1. Can you do the
+  same? Add the input to the output and apply the result twice.
+source:
+  path: library/sources/L.x7.23.json
+  part: plane
+references:
+- arche.involution.plane
+requires:
+- atom: lin.maps.linear
+  capability: apply
+  reason: Test linearity of the rule on pairs and compose on the same plane.
+- atom: lin.involution.order
+  capability: read
+  reason: Read the extra requirement that one press move a point.
+task:
+  hints:
+  - Track (0,1).
+  - Compute J + I before choosing arithmetic.
+  hintRequires:
+  - - lin.maps.vector-laws
+  - - lin.maps.linear

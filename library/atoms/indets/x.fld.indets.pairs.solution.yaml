@@ -1,0 +1,60 @@
+id: x.fld.indets.pairs.solution
+kind: solution
+cluster: indets
+status: draft
+body: Read back (x, y) by the fraction embedding. For the other pairs undo the substitution by assigning
+  U to the retained variable and V − U to the missing one. All three pairs pass, but W − U − V vanishes
+  on the triple and gives 1 at (0, 0, 1). The independent pair x, y already generates E, hence is
+  a basis.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: pairs.solution
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.slots
+  capability: read
+  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero
+    value.
+- atom: fld.indets.independence
+  capability: read
+  reason: Use the polynomial test over the specified coefficients for the indicated list of entries.
+- atom: fld.indets.basis-test
+  capability: read
+  reason: Check joint independence below the generated field and algebraicity above it.
+- atom: fld.indets.algebraic
+  capability: read
+  reason: Read a one-slot relation over the given field as algebraicity and its absence as transcendence.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read powers, formal coefficients and the zero polynomial in one slot.
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Use the injective embedding of the polynomial domain in its fraction field and the expression
+    of every element as a fraction.
+- atom: fld.indets.original
+  capability: apply
+  reason: A polynomial vanishing at x, y must be formally zero in X, Y.
+- atom: fld.indets.left
+  capability: apply
+  reason: Use independence of x and s via the substitution retaining x.
+- atom: fld.indets.right
+  capability: apply
+  reason: Use independence of y and s via the substitution retaining y.
+- atom: fld.indets.relation
+  capability: apply
+  reason: Use the nonzero three-slot polynomial that vanishes on the triple.
+- atom: fld.indets.basis
+  capability: apply
+  reason: Choose x, y as a transcendence basis that generates E over k.
+- atom: fld.indets.generating
+  capability: apply
+  reason: Convert joint independence and generation as a field into a transcendence basis.
+solves: x.fld.indets.pairs
+lean:
+  path: lean/Arche/Lessons/Indets.lean
+  declaration: Arche.Indets.pairs
+  scope: All three pairs, the failed joint test and the generating basis.
+references:
+- arche.indets.pairs.answer

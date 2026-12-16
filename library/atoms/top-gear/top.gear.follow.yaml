@@ -1,0 +1,25 @@
+id: top.gear.follow
+kind: statement
+cluster: top-gear
+status: draft
+body: For integers k and n, the unique continuous lift of t ↦ [nt] from e(k) is t ↦ [(k + nt)/3].
+  It ends at e(k + n). For n = 1 this is the cycle 0 → 1 → 2 → 0 on labels.
+source:
+  path: library/study/dial.html
+  first: 106
+  last: 112
+references: []
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: top.gear.labels
+  capability: read
+  reason: Use e(k) = [k/3] above the visible origin.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with continuous paths on the unit interval and loop classes relative to both endpoints,
+    right factor first.
+- atom: top.gear.lifting
+  capability: read
+  reason: Read a lift as a continuous path with the required projection and start.

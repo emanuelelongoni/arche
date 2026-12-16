@@ -1,0 +1,39 @@
+id: top.windows.forget.proof
+kind: proof
+cluster: top-windows
+status: draft
+body: Choose an open path connected neighbourhood in the given neighbourhood. It is connected by
+  the path implication on that subspace. Keep this very same set.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: forget.proof
+references:
+- arche.windows.paths-answer
+requires:
+- atom: top.windows.local-path
+  capability: apply
+  reason: At earlier use the path refinement hypothesis.
+- atom: top.windows.path-test.proof
+  capability: apply
+  reason: At earlier obtain the open path component test.
+- atom: top.windows.path-basis.proof
+  capability: apply
+  reason: At earlier obtain the open neighbourhood.
+- atom: top.trace.forward.proof
+  capability: apply
+  reason: At keep apply the two-colour argument to the path connected subspace.
+- atom: top.windows.local
+  capability: apply
+  reason: At keep use the same neighbourhood as a connected refinement.
+proves: top.windows.forget
+steps:
+- id: earlier
+  output: Take the open path connected refinement.
+- id: keep
+  output: Use its connectedness to supply local connectedness.
+  after:
+  - earlier
+lean:
+  path: lean/Arche/Lessons/Windows.lean
+  declaration: Arche.Windows.forget
+  scope: Applies pathBasis after pathTest, then byPaths uses SineCurve.byPaths on the subtype.

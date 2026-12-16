@@ -1,0 +1,24 @@
+id: top.net.subnet
+kind: definition
+cluster: top-nets
+status: draft
+body: For a net η on I take a directed J and a nondecreasing φ from J to I with every i ≤ φ(j) for
+  some j. Then η ∘ φ is a subnet. A subsequence uses strictly increasing indices ℕ → ℕ. Start at
+  zero.
+source:
+  path: library/sources/B.x3.5.json
+  part: subnet
+references:
+- arche.net.convention
+requires:
+- atom: top.net.stages
+  capability: read
+  reason: Compare the two index domains.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compose the old net after the index map.
+relations:
+- relation: illuminates
+  target: cat.cofinal.order
+  reason: Compare cofinality of retained stages with the same reach condition on images. A subnet
+    map may repeat a stage.

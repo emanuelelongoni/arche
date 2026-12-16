@@ -1,0 +1,18 @@
+id: top.infinity.around
+kind: statement
+cluster: top-infinity
+status: draft
+body: For Hausdorff X a set containing ∞ is open in X* exactly when the missed old set is compact.
+  Thus a neighbourhood of ∞ need only contain the complement of an old compact set.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: around
+references:
+- arche.infinity.construction
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.

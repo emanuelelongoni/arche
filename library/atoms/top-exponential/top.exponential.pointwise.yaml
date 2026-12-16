@@ -1,0 +1,18 @@
+id: top.exponential.pointwise
+kind: refuted-claim
+cluster: top-exponential
+status: draft
+body: |-
+  Give H = C(ℝ, ℝ) the pointwise topology. The continuous identity family H → H
+  has a continuous log on the ordinary product ℝ × H.
+source:
+  path: library/sources/B.p098-101.identity.json
+  part: pointwise
+references: [arche.wire.test]
+requires:
+- atom: top.family.product
+  capability: read
+  reason: Use the subspace topology from a product over all positions.
+- atom: top.family.directions
+  capability: read
+  reason: Put the point before the selected calibration in the log.

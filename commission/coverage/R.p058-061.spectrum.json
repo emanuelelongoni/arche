@@ -1,0 +1,85 @@
+{
+  "guide": "library/evidence/ring-spectrum.md",
+  "imports": {
+    "ring.spec.axes.proof": {
+      "revision": "86a54b174b9342b42f989a5bf8aa6c343c3f37a6",
+      "test": "tests/spectrum.lean",
+      "result": "passed",
+      "declaration": "Arche.RingSpectrum.ranges",
+      "sha256": "1eef4a9bb6382039e1d43a523c0f36040c995bded23bf23185a427c1e2f16535",
+      "local_imports": {"version": 1, "sha256": "814e19bcd4f4db9d1873a14db3c24e9cac5376080d2e60726c3edcb34aff6947"},
+      "evidence": "library/evidence/ring-spectrum.md",
+      "scope": "ranges proves equality of the two images with the axes via surjectivity. internalUnits applies RingSplitting.ringProduct to this pair."
+    },
+    "ring.spec.common.proof": {
+      "revision": "86a54b174b9342b42f989a5bf8aa6c343c3f37a6",
+      "test": "tests/spectrum.lean",
+      "result": "passed",
+      "declaration": "Arche.RingSpectrum.common",
+      "sha256": "96c0638f7285e931e5f80238ac3b45516b3c2f71bbc007226892d05602953366",
+      "local_imports": {"version": 1, "sha256": "814e19bcd4f4db9d1873a14db3c24e9cac5376080d2e60726c3edcb34aff6947"},
+      "evidence": "library/evidence/ring-spectrum.md",
+      "scope": "Split on a ∈ P, then use absorption on either side."
+    },
+    "ring.spec.factors.proof": {
+      "revision": "86a54b174b9342b42f989a5bf8aa6c343c3f37a6",
+      "test": "tests/spectrum.lean",
+      "result": "passed",
+      "declaration": "Arche.RingSpectrum.factors",
+      "sha256": "549014c5c94e8a6ca67b2b86b81c27c92e87d93cea8265eafccf2f482e3076ed",
+      "local_imports": {"version": 1, "sha256": "814e19bcd4f4db9d1873a14db3c24e9cac5376080d2e60726c3edcb34aff6947"},
+      "evidence": "library/evidence/ring-spectrum.md",
+      "scope": "selectors, digits and forward via the ring map laws, palette and sheets on all representatives, back via rejoin, coordinates and axes. The two maps are the actual castHom reductions."
+    },
+    "ring.spec.partition.proof": {
+      "revision": "86a54b174b9342b42f989a5bf8aa6c343c3f37a6",
+      "test": "tests/spectrum.lean",
+      "result": "passed",
+      "declaration": "Arche.RingSpectrum.partition",
+      "sha256": "a056cc7b179b9d707518c4acdbd5aa562c833f728abd3ec10dfe1d93da8c5317",
+      "local_imports": {"version": 1, "sha256": "814e19bcd4f4db9d1873a14db3c24e9cac5376080d2e60726c3edcb34aff6947"},
+      "evidence": "library/evidence/ring-spectrum.md",
+      "scope": "RingSplitting.complement supplies the sum and annihilation. bells splits the product and invokes apart to exclude a common prime, then proves both clopen conclusions."
+    },
+    "ring.spec.powers.proof": {
+      "revision": "86a54b174b9342b42f989a5bf8aa6c343c3f37a6",
+      "test": "tests/spectrum.lean",
+      "result": "passed",
+      "declaration": "Arche.RingSpectrum.powerTest",
+      "sha256": "db5c3a8c03ae6590acc615aaaa4a0531de20e900e5245fb0c3fac4efc300ad7f",
+      "local_imports": {"version": 1, "sha256": "814e19bcd4f4db9d1873a14db3c24e9cac5376080d2e60726c3edcb34aff6947"},
+      "evidence": "library/evidence/ring-spectrum.md",
+      "scope": "Induction includes the impossible zero exponent. invisible instantiates powerTest on any vanishing power."
+    },
+    "ring.spec.readers.proof": {
+      "revision": "86a54b174b9342b42f989a5bf8aa6c343c3f37a6",
+      "test": "tests/spectrum.lean",
+      "result": "passed",
+      "declaration": "Arche.RingSpectrum.readers",
+      "sha256": "32d2dfcc678bdf657a8aa5cfb7e518e4cf8a2eadeb86f9ca4e0418d472c5817b",
+      "local_imports": {"version": 1, "sha256": "814e19bcd4f4db9d1873a14db3c24e9cac5376080d2e60726c3edcb34aff6947"},
+      "evidence": "library/evidence/ring-spectrum.md",
+      "scope": "atThree, atFive are prime kernels. identify uses the zero and nonzero tests. seeTen and seeSix supply their actual multipliers. readers applies partition."
+    },
+    "ring.spec.realise.proof": {
+      "revision": "86a54b174b9342b42f989a5bf8aa6c343c3f37a6",
+      "test": "tests/spectrum.lean",
+      "result": "passed",
+      "declaration": "Arche.RingSpectrum.realise",
+      "sha256": "f76f92b7d7cc3e7582bcd4d0f4ed3e6d22113b52f075ebae34a41b531ee5dce1",
+      "local_imports": {"version": 1, "sha256": "814e19bcd4f4db9d1873a14db3c24e9cac5376080d2e60726c3edcb34aff6947"},
+      "evidence": "library/evidence/ring-spectrum.md",
+      "scope": "slips gets the oriented unit decomposition. errorPower uses nilpotent_iff_mem_prime. powered applies IsCoprime.pow. realise checks the square, membership on both sides and the complement."
+    },
+    "ring.spec.signal.proof": {
+      "revision": "86a54b174b9342b42f989a5bf8aa6c343c3f37a6",
+      "test": "tests/spectrum.lean",
+      "result": "passed",
+      "declaration": "Arche.RingSpectrum.sameSignal",
+      "sha256": "c27ece43bb4f8441eaa7f6897e3fea68f215c39735ea4a2a68b405a6dc83b12e",
+      "local_imports": {"version": 1, "sha256": "814e19bcd4f4db9d1873a14db3c24e9cac5376080d2e60726c3edcb34aff6947"},
+      "evidence": "library/evidence/ring-spectrum.md",
+      "scope": "Use mem_or_mem and mul_mem_left, then negate membership."
+    }
+  }
+}

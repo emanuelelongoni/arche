@@ -1,0 +1,24 @@
+id: cat.cancel.edges
+kind: statement
+cluster: cat-cancel
+status: draft
+body: |-
+  In Set the empty function ∅ → ∅ passes both tests and is invertible. From ∅ to
+  a nonempty set it is monic, fails the epi test and has no arrow back. No
+  function from a nonempty set to ∅ exists.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: edges
+references:
+- S.p088-091.exception
+- arche.cancel.sets.answer
+requires:
+- atom: cat.cancel.mono
+  capability: read
+  reason: Classify the two empty-domain maps.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Test agreement on their images.
+- atom: cat.products.arrows
+  capability: read
+  reason: An inverse would be a function back.

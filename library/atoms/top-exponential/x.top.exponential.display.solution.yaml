@@ -1,0 +1,70 @@
+id: x.top.exponential.display.solution
+kind: solution
+cluster: top-exponential
+status: draft
+body: |-
+  Change the setting alone before applying the display. Adding projections, squaring
+  and negating are continuous. The changed log is v ∘ g ∘ L(u), with value −(x +
+  s²). Taking rows gives a continuous family. Alternatively, in the old translation
+  family select the row at s² and apply R(v). This is continuous and equals the
+  first family by naturality. By the log round trip the second family recovers the
+  changed log. Following the continuous diagonal s ↦ (s, s) with it gives the
+  continuous reading −(s + s²).
+source:
+  path: library/sources/B.p090-093.adjunction.json
+  part: display.solution
+references:
+- arche.wire.changed
+requires:
+- atom: top.exponential.composite
+  capability: apply
+  reason: At log, convert and move, compose the changes and the diagonal with continuous maps.
+- atom: top.family.line
+  capability: apply
+  reason: At log and rows use real arithmetic, local compactness and separation.
+- atom: top.exponential.left
+  capability: apply
+  reason: At log, change the setting by squaring and leave x alone.
+- atom: top.exponential.trips
+  capability: apply
+  reason: At rows and recovery, use T then J with their inverse equation.
+- atom: top.exponential.right
+  capability: apply
+  reason: At convert, switch every output sign by a continuous change of rows.
+- atom: top.exponential.natural
+  capability: apply
+  reason: At compare, identify the two routes with the same u and v.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: At move, pair two continuous identities.
+solves: x.top.exponential.display
+steps:
+- id: log
+  output: The new continuous log reads −(x + s²).
+- id: rows
+  output: Its transpose is a continuous family.
+  after:
+  - log
+- id: convert
+  output: Changing the translations also produces a continuous family.
+- id: compare
+  output: Naturality gives equality.
+  after:
+  - rows
+  - convert
+- id: recover
+  output: The inverse equation gives the changed log.
+  after:
+  - compare
+- id: move
+  output: The continuous diagonal reads −(s + s²).
+  after:
+  - recover
+relations:
+- relation: illuminates
+  target: x.top.family.transfer
+  reason: The old translation returns with two independent changes.
+lean:
+  declaration: Arche.FunctionSpace.changedDisplay
+  path: lean/Arche/Lessons/FunctionSpace.lean
+  scope: Both families, equality, recovered log, moving value and continuity on the real line.

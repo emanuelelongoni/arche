@@ -1,0 +1,16 @@
+id: top.limits.pushout.test
+kind: statement
+cluster: top-limits
+status: draft
+body: |-
+  For any space W and function v from the quotient Q to W, v is continuous if
+  and only if both v ∘ iX and v ∘ iY are continuous.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: pushout.test
+references:
+- arche.topology.repair
+requires:
+- atom: top.limits.pushout
+  capability: read
+  reason: Identify Q and its coprojections.

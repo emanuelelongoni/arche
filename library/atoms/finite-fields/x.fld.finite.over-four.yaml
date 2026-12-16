@@ -1,0 +1,20 @@
+id: x.fld.finite.over-four
+kind: problem
+cluster: finite-fields
+status: draft
+body: Let E have 4096 elements and fix a subfield B with four elements. List and count all subfields
+  of E, then those containing B, including the endpoints each time. Which fields disappeared and why?
+  Would keeping every field of size at least four suffice?
+source:
+  path: library/sources/F.x11.1.json
+  part: over-four
+references:
+- arche.finite.over-four
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.
+relations:
+- relation: illuminates
+  target: x.fld.finite.directed-union
+  reason: Take the degree test for a single upper field back to the question of finding a cubic in a union.

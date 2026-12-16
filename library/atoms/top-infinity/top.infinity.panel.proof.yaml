@@ -1,0 +1,59 @@
+id: top.infinity.panel.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: The labelling is injective and misses just the hub. On the panel, containing a tail leaves
+  only finitely many omissions since the indices below a cutoff are finite. Conversely the tail
+  beyond a bound on the omissions is included. Thus the panel condition pulls back to exactly
+  the rule on the extension. Images of opens omit the hub and satisfy the tail condition, so are
+  open even on the board.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: panel.proof
+references:
+- arche.infinity.lamps-answer
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read opens, preimages, the discrete topology and continuity.
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.infinity.embedding
+  capability: read
+  reason: Interpret the topology on the copy, the injection and its traces.
+- atom: top.windows.lamps
+  capability: read
+  reason: Identify each lamp and the panel.
+- atom: top.windows.valid.proof
+  capability: apply
+  reason: At compare and lift use the two rules of the board.
+- atom: top.infinity.discrete.proof
+  capability: apply
+  reason: At compare use the finite omission criterion.
+- atom: top.infinity.beyond.proof
+  capability: apply
+  reason: At compare pass beyond finitely many omissions.
+- atom: top.infinity.bounds
+  capability: apply
+  reason: At compare a missed initial segment is finite.
+proves: top.infinity.panel
+steps:
+- id: compare
+  output: Equate the two open tests.
+- id: label
+  output: Identify the range and check injection.
+  after:
+  - compare
+- id: trace
+  output: Pull opens back.
+  after:
+  - label
+- id: lift
+  output: Send opens forward.
+  after:
+  - trace
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.switchboard
+  scope: tailRule, label and IsOpenEmbedding with exact range Windows.panel.

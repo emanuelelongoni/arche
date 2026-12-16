@@ -1,0 +1,38 @@
+id: cat.cues.same.proof
+kind: proof
+cluster: cat-cues
+status: draft
+body: Compare images. Equality of rows gives equality of images. Take h(d) to be a preimage of
+  r(d) under s and k(e) a preimage of s(e) under r. This gives both triangles. Conversely, the
+  triangles put each image in the other, so the yeses agree. Off the images both marks are no.
+source:
+  path: library/sources/S.p224-227.classifier.json
+  part: same.proof
+references:
+- arche.cues.square.answer
+requires:
+- atom: cat.cues.equivalent
+  capability: apply
+  reason: Build and then use the two triangle equations.
+- atom: cat.cues.row
+  capability: apply
+  reason: Pass between image membership and the yes mark.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: Read membership in each image as existence of a preimage.
+proves: cat.cues.same
+steps:
+- id: images
+  output: Compare the yeses.
+- id: choose
+  output: Build both translations.
+  after:
+  - images
+- id: read
+  output: The triangles force all the same yeses.
+  after:
+  - choose
+lean:
+  declaration: Arche.Cues.sameRow
+  path: lean/Arche/Lessons/Category/Cues.lean
+  scope: First assertion of 112 in Set via the two membership tests.

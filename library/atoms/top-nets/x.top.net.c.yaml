@@ -1,0 +1,17 @@
+id: x.top.net.c
+kind: problem
+cluster: top-nets
+status: draft
+body: With F proper and D directed as in b, prove E(π) = F.
+source:
+  path: library/sources/B.x3.5.json
+  part: c
+references:
+- B.x3.5.c
+requires:
+- atom: top.net.marks
+  capability: read
+  reason: Use the same D and projection as in b.
+- atom: top.net.record
+  capability: read
+  reason: Interpret the requested equality as two implications for every subset.

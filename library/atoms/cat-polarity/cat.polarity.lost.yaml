@@ -1,0 +1,57 @@
+id: cat.polarity.lost
+kind: witness
+cluster: cat-polarity
+status: draft
+body: Does the comparison B ⊆ F(A) iff A ⊆ G(B) for all A and B make both round trips identities?
+  Let F list the doors every key in a bunch opens and G return all keys opening every listed door.
+  Both inclusions say that each key in A opens every door in B. Yet Red alone gives East and East
+  returns Master and Red. The extra key defeats the first identity. Red still rules out West,
+  so the next receipt says East again and returns the same pair.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: lost
+references:
+- arche.polarity.receipts
+requires:
+- atom: cat.polarity.building
+  capability: apply
+  reason: Check Red and Master against each door.
+- atom: cat.polarity.rectangle
+  capability: apply
+  reason: The required two-variable comparison holds for this relation.
+- atom: grp.order.galois-connection
+  capability: read
+  reason: Interpret the comparison on the two powersets with ordinary inclusion on both sides.
+- atom: cat.quotients.sets
+  capability: apply
+  reason: Master distinguishes the returned set from the singleton.
+- atom: cat.polarity.matches
+  capability: read
+  reason: Treat keys as rows and doors as columns when invoking the general comparison.
+- atom: cat.polarity.chart
+  capability: apply
+  reason: Use the East line in both directions for the second trip.
+refutes: fld.fixing.shortcut
+object: cat.polarity.building
+steps:
+- id: rule
+  output: The comparison holds for every pair of subsets.
+- id: first
+  output: Red alone gives East.
+- id: extra
+  output: The return contains Master.
+  after:
+  - first
+- id: again
+  output: The receipt and second bunch are unchanged.
+  after:
+  - extra
+relations:
+- relation: contrasts-with
+  target: fld.fixing.shortcut.witness
+  reason: This witness preserves every door set. The earlier constant maps spoil both round trips.
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.counterexample
+  scope: Specialise rectangle at opens and combine with lost, including the first failed equality
+    and both subsequent values.

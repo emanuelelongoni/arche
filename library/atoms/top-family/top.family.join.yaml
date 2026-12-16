@@ -1,0 +1,20 @@
+id: top.family.join
+kind: statement
+cluster: top-family
+status: draft
+body: |-
+  For locally compact Hausdorff X and any Y, Z the log (x, z) ↦ a(z)(x) of every
+  continuous family a : Z → C(X, Y) is continuous, using compact-open and the
+  ordinary product.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: join
+references:
+- B.p098-101.conjoining
+requires:
+- atom: top.family.directions
+  capability: read
+  reason: Read which input selects the function.
+- atom: top.family.open
+  capability: read
+  reason: Identify the topology on the family target.

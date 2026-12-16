@@ -1,0 +1,46 @@
+id: cat.receipts.desk.witness
+kind: witness
+cluster: cat-receipts
+status: draft
+body: Take P. Crossing it out leaves {0}, which violates persistence. Row P, column ∅ gives ¬P
+  = ∅. This misses P but their union is P, strictly below T. Every record disjoint from P lies
+  below ¬P, so none can supply the missing desk.
+source:
+  path: library/sources/S.p474-477.relative.json
+  part: desk.witness
+references:
+- arche.receipts.desk.answer
+requires:
+- atom: cat.receipts.stages
+  capability: apply
+  reason: Use the signed record and the direction 0 to 1.
+- atom: cat.receipts.implication
+  capability: apply
+  reason: Read the P row and apply greatestness to every disjoint record.
+- atom: cat.receipts.lattice
+  capability: apply
+  reason: Use union for the join and the strict comparison P ⊊ T.
+- atom: cat.receipts.negative
+  capability: apply
+  reason: Test disjointness and excluded middle separately.
+- atom: cat.receipts.complement
+  capability: apply
+  reason: Exclude every proposed classical complement.
+refutes: cat.receipts.desk.claim
+steps:
+- id: cross
+  output: The ordinary complement loses desk 1.
+- id: negative
+  output: Column ∅ gives the greatest disjoint record.
+  after:
+  - cross
+- id: cover
+  output: Every proposed complement misses desk 0.
+  after:
+  - negative
+lean:
+  path: lean/Arche/Lessons/Category/Receipts.lean
+  declaration: Arche.Receipts.failure
+  scope: The failed subset, exact negative, both operations, strictness and nonexistence of any
+    classical complement.
+object: cat.receipts.stages

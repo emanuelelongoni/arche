@@ -1,0 +1,47 @@
+id: geo.vanish.finite.proof
+kind: proof
+cluster: vanishing
+status: draft
+body: Members of S pass by definition. It suffices to exclude one outsider x at a time. Begin with
+  1. On inserting a point a choose j with xⱼ ≠ aⱼ and multiply by Xⱼ − aⱼ. This kills the new point,
+  keeps all earlier zeros and stays nonzero at x. The resulting polynomial belongs to I(S), excluding
+  x from V(I(S)).
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: finite.proof
+references:
+- arche.vanish.outsider
+requires:
+- atom: geo.vanish.dictionary
+  capability: read
+  reason: Keep the domains of I and V distinct, with all coordinates in the indicated field.
+- atom: geo.vanish.substitution
+  capability: apply
+  reason: Evaluate sums, products and powers pointwise, fixing coefficients.
+- atom: geo.vanish.insert
+  capability: apply
+  reason: Build a polynomial recursively and select a differing coordinate at each insertion.
+- atom: ring.witt.field
+  capability: apply
+  reason: A product of nonzero values stays nonzero.
+proves: geo.vanish.finite
+steps:
+- id: include
+  output: Members pass by definition.
+  after: []
+- id: empty
+  output: Start with the constant 1.
+  after: []
+- id: step
+  output: Insert a point and multiply by a coordinate difference.
+  after:
+  - empty
+- id: exclude
+  output: Each outsider violates a test.
+  after:
+  - step
+lean:
+  path: lean/Arche/Lessons/Vanishing.lean
+  declaration: Arche.Vanishing.finiteReturn
+  scope: separator constructs the polynomial for every outsider by finite induction. finiteReturn
+    checks both inclusions. No assumption that K is infinite.

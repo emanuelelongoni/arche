@@ -1,0 +1,30 @@
+id: lin.channels.complement
+kind: definition
+cluster: channels
+status: draft
+body: Let P be the orthogonal complement of the span of all eigenspaces of T. Equivalently test
+  orthogonality against every vector in each eigenspace, using additivity and scaling of the bracket.
+source:
+  path: library/sources/L.p314-317.eigenbasis.json
+  part: complement
+references:
+- arche.channels.gather
+requires:
+- atom: lin.channels.spaces
+  capability: read
+  reason: Read the eigenvector equation also at the zero vector.
+- atom: lin.rail.right
+  capability: read
+  reason: Interpret orthogonality by vanishing of the inner product.
+- atom: lin.coords.basis
+  capability: read
+  reason: Read a span as all finite combinations.
+- atom: lin.rail.slots
+  capability: apply
+  reason: Reduce testing a span to testing each summand.
+- atom: lin.rail.inner
+  capability: apply
+  reason: Expand the finite sum by additivity.
+annotations:
+  quoted:
+  - The orthogonal of the supremum is the infimum of orthogonals, Submodule.iInf_orthogonal.

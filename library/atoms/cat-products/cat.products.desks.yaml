@@ -1,0 +1,27 @@
+id: cat.products.desks
+kind: problem
+cluster: cat-products
+status: draft
+body: |-
+  The dial reads North (off, off), East (off, on), South (on, on) and
+  West (on, off), always left then right. The old desk sends left then
+  right, the borrowed desk right then left. Find the reversible translation
+  from each desk to the dial. Compare the stops selected by (off, on).
+  What must the borrowed desk send for the right lamp alone? Explain why
+  checking types alone would miss a wrong connection.
+source:
+  path: library/sources/S.p132-135.q02.json
+  part: desks
+references: [S.p132-135.q02.desks]
+requires:
+- atom: cat.products.dial
+  capability: read
+  reason: Identify the physical lamps and order of readings in the table.
+- atom: cat.products.arrows
+  capability: read
+  reason: The task asks for translations with inverse functions and a check of their types.
+- atom: cat.products.binary
+  capability: read
+  reason: Read the two projections associated with each storage order.
+task:
+  hints: [cat.products.desks-hint1, cat.products.desks-hint2]

@@ -1,0 +1,30 @@
+id: grp.pointed.realise.proof
+kind: proof
+cluster: pointed-action
+status: draft
+body: Act by g on L to reach gL. This reaches all cosets. The equality gL = L holds exactly when g belongs
+  to L, as claimed.
+source:
+  path: library/study/pointed-action.html
+  first: 165
+  last: 169
+references: []
+proves: grp.pointed.realise
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Use just the left translation formula on a representative.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Compare gL with 1L.
+steps:
+- id: reach
+  output: Left translation of L reaches each gL.
+- id: read
+  output: Equality with L tests membership in L.
+  after:
+  - reach
+lean:
+  declaration: Arche.Pointed.realise
+  path: lean/Arche/Lessons/Actions/Pointed.lean
+  scope: Reachability from the marked coset and exact stabiliser equality.

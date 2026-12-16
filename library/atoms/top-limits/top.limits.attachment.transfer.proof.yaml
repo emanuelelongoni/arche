@@ -1,0 +1,42 @@
+id: top.limits.attachment.transfer.proof
+kind: proof
+cluster: top-limits
+status: draft
+body: |-
+  Leave the quotient first. By fineness every Q′ open is a Q open, so the
+  identity from Q to Q′ is continuous. By coarseness every P open is a P′
+  open, so the identity from P′ to P is continuous. Compose the first identity,
+  the given h and the second identity. Each value stays h of its input.
+source:
+  path: library/sources/B.p083-086.attachment.json
+  part: transfer.proof
+references:
+- arche.attachment.transfer
+requires:
+- atom: top.limits.pushout.finest
+  capability: apply
+  reason: At leave, use continuity of both class maps into Q′ for the inclusion of opens.
+- atom: top.limits.pullback.coarsest
+  capability: apply
+  reason: At enter, use continuity of both projections from P′ for the opposite comparison.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Check each identity on opens and pull back an open set through the continuous composite in reverse
+    order.
+steps:
+- id: leave
+  output: The identity Q → Q′ is continuous.
+- id: enter
+  output: The identity P′ → P is continuous.
+  after:
+  - leave
+- id: compose
+  output: The continuous composite agrees with h on every class.
+  after:
+  - enter
+lean:
+  declaration: Arche.TopologyTests.carryReading
+  path: lean/Arche/Lessons/Attachment.lean
+  scope: Both changes by continuous identities, for arbitrary spaces X, D, A, B and functions f, i, r, s. The
+    construction in Top assumes diagram continuity, unnecessary for this comparison alone.
+proves: top.limits.attachment.transfer

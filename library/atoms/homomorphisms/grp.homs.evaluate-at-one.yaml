@@ -1,0 +1,22 @@
+id: grp.homs.evaluate-at-one
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  For every group K, evaluation at the integer 1 is a bijection of
+  sets Hom(ℤ,K) → K. Its inverse sends k to the map n ↦ kⁿ.
+  The domain group ℤ is additive and K may be noncommutative.
+source:
+  path: library/study/one-probe.html
+references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Distinguish the set of maps preserving the operations from the elements of K.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The proposed inverse uses all integer exponents.
+relations:
+- relation: specialises
+  target: grp.homs.homs-from-cyclic
+  reason: Use parts 1 and 3 for the additive group of integers with generator 1.

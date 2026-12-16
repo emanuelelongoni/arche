@@ -1,0 +1,21 @@
+id: top.baire.build
+kind: statement
+cluster: top-baire
+status: draft
+body: Given a nonempty open W and dense opens G₀,G₁,… in a metric space, there is a plan for W
+  and G.
+source:
+  path: library/sources/B.x3.10.json
+  part: build
+references:
+- arche.baire.method
+requires:
+- atom: top.baire.plan
+  capability: read
+  reason: Read all the constraints on the balls.
+- atom: top.base.dense
+  capability: read
+  reason: Read the condition on each Gₙ.
+- atom: top.base.metric
+  capability: read
+  reason: Interpret openness of W.

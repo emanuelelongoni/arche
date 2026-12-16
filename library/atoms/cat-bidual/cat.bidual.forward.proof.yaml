@@ -1,0 +1,41 @@
+id: cat.bidual.forward.proof
+kind: proof
+cluster: cat-bidual
+status: draft
+body: An identity remains an identity under both operations. For invertible f then g, the inverse
+  of g ∘ f is f⁻¹ ∘ g⁻¹. Pulling back reverses again, so the resulting map is (g⁻¹)* ∘ (f⁻¹)*.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: forward.proof
+references:
+- arche.bidual.single.answer
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use both inverse laws and composition.
+- atom: cat.bidual.pull
+  capability: apply
+  reason: Precompose by the inverse.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Check both laws on the restricted input category.
+- atom: cat.bidual.variance
+  capability: apply
+  reason: Reverse the order under one star.
+proves: cat.bidual.forward
+steps:
+- id: identity
+  output: Invert an identity and pull back.
+- id: order
+  output: Reverse the order by taking inverses.
+  after:
+  - identity
+- id: restore
+  output: Pull back in the reversed order.
+  after:
+  - order
+lean:
+  declaration: Arche.Bidual.forward
+  path: lean/Arche/Lessons/Category/Bidual.lean
+  scope: forwardId and forward check both laws on linear equivalences by evaluation at every
+    functional and vector.

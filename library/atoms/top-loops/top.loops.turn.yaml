@@ -1,0 +1,21 @@
+id: top.loops.turn
+kind: statement
+cluster: top-loops
+status: draft
+body: Take the path from p to q in U given by [−1 + 2t] followed by the path from q to p in V given
+  by [1 + 2t], each on 0 ≤ t ≤ 1. Their images compose in the circle groupoid to a loop of winding one.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: turn
+references:
+- arche.loops.journey
+requires:
+- atom: top.loops.stops
+  capability: read
+  reason: Use the two specified cuts and the same basepoint p in every group.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with classes relative to both endpoints, transported along inclusions.
+- atom: top.loops.winding
+  capability: apply
+  reason: Convert the projected classes to increasing integer turns.

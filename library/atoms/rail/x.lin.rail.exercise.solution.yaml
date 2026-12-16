@@ -1,0 +1,35 @@
+id: x.lin.rail.exercise.solution
+kind: solution
+cluster: rail
+status: draft
+body: For arbitrary x,y, dropping the residual y − Py against Px gives ⟨Px,y⟩ = ⟨Px,Py⟩. Dropping
+  x − Px against Py gives the same middle term for ⟨x,Py⟩. Thus P is its own adjoint.
+source:
+  path: library/sources/L.x6.14.json
+  part: exercise.solution
+references:
+- arche.rail.move
+solves: x.lin.rail.exercise
+requires:
+- atom: lin.rail.move
+  capability: apply
+  reason: Remove the residual from each side of the adjoint equation.
+- atom: lin.rail.adjoint
+  capability: apply
+  reason: Recognise P as the required adjoint.
+steps:
+- id: left
+  output: Pair Px against y − Py, swapping the zero reading.
+- id: right
+  output: Pair x − Px against Py.
+  after:
+  - left
+- id: adjoint
+  output: Identify the middle term and conclude.
+  after:
+  - right
+lean:
+  path: lean/Arche/Lessons/Linear/Rail.lean
+  declaration: Arche.Rail.adjoint
+  scope: Both intermediate equalities and the final identity for every given linear projection,
+    arbitrary subspace and inputs.

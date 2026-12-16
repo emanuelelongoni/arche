@@ -1,0 +1,30 @@
+id: x.lin.swap.question
+kind: problem
+cluster: swap-field
+status: draft
+body: In the four-element field K find an ordered 𝔽₂-basis making Frobenius the coordinate swap.
+  Prove uniqueness of coordinates and equivariance for every pair. Identify the fixed diagonal,
+  find a complementary line and decide whether any can be stable. Separately, decide whether
+  K is separable over 𝔽₂.
+source:
+  path: library/study/swap-field.html
+references: []
+requires:
+- atom: lin.swap.context
+  capability: read
+  reason: Interpret the two maps on their own spaces.
+- atom: lin.maps.coordinates
+  capability: read
+  reason: Specify an ordered basis.
+- atom: lin.maps.direct
+  capability: read
+  reason: Read the two requirements on the second summand.
+task:
+  hints:
+  - Count non-zero vectors on one line. Where could the unit vectors go?
+  - Take ω outside {0,1}. What does squaring do to its square and to their sum?
+  hintRequires:
+  - - lin.maps.vector-laws
+  - - fld.finite.quoted-power-identity
+    - fld.frobenius.algebraic
+  extra: Only the last question assumes minimal polynomials and the derivative test.

@@ -1,0 +1,21 @@
+id: x.top.family.rectangle
+kind: problem
+cluster: top-family
+status: draft
+body: |-
+  Take locally compact Hausdorff X and arbitrary Y. Give C(X, Y) the compact-open
+  topology. Given f(x) ∈ U with U open, build an open rectangle about (x, f) in the
+  ordinary product which evaluates into U. Explain the role of the neighbourhood and
+  conclude continuity.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: rectangle
+references:
+- arche.family.box
+requires:
+- atom: top.family.open
+  capability: read
+  reason: Read the tests S(K, U).
+- atom: top.family.background
+  capability: read
+  reason: Read a basic product neighbourhood.

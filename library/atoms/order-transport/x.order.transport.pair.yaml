@@ -1,0 +1,20 @@
+id: x.order.transport.pair
+kind: problem
+cluster: order-transport
+status: draft
+body: For arbitrary lattices P, Q and an order isomorphism f from P to Q, prove for all a, b that
+  f(a ∨ b) = f(a) ∨ f(b) and f(a ∧ b) = f(a) ∧ f(b).
+source:
+  path: library/sources/L.xB.9.json
+  part: intact
+references:
+- L.xB.9
+- R.xB.9
+- F.xA.9
+requires:
+- atom: grp.order.lattice
+  capability: state
+  reason: Read binary joins as least upper bounds and meets as greatest lower bounds.
+- atom: order.transport.test
+  capability: state
+  reason: The same comparison test and bijection are given in all three exercises.

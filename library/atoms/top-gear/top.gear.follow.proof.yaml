@@ -1,0 +1,46 @@
+id: top.gear.follow.proof
+kind: proof
+cluster: top-gear
+status: draft
+body: Keep the label and divide the speed by three. The proposed lift is continuous by affine arithmetic
+  and the circle projection. Tripling gives [k + nt] = [nt]. Time zero gives e(k), so uniqueness for
+  this covering applies. Time one gives e(k + n), hence the stated cycle by reducing labels.
+source:
+  path: library/study/dial.html
+  first: 106
+  last: 112
+references: []
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with continuous paths on the unit interval and loop classes relative to both endpoints,
+    right factor first.
+- atom: top.gear.lifting
+  capability: apply
+  reason: Use the covering hypothesis and the chosen starting point in the lifting theorem.
+- atom: top.gear.labels.proof
+  capability: apply
+  reason: Use the full list of labels above zero and recognise equality by divisibility of their difference.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Compose the affine motion with the continuous circle projection.
+proves: top.gear.follow
+steps:
+- id: project
+  output: The candidate is continuous and projects to the film.
+- id: start
+  output: It starts at e(k), forcing uniqueness.
+  after:
+  - project
+- id: finish
+  output: Read e(k + n) and specialise to one turn.
+  after:
+  - start
+lean:
+  declaration: Arche.Gear.laps
+  path: lean/Arche/Lessons/Gear.lean
+  scope: Use lift for continuity, frame for the film, follow for the projection, start, end and uniqueness
+    among continuous paths, then cycle for all three positive moves.

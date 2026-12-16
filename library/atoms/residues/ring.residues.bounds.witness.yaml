@@ -1,0 +1,22 @@
+id: ring.residues.bounds.witness
+cluster: residues
+kind: witness
+status: draft
+body: The four entries 2, 5, 14, 50 fit. The reductions from 9 to 3 and from 27 to 9 pass,
+  and the first three reports arise from 14. But 50 leaves 23 modulo 27, not 14. No longer
+  compatible family can keep the last pair.
+source:
+  path: library/sources/A.xVIII.1.19.json
+  part: clash
+references:
+- arche.residues.answers
+refutes: ring.residues.bounds
+requires:
+- atom: ring.residues.readings
+  capability: read
+  reason: Apply compatibility at s = 3 and r = 4.
+lean:
+  declaration: Arche.Residues.badSlip
+  path: lean/Arche/Lessons/Rings/Residues.lean
+  scope: Bounds, all earlier reductions and the failed reduction. See noExtension for impossibility
+    of keeping the pair.

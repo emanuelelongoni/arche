@@ -1,0 +1,43 @@
+id: cat.exponentials.set.proof
+kind: proof
+cluster: cat-exponentials
+status: draft
+body: |-
+  **Idea.** One round trip makes the chart, the other excludes a rival.
+
+  **Existence.** Take g = K(f). The chart equation U(K(f)) = f says
+  that ev(K(f)(a),b) = f(a,b) at every pair.
+
+  **Uniqueness.** Suppose g also works. Its readings give U(g) = f by
+  equality on pairs. Apply K and use the family equation to obtain
+  g = K(U(g)) = K(f).
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: set.proof
+references:
+- arche.cards.reader
+requires:
+- atom: cat.exponentials.test
+  capability: apply
+  reason: Check both clauses for each source and chart.
+- atom: cat.exponentials.trips
+  capability: apply
+  reason: Use the chart identity for existence and the family identity for uniqueness.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Turn the rival’s pointwise readings into equality of charts.
+proves: cat.exponentials.set
+steps:
+- id: existence
+  output: The curry works.
+- id: sameChart
+  output: Every rival uncurries to f.
+- id: only
+  output: Applying K recovers the rival as the chosen curry.
+  after:
+  - sameChart
+  - existence
+lean:
+  declaration: Arche.Evaluation.setReader
+  path: lean/Arche/Lessons/Category/Evaluation.lean
+  scope: Exactly one family for every chart in arbitrary universes.

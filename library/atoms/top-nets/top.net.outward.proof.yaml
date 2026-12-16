@@ -1,0 +1,33 @@
+id: top.net.outward.proof
+kind: proof
+cluster: top-nets
+status: draft
+body: Recover a whole member. Suppose U passes the test from (A, a). For every y ∈ A, (A, y) counts
+  as later since A ⊆ A. Thus every y lies in U. Enlarge A to U.
+source:
+  path: library/sources/B.x3.5.json
+  part: outward.proof
+references:
+- arche.net.recovery
+requires:
+- atom: top.net.filter
+  capability: apply
+  reason: At enlarge use upward closure on A ∈ F.
+- atom: top.net.record
+  capability: apply
+  reason: At vary apply the promise to every later stage.
+- atom: top.net.marks
+  capability: apply
+  reason: At vary keep the set fixed and vary the point over the full set.
+proves: top.net.outward
+steps:
+- id: vary
+  output: Testing all marks of A gives A ⊆ U.
+- id: enlarge
+  output: U belongs to F.
+  after:
+  - vary
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.fromTail
+  scope: E(π) ⊆ F as a test of subsets even if D fails directedness.

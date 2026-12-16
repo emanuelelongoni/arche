@@ -1,0 +1,21 @@
+id: fld.draw.build-hint1
+kind: explanation
+cluster: straightedge
+status: draft
+body: For two distinct axis marks draw each circle about one through the other. Where is the line
+  joining the crossings?
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: build-hint1
+references:
+- arche.draw.build
+requires:
+- atom: x.fld.draw.build
+  capability: read
+  reason: Keep the givens and the requested method.
+- atom: fld.draw.plane
+  capability: read
+  reason: Read Cartesian points, the line and circle equations and field of definition.
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.

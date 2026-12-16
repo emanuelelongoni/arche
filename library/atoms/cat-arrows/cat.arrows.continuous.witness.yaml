@@ -1,0 +1,42 @@
+id: cat.arrows.continuous.witness
+kind: witness
+cluster: cat-arrows
+status: draft
+body: |-
+  **Keep the labels.** The label map from the discrete pair D to the
+  indiscrete pair I has exactly one preimage per point. The empty set
+  and all of I pull back to the empty set and all of D, both open.
+
+  **Force the way back.** Restoring the starting points forces 0 to
+  return to 0 and 1 to 1. The inverse image of the open singleton {0}
+  in D contains 0 and misses 1. This is not open in I.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: continuous.witness
+references: [arche.round-trips.spaces.answer]
+refutes: cat.arrows.continuous
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: List all target opens for the forward map. Test the singleton for the forced reverse map.
+- atom: cat.products.arrows
+  capability: apply
+  reason: The identity on D forces both values of any return map.
+relations:
+- relation: illuminates
+  target: top.limits.lamps
+  reason: The singleton test also obstructs the continuous extension from the indiscrete pair.
+steps:
+- id: labels
+  output: Each point has exactly one preimage.
+- id: forward
+  output: Both open subsets of I have open inverse images.
+- id: force
+  output: A return must fix both labels.
+- id: singleton
+  after: [force]
+  output: The reverse inverse image contains 0 and misses 1, so it cannot be open.
+lean:
+  declaration: Arche.RoundTrips.spaces
+  path: lean/Arche/Lessons/Category/RoundTrips.lean
+  scope: The label map is a continuous bijection between the stated topologies with no continuous two-sided inverse.

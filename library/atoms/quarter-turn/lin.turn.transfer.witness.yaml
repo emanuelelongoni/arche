@@ -1,0 +1,38 @@
+id: lin.turn.transfer.witness
+kind: witness
+cluster: quarter-turn
+status: draft
+body: Take J. Its characteristic polynomial over ℂ vanishes at i since i² = −1. A real eigenpair
+  would force a real square equal to −1 by the two coordinate equations. This is impossible.
+source:
+  path: library/sources/L.p175-178.turn.json
+  part: transfer.witness
+references:
+- arche.turn.check
+refutes: lin.turn.transfer
+requires:
+- atom: lin.turn.characteristic
+  capability: apply
+  reason: Evaluate the characteristic polynomial after extension.
+- atom: lin.turn.spectrum
+  capability: apply
+  reason: Use the empty real spectrum for exactly the original matrix.
+- atom: lin.turn.fields
+  capability: apply
+  reason: Use i² = −1 for the antecedent.
+steps:
+- id: clockDet
+  output: Calculate the complex characteristic polynomial.
+- id: noReal
+  output: The real spectrum is empty.
+  after:
+  - clockDet
+- id: falseReport
+  output: Combine the root at i with failure over ℝ.
+  after:
+  - noReal
+lean:
+  path: lean/Arche/Lessons/Linear/QuarterTurn.lean
+  declaration: Arche.QuarterTurn.falseReport
+  scope: J over ℂ has i as a root, J over ℝ has no eigenpair.
+object: lin.turn.clock

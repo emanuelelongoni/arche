@@ -1,0 +1,18 @@
+id: fld.finite.prime-base
+kind: statement
+cluster: finite-fields
+status: draft
+body: If E has order pⁿ with p prime and n positive, its characteristic is p, every subfield contains
+  the same prime field and each has order pᵈ for some positive d.
+source:
+  path: library/sources/F.x11.1.json
+  part: prime-base
+references:
+- arche.finite.count
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Read 𝔽ₚ as residues modulo the positive prime p.

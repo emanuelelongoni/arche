@@ -1,0 +1,24 @@
+id: x.top.choice.maps.solution
+kind: solution
+cluster: top-choice
+status: draft
+body: Generate from both inverse-image families. Every admissible topology must include them and
+  all their consequences. A continuous machine gives continuous reports, and conversely continuity
+  of the reports makes all subbasic sets safe. Safety passes through every generating rule.
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: maps.solution
+references:
+- arche.choice.initial
+requires:
+- atom: top.choice.least.proof
+  capability: apply
+  reason: Give both legs and minimality by closure.
+- atom: top.choice.map-in.proof
+  capability: apply
+  reason: Use the safe-set argument for all incoming maps.
+solves: x.top.choice.maps
+lean:
+  path: lean/Arche/Lessons/TwoMaps.lean
+  declaration: Arche.TwoMaps.mapIn
+  scope: Uses least for admissibility and minimality, then the safety argument.

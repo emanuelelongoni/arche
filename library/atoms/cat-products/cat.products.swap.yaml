@@ -1,0 +1,23 @@
+id: cat.products.swap
+kind: problem
+cluster: cat-products
+status: draft
+body: |-
+  In a category with binary products, choose products P of X and Y and Q
+  of Y and X. Write p₁, p₂ for the projections of P to X, Y and q₁, q₂
+  for those of Q to Y, X. Prove that there is an order-swapping
+  isomorphism P → Q. Construct both arrows, show how each reading reaches
+  the same target in the other position, and check both inverse equations.
+source:
+  path: library/sources/S.p132-135.q02.json
+  part: intact
+references: [S.p132-135.q02, S.p132-135.q02.answer]
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: The two chosen products come with differently ordered targets.
+- atom: cat.products.arrows
+  capability: read
+  reason: Reversibility requires both identity equations.
+task:
+  hints: [cat.products.swap-hint1, cat.products.swap-hint2]

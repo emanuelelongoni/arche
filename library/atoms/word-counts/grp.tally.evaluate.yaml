@@ -1,0 +1,26 @@
+id: grp.tally.evaluate
+kind: statement
+cluster: word-counts
+status: draft
+body: For any homomorphism f from F to an abelian group A, write a=f(x), d=f(y). The rule T(i,j)=ia+jd
+  is additive and T ∘ e = f.
+source:
+  path: library/sources/A.p096-099.tallies.json
+  part: evaluate
+references:
+- A.p096-099.tallies
+- arche.tally.tallies
+requires:
+- atom: grp.tally.counts
+  capability: read
+  reason: Use the signed tallies on x and y and the order of the two coordinates.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: Read the integer coefficients multiplying elements of the target.
+relations:
+- relation: specialises
+  target: grp.free.homs-out-of-a-presentation
+  reason: Use the exponent-sum formula of part 2 on two generators before imposing relations.
+- relation: uses
+  target: grp.abelian.free-abelian-universal-property
+  reason: In rank two the coordinate combination is exactly the extension determined by the two images.

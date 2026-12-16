@@ -1,0 +1,43 @@
+id: top.choice.finest.witness
+kind: witness
+cluster: top-choice
+status: draft
+body: Admit all subsets of C. The readers pass because every inverse image is open, and no topology
+  could have more opens. Copy from S to C. Its reports are the identity on S and constant 0, with
+  open inverse images. But the blank singleton {0} in C pulls back to {0} in S, which is absent.
+  Thus the copy fails.
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: finest.witness
+references:
+- arche.choice.cards
+requires:
+- atom: top.sep.example
+  capability: apply
+  reason: At reject exclude {0} from the opens of S.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At admit take all subsets. At reports use unchanged opens and empty or whole inverse
+    images.
+refutes: top.choice.finest
+steps:
+- id: admit
+  output: The discrete topology admits both readers and contains every competing open.
+- id: reports
+  output: Copying yields two continuous reports.
+  after:
+  - admit
+- id: reject
+  output: The inverse image of the discrete blank singleton fails openness.
+  after:
+  - reports
+lean:
+  path: lean/Arche/Lessons/TwoMaps.lean
+  declaration: Arche.TwoMaps.wrongChoice
+  scope: Discrete admissibility and extremality, both reports on the identity machine, the offending
+    inverse image and failure of continuity.
+object: top.sep.example
+relations:
+- relation: illuminates
+  target: top.limits.pullback.finest.witness
+  reason: The machine test can also fail for a matching-pair record, with a different source space.

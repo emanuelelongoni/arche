@@ -1,0 +1,37 @@
+id: mod.balance.changed.witness
+kind: witness
+cluster: balance
+status: draft
+body: Keep g(x,y) = x − y. Change only the incoming arrow to h(n) = (2n,n). These maps are ℤ-linear
+  but g(h(n)) = n. In particular (2,1) = h(1) belongs to im h ≤ ℤ² and lies outside ker g ≤ ℤ².
+  We cannot take ker g / im h because im h is not contained in ker g.
+source:
+  path: library/sources/A.p194-197.complex.json
+  part: changed.witness
+references:
+- arche.balance.changed
+refutes: mod.balance.changed
+requires:
+- atom: grp.products.direct-product
+  capability: compute
+  reason: Add and subtract pairs of integers one coordinate at a time.
+- atom: mod.balance.linear
+  capability: read
+  reason: Use ker g for the inputs killed by g and im f for the outputs attained by f.
+- atom: mod.balance.homology
+  capability: read
+  reason: Identify the numerator, denominator and representative of a middle class.
+- atom: mod.balance.test
+  capability: apply
+  reason: Failure of containment rules out the complex condition.
+lean:
+  declaration: Arche.Balance.changed
+  path: lean/Arche/Lessons/Balance.lean
+  scope: The composite on every integer and failure of inclusion in ℤ² witnessed by h(1).
+relations:
+- relation: non-example-of
+  target: mod.balance.complex
+  reason: The composite takes 1 to 1.
+- relation: contrasts-with
+  target: mod.balance.filled.witness
+  reason: A changed second coordinate spoils containment itself.

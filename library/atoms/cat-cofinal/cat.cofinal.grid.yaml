@@ -1,0 +1,24 @@
+id: cat.cofinal.grid
+kind: problem
+cluster: cat-cofinal
+status: draft
+body: |-
+  Take the coordinatewise order on pairs of nonnegative integers.
+  Erase exactly the diagonal stages. Given any diagram and any
+  cocone on the retained stages, does it extend uniquely? Recover
+  the leg at (4, 4) using (5, 4) and then (4, 5). Compare these
+  answers directly using only retained legs.
+source:
+  path: library/study/cofinal-stages.html
+references: []
+requires:
+- atom: cat.cofinal.cocone
+  capability: read
+  reason: Read each proposed leg as a composite into the same target.
+- atom: grp.order.poset
+  capability: read
+  reason: Check the inherited pairwise comparisons.
+relations:
+- relation: illuminates
+  target: x.grp.order.poset.01
+  reason: Part (g) tests totality in the same product order.

@@ -1,0 +1,29 @@
+id: top.infinity.beyond.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: Choose an upper bound b and take N = b + 1. No n ≥ N can be at most b.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: beyond.proof
+references:
+- arche.infinity.lamps-answer
+requires:
+- atom: top.infinity.bounds
+  capability: apply
+  reason: At bound obtain a weak upper bound.
+- atom: top.net.arithmetic
+  capability: apply
+  reason: At step compare n with b + 1.
+proves: top.infinity.beyond
+steps:
+- id: bound
+  output: Bound the finite set.
+- id: step
+  output: Pass to the successor of the bound.
+  after:
+  - bound
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.beyond
+  scope: All finite sets, including the empty set.

@@ -1,0 +1,42 @@
+id: geo.vanish.forward.proof
+kind: proof
+cluster: vanishing
+status: draft
+body: Every member of J vanishes at all common zeros, hence J ⊆ I(V(J)). A power lying in J lies
+  there too. Its base belongs to I(V(J)) by radicality.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: forward.proof
+references:
+- A.p432-435.forward
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Use the field K for both coefficients and coordinates.
+- atom: geo.vanish.dictionary
+  capability: read
+  reason: Keep the domains of I and V distinct, with all coordinates in the indicated field.
+- atom: geo.vanish.power
+  capability: apply
+  reason: Take a witnessing exponent, or choose one explicitly, in the ideal membership test.
+- atom: geo.vanish.radical
+  capability: apply
+  reason: Remove the outer radical on the ideal of the common zeros.
+proves: geo.vanish.forward
+steps:
+- id: start
+  output: J ⊆ I(V(J)).
+  after: []
+- id: pass
+  output: The same power qualifies after enlarging J.
+  after:
+  - start
+- id: remove
+  output: Apply pointTest to V(J).
+  after:
+  - pass
+lean:
+  path: lean/Arche/Lessons/Vanishing.lean
+  declaration: Arche.Vanishing.forward
+  scope: The initial containment, monotonicity via the same witnessing power and pointTest. No algebraic
+    closedness.

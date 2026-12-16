@@ -1,0 +1,24 @@
+id: mod.tor.preserve
+kind: refuted-claim
+cluster: cyclic-tor
+status: draft
+body: For every positive m,n, if multiplication by m is injective on ℤ, its tensor over ℤ with the
+  identity on the additive residues Cₙ is injective.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: preserve
+references:
+- A.p527-530.failure
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Interpret the right and left scalar actions by integer multiples.
+- atom: mod.balance.linear
+  capability: read
+  reason: Read linear arrows between ℤ-modules, including their input and output groups.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Use additive residues Cₙ with classes represented by integers.
+- atom: mod.tor.tensor
+  capability: read
+  reason: Read the tensor sign over ℤ with the second module held fixed.

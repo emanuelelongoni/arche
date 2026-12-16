@@ -1,0 +1,42 @@
+id: top.loops.slide.proof
+kind: proof
+cluster: top-loops
+status: draft
+body: Use the slide to join each point to the section image, then join there using a path on the circle.
+  For a constant slide join through b. Apply the slide pointwise to a loop. The ends remain b, so the
+  resulting path homotopy identifies sr with the identity on classes. The other composite is already
+  the identity on the circle. In the constant case each loop class becomes constant.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: slide.proof
+references:
+- arche.loops.coordinate
+requires:
+- atom: top.loops.paths
+  capability: apply
+  reason: Map a joining path along the section and identify two based loops by a homotopy fixing their
+    endpoints.
+- atom: top.loops.circle
+  capability: apply
+  reason: Join the two projected points on the circle for the section case. The constant case uses only
+    the slide through b.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: For a loop γ, the input (t, γ(s)) to the given slide is continuous in the two parameters.
+proves: top.loops.slide
+steps:
+- id: join
+  output: Slide to the section or basepoint.
+- id: ends
+  output: The loop homotopy fixes the endpoints.
+  after:
+  - join
+- id: back
+  output: Both induced maps are inverse, or every class is constant.
+  after:
+  - ends
+lean:
+  declaration: Arche.Loops.RingModel.equiv
+  path: lean/Arche/Lessons/Loops.lean
+  scope: Both induced composites on loop classes. See RingModel.connected, Slide.connected, Slide.onLoop
+    and Slide.trivial for connectedness and the constant case.

@@ -1,0 +1,42 @@
+id: top.sierpinski.audit.proof
+kind: proof
+cluster: top-sierpinski
+status: draft
+body: First copy any row, then choose a row to order. If h and f are continuous, the inverse image
+  of an open V in S under f ∘ h is h⁻¹(f⁻¹(V)), open by the two continuity hypotheses. Conversely,
+  for each open U in Y take χᵤ. This qualifies, so its copy is continuous by the assumption on
+  all rows. Its ones are exactly h⁻¹(U), which must be open. This proves continuity of h.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: audit.proof
+references:
+- arche.sierpinski.audit
+requires:
+- atom: top.sierpinski.copy
+  capability: apply
+  reason: At pull back evaluate the copied row at x.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At pull back use continuity twice. At conclude check every open.
+- atom: top.sierpinski.record
+  capability: apply
+  reason: At choose write a qualifying row with precisely the given one-fibre.
+- atom: top.sierpinski.test
+  capability: apply
+  reason: At conclude read an open from the continuous copy.
+proves: top.sierpinski.audit
+steps:
+- id: pull
+  output: Nested inverse images give continuity of the copy.
+- id: choose
+  output: The characteristic row of each open qualifies.
+  after:
+  - pull
+- id: conclude
+  output: Continuity of its copy forces the desired inverse image to be open.
+  after:
+  - choose
+lean:
+  path: lean/Arche/Lessons/Sierpinski.lean
+  declaration: Arche.Sierpinski.audit
+  scope: Arbitrary source and target spaces. copyOnes identifies the pulled-back patch using readWrite.

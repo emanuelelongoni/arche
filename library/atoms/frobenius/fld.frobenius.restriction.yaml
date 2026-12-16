@@ -1,0 +1,16 @@
+id: fld.frobenius.restriction
+kind: statement
+cluster: frobenius
+status: draft
+body: Restricting G(Ω) to U corresponds to selecting the power-of-two coordinates ℤ̂ → ℤ₂. The
+  map is surjective.
+source:
+  path: library/study/frobenius.html
+references: []
+requires:
+- atom: fld.frobenius.towers
+  capability: read
+  reason: Identify both groups and both residue systems.
+- atom: ring.residues.restriction
+  capability: read
+  reason: Take the coordinate selection at p = 2.

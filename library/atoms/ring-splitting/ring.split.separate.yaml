@@ -1,0 +1,15 @@
+id: ring.split.separate
+kind: refuted-claim
+cluster: ring-splitting
+status: draft
+body: For every pair of nonzero orthogonal idempotents e,f summing to 1, the additive coordinates
+  (re,rf) preserve multiplication coordinate by coordinate.
+source:
+  path: library/sources/R.x2.25.json
+  part: separate
+references:
+- arche.split.matrix
+requires:
+- atom: ring.split.coordinates
+  capability: read
+  reason: Identify the actual map to be tested.

@@ -1,0 +1,23 @@
+id: cat.cancel.statuses
+kind: statement
+cluster: cat-cancel
+status: draft
+body: |-
+  D is initial and S is terminal in the filing category. D is not terminal and S
+  is not initial.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: statuses
+references:
+- S.p100-103.order
+- arche.cancel.ends.answer
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: Demand existence and uniqueness for every target.
+- atom: cat.products.empty
+  capability: read
+  reason: Use the terminal test for every source.
+- atom: cat.cancel.moves
+  capability: read
+  reason: List moves from D and moves to S and exclude the reverse move.

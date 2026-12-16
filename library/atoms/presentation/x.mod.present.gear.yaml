@@ -1,0 +1,43 @@
+id: x.mod.present.gear
+kind: problem
+cluster: presentation
+status: draft
+body: One click of each of two reversible knobs gives displacements (2,0),(0,10). Double the second
+  column to (0,20). Does the pen have the same reach? Compare both rational ranks and identify both
+  integer cokernels. Can they be isomorphic? Test (0,10) and explain what would undo the change.
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: gear
+references:
+- arche.present.gear
+requires:
+- atom: mod.present.bases
+  capability: read
+  reason: Interpret the given clicks as columns.
+- atom: mod.present.rational
+  capability: read
+  reason: Read rank over ℚ.
+- atom: mod.present.cokernel
+  capability: read
+  reason: Compare displacements over ℤ.
+- atom: grp.factors.integers
+  capability: read
+  reason: Use signed clicks.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Interpret cyclic labels.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Read the proposed comparison as an isomorphism.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: Read the permitted result about labelling classes by the image.
+- atom: grp.factors.linear
+  capability: read
+  reason: Use the integer linearity of the additive identification in the quoted result.
+task:
+  allowed: Integer and rational arithmetic, the first isomorphism theorem and integer linearity
+    of additive isomorphisms.
+  hints:
+  - mod.present.gear-hint1
+  - mod.present.gear-hint2

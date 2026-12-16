@@ -1,0 +1,28 @@
+{
+  "guide": "library/evidence/witt.md",
+  "parts": {
+    "intact": {
+      "step": {
+        "argument": "ring.witt.small-divisor.proof",
+        "id": "strict",
+        "remaining": "Audit the same-ray condition in the strict bound. The complex geometry and primitive root prerequisites still need teaching proofs.",
+        "requires": "ring.witt.distance-tools"
+      },
+      "matches": {
+        "A.xVII.5.12": "The exercise hint uses all complex distances. This reconstruction rules out equality separately for each root."
+      },
+      "match_sha256": "8483db0d4b8e8098b7dfbeee4b0e90e1c3d522dfb34624202ef2957e727ba621"
+    }
+  },
+  "imports": {
+    "ring.witt.small-divisor.proof": {
+      "revision": "e0feac22fb39411d0a2b8c97f123889281a6f22f",
+      "test": "tests/witt.lean",
+      "result": "passed",
+      "declaration": "Arche.Witt.smallDivisor",
+      "sha256": "a80c24edf49cbba690e717a780b42d72a4482ca97cceea125e4015736c014726",
+      "evidence": "library/evidence/witt.md",
+      "scope": "Public import through Arche. The strict comparison for all primitive roots, the bound for the product and the conclusion n = 1."
+    }
+  }
+}

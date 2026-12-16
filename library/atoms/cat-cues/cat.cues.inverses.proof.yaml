@@ -1,0 +1,39 @@
+id: cat.cues.inverses.proof
+kind: proof
+cluster: cat-cues
+status: draft
+body: Follow the round trips all the way to X. For d in R we have r(k(h(d))) = s(h(d)) = r(d).
+  Cancel r to obtain k(h(d)) = d. For e in S, s(h(k(e))) = r(k(e)) = s(e). Cancel s to obtain
+  h(k(e)) = e. Applying k to equal h-values recovers equal inputs. Each e has the preimage k(e).
+  Thus h is bijective.
+source:
+  path: library/sources/S.p216-219.triangles.json
+  part: inverses.proof
+references:
+- arche.cues.triangles.answer
+requires:
+- atom: cat.cues.equivalent
+  capability: apply
+  reason: Substitute the two triangles at each input.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use identities and composition in both inverse laws.
+- atom: cat.quotients.bijection
+  capability: apply
+  reason: Use the two inverse laws to check injectivity and surjectivity.
+proves: cat.cues.inverses
+steps:
+- id: left
+  output: Cancel r on R.
+- id: right
+  output: Cancel s on S.
+  after:
+  - left
+- id: bijection
+  output: Apply the two-sided inverse criterion.
+  after:
+  - right
+lean:
+  declaration: Arche.Cues.inverses
+  path: lean/Arche/Lessons/Category/Cues.lean
+  scope: Two arbitrary injections, both actual comparison maps, both inverse laws and bijectivity.

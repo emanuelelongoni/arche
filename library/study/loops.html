@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can two counters disagree? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<style>
+  main { overflow-wrap: anywhere }
+  .track { display:block; margin:1.2em auto; max-width:18rem; width:100% }
+  .track circle[r="58"] { fill: none }
+  .span { text-align:center; font-size:1.25em; color:var(--green) }
+</style>
+<header><strong>Archē</strong> Paths and groups</header>
+<main>
+<div class="meta">Gluing loops <span>Draft</span></div>
+<h1>Can two counters disagree?</h1>
+<p class="lead">Two circular tracks share a station. One increasing lap of the left
+track earns a point. The reverse trip subtracts one. A lap of the
+right track earns nothing. A sceptic says
+you can slide one trip into the other by wiggling the path at the station.
+Would the score survive?</p>
+<svg class="track" viewBox="0 0 300 150" role="img" aria-label="Two circles meet at the station. A mark A lies opposite it on the left circle and B opposite it on the right.">
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="92" cy="74" r="58"/><circle cx="208" cy="74" r="58"/>
+  </g>
+  <g fill="var(--green)">
+    <circle cx="150" cy="74" r="6"/><circle cx="34" cy="74" r="4"/><circle cx="266" cy="74" r="4"/>
+    <text x="15" y="80">A</text><text x="285" y="80">B</text>
+    <text x="85" y="80">1</text><text x="202" y="80">0</text>
+  </g>
+</svg>
+<p>Use a circle C of circumference four, the real line with positions
+four units apart identified. An increasing lap travels from 0 to 4.
+Write [r] for position r modulo four,
+and 0 for [0]. Our wedge W consists of the two axes (x, 0) and (0, y)
+in C × C with the subspace topology. The station is (0, 0). A and B
+are the points at position [2] on the first and second axes.</p>
+<p><b>Take the whole trip.</b> Use U = W without B and V = W without A.
+Check the hypotheses of pointed van Kampen. Compute the groups of the
+two pieces and their overlap, both maps out of the overlap, then the
+fundamental group of W. Does the proposed score extend uniquely to
+all trips from the station back to itself, unchanged by a continuous
+deformation fixing the ends and additive under joining trips?</p>
+<label for="wager">My wedge calculation and prediction</label>
+<textarea id="wager" rows="3" autocomplete="off"></textarea>
+<p class="note">Keep the tab open for scratch work. Reloading may erase
+it. Nothing is sent or graded. Use group homomorphisms, continuous maps
+on products and subspaces, and the quoted results below. Compare your
+own argument even if you chose a different cover.</p>
+<nav class="note"><a href="#ledger">Resume the bands</a> · <a href="#bands">On to the cylinder</a> ·
+<a href="#cuts">Go to the two cuts</a></nav>
+<fieldset>
+<legend>Choose a way in</legend>
+<label><input type="radio" name="entry" value="learn" checked>Remind me about loops</label>
+<label><input type="radio" name="entry" value="known">I know fundamental groups</label>
+</fieldset>
+<div class="guided">
+<p><b>Loop reminder.</b> A path is a continuous trip during one unit
+of time. Fixing both ends while deforming a path gives its homotopy
+class. The classes of loops at b form the fundamental group π₁(X, b).
+Join trips to multiply, traverse backwards to invert. In gh, do h
+first. A continuous map taking b to c carries each trip along and
+induces a homomorphism to π₁(Y, c). An inclusion keeps the trip
+and gives it more room to deform.</p>
+<p>On C we use the winding theorem. Lift the trip to the real line.
+Displacement divided by four identifies the group with ℤ. One increasing
+lap has winding 1. Cutting C at [−2] gives the open interval (−2, 2)
+by choosing the unique representative there. We quote the continuous
+chart for this and other cuts.</p>
+</div>
+<p class="short">Read π₁ at the station, products rightmost first.
+Use winding in increasing turns on C = ℝ/4ℤ and the open interval
+chart after a cut.</p>
+<details id="theorem"><summary>What may I quote about gluing?</summary><div>
+<p>Here is the form of van Kampen we use. In a topological space X two open sets U and V cover X.
+Each is path connected, as is D = U ∩ V, meaning any two points in
+each space can be joined inside it. Base everything at one b in D. Write π₁ for the fundamental group of loop classes at b throughout.
+The arrows in this span are induced by inclusion.</p>
+<p class="span">π₁(U) ← π₁(D) → π₁(V)</p>
+<p>Write these arrows as i and j, and the inclusions into π₁(X)
+as u and v, meaning the induced maps, which need not be injective.
+Then ui = vj. For any group H and maps f from π₁(U) and g from π₁(V)
+to H with fi = gj, there is exactly one map h from π₁(X) to H with
+hu = f and hv = g. This is the pushout property. All group maps here
+are homomorphisms. We take this theorem as given.
+If every pair from the two piece groups extends uniquely, without
+having to check agreement, that is the free product test.</p>
+<p class="note"><a href="#ledger">Back to the cylinder calculation</a> ·
+<a href="#change">Back to the two cuts</a></p>
+</div></details>
+<p class="note">If two names for moves are familiar, ask which choices
+of values were allowed. <a href="mirror.html" target="_blank" rel="noopener">Visit words in a new tab</a>.
+Close it and <a href="#wager">resume my wedge calculation</a>.</p>
+<details><summary>First hint for the wedge · Look near the station</summary><div>
+<p>Does a train just leaving along the second track have to leave U?
+Picture the part of that track still available to it.</p>
+</div></details>
+<details><summary>Second hint for the wedge · Keep the station fixed</summary><div>
+<p>Use the interval chart on each cut track. What happens to a
+representative r when you replace it by tr and decrease t from 1 to 0?
+Try this on both tracks of the intersection.</p>
+</div></details>
+<details class="solution"><summary>Walk the wedge and check the score</summary><div>
+<h3>1 · Keep the short tails</h3>
+<p>We want to change the shape of the pieces without changing their
+loop groups. The extra tails let the sets reach across the station.
+Indeed U says y ≠ [−2] and V says x ≠ [−2], since [−2] = [2].
+These conditions are open by continuity of projection and closedness
+of points on a circle. At least one coordinate is 0, so they cover W. Both contain
+the station.</p>
+<h3>2 · Slide along each cut</h3>
+<p>In U keep x and replace y by [tr] for its representative r in
+(−2, 2). The chart, multiplication and projection back to C are
+continuous. The representative stays in the interval and zero stays
+zero, so the path stays on the axes inside U. At t = 1 this is the
+original point. At t = 0 it is (x, 0). Reverse the roles in V.
+In D = U ∩ V shrink both coordinates together to the station.</p>
+<p>Thus each piece is path connected. Slide to its intact circle and
+travel on it. We use the path connectedness of a circle. In D slide to the station. Projecting U onto the first
+circle and including that axis back are inverse on loop classes.
+One round trip is literally the identity. For the other, apply the
+slide to every point of a loop. The station stays fixed throughout.
+Likewise for V with the second projection. Winding therefore gives
+ℤ on each side. Every loop in D slides to the constant loop.</p>
+<h3>3 · Ask what a shared trip demands</h3>
+<p>Both inclusions keep the station fixed. On groups the left arrow
+is e ↦ 0 and the right is e ↦ 0, since e is the only overlap class.
+In the coordinates just chosen, the span is</p>
+<p class="span">ℤ ← {e} → ℤ</p>
+<p>Every pair of group maps from the two copies of ℤ to any group H
+agrees there. Pointed van Kampen gives a unique extension to π₁(W).
+This is precisely the defining property of the free product
+<b>ℤ ∗ ℤ</b>, with its two maps given by including the intact axes
+after converting winding numbers back to loops.</p>
+<h3>4 · Pay out the points</h3>
+<p>Take H = ℤ. The identity on the left and zero map on the right
+give exactly the proposed scores. They are forced since 1 generates
+ℤ. Indeed the score of n is n times the score of 1, even for negative n by inversion. Their extension is unique. The sceptic's deformation would
+give the same score to two trips scoring 1 and 0. Keep this pair
+of maps for the <a href="#bands">cylinder</a>.</p>
+</div></details>
+<section id="bands" aria-labelledby="drum">
+<h2 id="drum">Two bands round a cylinder</h2>
+<p>Imagine two painters going round a tall silo. One paints below
+height 1. The other paints above −1. Each wants to keep score for
+loops in the region they painted. The lower painter gives a point
+for a positive lap. The upper gives zero. Can the two ledgers be
+combined?</p>
+<p>Take C = ℝ/4ℤ, the circle of circumference four, and X = C × ℝ.
+Write (x, r) for position and height. Base every loop at (0, 0).
+Take U where r &lt; 1, V where r &gt; −1 and D = U ∩ V.
+Use the winding isomorphism π₁(C, 0) → ℤ, counting increasing turns.
+A score is a homomorphism to ℤ on loop classes under deformation
+fixing both ends. Assume the usual product and subspace continuity
+tests, induced maps on loops and the
+<a href="#theorem">pointed gluing theorem</a>.</p>
+<p><b>Check every arrow.</b> Do these sets meet the cover hypotheses?
+Compute both homomorphisms from π₁(D) into the groups of the bands.
+Find the group pushout and both maps into it. Test the scores.
+Would the same pair of maps work for a free product instead?</p>
+<label for="ledger">My cylinder calculation</label>
+<textarea id="ledger" rows="3" autocomplete="off"></textarea>
+<p class="note">Notes last until reload. <a href="#wager">Return to the station</a>.</p>
+<details><summary>First hint for the bands · Step into wet paint</summary><div>
+<p>Can you walk one whole lap without leaving the region that both
+painters claim?</p>
+</div></details>
+<details><summary>Second hint for the bands · Use one ruler</summary><div>
+<p>Try (x, r) ↦ (x, tr) with 0 ≤ t ≤ 1 on all four spaces.
+When you read the first coordinate of a loop, does it matter which
+inclusion you applied first?</p>
+</div></details>
+<details class="solution"><summary>Compute the maps for both bands</summary><div>
+<h3>1 · Lower everything to the same ring</h3>
+<p>Give all the groups the very same measuring rule. The height
+inequalities are strict, hence open. They cover and both hold at the
+basepoint. The bands, the overlap and X slide onto height zero by
+(x, r) ↦ (x, tr) as t decreases from 1 to 0. Both bounds, wherever
+required, persist by convexity. Travel along a slide and then round
+the ring to see path connectedness. Projection and inclusion are
+inverse on loops, since projecting the ring back does nothing and
+the slide continuously deforms the other round trip to the identity
+while fixing (0, 0).</p>
+<h3>2 · Follow a single loop through both doors</h3>
+<p>Projection followed by winding identifies each group with ℤ.
+Inclusion changes no first coordinate. Both arrows from D are
+n ↦ n, and both arrows into X are n ↦ n as well. In particular
+the overlap has a loop of winding one, the positive lap at height
+zero. Pointed van Kampen applies.</p>
+<h3>3 · Test the answer by mapping out</h3>
+<p class="span">ℤ ← ℤ → ℤ</p>
+<p>For these two identity maps, compatibility of maps f and g into
+any group means f = g. Their common map is the unique extension from
+one copy of ℤ with both legs the identity. This checks the pushout
+directly. The two positive laps must have the same image. Equivalently
+it suffices to check 1, since maps from ℤ are determined by 1. For a map to a multiplicative group, the value at n is the nth power of the value at 1.</p>
+<p>The painters would require 1 = 0, yet 1 ≠ 0 in ℤ. Their identity
+and zero maps cannot extend. Those same maps extend uniquely on a
+free product by its defining property, so the two identity legs fail
+that test. <a href="#wager">Try your answer on the two tracks</a>.
+Which trip in the overlap could force the painters’ objection there?</p>
+</div></details>
+</section>
+<section id="cuts" aria-labelledby="break">
+<h2 id="break">Two cuts on one circuit</h2>
+<p>On the circle C = ℝ/4ℤ let [r] denote position r modulo four.
+Cut out [−2] to get U and cut out [0] instead to get V. In the
+overlap D mark p = [−1] and q = [1]. Take p as basepoint.
+Use the chart after cutting at [a], which gives a continuous
+coordinate in (a, a + 4), the intermediate value theorem and
+the winding isomorphism for C. Winding equals displacement of
+a real lift divided by four.</p>
+<p><b>What disappears?</b> Compute the loop groups of U, V and D
+at p and the two inclusion maps. What would their pushout predict?
+Locate the failure in the <a href="#theorem">cover test</a>.
+Can you recover a whole turn by allowing journeys between different
+marked points? Give the trips and check the turn.</p>
+<label for="change">My change of trains</label>
+<textarea id="change" rows="3" autocomplete="off"></textarea>
+<p class="note">A path is a continuous trip in one unit of time. A loop class permits continuous deformations holding
+both ends fixed. Use the same rule for open trips. Notes last until reload.</p>
+<details><summary>First hint for the cuts · Choose a coordinate</summary><div>
+<p>In U, where could a real coordinate starting at −1 change sign?
+Is that place in D?</p>
+</div></details>
+<details><summary>Second hint for the cuts · Change trains</summary><div>
+<p>Draw a rising line from −1 to 3. Break it at 1. Which cut can
+each half avoid? Check where the second half ends on the circle.</p>
+</div></details>
+<details class="solution"><summary>Meet between the cuts</summary><div>
+<h3>1 · Check before gluing</h3>
+<p>These open sets cover since the omitted points are distinct.
+The charts (−2, 2) and (0, 4) make U and V path connected.
+Contract each interval linearly to p, represented by −1 and 3
+respectively. This shrinks each based loop with its ends fixed.</p>
+<p>Read the U coordinate on D. It is continuous, takes the values
+−1 at p and 1 at q, and never takes the value zero. If D were
+connected, the intermediate value theorem would force it to take
+zero too. So D is disconnected.</p>
+<p>Apply the same test to a path in D starting at p. The coordinate
+starts at −1 and cannot reach a positive value without passing
+through zero. Each loop based at p therefore stays in (−2, 0).
+Slide its coordinates linearly to −1, keeping its ends fixed.
+So the groups at p are all trivial and both overlap maps send the
+identity to the identity.</p>
+<h3>2 · Test the prediction</h3>
+<p>The group pushout would be trivial. There is only one map from
+each trivial group into any group and the trivial group itself
+therefore supplies the unique extension. Yet winding gives ℤ for C.
+The missing path in D breaks the hypothesis. You can see failure
+of uniqueness directly. Only the zero score is possible on each
+piece. On the whole circle both zero and winding extend those scores.
+Winding reaches 1, so these extensions differ.</p>
+<h3>3 · Keep two stations</h3>
+<p>The fundamental groupoid keeps points as objects and classes
+of paths between them as arrows. We can now keep a trip from p to q
+in one piece and use the other piece to get home.</p>
+<p>In one unit of time go from −1 to 1 by −1 + 2t in U. Then
+go from 1 to 3 by 1 + 2t in V. This is a trip p → q followed by
+q → p since [3] = p. In the circle they compose. Give each half
+the same time. The combined trip lifts to −1 + 4t, so has
+winding 1. We can now see a nonidentity loop made of arrows
+neither of which was a loop at p. The two objects let us record
+where the change of trains occurred.</p>
+<details><summary>Optional · What does the groupoid theorem say?</summary><div>
+<p>A functor sends objects to objects and arrows to arrows, preserving
+endpoints, identities and composition. Here inclusion carries each
+point and path class into the larger space. For any two open sets
+covering a space, groupoid van Kampen gives a pushout of groupoids
+using <em>all</em> points. This means the two inclusion routes from the
+overlap agree, and any pair of functors from the pieces to one
+groupoid agreeing on the overlap extends uniquely to a functor from
+the whole space’s fundamental groupoid. We quote this theorem.
+The two trips above can be checked directly.</p>
+</div></details>
+<p><a href="#wager">Try the wedge score</a>. In that cover, can you
+get from every possible change of trains to the station while
+staying inside the overlap?</p>
+</div></details>
+</section>
+<details class="evidence"><summary>Inspect the evidence · includes answers</summary><div>
+<p>Bradley, Bryson and Terilla §6.7 give the groupoid theorem and
+Proposition 6.2. The group calculation assumes
+<code>Arche.Loops.PointedVanKampen</code> for connected pieces and
+overlap. The four maps, the direct calculation in turns, the failure
+and the journey are checked without that assumption.</p>
+<ul>
+<li><a href="../sources/B.p138-141.loops.json" target="_blank" rel="noopener">Source map</a> ·
+<a href="../atoms/top-loops/top.loops.pointed.yaml" target="_blank" rel="noopener">Quoted form</a></li>
+<li><a href="../atoms/top-loops/top.loops.free.proof.yaml" target="_blank" rel="noopener">Wedge argument</a> ·
+<a href="../atoms/top-loops/x.top.loops.wedge.solution.yaml" target="_blank" rel="noopener">Score</a></li>
+<li><a href="../atoms/top-loops/top.loops.drum.maps.proof.yaml" target="_blank" rel="noopener">Four maps</a> ·
+<a href="../atoms/top-loops/top.loops.identify.proof.yaml" target="_blank" rel="noopener">Identity legs</a> ·
+<a href="../atoms/top-loops/top.loops.independent.witness.yaml" target="_blank" rel="noopener">Incompatible scores</a></li>
+<li><a href="../atoms/top-loops/top.loops.connected.witness.yaml" target="_blank" rel="noopener">Disconnected witness</a> ·
+<a href="../atoms/top-loops/top.loops.turn.proof.yaml" target="_blank" rel="noopener">Half turns</a></li>
+<li><a href="../../lean/Arche/Lessons/Loops.lean" target="_blank" rel="noopener">Lean source</a> ·
+<a href="../../tests/loops.lean" target="_blank" rel="noopener">Import checks</a> ·
+<a href="../evidence/loops.md" target="_blank" rel="noopener">Proof guide</a></li>
+</ul>
+</div></details>
+</main>
+</html>

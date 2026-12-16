@@ -1,0 +1,52 @@
+id: ring.split.two-sided.witness
+kind: witness
+cluster: ring-splitting
+status: draft
+body: Work in M₂(ℤ) with P = [1,0] [0,0], Q = [0,0] [0,1] and N = [0,0] [1,0] in row order. The
+  diagonal entries give P² = P, Q² = Q, PQ = QP = 0, P + Q = 1, P,Q ≠ 0. Row by column, PN = 0,
+  NP = N, QN = N and NQ = 0. In particular P is not central. Now Q belongs to RQ but QN = N lies
+  in RP and is nonzero, so the zero intersection excludes it from RQ.
+source:
+  path: library/sources/R.x2.25.json
+  part: two-sided.witness
+references:
+- arche.split.matrix
+requires:
+- atom: ring.divisors.rows
+  capability: apply
+  reason: Check diagonal products and both orders with N.
+- atom: ring.split.additive
+  capability: apply
+  reason: Use the zero intersection of the left ideals.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Test right multiplication on the member Q of RQ.
+relations:
+- relation: uses
+  target: ring.divisors.reverse.witness
+  reason: Reuse exactly the PN and NP calculations for the same P and N. No choice of zero-divisor
+    convention enters the new conclusion.
+- relation: uses
+  target: ring.divisors.matrix.solution
+  reason: The same Q and QP test provide the second diagonal. Here its right multiples matter.
+lean:
+  path: lean/Arche/Lessons/Rings/Splitting.lean
+  declaration: Arche.RingSplitting.matrixFailure
+  scope: entries, diagonals, products and escape. Both nonzero generators meet all antecedents.
+    Q times N violates right closure of RQ.
+steps:
+- id: entries
+  output: All three matrices have an entry equal to 1.
+- id: pair
+  output: The two diagonal matrices form a complementary pair.
+  after:
+  - entries
+- id: order
+  output: Right and left multiplication by P give different results at N.
+  after:
+  - pair
+- id: escape
+  output: Use the intersection to exclude QN from RQ.
+  after:
+  - order
+refutes: ring.split.two-sided

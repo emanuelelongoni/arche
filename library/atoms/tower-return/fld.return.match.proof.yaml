@@ -1,0 +1,45 @@
+id: fld.return.match.proof
+kind: proof
+cluster: tower-return
+status: draft
+body: Restrict H to D. Each automorphism and its inverse preserve the defining power equation,
+  and composition restricts, giving an image subgroup J. An element fixed by J is fixed by H in
+  E, hence fixed by σ. The finite correspondence on D now puts the restriction of σ in J. Choose
+  a preimage in H.
+source:
+  path: library/study/tower-return.html
+references: []
+proves: fld.return.match
+requires:
+- atom: fld.return.fixing
+  capability: read
+  reason: Interpret f and g as the fixed field and the pointwise fixing subgroup.
+- atom: fld.frobenius.group.proof
+  capability: apply
+  reason: Use stability under a map and its inverse from the finite restriction step.
+- atom: order.transport.field-input
+  capability: apply
+  reason: On the finite Galois stage, fixing the fixed field of J places a map in J.
+- atom: fld.frobenius.finite
+  capability: state
+  reason: The stage has degree d over the finite base and the finite field correspondence applies.
+steps:
+- id: restrict
+  output: The image of H on D is a subgroup J.
+- id: transport
+  output: An element fixed by J belongs to f(H).
+  after:
+  - restrict
+- id: finite
+  output: The restriction of σ belongs to J.
+  after:
+  - transport
+- id: lift
+  output: Some member of H agrees on all of D.
+  after:
+  - finite
+lean:
+  path: lean/Arche/Lessons/TowerReturn.lean
+  declaration: Arche.TowerReturn.finiteMatch
+  scope: restrictStage forms the homomorphism. The finite fixingSubgroup_fixedField theorem only
+    needs finite dimension.

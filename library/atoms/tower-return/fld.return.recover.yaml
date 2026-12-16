@@ -1,0 +1,19 @@
+id: fld.return.recover
+kind: statement
+cluster: tower-return
+status: draft
+body: For every H on such a finite-field tower, f(g(f(H))) = f(H), and H = g(f(H)) iff H is Krull
+  closed. The subgroup g(f(H)) is always Krull closed.
+source:
+  path: library/study/tower-return.html
+references: []
+requires:
+- atom: fld.frobenius.context
+  capability: read
+  reason: Use actual stages and automorphisms fixing the finite base field.
+- atom: fld.return.fixing
+  capability: read
+  reason: Interpret f and g as the fixed field and the pointwise fixing subgroup.
+- atom: fld.frobenius.topologies
+  capability: read
+  reason: Read closedness in the Krull topology.

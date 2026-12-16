@@ -1,0 +1,19 @@
+id: x.top.choice.entrances
+kind: problem
+cluster: top-choice
+status: draft
+body: 'Given functions i : A → X and j : B → X from spaces to a set, choose a topology making
+  both continuous. Compare it with every other topology doing so. Test every k : X → Z into every
+  space Z by continuity of k ∘ i and k ∘ j. Prove both directions.'
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: entrances
+references:
+- arche.choice.tasks
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Check the open-set axioms and compare by inclusion.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read k as the common last map.

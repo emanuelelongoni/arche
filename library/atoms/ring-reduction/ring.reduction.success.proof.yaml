@@ -1,0 +1,50 @@
+id: ring.reduction.success.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+body: Consider X² + X + 1 in ℤ[X]. Constant term 1 gives primitivity, leading 1 survives reduction
+  modulo 2 and the image is X² + X + 1 over 𝔽₂. It is irreducible by evaluation at both inputs.
+  Apply Proposition 5.15.
+source:
+  path: library/sources/A.p310-313.reduction.json
+  part: success.proof
+references:
+- arche.reduction.three.answer
+requires:
+- atom: ring.content.gcd
+  capability: apply
+  reason: The constant term 1 excludes a common nonunit.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Read degree two from the highest power.
+- atom: ring.content.maps
+  capability: apply
+  reason: Identify the image in the fixed variable.
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Reduce both ones modulo 2.
+- atom: ring.reduction.top.proof
+  capability: apply
+  reason: Turn survival of 1 into degree equality.
+- atom: ring.reduction.binary.proof
+  capability: apply
+  reason: Use both evaluations before transferring the verdict.
+- atom: ring.reduction.test
+  capability: apply
+  reason: Apply the sufficient test to the original.
+proves: ring.reduction.success
+lean:
+  path: lean/Arche/Lessons/Rings/Reduction.lean
+  declaration: Arche.Reduction.firstCheck
+  scope: Primitive quadratic, degree and image calculation, binaryCheck and testPrime for the integer
+    verdict.
+steps:
+- id: hypotheses
+  output: The two outer coefficients give primitivity and degree preservation.
+- id: binary
+  output: The image is the irreducible quadratic over 𝔽₂.
+- id: transfer
+  output: Use the test over ℤ.
+  after:
+  - hypotheses
+  - binary

@@ -1,0 +1,35 @@
+id: grp.tally.encode
+kind: construction
+cluster: word-counts
+status: draft
+body: Define E:ℤ²→C₂×ℤ by E(i,j)=(i mod 2,j−i). It is additive by reduction modulo two and subtraction.
+  Choose i with the prescribed parity and put j=i plus the requested second coordinate to reach any
+  output. Its kernel is precisely the pairs (2k,2k), since zero requires i even and j=i.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: encode
+references:
+- arche.tally.counter
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: compute
+  reason: Compare integer sums modulo the stated number of positions.
+- atom: grp.tally.basis
+  capability: apply
+  reason: Keep the full second coordinate in the new basis and reduce the first modulo two.
+steps:
+- id: sum
+  output: The formula preserves addition.
+- id: reach
+  output: Every output has a preimage.
+  after:
+  - sum
+- id: zero
+  output: The kernel requires equal coordinates and even first coordinate.
+  after:
+  - reach
+lean:
+  declaration: Arche.WordCounts.kernel
+  path: lean/Arche/Lessons/Free/WordCounts.lean
+  scope: Both directions on all integer pairs. encode bundles additivity and onto supplies the explicit
+    preimage.

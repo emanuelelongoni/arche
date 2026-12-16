@@ -1,0 +1,54 @@
+id: grp.actions.orbit-counting.proof-diagonal
+kind: proof
+proves: grp.actions.orbit-counting
+cluster: actions
+status: draft
+body: |-
+  Idea. Sum the grid down its columns by taking the diagonal of an average.
+  Work over ℚ and put P = |G|⁻¹ ∑_g ρ(g) for the action on point vectors.
+
+  In the point basis, tr ρ(g) counts the ones on the diagonal, namely
+  |Fix(g)|, so tr P is the average of these row totals. On the other hand
+  Pₓₓ = |Gₓ|/|G| = 1/|Gx| by the stabiliser fraction and orbit–stabiliser.
+  An orbit of m points supplies m copies of 1/m. Summing the diagonal
+  gives the number of orbits, proving the formula.
+source:
+  path: library/study/orbit-trace.html
+references: []
+requires:
+- atom: grp.actions.stabiliser-fraction
+  capability: apply
+  reason: Evaluate the diagonal of P at a point before summing it.
+- atom: grp.actions.fixed-points
+  capability: apply
+  reason: Read the marked positions on the diagonal of each ρ(g).
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: Sum the diagonal and move the trace through the rational average.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Turn a stabiliser fraction into a reciprocal orbit size.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Sum the equal reciprocal weights separately on every nonempty orbit.
+relations:
+- relation: same-idea-as
+  target: grp.actions.orbit-counting.proof-count-pairs-two-ways
+  reason: The diagonal counts the same pairs and uses exactly the reciprocal weights of Proof A.
+steps:
+- id: row
+  output: A permutation trace counts a row of marks.
+- id: rows
+  inputs: [nonzero order in K]
+  after: [row]
+  output: Trace of the average equals the average of the row totals in K.
+- id: diagonal
+  inputs: [nonzero order in K]
+  output: Each diagonal entry is the stabiliser fraction in K.
+- id: byColumns
+  after: [rows, diagonal]
+  output: In ℚ use orbit–stabiliser and the sum of the reciprocal weights.
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitTrace.lean
+  declaration: Arche.OrbitTrace.byColumns
+  scope: Rational orbit count by diagonal entries, columnSize and totalWeight. No invariant-space argument.

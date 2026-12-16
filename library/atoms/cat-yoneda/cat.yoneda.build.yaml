@@ -1,0 +1,18 @@
+id: cat.yoneda.build
+kind: statement
+cluster: cat-yoneda
+status: draft
+body: For any A in a locally small C, covariant F ∶ C → Set and e in F(A), T(e) is a natural transformation
+  H_A ⇒ F.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: build
+references:
+- S.p369-372.candidate
+requires:
+- atom: cat.yoneda.maps-rule
+  capability: read
+  reason: Read the proposed family.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: Identify the naturality test.

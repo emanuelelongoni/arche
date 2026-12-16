@@ -1,0 +1,17 @@
+id: top.trace.bounds
+kind: statement
+cluster: top-trace
+status: draft
+body: K is contained in the closed rectangle [0, 1] × [−1, 1].
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: bounds
+references:
+- arche.trace.close
+requires:
+- atom: top.trace.curve
+  capability: read
+  reason: Read both pieces.
+- atom: top.trace.plane
+  capability: read
+  reason: Read the closed rectangle convention.

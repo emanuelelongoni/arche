@@ -1,0 +1,15 @@
+id: cat.products.size-test
+kind: refuted-claim
+cluster: cat-products
+status: draft
+body: |-
+  For any sets X, Y, Q and functions q₁ : Q → X and q₂ : Q → Y,
+  if Q admits a bijection with the set of ordered pairs from X and Y,
+  then Q with these particular functions is a binary product of X and Y.
+source:
+  path: library/study/pair-codes.html
+references: []
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: The proposed conclusion concerns the specified projections on Q.

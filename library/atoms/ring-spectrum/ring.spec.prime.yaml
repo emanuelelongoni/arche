@@ -1,0 +1,18 @@
+id: ring.spec.prime
+kind: definition
+cluster: ring-spectrum
+status: draft
+body: For a commutative ring R with identity, a prime ideal P is a proper ideal such that xy ∈ P implies
+  x ∈ P or y ∈ P. Write Spec R for the set of all such P.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: prime
+references:
+- R.p058-061.spectrum
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Impose the extra product test on a two-sided ideal.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Require commutative multiplication as well as a two-sided identity.

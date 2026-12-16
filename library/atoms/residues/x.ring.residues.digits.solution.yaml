@@ -1,0 +1,29 @@
+id: x.ring.residues.digits.solution
+cluster: residues
+kind: solution
+status: draft
+body: Divide Aᵣ₊₁ by pʳ. Compatibility forces remainder Aᵣ and the upper bound makes the quotient
+  aᵣ smaller than p. Conversely append pʳaᵣ to Sᵣ starting with zero. Induction gives Sᵣ₊₁
+  < pʳ(1 + aᵣ) ≤ pʳ⁺¹ and earlier remainders persist because the new term is a multiple of
+  each earlier modulus. Starting with readings, the division equation rebuilds them by induction.
+  Starting with digits, Sᵣ < pʳ forces the quotient of Sᵣ₊₁ by pʳ to be aᵣ. This gives existence
+  and uniqueness. Use the representative bijection to pass between the readings and the p-adic
+  integer.
+source:
+  path: library/sources/A.xVIII.1.19.json
+  part: digits-solution
+references:
+- arche.residues.digits
+solves: x.ring.residues.digits
+requires:
+- atom: ring.residues.digits.proof
+  capability: apply
+  reason: Use the named argument in full for this demand.
+- atom: ring.residues.representatives.proof
+  capability: apply
+  reason: Transfer both returns from bounded readings to the compatible classes in the task.
+lean:
+  declaration: Arche.Residues.padicExpansion
+  path: lean/Arche/Lessons/Rings/Residues.lean
+  scope: Unique expansion on compatible classes for a positive prime. See digitsEquiv
+    for the two returns on bounded readings and representatives for the class correspondence.

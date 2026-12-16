@@ -1,0 +1,69 @@
+{
+  "id": "mod.tor",
+  "scope": "What happens to the injection by a positive integer when tensored over ℤ with a finite cyclic group? Recover its kernel by the free resolution of the first factor.",
+  "anchors": [
+    {
+      "id": "mod.tor.tensor",
+      "gist": "Over ℤ, put the right module A first and the left module B second. Use the tensor product A ⊗ B with generators a ⊗ x and the bilinearity relations, including (ak) ⊗ x = a ⊗ (kx). Specify linear maps out by bilinear rules on generators. Write f ⊗ id for the linear map sending a ⊗ x to f(a) ⊗ x."
+    },
+    {
+      "id": "mod.tor.flat",
+      "gist": "Call the left ℤ-module N flat if tensoring on the right by N takes every exact row of right ℤ-modules to an exact row."
+    },
+    {
+      "id": "mod.tor.resolution",
+      "gist": "A free resolution of an abelian group M is an exact row … → F₂ → F₁ → F₀ → M → 0 with each Fᵢ free over ℤ. Allow zero modules, including all terms beyond the last displayed nonzero term."
+    },
+    {
+      "id": "mod.tor.recipe",
+      "gist": "Use Tor₁ over ℤ in the following convention. Resolve the first module M freely, remove M from the row, tensor the free complex with the fixed second module N and take degree-one homology. We take this prescription as given."
+    },
+    {
+      "id": "mod.tor.calibrate",
+      "gist": "For positive n, write Cₙ for additive residues modulo n. There is a linear isomorphism ℤ ⊗ Cₙ → Cₙ taking a ⊗ x to ax, with inverse x ↦ 1 ⊗ x."
+    },
+    {
+      "id": "mod.tor.trace",
+      "gist": "For m,n positive let Dₘ be multiplication by m on ℤ. Write Dₘ ⊗ id on ℤ ⊗ Cₙ for tensoring with the identity of Cₙ. Under a ⊗ x ↦ ax on both sides it sends x to mx."
+    },
+    {
+      "id": "mod.tor.row",
+      "gist": "For positive m the row 0 → ℤ → ℤ → Cₘ → 0 with multiplication by m then reduction modulo m is a free resolution of Cₘ, the additive residues."
+    },
+    {
+      "id": "mod.tor.recover",
+      "gist": "For positive m,n, Tor₁(Cₘ,Cₙ) over ℤ identifies linearly with the kernel of x ↦ mx on Cₙ. In this resolution it maps injectively to the input Cₙ with image that kernel."
+    },
+    {
+      "id": "mod.tor.spacing",
+      "gist": "Let m,n be positive. Write Cₙ for additive residues, d = gcd(m,n) and s = n/d. A class [x] belongs to the kernel of multiplication by m on Cₙ exactly when s divides x. The rule [k] ↦ [sk] is a linear isomorphism from C_d onto that kernel."
+    },
+    {
+      "id": "mod.tor.cyclic",
+      "gist": "For positive m,n, take Cₘ and Cₙ to be additive cyclic residue groups. Then Tor₁ over ℤ of (Cₘ,Cₙ) is linearly isomorphic to the additive residues modulo gcd(m,n)."
+    },
+    {
+      "id": "mod.tor.preserve",
+      "gist": "For every positive m,n, if multiplication by m is injective on ℤ, its tensor over ℤ with the identity on the additive residues Cₙ is injective."
+    },
+    {
+      "id": "x.mod.tor.echo",
+      "gist": "Starting at zero on eight marks, each tap gives six repeats. Find all counts from 0 to 7 which return to zero and a visible response. Multiply by six on the right ℤ-module ℤ and tensor over ℤ with the identity of the left module C₈ of additive residues. Identify the map, kernel and injectivity before and after tensoring. Give a free resolution of C₆ and use it to identify Tor₁(C₆,C₈) and its map into the input dial. Assume no flatness."
+    },
+    {
+      "id": "x.mod.tor.swap",
+      "gist": "Six repeats per tap. Predict all counts modulo five and modulo nine which make whole turns. For positive m,n tensor multiplication by m on the right module ℤ with the identity on the left module Cₙ over ℤ. Using gcd(m,n), locate and label the kernel, compute Tor₁(Cₘ,Cₙ) by a free resolution and specify both predictions."
+    }
+  ],
+  "inventory": {
+    "definition": 4,
+    "statement": 6,
+    "proof": 6,
+    "refuted-claim": 1,
+    "witness": 1,
+    "problem": 2,
+    "explanation": 4,
+    "solution": 2
+  },
+  "blueprint": "library/evidence/cyclic-tor.md"
+}

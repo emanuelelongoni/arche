@@ -1,0 +1,22 @@
+id: grp.slips.piles
+kind: statement
+cluster: swap-classes
+status: draft
+body: For each g in the key, gtg⁻¹ swaps g(1) and g(2) and fixes g(3). The labels producing t, u,
+  v are exactly {e,t}, {v,r⁻¹}, {u,r} respectively.
+source:
+  path: library/sources/A.p210-213.printer.json
+  part: piles
+references:
+- arche.slips.labels
+requires:
+- atom: grp.slips.key
+  capability: read
+  reason: Use e, t, u, v, r and r⁻¹ in the printer’s convention.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Treat renamings as bijections and apply the rightmost first.
+relations:
+- relation: specialises
+  target: grp.permutations.conjugation-relabels
+  reason: Apply relabelling to a single swap and list its fibres.

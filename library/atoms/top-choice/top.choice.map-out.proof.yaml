@@ -1,0 +1,40 @@
+id: top.choice.map-out.proof
+kind: proof
+cluster: top-choice
+status: draft
+body: Test k by one open D in Z at a time. If k is continuous, pull D back by k and then by each
+  continuous entrance. Conversely the two journeys pull D back to opens. These are precisely the
+  two inverse images of k⁻¹(D) under the entrances. Thus k⁻¹(D) passes both tests and is open.
+  This works for every D.
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: map-out.proof
+references:
+- arche.choice.final
+requires:
+- atom: top.choice.greatest
+  capability: apply
+  reason: At forward use continuity of both entrances.
+- atom: top.choice.final
+  capability: apply
+  reason: At recover use the two conditions as a sufficient test for openness.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At pull use both composite hypotheses on each open D.
+proves: top.choice.map-out
+steps:
+- id: forward
+  output: Successive inverse images establish both journeys.
+- id: pull
+  output: For arbitrary D open, both tests on k⁻¹(D) succeed.
+  after:
+  - forward
+- id: recover
+  output: The rule gives openness of k⁻¹(D), hence continuity of k.
+  after:
+  - pull
+lean:
+  path: lean/Arche/Lessons/TwoMaps.lean
+  declaration: Arche.TwoMaps.mapOut
+  scope: The two composite preimages are definitionally the two tests on the inverse image by
+    k.

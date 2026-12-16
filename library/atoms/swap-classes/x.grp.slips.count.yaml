@@ -1,0 +1,41 @@
+id: x.grp.slips.count
+kind: problem
+cluster: swap-classes
+status: draft
+body: Count the class [t] in S₃ by identifying the stabiliser and applying orbit–stabiliser. Count
+  it again directly by separating labels into left cosets, exhibiting each pair. Which step does
+  the theorem save?
+source:
+  path: library/sources/A.p210-213.printer.json
+  part: count
+references:
+- arche.slips.count
+requires:
+- atom: grp.slips.key
+  capability: read
+  reason: Use e, t, u, v, r and r⁻¹ in the printer’s convention.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Use the range of all gag⁻¹ as the class of a.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Count distinct outputs as the destinations of the specified point.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Test which allowed moves fix the specified point.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The second method asks for left cosets as label sets.
+task:
+  tools: Use group laws and Lagrange. Reserve orbit–stabiliser for the first route.
+  hints:
+  - prompt: Which renamings leave the instruction alone?
+    requires:
+    - atom: grp.permutations.cycle
+      capability: compute
+      reason: Follow a swap or a three-cycle, including the inverse trip.
+  - prompt: Multiply the fixing equation by g. For equality of two slips undo g on both sides.
+    requires:
+    - atom: grp.foundations.group
+      capability: apply
+      reason: Cancel inverse factors and reassociate products.

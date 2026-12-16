@@ -1,0 +1,30 @@
+id: lin.channels.sign.proof
+kind: proof
+cluster: channels
+status: draft
+body: For even k the powers agree. For odd k one power is the negative of the other. In either case
+  exactly the same inputs give zero.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: sign.proof
+references:
+- arche.channels.translate
+proves: lin.channels.sign
+requires:
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Read negation on outputs and test zero after negation.
+steps:
+- id: parity
+  output: Use the even and odd power identities.
+- id: signKernel
+  output: Compare the zero tests on each input.
+  after:
+  - parity
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.signKernel
+  scope: Equality of the kernel submodules for both parities.

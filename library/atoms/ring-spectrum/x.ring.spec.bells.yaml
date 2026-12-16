@@ -1,0 +1,26 @@
+id: x.ring.spec.bells
+kind: problem
+cluster: ring-spectrum
+status: draft
+body: In a commutative ring with identity let e² = e. Ring for a at P exactly when a ∉ P. Must exactly
+  one of e and 1 − e ring at each prime? Decide whether each ringing region is clopen.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: bells
+references:
+- arche.spec.bells
+requires:
+- atom: ring.spec.open
+  capability: read
+  reason: Interpret the signal and the two topological demands.
+- atom: ring.split.notation
+  capability: read
+  reason: Read the idempotent hypothesis.
+task:
+  hints:
+  - Could both slips belong to the prime? Could both be absent?
+  - Add them, then multiply them. Which test uses e² = e?
+  hintRequires:
+  - - ring.spec.prime
+  - - ring.divisors.laws
+    - ring.split.notation

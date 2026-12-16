@@ -1,0 +1,23 @@
+id: grp.products.lattice-probe
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Let q₁ ∶ P → G and q₂ ∶ P → H be homomorphisms of groups. For a group S,
+  ask whether every pair of homomorphisms a ∶ S → G, b ∶ S → H has a
+  unique homomorphism u ∶ S → P with q₁ ∘ u = a and q₂ ∘ u = b.
+  The answer is yes for every group S if and only if it is yes for
+  S = ℤ × ℤ with coordinatewise addition.
+source:
+  path: library/study/product-test.html
+references: []
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: Read existence and uniqueness for the same two projections at every source.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: All five arrows in the two equations preserve the group operation.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The proposed source uses independent addition on the two integer coordinates.

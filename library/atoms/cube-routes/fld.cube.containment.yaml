@@ -1,0 +1,19 @@
+id: fld.cube.containment
+kind: definition
+cluster: cube-routes
+status: draft
+body: An extension is solvable by radicals if contained over the same base in a radical extension.
+  A polynomial is solvable by radicals when this holds for its splitting field.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: containment
+requires:
+- atom: fld.cube.radical
+  capability: read
+  reason: Interpret the endpoint of a radical tower.
+- atom: fld.cube.closure
+  capability: read
+  reason: Read the splitting field of a polynomial.
+references:
+- F.cube.containment
+- arche.cube.chain.answer

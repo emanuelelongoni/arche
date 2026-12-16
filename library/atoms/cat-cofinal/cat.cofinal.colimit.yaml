@@ -1,0 +1,16 @@
+id: cat.cofinal.colimit
+kind: definition
+cluster: cat-cofinal
+status: draft
+body: |-
+  A cocone c to L is a colimit if for every object X and every
+  cocone b to X there is exactly one arrow f from L to X
+  satisfying f ∘ cᵢ = bᵢ for every index i.
+source:
+  path: library/sources/S.p190-193.cocone.json
+  part: colimit
+references: [S.p190-193.colimit]
+requires:
+- atom: cat.cofinal.cocone
+  capability: read
+  reason: Both families must satisfy the leg equations for the same diagram.

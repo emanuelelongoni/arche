@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much can a pair tell you? · Archē</title><script defer src="reader.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:1.2em;max-width:39em;color:#202936;background:#fffcf6;
+font:1.18rem/1.53 Georgia,serif;overflow-wrap:anywhere}
+h1,h2{line-height:1.13;color:#203856;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3rem)}
+section{border-top:1px solid #ac9a7f;margin-top:1.8em;padding-top:.45em}
+section:target{border-top:3px solid #9a431b}
+a,summary{color:#006057}
+summary{cursor:pointer;font-weight:bold}
+summary:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #a84217;outline-offset:3px}
+nav,small,label{font:1rem/1.5 system-ui,sans-serif}
+label{display:block;color:#833612}
+textarea{display:block;font:inherit;width:100%;margin:.45em 0 1em;padding:.6em;
+border:1px solid #9a7349;background:white}
+details{margin:.75em 0;padding:.6em .8em;border-left:3px solid #96b5ab;background:#f0f5f0}
+details.answer{background:transparent;border-color:#a8491b}
+nav{margin:1em 0;display:flex;flex-wrap:wrap;gap:.45em 1.2em}
+</style>
+<main>
+<header>
+<small>Archē · Fields · Roman IV, Chapters 9 and 10</small>
+<h1>How much can a pair tell you?</h1>
+<p>Someone hands you three expressions. You can cover any one and
+search the other two for an equation linking them. If you always fail,
+is there anything left to discover by uncovering the third?</p>
+<small>Bring field arithmetic and polynomial substitution. Each question
+stands alone. Your notes stay here while this page is open. Copy them
+before reloading. Other readings and evidence open in a new tab.</small>
+</header>
+<nav aria-label="Questions">
+<a href="#pairs">1 · Pairs</a>
+<a href="#base">2 · Base</a>
+<a href="#product">3 · Product</a>
+</nav>
+<section id="pairs" tabindex="-1">
+<h2>1 · Cover one expression</h2>
+<p>Take any field k. In the rational function field E = k(x, y)
+in two indeterminates, write s = x + y. Try the pairs</p>
+<p>(x, y) &nbsp; (x, s) &nbsp; (y, s).</p>
+<p>For each pair (a, b), can a nonzero polynomial P in k[U, V]
+give P(a, b) = 0? Settle each answer by substitution. Now allow
+all three expressions in their displayed order x, y, s and three
+polynomial variables U, V, W. Does testing pairs suffice?
+Find a transcendence basis of E over k among the three and justify your choice.</p>
+<details><summary>What counts as an equation? What is a basis?</summary><div>
+<p>Work with formal polynomials. A polynomial relation is an equation obtained when
+a nonzero polynomial evaluates to zero. Check for at least one
+nonzero coefficient after collecting like terms.
+With no such relation a list is <em>algebraically independent</em>
+over the coefficient field. A single element with no relation is
+<em>transcendental</em>. Otherwise it is algebraic.</p>
+<p>A transcendence basis is a jointly independent family B such that
+every element of E is algebraic over k(B), the least field containing
+k and B. Generating all of E as a field would suffice for the second
+test. Each element a of that field solves T − a = 0.</p>
+<p>Here k[x, y] embeds in its field of fractions E. Formal identities
+in x and y can therefore be read back in the polynomial ring.
+Visit <a href="forced-maps.html#fractions" target="_blank" rel="noopener">how fractions get their names</a>
+if needed. Its domain D here is k[x, y].</p></div></details>
+<label for="try-pairs">My test for pairs and my verdict on the triple</label>
+<textarea id="try-pairs" rows="3"></textarea>
+<details><summary>Pairs hint 1 · What did you lose?</summary><div>
+<p>If someone showed you x and the sum, could you recover y?
+What about y and the sum? Try the same recovery with polynomial variables.</p></div></details>
+<details><summary>Pairs hint 2 · Keep the variables free</summary><div>
+<p>Suppose P(X, X + Y) is the zero polynomial in formal variables X, Y.
+What could you substitute for Y to get P(U, V) back?
+For P(Y, X + Y), which variable will you replace instead?</p></div></details>
+<details class="answer"><summary>Compare the pairs with the triple</summary><div>
+<p>The trick is to undo a substitution. If we can recover the original
+polynomial, even a complicated one cannot quietly disappear.</p>
+<p><b>Read back.</b> Use X, Y for the variables in the polynomial ring k[X, Y]
+and x, y for their images in E. Since the fraction embedding is injective,
+P(x, y) = 0 forces P(X, Y) = 0 as a polynomial. These are just the
+original coefficients with new variable names.</p>
+<p><b>Undo.</b> If P(x, s) = 0 then P(X, X + Y) is the zero polynomial.
+Substitute X = U and Y = V − U into this identity. The second slot
+becomes U + (V − U) = V, so P(U, V) is zero. For P(y, s) = 0, start
+with P(Y, X + Y) = 0. Put Y = U and X = V − U.
+Again the result is P(U, V) = 0. Every pair passes.</p>
+<p><b>Uncover.</b> Now W − U − V vanishes at (x, y, s).
+Check that it is nonzero before substitution. At (0, 0, 1) it gives 1.
+This one evaluation proves nonvanishing. The pair arguments needed
+identities since they had to rule out <em>every</em> nonzero polynomial.
+The subtraction works even in characteristic two.</p>
+<p><b>Choose.</b> Take x, y as a basis. We have their independence
+and every fraction of polynomials in them is already in the field
+they generate. The upper step is therefore algebraic, by T − a for
+each element a of E. Adding s would break the first test.</p>
+<p>All three together still generate E. Each entry alone is transcendental, since a one-variable
+relation would also be a relation on a pair. That is why the word
+<em>jointly</em> matters when reading the basis definition. Roman’s definition on printed
+page 188 begins with a base for dependence, which includes independence.
+Its later description of each entry as transcendental would be too weak
+if used alone.</p>
+<a href="#try-pairs">Return to my pairs</a>
+</div></details>
+</section>
+<section id="base" tabindex="-1">
+<h2>2 · Move one expression into the base</h2>
+<p>Keep E = k(x, y), the field of rational functions in two
+indeterminates over any field k, and s = x + y. A friend offers to
+let you use x for free. From now on the coefficients can come
+from K = k(x), the field of rational functions in x.</p>
+<p>Which of x, y, s are transcendental over K?
+Can you link the pair (y, s) by a nonzero polynomial in K[U, V]?
+Find a transcendence basis of E over K. Compare the test on that pair
+with what happens over k.</p>
+<details><summary>What must a basis do?</summary><div>
+<p>A transcendental element satisfies no nonzero polynomial in
+one variable over the named field. With several entries, no relation
+in those slots means algebraic independence. A transcendence basis
+requires this joint test and an algebraic extension above the field
+generated by the entries. A field extension is algebraic when each
+element satisfies some nonzero polynomial over the smaller field.</p></div></details>
+<details><summary>Permitted facts · includes the verdict on question 1</summary><div>
+<p>You may use the result of question 1. Every pair among x, y, s
+is independent over k. The full triple has a relation.
+You may also quote the following implication from Roman’s Theorem 9.9.
+For independent a, b over k, b remains transcendental over k(a).</p>
+</div></details>
+<label for="try-base">My coefficients before and after the offer</label>
+<textarea id="try-base" rows="3"></textarea>
+<details><summary>Base hint 1 · Count the slots</summary><div>
+<p>Take the equation defining s. Which of its letters can you now
+write as a constant? How many polynomial variables does that leave?</p></div></details>
+<details><summary>Base hint 2 · Keep just one slot</summary><div>
+<p>Use the following criterion twice, with a = x. For an independent
+pair (a, b) over k, b is transcendental over k(a). Which
+two pairs over k do you need to test y and s individually over K?</p></div></details>
+<details class="answer"><summary>Compare the coefficient fields</summary><div>
+<p>Writing a letter in a coefficient frees a slot in a polynomial.
+That is precisely what changed in the offer.</p>
+<p><b>Use the offer.</b> The polynomial T − x belongs to K[T],
+has leading coefficient 1 and vanishes at x. So x is now algebraic.
+The polynomial V − U − x vanishes at (y, s). It is nonzero
+since (0, 1 + x) gives 1. The constant term is −x.
+Over k we could not use x as a constant.
+The indeterminate x was transcendental there, whereas every element
+a of k satisfies T − a = 0 over k.</p>
+<p><b>Check the survivors.</b> Over k, (x, y) is independent
+by the fraction embedding, and (x, s) by the substitution in question 1.
+For the pair (y, s), replacing Y by U and X by V − U
+in the formal identity P(Y, X + Y) = 0 would again give P(U, V) = 0.
+So this pair was indeed independent over k.
+Now use the two-element criterion from Roman’s Theorem 9.9 on the
+two pairs beginning with x. It says that if (a, b) is independent
+over k, then b is transcendental over k(a). In polynomial terms the
+criterion lets you clear denominators in a putative equation
+over k(x) to get a nonzero relation on the original pair.
+It follows that y and s are each transcendental over K,
+even though we just caught them in a relation together.</p>
+<p><b>Generate.</b> K(y) = k(x, y) = E. Either description allows
+exactly the field operations starting from k, x and y.
+Thus y by itself is a transcendence basis over K.
+Above K(y), each element a satisfies T − a = 0.</p>
+<p>What has happened to the three-slot relation?
+<a href="#pairs">Revisit the pairs</a> and try drawing a box around
+one of its letters to mark it as a coefficient.</p>
+<a href="#try-base">Return to my coefficients</a>
+</div></details>
+</section>
+<section id="product" tabindex="-1">
+<h2>3 · Two unknowns, two clues</h2>
+<p>Suppose a friend withholds both entries x and y. In the field
+E = k(x, y) of rational functions in two indeterminates over any
+field k you are told their sum s = x + y and product p = xy.</p>
+<p>Can you use these clues to find a nonzero polynomial relation
+over k on the ordered triple (x, s, p)? Then change the coefficient
+field to k(s, p), the least field containing k and both clues.
+Show that x and y are algebraic over it by finding a single
+nonzero polynomial in one variable that both satisfy. No division by two.</p>
+<details><summary>What is the difference between the two requests?</summary><div>
+<p>In the first, the three entries fill the slots of a formal
+polynomial in U, V, W. In the second, s and p can occur in coefficients.
+An element is algebraic over a field if a nonzero polynomial
+with coefficients in that field vanishes at the element.</p></div></details>
+<label for="try-product">My equation with both clues</label>
+<textarea id="try-product" rows="3"></textarea>
+<details><summary>Product hint 1 · Eliminate an unknown</summary><div>
+<p>Try to use the sum to remove y from the product.
+Can you then write everything on one side?</p></div></details>
+<details><summary>Product hint 2 · Leave room for either answer</summary><div>
+<p>Imagine that T is one of the two unknowns.
+What should you multiply it by to get the product?
+Check your proposed polynomial one coefficient at a time.</p></div></details>
+<details class="answer"><summary>Compare the two roots</summary><div>
+<p>Leave the unknown in a variable slot. Use the other slots for
+the clues, then freeze those slots.</p>
+<p><b>Eliminate.</b> Replace y by s − x in xy = p.
+This gives x(s − x) = p. Move all the terms to one side
+to get x² − sx + p = 0.
+The polynomial U² − VU + W vanishes at (x, s, p) and gives 1
+at (0, 0, 1). That settles the three-slot question.</p>
+<p><b>Freeze.</b> Now write T² − sT + p in k(s, p)[T].
+The coefficient of T² is 1. This matters because substituting
+for two slots could in principle lose the polynomial we needed.
+At x we can reuse the identity from eliminating y. At y, expand directly to get
+y² − (x + y)y + xy = 0 as well. Both entries are algebraic
+over the field of the clues. No extraction of roots was needed.</p>
+<p><b>Look back.</b> <a href="#pairs">Cover one expression again</a>.
+The crucial difference between (x, s) and the present triple is
+the extra information carried by p. Which term of this equation
+would you have to justify if only the sum were known?</p>
+<a href="#try-product">Return to my equation</a>
+</div></details>
+<details><summary>Where does this question come from?</summary><div>
+<p>In Chapter 10, Roman attributes a problem about recovering two
+numbers from their sum and product to Babylonian mathematics.
+He describes a numerical procedure involving half the sum.
+On the following page he also gives a modern quadratic equation.
+Archē’s exercise asks
+for algebraic relations in a rational function field in any
+characteristic. The proof here makes no historical attribution.</p>
+</div></details>
+</section>
+<details><summary>Inspect the sources and proofs</summary><div>
+<p>These links contain solutions. See the <a target="_blank" rel="noopener" href="../evidence/indets.md">Reading guide</a>
+for the steps and the <a target="_blank" rel="noopener" href="../sources/F.p180-183.indets.json">Source map</a>
+for precise locations in Roman IV. All three questions are original.</p>
+<p>The <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Indets.lean">Lean proofs</a>
+and <a target="_blank" rel="noopener" href="../../tests/indets.lean">Import checks</a>
+use pairs for question 1, contrast for question 2 and sumProduct for question 3.</p>
+</div></details>
+</main>
+</html>

@@ -1,0 +1,23 @@
+id: top.exponential.natural
+kind: statement
+cluster: top-exponential
+status: draft
+body: |-
+  For locally compact Hausdorff X, ordinary products and compact-open R, the
+  bijection T taking rows is natural in both variables. For every u from W to Z, g
+  from X × Z to Y and v from Y to D in Top, T(v ∘ g ∘ L(u)) = R(v) ∘ T(g) ∘ u.
+source:
+  path: library/sources/B.p090-093.adjunction.json
+  part: natural
+references:
+- arche.wire.compatibility
+requires:
+- atom: top.exponential.trips
+  capability: read
+  reason: Identify the transpose T and its domain and codomain.
+- atom: top.exponential.left
+  capability: read
+  reason: Read the change of settings.
+- atom: top.exponential.right
+  capability: read
+  reason: Read the change of display.

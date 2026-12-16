@@ -1,0 +1,38 @@
+id: grp.factors.application.solution
+kind: solution
+cluster: board-factors
+status: draft
+body: The four factors are abelian and simple as groups, hence simple as ℤ-modules. Both crossed
+  additive isomorphisms from G/R to C/0 and R/0 to G/C are already ℤ-linear.
+source:
+  path: library/study/factors.html
+  first: 250
+  last: 253
+references:
+- grp.factors.modules.solution
+requires:
+- atom: grp.factors.maps
+  capability: apply
+  reason: Identify the factors with the abelian groups C₂ and C₃.
+- atom: grp.factors.cross
+  capability: apply
+  reason: Use simplicity of all four groups and their two matching isomorphisms.
+- atom: grp.factors.simple
+  capability: apply
+  reason: Transport simplicity to the integer modules.
+- atom: grp.factors.linear
+  capability: apply
+  reason: Keep both additive isomorphisms pointwise.
+solves: grp.factors.application
+steps:
+- id: groups
+  output: Recover the simple abelian factors and the matching maps.
+- id: transfer
+  output: The same groups are simple modules and the same maps are linear.
+  after:
+  - groups
+lean:
+  path: lean/Arche/Lessons/Factors.lean
+  declaration: Arche.Factors.transfer
+  scope: The four simple ℤ-modules and the two crossed linear isomorphisms, using scalarTest and
+    keepMap on cross.

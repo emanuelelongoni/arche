@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study mathematics · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="index.css">
+  <script defer src="index.js"></script>
+</head>
+<body>
+<header id="start">
+  <strong>Archē</strong> Mathematics
+  <nav aria-label="On this page">
+    <a href="#find">Find a reading</a>
+    <a href="#methods">Techniques</a>
+    <a href="#joined">Routes</a>
+  </nav>
+</header>
+<main>
+<div class="opening">
+  <div>
+    <div class="meta">A first question</div>
+    <h1>Can one dial replace two switches?</h1>
+    <p class="lead">“Right lamp only,” says the script. The electrician has taken away both switches
+      and left you a dial with four stops. What would you check before trusting it with the whole show?</p>
+    <div class="invitation"><a href="pair-codes.html">Try the dial <span aria-hidden="true">→</span></a>
+      Start with a table. We’ll introduce functions.</div>
+  </div>
+  <img src="lamps.svg" alt="" width="396" height="290">
+</div>
+<div class="crossings">
+  <article>
+    <div class="meta">From groups to categories</div>
+    <h2>Where did the pairs go?</h2>
+    <p>Given homomorphisms <var>P → G</var> and <var>P → H</var>, could you
+      recognise a direct product without seeing any pairs?</p>
+    <p>Ask what <a href="product-test.html">a single point can detect</a> in sets.
+      Bring that test back to <a href="one-probe.html">groups</a>. Which maps can you still use?</p>
+  </article>
+  <article>
+    <div class="meta">From linear algebra to fields</div>
+    <h2>What did the first press do?</h2>
+    <p>Two presses take you back to the start.
+      If you know linear maps, try <a href="involution.html">Roman’s exercise 7.23</a>.</p>
+    <p>Could squaring in <a href="swap-field.html">a field of four elements</a> swap two coordinates?
+      Take that key back to the exercise. Does your recipe still work?</p>
+  </article>
+</div>
+
+<section aria-labelledby="find" class="catalogue">
+<h2 id="find" tabindex="-1">Find a reading</h2>
+<p class="note">Choose a draft reading by book or by subject. Use Back to return here.
+  Keep the lesson open while you write. Reloading can erase your notes.</p>
+<div id="lookup" hidden>
+  <label for="query">Question, topic, book, exercise or technique</label>
+  <input id="query" type="search" autocomplete="off" spellcheck="false" placeholder="Try B 3.5 or Sierpiński">
+  <button type="button" hidden>Clear</button>
+  <div role="status"></div>
+</div>
+<details id="methods">
+  <summary>Browse by technique <span>· May give clues</span></summary>
+  <ul>
+    <li><a href="orbit-stabiliser.html">Undo one known solution</a> · A group action</li>
+    <li><a href="orbit-counting.html">Double counting</a> · Group actions</li>
+    <li><a href="orbit-trace.html">Averaging</a> · Linear actions</li>
+    <li><a href="opposite.html">Reverse the arrows</a> · Duality</li>
+    <li><a href="pair-codes.html">Use a universal property</a> · Products</li>
+    <li><a href="sierpinski.html">Take inverse images</a> · Open sets</li>
+    <li><a href="pivots.html">Row reduction</a> · Linear algebra</li>
+    <li><a href="swap-field.html">Change of basis</a> · Finite fields</li>
+    <li><a href="labels.html">Find a counterexample of least order</a> · Subgroups</li>
+  </ul>
+</details>
+<details id="joined">
+  <summary>Assemble a longer reading <span>· Optional</span></summary>
+  <div>
+    <p>You can follow the links below without building anything.</p>
+    <p>To follow a question out and back on one page, run the matching command from the
+      repository root with Python 3. Open the file it prints under <code>build/study/</code> in
+      the same checkout. Run it again after changing a lesson.</p>
+    <h3>Which requests can the desk meet?</h3>
+    <p>Try <a href="pair-codes.html">the dial</a> and <a href="product-test.html">a test in sets</a>,
+      or begin at <a href="one-probe.html#exercise-11">direct products, exercise 11</a>.</p>
+    <p class="note"><code>python3 tools/product_reading.py</code> → product-return.html</p>
+    <h3>Why count each orbit once?</h3>
+    <p>Try <a href="orbit-counting.html">the fixing table</a> on its own. If you have linear algebra,
+      compare <a href="orbit-trace.html">the trace argument</a> and revisit
+      <a href="basis-extension.html">joining two bases</a>.</p>
+    <p class="note"><code>python3 tools/orbit_reading.py</code> → orbit-return.html<br>
+      <code>python3 tools/orbit_reading.py --without-example</code> → orbit-return-short.html
+      omits the optional matrix example.</p>
+    <h3>Can you send just the rows?</h3>
+    <p>Start with <a href="evaluation.html">a function between sets</a> or
+      <a href="family.html">a continuous family</a>. When the sensor moves, what should the card promise?</p>
+    <p class="note"><code>python3 tools/function_reading.py</code> → functions.html</p>
+    <h3>Compare two tellings</h3>
+    <p>Where would you first need a fact the writer has yet to supply?
+      Try <a href="one-probe.html#exercise-11">exercise 11</a> or
+      <a href="orbit-counting.html">orbit counting</a> directly. To read the returns alongside
+      Fable’s group passages, use the paired reading. It needs PyYAML.</p>
+    <p class="note"><code>python3 tools/paired_reading.py</code> → paired-reading.html
+      uses current catalogue extracts.<br>
+      <code>python3 tools/paired_reading.py --archive</code> → paired-reading-archive.html
+      uses the original extracts if Git revision <code>376511c9</code> is available locally.</p>
+  </div>
+</details>
+<div class="shelves">
+<nav aria-label="Books and topics">
+  <h3>Books and topics</h3>
+  <a href="#smith">Category theory</a>
+  <a href="#linear">Linear algebra</a>
+  <a href="#rings">Ring theory</a>
+  <a href="#fields">Field and Galois theory</a>
+  <a href="#aluffi">Algebra, Chapter 0</a>
+  <a href="#bradley">Topology</a>
+  <a href="#spaces">More point-set topology</a>
+  <a href="#inquiries">Investigations</a>
+  <a href="#groups">Return to groups</a>
+</nav>
+<div id="readings">
+<section id="smith">
+  <h3>Category theory</h3>
+  <p class="note"><data value="S">Peter Smith · Introducing Category Theory · S</data></p>
+  <ul>
+    <li><a href="round-trips.html">Can you run it backwards?</a> <span>Composition and inverses</span></li>
+    <li><a href="size.html">How large is the category of groups?</a> <span>Groups, collections and size</span></li>
+    <li><a href="opposite.html">Which way did the temperature change?</a> <span>Commutative diagrams and duality</span></li>
+    <li><a href="cancellation.html">Can you unseal the file?</a> <span>Monomorphisms, epimorphisms and sections</span></li>
+    <li><a href="pair-codes.html">Can one dial replace two switches?</a> <span>Products and their universal property</span></li>
+    <li><a href="product-swap.html">Which wire goes where?</a> <span>Products · Smith <a href="product-swap.html#readings">47</a> and <a href="product-swap.html#swap">48</a></span></li>
+    <li><a href="product-test.html">Can one point see enough?</a> <span>Products in sets and groups</span></li>
+    <li><a href="internal-groups.html">Who moved the brackets?</a> <span>Group objects</span></li>
+    <li><a href="forks.html">How many folders?</a> <span>Equalisers and coequalisers</span></li>
+    <li><a href="evaluation.html">What goes on the card?</a> <span>Exponential objects and evaluation</span></li>
+    <li><a href="cofinal-stages.html">Which sheets would you keep?</a> <span>Cofinality and colimits</span></li>
+    <li><a href="ferry.html">Which trains meet the ferry?</a> <span>Pullbacks in sets and groups</span></li>
+    <li><a href="cues.html">Did the light change?</a> <span>Subobjects and power sets</span></li>
+    <li><a href="recursion.html">Which lap are we on?</a> <span>Natural numbers and recursion</span></li>
+    <li><a href="forget.html">Can you swap the labels?</a> <span>Functors and actions</span></li>
+    <li><a href="bidual.html">Who chose the unit?</a> <span>Naturality and the double dual</span></li>
+    <li><a href="yoneda.html">What if nobody used the green?</a> <span>The Yoneda lemma</span></li>
+    <li><a href="polarity.html">Which keys came back?</a> <span>Galois connections and adjunctions</span></li>
+    <li><a href="receipts.html">Can you issue a negative receipt?</a> <span>Logic and categories</span></li>
+  </ul>
+  <a class="again" href="#find">Back to the list ↑</a>
+</section>
+
+<section id="linear">
+  <h3>Linear algebra</h3>
+  <p class="note"><data value="L">Steven Roman · Abstract Algebra I · L</data></p>
+  <ul>
+    <li><a href="coordinates.html">Can you recover the mix?</a> <span>Bases and coordinates</span></li>
+    <li><a href="basis-extension.html">Can three readings agree?</a> <span>Linear maps and basis extension</span></li>
+    <li><a href="quarter-turn.html">Can a clock hand stay on its line?</a> <span>Eigenvectors · <a href="quarter-turn.html#nine">4.9</a></span></li>
+    <li><a href="rail.html">Where should the hook stop?</a> <span>Orthogonal projection and adjoints · <a href="rail.html#adjoint">6.14</a></span></li>
+    <li><a href="involution.html">Can you recover the first move?</a> <span>Idempotents and involutions · 7.23</span></li>
+    <li><a href="channels.html">How many steps to silence?</a> <span>Nilpotence and normal operators</span></li>
+    <li><a href="pivots.html">Who lost the minus sign?</a> <span>Determinants and row reduction · <a href="pivots.html#swap">12.5</a> · <a href="pivots.html#choice">12.6</a></span></li>
+    <li><a href="singular.html">Can one meter carry the signal?</a> <span>Singular value decomposition</span></li>
+  </ul>
+  <a class="again" href="#find">Back to the list ↑</a>
+</section>
+
+<section id="rings">
+  <h3>Ring theory</h3>
+  <p class="note"><data value="R">Steven Roman · Abstract Algebra III · R</data></p>
+  <ul>
+    <li><a href="zero-divisors.html">Is zero a zero divisor?</a> <span>Cancellation · also <data value="A">Aluffi III</data></span></li>
+    <li><a href="unique-left-identity.html">Can the identity change sides?</a> <span>One-sided identities · 1.6</span></li>
+    <li><a href="sequence-rings.html">Which sequences can stay?</a> <span>Rings of sequences · 1.8</span></li>
+    <li><a href="ring-splitting.html">Can we multiply the pieces separately?</a> <span>Products and ideals · 2.25</span></li>
+    <li><a href="forced-maps.html">How much is a half worth?</a> <span>Quotients and fractions</span></li>
+    <li><a href="content.html">Can a line still be factored?</a> <span>Polynomial factorisation and content</span></li>
+    <li><a href="ideal-chains.html">Can you finish the list?</a> <span>Chain conditions on ideals · <a href="ideal-chains.html#variables">7.3</a></span></li>
+  </ul>
+  <a class="again" href="#find">Back to the list ↑</a>
+</section>
+
+<section id="fields">
+  <h3>Field and Galois theory</h3>
+  <p class="note"><data value="F">Steven Roman · Abstract Algebra IV · F</data></p>
+  <ul>
+    <li><a href="tower-basis.html">How long is one letter?</a> <span>Extension degrees and the tower law</span></li>
+    <li><a href="root-choices.html">Where can the cube root go?</a> <span>Embeddings and simple extensions</span></li>
+    <li><a href="fixing.html">Who left the product alone?</a> <span>Fixing groups and fixed fields · <a href="fixing.html#one">5.3</a></span></li>
+    <li><a href="cube-routes.html">Can you send a root round a corner?</a> <span>Splitting fields and permutations</span></li>
+    <li><a href="indets.html">How much can a pair tell you?</a> <span>Algebraic independence</span></li>
+    <li><a href="subfields.html">How many fields fit inside?</a> <span>Finite subfields · 11.1</span></li>
+    <li><a href="finite-towers.html">Can a growing tower miss a field of eight elements?</a> <span>Unions of finite fields · 11.18 and 11.19. Open their worked solution to reach 11.20.</span></li>
+  </ul>
+  <a class="again" href="#find">Back to the list ↑</a>
+</section>
+
+<section id="aluffi">
+  <h3>Algebra, Chapter 0</h3>
+  <p class="note"><data value="A">Paolo Aluffi · A</data></p>
+  <ul>
+    <li><a href="set-quotients.html">Which stamp goes on the ticket?</a> <span>I · Quotient sets · <a href="set-quotients.html#practice">I.5.5</a></span></li>
+    <li><a href="mirror.html">Can a mirror undo a step?</a> <span>II · Free groups and relations</span></li>
+    <li><a href="balance.html">Can you clear both counters?</a> <span>III · Modules and exact sequences</span></li>
+    <li><a href="swap-classes.html">How many swaps did we print?</a> <span>IV · Conjugacy and the class equation</span></li>
+    <li><a href="reduction.html">Three originals, one remainder</a> <span>V · Factorisation modulo a prime</span></li>
+    <li><a href="presentation.html">Where can you walk?</a> <span>VI · Module presentations</span></li>
+    <li><a href="straightedge.html">How far can a compass reach?</a> <span>VII · Ruler and compass · <a href="straightedge.html#ink">VII.3.5</a></span></li>
+    <li><a href="witt.html">Which factor survives?</a> <span>VII · Finite division rings · VII.5.13</span></li>
+    <li><a href="residues.html">Can the last reading be right?</a> <span>VIII · Inverse limits · <a href="residues.html#challenge">VIII.1.19 (first two parts)</a></span></li>
+    <li><a href="cyclic-tor.html">Which taps leave no echo?</a> <span>VIII · Tensor products and Tor</span></li>
+    <li><a href="cone.html">Which mark is missing?</a> <span>IX · Chain complexes and mapping cones</span></li>
+    <li><a href="column-lift.html">Can you hide a pulse?</a> <span>IX · Spectral sequences · <a href="column-lift.html#deadline">IX.9.9</a></span></li>
+  </ul>
+  <a class="again" href="#find">Back to the list ↑</a>
+</section>
+
+<section id="bradley">
+  <h3>Topology</h3>
+  <p class="note"><data value="B">Bradley, Bryson and Terilla · B</data></p>
+  <ul>
+    <li><a href="sierpinski.html">What survived the survey?</a> <span>Open sets and the Sierpiński space</span></li>
+    <li><a href="two-maps.html">Can you spot a blank card?</a> <span>Continuity and inverse images</span></li>
+    <li><a href="sine-curve.html">Can you leave the wall?</a> <span>Connectedness and paths · <a href="sine-curve.html#colour">2.1</a></span></li>
+    <li><a href="tube.html">How far can you turn the dial?</a> <span>Compactness and products · <a href="tube.html#shadow">2.17</a></span></li>
+    <li><a href="filter-net.html">Which promises can you keep?</a> <span>Filters, nets and convergence · <a href="filter-net.html#challenge">3.5</a></span></li>
+    <li><a href="baire.html">One mark that lasts</a> <span>The Baire category theorem · <a href="baire.html#book">3.10</a></span></li>
+    <li><a href="topology.html">Which pairs can you tell apart?</a> <span>Limits and colimits</span></li>
+    <li><a href="attachment.html">Can I keep my reading?</a> <span>Attaching a disc</span></li>
+    <li><a href="family.html">What if the sensor moves?</a> <span>Function spaces and continuity</span></li>
+    <li><a href="infinity.html">Which lamps go dark?</a> <span>One-point compactification</span></li>
+    <li><a href="interchange.html">Can a blank change the order?</a> <span>Higher homotopy groups · <a href="interchange.html#loops">6.4</a></span></li>
+  </ul>
+  <a class="again" href="#find">Back to the list ↑</a>
+</section>
+
+<section id="spaces">
+  <h3>More point-set topology</h3>
+  <p class="note">Archē</p>
+  <ul>
+    <li><a href="countable-base.html">Can you send just one number?</a> <span>Countable bases and neighbourhoods</span></li>
+    <li><a href="separation.html">Can both alarms ring?</a> <span>Separation axioms</span></li>
+    <li><a href="windows.html">How much can you see through a window?</a> <span>Local and path connectedness</span></li>
+    <li><a href="dyadic.html">Can two switches give you a dial?</a> <span>Continuous functions and Urysohn’s lemma</span></li>
+    <li><a href="weights.html">Which switches matter nearby?</a> <span>Partitions of unity and continuous sums</span></li>
+  </ul>
+  <a class="again" href="#find">Back to the list ↑</a>
+</section>
+
+<section id="inquiries">
+  <h3>Investigations</h3>
+  <p class="note">Archē</p>
+  <ul>
+    <li><a href="gluing.html">Can the teams work apart?</a> <span>Direct sums and gluing spaces</span></li>
+    <li><a href="order-return.html">Can we change the labels?</a> <span>Orders and lattices ·
+      <data value="L"><a href="order-return.html?practice=L.xB.9#pair">Roman I B.9</a></data>,
+      <data value="R"><a href="order-return.html?practice=R.xB.9#pair">Roman III B.9</a></data>,
+      <data value="F"><a href="order-return.html?practice=F.xA.9#pair">Roman IV A.9</a></data> and
+      <data value="F"><a href="order-return.html?practice=F.x5.13#reverse">Roman IV 5.13</a></data></span></li>
+    <li><a href="swap-field.html">Can squaring save a line?</a> <span>Linear algebra and finite fields</span></li>
+    <li><a href="frobenius.html">Can you take a cube root of Frobenius?</a> <span>Frobenius and compatible residues</span></li>
+    <li><a href="tower-return.html">Which field did you see?</a> <span>Fields and topology</span></li>
+    <li><a href="spectrum.html">Which prime sees the ten?</a> <span>Prime ideals and open sets</span></li>
+    <li><a href="loops.html">Can two counters disagree?</a> <span>Fundamental groups and van Kampen</span></li>
+    <li><a href="dial.html">Which needle moved?</a> <span>Circle coverings and group actions</span></li>
+    <li><a href="sections.html">Can you change the lifts?</a> <span>Group extensions and factor sets</span></li>
+    <li><a href="vanishing.html">Where does a polynomial vanish?</a> <span>Vanishing ideals and affine geometry</span></li>
+  </ul>
+  <a class="again" href="#find">Back to the list ↑</a>
+</section>
+
+<section id="groups">
+  <h3>Return to groups</h3>
+  <p class="note">Archē</p>
+  <ul>
+    <li><a href="two-point-action.html">What does pressing twice do?</a> <span>Group actions and functors</span></li>
+    <li><a href="orbit-stabiliser.html">Who else gets there?</a> <span>Orbit–stabiliser and cosets</span></li>
+    <li><a href="orbit-question.html">Who else gets there? · Question only</a> <span>Orbit–stabiliser</span></li>
+    <li><a href="conjugators.html">Can a subgroup lose a step?</a> <span>Conjugation and subgroups</span></li>
+    <li data-alias="normalisers"><a href="one-way.html">Which moves can we undo?</a> <span>Subgroup tests and generators</span></li>
+    <li><a href="orbit-counting.html">Can fixed points count orbits?</a> <span>Counting orbits with fixed points</span></li>
+    <li><a href="orbit-trace.html">What survives the average?</a> <span>Linear actions and trace</span></li>
+    <li><a href="one-probe.html">Can one group detect a product?</a> <span>Direct products · <a href="one-probe.html#exercise-11">Exercise 11</a></span></li>
+    <li><a href="pointed-action.html">Can you match the marked lamps?</a> <span>Equivariant maps and transitive actions</span></li>
+    <li><a href="word-counts.html">Can you hear an extra instruction?</a> <span>Presentations and abelianisation</span></li>
+    <li><a href="factors.html">Which factor comes first?</a> <span>Composition series and modules</span></li>
+    <li><a href="fixed-points.html">Which seat can you keep?</a> <span>Fixed points and Sylow subgroups</span></li>
+    <li><a href="carry.html">Can a switch remember two clicks?</a> <span>Central extensions</span></li>
+    <li><a href="carry-change.html">Which lift is subtracted?</a> <span>Change of section · worked calculation</span></li>
+    <li><a href="labels.html">Which subgroup did I mean?</a> <span>Counterexamples and least orders</span></li>
+  </ul>
+  <a class="again" href="#find">Back to the list ↑</a>
+</section>
+</div>
+</div>
+</section>
+</main>
+<footer><a href="#start">Back to the questions ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,31 @@
+id: grp.fixed.sylow
+kind: statement
+cluster: fixed-points
+status: draft
+body: Let G be finite and p prime. For each Sylow p-subgroup S acting by conjugation on the set Y
+  of all Sylow p-subgroups, the fixed set is {S}. The cardinality of Y is congruent to one modulo
+  p.
+source:
+  path: library/study/fixed-points.html
+  first: 214
+  last: 227
+references:
+- grp.sylow.counting
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Read Sylow as maximal among p-subgroups, by inclusion.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Read the point gRg⁻¹ as the set of images grg⁻¹ for r in R.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Require a point to be fixed by every element of the acting group.
+relations:
+- relation: illuminates
+  target: grp.sylow.counting
+  reason: This argument establishes part 2 without either index assertion.
+lean:
+  declaration: Arche.FixedPoints.countSylows
+  path: lean/Arche/Lessons/Actions/FixedPoints.lean
+  scope: For any chosen S. The separate allSylows conclusion chooses S internally.

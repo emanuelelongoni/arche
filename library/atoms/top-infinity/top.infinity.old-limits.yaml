@@ -1,0 +1,17 @@
+id: top.infinity.old-limits
+kind: statement
+cluster: top-infinity
+status: draft
+body: Any sequence of X converges to an old x in X* exactly when it converges to x in X.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: old-limits
+references:
+- arche.infinity.travel-answer
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.infinity.tail
+  capability: read
+  reason: Read convergence with a cutoff for each open.

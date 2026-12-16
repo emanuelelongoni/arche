@@ -1,0 +1,22 @@
+id: ring.forced.image
+kind: statement
+cluster: forced-maps
+status: draft
+body: For the quotient by ker f the induced map has trivial kernel, is injective and has the same range
+  as f.
+source:
+  path: library/sources/R.p073-076.maps.json
+  part: image
+references:
+- R.p073-076.embedding
+- R.p073-076.operations
+requires:
+- atom: ring.forced.kernel
+  capability: read
+  reason: Form this particular quotient.
+- atom: ring.forced.classeslaw
+  capability: read
+  reason: Read induced values on classes.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: Read injectivity with fixed target.

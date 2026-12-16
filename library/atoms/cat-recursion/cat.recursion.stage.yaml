@@ -1,0 +1,30 @@
+id: cat.recursion.stage
+kind: problem
+cluster: cat-recursion
+status: draft
+body: West, East, Centre start at on, on, off. At each tick switch all three lamps. Get a unique
+  function of a lamp name and a natural tick using one iterator. Calculate ticks 1, 2 and 3.
+  A dial runs Ivy → Oak → Ash → Ivy one move per tick starting at Ivy. Could one unchanging
+  labelling of the railway dial show Centre correctly on every visit? Compare ticks 0 and 3.
+source:
+  path: library/sources/S.p246-249.rules.json
+  part: stage
+references:
+- arche.recursion.stage
+requires:
+- atom: cat.recursion.stops
+  capability: read
+  reason: Trace Ivy → Oak → Ash → Ivy.
+- atom: cat.recursion.iterator
+  capability: read
+  reason: Use a start and a fixed step.
+- atom: cat.pullback.pair
+  capability: read
+  reason: Read the answer as a function taking a lamp and a tick.
+task:
+  hints:
+  - ask: What must a relief operator know at one tick?
+    requires: []
+  - ask: How does a tick change a function of lamp names?
+    requires:
+    - cat.exponentials.cards

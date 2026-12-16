@@ -1,0 +1,31 @@
+id: x.grp.cosets.one-way-ruler.solution
+kind: solution
+cluster: cosets
+status: draft
+body: Conjugating translation by m with d gives translation by 2m. One step is missed. Conjugating
+  translation by 1 with d⁻¹ produces a half-step outside H. Thus inverse closure fails. Identity
+  and products pass by successive conjugation, giving a submonoid. The two tests together give equality
+  by taking x⁻¹hx as preimage of h. Conversely equality supplies that preimage in H. Inverses are
+  unique in G, so forgetting the inverse identifies the units with exactly those changes reaching
+  all instructions.
+source:
+  path: library/evidence/one-way.md
+references: []
+requires:
+- atom: grp.cosets.one-way-dilation
+  capability: apply
+  reason: Distinguish staying inside from reaching every destination.
+- atom: grp.cosets.one-way-monoid
+  capability: apply
+  reason: Keep the successful identity and product tests.
+- atom: grp.cosets.one-way-inverse
+  capability: apply
+  reason: Recover an inverse by reaching every instruction.
+- atom: grp.cosets.one-way-units
+  capability: apply
+  reason: Identify the group on the reversible changes.
+solves: x.grp.cosets.one-way-ruler
+lean:
+  path: lean/Arche/Lessons/Cosets/OneWay.lean
+  declaration: Arche.Lessons.Cosets.OneWay.rulerWork
+  scope: Assemble the dilation, submonoid and canonical identification of units for arbitrary H.

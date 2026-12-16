@@ -1,0 +1,23 @@
+id: cat.polarity.monad-data
+kind: definition
+cluster: cat-polarity
+status: draft
+body: A monad is an endofunctor T, a functor from a category to itself, with natural unit η from the
+  identity to T and natural multiplication μ from TT to T. At A, either η at TA or T of η at A followed
+  by μ at A must give the identity of TA. Multiplying twice from TTTA to TA must agree whether we
+  first use T of μ at A or μ at TA.
+source:
+  path: library/sources/S.p428-431.monad.json
+  part: monad-data
+references:
+- S.p428-431.laws
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the composite from matching endpoints and compare with an identity.
+- atom: cat.forget.functor
+  capability: read
+  reason: Form the repeated functors and map components.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: Read natural families between functors.

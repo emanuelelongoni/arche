@@ -1,0 +1,20 @@
+id: cat.products.swap-hint1
+kind: explanation
+cluster: cat-products
+status: draft
+body: |-
+  What targets does Q ask you to reach, in order? Read the labels on P.
+source:
+  path: library/sources/S.p132-135.q02.json
+  part: swap-hint1
+references: [S.p132-135.q02.swap-hints]
+requires:
+- atom: cat.products.swap
+  capability: read
+  reason: Use the notation and the complete task before trying this hint.
+- atom: cat.products.binary
+  capability: read
+  reason: List the targets of the receiving cone in order.
+- atom: cat.products.arrows
+  capability: read
+  reason: Check where each available arrow ends.

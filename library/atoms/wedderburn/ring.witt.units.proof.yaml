@@ -1,0 +1,27 @@
+id: ring.witt.units.proof
+cluster: wedderburn
+kind: proof
+status: draft
+body: |-
+  Under 0 ≠ 1 use the standard fact that units in a nontrivial ring are nonzero.
+  The reverse implication is the inverse condition itself.
+source:
+  path: library/sources/A.p146-149.wedderburn.json
+  part: units-proof
+references:
+- arche.witt.units
+proves: ring.witt.units
+requires:
+- atom: ring.witt.division-literal
+  capability: read
+  reason: Use the inverse condition exactly as printed in III.1.13.
+steps:
+- id: forward
+  output: A unit in a nontrivial ring is nonzero.
+- id: reverse
+  output: Every nonzero element is a unit by assumption.
+lean:
+  declaration: Arche.Witt.unitsIff
+  path: lean/Arche/Lessons/Rings/WittConventions.lean
+  scope: Both directions in an arbitrary unital ring, using IsUnit.ne_zero and the explicit
+    nonzero-element condition.

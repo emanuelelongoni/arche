@@ -1,0 +1,27 @@
+id: cat.arrows.spaces
+kind: problem
+cluster: cat-arrows
+status: draft
+body: |-
+  Let D be the discrete pair {0, 1} and I the indiscrete pair on the
+  same points. Send each point of D to the identically labelled point
+  of I. Is this a bijection? Is it continuous? Does it have a continuous
+  two-sided inverse? Identify the missing step in the group argument.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: spaces
+references: [arche.round-trips.spaces]
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Use the two lists of opens to formulate the tests for each direction.
+- atom: cat.products.arrows
+  capability: read
+  reason: The proposed return has to be an arrow and satisfy both equations.
+- atom: cat.arrows.reversible.proof
+  capability: read
+  reason: The comparison asks which step used preservation of a product.
+task:
+  hints:
+  - Begin the continuity test with an open subset in the target.
+  - Force the return values at both points and pull back the singleton {0} in D.

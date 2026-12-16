@@ -1,0 +1,42 @@
+id: top.infinity.copy.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: The inclusion is injective by the new labels, and its image omits just ∞. Open traces make
+  it continuous. Each old open is open unchanged, since it omits ∞. This gives both directions
+  of the trace test and openness of the image.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: copy.proof
+references:
+- arche.infinity.construction
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.infinity.embedding
+  capability: apply
+  reason: At conclude apply the open embedding test for a continuous open injection.
+- atom: top.infinity.valid.proof
+  capability: apply
+  reason: At traces and lift use the two conditions on opens.
+proves: top.infinity.copy
+steps:
+- id: labels
+  output: Identify the copy and remainder.
+- id: traces
+  output: Read continuity.
+  after:
+  - labels
+- id: lift
+  output: Lift old opens unchanged.
+  after:
+  - traces
+- id: conclude
+  output: Recognise the open embedding.
+  after:
+  - lift
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.copy
+  scope: IsOpenEmbedding via traces and images, with old_injective and remainder.

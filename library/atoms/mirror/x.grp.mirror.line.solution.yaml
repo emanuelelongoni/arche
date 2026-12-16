@@ -1,0 +1,50 @@
+id: x.grp.mirror.line.solution
+kind: solution
+cluster: mirror
+status: draft
+body: A step left undoes x and a second reflection undoes y. Use the extension by words, independent
+  of edits and forced letter by letter. Cancelling yy⁻¹ leaves two steps, n ↦ n + 2. In yxy⁻¹ the
+  positions are n, −n, −n + 1 and n − 1. Thus yxy⁻¹ acts as the inverse step. This equality is equivalent
+  to yxy⁻¹x acting trivially by right cancellation, so the extension descends uniquely.
+source:
+  path: library/sources/A.p092-095.extension.json
+  part: line.solution
+references:
+- arche.mirror.reflection
+solves: x.grp.mirror.line
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: compute
+  reason: Compose bijections on the integer line rightmost first and identify the inverse moves.
+- atom: grp.mirror.extension
+  capability: apply
+  reason: Obtain the free map from the chosen values and identify every other extension with it.
+- atom: grp.mirror.descent
+  capability: apply
+  reason: Test the relator for existence and use uniqueness for each permitted pair.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Evaluate the identity and the inverse letters under a group map.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Translate the inverse-step equation into a single relator test.
+steps:
+- id: moves
+  output: The chosen values are permutations with the stated inverses.
+- id: read
+  output: After cancelling yy⁻¹ the displacement is two.
+  after:
+  - moves
+- id: conjugate
+  output: The conjugate acts as a step left on every integer.
+  after:
+  - read
+- id: transfer
+  output: The relator acts trivially and the factor is unique.
+  after:
+  - conjugate
+lean:
+  declaration: Arche.Mirror.line
+  path: lean/Arche/Lessons/Free/Mirror.lean
+  scope: The assignment and free uniqueness, both word calculations, killing the relator and uniqueness
+    on the presentation. See traceLine for the intervening positions.

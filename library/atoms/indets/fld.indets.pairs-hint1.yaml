@@ -1,0 +1,19 @@
+id: fld.indets.pairs-hint1
+kind: explanation
+cluster: indets
+status: draft
+body: If you retain x and the sum, how could you recover y? What if you retain y and the sum? Try
+  the same recovery with polynomial variables.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: pairs-hint1
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.slots
+  capability: read
+  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero
+    value.
+references:
+- arche.indets.pairs

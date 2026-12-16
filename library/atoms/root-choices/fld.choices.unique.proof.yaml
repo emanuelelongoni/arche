@@ -1,0 +1,47 @@
+id: fld.choices.unique.proof
+kind: proof
+cluster: root-choices
+status: draft
+body: Complete the linear rule. Apply the evaluation formula to constants and to X. This gives σ
+  on K, preserves 1 and sends a to b. Together with multiplication and additivity this makes T a
+  unital field map, hence injective. Any competitor agrees on the generator and on coefficients,
+  so agrees on every polynomial expression.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: unique.proof
+references:
+- arche.choices.extension
+requires:
+- atom: fld.choices.remainder
+  capability: apply
+  reason: Use constants, X and the general formula.
+- atom: fld.choices.product
+  capability: apply
+  reason: Supply multiplication.
+- atom: fld.choices.field-map
+  capability: apply
+  reason: Infer injectivity of the unital map.
+- atom: fld.choices.powers
+  capability: apply
+  reason: Agreement on all polynomial expressions exhausts the field.
+proves: fld.choices.unique
+steps:
+- id: constants
+  output: The rule agrees with σ, including at 1.
+- id: map
+  output: Bundle the linear and multiplicative rules.
+  after:
+  - constants
+- id: generator
+  output: The image of a is b and the map is injective.
+  after:
+  - map
+- id: unique
+  output: The power basis forces agreement everywhere.
+  after:
+  - generator
+lean:
+  path: lean/Arche/Lessons/RootChoices.lean
+  declaration: Arche.RootChoices.extendOnce
+  scope: Construct a unital algebra map and prove injectivity, the evaluation rule for all polynomials
+    and uniqueness.

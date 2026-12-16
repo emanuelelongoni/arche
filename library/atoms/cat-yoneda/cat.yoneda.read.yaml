@@ -1,0 +1,19 @@
+id: cat.yoneda.read
+kind: statement
+cluster: cat-yoneda
+status: draft
+body: At every fixed A and covariant set-valued F on a locally small category, E(T(e)) = e for all
+  e in F(A).
+source:
+  path: library/sources/S.p369-372.core.json
+  part: read
+references:
+- S.p369-372.injective
+- S.p369-372.inverses
+requires:
+- atom: cat.yoneda.maps-rule
+  capability: read
+  reason: Read E and T.
+- atom: cat.yoneda.build
+  capability: read
+  reason: Use T(e) as a transformation.

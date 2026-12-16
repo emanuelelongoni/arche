@@ -1,0 +1,20 @@
+id: fld.return.triple
+kind: statement
+cluster: tower-return
+status: draft
+body: For maps f from a poset P to a poset Q and g back satisfying y ≤ f(x) iff x ≤ g(y), both
+  reverse order, fgf = f, gfg = g, and gf is an extensive monotone idempotent map.
+source:
+  path: library/study/tower-return.html
+references: []
+requires:
+- atom: grp.order.galois-connection
+  capability: read
+  reason: Use the comparison with both orders written in their original directions.
+- atom: grp.order.closure-operator
+  capability: read
+  reason: Read the three closure axioms in the original order.
+relations:
+- relation: specialises
+  target: grp.order.galois-closed-elements-correspond
+  reason: Use the triple identities and one closure operator from the reversing case.

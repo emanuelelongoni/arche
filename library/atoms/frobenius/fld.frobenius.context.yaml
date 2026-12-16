@@ -1,0 +1,24 @@
+id: fld.frobenius.context
+kind: definition
+cluster: frobenius
+status: draft
+body: Fix a finite field F of size q and an algebraic closure Ω of F. Take a nonempty family
+  of positive degrees directed by divisibility and let E be the union of their K(d) in Ω. Write
+  G(E) for the group of F-automorphisms of E with composition as product. Write φ for the q-power
+  map. An instruction a assigns a class a(d) modulo d to every listed degree d. It is compatible
+  when a(e) reduces to a(d) for d dividing e.
+source:
+  path: library/study/frobenius.html
+references: []
+requires:
+- atom: fld.finite.context
+  capability: read
+  reason: Work in one closure with positive degrees and literal subfields.
+- atom: ring.residues.quotient
+  capability: read
+  reason: Reduce an integer representative along a divisibility arrow.
+lean:
+  declaration: Arche.Frobenius.Tower
+  path: lean/Arche/Lessons/Frobenius.lean
+  scope: Tower records finite stages, their exact degrees and coverage. Degrees records the
+    comparison arrows and common stages. Limit uses the indicated reductions.

@@ -1,0 +1,20 @@
+id: fld.return.comparison.proof
+kind: proof
+cluster: tower-return
+status: draft
+body: Both comparisons say σ(x) = x for all σ in H and x in L. Exchange the two universal quantifiers.
+source:
+  path: library/study/tower-return.html
+references: []
+proves: fld.return.comparison
+requires:
+- atom: fld.return.fixing
+  capability: read
+  reason: Interpret f and g as the fixed field and the pointwise fixing subgroup.
+steps:
+- id: exchange
+  output: Each ordered comparison implies the other.
+lean:
+  path: lean/Arche/Lessons/TowerReturn.lean
+  declaration: Arche.TowerReturn.testFix
+  scope: The two implications use the elementwise membership tests.

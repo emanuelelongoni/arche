@@ -1,0 +1,21 @@
+id: x.top.baire.strip
+kind: problem
+cluster: top-baire
+status: draft
+body: Let a < b be real numbers. Given any sequence f₀,f₁,… of real numbers, place a point strictly
+  between a and b different from every entry. Explain the role of the two ends.
+source:
+  path: library/sources/B.x3.10.json
+  part: strip
+references:
+- arche.baire.strip
+requires:
+- atom: top.family.line
+  capability: read
+  reason: Read an ordinary real interval and strict order.
+- atom: top.baire.real
+  capability: read
+  reason: Read the permitted completeness assumption.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read a list as a function from ℕ.

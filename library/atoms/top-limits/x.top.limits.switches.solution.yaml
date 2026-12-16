@@ -1,0 +1,65 @@
+id: x.top.limits.switches.solution
+kind: solution
+cluster: top-limits
+status: draft
+body: |-
+  The original legs work by construction. The new class maps and both
+  projections have targets with only empty and whole open. Copy the bit on
+  the left and stay at zero on the right. Agreement at zero gives a lamp on
+  the quotient. Pair its value with ★. Every subset of Q is open by the two
+  discrete restrictions, so this works for either target. Even with Q changed,
+  the original P works because it is indiscrete by coarseness. With both
+  changes the open singleton {(1, ★)} pulls back to a set containing the
+  left 1 but missing the right 1. This is impossible in the indiscrete source.
+source:
+  path: library/sources/B.p083-086.attachment.json
+  part: switches.solution
+references:
+- arche.attachment.cases
+requires:
+- atom: top.limits.pushout
+  capability: apply
+  reason: At legs, use continuity of the class maps for the quotient.
+- atom: top.limits.pullback
+  capability: apply
+  reason: At legs, use continuity of the subspace projections.
+- atom: top.limits.pushout.factor
+  capability: apply
+  reason: At lamp, descend the equal instructions at zero.
+- atom: top.limits.quoted-sum
+  capability: apply
+  reason: At opens, check openness in the two discrete pieces.
+- atom: top.limits.quoted-quotient
+  capability: apply
+  reason: At opens, pass from the full inverse image to the quotient.
+- atom: top.limits.pullback.coarsest
+  capability: apply
+  reason: At target, the indiscrete contender forces the matching-pair subspace to be indiscrete.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At reject, test the open singleton against one point of each piece.
+steps:
+- id: legs
+  output: Both pairs of fixed maps survive.
+- id: lamp
+  output: Construct the map and give its value on both pieces.
+  after:
+  - legs
+- id: opens
+  output: All inverse images are open in the original Q for either target.
+  after:
+  - lamp
+- id: target
+  output: Changing Q alone preserves continuity into P.
+  after:
+  - opens
+- id: reject
+  output: Changing both breaks continuity by one inverse image.
+  after:
+  - target
+lean:
+  declaration: Arche.TopologyTests.twoSwitches
+  path: lean/Arche/Lessons/Attachment.lean
+  scope: Two changed legs on each side, all representative values, three positive cases and one failure. Original
+    legs follow from pushLegs and pullLegs.
+solves: x.top.limits.switches

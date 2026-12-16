@@ -1,0 +1,52 @@
+id: top.infinity.moving.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: For any finite set the successor of an upper bound begins a tail avoiding it. This gives
+  convergence to ∞. An old limit would give a limit in ℕ, contradicting the two tail demands there.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: moving.proof
+references:
+- arche.infinity.lamps-answer
+requires:
+- atom: top.infinity.tail
+  capability: read
+  reason: Read convergence with a cutoff for each open.
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read opens, preimages, the discrete topology and continuity.
+- atom: top.infinity.beyond.proof
+  capability: apply
+  reason: At bound clear the chosen finite set.
+- atom: top.infinity.dark.proof
+  capability: apply
+  reason: At infinity use the finite test.
+- atom: top.infinity.old-limits.proof
+  capability: apply
+  reason: At exclude reflect an old limit.
+- atom: top.infinity.singletons.proof
+  capability: apply
+  reason: At exclude use compact neighbourhoods in discrete ℕ.
+- atom: top.infinity.collision.proof
+  capability: apply
+  reason: At exclude compare cutoffs.
+proves: top.infinity.moving
+steps:
+- id: bound
+  output: Avoid each handful.
+- id: infinity
+  output: Deduce convergence to ∞.
+  after:
+  - bound
+- id: exclude
+  output: Exclude old limits.
+  after:
+  - infinity
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.moving
+  scope: Discrete natural numbers starting at zero.

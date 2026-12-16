@@ -1,0 +1,26 @@
+id: fld.choices.powers
+kind: statement
+cluster: root-choices
+status: draft
+body: 'For an algebraic element a with minimal polynomial m of degree d, the powers of a from exponent
+  0 through d − 1 form a basis of K(a) over K and [K(a) : K] = d.'
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: powers
+references:
+- F.p029-032.powers
+requires:
+- atom: fld.choices.generator
+  capability: read
+  reason: Identify the field and the degree cutoff.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Interpret the basis length as a field degree.
+annotations:
+  quoted:
+  - IntermediateField.adjoin.powerBasis and IntermediateField.adjoin.finrank at the algebraic generator.
+relations:
+- relation: generalises
+  target: fld.tower.simple
+  reason: Allow any base and any algebraic generator. The earlier quadratic example only uses complex
+    numbers over ℚ.

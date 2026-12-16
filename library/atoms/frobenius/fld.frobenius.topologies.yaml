@@ -1,0 +1,18 @@
+id: fld.frobenius.topologies
+kind: definition
+cluster: frobenius
+status: draft
+body: Use the Krull topology on G(E). A basic neighbourhood of σ asks for agreement with σ throughout
+  a finite extension of F contained in E. Give each finite residue group the discrete topology
+  and take the subspace topology from their product on compatible families. Basic tests there
+  fix finitely many coordinates. A set is dense when it meets every neighbourhood of every point.
+source:
+  path: library/study/frobenius.html
+references: []
+requires:
+- atom: fld.frobenius.context
+  capability: read
+  reason: Specify which extension and residue diagram receive these topologies.
+- atom: top.limits.continuity
+  capability: read
+  reason: Use open subsets, discrete spaces and preimages.

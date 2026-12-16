@@ -1,0 +1,26 @@
+id: x.lin.pivot.choice
+kind: problem
+cluster: pivots
+status: draft
+body: Show that LU factorisation over a field need not be unique. Give two distinct pairs with the
+  same product.
+source:
+  path: library/sources/L.x12.6.json
+  part: choice
+references:
+- L.x12.6
+requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+- atom: lin.pivot.lu
+  capability: read
+  reason: Read the unit lower and upper triangular factors.
+- atom: lin.pivot.product
+  capability: read
+  reason: Read the coefficients expressing rows by left multiplication.
+task:
+  allowed: Use square matrices and a unit diagonal for L.
+  hints:
+  - lin.pivot.choice-hint1
+  - lin.pivot.choice-hint2

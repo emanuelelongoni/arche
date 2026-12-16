@@ -1,0 +1,29 @@
+id: grp.cosets.one-way-sides.proof
+kind: proof
+cluster: cosets
+status: draft
+body: Undo the final multiplier. Right multiplication by x⁻¹ sends xH to xHx⁻¹ and Hx to H. It has
+  inverse right multiplication by x. Taking images in each direction preserves inclusion and equality,
+  giving both equivalences.
+source:
+  path: library/evidence/one-way.md
+references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: Distinguish multiplication of every member of H on the left from multiplication on the
+    right.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: Read xHx⁻¹ as the full image of H under conjugation by x.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Right multiplication by x undoes right multiplication by x⁻¹ in both orders.
+proves: grp.cosets.one-way-sides
+steps:
+- id: sides
+  output: Carry the left and right cosets across the same bijection, reflecting inclusion and equality.
+lean:
+  path: lean/Arche/Lessons/Cosets/OneWay.lean
+  declaration: Arche.Lessons.Cosets.OneWay.sides
+  scope: For H ≤ G and x ∈ G, xH ⊆ Hx iff xHx⁻¹ ⊆ H, and xH = Hx iff xHx⁻¹ = H.

@@ -1,0 +1,16 @@
+id: cat.size.all
+kind: refuted-claim
+cluster: cat-size
+status: draft
+body: |-
+  For Cat(U), if every constituent category has its objects
+  and individual arrow types at U and every Hom of Cat(U)
+  is small, the collection of objects of Cat(U) must be small.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: all
+references: [arche.size.practice.answer]
+requires:
+- atom: cat.size.functor
+  capability: read
+  reason: An individual Hom here consists of functors between two fixed categories.

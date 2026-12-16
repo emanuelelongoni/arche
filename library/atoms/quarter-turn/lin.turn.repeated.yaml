@@ -1,0 +1,17 @@
+id: lin.turn.repeated
+kind: statement
+cluster: quarter-turn
+status: draft
+body: I and S both fix (1, 0). The common eigenvalue 1 has algebraic multiplicity two for each.
+source:
+  path: library/sources/L.x4.9.json
+  part: repeated
+references:
+- arche.turn.nine
+requires:
+- atom: lin.turn.shear
+  capability: read
+  reason: Use the real shear with its 1 above the diagonal.
+- atom: lin.turn.multiplicity
+  capability: read
+  reason: Count copies of t − 1 in each characteristic polynomial.

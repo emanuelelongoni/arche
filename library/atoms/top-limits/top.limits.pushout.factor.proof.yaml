@@ -1,0 +1,40 @@
+id: top.limits.pushout.factor.proof
+kind: proof
+cluster: top-limits
+status: draft
+body: |-
+  Read a representative in its own piece. Apply a on the left and b on the
+  right. Compatibility gives agreement on each generating pair, so the rule
+  descends to classes. Its restrictions are the given maps, so the test gives
+  continuity. Any rival agrees on each class by taking a representative from
+  either piece.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: pushout.factor.proof
+references:
+- arche.topology.proofs
+requires:
+- atom: top.limits.pushout.test
+  capability: apply
+  reason: Apply the reverse direction to the descended function.
+steps:
+- id: respect
+  output: Check each generator.
+- id: glue
+  output: Define the function on classes.
+  after:
+  - respect
+- id: test
+  output: Use the continuous restrictions.
+  after:
+  - glue
+- id: unique
+  output: Compare on both kinds of representative.
+  after:
+  - test
+lean:
+  declaration: Arche.TopologyTests.pushDesc
+  path: lean/Arche/Lessons/TopologyTests.lean
+  scope: Quot.lift with the generating identifications, both restrictions, continuity and uniqueness
+    by representatives.
+proves: top.limits.pushout.factor

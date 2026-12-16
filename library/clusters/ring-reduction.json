@@ -1,0 +1,61 @@
+{
+  "id": "ring.reduction",
+  "scope": "When does an irreducible reduction guarantee irreducibility over the integers? Preserve a genuine split and test each hypothesis separately.",
+  "anchors": [
+    {
+      "id": "ring.reduction.root",
+      "gist": "To evaluate a polynomial at a field element, substitute it for X and perform the indicated operations. A root is an input giving zero."
+    },
+    {
+      "id": "ring.reduction.quadratic",
+      "gist": "Over a field, a polynomial of degree two is irreducible exactly when it has no root in that field."
+    },
+    {
+      "id": "ring.reduction.binary",
+      "gist": "Over 𝔽₂ the quadratic X² + X + 1 takes the value 1 at 0 and 1 and is irreducible."
+    },
+    {
+      "id": "ring.reduction.top",
+      "gist": "For nonzero f in ℤ[X] and prime p, the reduction is nonzero of the same degree exactly when p does not divide the leading coefficient."
+    },
+    {
+      "id": "ring.reduction.test",
+      "gist": "For a primitive integer polynomial f and a positive prime p, if the reduction is nonzero of the same degree and irreducible in 𝔽ₚ[X], then f is irreducible in ℤ[X]."
+    },
+    {
+      "id": "ring.reduction.degree",
+      "gist": "For every primitive integer polynomial and positive prime, an irreducible reduction implies irreducibility in ℤ[X]."
+    },
+    {
+      "id": "x.ring.reduction.three",
+      "gist": "In ℤ[X] take A = X² + X + 1, B = 3X² + 3X + 3 and C = 2X³ + 3X² + 3X + 1. Reduce each modulo 2. Show that the images agree and decide if the common image is irreducible. Decide irreducibility in ℤ[X] for each original, exhibiting genuine splits. For a positive verdict devise and prove a sufficient prime reduction test. Which checks on the original ensure that a genuine split survives?"
+    },
+    {
+      "id": "ring.reduction.success",
+      "gist": "X² + X + 1 is primitive and irreducible in ℤ[X]. Its reduction modulo 2 is irreducible of the same degree."
+    },
+    {
+      "id": "ring.reduction.content",
+      "gist": "For every integer polynomial and positive prime, an irreducible reduction of the same degree implies irreducibility over the integers."
+    },
+    {
+      "id": "x.ring.reduction.repair",
+      "gist": "Construct one primitive quadratic in ℤ[X]. At 3 lose one degree and identify the lost term. Repair the test at a different prime of your choice, for instance 2. Prove that the image is irreducible of full degree and deduce irreducibility over ℤ. Keep degree two at 5 but exhibit a genuine split. What does this say about the converse for a fixed prime?"
+    },
+    {
+      "id": "ring.reduction.converse",
+      "gist": "For every positive prime p and primitive integer polynomial f whose reduction keeps degree, irreducibility of f over ℤ implies irreducibility of its reduction modulo that p."
+    }
+  ],
+  "inventory": {
+    "definition": 1,
+    "statement": 5,
+    "proof": 4,
+    "refuted-claim": 3,
+    "witness": 3,
+    "problem": 2,
+    "explanation": 4,
+    "solution": 2
+  },
+  "blueprint": "library/evidence/reduction.md"
+}

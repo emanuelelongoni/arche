@@ -1,0 +1,19 @@
+id: lin.involution.shift
+kind: statement
+cluster: involution
+status: draft
+body: In characteristic two, J ↦ J + I and N ↦ I + N are inverse bijections of involutions with
+  square-zero operators. The identity corresponds to zero and those of exact order two to the
+  nonzero ones.
+source:
+  path: library/sources/L.x7.23.json
+  part: shift
+references:
+- arche.involution.return-result
+requires:
+- atom: x.lin.swap.involution
+  capability: read
+  reason: Keep I in the domain.
+- atom: lin.involution.order
+  capability: read
+  reason: Read the additional condition for exact order.

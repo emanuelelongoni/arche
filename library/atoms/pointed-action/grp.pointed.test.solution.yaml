@@ -1,0 +1,41 @@
+id: grp.pointed.test.solution
+kind: solution
+cluster: pointed-action
+status: draft
+body: The only possible rule is f(g·x) = g·y, and it works exactly when Stab(x) ≤ Stab(y). Therefore evaluation
+  is bijective onto the eligible images. For transitive Y the pointed test is equality, since we also
+  need injectivity. For an unspecified image compare the stabiliser of x with that of a new partner a·y,
+  whose stabiliser is a Stab(y) a⁻¹. All subgroups occur at the base coset of the associated left coset space.
+  Equal stabilisers still do not locate the orbit, as the two rows show.
+source:
+  path: library/study/pointed-action.html
+  first: 137
+  last: 170
+references: []
+solves: grp.pointed.test
+requires:
+- atom: grp.pointed.image.proof
+  capability: apply
+  reason: Force the image on each name and check consistency.
+- atom: grp.pointed.marked.proof
+  capability: apply
+  reason: Test injectivity and use transitivity of Y.
+- atom: grp.pointed.unmarked.proof
+  capability: apply
+  reason: Change the partner and translate the fixing condition.
+- atom: grp.pointed.realise.proof
+  capability: apply
+  reason: Check which subgroups actually arise.
+- atom: grp.pointed.rows.witness
+  capability: apply
+  reason: Only the closing warning about locating an orbit uses disjoint rows with the same stabiliser.
+lean:
+  declaration: Arche.Pointed.classify
+  path: lean/Arche/Lessons/Actions/Pointed.lean
+  scope: The evaluation bijection. The last two questions use withMarks and eraseMarks respectively,
+    and realise checks the range of the invariant.
+relations:
+- relation: illuminates
+  target: grp.classification.classification-problem
+  reason: The classification here also needs realisation of each invariant and a test for coincidence.
+    The objects are transitive actions of a fixed G.

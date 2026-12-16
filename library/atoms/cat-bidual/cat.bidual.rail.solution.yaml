@@ -1,0 +1,46 @@
+id: cat.bidual.rail.solution
+kind: solution
+cluster: cat-bidual
+status: draft
+body: Slide P across the bracket to get k_(Py). For arbitrary k, P**(E(x))(k) = E(x)(P*(k))
+  = k(Px) = E(Px)(k). At k_y this reads ⟨Px, y⟩. Only the first identification uses the slide.
+  No representation theorem enters.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: rail.solution
+references:
+- arche.bidual.rail.answer
+requires:
+- atom: cat.bidual.slide.proof
+  capability: apply
+  reason: Name the pulled-back functional by moving P.
+- atom: cat.bidual.evaluation
+  capability: apply
+  reason: Substitute the arbitrary test functional into E(x).
+- atom: cat.bidual.square.proof
+  capability: apply
+  reason: Apply the arbitrary-functional comparison to P.
+- atom: lin.rail.inner
+  capability: apply
+  reason: Specialise the resulting reading to k_y.
+solves: cat.bidual.rail
+relations:
+- relation: uses
+  target: lin.rail.move.proof
+  reason: Only on the optional detour derive the supplied equality from the residual hypotheses.
+steps:
+- id: name
+  output: Use the slide to find z.
+- id: all
+  output: Compare at every functional.
+  after:
+  - name
+- id: specialise
+  output: Read at k_y.
+  after:
+  - all
+lean:
+  declaration: Arche.Bidual.projection
+  path: lean/Arche/Lessons/Category/Bidual.lean
+  scope: All three conclusions from the supplied slide. fromRail discharges the slide by Rail.adjoint
+    on the optional detour.

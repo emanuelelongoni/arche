@@ -1,0 +1,19 @@
+id: fld.indets.slots
+kind: definition
+cluster: indets
+status: draft
+body: A polynomial in several slots over k is a finite sum of monomials with coefficients in k.
+  Collect equal monomials before testing for zero. Substitution replaces the slots simultaneously,
+  preserving constants, sums and products.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: slots
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Read a base and intermediate fields with their common arithmetic inside E.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read powers, formal coefficients and the zero polynomial in one slot.
+references:
+- F.p180-183.indets

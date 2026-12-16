@@ -1,0 +1,34 @@
+id: cat.cues.dictionary.proof
+kind: proof
+cluster: cat-cues
+status: draft
+body: An entry is determined by the pair it returns. If x belongs to U, the pair itself supplies
+  the entry. Conversely, an entry returning (U, x) carries the membership x in U.
+source:
+  path: library/sources/S.p236-239.power.json
+  part: dictionary.proof
+references:
+- arche.cues.programme.answer
+requires:
+- atom: cat.cues.entry
+  capability: apply
+  reason: Unpack an entry and construct one.
+- atom: cat.cancel.functions
+  capability: apply
+  reason: Test equality by the returned pair.
+proves: cat.cues.dictionary
+steps:
+- id: cancel
+  output: The underlying pair determines the entry.
+- id: supply
+  output: Membership gives an entry.
+  after:
+  - cancel
+- id: recover
+  output: An entry gives membership.
+  after:
+  - supply
+lean:
+  declaration: Arche.Cues.dictionary
+  path: lean/Arche/Lessons/Category/Cues.lean
+  scope: Injectivity and both implications of the entry test.

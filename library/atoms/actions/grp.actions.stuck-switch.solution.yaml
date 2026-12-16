@@ -1,0 +1,31 @@
+id: grp.actions.stuck-switch.solution
+kind: solution
+cluster: actions
+status: draft
+solves: grp.actions.stuck-switch
+body: |-
+  **Idea.** Compare doing a pair of instructions with doing their product.
+
+  **Toggle.** The two-point action by addition modulo two fixes both states under e
+  and obeys the product law by associativity. The traces are off → on → off
+  and on → off → on.
+
+  **Stuck button.** The identity e still fixes every state. Now p takes
+  either state to on. The traces are off → on → on and on → on → on.
+  Starting off, the product pp = e leaves the lamp off but doing p twice
+  leaves it on. The composition law fails, so only the toggle gives an action.
+source:
+  path: library/study/two-point-action.html
+references:
+- grp.actions.two-point-action
+requires:
+- atom: grp.actions.two-point-action
+  capability: apply
+  reason: Supplies the working action, its two traces and the product pp = e.
+- atom: grp.actions.action
+  capability: apply
+  reason: Compare the two sides of the composition law at the off state.
+lean:
+  declaration: Arche.TwoPointAction.stuckFails
+  path: lean/Arche/Lessons/Actions/TwoPointAction.lean
+  scope: Identity and press on both states and the failure at p, p, off. The toggle case is the cited example.

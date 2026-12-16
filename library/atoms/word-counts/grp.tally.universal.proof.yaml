@@ -1,0 +1,60 @@
+id: grp.tally.universal.proof
+kind: proof
+cluster: word-counts
+status: draft
+body: Apply the two-coordinate rule to f ∘ π to obtain T ∘ e=f ∘ π. The pairs erased by E come from
+  powers of r, so T kills them. Descend T along the surjection E to a homomorphism k. For every word
+  w one has k(q(π(w)))=T(e(w))=f(π(w)). Surjectivity of π proves the equation, and surjectivity of
+  q forces uniqueness.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: universal.proof
+references:
+- arche.tally.counter
+proves: grp.tally.universal
+requires:
+- atom: grp.tally.lists
+  capability: read
+  reason: Fix the list, the word order, the normal subgroup and its projection.
+- atom: grp.tally.evaluate
+  capability: apply
+  reason: Read f ∘ π by an additive map on pairs.
+- atom: grp.tally.image
+  capability: apply
+  reason: Use powers of r as preimages of all erased pairs.
+- atom: grp.tally.encode
+  capability: apply
+  reason: Factor through E using its kernel and surjectivity.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Regard the target of an onto homomorphism as its source modulo its kernel.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Descend a homomorphism when the quotient subgroup lies in its kernel.
+- atom: grp.tally.projection
+  capability: apply
+  reason: Use q ∘ π on words and surjectivity of q to compare two proposed factors.
+steps:
+- id: read
+  output: The map on words is T ∘ e.
+- id: kernel
+  output: T kills ker E.
+  after:
+  - read
+- id: descend
+  output: There is a k with k ∘ E=T.
+  after:
+  - kernel
+- id: compare
+  output: The desired equation holds on every class.
+  after:
+  - descend
+- id: force
+  output: Surjectivity of q fixes k.
+  after:
+  - compare
+lean:
+  declaration: Arche.WordCounts.universal
+  path: lean/Arche/Lessons/Free/WordCounts.lean
+  scope: Existence and uniqueness for arbitrary commutative targets, with respects for kernel containment
+    and liftOfSurjective for descent.

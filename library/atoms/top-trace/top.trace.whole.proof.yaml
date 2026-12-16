@@ -1,0 +1,55 @@
+id: top.trace.whole.proof
+kind: proof
+cluster: top-trace
+status: draft
+body: Pull a proposed separation back to the trace. The graph map on (0, 1] is continuous in each
+  coordinate, so G is connected as the image of this interval. Its point at x = 1 gives nonemptiness.
+  Each side of a separation of K comes from an ambient open meeting the closure of G, so each meets
+  G. Their restrictions would separate G.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: whole.proof
+references:
+- arche.trace.connected
+requires:
+- atom: top.trace.intervals
+  capability: apply
+  reason: At image, use the connected interval (0, 1].
+- atom: top.family.line
+  capability: apply
+  reason: At image, use continuity of reciprocal on positive inputs.
+- atom: top.trace.angles
+  capability: apply
+  reason: At image, use continuity of sine.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: At image, combine coordinate continuities.
+- atom: top.trace.image
+  capability: apply
+  reason: At image, send the connected interval to G.
+- atom: top.trace.close
+  capability: apply
+  reason: At restrict, identify K as the closure.
+- atom: top.trace.plane
+  capability: apply
+  reason: At restrict, force both opens to meet G.
+- atom: top.trace.connected
+  capability: apply
+  reason: At contradict, use that restricting disjoint opens preserves disjointness.
+proves: top.trace.whole
+steps:
+- id: image
+  output: G is a connected image with an endpoint.
+- id: restrict
+  output: Both ambient opens meet G.
+  after:
+  - image
+- id: contradict
+  output: They must overlap on G, hence on K.
+  after:
+  - restrict
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.curveConnected
+  scope: IsConnected includes the displayed endpoint. Uses imageTest then both open intersections
+    explicitly.

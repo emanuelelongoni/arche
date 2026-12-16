@@ -1,0 +1,18 @@
+id: x.cat.exponentials.log
+kind: problem
+cluster: cat-exponentials
+status: draft
+body: |-
+  At a setting z in Z a sensor uses a calibration X → Y.
+  Write g : Z → (X → Y) for the family of calibrations. Its log lists a
+  point of X first, then the setting. Give one rule on X × Z and
+  recover g. Which input is the parameter?
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: log
+references:
+- arche.cards.log
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The function g takes the setting as input and returns a function on points.

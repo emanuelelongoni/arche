@@ -1,0 +1,49 @@
+id: ring.reduction.degree.witness
+kind: witness
+cluster: ring-reduction
+status: draft
+body: The cubic 2X³ + 3X² + 3X + 1 has constant term 1, hence is primitive. It equals (2X + 1)(X²
+  + X + 1), a split into nonunits. Modulo 2 the first factor is 1, so only the irreducible quadratic
+  remains. The degree drops from 3 to 2.
+source:
+  path: library/sources/A.p310-313.reduction.json
+  part: degree.witness
+references:
+- A.p310-313.drop
+requires:
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Expand the product and compare the two degrees.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Test the exhibited split.
+- atom: ring.content.units
+  capability: apply
+  reason: Both positive degrees exclude units.
+- atom: ring.content.gcd
+  capability: apply
+  reason: Use the constant term 1.
+- atom: ring.content.maps
+  capability: apply
+  reason: Reduce the product coefficientwise.
+- atom: ring.forced.reduction
+  capability: apply
+  reason: The coefficient of X in the line vanishes modulo 2.
+- atom: ring.reduction.binary.proof
+  capability: apply
+  reason: Identify the remaining image as irreducible.
+refutes: ring.reduction.degree
+lean:
+  path: lean/Arche/Lessons/Rings/Reduction.lean
+  declaration: Arche.Reduction.degreeTrap
+  scope: Primitive cubic, split into nonunits, unit image of the line, exact degree loss and irreducible
+    quadratic image modulo 2.
+steps:
+- id: cubic
+  output: The cubic is primitive.
+- id: split
+  output: Two positive degree factors give a genuine split.
+- id: reduce
+  output: The line becomes 1 and the irreducible quadratic survives.
+  after:
+  - split

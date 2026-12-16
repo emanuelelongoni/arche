@@ -1,0 +1,25 @@
+id: fld.fixing.ends
+kind: explanation
+cluster: fixing
+status: draft
+body: All of G fixes ℚ pointwise. Only the identity fixes E pointwise. Finite Galois recovery therefore
+  gives Fix(G) = ℚ and Fix({1}) = E.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: ends
+references:
+- arche.fixing.diamond.answer
+requires:
+- atom: fld.fixing.baseFixers
+  capability: apply
+  reason: Read both pointwise fixers.
+- atom: fld.fixing.cyclotomic
+  capability: apply
+  reason: Use the multiplicative labelling by the four units and the actual images of ζ.
+- atom: fld.fixing.recovery
+  capability: apply
+  reason: Recover the field by applying Fix to its pointwise fixer.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.endpoints
+  scope: Both endpoint pairs, both ways.

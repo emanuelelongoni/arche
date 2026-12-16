@@ -1,0 +1,30 @@
+id: top.weights.sum
+kind: statement
+cluster: top-weights
+status: draft
+body: Let real functions fᵢ on a space X be continuous with locally finite supports. Then the supports
+  are point finite and T is continuous. The index set is arbitrary and signed values are allowed.
+source:
+  path: library/study/weights.html
+  first: 110
+  last: 113
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets and continuity by inverse images.
+- atom: top.family.line
+  capability: read
+  reason: Read values in the ordinary real line.
+- atom: top.family.compact
+  capability: read
+  reason: Use only the neighbourhood and least closed superset conventions.
+- atom: top.weights.support
+  capability: read
+  reason: Use the closure of the nonzero set as support.
+- atom: top.weights.finite
+  capability: read
+  reason: Read local and point finiteness, counting indices of sets.
+- atom: top.weights.total
+  capability: read
+  reason: Read the pointwise sum using only nonzero terms.

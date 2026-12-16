@@ -1,0 +1,19 @@
+id: lin.channels.drops
+kind: statement
+cluster: channels
+status: draft
+body: Given the row description over a field, for k ≥ 1 the number of lengths exactly k is (dₖ −
+  dₖ₋₁) − (dₖ₊₁ − dₖ).
+source:
+  path: library/sources/L.p370-373.count.json
+  part: drops
+references:
+- L.p370-373.subtract
+- L.p370-373.count
+requires:
+- atom: lin.channels.rows
+  capability: read
+  reason: Use one row for each zero block and number slots from the left.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.

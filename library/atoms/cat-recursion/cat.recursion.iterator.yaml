@@ -1,0 +1,23 @@
+id: cat.recursion.iterator
+kind: statement
+cluster: cat-recursion
+status: draft
+body: For every set Y, start j in Y and step k ∶ Y → Y there is exactly one v ∶ ℕ → Y with v(0)
+  = j and v(s(n)) = k(v(n)) for all n. Thus (ℕ, 0, s) is a natural numbers object in Set.
+source:
+  path: library/sources/S.p242-245.nno.json
+  part: iterator
+references:
+- arche.recursion.iterator
+requires:
+- atom: cat.recursion.naturals
+  capability: read
+  reason: Read zero and successor.
+- atom: cat.products.arrows
+  capability: read
+  reason: Interpret a function assigning one state to each tick.
+relations:
+- relation: illuminates
+  target: cat.recursion.nno
+  reason: In Set these two equations express the start and step conditions. The construction
+    uses ordinary recursion and induction.

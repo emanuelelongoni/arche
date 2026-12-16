@@ -1,0 +1,23 @@
+id: cat.products.table
+kind: example
+cluster: cat-products
+status: draft
+body: |-
+  Read the two lamp columns together, starting at North and moving
+  through East, South and West. The rows are both off, right alone,
+  both on and left alone. All four requests occur once each. Starting at
+  any stop, reading and then looking up the row returns that stop.
+  Starting at any pair of readings, looking up and then reading the row
+  returns that pair.
+source:
+  path: library/study/pair-codes.html
+references: []
+requires:
+- atom: cat.products.dial
+  capability: apply
+  reason: Use all four rows to check the round trip in each direction.
+object: cat.products.dial
+lean:
+  declaration: Arche.PairCodes.table
+  path: lean/Arche/Lessons/Category/PairCodes.lean
+  scope: The table and both inverse equations by the four stops and four combinations.

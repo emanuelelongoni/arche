@@ -1,0 +1,25 @@
+id: fld.frobenius.pair.solution
+kind: solution
+cluster: frobenius
+status: draft
+body: Use order d to compare exponents. The exponents 3 and 11 agree modulo 8, but differ modulo
+  16 and modulo 6. Their cubes have exponents 9 and 33. Both give 1 modulo 8. Only 33 gives
+  1 modulo 16, so keep φ¹¹ on K(16).
+source:
+  path: library/study/frobenius.html
+references: []
+solves: fld.frobenius.pair
+requires:
+- atom: fld.frobenius.finite
+  capability: apply
+  reason: Use order d on each listed field.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Compare the two exponents and then the tripled exponents with one.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Use clause 3 to replace the cube of a power by a power with triple the exponent.
+lean:
+  declaration: Arche.Frobenius.practice
+  path: lean/Arche/Lessons/Frobenius.lean
+  scope: Seven whole-stage tests of the specified maps using powerTest and pow_mul.

@@ -1,0 +1,31 @@
+id: grp.actions.two-point-action
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Can the controller combine two presses?** Use the two residues modulo 2,
+  writing the group multiplicatively with e = 0 and p = 1. Thus p² = e.
+  Use the same two residues for the states off and on. A move acts by adding
+  its residue to the state.
+
+  **Read the buttons.** Adding 0 fixes each state. Adding 1 takes 0 to 1
+  and 1 to 0, so ρ(p) is the swap.
+
+  **Combine presses.** Associativity gives (gh)·x = g·(h·x). Thus
+  F(p ≫ p)(x) = p·(p·x) = (pp)·x = e·x = x. The paths are off → on → off
+  and on → off → on.
+source:
+  path: library/study/two-point-action.html
+references: []
+requires:
+- atom: grp.actions.action-as-functor
+  capability: apply
+  reason: Read the composite loop as successive applications of the swap.
+relations:
+- relation: example-of
+  target: grp.actions.action
+  reason: Parity acts by addition on two states.
+lean:
+  declaration: Arche.TwoPointAction.toggle
+  path: lean/Arche/Lessons/Actions/TwoPointAction.lean
+  scope: The two residues, press relation, identity, swap, composition and double-press loop.

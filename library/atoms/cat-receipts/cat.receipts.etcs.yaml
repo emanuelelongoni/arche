@@ -1,0 +1,22 @@
+id: cat.receipts.etcs
+kind: explanation
+cluster: cat-receipts
+status: draft
+body: ETCS stands for Elementary Theory of the Category of Sets. Smith discusses a theory of sets
+  and functions using a classical arena with choice. The three-class calculation concerns just
+  one subobject order. It does not construct an ETCS model.
+source:
+  path: library/sources/S.p498-501.etcs.json
+  part: etcs
+references:
+- S.p498-501.etcs
+requires:
+- atom: cat.receipts.arena
+  capability: read
+  reason: Distinguish the natural numbers object from the point test.
+- atom: cat.receipts.choice
+  capability: read
+  reason: Identify the extra splitting requirement.
+- atom: cat.receipts.scope
+  capability: read
+  reason: Compare the scope of the calculation with a theory of sets.

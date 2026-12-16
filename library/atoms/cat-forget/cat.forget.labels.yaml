@@ -1,0 +1,26 @@
+id: cat.forget.labels
+kind: object
+cluster: cat-forget
+status: draft
+body: Use the group S with identity e and one other element p, pp = e. The state labels are
+  e and p. Instruction a acts by x ↦ ax, with ab doing b first. The table for p is s(e) = p
+  and s(p) = e.
+source:
+  path: library/sources/S.p270-273.tests.json
+  part: labels
+references:
+- arche.forget.switch
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Read pp and the identity laws in a two-element group.
+relations:
+- relation: illuminates
+  target: grp.actions.two-point-action
+  reason: Take exactly its two residues and left action. Only a group table and the press permutation
+    enter the lift question.
+lean:
+  declaration: Arche.TwoPointAction.toggle
+  path: lean/Arche/Lessons/Actions/TwoPointAction.lean
+  scope: Exactly the two labels, product, press permutation, identity action and successive
+    commands. switch lifts the labels to any fixed carrier level.

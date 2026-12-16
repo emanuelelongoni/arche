@@ -1,0 +1,30 @@
+id: order.transport.flip
+kind: witness
+cluster: order-transport
+status: draft
+body: Complement both bits of the diamond. Applying complement twice returns the input and comparison
+  reverses in both directions. The middle pair has join 11, whose image is 00, whereas their images
+  have join 11.
+source:
+  path: library/sources/R.xB.9.json
+  part: flip
+references:
+- arche.transport.warning
+refutes: order.transport.display
+requires:
+- atom: grp.order.product-order
+  capability: apply
+  reason: Compare the membership bits coordinate by coordinate with zero below one.
+- atom: grp.order.one-sided-inverses
+  capability: apply
+  reason: Complementing twice restores every input, so complement is its own two-sided inverse and is bijective.
+- atom: order.transport.reversal
+  capability: apply
+  reason: Check that the bijection reverses comparisons in both directions on the four inputs.
+- atom: grp.order.lattice
+  capability: apply
+  reason: Compare the image 00 of the join of 10 and 01 with the join 11 of their images.
+lean:
+  path: lean/Arche/Lessons/OrderTransport.lean
+  declaration: Arche.OrderTransport.flipTest
+  scope: A genuine reversing bijection fails the printed join-to-join law.

@@ -1,0 +1,23 @@
+id: lin.pivot.alternating
+kind: statement
+cluster: pivots
+status: draft
+body: In a square matrix over any field, equal rows at distinct positions force the determinant
+  to vanish.
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: alternating
+references:
+- L.p389-392.moves
+requires:
+- atom: lin.pivot.det
+  capability: read
+  reason: Interpret the determinant of a square matrix over the given field.
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+relations:
+- relation: illuminates
+  target: grp.linear.determinant-laws
+  reason: The group catalogue bundles this input with the permutation formula and further conclusions.
+    Here only the stated part is assumed.

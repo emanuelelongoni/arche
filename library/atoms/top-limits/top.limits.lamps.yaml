@@ -1,0 +1,42 @@
+id: top.limits.lamps
+kind: example
+cluster: top-limits
+status: draft
+body: |-
+  Take a left and right point. Both inclusions into their disjoint union are
+  continuous for any target topology because an inverse image in one point
+  can only be empty or everything. Give each point the value requested of
+  its own copy. With the discrete topology on the union this gives a
+  continuous extension to any target, and both values are forced.
+  If instead the union is indiscrete both inclusions
+  still work. Request on at left and off at right in a discrete pair. Each
+  request is continuous but the inverse image of {on} would be the left
+  singleton, so no continuous extension exists.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: lamps
+references:
+- arche.topology.solutions
+requires:
+- atom: top.limits.coproduct
+  capability: apply
+  reason: Prescribe each value and test whether a continuous extension exists.
+steps:
+- id: point
+  output: Every inverse image in a point is empty or everything.
+- id: assign
+  after: [point]
+  output: Give each point its requested value.
+- id: unique
+  output: No values remain to change.
+  after:
+  - assign
+- id: reject
+  output: Use the singleton inverse image for the rival topology.
+  after:
+  - unique
+lean:
+  declaration: Arche.TopologyTests.brokenLamp
+  path: lean/Arche/Lessons/TopologyTests.lean
+  scope: pointPreimage, pointMap and pointInclusions give both legs and requests. The indiscrete
+    candidate fails. See lampTopology and lampExtension for the discrete answer.

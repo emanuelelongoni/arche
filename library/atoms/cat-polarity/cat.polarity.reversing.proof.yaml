@@ -1,0 +1,37 @@
+id: cat.polarity.reversing.proof
+kind: proof
+cluster: cat-polarity
+status: draft
+body: To reverse a comparison, chain it first. Given A ⊆ A′, use A′ ⊆ GF(A′) to get A ⊆ GF(A′). Read
+  the rectangle backwards with B = F(A′). It gives F(A′) ⊆ F(A). Likewise B ⊆ B′ ⊆ FG(B′) gives G(B′)
+  ⊆ G(B) by the forward implication.
+source:
+  path: library/sources/S.p392-395.inequalities.json
+  part: reversing.proof
+references:
+- S.p392-395.insert
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Use F(A′) as a column set in the first comparison and G(B′) as a row set in the second.
+- atom: cat.polarity.bounds
+  capability: apply
+  reason: Insert the larger input on each side.
+- atom: cat.polarity.rectangle
+  capability: apply
+  reason: Move the composite across the comparison.
+- atom: grp.order.poset
+  capability: apply
+  reason: Transitivity chains the given inclusion with the extensive bound.
+proves: cat.polarity.reversing
+steps:
+- id: chain
+  output: The smaller input lies in the return of the larger one.
+- id: turn
+  output: The rectangle reverses the comparison on the outputs.
+  after:
+  - chain
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.reversing
+  scope: TowerReturn.reverse uses transitivity and extensive on one powerset, then on the other.

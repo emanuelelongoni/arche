@@ -1,0 +1,19 @@
+id: top.infinity.criterion
+kind: statement
+cluster: top-infinity
+status: draft
+body: A space admits a one-point compactification exactly when it is Hausdorff, locally compact
+  and noncompact.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: criterion
+references:
+- B.p098-101.converse
+- arche.infinity.repair
+requires:
+- atom: top.infinity.target
+  capability: read
+  reason: Read the embedding, one-point remainder and density condition.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.

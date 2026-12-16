@@ -1,0 +1,14 @@
+id: fld.finite.locate
+cluster: finite-fields
+kind: statement
+status: draft
+body: |-
+  For every x in Ω there is a positive d with F(x) = K(d).
+source:
+  path: library/sources/F.x11.18.json
+  part: locate
+references: [arche.finite.all-degrees]
+requires:
+  - atom: fld.finite.context
+    capability: read
+    reason: "Use the fixed base F, its cardinality q and the chosen closure Ω."

@@ -1,0 +1,37 @@
+id: top.infinity.escape.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: Given compact K, test convergence with its complement in X*. Conversely given any open about
+  ∞ take its missed compact set. A tail avoiding that set lies in the open. The cutoff may depend
+  on K.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: escape.proof
+references:
+- arche.infinity.travel-answer
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.infinity.tail
+  capability: read
+  reason: Read convergence with a cutoff for each open.
+- atom: top.infinity.around.proof
+  capability: apply
+  reason: At exclude and recover use both directions of the open complement rule.
+proves: top.infinity.escape
+steps:
+- id: exclude
+  output: Test the complement of K.
+- id: recover
+  output: Recover the tail for any open about ∞.
+  after:
+  - exclude
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.escape
+  scope: Both directions for all sequences into a Hausdorff space, including compact X.

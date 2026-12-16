@@ -1,0 +1,30 @@
+id: x.top.net.intact.solution
+kind: solution
+cluster: top-nets
+status: draft
+body: Induct on the reindexing and use a repeated dated frame to separate the notions. Mark each
+  pairwise intersection for directedness. Start a tail at a member and then test every point of
+  the starting set for the reverse inclusion. Apply the two directions to open neighbourhoods.
+source:
+  path: library/sources/B.x3.5.json
+  part: intact.solution
+references:
+- arche.net.recovery
+requires:
+- atom: x.top.net.a.solution
+  capability: apply
+  reason: Induct on the target and use the peak to detect repeated indices.
+- atom: x.top.net.b.solution
+  capability: apply
+  reason: Justify the preorder and the shared later stage.
+- atom: x.top.net.c.solution
+  capability: apply
+  reason: Start on a promised set, then vary the mark for the converse.
+- atom: x.top.net.d.solution
+  capability: apply
+  reason: Apply both implications to open neighbourhoods.
+solves: x.top.net.intact
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.construction
+  scope: Parts b to d together. Use subsequence and replay for a.

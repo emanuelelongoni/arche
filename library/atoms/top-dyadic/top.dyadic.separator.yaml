@@ -1,0 +1,25 @@
+id: top.dyadic.separator
+kind: statement
+cluster: top-dyadic
+status: draft
+body: Urysohn’s lemma. Given disjoint closed sets A,B in a normal space X there is a continuous
+  real function with values in [0,1] equal to 0 on A and 1 on B. No singleton axiom or nonemptiness
+  condition is imposed.
+source:
+  path: library/study/dyadic.html
+  first: 49
+  last: 54
+references: []
+requires:
+- atom: top.sep.regions
+  capability: read
+  reason: Separate whole closed regions by disjoint opens, without an extra singleton axiom.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness in X by open complement.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read continuity and inverse images of open sets.
+- atom: top.family.line
+  capability: read
+  reason: Read the real line with its usual interval topology.

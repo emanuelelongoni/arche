@@ -1,0 +1,26 @@
+id: x.lin.turn.arrows
+kind: problem
+cluster: quarter-turn
+status: draft
+body: For J(x, y) = (y, −x), find all nonzero pairs v and scalars λ with Jv = λv over ℝ and then
+  over ℂ. Keep the matrix fixed. Split one complex eigenvector into real and imaginary parts. Identify
+  and check the real subspace they give. Does a complex line settle the clock question?
+source:
+  path: library/sources/L.p175-178.turn.json
+  part: arrows
+references:
+- arche.turn.arrows
+requires:
+- atom: lin.turn.clock
+  capability: read
+  reason: Use the clockwise column rule J(x, y) = (y, −x).
+- atom: lin.turn.eigen
+  capability: apply
+  reason: Require a nonzero arrow, with both entries and the multiplier in the indicated field.
+- atom: lin.turn.fields
+  capability: apply
+  reason: Use cancellation for nonzero factors, real order and i² = −1 at their respective steps.
+details:
+  hints:
+  - Use the first coordinate of the eigenpair definition.
+  - Use y = λx to check what x = 0 would do, then compare the real and imaginary parts.

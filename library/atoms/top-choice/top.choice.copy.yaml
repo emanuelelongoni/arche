@@ -1,0 +1,19 @@
+id: top.choice.copy
+kind: statement
+cluster: top-choice
+status: draft
+body: 'Give cards C = {0, 1} the opens of S, namely ∅, {1}, C. The copying reader f and constant
+  zero reader g into S are continuous, and continuity of f requires {1} open. For every space
+  Z and h : Z → C, h is continuous exactly when f ∘ h and g ∘ h are continuous.'
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: copy
+references:
+- arche.choice.cards
+requires:
+- atom: top.sep.example
+  capability: read
+  reason: Specify the lamp and the repaired card topology.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the two continuity demands.

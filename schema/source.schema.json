@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["edition", "assignment", "unit", "passage", "conventions", "occurrences", "successors", "gaps"],
+  "additionalProperties": false,
+  "properties": {
+    "assignment": {"type": "string", "pattern": "^M[0-9]{3}$"},
+    "unit": {"$ref": "#/$defs/id"},
+    "passage": {"$ref": "#/$defs/id"},
+    "conventions": {"$ref": "#/$defs/text"},
+    "edition": {
+      "type": "object",
+      "required": ["code", "name", "version", "pages", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "code": {"$ref": "#/$defs/id"},
+        "name": {"$ref": "#/$defs/text"},
+        "version": {"$ref": "#/$defs/text"},
+        "pages": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "occurrences": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/occurrence"}
+    },
+    "reuses": {
+      "description": "Part to owning unit in a different edition, with the same part and atom ID.",
+      "type": "object", "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/id"}
+    },
+    "successors": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/id"}
+    },
+    "gaps": {
+      "type": "object", "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/text"}
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9.-]*$"},
+    "text": {"type": "string", "minLength": 1},
+    "interval": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {"type": "integer", "minimum": 1}
+    },
+    "occurrence": {
+      "type": "object",
+      "required": ["role", "order", "summary", "parts"],
+      "properties": {
+        "role": {"enum": ["passage", "prompt", "supplied-answer", "original-practice", "suggested-correction", "independent-solution"]},
+        "order": {"type": "integer", "minimum": 1},
+        "summary": {"$ref": "#/$defs/text"},
+        "parts": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}
+      },
+      "if": {"properties": {"role": {"enum": ["original-practice", "suggested-correction", "independent-solution"]}}},
+      "then": {"required": ["origin"], "properties": {"origin": {"$ref": "#/$defs/text"}}},
+      "else": {
+        "required": ["section", "label", "pdf", "printed", "y"],
+        "properties": {
+          "section": {"$ref": "#/$defs/text"},
+          "label": {"$ref": "#/$defs/text"},
+          "pdf": {"$ref": "#/$defs/interval"},
+          "printed": {"$ref": "#/$defs/interval"},
+          "y": {"type": "number", "minimum": 0}
+        }
+      },
+      "allOf": [{
+        "if": {"properties": {"role": {"const": "supplied-answer"}}},
+        "then": {"properties": {
+          "pairing": {
+            "type": "object", "required": ["prompt", "reason"], "additionalProperties": false,
+            "properties": {
+              "prompt": {"$ref": "#/$defs/id"},
+              "reason": {"type": "string", "pattern": "\\S"}
+            }
+          }
+        }}
+      }],
+      "unevaluatedProperties": false
+    }
+  }
+}

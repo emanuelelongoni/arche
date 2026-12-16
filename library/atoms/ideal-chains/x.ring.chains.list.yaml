@@ -1,0 +1,27 @@
+id: x.ring.chains.list
+kind: problem
+cluster: ideal-chains
+status: draft
+body: You list elements of an ideal I in a ring with identity. Each time your finite list fails to
+  generate I, I show you a missed element which you may add. Prove that ACC forces every two-sided
+  ideal to be finitely generated. Prove the converse and identify the use of every.
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: list
+references:
+- arche.chains.lists
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Read the sequence condition on all two-sided ideals.
+- atom: ring.chains.generation
+  capability: read
+  reason: Recognise finite generation inside the ambient ring.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: Successive choices from nonempty sets are permitted.
+task:
+  allowed: Ordinary ideal laws and choice. Prove each direction.
+  hints:
+  - ring.chains.list-hint1
+  - ring.chains.list-hint2

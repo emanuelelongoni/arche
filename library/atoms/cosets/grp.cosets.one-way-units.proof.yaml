@@ -1,0 +1,36 @@
+id: grp.cosets.one-way-units.proof
+kind: proof
+cluster: cosets
+status: draft
+body: The inverse of a unit is forced by its value in G. Thus a unit supplies x and x⁻¹ in M(H),
+  exactly the condition xHx⁻¹ = H. Conversely equip a member of N_G(H) with its ambient inverse.
+  Both elements pass by the inverse test and both products equal 1. These constructions undo one
+  another by uniqueness. Both products have the same underlying value xy in G.
+source:
+  path: library/evidence/one-way.md
+references: []
+requires:
+- atom: grp.cosets.one-way-inverse
+  capability: apply
+  reason: Identify the two tests with equality for the underlying element.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Identify the changes whose conjugated image is exactly H.
+- atom: grp.foundations.identity-and-inverse-unique-right-inverse
+  capability: apply
+  reason: Identify any supplied inverse with the ambient inverse in G.
+- atom: grp.foundations.units-of-a-monoid
+  capability: apply
+  reason: Multiply units by the inherited multiplication in M(H).
+proves: grp.cosets.one-way-units
+steps:
+- id: both
+  output: Translate the inverse test to membership in the normaliser.
+- id: reversible
+  output: Forget and restore the inverse, checking both composites and products.
+  after:
+  - both
+lean:
+  path: lean/Arche/Lessons/Cosets/OneWay.lean
+  declaration: Arche.Lessons.Cosets.OneWay.reversible
+  scope: For H ≤ G the group of units of M(H) is isomorphic to N_G(H) by forgetting the inverse.

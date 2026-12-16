@@ -1,0 +1,24 @@
+id: cat.recursion.paint.solution
+kind: solution
+cluster: cat-recursion
+status: draft
+body: Trace the spare and then the working lamp as in the dial witness. Exactly one labelling
+  works for the spare, and none for the working lamp. So the device test fails already at existence.
+source:
+  path: library/sources/S.p242-245.nno.json
+  part: paint.solution
+references:
+- arche.recursion.paint.answer
+requires:
+- atom: cat.recursion.dial.witness
+  capability: apply
+  reason: Use both labelling counts and the failed universal test.
+solves: cat.recursion.paint
+steps:
+- id: compare
+  output: Use the two complete circuits.
+lean:
+  declaration: Arche.Recursion.dial
+  path: lean/Arche/Lessons/Category/Recursion.lean
+  scope: Checks all edges, existence and uniqueness for the spare, nonexistence for the flip
+    and failure of the universal property in Set.

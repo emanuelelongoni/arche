@@ -1,0 +1,25 @@
+id: cat.size.small
+kind: definition
+cluster: cat-size
+status: draft
+body: |-
+  Our convention takes U = Type 0 and V = Type 1. Small means
+  in bijection with some type at U. In particular integers, a
+  one-element type and the two labels of a drawing are small.
+  At U one may form function types, impose laws on the data
+  and form tagged pairs (i, x) with i in a U-type and x in a
+  U-type depending on i. With the index fixed at i, equality of
+  pairs entails equality of their entries.
+
+  A category is locally small if each Hom(A, B) is small.
+  Cat(U) here takes category records with objects at U and
+  individual Hom types at U. These levels express a convention
+  for the model. Smith's pure sets and plurals have separate roles.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: small
+references: [arche.size.convention]
+requires:
+- atom: cat.size.ends
+  capability: read
+  reason: Local smallness tests the arrows at each fixed pair.

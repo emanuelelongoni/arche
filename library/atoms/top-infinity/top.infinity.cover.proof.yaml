@@ -1,0 +1,38 @@
+id: top.infinity.cover.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: Choose a cover member containing ∞. The traces of all members are open and cover the compact
+  set missed by the chosen one. Obtain finitely many indices and include the first member too.
+  Each remaining old point is covered by one of the chosen traces.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: cover.proof
+references:
+- arche.infinity.construction
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.infinity.valid.proof
+  capability: apply
+  reason: At choose use compactness of the omission and openness of all traces.
+- atom: top.family.compact
+  capability: apply
+  reason: At finite choose the subcover of the missed set.
+proves: top.infinity.cover
+steps:
+- id: choose
+  output: Cover ∞ first.
+- id: finite
+  output: Retain finitely many traces on the omission.
+  after:
+  - choose
+- id: combine
+  output: Add the original member and check every point.
+  after:
+  - finite
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.cover
+  scope: Open-cover proof with arbitrary indices, including empty X.

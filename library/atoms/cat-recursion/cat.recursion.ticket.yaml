@@ -1,0 +1,31 @@
+id: cat.recursion.ticket
+kind: problem
+cluster: cat-recursion
+status: draft
+body: In Set use the iterator once to get a single u ∶ A × ℕ → C with u(a, 0) = g(a) and u(a,
+  s(n)) = h(u(a, n)) for any g ∶ A → C and h ∶ C → C. Prove uniqueness. Choose the starting
+  map and step to add m to n using recursion on n, compare with ordinary addition at every pair
+  and compute the result at (4, 2).
+source:
+  path: library/sources/S.p246-249.rules.json
+  part: ticket
+references:
+- arche.recursion.ticket
+requires:
+- atom: cat.recursion.iterator
+  capability: read
+  reason: Use a start and fixed step on a state set of your choice.
+- atom: cat.pullback.pair
+  capability: read
+  reason: Supply the ticket before the tick.
+- atom: cat.recursion.naturals
+  capability: read
+  reason: Read the comparison with ordinary arithmetic.
+task:
+  hints:
+  - ask: Holding n fixed, what varies over A?
+    requires:
+    - cat.pullback.pair
+  - ask: Try the states A → C. How does h change one such state?
+    requires:
+    - cat.exponentials.cards

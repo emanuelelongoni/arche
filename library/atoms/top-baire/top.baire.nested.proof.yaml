@@ -1,0 +1,65 @@
+id: top.baire.nested.proof
+kind: proof
+cluster: top-baire
+status: draft
+body: Aim inside an arbitrary nonempty open W. For a sequence, construct a plan. Its centres are
+  Cauchy, so completeness supplies a limit in X. The closure argument keeps it in W and all the
+  requirements. This proves density. List a nonempty countable family by a surjection from ℕ.
+  The intersection is unchanged because each index occurs. For no indices the intersection is
+  X, which meets every nonempty open.
+source:
+  path: library/sources/B.x3.10.json
+  part: nested.proof
+references:
+- arche.baire.method
+requires:
+- atom: top.base.dense
+  capability: apply
+  reason: At aim and finish use the arbitrary nonempty open test.
+- atom: top.base.metric
+  capability: read
+  reason: Interpret the open hypotheses on W and each set.
+- atom: top.baire.build.proof
+  capability: apply
+  reason: At fit construct the entire plan, starting in W.
+- atom: top.baire.cauchy.proof
+  capability: apply
+  reason: At estimate check the centres satisfy the pairwise tail test.
+- atom: top.baire.complete
+  capability: apply
+  reason: At limit obtain a limit inside X.
+- atom: top.baire.keep.proof
+  capability: apply
+  reason: At finish recover W as well as every dense open.
+- atom: top.baire.count
+  capability: apply
+  reason: At list reindex a nonempty countable family surjectively or take the empty intersection.
+proves: top.baire.nested
+steps:
+- id: aim
+  output: Fix a nonempty open W for a sequence.
+- id: fit
+  output: Construct the balls from W.
+  after:
+  - aim
+- id: estimate
+  output: Check the Cauchy test.
+  after:
+  - fit
+- id: limit
+  output: Use completeness.
+  after:
+  - estimate
+- id: finish
+  output: Retain W and every Gₙ.
+  after:
+  - limit
+- id: list
+  output: Handle nonempty and empty countable families.
+  after:
+  - finish
+lean:
+  path: lean/Arche/Lessons/Baire.lean
+  declaration: Arche.Baire.nested
+  scope: Calls sequence for the construction and limit. Countable I in an independent universe,
+    no inhabitant assumed in I or X.

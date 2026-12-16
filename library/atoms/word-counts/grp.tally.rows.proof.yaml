@@ -1,0 +1,40 @@
+id: grp.tally.rows.proof
+kind: proof
+cluster: word-counts
+status: draft
+body: The two squares give e(r)=(2,2). Doubling this gives (4,4), and appending c adds zero. Read
+  off both entries in each row.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: rows.proof
+references:
+- arche.tally.counter
+proves: grp.tally.rows
+requires:
+- atom: grp.tally.lists
+  capability: read
+  reason: Fix the list, the word order, the normal subgroup and its projection.
+- atom: grp.tally.counts
+  capability: read
+  reason: Use the signed tallies on x and y and the order of the two coordinates.
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: Read relators as rows and reversible integral operations as changes on the two sides.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Send the squares of x and y to doubles and double the row again for r².
+- atom: grp.tally.allowed
+  capability: apply
+  reason: Take ℤ² for the abelian target to kill the commutator.
+steps:
+- id: first
+  output: The first two powers contribute two units each.
+- id: second
+  output: The square doubles the row and c adds nothing.
+  after:
+  - first
+lean:
+  declaration: Arche.WordCounts.sameMatrix
+  path: lean/Arche/Lessons/Free/WordCounts.lean
+  scope: Every entry of the displayed matrix agrees with the corresponding tally, using rows for each
+    list.

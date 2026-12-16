@@ -1,0 +1,23 @@
+id: geo.vanish.factor
+kind: statement
+cluster: vanishing
+status: draft
+body: For a in a field K and f in K[X], f(a) = 0 if and only if X − a divides f.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: factor
+references:
+- A.p302-305.factor
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Use the field K for both coefficients and coordinates.
+- atom: ring.reduction.root
+  capability: read
+  reason: Evaluate at a specified point and recognise vanishing.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret divisibility by a polynomial through a product.
+annotations:
+  quoted:
+  - Polynomial.dvd_iff_isRoot. The source proof belongs with M052/A.xV.5.5/small-degree/linear-factor.

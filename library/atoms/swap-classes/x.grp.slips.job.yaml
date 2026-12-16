@@ -1,0 +1,32 @@
+id: x.grp.slips.job
+kind: problem
+cluster: swap-classes
+status: draft
+body: Fix the instruction t = (1 2). For each label g in S₃, print gtg⁻¹. Put labels in the
+  same pile exactly when they give the same output. What does the pile containing the
+  identity label e contribute to the class formula for S₃?
+source:
+  path: library/sources/A.p214-217.q02.json
+  part: job
+references:
+- arche.slips.job
+requires:
+- atom: grp.slips.key
+  capability: read
+  reason: Use e, t, u, v, r and r⁻¹ in the printer’s convention.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: Distinguish a class contribution from a single label.
+task:
+  tools: Read labels and outputs separately.
+  hints:
+  - prompt: Which instruction stays fixed throughout the print run?
+    requires:
+    - atom: grp.slips.key
+      capability: read
+      reason: Use e, t, u, v, r and r⁻¹ in the printer’s convention.
+  - prompt: Read the output printed by label e.
+    requires:
+    - atom: grp.permutations.symmetric-group
+      capability: read
+      reason: Treat renamings as bijections and apply the rightmost first.

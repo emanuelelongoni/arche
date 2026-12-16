@@ -1,0 +1,23 @@
+id: lin.coords.test
+kind: statement
+cluster: coordinates
+status: draft
+body: |-
+  For a family bᵢ in a K-vector space V, with K a field, spanning and
+  independence together are equivalent to having exactly one finitely
+  supported setting for every vector of V.
+source:
+  path: library/sources/L.p049-052.settings.json
+  part: test
+references:
+- L.p069-072.zero
+- L.p073-076.basis
+requires:
+- atom: lin.coords.basis
+  capability: read
+  reason: Read both conditions on the family.
+relations:
+- relation: illuminates
+  target: lin.maps.coordinates
+  reason: This tests the uniqueness used when specifying values on a basis. Addition and scaling of
+    coordinates are separate laws.

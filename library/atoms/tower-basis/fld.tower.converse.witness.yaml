@@ -1,0 +1,46 @@
+id: fld.tower.converse.witness
+kind: witness
+cluster: tower-basis
+status: draft
+body: |-
+  Test equal degrees first.
+
+  **Measure.** Over the infinite field ℚ, i has square −1 and is
+  non-real. The irrational real number √2 has square 2. Hence
+  [ℚ(i) : ℚ] = [ℚ(√2) : ℚ] = 2. In particular 2 divides 2.
+
+  **Separate.** The reals form a field containing ℚ and √2.
+  By minimality ℚ(√2) lies inside it. But i belongs to ℚ(i)
+  and has imaginary part one, whereas every real number has
+  imaginary part zero. Thus ℚ(i) is not contained in ℚ(√2).
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: converse.witness
+references:
+- arche.tower.proposal.answer
+requires:
+- atom: fld.tower.pair
+  capability: apply
+  reason: Locate the two generators and use the smallest field property to keep the second field
+    real.
+- atom: fld.tower.quadratic
+  capability: apply
+  reason: Each generator is non-rational and has rational square.
+steps:
+- id: measure
+  output: Both fields have finite degree two over the infinite field ℚ.
+- id: divide
+  output: The first degree divides the second.
+  after:
+  - measure
+- id: separate
+  output: The first field contains i and the second cannot.
+  after:
+  - divide
+lean:
+  path: lean/Arche/Lessons/TowerBasis.lean
+  declaration: Arche.TowerBasis.proposal
+  scope: Both finite extensions as actual subfields of ℂ. Infinite base, both degrees, divisibility
+    and non-inclusion. No claim about existence of an unspecified intermediate field.
+object: fld.tower.pair
+refutes: fld.tower.converse

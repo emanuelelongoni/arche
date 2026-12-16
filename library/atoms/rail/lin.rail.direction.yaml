@@ -1,0 +1,19 @@
+id: lin.rail.direction
+kind: definition
+cluster: rail
+status: draft
+body: For a nonzero u in a real or complex vector space the line through zero in direction u consists
+  of all multiples tu over that field.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: direction
+references:
+- arche.rail.line
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read addition, scalar multiplication and the subspace conditions over a fixed field.
+relations:
+- relation: illuminates
+  target: lin.coords.basis
+  reason: A single slider gives the one-vector span. No choice or extension of a basis is required.

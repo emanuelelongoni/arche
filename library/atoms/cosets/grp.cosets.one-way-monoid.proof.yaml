@@ -1,0 +1,33 @@
+id: grp.cosets.one-way-monoid.proof
+kind: proof
+cluster: cosets
+status: draft
+body: Try the subgroup tests one at a time. Conjugation by 1 fixes h. If x and y pass and h ∈ H,
+  first yhy⁻¹ ∈ H, then x(yhy⁻¹)x⁻¹ ∈ H. This is (xy)h(xy)⁻¹ by the product inverse formula. Thus
+  M(H) contains 1 and is closed under products. Associativity and the identity laws restrict from
+  G.
+source:
+  path: library/evidence/one-way.md
+references: []
+requires:
+- atom: grp.cosets.one-way-test
+  capability: read
+  reason: Interpret passing as containment of the entire image in H.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Expand (xy)⁻¹ as y⁻¹x⁻¹ to recognise the two changes in order.
+- atom: grp.foundations.monoid
+  capability: apply
+  reason: After closure inherit associativity and the neutral element from G.
+proves: grp.cosets.one-way-monoid
+steps:
+- id: passing
+  output: Bundle the identity and ordered product checks as a submonoid.
+- id: passes
+  output: Read off the carrier without adding any inverse condition.
+  after:
+  - passing
+lean:
+  path: lean/Arche/Lessons/Cosets/OneWay.lean
+  declaration: Arche.Lessons.Cosets.OneWay.passes
+  scope: For H ≤ G, M(H) is a submonoid of G.

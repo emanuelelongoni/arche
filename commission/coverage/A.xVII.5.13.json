@@ -1,0 +1,27 @@
+{
+  "guide": "library/evidence/witt.md",
+  "parts": {
+    "intact": {
+      "step": {
+        "argument": "ring.witt.quotient.proof",
+        "id": "retain",
+        "remaining": "Check that strict inequality is used when retaining the top index. The integer inference of V.2.13 needs its own teaching proof."
+      },
+      "matches": {
+        "A.xVII.5.13": "Read the exponents with V.2.13 as suggested. Keep the top divisor in the complement before evaluating."
+      },
+      "match_sha256": "2a5f4c6e6a5e36c0f508ebf33a9ec8cabe4b93c57d6fb081457536bdf823bdf2"
+    }
+  },
+  "imports": {
+    "ring.witt.quotient.proof": {
+      "revision": "cadc908f97155333f74c700862204a91cf820737",
+      "test": "tests/witt.lean",
+      "result": "passed",
+      "declaration": "Arche.Witt.quotientFactor",
+      "sha256": "a07d1113546bbc2a6b523ec53d9f21e576ad50f6a2f0a216d17585d1714dcd4f",
+      "evidence": "library/evidence/witt.md",
+      "scope": "Public import through Arche. Given only numerical divisibility and the stated bounds, conclude divisibility of the integer quotient."
+    }
+  }
+}

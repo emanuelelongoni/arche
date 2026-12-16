@@ -1,0 +1,51 @@
+id: top.weights.positive.proof
+kind: proof
+cluster: top-weights
+status: draft
+body: At each point a strictly positive term belongs to its finite list. All other terms are nonnegative.
+  The finite sum is at least the chosen term.
+source:
+  path: library/study/weights.html
+  first: 146
+  last: 148
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets and continuity by inverse images.
+- atom: top.family.line
+  capability: read
+  reason: Read values in the ordinary real line.
+- atom: top.family.compact
+  capability: read
+  reason: Use only the neighbourhood and least closed superset conventions.
+- atom: top.weights.support
+  capability: read
+  reason: Use the closure of the nonzero set as support.
+- atom: top.weights.finite
+  capability: read
+  reason: Read local and point finiteness, counting indices of sets.
+- atom: top.weights.total
+  capability: read
+  reason: Read the pointwise sum using only nonzero terms.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Read the real inequalities and finite arithmetic.
+- atom: top.weights.list.proof
+  capability: apply
+  reason: At the chosen point fix one finite set for the whole neighbourhood.
+- atom: top.weights.sums
+  capability: apply
+  reason: At x bound the finite sum below by its positive term.
+proves: top.weights.positive
+steps:
+- id: pick
+  output: Pick a positive term at x. Its index is on the list.
+- id: bound
+  output: Bound the sum below by this term.
+  after:
+  - pick
+lean:
+  path: lean/Arche/Lessons/Weights.lean
+  declaration: Arche.Weights.positive
+  scope: The index of the positive term may vary with x. No continuity is required.

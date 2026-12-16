@@ -1,0 +1,27 @@
+id: mod.present.cokernel
+kind: definition
+cluster: presentation
+status: draft
+body: For a linear F from ℤ² to ℤ², its cokernel is the target modulo im F. Two positions are equivalent
+  when their difference is a displacement F(a,b). Add classes by adding representatives. The matrix
+  of F presents this ℤ-module.
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: cokernel
+references:
+- A.p364-367.finite
+- A.p364-367.cokernel
+- A.p364-367.reading
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: Use the image as a submodule.
+- atom: grp.factors.integers
+  capability: read
+  reason: Take sums and integer multiples of pairs and classes.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Read the additive quotient and equality of classes.
+- atom: mod.present.bases
+  capability: read
+  reason: Read displacements as combinations of columns.

@@ -1,0 +1,16 @@
+id: ring.split.ideals
+kind: definition
+cluster: ring-splitting
+status: draft
+body: A left ideal I is an additive subgroup of R, closed under x ↦ rx for every r in R. A right
+  ideal uses x ↦ xr. An ideal without qualification is two-sided, with both properties. Neither
+  absorption condition requires membership of 1.
+source:
+  path: library/sources/R.p042-045.ideals.json
+  part: ideals
+references:
+- R.p042-045.ideals
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Use the additive group and distinguish right from left multiplication.

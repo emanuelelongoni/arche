@@ -1,0 +1,32 @@
+id: x.top.loops.wedge
+kind: problem
+cluster: top-loops
+status: draft
+body: Check the open cover and connectedness for the two tracks. Compute π₁(U), π₁(V), π₁(D), both maps
+  out of D and the pushout using pointed van Kampen. Does one point for the first positive lap and zero
+  for the other give a unique additive integer score on based loop classes?
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: wedge
+references:
+- arche.loops.scores
+requires:
+- atom: top.loops.tracks
+  capability: read
+  reason: Keep the axes, the removed antipodes and the station fixed.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with classes relative to both endpoints, transported along inclusions.
+- atom: top.loops.span
+  capability: read
+  reason: Check equality of the two composites and uniqueness of a factor.
+- atom: top.loops.pointed
+  capability: read
+  reason: Identify the hypotheses to test.
+- atom: top.loops.winding
+  capability: read
+  reason: Interpret the scores in increasing turns.
+task:
+  hints:
+  - Use continuity of the projections to picture the tails at the station.
+  - Apply the open interval coordinate to scale each cut track towards zero.

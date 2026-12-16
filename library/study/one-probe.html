@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can one group detect a product? · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+<header><strong>Archē</strong> Group theory</header>
+<main>
+  <!-- reading:probe -->
+  <div class="meta">A return to direct products <span>Draft</span></div>
+  <h1>Can one group detect a product?</h1>
+  <p class="lead">Hand me a pair in G × H and I can read off its two entries.
+    Now take the labels off the pairs. Give me just a group P and two
+    homomorphisms q₁ ∶ P → G and q₂ ∶ P → H. How can I tell whether they
+    really are the two projections of a product?</p>
+
+  <fieldset>
+    <legend>Where would you like to start?</legend>
+    <label><input type="radio" name="start" value="learn" checked> Build the test with me</label>
+    <label><input type="radio" name="start" value="known"> I know the product property</label>
+  </fieldset>
+  <div class="guided">
+    <p>Think of a homomorphism a ∶ S → G as a list of entries indexed by a group S.
+      The list obeys a rule, a(st) = a(s)a(t). If we have a second such list
+      b ∶ S → H, we can zip the two together. Write c(s) = (a(s), b(s)).</p>
+    <p>Multiply two rows. The direct product multiplies entry by entry, so
+      c(s)c(t) = (a(s)a(t), b(s)b(t)) = (a(st), b(st)) = c(st).
+      And any list of pairs giving us back a and b has to agree with c on every row.
+      Those are two separate promises, existence and uniqueness.</p>
+    <p>Now imagine asking P to do that job.</p>
+  </div>
+  <p><strong>The test at S.</strong> Fix a group S. For every pair of homomorphisms
+    a ∶ S → G and b ∶ S → H, is there exactly one homomorphism u ∶ S → P
+    such that</p>
+  <math display="block" aria-label="q one after u equals a and q two after u equals b">
+    <msub><mi>q</mi><mn>1</mn></msub><mo>∘</mo><mi>u</mi><mo>=</mo><mi>a</mi><mo>,</mo>
+    <mspace width="0.5em"></mspace>
+    <msub><mi>q</mi><mn>2</mn></msub><mo>∘</mo><mi>u</mi><mo>=</mo><mi>b</mi><mo>?</mo>
+  </math>
+  <p>In the first equation, apply u and then q₁. The result should agree with a.
+    The second equation does the same for b. Call such a u a <em>lift</em>.
+    Passing for <em>every</em> group S is the binary product property in groups.</p>
+
+  <section>
+    <h2>Could we inspect one row?</h2>
+    <p>In sets, a function out of a singleton can pick out any entry we like.
+      Try that idea in groups. Take the one-element group 𝟙 as S.
+      Would passing just this test guarantee a product?</p>
+    <p>Take P = 𝟙. For any G and H, why do both equations hold for the only possible lift?</p>
+    <p>Then specialise to G = H = C₂, the group {0, 1} under addition modulo two.
+      Both maps from P send its only element to 0.
+      Decide what the test says here. Then repeat with S = C₂.
+      Name a pair of maps that decides the issue.</p>
+    <label for="prediction">Your prediction</label>
+    <textarea id="prediction" rows="3" autocomplete="off"></textarea>
+    <p class="note">Your writing stays on this page. Archē does not save or grade it.</p>
+    <details>
+      <summary>Hint 1 · What is special about the point?</summary>
+      <div><p>Which element of the source must a homomorphism always send to the identity?</p></div>
+    </details>
+    <details>
+      <summary>Hint 2 · Give the point a neighbour</summary>
+      <div><p>With source C₂, try asking the first coordinate to copy the input
+        while the second stays at zero. What must u do to 1?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Test the proposal</summary>
+      <div>
+        <p><strong>Why it works for sets.</strong> Suppose the singleton test passes for functions.
+          Ask for constant functions with values g and h. Evaluating their lift at the point gives
+          an entry of P with those readings. Any rival entry gives another constant lift,
+          so the entry is unique. For any set S and functions a and b, take that unique
+          entry at (a(s), b(s)) for each s. This defines a function, and any rival
+          agrees at every s.</p>
+        <p><strong>What changes in groups?</strong> There is just one map of groups
+          into 𝟙 from any group, since the constant map to its identity works and
+          there is no other value. This makes 𝟙 a <em>terminal object</em>.
+          Now reverse the arrow. A homomorphism <em>from</em> 𝟙 also has no choice.
+          It sends the identity to the identity. The constant map to the identity
+          preserves multiplication, so a map exists.
+          For any G and H the two requests and the composites must all be constant
+          at the respective identities. Even with arbitrary P, there is only one possible
+          lift and both composites work. With P = 𝟙 and both targets C₂,
+          both requests are zero. The test passes.</p>
+        <p><strong>The missing row.</strong> With S = C₂, take the identity map
+          and the zero map. Both preserve addition. At input 1 we need (1, 0), yet
+          P only supplies (0, 0). There is no lift. The trouble was the choice of
+          source. One element in a set is free to go anywhere. The sole element
+          of a group is already spoken for.</p>
+        <a href="#prediction">Return to your prediction</a>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <div class="meta">A second proposal</div>
+    <h2>One move, repeated as often as you like</h2>
+    <p>Think of a group element g as a move you can repeat or undo.
+      The integers under addition keep count. An instruction of 3 means perform g
+      three times. An instruction of −1 means undo it once. Could we keep a whole
+      homomorphism in a single move?</p>
+    <p><strong>Try to prove this.</strong> P with q₁ and q₂ is a product if and
+      only if it passes the test at S = ℤ. Every pair of homomorphisms from ℤ
+      must still be allowed. Explain what happens to the candidate 𝟙 with both
+      maps to C₂. Assuming the integer test passes,
+      show that the comparison</p>
+    <math display="block" aria-label="theta of x equals the pair q one of x, q two of x">
+      <mi>θ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo>
+      <mo>(</mo><msub><mi>q</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>,</mo>
+      <msub><mi>q</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo>
+    </math>
+    <p>from P to G × H has an inverse, prove that the inverse preserves
+      multiplication, and use it to settle the test at an arbitrary group S.</p>
+    <label for="proof">Your argument</label>
+    <textarea id="proof" rows="5" autocomplete="off"></textarea>
+    <details>
+      <summary>Hint 1 · What can the generator do?</summary>
+      <div><p>In ℤ the generator 1 can be added to itself, or subtracted.
+        If f(1) = g, what does preservation of integer powers tell you about f(n)?
+        Check whether <em>every</em> g can work.</p></div>
+    </details>
+    <details>
+      <summary>Hint 2 · Translate the rows</summary>
+      <div><p>For g in G and h in H ask for the lists n ↦ gⁿ and n ↦ hⁿ.
+        Which row of the lift could hit (g, h)? If two elements of P hit that pair,
+        how could you turn them into two lifts?</p></div>
+    </details>
+    <details>
+      <summary>Hint 3 · Multiply two requests</summary>
+      <div><p>Write r(z) for the element giving the pair z.
+        Which pair does the product r(z)r(w) give? Where will you use uniqueness?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Prove the integer test</summary>
+      <div>
+        <p>If the test passes at every source, it passes at ℤ.
+          The surprise is the other direction.
+          We will turn the test on homomorphisms into a test on elements, then
+          put the group law back to work.</p>
+        <h3>1. Read the move at 1</h3>
+        <p>For any group K, let Hom(ℤ,K) mean the set of homomorphisms ℤ → K.
+          Write e for the identity of K. In ℤ the identity is 0.
+          Evaluate a map at the generator 1 of ℤ.
+          The result can be <em>any</em> element k of K, because n ↦ kⁿ is a
+          homomorphism. Indeed k⁰ = e and k<sup>m+n</sup> = kᵐkⁿ by the laws of
+          integer powers. At 1 it gives back k.</p>
+        <p>Going the other way, every f ∶ ℤ → K preserves integer powers.
+          In additive language n is n times the generator, including for negative n,
+          so f(n) = f(1)ⁿ. We get back the whole map.</p>
+        <p>This gives a bijection of <em>sets</em> between Hom(ℤ,K) and K.
+          No multiplication of homomorphisms is involved.</p>
+        <p>Try it on P = 𝟙 with two zero maps to C₂.
+          For C₂ in additive notation choose the moves 1 and 0. We get
+          parity (reduction modulo two) and the zero map. At 1 they
+          demand (1, 0), still missing from P = 𝟙.</p>
+        <h3>2. Ask for one pair</h3>
+        <p>Assume the integer test passes. Pick any z = (g, h) in G × H.
+          Request the two maps n ↦ gⁿ and n ↦ hⁿ. Take the lift u that
+          existence promises. Its entry x = u(1) satisfies θ(x) = z.</p>
+        <p>Why can no other x′ give z? Send n to (x′)ⁿ. After either
+          projection this map agrees at 1 with the corresponding request.
+          By step 1 each agreement holds at every integer.
+          We have another lift, so uniqueness forces it to equal u.
+          Evaluating at 1 gives x′ = x. We have proved θ is bijective.</p>
+        <p>In fact this translation runs both ways. Given a unique entry for each pair,
+          take arbitrary requests a, b from ℤ and find the entry x for (a(1), b(1)).
+          Its powers give a lift by agreement at 1. Any rival must send 1 to that same
+          entry, so it is the very same map.</p>
+        <h3>3. Check the inverse</h3>
+        <p>Write r(z) for the unique entry giving z.
+          Then θ(r(z)) = z, and r(θ(x)) = x since x itself supplies that pair.
+          So far r is a function. Will composing with r still give a homomorphism?</p>
+        <p>Both q₁ and q₂ preserve products, so θ does too, coordinate by coordinate.
+          For any z and w in G × H this gives</p>
+        <math display="block" aria-label="theta of r of z times r of w equals z times w">
+          <mi>θ</mi><mo>(</mo><mi>r</mi><mo>(</mo><mi>z</mi><mo>)</mo>
+          <mi>r</mi><mo>(</mo><mi>w</mi><mo>)</mo><mo>)</mo><mo>=</mo><mi>z</mi><mi>w</mi>
+        </math>
+        <p>Indeed the two factors map to z and w respectively.
+          There is just one entry giving zw. So <strong>r(zw) = r(z)r(w)</strong>.
+          So θ is an isomorphism of groups. We never interchanged the factors.</p>
+        <h3>4. Return to every source</h3>
+        <p>Let S be any group, and take homomorphisms a ∶ S → G and b ∶ S → H.
+          Form the homomorphism of pairs s ↦ (a(s), b(s)) by coordinatewise multiplication.
+          Follow it by r to get u. The equation θ(r(z)) = z says exactly
+          that q₁ ∘ u = a and q₂ ∘ u = b.</p>
+        <p>Any rival v must satisfy θ(v(s)) = (a(s), b(s)).
+          Apply r. Now r(θ(v(s))) = v(s) gives v(s) = u(s) at every s.
+          We have both promises.</p>
+        <p>The definition with every source makes sense in any category.
+          The shortcut used two facts about groups. An integer can count repetitions
+          of any chosen element, and a bijective homomorphism has a homomorphic
+          inverse by step 3. To try the shortcut elsewhere we would need grounds
+          for both steps in that setting.</p>
+        <a href="#proof">Return to your argument</a>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <div class="meta">Try it on a new pair of maps</div>
+    <h2>One entry and the total</h2>
+    <p>Let A be an abelian group, written multiplicatively. Give P = A × A
+      the usual multiplication but change what you report. For the input
+      (x, y) the first reading is x and the second is xy.</p>
+    <p>Are these still the projections of a product of A with A?
+      Check the two homomorphisms, use the test at ℤ to decide and say
+      exactly where commutativity matters.</p>
+    <label for="mix">Your solution for the mixed readings</label>
+    <textarea id="mix" rows="4" autocomplete="off"></textarea>
+    <details>
+      <summary>Hint 1 · Watch the middle factors</summary>
+      <div><p>Multiply (x, y) by (s, t) before taking the second reading.
+        Compare that word of four letters with the product of their two readings.</p></div>
+    </details>
+    <details>
+      <summary>Hint 2 · Recover the unseen entry</summary>
+      <div><p>Let the two requested values at 1 be g and h.
+        Which coordinate is already fixed? Which equation remains?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Solve the mixed readings</summary>
+      <div>
+        <p>We can recover the hidden entry by division, once we know the readings
+          are legitimate homomorphisms.</p>
+        <p><strong>Multiply.</strong> The product of (x, y) and (s, t) is (xs, yt).
+          Its first reading is xs as required. Its second is (xs)(yt).
+          Since A is abelian we may interchange s and y to get (xy)(st).
+          This is the one place we used commutativity.</p>
+        <p><strong>Recover.</strong> For requested generator values (g, h),
+          try (g, g⁻¹h). Its readings are g and g(g⁻¹h) = h.
+          Any solution has x = g and gy = h. Multiplying on the left by g⁻¹
+          forces y = g⁻¹h.</p>
+        <p><strong>Conclude.</strong> There is a unique entry for each pair.
+          Its powers lift the requests from ℤ because the projections agree
+          with them at 1. Every rival has that same value at 1, so it agrees everywhere. By the integer test these are product projections.
+          The second projection looks unfamiliar because the readings have changed.</p>
+        <a href="#mix">Return to the mixed readings</a>
+      </div>
+    </details>
+  </section>
+
+  <!-- /reading:probe -->
+
+  <!-- reading:exercise -->
+  <section id="exercise-11">
+    <div class="meta">Direct products · Exercise 11</div>
+    <h2>Which proof would you hand in?</h2>
+    <p class="note">Start with homomorphisms, subgroups and coordinatewise multiplication.
+      The proof uses a test for injectivity and a fact about maps from ℤ.
+      Try the whole exercise first. The optional reminders below give clues.</p>
+    <p>Let P, G and H be groups. You have two homomorphisms q₁ ∶ P → G and
+      q₂ ∶ P → H. Suppose that for every group S and every pair of homomorphisms
+      a ∶ S → G, b ∶ S → H there is exactly one homomorphism u ∶ S → P with</p>
+    <p class="lead">q₁ ∘ u = a &nbsp; and &nbsp; q₂ ∘ u = b.</p>
+    <p>Read u first, then q₁ or q₂. A homomorphism u satisfying both
+      equations is a <em>lift</em> of the request (a, b).</p>
+    <p>Let θ ∶ P → G × H be given by
+      θ(x) = (q₁(x), q₂(x)). Prove that θ is injective by applying the property
+      to a subgroup of P, then prove it is surjective by applying it to the
+      integers ℤ. Do this <strong>without constructing any map from G × H to P</strong>.</p>
+    <label for="exercise">Your proof of exercise 11</label>
+    <textarea id="exercise" rows="5" autocomplete="off"></textarea>
+    <details>
+      <summary>Hint 1 · What can uniqueness compare?</summary>
+      <div><p>Choose your subgroup as the source. What would let you identify
+        two different-looking maps from it to P?</p></div>
+    </details>
+    <details>
+      <summary>Hint 2 · Where did both entries disappear?</summary>
+      <div><p>Write e for the identity of each group. Collect the elements sent to
+        (e, e). Which two maps from that subgroup have both readings constantly e?</p></div>
+    </details>
+    <details>
+      <summary>Hint 3 · One preimage at a time</summary>
+      <div><p>For a fixed pair (g, h), which two homomorphisms from ℤ give
+        those values at 1? What can you do with a lift of that request?</p></div>
+    </details>
+    <details>
+      <summary>Reminder · Testing injectivity</summary>
+      <div>
+        <p>Let f ∶ A → B be a group homomorphism. Its <em>kernel</em> consists
+          of the elements of A that f sends to the identity of B.</p>
+        <p>You may use two facts. The kernel is a subgroup of A. If its only
+          element is the identity of A, then f is injective.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Reminder · Maps from ℤ</summary>
+      <div>
+        <p>Recall the laws of integer powers. For any element x of a group
+          with identity e, we have x⁰ = e, x¹ = x and
+          x<sup>m+n</sup> = xᵐxⁿ for all integers m and n, including negative ones.</p>
+      </div>
+    </details>
+    <details class="solution">
+      <summary>Compare with the exercise</summary>
+      <div>
+        <p>Use uniqueness to rule out collisions and existence to reach a given
+          pair. First, θ is a homomorphism since its two coordinates are
+          homomorphisms and multiplication in G × H is coordinatewise.</p>
+        <p><strong>Injectivity from a subgroup.</strong> Write e for the identity in each group.
+          Let N be the kernel of θ, the elements of P whose two readings are identities.
+          The kernel of a group homomorphism is a subgroup of its source.
+          So we can take N itself as the group S in the hypothesis.</p>
+        <p>Both the inclusion N → P and the constant map to the identity of P
+          are homomorphisms. Their two projections are trivial, by the definition
+          of N for the first map and preservation of identity for the second. Use uniqueness at N for those
+          trivial requests. The two maps agree, so every element of N is the identity.
+          The trivial-kernel criterion makes θ injective.</p>
+        <p><strong>Surjectivity from ℤ.</strong> Take (g, h). Ask for n ↦ gⁿ
+          and n ↦ hⁿ. The laws of integer powers make these homomorphisms.
+          For x equal to g or h, we have x⁰ = e and x<sup>m+n</sup> = xᵐxⁿ,
+          so adding integers multiplies the outputs.
+          Take a lift u. Its value at 1 satisfies θ(u(1)) = (g¹, h¹) = (g, h).
+          Only existence at ℤ was used here, and we never built an inverse.</p>
+        <p><strong>What changed?</strong> This solution calls in N for uniqueness.
+          In the alternative integer test one assumes the property only for ℤ.
+          Uniqueness there compares the power maps of two proposed entries.
+          The proof then builds an inverse to reach every group.
+          That gives a stronger theorem, but handing it in here would skip the
+          required subgroup argument and construct a forbidden map.</p>
+        <a href="#exercise">Return to your exercise proof</a>
+        <p class="note">For the quoted facts, see the
+          <a href="../../lean/Arche/Lessons/Homomorphisms/Homomorphisms.lean" download target="_blank" rel="noopener">subgroup and injectivity certificate</a>
+          and the <a href="../../lean/Arche/Lessons/Foundations/FirstConsequences.lean" download target="_blank" rel="noopener">exponent law certificate</a>.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- /reading:exercise -->
+
+  <details class="evidence">
+    <summary>Sources and evidence · Includes answers</summary>
+    <div>
+      <p>Peter Smith, <cite>Introducing Category Theory</cite>, third edition 3.4a,
+        §12.1(a–b), printed 97–98, motivates the singleton test, its failure
+        and Definition 47. See <a href="../sources/S.p116-119.q01.json" download target="_blank" rel="noopener">Smith’s question map</a>.
+        Archē supplies the concrete C₂ requests, the integer proof and the practice.
+        The <a href="product-test.html" target="_blank" rel="noopener">lamp experiment</a>
+        opens in another tab.</p>
+      <p>Download the draft records or open the proof files.</p>
+      <ul>
+        <li><a href="../atoms/cat-products/cat.products.singleton-test.proof.yaml" download target="_blank" rel="noopener">Singleton proof</a>
+          and <a href="../atoms/products/grp.products.terminal-probe.witness.yaml" download target="_blank" rel="noopener">group witness</a>.</li>
+        <li><a href="../atoms/homomorphisms/grp.homs.evaluate-at-one.proof.yaml" download target="_blank" rel="noopener">Evaluation proof</a>
+          and <a href="../atoms/products/grp.products.cyclic-probe.proof-evaluation.yaml" download target="_blank" rel="noopener">integer proof</a>.</li>
+        <li><a href="../atoms/products/x.grp.products.mixed-readings.solution.yaml" download target="_blank" rel="noopener">Mixed solution</a>,
+          <a href="../atoms/products/x.grp.products.direct-product.11.solution.yaml" download target="_blank" rel="noopener">kernel solution</a>
+          and <a href="../atoms/products/grp.products.cyclic-probe.comparison.yaml" download target="_blank" rel="noopener">comparison</a>.</li>
+        <li><a href="../../lean/Arche/Lessons/Products/OneProbe.lean" download target="_blank" rel="noopener">Lean source</a>,
+          <a href="../../lean/Arche/Lessons/Products/DirectProduct.lean" download target="_blank" rel="noopener">original exercise certificate</a>,
+          <a href="../evidence/replays/grp.products.probes.sage.json" download target="_blank" rel="noopener">finite replay</a>
+          and <a href="../evidence/one-probe.md" download target="_blank" rel="noopener">proof guide</a>.</li>
+      </ul>
+      <p>These are drafts. No study credit or independent verdict is implied.</p>
+    </div>
+  </details>
+</main>
+</body>
+</html>

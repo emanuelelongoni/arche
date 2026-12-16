@@ -1,0 +1,18 @@
+id: x.top.limits.gluing
+kind: problem
+cluster: top-limits
+status: draft
+body: |-
+  Take two discrete copies X and Y of {0, 1}. From a nonempty space Z send every
+  point to 0 in each copy. Determine the pushout, prove how many points survive
+  and determine every open set. Exhibit the failure of the opposite extreme
+  despite continuity of both coprojections. Locate the use of nonemptiness.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: gluing
+references:
+- arche.topology.practice
+requires:
+- atom: top.limits.pushout
+  capability: read
+  reason: Use the quotient by the two images of each z.

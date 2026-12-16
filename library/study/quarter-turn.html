@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can a clock hand stay on its line? · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+<header><strong>Archē</strong> Linear algebra</header>
+<main>
+  <div class="meta">Roman I · 4 <span>Draft</span></div>
+  <h1>Can a clock hand stay on its line?</h1>
+  <p class="lead">Draw a straight line through the centre of a clock. Lay the hand along it.
+    After a quarter of a turn, could the hand still lie on your line? You may choose
+    any starting direction. Pointing backwards counts.</p>
+  <p>Measure right and up, in that order. The clockwise tick is
+    <strong>J(x, y) = (y, −x)</strong>. We write columns as pairs to save space.</p>
+  <nav class="note" aria-label="Ways in">
+    <a href="#clock">Test the tick</a> ·
+    <a href="#nine">Exercise 4.9</a> ·
+    <a href="#report">Check a report</a>
+  </nav>
+  <fieldset>
+    <legend>What would help?</legend>
+    <label><input type="radio" name="start" value="learn" checked> Start with real arrows</label>
+    <label><input type="radio" name="start" value="known"> I know eigenvectors</label>
+  </fieldset>
+  <div class="guided">
+    <p>A line through zero in direction v consists of the multiples λv of a
+      nonzero v. Multiply both entries by the same number λ. You can try
+      negative numbers, fractions, even zero. We exclude the zero <em>input</em>
+      because it points nowhere.</p>
+    <p>If Jv = λv, we call v an <em>eigenvector</em> and λ its <em>eigenvalue</em>.
+      Write K for the field of numbers we allow. Both entries of v belong to K,
+      and so does λ. All possible eigenvalues together form the K-spectrum.</p>
+  </div>
+  <p class="short">Use Jv = λv with v nonzero in K² and λ in K.
+    The K-spectrum is the set of all such λ.</p>
+  <section id="clock">
+    <h2>Someone reports a hit</h2>
+    <p>A colleague used complex numbers and found a line. Does that settle the
+      question on the clock?</p>
+    <p>Find <em>all</em> nonzero pairs v and scalars λ with Jv = λv,
+      first over ℝ, then over ℂ. Keep J(x, y) = (y, −x) in both ℝ² and ℂ².
+      If you obtain a complex arrow, split it into its real and imaginary parts.
+      Which real subspace do these parts span for one such arrow?
+      Check what J does there.</p>
+    <p class="note">Use real and complex arithmetic, including i² = −1,
+      and the rule that a product in a field can vanish only with a zero factor.
+      In ℂ² each of the two entries may be complex. The real span of two arrows
+      consists of all sums of real multiples of them.</p>
+    <label for="guess">Your directions and what happens to them</label>
+    <textarea id="guess" rows="3" autocomplete="off"></textarea>
+    <p class="note">Notes stay in the open page. Edit or erase them here.
+      Compare any other method yourself. Archē does not grade or save the text.</p>
+    <details>
+      <summary>Hint 1 · Read one coordinate</summary>
+      <div><p>Write v = (x, y). The first coordinate of Jv is y.
+        What does that make y in terms of x and λ?</p></div>
+    </details>
+    <details>
+      <summary>Hint 2 · Keep zero in view</summary>
+      <div><p>Could x vanish once y = λx? Substitute in the second coordinate.
+        For the journey back, write a complex arrow as u + iw with u and w real.
+        Compare the two parts after a tick.</p></div>
+    </details>
+    <details class="solution">
+      <summary>Follow the turn out and back</summary>
+      <div>
+        <h3>Keep the tick</h3>
+        <p>Think of a machine with two input slots. Feed it real numbers
+          written as x + 0i and y + 0i. Out come y + 0i and −x + 0i.
+          Every old reading agrees. Now we can feed the same machine two
+          genuinely complex numbers.</p>
+        <h3>Let the first slot decide</h3>
+        <p>We need y = λx and −x = λy. If x were zero, y would be zero too.
+          Substitute the first equation into the second to get
+          (λ² + 1)x = 0. Cancel x. Now the only question is whether
+          <strong>λ² + 1 = 0</strong> has a solution in our field.</p>
+        <p>Check the way back. Given such a λ and any x ≠ 0, take (x, λx).
+          Its tick (λx, −x) agrees with (λx, λ²x). This gives every
+          eigenvector and rules out any extra candidates.</p>
+        <p><strong>On the clock</strong> a real square is at least zero.
+          Adding one makes it positive. The real spectrum is empty.</p>
+        <p><strong>With complex entries</strong> we can factor
+          λ² + 1 = (λ − i)(λ + i). Thus λ is i or −i, and both work.
+          The two families of arrows are all nonzero multiples of
+          (1, i) and (1, −i), respectively, since (x, λx) = x(1, λ). A real line on the clock would
+          need a real multiplier.</p>
+        <h3>Take apart one arrow</h3>
+        <p>Choose v = (1, i). Read off v = u + iw with u = (1, 0) and
+          w = (0, 1). The tick moves and negates entries, so it acts on
+          the two parts separately. But Jv = iv. Put those readings together.</p>
+        <p>Ju + iJw = i(u + iw) = −w + iu.</p>
+        <p>Real parts give <strong>Ju = −w</strong>. Imaginary parts give
+          <strong>Jw = u</strong>. So right goes down, up goes right.
+          Every real pair is xu + yw = (x, y), and the tick takes it to
+          yu − xw. The whole real plane is <em>invariant</em>, meaning
+          that J sends its vectors back into it.</p>
+        <p>The colleague found a complex line. Splitting its chosen arrow into
+          two real arrows recovers the motion of the hands. Neither real
+          arrow stays on its own line.</p>
+        <a href="#guess">Return to your directions</a>
+      </div>
+    </details>
+  </section>
+  <section id="nine">
+    <div class="meta">Roman I · Exercise 4.9</div>
+    <h2>Could you tell the machines apart?</h2>
+    <p>Find two matrices that have the same characteristic polynomial but
+      are <strong>not similar</strong>. Show both things. You may choose the
+      field and size.</p>
+    <p>For a square matrix A use χA(t) = det(tI − A), where I is the identity
+      matrix and t is a variable. For two rows (a, b) and (c, d) the determinant
+      is ad − bc. Similarity means B = P⁻¹AP for some invertible P.
+      Keep P and both matrices over the same field.</p>
+    <label for="pair">Your candidates and a test for similarity</label>
+    <textarea id="pair" rows="3" autocomplete="off"></textarea>
+    <details>
+      <summary>Hint 1 · Keep the polynomial</summary>
+      <div><p>In a two-by-two matrix set the bottom left entry to zero.
+        Which other entry can you alter without affecting the determinant of tI − A?</p></div>
+    </details>
+    <details>
+      <summary>Hint 2 · Try conjugation</summary>
+      <div><p>Choose a machine which leaves everything alone.
+        What does it do if you change coordinates first, then change back?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Solve exercise 4.9</summary>
+      <div>
+        <p><strong>Hide one entry.</strong> Work over ℝ. Take the identity I
+          and the shear S(x, y) = (x + y, y). The rows of tI − S are
+          (t − 1, −1) and (0, t − 1). In tI − I the −1 becomes zero.
+          Either way, multiplying across that diagonal gives zero and
+          the determinant is (t − 1)².</p>
+        <p><strong>Try to change coordinates.</strong> For every invertible P
+          we have P⁻¹IP = I. But S has a 1 where I has 0 in the top right.
+          They cannot be similar.</p>
+        <p>Both machines leave (1, 0) fixed, so 1 is an eigenvalue.
+          It occurs twice as a root of each characteristic polynomial.
+          The polynomial lost the very entry that distinguishes the machines.</p>
+        <a href="#pair">Return to your candidates</a>
+      </div>
+    </details>
+    <details>
+      <summary>Compare the printed answer · reveals a pair</summary>
+      <div><p>Roman’s selected solutions, page 466, pair the shear
+        S(x, y) = (x + y, y) with the identity I on the same plane.
+        The answer states that the characteristic polynomials agree
+        and uses the fact that only I is similar to I.
+        Open “Solve exercise 4.9” for the determinant and conjugation calculations.
+        The next question is Archē’s addition.</p></div>
+    </details>
+    <details>
+      <summary>Try the shortest equation · reveals a pair</summary>
+      <div>
+        <h3>Can you hear the missing entry?</h3>
+        <p>Listen to what changes each time. For a matrix A,
+          A − I sends an input to its displacement. Apply that
+          <em>displacement rule</em> again to the displacement itself.</p>
+        <p>More generally we can substitute a matrix for t in a polynomial,
+          interpreting a constant c as cI. The <em>minimal polynomial</em>
+          mA is the monic polynomial of least degree giving the zero matrix.
+          Monic means that its leading coefficient is 1. We use the usual
+          uniqueness of such a least-degree polynomial.</p>
+        <p>Compute mI and mS for I and the real shear S(x, y) = (x + y, y).
+          For each, compare with (t − 1)². Explain why nothing shorter works.</p>
+        <label for="least">Your shortest equations</label>
+        <textarea id="least" rows="3" autocomplete="off"></textarea>
+        <details>
+          <summary>Hint 1 · Subtract the input</summary>
+          <div><p>Where does S − I send (x, y)? Where does it send the answer?</p></div>
+        </details>
+        <details>
+          <summary>Hint 2 · Test every linear candidate</summary>
+          <div><p>What is the upper right entry of S + cI as c varies?</p></div>
+        </details>
+        <details class="solution">
+          <summary>Compare the shortest equations</summary>
+          <div>
+            <p><strong>Try one subtraction.</strong> I − I is zero.
+              The only monic constant is 1, and it evaluates to I, so
+              <strong>mI = t − 1</strong>.</p>
+            <p><strong>Follow the displacement.</strong> Put N = S − I.
+              Then N(x, y) = (y, 0) and N(y, 0) = (0, 0). Thus N² = 0.
+              The polynomial (t − 1)² works.</p>
+            <p><strong>Rule out shortcuts.</strong> Again the constant 1 fails.
+              Every monic linear candidate is t + c. The upper right entry of
+              S + cI stays 1. Thus <strong>mS = (t − 1)²</strong>.
+              The same repeated root cost one subtraction in one machine,
+              two in the other.</p>
+            <a href="#least">Return to your equations</a>
+          </div>
+        </details>
+      </div>
+    </details>
+  </section>
+  <section id="report">
+    <h2>Read the clockmaker’s report</h2>
+    <p>“A complex root turned up in the characteristic polynomial of my real
+      matrix. My machine must have a real eigenvalue.”</p>
+    <p>Test that inference on J(x, y) = (y, −x). Compute χJ from det(tI − J)
+      and find the shortest monic equation J satisfies over ℝ, then over ℂ.
+      Say which roots give a line in each plane. What changed when you
+      allowed complex numbers?</p>
+    <p class="note">For the second calculation substitute J for t and cI
+      for a constant c. Seek the least degree with leading coefficient 1
+      giving the zero matrix. A line needs a nonzero v and a multiplier λ
+      in the chosen field with Jv = λv.</p>
+    <label for="field">Your field report</label>
+    <textarea id="field" rows="3" autocomplete="off"></textarea>
+    <p class="note">If you are thinking of changing axes, compare
+      <a href="coordinates.html#desks" target="_blank" rel="noopener">two sets of coordinates (new tab)</a>.
+      Close the other tab to return here. Which numbers may you put on
+      each slider? The other example uses fractions.</p>
+    <details>
+      <summary>Hint 1 · Write the rows</summary>
+      <div><p>Which entry of J multiplies y in the first output? Which
+        multiplies x in the second? Watch the two minus signs in det(tI − J).</p></div>
+    </details>
+    <details>
+      <summary>Hint 2 · Two ticks</summary>
+      <div><p>Apply the tick twice. Could adding any multiple of I to J remove
+        its top right entry? Finally try (1, λ) for a root λ.</p></div>
+    </details>
+    <details class="solution">
+      <summary>Check your field report</summary>
+      <div>
+        <p><strong>Compute.</strong> The rows of tI − J are (t, −1) and (1, t).
+          Their determinant is t·t − (−1)·1 = t² + 1 in either field.</p>
+        <p><strong>Substitute.</strong> The second tick takes (y, −x)
+          to (−x, −y), so J² = −I. Thus t² + 1 works.
+          The monic constant 1 gives I. Every monic linear candidate t + c
+          leaves a 1 in the top right of J + cI. Hence the minimal and
+          characteristic polynomials coincide here over both fields.</p>
+        <p><strong>Check the inference.</strong> The polynomial has i as
+          a complex root. But a real eigenvalue would have to square to −1,
+          since y = λx and −x = λy force x ≠ 0 on a nonzero arrow and
+          then λ² = −1. No real square does that. Over ℂ the factorisation
+          (t − i)(t + i) gives exactly i and −i. Both give a line since
+          J(1, λ) = (λ, −1) = λ(1, λ) for either root.</p>
+        <p>You widened the choice of entries and multipliers.
+          No change of axes was involved. Write a field beside each
+          list of eigenvalues before you send the report.</p>
+        <a href="#field">Return to your field report</a>
+      </div>
+    </details>
+    <a href="#clock">Revisit the clock problem</a>
+  </section>
+  <details class="evidence">
+    <summary>Sources and proofs · links contain answers</summary>
+    <div>
+      <p>Steven Roman, <em>Abstract Algebra, Volume 1, Linear Algebra</em>, 2.2.0.
+        See <a target="_blank" rel="noopener" href="../sources/L.p171-174.line.json">eigenpairs</a>,
+        <a target="_blank" rel="noopener" href="../sources/L.p175-178.turn.json">Example 4.11</a>,
+        <a target="_blank" rel="noopener" href="../sources/L.p183-186.multiplicity.json">algebraic multiplicity</a>,
+        <a target="_blank" rel="noopener" href="../sources/L.x4.9.json">exercise 4.9 and its selected answer</a>
+        and <a target="_blank" rel="noopener" href="../sources/L.p281-284.minimal.json">the chapter 7 definition</a>.
+        The clock questions and further polynomial practice are Archē’s.</p>
+      <p>Trace <a target="_blank" rel="noopener" href="../atoms/quarter-turn/lin.turn.preserve.proof.yaml">the field change</a>,
+        <a target="_blank" rel="noopener" href="../atoms/quarter-turn/lin.turn.spectrum.proof.yaml">the two spectra</a>,
+        <a target="_blank" rel="noopener" href="../atoms/quarter-turn/lin.turn.families.proof.yaml">all complex arrows</a>,
+        <a target="_blank" rel="noopener" href="../atoms/quarter-turn/lin.turn.plane.proof.yaml">the real plane</a>,
+        <a target="_blank" rel="noopener" href="../atoms/quarter-turn/x.lin.turn.nine.solution.yaml">the exercise</a>,
+        <a target="_blank" rel="noopener" href="../atoms/quarter-turn/x.lin.turn.shortest.solution.yaml">the minimal polynomials</a>,
+        <a target="_blank" rel="noopener" href="../atoms/quarter-turn/lin.turn.transfer.witness.yaml">the failed inference</a>
+        and <a target="_blank" rel="noopener" href="../atoms/quarter-turn/x.lin.turn.report.solution.yaml">the final calculations</a>.</p>
+      <p><a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Linear/QuarterTurn.lean">Lean source</a> ·
+        <a target="_blank" rel="noopener" href="../../tests/quarter_turn.lean">public import</a> ·
+        <a target="_blank" rel="noopener" href="../evidence/quarter-turn.md">proof guide and open work</a>.
+        Independent readings and owner acceptance remain open.</p>
+    </div>
+  </details>
+</main>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why does an orbit count once? · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <!-- include orbit-trace:style -->
+  <style>
+    nav { margin: 1.5rem 0; border-top: 1px solid var(--line); display: grid }
+    nav[hidden], nav a[hidden] { display: none }
+    nav a { padding-block: .9rem; border-bottom: 1px solid var(--line) }
+  </style>
+  <script defer src="orbit-return.js"></script>
+  <script defer src="reader.js"></script>
+</head>
+<body>
+<header><strong>Archē</strong> Orbit counting · Draft</header>
+<main>
+  <label for="open">Your open question</label>
+  <textarea id="open" rows="2" autocomplete="off"></textarea>
+  <p class="note">Editable throughout. Reloading clears your writing. Nothing is sent or graded.</p>
+  <article id="start" tabindex="-1">
+    <h1>Why does an orbit count once?</h1>
+    <p class="lead">One point never moves. Another can go almost anywhere.
+      How can they belong to orbits that carry exactly the same weight?</p>
+    <nav aria-label="Choose a start">
+      <a href="#table">Start with the fixing table</a>
+      <a href="#projection">I know projections · Start from a linear map</a>
+    </nav>
+  </article>
+  <article id="table" tabindex="-1">
+    <h1>Which squares earn a mark?</h1>
+    <p class="lead">A move either leaves four counters in place or swaps A and B.
+      Mark a square when its move fixes its counter. How many marks
+      belong to the pair A, B together? How many to C alone?</p>
+    <!-- include orbit-trace:marks -->
+    <!-- include orbit-counting:theorem -->
+    <!-- include orbit-counting:grid -->
+    <details>
+      <summary>Check the small table</summary>
+      <div>
+        <p>A and B get one mark apiece. C gets two to itself. So does D.
+          All three orbits contribute two, the number of moves.</p>
+        <p class="note">See <a href="../../lean/Arche/Lessons/Actions/OrbitTrace.lean">counterRows</a>
+          for the individual marks and <a href="../evidence/orbit-trace.md">the guide</a>
+          for the two moves.</p>
+      </div>
+    </details>
+    <nav>
+      <a href="#projection">Try a projection instead</a>
+      <a href="#compare">Compare the proofs</a>
+    </nav>
+  </article>
+  <article id="projection" tabindex="-1">
+    <h1>What should the map keep?</h1>
+    <p class="lead">If you could save one number for each orbit, how would
+      you recognise the number of orbits in a linear map?</p>
+    <!-- include orbit-counting:theorem -->
+    <p>Let G act by linear maps on a finite-dimensional vector space
+      over ℚ. Call the average of these maps P. Is P a projection?
+      In other words, does applying it twice give the same result as
+      applying it once, P² = P?</p>
+    <p>Compare the image of P with the fixed vectors, those left unchanged
+      by every move. Which linear action would let you read both sides
+      of the formula in the trace of P?</p>
+    <p class="note">Use finite sums and left actions, including the partition into orbits.
+      Assume coordinates in a basis, kernels, dimension and the existence of bases
+      for subspaces of finite-dimensional spaces. We use linearity of trace when
+      averaging and independence of basis when comparing the answers.</p>
+    <label for="rank">Your projection argument</label>
+    <textarea id="rank" rows="3" autocomplete="off"></textarea>
+    <p class="note">Private to this tab. No saving or grading.</p>
+    <details>
+      <summary>First hint · Follow one point</summary>
+      <p>Give x a coordinate of its own. A move g takes x to gx.
+        If its linear map sends the basis vector at x to the one at gx,
+        what does the diagonal entry at x tell you?</p>
+    </details>
+    <details>
+      <summary>Second hint · Look inside the image</summary>
+      <p>Two points lie in the same orbit. Can a fixed vector give
+        them different coordinates? What freedom is left on that orbit?</p>
+    </details>
+    <details class="solution">
+      <summary>Proof C · Read the projection in two bases</summary>
+      <div>
+        <h2>Read one move at a time</h2>
+        <p>Write gx for the destination of x. Imagine a fixing table with
+          a row for each g and a column for each x. Enter 1 if gx = x
+          and 0 otherwise. We want to see a whole row at once.</p>
+        <!-- include orbit-trace:rows -->
+        <!-- include orbit-trace:fixed -->
+        <p class="note">We have a basis for U. Take another for the kernel.
+          <a id="lists" href="#basis">Why can we join the bases?</a>
+          Keep the orbit sums as the first list.</p>
+        <!-- include orbit-trace:finish -->
+        <!-- include orbit-trace:rank-proof -->
+        <details class="evidence">
+          <summary>Trace checks and scope</summary>
+          <div><!-- include orbit-trace:checks --></div>
+        </details>
+        <a href="#rank">Return to your projection argument ↑</a>
+      </div>
+    </details>
+    <nav>
+      <a href="#compare">Compare the proofs</a>
+      <a href="#fields">Change the field</a>
+      <!-- example -->
+      <a href="#matrix">Try the matrix example</a>
+      <!-- /example -->
+      <a href="#table">Try the fixing table</a>
+    </nav>
+  </article>
+  <article id="basis" tabindex="-1">
+    <h1>Can two lists interfere?</h1>
+    <p class="lead">Each list is independent on its own. Could a relation
+      appear when we put them together?</p>
+    <p>Let U and W be subspaces of a vector space V over a field K.
+      Assume U + W = V, so every vector is a sum of one vector from each side.
+      Assume also that their intersection U ∩ W is {0}. Together these say
+      V is the internal direct sum U ⊕ W.</p>
+    <p>Given a basis for each, show that joining them gives a basis of V.
+      Where does each assumption enter? Allow a list to be empty.</p>
+    <p class="note">Use the spanning and independence tests for a basis.
+      In the projection proof, U is the fixed space and W is the kernel.</p>
+    <label for="join">Your basis argument</label>
+    <textarea id="join" rows="3" autocomplete="off"></textarea>
+    <details>
+      <summary>First hint · Spanning</summary>
+      <p>Write v as u + w. What can each list provide?</p>
+    </details>
+    <details>
+      <summary>Second hint · Independence</summary>
+      <p>Suppose the two lists together give a zero combination.
+        Which vector can you place in both subspaces?</p>
+    </details>
+    <details class="solution">
+      <summary>Join the bases</summary>
+      <div>
+        <!-- include basis-extension:join -->
+        <details class="evidence">
+          <summary>Basis evidence</summary>
+          <div>
+            <p>This is Archē’s two-summand argument in the
+              <a href="../sources/L.p105-108.direct.json">source map for Roman I, Theorem 2.33</a>.
+              Compare the <a href="../atoms/linear-maps/lin.maps.concatenate.proof.yaml">draft proof</a>
+              with <a href="../../lean/Arche/Lessons/Linear/BasisExtension.lean">Arche.BasisExtension.concatenate</a>.
+              Check spanning, the split relation and independence with both lists retained.
+              No dimension bound or group order occurs here.</p>
+            <p><a href="../../tests/basis_extension.lean">Import checks</a> ·
+              <a href="../evidence/basis-extension.md">Replay guide</a></p>
+          </div>
+        </details>
+        <a href="#join">Return to your basis argument ↑</a>
+      </div>
+    </details>
+    <nav><a href="#projection">Read Proof C</a></nav>
+    <noscript><nav><a href="#lists">Return to the two lists in Proof C</a></nav></noscript>
+  </article>
+  <article id="compare" tabindex="-1">
+    <h1>Is a matrix a new proof?</h1>
+    <p class="lead">Try this test. Pick one point and follow its contribution
+      through the calculation. When does its orbit enter the argument?</p>
+    <!-- include orbit-counting:theorem -->
+    <p>Write gx for the destination of x, Gx for its orbit and Gₓ for the
+      stabiliser, the moves that fix x. In the fixing table a move has a row,
+      a point has a column and the mark at (g, x) is 1 if gx = x and 0 otherwise.</p>
+    <p>Over ℚ average the linear maps that permute the point basis.
+      Call the average P. Read its diagonal one entry at a time.
+      Could you finish that calculation without orbit–stabiliser?
+      Find the place where a change of basis pays off.</p>
+    <p class="note">Here compare the grid and projection proofs.
+      Use finite sums, the orbit partition and orbit–stabiliser for the column calculation.
+      For the projection use bases of subspaces, kernels, dimension,
+      linearity of trace and independence of basis.</p>
+    <label for="comparison">Your comparison</label>
+    <textarea id="comparison" rows="3" autocomplete="off"></textarea>
+    <details>
+      <summary>Hint · Hold x still</summary>
+      <p>What fraction of the entries in column x of the fixing table are 1?
+        Where does that fraction appear in P?</p>
+    </details>
+    <details class="solution">
+      <summary>Compare the arguments</summary>
+      <div>
+        <h2>Read a row</h2>
+        <!-- include orbit-trace:rows -->
+        <!-- include orbit-trace:columns -->
+        <h2>Which step changed?</h2>
+        <p>Proof A counts the marks in column x and pulls the group
+          order out of the sum. Here we divide by that order in each
+          column. Both ways, orbit–stabiliser gives the same reciprocal
+          weight before we collect one unit per orbit.</p>
+        <p>Proof C breaks away at the second reading of the trace.
+          It asks what the projection keeps. Each orbit supports one freely
+          chosen common value. The orbit sums exhibit those choices and the
+          kernel supplies the rest of the basis. No stabiliser size enters.</p>
+        <p>Open the two arguments separately for the full derivations.
+          In their certificates, look for the last use of a column count
+          in A and the use of the supplied basis in C.</p>
+        <!-- include orbit-counting:count-proof -->
+        <!-- include orbit-trace:rank-proof -->
+        <details class="evidence">
+          <summary>Comparison and scope</summary>
+          <div>
+            <p><a href="../atoms/actions/grp.actions.orbit-counting.proof-trace-of-the-averaging-operator.comparison.yaml">Original comparison</a>
+              · <a href="../evidence/orbit-return.md">Reading guide</a></p>
+            <!-- include orbit-trace:checks -->
+          </div>
+        </details>
+        <a href="#comparison">Return to your comparison ↑</a>
+      </div>
+    </details>
+    <nav>
+      <a href="#fields">Change the field</a>
+      <a href="#line">Practise on the sign line</a>
+      <a href="#table">Open the fixing table</a>
+      <a href="#projection">Open the projection argument</a>
+    </nav>
+  </article>
+  <article id="fields" tabindex="-1">
+    <h1>Can you trust a trace of zero?</h1>
+    <p class="lead">There are four counters. One move does nothing.
+      The other swaps the first two and leaves the rest in place.
+      Write N for the number of orbits.</p>
+    <p>Draw a fixing table with a row for each of the two moves
+      and a column for each of the four counters. Write 1 in a square
+      if that move fixes that counter and 0 otherwise.</p>
+    <p>Use a basis vector for each counter. Each move permutes the
+      vectors as it permutes the counters. Take the average of those
+      two linear maps whenever division is possible.</p>
+    <p class="note">Use arithmetic modulo a prime. Take from Proof C
+      the diagonal test for fixed points and the basis of orbit sums
+      for the vectors fixed by all moves.</p>
+    <!-- include orbit-trace:fields -->
+    <details class="evidence">
+      <summary>Evidence for the fields · Includes answers</summary>
+      <div>
+        <p>Check <a href="../../lean/Arche/Lessons/Actions/OrbitTrace.lean">changeField</a>.
+          Compare <code>counterRows</code> and <code>counterTrace</code> with
+          <code>counterDimension</code> and <code>counterRank</code>. For the two bounds
+          see <code>modular</code>, <code>uniqueSmall</code> and <code>recover</code>.</p>
+        <!-- include orbit-trace:checks -->
+      </div>
+    </details>
+    <nav>
+      <a href="#projection">Read Proof C</a>
+      <a href="#line">Practise on the sign line</a>
+      <a href="#table">Count with whole numbers</a>
+    </nav>
+  </article>
+  <!-- example -->
+  <article id="matrix" tabindex="-1">
+    <h1>Where is the mark in the matrix?</h1>
+    <p>Work over ℚ. In this experiment label the counters A, B, C and D
+      in order. Give each a basis vector and draw the matrix of the swap
+      by following one vector at a time. Where do you see the fixed counters?</p>
+    <!-- include orbit-trace:counter-task -->
+    <!-- include orbit-trace:counter-help -->
+    <details class="solution">
+      <summary>Open the four counters</summary>
+      <div>
+        <p>Read down each column. The 1 in column A lands in row B.
+          The 1 in column B lands in row A. The last two stay put.</p>
+        <table>
+          <caption>Swap matrix · Each column starts at its label and ends in the row marked 1</caption>
+          <thead><tr><th>End</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A</th><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">B</th><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">C</th><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+            <tr><th scope="row">D</th><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+          </tbody>
+        </table>
+        <p>The diagonal reads 0, 0, 1, 1. Compare it with the swap row
+          of the fixing table below.</p>
+        <!-- include orbit-trace:counter-answer -->
+        <p>For an arbitrary action, follow Proof C from the point basis to
+          the basis of orbit sums and kernel vectors.</p>
+        <details class="evidence">
+          <summary>Evidence for the matrix</summary>
+          <div>
+            <p>Read <a href="../../lean/Arche/Lessons/Actions/OrbitTrace.lean">column and counterAction</a>
+              with indices 0 to 3, then <code>counterRows</code>, <code>fourCounters</code>
+              and <code>counterFreedom</code>.</p>
+            <!-- include orbit-trace:checks -->
+          </div>
+        </details>
+        <a href="#orbit-trace-prediction">Return to your prediction ↑</a>
+      </div>
+    </details>
+    <nav>
+      <a href="#projection">Read Proof C</a>
+      <a href="#fields">Change the field</a>
+    </nav>
+  </article>
+  <!-- /example -->
+  <article id="line" tabindex="-1">
+    <h1>What if the moves act on a line?</h1>
+    <p class="lead">Take the two-element group {1, s}, with s² = 1.
+      On the rational line the identity leaves t alone and s sends t to −t.</p>
+    <p class="note">Use composition, trace in one dimension and the fixed
+      dimension formula for a rational linear action from Proof C.</p>
+    <!-- include orbit-trace:sign-task -->
+    <details class="evidence">
+      <summary>Sign evidence · Includes answers</summary>
+      <div>
+        <p>Compare the <a href="../atoms/linear/x.grp.linear.sign-line.yaml">intact task</a> and
+          <a href="../atoms/linear/x.grp.linear.sign-line.solution.yaml">sign solution</a>.
+          In the <a href="../../lean/Arche/Lessons/Actions/OrbitTrace.lean">certificate</a>
+          see <code>signRep</code>, <code>fixedSpaceTrace</code> and <code>signLine</code>.</p>
+        <!-- include orbit-trace:checks -->
+      </div>
+    </details>
+    <p>Think of counting orbits by averaging fixed-point counts.
+      Which use of points has disappeared? Which calculation still works?</p>
+    <nav>
+      <a href="#compare">Compare the proofs</a>
+      <a href="#projection">Read Proof C</a>
+    </nav>
+  </article>
+  <nav id="returns" aria-label="Return to earlier attempts" hidden></nav>
+</main>
+</body>
+</html>

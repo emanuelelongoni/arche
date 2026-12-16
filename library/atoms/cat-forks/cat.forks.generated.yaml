@@ -1,0 +1,22 @@
+id: cat.forks.generated
+kind: definition
+cluster: cat-forks
+status: draft
+body: Take the equivalence closure of P. Write ∼ for this generated relation, Smith’s equivalence
+  projection of f and g. Every raw pair is related.
+source:
+  path: library/sources/S.p149-152.forks.json
+  part: generated
+references:
+- S.p149-152.projected
+requires:
+- atom: cat.forks.row
+  capability: read
+  reason: Start from ordered pairs.
+- atom: cat.forks.closure
+  capability: apply
+  reason: Include the given rows before using the three laws.
+lean:
+  declaration: Arche.Forks.atRow
+  path: lean/Arche/Lessons/Category/Forks.lean
+  scope: Each pair from one common input lies in the generated relation.

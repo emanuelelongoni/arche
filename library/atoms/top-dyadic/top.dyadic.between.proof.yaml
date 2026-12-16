@@ -1,0 +1,38 @@
+id: top.dyadic.between.proof
+kind: proof
+cluster: top-dyadic
+status: draft
+body: Choose a denominator d = 2ⁿ large enough that d(b − a) > 1. Adding one to the floor of da
+  passes da strictly and takes us at most to da + 1. This is still below db. Divide by positive
+  d.
+source:
+  path: library/study/dyadic.html
+  first: 110
+  last: 113
+references: []
+requires:
+- atom: top.dyadic.marks
+  capability: read
+  reason: Read a mark by its row and numerator, allowing more than one representation.
+- atom: top.net.arithmetic
+  capability: apply
+  reason: Move a positive denominator and expand d(b − a).
+- atom: top.dyadic.floor
+  capability: apply
+  reason: At size take a large power of two and at next bound both sides of the floor.
+proves: top.dyadic.between
+steps:
+- id: size
+  output: Choose d > 1/(b − a).
+- id: next
+  output: Take k = ⌊da⌋ + 1 so da < k ≤ da + 1 < db.
+  after:
+  - size
+- id: divide
+  output: Then a < k/d < b.
+  after:
+  - next
+lean:
+  path: lean/Arche/Lessons/Dyadic.lean
+  declaration: Arche.Dial.between
+  scope: Every nonnegative left endpoint, including a dyadic endpoint.

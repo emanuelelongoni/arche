@@ -1,0 +1,31 @@
+id: x.ring.forced.fractions.solution
+kind: solution
+cluster: forced-maps
+status: draft
+body: The denominator condition is necessary by the inverse product. It is equivalent to injectivity.
+  Construct the map by the cross product check and use the forced value for uniqueness. The zero numerator
+  argument gives injectivity. Reduction modulo 3 preserves 1 and fails the test.
+source:
+  path: library/sources/R.p109-112.maps.json
+  part: fractions.solution
+references:
+- arche.forced.fractions.answer
+requires:
+- atom: ring.forced.extension.proof
+  capability: apply
+  reason: Use both directions and uniqueness.
+- atom: ring.forced.denominators.proof
+  capability: apply
+  reason: Recognise the exact injectivity test.
+- atom: ring.forced.embedding.proof
+  capability: apply
+  reason: Establish injectivity of the extension.
+- atom: ring.forced.unit.witness
+  capability: apply
+  reason: Use p = 3 to refute sufficiency of preserving 1.
+solves: x.ring.forced.fractions
+lean:
+  path: lean/Arche/Lessons/Rings/ForcedMaps.lean
+  declaration: Arche.ForcedMaps.extensionTest
+  scope: Construction and uniqueness. denominatorTest, embedding and lostPrime at 3 check the remaining
+    demands.

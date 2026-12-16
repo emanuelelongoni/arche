@@ -1,0 +1,44 @@
+id: lin.turn.least.proof
+kind: proof
+cluster: quarter-turn
+status: draft
+body: Apply the rule twice. The pair (y, −x) goes to (−x, −y), so J² = −I. The polynomial t² +
+  1 works. The only monic constant 1 gives I. Every monic linear candidate is t + c, and J + cI
+  still has upper right entry 1. This exhausts the lower degrees.
+source:
+  path: library/sources/L.p175-178.turn.json
+  part: least.proof
+references:
+- arche.turn.check
+proves: lin.turn.least
+requires:
+- atom: lin.turn.clock
+  capability: read
+  reason: Use the clockwise column rule J(x, y) = (y, −x).
+- atom: lin.turn.minimal
+  capability: apply
+  reason: Check annihilation by substitution and exclude all lower monic degrees.
+steps:
+- id: twice
+  output: Compute the second tick on an arbitrary column.
+- id: positive
+  output: Exclude the monic constant.
+  after:
+  - twice
+- id: upperRight
+  output: A scalar shift misses the top right.
+  after:
+  - positive
+- id: quadraticMin
+  output: Use uniqueness of the least monic annihilator.
+  after:
+  - upperRight
+- id: clockMin
+  output: Apply the test to t² + 1.
+  after:
+  - quadraticMin
+lean:
+  path: lean/Arche/Lessons/Linear/QuarterTurn.lean
+  declaration: Arche.QuarterTurn.clockMin
+  scope: Monicity, two ticks, exclusion of both lower degrees and actual minpoly equality over
+    any field.

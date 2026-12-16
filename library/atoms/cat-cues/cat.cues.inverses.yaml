@@ -1,0 +1,18 @@
+id: cat.cues.inverses
+kind: statement
+cluster: cat-cues
+status: draft
+body: For any two injections into X and any h and k witnessing their equivalence, k ∘ h and h
+  ∘ k are identities and h is a bijection.
+source:
+  path: library/sources/S.p216-219.triangles.json
+  part: inverses
+references:
+- S.p216-219.inverse
+requires:
+- atom: cat.cues.equivalent
+  capability: read
+  reason: Assume both triangle equations.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: Interpret the conclusion about h.

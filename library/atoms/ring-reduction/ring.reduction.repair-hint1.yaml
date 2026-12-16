@@ -1,0 +1,21 @@
+id: ring.reduction.repair-hint1
+kind: explanation
+cluster: ring-reduction
+status: draft
+body: For the three-prime construction start with the leading coefficient. Which integer vanishes
+  modulo 3 but survives modulo 2 and 5?
+source:
+  path: library/sources/A.p310-313.reduction.json
+  part: repair-hint1
+references:
+- arche.reduction.repair
+requires:
+- atom: x.ring.reduction.repair
+  capability: read
+  reason: Read the three conditions.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Locate the leading coefficient.
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Test divisibility at all three primes.

@@ -1,0 +1,29 @@
+id: cat.recursion.numbers
+kind: statement
+cluster: cat-recursion
+status: draft
+body: In a category with terminal object 1, binary products, a natural numbers object (N, z,
+  s) and Nᴺ, there is exactly one add ∶ N × N → N satisfying add ∘ ⟨id_N, z ∘ !⟩ = id_N and
+  add ∘ (id_N × s) = s ∘ add. Put [0] = z and [s(n)] = s ∘ [n]. Every solution satisfies add
+  ∘ ⟨[m], [n]⟩ = [m + n] for all ordinary m, n.
+source:
+  path: library/sources/S.p250-253.parameter.json
+  part: numbers
+references:
+- S.p250-253.add
+requires:
+- atom: cat.recursion.nno
+  capability: read
+  reason: Identify z and s.
+- atom: cat.recursion.reader
+  capability: read
+  reason: Read Nᴺ as an exponential.
+- atom: cat.products.binary
+  capability: read
+  reason: Form pairs of arrows.
+- atom: cat.products.empty
+  capability: read
+  reason: Read the unique arrow to 1.
+- atom: cat.recursion.naturals
+  capability: read
+  reason: Read the external numeral indices and their ordinary sum.

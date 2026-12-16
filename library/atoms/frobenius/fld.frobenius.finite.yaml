@@ -1,0 +1,22 @@
+id: fld.frobenius.finite
+kind: statement
+cluster: frobenius
+status: draft
+body: 'For any finite extension L of a field F of size q, the map φ(x) = xᑫ has order [L : F]
+  and generates the group of automorphisms of L fixing F.'
+source:
+  path: library/sources/F.p208-211.frobenius.json
+  part: generator
+references:
+- F.p208-211.frobenius
+requires:
+- atom: fld.finite.context
+  capability: read
+  reason: Read degrees over the specified finite field.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: Interpret generation by one field automorphism.
+annotations:
+  quoted:
+  - Roman IV, Theorem 11.13. Mathlib supplies FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic
+    and FiniteField.bijective_frobeniusAlgEquivOfAlgebraic_pow, used in powerTest and readStage.

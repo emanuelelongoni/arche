@@ -1,0 +1,30 @@
+id: top.weights.lamps
+kind: object
+cluster: top-weights
+status: draft
+body: Take the natural numbers with a new point ★. Any subset of the numbers is open. An open containing
+  ★ omits only finitely many numbers and every such set is open. Lamp n has value one at n and zero
+  at all other settings.
+source:
+  path: library/study/weights.html
+  first: 48
+  last: 53
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets and continuity by inverse images.
+- atom: top.family.line
+  capability: read
+  reason: Read values in the ordinary real line.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Read the real inequalities and finite arithmetic.
+- atom: top.infinity.discrete
+  capability: apply
+  reason: Use only the description of opens for the one-point extension of discrete ℕ, writing ★ for
+    ∞.
+lean:
+  path: lean/Arche/Lessons/Weights.lean
+  declaration: Arche.Weights.lamp
+  scope: WithPole ℕ with old n and pole. discreteOpens gives the displayed rule.

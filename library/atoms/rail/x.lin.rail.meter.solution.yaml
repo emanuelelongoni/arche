@@ -1,0 +1,49 @@
+id: x.lin.rail.meter.solution
+kind: solution
+cluster: rail
+status: draft
+body: The product of readings is symmetric bilinear and nonnegative on equal inputs. Every stop
+  passes the residual test and costs 25. B(u,u) = 0 defeats division and the penalty for that nonzero
+  move vanishes. Restoring the dot product gives coefficient 10 / 5 and unique stop (4,2).
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: meter.solution
+references:
+- arche.rail.changed
+solves: x.lin.rail.meter
+requires:
+- atom: lin.rail.form
+  capability: apply
+  reason: Check the hypotheses by expanding both variables.
+- atom: lin.rail.unique.witness
+  capability: apply
+  reason: Exhibit all the tied points and the invisible direction.
+- atom: lin.rail.coefficient
+  capability: apply
+  reason: Locate the failed nonzero divisor.
+- atom: lin.rail.closest
+  capability: apply
+  reason: Identify the missing strictly positive penalty.
+- atom: lin.rail.return
+  capability: apply
+  reason: Recompute the winning point with the ordinary dot product.
+steps:
+- id: form
+  output: Check the assumptions.
+- id: hidden
+  output: Every rail point has meter reading zero and every reach costs 25.
+  after:
+  - form
+- id: blind
+  output: The nonzero direction pairs to zero with everything. Every point passes the test and
+    minimises, including two distinct stops.
+  after:
+  - hidden
+- id: hook
+  output: Restore ordinary distance.
+  after:
+  - blind
+lean:
+  path: lean/Arche/Lessons/Linear/Rail.lean
+  declaration: Arche.Rail.blind
+  scope: All ties, radical and equal charge. Use form for assumptions and hook for the return.

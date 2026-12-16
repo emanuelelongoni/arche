@@ -1,0 +1,74 @@
+id: mod.columns.match.proof
+kind: proof
+cluster: column-lift
+status: draft
+body: Keep track of representatives. Cut 1 still allows every cycle of degree 2. Cut 2 gives the labels
+  2d from (0,d). Doubling the surviving parity of d gives exactly those even marks, without identifying
+  the two bits. Cut 3 permits only zero. The quotient by the even marks reads parity of c + 2d, just the
+  surviving parity of c.
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: match.proof
+references:
+- arche.columns.cost
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Take differences and add independent contributions in either order.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute the indicated sums and test zero in each modulus.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add the two coordinates separately and test equality coordinate by coordinate.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows preserve sums, including across a change of modulus.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Calculate the precise zero fibre and the attained outputs.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Test equality of classes by a difference in the indicated subgroup.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Interpret an isomorphism as an invertible additive map.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Use a surjective additive label with the specified kernel to identify the quotient group on
+    representatives.
+- atom: mod.columns.controls
+  capability: read
+  reason: Locate each input, output and signed arrow in the four-position diagram.
+- atom: mod.columns.double
+  capability: read
+  reason: Use p + q for degree and include the vertical sign only once.
+- atom: mod.columns.cuts
+  capability: apply
+  reason: Keep all coordinates on or beyond the cut before passing to cohomology.
+- atom: mod.columns.rule
+  capability: read
+  reason: Read a page differential using the connecting class and projection.
+- atom: mod.columns.pages.proof
+  capability: apply
+  reason: Use the surviving parity labels and the injection x ↦ 2x.
+- atom: mod.columns.total.proof
+  capability: apply
+  reason: Use the additive class coordinate c + 2d modulo 4 on total cohomology.
+steps:
+- id: full
+  output: Use every label from cut 1.
+- id: twice
+  output: Identify the image from cut 2 and check cut 3.
+  after:
+  - full
+- id: labels
+  output: Match the stable labels on representatives of both layers.
+  after:
+  - twice
+lean:
+  path: lean/Arche/Lessons/ColumnLift.lean
+  declaration: Arche.ColumnLift.compareLayers
+  scope: In the coordinates supplied by cohomology and pages, compute each image cut and prove both representative
+    identities, injectivity, the exact range and the quotient map.
+proves: mod.columns.match

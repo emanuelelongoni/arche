@@ -1,0 +1,40 @@
+id: fld.choices.count.proof
+kind: proof
+cluster: root-choices
+status: draft
+body: Read the image of a to get a root. Build the map from a root to get back its prescribed image.
+  Rebuilding from a map recovers it by uniqueness. The root set of the nonzero minimal polynomial
+  is finite, so the two finite counts agree.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: count.proof
+references:
+- arche.choices.extension
+requires:
+- atom: fld.choices.forced
+  capability: apply
+  reason: Give the forward map.
+- atom: fld.choices.unique
+  capability: apply
+  reason: Build the inverse and justify both composites.
+proves: fld.choices.count
+steps:
+- id: read
+  output: Every image lies in the root set.
+- id: build
+  output: Choose the unique extension per root.
+  after:
+  - read
+- id: invert
+  output: Both composites are identities.
+  after:
+  - build
+- id: count
+  output: Transport finiteness and cardinality.
+  after:
+  - invert
+lean:
+  path: lean/Arche/Lessons/RootChoices.lean
+  declaration: Arche.RootChoices.count
+  scope: The equivalence choices is used for both finiteness and equality of counts, with arbitrary
+    target and no separability hypothesis.

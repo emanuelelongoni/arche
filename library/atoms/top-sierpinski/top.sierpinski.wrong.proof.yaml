@@ -1,0 +1,33 @@
+id: top.sierpinski.wrong.proof
+kind: proof
+cluster: top-sierpinski
+status: draft
+body: Look at the complement. Each output is either 0 or 1, so the complement of the ones is exactly
+  the zeroes. That fibre is open by continuity, proving the ones closed.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: wrong.proof
+references:
+- arche.sierpinski.repair
+requires:
+- atom: top.sierpinski.reverse
+  capability: apply
+  reason: At complement exhaust the output labels.
+- atom: top.sierpinski.zero
+  capability: apply
+  reason: At open read the zero-fibre.
+- atom: top.sep.closed-set
+  capability: apply
+  reason: At open recognise the closed subset from its open complement.
+proves: top.sierpinski.wrong
+steps:
+- id: complement
+  output: Outside the ones lie precisely the zeroes.
+- id: open
+  output: The complement is open, hence the ones form a closed set.
+  after:
+  - complement
+lean:
+  path: lean/Arche/Lessons/Sierpinski.lean
+  declaration: Arche.Sierpinski.wrongFibre
+  scope: Applies test false after identifying the complement on both possible outputs.

@@ -1,0 +1,21 @@
+id: fld.frobenius.algebraic
+kind: statement
+cluster: frobenius
+status: draft
+body: For a finite field F of cardinality q and an algebraic extension E of F, raising to the
+  qth power is an automorphism of E over F.
+source:
+  path: library/study/frobenius.html
+references: []
+requires:
+- atom: fld.finite.quoted-frobenius
+  capability: read
+  reason: Read the power formula and the convention about the base.
+lean:
+  declaration: Arche.Frobenius.phi
+  path: lean/Arche/Lessons/Frobenius.lean
+  scope: Mathlib supplies FiniteField.frobeniusAlgEquivOfAlgebraic, which uses surjectivity
+    of algebraic self-embeddings.
+annotations:
+  quoted:
+  - Cited for algebraic extensions, including both unions, in the opening notation.

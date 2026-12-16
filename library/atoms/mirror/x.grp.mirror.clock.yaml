@@ -1,0 +1,22 @@
+id: x.grp.mirror.clock
+kind: problem
+cluster: mirror
+status: draft
+body: Use the same relation yxy⁻¹ = x⁻¹ in the additive group of hours modulo four. If x advances
+  u and y advances v, which pairs give a homomorphism from the presented group and how many maps realise
+  each pair? Test (1,1) and (2,2). Is coincidence of the chosen values the obstacle?
+source:
+  path: library/sources/A.p092-095.extension.json
+  part: clock
+references:
+- arche.mirror.clock
+requires:
+- atom: grp.mirror.presentation
+  capability: read
+  reason: Fix the single word r, quotient P and projection π.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Interpret a homomorphism as a map preserving the binary operation.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: compute
+  reason: Add advances and subtract retreats modulo four, with zero as identity.

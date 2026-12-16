@@ -1,0 +1,20 @@
+id: top.interchange.descent
+kind: statement
+cluster: top-interchange
+status: draft
+body: For any Y,o the transpose of a square is a square. Transpose preserves homotopies, fixes the constant
+  square and squares to the identity. Both H and V carry any two fixed-end homotopies to a fixed-end
+  homotopy of the joins. Thus the operations on π₁(ΩY,k) are independent of representatives.
+source:
+  path: library/sources/B.x6.4.json
+  part: descent
+references:
+- arche.interchange.frames
+requires:
+- atom: top.interchange.square
+  reason: Read f(s,t), the outer and inner times, the four edges, H and the transposed operation V.
+  capability: read
+- atom: top.loops.paths
+  reason: Read a loop class at the indicated point with both ends fixed. Products run the right factor
+    first.
+  capability: read

@@ -1,0 +1,34 @@
+id: cat.arrows.composite.proof
+kind: proof
+cluster: cat-arrows
+status: draft
+body: |-
+  **Idea.** Move a product through one map at a time.
+
+  **Inner map.** For a, b in G the rule for f gives
+  g(f(a · b)) = g(f(a) · f(b)).
+
+  **Outer map.** Apply the rule for g to the pair f(a), f(b) in H.
+  The right side becomes g(f(a)) · g(f(b)), as required.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: composite.proof
+references: [S.p029-032.sketch]
+proves: cat.arrows.composite
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Evaluate the composite at a · b and at each factor.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Use the product rule first at a, b and then at f(a), f(b).
+steps:
+- id: inner
+  output: Pass a · b through f inside g.
+- id: outer
+  after: [inner]
+  output: Pass f(a) · f(b) through g.
+lean:
+  declaration: Arche.RoundTrips.composite
+  path: lean/Arche/Lessons/Category/RoundTrips.lean
+  scope: Closure for functions satisfying the product rule, without separate unit or inverse assumptions.

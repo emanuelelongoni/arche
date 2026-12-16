@@ -1,0 +1,55 @@
+id: fld.return.mixed.solution
+kind: solution
+cluster: tower-return
+status: draft
+body: The maximum index gives a common field, so the union V is a field. Index zero gives K(3).
+  The maps τ⁹ and φ³ agree on V but differ on K(9), ruling out containment. Undo φ³ after τ⁹.
+  This nonidentity composite fixes V. Frobenius does not fix K(3), so the subgroup is proper.
+  By the triple rule gfg = g, double fixing recovers g(V), which is therefore closed.
+source:
+  path: library/study/tower-return.html
+references: []
+solves: fld.return.mixed
+requires:
+- atom: fld.finite.union-field
+  capability: apply
+  reason: Take the larger index to obtain a common stage.
+- atom: fld.return.separation.witness
+  capability: apply
+  reason: Use agreement on V and disagreement on degree nine twice.
+- atom: fld.frobenius.finite
+  capability: apply
+  reason: Exclude Frobenius by its order on the cubic.
+- atom: fld.return.comparison
+  capability: apply
+  reason: Use the Galois connection on fixed fields and pointwise fixing subgroups.
+- atom: fld.return.triple
+  capability: apply
+  reason: Collapse gfg to g without any topological input.
+- atom: fld.return.recover
+  capability: apply
+  reason: Identify recovery with closedness in the Krull topology.
+steps:
+- id: field
+  output: Use directedness and the initial degree three.
+- id: nine
+  output: The separation witness rules out K(9).
+  after:
+  - field
+- id: divide
+  output: Undo the common action to produce a nonidentity member.
+  after:
+  - nine
+- id: proper
+  output: Frobenius moves a cubic element.
+  after:
+  - field
+- id: closed
+  output: The triple identity implies recovery of the fixing subgroup.
+  after:
+  - field
+lean:
+  path: lean/Arche/Lessons/TowerReturn.lean
+  declaration: Arche.TowerReturn.mixed
+  scope: V and memV construct the field and identify its elements. mixed includes both fields,
+    the two maps, the nonidentity composite, excluded φ and closedness.

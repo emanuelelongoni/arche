@@ -1,0 +1,76 @@
+id: top.gear.lap.solution
+kind: solution
+cluster: top-gear
+status: draft
+body: The three starts e(k) = [k/3] use k modulo three. From each, continuity, projection and the
+  initial value force [(k + nt)/3] for n turns. Thus a lap cycles the labels. Without the start the
+  lifts from labels 0 and 1 already disagree. Winding and fixed-end invariance give n · e(k) = e(k
+  + n) on classes. Translation obeys the left action laws and j − i reaches e(j) from e(i). Comparing
+  labels gives stabiliser 3ℤ and the full coset j − i + 3ℤ of possible windings.
+source:
+  path: library/study/dial.html
+  first: 97
+  last: 130
+references: []
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with continuous paths on the unit interval and loop classes relative to both endpoints,
+    right factor first.
+- atom: grp.actions.action
+  capability: read
+  reason: Read the identity and product laws for a left action in form 1.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Ask for a nonempty set on which every point is reachable from any other.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Read the fixing condition at a specified point.
+- atom: top.gear.lifting
+  capability: apply
+  reason: Use the covering hypothesis and the chosen starting point in the lifting theorem.
+- atom: top.gear.winding
+  capability: apply
+  reason: Recognise the class of the n-turn film by injectivity of winding.
+- atom: top.gear.labels.proof
+  capability: apply
+  reason: Use the full list of labels above zero and recognise equality by divisibility of their difference.
+- atom: top.gear.follow.proof
+  capability: apply
+  reason: Evaluate the continuous lift of the n-turn film at both endpoints.
+- atom: top.gear.motion.proof
+  capability: apply
+  reason: Apply the rule that command n takes e(k) to e(k + n).
+- atom: grp.cosets.eg-residue-classes
+  capability: read
+  reason: Read a coset of a subgroup of integer multiples as a residue class.
+- atom: top.gear.unmarked.witness
+  capability: apply
+  reason: Exhibit two continuous motions with the same film.
+- atom: top.gear.returns.proof
+  capability: apply
+  reason: Read the return subgroup and all possible windings between prescribed readings.
+solves: top.gear.lap
+steps:
+- id: label
+  output: Identify every start.
+- id: lift
+  output: Follow a single label and test forgetting it.
+  after:
+  - label
+- id: wind
+  output: Pass to classes and check transitivity.
+  after:
+  - lift
+- id: read
+  output: Compute the stabiliser and the full ambiguity.
+  after:
+  - wind
+lean:
+  declaration: Arche.Gear.lapAnswer
+  path: lean/Arche/Lessons/Gear.lean
+  scope: Combine three, follow, cycle, twoStarts, fixedEnds, byWinding, commands, travel, stabiliser,
+    logbook and blur.

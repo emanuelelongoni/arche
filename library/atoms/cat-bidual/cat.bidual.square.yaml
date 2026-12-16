@@ -1,0 +1,22 @@
+id: cat.bidual.square
+kind: statement
+cluster: cat-bidual
+status: draft
+body: For every linear f ∶ V → W over K, E_W ∘ f = f** ∘ E_V as maps V → W**. There is no dimension
+  restriction.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: square
+references:
+- S.p305-308.arrows
+- S.p305-308.commutes
+requires:
+- atom: cat.bidual.linear
+  capability: read
+  reason: Read both evaluation arrows as linear maps.
+- atom: cat.bidual.pull
+  capability: read
+  reason: Read f**.
+- atom: cat.square.paths
+  capability: read
+  reason: Identify the two composites.

@@ -1,0 +1,49 @@
+id: cat.yoneda.adequate.witness
+kind: witness
+cluster: cat-yoneda
+status: draft
+body: The proposal always returns a tile colour by its two branches. With red on R and blue on B
+  take X = {red, blue}. Include X by j into Y = {red, blue, green}. The new painting misses green
+  so c_Y(j ∘ g) is blue. The old one covers X so j(c_X(g)) is red. These differ, violating the required
+  square.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: adequate.witness
+references:
+- arche.yoneda.failure
+requires:
+- atom: cat.yoneda.tiles
+  capability: apply
+  reason: Use the same painting and change on both paths.
+- atom: cat.yoneda.proposal
+  capability: apply
+  reason: Take the second branch after adding green and the first before adding it.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: Use inclusion and distinguish the two images.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Read j ∘ g at each tile.
+refutes: cat.yoneda.adequate
+object: cat.yoneda.tiles
+relations:
+- relation: contrasts-with
+  target: cat.yoneda.repairs
+  reason: A change of target can switch the selected tile in the proposal.
+steps:
+- id: range
+  output: Each branch returns a tile colour.
+- id: top
+  output: The new palette has an unused colour.
+- id: bottom
+  output: The old one is covered.
+- id: fail
+  output: Compare blue with red.
+  after:
+  - top
+  - bottom
+lean:
+  declaration: Arche.Yoneda.palette
+  path: lean/Arche/Lessons/Category/Yoneda.lean
+  scope: The rule selects a tile on every input. For Bool included into Option Bool the top is some
+    true, the bottom some false. Deny the universal change equation.

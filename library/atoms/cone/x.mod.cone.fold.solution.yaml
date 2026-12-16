@@ -1,0 +1,109 @@
+id: x.mod.cone.fold.solution
+kind: solution
+cluster: cone
+status: draft
+body: Renumbering doubles the old labels, giving 0,2,4. The square commutes by 2(3x) = 6x. Use the
+  minus sign to cancel. A plus gives 12 at 1. Recover x from the second coordinate and write any
+  middle cycle as u(z). Thus H⁻¹ = H⁰ = 0. The outputs 2(y+3z) hit every even integer at z = 0.
+  Reduction gives H¹ ≅ ℤ/2 with [1] nonzero, and all other terms vanish. Insert z as (0,z) and project
+  to y. This is exact with the two end identities. Projection gives −3x and insertion followed by
+  v gives 6z. Lift a kernel element to itself and y to (y,0). The first map keeps x = 0. The second
+  gives [2y] independently of the lift and representative since changes add multiples of six. The
+  image of [1] differs from [−2] by four, and [1] in the target is missed, ruling out quasi-isomorphism.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: fold.solution
+references:
+- arche.cone.cohomology
+requires:
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: x.mod.cone.fold
+  capability: read
+  reason: Keep both sign choices and the specified lift convention in view.
+- atom: mod.cone.grading
+  capability: apply
+  reason: Check both paths through the cochain square and keep the degrees increasing.
+- atom: mod.cone.shift
+  capability: apply
+  reason: Move the source left, placing the negated differential in the first component.
+- atom: mod.cone.arrows
+  capability: apply
+  reason: Form or evaluate both arrows with the shifted source first.
+- atom: mod.cone.square
+  capability: apply
+  reason: Insert the integer maps in their stated positions, with doubling on the right.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compute with the two components of the direct sum separately.
+- atom: mod.balance.homology
+  capability: apply
+  reason: Pass from cycles to classes by dividing out the incoming boundaries.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Use the difference test for class equality and the additive quotient map.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Choose integer representatives and test equality by divisibility at the stated modulus.
+- atom: mod.cone.connecting
+  capability: apply
+  reason: Apply the differential to a lift and read its class in the target row.
+- atom: mod.cone.quasi
+  capability: apply
+  reason: Test whether the induced maps on the kernel and on classes are bijective.
+- atom: mod.balance.exact
+  capability: apply
+  reason: Check exactness separately in degrees −1, 0 and 1.
+- atom: mod.cone.maps.proof
+  capability: apply
+  reason: Use both signed cone arrows and their zero composite.
+- atom: mod.tor.row.proof
+  capability: apply
+  reason: Use cancellation for ×3, the kernel of reduction and lifting residues in that exact integer
+    row.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: A zero kernel gives injectivity of the induced additive map.
+- atom: mod.balance.vanishing
+  capability: apply
+  reason: Use exactness to clear the middle group.
+- atom: mod.cone.positive.witness
+  capability: apply
+  reason: Evaluate the changed sign on one.
+- atom: mod.cone.parity.proof
+  capability: apply
+  reason: Compute all groups and locate the surviving mark.
+- atom: mod.cone.row.proof
+  capability: apply
+  reason: Check exactness and the shifted sign.
+- atom: mod.cone.chase.proof
+  capability: apply
+  reason: Recover the verticals with the specified lift convention and check independence of choices.
+- atom: mod.cone.detect.proof
+  capability: apply
+  reason: Check the sign on one and the missed class.
+solves: x.mod.cone.fold
+lean:
+  path: lean/Arche/Lessons/Cone.lean
+  declaration: Arche.Cone.marks
+  scope: Combined calculation of old labels, signed arrows and failure, kernel and quotient results,
+    exact row, connecting maps and failed quasi-isomorphism.
+steps:
+- id: paths
+  output: Compare the paths and the two signs.
+- id: classes
+  output: Compute the three groups.
+  after:
+  - paths
+- id: sequence
+  output: Insert and project.
+  after:
+  - classes
+- id: return
+  output: Read doubling and the missed class.
+  after:
+  - sequence

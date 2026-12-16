@@ -1,0 +1,31 @@
+id: ring.divisors.sentence.solution
+kind: solution
+cluster: zero-divisors
+status: draft
+body: “You can cancel a on the left exactly when it is not a left zero divisor.” Use the subtraction
+  and collision proof for Aluffi. Roman excludes zero, which nevertheless has a collision at 1 and
+  0 if 1 ≠ 0. The singleton has no witness and no collision. Keep Roman’s exclusion of divisors,
+  adding that a is nonzero or the ring is the singleton.
+source:
+  path: library/sources/R.p021-024.divisors.json
+  part: sentence.solution
+references:
+- arche.divisors.change
+requires:
+- atom: ring.divisors.left.proof
+  capability: apply
+  reason: Give both implications before switching authors.
+- atom: ring.divisors.silent.witness
+  capability: apply
+  reason: Refute the changed implication.
+- atom: ring.divisors.single.proof
+  capability: apply
+  reason: Treat the singleton explicitly.
+- atom: ring.divisors.repair.proof
+  capability: apply
+  reason: Justify both restored directions.
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroDivisors.lean
+  declaration: Arche.ZeroDivisors.romanTest
+  scope: The solution combines leftTest, nonzeroCase, singletonCase and the three repaired criteria.
+solves: ring.divisors.sentence

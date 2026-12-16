@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can one dial replace two switches? · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+  <!-- reading:style -->
+  <style>
+    table { border-collapse: collapse; width: min(100%, 24rem); margin: 1.6rem auto }
+    th, td { padding: .5rem; border-bottom: 1px solid var(--line); text-align: left }
+    td::before { content: ""; display: inline-block; margin-right: .4rem; width: .66rem;
+      height: .66rem; border: 1px solid var(--quiet); border-radius: 50% }
+    td.on::before { background: #f0ad2d; border-color: #75491a }
+    caption { font-weight: 600; color: var(--green); margin-bottom: .4rem }
+  </style>
+  <!-- /reading:style -->
+</head>
+<body>
+<header><strong>Archē</strong> Category theory</header>
+<main>
+  <!-- reading:dial -->
+  <div class="meta">Pairs and products <span>Draft</span></div>
+  <h1>Can one dial replace two switches?</h1>
+  <p class="lead">At the theatre you work two lamps, one on the left of the stage and one on the right.
+    Tonight someone has replaced the two switches with a dial. The script still says “right lamp only”.</p>
+  <table>
+    <caption>The four stops</caption>
+    <thead><tr><th>Dial</th><th>Left lamp</th><th>Right lamp</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">North</th><td>Off</td><td>Off</td></tr>
+      <tr><th scope="row">East</th><td>Off</td><td class="on">On</td></tr>
+      <tr><th scope="row">South</th><td class="on">On</td><td class="on">On</td></tr>
+      <tr><th scope="row">West</th><td class="on">On</td><td>Off</td></tr>
+    </tbody>
+  </table>
+  <p>Where will you turn the dial? The director wants to translate the whole script.
+    Is there a way to do that without making a single choice between equally good stops?</p>
+  <label for="prediction">Your prediction</label>
+  <textarea id="prediction" rows="2" autocomplete="off"></textarea>
+  <p class="note">Your notes stay on this page. Archē does not save or grade them.</p>
+  <details class="solution">
+    <summary>Check the dial</summary>
+    <div>
+      <p>First leave the left lamp off. North and East both do that. Now ask for the right lamp to be on.
+        <strong>East is the only stop left.</strong></p>
+      <p>Read down the two lamp columns together. Both off, right alone, both on, left alone.
+        Each possible cue appears, and each appears once.
+        Those are two separate promises. <em>Existence</em> means you can perform the cue.
+        <em>Uniqueness</em> means the cue settles where to turn.</p>
+      <p>Run a finger across any row from the stop to the two lamps and back. You return to your stop.
+        Start with the two lamps instead and you get back both readings.
+        The two switches and the dial store the same information in different forms.</p>
+      <a href="#prediction">Return to your prediction</a>
+    </div>
+  </details>
+
+  <section>
+    <div class="meta">Try a change</div>
+    <h2>Same dial, new wiring</h2>
+    <p>The dial still has four stops. There are still four possible requests.
+      Is that enough? Change just one wire. The right lamp now copies the left at every stop.
+      The left lamp still follows the table.</p>
+    <p>Use the table alone. For “right lamp only”, check the left reading first.
+      At which reading does the search go wrong? For “both off”, how many stops work?
+      Decide which promise is at stake each time. Finally, explain why counting stops cannot settle the matter.</p>
+    <label for="diagnosis">Your diagnosis</label>
+    <textarea id="diagnosis" rows="3" autocomplete="off"></textarea>
+    <details>
+      <summary>Hint 1 · One lamp at a time</summary>
+      <div><p>Cover the old right column. Which rows meet the left-hand request in each case?</p></div>
+    </details>
+    <details>
+      <summary>Hint 2 · Both lamps together</summary>
+      <div><p>Separate the two questions. Copy the remaining column.
+        Can you find even one row with different readings? Can you find two rows with both lamps off?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Check the wiring</summary>
+      <div>
+        <p><strong>Right only.</strong> Asking for the left lamp to be off still allows North and East.
+          The first failure comes at the right lamp. It must now be off wherever the left lamp is off.
+          No stop works. Existence fails.</p>
+        <p><strong>Both off.</strong> North and East both give two dark lamps.
+          Neither South nor West can do so because the left lamp is on. There are exactly two answers.
+          Uniqueness fails here, even though existence holds.</p>
+        <p><strong>What the count missed.</strong> The old correspondence between requests and stops
+          still counts four on each side. The two ways of reading a stop have changed as a pair.
+          We kept the first and lost the second. Restoring the original right column restores both promises,
+          as you can check row by row above.</p>
+        <a href="#diagnosis">Return to your diagnosis</a>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <div class="meta">From one cue to a whole script</div>
+    <h2>What should a translation do?</h2>
+    <p>Go back to the original wiring. We want to hand a colleague a rule that works for
+      any script they might bring. Give a name to each of the two ways of reading a setting.
+      Call them the <em>projections</em>.</p>
+    <fieldset>
+      <legend>How much notation would help?</legend>
+      <label><input type="radio" name="pace" value="learn" checked> Start with functions</label>
+      <label><input type="radio" name="pace" value="known"> I know composition</label>
+    </fieldset>
+    <div class="guided">
+      <p>Think of a script as a list of cues. Let S be its set of cue numbers.
+        A function assigns one output to each input. For instance, a assigns to each cue
+        its instruction for the left lamp. Write a(s) for the instruction at cue s.</p>
+      <p>An arrow records the permitted inputs and outputs.
+        If X is the set of possible left readings, we write a : S → X.
+        Similarly b : S → Y gives the right readings. In this example X and Y both mean {off, on}.</p>
+      <p>Now imagine a third column giving a dial setting at each cue.
+        Call this function u : S → P, where P is the set of stops.
+        Read the left lamp at that stop by applying p₁ : P → X.
+        The combined instruction takes s to p₁(u(s)). We write it as p₁ ∘ u,
+        reading from right to left. Two functions with the same source and target
+        agree if they give the same output at each input.</p>
+    </div>
+    <p class="short">Take sets S of cues, X and Y of readings and P of settings.
+      We write p₁ ∘ u for u followed by p₁.</p>
+    <svg viewBox="0 0 310 198" role="img" aria-label="From S via P to X and Y. The dashed arrow u must make both triangles commute.">
+      <text x="155" y="23">S</text>
+      <text x="155" y="176">P</text><text x="20" y="176">X</text><text x="290" y="176">Y</text>
+      <path d="M140 25L26 150m1 -13l-1 13l13 -2 M170 25L284 150m-1 -13l1 13l-13 -2"/>
+      <path d="M155 36V146" stroke-dasharray="5 6"/>
+      <path d="M149 135l6 11l6 -11 M136 169H39l11 -6m-11 6l11 6 M174 169H271l-11 -6m11 6l-11 6"/>
+      <text x="66" y="81">a</text><text x="244" y="81">b</text><text x="174" y="95">u</text>
+      <text x="91" y="153">p₁</text><text x="219" y="153">p₂</text>
+    </svg>
+    <p>Start at S. The direct instructions are a : S → X and b : S → Y.
+      The dashed arrow u : S → P is the translation we seek. Follow it by either projection,
+      p₁ : P → X or p₂ : P → Y. Each path must give the same answer as the direct instruction.
+      This is what it means for the two triangles to <em>commute</em>.</p>
+    <p class="lead">p₁ ∘ u = a &nbsp; and &nbsp; p₂ ∘ u = b.</p>
+    <p><strong>Try both encodings.</strong> For switches, set u(s) to the ordered pair (a(s), b(s)).
+      Reading its first and second entries gives a(s) and b(s).
+      Any solution must have those entries at each s, so it must be this function.</p>
+    <p>For the dial, look up a(s) and b(s) together in the table and enter the stop on that row.
+      This works at every cue because every combination occurs.
+      A rival translation must pick that very row because every combination occurs only once.
+      The two functions therefore agree at every cue. Nothing in either argument required S to be finite or ordered.</p>
+  </section>
+
+  <!-- /reading:dial -->
+  <section>
+    <div class="meta">A definition that remembers the job</div>
+    <h2>How little can we keep?</h2>
+    <p>Put the table aside. Keep the two equations. To compare two systems we will need to
+      follow arrows and recognise when the results agree. We can do that even in a setting
+      where nobody has told us how to look inside an object.</p>
+    <p>Such a setting is called a <em>category</em>. It has objects, arrows between objects
+      and a rule for composing arrows when the target of one is the source of the next.
+      Composition is associative, so parentheses around consecutive steps may move.
+      Each object P has an identity arrow id<sub>P</sub> from P to P.
+      Inserting it before or after a matching arrow leaves that arrow unchanged.
+      Sets with functions are the example to keep in mind.</p>
+    <p>In a category, fix objects X and Y.
+      A <strong>binary product</strong> of X and Y is an object P with projections p₁ : P → X and p₂ : P → Y
+      passing this test. For <em>every</em> object S and arrows a : S → X, b : S → Y,
+      there is an arrow u : S → P satisfying the two equations above, and any two such arrows are equal.
+      We call u the pairing of a and b and write it ⟨a, b⟩<sub>P</sub>.</p>
+    <details>
+      <summary>Revisit the new wiring with arrows</summary>
+      <div>
+        <p>Keep the original lookup as a way to count the four requests and the four stops.
+          Could the rewired dial still be a product? Use the set of switch settings as source S
+          and the two coordinates as a and b. A solution u would have to assign some stop to
+          (off, on). With the same reading copied twice, no such stop exists.
+          This one source disproves the product property for those projections.</p>
+        <a href="#diagnosis">Revisit your wiring notes</a>
+      </div>
+    </details>
+    <p>What happens with <em>no factors</em>? Remove both instructions and both projections.
+      Every arrow S → P satisfies the empty list of equations. The remaining demand is exactly
+      one arrow S → P for every S. This defines a <strong>terminal object</strong>.
+      Conversely, that single arrow meets every requirement on the empty list.
+      So an empty product is terminal. In sets, take a singleton. Send every input to its one member.
+      There is no other possible value at any input, hence no other function.
+      The word “empty” counts the instructions.</p>
+  </section>
+
+  <section>
+    <div class="meta">The comparison</div>
+    <h2>Could two translations work?</h2>
+    <p>Suppose P with p₁, p₂ and Q with q₁ : Q → X, q₂ : Q → Y
+      are products of the same X and Y. Find a reversible translation f : P → Q
+      that preserves both readings. That means q₁ ∘ f = p₁ and q₂ ∘ f = p₂.
+      Why must it be unique?</p>
+    <p>Here “reversible” means that some g : Q → P undoes f in both orders.
+      We call such an f an <em>isomorphism</em>.</p>
+    <label for="translation">Where could you get the arrow back?</label>
+    <textarea id="translation" rows="2" autocomplete="off"></textarea>
+    <details>
+      <summary>Hint 1 · Choose the source</summary>
+      <div><p>In the test for Q, what if S is P itself? Which two instructions are already available?</p></div>
+    </details>
+    <details>
+      <summary>Hint 2 · Check an easier translation</summary>
+      <div><p>How many ways can P translate to itself while preserving both readings? Can you name one?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Compare the two products</summary>
+      <div>
+        <p><strong>Idea.</strong> Use the product test once in each direction to make two arrows.
+          To see that one undoes the other, ask what a trip back to the starting point can possibly do.</p>
+        <h3>1. Stay at home</h3>
+        <p>For any product P, try the source P and the instructions p₁ and p₂.
+          The identity works because doing nothing before a projection leaves it unchanged.
+          By uniqueness any arrow P → P preserving both readings must be the identity.</p>
+        <h3>2. Travel each way</h3>
+        <p>Use Q as the receiving product. Feed it P as source and p₁, p₂ as instructions.
+          We get a unique f = ⟨p₁, p₂⟩<sub>Q</sub> : P → Q.
+          Then use P as the receiving product to get a unique g = ⟨q₁, q₂⟩<sub>P</sub> : Q → P.
+          For each index i, either 1 or 2, the promises are</p>
+        <p>qᵢ ∘ f = pᵢ &nbsp; and &nbsp; pᵢ ∘ g = qᵢ.</p>
+        <h3>3. Check both round trips</h3>
+        <p>Leaving P by f and returning by g, read the result through pᵢ.
+          Associate the last two steps first, then use the two promises in turn.</p>
+        <p>pᵢ ∘ (g ∘ f) = (pᵢ ∘ g) ∘ f<br>
+           = qᵢ ∘ f = pᵢ.</p>
+        <p>This works for <em>both</em> readings. Step 1 gives g ∘ f = id<sub>P</sub>.
+          Starting at Q instead gives</p>
+        <p>qᵢ ∘ (f ∘ g) = (qᵢ ∘ f) ∘ g<br>
+           = pᵢ ∘ g = qᵢ.</p>
+        <p>Step 1 at Q gives f ∘ g = id<sub>Q</sub>.</p>
+        <h3>4. Which uniqueness?</h3>
+        <p>The round trips make f an isomorphism. Step 2 already allowed only one
+          arrow P → Q with the two required readings. That rules out a second such isomorphism.
+          Both projection equations belong in the conclusion.</p>
+        <p><strong>Back at the theatre.</strong> Let P be the switch settings and Q the dial.
+          With a switch setting as input, f looks up its two readings in the table.
+          With a stop as input, g reads the two columns.
+          Here is why those rules are forced. Lookup has the two required readings,
+          so uniqueness into the dial identifies it with f. To check the reverse, start at a stop and
+          use the switch setting g gives you. Its two readings are</p>
+        <p>pᵢ ∘ g = (qᵢ ∘ f) ∘ g<br>
+          = qᵢ ∘ (f ∘ g) = qᵢ.</p>
+        <p>Reading the two columns directly gives those very coordinates.
+          Uniqueness into the switches therefore identifies that rule with g.</p>
+        <p class="note">For another pair of round trips, try
+          <a href="set-quotients.html#comparison" target="_blank" rel="noopener">the ticket piles</a>
+          in a new tab. Which way does the triangle point this time?
+          Close the tab to return here.</p>
+        <a href="#prediction">Back to the dial prediction</a>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <div class="meta">Practice · Smith 14.1</div>
+    <h2>Do the readings settle it?</h2>
+    <p>Two colleagues have sent you translations. You can compare their outputs through
+      each projection. Is that enough to know whether the translations agree?</p>
+    <p>In any category, let P with p₁, p₂ be a product of X and Y.
+      Let u, v : S → P be arrows with the same source. Suppose</p>
+    <p>p₁ ∘ u = p₁ ∘ v &nbsp; and &nbsp; p₂ ∘ u = p₂ ∘ v.</p>
+    <p>Prove u = v. You may use the definition of a product. The objects need have no elements you can inspect.</p>
+    <label for="argument">Your argument</label>
+    <textarea id="argument" rows="3" autocomplete="off"></textarea>
+    <details>
+      <summary>Hint 1 · Two arrows into P</summary>
+      <div><p>Which part of the product test can identify two answers to one request?</p></div>
+    </details>
+    <details>
+      <summary>Hint 2 · Two arrows out of S</summary>
+      <div><p>Form the request using u. Which hypothesis lets you replace u by v in its first part?
+        What do you need for its second part?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Solve the challenge</summary>
+      <div>
+        <p><strong>Idea.</strong> Look for a single request to which both arrows are answers.</p>
+        <p><strong>Set the request.</strong> Take a = p₁ ∘ u and b = p₂ ∘ u.
+          The arrow u gives those readings by construction.</p>
+        <p><strong>Check the rival.</strong> The first hypothesis gives p₁ ∘ v = a.
+          The second gives p₂ ∘ v = b. Thus v answers the same two instructions.</p>
+        <p><strong>Use uniqueness.</strong> The product test at S permits only one answer, so u = v.</p>
+        <p>If you tried to evaluate u and v at a cue, look for the place you needed an input.
+          Replacing that input by the source S lets the proof work with arrows alone.</p>
+        <a href="#argument">Return to your argument</a>
+      </div>
+    </details>
+  </section>
+
+  <details class="evidence">
+    <summary>Sources and evidence · includes answers</summary>
+    <div>
+      <p>Peter Smith, <cite>Introducing Category Theory</cite>, third edition 3.4a.
+        Sections 11.2–3 motivate the two readings, 12.1 gives the product test,
+        12.4 proves the comparison, 13.2 includes the empty case and 14.1–2 give
+        the challenge and its solution. The lamps, dial and wiring task are original to Archē.</p>
+      <ul>
+        <li><a target="_blank" rel="noopener" href="../atoms/cat-products/cat.products.table.yaml">Dial table</a> ·
+          <a target="_blank" rel="noopener" href="../atoms/cat-products/cat.products.wiring.solution.yaml">Wiring solution</a> ·
+          <a target="_blank" rel="noopener" href="../atoms/cat-products/cat.products.size-test.witness.yaml">Rewired witness</a></li>
+        <li><a target="_blank" rel="noopener" href="../atoms/cat-products/cat.products.binary.yaml">Product test</a> ·
+          <a target="_blank" rel="noopener" href="../atoms/cat-products/cat.products.empty-terminal.proof.yaml">Empty case</a></li>
+        <li><a target="_blank" rel="noopener" href="../atoms/cat-products/cat.products.comparison.proof-equations.yaml">Comparison proof</a> ·
+          <a target="_blank" rel="noopener" href="../atoms/cat-products/cat.products.theatre.yaml">Dial translation</a></li>
+        <li><a target="_blank" rel="noopener" href="../atoms/cat-products/cat.products.readings.solution.yaml">Smith challenge solution</a> ·
+          <a target="_blank" rel="noopener" href="../sources/S.p132-135.q01.json">Source map</a></li>
+      </ul>
+      <p>In the <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Category/PairCodes.lean">Lean source</a>,
+        read <code>u ≫ p</code> as p ∘ u. Look for <code>Arche.PairCodes.comparison</code>
+        and <code>theatre</code>. The <a target="_blank" rel="noopener" href="../evidence/pair-codes.md">evidence guide</a>
+        lists declarations, source locations and open work. All records are drafts.</p>
+    </div>
+  </details>
+
+  <section aria-labelledby="one-cue">
+    <h2 id="one-cue">Optional · One cue at a time</h2>
+    <p>Could you test the dial on scripts just one cue long and trust it with the whole show?</p>
+    <label for="cue-question">Your question about the dial</label>
+    <textarea id="cue-question" rows="2" autocomplete="off"></textarea>
+    <p class="note" id="point-preview">The next reading works through the test in sets, then asks what changes
+      for groups. Close the new tab to return to your notes here.</p>
+    <a href="product-test.html" target="_blank" rel="noopener"
+      aria-describedby="point-preview">Try a single point in a new tab</a>
+  </section>
+</main>
+</body>
+</html>

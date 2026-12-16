@@ -1,0 +1,21 @@
+id: fld.choices.embedding
+kind: definition
+cluster: root-choices
+status: draft
+body: An embedding is an injective unital field map. Given σ from K to L and an extension E of K,
+  an extension of σ to E is an embedding E → L agreeing with σ on every element of K.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: embedding
+references:
+- F.p061-064.extend
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Specify the smaller field and its inclusion into the source.
+- atom: ring.forced.map
+  capability: read
+  reason: Preserve addition, multiplication and 1.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Require distinct inputs to have distinct images.

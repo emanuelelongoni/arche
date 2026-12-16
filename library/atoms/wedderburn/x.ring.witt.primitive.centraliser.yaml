@@ -1,0 +1,18 @@
+id: x.ring.witt.primitive.centraliser
+cluster: wedderburn
+kind: problem
+status: draft
+body: |-
+  Show the ring centraliser of a is R and place a in the centre.
+source:
+  path: library/sources/A.xVII.5.16.json
+  part: centraliser
+references:
+- A.xVII.5.16
+- x.ring.witt.primitive
+requires:
+- atom: ring.witt.centraliser-division
+  capability: apply
+  reason: Use III.2.10 for the centraliser of one ring element.
+task:
+  context: x.ring.witt.primitive

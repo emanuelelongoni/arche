@@ -1,0 +1,38 @@
+id: x.grp.fixed.seats
+kind: problem
+cluster: fixed-points
+status: draft
+body: Count the moves, destinations of seat 1 and safe seats under all permutations fixing seat 3
+  of three, then under all permutations of the three. Does even group order guarantee a safe seat
+  in an odd row? What if both seats of a two-seat row may move?
+source:
+  path: library/study/fixed-points.html
+  first: 16
+  last: 50
+references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Read a move as a bijection of seats and compose rightmost first.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Require a point to be fixed by every element of the acting group.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Identify the seats reachable from the first one.
+task:
+  tools: List moves or use the factorial count. Include the identity.
+  hints:
+  - prompt: How many bad moves suffice to rule out one seat?
+    requires:
+    - atom: grp.actions.fixed-points
+      capability: read
+      reason: Require a point to be fixed by every element of the acting group.
+  - prompt: Try a swap involving that seat. How many permutations are there in all?
+    requires:
+    - atom: grp.permutations.cycle
+      capability: compute
+      reason: Exchange a specified pair while leaving other entries unchanged.
+    - atom: grp.permutations.order-of-sn
+      capability: apply
+      reason: Count the unrestricted permutations of a row using its factorial.

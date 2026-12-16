@@ -1,0 +1,38 @@
+id: x.lin.maps.coefficient.solution
+kind: solution
+cluster: linear-maps
+status: draft
+body: Choose a reading which kills all unwanted terms. Prescribe δᵢⱼ, equal to 1 for i = j and
+  0 otherwise. The extension formula gives a functional φ. For v with coordinates aᵢ it gives
+  φ(v) = ∑ aᵢδᵢⱼ over the support. If j occurs the jth term is aⱼ and all others vanish. Otherwise
+  every term vanishes and aⱼ is itself zero. This includes the empty sum. Any rival with those
+  readings agrees on the basis, hence everywhere.
+source:
+  path: library/sources/L.p145-148.dual.json
+  part: coefficient.solution
+references:
+- L.p145-148.evaluation
+- arche.lin.coefficient.answer
+solves: x.lin.maps.coefficient
+requires:
+- atom: lin.maps.existence
+  capability: apply
+  reason: Obtain the functional and its finite sum formula with the delta assignment.
+- atom: lin.maps.coordinates
+  capability: apply
+  reason: If the chosen index is absent, its coefficient is zero.
+- atom: lin.maps.agreement
+  capability: apply
+  reason: Check a rival map on the same basis.
+steps:
+- id: values
+  output: Prescribe the Kronecker delta and extend.
+- id: coefficient
+  output: Split on support membership and compare competitors.
+  after:
+  - values
+lean:
+  path: lean/Arche/Lessons/Linear/BasisExtension.lean
+  declaration: Arche.BasisExtension.coefficient
+  scope: All indices of a supplied basis, including infinite index types. Delta prescription,
+    evaluation everywhere and uniqueness.

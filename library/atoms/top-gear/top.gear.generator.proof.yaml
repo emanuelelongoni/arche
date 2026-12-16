@@ -1,0 +1,55 @@
+id: top.gear.generator.proof
+kind: proof
+cluster: top-gear
+status: draft
+body: Subtract one from each label modulo three. Command n in the new units has old value −n. To get
+  m choose −m, so −1 still generates. Divisibility by three is unchanged by negation. Three turns
+  fix every point by the same divisibility test. No integer n solves 3n = 1.
+source:
+  path: library/study/dial.html
+  first: 187
+  last: 192
+references: []
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: top.gear.log
+  capability: read
+  reason: Read the marked ring of teeth and count signed steps in the old orientation.
+- atom: grp.actions.action
+  capability: read
+  reason: Read the identity and product laws for a left action in form 1.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Read the fixing condition at a specified point.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Ask whether every winding is an integer multiple of the proposed generator.
+- atom: grp.cosets.eg-residue-classes
+  capability: apply
+  reason: Use the representative criterion for integer cosets and division with remainder at modulus
+    three.
+- atom: top.gear.motion.proof
+  capability: apply
+  reason: Apply the rule that command n takes e(k) to e(k + n).
+- atom: top.gear.returns.proof
+  capability: apply
+  reason: Use the fixing criterion at every mark, including for three old turns.
+proves: top.gear.generator
+steps:
+- id: subtract
+  output: The cycle reverses and −1 still generates.
+- id: test
+  output: Stabilisers remain 3ℤ.
+  after:
+  - subtract
+- id: triple
+  output: Three acts trivially and misses winding one.
+  after:
+  - test
+lean:
+  declaration: Arche.Gear.generatorTest
+  path: lean/Arche/Lessons/Gear.lean
+  scope: orientation checks the cycle, recovery of every m by choosing −m and impossibility of making
+    one turn from triples. reversed checks both fixing claims.

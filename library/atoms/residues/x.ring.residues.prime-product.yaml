@@ -1,0 +1,29 @@
+id: x.ring.residues.prime-product
+cluster: residues
+kind: problem
+status: draft
+body: 'Let B be a commutative ring with compatible maps to ℤ/pʳℤ for every prime p and every
+  positive exponent r.
+
+
+  1. Obtain a compatible family of ring maps B → ℤ/nℤ for all positive integers n using the
+  given prime power maps.
+
+  2. Deduce that ℤ̂ has the universal property of the product of the rings ℤₚ over all positive
+  primes. Recover the identification with End of ℚ/ℤ using VIII.1.20.'
+source:
+  path: library/sources/A.xVIII.1.21.json
+  part: intact
+references:
+- A.xVIII.1.21
+task:
+  parts:
+  - x.ring.residues.combine
+  - x.ring.residues.product
+requires:
+- atom: ring.residues.tower
+  capability: read
+  reason: Read the maps for each prime.
+- atom: ring.residues.all
+  capability: read
+  reason: Keep arbitrary positive moduli separate from powers of one prime.

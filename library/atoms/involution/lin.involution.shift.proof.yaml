@@ -1,0 +1,46 @@
+id: lin.involution.shift.proof
+kind: proof
+cluster: involution
+status: draft
+body: Doubling is zero. For J² = I, (J + I)² = J² + 2J + I = 0. For N² = 0, (I + N)² = I + 2N
+  + N² = I. Adding I twice restores either input. Thus J = I exactly for N = 0, separating order
+  two from the identity.
+source:
+  path: library/sources/L.x7.23.json
+  part: shift-proof
+references:
+- arche.involution.return-result
+requires:
+- atom: lin.maps.linear
+  capability: apply
+  reason: Distribute both squares and compose with I.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Drop doubled quantities even when the dimension is infinite.
+- atom: lin.involution.order
+  capability: apply
+  reason: Identify the operators of exact order two.
+proves: lin.involution.shift
+relations:
+- relation: illuminates
+  target: x.lin.swap.return.solution
+  reason: That particular numerator is the same translation at Frobenius.
+lean:
+  path: lean/Arche/Lessons/Involution.lean
+  declaration: Arche.Involution.translation
+  scope: Both squares and inverse laws on subtypes. shiftOrder separates the identity.
+steps:
+- id: square
+  output: Compute the square of J + I.
+- id: reverse
+  output: Compute the square of I + N.
+  after:
+  - square
+- id: undo
+  output: Use I + I = 0 in both orders.
+  after:
+  - reverse
+- id: distinguish
+  output: N is zero precisely at the identity.
+  after:
+  - undo

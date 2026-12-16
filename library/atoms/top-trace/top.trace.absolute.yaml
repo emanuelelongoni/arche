@@ -1,0 +1,17 @@
+id: top.trace.absolute
+kind: statement
+cluster: top-trace
+status: draft
+body: The function x ↦ |x| on ℝ is continuous. It equals x for x ≥ 0 and −x for x < 0.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: absolute
+references:
+- arche.trace.setup
+requires:
+- atom: top.family.line
+  capability: read
+  reason: Read continuity and the real order.
+annotations:
+  quoted:
+  - Use continuous_abs, abs_of_nonneg and abs_of_neg.

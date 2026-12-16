@@ -1,0 +1,30 @@
+id: x.lin.pivot.last
+kind: problem
+cluster: pivots
+status: draft
+body: For rational t take rows (0,2,1), (1,3,2), (2,8,5+t). Swap the first two and clear downwards.
+  Determine the determinant and when this is invertible. Try to make the last diagonal entry 1 by
+  scaling its row. Locate the failure at t = 0.
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: last
+references:
+- arche.pivot.last
+requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+- atom: lin.pivot.det
+  capability: read
+  reason: Interpret the determinant of a square matrix over the given field.
+- atom: lin.pivot.triangle
+  capability: read
+  reason: Read the diagonal product.
+- atom: lin.pivot.unit
+  capability: read
+  reason: Use the given criterion for invertibility.
+task:
+  allowed: May use the row rules, triangular determinant and determinant test for invertibility.
+  hints:
+  - lin.pivot.last-hint1
+  - lin.pivot.last-hint2

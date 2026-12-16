@@ -1,0 +1,21 @@
+id: top.windows.journeys
+kind: statement
+cluster: top-windows
+status: draft
+body: A connected, locally path connected space admits a path between each two points, even with
+  no nonemptiness convention.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: journeys
+references:
+- arche.windows.paths
+requires:
+- atom: top.windows.local-path
+  capability: read
+  reason: Read the local assumption.
+- atom: top.trace.connected
+  capability: read
+  reason: Read the global hypothesis as the absence of a separation.
+- atom: top.trace.paths
+  capability: read
+  reason: Require a path for every pair.

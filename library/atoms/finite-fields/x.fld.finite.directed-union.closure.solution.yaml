@@ -1,0 +1,24 @@
+id: x.fld.finite.directed-union.closure.solution
+cluster: finite-fields
+kind: solution
+status: draft
+solves: x.fld.finite.directed-union.closure
+body: |-
+  It takes n! dividing aₘ to include K(n!) in K(aₘ).
+  At n = 3, degree 8 exceeds 6 but 6 does not divide 8.
+  A later rescue need never come, as the missing cubic shows.
+source:
+  path: library/sources/F.x11.19.json
+  part: x.directed-union.closure.solution
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.inclusion
+    capability: apply
+    reason: "Translate divisibility of positive degrees into actual inclusion, or read the required divisibility back."
+  - atom: fld.finite.directed-exhaustion.witness
+    capability: explain
+    reason: "Rule out eventual exhaustion even though the degrees increase."
+lean:
+  path: lean/Arche/Lessons/FiniteTowers.lean
+  declaration: Arche.FiniteTowers.largerDegree
+  scope: "The failed comparison at 3! and 8. missingCubic rules out exhaustion by the entire family."

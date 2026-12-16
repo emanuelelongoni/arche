@@ -1,0 +1,17 @@
+id: order.transport.diamond
+kind: object
+cluster: order-transport
+status: draft
+body: Use the bits for membership of a and b in that order. The four subsets 00, 10, 01, 11 are
+  labelled 1, 3, 5, 15. Compare the bits coordinatewise and the labels by divisibility.
+source:
+  path: library/sources/L.xB.9.json
+  part: diamond
+references:
+- L.order.diamond
+- R.order.diamond
+- F.order.diamond
+requires:
+- atom: grp.order.product-order
+  capability: apply
+  reason: Compare the membership bits coordinate by coordinate with zero below one.

@@ -1,0 +1,28 @@
+id: x.fld.tower.proposal.solution
+kind: solution
+cluster: tower-basis
+status: draft
+body: |-
+  Measure each generated field using its non-rational generator
+  with rational square. Both degrees are two. Divisibility holds
+  but i cannot lie in the real field ℚ(√2). Reject the proposal.
+  To use the row argument one would have needed ℚ(i) ⊆ ℚ(√2).
+  This question prescribes the intermediate field.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: proposal.solution
+references:
+- arche.tower.proposal.answer
+requires:
+- atom: fld.tower.converse.witness
+  capability: apply
+  reason: Combine the two degree calculations with the non-real element.
+- atom: fld.tower.regroup
+  capability: read
+  reason: Locate the missing inclusion in the row argument.
+solves: x.fld.tower.proposal
+lean:
+  path: lean/Arche/Lessons/TowerBasis.lean
+  declaration: Arche.TowerBasis.proposal
+  scope: Same two-step witness, for these specific intermediate fields in ℂ. The missing inclusion
+    is exactly the conclusion refuted.

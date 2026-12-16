@@ -1,0 +1,24 @@
+id: x.top.tube.rail
+kind: problem
+cluster: top-tube
+status: draft
+body: On the real rail [0,1] allow a pair (x,t) exactly if x < 2/3 and −2 < t < 1, or x > 1/3 and
+  −1 < t < 2. Find an open dial interval about zero safe at every position. Is every setting safe
+  somewhere also safe everywhere? Generalise. For compact K in X, z in Z and open O containing K
+  × {z} find opens V and W containing K and z respectively with V × W ⊆ O. Include empty K and avoid
+  selecting rectangles simultaneously by point.
+source:
+  path: library/sources/B.p047-050.tube.json
+  part: rail
+references:
+- arche.tube.rail
+requires:
+- atom: top.family.line
+  capability: read
+  reason: Read strict inequalities and open intervals in the real example.
+- atom: top.family.compact
+  capability: read
+  reason: Read the finite subcover hypothesis.
+- atom: top.family.background
+  capability: read
+  reason: Read open rectangles in the ordinary product X × Z.

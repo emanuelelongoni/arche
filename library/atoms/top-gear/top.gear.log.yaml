@@ -1,0 +1,19 @@
+id: top.gear.log
+kind: object
+cluster: top-gear
+status: draft
+body: The command log acts on three teeth in circular order. Command n ∈ ℤ advances n steps, with
+  positive direction anticlockwise and negative steps backwards. Take tooth k to be e(k) = [k/3] and
+  mark e(j). A new operator may reverse the orientation.
+source:
+  path: library/study/dial.html
+  first: 139
+  last: 157
+references: []
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: grp.actions.action
+  capability: read
+  reason: Read the identity and product laws for a left action in form 1.

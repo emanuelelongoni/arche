@@ -1,0 +1,26 @@
+id: x.lin.swap.question.solution
+kind: solution
+cluster: swap-field
+status: draft
+body: Send the unit vectors to ω and ω². The fixed diagonal maps to {0,1}. The first axis supplies
+  a complement, while pulling a stable one back would contradict the swap obstruction. The minimal
+  polynomials divide the separable polynomial X⁴ − X.
+source:
+  path: library/study/swap-field.html
+references: []
+requires:
+- atom: lin.swap.basis.proof
+  capability: apply
+  reason: Construct Φ and verify both paths through the square.
+- atom: lin.swap.complement.proof
+  capability: apply
+  reason: Read off the two lines and exclude stability.
+- atom: lin.swap.separable.proof
+  capability: apply
+  reason: Test separability independently.
+solves: x.lin.swap.question
+lean:
+  path: lean/Arche/Lessons/SwapField.lean
+  declaration: Arche.SwapField.transport
+  scope: Assembled reading of the same three proofs. square and fieldLines identify the basis
+    and lines, transport handles both complements and separate supplies separability.

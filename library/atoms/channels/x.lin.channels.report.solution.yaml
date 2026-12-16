@@ -1,0 +1,51 @@
+id: x.lin.channels.report.solution
+kind: solution
+cluster: channels
+status: draft
+body: Read the increases, starting from d₀ = 0. They are 3, 2, 1, 1, then all zero since N⁴ = 0.
+  The drops are 1, 1, 0, 1 and then zero. The lengths must be 4, 2 and 1. Conversely those rows
+  vanish by tick four and their minima sum to 3, 5, 6, 7.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: report.solution
+references:
+- arche.channels.read
+solves: x.lin.channels.report
+requires:
+- atom: x.lin.channels.report
+  capability: read
+  reason: Take all four measurements and the fourth power bound.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.channels.rows
+  capability: apply
+  reason: Follow the shift independently within each row, filling zeros at the right.
+- atom: lin.channels.drops
+  capability: apply
+  reason: Find every positive size multiplicity, including the zero tail.
+- atom: lin.channels.count
+  capability: apply
+  reason: Compute tick zero and check the proposed rows against every reading.
+- atom: lin.channels.recorder
+  capability: read
+  reason: Read the explicit realisation of the proposed lengths.
+- atom: lin.channels.iterate
+  capability: apply
+  reason: Check the fourth power on those rows.
+steps:
+- id: tail
+  output: The fourth power kills every input thereafter.
+- id: recover
+  output: Take successive drops, including sizes above four.
+  after:
+  - tail
+- id: runningTotals
+  output: Check the concrete shift and sum its free slots.
+  after:
+  - recover
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.recover
+  scope: All positive sizes in every presentation with the four given readings and vanishing fourth
+    power. runningTotals verifies the displayed realisation.

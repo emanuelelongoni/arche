@@ -1,0 +1,43 @@
+id: x.top.loops.wedge.solution
+kind: solution
+cluster: top-loops
+status: draft
+body: Removing opposite antipodes leaves a cut track on each side. The two slides give the span ℤ ←
+  {e} → ℤ and pointed van Kampen yields the free product by the unrestricted pair test. Give the first
+  copy the identity score and the second zero. Each map is forced by its value on 1, so their extension
+  is unique. The lap classes are distinct since the scores 1 and 0 differ.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: wedge.solution
+references:
+- arche.loops.station
+requires:
+- atom: top.loops.tracks
+  capability: read
+  reason: Keep the axes, the removed antipodes and the station fixed.
+- atom: top.loops.tracks.maps
+  capability: apply
+  reason: Read the projections, overlap contraction and both maps.
+- atom: top.loops.free
+  capability: apply
+  reason: Use the conditional extension for this pair of scores.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Every integer n is n times 1. Its image is forced by preservation of integer powers.
+solves: x.top.loops.wedge
+steps:
+- id: pieces
+  output: The connected cover gives the trivial common group.
+- id: test
+  output: All pairs extend uniquely.
+  after:
+  - pieces
+- id: score
+  output: The two lap values force the restrictions and distinguish the laps.
+  after:
+  - test
+lean:
+  declaration: Arche.Loops.score
+  path: lean/Arche/Lessons/Loops.lean
+  scope: Assuming PointedVanKampen in universe zero, a unique homomorphism specified only on the two
+    laps and inequality of the two loop classes.

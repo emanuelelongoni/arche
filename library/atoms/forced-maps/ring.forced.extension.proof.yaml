@@ -1,0 +1,61 @@
+id: ring.forced.extension.proof
+kind: proof
+cluster: forced-maps
+status: draft
+body: Each b ≠ 0 gives b·(1/b) = 1, so f(b) has an inverse and cannot vanish. Conversely assume nonvanishing.
+  The equation b·(a/b) = a forces the proposed value f(a)/f(b). For equal names, applying f to ad =
+  cb and cross multiplying in F gives equal answers. Choose any name for each input. For a sum the output
+  is (f(a)f(d) + f(b)f(c))/(f(b)f(d)), for a product f(a)f(c)/(f(b)f(d)). These are the required sum
+  and product since bd ≠ 0 and both images survive. The rule on a/1 returns f(a), including 0 and 1.
+  Every competing map must take the forced value on every name.
+source:
+  path: library/sources/R.p109-112.maps.json
+  part: extension.proof
+references:
+- arche.forced.fractions.answer
+requires:
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Use the inverse equation, every name, the cross products and both operations.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Keep bd nonzero in the domain.
+- atom: ring.forced.map
+  capability: apply
+  reason: Move products, sums and the constants through the maps.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Evaluate H on embedded inputs.
+- atom: ring.witt.field
+  capability: apply
+  reason: Cancel the two nonzero denominator images in the target.
+proves: ring.forced.extension
+lean:
+  path: lean/Arche/Lessons/Rings/ForcedMaps.lean
+  declaration: Arche.ForcedMaps.extensionTest
+  scope: denominators proves necessity. nameFraction uses sameFraction. fractionLaws gives the map.
+    everyFraction uses forced and names.
+steps:
+- id: inverse
+  output: An extension forces nonvanishing.
+- id: forced
+  output: The relation with the denominator prescribes every possible value.
+- id: cross
+  output: Cross products give independence for surviving denominators.
+- id: define
+  output: Choose one fraction name for each element.
+  after:
+  - cross
+- id: laws
+  output: Check sums, products and all inputs over 1.
+  after:
+  - define
+- id: unique
+  output: Any other extension agrees on all names.
+  after:
+  - forced
+  - laws
+relations:
+- relation: illuminates
+  target: ring.forced.descent.proof
+  reason: Both maps are forced. Here the denominator relation replaces surjectivity of the projection.

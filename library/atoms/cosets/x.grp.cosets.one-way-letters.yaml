@@ -1,0 +1,17 @@
+id: x.grp.cosets.one-way-letters
+kind: problem
+cluster: cosets
+status: draft
+body: In the rational affine group fix the integer translations H. Do the tests on d(q) = 2q suffice
+  on ⟨d⟩? What happens on adjoining t₁(q) = q + 1 as a generator? For H ≤ G and symmetric T ⊆ G,
+  if every t passes, determine the conjugates under ⟨T⟩. What if ⟨T⟩ = G?
+source:
+  path: library/evidence/one-way.md
+references: []
+requires:
+- atom: grp.cosets.one-way-test
+  capability: read
+  reason: Interpret passing as containment of the entire image in H.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Use closure under inverses and minimality amongst subgroups containing the specified letters.

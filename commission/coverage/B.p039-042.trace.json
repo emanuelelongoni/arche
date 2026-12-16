@@ -1,0 +1,131 @@
+{
+  "guide": "library/evidence/sine-curve.md",
+  "imports": {
+    "top.trace.aim.proof": {
+      "revision": "70572bf3c2f7238ed118d3df6ddbba831c3e6d02",
+      "test": "tests/sine_curve.lean",
+      "result": "passed",
+      "declaration": "Arche.SineCurve.nearWall",
+      "sha256": "160e4e244085dbc93901878e56219d57ed70022e4b27521f0758cf4a7e7ee2c1",
+      "evidence": "library/evidence/sine-curve.md",
+      "scope": "Arbitrary positive cutoff. No upper bound imposed on a."
+    },
+    "top.trace.bounds.proof": {
+      "revision": "70572bf3c2f7238ed118d3df6ddbba831c3e6d02",
+      "test": "tests/sine_curve.lean",
+      "result": "passed",
+      "declaration": "Arche.SineCurve.inBox",
+      "sha256": "33da533570c237b50631520c9f9c8909545872b5b487a245d31c95655106df14",
+      "evidence": "library/evidence/sine-curve.md",
+      "scope": "Both pieces. Closedness of the rectangle is the quoted plane fact."
+    },
+    "top.trace.close.proof": {
+      "revision": "70572bf3c2f7238ed118d3df6ddbba831c3e6d02",
+      "test": "tests/sine_curve.lean",
+      "result": "passed",
+      "declaration": "Arche.SineCurve.closeTrace",
+      "sha256": "e763818f7cae35a317e1fc2d1790e14592bb0be6931e529797de716e7708e9b4",
+      "evidence": "library/evidence/sine-curve.md",
+      "scope": "Both inclusions. The positive branch uses a sequence, the reverse uses a metric neighbourhood at every scale."
+    },
+    "top.trace.compact.proof": {
+      "revision": "70572bf3c2f7238ed118d3df6ddbba831c3e6d02",
+      "test": "tests/sine_curve.lean",
+      "result": "passed",
+      "declaration": "Arche.SineCurve.curveCompact",
+      "sha256": "798618c8c3740053bf3c91523c39de2b33c45e19489c3763107d74fbac638346",
+      "evidence": "library/evidence/sine-curve.md",
+      "scope": "The closed rectangle and the closed cut of it are separate inputs."
+    },
+    "top.trace.descend.proof": {
+      "revision": "70572bf3c2f7238ed118d3df6ddbba831c3e6d02",
+      "test": "tests/sine_curve.lean",
+      "result": "passed",
+      "declaration": "Arche.SineCurve.sameReport",
+      "sha256": "f9ce671ba136f26ad96623e8e86f2fa6d0a6e2a9aec393049577da7e0e8e7b19",
+      "evidence": "library/evidence/sine-curve.md",
+      "scope": "No continuity assumption on c."
+    },
+    "top.trace.escape.proof": {
+      "revision": "70572bf3c2f7238ed118d3df6ddbba831c3e6d02",
+      "test": "tests/sine_curve.lean",
+      "result": "passed",
+      "declaration": "Arche.SineCurve.escapes",
+      "sha256": "cf985bc753edf761de352c65c9c3bd8656f20927d87f0bc7b73278d485b8ef03",
+      "evidence": "library/evidence/sine-curve.md",
+      "scope": "Noncompactness uses the positive graph with no cutoff."
+    },
+    "top.trace.extension.proof": {
+      "revision": "70572bf3c2f7238ed118d3df6ddbba831c3e6d02",
+      "test": "tests/sine_curve.lean",
+      "result": "passed",
+      "declaration": "Arche.SineCurve.printedConnected",
+      "sha256": "542dcc288280cb1fcbcd34c7f4a1a768dca781cc239408884bbd8310c276b44b",
+      "evidence": "library/evidence/sine-curve.md",
+      "scope": "The overlap theorem is quoted. The equality of the union with F is established by containment both ways."
+    },
+    "top.trace.forward.proof": {
+      "revision": "04ee05d55adb30673fbdbd9f2bc5c2d346cddf0b",
+      "test": "tests/sine_curve.lean",
+      "result": "passed",
+      "declaration": "Arche.SineCurve.byPaths",
+      "sha256": "5e2294dc37511b38d897321cda3aa910094f6331d0f749ba5278f0e8a875db9e",
+      "evidence": "library/evidence/sine-curve.md",
+      "scope": "Path existence quantified over every ordered pair. No nonempty hypothesis."
+    },
+    "top.trace.image.proof": {
+      "revision": "04ee05d55adb30673fbdbd9f2bc5c2d346cddf0b",
+      "test": "tests/sine_curve.lean",
+      "result": "passed",
+      "declaration": "Arche.SineCurve.imageTest",
+      "sha256": "c8a464af71a4e08058a4d5bc5e0b151839d81d179c238acb575bc08e697a1ffd",
+      "evidence": "library/evidence/sine-curve.md",
+      "scope": "Preconnectedness includes empty A. Use the same implication as the source contradiction in pairwise form."
+    },
+    "top.trace.included.proof": {
+      "revision": "70572bf3c2f7238ed118d3df6ddbba831c3e6d02",
+      "test": "tests/sine_curve.lean",
+      "result": "passed",
+      "declaration": "Arche.SineCurve.carry",
+      "sha256": "2c0057ad20e3ee452f8e4672943126030e01b5045e01ff0c1859a9c7257379e2",
+      "evidence": "library/evidence/sine-curve.md",
+      "scope": "Uses included for containment and JoinedIn.mono for the unchanged path."
+    },
+    "top.trace.last.proof": {
+      "revision": "04ee05d55adb30673fbdbd9f2bc5c2d346cddf0b",
+      "test": "tests/sine_curve.lean",
+      "result": "passed",
+      "declaration": "Arche.SineCurve.lastZero",
+      "sha256": "46579ebd0e66c2f43a8fa58a3a14d73d239afd1ae79e13c5ce07ffd7dcce542c",
+      "evidence": "library/evidence/sine-curve.md",
+      "scope": "The endpoint hypotheses involve only the horizontal coordinate. The ambient curve does not occur."
+    },
+    "top.trace.obstruction.proof": {
+      "revision": "70572bf3c2f7238ed118d3df6ddbba831c3e6d02",
+      "test": "tests/sine_curve.lean",
+      "result": "passed",
+      "declaration": "Arche.SineCurve.obstruction",
+      "sha256": "b79839ef2df5f123ee3ef8377f53f2ac8c1c3f3f979bd37a28c1282c61b6e4a6",
+      "evidence": "library/evidence/sine-curve.md",
+      "scope": "For F without cutoff. Each visit uses its own intermediate time, with no order assumption on those times."
+    },
+    "top.trace.printed.proof": {
+      "revision": "70572bf3c2f7238ed118d3df6ddbba831c3e6d02",
+      "test": "tests/sine_curve.lean",
+      "result": "passed",
+      "declaration": "Arche.SineCurve.printed",
+      "sha256": "73b4c472e55e8c8cca4813780857a9fbfc322b1c77b0d61b7f15f7e083f1b349",
+      "evidence": "library/evidence/sine-curve.md",
+      "scope": "First two conjuncts only. The additional compactness comparison is proved separately by escapes."
+    },
+    "top.trace.whole.proof": {
+      "revision": "70572bf3c2f7238ed118d3df6ddbba831c3e6d02",
+      "test": "tests/sine_curve.lean",
+      "result": "passed",
+      "declaration": "Arche.SineCurve.curveConnected",
+      "sha256": "ae7247ab132fe745d0bad608c2f0a3563fd89902ae80f5a9b4fec81e859bccba",
+      "evidence": "library/evidence/sine-curve.md",
+      "scope": "IsConnected includes the displayed endpoint. Uses imageTest then both open intersections explicitly."
+    }
+  }
+}

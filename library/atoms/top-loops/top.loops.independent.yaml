@@ -1,0 +1,21 @@
+id: top.loops.independent
+kind: refuted-claim
+cluster: top-loops
+status: draft
+body: The cylinder pushout in winding coordinates supports the pair of scores identity below and zero
+  above.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: independent
+references:
+- arche.loops.silo
+requires:
+- atom: top.loops.drum
+  capability: read
+  reason: Keep the same height bounds, orientation and station for all four spaces.
+- atom: top.loops.span
+  capability: read
+  reason: Check equality of the two composites and uniqueness of a factor.
+- atom: top.loops.winding
+  capability: read
+  reason: Distinguish a turn from the identity class.

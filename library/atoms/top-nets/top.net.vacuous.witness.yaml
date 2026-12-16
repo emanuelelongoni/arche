@@ -1,0 +1,23 @@
+id: top.net.vacuous.witness
+kind: witness
+cluster: top-nets
+status: draft
+body: Use the empty function from an empty preorder. Every comparison law and the two-stage
+  condition hold vacuously. There is no stage at which to start a tail even for X.
+source:
+  path: library/sources/B.x3.5.json
+  part: vacuous.witness
+references:
+- arche.net.law
+requires:
+- atom: top.net.stages
+  capability: apply
+  reason: Test the pair condition on the empty domain.
+- atom: top.net.record
+  capability: apply
+  reason: A witness for X would supply an index.
+refutes: top.net.vacuous
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.emptyIndex
+  scope: Every function from any empty preorder, including the pair condition.

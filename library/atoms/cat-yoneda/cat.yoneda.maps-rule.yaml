@@ -1,0 +1,25 @@
+id: cat.yoneda.maps-rule
+kind: construction
+cluster: cat-yoneda
+status: draft
+body: Fix A in a locally small C and a covariant F ∶ C → Set. For a natural α ∶ H_A ⇒ F put E(α)
+  = α_A(id_A). For e in F(A) propose the family T(e)_X(g) = F(g)(e) on g ∶ A → X.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: maps-rule
+references:
+- S.p369-372.general
+- S.p369-372.candidate
+requires:
+- atom: cat.yoneda.hom
+  capability: read
+  reason: Read the input sets and variance.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: Read the components of α.
+- atom: cat.forget.functor
+  capability: read
+  reason: Apply F(g) in its forward direction.
+- atom: cat.products.arrows
+  capability: read
+  reason: Use the identity at A.

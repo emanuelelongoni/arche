@@ -1,0 +1,38 @@
+id: fld.finite.count-detour
+kind: explanation
+cluster: finite-fields
+status: draft
+body: Use the fixed point description of K(d). For positive d and n, the tower law makes d divide n
+  whenever K(d) lies in K(n). Conversely, repeat blocks of d applications of the pth power map. If
+  d divides n, the elements of K(d) return after n applications, hence lie in K(n).
+source:
+  path: library/sources/F.x11.1.json
+  part: count-detour
+references:
+- arche.finite.count
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Read 𝔽ₚ as residues modulo the positive prime p.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Measure a subfield by its dimension over the indicated base.
+- atom: fld.finite.context
+  capability: read
+  reason: Work with the positive stages K(d) in one fixed algebraic closure, taking q = p.
+- atom: fld.finite.fixed-field
+  capability: apply
+  reason: Identify the image of a field of order pᵈ with the unique K(d) of that order.
+- atom: fld.tower.degree
+  capability: apply
+  reason: Read the smaller degree as a divisor of the ambient degree.
+- atom: fld.finite.inclusion.proof
+  capability: apply
+  reason: Use the tower and repeated blocks for both directions of the optional test.
+lean:
+  path: lean/Arche/Lessons/FiniteTowers.lean
+  declaration: Arche.FiniteTowers.inclusionTest
+  scope: Both directions in the fixed closure, specialised here to the prime base.

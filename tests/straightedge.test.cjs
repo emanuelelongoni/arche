@@ -1,0 +1,136 @@
+const assert = require('node:assert/strict')
+const { test } = require('node:test')
+const { pathToFileURL } = require('node:url')
+const { chromium } = require('playwright')
+
+async function open(t, anchor, javaScriptEnabled) {
+  const browser = await chromium.launch()
+  t.after(() => browser.close())
+  const context = await browser.newContext({ javaScriptEnabled, offline: true,
+    viewport: { width: 320, height: 680 } })
+  context.setDefaultTimeout(2500)
+  context.on('request', request => assert.equal(new URL(request.url()).protocol, 'file:'))
+  const page = await context.newPage()
+  await page.goto(pathToFileURL('library/study/straightedge.html').href + anchor)
+  return page
+}
+const read = page => page.getByRole('main').innerText()
+const reveal = (page, name) => page.getByText(name).press('Enter')
+const follow = (page, name) => page.getByRole('link', { name }).press('Enter')
+const fits = async page => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+
+test('read all three parts of VII.3.5 before asking how to eliminate a coordinate', async t => {
+  const page = await open(t, '#ink', false)
+  assert.match(await read(page), /3\.5.*subfield.*line.*circle.*nonparallel/is)
+  await page.getByRole('textbox').fill('What if the two points coincide?')
+  assert.doesNotMatch(await read(page), /af − be|√2|∛2/)
+  await reveal(page, /^Ink hint 1/)
+  assert.doesNotMatch(await read(page), /af − be/)
+  await reveal(page, /^Ink hint 2/)
+  await reveal(page, /^Compare the three/)
+  assert.match(await read(page), /distinct.*zero radius.*af − be.*y =/is)
+  await fits(page)
+})
+async function detour(page, name, url, expected) {
+  const box = page.getByRole('textbox')
+  const note = await box.inputValue()
+  const origin = page.url()
+  const link = page.getByRole('link', {name})
+  assert.equal(await link.getAttribute('target'), '_blank')
+  assert.match(await link.getAttribute('rel'), /noopener/)
+  const [next] = await Promise.all([page.waitForEvent('popup'), link.press('Enter')])
+  await next.waitForLoadState()
+  assert.match(next.url(), url)
+  assert.match(await next.locator('body').innerText(), expected)
+  await next.close()
+  assert.equal(await box.inputValue(), note)
+  assert.equal(page.url(), origin)
+}
+
+for (const scripted of [true,false]) {
+  test('try the orders before seeing a degree, detour and resume, scripts ' + scripted, async t => {
+    const page = await open(t, scripted ? '#double' : '', scripted)
+    assert.match(await read(page), /unit.*area.*volume.*straightedge.*circle/is)
+    assert.doesNotMatch(await read(page), /∛2|√2|quadratic|power of two/i)
+    await page.getByRole('textbox').fill('Can the choice of intersection matter?')
+    await reveal(page, /^Orders hint 1/)
+    assert.doesNotMatch(await read(page), /quadratic|power of two/i)
+    await reveal(page, /^Orders hint 2/)
+    assert.doesNotMatch(await read(page), /impossible|∛2|2ⁿ/)
+    await detour(page, /relay/, /tower-basis\.html#relay$/, /field/i)
+    await reveal(page, /^Compare the two orders/)
+    assert.match(await read(page), /√2.*y = mx.*1 \+ m².*circle.*2ⁿ.*∛2.*degree three/is)
+    await detour(page, /cubic calculation/, /root-choices\.html#cube$/, /X³ − 2/)
+    await detour(page, /radical problem/, /cube-routes\.html#missing$/, /normal closure/i)
+    await detour(page, /Orders certificate/, /Straightedge\.lean$/, /theorem twoOrders/)
+    await fits(page)
+    await follow(page, /^2 · Ink/)
+    assert.doesNotMatch(await read(page), /∛2|√2/)
+    await follow(page, /^1 · Two orders/)
+    assert.match(await page.getByRole('textbox').inputValue(), /intersection/)
+  })
+}
+for (const scripted of [true,false]) {
+  test('enter by the tower and recover the permitted strokes, scripts ' + scripted, async t => {
+    const page = await open(t,'#build',scripted)
+    assert.match(await read(page), /ℚ.*degree two.*subtraction.*division.*square root/s)
+    const work = page.getByRole('textbox')
+    await work.fill('How do I get a vertical?')
+    await reveal(page, /^Workshop hint 1/)
+    assert.doesNotMatch(await read(page), /u − u\/s/)
+    await reveal(page, /^Workshop hint 2/)
+    assert.doesNotMatch(await read(page), /∛2|discriminant/)
+    await reveal(page, /^Build the instructions/)
+    assert.match(await read(page), /bisect.*u − u\/s.*1 − r.*minimal polynomial.*2x \+ b/s)
+    await fits(page)
+    await detour(page, /Workshop certificate/, /Straightedge\.lean$/, /theorem workshop/)
+    await follow(page, /back to the two orders/i)
+    assert.doesNotMatch(await read(page), /∛2/)
+  })
+  test('enter VII.3.5 by itself and open the proof by keyboard, scripts ' + scripted, async t => {
+    const page = await open(t,'#ink',scripted)
+    await page.getByRole('textbox').fill('Can I use a different normal?')
+    await reveal(page, /^Compare the three/)
+    await detour(page,/Ink certificate/,/Straightedge\.lean$/, /theorem ink/)
+    await fits(page)
+  })
+}
+for (const scripted of [true,false]) {
+  test('test sufficiency on an actual quartic before going back to the cube, scripts ' + scripted, async t => {
+    const page = await open(t,'#return',scripted)
+    assert.match(await read(page), /power of two.*X⁴ − 2X − 2.*1 and 2/s)
+    assert.doesNotMatch(await read(page), /Eisenstein|b³|∛2|resolvent/)
+    const box = page.getByRole('textbox')
+    await box.fill('Where does the new number first appear?')
+    await reveal(page, /^New hint 1/)
+    await reveal(page, /^New hint 2/)
+    assert.doesNotMatch(await read(page), /Y³|8b²/)
+    await reveal(page, /^Check the new order/)
+    assert.match(await read(page), /Eisenstein.*degree four.*b³.*Y³ \+ 8Y − 4.*integer.*degree three.*∛2/s)
+    await fits(page)
+    await detour(page, /New order certificate/, /Straightedge\.lean$/, /theorem counterexample/)
+    await follow(page, /return to the box/i)
+    assert.equal(await page.getByRole('textbox').inputValue(), '')
+    await follow(page, /4 · A new order/)
+    assert.match(await box.inputValue(), /first appear/)
+  })
+}
+
+test('combine two drawing requests by containment of the endpoint fields', async t => {
+  const page = await open(t,'#double',false)
+  await reveal(page, /^Compare the two orders/)
+  const solution = await read(page)
+  assert.match(solution, /ready.*F.*E.*F ⊆ E.*x ∈ E/s)
+  assert.doesNotMatch(solution, /tower can be prolonged/i)
+})
+
+test('allow coincident compass inputs and recover the cube problem on direct entry', async t => {
+  const page = await open(t,'#build',false)
+  for (const question of [/3 · The workshop/, /1 · Two orders/, /4 · A new order/]) {
+    await follow(page, question)
+    assert.match(await read(page), /radius zero.*existing mark/is)
+  }
+  await reveal(page, /^Check the new order/)
+  assert.match(await read(page), /Eisenstein.*positive degree.*cube of volume two.*∛2/is)
+  await fits(page)
+})

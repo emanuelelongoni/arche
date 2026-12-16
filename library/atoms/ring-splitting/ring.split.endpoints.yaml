@@ -1,0 +1,15 @@
+id: ring.split.endpoints
+kind: statement
+cluster: ring-splitting
+status: draft
+body: For (e,1 − e) the ideals are ({0},R) at e = 0 and (R,{0}) at e = 1. If 1 = 0 then every element
+  is zero and every Rr is the zero ideal.
+source:
+  path: library/sources/R.x2.25.json
+  part: endpoints
+references:
+- arche.split.edge
+requires:
+- atom: ring.split.notation
+  capability: read
+  reason: Read the left multiples and the complement.

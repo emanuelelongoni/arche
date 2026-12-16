@@ -1,0 +1,26 @@
+id: lin.turn.clock
+kind: object
+cluster: quarter-turn
+status: draft
+body: J has rows (0, 1), (−1, 0). Read columns as pairs. The tick rule is (x, y) ↦ (y, −x) over
+  ℝ or ℂ.
+source:
+  path: library/sources/L.p175-178.turn.json
+  part: clock
+references:
+- L.p175-178.turn
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Scale and add pairs entry by entry.
+relations:
+- relation: illuminates
+  target: grp.linear.eg-quarter-turn-as-three-transvections
+  reason: That product is written with these same signs. Its factorisation is unnecessary here.
+- relation: contrasts-with
+  target: grp.foundations.eg-quarter-turn-and-shear
+  reason: The rotation in that order calculation has opposite off-diagonal signs.
+lean:
+  path: lean/Arche/Lessons/Linear/QuarterTurn.lean
+  declaration: Arche.QuarterTurn.tick
+  scope: Matrix action on every two-entry column over a field.

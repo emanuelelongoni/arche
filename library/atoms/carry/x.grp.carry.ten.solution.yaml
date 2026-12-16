@@ -1,0 +1,60 @@
+id: x.grp.carry.ten.solution
+kind: solution
+cluster: carry
+status: draft
+body: For s, 3 + 3 = 6 = i(3). A zero input contributes no error for any choice. At (1,1) the new sum
+  is 6 + 4b = i(3 + 2b). Its labels are 3,0,2,4,1 in order. By cancellation and injectivity only b =
+  1 gives a homomorphic section, with t(1) = 5 and 5 + 5 = 0. So the extension splits despite the original
+  error.
+source:
+  path: library/study/carry.html
+  first: 89
+  last: 92
+references: []
+requires:
+- atom: grp.carry.wheel
+  capability: read
+  reason: Use parity on C₁₀ and measure one hidden unit as two clicks.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read exactness as injectivity, equality of image and kernel, and surjectivity.
+- atom: grp.extensions.section
+  capability: read
+  reason: Interpret πs = id and normalisation at the identity.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: Test existence of a homomorphic section across all choices.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read a homomorphism as preserving sums and the kernel as the preimage of zero.
+- atom: grp.carry.entry
+  capability: read
+  reason: Measure the difference by its unique kernel label on the left.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Cancel the destination lift before applying injectivity to identify every successful adjustment.
+solves: x.grp.carry.ten
+steps:
+- id: initial
+  output: Measure 6 in double steps.
+- id: twoPresses
+  output: Count the adjustment twice.
+  after:
+  - initial
+  technique: tech.choose-a-section-and-measure-its-failure
+- id: labels
+  output: Read all five entries.
+  after:
+  - twoPresses
+- id: working
+  output: Check all sums and isolate the successful adjustment.
+  after:
+  - labels
+lean:
+  declaration: Arche.Carry.repair
+  path: lean/Arche/Lessons/Carry.lean
+  scope: initial, twoPresses, labels and working treat all adjustments and both directions, including
+    the exhibited splitting.

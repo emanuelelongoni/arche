@@ -1,0 +1,18 @@
+id: top.sep.example
+kind: object
+cluster: top-separation
+status: draft
+body: Take X = {0, 1} with opens ∅, {1}, X.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: example
+references:
+- arche.sep.alarms
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: Read the three listed opens.
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.readings
+  scope: The Bool topology oneWay has precisely these opens under false = 0 and true = 1.

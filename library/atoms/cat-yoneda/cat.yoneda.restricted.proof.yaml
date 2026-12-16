@@ -1,0 +1,42 @@
+id: cat.yoneda.restricted.proof
+kind: proof
+cluster: cat-yoneda
+status: draft
+body: Specialise the covariant core bijection at F = H_B. Then F(A) = C(B, A). The identity square
+  reconstructs α_X(g) as H_B(g)(α_A(id_A)) = g ∘ α_A(id_A). Conversely each f gives the natural
+  family by prepending it. Evaluating a proposed formula at id_A recovers f, so no other arrow works.
+source:
+  path: library/sources/S.p357-360.pre.json
+  part: restricted.proof
+references:
+- arche.yoneda.specialise
+requires:
+- atom: cat.yoneda.core
+  capability: apply
+  reason: Read and rebuild α with F = H_B.
+- atom: cat.yoneda.hom
+  capability: apply
+  reason: Evaluate H_B(g) by postcomposition.
+- atom: cat.yoneda.prepend
+  capability: apply
+  reason: Every f supplies a family and id_A reads it back.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Substitute id_A and keep B as source.
+proves: cat.yoneda.restricted
+steps:
+- id: specialise
+  output: Read the answer as B → A.
+- id: generate
+  output: Act on this arrow by postcomposition.
+  after:
+  - specialise
+- id: distinguish
+  output: The identity reads back any generator.
+  after:
+  - generate
+lean:
+  declaration: Arche.Yoneda.restricted
+  path: lean/Arche/Lessons/Category/Yoneda.lean
+  scope: Use core and chase at H B to recover f and evaluate the proposed formula at the identity
+    for uniqueness. pre checks generation for every f.

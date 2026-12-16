@@ -1,0 +1,41 @@
+id: x.mod.present.walk
+kind: problem
+cluster: presentation
+status: draft
+body: On the integer grid take strides (2,2) and (4,10), forwards or backwards. Can you reach (8,14)
+  and (8,12) from zero? Give a colour rule with two points alike exactly when joined by a walk.
+  Count the colours. Reduce the matrix A with those columns by reversible integer column and row
+  operations. Give both new bases, justify the changes, identify the cokernel in both coordinate
+  systems, check the abelian invariant factors and settle the two walks.
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: walk
+references:
+- arche.present.walk
+requires:
+- atom: mod.present.bases
+  capability: read
+  reason: Read signed counts, columns and changes on both sides.
+- atom: mod.present.cokernel
+  capability: read
+  reason: Translate reachability to equality of classes.
+- atom: grp.factors.integers
+  capability: read
+  reason: Interpret moves backwards.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Interpret labels by remainders.
+- atom: grp.abelian.invariant-factors
+  capability: read
+  reason: Use only the divisor chain convention in part 2.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: Read the permitted result about labelling classes by the image.
+- atom: grp.factors.linear
+  capability: read
+  reason: Use the integer linearity of the additive identification in the quoted result.
+task:
+  allowed: Signed integer arithmetic and residues. May quote the first isomorphism theorem.
+  hints:
+  - mod.present.walk-hint1
+  - mod.present.walk-hint2

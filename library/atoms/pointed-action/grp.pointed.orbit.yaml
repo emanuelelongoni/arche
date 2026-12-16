@@ -1,0 +1,28 @@
+id: grp.pointed.orbit
+kind: statement
+cluster: pointed-action
+status: draft
+body: For a left action of G on X and x ∈ X set H = Stab(x). The rule gH ↦ g·x is a pointed isomorphism from
+  (G/H,H) onto (G·x,x).
+source:
+  path: library/study/pointed-action.html
+  first: 97
+  last: 123
+references: []
+requires:
+- atom: grp.pointed.pointing
+  capability: read
+  reason: Read the mark condition at H.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Identify the target and its action.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: Form left cosets of the stabiliser.
+- atom: grp.actions.left-coset-action-transitive
+  capability: read
+  reason: Use just the left action on the cosets.
+relations:
+- relation: illuminates
+  target: grp.actions.transitive-is-coset-action
+  reason: The specified mark on the coset and its image make the classification question pointed.

@@ -1,0 +1,58 @@
+id: cat.products.crossed.proof
+kind: proof
+cluster: cat-products
+status: draft
+body: |-
+  **Idea.** Label the wires by destination. The receiving product supplies
+  each arrow before we know that either is invertible.
+
+  **Build.** For products (P, p₁, p₂) over X, Y and (Q, q₁, q₂) over Y, X,
+  take f = ⟨p₂, p₁⟩_Q from P to Q. Its triangles give q₁ ∘ f = p₂
+  and q₂ ∘ f = p₁. Take g = ⟨q₂, q₁⟩_P from Q to P.
+  Now p₁ ∘ g = q₂ and p₂ ∘ g = q₁.
+
+  **Paste at Q.** Draw X on the left at every level of P → Q → P.
+  Thus the middle left edge is q₂. By associativity and the triangles,
+  p₁ ∘ (g ∘ f) = (p₁ ∘ g) ∘ f = q₂ ∘ f = p₁ and
+  p₂ ∘ (g ∘ f) = (p₂ ∘ g) ∘ f = q₁ ∘ f = p₂.
+  The identity on P also gives these readings, so uniqueness into P
+  gives g ∘ f = id_P.
+
+  **Paste at P.** With Q → P → Q begin at Y.
+  q₁ ∘ (f ∘ g) = (q₁ ∘ f) ∘ g = p₂ ∘ g = q₁ and
+  q₂ ∘ (f ∘ g) = (q₂ ∘ f) ∘ g = p₁ ∘ g = q₂.
+  Uniqueness into Q identifies f ∘ g with id_Q. Thus f has inverse g.
+source:
+  path: library/sources/S.p132-135.q02.json
+  part: triangles
+references: [S.p132-135.q02.answer]
+requires:
+- atom: cat.products.binary
+  capability: apply
+  reason: Obtain each arrow from its receiving cone and compare the two self-maps with identities by uniqueness.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Reassociate all four paths. Identity laws give the rival readings and both composites are required for an inverse.
+proves: cat.products.crossed
+steps:
+- id: forward
+  output: Pair the reversed p projections into Q.
+- id: back
+  output: Pair the reversed q projections into P.
+- id: homeP
+  after: [forward, back]
+  output: Shorten the path to X using q₂ and the path to Y using q₁, then apply uniqueness at P.
+- id: homeQ
+  after: [forward, back]
+  output: Shorten the path to Y using p₂ and the path to X using p₁, then apply uniqueness at Q.
+- id: inverse
+  after: [homeP, homeQ]
+  output: The two arrows are inverse and carry the four required readings.
+relations:
+- relation: same-idea-as
+  target: cat.products.readings.solution
+  reason: At both ends compare two answers to one request with the identity as rival.
+lean:
+  declaration: Arche.ProductSwap.triangles
+  path: lean/Arche/Lessons/Category/ProductSwap.lean
+  scope: Any two chosen binary products in opposite orders, all four triangles and both inverse equations. The self-map comparisons use PairCodes.stay.

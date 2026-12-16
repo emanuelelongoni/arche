@@ -1,0 +1,41 @@
+id: top.infinity.separate.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: Two old points keep their disjoint open sets. For a mixed pair take a compact neighbourhood
+  K of the old point and an open about it inside K. Use the open complement of K at ∞. The same
+  two sets work in reverse order.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: separate.proof
+references:
+- arche.infinity.construction
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.family.compact
+  capability: apply
+  reason: Use the disjoint-open test and find an open about x inside a compact K.
+- atom: top.infinity.copy.proof
+  capability: apply
+  reason: Keep the old opens and preserve disjointness by injectivity.
+- atom: top.infinity.around.proof
+  capability: apply
+  reason: Use the open complement of K at ∞.
+proves: top.infinity.separate
+steps:
+- id: old
+  output: Keep the old separators.
+- id: mixed
+  output: Choose K and its inner open.
+  after:
+  - old
+- id: complement
+  output: Pair that open with the complement of K.
+  after:
+  - mixed
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.separate
+  scope: The pair helper handles both orientations. Old pairs use the original Hausdorff hypothesis.

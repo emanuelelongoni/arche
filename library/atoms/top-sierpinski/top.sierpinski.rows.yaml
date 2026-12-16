@@ -1,0 +1,21 @@
+id: top.sierpinski.rows
+kind: definition
+cluster: top-sierpinski
+status: draft
+body: A row on a space X is a function to the key S = {0, 1} with opens ∅, {1}, S. Write Top(X,
+  S) for the set of continuous rows. The sites in the columns are the actual points of X.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: rows
+references:
+- B.p001-004.opens
+- B.p005-008.inverse-images
+- B.p005-008.top
+- B.p009-012.relationships
+requires:
+- atom: top.sep.example
+  capability: read
+  reason: Use the same two readings and three opens.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read continuity as the inverse-image condition.

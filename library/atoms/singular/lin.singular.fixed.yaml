@@ -1,0 +1,27 @@
+id: lin.singular.fixed
+kind: refuted-claim
+cluster: singular
+status: draft
+body: Given A and its ordered diagonal 25,0, any two SVDs have the same second input columns and
+  the same second output columns.
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: fixed
+references:
+- arche.singular.bases
+requires:
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: read
+  reason: Read real pairs and triples, dot products and unit vectors.
+- atom: lin.singular.svd
+  capability: read
+  reason: Read the ordered nonnegative diagonal and distinguish left from right columns.
+- atom: lin.singular.frame
+  capability: read
+  reason: Read the two orthonormality requirements.
+- atom: lin.pivot.product
+  capability: read
+  reason: Read the three matrices in their stated order.

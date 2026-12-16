@@ -1,0 +1,18 @@
+id: ring.chains.uniform
+kind: refuted-claim
+cluster: ideal-chains
+status: draft
+body: In every ring with ACC there is a number B such that every ascending ideal sequence has at
+  most B strict inclusions between consecutive terms.
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: uniform
+references:
+- arche.chains.count
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Compare a bound shared across sequences with eventual constancy for each one.
+- atom: ring.chains.length
+  capability: read
+  reason: Count only consecutive strict increases.

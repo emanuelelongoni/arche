@@ -1,0 +1,26 @@
+id: lin.turn.identity.proof
+kind: proof
+cluster: quarter-turn
+status: draft
+body: Subtract once. I − I vanishes. The only monic constant 1 gives the nonzero matrix I.
+source:
+  path: library/sources/L.x4.9.json
+  part: identity.proof
+references:
+- arche.turn.displacement
+proves: lin.turn.identity
+requires:
+- atom: lin.turn.minimal
+  capability: apply
+  reason: Check annihilation by substitution and exclude all lower monic degrees.
+steps:
+- id: positive
+  output: Exclude degree zero.
+- id: identityMin
+  output: Use the working degree-one polynomial.
+  after:
+  - positive
+lean:
+  path: lean/Arche/Lessons/Linear/QuarterTurn.lean
+  declaration: Arche.QuarterTurn.identityMin
+  scope: Annihilation and exclusion of every monic constant for the real identity.

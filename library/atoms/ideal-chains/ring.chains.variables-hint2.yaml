@@ -1,0 +1,18 @@
+id: ring.chains.variables-hint2
+kind: explanation
+cluster: ideal-chains
+status: draft
+body: Even a product with an old generator could involve the new variable. To test the new variable
+  on its own, what happens if only that variable is sent to 1 and the rest to 0?
+source:
+  path: library/sources/R.x7.3.json
+  part: variables-hint2
+references:
+- arche.chains.variables
+requires:
+- atom: ring.chains.evaluation
+  capability: apply
+  reason: Consider the substitution that singles out one coordinate.
+- atom: ring.chains.span
+  capability: read
+  reason: Distinguish a generator from a multiple of another generator.

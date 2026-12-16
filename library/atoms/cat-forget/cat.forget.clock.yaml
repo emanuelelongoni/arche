@@ -1,0 +1,45 @@
+id: cat.forget.clock
+kind: problem
+cluster: cat-forget
+status: draft
+body: A clock translation f between groups with starts a, b and arbitrary ticks j, k has f(a)
+  = b and f(j(x)) = k(f(x)) for every x. Suppose f is a bijective homomorphism. Does its inverse
+  preserve the starts, ticks and products? Then take S with starts e and p and tick s on both.
+  Can inverse functions translate the clocks? Can any product-preserving function translate
+  the first to the second?
+source:
+  path: library/sources/S.p270-273.tests.json
+  part: clock
+references:
+- arche.forget.clock
+requires:
+- atom: cat.forget.labels
+  capability: read
+  reason: Read the two clocks on S.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Identify the extra translation law.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read composites and inverses in Set.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: Use that each state of H has exactly one preimage in G.
+relations:
+- relation: illuminates
+  target: cat.recursion.sequence
+  reason: Use precisely the start and step equations in Set. No iterator or universal property
+    is assumed.
+task:
+  hints:
+  - ask: Where must the inverse send b? For products use the return ticket if desired.
+    requires:
+    - cat.products.arrows
+    detour:
+      atom: cat.forget.ticket
+      reason: Optional practice returning products through an inverse. Resume at the starting
+        state b.
+  - ask: Substitute a preimage in the tick equation. Try a single tick as a translation.
+    requires:
+    - cat.forget.labels
+    - cat.products.arrows

@@ -1,0 +1,28 @@
+id: cat.products.empty-terminal.proof
+kind: proof
+cluster: cat-products
+status: draft
+body: |-
+  **Idea.** Remove the instructions and keep the requirement of one answer.
+  Every arrow S → T satisfies every equation for an empty list, since
+  there is no index to check. The product demand therefore gives exactly
+  one arrow S → T for each S, making T terminal. Conversely, if T is terminal,
+  its unique arrow from S satisfies every empty family of equations,
+  and uniqueness among all arrows implies uniqueness among the answers.
+source:
+  path: library/study/pair-codes.html
+references: []
+requires:
+- atom: cat.products.empty
+  capability: apply
+  reason: Remove the equations in one direction and check them vacuously in the other.
+proves: cat.products.empty-terminal
+steps:
+- id: remove
+  output: The product test for an empty list imposes no conditions on the arrow.
+- id: restore
+  output: A unique arrow is the unique answer for any empty list.
+lean:
+  declaration: Arche.PairCodes.emptyTest
+  path: lean/Arche/Lessons/Category/PairCodes.lean
+  scope: Both directions for an arbitrary empty-indexed family in any category.

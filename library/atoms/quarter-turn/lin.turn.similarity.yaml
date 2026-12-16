@@ -1,0 +1,20 @@
+id: lin.turn.similarity
+kind: definition
+cluster: quarter-turn
+status: draft
+body: Square matrices A, B of the same size over K are similar when B = P⁻¹AP for some invertible
+  P over K.
+source:
+  path: library/sources/L.p125-128.similarity.json
+  part: similarity
+references:
+- L.p125-128.similarity
+requires: []
+relations:
+- relation: illuminates
+  target: lin.maps.directions
+  reason: Compare evaluation in two bases while keeping the field fixed. The general similarity
+    formula is separate.
+annotations:
+  entry:
+  - Use associativity, identity laws and a two-sided inverse for P.

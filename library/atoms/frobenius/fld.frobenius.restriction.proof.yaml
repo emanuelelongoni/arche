@@ -1,0 +1,42 @@
+id: fld.frobenius.restriction.proof
+kind: proof
+cluster: frobenius
+status: draft
+body: Test on an element x of U. Pick a doubling stage containing x. The full instruction and
+  its selected family act by the very same power there. Thus restriction corresponds to selection.
+  Given a binary instruction, assemble its automorphism of U and then include its values in
+  Ω. Extend this embedding to Ω using algebraicity over U and algebraic closedness of Ω. Since
+  Ω is algebraic over F, the resulting self-embedding is onto. Its record selects back to the
+  original instruction by the pointwise calculation and injectivity of assembly.
+source:
+  path: library/study/frobenius.html
+references: []
+proves: fld.frobenius.restriction
+requires:
+- atom: fld.frobenius.towers.proof
+  capability: apply
+  reason: Identify the same element at a stage of both systems.
+- atom: ring.residues.restriction
+  capability: apply
+  reason: Read each selected coordinate.
+- atom: fld.frobenius.extend
+  capability: apply
+  reason: Extend the embedding and promote the self-embedding to an automorphism.
+- atom: fld.frobenius.group.proof
+  capability: apply
+  reason: Use the pointwise assembly rule and both inverse identities.
+steps:
+- id: square
+  output: Restriction and coordinate selection agree on each element.
+- id: extend
+  output: Extend an assembled map into the algebraic closure.
+- id: return
+  output: Read the extension and recover the original binary instruction.
+  after:
+  - square
+  - extend
+lean:
+  declaration: Arche.Frobenius.onto
+  path: lean/Arche/Lessons/Frobenius.lean
+  scope: square proves equality at every element. onto uses extension and the two return identities
+    for arbitrary binary instructions.

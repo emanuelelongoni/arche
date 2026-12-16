@@ -1,0 +1,23 @@
+id: fld.choices.rules
+kind: explanation
+cluster: root-choices
+status: draft
+body: Use polynomial division by a monic polynomial, the rules of evaluation for sums, products
+  and constants, and the unique linear map specified on a basis. The target uses K-scalars through
+  σ.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: rules
+references:
+- arche.choices.extension
+requires:
+- atom: fld.choices.generator
+  capability: read
+  reason: Read m and the coefficient map.
+- atom: lin.coords.basis
+  capability: read
+  reason: Read the unique coordinate vector.
+annotations:
+  quoted:
+  - Polynomial.aeval_modByMonic_eq_self_of_root, PowerBasis.constr_pow_aeval on the remainder and
+    Module.Basis.constr.

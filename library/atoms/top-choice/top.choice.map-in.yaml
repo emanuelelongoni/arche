@@ -1,0 +1,18 @@
+id: top.choice.map-in
+kind: statement
+cluster: top-choice
+status: draft
+body: 'Give X the initial topology of f : X → A and g : X → B. For every space Z and function
+  h : Z → X, h is continuous if and only if both f ∘ h and g ∘ h are continuous.'
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: map-in
+references:
+- arche.choice.initial
+requires:
+- atom: top.choice.initial
+  capability: read
+  reason: Identify the topology on the middle set.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the common first arrow of the two composites.

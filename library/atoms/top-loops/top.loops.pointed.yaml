@@ -1,0 +1,26 @@
+id: top.loops.pointed
+kind: statement
+cluster: top-loops
+status: draft
+body: Let U,V be open and cover X, with U,V,D = U ∩ V path connected. Use a single b in D for all groups.
+  The square of homomorphisms on fundamental groups induced by the four inclusions is a group pushout.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: pointed
+references:
+- B.p138-141.pointed
+requires:
+- atom: top.loops.paths
+  capability: read
+  reason: Work with classes relative to both endpoints, transported along inclusions.
+- atom: top.loops.span
+  capability: read
+  reason: Check equality of the two composites and uniqueness of a factor.
+- atom: top.limits.continuity
+  capability: read
+  reason: Check openness in the given whole space.
+annotations:
+  quoted:
+  - B §6.7 Proposition 6.2, restricted to path-connected pieces. The extension clause is the explicit
+    PointedVanKampen hypothesis. The commutative square itself is proved by square. No proof of the
+    theorem is claimed.

@@ -1,0 +1,40 @@
+id: top.infinity.stays.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: Return to D by the old-limit test. The singleton about x forces equality from some index
+  onwards. Eventual equality puts a tail in every open about x.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: stays.proof
+references:
+- arche.infinity.lamps-answer
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read opens, preimages, the discrete topology and continuity.
+- atom: top.infinity.tail
+  capability: read
+  reason: Read convergence with a cutoff for each open.
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.infinity.old-limits.proof
+  capability: apply
+  reason: At return translate the old target back into D.
+proves: top.infinity.stays
+steps:
+- id: return
+  output: Work in D.
+- id: force
+  output: Test the singleton.
+  after:
+  - return
+- id: suffice
+  output: Reuse the tail.
+  after:
+  - force
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.stays
+  scope: Exact equality on a tail in either direction.

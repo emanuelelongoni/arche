@@ -1,0 +1,25 @@
+id: mod.tor.calibrate
+kind: statement
+cluster: cyclic-tor
+status: draft
+body: For positive n, write Cₙ for additive residues modulo n. There is a linear isomorphism ℤ ⊗ Cₙ
+  → Cₙ taking a ⊗ x to ax, with inverse x ↦ 1 ⊗ x.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: calibrate
+references:
+- A.p523-526.unit
+- A.p527-530.spanning
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Interpret the right and left scalar actions by integer multiples.
+- atom: mod.balance.linear
+  capability: read
+  reason: Read linear arrows between ℤ-modules, including their input and output groups.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Use additive residues Cₙ with classes represented by integers.
+- atom: mod.tor.tensor
+  capability: read
+  reason: Read the tensor sign over ℤ with the second module held fixed.

@@ -1,0 +1,18 @@
+id: ring.spec.naive
+kind: refuted-claim
+cluster: ring-spectrum
+status: draft
+body: For every a in a commutative ring with identity, if D(1 − a) is the complement of D(a), then
+  a² = a.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: naive
+references:
+- arche.spec.thickening.answer
+requires:
+- atom: ring.spec.open
+  capability: read
+  reason: The hypothesis tests each prime.
+- atom: ring.split.notation
+  capability: read
+  reason: The conclusion concerns this exact element.

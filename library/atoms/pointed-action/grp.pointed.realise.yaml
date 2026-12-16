@@ -1,0 +1,25 @@
+id: grp.pointed.realise
+kind: statement
+cluster: pointed-action
+status: draft
+body: For every subgroup L ≤ G the left action on G/L is transitive and the stabiliser of the marked
+  coset L is L.
+source:
+  path: library/study/pointed-action.html
+  first: 165
+  last: 169
+references: []
+requires:
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: Read G/L as left cosets.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Interpret the orbit of L.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Identify the subgroup to recover.
+relations:
+- relation: specialises
+  target: grp.actions.left-coset-action-transitive
+  reason: Retain just transitivity and the stabiliser at the base coset.

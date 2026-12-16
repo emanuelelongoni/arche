@@ -1,0 +1,18 @@
+id: x.ring.residues.product
+cluster: residues
+kind: problem
+status: draft
+body: Deduce that ℤ̂ has the universal property of the product of the rings ℤₚ over all positive
+  primes. Recover the identification with End of ℚ/ℤ using VIII.1.20.
+source:
+  path: library/sources/A.xVIII.1.21.json
+  part: product
+references:
+- A.xVIII.1.21
+- x.ring.residues.prime-product
+task:
+  context: x.ring.residues.prime-product
+requires:
+- atom: ring.residues.restriction
+  capability: apply
+  reason: Identify the product projections to be tested.

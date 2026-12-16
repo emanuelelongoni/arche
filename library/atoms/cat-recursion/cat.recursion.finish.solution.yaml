@@ -1,0 +1,26 @@
+id: cat.recursion.finish.solution
+kind: solution
+cluster: cat-recursion
+status: draft
+body: Use the transposition proof of the parameter theorem. The step at E is the transpose of
+  h after evaluation. Transpose back to obtain a chart, precompose with the swap, then transpose
+  any rival after exchanging its inputs. This returns the unique iterator, which forces the
+  rival.
+source:
+  path: library/sources/S.p250-253.parameter.json
+  part: finish.solution
+references:
+- arche.recursion.arrows.answer
+requires:
+- atom: cat.recursion.parameter.proof
+  capability: apply
+  reason: Apply the full argument, including both projection checks and uniqueness.
+solves: cat.recursion.finish
+steps:
+- id: use
+  output: Use the parameter proof with Smith’s order of inputs.
+lean:
+  declaration: Arche.Recursion.parameter
+  path: lean/Arche/Lessons/Category/Recursion.lean
+  scope: Theorem 128 for the stated data via j, k, w, changeInput, the two swaps and transposition
+    of a rival. No assumption about points detecting arrows.

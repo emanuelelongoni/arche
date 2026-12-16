@@ -1,0 +1,24 @@
+id: fld.frobenius.question
+kind: problem
+cluster: frobenius
+status: draft
+body: For each of the full and doubling unions, can an F-automorphism σ satisfy σ³ = φ? Describe
+  all F-automorphisms, test whether the integral powers give them all, decide what a finite
+  list of observations can detect, and identify the common fixed field of the powers.
+source:
+  path: library/study/frobenius.html
+references: []
+requires:
+- atom: fld.frobenius.context
+  capability: read
+  reason: Work with the given two lists and composition of maps.
+task:
+  hints:
+  - Try powers on K(4) and discard whole blocks of four turns.
+  - Use the finite cyclic group and test K(3). How must different choices agree?
+  method: Use the order of the finite Frobenius and compare restrictions. The two hints use
+    the finite theorem. Keep a prediction for each union separately.
+  hintRequires:
+  - - fld.frobenius.finite
+  - - fld.frobenius.finite
+    - fld.finite.inclusion

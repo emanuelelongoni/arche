@@ -1,0 +1,33 @@
+id: cat.cancel.file
+kind: problem
+cluster: cat-cancel
+status: draft
+body: |-
+  Two clerks have instructions in the filing order D < S. Can we infer g = h
+  whenever sealing f gives f ∘ g = f ∘ h? Try g ∘ f = h ∘ f too. Use every pair
+  making each comparison meaningful. Would passing both tests guarantee an
+  inverse?
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: file
+references:
+- arche.cancel.file
+requires:
+- atom: cat.cancel.order
+  capability: read
+  reason: List the allowed jobs.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read composition from the right and test for a two-sided inverse.
+task:
+  hints:
+  - prompt: Where must g finish before f, or start after f?
+    requires:
+    - atom: cat.products.arrows
+      capability: apply
+      reason: Match the middle endpoints.
+  - prompt: List all arrivals at D and departures from S, including waits.
+    requires:
+    - atom: cat.cancel.order
+      capability: apply
+      reason: Check both possible statuses for the free endpoint.

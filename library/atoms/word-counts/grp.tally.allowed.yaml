@@ -1,0 +1,22 @@
+id: grp.tally.allowed
+kind: statement
+cluster: word-counts
+status: draft
+body: For either list and every homomorphism f from F to an abelian group, the commutator maps to
+  zero. A unique map through π with those values exists exactly when 2(f(x)+f(y))=0.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: allowed
+references:
+- arche.tally.counter
+requires:
+- atom: grp.tally.lists
+  capability: read
+  reason: Fix the list, the word order, the normal subgroup and its projection.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read f as a map from F into an additive target and interpret factoring through π.
+relations:
+- relation: specialises
+  target: grp.free.homs-out-of-a-presentation
+  reason: The two linear equations of part 2 reduce to a single condition for these lists.

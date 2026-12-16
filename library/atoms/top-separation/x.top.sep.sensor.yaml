@@ -1,0 +1,22 @@
+id: x.top.sep.sensor
+kind: problem
+cluster: top-separation
+status: draft
+body: Given an open safe region O about x in a locally compact Hausdorff space, obtain open
+  V about x with compact closure inside O. Explain how this gives regularity.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: sensor
+references:
+- B.p051-054.short-proof
+- arche.sep.sensor
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: Use one compact neighbourhood per point and read the closure goal.
+- atom: top.sep.regions
+  capability: read
+  reason: Read the final question about regularity.
+- atom: top.sep.cut
+  capability: read
+  reason: Use that closed cuts of compact sets stay compact.

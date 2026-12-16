@@ -1,0 +1,42 @@
+id: mod.cone.cancel.proof
+kind: proof
+cluster: cone
+status: draft
+body: Compare the paths. With u(x) = (−ax,sx) and v(y,z) = ty + bz the only possible nonzero composite
+  is v(u(x)) = −t(ax) + b(sx). The square makes the terms cancel.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: cancel.proof
+references:
+- arche.cone.differential
+requires:
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: mod.cone.grading
+  capability: apply
+  reason: Check both paths through the cochain square and keep the degrees increasing.
+- atom: mod.cone.shift
+  capability: apply
+  reason: Move the source left, placing the negated differential in the first component.
+- atom: mod.cone.arrows
+  capability: apply
+  reason: Form or evaluate both arrows with the shifted source first.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compute with the two components of the direct sum separately.
+proves: mod.cone.cancel
+lean:
+  path: lean/Arche/Lessons/Cone.lean
+  declaration: Arche.Cone.cancel
+  scope: Every square of abelian groups in Type, over ℤ. Composite zero as a linear map.
+steps:
+- id: expand
+  output: Move the minus sign through t.
+- id: compare
+  output: Use ta = bs and cancel.
+  after:
+  - expand

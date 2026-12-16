@@ -1,0 +1,37 @@
+id: top.sep.finite.proof
+kind: proof
+cluster: top-separation
+status: draft
+body: For each x intersect the complements of {y} over y different from x. This finite intersection
+  is open, contains x and excludes every other point. Even the empty intersection works.
+  Use disjoint singleton opens at two distinct points.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: finite.proof
+references:
+- arche.sep.alarms.answer
+requires:
+- atom: top.sep.closed-set
+  capability: apply
+  reason: At keep turn closedness of each unwanted singleton into openness of its complement.
+- atom: top.sep.singletons
+  capability: apply
+  reason: At keep complement each unwanted closed singleton.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At keep intersect finitely many opens.
+- atom: top.sep.pairs
+  capability: apply
+  reason: At separate supply two disjoint opens.
+proves: top.sep.finite
+steps:
+- id: keep
+  output: Obtain each singleton as a finite intersection.
+- id: separate
+  output: Distinct singleton opens are disjoint.
+  after:
+  - keep
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.finiteRescue
+  scope: Every finite type with BothWays, using keep for the explicit singleton opens.

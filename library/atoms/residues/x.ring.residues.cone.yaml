@@ -1,0 +1,17 @@
+id: x.ring.residues.cone
+cluster: residues
+kind: problem
+status: draft
+body: Prove that the inverse limit of these quotient rings exists as a commutative ring.
+source:
+  path: library/sources/A.xVIII.1.17.json
+  part: cone
+references:
+- A.xVIII.1.17
+- x.ring.residues.completion
+task:
+  context: x.ring.residues.completion
+requires:
+- atom: ring.residues.system
+  capability: read
+  reason: Read the reduction arrows and their direction.

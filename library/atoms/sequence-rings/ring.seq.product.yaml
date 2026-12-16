@@ -1,0 +1,20 @@
+id: ring.seq.product
+kind: refuted-claim
+cluster: sequence-rings
+status: draft
+body: For F = ℝ or ℂ any vector subspace of F × F is closed under coordinatewise products.
+source:
+  path: library/sources/R.x1.8.json
+  part: product
+references:
+- arche.seq.pairs-back
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read the zero, addition and scalar tests for a subspace.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Interpret products in the ambient ring.

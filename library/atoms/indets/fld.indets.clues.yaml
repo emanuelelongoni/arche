@@ -1,0 +1,18 @@
+id: fld.indets.clues
+kind: object
+cluster: indets
+status: draft
+body: Take the ordered triple (x, s, p) where s = x + y, p = xy in E. Write D = k(s,p) for the field
+  generated over k by the two clues.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: clues
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.tower.extension
+  capability: read
+  reason: Read a base and intermediate fields with their common arithmetic inside E.
+references:
+- arche.indets.product

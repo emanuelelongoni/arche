@@ -1,0 +1,33 @@
+id: top.infinity.old-limits.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: Test convergence in X* with unchanged old opens about x. Conversely test convergence in
+  X with the open traces about x. The terms all lie in the old copy, so the same tail works.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: old-limits.proof
+references:
+- arche.infinity.travel-answer
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.infinity.tail
+  capability: read
+  reason: Read convergence with a cutoff for each open.
+- atom: top.infinity.copy.proof
+  capability: apply
+  reason: Lift each old open, then take traces for the converse.
+proves: top.infinity.old-limits
+steps:
+- id: lift
+  output: Test the old open in the extension.
+- id: trace
+  output: Test the trace in X.
+  after:
+  - lift
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.oldLimits
+  scope: Both directions via open sets, with no separation needed.

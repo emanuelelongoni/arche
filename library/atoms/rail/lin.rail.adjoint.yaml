@@ -1,0 +1,19 @@
+id: lin.rail.adjoint
+kind: definition
+cluster: rail
+status: draft
+body: For a linear operator T on one inner product space, an adjoint is a linear operator A on
+  that space with ⟨Tx,y⟩ = ⟨x,Ay⟩ for all x,y. Self-adjoint means T itself satisfies this identity
+  in place of A.
+source:
+  path: library/sources/L.p262-265.adjoint.json
+  part: adjoint
+references:
+- L.p262-265.adjoint
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Read the two laws for linear operators over the given field.
+- atom: lin.rail.inner
+  capability: read
+  reason: Read the first-slot convention and positive definiteness.

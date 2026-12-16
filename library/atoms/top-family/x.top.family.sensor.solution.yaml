@@ -1,0 +1,23 @@
+id: x.top.family.sensor.solution
+kind: solution
+cluster: top-family
+status: draft
+body: |-
+  Yes. The ratio from the moving-pair witness is continuous in either variable
+  separately, with the origin assigned zero. On the diagonal it is one except at
+  zero. The continuous path of pairs therefore exposes discontinuous evaluation.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: sensor.solution
+references:
+- arche.family.ratio
+requires:
+- atom: top.family.pointwise.witness
+  capability: apply
+  reason: Use both kinds of slices and then the path, including the test at zero.
+solves: x.top.family.sensor
+lean:
+  declaration: Arche.MapFamily.pointwiseAnswer
+  path: lean/Arche/Lessons/Family.lean
+  scope: The witness gives the same construction. See fixedSensor, moving, noRoom and jump for its earlier
+    steps.

@@ -1,0 +1,16 @@
+id: cat.square.commute
+kind: statement
+cluster: cat-square
+status: draft
+body: |-
+  For the temperature square with r, n and s, put d : P → N, d(x, y) = x
+  − y. Then n ∘ r = d = r ∘ s.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: commute
+references:
+- arche.square.temperature.answer
+requires:
+- atom: cat.square.temperature
+  capability: read
+  reason: Fix the two sets and the three functions in the computation.

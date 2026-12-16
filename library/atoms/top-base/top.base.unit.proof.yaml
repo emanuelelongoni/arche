@@ -1,0 +1,39 @@
+id: top.base.unit.proof
+kind: proof
+cluster: top-base
+status: draft
+body: Nonnegativity, symmetry and separation follow from the two values. When the endpoints
+  agree the triangle inequality follows from nonnegativity. Otherwise at least one of the two
+  legs has length one. The open unit ball at x equals {x}, so every subset is open.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: top.base.metric
+  capability: apply
+  reason: Check the distance axioms and use unit balls at points of any subset.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Compare with the topology having all subsets open.
+proves: top.base.unit
+steps:
+- id: values
+  output: Check nonnegativity, symmetry and separation.
+- id: triangle
+  output: Split on equality of the endpoints.
+  after:
+  - values
+- id: unit
+  output: Use strict inequality at radius one.
+  after:
+  - values
+- id: topology
+  output: Every subset is open.
+  after:
+  - unit
+  - triangle
+lean:
+  path: lean/Arche/Lessons/CountableBase.lean
+  declaration: Arche.CountableBase.unitDistance
+  scope: Any discrete space. Returns a metric inducing the given topology with the exact distance
+    and open unit balls.

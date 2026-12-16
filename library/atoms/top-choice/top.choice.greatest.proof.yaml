@@ -1,0 +1,37 @@
+id: top.choice.greatest.proof
+kind: proof
+cluster: top-choice
+status: draft
+body: An open has to pass both tests, so try keeping every survivor. The whole space pulls back
+  to the two whole spaces. Intersections of two and arbitrary unions pull back to the same operations
+  on the inverse images, including the empty union. Thus we have a topology. Both entrances are
+  continuous by its rule. Any competitor admitting them can use only opens passing this rule.
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: greatest.proof
+references:
+- arche.choice.final
+requires:
+- atom: top.choice.final
+  capability: apply
+  reason: At admit use the two defining conditions separately.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At close use the axioms on both domains. At compare use continuity in the competing
+    topology.
+proves: top.choice.greatest
+steps:
+- id: close
+  output: Both tests survive the topology axioms.
+- id: admit
+  output: Each retained set pulls back to an open along either entrance.
+  after:
+  - close
+- id: compare
+  output: Every competing open satisfies both tests.
+  after:
+  - admit
+lean:
+  path: lean/Arche/Lessons/TwoMaps.lean
+  declaration: Arche.TwoMaps.greatest
+  scope: finalSpace checks the axioms before greatest gives both legs and every competing open.

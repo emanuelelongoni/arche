@@ -1,0 +1,38 @@
+id: top.interchange.sphere.proof
+kind: proof
+cluster: top-interchange
+status: draft
+body: Transfer the product, keeping the identification visible. Write n = m + 2. Use the book’s iterated
+  bijection F to the loop model. Then x · y = F⁻¹(F(x)F(y)) = F⁻¹(F(y)F(x)) = y · x by commutativity
+  in that model. Only the transported product is asserted.
+source:
+  path: library/sources/B.x6.4.json
+  part: sphere.proof
+references:
+- arche.interchange.return
+requires:
+- atom: top.interchange.spheres
+  reason: Work with based sphere classes, holding the marked point fixed during homotopy.
+  capability: read
+- atom: top.interchange.shift
+  reason: Identify based sphere classes with π₁(ΩY,k) for Y = ΩᵐX, as quoted after B Theorem 6.4.
+  capability: apply
+- atom: grp.foundations.transport-of-structure
+  reason: Pull multiplication back by F using F⁻¹ on the product of the two images.
+  capability: apply
+- atom: top.interchange.higher
+  reason: In dimension m+2 the target of F is abelian by the square argument.
+  capability: apply
+proves: top.interchange.sphere
+steps:
+- id: model
+  output: Use the identification at n = m+2.
+- id: swap
+  output: Exchange the images in the loop model and pull back.
+  after:
+  - model
+lean:
+  declaration: Arche.Interchange.sphere
+  path: lean/Arche/Lessons/Interchange.lean
+  scope: Conditional on the quoted iterated bijection F. Multiplication on based sphere classes is pulled
+    back along F. See higher, doubleLoops and diagonals for the square argument.

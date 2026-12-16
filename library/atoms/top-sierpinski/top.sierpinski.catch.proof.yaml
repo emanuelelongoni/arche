@@ -1,0 +1,38 @@
+id: top.sierpinski.catch.proof
+kind: proof
+cluster: top-sierpinski
+status: draft
+body: Make the bad inverse image visible. The characteristic row of U qualifies because U is open.
+  At x the copy reads 1 exactly when h(x) belongs to U. Its ones form h⁻¹(U), which fails the necessary
+  openness test.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: catch.proof
+references:
+- arche.sierpinski.audit
+requires:
+- atom: top.sierpinski.record
+  capability: apply
+  reason: At qualify use openness of U and its exact one-fibre.
+- atom: top.sierpinski.copy
+  capability: apply
+  reason: At expose inspect the composite entry.
+- atom: top.sierpinski.test
+  capability: apply
+  reason: At fail use the necessary direction of the test.
+proves: top.sierpinski.catch
+steps:
+- id: qualify
+  output: The chosen characteristic row is continuous.
+- id: expose
+  output: The copied one-fibre equals h⁻¹(U).
+  after:
+  - qualify
+- id: fail
+  output: The failed open defeats continuity of this copy.
+  after:
+  - expose
+lean:
+  path: lean/Arche/Lessons/Sierpinski.lean
+  declaration: Arche.Sierpinski.catchRow
+  scope: The specific row and its specific failed copy, for every offending U.

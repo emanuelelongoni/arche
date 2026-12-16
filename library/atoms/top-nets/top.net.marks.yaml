@@ -1,0 +1,23 @@
+id: top.net.marks
+kind: construction
+cluster: top-nets
+status: draft
+body: Take D to consist of every (A, a) where A belongs to F and a belongs to A. Put (A, a) ≤ (B,
+  b) when B ⊆ A. Read out π(A, a) = a.
+source:
+  path: library/sources/B.x3.5.json
+  part: marks
+references:
+- B.x3.5.b
+- B.x3.5.c
+requires:
+- atom: top.net.filter
+  capability: read
+  reason: Build pairs using set membership twice.
+- atom: top.net.stages
+  capability: read
+  reason: Set up the proposed order before checking directedness.
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.readPoint
+  scope: Mark stores the two entries and their membership proofs. markOrder reverses inclusion.

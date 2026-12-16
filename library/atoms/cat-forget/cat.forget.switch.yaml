@@ -1,0 +1,31 @@
+id: cat.forget.switch
+kind: problem
+cluster: cat-forget
+status: draft
+body: For the two states check that e acts by the identity and ab acts by first b, then a. Try
+  the translation of instructions s. Does it undo itself? Can it lift to a homomorphism S →
+  S? Can one table between two fixed groups have different lifts? Does every table have a lift?
+source:
+  path: library/sources/S.p270-273.tests.json
+  part: switch
+references:
+- arche.forget.switch
+requires:
+- atom: cat.forget.labels
+  capability: read
+  reason: Compare successive commands with their product and read the swap twice.
+- atom: cat.forget.underlying
+  capability: read
+  reason: Read the group law required of a lift.
+- atom: grp.foundations.group
+  capability: read
+  reason: Check the two action laws with the identity and associativity.
+task:
+  hints:
+  - ask: Follow the same table twice, then separately combine a repeated instruction.
+    requires:
+    - cat.forget.labels
+  - ask: Use two idle instructions. How can two group maps at the same ends differ?
+    requires:
+    - cat.forget.underlying
+    - cat.forget.labels

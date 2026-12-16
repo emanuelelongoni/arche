@@ -1,0 +1,31 @@
+id: cat.arrows.families
+kind: explanation
+cluster: cat-arrows
+status: draft
+body: |-
+  Put a whole group at each end of an arrow. An individual integer
+  can travel along an arrow without being one of its endpoints.
+  We can now ask questions about the arrows joining those groups.
+  Which jobs can be undone by another job in the family?
+
+  Try that question with whole spaces as the objects and continuous
+  maps as the arrows. The same two equations make sense, but the
+  condition for admitting a return function as an arrow has changed.
+source:
+  path: library/sources/S.p017-020.families.json
+  part: families
+references: [S.p017-020.families, S.p021-024.route]
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Distinguish objects, arrows and their inverse equations.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Recognise the product condition on a group arrow.
+- atom: top.limits.continuity
+  capability: read
+  reason: Replace the product test by the open inverse image condition for a map of spaces.
+relations:
+- relation: illuminates
+  target: cat.arrows.spaces
+  reason: The same question about reversing arrows can be tried with this concrete pair of spaces.

@@ -1,0 +1,28 @@
+id: x.lin.channels.pair
+kind: problem
+cluster: channels
+status: draft
+body: Compare A(a,b,c | d) = (b,c,0 | 0) and B(a,b | c,d) = (b,0 | d,0) on complex arrays. Test
+  their characteristic polynomials, first kernel dimensions and second kernel dimensions in order.
+  Justify each label and identify the first difference.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: pair
+references:
+- arche.channels.pair
+requires:
+- atom: lin.channels.boxes
+  capability: read
+  reason: Keep both sets of row lengths and tick rules fixed.
+- atom: lin.turn.det
+  capability: read
+  reason: Use the convention χ(t) = det(tI − T), with T expressed in a basis.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+task:
+  allowed: The standard characteristic polynomial of a nilpotent operator may be used after checking
+    nilpotence.
+  hints:
+  - lin.channels.pair-hint1
+  - lin.channels.pair-hint2

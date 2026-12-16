@@ -1,0 +1,22 @@
+id: x.ring.residues.slip.solution
+cluster: residues
+kind: solution
+status: draft
+body: Every larger pile divides into smaller ones in this chain. The reductions 5 % 3 = 2
+  and 14 % 9 = 5 pass. But 50 % 27 = 23, so the pair 14, 50 cannot be kept even if more reports
+  are added. Change the third report to 23, whose remainder modulo 9 is 5. All four corrected
+  reports come from 50.
+source:
+  path: library/sources/A.xVIII.1.19.json
+  part: repair
+references:
+- arche.residues.answers
+solves: x.ring.residues.slip
+requires:
+- atom: ring.residues.division
+  capability: read
+  reason: Regroup full piles and check consecutive leftovers.
+lean:
+  declaration: Arche.Residues.fixedSlip
+  path: lean/Arche/Lessons/Rings/Residues.lean
+  scope: Full repair. See regroup, badSlip and noExtension for the initial clash and its persistence.

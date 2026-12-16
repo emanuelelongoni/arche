@@ -1,0 +1,19 @@
+id: cat.cues.subobject
+kind: definition
+cluster: cat-cues
+status: draft
+body: In Set a subobject of X is a set S with an injection s ∶ S → X. Keep the arrow, including
+  its source, even if a different injection has the same image.
+source:
+  path: library/sources/S.p216-219.triangles.json
+  part: subobject
+references:
+- S.p216-219.injection
+requires:
+- atom: cat.cancel.functions
+  capability: read
+  reason: Read an injection into a fixed set and its image.
+relations:
+- relation: illuminates
+  target: cat.cancel.injective
+  reason: The Set instance of Smith’s monic uses the pointwise cancellation test.

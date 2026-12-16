@@ -1,0 +1,21 @@
+id: top.net.outward
+kind: statement
+cluster: top-nets
+status: draft
+body: For a filter F, even without properness, every subset passing the tail test on its marked
+  pairs belongs to F.
+source:
+  path: library/sources/B.x3.5.json
+  part: outward
+references:
+- arche.net.recovery
+requires:
+- atom: top.net.marks
+  capability: read
+  reason: Bind π and D.
+- atom: top.net.record
+  capability: read
+  reason: Read membership using all later stages.
+- atom: top.net.filter
+  capability: read
+  reason: Only upward closure is needed.

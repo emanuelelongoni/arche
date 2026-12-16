@@ -1,0 +1,40 @@
+id: top.windows.path-basis.proof
+kind: proof
+cluster: top-windows
+status: draft
+body: Choose an open window U inside the given neighbourhood of x. The path component through x
+  is U intersected with an ambient open, hence itself an open path connected neighbourhood of x.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: path-basis.proof
+references:
+- arche.windows.paths-answer
+requires:
+- atom: top.family.compact
+  capability: apply
+  reason: At shrink choose U using just the neighbourhood definition.
+- atom: top.windows.path-components
+  capability: apply
+  reason: At take obtain a path connected subset of U containing x.
+- atom: top.trace.connected
+  capability: apply
+  reason: At lift use the relative openness convention.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At lift intersect two ambient opens.
+proves: top.windows.path-basis
+steps:
+- id: shrink
+  output: Choose the inner open U around x.
+- id: take
+  output: Take the path component of x.
+  after:
+  - shrink
+- id: lift
+  output: The intersection is open in X.
+  after:
+  - take
+lean:
+  path: lean/Arche/Lessons/Windows.lean
+  declaration: Arche.Windows.pathBasis
+  scope: Specialises enlarge to the actual path component. No assumed global connectedness.

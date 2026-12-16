@@ -1,0 +1,31 @@
+id: cat.products.switches
+kind: example
+cluster: cat-products
+status: draft
+body: |-
+  Let S be any set and a, b functions from S to {off, on}.
+  Use the ordered pairs of switch settings with their two coordinate projections.
+  Define u(s) = (a(s), b(s)). The two entries give exactly the requested
+  readings. A rival must have those same two entries for each s, hence
+  is the same function. The switches pass the product test.
+source:
+  path: library/study/pair-codes.html
+references: []
+requires:
+- atom: cat.products.dial
+  capability: read
+  reason: The old control uses a pair in left, right order.
+- atom: cat.products.arrows
+  capability: apply
+  reason: The rival functions agree at every input.
+- atom: cat.products.binary
+  capability: apply
+  reason: Construct and identify the mediator for arbitrary S and instructions.
+relations:
+- relation: example-of
+  target: cat.products.binary
+  reason: Use the two coordinate functions on the ordered pairs.
+lean:
+  declaration: Arche.PairCodes.switches
+  path: lean/Arche/Lessons/Category/PairCodes.lean
+  scope: First and second projections on Bool × Bool, with any small source.

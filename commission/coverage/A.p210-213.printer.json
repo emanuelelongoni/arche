@@ -1,0 +1,35 @@
+{
+  "guide": "library/evidence/swap-classes.md",
+  "imports": {
+    "grp.slips.piles.proof": {
+      "revision": "fc9ab95989504a8d4d50dd84a1bf6b38e106d53e",
+      "test": "tests/swap_classes.lean",
+      "result": "passed",
+      "declaration": "Arche.SwapClasses.piles",
+      "sha256": "0344f2c159aa204500599766c31b3f529dbfc9f9fe961712a3fd57b4e670dfa0",
+      "local_imports": {"version": 1, "sha256": "3fd311658a93775daab2b339263f1827110605820a235bf9dd6f29fff2df61f4"},
+      "evidence": "library/evidence/swap-classes.md",
+      "scope": "rename traces all three names. key and seat exhaust all six labels and piles identifies each fibre in both directions."
+    },
+    "grp.slips.size.proof-action": {
+      "revision": "fc9ab95989504a8d4d50dd84a1bf6b38e106d53e",
+      "test": "tests/swap_classes.lean",
+      "result": "passed",
+      "declaration": "Arche.SwapClasses.byAction",
+      "sha256": "a9043d32c558600e363d4f5cf71f24bb0fcc7992dca91324960c421c035d2fbe",
+      "local_imports": {"version": 1, "sha256": "3fd311658a93775daab2b339263f1827110605820a235bf9dd6f29fff2df61f4"},
+      "evidence": "library/evidence/swap-classes.md",
+      "scope": "central and finiteClassSizeByOrbitStabiliser identify the subgroup, index and class size. The latter uses conjugationOrbitClassEquivCentralizerCosets."
+    },
+    "grp.slips.size.proof-cosets": {
+      "revision": "fc9ab95989504a8d4d50dd84a1bf6b38e106d53e",
+      "test": "tests/swap_classes.lean",
+      "result": "passed",
+      "declaration": "Arche.SwapClasses.byCosets",
+      "sha256": "4583b44f8b97d82a3f52939ec259ac05276bc0c132f246bc8b2fe958ef330ae7",
+      "local_imports": {"version": 1, "sha256": "3fd311658a93775daab2b339263f1827110605820a235bf9dd6f29fff2df61f4"},
+      "evidence": "library/evidence/swap-classes.md",
+      "scope": "central and finiteClassSizeByLagrange give both sizes via classCosetBijectionByConjugation. partners and blocks check each labelled coset."
+    }
+  }
+}

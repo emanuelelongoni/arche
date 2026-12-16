@@ -1,0 +1,46 @@
+id: top.exponential.natural.proof
+kind: proof
+cluster: top-exponential
+status: draft
+body: |-
+  Follow both routes to a single reading. The log v ∘ g ∘ L(u) is continuous and its
+  transpose at w and x gives v(g(x, u(w))). The family R(v) ∘ T(g) ∘ u is continuous
+  and reads v(T(g)(u(w))(x)), the same value. Equality at each position yields equal
+  rows. Equality for each setting gives equal families.
+source:
+  path: library/sources/B.p090-093.adjunction.json
+  part: natural.proof
+references:
+- arche.wire.compatibility
+requires:
+- atom: top.exponential.composite
+  capability: apply
+  reason: At both readings, compose the three continuous maps in their stated order.
+- atom: top.exponential.left
+  capability: apply
+  reason: At log, leave x unchanged and substitute u(w).
+- atom: top.exponential.right
+  capability: apply
+  reason: At family, postcompose a whole row by v continuously.
+- atom: top.exponential.trips
+  capability: apply
+  reason: At both readings use the point-first transpose.
+- atom: cat.products.arrows
+  capability: apply
+  reason: At comparison use equality of functions twice.
+proves: top.exponential.natural
+steps:
+- id: log
+  output: The rewired log gives v(g(x, u(w))).
+- id: family
+  output: The converted row gives v(T(g)(u(w))(x)).
+- id: compare
+  output: All values agree, first at each x then at each w.
+  after:
+  - log
+  - family
+lean:
+  declaration: Arche.FunctionSpace.naturality
+  path: lean/Arche/Lessons/FunctionSpace.lean
+  scope: Equality of continuous maps to the compact-open space, contravariant in settings and covariant
+    in readings.

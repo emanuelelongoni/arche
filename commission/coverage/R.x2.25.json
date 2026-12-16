@@ -1,0 +1,85 @@
+{
+  "guide": "library/evidence/ring-splitting.md",
+  "parts": {
+    "intact": {
+      "status": "disputed",
+      "step": {
+        "argument": "ring.split.two-sided.witness",
+        "id": "escape",
+        "remaining": "Check the reading of ⊕ independently. Right absorption for RQ fails at QN, although the sum and intersection tests hold. The outward demand for two nonzero generators separately fails for the integer split with one zero ideal."
+      }
+    }
+  },
+  "imports": {
+    "ring.split.additive.proof": {
+      "revision": "7121e1f2b36724d8b915e415628c63aa1d91befd",
+      "test": "tests/ring_splitting.lean",
+      "result": "passed",
+      "declaration": "Arche.RingSplitting.additive",
+      "sha256": "e4e28e758b7e97c1b38e8c634dfa40269f840217350a7e83001a0b467c023d90",
+      "local_imports": {"version": 1, "sha256": "0ebfc879b8cbb399af0e08d5ad82498db01e2ad1e9413d0648f709cb89a9235f"},
+      "evidence": "library/evidence/ring-splitting.md",
+      "scope": "Sum and zero intersection via rejoin and readFirst. Unused nonzero hypotheses omitted."
+    },
+    "ring.split.coordinates.proof": {
+      "revision": "7121e1f2b36724d8b915e415628c63aa1d91befd",
+      "test": "tests/ring_splitting.lean",
+      "result": "passed",
+      "declaration": "Arche.RingSplitting.coordinates",
+      "sha256": "2c04592736f6568b7cad578bb4d3bc2fc978e3afd0002ecd3a8b70650a7adccb",
+      "local_imports": {"version": 1, "sha256": "0ebfc879b8cbb399af0e08d5ad82498db01e2ad1e9413d0648f709cb89a9235f"},
+      "evidence": "library/evidence/ring-splitting.md",
+      "scope": "part and negative give left ideals. coordinates checks both inverse laws and addition."
+    },
+    "ring.split.criterion.proof": {
+      "revision": "7121e1f2b36724d8b915e415628c63aa1d91befd",
+      "test": "tests/ring_splitting.lean",
+      "result": "passed",
+      "declaration": "Arche.RingSplitting.criterion",
+      "sha256": "4978b54b4117fb0360419052ab3bd4f19029c8ed23e26752311b36b31a5af8c4",
+      "local_imports": {"version": 1, "sha256": "0ebfc879b8cbb399af0e08d5ad82498db01e2ad1e9413d0648f709cb89a9235f"},
+      "evidence": "library/evidence/ring-splitting.md",
+      "scope": "Necessity for this pair by recover. Sufficiency uses otherCentral and absorb on both ideals."
+    },
+    "ring.split.endpoints.proof": {
+      "revision": "7121e1f2b36724d8b915e415628c63aa1d91befd",
+      "test": "tests/ring_splitting.lean",
+      "result": "passed",
+      "declaration": "Arche.RingSplitting.endpoints",
+      "sha256": "ddcb48e7dfe03c41216766ff0fe7d7a15ab2b8142d63fd1d82a0adb22e2c3f40",
+      "local_imports": {"version": 1, "sha256": "0ebfc879b8cbb399af0e08d5ad82498db01e2ad1e9413d0648f709cb89a9235f"},
+      "evidence": "library/evidence/ring-splitting.md",
+      "scope": "Both ordered pairs of ideals and the singleton conclusion via ZeroDivisors.collapse."
+    },
+    "ring.split.outward.proof": {
+      "revision": "7121e1f2b36724d8b915e415628c63aa1d91befd",
+      "test": "tests/ring_splitting.lean",
+      "result": "passed",
+      "declaration": "Arche.RingSplitting.splitOne",
+      "sha256": "59a0c85b6a2d83798106e768f56bf99f6bebcfc9eb53a6ac5b0c01e271871f86",
+      "local_imports": {"version": 1, "sha256": "0ebfc879b8cbb399af0e08d5ad82498db01e2ad1e9413d0648f709cb89a9235f"},
+      "evidence": "library/evidence/ring-splitting.md",
+      "scope": "mixed and recover on the actual pieces of 1, then exchange, partZero and the nonzero specialisation nonzeroParts."
+    },
+    "ring.split.product.proof": {
+      "revision": "7121e1f2b36724d8b915e415628c63aa1d91befd",
+      "test": "tests/ring_splitting.lean",
+      "result": "passed",
+      "declaration": "Arche.RingSplitting.ringProduct",
+      "sha256": "f3c3d3128af80abe825c96b65249fa66f3203947bbc5e8ca7a76853fa15f4353",
+      "local_imports": {"version": 1, "sha256": "0ebfc879b8cbb399af0e08d5ad82498db01e2ad1e9413d0648f709cb89a9235f"},
+      "evidence": "library/evidence/ring-splitting.md",
+      "scope": "complement and criterion, then recover for each factor. factorRing packages the identities. multiply extends coordinates via movement and the image of 1 is explicit."
+    },
+    "ring.split.test.proof": {
+      "revision": "7121e1f2b36724d8b915e415628c63aa1d91befd",
+      "test": "tests/ring_splitting.lean",
+      "result": "passed",
+      "declaration": "Arche.RingSplitting.separateIff",
+      "sha256": "199e92373e014147e6f04beba438ba1c754428fe666936a08f0e0c9dd74bbf3d",
+      "local_imports": {"version": 1, "sha256": "0ebfc879b8cbb399af0e08d5ad82498db01e2ad1e9413d0648f709cb89a9235f"},
+      "evidence": "library/evidence/ring-splitting.md",
+      "scope": "rightFromOther in each position gives both absorptions. criterion yields centrality. multiply gives the converse."
+    }
+  }
+}

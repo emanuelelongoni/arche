@@ -1,0 +1,23 @@
+id: top.infinity.moving
+kind: statement
+cluster: top-infinity
+status: draft
+body: In the extension of discrete ℕ the sequence n ↦ n converges to ∞ and to no old point.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: moving
+references:
+- arche.infinity.lamps-answer
+requires:
+- atom: top.infinity.tail
+  capability: read
+  reason: Read convergence with a cutoff for each open.
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read opens, preimages, the discrete topology and continuity.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Use the order of natural indices starting at zero.

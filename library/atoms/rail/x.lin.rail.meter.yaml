@@ -1,0 +1,26 @@
+id: x.lin.rail.meter
+kind: problem
+cluster: rail
+status: draft
+body: For x = (5,0), q = (2t,t) and m(a,b) = a − 2b put B(v,w) = m(v)m(w). Check symmetry, bilinearity
+  and B(v,v) ≥ 0. Find every q minimising B(x − q,x − q). Test B(x − q,(2,1)) = 0 and diagnose
+  uniqueness. Restore ordinary distance and find the nearest q.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: meter
+references:
+- arche.rail.meter
+requires:
+- atom: lin.rail.device
+  capability: read
+  reason: Use this meter, target and rail.
+- atom: lin.maps.linear
+  capability: read
+  reason: Read the two laws for linear operators over the given field.
+- atom: lin.rail.real
+  capability: read
+  reason: Read the rail, the difference of real pairs and the squared distance.
+details:
+  hints:
+  - Read the meter on q and x − q.
+  - Inspect the divisor B(u,u) for u = (2,1), and the charge for moving by u.

@@ -1,0 +1,31 @@
+id: cat.forget.ticket
+kind: problem
+cluster: cat-forget
+status: draft
+body: Let f ∶ G → H be a group homomorphism. Suppose its underlying function is bijective. Find
+  its inverse function. Is this particular function a homomorphism? Explain why this settles
+  reflection of isomorphisms for U.
+source:
+  path: library/sources/S.p266-269.reflection.json
+  part: ticket
+references:
+- arche.forget.ticket
+requires:
+- atom: cat.forget.underlying
+  capability: read
+  reason: Know the original map preserves products.
+- atom: cat.forget.reflects
+  capability: read
+  reason: Specify the implication to check.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: Read bijective as one preimage per target element.
+task:
+  hints:
+  - ask: Write down the two inverse equations.
+    requires:
+    - cat.quotients.bijection
+    - cat.products.arrows
+  - ask: Inside the return function, write each factor as an image.
+    requires:
+    - cat.forget.underlying

@@ -1,0 +1,24 @@
+id: top.exponential.trips
+kind: statement
+cluster: top-exponential
+status: draft
+body: |-
+  Fix locally compact Hausdorff X, and any Z, Y. Use ordinary products and
+  compact-open on C(X, Y). Sending a continuous log g on X × Z to the family
+  T(g)(z)(x) = g(x, z) and a continuous family a to J(a)(x, z) = a(z)(x) gives
+  inverse bijections of Top(X × Z, Y) and Top(Z, C(X, Y)).
+source:
+  path: library/sources/B.p090-093.adjunction.json
+  part: trips
+references:
+- B.p102-105.exponential
+requires:
+- atom: top.family.directions
+  capability: read
+  reason: Read the input order for taking and reading rows.
+- atom: top.family.open
+  capability: read
+  reason: Identify the topology used for families.
+- atom: top.family.compact
+  capability: read
+  reason: Read the local and separation conditions on positions.

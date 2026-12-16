@@ -1,0 +1,33 @@
+id: top.infinity.singletons.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: A singleton is compact and open, so a neighbourhood of its point. Distinct singletons give
+  disjoint opens.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: singletons.proof
+references:
+- arche.infinity.lamps-answer
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: Use openness of all singletons.
+- atom: top.family.compact
+  capability: apply
+  reason: Apply the local and pair tests.
+- atom: top.infinity.compact-laws
+  capability: apply
+  reason: At small use finiteness of the singleton.
+proves: top.infinity.singletons
+steps:
+- id: small
+  output: Take each singleton as a compact neighbourhood.
+- id: pair
+  output: Separate the two points.
+  after:
+  - small
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.singletons
+  scope: The compact-neighbourhood convention and disjoint-open test.

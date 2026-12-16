@@ -1,0 +1,21 @@
+id: top.loops.chart
+kind: statement
+cluster: top-loops
+status: draft
+body: On C = ℝ/4ℤ points are closed and the quotient map is continuous. Removing [a] gives the continuous
+  chart taking the unique representative in (a, a + 4), inverse to r ↦ [r] on that interval.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: chart
+references:
+- arche.loops.coordinate
+requires:
+- atom: top.loops.circle
+  capability: read
+  reason: Use the same path-connected circle C and the notation [a] for the cut position.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read continuity of the projection and of the chosen representative on the punctured circle.
+annotations:
+  quoted:
+  - Pinned AddCircle.openPartialHomeomorphCoe, AddCircle.continuous_mk’ and Hausdorff instance.

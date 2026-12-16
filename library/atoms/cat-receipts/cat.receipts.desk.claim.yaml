@@ -1,0 +1,18 @@
+id: cat.receipts.desk.claim
+kind: refuted-claim
+cluster: cat-receipts
+status: draft
+body: Every persistent record on the two desks admits a classical complement among persistent
+  records.
+source:
+  path: library/sources/S.p474-477.relative.json
+  part: desk.claim
+references:
+- arche.receipts.desk
+requires:
+- atom: cat.receipts.stages
+  capability: read
+  reason: Restrict the quantifier to the given chain.
+- atom: cat.receipts.complement
+  capability: read
+  reason: Require disjointness and coverage.

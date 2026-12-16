@@ -1,0 +1,39 @@
+id: lin.swap.separable.proof
+kind: proof
+cluster: swap-field
+status: draft
+body: Look for a single polynomial controlling every element. Every z in K satisfies z⁴ = z,
+  so its minimal polynomial divides X⁴ − X over 𝔽₂. The latter polynomial has derivative 1.
+  Hence it is separable, as is each divisor.
+source:
+  path: library/sources/F.p204-207.four.json
+  part: argument
+references:
+- arche.swap.separate
+requires:
+- atom: lin.swap.field
+  capability: read
+  reason: Read K as an extension of the prime field.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: Use cardinality four to test every element of K.
+- atom: lin.swap.derivative
+  capability: apply
+  reason: Apply the derivative criterion to the common polynomial.
+proves: lin.swap.separable
+steps:
+- id: derivative
+  output: Since the derivative is 1, the polynomial is coprime to its derivative.
+- id: divide
+  after:
+  - derivative
+  output: The minimal polynomial of each z divides this separable polynomial by evaluation at
+    z.
+annotations:
+  quoted:
+  - Assume the derivative test, minimal polynomial divisibility and inheritance of separability
+    by factors.
+lean:
+  path: lean/Arche/Lessons/SwapField.lean
+  declaration: Arche.SwapField.separate
+  scope: Algebra.IsSeparable over k, by derivativeOne, minpoly.dvd, fourth and Polynomial.Separable.of_dvd.

@@ -1,0 +1,25 @@
+id: x.top.limits.switches
+kind: problem
+cluster: top-limits
+status: draft
+body: |-
+  Glue two discrete pairs at zero along a point to obtain Q. Let P consist of
+  pairs (i, ★) for i in the indiscrete pair, matching over a point. Construct a
+  continuous map giving (1, ★) at the left 1 and (0, ★) elsewhere. Change Q to
+  indiscrete, change P to discrete, then make both changes. Check continuity
+  of the class maps, both projections and your function in all four cases.
+source:
+  path: library/sources/B.p083-086.attachment.json
+  part: switches
+references:
+- arche.attachment.switches
+requires:
+- atom: top.limits.pushout
+  capability: read
+  reason: Form the quotient of two pairs by identifying their zeros.
+- atom: top.limits.pullback
+  capability: read
+  reason: Read the matching pairs over the one-point space.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Distinguish the two extreme lists of opens.

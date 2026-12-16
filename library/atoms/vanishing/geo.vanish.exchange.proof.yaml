@@ -1,0 +1,72 @@
+id: geo.vanish.exchange.proof
+kind: proof
+cluster: vanishing
+status: draft
+body: Include the real coefficients. Expansion gives (X − i)(X + i) and hence exactly i and −i as
+  roots. Over ℝ the quadratic is monic and irreducible by positivity on real inputs. It is the minimal
+  polynomial of both roots. Conjugation exchanges them. Since it preserves sums and products and
+  fixes each real coefficient, conjugating f(i) gives f(−i) for all real f. Invertibility makes vanishing
+  equivalent. Test X − i directly to separate the two with complex coefficients.
+source:
+  path: library/sources/F.p021-024.conjugates.json
+  part: exchange.proof
+references:
+- arche.vanish.exchange
+requires:
+- atom: lin.turn.fields
+  capability: apply
+  reason: Use nonnegative real squares in the ordered field, then i² = −1 for complex inputs.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read formal polynomials with the indicated coefficient ring.
+- atom: ring.reduction.root
+  capability: read
+  reason: Evaluate at a specified point and recognise vanishing.
+- atom: ring.content.maps
+  capability: apply
+  reason: Include coefficients from ℝ into ℂ, keeping X unchanged.
+- atom: geo.vanish.substitution
+  capability: apply
+  reason: Evaluate sums, products and powers pointwise, fixing coefficients.
+- atom: ring.reduction.quadratic
+  capability: apply
+  reason: Infer irreducibility from degree two and the absence of real roots.
+- atom: fld.choices.generator
+  capability: read
+  reason: Use monic polynomials of least degree vanishing at the chosen algebraic input.
+- atom: geo.vanish.conjugate
+  capability: read
+  reason: Compare the minimal polynomials over ℝ, even though the inputs lie in ℂ.
+- atom: geo.vanish.minimal
+  capability: apply
+  reason: Identify both minimal polynomials by monicity, irreducibility and vanishing.
+- atom: geo.vanish.conjugation
+  capability: apply
+  reason: Exchange i and −i by an invertible field map fixing ℝ, and transport sums and products.
+proves: geo.vanish.exchange
+steps:
+- id: changeInk
+  output: X stays fixed, and 1 maps to 1.
+  after: []
+- id: roots
+  output: The two linear factors give exactly the two inputs.
+  after:
+  - changeInk
+- id: irreducibleInk
+  output: Real positivity and degree give irreducibility.
+  after: []
+- id: sameTests
+  output: Conjugation fixes coefficients and preserves and reflects zero.
+  after: []
+- id: orbit
+  output: Read both minimal polynomials, the exchange and a separating complex test.
+  after:
+  - roots
+  - irreducibleInk
+  - sameTests
+lean:
+  path: lean/Arche/Lessons/Vanishing.lean
+  declaration: Arche.Vanishing.orbit
+  scope: changeInk transports coefficients, roots checks all complex inputs, irreducibleInk rules
+    out a real split. sameTests commutes evaluation with the real algebra automorphism. orbit gives
+    the swaps, both minimal polynomials, universal iff and unequal test values.

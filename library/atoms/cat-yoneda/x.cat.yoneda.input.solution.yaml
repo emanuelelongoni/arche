@@ -1,0 +1,43 @@
+id: x.cat.yoneda.input.solution
+kind: solution
+cluster: cat-yoneda
+status: draft
+body: Try prepending f ∶ B → A. It survives the identity input and works by associativity. For general
+  F read e = α_A(id_A) and build g ↦ F(g)(e) for every possible e in F(A). Composition gives the
+  square, the identity law returns e, and the original square for g returns α at g. For H_B this
+  forces exactly one f ∶ B → A.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: input.solution
+references:
+- arche.yoneda.input.answer
+requires:
+- atom: cat.yoneda.prepend
+  capability: apply
+  reason: Discover the query in the hom case.
+- atom: cat.yoneda.core.proof
+  capability: apply
+  reason: Use the construction and both inverse calculations.
+- atom: cat.yoneda.restricted
+  capability: apply
+  reason: Recover the direction and uniqueness of f.
+solves: x.cat.yoneda.input
+steps:
+- id: guess
+  output: Prepend and read.
+- id: extend
+  output: Move an arbitrary answer along g.
+  after:
+  - guess
+- id: undo
+  output: Check both orders.
+  after:
+  - extend
+- id: return
+  output: Identify the arrow B → A.
+  after:
+  - undo
+lean:
+  declaration: Arche.Yoneda.core
+  path: lean/Arche/Lessons/Category/Yoneda.lean
+  scope: Use pre before the two checks of core, then restricted for the final arrow.

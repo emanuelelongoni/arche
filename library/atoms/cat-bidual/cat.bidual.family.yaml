@@ -1,0 +1,38 @@
+id: cat.bidual.family
+kind: explanation
+cluster: cat-bidual
+status: draft
+body: The family is fixed once for all arrows. E is a natural transformation I ⇒ D by the variance
+  and square results. In finite dimensions its components are isomorphisms. Here I is the identity
+  functor.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: family
+references:
+- S.p305-308.family
+requires:
+- atom: cat.bidual.variance
+  capability: read
+  reason: Read D as the double dual functor.
+- atom: cat.bidual.iso
+  capability: read
+  reason: Use invertibility component by component.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: Check the quantifier over all arrows.
+- atom: cat.bidual.square
+  capability: read
+  reason: Use the equality at an arbitrary arrow.
+- atom: cat.bidual.invertible
+  capability: read
+  reason: Identify the extra conclusion in finite dimension.
+relations:
+- relation: illuminates
+  target: grp.abelian.double-dual
+  reason: The earlier evaluation uses characters into the multiplicative group of nonzero complex
+    numbers. Its proof and target differ.
+lean:
+  declaration: Arche.Bidual.square
+  path: lean/Arche/Lessons/Category/Bidual.lean
+  scope: With readAt and doubleComp this is the unbundled naturality assertion. natural packages
+    the finite case.

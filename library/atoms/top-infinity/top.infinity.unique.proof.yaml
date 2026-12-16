@@ -1,0 +1,55 @@
+id: top.infinity.unique.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: Send each old point to its image and ∞ to p. This is a bijection. Open sets pull back to
+  sets with open trace by the embedding. If p is present the missed set is compact by the forced
+  complement test. So the map is continuous. Compactness of X* and Hausdorffness of Y give a homeomorphism.
+  Injectivity forces the image of ∞ once all the old points are placed.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: unique.proof
+references:
+- arche.infinity.construction
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.infinity.embedding
+  capability: read
+  reason: Interpret the topology on the copy, the injection and its traces.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.infinity.valid.proof
+  capability: apply
+  reason: At continuity use the rule on all pulled-back opens.
+- atom: top.infinity.forced.proof
+  capability: apply
+  reason: At continuity use compactness of the missed set.
+- atom: top.infinity.cover.proof
+  capability: apply
+  reason: At inverse use compactness of the source.
+- atom: top.infinity.bijection
+  capability: apply
+  reason: At inverse apply the continuous bijection theorem.
+proves: top.infinity.unique
+steps:
+- id: bijection
+  output: Pair off the points.
+- id: continuity
+  output: Check preimages by traces and omissions.
+  after:
+  - bijection
+- id: inverse
+  output: Obtain a homeomorphism.
+  after:
+  - continuity
+- id: last
+  output: Force the value at ∞.
+  after:
+  - inverse
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.uniqueOver
+  scope: Unique homeomorphism from the model over X. No density or universe restriction on Y.

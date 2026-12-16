@@ -1,0 +1,21 @@
+id: ring.seq.shared
+kind: refuted-claim
+cluster: sequence-rings
+status: draft
+body: In F × F for F = ℝ or ℂ every subset closed under zero, sums, negatives and products and having
+  its own identity must contain (1, 1).
+source:
+  path: library/sources/R.x1.8.json
+  part: shared
+references:
+- arche.seq.pairs-back
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.conventions
+  capability: read
+  reason: Separate closure from the two possible identity demands.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Read (1, 1) as the identity of the product ring.

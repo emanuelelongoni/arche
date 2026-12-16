@@ -1,0 +1,43 @@
+id: fld.return.binary.solution
+kind: solution
+cluster: tower-return
+status: draft
+body: Use a compatible family of inverses of three and the surjectivity of restriction. Every
+  lift gives the disagreement on the cubic. Factorials determine a map by unique extension of
+  the restricted functions. Double fixing recovers just the closed subgroups and returns a closed
+  subgroup with the same fixed field. The power subgroup fails recovery in both towers.
+source:
+  path: library/study/tower-return.html
+references: []
+solves: fld.return.binary
+requires:
+- atom: fld.frobenius.restriction
+  capability: apply
+  reason: Lift a compatible binary family and read back its restrictions.
+- atom: fld.frobenius.cube.proof
+  capability: apply
+  reason: Obtain the compatible inverses of three including index zero.
+- atom: fld.return.cubic
+  capability: apply
+  reason: Compare the given lift with Frobenius on the two fields.
+- atom: fld.finite.fixed-field
+  capability: compute
+  reason: At q = 2 the cubic has eight elements.
+- atom: fld.frobenius.factorials.proof
+  capability: apply
+  reason: Use the uniqueness of extension from factorial stages for functions into Ω.
+- atom: fld.finite.cofinality.proof
+  capability: apply
+  reason: Use a single field generator for necessity and a finite stage containing any element
+    for sufficiency.
+- atom: fld.return.recover
+  capability: apply
+  reason: Identify both the returned field and the recovered subgroups.
+- atom: fld.return.exact.witness
+  capability: apply
+  reason: Test the power subgroup on both specific towers.
+lean:
+  path: lean/Arche/Lessons/TowerReturn.lean
+  declaration: Arche.TowerReturn.compareTowers
+  scope: The factorial criterion and two power tests. Use liftExists, cubic, returnField, recover
+    and returnedClosed for the preceding and general parts.

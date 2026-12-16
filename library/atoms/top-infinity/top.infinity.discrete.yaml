@@ -1,0 +1,25 @@
+id: top.infinity.discrete
+kind: statement
+cluster: top-infinity
+status: draft
+body: For discrete D the extension D* is compact Hausdorff. The old subsets remain open and an
+  open about ∞ omits only finitely many points, with the converse. If D is finite then D* is discrete
+  and ∞ isolated. The old copy is dense exactly for infinite D.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: discrete
+references:
+- arche.infinity.lamps-answer
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read opens, preimages, the discrete topology and continuity.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.base.dense
+  capability: read
+  reason: Test the image against every nonempty open.

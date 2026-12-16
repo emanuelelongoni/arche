@@ -1,0 +1,16 @@
+id: fld.return.match
+kind: statement
+cluster: tower-return
+status: draft
+body: On a directed tower of finite fields with union E, if σ belongs to g(f(H)) then on every
+  listed stage D it has the same restriction as some member of H.
+source:
+  path: library/study/tower-return.html
+references: []
+requires:
+- atom: fld.frobenius.context
+  capability: read
+  reason: Use actual stages and automorphisms fixing the finite base field.
+- atom: fld.return.fixing
+  capability: read
+  reason: Interpret f and g as the fixed field and the pointwise fixing subgroup.

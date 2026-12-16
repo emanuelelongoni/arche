@@ -1,0 +1,32 @@
+id: cat.square.recovery.witness
+kind: witness
+cluster: cat-square
+status: draft
+body: |-
+  Choose inputs that agree after reading. Both (4, 7) and (3, 6) read 3.
+  Thus t(3) would have to be both (4, 7) and (3, 6), forcing 4 = 3 on
+  their first entries.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: recovery.witness
+references:
+- arche.square.note.answer
+refutes: cat.square.recovery
+requires:
+- atom: cat.square.temperature
+  capability: apply
+  reason: Evaluate the same reader on two distinct pairs.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Evaluate the claimed identity on both pairs.
+steps:
+- id: collision
+  output: Both readings are 3.
+- id: force
+  after:
+  - collision
+  output: An alleged recovery function would identify distinct first entries.
+lean:
+  declaration: Arche.SlipSquare.collision
+  path: lean/Arche/Lessons/Category/SlipSquare.lean
+  scope: The two given readings and impossibility of a function retracting r on all pairs.

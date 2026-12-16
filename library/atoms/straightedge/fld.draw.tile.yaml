@@ -1,0 +1,17 @@
+id: fld.draw.tile
+kind: statement
+cluster: straightedge
+status: draft
+body: The positive square root of two is constructible and has degree two over ℚ.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: tile
+references:
+- arche.draw.double.answer
+requires:
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Interpret the degree as dimension over the indicated field.

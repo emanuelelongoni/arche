@@ -1,0 +1,17 @@
+id: x.top.net.b
+kind: problem
+cluster: top-nets
+status: draft
+body: For a proper filter F show that D of marked members under reverse inclusion is directed.
+source:
+  path: library/sources/B.x3.5.json
+  part: b
+references:
+- B.x3.5.b
+requires:
+- atom: top.net.marks
+  capability: read
+  reason: Use all points and the specified comparisons.
+- atom: top.net.stages
+  capability: read
+  reason: Check nonemptiness, reflexivity, transitivity and a bound for every pair.

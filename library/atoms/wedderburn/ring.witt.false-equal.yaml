@@ -1,0 +1,16 @@
+id: ring.witt.false-equal
+cluster: wedderburn
+kind: refuted-claim
+status: draft
+body: |-
+  Let a, d, n be positive integers, a > 1 and d ≤ n. If aᵈ − 1 ∣ aⁿ − 1 then Φₙ(a)
+  ∣ (aⁿ − 1)/(aᵈ − 1).
+source:
+  path: library/sources/A.xVII.5.13.json
+  part: boundary
+references:
+- arche.witt.trials
+requires:
+- atom: ring.witt.cyclotomic
+  capability: read
+  reason: Interpret Φₙ as the product indexed by primitive roots.

@@ -1,0 +1,17 @@
+id: fld.fixing.groups
+kind: statement
+cluster: fixing
+status: draft
+body: Every subgroup of G = Aut(E/ℚ) is a pointwise fixer of ℚ, E, ℚ(r), ℚ(i) or ℚ(s).
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: groups
+references:
+- arche.fixing.diamond.answer
+requires:
+- atom: fld.fixing.context
+  capability: read
+  reason: Use the specified elements r, i and s inside the eighth cyclotomic field.
+- atom: fld.fixing.notation
+  capability: read
+  reason: Keep the field and subgroup inputs distinct in the two maps.

@@ -1,0 +1,17 @@
+id: ring.seq.roman
+kind: definition
+cluster: sequence-rings
+status: draft
+body: In a ring R a subring in Roman’s sense contains 0 and 1 of R and is closed under addition,
+  negatives and multiplication. We use the quoted additive subgroup and product test in Theorem
+  1.40.
+source:
+  path: library/sources/R.p025-028.subring.json
+  part: roman
+references:
+- R.p025-028.subring
+- R.p025-028.criterion
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Identify the operations and both constants to retain.

@@ -1,0 +1,37 @@
+id: top.weights.normalise
+kind: statement
+cluster: top-weights
+status: draft
+body: Let fᵢ be continuous nonnegative real functions on X with locally finite supports inside their
+  respective Uᵢ. Assume at each x some fᵢ(x) is positive. Then T is positive and the quotients fᵢ/T
+  give a subordinate partition of unity with exactly the same supports.
+source:
+  path: library/study/weights.html
+  first: 110
+  last: 121
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets and continuity by inverse images.
+- atom: top.family.line
+  capability: read
+  reason: Read values in the ordinary real line.
+- atom: top.family.compact
+  capability: read
+  reason: Use only the neighbourhood and least closed superset conventions.
+- atom: top.weights.support
+  capability: read
+  reason: Use the closure of the nonzero set as support.
+- atom: top.weights.finite
+  capability: read
+  reason: Read local and point finiteness, counting indices of sets.
+- atom: top.weights.total
+  capability: read
+  reason: Read the pointwise sum using only nonzero terms.
+- atom: top.weights.partition
+  capability: read
+  reason: Read subordination by inclusion of each closed support and the sum-one requirement.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Read the real inequalities and finite arithmetic.

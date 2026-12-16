@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can the teams work apart? · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+<header><strong>Archē</strong> Algebra and topology</header>
+<main>
+  <div class="meta">A comparison <span>Draft</span></div>
+  <h1>Can the teams work apart?</h1>
+  <p class="lead">Two teams each give you a map on their own piece.
+    You want one map on the whole. Would you let the teams work without
+    talking to one another?</p>
+  <p>First take two subspaces U and W of a vector space V over a field.
+    They span V together and meet only at zero. Each team has a basis of
+    its piece and gives you a linear map to the same vector space.</p>
+  <p>Now take two spaces X and Y. A third space Z tells you which points
+    to join. For continuous maps f from Z to X and g from Z to Y, glue
+    f(z) to g(z) for every z in Z. The teams offer continuous maps a
+    from X and b from Y to a common space. We want a continuous map from
+    the resulting quotient.</p>
+  <p>In each setting, what must you check before accepting the two maps?
+    Once you have a map, where would you test a rival for equality?</p>
+  <label for="comparison">My comparison</label>
+  <textarea id="comparison" rows="4" autocomplete="off"></textarea>
+  <details>
+    <summary>Hint · where might two instructions compete?</summary>
+    <div><p>Try naming a point from both sides. Would the teams have
+      to discuss its value, or do the rules already decide it?</p></div>
+  </details>
+  <section>
+    <h2>Try either construction</h2>
+    <p>Each opens in a new tab. Close it to keep your notes here. If
+      bases or quotient spaces are new, start at the top of that lesson.</p>
+    <a href="basis-extension.html#sum" target="_blank" rel="noopener">Join maps on a direct sum</a><br>
+    <a href="topology.html#glue" target="_blank" rel="noopener">Try the pushout of two pairs</a><br>
+    <a href="#comparison">Return to my comparison</a>
+  </section>
+  <details class="solution">
+    <summary>Compare the arguments</summary>
+    <div>
+      <p><strong>The linear teams can work apart.</strong> The bases
+        together form a basis of V. In the proof, splitting a zero relation
+        puts each side in the intersection. This is where meeting only
+        at zero matters. Prescribe the teams’ values on the joined basis,
+        extend once, then check each restriction on its own basis.
+        A rival agrees on the joined basis, so uniqueness of linear
+        extension settles the question.</p>
+      <p><strong>Try that last move on the glued space.</strong> What
+        replaces a basis vector? Each class has a representative in X
+        or Y. Any rival has its value there prescribed by a or b.
+        That settles uniqueness. It leaves one awkward question.
+        What if another representative gives a different instruction?</p>
+      <p>Check that a(f(z)) = b(g(z)) for each z, written
+        a ∘ f = b ∘ g. This agreement survives reversing and chaining
+        identifications. Now the two maps give one value per class.
+        The quotient continuity test applies because the restrictions
+        are continuous. In the two-pair exercise, check what the lamp
+        does at the two zeros before asking what it does at the tips.</p>
+      <p>In both arguments ask where a rival could still disagree.
+        The basis extension argument supplies no continuity test.
+        The step about representatives supplies no linear extension.</p>
+      <a href="#comparison">Revisit my answer</a>
+    </div>
+  </details>
+  <details class="evidence">
+    <summary>Evidence for the two steps</summary>
+    <div>
+      <p>Try the same
+        <a target="_blank" rel="noopener" href="../atoms/techniques/tech.carry-over-by-analogy.yaml">analogy</a>
+        in reverse. This is a question about two arguments. Neither
+        theorem is a prerequisite for the other.</p>
+      <p>Read the
+        <a target="_blank" rel="noopener" href="../atoms/linear-maps/lin.maps.glue.proof.yaml" data-step="glue">linear proof at glue</a>
+        beside the
+        <a target="_blank" rel="noopener" href="../atoms/top-limits/top.limits.pushout.factor.proof.yaml" data-step="unique">pushout proof at unique</a>.
+        Compare their restrictions and the data that determine each rival.
+        See the <a target="_blank" rel="noopener" href="../evidence/basis-extension.md">basis guide</a>
+        and <a target="_blank" rel="noopener" href="../evidence/topology.md">topology guide</a> for
+        the hypotheses and Lean declarations. The original lessons
+        retain their own source maps and practice.</p>
+    </div>
+  </details>
+</main>
+</body>
+</html>

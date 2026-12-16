@@ -1,0 +1,15 @@
+id: lin.turn.extension
+kind: definition
+cluster: quarter-turn
+status: draft
+body: For a matrix with entries in K and an extension L of K, the L-spectrum means the spectrum
+  computed with those entries embedded in L, acting on columns over L.
+source:
+  path: library/sources/L.p175-178.turn.json
+  part: extension
+references:
+- L.p175-178.extend
+requires:
+- atom: lin.turn.eigen
+  capability: apply
+  reason: Require a nonzero arrow, with both entries and the multiplier in the indicated field.

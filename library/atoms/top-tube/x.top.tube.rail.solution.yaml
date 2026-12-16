@@ -1,0 +1,32 @@
+id: x.top.tube.rail.solution
+kind: solution
+cluster: top-tube
+status: draft
+body: Take V = ℝ and W = (−1,1). The safe region is open as a union of open rectangles. The setting
+  meets both dial tests. Either x < 2/3 or x ≥ 2/3 > 1/3. But 3/2 works at 1 and fails at 0. For
+  the general case keep all admissible pairs, cut down and intersect the matching second columns.
+  For no pairs use ∅ and Z.
+source:
+  path: library/sources/B.p047-050.tube.json
+  part: rail.solution
+references:
+- arche.tube.heaters
+requires:
+- atom: top.family.line
+  capability: apply
+  reason: Use the order and usual intervals to check both branches and the endpoint failure.
+- atom: top.family.background
+  capability: apply
+  reason: Use products of open intervals for the two safe rectangles.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Take the union of the two opens.
+- atom: top.tube.widen.proof
+  capability: apply
+  reason: For the general case and empty rail use list, select, join and match.
+solves: x.top.tube.rail
+lean:
+  path: lean/Arche/Lessons/Tube.lean
+  declaration: Arche.Tube.rail
+  scope: Concrete opens, the interval about zero for every real position, and both endpoint tests
+    at 3/2. For the abstract part see widen and noPairs.

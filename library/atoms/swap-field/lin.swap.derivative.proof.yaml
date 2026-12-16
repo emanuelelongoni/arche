@@ -1,0 +1,26 @@
+id: lin.swap.derivative.proof
+kind: proof
+cluster: swap-field
+status: draft
+proves: lin.swap.derivative
+body: Apply the formal power rule to obtain 4X³ − 1. In 𝔽₂ the coefficient 4 vanishes and −1
+  equals 1.
+source:
+  path: library/study/swap-field.html
+references:
+- F.p204-207.four
+requires:
+- atom: lin.swap.field
+  capability: apply
+  reason: Reduce 4 and −1 in 𝔽₂.
+steps:
+- id: power
+  output: Differentiate both terms.
+- id: scalars
+  after:
+  - power
+  output: Reduce both coefficients modulo two.
+lean:
+  path: lean/Arche/Lessons/SwapField.lean
+  declaration: Arche.SwapField.derivativeOne
+  scope: The power rule gives 4X³ − 1 and both scalar reductions take place in 𝔽₂.

@@ -1,0 +1,36 @@
+id: fld.frobenius.factorials.proof
+kind: proof
+cluster: frobenius
+status: draft
+body: Think of a restriction as a function to Ω. These functions form a cocone since evaluation
+  does not change along an inclusion. Equal maps agree on factorial stages. Conversely the common
+  factorial cocone extends uniquely to all degrees by the change-of-stages theorem. Both systems
+  of functions are such extensions, so agree everywhere by coverage.
+source:
+  path: library/study/frobenius.html
+references: []
+proves: fld.frobenius.factorials
+requires:
+- atom: cat.cofinal.fields
+  capability: apply
+  reason: Apply unique extension of factorial cocones specifically to the field diagram with
+    target Ω.
+- atom: fld.finite.locate
+  capability: apply
+  reason: Pass from agreement on every finite field to equality at an arbitrary element.
+steps:
+- id: cocone
+  output: Restrictions give cocones and equality implies agreement.
+- id: extend
+  output: A common factorial restriction forces equal extensions.
+  after:
+  - cocone
+- id: evaluate
+  output: Every point is in a finite stage.
+  after:
+  - extend
+lean:
+  declaration: Arche.Frobenius.factorialTest
+  path: lean/Arche/Lessons/Frobenius.lean
+  scope: legs builds the concrete cocones. factorialTest applies CofinalStages.fieldReturn to
+    both.

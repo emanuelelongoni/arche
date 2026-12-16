@@ -1,0 +1,75 @@
+{
+  "guide": "library/evidence/baire.md",
+  "imports": {
+    "top.baire.build.proof": {
+      "revision": "8101104bd1b486a327e1a4f16f781181422cd428",
+      "test": "tests/baire.lean",
+      "result": "passed",
+      "declaration": "Arche.Baire.build",
+      "sha256": "7eb30d0d1e2a4a6ffa1fd883452329dbb7ce5fe292f8747eb9dbb8847c45e7e8",
+      "local_imports": {"version": 1, "sha256": "cc49d2faabbb2589724e6c94a04c74339d9246185b04eaf839bc9a0da2f490da"},
+      "evidence": "library/evidence/baire.md",
+      "scope": "Uses fit for the first and all later choices. Classical.choose supplies a response function. No completeness."
+    },
+    "top.baire.cauchy.proof": {
+      "revision": "8101104bd1b486a327e1a4f16f781181422cd428",
+      "test": "tests/baire.lean",
+      "result": "passed",
+      "declaration": "Arche.Baire.cauchy",
+      "sha256": "ab01941e99b0e992570dfa1153bca1d63d1c07738d73866a1f8749659a8865de",
+      "local_imports": {"version": 1, "sha256": "cc49d2faabbb2589724e6c94a04c74339d9246185b04eaf839bc9a0da2f490da"},
+      "evidence": "library/evidence/baire.md",
+      "scope": "The pairwise Metric.cauchySeq_iff, with explicit trip via the nth centre."
+    },
+    "top.baire.fit.proof": {
+      "revision": "8101104bd1b486a327e1a4f16f781181422cd428",
+      "test": "tests/baire.lean",
+      "result": "passed",
+      "declaration": "Arche.Baire.fit",
+      "sha256": "4e5c7bc1cccbf0300628bf2e98cdf95406343b0ec11b2e42ad2116bb12e1449b",
+      "local_imports": {"version": 1, "sha256": "cc49d2faabbb2589724e6c94a04c74339d9246185b04eaf839bc9a0da2f490da"},
+      "evidence": "library/evidence/baire.md",
+      "scope": "Gives the exact minimum and both containments, without identifying closure with the closed ball."
+    },
+    "top.baire.keep.proof": {
+      "revision": "8101104bd1b486a327e1a4f16f781181422cd428",
+      "test": "tests/baire.lean",
+      "result": "passed",
+      "declaration": "Arche.Baire.keep",
+      "sha256": "f3464daa65f037f51843227dbbfcf7191d05b0d686f16b0e29eb5465eabf46de",
+      "local_imports": {"version": 1, "sha256": "cc49d2faabbb2589724e6c94a04c74339d9246185b04eaf839bc9a0da2f490da"},
+      "evidence": "library/evidence/baire.md",
+      "scope": "Assumes only that this sequence converges. Gives all closure memberships and the full intersection."
+    },
+    "top.baire.nested.proof": {
+      "revision": "8101104bd1b486a327e1a4f16f781181422cd428",
+      "test": "tests/baire.lean",
+      "result": "passed",
+      "declaration": "Arche.Baire.nested",
+      "sha256": "04601ba685c5b6bd81494ef3bc60b9a5cbd546ade84a97f79728d02efc484172",
+      "local_imports": {"version": 1, "sha256": "cc49d2faabbb2589724e6c94a04c74339d9246185b04eaf839bc9a0da2f490da"},
+      "evidence": "library/evidence/baire.md",
+      "scope": "Calls sequence for the construction and limit. Countable I in an independent universe, no inhabitant assumed in I or X."
+    },
+    "top.baire.puncture.proof": {
+      "revision": "8101104bd1b486a327e1a4f16f781181422cd428",
+      "test": "tests/baire.lean",
+      "result": "passed",
+      "declaration": "Arche.Baire.puncture",
+      "sha256": "9789e5e3f185c2c133873cb7eca0fe54ced15dbdd87970e9a1688a024e466c9e",
+      "local_imports": {"version": 1, "sha256": "cc49d2faabbb2589724e6c94a04c74339d9246185b04eaf839bc9a0da2f490da"},
+      "evidence": "library/evidence/baire.md",
+      "scope": "Uses isOpen_compl_singleton, then constructs a survivor in every nonempty open. Applies to ℚ and ℝ."
+    },
+    "top.baire.tail.proof": {
+      "revision": "8101104bd1b486a327e1a4f16f781181422cd428",
+      "test": "tests/baire.lean",
+      "result": "passed",
+      "declaration": "Arche.Baire.tail",
+      "sha256": "48bebb4d87c93a5342fe18415f4fd253764a2a075418f2c53495802fb44b6dcc",
+      "local_imports": {"version": 1, "sha256": "cc49d2faabbb2589724e6c94a04c74339d9246185b04eaf839bc9a0da2f490da"},
+      "evidence": "library/evidence/baire.md",
+      "scope": "Uses induction on the index inequality, including i = n."
+    }
+  }
+}

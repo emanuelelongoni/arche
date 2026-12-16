@@ -1,0 +1,21 @@
+id: x.top.trace.colour.solution
+kind: solution
+cluster: top-trace
+status: draft
+body: Read the fibres of a nonconstant map to obtain a separation. In reverse label the disjoint pieces
+  by the two colours. Their openness gives continuity, their nonemptiness gives both values. Both
+  tests pass on ∅.
+source:
+  path: library/sources/B.x2.1.json
+  part: colour.solution
+references:
+- arche.trace.colours
+requires:
+- atom: top.trace.test.proof
+  capability: apply
+  reason: Use both failure constructions and their continuity checks.
+solves: x.top.trace.colour
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.twoColours
+  scope: The same two directions as the proof. See emptyTest for vacuity.

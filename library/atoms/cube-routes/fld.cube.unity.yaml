@@ -1,0 +1,26 @@
+id: fld.cube.unity
+kind: definition
+cluster: cube-routes
+status: draft
+body: A primitive cube root of unity ζ in ℂ is a number of multiplicative order three. Use ζ = exp(2πi/3),
+  with i² = −1, and number the candidates xⱼ = ζʲa for j = 0,1,2.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: unity
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Interpret order as least positive exponent giving 1.
+- atom: fld.cube.setup
+  capability: read
+  reason: Bind a and choose complex scalars.
+annotations:
+  quoted:
+  - Complex.isPrimitiveRoot_exp at n = 3.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.primitive
+  scope: The quoted complex exponential has exact order three.
+references:
+- F.cube.unity
+- arche.cube.missing.answer

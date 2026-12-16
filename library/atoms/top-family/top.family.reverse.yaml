@@ -1,0 +1,16 @@
+id: top.family.reverse
+kind: statement
+cluster: top-family
+status: draft
+body: |-
+  For locally compact Hausdorff X and arbitrary Y, evaluation E(f, x) = f(x) is
+  continuous on C(X, Y) × X with compact-open and the ordinary product.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: reverse
+references:
+- arche.family.order
+requires:
+- atom: top.family.open
+  capability: read
+  reason: Use the compact-open topology on the first factor.

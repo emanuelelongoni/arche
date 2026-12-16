@@ -1,0 +1,18 @@
+id: grp.actions.stuck-switch
+kind: problem
+cluster: actions
+status: draft
+body: |-
+  A controller represents an even number of presses by e and an odd number by p.
+  Its group law counts presses modulo two. For both buttons e leaves a lamp alone.
+  On the working button p toggles the lamp. On the stuck button p always turns it on.
+
+  Starting both off and on, trace each button twice. For which button does the
+  controller give a left action on the two states? Check doing nothing as well as composing moves.
+source:
+  path: library/study/two-point-action.html
+references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Identifies the identity and composition laws the controller must respect.

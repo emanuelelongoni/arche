@@ -1,0 +1,21 @@
+id: top.infinity.escape
+kind: statement
+cluster: top-infinity
+status: draft
+body: For Hausdorff X a sequence in X converges to ∞ in X* exactly when for each compact K in
+  X there exists N such that aₙ ∉ K for every n ≥ N.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: escape
+references:
+- arche.infinity.travel-answer
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.infinity.tail
+  capability: read
+  reason: Read convergence with a cutoff for each open.

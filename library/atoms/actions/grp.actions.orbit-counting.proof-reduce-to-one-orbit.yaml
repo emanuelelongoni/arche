@@ -40,3 +40,19 @@ requires:
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: Compute equal stabiliser orders inside each transitive orbit.
+steps:
+- id: splitRow
+  output: The fixed points of each g split over the restricted actions.
+- id: splitRows
+  after: [splitRow]
+  output: Add over g and exchange the order of summation.
+- id: oneOrbitTotal
+  inputs: [Nonempty X, IsPretransitive G X]
+  output: On a nonempty transitive piece the fixing pairs total |G| by equal column sizes.
+- id: splitFirst
+  after: [splitRows, oneOrbitTotal]
+  output: Apply the transitive case on each actual orbit and divide by the group order.
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitCounting.lean
+  declaration: Arche.OrbitCounting.splitFirst
+  scope: The finite average in ℚ by restricted actions. Only the local calculation assumes a nonempty transitive action.

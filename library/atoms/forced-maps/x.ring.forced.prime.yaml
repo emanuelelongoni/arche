@@ -1,0 +1,26 @@
+id: x.ring.forced.prime
+kind: problem
+cluster: forced-maps
+status: draft
+body: For an arbitrary prime p can reduction be recovered by a unique ring map on classes modulo 2p,
+  or modulo p + 1? Can it extend to ℚ? Explain the role of 1. For two names of the same rational, both
+  with denominators nonzero before and after reduction, compare their reduced values. Can 1/p have such
+  a name? Compare 1/1 and p/p.
+source:
+  path: library/sources/R.p109-112.maps.json
+  part: prime
+references:
+- arche.forced.prime
+requires:
+- atom: ring.forced.reduction
+  capability: read
+  reason: Interpret the reduction map ρ and its prime field.
+- atom: ring.forced.generator
+  capability: read
+  reason: Read the supplied criterion for the ideals (2p) and (p + 1).
+- atom: ring.forced.rationals
+  capability: read
+  reason: Allow all integer names of one rational.
+- atom: ring.forced.classeslaw
+  capability: read
+  reason: Interpret integer classes and the maps out of them.

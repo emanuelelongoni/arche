@@ -1,0 +1,16 @@
+id: lin.coords.recover
+kind: statement
+cluster: coordinates
+status: draft
+body: |-
+  Every signal (x, y) has exactly one setting on each of (L, R) and
+  (M, D), respectively (x, y) and ((x + y)/2, (x − y)/2).
+source:
+  path: library/sources/L.p073-076.desks.json
+  part: recover
+references:
+- arche.coords.mix.answer
+requires:
+- atom: lin.coords.desk
+  capability: read
+  reason: Keep the two rational slider orders fixed.

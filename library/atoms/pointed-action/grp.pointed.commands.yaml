@@ -1,0 +1,22 @@
+id: grp.pointed.commands
+kind: statement
+cluster: pointed-action
+status: draft
+body: For every left action on X, the map u ↦ g·u has inverse u ↦ g⁻¹·u. The permutation for kg applies
+  g first and then k.
+source:
+  path: library/study/pointed-action.html
+  first: 68
+  last: 72
+references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Read the two left action laws.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Interpret product as composition.
+relations:
+- relation: specialises
+  target: grp.actions.two-forms-agree
+  reason: This is only the passage from action laws to acting permutations, part 1.

@@ -1,0 +1,57 @@
+id: top.windows.agree.proof
+kind: proof
+cluster: top-windows
+status: draft
+body: Fence off one path component P in an open U. Through the same point x take the connected component
+  C. Since P is connected, P lies in C. Both P and its complement in U are open, the latter because
+  every point of it belongs to another open path component. Meeting both sides would separate C.
+  It meets P at x so lies in P.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: agree.proof
+references:
+- arche.windows.paths-answer
+requires:
+- atom: top.windows.local-path
+  capability: apply
+  reason: At open use the local path hypothesis.
+- atom: top.windows.path-test.proof
+  capability: apply
+  reason: At open obtain openness of every path component relative to U.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At open lift the intersections to X. At others test openness at every point.
+- atom: top.windows.path-components
+  capability: apply
+  reason: At include take a path connected piece through x. At others use disjointness of different
+    pieces.
+- atom: top.trace.forward.proof
+  capability: apply
+  reason: At include apply path implies connected to P as a subspace.
+- atom: top.windows.components
+  capability: apply
+  reason: At include contain P in C by maximality. At cut use connectedness of C.
+- atom: top.trace.connected
+  capability: apply
+  reason: At cut restrict both opens to C and rule out meeting both.
+proves: top.windows.agree
+steps:
+- id: open
+  output: Every path component of U is open even in X.
+- id: include
+  output: P is connected so lies in C.
+  after:
+  - open
+- id: others
+  output: The other path components supply open room in U ∖ P.
+  after:
+  - include
+- id: cut
+  output: C stays in P since C cannot meet both opens.
+  after:
+  - others
+lean:
+  path: lean/Arche/Lessons/Windows.lean
+  declaration: Arche.Windows.agree
+  scope: Uses byPaths and the relative complement via open neighbourhoods. No separation axiom on
+    X.

@@ -1,0 +1,18 @@
+id: top.sierpinski.empty
+kind: statement
+cluster: top-sierpinski
+status: draft
+body: With X empty there is one continuous row to S and one open patch. The patch read off is ∅
+  = X.
+source:
+  path: library/sources/B.p022-025.sierpinski.json
+  part: empty
+references:
+- B.p022-025.no-sites
+requires:
+- atom: top.sierpinski.rows
+  capability: read
+  reason: The file has one entry for each continuous function.
+- atom: top.limits.continuity
+  capability: read
+  reason: Count the open subsets of the empty set.

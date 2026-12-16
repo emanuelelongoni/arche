@@ -1,0 +1,16 @@
+id: fld.frobenius.unit
+kind: statement
+cluster: frobenius
+status: draft
+body: A residue of a natural number a is a unit modulo a positive integer n when a and n are
+  coprime.
+source:
+  path: library/study/frobenius.html
+references: []
+requires:
+- atom: ring.residues.quotient
+  capability: read
+  reason: Interpret products and inverses in the quotient ring.
+annotations:
+  quoted:
+  - The coprime criterion is used only in the sufficient direction, implemented by ZMod.unitOfCoprime.

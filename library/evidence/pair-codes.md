@@ -1,0 +1,113 @@
+# Reading two lamps through one dial
+
+M017 · [Study the question](../study/pair-codes.html) · [Cluster](../clusters/cat-products.json) · [Certificate](../../lean/Arche/Lessons/Category/PairCodes.lean) · [Import tests](../../tests/pair_codes.lean)
+
+## What this route needs
+
+Start with two on/off readings in a fixed order. The table defines the dial
+without requiring group theory. The wiring hints ask the reader to select rows,
+then copy a column. The guided route introduces functions, pointwise equality and
+composition. Choosing the short route assumes those skills. Both routes give
+the arrow directions and the product equations before the comparison.
+The comparison hints use the product test first at P as source, then with the
+same source and target. The last challenge uses only the product definition.
+Its hints select the uniqueness clause and then ask the reader to name a request.
+Neither challenge presupposes a previous answer. Learner readiness is unassessed.
+
+The [group comparison](../atoms/products/grp.products.product-unique-with-projections.yaml)
+and its [two-map proof](../atoms/products/grp.products.product-universal-property.proof-uniqueness-by-two-maps.yaml)
+supply an optional return for someone who knows homomorphisms. Locate the step
+that constructs a map into an ordinary direct product using elements. Here
+both arrows are obtained directly from the product equations. The group proof
+has different premises and a specified target. Its archived parent
+`grp.products.product-universal-property`, crosswalk and the pending reference
+ledgers supply no duplicate general result. The group technique
+`tech.map-into-a-product-by-components` also discusses kernels. No kernel argument,
+frozen node, or theorem about groups enters the proof here. Keep the candidate
+test in M005, the integer probe in M084 and the assembled return in M091 distinct.
+
+## How to inspect the arguments
+
+All names below live in `Arche.PairCodes`. The table uses false for off and true
+for on. Functions are arrows in Mathlib's category of small types, promoted by
+`↾`. In the general comparison the object and arrow universes vary independently.
+In Lean `u ≫ p` means p ∘ u. The diagram asks for exactly the two equations of
+`Binary`. The arrow rules and equality of functions on inputs are background
+laws supplied by `Category` and the category of types.
+
+| Study passage and draft atoms | What to check in Lean |
+| --- | --- |
+| [Dial](../atoms/cat-products/cat.products.dial.yaml), [first cue](../atoms/cat-products/cat.products.right-only.yaml), [both directions](../atoms/cat-products/cat.products.table.yaml) | `rightOnly` first keeps the two dark-left rows, then checks the right lamp. `table` checks the rows and both inverse equations by cases. |
+| [Changed wire](../atoms/cat-products/cat.products.wiring.yaml), [solution](../atoms/cat-products/cat.products.wiring.solution.yaml), [size test](../atoms/cat-products/cat.products.size-test.yaml), [witness](../atoms/cat-products/cat.products.size-test.witness.yaml) | `rewired` keeps the left reading. `dark`, `missing`, `bothOff` separate the failures. `count` exhibits the original bijection, still available for counting. The source of all switch settings forces a value at (off, on), contradicting `missing`. Restoration reuses `table`. |
+| [Arrow conventions](../atoms/cat-products/cat.products.arrows.yaml), [binary test](../atoms/cat-products/cat.products.binary.yaml), [switches](../atoms/cat-products/cat.products.switches.yaml), [dial product](../atoms/cat-products/cat.products.dial-product.yaml) | `switches` pairs pointwise and compares entries. `lookup` and `dial` use the two directions of `table` respectively. The common source may be empty or infinite. |
+| [Empty test](../atoms/cat-products/cat.products.empty.yaml), [statement](../atoms/cat-products/cat.products.empty-terminal.yaml), [proof](../atoms/cat-products/cat.products.empty-terminal.proof.yaml), [singleton](../atoms/cat-products/cat.products.singleton.yaml) | `emptyTest` eliminates the empty index in both directions. The terminal condition is an explicit unique arrow with no constraints. `singletonTerminal` uses Unit and pointwise equality. |
+| [Comparison](../atoms/cat-products/cat.products.comparison.yaml) and [direct proof](../atoms/cat-products/cat.products.comparison.proof-equations.yaml) | `stay` compares a self-map with the identity. In `comparison`, each product supplies a unique arrow, `homeP` and `homeQ` establish the two inverse laws by projection. `only` fixes the forward map. Mathlib's `Iso.ext` identifies bundled isomorphisms with equal forward maps. |
+| [Return to the dial](../atoms/cat-products/cat.products.theatre.yaml) | `theatre` applies `comparison`. The steps `forward` and `back` recover both functions from the two uniqueness clauses. |
+| [Challenge](../atoms/cat-products/cat.products.readings.yaml) and [solution](../atoms/cat-products/cat.products.readings.solution.yaml) | `sameReadings` chooses the composites of the first arrow, tests the rival with both hypotheses and uses uniqueness at their common source. |
+
+The tests check the types and guard the printed axiom sets. The general
+comparison and its theatre application report `propext`, `Classical.choice` and
+`Quot.sound`. The remaining declarations report either no axioms or just
+`propext` and `Quot.sound`. These are formal dependencies. The
+[Sage replay](replays/cat.products.dial.sage.json) separately lists the matching
+stops for all four requests in each wiring. It only checks the finite example.
+
+## Source boundaries and continuation
+
+Peter Smith, *Introducing Category Theory*, third edition 3.4a, physical pages
+108–142, printed pages 90–124. Edition S and SHA-256 are in the
+[challenge map](../sources/S.p132-135.q01.json). This is an original teaching route.
+Smith's pairing discussion motivates the lamps. His first proof of Theorem 39
+determines the order of the four proof steps. The projection notation uses
+P, Q and a subscript on the pairing in place of Smith's O, O′ and doubled
+brackets. We introduce that notation before using the theorem.
+
+The principal work key is `M017/S.p120-123/comparison/equations`. The table
+below maps this opening contribution onto the continuing assignment.
+All nine survey units remain open. Read each row's last cell as a further
+work key after prefixing `M017/<unit>/`. The listed residuals also require
+their questions, diagrams, commentary and proof alternatives to be indexed
+in context. No claim of exhaustive occurrence coverage is made here.
+
+| Unit | Located contribution, in source order | Open work |
+| --- | --- | --- |
+| S.p108-111 | §11.2(b), Def. 3* on 110 (92), motivates the two inverse checks in `table`. The dial is an original instance. | `coding/arithmetic` Compare the two number codes in §11.1, then the set implementations, footnotes, notation, both scheme laws and Thms 34–35. Check the nonempty conventions before translating the surjectivity arguments. |
+| S.p112-115 | §11.3, Def. 46 on 114 (96) motivates the single-row test. | `schemes/recovery` Reconstruct Thm 36 on pairing-preserving bijections and the distinct Thms 37–38. Track the unary-arrow discussion, its footnote and §12.1(a)'s diagram on 115 into 116. |
+| S.p116-119 | §12.1(b–c), Def. 47 on 116 (98) gives `binary` and its diagram. §12.2(1) on 117 (99) is illustrated for two lamps only. | `examples/all-sources` Link back to 115, reconcile the group counterexample with M005, and work through §12.2(1–8) including the preorder example continuing onto 120. |
+| S.p120-123 | §12.4(a), Thm 39 on 122–123 (104–105), first proof (i)–(vi), maps to `comparison.proof-equations`. | `comparison/wedges` Finish the preorder example, then Defs 48–50, the warning about other isomorphisms, the second proof via terminal objects. [Thm 40](product-swap.md) is now a separate draft. |
+| S.p124-127 | §12.5, Def. 51 on 124 (106), adapted in `binary`. | `transport/wedges` Thms 41–42, diagonal, comments in §12.6 and coproducts including all five examples. |
+| S.p128-131 | §13.2 on 129–130 (111–112), nullary paragraph only, maps to `empty-terminal.proof`. | `ternary/iteration` Ternary products and associativity, strict equality question, unary case, finite products, duals and infinite products. |
+| S.p132-135 | §14.1 challenge and §14.2(a) answer on 132–133 (114–115), Thm 47, tracked as `S.p132-135.q01` and `.answer`. [The next reading](product-swap.md) takes up 48 as q02. | `terminal/both-orders` Preserve Thms 49–52 as q03–06, including the initial-object question, mirror case, intervening remarks and the answer to 52 on 136. |
+| S.p136-139 | Backlink to the answer for q06 on 136 (118). | `arrow-products/components` Def. 60, the six challenges 53–58 and the answers through the start of 56. |
+| S.p140-142 | Backlink to Thm 56 on 139 (121). | `arrow-products/composition` Complete 56, connect answers 57–58 to their prompts, and treat both constructions of Thm 59 and the closing discussion. |
+
+[Which wire goes where?](../study/product-swap.html) takes up
+`M017/S.p132-135/swap/triangles` under [#272](https://github.com/emanuelelongoni/arche/issues/272).
+The [new handoff](product-swap.md) proposes
+`M017/S.p132-135/terminal/both-orders` next under [#180](https://github.com/emanuelelongoni/arche/issues/180).
+Claim it against the current frontier before writing.
+
+## Replay
+
+From the repository root use the [study preview setup](../study/README.md)
+and the [shared TauCeti pins](two-point-action.md). The root build imports the
+action and Yoneda examples alongside this module.
+
+```sh
+NODE_PATH="$PWD/build/study/node_modules" node --test tests/pair-codes.test.cjs
+python3 tools/source.py S.p132-135.q01
+python3 tools/source.py cat.products.readings.solution
+python3 tools/validate_atoms.py --report
+mkdir -p build/dot_sage
+DOT_SAGE="$PWD/build/dot_sage" timeout 60 sage -python library/evidence/replays/cat.products.dial.sage.py
+python3 tools/validate_atoms.py --lean-checks > build/atom-declarations.lean
+cd lean
+export LEAN_NUM_THREADS=2
+lake exe cache get
+lake build
+lake env lean --stdin < ../tests/pair_codes.lean
+lake env lean --stdin < ../build/atom-declarations.lean
+```
+
+All atoms are drafts. Independent mathematical review, assembled reading
+review and owner acceptance require separate decisions on the revision.

@@ -1,0 +1,21 @@
+id: cat.arrows.one-way.witness
+kind: witness
+cluster: cat-arrows
+status: draft
+body: |-
+  Take f(n) = (n, 2n) on integers and g(x, y) = y − x on integer pairs.
+  By the slip calculation both are additive, and reading any written
+  slip restores n. Writing after reading (4, 7) gives (3, 6).
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: one-way.witness
+references: [arche.round-trips.slips.answer]
+refutes: cat.arrows.one-way
+requires:
+- atom: cat.arrows.slips.solution
+  capability: apply
+  reason: Use its addition checks, the general integer identity and the failed pair identity.
+lean:
+  declaration: Arche.RoundTrips.slips
+  path: lean/Arche/Lessons/Category/RoundTrips.lean
+  scope: Additive group witness with both maps and both composite tests.

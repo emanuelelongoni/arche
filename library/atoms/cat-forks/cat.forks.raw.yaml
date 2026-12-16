@@ -1,0 +1,17 @@
+id: cat.forks.raw
+kind: refuted-claim
+cluster: cat-forks
+status: draft
+body: The relation of rows from any pair of functions on finite sets is transitive.
+source:
+  path: library/sources/S.p149-152.forks.json
+  part: raw
+references:
+- arche.forks.filing
+requires:
+- atom: cat.forks.row
+  capability: read
+  reason: Keep the two columns in order.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Use only the transitivity clause.

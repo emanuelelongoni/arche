@@ -1,0 +1,21 @@
+id: fld.finite.quoted-characteristic
+kind: statement
+cluster: finite-fields
+status: draft
+body: A field of order pⁿ with p prime and n positive has characteristic p. The copy of 𝔽ₚ given by
+  residues acting on 1 consists of the multiples of 1.
+source:
+  path: library/sources/F.x11.1.json
+  part: characteristic
+references:
+- arche.finite.count
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Read 𝔽ₚ as residues modulo the positive prime p.
+annotations:
+  quoted:
+  - Use charP_of_card_eq_prime_pow, ZMod.algebra and ZMod.natCast_zmod_surjective.

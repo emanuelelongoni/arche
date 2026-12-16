@@ -1,0 +1,14 @@
+id: fld.fixing.degree
+kind: statement
+cluster: fixing
+status: draft
+body: 'For a subfield K of a field L, [L : K] = 1 iff K = L.'
+source:
+  path: library/sources/F.x5.3.json
+  part: degree
+references:
+- F.x5.3
+requires:
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Read the degree using a basis over the smaller field.

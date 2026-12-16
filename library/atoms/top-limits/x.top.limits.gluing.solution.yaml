@@ -1,0 +1,37 @@
+id: x.top.limits.gluing.solution
+kind: solution
+cluster: top-limits
+status: draft
+body: |-
+  A point of Z joins the zeros. The centre and the two tips exhaust all possible
+  classes. Every subset has open inverse images in both discrete pieces and
+  therefore open inverse image in their disjoint union. The quotient is
+  discrete. Copy one side and keep the other dark, then exchange the sides. The
+  two lamps distinguish all three classes. The indiscrete rival keeps both legs
+  continuous but destroys the first extension. Only the identification of the
+  zeros used nonemptiness.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: gluing.solution
+references:
+- arche.topology.solutions
+requires:
+- atom: top.limits.gluing.points.proof
+  capability: apply
+  reason: Separate the three classes by two lamp readings.
+- atom: top.limits.pushout.coarsest.witness
+  capability: apply
+  reason: Rule out the competing topology by the left lamp.
+- atom: top.limits.coproduct
+  capability: apply
+  reason: Use openness in both pieces before passing to the quotient.
+- atom: top.limits.quoted-quotient
+  capability: apply
+  reason: Test openness of every subset by its full inverse image.
+lean:
+  declaration: Arche.TopologyTests.transfer
+  path: lean/Arche/Lessons/TopologyTests.lean
+  scope: The same constant function represents each leg on its tagged copy. Every subset
+    is open and the first lamp extends uniquely. See threePoints, brokenTransfer and
+    pushNotCoarsest for the other parts.
+solves: x.top.limits.gluing

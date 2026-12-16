@@ -1,0 +1,20 @@
+id: cat.products.swap-hint2
+kind: explanation
+cluster: cat-products
+status: draft
+body: |-
+  Ask Q for p₂, p₁. Make a separate request to P. Follow a round trip by each projection. What other arrow would have those same readings?
+source:
+  path: library/sources/S.p132-135.q02.json
+  part: swap-hint2
+references: [S.p132-135.q02.swap-hints]
+requires:
+- atom: cat.products.swap
+  capability: read
+  reason: Use the notation and the complete task before trying this hint.
+- atom: cat.products.binary
+  capability: apply
+  reason: Form the pairing into Q and look for the matching pairing into P.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compose each trip with a projection of its target.

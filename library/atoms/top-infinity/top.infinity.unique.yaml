@@ -1,0 +1,21 @@
+id: top.infinity.unique
+kind: statement
+cluster: top-infinity
+status: draft
+body: Given any embedding of X in a compact Hausdorff Y with remainder {p}, there is exactly one
+  homeomorphism X* → Y agreeing with i on X.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: unique
+references:
+- B.p098-101.unique
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.infinity.embedding
+  capability: read
+  reason: Interpret the topology on the copy, the injection and its traces.

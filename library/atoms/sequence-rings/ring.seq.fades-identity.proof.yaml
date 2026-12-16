@@ -1,0 +1,47 @@
+id: ring.seq.fades-identity.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+body: The modulus of each entry of 𝟙 is 1, failing ε = 1 at the proposed starting position itself.
+  If an identity e belonged, it would fix every pulse since each belongs to c₀(F). Its left law
+  forces e = 𝟙, contradicting membership.
+source:
+  path: library/sources/R.x1.8.json
+  part: fades-identity.proof
+references:
+- arche.seq.identity
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.ambient
+  capability: read
+  reason: Read the coordinate formulae and the constant sequences.
+- atom: ring.one-sided-identity
+  capability: read
+  reason: Interpret the left and right laws quantified over the restricted set.
+- atom: ring.seq.fades
+  capability: read
+  reason: Test the membership condition for c₀(F).
+- atom: ring.seq.sizes
+  capability: apply
+  reason: Use |1| = 1 at n = N to violate the strict tolerance ε = 1.
+- atom: ring.seq.pulse
+  capability: read
+  reason: Identify the recording with just one nonzero entry.
+- atom: ring.seq.single.proof
+  capability: apply
+  reason: Admit every pulse in c₀(F).
+- atom: ring.seq.forced.proof
+  capability: apply
+  reason: Force the value of an arbitrary proposed identity.
+proves: ring.seq.fades-identity
+steps:
+- id: outside
+  output: The modulus of each entry of 𝟙 is 1, failing ε = 1 at the proposed starting position itself.
+- id: forced
+  output: Every identity would have to be 𝟙.
+lean:
+  path: lean/Arche/Lessons/Rings/SequenceRings.lean
+  declaration: Arche.SequenceRings.fadesIdentity
+  scope: Exclusion of 𝟙 and of every internal two-sided identity by the pulse test.

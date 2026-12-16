@@ -1,0 +1,46 @@
+id: fld.return.exact.witness
+kind: witness
+cluster: tower-return
+status: draft
+body: Take the integral powers of φ. Their common fixed field is F, so its pointwise fixing subgroup
+  is G(E) and its Krull closure is also G(E). A lift of the binary root family on Ω, or its assembled
+  map on U, is outside the powers. Thus both groups have a nonclosed proper subgroup.
+source:
+  path: library/study/tower-return.html
+references: []
+refutes: fld.return.exact
+requires:
+- atom: fld.frobenius.fixed
+  capability: apply
+  reason: The powers fix exactly the degree-one stage F on these two towers.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: Use the subgroup of integral powers as H.
+- atom: fld.frobenius.strict
+  capability: apply
+  reason: Supply a map outside H in each ambient group.
+- atom: fld.return.recover
+  capability: apply
+  reason: Identify recovery with closedness in the Krull topology.
+- atom: fld.return.krull
+  capability: apply
+  reason: Identify the whole group with the closure of H.
+steps:
+- id: fixed
+  output: The common fixed field is the base.
+- id: ambient
+  output: Double fixing and topological closure give the full group.
+  after:
+  - fixed
+- id: outside
+  output: The binary root and a lift are outside the respective subgroups.
+- id: failure
+  output: Each subgroup fails recovery.
+  after:
+  - ambient
+  - outside
+lean:
+  path: lean/Arche/Lessons/TowerReturn.lean
+  declaration: Arche.TowerReturn.compareTowers
+  scope: The two powerResult conclusions expand to the common fixed field, both closures, properness
+    and failure of closedness.

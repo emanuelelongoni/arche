@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can the identity change sides? · Roman III 1.6 · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <header><strong>Archē</strong> <span>Rings</span></header>
+  <main>
+    <div class="meta">Roman III · 1.6 <span>Draft</span></div>
+    <h1>Can the identity change sides?</h1>
+    <p class="lead">Put <var>e</var> on the left of any element and that element comes back unchanged.
+      What happens if you put <var>e</var> on the right?</p>
+    <p>Let <var>R</var> be an associative ring. We allow multiplication to be
+      noncommutative and we assume no multiplicative identity at the outset.</p>
+    <p>Suppose <var>e</var> is the <em>only</em> left identity in <var>R</var>.
+      That means <var>ea = a</var> for every <var>a</var> in <var>R</var>, and no other
+      element does that for every <var>a</var>.</p>
+    <p><strong>Prove that <var>e</var> is a two-sided identity.</strong>
+      The missing half is <var>be = b</var> for every <var>b</var> in <var>R</var>.</p>
+    <p class="note">Use any method. The hints use the ring laws and additive cancellation.
+      The optional source comparison also uses arithmetic modulo 2.</p>
+
+    <details>
+      <summary>Which rules can I use?</summary>
+      <div>
+        <p>Under addition the elements form an abelian group. You can subtract
+          and cancel equal summands. Multiplication is associative and distributes
+          over addition on both sides. You have no general permission to swap
+          the factors of a product.</p>
+        <p>A left identity satisfies <var>ea = a</var> for all <var>a</var>.
+          A right identity satisfies <var>ae = a</var> for all <var>a</var>.
+          We want one element to do both jobs.</p>
+      </div>
+    </details>
+
+    <section>
+      <h2>Try it first</h2>
+      <label for="work">Your attempt</label>
+      <textarea id="work" rows="4" autocomplete="off" aria-describedby="privacy"></textarea>
+      <p class="note" id="privacy">This page never saves, sends or grades your writing.</p>
+      <details>
+        <summary>Hint 1 · What would let you use the hypothesis?</summary>
+        <div>
+          <p>To use uniqueness, you need another candidate for the job. What test
+            must it pass? Which letter in that test must you be free to vary?</p>
+        </div>
+      </details>
+      <details>
+        <summary>Hint 2 · Keep one letter fixed</summary>
+        <div>
+          <p>Fix <var>b</var>. You want to compare <var>b</var> and <var>be</var>.
+            Compare <var>ba</var> and <var>(be)a</var> instead. Can you rebracket the second
+            product? What happens if you add the difference between <var>b</var> and
+            <var>be</var> to <var>e</var>?</p>
+        </div>
+      </details>
+
+      <details class="solution">
+        <summary>Independent solution</summary>
+        <div>
+          <p>How much could we change <var>e</var> without anyone noticing when
+            they multiply by it on the left? Try changing it by exactly the amount
+            we hope is zero.</p>
+          <h3>Find the difference</h3>
+          <p>Fix <var>b</var> and write <var>d = b − be</var>. Multiply that
+            difference by any <var>a</var> on the right.</p>
+          <math display="block" aria-label="d times a equals b times a minus the product b e times a">
+            <mi>d</mi><mi>a</mi><mo>=</mo><mi>b</mi><mi>a</mi>
+            <mo>−</mo><mo>(</mo><mi>b</mi><mi>e</mi><mo>)</mo><mi>a</mi>
+          </math>
+          <p>Distributivity gave the two terms. Now associativity lets us read
+            <var>(be)a</var> as <var>b(ea)</var>. There is the <var>e</var> we know
+            how to use, just to the left of <var>a</var>. Since <var>ea = a</var>,
+            we get <var>da = ba − ba = 0</var>.</p>
+          <h3>Try adding it</h3>
+          <p>Now <var>(e + d)a = ea + da</var>, which is <var>a + 0 = a</var>.
+            Pause here. We chose <var>d</var> using <var>b</var> alone. The very
+            same <var>e + d</var> has passed the test for <em>every</em> <var>a</var>.</p>
+          <h3>Use uniqueness</h3>
+          <p>This is the first time we need the word “only”. Both candidates are
+            left identities, so <var>e + d = e</var>. Cancel <var>e</var> in the
+            additive group. Then <var>d = 0</var>, which says <var>b = be</var>.
+            Since <var>b</var> was arbitrary and <var>eb = b</var> was given,
+            <var>e</var> works on both sides.</p>
+          <p>Look back at your attempt. Where did you use uniqueness? If you
+            cancelled a factor on the right of a product, which hypothesis
+            allowed you to do that?</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Compare the printed answer</summary>
+        <div>
+          <h3>Where did 7 come from?</h3>
+          <p>On printed page 26 of Roman’s <em>Ring Theory</em> (PDF page 37),
+            the black headings go from 6 to 8. Between them there’s a blue answer
+            labelled 7. It tests a proposed left identity, invokes the uniqueness
+            of <var>e</var> and tries to settle what <var>be</var> is. That matches
+            6. The previous exercise asks about inverses, and 8 is about sequences.
+            We count one challenge here and keep the answer’s own label.</p>
+          <h3>Can you trust both lines?</h3>
+          <p>For each <var>b</var> the answer proposes <var>be − b − e</var>. It
+            claims this element fixes every <var>a</var> on the left. From
+            <var>be − b − e = e</var> it then concludes <var>be = e</var>.</p>
+          <p>Try <var>e = 1</var> and <var>b = 0</var>. Test the proposal on
+            <var>a = 1</var> in the integers. Now try arithmetic modulo two.
+            Can the first line work and the last one still fail?</p>
+          <details>
+            <summary>Check both tests and repair the answer</summary>
+            <div>
+              <p>In both rings 1 is a left identity. Any left identity <var>u</var>
+                must satisfy <var>u = u·1 = 1</var>. So both tests really do meet
+                the uniqueness hypothesis.</p>
+              <p><strong>Integers.</strong> The proposed element sends 1 to
+                <var>(0·1 − 0 − 1)·1 = −1</var>. It fails the very first test.</p>
+              <p><strong>Modulo two.</strong> This time <var>−1 = 1</var>.
+                The candidate equals <var>e</var> and fixes every <var>a</var> on
+                the left. Yet <var>be = 0 ≠ 1</var>. The final inference fails
+                even when we grant it the previous line.</p>
+              <h3>Keep the order and change the sign</h3>
+              <p>We want a contribution of <var>+a</var> at the end. Try
+                <var>be − b + e</var> instead. For any <var>b</var> and every
+                <var>a</var>, distributing gives</p>
+              <p><var>(be − b + e)a</var> = <var>(be)a − ba + ea</var><br>
+                = <var>b(ea) − ba + a</var><br>
+                = <var>ba − ba + a = a</var>.</p>
+              <p>We used associativity and the left identity law. Uniqueness now
+                gives <var>be − b + e = e</var>. Cancel the added <var>e</var>.
+                This leaves <var>be − b = 0</var>, so <var>be = b</var>.
+                Together with <var>eb = b</var>, that proves both laws.</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="evidence">
+        <summary>Sources and evidence</summary>
+        <div>
+          <p>Steven Roman, <em>Abstract Algebra III, Ring Theory</em> 2.0.0.
+            The <a href="../sources/R.x1.6.json" download target="_blank" rel="noopener">source map</a> keeps exercise 6
+            and answer 7 separate. See the
+            <a href="../atoms/ring-identities/ring.one-sided-identity.yaml" download target="_blank" rel="noopener">ring convention</a>.
+            Compare the draft
+            <a href="../atoms/ring-identities/x.ring.unique-left-identity.yaml" download target="_blank" rel="noopener">problem</a>
+            and <a href="../atoms/ring-identities/x.ring.unique-left-identity.solution.yaml" download target="_blank" rel="noopener">our own solution</a>
+            with <code>Arche.LeftIdentity.twoSided</code>.</p>
+          <p>For the two printed claims inspect the
+            <a href="../atoms/ring-identities/ring.left-identity.false-test.witness.yaml" download target="_blank" rel="noopener">integer test</a>
+            and <a href="../atoms/ring-identities/ring.left-identity.false-inference.witness.yaml" download target="_blank" rel="noopener">parity test</a>.
+            The <a href="../atoms/ring-identities/x.ring.unique-left-identity.repair.yaml" download target="_blank" rel="noopener">repaired argument</a>
+            is a separate Archē solution.</p>
+          <p>The <a href="../../lean/Arche/Lessons/Rings/LeftIdentity.lean" download target="_blank" rel="noopener">Lean source</a>
+            and <a href="../evidence/unique-left-identity.md" download target="_blank" rel="noopener">replay instructions</a>
+            cover the mathematics. Pairing the printed labels calls for editorial judgement.
+            Independent review and owner acceptance are separate decisions.</p>
+        </div>
+      </details>
+      <a href="#work">Return to your attempt</a>
+    </section>
+  </main>
+</body>
+</html>

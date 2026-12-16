@@ -1,0 +1,21 @@
+id: ring.spec.open
+kind: definition
+cluster: ring-spectrum
+status: draft
+body: In the Zariski topology on Spec R the basic open D(a) consists of all P with a ∉ P. Opens are
+  unions of basic opens. Call a set clopen if both it and its complement are open.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: open
+references:
+- arche.spec.bells
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: Use proper prime ideals as points.
+- atom: top.limits.continuity
+  capability: read
+  reason: Use open subsets and unions.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness by taking the complement.

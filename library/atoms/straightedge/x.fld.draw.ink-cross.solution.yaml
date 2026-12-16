@@ -1,0 +1,30 @@
+id: x.fld.draw.ink-cross.solution
+kind: solution
+cluster: straightedge
+status: draft
+body: Use the same denominator twice. For lines ax+by+c = ex+fy+g = 0 subtract b times the second
+  from f times the first, and e times the first from a times the second. Divide by the nonzero D
+  = af−be to get x = (bg−cf)/D and y = (ce−ag)/D, both in F.
+source:
+  path: library/sources/A.xVII.3.5.json
+  part: ink-cross.solution
+references:
+- arche.draw.ink.answer
+solves: x.fld.draw.ink-cross
+requires:
+- atom: fld.draw.plane
+  capability: read
+  reason: Read Cartesian points, the line and circle equations and field of definition.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use closure under real field operations and divide only by a nonzero number.
+- atom: x.fld.draw.ink-cross
+  capability: read
+  reason: Keep the exact part.
+- atom: fld.draw.cross.proof
+  capability: apply
+  reason: Use the corresponding calculation.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.cross
+  scope: Both formulas and both field memberships for the given intersection.

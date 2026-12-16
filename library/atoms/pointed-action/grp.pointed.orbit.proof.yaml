@@ -1,0 +1,42 @@
+id: grp.pointed.orbit.proof
+kind: proof
+cluster: pointed-action
+status: draft
+body: Use the orbit–stabiliser pairing. The equality g·x = t·x is equivalent to t⁻¹g ∈ H and hence gH
+  = tH. This gives representative independence and injectivity, and the orbit supplies every image. The
+  bijection p sends H to 1·x = x. For each k, p(k·gH) = (kg)·x = k·p(gH).
+source:
+  path: library/study/pointed-action.html
+  first: 110
+  last: 123
+references:
+- grp.actions.transitive-is-coset-action.proof-orbit-map-is-equivariant
+- grp.actions.orbit-stabiliser.proof-coset-bijection
+proves: grp.pointed.orbit
+requires:
+- atom: grp.actions.orbit-stabiliser-bijection
+  capability: apply
+  reason: Supply this representative rule and both directions of the bijection.
+- atom: grp.actions.left-coset-action-transitive
+  capability: apply
+  reason: Translate a representative by k on the left.
+- atom: grp.actions.action
+  capability: apply
+  reason: Evaluate at 1 and expand the product kg.
+- atom: grp.pointed.pointing
+  capability: apply
+  reason: Check the marked point as well as equivariance.
+- atom: grp.actions.decomposition-into-transitive-actions
+  capability: read
+  reason: Use the inherited left action on the orbit to state the equivariance equation.
+steps:
+- id: pair
+  output: The coset rule is a bijection onto the orbit.
+- id: carry
+  output: The bijection preserves the mark and every command.
+  after:
+  - pair
+lean:
+  declaration: Arche.Pointed.pointedOrbit
+  path: lean/Arche/Lessons/Actions/Pointed.lean
+  scope: Apply OrbitStabiliser.orbitPairing, then calculate at the identity coset and on each translate.

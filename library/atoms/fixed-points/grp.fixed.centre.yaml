@@ -1,0 +1,35 @@
+id: grp.fixed.centre
+kind: example
+cluster: fixed-points
+status: draft
+body: For a group P of order pⁿ, p prime and n positive, let P act on itself by conjugation. The equations
+  gxg⁻¹ = x mean gx = xg for every g, so the fixed points are the centre. Its size is divisible by
+  p since p divides |P|. The identity is central, so there are at least p central elements and at
+  least p − 1 others besides the identity.
+source:
+  path: library/study/fixed-points.html
+  first: 138
+  last: 152
+references:
+- grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation
+requires:
+- atom: grp.actions.conjugation-action
+  capability: apply
+  reason: Use conjugation on the elements of P.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Identify the simultaneous commutation condition.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Count all points modulo p by the singleton orbits of the p-group.
+- atom: grp.actions.fixed-point-exists
+  capability: apply
+  reason: Apply part 2 with the identity as the known point.
+relations:
+- relation: illuminates
+  target: grp.pgroups.centre-nontrivial
+  reason: Read the positive exponent assumption in the finite order formulation.
+lean:
+  declaration: Arche.FixedPoints.centre
+  path: lean/Arche/Lessons/Actions/FixedPoints.lean
+  scope: Positive exponent. Divisibility, the lower bound and the count after removing the identity.

@@ -1,0 +1,22 @@
+id: lin.pivot.clear
+kind: statement
+cluster: pivots
+status: draft
+body: For rational t take rows (0,2,1), (1,3,2), (2,8,5+t). Swapping the first two, then subtracting
+  twice the first and once the second from the last gives an upper triangle with diagonal 1,2,t.
+  The original determinant is −2t.
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: clear
+references:
+- arche.pivot.last.answer
+requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+- atom: lin.pivot.det
+  capability: read
+  reason: Interpret the determinant of a square matrix over the given field.
+- atom: lin.pivot.triangle
+  capability: read
+  reason: Read the shape required for the diagonal product.

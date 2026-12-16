@@ -1,0 +1,18 @@
+id: ring.split.coordinates
+kind: statement
+cluster: ring-splitting
+status: draft
+body: For orthogonal idempotents e,f with e + f = 1, the sets Re and Rf are left ideals, possibly
+  zero. The additive isomorphism r ↦ (re,rf) has inverse (x,y) ↦ x + y.
+source:
+  path: library/sources/R.x2.25.json
+  part: coordinates
+references:
+- arche.split.back
+requires:
+- atom: ring.split.notation
+  capability: read
+  reason: Read the generator sets and orthogonality in both orders.
+- atom: ring.split.ideals
+  capability: read
+  reason: The initial claim asks only for left absorption.

@@ -1,0 +1,64 @@
+id: fld.finite.relative.proof
+kind: proof
+cluster: finite-fields
+status: draft
+body: Keep every degree absolute. Since 4096 = 2¹², each subfield arises at exactly one divisor of
+  12. The six divisors 1, 2, 3, 4, 6, 12 give sizes 2, 4, 8, 16, 64, 4096. The chosen B has degree
+  2 since its order is 4. In the same embedding, B lies in a degree d subfield precisely when 2 divides
+  d. The surviving degrees 2, 4, 6, 12 give orders 4, 16, 64, 4096, one each.
+source:
+  path: library/sources/F.x11.1.json
+  part: relative.proof
+references:
+- arche.finite.over-four.answer
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Read 𝔽ₚ as residues modulo the positive prime p.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Measure a subfield by its dimension over the indicated base.
+- atom: fld.finite.context
+  capability: read
+  reason: Work with the positive stages K(d) in one fixed algebraic closure, taking q = p.
+- atom: fld.choices.embedding
+  capability: read
+  reason: Distinguish an injective unital map from its set of values.
+- atom: fld.finite.prime-base.proof
+  capability: apply
+  reason: Take the prime field common to all candidates and obtain a positive degree for each.
+- atom: fld.finite.quoted-embedding
+  capability: apply
+  reason: Choose one embedding for the entire ambient field before comparing any subsets.
+- atom: fld.finite.fixed-field
+  capability: apply
+  reason: Identify the image of a field of order pᵈ with the unique K(d) of that order.
+- atom: fld.finite.inclusion
+  capability: apply
+  reason: Translate actual inclusion in that closure to divisibility of degrees and back.
+- atom: fld.tower.count
+  capability: apply
+  reason: Turn dimension d over the prime field into order pᵈ.
+- atom: fld.finite.divisors.proof
+  capability: apply
+  reason: Obtain exactly one subfield for each divisor and distinguish the resulting orders.
+steps:
+- id: all
+  output: There are six subfields from the divisors of 12.
+- id: keep
+  output: Of these degrees exactly 2, 4, 6, 12 are divisible by 2.
+  after:
+  - all
+- id: filter
+  output: The four surviving orders count exactly the subfields containing B.
+  after:
+  - keep
+lean:
+  path: lean/Arche/Lessons/Subfields.lean
+  declaration: Arche.Subfields.changeBase
+  scope: All six orders and both counts by actual subfield bijections for arbitrary E and B of the
+    prescribed sizes. Includes the size counterexample.
+proves: fld.finite.relative

@@ -1,0 +1,31 @@
+id: x.top.net.archive.solution
+kind: solution
+cluster: top-nets
+status: draft
+body: Use every signal as a mark of X, with all comparisons allowed. The all-off signal supplies
+  a stage bounding any pair. Every tail then contains all signals among its readings. By contrast
+  every sequence records its countable range, never all of X.
+source:
+  path: library/sources/B.x3.5.json
+  part: archive.solution
+references:
+- arche.net.signals
+requires:
+- atom: top.net.marks
+  capability: apply
+  reason: Apply the one-patch construction at X.
+- atom: top.net.stages
+  capability: apply
+  reason: Use the all-off signal to witness both existence requirements.
+- atom: top.net.record
+  capability: apply
+  reason: Test every signal on each tail.
+- atom: top.net.list.witness
+  capability: apply
+  reason: Defeat each candidate sequence by its range.
+solves: x.top.net.archive
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.archive
+  scope: The index represents each signal x by (X, x). fullStages, fullRecord and extra check the
+    three demands.

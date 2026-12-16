@@ -1,0 +1,24 @@
+id: lin.coords.adjoin
+kind: statement
+cluster: coordinates
+status: draft
+body: |-
+  Quoted from Theorem 1.66, one direction. For an independent subset B
+  of a vector space over a field, adjoining a vector outside the span
+  of B preserves independence.
+source:
+  path: library/sources/L.p073-076.existence.json
+  part: adjoin
+references:
+- L.p073-076.adjoin
+requires:
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: Read independence of subsets before and after adjoining.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: The new vector lies outside the old span.
+relations:
+- relation: illuminates
+  target: grp.order.basis-exists.proof-maximal-independent-set
+  reason: The opening step there gives a proof by solving for the new vector. That proof remains separate.

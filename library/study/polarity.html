@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which keys came back? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<style>
+table { margin: 1.4rem auto; border-collapse: collapse; width: min(100%, 28rem) }
+caption { color: var(--quiet); margin-bottom: .6rem }
+th, td { padding: .5rem .3rem; text-align: center; border-bottom: solid 1px var(--line) }
+th:first-child { text-align: left }
+td { font-family: Georgia, serif; font-size: 1.1rem }
+.rule { color: var(--green); text-align: center; background: #edf2eb; padding: .6rem; border-radius: .35rem }
+main { overflow-wrap: anywhere }
+</style>
+</head>
+<body>
+<header><strong>Archē</strong> Order and adjunctions</header>
+<main>
+<div class="meta">Smith · 41–44 <span>Draft</span></div>
+<h1 id="keys">Which keys came back?</h1>
+<p class="lead">You leave a bunch of keys with a porter. The receipt lists just the doors that <em>every</em> key on the bunch opens. Could you lose track of which keys you left?</p>
+<p>The porter returns <em>every</em> key in the building that opens all the doors on your receipt. There are just three keys and two doors.</p>
+<table>
+<caption>Which key opens which door?</caption>
+<thead><tr><th scope="col">Key</th><th scope="col">East</th><th scope="col">West</th></tr></thead>
+<tbody>
+<tr><th scope="row">Master</th><td>yes</td><td>yes</td></tr>
+<tr><th scope="row">Red</th><td>yes</td><td>no</td></tr>
+<tr><th scope="row">Blue</th><td>no</td><td>yes</td></tr>
+</tbody>
+</table>
+<p id="fld.fixing.shortcut" tabindex="-1">The porter has a proposal. Take any bunch and any list of doors. Suppose the list fits inside the bunch’s receipt exactly when the bunch fits inside the keys handed out for that list. Is that enough to make both round trips restore every starting set?</p>
+<p>Leave just Red. What comes back? Hand back that whole bunch immediately. Will it change again? A set is <em>closed</em> if doing both steps leaves it unchanged. Find all closed bunches. Now start from the doors, collecting keys first and then writing a receipt. Which door sets are closed?</p>
+<p>Give a reason your lists are complete. Include the empty set on either side as a candidate. An empty checklist disqualifies nothing.</p>
+<label for="bunch">My keys, doors and reason</label>
+<textarea id="bunch" rows="4" autocomplete="off"></textarea>
+<p class="note">Compare your reasoning yourself. Notes stay in this tab while you read. Reloading may clear them.</p>
+<details><summary>Key hint 1 · Work backwards</summary><p>Imagine the porter has lost all but the receipts. How many different receipts could there be?</p></details>
+<details><summary>Key hint 2 · Two columns</summary><p>List the bunch the porter gives out for each possible receipt. Write a new receipt beside each bunch. Could anything else ever be handed out?</p></details>
+<details class="solution"><summary>Compare the lists</summary><div>
+<h2>One extra key</h2>
+<p>Red opens just East. The Master key opens East too. You get {M, R} back, using initials for keys. The receipt has lost the distinction between those two bunches. But Red is still on the bunch, so West still fails the test. The next receipt still says East and the next bunch is the same.</p>
+<h3>Count receipts instead of bunches</h3>
+<p>There are two decisions, whether to write East and whether to write West. Here is the full list. Read a row by taking <em>all</em> keys that pass the first column and then all doors common to those keys.</p>
+<table>
+<caption>Return a receipt to the desk</caption>
+<thead><tr><th scope="col">Receipt</th><th scope="col">Bunch</th><th scope="col">New receipt</th></tr></thead>
+<tbody>
+<tr><td>Both</td><td>{M}</td><td>Both</td></tr>
+<tr><td>East</td><td>{M, R}</td><td>East</td></tr>
+<tr><td>West</td><td>{M, B}</td><td>West</td></tr>
+<tr><td>Neither</td><td>{M, R, B}</td><td>Neither</td></tr>
+</tbody>
+</table>
+<p>The blank receipt admits every key. Among them Red rules out West and Blue rules out East. So even this receipt comes back unchanged.</p>
+<p>All four door sets are closed. For each middle entry the new receipt gives exactly that bunch back, so all four bunches are closed too. Every closed bunch has to be handed out for some receipt, namely its own. That exhausts them.</p>
+<p>Both tests in <a href="#fld.fixing.shortcut">the porter’s proposal</a> ask whether every key in the bunch opens every listed door. They agree for every pair. Yet the trip from Red already defeats the proposed guarantee, even though every door set comes back unchanged.</p>
+<p>Why did an extra key make no difference to the receipt? Try to answer without counting.</p>
+<a href="#bunch">Revisit my keys</a>
+</div></details>
+
+<section id="comparison" aria-labelledby="compare">
+<h2 id="compare">How much can a receipt forget?</h2>
+<p>Choose any sets X and Y. A relation R says which pairs match. Write a R b for a match between a in X and b in Y. Imagine rows labelled by X and columns by Y, with a tick for a match. There can be infinitely many rows, or none.</p>
+<p>For a set A of rows let F(A) be the columns ticked in <em>every</em> row of A. For a set B of columns let G(B) be the rows ticked in <em>every</em> column of B. For an example visit the <a href="#keys">key chart</a>, then <a href="#argument">resume the argument</a>.</p>
+<fieldset>
+<legend>Choose an entry</legend>
+<label><input type="radio" name="pace" value="learn" checked> Start with subsets</label>
+<label><input type="radio" name="pace" value="known"> I know posets</label>
+</fieldset>
+<p class="guided">Write A ⊆ A′ if every member of A belongs to A′. Equality is allowed. Inclusion is a partial order. It is reflexive (A ⊆ A), transitive (chain two inclusions) and antisymmetric (inclusions both ways give equality). A set with a partial order is a poset.</p>
+<p class="short">Start with the powersets of X and Y as posets, both ordered by inclusion.</p>
+<p>Read GF(A) from right to left, as G(F(A)). A <em>closure</em> sends each set to a superset, preserves inclusion and changes nothing on a second application. A set is closed if the first application already leaves it alone. Imagine the rows as keys, the columns as doors and a tick as permission to open a door. Then F(A) is the receipt listing every door the keys in A all open. The porter hands out the bunch G(B) that passes every door on receipt B.</p>
+<p>Show that the whole rectangle A by B is ticked exactly when B ⊆ F(A), and again exactly when A ⊆ G(B). Use that comparison to prove that <em>both</em> round trips are closures. What can you say about the receipt for the returned bunch? Which sets are closed? Say which assumption you use for each inclusion.</p>
+<label for="argument">My comparison and both round trips</label>
+<textarea id="argument" rows="5" autocomplete="off"></textarea>
+<details><summary>Relation hint 1 · A free comparison</summary><p>Fix A and look for a B that makes one side true for free. Can equality help? Then exchange the jobs of A and B.</p></details>
+<details><summary>Relation hint 2 · Two views of the middle stop</summary><p>Compare the columns for A with the columns for its return. Which way does F move when more rows must pass? Now start on the column side at F(A).</p></details>
+<details class="solution"><summary>Follow the two inequalities</summary><div>
+<h3>Turn the rectangle round</h3>
+<p>Think of a tick at a single cell. Given B ⊆ F(A), choose any row a in A. For each b in B the inclusion gives b in F(A), so a R b. That whole row passes, giving a in G(B). Conversely assume A ⊆ G(B). Fix b in B. Each a in A belongs to G(B), so a R b. Thus b belongs to F(A). In either reading we needed exactly every tick in the rectangle.</p>
+<p class="rule">B ⊆ F(A) ⇔ A ⊆ G(B).</p>
+<p>This is an order-reversing <em>Galois connection</em>. Everything from here through the closed sets uses just this comparison for all A and B and the partial order laws.</p>
+<h3>Keep the original</h3>
+<p>Insert B = F(A). Reflexivity makes the left side true. Read to the right. Then insert A = G(B) and read from right to left.</p>
+<p class="rule">A ⊆ GF(A) &nbsp; and &nbsp; B ⊆ FG(B).</p>
+<h3>Make the test harder</h3>
+<p>If A ⊆ A′, transitivity gives A ⊆ A′ ⊆ GF(A′). Read the comparison backwards with B = F(A′). It says F(A′) ⊆ F(A). Likewise B ⊆ B′ ⊆ FG(B′) gives G(B′) ⊆ G(B). Each map reverses inclusion. Two reversals preserve it, so GF and FG preserve inclusion.</p>
+<h3>Stop halfway</h3>
+<p>The porter may have added keys to the bunch. Could that cost you a door? Use reversal by F on A ⊆ GF(A), then use the <em>other</em> round trip at B = F(A).</p>
+<p class="rule">FGF(A) ⊆ F(A)<br>F(A) ⊆ FGF(A).</p>
+<p>Antisymmetry gives FGF(A) = F(A). Every extra key had to pass every door on that very receipt. Reversing B ⊆ FG(B) by G gives GFG(B) ⊆ G(B), while the first round trip at G(B) gives the reverse. Hence GFG(B) = G(B).</p>
+<h3>Finish the trip</h3>
+<p>Apply G to the first equality and F to the second.</p>
+<p class="rule">GF(GF(A)) = GF(A)<br>FG(FG(B)) = FG(B).</p>
+<p>This is idempotence. Along with containment and preservation of inclusion it proves both closure claims.</p>
+<h3>Which sets can ever come back?</h3>
+<p>If GF(A) = A then A is an output of G. Choose B = F(A). Conversely <em>every</em> output G(B) is closed because GFG(B) = G(B). On the other side, FG(B) = B makes B an output of F, and FGF(A) = F(A) closes every such output.</p>
+<p>F sends a closed row set to a closed column set, and G brings it back by the definition of closedness. The same holds starting on the other side. On these two families F and G undo each other. They reverse order even in this precise sense for closed A and A′.</p>
+<p class="rule">A ⊆ A′ ⇔ F(A′) ⊆ F(A).</p>
+<p>Forward uses reversal alone. Backward, apply G to get GF(A) ⊆ GF(A′). Here we use closedness of both inputs to recover A ⊆ A′.</p>
+<h3>Why does Smith call the maps increasing?</h3>
+<p>Change the order on the column sets alone. Write B ≤ B′ there to mean B ⊇ B′. Now F takes an inclusion of row sets to an increasing comparison of column sets. G takes a reversed inclusion of column sets to an ordinary inclusion of row sets. Both are monotone in their new types. Our rectangle reads</p>
+<p class="rule">F(A) ≤ B ⇔ A ⊆ G(B).</p>
+<p>This is Smith’s covariant convention, with F left adjoint to G. The two inequalities become A ⊆ GF(A) and FG(B) ≤ B. In this order FG moves <em>down</em>, an interior operator. Reversing both ends of a comparison preserves monotonicity of FG, and none of the function values has changed.</p>
+<details><summary>Read this as an adjunction of categories</summary><div>
+<p>For this detour assume you know how arrows compose and what it means for a square to commute. Regard a poset as a category with one arrow from s to t if s ≤ t and none otherwise. Reflexivity gives identities and transitivity gives composition. All parallel arrows agree, so identity and associative laws hold. Each monotone map sends an arrow to the unique arrow between the images in the same direction. Identities and composites are preserved by that same uniqueness. These are covariant functors.</p>
+<p>In these categories the rectangle gives a bijection of arrow sets. Send an arrow F(A) → B to the arrow A → G(B) using the forward implication. Use the converse to go back. Both inverse equations follow from uniqueness. The bijection is natural. Precompose by a change A′ → A (using F on the left) or postcompose by B → B′ (using G on the right). Changing before or after the correspondence gives parallel arrows, hence equal ones.</p>
+<p>That is the adjunction in this case. In a category with several parallel arrows we would need to check those equations on the actual arrows.</p>
+<details><summary>Go on to the triangles · Smith 43–44</summary><div>
+<h3>Can you see the two bounds as arrows?</h3>
+<p>Keep the column order reversed. Under the arrow correspondence, send the identity on F(A) across to get the <em>unit</em> η at A, an arrow A → GF(A). Pass the identity on G(B) back to get the <em>counit</em> ε at B, an arrow FG(B) → B. These are our two bounds. Try following the two paths below.</p>
+<p class="rule">F(A) → FGF(A) → F(A)<br>G(B) → GFG(B) → G(B)</p>
+<p>Across the first line apply F to the unit at A, then take the counit at F(A). Across the second take the unit at G(B), then apply G to the counit at B. Each route is parallel to an identity, hence equals it. These are the triangle identities.</p>
+<h3>What stays on the row side?</h3>
+<p>Write T = GF on row sets. The unit already goes from A to TA. To make the counit useful on row sets, take it at F(A) and apply G. We get a multiplication μ at A.</p>
+<p class="rule">μ at A &nbsp; TTA → TA</p>
+<p>It combines two trips into one. Here the two endpoints are even equal by the closure calculation. How can we check naturality without calculating the maps again?</p>
+<p>Take a change f ∶ A → A′. For the unit, follow f by η at A′, or take η at A and follow it by T(f). Both paths give arrows A → TA′. For multiplication, follow T(T(f)) by μ at A′, or take μ at A and follow it by T(f). Both paths give arrows TTA → TA′. In each pair the arrows are parallel, so they agree. This proves naturality of both η and μ.</p>
+<p>Insert one trip by the unit at TA, or by applying T to the unit at A. Following either insertion by μ gives the identity of TA by uniqueness. From TTTA to TTA use μ at TA or apply T to μ at A. This multiplies one adjacent pair of trips or the other. Multiply again. Either way we go from TTTA to TA, so those arrows agree too. A functor back to the same category with a natural unit and multiplication satisfying these two unit laws and associativity is a <em>monad</em>.</p>
+<p>Smith’s second interlude takes stock before asking about foundations. Here is a stopping point of our own. Trace the argument backwards. The keys disappeared when we turned to an arbitrary relation. We still needed the uniqueness of parallel arrows each time we settled an equation just by checking the endpoints.</p>
+</div></details>
+</div></details>
+<a href="#argument">Revisit my comparison</a> · <a href="#bunch">Return to my bunch</a>
+</div></details>
+</section>
+
+<section id="return" aria-labelledby="book-title">
+<h2 id="book-title">Who can read the whole pile?</h2>
+<p>A club has one reader and one book for each name in a set X. A reader may read anything except their own book. Names label both lists. Work in ordinary classical set theory, even if X is infinite or empty.</p>
+<p>Choose a set S of readers. Put in a pile all books that everyone in S may read. Invite everyone allowed to read the whole pile. Does anyone new get invited? Now start with any set of books, find everyone allowed to read them all, then collect all books that everyone in that group may read. A set of readers or books is closed when the two steps return exactly the starting set. Which sets are closed on each side? Test membership one name at a time.</p>
+<label for="pile">My readers and the books they get back</label>
+<textarea id="pile" rows="3" autocomplete="off"></textarea>
+<details><summary>Book hint 1 · One missing permission</summary><p>For any book, who is the only person who could prevent it from entering the pile?</p></details>
+<details><summary>Book hint 2 · Two cases</summary><p>For each name x in X, consider two cases. What if x is on the starting list (x ∈ S)? What if x is off it (x ∉ S)? In each case, is the book labelled x in the pile? Can its owner read the whole pile? You need no example of either case. If X is empty, could any name witness a change?</p></details>
+<details class="solution"><summary>Check the books</summary><div>
+<h3>Look for the veto</h3>
+<p>A book with name x can enter the pile only if x is outside S, since reader x would veto it. Conversely, if x is outside S, every reader in S has a different name from x, so the book enters. The pile is exactly the complement of S. In the other direction the same test works. A reader can read every book in a pile only if their own book is absent, and if it is absent they can read every one.</p>
+<p>Thus either round trip takes the complement twice. Use excluded middle on membership. A name on the original list drops out once and returns. A name outside comes in once and drops out again. If there are no names, there is no membership to change. Every set of readers is closed and every set of books is closed.</p>
+<p>For a contrast, try the <a href="#keys">first question</a> and compare the bunch after one trip with the bunch after two.</p>
+<a href="#pile">Revisit my readers</a> · <a href="#keys">Return to the key chart</a>
+</div></details>
+</section>
+
+<details class="evidence"><summary>Inspect the evidence · contains answers</summary><div>
+<p>In Peter Smith’s <cite>Introducing Category Theory</cite>, third edition 3.4a, the two inequalities and triple identities precede the abstract relation. See printed pages 372–373, 376–377 and 379–380, then the arrow interpretation on 382–383. Compare the triangles on 398 and the monad on 413–415. We give only the poset arguments here. The keys and books are new.</p>
+<p>The <a href="../../lean/Arche/Lessons/Category/Polarity.lean" target="_blank" rel="noopener">Lean source</a> gives the receipt calculation in <code>lost</code>, <code>counterexample</code>, <code>chart</code> and <code>closedLists</code>. Follow <code>rectangle</code>, <code>bounds</code>, <code>reversing</code>, <code>halfway</code> and <code>closures</code> through the <a href="../../lean/Arche/Lessons/TowerReturn.lean" target="_blank" rel="noopener">order lemmas</a> at the top of the tower file. Return to <code>images</code>, <code>reflectClosed</code>, <code>covariant</code>, <code>interior</code>, <code>toAdjunction</code>, <code>triangles</code>, <code>unitNaturality</code>, <code>tripMonad</code> and <code>books</code>.</p>
+<p>Compare the <a href="../atoms/cat-polarity/cat.polarity.lost.yaml" target="_blank" rel="noopener">Red key witness</a> with the <a href="../atoms/fixing/fld.fixing.shortcut.yaml" target="_blank" rel="noopener">general order claim</a>. Use inclusion for the order on each side.</p>
+<p>For a second entrance read the <a href="../atoms/order/grp.order.galois-closure.proof-apply-the-maps-three-times.yaml" target="_blank" rel="noopener" download>group proof source (YAML)</a> through statement 4. Take its f and g to be F and G with ordinary inclusion on both sides. The <a href="../evidence/polarity.md" target="_blank" rel="noopener">group proof guide</a> gives the order argument in plain text and separates the scope of each certificate. Independent review is pending.</p>
+<p>Two optional visits for readers with field theory. Think of a tick when an automorphism fixes a number. The <a href="fixing.html#order" target="_blank" rel="noopener">finite extension diagram and checklist</a> asks what else it takes to recover every input. In the solution for the <a href="tower-return.html#question" target="_blank" rel="noopener">tower of finite fields</a>, go to “What does the fixed field remember?” to find where the order argument ends and the topology starts.</p>
+<p>Close the other tab to return here. <a href="#bunch">Back to my keys</a> · <a href="#argument">Back to my comparison</a> · <a href="#pile">Back to my readers</a></p>
+</div></details>
+</main>
+</body>
+</html>

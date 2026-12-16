@@ -1,0 +1,40 @@
+id: cat.products.wiring.solution
+kind: solution
+cluster: cat-products
+status: draft
+body: |-
+  **Idea.** Filter by the unchanged column first.
+  Left off still leaves North and East. Both now give right off, so the
+  first failure for “right only” is at the right lamp. No stop works.
+  For “both off”, exactly North and East work, so there is existence
+  without uniqueness. The old correspondence still pairs all four requests
+  with the four stops for counting purposes. The count survived both faults.
+  Restore the right column and the original table again gives every request
+  exactly once.
+source:
+  path: library/study/pair-codes.html
+references: []
+requires:
+- atom: cat.products.right-only
+  capability: apply
+  reason: The first test is unchanged, so the two candidate stops are North and East.
+- atom: cat.products.table
+  capability: apply
+  reason: The old lookup still counts the stops and works again on restoring the second column.
+solves: cat.products.wiring
+steps:
+- id: dark
+  output: Exactly North and East survive the first test.
+- id: missing
+  after: [dark]
+  output: An unequal pair is impossible in the copied columns.
+- id: bothOff
+  after: [dark]
+  output: Two distinct stops give the dark pair.
+- id: count
+  after: [missing, bothOff]
+  output: Equal size survives both failures. Restoring the table restores the original correspondence.
+lean:
+  declaration: Arche.PairCodes.rewired
+  path: lean/Arche/Lessons/Category/PairCodes.lean
+  scope: Both finite tests and the unchanged bijection from table. Restoration is exactly table.

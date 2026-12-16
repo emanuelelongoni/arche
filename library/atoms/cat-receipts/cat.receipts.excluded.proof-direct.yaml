@@ -1,0 +1,59 @@
+id: cat.receipts.excluded.proof-direct
+kind: proof
+cluster: cat-receipts
+status: draft
+body: Use the order correspondence to list the classes X by their records ∅, P and T. A class
+  disjoint from P has only bottom as a common lower bound with P. For X = P and X = T take P itself
+  as a common lower bound. It lies strictly above bottom, ruling out both candidates. For X =
+  ∅ every lower bound already lies below bottom. Thus bottom is the greatest disjoint class. Joining
+  bottom to P leaves P because an upper bound of P automatically bounds bottom. Since P lies strictly
+  below T, this instance of excluded middle fails.
+source:
+  path: library/sources/S.p478-481.classes.json
+  part: excluded.proof-direct
+references:
+- arche.receipts.excluded
+requires:
+- atom: cat.receipts.sub
+  capability: apply
+  reason: Compare classes over I.
+- atom: cat.receipts.form
+  capability: apply
+  reason: Use the singleton identity as the fixed object.
+- atom: cat.receipts.order
+  capability: apply
+  reason: Translate each comparison in both directions.
+- atom: cat.receipts.stages
+  capability: apply
+  reason: Keep the labels of bottom, middle and top fixed.
+- atom: cat.receipts.lattice
+  capability: apply
+  reason: Exhaust the three candidates and use both strict comparisons.
+- atom: cat.receipts.negative
+  capability: apply
+  reason: Test the greatest disjoint class against coverage.
+- atom: cat.receipts.scope
+  capability: apply
+  reason: Interpret a join strictly below top as a failed instance of the law.
+proves: cat.receipts.excluded
+steps:
+- id: list
+  output: List the three classes by their records.
+- id: obstruction
+  output: Exhibit P as a common lower bound strictly above bottom for either nonempty candidate.
+  after:
+  - list
+- id: bottom
+  output: Check that bottom works and is the only disjoint class.
+  after:
+  - obstruction
+- id: join
+  output: Compare upper bounds and use strictness.
+  after:
+  - bottom
+lean:
+  path: lean/Arche/Lessons/Category/Receipts.lean
+  declaration: Arche.Receipts.excludedDirect
+  scope: In Subobject form, listRecords exhausts the supports and ruleOut tests the common lower
+    bound supplied by the signed class. The bottom case, the upper bound equivalence and strict
+    comparison certify the failed instance without using implication.

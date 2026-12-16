@@ -1,0 +1,66 @@
+id: grp.linear.fixed-space-trace.proof
+kind: proof
+proves: grp.linear.fixed-space-trace
+cluster: linear
+status: draft
+body: |-
+  Idea. Find a basis on which the average can do only two things, keep a
+  vector or kill it. Then the diagonal measures how much it keeps.
+
+  For every a in G, applying ρ(a) to Pv replaces each ρ(g)v by ρ(ag)v.
+  Left multiplication permutes G with inverse left multiplication by a⁻¹,
+  so ρ(a)Pv = Pv. On a fixed vector the sum has |G| copies of v and n⁻¹
+  cancels their scalar factor. Hence the image is V^G and P² = P.
+
+  Split v into Pv and v − Pv. The second lies in ker P by idempotence.
+  A vector u in both spaces satisfies u = Pu = 0. Choose bases for the
+  two subspaces and concatenate them. In this basis P acts as identity on
+  the first list and zero on the second, so the trace is dim V^G read in K.
+  By linearity this same trace is n⁻¹∑_g tr ρ(g).
+source:
+  path: library/study/orbit-trace.html
+references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: Replace ρ(a)ρ(g) by ρ(ag) and recognise the simultaneous fixed subspace.
+- atom: tech.average-over-the-group
+  capability: apply
+  reason: Reindex all group elements under left translation and cancel the nonzero scalar n.
+- atom: lin.maps.direct
+  capability: apply
+  reason: Check both the sum and the intersection before choosing a joined basis.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Use the basis existence clause only for subspaces of the finite-dimensional ambient space.
+- atom: lin.maps.concatenate
+  capability: apply
+  reason: Retain the two labelled lists when passing to an adapted basis of V.
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: Read the diagonal in any basis and pass the trace through a finite scalar combination.
+steps:
+- id: absorb
+  technique: tech.average-over-the-group
+  output: Every ρ(a) fixes Pv.
+- id: onFixed
+  output: P fixes every fixed vector.
+- id: project
+  after: [absorb, onFixed]
+  output: The image is the fixed space and P is idempotent.
+- id: splitSpace
+  after: [project]
+  output: The fixed space and kernel are complementary.
+- id: adaptedTrace
+  technique: tech.take-the-trace
+  after: [splitSpace]
+  output: In the joined basis the trace is the scalar image of the fixed dimension.
+- id: traceAverage
+  output: Linearity gives the average of the traces.
+- id: fixedSpaceTrace
+  after: [project, adaptedTrace, traceAverage]
+  output: Retain the projection and compare the two trace computations.
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitTrace.lean
+  declaration: Arche.OrbitTrace.fixedSpaceTrace
+  scope: Projection, trace and scalar fixed dimension for finite G and finite-dimensional V over a field with nonzero group order.

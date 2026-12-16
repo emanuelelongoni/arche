@@ -1,0 +1,16 @@
+id: grp.cosets.one-way-sides
+kind: statement
+cluster: cosets
+status: draft
+body: For H ≤ G and x ∈ G, xH ⊆ Hx iff xHx⁻¹ ⊆ H, and xH = Hx iff xHx⁻¹ = H.
+source:
+  path: library/evidence/one-way.md
+references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: Distinguish multiplication of every member of H on the left from multiplication on the
+    right.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: Read xHx⁻¹ as the full image of H under conjugation by x.

@@ -1,0 +1,60 @@
+id: grp.labels.move
+kind: witness
+cluster: labels
+status: draft
+body: In the abelian two-bit group V, A = {00, 10} and B = {00, 01} are the rival subgroups. The
+  swap sends sums to sums by switching their coordinates and undoes itself. This automorphism sends
+  A onto B. In particular 10 goes to 01 outside A, violating the membership test for characteristic
+  subgroups.
+source:
+  path: library/study/labels.html
+  first: 77
+  last: 89
+references:
+- grp.zoo.false-subgroups-of-abelian-groups-are-characteristic.witness
+- grp.zoo.v4-automorphisms
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Use additive notation with identity zero and additive inverses.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Check that addition commutes in the proposed example.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Use the same addition on a subgroup and its ambient group.
+- atom: grp.zoo.cn
+  capability: compute
+  reason: Use just the additive model of Cₙ, reducing each sum modulo n.
+- atom: grp.products.direct-product
+  capability: compute
+  reason: Add coordinates separately using the modulus of that factor.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Use the two-bit model of the Klein four-group with 00 as identity.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Check a sum before and after the map. Composites act rightmost first.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: An automorphism must be both additive and bijective on the entire group.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Test membership of f(x) in the original subgroup for every automorphism and every member
+    x.
+- atom: grp.labels.rivals
+  capability: apply
+  reason: Use the distinct pairs of size two in the same four-element abelian group.
+refutes: grp.zoo.false-subgroups-of-abelian-groups-are-characteristic
+steps:
+- id: swap
+  output: Swapping coordinates preserves addition and is its own inverse.
+- id: escape
+  output: The image of A is B and 10 leaves A.
+  after:
+  - swap
+lean:
+  declaration: Arche.Labels.moveMark
+  path: lean/Arche/Lessons/Labels.lean
+  scope: swap is an additive equivalence. moveMark computes the image and the escaping element,
+    proving A is not characteristic.

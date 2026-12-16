@@ -1,0 +1,59 @@
+id: x.fld.finite.count.solution
+kind: solution
+cluster: finite-fields
+status: draft
+body: Count by order using the prime base and the unique subfield for each positive divisor of the
+  ambient degree. In 1024 = 2¹⁰, take exponents 1, 2, 5, 10 to obtain 2, 4, 32, 1024. In 729 = 3⁶,
+  take 1, 2, 3, 6 to obtain 3, 9, 27, 729. Each list has four entries including the prime field and
+  the entire field.
+source:
+  path: library/sources/F.x11.1.json
+  part: subfields.solution
+references:
+- arche.finite.count
+requires:
+- atom: x.fld.finite.count
+  capability: read
+  reason: Preserve both fields in the given order.
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Read 𝔽ₚ as residues modulo the positive prime p.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Measure a subfield by its dimension over the indicated base.
+- atom: fld.finite.context
+  capability: read
+  reason: Work with the positive stages K(d) in one fixed algebraic closure, taking q = p.
+- atom: fld.choices.embedding
+  capability: read
+  reason: Distinguish an injective unital map from its set of values.
+- atom: fld.finite.prime-base.proof
+  capability: apply
+  reason: Take the prime field common to all candidates and obtain a positive degree for each.
+- atom: fld.finite.quoted-embedding
+  capability: apply
+  reason: Choose one embedding for the entire ambient field before comparing any subsets.
+- atom: fld.finite.fixed-field
+  capability: apply
+  reason: Identify the image of a field of order pᵈ with the unique K(d) of that order.
+- atom: fld.finite.inclusion
+  capability: apply
+  reason: Translate actual inclusion in that closure to divisibility of degrees and back.
+- atom: fld.tower.count
+  capability: apply
+  reason: Turn dimension d over the prime field into order pᵈ.
+- atom: fld.finite.divisors.proof
+  capability: apply
+  reason: Obtain exactly one subfield for each divisor and distinguish the resulting orders.
+- atom: fld.finite.lists.proof
+  capability: apply
+  reason: Read off both exhaustive lists after the prime power decompositions.
+lean:
+  path: lean/Arche/Lessons/Subfields.lean
+  declaration: Arche.Subfields.both
+  scope: Two arbitrary fields of the indicated sizes. Each count and the bijection by order to the
+    displayed four-element set.
+solves: x.fld.finite.count

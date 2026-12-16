@@ -1,0 +1,24 @@
+id: order.transport.printed
+kind: explanation
+cluster: order-transport
+status: draft
+body: For a source meet m and a given target join j, λ(m) bounds all images above, so j ≤ λ(m).
+  Since every image is below j, every source member lies above λ⁻¹(j). Thus λ⁻¹(j) ≤ m and λ(m)
+  ≤ j. This inverse step needs j in the image. No construction of j or proof of the second identity
+  occurs in the supplied answer.
+source:
+  path: library/sources/F.x5.13.json
+  part: blue
+references:
+- F.x5.13.answer
+requires:
+- atom: grp.order.supremum
+  capability: apply
+  reason: Test each candidate against all bounds, including for families with no indices.
+- atom: order.transport.reversal
+  capability: apply
+  reason: Reverse both comparisons and lift an arbitrary target bound using surjectivity.
+lean:
+  path: lean/Arche/Lessons/OrderTransport.lean
+  declaration: Arche.OrderTransport.printed
+  scope: First equality with both extrema given.

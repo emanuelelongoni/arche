@@ -1,0 +1,20 @@
+id: x.fld.fixing.order
+kind: problem
+cluster: fixing
+status: draft
+body: For an extension E/k and two subgroups I ⊆ J of Aut(E/k), compare their fixed fields and give
+  the dual inclusion. Prove K ⊆ Fix(J) iff J ⊆ H(K). What follows on going there and back?
+  For two posets with maps f out and g back satisfying y ≤ f(x) iff x ≤ g(y) for every pair,
+  must both round trips be identities? Test this on two copies of the chain 0 < 1.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: order
+references:
+- arche.fixing.order
+requires:
+- atom: fld.fixing.notation
+  capability: read
+  reason: Keep the field and subgroup inputs distinct in the two maps.
+- atom: grp.order.poset
+  capability: read
+  reason: Use two copies of 0 < 1 independently of fields.

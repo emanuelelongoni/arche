@@ -1,0 +1,39 @@
+id: x.cat.yoneda.point
+kind: problem
+cluster: cat-yoneda
+status: draft
+body: Can the identity functor I on Set be represented? Give the set S and the natural correspondence
+  between X and the functions from S to X for all X.
+source:
+  path: library/sources/S.p373-376.q01.json
+  part: point
+references:
+- S.p373-376.q01
+- S.p373-376.q01.answer
+requires:
+- atom: cat.yoneda.identity
+  capability: read
+  reason: Fix the functor to be represented.
+- atom: cat.yoneda.representation
+  capability: read
+  reason: Specify the required isomorphism.
+- atom: cat.products.arrows
+  capability: read
+  reason: Check the inverse equations for the two functions.
+- atom: cat.forget.post
+  capability: read
+  reason: Postcompose functions with source S.
+task:
+  hints:
+  - ask: How could a function into X record a single point?
+    requires:
+    - cat.products.arrows
+    reasons:
+      cat.products.arrows: Specify a function by its values.
+  - ask: Try a domain with just one input. How do you get back a point?
+    requires:
+    - cat.quotients.sets
+    - cat.products.arrows
+    reasons:
+      cat.quotients.sets: Name the sole member.
+      cat.products.arrows: Evaluate at that input.

@@ -1,0 +1,24 @@
+id: x.order.transport.fields.solution
+kind: solution
+cluster: order-transport
+status: draft
+body: Read H as an ordinary order isomorphism into the opposite subgroup lattice. A least upper
+  bound there is a greatest lower bound in inclusion order, and conversely. Applying both binary
+  identities gives H(K ∧ L) = H(K) ∨ H(L) and H(K ∨ L) = H(K) ∧ H(L).
+source:
+  path: library/sources/F.x5.13.json
+  part: fixing
+references:
+- arche.transport.fixing
+solves: x.order.transport.fields
+requires:
+- atom: x.order.transport.pair.solution
+  capability: apply
+  reason: Read both target operations in the opposite order.
+- atom: order.transport.field-input
+  capability: apply
+  reason: Use the finite correspondence for a bijection reversing comparisons both ways.
+lean:
+  path: lean/Arche/Lessons/OrderTransport.lean
+  declaration: Arche.OrderTransport.fields
+  scope: Both fixing-subgroup equalities for finite Galois extensions.

@@ -1,0 +1,40 @@
+id: cat.square.dual
+kind: problem
+cluster: cat-square
+status: draft
+body: |-
+  In an arbitrary category C, fix X. Prove that for each f : A → X there
+  is exactly one arrow from f to id_X in C/X. Dualise the assertion,
+  including the triangle equation, retaining both quantifiers. Check
+  your dual directly.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: dual
+references:
+- arche.square.dual
+requires:
+- atom: cat.square.slice
+  capability: read
+  reason: Locate the original adapter between the inputs.
+- atom: cat.square.coslice
+  capability: read
+  reason: Locate the dual adapter between the outputs.
+- atom: cat.square.dual-rule
+  capability: apply
+  reason: Exchange sources and targets without altering the quantifiers.
+task:
+  hints:
+  - prompt: Draw a triangle with the identity as one side. How many different choices could fit the third
+      side?
+    requires:
+    - atom: cat.square.slice
+      capability: apply
+      reason: Fill in the two fixed sides.
+  - prompt: Try f itself, then assume a fresh j works. For the dual put the identity first.
+    requires:
+    - atom: cat.products.arrows
+      capability: apply
+      reason: Use the matching identity law in each argument.
+    - atom: cat.square.dual-rule
+      capability: apply
+      reason: Reverse the order for the second triangle.

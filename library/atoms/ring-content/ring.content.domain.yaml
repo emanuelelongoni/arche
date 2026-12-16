@@ -1,0 +1,17 @@
+id: ring.content.domain
+kind: statement
+cluster: ring-content
+status: draft
+body: Polynomials over a domain form a domain.
+source:
+  path: library/sources/R.p151-154.polynomials.json
+  part: domain
+references:
+- R.p151-154.inheritance
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Retain the hypothesis on the coefficient ring.
+annotations:
+  quoted:
+  - Theorem 6.2 (1). Use the domain instance for polynomials over a prime field.

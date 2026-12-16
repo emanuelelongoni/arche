@@ -1,0 +1,134 @@
+{
+  "id": "ring.witt",
+  "scope": "Wedderburn’s little theorem in Aluffi. The special cases, Witt’s route and the primitive divisor route remain separate.",
+  "blueprint": "library/evidence/witt.md",
+  "anchors": [
+    {
+      "id": "x.ring.witt.exponents",
+      "gist": "Take positive integers a, b and c with c > 1. Establish both equivalences. To deduce a ∣ b from divisibility of either pair of differences, write b = ak + r with 0 ≤ r < a and compare sizes."
+    },
+    {
+      "id": "ring.witt.read-exponents",
+      "gist": "For positive integers a, d, n with a > 1, if aᵈ − 1 divides aⁿ − 1 then d divides n. This is the integer inference quoted in VII.5.13."
+    },
+    {
+      "id": "ring.witt.cyclotomic",
+      "gist": "For a positive integer n, let Φₙ(X) be the product of X − ζ over the distinct complex numbers ζ of multiplicative order n. Each such ζ is called a primitive nth root of unity."
+    },
+    {
+      "id": "ring.witt.prime",
+      "gist": "For prime p the polynomial Φₚ(X) is 1 + X + ⋯ + X^(p−1)."
+    },
+    {
+      "id": "ring.witt.product",
+      "gist": "For each positive integer m the product of Φₑ(X) over positive divisors e of m is Xᵐ − 1."
+    },
+    {
+      "id": "ring.witt.integral",
+      "gist": "For n > 0, Φₙ(X) belongs to ℤ[X]."
+    },
+    {
+      "id": "x.ring.witt.size",
+      "gist": "Prove the following. For positive integers a, n with a > 1, if Φₙ(a) divides a − 1 then n = 1. Consider the size of the product over primitive roots."
+    },
+    {
+      "id": "ring.witt.small-divisor",
+      "gist": "For positive integers a, n with a > 1, if Φₙ(a) divides a − 1 then n = 1."
+    },
+    {
+      "id": "x.ring.witt.quotient",
+      "gist": "Prove the following. Let a, d, n be positive integers, a > 1 and d < n. If aᵈ − 1 ∣ aⁿ − 1 then Φₙ(a) ∣ (aⁿ − 1)/(aᵈ − 1)."
+    },
+    {
+      "id": "ring.witt.quotient",
+      "gist": "Let a, d, n be positive integers, a > 1 and d < n. If aᵈ − 1 ∣ aⁿ − 1 then Φₙ(a) ∣ (aⁿ − 1)/(aᵈ − 1)."
+    },
+    {
+      "id": "ring.witt.false-cancel",
+      "gist": "For positive integers F, D and N with F ∣ N and D ∣ N, one always has F ∣ N/D."
+    },
+    {
+      "id": "ring.witt.false-equal",
+      "gist": "Let a, d, n be positive integers, a > 1 and d ≤ n. If aᵈ − 1 ∣ aⁿ − 1 then Φₙ(a) ∣ (aⁿ − 1)/(aᵈ − 1)."
+    },
+    {
+      "id": "x.ring.witt.transfer",
+      "gist": "Compute the quotient and test divisibility by Φ₃(4) for a = 4, n = 3 and d = 1. Repeat with d = 3. Which part of the proof changes?"
+    },
+    {
+      "id": "x.ring.witt",
+      "gist": "Given a finite division ring R with centre C and 0 ≠ 1, prove commutativity along the following route."
+    },
+    {
+      "id": "ring.witt.equation",
+      "gist": "Let q > 1 and n > 0 be integers. For a finite list of positive integers dᵢ < n suppose each q^(dᵢ) − 1 divides qⁿ − 1 and qⁿ − 1 = q − 1 + ∑ᵢ (qⁿ − 1)/(q^(dᵢ) − 1). Then Φₙ(q) ∣ q − 1 and n = 1."
+    },
+    {
+      "id": "ring.witt.wedderburn",
+      "gist": "Every finite division ring is commutative."
+    },
+    {
+      "id": "x.ring.witt.centre-facts",
+      "gist": "The centre consists of elements commuting with the entire ring."
+    },
+    {
+      "id": "ring.witt.centre-field",
+      "gist": "The centre of a division ring with 0 ≠ 1 is a field under its inherited operations."
+    },
+    {
+      "id": "x.ring.witt.centraliser-facts",
+      "gist": "Write Z(x) for all ring elements commuting with x."
+    },
+    {
+      "id": "ring.witt.centraliser-division",
+      "gist": "In a division ring the ring centraliser of any one element is a division subring."
+    },
+    {
+      "id": "x.ring.witt.square",
+      "gist": "Let R be a division ring of order p² for a prime p. Prove that R is a field by contradiction."
+    },
+    {
+      "id": "ring.witt.square",
+      "gist": "A division ring of order p² with p prime is commutative."
+    },
+    {
+      "id": "x.ring.witt.sixty-four",
+      "gist": "Prove that a division ring R with 64 elements is commutative."
+    },
+    {
+      "id": "ring.witt.sixty-four",
+      "gist": "A division ring of order 64 is commutative."
+    },
+    {
+      "id": "x.ring.witt.primitive",
+      "gist": "Take a finite division ring R with 0 ≠ 1. For a > 1, use the primitive prime divisor criterion of VII.5.15 as context. Assume the Birkhoff–Vandiver theorem gives a primitive prime divisor of aⁿ − 1 for n positive outside (a,n) = (2,1), n = 2 with a + 1 a power of two, and (2,6). Prove commutativity."
+    },
+    {
+      "id": "ring.witt.division-literal",
+      "gist": "Use a ring with identity. Under the literal condition in III.1.13 every nonzero element is a two-sided unit."
+    },
+    {
+      "id": "ring.witt.field",
+      "gist": "A field is a commutative ring with identity, 0 ≠ 1 and a multiplicative inverse for each nonzero element."
+    },
+    {
+      "id": "ring.witt.literal-centre",
+      "gist": "Under the literal inverse condition of III.1.13 alone, the centre of every such ring is a field in the sense of III.1.14."
+    },
+    {
+      "id": "ring.witt.units",
+      "gist": "In a ring with 0 ≠ 1 satisfying III.1.13, an element is a unit if and only if it is nonzero."
+    }
+  ],
+  "inventory": {
+    "problem": 37,
+    "solution": 4,
+    "witness": 3,
+    "statement": 13,
+    "explanation": 2,
+    "definition": 3,
+    "example": 2,
+    "refuted-claim": 3,
+    "proof": 4
+  }
+}

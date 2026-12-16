@@ -1,0 +1,19 @@
+id: ring.chains.failure
+kind: statement
+cluster: ideal-chains
+status: draft
+body: For any field K the ring K[X₀, X₁, …] is neither Noetherian nor Artinian.
+source:
+  path: library/sources/R.x7.3.json
+  part: failure
+references:
+- R.p183-186.variables
+- R.x7.3
+- R.x7.3.answer
+requires:
+- atom: ring.chains.variables
+  capability: read
+  reason: Use countably many distinct indeterminates over a nonzero field.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Interpret the two ring properties on all ideals.

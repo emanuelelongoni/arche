@@ -1,0 +1,17 @@
+id: top.sierpinski.zero
+kind: statement
+cluster: top-sierpinski
+status: draft
+body: For any space X and any row g to R, continuity is equivalent to openness of g⁻¹({0}).
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: zero
+references:
+- arche.sierpinski.repair
+requires:
+- atom: top.sierpinski.reverse
+  capability: read
+  reason: Read the new singleton convention.
+- atom: top.limits.continuity
+  capability: read
+  reason: Interpret the inverse image.

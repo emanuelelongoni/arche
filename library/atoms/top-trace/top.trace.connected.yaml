@@ -1,0 +1,15 @@
+id: top.trace.connected
+kind: definition
+cluster: top-trace
+status: draft
+body: A space is connected when no pair of nonempty disjoint open sets covers it. In a subset take
+  opens relative to the subset, intersections with ambient opens.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: connected
+references:
+- B.p039-042.trace
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the opens in the stated space.

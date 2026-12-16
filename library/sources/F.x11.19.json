@@ -1,0 +1,150 @@
+{
+  "edition": {
+    "code": "F",
+    "name": "Steven Roman, Abstract Algebra IV, Field and Galois Theory",
+    "version": "2.0.0",
+    "pages": 236,
+    "sha256": "3430442f020d6384413eaf9d63de56a938bca5e6fc94f37db7b18245eb151e68"
+  },
+  "assignment": "M047",
+  "unit": "F.x11.19",
+  "passage": "F.p212-215",
+  "conventions": "Read the finite fields as subfields of one fixed algebraic closure of the field with q elements. The degree sequence starts at index zero.",
+  "occurrences": {
+    "F.x11.19": {
+      "role": "prompt",
+      "section": "11 Exercises",
+      "label": "19",
+      "pdf": [215, 215],
+      "printed": [222, 222],
+      "y": 158.4,
+      "order": 1,
+      "summary": "Roman asks for a proof that a strictly increasing sequence of degrees directed by divisibility exhausts the algebraic closure through its finite fields. Treat the request as disputed.",
+      "parts": [
+        "intact",
+        "field",
+        "closure"
+      ]
+    },
+    "F.x11.19.answer": {
+      "role": "supplied-answer",
+      "section": "11 Exercises",
+      "label": "19",
+      "pdf": [215, 215],
+      "printed": [222, 222],
+      "y": 206.9,
+      "order": 2,
+      "summary": "The answer appeals to directedness for the field step, compares degrees by size with factorials for exhaustion, then invokes algebraicity for the reverse inclusion. Inspect the size comparison.",
+      "parts": [
+        "field",
+        "closure"
+      ]
+    },
+    "arche.finite.cofinality": {
+      "role": "suggested-correction",
+      "origin": "Archē #170, Solution, and M047",
+      "order": 3,
+      "summary": "Try requiring every positive integer to divide some degree. Is this both necessary and sufficient?",
+      "parts": [
+        "repair"
+      ]
+    },
+    "arche.finite.directed-union": {
+      "role": "independent-solution",
+      "origin": "Archē M047, library/study/finite-towers.html",
+      "order": 4,
+      "summary": "Prove the inclusion test and the field assertion, exhibit the missing cubic and prove the proposed correction. Compare the powers of two with factorials.",
+      "parts": [
+        "solution",
+        "context",
+        "fixed-field",
+        "fixed-field.proof",
+        "inclusion",
+        "inclusion.proof",
+        "generator",
+        "generator.proof",
+        "union-field",
+        "union-field.proof",
+        "capture",
+        "capture.proof",
+        "cofinality",
+        "cofinality.proof",
+        "directed-exhaustion",
+        "directed-exhaustion.witness",
+        "eight",
+        "factorials",
+        "factorials.proof",
+        "x.directed-union.field.solution",
+        "x.directed-union.closure.solution",
+        "x.directed-union.repair.solution",
+        "quoted-frobenius",
+        "quoted-power-identity",
+        "quoted-cardinality",
+        "quoted-root-count",
+        "quoted-tower",
+        "quoted-primitive",
+        "quoted-prime",
+        "quoted-divides-power"
+      ]
+    },
+    "arche.finite.another-family": {
+      "role": "original-practice",
+      "origin": "Archē M047, library/study/finite-towers.html",
+      "order": 5,
+      "summary": "Choose a different directed list and characterise all the degrees it admits. Name a missing degree.",
+      "parts": ["x.another-family"]
+    },
+    "arche.finite.another-family.answer": {
+      "role": "independent-solution",
+      "origin": "Archē M047, library/study/finite-towers.html",
+      "order": 6,
+      "summary": "Take powers of three. Use the divisors of each degree to classify all fields in the union.",
+      "parts": ["x.another-family.solution"]
+    }
+  },
+  "successors": {
+    "intact": "x.fld.finite.directed-union",
+    "field": "x.fld.finite.directed-union.field",
+    "closure": "x.fld.finite.directed-union.closure",
+    "repair": "x.fld.finite.directed-union.repair",
+    "solution": "x.fld.finite.directed-union.solution",
+    "context": "fld.finite.context",
+    "fixed-field": "fld.finite.fixed-field",
+    "fixed-field.proof": "fld.finite.fixed-field.proof",
+    "inclusion": "fld.finite.inclusion",
+    "inclusion.proof": "fld.finite.inclusion.proof",
+    "generator": "fld.finite.generator",
+    "generator.proof": "fld.finite.generator.proof",
+    "union-field": "fld.finite.union-field",
+    "union-field.proof": "fld.finite.union-field.proof",
+    "capture": "fld.finite.capture",
+    "capture.proof": "fld.finite.capture.proof",
+    "cofinality": "fld.finite.cofinality",
+    "cofinality.proof": "fld.finite.cofinality.proof",
+    "directed-exhaustion": "fld.finite.directed-exhaustion",
+    "directed-exhaustion.witness": "fld.finite.directed-exhaustion.witness",
+    "eight": "fld.finite.eight",
+    "factorials": "fld.finite.factorials",
+    "factorials.proof": "fld.finite.factorials.proof",
+    "x.directed-union.field.solution": "x.fld.finite.directed-union.field.solution",
+    "x.directed-union.closure.solution": "x.fld.finite.directed-union.closure.solution",
+    "x.directed-union.repair.solution": "x.fld.finite.directed-union.repair.solution",
+    "x.another-family": "x.fld.finite.another-family",
+    "x.another-family.solution": "x.fld.finite.another-family.solution",
+    "quoted-frobenius": "fld.finite.quoted-frobenius",
+    "quoted-power-identity": "fld.finite.quoted-power-identity",
+    "quoted-cardinality": "fld.finite.quoted-cardinality",
+    "quoted-root-count": "fld.finite.quoted-root-count",
+    "quoted-tower": "fld.finite.quoted-tower",
+    "quoted-primitive": "fld.finite.quoted-primitive",
+    "quoted-prime": "fld.finite.quoted-prime",
+    "quoted-divides-power": "fld.finite.quoted-divides-power"
+  },
+  "gaps": {
+    "inclusion": "Independent review of root counting and identification of actual subfields.",
+    "field": "Independent review of the operations in the directed union.",
+    "witness": "Independent review of the cubic witness against both printed hypotheses.",
+    "repair": "Independent review of both directions and the factorial comparison.",
+    "practice": "Independent review of the powers-of-three solution and the join to 11.20."
+  }
+}

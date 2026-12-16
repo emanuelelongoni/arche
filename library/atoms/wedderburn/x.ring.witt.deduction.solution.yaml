@@ -1,0 +1,24 @@
+id: x.ring.witt.deduction.solution
+cluster: wedderburn
+kind: solution
+status: draft
+body: |-
+  The term indexed by n in the cyclotomic product gives Φₙ(q) ∣ qⁿ − 1. Each exact
+  quotient has the same divisor by VII.5.13 with a = q, since q > 1 and 0 < dᵢ < n.
+  Subtract their sum from qⁿ − 1. The equation leaves q − 1, still divisible by
+  Φₙ(q), so VII.5.12 forces n = 1.
+source:
+  path: library/sources/A.xVII.5.14.json
+  part: deduction-solution
+references:
+- arche.witt.equation
+requires:
+- atom: ring.witt.equation.proof
+  capability: apply
+  reason: Follow these steps in order with the data of the exercise.
+lean:
+  declaration: Arche.Witt.classEquation
+  path: lean/Arche/Lessons/Rings/Witt.lean
+  scope: Both conclusions for a finite indexed list, given the equation and exact divisions.
+    The division ring and its class count are outside this lemma.
+solves: x.ring.witt.deduction

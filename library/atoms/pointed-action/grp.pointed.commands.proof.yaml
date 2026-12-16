@@ -1,0 +1,31 @@
+id: grp.pointed.commands.proof
+kind: proof
+cluster: pointed-action
+status: draft
+body: Undo a command by its inverse. In either order the product is 1, which acts as the identity. Evaluating
+  the permutation for kg at u gives (kg)·u = k·(g·u), the product of the two permutations evaluated at
+  u.
+source:
+  path: library/study/pointed-action.html
+  first: 68
+  last: 72
+references:
+- grp.actions.two-forms-agree.proof-inverse-element-gives-inverse-map
+proves: grp.pointed.commands
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Expand the product law and use the identity action.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Read the inverse and the right-to-left product pointwise.
+steps:
+- id: undo
+  output: The inverse command undoes g both ways.
+- id: compose
+  output: The product acts by applying g and then k.
+lean:
+  declaration: Arche.Pointed.commands
+  path: lean/Arche/Lessons/Actions/Pointed.lean
+  scope: At every u the two inverse equations, the meaning of the acting permutation and the composite
+    equation.

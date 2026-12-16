@@ -1,0 +1,31 @@
+id: lin.coords.independent.proof
+kind: proof
+cluster: coordinates
+status: draft
+body: |-
+  Listen for zero, one position at a time. If the track is silent, its
+  value at each k is zero. Reading that value as cₖ makes every weight zero.
+source:
+  path: library/sources/L.p073-076.pulses.json
+  part: independent.proof
+references:
+- arche.coords.track.answer
+requires:
+- atom: lin.coords.solo
+  capability: apply
+  reason: Read every weight from the silent track.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Conclude independence from the zero test.
+proves: lin.coords.independent
+steps:
+- id: read
+  output: Apply the position test to a zero combination.
+- id: conclude
+  output: Every coefficient is zero.
+  after:
+  - read
+lean:
+  path: lean/Arche/Lessons/Linear/Coordinates.lean
+  declaration: Arche.Coordinates.independent
+  scope: Independence of all the pulses in ℕ → ℚ.

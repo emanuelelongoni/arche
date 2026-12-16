@@ -1,0 +1,23 @@
+id: top.windows.path-components
+kind: statement
+cluster: top-windows
+status: draft
+body: For x ∈ U, the points reachable by a path in U from x form its path component. This is the
+  largest path connected subset of U containing x. The path components partition U.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: path-components
+references:
+- B.p039-042.path-component
+requires:
+- atom: top.trace.paths
+  capability: read
+  reason: Take paths with image in U.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the topology on the space of endpoints.
+annotations:
+  quoted:
+  - Use pathComponentIn, pathComponentIn_subset, mem_pathComponentIn_self, isPathConnected_pathComponentIn,
+    IsPathConnected.subset_pathComponentIn and pathComponentIn_congr. The path relation proof belongs
+    to M070.q03.

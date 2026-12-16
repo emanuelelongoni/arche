@@ -1,0 +1,15 @@
+id: fld.finite.directed-exhaustion
+cluster: finite-fields
+kind: refuted-claim
+status: draft
+body: |-
+  Every strictly increasing infinite list of positive degrees directed
+  by divisibility has U(a) = Ω.
+source:
+  path: library/sources/F.x11.19.json
+  part: directed-exhaustion
+references: [arche.finite.directed-union, x.fld.finite.directed-union]
+requires:
+  - atom: fld.finite.context
+    capability: read
+    reason: "Use the fixed base F, its cardinality q and the chosen closure Ω."

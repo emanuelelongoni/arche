@@ -1,0 +1,61 @@
+id: cat.exponentials.count.witness
+kind: witness
+cluster: cat-exponentials
+status: draft
+body: |-
+  **Idea.** Use only one name. An arbitrary sequence is still a valid
+  request. Challenge every proposed code at a different beat.
+
+  **Demand.** The sets ℕ, {off,on} and {★} are countable, as are the
+  products used in the test. Suppose D and r work. For every sequence s
+  take the chart f(★,n) = s(n). Existence gives a code g(★) whose readings
+  are s at every beat.
+
+  **List.** The all-off sequence forces D to be nonempty. List D by a
+  surjection q from ℕ, allowing repeats.
+
+  **Diagonal.** Ask for d(n) = flip(r(q(n),n)), where flip exchanges on
+  and off. Its code occurs at some k, so r(q(k),k) = d(k). Thus
+  d(k) = flip(r(q(k),k)) = flip(d(k)). Both signals fail this equality.
+  Existence alone is impossible, whatever the coding.
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: count.witness
+references:
+- S.p168-171.count
+- S.p176-179.diagonal
+- arche.cards.tests
+requires:
+- atom: cat.exponentials.test
+  capability: apply
+  reason: Take A to be a singleton and use existence alone to make the reader produce each sequence.
+- atom: cat.exponentials.sizes
+  capability: apply
+  reason: Use closure of Count under pairing and list D only after obtaining a first code.
+refutes: cat.exponentials.count
+relations:
+- relation: illuminates
+  target: grp.products.cardinality-of-products
+  reason: Both encounter sequences of two choices. Here the arbitrary reader must serve every request,
+    independently of any group operation.
+steps:
+- id: demand
+  output: A singleton request would realise any sequence.
+- id: list
+  output: Use the all-off request before choosing a surjective listing.
+  after:
+  - demand
+- id: diagonal
+  output: Ask for the opposite of the nth listed reading at beat n.
+  after:
+  - list
+- id: clash
+  output: Its index k forces either signal to equal its opposite.
+  after:
+  - diagonal
+  - demand
+lean:
+  declaration: Arche.Evaluation.countFailure
+  path: lean/Arche/Lessons/Category/Evaluation.lean
+  scope: Admitted objects and failure of every Count candidate at ℕ and Bool. The stronger noListing already
+    rules out existence for all singleton requests.

@@ -1,0 +1,18 @@
+id: cat.square.opposite
+kind: definition
+cluster: cat-square
+status: draft
+body: |-
+  In Cᵒᵖ keep the objects of C and view f : A → B as f★ : B → A.
+  Identities remain identities. If g : B → D, put f★ ∘ g★ = (g ∘ f)★. We
+  mark the change of category explicitly. This construction asks for no
+  inverse of f.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: opposite
+references:
+- S.p075-078.opposite
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Exchange the source and target of each arrow before composing.

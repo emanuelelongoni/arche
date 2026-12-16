@@ -1,0 +1,25 @@
+id: grp.fixed.all
+kind: statement
+cluster: fixed-points
+status: draft
+body: Let G be finite and p prime. If two distinct Sylow p-subgroups exist, conjugation by G on the
+  set of all Sylow p-subgroups has no fixed point.
+source:
+  path: library/study/fixed-points.html
+  first: 228
+  last: 230
+references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Read Sylow as maximal among p-subgroups, by inclusion.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Read the point gRg⁻¹ as the set of images grg⁻¹ for r in R.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Require a point to be fixed by every element of the acting group.
+relations:
+- relation: contrasts-with
+  target: grp.fixed.sylow
+  reason: The counted set is the same. Enlarging the acting group can remove the only fixed point.

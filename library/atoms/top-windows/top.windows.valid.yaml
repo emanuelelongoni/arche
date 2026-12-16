@@ -1,0 +1,17 @@
+id: top.windows.valid
+kind: statement
+cluster: top-windows
+status: draft
+body: The two rules on the lamps define a topology on X.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: valid
+references:
+- arche.windows.switch-answer
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the topology axioms.
+- atom: top.windows.lamps
+  capability: read
+  reason: Identify the proposed opens.

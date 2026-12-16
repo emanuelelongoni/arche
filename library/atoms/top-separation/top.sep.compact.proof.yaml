@@ -1,0 +1,43 @@
+id: top.sep.compact.proof
+kind: proof
+cluster: top-separation
+status: draft
+body: Keep pairs intact. For each y ∈ K choose disjoint opens U(y) about x and V(y) about
+  y. The V(y) cover K. Keep a finite set I of labels covering K. Intersect the U(y) and unite
+  the V(y) for y ∈ I. These are open, contain x and cover K respectively. Any point of the
+  union fails the matching test in the intersection. Empty K gives X and ∅.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: compact.proof
+references:
+- B.p047-050.finite-cover
+- arche.sep.compact.answer
+requires:
+- atom: top.family.compact
+  capability: apply
+  reason: At pair use Hausdorffness since x ∉ K. At select apply compactness to the right
+    column.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At combine the intersection is finite and the union is open, including no rows.
+proves: top.sep.compact
+steps:
+- id: pair
+  output: Choose both opens simultaneously for each y by classical choice.
+- id: select
+  output: Cut down the right cover, retaining the matching left opens.
+  after:
+  - pair
+- id: combine
+  output: Use the same finite labels for the intersection and union.
+  after:
+  - select
+- id: check
+  output: Membership in a right open excludes membership in the left open with that label.
+  after:
+  - combine
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.pointCompact
+  scope: Arbitrary Hausdorff X, K possibly empty. Uses cutDown and combine with fixed region
+    {x}. The empty operations are tested by noRows.

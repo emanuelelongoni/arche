@@ -1,0 +1,74 @@
+id: cat.cancel.sets.solution
+kind: solution
+cluster: cat-cancel
+status: draft
+body: |-
+  **Cancel pointwise.** Suppose f is injective. For any g, h : X → A with f ∘ g
+  = f ∘ h, evaluate at x in X. Since f(g(x)) = f(h(x)), injectivity gives g(x) =
+  h(x). Thus g = h.
+
+  **Exhibit a collision.** If distinct a and b have f(a) = f(b), let g and h
+  send the unique ★ in a singleton to a and b respectively. They differ there,
+  but following either by f gives the same answer at every input. Hence a monic
+  f cannot have such a collision.
+
+  **Reach the dispute.** Suppose f is surjective and g, h : B → Y differ. Take y
+  where they disagree. Choose x with f(x) = y. Thus g ∘ f and h ∘ f differ at x.
+  Equal composites would force equal arrows.
+
+  **Colour the gap.** If f misses some y, let g always be blue and let h be blue
+  on the image and gold elsewhere. Both are arrows in Set to a two-colour set.
+  They differ at y but agree after f since all f(x) lie in the image. An epic f
+  therefore misses nothing.
+
+  **Build the return.** The mono test forces injectivity and the epi test gives
+  surjectivity. For each y there is therefore a preimage and no second one. Call
+  this input r(y).
+
+  **Check both starts.** By construction f(r(y)) = y. And r(f(x)) = x since x
+  already maps to f(x). Thus r is a two-sided inverse.
+
+  **Check the edges.** From ∅ to ∅ there are no inputs to collide and no target
+  values to miss. Thus both tests pass and balancedness gives an inverse. From ∅
+  to nonempty B injectivity is still automatic, but every value is missed. Thus
+  the function is monic and fails the epi test. A function back would have to
+  send some member of B into ∅. This is impossible, which also disposes of a
+  nonempty source and empty target.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: sets.solution
+references:
+- arche.cancel.sets.answer
+requires:
+- atom: cat.cancel.injective.proof
+  capability: apply
+  reason: Compare the singleton jobs and prove the converse pointwise.
+- atom: cat.cancel.surjective.proof
+  capability: apply
+  reason: Reach a disagreement and use the colour test.
+- atom: cat.cancel.set.proof
+  capability: apply
+  reason: Combine both equivalences for the return.
+- atom: cat.cancel.edges.proof
+  capability: apply
+  reason: Check both empty-domain possibilities and the impossible source.
+solves: cat.cancel.sets
+steps:
+- id: mono
+  output: Monic is equivalent to injective.
+- id: epi
+  output: Epic is equivalent to surjective.
+- id: both
+  output: The two tests together force an isomorphism.
+  after:
+  - mono
+  - epi
+- id: edges
+  output: Every empty case has been accounted for.
+  after:
+  - both
+lean:
+  declaration: Arche.Cancellation.setPractice
+  path: lean/Arche/Lessons/Category/Cancellation.lean
+  scope: Both equivalences, both tests together and all empty cases, assembled from the four indicated
+    proofs.

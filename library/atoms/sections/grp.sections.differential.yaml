@@ -1,0 +1,26 @@
+id: grp.sections.differential
+kind: definition
+cluster: sections
+status: draft
+body: For a finite group Q acting on the left by automorphisms of an abelian group A, Aluffi uses all
+  functions c ∶ Q → A in degree one. Write D(c)(x, y) = x · c(y) − c(xy) + c(x). Here Q and A replace
+  his G and M.
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: differential
+references:
+- A.p680-683.functions
+- A.p680-683.sections
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Add and subtract the three values in the abelian coefficient group A.
+- atom: grp.actions.action
+  capability: read
+  reason: Interpret x · c(y) using the given left action of Q on A.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Read the maps on A as additive automorphisms under composition.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read preservation of addition in A by each map a ↦ x · a.

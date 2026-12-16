@@ -1,0 +1,26 @@
+id: fld.fixing.shortcut.witness
+kind: witness
+cluster: fixing
+status: draft
+body: If maps f out and g back satisfy y ≤ f(x) iff x ≤ g(y) for every x and y, must both round
+  trips be identities? Take two copies of the chain 0 < 1 and let both maps be constant at 1.
+  Both inequalities always hold since 1 is greatest. But g(f(0)) = 1, and the same calculation
+  starting on the other side gives f(g(0)) = 1.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: shortcut.witness
+references:
+- arche.fixing.order.answer
+refutes: fld.fixing.shortcut
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Read each two-element chain with 1 as its greatest element.
+- atom: grp.order.galois-connection
+  capability: read
+  reason: Test the reversing comparison for every pair of inputs.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.wrongReturn
+  scope: Bool with false < true, identical constant maps. One failed composite already refutes the
+    claim and symmetry makes both computations identical.

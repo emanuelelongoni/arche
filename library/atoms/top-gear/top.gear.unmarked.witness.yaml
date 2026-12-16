@@ -1,0 +1,32 @@
+id: top.gear.unmarked.witness
+kind: witness
+cluster: top-gear
+status: draft
+body: Use the two continuous lifts t ↦ [t/3] and t ↦ [(1 + t)/3]. Both project to [t], yet the starting
+  points e(0), e(1) are distinct, as are the final points e(1), e(2).
+source:
+  path: library/study/dial.html
+  first: 113
+  last: 115
+references: []
+refutes: top.gear.unmarked
+object: top.gear.dials
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with continuous paths on the unit interval and loop classes relative to both endpoints,
+    right factor first.
+- atom: top.gear.follow.proof
+  capability: apply
+  reason: Evaluate the continuous lift of the n-turn film at both endpoints.
+- atom: top.gear.labels.proof
+  capability: apply
+  reason: Use the full list of labels above zero and recognise equality by divisibility of their difference.
+lean:
+  declaration: Arche.Gear.twoStarts
+  path: lean/Arche/Lessons/Gear.lean
+  scope: Both projection equations hold throughout the unit interval and both pairs of endpoints are
+    unequal.

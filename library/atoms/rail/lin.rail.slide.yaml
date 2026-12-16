@@ -1,0 +1,21 @@
+id: lin.rail.slide
+kind: statement
+cluster: rail
+status: draft
+body: Fix u ≠ 0. The map Px = (⟨x,u⟩ / ⟨u,u⟩)u is linear and satisfies ⟨Px,y⟩ = ⟨x,Py⟩ for all
+  x,y.
+source:
+  path: library/sources/L.x6.14.json
+  part: slide
+references:
+- arche.rail.move
+requires:
+- atom: lin.rail.direction
+  capability: read
+  reason: Allow exactly the multiples of the fixed nonzero u over the chosen field.
+- atom: lin.rail.inner
+  capability: read
+  reason: Read the first-slot convention and positive definiteness.
+- atom: lin.maps.linear
+  capability: read
+  reason: Read the two laws for linear operators over the given field.

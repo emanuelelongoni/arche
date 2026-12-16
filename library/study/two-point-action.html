@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What does pressing twice do? · Group actions · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+  <style>
+    button { font: 600 1rem/1.5 system-ui; background: #086357; color: white; border: 0;
+      cursor: pointer; border-radius: .4rem; padding: .65rem 1rem; margin: .3rem .2rem .3rem 0 }
+    output { display: block; white-space: pre-line; font: 1.1rem/1.5 system-ui; color: #086357 }
+    output:not(:empty) { padding: .8rem 1rem; border-inline-start: .2rem solid currentColor }
+    code { overflow-wrap: anywhere }
+  </style>
+</head>
+<body>
+  <header><strong>Archē</strong> <span>Group actions</span></header>
+  <main>
+    <div class="meta">Two points <span>Draft</span></div>
+    <h1>What does pressing twice do?</h1>
+    <p class="lead">A lamp has one button. A toggle changes the light from off to on or from on to off.
+      A stuck button always turns the light on. Starting in the dark, one press tells you nothing
+      about which button you have. What could two presses reveal?</p>
+    <p>Imagine a controller that keeps only the parity of the number of presses.
+      It has two instructions, <var>e</var> for doing nothing and <var>p</var> for pressing once.
+      Its group law says that <var>pp</var> = <var>e</var>. It treats two presses as no press at all.</p>
+    <p>For a <em>left action</em>, <var>e</var> must leave every state alone. A product <var>gh</var>
+      must have the same effect as doing <var>h</var> first, then <var>g</var>. This must work for
+      every pair of moves and every starting state.</p>
+    <p class="note">You can start by tracing the light. The explanation assumes groups, functions and arithmetic modulo two
+      and introduces the arrow notation as we go. Readiness is unassessed.</p>
+
+    <section>
+      <h2>Try both buttons</h2>
+      <p>Trace two presses of each button, first starting off and then starting on. For which button does the controller
+        give a left action on the two states? Check doing nothing as well as composing moves.</p>
+      <label for="prediction">Your prediction and reasoning</label>
+      <textarea id="prediction" rows="3" autocomplete="off" aria-describedby="privacy"></textarea>
+      <p id="privacy" class="note">This page never saves, sends or grades your writing.</p>
+      <details>
+        <summary>Hint 1 · Choose a starting state</summary>
+        <div><p>Start off. Record the state after the first press, then use that state for the second.</p></div>
+      </details>
+      <details>
+        <summary>Hint 2 · Compare two instructions</summary>
+        <div><p>Compare the result with what <var>e</var> would do to that same starting state.
+          A single disagreement is enough to rule out the proposed action.</p></div>
+      </details>
+      <div id="experiment" hidden>
+        <button type="button" id="toggle">Try the toggle</button>
+        <button type="button" id="stuck">Try the stuck button</button>
+        <output id="traces" aria-live="polite"></output>
+      </div>
+      <details class="solution">
+        <summary>Worked solution</summary>
+        <div>
+          <h3>Give the two states names</h3>
+          <p>Call off 0 and on 1. Count presses modulo two, so <var>e</var> adds 0
+            and <var>p</var> adds 1. Adding 0 fixes either state. Adding 1 sends 0 to 1
+            and 1 to 0. This <em>permutation</em>, a bijection of a set with itself, swaps the states.</p>
+          <p>Adding the two press counts before acting gives the same answer as adding them
+            one at a time, by associativity. This is the left action law. In particular
+            two toggles add 1 + 1 = 0 modulo two. The paths are off → on → off and on → off → on.</p>
+          <h3>Change just one rule</h3>
+          <p>The stuck button still lets <var>e</var> fix both states. Its traces are
+            off → on → on and on → on → on. Start off. Two presses leave the light on,
+            yet their product <var>pp</var> = <var>e</var> leaves it off. Composition fails.
+            Testing only the lit state would have hidden the problem.</p>
+
+          <h3>Read the same switch as arrows</h3>
+          <p>What would it mean to draw the instructions before choosing a starting state?
+            Keep the working toggle. Draw a single object ★ for the whole set
+            of possible states. Its two arrows are loops labelled <var>e</var> and <var>p</var>.
+            An arrow acts on <em>both</em> states.</p>
+          <svg viewBox="0 0 300 88" role="img" aria-label="One object, star, with two loops. The identity e and the press p both start and end at star.">
+            <path d="M138 36 C25 -56 25 144 138 52 M121 54 L138 52 L132 67"/>
+            <path d="M162 36 C275 -56 275 144 162 52 M179 54 L162 52 L168 67"/>
+            <text x="150" y="51">★</text>
+            <text x="92" y="50">e</text><text x="208" y="50">p</text>
+          </svg>
+          <p>Here is the general rule. Let a group <var>G</var> act on a set <var>X</var> on the left.
+            Write <var>g</var>·<var>x</var> for the effect of move <var>g</var> on state <var>x</var>,
+            and ρ(<var>g</var>) for that permutation. Use a single object ★ with one loop per group element.
+            A functor <var>F</var> to sets assigns ★ the set <var>X</var> and each loop a function
+            from <var>X</var> to itself. It must preserve identities and composition.
+            Check those rules by following one arbitrary point.</p>
+          <p><strong>Read a loop.</strong> Send each loop <var>g</var> to its action on points.
+            Then <var>F</var>(<var>g</var>)(<var>x</var>) = <var>g</var>·<var>x</var>
+            = ρ(<var>g</var>)(<var>x</var>).</p>
+          <p><strong>Stay put.</strong> The identity loop has label <var>e</var>.
+            Its image fixes every point because <var>e</var>·<var>x</var> = <var>x</var>.</p>
+          <p><strong>Follow two loops.</strong> Diagram order <var>h ≫ g</var> means
+            first <var>h</var>, then <var>g</var>. Its label is <var>gh</var>.
+            By the left action law</p>
+          <p><var>F</var>(<var>h ≫ g</var>)(<var>x</var>) = (<var>gh</var>)·<var>x</var><br>
+            = <var>g</var>·(<var>h</var>·<var>x</var>) = ρ(<var>g</var>)(ρ(<var>h</var>)(<var>x</var>)).</p>
+          <p>So composing the two functions gives exactly the function for the composite loop.
+            For our lamp, <var>F</var>(<var>p ≫ p</var>) fixes every state.
+            In fact <var>F</var>(<var>p ≫ p</var>)(<var>x</var>) =
+            <var>p</var>·(<var>p</var>·<var>x</var>) = (<var>pp</var>)·<var>x</var>
+            = <var>e</var>·<var>x</var> = <var>x</var>. The same two-step experiment checks both descriptions.</p>
+        </div>
+      </details>
+      <details class="evidence">
+        <summary>Inspect the evidence</summary>
+        <div class="note">
+          <p class="note">The draft <a href="../atoms/actions/grp.actions.action-as-functor.yaml" download target="_blank" rel="noopener">statement</a>
+            and <a href="../atoms/actions/grp.actions.action-as-functor.proof-read-arrows.yaml" download target="_blank" rel="noopener">three steps</a>
+            correspond to <code>Arche.TwoPointAction.translation</code>, for any left group action.</p>
+          <p class="note">The <a href="../atoms/actions/grp.actions.two-point-action.yaml" download target="_blank" rel="noopener">toggle example</a>
+            uses <code>toggle</code>. The <a href="../atoms/actions/grp.actions.stuck-switch.yaml" download target="_blank" rel="noopener">problem</a>
+            and <a href="../atoms/actions/grp.actions.stuck-switch.solution.yaml" download target="_blank" rel="noopener">stuck button solution</a>
+            use <code>stuckFails</code> for the changed law.</p>
+          <p>These are draft sources. Independent review and owner acceptance are separate decisions.</p>
+          <a href="../../lean/Arche/Lessons/Actions/TwoPointAction.lean" download target="_blank" rel="noopener">Lean source</a> ·
+          <a href="../evidence/two-point-action.md" download target="_blank" rel="noopener">Replay instructions</a>
+        </div>
+      </details>
+      <a href="#prediction">Return to your prediction</a>
+    </section>
+  </main>
+  <script>
+    function trace(press) {
+      const paths = ['off', 'on'].map(start => {
+        const once = press(start)
+        return [start, once, press(once)]
+      })
+      const agrees = paths.every(([start, , end]) => start === end)
+      document.getElementById('traces').value = paths.map(path => path.join(' → ')).join('\n')
+        + '\n' + (agrees ? 'Both states return to the start.' : 'Composition fails. Compare the first path with doing nothing.')
+    }
+    document.getElementById('toggle').onclick = () => trace(state => state === 'off' ? 'on' : 'off')
+    document.getElementById('stuck').onclick = () => trace(() => 'on')
+    document.getElementById('experiment').hidden = false
+  </script>
+</body>
+</html>

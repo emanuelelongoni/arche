@@ -1,0 +1,25 @@
+id: top.limits.attachment
+kind: construction
+cluster: top-limits
+status: draft
+body: |-
+  Attach a disc D to X along a continuous map f from its boundary S to X.
+  Let i include S in D. Form Q by identifying f(z) with i(z) in the disjoint
+  union, taking the equivalence relation these pairs generate and the quotient
+  topology. Its continuous class maps j from X and k from D satisfy j ∘ f = k ∘ i.
+source:
+  path: library/sources/B.p083-086.attachment.json
+  part: attachment
+references:
+- B.p083-086.attachment
+requires:
+- atom: top.limits.pushout
+  capability: apply
+  reason: Take Z = S and Y = D. Use i for the second map from S and retain both class maps.
+lean:
+  declaration: Arche.TopologyTests.pushSquare
+  path: lean/Arche/Lessons/TopologyTests.lean
+  scope: Instantiate with the given continuous attaching map and boundary inclusion. Commutation and continuity
+    of both legs and paths. No geometric property of a disc is asserted.
+details:
+  assumes: Disc with its boundary as a subspace and the continuous inclusion. Only these data are used.

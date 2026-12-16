@@ -1,0 +1,31 @@
+id: cat.square.idle.witness
+kind: witness
+cluster: cat-square
+status: draft
+body: |-
+  Try (4, 7). The path id_N ∘ r now gives 3 and the path r ∘ s still
+  gives −3. Both are defined from P to N, but 3 ≠ −3.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: idle.witness
+references:
+- arche.square.temperature.answer
+refutes: cat.square.idle
+requires:
+- atom: cat.square.temperature
+  capability: apply
+  reason: Evaluate each path after replacing just the right edge.
+- atom: cat.products.arrows
+  capability: apply
+  reason: One disagreement rules out equality of functions.
+steps:
+- id: trace
+  output: The two results are 3 and −3.
+- id: compare
+  after:
+  - trace
+  output: These values differ, so the two functions differ.
+lean:
+  declaration: Arche.SlipSquare.idleFails
+  path: lean/Arche/Lessons/Category/SlipSquare.lean
+  scope: Witness at the named slip and inequality of the two well-typed arrows.

@@ -1,0 +1,20 @@
+id: top.tube.projection
+kind: statement
+cluster: top-tube
+status: draft
+body: For any space X and any compact space Y the map (x,y) ↦ x from X × Y to X is closed.
+source:
+  path: library/sources/B.x2.17.json
+  part: projection
+references:
+- arche.tube.shadow
+requires:
+- atom: top.tube.closed-map
+  capability: read
+  reason: Read closedness of the projected set.
+- atom: top.family.compact
+  capability: read
+  reason: Read compactness of the second factor.
+- atom: top.family.background
+  capability: read
+  reason: Read the product topology.

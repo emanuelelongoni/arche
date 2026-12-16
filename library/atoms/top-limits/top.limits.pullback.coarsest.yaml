@@ -1,0 +1,17 @@
+id: top.limits.pullback.coarsest
+kind: statement
+cluster: top-limits
+status: draft
+body: |-
+  The matching-pair subspace topology is the coarsest topology on P keeping both
+  projections continuous.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: pullback.coarsest
+references:
+- B.p083-086.general
+- arche.topology.repair
+requires:
+- atom: top.limits.pullback
+  capability: read
+  reason: The carrier and both projections stay fixed.

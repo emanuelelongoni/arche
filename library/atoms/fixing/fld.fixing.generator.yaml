@@ -1,0 +1,17 @@
+id: fld.fixing.generator
+kind: statement
+cluster: fixing
+status: draft
+body: For any E/k and x in E, a k-automorphism belongs to H(k(x)) iff it fixes x.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: generator
+references:
+- arche.fixing.diamond.answer
+requires:
+- atom: fld.fixing.notation
+  capability: read
+  reason: Keep the field and subgroup inputs distinct in the two maps.
+- atom: fld.choices.generator
+  capability: read
+  reason: Use only the least-field convention, allowing any x.

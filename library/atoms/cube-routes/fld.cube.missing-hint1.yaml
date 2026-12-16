@@ -1,0 +1,17 @@
+id: fld.cube.missing-hint1
+kind: explanation
+cluster: cube-routes
+status: draft
+body: If x³ = y³ = 2, what is the cube of x/y?
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: missing-hint1
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: ring.witt.field
+  capability: read
+  reason: Divide in the ambient field.
+references:
+- arche.cube.missing

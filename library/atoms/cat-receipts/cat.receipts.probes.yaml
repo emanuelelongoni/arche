@@ -1,0 +1,24 @@
+id: cat.receipts.probes
+kind: statement
+cluster: cat-receipts
+status: draft
+body: For any arrow m from f ∶ A₀ → A₁ to I, m is monic exactly when A₀ and A₁ each contain at
+  most one element.
+source:
+  path: library/sources/S.p438-441.arrows.json
+  part: probes
+references:
+- arche.receipts.probes
+requires:
+- atom: cat.receipts.square
+  capability: read
+  reason: Read f as an object and m as a square.
+- atom: cat.cancel.functions
+  capability: read
+  reason: Interpret the condition on the sizes of the two ends.
+- atom: cat.receipts.form
+  capability: read
+  reason: Fix both target sets.
+- atom: cat.cancel.mono
+  capability: read
+  reason: Compare parallel arrows into f.

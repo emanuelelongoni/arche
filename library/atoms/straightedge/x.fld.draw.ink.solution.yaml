@@ -1,0 +1,36 @@
+id: x.fld.draw.ink.solution
+kind: solution
+cluster: straightedge
+status: draft
+body: Write A = (u,v), B = (s,t). Use the nonzero normal (v−t,s−u) for distinct points and expand
+  the squared distance from A for the circle. For the last part eliminate with the nonzero determinant
+  of the two normals. The formulas use only field operations.
+source:
+  path: library/sources/A.xVII.3.5.json
+  part: ink.solution
+references:
+- arche.draw.ink.answer
+solves: x.fld.draw.ink
+requires:
+- atom: fld.draw.plane
+  capability: read
+  reason: Read Cartesian points, the line and circle equations and field of definition.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use closure under real field operations and divide only by a nonzero number.
+- atom: fld.draw.join
+  capability: apply
+  reason: Form the line with its nonzero normal.
+- atom: fld.draw.swing
+  capability: apply
+  reason: Expand the circle.
+- atom: fld.draw.cross
+  capability: apply
+  reason: Read off the coordinates.
+- atom: x.fld.draw.ink
+  capability: read
+  reason: Keep all three parts and their order.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.ink
+  scope: All three parts including the distinctness qualification.

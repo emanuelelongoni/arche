@@ -1,0 +1,19 @@
+id: lin.channels.spectral
+kind: statement
+cluster: channels
+status: draft
+body: A normal operator on any finite-dimensional complex inner product space admits an orthonormal
+  eigenbasis.
+source:
+  path: library/sources/L.p314-317.eigenbasis.json
+  part: spectral
+references:
+- L.p314-317.eigenbasis
+requires:
+- atom: lin.channels.normal
+  capability: read
+  reason: Read normality as commutation with the adjoint on the finite-dimensional complex inner
+    product space.
+- atom: lin.channels.basis
+  capability: read
+  reason: Interpret an orthonormal basis of eigenvectors and the diagonal entries.

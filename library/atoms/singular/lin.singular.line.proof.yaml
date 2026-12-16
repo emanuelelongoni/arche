@@ -1,0 +1,49 @@
+id: lin.singular.line.proof
+kind: proof
+cluster: singular
+status: draft
+body: The unit input v reads 1, so Av = 25u. Every output is a multiple of u and every ru is reached
+  at (r/25)v. As u has length one and 25 is nonzero, silence is equivalent to zero dot product with
+  v.
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: line.proof
+references:
+- arche.singular.gain
+requires:
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: apply
+  reason: Expand both rows and compare squared lengths of real pairs and triples.
+- atom: lin.singular.response
+  capability: apply
+  reason: Use the common reading and both normalised directions for every real input.
+- atom: lin.rail.direction
+  capability: read
+  reason: A line through zero consists of all multiples of a nonzero direction.
+- atom: lin.rail.right
+  capability: read
+  reason: Read the perpendicular space by testing the dot product against its direction.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Scale the input v by r/25 to hit the prescribed multiple of u.
+proves: lin.singular.line
+steps:
+- id: hit
+  output: Send v itself.
+- id: oneLine
+  output: Classify all attainable outputs and all silent inputs.
+  after:
+  - hit
+lean:
+  path: lean/Arche/Lessons/Linear/Singular.lean
+  declaration: Arche.Singular.oneLine
+  scope: Both directions of the image and zero tests, with the nonzero unit arrows and the value
+    on v.
+relations:
+- relation: illuminates
+  target: grp.linear.transvection-properties.proof-adapted-basis
+  reason: That argument also reads off image and kernel from a scalar times a fixed vector. Its
+    square-zero endomorphism requires an additional incidence condition.

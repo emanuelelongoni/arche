@@ -1,0 +1,20 @@
+id: top.dyadic.bounds
+kind: statement
+cluster: top-dyadic
+status: draft
+body: For any such family the reading is in [0,1] and never exceeds an admission mark.
+source:
+  path: library/study/dyadic.html
+  first: 115
+  last: 121
+references: []
+requires:
+- atom: top.dyadic.reading
+  capability: read
+  reason: Use the infimum of all admissions together with the fallback 1.
+- atom: top.dyadic.marks
+  capability: read
+  reason: Read a mark by its row and numerator, allowing more than one representation.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Read natural indices starting at zero and real fractions with positive denominator.

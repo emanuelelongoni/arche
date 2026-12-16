@@ -1,0 +1,37 @@
+id: top.trace.included.proof
+kind: proof
+cluster: top-trace
+status: draft
+body: Allow more room on the right. Every trace point already has positive first coordinate. Both
+  spaces include the same wall. Thus the original path, point by point, also stays in F.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: included.proof
+references:
+- arche.trace.extend
+requires:
+- atom: top.trace.curve
+  capability: apply
+  reason: At trace, retain positivity and drop the upper bound.
+- atom: top.trace.full
+  capability: apply
+  reason: At wall, keep the same segment.
+- atom: top.trace.paths
+  capability: apply
+  reason: At reuse, keep every value and both endpoints.
+proves: top.trace.included
+steps:
+- id: trace
+  output: Retain the positive graph.
+- id: wall
+  output: Keep W.
+  after:
+  - trace
+- id: reuse
+  output: The same path lies in F.
+  after:
+  - wall
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.carry
+  scope: Uses included for containment and JoinedIn.mono for the unchanged path.

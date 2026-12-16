@@ -1,0 +1,39 @@
+id: fld.return.cubic.proof
+kind: proof
+cluster: tower-return
+status: draft
+body: On each doubling field τ³ reads 3b(n) = 1, just like φ. On K(3) the cube reads zero and
+  φ reads one. If K(3) were inside U the restrictions there would have to agree.
+source:
+  path: library/study/tower-return.html
+references: []
+proves: fld.return.cubic
+requires:
+- atom: fld.frobenius.group
+  capability: apply
+  reason: Read powers on an entire finite subfield by multiplying the recorded exponent.
+- atom: ring.residues.restriction
+  capability: apply
+  reason: Select the power-of-two coordinates in the compatible system of all residues.
+- atom: fld.frobenius.towers
+  capability: state
+  reason: Each point of U is in some doubling stage.
+steps:
+- id: double
+  output: Agreement at each doubling stage gives agreement on U.
+- id: three
+  output: The readings differ on the cubic.
+- id: missing
+  output: Some element of the cubic lies outside U.
+  after:
+  - double
+  - three
+lean:
+  path: lean/Arche/Lessons/TowerReturn.lean
+  declaration: Arche.TowerReturn.cubic
+  scope: Arbitrary compatible family and lift satisfying the specified equations. liftExists constructs
+    a lift of every compatible family.
+relations:
+- relation: generalises
+  target: fld.frobenius.injective.witness
+  reason: The comparison holds for every lift of every family satisfying the binary equation.

@@ -1,0 +1,27 @@
+id: lin.channels.jordan
+kind: explanation
+cluster: channels
+status: draft
+body: Roman’s Theorem 9.63 works with a split minimal polynomial. The recorder takes the zero-eigenvalue
+  rows as given. Establishing that such a decomposition exists in the general theory is a separate
+  demand.
+source:
+  path: library/sources/L.p366-369.channels.json
+  part: jordan
+references:
+- L.p366-369.jordan
+requires:
+- atom: lin.channels.split
+  capability: read
+  reason: Interpret a factorisation over the original coefficient field.
+- atom: lin.turn.minimal
+  capability: read
+  reason: Use the least monic annihilator, substituting the operator for t and scalar identities
+    for constants.
+- atom: lin.channels.rows
+  capability: read
+  reason: Identify the special zero-eigenvalue blocks in the recorder.
+annotations:
+  quoted:
+  - Theorem 9.63 is background. Our recovery theorem takes an explicit coordinate equivalence as
+    hypothesis.

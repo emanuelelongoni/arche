@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which mark is missing? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<style>
+  main { overflow-wrap: anywhere }
+  p a { display: inline }
+  .rule { color: var(--green); text-align: center }
+  .rule span { display: inline-block; margin-inline: .5em }
+</style>
+<header><strong>Archē</strong> Algebra · Mapping cones</header>
+<main>
+<div class="meta">Aluffi IX · §4 <span>Draft</span></div>
+<h1>Which mark is missing?</h1>
+<p class="lead">Number three equally spaced marks on a circle 0, 1, 2. Interleave
+three more, one midway through each gap. Keep zero where it was and renumber all six from 0 to 5 in the same
+direction. Which new numbers belong to old marks?</p>
+<p>Keep a mark in mind that you suspect you have lost. We’ll look
+for it in a calculation where the circle has disappeared.</p>
+<nav><a href="#fold">The square</a> · <a href="#undo">Three kinds of inverse</a></nav>
+<p class="note">Bring addition in abelian groups, kernels and residue
+classes. Keep this tab open to revise or erase your notes. Nothing
+is graded or sent. Notes may disappear on reload. With scripts off,
+browser Find can open answers.</p>
+
+<section id="fold" aria-labelledby="fold-title">
+<h2 id="fold-title">Turn the square into a row</h2>
+<p>Use additive groups and ℤ-linear maps. In degrees 0 and 1 put two
+copies of ℤ in each row. Differentials increase the degree by one.
+Every unshown group and arrow is zero.</p>
+<svg viewBox="0 0 310 170" role="img" aria-label="Top row L multiplies by three, bottom row M by six. Downwards f is the identity on the left and doubles on the right. Every vertex is the integers.">
+  <text x="20" y="46">L</text><text x="20" y="147">M</text>
+  <text x="70" y="46">ℤ</text><text x="245" y="46">ℤ</text>
+  <text x="70" y="147">ℤ</text><text x="245" y="147">ℤ</text>
+  <path d="M92 39 H220 l-9 -5 M220 39 l-9 5 M92 140 H220 l-9 -5 M220 140 l-9 5"/>
+  <path d="M70 58 V119 l-5 -9 M70 119 l5 -9 M245 58 V119 l-5 -9 M245 119 l5 -9"/>
+  <text x="155" y="27">×3</text><text x="155" y="129">×6</text>
+  <text x="92" y="94">id</text><text x="216" y="94">×2</text>
+</svg>
+<p>Across the top L multiply by three. Across the bottom M multiply by
+six. Going down by f, keep the input on the left and double it on
+the right. Can you see what the right edge does to the old marks if
+you identify numbers that differ by a full turn?</p>
+<fieldset>
+<legend>Choose a way in</legend>
+<label><input name="entry" type="radio" value="learn" checked> Help with classes</label>
+<label><input name="entry" type="radio" value="known"> I know cohomology</label>
+</fieldset>
+<p class="guided">Call an input killed by the outgoing arrow a
+<em>cycle</em>. An incoming value is a <em>boundary</em>. In a complex,
+taking two consecutive steps gives zero, so a boundary is a cycle.
+Group cycles together if their difference is a boundary. Add their
+representatives to add the classes. The resulting group at degree i
+is the cohomology Hⁱ, the homology in this increasing convention.</p>
+<p class="short">Use Hⁱ = ker dⁱ / im dⁱ⁻¹. Keep degree 0 on the
+left in both rows.</p>
+<p class="note">For a worked quotient,
+<a href="balance.html" target="_blank" rel="noopener">visit the counters</a>
+and bring back the difference test. Read incoming and outgoing arrows
+in that order here too. Our degree labels run upwards.</p>
+<p>A map of complexes makes every square commute. It is a
+<em>quasi-isomorphism</em> if the maps it induces on cohomology are
+bijective in every degree.</p>
+<p>To compare the two paths by a zero test, move the top row one place
+left. Call this shift L[1], with L[1]ⁱ = Lⁱ⁺¹. In the middle put
+the two groups side by side, shifted group first. For the mapping cone
+K try these arrows in degrees −1, 0, 1.</p>
+<p class="rule">ℤ → ℤ² → ℤ</p>
+<p class="rule"><span>u(x) = (±3x, x)</span> <span>v(y,z) = 2y + 6z</span></p>
+<p><strong>The whole challenge.</strong> Check the square. Choose the
+sign that gives a complex and find exactly where the other sign fails.
+Compute all the cohomology of K. Which mark survives?</p>
+<p>Use the first coordinate of u as the differential on the shift.
+Insert M into K and project onto L[1]. Check that this gives a short
+exact sequence of complexes. Find both connecting maps from
+Hⁱ(L[1]) to Hⁱ⁺¹(M). Lift a cycle to K, take its differential,
+then read the result in M modulo boundaries. Check the choices,
+including the sign on the image of 1 in the last group. Is f a
+quasi-isomorphism?</p>
+<p class="note">For exactness check injectivity, image equal to kernel,
+and surjectivity in each degree. The connecting rule above fixes our
+convention.</p>
+<label for="mark">My mark, two paths and the classes they reach</label>
+<textarea id="mark" rows="4" autocomplete="off"></textarea>
+<details><summary>Hint 1 · Make the paths meet</summary><div>
+<p>Start with 1 at the top left. Which operation on the two answers
+would test agreement? Look for that operation inside v(u(1)).</p>
+</div></details>
+<details><summary>Hint 2 · Keep one coordinate free</summary><div>
+<p>For a middle cycle, try using z as the input of u. At the right,
+factor v and then try z = 0. For the last connecting map, lift y
+to (y,0), then to (y,z). Where does the extra term land?</p>
+</div></details>
+<details class="solution"><summary>Compare the paths and recover the mark</summary><div>
+<p>The same trip is available twice. Subtract the outputs to check
+agreement. Then ask which outputs can be reached from the middle pair.</p>
+<h3>1 · Make the subtraction</h3>
+<p>Across then down gives 2(3x) = 6x, the result down then across.
+The shift puts a minus sign on the old top differential. Take
+u(x) = (−3x,x). Then v(u(x)) = −6x + 6x = 0. All other consecutive
+pairs involve a zero arrow. More generally, for a square with rows
+a,b and verticals s,t from left to right, the cone uses
+(−ax,sx) followed by (y,z) ↦ ty + bz. The two terms cancel because
+ta = bs.</p>
+<p>Change only the first sign. Starting at 1 now gives (3,1) and
+then 12 in degree 1. The square still commutes. It is the proposed
+complex that broke.</p>
+<h3>2 · Clear the first two places</h3>
+<p>If u(x) is zero its second entry gives x = 0. So H⁻¹ = 0.
+In the middle 2y + 6z = 0 forces y = −3z by cancellation in ℤ.
+Thus (y,z) = u(z). Every cycle is a boundary and H⁰ = 0.</p>
+<h3>3 · Keep the last obstruction</h3>
+<p>Everything at the right is a cycle. The boundaries are exactly
+the even integers. Indeed, v(y,z) = 2(y + 3z) and v(k,0) = 2k.
+Reduction modulo two respects addition. It kills precisely these
+boundaries, so the induced map has zero kernel. Every residue has a
+representative, so the map is onto. Thus H¹ ≅ ℤ/2, and [1] survives.
+Every other degree has zero group. Did you pick an odd mark?</p>
+<h3>4 · Recover the arrow</h3>
+<p>In 0 → M → K → L[1] → 0, the middle degree uses z ↦ (0,z)
+and (y,z) ↦ y. The insertion is injective and its image is the
+kernel of projection. Lift y by (y,0) to see surjectivity. In
+degrees −1 and 1 the only nonzero arrow of each short row is an
+identity. These maps respect differentials. Indeed v(0,z) = 6z and
+projecting u(x) gives −3x, precisely the shifted differential.</p>
+<p>For the first connecting map take x killed by −3. The only lift
+is x itself, and u(x) = (0,x). Thus the map on kernels keeps x,
+necessarily zero here. Negating the differential leaves its kernel
+and image unchanged, since negating inputs is reversible.</p>
+<p>For the second, take y modulo multiples of three. Its lift (y,0)
+gives 2y, and any lift (y,z) adds a boundary 6z. Changing y by 3k
+adds another boundary 6k. Thus the connecting map sends [y] to [2y]
+modulo six, exactly the map induced by f. In particular [1] goes
+to [2], distinct from [−2] since six does not divide four.</p>
+<p>No [2y] equals [1] modulo six. Their difference would have to be
+both odd and a multiple of six. So f fails the quasi-isomorphism
+test. In fact the old labels 0, 1, 2 become 0, 2, 4. Every even
+number 2k comes from k and adding six never changes parity. Thus
+the class that survives in the cone picks out exactly the missing marks.</p>
+</div></details>
+<a href="#undo">Test three kinds of inverse</a>
+</section>
+
+<section id="undo" aria-labelledby="undo-title">
+<h2 id="undo-title">Where does the inverse live?</h2>
+<p>Pick an integer representative for each of the three residue classes
+modulo three. Can your choices respect addition? What would that
+let you undo?</p>
+<p>Work with two-term complexes A → B of abelian groups in degrees 0
+and 1. The differential a goes from A to B. All other terms are zero.
+Maps are ℤ-linear. A map f between two such rows is a commuting square
+with one vertical map in each degree. Test it three ways.</p>
+<ol>
+<li><strong>Strict isomorphism.</strong> Is there a reverse square g
+with both composites identities in both degrees?</li>
+<li><strong>Homotopy equivalence.</strong> Is there a reverse square
+g with each composite r homotopic to the identity? On a row with
+differential a this means finding a map h from B back to A satisfying
+<p class="rule"><span>id − r⁰ = ha</span> <span>id − r¹ = ah.</span></p>
+Read ha as h after a. Choose h separately on each row.</li>
+<li><strong>Quasi-isomorphism.</strong> Are the induced maps on
+H⁰ = ker a and H¹ = B / im a both bijective? Use the left vertical
+map on cycles, meaning elements of the kernel, and the right one
+on classes. The incoming image is the group of boundaries.</li>
+</ol>
+<p><strong>The whole challenge.</strong> Show why a yes to each of
+the first two tests gives a yes to the next. Then decide all three
+tests for each square below. Justify the squares too.</p>
+<p><b>I.</b> Use the zero map in both degrees from the row
+ℤ → ℤ with differential the identity to itself.</p>
+<p><b>II.</b> Start from ℤ → ℤ with differential multiplication by
+three. Map to 0 → ℤ/3 by zero on the left and reduction modulo three
+on the right.</p>
+<p class="note">For another use of the multiplication row,
+<a href="cyclic-tor.html#echo" target="_blank" rel="noopener">visit the tensor problem</a>.
+There the two free terms have degrees 1, 0. Here call them 0, 1
+in the same left-to-right order and keep the reduction as a vertical
+map. No tensor calculation is needed here.</p>
+<label for="reverse">My proposed inverse and the first test it fails</label>
+<textarea id="reverse" rows="4" autocomplete="off"></textarea>
+<details><summary>Hint 1 · Test the correction</summary><div>
+<p>Apply the first homotopy equation to a cycle. Read the second
+equation modulo the incoming image. For I, try the simplest possible
+reverse square.</p>
+</div></details>
+<details><summary>Hint 2 · Turn the arrow around</summary><div>
+<p>For I try the identity as h. For II, what would the right edge
+of a reverse square have to do to [1]? Compare adding three
+copies before and after that edge.</p>
+</div></details>
+<details class="solution"><summary>Compare the three tests</summary><div>
+<p>Allow a correction first. Then look for the places where the
+correction becomes invisible.</p>
+<h3>1 · Forget the correction</h3>
+<p>Strict inverses work with zero homotopies. To see the next
+implication, write the square with differential a above, b below
+and sides s,t. Commutativity ta = bs carries cycles to cycles
+by s and boundaries to boundaries by t. Thus we get maps on the
+kernel and quotient.</p>
+<p>Now let g be a homotopy inverse. For each composite r the
+correction ha vanishes on a cycle, and ah always lands in the
+boundary group. Hence each composite acts as the identity on the
+kernel and on classes. The maps induced by f and g undo each other
+there. This gives both bijections.</p>
+<h3>2 · Correct a zero composite</h3>
+<p>In I both ways round give zero. No reverse map can take the zero
+output back to 1. But take zero as the reverse square and use the
+identity as h on each row. Both products ha and ah are the identity,
+exactly the correction required for zero. We have a homotopy
+equivalence and therefore a quasi-isomorphism.</p>
+<h3>3 · Can a class choose its representative?</h3>
+<p>In II, reduction kills every multiple of three, so the square
+commutes. The source kernel vanishes by integer cancellation, and
+the target kernel lies in the zero group. In degree 1, reduction
+hits every residue. It kills precisely the multiples of three,
+so it is injective on the quotient. In the target there are no
+nonzero boundaries. This proves quasi-isomorphism.</p>
+<p>Now suppose a homotopy inverse exists. Write g for its right edge alone.
+On the target the correction in degree 1 is zero, because that
+differential is zero. So reducing g([1]) must give [1]. But
+3g([1]) = g(3[1]) = g(0) = 0. In ℤ this forces g([1]) = 0, a
+contradiction. There is no homotopy inverse and hence no strict one.</p>
+
+</div></details>
+<details><summary>Return to the six marks · combines both answers</summary><div>
+<p>For the integer square with rows ×3 and ×6 and verticals identity
+and doubling, which tests can succeed? The class [1] modulo six
+has no preimage. Thus even quasi-isomorphism fails, ruling out
+both stronger tests by the two implications.</p>
+</div></details>
+<a href="#fold">Back to the square</a> · <a href="#mark">Resume my mark</a>
+</section>
+
+<details class="evidence"><summary>Sources and proofs · includes answers</summary><div>
+<p>These links open separately. Close the other tab to return here.
+The two tasks are original. The reading covers two-term complexes
+of abelian groups. General exact triangles and Aluffi’s full
+Exercise IX.4.1 remain open.</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="../sources/A.p626-629.cone.json">Aluffi IX</a> ·
+<a target="_blank" rel="noopener" href="../evidence/cone.md">Proof guide</a></li>
+<li><a target="_blank" rel="noopener" href="../atoms/cone/mod.cone.cancel.proof.yaml">Cancellation</a> ·
+<a target="_blank" rel="noopener" href="../atoms/cone/mod.cone.maps.proof.yaml">Integer square</a> ·
+<a target="_blank" rel="noopener" href="../atoms/cone/mod.cone.positive.witness.yaml">Changed sign</a> ·
+<a target="_blank" rel="noopener" href="../atoms/cone/mod.cone.parity.proof.yaml">Three groups</a></li>
+<li><a target="_blank" rel="noopener" href="../atoms/cone/mod.cone.row.proof.yaml">Short row</a> ·
+<a target="_blank" rel="noopener" href="../atoms/cone/mod.cone.chase.proof.yaml">All lifts</a> ·
+<a target="_blank" rel="noopener" href="../atoms/cone/mod.cone.detect.proof.yaml">Connecting maps</a> ·
+<a target="_blank" rel="noopener" href="../atoms/cone/x.mod.cone.fold.solution.yaml">Marks</a></li>
+<li><a target="_blank" rel="noopener" href="../atoms/cone/mod.cone.implications.proof.yaml">Implications</a> ·
+<a target="_blank" rel="noopener" href="../atoms/cone/mod.cone.strict.witness.yaml">Identity row</a> ·
+<a target="_blank" rel="noopener" href="../atoms/cone/mod.cone.weak.witness.yaml">Reduction</a> ·
+<a target="_blank" rel="noopener" href="../atoms/cone/x.mod.cone.undo.solution.yaml">Inverses</a> ·
+<a target="_blank" rel="noopener" href="../atoms/cone/mod.cone.return.proof.yaml">Both answers</a></li>
+<li><a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Cone.lean">Lean source</a> ·
+<a target="_blank" rel="noopener" href="../../tests/cone.lean">Public import</a></li>
+</ul>
+</div></details>
+<a href="#mark">Resume the square</a> · <a href="#reverse">Resume the inverses</a>
+</main>
+</html>

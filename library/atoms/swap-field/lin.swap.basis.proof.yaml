@@ -1,0 +1,48 @@
+id: lin.swap.basis.proof
+kind: proof
+cluster: swap-field
+status: draft
+body: Look for a moving pair. The fixed equation z(z−1) = 0 leaves only 0 and 1. Thus ω moves
+  and its square returns, since ω⁴ = ω. Their sum is fixed and non-zero so equals 1. The four
+  coefficient pairs give 0, ω, ω² and 1 respectively. Only zero maps to zero, so the linear
+  map is injective and the four images exhaust K. Squaring fixes each coefficient and swaps
+  the two basis vectors, which gives the required identity.
+source:
+  path: library/study/swap-field.html
+references: []
+requires:
+- atom: lin.swap.context
+  capability: read
+  reason: Read the size and coefficients of K.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: Twice squaring returns each z.
+- atom: fld.frobenius.algebraic
+  capability: apply
+  reason: Squaring is additive and fixes both scalars.
+- atom: lin.maps.coordinates
+  capability: apply
+  reason: Four distinct outputs give a unique expansion for each element.
+proves: lin.swap.basis
+steps:
+- id: move
+  output: Pick ω outside the two fixed roots. It and ω² are exchanged.
+- id: sum
+  after:
+  - move
+  output: Their fixed non-zero sum is 1.
+- id: table
+  after:
+  - sum
+  output: Of the four inputs only zero maps to zero. Injectivity and equal cardinalities give
+    unique coordinates.
+- id: square
+  after:
+  - table
+  output: Compare the two composites on each input.
+lean:
+  path: lean/Arche/Lessons/SwapField.lean
+  declaration: Arche.SwapField.square
+  scope: ω is one fixed choice from outside. Φ uses bijection and table. squares interprets
+    the field automorphism. square evaluates the map, the swap and the fixed criterion on all
+    pairs.

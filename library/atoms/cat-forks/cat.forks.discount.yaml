@@ -1,0 +1,17 @@
+id: cat.forks.discount
+kind: refuted-claim
+cluster: cat-forks
+status: draft
+body: For the ledger, a map to a singleton that agrees on every row must be a coequaliser.
+source:
+  path: library/sources/S.p161-163.labels.json
+  part: discount
+references:
+- arche.forks.press
+requires:
+- atom: cat.forks.ledger
+  capability: read
+  reason: Keep the two columns fixed.
+- atom: cat.forks.cofork
+  capability: read
+  reason: Distinguish the row test from universal factorisation.

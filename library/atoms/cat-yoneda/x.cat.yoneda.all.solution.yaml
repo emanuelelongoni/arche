@@ -1,0 +1,33 @@
+id: x.cat.yoneda.all.solution
+kind: solution
+cluster: cat-yoneda
+status: draft
+body: Exactly the singletons work. Reading the decoder gives a in S. Reconstructing it shows it
+  cannot distinguish the identity from the constant at a, so encoding forces b = a for all b. Conversely
+  for such an S encode by constants, decode by evaluation at a and check both naturality and both
+  inverse equations as in the singleton proof.
+source:
+  path: library/sources/S.p373-376.q01.json
+  part: all.solution
+references:
+- arche.yoneda.all.answer
+requires:
+- atom: cat.yoneda.forced.proof
+  capability: apply
+  reason: Exclude every set other than a singleton.
+- atom: cat.yoneda.singleton.proof
+  capability: apply
+  reason: Construct the natural isomorphism for each singleton.
+- atom: cat.yoneda.representation
+  capability: apply
+  reason: Read both directions of the correspondence.
+solves: x.cat.yoneda.all
+steps:
+- id: necessary
+  output: Read and recover the decoder.
+- id: sufficient
+  output: Construct both natural maps for a singleton.
+lean:
+  declaration: Arche.Yoneda.represents
+  path: lean/Arche/Lessons/Category/Yoneda.lean
+  scope: Assemble the two implications for every S at any fixed universe level.

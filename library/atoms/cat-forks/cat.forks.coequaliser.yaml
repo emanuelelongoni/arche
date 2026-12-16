@@ -1,0 +1,22 @@
+id: cat.forks.coequaliser
+kind: statement
+cluster: cat-forks
+status: draft
+body: Given f, g ∶ X → Y in Set, take Q to be the set of classes of their equivalence projection
+  and set q(y) = [y]. Then (Q, q) is a coequaliser.
+source:
+  path: library/sources/S.p161-163.labels.json
+  part: coequaliser
+references:
+- S.p161-163.classes
+- S.p161-163.exists
+requires:
+- atom: cat.forks.generated
+  capability: read
+  reason: Identify the relation being quotiented.
+- atom: cat.quotients.classes
+  capability: read
+  reason: Form the projection onto actual classes.
+- atom: cat.forks.cofork
+  capability: read
+  reason: Interpret the universal test on all targets.

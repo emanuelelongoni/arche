@@ -1,0 +1,34 @@
+id: top.sep.point.proof
+kind: proof
+cluster: top-separation
+status: draft
+body: From shrinking in X ∖ F take V and X ∖ cl(V). The second open covers F and misses V.
+  Conversely separate x and X ∖ O by V,W. Then X ∖ W is closed, contains V and is inside
+  O. Thus cl(V) stays inside O.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: point.proof
+references:
+- arche.sep.shrink.answer
+requires:
+- atom: top.sep.regions
+  capability: apply
+  reason: At pay use shrinking with O = X ∖ F. At recover separate the prescribed point from
+    X ∖ O.
+- atom: top.family.compact
+  capability: apply
+  reason: At pay use closedness of the closure. At recover use its minimality.
+- atom: top.sep.closed-set
+  capability: apply
+  reason: At both steps complement an open or closed set.
+proves: top.sep.point
+steps:
+- id: pay
+  output: Complement the closure to cover the forbidden set.
+- id: recover
+  output: The complement of the second open traps the closure.
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.pointCriterion
+  scope: The equivalence at each x with actual open sets, via regionCriterion for {x}. No
+    T₁ premise.

@@ -1,0 +1,22 @@
+id: lin.channels.boxes
+kind: object
+cluster: channels
+status: draft
+body: Over ℂ, A on rows of lengths 3 and 1 takes (a,b,c | d) to (b,c,0 | 0). B on lengths 2 and
+  2 takes (a,b | c,d) to (b,0 | d,0).
+source:
+  path: library/sources/L.p370-373.count.json
+  part: boxes
+references:
+- arche.channels.pair
+requires:
+- atom: lin.channels.rows
+  capability: read
+  reason: Use one row for each zero block and number slots from the left.
+- atom: lin.turn.fields
+  capability: read
+  reason: Use complex entries including zero and the complex field operations.
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.tick
+  scope: Specialised to first and second on the indicated arrays, with independent zero fill.

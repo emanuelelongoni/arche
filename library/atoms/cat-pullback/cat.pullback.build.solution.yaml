@@ -1,0 +1,29 @@
+id: cat.pullback.build.solution
+kind: solution
+cluster: cat-pullback
+status: draft
+body: Use π₁ ∘ e and π₂ ∘ e for the legs. Pair any cone, lift the pair and compare rivals
+  first in the product and then by cancellation through e. Only those two universal properties
+  enter, even if E has no points.
+source:
+  path: library/sources/S.p206-209.square.json
+  part: build.solution
+references:
+- arche.ferry.square.answer
+requires:
+- atom: cat.pullback.square.proof
+  capability: apply
+  reason: Apply the proof to the given corner, using only the two chosen constructions.
+solves: cat.pullback.build
+steps:
+- id: legs
+  output: Read the composites with the equaliser.
+- id: universal
+  output: Pair, lift and cancel.
+  after:
+  - legs
+lean:
+  declaration: Arche.Ferry.square
+  path: lean/Arche/Lessons/Category/Ferry.lean
+  scope: The local theorem requires a product and the relevant equaliser only, with no
+    point hypothesis.

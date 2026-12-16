@@ -1,0 +1,51 @@
+id: top.base.construct.proof
+kind: proof
+cluster: top-base
+status: draft
+body: Allow for two short legs. The open balls are indexed by D × ℕ, so form a countable family.
+  For open U containing x, fit B(x,ε) inside U. Take r = 1/(n + 1) with 2r < ε. The nonempty
+  open B(x,r) contains a mark a ∈ D. By symmetry x ∈ B(a,r). For any y in that entry d(y,x)
+  ≤ d(y,a) + d(a,x) < 2r < ε. Thus the entry lies inside U. Only this call needs a witness.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: cat.exponentials.sizes
+  capability: apply
+  reason: At prepare count pairs of one mark and one natural number.
+- atom: top.base.sizes
+  capability: apply
+  reason: At prepare take the image of the pairs.
+- atom: top.base.metric
+  capability: apply
+  reason: At fit, caller and contain use the ball criterion, symmetry and triangle inequality
+    respectively.
+- atom: top.base.scale
+  capability: apply
+  reason: At fit take the reciprocal smaller than ε/2.
+- atom: top.base.dense
+  capability: apply
+  reason: At caller use nonemptiness witnessed by x.
+- atom: top.base.lists
+  capability: apply
+  reason: At finish apply the refinement criterion.
+proves: top.base.construct
+steps:
+- id: prepare
+  output: A single countable family of opens is available.
+- id: fit
+  output: Fit B(x,ε) and require 2r < ε.
+- id: caller
+  output: Find a mark in B(x,r), so x is in the listed ball about the mark.
+  after:
+  - prepare
+  - fit
+- id: contain
+  output: The whole entry lies in U by going via the mark.
+  after:
+  - caller
+lean:
+  path: lean/Arche/Lessons/CountableBase.lean
+  declaration: Arche.CountableBase.makeBase
+  scope: For every D as given. The theorem moveCentre retains the mark, the strict bound and
+    both containment tests.

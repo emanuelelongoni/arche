@@ -1,0 +1,18 @@
+id: top.trace.angles
+kind: statement
+cluster: top-trace
+status: draft
+body: Sine is continuous with range in [−1, 1]. For y in this interval sin(arcsin y) = y. Adding a
+  natural multiple of 2π preserves sine. Natural numbers are unbounded in ℝ.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: angles
+references:
+- arche.trace.setup
+requires:
+- atom: top.family.line
+  capability: read
+  reason: Read continuity and the real order.
+annotations:
+  quoted:
+  - Use continuous_sin, sin_mem_Icc, sin_arcsin', sin_add_nat_mul_two_pi, pi_pos and exists_nat_gt.

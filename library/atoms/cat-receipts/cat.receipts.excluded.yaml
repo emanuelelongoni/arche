@@ -1,0 +1,35 @@
+id: cat.receipts.excluded
+kind: statement
+cluster: cat-receipts
+status: draft
+body: In Sub(I) use representatives whose sources have inhabited ends listed by ∅, P and T. These
+  are bottom, the proper middle class and top respectively. The greatest class disjoint from the
+  middle class is bottom. Their join is the middle class, strictly below top. Thus this instance
+  of excluded middle fails.
+source:
+  path: library/sources/S.p478-481.classes.json
+  part: excluded
+references:
+- arche.receipts.excluded
+requires:
+- atom: cat.receipts.lattice
+  capability: read
+  reason: Read bottom, top, meet and join in the three-element lattice.
+- atom: cat.receipts.sub
+  capability: read
+  reason: Read the order and mutual factorisation over I.
+- atom: cat.receipts.form
+  capability: read
+  reason: Recall I is the singleton identity.
+- atom: cat.receipts.order
+  capability: read
+  reason: Read the three records as subobject classes.
+- atom: cat.receipts.stages
+  capability: read
+  reason: Identify P with the second end only.
+- atom: cat.receipts.scope
+  capability: read
+  reason: Interpret the law as a top test.
+- atom: cat.receipts.negative
+  capability: read
+  reason: Read disjointness and coverage.

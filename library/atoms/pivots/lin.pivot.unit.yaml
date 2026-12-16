@@ -1,0 +1,26 @@
+id: lin.pivot.unit
+kind: statement
+cluster: pivots
+status: draft
+body: A square matrix over a field is invertible (has a two-sided inverse) exactly when its determinant
+  is nonzero.
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: unit
+references:
+- L.p389-392.unit
+requires:
+- atom: lin.pivot.det
+  capability: read
+  reason: Interpret the determinant of a square matrix over the given field.
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+- atom: lin.pivot.invertible
+  capability: read
+  reason: Read the two-sided inverse condition tested by the determinant.
+relations:
+- relation: illuminates
+  target: grp.linear.determinant-laws
+  reason: The group catalogue bundles this input with the permutation formula and further conclusions.
+    Here only the stated part is assumed.

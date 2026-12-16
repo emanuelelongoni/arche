@@ -1,0 +1,59 @@
+id: x.top.family.transfer.solution
+kind: solution
+cluster: top-family
+status: draft
+body: |-
+  Addition of the projections is continuous. Split to get the family of translations
+  and conjoin it on the locally compact Hausdorff line. Following the log with
+  diagonal inputs gives a continuous reading t + t = 2t. A diagonal discontinuity at
+  zero rules out continuity there of the family by the diagonal test. In particular
+  the ratio family from the sensor experiment fails the compact-open test.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: transfer.solution
+references:
+- arche.family.return
+requires:
+- atom: top.family.line
+  capability: apply
+  reason: At add, use continuous addition and the local and separation properties of ℝ.
+- atom: top.family.split
+  capability: apply
+  reason: At curry, produce continuous translations as a family.
+- atom: top.family.join
+  capability: apply
+  reason: At recover, read the family jointly.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: At move, combine two identity coordinates.
+- atom: top.family.detect
+  capability: apply
+  reason: At reject, test any family with a diagonal discontinuity.
+- atom: top.family.pointwise.witness
+  capability: apply
+  reason: At return, take the moving reading from the explicit example.
+solves: x.top.family.transfer
+steps:
+- id: add
+  output: The log gives a continuous family.
+- id: recover
+  output: Conjoining restores the continuous log.
+  after:
+  - add
+- id: move
+  output: The diagonal value 2t depends continuously on t.
+  after:
+  - recover
+- id: reject
+  output: A diagonal discontinuity excludes compact-open continuity at zero.
+  after:
+  - move
+- id: return
+  output: The ratio family has this discontinuity.
+  after:
+  - reject
+lean:
+  declaration: Arche.MapFamily.transfer
+  path: lean/Arche/Lessons/Family.lean
+  scope: Addition, currying, recovery and moving reading. The further declarations detectJump and failsCompactOpen
+    check the arbitrary negative test and its ratio instance.

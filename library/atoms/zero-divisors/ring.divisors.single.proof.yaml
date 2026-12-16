@@ -1,0 +1,40 @@
+id: ring.divisors.single.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+body: Use the singleton criterion. No x is nonzero, so neither predicate has a witness. Any two inputs
+  already equal one another.
+source:
+  path: library/sources/R.p021-024.divisors.json
+  part: single.proof
+references:
+- arche.divisors.change
+requires:
+- atom: ring.divisors.collapse
+  capability: apply
+  reason: Replace every element by zero.
+- atom: ring.divisors.aluffi
+  capability: read
+  reason: Check for a nonzero witness on the correct side.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Check the additional condition on the candidate.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Interpret cancellation as equality of inputs with equal outputs.
+steps:
+- id: collapse
+  output: Every element equals zero.
+- id: empty
+  output: A nonzero witness cannot exist.
+  after:
+  - collapse
+- id: unique
+  output: Every two inputs agree.
+  after:
+  - collapse
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroDivisors.lean
+  declaration: Arche.ZeroDivisors.singletonCase
+  scope: All four conclusions, quantified over every candidate.
+proves: ring.divisors.single

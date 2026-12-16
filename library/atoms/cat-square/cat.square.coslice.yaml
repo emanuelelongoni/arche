@@ -1,0 +1,18 @@
+id: cat.square.coslice
+kind: definition
+cluster: cat-square
+status: draft
+body: |-
+  In X/C the objects are arrows f : X → A. A morphism f → g, where g : X
+  → B, is a triangle (f, j, g) with j : A → B and j ∘ f = g. Again the
+  connecting arrows give composition when the intermediate object
+  matches.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: coslice
+references:
+- S.p079-082.under
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Check both paths from X to B.

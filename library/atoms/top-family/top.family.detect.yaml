@@ -1,0 +1,16 @@
+id: top.family.detect
+kind: statement
+cluster: top-family
+status: draft
+body: |-
+  For any assignment b : ℝ → C(ℝ, ℝ), if t ↦ b(t)(t) is discontinuous at zero then b
+  is discontinuous at zero in the compact-open topology.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: detect
+references:
+- arche.family.return
+requires:
+- atom: top.family.open
+  capability: read
+  reason: Read the topology of the target family.

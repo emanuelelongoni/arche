@@ -1,0 +1,42 @@
+id: ring.chains.separate.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+body: Detect a missing variable by a map. Evaluate Xⱼ at 1 and all other variables at 0. The kernel
+  is an ideal containing all selected variables, so contains their span. Since 1 differs from 0 in
+  the field, Xⱼ lies outside that kernel and hence outside the span.
+source:
+  path: library/sources/R.x7.3.json
+  part: separate.proof
+references:
+- arche.chains.variables.answer
+requires:
+- atom: ring.chains.evaluation
+  capability: apply
+  reason: Evaluate one indeterminate at 1 and every other one at 0.
+- atom: ring.forced.kernel
+  capability: apply
+  reason: Place the generated ideal in the ideal of inputs killed by the evaluation map.
+- atom: ring.chains.span
+  capability: apply
+  reason: An ideal containing every selected variable contains their whole span.
+- atom: ring.witt.field
+  capability: apply
+  reason: Distinguish 1 from 0 in the target.
+proves: ring.chains.separate
+lean:
+  path: lean/Arche/Lessons/Rings/IdealChains.lean
+  declaration: Arche.IdealChains.separate
+  scope: Arbitrary subsets of ℕ, including infinite ones. MvPolynomial.eval sends the omitted index
+    to 1. Use the two-sided kernel to rule out membership.
+steps:
+- id: map
+  output: Evaluate only the omitted variable at one.
+- id: kernel
+  output: The selected span is contained in the kernel.
+  after:
+  - map
+- id: escape
+  output: The omitted variable survives.
+  after:
+  - kernel

@@ -1,0 +1,20 @@
+id: fld.fixing.rows
+kind: statement
+cluster: fixing
+status: draft
+body: The pointwise fixers of ℚ(r), ℚ(i), ℚ(s) have labels {1,7}, {1,5}, {1,3} respectively.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: rows
+references:
+- arche.fixing.diamond.answer
+requires:
+- atom: fld.fixing.context
+  capability: read
+  reason: Use the specified elements r, i and s inside the eighth cyclotomic field.
+- atom: fld.fixing.cyclotomic
+  capability: apply
+  reason: Use the multiplicative labelling by the four units and the actual images of ζ.
+- atom: fld.fixing.notation
+  capability: read
+  reason: Keep the field and subgroup inputs distinct in the two maps.

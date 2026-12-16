@@ -1,0 +1,17 @@
+id: fld.cube.roots
+kind: statement
+cluster: cube-routes
+status: draft
+body: The values x₀, x₁, x₂ are distinct and exhaust the complex roots of f.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: roots
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+references:
+- arche.cube.missing.answer

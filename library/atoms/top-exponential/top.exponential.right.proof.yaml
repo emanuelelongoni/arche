@@ -1,0 +1,49 @@
+id: top.exponential.right.proof
+kind: proof
+cluster: top-exponential
+status: draft
+body: |-
+  Convert a whole log to obtain a continuous map on rows. For continuous v from Y to
+  D, each v ∘ f is continuous. Read the continuous log on X × C(X, Y) by evaluation,
+  then apply v. Taking its rows gives the continuous map R(v). Identity leaves each
+  f(x) fixed. Successive conversions give v′(v(f(x))) at each x and f, the value for
+  v′ ∘ v.
+source:
+  path: library/sources/B.p090-093.adjunction.json
+  part: right.proof
+references:
+- arche.wire.compatibility
+requires:
+- atom: top.exponential.composite
+  capability: apply
+  reason: At read and convert, compose continuous maps.
+- atom: top.family.evaluate
+  capability: apply
+  reason: At read, invoke joint evaluation on the ordinary product.
+- atom: top.family.split
+  capability: apply
+  reason: At convert, take continuous rows of the converted log.
+- atom: cat.products.arrows
+  capability: apply
+  reason: At laws, compare the values at every row and position.
+proves: top.exponential.right
+steps:
+- id: read
+  output: The log (x, f) ↦ v(f(x)) is continuous.
+- id: convert
+  output: Taking rows proves R(v) continuous.
+  after:
+  - read
+- id: identity
+  output: Each value f(x) is fixed.
+  after:
+  - convert
+- id: compose
+  output: Each value agrees with the action of the composite.
+  after:
+  - convert
+lean:
+  declaration: Arche.FunctionSpace.rightLaws
+  path: lean/Arche/Lessons/FunctionSpace.lean
+  scope: The arrow rightMap uses evaluation followed by v, then takeRows. Identity and composition are
+    checked on all functions and all points.

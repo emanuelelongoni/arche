@@ -1,0 +1,18 @@
+id: lin.channels.twice
+kind: statement
+cluster: channels
+status: draft
+body: In a zero-block presentation let dₖ = dim ker((−N)ᵏ). For k ≥ 1 the exact size count bₖ satisfies
+  bₖ + dₖ₋₁ + dₖ₊₁ = 2dₖ.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: twice
+references:
+- L.p370-373.count
+requires:
+- atom: lin.channels.rows
+  capability: read
+  reason: Use one row for each zero block and number slots from the left.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.

@@ -1,0 +1,19 @@
+id: lin.swap.complement
+kind: statement
+cluster: swap-field
+status: draft
+body: In K the fixed subspace {0,1} has {0,ω} as a linear complement and has no Frobenius-stable
+  complement.
+source:
+  path: library/study/swap-field.html
+references: []
+requires:
+- atom: lin.swap.context
+  capability: read
+  reason: Read stability under F on the k-space K.
+- atom: lin.swap.basis
+  capability: read
+  reason: Read ω as the first moving vector.
+- atom: lin.maps.direct
+  capability: read
+  reason: Interpret complement as an internal direct sum.

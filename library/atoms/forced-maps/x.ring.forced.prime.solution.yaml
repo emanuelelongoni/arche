@@ -1,0 +1,53 @@
+id: x.ring.forced.prime.solution
+kind: solution
+cluster: forced-maps
+status: draft
+body: Reduction kills 2p, so the first factor exists uniquely. It sends p + 1 to 1, ruling out the second.
+  It preserves 1 but loses p and cannot extend to ℚ. Cross multiplication gives agreement on names whose
+  denominators survive. A name a/b for 1/p forces b = ap, so none survives. For 1 the name p/p loses
+  its denominator while 1/1 gives 1.
+source:
+  path: library/sources/R.p109-112.maps.json
+  part: prime.solution
+references:
+- arche.forced.prime.answer
+requires:
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Compute the residues of 2p and p + 1.
+- atom: ring.forced.generator
+  capability: apply
+  reason: Decide whether reduction kills each whole ideal from the value on its generator.
+- atom: ring.forced.descent.proof
+  capability: apply
+  reason: Deduce existence and uniqueness or rule out every factor.
+- atom: ring.forced.unit.witness
+  capability: apply
+  reason: Use the lost integer and the unit.
+- atom: ring.forced.extension.proof
+  capability: apply
+  reason: Apply the local cross product step only to the two good denominators.
+- atom: ring.forced.rationals
+  capability: apply
+  reason: Cross multiply in ℤ before reducing.
+relations:
+- relation: illuminates
+  target: ring.residues.all
+  reason: Recovering reduction modulo p from a class modulo 2p gives a divisibility example.
+solves: x.ring.forced.prime
+lean:
+  path: lean/Arche/Lessons/Rings/ForcedMaps.lean
+  declaration: Arche.ForcedMaps.goodNames
+  scope: All good pairs, impossibility for 1/p and both names of 1. twoQuotients and lostPrime check
+    the two earlier parts.
+steps:
+- id: ideals
+  output: Distinguish a lost generator from one that survives.
+- id: prime
+  output: Use the prime as a failed denominator.
+- id: good
+  output: Keep exactly the cross product calculation for two allowed names.
+- id: third
+  output: Any spelling of 1/p fails.
+- id: one
+  output: Only one of the proposed names of 1 fails.

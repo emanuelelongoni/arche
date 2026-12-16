@@ -1,0 +1,21 @@
+id: cat.exponentials.test
+kind: definition
+cluster: cat-exponentials
+status: draft
+body: |-
+  In Set, FinSet or Count, fix allowed sets B and C. Use ordinary pairs and
+  all functions between allowed sets. To be an exponential of C by B, an
+  allowed set D with a reader r : D × B → C must meet this test.
+  For every allowed A and every f : A × B → C there is exactly one
+  g : A → D such that r(g(a),b) = f(a,b) for every a and b. The arrow
+  g × id carries b unchanged, so the equation compares the two routes
+  from A × B to C.
+source:
+  path: library/sources/S.p164-167.cards.json
+  part: test
+references:
+- S.p164-167.exp
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The comparison uses composition, the identity on B and equality on all inputs.

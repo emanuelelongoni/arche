@@ -1,0 +1,21 @@
+id: top.trace.box
+kind: statement
+cluster: top-trace
+status: draft
+body: Closed bounded real intervals and the rectangle [0, 1] × [−1, 1] are compact.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: box
+references:
+- B.p047-050.heine
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: Interpret compactness by covers.
+- atom: top.family.line
+  capability: read
+  reason: Use the real topology on both axes.
+annotations:
+  quoted:
+  - Use isCompact_Icc and IsCompact.prod. The full statement and proof of Corollary 2.18.3 remain
+    with B.p047-050.

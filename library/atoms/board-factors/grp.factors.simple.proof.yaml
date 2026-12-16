@@ -1,0 +1,41 @@
+id: grp.factors.simple.proof
+kind: proof
+cluster: board-factors
+status: draft
+body: All additive subgroups are normal. They contain zero, repeated sums of each of their elements
+  and the inverses of those sums. Thus all are ℤ-submodules, and each submodule is already an additive
+  subgroup. Both tests retain the same zero and whole objects and require nontriviality.
+source:
+  path: library/study/factors.html
+  first: 211
+  last: 217
+references: []
+requires:
+- atom: grp.factors.integers
+  capability: interpret
+  reason: Read integer multiples, submodules, simplicity and linearity.
+- atom: grp.homs.simple-group
+  capability: state
+  reason: Exclude the trivial group and test normal subgroups.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Use part 3 for all subgroups of an abelian group.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Keep zero and use closure under addition and inverses at the integer-multiple step.
+proves: grp.factors.simple
+steps:
+- id: subgroups
+  output: In an abelian group test all additive subgroups.
+- id: multiples
+  output: Identify this ordered set with the ℤ-submodules, preserving the two endpoints.
+  after:
+  - subgroups
+- id: simplicity
+  output: Transport simplicity both ways.
+  after:
+  - multiples
+lean:
+  path: lean/Arche/Lessons/Factors.lean
+  declaration: Arche.Factors.scalarTest
+  scope: Any abelian group, including the zero group. Integer scalars only.

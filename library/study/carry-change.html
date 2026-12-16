@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which lift is subtracted? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<body>
+<header><strong>Archē</strong> Group extensions</header>
+<main style="overflow-wrap:anywhere">
+<div class="meta">Return to item 2 <span>Draft</span></div>
+<h1>Which lift is subtracted?</h1>
+<p class="lead">In the inherited proof, “Associativity is the cocycle identity”, follow the calculation for the second assertion. Watch the order in the inverse. This is the change-of-section calculation from <a target="_blank" rel="noopener" href="sections.html#argument">the general proof</a>.</p>
+<p>Take an extension with abelian kernel A, inclusion i, quotient Q and normalised sections s and t. Use multiplication in the middle group and Q. In A keep addition. Suppose t(x) = i(c(x))s(x). For any section h here, read the correction by</p>
+<p>i(fₕ(x,y)) = h(x)h(y)h(xy)⁻¹.</p>
+<h2>Expand from the right</h2>
+<p>In t(xy)⁻¹ the order reverses. Thus i(fₜ(x,y)) is</p>
+<p>i(c(x)) s(x) i(c(y)) s(y) s(xy)⁻¹ i(−c(xy)).</p>
+<p>Move i(c(y)) across s(x). This changes it to i(x · c(y)), where the dot denotes the action by conjugating with the lift. The next three factors s(x)s(y)s(xy)⁻¹ give i(fₛ(x,y)). Collect inside i, commute there and use injectivity.</p>
+<p>fₜ(x,y) = fₛ(x,y) + c(x) + x · c(y) − c(xy).</p>
+<p>Close this tab to return to the lamp. The middle term to examine is x · c(y). What happens if the kernel commutes with the whole group?</p>
+<aside class="note">
+<p class="note">The original <a target="_blank" rel="noopener" download href="../atoms/extensions/grp.extensions.factor-set.proof-associativity-is-the-cocycle-identity.yaml">proof record (YAML)</a> covers four assertions. This reading uses the expansion in item 2 only. The <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Sections.lean">Lean source</a> calls it <code>expand</code>.</p>
+</aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+id: ring.split.coordinates.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+body: In Re use 0e = 0, re + se = (r + s)e, −(re) = (−r)e and t(re) = (tr)e. Likewise for f. The
+  direct sum calculation already gives re + rf = r without requiring nonzero generators. For x
+  in Re and y in Rf, xe = x, yf = y and xf = ye = 0 by the same products. Hence (x + y)e = x and
+  (x + y)f = y, proving the other return. Distribution over sums proves additivity.
+source:
+  path: library/sources/R.x2.25.json
+  part: coordinates.proof
+references:
+- arche.split.back
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Test additive closure and left absorption.
+- atom: ring.split.additive.proof
+  capability: apply
+  reason: Use the sum calculation and recognise that no nonzero hypothesis is needed.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Distribute and kill zero products. Use the usual ring rule neg_mul for the sign.
+lean:
+  path: lean/Arche/Lessons/Rings/Splitting.lean
+  declaration: Arche.RingSplitting.coordinates
+  scope: part and negative give left ideals. coordinates checks both inverse laws and addition.
+steps:
+- id: left
+  output: Close left multiples under sums, zero, negatives and left multiplication.
+- id: sum
+  output: Rejoin the coordinates of an arbitrary element.
+  after:
+  - left
+- id: inverse
+  output: Apply both selectors to a sum.
+  after:
+  - sum
+- id: add
+  output: Distribute on the right.
+  after:
+  - inverse
+proves: ring.split.coordinates

@@ -1,0 +1,51 @@
+id: lin.channels.adjoint.proof
+kind: proof
+cluster: channels
+status: draft
+body: Let w = T*v − z̄v. Commutation gives T(T*v) = T*(Tv) = zT*v, hence Tw = zw. Expand the second
+  slot of ⟨w,w⟩. The result is ⟨Tw,v⟩ − z⟨w,v⟩ = 0. Thus w vanishes.
+source:
+  path: library/sources/L.p322-325.orthogonal.json
+  part: adjoint.proof
+references:
+- arche.channels.error
+proves: lin.channels.adjoint
+requires:
+- atom: lin.channels.normal
+  capability: apply
+  reason: Commute T past T* on the given vector.
+- atom: lin.channels.spaces
+  capability: read
+  reason: Read the eigenvector equation also at the zero vector.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Pass sums and scalar multiples through the operator.
+- atom: lin.rail.adjoint
+  capability: apply
+  reason: Move T from the first slot to the second as T*.
+- atom: lin.rail.slots
+  capability: apply
+  reason: Conjugate the multiplier in the second slot and retain the multiplier in the first.
+- atom: lin.rail.inner
+  capability: apply
+  reason: Use positive definiteness to conclude that a vector orthogonal to itself is zero.
+- atom: lin.turn.fields
+  capability: apply
+  reason: Conjugate the conjugate back to z.
+steps:
+- id: commute
+  output: Show that the error w satisfies Tw = zw.
+  technique: tech.eigenspaces-of-commuting-maps-are-invariant
+- id: pair
+  output: Move the adjoint and conjugate the scalar in the second slot.
+  after:
+  - commute
+- id: onEigen
+  output: Apply positive definiteness to the zero self-pairing.
+  after:
+  - pair
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.onEigen
+  scope: The forward vector equation for every complex z and every vector of a finite-dimensional
+    complex inner product space.

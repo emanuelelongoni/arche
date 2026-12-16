@@ -1,0 +1,19 @@
+id: lin.pivot.up
+kind: definition
+cluster: pivots
+status: draft
+body: An upward row adjustment adds a multiple of a lower row to a higher row. A downward adjustment
+  uses a higher row to change a lower one.
+source:
+  path: library/sources/L.p401-404.lu.json
+  part: up
+references:
+- L.p401-404.down
+requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+relations:
+- relation: illuminates
+  target: grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots
+  reason: The upward move occurs in the Bruhat proof, which also allows column operations.

@@ -1,0 +1,21 @@
+id: cat.square.initial
+kind: statement
+cluster: cat-square
+status: draft
+body: |-
+  For every category C and object X, id_X is initial in X/C. That is,
+  for each object f : X → A there is exactly one arrow from id_X to f.
+  Its adapter is f.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: initial
+references:
+- arche.square.dual.answer
+requires:
+- atom: cat.square.coslice
+  capability: read
+  reason: The device f now has fixed source X.
+relations:
+- relation: illuminates
+  target: cat.square.terminal
+  reason: The dual demand keeps existence and uniqueness but changes both the category and the direction.

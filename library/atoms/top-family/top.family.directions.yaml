@@ -1,0 +1,22 @@
+id: top.family.directions
+kind: definition
+cluster: top-family
+status: draft
+body: |-
+  Use a log g : X × Z → Y and a family a : Z → C(X, Y), related by g(x, z) =
+  a(z)(x). Currying constructs a from g by holding z still. A topology on C(X, Y) is
+  splitting when continuous logs yield continuous families for every Z, conjoining
+  when continuous families yield continuous logs for every Z. Use ordinary products.
+source:
+  path: library/sources/B.p102-105.family.json
+  part: directions
+references:
+- B.p098-101.directions
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Distinguish continuity of one calibration from continuity of the family.
+relations:
+- relation: illuminates
+  target: x.cat.exponentials.log.solution
+  reason: Point-first recording is the calculation on sets. The extra test concerns continuity.

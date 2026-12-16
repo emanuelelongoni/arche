@@ -1,0 +1,77 @@
+id: x.top.dyadic.line
+kind: problem
+cluster: top-dyadic
+status: draft
+body: On ℝ take A where x ≤ −1 and B where x ≥ 1. At every nonnegative dyadic r use U(r) = {x |
+  x < r}. Check disjointness and closedness, both endpoint conditions A ⊆ U(0), U(1) = ℝ ∖ B, openness
+  and cl(U(r)) ⊆ U(s) for r < s. Compute the infimum of admission marks together with 1. Check continuity
+  and endpoint readings. At x = 0 does an admission attain the reading?
+source:
+  path: library/study/dyadic.html
+  first: 153
+  last: 176
+references: []
+requires:
+- atom: top.family.line
+  capability: read
+  reason: Read the real line with its usual interval topology.
+- atom: top.dyadic.rooms
+  capability: read
+  reason: Use the fixed real rays ending at −1 and beginning at 1.
+- atom: top.dyadic.line
+  capability: read
+  reason: Use the strict test x < r at every mark, including zero.
+- atom: top.dyadic.reading
+  capability: read
+  reason: Use the infimum of all admissions together with the fallback 1.
+- atom: top.dyadic.marks
+  capability: read
+  reason: Read a mark by its row and numerator, allowing more than one representation.
+- atom: top.family.compact
+  capability: read
+  reason: Read cl(V) as the smallest closed superset of V.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness in X by open complement.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read continuity and inverse images of open sets.
+task:
+  tools: You may use dyadic density for nonnegative reals and the two open ray tests for nested
+    opens.
+  hints:
+  - prompt: Which closed ray contains U(r)? Which later open covers that entire ray?
+    requires:
+    - atom: top.dyadic.line
+      capability: read
+      reason: Use the strict test x < r at every mark, including zero.
+    - atom: top.family.line
+      capability: read
+      reason: Read the real line with its usual interval topology.
+    - atom: top.sep.closed-set
+      capability: read
+      reason: Read closedness in X by open complement.
+    - atom: top.family.compact
+      capability: read
+      reason: Read cl(V) as the smallest closed superset of V.
+    - atom: top.dyadic.marks
+      capability: read
+      reason: Read a mark by its row and numerator, allowing more than one representation.
+  - prompt: For 0 ≤ x < 1 can an admission lie strictly between x and a larger reading? When x ≤
+      0 try starting at zero.
+    requires:
+    - atom: top.dyadic.line
+      capability: read
+      reason: Use the strict test x < r at every mark, including zero.
+    - atom: top.dyadic.reading
+      capability: read
+      reason: Use the infimum of all admissions together with the fallback 1.
+    - atom: top.family.line
+      capability: read
+      reason: Read the real line with its usual interval topology.
+    - atom: top.dyadic.marks
+      capability: read
+      reason: Read a mark by its row and numerator, allowing more than one representation.
+    - atom: top.net.arithmetic
+      capability: read
+      reason: Read natural indices starting at zero and real fractions with positive denominator.

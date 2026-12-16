@@ -1,0 +1,20 @@
+id: top.interchange.swap-hint2
+kind: explanation
+cluster: top-interchange
+status: draft
+body: Put p,e above e,q and compare columns with rows.
+source:
+  path: library/sources/B.x6.4.json
+  part: swap-hint2
+references:
+- arche.interchange.hints
+requires:
+- atom: x.top.interchange.swap
+  reason: Keep the full question and its conventions in view.
+  capability: read
+- atom: top.interchange.grid
+  reason: Keep a,b on the top row and c,d below, reading H across and V down.
+  capability: read
+- atom: grp.foundations.neutral-element
+  reason: Erase e in either input position for either join.
+  capability: read

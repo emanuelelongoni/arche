@@ -1,0 +1,23 @@
+id: x.ring.chains.variables
+kind: problem
+cluster: ideal-chains
+status: draft
+body: Show that the polynomial ring K[X₀, X₁, …] in countably many variables over a field is neither
+  Noetherian nor Artinian.
+source:
+  path: library/sources/R.x7.3.json
+  part: intact
+references:
+- R.x7.3
+requires:
+- atom: ring.chains.variables
+  capability: read
+  reason: Use countably many distinct indeterminates over a nonzero field.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Refute eventual constancy for ascending and descending ideal sequences.
+task:
+  allowed: Ordinary polynomial and ideal facts, including substitution. Give both arguments.
+  hints:
+  - ring.chains.variables-hint1
+  - ring.chains.variables-hint2

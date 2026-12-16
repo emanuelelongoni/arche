@@ -1,0 +1,32 @@
+id: top.weights.disagree.proof
+kind: proof
+cluster: top-weights
+status: draft
+body: At zero a single value would have to be both 8 and 20.
+source:
+  path: library/study/weights.html
+  first: 223
+  last: 224
+references: []
+requires:
+- atom: top.weights.track
+  capability: read
+  reason: Read the two scores, their respective open rays and the two local readings.
+- atom: top.family.line
+  capability: read
+  reason: Read values in the ordinary real line.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Read the real inequalities and finite arithmetic.
+proves: top.weights.disagree
+steps:
+- id: test
+  output: Apply both prescribed equalities at zero.
+- id: contradict
+  output: The two real constants differ.
+  after:
+  - test
+lean:
+  path: lean/Arche/Lessons/Weights.lean
+  declaration: Arche.Weights.disagree
+  scope: All functions, with no continuity hypothesis.

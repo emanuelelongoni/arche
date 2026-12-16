@@ -1,0 +1,18 @@
+id: lin.coords.missed
+kind: statement
+cluster: coordinates
+status: draft
+body: |-
+  The all-ones track is outside the span of the pulses.
+source:
+  path: library/sources/L.p073-076.pulses.json
+  part: missed
+references:
+- L.p073-076.pulses
+requires:
+- atom: lin.coords.pulse
+  capability: read
+  reason: Distinguish a position of a track from the index of a pulse.
+- atom: lin.coords.basis
+  capability: read
+  reason: Span membership would require a finite setting.

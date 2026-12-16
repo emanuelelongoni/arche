@@ -1,0 +1,38 @@
+id: x.lin.turn.shortest.solution
+kind: solution
+cluster: quarter-turn
+status: draft
+body: One subtraction kills I and the constant fails. For S the displacement (y, 0) dies after
+  a second subtraction, while the top right entry defeats every monic linear candidate. Thus mI
+  = t − 1 and mS = (t − 1)² beside the common characteristic polynomial (t − 1)².
+source:
+  path: library/sources/L.x4.9.json
+  part: shortest.solution
+references:
+- arche.turn.displacement
+solves: x.lin.turn.shortest
+requires:
+- atom: lin.turn.identity
+  capability: apply
+  reason: Use the degree-one calculation.
+- atom: lin.turn.shear-min
+  capability: apply
+  reason: Use the displacement and lower bounds.
+- atom: lin.turn.answer
+  capability: apply
+  reason: Compare the two characteristic polynomials.
+steps:
+- id: identityMin
+  output: Test the identity.
+- id: shearMin
+  output: Test the shear.
+  after:
+  - identityMin
+- id: sameDet
+  output: Compare with the two characteristic polynomials.
+  after:
+  - shearMin
+lean:
+  path: lean/Arche/Lessons/Linear/QuarterTurn.lean
+  declaration: Arche.QuarterTurn.shortest
+  scope: Both minimal and characteristic polynomial equalities for this pair.

@@ -1,0 +1,45 @@
+id: top.limits.pullback.test.proof
+kind: proof
+cluster: top-limits
+status: draft
+body: |-
+  Use the ambient product to read the two coordinates. Continuity of u gives
+  continuity of both composites by composition. Conversely, continuity of those
+  coordinates gives continuity of the function into the product. Since its
+  values are in P, the subspace test gives continuity into P.
+source:
+  path: library/sources/B.p079-082.squares.json
+  part: pullback.test.proof
+references:
+- arche.topology.proofs
+requires:
+- atom: top.limits.pullback
+  capability: apply
+  reason: Use continuity of both restrictions in the forward implication.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: In reverse, put the two continuous coordinates into the product.
+- atom: top.limits.quoted-subspace
+  capability: apply
+  reason: In reverse, recover continuity into the matching-pair subspace.
+steps:
+- id: forward
+  output: Compose with each projection.
+- id: pair
+  output: Apply the product test to both readings.
+  after:
+  - forward
+- id: restrict
+  output: Use the subspace target test.
+  after:
+  - pair
+lean:
+  declaration: Arche.TopologyTests.pullTest
+  path: lean/Arche/Lessons/TopologyTests.lean
+  scope: Both directions for all test spaces and functions. The defining functions need no continuity
+    for this test alone.
+proves: top.limits.pullback.test
+details:
+  quoted:
+  - continuous_prodMk
+  - continuous_induced_rng

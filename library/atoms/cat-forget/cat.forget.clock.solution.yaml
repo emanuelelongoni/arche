@@ -1,0 +1,37 @@
+id: cat.forget.clock.solution
+kind: solution
+cluster: cat-forget
+status: draft
+body: Use transport for the general claim. For the two copies of S use s each way. It interchanges
+  the starts, undoes itself and commutes with the common tick since both composites are s after
+  s. Any group arrow would have to fix e while sending it to p. This is impossible.
+source:
+  path: library/sources/S.p270-273.tests.json
+  part: clock.solution
+references:
+- arche.forget.clock.answer
+requires:
+- atom: cat.forget.transport.proof
+  capability: apply
+  reason: Return the start and step through the group inverse.
+- atom: cat.forget.labels
+  capability: apply
+  reason: Read both swaps and the two successive applications.
+- atom: cat.forget.unit.proof
+  capability: apply
+  reason: Exclude every group arrow by the first mark.
+solves: cat.forget.clock
+steps:
+- id: general
+  output: Use the transport argument.
+- id: shift
+  output: Take the common update itself in both directions.
+- id: obstruct
+  output: The starts cannot match for a group arrow.
+  after:
+  - shift
+lean:
+  declaration: Arche.Forget.phase
+  path: lean/Arche/Lessons/Category/Forget.lean
+  scope: Check both start values, both inverse and tick laws and the universal obstruction.
+    clock handles the general part.

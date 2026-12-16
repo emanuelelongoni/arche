@@ -1,0 +1,29 @@
+id: x.ring.spec.reverse
+kind: problem
+cluster: ring-spectrum
+status: draft
+body: Given any clopen U in Spec R, find an idempotent e such that D(e) = U and D(1 − e) is its complement.
+  Allow nonzero nilpotents.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: reverse
+references:
+- arche.spec.reverse
+requires:
+- atom: ring.spec.open
+  capability: read
+  reason: The input is clopen and the output uses two basic opens.
+- atom: ring.split.notation
+  capability: read
+  reason: Require exact idempotence.
+- atom: ring.spec.nil
+  capability: read
+  reason: Keep nonreduced rings in scope.
+task:
+  hints:
+  - Can a prime contain both defining ideals? Try splitting 1.
+  - Choose a power to kill the product. How can its two factors still combine to give 1?
+  hintRequires:
+  - - ring.spec.closed
+  - - ring.spec.radical
+    - ring.spec.bezout

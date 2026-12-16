@@ -1,0 +1,25 @@
+id: x.top.sep.cover.solution
+kind: solution
+cluster: top-separation
+status: draft
+body: Pair the alarms, cut down the right cover and keep the same indices on the left. With
+  no rows use X and ∅. Use the open on the left to test the complement of K at each exterior
+  point.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: cover.solution
+references:
+- arche.sep.compact.answer
+requires:
+- atom: top.sep.compact.proof
+  capability: apply
+  reason: For the first two parts retain the actual opens and both empty conventions.
+- atom: top.sep.closed.proof
+  capability: apply
+  reason: Use those opens in the final complement argument.
+solves: x.top.sep.cover
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.closedCompact
+  scope: The last inference invokes pointCompact. See combine for the explicit sets and noRows
+    for the empty operations.

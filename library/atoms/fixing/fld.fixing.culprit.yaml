@@ -1,0 +1,22 @@
+id: fld.fixing.culprit
+kind: example
+cluster: fixing
+status: draft
+body: The label 3 moves both r and i but fixes their product. None of the three vanishes, and negation
+  changes a nonzero number in characteristic zero.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: culprit
+references:
+- arche.fixing.diamond.answer
+requires:
+- atom: fld.fixing.signs
+  capability: apply
+  reason: Read all three signs at label 3.
+- atom: fld.fixing.squares
+  capability: apply
+  reason: Rule out zero for both factors and the product.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.culprit
+  scope: Both inequalities and preservation of the actual product, using changes.

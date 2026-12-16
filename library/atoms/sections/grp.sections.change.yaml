@@ -1,0 +1,33 @@
+id: grp.sections.change
+kind: statement
+cluster: sections
+status: draft
+body: Fix an extension with abelian kernel A and quotient Q, and a normalised section s. Every other normalised
+  section t has exactly one c ∶ Q → A with c(1) = 0 and t(x) = i(c(x))s(x) for all x. Conversely every
+  such normalised function gives a normalised section. Then fₜ(x, y) = fₛ(x, y) + (c(x) + x · c(y) − c(xy))
+  for every x, y.
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: change
+references:
+- arche.sections.change
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read the injective kernel map i, the projection π and exactness at G.
+- atom: grp.extensions.section
+  capability: read
+  reason: Read πs = id and the lift of the identity.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Write the commuting kernel law additively.
+- atom: grp.sections.action
+  capability: read
+  reason: Read x · a through conjugation by a lift of x.
+- atom: grp.sections.cocycle
+  capability: read
+  reason: Use the defining equation and normalised factor-set notation for each section.
+relations:
+- relation: specialises
+  target: grp.extensions.factor-set
+  reason: Keep item 2 through the correction equation and converse. No cohomology quotient is used.

@@ -1,0 +1,40 @@
+id: cat.square.terminal.proof
+kind: proof
+cluster: cat-square
+status: draft
+body: |-
+  Try the only adapter that the idle device could leave unchanged while
+  giving f. Take any f : A → X and use f itself. This works since id_X ∘
+  f = f.
+
+  For any other candidate j, the identity law followed by the triangle
+  equation gives j = id_X ∘ j = f. The endpoints are fixed, so the
+  triangles coincide.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: terminal.proof
+references:
+- arche.square.dual.answer
+proves: cat.square.terminal
+requires:
+- atom: cat.square.slice
+  capability: apply
+  reason: The target device id_X makes the condition id_X ∘ j = f.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Remove the identity after the adapter.
+steps:
+- id: choose
+  output: The adapter f satisfies the triangle by the identity law.
+- id: force
+  output: Every adapter satisfying that triangle equals f.
+- id: unique
+  after:
+  - choose
+  - force
+  output: With both endpoints fixed the triangles agree.
+lean:
+  declaration: Arche.SlipSquare.terminalIdentity
+  path: lean/Arche/Lessons/Category/SlipSquare.lean
+  scope: Every object in Over X for arbitrary object and morphism universes. Exhibits the underlying adapter
+    and equality of every competing triangle.

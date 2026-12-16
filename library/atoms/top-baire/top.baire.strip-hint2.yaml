@@ -1,0 +1,24 @@
+id: top.baire.strip-hint2
+kind: explanation
+cluster: top-baire
+status: draft
+body: Use Exercise 3.10. What is the sequence of dense opens? Which single open should their intersection
+  meet?
+source:
+  path: library/sources/B.x3.10.json
+  part: strip-hint2
+references:
+- arche.baire.strip
+requires:
+- atom: top.baire.nested
+  capability: apply
+  reason: Recognise the density result for a countable family.
+- atom: top.baire.real
+  capability: apply
+  reason: Check the complete metric assumption.
+- atom: top.family.line
+  capability: read
+  reason: Interpret the specified interval.
+- atom: top.base.dense
+  capability: read
+  reason: Identify the nonempty open to test.

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who left the product alone? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<style>table{margin:1rem auto;border-collapse:collapse} th,td{padding:.3rem .7rem;border-bottom:1px solid var(--line);text-align:center}caption{color:var(--quiet)}</style>
+<script defer src="reader.js"></script>
+<header><strong>Archē</strong> Field theory · Roman IV · 5</header>
+<main>
+<div class="meta">Try it first <span>Draft</span></div>
+<h1 id="diamond">Who left the product alone?</h1>
+<p class="lead">Somebody changed both numbers on my page.
+I’d written their product in the margin. It still checks out.</p>
+<p>Take a primitive eighth root of unity ζ, a number of multiplicative
+order eight. In other words, eight is the first positive power that gives 1. Work in E = ℚ(ζ), the smallest field containing ζ and the
+rationals. Inside E put r = ζ − ζ³ and i = ζ². Check r² = 2 and
+i² = −1. Can an automorphism move both r and i while fixing ri?</p>
+<p>Draw <em>all</em> fields between ℚ and E. Match each to the subgroup
+that fixes it point by point, then go the other way and find the
+field fixed by each subgroup. Why does one inclusion reverse? When
+does going there and back recover exactly what you started with?
+Check both ends and find the intersection and compositum of any two
+different middle fields.</p>
+<fieldset>
+<legend>Choose an entry</legend>
+<label><input name="start" type="radio" value="learn" checked> Explain fixing</label>
+<label><input name="start" type="radio" value="known"> I know the two maps</label>
+</fieldset>
+<p class="guided">Use field arithmetic and composition. An automorphism
+is a bijection E → E preserving 1, sums and products. Here we require it to
+leave every rational alone. All such maps form G. A subgroup contains
+the identity and is closed under composition and inverses.
+Write H(K) for those maps leaving every member of K alone.
+Fix(J) collects the numbers left alone by <em>every</em> member
+of J. The compositum is the smallest field containing both fields.</p>
+<p class="short">Use G = Aut(E/ℚ), H(K) the pointwise fixer and Fix(J)
+the common fixed field. The compositum is the join inside E.</p>
+<p class="note">Two inputs you may use. By the cyclotomic theorem,
+E/ℚ is Galois of degree four and the automorphisms σₖ are exactly
+ζ ↦ ζᵏ for k = 1, 3, 5, 7. Compose by multiplying labels modulo eight.
+Degree counts vectors in a basis. For a finite extension, Galois
+means normal and separable. In polynomial terms, every irreducible
+polynomial over the base with a root in the extension splits there
+into distinct linear factors.
+By the finite Galois theorem, H and Fix are inverse on all
+intermediate fields and subgroups for a finite Galois extension.
+Which part of your argument needs that second input?</p>
+<label>Your product and diagram
+<textarea id="drawing" rows="4" autocomplete="off"></textarea></label>
+<p class="note">Keep this tab open. Revise or erase your notes freely.
+No marking or saving on reload. With scripts off, Find may reveal answers.</p>
+<p class="note"><a href="#order">Why reverse?</a> · <a href="#one">Exercise 5.3</a> ·
+<a href="#base">Change the base</a></p>
+<details><summary>Diagram hint 1 · A halfway power</summary><div>
+<p>What is the square of ζ⁴? Which of the two possibilities for ζ⁴
+would give a shorter order than eight?</p>
+</div></details>
+<details><summary>Diagram hint 2 · Two columns first</summary><div>
+<p>Record the signs of r and i under each map. Now predict the sign
+of the product. If a map fixes a number, which calculations with that
+number must it also fix?</p>
+</div></details>
+<details class="solution"><summary>Read the diagram in both directions</summary><div>
+<h3>Turn powers into signs</h3>
+<p>Keep just four powers on the page. Since (ζ⁴)² = 1 and ζ⁴ ≠ 1
+by the order, ζ⁴ = −1. Thus i² = −1, and
+r² = ζ² − 2ζ⁴ + ζ⁶ = 2 since ζ⁶ = −ζ². Put s = ri, so s² = −2.
+None of the three vanishes.</p>
+<p>Watch ζ and ζ³. Cubing exchanges them since ζ⁹ = ζ.
+The fifth power sends them to their negatives, and the seventh
+exchanges and negates them. Take the difference for r and square
+the first entry for i. Multiply the signs for s.</p>
+<table>
+<caption>Images under σₖ</caption>
+<thead><tr><th>k</th><th>r</th><th>i</th><th>s</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>r</td><td>i</td><td>s</td></tr>
+<tr><th>3</th><td>−r</td><td>−i</td><td>s</td></tr>
+<tr><th>5</th><td>−r</td><td>i</td><td>−s</td></tr>
+<tr><th>7</th><td>r</td><td>−i</td><td>−s</td></tr>
+</tbody></table>
+<p>There’s our culprit. σ₃ fixes ri and changes both factors.
+Since we are in characteristic zero, a minus sign on a nonzero
+entry really changes it.</p>
+<h3>Turn signs into subgroups</h3>
+<p>Fixing x is enough to fix ℚ(x). A map fixing x leaves every rational
+alone too. Anything made from those numbers by sums, products and
+inverses of nonzero elements must stay fixed. Those expressions fill ℚ(x).
+Conversely x belongs to ℚ(x). Read the plus signs
+in each column, writing just the labels of the maps.</p>
+<svg viewBox="0 0 310 228" role="img" aria-label="Fields increase upwards and fixing subgroups increase downwards. Each middle vertex lies between both ends.">
+<text x="155" y="20">E · {1}</text>
+<path d="M140 31 L48 78 M155 31 V78 M170 31 L262 78"/>
+<text x="48" y="103">ℚ(r)</text><text x="155" y="103">ℚ(ri)</text><text x="262" y="103">ℚ(i)</text>
+<text x="48" y="130">{1, 7}</text><text x="155" y="130">{1, 3}</text><text x="262" y="130">{1, 5}</text>
+<path d="M48 143 L140 190 M155 143 V190 M262 143 L170 190"/>
+<text x="155" y="217">ℚ · G</text>
+</svg>
+<p>Read upwards for fields and downwards for groups. At the bottom
+all four maps fix ℚ. At the top only the identity fixes E.
+In between, ℚ(r), ℚ(ri) and ℚ(i) have fixers {1, 7}, {1, 3}
+and {1, 5} respectively. Each pair lies strictly between the
+ends. No pair contains another. A larger field gives a map more
+numbers to fix, so fewer maps can pass. In reverse, a larger
+subgroup gives each number more tests to survive.</p>
+<h3>Have we missed a vertex?</h3>
+<p>Every subgroup contains 1. Two different labels from 3, 5, 7
+force the third by multiplication. For instance 3 × 5 leaves 7
+modulo eight, 3 × 7 leaves 5 and 5 × 7 leaves 3.
+So a proper subgroup has at most one extra label. All three
+possibilities already occur.</p>
+<p><strong>Here the field theorem earns its keep.</strong>
+Since E/ℚ is finite Galois, applying Fix to each subgroup gives
+back precisely its partner, including Fix(G) = ℚ and Fix({1}) = E.
+Any further field K would have one of the listed subgroups H(K)
+and be its partner by K = Fix(H(K)). That rules out a sixth field.</p>
+<h3>Try two branches</h3>
+<p>Take any two different middle fields. By the bound rule for a
+reversing bijection, their intersection corresponds to the subgroup
+generated by both pairs, the smallest subgroup containing them. That contains two extra labels, hence is G.
+Their compositum corresponds to the overlap of the pairs, just {1}.
+Read back to obtain ℚ and E respectively. In particular E = ℚ(r,i).
+Each middle field has degree two over ℚ by the finite Galois
+index formula, since a two-member subgroup of a four-member group
+has index two. This gives a
+biquadratic extension.</p>
+<p><a href="#drawing">Resume my diagram</a></p>
+</div></details>
+<section id="order" aria-labelledby="order-title">
+<div class="meta">Try it without counting</div>
+<h2 id="order-title">Who has the longer checklist?</h2>
+<p>Let E be any extension of a field k. Use G, the automorphisms
+of E leaving k fixed pointwise. For an intermediate field K let H(K) be the
+subgroup fixing every element of K. For a subgroup J of G let Fix(J)
+be the elements of E fixed by every member of J.</p>
+<p>Given subgroups I ⊆ J, which fixed field contains which? What happens to H
+when its input grows? Prove that K ⊆ Fix(J) exactly when J ⊆ H(K).
+What inclusions follow for the two round trips?</p>
+<p id="fld.fixing.shortcut" tabindex="-1">Try a proposal about order alone.
+For any two partially ordered sets, take a map f out and a map g back.
+Suppose y ≤ f(x) exactly when x ≤ g(y) for every x in the first set
+and y in the second. Must g(f(x)) = x and f(g(y)) = y for all inputs?
+Test this on two copies of the chain 0 &lt; 1.</p>
+<label>Your reversal and a test for equality
+<textarea id="checklist" rows="3" autocomplete="off"></textarea></label>
+<details><summary>Order hint 1 · One number</summary><div>
+<p>Take a number that survives the longer list of tests.
+Which tests on the shorter list could it fail?</p>
+</div></details>
+<details><summary>Order hint 2 · Repeat one side</summary><div>
+<p>Put J = H(K), then try K = Fix(J).
+For the chains ask whether both sides of y ≤ f(x) iff x ≤ g(y)
+can be true for <em>every</em> x and y.</p>
+</div></details>
+<details class="solution"><summary>Test the round trip</summary><div>
+<h3>Read both quantifiers</h3>
+<p>If x belongs to Fix(J), each map in I already appears on the
+checklist for J. So x belongs to Fix(I), giving Fix(J) ⊆ Fix(I).
+Likewise a map fixing a larger field fixes the smaller one.
+Both comparisons K ⊆ Fix(J) and J ⊆ H(K) say that every map
+in J fixes every element of K.</p>
+<p>Use H(K) ⊆ H(K) to get K ⊆ Fix(H(K)).
+Use Fix(J) ⊆ Fix(J) to get J ⊆ H(Fix(J)).
+We have room to gain elements on the way home.</p>
+<h3>Remove the field arithmetic</h3>
+<p>On each chain take the constant map with value 1.
+Then y ≤ f(x) and x ≤ g(y) are always true, but 0 goes to 1
+and comes back as 1 on either side. Even the full comparison
+test leaves room for a strict increase. This defeats the
+<a href="#fld.fixing.shortcut">order proposal</a>. It says nothing
+against recovery under extra field hypotheses.</p>
+<p>For a finite Galois extension, the <em>field theorem</em>
+supplies both equalities. Here finite means finite degree.
+Galois means normal and separable. Each irreducible polynomial
+over k having a root in E splits there with distinct roots.
+These are sufficient hypotheses for using the whole diagram.</p>
+</div></details>
+<p class="note">For the intersection and compositum, take the
+<a target="_blank" rel="noopener" href="order-return.html?practice=F.x5.13#fixing">two bound tests</a>
+into the opposite order. Close that tab to
+<a href="#checklist">resume my reversal</a>.</p>
+<p><a href="#drawing">Back to the product</a></p>
+</section>
+<section id="one" aria-labelledby="one-title">
+<div class="meta">Roman IV · Exercise 5.3</div>
+<h2 id="one-title">Can a step of size one go anywhere?</h2>
+<p>Verify both tests for equality in a Galois correspondence.
+For fields K ⊆ L prove [L : K] = 1 exactly when K = L.
+Then for groups I ≤ J prove (J : I) = 1 exactly when I = J.</p>
+<p class="note">The field degree counts vectors in a basis of L over K.
+A basis gives unique coefficients. The group index counts distinct
+left cosets jI = {ja | a ∈ I} for j ∈ J. Here I ≤ J means
+that I is a subgroup of J.
+The tests make sense even without a correspondence.</p>
+<label>Your degree and index arguments
+<textarea id="tests" rows="4" autocomplete="off"></textarea></label>
+<details><summary>One hint 1 · What gets counted?</summary><div>
+<p>Write one arbitrary field element using the proposed basis.
+Write one arbitrary coset using its representative.</p>
+</div></details>
+<details><summary>One hint 2 · Two uses of 1</summary><div>
+<p>Look at the coefficient of 1 when the basis has one vector.
+Which coset already contains the group identity?</p>
+</div></details>
+<details class="solution"><summary>Solve both tests</summary><div>
+<h3>Locate the basis vector</h3>
+<p>Assume the degree is one and choose a basis consisting of one vector v. Can it sit outside K? Writing 1 = kv
+with k ∈ K forces k ≠ 0 and v = k⁻¹ ∈ K. Every element of L
+is a K-multiple of v and therefore belongs to K. Together with
+the given inclusion this gives equality. Conversely if K = L,
+the vector 1 alone is a basis, since each x is x times 1 and
+the coefficient is forced.</p>
+<h3>Locate the representative</h3>
+<p>If there is one coset it must be 1I = I. For each j in J,
+jI = I places j in I. Thus I = J. Conversely if I = J every
+j lies in I, so every coset equals I and there is exactly one.
+No normality assumption enters.</p>
+</div></details>
+<details><summary>Audit the supplied answer</summary><div>
+<p>On printed page 137 the second blue answer labelled 2 follows
+question 3. Its vector v and single coset address precisely these two
+tests. The earlier blue 2 gives generators for a different question.
+Keep the second argument about cosets, but read “quotient group”
+as the <em>set of left cosets</em>. The problem gives no normality.
+The answer leaves both converses to us.</p>
+</div></details>
+<p><a href="#tests">Resume my two tests</a></p>
+</section>
+<section id="base" aria-labelledby="base-title">
+<div class="meta">Return to the margin</div>
+<h2 id="base-title">This time the ink on i cannot move</h2>
+<p>Take ζ of multiplicative order eight. In E = ℚ(ζ), let i = ζ² and
+r = ζ − ζ³. Our four automorphisms fixing ℚ are labelled by
+k = 1, 3, 5, 7, with ζ sent to ζᵏ.
+Now take ℚ(i), the field generated by i over ℚ, as base.
+Which maps are still allowed, meaning they fix the new base pointwise? What do they fix in common?
+If ri stays unchanged, can r have moved?</p>
+<label>Your new base and prediction
+<textarea id="change" rows="3" autocomplete="off"></textarea></label>
+<details><summary>Base hint 1 · One more promise</summary><div>
+<p>Of all the numbers in the new base, which one would be enough
+to check in addition to the rationals?</p>
+</div></details>
+<details><summary>Base hint 2 · Keep track of i</summary><div>
+<p>Compare ζ² with ζ²ᵏ by reducing exponents modulo eight.
+Use ζ⁴ = −1, since ζ⁴ squares to 1 but is different from 1.
+Think of the allowed maps as a subgroup of the old group.
+Use the finite Galois theorem over ℚ for the common fixed field.</p>
+</div></details>
+<details class="solution"><summary>Change the base and check the product</summary><div>
+<p>Fixing ℚ(i) means fixing i as well as ℚ. Squaring ζ, ζ³, −ζ and −ζ³ respectively gives i, −i, i and −i,
+since ζ⁴ = −1. This leaves {1, 5}.
+The finite Galois theorem in E/ℚ sends this pointwise fixer
+back to ℚ(i). That is exactly the common fixed field.</p>
+<p>The margin now tells us more. If σ fixes ri and i then
+σ(r)i = ri. Cancel the nonzero i to get σ(r) = r.
+With just ℚ fixed, σ₃ changes both signs together.</p>
+</div></details>
+<p><a href="#change">Resume my base calculation</a> ·
+<a href="#drawing">Check the margin</a></p>
+</section>
+<details class="evidence"><summary>Sources and evidence · includes answers</summary><div>
+<p>Our diagram changes the radicands in Roman IV, Example 5.35.
+<a target="_blank" rel="noopener" href="../sources/F.p116-119.fixing.json">Source map</a> ·
+<a target="_blank" rel="noopener" href="../sources/F.x5.3.json">Exercise map</a></p>
+<p><a target="_blank" rel="noopener" href="../atoms/fixing/fld.fixing.checklist.proof.yaml">Checklist</a> ·
+<a target="_blank" rel="noopener" href="../atoms/fixing/fld.fixing.shortcut.yaml">Order claim</a> ·
+<a target="_blank" rel="noopener" href="../atoms/fixing/fld.fixing.shortcut.witness.yaml">Order witness</a> ·
+<a target="_blank" rel="noopener" href="polarity.html#keys">Try the same test with keys</a> ·
+<a target="_blank" rel="noopener" href="../atoms/fixing/fld.fixing.bounds.proof.yaml">Bounds</a> ·
+<a target="_blank" rel="noopener" href="../atoms/fixing/x.fld.fixing.base.solution.yaml">Base</a></p>
+<p><a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Fixing.lean">Lean source</a> ·
+<a target="_blank" rel="noopener" href="../../tests/fixing.lean">Import test</a> ·
+<a target="_blank" rel="noopener" href="../evidence/fixing.md">Proof guide</a></p>
+<p>Close the new tab to resume your notes. These drafts await independent review.</p>
+</div></details>
+</main></html>

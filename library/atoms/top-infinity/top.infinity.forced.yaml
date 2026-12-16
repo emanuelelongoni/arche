@@ -1,0 +1,22 @@
+id: top.infinity.forced
+kind: statement
+cluster: top-infinity
+status: draft
+body: Let i embed X in compact Hausdorff Y with precisely p outside the image. For each U containing
+  p, U is open exactly when the old points missed by U form a compact subset of X. Density is
+  unnecessary.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: forced
+references:
+- B.p098-101.missed
+requires:
+- atom: top.infinity.embedding
+  capability: read
+  reason: Interpret the topology on the copy, the injection and its traces.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read opens, preimages, the discrete topology and continuity.

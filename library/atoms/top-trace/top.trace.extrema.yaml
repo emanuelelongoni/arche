@@ -1,0 +1,22 @@
+id: top.trace.extrema
+kind: statement
+cluster: top-trace
+status: draft
+body: A continuous image of a compact set is compact and every nonempty compact subset of ℝ has a
+  greatest element.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: extrema
+references:
+- B.p047-050.images
+- B.p051-054.extrema
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: Read the compact source and image.
+- atom: top.family.line
+  capability: read
+  reason: Read the ordered real target.
+annotations:
+  quoted:
+  - Use IsCompact.image and IsCompact.exists_isGreatest.

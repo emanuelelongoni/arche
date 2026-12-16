@@ -1,0 +1,35 @@
+id: fld.indets.relation.proof
+kind: proof
+cluster: indets
+status: draft
+body: Try writing down the rule for the sum. At (0, 0, 1) the polynomial gives 1 so it cannot be
+  zero. At (x, y, s) it gives (x + y) − x − y = 0.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: relation.proof
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.independence
+  capability: read
+  reason: Use the polynomial test over the specified coefficients for the indicated list of entries.
+- atom: fld.indets.slots
+  capability: read
+  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero
+    value.
+proves: fld.indets.relation
+steps:
+- id: test
+  output: Evaluate at (0, 0, 1) to obtain 1.
+  after: []
+- id: vanish
+  output: Substitute the sum to obtain zero.
+  after:
+  - test
+lean:
+  path: lean/Arche/Lessons/Indets.lean
+  declaration: Arche.Indets.relation
+  scope: Nonzero difference polynomial and evaluation on the actual triple in every characteristic.
+references:
+- arche.indets.pairs.answer

@@ -1,0 +1,21 @@
+id: cat.bidual.variance
+kind: statement
+cluster: cat-bidual
+status: draft
+body: Taking algebraic duals over a field K sends f ∶ V → W to f* ∶ W* → V*. This is contravariant.
+  Applying it twice defines a covariant functor D with D(f) = f**.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: variance
+references:
+- S.p305-308.pull
+requires:
+- atom: cat.bidual.pull
+  capability: read
+  reason: Read precomposition and its iteration.
+- atom: cat.forget.functor
+  capability: read
+  reason: Recognise the identity and composite tests.
+- atom: cat.bidual.variance-note
+  capability: read
+  reason: Use the opposite category for the first input.

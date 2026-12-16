@@ -9,6 +9,10 @@ from pathlib import Path
 import yaml
 from jsonschema import Draft202012Validator
 
+from source import sources
+from study_evidence import build_snapshot, check_routes
+from study_revision import check_revision_pages
+
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "library"
 
@@ -17,7 +21,7 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def check(emit_lean_checks=False, report=False):
+def check(emit_lean_checks=False, report=False, study=None):
     validator = Draft202012Validator(read_json(ROOT / "schema/atom.schema.json"))
     catalog = {}
     for path in sorted((LIB / "atoms").glob("*/*.yaml")):
@@ -44,13 +48,34 @@ def check(emit_lean_checks=False, report=False):
     for doc_id, target in status.items():
         if target["state"] == "source-document" and documents.get(doc_id) != target["document"]:
             raise ValueError(f"{doc_id}: invalid archived document location")
+    occurrences = set()
+    mapped = defaultdict(set)
+    for path, record in sources(LIB):
+        for part, key in record["successors"].items():
+            owner = record.get("reuses", {}).get(part, path.stem)
+            path_key = path.with_name(owner + ".json").relative_to(LIB.parent).as_posix()
+            if key not in catalog or catalog[key]["source"] != {"path": path_key, "part": part}:
+                raise ValueError(f"{record['unit']}: invalid successor for {part} ({key})")
+        for name, row in record["occurrences"].items():
+            if name in documents or name in catalog or name in occurrences:
+                raise ValueError(f"{path}: ambiguous source occurrence {name}")
+            occurrences.add(name)
+            for part in row["parts"]:
+                key = record["successors"].get(part)
+                if key is None:
+                    raise ValueError(f"{name}: missing successor for {part}")
+                mapped[key].add(name)
+    cited_occurrences = set()
     cited_documents = set()
     missing = defaultdict(set)
     for key, atom in catalog.items():
+        if "part" in atom["source"]:
+            if key not in mapped or mapped[key] != occurrences.intersection(atom["references"]):
+                raise ValueError(f"{key}: invalid source correspondence for {atom['source']['part']}")
         for field, targets in (("proves", {"statement"}), ("solves", {"problem"}),
                                ("refutes", {"refuted-claim"}), ("object", {"object"}),
                                ("about", {"object"})):
-            if field in atom and catalog[atom[field]]["kind"] not in targets:
+            if field in atom and catalog.get(atom[field], {}).get("kind") not in targets:
                 raise ValueError(f"{key}: invalid {field} target")
         for field in ("compares", "source_proof_group"):
             for ref in atom.get(field, []):
@@ -62,6 +87,8 @@ def check(emit_lean_checks=False, report=False):
         for ref in atom["references"]:
             if ref in documents:
                 cited_documents.add(ref)
+            elif ref in occurrences:
+                cited_occurrences.add(ref)
             elif ref not in catalog:
                 missing[ref].add(key)
         link = atom.get("lean")
@@ -84,11 +111,34 @@ def check(emit_lean_checks=False, report=False):
 
     prerequisites = {key: [edge["atom"] for edge in atom.get("requires", [])]
                      for key, atom in catalog.items() if atom.get("requires")}
+    # The inherited catalogue has its own curation queue. A new reading
+    # must not turn even an inherited refuted claim into a prerequisite.
+    readings = {k for k, a in catalog.items()
+                if k in mapped or a["source"]["path"].startswith(("library/study/", "library/evidence/"))}
+    refuted = {k: k for k, a in catalog.items() if a["kind"] == "refuted-claim"}
     try:
-        TopologicalSorter(prerequisites).prepare()
+        for key in TopologicalSorter(prerequisites).static_order():
+            for target in prerequisites.get(key, []):
+                if target not in refuted:
+                    continue
+                path = f"{key} -> {refuted[target]}"
+                if key in readings:
+                    raise ValueError(f"refuted-claim cannot be a prerequisite: {path}")
+                refuted[key] = path
+                break
     except CycleError as error:
         cycle = " -> ".join(error.args[1])
         raise ValueError(f"Circular prerequisites: {cycle}") from error
+
+    # Optional hints have their own prerequisites. Never make these
+    # prerequisites of the question itself.
+    for key in sorted(readings):
+        for number, hint in enumerate(catalog[key].get("task", {}).get("hints", []), 1):
+            if isinstance(hint, dict):
+                for edge in hint.get("requires", []):
+                    target = edge.get("atom") if isinstance(edge, dict) else edge
+                    if target in refuted:
+                        raise ValueError(f"{key} hint {number}: refuted-claim cannot be a prerequisite: {refuted[target]}")
 
     technique_edges = set()
     relations = (dict(edge, source=key) for key, atom in catalog.items() for edge in atom.get("relations", []))
@@ -139,7 +189,11 @@ def check(emit_lean_checks=False, report=False):
         if recorded is None or Counter(recorded) != actual[cluster]:
             raise ValueError(f"{cluster}: cluster inventory {recorded} differs from actual {dict(actual[cluster])}")
 
+    revision_page = check_revision_pages(LIB, catalog, study)
+    routes = check_routes(LIB, catalog, None if revision_page else study)
     if report:
+        for slug, proofs in routes.items():
+            print(f"{slug}: {len(proofs)} proof maps matched to live drafts (structure only)")
         by_cluster = defaultdict(Counter)
         for atom in catalog.values():
             counts = by_cluster[atom["cluster"]]
@@ -160,7 +214,12 @@ def check(emit_lean_checks=False, report=False):
         for declaration in sorted({a["lean"]["declaration"] for a in catalog.values() if "lean" in a}):
             print(f"#check {declaration}")
     else:
-        print(f"{len(catalog)} atoms, {len(markers)} source markers, {len(missing)} unresolved citation targets, {len(cited_documents)} cited source documents")
+        print(f"{len(catalog)} atoms, {len(markers)} source markers, {len(missing)} unresolved citation targets, {len(cited_documents)} cited source documents, {len(cited_occurrences)} cited source occurrences")
+
+    if study in routes:
+        build_snapshot(ROOT, study, routes[study], catalog)
+    elif study:
+        print("Candidate proof maps matched (structure only). No Lean build requested.")
 
 
 if __name__ == "__main__":
@@ -168,5 +227,9 @@ if __name__ == "__main__":
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--report", action="store_true", help="show atom and proof-target coverage by cluster")
     modes.add_argument("--lean-checks", action="store_true", help="emit Lean checks for curated atom declarations")
+    modes.add_argument("--study", help="inspect a named proof route or check a candidate HTML file")
     args = parser.parse_args()
-    check(args.lean_checks, args.report)
+    try:
+        check(args.lean_checks, args.report, args.study)
+    except ValueError as error:
+        parser.error(str(error))

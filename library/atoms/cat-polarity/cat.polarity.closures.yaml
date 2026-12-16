@@ -1,0 +1,25 @@
+id: cat.polarity.closures
+kind: statement
+cluster: cat-polarity
+status: draft
+body: For every relation, GF on the row subsets and FG on the column subsets are closure operators
+  in ordinary inclusion order.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: closures
+references:
+- S.p396-399.closure
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: grp.order.closure-operator
+  capability: read
+  reason: Use only the three closure axioms and the definition of a closed input.
+- atom: grp.order.poset
+  capability: read
+  reason: Read monotonicity on each powerset.
+relations:
+- relation: specialises
+  target: grp.order.galois-closed-elements-correspond
+  reason: Apply just the closure clauses in the reversing convention to this pair of powersets.

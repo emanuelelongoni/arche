@@ -1,0 +1,22 @@
+id: top.trace.clock
+kind: statement
+cluster: top-trace
+status: draft
+body: In [0, 1] a nonempty compact set has a greatest time. A neighbourhood of a time s < 1 contains
+  [s, b] for some b > s. A continuous real coordinate on [s, b] takes every value between its endpoint
+  values.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: clock
+references:
+- arche.trace.setup
+requires:
+- atom: top.family.line
+  capability: read
+  reason: Use the ordinary real order and topology.
+- atom: top.family.compact
+  capability: read
+  reason: Read neighbourhood and compactness.
+annotations:
+  quoted:
+  - Use IsCompact.exists_isGreatest, exists_Ico_subset_of_mem_nhds with exists_between and intermediate_value_Icc.

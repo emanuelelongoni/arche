@@ -1,0 +1,26 @@
+id: cat.square.temperature.solution
+kind: solution
+cluster: cat-square
+status: draft
+body: |-
+  For (4, 7), negating the reading 3 and reading the swapped pair (7, 4)
+  both give −3. In general −(y − x) = x − y, precisely the reading after
+  the swap. So the display can be corrected by negating it. Leaving the
+  display alone fails on (4, 7), giving 3 instead.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: temperature.solution
+references:
+- arche.square.temperature.answer
+solves: cat.square.temperature
+requires:
+- atom: cat.square.commute.proof
+  capability: apply
+  reason: Use the equality at every pair to justify the correction.
+- atom: cat.square.idle.witness
+  capability: apply
+  reason: Test the unaltered display on the same pair.
+lean:
+  declaration: Arche.SlipSquare.paths
+  path: lean/Arche/Lessons/Category/SlipSquare.lean
+  scope: Both computations and their interpretation as path equality. The alternative is refuted in idleFails.

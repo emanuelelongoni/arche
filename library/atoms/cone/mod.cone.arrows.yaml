@@ -1,0 +1,28 @@
+id: mod.cone.arrows
+kind: definition
+cluster: cone
+status: draft
+body: For a cochain square ta = bs from a to b, form the mapping cone Kⁱ = L[1]ⁱ ⊕ Mⁱ where L and
+  M are the top and bottom rows. In degrees −1, 0, 1 use A → B ⊕ C → D with u(x) = (−ax,sx) and
+  v(y,z) = ty + bz. Take zero elsewhere.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: arrows
+references:
+- A.p626-629.cone
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: read
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: mod.cone.grading
+  capability: read
+  reason: Use a single commuting square in cochain degrees 0 and 1.
+- atom: mod.cone.shift
+  capability: read
+  reason: Read the source one place to the left with its differential negated.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Read the finite direct sum as pairs with componentwise addition.

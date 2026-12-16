@@ -1,0 +1,57 @@
+id: x.ring.reduction.repair.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+body: Use f = 3X² + X + 1. It is primitive from its constant term. At 3 it becomes X + 1, losing
+  one degree. At 2 it becomes X² + X + 1. Its values at both field elements are 1, so the quadratic
+  is irreducible, and full degree allows transfer to ℤ[X]. At 5 the degree is still two but (X −
+  1)(3X − 1) gives a genuine split since −4 is 1 there. The fixed-prime test is sufficient, and
+  its converse fails.
+source:
+  path: library/sources/A.p310-313.reduction.json
+  part: repair.solution
+references:
+- arche.reduction.repair.answer
+requires:
+- atom: ring.content.units
+  capability: apply
+  reason: Exclude the two lines modulo 5 from the units.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Test the exhibited factorisation in the residue field.
+- atom: ring.content.gcd
+  capability: apply
+  reason: Use 1 to certify primitivity.
+- atom: ring.content.maps
+  capability: apply
+  reason: Reduce the quadratic coefficient by coefficient.
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Check that 3 vanishes at the first prime and compare residues at 2 and 5.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Identify the change from degree two to degree one.
+- atom: ring.reduction.binary.proof
+  capability: apply
+  reason: Test the good quadratic at both inputs.
+- atom: ring.reduction.test
+  capability: apply
+  reason: Use the sufficient direction only at 2.
+- atom: ring.reduction.converse.witness
+  capability: apply
+  reason: Supply the check at 5 and the precise failed implication.
+solves: x.ring.reduction.repair
+lean:
+  path: lean/Arche/Lessons/Rings/Reduction.lean
+  declaration: Arche.Reduction.repairCheck
+  scope: The one quadratic with unit content, loss from two to one at 3, full-degree proof at 2
+    and full-degree split into nonunits at 5.
+steps:
+- id: lose
+  output: Modulo 3 only the line survives.
+- id: repair
+  output: At 2 both hypotheses hold and the image is irreducible.
+- id: compare
+  output: The same quadratic splits at 5, disproving the fixed-prime converse.
+  after:
+  - repair

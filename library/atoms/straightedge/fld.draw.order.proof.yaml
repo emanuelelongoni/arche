@@ -1,0 +1,50 @@
+id: fld.draw.order.proof
+kind: proof
+cluster: straightedge
+status: draft
+body: Every real solution is ∛2. Its minimal polynomial X³−2 has degree three. Construction would
+  force a power of two, impossible since the prime 3 does not divide 2.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: order.proof
+references:
+- arche.draw.double.answer
+proves: fld.draw.order
+steps:
+- id: identify
+  output: Apply real uniqueness.
+  after: []
+- id: degree
+  output: Read the simple field degree.
+  after:
+  - identify
+- id: exclude
+  output: Use prime divisibility.
+  after:
+  - degree
+requires:
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+- atom: fld.choices.cube-test
+  capability: apply
+  reason: Use the minimal polynomial and degree three of the real cube root of two.
+- atom: fld.choices.real-facts
+  capability: apply
+  reason: Identify the unique real root by injectivity of cubing.
+- atom: fld.draw.prime
+  capability: apply
+  reason: Exclude three from the list of powers.
+- atom: fld.draw.required
+  capability: apply
+  reason: Restrict the degree of a mark.
+- atom: fld.choices.generator
+  capability: read
+  reason: Read the least generated field and minimal polynomial.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Interpret the degree as dimension over the indicated field.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.impossible
+  scope: Every real root of the volume equation is excluded.

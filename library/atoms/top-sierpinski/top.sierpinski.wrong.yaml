@@ -1,0 +1,17 @@
+id: top.sierpinski.wrong
+kind: statement
+cluster: top-sierpinski
+status: draft
+body: For any continuous g from a space X to R the one-fibre is closed in X.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: wrong
+references:
+- arche.sierpinski.repair
+requires:
+- atom: top.sierpinski.reverse
+  capability: read
+  reason: Read the new key.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Interpret closedness.

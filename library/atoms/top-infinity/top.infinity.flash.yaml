@@ -1,0 +1,18 @@
+id: top.infinity.flash
+kind: object
+cluster: top-infinity
+status: draft
+body: At even times the reading is zero. At an odd time n it is n. Start at time zero.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: flash
+references:
+- arche.infinity.lamps
+requires:
+- atom: top.net.arithmetic
+  capability: read
+  reason: Use the order of natural indices starting at zero.
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.flash
+  scope: Test the remainder modulo two.

@@ -1,0 +1,22 @@
+id: x.fld.choices.return
+kind: problem
+cluster: root-choices
+status: draft
+body: Compare the copy of ℚ(∛2) in ℝ fixing ℚ with a copy of K(b) in Ω fixing K, with K = 𝔽₂(t)
+  and b² = t. Which count changes on using ℂ and Ω as targets? Does a single embedding always mean
+  a repeated root? When can we trust the degree?
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: return
+references:
+- arche.choices.return
+requires:
+- atom: fld.choices.fractions
+  capability: read
+  reason: Keep the same closure and characteristic.
+- atom: fld.choices.generator
+  capability: read
+  reason: Compare simple extensions with their base maps fixed.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Read each degree relative to its own base.

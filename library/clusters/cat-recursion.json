@@ -1,0 +1,38 @@
+{
+  "id": "cat.recursion",
+  "scope": "Iteration and the extra structure used for parameterised recursion with fixed step. Set addition, a three-stop obstruction and Smith’s transposition argument including the numeral check. No integer quotient or general recursion scheme.",
+  "anchors": [
+    {
+      "id": "cat.recursion.iterator",
+      "gist": "For every set Y, start j in Y and step k ∶ Y → Y there is exactly one v ∶ ℕ → Y with v(0) = j and v(s(n)) = k(v(n)) for all n. Thus (ℕ, 0, s) is a natural numbers object in Set."
+    },
+    {
+      "id": "cat.recursion.rows",
+      "gist": "For arbitrary sets A and C and functions g ∶ A → C and h ∶ C → C there is exactly one u ∶ A × ℕ → C with u(a, 0) = g(a) and u(a, s(n)) = h(u(a, n)) for every a and n."
+    },
+    {
+      "id": "cat.recursion.addition",
+      "gist": "In Set there is exactly one add ∶ ℕ × ℕ → ℕ with add(m, 0) = m and add(m, s(n)) = s(add(m, n)). Every solution agrees with the ordinary sum m + n at each pair."
+    },
+    {
+      "id": "cat.recursion.parameter",
+      "gist": "In a category with terminal object 1, binary products and natural numbers object (N, z, s), fix A and C admitting the exponential Cᴬ. For every g ∶ A → C and h ∶ C → C there is exactly one u ∶ A × N → C with u ∘ ⟨id_A, z ∘ !⟩ = g and u ∘ (id_A × s) = h ∘ u."
+    },
+    {
+      "id": "cat.recursion.numbers",
+      "gist": "In a category with terminal object 1, binary products, a natural numbers object (N, z, s) and Nᴺ, there is exactly one add ∶ N × N → N satisfying add ∘ ⟨id_N, z ∘ !⟩ = id_N and add ∘ (id_N × s) = s ∘ add. Put [0] = z and [s(n)] = s ∘ [n]. Every solution satisfies add ∘ ⟨[m], [n]⟩ = [m + n] for all ordinary m, n."
+    }
+  ],
+  "inventory": {
+    "definition": 5,
+    "object": 1,
+    "refuted-claim": 1,
+    "problem": 5,
+    "witness": 1,
+    "solution": 5,
+    "statement": 5,
+    "proof": 5,
+    "explanation": 1
+  },
+  "blueprint": "library/evidence/recursion.md"
+}

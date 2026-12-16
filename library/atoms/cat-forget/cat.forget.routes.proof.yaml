@@ -1,0 +1,47 @@
+id: cat.forget.routes.proof
+kind: proof
+cluster: cat-forget
+status: draft
+body: Every group endomorphism fixes e. Its other entry p can go to p or e, giving exactly id
+  or d. Both qualify and differ at p. Apply the mark test to each. Neither takes E to P, only
+  d takes P to E, only id keeps P and both keep E. The two identity squares therefore have distinct
+  marked ends even though the same group map occurs.
+source:
+  path: library/sources/S.p286-289.points.json
+  part: routes.proof
+references:
+- arche.forget.marks.answer
+requires:
+- atom: cat.forget.unit.proof
+  capability: apply
+  reason: Force the value of the identity.
+- atom: cat.forget.labels
+  capability: apply
+  reason: Exhaust the two possible remaining entries.
+- atom: cat.forget.marked.proof
+  capability: apply
+  reason: Use the actual marked reset arrows and identities.
+- atom: cat.forget.point
+  capability: apply
+  reason: Test each possible group arrow at the specified value.
+proves: cat.forget.routes
+steps:
+- id: restrict
+  output: Every candidate fixes e.
+- id: classify
+  output: Its value at p distinguishes the two maps.
+  after:
+  - restrict
+- id: test
+  output: Apply the four mark conditions.
+  after:
+  - classify
+- id: distinguish
+  output: No arrow E → P excludes equality of the objects.
+  after:
+  - test
+lean:
+  declaration: Arche.Forget.routes
+  path: lean/Arche/Lessons/Category/Forget.lean
+  scope: choices determines each endomorphism, carries tests its value, routes gives the four
+    entries, distinct arrows and distinct objects.

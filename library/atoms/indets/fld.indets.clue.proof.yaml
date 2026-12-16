@@ -1,0 +1,47 @@
+id: fld.indets.clue.proof
+kind: proof
+cluster: indets
+status: draft
+body: Eliminate y from the product. Since y = s − x, we have x(s − x) = p. Rearrange this identity
+  to obtain x² − sx + p = 0. The polynomial U² − VU + W gives 1 at (0, 0, 1) and vanishes on
+  (x, s, p) by that identity.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: clue.proof
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.clues
+  capability: read
+  reason: Use the sum s and product p in E and the field D containing the two clues.
+- atom: fld.indets.slots
+  capability: read
+  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero
+    value.
+- atom: fld.indets.independence
+  capability: read
+  reason: Use the polynomial test over the specified coefficients for the indicated list of entries.
+proves: fld.indets.clue
+steps:
+- id: eliminate
+  output: Replace y by s − x in the product to obtain x(s − x) = p.
+  after: []
+- id: rearrange
+  output: Move all terms to one side to get x² − sx + p = 0.
+  after:
+  - eliminate
+- id: test
+  output: Use (0, 0, 1) to see a nonzero polynomial.
+  after:
+  - rearrange
+- id: substitute
+  output: Read the rearranged identity in the three slots.
+  after:
+  - test
+lean:
+  path: lean/Arche/Lessons/Indets.lean
+  declaration: Arche.Indets.constraintTest
+  scope: Nonzero relation evaluated via x(s − x) = p in every characteristic.
+references:
+- arche.indets.product.answer

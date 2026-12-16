@@ -1,0 +1,32 @@
+id: cat.recursion.numbers.proof
+kind: proof
+cluster: cat-recursion
+status: draft
+body: Apply parameterised recursion to g = id and h = s. This gives the unique addition arrow.
+  Use the numeral calculation on its two equations. The result on pairs of numeral points follows
+  by external induction.
+source:
+  path: library/sources/S.p250-253.parameter.json
+  part: numbers.proof
+references:
+- arche.recursion.arrows.answer
+requires:
+- atom: cat.recursion.parameter.proof
+  capability: apply
+  reason: Supply the unique add before the numeral calculation.
+- atom: cat.recursion.check.solution
+  capability: apply
+  reason: Check every pair of numeral points from the two equations alone.
+proves: cat.recursion.numbers
+steps:
+- id: apply
+  output: Choose id and s.
+- id: numerals
+  output: Apply the conditional numeral check.
+  after:
+  - apply
+lean:
+  declaration: Arche.Recursion.numbers
+  path: lean/Arche/Lessons/Category/Recursion.lean
+  scope: Apply parameter at identity and successor and prove the numeral equation for every
+    solution by induction on the second external index.

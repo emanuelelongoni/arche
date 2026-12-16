@@ -1,0 +1,42 @@
+id: cat.cues.wiring.solution
+kind: solution
+cluster: cat-cues
+status: draft
+body: Follow destinations. Match 1 to Sun and 2 to Moon. Reverse these matches to translate back.
+  Both triangles hold, so the two round trips cancel. The two sources have different labels. With
+  wires exchanged on the original buttons the new function differs at 1. Swapping the two inputs
+  translates either way. All three are injections reaching just West and East.
+source:
+  path: library/sources/S.p216-219.triangles.json
+  part: wiring.solution
+references:
+- arche.cues.wiring.answer
+requires:
+- atom: cat.cues.desk
+  capability: apply
+  reason: Read the four assignments.
+- atom: cat.cues.inverses.proof
+  capability: apply
+  reason: For the named buttons both triangles suffice to recover the inverse laws.
+- atom: cat.cues.equivalent
+  capability: apply
+  reason: Check both triangles for each exchange.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: Distinguish source information from one changed value.
+solves: cat.cues.wiring
+steps:
+- id: match
+  output: Translate old buttons to symbols and back.
+- id: swap
+  output: Compare button 1 and swap the inputs.
+  after:
+  - match
+- id: image
+  output: Compute all three images.
+  after:
+  - swap
+lean:
+  declaration: Arche.Cues.wiring
+  path: lean/Arche/Lessons/Category/Cues.lean
+  scope: Actual translations, injections, unequal parallel arrows and identical two-lamp ranges.

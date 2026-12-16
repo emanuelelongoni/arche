@@ -1,0 +1,73 @@
+id: x.top.dyadic.dial
+kind: problem
+cluster: top-dyadic
+status: draft
+body: In a normal space X take any two disjoint closed sets A,B. Construct a continuous real function
+  with values in [0,1], zero on A and one on B. Use opens at every nonnegative dyadic mark. Explain
+  insertion and agreement, verify the endpoints and check inverse images of (−∞,t) and (t,∞) for
+  all real t.
+source:
+  path: library/study/dyadic.html
+  first: 49
+  last: 70
+references: []
+requires:
+- atom: top.sep.regions
+  capability: read
+  reason: Separate whole closed regions by disjoint opens, without an extra singleton axiom.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness in X by open complement.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read continuity and inverse images of open sets.
+- atom: top.family.line
+  capability: read
+  reason: Read the real line with its usual interval topology.
+- atom: top.dyadic.marks
+  capability: read
+  reason: Read a mark by its row and numerator, allowing more than one representation.
+- atom: top.family.compact
+  capability: read
+  reason: Read cl(V) as the smallest closed superset of V.
+task:
+  tools: Use dyadic interpolation, classical choice and real order properties. Check both kinds
+    of open rays.
+  hints:
+  - prompt: Can normality fit an open around a closed F inside O, with even its closure in O? What
+      plays the role of F next?
+    requires:
+    - atom: top.sep.regions
+      capability: read
+      reason: Separate whole closed regions by disjoint opens, without an extra singleton axiom.
+    - atom: top.sep.closed-set
+      capability: read
+      reason: Read closedness in X by open complement.
+    - atom: top.limits.continuity
+      capability: read
+      reason: Read the opens in the ambient space.
+    - atom: top.family.compact
+      capability: read
+      reason: Read cl(V) as the smallest closed superset of V.
+  - prompt: Let U(r) mean admission by r. Keep the closure of earlier opens inside later ones. Start
+      with U(1) = X ∖ B. Try the infimum of admission marks together with 1. Can missing a closure
+      certify a high reading?
+    requires:
+    - atom: top.sep.regions
+      capability: read
+      reason: Separate whole closed regions by disjoint opens, without an extra singleton axiom.
+    - atom: top.sep.closed-set
+      capability: read
+      reason: Read closedness in X by open complement.
+    - atom: top.limits.continuity
+      capability: read
+      reason: Read the opens in the ambient space.
+    - atom: top.family.compact
+      capability: read
+      reason: Read cl(V) as the smallest closed superset of V.
+    - atom: top.dyadic.marks
+      capability: read
+      reason: Read a mark by its row and numerator, allowing more than one representation.
+    - atom: grp.order.supremum
+      capability: read
+      reason: Read the infimum as the greatest lower bound in the specified real order.

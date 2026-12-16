@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which lap are we on? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<style>
+main { overflow-wrap: anywhere }
+.rule { display: block; color: var(--green); margin: .6rem 0; text-align: center }
+</style>
+<body>
+<header><strong>Archē</strong> Category theory · Counting</header>
+<main>
+<div class="meta">Smith 26 <span>Draft</span></div>
+<h1>Which lap are we on?</h1>
+<p class="lead">Three stops on a circular railway. A lamp beside the driver switches at every stop. Can we paint a picture of the lamp on each platform so it’s always right?</p>
+<nav class="note" aria-label="Ways in"><a href="#sum">Add two numbers</a> · <a href="#arrows">Start at the diagram</a> · <a href="#numerals">Try the numerals</a> · <a href="#stage">Try the stage</a></nav>
+<p>The dial starts at Ivy. Each tick takes it one stop round the line.</p>
+<svg viewBox="0 0 280 137" role="img" aria-label="From Ivy go to Oak, from Oak go to Ash, from Ash go to Ivy">
+<text x="140" y="24">Ivy</text><text x="45" y="123">Oak</text><text x="235" y="123">Ash</text>
+<path d="M114 20 Q55 26 45 93 l-4 -9 m4 9 l7 -7 M72 116 H208 l-9 -5 m9 5 l-9 5 M235 93 Q225 26 166 20 l9 -4 m-9 4 l8 7"/>
+</svg>
+<p>Try two lamps. Both start off. The first is a spare that stays as it is. The second switches between off and on with every tick. For each lamp, can you label all three stops? If so, how many ways? Decide whether the dial can keep track of <em>every</em> device with a starting state and one fixed rule for moving on.</p>
+<label for="dial">My dial</label><textarea rows="3" id="dial" autocomplete="off"></textarea>
+<p class="note">Keep this tab open. Your notes last until reload. Edit them and compare your reasoning with each solution. No answer is graded.</p>
+<details><summary>Dial hint 1 · Cover two stops</summary><p>Paint just Ivy. Which stop now has its colour decided for it?</p></details>
+<details><summary>Dial hint 2 · Leave the paint to dry</summary><p>Carry your lamp until you reach a platform you have already painted. Are you allowed to repaint it?</p></details>
+<details class="solution"><summary>Check my dial</summary><div>
+<h3>Come back to Ivy</h3>
+<p>Follow the spare. The labels must be off, off, off. That assignment still works on the last edge, so it exists and is unique.</p>
+<p>Now follow the working lamp. You see off, on, off, on. Ivy needs both pictures. A function gives one answer at each input, so no labelling works. This single device defeats <em>existence</em>. The question of uniqueness never arises for it.</p>
+<p>There’s nothing wrong with going in circles if you’re a device. The trouble comes when you’re asked to count the ticks for everybody else.</p>
+<a href="#dial">Resume my dial</a>
+</div></details>
+
+<section id="sum">
+<h2>A ticket with two numbers</h2>
+<p>You have a counter that can run for any number of ticks. It starts at the number stamped on your ticket. You can read the start and you can advance one place. How would you make this into an adding machine without building addition into it?</p>
+<p>Work in Set, with sets and all functions between them. Write ℕ for the natural numbers starting at 0, and s for successor, the next number. A function assigns one output to each input. Compare two functions with the same source and target on all their inputs. Write A × B for the set of ordered pairs with first entry in A and second entry in B.</p>
+<fieldset>
+<legend>What do you need?</legend>
+<label><input name="prior" type="radio" value="learn" checked> Build a counter</label>
+<label><input name="prior" type="radio" value="known"> I know iteration</label>
+</fieldset>
+<div class="guided">
+<p>Pick a set Y of states, a start j in Y and a fixed step k ∶ Y → Y. These three data form a <em>sequence object</em>. An iterator tells us the state at tick n. Knowing that state suffices to find the next one.</p>
+<h3>Basis and step</h3>
+<p>Use the ordinary recursion rule for ℕ. Set v(0) = j and v(s(n)) = k(v(n)). This produces a function v ∶ ℕ → Y. Could a rival meet both rules? The two agree at zero. Whenever they agree at n, applying the same k gives agreement at the next tick. By induction they agree everywhere.</p>
+<p>The triple (ℕ, 0, s) is therefore a <em>natural numbers object</em> in Set. It admits exactly one map to every sequence object matching the start and respecting the step. We used ordinary natural numbers with recursion and induction already available. Our question now is how much that single universal property can buy.</p>
+</div>
+<p class="short">Use the natural numbers object (ℕ, 0, s) in Set. For every set Y, start j in Y and step k ∶ Y → Y there is exactly one v ∶ ℕ → Y with v(0) = j and v(s(n)) = k(v(n)).</p>
+<p>Here is the catch. With the stamp fixed, you can count from it. The machine needs <em>one</em> function taking a pair, so that the next customer can bring a different stamp. This is recursion with a parameter, the stamp we hold fixed as the clock runs.</p>
+<p>Allow tickets from any set A, with starting states given by g ∶ A → C in a set C. Every ticket uses the same update h ∶ C → C. Use the iterator once to build a single u ∶ A × ℕ → C satisfying both rules, and prove uniqueness.</p>
+<p class="rule">u(a, 0) = g(a)<br>u(a, s(n)) = h(u(a, n))</p>
+<p>Now choose g and h to add m and n, ticking on the second input. Check against ordinary m + n for every pair, and try the ticket (4, 2).</p>
+<label for="sum-note">My sum</label><textarea rows="4" id="sum-note" autocomplete="off"></textarea>
+<details><summary>Sum hint 1 · One tick for everyone</summary><p>Suppose the clock stops at tick n. As the ticket a varies, what sort of thing have you got?</p></details>
+<details><summary>Sum hint 2 · Change the states</summary><p>Use all functions A → C as the states. How would you apply h to each entry of one such function? For uniqueness, turn a rival back into these states.</p></details>
+<p class="note"><a href="evaluation.html#point-first" target="_blank" rel="noopener">Visit the logbook</a> for a chart whose second input selects a whole row. Close that tab and <a href="#sum-note">resume my sum</a>.</p>
+<details class="solution"><summary>Build the sum</summary><div>
+<h3>Run a whole row at once</h3>
+<p>Write Cᴬ for the set of all functions A → C. A row r in it records the states of all ticket holders at one tick. Move the entire row forward by applying h to its entries. In symbols H(r) = h ∘ r, meaning H(r)(a) = h(r(a)). The new step H goes from Cᴬ to itself. The first row is g.</p>
+<p>Ask the natural numbers object for the unique sequence w of rows.</p>
+<p class="rule">w(0) = g<br>w(s(n)) = H(w(n))</p>
+<h3>Read the ticket</h3>
+<p>Tick n selects a row and ticket a selects its entry. Our input has the ticket first. Exchange the inputs to read the chart in row order, just as in the optional logbook problem.</p>
+<p class="rule">u(a, n) = w(n)(a)</p>
+<p>At zero this reads g(a). At the next tick it reads H(w(n))(a) = h(u(a, n)).</p>
+<h3>Run the argument backwards</h3>
+<p>For a rival b, set t(n)(a) = b(a, n). At each a, its initial row reads g(a), and the entry in its next row reads h(t(n)(a)). Equality at every ticket gives the two row equations for t. Thus t = w by the iterator property. Read at a again to get b(a, n) = u(a, n). This makes u unique.</p>
+<h3>Put numbers on the tickets</h3>
+<p>Take A = C = ℕ, the identity g = id, which returns its input unchanged, and h = s. Call the resulting function add. The construction gives exactly one function with</p>
+<p class="rule">add(m, 0) = m<br>add(m, s(n)) = s(add(m, n)).</p>
+<p>Fix m. The ordinary sum m + 0 is m. If add(m, n) = m + n, then its successor is s(m + n) = m + s(n), by the usual successor law for the sum. Induction on n proves the comparison. Try the machine itself. Start at 4, advance to 5, then to 6. So add(4, 2) = 6.</p>
+<p>Notice what stood still. Only the starting value depended on the ticket. We have kept a fixed update throughout. This argument has made no provision for an update that also asks for the ticket or the tick number.</p>
+</div></details>
+</section>
+
+<section id="numerals">
+<h2>Do the numerals come out right?</h2>
+<p class="note">Smith §26.4(c). Start with an addition arrow already given. This question only uses its two equations. For the construction, <a href="#arrows">start at the diagram</a>.</p>
+<p>In a category write k ∘ f for first f, then k. Assume binary products and a terminal object 1, with just one arrow ! from any object to 1. The pairing ⟨f, k⟩ has first component f and second component k. Write id for an identity.</p>
+<p>Given z ∶ 1 → N and s ∶ N → N, write [0] = z and [n + 1] = s ∘ [n]. These arrows from 1 are our numerals. Their indices are ordinary natural numbers.</p>
+<p>Suppose add ∶ N × N → N satisfies two laws. Put i = ⟨id, z ∘ !⟩ and d = id × s, the arrow keeping the first component and advancing the second.</p>
+<p class="rule">add ∘ i = id<br>add ∘ d = s ∘ add</p>
+<p>Check the following for all ordinary m and n.</p>
+<p class="rule">add ∘ ⟨[m], [n]⟩ = [m + n]</p>
+<label for="points">My numeral calculation</label><textarea rows="3" id="points" autocomplete="off"></textarea>
+<details><summary>Numeral hint 1 · Choose an index</summary><p>Which input changes when you apply d?</p></details>
+<details><summary>Numeral hint 2 · Factor the pair</summary><p>Induct on n. Try i after [m] at zero. To advance, put d after the previous pairing.</p></details>
+<details class="solution"><summary>Check the numerals</summary><div>
+<h3>Move the step outside</h3>
+<p>Fix m. At [0] = z, pairing with [m] is i after [m], since there is just one arrow 1 → 1. The triangle add ∘ i = id gives [m] = [m + 0]. To pass from [n] to [n + 1] apply d to the pair. The square add ∘ d = s ∘ add says to apply s to the previous output. If it was [m + n], it becomes [(m + n) + 1] = [m + (n + 1)] by the successor law of ordinary addition. This proves the claim by induction on n.</p>
+<p>We have checked what any proposed addition does at these inputs. The calculation began by assuming the arrow. Where will it come from?</p>
+<a href="#points">Resume my numeral calculation</a>
+</div></details>
+</section>
+
+<section id="arrows">
+<h2>Can we take the machine out of Set?</h2>
+<p class="note">Smith §26.4(d). This is a separate challenge. You can <a href="#stage">go straight to the lamps</a> with just sets and functions.</p>
+<p>Imagine knowing what to do for each ticket you can name, but being asked for an arrow on a product. In an arbitrary category, what entitles you to assemble those answers? We’ll work entirely with arrows.</p>
+<p>Assume a category with a terminal object 1, so each object has exactly one arrow ! to 1. Write k ∘ f for first f, then k. Fix a natural numbers object N with z ∶ 1 → N and s ∶ N → N. Its promise is this. For each object Y, start j ∶ 1 → Y and step k ∶ Y → Y, there is exactly one w ∶ N → Y with</p>
+<p class="rule">w ∘ z = j<br>w ∘ s = k ∘ w.</p>
+<p>This is the iterator, or initiality among sequence objects. A map of sequences respects both start and step. Our starting arrow here has domain 1. How can we replace that domain by a whole object A?</p>
+<p>Take binary products. Write π₁ and π₂ for projections, id for an identity and ⟨f, k⟩ for the unique arrow with components f and k from the same source. The product f × k applies f to the first component and k to the second.</p>
+<p>Fix A and C and assume their exponential E = Cᴬ with evaluation ev ∶ E × A → C. Given any X, each arrow X × A → C comes from exactly one r ∶ X → E by evaluating it. Call r the transpose. Think of E as the object of rows, one row taking inputs from A and returning outputs in C. Write</p>
+<p class="rule">T(r) = ev ∘ (r × id<sub>A</sub>).</p>
+<p><strong>The challenge.</strong> For g ∶ A → C and h ∶ C → C, prove by transposition that exactly one u ∶ A × N → C fits this diagram. Name the row start and step, run the iterator and justify the way back. Track the order of the factors.</p>
+<svg viewBox="0 0 310 160" role="img" aria-label="A across by i to A × N, across by d to A × N. A to C by g. Both products down by u. C across to C by h.">
+<path d="M37 33H107l-7 -4m7 4l-7 4 M170 33H236l-7 -4m7 4l-7 4 M136 49V116l-4 -7m4 7l4 -7 M267 49V116l-4 -7m4 7l4 -7 M152 136H250l-7 -4m7 4l-7 4 M31 49L117 124l-9 -2m9 2l-3 -8"/>
+<text x="20" y="40">A</text><text x="136" y="40">A × N</text><text x="267" y="40">A × N</text>
+<text x="72" y="22">i</text><text x="201" y="22">d</text>
+<text x="136" y="143">C</text><text x="267" y="143">C</text>
+<text x="201" y="128">h</text><text x="56" y="100">g</text><text x="150" y="86">u</text><text x="281" y="86">u</text>
+</svg>
+<p>The entrance i = ⟨id<sub>A</sub>, z ∘ !⟩ inserts zero. The advance d = id<sub>A</sub> × s retains the parameter. Check the triangle u ∘ i = g and square u ∘ d = h ∘ u.</p>
+<label for="diagram">My diagram</label><textarea rows="5" id="diagram" autocomplete="off"></textarea>
+<details><summary>Arrow hint 1 · Check the types</summary><p>To name a row in E you need an arrow from 1 × A to C. To update a row you need one from E × A to C. Where can you use a projection? Where can you use ev?</p></details>
+<details><summary>Arrow hint 2 · Two ways round</summary><p>For a possible row sequence w ∶ N → E, compare T(w ∘ z) and T(w ∘ s) with T(w) after changing its first input. Do this for a rival too.</p></details>
+<details class="solution"><summary>Complete the diagram</summary><div>
+<h3>Move both instructions to E</h3>
+<p>We want to iterate rows. Name the initial row g′ ∶ 1 → E by transposing g ∘ π₂ from 1 × A. Name the row step h′ ∶ E → E by transposing h ∘ ev. So T(g′) = g ∘ π₂ and T(h′) = h ∘ ev. Now use initiality at (E, g′, h′) to obtain the unique w with w ∘ z = g′ and w ∘ s = h′ ∘ w.</p>
+<h3>Check the change of inputs</h3>
+<p>We need to know what happens to T(w) when we precompose w. For any r ∶ X → E the source of T(r) is X × A. For another object Y and q ∶ Y → X we have</p>
+<p class="rule">T(r ∘ q) = T(r) ∘ (q × id<sub>A</sub>).</p>
+<p>Indeed, the two routes into E × A have the same projections r ∘ q ∘ π₁ and π₂. Then apply ev. In particular T(h′ ∘ r) = h ∘ ev ∘ (r × id<sub>A</sub>) = h ∘ T(r).</p>
+<p>Write B = T(w). Applying the change of inputs to both iterator equations gives</p>
+<p class="rule">B ∘ (z × id<sub>A</sub>) = g ∘ π₂<br>B ∘ (s × id<sub>A</sub>) = h ∘ B.</p>
+<h3>Exchange the inputs</h3>
+<p>Write σ for the swap ⟨π₂, π₁⟩ in either direction. Two swaps give the identity by both projections. We need u ∶ A × N → C, so put u = B ∘ σ. The two projections give</p>
+<p class="rule">σ ∘ i = (z × id<sub>A</sub>) ∘ ⟨!, id<sub>A</sub>⟩<br>σ ∘ d = (s × id<sub>A</sub>) ∘ σ.</p>
+<p>Compose with B. The first equation gives g after dropping the 1 component, the second h ∘ u. This checks the triangle and square.</p>
+<h3>What forces the answer?</h3>
+<p>For a rival b put D = b ∘ σ on N × A. Swapping after z × id gives i ∘ π₂, since both ways to 1 agree. Swapping after s × id gives d ∘ σ. So the rival’s triangle and square give D ∘ (z × id) = g ∘ π₂ and D ∘ (s × id) = h ∘ D.</p>
+<p>Take the unique t with T(t) = D. The change of inputs now gives T(t ∘ z) = T(g′) and T(t ∘ s) = T(h′ ∘ t). Transposes are unique, so t meets both iterator equations. Thus t = w, hence D = B. Swap back to obtain b = u.</p>
+<h3>Use the machine</h3>
+<p>When A = C = N and Nᴺ is available, choose g = id and h = s. This gives exactly one addition arrow. Its value on the pair of numeral points [m], [n] is [m + n] by the <a href="#numerals">numeral calculation</a>.</p>
+<p>Here [k] means z followed by k applications of s. That last calculation tests numeral inputs. Uniqueness on the whole product came from transposition. The proof used a terminal object, binary products, the specified exponential and the iterator. Smith works under broader assumptions. This proof used no subobject classifier and made no claim that these sufficient hypotheses are minimal.</p>
+<a href="#diagram">Resume my diagram</a>
+</div></details>
+</section>
+
+<section id="stage">
+<h2>The stage at the third tick</h2>
+<p>Three lamps in order West, East, Centre start at on, on, off. At each tick every lamp switches. You need one function of a lamp name and a natural number of ticks starting at zero. Show how to get it uniquely from a single iterator. Give the printouts after the first, second and third ticks.</p>
+<p>The railway dial runs Ivy → Oak → Ash → Ivy, one move per tick. Could a printed label at each stop supply the right state of Centre for ever? Compare the two visits to Ivy.</p>
+<p class="note">You may use iteration. For any states, given a start and a fixed step, there is exactly one sequence indexed by 0, 1, … starting there and following that step. A function assigns one output to each input. Compare functions by comparing all outputs.</p>
+<label for="stage-note">My stage</label><textarea rows="3" id="stage-note" autocomplete="off"></textarea>
+<details><summary>Stage hint 1 · Pause the clock</summary><p>What would you have to write down if the operator wanted to leave and somebody else had to run the next tick?</p></details>
+<details><summary>Stage hint 2 · Keep the names</summary><p>Use a function from lamp names to on or off as your starting state. How does one tick change its values? How could a rival answer be read as a sequence of such functions?</p></details>
+<p class="note"><a href="cues.html#programme" target="_blank" rel="noopener">Try the programme</a> to recover the starting printout from the Noon cue. Close that tab and <a href="#stage-note">resume my stage</a>.</p>
+<details class="solution"><summary>Play the cue</summary><div>
+<h3>Count with light</h3>
+<p>Run all three lamps together. A state is a function giving each lamp its setting. Use the given printout for the first state and switch each entry for the update. Iteration gives a unique sequence of states. Read the nth state at the requested lamp. Any rival gives the same sequence by collecting all its entries at each tick. Thus the whole function is forced.</p>
+<p>In West, East, Centre order we get</p>
+<p class="rule">1 · off, off, on<br>2 · on, on, off<br>3 · off, off, on</p>
+<p>At Ivy on tick zero Centre was off. At Ivy on tick three it’s on. This is precisely the working lamp that defeats the dial. Giving the clock more things to remember hasn’t helped the three stops count.</p>
+<a href="#dial">Back to my dial</a>
+</div></details>
+</section>
+<section>
+<h2>What would a change of scene preserve?</h2>
+<p>Smith’s first interlude pauses after the constructions of Part I. Its checklist for an elementary topos brings together finite limits, finite colimits, exponentials and a subobject classifier. The natural numbers object appears as a further assumption. Smith then shifts from studying constructions inside one category to studying maps between categories, called functors.</p>
+<p>Take a question into that next part. If a translation carries the start and the step to another start and step, what else would you need to check before trusting the translated counter with <em>every</em> device in its new home?</p>
+<p class="note">A question to carry forward. <a href="#arrows">Revisit the exact promise</a> or <a href="#sum">return to the tickets</a>.</p>
+</section>
+<details class="evidence"><summary>Sources and evidence · contains answers</summary><div>
+<p>Peter Smith, <i>Introducing Category Theory</i>, third edition 3.4a. These links open a new tab or a local file. Keep this page open for your notes.</p>
+<ul>
+<li><a href="../sources/S.p242-245.nno.json" target="_blank" rel="noopener">Smith 102</a> · §26.1. <a href="../atoms/cat-recursion/cat.recursion.dial.witness.yaml" target="_blank" rel="noopener">Dial witness</a> and <a href="../atoms/cat-recursion/cat.recursion.iterator.proof.yaml" target="_blank" rel="noopener">iterator proof</a>.</li>
+<li><a href="../sources/S.p246-249.rules.json" target="_blank" rel="noopener">Smith’s two rules</a> · §26.4(a–b). <a href="../atoms/cat-recursion/cat.recursion.rows.proof.yaml" target="_blank" rel="noopener">Row proof</a>, <a href="../atoms/cat-recursion/cat.recursion.addition.proof.yaml" target="_blank" rel="noopener">Addition proof</a> and <a href="../atoms/cat-recursion/cat.recursion.stage.solution.yaml" target="_blank" rel="noopener">Stage solution</a>.</li>
+<li><a href="../sources/S.p250-253.parameter.json" target="_blank" rel="noopener">Smith 128</a> · §26.4(c–d) and first interlude. <a href="../atoms/cat-recursion/cat.recursion.check.solution.yaml" target="_blank" rel="noopener">Numeral solution</a>, <a href="../atoms/cat-recursion/cat.recursion.parameter.proof.yaml" target="_blank" rel="noopener">Arrow proof</a> and <a href="../atoms/cat-recursion/cat.recursion.numbers.proof.yaml" target="_blank" rel="noopener">application</a>.</li>
+</ul>
+<p><a href="../evidence/recursion.md" target="_blank" rel="noopener">Proof guide</a> · <a href="../../lean/Arche/Lessons/Category/Recursion.lean" target="_blank" rel="noopener">Lean source</a> · <a href="../../tests/recursion.lean" target="_blank" rel="noopener">Import test</a></p>
+<p>Resume <a href="#dial">the dial</a>, <a href="#sum-note">my ticket</a>, <a href="#points">my calculation</a>, <a href="#diagram">resume my diagram</a> or <a href="#stage-note">my printout</a>.</p>
+</div></details>
+</main>
+</body>
+</html>

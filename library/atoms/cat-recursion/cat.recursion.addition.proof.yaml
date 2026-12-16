@@ -1,0 +1,37 @@
+id: cat.recursion.addition.proof
+kind: proof
+cluster: cat-recursion
+status: draft
+body: Build before comparing. Use ℕ for both sets, the identity for g and successor for h. The
+  unique row answer now has the two required equations. For fixed m compare at 0, where both
+  give m. If the outputs agree at n, apply successor to get agreement at s(n) by the ordinary
+  successor law. Induct on n.
+source:
+  path: library/sources/S.p246-249.rules.json
+  part: addition.proof
+references:
+- arche.recursion.ticket.answer
+requires:
+- atom: cat.recursion.rows.proof
+  capability: apply
+  reason: Apply existence and uniqueness once to the chosen data.
+- atom: cat.recursion.naturals
+  capability: apply
+  reason: Use the two usual sum laws and induction on the second argument.
+proves: cat.recursion.addition
+steps:
+- id: choose
+  output: Specialise rows to id and s.
+- id: zero
+  output: Compare at zero.
+  after:
+  - choose
+- id: advance
+  output: Successor preserves agreement with the ordinary sum.
+  after:
+  - zero
+lean:
+  declaration: Arche.Recursion.addition
+  path: lean/Arche/Lessons/Category/Recursion.lean
+  scope: Existence and uniqueness via rows, ordinary sum by induction, then the ticket (4, 2)
+    by two steps.

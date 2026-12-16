@@ -157,6 +157,15 @@ The ferry, quotient and survey detours open in other tabs. Close them to
 resume your notes, which last until reload. The
 [proof guide](../evidence/cues.md) includes the solutions.
 
+[Which lap are we on?](recursion.html) tests a dial with two lamps.
+[Use a ticket](recursion.html#sum) to add two numbers or start at
+[the numeral calculation](recursion.html#numerals) or
+[the diagram](recursion.html#arrows). Bring a
+[stage printout](recursion.html#stage) back to the railway.
+Keep the original tab open for your notes. All five problems work
+offline without scripts. The [proof guide](../evidence/recursion.md)
+includes answers.
+
 In [What goes on the card?](evaluation.html), give a lamp its instructions
 before the beat arrives. Try the identity family or begin with the
 rehearsal. Check a silent performance, test a code for infinitely many

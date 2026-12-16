@@ -1,0 +1,21 @@
+id: cat.recursion.addition
+kind: statement
+cluster: cat-recursion
+status: draft
+body: In Set there is exactly one add ∶ ℕ × ℕ → ℕ with add(m, 0) = m and add(m, s(n)) = s(add(m,
+  n)). Every solution agrees with the ordinary sum m + n at each pair.
+source:
+  path: library/sources/S.p246-249.rules.json
+  part: addition
+references:
+- S.p246-249.rules
+requires:
+- atom: cat.pullback.pair
+  capability: read
+  reason: Read which coordinate advances.
+- atom: cat.recursion.naturals
+  capability: read
+  reason: Compare with the usual sum on ℕ.
+- atom: cat.products.arrows
+  capability: read
+  reason: The operation is one function on pairs.

@@ -1,0 +1,39 @@
+id: cat.recursion.ticket.solution
+kind: solution
+cluster: cat-recursion
+status: draft
+body: Use the row proof with arbitrary g and h and the addition proof with g = id and h = s.
+  Starting at 4 gives 5 after one step and 6 after the second. The comparison with m + n only
+  enters after construction.
+source:
+  path: library/sources/S.p246-249.rules.json
+  part: ticket.solution
+references:
+- arche.recursion.ticket.answer
+requires:
+- atom: cat.recursion.rows.proof
+  capability: apply
+  reason: Construct the unique rule for arbitrary tickets.
+- atom: cat.recursion.addition.proof
+  capability: apply
+  reason: Specialise the rule and prove comparison.
+- atom: cat.recursion.naturals
+  capability: apply
+  reason: Evaluate the two successors.
+solves: cat.recursion.ticket
+steps:
+- id: assemble
+  output: Use the whole-row argument.
+- id: add
+  output: Choose the numerical data and compare by induction.
+  after:
+  - assemble
+- id: compute
+  output: Advance twice from 4.
+  after:
+  - add
+lean:
+  declaration: Arche.Recursion.addition
+  path: lean/Arche/Lessons/Category/Recursion.lean
+  scope: The final specialisation, comparison and two-step computation. The general part reuses
+    rows.

@@ -100,15 +100,15 @@ main { overflow-wrap: anywhere }
 <section id="rail" aria-labelledby="fourth">
 <h2 id="fourth">Return to a projection</h2>
 <p>Take a real inner product space V. Let P ∶ V → V be linear. Assume Px lies in a fixed subspace S and x − Px is orthogonal to S for every x. Take as given the sliding rule ⟨Px, y⟩ = ⟨x, Py⟩ for this orthogonal projection. The bracket is linear in its first slot.</p>
-<p>For fixed y let kᵧ(x) = ⟨x, y⟩. This functional belongs to V*, the space of linear maps to ℝ. Put P*(k) = k ∘ P. Apply the same rule to P* to get P**. Write E(x) for the functional on V* which reads k at x.</p>
-<p>Which functional of the form k<sub>z</sub> is P*(kᵧ)? Find one z. Then find what P**(E(x)) reads at kᵧ and compare with E(Px). Which part actually needs the sliding rule? Do you need to know that every functional comes from a vector?</p>
+<p>For fixed y let k<sub>y</sub>(x) = ⟨x, y⟩. This functional belongs to V*, the space of linear maps to ℝ. Put P*(k) = k ∘ P. Apply the same rule to P* to get P**. Write E(x) for the functional on V* which reads k at x.</p>
+<p>Which functional of the form k<sub>z</sub> is P*(k<sub>y</sub>)? Find one z. Then find what P**(E(x)) reads at k<sub>y</sub> and compare with E(Px). Which part actually needs the sliding rule? Do you need to know that every functional comes from a vector?</p>
 <label for="rail-note">My projection</label><textarea rows="3" id="rail-note" autocomplete="off"></textarea>
 <p class="note"><a href="rail.html#adjoint" target="_blank" rel="noopener">Try the projection exercise</a> in another tab to derive the sliding rule from the orthogonal residuals. <a href="#rail-note">Resume my projection</a></p>
 <details><summary>Rail hint 1</summary><p>To recognise the new functional, give it an arbitrary input x. Which slot needs to be free of P?</p></details>
-<details><summary>Rail hint 2</summary><p>For the last comparison replace kᵧ by an arbitrary linear functional before you start. What can you still compute?</p></details>
+<details><summary>Rail hint 2</summary><p>For the last comparison replace k<sub>y</sub> by an arbitrary linear functional before you start. What can you still compute?</p></details>
 <details class="solution"><summary>Read the projection</summary><div>
-<p><strong>Name the new ruler.</strong> For every x, P*(kᵧ)(x) = ⟨Px, y⟩ = ⟨x, Py⟩. Hence P*(kᵧ) = k<sub>Py</sub>. The last scalar equality used the sliding rule.</p>
-<p><strong>Let the visitor choose.</strong> For any k in V*, P**(E(x))(k) = E(x)(P*(k)) = k(Px) = E(Px)(k). In particular at kᵧ we hear ⟨Px, y⟩. This part takes every k as it comes. It needs neither a representing vector nor orthogonality.</p>
+<p><strong>Name the new ruler.</strong> For every x, P*(k<sub>y</sub>)(x) = ⟨Px, y⟩ = ⟨x, Py⟩. Hence P*(k<sub>y</sub>) = k<sub>Py</sub>. The last scalar equality used the sliding rule.</p>
+<p><strong>Let the visitor choose.</strong> For any k in V*, P**(E(x))(k) = E(x)(P*(k)) = k(Px) = E(Px)(k). In particular at k<sub>y</sub> we hear ⟨Px, y⟩. This part takes every k as it comes. It needs neither a representing vector nor orthogonality.</p>
 <p>Who supplied the ruler? In the first problem a workshop must turn the vector into a functional. With E the visitor arrives carrying one. Return to the workshop problem and mark where the unit first entered.</p>
 <p class="note"><a href="#reading">Revisit my reading</a> · <a href="#question">Revisit my square</a></p>
 </div></details>

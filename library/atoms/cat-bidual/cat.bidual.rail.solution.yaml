@@ -3,7 +3,7 @@ kind: solution
 cluster: cat-bidual
 status: draft
 body: Slide P across the bracket to get k_(Py). For arbitrary k, P**(E(x))(k) = E(x)(P*(k))
-  = k(Px) = E(Px)(k). At kᵧ this reads ⟨Px, y⟩. Only the first identification uses the slide.
+  = k(Px) = E(Px)(k). At k_y this reads ⟨Px, y⟩. Only the first identification uses the slide.
   No representation theorem enters.
 source:
   path: library/sources/S.p305-308.bidual.json
@@ -22,7 +22,7 @@ requires:
   reason: Apply the arbitrary-functional comparison to P.
 - atom: lin.rail.inner
   capability: apply
-  reason: Specialise the resulting reading to kᵧ.
+  reason: Specialise the resulting reading to k_y.
 solves: cat.bidual.rail
 relations:
 - relation: uses
@@ -36,7 +36,7 @@ steps:
   after:
   - name
 - id: specialise
-  output: Read at kᵧ.
+  output: Read at k_y.
   after:
   - all
 lean:

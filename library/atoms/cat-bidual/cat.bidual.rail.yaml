@@ -3,8 +3,8 @@ kind: problem
 cluster: cat-bidual
 status: draft
 body: Let P be a linear orthogonal projection in a real inner product space. Take ⟨Px, y⟩ =
-  ⟨x, Py⟩ as given. Write kᵧ(x) = ⟨x, y⟩ and E(x)(k) = k(x). Use P*(k) = k ∘ P to identify P*(kᵧ)
-  as some k_z. Compute P**(E(x))(kᵧ) and compare with E(Px). Which calculation uses the sliding
+  ⟨x, Py⟩ as given. Write k_y(x) = ⟨x, y⟩ and E(x)(k) = k(x). Use P*(k) = k ∘ P to identify P*(k_y)
+  as some k_z. Compute P**(E(x))(k_y) and compare with E(Px). Which calculation uses the sliding
   rule? Do you need to represent every functional?
 source:
   path: library/sources/S.p305-308.bidual.json
@@ -36,7 +36,7 @@ task:
     reasons:
       cat.bidual.pull: Take x through P.
       lin.rail.inner: Track the first slot.
-  - ask: Replace kᵧ by an arbitrary functional for the last comparison.
+  - ask: Replace k_y by an arbitrary functional for the last comparison.
     requires:
     - cat.bidual.evaluation
     - cat.bidual.dual

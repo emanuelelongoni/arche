@@ -73,22 +73,34 @@ We never have to fit a compact neighbourhood of x into anything.</p>
 w to the old setting u(w). A new display converts readings by v.
 Imagine your colleague has the whole log and you have just the rows.
 Can you do the rewiring independently and be sure of agreeing?</p>
-<p>Fix locally compact Hausdorff X. Each point has some compact
+<p><strong>In Set</strong> we allow all functions. Take a set Z
+of settings, a set X of positions and a set Y of readings. A chart
+F : Z × X → Y puts the setting first. A family b assigns a function
+b(z) : X → Y to each z. Match them when F(z, x) = b(z)(x).
+Can you recover the chart from its rows and the rows from their chart?</p>
+<p><strong>In Top</strong> use continuous maps and ordinary products.
+Let X be locally compact Hausdorff. Each point has some compact
 neighbourhood and distinct points have disjoint open neighbourhoods.
-Use ordinary products in Top. Put R(Y) = C(X, Y) with compact-open
-topology. Let L(Z) = X × Z. Write Top(A, B) for continuous maps
-from A to B considered as a set. Our goal is</p>
+Put R(Y) = C(X, Y), the space of continuous maps X → Y with the
+compact-open topology. Let L(Z) = X × Z.
+Write Top(A, B) for the set of continuous maps from A to B. Our goal is</p>
 <p class="formula">Top(L(Z), Y) ↔ Top(Z, R(Y)).</p>
 <p>For any spaces W, Z, Y, D, take continuous u : W → Z and v : Y → D.
 Match a log g : X × Z → Y to a family a : Z → R(Y) when
-g(x, z) = a(z)(x). Show the two trips undo each
-other. Give the actions L(u) and R(v) on arrows and check that they
-respect identities and composition. A functor acts on objects and arrows, preserving
-these two operations. Prove you can change the setting
-and display either before taking rows or afterwards. Which parts of the
-argument about sets survived the move to spaces?</p>
+g(x, z) = a(z)(x). Show the two trips undo each other. Which steps
+from the calculation on sets still work? What needs proving now?</p>
+<p>A functor acts on objects and arrows, preserving identities and
+composition. Give the actions L(u) and R(v) on arrows and check these
+laws. Prove you can change the setting and display either before
+taking rows or afterwards.</p>
 <label for="bridge">My two trips and the two orders of rewiring</label>
 <textarea id="bridge" rows="4" autocomplete="off"></textarea>
+<p class="note">Optional practice in sets. Try the
+<a href="#cards">setting-first chart</a> with lamps, where the name
+plays the part of z, the beat is x and the signal is the reading.
+Or try the <a href="#point-first">point-first logbook</a>, where
+g names the family and L names the log. Follow <em>Back to my wiring</em>
+after either task. Here g is the log and L is the product functor.</p>
 <p class="note">Use the <a href="#transpose">two continuity arguments</a>
 if needed. If you know them, carry on with the point x first and
 setting z second. The elementary facts we use include continuity of
@@ -104,14 +116,15 @@ whole rows, try the log on X × R(Y) that reads a row, then
 converts the answer. Where could you use the Tube Lemma?</p>
 </div></details>
 <details class="solution"><summary>Check the two trips and the wiring</summary><div>
-<p>Use the old calculation on sets to decide what the maps must do.
-Then prove each new use of a whole row is continuous.</p>
+<p>First compare entries. Then check which functions are continuous.</p>
 <h3>Keep the order straight</h3>
-<p>In Set a chart puts its parameter first. Put Z in the role of
-the names, X in the role of the beats and Y in the role of the
-signals. Our log puts x first. So the old chart at (z, x) is
-g(x, z). The family is a. On sets we would be free to use
-<em>all</em> functions. Here we retain continuous ones.</p>
+<p>In sets, taking the row at z and reading it at x gives back
+F(z, x). Going the other way, the recovered row agrees with b(z)
+at every x, so it is b(z). This works for each z, recovering b.</p>
+<p>The log puts the point first. Its chart is F(z, x) = g(x, z).
+The setting still picks the row. Now we need that row to be
+continuous, and we need the rows together to form a continuous
+family a. We also need a continuous log on the way back.</p>
 <p><strong>Take rows.</strong> Let T(g)(z) be the map x ↦ g(x, z).
 The <a href="#transpose">compact slice argument</a> shows that
 each row and T(g) itself are continuous for continuous g. No
@@ -301,9 +314,11 @@ give a continuous log. The topology matters even for the usual real line.</p>
 <section id="cards" aria-label="Sets">
 <h2>Set aside continuity</h2>
 <!-- include evaluation:cards -->
+<a href="#bridge">Back to my wiring from the chart</a> ·
 <a href="#point-first">Reverse the inputs in the logbook</a>
 </section>
 <!-- include evaluation:point-first -->
+<a href="#bridge">Back to my wiring from the logbook</a> ·
 <a href="#proposal">Resume my correspondence</a> ·
 <a href="#ways">Back to the two directions</a>
 <details class="evidence"><summary>Sources and evidence · contains solutions</summary><div>

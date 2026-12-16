@@ -43,9 +43,14 @@ scripts the answers open with Enter but browser Find may expose them.
   [new witness](../atoms/top-exponential/top.exponential.pointwise.witness.yaml)
   exchanges the inputs. Return to the family test or try the
   compact-open rectangle before taking the two trips.
-* **Direct** (`#together`). The challenge restates the conventions.
+* **Direct** (`#together`). The Set question pairs a setting-first
+  chart F with rows b before asking which checks carry over to Top.
+  Its two pointwise calculations use `Evaluation.chartTrip` and
+  `Evaluation.familyTrip` with Z, X and Y in the roles of A, B and C.
   A reader who can already apply both continuity results can skip
-  the earlier prose. The first hint asks for one value. The second
+  the earlier prose. Alternatively, visit the chart (`#cards`) or
+  logbook (`#point-first`), then follow *Back to my wiring* to
+  `#bridge`. The first hint asks for one value. The second
   prompts evaluation followed by conversion and taking rows. In
   [the solution](../atoms/top-exponential/x.top.exponential.assembly.solution.yaml)
   a family is called a and a log is called g. The set logbook uses

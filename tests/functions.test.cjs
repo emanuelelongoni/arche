@@ -166,3 +166,53 @@ test('all local evidence and return destinations are available from the offline 
     .filter(a => document.querySelectorAll(a.hash).length !== 1).map(a => a.hash)), [])
   await fits(p)
 })
+
+for (const scripted of [true, false]) {
+  for (const direct of [true, false]) {
+    test(`compare with Set without a rehearsal, ${direct ? 'cold' : 'from the rectangle'}, scripts ${scripted}`, async t => {
+      const p = await visit(t, direct ? '#together' : '#rectangle', scripted)
+      if (!direct) {
+        await follow(p, /put the rectangle to work/i)
+        await follow(p, /withdraw one assumption/i)
+        await follow(p, /assemble the adjunction/i)
+      }
+      assert.match(p.url(), /#together$/)
+      const passage = p.getByRole('region', {name: /changing the dial/i})
+      const task = await passage.innerText()
+      assert.match(task, /In Set.*all functions.*F : Z × X → Y.*F\(z, x\) = b\(z\)\(x\).*Which.*sets/is)
+      assert.doesNotMatch(task, /J\(T\(g\)\) = g|v\(g\(x, u\(w\)\)\)/)
+      await open(p, /^Check the two trips/)
+      const answer = await passage.innerText()
+      assert.match(answer, /F\(z, x\) = g\(x, z\).*J\(T\(g\)\) = g.*T\(J\(a\)\) = a/s)
+      assert.doesNotMatch(answer, /the old calculation|the names|the beats|the signals/)
+      await fits(p)
+    })
+  }
+}
+
+for (const scripted of [true, false]) {
+  test(`return from either Set task to the same wiring attempt, scripts ${scripted}`, async t => {
+    const p = await visit(t, '#together', scripted)
+    const passage = p.getByRole('region', {name: /changing the dial/i})
+    const notes = passage.getByRole('textbox')
+    await notes.fill('Which variable selects my row?')
+    await open(p, /^Bridge hint 1/)
+    for (const [link, hash, returnLink, task] of [
+      [/setting-first chart/i, '#cards', /back to my wiring from the chart/i, /your own rule/i],
+      [/point-first logbook/i, '#point-first', /back to my wiring from the logbook/i, /your input order/i]
+    ]) {
+      const detour = passage.getByRole('link', {name: link})
+      assert.equal(await detour.count(), 1)
+      await detour.press('Enter')
+      assert.equal(new URL(p.url()).hash, hash)
+      await p.getByRole('textbox', {name: task}).fill('Keep z fixed.')
+      await follow(p, returnLink)
+      assert.equal(new URL(p.url()).hash, '#bridge')
+      assert.ok(await notes.evaluate(e => e === document.activeElement))
+      assert.equal(await notes.inputValue(), 'Which variable selects my row?')
+      assert.match(await passage.innerText(), /What should the new row/)
+      assert.doesNotMatch(await passage.innerText(), /J\(T\(g\)\) = g/)
+      await fits(p)
+    }
+  })
+}

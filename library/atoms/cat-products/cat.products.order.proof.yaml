@@ -1,0 +1,49 @@
+id: cat.products.order.proof
+kind: proof
+cluster: cat-products
+status: draft
+body: |-
+  **Idea.** Describe P in the opposite order so that the comparison
+  for two products of the same ordered pair applies.
+
+  **Reverse.** Suppose P with p₁, p₂ is a product over X, Y and Q with
+  q₁, q₂ is a product over Y, X. Given any a : S → Y and b : S → X,
+  ask P for b, a. Reading p₂ then p₁ now gives a, b. Any rival in
+  that order would also answer b, a in the original order, so uniqueness
+  there proves uniqueness here. Thus (P, p₂, p₁) is a product over Y, X.
+
+  **Compare.** Theorem 39 now gives a unique isomorphism h : P → Q
+  respecting the two projections, so q₁ ∘ h = p₂ and q₂ ∘ h = p₁.
+  Its inverse gives the isomorphism Q → P.
+source:
+  path: library/sources/S.p120-123.order.json
+  part: reversal
+references: [S.p120-123.order]
+requires:
+- atom: cat.products.binary
+  capability: apply
+  reason: Exchange the instructions and both equations, including for a rival at any source.
+- atom: cat.products.comparison
+  capability: apply
+  reason: After the reversal both products are over Y, X. Obtain the isomorphism respecting those projections.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Take the inverse to give the direction from Q to P.
+proves: cat.products.order
+steps:
+- id: reversed
+  output: For every source exchange the request and also the rival equations.
+- id: compare
+  after: [reversed]
+  output: Apply Theorem 39 to the two products over Y, X.
+- id: direction
+  after: [compare]
+  output: Use the inverse for the displayed direction.
+relations:
+- relation: same-idea-as
+  target: grp.products.product-commutative-associative.proof-by-universal-property
+  reason: Part 1 exchanges the two requests for homomorphisms before comparing products. Here neither a group nor a relabelling of its elements is needed.
+lean:
+  declaration: Arche.ProductSwap.reverseCone
+  path: lean/Arche/Lessons/Category/ProductSwap.lean
+  scope: Product with reversed legs, compatible isomorphism from P to Q and existence of one from Q to P. PairCodes.comparison supplies the quoted uniqueness.

@@ -1,0 +1,20 @@
+id: cat.products.order
+kind: statement
+cluster: cat-products
+status: draft
+body: |-
+  Let (P, p₁, p₂) and (Q, q₁, q₂) be products over X, Y and Y, X
+  respectively in any category. Then Q is isomorphic to P.
+  More precisely, (P, p₂, p₁) is a product over Y, X and there is
+  an isomorphism h from P to Q with q₁ ∘ h = p₂ and q₂ ∘ h = p₁.
+source:
+  path: library/sources/S.p120-123.order.json
+  part: order
+references: [S.p120-123.order]
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: The original products have opposite orders and the new cone at P reverses its projections.
+- atom: cat.products.arrows
+  capability: read
+  reason: The conclusion gives reversible arrows satisfying two composition equations.

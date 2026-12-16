@@ -1,0 +1,20 @@
+id: cat.products.crossed
+kind: statement
+cluster: cat-products
+status: draft
+body: |-
+  In any category let (P, p₁, p₂) be a product of X, Y and (Q, q₁, q₂)
+  a product of Y, X. There exist f : P → Q and g : Q → P with
+  q₁ ∘ f = p₂, q₂ ∘ f = p₁, p₁ ∘ g = q₂ and p₂ ∘ g = q₁,
+  and with g ∘ f = id_P and f ∘ g = id_Q.
+source:
+  path: library/sources/S.p132-135.q02.json
+  part: crossed
+references: [S.p132-135.q02.answer]
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: The two hypotheses concern just the specified products including their projections.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the targets, composites and identity arrows in both directions.

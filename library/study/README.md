@@ -281,6 +281,14 @@ Choose the short route if you already know composition. Smith's challenge
 can be attempted separately. The [evidence guide](../evidence/pair-codes.md)
 links each proof to the source records and the pinned Lean checks.
 
+[Which wire goes where?](product-swap.html) brings that dial back with a
+borrowed desk. Attempt [Smith 47](product-swap.html#readings) and
+[48](product-swap.html#swap) before either proof. Try the
+[printer](product-swap.html#cues) or [dial](product-swap.html#dial) directly.
+All four attempts work offline without scripts. Close the other tab to
+return to your notes before reloading. The [proof guide](../evidence/product-swap.md)
+includes answers.
+
 In [Who moved the brackets?](internal-groups.html), decide whether
 the order of packing three numbers matters. Check a pair of routes,
 try the [unit question](internal-groups.html#unit) or start with

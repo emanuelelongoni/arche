@@ -183,3 +183,18 @@ of all four problems were traced separately. None requires the
 older action functor, the size proof, an iterator or a solution.
 The clock’s first hint offers a detour to the ticket. Following it
 is optional.
+
+## Prerequisite repair
+
+At `1dca9b4a`, after integrating `edeecaea`, the local arrow tests use
+[the injectivity and surjectivity definitions](../atoms/cat-cancel/cat.cancel.functions.yaml).
+The ticket, its first hint and solution, the clock task and the transport
+statement use [the bijection definition](../atoms/cat-quotients/cat.quotients.bijection.yaml).
+The earlier group terminology named bijectivity without defining it.
+The new links reach only elementary definitions along these two paths.
+
+The transport fingerprint changed because its statement record includes
+the prerequisites. The text of the claim, proof record, Lean module,
+import test and dependency pins match the check at `0a8ea296`.
+The refreshed transport entry carries that import result forward.
+There was no new Lean run for this prerequisite repair.

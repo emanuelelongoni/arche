@@ -1,0 +1,34 @@
+id: mod.cone.row
+kind: statement
+cluster: cone
+status: draft
+body: For a two-term square L → M of abelian groups let K be its cone. Inserting M and projecting
+  to L[1] gives a degreewise short exact sequence of complexes. The shifted differential has the
+  same kernel and image as the original source differential.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: row
+references:
+- A.p626-629.cone
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: read
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: mod.cone.grading
+  capability: read
+  reason: Use a single commuting square in cochain degrees 0 and 1.
+- atom: mod.cone.shift
+  capability: read
+  reason: Read the source one place to the left with its differential negated.
+- atom: mod.cone.arrows
+  capability: read
+  reason: Use the shifted-source-first order of the two coordinates.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Read the two components of a direct sum independently.
+- atom: mod.balance.exact
+  capability: read
+  reason: Read injectivity, equality of image and kernel, and surjectivity in each short row.

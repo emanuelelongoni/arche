@@ -1,0 +1,34 @@
+id: x.mod.columns.deadline
+kind: problem
+cluster: column-lift
+status: draft
+body: Take the spectral sequence of a first-quadrant double complex with the vertical filtration in IX.9.3.
+  The exercise asks you to prove Eᵣ at (i,j) has reached E∞ whenever r > j + 1. Check this request using
+  the printed direction (i,j) ↦ (i+r,j+1−r).
+source:
+  path: library/sources/A.xIX.9.9.json
+  part: deadline
+references:
+- A.p716-719.direction
+- A.xIX.9.9
+requires:
+- atom: mod.columns.double
+  capability: read
+  reason: Use p + q for degree and include the vertical sign only once.
+- atom: mod.columns.cuts
+  capability: read
+  reason: Interpret a cut on representatives and its image in cohomology.
+- atom: mod.columns.rule
+  capability: read
+  reason: Read a page differential using the connecting class and projection.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: Recognise cycles and boundaries by kernel and image.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Recognise classes in additive quotients and equality modulo a subgroup.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Interpret an isomorphism as an invertible additive map.
+scope_review: State the source request in its full generality. For the direct study route assume the page
+  rule and specialise to abelian groups to test it. The general repaired theorem stays open.

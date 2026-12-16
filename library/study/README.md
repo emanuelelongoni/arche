@@ -2,12 +2,26 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+[Can you hide a pulse?](column-lift.html) follows
+[one press](column-lift.html#pulse) through three columns.
+Enter instead with [two lamps](column-lift.html#lamps) to test a report.
+Test [IX.9.9](column-lift.html#deadline) separately. All three questions
+work offline with or without scripts. Close a detour tab
+to resume your notes. The [proof guide](../evidence/column-lift.md) contains answers.
+
 [Can a blank change the order?](interchange.html) ties
 [Exercise 6.4](interchange.html#loops) in Bradley, Bryson and Terilla
 to [two tiles](interchange.html#tiles) and [two switches on three lights](interchange.html#switches).
 Try the algebra on its own or bring it back to a loop of loops. The page
 works offline without scripts. Keep the tab open to retain your notes.
 The [proof guide](../evidence/interchange.md) contains answers.
+
+[Which mark is missing?](cone.html) follows a map between two
+circles of marks. Try [the integer square](cone.html#fold)
+or [three kinds of inverse](cone.html#undo) first. Both tasks and their
+graduated help work offline with or without scripts. Close the detour
+tab to return to your notes before reloading. The
+[proof guide](../evidence/cone.md) contains answers.
 
 [Can you issue a negative receipt?](receipts.html) follows an unsigned form.
 Try [two desks](receipts.html#desk), [a possible refusal](receipts.html#fork)
@@ -690,6 +704,14 @@ singular value decompositions, or at [the integer dial](singular.html#grid)
 to test what survives on a grid. Each question includes its own inputs.
 Keep the tab open. Reloading clears unsaved work. The
 [proof guide](../evidence/singular.md) contains answers.
+
+## Where does a polynomial vanish? · M080
+
+Try [two dots](vanishing.html#dots) before opening the
+[finite argument](vanishing.html#both), or begin with the
+[field question](vanishing.html#field). Keep this tab open while
+visiting a different field problem. Notes last until reload. The
+[proof guide](../evidence/vanishing.md) contains answers.
 
 ## Keep an attempt open while checking a proof
 

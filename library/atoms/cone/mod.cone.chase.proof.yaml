@@ -1,0 +1,64 @@
+id: mod.cone.chase.proof
+kind: proof
+cluster: cone
+status: draft
+body: Recover the two verticals by lifting. A shifted cycle x with ax = 0 lifts uniquely to x and
+  u gives (0,sx), with b(sx) = t(ax) = 0. Lift y to (y,0) to get ty. Every lift (y,z) adds bz, a
+  boundary. A change of y by ax adds t(ax) = b(sx), again a boundary. This gives exactly the induced
+  maps on kernels and on classes.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: chase.proof
+references:
+- arche.cone.cohomology
+requires:
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: mod.cone.grading
+  capability: apply
+  reason: Check both paths through the cochain square and keep the degrees increasing.
+- atom: mod.cone.shift
+  capability: apply
+  reason: Move the source left, placing the negated differential in the first component.
+- atom: mod.cone.arrows
+  capability: apply
+  reason: Form or evaluate both arrows with the shifted source first.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compute with the two components of the direct sum separately.
+- atom: mod.balance.homology
+  capability: apply
+  reason: Pass from cycles to classes by dividing out the incoming boundaries.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Use the difference test for class equality and the additive quotient map.
+- atom: mod.cone.connecting
+  capability: apply
+  reason: Apply the differential to a lift and read its class in the target row.
+- atom: mod.balance.exact
+  capability: apply
+  reason: Check exactness separately in degrees −1, 0 and 1.
+- atom: mod.cone.row.proof
+  capability: apply
+  reason: Use the injection, projection and the unchanged kernel and image after shifting.
+proves: mod.cone.chase
+lean:
+  path: lean/Arche/Lessons/Cone.lean
+  declaration: Arche.Cone.lift
+  scope: All two-term squares. base restricts to kernels, upper descends modulo the two images,
+    lift computes both connecting rules for every lift.
+steps:
+- id: low
+  output: Lift the kernel element to itself and use the square.
+- id: high
+  output: Lift with second coordinate zero.
+  after:
+  - low
+- id: choices
+  output: Check arbitrary second coordinate and representative by the image test.
+  after:
+  - high

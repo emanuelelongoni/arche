@@ -1,0 +1,41 @@
+id: mod.cone.strict.witness
+kind: witness
+cluster: cone
+status: draft
+body: Take the zero endomorphism of ℤ → ℤ with identity differential. Both paths vanish. No reverse
+  map can recover 1 from zero. Use zero as reverse square and the identity as h for each composite.
+  Then ha and ah are identities, correcting both zero composites. This is a homotopy equivalence
+  and hence a quasi-isomorphism.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: strict.witness
+references:
+- arche.cone.answers
+requires:
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: mod.cone.grading
+  capability: apply
+  reason: Check both paths through the cochain square and keep the degrees increasing.
+- atom: mod.cone.inverse
+  capability: apply
+  reason: Test both composites and the two homotopy equations in degrees 0 and 1.
+- atom: mod.cone.quasi
+  capability: apply
+  reason: Test whether the induced maps on the kernel and on classes are bijective.
+- atom: mod.balance.homology
+  capability: apply
+  reason: Pass from cycles to classes by dividing out the incoming boundaries.
+- atom: mod.cone.implications.proof
+  capability: apply
+  reason: Pass down the implication chain or use its contrapositive.
+refutes: mod.cone.strict
+lean:
+  path: lean/Arche/Lessons/Cone.lean
+  declaration: Arche.Cone.erase
+  scope: The zero endomorphism of the two-term identity row fails Strict and satisfies UpTo and
+    Quasi.

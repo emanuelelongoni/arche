@@ -1,0 +1,26 @@
+id: mod.columns.cuts
+kind: definition
+cluster: column-lift
+status: draft
+body: FᵖT keeps columns ≥ p. FᵖHⁿ(T) comprises classes with a cycle representative in FᵖT. A graded layer
+  in position p is the p-th subgroup modulo the next subgroup. Use the same convention before taking cohomology.
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: cuts
+references:
+- A.p712-715.column-lift
+- A.p712-715.image
+- A.p712-715.goal
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Take differences and add independent contributions in either order.
+- atom: mod.columns.double
+  capability: read
+  reason: Use p + q for degree and include the vertical sign only once.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: Recognise cycles and boundaries by kernel and image.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Recognise classes in additive quotients and equality modulo a subgroup.

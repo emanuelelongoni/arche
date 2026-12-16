@@ -1,0 +1,37 @@
+id: mod.columns.pulse-hint2
+kind: explanation
+cluster: column-lift
+status: draft
+body: Subtract the entire output of a dial setting agreeing with the switch output at the first needle.
+  Where does the result lie? For the independent check look for a weighted sum invariant under either
+  control.
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: pulse-hint2
+references:
+- arche.columns.pulse
+requires:
+- atom: x.mod.columns.pulse
+  capability: read
+  reason: Keep the lift and the independent total calculation as separate goals.
+- atom: mod.columns.controls
+  capability: read
+  reason: Locate each input, output and signed arrow in the four-position diagram.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute the indicated sums and test zero in each modulus.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add the two coordinates separately and test equality coordinate by coordinate.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Test equality of classes by a difference in the indicated subgroup.
+- atom: mod.columns.cuts
+  capability: read
+  reason: Interpret a cut on representatives and its image in cohomology.
+- atom: mod.columns.rule
+  capability: read
+  reason: Read a page differential using the connecting class and projection.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows preserve sums, including across a change of modulus.

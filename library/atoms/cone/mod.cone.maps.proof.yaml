@@ -1,0 +1,53 @@
+id: mod.cone.maps.proof
+kind: proof
+cluster: cone
+status: draft
+body: Go across then down. For every integer x, doubling 3x gives 6x, also the result down then
+  across. Substitute in the two cone arrows. The sign makes the two paths cancel, so v ∘ u = 0.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: maps.proof
+references:
+- arche.cone.differential
+requires:
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: mod.cone.grading
+  capability: apply
+  reason: Check both paths through the cochain square and keep the degrees increasing.
+- atom: mod.cone.shift
+  capability: apply
+  reason: Move the source left, placing the negated differential in the first component.
+- atom: mod.cone.arrows
+  capability: apply
+  reason: Form or evaluate both arrows with the shifted source first.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compute with the two components of the direct sum separately.
+- atom: mod.cone.square
+  capability: apply
+  reason: Insert the integer maps in their stated positions, with doubling on the right.
+- atom: mod.cone.cancel.proof
+  capability: apply
+  reason: Cancel the two paths of this commuting square.
+proves: mod.cone.maps
+lean:
+  path: lean/Arche/Lessons/Cone.lean
+  declaration: Arche.Cone.fold
+  scope: The structure bridge checks commutativity and fold gives both arrow formulae on all inputs
+    and the zero composite.
+steps:
+- id: commute
+  output: Check 2(3x) = 6x.
+- id: insert
+  output: Form the two linear maps.
+  after:
+  - commute
+- id: cancel
+  output: Apply the square calculation.
+  after:
+  - insert

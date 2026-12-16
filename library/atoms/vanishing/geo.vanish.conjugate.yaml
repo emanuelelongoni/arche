@@ -1,0 +1,18 @@
+id: geo.vanish.conjugate
+kind: definition
+cluster: vanishing
+status: draft
+body: Algebraic elements in a common extension are conjugate over K when their minimal polynomials
+  over K coincide.
+source:
+  path: library/sources/F.p021-024.conjugates.json
+  part: conjugate
+references:
+- F.p021-024.conjugates
+requires:
+- atom: fld.choices.generator
+  capability: read
+  reason: Use monic polynomials of least degree vanishing at the chosen algebraic input.
+- atom: fld.tower.extension
+  capability: read
+  reason: Specify the same base field inside the extension for each element.

@@ -1,0 +1,35 @@
+id: x.mod.columns.lamps
+kind: problem
+cluster: column-lift
+status: draft
+body: Compare the additive groups C₄ and C₂ × C₂ with respective hidden moves {0,2} and {(x,0)}. Give
+  each the filtration G ⊇ K ⊇ 0 with K its hidden moves. Compute K and G/K, including labelling maps.
+  Could both produce two pieces C₂? Are they isomorphic? Give a distinguishing experiment. What extra
+  information should one inspect given only these two layers in one degree?
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: lamps
+references:
+- arche.columns.lamps
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Take differences and add independent contributions in either order.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Read Cₙ as the additive residues modulo n, with the indicated modulus in each place.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Read paired coordinates with independent addition.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows preserve sums, including across a change of modulus.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Recognise classes in additive quotients and equality modulo a subgroup.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Interpret an isomorphism as an invertible additive map.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: Interpret the task of labelling hidden moves and testing the visible kernel.

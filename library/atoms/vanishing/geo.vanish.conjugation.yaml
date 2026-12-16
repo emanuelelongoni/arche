@@ -1,0 +1,28 @@
+id: geo.vanish.conjugation
+kind: explanation
+cluster: vanishing
+status: draft
+body: Use complex conjugation a + bi ↦ a − bi, with a,b real, as an invertible field map of ℂ fixing
+  ℝ pointwise. Such maps belong to the Galois group of ℂ over ℝ.
+source:
+  path: library/sources/F.p021-024.conjugates.json
+  part: conjugation
+references:
+- arche.vanish.exchange
+requires:
+- atom: lin.turn.fields
+  capability: read
+  reason: Read the real and imaginary parts of a complex number and the standard inclusion.
+- atom: fld.choices.embedding
+  capability: read
+  reason: Require an invertible field map that fixes every real scalar.
+annotations:
+  quoted:
+  - Complex.conjAe as an ℝ-algebra automorphism, Complex.conj_I.
+relations:
+- relation: illuminates
+  target: x.fld.fixing.base
+  reason: Ask how the permitted automorphisms change when i must be fixed.
+- relation: illuminates
+  target: fld.cube.action
+  reason: Compare a permutation of three roots for a different polynomial and a different base.

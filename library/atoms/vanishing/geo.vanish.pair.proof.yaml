@@ -1,0 +1,54 @@
+id: geo.vanish.pair.proof
+kind: proof
+cluster: vanishing
+status: draft
+body: Use the second test after extracting a factor. Expansion gives P = (X − i)(X + i), so every
+  multiple vanishes at both points. If f vanishes there, write f = (X − i)h. Evaluation at −i gives
+  (−2i)h(−i) = 0. Cancel the nonzero scalar and extract X + i from h. Hence P divides f.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: pair.proof
+references:
+- arche.vanish.dots.answer
+requires:
+- atom: geo.vanish.dictionary
+  capability: read
+  reason: Keep the domains of I and V distinct, with all coordinates in the indicated field.
+- atom: geo.vanish.principal
+  capability: apply
+  reason: Convert membership to a multiple and test the generator itself.
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Extract the linear factor at a root, twice if the second root survives division.
+- atom: geo.vanish.substitution
+  capability: apply
+  reason: Evaluate sums, products and powers pointwise, fixing coefficients.
+- atom: lin.turn.fields
+  capability: apply
+  reason: Use i² = −1, distinguish i and −i and cancel nonzero factors over ℂ.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret divisibility by a polynomial through a product.
+proves: geo.vanish.pair
+steps:
+- id: splitInk
+  output: The product is X² + 1.
+  after: []
+- id: roots
+  output: Both roots kill every multiple.
+  after:
+  - splitInk
+- id: removeFirst
+  output: Extract a factor and evaluate at the other point.
+  after: []
+- id: twoDots
+  output: Collect both factors and prove the ideal equality.
+  after:
+  - removeFirst
+  - roots
+lean:
+  path: lean/Arche/Lessons/Vanishing.lean
+  declaration: Arche.Vanishing.twoDots
+  scope: splitInk and roots give the factorisation and both roots. removeFirst takes the first factor,
+    tests the quotient at the second point and cancels −2i. twoDots uses the second factor theorem
+    and checks the converse.

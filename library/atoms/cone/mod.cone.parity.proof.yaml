@@ -1,0 +1,78 @@
+id: mod.cone.parity.proof
+kind: proof
+cluster: cone
+status: draft
+body: Eliminate one coordinate at a time. The second component of u(x) gives x, so its kernel is
+  zero. In the middle 2y + 6z = 0 implies y = −3z. Thus every cycle is u(z), so the middle quotient
+  vanishes. At the end v(y,z) = 2(y+3z) and v(k,0) = 2k give exactly the even integers. Additive
+  reduction kills precisely this image, so is injective on the quotient and hits every residue by
+  lifting. One is odd, so [1] survives.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: parity.proof
+references:
+- arche.cone.cohomology
+requires:
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: mod.cone.grading
+  capability: apply
+  reason: Check both paths through the cochain square and keep the degrees increasing.
+- atom: mod.cone.shift
+  capability: apply
+  reason: Move the source left, placing the negated differential in the first component.
+- atom: mod.cone.arrows
+  capability: apply
+  reason: Form or evaluate both arrows with the shifted source first.
+- atom: mod.cone.square
+  capability: apply
+  reason: Insert the integer maps in their stated positions, with doubling on the right.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compute with the two components of the direct sum separately.
+- atom: mod.balance.homology
+  capability: apply
+  reason: Pass from cycles to classes by dividing out the incoming boundaries.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Use the difference test for class equality and the additive quotient map.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Choose integer representatives and test equality by divisibility at the stated modulus.
+- atom: mod.cone.maps.proof
+  capability: apply
+  reason: Use both signed cone arrows and their zero composite.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: A zero kernel gives injectivity of the induced additive map.
+- atom: mod.balance.test
+  capability: apply
+  reason: Use the zero composite for the inclusion of images in cycles.
+- atom: mod.balance.vanishing
+  capability: apply
+  reason: Conclude vanishing from equality of image and kernel in the middle.
+proves: mod.cone.parity
+lean:
+  path: lean/Arche/Lessons/Cone.lean
+  declaration: Arche.Cone.parity
+  scope: Actual kernel, middle subquotient and last quotient of the displayed maps. Linear isomorphism
+    by reduction, all even outputs and the class of one.
+steps:
+- id: first
+  output: Use the second component.
+- id: middle
+  output: Recover the incoming integer z from a cycle.
+  after:
+  - first
+- id: last
+  output: Factor out two and hit 2k by (k,0).
+  after:
+  - middle
+- id: label
+  output: Descend reduction, check injectivity and lift each residue.
+  after:
+  - last

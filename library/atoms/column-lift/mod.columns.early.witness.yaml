@@ -1,0 +1,78 @@
+id: mod.columns.early.witness
+kind: witness
+cluster: column-lift
+status: draft
+body: An outgoing arrow would end below row zero, yet the source of an incoming one is (i−r,j+r−1). In
+  the four controls put i = 2, j = 0 and r = 2. Although 2 > 1, the switch at (0,1) hits 2 in C₄ under
+  d₂, leaving only parity on E₃. All later incoming columns are negative, so each page has this same quotient.
+  Doubling a unit distinguishes C₄ from that quotient, where all doubles vanish.
+source:
+  path: library/sources/A.xIX.9.9.json
+  part: early.witness
+references:
+- arche.columns.late
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Take differences and add independent contributions in either order.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute the indicated sums and test zero in each modulus.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add the two coordinates separately and test equality coordinate by coordinate.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows preserve sums, including across a change of modulus.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Calculate the precise zero fibre and the attained outputs.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Test equality of classes by a difference in the indicated subgroup.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Interpret an isomorphism as an invertible additive map.
+- atom: mod.columns.double
+  capability: read
+  reason: Use p + q for degree and include the vertical sign only once.
+- atom: mod.columns.cuts
+  capability: apply
+  reason: Keep all coordinates on or beyond the cut before passing to cohomology.
+- atom: mod.columns.rule
+  capability: apply
+  reason: Take the connecting class in the next cut, lift as many times as required and project.
+- atom: mod.columns.controls
+  capability: read
+  reason: Locate each input, output and signed arrow in the four-position diagram.
+- atom: mod.columns.wire.proof
+  capability: apply
+  reason: Apply the signed total differential and the restriction to column 1 onwards.
+- atom: mod.columns.pages.proof
+  capability: apply
+  reason: Use the surviving parity labels and the injection x ↦ 2x.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: An additive isomorphism taking a double to zero must send zero to zero.
+refutes: mod.columns.early
+object: mod.columns.controls
+steps:
+- id: outgoing
+  output: Check the missing target and solve for the incoming source.
+- id: pages
+  output: The switch reaches the bottom row despite the strict inequality.
+  after:
+  - outgoing
+- id: unchanged
+  output: At every later page the new denominator pulls back to the old one.
+  after:
+  - pages
+- id: noDial
+  output: Rule out an isomorphism by doubling.
+  after:
+  - unchanged
+lean:
+  path: lean/Arche/Lessons/ColumnLift.lean
+  declaration: Arche.ColumnLift.early
+  scope: Outgoing inequality, the incoming step at (2,0), nonzero d₂, every later parity quotient and
+    nonisomorphism. The corrected general stability theorem is open.

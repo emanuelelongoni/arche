@@ -1,0 +1,31 @@
+id: geo.vanish.minimal
+kind: statement
+cluster: vanishing
+status: draft
+body: Let a be algebraic over a field K. If a monic irreducible polynomial over K vanishes at a,
+  it is the minimal polynomial of a over K.
+source:
+  path: library/sources/F.p021-024.conjugates.json
+  part: minimal
+references:
+- F.p021-024.irreducible
+requires:
+- atom: fld.choices.generator
+  capability: read
+  reason: Use monic polynomials of least degree vanishing at the chosen algebraic input.
+- atom: ring.content.criteria
+  capability: read
+  reason: Use irreducibility in a domain, excluding units.
+- atom: ring.reduction.root
+  capability: read
+  reason: Evaluate at a specified point and recognise vanishing.
+- atom: ring.content.maps
+  capability: read
+  reason: Interpret evaluation in the extension by transporting the coefficients first.
+annotations:
+  quoted:
+  - minpoly.eq_of_irreducible_of_monic.
+relations:
+- relation: illuminates
+  target: fld.tower.polynomial
+  reason: The tower reading uses divisibility over ℚ from another part of the same theorem.

@@ -1,0 +1,23 @@
+id: mod.columns.lamps-hint1
+kind: explanation
+cluster: column-lift
+status: draft
+body: When should two moves have the same visible label? Test whether they differ by a hidden move.
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: lamps-hint1
+references:
+- arche.columns.lamps
+requires:
+- atom: x.mod.columns.lamps
+  capability: read
+  reason: Use the specified hidden moves K.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute the indicated sums and test zero in each modulus.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add the two coordinates separately and test equality coordinate by coordinate.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Test equality of classes by a difference in the indicated subgroup.

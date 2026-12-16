@@ -93,3 +93,19 @@ def test_the_finite_field_application_and_the_introductory_derivation_can_be_ski
     assert derivation["lin.pivot.linear"] == derivation["lin.pivot.alternating"] == "apply"
     assert needs("lin.pivot.exchange.proof")["lin.pivot.rows"] == "apply"
     assert needs("lin.pivot.two.proof")["lin.pivot.char"] == "apply"
+
+
+def test_ten_public_imports_remain_separate_from_writer_and_release_judgements():
+    for passage, expected in (
+        ("L.p377-380", {"free": "freeColumn", "unique": "uniqueForm"}),
+        ("L.p389-392", {"scale": "scale", "exchange": "exchange", "adjust": "adjust",
+                       "two": "charTwo", "clear": "clearDown", "fall": "lastPivot"}),
+        ("L.p409-412", {"blocked": "noLU", "compare": "contrast"}),
+    ):
+        report = read("work.py", "coverage", "--edition", "L", "--passage", passage)
+        for part, declaration in expected.items():
+            entry = report["formal"]["checks"][f"lin.pivot.{part}.proof"]
+            assert entry["status"] == "scope-limited"
+            assert entry["test"] == "tests/pivots.lean"
+            assert entry["declaration"] == "Arche.Pivots." + declaration
+        assert report["release"]["completed"] == 0

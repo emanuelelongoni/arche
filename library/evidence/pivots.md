@@ -178,3 +178,24 @@ Public use requires no PDF. The writer used an isolated copy of the
 pinned Lake cache. No finite replay or learner assessment is claimed.
 Independent mathematical, source and teaching review and owner
 acceptance remain open.
+
+## Writer checks
+
+The pinned Lean 4.37.0-rc1 build of Arche and both TauCeti targets
+passed on the merged revision `af9e241d` including `013ea0f9`.
+The public test passed. All fifteen axiom reports listed only
+`propext`, `Classical.choice` and `Quot.sound`.
+The four coverage records index the ten proof atoms for
+[reduced forms](../../commission/coverage/L.p377-380.unique.json),
+[row operations](../../commission/coverage/L.p389-392.moves.json),
+[the first-column obstruction](../../commission/coverage/L.x12.5.json)
+and [the comparison](../../commission/coverage/L.x12.6.json).
+The public import also exercises the six solutions and the witness.
+
+The catalogue reported 59 drafts, ten exact proof targets and
+59 explicit prerequisite lists for pivots. Frozen graph and anchor
+checks passed. Nine offline Chromium tests passed at 320 pixels,
+including direct entry to every question and keyboard visits to
+evidence with scripts on and off. Six focused Python tests passed,
+including the current scope of all ten import fingerprints.
+The full Python suite is reserved for integration.

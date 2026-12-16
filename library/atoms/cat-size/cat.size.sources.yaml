@@ -1,0 +1,20 @@
+id: cat.size.sources
+kind: statement
+cluster: cat-size
+status: draft
+body: |-
+  Take a category with object type at V and individual arrow
+  types at U. Suppose no map from any type at U onto its
+  object type exists. Neither the objects nor the total arrow
+  triples are small.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: sources
+references: [arche.size.index.answer]
+requires:
+- atom: cat.size.small
+  capability: read
+  reason: A small copy would index the proposed list.
+- atom: cat.size.ends
+  capability: read
+  reason: A total arrow records its source.

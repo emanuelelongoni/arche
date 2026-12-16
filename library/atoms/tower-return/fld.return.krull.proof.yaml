@@ -1,0 +1,31 @@
+id: fld.return.krull.proof
+kind: proof
+cluster: tower-return
+status: draft
+body: To prove equality, test membership of an automorphism σ. In the closure, choose a stage
+  containing x in f(H), then a member of H agreeing with σ there. This gives σ(x) = x. Conversely
+  a member of g(f(H)) has an imitator in H for each stage by the finite restriction argument,
+  which gives membership in the closure.
+source:
+  path: library/study/tower-return.html
+references: []
+proves: fld.return.krull
+requires:
+- atom: fld.return.fixing
+  capability: read
+  reason: Interpret f and g as the fixed field and the pointwise fixing subgroup.
+- atom: fld.return.stage
+  capability: apply
+  reason: Replace closure by agreement on each stage in both directions.
+- atom: fld.return.match
+  capability: apply
+  reason: Obtain a single member of H agreeing throughout the given field.
+steps:
+- id: point
+  output: Each stage imitator fixes every common fixed point in that stage.
+- id: match
+  output: Every double fixer has an imitator at each stage.
+lean:
+  path: lean/Arche/Lessons/TowerReturn.lean
+  declaration: Arche.TowerReturn.identify
+  scope: Equality as sets for arbitrary subgroups. No closedness of H assumed.

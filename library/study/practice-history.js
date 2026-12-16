@@ -8,6 +8,7 @@ function practiceHistory(forms, task, describeTask, aids = {}) {
     return [...select.options].find(option => option.value === value)?.label
   }
   let lampSeen = false
+  const { detour = 'cosets', detourLabel = 'coset detour' } = document.querySelector('main').dataset
   let detourSeen = false
   const lamp = byId('lamp')
   if (lamp) {
@@ -15,7 +16,7 @@ function practiceHistory(forms, task, describeTask, aids = {}) {
       if (lamp.open) lampSeen = true
     }).observe(lamp, { attributeFilter: ['open'] })
   }
-  byId('cosets')?.addEventListener('focus', () => { detourSeen = true })
+  byId(detour)?.addEventListener('focus', () => { detourSeen = true })
   function valid(record) {
     const data = record.reflection
     return !Object.hasOwn(record, 'reflection') ||
@@ -37,7 +38,7 @@ function practiceHistory(forms, task, describeTask, aids = {}) {
   function restore(record) {
     close()
     lampSeen = record?.reflection?.lamp ?? record?.open.includes('lamp') ?? false
-    detourSeen = record?.reflection?.detour ?? record?.stop === 'cosets'
+    detourSeen = record?.reflection?.detour ?? record?.stop === detour
     for (const field of reflection) field.value = record?.reflection?.[field.id] ?? ''
   }
   // Qualify a visit using only prior saves, never the reader’s answer check.
@@ -72,7 +73,7 @@ function practiceHistory(forms, task, describeTask, aids = {}) {
     const { record, form, revision } = visit
     const help = record.seen.map(id => labels[id])
     if (record.open.includes('lamp') || record.reflection?.lamp) help.push('lamp')
-    if (record.stop === 'cosets' || record.reflection?.detour) help.push('coset detour')
+    if (record.stop === detour || record.reflection?.detour) help.push(detourLabel)
     const details = record.reflection?.exposure ? ['Exposure only']
       : reflection.map(field => choice(field, record.reflection?.[field.id] ?? ''))
     if (record.reflection?.rules !== form.tools) details.push('Earlier tool rules unconfirmed')

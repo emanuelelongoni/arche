@@ -1,0 +1,20 @@
+id: cat.size.return
+kind: problem
+cluster: cat-size
+status: draft
+body: |-
+  With a small box of arrows for each pair of dots, which
+  further size information would let you collect the triples
+  in a small type? Compare T and ℤ, their wrapped copies
+  and Grp(U).
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: return
+references: [arche.size.return]
+requires:
+- atom: cat.size.small
+  capability: read
+  reason: Distinguish small copies from the levels of the written types.
+- atom: cat.size.ends
+  capability: read
+  reason: The first two entries of a triple must be chosen first.

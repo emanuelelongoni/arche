@@ -1,0 +1,40 @@
+id: cat.size.return.solution
+kind: solution
+cluster: cat-size
+status: draft
+body: |-
+  Give a type of labels at U and choose a small copy for
+  each box. Form pairs of labels and use the copy of the
+  box at that pair. The resulting small triples correspond
+  by the chosen bijections with the original triples.
+  The two labels suffice for T and ℤ and the lifted boxes
+  have the original copies. There is no such small index
+  for all groups by the integer function argument.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: return.solution
+references: [arche.size.return.answer]
+solves: cat.size.return
+requires:
+- atom: cat.size.small
+  capability: apply
+  reason: Form a dependent sum twice with a small index and small fibres.
+- atom: cat.size.lift
+  capability: apply
+  reason: The wrapped boxes admit the old boxes as small copies.
+- atom: cat.size.groups
+  capability: apply
+  reason: All groups together defeat every proposed small list.
+steps:
+- id: choose
+  output: Choose a small copy per box.
+- id: collect
+  after: [choose]
+  output: Each pair of labels indexes a small fibre.
+- id: contrast
+  after: [collect]
+  output: The two labels work before and after the lift but no small list covers all groups.
+lean:
+  declaration: Arche.GroupSize.collect
+  path: lean/Arche/Lessons/Category/GroupSize.lean
+  scope: A Type 0 index with Type 1 boxes admitting small copies. The applications use liftTriples and groupSizes.

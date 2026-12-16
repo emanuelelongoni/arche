@@ -4,6 +4,7 @@ import Arche.Lessons.Actions.OrbitTrace
 import Arche.Lessons.Actions.TwoPointAction
 import Arche.Lessons.Category.CofinalStages
 import Arche.Lessons.Category.Evaluation
+import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.PairCodes
 import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Cosets.CentreAndCentralisers
@@ -75,6 +76,7 @@ import Arche.Lessons.Products.SemidirectProducts
 import Arche.Lessons.OrderTransport
 import Arche.Lessons.FiniteTowers
 import Arche.Lessons.Frobenius
+import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment

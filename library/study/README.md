@@ -20,6 +20,13 @@ Visit the inverse images reminder in another tab, close it and resume.
 The [replay guide](../evidence/round-trips.md) locates Smith’s argument
 and each new example. No script is needed to read the lesson.
 
+In [How large is the category of groups?](size.html), try drawing
+all arrows on two dots. Lift the groups, propose an index and check
+what happens if a category tries to include itself. The detour to
+group arrows opens a new tab. Close it and resume your objection.
+The [replay guide](../evidence/size.md) separates Smith’s conventions
+from the two levels in the formal example.
+
 In [Can one dial replace two switches?](pair-codes.html), try a lighting cue,
 change a wire, then translate a script using the two projection equations.
 Choose the short route if you already know composition. Smith's challenge
@@ -240,6 +247,21 @@ Discard applies to that wording only. The optional private JSON download
 includes writing and help from all three questions. Keep this file private.
 The public question download remains separate.
 
+## Return to a finite field · M093
+
+Open [Which field did you see?](tower-return.html) offline. Try the tripled
+readings and keep an idea about the field of degree three. Ask for one hint,
+visit the neighbourhood question, and choose **Save attempt at this detour**.
+Reload, resume explicitly, and return to your writing. When ready, compare
+the two kinds of closure and open the proof links.
+
+Try [a different family](tower-return.html?practice=mixed). Save it separately.
+Return to doubling and resume your earlier revision. Use the private save,
+comparison, export and discard controls described for M007 and M010.
+The two histories are separate and do not read attempts from other lessons.
+With scripts disabled both questions and solutions remain readable. The
+[proof guide](../evidence/tower-return.md) includes spoilers.
+
 ## Take the same question through three books · M095
 
 Open [Can we change the labels?](order-return.html) offline. Compare the
@@ -292,6 +314,7 @@ lake build
 lake env lean ../tests/orbit_stabiliser.lean
 lake env lean ../tests/orbit_transfer.lean
 lake env lean ../tests/order_return.lean
+lake env lean ../tests/tower_return.lean
 lake env lean ../tests/conjugators.lean
 lake env lean ../tests/orbit_counting.lean
 lake env lean ../tests/two_point_action.lean

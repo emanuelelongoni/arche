@@ -1,0 +1,34 @@
+id: cat.size.pool.proof
+kind: proof
+cluster: cat-size
+status: draft
+body: |-
+  **Tag one carrier.** If e is a bijection from X → ℤ
+  to Cᵢ, follow it by x ↦ (i, x). Equality at a fixed tag
+  forces equality of entries, and injectivity of e then
+  forces equality of functions.
+
+  **Use the missing address.** This injects X → ℤ into X,
+  contradicting the changed-value argument.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: pool.proof
+references: [arche.size.index.answer]
+proves: cat.size.pool
+requires:
+- atom: cat.size.small
+  capability: apply
+  reason: Form X and use injectivity of adding a fixed tag.
+- atom: cat.size.diagonal
+  capability: apply
+  reason: The composite is exactly a forbidden address assignment.
+steps:
+- id: tag
+  output: Compose a proposed match with the fixed-tag injection.
+- id: exclude
+  after: [tag]
+  output: The diagonal argument contradicts injectivity.
+lean:
+  declaration: Arche.GroupSize.escapes
+  path: lean/Arche/Lessons/Category/GroupSize.lean
+  scope: For every small family of small types, exclude each candidate bijection by tagging.

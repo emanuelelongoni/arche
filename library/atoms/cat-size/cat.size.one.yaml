@@ -1,0 +1,18 @@
+id: cat.size.one
+kind: refuted-claim
+cluster: cat-size
+status: draft
+body: |-
+  For each pair of objects in the full selection T, ℤ, at most
+  one homomorphism has those endpoints.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: one
+references: [arche.size.dots.answer]
+requires:
+- atom: cat.size.ends
+  capability: read
+  reason: Quantify separately over each box of arrows.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Only maps respecting the operation qualify.

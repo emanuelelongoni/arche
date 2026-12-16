@@ -1,0 +1,14 @@
+id: cat.bidual.evaluation
+kind: definition
+cluster: cat-bidual
+status: draft
+body: For each v in V set E_V(v)(j) = j(v) for j in V*. The subscript on E names V.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: evaluation
+references:
+- S.p305-308.twice
+requires:
+- atom: cat.bidual.dual
+  capability: read
+  reason: Give E_V(v) a functional as its input.

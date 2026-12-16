@@ -1,0 +1,21 @@
+id: cat.bidual.forward
+kind: statement
+cluster: cat-bidual
+status: draft
+body: With only linear isomorphisms as input arrows, V ↦ V*, f ↦ (f⁻¹)* is a covariant functor
+  to vector spaces over the same field.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: forward
+references:
+- arche.bidual.single.answer
+requires:
+- atom: cat.bidual.pull
+  capability: read
+  reason: Read the dual of the inverse.
+- atom: cat.products.arrows
+  capability: read
+  reason: Restrict the allowed arrows.
+- atom: cat.forget.functor
+  capability: read
+  reason: Understand the covariant laws.

@@ -1,0 +1,61 @@
+{
+  "id": "cat.bidual",
+  "scope": "Algebraic duals, evaluation, comparison with a chosen basis, a finite-dimensional autoequivalence and the projection return. No claim about continuous duals or classification of natural transformations.",
+  "anchors": [
+    {
+      "id": "cat.bidual.finite",
+      "gist": "Finite dual basis theorem, taken as given. If B = (bᵢ) is a finite basis of V over K, then its coordinate functionals (bᵢ*) form a basis B* of V*. Finite dimensionality supplies a finite basis."
+    },
+    {
+      "id": "cat.bidual.matching",
+      "gist": "For any finite basis B = (bᵢ) of V over K, sending each bᵢ to bᵢ* and extending linearly gives an isomorphism J_B ∶ V → V*."
+    },
+    {
+      "id": "cat.bidual.variance",
+      "gist": "Taking algebraic duals over a field K sends f ∶ V → W to f* ∶ W* → V*. This is contravariant. Applying it twice defines a covariant functor D with D(f) = f**."
+    },
+    {
+      "id": "cat.bidual.linear",
+      "gist": "Evaluation is a linear map E_V ∶ V → V** over K in every dimension."
+    },
+    {
+      "id": "cat.bidual.square",
+      "gist": "For every linear f ∶ V → W over K, E_W ∘ f = f** ∘ E_V as maps V → W**. There is no dimension restriction."
+    },
+    {
+      "id": "cat.bidual.invertible",
+      "gist": "When V is finite-dimensional, E_V is a linear isomorphism V → V**. For every finite basis B it equals J_(B*) ∘ J_B."
+    },
+    {
+      "id": "cat.bidual.natural",
+      "gist": "For finite-dimensional K-spaces, E ∶ I ≅ D is a natural isomorphism. Its component inverses form the inverse arrow of [C,C], with C the category of those spaces."
+    },
+    {
+      "id": "cat.bidual.journey",
+      "gist": "The identity outward and the double dual returning give an equivalence of the category of finite-dimensional K-spaces with itself. Use evaluation as unit and its inverse as counit."
+    },
+    {
+      "id": "cat.bidual.split",
+      "gist": "Let φ_V and φ_W be linear isomorphisms from V and W to their respective duals. For linear f ∶ V → W, if f* ∘ φ_W ∘ f = φ_V then f has a linear left inverse."
+    },
+    {
+      "id": "cat.bidual.forward",
+      "gist": "With only linear isomorphisms as input arrows, V ↦ V*, f ↦ (f⁻¹)* is a covariant functor to vector spaces over the same field."
+    },
+    {
+      "id": "cat.bidual.slide",
+      "gist": "For a real inner product space V put kᵧ(x) = ⟨x, y⟩. If a linear P ∶ V → V satisfies ⟨Px, y⟩ = ⟨x, Py⟩ for all x,y then P*(kᵧ) = k_(Py)."
+    }
+  ],
+  "inventory": {
+    "definition": 10,
+    "statement": 11,
+    "proof": 10,
+    "refuted-claim": 3,
+    "witness": 3,
+    "problem": 4,
+    "solution": 4,
+    "explanation": 1
+  },
+  "blueprint": "library/evidence/bidual.md"
+}

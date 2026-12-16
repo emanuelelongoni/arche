@@ -1,0 +1,33 @@
+id: cat.bidual.split.proof
+kind: proof
+cluster: cat-bidual
+status: draft
+body: Undo the right side. Composing with φ_V⁻¹ on the left gives (φ_V⁻¹ ∘ f* ∘ φ_W) ∘ f = id_V.
+  The parenthesised linear map is the desired return.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: split.proof
+references:
+- S.p305-308.forced
+requires:
+- atom: cat.bidual.pull
+  capability: apply
+  reason: Type f* between the duals.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Associate and remove the inverse pair.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Keep the return map linear by composition.
+proves: cat.bidual.split
+steps:
+- id: undo
+  output: Compose with the inverse of the V-component.
+- id: group
+  output: Associate the first three factors.
+  after:
+  - undo
+lean:
+  declaration: Arche.Bidual.forced
+  path: lean/Arche/Lessons/Category/Bidual.lean
+  scope: Exhibits the left inverse in the stated order with both component isomorphisms supplied.

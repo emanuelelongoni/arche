@@ -1,0 +1,41 @@
+id: cat.bidual.linear.proof
+kind: proof
+cluster: cat-bidual
+status: draft
+body: Fix v. Evaluation respects pointwise sums and scalar multiples of functionals. Now test
+  at any j. Since j(v + w) = j(v) + j(w) and j(av) = a j(v), both linearity laws hold in the
+  vector input as well.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: linear.proof
+references:
+- arche.bidual.challenge.answer
+requires:
+- atom: cat.bidual.evaluation
+  capability: apply
+  reason: Evaluate at the specified input.
+- atom: cat.bidual.dual
+  capability: apply
+  reason: Use pointwise operations twice.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Apply the linearity of the functional.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compare functions by all readings.
+proves: cat.bidual.linear
+steps:
+- id: fixed
+  output: Hold the vector fixed.
+- id: test
+  output: Hold a functional fixed.
+  after:
+  - fixed
+- id: agree
+  output: Apply extensionality.
+  after:
+  - test
+lean:
+  declaration: Arche.Bidual.readAt
+  path: lean/Arche/Lessons/Category/Bidual.lean
+  scope: Both pointwise laws and then the two vector laws, definitionally the same map as Dual.eval.

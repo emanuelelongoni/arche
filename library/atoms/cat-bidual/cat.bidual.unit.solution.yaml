@@ -1,0 +1,31 @@
+id: cat.bidual.unit.solution
+kind: solution
+cluster: cat-bidual
+status: draft
+body: Read 1 in the two units. In the first basis the reading is 1. In the second, half a ruler
+  reads half of 1/2, giving 1/4. Reverse the matching on bases to undo each isomorphism. The
+  readings exclude equality.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: unit.solution
+references:
+- arche.bidual.unit.answer
+requires:
+- atom: cat.bidual.independent.witness
+  capability: apply
+  reason: Compare on the very same pair.
+- atom: cat.bidual.matching.proof
+  capability: apply
+  reason: Use the inverse on basis vectors.
+solves: cat.bidual.unit
+steps:
+- id: count
+  output: Compute the two readings.
+- id: reverse
+  output: Reverse each assignment on its dual basis.
+  after:
+  - count
+lean:
+  declaration: Arche.Bidual.workshops
+  path: lean/Arche/Lessons/Category/Bidual.lean
+  scope: Both values and distinctness. matching retains both inverse equations.

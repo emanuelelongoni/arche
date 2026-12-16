@@ -1,0 +1,21 @@
+id: cat.bidual.invertible
+kind: statement
+cluster: cat-bidual
+status: draft
+body: When V is finite-dimensional, E_V is a linear isomorphism V → V**. For every finite basis
+  B it equals J_(B*) ∘ J_B.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: invertible
+references:
+- S.p305-308.twice
+requires:
+- atom: cat.bidual.linear
+  capability: read
+  reason: Identify the map being inverted.
+- atom: cat.bidual.matching
+  capability: read
+  reason: Identify the two isomorphisms.
+- atom: cat.bidual.finite
+  capability: read
+  reason: Read the dual basis used for the second matching.

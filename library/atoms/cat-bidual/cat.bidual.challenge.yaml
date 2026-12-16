@@ -1,0 +1,48 @@
+id: cat.bidual.challenge
+kind: problem
+cluster: cat-bidual
+status: draft
+body: For linear f ∶ V → W over K, type f* and f** by precomposition and check identities and
+  composites. Prove linearity of E_V(v)(j) = j(v) and compare the paths V → W** beginning with
+  f and E_V. In finite dimensions decide invertibility and exhibit an equivalence of the category
+  with itself. Distinguish equality from natural isomorphism.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: challenge
+references:
+- arche.bidual.challenge
+requires:
+- atom: cat.bidual.pull
+  capability: read
+  reason: Start with precomposition.
+- atom: lin.maps.coordinates
+  capability: read
+  reason: Read the finite basis hypothesis for the inverse problem.
+- atom: cat.bidual.evaluation
+  capability: read
+  reason: Use evaluation at the vector.
+- atom: cat.square.paths
+  capability: read
+  reason: Read the two paths.
+- atom: cat.bidual.level
+  capability: read
+  reason: Keep the category fixed.
+- atom: cat.bidual.equivalence
+  capability: read
+  reason: Know which comparisons are requested.
+task:
+  hints:
+  - ask: Which space supplies the input to k? Repeat for f*.
+    requires:
+    - cat.bidual.pull
+    reasons:
+      cat.bidual.pull: Track the domain of precomposition.
+  - ask: Compare at one arbitrary k in W*. For the inverse try two successive basis matchings.
+    requires:
+    - cat.bidual.dual
+    - cat.bidual.finite
+    - cat.products.arrows
+    reasons:
+      cat.bidual.dual: A member of W** takes k as input.
+      cat.bidual.finite: Use the dual basis again.
+      cat.products.arrows: Read equality on all inputs.

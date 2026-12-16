@@ -1,0 +1,49 @@
+id: cat.bidual.rail
+kind: problem
+cluster: cat-bidual
+status: draft
+body: Let P be a linear orthogonal projection in a real inner product space. Take ⟨Px, y⟩ =
+  ⟨x, Py⟩ as given. Write kᵧ(x) = ⟨x, y⟩ and E(x)(k) = k(x). Use P*(k) = k ∘ P to identify P*(kᵧ)
+  as some k_z. Compute P**(E(x))(kᵧ) and compare with E(Px). Which calculation uses the sliding
+  rule? Do you need to represent every functional?
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: rail
+references:
+- arche.bidual.rail
+requires:
+- atom: lin.rail.projection
+  capability: read
+  reason: Read the hypothesis on P.
+- atom: lin.maps.linear
+  capability: read
+  reason: Assume P is linear.
+- atom: lin.rail.inner
+  capability: read
+  reason: Identify the linear slot.
+- atom: cat.bidual.evaluation
+  capability: read
+  reason: Evaluate a functional at a vector.
+- atom: cat.bidual.pull
+  capability: read
+  reason: Apply precomposition twice.
+task:
+  hints:
+  - ask: Read the new functional at x. Which slot must be free of P?
+    requires:
+    - cat.bidual.pull
+    - lin.rail.inner
+    reasons:
+      cat.bidual.pull: Take x through P.
+      lin.rail.inner: Track the first slot.
+  - ask: Replace kᵧ by an arbitrary functional for the last comparison.
+    requires:
+    - cat.bidual.evaluation
+    - cat.bidual.dual
+    reasons:
+      cat.bidual.evaluation: Evaluate it at a vector.
+      cat.bidual.dual: Distinguish a general functional from a chosen one.
+relations:
+- relation: illuminates
+  target: x.lin.rail.exercise.solution
+  reason: Prove the supplied identity using both residuals on the optional route.

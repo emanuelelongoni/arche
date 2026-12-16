@@ -2,6 +2,12 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+[Who chose the unit?](bidual.html) asks two workshops to measure
+the same arrow. Start with [the square](bidual.html#square),
+[one star](bidual.html#single) or [a projection](bidual.html#rail).
+Each question works offline without scripts. Keep the tab open for
+your notes. The [proof guide](../evidence/bidual.md) contains answers.
+
 In [Which factor comes first?](factors.html), give two directions
 to one square and match the resulting quotients. Try a
 [repeated term](factors.html#repeat), a

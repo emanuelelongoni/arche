@@ -66,7 +66,7 @@ for the argument and cubic. Both intact problems are Archē originals.
 
 The branch comparison included [M040](content.md) at `deb38ffb`
 and [M051](swap-classes.md) at `b5623f64`. Their relevant atom sets
-agree with the integrated baseline `6d33e905`.
+agree with the integrated baseline `2b3b5a07`.
 
 * M040 supplies `ring.content.criteria`, `polynomials`, `units`,
   `maps`, `domain` and `gcd` in that namespace. Reuse
@@ -100,11 +100,12 @@ factors nonzero. `IsPrimitive` tests divisibility by constants.
 
 | Consumer | Certificate |
 | --- | --- |
+| [Parity before factoring](../atoms/ring-reduction/x.ring.reduction.three.solution.yaml) | `parityImages` reduces the three displayed inputs directly. It maps each sum, power and scalar, taking 2 to 0 and 3 to 1. This calculation uses neither integer split. `threeCheck` begins with these equalities and `binaryCheck`, then calls the two witnesses before `firstCheck` supplies the integer verdict. |
 | [Two evaluations](../atoms/ring-reduction/ring.reduction.binary.proof.yaml) | `binaryCheck` computes both values, exhausts the two possible inputs and invokes the no-root direction of the quoted criterion for a polynomial of degree two. |
-| [Top term](../atoms/ring-reduction/ring.reduction.top.proof.yaml) | `topTerm` evaluates the coefficient at the old degree. With equality it is the image’s leading coefficient. In reverse it gives the lower bound matching the general upper bound. The residue zero test translates vanishing into divisibility. |
+| [Top term](../atoms/ring-reduction/ring.reduction.top.proof.yaml) | `topTerm` evaluates the coefficient at the old degree. With equality it is the image’s leading coefficient. In reverse it gives the lower bound matching the general upper bound. Use [integer divisibility](../atoms/ring-content/ring.content.criteria.yaml) and only the final assertion of [the residue zero test](../atoms/ring-content/ring.content.prime-divisor.yaml) to translate vanishing into divisibility. |
 | [Contrapositive](../atoms/ring-reduction/ring.reduction.test.proof.yaml) | `testPrime` handles a unit by mapping its inverse, then takes an arbitrary nonunit split. `primitiveFactor` converts each putative degree zero factor to a constant divisor. `keepBoth` maps the split, checks all four nonzero factors, applies degree addition twice and forces both individual equalities from the two upper bounds. Positive degrees then contradict the unit factor required by irreducibility. |
 | [Integer verdict](../atoms/ring-reduction/ring.reduction.success.proof.yaml) | `primitiveAtOne` tests coefficient zero, the constant term. `basic` supplies the degree and parity reduction. `firstCheck` uses `topTerm`, `binaryCheck` and `testPrime`. |
-| [Scalar](../atoms/ring-reduction/ring.reduction.content.witness.yaml) and [line](../atoms/ring-reduction/ring.reduction.degree.witness.yaml) | `contentTrap` checks the split, scales the gcd and reduces the scalar to 1. `degreeTrap` checks primitivity separately, multiplies out, reduces the linear factor to 1 and compares 3 with 2. Each supplies a split into two nonunits and the precise antecedent. `threeCheck` collects the common image and all verdicts for the [first solution](../atoms/ring-reduction/x.ring.reduction.three.solution.yaml). |
+| [Scalar](../atoms/ring-reduction/ring.reduction.content.witness.yaml) and [line](../atoms/ring-reduction/ring.reduction.degree.witness.yaml) | `contentTrap` checks the split, scales the gcd and reduces the scalar to 1. `degreeTrap` checks primitivity separately, multiplies out, reduces the linear factor to 1 and compares 3 with 2. Each supplies a split into two nonunits and the precise antecedent. These factor calculations explain the loss of each nonunit after the opening parity check. |
 | [Construction](../atoms/ring-reduction/x.ring.reduction.repair.solution.yaml) and [converse](../atoms/ring-reduction/ring.reduction.converse.witness.yaml) | `design` checks content, degree and leading coefficient. `loseAtThree` gives the line. `proveAtTwo` repeats the binary argument using the same theorem. `splitAtFive` checks the root, expands and tests the two factors. `converseTrap` extracts the fixed-prime failure. `repairCheck` joins all three calculations on the same polynomial. |
 
 ## Continuing keys
@@ -179,11 +180,11 @@ lake env lean ../tests/reduction.lean
 
 ## Author checks
 
-On `66571884` the build used an isolated copy of the matching cache,
+On `09fc9b7a` the build used an isolated copy of the matching cache,
 Lean 4.37.0-rc1, Mathlib `6ebcce37` and TauCeti `1ecb9b50`. The
-18,563-job build and public import test passed. The test checks the
+18,565-job build and public import test passed. The test checks the
 statements, critical intermediate dependencies and permitted axiom
-footprint of the 17 theorems. Only `propext`, `Classical.choice` and
+footprint of the 18 theorems. Only `propext`, `Classical.choice` and
 `Quot.sound` are permitted. See [the binary entry](../../commission/coverage/A.p302-305.binary.json)
 and [the three other imports](../../commission/coverage/A.p310-313.reduction.json).
 The checks include the witnesses and solutions even though the
@@ -198,6 +199,9 @@ checks here include both cold entries, staged help, a short route,
 the detour and inspecting evidence by keyboard with notes intact at
 320 pixels. Playwright 1.65.2 exercised both script settings.
 
-These are writer checks. Independent mathematical and assembled
-readings of the proposed revision remain open. Owner acceptance
-is separate.
+Review of the earlier draft identified the missing direct parity
+calculation and missing divisibility prerequisites. The revised import
+checks all three images before the witnesses and requires the direct
+map operations. The catalogue test also checks the two prerequisite
+links. These are writer checks. Independent rereading of the repaired
+revision and owner acceptance remain open.

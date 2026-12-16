@@ -1,0 +1,19 @@
+id: cat.forget.paths
+kind: statement
+cluster: cat-forget
+status: draft
+body: The reset assignment defines a Grp diagram. The direct arrow 0 → 2 and the path through
+  1 agree. Under U each direct reset sends both inputs to e and the two-step path has intermediate
+  and final value e for either input.
+source:
+  path: library/sources/S.p274-277.diagram.json
+  part: paths
+references:
+- arche.forget.reset.answer
+requires:
+- atom: cat.forget.reset
+  capability: read
+  reason: Identify the candidates for arrows.
+- atom: cat.forget.laws
+  capability: read
+  reason: Apply U to arrows of Grp.

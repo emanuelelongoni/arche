@@ -1,0 +1,34 @@
+id: cat.forget.unit.proof
+kind: proof
+cluster: cat-forget
+status: draft
+body: Apply f to ee to get f(e) = f(e)f(e). Write the left side as f(e)e and cancel f(e) on
+  the left.
+source:
+  path: library/sources/S.p270-273.tests.json
+  part: unit.proof
+references:
+- arche.forget.unit
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Apply the product rule to two identities.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Cancel in H.
+proves: cat.forget.unit
+relations:
+- relation: same-idea-as
+  target: grp.homs.hom-preserves-structure.proof-cancel-in-the-target
+  reason: Clause 1 uses the same cancellation. We end immediately after it.
+steps:
+- id: square
+  output: Use ee = e.
+- id: cancel
+  output: Cancel the common left factor in H.
+  after:
+  - square
+lean:
+  declaration: Arche.Forget.idle
+  path: lean/Arche/Lessons/Category/Forget.lean
+  scope: Derive the identity equation for a bare product-preserving function by left cancellation.

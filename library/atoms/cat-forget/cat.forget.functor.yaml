@@ -1,0 +1,21 @@
+id: cat.forget.functor
+kind: definition
+cluster: cat-forget
+status: draft
+body: A functor sends objects to objects and arrows to arrows between the assigned endpoints,
+  in the same direction. Identities go to identities and the image of a composite is the composite
+  of the images in order.
+source:
+  path: library/sources/S.p254-257.underlying.json
+  part: functor
+references:
+- S.p254-257.underlying
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Identify the required composites and identity arrows.
+relations:
+- relation: same-idea-as
+  target: cat.size.functor
+  reason: Use only the functor clause. No universe convention for the category of small categories
+    is needed.

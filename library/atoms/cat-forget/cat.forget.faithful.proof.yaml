@@ -1,0 +1,30 @@
+id: cat.forget.faithful.proof
+kind: proof
+cluster: cat-forget
+status: draft
+body: Fix G and H. Equal tables give equality at every input. Hence the two homomorphisms G
+  → H are equal.
+source:
+  path: library/sources/S.p270-273.tests.json
+  part: faithful.proof
+references:
+- arche.forget.switch.answer
+requires:
+- atom: cat.forget.underlying
+  capability: apply
+  reason: Evaluate a forgotten map on arbitrary elements.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use pointwise equality at fixed ends.
+proves: cat.forget.faithful
+steps:
+- id: compare
+  output: Read the equal tables at any input.
+- id: conclude
+  output: Conclude equality as arrows at the fixed pair.
+  after:
+  - compare
+lean:
+  declaration: Arche.Forget.faithful
+  path: lean/Arche/Lessons/Category/Forget.lean
+  scope: Injectivity on each hom-set by pointwise equality.

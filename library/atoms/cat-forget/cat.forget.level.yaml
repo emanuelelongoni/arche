@@ -1,0 +1,31 @@
+id: cat.forget.level
+kind: definition
+cluster: cat-forget
+status: draft
+body: Model small sets by Type u and groups by structures on these types. Both object types
+  are at Type (u + 1). At fixed ends the function and group arrow types live at Type u, as do
+  the comma arrows with singleton source. Use typed arrows without answering the question of
+  pure-set coding.
+source:
+  path: library/sources/S.p290-293.level.json
+  part: level
+references:
+- S.p290-293.level
+- S.p290-293.pure
+requires:
+- atom: cat.size.ends
+  capability: read
+  reason: Distinguish fixing the pair from choosing objects.
+- atom: cat.forget.point
+  capability: read
+  reason: Restrict the arrows by a mark equation.
+relations:
+- relation: illuminates
+  target: cat.size.groups
+  reason: At u = 0 this recovers the fixed-end convention. No escape argument about all carriers
+    enters here.
+lean:
+  declaration: Arche.Forget.tables
+  path: lean/Arche/Lessons/Category/Forget.lean
+  scope: GrpCat and Type u give the two hom types at u. The importer also checks the structured
+    arrow Hom at u.

@@ -1,0 +1,20 @@
+id: cat.forget.underlying
+kind: construction
+cluster: cat-forget
+status: draft
+body: For groups on sets at one fixed level, take U(G) to be the carrier of G. For every group
+  homomorphism f ∶ G → H take U(f) to be its function UG → UH. A lift of a given function at
+  these ends is a homomorphism with this table.
+source:
+  path: library/sources/S.p254-257.underlying.json
+  part: underlying
+references:
+- S.p254-257.underlying
+- S.p254-257.monoid
+requires:
+- atom: cat.arrows.categories
+  capability: read
+  reason: Use all groups at the chosen level and all homomorphisms between them.
+- atom: cat.products.arrows
+  capability: read
+  reason: Use sets and functions as the target.

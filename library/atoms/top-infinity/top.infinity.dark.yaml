@@ -1,0 +1,21 @@
+id: top.infinity.dark
+kind: statement
+cluster: top-infinity
+status: draft
+body: For discrete D a sequence in D converges to ∞ exactly when each finite subset is eventually
+  avoided.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: dark
+references:
+- arche.infinity.lamps-answer
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read opens, preimages, the discrete topology and continuity.
+- atom: top.infinity.tail
+  capability: read
+  reason: Read convergence with a cutoff for each open.
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.

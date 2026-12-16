@@ -1,0 +1,48 @@
+id: x.top.infinity.build.solution
+kind: solution
+cluster: top-infinity
+status: draft
+body: Work backwards to force compact omissions and local compactness. The singleton refutes unrestricted
+  existence. Add noncompactness and build X* to realise all the conditions. Identify any answer
+  with this model by its unique homeomorphism over X.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: build.solution
+references:
+- arche.infinity.build-answer
+requires:
+- atom: top.infinity.target
+  capability: read
+  reason: Read the embedding, one-point remainder and density condition.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.infinity.embedding
+  capability: read
+  reason: Interpret the topology on the copy, the injection and its traces.
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.base.dense
+  capability: read
+  reason: Test the image against every nonempty open.
+- atom: top.infinity.ordinary.proof
+  capability: apply
+  reason: Check both directions at an old point.
+- atom: top.infinity.around.proof
+  capability: apply
+  reason: Check open sets and general neighbourhoods of ∞.
+- atom: top.infinity.printed.witness
+  capability: apply
+  reason: Test the original criterion with the singleton.
+- atom: top.infinity.criterion.proof
+  capability: apply
+  reason: Prove the corrected test and construct X*.
+- atom: top.infinity.unique.proof
+  capability: apply
+  reason: Identify the result over the given copy.
+solves: x.top.infinity.build
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.build
+  scope: singletonFailure, criterion and uniqueOver collected with an arbitrary comparison universe.

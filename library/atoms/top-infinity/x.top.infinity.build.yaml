@@ -1,0 +1,25 @@
+id: x.top.infinity.build
+kind: problem
+cluster: top-infinity
+status: draft
+body: Test the proposed local compactness and Hausdorff criterion for adding one point under the
+  dense-embedding convention. Prove an exact criterion both ways. Construct the topology and check
+  the embedding, compactness, separation, density and uniqueness over X.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: build
+references:
+- arche.infinity.build
+requires:
+- atom: top.infinity.target
+  capability: read
+  reason: Read the embedding, one-point remainder and density condition.
+- atom: top.infinity.embedding
+  capability: read
+  reason: Interpret the topology on the copy, the injection and its traces.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.base.dense
+  capability: read
+  reason: Test the image against every nonempty open.

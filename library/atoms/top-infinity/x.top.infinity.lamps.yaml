@@ -1,0 +1,36 @@
+id: x.top.infinity.lamps
+kind: problem
+cluster: top-infinity
+status: draft
+body: For discrete D, adjoin ∞ using old opens and complements of compact subsets of D. Classify
+  compact subsets, opens, separation, density and limits for finite and infinite D. In discrete
+  ℕ find all destinations for the sequence n ↦ n and for the reading that returns zero at even
+  times and n at odd times. Does lack of an old limit suffice? Interpret eventual darkness of
+  every finite handful.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: lamps
+references:
+- arche.infinity.lamps
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read opens, preimages, the discrete topology and continuity.
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.base.dense
+  capability: read
+  reason: Test the image against every nonempty open.
+- atom: top.infinity.tail
+  capability: read
+  reason: Read convergence with a cutoff for each open.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Use the order of natural indices starting at zero.
+- atom: top.infinity.flash
+  capability: read
+  reason: Read both phases of the second programme.

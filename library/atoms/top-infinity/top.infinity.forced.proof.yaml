@@ -1,0 +1,47 @@
+id: top.infinity.forced.proof
+kind: proof
+cluster: top-infinity
+status: draft
+body: Identify X with its copy. The complement of U consists exactly of the embedded missed points
+  since p belongs to U. If U is open this complement is closed in compact Y, hence compact. Conversely
+  the image of the compact missed set is closed in Hausdorff Y, so U is open.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: forced.proof
+references:
+- B.p098-101.missed
+requires:
+- atom: top.infinity.embedding
+  capability: read
+  reason: Interpret the topology on the copy, the injection and its traces.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Use the complement convention for closed sets.
+- atom: top.infinity.transport
+  capability: apply
+  reason: At copy identify compactness in X with compactness of the same subset in Y.
+- atom: top.sep.cut
+  capability: apply
+  reason: At forward take the closed complement in compact Y.
+- atom: top.sep.closed
+  capability: apply
+  reason: At reverse the compact complement in Hausdorff Y is closed.
+proves: top.infinity.forced
+steps:
+- id: copy
+  output: Identify the complement in Y.
+- id: forward
+  output: Recover compactness of the missed set.
+  after:
+  - copy
+- id: reverse
+  output: Recover openness of U.
+  after:
+  - forward
+lean:
+  path: lean/Arche/Lessons/Infinity.lean
+  declaration: Arche.Infinity.forced
+  scope: missed identifies the image, then IsEmbedding.isCompact_iff transfers both ways.

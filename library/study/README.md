@@ -654,6 +654,15 @@ dial and return to your original explanation. Notes last until reload.
 Without scripts, native disclosures work but Find can open answers.
 The [proof guide](../evidence/functions.md) includes spoilers.
 
+## Which lamps go dark? · M072
+
+Try [one extra point](infinity.html#build) from Bradley, Bryson and
+Terilla §5.5.1. Enter at [a sequence](infinity.html#travel) or at
+[the lamps](infinity.html#lamps) for the return to the switchboard.
+Each question works offline with or without scripts. Close the other
+tab to resume your notes before reloading. The
+[proof guide](../evidence/infinity.md) contains answers.
+
 ## One mark that lasts · M069
 
 Start with [Bradley, Bryson and Terilla, Exercise 3.10](baire.html#book)

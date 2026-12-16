@@ -1,0 +1,25 @@
+id: top.infinity.panel
+kind: statement
+cluster: top-infinity
+status: draft
+body: Label n by its numbered lamp and ∞ by the limit lamp of the switchboard. This is an open
+  embedding of the one-point extension of discrete ℕ with image the panel obtained by removing
+  the hub.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: panel
+references:
+- arche.infinity.lamps-answer
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read opens, preimages, the discrete topology and continuity.
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.infinity.embedding
+  capability: read
+  reason: Interpret the topology on the copy, the injection and its traces.
+- atom: top.windows.lamps
+  capability: read
+  reason: Read the board and panel rules.

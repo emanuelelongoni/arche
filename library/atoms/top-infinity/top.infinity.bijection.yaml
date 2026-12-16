@@ -1,0 +1,20 @@
+id: top.infinity.bijection
+kind: statement
+cluster: top-infinity
+status: draft
+body: A continuous bijection from a compact space to a Hausdorff space is a homeomorphism.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: bijection
+references:
+- arche.infinity.construction
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.
+- atom: top.infinity.embedding
+  capability: read
+  reason: Interpret the topology on the copy, the injection and its traces.
+annotations:
+  quoted:
+  - Continuous.homeoOfEquivCompactToT2.

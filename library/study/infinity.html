@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which lamps go dark? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<style>
+main { overflow-wrap: anywhere }
+nav a, p a { display: inline }
+nav { line-height: 2 }
+.idea { border-inline-start: .2rem solid var(--green); padding-inline-start: 1rem }
+</style>
+<script defer src="reader.js"></script>
+<header><strong>Archē</strong> Topology · One-point compactification</header>
+<main>
+<div class="meta">A place for a limit <span>Draft</span></div>
+<h1>Which lamps go dark?</h1>
+<p class="lead">There’s a row of lamps numbered from zero. Each second just one lights up.
+If you watch a handful for long enough they all stay dark, whichever handful you choose.
+Where did the light go?</p>
+<p>I’d like to give that behaviour an address, ∞, and call it convergence.
+Can one new address do the job for spaces stranger than a row of lamps?</p>
+<nav class="note" aria-label="Ways in">
+<a href="#build">Try one extra point</a> ·
+<a href="#travel">Test a sequence</a> ·
+<a href="#lamps">Read the lamps</a>
+</nav>
+<fieldset>
+<legend>Choose a start</legend>
+<label><input name="start" type="radio" value="learn" checked> Remind me about opens</label>
+<label><input name="start" type="radio" value="known"> I know open covers</label>
+</fieldset>
+<div class="guided">
+<p>Start with sets and functions. A topology says which subsets are open.
+The whole space and the empty set are open. Arbitrary unions and finite
+intersections of opens are open. A closed set has open complement.
+A neighbourhood of x contains an open set containing x. It may have extra points.</p>
+<p>Compactness of K is a promise about covers. Whenever the union of a family of
+open sets contains K, some finite selection still covers K.
+Hausdorff means that any two distinct points have disjoint open neighbourhoods.
+Dense means meeting every nonempty open set.</p>
+</div>
+<p class="note">Two hints per question. Edit your notes here until reload. No saving,
+upload or marking. Without scripts, browser search may reveal answers.
+You can start anywhere. If you want the full challenge, try the questions in order.</p>
+
+<section id="build" aria-labelledby="build-title">
+<h2 id="build-title">One extra point</h2>
+<p>A compactification embeds X as a <strong>dense</strong> subspace of a compact
+Hausdorff space Y. Embedding means an injection i for which the opens of X
+are exactly the traces of opens of Y, pulled back by i.
+We want precisely one point p outside i(X).</p>
+<p class="note">Bradley, Bryson and Terilla, <i>Topology</i>, Definition 5.3 and
+the opening claim of §5.5.1, pp. 98–99. This is a question about the claim.
+The task is ours.</p>
+<p class="idea">The proposed test says such a Y exists exactly when X is
+Hausdorff and locally compact. The latter means each point has a compact
+neighbourhood. Is the test right? Give an exact criterion and prove it both ways.
+Construct the topology, check that X sits in it as required, and decide whether
+the result is unique up to homeomorphism fixing X.</p>
+<p>A homeomorphism is a continuous bijection with continuous inverse.
+Continuous means that open sets pull back to opens.</p>
+<label for="proposal">My test and the first case I would try</label>
+<textarea id="proposal" rows="4" autocomplete="off"></textarea>
+<details><summary>Hint 1 · Work backwards</summary><div>
+<p>Mark p in an imagined solution. If you draw an open neighbourhood of p,
+what can you say about the part it misses? Could you miss every old point?</p>
+</div></details>
+<details><summary>Hint 2 · Two directions</summary><div>
+<p>In a compact space a closed subset is compact. In a Hausdorff space a
+compact subset is closed. For the construction, take an open cover and spend one
+member of it on the new point first. What is left to cover?</p>
+</div></details>
+<details class="solution"><summary>Full solution · One extra point</summary><div>
+<h3>What p can leave out</h3>
+<p>Start with any solution and identify X with its copy. An embedding preserves
+and reflects compactness of subsets. Every open containing p leaves a closed
+subset of compact Y, hence a compact K in X. Conversely each compact K in X
+is compact in Hausdorff Y, hence closed there. So its complement is open.</p>
+<p class="idea">Each open about p is exactly Y ∖ K for some compact K ⊆ X.
+A general neighbourhood of p need only <em>contain</em> one such set.
+That allows it to include some of K too.</p>
+<p>X inherits Hausdorff separation. Separate any x in X from p by disjoint opens.
+The one about x cuts out an open neighbourhood in X contained in the compact
+set missed by the other. That recovers local compactness.</p>
+<h3>A small space with no room</h3>
+<p>What if X itself is compact? The complement rule makes the singleton {p}
+open. It misses X altogether, contrary to density. Try X consisting of just one
+point. Separation is vacuous and the whole singleton is a compact neighbourhood
+of its point, since a single member of any cover suffices. Yet no such dense
+extension exists.</p>
+<p>So the exact test is <strong>noncompact, locally compact and Hausdorff</strong>.
+The opening sentence on p. 99 omits the first condition. The authors recover
+it in their proof and use it in the converse and Theorem 5.2.</p>
+<h3>Build the space</h3>
+<p>Adjoin ∞ to X, giving X*. Write T for the trace U ∩ X of a proposed open U.
+Require T open in X. If ∞ belongs to U, require also that X ∖ T be compact.
+This version works even before we impose separation. For Hausdorff X the compact
+complement condition already gives an open trace, since a compact subset is closed.</p>
+<p><strong>Check the rules.</strong> The whole space misses the compact empty set.
+Intersect two opens. Their traces intersect, and if both contain ∞ the missed set
+is the union of two compact sets, hence compact. Take any union, including the
+empty union. Its trace is open. If ∞ occurs, pick one member containing it.
+The union misses a <em>closed</em> subset of the compact set missed by that member.
+That word matters. Mere containment would give no compactness guarantee.</p>
+<p><strong>Keep the old opens.</strong> Every open in X is open unchanged in X*.
+All traces are open by design. Thus the inclusion is an embedding with open image
+and exactly the requested remainder. A set is a neighbourhood of an old x exactly when its trace is a
+neighbourhood of x in X. In one direction take the trace of an inner open.
+In the other lift an old inner open unchanged.</p>
+<p><strong>Cover X*.</strong> Choose one member of a given open cover containing ∞.
+The traces of the cover still cover the compact set it missed. A finite subcover
+there identifies just the extra members to take alongside the first one.</p>
+<p><strong>Separate.</strong> Two old points retain their disjoint opens. For
+x and ∞ take a compact neighbourhood K of x. Use the open about x inside K
+and the open X* ∖ K at ∞. They are disjoint.</p>
+<p><strong>Check density.</strong> A nonempty open missing X could only be {∞}.
+That is open exactly when X is compact, by applying the rule to its empty trace.
+So X is dense exactly in the noncompact case. Stop here for the existence test.</p>
+<h3>Could two answers disagree?</h3>
+<p>Send x to i(x) and ∞ to p in any other answer Y. This gives a bijection.
+It is continuous. The trace of every pulled-back open is open by the embedding
+and, if p is included, the missed set is compact by the first step.
+Use the compact-to-Hausdorff continuous bijection theorem to get a homeomorphism.
+It is unique over X since only p remains for ∞. Thus every answer has the same
+model with its old points labelled.</p>
+<p class="note">We used the usual compact-set laws for finite unions, closed subsets,
+embeddings and Hausdorff spaces. To revisit the separation argument, open
+<a href="separation.html#shrink" target="_blank" rel="noopener">the shrinking question</a>
+in a new tab. Close it and point out which compact set traps x here.</p>
+</div></details>
+<a href="#proposal">Retry the test</a>
+</section>
+
+<section id="travel" aria-labelledby="travel-title">
+<h2 id="travel-title">Test a sequence</h2>
+<p>Take a locally compact Hausdorff space X and an extra point ∞.
+Thus each x has a compact neighbourhood, meaning a compact set containing
+an open about x. In X* use the old opens and the sets X* ∖ K for compact K in X.
+Take any sequence a₀, a₁, … in X. To converge to a point is to lie eventually
+in every open about that point. “Eventually” means from some index onwards,
+with that index allowed to depend on the open.</p>
+<p class="idea">Which old limits does the sequence have in X* compared with X?
+Find an exact test for convergence to ∞ involving only X. If the sequence
+already converges in X, can it pass your test? Explain directly, without
+appealing to uniqueness of limits.</p>
+<label for="journey">My test, including the order of the choices</label>
+<textarea id="journey" rows="4" autocomplete="off"></textarea>
+<details><summary>Hint 1 · One destination at a time</summary><div>
+<p>For an old limit, how much of an open set can a term of the sequence actually visit?</p>
+</div></details>
+<details><summary>Hint 2 · Two demands</summary><div>
+<p>A compact neighbourhood contains an open set about its point.
+Try to put a whole tail in that open while another tail avoids the neighbourhood.</p>
+</div></details>
+<details class="solution"><summary>Full solution · The two tests</summary><div>
+<p><strong>Old addresses.</strong> If a converges to x in X*, take an open in X
+about x. It stays open in X*, so a whole tail lies in it. Thus a converges to x in X. Conversely, for any open of X*
+about x take its open trace in X. Convergence in X puts a whole tail there,
+and hence in the original open of X*.</p>
+<p><strong>The new address.</strong> Each open about ∞ excludes exactly one
+compact K in X and every such K can be excluded. To converge to ∞ is therefore
+to escape every compact set, meaning that for each compact K the terms are
+eventually outside K. In one direction test the complement of the chosen K.
+In the other use the missed K for the given open. The cutoff may change with K.</p>
+<p><strong>Collision.</strong> If a converges in X, take a compact neighbourhood
+of its limit. A whole tail lies in the open inside that neighbourhood about the
+limit. Escape would put a tail outside the neighbourhood. At the larger of the
+two starting indices the term would have to be both in and out.</p>
+<p>Does failure to converge in X force escape? Carry this question to
+<a href="#lamps">the lamps</a>.</p>
+</div></details>
+<a href="#journey">Retry the sequence</a> · <a href="#proposal">Return to my test</a>
+</section>
+
+<section id="lamps" aria-labelledby="lamp-title">
+<h2 id="lamp-title">Read the lamps</h2>
+<p>Let D be any discrete space, so every subset is open. Keep all those opens
+and add a point ∞ with open neighbourhoods D* ∖ K for compact K in D.
+Here D* denotes D together with ∞. A sequence converges to a point if
+each open about that point contains all terms from some index onwards.
+The index may depend on the open.</p>
+<p class="idea">Find the compact subsets of D. Compute the topology, separation
+and density tests for finite and infinite D. What must a sequence do to
+converge to an old point? To ∞?</p>
+<p>Now let D be the lamp numbers 0, 1, 2, … and light one per second. Compare
+the two programmes</p>
+<p class="idea">0, 1, 2, 3, 4, 5, … &nbsp; (show n at time n)<br>
+0, 1, 0, 3, 0, 5, … &nbsp; (show zero at even times and n at odd times).</p>
+<p>Identify every limit of each programme. Is having no old limit enough to
+converge to ∞? What is the verdict if, for each fixed finite handful of lamps,
+all those lamps eventually stay dark?</p>
+<label for="log">My predictions and one observation that would distinguish them</label>
+<textarea id="log" rows="4" autocomplete="off"></textarea>
+<details><summary>Hint 1 · Zoom in</summary><div>
+<p>Which open would be the hardest to stay inside at one particular lamp?
+Use such opens to cover K.</p>
+</div></details>
+<details><summary>Hint 2 · Choose the observer</summary><div>
+<p>Give yourself a finite list of lamps to watch. Can you promise a last
+possible time to see any of them lit? Try a list of just one.</p>
+</div></details>
+<details class="solution"><summary>Full solution · The lamps</summary><div>
+<p><strong>Find K.</strong> Cover K by open singletons. A finite subcover can
+reach only finitely many points. Conversely a finite set is compact by the
+finite-set compactness law. Every singleton is a compact neighbourhood of its
+point, and distinct singletons separate points.</p>
+<p><strong>Read D*.</strong> Thus every old subset stays open. An open about ∞
+omits only finitely many old points, and any such omission works. Apply the construction
+from <a href="#build">one extra point</a> to D. Choosing a cover member at ∞
+leaves a compact set to cover, and the compact singleton neighbourhood of an
+old point pairs with its open complement. This gives compactness and separation. For finite D every subset of D* is
+open, so ∞ is isolated and D fails density. For infinite D every open about ∞
+still contains old points, so D is dense. This makes the extension a
+compactification precisely in the infinite case.</p>
+<p><strong>Read a tail.</strong> At an old point the singleton test forces
+eventual constancy there, which suffices for every open about it. At ∞
+the test is eventual avoidance of each finite set. Every open about ∞
+misses just such a set and every finite set can be missed. This answers the opening
+question. Every fixed handful eventually stays dark exactly when the light
+converges to ∞.</p>
+<p><strong>Run the programmes.</strong> For the first take an upper bound b
+for the finite set of watched numbers (zero works for the empty set). From b + 1
+the light is beyond all of them. It converges to ∞ and cannot have an old
+limit, by the collision of the two tail demands.</p>
+<p>For the second, lamp zero returns at arbitrarily late even times.
+That alone rules out ∞. Every tail also contains an odd time with a positive
+reading, so no tail is constant. In fact after any proposed cutoff N use
+2N and 2N + 1. This programme has no limit at all.</p>
+<h3>A window onto the same row</h3>
+<p>Open <a href="windows.html#switch" target="_blank" rel="noopener">the switchboard</a>
+in a new tab if you want to compare. Its extra hub forces any open containing
+the hub to be the whole board. Remove the hub. On the remaining panel only
+one rule survives. An open containing ∞ must include a tail of the numbered lamps.
+The panel is itself open, so this is the whole relative test.</p>
+<p>Label n by its lamp and ∞ by the panel’s limit lamp. This pairs the points
+exactly. A tail leaves at most a finite initial segment unaccounted for.
+Conversely, bound the finitely many omissions and take the tail beyond
+that bound. Thus opens pull back and go forward under this labelling.
+The panel has exactly our topology. Close the other tab and compare the two
+programmes again. Which single lamp would you watch?</p>
+</div></details>
+<a href="#log">Retry the programmes</a> · <a href="#journey">Return to the sequence test</a> ·
+<a href="#proposal">Return to my criterion</a>
+</section>
+
+<details class="evidence"><summary>Sources and evidence · contains solutions</summary><div>
+<p>Bradley, Bryson and Terilla, <i>Topology</i>, pp. 98–99.
+Draft reconstruction and original practice. Close a new tab to resume here.</p>
+<p><a target="_blank" rel="noopener" href="../evidence/infinity.md">Proof guide</a> ·
+<a target="_blank" rel="noopener" href="../sources/B.p094-097.infinity.json">Source map</a> ·
+<a target="_blank" rel="noopener" href="../atoms/top-infinity/top.infinity.printed.witness.yaml">First witness</a> ·
+<a target="_blank" rel="noopener" href="../atoms/top-infinity/top.infinity.criterion.proof.yaml">Exact criterion</a> ·
+<a target="_blank" rel="noopener" href="../atoms/top-infinity/x.top.infinity.travel.solution.yaml">Sequence argument</a> ·
+<a target="_blank" rel="noopener" href="../atoms/top-infinity/top.infinity.restless.witness.yaml">Second witness</a> ·
+<a target="_blank" rel="noopener" href="../atoms/top-infinity/top.infinity.panel.proof.yaml">Panel comparison</a> ·
+<a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Infinity.lean">Lean source</a> ·
+<a target="_blank" rel="noopener" href="../../tests/infinity.lean">Import test</a></p>
+<p><a href="#proposal">Resume the construction</a> ·
+<a href="#journey">Resume the sequence</a> ·
+<a href="#log">Resume the lamps</a></p>
+</div></details>
+</main>
+</html>

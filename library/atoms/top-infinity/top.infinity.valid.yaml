@@ -1,0 +1,20 @@
+id: top.infinity.valid
+kind: statement
+cluster: top-infinity
+status: draft
+body: The trace and compact omission conditions define a topology on X* for every space X.
+source:
+  path: library/sources/B.p094-097.infinity.json
+  part: valid
+references:
+- arche.infinity.construction
+requires:
+- atom: top.infinity.model
+  capability: read
+  reason: Read X*, its old copy, ∞ and the rule on traces.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read opens, preimages, the discrete topology and continuity.
+- atom: top.family.compact
+  capability: read
+  reason: Read ambient covers, compact neighbourhoods and disjoint opens.

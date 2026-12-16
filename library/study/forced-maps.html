@@ -71,7 +71,8 @@ operations and unit on representatives.</p>
 <p>Let f be a ring map R → S and I a two-sided ideal of R. Write π(r) = [r].
 We want a ring map <strong>g from R/I to S</strong> with g ∘ π = f.
 That is, sending r to its class and then to S must give f(r).
-The kernel ker f consists of the inputs sent to 0.</p>
+The kernel ker f is the ideal of inputs sent to 0. The range is the set
+of values f takes.</p>
 <p>Find the exact condition on I and ker f. Prove it in both directions.
 Separate independence of representatives, the ring laws and uniqueness.
 When I = ker f, prove that g is injective and identify its range.</p>
@@ -126,13 +127,17 @@ This repairs the kernel step above.</p>
 <section id="fractions" aria-labelledby="fraction-title">
 <div class="meta">Extension</div>
 <h2 id="fraction-title">Can we take on more inputs?</h2>
-<p>Let D be an integral domain, a commutative ring with 1 ≠ 0 and no
-nonzero factors of zero. Take its field of fractions K as given. Every
+<p>Let D be an integral domain, a commutative ring with 1 ≠ 0 in which
+the product of two nonzero elements is nonzero. Take its field of fractions K as given. Every
 element is a/b for a,b in D with b ≠ 0. Use the usual arithmetic
 and the rule a/b = c/d exactly when ad = cb. Write j for the embedding
 D → K sending a to a/1.</p>
 <p>Given a ring map f from D into a field F, we want a ring map H from K
-to F with H ∘ j = f. In addition to sums and products, both maps must preserve 1. Must f be injective? Does preserving 1 guarantee that distinct inputs stay distinct? Find a condition on denominators equivalent to the
+to F with H ∘ j = f. This means H(a/1) = f(a) for every a in D.
+Both maps must preserve addition, multiplication and 1. Use ordinary
+field arithmetic, including division by any nonzero element.</p>
+<p>Must f be injective for such an H to exist? Does preserving 1
+guarantee that distinct inputs stay distinct? Find a condition on denominators equivalent to the
 existence of H, and prove that equivalence. If H exists, is it unique?
 Is it injective?</p>
 <label>Your denominator test and proof<textarea rows="4" autocomplete="off"></textarea></label>
@@ -168,8 +173,8 @@ function independent of that choice.</p>
 <h3>Only one map, and no new collisions</h3>
 <p>Every element has a name a/b. On every such name the forced value
 applies, so the extension is unique. If H(a/b) = 0 then f(a) = 0,
-since f(b) ≠ 0. Thus a = 0 and a/b = 0. Applying this to a difference
-with equal outputs shows H is injective.</p>
+since f(b) ≠ 0. By injectivity of f we get a = 0 and a/b = 0.
+If H(x) = H(y), then H(x − y) = 0. So x − y = 0 and H is injective.</p>
 <p>Preserving 1 alone? On the three-mark clock, reduction sends 1 to 1
 but loses 3. That single lost integer matters as soon as we ask for 1/3.</p>
 <a href="#fractions">Retry the denominator test</a>
@@ -180,7 +185,8 @@ but loses 3. That single lost integer matters as soon as we ask for 1/3.</p>
 <h2 id="prime-title">What changes with another prime?</h2>
 <p>Choose any positive prime p. Use the ring map ρ reducing integers
 modulo p into the field 𝔽ₚ. Write (n) for the ideal of multiples of n.
-A ring map preserves sums, products and 1. You may use that a ring map kills (n), meaning that it sends every member to 0, exactly when it kills n.</p>
+A ring map preserves sums, products and 1. You may use that a ring map
+kills (n), meaning that it sends every member to 0, exactly when it kills n.</p>
 <ol>
 <li><p>Suppose the input is a class modulo 2p. Can you always recover
 ρ from it by a unique ring map? What about modulo p + 1?</p></li>
@@ -203,7 +209,7 @@ a/b = 1/p and cross multiply <em>in ℤ</em> before reducing.</p>
 <h3>A lost input helps</h3>
 <p>ρ(p) = 0, so ρ(2p) = 2·0 = 0. The whole ideal (2p) goes to zero.
 The class test gives exactly one ring map sending [n] to ρ(n).
-For p = 3 this answers the question about a remainder modulo 6.
+For p = 3 this means the remainder modulo 6 determines the remainder modulo 3.
 But ρ(p + 1) = 0 + 1 = 1 ≠ 0. The class of p + 1 is zero modulo
 p + 1, so that quotient cannot work.</p>
 <h3>The same loss hurts</h3>

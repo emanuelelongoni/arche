@@ -66,3 +66,25 @@ def test_the_failed_converse_uses_a_different_cubic():
     assert needs("fld.draw.block.proof")["fld.draw.resolvent"] == "apply"
     assert needs("fld.draw.quartic.proof")["ring.content.transfer"] == "apply"
     assert "ring.reduction.test" not in needs("fld.draw.quartic.proof")
+
+
+def test_public_imports_cover_each_proof_and_distinguish_the_three_bullets():
+    report = read("work.py", "coverage", "--edition", "A", "--passage", "A.p448-451",
+                  "--unit", "A.xVII.3.5")
+    for tag in ["join", "swing", "cross"]:
+        part = report["detail"]["parts"]["ink-" + tag]
+        assert part["solutions"] == ["x.fld.draw.ink-" + tag + ".solution"]
+        assert part["match_status"] == "matched"
+    for tag, name in [
+        ("join", "join"), ("swing", "swing"), ("cross", "cross"),
+        ("step", "quadratic"), ("square", "squareTrick"), ("cut", "cut"),
+        ("circles", "cancelCircles"), ("forward", "forward"), ("size", "towerSize"),
+        ("required", "required"), ("arithmetic", "arithmetic"), ("reverse", "reverse"),
+        ("criterion", "criterion"), ("tile", "squareOrder"), ("order", "impossible"),
+        ("quartic", "quarticDegree"), ("resolvent", "forbidCubic"), ("block", "noQuartic"),
+    ]:
+        entry = report["formal"]["checks"]["fld.draw." + tag + ".proof"]
+        assert entry["declaration"] == "Arche.Straightedge." + name
+        assert entry["test"] == "tests/straightedge.lean"
+        assert entry["status"] == "scope-limited"
+    assert report["release"]["completed"] == 0

@@ -1,0 +1,43 @@
+id: cat.polarity.complement.proof
+kind: proof
+cluster: cat-polarity
+status: draft
+body: Look for a veto. Book x can appear only if reader x was absent because x cannot read x. If x
+  was absent every selected reader differs from x. In the other direction reader x qualifies only
+  if book x is absent, and then qualifies for every selected book. Thus each step takes the complement.
+  Split by excluded middle on membership. A member disappears then returns. A nonmember enters then
+  leaves. Both round trips restore the input.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: complement.proof
+references:
+- arche.polarity.books.answer
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: cat.polarity.club
+  capability: apply
+  reason: Test equality of the two names in each direction.
+- atom: cat.polarity.classical
+  capability: apply
+  reason: Interpret the outputs and split by membership for the double complement.
+- atom: cat.quotients.sets
+  capability: apply
+  reason: Identify outputs by their members.
+proves: cat.polarity.complement
+steps:
+- id: out
+  output: The book names form the complement.
+- id: back
+  output: The reader names form the complement.
+- id: twice
+  output: Classical membership cases restore the input.
+  after:
+  - out
+  - back
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.books
+  scope: For the relation Ne, prove both complement formulas by two implications and the two return
+    equations by cases.

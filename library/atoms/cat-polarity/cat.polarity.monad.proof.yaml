@@ -1,0 +1,68 @@
+id: cat.polarity.monad.proof
+kind: proof
+cluster: cat-polarity
+status: draft
+body: Keep the unit and bring the counit home by applying G to ε at F(A). This gives TTA → TA. Closure
+  gives equality of the endpoints here. For a change f ∶ A → A′ the two unit paths from A to TA′ agree
+  by uniqueness of parallel arrows. So do the multiplication paths from TTA to TA′. This gives naturality
+  of both families. From TA insert one trip by η at TA or T of η at A, then multiply. Each composite
+  is parallel to the identity of TA. From TTTA use μ at TA or T of μ at A, then multiply once more.
+  Both paths end at TA, so they agree.
+source:
+  path: library/sources/S.p428-431.monad.json
+  part: monad.proof
+references:
+- arche.polarity.multiply
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: The counit at F(A) lies on the column side, where G can take it back to the row side.
+- atom: cat.polarity.adjunction
+  capability: apply
+  reason: Compose the two functors to form the endofunctor GF.
+- atom: cat.polarity.units
+  capability: apply
+  reason: Take G of the counit at F(A).
+- atom: cat.polarity.closures
+  capability: apply
+  reason: Use idempotence for the extra equality of objects.
+- atom: cat.polarity.monad-data
+  capability: apply
+  reason: Check each required equation with its given endpoints.
+- atom: cat.polarity.thin
+  capability: apply
+  reason: Use uniqueness for parallel composites.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Apply G and T to the specified arrows.
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Check the two paths under changes of A.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compose the two paths in each law.
+- atom: cat.polarity.adjunction.proof
+  capability: apply
+  reason: Take the unit and counit components of this particular hom-set construction.
+proves: cat.polarity.monad
+steps:
+- id: combine
+  output: Use the same unit components and G of the counit as multiplication.
+- id: natural
+  output: Compare parallel arrows from A and TTA to TA′ to prove naturality of both families.
+  after:
+  - combine
+- id: unit
+  output: Both insertions followed by multiplication agree with the identity.
+  after:
+  - combine
+- id: associate
+  output: Compare the two paths from TTTA.
+  after:
+  - combine
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.tripMonad
+  scope: The unitNaturality lemma and the multiplication square in tripMonad use uniqueness of parallel
+    arrows. The same argument checks both unit laws and associativity. The additional object equality
+    is the row clause of closures.

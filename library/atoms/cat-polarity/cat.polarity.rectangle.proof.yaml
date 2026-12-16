@@ -1,0 +1,30 @@
+id: cat.polarity.rectangle.proof
+kind: proof
+cluster: cat-polarity
+status: draft
+body: Read the ticks first along a row, then down a column. Assume B ⊆ F(A) and fix a in A. Every
+  b in B belongs to F(A), so a R b and a belongs to G(B). In reverse fix b in B. If A ⊆ G(B), each
+  a in A belongs to G(B), so a R b and b belongs to F(A).
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: rectangle.proof
+references:
+- S.p396-399.exchange
+requires:
+- atom: cat.polarity.matches
+  capability: apply
+  reason: Unpack and rebuild a row or column membership at a single cell.
+- atom: cat.quotients.symbols
+  capability: apply
+  reason: Take arbitrary members to establish each inclusion, with no choice of a first row or column.
+proves: cat.polarity.rectangle
+steps:
+- id: row
+  output: For each a in A every b in B passes.
+- id: column
+  output: For each b in B every a in A passes.
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.rectangle
+  scope: Both implications on arbitrary sets, with independent universes. No chosen point, finiteness
+    or nonemptiness.

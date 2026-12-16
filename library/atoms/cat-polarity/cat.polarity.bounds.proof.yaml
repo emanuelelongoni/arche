@@ -1,0 +1,32 @@
+id: cat.polarity.bounds.proof
+kind: proof
+cluster: cat-polarity
+status: draft
+body: Use equality on one side of the rectangle. Take B = F(A) and use reflexivity on the left. The
+  forward implication gives A ⊆ GF(A). Take A = G(B) and use reflexivity on the right. The reverse
+  implication gives B ⊆ FG(B).
+source:
+  path: library/sources/S.p392-395.inequalities.json
+  part: bounds.proof
+references:
+- S.p392-395.insert
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: cat.polarity.rectangle
+  capability: apply
+  reason: Apply the two directions with a different variable fixed.
+- atom: grp.order.poset
+  capability: apply
+  reason: Each set is contained in itself.
+proves: cat.polarity.bounds
+steps:
+- id: row
+  output: Read from left to right with B = F(A).
+- id: column
+  output: Read from right to left with A = G(B).
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.bounds
+  scope: TowerReturn.extensive in each direction accepts even an empty input.

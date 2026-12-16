@@ -1,0 +1,56 @@
+id: cat.polarity.lost
+kind: witness
+cluster: cat-polarity
+status: draft
+body: For the opening relation the rectangle rule holds for every bunch and receipt. Red alone gives
+  East. East returns Master and Red, so Master witnesses strict enlargement. They give East again,
+  returning the same pair. Thus even when the comparison holds, the key round trip can fail to be
+  the identity.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: lost
+references:
+- arche.polarity.receipts
+requires:
+- atom: cat.polarity.building
+  capability: apply
+  reason: Check Red and Master against each door.
+- atom: cat.polarity.rectangle
+  capability: apply
+  reason: The required two-variable comparison holds for this relation.
+- atom: fld.fixing.shortcut
+  capability: read
+  reason: One failed identity suffices even if the other composite is the identity.
+- atom: cat.quotients.sets
+  capability: apply
+  reason: Master distinguishes the returned set from the singleton.
+- atom: cat.polarity.matches
+  capability: read
+  reason: Treat keys as rows and doors as columns when invoking the general comparison.
+- atom: cat.polarity.chart
+  capability: apply
+  reason: Use the East line in both directions for the second trip.
+refutes: fld.fixing.shortcut
+object: cat.polarity.building
+steps:
+- id: rule
+  output: The comparison holds for every pair of subsets.
+- id: first
+  output: Red alone gives East.
+- id: extra
+  output: The return contains Master.
+  after:
+  - first
+- id: again
+  output: The receipt and second bunch are unchanged.
+  after:
+  - extra
+relations:
+- relation: contrasts-with
+  target: fld.fixing.shortcut.witness
+  reason: This witness preserves every door set. The earlier constant maps spoil both round trips.
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.counterexample
+  scope: Specialise rectangle at opens and combine with lost, including the first failed equality
+    and both subsequent values.

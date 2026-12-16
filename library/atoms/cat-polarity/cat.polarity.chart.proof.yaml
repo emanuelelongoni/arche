@@ -1,0 +1,36 @@
+id: cat.polarity.chart.proof
+kind: proof
+cluster: cat-polarity
+status: draft
+body: Keep just the keys passing every listed door. Only Master passes both. East allows Master and
+  Red, West allows Master and Blue, and a blank list rules out no key. For the new receipts Master
+  alone admits both doors. Red rules out West in the second row, Blue rules out East in the third
+  and together they rule out both in the fourth.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: chart.proof
+references:
+- arche.polarity.receipts
+requires:
+- atom: cat.polarity.building
+  capability: apply
+  reason: Use Master on both doors, Red only on East and Blue only on West.
+- atom: cat.quotients.sets
+  capability: apply
+  reason: Check set equality by testing every key or door.
+- atom: cat.quotients.symbols
+  capability: apply
+  reason: All selected entries must pass, with no possible failure on an empty list.
+proves: cat.polarity.chart
+steps:
+- id: bunches
+  output: Check all three keys for each receipt.
+- id: doors
+  output: Check both doors against each resulting bunch.
+  after:
+  - bunches
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.chart
+  scope: Four lines. Each records equality of the bunch and equality of the new receipt by membership
+    cases.

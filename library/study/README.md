@@ -2,6 +2,12 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+[Which keys came back?](polarity.html) starts with a receipt for a bunch
+of keys. Start instead at [the rectangle](polarity.html#comparison) or the
+[book club](polarity.html#return). The three questions work offline with
+or without scripts. Leave the tab open to keep your notes. The
+[proof guide](../evidence/polarity.md) includes answers.
+
 [Can you change the lifts?](sections.html) asks you to reach the same
 room two ways. Try [the table](sections.html#lifts), [the general proof](sections.html#argument)
 or [a change on the right](sections.html#right). Native hints and answers

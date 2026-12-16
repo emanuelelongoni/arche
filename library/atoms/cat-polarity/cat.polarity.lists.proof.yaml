@@ -1,0 +1,43 @@
+id: cat.polarity.lists.proof
+kind: proof
+cluster: cat-polarity
+status: draft
+body: Classify receipts before bunches. Split on the presence of East and then West, obtaining both,
+  East alone, West alone or neither. Each comes back unchanged by the four lines. So each listed bunch
+  writes a receipt returning that bunch. Conversely a closed bunch is returned by its own receipt,
+  which must occur on this list.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: lists.proof
+references:
+- arche.polarity.receipts
+requires:
+- atom: cat.polarity.building
+  capability: apply
+  reason: Use Master on both doors, Red only on East and Blue only on West.
+- atom: cat.polarity.chart
+  capability: apply
+  reason: Use both equalities in each line to verify closure starting on either side.
+- atom: cat.quotients.sets
+  capability: apply
+  reason: Distinguish two possible memberships and exclude any further receipt.
+- atom: cat.polarity.classical
+  capability: apply
+  reason: Split on membership of each door in an arbitrary receipt, including the empty one.
+proves: cat.polarity.lists
+steps:
+- id: receipts
+  output: Exhaust receipts by two membership decisions.
+- id: check
+  output: Each receipt returns, and its bunch returns too.
+  after:
+  - receipts
+- id: exhaust
+  output: Every closed bunch occurs against its own receipt.
+  after:
+  - receipts
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.closedLists
+  scope: The four membership cases in receipts and the two equations per line in chart give both implications
+    for keys and all door sets.

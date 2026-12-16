@@ -1,0 +1,39 @@
+id: cat.polarity.interior.proof
+kind: proof
+cluster: cat-polarity
+status: draft
+body: Read the same values in reverse order. B ⊆ FG(B) becomes FG(B) ≤ B. If B ≤ B′ then B′ ⊆ B, so
+  FG(B′) ⊆ FG(B), giving FG(B) ≤ FG(B′). Idempotence is an equality and stays unchanged.
+source:
+  path: library/sources/S.p392-395.inequalities.json
+  part: interior.proof
+references:
+- arche.polarity.interior
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: The same column set FG(B) occurs in both orders.
+- atom: cat.polarity.dual
+  capability: read
+  reason: Use the order on the column side only.
+- atom: cat.polarity.closures
+  capability: apply
+  reason: Use all three axioms for FG.
+- atom: grp.order.closure-operator
+  capability: apply
+  reason: Check exactly deflation, monotonicity and idempotence.
+- atom: grp.order.poset
+  capability: apply
+  reason: Translate both comparisons with the dual order.
+proves: cat.polarity.interior
+steps:
+- id: down
+  output: Reinterpret the extensive bound.
+- id: same
+  output: Reverse both sides of monotonicity.
+- id: again
+  output: Keep the idempotence equality.
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.interior
+  scope: The three transported properties of FG on the order dual.

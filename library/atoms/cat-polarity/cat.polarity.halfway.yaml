@@ -1,0 +1,22 @@
+id: cat.polarity.halfway
+kind: statement
+cluster: cat-polarity
+status: draft
+body: For any relation, row set A and column set B, FGF(A) = F(A) and GFG(B) = G(B).
+source:
+  path: library/sources/S.p388-391.halfway.json
+  part: halfway
+references:
+- S.p388-391.halfway
+- S.p388-391.bracket
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: cat.quotients.sets
+  capability: read
+  reason: Each equality compares subsets on the same side.
+relations:
+- relation: specialises
+  target: fld.return.triple
+  reason: Take the two powersets and keep just the two triple identities.

@@ -1,0 +1,20 @@
+id: fld.tower.count
+kind: statement
+cluster: tower-basis
+status: draft
+body: |-
+  If F has q elements and E has finite degree d over F then E is
+  finite with qᵈ elements.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: count
+references:
+- F.p204-207.letters
+requires:
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Distinguish the cardinality of F from the dimension of E over F.
+relations:
+- relation: illuminates
+  target: fld.finite.quoted-cardinality
+  reason: This is the count applied to finite simple extensions inside the chosen closure.

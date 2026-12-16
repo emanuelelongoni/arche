@@ -1,0 +1,21 @@
+id: fld.tower.converse
+kind: refuted-claim
+cluster: tower-basis
+status: draft
+body: |-
+  For any fields K and E of finite degree over F in a common
+  extension, if [K : F] divides [E : F], then K ⊆ E.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: converse
+references:
+- arche.tower.proposal
+requires:
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: A given K must lie in the given E.
+relations:
+- relation: contrasts-with
+  target: fld.finite.inclusion
+  reason: The finite-field result concerns specified fields over a finite base in a fixed closure.
+    The proposed implication drops the finite-base hypothesis.

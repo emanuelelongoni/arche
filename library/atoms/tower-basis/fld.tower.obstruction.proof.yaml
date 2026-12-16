@@ -1,0 +1,41 @@
+id: fld.tower.obstruction.proof
+kind: proof
+cluster: tower-basis
+status: draft
+body: |-
+  Count only whole rows. Given K ⊆ E, take finite bases for
+  both steps, using finite dimension of E over F. The degree
+  formula reads [E : F] = [E : K] · [K : F], with [E : K]
+  an integer, so [K : F] divides [E : F].
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: obstruction.proof
+references:
+- arche.tower.relay.answer
+requires:
+- atom: fld.tower.extension
+  capability: apply
+  reason: The inclusion K ⊆ E makes the two given F-extensions a tower.
+- atom: fld.tower.steps
+  capability: apply
+  reason: Finiteness of the full extension supplies finite step bases.
+- atom: fld.tower.degree
+  capability: apply
+  reason: Take the upper degree as the quotient in the divisibility test.
+proves: fld.tower.obstruction
+steps:
+- id: nest
+  output: Include K in E over F.
+- id: bases
+  output: Both steps admit finite bases.
+  after:
+  - nest
+- id: divide
+  output: The upper degree counts the rows of the product basis.
+  after:
+  - bases
+lean:
+  path: lean/Arche/Lessons/TowerBasis.lean
+  declaration: Arche.TowerBasis.obstruction
+  scope: Actual containment of two intermediate fields over one base. Only the larger degree is
+    assumed finite.

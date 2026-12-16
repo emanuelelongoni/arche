@@ -1,0 +1,22 @@
+id: fld.tower.polynomial
+kind: statement
+cluster: tower-basis
+status: draft
+body: |-
+  Quoted facts. For a complex root z of a monic polynomial over
+  ℚ, the minimal polynomial divides every rational polynomial
+  vanishing at z. Its degree is at least two if z is not rational.
+  No divisor of a nonzero polynomial has larger degree.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: polynomial
+references:
+- arche.tower.proposal.answer
+- F.p021-024.minimum
+requires:
+- atom: fld.tower.pair
+  capability: read
+  reason: Interpret the rational scalars inside ℂ.
+annotations:
+  quoted:
+  - minpoly.dvd, minpoly.two_le_natDegree_iff and Polynomial.natDegree_le_of_dvd.

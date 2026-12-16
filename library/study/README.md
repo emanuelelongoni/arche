@@ -134,6 +134,14 @@ basis. Then join two families and construct a functional. The
 [evidence guide](../evidence/basis-extension.md) marks the exact result
 available for a trace calculation.
 
+[How long is one letter?](tower-basis.html) asks you to print a
+message in a smaller field. Follow the coordinates detour in another
+tab or start at [the relay](tower-basis.html#relay). Then
+[test a proposal](tower-basis.html#return) inside the complex
+numbers. Keep your original tab open for your notes.
+The [proof guide](../evidence/tower-basis.md) traces the separate
+basis tests and both counts. It contains answers.
+
 In [Can a growing tower miss a field of eight elements?](finite-towers.html),
 try Roman IV 11.18–19 before looking at his proposed proof. Take the second
 hint to reconstruct the inclusion test, or use the short route. Try another

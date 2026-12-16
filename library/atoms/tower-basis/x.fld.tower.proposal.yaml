@@ -1,0 +1,20 @@
+id: x.fld.tower.proposal
+kind: problem
+cluster: tower-basis
+status: draft
+body: |-
+  Test the proposal that divisible degrees force the proposed
+  intermediate field to lie in the receiver. Take K = ℚ(i) and
+  E = ℚ(√2) in ℂ. Find both degrees and decide whether K ⊆ E.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: proposal
+references:
+- arche.tower.proposal
+requires:
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Read both degrees over ℚ to test whether the first divides the second.
+- atom: fld.tower.pair
+  capability: read
+  reason: Identify the two generators and their ambient field.

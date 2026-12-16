@@ -1,0 +1,38 @@
+id: fld.tower.regroup.proof
+kind: proof
+cluster: tower-basis
+status: draft
+body: |-
+  Collect terms beside one upper vector at a time.
+
+  Split the finite sum into rows. In row i, the scalar cᵢⱼ in E
+  can act through K first. Thus cᵢⱼ(βⱼαᵢ) = (cᵢⱼβⱼ)αᵢ.
+  Distribute backwards in that row. This leaves one coefficient
+  bᵢ = ∑ⱼ cᵢⱼβⱼ in K beside αᵢ.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: regroup.proof
+references:
+- F.p017-020.independent
+requires:
+- atom: fld.tower.grid
+  capability: apply
+  reason: Split the finite set of pairs by its first coordinate.
+- atom: fld.tower.extension
+  capability: apply
+  reason: Both embeddings of F agree on every weight.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Factor the common upper vector out of each sum.
+proves: fld.tower.regroup
+steps:
+- id: rows
+  output: Write one sum over J for each i in I.
+- id: factor
+  output: Each K-valued row letter acts on the corresponding upper vector.
+  after:
+  - rows
+lean:
+  path: lean/Arche/Lessons/TowerBasis.lean
+  declaration: Arche.TowerBasis.regroup
+  scope: Any family of base weights on two finite bases in a compatible scalar tower.

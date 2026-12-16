@@ -1,0 +1,45 @@
+id: fld.tower.product.proof
+kind: proof
+cluster: tower-basis
+status: draft
+body: |-
+  Put the two tests together. By independence the entries are distinct,
+  using the standard injectivity lemma for independent families.
+  Independence and spanning make the products a basis. Apply the
+  coefficient test to this basis to recover the unique array for x.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: product.proof
+references:
+- F.p017-020.spanning
+requires:
+- atom: fld.tower.independent
+  capability: apply
+  reason: Use independence for distinctness and the zero test.
+- atom: fld.tower.spanning
+  capability: apply
+  reason: Include all of E in the span.
+- atom: lin.coords.test
+  capability: apply
+  reason: A finite family needs no support restriction beyond its finite index set.
+proves: fld.tower.product
+steps:
+- id: distinct
+  output: Independence gives injectivity of the family.
+- id: basis
+  output: The two tests give a basis.
+  after:
+  - distinct
+- id: recover
+  output: Coordinates give a unique array for every vector.
+  after:
+  - basis
+relations:
+- relation: illuminates
+  target: lin.coords.test
+  reason: Each setting of the upper basis is itself recorded by lower settings.
+lean:
+  path: lean/Arche/Lessons/TowerBasis.lean
+  declaration: Arche.TowerBasis.product
+  scope: Injectivity, independence, full span and unique finite arrays for arbitrary finite bases,
+    using the coordinate equivalence of key.

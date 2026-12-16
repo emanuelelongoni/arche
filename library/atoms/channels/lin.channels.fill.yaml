@@ -1,0 +1,19 @@
+id: lin.channels.fill
+kind: statement
+cluster: channels
+status: draft
+body: For T normal on a finite-dimensional complex inner product space, the orthogonal complement
+  P of the span of its eigenspaces is zero.
+source:
+  path: library/sources/L.p314-317.eigenbasis.json
+  part: fill
+references:
+- arche.channels.gather
+requires:
+- atom: lin.channels.normal
+  capability: read
+  reason: Read normality as commutation with the adjoint on the finite-dimensional complex inner
+    product space.
+- atom: lin.channels.complement
+  capability: read
+  reason: Use P for the common orthogonal complement of the eigenspaces.

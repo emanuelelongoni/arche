@@ -1,0 +1,59 @@
+{
+  "guide": "library/evidence/channels.md",
+  "imports": {
+    "lin.channels.iterate.proof": {
+      "revision": "d2681dbe2111f9a0026ec8ff3557e3218ec5314e",
+      "test": "tests/channels.lean",
+      "result": "passed",
+      "declaration": "Arche.Channels.iterate",
+      "sha256": "c25edc29ac904a9f35e58f8a8e68abdaf5925b11dbbe260d2a354766ecb1655a",
+      "evidence": "library/evidence/channels.md",
+      "scope": "Every slot of every input, including k = 0 and past the ends."
+    },
+    "lin.channels.count.proof": {
+      "revision": "d2681dbe2111f9a0026ec8ff3557e3218ec5314e",
+      "test": "tests/channels.lean",
+      "result": "passed",
+      "declaration": "Arche.Channels.count",
+      "sha256": "7b4cc190ff670f7819fa5245bb77d915d03ff8dd41a32f801bc90227a6ab71a9",
+      "evidence": "library/evidence/channels.md",
+      "scope": "The actual kernel dimension, via the explicit linear equivalence freeSlots."
+    },
+    "lin.channels.rises.proof": {
+      "revision": "d2681dbe2111f9a0026ec8ff3557e3218ec5314e",
+      "test": "tests/channels.lean",
+      "result": "passed",
+      "declaration": "Arche.Channels.rises",
+      "sha256": "03fdd6f4a21e6c4f03f13f827c9455ffdd059922c752d1109830cd5cf0c56be0",
+      "evidence": "library/evidence/channels.md",
+      "scope": "The first difference equals the sum of the 0 or 1 indicators for every positive threshold."
+    },
+    "lin.channels.drops.proof": {
+      "revision": "d2681dbe2111f9a0026ec8ff3557e3218ec5314e",
+      "test": "tests/channels.lean",
+      "result": "passed",
+      "declaration": "Arche.Channels.drops",
+      "sha256": "8a043ff09571d9bc930d8316f6b83b05fae856d077e22377481cbd3e62516646",
+      "evidence": "library/evidence/channels.md",
+      "scope": "Cardinality of the exact-size filter for any positive k and any coordinate equivalence with the one-step rule."
+    },
+    "lin.channels.sign.proof": {
+      "revision": "d2681dbe2111f9a0026ec8ff3557e3218ec5314e",
+      "test": "tests/channels.lean",
+      "result": "passed",
+      "declaration": "Arche.Channels.signKernel",
+      "sha256": "8fac20931f05caee6d3e9074b2df182a09cf1313d57f57b7f255fce21c2dc633",
+      "evidence": "library/evidence/channels.md",
+      "scope": "Equality of the kernel submodules for both parities."
+    },
+    "lin.channels.twice.proof": {
+      "revision": "d2681dbe2111f9a0026ec8ff3557e3218ec5314e",
+      "test": "tests/channels.lean",
+      "result": "passed",
+      "declaration": "Arche.Channels.twiceMiddle",
+      "sha256": "abb79849c609cd31a36c0fd751b1467862203976e0257e37e4f2d4c3d6a41ca2",
+      "evidence": "library/evidence/channels.md",
+      "scope": "Signed power convention and additive version of Theorem 9.68 for zero blocks of any positive size."
+    }
+  }
+}

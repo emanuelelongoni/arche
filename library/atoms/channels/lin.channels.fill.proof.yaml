@@ -1,0 +1,66 @@
+id: lin.channels.fill.proof
+kind: proof
+cluster: channels
+status: draft
+body: Take x in P. For Tv = zv, ⟨Tx,v⟩ = ⟨x,T*v⟩ vanishes since T*v = z̄v. Thus T maps P into itself.
+  If P is nonzero, its restriction has an eigenvector. The same vector belongs to the original eigenspace
+  and P, impossible by positive definiteness.
+source:
+  path: library/sources/L.p314-317.eigenbasis.json
+  part: fill.proof
+references:
+- arche.channels.gather
+proves: lin.channels.fill
+requires:
+- atom: lin.channels.normal
+  capability: read
+  reason: Read normality as commutation with the adjoint on the finite-dimensional complex inner
+    product space.
+- atom: lin.channels.spaces
+  capability: read
+  reason: Read the eigenvector equation also at the zero vector.
+- atom: lin.channels.complement
+  capability: read
+  reason: Use P for the common orthogonal complement of the eigenspaces.
+- atom: lin.rail.right
+  capability: read
+  reason: Interpret orthogonality by vanishing of the inner product.
+- atom: lin.rail.adjoint
+  capability: apply
+  reason: Move T from the first slot to the second as T*.
+- atom: lin.channels.adjoint
+  capability: apply
+  reason: Replace T*v by the conjugate multiple of v when Tv = zv.
+- atom: lin.rail.slots
+  capability: apply
+  reason: Conjugate the multiplier in the second slot and retain the multiplier in the first.
+- atom: lin.rail.inner
+  capability: apply
+  reason: Use positive definiteness to conclude that a vector orthogonal to itself is zero.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Restrict T to the invariant subspace P.
+- atom: lin.channels.closed
+  capability: apply
+  reason: Keep a split characteristic polynomial for the restriction over ℂ.
+- atom: lin.turn.det
+  capability: read
+  reason: Use the convention χ(t) = det(tI − T), with T expressed in a basis.
+- atom: grp.linear.eigenvalue-over-algebraically-closed-field
+  capability: apply
+  reason: Find an eigenvalue on the putative nonzero finite-dimensional P by Module.End.exists_eigenvalue.
+steps:
+- id: inv
+  output: Show that Tx is orthogonal to each eigenspace.
+- id: restrict
+  output: Find an eigenvalue on a putative nonzero P.
+  after:
+  - inv
+- id: fill
+  output: Exclude its nonzero vector by disjointness with the corresponding original eigenspace.
+  after:
+  - restrict
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.fill
+  scope: The common orthogonal complement is bottom. The restriction need not itself be shown normal.

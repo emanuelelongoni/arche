@@ -1,0 +1,18 @@
+id: lin.channels.report-hint2
+kind: explanation
+cluster: channels
+status: draft
+body: Can a single row contribute more than one new free position in one tick? Which rows still
+  contribute at tick k?
+source:
+  path: library/sources/L.p370-373.count.json
+  part: report-hint2
+references:
+- arche.channels.report
+requires:
+- atom: lin.channels.rows
+  capability: apply
+  reason: Follow the shift independently within each row, filling zeros at the right.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.

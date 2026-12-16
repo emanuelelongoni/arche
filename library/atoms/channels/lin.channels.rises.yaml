@@ -1,0 +1,23 @@
+id: lin.channels.rises
+kind: statement
+cluster: channels
+status: draft
+body: For shifts on rows of lengths sᵢ and any k ≥ 1, the gain dₖ − dₖ₋₁ counts the rows reaching
+  at least k.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: rises
+references:
+- L.p370-373.increase
+requires:
+- atom: lin.channels.rows
+  capability: read
+  reason: Use one row for each zero block and number slots from the left.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+relations:
+- relation: illuminates
+  target: grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers
+  reason: Compare the threshold count there. The groups argument uses kernels of power maps and
+    cardinality ratios.

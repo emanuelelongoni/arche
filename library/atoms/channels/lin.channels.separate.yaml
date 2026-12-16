@@ -1,0 +1,22 @@
+id: lin.channels.separate
+kind: statement
+cluster: channels
+status: draft
+body: Distinct eigenspaces of a normal operator on a finite-dimensional complex inner product space
+  are mutually orthogonal.
+source:
+  path: library/sources/L.p322-325.orthogonal.json
+  part: separate
+references:
+- L.p322-325.separate
+requires:
+- atom: lin.channels.normal
+  capability: read
+  reason: Read normality as commutation with the adjoint on the finite-dimensional complex inner
+    product space.
+- atom: lin.channels.spaces
+  capability: read
+  reason: Read the eigenvector equation also at the zero vector.
+- atom: lin.rail.right
+  capability: read
+  reason: Interpret orthogonality by vanishing of the inner product.

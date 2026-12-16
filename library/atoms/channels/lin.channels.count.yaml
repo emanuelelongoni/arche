@@ -1,0 +1,18 @@
+id: lin.channels.count
+kind: statement
+cluster: channels
+status: draft
+body: Given linear coordinates exhibiting N as independent shifts on a finite family of rows of
+  lengths sᵢ over a field, dₖ = dim ker Nᵏ = ∑ᵢ min(k,sᵢ) for all k ≥ 0.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: count
+references:
+- L.p370-373.minima
+requires:
+- atom: lin.channels.rows
+  capability: read
+  reason: Use one row for each zero block and number slots from the left.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.

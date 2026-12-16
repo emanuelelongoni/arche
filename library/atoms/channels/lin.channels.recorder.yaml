@@ -1,0 +1,22 @@
+id: lin.channels.recorder
+kind: object
+cluster: channels
+status: draft
+body: Over ℂ use the three rows of lengths 4, 2 and 1, each shifted independently left with zero
+  fill.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: recorder
+references:
+- arche.channels.read
+requires:
+- atom: lin.channels.rows
+  capability: read
+  reason: Use one row for each zero block and number slots from the left.
+- atom: lin.turn.fields
+  capability: read
+  reason: Use complex entries including zero and the complex field operations.
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.recorder
+  scope: The concrete shift on arrays with these row lengths.

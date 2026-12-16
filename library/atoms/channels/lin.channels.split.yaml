@@ -1,0 +1,21 @@
+id: lin.channels.split
+kind: definition
+cluster: channels
+status: draft
+body: For a monic polynomial over our field, splitting means being a product of linear factors there,
+  with repetitions allowed. Include the empty product 1. Algebraically closed means all nonconstant
+  polynomials factor into linear factors over that field.
+source:
+  path: library/sources/L.p366-369.channels.json
+  part: split
+references:
+- arche.channels.setup
+requires: []
+annotations:
+  entry:
+  - Assume polynomials over one field and the notion of a monic polynomial.
+relations:
+- relation: illuminates
+  target: fld.choices.splitting
+  reason: The field lesson also transports coefficients. Here the coefficient map is the identity
+    and we include 1.

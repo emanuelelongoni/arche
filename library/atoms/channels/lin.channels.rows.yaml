@@ -1,0 +1,30 @@
+id: lin.channels.rows
+kind: representation
+cluster: channels
+status: draft
+body: Take a finite collection of rows of positive lengths sᵢ. Their entries are coordinates, meaning
+  a linear bijection with all such arrays over a field. In a row of length s the output at j reads
+  input j + 1 when present and zero otherwise. Call this shift a Jordan block at zero. Use column
+  vectors with ones immediately above the diagonal.
+source:
+  path: library/sources/L.p366-369.channels.json
+  part: rows
+references:
+- L.p366-369.channels
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Read a linear operator on a single space over a fixed field.
+- atom: lin.maps.coordinates
+  capability: read
+  reason: Use the supplied coordinate system and its unique entries.
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.tick
+  scope: Linear shift on arbitrary coordinate rows. Zero-based in Lean. The matrix description fixes
+    our convention.
+relations:
+- relation: illuminates
+  target: grp.linear.eg-orders-of-jordan-blocks
+  reason: Here each tick is the shift alone. The group example adds the identity to a shift in positive
+    characteristic.

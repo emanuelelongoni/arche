@@ -1,0 +1,22 @@
+id: lin.channels.power
+kind: statement
+cluster: channels
+status: draft
+body: For any field and operator N, if Nᵏ = 0 for a natural number k, the minimal polynomial divides
+  tᵏ and splits.
+source:
+  path: library/sources/L.p366-369.channels.json
+  part: power
+references:
+- arche.channels.power
+requires:
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.turn.minimal
+  capability: read
+  reason: Use the least monic annihilator, substituting the operator for t and scalar identities
+    for constants.
+- atom: lin.channels.split
+  capability: read
+  reason: Interpret a factorisation over the original coefficient field.

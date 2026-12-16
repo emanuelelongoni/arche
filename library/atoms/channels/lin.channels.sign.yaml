@@ -1,0 +1,15 @@
+id: lin.channels.sign
+kind: statement
+cluster: channels
+status: draft
+body: For any field and linear operator N, ker(−N)ᵏ = ker Nᵏ for every k ≥ 0, taking powers before
+  kernels.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: sign
+references:
+- arche.channels.translate
+requires:
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.

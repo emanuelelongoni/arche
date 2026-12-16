@@ -1,0 +1,52 @@
+id: lin.channels.twice.proof
+kind: proof
+cluster: channels
+status: draft
+body: Pass from −N to N by the sign identity. Each row contributes a nondecreasing minimum. At the
+  next tick the set of rows gaining a slot can only shrink. Subtractions are therefore exact in
+  the natural numbers. Rearrange the drop formula.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: twice.proof
+references:
+- arche.channels.translate
+proves: lin.channels.twice
+requires:
+- atom: lin.channels.rows
+  capability: read
+  reason: Use one row for each zero block and number slots from the left.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.channels.sign
+  capability: apply
+  reason: Transport all three dimensions from −N to N.
+- atom: lin.channels.count
+  capability: apply
+  reason: Compare successive minima to justify both first differences.
+- atom: lin.channels.rises
+  capability: apply
+  reason: Compare the two tail counts row by row.
+- atom: lin.channels.drops
+  capability: apply
+  reason: Rewrite exact multiplicity as the difference of the gains.
+steps:
+- id: signKernel
+  output: Replace kernels for −N by those for N.
+- id: increasing
+  output: Compare the minima at consecutive ticks.
+  after:
+  - signKernel
+- id: decreasing
+  output: Compare the two indicators for reaching a slot.
+  after:
+  - increasing
+- id: twiceMiddle
+  output: Rearrange the exact drop identity.
+  after:
+  - decreasing
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.twiceMiddle
+  scope: Signed power convention and additive version of Theorem 9.68 for zero blocks of any positive
+    size.

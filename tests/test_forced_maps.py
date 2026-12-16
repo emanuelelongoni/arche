@@ -42,3 +42,20 @@ def test_fraction_construction_and_extension_occupy_different_passage_batches():
         rows = json.loads(result.stdout)["detail"]["passage_maps"]
         for part in tasks:
             assert rows[passage + ".maps"]["parts"][part]["solutions"] == ["x.ring.forced." + part + ".solution"]
+
+
+def test_coverage_records_each_public_proof_import_without_counting_witnesses():
+    for passage, targets in [
+        ("R.p073-076", {"descent": "descent", "image": "kernelCase"}),
+        ("R.p109-112", {"denominators": "denominatorTest", "extension": "extensionTest",
+                        "embedding": "embedding"}),
+    ]:
+        result = run_tool("work.py", "coverage", "--edition", "R", "--passage", passage)
+        assert result.returncode == 0, result.stderr + result.stdout
+        checks = json.loads(result.stdout)["formal"]["checks"]
+        for target, declaration in targets.items():
+            entry = checks[f"ring.forced.{target}.proof"]
+            assert entry["status"] == "scope-limited"
+            assert entry["declaration"] == f"Arche.ForcedMaps.{declaration}"
+            assert entry["test"] == "tests/forced_maps.lean"
+        assert {"ring.forced.fibre.witness", "ring.forced.unit.witness"}.isdisjoint(checks)

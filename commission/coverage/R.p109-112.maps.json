@@ -1,0 +1,32 @@
+{
+  "guide": "library/evidence/forced-maps.md",
+  "imports": {
+    "ring.forced.denominators.proof": {
+      "revision": "e046469241d7c2b994b430038af800d2c244f2dd",
+      "test": "tests/forced_maps.lean",
+      "result": "passed",
+      "declaration": "Arche.ForcedMaps.denominatorTest",
+      "sha256": "ec63047d94d048a2cb2b4ff201c5ad7ffb6b7978d66a8a770fdcdc08c93a7a15",
+      "evidence": "library/evidence/forced-maps.md",
+      "scope": "Both directions using map_zero and byDifference. This auxiliary works even for commutative rings."
+    },
+    "ring.forced.embedding.proof": {
+      "revision": "e046469241d7c2b994b430038af800d2c244f2dd",
+      "test": "tests/forced_maps.lean",
+      "result": "passed",
+      "declaration": "Arche.ForcedMaps.embedding",
+      "sha256": "1f4e12664227ed5e7f0b480d9de17b1e192dadf801855d7afcb17abf9152964c",
+      "evidence": "library/evidence/forced-maps.md",
+      "scope": "forced, div_eq_zero_iff and the surviving denominator give a zero numerator via denominatorTest. byDifference closes."
+    },
+    "ring.forced.extension.proof": {
+      "revision": "e046469241d7c2b994b430038af800d2c244f2dd",
+      "test": "tests/forced_maps.lean",
+      "result": "passed",
+      "declaration": "Arche.ForcedMaps.extensionTest",
+      "sha256": "345d3db488470de81f76d8e1eb59b3cd8adee682de0eabb19d58b013ef4d2aad",
+      "evidence": "library/evidence/forced-maps.md",
+      "scope": "denominators proves necessity. nameFraction uses sameFraction. fractionLaws gives the map. everyFraction uses forced and names."
+    }
+  }
+}

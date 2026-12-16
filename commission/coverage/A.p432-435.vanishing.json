@@ -1,0 +1,41 @@
+{
+  "guide": "library/evidence/vanishing.md",
+  "imports": {
+    "geo.vanish.finite.proof": {
+      "revision": "abe2ac3d269aa8526aaab56245d7bed1a2df5c2c",
+      "test": "tests/vanishing.lean",
+      "result": "passed",
+      "declaration": "Arche.Vanishing.finiteReturn",
+      "sha256": "341884dc23a9b8024d6ffa78a141ea15cad0ec0da7c0ea44973d63be9e53254e",
+      "evidence": "library/evidence/vanishing.md",
+      "scope": "separator constructs the polynomial for every outsider by finite induction. finiteReturn checks both inclusions. No assumption that K is infinite."
+    },
+    "geo.vanish.forward.proof": {
+      "revision": "abe2ac3d269aa8526aaab56245d7bed1a2df5c2c",
+      "test": "tests/vanishing.lean",
+      "result": "passed",
+      "declaration": "Arche.Vanishing.forward",
+      "sha256": "c8704d8e7f8aa8c28267722c52c7bbdad776a0765665d4ca1f0df155150f4d01",
+      "evidence": "library/evidence/vanishing.md",
+      "scope": "The initial containment, monotonicity via the same witnessing power and pointTest. No algebraic closedness."
+    },
+    "geo.vanish.pair.proof": {
+      "revision": "abe2ac3d269aa8526aaab56245d7bed1a2df5c2c",
+      "test": "tests/vanishing.lean",
+      "result": "passed",
+      "declaration": "Arche.Vanishing.twoDots",
+      "sha256": "d319ddf610b5f776c0786ad5f0b35d52fdbd6ba686bfa11540e75c00cad39ca5",
+      "evidence": "library/evidence/vanishing.md",
+      "scope": "splitInk and roots give the factorisation and both roots. removeFirst takes the first factor, tests the quotient at the second point and cancels −2i. twoDots uses the second factor theorem and checks the converse."
+    },
+    "geo.vanish.radical.proof": {
+      "revision": "abe2ac3d269aa8526aaab56245d7bed1a2df5c2c",
+      "test": "tests/vanishing.lean",
+      "result": "passed",
+      "declaration": "Arche.Vanishing.pointTest",
+      "sha256": "deb70c8dbe6779f634e8d9c2a7d38bd898c5cbb2adb5349a49cfdfa861d878ab",
+      "evidence": "library/evidence/vanishing.md",
+      "scope": "Any set of field-valued tuples, with no hypothesis of finiteness. Ideal.le_radical chooses one."
+    }
+  }
+}

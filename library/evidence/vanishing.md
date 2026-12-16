@@ -125,3 +125,53 @@ under the same key before commissioning it.
 | M080/M080.q07/survey/investigation | Compare Smith reduction over a PID with abelian invariants, preserving the original presentations and coordinating with M053. |
 | M080/M080.q08/survey/investigation | Construct exterior powers and identify the determinant on the top power, including dimension zero. |
 | M080/M080.q09/survey/investigation | Construct the trace by duality and recover its basis computation. Compare the earlier fixed-point calculations. |
+
+## Reproduction and limits
+
+Use the [browser setup](../study/README.md#reproduce-the-checks)
+and run from the project root. With a matching copy, add
+`--copy "$PDF"` to the corresponding source command.
+
+```sh
+python3 tools/source.py A.p432-435.vanishing
+python3 tools/source.py F.p021-024.conjugates
+python3 tools/source.py geo.vanish.recovery
+python3 tools/validate.py
+python3 tools/gen_anchor_check.py --check
+python3 tools/validate_atoms.py --report
+python3 -m pytest -q tests/test_vanishing.py tests/test_fixing.py tests/test_cube_routes.py tests/test_reduction.py
+NODE_PATH="$PWD/build/study/node_modules" node --test tests/vanishing.test.cjs
+ARCHE_EVIDENCE_READING=vanishing NODE_PATH="$PWD/build/study/node_modules" node --test tests/evidence-notes.test.cjs
+mkdir -p build
+python3 tools/validate_atoms.py --lean-checks > build/vanishing-atoms.lean
+cd lean
+export LEAN_NUM_THREADS=2
+lake exe cache get
+lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda
+lake env lean ../tests/vanishing.lean
+lake env lean --stdin < ../build/vanishing-atoms.lean
+```
+
+Author checks on the content at `abe2ac3d` with integration
+`b2eba18a` used a local copy of the pinned dependency cache.
+Lean 4.37.0-rc1, Mathlib `6ebcce37` and TauCeti `1ecb9b50` built
+the project and both indicated TauCeti targets. The public import
+and generated declaration checks passed. All 14 axiom reports
+listed only `propext`, `Classical.choice` and `Quot.sound`.
+In a disposable copy of the import test, putting P in J instead of
+outside it gave a type mismatch. Omitting algebraic closedness
+left the required instance unsatisfied. No finite replay was used.
+
+The graph, anchors and atom validator passed. The new cluster has
+32 drafts, five proofs and five exact targets. The entry assumption
+for finite induction and equality of tuples has an explicitly empty
+prerequisite list. With the import records added, 23 focused Python
+tests passed. The seven offline browser cases at 320 pixels cover
+direct task entry, staged hints, skipping the introduction and
+keyboard returns. The additional evidence check visited all three
+public files each way, preserving both notes with and without scripts.
+
+Independent proof and teaching review remain open. Check in
+particular the two directions of the point correspondence, the
+strict witness and the change of coefficient field. Owner acceptance
+and learner outcomes remain separate.

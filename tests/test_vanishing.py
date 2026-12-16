@@ -86,3 +86,21 @@ def test_the_automorphism_is_over_the_actual_base_and_uses_a_located_definition(
     assert needs["geo.vanish.conjugation"] == needs["geo.vanish.minimal"] == "apply"
     assert "fld.cube.action" not in needs
     assert proof["lean"]["declaration"] == "Arche.Vanishing.orbit"
+
+
+def test_public_import_receipts_cover_the_five_arguments_without_closing_the_passages():
+    for edition, passage, proofs in (
+        ("A", "A.p432-435", {"finite": "finiteReturn", "pair": "twoDots",
+                             "radical": "pointTest", "forward": "forward"}),
+        ("F", "F.p021-024", {"exchange": "orbit"}),
+    ):
+        result = run_tool("work.py", "coverage", "--edition", edition,
+                          "--passage", passage, "--unit", passage)
+        assert result.returncode == 0, result.stderr + result.stdout
+        data = json.loads(result.stdout)
+        for part, declaration in proofs.items():
+            row = data["formal"]["checks"][f"geo.vanish.{part}.proof"]
+            assert row["declaration"] == "Arche.Vanishing." + declaration
+            assert row["status"] == "scope-limited"
+            assert row["test"] == "tests/vanishing.lean"
+        assert data["release"]["completed"] == 0

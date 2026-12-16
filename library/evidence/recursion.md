@@ -165,3 +165,29 @@ lake env lean ../tests/recursion.lean
 
 All atoms remain draft. These writer checks leave independent
 mathematical and teaching review, integration and owner acceptance open.
+
+## Writer checks
+
+The proof module and public importer at `a2959c08` passed on the
+committed Lean 4.37.0-rc1 pins using a private clone of the Lake
+cache. The aggregate and both TauCeti targets built. The three
+coverage companions index five proof imports. The importer also tests
+the witness, all five solutions, the empty-ticket case and the M022
+application. The nine axiom reports show only `Quot.sound` for
+`dial`, `iterator`, `rows`, `addition` and `stageFor`. The others
+add `propext` and `Classical.choice`. The two finite checks are
+direct Lean proofs. No separate computer algebra replay was used.
+
+In a disposable copy of the public importer, shifting the expected
+sum by one and exchanging the two input points produced type errors
+at `addition`, `numbers` and `numeralPoint`. The latter test checks
+the order actually certified. It makes no claim that addition fails
+to commute.
+
+After merging `9448bec7`, the graph, anchors and atom validator passed.
+The importer and all proof inputs were unchanged. Rebuilding the
+aggregate including the new sine curve module is left to integration.
+The seven offline browser checks use 320 pixels. The three public
+source tests cover all five imports and the separate solution IDs.
+All eleven printed positions were located in the supplied edition
+and all three source records matched its fingerprint.

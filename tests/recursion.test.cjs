@@ -82,7 +82,7 @@ test('enter at Smith’s sketch, check both composites and return to numeral inp
   assert.match(await read(p), /g′.*h′.*T\(w\).*X × A.*A × N.*rival.*unique/s)
   assert.match(await read(p), /numeral.*m \+ n.*classifier/s)
   await fits(p)
-  await follow(p,/resume my diagram/i)
+  await follow(p,/return to my diagram/i)
   assert.equal(await note.inputValue(),'Does cancellation require enough points?')
 })
 

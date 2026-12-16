@@ -31,3 +31,25 @@ def test_find_both_questions_and_their_separate_answers():
     assert read("cat.recursion.parameter.proof")["appearances"] == [
         "S.p250-253.sketch", "arche.recursion.arrows.answer"]
     assert read("cat.recursion.addition.proof")["appearances"] == ["arche.recursion.ticket.answer"]
+
+
+def test_follow_the_proofs_and_solutions_in_each_open_survey():
+    for unit, names, exercises in [
+        ("S.p242-245", ["iterator"], ["paint"]),
+        ("S.p246-249", ["rows", "addition"], ["ticket", "stage"]),
+        ("S.p250-253", ["parameter", "numbers"], ["finish", "check"]),
+    ]:
+        result = run_tool("work.py", "coverage", "--edition", "S", "--passage", unit,
+                          "--unit", unit)
+        assert result.returncode == 0, result.stderr + result.stdout
+        data = json.loads(result.stdout)
+        for part in names:
+            status = data["formal"]["checks"][f"cat.recursion.{part}.proof"]
+            assert status["status"] == "scope-limited"
+            assert status["declaration"] == "Arche.Recursion." + part
+            assert status["test"] == "tests/recursion.lean"
+        for task in exercises:
+            maps = data["detail"]["passage_maps"].values()
+            assert any(row["parts"].get(task, {}).get("solutions") ==
+                       [f"cat.recursion.{task}.solution"] for row in maps)
+        assert data["release"]["completed"] == 0

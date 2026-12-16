@@ -1,0 +1,64 @@
+id: cat.recursion.parameter.proof
+kind: proof
+cluster: cat-recursion
+status: draft
+body: Count rows in E = Cᴬ. Write i = ⟨id_A, z ∘ !⟩ and d = id_A × s. Transpose g ∘ π₂ and h
+  ∘ ev to get j ∶ 1 → E and k ∶ E → E. Use initiality for w ∶ N → E from j with step k. The
+  projections of (r ∘ q) × id and (r × id) ∘ (q × id) agree, so T(r ∘ q) = T(r) ∘ (q × id).
+  Hence T(k ∘ r) = h ∘ T(r). Thus B = T(w) satisfies B ∘ (z × id) = g ∘ π₂ and B ∘ (s × id)
+  = h ∘ B. Set u = B ∘ σ for swap σ. By projections σ ∘ i = (z × id) ∘ ⟨!, id⟩ and σ ∘ d = (s
+  × id) ∘ σ, giving both laws. For a rival b, transpose b ∘ σ to t. Now σ ∘ (z × id) = i ∘ π₂
+  by terminality and projections, and σ ∘ (s × id) = d ∘ σ. The rival laws imply T(t ∘ z) =
+  T(j) and T(t ∘ s) = T(k ∘ t). Uniqueness of transposes gives both iterator laws. Hence t =
+  w. Swap back to get b = u since swapping twice fixes both projections.
+source:
+  path: library/sources/S.p250-253.parameter.json
+  part: parameter.proof
+references:
+- S.p250-253.sketch
+- arche.recursion.arrows.answer
+requires:
+- atom: cat.recursion.reader
+  capability: apply
+  reason: Transpose the two instructions and the rival. Infer equal arrows from equal charts.
+- atom: cat.recursion.nno
+  capability: apply
+  reason: Apply the promise at E for existence of w and later uniqueness.
+- atom: cat.products.binary
+  capability: apply
+  reason: Check chart substitution and both swaps by projections.
+- atom: cat.products.empty
+  capability: apply
+  reason: The two arrows from 1 × A to 1 coincide.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Reassociate the composites in both directions.
+proves: cat.recursion.parameter
+steps:
+- id: move
+  output: Transpose g after π₂ and h after ev.
+- id: iterate
+  output: Obtain the unique w at E.
+  after:
+  - move
+- id: read
+  output: Use both projections to check the substitution rule and read both iterator equations.
+  after:
+  - iterate
+- id: swap
+  output: Precompose with the swap and check the entrance and step.
+  after:
+  - read
+- id: reverse
+  output: Transpose a rival after swapping and recover the same initial value and step.
+  after:
+  - swap
+- id: force
+  output: Use uniqueness twice and undo the swap.
+  after:
+  - reverse
+lean:
+  declaration: Arche.Recursion.parameter
+  path: lean/Arche/Lessons/Category/Recursion.lean
+  scope: Theorem 128 for the stated data via j, k, w, changeInput, the two swaps and transposition
+    of a rival. No assumption about points detecting arrows.

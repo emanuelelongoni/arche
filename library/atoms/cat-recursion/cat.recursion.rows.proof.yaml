@@ -1,0 +1,48 @@
+id: cat.recursion.rows.proof
+kind: proof
+cluster: cat-recursion
+status: draft
+body: Count whole rows at once. Set H(r) = h ∘ r on Cᴬ. Iterate from g using H to obtain w.
+  Exchange (a, n) to read w(n)(a), giving g(a) at zero and h(w(n)(a)) at the next tick. For
+  a rival b take t(n)(a) = b(a, n). At every a the initial and next rows read g(a) and h(t(n)(a)).
+  By equality on inputs these are the two iterator laws. Hence t = w, so all entries of b agree
+  with our answer.
+source:
+  path: library/sources/S.p246-249.rules.json
+  part: rows.proof
+references:
+- arche.recursion.ticket.answer
+requires:
+- atom: cat.exponentials.cards
+  capability: apply
+  reason: Use the set of whole rows as states.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compose to define H and compare each row by its entries.
+- atom: cat.recursion.iterator.proof
+  capability: apply
+  reason: Obtain the unique sequence w, later forcing t = w.
+- atom: x.cat.exponentials.log.solution
+  capability: apply
+  reason: Read w with the second input selecting the row.
+proves: cat.recursion.rows
+steps:
+- id: state
+  output: Use g and H on the function set.
+- id: read
+  output: Evaluate both row rules at a after swapping the inputs.
+  after:
+  - state
+- id: reverse
+  output: Turn b into another iterator solution.
+  after:
+  - read
+- id: force
+  output: Read t = w at n and a.
+  after:
+  - reverse
+lean:
+  declaration: Arche.Recursion.rows
+  path: lean/Arche/Lessons/Category/Recursion.lean
+  scope: Use the iterator once at A → C. Evaluate with the ticket first and recover every rival
+    by equality on inputs. Universes for A and C are independent.

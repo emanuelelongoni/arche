@@ -1,0 +1,24 @@
+id: cat.recursion.rules
+kind: definition
+cluster: cat-recursion
+status: draft
+body: For a fixed start j and step k, the iterator returns one v with v(0) = j and v(s(n)) =
+  k(v(n)). In Smith’s (P), for every g, h ∶ N → N require a unique u ∶ N × N → N. Composing
+  with ⟨id, z ∘ !⟩ gives g. Composing with id × s gives h ∘ u. In Set the equations read u(m,
+  0) = g(m) and u(m, s(n)) = h(u(m, n)). Only g sees m directly.
+source:
+  path: library/sources/S.p246-249.rules.json
+  part: rules
+references:
+- S.p246-249.fixed
+- S.p246-249.rules
+requires:
+- atom: cat.recursion.nno
+  capability: read
+  reason: Read z, s and the fixed-start promise.
+- atom: cat.products.binary
+  capability: read
+  reason: Keep the ticket while supplying zero or updating just the second coordinate.
+- atom: cat.products.empty
+  capability: read
+  reason: Type the unique arrow ! to 1.

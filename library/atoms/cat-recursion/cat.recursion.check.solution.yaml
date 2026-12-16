@@ -1,0 +1,43 @@
+id: cat.recursion.check.solution
+kind: solution
+cluster: cat-recursion
+status: draft
+body: Move the step outside the operation. Fix m. The pairing ⟨[m], z⟩ is the entrance after
+  [m] since ! ∘ [m] is the identity by terminality. The triangle gives [m] = [m + 0]. For a
+  successor index, first apply id × s to the previous pairing. The square applies s to the previous
+  answer. By induction that gives s ∘ [m + n] = [m + s(n)].
+source:
+  path: library/sources/S.p250-253.parameter.json
+  part: check.solution
+references:
+- arche.recursion.arrows.answer
+requires:
+- atom: cat.products.empty
+  capability: apply
+  reason: Identify the composite into 1 with its identity.
+- atom: cat.products.binary
+  capability: apply
+  reason: Recognise both factored pairs.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Reassociate to use the triangle and square.
+- atom: cat.recursion.naturals
+  capability: apply
+  reason: Induct on the ordinary second index and use the sum laws.
+solves: cat.recursion.check
+steps:
+- id: zero
+  output: Factor a zero pair through the entrance.
+- id: advance
+  output: Factor the next pair through id × s.
+  after:
+  - zero
+- id: conclude
+  output: Use the square and induction hypothesis.
+  after:
+  - advance
+lean:
+  declaration: Arche.Recursion.numeralPoint
+  path: lean/Arche/Lessons/Category/Recursion.lean
+  scope: Every operation satisfying the two equations sends ⟨[m], [n]⟩ to [m + n]. No exponential
+    or NNO hypothesis is required.

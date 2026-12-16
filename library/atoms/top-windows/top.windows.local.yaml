@@ -1,0 +1,18 @@
+id: top.windows.local
+kind: definition
+cluster: top-windows
+status: draft
+body: At each x and inside each neighbourhood N of x there is a connected neighbourhood V of x.
+  This is local connectedness. A neighbourhood contains an open set about x.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: local
+references:
+- B.p043-046.windows
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: Use only the neighbourhood convention. Compactness plays no part.
+- atom: top.trace.connected
+  capability: read
+  reason: Check connectedness of V in its own topology.

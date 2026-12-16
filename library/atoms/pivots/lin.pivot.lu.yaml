@@ -1,0 +1,18 @@
+id: lin.pivot.lu
+kind: definition
+cluster: pivots
+status: draft
+body: Over a field, LU for a square matrix A means A = LU with square factors of the same size,
+  L zero above its diagonal with diagonal ones and U zero below its diagonal.
+source:
+  path: library/sources/L.p401-404.lu.json
+  part: lu
+references:
+- L.p401-404.lu
+requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+- atom: lin.pivot.product
+  capability: read
+  reason: Read the coefficients expressing rows by left multiplication.

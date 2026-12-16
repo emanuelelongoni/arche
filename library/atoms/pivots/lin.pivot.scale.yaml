@@ -1,0 +1,18 @@
+id: lin.pivot.scale
+kind: statement
+cluster: pivots
+status: draft
+body: Scaling one row by c multiplies the determinant by c for any scalar, including zero.
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: scale
+references:
+- L.p389-392.scale
+- L.p389-392.summary
+requires:
+- atom: lin.pivot.det
+  capability: read
+  reason: Interpret the determinant of a square matrix over the given field.
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.

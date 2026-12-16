@@ -1,0 +1,20 @@
+id: lin.pivot.det
+kind: representation
+cluster: pivots
+status: draft
+body: Write det A for the usual scalar determinant of a square matrix A over the field. Only properties
+  named at their uses are assumed.
+source:
+  path: library/sources/L.p385-388.triangle.json
+  part: det
+references:
+- arche.pivot.notation
+requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+relations:
+- relation: illuminates
+  target: grp.linear.determinant-laws
+  reason: The group catalogue bundles this input with the permutation formula and further conclusions.
+    Here only the stated part is assumed.

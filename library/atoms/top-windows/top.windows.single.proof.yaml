@@ -1,0 +1,48 @@
+id: top.windows.single.proof
+kind: proof
+cluster: top-windows
+status: draft
+body: U is open as it retains the entire row without the hub. In X, {n} is open and U ∖ {n} is open
+  using the tail from n + 1. They separate U. A component meeting {n} stays in it. The component
+  of ∞ meets no numbered singleton, leaving only ∞.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: single.proof
+references:
+- arche.windows.switch-answer
+requires:
+- atom: top.windows.valid.proof
+  capability: apply
+  reason: At window work in the topology checked by the two rules.
+- atom: top.windows.lamps
+  capability: apply
+  reason: At window and split check membership of the hub and ∞.
+- atom: top.net.arithmetic
+  capability: apply
+  reason: At split use that all indices at least n + 1 differ from n.
+- atom: top.trace.connected
+  capability: apply
+  reason: At contain forbid meeting two sides of the open separation.
+- atom: top.windows.components
+  capability: apply
+  reason: At contain use connectedness of a component and membership of its centre.
+proves: top.windows.single
+steps:
+- id: window
+  output: The subspace U is open in X.
+- id: split
+  output: Split U by each numbered singleton.
+  after:
+  - window
+- id: contain
+  output: Each component meeting a numbered lamp consists of that lamp.
+  after:
+  - split
+- id: remaining
+  output: The component of ∞ has no other point.
+  after:
+  - contain
+lean:
+  path: lean/Arche/Lessons/Windows.lean
+  declaration: Arche.Windows.single
+  scope: All x ∈ panel. Theorem window supplies openness and split supplies the two opens.

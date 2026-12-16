@@ -1,0 +1,21 @@
+id: cat.polarity.images
+kind: statement
+cluster: cat-polarity
+status: draft
+body: For an arbitrary relation, the GF-closed sets are exactly outputs of G. The FG-closed sets are
+  exactly outputs of F. The two maps on these families undo one another.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: images
+references:
+- S.p396-399.ranges
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: grp.order.closure-operator
+  capability: read
+  reason: Use only the three closure axioms and the definition of a closed input.
+- atom: cat.quotients.maps
+  capability: read
+  reason: Recognise the image as the set of actual outputs.

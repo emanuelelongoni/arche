@@ -1,0 +1,32 @@
+id: lin.pivot.blocked.proof
+kind: proof
+cluster: pivots
+status: draft
+body: Let x be the lower left entry of L and a the upper left entry of U. The first column of LU
+  reads (a,xa). The column of W forces a = 0 and xa = 1, impossible.
+source:
+  path: library/sources/L.x12.5.json
+  part: blocked.proof
+references:
+- L.x12.5.answer
+- arche.pivot.swap.answer
+requires:
+- atom: lin.pivot.product
+  capability: apply
+  reason: Expand the matrix product as sums of row entries with the indicated coefficients.
+- atom: lin.pivot.lu
+  capability: apply
+  reason: Check the triangular shapes, lower diagonal and which matrix is their product.
+proves: lin.pivot.blocked
+steps:
+- id: column
+  output: Let x be the lower left entry of L and a the upper left entry of U. The first column of
+    LU reads (a,xa).
+- id: conflict
+  output: The column of W forces a = 0 and xa = 1, impossible.
+  after:
+  - column
+lean:
+  path: lean/Arche/Lessons/Linear/Pivots.lean
+  declaration: Arche.Pivots.noLU
+  scope: No square factors of the stipulated shapes over any field.

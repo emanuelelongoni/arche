@@ -1,0 +1,24 @@
+id: top.windows.window-hint1
+kind: explanation
+cluster: top-windows
+status: draft
+body: Fix a component C in an open U. At another point y of C, what does local connectedness offer
+  in U?
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: window-hint1
+references:
+- arche.windows.window
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.windows.components
+  capability: read
+  reason: Identify the entire connected piece through a specified point.
+- atom: top.windows.local
+  capability: read
+  reason: Read the neighbourhood condition at every point.

@@ -1,0 +1,18 @@
+id: cat.polarity.bounds
+kind: statement
+cluster: cat-polarity
+status: draft
+body: For any relation and all inputs A and B in ordinary inclusion order, A ⊆ GF(A) and B ⊆ FG(B).
+source:
+  path: library/sources/S.p392-395.inequalities.json
+  part: bounds
+references:
+- S.p392-395.conditions
+- S.p392-395.inequalities
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: cat.quotients.symbols
+  capability: read
+  reason: Read both inclusions allowing equality.

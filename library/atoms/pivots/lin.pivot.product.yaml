@@ -1,0 +1,19 @@
+id: lin.pivot.product
+kind: representation
+cluster: pivots
+status: draft
+body: For compatible finite matrices over a field, (PR)ᵢⱼ is the sum of Pᵢₖ Rₖⱼ over k. Row i of
+  P lists the coefficients combining the rows of R. Write eₖ for the column with a single 1 at position
+  k and zeros elsewhere.
+source:
+  path: library/sources/L.p377-380.unique.json
+  part: product
+references:
+- arche.pivot.unique
+requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+- atom: lin.coords.settings
+  capability: read
+  reason: Read finite coefficients with their labels.

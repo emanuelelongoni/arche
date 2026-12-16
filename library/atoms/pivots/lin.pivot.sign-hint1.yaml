@@ -1,0 +1,18 @@
+id: lin.pivot.sign-hint1
+kind: explanation
+cluster: pivots
+status: draft
+body: Which row gives a convenient divisor? Can a multiple of the top row change a first entry below
+  it?
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: sign-hint1
+references:
+- arche.pivot.sign
+requires:
+- atom: x.lin.pivot.sign
+  capability: read
+  reason: Keep the original task and permitted moves in view.
+- atom: lin.pivot.rows
+  capability: apply
+  reason: Calculate new row entries by field arithmetic.

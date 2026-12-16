@@ -1,0 +1,27 @@
+id: cat.polarity.dual
+kind: statement
+cluster: cat-polarity
+status: draft
+body: For any relation retain inclusion on row sets and define B ≤ B′ for column sets to mean B ⊇
+  B′. Then F and G are monotone between these posets, and F(A) ≤ B iff A ⊆ G(B). Thus F is left adjoint
+  to G.
+source:
+  path: library/sources/S.p388-391.halfway.json
+  part: dual
+references:
+- S.p388-391.example
+- S.p388-391.rule
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read F from row sets to columns matching every selected row, and G from column sets to rows
+    matching every selected column.
+- atom: grp.order.poset
+  capability: read
+  reason: Read the opposite order and compare values in the right poset.
+- atom: grp.order.galois-connection
+  capability: read
+  reason: Use just the order-preserving convention for adjoints.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: Interpret monotonicity of each map between its two specified orders.

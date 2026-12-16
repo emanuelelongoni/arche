@@ -1,0 +1,43 @@
+id: lin.pivot.exchange.proof
+kind: proof
+cluster: pivots
+status: draft
+body: Let D(u,v) denote the determinant with all other rows fixed. Put u + v in each, giving determinant
+  zero. Expand one slot at a time to obtain D(u,u) + D(v,u) + D(u,v) + D(v,v). Drop the equal pairs
+  and solve for D(v,u) = −D(u,v).
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: exchange.proof
+references:
+- arche.pivot.exchange
+requires:
+- atom: lin.pivot.det
+  capability: read
+  reason: Interpret the determinant of a square matrix over the given field.
+- atom: lin.pivot.rows
+  capability: apply
+  reason: Calculate new row entries by field arithmetic.
+- atom: lin.pivot.linear
+  capability: apply
+  reason: Split a sum or pull a scalar out of one row slot with all others fixed.
+- atom: lin.pivot.alternating
+  capability: apply
+  reason: Set terms with equal rows at distinct positions to zero.
+proves: lin.pivot.exchange
+steps:
+- id: double
+  output: Let D(u,v) denote the determinant with all other rows fixed. Put u + v in each, giving
+    determinant zero.
+- id: expand
+  output: Expand one slot at a time to obtain D(u,u) + D(v,u) + D(u,v) + D(v,v).
+  after:
+  - double
+- id: cancel
+  output: Drop the equal pairs and solve for D(v,u) = −D(u,v).
+  after:
+  - expand
+lean:
+  path: lean/Arche/Lessons/Linear/Pivots.lean
+  declaration: Arche.Pivots.exchange
+  scope: Any field, two distinct row indices. Expand the two equal sums before isolating the swapped
+    matrix.

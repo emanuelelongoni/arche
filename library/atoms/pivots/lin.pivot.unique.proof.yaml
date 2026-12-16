@@ -1,0 +1,45 @@
+id: lin.pivot.unique.proof
+kind: proof
+cluster: pivots
+status: draft
+body: Assume a difference and take its first column j. If both have a pivot at j, it lies in the
+  first row with only zeros to the left. Higher rows already started. The pivot row indices agree,
+  hence so do the unit columns. If j is free in R use PR = S and the free column test. If free in
+  S reverse roles using QS = R. All cases force equality at j, a contradiction.
+source:
+  path: library/sources/L.p377-380.unique.json
+  part: unique.proof
+references:
+- arche.pivot.unique.answer
+requires:
+- atom: lin.pivot.reduced
+  capability: apply
+  reason: Identify rows with an earlier pivot and the isolated unit column of each.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Expand the matrix product as sums of row entries with the indicated coefficients.
+- atom: lin.pivot.space
+  capability: apply
+  reason: Take combinations in the direction determined by which matrix has a free column.
+- atom: lin.pivot.free
+  capability: apply
+  reason: Recover the first disputed column when free in either matrix.
+proves: lin.pivot.unique
+steps:
+- id: first
+  output: Assume a difference and take its first column j.
+- id: pivot
+  output: If both have a pivot at j, it lies in the first row with only zeros to the left. Higher
+    rows already started. The pivot row indices agree, hence so do the unit columns.
+  after:
+  - first
+- id: free
+  output: If j is free in R use PR = S and the free column test. If free in S reverse roles using
+    QS = R. All cases force equality at j, a contradiction.
+  after:
+  - pivot
+lean:
+  path: lean/Arche/Lessons/Linear/Pivots.lean
+  declaration: Arche.Pivots.uniqueForm
+  scope: All fields and finite m by n matrices. Reduced forms and both systems of row combinations
+    supplied. No existence claim.

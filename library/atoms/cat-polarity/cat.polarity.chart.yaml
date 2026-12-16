@@ -1,0 +1,18 @@
+id: cat.polarity.chart
+kind: statement
+cluster: cat-polarity
+status: draft
+body: The receipt → bunch → receipt lines are both → {M} → both, East → {M,R} → East, West → {M,B}
+  → West and neither → {M,R,B} → neither.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: chart
+references:
+- arche.polarity.receipts
+requires:
+- atom: cat.polarity.building
+  capability: read
+  reason: Read the entire key chart and the two operations.
+- atom: cat.quotients.sets
+  capability: read
+  reason: Read the four sets by their members.

@@ -1,0 +1,34 @@
+id: lin.pivot.two.proof
+kind: proof
+cluster: pivots
+status: draft
+body: Since 1 + 1 = 0, the additive inverse of 1 is 1. The negative of the original determinant
+  is therefore the original determinant itself. Apply the exchange rule.
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: two.proof
+references:
+- arche.pivot.exchange
+requires:
+- atom: lin.pivot.det
+  capability: read
+  reason: Interpret the determinant of a square matrix over the given field.
+- atom: lin.pivot.char
+  capability: apply
+  reason: Identify the inverse of 1 in the additive group.
+- atom: lin.pivot.exchange
+  capability: apply
+  reason: Express the new determinant as the negative of the old one.
+proves: lin.pivot.two
+steps:
+- id: minus
+  output: Since 1 + 1 = 0, the additive inverse of 1 is 1.
+- id: value
+  output: The negative of the original determinant is therefore the original determinant itself.
+    Apply the exchange rule.
+  after:
+  - minus
+lean:
+  path: lean/Arche/Lessons/Linear/Pivots.lean
+  declaration: Arche.Pivots.charTwo
+  scope: Any field of characteristic two. Gives −1 = 1 and determinant equality on exchange.

@@ -1,0 +1,21 @@
+id: cat.polarity.interior
+kind: statement
+cluster: cat-polarity
+status: draft
+body: For the relation adjunction with column sets ordered by reverse inclusion, FG is an interior
+  operator there. In particular FG(B) ≤ B.
+source:
+  path: library/sources/S.p392-395.inequalities.json
+  part: interior
+references:
+- S.p392-395.conditions
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read FG(B) as the columns matching every row of G(B).
+- atom: cat.polarity.dual
+  capability: read
+  reason: Interpret ≤ on column sets.
+- atom: grp.order.closure-operator
+  capability: read
+  reason: Use the three interior clauses only.

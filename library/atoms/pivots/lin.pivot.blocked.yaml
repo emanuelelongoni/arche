@@ -1,0 +1,21 @@
+id: lin.pivot.blocked
+kind: statement
+cluster: pivots
+status: draft
+body: For any field the matrix W with rows (0,1),(1,0) has no LU factorisation.
+source:
+  path: library/sources/L.x12.5.json
+  part: blocked
+references:
+- L.x12.5.answer
+- arche.pivot.swap.answer
+requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+- atom: lin.pivot.product
+  capability: read
+  reason: Read the coefficients expressing rows by left multiplication.
+- atom: lin.pivot.lu
+  capability: read
+  reason: Read the unit lower and upper triangular factors.

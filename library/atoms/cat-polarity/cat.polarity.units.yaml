@@ -1,0 +1,24 @@
+id: cat.polarity.units
+kind: definition
+cluster: cat-polarity
+status: draft
+body: For these poset functors the unit η at A is the arrow A → GF(A) corresponding to the identity
+  of F(A). The counit ε at B is the arrow FG(B) → B corresponding in reverse to the identity of G(B).
+source:
+  path: library/sources/S.p416-419.triangles.json
+  part: units
+references:
+- S.p416-419.triangles
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: cat.polarity.adjunction
+  capability: read
+  reason: Read the natural bijection in the relation-induced poset categories.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the composite from matching endpoints and compare with an identity.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: Read the two families by their components.

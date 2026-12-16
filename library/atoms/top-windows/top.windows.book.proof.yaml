@@ -1,0 +1,45 @@
+id: top.windows.book.proof
+kind: proof
+cluster: top-windows
+status: draft
+body: Take U = X in the agreement result for open subspaces. Paths in the whole space and connected
+  subsets of the whole space give exactly the original two classes.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: book.proof
+references:
+- arche.windows.paths-answer
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: At take X is open in itself.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.trace.paths
+  capability: read
+  reason: Use paths with endpoints at times zero and one.
+- atom: top.windows.path-components
+  capability: read
+  reason: Identify the whole set reachable inside the window.
+- atom: top.windows.local-path
+  capability: read
+  reason: Read the path neighbourhood condition.
+- atom: top.windows.components
+  capability: read
+  reason: Distinguish the connected piece from the set reachable by paths.
+- atom: top.windows.agree.proof
+  capability: apply
+  reason: At take use the open-subspace equality.
+proves: top.windows.book
+steps:
+- id: take
+  output: Use the whole space as the open window.
+- id: identify
+  output: Recover both global components.
+  after:
+  - take
+lean:
+  path: lean/Arche/Lessons/Windows.lean
+  declaration: Arche.Windows.book
+  scope: Specialises agree and rewrites both components in univ.

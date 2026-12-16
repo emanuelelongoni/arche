@@ -8,6 +8,12 @@ or [the arrow category](receipts.html#arrows). Both tasks work offline
 without scripts. Close the survey or proof tab to return to your notes
 before reloading. The [proof guide](../evidence/receipts.md) contains answers.
 
+[Which keys came back?](polarity.html) starts with a receipt for a bunch
+of keys. Start instead at [the rectangle](polarity.html#comparison) or the
+[book club](polarity.html#return). The three questions work offline with
+or without scripts. Leave the tab open to keep your notes. The
+[proof guide](../evidence/polarity.md) includes answers.
+
 [Can you change the lifts?](sections.html) asks you to reach the same
 room two ways. Try [the table](sections.html#lifts), [the general proof](sections.html#argument)
 or [a change on the right](sections.html#right). Native hints and answers
@@ -33,6 +39,13 @@ The reading works offline with or without scripts. Close the sensor
 or evidence tab to resume your notes. The [proof guide](../evidence/tube.md)
 contains answers.
 
+[Who lost the minus sign?](pivots.html) follows an exchange through
+a calculation. Start at the [last pivot](pivots.html#last),
+[reduced forms](pivots.html#unique), [Roman 12.5](pivots.html#swap) or
+[12.6](pivots.html#choice). All six questions work offline without scripts.
+Keep the tab open for notes. The [proof guide](../evidence/pivots.md)
+contains answers.
+
 [Who chose the unit?](bidual.html) asks two workshops to measure
 the same arrow. Start with [the square](bidual.html#square),
 [one star](bidual.html#single) or [a projection](bidual.html#rail).
@@ -46,6 +59,12 @@ to one square and match the resulting quotients. Try a
 [integer module test](factors.html#modules). Native disclosures
 work offline. Keep the tab open to retain your attempt.
 The [proof guide](../evidence/factors.md) contains answers.
+
+[How much can you see through a window?](windows.html) asks which
+pieces stay open. Try the [window test](windows.html#window),
+a [switchboard](windows.html#switch) or the [path question](windows.html#paths).
+All three work offline with or without scripts. Close the extra tab to
+resume your notes. The [proof guide](../evidence/windows.md) contains answers.
 
 [Can you leave the wall?](sine-curve.html) starts with two colours.
 Try [Exercise 2.1](sine-curve.html#colour), [two journeys](sine-curve.html#journey),

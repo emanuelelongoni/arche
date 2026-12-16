@@ -1,0 +1,27 @@
+id: top.windows.path-test
+kind: statement
+cluster: top-windows
+status: draft
+body: A space is locally path connected exactly when every path component of every open U is open
+  in U.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: path-test
+references:
+- arche.windows.paths
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.trace.paths
+  capability: read
+  reason: Use paths with endpoints at times zero and one.
+- atom: top.windows.path-components
+  capability: read
+  reason: Identify the whole set reachable inside the window.
+- atom: top.windows.local-path
+  capability: read
+  reason: Read the path neighbourhood condition.

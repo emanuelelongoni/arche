@@ -1,0 +1,44 @@
+id: cat.polarity.closures.proof
+kind: proof
+cluster: cat-polarity
+status: draft
+body: Stop at the third map. Each composite is extensive by the two inclusions. Each is monotone because
+  two reversals restore direction. Applying G to FGF(A) = F(A) proves GFGF(A) = GF(A). Applying F
+  to GFG(B) = G(B) proves FGFG(B) = FG(B). These are the remaining closure laws.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: closures.proof
+references:
+- S.p396-399.repeat
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: cat.polarity.bounds
+  capability: apply
+  reason: Supply extensivity for both composites.
+- atom: cat.polarity.reversing
+  capability: apply
+  reason: Reverse each comparison twice.
+- atom: cat.polarity.halfway
+  capability: apply
+  reason: Replace three factors under the last map.
+- atom: grp.order.closure-operator
+  capability: apply
+  reason: Check exactly extensivity, monotonicity and idempotence.
+proves: cat.polarity.closures
+steps:
+- id: out
+  output: Each composite is extensive.
+- id: twice
+  output: Two reversals restore the comparison.
+- id: again
+  output: Apply the final map to each triple identity.
+relations:
+- relation: same-idea-as
+  target: fld.return.triple.proof
+  reason: Use the same order argument for GF and exchange sides for FG.
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.closures
+  scope: TowerReturn.roundTrip in both orientations, with the comparison transposed for columns.

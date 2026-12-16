@@ -1,0 +1,39 @@
+id: x.top.windows.window.solution
+kind: solution
+cluster: top-windows
+status: draft
+body: Move to each point of the component and fit a connected neighbourhood there. For the reverse
+  direction, take a smaller open and lift its relatively open component by intersection. This gives
+  the open basis. Taking the whole space gives open global components.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: window.solution
+references:
+- arche.windows.window-answer
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.windows.components
+  capability: read
+  reason: Identify the entire connected piece through a specified point.
+- atom: top.windows.local
+  capability: read
+  reason: Read the neighbourhood condition at every point.
+- atom: top.windows.criterion.proof
+  capability: apply
+  reason: Use the move to every point and both implications.
+- atom: top.windows.basis.proof
+  capability: apply
+  reason: Recover the stronger open refinement.
+- atom: top.windows.whole.proof
+  capability: apply
+  reason: Specialise the test for the final question.
+solves: x.top.windows.window
+lean:
+  path: lean/Arche/Lessons/Windows.lean
+  declaration: Arche.Windows.windowAnswer
+  scope: The equivalence, open basis under local connectedness and whole-space consequence.

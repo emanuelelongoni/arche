@@ -1,0 +1,23 @@
+id: top.windows.restricted
+kind: refuted-claim
+cluster: top-windows
+status: draft
+body: If all components of X are open in X then X is locally connected.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: restricted
+references:
+- arche.windows.switch
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.windows.components
+  capability: read
+  reason: Identify the entire connected piece through a specified point.
+- atom: top.windows.local
+  capability: read
+  reason: Read the neighbourhood condition at every point.

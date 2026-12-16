@@ -1,0 +1,29 @@
+id: lin.pivot.scale.proof
+kind: proof
+cluster: pivots
+status: draft
+body: Pull c out of the chosen row by linearity. The remaining determinant has all original rows.
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: scale.proof
+references:
+- L.p389-392.scale
+requires:
+- atom: lin.pivot.det
+  capability: read
+  reason: Interpret the determinant of a square matrix over the given field.
+- atom: lin.pivot.rows
+  capability: apply
+  reason: Calculate new row entries by field arithmetic.
+- atom: lin.pivot.linear
+  capability: apply
+  reason: Split a sum or pull a scalar out of one row slot with all others fixed.
+proves: lin.pivot.scale
+steps:
+- id: pull
+  output: Pull c out of the chosen row by linearity. The remaining determinant has all original
+    rows.
+lean:
+  path: lean/Arche/Lessons/Linear/Pivots.lean
+  declaration: Arche.Pivots.scale
+  scope: Any field, finite square matrix, one row and arbitrary scalar, including zero.

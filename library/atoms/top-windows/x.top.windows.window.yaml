@@ -1,0 +1,25 @@
+id: x.top.windows.window
+kind: problem
+cluster: top-windows
+status: draft
+body: In a topological space X, is local connectedness equivalent to requiring that in every open
+  U ⊆ X each component be open relative to U? Prove both directions or find a failure. Can the smaller
+  connected neighbourhood be taken open? Explain exactly where U being open matters.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: window
+references:
+- arche.windows.window
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.windows.components
+  capability: read
+  reason: Identify the entire connected piece through a specified point.
+- atom: top.windows.local
+  capability: read
+  reason: Read the neighbourhood condition at every point.

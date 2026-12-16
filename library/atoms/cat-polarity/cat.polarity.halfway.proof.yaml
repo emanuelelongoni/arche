@@ -1,0 +1,49 @@
+id: cat.polarity.halfway.proof
+kind: proof
+cluster: cat-polarity
+status: draft
+body: Compare the receipt before and after the return. Applying F to A ⊆ GF(A) gives FGF(A) ⊆ F(A)
+  by reversal. Apply B ⊆ FG(B) at F(A) to get F(A) ⊆ FGF(A). Antisymmetry gives equality. Apply G
+  to B ⊆ FG(B) and use the first bound at G(B) to obtain the mirror equality by antisymmetry.
+source:
+  path: library/sources/S.p388-391.halfway.json
+  part: halfway.proof
+references:
+- arche.polarity.triple
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: cat.polarity.bounds
+  capability: apply
+  reason: Use each extensive bound once at an original input and once at the opposite output.
+- atom: cat.polarity.reversing
+  capability: apply
+  reason: Apply F or G to the first inclusion in each calculation.
+- atom: grp.order.poset
+  capability: apply
+  reason: Antisymmetry identifies the two subsets.
+proves: cat.polarity.halfway
+steps:
+- id: reverse
+  output: The third output lies in the first.
+- id: middle
+  output: The bound on the other side gives the opposite inclusion.
+- id: agree
+  output: Use antisymmetry and exchange sides.
+  after:
+  - reverse
+  - middle
+  technique: tech.apply-a-galois-map-three-times
+relations:
+- relation: same-idea-as
+  target: grp.order.galois-closure.proof-apply-the-maps-three-times
+  reason: Use the same order of the two bounds as in statement 2.
+- relation: same-idea-as
+  target: fld.return.triple.proof
+  reason: This is the actual argument behind the imported triples lemma.
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.halfway
+  scope: TowerReturn.triples with rectangle and its converse. Both bounds appear in each antisymmetry
+    argument.

@@ -1,0 +1,42 @@
+{
+  "id": "lin.pivot",
+  "scope": "Roman I 10–12. Track determinant changes through a forced exchange. Compare the uniqueness of a reduced matrix with obstruction and freedom in square LU.",
+  "anchors": [
+    {
+      "id": "x.lin.pivot.rules",
+      "gist": "Over a field, derive how scaling, exchanging distinct rows and adding a multiple of another row affect the determinant. Does the matrix need to be invertible? Does the argument divide by two?"
+    },
+    {
+      "id": "x.lin.pivot.sign",
+      "gist": "Over ℚ take rows (0,2,1), (1,3,2), (2,8,7). Is the determinant 4 or −4? Work downwards from left to right with nonzero diagonal pivots, exchanging rows when necessary and adding multiples of the pivot row below. Identify the forced exchange stage, each pivot and the sign."
+    },
+    {
+      "id": "x.lin.pivot.last",
+      "gist": "For rational t take rows (0,2,1), (1,3,2), (2,8,5+t). Swap the first two and clear downwards. Determine the determinant and when this is invertible. Try to make the last diagonal entry 1 by scaling its row. Locate the failure at t = 0."
+    },
+    {
+      "id": "x.lin.pivot.unique",
+      "gist": "Must two reduced matrices of the same size over a field agree if each row of either is a linear combination of rows of the other?"
+    },
+    {
+      "id": "x.lin.pivot.swap",
+      "gist": "Over a field take W with rows (0,1),(1,0). Show W has no LU factorisation. Does allowing an upward row adjustment help?"
+    },
+    {
+      "id": "x.lin.pivot.choice",
+      "gist": "Show that LU factorisation over a field need not be unique. Give two distinct pairs with the same product."
+    }
+  ],
+  "inventory": {
+    "definition": 6,
+    "explanation": 13,
+    "problem": 6,
+    "proof": 10,
+    "refuted-claim": 1,
+    "representation": 3,
+    "solution": 6,
+    "statement": 14,
+    "witness": 1
+  },
+  "blueprint": "library/evidence/pivots.md"
+}

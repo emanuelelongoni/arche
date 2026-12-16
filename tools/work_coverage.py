@@ -334,6 +334,9 @@ def coverage_report(inventory, units, allocation, args, *, inspect=None):
                 parts[key] = {field: atom[field] for field in fields if field in atom}
             result["detail"] = dict(rows[args.focus], parts=parts)
         detail = result.setdefault("detail", rows[args.focus])
+        # A passage can host its own questions and continue an earlier argument.
+        if "backlinks" in rows[args.focus]:
+            detail["backlinks"] = rows[args.focus]["backlinks"]
         if args.part:
             if "informal" in detail or "passage_maps" in detail:
                 name, _, part = args.part.partition("/")

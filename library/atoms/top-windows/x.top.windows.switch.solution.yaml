@@ -1,0 +1,54 @@
+id: x.top.windows.switch.solution
+kind: solution
+cluster: top-windows
+status: draft
+body: Use the larger tail start for intersections and the contributing member for unions. The hub
+  prevents a separation. In U each numbered lamp separates off leaving ∞ alone in its component,
+  although every relative open around ∞ contains a tail. This disproves both global tests. Restrict
+  to lamps 0 and 1 for the reverse failure. Their open singletons give the local refinements and
+  the separation.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: switch.solution
+references:
+- arche.windows.switch-answer
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.windows.components
+  capability: read
+  reason: Identify the entire connected piece through a specified point.
+- atom: top.windows.local
+  capability: read
+  reason: Read the neighbourhood condition at every point.
+- atom: top.windows.lamps
+  capability: read
+  reason: Read both rules and the chosen subspaces.
+- atom: top.windows.valid.proof
+  capability: apply
+  reason: Check both topology rules.
+- atom: top.windows.single.proof
+  capability: apply
+  reason: Find all components after removing the hub.
+- atom: top.windows.global.witness
+  capability: apply
+  reason: Use the tail to exclude local connectedness of X.
+- atom: top.windows.restricted.witness
+  capability: apply
+  reason: Check the attempted test with just one open.
+- atom: top.windows.reverse.witness
+  capability: apply
+  reason: Show independence in the other direction on the two lamps.
+- atom: top.windows.whole.proof
+  capability: apply
+  reason: Deduce openness of the components of the two-lamp subspace.
+solves: x.top.windows.switch
+lean:
+  path: lean/Arche/Lessons/Windows.lean
+  declaration: Arche.Windows.switchAnswer
+  scope: The declared topology board, the assertions of globalFailure and the two-point subspace
+    result pairFailure.

@@ -1,0 +1,43 @@
+id: cat.cues.power.proof
+kind: proof
+cluster: cat-cues
+status: draft
+body: Apply the square test to the membership dictionary. It says (d, x) is reached by r exactly
+  when x belongs to F(d). Set F(d) equal to the set of those x. The test gives the pullback including
+  the top arrow, which must keep the relabelled pair. Any other successful F has identical membership
+  at every d and hence identical values.
+source:
+  path: library/sources/S.p236-239.power.json
+  part: power.proof
+references:
+- arche.cues.programme.answer
+requires:
+- atom: cat.cues.dictionary.proof
+  capability: apply
+  reason: Check the right injection and interpret each accepted pair.
+- atom: cat.cues.square.proof
+  capability: apply
+  reason: Use sufficiency for construction and necessity to force each subset.
+- atom: cat.quotients.sets
+  capability: apply
+  reason: Compare subsets by membership.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: Compare all programme values at each d.
+proves: cat.cues.power
+steps:
+- id: entry
+  output: Membership characterises acceptance.
+- id: construct
+  output: The displayed family passes the test on each pair.
+  after:
+  - entry
+- id: force
+  output: Every competing row has the same members.
+  after:
+  - construct
+lean:
+  declaration: Arche.Cues.power
+  path: lean/Arche/Lessons/Category/Cues.lean
+  scope: The specified family gives a pullback and every successful family equals it, for any
+    injection.

@@ -1,0 +1,31 @@
+id: cat.cues.question.solution
+kind: solution
+cluster: cat-cues
+status: draft
+body: The image of s must be exactly the points whose marks lie in the image of j. Test one point,
+  then lift all requests. The two-valued row marks precisely the image. Equality of rows gives
+  both translations by taking preimages and conversely. Cancel the injections around the two round
+  trips to see they are inverses.
+source:
+  path: library/sources/S.p224-227.classifier.json
+  part: question.solution
+references:
+- arche.cues.square.answer
+requires:
+- atom: cat.cues.square.proof
+  capability: apply
+  reason: Establish the exact test.
+- atom: cat.cues.classifier.proof
+  capability: apply
+  reason: Specialise to the singleton dictionary.
+- atom: cat.cues.same.proof
+  capability: apply
+  reason: Relate agreement to both triangles.
+- atom: cat.cues.inverses.proof
+  capability: apply
+  reason: Cancel each injection.
+solves: cat.cues.question
+lean:
+  declaration: Arche.Cues.squareAnswer
+  path: lean/Arche/Lessons/Category/Cues.lean
+  scope: Assembles the pullback test, unique row, comparison and inverse laws.

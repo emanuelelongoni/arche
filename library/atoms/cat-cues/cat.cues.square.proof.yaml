@@ -1,0 +1,48 @@
+id: cat.cues.square.proof
+kind: proof
+cluster: cat-cues
+status: draft
+body: Test first with one request. On S the commuting equation gives f(s(d)) = j(q(d)). For any
+  f(x) = j(c), a singleton picking x and c lifts to a preimage of x. Conversely, use the test
+  to define q(d) by the unique j-preimage of f(s(d)). If f ∘ a = j ∘ b for maps from T, define
+  u(t) by the unique s-preimage of a(t). Thus s ∘ u = a. Now j(q(u(t))) = f(s(u(t))) = f(a(t))
+  = j(b(t)), so injectivity of j gives q ∘ u = b. Injectivity of s makes u unique.
+source:
+  path: library/sources/S.p224-227.classifier.json
+  part: square.proof
+references:
+- arche.cues.square.answer
+requires:
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Use one cone for necessity and solve every cone for sufficiency.
+- atom: cat.cancel.functions
+  capability: apply
+  reason: Read the two images, select each unique preimage and cancel j and s.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Check the two paths at arbitrary t.
+proves: cat.cues.square
+steps:
+- id: single
+  output: Commutation and a singleton recover the two inclusions.
+- id: entry
+  output: Choose the forced q.
+  after:
+  - single
+- id: lift
+  output: Get the s-preimage for every request.
+  after:
+  - entry
+- id: second
+  output: Cancel j for the second leg.
+  after:
+  - lift
+- id: unique
+  output: Cancel s for uniqueness.
+  after:
+  - second
+lean:
+  declaration: Arche.Cues.square
+  path: lean/Arche/Lessons/Category/Cues.lean
+  scope: Both implications with the top map existential and all request sets in the left universe.

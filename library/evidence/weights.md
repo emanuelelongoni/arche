@@ -151,3 +151,33 @@ lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTh
 lake env lean ../tests/weights.lean
 lake env lean --stdin < ../build/weights-atoms.lean
 ```
+
+## Author checks
+
+On `3f67d395` including integration `16ae995c`, both source lookups,
+the graph and anchor checks, catalogue report and 19 focused Python
+tests passed. The cluster has 43 drafts with prerequisite records,
+nine matched proof targets, four problems with solutions and two
+refuted claims with witnesses. No candidate under test is a gate.
+
+All 16 offline browser tests passed at a width of 320 pixels. The
+focused evidence check additionally visited the eight evidence links
+by keyboard with all four notes present, once with scripts and once
+without. In each mode five visits downloaded local files. The
+unrelated ring fixture was skipped by the reading filter.
+
+The local build reused a private copy of the pinned dependency
+cache, with Lean 4.37.0-rc1, Mathlib `6ebcce37` and TauCeti
+`1ecb9b509`. The project and both TauCeti targets built, the import
+examples passed and all 1,007 generated catalogue checks passed,
+including 17 names from this module. Of 21 axiom reports, `labels`
+used only `Classical.choice`. The other 20 listed `propext`,
+`Classical.choice` and `Quot.sound`. In a disposable import of
+the lesson, weakening strict positivity to nonnegativity and changing
+the blend at zero from 14 to 20 each produced a type mismatch.
+
+These are structural, browser and formal checks by the author.
+No finite replay was used. Independent mathematical reconstruction
+and teaching review of the actual revision, integration testing across
+the programme, owner acceptance and observed learner outcomes remain
+open.

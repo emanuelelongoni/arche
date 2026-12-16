@@ -189,7 +189,7 @@ def test_unfinished_source_reconstruction_is_visible_from_the_short_edition_repo
     assert "rows" not in report
     assert "splitting-field" in report["unsolved"]["F.x11.18"]
     assert report["mathematics"]["parts"] == {"of": 29, "missing": 1, "disputed": 1, "draft": 27}
-    assert report["source"]["passages"] == {"of": 61, "partial": 11, "missing": 50}
+    assert report["source"]["passages"] == {"of": 61, "partial": 12, "missing": 49}
     assert report["release"]["unassessed"] == 212
 
 

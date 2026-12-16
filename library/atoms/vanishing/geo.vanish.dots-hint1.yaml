@@ -1,0 +1,24 @@
+id: geo.vanish.dots-hint1
+kind: explanation
+cluster: vanishing
+status: draft
+body: How do sums and products evaluate at one dot? Which multiple would you test first to check
+  every multiple?
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: dots-hint1
+references:
+- arche.vanish.dots
+requires:
+- atom: lin.turn.fields
+  capability: read
+  reason: Read the marked points i and −i on the complex line.
+- atom: geo.vanish.dictionary
+  capability: read
+  reason: Keep the domains of I and V distinct, with all coordinates in the indicated field.
+- atom: geo.vanish.substitution
+  capability: apply
+  reason: Evaluate sums, products and powers pointwise, fixing coefficients.
+- atom: geo.vanish.principal
+  capability: read
+  reason: Read (g) as all polynomial multiples of g.

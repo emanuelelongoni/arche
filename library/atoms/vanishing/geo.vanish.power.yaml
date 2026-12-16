@@ -1,0 +1,22 @@
+id: geo.vanish.power
+kind: definition
+cluster: vanishing
+status: draft
+body: In a commutative ring with identity the radical √J of an ideal J consists of the f with fⁿ
+  in J for some integer n ≥ 0. Call J radical when √J = J.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: power
+references:
+- A.p432-435.power
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Read two-sided ideals and inclusion in a commutative ring.
+annotations:
+  quoted:
+  - Ideal.radical and Ideal.mem_radical_iff. The ideal axioms for radicals are inherited.
+relations:
+- relation: contrasts-with
+  target: ring.spec.radical
+  reason: The nilradical result concerns the zero ideal and all prime ideals.

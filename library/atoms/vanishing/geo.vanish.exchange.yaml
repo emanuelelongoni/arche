@@ -1,0 +1,35 @@
+id: geo.vanish.exchange
+kind: statement
+cluster: vanishing
+status: draft
+body: The real polynomial X² + 1 has exactly the complex roots i and −i. Both have minimal polynomial
+  X² + 1 over ℝ. Complex conjugation exchanges them, and every real polynomial vanishes at i exactly
+  when it vanishes at −i. With complex coefficients X − i gives 0 and −2i there.
+source:
+  path: library/sources/F.p021-024.conjugates.json
+  part: exchange
+references:
+- F.p021-024.tests
+- arche.vanish.exchange
+requires:
+- atom: lin.turn.fields
+  capability: read
+  reason: Read the real coefficients inside ℂ, the two roots and the value −2i.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read formal polynomials with the indicated coefficient ring.
+- atom: ring.reduction.root
+  capability: read
+  reason: Evaluate at a specified point and recognise vanishing.
+- atom: fld.choices.generator
+  capability: read
+  reason: Use monic polynomials of least degree vanishing at the chosen algebraic input.
+- atom: geo.vanish.conjugate
+  capability: read
+  reason: Compare the minimal polynomials over ℝ, even though the inputs lie in ℂ.
+- atom: geo.vanish.conjugation
+  capability: read
+  reason: Read the specified automorphism of ℂ over ℝ.
+- atom: ring.content.maps
+  capability: read
+  reason: Transport the real coefficients to evaluate in ℂ.

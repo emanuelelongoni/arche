@@ -1,0 +1,24 @@
+id: geo.vanish.field-hint1
+kind: explanation
+cluster: vanishing
+status: draft
+body: How small can x² + 1 get on the real line? Read “at every point” literally, even if the drawing
+  is blank.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: field-hint1
+references:
+- arche.vanish.field
+requires:
+- atom: lin.turn.fields
+  capability: apply
+  reason: Use nonnegativity of the square of a real input.
+- atom: geo.vanish.dictionary
+  capability: read
+  reason: Keep the domains of I and V distinct, with all coordinates in the indicated field.
+- atom: ring.reduction.root
+  capability: read
+  reason: Evaluate at a specified point and recognise vanishing.
+- atom: geo.vanish.principal
+  capability: read
+  reason: Read (g) as all polynomial multiples of g.

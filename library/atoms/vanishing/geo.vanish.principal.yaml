@@ -1,0 +1,31 @@
+id: geo.vanish.principal
+kind: explanation
+cluster: vanishing
+status: draft
+body: For one polynomial g over a field, (g) means the principal ideal consisting of all multiples
+  gh in the same polynomial ring.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: principal
+references:
+- arche.vanish.dots
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read formal polynomials with the indicated coefficient ring.
+- atom: ring.split.ideals
+  capability: read
+  reason: Read two-sided ideals and inclusion in a commutative ring.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret divisibility by a polynomial through a product.
+- atom: ring.chains.span
+  capability: read
+  reason: Generate an ideal from one specified polynomial.
+annotations:
+  quoted:
+  - Ideal.mem_span_singleton in the commutative polynomial ring.
+relations:
+- relation: illuminates
+  target: ring.chains.ordinary
+  reason: That earlier instance treats only the integers.

@@ -1,0 +1,17 @@
+id: geo.vanish.finite
+kind: statement
+cluster: vanishing
+status: draft
+body: For every field K and finite subset S of affine n-space over K, V(I(S)) = S, including S empty.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: finite
+references:
+- arche.vanish.outsider
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Use the field K for both coefficients and coordinates.
+- atom: geo.vanish.dictionary
+  capability: read
+  reason: Keep the domains of I and V distinct, with all coordinates in the indicated field.

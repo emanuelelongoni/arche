@@ -276,3 +276,15 @@ def test_smiths_three_arrow_laws_each_have_their_own_proof_and_a_joint_conclusio
         record = yaml.safe_load((REPO / f"library/atoms/cat-arrows/{proof}.yaml").read_text())
         assert record["proves"] == statement
         assert record["lean"]["declaration"] == "Arche.RoundTrips." + part
+
+
+def test_another_directed_family_is_original_practice_separate_from_its_solution():
+    question = trace("x.fld.finite.another-family")
+    answer = trace("x.fld.finite.another-family.solution")
+    prompt, = question["appearances"]
+    solution, = answer["appearances"]
+    assert prompt != solution
+    assert question["occurrences"][prompt]["role"] == "original-practice"
+    assert answer["occurrences"][solution]["role"] == "independent-solution"
+    assert "pdf" not in question["occurrences"][prompt]
+    assert question["occurrences"][prompt]["order"] < answer["occurrences"][solution]["order"]

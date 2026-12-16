@@ -1,0 +1,23 @@
+id: ring.reduction.binary
+kind: statement
+cluster: ring-reduction
+status: draft
+body: Over 𝔽₂ the quadratic X² + X + 1 takes the value 1 at 0 and 1 and is irreducible.
+source:
+  path: library/sources/A.p302-305.binary.json
+  part: binary
+references:
+- A.p302-305.binary
+requires:
+- atom: ring.forced.reduction
+  capability: read
+  reason: Use residues modulo 2.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read the quadratic as a formal polynomial.
+- atom: ring.reduction.root
+  capability: read
+  reason: Evaluate at the specified inputs.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret irreducibility in 𝔽₂[X].

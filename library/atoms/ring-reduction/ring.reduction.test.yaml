@@ -1,0 +1,27 @@
+id: ring.reduction.test
+kind: statement
+cluster: ring-reduction
+status: draft
+body: For a primitive integer polynomial f and a positive prime p, if the reduction is nonzero of
+  the same degree and irreducible in 𝔽ₚ[X], then f is irreducible in ℤ[X].
+source:
+  path: library/sources/A.p310-313.reduction.json
+  part: test
+references:
+- A.p310-313.reduction
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Compare the degrees of the original and the reduced polynomial.
+- atom: ring.content.maps
+  capability: read
+  reason: Keep X fixed in the coefficient change.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Use a prime field as the target.
+- atom: ring.content.gcd
+  capability: read
+  reason: Specify primitivity over the integers.
+- atom: ring.content.criteria
+  capability: read
+  reason: Test irreducibility in each polynomial ring.

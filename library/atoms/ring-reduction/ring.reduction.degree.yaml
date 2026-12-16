@@ -1,0 +1,24 @@
+id: ring.reduction.degree
+kind: refuted-claim
+cluster: ring-reduction
+status: draft
+body: For every primitive integer polynomial and positive prime, an irreducible reduction implies
+  irreducibility in ℤ[X].
+source:
+  path: library/sources/A.p310-313.reduction.json
+  part: degree
+references:
+- A.p310-313.drop
+requires:
+- atom: ring.content.maps
+  capability: read
+  reason: Keep X fixed in the coefficient change.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Use a prime field as the target.
+- atom: ring.content.gcd
+  capability: read
+  reason: Specify primitivity over the integers.
+- atom: ring.content.criteria
+  capability: read
+  reason: Test irreducibility in each polynomial ring.

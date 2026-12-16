@@ -96,7 +96,19 @@ example {Y : Type v} [TopologicalSpace Y] [CompactSpace Y] [T2Space Y]
     {i : X → Y} {p : Y} (hi : IsEmbedding i) (r : (range i)ᶜ = {p}) (hd : DenseRange i)
     (U : Set Y) (hp : p ∈ U) :
     (IsOpen U ↔ IsCompact (i ⁻¹' U)ᶜ) ∧
-    T2Space X ∧ Local X ∧ ¬ CompactSpace X :=
+    T2Space X ∧ (∀ x : X, ∃ K : Set X, IsCompact K ∧ K ∈ 𝓝 x) ∧ ¬ CompactSpace X :=
   ⟨forced hi r hp, recover hi r hd⟩
+
+-- Zero has at least two distinct compact neighbourhoods.
+example : Local ℕ ∧ ({0} : Set ℕ) ≠ {0, 1} ∧
+    IsCompact ({0} : Set ℕ) ∧ ({0} : Set ℕ) ∈ 𝓝 0 ∧
+    IsCompact ({0, 1} : Set ℕ) ∧ ({0, 1} : Set ℕ) ∈ 𝓝 0 := by
+  refine ⟨singletons.1, ?_, isCompact_singleton, ?_, (finiteTest _).mpr ?_, ?_⟩
+  · intro h
+    have : 1 ∈ ({0} : Set ℕ) := h.symm ▸ (by simp : 1 ∈ ({0, 1} : Set ℕ))
+    simp at this
+  · exact (isOpen_discrete _).mem_nhds rfl
+  · exact (finite_singleton 1).insert 0
+  · exact (isOpen_discrete _).mem_nhds (by simp)
 
 #print axioms Arche.Infinity.ordinary

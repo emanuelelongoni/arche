@@ -195,3 +195,27 @@ Lean run at `1e289e56`. The module, its Separation dependency, public test
 and Lake inputs were byte-identical. An aggregate build including the
 new integration imports remains with the integration check. The focused
 catalogue, graph, anchor, browser and Python checks were rerun.
+
+## Review repairs at `7ed21e79`
+
+After integrating `f239d10b`, the direct lower-bound argument and the
+argument through implication each have a proof atom, a matching Lean
+theorem and a separate application at the full type in the public test.
+Desk hint 1 now points to the four-subset enumeration. The Set comparison
+quotes its order isomorphism at the entrance and at both consumers.
+
+The incremental pinned build passed (18,583 jobs). The import on this
+revision yielded 22 axiom reports containing only propext, Quot.sound
+and Classical.choice. All eight proof fingerprints were refreshed against
+this same revision. The graph and anchor checks passed. The catalogue
+reports 40 drafts with stated prerequisites, eight proofs with exact
+targets and eight reasoned links. All four focused Python tests passed,
+including verification of the eight import records.
+
+All 11 offline Chromium checks passed at 320 × 640. With scripts enabled
+and disabled they exercise direct entries through the fork and the arrow
+category, the visible start of the two-desk question, conditional returns
+to the notes, clearing the notes and keyboard visits to the evidence.
+The repairs await independent recheck and owner acceptance. The
+catalogue-wide declaration check and full Python suite remain with
+integration.

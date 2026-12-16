@@ -177,6 +177,50 @@ test('use the constituent lessons without building the longer readings', async t
 })
 
 for (const scripts of [true, false]) {
+  test('take the dial through sets and groups by keyboard without opening answers, scripts ' + scripts, async t => {
+    const dial = await enter(t, 320, scripts)
+    await dial.getByRole('link', {name: /try the dial/i}).press('Enter')
+    await dial.waitForURL(/pair-codes\.html$/)
+
+    async function visit(page, attempt, question, warning, destination) {
+      const prediction = page.getByRole('textbox', {name: /prediction/i})
+      await prediction.fill(attempt)
+      const next = page.getByRole('region', {name: /optional/i})
+      assert.ok(await next.isVisible(), 'offer a detour with all answers closed')
+      const invitation = await next.innerText()
+      assert.match(invitation, warning)
+      assert.match(invitation, /close.*tab.*return/i)
+      assert.doesNotMatch(invitation, /ℤ|integer|cyclic|fails|suffices/i)
+      const note = next.getByRole('textbox', {name: /question/i})
+      await note.fill(question)
+      await note.press('Tab')
+      const link = next.getByRole('link', {name: /new tab/i})
+      assert.ok(await link.evaluate(a => a === document.activeElement))
+      assert.equal(await page.locator('details[open]').count(), 0)
+      const [tab] = await Promise.all([page.waitForEvent('popup'), page.keyboard.press('Enter')])
+      await tab.waitForLoadState()
+      assert.equal(tab.url(), new URL(destination, index).href)
+      assert.ok(await tab.evaluate(() => window.opener === null))
+      async function resume() {
+        await tab.close()
+        assert.equal(await prediction.inputValue(), attempt)
+        assert.equal(await note.inputValue(), question)
+        assert.equal(await page.locator('details[open]').count(), 0)
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      }
+      return { tab, resume }
+    }
+
+    const sets = await visit(dial, 'East', 'Can I try one cue at a time?',
+      /works through.*sets/i, 'product-test.html')
+    const groups = await visit(sets.tab, 'I need to check both maps.', 'Which readings can I request?',
+      /example.*states.*prove/i, 'one-probe.html')
+    await groups.tab.getByRole('textbox', {name: /prediction/i}).fill('Try addition modulo two.')
+    assert.equal(await groups.tab.locator('details[open]').count(), 0)
+    await groups.resume()
+    await sets.resume()
+  })
+
   test('take B 3.5 through cofinality and back to the proof, scripts ' + scripts, async t => {
     const page = await enter(t, 320, scripts)
     const follow = name => page.getByRole('link', {name, exact: true}).press('Enter')

@@ -1,0 +1,20 @@
+id: fld.indets.tower
+kind: statement
+cluster: indets
+status: draft
+body: Adjoining y to K gives all of E.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: tower
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.coefficients
+  capability: read
+  reason: Use K = k(x) inside E and treat x as a coefficient.
+- atom: fld.tower.extension
+  capability: read
+  reason: Read a base and intermediate fields with their common arithmetic inside E.
+references:
+- arche.indets.base.answer

@@ -1,0 +1,22 @@
+id: fld.indets.pairs-hint2
+kind: explanation
+cluster: indets
+status: draft
+body: Suppose P(X, X + Y) is the zero polynomial. How could a substitution for Y bring back P(U,
+  V)? For P(Y, X + Y), which variable will you replace instead?
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: pairs-hint2
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.slots
+  capability: read
+  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero
+    value.
+- atom: fld.indets.independence
+  capability: read
+  reason: Use the polynomial test over the specified coefficients for the indicated list of entries.
+references:
+- arche.indets.pairs

@@ -1,0 +1,39 @@
+id: fld.indets.original.proof
+kind: proof
+cluster: indets
+status: draft
+body: Read the polynomial back. Evaluating P at x and y embeds P(X,Y) in the fraction field. If
+  the result is zero then injectivity gives P(X,Y) = 0, so P was the zero polynomial.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: original.proof
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.independence
+  capability: read
+  reason: Use the polynomial test over the specified coefficients for the indicated list of entries.
+- atom: fld.indets.slots
+  capability: read
+  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero
+    value.
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Use the injective embedding of the polynomial domain in its fraction field and the expression
+    of every element as a fraction.
+proves: fld.indets.original
+steps:
+- id: identify
+  output: Identify evaluation with the fraction embedding on the generators.
+  after: []
+- id: read
+  output: Use its injectivity on every polynomial.
+  after:
+  - identify
+lean:
+  path: lean/Arche/Lessons/Indets.lean
+  declaration: Arche.Indets.original
+  scope: The two coordinate images in the actual fraction field over any k.
+references:
+- arche.indets.pairs.answer

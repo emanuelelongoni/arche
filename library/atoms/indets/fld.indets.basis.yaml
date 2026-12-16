@@ -1,0 +1,21 @@
+id: fld.indets.basis
+kind: statement
+cluster: indets
+status: draft
+body: The pair x, y generates E over k and is a transcendence basis. Each of x, y and s separately
+  is transcendental over k.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: basis
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.basis-test
+  capability: read
+  reason: Check joint independence below the generated field and algebraicity above it.
+- atom: fld.indets.algebraic
+  capability: read
+  reason: Read a one-slot relation over the given field as algebraicity and its absence as transcendence.
+references:
+- arche.indets.pairs.answer

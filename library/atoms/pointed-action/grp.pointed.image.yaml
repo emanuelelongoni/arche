@@ -1,0 +1,27 @@
+id: grp.pointed.image
+kind: statement
+cluster: pointed-action
+status: draft
+body: Let G act on X and Y with x ∈ X and X transitive. Evaluation f ↦ f(x) is a bijection from equivariant
+  maps X → Y to {y ∈ Y | Stab(x) ≤ Stab(y)}. The inverse sends y to the rule g·x ↦ g·y. No size or transitivity
+  assumption on Y is needed.
+source:
+  path: library/study/pointed-action.html
+  first: 137
+  last: 148
+references: []
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Every input has the form g·x.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: Identify the source of evaluation.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: Read the fixing condition as an inclusion of subgroups.
+relations:
+- relation: illuminates
+  target: grp.actions.maps-between-coset-spaces
+  reason: This evaluates on any transitive source. Parts 1 and 2 use the base coset. The separate transporter
+    formula in part 3 is outside this conclusion.

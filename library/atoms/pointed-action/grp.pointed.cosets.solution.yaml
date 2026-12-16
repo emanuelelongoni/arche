@@ -1,0 +1,64 @@
+id: grp.pointed.cosets.solution
+kind: solution
+cluster: pointed-action
+status: draft
+body: Number gH by g(1) and gK by g(2). Each is the pointed orbit bijection because all three numbers
+  are reached. The partner of H must have label fixed by (2 3), hence 1. This is aK with a = (1 2). Thus
+  gH must go to gaK. Matching equal labels works bijectively and respects all moves since k applies the
+  same permutation in both numberings. Indeed gaK has label g(a(2)) = g(1). The coset K has label 2,
+  so it cannot be the partner. The element (2 3) lies in H and misses K. But h fixes a(2) iff a⁻¹ha fixes
+  2, so H = aKa⁻¹. The same fixed-label test forces R1 to go to B1.
+source:
+  path: library/study/pointed-action.html
+  first: 218
+  last: 235
+references:
+- grp.actions.coset-actions-isomorphic-for-conjugate-subgroups
+solves: grp.pointed.cosets
+requires:
+- atom: grp.pointed.orbit
+  capability: apply
+  reason: Number each coset by the destination of the appropriate starting point.
+- atom: grp.actions.natural-action-s3.transitive
+  capability: apply
+  reason: Identify both orbits with the entire three-letter set.
+- atom: grp.permutations.cycle
+  capability: compute
+  reason: Check both swaps and the only label fixed by (2 3).
+- atom: grp.actions.equivariant-map
+  capability: apply
+  reason: Force the image on every translate, then check the equal-label matching.
+- atom: grp.actions.action
+  capability: apply
+  reason: Translate the fixing equation through a.
+- atom: grp.pointed.lamps
+  capability: apply
+  reason: Apply the fixed-label test at R1.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Interpret H = aKa⁻¹ in terms of h and a⁻¹ha.
+steps:
+- id: number
+  output: The two numberings are equivariant bijections.
+- id: force
+  output: Only label 1 is possible for the partner of H.
+  after:
+  - number
+- id: match
+  output: Matching identical labels gives the required unique function gH ↦ gaK.
+  after:
+  - force
+- id: mark
+  output: K has label 2. The subgroups are distinct but conjugate.
+  after:
+  - force
+- id: return
+  output: The same swap requires B1 as partner of R1.
+  after:
+  - force
+lean:
+  declaration: Arche.Pointed.threeCosets
+  path: lean/Arche/Lessons/Actions/Pointed.lean
+  scope: See labels for both numberings and onlyPartner for the last return. The theorem gives a bijection,
+    its formula, uniqueness among all equivariant functions, the obstruction at the two bases, inequality
+    and conjugacy.

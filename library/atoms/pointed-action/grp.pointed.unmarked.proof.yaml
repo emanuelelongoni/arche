@@ -1,0 +1,40 @@
+id: grp.pointed.unmarked.proof
+kind: proof
+cluster: pointed-action
+status: draft
+body: A possible partner is a·y because Y is transitive. This point reaches every g·y by ga⁻¹. An h fixes
+  a·y iff a⁻¹ha fixes y, by applying a⁻¹ in one direction and a in the other. The pointed criterion at
+  a·y now reads Stab(x) = a Stab(y) a⁻¹. Every isomorphism supplies such an a, and if one exists, the resulting pointed
+  bijection is an isomorphism after forgetting the marks.
+source:
+  path: library/study/pointed-action.html
+  first: 155
+  last: 164
+references:
+- grp.actions.stabilisers-conjugate.proof-move-the-condition
+proves: grp.pointed.unmarked
+requires:
+- atom: grp.pointed.marked
+  capability: apply
+  reason: Apply the pointed criterion at the chosen new partner.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Cover every possible partner by a translate of y.
+- atom: grp.actions.action
+  capability: apply
+  reason: Move the fixing equation through a and a⁻¹ and reach g·y from a·y.
+steps:
+- id: change
+  output: Use any a·y as the partner.
+- id: move
+  output: Move a across the fixing equation.
+- id: forget
+  output: Apply the pointed criterion at this partner in both directions.
+  after:
+  - change
+  - move
+lean:
+  declaration: Arche.Pointed.eraseMarks
+  path: lean/Arche/Lessons/Actions/Pointed.lean
+  scope: Use moveMark and the marked criterion. Conjugacy is written elementwise as h ∈ Stab(x) iff a⁻¹ha
+    ∈ Stab(y) for one common a.

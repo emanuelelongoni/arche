@@ -1,0 +1,22 @@
+id: grp.pointed.wrong-mark.witness
+kind: witness
+cluster: pointed-action
+status: draft
+body: For G = S₃ take H = G₁, K = G₂ and a = (1 2). The equation h(1) = 1 is equivalent to (a⁻¹ha)(2)
+  = 2, so H = aKa⁻¹. In the numbering by destination, the swap (2 3) fixes H but moves K. Thus no equivariant
+  map sends H to K. Matching identical labels does give an unpointed isomorphism.
+source:
+  path: library/study/pointed-action.html
+  first: 218
+  last: 235
+references: []
+refutes: grp.pointed.wrong-mark
+requires:
+- atom: grp.pointed.cosets.solution
+  capability: apply
+  reason: Use the two bijective numberings, the fixed-label obstruction and the calculation of the conjugate.
+lean:
+  declaration: Arche.Pointed.threeCosets
+  path: lean/Arche/Lessons/Actions/Pointed.lean
+  scope: The exact conjugacy equation and impossibility of a map preserving the two marks, alongside
+    the unpointed bijection.

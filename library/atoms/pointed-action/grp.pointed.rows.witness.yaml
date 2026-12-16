@@ -1,0 +1,36 @@
+id: grp.pointed.rows.witness
+kind: witness
+cluster: pointed-action
+status: draft
+body: R1 and B1 have the same stabiliser, all commands fixing 1. Their orbits are the two disjoint rows.
+  Each row is a whole orbit because swaps or the identity reach any number, while colour is unchanged.
+  Matching equal numbers still gives an equivariant bijection.
+source:
+  path: library/study/pointed-action.html
+  first: 51
+  last: 58
+references:
+- grp.actions.false-equal-stabilisers-same-orbit.witness
+refutes: grp.actions.false-equal-stabilisers-same-orbit
+object: grp.pointed.lamps
+requires:
+- atom: grp.pointed.lamps
+  capability: apply
+  reason: Read the ambient action on all six lamps.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Test the command on number 1.
+- atom: grp.actions.orbit
+  capability: apply
+  reason: Use swaps within each row and invariance of colour between rows.
+- atom: grp.permutations.cycle
+  capability: compute
+  reason: Swap the starting number and the desired one.
+- atom: grp.actions.equivariant-map
+  capability: apply
+  reason: Check that matching equal numbers commutes with commands.
+lean:
+  declaration: Arche.Pointed.rows
+  path: lean/Arche/Lessons/Actions/Pointed.lean
+  scope: The two actual orbits, stabiliser equality in the common ambient action and the equivariant
+    bijection preserving numbers.

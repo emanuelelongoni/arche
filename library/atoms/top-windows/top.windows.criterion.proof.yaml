@@ -1,0 +1,50 @@
+id: top.windows.criterion.proof
+kind: proof
+cluster: top-windows
+status: draft
+body: Move the centre. For y in a component C of an open U, local connectedness gives a connected
+  neighbourhood V of y in U. Maximality places V inside C. Thus every y has open room there. The
+  resulting ambient open C equals U ∩ C. Conversely choose an inner open window and use its component
+  as the open connected refinement.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: criterion.proof
+references:
+- arche.windows.window-answer
+requires:
+- atom: top.windows.local
+  capability: apply
+  reason: At move use U as a neighbourhood of y.
+- atom: top.windows.components
+  capability: apply
+  reason: At stay identify the component of y with C and contain V.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At open use the open set test at all y.
+- atom: top.trace.connected
+  capability: apply
+  reason: At open take C as its own ambient open representative.
+- atom: top.windows.basis.proof
+  capability: apply
+  reason: At return obtain an open connected neighbourhood inside the given one.
+proves: top.windows.criterion
+steps:
+- id: move
+  output: Use any y in C as the centre in U.
+- id: stay
+  output: The connected neighbourhood of y stays inside C.
+  after:
+  - move
+- id: open
+  output: C is open in X, hence in U.
+  after:
+  - stay
+- id: return
+  output: An open connected refinement is a connected neighbourhood.
+  after:
+  - open
+lean:
+  path: lean/Arche/Lessons/Windows.lean
+  declaration: Arche.Windows.criterion
+  scope: Uses move and basis, with relative openness expressed by an ambient open and an intersection
+    equality.

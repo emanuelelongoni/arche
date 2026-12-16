@@ -1,0 +1,29 @@
+id: top.windows.book
+kind: statement
+cluster: top-windows
+status: draft
+body: In a locally path connected space the path component and the component of each point coincide.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: book
+references:
+- B.p043-046.path-agreement
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.trace.paths
+  capability: read
+  reason: Use paths with endpoints at times zero and one.
+- atom: top.windows.path-components
+  capability: read
+  reason: Identify the whole set reachable inside the window.
+- atom: top.windows.local-path
+  capability: read
+  reason: Read the path neighbourhood condition.
+- atom: top.windows.components
+  capability: read
+  reason: Distinguish the connected piece from the set reachable by paths.

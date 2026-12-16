@@ -1,0 +1,21 @@
+id: top.windows.switch-hint1
+kind: explanation
+cluster: top-windows
+status: draft
+body: Suppose two disjoint opens covered X. Where would you put the hub? Which rule survives in
+  the window U without the hub?
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: switch-hint1
+references:
+- arche.windows.switch
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.windows.lamps
+  capability: read
+  reason: Read the rule at the hub.

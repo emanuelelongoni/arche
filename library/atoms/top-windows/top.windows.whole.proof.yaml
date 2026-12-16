@@ -1,0 +1,36 @@
+id: top.windows.whole.proof
+kind: proof
+cluster: top-windows
+status: draft
+body: Apply the component criterion with U equal to the whole space. An open relative to X is an
+  open of X.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: whole.proof
+references:
+- arche.windows.window-answer
+requires:
+- atom: top.windows.local
+  capability: apply
+  reason: At choose use the local hypothesis.
+- atom: top.windows.components
+  capability: apply
+  reason: At choose consider a whole-space component.
+- atom: top.windows.criterion.proof
+  capability: apply
+  reason: At choose specialise the forward implication.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At lift intersect the whole space with an open.
+proves: top.windows.whole
+steps:
+- id: choose
+  output: Take U = X.
+- id: lift
+  output: The component is open in X.
+  after:
+  - choose
+lean:
+  path: lean/Arche/Lessons/Windows.lean
+  declaration: Arche.Windows.whole
+  scope: Every component indexed by a point of X.

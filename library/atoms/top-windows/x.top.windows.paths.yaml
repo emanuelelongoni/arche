@@ -1,0 +1,39 @@
+id: x.top.windows.paths
+kind: problem
+cluster: top-windows
+status: draft
+body: Is local path connectedness equivalent to relative openness of the path components in every
+  open U? Prove it and decide whether the smaller neighbourhood can be open. Deduce local connectedness.
+  In a locally path connected space, show that the two kinds of component agree inside every open
+  U. Take the whole space to recover Theorem 2.12 and decide what follows if X is connected too.
+  You may use that path connected sets are connected.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: paths
+references:
+- arche.windows.paths
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.trace.paths
+  capability: read
+  reason: Use paths with endpoints at times zero and one.
+- atom: top.windows.path-components
+  capability: read
+  reason: Identify the whole set reachable inside the window.
+- atom: top.windows.local-path
+  capability: read
+  reason: Read the path neighbourhood condition.
+- atom: top.windows.components
+  capability: read
+  reason: Distinguish the connected piece from the set reachable by paths.
+- atom: top.windows.local
+  capability: read
+  reason: Read the neighbourhood conclusion.
+- atom: top.trace.forward
+  capability: read
+  reason: This implication is available to use.

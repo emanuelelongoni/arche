@@ -1,0 +1,24 @@
+id: top.windows.criterion
+kind: statement
+cluster: top-windows
+status: draft
+body: A space is locally connected exactly when every component of every open U is relatively open
+  in U.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: criterion
+references:
+- arche.windows.window
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.windows.components
+  capability: read
+  reason: Identify the entire connected piece through a specified point.
+- atom: top.windows.local
+  capability: read
+  reason: Read the neighbourhood condition at every point.

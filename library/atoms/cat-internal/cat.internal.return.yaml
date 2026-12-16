@@ -1,0 +1,20 @@
+id: cat.internal.return
+kind: statement
+cluster: cat-internal
+status: draft
+body: |-
+  No topology on the integers permits an internal group in Top with the
+  multiplication function (x,y) ↦ x − y, whatever point and inverse function are
+  proposed.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: return
+references:
+- arche.internal.moving.answer
+requires:
+- atom: cat.internal.group
+  capability: read
+  reason: Keep the same multiplication when interpreting the diagrams.
+- atom: top.limits.continuity
+  capability: read
+  reason: Allow an arbitrary topology on the underlying set.

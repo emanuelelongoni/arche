@@ -54,6 +54,14 @@ Choose the short route if you already know composition. Smith's challenge
 can be attempted separately. The [evidence guide](../evidence/pair-codes.md)
 links each proof to the source records and the pinned Lean checks.
 
+In [Who moved the brackets?](internal-groups.html), decide whether
+the order of packing three numbers matters. Check a pair of routes,
+try the [unit question](internal-groups.html#unit) or start with
+[continuity](internal-groups.html#top). The pairing and inverse image
+reminders open in other tabs. Close them to resume your notes. Notes
+last until reload. The [proof guide](../evidence/internal-groups.md)
+connects the diagrams to their Lean declarations and includes answers.
+
 In [Which stamp goes on the ticket?](set-quotients.html), try the
 clerk’s instruction or [compare the two quotients](set-quotients.html#comparison).
 Use Aluffi’s class formula or the two factorisation laws. Then change
@@ -372,6 +380,7 @@ lake env lean ../tests/two_point_action.lean
 lake env lean ../tests/round_trips.lean
 lake env lean ../tests/opposite.lean
 lake env lean ../tests/pair_codes.lean
+lake env lean ../tests/internal_groups.lean
 lake env lean ../tests/set_quotients.lean
 lake env lean ../tests/evaluation.lean
 lake env lean ../tests/family.lean

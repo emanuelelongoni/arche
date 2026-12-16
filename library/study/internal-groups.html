@@ -9,7 +9,7 @@
 <main>
   <div class="meta">Group objects <span>Draft</span></div>
   <h1>Who moved the brackets?</h1>
-  <p class="lead">Three numbers come through the post. Two are tucked
+  <p class="lead">Three integers come through the post. Two are tucked
     together in a smaller envelope. You can subtract the second of a pair
     from the first. Must you know which pair the sender packed together?</p>
   <p>Keep the order <strong>6, 4, 1</strong>. Try packing the first two
@@ -43,7 +43,7 @@
     <h2 id="question">Can you guarantee the same answer?</h2>
     <p>In a category with binary products and a terminal object, give an
       object G a multiplication m ∶ G × G → G and an inverse candidate
-      i ∶ G → G. Write ! ∶ G → 1 for the unique arrow.</p>
+      i ∶ G → G. Write ! ∶ G → 1 for the unique arrow. In Set the objects are sets and the arrows are functions.</p>
     <p>Starting from (G × G) × G, write two paths to G that multiply
       neighbouring entries first. Explain why repacking is reversible and
       use your subtraction test to decide whether the two answers must
@@ -137,7 +137,8 @@
       prove uniqueness using only the two unit laws, even in a category
       where you can’t check equality on elements?</p>
     <p class="note">For a fresh start, try the paths above first.
-      This challenge assumes pairing, the unit equations and composition.</p>
+      This challenge assumes pairing, the unit equations and composition.
+      Reopen <a href="#draft">the paths</a> if you need the equations.</p>
     <label for="units">My unit argument</label>
     <textarea id="units" rows="3" autocomplete="off"></textarea>
     <details>
@@ -182,7 +183,7 @@
     <p>Exactly which continuity tests must you make for these data to
       give an internal group? Justify both directions. Check what happens
       to the terminal maps and the repacking step too.</p>
-    <p class="note">Assume the five equations from the paths.
+    <p class="note">Use the five equations from <a href="#draft">the paths</a>.
       You may use continuity of constants, projections and composites,
       and the rule that a map into a product is continuous exactly when
       both coordinates are. No separation axiom is assumed.</p>
@@ -225,12 +226,39 @@
           topological group under our convention.</p>
         <p><strong>Back to the envelopes.</strong> What went wrong with
           subtraction? Repacking preserved every entry. The final answers
-          1 and 3 first rule out the multiplication law itself. Equipping
+          1 and 3 rule out associativity. Equipping
           the same integers with a topology could never make those answers equal.</p>
         <a href="#moving">Resume my continuity tests</a>
       </div>
     </details>
     <a href="#draft">Back to my envelopes</a>
   </section>
+  <details class="evidence">
+    <summary>Sources and evidence · Includes answers</summary>
+    <div>
+      <p>Peter Smith, <cite>Introducing Category Theory</cite>, third edition 3.4a,
+        §§15.1–15.2, printed 125–128. Definition 61, Theorem 60 and Theorem 61(1).
+        The envelope problem, full continuity argument and return are Archē’s.
+        The Top converse is an extension.</p>
+      <p><a href="../sources/S.p143-146.internal.json" target="_blank" rel="noopener">Smith locators</a> ·
+        <a href="../atoms/cat-internal/cat.internal.automatic.witness.yaml" target="_blank" rel="noopener">Subtraction</a> ·
+        <a href="../atoms/cat-internal/cat.internal.regroup.proof.yaml" target="_blank" rel="noopener">Regrouping</a> ·
+        <a href="../atoms/cat-internal/cat.internal.group.yaml" target="_blank" rel="noopener">Five equations</a> ·
+        <a href="../atoms/cat-internal/cat.internal.set.proof.yaml" target="_blank" rel="noopener">Set proof</a> ·
+        <a href="../atoms/cat-internal/cat.internal.unique.proof.yaml" target="_blank" rel="noopener">Unit proof</a> ·
+        <a href="../atoms/cat-internal/cat.internal.top.proof.yaml" target="_blank" rel="noopener">Top proof</a> ·
+        <a href="../atoms/cat-internal/cat.internal.return.proof.yaml" target="_blank" rel="noopener">Return proof</a></p>
+      <p>Draft arguments in <code>Arche.InternalGroups</code>. Inspect
+        <code>paths</code>, <code>Products.unitUnique</code>, <code>inTop</code>
+        and <code>noTopology</code> in the
+        <a href="../../lean/Arche/Lessons/Category/InternalGroups.lean" target="_blank" rel="noopener">Lean source</a> ·
+        <a href="../../tests/internal_groups.lean" target="_blank" rel="noopener">Public import</a> ·
+        <a href="../evidence/internal-groups.md" target="_blank" rel="noopener">Proof guide</a></p>
+      <p>Close the new tab or download to keep your notes.</p>
+      <a href="#draft">Resume the paths</a> ·
+      <a href="#units">Resume the unit question</a> ·
+      <a href="#moving">Resume the topology question</a>
+    </div>
+  </details>
 </main>
 </html>

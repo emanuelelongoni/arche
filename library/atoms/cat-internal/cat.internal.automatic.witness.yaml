@@ -1,0 +1,45 @@
+id: cat.internal.automatic.witness
+kind: witness
+cluster: cat-internal
+status: draft
+body: |-
+  Use integer subtraction m((x,y)) = x − y. Start with ((6,4),1). The left path
+  gives 6 − 4 = 2 and 2 − 1 = 1. On the right, regroup to (6,(4,1)), giving 4 −
+  1 = 3 and 6 − 3 = 3. Two different outputs on this one input rule out
+  equality.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: automatic.witness
+references:
+- arche.internal.paths.answer
+requires:
+- atom: cat.internal.regroup
+  capability: apply
+  reason: Form the second input in the given order.
+- atom: cat.internal.pair
+  capability: apply
+  reason: Apply subtraction to the specified pair in each route.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Different values at one input contradict equality.
+refutes: cat.internal.automatic
+relations:
+- relation: same-idea-as
+  target: grp.foundations.eg-subtraction
+  reason: The old test uses three ones. Distinct entries here make it easier to follow the order
+    through α.
+steps:
+- id: left
+  output: Subtract inside the first pair and obtain 1.
+- id: right
+  output: Repack and subtract inside the last pair to obtain 3.
+- id: compare
+  output: The outputs on the same input differ.
+  after:
+  - left
+  - right
+lean:
+  declaration: Arche.InternalGroups.failure
+  path: lean/Arche/Lessons/Category/InternalGroups.lean
+  scope: Integer subtraction is a total function. Check all four differences and refute equality
+    of the composites.

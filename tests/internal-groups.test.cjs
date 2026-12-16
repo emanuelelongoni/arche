@@ -86,3 +86,46 @@ for (const scripted of [true, false]) {
     assert.ok(await field(page, /my two paths/i).evaluate(el => el === document.activeElement))
   })
 }
+
+test('inspect the calculation and proofs without losing any of the three attempts', async t => {
+  const page = await open(t)
+  const attempts = [/my two paths/i, /my unit/i, /my continuity/i]
+  for (const [j, name] of attempts.entries()) await field(page, name).fill('Idea ' + j)
+  await reveal(page, /^Topology hint 1/)
+  assert.equal(await page.evaluate(() => window.find('Arche.InternalGroups')), false)
+  await reveal(page, /^Sources and evidence/)
+  for (const [name, pattern] of [
+    ['Subtraction', /Arche\.InternalGroups\.failure/],
+    ['Regrouping', /Products\.roundTrips/],
+    ['Set proof', /Arche\.InternalGroups\.inSets/],
+    ['Unit proof', /Products\.unitUnique/],
+    ['Top proof', /Arche\.InternalGroups\.inTop/],
+    ['Return proof', /Arche\.InternalGroups\.noTopology/],
+    ['Smith locators', /Definition 61/],
+    ['Lean source', /theorem forgetDiagrams/],
+    ['Public import', /#check_failure/],
+    ['Proof guide', /M018\/S.p143-146/]
+  ]) {
+    const arrival = Promise.race([
+      page.waitForEvent('popup').then(tab => ({ tab })),
+      page.waitForEvent('download').then(download => ({ download }))
+    ])
+    await page.getByRole('link', {name, exact: true}).press('Enter')
+    const {tab, download} = await arrival
+    if (tab) {
+      assert.equal(await tab.evaluate(() => window.opener === null), true)
+      assert.match(await tab.locator('body').innerText(), pattern)
+      await tab.close()
+    } else {
+      let body = ''
+      for await (const chunk of await download.createReadStream()) body += chunk
+      assert.match(body, pattern)
+    }
+  }
+  await fits(page)
+  for (const [j, name] of attempts.entries()) assert.equal(await field(page, name).inputValue(), 'Idea ' + j)
+  assert.match(await read(page), /Locate the product/)
+  assert.doesNotMatch(await read(page), /jointly continuous/)
+  await follow(page, /resume the topology/i)
+  assert.ok(await field(page, /my continuity/i).evaluate(el => el === document.activeElement))
+})

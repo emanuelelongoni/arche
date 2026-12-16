@@ -9,6 +9,7 @@ section
 variable {C : Type u} [Category.{v} C] (P : Products C) (G : C)
 variable (m : P.prod G G ⟶ G) (e : P.one ⟶ G) (i : G ⟶ G)
 #check_failure P.rightStep m ≫ P.regroup G
+#check_failure (P.leftStep m ≫ m = P.rightStep m ≫ m)
 example : (P.regroup G ≫ P.undo G = 𝟙 _) ∧ (P.undo G ≫ P.regroup G = 𝟙 _) :=
   P.roundTrips G
 example : P.Internal m e i ↔
@@ -62,34 +63,14 @@ end
 #print axioms Arche.InternalGroups.inSets
 #print axioms Arche.InternalGroups.inTop
 
-open Lean in
-run_cmd do
-  for (decl, steps) in [
-      (``Products.readings, [``Arche.PairCodes.sameReadings, ``Products.binary]),
-      (``Products.roundTrips, [``Products.readings, ``Products.first, ``Products.second]),
-      (``Products.feed, [``Products.unique, ``Products.first, ``Products.second]),
-      (``Products.reset, [``Products.terminal, ``Category.assoc]),
-      (``Products.atPoint, [``Products.feed, ``Products.reset]),
-      (``Products.unitUnique, [``Products.atPoint]),
-      (``Arche.InternalGroups.failure, [``Arche.InternalGroups.trace, ``types_congr_hom]),
-      (``inSets, [``Arche.InternalGroups.trace, ``types_congr_hom, ``ConcreteCategory.hom_ext]),
-      (``pointContinuous, [``point, ``continuous_const]),
-      (``forgetDiagrams, [``forgetEquality, ``inSets]),
-      (``inTop, [``pointContinuous, ``forgetDiagrams, ``ContinuousMap.continuous])] do
-    let .thmInfo info ← getConstInfo decl | throwError "expected a theorem"
-    for step in steps do
-      unless info.value.getUsedConstants.contains step do logError "{decl} must use {step}"
-    for ax in ← collectAxioms decl do
-      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
-        throwError "{decl} depends on {ax}"
-
-example [TopologicalSpace ℤ] (e : PUnit → ℤ) (i : ℤ → ℤ) :
+example (T : TopologicalSpace ℤ) (e : PUnit → ℤ) (i : ℤ → ℤ) :
+    letI : TopologicalSpace ℤ := T
     ¬ ∃ (M : TopCat.of (ℤ × ℤ) ⟶ TopCat.of ℤ)
         (E : TopCat.of PUnit ⟶ TopCat.of ℤ)
         (I : TopCat.of ℤ ⟶ TopCat.of ℤ),
       (M : ℤ × ℤ → ℤ) = subtractPair ∧ (E : PUnit → ℤ) = e ∧ (I : ℤ → ℤ) = i ∧
       spaces.Internal (G := TopCat.of ℤ) M E I :=
-  noTopology e i
+  noTopology T e i
 #print axioms Arche.InternalGroups.noTopology
 
 example {C : Type u} [Category.{v} C] (P : Products C) (G : C) {X : Type w}
@@ -105,8 +86,19 @@ example {C : Type u} [Category.{v} C] (P : Products C) (G : C) {X : Type w}
 open Lean in
 run_cmd do
   for (decl, steps) in [
+      (``Products.readings, [``Arche.PairCodes.sameReadings, ``Products.binary]),
+      (``Products.roundTrips, [``Products.readings, ``Products.first, ``Products.second]),
+      (``Products.feed, [``Products.unique, ``Products.first, ``Products.second]),
+      (``Products.reset, [``Products.terminal, ``Category.assoc]),
+      (``Products.atPoint, [``Products.feed, ``Products.reset]),
+      (``Products.unitUnique, [``Products.atPoint]),
+      (``Arche.InternalGroups.failure, [``Arche.InternalGroups.trace, ``types_congr_hom]),
+      (``inSets, [``Arche.InternalGroups.trace, ``types_congr_hom, ``ConcreteCategory.hom_ext]),
+      (``pointContinuous, [``point, ``continuous_const]),
+      (``forgetDiagrams, [``forgetEquality, ``inSets]),
       (``noTopology, [``inTop, ``inSets, ``Arche.InternalGroups.failure]),
-      (``Arche.InternalGroups.paths, [``Arche.InternalGroups.failure, ``Products.roundTrips, ``point, ``inSets])] do
+      (``Arche.InternalGroups.paths, [``Arche.InternalGroups.failure, ``Products.roundTrips, ``point, ``inSets]),
+      (``inTop, [``pointContinuous, ``forgetDiagrams, ``ContinuousMap.continuous])] do
     let .thmInfo info ← getConstInfo decl | throwError "expected a theorem"
     for step in steps do
       unless info.value.getUsedConstants.contains step do logError "{decl} must use {step}"

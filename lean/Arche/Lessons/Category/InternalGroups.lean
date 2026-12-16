@@ -239,4 +239,28 @@ theorem inTop {X : Type u} [TopologicalSpace X]
       TopCat.ofHom ⟨i, hi⟩, rfl, rfl, rfl, ?_⟩
     exact (forgetDiagrams _ _ _).mpr laws
 
+
+/-- The arithmetic obstruction survives every change of topology. -/
+theorem noTopology (T : TopologicalSpace ℤ) (e : PUnit → ℤ) (i : ℤ → ℤ) :
+    letI : TopologicalSpace ℤ := T
+    ¬ ∃ (M : TopCat.of (ℤ × ℤ) ⟶ TopCat.of ℤ)
+        (E : TopCat.of PUnit ⟶ TopCat.of ℤ)
+        (I : TopCat.of ℤ ⟶ TopCat.of ℤ),
+      (M : ℤ × ℤ → ℤ) = subtractPair ∧ (E : PUnit → ℤ) = e ∧ (I : ℤ → ℤ) = i ∧
+      spaces.Internal (G := TopCat.of ℤ) M E I := by
+  let : TopologicalSpace ℤ := T
+  intro candidate
+  have ordinary := ((inTop subtractPair e i).mp candidate).1
+  have diagrams := (inSets subtractPair e i).mpr ordinary
+  exact failure.2.2.2.2 diagrams.1
+
+theorem paths {C : Type u} [Category.{v} C] (P : Products C) (G : C) {X : Type w}
+    (m : X × X → X) (e : PUnit.{w+1} → X) (i : X → X) :
+    (¬ (sets.leftStep (G := ℤ) (↾subtractPair) ≫ ↾subtractPair =
+       sets.regroup ℤ ≫ sets.rightStep (G := ℤ) (↾subtractPair) ≫ ↾subtractPair)) ∧
+    ((P.regroup G ≫ P.undo G = 𝟙 _) ∧ (P.undo G ≫ P.regroup G = 𝟙 _)) ∧
+    (∀ a : X, ∃! pointName : PUnit.{w+1} → X, pointName .unit = a) ∧
+    (sets.Internal (G := X) (↾m) (↾e) (↾i) ↔ Ordinary m (e .unit) i) :=
+  ⟨failure.2.2.2.2, P.roundTrips G, point, inSets m e i⟩
+
 end Arche.InternalGroups

@@ -1,0 +1,42 @@
+id: cat.bidual.journey.proof
+kind: proof
+cluster: cat-bidual
+status: draft
+body: Either composite acts as D on objects and arrows. Take E from the identity to the first
+  and E⁻¹ back from the second. On the outward functor the triangle compares E_V followed by
+  its inverse with the identity.
+source:
+  path: library/sources/S.p333-336.equivalence.json
+  part: journey.proof
+references:
+- arche.bidual.journey.answer
+requires:
+- atom: cat.bidual.equivalence
+  capability: apply
+  reason: Supply the two functors and comparisons.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Compute both composites on objects and arrows.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compare the composite of inverse arrows with the identity.
+- atom: cat.bidual.natural.proof
+  capability: apply
+  reason: Use E and its natural inverse.
+proves: cat.bidual.journey
+steps:
+- id: trips
+  output: Identify both composites with D.
+- id: compare
+  output: Supply the two natural isomorphisms.
+  after:
+  - trips
+- id: triangle
+  output: Cancel the components.
+  after:
+  - compare
+lean:
+  declaration: Arche.Bidual.journey
+  path: lean/Arche/Lessons/Category/Bidual.lean
+  scope: An actual CategoryTheory.Equivalence with the specified functors, unit, counit and
+    outward triangle.

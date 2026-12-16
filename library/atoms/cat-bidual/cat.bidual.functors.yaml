@@ -1,0 +1,21 @@
+id: cat.bidual.functors
+kind: definition
+cluster: cat-bidual
+status: draft
+body: For categories C and D write [C,D] for the category of functors C → D and natural transformations
+  with componentwise composition and identities.
+source:
+  path: library/sources/S.p345-348.functors.json
+  part: functors
+references:
+- S.p345-348.functors
+requires:
+- atom: cat.forget.functor
+  capability: read
+  reason: Identify the objects.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: Compose components of two arrows at a fixed object.
+- atom: cat.products.arrows
+  capability: read
+  reason: Use the category operations on each component.

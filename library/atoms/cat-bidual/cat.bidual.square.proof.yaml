@@ -1,0 +1,45 @@
+id: cat.bidual.square.proof
+kind: proof
+cluster: cat-bidual
+status: draft
+body: Choose v in V and k in W*. Across then down gives E_W(f(v))(k) = k(f(v)). Down then across
+  gives f**(E_V(v))(k) = E_V(v)(f*(k)) = k(f(v)). Equal readings at all k give equal functionals.
+  Vary v to conclude.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: square.proof
+references:
+- S.p305-308.paths
+requires:
+- atom: cat.bidual.linear
+  capability: apply
+  reason: Treat the two evaluations as arrows.
+- atom: cat.bidual.evaluation
+  capability: apply
+  reason: Substitute a vector into each reading.
+- atom: cat.bidual.pull
+  capability: apply
+  reason: Use precomposition first at k and then at E_V(v).
+- atom: cat.square.paths
+  capability: apply
+  reason: Follow both paths in order.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use equality on inputs twice.
+proves: cat.bidual.square
+steps:
+- id: across
+  output: Read the result of f at k.
+- id: down
+  output: Evaluate at the pulled-back functional.
+  after:
+  - across
+- id: agree
+  output: Vary k and v.
+  after:
+  - down
+lean:
+  declaration: Arche.Bidual.square
+  path: lean/Arche/Lessons/Category/Bidual.lean
+  scope: readings checks both routes. Two linear-map extensionalities turn readings into the
+    equality.

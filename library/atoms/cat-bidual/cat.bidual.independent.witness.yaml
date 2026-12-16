@@ -1,0 +1,41 @@
+id: cat.bidual.independent.witness
+kind: witness
+cluster: cat-bidual
+status: draft
+body: Read the same pair (1,1) in the two bases (1) and (2). In basis (b), J_b(xb)(yb) = xy
+  since b*(b) = 1. Thus the first reading is 1, the second is (1/2)(1/2) = 1/4. Both are isomorphisms,
+  with different values.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: independent.witness
+references:
+- arche.bidual.unit.answer
+requires:
+- atom: cat.bidual.matching.proof
+  capability: apply
+  reason: Supply the two actual isomorphisms.
+- atom: lin.maps.coordinates
+  capability: apply
+  reason: Use the coefficient 1/2 of 1 in the second basis.
+- atom: lin.maps.dual
+  capability: apply
+  reason: Evaluate each basis functional at its own vector.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Pull the two coefficients out separately.
+refutes: cat.bidual.independent
+steps:
+- id: units
+  output: Use 1 and 2 as bases of the real line.
+- id: scale
+  output: Scale each argument separately.
+  after:
+  - units
+- id: compare
+  output: One fixed input pair distinguishes the functions.
+  after:
+  - scale
+lean:
+  declaration: Arche.Bidual.workshops
+  path: lean/Arche/Lessons/Category/Bidual.lean
+  scope: oneBasis, twoBasis, countTwice and explicit inequality of the linear equivalences.

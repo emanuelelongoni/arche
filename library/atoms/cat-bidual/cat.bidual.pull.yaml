@@ -1,0 +1,21 @@
+id: cat.bidual.pull
+kind: definition
+cluster: cat-bidual
+status: draft
+body: For f ∶ V → W linear over one field K, define f*(k) = k ∘ f for k in W*. Write f** for
+  the same construction applied to f*.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: pull
+references:
+- S.p305-308.pull
+requires:
+- atom: cat.bidual.dual
+  capability: read
+  reason: Read the domains of the input and output functionals.
+- atom: lin.maps.linear
+  capability: read
+  reason: Keep f over the same field.
+- atom: cat.products.arrows
+  capability: read
+  reason: Compose in the order f then k.

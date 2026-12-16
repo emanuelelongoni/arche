@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who chose the unit? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<style>
+main { overflow-wrap: anywhere }
+.rule { display: block; color: var(--green); margin: .7rem auto; text-align: center }
+</style>
+<body>
+<header><strong>Archē</strong> Category theory · Linear algebra</header>
+<main>
+<div class="meta">Smith 33–37 <span>Draft</span></div>
+<h1>Who chose the unit?</h1>
+<p class="lead">Hand me an arrow on a line. I’ll turn it into a ruler for measuring other arrows. If you ask for the same service next door, will our readings agree?</p>
+<nav class="note" aria-label="Ways in"><a href="#unit">Two workshops</a> · <a href="#square">The square</a> · <a href="#single">One star</a> · <a href="#rail">A projection</a></nav>
+<p class="note">We start on the real line. The square will work over any field. Keep this tab open for your private notes. Edit or clear them here before reloading. Answers are for comparison, including if you took a different route.</p>
+<section id="unit" aria-labelledby="first">
+<h2 id="first">Two workshops</h2>
+<p>On the real line a ruler is a linear function to ℝ. It respects addition and scaling. Its zero is fixed, but where should its mark for one go?</p>
+<fieldset>
+<legend>Choose a way in</legend>
+<label><input name="prior" type="radio" value="learn" checked> Build a ruler</label>
+<label><input name="prior" type="radio" value="known"> I know dual vectors</label>
+</fieldset>
+<p class="guided">Count in steps of some nonzero b. The number of steps to y may be negative or fractional. Call that number b*(y). In other words y = b*(y)b. This is the coordinate function for the one-vector basis (b).</p>
+<p class="short">For a nonzero b use the dual vector b* of the one-vector basis (b), so b*(b) = 1.</p>
+<p>In either workshop the rule is the same. Send b to b*, the ruler that reads one at b. Extend linearly to a map J<sub>b</sub>. So for input x, the output J<sub>b</sub>(x) is itself a function. Try it on a second input y.</p>
+<p>One workshop uses b = 1, the other b = 2. Hold <strong>both</strong> arrows still at x = y = 1. Predict the two readings J<sub>b</sub>(x)(y). Is this a reversible way to turn arrows into rulers in each workshop? Is it the same identification?</p>
+<label for="reading">My reading</label><textarea rows="3" id="reading" autocomplete="off"></textarea>
+<p class="note"><a href="basis-extension.html#functional" target="_blank" rel="noopener">Try one coefficient</a> in another tab to see why prescribing the values on a basis is enough. <a href="#reading">Resume my reading</a></p>
+<details><summary>Unit hint 1</summary><p>How many steps does x take in each workshop? Use that coefficient to scale the whole ruler.</p></details>
+<details><summary>Unit hint 2</summary><p>Now count the steps to y. For reversibility, take the rule sending a basis to a basis and run the matching backwards. You may assume that the coordinate functions of a finite basis form a basis for all the linear functionals, and that maps prescribed on a basis extend linearly in exactly one way.</p></details>
+<details class="solution"><summary>Compare the readings</summary><div>
+<p><strong>Count twice.</strong> In the first workshop 1 is the basis vector. The reading is 1. In the second, 1 takes 1/2 of a step. So J₂(1) is half the ruler 2*, which itself reads 1/2 at 1. We get 1/4. The inputs stayed put. The map changed.</p>
+<p><strong>Run it backwards.</strong> A functional is a linear map to the field. The space of all such maps, with addition and scaling pointwise, is the dual V*. Use the finite dual basis theorem. For a finite basis B = (bᵢ) of V the coordinate functions bᵢ* form a basis B* of V*. Sending bᵢ to bᵢ* and extending linearly gives J<sub>B</sub>. Extend the reverse matching too. Each composite fixes a basis and hence equals the identity by agreement on a basis. That gives a linear isomorphism in each workshop.</p>
+<p>This rules out independence of the basis for this recipe. We haven’t tested any other recipe. What if we keep the vector fixed and let <em>someone else</em> bring the ruler?</p>
+</div></details>
+</section>
+<section id="square" aria-labelledby="second">
+<h2 id="second">Bring a ruler</h2>
+<p>Fix a field K. Work with vector spaces over K and linear maps. For V, the algebraic dual V* consists of all linear functions V → K with pointwise operations. The members of its dual V** take such functions as inputs and return scalars. Here’s a job for v in V. When someone brings a functional j in V*, report its reading at v.</p>
+<p class="rule">E<sub>V</sub>(v)(j) = j(v).</p>
+<p>Read E<sub>V</sub> as the map for the space V. For f ∶ V → W, pull a functional k on W back by putting f*(k) = k ∘ f. Read composites from right to left. Use the same rule again to get f**.</p>
+<p><strong>The challenge.</strong> Type f* and f** before drawing anything. What happens to identities and composites? Check linearity of E<sub>V</sub> and compare sending v through f first with evaluating first and using f**. Now restrict to finite dimensions. Is E<sub>V</sub> invertible? Can you use it to exhibit an equivalence of the category with itself? Separate what holds by equality from what needs an isomorphism.</p>
+<p class="note">A category has objects, composable arrows and identity arrows. Composition is associative. A functor acts on objects and arrows, respecting endpoints, identities and composition. An isomorphism has an inverse on both sides. For an equivalence give two functors going opposite ways, with a natural isomorphism between each composite and the corresponding identity functor. That means one family of invertible maps, fixed across all arrows, making all the corresponding squares commute for each comparison. You can stop after comparing paths.</p>
+<label for="question">My square</label><textarea rows="4" id="question" autocomplete="off"></textarea>
+<p class="note"><a href="forget.html#marks" target="_blank" rel="noopener">Try a functor</a> on groups in another tab to practise following paths. <a href="#question">Resume my square</a></p>
+<details><summary>Square hint 1</summary><p>Which space supplies the input to k? Treat f* itself as a linear map when you repeat the construction.</p></details>
+<details><summary>Square hint 2</summary><p>To compare two outputs in W**, let the same arbitrary functional k on W test them both. For the inverse, match a basis with its coordinate functionals, then do it again. You may assume these form a basis in finite dimension and that linear maps are freely and uniquely prescribed on a basis.</p></details>
+<details class="solution"><summary>Follow both paths</summary><div>
+<h3>Get the directions first</h3>
+<p>To read a functional after a journey, precompose it with the journey. Precomposition respects sums and scalar multiples pointwise. It sends a linear functional to a linear functional by composition.</p>
+<p class="rule">f* ∶ W* → V*, &nbsp; k ↦ k ∘ f<br>f** ∶ V** → W**, &nbsp; h ↦ h ∘ f*.</p>
+<p>One star reverses direction. For a further map g ∶ W → Z and a functional l on Z, pulling back along g ∘ f gives (l ∘ g) ∘ f. Thus (g ∘ f)* = f* ∘ g*. Pulling back along the identity leaves l alone. Twice round, identity still goes to identity and the order is restored.</p>
+<p class="rule">(g ∘ f)** = (f* ∘ g*)* = g** ∘ f**.</p>
+<p>This is a covariant functor, call it D. The single star is contravariant. You can read it as a functor out of the opposite category, with the input arrows reversed.</p>
+<h3>Ask for one number</h3>
+<p>For fixed v, evaluation at v respects sums and scalar multiples of functionals by the pointwise operations. For fixed j we have j(v + w) = j(v) + j(w) and j(av) = a j(v). This holds for every j, so E<sub>V</sub> is linear too.</p>
+<svg viewBox="0 0 300 145" role="img" aria-label="V across by f to W. Down by evaluation on either side. V** across by f** to W**.">
+<text x="34" y="24">V</text><text x="262" y="24">W</text>
+<text x="34" y="135">V**</text><text x="262" y="135">W**</text>
+<path d="M56 18H239l-7 -5m7 5l-7 5M34 37V106l-5 -7m5 7l5 -7M262 37V106l-5 -7m5 7l5 -7M61 129H233l-7 -5m7 5l-7 5"/>
+<text x="148" y="12">f</text><text x="148" y="119">f**</text>
+<text x="61" y="78">E<tspan baseline-shift="sub" font-size="14">V</tspan></text><text x="229" y="78">E<tspan baseline-shift="sub" font-size="14">W</tspan></text>
+</svg>
+<p>Start in V at v and finish in W**. Across then down gives E<sub>W</sub>(f(v)), which reads k(f(v)) at k. Down then across gives f**(E<sub>V</sub>(v)). Its reading is</p>
+<p class="rule">E<sub>V</sub>(v)(f*(k)) = (k ∘ f)(v) = k(f(v)).</p>
+<p>For every v, the two outputs agree at each k in W*. We have an <em>equality of arrows</em></p>
+<p class="rule">E<sub>W</sub> ∘ f = f** ∘ E<sub>V</sub>.</p>
+<p>The same family E works for every f. This makes E a <em>natural transformation</em> from the identity functor I to D. Neither the construction nor the square used a dimension bound.</p>
+<h3>Where do we get an inverse?</h3>
+<p>Now assume V is finite-dimensional and choose a finite basis B = (bᵢ) of V. We use the finite dual basis theorem twice. The coordinate functionals bᵢ* form a basis B* of V*, and their coordinate functionals bᵢ** a basis of V**. Each matching with the next basis extends to a linear isomorphism by extending the reverse matching and checking both composites on the respective bases.</p>
+<p>Did the two matchings just reproduce E<sub>V</sub>? Test E<sub>V</sub>(bᵢ) on bⱼ*. It gives bⱼ*(bᵢ), one when i = j and zero otherwise. Those are precisely the values of bᵢ** on B*. Agreement on B* identifies these two functionals. Agreement on B then identifies the two-step isomorphism with E<sub>V</sub>. A basis helped us prove invertibility. It never entered the definition.</p>
+<h3>Three jobs for a comparison</h3>
+<p>Fix one universe of vector spaces. Write C for its finite-dimensional ones with all linear maps. Both I and D stay in C. The identity functor really leaves each object and map unchanged. Evaluation gives a <em>natural isomorphism</em> I ≅ D. In the functor category [C,C] the objects are functors and the arrows are natural transformations, composed component by component. Here E is an invertible arrow. Compose the square on the left with E<sub>W</sub>⁻¹ and on the right with E<sub>V</sub>⁻¹ to see that its inverses are natural too.</p>
+<p class="rule">f ∘ E<sub>V</sub>⁻¹ = E<sub>W</sub>⁻¹ ∘ f**.</p>
+<p>For an <em>equivalence</em> C → C, go out by F = I and return by G = D. Both round trips act exactly as D on objects and arrows. Use E ∶ I ⇒ GF for the unit and E⁻¹ ∶ FG ⇒ I for the counit. To check the usual triangle on the outward journey, follow the first comparison through I and then take the second comparison there. That gives E<sub>V</sub> followed by its inverse, the identity on V. We never need a literal equality V = V**. A vector and a rule for reading functionals play different roles.</p>
+</div></details>
+</section>
+<section id="single" aria-labelledby="third">
+<h2 id="third">Could one star do?</h2>
+<p>Let C have all finite-dimensional real vector spaces in a fixed universe and all linear maps as arrows. A functor acts on objects and arrows, preserving endpoints, identities and composition. The dual V* consists of linear functionals V → ℝ.</p>
+<p>You may use the finite dual basis theorem. Given a finite basis of V, its coordinate functionals form a finite basis of V*.</p>
+<p>Each linear map f ∶ V → W gives f* ∶ W* → V* by precomposition, k ↦ k ∘ f. A natural transformation between two functors F and G with the same source and target assigns maps φ<sub>V</sub> from F(V) to G(V) with G(f) ∘ φ<sub>V</sub> = φ<sub>W</sub> ∘ F(f) for every arrow f ∶ V → W. Read ∘ from right to left.</p>
+<p>Try a family of linear isomorphisms φ<sub>V</sub> ∶ V → V*. Can the identity and the single dual even be compared that way? Instead demand</p>
+<p class="rule">f* ∘ φ<sub>W</sub> ∘ f = φ<sub>V</sub></p>
+<p>for <em>all linear maps</em> f. Can any such family work? An isomorphism has a two-sided inverse.</p>
+<p>Now allow only invertible f as input arrows. Can you use their inverses to put the star arrow in the forward direction, respecting identities and composition? Test naturality at f(x) = 2x on ℝ for the specific isomorphism J₁ sending 1 to the functional which reads 1 at 1. You may take this basis matching as given.</p>
+<label for="single-note">My detour</label><textarea rows="4" id="single-note" autocomplete="off"></textarea>
+<details><summary>One star hint 1</summary><p>Write the source of each functor. In the proposed equation, how much information could f afford to lose?</p></details>
+<details><summary>One star hint 2</summary><p>Compose on the left with the inverse of the right-hand side. On the line try comparing the two outputs at f(1).</p></details>
+<details class="solution"><summary>Test the detour</summary><div>
+<p><strong>Read the endpoints.</strong> The identity goes from C to C. By the finite dual basis theorem V* is again an object of C. A single dual goes from Cᵒᵖ, the category with every arrow reversed, to C. The bottom arrow needed in the ordinary square would have to go V* → W*. Asking for a natural transformation as written is ill-typed.</p>
+<p><strong>Go round three sides.</strong> The proposed equation compares two paths V → V*, one direct and one through W and W*. Compose on the left with φ<sub>V</sub>⁻¹. This makes φ<sub>V</sub>⁻¹ ∘ f* ∘ φ<sub>W</sub> a left inverse of f, meaning it would undo f on every input. Try the zero map from ℝ to itself. No linear map after it can return 1 to 1, since both maps send zero to zero. This defeats <em>every</em> family under that demand.</p>
+<p><strong>Change the arrows.</strong> Keep the same objects but allow only invertible input maps. V* still lies in C by the same finite basis argument. Compare the inclusion into C with this assignment acting by f ↦ (f⁻¹)*. Now both functors go forward. The identity still acts as identity. For f followed by g, first taking the inverse reverses the order, then precomposition reverses it again. So the composite acts by (g⁻¹)* ∘ (f⁻¹)*.</p>
+<p>Here the zero map on the real line is unavailable. Test the new square at 1 and read both outputs at 2. Across first, J₁(2)(2) = 2 · 2 = 4 by linearity in each input. Down first, the inverse halves the test input, so J₁(1)(1) = 1. This last calculation excludes the specified component. It leaves other choices untested.</p>
+</div></details>
+</section>
+<section id="rail" aria-labelledby="fourth">
+<h2 id="fourth">Return to a projection</h2>
+<p>Take a real inner product space V. Let P ∶ V → V be linear. Assume Px lies in a fixed subspace S and x − Px is orthogonal to S for every x. Take as given the sliding rule ⟨Px, y⟩ = ⟨x, Py⟩ for this orthogonal projection. The bracket is linear in its first slot.</p>
+<p>For fixed y let k<sub>y</sub>(x) = ⟨x, y⟩. This functional belongs to V*, the space of linear maps to ℝ. Put P*(k) = k ∘ P. Apply the same rule to P* to get P**. Write E(x) for the functional on V* which reads k at x.</p>
+<p>Which functional of the form k<sub>z</sub> is P*(k<sub>y</sub>)? Find one z. Then find what P**(E(x)) reads at k<sub>y</sub> and compare with E(Px). Which part actually needs the sliding rule? Do you need to know that every functional comes from a vector?</p>
+<label for="rail-note">My projection</label><textarea rows="3" id="rail-note" autocomplete="off"></textarea>
+<p class="note"><a href="rail.html#adjoint" target="_blank" rel="noopener">Try the projection exercise</a> in another tab to derive the sliding rule from the orthogonal residuals. <a href="#rail-note">Resume my projection</a></p>
+<details><summary>Rail hint 1</summary><p>To recognise the new functional, give it an arbitrary input x. Which slot needs to be free of P?</p></details>
+<details><summary>Rail hint 2</summary><p>For the last comparison replace k<sub>y</sub> by an arbitrary linear functional before you start. What can you still compute?</p></details>
+<details class="solution"><summary>Read the projection</summary><div>
+<p><strong>Name the new ruler.</strong> For every x, P*(k<sub>y</sub>)(x) = ⟨Px, y⟩ = ⟨x, Py⟩. Hence P*(k<sub>y</sub>) = k<sub>Py</sub>. The last scalar equality used the sliding rule.</p>
+<p><strong>Let the visitor choose.</strong> For any k in V*, P**(E(x))(k) = E(x)(P*(k)) = k(Px) = E(Px)(k). In particular at k<sub>y</sub> we hear ⟨Px, y⟩. This part takes every k as it comes. It needs neither a representing vector nor orthogonality.</p>
+<p>Who supplied the ruler? In the first problem a workshop must turn the vector into a functional. With E the visitor arrives carrying one. Return to the workshop problem and mark where the unit first entered.</p>
+<p class="note"><a href="#reading">Revisit my reading</a> · <a href="#question">Revisit my square</a></p>
+</div></details>
+</section>
+<details class="evidence"><summary>Sources and evidence · contains answers</summary><div>
+<p>Peter Smith, <cite>Introducing Category Theory</cite>, third edition 3.4a. Smith uses finite-dimensional real spaces. The two workshops, invertible-arrow test, explicit equivalence and projection practice are Archē examples. Open a file in a separate tab or save it if your browser offers a download.</p>
+<ul>
+<li><a href="../sources/S.p305-308.bidual.json" target="_blank" rel="noopener">Smith 33.3</a> · <a href="../sources/S.p333-336.equivalence.json" target="_blank" rel="noopener">Equivalence definition</a></li>
+<li><a href="../atoms/cat-bidual/cat.bidual.independent.witness.yaml" target="_blank" rel="noopener">Ruler witness</a> · <a href="../atoms/cat-bidual/cat.bidual.square.proof.yaml" target="_blank" rel="noopener">Square proof</a> · <a href="../atoms/cat-bidual/cat.bidual.journey.proof.yaml" target="_blank" rel="noopener">Equivalence proof</a></li>
+<li><a href="../atoms/cat-bidual/cat.bidual.single.solution.yaml" target="_blank" rel="noopener">Single star solution</a> · <a href="../atoms/cat-bidual/cat.bidual.rail.solution.yaml" target="_blank" rel="noopener">Projection solution</a></li>
+<li><a href="../evidence/bidual.md" target="_blank" rel="noopener">Proof guide</a> · <a href="../../lean/Arche/Lessons/Category/Bidual.lean" target="_blank" rel="noopener">Lean source</a> · <a href="../../tests/bidual.lean" target="_blank" rel="noopener">Import test</a></li>
+</ul>
+<p><a href="#reading">Back to my reading</a> · <a href="#question">Back to my square</a> · <a href="#single-note">Back to my detour</a> · <a href="#rail-note">Back to my projection</a></p>
+</div></details>
+</main>
+</body>
+</html>

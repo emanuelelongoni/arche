@@ -1,0 +1,47 @@
+id: cat.bidual.unit
+kind: problem
+cluster: cat-bidual
+status: draft
+body: A workshop on the real line sends a basis vector b to the linear functional b* with b*(b)
+  = 1 and extends linearly to J_b. Hold x = y = 1 fixed. Find J_b(x)(y) for b = 1 and b = 2.
+  Is the matching reversible in each case? Is it the same identification?
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: unit
+references:
+- arche.bidual.unit
+requires:
+- atom: lin.maps.dual
+  capability: read
+  reason: Read the ruler with unit b.
+- atom: cat.bidual.dual
+  capability: read
+  reason: Use all linear functionals as the target of the matching.
+- atom: lin.maps.linear
+  capability: read
+  reason: Scale the output when the input scales.
+- atom: cat.products.arrows
+  capability: read
+  reason: Understand reversibility as having an inverse.
+task:
+  hints:
+  - ask: Count the steps to x and scale the whole ruler.
+    requires:
+    - lin.maps.coordinates
+    - lin.maps.linear
+    reasons:
+      lin.maps.coordinates: Write x as a multiple of b.
+      lin.maps.linear: Move that multiple outside J_b.
+  - ask: Count the steps to y. Can you extend the reverse matching?
+    requires:
+    - lin.maps.dual
+    - cat.bidual.finite
+    - lin.maps.extension
+    reasons:
+      lin.maps.dual: Read the coefficient of y.
+      cat.bidual.finite: Use the resulting functional as a basis.
+      lin.maps.extension: Extend in the other direction.
+relations:
+- relation: illuminates
+  target: x.lin.maps.coefficient.solution
+  reason: The prescribed dual vector reads exactly one coefficient.

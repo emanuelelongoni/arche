@@ -1,0 +1,40 @@
+id: cat.bidual.matching.proof
+kind: proof
+cluster: cat-bidual
+status: draft
+body: Reverse the matching. Since the coordinate functionals are a basis, extend bᵢ* ↦ bᵢ linearly
+  too. Both composites agree with the identity on the respective bases, hence everywhere.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: matching.proof
+references:
+- arche.bidual.unit.answer
+requires:
+- atom: cat.bidual.finite
+  capability: apply
+  reason: Use B* as a basis of V*.
+- atom: lin.maps.extension
+  capability: apply
+  reason: Extend the matching in both directions.
+- atom: lin.maps.agreement
+  capability: apply
+  reason: Compare each round trip with the identity.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Conclude that these linear maps are inverses.
+proves: cat.bidual.matching
+steps:
+- id: reverse
+  output: Extend both basis assignments.
+- id: check
+  output: Check both composites on the respective bases.
+  after:
+  - reverse
+- id: agree
+  output: Apply agreement twice.
+  after:
+  - check
+lean:
+  declaration: Arche.Bidual.roundTrips
+  path: lean/Arche/Lessons/Category/Bidual.lean
+  scope: reverse uses Basis.constr, matching packages the forward and return maps.

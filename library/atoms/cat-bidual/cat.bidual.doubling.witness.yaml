@@ -1,0 +1,45 @@
+id: cat.bidual.doubling.witness
+kind: witness
+cluster: cat-bidual
+status: draft
+body: Doubling is invertible by halving. Feed 1 to both paths, then test at 2. First J₁(2)(2)
+  = 4 by linearity in both inputs. Pullback by the inverse gives J₁(1)(1) = 1. Only the proposed
+  component has been tested.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: doubling.witness
+references:
+- arche.bidual.single.answer
+requires:
+- atom: cat.bidual.matching.proof
+  capability: apply
+  reason: Use the specified reversible assignment.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Extract the factor 2 twice.
+- atom: lin.maps.dual
+  capability: apply
+  reason: Read 1 at the basis vector.
+- atom: cat.bidual.forward
+  capability: apply
+  reason: Pull back along the inverse.
+- atom: cat.products.arrows
+  capability: apply
+  reason: One unequal output suffices.
+refutes: cat.bidual.doubling
+steps:
+- id: across
+  output: Apply the basis matching after doubling.
+- id: down
+  output: Send the test point through the inverse.
+  after:
+  - across
+- id: compare
+  output: Compare at the same two inputs.
+  after:
+  - down
+lean:
+  declaration: Arche.Bidual.doubling
+  path: lean/Arche/Lessons/Category/Bidual.lean
+  scope: twice is a linear equivalence. Evaluate both composites at the fixed pair and separate
+    them.

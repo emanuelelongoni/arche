@@ -1,0 +1,21 @@
+id: cat.bidual.matching
+kind: statement
+cluster: cat-bidual
+status: draft
+body: For any finite basis B = (bᵢ) of V over K, sending each bᵢ to bᵢ* and extending linearly
+  gives an isomorphism J_B ∶ V → V*.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: matching
+references:
+- S.p305-308.bidual
+requires:
+- atom: lin.maps.dual
+  capability: read
+  reason: Read the prescribed images.
+- atom: cat.bidual.dual
+  capability: read
+  reason: Identify the target space.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read isomorphism as an arrow with a two-sided inverse.

@@ -1,0 +1,27 @@
+id: cat.bidual.natural
+kind: statement
+cluster: cat-bidual
+status: draft
+body: For finite-dimensional K-spaces, E ∶ I ≅ D is a natural isomorphism. Its component inverses
+  form the inverse arrow of [C,C], with C the category of those spaces.
+source:
+  path: library/sources/S.p317-320.natural.json
+  part: natural
+references:
+- S.p317-320.instance
+requires:
+- atom: cat.bidual.level
+  capability: read
+  reason: Fix the ambient level for C.
+- atom: cat.bidual.variance
+  capability: read
+  reason: Read D as a functor.
+- atom: cat.bidual.linear
+  capability: read
+  reason: Read E as linear evaluation.
+- atom: cat.bidual.iso
+  capability: read
+  reason: Read the component test.
+- atom: cat.bidual.functors
+  capability: read
+  reason: Interpret an inverse arrow of [C,C].

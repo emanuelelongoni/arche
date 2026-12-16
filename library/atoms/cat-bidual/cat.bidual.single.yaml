@@ -1,0 +1,46 @@
+id: cat.bidual.single
+kind: problem
+cluster: cat-bidual
+status: draft
+body: Over finite-dimensional real spaces, can an ordinary natural transformation compare identity
+  with the single dual? Can linear isomorphisms φ_V ∶ V → V* satisfy f* ∘ φ_W ∘ f = φ_V for
+  all linear f ∶ V → W? Restrict the input to invertible maps and use inverses to make the dual
+  covariant. Check the laws and test a component J₁ sending 1 to the functional reading 1 at
+  1 against doubling on ℝ.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: single
+references:
+- arche.bidual.single
+requires:
+- atom: cat.bidual.pull
+  capability: read
+  reason: Read the precomposition rule.
+- atom: cat.bidual.level
+  capability: read
+  reason: Fix the input category with all real linear maps first.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: Check types before comparing the two paths.
+- atom: cat.products.arrows
+  capability: read
+  reason: Interpret inverses and composition.
+- atom: lin.maps.dual
+  capability: read
+  reason: Read the line component as given.
+task:
+  hints:
+  - ask: Check the functor domains. Can f lose information?
+    requires:
+    - cat.bidual.transformation
+    - cat.products.arrows
+    reasons:
+      cat.bidual.transformation: Both functors must take the same inputs.
+      cat.products.arrows: Trace the three consecutive arrows.
+  - ask: Undo the right-hand side. On the line try testing the result at f(1).
+    requires:
+    - cat.products.arrows
+    - cat.bidual.dual
+    reasons:
+      cat.products.arrows: Compose on the correct side with an inverse.
+      cat.bidual.dual: The output functional takes a vector.

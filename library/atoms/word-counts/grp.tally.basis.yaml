@@ -1,0 +1,27 @@
+id: grp.tally.basis
+kind: statement
+cluster: word-counts
+status: draft
+body: For the matrix with rows (2,2),(4,4), change the formal relation basis s,t to s,t−2s and the
+  generator basis X,Y to U=X+Y,V=Y. The new rows are (2,0),(0,0). Both changes are invertible over
+  ℤ. The unique new coordinates of (i,j) are (i,j−i).
+source:
+  path: library/sources/A.p120-123.words.json
+  part: basis
+references:
+- arche.tally.counter
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: Read relators as rows and reversible integral operations as changes on the two sides.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: Distinguish a basis of a free domain from the images of its basis elements.
+relations:
+- relation: illuminates
+  target: lin.coords.test
+  reason: The shared question is recovery of coefficients. Here the coefficients and inverse changes
+    must be integral.
+- relation: contrasts-with
+  target: grp.abelian.eg-one-relation-z-x-c2
+  reason: That row is (2,4). The factor types agree, but its second coordinate is j−2i.

@@ -1,0 +1,43 @@
+id: grp.tally.allowed.proof
+kind: proof
+cluster: word-counts
+status: draft
+body: Write a=f(x), d=f(y). The sum a+d−a−d is zero because we may move −a next to a. The first word
+  gives 2a+2d=2(a+d). If this vanishes then the second gives twice zero, even with c appended. Necessity
+  follows from the first word. Apply the descent test.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: allowed.proof
+references:
+- arche.tally.counter
+proves: grp.tally.allowed
+requires:
+- atom: grp.tally.lists
+  capability: read
+  reason: Fix the list, the word order, the normal subgroup and its projection.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Send the inverse letters in c to negatives and the squares in r to doubles.
+- atom: grp.tally.descent
+  capability: apply
+  reason: Pass from vanishing to the unique map and back.
+- atom: grp.tally.cancel
+  capability: apply
+  reason: After the first test only c can matter in the second.
+steps:
+- id: commute
+  output: The commutator vanishes in an abelian target.
+  technique: tech.abelianise
+- id: test
+  output: The first equation suffices for both words.
+  after:
+  - commute
+- id: factor
+  output: The equation is necessary and sufficient for unique descent.
+  after:
+  - test
+lean:
+  declaration: Arche.WordCounts.additiveTest
+  path: lean/Arche/Lessons/Free/WordCounts.lean
+  scope: Equivalence for either list and every map to an arbitrary commutative target. invisible cancels
+    the commutator.

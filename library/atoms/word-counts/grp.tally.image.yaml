@@ -1,0 +1,20 @@
+id: grp.tally.image
+kind: statement
+cluster: word-counts
+status: draft
+body: For either list L the image e(N_L) is exactly ker E, the pairs (2k,2k) with k integral.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: image
+references:
+- arche.tally.counter
+requires:
+- atom: grp.tally.lists
+  capability: read
+  reason: Fix the list, the word order, the normal subgroup and its projection.
+- atom: grp.tally.counts
+  capability: read
+  reason: Use the signed tallies on x and y and the order of the two coordinates.
+- atom: grp.tally.encode
+  capability: read
+  reason: Interpret the erased pairs as the kernel of E.

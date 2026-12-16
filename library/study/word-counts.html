@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you hear an extra instruction? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<style>
+  main { overflow-wrap: anywhere }
+  .formula { color: var(--green); margin: 1em auto; text-align: center }
+  table { margin: 1rem auto; border-collapse: collapse; font-variant-numeric: tabular-nums }
+  th, td { padding: .5rem .7rem; border-bottom: 1px solid var(--line); text-align: center }
+  th { color: var(--green) }
+</style>
+<header><strong>Archē</strong> Free and abelian groups</header>
+<main>
+  <div class="meta">Presentations <span>Draft</span></div>
+  <h1>Can you hear an extra instruction?</h1>
+  <p class="lead">Two buttons move the pieces on a board. Each move can be undone.
+    I can send you the exact sequence of moves, or just say how often I used
+    each button, subtracting one for each undo. Which message do you need?</p>
+  <p id="lists" tabindex="-1">Call the moves x and y. Write the undo of x as x⁻¹. Products act
+    rightmost first. Try two short programmes.</p>
+  <p class="formula">r = x²y² &nbsp; and &nbsp; c = xyx⁻¹y⁻¹.</p>
+  <p>The board must obey one of two lists. Each word on its list must
+    act as the identity, written 1, for <em>every</em> starting position.</p>
+  <table>
+    <caption>The two specifications</caption>
+    <thead><tr><th>List</th><th>First word</th><th>Second word</th></tr></thead>
+    <tbody><tr><th>P</th><td>r</td><td>r²</td></tr>
+      <tr><th>Q</th><td>r</td><td>r²c</td></tr></tbody>
+  </table>
+  <nav class="note"><a href="#counts">Work from the counts</a> ·
+    <a href="#hours">Resume the clock exercise</a></nav>
+  <p><b>Your task.</b> Do these lists allow the same pairs of moves?
+    Decide whether they generate the same normal closure in the free group.
+    Then build each presented group’s abelianisation by its universal property.
+    Write the integer relation matrix and name the basis changes on both sides.
+    What, precisely, could you fail to hear?</p>
+  <label for="prediction">My prediction and a board that might test it</label>
+  <textarea id="prediction" rows="4" autocomplete="off"></textarea>
+  <p class="note">Start with swaps. For the proof assume group laws, kernels,
+    descent through surjective homomorphisms and arithmetic modulo two. Keep your work here until reload
+    or on paper. Compare your reasoning yourself. Nothing is sent or graded.</p>
+  <fieldset>
+    <legend>Entering the proof</legend>
+    <label><input type="radio" name="entry" value="learn" checked>Recover presentations</label>
+    <label><input type="radio" name="entry" value="known">I know quotient descent</label>
+  </fieldset>
+  <p>F is free on x,y. For each list L write N<sub>L</sub> for its
+    normal closure in F, the smallest normal subgroup containing the two words.
+    Write G<sub>L</sub> = F/N<sub>L</sub> and π for the projection.</p>
+  <div class="guided">
+    <details>
+      <summary>Why a normal closure?</summary>
+      <div>
+        <p><b>Try a pair.</b> Freeness gives a unique homomorphism f from F
+          to your group of moves with your chosen values for x,y. Evaluate by
+          substitution, using inverses for undo. To use the same rule on G<sub>L</sub>,
+          two words with the same class must always give the same move.</p>
+        <p><b>Check the kernel.</b> Any map through π kills both listed words.
+          Conversely, if f kills both, ker f is a normal subgroup containing them.
+          Hence it contains N<sub>L</sub>. The quotient property now gives
+          a map g with g(π(w)) = f(w) for every word w. That equation fixes g
+          everywhere because π is onto.</p>
+      </div>
+    </details>
+  </div>
+  <p class="short">Use the unique free extension f. Descent through π is equivalent
+    to N<sub>L</sub> ⊆ ker f, equivalently both listed words evaluate to 1.</p>
+  <details>
+    <summary>First hint · the lists</summary>
+    <div><p>Suppose r already does nothing. What is the second instruction
+      asking of you on each board?</p></div>
+  </details>
+  <details>
+    <summary>Second hint · the lists</summary>
+    <div><p>Try two swaps sharing one position. Does undoing both moves
+      in the wrong order still put every piece back?</p></div>
+  </details>
+  <details class="solution">
+    <summary>Test the lists</summary>
+    <div>
+      <p><b>Cancel the common work.</b> In P, r = 1 already gives r² = 1.
+        In Q the second word now requires c = 1. This word is a
+        <em>commutator</em>. The equation xyx⁻¹y⁻¹ = 1 says exactly xy = yx,
+        by multiplying on the right by y and then x, or undoing those steps.</p>
+      <p><b>Listen to one piece.</b> Take x = (1 2), y = (2 3) on three
+        positions. Each squares to 1, so P works. But c sends 1 to 3.
+        Read the moves from the right and follow 1 → 1 → 2 → 3 → 3.
+        Q fails.</p>
+      <p><b>Locate the difference.</b> The free extension kills the whole
+        normal closure for P, yet sends r²c to a nonidentity move. Thus
+        r²c lies in N<sub>Q</sub> and outside N<sub>P</sub>. The lists really
+        do impose different relations on the named generators.</p>
+      <a href="#prediction">Return to my prediction</a>
+    </div>
+  </details>
+  <section id="counts" aria-labelledby="counter">
+    <div class="meta">Abelian groups</div>
+    <h2 id="counter">What if the board just adds?</h2>
+    <p>You can enter here with the two lists above. In either list pick
+      x ↦ a and y ↦ d in any abelian group A, written additively. A word
+      now gives a change in a running total. Can one counter record exactly
+      what <em>all</em> these boards can detect?</p>
+    <p>Here is the test. For G = G<sub>L</sub>, find an abelian B and a homomorphism
+      q : G → B such that every homomorphism f : G → A has a unique
+      factorisation f = k ∘ q by a homomorphism k : B → A. That’s the
+      <em>universal property of the abelianisation</em>. Use integer
+      coordinates throughout, one row per relator in the order listed.</p>
+    <label for="draft">My coordinates and the reason they suffice</label>
+    <textarea id="draft" rows="4" autocomplete="off"></textarea>
+    <p class="note">Need a feel for a basis? Recover the two slider settings
+      from a pair of signals. Here we’ll also have to recover whole numbers
+      using whole numbers.</p>
+    <a target="_blank" rel="noopener" href="coordinates.html">Visit the mixer in another tab</a>
+    · <a href="#draft">Resume my coordinates</a>
+    <details>
+      <summary>First hint · the counts</summary>
+      <div><p>What total does c add? Give x and y separate counters before
+        imposing either list. What does the first row ask you to erase?</p></div>
+    </details>
+    <details>
+      <summary>Second hint · the counts</summary>
+      <div><p>Try counting in the directions (1, 1) and (0, 1). How many
+        steps in each direction take you to (i, j)? Which complete trips
+        must leave no trace?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Build the universal counter</summary>
+      <div>
+        <p><b>Keep both tallies.</b> Use the free map e : F → ℤ² with
+          x ↦ (1, 0), y ↦ (0, 1). This counts with signs because a product
+          adds and an inverse subtracts. Every pair (i, j) occurs, for
+          instance on x<sup>i</sup>y<sup>j</sup>.</p>
+        <p>Given a and d in A, read such a pair as T(i, j) = ia + jd.
+          This is additive because we can commute the middle terms when
+          adding two totals. T ∘ e agrees with our free map to A on x and y.
+          Freeness makes the two agree on <em>every</em> word.</p>
+        <p><b>Look for the lost instruction.</b> In A the commutator adds
+          a + d − a − d = 0, by moving −a next to a. So r adds 2(a + d) and either second word
+          adds twice that. Precisely when 2(a + d) = 0 the pair descends.
+          The first row is (2, 2), the second (4, 4) for both lists.</p>
+        <table>
+          <caption>Integer relation matrix, with two reversible moves</caption>
+          <thead><tr><th>Move</th><th>Row 1</th><th>Row 2</th></tr></thead>
+          <tbody>
+            <tr><th>Start</th><td>(2, 2)</td><td>(4, 4)</td></tr>
+            <tr><th>R₂ − 2R₁</th><td>(2, 2)</td><td>(0, 0)</td></tr>
+            <tr><th>C₂ − C₁</th><td>(2, 0)</td><td>(0, 0)</td></tr>
+          </tbody>
+        </table>
+        <p><b>Name the bases.</b> First change the two formal relation
+          labels from s,t to s,t − 2s. Add 2s back to undo it. These labels
+          belong to a free copy of ℤ². A zero row alone cannot decide
+          whether a word was superfluous on the original board.</p>
+        <p>Now change the basis on the generator side. Call the old axes X,Y.
+          Take U = X + Y and V = Y. Then X = U − V, Y = V. The unique new
+          coordinates of (i, j) are (i, j − i), since mU + nV = (m, m + n).
+          That is the column subtraction in the table. Adding column one
+          back undoes it. Both changes have integer inverses.</p>
+        <p><b>Build the counter.</b> Erase 2U. Keep the parity of the first
+          new coordinate and all of the second. With C₂ the integers modulo
+          two, our additive map is</p>
+        <p class="formula">E : ℤ² → C₂ × ℤ<br>E(i, j) = (i mod 2, j − i).</p>
+        <p>For any output choose an integer i of the given parity and put
+          j equal to i plus the desired second coordinate. The kernel consists
+          exactly of (2k, 2k) for integers k, since i must be even and j = i.</p>
+        <p><b>Account for the whole normal closure.</b> E kills both
+          rows, so E ∘ e kills both listed words. The kernel of this composite
+          is normal and therefore contains N<sub>L</sub>. Thus
+          e(N<sub>L</sub>) lies in ker E. Conversely r<sup>k</sup> belongs
+          to N<sub>L</sub> and gives (2k, 2k). Every erased pair is accounted for.</p>
+        <p>Consequently E ∘ e descends to q. For each word w the equation
+          is q(π(w)) = E(e(w)). Both counting maps are onto, so q is onto.
+          It sends x to (1, −1) and y to (0, 1), writing x,y also for
+          their classes.</p>
+        <p><b>Test against any board.</b> Take f : G → A. For a = f(x)
+          and d = f(y), we proved T ∘ e = f ∘ π. So T kills every pair
+          in ker E, since each comes from a power of r. By the quotient
+          property for the surjection E, there is a homomorphism k with
+          k ∘ E = T. On every word,</p>
+        <p class="formula">k(q(π(w))) = T(e(w)) = f(π(w)).</p>
+        <p>That covers G. Since q is onto it also fixes k everywhere.
+          Thus the counter passes the test for both lists.</p>
+        <p><b>Compare with the usual quotient.</b> The projection to
+          G/[G,G], where [G,G] is the subgroup generated by commutators,
+          has this same universal property. Apply each property to the
+          other projection to get maps both ways. Each composite agrees
+          with the identity after the corresponding projection, hence
+          equals the identity by uniqueness. Both abelianisations are
+          therefore isomorphic to C₂ × ℤ.</p>
+        <a href="#draft">Check my choice of coordinates</a> ·
+        <a href="#hours">Resume my clock work</a>
+      </div>
+    </details>
+  </section>
+  <section id="clock" aria-labelledby="hour">
+    <div class="meta">Try it on a clock</div>
+    <h2 id="hour">Can you halve a row?</h2>
+    <a href="#lists">Recover the two lists</a>
+    <p>A clock has six positions, numbered 0 to 5. Each button adds a
+      fixed number of hours modulo six. Use the lists P and Q at the top.
+      Set x to advance one hour. Can y advance two? Three?</p>
+    <p>Write X = (1, 0) and Y = (0, 1) for the two directions that count
+      presses of x and y. To test a relation on this clock, replace X and Y
+      by the corresponding hour advances. When y advances two hours,
+      try replacing 2X + 2Y = 0 by X + Y = 0. Does that keep all the settings?</p>
+    <p>For x⁻¹y³ report both the universal counter reading and the
+      change when y adds two hours. Then decide which message you would
+      send to the clock maker and which to the maker of the original board.</p>
+    <label for="hours">My clock settings, readings and advice</label>
+    <textarea id="hours" rows="4" autocomplete="off"></textarea>
+    <details>
+      <summary>Recap · how to read the universal counter</summary>
+      <div>
+        <p>Count x and y separately, adding one for a press and subtracting one
+          for an undo. Call the counts i and j. The universal counter keeps
+          just the information needed by every additive board obeying the list.
+          Its reading is (i mod 2, j − i). Use 0 for even i and 1 for odd i.
+          Keep the second number as an integer, even on a six-hour clock.</p>
+        <p class="note">For the derivation, visit
+          <a href="#counts">the additive question</a> and open “Build the
+          universal counter”. There’s a link back to your clock work at the end.</p>
+      </div>
+    </details>
+    <details>
+      <summary>First hint · the clock</summary>
+      <div><p>Write down the total for r. Which totals count as doing
+        nothing here?</p></div>
+    </details>
+    <details>
+      <summary>Second hint · the clock</summary>
+      <div><p>Try a full turn and half a turn. For the counter, express
+        the signed counts in the directions (1, 1) and (0, 1) first.</p></div>
+    </details>
+    <details class="solution">
+      <summary>Check the clock</summary>
+      <div>
+        <p><b>Test a whole turn.</b> Let y add d hours. Then r = x²y²
+          adds 2(1 + d) hours. The commutator c = xyx⁻¹y⁻¹ adds
+          1 + d − 1 − d = 0. So if r gives a whole number of turns, both
+          r² and r²c do too. Each list works exactly when 2(1 + d) is
+          zero modulo six.</p>
+        <p>For two hours we get 2(1 + 2) = 6 ≡ 0, so both lists work.
+          For three hours we get 2(1 + 3) = 8 ≡ 2, so neither works.</p>
+        <p><b>Halve it?</b> The first setting would fail the new test,
+          since 1 + 2 = 3 ≠ 0 on this clock. Halving the row has thrown
+          away a working board.</p>
+        <p><b>Read the message.</b> In x⁻¹y³ the undo counts as −1,
+          giving signed counts (−1, 3). The universal counter keeps the
+          parity of the first count and the second count minus the first,
+          giving (1, 4) since −1 is odd and 3 − (−1) = 4.
+          The clock itself adds −1 + 3·2 = 5 hours.</p>
+        <p><b>Choose a message.</b> Signed counts suffice for the clock.
+          Addition lets us gather all the x moves and all the y moves.
+          For unrestricted moves, send the exact sequence. Try x = (1 2)
+          and y = (2 3), swapping the indicated positions on a board of three.
+          The word c and doing nothing both give counts (0, 0). Yet in c,
+          working from the right, piece 1 travels 1 → 1 → 2 → 3 → 3.</p>
+        <a href="#prediction">Back to my prediction</a>
+      </div>
+    </details>
+  </section>
+  <details>
+    <summary>Inspect the evidence</summary>
+    <div>
+      <p class="note">Archē M086. For the two lists see descent, cancel, swaps
+        and different. For the additive reading see viaCounts, invisible,
+        additiveTest and rows. For the integer bases see reduction and basis.
+        The quotient calculation uses kernel, image, counter, universal
+        and quotient. The clock exercise uses clock, half and messages.</p>
+      <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Free/WordCounts.lean">Lean source</a> ·
+      <a target="_blank" rel="noopener" href="../atoms/word-counts/grp.tally.universal.proof.yaml">Factorisation steps</a> ·
+      <a target="_blank" rel="noopener" href="../sources/A.p120-123.words.json">Word list origins</a> ·
+      <a target="_blank" rel="noopener" href="../sources/A.p096-099.tallies.json">Coordinate source</a> ·
+      <a target="_blank" rel="noopener" href="../evidence/word-counts.md">Proof guide and source locations</a>
+    </div>
+  </details>
+</main>
+</html>

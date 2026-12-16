@@ -1,0 +1,61 @@
+id: x.grp.tally.clock.solution
+kind: solution
+cluster: word-counts
+status: draft
+body: In C₆ take x adding one and y adding d. The commutator c adds 1+d−1−d=0, so both lists
+  require just 2(1+d)=0. With d=2 this gives 6≡0 and with d=3 it gives 8≡2. Halving the first
+  relation loses (1,2), since 1+2 is nonzero. For x⁻¹y³ the counts (−1,3) give counter (1,4)
+  by parity and subtraction, and clock change −1+3·2=5. Signed counts suffice for additive readings.
+  On arbitrary boards send the exact sequence. For x=(1 2) and y=(2 3) the commutator c has zero
+  counts but takes piece 1 through 1→1→2→3→3.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: clock.solution
+references:
+- arche.tally.hours
+solves: x.grp.tally.clock
+requires:
+- atom: grp.tally.lists
+  capability: read
+  reason: Fix the list, the word order, the normal subgroup and its projection.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: compute
+  reason: Compare integer sums modulo the stated number of positions.
+- atom: grp.tally.allowed
+  capability: apply
+  reason: Check both lists with the same doubled sum.
+- atom: grp.tally.halve.witness
+  capability: apply
+  reason: Detect the loss after division by two.
+- atom: grp.tally.projection
+  capability: apply
+  reason: Use the representative formula for the new word.
+- atom: grp.tally.encode
+  capability: compute
+  reason: Read parity and second minus first.
+- atom: grp.tally.evaluate
+  capability: apply
+  reason: Recover additive readings from the counts.
+- atom: grp.tally.same.witness
+  capability: apply
+  reason: Distinguish the commutator from doing nothing on three positions.
+steps:
+- id: test
+  output: Each list permits the first setting and rejects the second.
+- id: halve
+  output: Dividing the relation loses a valid setting.
+  after:
+  - test
+- id: read
+  output: The word gives counter (1,4) and clock change 5.
+  after:
+  - halve
+- id: return
+  output: An unrestricted board can distinguish words with equal counts.
+  after:
+  - read
+lean:
+  declaration: Arche.WordCounts.clock
+  path: lean/Arche/Lessons/Free/WordCounts.lean
+  scope: Both settings on both lists, the nonzero sum and the two readings. viaCounts and messages
+    supply the message comparison.

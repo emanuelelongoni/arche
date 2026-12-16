@@ -1,0 +1,20 @@
+id: top.interchange.unit
+kind: statement
+cluster: top-interchange
+status: draft
+body: On π₁(ΩY,k), the class e of the constant square is a two-sided unit for both H and V.
+source:
+  path: library/sources/B.x6.4.json
+  part: unit
+references:
+- arche.interchange.clock
+requires:
+- atom: top.interchange.square
+  reason: Read f(s,t), the outer and inner times, the four edges, H and the transposed operation V.
+  capability: read
+- atom: top.interchange.descent
+  reason: Treat H,V and the involution T as operations on classes independently of representatives.
+  capability: apply
+- atom: grp.foundations.neutral-element
+  reason: Erase e in either input position for either join.
+  capability: read

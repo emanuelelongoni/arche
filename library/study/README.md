@@ -2,6 +2,13 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+[Can a blank change the order?](interchange.html) ties
+[Exercise 6.4](interchange.html#loops) in Bradley, Bryson and Terilla
+to [two tiles](interchange.html#tiles) and [three switches](interchange.html#switches).
+Try the algebra on its own or bring it back to a loop of loops. The page
+works offline without scripts. Keep the tab open to retain your notes.
+The [proof guide](../evidence/interchange.md) contains answers.
+
 [Can you change the lifts?](sections.html) asks you to reach the same
 room two ways. Try [the table](sections.html#lifts), [the general proof](sections.html#argument)
 or [a change on the right](sections.html#right). Native hints and answers

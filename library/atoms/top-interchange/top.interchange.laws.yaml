@@ -1,0 +1,21 @@
+id: top.interchange.laws
+kind: statement
+cluster: top-interchange
+status: draft
+body: Eckmann–Hilton. Let H,V be two binary operations on a set with a common two-sided unit e and interchange.
+  Then H = V and both are commutative.
+source:
+  path: library/sources/B.x6.4.json
+  part: laws
+references:
+- arche.interchange.diagonals
+requires:
+- atom: top.interchange.grid
+  reason: Keep a,b on the top row and c,d below, reading H across and V down.
+  capability: read
+- atom: grp.foundations.neutral-element
+  reason: Erase e in either input position for either join.
+  capability: read
+- atom: grp.foundations.commutative-operation
+  reason: Ask for equality on reversing an arbitrary ordered pair.
+  capability: read

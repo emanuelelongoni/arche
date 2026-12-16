@@ -1,0 +1,38 @@
+id: top.interchange.cuts.proof
+kind: proof
+cluster: top-interchange
+status: draft
+body: Track the clocks independently. H halves in s and V by transposition halves in t. Give seams to
+  the first half. Cutting in either order gives a(2s,2t) at top left, b(2s−1,2t) at top right, c(2s,2t−1)
+  at bottom left and d(2s−1,2t−1) at bottom right. The maps agree pointwise. Choose representatives
+  of all four classes and take the class of this equality, valid by descent.
+source:
+  path: library/sources/B.x6.4.json
+  part: cuts.proof
+references:
+- arche.interchange.clock
+requires:
+- atom: top.interchange.square
+  reason: Read f(s,t), the outer and inner times, the four edges, H and the transposed operation V.
+  capability: read
+- atom: top.interchange.grid
+  reason: Keep a,b on the top row and c,d below, reading H across and V down.
+  capability: read
+- atom: top.interchange.descent
+  reason: Treat H,V and the involution T as operations on classes independently of representatives.
+  capability: apply
+- atom: top.interchange.paths
+  reason: Read the half-interval rule separately in each of s and t.
+  capability: apply
+proves: top.interchange.cuts
+steps:
+- id: quadrants
+  output: The two half tests choose the same square and the same times.
+- id: classes
+  output: Represent each of the four inputs and project the equality.
+  after:
+  - quadrants
+lean:
+  declaration: Arche.Interchange.onClasses
+  path: lean/Arche/Lessons/Interchange.lean
+  scope: Interchange for all four classes using quadrants for the strict equality of representatives.

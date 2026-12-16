@@ -1,0 +1,35 @@
+id: x.top.interchange.swap
+kind: problem
+cluster: top-interchange
+status: draft
+body: Take permutations of 0,1,2 with rightmost first. Set H(a,b) = ab and V(a,b) = ba. Test e the identity
+  on both sides, then compare the operations and both orders using p = (0 1), q = (1 2). Give a square
+  where interchange fails.
+source:
+  path: library/sources/B.x6.4.json
+  part: swap
+references:
+- arche.interchange.switches
+requires:
+- atom: grp.permutations.cycle
+  reason: Each switch exchanges its two named positions and fixes the third, reading products rightmost
+    first.
+  capability: compute
+- atom: top.interchange.grid
+  reason: Keep a,b on the top row and c,d below, reading H across and V down.
+  capability: read
+- atom: grp.foundations.neutral-element
+  reason: Erase e in either input position for either join.
+  capability: read
+- atom: grp.foundations.commutative-operation
+  reason: Ask for equality on reversing an arbitrary ordered pair.
+  capability: read
+task:
+  hints:
+  - Can one light distinguish two permutations? Try input 0.
+  - Put p,e above e,q and compare columns with rows.
+annotations:
+  hints:
+  - First hint uses grp.permutations.cycle for the two switches and tests function inequality on one
+    input.
+  - Second hint uses top.interchange.grid and grp.foundations.neutral-element to compare the two readings.

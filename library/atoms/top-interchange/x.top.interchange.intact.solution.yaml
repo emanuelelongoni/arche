@@ -1,0 +1,80 @@
+id: x.top.interchange.intact.solution
+kind: solution
+cluster: top-interchange
+status: draft
+body: Read the proof through the two diagonal fillings. In ΩY the outer and inner times give based squares.
+  Join horizontally and transpose to join vertically. Both operations descend by joining homotopies
+  at common time and transposing at fixed deformation time. Remove pauses up to homotopy for the common
+  unit. The four quadrant formulae agree as maps, giving interchange. Fill x,e above e,y for H(x,y)
+  = V(x,y), then e,y above x,e for H(x,y) = V(y,x) = H(y,x). Thus xy = H(y,x) = H(x,y) = yx. For n =
+  m + 2 use Y = ΩᵐX, then the quoted bijection F to this fundamental group. Pull the commuting products
+  of F(x), F(y) back by F⁻¹.
+source:
+  path: library/sources/B.x6.4.json
+  part: intact.solution
+references:
+- arche.interchange.return
+requires:
+- atom: top.interchange.spheres
+  reason: Work with based sphere classes, holding the marked point fixed during homotopy.
+  capability: read
+- atom: top.interchange.square
+  reason: Read f(s,t), the outer and inner times, the four edges, H and the transposed operation V.
+  capability: read
+- atom: top.loops.paths
+  reason: Read a loop class at the indicated point with both ends fixed. Products run the right factor
+    first.
+  capability: read
+- atom: top.interchange.descent
+  reason: Treat H,V and the involution T as operations on classes independently of representatives.
+  capability: apply
+- atom: top.interchange.unit
+  reason: Supply the class of the all-constant square for every unit law.
+  capability: apply
+- atom: top.interchange.cuts
+  reason: Supply equality of both readings for every four classes.
+  capability: apply
+- atom: top.interchange.laws
+  reason: Use both diagonal fillings to obtain H = V and commutativity of H.
+  capability: apply
+- atom: top.interchange.double
+  reason: Apply commutativity of the fundamental group of a loop space at the constant loop.
+  capability: apply
+- atom: top.interchange.higher
+  reason: In dimension m+2 the target of F is abelian by the square argument.
+  capability: apply
+- atom: top.interchange.shift
+  reason: Identify based sphere classes with π₁(ΩY,k) for Y = ΩᵐX, as quoted after B Theorem 6.4.
+  capability: apply
+- atom: grp.foundations.transport-of-structure
+  reason: Pull multiplication back by F using F⁻¹ on the product of the two images.
+  capability: apply
+solves: x.top.interchange.intact
+steps:
+- id: descend
+  output: The two joins respect both inputs.
+- id: blank
+  output: Erase either pause up to homotopy.
+  after:
+  - descend
+- id: cuts
+  output: Project equality of the four quadrants.
+  after:
+  - blank
+- id: diagonals
+  output: Use both fillings and read the reverse product.
+  after:
+  - cuts
+- id: iterate
+  output: Use Y = ΩᵐX.
+  after:
+  - diagonals
+- id: pull
+  output: Exchange the images, then pull the product back.
+  after:
+  - iterate
+lean:
+  declaration: Arche.Interchange.sphere
+  path: lean/Arche/Lessons/Interchange.lean
+  scope: Conditional on the quoted iterated bijection F. Multiplication on based sphere classes is pulled
+    back along F. See higher, doubleLoops and diagonals for the square argument.

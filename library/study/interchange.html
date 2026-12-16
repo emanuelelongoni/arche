@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a blank change the order? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<style>
+main { overflow-wrap: anywhere }
+.rule { text-align: center; color: var(--green) }
+table { margin: 1.2rem auto; border-collapse: collapse; font: italic 1.4rem Georgia, serif }
+caption { padding-bottom: .35rem; font: .9rem system-ui, sans-serif }
+td { text-align: center; padding: .5rem 1rem; border: 1px solid var(--quiet) }
+.blank { background: #e6f3eb }
+.cuts { font: 1rem Georgia, serif; width: 100%; table-layout: fixed }
+.cuts td, .cuts th { padding: .5rem .15rem }
+</style>
+<body>
+<header><strong>Archē</strong> Algebra and topology</header>
+<main>
+<div class="meta">Two directions <span>Draft</span></div>
+<h1>Can a blank change the order?</h1>
+<p class="lead">Start with two tiles, x on the left and y on the right. You can put in as many blanks as you like. Can you get y to come first without ever sliding one tile past another?</p>
+<p class="note">Keep this tab open. Edit or clear your notes here. They last until reload. Compare your reasoning with each solution, including any different approach you found. Nothing is graded.</p>
+
+<nav class="note" aria-label="Ways in"><a href="#tiles">Try the tiles</a> · <a href="#switches">The switch test</a> · <a href="#loops">The book problem</a></nav>
+<section id="loops" aria-labelledby="loops-title">
+<h2 id="loops-title">Exercise 6.4 · Can two loops trade places?</h2>
+<p>Bradley, Bryson and Terilla ask for the following argument. Learn how the <em>Eckmann–Hilton</em> argument works and use it to prove that πₙ(X,b) is abelian for every n ≥ 2, every space X and any choice of basepoint b. In other words, prove that all pairs of elements commute.</p>
+<fieldset>
+<legend>How much notation do you want?</legend>
+<label><input name="prior" type="radio" value="learn" checked> Start with a loop</label>
+<label><input name="prior" type="radio" value="known"> I know loop classes</label>
+</fieldset>
+<div class="guided">
+<p><strong>Loop reminder.</strong> Take I = [0,1]. A loop is a continuous trip that starts and ends at b. In ΩX, each point is a whole loop, and the basepoint is the stationary loop. A deformation is a continuous family over I. Keep both ends fixed throughout. Loops related by such a deformation represent the same element of the fundamental group π₁(X,b).</p>
+<p>The book uses πₙ(X,b) for classes of maps from the unit n-sphere to X. The sphere’s marked point (1,0,…,0) must go to b and stay there throughout a deformation. You can try the tiles first with no topology. For the proof assume continuous maps on products, homotopy classes, group operations and transport along a bijection. The facts about families and changes of dimension are supplied below.</p>
+</div>
+<p class="short">Use based sphere classes for πₙ, I = [0,1] and ΩX based at the constant loop. Assume the product continuity, loop class and group conventions. Transfer operations by bijections.</p>
+<label for="loops-note">My proof and the step I still doubt</label>
+<textarea id="loops-note" rows="4" autocomplete="off"></textarea>
+<details><summary>First hint · How many clocks?</summary>
+<p>Use the book’s earlier change of dimension. For n = m + 2 look at a loop in ΩY, where Y = ΩᵐX means taking the loop space m times, starting with X. There is a time for choosing a loop and another for following it.</p></details>
+<details><summary>Second hint · What counts as a blank?</summary>
+<div><p>Draw time for choosing a loop from left to right and time within a loop from top to bottom. Try joining squares in both directions. What happens when you spend half the time on a stationary loop? Make a list of the equalities that need a deformation.</p>
+<a href="#tiles-note">Try the tiles with just the algebra</a></div></details>
+<details class="solution"><summary>Work through the proof, from the square back to the sphere</summary><div>
+<h3>Find a second clock</h3>
+<p>Why would the order of two trips ever be negotiable? With one clock each trip occupies time the second cannot use. In a loop of loops we can also separate the trips in a different direction. We will make the two clocks carry exactly the same four pieces of information.</p>
+<p>The book’s hint below Theorem 6.6 pictures two regions of a disc shrinking, passing one another and expanding again. We will account for the exchange with two cuts of a square.</p>
+<p>Begin with any space Y and a point o. Write ΩY for its space of loops at o with the compact-open topology inherited from all continuous maps I → Y. Write k for the constant loop at o. We shall work in π₁(ΩY,k) and only afterwards change dimension.</p>
+<p>A representative is a loop f at k. At time s it hands you a loop. At time t within that loop you see f(s,t). All four edges of this square have value o. The left and right edges show k, and each inner loop begins and ends at o.</p>
+<p>Here is the continuity fact we quote. A family of paths with fixed ends varies continuously exactly when evaluating it at a variable time is jointly continuous in the parameters and time. This is the compact-open exponential law for the compact Hausdorff interval, restricted to paths with those ends. So we may work with continuous squares and, for deformations, with a third parameter u. The edges stay at o for every u.</p>
+<h3>Join once and turn the page</h3>
+<p>Join two squares horizontally, f on the left and g on the right. This is ordinary concatenation in ΩY. At s ≤ ½ use f(2s,t), and at s &gt; ½ use g(2s−1,t). Both prescriptions at the join would give o. We use the usual continuous path join.</p>
+<p>For a vertical join, <strong>transpose</strong> each square, join horizontally and transpose back. The transpose T sends f(s,t) to f(t,s), so it preserves the boundary and is continuous by the family fact. It fixes the all-constant square and doing it twice restores f. Thus V puts f above g using the same two half-interval rules in t.</p>
+<h3>Change both representatives</h3>
+<p>If f and g move through two deformations, run them with the same u. At each u join the deformed squares horizontally. This is continuous by the path homotopy concatenation rule, since the common edge stays at k. The ends still give k. For T, swap s and t at every u, leaving u alone. This is jointly continuous by the same family test, and the four constant edges are merely exchanged. Hence both constructions respect classes. In particular V does too, since it is three applications of T around a horizontal join.</p>
+<h3>Decide which equality needs time</h3>
+<p>Call the horizontal operation on classes H. Put e equal to the class of the all-constant square. A blank on the right makes you finish halfway through. A blank on the left makes you start halfway through. Use the usual fixed-end path homotopies that remove a final or initial pause. Thus H(x,e) = H(e,x) = x on <em>classes</em>. The clock on a representative has changed. For V, transpose, erase the same pause and transpose back. Since T fixes e and T twice is the identity, the very same e is a two-sided unit for V.</p>
+<h3>Cut in either order</h3>
+<p>Let s run rightwards and t downwards. Give a point on a seam to the first half. Whichever cut we make first, we evaluate one of four squares at the following coordinates.</p>
+<table class="cuts">
+<caption>Quadrant and local times</caption>
+<tr><th scope="col">t ↓ / s →</th><th scope="col">s ≤ ½</th><th scope="col">s &gt; ½</th></tr>
+<tr><th scope="row">t ≤ ½</th><td>a(2s, 2t)</td><td>b(2s−1, 2t)</td></tr>
+<tr><th scope="row">t &gt; ½</th><td>c(2s, 2t−1)</td><td>d(2s−1, 2t−1)</td></tr>
+</table>
+<p>Top left is a, top right b, bottom left c and bottom right d. Each clock independently doubles its first half and doubles then subtracts one on its second half. Thus the results agree on each quadrant, even as maps. Taking their classes gives interchange</p>
+<p class="rule">H(V(a,c), V(b,d))<br>= V(H(a,b), H(c,d)).</p>
+<h3>Spend the blanks twice</h3>
+<p>Use x,e above e,y. Erasing e in each column and each row gives H(x, y) = V(x, y). Now put e,y above x,e. The columns keep x then y but the rows keep y then x, giving H(x, y) = V(y, x) = H(y, x). So both operations coincide and commute. The group product reads <strong>rightmost first</strong>, so xy = H(y,x) and yx = H(x,y). That proves commutativity in π₁(ΩY,k).</p>
+<h3>Return to the dimension in the question</h3>
+<p>Write n = m + 2. Take Y = ΩᵐX with Ω⁰X = X and use the constant loop at each new stage. We quote the identification in Bradley, Bryson and Terilla, Theorem 6.4 and the iteration leading to Corollary 6.4.1. It identifies the based sphere classes with π₁(ΩY,k), using the usual based loop model. Take the group law transported by that bijection F. In symbols,</p>
+<p class="rule">x · y = F⁻¹(F(x) F(y)).</p>
+<p>Swap F(x) and F(y) by what we just proved. Applying F⁻¹ gives y · x. This uses exactly the transported multiplication. A bijection of underlying sets alone would say nothing about a separately specified product.</p>
+<p>Check your argument. Where did n ≥ 2 enter? You needed the second clock. The same proof gives no verdict on an arbitrary fundamental group.</p>
+<a href="#loops-note">Return to my proof</a> · <a href="#switches">Test one missing rule</a>
+</div></details>
+</section>
+<section id="tiles" aria-labelledby="tile-title">
+<h2 id="tile-title">What can two blanks do?</h2>
+<p>Imagine you have two ways to join tiles into a single tile. Use H for a horizontal pair, left first. Use V for a vertical pair, <strong>top first</strong>. Each takes any two elements of the same set and gives an element of that set. A blank e disappears on either side under either operation.</p>
+<p>There’s one more rule. Give this square to two people.</p>
+<table>
+<caption>A square of four tiles</caption>
+<tr><td>a</td><td>b</td></tr>
+<tr><td>c</td><td>d</td></tr>
+</table>
+<p>One reads down the columns, a above c and b above d, then joins the results across. The other reads across the rows, a beside b and c beside d, then joins downwards. They must get the same tile, for <em>every</em> filling. This rule is called <em>interchange</em>.</p>
+<p class="rule">H(V(a, c), V(b, d))<br>= V(H(a, b), H(c, d))</p>
+<p>Do the two operations have to agree? Does order matter within either one? Try x, y and two copies of e. You can substitute equals, but you may assume no other rules.</p>
+<label for="tiles-note">My two readings</label>
+<textarea id="tiles-note" rows="3" autocomplete="off"></textarea>
+<details><summary>First hint · How much survives a join?</summary>
+<p>Try to get a single nonblank entry out of each row <em>and</em> each column using only the blank rule.</p></details>
+<details><summary>Second hint · Keep x in the left column</summary>
+<p>Try x at the top left and y at the bottom right. Now move x down and y up. Which reading sees any change?</p></details>
+<details class="solution"><summary>Read both squares</summary><div>
+<h3>Keep the order</h3>
+<p>We want to see H and V doing the same job. Give each row and each column exactly one tile to keep. The last join will be the only one that counts.</p>
+<table>
+<caption>First filling</caption>
+<tr><td>x</td><td class="blank">e</td></tr>
+<tr><td class="blank">e</td><td>y</td></tr>
+</table>
+<p>Put x above the left blank and y below the right blank. The columns give V(x, e) = x and V(e, y) = y. The rows give H(x, e) = x and H(e, y) = y. Interchange therefore says</p>
+<p class="rule">H(x, y) = V(x, y).</p>
+<h3>Change the order</h3>
+<table>
+<caption>Second filling</caption>
+<tr><td class="blank">e</td><td>y</td></tr>
+<tr><td>x</td><td class="blank">e</td></tr>
+</table>
+<p>Put y above the right blank and x below the left one. The columns still give x then y. The rows now give y then x. So</p>
+<p class="rule">H(x, y) = V(y, x) = H(y, x).</p>
+<p>The last equality uses the first filling with the names exchanged. Thus both operations are one commutative operation. This is the Eckmann–Hilton argument. We never changed brackets by associativity. The blanks let us decide whether to read the order across or down.</p>
+<a href="#tiles-note">Resume my two readings</a>
+</div></details>
+</section>
+
+<a href="#loops-note">Resume Exercise 6.4</a>
+<section id="switches" aria-labelledby="switch-title">
+<h2 id="switch-title">The switch test</h2>
+<p>A friend blames the blank alone. Keep a common two-sided unit and drop the rule about squares. Must two operations still agree? Must either one commute?</p>
+<p>Try permutations of three lights numbered 0, 1, 2. A permutation rearranges the lights. Read a product pq <strong>rightmost first</strong>, so q acts before p. Take H(p, q) = pq and V(p, q) = qp. Choose p to switch 0 and 1, q to switch 1 and 2, each fixing the remaining light. Write e for doing nothing.</p>
+<p>Check e on both sides for arbitrary inputs. Compare both operations in both orders. Finally fill in a square where the two readings disagree. For a,b above c,d, compare H(V(a,c),V(b,d)) with V(H(a,b),H(c,d)).</p>
+<label for="switch-note">My settings and my square</label>
+<textarea id="switch-note" rows="3" autocomplete="off"></textarea>
+<p class="note"><a href="word-counts.html#lists" target="_blank" rel="noopener">Visit groups and the two buttons</a> for another use of swaps. That board numbers positions 1, 2, 3. Here start at 0. Close the other tab to return.</p>
+<a href="#switch-note">Resume my switch test</a>
+<details><summary>First hint · How many lights?</summary>
+<p>One unequal output will distinguish two permutations. Try the input 0.</p></details>
+<details><summary>Second hint · Where to put the switches?</summary>
+<p>Place p above the left blank and q below the right blank. Read down first, then try across first.</p></details>
+<details class="solution"><summary>Test the switches</summary><div>
+<h3>Keep the unit</h3>
+<p>Placing the identity before or after any permutation r leaves r unchanged on each light. So er = re = r, giving all four unit equations even when we reverse the order of composition.</p>
+<h3>Follow one light</h3>
+<p>For H(p, q) = V(q, p) the journey is 0 → 0 → 1. For V(p, q) = H(q, p) it is 0 → 1 → 2. The operations differ and neither commutes.</p>
+<h3>Locate the broken rule</h3>
+<p>Put p,e above e,q. After erasing blanks the columns leave H(p, q) while the rows leave V(p, q). They send 0 to different places. The common unit survived. Interchange failed on this very square.</p>
+<a href="#tiles-note">Return to my two readings</a>
+</div></details>
+</section>
+<details class="evidence"><summary>Inspect the evidence · includes answers</summary><div>
+<p>The square argument proves commutativity for every iterated loop model from dimension two up. Passing to the book’s sphere classes uses its identification as a stated input. This material is in draft. Links open in another tab or download a local file. Keep this page open for your notes.</p>
+<ul>
+<li><a href="../sources/B.x6.4.json" target="_blank" rel="noopener">Source record</a> ·
+<a href="../evidence/interchange.md" target="_blank" rel="noopener">Proof guide</a></li>
+<li><a href="../atoms/top-interchange/top.interchange.laws.proof.yaml" target="_blank" rel="noopener">Two fillings</a> ·
+<a href="../atoms/top-interchange/top.interchange.missing.witness.yaml" target="_blank" rel="noopener">Failed law</a></li>
+<li><a href="../atoms/top-interchange/top.interchange.descent.proof.yaml" target="_blank" rel="noopener">Descent proof</a> ·
+<a href="../atoms/top-interchange/top.interchange.unit.proof.yaml" target="_blank" rel="noopener">Common unit</a> ·
+<a href="../atoms/top-interchange/top.interchange.cuts.proof.yaml" target="_blank" rel="noopener">Four quadrants</a></li>
+<li><a href="../atoms/top-interchange/top.interchange.double.proof.yaml" target="_blank" rel="noopener">Double loops</a> ·
+<a href="../atoms/top-interchange/top.interchange.higher.proof.yaml" target="_blank" rel="noopener">Higher dimensions</a> ·
+<a href="../atoms/top-interchange/top.interchange.sphere.proof.yaml" target="_blank" rel="noopener">Sphere transfer</a></li>
+<li><a href="../../lean/Arche/Lessons/Interchange.lean" target="_blank" rel="noopener">Lean source</a> ·
+<a href="../../tests/interchange.lean" target="_blank" rel="noopener">Public import</a></li>
+</ul>
+</div></details>
+<nav class="note"><a href="#loops-note">Back to my proof</a> · <a href="#tiles-note">Back to my tiles</a> · <a href="#switch-note">Back to my switches</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+id: x.top.interchange.tiles
+kind: problem
+cluster: top-interchange
+status: draft
+body: Assume interchange and a common two-sided unit e. Do H and V agree? Is either commutative? Try
+  a square with entries x,y and two blanks e. Use only these rules.
+source:
+  path: library/sources/B.x6.4.json
+  part: tiles
+references:
+- arche.interchange.blanks
+requires:
+- atom: top.interchange.grid
+  reason: Keep a,b on the top row and c,d below, reading H across and V down.
+  capability: read
+- atom: grp.foundations.neutral-element
+  reason: Erase e in either input position for either join.
+  capability: read
+- atom: grp.foundations.commutative-operation
+  reason: Ask for equality on reversing an arbitrary ordered pair.
+  capability: read
+task:
+  hints:
+  - Leave a single tile after each row join and each column join.
+  - Keep x in the left column and y in the right. Try x above y, then y above x.
+annotations:
+  hints:
+  - Both hints use top.interchange.grid for the row and column order and grp.foundations.neutral-element
+    to erase a single blank.

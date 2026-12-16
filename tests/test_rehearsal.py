@@ -58,7 +58,8 @@ def disposable(root):
                    "library/atoms/linear-maps", "library/atoms/top-limits"):
         shutil.copytree(REPO / folder, root / folder)
     for path in ("lean/Arche/Lessons/Linear/BasisExtension.lean", "lean/Arche/Lessons/TopologyTests.lean",
-                 "tests/basis_extension.lean", "tests/topology.lean", "lean/lean-toolchain",
+                 "tests/basis_extension.lean", "tests/topology.lean",
+                 "lean/Arche.lean", "lean/Arche/Lessons.lean", "lean/lean-toolchain",
                  "lean/lakefile.toml", "lean/lake-manifest.json", "library/migration/crosswalk.json",
                  "library/migration/target-status.json", "library/atoms/techniques/tech.carry-over-by-analogy.yaml"):
         (root / path).parent.mkdir(exist_ok=True, parents=True)

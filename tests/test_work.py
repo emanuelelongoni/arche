@@ -344,3 +344,32 @@ def test_late_parent_winner_preserves_both_competing_child_claims(tmp_path):
     assert focused["displaced"]["ben-2"][-1] == dan
     assert list(focused["work"]) == [ANSWER]
     assert focused["work"][ANSWER]["claim"] == prior
+
+
+def test_ambiguous_journal_fields_fail_without_rewriting_history(tmp_path):
+    path = tmp_path / "events"
+    event = claim("a", "Ada", CROSS, 1, 200, "exact.functor")
+    record(path, event)
+    other = claim("b", "Ben", PROOF, 2, 201, "hausdorff.quotient")
+    ambiguous = '{"actor":"Cal",' + json.dumps(other)[1:]
+    saved = path.read_bytes()
+    rejected = run_tool("work.py", "record", str(path), ambiguous, "--sources", "B")
+    assert rejected.returncode and "duplicate" in rejected.stderr
+    assert path.read_bytes() == saved
+    path.write_text(ambiguous + "\n")
+    damaged = path.read_bytes()
+    assert run_tool("work.py", "replay", str(path)).returncode
+    assert run_tool("work.py", "record", str(path), json.dumps(event), "--sources", "A").returncode
+    assert path.read_bytes() == damaged
+
+
+def test_journal_retries_allow_key_reordering_but_preserve_value_types(tmp_path):
+    path = tmp_path / "events"
+    event = claim("a", "Ada", CROSS, 1, 200, "exact.functor")
+    before = record(path, event)
+    assert record(path, dict(reversed(event.items()))) == before
+    saved = path.read_bytes()
+    for changed in (True, 1.0):
+        retry = run_tool("work.py", "record", str(path), json.dumps(dict(event, at=changed)))
+        assert retry.returncode and "reused event ID" in retry.stderr
+        assert path.read_bytes() == saved

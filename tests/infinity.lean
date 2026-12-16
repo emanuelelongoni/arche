@@ -27,6 +27,20 @@ example : T2Space Unit ∧ Local Unit ∧ CompactSpace Unit ∧
 #print axioms Arche.Infinity.uniqueOver
 #print axioms Arche.Infinity.singletonFailure
 
+-- Old limits require neither separation nor local compactness.
+example (a : ℕ → X) (x : X) :
+    Tendsto (old ∘ a) atTop (𝓝 (old x)) ↔ Tendsto a atTop (𝓝 x) :=
+  oldLimits a x
+
+-- Compact sets test escape in every Hausdorff space.
+example [T2Space X] (a : ℕ → X) :
+    Tendsto (old ∘ a) atTop (𝓝 pole) ↔
+      ∀ K : Set X, IsCompact K → ∃ N, ∀ n ≥ N, a n ∉ K :=
+  escape a
+
+#print axioms Arche.Infinity.oldLimits
+#print axioms Arche.Infinity.escape
+
 example [T2Space X] (h : Local X) (a : ℕ → X) :
     (∀ x : X, Tendsto (old ∘ a) atTop (𝓝 (old x)) ↔ Tendsto a atTop (𝓝 x)) ∧
     (Tendsto (old ∘ a) atTop (𝓝 pole) ↔

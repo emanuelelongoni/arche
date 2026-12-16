@@ -1,0 +1,32 @@
+id: cat.arrows.regroup.proof
+kind: proof
+cluster: cat-arrows
+status: draft
+body: |-
+  **Idea.** Following one input fixes the order of the three operations.
+
+  **Evaluate.** For a in A the left side sends a to h((g ∘ f)(a)),
+  which is h(g(f(a))). The right sends a to (h ∘ g)(f(a)), also
+  h(g(f(a))).
+
+  **Compare.** The two functions have source A and target D.
+  Agreement on every a gives equality. No group law enters.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: regroup.proof
+references: [S.p029-032.sketch]
+proves: cat.arrows.regroup
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Expand composition and infer equality from agreement on every input.
+steps:
+- id: evaluate
+  output: Compute h(g(f(a))) on each side.
+- id: compare
+  after: [evaluate]
+  output: Use agreement at each input.
+lean:
+  declaration: Arche.RoundTrips.regroup
+  path: lean/Arche/Lessons/Category/RoundTrips.lean
+  scope: Associativity for arbitrary functions with matching endpoints.

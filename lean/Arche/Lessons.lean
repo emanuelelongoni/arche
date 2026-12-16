@@ -19,6 +19,7 @@ import Arche.Lessons.Category.ProductSwap
 import Arche.Lessons.Category.Receipts
 import Arche.Lessons.Category.Recursion
 import Arche.Lessons.Category.RoundTrips
+import Arche.Lessons.Category.ArrowLaws
 import Arche.Lessons.Category.SetQuotients
 import Arche.Lessons.Category.SlipSquare
 import Arche.Lessons.Category.Yoneda

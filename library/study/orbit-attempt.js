@@ -105,16 +105,70 @@ if (document.getElementById('attempt')) {
       Array.isArray(record.seen) && record.seen.every(id => Object.hasOwn(labels, id))
   }
 
-  function historyHere(form = { key, prompt, goals }) {
+  const current = { key, prompt, goals }
+
+  // A single wording retains the original bookmark format. Keep each other
+  // wording intact without interpreting it through this page's controls.
+  function historyHere(form = current) {
     const raw = localStorage.getItem(form.key)
-    if (raw === null) return []
-    const record = JSON.parse(raw)
-    if (record.version !== 1 || record.prompt !== form.prompt) return null
-    if (!Array.isArray(record.revisions) || !record.revisions.every(item => valid(item, form.goals))) throw Error()
-    return record.revisions
+    if (raw === null) return { revisions: [], others: [] }
+    const saved = JSON.parse(raw)
+    const versions = saved.version === 1 ? [saved] : saved.version === 2 && saved.versions
+    if (!Array.isArray(versions) ||
+        versions.some(v => v.version !== 1 || typeof v.prompt !== 'string' || !Array.isArray(v.revisions)) ||
+        new Set(versions.map(v => v.prompt)).size !== versions.length) throw Error()
+    const revisions = versions.find(v => v.prompt === form.prompt)?.revisions ?? []
+    if (!revisions.every(item => valid(item, form.goals))) throw Error()
+    return { revisions, others: versions.filter(v => v.prompt !== form.prompt) }
   }
 
-  practice?.init(historyHere, labels, download)
+  function storeHistory(form, { revisions, others }) {
+    const versions = [...others]
+    if (revisions.length) versions.push({ version: 1, prompt: form.prompt, revisions })
+    if (!versions.length) localStorage.removeItem(form.key)
+    else localStorage.setItem(form.key, JSON.stringify(versions.length === 1
+      ? versions[0] : { version: 2, versions }))
+  }
+
+  function discardOthers(form, others) {
+    const latest = historyHere(form)
+    if (JSON.stringify(latest.others) !== JSON.stringify(others)) return false
+    storeHistory(form, { revisions: latest.revisions, others: [] })
+    return true
+  }
+
+  if (practice) practice.init(historyHere, labels, download, discardOthers)
+  else {
+    // Standalone bookmarks have no comparison panel.
+    const copy = document.createElement('button')
+    const remove = document.createElement('button')
+    copy.textContent = 'Download other versions'
+    remove.textContent = 'Discard other versions'
+    byId('bookmark').append(copy, remove)
+    copy.onclick = () => {
+      if (!confirm('Download saved attempts for other wordings? This private file contains your writing.')) return
+      try {
+        const { others } = historyHere()
+        if (!others.length) notice.textContent = 'No other versions saved.'
+        else download(new Blob([JSON.stringify(others, null, 2)], { type: 'application/json' }),
+          'private-bookmarks.json')
+      } catch {
+        notice.textContent = 'Could not download saved attempts.'
+      }
+    }
+    remove.onclick = () => {
+      try {
+        const { others } = historyHere()
+        if (!others.length) notice.textContent = 'No other versions saved.'
+        else if (confirm('Discard all saved attempts for other wordings? Keep this edition.')) {
+          notice.textContent = discardOthers(current, others)
+            ? 'Other versions discarded.' : 'History changed. Try again.'
+        }
+      } catch {
+        notice.textContent = 'Could not discard the other versions.'
+      }
+    }
+  }
 
   function listRevisions(count) {
     revision.replaceChildren()
@@ -135,11 +189,7 @@ if (document.getElementById('attempt')) {
     }
     practice?.close()
     try {
-      const revisions = historyHere()
-      if (!revisions) {
-        status.textContent = changed
-        return
-      }
+      const { revisions, others } = historyHere()
       const open = folds.filter(id => byId(id).open)
       const used = new Set([...open, ...seen])
       revisions.push({
@@ -150,7 +200,7 @@ if (document.getElementById('attempt')) {
         open, seen: [...used].filter(id => Object.hasOwn(labels, id)),
         editions: Object.fromEntries([...used].map(id => [id, editions.get(id)]))
       })
-      localStorage.setItem(key, JSON.stringify({ version: 1, prompt, revisions }))
+      storeHistory(current, { revisions, others })
       savedText = attempt.value
       listRevisions(revisions.length)
       status.textContent = (exposure ? 'Exposure only · Revision ' : 'Revision ') + revisions.length + ' saved in this browser.'
@@ -165,8 +215,8 @@ if (document.getElementById('attempt')) {
   byId('resume').onclick = () => {
     practice?.close()
     try {
-      const revisions = historyHere()
-      if (!revisions) {
+      const { revisions, others } = historyHere()
+      if (!revisions.length && others.length) {
         notice.textContent = changed
         return
       }
@@ -205,13 +255,11 @@ if (document.getElementById('attempt')) {
     }
   }
   byId('discard').onclick = () => {
-    let keepOtherVersion = false
     let warning = 'Clear this page and erase all saved attempts for this question in this browser?'
     try {
-      keepOtherVersion = historyHere() === null
-      if (keepOtherVersion) warning = 'Clear this page? Saved attempts for the other version will be kept.'
+      if (historyHere().others.length) warning = 'Clear this page and discard saves for this wording? Other versions will be kept.'
     } catch {
-      warning = 'Saved history could not be read. Clear this page and try to erase all attempts for this question?'
+      warning = 'Saved history could not be read. Clear this page and leave saved history untouched?'
     }
     if (!confirm(warning)) return
     // Clearing the open page must work even after storage permission changes.
@@ -229,13 +277,12 @@ if (document.getElementById('attempt')) {
     showHelp()
     closeDisclosures()
     listRevisions(0)
-    if (keepOtherVersion) {
-      notice.textContent = 'Page cleared. Saved attempts for the other version were kept.'
-      return
-    }
     try {
-      localStorage.removeItem(key)
-      notice.textContent = 'All attempts for this question discarded.'
+      const { others } = historyHere()
+      storeHistory(current, { revisions: [], others })
+      notice.textContent = others.length
+        ? 'This wording discarded. Saved attempts for other versions were kept.'
+        : 'All attempts for this question discarded.'
     } catch {
       notice.textContent = 'Page cleared. Could not erase saved attempts in this browser.'
     }

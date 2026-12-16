@@ -272,6 +272,12 @@ def reconcile(units, events):
     # Keep the actual shared IDs. Their owners can change or release the work.
     overlaps = {}
 
+    def refresh_contributors(key, task):
+        subjects = [key, *task.get("intended_ids", ())]
+        names = {name for subject in subjects for name in contributors.get(subject, ())}
+        if names:
+            task["contributors"] = sorted(names)
+
     def blockers(key, targets, *, check_owners=False):
         targets = set(targets).union(overlaps.get(key, ()))
         blocked = [i for i, hold in holds.items() if not targets.isdisjoint(hold["ids"])]
@@ -309,14 +315,11 @@ def reconcile(units, events):
             holds.pop(event["hold"])
             continue
         key = event["key"]
-        # A displaced split may introduce a key before the live one does.
-        # Keep the history of briefing and authorship on the key itself.
+        # Register writers and briefed verifiers before resolving races. A
+        # displaced branch can introduce the same ID under a different key.
         if kind == "claim" and event["role"] in ("writer", "verifier"):
-            names = contributors.setdefault(key, [])
-            if event["actor"] not in names:
-                names.append(event["actor"])
-            if key in work:
-                work[key]["contributors"] = names
+            for subject in (key, *event["ids"]):
+                contributors.setdefault(subject, set()).add(event["actor"])
         # Validate a losing branch in isolation. Keep even its later splits and
         # child claims available without taking IDs or credit from the winner.
         if kind == "claim":
@@ -335,6 +338,7 @@ def reconcile(units, events):
         if previous in rejected:
             losing, branch = rejected[previous]
             root = losing["id"]
+            refresh_contributors(key, branch[key])
             if kind == "claim":
                 # Each contender has its own dependent records. The split's
                 # child remains a template for every claim on that child.
@@ -357,6 +361,7 @@ def reconcile(units, events):
             conflicts[event["id"]] = conflicts[root]
             continue
         task = work[key]
+        refresh_contributors(key, task)
         if kind == "claim":
             check_assignment(task, event)
             targets = [key, *event["ids"], *task.get("ids", [])]
@@ -383,10 +388,6 @@ def reconcile(units, events):
             continue
         targets = {*task.get("claim", {}).get("ids", []), *task.get("ids", [])} - {key}
         advance(work, event, blockers(key, targets | {key}))
-        if kind == "split":
-            for child in task["parts"]:
-                if child in contributors:
-                    work[child]["contributors"] = contributors[child]
         if event["claim"] == build and task["state"] != "claimed":
             build = None
         if kind in ("split", "recover", "withdraw") and "head" not in task:
@@ -395,6 +396,7 @@ def reconcile(units, events):
             if kind in ("recover", "withdraw"):
                 owners.pop(key)
     for key, task in work.items():
+        refresh_contributors(key, task)
         targets = {key, *task.get("ids", []), *task.get("claim", {}).get("ids", []),
                    *task.get("intended_ids", [])}
         blocked = blockers(key, targets, check_owners=task["state"] == "open")

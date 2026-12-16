@@ -267,3 +267,20 @@ def test_changed_inverse_exercise_reopens_the_return_but_not_the_unit_group(chec
     assert after["repairs"]["basis"] != prior["repairs"]["basis"]
     assert after["grp.cosets.one-way-units.proof"]["state"] == "unchanged"
     assert after["grp.cosets.one-way-units.proof.lean"]["state"] == "unchanged"
+
+
+@pytest.mark.parametrize("command,lesson,part", [
+    ("product_reading.py", "pair-codes", "dial"),
+    ("function_reading.py", "family", "rectangle"),
+    ("study_revision.py", "conjugators", "every-exercise"),
+])
+def test_an_empty_marked_question_cannot_be_published_as_a_complete_reading(checkout, command, lesson, part):
+    path = checkout / "library/study" / (lesson + ".html")
+    start, stop = f"<!-- reading:{part} -->", f"<!-- /reading:{part} -->"
+    before, rest = path.read_text().split(start)
+    _, after = rest.split(stop)
+    path.write_text(before + start + "\n  " + stop + after)
+    result = subprocess.run([sys.executable, "tools/" + command], cwd=checkout,
+                            capture_output=True, text=True)
+    assert result.returncode
+    assert not list((checkout / "build/study").glob("*.html"))

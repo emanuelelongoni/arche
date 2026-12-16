@@ -10,9 +10,18 @@ from allocation import frontier, reconcile
 from commission import ROOT, edition_delta, group_delta, inventory
 
 
+def journal_fields(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("duplicate journal field")
+    return fields
+
+
 def insert(events, event):
     identity = event["id"]
-    if events.setdefault(identity, event) != event:
+    previous = events.setdefault(identity, event)
+    # Python equates true, 1 and 1.0, even when nested in a record.
+    if previous is not event and json.dumps(previous, sort_keys=True) != json.dumps(event, sort_keys=True):
         raise ValueError(f"reused event ID {identity}")
 
 
@@ -20,7 +29,7 @@ def replay(units, args, event=None):
     events = {}
     if args.journal and (event is None or args.journal.exists()):
         for line in args.journal.read_text(encoding="utf-8").splitlines():
-            insert(events, json.loads(line))
+            insert(events, json.loads(line, object_pairs_hook=journal_fields))
     if event is not None:
         if event["type"] == "claim" and event["id"] not in events:
             if not isinstance(event["key"], str):
@@ -115,7 +124,7 @@ def main():
             # Use a separate lock inode so atomic journal replacement cannot release it.
             with Path(str(args.journal) + ".lock").open("a") as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX)
-                entry = json.loads(args.event)
+                entry = json.loads(args.event, object_pairs_hook=journal_fields)
                 if not isinstance(entry, dict):
                     raise ValueError("event must be a JSON object")
                 report = replay(report["units"], args, entry)

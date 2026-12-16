@@ -143,10 +143,10 @@ across stages. Check the returned assignment before work begins.
    `passed` check opens a `reviewer` assignment. An interruption needs a
    checkpoint with the assigned revision and exact remaining work.
 3. Use a fresh reader who received no writer briefing. The journal
-   treats everyone who claimed writing or verification on this key as a
-   contributor, even after recovery or a lost race. Check `contributors`
-   before arranging a reading. This history follows a key through a
-   delayed split. The journal checks independence again at the verdict.
+   treats everyone who claimed writing or verification on this key or
+   any of its intended IDs as a contributor, even after recovery or a lost
+   race. Check `contributors` before arranging a reading. This history
+   follows the IDs across source maps and through splits. The journal checks independence again at the verdict.
    If `review_conflict` names a live claim, the reader must withdraw
    or the steward must recover it before assigning another reader.
    Record `review` with the same fields as `verify`, plus findings and

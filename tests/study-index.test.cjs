@@ -218,3 +218,12 @@ for (const scripts of [true, false]) {
     assert.ok(!(await page.locator('body').innerText()).includes(attempt))
   })
 }
+
+test('the subgroup inquiry opens before its name but still answers a name search', async t => {
+  const page = await enter(t, 320)
+  const inquiry = page.getByRole('listitem').filter({ hasText: /which moves can we undo/i })
+  assert.doesNotMatch(await inquiry.innerText(), /normali[sz]er/i)
+  assert.deepEqual(await results(page, 'normalisers'), ['one-way.html'])
+  await inquiry.getByRole('link').press('Enter')
+  assert.match(page.url(), /one-way\.html$/)
+})

@@ -129,11 +129,14 @@ test('closing a worked answer immediately hides it from Find across study routes
   for (const [route, button, term] of [
     ['orbit-stabiliser', /show solution/i, 'injective'],
     ['pair-codes', /check the wiring/i, 'North and East both give'],
+    ['indets', /compare the pairs with the triple/i, 'undo a substitution'],
+    ['straightedge', /compare the two orders/i, 'the tiler'],
     ['finite-towers', /worked solution/i, 'cofinality for divisibility'],
     ['two-point-action', /worked solution/i, 'permutation'],
     ['unique-left-identity', /independent solution/i, 'd = b − be'],
   ]) {
     await page.goto(new URL(route + '.html', entry).href)
+    assert.equal(await page.evaluate(text => window.find(text), term), false, route)
     const toggle = page.getByText(button)
     await toggle.press('Enter')
     await page.getByText(term).first().waitFor()
@@ -388,6 +391,11 @@ test('after the example is withdrawn the same question can resume without a stal
   assert.equal(await next.getByRole('textbox').inputValue(), '')
   assert.match(await next.getByRole('main').innerText(), /question has changed/i)
   await next.getByRole('textbox').fill('A different starting point.')
+  await next.getByRole('button', { name: /^save attempt$/i }).click()
+  assert.match(await next.getByRole('main').innerText(), /revision 1 saved/i)
+  await next.reload()
+  await next.getByRole('button', { name: /resume/i }).click()
+  assert.equal(await next.getByRole('textbox').inputValue(), 'A different starting point.')
   next.once('dialog', dialog => dialog.accept())
   await next.getByRole('button', { name: /discard/i }).click()
   assert.equal(await next.getByRole('textbox').inputValue(), '')

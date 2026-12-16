@@ -186,7 +186,16 @@ also spells out which set is the complement of an open about ∞.
 
 ## Writer checks
 
-The [22 import records](../../commission/coverage/B.p094-097.infinity.json)
+At `8064add1` the [typed import](../../tests/infinity.lean) also checks
+`oldLimits` directly for arbitrary spaces and `escape` directly for
+Hausdorff spaces. The pinned project build and import passed. All fifteen
+axiom queries used only `propext`, `Classical.choice` and `Quot.sound`.
+In separate negative tests, requiring Hausdorffness for the first or local
+compactness for the second made the corresponding example fail.
+The declared scopes remain unchanged. The earlier hashes and successful
+result remain under `previous_imports`.
+
+The earlier [22 import records](../../commission/coverage/B.p094-097.infinity.json)
 fingerprint the proof and statement, module, public import test and pins at
 `eb02586e`. The prose, source metadata and transitive modules remain
 separate review inputs. The project build and import passed using the pinned

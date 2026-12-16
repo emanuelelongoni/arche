@@ -45,6 +45,13 @@ to left. We make no assertion about a set containing every group.
 | [Two topologies](../atoms/cat-arrows/cat.arrows.continuous.witness.yaml) | `spaces` uses Bool with false for 0. Lean’s ⊥ here is discrete and ⊤ indiscrete. List both opens in the target, then force both return values. [M063’s cannotSeparate](../../lean/Arche/Lessons/TopologyTests.lean) tests {false} in the reverse direction. Even a continuous left inverse is impossible. The conclusion excludes every continuous two-sided inverse. |
 | [New slip](../atoms/cat-arrows/cat.arrows.repair.yaml) | `repair` uses `readerAdds` and separately checks addition for `restore`. Both first coordinates are fixed. Recover y and d by the two integer identities in the solution and compare the retained entries at the original collision. |
 
+[The joint certificate](../../lean/Arche/Lessons/Category/ArrowLaws.lean)
+assembles [closure](../atoms/cat-arrows/cat.arrows.composite.proof.yaml),
+[associativity](../atoms/cat-arrows/cat.arrows.regroup.proof.yaml) and
+[the identities](../atoms/cat-arrows/cat.arrows.idle.proof.yaml) in `laws`.
+The [typed examples](../../tests/arrow_laws.lean) check the individual
+hypotheses and the whole conjunction through the public import.
+
 The two imported [group records](../atoms/homomorphisms/grp.homs.composite-of-homomorphisms.yaml)
 and [inverse statement](../atoms/homomorphisms/grp.homs.inverse-of-isomorphism.yaml)
 retain their IDs and crosswalks. The closure calculation is shared with
@@ -118,6 +125,7 @@ cd lean
 export LEAN_NUM_THREADS=2
 lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda
 lake env lean ../tests/round_trips.lean
+lake env lean ../tests/arrow_laws.lean
 ```
 
 Append `--copy "$PDF"` to either source lookup to check private locators.

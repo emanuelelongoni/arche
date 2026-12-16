@@ -3,8 +3,9 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 
-from conftest import run_tool
+from conftest import REPO, run_tool
 
 
 UNIT = "F.x11.19"
@@ -168,7 +169,10 @@ def test_roman_tower_questions_have_separate_answer_and_independent_routes():
         assert rows[key]["pdf"] == start
         assert rows[key + ".answer"]["y"] == answer
         assert rows[key + ".answer"]["role"] == "supplied-answer"
-        route, = [name for name, row in rows.items() if row["role"] == "independent-solution"]
+        # The intact exercise has one independent route. Original practice
+        # on the same page can have a separate worked answer.
+        route, = [name for name, row in rows.items() if "solution" in row["parts"]]
+        assert rows[route]["role"] == "independent-solution"
         assert "pdf" not in rows[route]
         solution = report["successors"]["solution"]
         assert report["atoms"][solution]["kind"] == "solution"
@@ -261,3 +265,34 @@ def test_attachment_keeps_the_diagram_separate_from_the_added_transfer():
     for part in ["transfer", "transfer.proof", "switches", "switches.solution"]:
         origin, = trace(page["successors"][part])["appearances"]
         assert origin.startswith("arche.") and "pdf" not in page["occurrences"][origin]
+
+
+def test_smiths_three_arrow_laws_each_have_their_own_proof_and_a_joint_conclusion():
+    unit = "S.p029-032.arrows"
+    report = trace(unit)
+    successors = report["successors"]
+    for part in ("composite", "regroup", "idle", "laws"):
+        statement = successors[part]
+        proof = successors[part + ".proof"]
+        assert report["atoms"][statement]["kind"] == "statement"
+        assert part + ".proof" in report["occurrences"]["S.p029-032.sketch"]["parts"]
+        record = yaml.safe_load((REPO / f"library/atoms/cat-arrows/{proof}.yaml").read_text())
+        assert record["proves"] == statement
+        assert record["lean"]["declaration"] == "Arche.RoundTrips." + part
+
+
+def test_another_directed_family_is_original_practice_separate_from_its_solution():
+    question = trace("x.fld.finite.another-family")
+    answer = trace("x.fld.finite.another-family.solution")
+    prompt, = question["appearances"]
+    solution, = answer["appearances"]
+    assert (prompt, solution) == ("arche.finite.another-family", "arche.finite.another-family.answer")
+    assert question["unit"] == answer["unit"] == UNIT
+    for name in (prompt, solution):
+        row = question["occurrences"][name]
+        assert row["origin"] == "Archē M047, library/study/finite-towers.html"
+        assert "pdf" not in row
+    assert question["occurrences"][prompt]["role"] == "original-practice"
+    assert answer["occurrences"][solution]["role"] == "independent-solution"
+    assert answer["atoms"]["x.fld.finite.another-family.solution"]["kind"] == "solution"
+    assert question["occurrences"][prompt]["order"] < answer["occurrences"][solution]["order"]

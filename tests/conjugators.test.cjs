@@ -247,3 +247,36 @@ test('reassembled reading returns from the subgroup tests and exposes the checke
   await page.getByRole('button', { name: /compare saved/i }).press('Enter')
   assert.match(await read(), /subgroup tests.*solution/i)
 })
+
+test('a bookmark without a practice comparison still gives control over older wordings', async t => {
+  const browser = await chromium.launch()
+  t.after(() => browser.close())
+  const page = await browser.newPage()
+  page.setDefaultTimeout(2500)
+  const original = readFileSync('library/study/conjugators.html', 'utf8')
+  let html = original
+  await page.route('https://study.invalid/**', route => {
+    const path = new URL(route.request().url()).pathname
+    return path === '/conjugators.html'
+      ? route.fulfill({ contentType: 'text/html', body: html })
+      : route.fulfill({ path: 'library/study' + path })
+  })
+  await page.goto('https://study.invalid/conjugators.html?scope=every')
+  const press = name => page.getByRole('button', { name }).press('Enter')
+  await page.getByRole('textbox').first().fill('private-166')
+  await press(/save attempt/i)
+  html = original.replace('Explain both uses', 'Describe both uses')
+  await page.reload()
+  await press(/resume saved/i)
+  await page.getByText(/question has changed/i).waitFor()
+  const file = page.waitForEvent('download')
+  page.once('dialog', dialog => dialog.accept())
+  await press(/download other versions/i)
+  assert.match(readFileSync(await (await file).path(), 'utf8'), /private-166/)
+  page.once('dialog', dialog => dialog.accept())
+  await press(/discard other versions/i)
+  html = original
+  await page.reload()
+  await press(/resume saved/i)
+  assert.equal(await page.getByRole('textbox').first().inputValue(), '')
+})

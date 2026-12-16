@@ -66,7 +66,8 @@ def isolated_report(root):
     for folder in ("tools", "schema", "commission", "library/clusters",
                    "library/atoms/finite-fields"):
         shutil.copytree(REPO / folder, root / folder)
-    for path in ("tests/finite_towers.lean", "lean/Arche/Lessons/FiniteTowers.lean", "lean/lean-toolchain",
+    for path in ("tests/finite_towers.lean", "lean/Arche/Lessons/FiniteTowers.lean",
+                 "lean/Arche.lean", "lean/Arche/Lessons.lean", "lean/lean-toolchain",
                  "lean/lakefile.toml", "lean/lake-manifest.json", "library/migration/crosswalk.json",
                  "library/migration/target-status.json"):
         (root / path).parent.mkdir(parents=True, exist_ok=True)
@@ -332,3 +333,99 @@ def test_smith_earlier_comparison_stays_with_its_own_source_passage():
     assert earlier["S.p120-123.order"]["pdf"] == [123, 123]
     assert report["formal"]["proofs"]["linked"] == 1
     assert report["formal"]["checks"]["cat.products.order.proof"]["status"] == "scope-limited"
+
+
+def test_numbered_continuations_and_distant_answers_link_to_the_owner_without_credit():
+    for passage, unit, owner, occurrence, practice, proofs in (
+        ("A.p522-522", "A.xVIII.1.19", "A.p518-521", "A.xVIII.1.19", 4, 2),
+        ("L.p475-478", "L.x7.23", "L.p301-304", "L.x7.23.answer", 0, 0),
+    ):
+        later = coverage("--edition", passage[0], "--passage", passage, "--unit", passage)
+        assert later["detail"]["backlinks"][unit] == {"owner": owner, "occurrences": [occurrence]}
+        assert unit not in later["rows"]
+        assert later["practice"]["of"] == practice
+        assert later["formal"]["proofs"]["of"] == proofs
+        original = coverage("--edition", passage[0], "--passage", owner, "--unit", unit)
+        first, last = original["detail"]["occurrences"][occurrence]["pdf"]
+        assert first <= int(passage[3:6]) <= last
+        assert original["practice"]["of"] > 0
+
+
+def test_import_follows_local_certificates_and_retains_historical_results(tmp_path):
+    report = isolated_report(tmp_path)
+    for path in ("library/sources/F.x11.1.json", "lean/Arche/Lessons/Subfields.lean",
+                 "tests/subfields.lean"):
+        shutil.copy(REPO / path, tmp_path / path)
+    proof = "fld.finite.divisors.proof"
+    before = report()["formal"]["checks"][proof]
+    assert before["status"] == "scope-limited"
+    dependency = tmp_path / "lean/Arche/Lessons/FiniteTowers.lean"
+    dependency.write_text(dependency.read_text() + "\n-- Test mutation\n")
+    stale = report()["formal"]["checks"][proof]
+    assert stale["status"] == "stale"
+    assert stale["result"] == "passed" and stale["revision"] == before["revision"]
+    assert stale["scope"] == before["scope"]
+    dependency.unlink()
+    assert report()["formal"]["checks"][proof]["status"] == "stale"
+
+
+def test_transitive_import_change_or_absent_snapshot_cannot_inherit_a_pass(tmp_path):
+    isolated_report(tmp_path)
+    for path in ("library/sources/B.p094-097.infinity.json", "tests/infinity.lean",
+                 "lean/Arche/Lessons/Infinity.lean", "lean/Arche/Lessons/Windows.lean",
+                 "lean/Arche/Lessons/SineCurve.lean"):
+        shutil.copy(REPO / path, tmp_path / path)
+    shutil.copytree(REPO / "library/atoms/top-infinity", tmp_path / "library/atoms/top-infinity")
+
+    def evidence():
+        result = subprocess.check_output([sys.executable, "tools/work.py", "coverage",
+                                          "--edition", "B", "--passage", "B.p094-097"], cwd=tmp_path)
+        return json.loads(result)["formal"]["checks"]["top.infinity.old-limits.proof"]
+
+    before = evidence()
+    assert before["status"] == "scope-limited"
+    dependency = tmp_path / "lean/Arche/Lessons/SineCurve.lean"
+    source = dependency.read_text()
+    dependency.write_text(source + "\n-- Test-only dependency change\n")
+    stale = evidence()
+    assert stale["status"] == "stale"
+    assert stale["current_inputs"]["sha256"] == before["sha256"]
+    assert stale["current_inputs"]["local_imports"] != stale["local_imports"]
+    dependency.write_text(source)
+    journal = tmp_path / "commission/coverage/B.p094-097.infinity.json"
+    old = json.loads(journal.read_text())
+    del old["imports"]["top.infinity.old-limits.proof"]["local_imports"]
+    journal.write_text(json.dumps(old))
+    assert evidence()["status"] == "stale"
+
+
+def test_unknown_local_import_format_cannot_be_compared_as_version_one(tmp_path):
+    report = isolated_report(tmp_path)
+    for path in ("library/sources/F.x11.1.json", "lean/Arche/Lessons/Subfields.lean",
+                 "tests/subfields.lean"):
+        shutil.copy(REPO / path, tmp_path / path)
+    proof = "fld.finite.divisors.proof"
+    journal = tmp_path / "commission/coverage/F.x11.1.json"
+    changed = json.loads(journal.read_text())
+    changed["imports"][proof]["local_imports"]["version"] = True
+    journal.write_text(json.dumps(changed))
+    assert report()["formal"]["checks"][proof]["status"] == "stale"
+
+
+def test_public_import_needs_a_route_to_the_certificate_not_an_unchanged_index(tmp_path):
+    report = isolated_report(tmp_path)
+    proof = "fld.finite.union-field.proof"
+
+    def status():
+        return report()["formal"]["checks"][proof]["status"]
+
+    assert status() == "scope-limited"
+    index = tmp_path / "lean/Arche/Lessons.lean"
+    index.write_text("import Arche.Lessons.FiniteTowers\n")
+    assert status() == "scope-limited"
+    public = tmp_path / "lean/Arche.lean"
+    public.write_text("import Arche.Anchors\n-- import Arche.Lessons\n")
+    assert status() == "stale"
+    public.write_text("import Arche.Lessons\n")
+    index.write_text("/-\nimport Arche.Lessons.FiniteTowers\n-/\n")
+    assert status() == "stale"

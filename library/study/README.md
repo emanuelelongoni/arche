@@ -613,14 +613,20 @@ Tab moves among controls, arrow keys change the choice and Enter follows a link 
    compare. Your self-report is optional. Reading or opening help earns no credit.
 4. Reload, select *I know left cosets*, then resume. Your new choice skips the detour
    and the lamp. The question still uses the original symbols. If the question itself
-   has changed, open the original version to resume its history.
+   has changed, start a separate revision history with *Save attempt*.
+   Open the original wording to resume its earlier history.
 
 Save only on a private browser profile. Each explicit save keeps an unencrypted
 revision in browser storage, including which help you opened. Anyone with access
 to that profile can read it. Local file storage depends on the browser and the
 file location. Check the save message before leaving. If storage is unavailable,
 keep the tab open. *Discard all attempts* asks before clearing the current draft
-and erasing this version’s history. It keeps another version’s saved work.
+and erasing this version’s history. Other wordings keep their own saves.
+Use *Compare saved encounters* to download all versions privately or
+discard the other versions of one prompt. On the standalone conjugator
+questions use *Download other versions* or *Discard other versions*.
+A change of wording leaves transfer uncertain. The private download
+preserves the original prompt, writing and help for each version.
 If erasure fails, the page still clears and warns that saved attempts may remain.
 Close other copies of the page too.
 

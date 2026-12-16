@@ -29,7 +29,7 @@ function references(item, source) {
   const copy = item.cloneNode(true)
   const visits = Array.from(copy.querySelectorAll('data'))
   for (const visit of visits) visit.remove()
-  const common = words(copy.textContent).concat(methods.get(item.querySelector('a').href) || [])
+  const common = words(copy.textContent).concat(words(item.dataset.alias || ''), methods.get(item.querySelector('a').href) || [])
   return [source, ...visits].map(visit => ({
     book: visit?.value.toLowerCase(),
     labels: common.concat(words(visit?.textContent || ''))

@@ -38,7 +38,7 @@ const orbitPractice = (() => {
   return practiceHistory(forms, task, (panel, visits, scope) => {
     if (task === 'fibre') {
       panel.textContent = scope + (visits.some(v => v.form === forms.fibre)
-        ? ' · A fibre encounter is already saved.' : ' · No saved fibre encounter.')
+        ? ' · A fibre encounter is already saved.' : ' · No saved fibre encounter for this wording.')
     } else {
       panel.textContent = 'Moves and Map are equivalent. ' + scope + '.'
     }

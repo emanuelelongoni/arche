@@ -94,7 +94,8 @@ def test_multipart_exercise_distinguishes_the_dispute_from_the_missing_step():
 def test_lost_solution_answer_implicit_prerequisite_and_stale_import_in_disposable_map(tmp_path):
     for folder in ("tools", "schema", "commission", "library/clusters", "library/atoms/finite-fields"):
         shutil.copytree(REPO / folder, tmp_path / folder)
-    for path in ("lean/lean-toolchain", "lean/lakefile.toml", "lean/lake-manifest.json",
+    for path in ("lean/Arche.lean", "lean/Arche/Lessons.lean",
+                 "lean/lean-toolchain", "lean/lakefile.toml", "lean/lake-manifest.json",
                  "tests/finite_towers.lean", "lean/Arche/Lessons/FiniteTowers.lean",
                  "library/migration/target-status.json", "library/migration/crosswalk.json",
                  "library/sources/F.x11.19.json"):

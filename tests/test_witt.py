@@ -48,7 +48,8 @@ def test_remove_the_quotient_proof_and_find_the_broken_sum(tmp_path):
                    "library/clusters", "library/atoms/wedderburn"):
         shutil.copytree(REPO / folder, tmp_path / folder)
     for path in ("library/migration/crosswalk.json", "library/migration/target-status.json",
-                 "tests/witt.lean", "lean/Arche/Lessons/Rings/Witt.lean", "lean/lean-toolchain",
+                 "tests/witt.lean", "lean/Arche/Lessons/Rings/Witt.lean",
+                 "lean/Arche.lean", "lean/Arche/Lessons.lean", "lean/lean-toolchain",
                  "lean/lakefile.toml", "lean/lake-manifest.json"):
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(REPO / path, tmp_path / path)
@@ -82,3 +83,16 @@ def test_literal_unit_requirement_and_the_nonzero_repair_have_different_scopes()
         assert "III.1.13" in mapped["conventions"]
     statement = read("source.py", "ring.witt.wedderburn")["atoms"]["ring.witt.wedderburn"]
     assert "0 ≠ 1" not in statement["body"]
+
+
+def test_centraliser_tasks_need_the_division_ring_convention_without_a_solution_method():
+    import yaml
+
+    for key in ("x.ring.witt.centralisers", "x.ring.witt.sixty-four.centraliser"):
+        path = REPO / f"library/atoms/wedderburn/{key}.yaml"
+        task = yaml.safe_load(path.read_text())
+        context = task["task"]["context"]
+        assert context in read("source.py", key)["atoms"]
+        assert {need["atom"]: need["capability"] for need in task["requires"]} == {
+            "ring.witt.division-literal": "read"
+        }

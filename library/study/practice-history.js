@@ -45,9 +45,10 @@ function practiceHistory(forms, task, describeTask, aids = {}) {
   // M007 bookmarks predate the visit times. Keep their exposure visible.
   function timeline(historyHere) {
     const visits = []
+    const archives = []
     for (const form of Object.values(forms)) {
-      const records = historyHere(form)
-      if (!records) return null
+      const { revisions: records, others } = historyHere(form)
+      if (others.length) archives.push({ form, others })
       records.forEach((record, i) => {
         // Earlier keyboard saves can have an open hint before its toggle ran.
         const seen = new Set([...record.seen, ...record.open.filter(id => id !== 'lamp')])
@@ -55,7 +56,7 @@ function practiceHistory(forms, task, describeTask, aids = {}) {
       })
     }
     const when = visit => visit.record.reflection?.savedAt ?? 0
-    return visits.sort((a, b) => when(a) - when(b))
+    return { visits: visits.sort((a, b) => when(a) - when(b)), archives }
   }
 
   function qualify(visits, form) {
@@ -69,7 +70,7 @@ function practiceHistory(forms, task, describeTask, aids = {}) {
     return result
   }
 
-  function describe(visit, prior, labels) {
+  function describe(visit, prior, labels, uncertain) {
     const { record, form, revision } = visit
     const help = record.seen.map(id => labels[id])
     if (record.open.includes('lamp') || record.reflection?.lamp) help.push('lamp')
@@ -77,13 +78,13 @@ function practiceHistory(forms, task, describeTask, aids = {}) {
     const details = record.reflection?.exposure ? ['Exposure only']
       : reflection.map(field => choice(field, record.reflection?.[field.id] ?? ''))
     if (record.reflection?.rules !== form.tools) details.push('Earlier tool rules unconfirmed')
-    const scope = record.reflection ? qualify(prior, form) : 'Earlier bookmark · Time unknown'
+    const scope = uncertain ? 'Transfer uncertain' : record.reflection ? qualify(prior, form) : 'Earlier bookmark · Time unknown'
     return [form.name, 'Revision ' + revision, scope, choice(report, record.report),
       ...details, help.join(', ') || 'No hints or solution recorded'].join(' · ')
   }
 
-  function show(visits, labels) {
-    const scope = visits.length ? qualify(visits, forms[task]) : 'No saved encounters'
+  function show(visits, labels, uncertain) {
+    const scope = uncertain ? 'Other wording saved · Transfer uncertain' : visits.length ? qualify(visits, forms[task]) : 'No saved encounters'
     describeTask(panel, visits, scope)
     for (const form of new Set(visits.map(v => v.form))) {
       const tools = document.createElement('p')
@@ -94,27 +95,34 @@ function practiceHistory(forms, task, describeTask, aids = {}) {
     const list = document.createElement('ol')
     visits.forEach((visit, index) => {
       const item = document.createElement('li')
-      item.textContent = describe(visit, visits.slice(0, index), labels)
+      item.textContent = describe(visit, visits.slice(0, index), labels, uncertain)
       list.append(item)
     })
     panel.append(list)
   }
 
-  function init(historyHere, labels, download) {
+  function init(historyHere, labels, download, discardOthers) {
     // A second tab may have corrected or discarded these records.
     window.addEventListener('storage', close)
     window.addEventListener('pagehide', close)
     function exportPrivate() {
       if (!confirm('Download your saved history for all prompts on this route? This private file contains your writing. Keep it off shared devices.')) return
       try {
-        const visits = timeline(historyHere)
-        if (!visits?.length) {
+        const { visits, archives } = timeline(historyHere)
+        if (!visits.length && !archives.length) {
           panel.textContent = 'Saved history unavailable. Nothing was downloaded.'
           return
         }
         const history = visits.map(({ form, record, revision }) => ({
           task: form.name, context: form.context, prompt: form.prompt, revision, record,
         }))
+        for (const { form, others } of archives) {
+          for (const { prompt, revisions } of others) {
+            revisions.forEach((record, index) => history.push({
+              task: form.name, otherVersion: true, context: null, prompt, revision: index + 1, record,
+            }))
+          }
+        }
         download(new Blob([JSON.stringify(history, null, 2)], { type: 'application/json' }),
           'private-practice-history.json')
       } catch {
@@ -126,13 +134,26 @@ function practiceHistory(forms, task, describeTask, aids = {}) {
       panel.hidden = false
       byId('compare').setAttribute('aria-expanded', 'true')
       try {
-        const visits = timeline(historyHere)
-        if (!visits) {
-          panel.textContent = 'The question has changed. Prior exposure is unknown.'
-          return
+        const { visits, archives } = timeline(historyHere)
+        show(visits, labels, archives.length > 0)
+        for (const { form, others } of archives) {
+          const discard = document.createElement('button')
+          discard.textContent = 'Discard other versions of ' + form.name
+          discard.onclick = () => {
+            if (!confirm('Erase all saved revisions of the other wordings of ' + form.name + '? Keep this edition.')) return
+            try {
+              if (!discardOthers(form, others)) {
+                panel.textContent = 'History changed. Close and reopen this comparison before discarding.'
+                return
+              }
+              close()
+            } catch {
+              panel.textContent = 'Could not discard the other versions.'
+            }
+          }
+          panel.append(discard)
         }
-        show(visits, labels)
-        if (visits.length) {
+        if (visits.length || archives.length) {
           const button = document.createElement('button')
           button.textContent = 'Download private history'
           button.onclick = exportPrivate

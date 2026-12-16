@@ -9,6 +9,7 @@ import re
 
 import yaml
 
+from reading_passage import passage
 from source import unique
 from study_evidence import check_page
 
@@ -22,13 +23,6 @@ def load(path):
 
 def digest(value):
     return sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
-
-
-def passage(page, name):
-    start, stop = f"<!-- reading:{name} -->", f"<!-- /reading:{name} -->"
-    if page.count(start) != 1 or page.count(stop) != 1 or page.index(stop) < page.index(start):
-        raise ValueError(f"Missing or ambiguous passage {name}")
-    return page.split(start)[1].split(stop)[0]
 
 
 def atom(key):

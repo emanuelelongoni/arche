@@ -14,6 +14,7 @@ import Arche.Lessons.Category.Forks
 import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.InternalGroups
 import Arche.Lessons.Category.PairCodes
+import Arche.Lessons.Category.Polarity
 import Arche.Lessons.Category.Recursion
 import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.SetQuotients

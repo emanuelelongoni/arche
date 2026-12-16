@@ -11,7 +11,8 @@ Keep this guide closed until you have tried the tasks. It contains answers.
   [try the coefficient test](../study/coordinates.html#test).
   No earlier mix is needed. The extra calculation and choice step
   are separate disclosures. Read as far as the two implications for
-  a natural stopping point.
+  a natural stopping point. To revisit inclusion, open the four bags in
+  the choice disclosure and return to the chain in the original tab.
 * **Transfer.** Start fresh at [the infinite track](../study/coordinates.html#track).
   No choice or earlier desk setting is assumed. Try [a slip with no desk
   name](../study/coordinates.html#return), then open the hillside in a
@@ -65,7 +66,7 @@ is used solely for the optional existence argument.
 The integrated [M030 survey](../study/basis-extension.html#survey)
 uses (1, 0), (0, 1), (1, 1) and asks about linear readings. Here the
 spare desk uses (1, 0), (1, 1), (1, −1) and asks about coefficients.
-[Its broader coordinate record](../atoms/linear-maps/lin.maps.coordinates.yaml)
+[M030’s broader coordinate record](../atoms/linear-maps/lin.maps.coordinates.yaml)
 also assumes laws for adding and scaling coordinates, the unit coordinates
 of basis vectors and reconstruction. The test here supplies uniqueness
 and existence for arbitrary families satisfying both hypotheses. Those
@@ -138,3 +139,57 @@ this request. [L.xB.9](../sources/L.xB.9.json) already has an
 [order comparison](order-return.md) with the other editions. Count its
 start once and keep that existing solution separate from the present
 chain argument.
+
+## Reproduce the checks
+
+Use [the study preview setup](../study/README.md) for the Playwright
+dependencies. From the repository root run
+
+```sh
+NODE_PATH="$PWD/build/study/node_modules" node --test tests/coordinates.test.cjs tests/basis-extension.test.cjs tests/order-return.test.cjs
+python3 tools/source.py lin.coords.test
+python3 tools/source.py lin.coords.spare.witness
+python3 tools/source.py L.p073-076.existence
+python3 tools/work.py coverage --edition L --passage L.p049-052
+python3 tools/work.py coverage --edition L --passage L.p073-076
+python3 tools/validate.py
+python3 tools/gen_anchor_check.py --check
+python3 tools/validate_atoms.py --report
+python3 -m pytest -q tests
+mkdir -p build
+python3 tools/validate_atoms.py --lean-checks > build/coordinates-import.lean
+cd lean
+export LEAN_NUM_THREADS=2
+lake exe cache get
+lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda
+lake env lean ../tests/coordinates.lean
+lake env lean --stdin < ../build/coordinates-import.lean
+```
+
+Writer checks at `727e0306` used an isolated copy of the pinned cache,
+Lean 4.37.0-rc1, Mathlib `6ebcce37335b` and TauCeti `1ecb9b509a56`.
+The project, both TauCeti targets, the public import and the generated
+catalogue check passed. The catalogue links 14 distinct declarations
+in the module, including the witness and solutions. Ten proof imports
+are fingerprinted in the passage reports. The dedicated test checks
+the exposed types, selected proof dependencies and axioms. The printed
+axioms of the combined solutions are `propext`, `Quot.sound` and
+`Classical.choice`. This is a classical formalisation. The claim that
+the desk calculation uses only rational arithmetic describes the
+mathematical argument. The Lean checks do not establish that its
+foundations are choice-free.
+There was no separate finite replay.
+
+The later integration through `f2009fc2` adds unrelated imports.
+The formal results above retain their actual build revision.
+All five source maps resolved against the supplied copy. Fourteen
+printed starting positions were checked against individual lines.
+The cluster has 36 draft atoms, 10 proofs with exact targets, 34 records
+with named prerequisites and six reasoned links. The graph and anchors
+passed. All 210 Python tests passed. After refining the two example
+locators the ten affected Python tests passed again.
+The 21 affected offline browser tests passed, including
+keyboard use at 320 pixels with and without scripts. The source and
+coverage tests check the ownership of the ten imports. Independent
+mathematical review, an independent assembled reading and owner
+acceptance remain open.

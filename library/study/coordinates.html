@@ -161,17 +161,19 @@ is this one. That is independence.</p>
 <p>On a desk of two sliders the labels are “first” and “second”.
 Read a setting as an ordered pair and put its two entries back
 on those labels to recover it. The sum S(c) is just the desk output.</p>
-<p>The desk calculation shows that each signal (x, y) in ℚ²
-has exactly one setting on (L, R), the pair (x, y), and exactly
-one on (M, D), the pair ((x + y)/2, (x − y)/2).
-Here L = (1, 0), R = (0, 1), M = (1, 1) and D = (1, −1).
-By the reverse implication both ordered pairs of sliders are bases.
-<a href="#desks">Try the desk calculation</a> if you want to check
-the two formulas.</p>
+<p>Take L = (1, 0), R = (0, 1), M = (1, 1) and D = (1, −1)
+in ℚ². The desk calculation gives exactly one setting for each
+signal (x, y) on (L, R), the pair (x, y), and exactly one on
+(M, D), the pair ((x + y)/2, (x − y)/2).
+By the reverse implication both ordered pairs of sliders are bases.</p>
+<p>The triple (L, M, D) still spans. But since 2L − M − D = (0, 0),
+it fails the test for being independent. Being different and nonzero
+is too weak. <a href="#desks">Try the desk calculation</a> to check
+the formulas and the spare slider.</p>
 </div></details>
 <details><summary>Where does choice enter?</summary><div>
-<p>Solving two equations for the given sliders called for arithmetic.
-But suppose you are handed a spanning set A in any vector space
+<p>A pair of sliders can be tested by solving the two channel equations.
+Suppose instead you are handed a spanning set A in any vector space
 and asked to find a basis inside it, keeping a specified independent
 subset J. How can you tell when you have added enough vectors?</p>
 <p>Here we use the subset convention. Give each vector its own label.
@@ -184,7 +186,13 @@ His Theorem 1.71 starts with a nontrivial space.</p>
 by inclusion and start with J. Seek one containing J that admits no
 strict enlargement in that family. Do not assume that any two
 candidates are comparable.</p>
-<p><strong>Gather.</strong> Take a nonempty chain, a collection of candidates
+<p class="note">Need a picture of inclusion? Visit the
+<a href="order-return.html" target="_blank" rel="noopener">four bags before
+Roman I B.9</a> in another tab. Look for an upper bound, a bag that
+contains each of the bags under discussion. Close that tab and
+<a href="#chain">resume the chain</a>. Our extra condition here is
+that the upper bound must itself be an independent subset of A.</p>
+<p id="chain" tabindex="-1"><strong>Gather.</strong> Take a nonempty chain, a collection of candidates
 in which any two are comparable. Their union stays inside A and contains
 each of them. Use the chain union test for independence. Its reason is
 that any finite set of vectors in the union fits in one member.
@@ -196,7 +204,8 @@ We invoke Zorn’s lemma in its set form. With such upper bounds for
 nonempty chains, a given member J lies inside some maximal member B.
 Roman cites this principle in Appendix B, Theorem B.8.
 We use it here without proving it.</p>
-<p><strong>Why it spans.</strong> Use Roman’s adjoining test (1.66).
+<p><strong>Why it spans.</strong> Use this direction of Roman’s adjoining
+test (1.66), allowing the empty starting set in our convention.
 Adding a vector outside the span of an independent set preserves
 independence. So if any vector of A lay outside the span of B,
 we could enlarge B, contradicting maximality. Hence the span of B

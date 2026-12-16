@@ -132,3 +132,34 @@ for (const scripted of [true, false]) {
     assert.doesNotMatch(await read(page), /The slip alone/)
   })
 }
+
+for (const scripted of [true, false]) {
+  test('use Roman I B.9 to read an upper bound and return to the chain, scripts ' + scripted, async t => {
+    const page = await open(t, '#test', scripted)
+    const proof = note(page, /coefficient/i)
+    await proof.fill('When does the union stay independent?')
+    await reveal(page, /^Where does choice/)
+    const [order] = await Promise.all([page.waitForEvent('popup'), follow(page, /four bags/i)])
+    await order.waitForLoadState()
+    assert.match(order.url(), /order-return\.html/)
+    assert.match(await read(order), /bags.*inclusion/is)
+    await order.close()
+    await follow(page, /resume the chain/i)
+    assert.match(page.url(), /#chain$/)
+    assert.match(await read(page), /nonempty chain.*upper bounds/s)
+    assert.equal(await proof.inputValue(), 'When does the union stay independent?')
+    assert.doesNotMatch(await read(page), /2L − M − D/)
+    await fits(page)
+  })
+}
+
+test('identify both bases and the failed independence test on a direct visit', async t => {
+  const page = await open(t, '#test')
+  await page.getByRole('radio', { name: /know vector addition/i }).check()
+  await reveal(page, /^After the mixer/)
+  assert.match(await read(page), /\(L, R\).*\(M, D\).*bases.*\(L, M, D\).*independent/s)
+  assert.doesNotMatch(await read(page), /Zorn/)
+  await follow(page, /try the desk calculation/i)
+  assert.match(page.url(), /#desks$/)
+  await fits(page)
+})

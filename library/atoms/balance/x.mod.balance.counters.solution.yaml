@@ -1,0 +1,83 @@
+id: x.mod.balance.counters.solution
+kind: solution
+cluster: balance
+status: draft
+body: Ask which differences between lit readings can be made. The ℤ-linear maps f(n) = (2n,2n) and
+  g(x,y) = x − y give K = ker g = {(t,t) ∣ t ∈ ℤ} and B = im f = {(2n,2n) ∣ n ∈ ℤ} in ℤ². Each turn
+  adds zero to g. The composite vanishes but (1,1) lies in K outside B. With zero tails this is
+  a complex failing exactness at ℤ². In K/B two readings (t,t) and (s,s) coincide as classes exactly
+  when t − s = 2n for some n, the turn connecting them. Hence parity is well defined and separates
+  classes. Every residue occurs on its diagonal representative. Addition of pairs adds residues,
+  giving an additive isomorphism H₁ ≅ ℤ/2ℤ. The class of (1,1) maps to 1. Changing only f to h(n)
+  = (2n,n) gives g(h(n)) = n. Thus (2,1) is in im h but outside K and K / im h is undefined.
+source:
+  path: library/sources/A.p194-197.complex.json
+  part: counters.solution
+references:
+- arche.balance.parity
+solves: x.mod.balance.counters
+requires:
+- atom: grp.products.direct-product
+  capability: compute
+  reason: Add and subtract pairs of integers one coordinate at a time.
+- atom: mod.balance.linear
+  capability: read
+  reason: Use ker g for the inputs killed by g and im f for the outputs attained by f.
+- atom: mod.balance.complex
+  capability: read
+  reason: Read d₂ as the incoming map f and d₁ as the outgoing map g.
+- atom: mod.balance.exact
+  capability: read
+  reason: Test equality of the incoming image and outgoing kernel at the indicated term.
+- atom: mod.balance.test
+  capability: apply
+  reason: Use the zero composite to include the image in the kernel before forming a quotient.
+- atom: mod.balance.homology
+  capability: read
+  reason: Identify the numerator, denominator and representative of a middle class.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Use additive classes, their sum and the test for the zero class in the underlying abelian
+    group.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: compute
+  reason: Use divisibility of differences modulo two, integer representatives and residue addition.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Recognise an additive bijection as a group isomorphism.
+steps:
+- id: sets
+  output: Compute both subgroups of ℤ².
+- id: test
+  output: Show preservation and exhibit (1,1) outside the image.
+  after:
+  - sets
+- id: classes
+  output: Use the subgroup B of K to test equality of classes.
+  after:
+  - test
+- id: parity
+  output: Show independence of representatives and the converse by the same divisibility test.
+  after:
+  - classes
+  technique: tech.check-well-definedness
+- id: isomorphism
+  output: All residues occur and labels add. The class of (1,1) survives.
+  after:
+  - parity
+- id: change
+  output: The altered image leaves K at the first click.
+  after:
+  - sets
+lean:
+  declaration: Arche.Balance.counters
+  path: lean/Arche/Lessons/Balance.lean
+  scope: The entire task for arbitrary turns, pairs and diagonal representatives. See also tails,
+    parity, missed and changed.
+relations:
+- relation: uses
+  target: mod.balance.filled.witness
+  reason: The missed pair separates the complex and exactness tests.
+- relation: uses
+  target: mod.balance.changed.witness
+  reason: This new failure concerns the denominator itself.

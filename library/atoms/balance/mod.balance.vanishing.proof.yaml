@@ -1,0 +1,45 @@
+id: mod.balance.vanishing.proof
+kind: proof
+cluster: balance
+status: draft
+body: Look for the missing inclusion. View im f inside K = ker g by the zero composite. For v in
+  K, the class [v] is zero just when v is an incoming value. Thus if every class vanishes then K
+  ⊆ im f too. Conversely, if im f = K, choose a representative of any class. It lies in im f, so
+  its class is zero.
+source:
+  path: library/sources/A.p194-197.complex.json
+  part: vanishing.proof
+references:
+- arche.balance.classes
+proves: mod.balance.vanishing
+requires:
+- atom: mod.balance.test
+  capability: apply
+  reason: Use the zero composite to include the image in the kernel before forming a quotient.
+- atom: mod.balance.homology
+  capability: read
+  reason: Identify the numerator, denominator and representative of a middle class.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Use additive classes, their sum and the test for the zero class in the underlying abelian
+    group.
+steps:
+- id: restrict
+  output: Represent im f as the range of f with codomain restricted to ker g.
+- id: zero
+  output: Test the representative for membership in this range.
+  after:
+  - restrict
+- id: reverse
+  output: All classes zero forces every kernel element into the image.
+  after:
+  - zero
+- id: represent
+  output: Equality makes every representative an incoming value.
+  after:
+  - zero
+lean:
+  declaration: Arche.Balance.vanishing
+  path: lean/Arche/Lessons/Balance.lean
+  scope: An actual quotient of ker g by the range of the restricted map. Both directions at one
+    degree. See memBoundaries and zeroClass.

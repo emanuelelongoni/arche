@@ -109,3 +109,13 @@ def test_ten_public_imports_remain_separate_from_writer_and_release_judgements()
             assert entry["test"] == "tests/pivots.lean"
             assert entry["declaration"] == "Arche.Pivots." + declaration
         assert report["release"]["completed"] == 0
+
+
+def test_rules_read_invertibility_without_the_nonvanishing_test():
+    for part in ("x.lin.pivot.rules", "x.lin.pivot.rules.solution"):
+        requirements = needs(part)
+        assert requirements["lin.pivot.invertible"] == "read"
+        assert "lin.pivot.unit" not in requirements
+    assert needs("lin.pivot.invertible") == {"lin.pivot.product": "read"}
+    assert read("source.py", "lin.pivot.invertible")["appearances"] == ["arche.pivot.rules"]
+    assert needs("lin.pivot.unit")["lin.pivot.invertible"] == "read"

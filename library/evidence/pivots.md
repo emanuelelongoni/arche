@@ -2,7 +2,7 @@
 
 [Try the question](../study/pivots.html) before reading on.
 This guide contains answers. The [blueprint](../clusters/pivots.json)
-covers [59 draft atoms](../atoms/pivots/). Begin with fraction
+covers [60 draft atoms](../atoms/pivots/). Begin with fraction
 arithmetic. The proofs use fields, finite sums and matrix multiplication.
 There is no group theory requirement.
 
@@ -17,6 +17,9 @@ There is no group theory requirement.
    the rules. Take linearity and vanishing on repeated rows as
    separate inputs. Only the latter two moves need vanishing.
    This route works even when a sign is invisible in the field.
+   The [inverse condition](../atoms/pivots/lin.pivot.invertible.yaml)
+   means AB = BA = I. Only the last pivot problem needs the
+   [determinant criterion](../atoms/pivots/lin.pivot.unit.yaml).
 3. [Last pivot](../study/pivots.html#last). Revisit the rows with
    one scalar left open. Compare t = 0 with t = 2 and go back to
    the initial prediction. The sign calculation is repeated practice.
@@ -78,14 +81,27 @@ the finite-field detour and the examples attached to 12.6 are additions.
   changes on an integer presentation. No transport of a quotient or
   integer basis is needed here. There is no live prerequisite on that
   branch. The historical crosswalk, pending ledgers and current drafts
-  supplied no matching proof target for this family.
+  supplied no exact match for our arguments.
 * [Determinant laws](../atoms/linear/grp.linear.determinant-laws.yaml)
   bundles the permutation formula, transpose, multiplicativity and
   other facts. Only the four quoted inputs are used here. The
   [Smith argument](../atoms/abelian/grp.abelian.smith-normal-form-unique.proof-minors-unchanged.yaml)
   concerns gcds of integer minors. The [Bruhat proof](../atoms/linear/grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots.yaml)
   allows lower rows to change higher rows and also uses columns.
-  These are optional comparisons. No inherited atom has changed.
+* The [existing exchange witness](../atoms/linear/grp.linear.false-lu-decomposition.witness.yaml)
+  uses the same W in Roman 12.5. It allows arbitrary lower triangular L
+  and uses invertibility to rule out zero diagonal entries. Our proof
+  fixes the diagonal of L to one and reads the first column directly.
+  Its equations a = 0 and xa = 1 require no argument about inverses.
+  Roman also asks what an upward step can accomplish.
+* [Borel and Bruhat 16(b)](../atoms/linear/x.grp.linear.borel-and-bruhat.16.yaml)
+  also fixes the diagonal of L to one. Its uniqueness question assumes
+  the product belongs to the general linear group, and the
+  [solution](../atoms/linear/x.grp.linear.borel-and-bruhat.16.solution.yaml)
+  uses inverses of the factors. Our example for 12.6 is singular,
+  with two zero rows. The comparison in this lesson concerns the
+  uniqueness of its reduced form. Neither group argument is a
+  prerequisite or a claim of coverage here.
 
 ## Proof guide
 
@@ -192,10 +208,22 @@ The four coverage records index the ten proof atoms for
 and [the comparison](../../commission/coverage/L.x12.6.json).
 The public import also exercises the six solutions and the witness.
 
-The catalogue reported 59 drafts, ten exact proof targets and
-59 explicit prerequisite lists for pivots. Frozen graph and anchor
-checks passed. Nine offline Chromium tests passed at 320 pixels,
-including direct entry to every question and keyboard visits to
-evidence with scripts on and off. Six focused Python tests passed,
-including the current scope of all ten import fingerprints.
-The full Python suite is reserved for integration.
+## Response to the review of `52c44a41`
+
+After merging `12c39fac`, the rules question introduces the inverse
+condition before asking whether it is needed. The solution binds the
+two rows and defines D(u, v) even when both hints are skipped.
+The comparisons above now identify the two inherited LU arguments.
+The separate definition of invertibility keeps the group theorem and
+the determinant criterion out of this question.
+
+The catalogue reported 60 drafts, ten exact proof targets and
+60 explicit prerequisite lists. Frozen graph and anchor checks passed.
+Ten offline Chromium tests passed at 320 pixels, including direct entry
+to every question, the rules solution with both hints closed and
+keyboard visits to evidence with scripts on and off. Seven focused
+Python tests passed, including the definition-only prerequisite and
+the current scope of all ten import fingerprints. The Lean source,
+public test and pins did not change. The recorded build at
+`af9e241d` stands without a new Lean run for this repair.
+The full Python suite and fresh independent reading remain open.

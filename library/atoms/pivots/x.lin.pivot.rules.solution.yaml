@@ -11,6 +11,9 @@ source:
 references:
 - arche.pivot.rules.answer
 requires:
+- atom: lin.pivot.invertible
+  capability: read
+  reason: Identify the inverse whose existence none of the three arguments uses.
 - atom: lin.pivot.det
   capability: read
   reason: Interpret the determinant of a square matrix over the given field.

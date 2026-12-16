@@ -167,3 +167,14 @@ test('follow the finite-field application and go back to the unresolved comparis
   assert.match(await note.inputValue(), /free column/)
   await fits(p)
 })
+
+test('read the rules without opening either hint or using a determinant criterion', async t => {
+  const p = await entry(t, 'rules')
+  const s = p.getByRole('region', {name: /three moves/i})
+  const question = await s.innerText()
+  assert.match(question, /invertible.*AB = BA = I.*identity.*need.*invertible/is)
+  assert.doesNotMatch(question, /nonzero determinant|determinant is nonzero|D\(u, v\)/i)
+  await read(s, /^Derive the rules/)
+  assert.match(await s.innerText(), /rows u and v.*D\(u, v\).*determinant.*fixed.*D\(u \+ v, u \+ v\)/is)
+  await fits(p)
+})

@@ -16,9 +16,9 @@ requires:
 - atom: lin.pivot.rows
   capability: read
   reason: Read the entries, rows and distinct row positions over a field.
-- atom: lin.pivot.product
+- atom: lin.pivot.invertible
   capability: read
-  reason: Interpret multiplication in the two inverse equations.
+  reason: Read the two-sided inverse condition tested by the determinant.
 relations:
 - relation: illuminates
   target: grp.linear.determinant-laws

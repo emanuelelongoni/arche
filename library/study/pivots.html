@@ -80,7 +80,11 @@
       matrix take two facts about its determinant as given. It is
       <em>linear</em> in each row separately (sums split and scalars
       come out) and <em>alternating</em> (two equal rows give zero).</p>
-    <p>Derive the effect of scaling a row by c, exchanging two distinct
+    <p class="note">A square matrix A is <em>invertible</em> if
+      some matrix B of the same size satisfies AB = BA = I.
+      The identity matrix I has ones on its diagonal and zeros
+      everywhere else.</p>
+    <p>Derive the effect of scaling a row by a scalar c, exchanging two distinct
       rows and adding c times another row. Does the argument need the
       matrix to be invertible? Does it ever divide by two?</p>
     <label for="account">What survives each move?</label>
@@ -103,8 +107,10 @@
           The new determinant is c times the old one. Even c = 0
           works in the formula. We allow only nonzero scalings in
           elementary reduction.</p>
-        <p><strong>Exchange.</strong> Hold all other rows fixed and
-          show just the two chosen rows. By alternation and linearity,</p>
+        <p><strong>Exchange.</strong> Call the two chosen rows u and v.
+          Write D(u, v) for the determinant with u in the first
+          chosen position, v in the second and all other rows fixed.
+          Put their sum in both positions. By alternation and linearity,</p>
         <p>0 = D(u + v, u + v)<br>
           = D(u, u) + D(v, u)<br>
           &nbsp; + D(u, v) + D(v, v).</p>

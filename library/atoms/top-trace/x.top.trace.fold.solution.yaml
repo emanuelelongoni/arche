@@ -17,11 +17,12 @@ requires:
 - atom: top.trace.descend.proof
   capability: apply
   reason: Explain why the two colours cannot be obtained by composing.
-- atom: top.sierpinski.test
-  capability: apply
-  reason: At the optional return, test only the 1-fibre of the earlier detector.
 solves: x.top.trace.fold
 lean:
   path: lean/Arche/Lessons/SineCurve.lean
   declaration: Arche.SineCurve.fold
   scope: Use sameReport for the final comparison.
+relations:
+- relation: illuminates
+  target: top.sierpinski.test
+  reason: At the optional return, test only the 1-fibre of the earlier detector.

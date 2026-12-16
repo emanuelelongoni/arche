@@ -2,7 +2,9 @@
 
 import json
 
-from conftest import run_tool
+import yaml
+
+from conftest import REPO, run_tool
 
 
 def read(key):
@@ -65,3 +67,33 @@ def test_keep_the_quoted_and_new_work_apart_in_chapter_two():
     exercise = coverage("B.p051-054", "B.x2.1")
     assert exercise["formal"]["checks"]["top.trace.test.proof"]["status"] == "scope-limited"
     assert exercise["detail"]["parts"]["colour"]["solutions"] == ["x.top.trace.colour.solution"]
+
+
+def needs(part):
+    record = REPO / f"library/atoms/top-trace/{part}.yaml"
+    atom = yaml.safe_load(record.read_text())
+    return {entry["atom"]: entry["capability"] for entry in atom["requires"]}
+
+
+def test_the_clock_has_a_compact_cut_and_the_crossing_uses_the_graph():
+    last = needs("top.trace.last.proof")
+    assert last["top.sep.cut"] == "apply"
+    assert last["top.sep.singletons"] == "apply"
+    assert "top.trace.curve" not in last
+    crossing = needs("top.trace.obstruction.proof")
+    for capability in ("top.trace.last", "top.trace.aim", "top.trace.full",
+                       "top.limits.quoted-subspace", "top.limits.quoted-product"):
+        assert crossing[capability] == "apply"
+    assert "top.trace.compact" not in crossing
+    assert "top.trace.compact" not in needs("top.trace.whole.proof")
+    assert needs("top.trace.converse.witness")["top.trace.compact"] == "apply"
+
+
+def test_direct_tasks_do_not_require_their_answers_or_the_optional_lamp():
+    for part, convention in (("colour", "top.trace.connected"), ("journey", "top.trace.paths"),
+                             ("wall", "top.trace.plane"), ("fold", "top.trace.absolute")):
+        task = f"x.top.trace.{part}"
+        assert needs(task)[convention] == "read"
+        assert task + ".solution" not in needs(task)
+    assert "top.trace.test" not in needs("x.top.trace.colour")
+    assert "top.sierpinski.test" not in needs("x.top.trace.fold.solution")

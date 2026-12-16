@@ -173,7 +173,7 @@ The public checks below need no private copy. To check a private locator,
 add `--copy "$PDF"` to the first source lookup with the supplied edition.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/cube-routes.test.cjs
+NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/cube-routes.test.cjs tests/evidence-notes.test.cjs
 python3 tools/source.py F.p147-150.cube
 python3 tools/source.py fld.cube.translations
 python3 tools/work.py coverage --edition F --passage F.p147-150 --unit F.p147-150
@@ -224,3 +224,28 @@ initially expected the earlier part and passage totals. After updating
 those two totals, all 79 Python checks in the cubic, root choices, fixing,
 atom sources, coverage and source suites passed. Full-suite integration
 and an independent reading of this mathematical revision remain open.
+
+### Writer recheck after review
+
+At `c7e1f44f`, including integration `092714a5`, the label convention
+is ζ = exp(2πi/3) at each entry that uses it. Choosing its conjugate
+would exchange labels 1 and 2. The new
+[agreement rule](../atoms/cube-routes/fld.cube.agreement.yaml) quotes
+`IntermediateField.adjoin_algHom_ext` for any set of complex generators.
+The public test checks that type, the order of H in `series`, and the
+uniqueness clause in `practice`. A rival map need only agree on the
+three images. Its effect on ζ and its square are consequences.
+
+The project and both TauCeti targets built. The public Lean test and
+18 distinct catalogue declarations passed, with only the same three
+axioms in the five reports. All twelve proof records now refer to
+the new revision. The graph, anchor consistency and atom checks passed.
+The cluster now has 57 drafts and 57 explicit prerequisite lists.
+
+The same six Python suites passed 80 checks. Chromium passed the 16
+cubic checks and four focused checks from the shared evidence suite
+with its lesson list restricted to this route. With scripts enabled
+and disabled, the four attempts and both hints for each exercise
+survived 16 keyboard visits per mode, including repeated links.
+The command above runs the full shared suite. Full integration and
+independent review of these repairs remain open.

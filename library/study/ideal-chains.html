@@ -37,9 +37,8 @@ stage N with Iₘ = I<sub>N</sub> for every m ≥ N. This is the ascending
 chain condition, or ACC. A sequence may repeat an entry.</p>
 <p><strong>Your task.</strong> Show that in a Noetherian ring every
 ideal is finitely generated, meaning I = (S) for some finite S.
-Prove the converse too. You may use choice to select an element from each set in a family of
-nonempty sets.
-Where do you use the word “every” in the converse?</p>
+Prove the converse too. You may use choice to select an element
+from each set in a family of nonempty sets. Where do you use the word “every” in the converse?</p>
 <label>Your strategy in each direction
 <textarea id="moves" rows="4" autocomplete="off"></textarea></label>
 <p class="note">Keep the tab open. Your notes last until reload and
@@ -49,14 +48,14 @@ aren’t marked. With scripts off, browser Find can open answers.</p>
 list and your new one. What makes them different?</p>
 </div></details>
 <details><summary>List hint 2 · Turn the question around</summary><div>
-<p>Given a chain, try its union as the ideal to generate. Suppose you know the stage
-where each generator arrives. Where can you see them all together?</p>
+<p>Given a chain, try its union as the ideal to generate. Suppose you
+know when each generator arrives. Where can you see them all together?</p>
 </div></details>
 <details class="solution"><summary>Compare your argument</summary><div>
 <h3>Make each move count</h3>
 <p>Suppose some ideal I has no finite generating set. Start your list
 with 0. For any finite list S inside I, the ideal (S) lies in I and
-falls short of it. I must be able to give you x in I outside (S).</p>
+falls short of it. Your opponent can give you x in I outside (S).</p>
 <p>Adjoin x. All the old generators are still present, so the new
 ideal contains (S). The inclusion is <strong>strict</strong> because
 the new ideal also contains x. The list is still finite and inside I.</p>
@@ -64,8 +63,8 @@ the new ideal also contains x. The list is still finite and inside I.</p>
 produces an ascending sequence with a genuine change at every step.
 ACC forbids it. So every I has a finite generating set.</p>
 <h3>Which ideal should get the finite list?</h3>
-<p>Now let someone else hand you an ascending sequence. A list for
-I₀ tells you nothing about what might arrive later. You want a list
+<p>Now let someone else hand you an ascending sequence. What if your
+list generates I₀ but misses a later arrival? You want a list
 that accounts for everything that will <em>ever</em> arrive.</p>
 <p><strong>Gather.</strong> Take U, the union of the sequence.
 It contains 0 from I₀. To add elements from stages i and j, move
@@ -77,7 +76,7 @@ every ideal, so in particular U = (S) for a finite S. Start at stage
 0. For each member of S, find a stage containing it and keep the later
 of that stage and the one reached so far. The elements already gathered
 stay with you. Finiteness leaves you at some N with S inside I<sub>N</sub>.
-Even the empty list works, with N = 0.</p>
+If S is empty, take N = 0.</p>
 <p><strong>Close the gap.</strong> Since I<sub>N</sub> is an ideal,
 it contains (S) = U. But it lies in U. All later stages sit between
 I<sub>N</sub> and U, so they too equal I<sub>N</sub>.</p>
@@ -149,12 +148,13 @@ And when every ideal has a finite generating set, ACC holds.
 So ℤ has ACC. Yet for any natural number L we can
 start at (2<sup>L</sup>) and lower the exponent one at a time until
 we reach (1). Repeat (1) thereafter.</p>
-<p>Why is each of those L moves strict? Every multiple of
+<p>Why is each of those L moves strict? At a move from exponent
+k + 1 to k, every multiple of
 2<sup>k+1</sup> is a multiple of 2<sup>k</sup>, but
 2<sup>k</sup> itself is a positive integer smaller than
 2<sup>k+1</sup>. It cannot be a multiple of the larger one.
-Even L = 0 makes sense. So no proposed bound survives the choice
-of a longer starting descent in the exponent.</p>
+For L = 0 we just repeat (1). If someone proposes a bound B,
+take L = B + 1.</p>
 <p>Notice what changed. The starting ideal depends on L.
 Each individual sequence still stops changing.</p>
 </div></details>
@@ -165,7 +165,7 @@ Each individual sequence still stops changing.</p>
 <h2 id="stock">A fresh supply of variables</h2>
 <p>Let K be a field and take the polynomial ring K[X₀, X₁, X₂, …]
 in countably many independent variables. Each polynomial uses only
-finitely many of them.</p>
+finitely many of them. Start the numbering at zero.</p>
 <p>Order two-sided ideals by inclusion. If every ascending sequence
 eventually stays constant the ring is called <strong>Noetherian</strong>.
 For descending sequences the word is <strong>Artinian</strong>.
@@ -191,7 +191,7 @@ in a new tab. Come back with a name for all the inputs sent to zero.</p>
 </div></details>
 <details class="solution"><summary>Check both directions</summary><div>
 <h3>Can you make a missing variable?</h3>
-<p>Take any selection of variables and omit Xⱼ. Send Xⱼ to 1
+<p>Take a selection of variables that omits Xⱼ. Send Xⱼ to 1
 and all other variables to 0. Substitution is a ring map to K,
 so its kernel, the set sent to zero, is an ideal. It contains every
 selected variable and therefore the whole ideal they generate.

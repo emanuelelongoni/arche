@@ -13,8 +13,9 @@ Key `M050/A.p194-197/complex/counters` · [blueprint](../clusters/balance.json)
   reachable readings from two starting points. The second names a
   diagonal pair and offers a place to start. A learner with no quotient
   vocabulary can stop after step 1 with a counterexample. A reader
-  comfortable with kernels can skip the reminder. Both paths give
-  the maps again where their types are needed.
+  comfortable with kernels can skip the reminder. Both entries keep
+  the complex and exactness tests and the conditional quotient beside
+  the attempt, even when the reminder is skipped.
 * In [M048](../study/set-quotients.html#gate), ask what a stamp must
   tell you about the tickets in one pile. Close that tab to recover the
   open question. The [class law](../atoms/cat-quotients/cat.quotients.class-law.yaml)
@@ -174,8 +175,13 @@ witnesses. There was no separate finite search or Sage replay.
 The graph and anchor checks passed. The catalogue reports sixteen
 drafts, two exact proof targets, sixteen explicit prerequisite lists
 and seven reasoned links. The 64 pending citation targets are unrelated.
-Three scoped Python tests and six offline Chromium journeys with
-Playwright 1.65.2 passed, including keyboard use at 320 pixels. The
-entry and worked answer were inspected at 360 pixels. Full regression
+An independent reading of `09407f74` found that a reader entering
+through the transfer had to open the counter solution for the definition
+of homology. Skipping the reminder also hid both tests. Each entry now
+gives its own tests and quotient before the hints. After merging
+`154d300e`, three scoped Python tests and ten offline Chromium journeys
+with Playwright 1.65.2 passed, including both reminder settings with
+and without scripts at 320 pixels. The opening and worked answer were
+also inspected at 360 pixels before the repair. Full regression
 on integration, independent mathematical and teaching readings of the
 actual revision, and owner acceptance are separate from these checks.

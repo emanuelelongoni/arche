@@ -47,6 +47,33 @@ test('try the full balance challenge before finding a surviving class or changin
 })
 
 for (const scripts of [true, false]) {
+  for (const [entry, first, second] of [['counters', 'f', 'g'], ['transfer', 'p', 'q']]) {
+    test(entry + ' entry offers both tests and the quotient in either reading mode, scripts ' + scripts, async t => {
+      const transfer = entry === 'transfer'
+      const page = await open(t, transfer ? '#transfer' : '', scripts)
+      const reminder = page.getByRole('note', { name: new RegExp(entry, 'i') })
+      const field = page.getByRole('textbox', { name: transfer ? /my transfer/i : /my prediction/i })
+      await field.fill('What can I divide by?')
+      for (const familiar of [false, true]) {
+        if (familiar) {
+          if (transfer) await link(page, /review the terms/i)
+          await page.getByRole('radio', { name: /I know/i }).press('Space')
+          if (transfer) await link(page, /resume my transfer/i)
+        }
+        const text = await reminder.innerText()
+        assert.match(text, /complex.*zero.*every integer n/i)
+        assert.ok(text.includes(second + '(' + first + '(n))'))
+        assert.match(text, /exact.*equal/i)
+        assert.ok(text.includes('im ' + first + ' ⊆ ker ' + second))
+        assert.match(text, /if .*homology/i)
+        assert.ok(text.includes('ker ' + second + ' / im ' + first))
+        assert.doesNotMatch(await read(page), /parity|ℤ\/2ℤ|only the zero class|im p = ker q|2n = 1/)
+        assert.equal(await field.inputValue(), 'What can I divide by?')
+        assert.ok(await fits(page))
+      }
+    })
+  }
+
   test('enter via a transfer, solve and return without uncovering the counters, scripts ' + scripts, async t => {
     const page = await open(t, '#transfer', scripts)
     const field = page.getByRole('textbox', { name: /my transfer/i })

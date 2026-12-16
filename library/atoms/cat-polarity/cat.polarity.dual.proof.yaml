@@ -13,7 +13,8 @@ references:
 requires:
 - atom: cat.polarity.matches
   capability: read
-  reason: Read GF from right to left on row sets and FG on column sets.
+  reason: F maps row sets to column sets and G goes back. Keep the two universal tests unchanged while
+    reversing the order on columns.
 - atom: cat.polarity.rectangle
   capability: apply
   reason: Use both directions after translating the left comparison.
@@ -26,6 +27,9 @@ requires:
 - atom: grp.order.galois-connection
   capability: read
   reason: Recognise the defining adjunction comparison.
+- atom: grp.order.order-preserving-map
+  capability: apply
+  reason: Check that F and G each preserve comparisons when only the column order is reversed.
 proves: cat.polarity.dual
 steps:
 - id: order

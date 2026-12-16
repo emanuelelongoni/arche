@@ -14,10 +14,14 @@ references:
 requires:
 - atom: cat.polarity.matches
   capability: read
-  reason: Read GF from right to left on row sets and FG on column sets.
+  reason: Read F from row sets to columns matching every selected row, and G from column sets to rows
+    matching every selected column.
 - atom: grp.order.poset
   capability: read
   reason: Read the opposite order and compare values in the right poset.
 - atom: grp.order.galois-connection
   capability: read
   reason: Use just the order-preserving convention for adjoints.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: Interpret monotonicity of each map between its two specified orders.

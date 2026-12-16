@@ -88,11 +88,22 @@ theorem triangles (T : (Set Y)ᵒᵈ) :
       (increasing R).2.functor.map ((toAdjunction R).counit.app T) = 𝟙 (right R T) :=
   ⟨rfl, rfl, Subsingleton.elim _ _, Subsingleton.elim _ _⟩
 
+/-- Both unit paths are arrows from U to GF(V) in the row poset. -/
+theorem unitNaturality {U V : Set X} (f : U ⟶ V) :
+    f ≫ (toAdjunction R).unit.app V =
+      (toAdjunction R).unit.app U ≫
+        ((increasing R).1.functor ⋙ (increasing R).2.functor).map f :=
+  Subsingleton.elim _ _
+
 /-- For these poset categories the unit and multiplication laws are
 again equalities of parallel arrows. -/
 def tripMonad : CategoryTheory.Monad (Set X) where
   toFunctor := (increasing R).1.functor ⋙ (increasing R).2.functor
-  η := (toAdjunction R).unit
+  η := {
+    app := (toAdjunction R).unit.app
+    naturality := by
+      intro U V f
+      exact unitNaturality R f }
   μ := {
     app := fun S => (increasing R).2.functor.map ((toAdjunction R).counit.app (left R S))
     naturality := by intros; apply Subsingleton.elim }

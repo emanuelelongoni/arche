@@ -65,3 +65,15 @@ example : (tripMonad R).μ.app A =
 #print axioms increasing
 #print axioms triangles
 #print axioms tripMonad
+
+-- The unit square uses the same component on each row set as the adjunction.
+example (f : A ⟶ A') :
+    f ≫ (tripMonad R).η.app A' = (tripMonad R).η.app A ≫ (tripMonad R).map f :=
+  Arche.Polarity.unitNaturality R f
+#print axioms Arche.Polarity.unitNaturality
+
+-- No witness on either list is needed, even for an empty universe.
+example : rows Ne (cols Ne (∅ : Set Empty)) = ∅ := (books (∅ : Set Empty)).2.2.1
+example : rows Ne (cols Ne (∅ : Set X)) = ∅ := (books (∅ : Set X)).2.2.1
+example : rows Ne (cols Ne (Set.univ : Set X)) = Set.univ :=
+  (books (Set.univ : Set X)).2.2.1

@@ -2,11 +2,13 @@ id: x.cat.polarity.books
 kind: problem
 cluster: cat-polarity
 status: draft
-body: In the book club choose any set S of readers. Put in a pile all books that everyone in S may
-  read. Invite everyone allowed to read the whole pile. Does anyone new get invited? Now start with
-  any set of books, find everyone allowed to read them all, then collect all books that everyone in
-  that group may read. Classify both kinds of closed set by tracking one name. Allow infinite and
-  empty X and use classical logic.
+body: In a club each name in a set X labels one reader and one book. A reader may read anything except
+  their own book. Choose any set S of readers. Put in a pile all books that everyone in S may read.
+  Invite everyone allowed to read the whole pile. Does anyone new get invited? Now start with any
+  set of books, find everyone allowed to read them all, then collect all books that everyone in that
+  group may read. A set of readers or books is closed when the two steps return exactly the starting
+  set. Classify both kinds of closed set by testing membership of each name. Allow infinite and empty
+  X and use classical logic.
 source:
   path: library/sources/S.p396-399.rectangle.json
   part: books
@@ -24,15 +26,21 @@ requires:
   reason: Use the classical setting even if membership cannot be checked by a finite list.
 task:
   hints:
-  - ask: Who could prevent one book from entering the pile?
+  - ask: For any book, who is the only person who could prevent it from entering the pile?
     requires:
     - cat.polarity.club
     reasons:
       cat.polarity.club: Check the permission for a single name.
-  - ask: Track one name on and one name off the starting list through both steps.
+  - ask: For each name x in X, consider two cases. What if x is on the starting list (x ∈ S)? What
+      if x is off it (x ∉ S)? In each case, is the book labelled x in the pile? Can its owner read
+      the whole pile? You need no example of either case. If X is empty, could any name witness a
+      change?
     requires:
     - cat.polarity.club
     - cat.polarity.classical
+    - cat.quotients.sets
     reasons:
       cat.polarity.club: Match the reader with the forbidden book.
-      cat.polarity.classical: Split membership into the two cases without assuming a finite list.
+      cat.polarity.classical: Split on membership of an arbitrary name without requiring a member
+        or a nonmember to exist.
+      cat.quotients.sets: A difference of sets would require a name belonging to just one of them.

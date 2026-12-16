@@ -76,3 +76,12 @@ def test_public_imports_cover_each_relation_argument_by_its_own_scope():
             assert entry["test"] == "tests/polarity.lean"
             assert entry["status"] == "scope-limited"
         assert report["release"]["completed"] == 0
+
+
+def test_standalone_book_club_supplies_the_closed_set_test_on_both_lists():
+    club = read("source.py", "x.cat.polarity.books")["atoms"]
+    for entry in ("x.cat.polarity.books", "x.cat.polarity.books.solution"):
+        body = club[entry]["body"]
+        assert "closed" in body
+        assert "starting set" in body
+        assert "two steps" in body

@@ -14,10 +14,13 @@ references:
 requires:
 - atom: grp.order.poset
   capability: read
-  reason: Use the partial order and monotonicity conventions.
+  reason: Reflexivity and transitivity provide the identity and composition comparisons.
 - atom: cat.products.arrows
   capability: read
   reason: Read the identity and composition data.
 - atom: cat.forget.functor
   capability: read
   reason: Identify source and target after mapping.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: Read monotonicity as sending a true comparison to a true comparison in the same direction.

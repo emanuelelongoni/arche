@@ -183,6 +183,14 @@ one card has to work. Notes last until reload. The
 [proof guide](../evidence/countable-base.md) tracks the two uses
 of countability and the simultaneous choice.
 
+In [Can both alarms ring?](separation.html), test a pair of readings
+or start at [a closed region](separation.html#shrink). Separate
+[a compact set](separation.html#compact) and then try [two teams](separation.html#zones).
+From [the sensor](separation.html#sensor), follow the rectangle link in a
+new tab and return to your notes. Notes last until reload. The
+[proof guide](../evidence/separation.md) includes the omitted argument
+for a compact closure.
+
 In [Can I keep my reading?](attachment.html), attach a disc and carry
 one reading across two changes of topology. If you have notes from
 Bradley, Bryson and Terilla pages 81 or 83, [start at the correction](attachment.html#history).
@@ -423,6 +431,7 @@ lake env lean ../tests/unique_left_identity.lean
 lake env lean ../tests/topology.lean
 lake env lean ../tests/attachment.lean
 lake env lean ../tests/countable_base.lean
+lake env lean ../tests/separation.lean
 lake env lean ../tests/witt.lean
 lake env lean ../tests/witt_conventions.lean
 ```

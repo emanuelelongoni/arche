@@ -1,0 +1,17 @@
+id: top.sep.sensor-regular
+kind: statement
+cluster: top-separation
+status: draft
+body: Every locally compact Hausdorff space is regular.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: sensor-regular
+references:
+- arche.sep.sensor.answer
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: Use the convention that each point has some compact neighbourhood.
+- atom: top.sep.regions
+  capability: read
+  reason: Read regularity without T₁.

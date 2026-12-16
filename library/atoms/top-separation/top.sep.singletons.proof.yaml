@@ -1,0 +1,33 @@
+id: top.sep.singletons.proof
+kind: proof
+cluster: top-separation
+status: draft
+body: For each x distinct from y an open through x misses y. These neighbourhoods show that
+  X ∖ {y} is open.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: singletons.proof
+references:
+- arche.sep.alarms.answer
+requires:
+- atom: top.sep.closed-set
+  capability: apply
+  reason: At finish the open complement certifies closedness of {y}.
+- atom: top.sep.pairs
+  capability: apply
+  reason: At exclude request detection in the direction from x.
+- atom: top.family.background
+  capability: apply
+  reason: At finish use the open set test on the complement.
+proves: top.sep.singletons
+steps:
+- id: exclude
+  output: Give each x outside {y} a suitable neighbourhood.
+- id: finish
+  output: The complement is open.
+  after:
+  - exclude
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.closedPoint
+  scope: BothWays implies closedness of each singleton by testing its complement.

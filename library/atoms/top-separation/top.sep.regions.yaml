@@ -1,0 +1,28 @@
+id: top.sep.regions
+kind: definition
+cluster: top-separation
+status: draft
+body: A neighbourhood of a set here means a set containing an open that contains the entire
+  set. Regularity separates x from every closed F missing x by disjoint opens. Normality
+  separates every disjoint pair of closed sets by disjoint opens. Add T₁ separately for T₃
+  and T₄ respectively. Shrinking at A asks, for every open O containing A, for open V with
+  A ⊆ V ⊆ cl(V) ⊆ O.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: regions
+references:
+- B.p055-058.closure
+- arche.sep.shrink
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read neighbourhoods in terms of open subsets.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Interpret the closed regions in the two separation tests.
+- atom: top.family.compact
+  capability: read
+  reason: Use the least closed superset convention for closure.
+- atom: top.sep.pairs
+  capability: read
+  reason: Read the additional singleton axiom.

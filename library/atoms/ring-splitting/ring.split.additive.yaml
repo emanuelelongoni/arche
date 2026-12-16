@@ -2,8 +2,8 @@ id: ring.split.additive
 kind: statement
 cluster: ring-splitting
 status: draft
-body: For orthogonal idempotents e,f with e + f = 1, the left ideals Re and Rf sum to R and intersect
-  in zero. The additive isomorphism r ↦ (re,rf) has inverse (x,y) ↦ x + y.
+body: Given nonzero orthogonal idempotents e,f summing to 1, every r is a sum of an element of
+  Re and an element of Rf, and their intersection is {0}.
 source:
   path: library/sources/R.x2.25.json
   part: additive
@@ -13,7 +13,4 @@ references:
 requires:
 - atom: ring.split.notation
   capability: read
-  reason: Read the generator sets and orthogonality in both orders.
-- atom: ring.split.ideals
-  capability: read
-  reason: The initial claim asks only for left absorption.
+  reason: The conclusion asserts precisely the two tests for a direct sum.

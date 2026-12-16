@@ -25,3 +25,11 @@ def test_trace_both_readings_of_the_converse_and_their_limits():
     assert "criterion" not in answer["parts"]
     assert read("ring.split.two-sided.witness")["appearances"] == ["arche.split.matrix"]
     assert read("ring.split.criterion.proof")["appearances"] == ["arche.split.repair"]
+
+
+def test_additive_inverse_maps_are_an_extension_of_the_printed_calculation():
+    answer = read("R.x2.25.answer")["occurrences"]["R.x2.25.answer"]
+    assert answer["pairing"]["prompt"] == "R.x2.25"
+    assert "coordinates" not in answer["parts"]
+    assert read("ring.split.coordinates")["appearances"] == ["arche.split.back"]
+    assert read("ring.split.additive")["appearances"] == ["R.x2.25.answer", "arche.split.back"]

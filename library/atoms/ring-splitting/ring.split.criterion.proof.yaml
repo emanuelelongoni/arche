@@ -12,9 +12,10 @@ source:
 references:
 - arche.split.repair
 requires:
-- atom: ring.split.additive
+- atom: ring.split.coordinates.proof
   capability: apply
-  reason: Supply the sum and zero intersection before using the outward calculation.
+  reason: Use the direct sum calculation for arbitrary generators including zero before invoking
+    the outward calculation.
 - atom: ring.split.outward.proof
   capability: apply
   reason: Use recover on the given generators, since existence of some central pair would not identify

@@ -23,11 +23,16 @@ the calculation of the three lines.
 
 The [practice](../atoms/swap-field/x.lin.swap.trace.yaml) quotes the
 finite-field trace formula in degree two and can be entered directly.
-The first hint asks for one test vector. The second asks for the cube
-and the order of the operations. The optional [averaging detour](../study/orbit-trace.html#field-notes)
-uses traces of linear operators in a different problem. Close that tab
-and resume the field calculation. Keep both trials visible when
-[returning](../atoms/swap-field/x.lin.swap.return.yaml) to the numerator.
+For ω + ω², follow the link to the [swap solution](../study/swap-field.html#swap-proof).
+Open it, read *Look for a moving pair* and use *Go to the trace test*.
+Your attempt stays in the box. The first hint asks for one test vector.
+The second asks for the cube and the order of the operations.
+ The optional [averaging detour](../study/orbit-trace.html)
+starts with four counters. Try the opening prediction before changing
+the arithmetic to compare traces of linear operators. Close that tab
+and resume the field calculation. The link back opens
+[Roman’s question](../study/swap-field.html#return) before the
+[numerator test](../atoms/swap-field/x.lin.swap.return.yaml).
 Notes last in the open page only. Nothing here grades an arbitrary proof.
 With scripts disabled, native disclosures still work and browser Find
 can open answers.

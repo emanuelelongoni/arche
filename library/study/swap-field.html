@@ -65,7 +65,7 @@
     <label><input type="radio" name="start" value="known"> I know the three lines</label>
   </fieldset>
   <details class="solution">
-    <summary>Solve the swap and check the field</summary>
+    <summary id="swap-proof">Solve the swap and check the field</summary>
     <div>
       <p class="short">Use the swap obstruction. The first axis complements
         D = {(0, 0), (1, 1)}, but neither axis is stable under S.</p>
@@ -98,6 +98,7 @@
       <p>Their sum is fixed, because squaring exchanges the terms.
         It cannot be zero, since two elements adding to zero in
         characteristic two are equal. So <strong>ω + ω² = 1</strong>.</p>
+      <a href="#trial">Go to the trace test</a>
 
       <h3>Read the square</h3>
       <p>Use Φ(a, b) = aω + bω². This linear map sends the four pairs
@@ -141,8 +142,12 @@
       For P, check both elements outside 𝔽₂.</p>
     <label for="trial">Your test of each proposal</label>
     <textarea id="trial" rows="3"></textarea>
+    <p class="note">Starting here? To find ω + ω², go to the
+      <a href="#swap-proof">moving pair argument</a>. Open the swap solution
+      and read “Look for a moving pair”.</p>
     <p class="note">Why would summing two readings ever make a projection?
-      Try <a href="orbit-trace.html#field-notes" target="_blank" rel="noopener">another average in a new tab</a>.
+      Try <a href="orbit-trace.html" target="_blank" rel="noopener">another average in a new tab</a>.
+      Begin with the four counters, then try “Change the arithmetic”.
       Close it and <a href="#trial">resume your trace test</a>.</p>
     <details>
       <summary>Hint 1 · Test the projection first</summary>
@@ -173,7 +178,7 @@
           But ω⁴ = ω and ω ≠ 0 give ω³ = 1, so P(ω²) = 0.
           Thus P(F(ω)) = 0 while F(P(ω)) = 1.
           Weighting the input saved the value 1 and broke the symmetry.</p>
-        <a href="#again">Back to the involution problem</a>
+        <a href="#return">Back to the involution problem</a>
       </div>
     </details>
   </section>

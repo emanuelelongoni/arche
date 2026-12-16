@@ -1,0 +1,29 @@
+id: x.top.sierpinski.change.solution
+kind: solution
+cluster: top-sierpinski
+status: draft
+body: The zeroes must form an open, so the ones are closed. On S give site 0 value 1 and site 1
+  value 0. This qualifies since {1} is open, but the ones give {0}, which is not open. Instead
+  mark the zeroes and write 0 exactly inside the desired open. Both round trips recover the input,
+  even on the empty space.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: change.solution
+references:
+- arche.sierpinski.repair
+requires:
+- atom: top.sierpinski.wrong.proof
+  capability: apply
+  reason: Identify the complement.
+- atom: top.sierpinski.switch.witness
+  capability: apply
+  reason: Test the old rule on the specified two-site space.
+- atom: top.sierpinski.repair.proof
+  capability: apply
+  reason: Supply both inverse laws and the empty case.
+solves: x.top.sierpinski.change
+lean:
+  path: lean/Arche/Lessons/Sierpinski.lean
+  declaration: Arche.Sierpinski.wrongKey
+  scope: The failed decoder on S. wrongFibre gives the general diagnosis, classify false and noSites
+    false the repair.

@@ -1,0 +1,20 @@
+id: x.top.sierpinski.column.solution
+kind: solution
+cluster: top-sierpinski
+status: draft
+body: Hold x fixed. The column varies continuously in z exactly when the settings that mark x form
+  an open in Z. Requiring that for every x is necessary and sufficient by the pointwise test.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: column.solution
+references:
+- arche.sierpinski.columns
+requires:
+- atom: top.sierpinski.columns.proof
+  capability: apply
+  reason: Combine the fixed-site tests without varying the site with the setting.
+solves: x.top.sierpinski.column
+lean:
+  path: lean/Arche/Lessons/Sierpinski.lean
+  declaration: Arche.Sierpinski.columns
+  scope: Both directions for all spaces X and Z, holding x fixed.

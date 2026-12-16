@@ -1,0 +1,21 @@
+id: top.sierpinski.classify
+kind: statement
+cluster: top-sierpinski
+status: draft
+body: For every space X, reading f⁻¹({1}) gives a bijection from Top(X, S) to the open subsets
+  of X. The inverse writes χᵤ.
+source:
+  path: library/sources/B.p022-025.sierpinski.json
+  part: classify
+references:
+- B.p022-025.sierpinski
+requires:
+- atom: top.sierpinski.rows
+  capability: read
+  reason: Read the continuous row set.
+- atom: top.sierpinski.write
+  capability: read
+  reason: Read the proposed inverse.
+- atom: cat.products.arrows
+  capability: read
+  reason: A bijection here comes with an inverse in both directions.

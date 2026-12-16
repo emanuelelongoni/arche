@@ -1,0 +1,22 @@
+id: top.sierpinski.write
+kind: construction
+cluster: top-sierpinski
+status: draft
+body: For a subset U of X write χᵤ(x) = 1 for x in U and 0 otherwise. Its entries specify a function
+  to S before any continuity check.
+source:
+  path: library/sources/B.p022-025.sierpinski.json
+  part: write
+references:
+- B.p022-025.sierpinski
+requires:
+- atom: top.sierpinski.rows
+  capability: read
+  reason: Use 0 and 1 as the available entries.
+- atom: cat.products.arrows
+  capability: read
+  reason: Specify one value at each site.
+lean:
+  path: lean/Arche/Lessons/Sierpinski.lean
+  declaration: Arche.Sierpinski.write
+  scope: Take b = true. Classical membership by cases defines the function for any subset.

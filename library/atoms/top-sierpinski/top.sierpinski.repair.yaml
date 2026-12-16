@@ -1,0 +1,22 @@
+id: top.sierpinski.repair
+kind: statement
+cluster: top-sierpinski
+status: draft
+body: For every X, the continuous maps to R are in bijection with the opens by reading the zeroes.
+  The inverse writes 0 inside a given open and 1 outside. For empty X the two sides each have one
+  element.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: repair
+references:
+- arche.sierpinski.repair
+requires:
+- atom: top.sierpinski.reverse
+  capability: read
+  reason: Use the second key.
+- atom: top.limits.continuity
+  capability: read
+  reason: Interpret continuity and opens.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the assertion of two inverse functions.

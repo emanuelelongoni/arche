@@ -1,0 +1,19 @@
+id: top.sierpinski.reverse
+kind: object
+cluster: top-sierpinski
+status: draft
+body: Take R = {0, 1} with opens ∅, {0}, R. Use the same entry labels even though the open singleton
+  has changed.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: reverse
+references:
+- arche.sierpinski.change
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Use the three opens on the new target.
+lean:
+  path: lean/Arche/Lessons/Sierpinski.lean
+  declaration: Arche.Sierpinski.opens
+  scope: Take b = false. reversed gives the topology and opens characterises it exactly.

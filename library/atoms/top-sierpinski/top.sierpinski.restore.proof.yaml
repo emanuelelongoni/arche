@@ -1,0 +1,31 @@
+id: top.sierpinski.restore.proof
+kind: proof
+cluster: top-sierpinski
+status: draft
+body: Check which patches occur. Any open U occurs as the ones of its characteristic row. Conversely
+  each row in the file gives an open set by continuity. The two families therefore consist of exactly
+  the same subsets of X.
+source:
+  path: library/sources/B.p022-025.sierpinski.json
+  part: restore.proof
+references:
+- arche.sierpinski.reconstruct
+requires:
+- atom: top.sierpinski.record
+  capability: apply
+  reason: At include give the continuous witness with its exact fibre.
+- atom: top.sierpinski.test
+  capability: apply
+  reason: At exclude use continuity of the given row.
+proves: top.sierpinski.restore
+steps:
+- id: include
+  output: Every open is represented.
+- id: exclude
+  output: Every represented subset is open.
+  after:
+  - include
+lean:
+  path: lean/Arche/Lessons/Sierpinski.lean
+  declaration: Arche.Sierpinski.restore
+  scope: Take b = true. Equality of families of subsets on the same underlying type.

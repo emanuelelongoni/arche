@@ -1,0 +1,22 @@
+id: x.top.sierpinski.file
+kind: problem
+cluster: top-sierpinski
+status: draft
+body: You have the sites X and exactly the continuous rows X → S. Recover an open patch from each
+  row. Can every open patch be recorded in exactly one way? Prove that your rules undo each other,
+  recover the topology on X and count the rows and opens for empty X.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: file
+references:
+- arche.sierpinski.file
+requires:
+- atom: top.sierpinski.rows
+  capability: read
+  reason: Use the complete file and the three opens of the key.
+- atom: top.limits.continuity
+  capability: read
+  reason: In the first hint test all three inverse images.
+- atom: cat.products.arrows
+  capability: read
+  reason: In the second hint fill one function value at a time.

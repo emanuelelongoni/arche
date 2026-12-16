@@ -1,0 +1,86 @@
+{
+  "guide": "library/evidence/word-counts.md",
+  "imports": {
+    "grp.tally.descent.proof": {
+      "revision": "8a4a40dbb8fa4e76a87c708884f09b9929974dbf",
+      "test": "tests/word_counts.lean",
+      "result": "passed",
+      "declaration": "Arche.WordCounts.descent",
+      "sha256": "443f11f5bb31664e5c8cedc574b92fb0290eddade56161989a47bbb46984b974",
+      "evidence": "library/evidence/word-counts.md",
+      "scope": "Both directions including uniqueness for any f and either list. tryPair supplies the extension and normal the kernel equivalence."
+    },
+    "grp.tally.cancel.proof": {
+      "revision": "8a4a40dbb8fa4e76a87c708884f09b9929974dbf",
+      "test": "tests/word_counts.lean",
+      "result": "passed",
+      "declaration": "Arche.WordCounts.cancel",
+      "sha256": "a7686a0c2bb0b79773f7058f4e48fa36dfc6d70aebf3d8795d1ec5babde22f7d",
+      "evidence": "library/evidence/word-counts.md",
+      "scope": "Arbitrary groups and both second words under f(r)=1. cancelCommutator proves both directions."
+    },
+    "grp.tally.allowed.proof": {
+      "revision": "8a4a40dbb8fa4e76a87c708884f09b9929974dbf",
+      "test": "tests/word_counts.lean",
+      "result": "passed",
+      "declaration": "Arche.WordCounts.additiveTest",
+      "sha256": "c4184c06da9061438791ae04f9db9a5e2f67863d407db560f6cb15bed0dde170",
+      "evidence": "library/evidence/word-counts.md",
+      "scope": "Equivalence for either list and every map to an arbitrary commutative target. invisible cancels the commutator."
+    },
+    "grp.tally.rows.proof": {
+      "revision": "8a4a40dbb8fa4e76a87c708884f09b9929974dbf",
+      "test": "tests/word_counts.lean",
+      "result": "passed",
+      "declaration": "Arche.WordCounts.sameMatrix",
+      "sha256": "669c93e112977d5cbc48ba71ef899a7ea139f66aef4f663098cbd8bdaef0a176",
+      "evidence": "library/evidence/word-counts.md",
+      "scope": "Every entry of the displayed matrix agrees with the corresponding tally, using rows for each list."
+    },
+    "grp.tally.basis.proof": {
+      "revision": "8a4a40dbb8fa4e76a87c708884f09b9929974dbf",
+      "test": "tests/word_counts.lean",
+      "result": "passed",
+      "declaration": "Arche.WordCounts.reduction",
+      "sha256": "49bb5146453569526c41d2260f8cb2c2998ab8a520cc46c8ddc1ccd4f1efa041",
+      "evidence": "library/evidence/word-counts.md",
+      "scope": "The two intermediate matrices and both two-sided integral inverses. basis checks reconstruction and uniqueness at every integer pair."
+    },
+    "grp.tally.image.proof": {
+      "revision": "8a4a40dbb8fa4e76a87c708884f09b9929974dbf",
+      "test": "tests/word_counts.lean",
+      "result": "passed",
+      "declaration": "Arche.WordCounts.image",
+      "sha256": "a1b5414876e1a6228353d1be487cf2eecfdeca96eda5ae53a04eed358841418e",
+      "evidence": "library/evidence/word-counts.md",
+      "scope": "For either list, membership of each pair in the normal closure image is equivalent to being (2k,2k). kernel identifies those pairs with ker E."
+    },
+    "grp.tally.projection.proof": {
+      "revision": "8a4a40dbb8fa4e76a87c708884f09b9929974dbf",
+      "test": "tests/word_counts.lean",
+      "result": "passed",
+      "declaration": "Arche.WordCounts.counter",
+      "sha256": "bb0232b4da10139bbd888b1058353229c3823b66ae1ac277ec11cb78b3024018",
+      "evidence": "library/evidence/word-counts.md",
+      "scope": "Both generator values and surjectivity. projection is the formula on every representative and realise gives every pair."
+    },
+    "grp.tally.universal.proof": {
+      "revision": "8a4a40dbb8fa4e76a87c708884f09b9929974dbf",
+      "test": "tests/word_counts.lean",
+      "result": "passed",
+      "declaration": "Arche.WordCounts.universal",
+      "sha256": "e9b374fcc6bc63263d0128d9528db9337ee69a5eba5e0a4406177a47cede14e1",
+      "evidence": "library/evidence/word-counts.md",
+      "scope": "Existence and uniqueness for arbitrary commutative targets, with respects for kernel containment and liftOfSurjective for descent."
+    },
+    "grp.tally.identify.proof": {
+      "revision": "8a4a40dbb8fa4e76a87c708884f09b9929974dbf",
+      "test": "tests/word_counts.lean",
+      "result": "passed",
+      "declaration": "Arche.WordCounts.quotient",
+      "sha256": "88a25b3e0edd67ffffa06ef9c982569742076330f52c888147037221e6433056",
+      "evidence": "library/evidence/word-counts.md",
+      "scope": "An actual multiplicative equivalence using both universal properties. compareQuotient checks compatibility on every element."
+    }
+  }
+}

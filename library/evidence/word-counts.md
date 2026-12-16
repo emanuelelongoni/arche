@@ -125,6 +125,24 @@ python3 tools/work.py coverage --edition A --passage A.p096-099
 python3 tools/work.py coverage --edition A --passage A.p120-123
 ```
 
+At `8a4a40db` on integration tip `ec9c026c`, the pinned Lean 4.37.0-rc1
+project built incrementally (18,509 jobs) in a private copy of the
+dependency cache. Both project importer checks passed. The 17 printed
+axiom lists used only `propext`, `Quot.sound` and, on some declarations,
+`Classical.choice`. The two [coordinate](../../commission/coverage/A.p096-099.tallies.json)
+and [presentation](../../commission/coverage/A.p120-123.words.json)
+records bind all ten proof imports to that revision. The two witnesses,
+two solutions and counter construction have their own Lean links and
+appear in the proof table above. The coverage counter counts proof atoms.
+Both private-copy lookups matched the supplied fingerprint.
+
+The catalogue reported 31 drafts, ten proofs with exact targets, 31
+prerequisite lists and eight links. All 64 unresolved citation targets
+remain unrelated to this slice. The frozen graph and anchor checks
+passed. Five Playwright 1.65.2 Chromium journeys passed at 320 pixels
+after clarifying that E kills rows and E ∘ e kills words. The rendered
+tables were also inspected at 390 pixels. All 226 Python tests passed.
+
 Writer checks and review remain separate. The [public catalogue tests](../../tests/test_word_counts.py)
 trace the two printed passages and the independent exercise. The [browser checks](../../tests/word-counts.test.cjs)
 exercise the cold, familiar and clock entries. Finite swaps and clock

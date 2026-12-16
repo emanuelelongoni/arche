@@ -46,3 +46,18 @@ def test_distinguish_the_source_result_from_the_loop_proof_and_return():
     parts = json.loads(result.stdout)["detail"]["passage_maps"]["S.p084-087.cancel"]["parts"]
     for part in ["file", "sets", "ends", "split"]:
         assert parts[part]["solutions"] == [f"cat.cancel.{part}.solution"]
+
+
+def test_find_each_scoped_proof_import_on_the_owner_passage():
+    result = run_tool("work.py", "coverage", "--edition", "S", "--passage", "S.p084-087")
+    assert result.returncode == 0, result.stderr + result.stdout
+    checks = json.loads(result.stdout)["formal"]["checks"]
+    for part, declaration in [
+        ("moves", "moveLaws"), ("injective", "monoSet"), ("surjective", "epiSet"),
+        ("set", "balancedSet"), ("edges", "emptyCases"), ("statuses", "orderEnds"),
+        ("empty", "initialSet"), ("singleton", "terminalSet"), ("loop", "loop"),
+    ]:
+        proof = checks[f"cat.cancel.{part}.proof"]
+        assert proof["status"] == "scope-limited"
+        assert proof["declaration"] == f"Arche.Cancellation.{declaration}"
+        assert proof["test"] == "tests/cancellation.lean"

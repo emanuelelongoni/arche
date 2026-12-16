@@ -76,6 +76,7 @@ for (const scripted of [true, false]) {
     assert.match(page.url(), /#split$/)
     const practice = page.getByRole('region', {name: /one round trip/i})
     assert.match(await practice.innerText(), /p.*A → B.*s.*B → A.*p ∘ s.*split epi/is)
+    assert.match(await practice.innerText(), /D → S/)
     const work = note(page, /split epi/i)
     await work.fill('Can s go after g?')
     await reveal(page, /^Split hint 1/)
@@ -96,40 +97,53 @@ for (const scripted of [true, false]) {
   })
 }
 
-test('all four attempts and a hint survive evidence visits', async t => {
-  const page = await open(t)
-  const attempts = [/filing/i, /Set argument/i, /endpoint/i, /split epi/i]
-  for (const name of attempts) await note(page, name).fill('Which direction?')
-  await reveal(page, /^Split hint 1/)
-  assert.equal(await find(page, 'Arche.Cancellation'), false)
-  await reveal(page, /^Sources and evidence/)
-  const { readFile } = await import('node:fs/promises')
-  for (const [name, pattern] of [
-    ['Two-status witness', /cat\.cancel\.balance\.witness/],
-    ['Singleton test', /Arche\.Cancellation\.monoSet/],
-    ['Colour test', /Arche\.Cancellation\.epiSet/],
-    ['Set return', /Arche\.Cancellation\.balancedSet/],
-    ['Empty cases', /Arche\.Cancellation\.emptyCases/],
-    ['Endpoint proof', /Arche\.Cancellation\.endpointPractice/],
-    ['Loop proof', /Arche\.Cancellation\.loop/],
-    ['Slip solution', /Arche\.Cancellation\.slips/],
-    ['Smith locators', /Definition 38/],
-    ['Proof guide', /M016\/S.p084-087/],
-    ['Lean source', /theorem filing/],
-    ['Public import', /#check_failure g ≫ s/]
-  ]) {
-    const link = page.getByRole('link', {name, exact: true})
-    const href = await link.getAttribute('href')
-    assert.match(await readFile(new URL(href, page.url()), 'utf8'), pattern)
-    assert.equal(await link.getAttribute('target'), '_blank')
-    assert.equal(await link.getAttribute('rel'), 'noopener')
-  }
-  await fits(page)
-  await follow(page, /resume the loop/i)
-  for (const name of attempts) assert.equal(await note(page, name).inputValue(), 'Which direction?')
-  assert.match(await read(page), /loop that does nothing/)
-  assert.doesNotMatch(await read(page), /2n − n/)
-})
+for (const scripted of [true, false]) {
+  test('all four attempts and a hint survive evidence visits, scripts ' + scripted, async t => {
+    const page = await open(t, '', scripted)
+    const attempts = [/filing/i, /Set argument/i, /endpoint/i, /split epi/i]
+    for (const name of attempts) await note(page, name).fill('Which direction?')
+    await reveal(page, /^Split hint 1/)
+    if (scripted) assert.equal(await find(page, 'Arche.Cancellation'), false)
+    await reveal(page, /^Sources and evidence/)
+    for (const [name, pattern] of [
+      ['Two-status witness', /cat\.cancel\.balance\.witness/],
+      ['Singleton test', /Arche\.Cancellation\.monoSet/],
+      ['Colour test', /Arche\.Cancellation\.epiSet/],
+      ['Set return', /Arche\.Cancellation\.balancedSet/],
+      ['Empty cases', /Arche\.Cancellation\.emptyCases/],
+      ['Endpoint proof', /Arche\.Cancellation\.endpointPractice/],
+      ['Loop proof', /Arche\.Cancellation\.loop/],
+      ['Slip solution', /Arche\.Cancellation\.slips/],
+      ['Smith locators', /Definition 38/],
+      ['Proof guide', /M016\/S.p084-087/],
+      ['Lean source', /theorem filing/],
+      ['Public import', /#check_failure g ≫ s/]
+    ]) {
+      // Different local file associations can display or download the evidence.
+      const arrival = Promise.race([
+        page.waitForEvent('popup').then(tab => ({ tab })),
+        page.waitForEvent('download').then(download => ({ download }))
+      ])
+      await page.getByRole('link', {name, exact: true}).press('Enter')
+      const { tab, download } = await arrival
+      if (tab) {
+        assert.equal(await tab.evaluate(() => window.opener === null), true)
+        assert.match(await tab.locator('body').innerText(), pattern)
+        await tab.close()
+      } else {
+        let body = ''
+        for await (const chunk of await download.createReadStream()) body += chunk
+        assert.match(body, pattern)
+      }
+      for (const name of attempts) assert.equal(await note(page, name).inputValue(), 'Which direction?')
+      assert.match(await read(page), /loop that does nothing/)
+    }
+    await fits(page)
+    await follow(page, /resume the loop/i)
+    assert.ok(await note(page, /split epi/i).evaluate(field => field === document.activeElement))
+    assert.doesNotMatch(await read(page), /2n − n/)
+  })
+}
 
 test('visit the identity triangles with the endpoint question still open', async t => {
   const page = await open(t, '#ends')

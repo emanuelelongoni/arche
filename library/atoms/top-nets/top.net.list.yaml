@@ -1,0 +1,17 @@
+id: top.net.list
+kind: refuted-claim
+cluster: top-nets
+status: draft
+body: Every proper filter can be realised as the record of an ordinary sequence.
+source:
+  path: library/sources/B.x3.5.json
+  part: list
+references:
+- arche.net.signals
+requires:
+- atom: top.net.filter
+  capability: read
+  reason: Range over all proper families.
+- atom: top.net.record
+  capability: read
+  reason: Use ℕ for the stages.

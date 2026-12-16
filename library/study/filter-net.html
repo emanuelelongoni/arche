@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which promises can you keep? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<style>
+  main { overflow-wrap: anywhere }
+  nav a, p a { display: inline }
+  nav { line-height: 2 }
+  .equation { color: var(--green); text-align: center }
+</style>
+<script defer src="reader.js"></script>
+<header><strong>Archē</strong> Topology · Nets</header>
+<main>
+<div class="meta">Bradley, Bryson and Terilla <span>Draft</span></div>
+<h1>Which promises can you keep?</h1>
+<p class="lead">I send you a point each day. You keep a record of every
+region I eventually stay inside. Years later, the points have vanished.
+Only the record survives.</p>
+<p>Could you invent a new run that keeps every promise in that record?
+Here’s the catch. If the record doesn’t mention a region, you must
+avoid promising that one too. And you can change what counts as a day.</p>
+<nav class="note" aria-label="Ways in">
+<a href="#challenge">Take the whole challenge</a> ·
+<a href="#switch">Try two points</a> ·
+<a href="#archive">Start with signals</a>
+</nav>
+<fieldset>
+<legend>Choose a start</legend>
+<label><input name="start" type="radio" value="learn" checked> Start with days</label>
+<label><input name="start" type="radio" value="known"> I know about tails</label>
+</fieldset>
+<div class="guided">
+<p>“Eventually inside” means that I can name a day from which every
+reading, including that day’s, is inside. “Again and again” would
+let me keep leaving. In this problem you can name a stage without
+numbering the stages. Two stages may even be incomparable. What must
+take the place of saying “wait until the later of the two”?</p>
+</div>
+
+<section id="challenge" aria-labelledby="whole">
+<h2 id="whole">Exercise 3.5 · Can you recover the record?</h2>
+<p>A <strong>net</strong> is a function η from a directed set I to a set X.
+Use a nonempty <strong>preorder</strong> for I. Every stage is at least
+itself and comparisons are transitive. Directedness also requires a common
+upper bound for any two stages. Different stages can each be at least
+the other. The book lists the three relation laws. We also require at least one
+stage. We don’t require a least one.</p>
+<p>The <strong>eventuality filter</strong> E(η) records a subset U of X
+when some stage i in I passes the following test.</p>
+<p class="equation">for every j ≥ i, η(j) ∈ U.</p>
+<p>A <strong>filter</strong> F on X is a nonempty family of subsets.
+It is closed upwards under inclusion (enlarge any member and you
+still have a member) and closed under pairwise intersections.
+It is <strong>proper</strong> if it excludes the empty set. When X has
+a topology, F converges to x if it contains every open set containing x.
+A net converges when its record does.</p>
+<p><strong>a.</strong> Regard a sequence as a net on ℕ starting at 0.
+Prove every subsequence is a subnet. Give a subnet of a sequence
+which cannot be obtained as a subsequence. Try the book’s suggestion,
+sawtooth graphs with rational corners from Example 3.5. Use functions
+[0, 1] → [0, 1] formed of straight segments with peaks of height one
+and valleys at zero. A single tooth is allowed.</p>
+<p class="note">Our convention for a subnet of η uses any directed J and a map
+φ from J to I. The new net is η ∘ φ. Require φ to be nondecreasing
+and cofinal, meaning every i ≤ φ(j) for some j depending on i.
+A subsequence uses strictly increasing indices ℕ → ℕ.</p>
+<p><strong>b.</strong> Given a proper filter F, show that the set D of
+all pairs (A, a) with A ∈ F and a ∈ A is directed under the following rule.</p>
+<p class="equation">(A, a) ≤ (B, b) exactly when B ⊆ A.</p>
+<p><strong>c.</strong> Let π send (A, a) to a. Prove E(π) = F,
+including both inclusions.</p>
+<p><strong>d.</strong> For each x in a topological space X, show that
+π and F converge to x under exactly the same circumstances.</p>
+<p class="note">Use elementary set operations, functions, induction
+on ℕ and fractions. Only d needs open sets. Your notes stay in this
+tab until reload. Edit or erase them here. No upload or grading.</p>
+<label for="draft">Your argument for a to d</label>
+<textarea id="draft" rows="5" autocomplete="off"></textarea>
+
+<details><summary>Hint a1 · Speed</summary><div>
+<p>How far must a strictly increasing list of indices have got by
+step k? Which of the two rules for a subnet sets a minimum speed?</p>
+</div></details>
+<details><summary>Hint a2 · Replay</summary><div>
+<p>Play each frame twice. To prevent a different choice of indices
+from doing this legally, design the frames so you can read off the
+index from the picture. What could you move along the top edge?</p>
+</div></details>
+<details class="solution"><summary>Solve a · Two copies of a frame</summary><div>
+<h3>How far have we got?</h3>
+<p>On ℕ we can start at zero and use the maximum to bound a pair.
+For strictly increasing φ, induction gives φ(k) ≥ k. Indeed φ(0) ≥ 0,
+and each step adds at least one. So φ reaches or passes every target
+and is nondecreasing. This gives a subnet for every subsequence.</p>
+<h3>Put a date on each frame</h3>
+<p>In frame n set p = 1/(n + 2). Join (0, 0) to (p, 1) to (1, 0).
+All corners are rational and 0 &lt; p &lt; 1. Different n give different
+p since taking the reciprocal recovers n + 2.</p>
+<svg viewBox="0 0 310 116" role="img" aria-label="Two frames shown separately. The first peaks halfway across. The second peaks one third of the way across. Each rises from zero to one and returns to zero.">
+  <path d="M10 80 L76 14 L142 80 Z M168 80 L212 14 L300 80 Z"/>
+  <text x="76" y="106">n = 0</text><text x="234" y="106">n = 1</text>
+</svg>
+<p>At input t use t/p up to p and (1 − t)/(1 − p) afterwards.
+Each numerator lies between zero and its positive denominator and
+equals it only at the peak. Thus the function takes values in [0, 1]
+and its unique peak identifies the frame.</p>
+<h3>Slow the film down</h3>
+<p>Use φ(j) = ⌊j/2⌋. Divide by two and discard the remainder.
+For every k we get φ(2k) = k and φ(2k + 1) = k. These are the two
+copies of frame k. The indices are nondecreasing, and the even
+positions already reach every target. So we have a subnet.</p>
+<p>At k = 0 the first two frames are identical. A strictly
+increasing list would have used different indices there, hence different
+frames. This rules out <em>every</em> subsequence representation.
+The example uses no convergence claim about the sawteeth.</p>
+</div></details>
+<details><summary>Hint b · How much room do two promises leave?</summary><div>
+<p>Find a set in F small enough for both. You still owe a point.
+Which hypothesis guarantees there’s one left?</p>
+</div></details>
+<details><summary>Hint c and d · Two uses of one pair</summary><div>
+<p>Start a tail inside a prescribed set. Then turn the question round.
+When told an entire tail lies inside U, keep the starting set fixed
+and vary only the point. How much of U have you found? Finally, ask
+the same question about each open neighbourhood.</p>
+</div></details>
+<details class="solution"><summary>Solve b to d · What does one tail contain?</summary><div>
+<h3>b · What counts as later?</h3>
+<p>Each stage names a promise and a point that keeps it. Going later
+tightens the promise. It places no further restriction on the point.</p>
+<p>The whole space X belongs to F by enlarging any member. No member
+can be empty, by properness. So we can begin with (X, x) for some
+x ∈ X. Set inclusion is reflexive and transitive, and remains so
+when read backwards. For (A, a) and (B, b), take C = A ∩ B.
+Intersection closure puts C in F. Properness supplies c ∈ C.
+Now (C, c) succeeds both. We picked a point for this pair of stages.
+We never have to select representatives for all the sets at once.</p>
+<p>Why a preorder? If A contains two different points, both of their
+pairs with A count as later than each other. In a partial order that
+would force the pairs to be equal. We’ll need precisely that freedom
+to switch points.</p>
+<h3>Why keep a filter?</h3>
+<p>Check the name for any net. X is recorded from any stage onwards.
+A larger set can reuse a starting stage. For two recorded sets, take
+an upper bound of their starting stages. By transitivity everything
+from there on is in both. The empty set cannot be recorded since the
+starting stage itself must pass. If there were no stages, the three
+relation laws could all hold but even X would have no starting
+stage.</p>
+<h3>c · Keep exactly the right promises</h3>
+<p><strong>F ⊆ E(π).</strong> For U ∈ F take u ∈ U by properness.
+Start at (U, u). Each later (B, b) gives b ∈ B ⊆ U.
+So U is recorded.</p>
+<p><strong>E(π) ⊆ F.</strong> Suppose U is recorded from (A, a).
+Seeing a in U tells us very little. Take <em>any</em> y ∈ A instead.
+Because A ⊆ A, the stage (A, y) counts as later too! So y ∈ U.
+We have A ⊆ U, and A ∈ F. Upward closure puts U in F.</p>
+<h3>d · One open at a time</h3>
+<p>If π converges to x, each open containing x is recorded, hence
+is in F by the second inclusion. Conversely, if F converges to x,
+each such open lies in F and the first inclusion records it. The
+argument works separately for each x.</p>
+</div></details>
+<details><summary>Match the book’s filter convention</summary><div>
+<p>The book asks for some member inside each intersection, given
+a nonempty upward closed family. Enlarge that member to obtain the
+intersection itself. Conversely the intersection serves as such a
+member. A missing subset forces the empty set to be missing, since
+everything contains it. Conversely you can take the missing subset
+to be the empty set.</p>
+</div></details>
+<a href="#draft">Retry 3.5</a>
+</section>
+<section id="switch" aria-labelledby="two">
+<div class="meta">Try two records</div>
+<h2 id="two">Can the switch settle?</h2>
+<p>Take X = {off, on}. A record F lists subsets of X. Build a stage
+for each pair (A, a) where A is listed and a ∈ A. Read out a.
+Count (B, b) as later than (A, a) exactly when B ⊆ A. To record
+a set U there must be a stage from which every reading lies in U,
+including the starting reading.</p>
+<p>First list just X. Does comparing two stages each way force them
+to agree? Would keeping only the off stage still give this record?</p>
+<p>Now list <em>every</em> subset. This improper filter admits the
+empty set. Does every pair of stages still have a common later stage?
+Could a different net with a nonempty directed preorder ever produce
+the second record?</p>
+<p class="note">Private notes in this tab until reload. No grading.</p>
+<label for="switch-note">Your two switch tests</label>
+<textarea id="switch-note" rows="3" autocomplete="off"></textarea>
+<details><summary>Switch hint 1 · Keep one set fixed</summary><div>
+<p>Compare the stages made from X. If you drop a stage, what
+new promise do you make?</p>
+</div></details>
+<details><summary>Switch hint 2 · Leave no room</summary><div>
+<p>For the second record choose two disjoint nonempty sets. Then
+consider the first reading on a tail supposed to stay in ∅.</p>
+</div></details>
+<details class="solution"><summary>Check the switch</summary><div>
+<p>The first record is a proper filter. Its sole entry X is nonempty,
+contains itself and has no larger subset of X. Intersecting it with
+itself gives X. We can compare (X, off) and (X, on) in both directions
+since X ⊆ X. They are distinct. Either start still sees both values,
+so only X is recorded. Keep only off and now {off} is recorded too.</p>
+<p>All subsets form a filter because every enlargement and every
+intersection is already there. But now both singletons are available.
+A common later stage for their marked points would need a point in
+both singletons, whose intersection is empty. So directedness fails.
+More generally, no net can record ∅. Its starting reading would have
+to belong to ∅. This last obstruction rules out every other attempt
+to realise the improper filter too.</p>
+</div></details>
+<a href="#switch-note">Resume the switch tests</a> ·
+<a href="#challenge">Return to the complete exercise</a>
+</section>
+<section id="archive" aria-labelledby="signals">
+<div class="meta">A new job</div>
+<h2 id="signals">Can you reproduce the archive?</h2>
+<p>A signal gives one lamp setting, off or on, for each beat
+0, 1, 2, … . Each reading in our experiment is an entire signal.
+Write X for the set of all signals.</p>
+<p>The archive lists a subset U of X if from some stage onwards
+every reading belongs to U. Stages form a nonempty preorder with
+a common later stage for any two. A stage counts as later than itself,
+and if k is later than j and j later than i, k is later than i.</p>
+<p>Our archive has just one entry, X. Find a run that gives
+exactly this record. Could any ordinary sequence of readings do it?</p>
+<p class="note">You can use countability of the range of a sequence.
+For a detour on the size of X, <a href="countable-base.html#signals"
+target="_blank" rel="noopener">try the signal cards</a> in another tab.
+Close it to bring back your answer. No topology is needed here.</p>
+<p class="note">Private notes in this tab until reload. No grading.</p>
+<label for="archive-note">Your proposed run and its test</label>
+<textarea id="archive-note" rows="3" autocomplete="off"></textarea>
+<details><summary>Archive hint 1 · What survives?</summary><div>
+<p>If two different stages can come after each other, how many
+readings can you arrange to see after <em>every</em> stage?</p>
+</div></details>
+<details><summary>Archive hint 2 · Leave the clock alone</summary><div>
+<p>Take any proposed sequence. What set contains all the readings
+even before you start throwing away initial terms?</p>
+</div></details>
+<details class="solution"><summary>Solve the archive problem</summary><div>
+<p>Use signals themselves as stages, each later than every other.
+Read out the stage itself. The all-off signal gives a starting stage
+and an upper bound for any two. Reflexivity and transitivity hold
+because all comparisons hold. Every tail sees every signal, so a
+set is recorded exactly when it is X.</p>
+<p>A sequence always records its range, starting at zero. That range
+is countable. Yet X is uncountable. To see the obstruction, if X
+were countable we could list it with repeats since it contains the
+all-off signal. At beat n flip the nth listed signal’s setting at
+beat n. This defines a signal missing at every position k of the
+list, by its setting at beat k. So the range is an unwanted extra
+entry. No sequence works.</p>
+<p>Return to the record you were trying to reconstruct. With only X
+to mark, the pairs (X, a) in exercise 3.5 have exactly these comparisons
+and readings. Breaking ties by keeping just one point would lose the
+freedom that made the construction work.</p>
+</div></details>
+<a href="#archive-note">Back to the archive</a> ·
+<a href="#draft">Return to your 3.5 attempt</a>
+</section>
+<section aria-labelledby="return">
+<h2 id="return">Which promise did you almost add?</h2>
+<p>Go back to your opening idea. Pick one region you had no
+right to promise. Which step of your reconstruction stops it
+appearing on the list?</p>
+<p class="note">For another use of going far enough, open
+<a href="cofinal-stages.html" target="_blank" rel="noopener">the retained stages</a>
+in a new tab. Compare “every stage reaches a retained stage” with
+the image of φ in part a. The sheets use a partial order and
+keep a subset of stages. Which rule would have to change to admit
+a replay? Close the tab to return.</p>
+<details><summary>Compare the two uses of cofinality</summary><div>
+<p>On the sheets the new stages are a subset, with each retained
+stage used in its own place. Part a allows a map that repeats indices.
+The same reach test now reads “for each i find j with i ≤ φ(j)”.
+In c, what prevents an extra promise is the freedom to read every
+point of the starting set, even after the starting mark is fixed.</p>
+</div></details>
+<a href="#draft">Resume the whole exercise</a>
+</section>
+<details class="evidence"><summary>Sources and evidence · contains answers</summary><div>
+<p>Bradley, Bryson and Terilla, <em>Topology</em>, chapter 3,
+exercise 5, printed and PDF page 71. Our reconstruction adds
+the nonempty convention and fixes the meaning of subnet. The
+switch and archive problems are original. Drafts await independent
+review and owner acceptance.</p>
+<p>These files download or open in a separate tab. Close that tab
+to return to your notes.</p>
+<ul>
+<li><a href="../sources/B.x3.5.json" download target="_blank" rel="noopener">Page map</a> ·
+<a href="../atoms/top-nets/x.top.net.intact.yaml" download target="_blank" rel="noopener">Whole task</a> ·
+<a href="../atoms/top-nets/top.net.book.proof.yaml" download target="_blank" rel="noopener">Filter conventions</a></li>
+<li><a href="../atoms/top-nets/top.net.strict.proof.yaml" download target="_blank" rel="noopener">Strict indices</a> ·
+<a href="../atoms/top-nets/top.net.replay.witness.yaml" download target="_blank" rel="noopener">Dated frames</a></li>
+<li><a href="../atoms/top-nets/top.net.directed.proof.yaml" download target="_blank" rel="noopener">Common stage</a> ·
+<a href="../atoms/top-nets/top.net.proper.proof.yaml" download target="_blank" rel="noopener">Tail test</a></li>
+<li><a href="../atoms/top-nets/top.net.inward.proof.yaml" download target="_blank" rel="noopener">Into the record</a>
+(<code>fromMember</code>) ·
+<a href="../atoms/top-nets/top.net.outward.proof.yaml" download target="_blank" rel="noopener">Out of the record</a>
+(<code>fromTail</code>) ·
+<a href="../atoms/top-nets/top.net.agree.proof.yaml" download target="_blank" rel="noopener">Open sets</a></li>
+<li><a href="../atoms/top-nets/x.top.net.switch.solution.yaml" download target="_blank" rel="noopener">Switch solution</a> ·
+<a href="../atoms/top-nets/x.top.net.archive.solution.yaml" download target="_blank" rel="noopener">Archive solution</a></li>
+<li><a href="../evidence/filter-net.md" download target="_blank" rel="noopener">Proof guide</a> ·
+<a href="../../lean/Arche/Lessons/FilterNet.lean" download target="_blank" rel="noopener">Lean source</a> ·
+<a href="../../tests/filter_net.lean" download target="_blank" rel="noopener">Import checks</a></li>
+</ul>
+<a href="#switch-note">Your switch notes</a> ·
+<a href="#archive-note">Your archive notes</a>
+</div></details>
+</main>
+</html>

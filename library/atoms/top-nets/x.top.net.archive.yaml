@@ -1,0 +1,23 @@
+id: x.top.net.archive
+kind: problem
+cluster: top-nets
+status: draft
+body: A reading is an entire binary signal on the natural numbers. With X the set of all signals,
+  realise the record {X} as a net. Can an ordinary sequence do so?
+source:
+  path: library/sources/B.x3.5.json
+  part: archive
+references:
+- arche.net.tests
+requires:
+- atom: top.net.record
+  capability: read
+  reason: Test exact equality of the recorded families.
+- atom: cat.products.arrows
+  capability: read
+  reason: Each point is a function on ℕ.
+relations:
+- relation: illuminates
+  target: x.top.base.signals
+  reason: Use the same signals. Here the demand concerns all recorded subsets, independently of
+    topology.

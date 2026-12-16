@@ -1,0 +1,14 @@
+id: top.net.strict
+kind: statement
+cluster: top-nets
+status: draft
+body: For every sequence, reindexing along strictly increasing natural indices gives a subnet.
+source:
+  path: library/sources/B.x3.5.json
+  part: strict
+references:
+- arche.net.slow
+requires:
+- atom: top.net.subnet
+  capability: read
+  reason: Read the cofinality test on natural indices.

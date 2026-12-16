@@ -1,0 +1,22 @@
+id: x.top.net.d.solution
+kind: solution
+cluster: top-nets
+status: draft
+body: Apply c one open neighbourhood at a time in the required direction.
+source:
+  path: library/sources/B.x3.5.json
+  part: d.solution
+references:
+- arche.net.recovery
+requires:
+- atom: top.net.directed.proof
+  capability: apply
+  reason: Use the marked net from b.
+- atom: top.net.agree.proof
+  capability: apply
+  reason: Use the two inclusions from c at all opens containing x.
+solves: x.top.net.d
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.convergence
+  scope: Pointwise comparison of the two convergence predicates.

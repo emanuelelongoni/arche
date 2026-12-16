@@ -1,0 +1,17 @@
+id: top.net.improper
+kind: refuted-claim
+cluster: top-nets
+status: draft
+body: Marked pairs are directed for every filter, including improper ones.
+source:
+  path: library/sources/B.x3.5.json
+  part: improper
+references:
+- arche.net.switches
+requires:
+- atom: top.net.filter
+  capability: read
+  reason: Permit ∅ as a member.
+- atom: top.net.marks
+  capability: read
+  reason: Compare marked sets under reverse inclusion.

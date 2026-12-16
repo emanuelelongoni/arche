@@ -1,0 +1,34 @@
+id: top.net.ties.witness
+kind: witness
+cluster: top-nets
+status: draft
+body: Take only X on the two settings. It is a proper filter since X is nonempty, X ∩ X = X and
+  nothing is larger. Both marks of X count as later than each other, but their points differ. This
+  happens whenever any member has distinct points.
+source:
+  path: library/sources/B.x3.5.json
+  part: ties.witness
+references:
+- arche.net.switches
+requires:
+- atom: top.net.marks
+  capability: apply
+  reason: Compare the two pairs in both directions.
+- atom: top.net.filter
+  capability: apply
+  reason: Check closure of the one-entry family.
+- atom: grp.order.poset
+  capability: apply
+  reason: Use unequal points to disprove antisymmetry.
+refutes: top.net.ties
+steps:
+- id: whole
+  output: The family consisting of X alone is proper.
+- id: both
+  output: Compare off and on without shrinking X.
+  after:
+  - whole
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.switchTest
+  scope: wholeProper and ties give properness and the distinct comparable marks.

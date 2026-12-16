@@ -1,0 +1,39 @@
+id: top.trace.compact.proof
+kind: proof
+cluster: top-trace
+status: draft
+body: Realise K as a closed subset of a compact set. K is a closure, hence closed. It is contained
+  in the compact rectangle [0, 1] × [−1, 1], so is compact.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: compact.proof
+references:
+- arche.trace.compact
+requires:
+- atom: top.trace.close
+  capability: apply
+  reason: At closed, identify K with a closure.
+- atom: top.family.compact
+  capability: apply
+  reason: At closed, use that a closure is closed.
+- atom: top.trace.bounds
+  capability: apply
+  reason: At cut, place K inside the rectangle.
+- atom: top.trace.box
+  capability: apply
+  reason: At cut, take the compact rectangle.
+- atom: top.sep.cut
+  capability: apply
+  reason: At cut, restrict to a closed subset.
+proves: top.trace.compact
+steps:
+- id: closed
+  output: K is closed.
+- id: cut
+  output: Compactness follows by the closed subset result.
+  after:
+  - closed
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.curveCompact
+  scope: The closed rectangle and the closed cut of it are separate inputs.

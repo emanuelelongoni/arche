@@ -1,0 +1,18 @@
+id: top.trace.overlap
+kind: statement
+cluster: top-trace
+status: draft
+body: Two connected nonempty subsets sharing a point have connected union.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: overlap
+references:
+- B.p039-042.union
+requires:
+- atom: top.trace.connected
+  capability: read
+  reason: Read connectedness of each subset.
+annotations:
+  quoted:
+  - Use IsConnected.union, the two-set case of B Theorem 2.3. No openness hypothesis. The general
+    family proof is deferred.

@@ -1,0 +1,17 @@
+id: top.trace.close
+kind: statement
+cluster: top-trace
+status: draft
+body: The closure of G in the plane equals K.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: close
+references:
+- arche.trace.close
+requires:
+- atom: top.trace.curve
+  capability: read
+  reason: Read the trace and added segment.
+- atom: top.family.compact
+  capability: read
+  reason: Read closure in the ambient space.

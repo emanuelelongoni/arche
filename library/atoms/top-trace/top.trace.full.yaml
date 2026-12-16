@@ -1,0 +1,20 @@
+id: top.trace.full
+kind: object
+cluster: top-trace
+status: draft
+body: The printed topologist’s sine curve F consists of (x, sin(1/x)) for all x > 0 together with
+  W = {0} × [−1, 1]. A close-up of its oscillations omits both ends.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: full
+references:
+- B.p043-046.sine
+- B.p043-046.waves
+requires:
+- atom: top.family.line
+  capability: read
+  reason: Read the unbounded interval.
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.full
+  scope: The graph uses Ioi 0, with no upper bound.

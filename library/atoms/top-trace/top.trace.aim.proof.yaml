@@ -1,0 +1,36 @@
+id: top.trace.aim.proof
+kind: proof
+cluster: top-trace
+status: draft
+body: Aim at the height y before fixing the distance. Choose a natural n greater than (1/a − arcsin
+  y)/(2π). Thus θ = arcsin y + 2πn exceeds 1/a > 0. Take x = 1/θ. Then 0 < x < a, and periodicity
+  gives sin(1/x) = sin(arcsin y) = y.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: aim.proof
+references:
+- arche.trace.aim
+requires:
+- atom: top.trace.angles
+  capability: apply
+  reason: At wind, choose n by unboundedness and use 2π > 0. At hit, remove periods and cancel inverse
+    sine using the height bounds.
+- atom: top.family.line
+  capability: apply
+  reason: At invert, reverse the strict inequality between positive reals.
+proves: top.trace.aim
+steps:
+- id: wind
+  output: Choose n so the angle exceeds 1/a.
+- id: invert
+  output: The reciprocal lies strictly between 0 and a.
+  after:
+  - wind
+- id: hit
+  output: Its reciprocal has the prescribed sine.
+  after:
+  - invert
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.nearWall
+  scope: Arbitrary positive cutoff. No upper bound imposed on a.

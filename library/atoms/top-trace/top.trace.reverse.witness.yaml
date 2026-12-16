@@ -1,0 +1,46 @@
+id: top.trace.reverse.witness
+kind: witness
+cluster: top-trace
+status: draft
+body: Take absolute value on the real line. Its outputs are nonnegative, and each nonnegative number
+  gives itself back. This image is connected by the image theorem. The singleton {1} is connected.
+  Splitting by sign, its fibre is exactly {−1, 1}. The open negative and positive rays separate this
+  pair.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: reverse.witness
+references:
+- arche.trace.fold
+requires:
+- atom: top.trace.intervals
+  capability: apply
+  reason: At send and read, take the connected line and singleton.
+- atom: top.trace.absolute
+  capability: apply
+  reason: At send and read, use continuity and evaluate by sign.
+- atom: top.trace.image
+  capability: apply
+  reason: At send, apply the image theorem.
+- atom: top.family.line
+  capability: apply
+  reason: At split, use the two open rays.
+- atom: top.trace.connected
+  capability: apply
+  reason: At split, exhibit a disjoint cover meeting both sides.
+refutes: top.trace.reverse
+steps:
+- id: send
+  output: The continuous image of ℝ is [0, ∞) and connected.
+- id: read
+  output: The preimage of the connected singleton is the pair.
+  after:
+  - send
+- id: split
+  output: The two open rays separate the pair.
+  after:
+  - read
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.fold
+  scope: Includes the forward image and all hypotheses of the failed inverse-image assertion. Both
+    spaces are the same real line.

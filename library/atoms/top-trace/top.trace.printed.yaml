@@ -1,0 +1,20 @@
+id: top.trace.printed
+kind: statement
+cluster: top-trace
+status: draft
+body: The topologist’s sine curve F of Example 2.2 is connected but not path connected.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: printed
+references:
+- B.p043-046.sine
+requires:
+- atom: top.trace.full
+  capability: read
+  reason: Read the original example without a cutoff.
+- atom: top.trace.connected
+  capability: read
+  reason: Read its connectedness claim.
+- atom: top.trace.paths
+  capability: read
+  reason: Read its path condition.

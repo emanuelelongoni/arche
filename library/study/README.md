@@ -10,6 +10,13 @@ to one square and match the resulting quotients. Try a
 work offline. Keep the tab open to retain your attempt.
 The [proof guide](../evidence/factors.md) contains answers.
 
+[Can you leave the wall?](sine-curve.html) starts with two colours.
+Try [Exercise 2.1](sine-curve.html#colour), [two journeys](sine-curve.html#journey),
+[the pen on the wall](sine-curve.html#wall) or [a fold](sine-curve.html#fold).
+The pen problem lets you check the closure and keep the path question open.
+The reading works offline with or without scripts. Keep the tab open for
+your notes. The [proof guide](../evidence/sine-curve.md) includes answers.
+
 In [Can you spot a blank card?](two-maps.html), test the two readers,
 [build the topology](two-maps.html#maps) or
 [try the entrances](two-maps.html#entrances). Change a wire, visit the

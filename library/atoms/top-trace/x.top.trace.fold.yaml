@@ -1,0 +1,28 @@
+id: x.top.trace.fold
+kind: problem
+cluster: top-trace
+status: draft
+body: Use the continuous distance reading f ∶ ℝ → ℝ, f(x) = |x|. Compute the image of the whole line
+  and test connectedness. Do the same for the inverse image of {1}. Is {1} connected? Explain the
+  difference.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: fold
+references:
+- arche.trace.tasks
+requires:
+- atom: top.family.line
+  capability: read
+  reason: Use the ordinary line and its open rays.
+- atom: top.trace.connected
+  capability: read
+  reason: Read the relative open cover test.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the inverse image demand.
+- atom: top.trace.intervals
+  capability: read
+  reason: The interval fact is supplied.
+- atom: top.trace.absolute
+  capability: read
+  reason: Continuity of the reading is supplied.

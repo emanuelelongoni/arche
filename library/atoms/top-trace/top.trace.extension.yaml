@@ -1,0 +1,17 @@
+id: top.trace.extension
+kind: statement
+cluster: top-trace
+status: draft
+body: F is nonempty and connected.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: extension
+references:
+- arche.trace.extend
+requires:
+- atom: top.trace.full
+  capability: read
+  reason: Read the positive graph and the wall.
+- atom: top.trace.connected
+  capability: read
+  reason: Interpret connectedness in a subset.

@@ -1,0 +1,50 @@
+id: top.trace.converse.witness
+kind: witness
+cluster: top-trace
+status: draft
+body: Take K. It is nonempty, connected and compact. Its wall contains (0, 0) and its trace contains
+  (1, sin 1). Any path in K between them would still be a path in F, which the ordered obstruction
+  excludes.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: converse.witness
+references:
+- arche.trace.obstruction
+requires:
+- atom: top.trace.whole
+  capability: apply
+  reason: At qualify, supply nonemptiness and connectedness.
+- atom: top.trace.compact
+  capability: apply
+  reason: At qualify, supply compactness.
+- atom: top.trace.curve
+  capability: apply
+  reason: At endpoints, use the wall and the right endpoint.
+- atom: top.trace.included
+  capability: apply
+  reason: At enlarge, preserve the path in F.
+- atom: top.trace.obstruction
+  capability: apply
+  reason: At exclude, rule out that very pair.
+refutes: top.trace.converse
+steps:
+- id: qualify
+  output: K meets all hypotheses.
+- id: endpoints
+  output: Select the wall centre and right endpoint.
+  after:
+  - qualify
+- id: enlarge
+  output: A path would also lie in F.
+  after:
+  - endpoints
+- id: exclude
+  output: This contradicts the crossing obstruction.
+  after:
+  - enlarge
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.continuum
+  scope: Includes both positive properties and the failed path property. endpoints and noCrossing
+    implement the pair test.
+object: top.trace.curve

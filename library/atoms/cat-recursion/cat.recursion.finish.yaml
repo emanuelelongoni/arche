@@ -1,0 +1,29 @@
+id: cat.recursion.finish
+kind: problem
+cluster: cat-recursion
+status: draft
+body: Complete Smith’s proof of Theorem 128. For g ∶ A → C and h ∶ C → C obtain a unique arrow
+  from A × N with initial value g and fixed step h. Use exponential transposition for both instructions
+  and the iterator at Cᴬ. Account for the change from N × A to A × N and prove uniqueness.
+source:
+  path: library/sources/S.p250-253.parameter.json
+  part: finish
+references:
+- S.p250-253.finish
+requires:
+- atom: cat.recursion.parameter
+  capability: read
+  reason: Read the precise hypotheses and the two equations to prove.
+- atom: cat.recursion.reader
+  capability: read
+  reason: Interpret the two transposes requested in the sketch.
+task:
+  hints:
+  - ask: Which arrows from 1 × A and E × A give the instructions?
+    requires:
+    - cat.recursion.reader
+  - ask: Compare T(w ∘ z) and T(w ∘ s) with T(w) after changing its first input. Do this for
+      a rival too.
+    requires:
+    - cat.recursion.reader
+    - cat.products.binary

@@ -1,0 +1,16 @@
+id: cat.recursion.nno
+kind: definition
+cluster: cat-recursion
+status: draft
+body: A natural numbers object (N, z, s) is initial among sequence objects. For every (Y, j,
+  k) exactly one arrow w ∶ N → Y sends the start to j and intertwines the steps. This is the
+  iterator promise.
+source:
+  path: library/sources/S.p242-245.nno.json
+  part: nno
+references:
+- S.p242-245.nno
+requires:
+- atom: cat.recursion.sequence
+  capability: read
+  reason: Require both arrow equations for every target.

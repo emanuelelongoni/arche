@@ -1,0 +1,18 @@
+id: cat.recursion.dial
+kind: refuted-claim
+cluster: cat-recursion
+status: draft
+body: The three-stop dial can count for every device. For every set Y, initial state j and step
+  k ∶ Y → Y, exactly one labelling by Y starts at j and follows k along every edge.
+source:
+  path: library/sources/S.p242-245.nno.json
+  part: dial
+references:
+- arche.recursion.paint
+requires:
+- atom: cat.recursion.stops
+  capability: read
+  reason: Fix the source, start and three transitions.
+- atom: cat.products.arrows
+  capability: read
+  reason: Require a single value at each stop.

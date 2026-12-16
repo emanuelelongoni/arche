@@ -1,0 +1,24 @@
+id: cat.recursion.paint
+kind: problem
+cluster: cat-recursion
+status: draft
+body: For the spare and working lamps, can the stops each carry one state that stays correct
+  on every visit? How many labellings work in each case? Can the dial keep track of every device
+  with one start and a fixed step?
+source:
+  path: library/sources/S.p242-245.nno.json
+  part: paint
+references:
+- arche.recursion.paint
+requires:
+- atom: cat.recursion.stops
+  capability: read
+  reason: Trace both lamps from Ivy using the given rules.
+task:
+  hints:
+  - ask: Starting at Ivy, which label is forced next?
+    requires:
+    - cat.recursion.stops
+  - ask: What happens on revisiting a painted platform?
+    requires:
+    - cat.recursion.stops

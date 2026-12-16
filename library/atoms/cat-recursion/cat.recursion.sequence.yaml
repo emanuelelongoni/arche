@@ -1,0 +1,21 @@
+id: cat.recursion.sequence
+kind: definition
+cluster: cat-recursion
+status: draft
+body: In a category with terminal object 1, a sequence object consists of Y, a start j ∶ 1 →
+  Y and a step k ∶ Y → Y. An arrow w from (N, z, s) to (Y, j, k) must satisfy w ∘ z = j and
+  w ∘ s = k ∘ w. In Set we write the selected element for a start, giving w(z) = j and w(s(n))
+  = k(w(n)) at every n.
+source:
+  path: library/sources/S.p242-245.nno.json
+  part: sequence
+references:
+- S.p242-245.object
+- S.p242-245.maps
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Type the two composites and compare functions at inputs.
+- atom: cat.products.empty
+  capability: read
+  reason: Interpret the source of each start as terminal.

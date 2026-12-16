@@ -1,0 +1,25 @@
+id: cat.recursion.reader
+kind: definition
+cluster: cat-recursion
+status: draft
+body: For fixed A and C in a category with binary products, an exponential consists of an object
+  E and evaluation ev ∶ E × A → C. For each X and f ∶ X × A → C there must be exactly one transpose
+  r ∶ X → E with T(r) = f, where T(r) = ev ∘ (r × id_A). Here p × q has components p ∘ π₁ and
+  q ∘ π₂.
+source:
+  path: library/sources/S.p250-253.parameter.json
+  part: reader
+references:
+- S.p250-253.sketch
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: Form product arrows and keep the A component unchanged.
+- atom: cat.products.arrows
+  capability: read
+  reason: Compare arrows by composition.
+relations:
+- relation: illuminates
+  target: cat.exponentials.test
+  reason: The Set reader is the same evaluation test with ordinary functions and pairs. Here
+    no argument may assume that elements detect equality.

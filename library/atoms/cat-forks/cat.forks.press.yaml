@@ -1,0 +1,29 @@
+id: cat.forks.press
+kind: problem
+cluster: cat-forks
+status: draft
+body: Use the rows (a, b), (b, c), (d, d) and the red, red, blue, blue order on a, b, c,
+  d. Keep the labels of a, b and d. Can changing c give a consistent order? Give it and
+  justify uniqueness of the instruction on folders. Now drop those restrictions. Can one
+  print a single colour everywhere? Would the map to a single colour be a coequaliser? Test
+  the repaired order against it.
+source:
+  path: library/sources/S.p161-163.labels.json
+  part: press
+references:
+- arche.forks.press
+requires:
+- atom: cat.forks.ledger
+  capability: read
+  reason: Use the same names and the original labels.
+- atom: cat.forks.cofork
+  capability: read
+  reason: Test the one-colour map against an arbitrary second cofork.
+task:
+  hints:
+  - ask: Which row constrains c?
+    requires:
+    - cat.forks.ledger
+  - ask: What can a second printer see at a and d?
+    requires:
+    - cat.quotients.triangle

@@ -5,6 +5,7 @@ import Arche.Lessons.Actions.TwoPointAction
 import Arche.Lessons.Category.Cancellation
 import Arche.Lessons.Category.CofinalStages
 import Arche.Lessons.Category.Evaluation
+import Arche.Lessons.Category.Forks
 import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.InternalGroups
 import Arche.Lessons.Category.PairCodes

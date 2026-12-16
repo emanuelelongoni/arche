@@ -1,0 +1,36 @@
+id: cat.forks.sampled.witness
+kind: witness
+cluster: cat-forks
+status: draft
+body: The proposed order agrees on the first and third rows. Yet the a and c orders differ
+  on the same folder, so one label per folder is impossible. Row 2 already asks for red
+  at b and blue at c.
+source:
+  path: library/sources/S.p149-152.forks.json
+  part: sampled.witness
+references:
+- arche.forks.filing.answer
+requires:
+- atom: cat.forks.ledger
+  capability: apply
+  reason: Evaluate the proposed order.
+- atom: cat.forks.folders
+  capability: apply
+  reason: Compare a and c at their common folder.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: A function recovering the order must agree at the ends of this forced pair.
+refutes: cat.forks.sampled
+steps:
+- id: sample
+  output: The outer rows match.
+- id: clash
+  output: The orders on a and c disagree at one folder.
+- id: locate
+  output: Row 2 fails the direct test.
+lean:
+  declaration: Arche.Forks.conflict
+  path: lean/Arche/Lessons/Category/Forks.lean
+  scope: First and last matches, a and c forced together with opposite colours, no factorisation
+    and failure at row 2.
+object: cat.forks.ledger

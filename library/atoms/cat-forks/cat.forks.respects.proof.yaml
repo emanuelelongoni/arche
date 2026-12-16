@@ -1,0 +1,39 @@
+id: cat.forks.respects.proof
+kind: proof
+cluster: cat-forks
+status: draft
+body: Look for a single equivalence relation large enough to contain P. Equality of k-values
+  is one, by reflexivity, symmetry and transitivity of equality. Respect for P puts every
+  pair in this kernel. Leastness puts the whole closure inside it, proving equality of the
+  required outputs.
+source:
+  path: library/sources/S.p149-152.forks.json
+  part: respects.proof
+references:
+- S.p149-152.kernel-proof
+requires:
+- atom: cat.forks.respects
+  capability: read
+  reason: Read the hypothesis as a pairwise implication.
+- atom: cat.quotients.same
+  capability: apply
+  reason: Use equality of k-values as an equivalence relation.
+- atom: cat.forks.closure
+  capability: apply
+  reason: Pass from containment of P to containment of the generated relation.
+proves: cat.forks.respects
+steps:
+- id: kernel
+  output: Use equality of outputs.
+- id: inside
+  output: Respect puts P inside the kernel.
+  after:
+  - kernel
+- id: least
+  output: Every pair in the closure therefore has equal outputs.
+  after:
+  - inside
+lean:
+  declaration: Arche.Forks.respectsClosure
+  path: lean/Arche/Lessons/Category/Forks.lean
+  scope: Smith Theorem 63, any relation and any function of sets.

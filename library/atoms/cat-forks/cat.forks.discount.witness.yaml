@@ -1,0 +1,42 @@
+id: cat.forks.discount.witness
+kind: witness
+cluster: cat-forks
+status: draft
+body: Map every name to the sole available colour. This satisfies every row and descends
+  uniquely through the folder map. But the repaired order red, red, red, blue also satisfies
+  every row. Any function on the sole colour gives the same answer at a and d, contradicting
+  their different repaired labels. Thus the discount map fails existence for this cofork.
+source:
+  path: library/sources/S.p161-163.labels.json
+  part: discount.witness
+references:
+- arche.forks.press.answer
+requires:
+- atom: cat.forks.ledger
+  capability: apply
+  reason: Check the repaired order at the first two rows and the repeated d.
+- atom: cat.forks.coequaliser
+  capability: apply
+  reason: Obtain the discount instruction on classes.
+- atom: cat.forks.cofork
+  capability: apply
+  reason: Demand a factor for the repaired order.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Compare the two composites at a and d.
+refutes: cat.forks.discount
+steps:
+- id: match
+  output: One colour passes every row.
+- id: recover
+  output: Any further printer returns the same answer at a and d.
+- id: contradiction
+  output: The repaired cofork distinguishes them.
+  after:
+  - recover
+lean:
+  declaration: Arche.Forks.discount
+  path: lean/Arche/Lessons/Category/Forks.lean
+  scope: Constant to a singleton, unique descent through the classes, no factor of the repaired
+    colouring through that constant, failure of universal factorisation.
+object: cat.forks.ledger

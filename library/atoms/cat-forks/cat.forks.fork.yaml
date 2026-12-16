@@ -1,0 +1,22 @@
+id: cat.forks.fork
+kind: definition
+cluster: cat-forks
+status: draft
+body: For f, g ∶ X → Y, a fork is a map t ∶ W → X with f ∘ t = g ∘ t. A fork e ∶ E → X is
+  an equaliser when every such t, from any set W, has exactly one v ∶ W → E with e ∘ v =
+  t.
+source:
+  path: library/sources/S.p153-156.rows.json
+  part: fork
+references:
+- S.p153-156.rows
+- S.p153-156.universal
+requires:
+- atom: cat.quotients.triangle
+  capability: read
+  reason: Form the two composites and the comparison triangle in Set.
+relations:
+- relation: illuminates
+  target: cat.products.binary
+  reason: Both tests involve arbitrary sources. Here the entering map must already satisfy
+    an equation.

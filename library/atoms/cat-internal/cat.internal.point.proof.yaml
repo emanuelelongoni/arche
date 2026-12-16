@@ -1,0 +1,28 @@
+id: cat.internal.point.proof
+kind: proof
+cluster: cat-internal
+status: draft
+body: |-
+  Send ★ to a. This works by construction. A rival takes that same value at the
+  sole input, so it agrees everywhere.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: point.proof
+references:
+- arche.internal.paths.answer
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Identify the rival by its value on the sole possible input.
+proves: cat.internal.point
+steps:
+- id: name
+  output: Use the constant function with value a.
+- id: only
+  output: There is only one possible input on which to compare the functions.
+  after:
+  - name
+lean:
+  declaration: Arche.InternalGroups.point
+  path: lean/Arche/Lessons/Category/InternalGroups.lean
+  scope: Existence and uniqueness for every prescribed value in an arbitrary type.

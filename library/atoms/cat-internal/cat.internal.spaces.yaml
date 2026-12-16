@@ -1,0 +1,38 @@
+id: cat.internal.spaces
+kind: construction
+cluster: cat-internal
+status: draft
+body: |-
+  Use the one-point space and product topology in Top, the category of spaces
+  with continuous maps. A map into the one-point space is forced to be constant,
+  hence is continuous. Both coordinate projections are continuous. Pair
+  continuous maps by taking the two values at each input. Continuity follows
+  from the coordinate criterion, and uniqueness from the two readings as in Set.
+  We use the usual continuity facts for constants, projections and composites
+  throughout.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: spaces
+references:
+- arche.internal.moving.answer
+requires:
+- atom: cat.internal.pair
+  capability: apply
+  reason: The same pointwise formula forces the pairing of continuous maps.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read continuity in Top.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: Obtain continuity of the pairing from continuity of both coordinates.
+- atom: cat.products.empty
+  capability: apply
+  reason: Exhibit a continuous map from each space and check uniqueness.
+annotations:
+  quoted:
+  - Continuity of constants, projections and composition is used via continuous_const, continuous_fst,
+    continuous_snd and ContinuousMap.comp.
+lean:
+  declaration: Arche.InternalGroups.spaces
+  path: lean/Arche/Lessons/Category/InternalGroups.lean
+  scope: Products TopCat in each universe, using the product topology and one-point space.

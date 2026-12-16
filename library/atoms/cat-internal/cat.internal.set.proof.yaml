@@ -1,0 +1,63 @@
+id: cat.internal.set.proof
+kind: proof
+cluster: cat-internal
+status: draft
+body: |-
+  Read each path on an arbitrary input. On ((x,y),z) the first path gives (xy)z.
+  The other repacks as (x,(y,z)), multiplies the last pair and gives x(yz). Thus
+  agreement is associativity.
+
+  Every x goes under ! to ★, so c(x) = e(★) = a. On x the unit paths give xa = x
+  and ax = x. The inverse paths give x i(x) = a and i(x) x = a.
+
+  Conversely, an ordinary group supplies the operations, with e determined by
+  its one value. The same calculations give agreement at every nested pair and
+  every single input, hence equality of the functions.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: set.proof
+references:
+- S.p143-146.assoc
+- S.p143-146.unit
+- S.p143-146.inverse
+- S.p143-146.set
+- arche.internal.paths.answer
+requires:
+- atom: cat.internal.pair
+  capability: apply
+  reason: Read the two projections and pairings as operations on ordered pairs.
+- atom: cat.internal.group
+  capability: apply
+  reason: Follow A and B after α and both pairs of triangles.
+- atom: cat.products.singleton
+  capability: apply
+  reason: Evaluate ! on arbitrary x.
+- atom: cat.internal.point.proof
+  capability: apply
+  reason: Turn the specified identity into its unique name e.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Read the pointwise equations as formulation (b) in both directions.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Pass from pointwise agreement to equality of functions in the converse.
+proves: cat.internal.set
+steps:
+- id: paths
+  output: Evaluation on ((x,y),z) gives the two bracketings.
+- id: constant
+  output: The composite c has value a at every input.
+- id: triangles
+  output: Evaluate the four unit and inverse equations.
+  after:
+  - constant
+- id: converse
+  output: All inputs have been covered, so the five function equations follow.
+  after:
+  - paths
+  - triangles
+lean:
+  declaration: Arche.InternalGroups.inSets
+  path: lean/Arche/Lessons/Category/InternalGroups.lean
+  scope: Both implications for fixed m, e and i over an arbitrary set. Use point to name any
+    given unit.

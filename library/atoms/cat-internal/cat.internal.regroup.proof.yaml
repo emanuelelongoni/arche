@@ -1,0 +1,39 @@
+id: cat.internal.regroup.proof
+kind: proof
+cluster: cat-internal
+status: draft
+body: |-
+  Compare readings twice, once within a pair and once at the outer product.
+
+  On β ∘ α the two readings of the first component are p ∘ p and q ∘ p. Thus the
+  first component is p. The second is q directly. These are the projections of
+  the identity on L.
+
+  On α ∘ β the first reading is p and the second has readings p ∘ q and q ∘ q.
+  Thus the second is q. The outer readings now force the identity on R.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: regroup.proof
+references:
+- arche.internal.paths.answer
+requires:
+- atom: cat.internal.regroup
+  capability: read
+  reason: Substitute the two displayed pairings.
+- atom: cat.products.readings.solution
+  capability: apply
+  reason: Identify arrows first into G × G and then into L or R by both projections.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Reassociate each composite to apply the pairing equations.
+proves: cat.internal.regroup
+steps:
+- id: left
+  output: β after α agrees with the identity first inside the first component and then on L.
+- id: right
+  output: α after β agrees with the identity first inside the second component and then on R.
+lean:
+  declaration: Arche.InternalGroups.Products.roundTrips
+  path: lean/Arche/Lessons/Category/InternalGroups.lean
+  scope: Both round trips in any category with chosen binary products and terminal object. The
+    terminal map is unused.

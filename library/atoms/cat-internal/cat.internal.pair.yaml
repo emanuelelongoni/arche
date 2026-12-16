@@ -1,0 +1,31 @@
+id: cat.internal.pair
+kind: construction
+cluster: cat-internal
+status: draft
+body: |-
+  An operation written m(x,y) can be supplied a single ordered pair. For sets X
+  and Y take the set X × Y with coordinate projections. Given a ∶ S → X and b ∶
+  S → Y, send s to (a(s), b(s)). Both projections give the requested functions.
+  Any rival must have these same two coordinates at every s, so it is that
+  function.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: pair
+references:
+- S.p143-146.internal
+- arche.internal.paths.answer
+requires:
+- atom: cat.products.binary
+  capability: apply
+  reason: Construct and identify the mediating function for an arbitrary source.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Equality of values at every input gives equality of the functions.
+relations:
+- relation: generalises
+  target: cat.products.switches
+  reason: The two projections on pairs of switch settings are the case of two two-element sets.
+lean:
+  declaration: Arche.InternalGroups.sets
+  path: lean/Arche/Lessons/Category/InternalGroups.lean
+  scope: Chosen products of all sets in one universe and a singleton as terminal object.

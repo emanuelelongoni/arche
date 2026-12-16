@@ -1,0 +1,25 @@
+id: cat.internal.regroup
+kind: statement
+cluster: cat-internal
+status: draft
+body: |-
+  Let G be an object in a category with chosen binary products and terminal
+  object. Write L = (G × G) × G and R = G × (G × G). Write p and q for first and
+  second projections at each product. The following arrows are mutually inverse.
+
+  α ∶ L → R, α = ⟨p ∘ p, ⟨q ∘ p, q⟩⟩.
+
+  β ∶ R → L, β = ⟨⟨p, p ∘ q⟩, q ∘ q⟩.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: regroup
+references:
+- S.p143-146.assoc
+- arche.internal.paths.answer
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: Read the inner and outer pairings in the two different target products.
+- atom: cat.products.arrows
+  capability: read
+  reason: Recognise the two identity equations required of inverse arrows.

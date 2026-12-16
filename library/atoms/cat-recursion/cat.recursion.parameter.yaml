@@ -1,0 +1,25 @@
+id: cat.recursion.parameter
+kind: statement
+cluster: cat-recursion
+status: draft
+body: In a category with terminal object 1, binary products and natural numbers object (N, z,
+  s), fix A and C admitting the exponential Cᴬ. For every g ∶ A → C and h ∶ C → C there is exactly
+  one u ∶ A × N → C with u ∘ ⟨id_A, z ∘ !⟩ = g and u ∘ (id_A × s) = h ∘ u.
+source:
+  path: library/sources/S.p250-253.parameter.json
+  part: parameter
+references:
+- S.p250-253.parameter
+requires:
+- atom: cat.recursion.nno
+  capability: read
+  reason: Read the start and successor and the iterator hypothesis.
+- atom: cat.recursion.reader
+  capability: read
+  reason: Identify the required exponential.
+- atom: cat.products.binary
+  capability: read
+  reason: Read the entrance and advance arrows.
+- atom: cat.products.empty
+  capability: read
+  reason: Type the arrow ! from A.

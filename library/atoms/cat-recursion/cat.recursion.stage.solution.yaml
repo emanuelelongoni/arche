@@ -1,0 +1,46 @@
+id: cat.recursion.stage.solution
+kind: solution
+cluster: cat-recursion
+status: draft
+body: Count whole printouts. A state assigns a setting to each of the three lamps. Use the supplied
+  printout as the first state and switch each entry for the update. The unique row solution
+  reads the nth printout at the requested lamp. Any rival gives the same rows. The next three
+  printouts in order are (off, off, on), (on, on, off), (off, off, on). Centre would require
+  off and on at Ivy, ruling out even a label that worked on those two visits.
+source:
+  path: library/sources/S.p246-249.rules.json
+  part: stage.solution
+references:
+- arche.recursion.stage.answer
+requires:
+- atom: cat.recursion.rows.proof
+  capability: apply
+  reason: Use the one-iterator proof and its uniqueness test.
+- atom: cat.recursion.stops
+  capability: apply
+  reason: Return to the same stop after three ticks.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Demand a single value at Ivy.
+relations:
+- relation: illuminates
+  target: cat.cues.show.solution
+  reason: The given starting triple is exactly Noon’s old printout with yes for on. No classification
+    proof is needed to attempt this exercise.
+solves: cat.recursion.stage
+steps:
+- id: choose
+  output: Use the three names and the two settings.
+- id: advance
+  output: Compute each successive printout.
+  after:
+  - choose
+- id: compare
+  output: Compare Centre at the two Ivy visits.
+  after:
+  - advance
+lean:
+  declaration: Arche.Recursion.stageFor
+  path: lean/Arche/Lessons/Category/Recursion.lean
+  scope: Any given initial printout on these lamps, under the three specified values. The separate
+    stage declaration applies this to the M022 old row.

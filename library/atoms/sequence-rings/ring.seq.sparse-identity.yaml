@@ -1,0 +1,24 @@
+id: ring.seq.sparse-identity
+kind: statement
+cluster: sequence-rings
+status: draft
+body: For F = ℝ or ℂ, Seq₀(F) excludes 𝟙 and has no two-sided identity of its own.
+source:
+  path: library/sources/R.x1.8.json
+  part: sparse-identity
+references:
+- R.x1.8.answer
+- arche.seq.identity
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.ambient
+  capability: read
+  reason: Read the coordinate formulae and the constant sequences.
+- atom: ring.one-sided-identity
+  capability: read
+  reason: Interpret the left and right laws quantified over the restricted set.
+- atom: ring.seq.sparse
+  capability: read
+  reason: Test the membership condition for Seq₀(F).

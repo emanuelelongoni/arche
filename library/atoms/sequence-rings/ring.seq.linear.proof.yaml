@@ -1,0 +1,37 @@
+id: ring.seq.linear.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+body: Take parameter zero. Adding settings with parameters s and t gives parameter s + t. The second
+  entry remains zero for A and equals −s − t = −(s + t) for B. Scaling by a gives parameter at,
+  again with second entry 0 or −(at) respectively. Scale by −1 for negatives.
+source:
+  path: library/sources/R.x1.8.json
+  part: linear.proof
+references:
+- arche.seq.pairs-back
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.lines
+  capability: read
+  reason: Read the coordinate formulae and the allowed pairs in A and B.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read the zero, addition and scalar tests for a subspace.
+- atom: ring.seq.negatives.proof
+  capability: apply
+  reason: Recover additive inverses by scaling by −1.
+proves: ring.seq.linear
+steps:
+- id: a
+  output: Zero, sums and scaling preserve A.
+- id: b
+  output: Zero, sums and scaling preserve B.
+- id: negatives
+  output: Both contain the additive inverse of each member.
+lean:
+  path: lean/Arche/Lessons/Rings/SequenceRings.lean
+  declaration: Arche.SequenceRings.twoLines
+  scope: Zero, addition, scalar multiplication and negatives on A and B.

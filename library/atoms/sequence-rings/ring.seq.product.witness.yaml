@@ -1,0 +1,35 @@
+id: ring.seq.product.witness
+kind: witness
+cluster: sequence-rings
+status: draft
+body: The line B is a vector subspace. The pair (1, −1) belongs. Its square is (1, 1), outside B
+  since 1 ≠ −1. Thus the product test can fail on a subspace.
+source:
+  path: library/sources/R.x1.8.json
+  part: product.witness
+references:
+- arche.seq.pairs-back
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.lines
+  capability: read
+  reason: Read the coordinate formulae and the allowed pairs in A and B.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read the zero, addition and scalar tests for a subspace.
+- atom: ring.seq.linear.proof
+  capability: apply
+  reason: The vector subspace condition must hold for B before testing multiplication.
+refutes: ring.seq.product
+steps:
+- id: linear
+  output: B is a subspace.
+- id: square
+  output: The square of (1, −1) violates the second coordinate condition.
+lean:
+  path: lean/Arche/Lessons/Rings/SequenceRings.lean
+  declaration: Arche.SequenceRings.productCounter
+  scope: The twoLines antecedent and square witness disprove product closure. The exact square and
+    failure of RingPart are in square.

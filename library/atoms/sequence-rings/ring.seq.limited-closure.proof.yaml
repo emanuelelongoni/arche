@@ -1,0 +1,47 @@
+id: ring.seq.limited-closure.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+body: Bound every coordinate at once. Zero has bound 0. Take nonnegative bounds M, N for x, y. The
+  triangle inequality gives |xₙ + yₙ| ≤ M + N. For a scalar a, |axₙ| ≤ |a|M. Multiplicativity gives
+  |xₙyₙ| ≤ MN. Scaling by −1 gives negatives.
+source:
+  path: library/sources/R.x1.8.json
+  part: limited-closure.proof
+references:
+- arche.seq.closure
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.ambient
+  capability: read
+  reason: Read the coordinate formulae and the constant sequences.
+- atom: ring.seq.limited
+  capability: read
+  reason: Test the membership condition for ℓ∞(F).
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read the zero, addition and scalar tests for a subspace.
+- atom: ring.seq.sizes
+  capability: apply
+  reason: Use the triangle inequality and multiplicativity to combine nonnegative bounds.
+- atom: ring.seq.negatives.proof
+  capability: apply
+  reason: Recover additive inverses by scaling by −1.
+proves: ring.seq.limited-closure
+steps:
+- id: zero
+  output: Zero has bound 0.
+- id: sums
+  output: Take nonnegative bounds M, N for x, y. The triangle inequality gives |xₙ + yₙ| ≤ M + N.
+- id: scaling
+  output: For a scalar a, |axₙ| ≤ |a|M.
+- id: products
+  output: Multiplicativity gives |xₙyₙ| ≤ MN.
+- id: negatives
+  output: Scaling by −1 gives negatives.
+lean:
+  path: lean/Arche/Lessons/Rings/SequenceRings.lean
+  declaration: Arche.SequenceRings.limitedClosure
+  scope: Zero, addition and arbitrary scaling, then products and additive inverses.

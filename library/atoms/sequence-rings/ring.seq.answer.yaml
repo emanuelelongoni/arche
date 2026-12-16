@@ -1,0 +1,34 @@
+id: ring.seq.answer
+kind: explanation
+cluster: sequence-rings
+status: draft
+body: The blue answer gives addition and product closure and denies any identity for c₀(F) and Seq₀(F),
+  then accepts ℓ∞(F) as a subring. It gives no calculations or separate check of negatives or scalar
+  closure. These are supplied in the independent solution.
+source:
+  path: library/sources/R.x1.8.json
+  part: answer
+references:
+- R.x1.8.answer
+requires:
+- atom: ring.seq.ambient
+  capability: read
+  reason: Read the coordinate formulae and the constant sequences.
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read the zero, addition and scalar tests for a subspace.
+- atom: ring.seq.conventions
+  capability: read
+  reason: Separate closure from the two possible identity demands.
+- atom: ring.seq.sparse
+  capability: read
+  reason: Test the membership condition for Seq₀(F).
+- atom: ring.seq.fades
+  capability: read
+  reason: Test the membership condition for c₀(F).
+- atom: ring.seq.limited
+  capability: read
+  reason: Test the membership condition for ℓ∞(F).

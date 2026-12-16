@@ -1,0 +1,214 @@
+{
+  "id": "ring.seq",
+  "scope": "Roman III 1.8 on multiplication and identities in three sequence spaces. Transfer to two lines in a product ring. Only the ambient operations and the relevant convention from earlier passages.",
+  "blueprint": "library/evidence/sequence-rings.md",
+  "anchors": [
+    {
+      "id": "ring.seq.ambient",
+      "gist": "Keep sequence products separate from shifts and convolution."
+    },
+    {
+      "id": "ring.seq.roman",
+      "gist": "Track exactly which identity comes from the parent."
+    },
+    {
+      "id": "ring.seq.conventions",
+      "gist": "Vary the identity condition while keeping closure fixed."
+    },
+    {
+      "id": "ring.seq.scalars",
+      "gist": "Fix the two scalar fields and the arithmetic assumed."
+    },
+    {
+      "id": "ring.seq.sizes",
+      "gist": "Use the same estimates in both fields."
+    },
+    {
+      "id": "ring.seq.finite-input",
+      "gist": "Recall the finite-set facts required for supports."
+    },
+    {
+      "id": "ring.seq.negatives",
+      "gist": "Locate the additive inverse in the scalar test."
+    },
+    {
+      "id": "ring.seq.negatives.proof",
+      "gist": "Recover negatives without multiplying two vectors."
+    },
+    {
+      "id": "ring.seq.sparse",
+      "gist": "Specify membership in Seq₀(F)."
+    },
+    {
+      "id": "ring.seq.fades",
+      "gist": "Specify membership in c₀(F)."
+    },
+    {
+      "id": "ring.seq.limited",
+      "gist": "Specify membership in ℓ∞(F)."
+    },
+    {
+      "id": "x.ring.seq.book",
+      "gist": "Keep the whole of Exercise 8 available before help."
+    },
+    {
+      "id": "ring.seq.printed",
+      "gist": "Read part (a) as an assertion under Roman’s rule."
+    },
+    {
+      "id": "ring.seq.answer",
+      "gist": "Record the scope and omissions of blue 8 separately."
+    },
+    {
+      "id": "ring.seq.hint1",
+      "gist": "Separate the vector and ring tests before estimating."
+    },
+    {
+      "id": "ring.seq.hint2",
+      "gist": "Ask what one short recording demands."
+    },
+    {
+      "id": "ring.seq.hint3",
+      "gist": "Distinguish a fixed scalar from a second null sequence."
+    },
+    {
+      "id": "ring.seq.sparse-closure",
+      "gist": "Check both sorts of closure for Seq₀(F)."
+    },
+    {
+      "id": "ring.seq.sparse-closure.proof",
+      "gist": "Count positions."
+    },
+    {
+      "id": "ring.seq.fades-closure",
+      "gist": "Check both sorts of closure for c₀(F)."
+    },
+    {
+      "id": "ring.seq.fades-closure.proof",
+      "gist": "Work on a common tail."
+    },
+    {
+      "id": "ring.seq.limited-closure",
+      "gist": "Check both sorts of closure for ℓ∞(F)."
+    },
+    {
+      "id": "ring.seq.limited-closure.proof",
+      "gist": "Bound every coordinate at once."
+    },
+    {
+      "id": "ring.seq.pulse",
+      "gist": "Select a single position."
+    },
+    {
+      "id": "ring.seq.single",
+      "gist": "Check the pulse in all three settings."
+    },
+    {
+      "id": "ring.seq.single.proof",
+      "gist": "Read the two kinds of position."
+    },
+    {
+      "id": "ring.seq.forced",
+      "gist": "Force the candidate with the left law alone."
+    },
+    {
+      "id": "ring.seq.forced.proof",
+      "gist": "Vary the position after fixing e."
+    },
+    {
+      "id": "ring.seq.sparse-identity",
+      "gist": "Decide both identity questions for Seq₀(F)."
+    },
+    {
+      "id": "ring.seq.sparse-identity.proof",
+      "gist": "The support of 𝟙 is all of ℕ, which is infinite."
+    },
+    {
+      "id": "ring.seq.fades-identity",
+      "gist": "Decide both identity questions for c₀(F)."
+    },
+    {
+      "id": "ring.seq.fades-identity.proof",
+      "gist": "The modulus of each entry of 𝟙 is 1, failing ε = 1 at the proposed starting position itself."
+    },
+    {
+      "id": "ring.seq.limited-identity",
+      "gist": "Decide both identity questions for ℓ∞(F)."
+    },
+    {
+      "id": "ring.seq.limited-identity.proof",
+      "gist": "The bound 1 works."
+    },
+    {
+      "id": "ring.seq.printed.witness",
+      "gist": "Use the missing parent identity to test (a)."
+    },
+    {
+      "id": "x.ring.seq.book.solution",
+      "gist": "Assemble the three mathematical verdicts and return to the wording."
+    },
+    {
+      "id": "ring.seq.lines",
+      "gist": "Specify the two designs in the same ambient space."
+    },
+    {
+      "id": "x.ring.seq.pairs",
+      "gist": "Test the conventions again in a two-channel setting."
+    },
+    {
+      "id": "ring.seq.pair-hint1",
+      "gist": "Check whether each operation respects the wiring."
+    },
+    {
+      "id": "ring.seq.pair-hint2",
+      "gist": "Try one setting twice and then against a variable setting."
+    },
+    {
+      "id": "ring.seq.linear",
+      "gist": "Establish the same additive tests on both lines."
+    },
+    {
+      "id": "ring.seq.linear.proof",
+      "gist": "Read the second entry after every operation."
+    },
+    {
+      "id": "ring.seq.product",
+      "gist": "Test the inference from vector subspace to product closure."
+    },
+    {
+      "id": "ring.seq.product.witness",
+      "gist": "Square a single setting of B."
+    },
+    {
+      "id": "ring.seq.axis",
+      "gist": "Compare an internal and an ambient identity on A."
+    },
+    {
+      "id": "ring.seq.axis.proof",
+      "gist": "Use the second entry to disqualify the parent identity."
+    },
+    {
+      "id": "ring.seq.shared",
+      "gist": "Test the inference from an internal to a shared identity."
+    },
+    {
+      "id": "ring.seq.shared.witness",
+      "gist": "Use the silent channel to distinguish two unit conventions."
+    },
+    {
+      "id": "x.ring.seq.pairs.solution",
+      "gist": "Give three verdicts per design and locate the unavailable test."
+    }
+  ],
+  "inventory": {
+    "object": 3,
+    "definition": 5,
+    "explanation": 9,
+    "statement": 11,
+    "proof": 11,
+    "problem": 2,
+    "refuted-claim": 3,
+    "witness": 3,
+    "solution": 2
+  }
+}

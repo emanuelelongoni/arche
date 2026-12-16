@@ -1,0 +1,25 @@
+id: ring.seq.negatives.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+body: Apply the scalar test with −1. By the vector space laws (−1)x = −x.
+source:
+  path: library/sources/R.x1.8.json
+  part: negatives.proof
+references:
+- arche.seq.entry
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Apply subspace closure at the scalar −1.
+proves: ring.seq.negatives
+steps:
+- id: scale
+  output: (−1)x belongs and equals −x.
+lean:
+  path: lean/Arche/Lessons/Rings/SequenceRings.lean
+  declaration: Arche.SequenceRings.negatives
+  scope: Scaling by negative one in a vector space over either field.

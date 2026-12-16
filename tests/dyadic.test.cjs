@@ -51,9 +51,17 @@ for (const [hash, heading, prompt, second, answer] of [
     test('start directly at ' + hash + ', scripts ' + scripts, async t => {
       const p = await open(t, '#' + hash, scripts)
       assert.ok(await p.evaluate(() => !!document.querySelector(':target')))
-      await p.getByRole('radio', {name: /know open sets/i}).check()
       const task = p.getByRole('region', {name: heading})
       assert.match(await task.innerText(), prompt)
+      if (hash === 'reverse') {
+        // The challenge itself asks for a possible wrong reading. Only the
+        // help labels must be neutral about which outcome actually occurs.
+        const labels = await task.getByText(/^(hint [12]|full solution)/i).allInnerTexts()
+        assert.equal(labels.length, 3)
+        assert.doesNotMatch(labels.join(' '), /wrong|false|fail|counterexample|refut|zero/i)
+        assert.doesNotMatch(await task.innerText(), /2 − r|x = 1/i)
+      }
+      await p.getByRole('radio', {name: /know open sets/i}).check()
       const note = task.getByRole('textbox')
       await note.fill('Keep this alternative.')
       await show(task, /hint 2/i)

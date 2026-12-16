@@ -1,0 +1,21 @@
+id: x.fld.fixing.base
+kind: problem
+cluster: fixing
+status: draft
+body: In E take ℚ(i) as base. Which exponent labels are still allowed? What do they fix in common?
+  Can r move while ri stays fixed?
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: base
+references:
+- arche.fixing.base
+requires:
+- atom: fld.fixing.context
+  capability: read
+  reason: Use the specified elements r, i and s inside the eighth cyclotomic field.
+- atom: fld.fixing.notation
+  capability: read
+  reason: Keep the field and subgroup inputs distinct in the two maps.
+- atom: fld.fixing.cyclotomic
+  capability: apply
+  reason: Use the multiplicative labelling by the four units and the actual images of ζ.

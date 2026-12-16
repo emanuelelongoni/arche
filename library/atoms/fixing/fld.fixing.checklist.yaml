@@ -1,0 +1,18 @@
+id: fld.fixing.checklist
+kind: statement
+cluster: fixing
+status: draft
+body: For any extension E/k, K ⊆ Fix(J) iff J ⊆ H(K). Consequently K ⊆ Fix(H(K)) and J ⊆ H(Fix(J)).
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: checklist
+references:
+- F.fixing.inclusions
+requires:
+- atom: fld.fixing.notation
+  capability: read
+  reason: Keep the field and subgroup inputs distinct in the two maps.
+relations:
+- relation: generalises
+  target: fld.return.comparison
+  reason: Also extract both round-trip inclusions in the very same field extension.

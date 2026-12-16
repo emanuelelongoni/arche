@@ -1,0 +1,19 @@
+id: top.tube.fip
+kind: statement
+cluster: top-tube
+status: draft
+body: K ⊆ X is compact exactly when every family of closed sets with the finite intersection property
+  relative to K has a common point in K.
+source:
+  path: library/sources/B.p047-050.tube.json
+  part: fip
+references:
+- B.p047-050.fip
+- arche.tube.miss
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: Read the open-cover requirement on K.
+- atom: top.tube.compatible
+  capability: read
+  reason: Read finite compatibility including empty selections.

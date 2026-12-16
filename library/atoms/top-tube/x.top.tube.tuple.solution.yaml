@@ -1,0 +1,22 @@
+id: x.top.tube.tuple.solution
+kind: solution
+cluster: top-tube
+status: draft
+body: The fixed-index assertion is given. The second line uses indexed choice to select one limit
+  in every coordinate simultaneously. Once the tuple is supplied, basic neighbourhoods require only
+  finite intersections, then enlargement. This settles a conditional convergence step. The relevant
+  compactness test and the individual limit assertions for ultrafilters are outside the argument.
+source:
+  path: library/sources/B.p047-050.tube.json
+  part: tuple.solution
+references:
+- arche.tube.limits
+requires:
+- atom: top.tube.assemble.proof
+  capability: apply
+  reason: Match the proposed second line to select and the last to restrict, intersect and enlarge.
+solves: x.top.tube.tuple
+lean:
+  path: lean/Arche/Lessons/Tube.lean
+  declaration: Arche.Tube.assemble
+  scope: Individual coordinate limits are assumed to exist. Conditional convergence only.

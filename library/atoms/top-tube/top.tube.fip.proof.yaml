@@ -1,0 +1,43 @@
+id: top.tube.fip.proof
+kind: proof
+cluster: top-tube
+status: draft
+body: Take complements to turn a missed point into a surviving one. Assume compactness. If there
+  is no common point in K, the open complements cover K. A finite subcover contradicts compatibility.
+  Conversely, if no finite part of an open cover covers K, each finite selection misses a point
+  of K. The closed complements are then finitely compatible. A common point in K contradicts the
+  cover. For empty K the empty subcover works and even the empty intersection cannot meet K.
+source:
+  path: library/sources/B.p047-050.tube.json
+  part: fip.proof
+references:
+- arche.tube.both
+requires:
+- atom: top.family.compact
+  capability: apply
+  reason: At forward take a finite subcover. At reverse recover exactly the open-cover condition.
+- atom: top.sep.closed-set
+  capability: apply
+  reason: In both directions complement each set in X.
+- atom: top.tube.compatible
+  capability: apply
+  reason: Use compatibility for the selected labels and conversely establish it on every finite
+    selection.
+proves: top.tube.fip
+steps:
+- id: forward
+  output: If no common point survives, obtain a finite contradiction.
+- id: reverse
+  output: Finite failures to cover force a common missed point.
+  after:
+  - forward
+- id: empty
+  output: Test both formulations on empty K.
+  after:
+  - reverse
+lean:
+  path: lean/Arche/Lessons/Tube.lean
+  declaration: Arche.Tube.intersectionCriterion
+  scope: Relative to any subset K. Families indexed in the universe of X. finiteFailures is the
+    reverse direction, emptyTest checks the empty conventions. The bridge to Mathlib IsCompact quotes
+    the finite subcover characterisation.

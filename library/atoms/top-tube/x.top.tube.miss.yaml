@@ -1,0 +1,26 @@
+id: x.top.tube.miss
+kind: problem
+cluster: top-tube
+status: draft
+body: Show both directions of the closed-set criterion for compact K in X, including empty K. Then
+  take open pairs (Aᵢ,Bᵢ) in X and Z whose first columns cover K and second columns contain z, each
+  rectangle inside O. Use the criterion to build one open rectangle containing K × {z} inside O.
+source:
+  path: library/sources/B.p047-050.tube.json
+  part: miss
+references:
+- B.p047-050.fip-request
+- arche.tube.miss
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: Compare compactness with the closed-set test.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closed complements in the whole space.
+- atom: top.tube.compatible
+  capability: read
+  reason: Use the convention on the empty selection.
+- atom: top.family.background
+  capability: read
+  reason: Read both columns of an open rectangle.

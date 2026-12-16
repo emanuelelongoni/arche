@@ -1,0 +1,17 @@
+id: top.tube.compatible
+kind: definition
+cluster: top-tube
+status: draft
+body: A family Fᵢ of closed subsets of X has the finite intersection property relative to K ⊆ X
+  if for each finite selection of labels some point of K belongs to all selected sets. Include the
+  empty selection, whose intersection is X. For the ordinary test put K = X.
+source:
+  path: library/sources/B.p047-050.tube.json
+  part: compatible
+references:
+- B.p047-050.tube
+- arche.tube.miss
+requires:
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness in X even for a test on K.

@@ -1,0 +1,19 @@
+id: top.tube.choice
+kind: statement
+cluster: top-tube
+status: draft
+body: Assume the axiom of choice in its indexed form. For any family of types Aᵢ and predicates
+  Pᵢ on them, from ∀ i, ∃ x ∈ Aᵢ satisfying Pᵢ one may infer a function a with each aᵢ ∈ Aᵢ satisfying
+  Pᵢ.
+source:
+  path: library/sources/B.p047-050.tube.json
+  part: choice
+references:
+- arche.tube.limits
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Read a function assigning a permitted value at every index.
+annotations:
+  quoted:
+  - This is an explicit assumption, Classical.axiomOfChoice, used to assemble a tuple.

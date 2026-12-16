@@ -1,0 +1,27 @@
+id: top.tube.compare
+kind: comparison
+cluster: top-tube
+status: draft
+body: At the selection step the cover proof keeps a finite family covering K directly. The criterion
+  proof keeps it because the complementary closed sets would otherwise meet K jointly. The same
+  labels carry the same second columns into the same intersection. The second method starts with
+  the pairs given.
+source:
+  path: library/sources/B.p047-050.tube.json
+  part: compare
+references:
+- arche.tube.both
+requires:
+- atom: top.tube.widen.proof
+  capability: apply
+  reason: Compare selection and the joint use of both columns.
+- atom: top.tube.fip.proof
+  capability: apply
+  reason: Compare the reverse direction on these very first columns.
+lean:
+  path: lean/Arche/Lessons/Tube.lean
+  declaration: Arche.Tube.byIntersections
+  scope: The two routes share joinRows after selection. No uniqueness of a finite selection is asserted.
+compares:
+- top.tube.widen.proof
+- top.tube.fip.proof

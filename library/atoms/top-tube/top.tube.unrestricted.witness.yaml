@@ -1,0 +1,54 @@
+id: top.tube.unrestricted.witness
+kind: witness
+cluster: top-tube
+status: draft
+body: Let the height escape. The real curve xy = 1 is closed by continuity of multiplication and
+  closedness of {1}. Its shadow omits zero and contains every other x via y = 1/x. The singleton
+  {0} is not open, since an open around zero contains an interval extending past zero, hence a positive
+  point. The projection is not closed. By the compact-factor implication, ℝ is noncompact.
+source:
+  path: library/sources/B.x2.17.json
+  part: unrestricted.witness
+references:
+- arche.tube.shadow
+requires:
+- atom: top.family.line
+  capability: apply
+  reason: At curve use real multiplication. At shadow use division for x ≠ 0. At escape use intervals
+    and density.
+- atom: top.sep.singletons
+  capability: apply
+  reason: At curve use that {1} is closed on the ordinary real line.
+- atom: top.sep.closed-set
+  capability: apply
+  reason: At escape test openness of the complement.
+- atom: top.tube.closed-map
+  capability: apply
+  reason: At shadow compute the whole image to test the closed-map property.
+- atom: top.tube.projection
+  capability: apply
+  reason: At conclude use the contrapositive to infer noncompactness.
+refutes: top.tube.unrestricted
+steps:
+- id: curve
+  output: The level set at 1 is closed.
+- id: shadow
+  output: Its image consists of precisely the nonzero reals.
+  after:
+  - curve
+- id: escape
+  output: Any open about zero contains a positive point.
+  after:
+  - shadow
+- id: conclude
+  output: First projection fails and ℝ cannot be compact.
+  after:
+  - escape
+lean:
+  path: lean/Arche/Lessons/Tube.lean
+  declaration: Arche.Tube.failure
+  scope: closedCurve, shadow and nearZero check all parts of the real witness. The last implication
+    uses projection.
+annotations:
+  quoted:
+  - Apply IsClosed.preimage to continuous_fst.mul continuous_snd, using the T₁ instance for ℝ.

@@ -188,8 +188,8 @@ def test_unfinished_source_reconstruction_is_visible_from_the_short_edition_repo
     report = coverage("--edition", "F", "--summary")
     assert "rows" not in report
     assert "splitting-field" in report["unsolved"]["F.x11.18"]
-    assert report["mathematics"]["parts"] == {"of": 11, "missing": 1, "disputed": 1, "draft": 9}
-    assert report["source"]["passages"] == {"of": 61, "partial": 5, "missing": 56}
+    assert report["mathematics"]["parts"] == {"of": 14, "missing": 1, "disputed": 1, "draft": 12}
+    assert report["source"]["passages"] == {"of": 61, "partial": 6, "missing": 55}
     assert report["release"]["unassessed"] == 212
 
 

@@ -34,3 +34,19 @@ def test_distinguish_the_finite_count_from_the_infinite_base_witness():
     assert failure["atoms"]["fld.tower.converse"]["kind"] == "refuted-claim"
     assert failure["appearances"] == ["arche.tower.proposal.answer"]
     assert failure["occurrences"]["F.p029-032.simple"]["printed"] == [31, 31]
+
+
+def test_find_all_eight_imports_with_their_owning_passage():
+    report = run_tool("work.py", "coverage", "--edition", "F", "--passage", "F.p017-020")
+    assert report.returncode == 0, report.stderr
+    data = json.loads(report.stdout)
+    assert data["practice"]["missing"] == 0
+    for part, declaration in [
+        ("regroup", "regroup"), ("independent", "testZero"), ("spanning", "spanning"),
+        ("product", "product"), ("degree", "degrees"), ("count", "countMessages"),
+        ("obstruction", "obstruction"), ("quadratic", "quadratic"),
+    ]:
+        proof = data["formal"]["checks"][f"fld.tower.{part}.proof"]
+        assert proof["status"] == "scope-limited"
+        assert proof["declaration"] == f"Arche.TowerBasis.{declaration}"
+        assert proof["test"] == "tests/tower_basis.lean"

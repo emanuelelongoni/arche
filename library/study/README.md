@@ -338,7 +338,7 @@ basis. Then join two families and construct a functional. The
 available for a trace calculation.
 
 [Can you send a root round a corner?](cube-routes.html) starts with
-the real cube root of two. Enter at [the missing number](cube-routes.html#missing),
+the real cube root of two. Enter at [one root or all](cube-routes.html#missing),
 [the permutation test](cube-routes.html#moves), [a subgroup series](cube-routes.html#series)
 or [a swap](cube-routes.html#exchange). These work offline with or without scripts.
 Close each detour or evidence tab to resume the same notes.

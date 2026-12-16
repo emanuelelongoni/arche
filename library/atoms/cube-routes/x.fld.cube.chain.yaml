@@ -3,8 +3,8 @@ kind: problem
 cluster: cube-routes
 status: draft
 body: For M = ℚ(ζ), which root permutations are possible fixing M pointwise? Read ℚ ⊆ M ⊆ E as a
-  descending group series, identify its factors and decide solvability and commutativity. Compare
-  the turn with swapping 1 and 2.
+  descending group series, identify its factors and decide solvability. If both factors are cyclic,
+  must G be abelian? Decide for this field by comparing the turn with swapping 1 and 2.
 source:
   path: library/sources/F.p147-150.cube.json
   part: chain
@@ -27,6 +27,9 @@ requires:
 - atom: grp.cosets.quotient-group
   capability: read
   reason: Form the successive factors.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Read the proposed test on each factor as generation by one element.
 - atom: grp.foundations.abelian-group
   capability: read
   reason: Interpret the last test.

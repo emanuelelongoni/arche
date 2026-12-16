@@ -2,8 +2,12 @@ id: fld.cube.commute.witness
 kind: witness
 cluster: cube-routes
 status: draft
-body: Take the turn r sending 0 to 1 to 2 to 0 and the swap s of 1 and 2. The shift fixes ζ. The
-  swap sends x₁/x₀ to x₂/x₀ = ζ². On x₀, rs gives x₁ but sr gives x₂. Both factors are cyclic here.
+body: In the splitting field of X³ − 2 over ℚ, do the cyclic factors H and G/H force the
+  Galois group G to be abelian? Here H fixes the primitive cube root of unity ζ. Label the
+  roots xᵢ = ζⁱ∛2 for i = 0, 1, 2. Take the automorphisms lifting the turn r sending 0 to 1
+  to 2 to 0 and the swap s of 1 and 2. The turn fixes ζ. The swap sends x₁/x₀ to x₂/x₀ = ζ².
+  Applying the rightmost map first, rs sends x₀ to x₁ but sr sends it to x₂. These maps fail
+  to commute even though both factors are cyclic.
 source:
   path: library/sources/F.p147-150.cube.json
   part: commute.witness
@@ -21,9 +25,9 @@ requires:
 - atom: fld.cube.fix
   capability: read
   reason: Interpret H as the pointwise fixer of M.
-- atom: fld.cube.commute
+- atom: grp.foundations.abelian-group
   capability: read
-  reason: Test the proposed conclusion.
+  reason: A single pair of unequal products rs and sr defeats commutativity.
 - atom: fld.cube.series
   capability: apply
   reason: Check both factors.

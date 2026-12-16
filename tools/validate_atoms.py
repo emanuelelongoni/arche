@@ -111,8 +111,19 @@ def check(emit_lean_checks=False, report=False, study=None):
 
     prerequisites = {key: [edge["atom"] for edge in atom.get("requires", [])]
                      for key, atom in catalog.items() if atom.get("requires")}
+    # The inherited catalogue has its own curation queue. A new reading
+    # must not turn even an inherited refuted claim into a prerequisite.
+    refuted = {k: k for k, a in catalog.items() if a["kind"] == "refuted-claim"}
     try:
-        TopologicalSorter(prerequisites).prepare()
+        for key in TopologicalSorter(prerequisites).static_order():
+            for target in prerequisites.get(key, []):
+                if target not in refuted:
+                    continue
+                path = f"{key} -> {refuted[target]}"
+                if key in mapped or catalog[key]["source"]["path"].startswith(("library/study/", "library/evidence/")):
+                    raise ValueError(f"refuted-claim cannot be a prerequisite: {path}")
+                refuted[key] = path
+                break
     except CycleError as error:
         cycle = " -> ".join(error.args[1])
         raise ValueError(f"Circular prerequisites: {cycle}") from error

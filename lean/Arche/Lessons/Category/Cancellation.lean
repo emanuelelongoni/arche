@@ -221,7 +221,7 @@ theorem setPractice :
       (Nonempty B → (¬ Epi f) ∧ IsEmpty (B ⟶ A))) ∧
     (∀ {A B : Type u} [Nonempty A] [IsEmpty B], IsEmpty (A ⟶ B)) :=
   ⟨fun f => monoSet f, fun f => epiSet f, balancedSet, fun f _ => emptyCases f,
-    fun _ _ => noEmptyTarget⟩
+    @noEmptyTarget⟩
 
 /-- The four roles and the two classifications in the endpoint exercise. -/
 theorem endpointPractice :

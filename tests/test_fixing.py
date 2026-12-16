@@ -82,3 +82,32 @@ def test_all_eleven_proof_records_have_scoped_imports_and_no_release_is_inferred
             assert item["declaration"].startswith("Arche.Fixing.")
         assert report["practice"] == {"of": tasks, "with_solution": tasks, "missing": 0}
         assert report["release"]["completed"] == 0
+
+
+def direct_inputs(key):
+    import yaml
+    from conftest import REPO
+
+    atom = yaml.safe_load((REPO / f"library/atoms/fixing/{key}.yaml").read_text())
+    return {edge["atom"]: edge["capability"] for edge in atom["requires"]}
+
+
+def test_the_diagram_reads_back_the_ends_as_well_as_the_three_columns():
+    solution = direct_inputs("x.fld.fixing.diamond.solution")
+    assert solution["fld.fixing.ends"] == solution["fld.fixing.partners"] == "apply"
+    assert "fld.fixing.ends" not in direct_inputs("fld.fixing.groups.proof")
+
+
+def test_the_short_proofs_have_their_own_notation():
+    assert direct_inputs("fld.fixing.generator.proof")["fld.choices.generator"] == "read"
+    assert direct_inputs("fld.fixing.checklist.proof")["fld.fixing.notation"] == "read"
+
+
+def test_degree_two_uses_the_index_identity_in_part_three_of_theorem_524():
+    result = read("fld.fixing.degree-index")
+    clause = result["occurrences"]["F.fixing.degree-index"]
+    assert clause["pdf"] == [113, 113] and clause["printed"] == [116, 116]
+    assert clause["y"] == 301.7
+    assert result["appearances"] == ["F.fixing.degree-index"]
+    assert direct_inputs("fld.fixing.quadratic")["fld.fixing.degree-index"] == "apply"
+    assert "fld.fixing.degree-index" not in direct_inputs("fld.fixing.recovery")

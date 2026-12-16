@@ -23,6 +23,9 @@ steps:
   after:
   - comparison
 requires:
+- atom: fld.fixing.notation
+  capability: read
+  reason: Translate f(J) to Fix(J) and g(K) to H(K) before inserting either argument.
 - atom: fld.return.comparison.proof
   capability: apply
   reason: Reuse the exchange of the two universal quantifiers.

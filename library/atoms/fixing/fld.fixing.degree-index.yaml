@@ -1,0 +1,37 @@
+id: fld.fixing.degree-index
+kind: statement
+cluster: fixing
+status: draft
+body: >-
+  For a finite Galois extension E/k and every intermediate field K,
+  [K : k] = [Gal(E/k) : H(K)], where H(K) fixes K pointwise.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: degree-index
+references:
+- F.fixing.degree-index
+requires:
+- atom: fld.fixing.notation
+  capability: read
+  reason: Take H(K) inside the group of automorphisms fixing k.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Count basis vectors of K over k.
+- atom: grp.cosets.index
+  capability: read
+  reason: Count left cosets of H(K) in the full group.
+- atom: fld.choices.normal
+  capability: read
+  reason: Read normality in the finite Galois hypothesis.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Require the minimal polynomials to be separable as well.
+annotations:
+  quoted:
+  - Roman IV, Theorem 5.24(3), first index identity with lower field k and upper field K.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: IntermediateField.finrank_eq_fixingSubgroup_index
+  scope: >-
+    Finite Galois instance of Mathlib's natural-number equality, invoked
+    in Arche.Fixing.quadratic. The general correspondence proof remains open.

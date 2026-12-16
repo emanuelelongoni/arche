@@ -19,6 +19,9 @@ steps:
   output: Extend from x and k to all expressions using sums, inverses and products.
   after: []
 requires:
+- atom: fld.choices.generator
+  capability: read
+  reason: Use only that k(x) is the least field containing k and x. No algebraicity is needed.
 - atom: fld.choices.embedding
   capability: read
   reason: Read an automorphism as a bijective self-embedding fixing the specified base.

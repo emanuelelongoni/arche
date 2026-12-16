@@ -22,9 +22,9 @@ requires:
 - atom: fld.tower.degree-notation
   capability: read
   reason: Read the degree using a basis over the smaller field.
-- atom: order.transport.field-input
+- atom: fld.fixing.degree-index
   capability: apply
-  reason: Invoke the finite Galois correspondence, with its onto condition and both inverse laws.
+  reason: Turn the index of the pointwise fixer into the degree of its field over ℚ.
 lean:
   path: lean/Arche/Lessons/Fixing.lean
   declaration: Arche.Fixing.quadratic

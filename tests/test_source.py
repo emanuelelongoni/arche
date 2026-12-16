@@ -286,8 +286,13 @@ def test_another_directed_family_is_original_practice_separate_from_its_solution
     answer = trace("x.fld.finite.another-family.solution")
     prompt, = question["appearances"]
     solution, = answer["appearances"]
-    assert prompt != solution
+    assert (prompt, solution) == ("arche.finite.another-family", "arche.finite.another-family.answer")
+    assert question["unit"] == answer["unit"] == UNIT
+    for name in (prompt, solution):
+        row = question["occurrences"][name]
+        assert row["origin"] == "Archē M047, library/study/finite-towers.html"
+        assert "pdf" not in row
     assert question["occurrences"][prompt]["role"] == "original-practice"
     assert answer["occurrences"][solution]["role"] == "independent-solution"
-    assert "pdf" not in question["occurrences"][prompt]
+    assert answer["atoms"]["x.fld.finite.another-family.solution"]["kind"] == "solution"
     assert question["occurrences"][prompt]["order"] < answer["occurrences"][solution]["order"]

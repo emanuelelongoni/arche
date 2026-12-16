@@ -1,0 +1,50 @@
+id: grp.tally.descent.proof
+kind: proof
+cluster: word-counts
+status: draft
+body: A pair of values gives a unique free extension. Any map factoring through π kills the two words.
+  Conversely the kernel is normal, so containing the list forces it to contain its normal closure.
+  The quotient property now defines g(π(w))=f(w) and surjectivity makes this rule unique.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: descent.proof
+references:
+- arche.tally.board
+- grp.free.von-dyck.proof-factor-through-the-quotient
+proves: grp.tally.descent
+requires:
+- atom: grp.tally.lists
+  capability: read
+  reason: Fix the list, the word order, the normal subgroup and its projection.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Assign arbitrary values to x and y and identify maps on F by these values.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Put the kernel among the normal subgroups containing both relators.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: Use the smallest normal subgroup containing the two words.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Descend a homomorphism when the quotient subgroup lies in its kernel.
+steps:
+- id: extend
+  output: The two values determine a free map.
+- id: necessary
+  output: Both words vanish under π.
+  after:
+  - extend
+- id: kernel
+  output: The kernel contains the normal closure.
+  after:
+  - necessary
+- id: descend
+  output: The induced map is fixed on every class.
+  after:
+  - kernel
+lean:
+  declaration: Arche.WordCounts.descent
+  path: lean/Arche/Lessons/Free/WordCounts.lean
+  scope: Both directions including uniqueness for any f and either list. tryPair supplies the extension
+    and normal the kernel equivalence.

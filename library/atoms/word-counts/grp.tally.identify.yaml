@@ -1,0 +1,21 @@
+id: grp.tally.identify
+kind: statement
+cluster: word-counts
+status: draft
+body: For either list the abelianisation G_L/[G_L,G_L] is isomorphic to C₂×ℤ by an isomorphism carrying
+  the usual projection to q.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: identify
+references:
+- arche.tally.counter
+requires:
+- atom: grp.tally.lists
+  capability: read
+  reason: Fix the list, the word order, the normal subgroup and its projection.
+- atom: grp.tally.projection
+  capability: read
+  reason: Identify the two maps from G_L.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: read
+  reason: Interpret the canonical projection and its quotient.

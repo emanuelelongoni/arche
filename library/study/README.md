@@ -2,6 +2,13 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+[Can you hear an extra instruction?](word-counts.html) starts with two
+lists of moves on the same board. Test them with swaps, try a counter
+that [just adds](word-counts.html#counts), then check a proposed shortcut
+on the [six-hour clock](word-counts.html#clock). The page works offline
+with or without scripts. Keep the tab open to retain your attempt.
+The [proof guide](../evidence/word-counts.md) contains answers.
+
 In [Can you match the marked lamps?](pointed-action.html), try the same
 command on two rows. Decide which partners are possible and which are forced.
 You can start with [one image](pointed-action.html#maps) or go straight to
@@ -418,6 +425,7 @@ lake env lean ../tests/tower_return.lean
 lake env lean ../tests/conjugators.lean
 lake env lean ../tests/orbit_counting.lean
 lake env lean ../tests/two_point_action.lean
+lake env lean ../tests/word_counts.lean
 lake env lean ../tests/round_trips.lean
 lake env lean ../tests/opposite.lean
 lake env lean ../tests/pair_codes.lean

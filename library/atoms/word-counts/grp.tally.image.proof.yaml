@@ -1,0 +1,43 @@
+id: grp.tally.image.proof
+kind: proof
+cluster: word-counts
+status: draft
+body: Both rows map to zero under E. Hence ker(E ∘ e) contains the whole normal closure. In the reverse
+  direction each erased pair (2k,2k) comes from r raised to k, a member of N_L even for negative k.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: image.proof
+references:
+- arche.tally.counter
+proves: grp.tally.image
+requires:
+- atom: grp.tally.lists
+  capability: read
+  reason: Fix the list, the word order, the normal subgroup and its projection.
+- atom: grp.tally.counts
+  capability: read
+  reason: Use the signed tallies on x and y and the order of the two coordinates.
+- atom: grp.tally.rows
+  capability: apply
+  reason: Check the two inputs to E.
+- atom: grp.tally.encode
+  capability: apply
+  reason: Use both implications of the kernel description.
+- atom: grp.tally.descent
+  capability: apply
+  reason: A kernel killing the list contains its normal closure.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Compute e(rᵏ)=k e(r) for every integer k, including negative k.
+steps:
+- id: kill
+  output: E ∘ e kills the normal closure.
+- id: realise
+  output: Powers of r realise every pair in ker E.
+  after:
+  - kill
+lean:
+  declaration: Arche.WordCounts.image
+  path: lean/Arche/Lessons/Free/WordCounts.lean
+  scope: For either list, membership of each pair in the normal closure image is equivalent to being
+    (2k,2k). kernel identifies those pairs with ker E.

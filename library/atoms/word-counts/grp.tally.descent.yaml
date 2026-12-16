@@ -1,0 +1,22 @@
+id: grp.tally.descent
+kind: statement
+cluster: word-counts
+status: draft
+body: For either list L and every group homomorphism f:F→H, killing the two listed words is equivalent
+  to N_L ⊆ ker f and to the existence of a unique g:G_L→H with g ∘ π=f.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: descent
+references:
+- arche.tally.board
+requires:
+- atom: grp.tally.lists
+  capability: read
+  reason: Fix the list, the word order, the normal subgroup and its projection.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Interpret killing a word as membership in the kernel.
+relations:
+- relation: specialises
+  target: grp.free.von-dyck
+  reason: Work with two specified lists and a given free extension. No image description is required.

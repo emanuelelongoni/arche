@@ -95,12 +95,14 @@ import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.ZeroDivisors
 import Arche.Lessons.Rings.Splitting
 import Arche.Lessons.Rings.Spectrum
+import Arche.Lessons.Rings.ForcedMaps
 import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
 import Arche.Lessons.Family
 import Arche.Lessons.CountableBase
 import Arche.Lessons.Separation
 import Arche.Lessons.Sierpinski
+import Arche.Lessons.TwoMaps
 import Arche.Lessons.FunctionSpace
 import Arche.Lessons.Rings.Witt
 import Arche.Lessons.Rings.WittConventions

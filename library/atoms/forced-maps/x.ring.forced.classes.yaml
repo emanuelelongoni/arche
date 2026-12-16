@@ -1,0 +1,25 @@
+id: x.ring.forced.classes
+kind: problem
+cluster: forced-maps
+status: draft
+body: Given a ring map f from R to S, a two-sided ideal I and the projection π, find a necessary and
+  sufficient condition for a ring map g from R/I to S with g ∘ π = f. Separate well-definedness, the
+  ring laws and uniqueness. For I = ker f prove injectivity and identify the range.
+source:
+  path: library/sources/R.p073-076.maps.json
+  part: classes
+references:
+- arche.forced.classes
+requires:
+- atom: ring.forced.classeslaw
+  capability: read
+  reason: Interpret the projection and compare representatives.
+- atom: ring.forced.kernel
+  capability: read
+  reason: State the test as an ideal inclusion.
+- atom: cat.quotients.triangle
+  capability: read
+  reason: Read the composite from R to S.
+- atom: ring.divisors.injective
+  capability: read
+  reason: State the extra demand for the full kernel.

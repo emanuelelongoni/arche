@@ -1,0 +1,22 @@
+id: x.top.choice.maps
+kind: problem
+cluster: top-choice
+status: draft
+body: 'For arbitrary spaces A and B, a set X and functions f : X → A and g : X → B, choose a topology
+  on X by giving a subbasis. Make f and g continuous, compare with every admissible topology and
+  prove by the generating rules that for every space Z and h : Z → X, h is continuous exactly
+  when f ∘ h and g ∘ h are. To generate opens, include X and the subbasis, then close under binary
+  intersections and arbitrary unions.'
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: maps
+references:
+- arche.choice.tasks
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the topology axioms and the proposed continuity test. The task supplies the subbasis
+    convention.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read h as the common first map.

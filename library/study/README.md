@@ -2,6 +2,13 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+In [Can you spot a blank card?](two-maps.html), test the two readers,
+[build the topology](two-maps.html#maps) or
+[try the entrances](two-maps.html#entrances). Change a wire, visit the
+matching and gluing squares in another tab and return to your prediction.
+Notes last until reload. The [proof guide](../evidence/two-maps.md)
+includes answers. Native hints and solutions work offline without scripts.
+
 In [Can a mirror undo a step?](mirror.html), take a walk on the integers.
 Decide which edits to a string of moves leave the answer unchanged.
 Carry the same relation to a [four-hour clock](mirror.html#clock).
@@ -26,6 +33,12 @@ Predict both paths, try the two buttons and compare the results with doing nothi
 Open the worked solution to read one of the actions as a functor. The [evidence guide](../evidence/two-point-action.md)
 maps the proof steps and the changed law to the pinned Lean declarations and finite replay.
 The controls require JavaScript. The complete task, hints, worked traces and source links work without it.
+
+[How much is a half worth?](forced-maps.html) puts fractions on a clock
+with three marks. Try [a ring quotient](forced-maps.html#classes) or
+[an extension to fractions](forced-maps.html#fractions), then change the
+prime. Keep the offline tab open for your notes. The
+[proof guide](../evidence/forced-maps.md) contains answers.
 
 [Can the identity change sides?](unique-left-identity.html) gives you Roman III exercise 1.6 whole.
 Try the proof, then compare the printed answer with your own work. The
@@ -466,6 +479,7 @@ lake env lean ../tests/forks.lean
 lake env lean ../tests/set_quotients.lean
 lake env lean ../tests/evaluation.lean
 lake env lean ../tests/sierpinski.lean
+lake env lean ../tests/two_maps.lean
 lake env lean ../tests/family.lean
 lake env lean ../tests/functions.lean
 lake env lean ../tests/one_probe.lean

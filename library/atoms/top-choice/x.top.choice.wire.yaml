@@ -1,0 +1,20 @@
+id: x.top.choice.wire
+kind: problem
+cluster: top-choice
+status: draft
+body: C = {0, 1}. The lamp S has opens ∅, {1}, S. Take the copying rule and the swapping rule.
+  Use them first as readers C → S, then as entrances S → C. List the opens on C giving the appropriate
+  tests for all machines and all exits. Explain the difference, then try the machine S → C copying
+  each reading onto the card with that number. Which reports pass now?
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: wire
+references:
+- arche.choice.tasks
+requires:
+- atom: top.sep.example
+  capability: read
+  reason: Use the open flash and the missing blank.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read each direction of continuity from the correct side.

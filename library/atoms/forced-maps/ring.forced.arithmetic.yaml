@@ -1,0 +1,27 @@
+id: ring.forced.arithmetic
+kind: explanation
+cluster: forced-maps
+status: draft
+body: Take the fraction field K of D as given. Write j(a) = a/1 for its specified embedding. Each x
+  in K is some a/b with b ≠ 0. Two names a/b and c/d agree exactly when ad = cb. Add by (ad + bc)/(bd),
+  multiply by ac/(bd) and use ordinary field arithmetic.
+source:
+  path: library/sources/R.p105-108.names.json
+  part: arithmetic
+references:
+- R.p105-108.names
+- R.p105-108.operations
+- R.p105-108.inclusion
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Use a nonzero domain and its nonzero denominators.
+- atom: ring.forced.map
+  capability: read
+  reason: View j as a unital map.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Use injectivity of j to read equations back in D.
+- atom: ring.witt.field
+  capability: read
+  reason: Take inverses of nonzero elements in K.

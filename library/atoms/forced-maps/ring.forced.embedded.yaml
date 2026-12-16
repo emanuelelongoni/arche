@@ -1,0 +1,19 @@
+id: ring.forced.embedded
+kind: explanation
+cluster: forced-maps
+status: draft
+body: Roman’s inclusion D ⊆ F is already injective. The proposed map takes a/b to a times the inverse
+  of b in F. We keep this formula and the zero test while asking when a given f from D into F will do.
+source:
+  path: library/sources/R.p109-112.maps.json
+  part: embedded
+references:
+- R.p109-112.maps
+- R.p109-112.embedding
+requires:
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Recognise the embedding of D in its field of fractions.
+- atom: ring.witt.field
+  capability: read
+  reason: Use inverses in F.

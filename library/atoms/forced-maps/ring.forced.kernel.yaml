@@ -1,0 +1,18 @@
+id: ring.forced.kernel
+kind: definition
+cluster: forced-maps
+status: draft
+body: The kernel ker f of a ring map consists of the inputs sent to 0. Use the fact that it is a two-sided
+  ideal.
+source:
+  path: library/sources/R.p073-076.maps.json
+  part: kernel
+references:
+- R.p073-076.kernel
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Read zero in the target.
+- atom: ring.split.ideals
+  capability: read
+  reason: Treat the kernel as a two-sided ideal.

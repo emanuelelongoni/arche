@@ -1,0 +1,18 @@
+id: ring.forced.map
+kind: definition
+cluster: forced-maps
+status: draft
+body: A ring map f from R to S preserves sums, products and 1. Use the usual additive rules for zero
+  and differences.
+source:
+  path: library/sources/R.p073-076.maps.json
+  part: map
+references:
+- R.p073-076.maps
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Include the unit even when it coincides with zero.
+- atom: cat.quotients.maps
+  capability: read
+  reason: Keep source and target fixed.

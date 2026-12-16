@@ -1,0 +1,22 @@
+id: top.choice.initial
+kind: construction
+cluster: top-choice
+status: draft
+body: 'For a set X and functions f : X → A and g : X → B into spaces, use as subbasis every f⁻¹(U)
+  and g⁻¹(V) with U open in A and V open in B. Generate the opens by including X, taking binary
+  intersections and arbitrary unions, with no other rules. This is the initial topology of the
+  pair.'
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: initial
+references:
+- arche.choice.initial
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: Read inverse images and the topology axioms. The whole set handles zero intersections
+    and the empty union supplies ∅.
+lean:
+  path: lean/Arche/Lessons/TwoMaps.lean
+  declaration: Arche.TwoMaps.initial
+  scope: generateFrom with exactly the two inverse-image families given by demands.

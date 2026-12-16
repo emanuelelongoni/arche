@@ -125,3 +125,12 @@ example (t : ℝ) : meter (railPoint t) = 0 ∧ price t = 25 := hidden t
 #print axioms Arche.Rail.strict
 #print axioms Arche.Rail.hidden
 #print axioms Arche.Rail.project
+
+example (P : E →ₗ[K] E) (S : Submodule K E)
+    (lands : ∀ x, P x ∈ S) (perp : ∀ x, ∀ s ∈ S, inner K s (x - P x) = 0)
+    (x y : E) :
+    P (P x) = P x ∧ inner K (P y) (P x) = inner K y (P (P x)) ∧
+    inner K y (P (P x)) = inner K y (P x) :=
+  twice K P S lands perp x y
+
+#print axioms Arche.Rail.twice

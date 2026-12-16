@@ -1,0 +1,21 @@
+id: lin.rail.twice
+kind: statement
+cluster: rail
+status: draft
+body: For a given linear orthogonal projection P onto S, P(Px) = Px and ⟨Px,Py⟩ = ⟨P(Px),y⟩ = ⟨Px,y⟩
+  for every x,y.
+source:
+  path: library/sources/L.x6.14.json
+  part: twice
+references:
+- arche.rail.twice
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Read the two laws for linear operators over the given field.
+- atom: lin.rail.projection
+  capability: read
+  reason: Assume membership in the subspace and orthogonality of every residual.
+- atom: lin.rail.inner
+  capability: read
+  reason: Read the first-slot convention and positive definiteness.

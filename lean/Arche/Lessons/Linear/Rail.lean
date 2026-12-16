@@ -93,6 +93,17 @@ theorem adjoint (P : E →ₗ[K] E) (S : Submodule K E)
   rw [inner_sub_right, sub_eq_zero] at right
   exact ⟨left, right.symm, left.trans right.symm⟩
 
+/-- Archē return after 6.14. Project an output, then move one P across. -/
+theorem twice (P : E →ₗ[K] E) (S : Submodule K E)
+    (lands : ∀ x, P x ∈ S) (perp : ∀ x, ∀ s ∈ S, inner K s (x - P x) = 0)
+    (x y : E) :
+    P (P x) = P x ∧ inner K (P y) (P x) = inner K y (P (P x)) ∧
+    inner K y (P (P x)) = inner K y (P x) := by
+  have inside : P x - P (P x) ∈ S := S.sub_mem (lands x) (lands (P x))
+  have self := perp (P x) _ inside
+  have fixed : P (P x) = P x := (sub_eq_zero.mp (inner_self_eq_zero.mp self)).symm
+  exact ⟨fixed, (adjoint K P S lands perp (P x) y).2.2.symm, congrArg (inner K y) fixed⟩
+
 theorem slide (x y u : E) (hu : u ≠ 0) :
     inner K y (project K u x) = inner K (project K u y) x := by
   have lands : ∀ z, project K u z ∈ K ∙ u := fun z =>

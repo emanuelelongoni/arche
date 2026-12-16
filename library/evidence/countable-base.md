@@ -124,6 +124,21 @@ and `Quot.sound`. This cannot establish that the prose accurately
 explains the declarations. Independent mathematical, source and
 assembled teaching review and owner acceptance remain open.
 
+## Writing checks
+
+The writing pass integrated through `dc410ee7` with the project module
+at `85bc56ec`. It reused an isolated clone of the pinned dependency
+cache with Lean 4.37.0-rc1, Mathlib `6ebcce37` and TauCeti `1ecb9b50`.
+The project and both TauCeti targets built, and the generated catalogue
+imports and the dedicated import test passed. The latter also checks
+that a bare topology cannot supply the metric construction. This checks
+an invocation, without claiming that no other route could work.
+The catalogue reported 33 draft atoms, eight proofs with exact targets
+and 32 records with named prerequisites. The reciprocal scale is
+explicitly taken as real arithmetic background. The frozen graph,
+anchor check, 191 Python tests and all 212 browser tests passed.
+These are writer checks.
+
 ## Relay for the eight investigations
 
 Each row gives the next bounded demand. The current slice leaves all

@@ -41,9 +41,9 @@ example {X : Type*} [TopologicalSpace X] {B : Set (Set X)}
   markRange basis size p picks
 
 -- The marked-ball construction is unavailable with only a bare topology.
-example {X : Type*} [TopologicalSpace X] {D : Set X} (small : D.Countable)
-    (dense : Dense D) : True := by
-  fail_if_success have _ := makeBase small dense
+example {X : Type*} [TopologicalSpace X] {D : Set X} (_small : D.Countable)
+    (_dense : Dense D) : True := by
+  fail_if_success have _ := makeBase _small _dense
   trivial
 
 example (X : Type*) [MetricSpace X] [IsEmpty X] (B : Set (Set X)) :

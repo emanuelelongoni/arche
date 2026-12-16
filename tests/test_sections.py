@@ -55,3 +55,17 @@ def test_follow_the_return_from_the_abstract_action_into_the_actual_table():
     assert report["appearances"] == ["arche.sections.return"]
     assert report["successors"]["multiplier"] == "grp.sections.multiplier"
     assert report["successors"]["lifts.solution"] == "x.grp.sections.lifts.solution"
+
+
+def test_published_imports_are_scoped_to_four_proofs_and_leave_the_passage_open():
+    result = run_tool("work.py", "coverage", "--edition", "A", "--passage", "A.p680-683",
+                      "--unit", "A.p680-683")
+    assert result.returncode == 0, result.stderr + result.stdout
+    report = json.loads(result.stdout)
+    for part, end in (("action", "laws"), ("cocycle", "cocycle"),
+                      ("change", "change"), ("sign", "aluffi")):
+        row = report["formal"]["checks"][f"grp.sections.{part}.proof"]
+        assert row["status"] == "scope-limited"
+        assert row["declaration"] == "Arche.Sections." + end
+        assert row["test"] == "tests/sections.lean"
+    assert report["release"]["completed"] == 0

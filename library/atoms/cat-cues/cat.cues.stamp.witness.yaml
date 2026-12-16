@@ -1,0 +1,41 @@
+id: cat.cues.stamp.witness
+kind: witness
+cluster: cat-cues
+status: draft
+body: Consider the two singleton inclusions into the stage. They keep each input. A factor from
+  the East list to the West list preserving its lamp would place East in {West}. Both rows are
+  forced to be constant yes. Both squares commute. A singleton picking East matches ★ but cannot
+  lift through the West inclusion. So no row gives the required first pullback.
+source:
+  path: library/sources/S.p224-227.classifier.json
+  part: stamp.witness
+references:
+- arche.cues.printer.answer
+requires:
+- atom: cat.cues.desk
+  capability: apply
+  reason: Distinguish East and West.
+- atom: cat.cues.equivalent
+  capability: apply
+  reason: Exclude the East-to-West factor.
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Test the compatible singleton request and exclude every lift.
+steps:
+- id: separate
+  output: East cannot be preserved by a map into {West}.
+- id: force
+  output: Every row is constant and each square commutes.
+  after:
+  - separate
+- id: fail
+  output: The East request has no lift for the West list.
+  after:
+  - force
+lean:
+  declaration: Arche.Cues.collapse
+  path: lean/Arche/Lessons/Category/Cues.lean
+  scope: Two genuine inclusions, inequivalence, forced identical rows, commuting squares, explicit
+    missing lift and failure of classification.
+object: cat.cues.desk
+refutes: cat.cues.stamp

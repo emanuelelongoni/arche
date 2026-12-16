@@ -1,0 +1,23 @@
+id: cat.cues.square
+kind: statement
+cluster: cat-cues
+status: draft
+body: Let s ∶ S → X and j ∶ B → Y be injections and f ∶ X → Y a function. There exists q ∶ S →
+  B giving a pullback of j along f with left leg s exactly when each x belongs to the image of
+  s if and only if f(x) belongs to the image of j.
+source:
+  path: library/sources/S.p224-227.classifier.json
+  part: square
+references:
+- arche.cues.square.answer
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: Fix all four corners and the unique lifting property.
+- atom: cat.cancel.functions
+  capability: read
+  reason: Require injectivity on both verticals and compare images.
+relations:
+- relation: illuminates
+  target: cat.pullback.book
+  reason: In a matching pair the second entry here is forced by j.

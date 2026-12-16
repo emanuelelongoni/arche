@@ -143,6 +143,13 @@ or the matching rows in another tab and close it to resume your notes.
 The page works offline without scripts. Notes last until reload. The
 [proof guide](../evidence/ferry.md) includes the solutions.
 
+[Did the light change?](cues.html) starts with two lighting desks.
+Try the [stamp test](cues.html#test), start directly with
+[the square](cues.html#square) or recover [the programme](cues.html#programme).
+The ferry, quotient and survey detours open in other tabs. Close them to
+resume your notes, which last until reload. The
+[proof guide](../evidence/cues.md) includes the solutions.
+
 In [What goes on the card?](evaluation.html), give a lamp its instructions
 before the beat arrives. Try the identity family or begin with the
 rehearsal. Check a silent performance, test a code for infinitely many

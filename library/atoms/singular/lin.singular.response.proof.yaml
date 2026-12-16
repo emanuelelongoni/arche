@@ -1,0 +1,43 @@
+id: lin.singular.response.proof
+kind: proof
+cluster: singular
+status: draft
+body: Take 3 out of the first row and −4 out of the second, leaving the same reading 3x + 4y. Each
+  arrow before normalisation has squared length 25. Dividing by 5 at each end puts a factor 25 into
+  the gain.
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: response.proof
+references:
+- arche.singular.gain
+requires:
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: apply
+  reason: Expand both rows and compare squared lengths of real pairs and triples.
+proves: lin.singular.response
+steps:
+- id: split
+  output: Factor both rows together.
+- id: units
+  output: Check both normalised arrows.
+  after:
+  - split
+- id: reading
+  output: Extract one factor of five in the reading.
+  after:
+  - units
+- id: amplify
+  output: Pay both factors back in the output.
+  after:
+  - reading
+- id: signal
+  output: Retain both readings and both unit equations.
+  after:
+  - amplify
+lean:
+  path: lean/Arche/Lessons/Linear/Singular.lean
+  declaration: Arche.Singular.signal
+  scope: Both unit tests, the unscaled reading and the normalised action on every real input.

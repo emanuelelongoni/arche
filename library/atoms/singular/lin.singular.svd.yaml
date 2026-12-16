@@ -1,0 +1,22 @@
+id: lin.singular.svd
+kind: definition
+cluster: singular
+status: draft
+body: For a real 2 by 3 matrix A take input and output orthonormal basis arrays P and Q. An ordered
+  SVD has A = Q D Pᵀ with D of rows (s,0,0), (0,d,0), s ≥ d ≥ 0. Call s,d the singular values and
+  the columns of P,Q the right and left singular vectors respectively.
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: svd
+references:
+- L.p417-420.svd
+requires:
+- atom: lin.singular.frame
+  capability: read
+  reason: Keep the two orthonormal coordinate systems separate.
+- atom: lin.pivot.product
+  capability: read
+  reason: Check shapes and the order of multiplication.
+- atom: lin.maps.coordinates
+  capability: read
+  reason: Use coordinates of a fixed input in the chosen basis.

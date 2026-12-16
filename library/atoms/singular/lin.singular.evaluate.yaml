@@ -1,0 +1,24 @@
+id: lin.singular.evaluate
+kind: definition
+cluster: singular
+status: draft
+body: Use standard tensor evaluation as given. For a real space V, a covector f in V* and a vector
+  b in W, the rule for f ⊗ b in V* ⊗ W sends X to f(X)b.
+source:
+  path: library/sources/L.p425-428.tensor.json
+  part: evaluate
+references:
+- arche.singular.tensor
+requires:
+- atom: lin.maps.functional
+  capability: read
+  reason: A covector has scalar output over the same field.
+- atom: cat.bidual.dual
+  capability: read
+  reason: Locate the reading in the dual of the input space.
+- atom: lin.singular.simple
+  capability: read
+  reason: Keep the two factors in order and distinguish a simple tensor from a sum.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The reading is the scalar that acts on the output vector.

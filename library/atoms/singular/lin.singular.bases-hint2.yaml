@@ -1,0 +1,27 @@
+id: lin.singular.bases-hint2
+kind: explanation
+cluster: singular
+status: draft
+body: For unknown orthonormal bases B and C, expand CᵀAB. Try separating i and j, comparing the
+  products on the two diagonals of the first square and testing the first row of A.
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: bases-hint2
+references:
+- arche.singular.bases
+requires:
+- atom: x.lin.singular.bases
+  capability: read
+  reason: Keep the full question and its original constraints in view.
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.svd
+  capability: read
+  reason: Read the ordered nonnegative diagonal and distinguish left from right columns.
+- atom: lin.singular.frame
+  capability: apply
+  reason: Use the orthonormal basis test, including the inverse identities for transposes.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Multiply compatible rectangular arrays row by column.

@@ -663,6 +663,16 @@ open to retain your writing through a detour to sets. It works offline
 with or without scripts. The [proof guide](../evidence/baire.md)
 contains solutions and the exact source location.
 
+## Can one meter carry the signal? · M036
+
+Try [the cable](singular.html#meter). Follow the first hint to
+the rail problem, then close that tab to recover the same notes.
+Start at [the two drawings](singular.html#bases) to compare ordered
+singular value decompositions, or at [the integer dial](singular.html#grid)
+to test what survives on a grid. Each question includes its own inputs.
+Keep the tab open. Reloading clears unsaved work. The
+[proof guide](../evidence/singular.md) contains answers.
+
 ## Keep an attempt open while checking a proof
 
 Keep the lesson tab open. An evidence link can download a file or open

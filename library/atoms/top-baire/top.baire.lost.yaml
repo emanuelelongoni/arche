@@ -1,0 +1,17 @@
+id: top.baire.lost
+kind: refuted-claim
+cluster: top-baire
+status: draft
+body: In every metric space the intersection of any sequence of dense opens is dense.
+source:
+  path: library/sources/B.x3.10.json
+  part: lost
+references:
+- arche.baire.failure
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: Read the ambient metric.
+- atom: top.base.dense
+  capability: read
+  reason: Interpret both density tests.

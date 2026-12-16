@@ -1,0 +1,20 @@
+id: top.baire.closed
+kind: statement
+cluster: top-baire
+status: draft
+body: A closed ball, given by d(y,x) ≤ r, is closed.
+source:
+  path: library/sources/B.x3.10.json
+  part: closed
+references:
+- arche.baire.method
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: Distinguish the weak distance bound from an open ball.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness by open complement.
+annotations:
+  quoted:
+  - Use Metric.isClosed_closedBall.

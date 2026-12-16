@@ -1,0 +1,25 @@
+id: fld.cube.all
+kind: statement
+cluster: cube-routes
+status: draft
+body: The splitting field E has degree six, |G| = 6 and the action bijects G with S₃, with each
+  σ acting on all three specified roots by its assigned permutation.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: all
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Count over ℚ.
+references:
+- F.cube.test
+- arche.cube.moves.answer

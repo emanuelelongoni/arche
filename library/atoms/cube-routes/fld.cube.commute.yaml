@@ -1,0 +1,36 @@
+id: fld.cube.commute
+kind: refuted-claim
+cluster: cube-routes
+status: draft
+body: In this splitting field the two cyclic factors would force the whole group to be abelian.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: commute
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.fix
+  capability: read
+  reason: Interpret H as the pointwise fixer of M.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Use the abelian series criterion.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Form the successive factors.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Read commutativity of every pair.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Read cyclicity as generation by one element for each factor.
+references:
+- F.cube.warning
+- arche.cube.chain.answer

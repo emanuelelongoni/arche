@@ -1,0 +1,45 @@
+id: fld.cube.action.proof
+kind: proof
+cluster: cube-routes
+status: draft
+body: Follow the equation, then two images. Applying σ to each cube gives 2 again. The roots are
+  distinct and σ is injective, so these labels permute. The identity keeps the labels. Two successive
+  applications give p(q(i)) for στ.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: action.proof
+proves: fld.cube.action
+steps:
+- id: close
+  output: Preserve the cubic.
+  after: []
+- id: permute
+  output: Use injectivity on the finite labels.
+  after:
+  - close
+- id: compose
+  output: Follow a pair of images.
+  after:
+  - permute
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.roots
+  capability: apply
+  reason: Use both exhaustion and distinctness.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Compose rightmost first.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.compose
+  scope: Action homomorphism applied to each actual root for every ordered pair of automorphisms.
+references:
+- arche.cube.moves.answer

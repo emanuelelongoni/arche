@@ -1,0 +1,18 @@
+id: top.baire.rational-hint1
+kind: explanation
+cluster: top-baire
+status: draft
+body: Test one nonempty open in ℚ. What if your chosen point is the forbidden one? Can you take
+  a small step right?
+source:
+  path: library/sources/B.x3.10.json
+  part: rational-hint1
+references:
+- arche.baire.line
+requires:
+- atom: top.baire.rationals
+  capability: apply
+  reason: Use the interval test relative to ℚ.
+- atom: top.base.dense
+  capability: read
+  reason: Read the job for one open.

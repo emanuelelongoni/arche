@@ -1,0 +1,23 @@
+id: fld.cube.recover
+kind: statement
+cluster: cube-routes
+status: draft
+body: The splitting field E equals ℚ(a, ζ).
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: recover
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.closure
+  capability: read
+  reason: Read E by its generators.
+references:
+- F.cube.binomial
+- F.cube.tower
+- F.cube.test
+- arche.cube.missing.answer

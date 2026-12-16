@@ -1,0 +1,37 @@
+id: fld.cube.home.proof
+kind: proof
+cluster: cube-routes
+status: draft
+body: Trap the image in the reals. A field map preserves the equation a³ = 2. In K every element
+  is real, so the image must be a by uniqueness. Agreement on a gives equality on K.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: home.proof
+proves: fld.cube.home
+steps:
+- id: trap
+  output: Find the real image.
+  after: []
+- id: extend
+  output: Use generation of K.
+  after:
+  - trap
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.choices.real-facts
+  capability: apply
+  reason: Use real cubing injectivity and the defining equation.
+- atom: fld.cube.agreement
+  capability: apply
+  reason: Determine a field map from its generator.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.onlyIdentity
+  scope: Equality to the identity on the actual subfield K of ℂ.
+references:
+- arche.cube.moves.answer

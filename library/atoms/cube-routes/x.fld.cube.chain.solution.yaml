@@ -1,0 +1,64 @@
+id: x.fld.cube.chain.solution
+kind: solution
+cluster: cube-routes
+status: draft
+body: The ends give G and {1}. At M, preserving ζ means shifting labels. Recovery and index give
+  H normal of order three. The quotient has order two. The cyclic factors imply solvability. The
+  turn and the swap disagree in the two orders on x₀.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: chain.solution
+solves: x.fld.cube.chain
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.fix
+  capability: read
+  reason: Interpret H as the pointwise fixer of M.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Use the abelian series criterion.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Form the successive factors.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Interpret the last test.
+- atom: fld.cube.translations
+  capability: apply
+  reason: Identify the shifts.
+- atom: fld.cube.middle
+  capability: apply
+  reason: Recover the field, subgroup order and index.
+- atom: fld.cube.series
+  capability: apply
+  reason: Establish cyclic factors and solvability.
+- atom: fld.cube.commute.witness
+  capability: apply
+  reason: Test noncommutation.
+- atom: fld.cube.all
+  capability: apply
+  reason: Ensure the shifts occur.
+- atom: fld.cube.recover
+  capability: apply
+  reason: Read E as the second radical step.
+- atom: fld.cube.radical
+  capability: read
+  reason: Interpret the tower.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Read cyclicity as generation by one element for each factor.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.seriesTrip
+  scope: Both endpoint fixers, all shifts, fixed field, orders, normality, cyclic factors, solvability
+    and a pair failing to commute.
+references:
+- arche.cube.chain.answer

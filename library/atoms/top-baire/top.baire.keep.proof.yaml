@@ -1,0 +1,45 @@
+id: top.baire.keep.proof
+kind: proof
+cluster: top-baire
+status: draft
+body: Pass one promise at a time to the limit. For fixed n a whole tail lies in Bₙ and thus in
+  its closure, which is closed. The limit belongs to that closure. The initial inclusion puts
+  it in W and G₀. Each successor inclusion puts it in the next G.
+source:
+  path: library/sources/B.x3.10.json
+  part: keep.proof
+references:
+- arche.baire.method
+requires:
+- atom: top.baire.tail.proof
+  capability: apply
+  reason: At fix use all centres with i ≥ n.
+- atom: top.family.compact
+  capability: apply
+  reason: At close take a closed superset containing the ball.
+- atom: top.baire.closed-limit
+  capability: apply
+  reason: At close retain a limit of a sequence eventually in this closed set.
+- atom: top.baire.sequences
+  capability: read
+  reason: Read convergence of the centres to the proposed p.
+- atom: top.baire.plan
+  capability: apply
+  reason: At read recover W from the initial inclusion and each Gₙ separately.
+proves: top.baire.keep
+steps:
+- id: fix
+  output: Select an arbitrary n and keep the whole tail.
+- id: close
+  output: Put p in cl Bₙ.
+  after:
+  - fix
+- id: read
+  output: Read W and all Gₙ off the containments.
+  after:
+  - close
+lean:
+  path: lean/Arche/Lessons/Baire.lean
+  declaration: Arche.Baire.keep
+  scope: Assumes only that this sequence converges. Gives all closure memberships and the full
+    intersection.

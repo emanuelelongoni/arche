@@ -1,0 +1,30 @@
+id: fld.cube.middle
+kind: statement
+cluster: cube-routes
+status: draft
+body: The fixed field of H is M. Its subgroup H has index two, order three and is normal in G.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: middle
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.fix
+  capability: read
+  reason: Interpret H as the pointwise fixer of M.
+- atom: grp.cosets.index
+  capability: read
+  reason: Read the number of cosets.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Interpret the normality conclusion.
+references:
+- F.cube.series
+- arche.cube.chain.answer

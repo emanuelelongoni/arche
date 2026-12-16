@@ -1,0 +1,26 @@
+id: fld.cube.exchange-hint1
+kind: explanation
+cluster: cube-routes
+status: draft
+body: Can you use the permutation test in reverse?
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: exchange-hint1
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.fix
+  capability: read
+  reason: Interpret H as the pointwise fixer of M.
+- atom: fld.cube.all
+  capability: apply
+  reason: Use surjectivity to supply existence.
+references:
+- arche.cube.exchange

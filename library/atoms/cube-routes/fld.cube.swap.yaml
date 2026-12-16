@@ -1,0 +1,24 @@
+id: fld.cube.swap
+kind: statement
+cluster: cube-routes
+status: draft
+body: Exactly one σ in G exchanges x₀ with x₁ fixing x₂. It sends ζ to ζ², lies outside H and squares
+  to the identity.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: swap
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.fix
+  capability: read
+  reason: Interpret H as the pointwise fixer of M.
+references:
+- arche.cube.exchange.answer

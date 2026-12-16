@@ -1,0 +1,42 @@
+id: top.baire.puncture.proof
+kind: proof
+cluster: top-baire
+status: draft
+body: Move only if forced. The singleton is closed, so its complement is open. Pick x in a nonempty
+  open U. Keep x if it differs from the deleted point. Otherwise take an interval (a,b) about
+  x inside U and a point strictly between x and b.
+source:
+  path: library/sources/B.x3.10.json
+  part: puncture.proof
+references:
+- arche.baire.failure
+requires:
+- atom: top.baire.order
+  capability: apply
+  reason: At open use T₁. At move fit an interval and find an intermediate point.
+- atom: top.sep.singletons
+  capability: apply
+  reason: At open the singleton is closed.
+- atom: top.sep.closed-set
+  capability: apply
+  reason: At open take its open complement.
+- atom: top.base.dense
+  capability: apply
+  reason: At test use an arbitrary nonempty open.
+proves: top.baire.puncture
+steps:
+- id: open
+  output: Complement a closed singleton.
+- id: test
+  output: Keep a point of the open if it survives.
+  after:
+  - open
+- id: move
+  output: If necessary, choose strictly between that point and an upper endpoint.
+  after:
+  - test
+lean:
+  path: lean/Arche/Lessons/Baire.lean
+  declaration: Arche.Baire.puncture
+  scope: Uses isOpen_compl_singleton, then constructs a survivor in every nonempty open. Applies
+    to ℚ and ℝ.

@@ -100,6 +100,7 @@ import Arche.Lessons.SwapField
 import Arche.Lessons.Involution
 import Arche.Lessons.TowerBasis
 import Arche.Lessons.RootChoices
+import Arche.Lessons.CubeRoutes
 import Arche.Lessons.Fixing
 import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.LeftIdentity
@@ -114,6 +115,7 @@ import Arche.Lessons.Attachment
 import Arche.Lessons.Loops
 import Arche.Lessons.Family
 import Arche.Lessons.CountableBase
+import Arche.Lessons.Baire
 import Arche.Lessons.FilterNet
 import Arche.Lessons.Separation
 import Arche.Lessons.Sierpinski

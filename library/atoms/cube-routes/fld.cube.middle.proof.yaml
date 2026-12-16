@@ -1,0 +1,75 @@
+id: fld.cube.middle.proof
+kind: proof
+cluster: cube-routes
+status: draft
+body: Use finite Galois recovery. The degree of M gives the index two. Lagrange gives the order
+  6/2 = 3. Index two implies normality.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: middle.proof
+proves: fld.cube.middle
+steps:
+- id: recover
+  output: Use finite Galois correspondence.
+  after: []
+- id: index
+  output: Read degree two.
+  after:
+  - recover
+- id: order
+  output: Divide six by two.
+  after:
+  - index
+- id: normal
+  output: Apply index two normality.
+  after:
+  - order
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.fix
+  capability: read
+  reason: Interpret H as the pointwise fixer of M.
+- atom: grp.cosets.index
+  capability: read
+  reason: Read the number of cosets.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Interpret the normality conclusion.
+- atom: fld.fixing.recovery
+  capability: apply
+  reason: Take the fixed field of the fixer.
+- atom: fld.fixing.degree-index
+  capability: apply
+  reason: Read off the index from the intermediate degree.
+- atom: fld.cube.galois
+  capability: apply
+  reason: Supply finite Galois hypotheses with separability from the cubic.
+- atom: fld.choices.cube-test
+  capability: apply
+  reason: Use separability.
+- atom: fld.cube.degrees
+  capability: apply
+  reason: Read the degree of M.
+- atom: fld.cube.all
+  capability: apply
+  reason: Use order six.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Recover the subgroup order.
+- atom: grp.cosets.normality-at-index-two
+  capability: apply
+  reason: Infer normality.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.middle
+  scope: Recovery, exact index and cardinality, and normality.
+references:
+- arche.cube.chain.answer

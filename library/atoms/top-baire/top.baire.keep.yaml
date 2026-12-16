@@ -1,0 +1,21 @@
+id: top.baire.keep
+kind: statement
+cluster: top-baire
+status: draft
+body: In a plan for W and G, any limit p in X of the centres belongs to every cl Bₙ, to W and
+  to all Gₙ.
+source:
+  path: library/sources/B.x3.10.json
+  part: keep
+references:
+- arche.baire.method
+requires:
+- atom: top.baire.plan
+  capability: read
+  reason: Read the first and later promises.
+- atom: top.baire.sequences
+  capability: read
+  reason: Read convergence in X.
+- atom: top.family.compact
+  capability: read
+  reason: Interpret cl Bₙ.

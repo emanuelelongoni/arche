@@ -292,6 +292,13 @@ basis. Then join two families and construct a functional. The
 [evidence guide](../evidence/basis-extension.md) marks the exact result
 available for a trace calculation.
 
+[Can you send a root round a corner?](cube-routes.html) starts with
+the real cube root of two. Enter at [the missing number](cube-routes.html#missing),
+[the permutation test](cube-routes.html#moves), [a subgroup series](cube-routes.html#series)
+or [a swap](cube-routes.html#exchange). These work offline with or without scripts.
+Close each detour or evidence tab to resume the same notes.
+The [proof guide](../evidence/cube-routes.md) includes answers.
+
 [Who left the product alone?](fixing.html) pairs each field with
 its fixing group. Start with [inclusion](fixing.html#order),
 [exercise 5.3](fixing.html#one) or [a new base](fixing.html#base).
@@ -576,6 +583,15 @@ dial and return to your original explanation. Notes last until reload.
 Without scripts, native disclosures work but Find can open answers.
 The [proof guide](../evidence/functions.md) includes spoilers.
 
+## One mark that lasts · M069
+
+Start with [Bradley, Bryson and Terilla, Exercise 3.10](baire.html#book)
+on the Baire category theorem. Try [a rational mark](baire.html#rational)
+or [a strip on the real line](baire.html#strip) directly. Keep the lesson
+open to retain your writing through a detour to sets. It works offline
+with or without scripts. The [proof guide](../evidence/baire.md)
+contains solutions and the exact source location.
+
 ## Keep an attempt open while checking a proof
 
 Keep the lesson tab open. An evidence link can download a file or open
@@ -656,6 +672,7 @@ lake env lean ../tests/countable_base.lean
 lake env lean ../tests/filter_net.lean
 lake env lean ../tests/separation.lean
 lake env lean ../tests/tube.lean
+lake env lean ../tests/baire.lean
 lake env lean ../tests/witt.lean
 lake env lean ../tests/witt_conventions.lean
 ```

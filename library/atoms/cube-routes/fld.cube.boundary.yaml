@@ -1,0 +1,42 @@
+id: fld.cube.boundary
+kind: explanation
+cluster: cube-routes
+status: draft
+body: Roman 7.24 concerns arbitrary finite Galois extensions in characteristic zero. To go from
+  containment to a solvable group one still needs normal closure, appropriate roots of unity and
+  passage to the quotient. In reverse one needs cyclic refinement and radical realisation after
+  enlargement. Neither direction is proved here.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: boundary
+requires:
+- atom: fld.cube.containment
+  capability: read
+  reason: State the field condition.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Read the group condition.
+- atom: fld.choices.normal
+  capability: read
+  reason: Distinguish normality from radical generation.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Understand separability in the Galois hypothesis.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Read cyclicity as generation by one element for each factor.
+- atom: grp.series.refinement
+  capability: read
+  reason: Interpret refinement as inserting subgroups between existing terms.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Interpret passage to a quotient and the factors in a refined series.
+- atom: fld.cube.closure
+  capability: read
+  reason: Distinguish normal closure from the given extension.
+- atom: fld.cube.unity
+  capability: read
+  reason: Recognise primitive roots of unity in the proposed base enlargement.
+references:
+- F.cube.goal
+- arche.cube.chain.answer

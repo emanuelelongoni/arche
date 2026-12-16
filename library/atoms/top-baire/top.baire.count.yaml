@@ -1,0 +1,25 @@
+id: top.baire.count
+kind: statement
+cluster: top-baire
+status: draft
+body: A nonempty at most countable index set I admits a surjection ℕ → I. Every index
+  occurs on this list, possibly more than once. An intersection over no indices is the
+  ambient space.
+source:
+  path: library/sources/B.x3.10.json
+  part: count
+references:
+- arche.baire.method
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Read a list as a function.
+- atom: cat.cancel.functions
+  capability: read
+  reason: Read surjectivity as reaching each index at least once, even when entries repeat.
+- atom: top.base.dense
+  capability: read
+  reason: Read at most countable including finite and empty.
+annotations:
+  quoted:
+  - Use exists_surjective_nat and Set.iInter_of_empty.

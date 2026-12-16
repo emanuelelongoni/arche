@@ -1,0 +1,69 @@
+id: fld.cube.swap.proof
+kind: proof
+cluster: cube-routes
+status: draft
+body: Lift the prescribed permutation by bijectivity. The ratio x₁/x₀ goes to x₀/x₁ = ζ² since ζ³
+  = 1. Distinct powers show failure to fix M. Squaring fixes each root, so faithfulness gives identity.
+  Any rival has the same three images.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: swap.proof
+proves: fld.cube.swap
+steps:
+- id: lift
+  output: Take the swap.
+  after: []
+- id: invert
+  output: Identify the image and exclude membership.
+  after:
+  - lift
+- id: repeat
+  output: Check the square.
+  after:
+  - invert
+- id: unique
+  output: Compare each label.
+  after:
+  - repeat
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.fix
+  capability: read
+  reason: Interpret H as the pointwise fixer of M.
+- atom: fld.cube.all
+  capability: apply
+  reason: Obtain a unique lift.
+- atom: fld.cube.roots
+  capability: apply
+  reason: Use distinct powers and nonzero x₀.
+- atom: fld.cube.action
+  capability: apply
+  reason: Compose the swap twice.
+- atom: fld.cube.faithful
+  capability: apply
+  reason: Detect identity on the generators.
+- atom: fld.fixing.generator
+  capability: apply
+  reason: Test membership by ζ alone.
+- atom: ring.witt.field
+  capability: apply
+  reason: Compute the inverse ratio.
+- atom: fld.cube.agreement
+  capability: apply
+  reason: Agreement on the generating roots tests the square and rules out any rival with the same
+    three images.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.practice
+  scope: The swap exists, is unique from the three images alone, sends ζ to ζ², lies outside H and
+    squares to identity.
+references:
+- arche.cube.exchange.answer

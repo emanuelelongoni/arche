@@ -1,0 +1,52 @@
+id: fld.cube.least.proof
+kind: proof
+cluster: cube-routes
+status: draft
+body: Force the other roots. The minimal polynomial of a over ℚ stays X³ − 2 on including the real
+  numbers in ℂ. A normal intermediate field containing K splits it, so contains every root and hence
+  E. The splitting field itself is normal.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: least.proof
+proves: fld.cube.least
+steps:
+- id: force
+  output: Apply normality to the minimal polynomial.
+  after: []
+- id: bound
+  output: Use generation by the roots.
+  after:
+  - force
+- id: close
+  output: Check E itself.
+  after:
+  - bound
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.closure
+  capability: read
+  reason: Interpret minimality among normal subfields of ℂ containing K.
+- atom: fld.choices.cube-test
+  capability: apply
+  reason: Transport the known minimal polynomial along the real inclusion.
+- atom: fld.choices.normal
+  capability: apply
+  reason: Force splitting in the proposed extension.
+- atom: fld.cube.roots
+  capability: apply
+  reason: Place a in E.
+- atom: fld.cube.galois
+  capability: apply
+  reason: Use normality of a splitting field.
+- atom: fld.cube.complex
+  capability: apply
+  reason: Work with all split roots inside ℂ.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.firstTrip
+  scope: Both normality of E and its universal lower bound inside ℂ, plus the first radical step
+    and its failure of normality.
+references:
+- arche.cube.missing.answer

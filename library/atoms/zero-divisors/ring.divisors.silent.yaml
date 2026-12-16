@@ -1,0 +1,17 @@
+id: ring.divisors.silent
+kind: refuted-claim
+cluster: zero-divisors
+status: draft
+body: In every ring, if a fails Roman’s left zero divisor test, then Lₐ is injective.
+source:
+  path: library/sources/R.p021-024.divisors.json
+  part: silent
+references:
+- arche.divisors.change
+requires:
+- atom: ring.divisors.roman
+  capability: read
+  reason: Read the premise with the candidate restriction.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Interpret cancellation as equality of inputs with equal outputs.

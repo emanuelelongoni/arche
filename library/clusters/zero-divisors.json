@@ -1,0 +1,81 @@
+{
+  "id": "ring.divisors",
+  "scope": "Roman III and Aluffi III.1. Left cancellation, two zero cases and the order of multiplication in a matrix exercise.",
+  "blueprint": "library/evidence/zero-divisors.md",
+  "anchors": [
+    {
+      "id": "ring.divisors.absolute",
+      "gist": "An arbitrary function from integers to integers is injective whenever the only preimage of zero is zero."
+    },
+    {
+      "id": "ring.divisors.aluffi",
+      "gist": "For a fixed a ∈ R, A(a) means ∃ x ∈ R with x ≠ 0 and ax = 0. This is Aluffi’s left zero divisor. For the right version use xa = 0 instead."
+    },
+    {
+      "id": "ring.divisors.collapse",
+      "gist": "In a ring with identity, 1 = 0 iff every element equals zero."
+    },
+    {
+      "id": "ring.divisors.injective",
+      "gist": "A map f is injective if for every b and c in its domain, f(b) = f(c) implies b = c. A collision is a pair of different inputs with equal outputs."
+    },
+    {
+      "id": "ring.divisors.left",
+      "gist": "For every a, there is no nonzero x with ax = 0 iff multiplication x ↦ ax on R is injective."
+    },
+    {
+      "id": "ring.divisors.matrix",
+      "gist": "Use P = [1, 0] [0, 0] and N = [0, 0] [1, 0]. Compute PN and NP. Does N witness both sides for P? Check both sides in both books, supplying another witness if needed, and test injectivity on each side. Then prove Aluffi’s right cancellation criterion in an arbitrary ring."
+    },
+    {
+      "id": "ring.divisors.repair",
+      "gist": "For a ≠ 0, Roman’s D(a) agrees with A(a), so Lₐ is injective iff D(a) is false. When 1 ≠ 0, for every a injectivity means a ≠ 0 and ¬D(a). In every ring the exact criterion is ¬D(a) and (a ≠ 0 or 1 = 0)."
+    },
+    {
+      "id": "ring.divisors.reverse",
+      "gist": "For P = [1, 0] [0, 0] and N = [0, 0] [1, 0] in the integer matrix ring, the same N witnesses P on both sides."
+    },
+    {
+      "id": "ring.divisors.right",
+      "gist": "For every a, there is no nonzero x with xa = 0 iff multiplication x ↦ xa on R is injective."
+    },
+    {
+      "id": "ring.divisors.ring",
+      "gist": "Use an additive abelian group R with associative multiplication, both distributive laws and a two-sided identity 1. Allow 1 = 0. No commutativity of multiplication is assumed."
+    },
+    {
+      "id": "ring.divisors.roman",
+      "gist": "Roman calls a ∈ R a left zero divisor, D(a), when a ≠ 0 and ∃ x ∈ R with x ≠ 0 and ax = 0. On the right keep both inequalities and use xa = 0."
+    },
+    {
+      "id": "ring.divisors.rows",
+      "gist": "Use the ring of 2 × 2 integer matrices. Each bracket encloses one row, top first. Multiply a row by a column by adding the two corresponding products. A matrix equals zero exactly when all entries vanish."
+    },
+    {
+      "id": "ring.divisors.sentence",
+      "gist": "Write a cancellation sentence true for Aluffi that fails on a silent switch to Roman. Prove the biconditional. Test zero in a nonzero ring and the singleton. Repair the sentence for both."
+    },
+    {
+      "id": "ring.divisors.silent",
+      "gist": "In every ring, if a fails Roman’s left zero divisor test, then Lₐ is injective."
+    },
+    {
+      "id": "ring.divisors.single",
+      "gist": "If 1 = 0, every a equals zero, fails both left zero divisor tests and acts injectively by left multiplication."
+    },
+    {
+      "id": "ring.divisors.zero",
+      "gist": "For Aluffi, 0 is a left zero divisor exactly when 1 ≠ 0."
+    }
+  ],
+  "inventory": {
+    "witness": 3,
+    "refuted-claim": 3,
+    "definition": 5,
+    "proof": 6,
+    "statement": 6,
+    "explanation": 2,
+    "solution": 2,
+    "problem": 2
+  }
+}

@@ -41,6 +41,16 @@ example : P = !![(1 : ℤ), 0; 0, 0] ∧ N = !![(0 : ℤ), 0; 1, 0] ∧
 
 example (X : Mat) : X * P = 0 ↔ ∀ i, X i 0 = 0 := column X
 
+example : ((1 : R) = 0 ↔ ∀ x : R, x = 0) := collapse
+
+example : aluffiLeft (0 : R) ↔ (1 : R) ≠ 0 := aluffiZero
+
+example (a : R) (h : a ≠ 0) :
+    Function.Injective (fun x => a * x) ↔ ¬ (a ≠ 0 ∧ ∃ x : R, x ≠ 0 ∧ a * x = 0) :=
+  restrictedTest a h
+
+example (a : R) : romanRight a ↔ a ≠ 0 ∧ ∃ x : R, x ≠ 0 ∧ x * a = 0 := Iff.rfl
+
 open Lean in
 run_cmd do
   for (decl, steps) in [
@@ -49,6 +59,7 @@ run_cmd do
       (``nonzeroCase, [``collideLeft, ``zero_mul]),
       (``collapse, [``mul_one, ``mul_zero]),
       (``singletonCase, [``collapse]),
+      (``aluffiZero, [``nonzeroCase, ``singletonCase]),
       (``restrictedTest, [``leftTest, ``sameWitness]),
       (``nonzeroTest, [``restrictedTest, ``nonzeroCase]),
       (``romanTest, [``nonzeroTest, ``singletonCase]),

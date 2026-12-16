@@ -54,6 +54,10 @@ theorem singletonCase (h : (1 : R) = 0) (a : R) :
   exact ⟨alone a, noWitness, fun d => noWitness d.2,
     fun {b c} _ => (alone b).trans (alone c).symm⟩
 
+/-- Aluffi III.1.8, the observation at zero, restricted to the left predicate. -/
+theorem aluffiZero : aluffiLeft (0 : R) ↔ (1 : R) ≠ 0 :=
+  ⟨fun witness h => (singletonCase h 0).2.1 witness, fun h => (nonzeroCase h).1⟩
+
 theorem sameWitness (a : R) (ha : a ≠ 0) : romanLeft a ↔ aluffiLeft a :=
   ⟨fun d => d.2, fun w => ⟨ha, w⟩⟩
 

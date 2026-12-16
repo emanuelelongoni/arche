@@ -1,0 +1,57 @@
+id: ring.divisors.matrix.solution
+kind: solution
+cluster: zero-divisors
+status: draft
+body: N works only in PN. For XP each row [u, v] becomes [u, 0], so XP vanishes iff X has zero first
+  column. Use Q = [0, 0] [0, 1]. Its last entry is 1, but QP = 0. Thus both predicates on each side
+  hold for P. Left multiplication identifies N and 0, right multiplication Q and 0. In an arbitrary
+  ring use the right subtraction proof and the collision at zero.
+source:
+  path: library/sources/R.p021-024.divisors.json
+  part: matrix.solution
+references:
+- arche.divisors.products
+requires:
+- atom: ring.divisors.reverse.witness
+  capability: apply
+  reason: Distinguish PN and NP.
+- atom: ring.divisors.rows
+  capability: apply
+  reason: Find and check a different right witness.
+- atom: ring.divisors.aluffi
+  capability: read
+  reason: Check for a nonzero witness on the correct side.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Check the additional condition on the candidate.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Interpret cancellation as equality of inputs with equal outputs.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Compute P · 0 and 0 · P to check both collisions.
+- atom: ring.divisors.right.proof
+  capability: apply
+  reason: Prove the general right criterion after testing P.
+steps:
+- id: products
+  output: PN = 0 and NP ≠ 0.
+- id: column
+  output: XP reads only the first column of X.
+- id: new
+  output: Use the bottom right entry for a nonzero Q with QP = 0.
+  after:
+  - column
+- id: collisions
+  output: Both predicates hold on each side and neither map is injective.
+  after:
+  - products
+  - new
+- id: general
+  output: On the right use (b − c)a and compare xa to 0 · a.
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroDivisors.lean
+  declaration: Arche.ZeroDivisors.matrices
+  scope: Both products, newWitness via column and projectRow, both predicates on each side and both
+    failures of injectivity. rightTest covers the general conclusion.
+solves: ring.divisors.matrix

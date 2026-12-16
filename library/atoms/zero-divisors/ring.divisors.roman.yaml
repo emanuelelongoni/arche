@@ -1,0 +1,23 @@
+id: ring.divisors.roman
+kind: definition
+cluster: zero-divisors
+status: draft
+body: Roman calls a ∈ R a left zero divisor, D(a), when a ≠ 0 and ∃ x ∈ R with x ≠ 0 and ax = 0.
+  On the right keep both inequalities and use xa = 0.
+source:
+  path: library/sources/R.p021-024.divisors.json
+  part: roman
+references:
+- R.p021-024.divisors
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Read 0 as the additive identity of this same ring.
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroDivisors.lean
+  declaration: Arche.ZeroDivisors.romanLeft
+  scope: Unfold aluffiLeft to see the quantified factor. Similarly romanRight uses aluffiRight.
+relations:
+- target: ring.divisors.aluffi
+  relation: contrasts-with
+  reason: Roman also excludes zero from the candidates.

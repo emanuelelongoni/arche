@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is zero a zero divisor? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="practice-history.js"></script>
+<script defer src="zero-divisors.js"></script>
+<script defer src="orbit-attempt.js"></script>
+<script defer src="reader.js"></script>
+<style>
+  main { overflow-wrap: anywhere }
+  button, select { font: inherit; background:var(--paper); color:var(--green);
+    border:1px solid; border-radius:.4rem; padding:.45rem; max-width:100%; cursor:pointer }
+  .controls { display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0 }
+  #bookmark { margin:1rem 0; padding:1rem; background:#edf2eb; border-radius:.5rem }
+  #bookmark label, select { display:block }
+  select { width:100%; margin:.3rem 0 }
+  #comparison li { margin-bottom:.8rem }
+  .pair { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:space-evenly }
+  .pair math { margin:.6rem 0 }
+  summary { line-height:1.45 }
+  @media print { #bookmark, textarea { display:none } }
+</style>
+<header><strong>Archē</strong> Ring theory · Draft</header>
+<main data-question="divisors.sentence" data-detour="addition" data-detour-label="addition detour">
+<div class="meta">Roman III, Chapter 1 · Aluffi III.1</div>
+<h1>Is zero a zero divisor?</h1>
+<div id="setting">
+<p class="lead" data-public>You’re checking a proof. Two products agree. Someone has crossed
+out their common left factor a and pencilled in “a isn’t a left zero divisor”.
+Would you let that line stand? You can ask which book lies open on the desk.</p>
+<p data-public>Roman usually requires a two-sided identity 1 and flags exceptions.
+Aluffi requires it throughout. Both allow 1 = 0. We’ll keep the identity.
+Use an associative ring R with ordinary addition and subtraction in its additive
+abelian group. Multiplication distributes on both sides and needn’t commute.</p>
+<fieldset>
+<legend>Start with</legend>
+<label><input name="depth" type="radio" value="learn" checked> How to read the test</label>
+<label><input name="depth" type="radio" value="known"> I know injectivity</label>
+</fieldset>
+<p class="guided" data-public>Feed x into the map Lₐ from R to R and out comes ax.
+If equal outputs always came from equal inputs, the map is <em>injective</em>.
+Here that says you may cancel a on the left. A single collision, two different
+inputs with the same output, would stop you.</p>
+<p class="short" data-public>Write Lₐ(x) = ax on R. Left cancellation by a means injectivity of Lₐ.</p>
+<p data-public>Here are the two tests for calling a a <em>left zero divisor</em>.
+In each, x ranges over R and sits on the right.</p>
+<p data-public><strong>Aluffi</strong> · A(a) means ∃ x ≠ 0 with ax = 0.<br>
+<strong>Roman</strong> · D(a) means a ≠ 0 and ∃ x ≠ 0 with ax = 0.</p>
+<p class="note guided" data-public>The symbol ∃ asks you to find at least one such x.
+Call it your witness. Keep the candidate a fixed while you look.</p>
+</div>
+<noscript><p class="note">Both tasks appear below. With scripts off, keep your own notes.
+Browser Find may open a solution.</p></noscript>
+<section id="sentence">
+<h2 id="question" tabindex="-1">Would you keep the line?</h2>
+<p data-public>Write a sentence about cancelling a that is true for Aluffi and
+fails if the reader silently switches to Roman. Prove the version with “if
+and only if”. Test zero in a nonzero ring and in the one-element ring.
+Then repair the sentence for Roman, including both cases.</p>
+<p class="note" data-public>You can use the ring laws, including a · 0 = 0 = 0 · a,
+distributivity over subtraction and b − c = 0 iff b = c.</p>
+<label for="attempt">Your attempt</label>
+<textarea id="attempt" rows="4" autocomplete="off"></textarea>
+<p class="note">Ungraded. Save only on a private browser profile. With storage denied or scripts disabled,
+keep the page open. Check the save message before leaving.</p>
+<div class="bookmark" id="bookmark" hidden>
+  <div class="choices">
+    <div>
+      <label for="report">Self-report (optional)</label>
+      <select id="report">
+        <option value="">No report</option>
+        <option value="unsure">Still unsure</option>
+        <option value="help">Finished with help</option>
+        <option value="alone">Finished on my own</option>
+      </select>
+    </div>
+  </div>
+  <details id="reflection">
+    <summary>More about this attempt</summary>
+    <div class="choices">
+      <div>
+        <label for="progress">Progress</label>
+        <select id="progress">
+          <option value="">Progress unreported</option>
+          <option value="started">Started</option>
+          <option value="first">First part only</option>
+          <option value="second">Second part only</option>
+          <option value="both">Both parts complete</option>
+        </select>
+      </div>
+      <div>
+        <label for="outcome">My answer check</label>
+        <select id="outcome">
+          <option value="">Unchecked</option>
+          <option value="correct">Looks correct</option>
+          <option value="error">I found an error</option>
+          <option value="unknown">Unsure</option>
+        </select>
+      </div>
+      <div>
+        <label for="tools">Tools used outside this page</label>
+        <select id="tools">
+          <option value="">Tools unreported</option>
+          <option value="allowed">Allowed tools only</option>
+          <option value="other">Other help too</option>
+        </select>
+      </div>
+    </div>
+  </details>
+  <p class="note" id="help-seen"></p>
+  <p class="note">Each save keeps a revision with your words, choices and help opened.
+    Anyone using this browser profile can resume it. Save again after edits.
+    With a blank attempt you can save just your visit and any help you opened.</p>
+  <div id="history" hidden>
+    <label for="revision">Revision to resume</label>
+    <select id="revision"></select>
+  </div>
+  <div class="controls">
+    <button class="save" id="save">Save attempt</button>
+    <button id="exposure">Save exposure</button>
+    <button id="resume">Resume saved attempt</button>
+    <button id="discard">Discard all attempts for this occurrence</button>
+  </div>
+  <p class="note" role="status" id="notice"></p>
+  <button id="compare" aria-expanded="false" aria-controls="comparison">Compare saved encounters</button>
+  <div id="comparison" role="region" aria-label="Private history" class="note" hidden></div>
+</div>
+<a href="#addition">Visit addition for a warning about testing one output</a>
+<details id="first"><summary>First hint</summary>
+<p>Imagine you’ve found a witness. Which other input is guaranteed to give
+the same output? In the reverse direction you start with two inputs.</p>
+</details>
+<details id="second"><summary>Second hint</summary>
+<p>What could you form from b and c to turn ab = ac into a single
+product equal to zero? Then try a = 0. Can you always find a nonzero input?</p>
+</details>
+<details id="solution" class="solution"><summary>Show solution</summary><div>
+<h3>One possible sentence</h3>
+<p>“Left cancellation by a works exactly when a isn’t a left zero divisor.”
+In Aluffi’s language this says that Lₐ is injective exactly when A(a) is false.
+Let’s check both directions before changing books.</p>
+<p><strong>Bring a collision to zero.</strong> Suppose A(a) is false.
+Take any b and c with ab = ac. Subtract the outputs and keep a on the left.
+By distributivity, a(b − c) = ab − ac = 0. If b − c were nonzero,
+we’d have our forbidden witness. So b − c = 0, and b = c.</p>
+<p><strong>Run the test backwards.</strong> A witness x would give
+ax = 0 = a · 0 with x ≠ 0. Injectivity forbids those two inputs.
+That proves the sentence.</p>
+<h3>Put zero on trial</h3>
+<p><strong>When 1 ≠ 0</strong>, try 1. We get 0 · 1 = 0 = 0 · 0
+with the inputs distinct. Aluffi accepts 0 as a left zero divisor.
+Roman rejects it immediately because the candidate is zero.
+Under Roman’s test the pencilled reason holds and the cancellation fails.</p>
+<p><strong>When 1 = 0</strong>, every x satisfies x = x · 1 = x · 0 = 0.
+Conversely a singleton has 1 = 0. There’s no nonzero witness here.
+Neither author counts zero. Even the constant map L₀ is injective because
+any two inputs are equal.</p>
+<h3>Repair your sentence</h3>
+<p>For a ≠ 0, D(a) and A(a) ask for exactly the same witness.
+So one repair is to begin “For every nonzero a …”.
+In a nonzero ring we can even keep every candidate by saying</p>
+<p><strong>Lₐ is injective iff a ≠ 0 and D(a) is false.</strong></p>
+<p>Indeed zero fails both sides, and for every other a we have the two
+directions already proved. In the singleton, that repair would reject its
+only input. To cover every ring, write instead</p>
+<p><strong>Lₐ is injective iff D(a) is false and either a ≠ 0 or 1 = 0.</strong></p>
+<p>In the singleton both sides now hold. Otherwise we’ve recovered the previous test.
+Look back at the pencilled line. Which extra fact would you ask the writer for?</p>
+</div></details>
+<details id="guide" class="evidence"><summary>Proofs and sources</summary><div>
+<p>Open in another tab and close it to return.
+<a href="../sources/R.p021-024.divisors.json" target="_blank" rel="noopener">Roman III, printed p. 11</a>
+and <a href="../sources/A.p142-145.divisors.json" target="_blank" rel="noopener">Aluffi III.1.8–9, p. 122</a>
+give the two tests. Compare the
+<a href="../atoms/zero-divisors/ring.divisors.left.proof.yaml" target="_blank" rel="noopener">subtraction proof</a>
+and the
+<a href="../atoms/zero-divisors/ring.divisors.silent.witness.yaml" target="_blank" rel="noopener">failed translation</a>.</p>
+<p>The <a href="../../lean/Arche/Lessons/Rings/ZeroDivisors.lean" target="_blank" rel="noopener">Lean file</a>
+follows <code>leftTest</code>, <code>nonzeroCase</code>, <code>singletonCase</code>
+and <code>romanTest</code>. See the
+<a href="../evidence/zero-divisors.md" target="_blank" rel="noopener">guide to the draft proofs</a>
+for each step and the addition detour.</p>
+<p>In <a href="unique-left-identity.html" target="_blank" rel="noopener">Roman’s exercise 1.6</a>
+you have to earn the two-sided identity. Here it was given.</p>
+</div></details>
+<p><a id="to-matrix" data-switch-question href="#transfer">Try the matrix problem</a></p>
+</section>
+<section id="matrix">
+<h2 id="transfer" tabindex="-1">Which side did you check?</h2>
+<p data-public>Now let R be the ring of two-by-two integer matrices. Read each matrix
+row by row, top first.</p>
+<div class="pair" data-public>
+<math display="block" aria-label="P, first row 1, 0, second row 0, 0">
+  <mi>P</mi><mo>=</mo><mo>(</mo><mtable>
+    <mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr>
+    <mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr>
+  </mtable><mo>)</mo>
+</math>
+<math display="block" aria-label="N, first row 0, 0, second row 1, 0">
+  <mi>N</mi><mo>=</mo><mo>(</mo><mtable>
+    <mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr>
+    <mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr>
+  </mtable><mo>)</mo>
+</math>
+</div>
+<p data-public>Compute PN and NP. A friend says “N witnesses both claims
+about P.” Does it? Decide whether P really is both a left and a right zero
+divisor for each author. If you need a new witness, find one.
+Which multiplications by P fail to be injective?</p>
+<p data-public>Then prove the right cancellation criterion in <em>any</em>
+ring as above for Aluffi. For a right zero divisor replace ax by xa
+in each author’s test. Where does subtraction go now?</p>
+<p class="note" data-public>Use the ring laws and row-by-column multiplication.
+For an entry, multiply the first pair and the second pair, then add.</p>
+<label for="fresh">Your matrix attempt</label>
+<textarea id="fresh" rows="4" autocomplete="off"></textarea>
+<p class="note" id="matrix-note">Ungraded. Save only in a private profile. Check the save message before leaving.</p>
+<a href="#addition">Visit addition for a warning about testing one output</a>
+<details data-help="first"><summary>First hint</summary>
+<p>Mark the position of P in each product. Which input is being varied?
+Could these products settle whether <em>some</em> nonzero input works?</p>
+</details>
+<details data-help="second"><summary>Second hint</summary>
+<p>For XP = 0, what must the first column of X look like? Which entry could you
+fill with a 1? For cancellation, start with ba = ca.</p>
+</details>
+<details class="solution" data-help="solution"><summary>Show solution</summary><div>
+<h3>Keep the candidate fixed</h3>
+<p>Both matrices are nonzero. Look at the top left of P and the bottom left of N.
+When we multiply PN, the top row [1, 0] meets columns [0, 1] and [0, 0],
+giving 1 · 0 + 0 · 1 = 0 and 1 · 0 + 0 · 0 = 0. The bottom row is zero.
+Thus PN = 0. With P on the left, N is a witness for both authors.</p>
+<p>In NP the top row is zero. The bottom row [1, 0] meets [1, 0]
+and [0, 0], giving 1 and 0. Thus NP = N ≠ 0.
+That disqualifies this one witness. The question still asks for <em>some</em> witness.</p>
+<p>In XP each row [u, v] becomes [u, 0]. So XP = 0 exactly when the first
+column of X vanishes. Choose</p>
+<math display="block" aria-label="Q, first row 0, 0, second row 0, 1">
+  <mi>Q</mi><mo>=</mo><mo>(</mo><mtable>
+    <mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr>
+    <mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr>
+  </mtable><mo>)</mo>
+</math>
+<p>Its bottom right entry is 1, yet
+QP = 0. So P is a right zero divisor too, in both books. Left multiplication
+by P identifies N with zero. Right multiplication identifies Q with zero.
+Neither is injective.</p>
+<h3>Back to an arbitrary ring</h3>
+<p>Assume no nonzero x has xa = 0. If ba = ca, then
+(b − c)a = ba − ca = 0. A nonzero difference would be a witness,
+so b = c. Conversely, if multiplication on the right is injective,
+xa = 0 = 0 · a forces x = 0. That’s exactly Aluffi’s right-hand test.</p>
+<p>Take this back to the pencilled line. Even after checking the author,
+what does the <em>position</em> of the crossed-out factor tell you to check?</p>
+</div></details>
+<details data-help="guide" class="evidence"><summary>Proofs and sources</summary><div>
+<p>These integer matrices are an original exercise. Open the
+<a href="../atoms/zero-divisors/ring.divisors.reverse.witness.yaml" target="_blank" rel="noopener">witness check</a>,
+<a href="../atoms/zero-divisors/ring.divisors.matrix.solution.yaml" target="_blank" rel="noopener">matrix solution</a>
+or <a href="../atoms/zero-divisors/ring.divisors.right.proof.yaml" target="_blank" rel="noopener">right cancellation proof</a>
+in a new tab. Close it to return.</p>
+<p>The <a href="../../lean/Arche/Lessons/Rings/ZeroDivisors.lean" target="_blank" rel="noopener">Lean proof</a>
+uses <code>matrices</code> and <code>rightTest</code>. The
+<a href="../evidence/zero-divisors.md" target="_blank" rel="noopener">source and evidence guide</a>
+separates this calculation from Roman’s real matrix example and locates Aluffi’s right-hand claim.</p>
+</div></details>
+<p><a id="to-sentence" data-switch-question href="#question">Return to the sentence</a></p>
+</section>
+<p class="note" id="switch-note" hidden>Save before switching tasks. Choose Resume saved attempt when you come back.</p>
+<section>
+<h2 id="addition" tabindex="-1">What’s special about addition?</h2>
+<p>Suppose I check just the output zero. In the integers, only zero has
+absolute value zero. Yet 1 and −1 have the same absolute value. My test
+missed a collision.</p>
+<p>The absolute value function doesn’t preserve addition. Feed it 1 + (−1)
+and you get 0. Take the absolute values first and their sum is 2.
+In a ring we have two distributive laws, a(b + c) = ab + ac and
+(b + c)a = ba + ca. What can we do with two equal outputs that we
+couldn’t have done with absolute values?</p>
+<div id="pause" hidden>
+<button id="save-detour">Save attempt at this detour</button>
+<p id="detour-notice" role="status" class="note"></p>
+</div>
+<a href="#attempt">Return to my attempt</a>
+<noscript><a href="#fresh">Return to my matrix attempt</a></noscript>
+</section>
+</main>
+</html>

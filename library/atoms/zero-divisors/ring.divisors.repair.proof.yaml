@@ -1,0 +1,46 @@
+id: ring.divisors.repair.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+body: For nonzero a, keep the same witness in both directions. Use Aluffi’s test here. If 1 ≠ 0 the
+  remaining candidate 0 has a collision and fails the added inequality. If 1 = 0 every candidate
+  acts injectively and fails D. Thus in the general criterion both sides hold in the singleton. Outside
+  it the disjunction reduces to a ≠ 0.
+source:
+  path: library/sources/R.p021-024.divisors.json
+  part: repair.proof
+references:
+- arche.divisors.change
+requires:
+- atom: ring.divisors.left
+  capability: apply
+  reason: Transport the two directions using the same witness.
+- atom: ring.divisors.roman
+  capability: apply
+  reason: Check the extra inequality before transporting.
+- atom: ring.divisors.silent.witness
+  capability: apply
+  reason: At zero the map has a collision if 1 ≠ 0.
+- atom: ring.divisors.single
+  capability: apply
+  reason: In the singleton both sides of the full criterion hold.
+steps:
+- id: agree
+  output: For nonzero candidates the predicates coincide.
+- id: restrict
+  output: Apply the left test.
+  after:
+  - agree
+- id: nonzero
+  output: Separate out a = 0 when 1 ≠ 0.
+  after:
+  - restrict
+- id: all
+  output: Handle 1 = 0, then apply the nonzero-ring criterion otherwise.
+  after:
+  - nonzero
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroDivisors.lean
+  declaration: Arche.ZeroDivisors.romanTest
+  scope: Uses nonzeroTest and singletonCase. restrictedTest uses sameWitness and leftTest.
+proves: ring.divisors.repair

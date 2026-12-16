@@ -1,0 +1,38 @@
+id: ring.divisors.silent.witness
+kind: witness
+cluster: zero-divisors
+status: draft
+body: Take a = 0 in any ring with 1 ≠ 0. Roman excludes this candidate. Aluffi accepts it because
+  1 witnesses 0 · 1 = 0. The outputs at 1 and 0 agree even though the inputs differ.
+source:
+  path: library/sources/R.p021-024.divisors.json
+  part: silent.witness
+references:
+- arche.divisors.change
+requires:
+- atom: ring.divisors.aluffi
+  capability: read
+  reason: Check for a nonzero witness on the correct side.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Check the additional condition on the candidate.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Interpret cancellation as equality of inputs with equal outputs.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Check 0 · 1 = 0 = 0 · 0.
+steps:
+- id: candidate
+  output: Roman excludes a = 0.
+- id: unit
+  output: The witness 1 is nonzero and is sent to zero.
+- id: collision
+  output: The same output occurs at 0.
+  after:
+  - unit
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroDivisors.lean
+  declaration: Arche.ZeroDivisors.nonzeroCase
+  scope: Includes both classifications and the two-input collision in every ring with 1 ≠ 0.
+refutes: ring.divisors.silent

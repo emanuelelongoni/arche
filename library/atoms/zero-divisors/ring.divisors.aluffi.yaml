@@ -1,0 +1,19 @@
+id: ring.divisors.aluffi
+kind: definition
+cluster: zero-divisors
+status: draft
+body: For a fixed a ∈ R, A(a) means ∃ x ∈ R with x ≠ 0 and ax = 0. This is Aluffi’s left zero divisor.
+  For the right version use xa = 0 instead.
+source:
+  path: library/sources/A.p142-145.divisors.json
+  part: aluffi
+references:
+- A.p142-145.divisors
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Interpret both products with no assumption that they agree.
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroDivisors.lean
+  declaration: Arche.ZeroDivisors.aluffiLeft
+  scope: The right predicate is aluffiRight. The nonzero condition applies to x.

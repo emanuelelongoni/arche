@@ -1,0 +1,32 @@
+id: ring.divisors.sentence
+kind: problem
+cluster: zero-divisors
+status: draft
+body: Write a cancellation sentence true for Aluffi that fails on a silent switch to Roman. Prove
+  the biconditional. Test zero in a nonzero ring and the singleton. Repair the sentence for both.
+source:
+  path: library/sources/R.p021-024.divisors.json
+  part: sentence
+references:
+- arche.divisors.sentence
+requires:
+- atom: ring.divisors.aluffi
+  capability: read
+  reason: Check for a nonzero witness on the correct side.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Check the additional condition on the candidate.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Interpret cancellation as equality of inputs with equal outputs.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Use additive cancellation, absorption at zero and the two distributive laws.
+task:
+  method: Use the ring laws and additive cancellation.
+  hints:
+  - Which input shares the output of a witness?
+  - Turn ab = ac into one vanishing product. Is there always a nonzero input?
+  hintRequires:
+  - - ring.divisors.laws
+  - - ring.divisors.laws

@@ -1,0 +1,28 @@
+id: ring.divisors.zero.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+body: If 1 ≠ 0, take x = 1 to witness 0 · x = 0. If 1 = 0, the singleton has no nonzero x, contradicting
+  any proposed witness.
+source:
+  path: library/sources/A.p142-145.divisors.json
+  part: zero.proof
+references:
+- arche.divisors.zero
+requires:
+- atom: ring.divisors.silent.witness
+  capability: apply
+  reason: Read just the nonzero witness for Aluffi.
+- atom: ring.divisors.single
+  capability: apply
+  reason: Read the absence of witnesses in the singleton.
+steps:
+- id: nonzero
+  output: The unit witnesses the zero candidate.
+- id: single
+  output: A witness rules out 1 = 0.
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroDivisors.lean
+  declaration: Arche.ZeroDivisors.aluffiZero
+  scope: Use the Aluffi projections of nonzeroCase and singletonCase at zero.
+proves: ring.divisors.zero

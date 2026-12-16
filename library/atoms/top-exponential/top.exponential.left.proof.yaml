@@ -1,0 +1,41 @@
+id: top.exponential.left.proof
+kind: proof
+cluster: top-exponential
+status: draft
+body: |-
+  Keep the position and change the setting. The coordinates are a projection and a
+  projection followed by u, so the pair is continuous. The identity fixes both
+  entries. Successive changes u then u′ give (x, u′(u(w))), the same pair as the
+  single change u′ ∘ u.
+source:
+  path: library/sources/B.p090-093.adjunction.json
+  part: left.proof
+references:
+- arche.wire.compatibility
+requires:
+- atom: top.exponential.composite
+  capability: apply
+  reason: At pair, compose the setting projection with u.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: At pair, test continuity through both projections.
+- atom: cat.products.arrows
+  capability: apply
+  reason: At identity and compose, compare maps on every input.
+proves: top.exponential.left
+steps:
+- id: pair
+  output: L(u) is an arrow of Top.
+- id: identity
+  output: The identity fixes both entries.
+  after:
+  - pair
+- id: compose
+  output: Both orders give (x, u′(u(w))).
+  after:
+  - pair
+lean:
+  declaration: Arche.FunctionSpace.leftLaws
+  path: lean/Arche/Lessons/FunctionSpace.lean
+  scope: The arrow leftMap uses the ordinary product, with no local condition. Both functor laws are checked
+    at every pair.

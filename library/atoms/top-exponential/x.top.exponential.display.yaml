@@ -1,0 +1,22 @@
+id: x.top.exponential.display
+kind: problem
+cluster: top-exponential
+status: draft
+body: |-
+  On ordinary real lines take g(x, t) = x + t, a new setting t = s², and display y ↦
+  −y. Use ordinary products and compact-open. Convert the log then take its rows.
+  Independently change the old family. Show both new families continuous and equal,
+  recover the changed log and prove the reading at x = s continuous. What is its
+  value?
+source:
+  path: library/sources/B.p090-093.adjunction.json
+  part: display
+references:
+- arche.wire.change
+requires:
+- atom: top.family.directions
+  capability: read
+  reason: Distinguish the changed log from its family of translations before conversion.
+- atom: top.family.open
+  capability: read
+  reason: Read the topology on rows.

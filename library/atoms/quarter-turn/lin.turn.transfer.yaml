@@ -1,0 +1,18 @@
+id: lin.turn.transfer
+kind: refuted-claim
+cluster: quarter-turn
+status: draft
+body: For every real two-by-two matrix A, if its characteristic polynomial has a root over ℂ after
+  extending the matrix entries, then A has a real eigenvalue.
+source:
+  path: library/sources/L.p175-178.turn.json
+  part: transfer
+references:
+- arche.turn.report
+requires:
+- atom: lin.turn.det
+  capability: apply
+  reason: Form tI − A before taking the two-by-two determinant.
+- atom: lin.turn.extension
+  capability: read
+  reason: Distinguish a root in the larger field from a multiplier on the real plane.

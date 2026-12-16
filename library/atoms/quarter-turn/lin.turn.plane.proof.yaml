@@ -1,0 +1,42 @@
+id: lin.turn.plane.proof
+kind: proof
+cluster: quarter-turn
+status: draft
+body: Read the eigenvector for i in two parts. The tick swaps and negates coordinates so it sends
+  each part through the same real tick. Now Ju + iJw = i(u + iw) = −w + iu. Compare parts. Every
+  (x, y) is xu + yw and is sent to yu − xw.
+source:
+  path: library/sources/L.p175-178.turn.json
+  part: plane.proof
+references:
+- arche.turn.split
+proves: lin.turn.plane
+requires:
+- atom: lin.turn.spectrum
+  capability: apply
+  reason: Use the eigenpair with λ = i and x = 1.
+- atom: lin.turn.clock
+  capability: read
+  reason: Use the clockwise column rule J(x, y) = (y, −x).
+- atom: lin.coords.basis
+  capability: read
+  reason: Interpret the real span as all real combinations of the two indicated directions.
+- atom: lin.turn.fields
+  capability: apply
+  reason: Compare real and imaginary coordinates in the i-equation.
+steps:
+- id: both
+  output: Use the i-eigenvector.
+- id: compareParts
+  output: Read real and imaginary parts of its equation.
+  after:
+  - both
+- id: planeAgain
+  output: Identify the axes and give the two span formulas.
+  after:
+  - compareParts
+lean:
+  path: lean/Arche/Lessons/Linear/QuarterTurn.lean
+  declaration: Arche.QuarterTurn.planeAgain
+  scope: Real and imaginary parts of the chosen eigenvector, both images and explicit span and
+    invariance for every real pair.

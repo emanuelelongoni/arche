@@ -1,0 +1,47 @@
+id: lin.turn.spectrum.proof
+kind: proof
+cluster: quarter-turn
+status: draft
+body: Read y = λx, then −x = λy. If x vanishes so does y. Substitute and cancel x to get λ² + 1
+  = 0. Conversely these equations work for (x, λx) with any x ≠ 0 and any root. Real squares exclude
+  roots. Factor as (λ − i)(λ + i) over ℂ. Each root works already with x = 1.
+source:
+  path: library/sources/L.p175-178.turn.json
+  part: spectrum.proof
+references:
+- arche.turn.split
+proves: lin.turn.spectrum
+requires:
+- atom: lin.turn.clock
+  capability: read
+  reason: Use the clockwise column rule J(x, y) = (y, −x).
+- atom: lin.turn.eigen
+  capability: apply
+  reason: Require a nonzero arrow, with both entries and the multiplier in the indicated field.
+- atom: lin.turn.fields
+  capability: apply
+  reason: Use cancellation for nonzero factors, real order and i² = −1 at their respective steps.
+steps:
+- id: slots
+  output: Eliminate y and prove both directions with x nonzero.
+- id: noReal
+  output: Use nonnegativity of a real square.
+  after:
+  - slots
+- id: factor
+  output: Factor the same quadratic over ℂ.
+  after:
+  - noReal
+- id: allComplex
+  output: Substitute the two roots in the iff.
+  after:
+  - factor
+- id: both
+  output: Take x = 1 for each root.
+  after:
+  - allComplex
+lean:
+  path: lean/Arche/Lessons/Linear/QuarterTurn.lean
+  declaration: Arche.QuarterTurn.spectra
+  scope: No real eigenpair, both complex witnesses and the full iff for every complex column and
+    scalar.

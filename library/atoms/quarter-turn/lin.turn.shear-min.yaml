@@ -1,0 +1,17 @@
+id: lin.turn.shear-min
+kind: statement
+cluster: quarter-turn
+status: draft
+body: Over ℝ the minimal polynomial of S is (t − 1)².
+source:
+  path: library/sources/L.x4.9.json
+  part: shear-min
+references:
+- arche.turn.displacement
+requires:
+- atom: lin.turn.shear
+  capability: read
+  reason: Use the real shear with its 1 above the diagonal.
+- atom: lin.turn.minimal
+  capability: apply
+  reason: Check annihilation by substitution and exclude all lower monic degrees.

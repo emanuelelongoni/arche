@@ -1,0 +1,31 @@
+id: x.lin.turn.nine.solution
+kind: solution
+cluster: quarter-turn
+status: draft
+body: Choose I and S over ℝ. The bottom left zero gives (t − 1)² for both determinants. Since P⁻¹IP
+  = I for every invertible P and S differs at the top right, they are not similar.
+source:
+  path: library/sources/L.x4.9.json
+  part: nine.solution
+references:
+- arche.turn.nine
+solves: x.lin.turn.nine
+requires:
+- atom: lin.turn.answer
+  capability: apply
+  reason: Supply the pair and both checks from the expanded printed route.
+steps:
+- id: sameDet
+  output: Compute both polynomials.
+- id: conjugate
+  output: Check every invertible P.
+  after:
+  - sameDet
+- id: nine
+  output: Exclude similarity.
+  after:
+  - conjugate
+lean:
+  path: lean/Arche/Lessons/Linear/QuarterTurn.lean
+  declaration: Arche.QuarterTurn.nine
+  scope: The very same route as the completed printed answer.

@@ -1,0 +1,22 @@
+id: lin.turn.spectrum
+kind: statement
+cluster: quarter-turn
+status: draft
+body: The real spectrum of J is empty. The complex spectrum is {i, −i}. For each of these two λ
+  the eigenvectors are exactly (x, λx) with x complex and nonzero.
+source:
+  path: library/sources/L.p175-178.turn.json
+  part: spectrum
+references:
+- L.p175-178.turn
+- arche.turn.split
+requires:
+- atom: lin.turn.clock
+  capability: read
+  reason: Use the clockwise column rule J(x, y) = (y, −x).
+- atom: lin.turn.eigen
+  capability: apply
+  reason: Require a nonzero arrow, with both entries and the multiplier in the indicated field.
+- atom: lin.turn.extension
+  capability: read
+  reason: Keep the entries fixed when changing the allowed columns and scalars.

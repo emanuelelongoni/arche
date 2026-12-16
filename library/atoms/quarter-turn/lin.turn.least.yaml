@@ -1,0 +1,17 @@
+id: lin.turn.least
+kind: statement
+cluster: quarter-turn
+status: draft
+body: The minimal polynomial of J is t² + 1 over ℝ and over ℂ.
+source:
+  path: library/sources/L.p175-178.turn.json
+  part: least
+references:
+- arche.turn.check
+requires:
+- atom: lin.turn.clock
+  capability: read
+  reason: Use the clockwise column rule J(x, y) = (y, −x).
+- atom: lin.turn.minimal
+  capability: apply
+  reason: Check annihilation by substitution and exclude all lower monic degrees.

@@ -1,0 +1,30 @@
+id: lin.turn.preserve.proof
+kind: proof
+cluster: quarter-turn
+status: draft
+body: Track both output slots. Over ℂ the pair (x + 0i, y + 0i) gives (y + 0i, −x + 0i), precisely
+  the embedded real output.
+source:
+  path: library/sources/L.p175-178.turn.json
+  part: preserve.proof
+references:
+- arche.turn.split
+proves: lin.turn.preserve
+requires:
+- atom: lin.turn.clock
+  capability: read
+  reason: Use the clockwise column rule J(x, y) = (y, −x).
+- atom: lin.turn.fields
+  capability: apply
+  reason: Embedding commutes with the minus sign in the second slot.
+steps:
+- id: tick
+  output: Read y and −x.
+- id: extendTick
+  output: Embed each output and compare.
+  after:
+  - tick
+lean:
+  path: lean/Arche/Lessons/Linear/QuarterTurn.lean
+  declaration: Arche.QuarterTurn.extendTick
+  scope: Pointwise commuting square for all real columns.

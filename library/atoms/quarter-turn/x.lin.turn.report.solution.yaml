@@ -1,0 +1,46 @@
+id: x.lin.turn.report.solution
+kind: solution
+cluster: quarter-turn
+status: draft
+body: The determinant gives t² + 1. Two ticks give −I. Neither 1 nor any t + c works, so the minimal
+  polynomial is the same. The complex root i comes with no real eigenvalue. Each complex root ±i
+  has an eigenvector (1, ±i) with matching sign. The allowed entries and scalars changed.
+source:
+  path: library/sources/L.p175-178.turn.json
+  part: report.solution
+references:
+- arche.turn.check
+solves: x.lin.turn.report
+requires:
+- atom: lin.turn.characteristic
+  capability: apply
+  reason: Identify both determinants.
+- atom: lin.turn.least
+  capability: apply
+  reason: Exclude shorter equations for the same matrix.
+- atom: lin.turn.transfer.witness
+  capability: apply
+  reason: Check the inference on J.
+- atom: lin.turn.spectrum
+  capability: apply
+  reason: Supply all roots and their eigenvectors.
+steps:
+- id: clockDet
+  output: Use both determinants.
+- id: clockMin
+  output: Use both minimality proofs.
+  after:
+  - clockDet
+- id: falseReport
+  output: Test the inference.
+  after:
+  - clockMin
+- id: fieldReport
+  output: Classify the complex roots and supply their arrows.
+  after:
+  - falseReport
+lean:
+  path: lean/Arche/Lessons/Linear/QuarterTurn.lean
+  declaration: Arche.QuarterTurn.fieldReport
+  scope: Both polynomial identities in both fields, the failed test and the complete complex root
+    equivalence with witnesses.

@@ -169,7 +169,10 @@ def test_roman_tower_questions_have_separate_answer_and_independent_routes():
         assert rows[key]["pdf"] == start
         assert rows[key + ".answer"]["y"] == answer
         assert rows[key + ".answer"]["role"] == "supplied-answer"
-        route, = [name for name, row in rows.items() if row["role"] == "independent-solution"]
+        # The intact exercise has one independent route. Original practice
+        # on the same page can have a separate worked answer.
+        route, = [name for name, row in rows.items() if "solution" in row["parts"]]
+        assert rows[route]["role"] == "independent-solution"
         assert "pdf" not in rows[route]
         solution = report["successors"]["solution"]
         assert report["atoms"][solution]["kind"] == "solution"

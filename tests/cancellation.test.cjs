@@ -95,3 +95,51 @@ for (const scripted of [true, false]) {
     assert.equal(await original.inputValue(), 'Do we need to recover the slip?')
   })
 }
+
+test('all four attempts and a hint survive evidence visits', async t => {
+  const page = await open(t)
+  const attempts = [/filing/i, /Set argument/i, /endpoint/i, /split epi/i]
+  for (const name of attempts) await note(page, name).fill('Which direction?')
+  await reveal(page, /^Split hint 1/)
+  assert.equal(await find(page, 'Arche.Cancellation'), false)
+  await reveal(page, /^Sources and evidence/)
+  const { readFile } = await import('node:fs/promises')
+  for (const [name, pattern] of [
+    ['Two-status witness', /cat\.cancel\.balance\.witness/],
+    ['Singleton test', /Arche\.Cancellation\.monoSet/],
+    ['Colour test', /Arche\.Cancellation\.epiSet/],
+    ['Set return', /Arche\.Cancellation\.balancedSet/],
+    ['Empty cases', /Arche\.Cancellation\.emptyCases/],
+    ['Endpoint proof', /Arche\.Cancellation\.endpointPractice/],
+    ['Loop proof', /Arche\.Cancellation\.loop/],
+    ['Slip solution', /Arche\.Cancellation\.slips/],
+    ['Smith locators', /Definition 38/],
+    ['Proof guide', /M016\/S.p084-087/],
+    ['Lean source', /theorem filing/],
+    ['Public import', /#check_failure g ≫ s/]
+  ]) {
+    const link = page.getByRole('link', {name, exact: true})
+    const href = await link.getAttribute('href')
+    assert.match(await readFile(new URL(href, page.url()), 'utf8'), pattern)
+    assert.equal(await link.getAttribute('target'), '_blank')
+    assert.equal(await link.getAttribute('rel'), 'noopener')
+  }
+  await fits(page)
+  await follow(page, /resume the loop/i)
+  for (const name of attempts) assert.equal(await note(page, name).inputValue(), 'Which direction?')
+  assert.match(await read(page), /loop that does nothing/)
+  assert.doesNotMatch(await read(page), /2n − n/)
+})
+
+test('visit the identity triangles with the endpoint question still open', async t => {
+  const page = await open(t, '#ends')
+  const work = note(page, /endpoint/i)
+  await work.fill('Check the candidate against itself.')
+  const [triangles] = await Promise.all([page.waitForEvent('popup'), follow(page, /identity triangles/i)])
+  await triangles.waitForLoadState()
+  assert.match(triangles.url(), /opposite.html#dual$/)
+  assert.match(await read(triangles), /adapter.*terminal/is)
+  await triangles.close()
+  assert.equal(await work.inputValue(), 'Check the candidate against itself.')
+  assert.doesNotMatch(await read(page), /D is initial/)
+})

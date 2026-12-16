@@ -1,0 +1,20 @@
+id: cat.cancel.loop
+kind: statement
+cluster: cat-cancel
+status: draft
+body: |-
+  In any category, for every p : A → B and s : B → A with p ∘ s = id_B, the
+  arrow p is epic.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: loop
+references:
+- S.p088-091.left
+- arche.cancel.split.answer
+requires:
+- atom: cat.cancel.section
+  capability: read
+  reason: Locate the identity at B.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Understand the universal cancellation demand.

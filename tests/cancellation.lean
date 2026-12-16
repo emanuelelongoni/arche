@@ -54,10 +54,25 @@ example : (writer ≫ reader = 𝟙 ℤ) ∧ Epi reader ∧
 #print axioms Arche.Cancellation.loop
 #print axioms Arche.Cancellation.slips
 
+example (f : A ⟶ B) : Mono f ↔ Function.Injective f := setPractice.1 f
+example (f : A ⟶ B) : Epi f ↔ Function.Surjective f := setPractice.2.1 f
+example : CategoryTheory.Balanced (Type u) := setPractice.2.2.1
+example (f : A ⟶ B) [IsEmpty A] : Mono f ∧ (IsEmpty B → Epi f ∧ IsIso f) ∧
+    (Nonempty B → (¬ Epi f) ∧ IsEmpty (B ⟶ A)) := setPractice.2.2.2.1 f
+example [Nonempty A] [IsEmpty B] : IsEmpty (A ⟶ B) := setPractice.2.2.2.2
+example (I : Type u) : (∀ X : Type u, ∃! _f : I ⟶ X, True) ↔ IsEmpty I :=
+  endpointPractice.2.1 I
+example (T : Type u) : (∀ X : Type u, ∃! _f : X ⟶ T, True) ↔ ∃! _t : T, True :=
+  endpointPractice.2.2 T
+#print axioms Arche.Cancellation.setPractice
+#print axioms Arche.Cancellation.endpointPractice
+
 -- Reject a substitution by a generic instance when a worked step is required.
 open Lean in
 run_cmd do
   for (decl, steps) in [
+      (``setPractice, [``monoSet, ``epiSet, ``balancedSet, ``emptyCases, ``noEmptyTarget]),
+      (``endpointPractice, [``orderEnds, ``initialSet, ``terminalSet]),
       (``moveLaws, [``Subsingleton.elim, ``le_trans]),
       (``noReturn, [``leOfHom]),
       (``filing, [``noReturn, ``Bool.casesOn, ``Subsingleton.elim]),
@@ -73,7 +88,7 @@ run_cmd do
       (``slips, [``Arche.RoundTrips.slips, ``loop, ``TypeCat.homEquiv])] do
     let .thmInfo info ← getConstInfo decl | throwError "expected a theorem"
     for step in steps do
-      unless info.value.getUsedConstants.contains step do throwError "{decl} must use {step}"
+      unless info.value.getUsedConstants.contains step do logError "{decl} must use {step}"
     for ax in ← collectAxioms decl do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{decl} depends on {ax}"

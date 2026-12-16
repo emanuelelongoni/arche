@@ -1,0 +1,16 @@
+id: cat.cancel.mono
+kind: definition
+cluster: cat-cancel
+status: draft
+body: |-
+  An arrow f : A → B is monic (a monomorphism) if, for every object X and g, h :
+  X → A, the equation f ∘ g = f ∘ h implies g = h.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: mono
+references:
+- S.p084-087.cancel
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Locate the common last arrow and compare parallel arrows.

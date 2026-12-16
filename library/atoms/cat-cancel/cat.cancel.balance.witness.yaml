@@ -1,0 +1,55 @@
+id: cat.cancel.balance.witness
+kind: witness
+cluster: cat-cancel
+status: draft
+body: |-
+  **Arrive.** In the filing category a pair of arrows followed by f must both
+  end at D. Each has to be the wait at D. Thus they agree, even before using the
+  composite equation, and f is monic.
+
+  **Leave.** A pair following f must both start at S. Each has to be the wait at
+  S. So f is epic.
+
+  **Seek a return.** S does not precede D. There is no arrow S → D, hence no
+  inverse on either side. So f is no isomorphism and this category is
+  unbalanced.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: balance.witness
+references:
+- S.p088-091.two
+- S.p092-095.failure
+- arche.cancel.file.answer
+requires:
+- atom: cat.cancel.moves
+  capability: apply
+  reason: Use the filing moves as arrows in a category.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Inspect every pair entering D.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Inspect every pair leaving S.
+- atom: cat.cancel.balanced
+  capability: apply
+  reason: Exhibit an arrow passing both tests with no possible reverse arrow.
+refutes: cat.cancel.balance
+object: cat.cancel.order
+steps:
+- id: arrive
+  output: Both inputs to sealing must be the wait at D.
+- id: leave
+  output: Both continuations of sealing must be the wait at S.
+- id: reverse
+  output: The hom from S to D is empty, excluding any inverse.
+- id: failure
+  output: The same arrow witnesses failure of balancedness.
+  after:
+  - arrive
+  - leave
+  - reverse
+lean:
+  declaration: Arche.Cancellation.filing
+  path: lean/Arche/Lessons/Category/Cancellation.lean
+  scope: Sealing is monic, epic and has no arrow back, hence is no isomorphism. The ordered category
+    on Bool is unbalanced.

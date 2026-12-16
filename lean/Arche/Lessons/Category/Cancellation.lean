@@ -20,7 +20,7 @@ theorem moveLaws {a b c d : Bool} (f : a ⟶ b) (g : b ⟶ c) (h : c ⟶ d) :
   ⟨le_trans f.le g.le, Subsingleton.elim _ _, Subsingleton.elim _ _, Subsingleton.elim _ _⟩
 
 theorem noReturn : IsEmpty (true ⟶ false) :=
-  ⟨fun r => (by decide : ¬ true ≤ false) r.le⟩
+  ⟨fun r => (by decide : ¬ true ≤ false) (leOfHom r)⟩
 
 theorem filing : Mono fileArrow ∧ Epi fileArrow ∧ IsEmpty (true ⟶ false) ∧
     (¬ IsIso fileArrow) ∧ ¬ CategoryTheory.Balanced Bool := by
@@ -209,5 +209,26 @@ theorem slips : (writer ≫ reader = 𝟙 ℤ) ∧ Epi reader ∧
   have sectionEq : writer ≫ reader = 𝟙 ℤ := TypeCat.homEquiv.injective recover
   exact ⟨sectionEq, loop reader writer sectionEq, r, w,
     fun eq => fails (congrArg TypeCat.homEquiv eq)⟩
+
+/-- The complete Set exercise, including both empty-domain branches and
+the impossible nonempty-to-empty case. -/
+theorem setPractice :
+    (∀ {A B : Type u} (f : A ⟶ B), Mono f ↔ Function.Injective f) ∧
+    (∀ {A B : Type u} (f : A ⟶ B), Epi f ↔ Function.Surjective f) ∧
+    CategoryTheory.Balanced (Type u) ∧
+    (∀ {A B : Type u} (f : A ⟶ B) [IsEmpty A],
+      Mono f ∧ (IsEmpty B → Epi f ∧ IsIso f) ∧
+      (Nonempty B → (¬ Epi f) ∧ IsEmpty (B ⟶ A))) ∧
+    (∀ {A B : Type u} [Nonempty A] [IsEmpty B], IsEmpty (A ⟶ B)) :=
+  ⟨fun f => monoSet f, fun f => epiSet f, balancedSet, fun f _ => emptyCases f,
+    fun _ _ => noEmptyTarget⟩
+
+/-- The four roles and the two classifications in the endpoint exercise. -/
+theorem endpointPractice :
+    ((∀ X : Bool, ∃! _f : false ⟶ X, True) ∧ (∀ X : Bool, ∃! _f : X ⟶ true, True) ∧
+      (¬ ∀ X : Bool, ∃! _f : true ⟶ X, True) ∧ (¬ ∀ X : Bool, ∃! _f : X ⟶ false, True)) ∧
+    (∀ I : Type u, (∀ X : Type u, ∃! _f : I ⟶ X, True) ↔ IsEmpty I) ∧
+    (∀ T : Type u, (∀ X : Type u, ∃! _f : X ⟶ T, True) ↔ ∃! _t : T, True) :=
+  ⟨orderEnds, initialSet, terminalSet⟩
 
 end Arche.Cancellation

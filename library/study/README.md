@@ -27,6 +27,13 @@ Visit the inverse images reminder in another tab, close it and resume.
 The [replay guide](../evidence/round-trips.md) locates Smith’s argument
 and each new example. No script is needed to read the lesson.
 
+In [Can you unseal the file?](cancellation.html), try crossing out
+one shared instruction. Change to [Set](cancellation.html#sets), count
+the jobs at each endpoint or [start with a section](cancellation.html#split).
+The slips and triangles open in separate tabs. Keep the original open
+to retain your unfinished argument. The [proof guide](../evidence/cancellation.md)
+connects Smith’s tests with the missing inverse and the return to slips.
+
 In [How large is the category of groups?](size.html), try drawing
 all arrows on two dots. Lift the groups, propose an index and check
 what happens if a category tries to include itself. The detour to

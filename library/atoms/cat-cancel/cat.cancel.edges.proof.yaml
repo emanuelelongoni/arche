@@ -1,0 +1,46 @@
+id: cat.cancel.edges.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  **Check the edges.** From ∅ to ∅ there are no inputs to collide and no target
+  values to miss. Thus both tests pass and balancedness gives an inverse. From ∅
+  to nonempty B injectivity is still automatic, but every value is missed. Thus
+  the function is monic and fails the epi test. A function back would have to
+  send some member of B into ∅. This is impossible, which also disposes of a
+  nonempty source and empty target.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: edges.proof
+references:
+- arche.cancel.sets.answer
+requires:
+- atom: cat.cancel.injective
+  capability: apply
+  reason: Use the absence of collisions.
+- atom: cat.cancel.surjective
+  capability: apply
+  reason: Distinguish empty and inhabited targets.
+- atom: cat.cancel.set
+  capability: apply
+  reason: Infer invertibility when both tests pass.
+- atom: cat.products.arrows
+  capability: apply
+  reason: A function must return a value for any supplied input.
+proves: cat.cancel.edges
+steps:
+- id: empty
+  output: An empty source rules out collisions.
+- id: both
+  output: An empty target has no missed value, hence balancedness gives the inverse.
+  after:
+  - empty
+- id: inhabited
+  output: A nonempty target gives a missed value and makes the reverse direction impossible.
+  after:
+  - empty
+lean:
+  declaration: Arche.Cancellation.emptyCases
+  path: lean/Arche/Lessons/Category/Cancellation.lean
+  scope: Every empty source, distinguishing empty and nonempty targets. noEmptyTarget also excludes functions
+    from any nonempty source to an empty target.

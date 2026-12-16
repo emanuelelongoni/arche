@@ -1,0 +1,23 @@
+id: cat.cancel.empty
+kind: statement
+cluster: cat-cancel
+status: draft
+body: |-
+  A set is initial in Set if and only if it has no members.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: empty
+references:
+- S.p096-099.empty
+- S.p100-103.sets
+- arche.cancel.ends.answer
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: Demand existence and uniqueness for every target.
+- atom: cat.cancel.functions
+  capability: read
+  reason: There is no possible input to the empty function or output in the empty set.
+- atom: cat.products.arrows
+  capability: read
+  reason: Prove uniqueness by function equality.

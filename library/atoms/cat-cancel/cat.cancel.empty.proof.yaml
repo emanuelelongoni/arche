@@ -1,0 +1,34 @@
+id: cat.cancel.empty.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  **Start empty.** From ∅ to X the empty function works and there is no input
+  for two such functions to disagree on. Conversely, an initial set maps to ∅.
+  Any member would need an impossible output there.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: empty.proof
+references:
+- S.p096-099.empty
+- arche.cancel.ends.answer
+requires:
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Demand existence and uniqueness for every target.
+- atom: cat.cancel.functions
+  capability: apply
+  reason: There is no possible input to the empty function or output in the empty set.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Prove uniqueness by function equality.
+proves: cat.cancel.empty
+steps:
+- id: out
+  output: There is exactly one function from an empty set to each set.
+- id: test
+  output: A function into the empty set rules out a member of its domain.
+lean:
+  declaration: Arche.Cancellation.initialSet
+  path: lean/Arche/Lessons/Category/Cancellation.lean
+  scope: Both directions in every universe, testing the converse against the empty type.

@@ -1,0 +1,34 @@
+id: cat.cancel.statuses.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  **Fill the rows.** From D take its wait to reach D or sealing to reach S. To S
+  take sealing from D or its wait from S. The endpoints force each move. Thus D
+  is initial and S terminal. Either reversed claim would need the missing S → D.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: statuses.proof
+references:
+- arche.cancel.ends.answer
+requires:
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Demand existence and uniqueness for every target.
+- atom: cat.products.empty
+  capability: apply
+  reason: Use the terminal test for every source.
+- atom: cat.cancel.moves
+  capability: apply
+  reason: List moves from D and moves to S and exclude the reverse move.
+proves: cat.cancel.statuses
+steps:
+- id: fill
+  output: The two waits and sealing fill both tests uniquely.
+- id: reverse
+  output: Both opposite roles require S → D.
+lean:
+  declaration: Arche.Cancellation.orderEnds
+  path: lean/Arche/Lessons/Category/Cancellation.lean
+  scope: All four tests on the ordered Bool category, with existence and uniqueness in the two positive
+    cases.

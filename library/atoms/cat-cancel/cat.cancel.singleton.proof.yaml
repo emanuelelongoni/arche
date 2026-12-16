@@ -1,0 +1,40 @@
+id: cat.cancel.singleton.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  **Finish at one point.** To a singleton send each input to its sole member. No
+  other value is possible. This works even for an empty source. Conversely, the
+  unique function from {★} to a terminal T gives a member t. Every u in T could
+  be the value at ★ and so must equal t. In particular there is no arrow {★} → ∅
+  to exchange the two roles.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: singleton.proof
+references:
+- S.p096-099.singleton
+- arche.cancel.ends.answer
+requires:
+- atom: cat.products.empty
+  capability: apply
+  reason: Use the terminal test for every source.
+- atom: cat.cancel.functions
+  capability: apply
+  reason: Test arbitrary elements on a single input.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Force equality of the two constant functions.
+proves: cat.cancel.singleton
+steps:
+- id: constant
+  output: Every input has one possible output.
+- id: probe
+  output: Evaluating the unique singleton map gives a member.
+- id: force
+  output: Each other proposed value must agree at the unique input.
+  after:
+  - probe
+lean:
+  declaration: Arche.Cancellation.terminalSet
+  path: lean/Arche/Lessons/Category/Cancellation.lean
+  scope: Both directions in every universe, with existence and uniqueness of a member.

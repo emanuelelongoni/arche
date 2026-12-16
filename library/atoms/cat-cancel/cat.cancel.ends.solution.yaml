@@ -1,0 +1,45 @@
+id: cat.cancel.ends.solution
+kind: solution
+cluster: cat-cancel
+status: draft
+body: |-
+  **Fill the rows.** From D take its wait to reach D or sealing to reach S. To S
+  take sealing from D or its wait from S. The endpoints force each move. Thus D
+  is initial and S terminal. Either reversed claim would need the missing S → D.
+
+  **Start empty.** From ∅ to X the empty function works and there is no input
+  for two such functions to disagree on. Conversely, an initial set maps to ∅.
+  Any member would need an impossible output there.
+
+  **Finish at one point.** To a singleton send each input to its sole member. No
+  other value is possible. This works even for an empty source. Conversely, the
+  unique function from {★} to a terminal T gives a member t. Every u in T could
+  be the value at ★ and so must equal t. In particular there is no arrow {★} → ∅
+  to exchange the two roles.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: ends.solution
+references:
+- arche.cancel.ends.answer
+requires:
+- atom: cat.cancel.statuses.proof
+  capability: apply
+  reason: Check both allowed and both forbidden roles.
+- atom: cat.cancel.empty.proof
+  capability: apply
+  reason: Characterise the initial objects in Set.
+- atom: cat.cancel.singleton.proof
+  capability: apply
+  reason: Characterise the terminal objects in Set.
+solves: cat.cancel.ends
+steps:
+- id: order
+  output: The two statuses serve opposite roles.
+- id: empty
+  output: Initial sets have no members and conversely.
+- id: one
+  output: Terminal sets have exactly one member and conversely.
+lean:
+  declaration: Arche.Cancellation.endpointPractice
+  path: lean/Arche/Lessons/Category/Cancellation.lean
+  scope: All four order tests plus the two Set classifications, applying the three indicated proofs.

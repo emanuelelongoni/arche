@@ -24,7 +24,7 @@
     <text x="48" y="19">idᴅ</text><text x="265" y="19">idꜱ</text>
   </svg>
 
-  <fieldset>
+  <fieldset id="start">
     <legend>Choose a start</legend>
     <label><input name="entry" type="radio" value="learn" checked>Show me composition</label>
     <label><input name="entry" type="radio" value="known">I know the arrow laws</label>
@@ -84,6 +84,12 @@
       <a href="#filing">Resume my filing argument</a>
     </div>
   </details>
+
+  <nav aria-label="Choose another starting point">
+    <a href="#sets">Start in Set</a> ·
+    <a href="#ends">Count arrows</a> ·
+    <a href="#split">Try the split epi</a>
+  </nav>
 
   <section id="sets" aria-labelledby="set-title">
     <h2 id="set-title">Give the clerks more freedom</h2>
@@ -207,6 +213,9 @@
         <a href="#set-note">Resume my Set argument</a>
       </div>
     </details>
+    <p class="note">For a different pair of endpoint tests, try the
+      <a href="opposite.html#dual" target="_blank" rel="noopener">identity triangles (new tab)</a>.
+      There the objects are themselves arrows. Close that tab to keep your notes here.</p>
   </section>
 
   <section id="split" aria-labelledby="split-title">
@@ -215,6 +224,9 @@
       That means p ∘ s = id<sub>B</sub>. We read p ∘ s as
       s then p, and id<sub>B</sub> means the identity on B.
       We call p a <em>split epimorphism</em>. Don’t take the name on trust.</p>
+    <p class="note">Start here with the arrow laws or
+      <a href="#start">review composition</a>. Notes stay in this tab
+      until reload. Use the answer to check your own work.</p>
     <p><b>Is every split epi epic?</b> Work in any category. Given two
       arrows g and h with g ∘ p = h ∘ p, must g = h? Supply the missing
       types, including for the composites. Use just the two equations,
@@ -259,6 +271,9 @@
           the loop proof. Going the other way, (4, 7) reads 3 and
           becomes (3, 6). That second round trip failed. Where in
           the proof would we have needed it?</p>
+        <p>Nowhere. Only the trip from B appears in that chain of
+          equalities. A different proof is welcome too. Check which
+          identity it used and where it used each equation.</p>
         <a href="#split-note">Resume my split argument</a>
       </div>
     </details>
@@ -270,3 +285,31 @@
       for crossing out a step with the one you just used.</p>
     <a href="#filing">Return to the file</a>
   </section>
+
+  <details class="evidence">
+    <summary>Sources and evidence · includes answers</summary>
+    <div>
+      <p>All files open in a separate tab. Close it to keep working.
+        Peter Smith, <i>Introducing Category Theory</i> 3.4a, Chapters 8–10.
+        The filing story, direct loop argument and practice are Archē’s.
+        <a href="../sources/S.p084-087.cancel.json" target="_blank" rel="noopener">Smith locators</a> ·
+        <a href="../evidence/cancellation.md" target="_blank" rel="noopener">Proof guide</a></p>
+      <ul>
+        <li><a href="../atoms/cat-cancel/cat.cancel.moves.proof.yaml" target="_blank" rel="noopener">Filing laws</a> ·
+          <a href="../atoms/cat-cancel/cat.cancel.balance.witness.yaml" target="_blank" rel="noopener">Two-status witness</a></li>
+        <li><a href="../atoms/cat-cancel/cat.cancel.injective.proof.yaml" target="_blank" rel="noopener">Singleton test</a> ·
+          <a href="../atoms/cat-cancel/cat.cancel.surjective.proof.yaml" target="_blank" rel="noopener">Colour test</a> ·
+          <a href="../atoms/cat-cancel/cat.cancel.set.proof.yaml" target="_blank" rel="noopener">Set return</a> ·
+          <a href="../atoms/cat-cancel/cat.cancel.edges.proof.yaml" target="_blank" rel="noopener">Empty cases</a></li>
+        <li><a href="../atoms/cat-cancel/cat.cancel.ends.solution.yaml" target="_blank" rel="noopener">Endpoint proof</a> ·
+          <a href="../atoms/cat-cancel/cat.cancel.loop.proof.yaml" target="_blank" rel="noopener">Loop proof</a> ·
+          <a href="../atoms/cat-cancel/cat.cancel.split.solution.yaml" target="_blank" rel="noopener">Slip solution</a></li>
+      </ul>
+      <p>Draft arguments in <code>Arche.Cancellation</code>.
+        <a href="../../lean/Arche/Lessons/Category/Cancellation.lean" target="_blank" rel="noopener">Lean source</a> ·
+        <a href="../../tests/cancellation.lean" target="_blank" rel="noopener">Public import</a></p>
+      <a href="#split-note">Resume the loop argument</a>
+    </div>
+  </details>
+</main>
+</html>

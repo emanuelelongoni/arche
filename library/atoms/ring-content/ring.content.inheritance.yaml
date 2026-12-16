@@ -1,0 +1,20 @@
+id: ring.content.inheritance
+kind: statement
+cluster: ring-content
+status: draft
+body: A polynomial ring over a unique factorisation domain has unique factorisation.
+source:
+  path: library/sources/R.p151-154.polynomials.json
+  part: inheritance
+references:
+- R.p151-154.inheritance
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Use formal polynomials with domain coefficients.
+- atom: ring.content.unique
+  capability: read
+  reason: Read the extra hypothesis and conclusion separately.
+annotations:
+  quoted:
+  - Theorem 6.2 (2). Apply the unique factorisation instances for ℤ[X] and ℚ[X].

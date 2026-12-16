@@ -2,12 +2,20 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+In [Can you spot a blank card?](two-maps.html), test the two readers,
+[build the topology](two-maps.html#maps) or
+[try the entrances](two-maps.html#entrances). Change a wire, visit the
+matching and gluing squares in another tab and return to your prediction.
+Notes last until reload. The [proof guide](../evidence/two-maps.md)
+includes answers. Native hints and solutions work offline without scripts.
+
 [Can a clock hand stay on its line?](quarter-turn.html) follows one real
 quarter-turn through two choices of field. Try [Roman I, exercise 4.9](quarter-turn.html#nine)
 on its own or check [the clockmaker’s report](quarter-turn.html#report).
 The page works offline with or without scripts. Close the coordinates tab
 to resume your own notes. The [proof guide](../evidence/quarter-turn.md)
 contains answers.
+
 
 In [Can a mirror undo a step?](mirror.html), take a walk on the integers.
 Decide which edits to a string of moves leave the answer unchanged.
@@ -472,6 +480,7 @@ lake env lean ../tests/forks.lean
 lake env lean ../tests/set_quotients.lean
 lake env lean ../tests/evaluation.lean
 lake env lean ../tests/sierpinski.lean
+lake env lean ../tests/two_maps.lean
 lake env lean ../tests/family.lean
 lake env lean ../tests/functions.lean
 lake env lean ../tests/one_probe.lean

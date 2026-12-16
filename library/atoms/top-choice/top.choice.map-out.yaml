@@ -1,0 +1,18 @@
+id: top.choice.map-out
+kind: statement
+cluster: top-choice
+status: draft
+body: 'Give X the final topology for i : A → X and j : B → X. For every space Z and function k
+  : X → Z, k is continuous if and only if k ∘ i and k ∘ j are continuous.'
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: map-out
+references:
+- arche.choice.final
+requires:
+- atom: top.choice.final
+  capability: read
+  reason: Identify the topology on the middle set.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the common last arrow of the two composites.

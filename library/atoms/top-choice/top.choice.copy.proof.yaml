@@ -1,0 +1,38 @@
+id: top.choice.copy.proof
+kind: proof
+cluster: top-choice
+status: draft
+body: Make the first report do all the work. Copying needs {1} open since the lamp’s {1} pulls
+  back to it. Giving C exactly the opens of S makes the first reader continuous. For a constant
+  map every inverse image is empty or the whole source. Thus the spare and its report are continuous.
+  For any machine the first report is h with precisely the same target opens, which proves both
+  implications.
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: copy.proof
+references:
+- arche.choice.cards
+requires:
+- atom: top.sep.example
+  capability: apply
+  reason: At force use the open flash event. At copy use the same topology twice.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At constant check empty and whole inverse images.
+proves: top.choice.copy
+steps:
+- id: force
+  output: The flash singleton must be open on C.
+- id: constant
+  output: Constant readings pass on any source.
+  after:
+  - force
+- id: copy
+  output: On the repaired cards the first report tests h itself.
+  after:
+  - constant
+lean:
+  path: lean/Arche/Lessons/TwoMaps.lean
+  declaration: Arche.TwoMaps.copyTest
+  scope: Includes the necessity of the flash singleton for any candidate, both repaired readers
+    and the criterion on arbitrary machines.

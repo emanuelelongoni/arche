@@ -1,0 +1,33 @@
+id: top.choice.revisit.proof
+kind: proof
+cluster: top-choice
+status: draft
+body: The first report is the identity on S, so is continuous. Trace the second report from the
+  flash backwards. Only 0 is swapped to 1 and copying leaves that number alone. The flash is open
+  in S and its inverse image {0} is absent, so the report fails.
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: revisit.proof
+references:
+- arche.choice.wire
+requires:
+- atom: top.sep.example
+  capability: apply
+  reason: At reject use both the open flash and the missing blank.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At trace use the identity. At reject test the other composite against one open.
+proves: top.choice.revisit
+steps:
+- id: trace
+  output: The first report is the identity while the second pulls the flash back to the blank
+    singleton.
+- id: reject
+  output: The second report violates the inverse-image test.
+  after:
+  - trace
+lean:
+  path: lean/Arche/Lessons/TwoMaps.lean
+  declaration: Arche.TwoMaps.caught
+  scope: Exact flash preimage for the swap, continuity of the copying report and discontinuity
+    of Bool.not after id on the lamp space.

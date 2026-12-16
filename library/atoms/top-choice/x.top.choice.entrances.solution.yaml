@@ -1,0 +1,24 @@
+id: x.top.choice.entrances.solution
+kind: solution
+cluster: top-choice
+status: draft
+body: Keep every subset passing both entrance tests. Inverse images respect the topology rules,
+  so all these sets together give the finest admissible topology. The tests on k⁻¹(D) for D open
+  in Z are exactly the two journey tests on D.
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: entrances.solution
+references:
+- arche.choice.final
+requires:
+- atom: top.choice.greatest.proof
+  capability: apply
+  reason: Construct the topology and compare with every competitor.
+- atom: top.choice.map-out.proof
+  capability: apply
+  reason: Prove both implications for an arbitrary exit.
+solves: x.top.choice.entrances
+lean:
+  path: lean/Arche/Lessons/TwoMaps.lean
+  declaration: Arche.TwoMaps.mapOut
+  scope: Uses finalSpace and greatest for the construction and extremum.

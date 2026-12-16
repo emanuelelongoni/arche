@@ -1,0 +1,18 @@
+id: top.trace.paths
+kind: definition
+cluster: top-trace
+status: draft
+body: A path from x to y in X is a continuous γ ∶ [0, 1] → X with γ(0) = x and γ(1) = y. X is path
+  connected when such a path exists for every ordered pair in X.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: paths
+references:
+- B.p039-042.path
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read continuity for the map on the unit interval.
+- atom: top.family.line
+  capability: read
+  reason: Use the usual real interval.

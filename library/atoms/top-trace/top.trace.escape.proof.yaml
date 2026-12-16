@@ -1,0 +1,34 @@
+id: top.trace.escape.proof
+kind: proof
+cluster: top-trace
+status: draft
+body: Search for a rightmost point. If F were compact its image under the continuous first projection
+  would be compact. This nonempty set of reals would have a greatest element m. It contains 1, hence
+  m ≥ 1 and m + 1 > 0. The graph point over m + 1 contradicts maximality.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: escape.proof
+references:
+- arche.trace.extend
+requires:
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: At project, use continuity of the first projection.
+- atom: top.trace.extrema
+  capability: apply
+  reason: At project, use compactness of the image and attainment of a maximum.
+- atom: top.trace.full
+  capability: apply
+  reason: At exceed, use graph points over both 1 and m + 1.
+proves: top.trace.escape
+steps:
+- id: project
+  output: A compact F would have a maximal abscissa m ≥ 1.
+- id: exceed
+  output: The point at m + 1 supplies a larger one.
+  after:
+  - project
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.escapes
+  scope: Noncompactness uses the positive graph with no cutoff.

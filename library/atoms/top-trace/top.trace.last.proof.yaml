@@ -1,0 +1,45 @@
+id: top.trace.last.proof
+kind: proof
+cluster: top-trace
+status: draft
+body: Keep every visit to zero until the last one is located. The inverse image of the closed singleton
+  {0} is closed by continuity. It is compact in the compact interval and contains 0. Take the greatest
+  time s in it. The final time is excluded and no later time is a zero.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: last.proof
+references:
+- arche.trace.obstruction
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: At collect, use continuity on the time interval.
+- atom: top.sep.closed-set
+  capability: apply
+  reason: At collect, take the closed singleton under inverse image.
+- atom: top.trace.box
+  capability: apply
+  reason: At collect, use compactness of [0, 1].
+- atom: top.sep.cut
+  capability: apply
+  reason: At collect, take a closed subset of a compact interval.
+- atom: top.trace.clock
+  capability: apply
+  reason: At choose, use the greatest member of the nonempty compact set.
+proves: top.trace.last
+steps:
+- id: collect
+  output: The zero set is compact and nonempty.
+- id: choose
+  output: It has a greatest member s.
+  after:
+  - collect
+- id: exclude
+  output: We have s < 1 and every later value is nonzero.
+  after:
+  - choose
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.lastZero
+  scope: The endpoint hypotheses involve only the horizontal coordinate. The ambient curve does not
+    occur.

@@ -1,0 +1,57 @@
+id: top.trace.obstruction.proof
+kind: proof
+cluster: top-trace
+status: draft
+body: Trap the height on a short interval, then force both extrema there. Suppose the path has coordinates
+  x(t), y(t). Take the last zero s of x. Choose b > s so close that y(s) − 1 < y(t) < y(s) + 1 throughout
+  [s, b]. Then x(b) > 0 since there are no negative abscissae and b is after the last zero. For each
+  of 1 and −1 choose a positive abscissa below x(b) giving that height on the graph. The intermediate
+  value theorem forces x to hit it on [s, b]. At a positive abscissa the height is forced. Thus 1
+  < y(s) + 1 and y(s) − 1 < −1, requiring y(s) to be both positive and negative.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: obstruction.proof
+references:
+- arche.trace.obstruction
+requires:
+- atom: top.trace.paths
+  capability: apply
+  reason: At start, use continuity and both endpoint values.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: At start, pass to continuous coordinates.
+- atom: top.trace.last
+  capability: apply
+  reason: At start, take the final zero before time 1.
+- atom: top.trace.clock
+  capability: apply
+  reason: At strip, take a short closed interval to the right. At force, apply the intermediate value
+    theorem to x there.
+- atom: top.trace.full
+  capability: apply
+  reason: At strip and force, rule out negative abscissae and enforce the graph equation at positive
+    ones.
+- atom: top.trace.aim
+  capability: apply
+  reason: At force, hit each requested height with 0 < x < x(b).
+proves: top.trace.obstruction
+steps:
+- id: start
+  output: Use lastZero on the first coordinate.
+- id: strip
+  output: Bound every height on [s, b] and obtain x(b) > 0.
+  after:
+  - start
+- id: force
+  output: Both 1 and −1 must lie in the open height interval.
+  after:
+  - strip
+- id: contradict
+  output: The centre would have both signs.
+  after:
+  - force
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.obstruction
+  scope: For F without cutoff. Each visit uses its own intermediate time, with no order assumption
+    on those times.

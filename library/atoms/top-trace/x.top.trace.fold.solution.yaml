@@ -1,0 +1,27 @@
+id: x.top.trace.fold.solution
+kind: solution
+cluster: top-trace
+status: draft
+body: The continuous image [0, ∞) is connected. The inverse image of the connected singleton {1} splits
+  into the negative and positive points −1 and 1. No colouring of the output can give two different
+  colours to the two inputs.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: fold.solution
+references:
+- arche.trace.fold
+requires:
+- atom: top.trace.reverse.witness
+  capability: apply
+  reason: Apply the image and separation calculations.
+- atom: top.trace.descend.proof
+  capability: apply
+  reason: Explain why the two colours cannot be obtained by composing.
+- atom: top.sierpinski.test
+  capability: apply
+  reason: At the optional return, test only the 1-fibre of the earlier detector.
+solves: x.top.trace.fold
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.fold
+  scope: Use sameReport for the final comparison.

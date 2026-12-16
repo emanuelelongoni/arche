@@ -1,0 +1,18 @@
+id: top.trace.last
+kind: statement
+cluster: top-trace
+status: draft
+body: For any continuous x ∶ [0, 1] → ℝ with x(0) = 0 and x(1) ≠ 0 there is s < 1 with x(s) = 0 and
+  x(t) ≠ 0 for every t > s in [0, 1].
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: last
+references:
+- arche.trace.obstruction
+requires:
+- atom: top.trace.clock
+  capability: read
+  reason: Read the time interval and its order.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read continuity of x.

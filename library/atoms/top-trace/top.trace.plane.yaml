@@ -1,0 +1,26 @@
+id: top.trace.plane
+kind: statement
+cluster: top-trace
+status: draft
+body: In the real plane use maximum coordinate distance. A point belongs to the closure exactly when
+  every open neighbourhood meets the set, equivalently when it is a limit of a sequence in the set.
+  Limits are coordinatewise and unique. Closed intervals and their products are closed.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: plane
+references:
+- arche.trace.setup
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: Read the ball and distance tests.
+- atom: top.family.compact
+  capability: read
+  reason: Read closure and neighbourhood.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness of the box.
+annotations:
+  quoted:
+  - Use Prod.dist_eq, Metric.mem_closure_iff, mem_closure_iff, mem_closure_iff_seq_limit, continuous_fst,
+    continuous_snd, tendsto_nhds_unique_of_forall and isClosed_Icc.prod.

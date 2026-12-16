@@ -1,0 +1,42 @@
+id: top.trace.forward.proof
+kind: proof
+cluster: top-trace
+status: draft
+body: Take a continuous colouring k into the discrete pair. For any two points x and y choose a path
+  γ from x to y. Then k ∘ γ is continuous on the connected time interval, so its values at 0 and 1
+  agree. Thus k(x) = k(y). The test gives connectedness.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: forward.proof
+references:
+- B.p039-042.forward-proof
+requires:
+- atom: top.trace.test
+  capability: apply
+  reason: At start, reduce the conclusion to equality of two colours. At read, apply the test on the
+    interval.
+- atom: top.trace.paths
+  capability: apply
+  reason: At choose, obtain γ with the required endpoints.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At read, compose two continuous maps.
+- atom: top.trace.intervals
+  capability: apply
+  reason: At read, use connectedness of the entire time interval.
+proves: top.trace.forward
+steps:
+- id: start
+  output: Fix a continuous colouring and two points.
+- id: choose
+  output: Pick a path with those endpoints.
+  after:
+  - start
+- id: read
+  output: Evaluate the constant composite at times 0 and 1.
+  after:
+  - choose
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.byPaths
+  scope: Path existence quantified over every ordered pair. No nonempty hypothesis.

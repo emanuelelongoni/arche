@@ -1,0 +1,19 @@
+id: x.top.trace.colour
+kind: problem
+cluster: top-trace
+status: draft
+body: For every space X prove that the following tests agree. X has no disjoint nonempty open cover
+  by two sets. Every continuous function X → {0, 1} with discrete target is constant. Include the
+  empty space and use pairwise equality of outputs.
+source:
+  path: library/sources/B.x2.1.json
+  part: colour
+references:
+- B.x2.1
+requires:
+- atom: top.trace.connected
+  capability: read
+  reason: Parse the first condition.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read continuity and the discrete topology.

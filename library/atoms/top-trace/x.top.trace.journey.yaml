@@ -1,0 +1,25 @@
+id: x.top.trace.journey
+kind: problem
+cluster: top-trace
+status: draft
+body: Use the discrete pair criterion and connectedness of intervals. Prove that path connectedness
+  implies connectedness. Then prove that a continuous image of a connected space is connected, with
+  the subspace topology.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: journey
+references:
+- arche.trace.tasks
+requires:
+- atom: top.trace.paths
+  capability: read
+  reason: Read the path hypothesis and the endpoint conditions.
+- atom: top.trace.test
+  capability: read
+  reason: Use pairwise constancy as a test for connectedness.
+- atom: top.trace.intervals
+  capability: read
+  reason: The unit interval result is supplied.
+- atom: top.limits.quoted-subspace
+  capability: read
+  reason: At the second hint, one may restrict a target to the image.

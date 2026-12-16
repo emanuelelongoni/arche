@@ -1,0 +1,39 @@
+id: fld.draw.cut.proof
+kind: proof
+cluster: straightedge
+status: draft
+body: Write the line y = mx+r when possible and the circle as x²+y²+ex+fy+g = 0. Substitution gives
+  leading term (1+m²)x², linear coefficient 2mr+fm+e and constant r²+fr+g. The positive leading
+  coefficient permits square completion. Recover y on the line. For a vertical line exchange coordinates.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: cut.proof
+references:
+- arche.draw.double.answer
+proves: fld.draw.cut
+steps:
+- id: solve
+  output: Solve the line in a coordinate with nonzero coefficient.
+  after: []
+- id: substitute
+  output: Form a genuine quadratic.
+  after:
+  - solve
+- id: recover
+  output: Use the line to recover the other coordinate.
+  after:
+  - substitute
+requires:
+- atom: fld.draw.plane
+  capability: read
+  reason: Read Cartesian points, the line and circle equations and field of definition.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use closure under real field operations and divide only by a nonzero number.
+- atom: fld.draw.square
+  capability: apply
+  reason: Complete the quadratic in the free coordinate.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.cut
+  scope: Both coordinates, including vertical lines and tangency.

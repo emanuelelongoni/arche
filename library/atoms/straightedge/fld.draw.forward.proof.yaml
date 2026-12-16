@@ -1,0 +1,66 @@
+id: fld.draw.forward.proof
+kind: proof
+cluster: straightedge
+status: draft
+body: Keep the right to prolong any existing tower. Numbers obtainable this way form a field, since
+  two requests can be met in succession. A square root needs either no extension or a single quadratic
+  step. From rational starting data induct on drawing rules. Join with the difference normal, expand
+  the circle, eliminate two lines, substitute for a line crossing a circle and subtract two circles.
+  Start from ℚ and request both coordinates in succession.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: forward.proof
+references:
+- arche.draw.double.answer
+proves: fld.draw.forward
+steps:
+- id: extend
+  output: Preserve previous numbers by extending any tower.
+  after: []
+- id: square
+  output: Check square roots.
+  after:
+  - extend
+- id: induct
+  output: Handle all drawings.
+  after:
+  - square
+- id: start
+  output: Apply the result from ℚ.
+  after:
+  - induct
+requires:
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+- atom: fld.draw.plane
+  capability: read
+  reason: Read Cartesian points, the line and circle equations and field of definition.
+- atom: fld.draw.tower
+  capability: read
+  reason: Read inclusions of real fields starting at ℚ with degree exactly two at each step.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use closure under real field operations and divide only by a nonzero number.
+- atom: fld.draw.step
+  capability: apply
+  reason: Add a missing square root.
+- atom: fld.draw.join
+  capability: apply
+  reason: Obtain a line over the current field up to scale.
+- atom: fld.draw.swing
+  capability: apply
+  reason: Expand each compass instruction.
+- atom: fld.draw.cross
+  capability: apply
+  reason: Eliminate nonparallel lines.
+- atom: fld.draw.cut
+  capability: apply
+  reason: Use a single quadratic for both coordinates.
+- atom: fld.draw.circles
+  capability: apply
+  reason: Reduce two circles to a line and circle.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.forward
+  scope: A common finite tower for both coordinates in the inductive drawing model.

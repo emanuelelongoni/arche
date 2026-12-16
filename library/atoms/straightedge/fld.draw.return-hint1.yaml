@@ -1,0 +1,26 @@
+id: fld.draw.return-hint1
+kind: explanation
+cluster: straightedge
+status: draft
+body: Try continuity and Eisenstein at two. What happens when z first enters a tower?
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: return-hint1
+references:
+- arche.draw.return
+requires:
+- atom: x.fld.draw.return
+  capability: read
+  reason: Keep the givens and the requested method.
+- atom: top.loops.interval
+  capability: apply
+  reason: Use intermediate values.
+- atom: fld.draw.tests
+  capability: apply
+  reason: Apply Eisenstein at the prime two.
+- atom: fld.draw.tower
+  capability: read
+  reason: Read inclusions of real fields starting at ℚ with degree exactly two at each step.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Interpret the degree as dimension over the indicated field.

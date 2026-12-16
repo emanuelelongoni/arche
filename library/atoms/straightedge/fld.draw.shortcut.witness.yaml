@@ -1,0 +1,45 @@
+id: fld.draw.shortcut.witness
+kind: witness
+cluster: straightedge
+status: draft
+body: By continuity X⁴−2X−2 takes value zero between 1 and 2 since its endpoint values are −3 and
+  10. A root there has degree four yet belongs to no real quadratic tower. The criterion excludes
+  the mark.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: shortcut.witness
+references:
+- arche.draw.return.answer
+refutes: fld.draw.shortcut
+requires:
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+- atom: fld.draw.tower
+  capability: read
+  reason: Read inclusions of real fields starting at ℚ with degree exactly two at each step.
+- atom: fld.choices.generator
+  capability: read
+  reason: Read the least generated field and minimal polynomial.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Interpret the degree as dimension over the indicated field.
+- atom: fld.draw.shortcut
+  capability: read
+  reason: Check both the degree premise and failed construction.
+- atom: top.loops.interval
+  capability: apply
+  reason: Apply intermediate values on the real interval.
+- atom: fld.draw.quartic
+  capability: apply
+  reason: Verify the degree.
+- atom: fld.draw.block
+  capability: apply
+  reason: Exclude all containing towers.
+- atom: fld.draw.criterion
+  capability: apply
+  reason: Convert a supposed mark to a tower.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.counterexample
+  scope: A root strictly between one and two, degree four and no construction.

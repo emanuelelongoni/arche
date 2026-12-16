@@ -1,0 +1,53 @@
+id: fld.draw.required.proof
+kind: proof
+cluster: straightedge
+status: draft
+body: Insert ℚ(z) between ℚ and the finite tower endpoint E supplied by the drawing. Its degree
+  divides the degree of E. Every divisor of a power of two is a power of two.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: required.proof
+references:
+- arche.draw.double.answer
+proves: fld.draw.required
+steps:
+- id: insert
+  output: Use membership to obtain the inclusion.
+  after: []
+- id: divide
+  output: Apply finite tower divisibility.
+  after:
+  - insert
+- id: prime
+  output: Use prime-power divisors.
+  after:
+  - divide
+requires:
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+- atom: fld.choices.generator
+  capability: read
+  reason: Read the least generated field and minimal polynomial.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Interpret the degree as dimension over the indicated field.
+- atom: fld.draw.tower
+  capability: read
+  reason: Read inclusions of real fields starting at ℚ with degree exactly two at each step.
+- atom: fld.draw.forward
+  capability: apply
+  reason: Find the containing field.
+- atom: fld.draw.size
+  capability: apply
+  reason: Identify the endpoint degree.
+- atom: fld.tower.obstruction
+  capability: apply
+  reason: Insert the generated field into the finite top field.
+- atom: fld.draw.prime
+  capability: apply
+  reason: Identify divisors of powers of two.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.required
+  scope: A power of two for the simple extension degree of any real axis mark.

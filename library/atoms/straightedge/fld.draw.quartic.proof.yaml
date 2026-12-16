@@ -1,0 +1,53 @@
+id: fld.draw.quartic.proof
+kind: proof
+cluster: straightedge
+status: draft
+body: Apply Eisenstein at 2. The leading 1 is odd, all lower coefficients are even, and four does
+  not divide −2. The polynomial is primitive since it is monic, hence irreducibility passes from
+  ℤ to ℚ. It is the minimal polynomial, of degree four.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: quartic.proof
+references:
+- arche.draw.return.answer
+proves: fld.draw.quartic
+steps:
+- id: prime
+  output: Check 2.
+  after: []
+- id: transfer
+  output: Use primitivity.
+  after:
+  - prime
+- id: degree
+  output: Read the minimum.
+  after:
+  - transfer
+requires:
+- atom: fld.choices.generator
+  capability: read
+  reason: Read the least generated field and minimal polynomial.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Interpret the degree as dimension over the indicated field.
+- atom: fld.draw.tests
+  capability: apply
+  reason: Apply Eisenstein at the prime two.
+- atom: ring.content.transfer
+  capability: apply
+  reason: Pass irreducibility from ℤ to ℚ.
+- atom: fld.choices.binomial
+  capability: apply
+  reason: Use only the monic irreducible test for minimality.
+- atom: fld.choices.powers
+  capability: apply
+  reason: Read a simple extension degree from its minimal polynomial.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.quarticDegree
+  scope: Degree four for every real root by Eisenstein and primitive transfer.
+relations:
+- relation: contrasts-with
+  target: ring.reduction.test
+  reason: M052 needs an irreducible reduction. Here the prime enters through Eisenstein and divisibility
+    of the constant term.

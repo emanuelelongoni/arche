@@ -1,0 +1,24 @@
+id: fld.draw.tests
+kind: explanation
+cluster: straightedge
+status: draft
+body: Quote Eisenstein over ℤ at 2 for a primitive polynomial with odd leading coefficient, all
+  lower coefficients even and constant coefficient indivisible by four.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: tests
+references:
+- arche.draw.return.answer
+requires:
+- atom: ring.content.gcd
+  capability: read
+  reason: Read primitive content.
+- atom: ring.content.criteria
+  capability: read
+  reason: Test irreducibility in the indicated ring.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Distinguish leading and constant coefficients.
+annotations:
+  quoted:
+  - Polynomial.irreducible_of_eisenstein_criterion.

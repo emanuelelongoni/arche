@@ -1,0 +1,19 @@
+id: fld.draw.order
+kind: statement
+cluster: straightedge
+status: draft
+body: No constructible real edge has cube two.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: order
+references:
+- A.p448-451.orders
+requires:
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+relations:
+- relation: contrasts-with
+  target: fld.cube.radical
+  reason: M045 permits a cube-root adjunction in its radical tower. This construction allows only
+    real quadratic steps.

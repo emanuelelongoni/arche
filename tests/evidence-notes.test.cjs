@@ -159,10 +159,20 @@ async function exercise(page, route, scripted) {
   return { notes: notes.length, visits: indexes.length, downloads }
 }
 
-// The cubic keeps all attempts on one page but shows one question at a time.
-// Traverse the same document twice so every evidence visit protects all four notes.
-async function exerciseCube(page, url, route) {
-  const entries = ['#missing', '#moves', '#series', '#exchange']
+// These readings keep all attempts in one document and show one question at a time.
+// Traverse each twice so every evidence visit protects all the notes.
+const questionSets = {
+  'library/study/cube-routes.html': {
+    entries: ['#missing', '#moves', '#series', '#exchange'],
+    expected: /CubeRoutes|F\.p147-150\.cube/
+  },
+  'library/study/straightedge.html': {
+    entries: ['#double', '#ink', '#build', '#return'],
+    expected: /Straightedge/
+  }
+}
+
+async function exerciseQuestions(page, url, route, {entries, expected}) {
   const notes = []
   const visited = new Set()
   let visits = 0
@@ -196,7 +206,7 @@ async function exerciseCube(page, url, route) {
       const link = links.nth(i)
       assert.equal(await link.getAttribute('target'), '_blank')
       assert.match(await link.getAttribute('rel'), /\bnoopener\b/)
-      if (await inspect(page, link, /CubeRoutes|F\.p147-150\.cube/)) downloads++
+      if (await inspect(page, link, expected)) downloads++
       visited.add(position)
       visits++
     }
@@ -228,10 +238,10 @@ test('unsaved notes survive local evidence visits on every offline reading', asy
     const route = await guide(native)
     if (!route.notes) continue
     assert.ok(route.files, path + ' has no evidence links')
-    if (path === 'library/study/cube-routes.html') {
+    if (questionSets[path]) {
       for (const [mode, page] of [['without', native], ['with', scripted]]) {
         await t.test(path + ' ' + mode + ' scripts', async sub => {
-          const result = await exerciseCube(page, url, route)
+          const result = await exerciseQuestions(page, url, route, questionSets[path])
           sub.diagnostic(result.notes + ' notes, ' + result.visits + ' visits, ' + result.downloads + ' downloads')
         })
       }

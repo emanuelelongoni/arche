@@ -134,3 +134,4 @@ import Arche.Lessons.Factors
 import Arche.Lessons.Balance
 import Arche.Lessons.Presentation
 import Arche.Lessons.Rings.Reduction
+import Arche.Lessons.Straightedge

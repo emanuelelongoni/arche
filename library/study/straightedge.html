@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How far can a compass reach? · Archē</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:40em;padding:1.2em;color:#202b31;background:#fffdf7;
+font:1.17rem/1.53 Georgia,serif;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.13;color:#183d46;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3rem)}
+section{border-top:1px solid #a48b6a;margin-top:1.8em;padding-top:.45em}
+section:target{border-top:3px solid #a8491b}
+a,summary{color:#006157}
+summary{cursor:pointer;font-weight:bold}
+summary:hover{text-decoration:underline}
+a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #ac4510;outline-offset:3px}
+nav,small,label{font:1rem/1.5 system-ui,sans-serif}
+label{display:block;color:#833612}
+textarea{display:block;font:inherit;width:100%;margin:.45em 0 1em;padding:.6em;
+border:1px solid #9a7349;background:#fff}
+details{margin:.75em 0;padding:.6em .8em;border-left:3px solid #96b5ab;background:#f0f5f0}
+details.answer{background:transparent;border-color:#a8491b}
+nav{margin:1em 0;display:flex;flex-wrap:wrap;gap:.45em 1.2em}
+@supports selector(section:has(:target)){
+main:has(section:target,section :target) section:not(:target):not(:has(:target)),
+main:not(:has(section:target,section :target)) section:not(#double){display:none}
+}
+</style>
+<main>
+<header>
+<small>Archē · Aluffi VII §3 · Fields and geometry</small>
+<h1>How far can a compass reach?</h1>
+<p>Imagine watching a drawing through a keyhole. You can see the tip of
+the pencil, but the rest of the picture is hidden. Could a single mark
+betray a breach of the rules?</p>
+<small>Each question stands alone. Keep this tab open for your notes.
+They last until reload. Close any new tab to resume here.</small>
+</header>
+<nav aria-label="Questions">
+<a href="#double">1 · Two orders</a>
+<a href="#ink">2 · Ink</a>
+<a href="#build">3 · The workshop</a>
+<a href="#return">4 · A new order</a>
+</nav>
+<section id="double" tabindex="-1">
+<h2>1 · Two orders</h2>
+<p>A tiler and a box maker each bring a unit edge. One wants a square
+of area two, the other a cube of volume two. Each needs just one mark,
+the positive length of the new edge on a number line. Can you promise
+both marks? For each order, either explain how to make the mark or
+prove that every finite attempt fails.</p>
+<p>On the real plane start at O = (0,0) and P = (1,0). With an unmarked
+straightedge join two distinct marked points. With a compass draw a
+circle centred at one mark through another. Mark intersections of two
+distinct figures. Either crossing is yours to choose. Repeat as often
+as you like, but finish in finitely many moves.</p>
+<label for="orders">Your promise, and a reason you could defend</label>
+<textarea id="orders" rows="4"></textarea>
+<details><summary>Orders hint 1 · What is being doubled?</summary>
+<p>Write s² = 2 for the square and t³ = 2 for the cube. Both answers
+are real lengths. If you have marked 2 on the number line, can a
+circle turn that horizontal distance into the right height for the tile?</p></details>
+<details><summary>Orders hint 2 · Keep a list of numbers</summary>
+<p>Let F be a subfield of ℝ containing the coordinates used so far.
+Try substituting y = mx + r in a circle equation. How much larger a field
+would you need for both crossings? Think about what happens to field
+degrees as you repeat.</p>
+<p>New to [E : F], the dimension of E as a vector space over F?
+Try <a href="tower-basis.html#relay" target="_blank" rel="noopener">the relay</a>
+for the divisibility step. Here the base field will be ℚ. Return to the
+question of what can enter the list.</p></details>
+<details class="answer"><summary>Compare the two orders</summary>
+<h3>A mark for the tiler</h3>
+<p>Make a circle do the squaring. If the ends of its horizontal
+diameter are −2 and 1, its centre is −½. At the vertical axis its
+equation becomes (½)² + y² = (3/2)². Take the upper crossing.
+Its height √2 is the requested edge. A circle centred at O through
+that crossing copies the length onto the positive horizontal axis.</p>
+<p>How do we get those axes and halves? <a href="#build">The workshop</a>
+builds them from O and P alone. In particular it constructs either
+sign of a real square root of any marked nonnegative number.
+Here √2 has degree two over ℚ. The polynomial X² − 2 bounds its
+minimal degree from above, and the familiar irrationality of √2
+rules out degree one.</p>
+<h3>What would stop the box maker?</h3>
+<p>The point of the circle calculation is that we can bound the cost
+of <em>every</em> move, even in a drawing we have never seen.
+Here are the field facts we use. Write F(x) for the smallest field
+containing F and x. For an algebraic x, [F(x) : F] equals the
+degree of its minimal polynomial, the monic polynomial of least
+degree over F vanishing at x. It divides every polynomial over F
+vanishing there. Field degrees multiply along finite towers.</p>
+<p><strong>Keep old work.</strong> A real quadratic tower starts
+at ℚ. Each step is an inclusion of real fields of degree two.
+Zero steps are allowed. Call a number ready if <em>any</em> such
+tower can be prolonged to include it. This lets two separate drawings
+share a page. Extend first for one number, then for the other.
+Their sum and product now lie in the same field, as do negatives
+and reciprocals of nonzero entries. The ready numbers form a field
+containing ℚ.</p>
+<p><strong>Pay for one square.</strong> If x² is ready, extend until
+x² lies in the current field F. If x is missing, adjoin it.
+The polynomial X² − x² over F bounds the degree by two and
+x outside F rules out one. That gives a genuine quadratic step.
+Thus x too is ready. This works for either sign.</p>
+<p><strong>Watch each stroke.</strong> Start with rational
+coordinates. Joining two marks, swinging a circle and crossing two
+nonparallel lines need only field arithmetic. Try
+<a href="#ink">the three calculations</a> from exercise 3.5.
+For a line, use any one equation with ready coefficients. Multiplying
+the equation by a nonzero constant leaves the line unchanged.</p>
+<p>Now cross y = mx + r with x² + y² + ex + fy + g = 0.
+Here all five coefficients are ready. Substitution gives
+Ax² + Bx + C = 0 with A = 1 + m², B = 2mr + fm + e
+and C = r² + fr + g. Since A is positive we can recover x from
+2Ax + B. Its square is B² − 4AC, so it is ready, and y follows
+from the line. This includes tangencies. For a vertical line
+exchange x and y before solving.</p>
+<p>For two circles subtract their equations. The square terms
+disappear. At a common point the result must be a genuine line,
+since otherwise only a constant remains and it must vanish,
+making the circles identical. Cross this line with the first circle.
+That accounts for every possible mark.</p>
+<p><strong>Count.</strong> So a constructible length z belongs to
+some top field E, by starting with ℚ. Each step multiplies the degree
+by two, so [E : ℚ] = 2ⁿ after n steps. Now insert the field we
+actually care about, ℚ ⊆ ℚ(z) ⊆ E. Multiplication of degrees makes
+[ℚ(z) : ℚ] a divisor of 2ⁿ and hence itself a power of two.
+Notice the word <em>divisor</em>. The drawing may have used extra marks.</p>
+<p><strong>Read the order again.</strong> The box needs the unique
+real t = ∛2. Use the <a href="root-choices.html#cube" target="_blank" rel="noopener">cubic calculation</a>.
+The irrationality of ∛2 and injectivity of real cubing exclude
+a rational cube root. The prime-exponent binomial test makes
+X³ − 2 irreducible over ℚ. It vanishes at t and is monic, so t has
+degree three. The prime 3 cannot divide a power of 2.
+No finite drawing can fulfil the second order.</p>
+<p>If you proposed taking a cube root, look at
+<a href="cube-routes.html#missing" target="_blank" rel="noopener">the radical problem</a>.
+Which instruction has the box maker been quietly given there?</p>
+<p><strong>Keep the distinction.</strong> An actual real quadratic tower
+containing z suffices, as <a href="#build">the workshop</a> proves.
+A degree alone supplies no such sequence. Test that gap on
+<a href="#return">a new order</a>.</p>
+<a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Straightedge.lean">Orders certificate</a>
+</details>
+<a href="#orders">Resume the two orders</a>
+</section>
+<section id="ink" tabindex="-1">
+<h2>2 · Ink on the page</h2>
+<p>Aluffi VII, exercise 3.5. Let F be a subfield of the real numbers.
+Say a line or circle is defined over F if it has an equation of its usual form
+with coefficients in F. Take two points A and B with coordinates in F.</p>
+<ol>
+<li>Show that the line joining A and B is defined over F.</li>
+<li>Show this also for the circle centred at A through B.</li>
+<li>For two distinct nonparallel lines defined over F, prove that both
+coordinates of their intersection lie in F.</li>
+</ol>
+<label for="scratch">Which divisions can you justify?</label>
+<textarea id="scratch" rows="3"></textarea>
+<details><summary>Ink hint 1 · Keep the vertical line</summary>
+<p>Try a line equation without picking a slope. For a circle,
+which is easier to write down from the points, its radius or the square
+of its radius?</p></details>
+<details><summary>Ink hint 2 · Two cancellations</summary>
+<p>For the last part write ax + by + c = 0 and ex + fy + g = 0.
+Multiply the first by f and the second by b. Now eliminate x instead.
+What does the common denominator detect?</p></details>
+<details class="answer"><summary>Compare the three calculations</summary>
+<p>Our aim is to stay inside the field using only arithmetic. Write
+A = (u,v), B = (s,t). We need A and B distinct for the join.
+One point alone would leave the line unspecified.</p>
+<p><strong>Join.</strong> Set a = v − t, b = s − u and c = −au − bv.
+The equation ax + by + c = 0 holds at A by choice of c. At B the
+remainder is (v − t)(s − u) + (s − u)(t − v) = 0.
+At least one of a and b is nonzero, even for a vertical line.</p>
+<p><strong>Swing.</strong> Set (x − u)² + (y − v)² = (s − u)² + (t − v)².
+Expansion gives x² + y² − 2ux − 2vy + c = 0 with a fresh
+c = u² + v² − (s − u)² − (t − v)². Every coefficient lies in F.
+Even a zero radius gives this equation if the convention permits it.</p>
+<p><strong>Cross.</strong> Write the two lines as ax + by + c = 0
+and ex + fy + g = 0. Nonparallel means D = af − be ≠ 0.
+Subtract b times the second equation from f times the first, then e
+times the first from a times the second. This gives
+x = (bg − cf)/D and y = (ce − ag)/D. All inputs are in F and
+division by D is allowed.</p>
+<p>Try your calculation on a vertical first line. If you had to assume
+b ≠ 0, where could you have waited before dividing?</p>
+<a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Straightedge.lean">Ink certificate</a>
+</details>
+<a href="#double">Back to the two orders</a>
+</section>
+<section id="build" tabindex="-1">
+<h2>3 · The workshop</h2>
+<p>You have a certificate for a real number z. Starting from ℚ it lists
+finitely many nested real fields, each of degree two over its predecessor,
+with z in the last. Degree means dimension over the smaller field.
+Does that give you a way to mark (z,0)?</p>
+<p>Start from (0,0) and (1,0). Join distinct marks by a line, draw a circle
+centred at a mark through another, and mark intersections of distinct
+figures. Build subtraction, division by a nonzero number and a real square root
+of a nonnegative input. Use them to justify every step of the certificate.
+Explain where multiplication enters.</p>
+<label for="desk">Which operation do you want to build first?</label>
+<textarea id="desk" rows="4"></textarea>
+<details><summary>Workshop hint 1 · Make a vertical</summary>
+<p>Two marks on the horizontal axis can serve as centres.
+Draw a circle at each through the other. Where is the line through
+the crossings? Which two verticals would be useful for division?</p></details>
+<details><summary>Workshop hint 2 · Force the quotient</summary>
+<p>Take s ≠ 0 on the horizontal axis and u on the vertical.
+Where does their joining line cut x = 1? For the square root
+of r try putting −r and 1 at opposite ends of a diameter.</p></details>
+<details class="answer"><summary>Build the instructions</summary>
+<p>Let a mark for u mean (u,0). We will make the marked numbers
+into a field and then spend one square root on each new element.</p>
+<p><strong>Subtract.</strong> Join the initial points for the horizontal
+axis. A circle at u through s puts 2u − s on the axis too. If u = s
+keep the old mark. To bisect the interval between distinct u and s,
+draw the two circles centred at the ends through each other.
+They both pass through the points with horizontal coordinate
+(u + s)/2 and heights ±d where d² = 3(s − u)²/4. Indeed the squared
+horizontal offset is (s − u)²/4 and the two squares add to (s − u)².
+Since d can be chosen positive, joining the crossings gives the vertical
+through the midpoint. This describes the two marks you get for free
+from the compass. You need no prior mark for d.</p>
+<p>Bisect from 0 to u to mark u/2, keeping 0 if u = 0.
+Reflect s about that half to get u − s. Subtraction gives negatives
+and addition. Bisect between −1 and 1 for the vertical axis and
+between 0 and 2 for the post x = 1. A circle centred at the origin
+copies a mark between axes. Choose the side for its sign and
+keep the origin for zero.</p>
+<p><strong>Divide.</strong> Join (s,0) and (0,u), with s ≠ 0.
+Their line ux + sy − us = 0 meets the post in
+(1,h) where h = u − u/s. To bring h home, draw the circles
+centred at (0,0) and (0,1) through (1,h). Both also pass through
+(−1,h) because changing that sign preserves both squared distances.
+Join these two points and cross the vertical axis to obtain (0,h).
+Copy h across and subtract it from u. Now you have u/s.
+For a product divide u by 1/s, taking the zero product directly
+if s = 0. So the marked numbers form a field and include ℚ.</p>
+<p><strong>Extract.</strong> Take r ≥ 0 already marked. The midpoint
+of −r and 1 is c = (1 − r)/2. Draw the circle centred at (c,0)
+through (1,0). At (0,y), the equation reads c² + y² = (1 − c)²,
+or y² = r. Both signs work. Copy the desired height to the number line.</p>
+<p><strong>Read the tower.</strong> Suppose every element of F is
+markable and [E : F] = 2. For x in E outside F the minimal polynomial
+has degree at most two, by the dimension bound, and at least two,
+since a linear equation would place x in F. Write it as X² + bX + c,
+with b,c in F. Then (2x + b)² = b² − 4c. Extract the appropriate
+real square root, subtract b and halve. This marks x. Induction
+from ℚ now reaches z, even if the last field contains much more than z.</p>
+<p>You can stop here. To test what the list of fields contributed,
+try <a href="#return">a new order</a> supplied with just one degree.</p>
+<a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Straightedge.lean">Workshop certificate</a>
+</details>
+<a href="#double">Back to the two orders</a>
+</section>
+<section id="return" tabindex="-1">
+<h2>4 · A new order</h2>
+<p>A customer offers a rule for length z. If [ℚ(z) : ℚ] is a
+power of two, surely we can mark (z,0). Test this claim on
+f(X) = X⁴ − 2X − 2. Show that a real root lies between 1 and 2.
+Find its degree and decide whether it can be marked. Then say
+what information an order must supply to guarantee a construction.</p>
+<p>Here ℚ(z) is the smallest real field containing ℚ and z.
+The degree counts dimensions over ℚ. Begin with (0,0) and (1,0),
+using only joins of distinct marks, circles centred at a mark through
+a mark, and intersections of distinct figures. You may use the
+real tower criterion. A number is markable exactly when it lies in
+some finite tower from ℚ of successive degree-two real extensions.
+In particular its degree must divide a power of two.</p>
+<label for="ticket">Your verdict, with a reason for each implication</label>
+<textarea id="ticket" rows="4"></textarea>
+<details><summary>New hint 1 · Where could it enter?</summary>
+<p>Use continuity for existence and Eisenstein at 2 for the degree.
+If a tower works, look at its first field containing a chosen root z.
+What degree does z have over the preceding field F?</p></details>
+<details><summary>New hint 2 · Keep just two terms</summary>
+<p>Write z² = −bz − c with b,c in F. Reduce f(z) to Az + B.
+If A is nonzero, where was z already? What can you eliminate
+from the two resulting equations?</p></details>
+<details class="answer"><summary>Check the new order</summary>
+<p>Look for a number in an <em>earlier</em> field whose degree
+would already have made the drawing impossible.</p>
+<p><strong>Check the offer.</strong> The polynomial is continuous,
+with f(1) = −3 and f(2) = 10. Take a root z between them by the
+intermediate value theorem. Eisenstein applies at 2. The leading
+coefficient is 1, all others are divisible by 2, and 4 does not divide
+the constant term. This gives irreducibility over the integers and,
+by primitivity, over ℚ. Thus f is the minimal polynomial and z has
+degree four. The customer has met the numerical condition.</p>
+<p><strong>Inspect the first new field.</strong> Suppose z enters a
+tower. Degree four rules out the starting field ℚ. Let F be the field
+just before z appears. Over F, the minimal polynomial has degree
+at most two by the next step's dimension and more than one because
+z is new. So z² + bz + c = 0 for some b,c in F.</p>
+<p><strong>Find the hidden demand.</strong> Subtract
+(z² − bz + b² − c)(z² + bz + c) from f(z). This leaves
+Az + B = 0, where A = −b³ + 2bc − 2 and
+B = c² − b²c − 2. If A were nonzero, z = −B/A would already
+belong to F. Thus A and B both vanish.</p>
+<p>In A the troublesome term is bc. Square the relation
+−b³ + 2bc = 2 to bring in c². Now
+4 = b⁶ + 4b²(c² − b²c) = b⁶ + 8b² using B.
+So b² in F is a root of Y³ + 8Y − 4.</p>
+<p><strong>Check that cubic.</strong> Any rational root would be
+an integer by the monic integral root theorem. For an integer at
+most zero the value is negative. At an integer at least one it is
+positive. Hence there is no rational root. A reducible cubic over
+a field has a linear factor, so this cubic is irreducible over ℚ.
+That gives b² degree three. Yet F is a stage in a real quadratic
+tower, which would make b² markable. Its degree forbids that.</p>
+<p>The customer must supply a real quadratic tower containing the
+length, or equivalent construction instructions. A power of two
+alone cannot promise a drawing. Compare the box maker's ∛2.
+There the forbidden degree was on the order itself. Here it emerged
+from a hypothetical drawing.</p>
+<a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Straightedge.lean">New order certificate</a>
+· <a target="_blank" rel="noopener" href="../evidence/straightedge.md">Proof guide</a>
+</details>
+<a href="#double">Return to the box maker</a>
+</section>
+</main>
+</html>

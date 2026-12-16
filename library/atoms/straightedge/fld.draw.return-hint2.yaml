@@ -1,0 +1,27 @@
+id: fld.draw.return-hint2
+kind: explanation
+cluster: straightedge
+status: draft
+body: Reduce with z² = −bz−c for the element newly in the tower. If the remainder is Az+B, what
+  happens when A ≠ 0?
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: return-hint2
+references:
+- arche.draw.return
+requires:
+- atom: x.fld.draw.return
+  capability: read
+  reason: Keep the givens and the requested method.
+- atom: fld.draw.bounds
+  capability: apply
+  reason: Use the minimal polynomial degree bound and exclude degree one outside the field.
+- atom: fld.draw.tower
+  capability: read
+  reason: Read inclusions of real fields starting at ℚ with degree exactly two at each step.
+- atom: fld.choices.generator
+  capability: read
+  reason: Read the least generated field and minimal polynomial.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use closure under real field operations and divide only by a nonzero number.

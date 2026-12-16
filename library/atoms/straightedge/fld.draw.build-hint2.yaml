@@ -1,0 +1,24 @@
+id: fld.draw.build-hint2
+kind: explanation
+cluster: straightedge
+status: draft
+body: Join (s,0) to (0,u) for nonzero s. Where does it meet x = 1? Try a diameter from −r to 1 for
+  a square root of r ≥ 0.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: build-hint2
+references:
+- arche.draw.build
+requires:
+- atom: x.fld.draw.build
+  capability: read
+  reason: Keep the givens and the requested method.
+- atom: fld.draw.plane
+  capability: read
+  reason: Read Cartesian points, the line and circle equations and field of definition.
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use closure under real field operations and divide only by a nonzero number.

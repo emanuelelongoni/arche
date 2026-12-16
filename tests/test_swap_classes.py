@@ -1,0 +1,59 @@
+"""M051 at the public catalogue and source boundaries."""
+import json
+
+import yaml
+
+from conftest import REPO, run_tool
+
+
+def read(*args):
+    result = run_tool(*args)
+    assert result.returncode == 0, result.stdout + result.stderr
+    return json.loads(result.stdout)
+
+
+def needs(key):
+    record = REPO / f"library/atoms/swap-classes/{key}.yaml"
+    return {r["atom"]: r["capability"] for r in yaml.safe_load(record.read_text())["requires"]}
+
+
+def test_the_first_pile_needs_no_cosets_and_the_direct_proof_needs_no_actions():
+    slips = read("source.py", "x.grp.slips.sort")
+    assert slips["assignment"] == "M051"
+    assert slips["appearances"] == ["arche.slips.sort"]
+    assert "grp.cosets.coset" not in needs("x.grp.slips.sort")
+    assert "grp.actions.orbit-stabiliser-bijection" not in needs("x.grp.slips.count")
+    direct = needs("grp.slips.size.proof-cosets")
+    assert "grp.actions.orbit-stabiliser-bijection" not in direct
+    assert direct["grp.cosets.coset-equality"] == "apply"
+    orbit = needs("grp.slips.size.proof-action")
+    assert "grp.cosets.coset-equality" not in orbit
+    assert orbit["grp.actions.orbit-stabiliser-bijection"] == "apply"
+
+
+def test_restriction_changes_the_actor_without_giving_away_the_counterexample():
+    result = read("source.py", "x.grp.slips.pin")
+    assert result["appearances"] == ["arche.slips.pin"]
+    assert "grp.slips.lost.witness" not in needs("x.grp.slips.pin")
+    assert "grp.slips.size" not in needs("x.grp.slips.pin")
+    assert needs("x.grp.slips.pin.solution")["grp.slips.lost.witness"] == "apply"
+    assert needs("grp.slips.lost.witness")["grp.slips.piles"] == "apply"
+
+
+def test_example_110_is_an_inline_demand_and_preserves_the_printed_boundary():
+    result = read("source.py", "x.grp.slips.equation")
+    assert result["appearances"] == ["A.p214-217.q02"]
+    prompt = result["occurrences"]["A.p214-217.q02"]
+    assert prompt["role"] == "prompt" and prompt["section"] == "IV.1.3"
+    assert (prompt["pdf"], prompt["printed"], prompt["y"]) == ([214, 214], [191, 191], 287.3)
+    solution = read("source.py", "x.grp.slips.equation.solution")
+    assert solution["appearances"] == ["arche.slips.return"]
+    assert needs("grp.slips.equation.proof")["grp.actions.orbits-partition"] == "apply"
+    assert "grp.slips.lost.witness" not in needs("x.grp.slips.equation")
+
+
+def test_new_labels_and_the_target_set_are_explained_at_direct_entry():
+    assert needs("x.grp.slips.pin")["grp.actions.action"] == "read"
+    assert needs("x.grp.slips.pin")["grp.foundations.subgroup-conventions"] == "read"
+    assert needs("x.grp.slips.equation")["grp.slips.key"] == "read"
+    assert needs("grp.slips.size.proof-action")["grp.cosets.index"] == "read"

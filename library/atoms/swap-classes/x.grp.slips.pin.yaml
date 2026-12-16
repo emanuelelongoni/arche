@@ -1,0 +1,44 @@
+id: x.grp.slips.pin
+kind: problem
+cluster: swap-classes
+status: draft
+body: Let H ≤ S₃ consist of the permutations fixing 1. Act by conjugation on all of S₃. List H,
+  the stabiliser and orbit of t = (1 2), and decide if t lies in H. Test whether the same outputs
+  remain available, naming an output that settles it.
+source:
+  path: library/sources/A.p210-213.printer.json
+  part: pin
+references:
+- arche.slips.pin
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Treat renamings as bijections and apply the rightmost first.
+- atom: grp.permutations.cycle
+  capability: compute
+  reason: Follow a swap or a three-cycle, including the inverse trip.
+- atom: grp.foundations.subgroup-conventions
+  capability: read
+  reason: Read H ≤ G as a restriction on the permitted labels.
+- atom: grp.actions.action
+  capability: read
+  reason: Read the acting group separately from the set on which it acts.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Test which allowed moves fix the specified point.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Count distinct outputs as the destinations of the specified point.
+task:
+  tools: Use direct evaluation or restriction of an action.
+  hints:
+  - prompt: After g(1) = 1 what can g do to the other two seats?
+    requires:
+    - atom: grp.permutations.symmetric-group
+      capability: read
+      reason: Treat renamings as bijections and apply the rightmost first.
+  - prompt: Write down the two renamed entries of the swap for each g.
+    requires:
+    - atom: grp.permutations.cycle
+      capability: compute
+      reason: Follow a swap or a three-cycle, including the inverse trip.

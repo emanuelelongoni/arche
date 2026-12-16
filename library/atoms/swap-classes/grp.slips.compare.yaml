@@ -1,0 +1,32 @@
+id: grp.slips.compare
+kind: comparison
+cluster: swap-classes
+status: draft
+body: For any group and any a the two class bijections agree. Every coset has a representative g
+  and both take its coset to gag⁻¹. The action route imports well-definedness and bijectivity. The
+  direct calculation exposes the equality test. Finiteness enters only the numerical division.
+source:
+  path: library/sources/A.p210-213.printer.json
+  part: compare
+references:
+- arche.slips.compare
+requires:
+- atom: grp.slips.size.proof-action
+  capability: apply
+  reason: Use the value of the orbit pairing on a representative.
+- atom: grp.slips.size.proof-cosets
+  capability: apply
+  reason: Compare it with the directly constructed coset map.
+- atom: grp.cosets.class-size-is-index
+  capability: apply
+  reason: Use the arbitrary-group pairing, before dividing orders.
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: Use the general conjugation pairing on each representative.
+compares:
+- grp.slips.size.proof-action
+- grp.slips.size.proof-cosets
+lean:
+  path: lean/Arche/Lessons/Actions/SwapClasses.lean
+  declaration: Arche.SwapClasses.sameRule
+  scope: Equality of the two equivalences for every group and element by evaluating a representative.

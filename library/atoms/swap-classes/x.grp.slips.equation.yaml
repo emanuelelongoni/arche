@@ -1,0 +1,46 @@
+id: x.grp.slips.equation
+kind: problem
+cluster: swap-classes
+status: draft
+body: Verify the class formula 6 = 1 + 2 + 3 for S₃. Identify all classes, the centre and the indices
+  of centralisers of representatives of the non-singleton classes.
+source:
+  path: library/sources/A.p214-217.q02.json
+  part: equation
+references:
+- A.p214-217.q02
+requires:
+- atom: grp.slips.key
+  capability: read
+  reason: Use e, t, u, v, r and r⁻¹ in the printer’s convention.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Treat renamings as bijections and apply the rightmost first.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Use the range of all gag⁻¹ as the class of a.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Check commutation with every group element.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Read C as the subgroup commuting with the indicated instruction.
+- atom: grp.cosets.index
+  capability: read
+  reason: Read [G:C] as the number of left cosets.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: Identify the formula to check in S₃.
+task:
+  tools: Use the partition into classes and the class-size rule.
+  hints:
+  - prompt: Hold the instruction fixed while changing g.
+    requires:
+    - atom: grp.actions.conjugacy-class
+      capability: read
+      reason: Use the range of all gag⁻¹ as the class of a.
+  - prompt: Try trt⁻¹ and test central elements first against t, then v, using the key.
+    requires:
+    - atom: grp.slips.key
+      capability: read
+      reason: Use e, t, u, v, r and r⁻¹ in the printer’s convention.

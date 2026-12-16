@@ -1,0 +1,28 @@
+id: x.grp.slips.count.solution
+kind: solution
+cluster: swap-classes
+status: draft
+body: Both counts give 3 with C = {e,t}. Orbit–stabiliser supplies the bijection. The direct argument
+  proves it using the test g⁻¹h ∈ C and gives eC, vC and uC with partners t, r⁻¹ and r. Each map
+  sends gC to gtg⁻¹.
+source:
+  path: library/sources/A.p210-213.printer.json
+  part: count.solution
+references:
+- arche.slips.compare
+requires:
+- atom: grp.slips.size.proof-action
+  capability: apply
+  reason: Use the value of the orbit pairing on a representative.
+- atom: grp.slips.size.proof-cosets
+  capability: apply
+  reason: Compare it with the directly constructed coset map.
+- atom: grp.slips.compare
+  capability: apply
+  reason: Explain why the maps agree and identify the saved step.
+solves: x.grp.slips.count
+lean:
+  path: lean/Arche/Lessons/Actions/SwapClasses.lean
+  declaration: Arche.SwapClasses.sameRule
+  scope: Pointwise agreement of the constructions. byAction, byCosets and blocks certify the numerical
+    and labelled answers.

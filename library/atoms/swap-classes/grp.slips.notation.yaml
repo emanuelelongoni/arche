@@ -1,0 +1,27 @@
+id: grp.slips.notation
+kind: representation
+cluster: swap-classes
+status: draft
+body: For conjugation g·a = gag⁻¹ write [a] for its orbit and C(a) for its stabiliser, Aluffi’s
+  Z_G(a). The term attached to one non-singleton class in the finite class formula is [G:C(a)].
+source:
+  path: library/sources/A.p210-213.printer.json
+  part: notation
+references:
+- A.p210-213.printer
+- A.p210-213.fix
+- A.p210-213.class
+- A.p210-213.summand
+requires:
+- atom: grp.actions.conjugation-action
+  capability: read
+  reason: Identify the element action, orbit and stabiliser.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Read C as the subgroup commuting with the indicated instruction.
+- atom: grp.cosets.index
+  capability: read
+  reason: Read [G:C] as the number of left cosets.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: Locate the contribution attached to a chosen representative.

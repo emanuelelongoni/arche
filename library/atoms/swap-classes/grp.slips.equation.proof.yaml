@@ -1,0 +1,65 @@
+id: grp.slips.equation.proof
+kind: proof
+cluster: swap-classes
+status: draft
+body: Conjugating e gives e. The printer gives the three swaps for t. For r the labels e,r,r⁻¹ give
+  r, and t,u,v give r⁻¹ by direct evaluation. This exhausts S₃ and changing a representative repeats
+  its class. Only e,t commute with t, and v moves t. Therefore only e is central. The indices at
+  r and t equal the class sizes 2 and 3, giving 6 = 1 + 2 + 3.
+source:
+  path: library/sources/A.p214-217.q02.json
+  part: equation.proof
+references:
+- arche.slips.return
+requires:
+- atom: grp.slips.key
+  capability: read
+  reason: Use e, t, u, v, r and r⁻¹ in the printer’s convention.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Treat renamings as bijections and apply the rightmost first.
+- atom: grp.permutations.cycle
+  capability: compute
+  reason: Follow a swap or a three-cycle, including the inverse trip.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Six different labels exhaust S₃ because 3! = 6.
+- atom: grp.slips.piles
+  capability: apply
+  reason: List all swap outputs and see that v moves t.
+- atom: grp.slips.size
+  capability: apply
+  reason: Read the centraliser of t and its index.
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: Identify classes with orbits for the partition theorem.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: One representative suffices for each disjoint class.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Check commutation with every group element.
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: Convert the size of the cycle class to a centraliser index.
+proves: grp.slips.formula
+steps:
+- id: print
+  output: The three ranges have sizes 1, 2 and 3.
+- id: exhaust
+  output: Every class equals one of these.
+  after:
+  - print
+- id: centre
+  output: Only e commutes with everyone.
+  after:
+  - exhaust
+- id: sum
+  output: The two indices give the remaining terms.
+  after:
+  - centre
+lean:
+  path: lean/Arche/Lessons/Actions/SwapClasses.lean
+  declaration: Arche.SwapClasses.equation
+  scope: alone, swaps, roundTrips and turns give the ranges. allClasses proves exhaustion. centre
+    checks t and v. equation counts both indices.

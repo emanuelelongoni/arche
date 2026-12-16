@@ -1,0 +1,24 @@
+id: x.grp.slips.pin.solution
+kind: solution
+cluster: swap-classes
+status: draft
+body: H = {e,v}, and t is outside H. The stabiliser is the intersection H ∩ {e,t} = {e}. The orbit
+  {t,u} misses v although v itself is an allowed label. Under unrestricted renaming u prints v.
+source:
+  path: library/sources/A.p210-213.printer.json
+  part: pin.solution
+references:
+- arche.slips.restrict
+requires:
+- atom: grp.slips.key
+  capability: read
+  reason: Use e, t, u, v, r and r⁻¹ in the printer’s convention.
+- atom: grp.slips.lost.witness
+  capability: apply
+  reason: Read the allowed moves, test the stabiliser and name the missing output.
+solves: x.grp.slips.pin
+lean:
+  path: lean/Arche/Lessons/Actions/SwapClasses.lean
+  declaration: Arche.SwapClasses.restricted
+  scope: The subgroup, membership failure, restricted stabiliser and orbit and lost output for this
+    action.

@@ -89,3 +89,38 @@ for (const scripts of [true, false]) {
     assert.ok(await fits(page))
   })
 }
+
+test('inspect the proofs, failed tests and source offline while keeping the solution closed', async t => {
+  const page = await open(t)
+  await reveal(page, /^Inspect.*evidence/i)
+  assert.match(await read(page), /Arche\.Balance\.counters/)
+  assert.ok(await fits(page))
+  for (const [name, pattern] of [
+    ['Source map', /A\.p198-201\.homology/],
+    ['Composite proof', /Arche\.Balance\.test/],
+    ['Vanishing proof', /Arche\.Balance\.vanishing/],
+    ['Counter solution', /Arche\.Balance\.counters/],
+    ['Transfer solution', /Arche\.Balance\.transfer/],
+    ['Missed pair', /Arche\.Balance\.missed/],
+    ['Changed arrow', /Arche\.Balance\.changed/],
+    ['Lean source', /theorem parity/],
+    ['Public import', /#print axioms Arche.Balance.counters/],
+    ['Proof guide', /M050\/A.p194-197/],
+  ]) {
+    const arrival = Promise.race([
+      page.waitForEvent('popup').then(tab => ({ tab })),
+      page.waitForEvent('download').then(download => ({ download }))
+    ])
+    await link(page, new RegExp('^' + name + '$', 'i'))
+    const { tab, download } = await arrival
+    if (tab) {
+      assert.match(await tab.locator('body').innerText(), pattern)
+      await tab.close()
+    } else {
+      let text = ''
+      for await (const chunk of await download.createReadStream()) text += chunk
+      assert.match(text, pattern)
+    }
+  }
+  assert.doesNotMatch(await read(page), /ℤ\/2ℤ/)
+})

@@ -16,6 +16,13 @@ The page works offline with or without scripts. Close the coordinates tab
 to resume your own notes. The [proof guide](../evidence/quarter-turn.md)
 contains answers.
 
+In [Can you clear both counters?](balance.html), turn a knob and
+test what a lamp can tell you. Start instead with a
+[transfer between two accounts](balance.html#transfer) and bring
+that argument back to the counters. Keep the tab open for your
+notes. Both entries work offline with or without scripts. The
+[proof guide](../evidence/balance.md) contains answers.
+
 In [Can a mirror undo a step?](mirror.html), take a walk on the integers.
 Decide which edits to a string of moves leave the answer unchanged.
 Carry the same relation to a [four-hour clock](mirror.html#clock).

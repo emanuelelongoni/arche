@@ -9,7 +9,6 @@
   main { overflow-wrap: anywhere }
   .rule { color: var(--green); text-align: center }
   p a { display: inline }
-  svg .arrow { fill: var(--green) }
 </style>
 <header><strong>Archē</strong> Algebra · Middle homology</header>
 <main>
@@ -35,7 +34,8 @@ turn connects the readings, and give the addition law on labels
 when you add readings coordinate by coordinate. Which group is this?
 Decide whether the arrows form a complex and whether it is exact
 in the middle. Now change just f to h(n) = (2n, n). What breaks
-when you try to form the same quotient?</p>
+when you try to form the same quotient of lit readings by the
+changes the knob makes?</p>
 <label for="prediction">My prediction, a test reading and my reason</label>
 <textarea id="prediction" rows="4" autocomplete="off"></textarea>
 <p class="note">Start with integer arithmetic. The proof uses addition
@@ -98,7 +98,7 @@ labels have to respect addition as well. Close that tab and
   Yet (1, 1) is lit and 2n = 1 has no integer solution. We have B
   strictly inside K.</p>
   <h3>2 · Put the arrows in order</h3>
-  <p>Here is the test in any sequence of modules over one ring.
+  <p>Here is the test in any sequence of left modules over one ring.
   At a middle term V write f from U to V for the incoming linear
   map and g from V to W for the outgoing one. Their composite goes
   from U to W, first f, then g.</p>
@@ -113,11 +113,14 @@ labels have to respect addition as well. Close that tab and
   An <strong>exact sequence</strong> has equality at every term.
   Our complex already fails in degree 1.</p>
   <h3>3 · Measure what the knob misses</h3>
-  <p>The inclusion lets us treat the image as a submodule of the
-  kernel. In that smaller home we can take the quotient</p>
+  <p>Write K for the outgoing kernel in V. The inclusion lets us
+  view f as a map into K. Take its image B there. Both are
+  submodules by the usual kernel and image theorem.
+  Now B ≤ K, so the quotient makes sense.</p>
   <p class="rule">H = ker g / im f.</p>
-  <p>This is the homology at V. Use the quotient rule. Two kernel
-  elements represent the same class just when their difference
+  <p>This is the homology at V. We use the usual quotient module
+  rule for K/B. Two kernel elements represent the same class
+  just when their difference
   is in the image. Add classes by adding representatives. In
   particular a class is zero precisely when its representative
   lies in the image. So if every class is zero the kernel lies
@@ -187,5 +190,24 @@ labels have to respect addition as well. Close that tab and
     <a href="#prediction">Back to the counters</a>
   </div></details>
 </section>
+<details class="evidence"><summary>Inspect the evidence · includes answers</summary><div>
+  <p>Aluffi III §§7.1 and 7.3 give the tests and the quotient.
+    The two challenges and arguments are Archē’s. Links open a new tab
+    or a local file. Close it to keep working.</p>
+  <ul>
+    <li><a href="../sources/A.p194-197.complex.json" target="_blank" rel="noopener">Source map</a> ·
+        <a href="../evidence/balance.md" target="_blank" rel="noopener">Proof guide</a></li>
+    <li><a href="../atoms/balance/mod.balance.test.proof.yaml" target="_blank" rel="noopener">Composite proof</a> ·
+        <a href="../atoms/balance/mod.balance.vanishing.proof.yaml" target="_blank" rel="noopener">Vanishing proof</a></li>
+    <li><a href="../atoms/balance/x.mod.balance.counters.solution.yaml" target="_blank" rel="noopener">Counter solution</a>
+        in <code>Arche.Balance.counters</code> ·
+        <a href="../atoms/balance/x.mod.balance.transfer.solution.yaml" target="_blank" rel="noopener">Transfer solution</a>
+        in <code>Arche.Balance.transfer</code></li>
+    <li><a href="../atoms/balance/mod.balance.filled.witness.yaml" target="_blank" rel="noopener">Missed pair</a> ·
+        <a href="../atoms/balance/mod.balance.changed.witness.yaml" target="_blank" rel="noopener">Changed arrow</a></li>
+    <li><a href="../../lean/Arche/Lessons/Balance.lean" target="_blank" rel="noopener">Lean source</a> ·
+        <a href="../../tests/balance.lean" target="_blank" rel="noopener">Public import</a></li>
+  </ul>
+</div></details>
 </main>
 </html>

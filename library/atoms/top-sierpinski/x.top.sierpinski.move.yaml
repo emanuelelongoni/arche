@@ -1,0 +1,22 @@
+id: x.top.sierpinski.move
+kind: problem
+cluster: top-sierpinski
+status: draft
+body: Each site x is assigned a site h(x) in another space Y. Copy any continuous row f on Y to
+  X by giving x the value f(h(x)). Does preserving every continuous row characterise continuity
+  of h? For a failed inverse image, exhibit a row that catches the failure.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: move
+references:
+- arche.sierpinski.move
+requires:
+- atom: top.sierpinski.copy
+  capability: read
+  reason: In the first hint follow a site through both maps.
+- atom: top.limits.continuity
+  capability: read
+  reason: Test the inverse image in two stages.
+- atom: top.sierpinski.rows
+  capability: read
+  reason: In the second hint determine whether a proposed row qualifies.

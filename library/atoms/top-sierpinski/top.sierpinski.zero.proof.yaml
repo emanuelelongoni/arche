@@ -1,0 +1,30 @@
+id: top.sierpinski.zero.proof
+kind: proof
+cluster: top-sierpinski
+status: draft
+body: Test the new singleton. Continuity forces the zeroes to form an open. Conversely the empty
+  and whole target have inverse images ∅ and X, both open, so the test on zeroes suffices.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: zero.proof
+references:
+- arche.sierpinski.repair
+requires:
+- atom: top.sierpinski.reverse
+  capability: apply
+  reason: At require use the open {0}. At exhaust check that all target opens appear.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At exhaust use the guaranteed opens of X and the criterion for continuity.
+proves: top.sierpinski.zero
+steps:
+- id: require
+  output: Continuity makes the zeroes open.
+- id: exhaust
+  output: The other two inverse images are automatically open.
+  after:
+  - require
+lean:
+  path: lean/Arche/Lessons/Sierpinski.lean
+  declaration: Arche.Sierpinski.test
+  scope: Take b = false. The source space is arbitrary.

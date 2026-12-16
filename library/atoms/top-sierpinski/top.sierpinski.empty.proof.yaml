@@ -1,0 +1,39 @@
+id: top.sierpinski.empty.proof
+kind: proof
+cluster: top-sierpinski
+status: draft
+body: There is no possible disagreement. Every subset is empty because there are no sites. The
+  empty row exists, its ones form the open ∅ and hence it qualifies. Any rival agrees in every
+  column since there are none. Also ∅ = X is the unique open.
+source:
+  path: library/sources/B.p022-025.sierpinski.json
+  part: empty.proof
+references:
+- arche.sierpinski.reconstruct
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: At subset use openness of ∅.
+- atom: top.sierpinski.test
+  capability: apply
+  reason: At qualify use the empty fibre.
+- atom: cat.products.arrows
+  capability: apply
+  reason: At unique compare outputs on the empty domain.
+proves: top.sierpinski.empty
+steps:
+- id: subset
+  output: Every subset is ∅ and this subset is open.
+- id: qualify
+  output: The empty function has open one-fibre.
+  after:
+  - subset
+- id: unique
+  output: No pair of functions can differ at any site.
+  after:
+  - qualify
+lean:
+  path: lean/Arche/Lessons/Sierpinski.lean
+  declaration: Arche.Sierpinski.noSites
+  scope: Take b = true. Proves unique existence on both sides, the fibre and equality of the two
+    empty subsets.

@@ -1,0 +1,43 @@
+id: top.sierpinski.repair.proof
+kind: proof
+cluster: top-sierpinski
+status: draft
+body: Use the same mark for reading and writing. Read zeroes to get an open. Given open U, write
+  0 on U and 1 elsewhere. This row qualifies because reading the zeroes gives U. In the other direction
+  each 0 gets marked and restored as 0 and each 1 stays unmarked and is restored as 1. With no
+  sites the only subset is ∅ and the unique empty row qualifies since its zero-fibre is ∅.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: repair.proof
+references:
+- arche.sierpinski.repair
+requires:
+- atom: top.sierpinski.zero
+  capability: apply
+  reason: At read and write test continuity by the zero-fibre, also for the empty row.
+- atom: cat.products.arrows
+  capability: apply
+  reason: At return and empty use pointwise equality including on the empty domain.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At empty use openness of ∅.
+proves: top.sierpinski.repair
+steps:
+- id: read
+  output: Read an open by taking zeroes.
+- id: write
+  output: Write a qualifying row whose zeroes recover the open.
+  after:
+  - read
+- id: return
+  output: Both possible entries are restored wherever they occur.
+  after:
+  - write
+- id: empty
+  output: With no sites both sides are singletons.
+  after:
+  - return
+lean:
+  path: lean/Arche/Lessons/Sierpinski.lean
+  declaration: Arche.Sierpinski.classify
+  scope: Take b = false, exchanging both operations. noSites false checks the empty survey.

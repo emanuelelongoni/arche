@@ -1,0 +1,25 @@
+id: x.top.sierpinski.column
+kind: problem
+cluster: top-sierpinski
+status: draft
+body: For each setting z in a space Z choose a continuous row a(z) from X to S. Give the rows the
+  pointwise topology. When is the choice continuous? Use only opens of Z and the column entries.
+  You may use the pointwise test.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: column
+references:
+- arche.sierpinski.column
+requires:
+- atom: top.sierpinski.rows
+  capability: read
+  reason: In the first hint interpret one entry in a fixed column.
+- atom: top.family.product
+  capability: read
+  reason: Interpret the topology on the rows.
+- atom: top.family.test
+  capability: read
+  reason: Use the supplied criterion for a continuous choice.
+- atom: top.limits.continuity
+  capability: read
+  reason: In the second hint take an inverse image in the space of settings.

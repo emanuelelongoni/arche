@@ -1,0 +1,21 @@
+id: top.sierpinski.catch
+kind: statement
+cluster: top-sierpinski
+status: draft
+body: For h from X to Y with an open U in Y whose inverse image is not open in X, χᵤ is continuous
+  but χᵤ ∘ h is not.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: catch
+references:
+- arche.sierpinski.audit
+requires:
+- atom: top.sierpinski.copy
+  capability: read
+  reason: Read the copy under test.
+- atom: top.sierpinski.write
+  capability: read
+  reason: Read the selected row.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the failure hypothesis.

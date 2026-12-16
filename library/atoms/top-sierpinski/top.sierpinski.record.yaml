@@ -1,0 +1,17 @@
+id: top.sierpinski.record
+kind: statement
+cluster: top-sierpinski
+status: draft
+body: For open U in X, χᵤ is continuous into S and its one-fibre is U.
+source:
+  path: library/sources/B.p022-025.sierpinski.json
+  part: record
+references:
+- B.p022-025.sierpinski
+requires:
+- atom: top.sierpinski.write
+  capability: read
+  reason: Read the two entry values.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the openness hypothesis and the fibre.

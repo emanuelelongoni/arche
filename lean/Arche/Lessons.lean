@@ -97,6 +97,7 @@ import Arche.Lessons.Attachment
 import Arche.Lessons.Family
 import Arche.Lessons.CountableBase
 import Arche.Lessons.Separation
+import Arche.Lessons.Sierpinski
 import Arche.Lessons.FunctionSpace
 import Arche.Lessons.Rings.Witt
 import Arche.Lessons.Rings.WittConventions

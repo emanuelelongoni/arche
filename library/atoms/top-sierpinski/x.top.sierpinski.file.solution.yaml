@@ -1,0 +1,29 @@
+id: x.top.sierpinski.file.solution
+kind: solution
+cluster: top-sierpinski
+status: draft
+body: Read the ones. The other inverse images are ∅ and X, always open. Write 1 in an open patch
+  and 0 outside it. This qualifies and restores the patch. Rewriting a row restores each of its
+  entries. Thus all and only the opens appear. With no sites the empty function and the empty subset
+  are the sole row and patch.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: file.solution
+references:
+- arche.sierpinski.restore
+requires:
+- atom: top.sierpinski.classify.proof
+  capability: apply
+  reason: Apply the two inverse laws to recover each record uniquely.
+- atom: top.sierpinski.restore.proof
+  capability: apply
+  reason: Use the family equality on the named sites.
+- atom: top.sierpinski.empty.proof
+  capability: apply
+  reason: Count the empty row and sole patch.
+solves: x.top.sierpinski.file
+lean:
+  path: lean/Arche/Lessons/Sierpinski.lean
+  declaration: Arche.Sierpinski.classify
+  scope: Round trips for b = true. The set equality uses restore true and the count uses noSites
+    true.

@@ -1,0 +1,23 @@
+id: fld.cube.moves-hint2
+kind: explanation
+cluster: cube-routes
+status: draft
+body: Try different prime subfield degrees. Compare the tower law and the finite Galois count.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: moves-hint2
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.tower.degree
+  capability: apply
+  reason: Make each degree a divisor.
+- atom: fld.cube.galois
+  capability: apply
+  reason: Count automorphisms in a finite Galois extension.
+references:
+- arche.cube.moves

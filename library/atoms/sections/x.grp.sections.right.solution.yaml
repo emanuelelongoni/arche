@@ -1,0 +1,35 @@
+id: x.grp.sections.right.solution
+kind: solution
+cluster: sections
+status: draft
+body: Right multiplication gives h(x) = (m(x)r(x), x). Left multiplication by i(c(x)) gives room c(x),
+  so c has values 0, 0, 4. The value 4 differs from 1. Now h(1)h(1) = (0, 2) and h(2) = (4, 2), so fₕ(1,
+  1) = −4 = 3. Both rooms for t are zero. The change is 3, as given by D(c) = 0 − 4 + 0 at this pair.
+  The opposite sign gives 4 and D(r) gives −1 = 6.
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: right.solution
+references:
+- arche.sections.right.answer
+requires:
+- atom: x.grp.sections.right
+  capability: read
+  reason: Read t, r, h and the three predictions.
+- atom: grp.sections.room
+  capability: apply
+  reason: Read the room and floor of a product in the stated order, including multiplication by i(a).
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute both addition and multiplication of residues, keeping moduli 7 and 3 separate.
+- atom: grp.extensions.section
+  capability: read
+  reason: Read πs = id and the lift of the identity.
+- atom: grp.sections.differential
+  capability: apply
+  reason: Substitute the multiplier action and write Aluffi’s differential in additive quotient notation.
+solves: x.grp.sections.right
+lean:
+  declaration: Arche.Sections.Room.side
+  path: lean/Arche/Lessons/Sections.lean
+  scope: Room.fromRight converts the adjustment. Room.side checks the product at (1, 1) and the three
+    predictions.

@@ -1,0 +1,21 @@
+id: x.fld.cube.moves
+kind: problem
+cluster: cube-routes
+status: draft
+body: Which permutations of the three roots, including the turn 0 → 1 → 2 → 0, arise from ℚ-automorphisms
+  of E? Compare the possibilities for K. Account for composition on the whole field.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: moves
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+references:
+- arche.cube.moves

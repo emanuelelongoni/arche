@@ -101,6 +101,7 @@ import Arche.Lessons.SwapField
 import Arche.Lessons.Involution
 import Arche.Lessons.TowerBasis
 import Arche.Lessons.RootChoices
+import Arche.Lessons.CubeRoutes
 import Arche.Lessons.Fixing
 import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.LeftIdentity
@@ -126,6 +127,8 @@ import Arche.Lessons.FunctionSpace
 import Arche.Lessons.Rings.Witt
 import Arche.Lessons.Rings.WittConventions
 import Arche.Lessons.Rings.Residues
+import Arche.Lessons.Sections
 import Arche.Lessons.Factors
 import Arche.Lessons.Balance
+import Arche.Lessons.Presentation
 import Arche.Lessons.Rings.Reduction

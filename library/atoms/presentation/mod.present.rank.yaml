@@ -1,0 +1,21 @@
+id: mod.present.rank
+kind: refuted-claim
+cluster: presentation
+status: draft
+body: Two integer matrices of size two by two with equal rational rank always have isomorphic integral
+  cokernels as abelian groups.
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: rank
+references:
+- arche.present.gear.answer
+requires:
+- atom: mod.present.rational
+  capability: read
+  reason: Test the antecedent in the rational plane.
+- atom: mod.present.cokernel
+  capability: read
+  reason: Read the integral quotient.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Read the asserted additive isomorphism.

@@ -1,0 +1,40 @@
+id: fld.cube.recover.proof
+kind: proof
+cluster: cube-routes
+status: draft
+body: Keep the first two roots and divide. Their quotient x₁/x₀ is ζ since a ≠ 0, so E contains
+  a and ζ. The reverse inclusion follows because every root is a power of ζ times a.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: recover.proof
+proves: fld.cube.recover
+steps:
+- id: divide
+  output: Recover ζ inside E.
+  after: []
+- id: generate
+  output: Obtain both inclusions.
+  after:
+  - divide
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.closure
+  capability: read
+  reason: Read E by its generators.
+- atom: fld.cube.roots
+  capability: apply
+  reason: Use x₀, x₁ and the exhaustion by the three labels.
+- atom: ring.witt.field
+  capability: apply
+  reason: Form a quotient in E with nonzero denominator.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.recover
+  scope: Equality of intermediate fields inside ℂ.
+references:
+- arche.cube.missing.answer

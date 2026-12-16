@@ -1,0 +1,22 @@
+id: fld.cube.maps
+kind: representation
+cluster: cube-routes
+status: draft
+body: A ℚ-automorphism of a field here is a bijection to itself respecting the field operations
+  and fixing all rationals. Let G be the group of these maps on E. Read products rightmost first
+  in both G and S₃, numbering the labels 0,1,2.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: maps
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.choices.embedding
+  capability: read
+  reason: Read a bijective self-embedding.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Use composition on the three labels.
+references:
+- arche.cube.moves.answer

@@ -1,0 +1,33 @@
+id: mod.present.diagonal
+kind: statement
+cluster: presentation
+status: draft
+body: For positive n let Dₙ(u,v) = (2u,nv) on ℤ². Reduction of the first coordinate modulo 2 and
+  the second modulo n is onto with kernel im Dₙ. It induces a linear isomorphism coker Dₙ ≅ C₂ ×
+  Cₙ. There are 2n classes.
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: diagonal
+references:
+- arche.present.diagonal
+requires:
+- atom: mod.present.cokernel
+  capability: read
+  reason: Interpret the quotient of the output plane.
+- atom: mod.balance.linear
+  capability: read
+  reason: Read the kernel and surjectivity assertions.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Cₖ denotes residues modulo k with addition.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Take pairs of residues.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Read the bijection on residue labels.
+relations:
+- relation: illuminates
+  target: grp.abelian.quotient-from-the-diagonal
+  reason: The same remainder rule appears for row relations once the matrix is transposed. Here
+    both coordinates are torsion and no divisibility chain is assumed.

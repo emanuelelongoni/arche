@@ -1,0 +1,25 @@
+id: mod.present.walk-hint2
+kind: explanation
+cluster: presentation
+status: draft
+body: Subtract twice the first column from the second. Subtract the first row from the second. Which
+  change relabels counts and which relabels points? Which points give two zero remainders in the
+  new coordinates?
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: walk-hint2
+references:
+- arche.present.walk
+requires:
+- atom: x.mod.present.walk
+  capability: read
+  reason: Use exactly the two given columns.
+- atom: mod.present.bases
+  capability: apply
+  reason: Track the different jobs of input and output coordinates.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Try divisibility in the new coordinates.
+- atom: mod.present.cokernel
+  capability: apply
+  reason: Compare the zero label with the image.

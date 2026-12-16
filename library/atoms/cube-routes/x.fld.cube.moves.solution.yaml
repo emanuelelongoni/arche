@@ -1,0 +1,35 @@
+id: x.fld.cube.moves.solution
+kind: solution
+cluster: cube-routes
+status: draft
+body: The only possible real image of a forces identity on K. On E take the root permutation and
+  compose rightmost first. The six-element count proves that the injection is onto.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: moves.solution
+solves: x.fld.cube.moves
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.home
+  capability: apply
+  reason: Exclude a move of a in K.
+- atom: fld.cube.action
+  capability: apply
+  reason: Compose using the label rule.
+- atom: fld.cube.all
+  capability: apply
+  reason: Realise each permutation uniquely.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.bothActions
+  scope: Identity on K, all permutations on E and their product rule.
+references:
+- arche.cube.moves.answer

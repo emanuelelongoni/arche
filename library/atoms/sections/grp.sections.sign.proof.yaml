@@ -1,0 +1,48 @@
+id: grp.sections.sign.proof
+kind: proof
+cluster: sections
+status: draft
+body: In A, rewrite x · c(y) − c(xy) + c(x) as x · c(y) + (−c(xy)) + c(x). Commute c(x) to the front and
+  reassociate. This does not require c(1) = 0. For two normalised sections use the change rule and substitute
+  the equality.
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: sign.proof
+references:
+- arche.sections.change
+requires:
+- atom: grp.sections.differential
+  capability: read
+  reason: Start with the three terms of Aluffi’s D.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Commute elements inside the additive kernel, never the lifts in G.
+- atom: grp.sections.change
+  capability: apply
+  reason: Read the plus sign in front of the reordered terms for the normalised correction.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read the injective kernel map i, the projection π and exactness at G.
+- atom: grp.extensions.section
+  capability: read
+  reason: Read πs = id and the lift of the identity.
+- atom: grp.sections.action
+  capability: read
+  reason: Read x · a through conjugation by a lift of x.
+- atom: grp.sections.cocycle
+  capability: read
+  reason: Use the defining equation and normalised factor-set notation for each section.
+proves: grp.sections.sign
+steps:
+- id: reorder
+  output: The formulas agree on all functions.
+  after: []
+- id: substitute
+  output: A change of normalised section adds D(c).
+  after:
+  - reorder
+lean:
+  declaration: Arche.Sections.aluffi
+  path: lean/Arche/Lessons/Sections.lean
+  scope: reorder compares the two additive expressions for arbitrary functions. sign and aluffi substitute
+    in the actual section change.

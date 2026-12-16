@@ -1,0 +1,22 @@
+id: mod.present.rational
+kind: definition
+cluster: presentation
+status: draft
+body: For a two by two integer matrix, read the same columns over ℚ and take the dimension of their
+  image as a rational vector space. This is rational rank. Use dimension two for the full rational
+  plane.
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: rational
+references:
+- arche.present.gear
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Use a linear map of rational planes.
+- atom: lin.maps.coordinates
+  capability: read
+  reason: Use the two usual coordinates in ℚ².
+- atom: lin.coords.basis
+  capability: read
+  reason: Read dimension as the number of basis vectors.

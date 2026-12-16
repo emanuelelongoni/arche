@@ -1,0 +1,25 @@
+id: fld.cube.translations
+kind: statement
+cluster: cube-routes
+status: draft
+body: For σ in G with label permutation p, σ belongs to H exactly when p(i) = p(0) + i modulo three
+  for every i.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: translations
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.fix
+  capability: read
+  reason: Interpret H as the pointwise fixer of M.
+references:
+- F.cube.labels
+- arche.cube.chain.answer

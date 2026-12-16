@@ -22,12 +22,15 @@ Opening key `M025/S.p305-308/evaluation/two-matchings`. This guide contains answ
 2. [The square](../study/bidual.html#square). Read from here without
    either calculation. Precomposition uses right-to-left notation.
    Start by comparing scalar readings for arbitrary spaces. Stop there
-   or take finite dual bases as given and build the inverse. The
+   or use the second hint, which supplies the finite dual basis and
+   unique extension results for building the inverse. The
    [marked diagram in M024](../study/forget.html#marks) offers a
    detour through composition and endpoints, with groups only on that
    route. Its postcomposition arrow preserves direction immediately.
    A pullback reverses direction once.
-3. [One star](../study/bidual.html#single). Hold apart three tests.
+3. [One star](../study/bidual.html#single). The supplied dual basis
+   theorem keeps V* in the finite-dimensional category for both
+   choices of arrows. Hold apart three tests.
    The input categories differ in the first. The three-edge equation
    in Smith §33.3(c) is well typed and impossible for the zero
    endomorphism of the real line. That argument quantifies over
@@ -155,16 +158,25 @@ three axioms for all fifteen inspected declarations, `propext`,
 `Classical.choice` and `Quot.sound`. No separate numerical replay
 was used.
 
-The three passage reports fingerprint ten proof imports against
-`a1a2f3b7`, after correcting the printed subscripts in the projection
-and transformation notation. The Lean module, tests and pins are
-unchanged from the build. The catalogue reports 46 draft atoms, 10
-proofs with exact targets, 46 records with stated prerequisites and
-four reasoned links. The quoted finite dual basis result has a
-declaration and no separate taught proof. Six source maps matched
-the supplied copy, with 16 printed positions. All three focused
-Python tests and six offline browser tests passed, including keyboard
-access to evidence, narrow screens and direct entries without scripts.
-The full Python suite is left to integration. Independent mathematical
-reconstruction, an independent assembled reading and owner acceptance
-are pending.
+The three passage reports track ten proof imports. Eight retain the
+fingerprints at `a1a2f3b7`. After review, `22bbdff0` makes the left
+inverse equation and both directions of the equivalence explicit.
+The reports refresh the `split` and `journey` fingerprints against
+those statements. The single-dual exercise now supplies the finite
+dual basis fact at direct entry, and the second square hint records
+both theorems it supplies. Neither theorem gates the unaided question.
+
+The M025 module, imported M030 and M032 modules, Lean test, manifest,
+Lake configuration and toolchain are byte-identical to the build
+at `9f772f06`. The two refreshed records reuse that check. No fresh
+Lean build was run for these reading changes or the later integration
+imports. Graph, anchor and catalogue checks passed. The catalogue
+reports 46 draft atoms, 10 proofs with exact targets, 46 records with
+stated prerequisites and four reasoned links. The quoted finite dual
+basis result has a declaration and no separate taught proof. Six
+source maps matched the supplied copy, with 16 printed positions.
+All seven focused Python tests and six offline browser tests passed,
+including keyboard access to evidence, narrow screens and direct entries
+without scripts. The full Python suite is left to integration. The
+revised mathematics and assembled reading await independent recheck.
+Owner acceptance remains open.

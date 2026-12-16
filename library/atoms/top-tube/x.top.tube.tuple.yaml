@@ -1,0 +1,26 @@
+id: x.top.tube.tuple
+kind: problem
+cluster: top-tube
+status: draft
+body: A filter on a product has at least one limit in every coordinate. Fix i and note that a limit
+  exists there. Then assemble a tuple of such limits. Finally test opens by finite restrictions.
+  Identify the first use of choice, supply a rule, complete the argument and state what remains
+  for product compactness.
+source:
+  path: library/sources/B.p047-050.tube.json
+  part: tuple
+references:
+- arche.tube.tuple
+requires:
+- atom: top.tube.coordinate
+  capability: read
+  reason: Interpret the individual existence hypothesis.
+- atom: top.tube.basis
+  capability: read
+  reason: Use basic neighbourhoods in the proposed last step.
+- atom: top.net.limits
+  capability: read
+  reason: Read the proposed convergence conclusion.
+- atom: top.family.compact
+  capability: read
+  reason: Read the goal of the longer compactness proof.

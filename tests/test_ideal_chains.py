@@ -75,3 +75,25 @@ def test_the_ring_tasks_do_not_require_each_others_answers():
     assert "ring.chains.evaluation" in prerequisites("ring.chains.variables-hint2")
     assert "ring.forced.kernel" in prerequisites("ring.chains.separate.proof")
     assert "ring.chains.integers" not in prerequisites("x.ring.chains.variables.solution")
+
+
+def test_coverage_reports_public_imports_for_all_proofs():
+    expected = {
+        "R.p046-049": {"multiples": "multiples"},
+        "R.p183-186": {
+            "union": "gathered", "capture": "settle", "finish": "finish",
+            "reverse": "reverseChain", "maximal": "maximalCriterion", "integer-acc": "integers",
+        },
+        "R.p195-198": {
+            "separate": "separate", "failure": "chainFailures", "unfinished": "unfinished",
+        },
+    }
+    for passage, proofs in expected.items():
+        result = run_tool("work.py", "coverage", "--edition", "R", "--passage", passage)
+        assert result.returncode == 0, result.stderr + result.stdout
+        checks = json.loads(result.stdout)["formal"]["checks"]
+        for name, declaration in proofs.items():
+            item = checks["ring.chains." + name + ".proof"]
+            assert item["declaration"] == "Arche.IdealChains." + declaration
+            assert item["status"] == "scope-limited"
+            assert item["test"] == "tests/ideal_chains.lean"

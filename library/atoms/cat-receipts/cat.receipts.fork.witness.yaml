@@ -1,0 +1,35 @@
+id: cat.receipts.fork.witness
+kind: witness
+cluster: cat-receipts
+status: draft
+body: Take A = {s}. The first disjoint record must omit s and hence b. The singleton {r} works
+  and is greatest. Reverse the calculation for {r} to get ¬¬A = {s}. Yet {s, r} misses b.
+source:
+  path: library/sources/S.p474-477.relative.json
+  part: fork.witness
+references:
+- arche.receipts.fork.answer
+requires:
+- atom: cat.receipts.branch
+  capability: apply
+  reason: Apply the two successor demands separately.
+- atom: cat.receipts.negative
+  capability: apply
+  reason: Verify greatestness both times and test the union.
+refutes: cat.receipts.fork.claim
+steps:
+- id: first
+  output: Only r remains possible and works.
+- id: second
+  output: Only s remains possible and works.
+  after:
+  - first
+- id: miss
+  output: The union lacks b.
+  after:
+  - second
+lean:
+  path: lean/Arche/Lessons/Category/Receipts.lean
+  declaration: Arche.Receipts.fork
+  scope: Two greatest disjoint records, both persistence checks, union and failure at b.
+object: cat.receipts.branch

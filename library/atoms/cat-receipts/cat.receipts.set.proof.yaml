@@ -1,0 +1,64 @@
+id: cat.receipts.set.proof
+kind: proof
+cluster: cat-receipts
+status: draft
+body: In classical Set use the order correspondence by image for Sub(D). If X ∩ A ⊆ B, take x
+  in X. By classical cases x lies outside A or belongs to both X and A and hence to B. Conversely,
+  if X lies in (D ∖ A) ∪ B, a member also in A cannot be outside A, so lies in B. At B = ∅ the
+  union reduces to D ∖ A. No member lies on both sides, and the same cases cover D.
+source:
+  path: library/sources/S.p478-481.classes.json
+  part: set.proof
+references:
+- arche.receipts.subsets
+requires:
+- atom: cat.cues.subobject
+  capability: apply
+  reason: Use the image description of each injection.
+- atom: cat.cues.equivalent
+  capability: apply
+  reason: Interpret the quoted correspondence on equivalent injections.
+- atom: cat.receipts.sub
+  capability: apply
+  reason: Read the comparison of classes before passing to subsets.
+- atom: cat.receipts.test
+  capability: apply
+  reason: Verify the two directions of the implication test.
+- atom: cat.receipts.complement
+  capability: apply
+  reason: Verify disjointness and coverage separately.
+- atom: cat.receipts.negative
+  capability: apply
+  reason: Substitute ∅ and recognise the greatest disjoint subset.
+- atom: cat.quotients.sets
+  capability: apply
+  reason: Test membership of a fixed x in A. The additional classical case split is assumed here.
+proves: cat.receipts.set
+steps:
+- id: image
+  output: Use the powerset representation.
+- id: cases
+  output: Split membership in A.
+  after:
+  - image
+- id: inside
+  output: Exclude the outside alternative.
+  after:
+  - cases
+- id: empty
+  output: Test the complement at B = ∅.
+  after:
+  - inside
+relations:
+- relation: illuminates
+  target: grp.order.eg-power-set-lattice
+  reason: Use the complement part of the powerset example to compare the two interpretations.
+- relation: contrasts-with
+  target: cat.receipts.excluded.proof
+  reason: An arbitrary subset is admissible here. The singleton at the first desk is excluded
+    by persistence there.
+lean:
+  path: lean/Arche/Lessons/Category/Receipts.lean
+  declaration: Arche.Receipts.classicalCase
+  scope: For every ambient type and three subsets use the membership split and exclusion, with
+    classicalOrder supplying the quoted order identification.

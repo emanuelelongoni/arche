@@ -1,0 +1,61 @@
+id: cat.receipts.excluded.proof
+kind: proof
+cluster: cat-receipts
+status: draft
+body: Use the support isomorphism. It translates all bound comparisons, including the test for
+  implication. Lower bounds common to X and the middle class are measured by intersecting their
+  records. That intersection is empty exactly when the record of X lies under P ⇒ ∅, which is
+  ∅. Hence bottom is the greatest disjoint class. Joining bottom to the middle class leaves that
+  class since they have exactly the same upper bounds as the middle class alone. It lies strictly
+  below top by the strict comparison P ⊊ T.
+source:
+  path: library/sources/S.p478-481.classes.json
+  part: excluded.proof
+references:
+- arche.receipts.excluded
+requires:
+- atom: cat.receipts.sub
+  capability: apply
+  reason: Compare classes over I.
+- atom: cat.receipts.form
+  capability: apply
+  reason: Use the singleton identity as the fixed object.
+- atom: cat.receipts.order
+  capability: apply
+  reason: Translate each comparison in both directions.
+- atom: cat.receipts.stages
+  capability: apply
+  reason: Keep the labels of bottom, middle and top fixed.
+- atom: cat.receipts.lattice
+  capability: apply
+  reason: Use the meet test and the strict comparison with T.
+- atom: cat.receipts.implication
+  capability: apply
+  reason: Read the P row in column ∅ and use the implication equivalence.
+- atom: cat.receipts.negative
+  capability: apply
+  reason: Test the greatest disjoint class against coverage.
+- atom: cat.receipts.test
+  capability: apply
+  reason: Use both directions of the implication equivalence for a common lower bound.
+- atom: cat.receipts.scope
+  capability: apply
+  reason: Read the resulting proper class as a failed law.
+proves: cat.receipts.excluded
+steps:
+- id: translate
+  output: Translate common lower bounds to records.
+- id: negative
+  output: Apply the test in column ∅.
+  after:
+  - translate
+- id: join
+  output: Compare upper bounds and use strictness.
+  after:
+  - negative
+lean:
+  path: lean/Arche/Lessons/Category/Receipts.lean
+  declaration: Arche.Receipts.excluded
+  scope: In Subobject form, extremes proves both bounds and transport establishes the logical
+    operations. Common lower bounds characterise pseudo-complement, upper bounds characterise
+    the join and the strict comparison detects failure.

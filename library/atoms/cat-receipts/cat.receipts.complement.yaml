@@ -1,0 +1,15 @@
+id: cat.receipts.complement
+kind: definition
+cluster: cat-receipts
+status: draft
+body: In a family of permitted subsets of T, a classical complement of A is a permitted C such
+  that A ∩ C = ∅ and A ∪ C = T.
+source:
+  path: library/sources/S.p470-473.disjoint.json
+  part: complement
+references:
+- S.p470-473.disjoint
+requires:
+- atom: cat.receipts.both
+  capability: read
+  reason: Use intersection for both and union for either.

@@ -1,0 +1,22 @@
+id: cat.receipts.arena
+kind: definition
+cluster: cat-receipts
+status: draft
+body: Smith calls a well-pointed topos equipped with a natural numbers object a classical arena.
+  His list of axioms places the splitting condition separately as optional axiom 10.
+source:
+  path: library/sources/S.p494-497.arena.json
+  part: arena
+references:
+- S.p494-497.arena
+- S.p494-497.optional
+requires:
+- atom: cat.receipts.points
+  capability: read
+  reason: Read the extra point test.
+- atom: cat.recursion.nno
+  capability: read
+  reason: Identify the object for iteration.
+- atom: cat.receipts.choice
+  capability: read
+  reason: Read the separately listed axiom.

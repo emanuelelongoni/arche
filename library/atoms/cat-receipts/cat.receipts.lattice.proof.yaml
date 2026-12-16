@@ -1,0 +1,34 @@
+id: cat.receipts.lattice.proof
+kind: proof
+cluster: cat-receipts
+status: draft
+body: Split first at 0. If it occurs, 1 must occur too. Otherwise choose whether to include 1.
+  Each listed set persists, and 1 and 0 witness the two strict inclusions. For intersection, both
+  records must contain 0 before persistence is needed, and both then contain 1. For union, one
+  record supplies both desks. A record lies below the intersection exactly when it lies below
+  each input. A record lies above the union exactly when it lies above each input.
+source:
+  path: library/sources/S.p474-477.relative.json
+  part: lattice.proof
+references:
+- arche.receipts.desk.answer
+requires:
+- atom: cat.receipts.stages
+  capability: apply
+  reason: Use 0 forcing 1 in the list and both closure checks.
+- atom: cat.receipts.both
+  capability: apply
+  reason: Compare members to prove strictness and the two bound equivalences.
+proves: cat.receipts.lattice
+steps:
+- id: list
+  output: Split at 0, then at 1.
+- id: bounds
+  output: Verify persistence for ∩ and ∪ and compare with any bound.
+  after:
+  - list
+lean:
+  path: lean/Arche/Lessons/Category/Receipts.lean
+  declaration: Arche.Receipts.lattice
+  scope: List, strict comparisons, intersection and union closure and the two universal tests
+    for all records.

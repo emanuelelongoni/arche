@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you issue a negative receipt? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<style>
+main { overflow-wrap: anywhere }
+.rule { text-align: center; color: var(--green) }
+table { margin: 1.4rem auto; border-collapse: collapse }
+td, th { text-align: center; padding: .35rem .7rem; border: 1px solid var(--line) }
+caption { padding-bottom: .6rem }
+</style>
+<body>
+<header><strong>Archē</strong> Logic and categories</header>
+<main>
+<div class="meta">Smith 45–51 <span>Draft</span></div>
+<h1>Can you issue a negative receipt?</h1>
+<p class="lead">“There’s no signature on this form.” Fair enough. But the form still has one desk to visit. Would you stamp that verdict in permanent ink?</p>
+<nav aria-label="Ways in" class="note"><a href="#arrows">Enter through the arrow category</a> · <a href="#fork">Try the fork</a></nav>
+<section id="desk" aria-labelledby="first-title">
+<h2 id="first-title">A stamp you can’t take back</h2>
+<p>A form visits desk 0 and then desk 1. It gets signed at desk 1. A receipt issued at a desk must stay valid at every later desk. We record all the desks where it is valid. The receipt for a signature has record P = {1}.</p>
+<fieldset>
+<legend>Choose an entrance</legend>
+<label><input name="prior" type="radio" value="learn" checked> Start with receipts</label>
+<label><input name="prior" type="radio" value="known"> I know upsets</label>
+</fieldset>
+<div class="guided">
+<p>Assume just membership in a set. Write X ⊆ Y if every desk in X is in Y. Bigger records give more opportunities to issue a receipt. For both X and Y, try their intersection X ∩ Y. For either, try their union X ∪ Y. Write ∅ for no desks and T for both desks.</p>
+<p>The persistence rule has a name. An <em>upset</em> in an ordered set contains every stage above each stage it contains. Here that means keeping desk 1 whenever you include desk 0.</p>
+</div>
+<p class="short">Use the chain 0 &lt; 1, upsets ordered by inclusion, ∅ for no desks and T for the whole chain. Read ∩ as both, ∪ as either.</p>
+<p>Imagine that a clerk needs A and an extra receipt X to guarantee B. We want the most generous possible X. Every desk covered by both X and A must be covered by B.</p>
+<p class="rule">X ∩ A ⊆ B</p>
+<p>Call the greatest permitted X the <em>implication</em> A ⇒ B. It must pass the test and contain every record that passes. For B = ∅ this asks for the greatest record disjoint from A. Call it ¬A, the negative receipt.</p>
+<p><strong>Try the whole question.</strong> List the upsets. Do the rules for both and either preserve persistence? Find the implication for every ordered pair, justifying greatestness. Can the clerk issue P or ¬P at every desk? A colleague crosses out the desks in P and keeps everything else. Which step needs an extra assumption? Could a different negative receipt be disjoint and still cover the gaps?</p>
+<label for="draft">My receipts and implication table</label>
+<textarea id="draft" rows="4" autocomplete="off"></textarea>
+<p class="note">Keep this tab open. Your notes stay here until reload. Edit or erase them freely. Compare your reasoning yourself. Nothing is graded.</p>
+<details><summary>Desk hint 1 · Test the four subsets</summary>
+<p>Try the empty record, each singleton and the whole chain. For intersection and union ask what would put desk 0 in the result. Could desk 1 be missing?</p></details>
+<details><summary>Desk hint 2 · Two candidates</summary>
+<p>For a given row A and column B, first try X = T. If that fails, try B itself. In the inclusion order, what would happen if X and A both extended strictly beyond B?</p></details>
+<details class="solution"><summary>Compare the receipts</summary><div>
+<h3>Keep the order in sight</h3>
+<p>Look at what happens when the form moves. A record containing 0 must contain 1, so it is T. Without 0 one can keep 1 or leave it out. All three possibilities persist.</p>
+<p class="rule">∅ ⊊ P = {1} ⊊ T = {0, 1}</p>
+<p>For 0 to be in the intersection it must occur in both records, so 1 occurs in both. For the union it suffices to find 0 in one record, and that record supplies 1. These give the meet and join. A common lower bound is a record contained in both, so it lies inside their intersection. A common upper bound contains each, so it contains their union.</p>
+<h3>Give the clerk as much room as possible</h3>
+<p>When A ⊆ B even T works. Otherwise A strictly contains B, since the records form a chain. B works as X since B ∩ A ⊆ B. Any record extending strictly beyond B fails. Indeed the smaller of it and A is still strictly above B, and that smaller record is their intersection. This proves both directions of the test</p>
+<p class="rule">X ⊆ (A ⇒ B) exactly when X ∩ A ⊆ B.</p>
+<table>
+<caption>Implication A ⇒ B. Row A, column B.</caption>
+<tr><th scope="col">⇒</th><th scope="col">∅</th><th scope="col">P</th><th scope="col">T</th></tr>
+<tr><th scope="row">∅</th><td>T</td><td>T</td><td>T</td></tr>
+<tr><th scope="row">P</th><td>∅</td><td>T</td><td>T</td></tr>
+<tr><th scope="row">T</th><td>∅</td><td>P</td><td>T</td></tr>
+</table>
+<p>Compare row P, column T with row T, column P. P ⇒ T allows every desk, while T ⇒ P allows only the desk in P. If your answers are reversed, check which receipt the clerk already has.</p>
+<h3>Go back to desk 0</h3>
+<p>Read row P, column ∅. We get ¬P = ∅. So P ∩ ¬P = ∅, but P ∪ ¬P = P, short of T. This is a failure of <em>excluded middle</em>. The greatest disjoint record, called the pseudo-complement, already misses desk 0. Every other disjoint record lies inside it. None is a classical complement, which must also cover T together with P.</p>
+<p>Crossing out P leaves {0}. The unspoken step was to admit this set as a record. It loses validity at desk 1. At desk 0 a signature is absent, yet it is still possible to get one.</p>
+<a href="#draft">Resume my receipts</a>
+</div></details>
+</section>
+<section id="arrows" aria-labelledby="arrow-title">
+<h2 id="arrow-title">Where does the extra rule come from?</h2>
+<p>In the arrow category of sets, an object is a function f ∶ A₀ → A₁. Imagine forwarding data from the first desk to the second. A map from f to g ∶ B₀ → B₁ is a pair u ∶ A₀ → B₀ and v ∶ A₁ → B₁ making a commuting square. The two ways from A₀ to B₁ agree, so g ∘ u = v ∘ f. Compose such pairs component by component.</p>
+<p>Assume functions and composition. Can the persistence rule arise just by asking for a square?</p>
+<details class="solution"><summary>Read the subobject argument and the contrast with Set</summary><div>
+<h3>Choose a form with no fields</h3>
+<p>Let 1 be a singleton, and I the identity 1 → 1. This object is terminal. Every f has exactly one map into I, since the functions to the two singletons are forced and both routes end at their sole value.</p>
+<p>A subobject here is a monic map m ∶ f → I. Monic means we can cancel m from m ∘ a = m ∘ b. Order two such maps by factorisation, writing m ≤ n if m = n ∘ h for some square h. Identify maps that factor through one another. We’ll compute this ordered set of classes, Sub(I), by seeing which ends of f are inhabited.</p>
+<h3>Probe each end</h3>
+<p>Any two maps to f with the same source become equal after m, by terminality. Cancellation makes them equal already. Probe with I. Each element x of A₀ gives a square into f by choosing x and f(x), so there is at most one x. Now probe with ∅ → 1. The empty side makes no demand, so every y in A₁ gives a square. Again there is at most one.</p>
+<p>Conversely, if each end has at most one element, any two parallel maps into f agree component by component. Thus the unique map from f to I is monic.</p>
+<h3>Read the support</h3>
+<p>Record the indices where f has an inhabited set. If 0 occurs then 1 occurs, since f sends an element along. Every upset occurs. Put a singleton at each listed end and ∅ elsewhere. The rule ensures there is a function along the arrow, and the converse just proved applies.</p>
+<p>A factor square must send inhabitants to inhabitants. Conversely, for included records, send each existing input to the sole element at the matching end. The square commutes since its two composites land in a set with at most one element. It factors the given map to I by terminality. Thus equality of records means exactly mutual factorisation. The three classes in increasing order are represented by maps to I from</p>
+<p class="rule">(∅ → ∅) &lt; (∅ → 1) &lt; (1 → 1).</p>
+<p>Write T = {0, 1} and P = {1}. The three classes have records ∅, P, T respectively. To find the meet of two classes, take their greatest common lower bound, which on this chain is the smaller record. Their join, the least common upper bound, is the larger. These operations are intersection and union.</p>
+<p>The implication A ⇒ B is the greatest record X with X ∩ A ⊆ B. For negation ¬P we put A = P and B = ∅. This asks which X share no nonempty lower bound with P. Both P and T share P itself, leaving only ∅. The join of P with this bottom record is P, since the upper bounds remain exactly the upper bounds of P. Thus P ∪ ¬P = P falls short of T in Sub(I) itself. Reading propositions as subobject classes and truth as the top class, we have a valuation that fails excluded middle.</p>
+<h3>Remove the forwarding arrow</h3>
+<p>In ordinary classical Set use the familiar identification of subobjects of a set D with its subsets by image. Here A ⇒ B is (D ∖ A) ∪ B. Indeed if X meets A only inside B, take a member of X. By classical cases it lies outside A or else belongs to B. Conversely a member of both X and A cannot take the outside alternative, so must lie in B whenever X lies in the displayed union.</p>
+<p>At B = ∅ this gives D ∖ A. It misses A and together they cover D by the same cases. This is the Boolean step. It uses both the classical case split and permission to take the resulting subset as a subobject. In particular T ∖ P = {0} is legitimate in Set. In the arrow category it would demand a function from a singleton into ∅.</p>
+<h3>How far does this go?</h3>
+<p>We used classical reasoning <em>about</em> a lattice to test a law <em>in</em> it. We have computed one propositional example. Smith lists the arrow category as a topos in §45.3 (T7). Its full topos structure and the passage to the logical arrows on a classifier are separate results. No general account of internal quantifiers follows here.</p>
+<p>In §§49–51 Smith goes on to ask different questions. Keep three terms apart.</p>
+<p><strong>Well-pointedness.</strong> Can you tell parallel arrows apart by first feeding them maps from the terminal object? Smith also excludes the degenerate case where every ordered pair of objects has just one isomorphism between them and there are no other arrows.</p>
+<p><strong>Choice.</strong> An epic is an arrow that can be cancelled when applied first. Smith’s principle C1 asks if every epic p ∶ A → B has a right inverse s ∶ B → A with p ∘ s the identity on B.</p>
+<p><strong>ETCS.</strong> The Elementary Theory of the Category of Sets is a theory of sets and functions. Smith calls a well-pointed topos with a natural numbers object a classical arena. By a natural numbers object he means an object with a start and a successor from which there is a unique map preserving these data into any object equipped with a start and a step. Smith discusses ETCS using such an arena with choice.</p>
+<p>Our order calculation assumed none of these extra conditions on the arrow category. It leaves questions of independence and foundational adequacy open, including Smith’s question in §51.5 about which background sets determine the sizes of diagrams.</p>
+<a href="#draft">Return to the first desk</a>
+</div></details>
+</section>
+<section id="fork" aria-labelledby="fork-title">
+<h2 id="fork-title">What if a clerk can refuse?</h2>
+<p>A desk b forwards a form to one of two final desks, s for signing or r for refusal. Count all three stages. A record is a subset that keeps each possible successor of any stage it contains. The two final desks have no successors. Here ¬X means the greatest such record disjoint from X, ordered by inclusion.</p>
+<p>Take A = {s}. Find ¬A, then ¬¬A. Prove greatestness each time. If applying negation twice brings back a particular record, must that record together with its negative cover every stage? What has the extra desk changed for the clerk at b?</p>
+<label for="branch">My fork and verdict</label>
+<textarea id="branch" rows="4" autocomplete="off"></textarea>
+<p class="note">Notes stay in this tab until reload. If you have tried the first task, this is related practice.</p>
+<details><summary>Fork hint 1 · Check the present</summary>
+<p>For a record disjoint from {s}, ask separately about b and r. Where could a form from each of them finish?</p></details>
+<details><summary>Fork hint 2 · Exchange the endings</summary>
+<p>Test the singleton {r} against both conditions. To check greatestness, start with an arbitrary disjoint record. For the second calculation swap the roles of the final desks.</p></details>
+<details class="solution"><summary>Check the fork</summary><div>
+<h3>Rule out one stage at a time</h3>
+<p>Disjointness rules out s. Persistence then rules out b because s is reachable. The singleton {r} does persist and misses s, so ¬A = {r}. Now rule out r. Again b is forbidden since it leads to r. The singleton {s} works, giving ¬¬A = {s} = A.</p>
+<p>The two receipts cover only {s, r}. A negative receipt has become possible at one ending. Yet at b the possibility of a signature still rules it out. So even recovery by double negation for this particular A does not give excluded middle for A.</p>
+<p>Try the form with only a signing desk again. Which part of the argument at b still works? If you only checked the final outcomes, put the starting desk back before judging the law.</p>
+<a href="#draft">Revisit my first answer</a>
+</div></details>
+</section>
+<details class="evidence"><summary>Inspect the evidence · contains answers</summary><div>
+<p>Close the second tab to recover the same attempt. Some browsers download source files. With scripts disabled, browser Find can open answers.</p>
+<p>The <a href="sierpinski.html#file" target="_blank" rel="noopener">survey key in topology</a> takes exactly ∅, {1} and {0, 1} as opens. Compare them with the persistent records. On return ask whether crossing out {1} leaves an open set. The test at desk 0 rules it out.</p>
+<p>Peter Smith, <cite>Introducing Category Theory</cite>, third edition 3.4a, §§45.3, 47.5 and 48.3–6. Our tasks are original. We use the order condition in Theorem 258 directly. Smith derives it from a classifier construction.</p>
+<p>In the <a href="../../lean/Arche/Lessons/Category/Receipts.lean" target="_blank" rel="noopener">Lean source</a> find <code>greatest</code>, <code>table</code> and <code>failure</code> for the desks, <code>probes</code>, <code>records</code> and <code>excluded</code> for subobjects, <code>classicalCase</code> for Set and <code>fork</code> for practice. The <a href="../evidence/receipts.md" target="_blank" rel="noopener">proof guide</a> includes the exact source locations and open work. All drafts await independent review.</p>
+</div></details>
+</main>
+</body>
+</html>

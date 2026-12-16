@@ -1,0 +1,23 @@
+id: cat.receipts.scope
+kind: explanation
+cluster: cat-receipts
+status: draft
+body: Here the interpretation of a proposition is a subobject class. Read truth as the greatest
+  class, falsity as the least, conjunction as meet, disjunction as join and implication by the
+  greatest-record test. The question concerns a propositional valuation only. Smith’s logical
+  arrows on a classifier and the interpretation of quantifiers require further work.
+source:
+  path: library/sources/S.p458-461.logic.json
+  part: scope
+references:
+- S.p458-461.logic
+requires:
+- atom: cat.receipts.sub
+  capability: read
+  reason: Fix classes in one subobject order.
+- atom: cat.receipts.test
+  capability: read
+  reason: Read the universal test for implication.
+- atom: cat.receipts.negative
+  capability: read
+  reason: Read the case of falsity and the coverage test.

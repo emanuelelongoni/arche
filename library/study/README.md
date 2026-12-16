@@ -2,6 +2,12 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+[Can you issue a negative receipt?](receipts.html) follows an unsigned form.
+Try [two desks](receipts.html#desk), [a possible refusal](receipts.html#fork)
+or [the arrow category](receipts.html#arrows). Both tasks work offline
+without scripts. Close the survey or proof tab to return to your notes
+before reloading. The [proof guide](../evidence/receipts.md) contains answers.
+
 [Can you change the lifts?](sections.html) asks you to reach the same
 room two ways. Try [the table](sections.html#lifts), [the general proof](sections.html#argument)
 or [a change on the right](sections.html#right). Native hints and answers

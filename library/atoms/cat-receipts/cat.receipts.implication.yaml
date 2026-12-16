@@ -1,0 +1,19 @@
+id: cat.receipts.implication
+kind: statement
+cluster: cat-receipts
+status: draft
+body: On the two desks take A ⇒ B to be T when A ⊆ B and B otherwise. For all permitted X, A,
+  B this satisfies X ⊆ (A ⇒ B) exactly when X ∩ A ⊆ B. In order ∅, P, T the rows are (T, T, T),
+  (∅, T, T), (∅, P, T).
+source:
+  path: library/sources/S.p474-477.relative.json
+  part: implication
+references:
+- arche.receipts.desk.answer
+requires:
+- atom: cat.receipts.stages
+  capability: read
+  reason: Identify P and the permitted records.
+- atom: cat.receipts.test
+  capability: read
+  reason: Read the two inclusions in the indicated order.

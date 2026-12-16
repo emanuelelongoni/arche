@@ -1,0 +1,18 @@
+id: cat.receipts.size
+kind: explanation
+cluster: cat-receipts
+status: draft
+body: Which sets supply the sizes of diagrams in a proposed comparison of ETCS models? The calculation
+  with two desks does not choose a foundation or settle this question.
+source:
+  path: library/sources/S.p514-517.size.json
+  part: size
+references:
+- S.p514-517.size
+requires:
+- atom: cat.receipts.etcs
+  capability: read
+  reason: Identify the theory whose models are under discussion.
+- atom: cat.size.functor
+  capability: read
+  reason: Read a diagram indexed by a category.

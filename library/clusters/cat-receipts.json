@@ -1,0 +1,62 @@
+{
+  "id": "cat.receipts",
+  "scope": "Order semantics of propositional connectives in the subobjects of the terminal set arrow, its contrast with ordinary subsets, and a fork of possible outcomes. General classifier constructions and ETCS remain open.",
+  "anchors": [
+    {
+      "id": "cat.receipts.lattice",
+      "gist": "The records are precisely ∅ ⊊ P ⊊ T. They admit intersection and union as meet and join, respectively."
+    },
+    {
+      "id": "cat.receipts.implication",
+      "gist": "On the two desks take A ⇒ B to be T when A ⊆ B and B otherwise. For all permitted X, A, B this satisfies X ⊆ (A ⇒ B) exactly when X ∩ A ⊆ B. In order ∅, P, T the rows are (T, T, T), (∅, T, T), (∅, P, T)."
+    },
+    {
+      "id": "cat.receipts.desk.claim",
+      "gist": "Every persistent record on the two desks admits a classical complement among persistent records."
+    },
+    {
+      "id": "x.cat.receipts.desk",
+      "gist": "A form visits desk 0 then desk 1, where it is signed. A receipt must remain valid at all later desks. The signed record is P = {1}. List all permitted records and decide if both and either preserve the rule. Find the implication for every ordered pair by the greatest-record test. Is P or ¬P available at every desk? A clerk crosses out P and keeps everything else. Which step needs an extra assumption? Could any other disjoint record cover the gaps?"
+    },
+    {
+      "id": "cat.receipts.fork.claim",
+      "gist": "For each permitted record A of the fork for which both negatives exist, ¬¬A = A implies A ∪ ¬A covers all stages."
+    },
+    {
+      "id": "x.cat.receipts.fork",
+      "gist": "An initial desk b can send a form to a signing desk s or a refusal desk r. Receipts must persist along either route. For A = {s} find ¬A and ¬¬A, proving greatestness each time. Does recovery after two negations guarantee excluded middle for this record? What has the refusal desk changed at b?"
+    },
+    {
+      "id": "cat.receipts.terminal",
+      "gist": "The arrow I is terminal in the arrow category of sets."
+    },
+    {
+      "id": "cat.receipts.probes",
+      "gist": "For any arrow m from f ∶ A₀ → A₁ to I, m is monic exactly when A₀ and A₁ each contain at most one element."
+    },
+    {
+      "id": "cat.receipts.order",
+      "gist": "Sub(I) is order isomorphic to the permitted records on 0 < 1. Send each class represented by m from f to I to the indices where f has an inhabited set."
+    },
+    {
+      "id": "cat.receipts.excluded",
+      "gist": "In Sub(I) use representatives whose sources have inhabited ends listed by ∅, P and T. These are bottom, the proper middle class and top respectively. The greatest class disjoint from the middle class is bottom. Their join is the middle class, strictly below top. Thus this instance of excluded middle fails."
+    },
+    {
+      "id": "cat.receipts.set",
+      "gist": "In classical Set identify Sub(D) with subsets by image. For every A, B and X in D’s powerset, X ⊆ (D ∖ A) ∪ B exactly when X ∩ A ⊆ B. Thus at B = ∅ the negative of A is D ∖ A. It is disjoint from A and covers D together with A."
+    }
+  ],
+  "inventory": {
+    "definition": 10,
+    "object": 3,
+    "statement": 7,
+    "proof": 7,
+    "refuted-claim": 2,
+    "witness": 2,
+    "problem": 2,
+    "solution": 2,
+    "explanation": 3
+  },
+  "blueprint": "library/evidence/receipts.md"
+}

@@ -141,6 +141,12 @@ on the [six-hour clock](word-counts.html#clock). The page works offline
 with or without scripts. Keep the tab open to retain your attempt.
 The [proof guide](../evidence/word-counts.md) contains answers.
 
+[Which subgroup did I mean?](labels.html#labels) asks you to restore
+a faded mark on a group table. Try a [least-order question](labels.html#minimum)
+or start with [two panels](labels.html#extension). The three problems
+work offline without scripts. Close the other tab to return to your notes
+before reloading. The [proof guide](../evidence/labels.md) contains answers.
+
 [Which seat can you keep?](fixed-points.html) changes the moves on
 three seats. You can enter at [the orbit count](fixed-points.html#count)
 or [the Sylow challenge](fixed-points.html#sylow). Keep the tab open

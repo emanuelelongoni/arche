@@ -1,0 +1,19 @@
+id: lin.pivot.invertible
+kind: definition
+cluster: pivots
+status: draft
+body: A square matrix A over a field is invertible if there is a matrix B of the same size
+  with AB = BA = I. The identity matrix I has ones on its diagonal and zeros elsewhere.
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: invertible
+references:
+- arche.pivot.rules
+requires:
+- atom: lin.pivot.product
+  capability: read
+  reason: Read both orders of multiplication in the two-sided inverse equations.
+relations:
+- relation: illuminates
+  target: grp.linear.general-linear-group
+  reason: This is the inverse condition used to define membership in the general linear group.

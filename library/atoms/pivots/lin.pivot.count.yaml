@@ -1,0 +1,36 @@
+id: lin.pivot.count
+kind: explanation
+cluster: pivots
+status: draft
+body: The finite-field counting exercise assumes one reduced matrix with k rows for each k-dimensional
+  subspace. Given two such representatives, apply uniqueForm to their common row space. Existence
+  remains a separate input.
+source:
+  path: library/sources/L.p377-380.unique.json
+  part: count
+references:
+- arche.pivot.count
+requires:
+- atom: x.grp.linear.order-of-gl.19
+  capability: read
+  reason: Identify the assumption about representatives in the counting problem.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Read dimension k as admitting a basis of k vectors.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read a subspace over a field with finitely many elements.
+- atom: lin.pivot.reduced
+  capability: read
+  reason: Read the leading position, isolated unit column and waiting rows.
+- atom: lin.pivot.space
+  capability: read
+  reason: Interpret the two systems of row combinations without assuming any inverse.
+- atom: lin.pivot.unique
+  capability: apply
+  reason: Use the same comparison on two given representatives.
+lean:
+  path: lean/Arche/Lessons/Linear/Pivots.lean
+  declaration: Arche.Pivots.uniqueForm
+  scope: Same uniqueness claim applied with k rows over a finite field. Existence and the count
+    excluded.

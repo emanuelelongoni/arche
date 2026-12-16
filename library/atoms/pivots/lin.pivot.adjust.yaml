@@ -1,0 +1,18 @@
+id: lin.pivot.adjust
+kind: statement
+cluster: pivots
+status: draft
+body: Adding c times a different row to a row leaves the determinant unchanged over every field.
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: adjust
+references:
+- L.p389-392.adjust
+- L.p389-392.summary
+requires:
+- atom: lin.pivot.det
+  capability: read
+  reason: Interpret the determinant of a square matrix over the given field.
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.

@@ -1,0 +1,43 @@
+id: lin.pivot.clear.proof
+kind: proof
+cluster: pivots
+status: draft
+body: Exchange the first two rows at the cost of a minus sign. Subtract twice (1,3,2), then once
+  (0,2,1) from the bottom. It passes through (0,2,1+t) to (0,0,t) with determinant unchanged. The
+  triangle has determinant 2t, so the original determinant is −2t.
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: clear.proof
+references:
+- arche.pivot.last.answer
+requires:
+- atom: lin.pivot.rows
+  capability: apply
+  reason: Calculate new row entries by field arithmetic.
+- atom: lin.pivot.exchange
+  capability: apply
+  reason: Negate the determinant once for the exchange.
+- atom: lin.pivot.adjust
+  capability: apply
+  reason: Keep the determinant through each addition of a multiple of another row.
+- atom: lin.pivot.triangle
+  capability: apply
+  reason: Read the diagonal product after clearing both columns.
+proves: lin.pivot.clear
+steps:
+- id: swap
+  output: Exchange the first two rows at the cost of a minus sign.
+- id: subtract
+  output: Subtract twice (1,3,2), then once (0,2,1) from the bottom. It passes through (0,2,1+t)
+    to (0,0,t) with determinant unchanged.
+  after:
+  - swap
+- id: product
+  output: The triangle has determinant 2t, so the original determinant is −2t.
+  after:
+  - subtract
+lean:
+  path: lean/Arche/Lessons/Linear/Pivots.lean
+  declaration: Arche.Pivots.clearDown
+  scope: Every rational t. Both adjusted rows, the triangle and the determinant through the exchange
+    and two additions.

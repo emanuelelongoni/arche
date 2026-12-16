@@ -1,0 +1,54 @@
+id: x.lin.pivot.last.solution
+kind: solution
+cluster: pivots
+status: draft
+body: After exchanging the first two rows, subtract twice the first and once the second from the
+  bottom, producing (0,2,1+t) then (0,0,t). Both steps preserve the determinant. Reverse the exchange
+  sign on 2t. The determinant −2t is nonzero exactly when t ≠ 0 over ℚ, so exactly then the matrix
+  is invertible. For t ≠ 0 multiply the row (0,0,t) by 1/t to obtain (0,0,1). At t = 0 the determinant
+  is zero. Every scalar leaves (0,0,0) zero and hence cannot make its last entry 1.
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: last.solution
+references:
+- arche.pivot.last.answer
+requires:
+- atom: lin.pivot.rows
+  capability: apply
+  reason: Calculate new row entries by field arithmetic.
+- atom: lin.pivot.exchange
+  capability: apply
+  reason: Negate the determinant once for the exchange.
+- atom: lin.pivot.adjust
+  capability: apply
+  reason: Keep the determinant through each addition of a multiple of another row.
+- atom: lin.pivot.triangle
+  capability: apply
+  reason: Read the diagonal product after clearing both columns.
+- atom: lin.pivot.unit
+  capability: apply
+  reason: Turn nonvanishing of the rational determinant into invertibility in both directions.
+solves: x.lin.pivot.last
+steps:
+- id: carry
+  output: After exchanging the first two rows, subtract twice the first and once the second from
+    the bottom, producing (0,2,1+t) then (0,0,t). Both steps preserve the determinant. Reverse the
+    exchange sign on 2t.
+- id: test
+  output: The determinant −2t is nonzero exactly when t ≠ 0 over ℚ, so exactly then the matrix is
+    invertible.
+  after:
+  - carry
+- id: divide
+  output: For t ≠ 0 multiply the row (0,0,t) by 1/t to obtain (0,0,1).
+  after:
+  - test
+- id: fail
+  output: At t = 0 the determinant is zero. Every scalar leaves (0,0,0) zero and hence cannot make
+    its last entry 1.
+  after:
+  - divide
+lean:
+  path: lean/Arche/Lessons/Linear/Pivots.lean
+  declaration: Arche.Pivots.lastPivot
+  scope: Use clearDown then lastPivot for the rational family. The return t = 2 is opening.

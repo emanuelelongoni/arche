@@ -1,0 +1,20 @@
+id: lin.pivot.rules-hint1
+kind: explanation
+cluster: pivots
+status: draft
+body: What can you put in both positions that remembers both original rows?
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: rules-hint1
+references:
+- arche.pivot.rules
+requires:
+- atom: x.lin.pivot.rules
+  capability: read
+  reason: Keep the original task and permitted moves in view.
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+- atom: lin.pivot.alternating
+  capability: apply
+  reason: Set terms with equal rows at distinct positions to zero.

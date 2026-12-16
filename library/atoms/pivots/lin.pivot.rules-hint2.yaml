@@ -1,0 +1,26 @@
+id: lin.pivot.rules-hint2
+kind: explanation
+cluster: pivots
+status: draft
+body: Write D(u,v) for the two slots in question. Try expanding D(u + v,u + v).
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: rules-hint2
+references:
+- arche.pivot.rules
+requires:
+- atom: x.lin.pivot.rules
+  capability: read
+  reason: Keep the original task and permitted moves in view.
+- atom: lin.pivot.det
+  capability: read
+  reason: Interpret the determinant of a square matrix over the given field.
+- atom: lin.pivot.rows
+  capability: apply
+  reason: Calculate new row entries by field arithmetic.
+- atom: lin.pivot.linear
+  capability: apply
+  reason: Split a sum or pull a scalar out of one row slot with all others fixed.
+- atom: lin.pivot.alternating
+  capability: apply
+  reason: Set terms with equal rows at distinct positions to zero.

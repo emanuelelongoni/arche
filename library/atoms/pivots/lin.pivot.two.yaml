@@ -1,0 +1,20 @@
+id: lin.pivot.two
+kind: statement
+cluster: pivots
+status: draft
+body: In characteristic two, −1 = 1 and exchanging distinct rows preserves the determinant.
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: two
+references:
+- arche.pivot.exchange
+requires:
+- atom: lin.pivot.det
+  capability: read
+  reason: Interpret the determinant of a square matrix over the given field.
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+- atom: lin.pivot.char
+  capability: read
+  reason: Read the meaning of characteristic two.

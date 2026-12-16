@@ -1,0 +1,26 @@
+id: lin.pivot.unique
+kind: statement
+cluster: pivots
+status: draft
+body: Two reduced matrices of the same finite rectangular shape over a field with the same row space
+  agree entry by entry.
+source:
+  path: library/sources/L.p377-380.unique.json
+  part: unique
+references:
+- L.p377-380.unique
+requires:
+- atom: lin.pivot.reduced
+  capability: read
+  reason: Read the leading position, isolated unit column and waiting rows.
+- atom: lin.pivot.space
+  capability: read
+  reason: Interpret the two systems of row combinations without assuming any inverse.
+- atom: lin.pivot.product
+  capability: read
+  reason: Read the coefficients expressing rows by left multiplication.
+relations:
+- relation: illuminates
+  target: x.grp.linear.order-of-gl.19
+  reason: The counting problem assumes existence and uniqueness over a finite field. This comparison
+    addresses only uniqueness.

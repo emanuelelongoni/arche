@@ -1,0 +1,21 @@
+id: top.interchange.missing
+kind: refuted-claim
+cluster: top-interchange
+status: draft
+body: Two binary operations H,V on a single set with the same two-sided unit always agree and commute
+  individually, even without interchange.
+source:
+  path: library/sources/B.x6.4.json
+  part: missing
+references:
+- arche.interchange.switches
+requires:
+- atom: grp.foundations.operation
+  reason: Each of H and V takes an ordered pair in one set to an element of that same set.
+  capability: read
+- atom: grp.foundations.neutral-element
+  reason: Erase e in either input position for either join.
+  capability: read
+- atom: grp.foundations.commutative-operation
+  reason: Ask for equality on reversing an arbitrary ordered pair.
+  capability: read

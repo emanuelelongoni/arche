@@ -1,0 +1,21 @@
+id: top.interchange.cuts
+kind: statement
+cluster: top-interchange
+status: draft
+body: For four based squares a,b above c,d in any Y, H(V(a,c),V(b,d)) = V(H(a,b),H(c,d)) as maps. The
+  same equality holds on classes.
+source:
+  path: library/sources/B.x6.4.json
+  part: cuts
+references:
+- arche.interchange.clock
+requires:
+- atom: top.interchange.square
+  reason: Read f(s,t), the outer and inner times, the four edges, H and the transposed operation V.
+  capability: read
+- atom: top.interchange.grid
+  reason: Keep a,b on the top row and c,d below, reading H across and V down.
+  capability: read
+- atom: top.interchange.descent
+  reason: Treat H,V and the involution T as operations on classes independently of representatives.
+  capability: apply

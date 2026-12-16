@@ -1,0 +1,32 @@
+id: top.interchange.paths
+kind: statement
+cluster: top-interchange
+status: draft
+body: Quote the fixed-end path rules for the unit interval I. Continuous families of paths are exactly
+  jointly continuous evaluations at variable time. Concatenation is a continuous path using times 2s
+  on s ≤ ½ and 2s−1 otherwise. Two path homotopies with matching ends concatenate at each common deformation
+  time. A constant initial or final pause can be removed through fixed-end homotopy.
+source:
+  path: library/sources/B.x6.4.json
+  part: paths
+references:
+- arche.interchange.frames
+requires:
+- atom: top.loops.paths
+  reason: Read a loop class at the indicated point with both ends fixed. Products run the right factor
+    first.
+  capability: read
+- atom: top.family.open
+  reason: Use the compact-open topology on C(I,Y) and its subspace on loops.
+  capability: read
+- atom: top.limits.continuity
+  reason: Read joint continuity on products of intervals with the usual topology.
+  capability: read
+- atom: top.exponential.trips
+  reason: Joint continuity in the interval time and all other parameters is the compact-open family
+    criterion. Use the interval case on the fixed-end subspace.
+  capability: apply
+annotations:
+  quoted:
+  - Use Path.continuous_uncurry_iff, Path.trans, Path.Homotopy.hcomp, Path.Homotopy.reflTrans and Path.Homotopy.transRefl.
+    The interval is compact Hausdorff.

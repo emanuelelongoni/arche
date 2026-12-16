@@ -1,0 +1,25 @@
+id: top.interchange.spheres
+kind: definition
+cluster: top-interchange
+status: draft
+body: For a space X with basepoint b, πₙ(X,b) consists of continuous maps from the unit sphere Sⁿ in
+  ℝⁿ⁺¹ to X taking (1,0,…,0) to b, modulo continuous homotopy fixing that value throughout. Write ΩX
+  for the space of loops at b, based at the constant loop.
+source:
+  path: library/sources/B.x6.4.json
+  part: spheres
+references:
+- B.p118-121.based-maps
+- B.p118-121.probe
+- B.p118-121.spheres
+requires:
+- atom: top.limits.continuity
+  reason: Read joint continuity on products of intervals with the usual topology.
+  capability: read
+- atom: top.loops.paths
+  reason: Read a loop class at the indicated point with both ends fixed. Products run the right factor
+    first.
+  capability: read
+- atom: top.family.open
+  reason: Use the compact-open topology on C(I,Y) and its subspace on loops.
+  capability: read

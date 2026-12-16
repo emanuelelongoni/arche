@@ -1,0 +1,23 @@
+id: fld.choices.roots
+kind: statement
+cluster: root-choices
+status: draft
+body: For a nonconstant polynomial m over K splitting after transport to L, the distinct root count
+  in L equals its separable degree, measured in a splitting field. It equals the ordinary degree
+  exactly if m is separable.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: roots
+references:
+- arche.choices.extension
+requires:
+- atom: fld.choices.splitting
+  capability: read
+  reason: Distinguish a list of linear factors from its set of roots.
+annotations:
+  quoted:
+  - Polynomial.natSepDegree_eq_of_splits and Polynomial.card_rootSet_eq_natDegree_iff_of_splits.
+relations:
+- relation: illuminates
+  target: fld.finite.quoted-root-count
+  reason: The finite-field argument uses the forward count with a fixed closure of a finite field.

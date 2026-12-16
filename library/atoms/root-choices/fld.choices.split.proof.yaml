@@ -1,0 +1,34 @@
+id: fld.choices.split.proof
+kind: proof
+cluster: root-choices
+status: draft
+body: Use the distinct-root bijection. The split polynomial count identifies this number with the
+  separable degree and tests equality with deg m by separability. Replace deg m by the length of
+  the power basis.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: split.proof
+references:
+- arche.choices.extension
+requires:
+- atom: fld.choices.count
+  capability: apply
+  reason: Replace extensions by distinct roots.
+- atom: fld.choices.roots
+  capability: apply
+  reason: Invoke both conclusions with the splitting hypothesis.
+- atom: fld.choices.powers
+  capability: apply
+  reason: Translate polynomial degree into field degree.
+proves: fld.choices.split
+steps:
+- id: identify
+  output: Reduce the count to roots and the field degree to deg m.
+- id: test
+  output: Apply the split-root count and separability criterion.
+  after:
+  - identify
+lean:
+  path: lean/Arche/Lessons/RootChoices.lean
+  declaration: Arche.RootChoices.splitCount
+  scope: A split target suffices for both conclusions.

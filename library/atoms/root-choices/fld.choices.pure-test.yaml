@@ -1,0 +1,21 @@
+id: fld.choices.pure-test
+kind: statement
+cluster: root-choices
+status: draft
+body: For a simple algebraic extension in characteristic two, if an iterated square of the generator
+  is in the base, the extension is purely inseparable. Every purely inseparable extension is normal.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: pure-test
+references:
+- arche.choices.square.answer
+requires:
+- atom: fld.choices.pure
+  capability: read
+  reason: Read the quantifier over all elements.
+- atom: fld.choices.normal
+  capability: read
+  reason: Apply the minimal polynomial test.
+annotations:
+  quoted:
+  - IntermediateField.isPurelyInseparable_adjoin_simple_iff_pow_mem and IsPurelyInseparable.normal.

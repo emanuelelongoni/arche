@@ -1,0 +1,24 @@
+id: grp.factors.chain.solution
+kind: solution
+cluster: board-factors
+status: draft
+body: Use h inside H and g outside to show strictness. The conjugate g⁻¹hg moves 0 to 2. Thus hH
+  = eH yet hgH ≠ gH, which defeats the proposed product at the first step. Require local normality
+  to get quotient groups.
+source:
+  path: library/study/factors.html
+  first: 169
+  last: 179
+references: []
+requires:
+- atom: grp.factors.arbitrary.witness
+  capability: apply
+  reason: Read the two products with the same second factor.
+- atom: grp.cosets.coset-multiplication-well-defined
+  capability: apply
+  reason: Use the representative criterion at each adjacent step.
+solves: grp.factors.chain
+lean:
+  path: lean/Arche/Lessons/Factors.lean
+  declaration: Arche.Factors.obstruction
+  scope: Same two-product witness as the refutation. The general well-definedness criterion is quoted.

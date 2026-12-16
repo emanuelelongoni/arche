@@ -1,0 +1,21 @@
+id: grp.factors.cross
+kind: statement
+cluster: board-factors
+status: draft
+body: In the two chains through R and C all four factors are simple. G/R is isomorphic to C/0 and
+  R/0 to G/C.
+source:
+  path: library/study/factors.html
+  first: 90
+  last: 95
+references: []
+requires:
+- atom: grp.factors.moves
+  capability: read
+  reason: Keep the two coordinates and the names of the two axes fixed.
+- atom: grp.series.composition-series
+  capability: apply
+  reason: Test each successive factor for simplicity.
+- atom: grp.series.refinement
+  capability: interpret
+  reason: Interpret the matching by a transposition of positions.

@@ -1,0 +1,33 @@
+id: x.fld.choices.return.solution
+kind: solution
+cluster: root-choices
+status: draft
+body: In the real example the count rises from one to three in ℂ. A separable cubic gave a single
+  real choice, with no repetition. For b² = t the closed target Ω still gives just one. Splitting
+  and separability together guarantee the full degree.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: return.solution
+references:
+- arche.choices.return.answer
+requires:
+- atom: fld.choices.cube-test
+  capability: apply
+  reason: Compare the real and complex counts.
+- atom: fld.choices.shortcut.witness
+  capability: apply
+  reason: Keep the repeated root in Ω.
+- atom: fld.choices.split
+  capability: apply
+  reason: Supply the sufficient conditions.
+solves: x.fld.choices.return
+lean:
+  path: lean/Arche/Lessons/RootChoices.lean
+  declaration: Arche.RootChoices.diagnose
+  scope: The three counts are combined here. threeTargets checks separability of the cubic and splitCount
+    gives the general guarantee.
+relations:
+- relation: illuminates
+  target: fld.frobenius.finite
+  reason: The finite-stage problem counts automorphisms of a specified field. Here arbitrary targets
+    and images are allowed.

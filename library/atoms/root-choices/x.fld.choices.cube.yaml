@@ -1,0 +1,18 @@
+id: x.fld.choices.cube
+kind: problem
+cluster: root-choices
+status: draft
+body: Let a be the real cube root of 2. Count the embeddings of ℚ(a) fixing ℚ into ℚ, ℝ and ℂ. Explain
+  why each image works on all inputs. Does X³ − 2 split in ℚ(a)? Is that extension normal?
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: cube
+references:
+- arche.choices.cube
+requires:
+- atom: fld.choices.embedding
+  capability: read
+  reason: Read the requirement of fixing the rationals.
+- atom: fld.choices.normal
+  capability: read
+  reason: Apply the test to the specified real field.

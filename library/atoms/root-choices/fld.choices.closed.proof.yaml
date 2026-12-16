@@ -1,0 +1,38 @@
+id: fld.choices.closed.proof
+kind: proof
+cluster: root-choices
+status: draft
+body: The minimal polynomial has positive degree, so the closed field supplies a root of its transport.
+  Build the corresponding extension. The polynomial splits there, so the count equals the separable
+  degree of m, which does not mention L or σ.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: closed.proof
+references:
+- arche.choices.extension
+requires:
+- atom: fld.choices.unique
+  capability: apply
+  reason: Extend at one chosen root.
+- atom: fld.choices.split
+  capability: apply
+  reason: Use splitting to remove the target from the count.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Supply a root by algebraic closedness.
+proves: fld.choices.closed
+steps:
+- id: root
+  output: The nonconstant polynomial has a root in L.
+- id: extend
+  output: The root gives a map.
+  after:
+  - root
+- id: independence
+  output: The splitting formula uses only m.
+  after:
+  - extend
+lean:
+  path: lean/Arche/Lessons/RootChoices.lean
+  declaration: Arche.RootChoices.closedCount
+  scope: Existence and the same count in any algebraically closed target.

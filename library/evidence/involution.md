@@ -67,7 +67,8 @@ justify using the half-sum as an inverse.
 
 | Reading | Lean steps and boundary |
 | --- | --- |
-| [First square](../atoms/involution/lin.involution.forward.proof.yaml) | `forwardExpansion` distributes the square at an arbitrary vector. `forwardSquare` substitutes Q² = Q. [Exact order](../atoms/involution/lin.involution.order.proof.yaml) uses `exactOrder`, the prime-order criterion `orderOf_eq_prime_iff` for 2 in the endomorphism monoid. |
+| [First square](../atoms/involution/lin.involution.forward.proof.yaml) | `forwardExpansion` distributes the square at an arbitrary vector. `forwardSquare` substitutes Q² = Q. |
+| [Exact order](../atoms/involution/lin.involution.order.proof.yaml) | `exactOrder` applies `orderOf_eq_iff` at 2. In the forward direction the square gives I and the first power must differ from I. Conversely any earlier positive exponent m satisfies 1 ≤ m ≤ 1. Substituting m = 1 rules it out because J ≠ I. |
 | [Two inverse laws](../atoms/involution/lin.involution.inverse.proof.yaml) | `inverseExpansion` uses the square of the scalar inverse. `inverseSquare` substitutes J² = I and cancels. `leftReturn` and `rightReturn` work on all endomorphisms when 2 ≠ 0. `cancelForward` applies the first return to an equality. `bijection` uses each square and each return on the respective subtypes and gives both formulas. |
 | [Failed cancellation](../atoms/involution/lin.involution.injective.witness.yaml) | `doubleZero`, `collapse` and `collision` separate all operators having one value from two distinct idempotents having it. Only the latter needs a nonzero space. |
 | [Any proposed pairing](../atoms/involution/lin.involution.unrestricted.witness.yaml) | `scalar`, `scalarSquareAt` and `scalarSquare` reduce to 1. `lineIdempotents` factors and checks both candidates. `lineInvolutions` squares the difference. `lineObstruction` sends two distinct inputs to the only output. `exercise` assembles both cases, with the counterexample on K itself. |
@@ -100,12 +101,17 @@ lake env lean ../tests/swap_field.lean
 With a copy, add `--copy "$PDF"` to a source lookup to check the edition.
 The import checks statements and named proof dependencies and rejects
 axioms outside `propext`, `Classical.choice` and `Quot.sound`.
-The build and both public imports passed on the integrated Lean files at
-`b7e83df8` with Lean 4.37.0-rc1 and the pinned dependency cache.
-No separate finite replay is claimed. These are author checks.
-The catalogue keeps the intact prompt disputed. All atoms remain draft.
-Independent mathematical and teaching readings, including review of joins
-and verification against the supplied pages, and owner acceptance remain open.
+The build and both public imports first passed at `b7e83df8` with
+Lean 4.37.0-rc1 and the pinned dependency cache. Independent review of
+`7331f280` found a mismatch in the exact-order argument. The earlier
+certificate used divisibility by a prime. The lesson checked the first
+power directly. The revised public check rejects the old proof.
+The pinned build and involution import passed at `07527a19` after the
+repair. The [coverage entry](../../commission/coverage/L.x7.23.json)
+records just the exact-order proof. The unrestricted task remains
+disputed. All atoms remain draft. These replays are author checks.
+There is no separate finite replay. Independent recheck of the changed
+argument and its uses, teaching review and owner acceptance remain open.
 
 ## Relay for M033
 

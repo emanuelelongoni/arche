@@ -53,3 +53,13 @@ def test_separability_keeps_the_degree_four_polynomial_and_our_application_disti
     step, = argument["appearances"]
     assert "pdf" not in argument["occurrences"][step]
     assert argument["occurrences"][step]["role"] == "independent-solution"
+
+
+def test_exact_order_import_leaves_the_unrestricted_request_disputed():
+    report = read("work.py", "coverage", "--edition", "L", "--unit", "L.x7.23",
+                  "--part", "intact")
+    check = report["formal"]["checks"]["lin.involution.order.proof"]
+    assert check["declaration"] == "Arche.Involution.exactOrder"
+    assert check["status"] == "scope-limited"
+    assert report["detail"]["status"] == "disputed"
+    assert report["detail"]["step"]["argument"] == "lin.involution.unrestricted.witness"

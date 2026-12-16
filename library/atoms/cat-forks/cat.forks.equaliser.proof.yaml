@@ -1,0 +1,41 @@
+id: cat.forks.equaliser.proof
+kind: proof
+cluster: cat-forks
+status: draft
+body: Keep the same values but narrow the target. On E the functions agree by construction.
+  If f ∘ t = g ∘ t, evaluating at each w shows t(w) belongs to E. Put v(w) = t(w) as a member
+  of E. Inclusion gives e ∘ v = t. Conversely, inclusion leaves each value unchanged, so
+  any other factor has these same values everywhere.
+source:
+  path: library/sources/S.p153-156.rows.json
+  part: equaliser.proof
+references:
+- S.p153-156.restriction
+requires:
+- atom: cat.forks.fork
+  capability: read
+  reason: Use the entering map in both equations.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: Keep the value of the function while changing its target.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Evaluate first the fork and then the factorisation pointwise.
+proves: cat.forks.equaliser
+steps:
+- id: agree
+  output: Restriction gives agreement.
+- id: land
+  output: Evaluate the equation at each w.
+- id: narrow
+  output: Regard the same values in E.
+  after:
+  - land
+- id: unique
+  output: Inclusion recovers every value.
+  after:
+  - narrow
+lean:
+  declaration: Arche.Forks.equaliser
+  path: lean/Arche/Lessons/Category/Forks.lean
+  scope: Commutativity and unique factorisation from every W through the inclusion in Set.

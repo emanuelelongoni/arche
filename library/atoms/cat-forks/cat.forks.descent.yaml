@@ -1,0 +1,18 @@
+id: cat.forks.descent
+kind: statement
+cluster: cat-forks
+status: draft
+body: For the class projection q of the generated relation from f and g, a map k on the
+  common target has a factor through q exactly when k ∘ f = k ∘ g.
+source:
+  path: library/sources/S.p161-163.labels.json
+  part: descent
+references:
+- arche.forks.maps.answer
+requires:
+- atom: cat.forks.coequaliser
+  capability: read
+  reason: Identify q and its source.
+- atom: cat.quotients.triangle
+  capability: read
+  reason: Interpret having a factor.

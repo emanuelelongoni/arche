@@ -1,0 +1,19 @@
+id: cat.forks.equaliser
+kind: statement
+cluster: cat-forks
+status: draft
+body: For any pair f, g ∶ X → Y in Set, take E = {x ∈ X | f(x) = g(x)}. Inclusion e ∶ E
+  → X is an equaliser.
+source:
+  path: library/sources/S.p153-156.rows.json
+  part: equaliser
+references:
+- S.p153-156.all
+- S.p153-156.inclusion
+requires:
+- atom: cat.forks.fork
+  capability: read
+  reason: Identify the two demands.
+- atom: cat.quotients.sets
+  capability: read
+  reason: Select the subset of matching inputs.

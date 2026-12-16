@@ -1,0 +1,32 @@
+id: cat.forks.maps
+kind: problem
+cluster: cat-forks
+status: draft
+body: Take any f, g ∶ X → Y in Set. Construct an equaliser and a coequaliser and prove both
+  universal properties. For the latter, show that agreement on each row is necessary and
+  sufficient for k ∶ Y → Z to descend. Apply both constructions to the ledger.
+source:
+  path: library/sources/S.p161-163.labels.json
+  part: maps
+references:
+- arche.forks.maps
+requires:
+- atom: cat.forks.fork
+  capability: read
+  reason: Identify the required equations for all entering maps.
+- atom: cat.forks.cofork
+  capability: read
+  reason: Identify the required equations for all outgoing maps.
+- atom: cat.forks.ledger
+  capability: read
+  reason: Use these three photos for the application.
+task:
+  hints:
+  - ask: Which pairs belong to the equal-output relation of k?
+    requires:
+    - cat.quotients.same
+  - ask: What holds in every equivalence relation containing the rows? Where can t land?
+    requires:
+    - cat.forks.row
+    - cat.forks.fork
+    - grp.order.equivalence-relation

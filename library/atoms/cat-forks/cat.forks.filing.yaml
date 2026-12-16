@@ -1,0 +1,25 @@
+id: cat.forks.filing
+kind: problem
+cluster: cat-forks
+status: draft
+body: Read the ledger from old to new. List its ordered pairs. Do two successive links always
+  have a direct row? Give a folder to each name, merging exactly what is forced. Justify
+  every merger and separation. Can the proposed order be printed one label per folder? Locate
+  any failure. Which photos have unchanged captions?
+source:
+  path: library/sources/S.p149-152.forks.json
+  part: filing
+references:
+- arche.forks.filing
+requires:
+- atom: cat.forks.ledger
+  capability: read
+  reason: Track the same names across both columns.
+task:
+  hints:
+  - ask: Where else does the new name on photo 1 occur?
+    requires:
+    - cat.forks.ledger
+  - ask: Can all three rows be true for sitters who really are different?
+    requires:
+    - cat.forks.ledger

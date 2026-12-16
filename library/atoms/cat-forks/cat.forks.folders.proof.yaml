@@ -1,0 +1,48 @@
+id: cat.forks.folders.proof
+kind: proof
+cluster: cat-forks
+status: draft
+body: Prove inclusion both ways. Rows 1 and 2 force a ∼ b ∼ c, so transitivity gives a ∼
+  c. Symmetry and reflexivity give all pairs within the proposed folders. Give a, b and
+  c to one sitter and d to a second. Each row agrees, so every forced pair has the same
+  sitter. Hence no pair crosses folders. Reading off class membership gives [a] = {a, b,
+  c}, [d] = {d}. The class test gives [b] = [c] = [a], and every class has a representative.
+source:
+  path: library/sources/S.p149-152.forks.json
+  part: folders.proof
+references:
+- arche.forks.filing.answer
+requires:
+- atom: cat.forks.ledger
+  capability: apply
+  reason: Inspect both columns.
+- atom: cat.forks.generated
+  capability: apply
+  reason: Force the first two links and close under equivalence.
+- atom: cat.forks.labels
+  capability: apply
+  reason: Use equality of sitter assignments to rule out cross-folder matches.
+- atom: cat.quotients.classes
+  capability: apply
+  reason: Read membership in [a] and [d].
+- atom: cat.quotients.class-test
+  capability: apply
+  reason: Identify the classes of b and c.
+- atom: cat.quotients.projection
+  capability: apply
+  reason: Exhaust classes by considering the four possible representatives.
+proves: cat.forks.folders
+steps:
+- id: force
+  output: Link a to c via b.
+- id: separate
+  output: Check the two-sitter assignment against all rows.
+- id: classes
+  output: Compute both subsets and exhaust all class names.
+  after:
+  - force
+  - separate
+lean:
+  declaration: Arche.Forks.folders
+  path: lean/Arche/Lessons/Category/Forks.lean
+  scope: All images, the two class subsets and exhaustion of the quotient by those classes.

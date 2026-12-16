@@ -1,0 +1,16 @@
+id: fld.tower.product
+kind: statement
+cluster: tower-basis
+status: draft
+body: |-
+  In the grid the products are distinct and form a basis of E over F.
+  Every x in E has exactly one array of F-weights on these products.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: product
+references:
+- F.p017-020.product
+requires:
+- atom: fld.tower.grid
+  capability: read
+  reason: Use one position for each ordered pair.

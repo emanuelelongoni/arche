@@ -1,0 +1,19 @@
+id: x.fld.tower.relay
+kind: problem
+cluster: tower-basis
+status: draft
+body: |-
+  E and K are subfields over F in the same ambient field, with
+  |F| = 2, [E : F] = 8 and [K : F] = 3. Can K be intermediate?
+  Find a necessary test for any finite-dimensional E over any F.
+  Use it here, compare the two message counts and explain which
+  test decides the question.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: relay
+references:
+- arche.tower.relay
+requires:
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Distinguish eight coordinates from eight elements.

@@ -1,0 +1,33 @@
+id: fld.tower.count.proof
+kind: proof
+cluster: tower-basis
+status: draft
+body: |-
+  Count lists, keeping every zero. A basis of length d identifies
+  elements of E with all lists of d coordinates in F. There are q
+  choices at each of the d positions, hence qᵈ lists.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: count.proof
+references:
+- arche.tower.message.answer
+requires:
+- atom: fld.tower.degree-notation
+  capability: apply
+  reason: Choose a basis with d positions.
+- atom: lin.coords.test
+  capability: apply
+  reason: Each element has exactly one list and evaluating every list gives an element.
+proves: fld.tower.count
+steps:
+- id: encode
+  output: The coordinate bijection identifies E with a finite function space.
+- id: count
+  output: Count functions from d positions to q letters.
+  after:
+  - encode
+lean:
+  path: lean/Arche/Lessons/TowerBasis.lean
+  declaration: Arche.TowerBasis.countMessages
+  scope: Explicit finiteness of E and its cardinality, via the coordinate bijection for any finite
+    base and finite extension.

@@ -1,0 +1,42 @@
+id: x.fld.tower.message.solution
+kind: solution
+cluster: tower-basis
+status: draft
+body: |-
+  Use (1,u,v,uv,w,uw) with weights (1,1,1,−1,0,1).
+  Read consecutive pairs as 1 + u, 1 − u and u. Multiplying by
+  1, v and w gives the requested message. For any finite keys
+  keep a row per upper vector. Apply the separate zero test and
+  spanning calculations, hence distinctness and uniqueness.
+  The degree is the product of the step degrees, here 3 · 2 = 6.
+  Count all lists to get q⁶, giving 64 if q = 2.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: message.solution
+references:
+- arche.tower.message.answer
+requires:
+- atom: fld.tower.regroup
+  capability: apply
+  reason: Convert the six weights into the three stated letters.
+- atom: fld.tower.independent.proof
+  capability: apply
+  reason: Check an arbitrary zero relation by rows.
+- atom: fld.tower.spanning.proof
+  capability: apply
+  reason: Expand every message twice.
+- atom: fld.tower.product.proof
+  capability: apply
+  reason: Exclude repetitions and recover uniqueness for any keys.
+- atom: fld.tower.degree.proof
+  capability: apply
+  reason: Count labelled positions.
+- atom: fld.tower.count.proof
+  capability: apply
+  reason: Read the two numerical sizes from a list of length six.
+solves: x.fld.tower.message
+lean:
+  path: lean/Arche/Lessons/TowerBasis.lean
+  declaration: Arche.TowerBasis.message
+  scope: The three displayed rows, their value, degree six, q⁶ and the binary case. The separate
+    general arguments are product, degrees and countMessages.

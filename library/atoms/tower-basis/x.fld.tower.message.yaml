@@ -1,0 +1,21 @@
+id: x.fld.tower.message
+kind: problem
+cluster: tower-basis
+status: draft
+body: |-
+  Take F ⊆ K ⊆ E with (1,u) a basis of K over F and (1,v,w)
+  a basis of E over K. Give ordered positions and F-weights for
+  x = (1 + u) + (1 − u)v + uw. Show that the same list works
+  uniquely for all x. Prove independence and spanning separately.
+  Generalise to arbitrary finite bases. Can products repeat?
+  Recover the degree from the step degrees and the size from the
+  degree if |F| = q. Evaluate for the displayed bases at q = 2.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: message
+references:
+- arche.tower.message
+requires:
+- atom: fld.tower.degree-notation
+  capability: apply
+  reason: Move between supplied coordinates and degrees, keeping the scalar fields separate.

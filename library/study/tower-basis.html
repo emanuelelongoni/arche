@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long is one letter? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<style>
+main { overflow-wrap: anywhere }
+.meta span { white-space: nowrap }
+nav a, p a { display: inline }
+nav { line-height: 2 }
+.formula { text-align: center; color: var(--green) }
+table { margin: 1.5rem auto; border-collapse: collapse }
+td, th { text-align: center; padding: .5em .9em; border-bottom: 1px solid var(--line) }
+caption { color: var(--green) }
+</style>
+<script defer src="reader.js"></script>
+</head>
+<body>
+<header><strong>Archē</strong> Field theory</header>
+<main>
+<div class="meta">Roman IV · Field extensions <span>Draft</span></div>
+<h1>How long is one letter?</h1>
+<p class="lead">Three letters arrive. Each is a number in a field K.
+Your receiver only prints numbers from a smaller field F.
+Can you rewrite the message so that someone with the same key
+can tell exactly what arrived?</p>
+<nav class="note" aria-label="Ways in">
+<a href="#message">Translate the message</a> ·
+<a href="#relay">Test a relay</a> ·
+<a href="#return">Try complex numbers</a>
+</nav>
+<fieldset>
+<legend>Choose a start</legend>
+<label><input name="start" type="radio" value="learn" checked> Explain the key</label>
+<label><input name="start" type="radio" value="known"> I know bases</label>
+</fieldset>
+<div class="guided">
+<p>Assume ordinary field arithmetic. A field extension keeps the smaller
+field’s zero, one and arithmetic. Use elements of the larger field as vectors.
+A scalar from the smaller field acts by multiplication.
+A finite <em>basis</em> is a
+list that passes two tests. Can weighted sums make every vector
+(spanning)? Can only all-zero weights make zero (independence)?
+Be careful which field supplies the weights.</p>
+<p>The key is an ordered basis. To send a vector, send its weights,
+called coordinates. We use the
+<a href="coordinates.html#test" target="_blank" rel="noopener">coefficient test</a>
+that these two conditions give exactly one choice of weights per vector.
+Read it in another tab if needed. Close it to resume here.</p>
+</div>
+
+<section id="message" aria-labelledby="job">
+<h2 id="job">One message, two keys</h2>
+<p>Take fields F ⊆ K ⊆ E. The lower step K over F has basis
+(1, u). The upper step E over K has basis (1, v, w).
+A letter in K has form a + bu with a, b in F.
+We transmit one element of E, namely</p>
+<p class="formula">x = (1 + u) + (1 − u)v + uw.</p>
+<p><strong>Your task.</strong> Give an ordered list of elements of E
+and the F-weights that make x. Does the same list work for every x
+without ambiguity? Prove independence and spanning separately.
+Generalise your construction to any two finite bases, even if neither
+starts with 1. Can two positions give the same product?</p>
+<p>The degree [E : F] counts basis positions over F. Find it from
+the two step degrees. If F has q elements, how many elements has E?
+Try the displayed keys with two possible letters in F.</p>
+<label for="writing">My message and proof</label>
+<textarea id="writing" rows="4" autocomplete="off"></textarea>
+<p class="note">Keep the page open. Edit or erase your notes here. Nothing is uploaded,
+saved by the lesson or graded. Compare your reasoning when ready.</p>
+<details><summary>Message hint 1 · What gets repeated?</summary><div>
+<p>Write one K-letter above each upper basis vector. How many
+F-weights would you need to replace just that letter? Try the letter
+multiplying w. Which position needs an explicit zero?</p>
+</div></details>
+<details><summary>Message hint 2 · Two kinds of zero</summary><div>
+<p>Give each upper vector its own row of lower weights. When you
+group a proposed relation by rows, what field do the new row totals
+live in? Which independence test is legal first?</p>
+</div></details>
+<details class="solution"><summary>Read the message</summary><div>
+<p>Replace each letter in place. Keep its two numbers together so
+we can undo the replacement a row at a time.</p>
+<table>
+<caption>Two F-weights per row</caption>
+<thead><tr><th scope="col">Vector</th><th scope="col">For 1</th><th scope="col">For u</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>1</td><td>1</td></tr>
+<tr><th scope="row">v</th><td>1</td><td>−1</td></tr>
+<tr><th scope="row">w</th><td>0</td><td>1</td></tr>
+</tbody>
+</table>
+<p>Read across, then down. For (1, u, v, uv, w, uw) the weights are
+(1, 1, 1, −1, 0, 1). Distributing the brackets gives
+1 + u + v − uv + uw, just x. If your order differs, keep each weight
+attached to its own product.</p>
+<h3>Could two messages coincide?</h3>
+<p>Keep the rows but let the keys vary. Write αᵢ for the upper basis
+vectors indexed by a finite set I, and βⱼ for the lower ones indexed
+by a finite set J. Put βⱼαᵢ in position (i, j).</p>
+<p><strong>Regroup.</strong> Give position (i, j) a weight
+c<sub>ij</sub> in F. A whole row makes just one K-letter
+bᵢ = ∑ⱼ c<sub>ij</sub>βⱼ. Distributing gives</p>
+<math display="block" aria-label="The sum over all positions equals the sum over rows of the row letter times the upper vector.">
+<mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></munder>
+<msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub>
+<msub><mi>β</mi><mi>j</mi></msub><msub><mi>α</mi><mi>i</mi></msub>
+<mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>b</mi><mi>i</mi></msub><msub><mi>α</mi><mi>i</mi></msub></mrow>
+</math>
+<p>All sums are finite. A product computed in K has the same value
+when carried into E. This is where the two steps must agree on F.</p>
+<p><strong>Test zero.</strong> Suppose the whole sum is zero.
+An upper vector could have many F-weights beside it. Upper independence
+knows what to do with <em>one K-letter</em> beside it. That is why
+we grouped first. It forces bᵢ = 0 for each i. Now lower independence
+in that row forces each c<sub>ij</sub> = 0. So the products are
+independent. In particular two positions cannot give equal products.
+We use here the usual consequence that an independent family has
+distinct entries.</p>
+<p><strong>Fill the rows.</strong> To span E, start with any x.
+Upper spanning gives its K-letters. For each of these, lower spanning
+gives a row of F-weights. Read the equality backwards to get x from
+the products. Both tests pass. By the coefficient test the weights
+are unique.</p>
+<p><strong>Count positions.</strong> We have a basis indexed by I × J.
+Count its rows and the places in each row. This gives</p>
+<p class="formula">[E : F] = [E : K] · [K : F].</p>
+<p><strong>Count messages.</strong> A basis with d positions gives a
+bijection between vectors and lists of d weights. If F is finite
+there are q choices at each position, hence qᵈ elements. Our keys
+give degree 3 · 2 = 6 and q⁶ elements. For q = 2 that’s 64.</p>
+<p>Stop here if you wanted to translate a message. Keep the two
+counts apart for the next question.</p>
+<a href="#writing">Resume my message</a>
+</div></details>
+</section>
+<section id="relay" aria-labelledby="job2">
+<h2 id="job2">A relay station</h2>
+<p>A different receiver uses a field F with two elements. Take two
+fields E and K in a common extension of F. The receiver works in E of
+degree 8 over F, meaning eight positions in a basis over F. An engineer wants to use K of degree 3 over F as
+an intermediate field, so F ⊆ K ⊆ E. “There’s plenty of room.”</p>
+<p>Find a necessary test for such a relay in any finite-dimensional
+extension E of any field F. Use it here. How many different messages
+can each field carry? Which count actually decides the question?</p>
+<label for="station">My relay test</label>
+<textarea id="station" rows="3" autocomplete="off"></textarea>
+<details><summary>Relay hint 1 · What is a label counting?</summary><div>
+<p>Read the 8 twice. Is it counting positions in a message, or possible
+messages? What about the 3?</p>
+</div></details>
+<details><summary>Relay hint 2 · Leave one length blank</summary><div>
+<p>Suppose the proposed tower existed. How many rows would the
+two-key arrangement need? Is a part of a row allowed?</p>
+</div></details>
+<details class="solution"><summary>Check the relay</summary><div>
+<p><strong>Require whole rows.</strong> If K lies between F and E,
+both steps have finite bases. Here we use two standard finite-dimension
+facts. A subspace of a finite-dimensional space is finite-dimensional,
+and enlarging the scalars from F to K preserves finite generation of E.
+Apply the finite product basis argument
+in “Read the message”. Each of the [E : K] rows has [K : F]
+positions, giving</p>
+<p class="formula">[E : F] = [E : K] · [K : F].</p>
+<p>So the row length [K : F] divides [E : F]. Only finite
+<em>dimension</em> mattered. We never counted elements.</p>
+<p><strong>Compare.</strong> The relay has 2³ = 8 possible messages.
+But 3 ∤ 8, so it cannot be an intermediate field. The receiver has
+2⁸ = 256 possible messages. There is room by size. There is no way
+to fill eight positions with whole rows of length three.</p>
+<p>For a longer problem, take <a href="finite-towers.html" target="_blank" rel="noopener">a growing tower</a>
+in one algebraic closure. There K(d) names a field of degree d.
+Try its second hint for an argument about actual inclusions. Close
+the other tab to come back.</p>
+<a href="#station">Resume my relay</a>
+</div></details>
+<details><summary>More than one relay · two ways to continue</summary><div>
+<p>Keep the question about degree three in view and change the
+list of available degrees. With just arithmetic, try
+<a href="cofinal-stages.html" target="_blank" rel="noopener">the coloured sheets</a>.
+Can every label be recovered?</p>
+<p>For a later visit with finite fields, automorphisms and congruences,
+try <a href="frobenius.html" target="_blank" rel="noopener">three turns of Frobenius</a>.
+There the degrees refer to fields in one algebraic closure. Which field
+would you test first? Close the other tab to come back.</p>
+<a href="#station">Return to my test</a>
+</div></details>
+</section>
+<section id="return" aria-labelledby="job3">
+<h2 id="job3">The right length</h2>
+<details><summary>Open the proposal · reveals the relay test</summary><div>
+<p>A new proposal. Take K = ℚ(i) and E = ℚ(√2), both inside ℂ.
+Here ℚ(z) is the smallest subfield containing the rationals and z.
+We use i² = −1 and the positive real square root of 2.</p>
+<p>The engineer offers a new test for any two fields of finite degree
+over one base F in a common field. “If the degree [K : F] divides
+the degree [E : F], K must lie in E.” Take F = ℚ, find
+both degrees and decide whether to accept the proposal.</p>
+<p class="note">For this question use complex arithmetic and the
+irrationality of √2. You may take the two degree facts in the second
+hint as given.</p>
+<label for="proposal">My verdict on the proposal</label>
+<textarea id="proposal" rows="3" autocomplete="off"></textarea>
+<details><summary>Proposal hint 1 · What goes into the field?</summary><div>
+<p>Find a quadratic equation with rational coefficients for each
+generator. Is either generator rational? Is either one non-real?</p>
+</div></details>
+<details><summary>Proposal hint 2 · Two degree facts</summary><div>
+<p>A polynomial is <em>monic</em> if its leading coefficient, the
+coefficient of the highest power present, is 1. Look at monic polynomials
+with rational coefficients that give zero when you put in z. If there are
+any, the <em>minimal polynomial</em> of z over ℚ is the one of least degree.</p>
+<p>You may use two facts. The degree of ℚ(z) over ℚ is the degree of
+this polynomial. It divides every rational polynomial vanishing at z
+and has degree at least two if z is not rational. To test inclusion,
+find a familiar field that contains every element of E.</p>
+</div></details>
+<details class="solution"><summary>Compare the fields</summary><div>
+<p>The lengths can agree even when the letters cannot be exchanged.</p>
+<p><strong>Measure.</strong> If z² = r is rational but z is not,
+the minimal polynomial divides X² − r, so has degree at most two.
+We use the quoted fact that a non-rational root has minimal degree
+at least two. The bounds agree. By the simple extension theorem this gives
+[ℚ(z) : ℚ] = 2. Use r = −1 for i, which is non-real and hence
+not rational. Use r = 2 for √2, which is irrational.
+The test passes since 2 ∣ 2.</p>
+<p><strong>Separate.</strong> The reals contain ℚ and √2. By
+minimality E lies in the reals. Every element has imaginary part zero.
+But i belongs to K and its imaginary part is one. So K is not
+contained in E.</p>
+<p><strong>Return to the message.</strong> Row length alone did
+not give us this particular K. To regroup
+a row of weights as in the message problem, we must multiply a
+K-letter by an upper vector inside E. That requires the very inclusion
+ℚ(i) ⊆ ℚ(√2) that failed here.
+Asking whether <em>some</em> intermediate field has a given degree
+is a different question.</p>
+<a href="#proposal">Resume my proposal</a> ·
+<a href="#message">Back to the message</a>
+</div></details>
+</div></details>
+</section>
+<details class="evidence"><summary>Sources and evidence · contains answers</summary><div>
+<p>Roman IV, 1.11, printed page 19. Here both bases are finite.
+The messages and the two relay tests are original exercises.
+All records are drafts. Links open separately.</p>
+<ul>
+<li><a href="../atoms/tower-basis/fld.tower.regroup.proof.yaml" target="_blank" rel="noopener">Regroup</a> ·
+<a href="../atoms/tower-basis/fld.tower.independent.proof.yaml" target="_blank" rel="noopener">Independence</a> ·
+<a href="../atoms/tower-basis/fld.tower.spanning.proof.yaml" target="_blank" rel="noopener">Spanning</a> ·
+<a href="../atoms/tower-basis/fld.tower.product.proof.yaml" target="_blank" rel="noopener">Product basis</a></li>
+<li><a href="../atoms/tower-basis/fld.tower.degree.proof.yaml" target="_blank" rel="noopener">Degree</a> ·
+<a href="../atoms/tower-basis/fld.tower.count.proof.yaml" target="_blank" rel="noopener">Cardinality</a> ·
+<a href="../atoms/tower-basis/x.fld.tower.message.solution.yaml" target="_blank" rel="noopener">Message solution</a></li>
+<li><a href="../atoms/tower-basis/fld.tower.obstruction.proof.yaml" target="_blank" rel="noopener">Inclusion test</a> ·
+<a href="../atoms/tower-basis/x.fld.tower.relay.solution.yaml" target="_blank" rel="noopener">Relay solution</a></li>
+<li><a href="../atoms/tower-basis/fld.tower.quadratic.proof.yaml" target="_blank" rel="noopener">Quadratic degree</a> ·
+<a href="../atoms/tower-basis/fld.tower.converse.witness.yaml" target="_blank" rel="noopener">Witness</a> ·
+<a href="../atoms/tower-basis/x.fld.tower.proposal.solution.yaml" target="_blank" rel="noopener">Proposal solution</a></li>
+<li><a href="../sources/F.p017-020.tower.json" target="_blank" rel="noopener">Source map</a> ·
+<a href="../evidence/tower-basis.md" target="_blank" rel="noopener">Proof guide</a> ·
+<a href="../../lean/Arche/Lessons/TowerBasis.lean" target="_blank" rel="noopener">Lean source</a> ·
+<a href="../../tests/tower_basis.lean" target="_blank" rel="noopener">Import test</a></li>
+</ul>
+</div></details>
+<nav class="note" aria-label="Return to my attempt">
+<a href="#writing">Back to my weights</a> ·
+<a href="#station">Back to my relay</a> ·
+<a href="#return">Back to the proposal</a>
+</nav>
+</main>
+</body>
+</html>

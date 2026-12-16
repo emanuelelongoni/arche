@@ -1,0 +1,27 @@
+id: fld.tower.grid
+kind: construction
+cluster: tower-basis
+status: draft
+body: |-
+  Take F ⊆ K ⊆ E. Let αᵢ for i in I be a basis of E over K and βⱼ
+  for j in J a basis of K over F, with I and J finite.
+  Use pairs (i,j) in I × J
+  to label the products βⱼαᵢ in E, one row per upper vector αᵢ.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: grid
+references:
+- F.p017-020.product
+requires:
+- atom: fld.tower.degree-notation
+  capability: apply
+  reason: Use K-weights for the upper basis and F-weights for the lower one.
+relations:
+- relation: contrasts-with
+  target: lin.maps.concatenate
+  reason: The direct sum tags each label by its summand. A tower needs a lower label at every
+    upper label.
+lean:
+  path: lean/Arche/Lessons/TowerBasis.lean
+  declaration: Arche.TowerBasis.key_apply
+  scope: Each entry of the constructed basis equals the indicated scalar product.

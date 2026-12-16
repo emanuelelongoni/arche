@@ -1,0 +1,37 @@
+id: fld.tower.spanning.proof
+kind: proof
+cluster: tower-basis
+status: draft
+body: |-
+  Work from the largest field down.
+
+  **Expand.** For arbitrary x in E choose upper coordinates bᵢ in K.
+  For each i take lower coordinates cᵢⱼ in F for bᵢ.
+
+  **Substitute.** Regrouping gives
+  ∑ᵢⱼ cᵢⱼ(βⱼαᵢ) = ∑ᵢ (∑ⱼ cᵢⱼβⱼ)αᵢ = ∑ᵢ bᵢαᵢ = x.
+  This represents each x in the span.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: spanning.proof
+references:
+- F.p017-020.spanning
+requires:
+- atom: lin.coords.basis
+  capability: apply
+  reason: Upper spanning supplies one list and lower spanning supplies a row for each of its entries.
+- atom: fld.tower.regroup
+  capability: apply
+  reason: Read the equality from the row expansion back to the product sum.
+proves: fld.tower.spanning
+steps:
+- id: expand
+  output: The lower coordinates are indexed by pairs.
+- id: substitute
+  output: The sum produced by those weights recovers the given element of E.
+  after:
+  - expand
+lean:
+  path: lean/Arche/Lessons/TowerBasis.lean
+  declaration: Arche.TowerBasis.spanning
+  scope: Equality with the full span, using fill to exhibit the two successive coordinate expansions.

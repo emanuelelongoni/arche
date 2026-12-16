@@ -1,0 +1,32 @@
+id: fld.tower.degree.proof
+kind: proof
+cluster: tower-basis
+status: draft
+body: |-
+  Count positions in the product basis. There are |I| rows, each
+  with |J| places. Hence [E : F] = |I × J| = |I| · |J| =
+  [E : K] · [K : F].
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: degree.proof
+references:
+- F.p017-020.degree
+requires:
+- atom: fld.tower.product
+  capability: apply
+  reason: The products give a basis with exactly the indicated labels.
+- atom: fld.tower.degree-notation
+  capability: apply
+  reason: Read each finite index count as a degree.
+proves: fld.tower.degree
+steps:
+- id: pairs
+  output: The total degree is the number of labels in I × J.
+- id: multiply
+  output: The product of the two label counts is the product of the step degrees.
+  after:
+  - pairs
+lean:
+  path: lean/Arche/Lessons/TowerBasis.lean
+  declaration: Arche.TowerBasis.degrees
+  scope: Any two finite step bases. Builds key from independence and spanning, then counts labels.

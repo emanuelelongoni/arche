@@ -1,0 +1,37 @@
+id: fld.tower.independent.proof
+kind: proof
+cluster: tower-basis
+status: draft
+body: |-
+  Test the row letters before the individual entries.
+
+  **Upper.** Start with a zero relation over F. Regroup. The sum
+  ∑ᵢ bᵢαᵢ vanishes in E. Since bᵢ lies in K, upper independence
+  forces every bᵢ to vanish.
+
+  **Lower.** Fix any i. Now ∑ⱼ cᵢⱼβⱼ = 0 in K with all cᵢⱼ in F.
+  Lower independence gives cᵢⱼ = 0 for every j. This exhausts the grid.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: independent.proof
+references:
+- F.p017-020.independent
+requires:
+- atom: fld.tower.regroup
+  capability: apply
+  reason: Turn the relation over F into a relation over K.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Use the zero test first over K and then in each row over F.
+proves: fld.tower.independent
+steps:
+- id: upper
+  output: All row letters are zero.
+- id: lower
+  output: All entries in every row are zero.
+  after:
+  - upper
+lean:
+  path: lean/Arche/Lessons/TowerBasis.lean
+  declaration: Arche.TowerBasis.testZero
+  scope: Linear independence over F for the indexed products, by two successive zero tests.

@@ -1,0 +1,17 @@
+id: fld.tower.extension
+kind: definition
+cluster: tower-basis
+status: draft
+body: |-
+  F ⊆ E means the smaller field uses the same operations, zero and one as E.
+  An intermediate field K satisfies F ⊆ K ⊆ E. This is a tower with two
+  steps. Inclusion of F into E through K agrees with direct inclusion.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: extension
+references:
+- F.p013-016.tower
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Interpret the two operations and the two distinguished elements.

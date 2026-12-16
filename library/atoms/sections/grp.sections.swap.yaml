@@ -1,0 +1,25 @@
+id: grp.sections.swap
+kind: refuted-claim
+cluster: sections
+status: draft
+body: In every extension with abelian kernel, for every normalised section t and every function r from
+  the quotient to the kernel with r(1) = 0, the left correction c for h(x) = t(x)i(r(x)) always equals
+  r. Here h(x) = i(c(x))t(x).
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: swap
+references:
+- arche.sections.right.answer
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read the injective kernel map i, the projection π and exactness at G.
+- atom: grp.extensions.section
+  capability: read
+  reason: Read πs = id and the lift of the identity.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Write the commuting kernel law additively.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read preservation of the group operation and the kernel.

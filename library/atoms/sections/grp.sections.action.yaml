@@ -1,0 +1,33 @@
+id: grp.sections.action
+kind: statement
+cluster: sections
+status: draft
+body: For any extension with abelian kernel A and quotient Q, fix a section s. Write i for inclusion,
+  π for projection. For x in Q let x · a denote conjugation by s(x), transported to A. For any lift g
+  of x, i(x · a) = g i(a) g⁻¹. This is a left action by additive automorphisms. The corresponding right
+  action is a ◁ x = x⁻¹ · a.
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: action
+references:
+- arche.sections.move
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read the injective kernel map i, the projection π and exactness at G.
+- atom: grp.extensions.section
+  capability: read
+  reason: Read πs = id and the lift of the identity.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Write the commuting kernel law additively.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Interpret a left action by automorphisms and composition order.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Read the order of the conjugating elements.
+relations:
+- relation: specialises
+  target: grp.extensions.outer-action
+  reason: Extract item 4 at a chosen section and include conversion to right notation.

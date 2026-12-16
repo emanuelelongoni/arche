@@ -1,0 +1,69 @@
+id: grp.sections.change.proof
+kind: proof
+cluster: sections
+status: draft
+body: Project t(x)s(x)⁻¹ to 1. Pull back uniquely along i to obtain c(x). At 1, both sections are 1, so
+  c(1) = 0. Conversely i(c(x))s(x) projects to x and equals 1 at 1 for any normalised c. Expand t(x)t(y)t(xy)⁻¹.
+  Inverting the last product places i(−c(xy)) on the far right. Move i(c(y)) past s(x) to the left as
+  i(x · c(y)). The middle product s(x)s(y)s(xy)⁻¹ contributes i(fₛ(x, y)). Add inside i to obtain c(x)
+  + x · c(y) + fₛ(x, y) − c(xy). Reorder inside A and use injectivity.
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: change.proof
+references:
+- arche.sections.change
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read the injective kernel map i, the projection π and exactness at G.
+- atom: grp.extensions.section
+  capability: read
+  reason: Read πs = id and the lift of the identity.
+- atom: grp.sections.action
+  capability: apply
+  reason: Multiply the lift conjugation equation on the right by s(x) to push an adjustment to the left.
+- atom: grp.sections.cocycle
+  capability: apply
+  reason: Use the identified element i(f(x, y)) = s(x)s(y)s(xy)⁻¹.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Project the product and its inverses, and map zero and negation through i.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Reverse the factors when inverting a product.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Commute elements inside the additive kernel, never the lifts in G.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Cancel the common right lift before applying injectivity of i.
+proves: grp.sections.change
+steps:
+- id: read
+  output: Read off the unique normalised c.
+  after: []
+- id: make
+  output: Construct the section for any normalised c.
+  after:
+  - read
+- id: expand
+  output: Invert at xy and move the inner correction to the left.
+  after:
+  - make
+  technique: tech.choose-a-section-and-measure-its-failure
+- id: collect
+  output: Injectivity gives fₜ = fₛ + dc.
+  after:
+  - expand
+relations:
+- relation: same-idea-as
+  target: grp.extensions.factor-set.proof-associativity-is-the-cocycle-identity
+  reason: Retain the inverse expansion and movement in item 2.
+- relation: illuminates
+  target: x.grp.extensions.factor-sets.07.solution
+  reason: The expansion uses exactly the missing move in the archived exercise, before comparing signs.
+lean:
+  declaration: Arche.Sections.change
+  path: lean/Arche/Lessons/Sections.lean
+  scope: readChange gives unique normalised corrections. make proves the converse. expand gives the new
+    factor set in left coordinates.

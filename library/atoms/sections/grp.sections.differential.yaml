@@ -1,0 +1,23 @@
+id: grp.sections.differential
+kind: definition
+cluster: sections
+status: draft
+body: For a finite group Q acting on the left by automorphisms of an abelian group A, Aluffi uses all
+  functions c ∶ Q → A in degree one. Write D(c)(x, y) = x · c(y) − c(xy) + c(x). Here Q and A replace
+  his G and M.
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: differential
+references:
+- A.p680-683.functions
+- A.p680-683.sections
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Write the commuting kernel law additively.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Interpret a left action by automorphisms and composition order.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read preservation of the group operation and the kernel.

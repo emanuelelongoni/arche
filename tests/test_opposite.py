@@ -43,3 +43,17 @@ def test_keep_the_identity_theorems_and_the_fixed_slice_counterexample_distinct(
     assert report["successors"]["initial"] == "cat.square.initial"
     assert report["atoms"]["cat.square.return"]["kind"] == "problem"
     assert report["atoms"]["cat.square.one.witness"]["kind"] == "witness"
+
+
+def test_report_the_scope_of_each_public_import_for_the_square():
+    report = run_tool("work.py", "coverage", "--edition", "S", "--passage", "S.p071-074")
+    assert report.returncode == 0, report.stderr + report.stdout
+    checks = json.loads(report.stdout)["formal"]["checks"]
+    for part, name in [
+        ("commute", "paths"), ("reverse", "reversed"),
+        ("terminal", "terminalIdentity"), ("initial", "initialIdentity"),
+    ]:
+        proof = checks[f"cat.square.{part}.proof"]
+        assert proof["status"] == "scope-limited"
+        assert proof["declaration"] == f"Arche.SlipSquare.{name}"
+        assert proof["test"] == "tests/opposite.lean"

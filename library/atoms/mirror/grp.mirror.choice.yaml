@@ -1,0 +1,24 @@
+id: grp.mirror.choice
+kind: definition
+cluster: mirror
+status: draft
+body: Let A = {x, y}. Use the group F of classes [w] of words on A under insertion and deletion of
+  neighbouring inverse pairs, with [u][v] = [uv]. Write j for the function sending a name to its one-letter
+  class. Given any function f from A into a group H, write V(w) for the product of the assigned values
+  in order, taking inverses at negative letters and 1 for the empty word.
+source:
+  path: library/sources/A.p092-095.extension.json
+  part: choice
+references:
+- A.p092-095.alphabet
+- arche.mirror.argument
+requires:
+- atom: grp.free.word
+  capability: read
+  reason: Distinguish a signed string from its value in a target group.
+- atom: grp.free.free-equivalence
+  capability: read
+  reason: Recognise the two allowed edits in a spelling.
+- atom: grp.foundations.group
+  capability: read
+  reason: Read 1 and inverse letters in an arbitrary target.

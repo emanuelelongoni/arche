@@ -1,0 +1,52 @@
+id: top.baire.fit.proof
+kind: proof
+cluster: top-baire
+status: draft
+body: Leave room for the boundary. Density places x in U ∩ G. Openness gives δ there. The proposed
+  minimum is positive and less than δ. The closed ball contains the open ball, so it contains
+  its closure. Even the weak bound r puts points strictly inside B(x,δ).
+source:
+  path: library/sources/B.x3.10.json
+  part: fit.proof
+references:
+- arche.baire.method
+requires:
+- atom: top.base.dense
+  capability: apply
+  reason: At meet test G against U.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At room intersect two opens.
+- atom: top.base.metric
+  capability: apply
+  reason: At room take a positive ball. At protect compare the distance bounds.
+- atom: top.base.scale
+  capability: apply
+  reason: At trim the reciprocal in the minimum is positive.
+- atom: top.baire.closed
+  capability: apply
+  reason: At protect use closedness of the larger ball at the same radius.
+- atom: top.family.compact
+  capability: apply
+  reason: At protect compare the closure with a closed superset.
+proves: top.baire.fit
+steps:
+- id: meet
+  output: Put the centre in U ∩ G.
+- id: room
+  output: Find an open ball of radius δ there.
+  after:
+  - meet
+- id: trim
+  output: Take the smaller of half the available radius and the reciprocal bound.
+  after:
+  - room
+- id: protect
+  output: The closure fits inside U ∩ G through the closed ball.
+  after:
+  - trim
+lean:
+  path: lean/Arche/Lessons/Baire.lean
+  declaration: Arche.Baire.fit
+  scope: Gives the exact minimum and both containments, without identifying closure with the closed
+    ball.

@@ -1,0 +1,18 @@
+id: top.baire.complete
+kind: definition
+cluster: top-baire
+status: draft
+body: A metric space is complete if every Cauchy sequence has a limit in that space.
+source:
+  path: library/sources/B.x3.10.json
+  part: complete
+references:
+- arche.baire.method
+requires:
+- atom: top.baire.sequences
+  capability: read
+  reason: Read both tests for the same sequence.
+annotations:
+  quoted:
+  - Use cauchySeq_tendsto_of_complete and Metric.complete_of_cauchySeq_tendsto for this reading
+    of CompleteSpace.

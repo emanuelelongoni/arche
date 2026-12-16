@@ -1,0 +1,25 @@
+id: top.baire.fit
+kind: statement
+cluster: top-baire
+status: draft
+body: Given a nonempty open U, a dense open G and n ∈ ℕ, find x ∈ U ∩ G and δ > 0 with B(x,δ)
+  ⊆ U ∩ G. For r = min(δ/2,1/(n+1)), require 0 < r ≤ 1/(n+1) and cl B(x,r) ⊆ closedBall(x,r) ⊆
+  U ∩ G.
+source:
+  path: library/sources/B.x3.10.json
+  part: fit
+references:
+- arche.baire.method
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: Read balls and open sets in the same metric.
+- atom: top.base.dense
+  capability: read
+  reason: Read the condition on G.
+- atom: top.family.compact
+  capability: read
+  reason: Read cl as least closed superset.
+- atom: top.baire.closed
+  capability: read
+  reason: Read closedBall as the weak distance bound.

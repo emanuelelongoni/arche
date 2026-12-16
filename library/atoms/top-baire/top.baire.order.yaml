@@ -1,0 +1,23 @@
+id: top.baire.order
+kind: definition
+cluster: top-baire
+status: draft
+body: Use a linearly ordered set with no first or last element and a point strictly between every
+  two in increasing order. In the order topology every open about x contains some interval (a,b)
+  about x. Such spaces are T₁.
+source:
+  path: library/sources/B.x3.10.json
+  part: order
+references:
+- arche.baire.failure
+requires:
+- atom: top.sep.pairs
+  capability: read
+  reason: Read the single-point separation test.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the stated topology.
+annotations:
+  quoted:
+  - Use mem_nhds_iff_exists_Ioo_subset, exists_between and the standard T₁ instance for a linear
+    order with its order topology.

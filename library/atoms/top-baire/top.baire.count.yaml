@@ -1,0 +1,21 @@
+id: top.baire.count
+kind: statement
+cluster: top-baire
+status: draft
+body: For a nonempty at most countable index set take a surjection from ℕ onto it. Repetitions
+  are permitted. An intersection over no indices is the ambient space.
+source:
+  path: library/sources/B.x3.10.json
+  part: count
+references:
+- arche.baire.method
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Read a list as a function.
+- atom: top.base.dense
+  capability: read
+  reason: Read at most countable including finite and empty.
+annotations:
+  quoted:
+  - Use exists_surjective_nat and Set.iInter_of_empty.

@@ -1,0 +1,33 @@
+id: x.top.baire.book.solution
+kind: solution
+cluster: top-baire
+status: draft
+body: Build nested balls from each test open. Use the Cauchy limit and the closures to meet every
+  requirement there. Allow a list with repetitions or no requirements. By the open-set test the
+  intersection has closure X, as in §3.1.
+source:
+  path: library/sources/B.x3.10.json
+  part: book.solution
+references:
+- arche.baire.method
+requires:
+- atom: top.baire.complete
+  capability: read
+  reason: Read the assumption on the ambient metric.
+- atom: top.base.dense
+  capability: read
+  reason: Read the countable family and the open-set goal.
+- atom: top.baire.plan
+  capability: read
+  reason: Read the two closure constraints.
+- atom: top.baire.nested.proof
+  capability: apply
+  reason: Produce the full density assertion including empty indices.
+- atom: top.baire.density
+  capability: apply
+  reason: Translate the result back to closure of the intersection.
+solves: x.top.baire.book
+lean:
+  path: lean/Arche/Lessons/Baire.lean
+  declaration: Arche.Baire.book
+  scope: The same nested argument and dense_iff_closure_eq give the closure formulation.

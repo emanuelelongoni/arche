@@ -1,0 +1,20 @@
+id: top.baire.density
+kind: definition
+cluster: top-baire
+status: draft
+body: Read density of D in X as cl(D) = X. Use the open-set test for density interchangeably.
+source:
+  path: library/sources/B.x3.10.json
+  part: density
+references:
+- B.p055-058.density
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: Read cl as least closed superset.
+- atom: top.base.dense
+  capability: read
+  reason: Read the test by all nonempty opens.
+annotations:
+  quoted:
+  - Use dense_iff_inter_open and dense_iff_closure_eq. The latter is the return in book.

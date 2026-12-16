@@ -1,0 +1,38 @@
+id: x.top.baire.rational.solution
+kind: solution
+cluster: top-baire
+status: draft
+body: Every one-point deletion leaves a dense open in ℚ, but the list deletes every point. The
+  nested construction still produces Cauchy centres eventually avoiding each entry. A rational
+  limit would be trapped in every closure and hence in every permitted set. The unavailable step
+  is taking the limit in ℚ.
+source:
+  path: library/sources/B.x3.10.json
+  part: rational.solution
+references:
+- arche.baire.failure
+requires:
+- atom: top.baire.rationals
+  capability: read
+  reason: Read the exhaustive list and relative metric.
+- atom: top.base.dense
+  capability: read
+  reason: Read the two density tests.
+- atom: top.baire.plan
+  capability: read
+  reason: Read the constraints on the balls.
+- atom: top.baire.sequences
+  capability: read
+  reason: Interpret the pairwise estimate and lack of a limit.
+- atom: top.baire.complete
+  capability: read
+  reason: Locate the failed hypothesis.
+- atom: top.baire.lost.witness
+  capability: apply
+  reason: Use the explicit plan, avoidance and impossibility of a limit.
+solves: x.top.baire.rational
+lean:
+  path: lean/Arche/Lessons/Baire.lean
+  declaration: Arche.Baire.lost
+  scope: The construction works before completeness. The more general noLimit excludes a rational
+    limit for any plan for a surjective list.

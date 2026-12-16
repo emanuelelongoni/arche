@@ -1,0 +1,24 @@
+id: top.baire.closed
+kind: statement
+cluster: top-baire
+status: draft
+body: A closed ball, given by d(y,x) ≤ r, is closed. A closed set contains any limit of a sequence
+  eventually in it.
+source:
+  path: library/sources/B.x3.10.json
+  part: closed
+references:
+- arche.baire.method
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: Distinguish the weak distance bound from an open ball.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness by open complement.
+- atom: top.baire.sequences
+  capability: read
+  reason: Read convergence and eventual membership.
+annotations:
+  quoted:
+  - Metric.isClosed_closedBall and IsClosed.mem_of_tendsto are inherited facts.

@@ -341,3 +341,18 @@ test('cold exercise entry offers the missing background separately and keeps the
   assert.equal(await task.inputValue(), 'What can rule out a collision?')
   assert.doesNotMatch(await read(page), /kernel|integer powers/i)
 })
+
+test('take a single cue to the group object question, keeping the desk attempt open', async t => {
+  const page = await open(t, '#point')
+  const prediction = box(page, /prediction/i)
+  await prediction.fill('Who supplies the pair?')
+  const [visit] = await Promise.all([
+    page.waitForEvent('popup'), follow(page, /try three entries/i)
+  ])
+  await visit.waitForLoadState()
+  assert.match(visit.url(), /internal-groups.html$/)
+  assert.match(await read(visit), /6, 4, 1/)
+  assert.doesNotMatch(await read(visit), /e = m ∘ ⟨e, f⟩/)
+  await visit.close()
+  assert.equal(await prediction.inputValue(), 'Who supplies the pair?')
+})

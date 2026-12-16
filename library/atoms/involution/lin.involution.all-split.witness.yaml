@@ -1,0 +1,28 @@
+id: lin.involution.all-split.witness
+kind: witness
+cluster: involution
+status: draft
+body: Take J = I on a line in characteristic two. Since −1 = 1, the vector 1 admits both ordered
+  pairs (1,0) and (0,1), which are distinct.
+source:
+  path: library/sources/L.x7.23.json
+  part: nonunique-witness
+references:
+- arche.involution.return-result
+requires:
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Use 1 ≠ 0 and add 1 to itself in this field.
+refutes: lin.involution.all-split
+lean:
+  path: lean/Arche/Lessons/Involution.lean
+  declaration: Arche.Involution.twoPiecesFail
+  scope: The identity squares to itself. Two distinct pairs pass the sum and sign tests for
+    1.
+steps:
+- id: sign
+  output: Show −1 = 1.
+- id: pairs
+  output: Check both decompositions of 1.
+  after:
+  - sign

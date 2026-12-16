@@ -43,7 +43,7 @@ can open answers.
 | --- | --- |
 | [Original witness](../atoms/extensions/grp.extensions.false-maschke-in-any-characteristic.witness.yaml), archived extension lesson 10 lines 419–427 at `376511c9` | Reuse the same action and three lines. No import of the minimality or positivity remarks. [Exercise 8](../atoms/extensions/x.grp.extensions.representations-and-maschke.08.solution.yaml), lines 662–692, supplies its projection, conjugate and sum. G.extensions.016 and G.extensions.051 remain with M089 (#251). |
 | [Roman IV, 2.0.0, PDF 205, p. 212](../sources/F.p204-207.four.json) | The opening of *Finite Fields as Splitting Fields* immediately before 11.3 gives the common polynomial and derivative argument. Here take q = 4, then pass to all minimal polynomials. M047 retains the general passage. [Theorem 11.13](../sources/F.p208-211.frobenius.json) supplies the broader Frobenius context. |
-| [Roman I, 2.2.0, exercise 7.23](../sources/L.x7.23.json) | PDF 304, p. 298, y = 633.3. Selected solution on PDF 475, p. 475, y = 271.1. The answer uses the same displayed rule and divides by two for the inverse. The source record separates that answer from our failure of surjectivity. [The intact task](../atoms/swap-field/x.lin.swap.involution.yaml) still has no full solution here. |
+| [Roman I, 2.2.0, exercise 7.23](../sources/L.x7.23.json) | PDF 304, p. 298, y = 633.3. Selected solution on PDF 475, p. 475, y = 271.1. The answer uses the same displayed rule and divides by two for the inverse. The source record separates that answer from our failure of surjectivity. [The intact task](../atoms/swap-field/x.lin.swap.involution.yaml) now has a [worked solution](involution.md) in M033. |
 | New comparison | The ordered basis, the square, the two proposed maps and the return via the numerator form an original Archē investigation. The field trace comes from the finite-field formula in Mathlib. The original operator-trace and averaging records have different hypotheses and conclusions. No existing witness, pending citation or group assignment changes ownership. |
 
 Both edition digests match the commissioned copies. The source maps
@@ -86,9 +86,10 @@ are specified by identity and generator, with the relations
 
 The weight classification is independently claimable after checking current
 assignments. For [M033, #196](https://github.com/emanuelelongoni/arche/issues/196)
-reuse the exercise and recipe IDs. The full answer, injectivity, the inverse
-laws when 2 is invertible, the one-dimensional obstruction to any bijection
-and the general square-zero replacement remain separate demands.
+the [separate reading](../study/involution.html) reuses the exercise and
+recipe IDs. It treats the selected answer, injectivity, both inverse laws
+when 2 is invertible, the line obstruction and the general square-zero
+replacement. The [proof guide](involution.md) tracks the new draft claims.
 Missing this particular involution proves failure of this recipe only.
 
 ## Replay

@@ -1,0 +1,31 @@
+id: lin.involution.split.proof
+kind: proof
+cluster: involution
+status: draft
+body: Add v = u + w to Jv = u − w. The equation Jv + v = 2u forces u = (Jv + v)/2 and w = v
+  − u. Conversely J exchanges the summands in the numerator, so Ju = u. Then Jw = Jv − u = (2u
+  − v) − u = −w.
+source:
+  path: library/sources/L.x7.23.json
+  part: split-proof
+references:
+- arche.involution.return-result
+requires:
+- atom: lin.maps.linear
+  capability: apply
+  reason: Distribute J and exchange v and Jv using J² = I.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Cancel 2 for uniqueness and subtract the fixed piece.
+proves: lin.involution.split
+lean:
+  path: lean/Arche/Lessons/Involution.lean
+  declaration: Arche.Involution.pieces
+  scope: The formula, both signs, the sum and uniqueness for every proposed pair.
+steps:
+- id: force
+  output: Find the only possible first part by adding.
+- id: check
+  output: Test both signs and the sum for the forced pair.
+  after:
+  - force

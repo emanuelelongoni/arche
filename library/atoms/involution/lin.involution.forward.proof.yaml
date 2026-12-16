@@ -1,0 +1,27 @@
+id: lin.involution.forward.proof
+kind: proof
+cluster: involution
+status: draft
+body: Expand before imposing any condition on the field. Identity commutes with Q, so (2Q −
+  I)² = 4Q² − 4Q + I. Idempotence makes the first two terms cancel.
+source:
+  path: library/sources/L.x7.23.json
+  part: forward-proof
+references:
+- L.x7.23.answer
+requires:
+- atom: lin.maps.linear
+  capability: apply
+  reason: Distribute composition over sums and move scalars through Q in the square.
+proves: lin.involution.forward
+lean:
+  path: lean/Arche/Lessons/Involution.lean
+  declaration: Arche.Involution.forwardSquare
+  scope: All linear endomorphisms satisfying Q² = Q. The expansion is forwardExpansion.
+steps:
+- id: expand
+  output: The cross terms are both −2Q.
+- id: cancel
+  output: Replace Q² by Q to cancel the two multiples of 4.
+  after:
+  - expand

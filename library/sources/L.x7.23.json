@@ -9,7 +9,7 @@
   "assignment": "M033",
   "unit": "L.x7.23",
   "passage": "L.p301-304",
-  "conventions": "For a linear endomorphism J of a vector space, involution here means J² = I, allowing I itself. The exercise states no restriction on the characteristic. The added test uses only the 𝔽₂-space K of four elements.",
+  "conventions": "Chapter 7 opens on finite-dimensional spaces. Exercise 23 specifies J² = I, allowing I, and gives no field restriction. Keep that setting separate from the dimension-free calculation, the characteristic-two line and the M074 test on a particular 𝔽₂-plane.",
   "occurrences": {
     "L.x7.23": {
       "role": "prompt",
@@ -27,7 +27,8 @@
       "order": 1,
       "summary": "Examine 2Q − I for idempotent Q. Seek a bijection of the two sets of operators on the same vector space.",
       "parts": [
-        "intact"
+        "intact",
+        "unrestricted"
       ]
     },
     "L.x7.23.answer": {
@@ -44,28 +45,119 @@
       ],
       "y": 271.1,
       "order": 2,
-      "summary": "The answer expands the square, asserts injectivity and uses division by two for the inverse. The challenge here tests surjectivity of that particular rule.",
+      "summary": "Expand the square of 2Q − I, assert injectivity, and square (J + I)/2 to obtain an idempotent sent to J. Conclude bijectivity without a stated restriction on 2.",
       "parts": [
-        "recipe"
+        "forward",
+        "forward-proof",
+        "injective",
+        "recipe",
+        "answer"
       ]
     },
     "arche.swap.recipe": {
       "role": "suggested-correction",
       "origin": "Archē M074, test on the 𝔽₂-space underlying its quadratic extension",
       "order": 3,
-      "summary": "The displayed rule misses Frobenius in this space. Restrict its proposed inverse to cases with 2 invertible. M033 retains the full repair.",
+      "summary": "Over the four-element field viewed as a plane over 𝔽₂ the rule misses Frobenius. This particular failure of surjectivity leaves the existence of other bijections undecided.",
       "parts": [
         "failure"
+      ]
+    },
+    "arche.involution.repair": {
+      "role": "suggested-correction",
+      "origin": "Archē M033, field test",
+      "order": 4,
+      "summary": "Require 2 invertible for the bijection by these formulas. Distinguish the two failures of cancelling 2 and of asking for any bijection.",
+      "parts": [
+        "inverse",
+        "inverse-proof",
+        "collision",
+        "line"
+      ]
+    },
+    "arche.involution.solution": {
+      "role": "independent-solution",
+      "origin": "Archē M033, worked exercise",
+      "order": 5,
+      "summary": "Use the first square as printed. Verify each inverse law, then count the two sets on a line.",
+      "parts": [
+        "order",
+        "order-proof",
+        "solution"
+      ]
+    },
+    "arche.involution.plane": {
+      "role": "original-practice",
+      "origin": "Archē M033, a variable shear followed by a sign change",
+      "order": 6,
+      "summary": "Test a parameter of your choice, then change arithmetic and keep the sum of input and output.",
+      "parts": [
+        "plane"
+      ]
+    },
+    "arche.involution.plane-result": {
+      "role": "independent-solution",
+      "origin": "Archē M033, moving vector calculation",
+      "order": 7,
+      "summary": "A nonzero upper right entry moves a point even when the minus sign disappears.",
+      "parts": [
+        "plane-solution"
+      ]
+    },
+    "arche.involution.return": {
+      "role": "original-practice",
+      "origin": "Archē M033, the two pieces",
+      "order": 8,
+      "summary": "Try to separate fixed and negated parts before changing field. Ask what information survives.",
+      "parts": [
+        "return"
+      ]
+    },
+    "arche.involution.return-result": {
+      "role": "independent-solution",
+      "origin": "Archē M033, fixed part and displacement",
+      "order": 9,
+      "summary": "Find the forced half-sum. When doubling vanishes, count decompositions and give the reversible square-zero translation.",
+      "parts": [
+        "split",
+        "split-proof",
+        "nonunique",
+        "nonunique-witness",
+        "shift",
+        "shift-proof",
+        "return-solution"
       ]
     }
   },
   "successors": {
     "intact": "x.lin.swap.involution",
     "recipe": "lin.swap.recipe",
-    "failure": "lin.swap.recipe.witness"
+    "failure": "lin.swap.recipe.witness",
+    "unrestricted": "lin.involution.unrestricted",
+    "forward": "lin.involution.forward",
+    "forward-proof": "lin.involution.forward.proof",
+    "injective": "lin.involution.injective",
+    "answer": "lin.involution.answer",
+    "inverse": "lin.involution.inverse",
+    "inverse-proof": "lin.involution.inverse.proof",
+    "collision": "lin.involution.injective.witness",
+    "line": "lin.involution.unrestricted.witness",
+    "order": "lin.involution.order",
+    "order-proof": "lin.involution.order.proof",
+    "solution": "x.lin.swap.involution.solution",
+    "plane": "x.lin.involution.plane",
+    "plane-solution": "x.lin.involution.plane.solution",
+    "split": "lin.involution.split",
+    "split-proof": "lin.involution.split.proof",
+    "nonunique": "lin.involution.all-split",
+    "nonunique-witness": "lin.involution.all-split.witness",
+    "shift": "lin.involution.shift",
+    "shift-proof": "lin.involution.shift.proof",
+    "return": "x.lin.involution.return",
+    "return-solution": "x.lin.involution.return.solution"
   },
   "gaps": {
-    "repair": "M033 (#196) retains the full answer, injectivity, the inverse laws when 2 is invertible, the one-dimensional obstruction to any bijection and the general square-zero replacement. M074 tests only the proposed rule on the swap.",
-    "review": "Independent reading of both locators and of this specialisation remains open."
+    "review": "Independent readings of the prompt, selected solution, repair, lessons, Lean routes and joins remain open.",
+    "neighbours": "M033 retains the rest of Chapter 7, all 24 other exercise starts, selected answers and the passage surveys including the remainder of PDF 304 and 475. Trace indirect uses as these are read."
   }
 }

@@ -45,7 +45,9 @@ for (const scripted of [true, false]) {
     const p = await open(t, '#comparison', scripted)
     await p.getByRole('radio', { name: /know classes/i }).check()
     assert.doesNotMatch(await read(p), /Draw one dot/)
-    assert.match(await read(p), /π.*im f.*h ∘ π.*k ∘ r/s)
+    const comparison = await p.getByRole('region', {name: /open the piles/i}).innerText()
+    assert.match(comparison, /π.*im f.*h ∘ π.*k ∘ r/s)
+    assert.match(comparison, /u ∘ π.*π first.*u\(π\(a\)\) = r\(a\).*Find a bijection/s)
     const note = p.getByRole('textbox', { name: /two proofs/i })
     await note.fill('Does uniqueness apply with the quotient itself as target?')
     await p.getByText(/^Arrow hint 1/).press('Enter')
@@ -156,6 +158,31 @@ print(json.dumps(dict(prompt=sorted(needs(solution["solves"])),
   for (const key of ['class-law', 'image-law.proof']) {
     assert.ok(route.later.includes('cat.quotients.' + key))
   }
+})
+
+test('the comparison can be read and proved on elements without the gate', async t => {
+  const page = await open(t, '#comparison')
+  await page.getByText(/^Sources and evidence/).press('Enter')
+  const { execFileSync } = require('node:child_process')
+  const { fileURLToPath } = require('node:url')
+  const linked = async name => {
+    const link = page.getByRole('link', {name, exact: true})
+    return fileURLToPath(new URL(await link.getAttribute('href'), page.url()))
+  }
+  const uses = JSON.parse(execFileSync('python3', ['-c', `
+import json, sys, yaml
+from pathlib import Path
+proof, answer = map(Path, sys.argv[1:])
+def read(file):
+    return yaml.safe_load(file.read_text())
+def triangle(file):
+    return [edge["capability"] for edge in read(file)["requires"]
+            if edge["atom"] == "cat.quotients.triangle"]
+statement = proof.with_name(read(proof)["proves"] + ".yaml")
+task = answer.with_name(read(answer)["solves"] + ".yaml")
+print(json.dumps(dict(statement=triangle(statement), task=triangle(task), proof=triangle(proof))))
+`, await linked('Elements'), await linked('Combined solution')], {encoding: 'utf8'}))
+  assert.deepEqual(uses, {statement: ['read'], task: ['read'], proof: ['apply']})
 })
 
 test('follow each proof to its draft and the public edition without revealing the solution', async t => {

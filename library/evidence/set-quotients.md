@@ -149,6 +149,13 @@ The repair changed no Lean source, certificate or import. The formal
 checks above retain their recorded revision. The repaired reading awaits
 a fresh independent check. Owner acceptance remains open.
 
+The subsequent reading of `b4016321` found a missing composition
+prerequisite at the standalone comparison. The statement and problem
+now require reading the triangle, and the element argument requires
+applying it. Direct entry explains π first, then u, before the challenge.
+The graph, anchors, catalogue, 22 source tests and 28 affected browser
+tests passed on this repair over `57a43e2e`. No Lean files changed.
+
 ## Remaining assignment
 
 All 16 passage surveys remain open. The 45 exercise starts are retained.

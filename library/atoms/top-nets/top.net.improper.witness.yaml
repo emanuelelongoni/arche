@@ -1,0 +1,34 @@
+id: top.net.improper.witness
+kind: witness
+cluster: top-nets
+status: draft
+body: On the two-point set take the entire powerset. It is nonempty and contains every intersection
+  and enlargement. Both singletons have marks. A common upper bound would have its marked point
+  in both singletons. No point can be both off and on.
+source:
+  path: library/sources/B.x3.5.json
+  part: improper.witness
+references:
+- arche.net.switches
+requires:
+- atom: top.net.filter
+  capability: apply
+  reason: All possible required members are present.
+- atom: top.net.marks
+  capability: apply
+  reason: Both comparisons constrain the marked point.
+- atom: top.net.stages
+  capability: apply
+  reason: Contradict existence of a common upper bound.
+refutes: top.net.improper
+steps:
+- id: list
+  output: Both singleton patches occur.
+- id: clash
+  output: No shared mark can follow them.
+  after:
+  - list
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.disjointMarks
+  scope: allSubsets supplies the filter laws, disjointMarks tests both singletons.

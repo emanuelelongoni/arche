@@ -280,6 +280,14 @@ over a nonempty space. Open *Compare with the book* separately when ready.
 The [proof guide](../evidence/topology.md) follows the argument through
 both diagrams, the trials and the transfer.
 
+[Which promises can you keep?](filter-net.html) gives all four parts
+of Bradley, Bryson and Terilla [3.5](filter-net.html#challenge).
+Try a [switch](filter-net.html#switch) or the
+[signal archive](filter-net.html#archive) on its own. Visit the cards
+or retained stages in a new tab and close it to resume your work.
+Notes last until reload. The offline disclosures work without scripts.
+The [proof guide](../evidence/filter-net.md) contains answers.
+
 In [Can you send just one number?](countable-base.html), prepare a
 list of regions before anyone calls. Start at the map, [at one point](countable-base.html#local)
 or with [lamp signals](countable-base.html#signals). Return to
@@ -539,6 +547,7 @@ lake env lean ../tests/unique_left_identity.lean
 lake env lean ../tests/topology.lean
 lake env lean ../tests/attachment.lean
 lake env lean ../tests/countable_base.lean
+lake env lean ../tests/filter_net.lean
 lake env lean ../tests/separation.lean
 lake env lean ../tests/witt.lean
 lake env lean ../tests/witt_conventions.lean

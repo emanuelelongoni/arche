@@ -1,0 +1,41 @@
+id: top.net.replay.witness
+kind: witness
+cluster: top-nets
+status: draft
+body: Give frame n a unique peak at p = 1/(n + 2). On [0,1] use t/p up to p and (1 − t)/(1 − p)
+  afterwards. Each fraction is between zero and one and equals one precisely at p. The ends are
+  zero and the corners rational. A peak recovers its index by taking a reciprocal and subtracting
+  two. Read frame ⌊j/2⌋ at j. Discarding the remainder gives index k at both 2k and 2k + 1.
+  The indices are nondecreasing, and even positions already reach every k. Taking k = 0 gives
+  identical first and second outputs. Strictly increasing indices produce distinct frames there.
+source:
+  path: library/sources/B.x3.5.json
+  part: replay.witness
+references:
+- arche.net.slow
+requires:
+- atom: top.net.saw
+  capability: apply
+  reason: At peak use one straight climb and fall with rational corners.
+- atom: top.net.arithmetic
+  capability: apply
+  reason: At peak bound both fractions and at slow divide natural numbers by two.
+- atom: top.net.subnet
+  capability: apply
+  reason: At slow check the two map laws. At clash exclude every strict presentation.
+refutes: top.net.replay
+steps:
+- id: peak
+  output: Recover the index from the unique maximum.
+- id: slow
+  output: Both 2k and 2k + 1 give k. The even positions suffice for cofinality.
+- id: clash
+  output: No strictly increasing list has its first two frames equal.
+  after:
+  - peak
+  - slow
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.replay
+  scope: The actual frames are functions Icc 0 1 → Icc 0 1. peakFacts, toothTest and ends supply
+    rationality, range and heights. copies gives the even position to doubleTime and both positions to noReplay.

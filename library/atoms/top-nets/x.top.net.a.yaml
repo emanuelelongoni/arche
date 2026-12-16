@@ -1,0 +1,18 @@
+id: x.top.net.a
+kind: problem
+cluster: top-nets
+status: draft
+body: Show each subsequence of a sequence is a subnet and give a subnet of a sequence admitting
+  no strictly increasing representation. Try sawteeth with rational corners.
+source:
+  path: library/sources/B.x3.5.json
+  part: a
+references:
+- B.x3.5.a
+requires:
+- atom: top.net.subnet
+  capability: read
+  reason: Distinguish reindexing rules even if two resulting functions agree.
+- atom: top.net.saw
+  capability: read
+  reason: Interpret the optional family of examples.

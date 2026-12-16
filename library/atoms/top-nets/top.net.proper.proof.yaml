@@ -1,0 +1,37 @@
+id: top.net.proper.proof
+kind: proof
+cluster: top-nets
+status: draft
+body: Combine two waiting times. X works from any stage. Keep the start when enlarging the target.
+  For two listed sets bound the two starting stages and use transitivity to see both promises hold
+  thereafter. The starting reading itself prevents any tail lying in ∅.
+source:
+  path: library/sources/B.x3.5.json
+  part: proper.proof
+references:
+- arche.net.law
+requires:
+- atom: top.net.stages
+  capability: apply
+  reason: At start use inhabitation, at combine take a common upper bound and apply transitivity,
+    and at exclude use reflexivity.
+- atom: top.net.record
+  capability: apply
+  reason: Identify a starting time for each set.
+- atom: top.net.filter
+  capability: apply
+  reason: Check each law and properness.
+proves: top.net.proper
+steps:
+- id: start
+  output: The record contains X.
+- id: enlarge
+  output: The same tail works for each superset.
+- id: combine
+  output: A later tail stays in the intersection.
+- id: exclude
+  output: No tail stays in ∅.
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.recordProper
+  scope: Independent index and value universes. neverEmpty isolates exclusion.

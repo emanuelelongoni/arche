@@ -1,0 +1,41 @@
+id: top.net.list.witness
+kind: witness
+cluster: top-nets
+status: draft
+body: List just the whole set X of infinite binary signals. It is nonempty by the all-off signal,
+  so this family is proper. Every sequence records its range from zero. The range is countable and
+  X is uncountable by the diagonal argument, so the record has a forbidden extra entry.
+source:
+  path: library/sources/B.x3.5.json
+  part: list.witness
+references:
+- arche.net.signals
+requires:
+- atom: top.net.filter
+  capability: apply
+  reason: Check {X} by nonemptiness and the two closure laws.
+- atom: top.net.record
+  capability: apply
+  reason: Use zero for the start.
+- atom: top.base.sizes
+  capability: apply
+  reason: At range a natural-number list has countable image.
+- atom: top.base.many.proof
+  capability: apply
+  reason: At clash use the flipped diagonal to rule out enumeration of all signals.
+refutes: top.net.list
+steps:
+- id: whole
+  output: List just X.
+- id: range
+  output: The sequence promises its countable range.
+- id: clash
+  output: The only allowed entry is uncountable.
+  after:
+  - whole
+  - range
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.extra
+  scope: Every sequence has an unwanted promise. wholeProper applied to the all-off signal supplies
+    the antecedent.

@@ -1,0 +1,17 @@
+id: top.net.agree
+kind: statement
+cluster: top-nets
+status: draft
+body: For every proper F on a topological space and every x, π converges to x exactly when F does.
+source:
+  path: library/sources/B.x3.5.json
+  part: agree
+references:
+- arche.net.recovery
+requires:
+- atom: top.net.marks
+  capability: read
+  reason: Read π from F.
+- atom: top.net.limits
+  capability: read
+  reason: Test open neighbourhoods.

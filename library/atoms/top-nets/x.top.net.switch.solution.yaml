@@ -1,0 +1,31 @@
+id: x.top.net.switch.solution
+kind: solution
+cluster: top-nets
+status: draft
+body: With only X listed, both marks follow each other. Every tail sees both points. Keeping only
+  off makes the singleton {off} an extra entry. Listing all subsets instead defeats directedness
+  at the two singletons and is impossible for any net because ∅ is listed.
+source:
+  path: library/sources/B.x3.5.json
+  part: switch.solution
+references:
+- arche.net.switches
+requires:
+- atom: top.net.ties.witness
+  capability: apply
+  reason: Use the two marks of X.
+- atom: top.net.record
+  capability: apply
+  reason: Test both points at each start and then the sole surviving point.
+- atom: top.net.improper.witness
+  capability: apply
+  reason: Test the two singleton stages.
+- atom: top.net.impossible.proof
+  capability: apply
+  reason: Exclude every alternative net.
+solves: x.top.net.switch
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.switchTest
+  scope: Both comparisons, the one-point reading, the improper filter laws and failed bound. impossible
+    handles every competing net.

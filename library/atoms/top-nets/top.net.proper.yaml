@@ -1,0 +1,17 @@
+id: top.net.proper
+kind: statement
+cluster: top-nets
+status: draft
+body: For any net η its record E(η) is a proper filter.
+source:
+  path: library/sources/B.x3.5.json
+  part: proper
+references:
+- arche.net.law
+requires:
+- atom: top.net.record
+  capability: read
+  reason: Use tails of a net.
+- atom: top.net.filter
+  capability: read
+  reason: Read the required laws.

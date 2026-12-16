@@ -1,0 +1,28 @@
+id: top.net.book.proof
+kind: proof
+cluster: top-nets
+status: draft
+body: A smaller member can be enlarged to the intersection. Conversely use the intersection itself.
+  If any set is missing then ∅ must be missing, since every set contains it. If ∅ is missing it
+  is itself a witness.
+source:
+  path: library/sources/B.x3.5.json
+  part: book.proof
+references:
+- arche.net.law
+requires:
+- atom: top.net.filter
+  capability: apply
+  reason: Use upward closure for both enlargements and the common-member demand for the first implication.
+proves: top.net.book
+steps:
+- id: intersect
+  output: Obtain each common member, or enlarge one.
+- id: omit
+  output: Compare the two exclusions by upward closure.
+  after:
+  - intersect
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.bookProper
+  scope: bookLaws proves the underlying filter equivalence without assuming properness.

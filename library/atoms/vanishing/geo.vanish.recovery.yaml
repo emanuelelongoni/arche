@@ -1,0 +1,23 @@
+id: geo.vanish.recovery
+kind: refuted-claim
+cluster: vanishing
+status: draft
+body: For every field K and every radical ideal B in K[X], I(V(B)) = B using only points in K.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: recovery
+references:
+- arche.vanish.field
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Use the field K for both coefficients and coordinates.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read formal polynomials with the indicated coefficient ring.
+- atom: geo.vanish.dictionary
+  capability: read
+  reason: Keep the domains of I and V distinct, with all coordinates in the indicated field.
+- atom: geo.vanish.power
+  capability: read
+  reason: Interpret radical membership by the existence of a nonnegative exponent.

@@ -1,0 +1,24 @@
+id: geo.vanish.substitution
+kind: explanation
+cluster: vanishing
+status: draft
+body: For a field K evaluate formal polynomials in n variables at tuples in Kⁿ. This ring map fixes
+  constants and sends Xⱼ to the jth coordinate. In one variable substitute the point itself.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: substitution
+references:
+- A.p428-431.evaluate
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Use the field K for both coefficients and coordinates.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read formal polynomials with the indicated coefficient ring.
+- atom: ring.forced.map
+  capability: read
+  reason: Substitution must respect addition, multiplication and identity.
+annotations:
+  quoted:
+  - MvPolynomial.aeval in the general case. Polynomial.eval on the line.

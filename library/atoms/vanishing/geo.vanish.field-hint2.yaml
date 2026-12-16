@@ -1,0 +1,27 @@
+id: geo.vanish.field-hint2
+kind: explanation
+cluster: vanishing
+status: draft
+body: Test irreducibility before changing fields. Which coefficients survive when you conjugate a
+  value? What could you do with a linear factor?
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: field-hint2
+references:
+- arche.vanish.field
+requires:
+- atom: lin.turn.fields
+  capability: read
+  reason: Distinguish a real coefficient from a general complex scalar.
+- atom: ring.reduction.quadratic
+  capability: apply
+  reason: Infer irreducibility from degree two and the absence of real roots.
+- atom: geo.vanish.conjugation
+  capability: apply
+  reason: Consider how complex conjugation acts on the coefficients in one term.
+- atom: ring.content.maps
+  capability: apply
+  reason: Include coefficients from ℝ into ℂ, keeping X unchanged.
+- atom: geo.vanish.substitution
+  capability: apply
+  reason: Evaluate sums, products and powers pointwise, fixing coefficients.

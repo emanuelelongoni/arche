@@ -1,0 +1,41 @@
+id: geo.vanish.radical.proof
+kind: proof
+cluster: vanishing
+status: draft
+body: Test a power point by point. If fⁿ lies in I(S), each x in S gives f(x)ⁿ = 0, so f(x) = 0 by
+  the field laws. Thus f belongs to I(S). Conversely n = 1 suffices.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: radical.proof
+references:
+- A.p432-435.point-proof
+requires:
+- atom: geo.vanish.dictionary
+  capability: read
+  reason: Keep the domains of I and V distinct, with all coordinates in the indicated field.
+- atom: geo.vanish.power
+  capability: apply
+  reason: Take a witnessing exponent, or choose one explicitly, in the ideal membership test.
+- atom: geo.vanish.substitution
+  capability: apply
+  reason: Evaluate sums, products and powers pointwise, fixing coefficients.
+- atom: ring.witt.field
+  capability: apply
+  reason: A nonzero field element has no zero power, even at exponent zero.
+proves: geo.vanish.radical
+steps:
+- id: evaluate
+  output: A witnessing power vanishes at every tuple.
+  after: []
+- id: remove
+  output: Each base value vanishes.
+  after:
+  - evaluate
+- id: return
+  output: Every original member qualifies via exponent one.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Vanishing.lean
+  declaration: Arche.Vanishing.pointTest
+  scope: Any set of field-valued tuples, with no hypothesis of finiteness. Ideal.le_radical chooses
+    one.

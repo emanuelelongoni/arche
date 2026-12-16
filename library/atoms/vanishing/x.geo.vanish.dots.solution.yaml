@@ -1,0 +1,73 @@
+id: x.geo.vanish.dots.solution
+kind: solution
+cluster: vanishing
+status: draft
+body: Build I(S) by evaluating zero, sums and arbitrary multiples. Factor P at the two distinct dots,
+  extracting X − i and cancelling −2i to obtain X + i in the quotient. Thus I(S) = (P). A generator
+  and all its multiples have the same common zeros. Both P and P² cut out exactly S. A power in J
+  forces both values to vanish, while (Ph)² belongs to J. Hence I(V(J)) = √J = (P). If P = P²h then
+  P(0) = 1 allows cancellation, giving 1 = Ph, impossible at i. Thus J is strictly smaller.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: dots.solution
+references:
+- arche.vanish.dots.answer
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Read two-sided ideals and inclusion in a commutative ring.
+- atom: geo.vanish.dictionary
+  capability: read
+  reason: Keep the domains of I and V distinct, with all coordinates in the indicated field.
+- atom: geo.vanish.principal
+  capability: apply
+  reason: Convert membership to a multiple and test the generator itself.
+- atom: geo.vanish.substitution
+  capability: apply
+  reason: Evaluate sums, products and powers pointwise, fixing coefficients.
+- atom: lin.turn.fields
+  capability: apply
+  reason: Use i² = −1, distinguish i and −i and cancel nonzero factors over ℂ.
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Extract the linear factor at a root, twice if the second root survives division.
+- atom: geo.vanish.pair
+  capability: apply
+  reason: Identify the vanishing ideal of the two marked points by the two-factor argument.
+- atom: geo.vanish.power
+  capability: apply
+  reason: Take a witnessing exponent, or choose one explicitly, in the ideal membership test.
+- atom: ring.content.domain
+  capability: apply
+  reason: Cancel a nonzero polynomial in ℂ[X], after testing it at zero.
+solves: x.geo.vanish.dots
+steps:
+- id: vanish
+  output: Evaluation proves the ideal conditions.
+  after: []
+- id: twoDots
+  output: Extract and combine the linear factors.
+  after:
+  - vanish
+- id: draw
+  output: Test the generators P and P².
+  after: []
+- id: powerTest
+  output: Evaluate powers and square Ph.
+  after:
+  - twoDots
+  - draw
+- id: missing
+  output: Cancel P and evaluate at i.
+  after: []
+- id: comparison
+  output: Compare all three ideals.
+  after:
+  - powerTest
+  - missing
+lean:
+  path: lean/Arche/Lessons/Vanishing.lean
+  declaration: Arche.Vanishing.comparison
+  scope: vanish checks all three ideal laws. generator, draw and twoDots identify both point sets
+    and their ideal. easy and powerTest test both inclusions. missing excludes P, and comparison
+    assembles strictness.

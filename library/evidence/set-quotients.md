@@ -108,6 +108,28 @@ lake env lean ../tests/set_quotients.lean
 lake env lean --stdin < ../build/atom-declarations.lean
 ```
 
+## Writing checks
+
+The M048 study and certificate revision `1a549d00` includes the local
+integration through `16a154db`. Using an isolated clone of the pinned
+dependency cache, Lean 4.37.0-rc1, Mathlib `6ebcce37` and TauCeti
+`1ecb9b50`, the project and both TauCeti targets built. The dedicated
+import and the generated catalogue checks passed, including 17 distinct
+M048 declaration links. The tests inspect named dependencies and allow
+only `propext`, `Quot.sound` and `Classical.choice` as axioms.
+These checks do not determine whether the exposition teaches each argument
+faithfully. The ticket calculation is proved by cases in Lean. No separate
+finite replay is claimed.
+
+The catalogue reported 34 drafts, seven proofs with exact targets,
+32 records with named prerequisites and seven reasoned links. The graph
+and anchor checks passed. The integrated suites passed 197 Python and
+227 browser tests. After adding the combined certificate links the 25
+affected browser tests passed again. The seven source reports resolved
+21 printed locators against the matching edition. The full reading,
+mathematics and attribution await independent review. Owner acceptance
+is separate.
+
 ## Remaining assignment
 
 All 16 passage surveys remain open. The 45 exercise starts are retained.

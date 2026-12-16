@@ -39,3 +39,19 @@ def test_each_original_problem_keeps_its_own_solution_and_the_lift_targets_the_w
     assert witness["occurrences"]["R.p058-061.nilradical"]["pdf"] == [61, 61]
     assert read("ring.spec.readers.proof")["appearances"] == ["arche.spec.fifteen.answer"]
     assert read("ring.spec.realise.proof")["appearances"] == ["arche.spec.reverse.answer"]
+
+
+def test_public_report_traces_the_eight_proofs_separately_from_the_lift_witness():
+    result = run_tool("work.py", "coverage", "--edition", "R", "--passage", "R.p058-061")
+    assert result.returncode == 0, result.stderr + result.stdout
+    checks = json.loads(result.stdout)["formal"]["checks"]
+    for part, declaration in [
+        ("partition", "partition"), ("factors", "factors"), ("axes", "ranges"),
+        ("readers", "readers"), ("powers", "powerTest"), ("common", "common"),
+        ("signal", "sameSignal"), ("realise", "realise"),
+    ]:
+        proof = checks[f"ring.spec.{part}.proof"]
+        assert proof["status"] == "scope-limited"
+        assert proof["declaration"] == f"Arche.RingSpectrum.{declaration}"
+        assert proof["test"] == "tests/spectrum.lean"
+    assert "ring.spec.naive.witness" not in checks

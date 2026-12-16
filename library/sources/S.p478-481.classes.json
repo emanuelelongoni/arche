@@ -53,9 +53,10 @@
       "order": 3,
       "role": "independent-solution",
       "origin": "Archē M028",
-      "summary": "Compute negation and disjunction in the specific order of subobjects.",
+      "summary": "Test the greatest disjoint class twice, first by the signed class as a common lower bound, then by meet and implication. Compare upper bounds to compute the join.",
       "parts": [
         "excluded",
+        "excluded.proof-direct",
         "excluded.proof"
       ]
     },
@@ -63,8 +64,9 @@
       "order": 4,
       "role": "independent-solution",
       "origin": "Archē M028",
-      "summary": "Check both implications and the complement equations by membership.",
+      "summary": "Quote the order isomorphism by image from Mathlib Types.subobjectEquivSet. Check both directions of the implication test and the complement equations by membership.",
       "parts": [
+        "image",
         "set.proof"
       ]
     }
@@ -74,7 +76,9 @@
     "sub": "cat.receipts.sub",
     "excluded": "cat.receipts.excluded",
     "excluded.proof": "cat.receipts.excluded.proof",
-    "set.proof": "cat.receipts.set.proof"
+    "set.proof": "cat.receipts.set.proof",
+    "excluded.proof-direct": "cat.receipts.excluded.proof-direct",
+    "image": "cat.receipts.image"
   },
   "gaps": {
     "general": "Prove the full Theorem 260, the arrow interpretation and the challenges. Keep Theorem 259 on valid formulae separate."

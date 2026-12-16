@@ -20,14 +20,17 @@ Opening key `M028/S.p474-477/implication/terminal-arrow`. This guide contains an
   composition. The source of a subobject is itself a function. Try to
   reconstruct each test square. The terminal probe only detects the first
   end and its forced image. Why change probes to detect the other end?
-  The Set comparison uses the identification by image and classical cases.
+  The Set comparison assumes the order identification by image and
+  classical cases. These assumptions are stated before the solution.
   The last paragraphs give orientation for Smith’s later chapters.
-* [The fork](../study/receipts.html#fork) starts again with three desks.
+* [The fork](../study/receipts.html#fork) starts with three desks.
   Here recovery under two negations at **one input** still leaves a gap.
   What goes wrong if you leave b out of the picture? Each hint uses
   just this task. A reader who has used the two-desk solution is practising
   a related method. The calculation at {s} leaves open whether every
-  input in the fork is recovered by double negation.
+  input in the fork is recovered by double negation. Both this solution
+  and the arrow argument link to the start of the two-desk question.
+  Writing desk notes adds a link straight to them. Clearing them hides it.
 * [The survey key](../study/sierpinski.html#file) uses 1 for the open singleton.
   Compare its permitted sets with the receipts, then close the detour tab
   and follow “Resume my receipts”. The complement of {1} fails the same
@@ -38,7 +41,7 @@ Opening key `M028/S.p474-477/implication/terminal-arrow`. This guide contains an
 ## Identity and scope
 
 The published catalogue, old crosswalk, pending mentions and the local
-integration at `294d9296` have no competing arrow-category calculation.
+integration at `f239d10b` have no competing arrow-category calculation.
 The open group work was compared at local revisions `965f6f91` and
 `96bcf7e5`. No held work, ledger entry or owner status changes.
 
@@ -84,13 +87,16 @@ The subobjects belong to Arrow (Type u) for each fixed universe u.
 
 | Argument | Steps to inspect |
 | --- | --- |
-| [List and bounds](../atoms/cat-receipts/cat.receipts.lattice.proof.yaml) | `listRecords` uses the 0-first split in [Separation.readings](../../lean/Arche/Lessons/Separation.lean). `chain` uses 1 then 0 as strictness witnesses. `meet` and `join` carry the persistence arguments. `meetTest` and `joinTest` compare both ways. `lattice` assembles these results. |
+| [Desk hint 1](../atoms/cat-receipts/x.cat.receipts.desk.yaml) | [Arche.TwoMaps.fourSets](../../lean/Arche/Lessons/TwoMaps.lean#L144) splits first at 0, then at 1 in each branch. This exhausts **all four** subsets before testing persistence. The public import applies it to arbitrary subsets of Bool. |
+| [List and bounds](../atoms/cat-receipts/cat.receipts.lattice.proof.yaml) | `listRecords` takes a **persistent** record and uses the 0-first split in [Separation.readings](../../lean/Arche/Lessons/Separation.lean). `chain` uses 1 then 0 as strictness witnesses. `meet` and `join` carry the persistence arguments. `meetTest` and `joinTest` compare both ways. `lattice` assembles these results. |
 | [Order test](../atoms/cat-receipts/cat.receipts.implication.proof.yaml) | `implies` tries the whole set first. `greatest` compares X with A in the remaining case. If X is smaller it must fit inside B, otherwise A would fit. `table` checks all nine branches by these inequalities. `implication` includes the equivalence on arbitrary inputs. |
-| [Desk](../atoms/cat-receipts/x.cat.receipts.desk.solution.yaml) and [failure](../atoms/cat-receipts/cat.receipts.desk.witness.yaml) | `failure` identifies the ordinary complement, shows why it is inadmissible, reads row P and excludes every rival by greatestness. `desk` includes the list, operations, test, table and witness. Both desk hints use the same tests. |
+| [Desk](../atoms/cat-receipts/x.cat.receipts.desk.solution.yaml) and [failure](../atoms/cat-receipts/cat.receipts.desk.witness.yaml) | `failure` identifies the ordinary complement, shows why it is inadmissible, reads row P and excludes every rival by greatestness. `desk` includes the list, operations, test, table and witness. Hint 1 continues with the persistence checks for meet and join. Hint 2 uses the two cases in `greatest`. |
 | [Terminality](../atoms/cat-receipts/cat.receipts.terminal.proof.yaml) and [two probes](../atoms/cat-receipts/cat.receipts.probes.proof.yaml) | `forget` and `forced` give `terminalForm`. In `probes` cancel m after uniqueness at the target. Evaluate the left component of `firstProbe` and the right component of `secondProbe`. Conversely `sameEnds` compares both functions. |
 | [Classes](../atoms/cat-receipts/cat.receipts.order.proof.yaml) | `support` forwards a witness. `placement` uses subtypes of a singleton. `realise` proves monicity. `readClass` descends through Mathlib’s quotient by isomorphism. `forward` and `factor` prove the two comparisons. Classical choice selects an existing element of a subsingleton in each occupied target. `realise_support` and antisymmetry give the two inverses of `records`. |
-| [Excluded middle](../atoms/cat-receipts/cat.receipts.excluded.proof.yaml) | `extremes` proves the bounds and the lower strict inequality. `transport` translates the meet, join and implication tests on arbitrary subobjects. `excluded` tests all common lower bounds for disjointness, gives the least upper bound by comparing upper bounds, and proves strictness below top. |
-| [Set](../atoms/cat-receipts/cat.receipts.set.proof.yaml) | `classicalOrder` quotes Mathlib’s image correspondence `Types.subobjectEquivSet`. `classicalCase` splits membership, excludes the outside alternative, then proves disjointness and coverage. `setNegative` substitutes ∅. This is external classical reasoning, separate from a splitting axiom inside the category. |
+| [Excluded middle directly](../atoms/cat-receipts/cat.receipts.excluded.proof-direct.yaml) | `excludedDirect` splits by `listRecords`. Its local `ruleOut` takes the signed class itself as a common lower bound for either nonempty candidate and uses `extremes` for strictness above bottom. Bottom works. The proof compares upper bounds to identify the join and shows it lies strictly below top. |
+| [Excluded middle via implication](../atoms/cat-receipts/cat.receipts.excluded.proof.yaml) | `transport` translates meet, join and implication tests on arbitrary subobjects. In `excluded`, `meetTest` exhibits the meet as a common lower bound. Disjointness puts that meet below bottom. `greatest` and row P of `table` force the candidate below bottom. The upper bound and strictness tests give the same conclusion as in the direct argument. |
+| [Order by image in Set](../atoms/cat-receipts/cat.receipts.image.yaml) | `classicalOrder` quotes Mathlib’s `Types.subobjectEquivSet`. To verify the value on any monic, `imageOfMono` transports range witnesses along the two directions of the isomorphism between the chosen representative and the given injection. The Set statement and proof both require this order correspondence. |
+| [Set](../atoms/cat-receipts/cat.receipts.set.proof.yaml) | `classicalCase` splits membership, excludes the outside alternative, then proves disjointness and coverage. `setNegative` substitutes ∅. This is external classical reasoning, separate from a splitting axiom inside the category. |
 | [Fork](../atoms/cat-receipts/x.cat.receipts.fork.solution.yaml) and [witness](../atoms/cat-receipts/cat.receipts.fork.witness.yaml) | `Negative` requires persistence of both inputs, disjointness and greatestness against every competitor. `fork` excludes s then b, then r then b, and tests the actual union. Both hints are parts of these two exclusions. |
 
 This external model interprets propositional operations by order. It does
@@ -148,6 +154,8 @@ heavy checks one at a time.
 ```sh
 python3 tools/source.py cat.receipts.test
 python3 tools/source.py cat.receipts.order.proof
+python3 tools/source.py cat.receipts.excluded.proof-direct
+python3 tools/source.py cat.receipts.image
 python3 tools/work.py coverage --edition S --passage S.p474-477 --unit S.p474-477
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check

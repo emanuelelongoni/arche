@@ -227,6 +227,23 @@ theorem transport (X A B : Subobject form.{u}) :
   simp only [← factor, realise_support, meetTest, joinTest, greatest]
   exact ⟨Iff.rfl, Iff.rfl, Iff.rfl⟩
 
+/-- Direct route. For either nonempty candidate the signed class itself
+is a nonempty lower bound. No implication calculation is used. -/
+theorem excludedDirect : (∀ X : Subobject form.{u},
+    X ≤ realise noneHere ↔ (∀ Y, Y ≤ X → Y ≤ realise signed → Y ≤ realise noneHere)) ∧
+    (∀ X : Subobject form.{u}, realise signed ≤ X ∧ realise noneHere ≤ X ↔ realise signed ≤ X) ∧
+    realise.{u} signed < realise both := by
+  refine ⟨?_, fun X => ⟨And.left, fun h => ⟨h, (extremes.1 X).1⟩⟩,
+    ⟨(place_le _ _).mpr chain.2.le, fun h => chain.2.not_ge ((place_le _ _).mp h)⟩⟩
+  intro X
+  refine ⟨fun h _ y _ => y.trans h, fun h => ?_⟩
+  have ruleOut (p : realise signed ≤ X) : False :=
+    extremes.2.not_ge (h (realise signed) p le_rfl)
+  rcases listRecords (readClass X) with empty | middle | full
+  · rw [← factor, realise_support, empty]
+  · exact (ruleOut ((factor _ _).mp (by rw [realise_support, middle]))).elim
+  · exact (ruleOut ((factor _ _).mp (by rw [realise_support, full]; exact top _))).elim
+
 /-- Greatest disjoint class, least upper bound, and the missing desk. -/
 theorem excluded : (∀ X : Subobject form.{u},
     X ≤ realise noneHere ↔ (∀ Y, Y ≤ X → Y ≤ realise signed → Y ≤ realise noneHere)) ∧
@@ -247,6 +264,19 @@ theorem excluded : (∀ X : Subobject form.{u},
 
 noncomputable def classicalOrder (D : Type u) : Subobject D ≃o Set D :=
   Types.subobjectEquivSet D
+
+/-- The order equivalence takes the class of any monic to its actual range,
+even though Mathlib may choose a different representative for that class. -/
+theorem imageOfMono {D S : Type u} (i : S ⟶ D) [Mono i] :
+    classicalOrder D (Subobject.mk i) = Set.range i := by
+  change Set.range (Subobject.mk i).arrow = Set.range i
+  apply Set.Subset.antisymm
+  · rintro _ ⟨x, rfl⟩
+    exact ⟨(Subobject.underlyingIso i).hom x,
+      ConcreteCategory.congr_hom (Subobject.underlyingIso_hom_comp_eq_mk i) x⟩
+  · rintro _ ⟨x, rfl⟩
+    exact ⟨(Subobject.underlyingIso i).inv x,
+      ConcreteCategory.congr_hom (Subobject.underlyingIso_arrow i) x⟩
 
 theorem classicalCase {D : Type u} (A B X : Set D) :
     (X ⊆ Aᶜ ∪ B ↔ X ∩ A ⊆ B) ∧ A ∩ Aᶜ = ∅ ∧ A ∪ Aᶜ = Set.univ := by

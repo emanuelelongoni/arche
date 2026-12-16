@@ -40,7 +40,7 @@ requires:
   reason: Use both directions of the implication equivalence for a common lower bound.
 - atom: cat.receipts.scope
   capability: apply
-  reason: Read the resulting proper class as a failed law.
+  reason: Interpret a join strictly below top as a failed instance of the law.
 proves: cat.receipts.excluded
 steps:
 - id: translate
@@ -56,6 +56,6 @@ steps:
 lean:
   path: lean/Arche/Lessons/Category/Receipts.lean
   declaration: Arche.Receipts.excluded
-  scope: In Subobject form, extremes proves both bounds and transport establishes the logical
-    operations. Common lower bounds characterise pseudo-complement, upper bounds characterise
-    the join and the strict comparison detects failure.
+  scope: In Subobject form, use the meet as a common lower bound, then greatest and table
+    for P ⇒ ∅. Compare upper bounds for the join and use strictness below top. The separate
+    transport result establishes the logical operations.

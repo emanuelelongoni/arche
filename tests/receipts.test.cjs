@@ -6,7 +6,7 @@ const { chromium } = require('playwright')
 async function enter(t, fragment, javaScriptEnabled) {
   const browser = await chromium.launch()
   t.after(() => browser.close())
-  const page = await browser.newPage({ javaScriptEnabled, viewport: { width: 320, height: 720 } })
+  const page = await browser.newPage({ javaScriptEnabled, viewport: { width: 320, height: 640 } })
   await page.context().setOffline(true)
   page.on('request', request => assert.equal(new URL(request.url()).protocol, 'file:'))
   page.setDefaultTimeout(3000)
@@ -19,6 +19,18 @@ const reveal = (page, name) => page.getByText(name).press('Enter')
 const link = (page, name) => page.getByRole('link', { name }).press('Enter')
 const fits = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
 const focused = field => field.evaluate(node => node === document.activeElement)
+
+async function startDesk(page, route) {
+  const section = page.locator(route)
+  assert.equal(await section.getByRole('link', { name: /resume my desk notes/i }).count(), 0)
+  const start = section.getByRole('link', { name: /two-desk question/i })
+  assert.equal(await start.count(), 1)
+  await start.press('Enter')
+  assert.equal(new URL(page.url()).hash, '#desk')
+  assert.ok(await focused(page.locator('#desk')))
+  const prompt = await page.getByText(/^A form visits desk/).boundingBox()
+  assert.ok(prompt.y >= 0 && prompt.y + prompt.height <= page.viewportSize().height)
+}
 
 for (const scripts of [true, false]) {
   test('try a negative receipt before seeing the implication table, scripts ' + scripts, async t => {
@@ -83,14 +95,47 @@ for (const scripts of [true, false]) {
     assert.match(text, /¬¬A = \{s\}/)
     assert.match(text, /\{s, r\}/)
     assert.doesNotMatch(text, /¬P = ∅/)
-    await link(page, /revisit my first answer/i)
-    assert.ok(await focused(page.getByRole('textbox', { name: /my receipts/i })))
+    assert.doesNotMatch(await page.locator('#fork').innerText(), /desk again|revisit my first answer/i)
+    await startDesk(page, '#fork')
     assert.equal(await field.inputValue(), 'If both outcomes have receipts is that enough?')
     assert.ok(await fits(page))
   })
 }
 
 for (const scripts of [true, false]) {
+  test('enter the arrow argument with the Set assumption and both proofs, scripts ' + scripts, async t => {
+    const page = await enter(t, '#arrows', scripts)
+    const section = page.locator('#arrows')
+    assert.match(await section.innerText(), /Sub\(D\).*image.*inclusion/s)
+    await reveal(page, /^Read the subobject/)
+    assert.match(await section.innerText(), /P itself lies below both X and P/)
+    assert.match(await section.innerText(), /P ⇒ ∅ = ∅/)
+    assert.ok(await fits(page))
+    await startDesk(page, '#arrows')
+  })
+
+  test('return to an attempted desk from either solution, scripts ' + scripts, async t => {
+    const page = await enter(t, '#desk', scripts)
+    const note = page.getByRole('textbox', { name: /my receipts/i })
+    for (const [route, destination, summary] of [
+      ['#arrows', /arrow category/i, /^Read the subobject/],
+      ['#fork', /try the fork/i, /^Check the fork/]
+    ]) {
+      await note.fill('Keep just the first desk?')
+      await link(page, destination)
+      await reveal(page, summary)
+      const resume = page.locator(route).getByRole('link', { name: /resume my desk notes/i })
+      assert.equal(await resume.count(), 1)
+      await resume.press('Enter')
+      assert.equal(new URL(page.url()).hash, '#draft')
+      assert.ok(await focused(note))
+      assert.equal(await note.inputValue(), 'Keep just the first desk?')
+      await note.fill('')
+      assert.equal(await resume.count(), 0)
+      assert.ok(await fits(page))
+    }
+  })
+
   test('visit topology and proof by keyboard without losing the desk attempt, scripts ' + scripts, async t => {
     const page = await enter(t, '#desk', scripts)
     const note = page.getByRole('textbox', { name: /my receipts/i })
@@ -99,7 +144,8 @@ for (const scripts of [true, false]) {
     await reveal(page, /^Inspect the evidence/)
     for (const [label, expected] of [
       [/survey key/i, /Sierpiński/],
-      [/Lean source/i, /theorem excluded/]
+      [/four subsets/i, /theorem fourSets/],
+      [/Lean source/i, /theorem excludedDirect/]
     ]) {
       const target = page.getByRole('link', { name: label })
       assert.equal(await target.getAttribute('target'), '_blank')

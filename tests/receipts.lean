@@ -22,6 +22,10 @@ example : (signed.valᶜ = {false}) ∧ ¬(false ∈ signed.valᶜ → true ∈ 
     join signed (implies signed noneHere) = signed ∧ signed < both ∧
     ¬∃ X, meet X signed = noneHere ∧ join signed X = both := failure
 
+example (U : Set Bool) : U = ∅ ∨ U = {false} ∨ U = {true} ∨ U = Set.univ :=
+  Arche.TwoMaps.fourSets U
+
+#print axioms Arche.TwoMaps.fourSets
 #print axioms listRecords
 #print axioms meetTest
 #print axioms joinTest
@@ -46,6 +50,12 @@ example : (∀ X : Subobject form.{u},
     (∀ X : Subobject form.{u}, realise signed ≤ X ∧ realise noneHere ≤ X ↔ realise signed ≤ X) ∧
     realise.{u} signed < realise both := excluded.{u}
 
+example : (∀ X : Subobject form.{u},
+    X ≤ realise noneHere ↔ (∀ Y, Y ≤ X → Y ≤ realise signed → Y ≤ realise noneHere)) ∧
+    (∀ X : Subobject form.{u}, realise signed ≤ X ∧ realise noneHere ≤ X ↔ realise signed ≤ X) ∧
+    realise.{u} signed < realise both := excludedDirect.{u}
+
+#print axioms excludedDirect
 #print axioms terminalForm
 #print axioms probes
 #print axioms records
@@ -56,8 +66,12 @@ example {D : Type u} (A B X : Set D) :
   classicalCase A B X
 noncomputable example (D : Type u) : Subobject D ≃o Set D := classicalOrder D
 
+example {D S : Type u} (i : S ⟶ D) [Mono i] :
+    classicalOrder D (Subobject.mk i) = Set.range i := imageOfMono i
+
 #print axioms classicalCase
 #print axioms classicalOrder
+#print axioms imageOfMono
 
 open Stage
 example : Negative {s} {r} ∧ Negative {r} {s} ∧

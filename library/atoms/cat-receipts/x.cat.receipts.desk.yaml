@@ -41,8 +41,8 @@ task:
     reasons:
       cat.receipts.stages: Check 0 forces 1 for each proposed set.
       cat.receipts.both: Distinguish both from either.
-      cat.polarity.classical: Consider membership at each desk to check that the four subsets
-        exhaust the possibilities.
+      cat.polarity.classical: Split first on membership of 0, then on membership of 1 in each
+        case. This gives all four subsets before testing persistence.
   - ask: Try T and B. If T fails, what if both X and A extend strictly beyond B?
     requires:
     - cat.receipts.stages
@@ -52,3 +52,9 @@ task:
       cat.receipts.stages: Compare allowed records by the desks they contain.
       cat.receipts.test: Interpret failure of the candidate T.
       cat.receipts.both: Compare the intersection to B.
+lean:
+  path: lean/Arche/Lessons/TwoMaps.lean
+  declaration: Arche.TwoMaps.fourSets
+  scope: Desk hint 1 only. Before imposing persistence, split membership at both desks to exhaust
+    the four subsets, with false for 0 and true for 1. The separate solution treats the persistent
+    records.

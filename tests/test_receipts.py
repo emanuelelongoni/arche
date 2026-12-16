@@ -40,8 +40,12 @@ def test_find_the_arrow_and_distinguish_the_scope_of_foundations():
         assert (loc["pdf"][0], loc["printed"][0], loc["y"]) == (page, page - 18, y)
     assert read("source.py", "cat.receipts.order.proof")["appearances"] == [
         "arche.receipts.support"]
-    assert read("source.py", "cat.receipts.set.proof")["appearances"] == [
-        "arche.receipts.subsets"]
+    subsets = read("source.py", "cat.receipts.set.proof")
+    assert subsets["appearances"] == ["arche.receipts.subsets"]
+    assert subsets["successors"]["image"] == "cat.receipts.image"
+    direct = read("source.py", "cat.receipts.excluded.proof-direct")
+    assert direct["appearances"] == ["arche.receipts.excluded"]
+    assert direct["successors"]["excluded.proof"] == "cat.receipts.excluded.proof"
 
 
 def test_prerequisites_are_available_at_the_consumer():
@@ -73,6 +77,12 @@ def test_prerequisites_are_available_at_the_consumer():
     for item in ("set", "set.proof"):
         assert "cat.receipts.sub" in needs(item)
         assert "cat.cues.equivalent" in needs(item)
+    assert atom("image")["lean"]["declaration"] == "Arche.Receipts.classicalOrder"
+    assert needs("image")["cat.receipts.sub"] == "read"
+    assert needs("set")["cat.receipts.image"] == "read"
+    assert needs("set.proof")["cat.receipts.image"] == "apply"
+    for item in ("x.fork", "x.fork.solution", "x.desk", "x.desk.solution"):
+        assert "cat.receipts.image" not in needs(item)
     classical = "cat.polarity.classical"
     for item in ("set", "lattice"):
         assert needs(item)[classical] == "read"
@@ -80,22 +90,31 @@ def test_prerequisites_are_available_at_the_consumer():
     for item in ("x.desk", "x.desk.solution"):
         assert needs(item)[classical] == "apply"
     listing, greatest = atom("x.desk")["task"]["hints"]
+    assert atom("x.desk")["lean"]["declaration"] == "Arche.TwoMaps.fourSets"
     assert classical in listing["requires"] and classical not in greatest["requires"]
     for item in ("x.fork", "x.fork.solution", "fork.witness", "probes.proof", "negative"):
         assert classical not in needs(item)
     assert needs("order.proof")["cat.receipts.probes"] == "apply"
-    assert needs("excluded.proof")["cat.receipts.order"] == "apply"
+    for proof in ("excluded.proof", "excluded.proof-direct"):
+        assert needs(proof)["cat.receipts.order"] == "apply"
+        assert needs(proof)["cat.receipts.lattice"] == "apply"
+        assert atom(proof)["proves"] == "cat.receipts.excluded"
+    for tool in ("cat.receipts.implication", "cat.receipts.test"):
+        assert needs("excluded.proof")[tool] == "apply"
+        assert tool not in needs("excluded.proof-direct")
 
 
-def test_public_imports_cover_seven_proofs_without_closing_smith():
+def test_public_imports_cover_eight_proofs_without_closing_smith():
     for block, claims in (
-        ("S.p438-441", {"terminal": "terminalForm", "probes": "probes", "order": "records"}),
-        ("S.p474-477", {"lattice": "lattice", "implication": "implication"}),
-        ("S.p478-481", {"excluded": "excluded", "set": "classicalCase"}),
+        ("S.p438-441", {"terminal.proof": "terminalForm", "probes.proof": "probes",
+                        "order.proof": "records"}),
+        ("S.p474-477", {"lattice.proof": "lattice", "implication.proof": "implication"}),
+        ("S.p478-481", {"excluded.proof": "excluded", "excluded.proof-direct": "excludedDirect",
+                        "set.proof": "classicalCase"}),
     ):
         result = read("work.py", "coverage", "--edition", "S", "--passage", block, "--unit", block)
         for part, end in claims.items():
-            entry = result["formal"]["checks"][f"cat.receipts.{part}.proof"]
+            entry = result["formal"]["checks"][f"cat.receipts.{part}"]
             assert entry["status"] == "scope-limited"
             assert entry["test"] == "tests/receipts.lean"
             assert entry["declaration"] == "Arche.Receipts." + end

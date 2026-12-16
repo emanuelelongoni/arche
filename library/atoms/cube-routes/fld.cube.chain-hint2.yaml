@@ -1,0 +1,27 @@
+id: fld.cube.chain-hint2
+kind: explanation
+cluster: cube-routes
+status: draft
+body: Which field corresponds to each subgroup? Use the degree–index equality in a finite Galois
+  extension.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: chain-hint2
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.fix
+  capability: read
+  reason: Interpret H as the pointwise fixer of M.
+- atom: fld.fixing.degree-index
+  capability: apply
+  reason: Read the subgroup index from the field degree.
+references:
+- arche.cube.chain

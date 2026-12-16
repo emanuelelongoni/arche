@@ -1,0 +1,20 @@
+id: fld.cube.short
+kind: refuted-claim
+cluster: cube-routes
+status: draft
+body: The one-step radical field K already contains the full splitting field E.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: short
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.radical
+  capability: read
+  reason: Read a³ = 2 as a single step.
+- atom: fld.cube.closure
+  capability: read
+  reason: Identify what generation by all three roots would require.
+references:
+- arche.cube.missing.answer

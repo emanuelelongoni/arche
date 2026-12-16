@@ -1,0 +1,29 @@
+id: fld.cube.cyclotomic
+kind: explanation
+cluster: cube-routes
+status: draft
+body: Quote the cyclotomic theorem over ℚ at three. The minimal polynomial of a primitive cube root
+  is the third cyclotomic polynomial, of degree φ(3) = 2.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: cyclotomic
+requires:
+- atom: fld.cube.unity
+  capability: read
+  reason: Specify the order.
+- atom: fld.choices.generator
+  capability: read
+  reason: Identify the monic minimal polynomial.
+annotations:
+  quoted:
+  - IsPrimitiveRoot.minpoly_eq_cyclotomic_of_irreducible, Polynomial.cyclotomic.irreducible_rat
+    and Polynomial.natDegree_cyclotomic.
+relations:
+- relation: contrasts-with
+  target: fld.fixing.cyclotomic
+  reason: M044 needs the eighth cyclotomic field with its full action. Here only degree two at exponent
+    three is required.
+references:
+- F.cube.minimum
+- F.cube.rational
+- arche.cube.moves.answer

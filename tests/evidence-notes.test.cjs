@@ -159,6 +159,53 @@ async function exercise(page, route, scripted) {
   return { notes: notes.length, visits: indexes.length, downloads }
 }
 
+// The cubic keeps all attempts on one page but shows one question at a time.
+// Traverse the same document twice so every evidence visit protects all four notes.
+async function exerciseCube(page, url, route) {
+  const entries = ['#missing', '#moves', '#series', '#exchange']
+  const notes = []
+  const visited = new Set()
+  let visits = 0
+  let downloads = 0
+  assert.equal(route.notes, entries.length)
+  for (const entry of entries) {
+    await page.goto(url + entry)
+    const question = page.locator(entry)
+    assert.ok(await question.isVisible())
+    const attempt = 'Check my first idea for ' + entry
+    await question.getByRole('textbox').fill(attempt)
+    notes.push(attempt)
+    const hints = question.locator('summary').filter({ hasText: /hint/i })
+    assert.equal(await hints.count(), 2)
+    for (const hint of await hints.all()) await hint.press('Enter')
+  }
+  for (const entry of entries) {
+    await page.goto(url + entry)
+    const question = page.locator(entry)
+    assert.ok(await question.isVisible())
+    const hints = question.locator('details[open] > summary:visible').filter({ hasText: /hint/i })
+    assert.equal(await hints.count(), 2)
+    await reveal(page, route.sources)
+    const links = page.locator('a[href]:visible')
+    // Count links by their place on the page, including repeated destinations.
+    const files = await links.evaluateAll(all => all.flatMap((a, i) =>
+      a.protocol === 'file:' && !a.pathname.endsWith('.html')
+        ? [{ i, position: Array.from(document.links).indexOf(a) }] : []))
+    assert.ok(files.length)
+    for (const { i, position } of files) {
+      const link = links.nth(i)
+      assert.equal(await link.getAttribute('target'), '_blank')
+      assert.match(await link.getAttribute('rel'), /\bnoopener\b/)
+      if (await inspect(page, link, /CubeRoutes|F\.p147-150\.cube/)) downloads++
+      visited.add(position)
+      visits++
+    }
+    assert.deepEqual((await state(page)).notes, notes)
+  }
+  assert.equal(visited.size, route.files)
+  return { notes: notes.length, visits, downloads }
+}
+
 const variants = {
   'conjugators.html': ['?scope=one'],
   'orbit-stabiliser.html': ['?practice=map', '?practice=fibre'],
@@ -181,6 +228,15 @@ test('unsaved notes survive local evidence visits on every offline reading', asy
     const route = await guide(native)
     if (!route.notes) continue
     assert.ok(route.files, path + ' has no evidence links')
+    if (path === 'library/study/cube-routes.html') {
+      for (const [mode, page] of [['without', native], ['with', scripted]]) {
+        await t.test(path + ' ' + mode + ' scripts', async sub => {
+          const result = await exerciseCube(page, url, route)
+          sub.diagnostic(result.notes + ' notes, ' + result.visits + ' visits, ' + result.downloads + ' downloads')
+        })
+      }
+      continue
+    }
     const entries = route.articles.length ? route.articles : ['', ...(variants[path.split('/').pop()] || [])]
     for (const entry of [null, ...entries]) {
       await t.test(path + (entry === null ? ' without scripts' : entry + ' with scripts'), async sub => {

@@ -1,0 +1,39 @@
+id: x.fld.cube.missing.solution
+kind: solution
+cluster: cube-routes
+status: draft
+body: List the three roots, recover ζ by division and exclude ζ from the real field. Normality forces
+  splitting of the minimal polynomial. The splitting field itself is normal. Adjoining ζ and then
+  a gives a radical tower with cubes 1 and 2.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: missing.solution
+solves: x.fld.cube.missing
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.closure
+  capability: read
+  reason: Specify which fields must be compared.
+- atom: fld.cube.roots
+  capability: apply
+  reason: Check the three roots and cubes.
+- atom: fld.cube.recover
+  capability: apply
+  reason: Recover the pair of generators.
+- atom: fld.cube.short.witness
+  capability: apply
+  reason: Exclude the smaller field.
+- atom: fld.cube.least
+  capability: apply
+  reason: Identify the least normal extension.
+- atom: fld.cube.radical
+  capability: read
+  reason: Interpret each step by its cube.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.radicalTrip
+  scope: Generation, cube equations, missing root of unity and normal closure.
+references:
+- arche.cube.missing.answer

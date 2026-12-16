@@ -1,0 +1,17 @@
+id: cat.cancel.set
+kind: statement
+cluster: cat-cancel
+status: draft
+body: |-
+  Set is balanced. Every function passing both cancellation tests admits a
+  two-sided inverse.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: set
+references:
+- S.p092-095.set
+- arche.cancel.sets.answer
+requires:
+- atom: cat.cancel.balanced
+  capability: read
+  reason: Ask for a return function satisfying both identity laws.

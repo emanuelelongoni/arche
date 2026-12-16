@@ -1,0 +1,73 @@
+id: cat.cancel.split.solution
+kind: solution
+cluster: cat-cancel
+status: draft
+body: |-
+  **Type the test.** For any object Z and g, h : B → Z suppose g ∘ p = h ∘ p as
+  arrows A → Z. To get arrows B → Z, put s first. Placing s after g would
+  require Z to be B.
+
+  **Insert a loop.** Use the identity at B and replace it by p ∘ s. Regroup to
+  expose the given composites, substitute and reverse the steps.
+
+  g = g ∘ id_B = g ∘ (p ∘ s) = (g ∘ p) ∘ s = (h ∘ p) ∘ s = h ∘ (p ∘ s) = h ∘
+  id_B = h.
+
+  Thus p is epic without requiring the other trip to be an identity.
+
+  **Read after writing.** Take A to be the slips and B the integers. With p
+  reading and s writing we have p(s(n)) = 2n − n = n, so p is epic by the loop
+  argument. But (4, 7) reads 3 and becomes (3, 6), a different slip. The other
+  round trip was never needed.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: split.solution
+references:
+- arche.cancel.split.answer
+requires:
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Take arbitrary outgoing arrows and assume their composites with p agree.
+- atom: cat.cancel.section
+  capability: apply
+  reason: Replace the identity at B by p after s.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup and remove the identity on the correct side.
+- atom: cat.cancel.loop.proof
+  capability: apply
+  reason: Use the direct loop argument on the integer reader in Set.
+solves: cat.cancel.split
+relations:
+- relation: uses
+  target: cat.arrows.slips.solution
+  reason: Reuse only the two function calculations, supplied here. No group calculations are assumed.
+- relation: illuminates
+  target: cat.square.return.solution
+  reason: The two other writers for the same reader offer further sections to try.
+steps:
+- id: type
+  output: The given composites have source A. Precomposing with s restores source B.
+- id: insert
+  output: Express g as (g ∘ p) ∘ s.
+  after:
+  - type
+- id: substitute
+  output: Replace g ∘ p with h ∘ p.
+  after:
+  - insert
+- id: remove
+  output: Reassociate and remove the identity to obtain h.
+  after:
+  - substitute
+- id: reader
+  output: The first trip is an identity, so the reader is epic.
+  after:
+  - remove
+- id: slip
+  output: The other trip changes the slip (4, 7).
+lean:
+  declaration: Arche.Cancellation.slips
+  path: lean/Arche/Lessons/Category/Cancellation.lean
+  scope: Apply loop to the two functions of RoundTrips.slips. Check the identity, epicity, values at
+    (4, 7) and 3, and failure of the other identity.

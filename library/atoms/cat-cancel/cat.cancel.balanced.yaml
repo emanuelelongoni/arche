@@ -1,0 +1,24 @@
+id: cat.cancel.balanced
+kind: definition
+cluster: cat-cancel
+status: draft
+body: |-
+  A category is balanced when every arrow that is both monic and epic has a
+  two-sided inverse, that is, is an isomorphism.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: balanced
+references:
+- S.p084-087.inverse
+- S.p092-095.iso
+- S.p092-095.balanced
+requires:
+- atom: cat.cancel.mono
+  capability: read
+  reason: Require cancellation before the arrow.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Require cancellation after it.
+- atom: cat.products.arrows
+  capability: read
+  reason: Demand an inverse arrow with both identity equations.

@@ -1,0 +1,20 @@
+id: cat.cancel.surjective
+kind: statement
+cluster: cat-cancel
+status: draft
+body: |-
+  In Set a function f : A → B is epic if and only if it is surjective.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: surjective
+references:
+- S.p084-087.reach
+- S.p084-087.colour
+- arche.cancel.sets.answer
+requires:
+- atom: cat.cancel.epi
+  capability: read
+  reason: Quantify over all parallel test functions.
+- atom: cat.cancel.functions
+  capability: read
+  reason: Interpret the requirement that f be surjective.

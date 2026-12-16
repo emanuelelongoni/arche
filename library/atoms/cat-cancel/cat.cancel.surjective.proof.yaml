@@ -1,0 +1,42 @@
+id: cat.cancel.surjective.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  **Reach the dispute.** Suppose f is surjective and g, h : B → Y differ. Take y
+  where they disagree. Choose x with f(x) = y. Thus g ∘ f and h ∘ f differ at x.
+  Equal composites would force equal arrows.
+
+  **Colour the gap.** If f misses some y, let g always be blue and let h be blue
+  on the image and gold elsewhere. Both are arrows in Set to a two-colour set.
+  They differ at y but agree after f since all f(x) lie in the image. An epic f
+  therefore misses nothing.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: surjective.proof
+references:
+- S.p084-087.reach
+- S.p084-087.colour
+- arche.cancel.sets.answer
+requires:
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Prove cancellation and construct a pair defeating it if the function test fails.
+- atom: cat.cancel.functions
+  capability: apply
+  reason: Use existence of a preimage, then distinguish membership in the image.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Test function equality at all inputs and disprove it at one.
+proves: cat.cancel.surjective
+steps:
+- id: reach
+  output: A single disagreement lifts along a surjection.
+- id: gap
+  output: A missed value distinguishes the constant function from the image colouring but the composites
+    agree.
+lean:
+  declaration: Arche.Cancellation.epiSet
+  path: lean/Arche/Lessons/Category/Cancellation.lean
+  scope: Set in every universe. Reach a disagreement, then colour the whole image complement by a second
+    colour.

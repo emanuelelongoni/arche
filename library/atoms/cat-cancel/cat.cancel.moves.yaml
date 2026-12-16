@@ -1,0 +1,16 @@
+id: cat.cancel.moves
+kind: statement
+cluster: cat-cancel
+status: draft
+body: |-
+  The filing order with waits as identities and composition by endpoints is a
+  category.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: moves
+references:
+- arche.cancel.file.answer
+requires:
+- atom: cat.cancel.order
+  capability: read
+  reason: Check exactly these moves and composites.

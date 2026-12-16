@@ -1,0 +1,19 @@
+id: cat.cancel.order
+kind: object
+cluster: cat-cancel
+status: draft
+body: |-
+  D is a draft and S is sealed. In the order D < S an arrow means permission to
+  stay put or go up. Take one arrow for each allowed start and finish. The moves
+  are the two waits and sealing f : D → S. Compose by retaining the outer
+  endpoints.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: order
+references:
+- S.p088-091.two
+- arche.cancel.file.answer
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The move between endpoints is a single arrow.

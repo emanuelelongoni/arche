@@ -1,0 +1,40 @@
+id: cat.cancel.split
+kind: problem
+cluster: cat-cancel
+status: draft
+body: |-
+  In any category, suppose p : A → B and s : B → A satisfy p ∘ s = id_B. Must
+  this split epi be epic? Given g ∘ p = h ∘ p, type the arrows and composites
+  before using just the two equations, associativity and identities. Where does
+  s fit?
+
+  In Set, let the reader send integer pairs (x, y) to y − x and the writer send
+  an integer n to (n, 2n). Can we cancel the reader when it goes first? Does
+  reversing the two jobs restore every slip? Try (4, 7).
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: split
+references:
+- arche.cancel.split
+requires:
+- atom: cat.cancel.section
+  capability: read
+  reason: Identify which trip is given.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Specify which cancellation is wanted.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read composition and compare functions on ordered pairs.
+task:
+  hints:
+  - prompt: Draw an idle loop starting where g starts. How could it visit A?
+    requires:
+    - atom: cat.cancel.section
+      capability: apply
+      reason: Read the identity equation at B.
+  - prompt: Regroup g ∘ (p ∘ s). On slips which job takes a number?
+    requires:
+    - atom: cat.products.arrows
+      capability: apply
+      reason: Expose the common composite by associativity and locate the input of the writer.

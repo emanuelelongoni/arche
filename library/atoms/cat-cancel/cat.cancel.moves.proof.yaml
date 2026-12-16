@@ -1,0 +1,36 @@
+id: cat.cancel.moves.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  **Keep the endpoints.** A wait or a step up followed by another allowed move
+  still goes weakly upwards. That gives the composite.
+
+  **Check the laws.** Inserting a wait at either end and regrouping three moves
+  preserve the endpoints. At most one move has those endpoints, so the two
+  identity laws and associativity follow.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: moves.proof
+references:
+- arche.cancel.file.answer
+requires:
+- atom: cat.cancel.order
+  capability: apply
+  reason: Compose using the order and compare moves by their two endpoints.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Check closure, both unit laws and the two bracketings.
+proves: cat.cancel.moves
+steps:
+- id: compose
+  output: The outer endpoints are comparable.
+- id: laws
+  output: Each pair of parallel results must agree.
+  after:
+  - compose
+lean:
+  declaration: Arche.Cancellation.moveLaws
+  path: lean/Arche/Lessons/Category/Cancellation.lean
+  scope: The order witness for composition, both identity equations and associativity for all composable
+    moves in Bool.

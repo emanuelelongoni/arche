@@ -614,4 +614,3 @@ theorem fails : IsOpen west ∧ IsOpen east ∧ west ∪ east = univ ∧
   exact one_ne_zero (show (1 : ℤ) = 0 from congrArg Multiplicative.toAdd bad)
 
 end Arche.Loops
-

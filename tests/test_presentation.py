@@ -71,3 +71,15 @@ def test_direct_entry_keeps_the_rational_detour_out_of_the_walk():
         assert colour[key] == "apply"
     assert "mod.present.rational" not in colour
     assert needs("mod.present.rank.witness")["mod.present.rational"] == "apply"
+
+
+def test_public_imports_preserve_the_general_transport_and_the_specific_colour_rule():
+    result = run_tool("work.py", "coverage", "--edition", "A", "--passage", "A.p368-371")
+    assert result.returncode == 0, result.stderr + result.stdout
+    report = json.loads(result.stdout)
+    for part in ["transport", "diagonal", "reduce", "colours"]:
+        entry = report["formal"]["checks"]["mod.present." + part + ".proof"]
+        assert entry["status"] == "scope-limited"
+        assert entry["declaration"] == "Arche.Presentation." + part
+        assert entry["test"] == "tests/presentation.lean"
+    assert report["release"]["completed"] == 0

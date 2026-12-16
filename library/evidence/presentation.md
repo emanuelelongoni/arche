@@ -142,3 +142,24 @@ export LEAN_NUM_THREADS=2
 lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda
 lake env lean ../tests/presentation.lean
 ```
+
+## Author checks
+
+On the inputs at `1cfcdae5`, the pinned Lake build completed
+18,569 jobs with an isolated copy of the matching cache.
+Lean 4.37.0-rc1, Mathlib `6ebcce37` and TauCeti `1ecb9b50` match
+the project pins. The public import passed, including types and
+the named proof dependencies. All 13 theorems use only axioms
+from the permitted set of `propext`, `Classical.choice` and
+`Quot.sound`. The [coverage record](../../commission/coverage/A.p368-371.presentation.json)
+indexes the four proofs. The same importer includes both solutions
+and the witness. All arithmetic checks are inside Lean. There is
+no separate finite replay or minimality claim.
+
+The graph and anchor checks passed. The catalogue reports 21 draft
+atoms, four exact proof targets, 21 explicit prerequisite lists and
+three reasoned links. Playwright 1.65.2 passed all six checks in
+offline Chromium at 320 pixels with and without scripts, including
+the two direct entries and keyboard visits while retaining notes.
+These are author checks. Independent mathematical and teaching
+review of this revision, integration and owner acceptance remain open.

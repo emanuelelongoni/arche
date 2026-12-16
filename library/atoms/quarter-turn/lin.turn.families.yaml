@@ -1,0 +1,18 @@
+id: lin.turn.families
+kind: statement
+cluster: quarter-turn
+status: draft
+body: Over ℂ, a column (x, y) is an eigenvector of J with eigenvalue λ if and only if λ is i or
+  −i, x is nonzero and y = λx.
+source:
+  path: library/sources/L.p175-178.turn.json
+  part: families
+references:
+- arche.turn.split
+requires:
+- atom: lin.turn.clock
+  capability: read
+  reason: Use the clockwise column rule J(x, y) = (y, −x).
+- atom: lin.turn.eigen
+  capability: apply
+  reason: Require a nonzero arrow, with both entries and the multiplier in the indicated field.

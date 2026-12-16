@@ -1,0 +1,22 @@
+id: lin.turn.shear
+kind: object
+cluster: quarter-turn
+status: draft
+body: Over ℝ, S has rows (1, 1), (0, 1), so S(x, y) = (x + y, y).
+source:
+  path: library/sources/L.x4.9.json
+  part: shear
+references:
+- L.x4.9.answer
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Add and scale real pairs entry by entry.
+relations:
+- relation: illuminates
+  target: grp.foundations.eg-quarter-turn-and-shear
+  reason: The shear is unchanged. The earlier order calculation asks a different question.
+lean:
+  path: lean/Arche/Lessons/Linear/QuarterTurn.lean
+  declaration: Arche.QuarterTurn.move
+  scope: Action of the stated matrix on every real column.

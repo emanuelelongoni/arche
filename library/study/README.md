@@ -9,6 +9,13 @@ matching and gluing squares in another tab and return to your prediction.
 Notes last until reload. The [proof guide](../evidence/two-maps.md)
 includes answers. Native hints and solutions work offline without scripts.
 
+[Can a clock hand stay on its line?](quarter-turn.html) follows one real
+quarter-turn through two choices of field. Try [Roman I, exercise 4.9](quarter-turn.html#nine)
+on its own or check [the clockmaker’s report](quarter-turn.html#report).
+The page works offline with or without scripts. Close the coordinates tab
+to resume your own notes. The [proof guide](../evidence/quarter-turn.md)
+contains answers.
+
 In [Can a mirror undo a step?](mirror.html), take a walk on the integers.
 Decide which edits to a string of moves leave the answer unchanged.
 Carry the same relation to a [four-hour clock](mirror.html#clock).

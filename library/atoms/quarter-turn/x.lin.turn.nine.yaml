@@ -1,0 +1,22 @@
+id: x.lin.turn.nine
+kind: problem
+cluster: quarter-turn
+status: draft
+body: Find two matrices with the same characteristic polynomial which are not similar. Justify
+  both claims.
+source:
+  path: library/sources/L.x4.9.json
+  part: nine
+references:
+- L.x4.9
+requires:
+- atom: lin.turn.det
+  capability: apply
+  reason: Form tI − A before taking the two-by-two determinant.
+- atom: lin.turn.similarity
+  capability: apply
+  reason: Test conjugation by an arbitrary invertible matrix over the fixed field.
+details:
+  hints:
+  - Inspect the determinant with bottom left entry zero.
+  - Conjugate the identity.

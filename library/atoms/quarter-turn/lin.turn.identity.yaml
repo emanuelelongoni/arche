@@ -1,0 +1,14 @@
+id: lin.turn.identity
+kind: statement
+cluster: quarter-turn
+status: draft
+body: Over ℝ the two-by-two identity has minimal polynomial t − 1.
+source:
+  path: library/sources/L.x4.9.json
+  part: identity
+references:
+- arche.turn.displacement
+requires:
+- atom: lin.turn.minimal
+  capability: apply
+  reason: Check annihilation by substitution and exclude all lower monic degrees.

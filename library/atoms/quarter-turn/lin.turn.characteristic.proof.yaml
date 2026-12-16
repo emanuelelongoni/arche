@@ -1,0 +1,26 @@
+id: lin.turn.characteristic.proof
+kind: proof
+cluster: quarter-turn
+status: draft
+body: Take the determinant with the variable first. The rows of tI − J are (t, −1) and (1, t),
+  giving t·t − (−1)·1 = t² + 1 in either field.
+source:
+  path: library/sources/L.p175-178.turn.json
+  part: characteristic.proof
+references:
+- arche.turn.check
+proves: lin.turn.characteristic
+requires:
+- atom: lin.turn.clock
+  capability: read
+  reason: Use the clockwise column rule J(x, y) = (y, −x).
+- atom: lin.turn.det
+  capability: apply
+  reason: Form tI − A before taking the two-by-two determinant.
+steps:
+- id: clockDet
+  output: Evaluate both products of the two-by-two determinant.
+lean:
+  path: lean/Arche/Lessons/Linear/QuarterTurn.lean
+  declaration: Arche.QuarterTurn.clockDet
+  scope: Compute the determinant directly over any field.

@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="reader.css">
 <style>
 main { overflow-wrap: anywhere }
+.meta span { white-space: nowrap }
 nav a, p a { display: inline }
 nav { line-height: 2 }
 .formula { text-align: center; color: var(--green) }
@@ -38,7 +39,8 @@ can tell exactly what arrived?</p>
 <div class="guided">
 <p>Assume ordinary field arithmetic. A field extension keeps the smaller
 field’s zero, one and arithmetic. Use elements of the larger field as vectors.
-A scalar from the smaller field acts by multiplication. A finite <em>basis</em> is a
+A scalar from the smaller field acts by multiplication.
+A finite <em>basis</em> is a
 list that passes two tests. Can weighted sums make every vector
 (spanning)? Can only all-zero weights make zero (independence)?
 Be careful which field supplies the weights.</p>
@@ -82,7 +84,7 @@ live in? Which independence test is legal first?</p>
 <p>Replace each letter in place. Keep its two numbers together so
 we can undo the replacement a row at a time.</p>
 <table>
-<caption>Two F-weights for each K-letter</caption>
+<caption>Two F-weights per row</caption>
 <thead><tr><th scope="col">Vector</th><th scope="col">For 1</th><th scope="col">For u</th></tr></thead>
 <tbody>
 <tr><th scope="row">1</th><td>1</td><td>1</td></tr>
@@ -138,7 +140,7 @@ counts apart for the next question.</p>
 <h2 id="job2">A relay station</h2>
 <p>A different receiver uses a field F with two elements. Take two
 fields E and K in a common extension of F. The receiver works in E of
-degree 8 over F. An engineer wants to use K of degree 3 over F as
+degree 8 over F, meaning eight positions in a basis over F. An engineer wants to use K of degree 3 over F as
 an intermediate field, so F ⊆ K ⊆ E. “There’s plenty of room.”</p>
 <p>Find a necessary test for such a relay in any finite-dimensional
 extension E of any field F. Use it here. How many different messages
@@ -188,13 +190,14 @@ would you test first? Close the other tab to come back.</p>
 </section>
 <section id="return" aria-labelledby="job3">
 <h2 id="job3">The right length</h2>
+<details><summary>Open the proposal · reveals the relay test</summary><div>
 <p>A new proposal. Take K = ℚ(i) and E = ℚ(√2), both inside ℂ.
 Here ℚ(z) is the smallest subfield containing the rationals and z.
 We use i² = −1 and the positive real square root of 2.</p>
-<p>The engineer claims that for any two fields of finite degree over
-the same base in one ambient field, a row length dividing the total
-length guarantees that the proposed relay K lies in E. Find both
-degrees and decide whether to accept the proposal.</p>
+<p>The engineer offers a new test for any two fields of finite degree
+over one base F in a common field. “If the degree [K : F] divides
+the degree [E : F], K must lie in E.” Take F = ℚ, find
+both degrees and decide whether to accept the proposal.</p>
 <p class="note">For this question use complex arithmetic and the
 irrationality of √2. You may take the two degree facts in the second
 hint as given.</p>
@@ -234,6 +237,7 @@ is a different question.</p>
 <a href="#proposal">Resume my proposal</a> ·
 <a href="#message">Back to the message</a>
 </div></details>
+</div></details>
 </section>
 <details class="evidence"><summary>Sources and evidence · contains answers</summary><div>
 <p>Roman IV, 1.11, printed page 19. Here both bases are finite.
@@ -261,7 +265,7 @@ All records are drafts. Links open separately.</p>
 <nav class="note" aria-label="Return to my attempt">
 <a href="#writing">Back to my weights</a> ·
 <a href="#station">Back to my relay</a> ·
-<a href="#proposal">Back to my verdict</a>
+<a href="#return">Back to the proposal</a>
 </nav>
 </main>
 </body>

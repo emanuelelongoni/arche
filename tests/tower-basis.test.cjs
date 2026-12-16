@@ -24,6 +24,12 @@ const find = (page, term) => page.evaluate(t => window.find(t), term)
 test('recover the six coefficients, keeping both proofs hidden until requested', async t => {
   const page = await open(t)
   assert.match(await read(page), /F ⊆ K ⊆ E.*\(1, u\).*\(1, v, w\).*1 − u.*independence.*spanning.*elements/is)
+  const draft = page.getByText('Draft', { exact: true })
+  assert.equal(await draft.evaluate(tag => {
+    const range = document.createRange()
+    range.selectNodeContents(tag)
+    return range.getClientRects().length
+  }), 1, 'draft status fits on one line')
   const work = note(page, /message/i)
   await work.fill('Can two entries cancel?')
   for (const prompt of [/^Message hint 1/, /^Message hint 2/]) {
@@ -44,6 +50,7 @@ for (const scripted of [true, false]) {
     const page = await open(t, '#relay', scripted)
     await page.getByRole('radio', { name: /know bases/i }).check()
     assert.doesNotMatch(await read(page), /ordinary field arithmetic/)
+    assert.doesNotMatch(await read(page), /divides|[∣∤]/)
     const work = note(page, /relay/i)
     await work.fill('Eight sounds small enough.')
     await reveal(page, /^Relay hint 1/)
@@ -66,6 +73,8 @@ for (const scripted of [true, false]) {
 for (const scripted of [true, false]) {
   test('compare the proposed intermediate fields and return to weights, scripts ' + scripted, async t => {
     const page = await open(t, '#return', scripted)
+    assert.doesNotMatch(await read(page), /divides|[∣∤]/)
+    await reveal(page, /^Open the proposal/)
     const work = note(page, /proposal/i)
     await work.fill('The two numbers agree. Is the field fixed?')
     assert.match(await read(page), /ℚ\(i\).*ℚ\(√2\).*ℂ/s)
@@ -140,6 +149,7 @@ test('enter with known bases and compare fields without opening a hint or the fi
   await page.setViewportSize({ width: 1120, height: 760 })
   await page.getByRole('radio', { name: /know bases/i }).check()
   await follow(page, /try complex numbers/i)
+  await reveal(page, /^Open the proposal/)
   await reveal(page, /^Compare the fields/)
   assert.match(await read(page), /minimal polynomial.*quadratic|simple extension theorem.*ℚ.*2 ∣ 2/s)
   assert.doesNotMatch(await read(page), /\(1, 1, 1, −1, 0, 1\)/)

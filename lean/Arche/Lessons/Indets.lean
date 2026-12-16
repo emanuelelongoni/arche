@@ -141,10 +141,13 @@ def constraint : MvPolynomial (Fin 3) k := X 0 ^ 2 - X 1 * X 0 + X 2
 def quadratic : Polynomial (D k) :=
   Polynomial.X ^ 2 - Polynomial.C (total k) * Polynomial.X + Polynomial.C (product k)
 
-theorem rootIdentities : (x k)^2 - s k * x k + p k = 0 ∧
-    (y k)^2 - s k * y k + p k = 0 := by
-  unfold p s
-  constructor <;> ring
+theorem eliminateY : x k * (s k - x k) = p k := by
+  have recover : s k - x k = y k := by simp [s]
+  exact congrArg (x k * ·) recover
+
+theorem firstRoot : (x k)^2 - s k * x k + p k = 0 := by
+  rw [← eliminateY k]
+  ring
 
 theorem constraintTest : constraint k ≠ 0 ∧
     aeval ![x k, s k, p k] (constraint k) = 0 := by
@@ -152,7 +155,13 @@ theorem constraintTest : constraint k ≠ 0 ∧
   · intro h
     have test := congrArg (aeval ![(0 : k), 0, 1]) h
     simp [constraint] at test
-  · simpa [constraint] using (rootIdentities k).1
+  · simpa [constraint] using firstRoot k
+
+theorem rootIdentities : (x k)^2 - s k * x k + p k = 0 ∧
+    (y k)^2 - s k * y k + p k = 0 := by
+  refine ⟨firstRoot k, ?_⟩
+  unfold p s
+  ring
 
 theorem quadraticTest : quadratic k ≠ 0 ∧
     Polynomial.aeval (x k) (quadratic k) = 0 ∧

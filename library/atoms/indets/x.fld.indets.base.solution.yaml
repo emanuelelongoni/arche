@@ -3,9 +3,10 @@ kind: solution
 cluster: indets
 status: draft
 body: Use T − x on x and V − U − x on (y, s). The second polynomial is nonzero by testing (0, 1
-  + x). Its coefficient x is unavailable over k since elements of k are algebraic over k and x was
-  transcendental. The pair (y, s) was independent there. Apply the two-slot criterion to (x, y)
-  and (x, s) for transcendence of y and s over K. The singleton y generates E over K and is a basis.
+  + x). The constant term is −x. This test uses x as a constant unavailable over k, since every
+  element of k is algebraic over k and x is transcendental over k. The pair (y, s) was independent
+  there. Apply the two-slot criterion to (x, y) and (x, s) for transcendence of y and s over K.
+  The singleton y generates E over K and is a basis.
 source:
   path: library/sources/F.p180-183.indets.json
   part: base.solution
@@ -47,7 +48,7 @@ requires:
   reason: Use independence of y and s via the substitution retaining y.
 - atom: fld.indets.basis
   capability: apply
-  reason: Use generation by x, y and transcendence of each of the three entries over k.
+  reason: Use that x is transcendental over k to exclude x from the original field of coefficients.
 - atom: fld.indets.fixed
   capability: apply
   reason: Account for x using its new linear equation.

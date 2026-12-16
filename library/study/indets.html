@@ -141,7 +141,8 @@ That is precisely what changed in the offer.</p>
 <p><b>Use the offer.</b> The polynomial T − x belongs to K[T],
 has leading coefficient 1 and vanishes at x. So x is now algebraic.
 The polynomial V − U − x vanishes at (y, s). It is nonzero
-since (0, 1 + x) gives 1. Over k that last coefficient was forbidden.
+since (0, 1 + x) gives 1. The constant term is −x.
+Over k we could not use x as a constant.
 The indeterminate x was transcendental there, whereas every element
 a of k satisfies T − a = 0 over k.</p>
 <p><b>Check the survivors.</b> Over k, (x, y) is independent
@@ -193,14 +194,15 @@ Check your proposed polynomial one coefficient at a time.</p></details>
 <details class="answer"><summary>Compare the two roots</summary>
 <p>Leave the unknown in a variable slot. Use the other slots for
 the clues, then freeze those slots.</p>
-<p><b>Eliminate.</b> At x, replacing the other entry by s − x
-gives x(s − x) = p. Hence x² − sx + p = 0.
+<p><b>Eliminate.</b> Replace y by s − x in xy = p.
+This gives x(s − x) = p. Move all the terms to one side
+to get x² − sx + p = 0.
 The polynomial U² − VU + W vanishes at (x, s, p) and gives 1
 at (0, 0, 1). That settles the three-slot question.</p>
 <p><b>Freeze.</b> Now write T² − sT + p in k(s, p)[T].
 The coefficient of T² is 1. This matters because substituting
 for two slots could in principle lose the polynomial we needed.
-At x we already have zero. At y we have
+At x we can reuse the identity from eliminating y. At y, expand directly to get
 y² − (x + y)y + xy = 0 as well. Both entries are algebraic
 over the field of the clues. No extraction of roots was needed.</p>
 <p><b>Look back.</b> <a href="#pairs">Cover one expression again</a>.

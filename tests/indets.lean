@@ -29,6 +29,8 @@ example : difference k = (X 2 - X 0 - X 1 : MvPolynomial (Fin 3) k) := rfl
 example : difference k ≠ 0 ∧ aeval ![x k, y k, s k] (difference k) = 0 := relation k
 example : shift k = (X 1 - X 0 - C (c k) : MvPolynomial (Fin 2) (K k)) := rfl
 example : shift k ≠ 0 ∧ aeval ![y k, s k] (shift k) = 0 := newEquation k
+example : x k * (s k - x k) = p k := eliminateY k
+example : (x k)^2 - s k * x k + p k = 0 := firstRoot k
 example : constraint k = (X 0 ^ 2 - X 1 * X 0 + X 2 : MvPolynomial (Fin 3) k) := rfl
 example : constraint k ≠ 0 ∧ aeval ![x k, s k, p k] (constraint k) = 0 := constraintTest k
 example : quadratic k ≠ 0 ∧ Polynomial.aeval (x k) (quadratic k) = 0 ∧
@@ -72,7 +74,9 @@ run_cmd do
       (``remaining, [``oneLeft, ``original, ``keepFirst]),
       (``tower, [``fractions, ``adjoin_simple_adjoin_simple]),
       (``changeBase, [``paid, ``remaining, ``newEquation, ``tower, ``basisOfGeneration]),
-      (``constraintTest, [``rootIdentities]),
+      (``firstRoot, [``eliminateY]),
+      (``constraintTest, [``firstRoot]),
+      (``rootIdentities, [``firstRoot]),
       (``quadraticTest, [``rootIdentities]),
       (``sumProduct, [``constraintTest, ``quadraticTest])] do
     let .thmInfo info ← getConstInfo decl | throwError "expected a theorem"

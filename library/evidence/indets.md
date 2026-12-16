@@ -115,7 +115,7 @@ the case k = 𝔽₂.
 | Use x as a coefficient | `paid` gives T − x in K[T]. `newEquation` tests `shift` at (0,1+x) and at (y,s). `contrast` excludes x from the image of k by its original transcendence and retains the old pair test. |
 | Check the survivors | `oneLeft` implements the quoted criterion with `AlgebraicIndependent.transcendental_adjoin` then `IntermediateField.transcendental_adjoin_iff`. `remaining` applies it to (x,y) and (x,s). |
 | Generate again | `tower` uses `adjoin_simple_adjoin_simple` and `fractions`. `changeBase` assembles all tests and applies `basisOfGeneration` to the singleton. |
-| Eliminate and freeze | `rootIdentities` checks both expansions. `constraintTest` verifies the three-slot relation and its nonzero evaluation. `quadraticTest` checks the quadratic coefficient and both roots over D. `sumProduct` uses the very same polynomial for both witnesses. |
+| Eliminate and freeze | `eliminateY` substitutes s − x into the product. `firstRoot` rearranges x(s − x) = p. `constraintTest` applies that identity to the three slots and tests nonvanishing at (0,0,1). `rootIdentities` reuses `firstRoot` and expands directly at y. `quadraticTest` checks the quadratic coefficient and both roots over D. `sumProduct` uses the very same polynomial for both witnesses. |
 
 ## Continuing assignment
 

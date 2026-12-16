@@ -2,8 +2,9 @@ id: fld.indets.clue.proof
 kind: proof
 cluster: indets
 status: draft
-body: Eliminate y from the data. Use p = x(s − x) to get x² − sx + p = 0. The polynomial U² − VU
-  + W therefore vanishes on the triple, but gives 1 at (0, 0, 1).
+body: Eliminate y from the product. Since y = s − x, we have x(s − x) = p. Rearrange this identity
+  to obtain x² − sx + p = 0. The polynomial U² − VU + W gives 1 at (0, 0, 1) and vanishes on
+  (x, s, p) by that identity.
 source:
   path: library/sources/F.p180-183.indets.json
   part: clue.proof
@@ -24,19 +25,23 @@ requires:
 proves: fld.indets.clue
 steps:
 - id: eliminate
-  output: Expand x² − (x + y)x + xy and cancel.
+  output: Replace y by s − x in the product to obtain x(s − x) = p.
   after: []
+- id: rearrange
+  output: Move all terms to one side to get x² − sx + p = 0.
+  after:
+  - eliminate
 - id: test
   output: Use (0, 0, 1) to see a nonzero polynomial.
   after:
-  - eliminate
+  - rearrange
 - id: substitute
-  output: Read the cancellation in the three slots.
+  output: Read the rearranged identity in the three slots.
   after:
   - test
 lean:
   path: lean/Arche/Lessons/Indets.lean
   declaration: Arche.Indets.constraintTest
-  scope: Nonzero formal constraint with the required evaluation in all characteristics.
+  scope: Nonzero relation evaluated via x(s − x) = p in every characteristic.
 references:
 - arche.indets.product.answer

@@ -99,3 +99,20 @@ def test_public_imports_are_scoped_and_do_not_approve_the_assignment():
     for name in ("pairs", "base", "product"):
         assert mapped[name]["solutions"] == [f"x.fld.indets.{name}.solution"]
     assert report["release"]["completed"] == 0
+
+
+def test_each_use_of_the_basis_selects_its_own_conclusion():
+    def reason(name):
+        return next(edge["reason"] for edge in atom(name)["requires"]
+                    if edge["atom"] == "fld.indets.basis")
+
+    tower = reason("fld.indets.tower.proof")
+    pair = reason("x.fld.indets.pairs.solution")
+    base = reason("x.fld.indets.base.solution")
+    # The counterexample does need both generation and all three singleton tests.
+    full = reason("fld.indets.separate.witness")
+    assert len({tower, pair, base, full}) == 4
+    assert "x" in base and "coefficients" in base
+    assert "x" in tower and "y" in tower and "E" in tower
+    assert "basis" in pair
+    assert "−x" in atom("x.fld.indets.base.solution")["body"]

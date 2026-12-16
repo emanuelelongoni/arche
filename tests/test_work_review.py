@@ -396,3 +396,31 @@ def test_fresh_live_writer_has_priority_over_an_old_displaced_repair_slot(tmp_pa
     for actor in ("Ada", "Cal", "Eve", "Fay", "Ed", "Vic"):
         assert replay(path, "--role", "reviewer", "--actor", actor)["next"] == []
     assert replay(path, "--role", "reviewer", "--actor", "Rae")["next"] == [key]
+
+
+def test_review_follows_shared_ids_across_a_split_and_a_displaced_submission(tmp_path):
+    path = tmp_path / "events"
+    events = rehearsal(path, "pair-check")
+    key = events["pair"]["key"]
+    other = events["degree"]["key"]
+    writer = claim("copy", "Jo", "writer", 8, "sim-draft", other)
+    duplicate = dict(events["pair-head"], id="copy-head", key=other, actor="Jo",
+                     claim="copy", at=9)
+    record(path, writer, duplicate)
+    assert replay(path)["displaced"]["copy"] == [writer, duplicate]
+    for actor in (" Jo ", "Pat"):
+        assert replay(path, "--role", "reviewer", "--actor", actor)["next"] == []
+        refuse(path, dict(events["read"], actor=actor), "independent")
+    # Bo wrote a different proof on the other key.
+    record(path, dict(events["read"], actor="Bo"))
+    assert replay(path)["assigned"] == {"Bo": [key]}
+
+
+def test_briefing_on_another_key_invalidates_an_assigned_review(tmp_path):
+    path = tmp_path / "events"
+    copy = claim("copy", "Jan", "writer", 2, key=OTHER)
+    submit = dict(SUBMIT, id="copy-head", key=OTHER, claim="copy", actor="Jan", at=3)
+    record(path, AUTHOR, SUBMIT, copy, submit, BUILD, CHECK, READ,
+           claim("second-build", "Cy", "verifier", 6, key=OTHER))
+    assert replay(path)["work"][FIELD]["review_conflict"] == "read"
+    refuse(path, dict(REVIEW, at=7), "independent")

@@ -720,6 +720,16 @@ to test what survives on a grid. Each question includes its own inputs.
 Keep the tab open. Reloading clears unsaved work. The
 [proof guide](../evidence/singular.md) contains answers.
 
+## Which sequences can stay? · M037
+
+Try [Roman III 1.8](sequence-rings.html#book) with real or complex entries.
+Keep one answer for all three collections. In the second hint take a detour
+through rational tracks and close the new tab to resume.
+Start directly at [the two pairs](sequence-rings.html#pairs) to test whether
+the first answer depended on having every position available.
+Both questions work offline. Notes last until reload. The
+[proof guide](../evidence/sequence-rings.md) contains answers.
+
 ## Where does a polynomial vanish? · M080
 
 Try [two dots](vanishing.html#dots) before opening the

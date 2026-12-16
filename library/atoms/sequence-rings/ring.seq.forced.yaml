@@ -1,0 +1,24 @@
+id: ring.seq.forced
+kind: statement
+cluster: sequence-rings
+status: draft
+body: For F = ℝ or ℂ, let S ⊆ Seq(F) contain every pulse pᵢ. If e ∈ Seq(F) satisfies ex = x for
+  all x in S, then e = 𝟙.
+source:
+  path: library/sources/R.x1.8.json
+  part: forced
+references:
+- arche.seq.listen
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.ambient
+  capability: read
+  reason: Read the coordinate formulae and the constant sequences.
+- atom: ring.seq.pulse
+  capability: read
+  reason: Identify the recording with just one nonzero entry.
+- atom: ring.one-sided-identity
+  capability: read
+  reason: Read the left equation on S without presuming membership of e.

@@ -1,0 +1,21 @@
+id: ring.seq.pair-hint1
+kind: explanation
+cluster: sequence-rings
+status: draft
+body: For each design add two settings and scale one. Does the first entry still dictate the right
+  second entry? Try a product next.
+source:
+  path: library/sources/R.x1.8.json
+  part: pair-hint1
+references:
+- arche.seq.pairs
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.lines
+  capability: read
+  reason: Read the coordinate formulae and the allowed pairs in A and B.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read the zero, addition and scalar tests for a subspace.

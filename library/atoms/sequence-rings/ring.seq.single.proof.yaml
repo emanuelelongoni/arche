@@ -1,0 +1,50 @@
+id: ring.seq.single.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+body: The pulse at i has support {i}. From i + 1 on every entry vanishes. The bound 1 works at every index.
+  At i the product reads eᵢ · 1 and elsewhere it reads eₙ · 0.
+source:
+  path: library/sources/R.x1.8.json
+  part: single.proof
+references:
+- arche.seq.listen
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.ambient
+  capability: read
+  reason: Read the coordinate formulae and the constant sequences.
+- atom: ring.seq.pulse
+  capability: read
+  reason: Identify the recording with just one nonzero entry.
+- atom: ring.seq.sparse
+  capability: read
+  reason: Test the membership condition for Seq₀(F).
+- atom: ring.seq.fades
+  capability: read
+  reason: Test the membership condition for c₀(F).
+- atom: ring.seq.limited
+  capability: read
+  reason: Test the membership condition for ℓ∞(F).
+- atom: ring.seq.finite-input
+  capability: apply
+  reason: The support {i} is finite.
+- atom: ring.seq.sizes
+  capability: apply
+  reason: Use |0| = 0 on the tail and |1| = 1 for the common bound.
+proves: ring.seq.single
+steps:
+- id: support
+  output: Only i belongs to the support.
+- id: tail
+  output: Every tolerance works from i + 1.
+- id: bound
+  output: All moduli are at most 1.
+- id: read
+  output: At i the product reads eᵢ, elsewhere zero.
+lean:
+  path: lean/Arche/Lessons/Rings/SequenceRings.lean
+  declaration: Arche.SequenceRings.single
+  scope: Exact support, zero tail, bound, product entries and three memberships.

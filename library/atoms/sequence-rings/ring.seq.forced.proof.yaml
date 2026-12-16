@@ -1,0 +1,34 @@
+id: ring.seq.forced.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+body: To read e at i use the available pᵢ. The equation epᵢ = pᵢ at i says eᵢ · 1 = 1. Thus eᵢ =
+  1 for every i, which determines e.
+source:
+  path: library/sources/R.x1.8.json
+  part: forced.proof
+references:
+- arche.seq.listen
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.ambient
+  capability: read
+  reason: Read the coordinate formulae and the constant sequences.
+- atom: ring.seq.pulse
+  capability: read
+  reason: Identify the recording with just one nonzero entry.
+- atom: ring.one-sided-identity
+  capability: read
+  reason: Only the left equation is used, evaluated on every available pulse.
+proves: ring.seq.forced
+steps:
+- id: law
+  output: Apply the left law to pᵢ and read it at i.
+- id: entries
+  output: Equality in every entry gives the constant sequence.
+lean:
+  path: lean/Arche/Lessons/Rings/SequenceRings.lean
+  declaration: Arche.SequenceRings.forced
+  scope: No closure or membership assumption on e. Every pulse is required in S.

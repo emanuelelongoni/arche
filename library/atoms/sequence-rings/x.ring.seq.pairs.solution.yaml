@@ -1,0 +1,48 @@
+id: x.ring.seq.pairs.solution
+kind: solution
+cluster: sequence-rings
+status: draft
+body: Both designs are subspaces. In B the square of (1, −1) leaves B, excluding all three subring
+  tests. A admits products and has its own identity (1, 0) while excluding (1, 1), so it passes
+  just the two tests that do not require a shared identity. Its missing (0, 1) explains why one
+  cannot repeat the all-position test there.
+source:
+  path: library/sources/R.x1.8.json
+  part: pairs.solution
+references:
+- arche.seq.pairs-back
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.lines
+  capability: read
+  reason: Read the coordinate formulae and the allowed pairs in A and B.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read the zero, addition and scalar tests for a subspace.
+- atom: ring.seq.conventions
+  capability: read
+  reason: Separate closure from the two possible identity demands.
+- atom: ring.seq.linear.proof
+  capability: apply
+  reason: Check zero, addition, scaling and negatives on both lines.
+- atom: ring.seq.product.witness
+  capability: apply
+  reason: Rule out product closure in B.
+- atom: ring.seq.axis.proof
+  capability: apply
+  reason: Check the internal identity and the missing second position.
+- atom: ring.seq.shared.witness
+  capability: apply
+  reason: Compare the two identity rules on A.
+solves: x.ring.seq.pairs
+relations:
+- target: ring.seq.forced.proof
+  relation: contrasts-with
+  reason: All positions are available in the three sequence collections. The second position cannot
+    be probed within A.
+lean:
+  path: lean/Arche/Lessons/Rings/SequenceRings.lean
+  declaration: Arche.SequenceRings.pairs
+  scope: The vector, closure and identity verdicts. The unavailable second test is explicit in own.

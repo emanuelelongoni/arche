@@ -1,0 +1,19 @@
+id: ring.seq.conventions
+kind: definition
+cluster: sequence-rings
+status: draft
+body: For a subset S of a unital ring, retain zero and closure under sums, negatives and products
+  throughout. Compare requiring 1 of the ambient ring, requiring some e in S with ex = x = xe for
+  every x in S, and imposing no identity condition. The last test permits a unit.
+source:
+  path: library/sources/R.p025-028.subring.json
+  part: conventions
+references:
+- arche.seq.readings
+requires:
+- atom: ring.seq.roman
+  capability: read
+  reason: Make the ambient identity condition explicit before varying it.
+- atom: ring.one-sided-identity
+  capability: read
+  reason: Apply both identity laws only to elements of S.

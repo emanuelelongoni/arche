@@ -1,0 +1,21 @@
+id: ring.seq.limited
+kind: definition
+cluster: sequence-rings
+status: draft
+body: For F = ℝ or ℂ, x in Seq(F) belongs to ℓ∞(F) when it is bounded, meaning that some real M
+  ≥ 0 satisfies |xₙ| ≤ M at every position.
+source:
+  path: library/sources/R.x1.8.json
+  part: limited
+references:
+- R.x1.8c
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.ambient
+  capability: read
+  reason: Read the coordinate formulae and the constant sequences.
+- atom: ring.seq.sizes
+  capability: read
+  reason: Read modulus bounds and positive tolerances over either field.

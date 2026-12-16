@@ -1,0 +1,25 @@
+id: ring.seq.lines
+kind: object
+cluster: sequence-rings
+status: draft
+body: Take F = ℝ or ℂ. In F × F add and multiply coordinate by coordinate, with ambient identity
+  (1, 1). Scale both entries by the same scalar. Let A consist of all (t, 0) and B of all (t, −t),
+  t ∈ F.
+source:
+  path: library/sources/R.x1.8.json
+  part: lines
+references:
+- arche.seq.pairs
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Use both identities in the ambient product ring.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read the zero, addition and scalar tests for a subspace.
+annotations:
+  entry:
+  - Use the pointwise product ring and vector space laws.

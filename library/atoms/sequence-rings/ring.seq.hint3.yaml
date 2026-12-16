@@ -1,0 +1,27 @@
+id: ring.seq.hint3
+kind: explanation
+cluster: sequence-rings
+status: draft
+body: To scale a null sequence by a, try the tolerance ε/(|a| + 1). For products wait until one
+  modulus is below ε and the other below 1.
+source:
+  path: library/sources/R.x1.8.json
+  part: hint3
+references:
+- arche.seq.help
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.ambient
+  capability: read
+  reason: Read the coordinate formulae and the constant sequences.
+- atom: ring.seq.fades
+  capability: read
+  reason: Test the membership condition for c₀(F).
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read the zero, addition and scalar tests for a subspace.
+- atom: ring.seq.sizes
+  capability: apply
+  reason: Read ε/(|a| + 1) and use multiplicativity to test the two tail estimates.

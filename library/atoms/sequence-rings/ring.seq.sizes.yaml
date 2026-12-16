@@ -1,0 +1,19 @@
+id: ring.seq.sizes
+kind: explanation
+cluster: sequence-rings
+status: draft
+body: Use real absolute value or complex modulus. We assume nonnegativity, |0| = 0, |1| = 1, |a
+  + b| ≤ |a| + |b| and |ab| = |a| |b|. Use ordinary inequalities for nonnegative reals and the maximum
+  of two natural numbers.
+source:
+  path: library/sources/R.x1.8.json
+  part: sizes
+references:
+- arche.seq.entry
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+annotations:
+  entry:
+  - Assume the stated modulus facts, order and arithmetic of real bounds.

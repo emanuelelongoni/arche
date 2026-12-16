@@ -1,0 +1,30 @@
+id: ring.seq.single
+kind: statement
+cluster: sequence-rings
+status: draft
+body: For F = ℝ or ℂ and any i ∈ ℕ the pulse pᵢ belongs to all three collections. For any e in Seq(F),
+  epᵢ has entry eᵢ at i and 0 elsewhere.
+source:
+  path: library/sources/R.x1.8.json
+  part: single
+references:
+- arche.seq.listen
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.ambient
+  capability: read
+  reason: Read the coordinate formulae and the constant sequences.
+- atom: ring.seq.pulse
+  capability: read
+  reason: Identify the recording with just one nonzero entry.
+- atom: ring.seq.sparse
+  capability: read
+  reason: Test the membership condition for Seq₀(F).
+- atom: ring.seq.fades
+  capability: read
+  reason: Test the membership condition for c₀(F).
+- atom: ring.seq.limited
+  capability: read
+  reason: Test the membership condition for ℓ∞(F).

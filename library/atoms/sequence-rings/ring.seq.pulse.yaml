@@ -1,0 +1,22 @@
+id: ring.seq.pulse
+kind: object
+cluster: sequence-rings
+status: draft
+body: For F = ℝ or ℂ and i ∈ ℕ the pulse pᵢ in Seq(F) has entry 1 at i and 0 elsewhere.
+source:
+  path: library/sources/R.x1.8.json
+  part: pulse
+references:
+- arche.seq.listen
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.ambient
+  capability: read
+  reason: Read the coordinate formulae and the constant sequences.
+relations:
+- target: lin.coords.pulse
+  relation: same-idea-as
+  reason: The rational tracks use the same pattern for a finite sum. Here the field and the operation
+    change.

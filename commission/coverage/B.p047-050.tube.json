@@ -1,0 +1,32 @@
+{
+  "guide": "library/evidence/tube.md",
+  "imports": {
+    "top.tube.assemble.proof": {
+      "revision": "57f3736d1bdb4e46d836b562059e121d362ce806",
+      "test": "tests/tube.lean",
+      "result": "passed",
+      "declaration": "Arche.Tube.assemble",
+      "sha256": "ef4b25c57afbaf18ada8ff56a4f750179699ca66a7706e4291f61cfd0e06b3b9",
+      "evidence": "library/evidence/tube.md",
+      "scope": "For a given filter and given individual existence claims. Classical.axiomOfChoice supplies the tuple. finiteTests checks each finite restriction then enlarges. No ultrafilter extension or compactness theorem."
+    },
+    "top.tube.fip.proof": {
+      "revision": "57f3736d1bdb4e46d836b562059e121d362ce806",
+      "test": "tests/tube.lean",
+      "result": "passed",
+      "declaration": "Arche.Tube.intersectionCriterion",
+      "sha256": "5f7ce979ca15887e9743b9bd0b0a4ac635aa8c820937d23d83aa15e601b7ac4c",
+      "evidence": "library/evidence/tube.md",
+      "scope": "Relative to any subset K. Families indexed in the universe of X. finiteFailures is the reverse direction, emptyTest checks the empty conventions. The bridge to Mathlib IsCompact quotes the finite subcover characterisation."
+    },
+    "top.tube.widen.proof": {
+      "revision": "57f3736d1bdb4e46d836b562059e121d362ce806",
+      "test": "tests/tube.lean",
+      "result": "passed",
+      "declaration": "Arche.Tube.widen",
+      "sha256": "1dff511db638acae896659093808eb4b0175f518c0066c5a0f5429d99351f24f",
+      "evidence": "library/evidence/tube.md",
+      "scope": "Arbitrary spaces and compact K, including empty. Row and listRows keep every candidate. joinRows checks the same label. noPairs checks the empty operations."
+    }
+  }
+}

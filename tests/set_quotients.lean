@@ -82,6 +82,9 @@ example : Initial (piles (same printed)) ∧ Initial destinations := bothInitial
 open Lean in
 run_cmd do
   for (decl, steps) in [
+      (``twoRoutes, [``byElements, ``byArrows, ``agree]),
+      (``ticketWitness, [``bothInitial, ``failedTriangle]),
+      (``ticketSolution, [``failedTriangle, ``repair]),
       (``finalObjects, [``returnPoint, ``onePoint]),
       (``ticketData, [``classTest, ``classOnto]),
       (``bothInitial, [``pilesInitial, ``ticketData, ``forced, ``formula]),
@@ -93,3 +96,14 @@ run_cmd do
     for ax in ← collectAxioms decl do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{decl} depends on {ax}"
+
+-- The solution and witness must contain all demands, not just their last equations.
+example : ∃ u v, Comparison f u ∧ Comparison f v ∧ u = v := twoRoutes f
+
+example : Initial (piles (same printed)) ∧ Initial destinations ∧
+    Bijective wrong ∧ wrong (pile a) = south ∧ wrong (pile c) = north ∧
+    printed a = north ∧ wrong ∘ pile ≠ printed := ticketWitness
+
+example : Bijective wrong ∧ wrong ∘ pile ≠ printed ∧ Bijective correct ∧
+    correct ∘ pile = printed ∧ ∀ t, t ∘ pile = printed → t = correct :=
+  ticketSolution

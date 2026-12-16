@@ -112,7 +112,8 @@ test('follow each proof to its draft and the public edition without revealing th
   for (const [label, expected] of [
     ['Class law', /pilesInitial/], ['Image law', /valuesInitial/],
     ['Arrows', /byArrows/], ['Elements', /byElements/],
-    ['Failed triangle', /failedTriangle/], ['Exercise solution', /finalObjects/],
+    ['Failed triangle', /ticketWitness/], ['Exercise solution', /finalObjects/],
+    ['Combined solution', /twoRoutes/], ['Repair', /ticketSolution/],
     ['Exercise map', /A\.xI\.5\.5/], ['Lean source', /theorem initialIso/],
     ['Proof guide', /A\.p061-063/], ['Import checks', /import Arche/]
   ]) {

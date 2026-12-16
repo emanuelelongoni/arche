@@ -319,4 +319,20 @@ theorem repair : Bijective correct ∧ correct ∘ pile = printed ∧
     · exact (congrFun ht a).trans ha.symm
     · exact (congrFun ht c).trans hc.symm
 
+/-- Both constructions and the pointwise comparison of their outputs. -/
+theorem twoRoutes : ∃ u v, Comparison f u ∧ Comparison f v ∧ u = v := by
+  obtain ⟨u, hu, _⟩ := byElements f
+  obtain ⟨v, hv, _⟩ := byArrows f
+  exact ⟨u, v, hu, hv, agree f hu hv⟩
+
+/-- Include the two initiality hypotheses of the proposed rule. -/
+theorem ticketWitness : Initial (piles (same printed)) ∧ Initial destinations ∧
+    Bijective wrong ∧ wrong (pile a) = south ∧ wrong (pile c) = north ∧
+    printed a = north ∧ wrong ∘ pile ≠ printed :=
+  ⟨bothInitial.1, bothInitial.2, failedTriangle⟩
+
+theorem ticketSolution : Bijective wrong ∧ wrong ∘ pile ≠ printed ∧ Bijective correct ∧
+    correct ∘ pile = printed ∧ ∀ t, t ∘ pile = printed → t = correct :=
+  ⟨failedTriangle.1, failedTriangle.2.2.2.2, repair⟩
+
 end Arche.SetQuotients

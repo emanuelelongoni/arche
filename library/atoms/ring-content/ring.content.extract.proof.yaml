@@ -1,0 +1,36 @@
+id: ring.content.extract.proof
+kind: proof
+cluster: ring-content
+status: draft
+body: Take out 3, then test the two remaining coefficients together. A common divisor of 2 and 3
+  divides 3 − 2 = 1. Hence 2X + 3 is primitive. Scaling all its coefficients by 3 gives content
+  3.
+source:
+  path: library/sources/R.p155-158.gauss.json
+  part: extract.proof
+references:
+- arche.content.line.answer
+requires:
+- atom: ring.content.gcd
+  capability: apply
+  reason: Test common divisors by subtraction and scale their positive gcd.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Check the product one coefficient at a time.
+proves: ring.content.extract
+lean:
+  path: lean/Arche/Lessons/Rings/Content.lean
+  declaration: Arche.RingContent.extractThree
+  scope: Check the factorisation, primitivity by the coefficient difference, content by scaling
+    and failure of primitivity for 6X + 9.
+steps:
+- id: split
+  output: Take out 3.
+- id: difference
+  output: The remaining common divisors divide 1.
+  after:
+  - split
+- id: scale
+  output: Multiplying by 3 gives content 3.
+  after:
+  - difference

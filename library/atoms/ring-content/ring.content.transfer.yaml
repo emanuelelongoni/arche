@@ -1,0 +1,28 @@
+id: ring.content.transfer
+kind: statement
+cluster: ring-content
+status: draft
+body: A nonconstant primitive integer polynomial is irreducible over ℤ if and only if its image
+  is irreducible over ℚ.
+source:
+  path: library/sources/R.p155-158.gauss.json
+  part: transfer
+references:
+- R.p155-158.transfer
+requires:
+- atom: ring.content.gcd
+  capability: read
+  reason: Check primitive content before applying the comparison.
+- atom: ring.content.criteria
+  capability: read
+  reason: Use ordinary irreducibility in each ambient ring.
+- atom: ring.content.maps
+  capability: read
+  reason: Keep the variable fixed.
+- atom: ring.forced.rationals
+  capability: read
+  reason: Change coefficients along the inclusion into the fraction field.
+annotations:
+  quoted:
+  - Theorem 6.13, second equivalence. Use Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast
+    only on the line of content 1.

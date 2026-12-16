@@ -70,6 +70,12 @@ Open the worked solution to read one of the actions as a functor. The [evidence 
 maps the proof steps and the changed law to the pinned Lean declarations and finite replay.
 The controls require JavaScript. The complete task, hints, worked traces and source links work without it.
 
+[Can a line still be factored?](content.html#line) follows one polynomial
+through a change of coefficients. You can also start with
+[the product problem](content.html#product) and open the proof by reduction.
+The page works offline with or without scripts. Keep the tab open for
+your notes. The [proof guide](../evidence/content.md) includes answers.
+
 [How much is a half worth?](forced-maps.html) puts fractions on a clock
 with three marks. Try [a ring quotient](forced-maps.html#classes) or
 [an extension to fractions](forced-maps.html#fractions), then change the

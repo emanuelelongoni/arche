@@ -1,0 +1,14 @@
+id: ring.content.gauss
+kind: statement
+cluster: ring-content
+status: draft
+body: The product of two primitive integer polynomials is primitive.
+source:
+  path: library/sources/R.p155-158.gauss.json
+  part: gauss
+references:
+- R.p155-158.gauss
+requires:
+- atom: ring.content.gcd
+  capability: read
+  reason: Apply the common divisor test to the two factors and to their product.

@@ -1,0 +1,22 @@
+id: ring.content.prime-divisor
+kind: explanation
+cluster: ring-content
+status: draft
+body: Use the integer prime divisor theorem. For d in ℤ with absolute value different from 1, some
+  positive prime divides d, including when d = 0. Reduction modulo p vanishes precisely on multiples
+  of p.
+source:
+  path: library/sources/R.p155-158.gauss.json
+  part: prime-divisor
+references:
+- arche.content.integer
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Recognise nonunits in ℤ by excluding the integers of absolute value 1.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Use the reduction map on integer coefficients.
+annotations:
+  quoted:
+  - Nat.exists_prime_and_dvd applied to the absolute value, Int.natCast_dvd and ZMod.intCast_zmod_eq_zero_iff_dvd.

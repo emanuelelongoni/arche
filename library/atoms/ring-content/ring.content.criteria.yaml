@@ -1,0 +1,21 @@
+id: ring.content.criteria
+kind: definition
+cluster: ring-content
+status: draft
+body: In an integral domain a unit has a multiplicative inverse and a divides b if b = ac for some
+  c. A nonzero nonunit is irreducible when every factorisation has a unit factor. It is prime when
+  dividing any product forces it to divide at least one factor.
+source:
+  path: library/sources/R.p089-092.criteria.json
+  part: criteria
+references:
+- R.p089-092.criteria
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Use the commutative domain and its identity for the inverse and factor tests.
+relations:
+- relation: contrasts-with
+  target: ring.spec.prime
+  reason: Here the test concerns one element under divisibility, whereas the spectrum tests membership
+    in a proper ideal.

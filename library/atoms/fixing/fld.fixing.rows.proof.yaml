@@ -1,0 +1,38 @@
+id: fld.fixing.rows.proof
+kind: proof
+cluster: fixing
+status: draft
+body: One generator suffices for each field. Label 1 fixes everything. For each of the other three
+  labels keep exactly the positive signs. The three nonzero numbers are different from their negatives
+  in characteristic zero.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: rows.proof
+references:
+- arche.fixing.diamond.answer
+proves: fld.fixing.rows
+steps:
+- id: generator
+  output: Reduce to one element per column.
+  after: []
+- id: labels
+  output: Check all four labels against each generator.
+  after:
+  - generator
+requires:
+- atom: fld.fixing.generator
+  capability: apply
+  reason: Pass from one generator to its whole field.
+- atom: fld.fixing.signs
+  capability: apply
+  reason: Read the columns.
+- atom: fld.fixing.squares
+  capability: apply
+  reason: Use nonzero squares to exclude equality under sign change.
+- atom: fld.fixing.cyclotomic
+  capability: apply
+  reason: Use the multiplicative labelling by the four units and the actual images of ζ.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.rows
+  scope: Three pointwise membership equivalences for every exponent label.

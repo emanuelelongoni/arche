@@ -1,0 +1,34 @@
+id: fld.fixing.fields.proof
+kind: proof
+cluster: fixing
+status: draft
+body: Match H(K) to one of the five listed fixers. Apply Fix and use finite Galois recovery on both
+  sides to identify K.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: fields.proof
+references:
+- arche.fixing.diamond.answer
+proves: fld.fixing.fields
+steps:
+- id: fixer
+  output: Match the subgroup.
+  after: []
+- id: inverse
+  output: Take its unique field partner.
+  after:
+  - fixer
+requires:
+- atom: fld.fixing.groups
+  capability: apply
+  reason: Exhaust the possibilities for H(K).
+- atom: fld.fixing.cyclotomic
+  capability: apply
+  reason: Use the multiplicative labelling by the four units and the actual images of ζ.
+- atom: fld.fixing.recovery
+  capability: apply
+  reason: Recover the field by applying Fix to its pointwise fixer.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.allFields
+  scope: Every actual intermediate field, by injectivity from the left inverse.

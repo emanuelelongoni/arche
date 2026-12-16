@@ -1,0 +1,38 @@
+id: fld.fixing.squares.proof
+kind: proof
+cluster: fixing
+status: draft
+body: The fourth power of ζ squares to one but is not one by its order. It is −1. Hence i² = −1,
+  ζ⁶ = −ζ², and expanding (ζ − ζ³)² gives 2. Multiply to get s².
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: squares.proof
+references:
+- arche.fixing.diamond.answer
+proves: fld.fixing.squares
+steps:
+- id: halfway
+  output: ζ⁴ = −1.
+  after: []
+- id: expand
+  output: r² = 2 and i² = −1.
+  after:
+  - halfway
+- id: product
+  output: s² = −2.
+  after:
+  - expand
+requires:
+- atom: fld.fixing.context
+  capability: read
+  reason: Use the specified elements r, i and s inside the eighth cyclotomic field.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Eight does not divide four.
+- atom: ring.witt.field
+  capability: apply
+  reason: Split the difference of squares and cancel the two opposite terms.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.squares
+  scope: All three squares after the order calculation halfway.

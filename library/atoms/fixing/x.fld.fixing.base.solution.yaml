@@ -1,0 +1,33 @@
+id: x.fld.fixing.base.solution
+kind: solution
+cluster: fixing
+status: draft
+body: Read the i column. The allowed maps have labels 1 and 5. Their common fixed field is ℚ(i)
+  by recovery in E/ℚ. If τ fixes ri then τ(r)i = ri and cancellation gives τ(r) = r.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: base.solution
+references:
+- arche.fixing.base.answer
+solves: x.fld.fixing.base
+requires:
+- atom: fld.fixing.rows
+  capability: apply
+  reason: Read the fixing subgroups by their exponent labels.
+- atom: fld.fixing.recovery
+  capability: apply
+  reason: Recover the field by applying Fix to its pointwise fixer.
+- atom: fld.fixing.generator
+  capability: apply
+  reason: Pass between fixing i and its field.
+- atom: fld.fixing.squares
+  capability: apply
+  reason: Use the nonzero square of i.
+- atom: ring.witt.field
+  capability: apply
+  reason: Cancel the nonzero i.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.changeBase
+  scope: Allowed maps as a subgroup of Aut(E/ℚ), its common fixed field and the implication for
+    every allowed map.

@@ -1,0 +1,34 @@
+id: fld.fixing.index.proof
+kind: proof
+cluster: fixing
+status: draft
+body: Locate the representative. With one coset jI = I for each j in J, so j belongs to I. Conversely
+  I = J puts every representative in I, hence the coset set has one element.
+source:
+  path: library/sources/F.x5.3.json
+  part: index.proof
+references:
+- arche.fixing.one
+proves: fld.fixing.index
+steps:
+- id: unique
+  output: Each coset equals the identity coset.
+  after: []
+- id: representative
+  output: Each representative belongs to I.
+  after:
+  - unique
+- id: reverse
+  output: If all representatives are in I the coset set is a singleton.
+  after: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: Count left cosets of the lower subgroup, without a group structure on them.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Use jI = I iff j ∈ I in both directions.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.indexOne
+  scope: Any group J and any subgroup. The index is 1 exactly when I is top.

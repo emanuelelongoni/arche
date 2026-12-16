@@ -1,0 +1,28 @@
+id: fld.fixing.recovery
+kind: explanation
+cluster: fixing
+status: draft
+body: Quote the finite Galois theorem. For finite Galois E/k, Fix(H(K)) = K and H(Fix(J)) = J simultaneously
+  for all intermediate fields K and all subgroups J.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: recovery
+references:
+- arche.fixing.order.answer
+requires:
+- atom: order.transport.field-input
+  capability: apply
+  reason: Invoke the finite Galois correspondence, with its onto condition and both inverse laws.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Read the degree using a basis over the smaller field.
+- atom: fld.choices.normal
+  capability: read
+  reason: Read the normality hypothesis.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Read separability as distinct roots for minimal polynomials.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.recover
+  scope: Both inverse identities from the existing order-transport field input.

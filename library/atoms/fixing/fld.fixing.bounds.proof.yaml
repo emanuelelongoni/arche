@@ -1,0 +1,50 @@
+id: fld.fixing.bounds.proof
+kind: proof
+cluster: fixing
+status: draft
+body: Use the reversing bijection to carry intersection to the generated subgroup and compositum
+  to subgroup intersection. Two distinct extra labels force the generated group to be all of G.
+  Only 1 belongs to both pairs. Recover the fields at the endpoints.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: bounds.proof
+references:
+- arche.fixing.diamond.answer
+proves: fld.fixing.bounds
+steps:
+- id: exchange
+  output: Use both subgroup identities.
+  after: []
+- id: generate
+  output: The two pairs generate G.
+  after:
+  - exchange
+- id: common
+  output: Their intersection is trivial.
+  after:
+  - exchange
+- id: return
+  output: Read back to ℚ and E.
+  after:
+  - generate
+  - common
+requires:
+- atom: x.order.transport.fields.solution
+  capability: apply
+  reason: Transport both binary bounds using the finite Galois result.
+- atom: fld.fixing.rows
+  capability: apply
+  reason: Read the fixing subgroups by their exponent labels.
+- atom: fld.fixing.groups
+  capability: apply
+  reason: Two different extra labels exclude every proper subgroup.
+- atom: fld.fixing.ends
+  capability: apply
+  reason: Read the two extreme fixed fields.
+- atom: fld.fixing.recovery
+  capability: apply
+  reason: Recover the field by applying Fix to its pointwise fixer.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.twoBranches
+  scope: Both equalities for all ordered pairs of rows with distinct nonidentity labels.

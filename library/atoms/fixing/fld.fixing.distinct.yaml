@@ -1,0 +1,23 @@
+id: fld.fixing.distinct
+kind: explanation
+cluster: fixing
+status: draft
+body: Two different extra labels make their two pairs incomparable. Inclusion in either direction
+  would preserve the extra label. Reversal then excludes containment in either direction for the
+  two fields.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: distinct
+references:
+- arche.fixing.diamond.answer
+requires:
+- atom: fld.fixing.rows
+  capability: apply
+  reason: Read the fixing subgroups by their exponent labels.
+- atom: fld.fixing.reverse
+  capability: apply
+  reason: A field inclusion would reverse to a group inclusion.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.distinctBranches
+  scope: Non-containment of groups and fields for any ordered pair of distinct nonidentity labels.

@@ -1,0 +1,22 @@
+id: fld.fixing.context
+kind: object
+cluster: fixing
+status: draft
+body: Take the eighth cyclotomic field E over ℚ and a primitive eighth root ζ. Set r = ζ − ζ³, i
+  = ζ² and s = ri. Write ℚ(x) for the least intermediate field containing x.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: context
+references:
+- arche.fixing.diamond
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: A primitive eighth root has least positive exponent eight.
+- atom: fld.tower.extension
+  capability: read
+  reason: Read inclusions literally in a common ambient field.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.ambient
+  scope: The chosen ζ generates E as an intermediate field.

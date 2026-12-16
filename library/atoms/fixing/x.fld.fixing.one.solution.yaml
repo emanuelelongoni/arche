@@ -1,0 +1,23 @@
+id: x.fld.fixing.one.solution
+kind: solution
+cluster: fixing
+status: draft
+body: Apply the single-vector test to K in L, then the one-coset test to I in J. The arguments work
+  independently.
+source:
+  path: library/sources/F.x5.3.json
+  part: one.solution
+references:
+- arche.fixing.one
+solves: x.fld.fixing.one
+requires:
+- atom: fld.fixing.degree.proof
+  capability: apply
+  reason: Supply both field implications.
+- atom: fld.fixing.index.proof
+  capability: apply
+  reason: Supply both group implications.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.bothTests
+  scope: Both equivalences with independent fields and groups.

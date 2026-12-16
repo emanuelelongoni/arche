@@ -21,7 +21,6 @@ example : D (10 : ZMod 15) = {atThree} ∧ D (6 : ZMod 15) = {atFive} ∧
     IsClopen (D (10 : ZMod 15)) ∧ IsClopen (D (6 : ZMod 15)) :=
   readers
 
-
 example : Function.Surjective thin ∧
     (∀ x, thin x = 0 ↔ x = 0 ∨ x = 6) ∧ (∀ x y, thin x = 0 → thin y = 0 → x * y = 0) ∧
     thin 3 = 3 ∧ (3 : ZMod 6) * 3 = 3 ∧ (3 : ZMod 12) * (1-3) = 6 ∧
@@ -32,11 +31,9 @@ example : Function.Surjective thin ∧
     D (9 : ZMod 12) = D (3 : ZMod 12) :=
   repair
 
-
 example (U : Set (PrimeSpectrum R)) (h : IsClopen U) :
     ∃ e : R, e * e = e ∧ D e = U ∧ D (1-e) = Uᶜ :=
   realise U h
-
 
 example :
     coordinates '' (Arche.RingSplitting.part (10 : ZMod 15) : Set (ZMod 15)) = {z | z.2 = 0} ∧
@@ -58,6 +55,7 @@ run_cmd do
       (``bells, [``Ideal.IsPrime.mem_or_mem, ``apart, ``PrimeSpectrum.isOpen_basicOpen]),
       (``partition, [``Arche.RingSplitting.complement, ``bells]),
       (``selectors, [``Arche.RingSplitting.complement]),
+      (``forward, [``digits, ``map_add, ``map_mul, ``map_natCast, ``ZMod.natCast_zmod_val]),
       (``back, [``sheets, ``Arche.RingSplitting.rejoin]),
       (``coordinates, [``back, ``forward, ``RingHom.prod]),
       (``axes, [``ten, ``six]),
@@ -86,7 +84,6 @@ run_cmd do
     for ax in ← collectAxioms decl do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{decl} depends on {ax}"
-
 
 -- The proposed reverse argument has one sound step.
 example (a : R) (opp : D (1-a) = (D a)ᶜ) (P : PrimeSpectrum R) :

@@ -54,7 +54,7 @@ for (const scripts of [true, false]) {
     await reveal(p, /^Residue hint 2/)
     assert.doesNotMatch(await exercise.innerText(), /10u \+ 6v/)
     await reveal(p, /^Compare the two readings/)
-    assert.match(await exercise.innerText(), /10u \+ 6v.*10r.*6r.*kernel.*inverse.*D\(10\).*D\(6\)/is)
+    assert.match(await exercise.innerText(), /10u \+ 6v.*1·u \+ 0·v = u.*0·u \+ 1·v = v.*10r.*6r.*kernel.*inverse.*D\(10\).*D\(6\)/is)
     await fits(p)
     await follow(p, /return to the residue/i)
     assert.equal(await note.inputValue(), 'The ten belongs to which kernel?')

@@ -40,7 +40,6 @@ theorem partition (e : R) (he : e * e = e) :
   have pair := RingSplitting.complement he
   exact bells e (1-e) pair.sum fun P => pair.ef.symm ▸ P.asIdeal.zero_mem
 
-
 def mod3 : ZMod 15 →+* ZMod 3 := ZMod.castHom (by decide : 3 ∣ 15) _
 def mod5 : ZMod 15 →+* ZMod 5 := ZMod.castHom (by decide : 5 ∣ 15) _
 
@@ -61,8 +60,18 @@ theorem back (x : ZMod 15) : glue (mod3 x, mod5 x) = x := by
   rw [(sheets x).1, (sheets x).2]
   exact RingSplitting.rejoin selectors x
 
-theorem forward : ∀ z : ZMod 3 × ZMod 5, (mod3 (glue z), mod5 (glue z)) = z := by
-  decide +kernel
+theorem digits : mod3 10 = 1 ∧ mod3 6 = 0 ∧ mod5 10 = 0 ∧ mod5 6 = 1 := by decide
+
+theorem forward (z : ZMod 3 × ZMod 5) : (mod3 (glue z), mod5 (glue z)) = z := by
+  obtain ⟨a,b,c,d⟩ := digits
+  rcases z with ⟨u,v⟩
+  apply Prod.ext
+  · change mod3 (10 * u.val + 6 * v.val) = u
+    rw [map_add, map_mul, map_mul, a, b, one_mul, zero_mul, add_zero,
+      map_natCast, ZMod.natCast_zmod_val]
+  · change mod5 (10 * u.val + 6 * v.val) = v
+    rw [map_add, map_mul, map_mul, c, d, zero_mul, one_mul, zero_add,
+      map_natCast, ZMod.natCast_zmod_val]
 
 def coordinates : ZMod 15 ≃+* ZMod 3 × ZMod 5 where
   toFun := mod3.prod mod5
@@ -72,8 +81,8 @@ def coordinates : ZMod 15 ≃+* ZMod 3 × ZMod 5 where
   map_mul' := map_mul (mod3.prod mod5)
   map_add' := map_add (mod3.prod mod5)
 
-theorem ten : coordinates 10 = (1,0) := by decide
-theorem six : coordinates 6 = (0,1) := by decide
+theorem ten : coordinates 10 = (1,0) := Prod.ext digits.1 digits.2.2.1
+theorem six : coordinates 6 = (0,1) := Prod.ext digits.2.1 digits.2.2.2
 
 theorem axes (x : ZMod 15) :
     coordinates (x * 10) = (mod3 x, 0) ∧ coordinates (x * 6) = (0, mod5 x) := by
@@ -182,7 +191,6 @@ theorem readers : D (10 : ZMod 15) = {atThree} ∧ D (6 : ZMod 15) = {atFive} �
     · have h' : P ∈ D (6 : ZMod 15) := by rw [pair.1]; exact h
       exact .inr (show P ∈ ({atFive} : Set _) from seeSix ▸ h')
 
-
 def thin : ZMod 12 →+* ZMod 6 := ZMod.castHom (by decide : 6 ∣ 12) _
 
 theorem thickening : Function.Surjective thin ∧
@@ -235,7 +243,6 @@ theorem repair : Function.Surjective thin ∧
   obtain ⟨image, good, err, ne, nil, bad, opp, cl, cl'⟩ := falseLift
   exact ⟨onto, ker, square, image, good, err, ne, nil, bad, opp, cl, cl', sq, by decide,
     by decide, sq ▸ sameSignal (3 : ZMod 12)⟩
-
 
 /-- Start with closed descriptors for both sides. A prime containing
 the sum would have to live on both sides. -/
@@ -297,7 +304,6 @@ theorem realise (U : Set (PrimeSpectrum R)) (h : IsClopen U) :
     · intro hp he
       exact apart P add he (P.asIdeal.mul_mem_left v (P.asIdeal.pow_mem_of_mem (right P hp) n pos))
   exact ⟨e, sq, side, (partition e sq).1.trans (congrArg (·ᶜ) side)⟩
-
 
 theorem common (a : R) (opp : D (1-a) = (D a)ᶜ) (P : PrimeSpectrum R) :
     a * (1-a) ∈ P.asIdeal := by

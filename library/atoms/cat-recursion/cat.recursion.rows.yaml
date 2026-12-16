@@ -1,0 +1,21 @@
+id: cat.recursion.rows
+kind: statement
+cluster: cat-recursion
+status: draft
+body: For arbitrary sets A and C and functions g ∶ A → C and h ∶ C → C there is exactly one
+  u ∶ A × ℕ → C with u(a, 0) = g(a) and u(a, s(n)) = h(u(a, n)) for every a and n.
+source:
+  path: library/sources/S.p246-249.rules.json
+  part: rows
+references:
+- arche.recursion.ticket.answer
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Read g and the fixed update h.
+- atom: cat.pullback.pair
+  capability: read
+  reason: Read the order of the two arguments.
+- atom: cat.recursion.naturals
+  capability: read
+  reason: Interpret zero and the second input’s successor.

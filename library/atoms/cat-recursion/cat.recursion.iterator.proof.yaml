@@ -1,0 +1,40 @@
+id: cat.recursion.iterator.proof
+kind: proof
+cluster: cat-recursion
+status: draft
+body: Construct the sequence by ordinary recursion from j and k. Any rival agrees at zero. Agreement
+  at n gives agreement at the next tick by applying k. Induction and equality on inputs give
+  uniqueness.
+source:
+  path: library/sources/S.p242-245.nno.json
+  part: iterator.proof
+references:
+- arche.recursion.iterator
+requires:
+- atom: cat.recursion.naturals
+  capability: apply
+  reason: Use recursion for existence and induction for agreement.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Conclude equality from agreement on every input.
+proves: cat.recursion.iterator
+steps:
+- id: build
+  output: Recursion supplies a function with both laws.
+- id: base
+  output: The initial states agree.
+  after:
+  - build
+- id: step
+  output: Apply k to the equality at n.
+  after:
+  - base
+- id: compare
+  output: Conclude equality everywhere.
+  after:
+  - step
+lean:
+  declaration: Arche.Recursion.iterator
+  path: lean/Arche/Lessons/Category/Recursion.lean
+  scope: Every target type and every start and step. Uses Nat.rec then induction and function
+    extensionality.

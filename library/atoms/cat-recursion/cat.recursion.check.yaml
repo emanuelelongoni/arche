@@ -1,0 +1,35 @@
+id: cat.recursion.check
+kind: problem
+cluster: cat-recursion
+status: draft
+body: In a category with terminal object 1 and binary products take z ∶ 1 → N and s ∶ N → N.
+  Assume add ∶ N × N → N with add ∘ ⟨id_N, z ∘ !⟩ = id_N and add ∘ (id_N × s) = s ∘ add. With
+  [k] the point z followed by k applications of s, prove add ∘ ⟨[m], [n]⟩ = [m + n] for all
+  ordinary m, n.
+source:
+  path: library/sources/S.p250-253.parameter.json
+  part: check
+references:
+- S.p250-253.numerals
+requires:
+- atom: cat.products.empty
+  capability: read
+  reason: Interpret ! as the unique arrow to 1.
+- atom: cat.products.binary
+  capability: read
+  reason: Form the pair of points.
+- atom: cat.recursion.naturals
+  capability: read
+  reason: Read the external sum.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the two composite equations.
+task:
+  hints:
+  - ask: Which input is advanced by the square?
+    requires:
+    - cat.products.binary
+  - ask: Induct on n, factoring the new pair through id × s.
+    requires:
+    - cat.recursion.naturals
+    - cat.products.binary

@@ -1,0 +1,38 @@
+id: cat.recursion.dial.witness
+kind: witness
+cluster: cat-recursion
+status: draft
+body: Follow the three edges from Ivy to Oak to Ash to Ivy. For the spare, off at Ivy forces
+  off at Oak and Ash. The last edge agrees, so this is the only labelling. With the working
+  lamp, off at Ivy forces on, then off, then on at Ivy. A function cannot have both values there.
+  This two-state target defeats existence.
+source:
+  path: library/sources/S.p242-245.nno.json
+  part: dial.witness
+references:
+- arche.recursion.paint.answer
+requires:
+- atom: cat.recursion.stops
+  capability: apply
+  reason: Apply the two step rules to each edge.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compare all three entries for uniqueness and demand one value at Ivy.
+object: cat.recursion.stops
+refutes: cat.recursion.dial
+steps:
+- id: spare
+  output: The constant off assignment works and is forced.
+- id: flip
+  output: The last edge forces on at Ivy.
+  after:
+  - spare
+- id: fail
+  output: The required map to this target does not exist.
+  after:
+  - flip
+lean:
+  declaration: Arche.Recursion.dial
+  path: lean/Arche/Lessons/Category/Recursion.lean
+  scope: Checks all edges, existence and uniqueness for the spare, nonexistence for the flip
+    and failure of the universal property in Set.

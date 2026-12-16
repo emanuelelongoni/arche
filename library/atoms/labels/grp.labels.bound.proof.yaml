@@ -1,0 +1,64 @@
+id: grp.labels.bound.proof
+kind: proof
+cluster: labels
+status: draft
+body: Use the endpoints of the subgroup lattice. The order n is 1, 2 or 3. Every positive divisor
+  is 1 or n. The singleton identity is the only subgroup of size one since every subgroup contains
+  zero. The whole group is the only subgroup of size n by finiteness. Both exist and coincide if
+  n = 1. Lagrange forces each subgroup to have one of these sizes. An automorphism fixes zero and
+  maps G into G.
+source:
+  path: library/study/labels.html
+  first: 139
+  last: 151
+references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Use additive notation with identity zero and additive inverses.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Count all elements of the ambient group or of a subgroup, including zero.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Use the same addition on a subgroup and its ambient group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Check a sum before and after the map. Composites act rightmost first.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: An automorphism must be both additive and bijective on the entire group.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Test membership of f(x) in the original subgroup for every automorphism and every member
+    x.
+- atom: grp.foundations.subgroup-identity
+  capability: apply
+  reason: Every subgroup must contain the ambient identity.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Part 1 says an additive map carries zero to zero.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Use part 2 only. The order of any subgroup divides the finite group order.
+proves: grp.labels.bound
+steps:
+- id: divisors
+  output: All positive divisors are endpoints.
+- id: realise
+  output: Both endpoints occur uniquely, including the coinciding endpoints at n = 1.
+  after:
+  - divisors
+- id: exhaust
+  output: Every subgroup is one of these by Lagrange.
+  after:
+  - realise
+- id: preserve
+  output: Every automorphism maps each endpoint into itself.
+  after:
+  - exhaust
+lean:
+  declaration: Arche.Labels.belowFour
+  path: lean/Arche/Lessons/Labels.lean
+  scope: ends and the two existence-and-uniqueness cases precede the use of Lagrange. The forward
+    membership test proves each characteristic assertion.

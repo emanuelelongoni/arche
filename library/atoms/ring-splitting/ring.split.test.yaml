@@ -1,0 +1,18 @@
+id: ring.split.test
+kind: statement
+cluster: ring-splitting
+status: draft
+body: For orthogonal idempotents e,f summing to 1 the coordinates r ↦ (re,rf) preserve multiplication
+  precisely when e is central.
+source:
+  path: library/sources/R.x2.25.json
+  part: test
+references:
+- arche.split.test
+requires:
+- atom: ring.split.coordinates
+  capability: read
+  reason: Use these particular coordinates.
+- atom: ring.split.central
+  capability: read
+  reason: Read the universal test on e.

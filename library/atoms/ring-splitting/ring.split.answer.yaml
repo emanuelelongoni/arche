@@ -1,0 +1,31 @@
+id: ring.split.answer
+kind: explanation
+cluster: ring-splitting
+status: draft
+body: The supplied answer splits 1, kills ef and fe, squares both parts and reads re = r on the
+  first ideal. That last step uses rf in the intersection. Nonvanishing is left unjustified. The
+  reverse proves sum and intersection by right multiplication by e. This suffices for the additive
+  reading. Absorption on the right is a separate demand.
+source:
+  path: library/sources/R.x2.25.json
+  part: answer
+references:
+- R.x2.25.answer
+requires:
+- atom: ring.split.outward.proof
+  capability: read
+  reason: Locate the intersection argument and the zero test.
+- atom: ring.split.nonzero.witness
+  capability: read
+  reason: Test the extra adjective.
+- atom: ring.split.additive.proof
+  capability: read
+  reason: Identify the sum and intersection that the printed answer actually reaches.
+- atom: ring.split.two-sided.witness
+  capability: read
+  reason: Check the missing absorption.
+lean:
+  path: lean/Arche/Lessons/Rings/Splitting.lean
+  declaration: Arche.RingSplitting.splitOne
+  scope: Reconstructed outward route. additive covers the reverse calculation. zeroWitness and
+    matrixFailure diagnose the two stronger demands.

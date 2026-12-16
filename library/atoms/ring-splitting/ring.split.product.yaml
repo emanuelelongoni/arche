@@ -1,0 +1,19 @@
+id: ring.split.product
+kind: statement
+cluster: ring-splitting
+status: draft
+body: Let e be a central idempotent and f = 1 − e. Then e,f are central orthogonal idempotents
+  summing to 1. The two-sided ideals Re and Rf are rings with identities e and f. The ring isomorphism
+  R → Re × Rf given by r ↦ (re,rf) sends 1 to (e,f) and has inverse (x,y) ↦ x + y.
+source:
+  path: library/sources/R.x2.25.json
+  part: product
+references:
+- arche.split.product
+requires:
+- atom: ring.split.central
+  capability: read
+  reason: Distinguish the ambient commutation test from the internal identity tests.
+- atom: ring.split.notation
+  capability: read
+  reason: Read the pair and the left multiples.

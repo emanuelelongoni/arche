@@ -20,6 +20,9 @@ requires:
 - atom: grp.abelian.relation-matrix
   capability: read
   reason: Read relators as rows and reversible integral operations as changes on the two sides.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Send the squares of x and y to doubles and double the row again for r².
 - atom: grp.tally.allowed
   capability: apply
   reason: Take ℤ² for the abelian target to kill the commutator.

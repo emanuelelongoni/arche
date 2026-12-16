@@ -190,7 +190,8 @@
           with the identity after the corresponding projection, hence
           equals the identity by uniqueness. Both abelianisations are
           therefore isomorphic to C₂ × ℤ.</p>
-        <a href="#draft">Check my choice of coordinates</a>
+        <a href="#draft">Check my choice of coordinates</a> ·
+        <a href="#hours">Resume my clock work</a>
       </div>
     </details>
   </section>
@@ -200,14 +201,29 @@
     <a href="#lists">Recover the two lists</a>
     <p>A clock has six positions, numbered 0 to 5. Each button adds a
       fixed number of hours modulo six. Use the lists P and Q at the top.
-      Set x to advance one hour. Can y advance two? Three? For the two-hour
-      setting, try replacing the relation 2X + 2Y = 0 by X + Y = 0.
-      Does that keep all the settings?</p>
+      Set x to advance one hour. Can y advance two? Three?</p>
+    <p>Write X = (1, 0) and Y = (0, 1) for the two directions that count
+      presses of x and y. To test a relation on this clock, replace X and Y
+      by the corresponding hour advances. When y advances two hours,
+      try replacing 2X + 2Y = 0 by X + Y = 0. Does that keep all the settings?</p>
     <p>For x⁻¹y³ report both the universal counter reading and the
       change when y adds two hours. Then decide which message you would
       send to the clock maker and which to the maker of the original board.</p>
     <label for="hours">My clock settings, readings and advice</label>
     <textarea id="hours" rows="4" autocomplete="off"></textarea>
+    <details>
+      <summary>Recap · how to read the universal counter</summary>
+      <div>
+        <p>Count x and y separately, adding one for a press and subtracting one
+          for an undo. Call the counts i and j. The universal counter keeps
+          just the information needed by every additive board obeying the list.
+          Its reading is (i mod 2, j − i). Use 0 for even i and 1 for odd i.
+          Keep the second number as an integer, even on a six-hour clock.</p>
+        <p class="note">For the derivation, visit
+          <a href="#counts">the additive question</a> and open “Build the
+          universal counter”. There’s a link back to your clock work at the end.</p>
+      </div>
+    </details>
     <details>
       <summary>First hint · the clock</summary>
       <div><p>Write down the total for r. Which totals count as doing
@@ -221,18 +237,27 @@
     <details class="solution">
       <summary>Check the clock</summary>
       <div>
-        <p><b>Test a whole turn.</b> Use the additive test above. Twice the
-          sum gives 2(1 + 2) = 6 ≡ 0, so both lists work. For three hours
-          it gives 2(1 + 3) = 8 ≡ 2, so neither works.</p>
+        <p><b>Test a whole turn.</b> Let y add d hours. Then r = x²y²
+          adds 2(1 + d) hours. The commutator c = xyx⁻¹y⁻¹ adds
+          1 + d − 1 − d = 0. So if r gives a whole number of turns, both
+          r² and r²c do too. Each list works exactly when 2(1 + d) is
+          zero modulo six.</p>
+        <p>For two hours we get 2(1 + 2) = 6 ≡ 0, so both lists work.
+          For three hours we get 2(1 + 3) = 8 ≡ 2, so neither works.</p>
         <p><b>Halve it?</b> The first setting would fail the new test,
           since 1 + 2 = 3 ≠ 0 on this clock. Halving the row has thrown
           away a working board.</p>
-        <p><b>Read the message.</b> The counts are (−1, 3). The universal
-          counter gives (1, 4), using the parity of −1 and 3 − (−1).
-          The clock itself adds −1 + 3·2 = 5 hours. Signed counts suffice
-          on any additive board. Send the exact sequence for unrestricted
-          moves. The commutator and the empty programme have equal tallies,
-          yet only one moves piece 1 in our swap test.</p>
+        <p><b>Read the message.</b> In x⁻¹y³ the undo counts as −1,
+          giving signed counts (−1, 3). The universal counter keeps the
+          parity of the first count and the second count minus the first,
+          giving (1, 4) since −1 is odd and 3 − (−1) = 4.
+          The clock itself adds −1 + 3·2 = 5 hours.</p>
+        <p><b>Choose a message.</b> Signed counts suffice for the clock.
+          Addition lets us gather all the x moves and all the y moves.
+          For unrestricted moves, send the exact sequence. Try x = (1 2)
+          and y = (2 3), swapping the indicated positions on a board of three.
+          The word c and doing nothing both give counts (0, 0). Yet in c,
+          working from the right, piece 1 travels 1 → 1 → 2 → 3 → 3.</p>
         <a href="#prediction">Back to my prediction</a>
       </div>
     </details>

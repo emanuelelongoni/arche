@@ -27,9 +27,9 @@ requires:
 - atom: grp.tally.encode
   capability: apply
   reason: Choose a pair for any required output and evaluate the axes.
-- atom: grp.homs.homomorphism
+- atom: grp.homs.hom-preserves-structure
   capability: apply
-  reason: Transport products, inverses and powers along a group map.
+  reason: Evaluate e(xⁱyʲ)=i e(x)+j e(y) for arbitrary integer exponents.
 steps:
 - id: descend
   output: The composite induces q.

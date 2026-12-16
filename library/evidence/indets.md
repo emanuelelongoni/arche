@@ -210,3 +210,21 @@ enabled and disabled. They include direct entry to each exercise,
 keyboard visits to the four evidence links and the ring detour, and
 return to the three notes. The four focused Python suites passed
 67 checks. Full-suite integration and independent review remain open.
+
+### Writer recheck after review
+
+Review of `4bee07df` found that direct expansion at both roots skipped
+the elimination taught for x. At `f08117ce`, including integration
+`b2eba18a`, the public test requires the exact identity x(s − x) = p,
+the rearrangement, and use of that first root in both the constraint
+and the quadratic check. Direct expansion is retained for y. The base
+change now identifies −x as the constant term. The basis prerequisites
+distinguish generation in the tower, choice of a generating basis and
+exclusion of x as an old coefficient.
+
+The project, both TauCeti targets, the public import test and all
+19 local catalogue declarations passed. The four axiom reports were
+unchanged. All 13 import records were refreshed. Graph, anchor and
+catalogue checks passed, as did eight offline Chromium checks and
+seven focused Python checks. Independent re-reading of these repairs
+and full-suite integration remain open.

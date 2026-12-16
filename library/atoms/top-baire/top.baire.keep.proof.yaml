@@ -3,8 +3,8 @@ kind: proof
 cluster: top-baire
 status: draft
 body: Pass one promise at a time to the limit. For fixed n a whole tail lies in Bₙ and thus in
-  its closed closure. The limit belongs to that closure. The initial inclusion puts it in W and
-  G₀. Each successor inclusion puts it in the next G.
+  its closure, which is closed. The limit belongs to that closure. The initial inclusion puts
+  it in W and G₀. Each successor inclusion puts it in the next G.
 source:
   path: library/sources/B.x3.10.json
   part: keep.proof
@@ -17,7 +17,7 @@ requires:
 - atom: top.family.compact
   capability: apply
   reason: At close take a closed superset containing the ball.
-- atom: top.baire.closed
+- atom: top.baire.closed-limit
   capability: apply
   reason: At close retain a limit of a sequence eventually in this closed set.
 - atom: top.baire.sequences

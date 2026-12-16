@@ -1,0 +1,22 @@
+id: top.loops.chart
+kind: statement
+cluster: top-loops
+status: draft
+body: Use C = ℝ/4ℤ with its quotient topology and [r] for the position of r. The circle is path connected,
+  points are closed and the quotient map is continuous. Removing [a] gives the continuous chart taking
+  the unique representative in (a, a + 4), inverse to r ↦ [r] on that interval.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: chart
+references:
+- arche.loops.coordinate
+requires:
+- atom: top.loops.paths
+  capability: read
+  reason: Work with classes relative to both endpoints, transported along inclusions.
+- atom: top.limits.quoted-quotient
+  capability: read
+  reason: Use the topology on positions modulo the period.
+annotations:
+  quoted:
+  - Pinned AddCircle.openPartialHomeomorphCoe, continuous_mk’, pathConnectedSpace and Hausdorff instance.

@@ -1,0 +1,20 @@
+id: top.loops.slide
+kind: statement
+cluster: top-loops
+status: draft
+body: Let r from a space X to the circle have section s, both continuous, r(b) = 0 and s(0) = b. If
+  a continuous slide from sr to the identity fixes b, X is path connected and the induced maps on based
+  loop groups are inverse. A slide from the constant at b to the identity fixing b instead gives path
+  connectedness and trivial based group.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: slide
+references:
+- arche.loops.coordinate
+requires:
+- atom: top.loops.paths
+  capability: read
+  reason: Work with classes relative to both endpoints, transported along inclusions.
+- atom: top.loops.chart
+  capability: apply
+  reason: Lift a cut circle to an interval, then project back continuously.

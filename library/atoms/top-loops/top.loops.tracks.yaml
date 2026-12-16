@@ -1,0 +1,19 @@
+id: top.loops.tracks
+kind: object
+cluster: top-loops
+status: draft
+body: Take C = ℝ/4ℤ. In C × C use the subspace W of pairs (x,y) with x = 0 or y = 0. Take the station
+  b = (0,0). Let U exclude the position [2] in the second coordinate and V exclude [2] in the first.
+  Put D = U ∩ V.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: tracks
+references:
+- arche.loops.scores
+requires:
+- atom: top.loops.chart
+  capability: read
+  reason: Interpret positions modulo four.
+- atom: top.limits.quoted-subspace
+  capability: read
+  reason: Read W and its open pieces as subspaces.

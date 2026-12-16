@@ -1,0 +1,53 @@
+id: top.loops.connected.witness
+kind: witness
+cluster: top-loops
+status: draft
+body: The two cuts are open and cover since the omitted points are distinct. Their intervals are path
+  connected. In D the first chart omits zero but contains −1 and 1, so D is disconnected. Both local
+  groups are trivial. Their zero scores agree. Winding on C and the zero map extend this pair differently,
+  since winding reaches 1. Hence the inclusion square fails the group pushout test.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: connected.witness
+references:
+- B.p138-141.cuts
+- arche.loops.journey
+requires:
+- atom: top.loops.stops
+  capability: read
+  reason: Use the two specified cuts and the same basepoint p in every group.
+- atom: top.loops.chart
+  capability: apply
+  reason: Lift a cut circle to an interval, then project back continuously.
+- atom: top.loops.interval
+  capability: apply
+  reason: A continuous real coordinate on a connected overlap would attain zero between the two stations.
+- atom: top.loops.winding
+  capability: apply
+  reason: Convert the projected classes to increasing integer turns.
+- atom: top.loops.prediction
+  capability: apply
+  reason: Both restrictions are forced by trivial local groups.
+- atom: top.loops.span
+  capability: read
+  reason: Check equality of the two composites and uniqueness of a factor.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The winding restriction from each trivial group vanishes.
+refutes: top.loops.connected
+steps:
+- id: open
+  output: Two distinct omitted points give an open cover.
+- id: separate
+  output: The coordinate separates the stops by sign.
+  after:
+  - open
+- id: distinguish
+  output: Zero and winding both extend the same scores but disagree on a turn.
+  after:
+  - separate
+lean:
+  declaration: Arche.Loops.fails
+  path: lean/Arche/Lessons/Loops.lean
+  scope: Actual openness, coverage, both connected pieces, disconnected overlap and failure of unique
+    extension for an agreeing pair.

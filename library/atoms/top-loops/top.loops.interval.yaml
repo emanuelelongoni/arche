@@ -1,0 +1,19 @@
+id: top.loops.interval
+kind: statement
+cluster: top-loops
+status: draft
+body: Use continuity of real addition and multiplication, openness of strict inequalities, convexity
+  of intervals and the intermediate value theorem for continuous real functions on connected spaces.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: interval
+references:
+- arche.loops.coordinate
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read preimages of open real intervals.
+annotations:
+  quoted:
+  - Elementary real topology and order, including intermediate_value_univ and convex_Ioo in the pinned
+    Mathlib.

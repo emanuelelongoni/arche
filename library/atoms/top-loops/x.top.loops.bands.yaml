@@ -1,0 +1,35 @@
+id: x.top.loops.bands
+kind: problem
+cluster: top-loops
+status: draft
+body: Check the cylinder bands as an open cover for pointed van Kampen. Find both overlap maps and the
+  pushout with both legs. Does a positive turn earning 1 below and 0 above give one additive integer
+  score? Could those same maps be used on a free product?
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: bands
+references:
+- arche.loops.scores
+requires:
+- atom: top.loops.drum
+  capability: read
+  reason: Keep the same height bounds, orientation and station for all four spaces.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with classes relative to both endpoints, transported along inclusions.
+- atom: top.loops.span
+  capability: read
+  reason: Check equality of the two composites and uniqueness of a factor.
+- atom: top.loops.pointed
+  capability: read
+  reason: Locate the three connectedness checks.
+- atom: top.loops.winding
+  capability: read
+  reason: Read scores in turns.
+- atom: grp.free.free-product
+  capability: read
+  reason: Contrast the binary mapping property.
+task:
+  hints:
+  - Find a complete lap in the overlap using the height bounds.
+  - Use a common slide on heights and check what each inclusion does to the first coordinate.

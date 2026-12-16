@@ -1,0 +1,22 @@
+id: top.loops.winding
+kind: statement
+cluster: top-loops
+status: draft
+body: At any b on C = ℝ/4ℤ, winding identifies π₁(C,b) with additive ℤ. For any continuous real lift
+  of the loop, take the final value minus the initial value and divide by four.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: winding
+references:
+- B.p134-137.circle
+- arche.loops.coordinate
+requires:
+- atom: top.loops.paths
+  capability: read
+  reason: Work with classes relative to both endpoints, transported along inclusions.
+- atom: top.loops.chart
+  capability: read
+  reason: Use position modulo four as the circle coordinate.
+annotations:
+  quoted:
+  - Pinned AddCircle.windingNumberIso and windingNumber_eq_div. The period and direction fix the sign.

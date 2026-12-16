@@ -1,0 +1,47 @@
+id: x.top.loops.cuts.solution
+kind: solution
+cluster: top-loops
+status: draft
+body: The two cut intervals and the negative overlap component shrink to p. Thus the group pushout predicts
+  the trivial group. But the overlap is disconnected and zero and winding both extend the trivial pair.
+  The two half-turn arrows, composed in C, wind once. Their intermediate endpoint q is invisible to
+  loops based only at p.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: cuts.solution
+references:
+- arche.loops.journey
+requires:
+- atom: top.loops.stops
+  capability: read
+  reason: Use the two specified cuts and the same basepoint p in every group.
+- atom: top.loops.prediction
+  capability: apply
+  reason: Compute the chart contractions and the trivial pushout.
+- atom: top.loops.connected.witness
+  capability: apply
+  reason: Locate the missing path and the failed uniqueness.
+- atom: top.loops.turn
+  capability: apply
+  reason: Compose the two open journeys and count the turn.
+- atom: top.loops.groupoid
+  capability: read
+  reason: Recognise why the all-point statement permits the cover. The two actual paths are checked
+    independently.
+solves: x.top.loops.cuts
+steps:
+- id: predict
+  output: The group pushout is trivial.
+- id: fail
+  output: There are distinct extensions on the circle.
+  after:
+  - predict
+- id: repair
+  output: Allow the shared endpoint q and recover a whole turn.
+  after:
+  - fail
+lean:
+  declaration: Arche.Loops.journey
+  path: lean/Arche/Lessons/Loops.lean
+  scope: The explicit groupoid composite with winding one. Use prediction and fails for the distinct
+    claims concerning groups.

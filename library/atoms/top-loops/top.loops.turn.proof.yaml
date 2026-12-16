@@ -1,0 +1,48 @@
+id: top.loops.turn.proof
+kind: proof
+cluster: top-loops
+status: draft
+body: The first segment stays between −1 and 1 in the U chart, the second between 1 and 3 in the V chart.
+  The final position [3] is p. Running each in half the time gives the common lift −1 + 4t on both halves.
+  Its displacement divided by four is one.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: turn.proof
+references:
+- arche.loops.journey
+requires:
+- atom: top.loops.stops
+  capability: read
+  reason: Use the two specified cuts and the same basepoint p in every group.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with classes relative to both endpoints, transported along inclusions.
+- atom: top.loops.chart
+  capability: apply
+  reason: Lift a cut circle to an interval, then project back continuously.
+- atom: top.loops.interval
+  capability: apply
+  reason: Use continuity of the two affine parameterisations and their bounds.
+- atom: top.loops.winding
+  capability: apply
+  reason: Convert the projected classes to increasing integer turns.
+- atom: top.limits.quoted-subspace
+  capability: apply
+  reason: After checking membership, use continuity in the ambient space for the restricted slide.
+proves: top.loops.turn
+steps:
+- id: trips
+  output: The arrows lie in their assigned open sets with matching endpoints.
+- id: join
+  output: Both halves project from the same real line segment.
+  after:
+  - trips
+- id: read
+  output: The lift rises by four.
+  after:
+  - join
+lean:
+  declaration: Arche.Loops.journey
+  path: lean/Arche/Lessons/Loops.lean
+  scope: The actual paths firstTrip and secondTrip after inclusion, equality of their joined parameterisation
+    with the projected affine lift and its winding.

@@ -1,0 +1,18 @@
+id: top.loops.connected
+kind: refuted-claim
+cluster: top-loops
+status: draft
+body: For two path-connected open sets covering X, the induced square of groups at any point in their
+  intersection is a pushout without further assumptions.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: connected
+references:
+- B.p138-141.cuts
+requires:
+- atom: top.loops.paths
+  capability: read
+  reason: Work with classes relative to both endpoints, transported along inclusions.
+- atom: top.loops.span
+  capability: read
+  reason: Check equality of the two composites and uniqueness of a factor.

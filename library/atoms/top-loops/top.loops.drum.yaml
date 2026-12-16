@@ -1,0 +1,18 @@
+id: top.loops.drum
+kind: object
+cluster: top-loops
+status: draft
+body: In X = (ℝ/4ℤ) × ℝ use coordinates (x,r), station (0,0), U given by r < 1 and V by −1 < r. Write
+  D = U ∩ V.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: drum
+references:
+- arche.loops.scores
+requires:
+- atom: top.loops.chart
+  capability: read
+  reason: Read x as a position modulo four.
+- atom: top.limits.quoted-product
+  capability: read
+  reason: Interpret height and position as projections.

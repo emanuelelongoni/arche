@@ -99,6 +99,7 @@ import Arche.Lessons.Rings.Spectrum
 import Arche.Lessons.Rings.ForcedMaps
 import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
+import Arche.Lessons.Loops
 import Arche.Lessons.Family
 import Arche.Lessons.CountableBase
 import Arche.Lessons.Separation

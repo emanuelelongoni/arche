@@ -573,3 +573,9 @@ and rebuilds the two returns in this checkout. Without that revision, use
 `python3 tools/paired_reading.py` and open `build/study/paired-reading.html`
 for current catalogue extracts only. Try one side before opening help.
 The [reading record](../evidence/paired-reading.md) includes spoilers.
+
+[Can two counters disagree?](loops.html) asks which scores survive
+a change of tracks. Try the [two bands](loops.html#bands) or
+[two cuts](loops.html#cuts) directly. Keep the offline tab open for
+notes when you visit word choices. The [proof guide](../evidence/loops.md)
+contains answers and states the exact form of van Kampen used.

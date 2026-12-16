@@ -1,0 +1,31 @@
+id: x.fld.fixing.order.solution
+kind: solution
+cluster: fixing
+status: draft
+body: Reverse by shortening either checklist, then exchange the two quantifiers and compare each
+  input with its return. The constant maps on two chains defeat equality. For finite Galois extensions
+  the quoted field theorem supplies both equalities.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: order.solution
+references:
+- arche.fixing.order.answer
+solves: x.fld.fixing.order
+requires:
+- atom: fld.fixing.reverse.proof
+  capability: apply
+  reason: Shorten a checklist.
+- atom: fld.fixing.checklist.proof
+  capability: apply
+  reason: Use the comparison twice.
+- atom: fld.fixing.shortcut.witness
+  capability: apply
+  reason: Show what is missing from the order test.
+- atom: fld.fixing.recovery
+  capability: apply
+  reason: Recover the field by applying Fix to its pointwise fixer.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.checklist
+  scope: Positive comparison and inclusions. See reversal, wrongReturn and recover at the linked
+    steps.

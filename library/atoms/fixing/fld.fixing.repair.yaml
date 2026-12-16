@@ -1,0 +1,18 @@
+id: fld.fixing.repair
+kind: explanation
+cluster: fixing
+status: draft
+body: Use just the set of left cosets. Compare each jI with I by testing whether j belongs to I.
+source:
+  path: library/sources/F.x5.3.json
+  part: repair
+references:
+- arche.fixing.cosets
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Set the first representative to the identity.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.indexOne
+  scope: One-coset test for any subgroup, with no normality instance.

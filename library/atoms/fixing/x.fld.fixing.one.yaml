@@ -1,0 +1,18 @@
+id: x.fld.fixing.one
+kind: problem
+cluster: fixing
+status: draft
+body: 'Verify both equality tests in a Galois correspondence. For fields K ⊆ L prove [L : K] = 1
+  iff K = L. For groups I ≤ J prove (J : I) = 1 iff I = J.'
+source:
+  path: library/sources/F.x5.3.json
+  part: intact
+references:
+- F.x5.3
+requires:
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Read the degree using a basis over the smaller field.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Count left cosets of the lower subgroup, without a group structure on them.

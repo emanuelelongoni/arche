@@ -1,0 +1,17 @@
+id: fld.fixing.signs
+kind: statement
+cluster: fixing
+status: draft
+body: On (r,i,s), labels 3,5,7 have signs (−,−,+), (−,+,−), (+,−,−), respectively.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: signs
+references:
+- arche.fixing.diamond.answer
+requires:
+- atom: fld.fixing.context
+  capability: read
+  reason: Use the specified elements r, i and s inside the eighth cyclotomic field.
+- atom: fld.fixing.cyclotomic
+  capability: apply
+  reason: Use the multiplicative labelling by the four units and the actual images of ζ.

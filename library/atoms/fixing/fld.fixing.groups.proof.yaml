@@ -1,0 +1,43 @@
+id: fld.fixing.groups.proof
+kind: proof
+cluster: fixing
+status: draft
+body: Read membership at 3, 5, 7 since 1 is compulsory. Any two distinct extra labels force the
+  third by multiplying modulo eight. This leaves all, none or exactly one of the extra labels. Match
+  those cases to the two endpoints and three columns.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: groups.proof
+references:
+- arche.fixing.diamond.answer
+proves: fld.fixing.groups
+steps:
+- id: labels
+  output: Compare subgroup membership at the three extra labels.
+  after: []
+- id: closure
+  output: Two extra labels force the third.
+  after: []
+- id: cases
+  output: Read the five surviving possibilities.
+  after:
+  - labels
+  - closure
+requires:
+- atom: fld.fixing.cyclotomic
+  capability: apply
+  reason: Use the multiplicative labelling by the four units and the actual images of ζ.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Interpret pointwise fixers as subgroups under composition.
+- atom: fld.fixing.rows
+  capability: apply
+  reason: Read the fixing subgroups by their exponent labels.
+- atom: fld.fixing.baseFixers
+  capability: apply
+  reason: Use the two forward membership tests only.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.allGroups
+  scope: No subgroup omitted. Compare membership at each nonidentity label and check the three product
+    implications.

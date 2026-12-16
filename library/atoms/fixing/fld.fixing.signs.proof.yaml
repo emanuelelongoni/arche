@@ -1,0 +1,32 @@
+id: fld.fixing.signs.proof
+kind: proof
+cluster: fixing
+status: draft
+body: Track ζ and ζ³. Cubing exchanges them, the fifth power negates both, and the seventh exchanges
+  and negates. Use their difference for r, square the first entry for i and multiply the two signs
+  for s.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: signs.proof
+references:
+- arche.fixing.diamond.answer
+proves: fld.fixing.signs
+steps:
+- id: images
+  output: Evaluate both odd powers at each new root.
+  after: []
+- id: table
+  output: Subtract, square and multiply.
+  after:
+  - images
+requires:
+- atom: fld.fixing.cyclotomic
+  capability: apply
+  reason: Use the multiplicative labelling by the four units and the actual images of ζ.
+- atom: fld.fixing.squares.proof
+  capability: apply
+  reason: Use the halfway power to reduce exponents.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.signs
+  scope: All nine nonidentity images in the chosen field.

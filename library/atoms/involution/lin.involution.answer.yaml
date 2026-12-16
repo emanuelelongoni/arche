@@ -1,0 +1,27 @@
+id: lin.involution.answer
+kind: explanation
+cluster: involution
+status: draft
+body: The selected solution gives the square, claims injectivity, checks idempotence of (J +
+  I)/2 and says it maps to J. Injectivity needs justification already at cancellation of 2.
+  The subsequent division also needs 2 ≠ 0. See the corrected proof for both checks.
+source:
+  path: library/sources/L.x7.23.json
+  part: answer
+references:
+- L.x7.23.answer
+requires:
+- atom: lin.involution.forward.proof
+  capability: read
+  reason: Identify the unconditional opening square.
+- atom: lin.involution.inverse.proof
+  capability: read
+  reason: Compare cancellation and the denominator with their justified uses.
+- atom: lin.involution.injective.witness
+  capability: read
+  reason: Test the unrestricted injectivity assertion.
+lean:
+  path: lean/Arche/Lessons/Involution.lean
+  declaration: Arche.Involution.bijection
+  scope: Corrected route, under 2 ≠ 0. forwardSquare works without that assumption. collision
+    supplies the failure. No unconditional proof of the supplied conclusion.

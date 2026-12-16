@@ -1,0 +1,18 @@
+id: lin.involution.split
+kind: statement
+cluster: involution
+status: draft
+body: If 2 ≠ 0 and J² = I then every v has a unique decomposition v = u + w with Ju = u and
+  Jw = −w. The fixed part is (Jv + v)/2.
+source:
+  path: library/sources/L.x7.23.json
+  part: split
+references:
+- arche.involution.return-result
+requires:
+- atom: x.lin.swap.involution
+  capability: read
+  reason: Use J twice on the same vector.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Interpret the two pieces and the half-sum.

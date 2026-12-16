@@ -1,0 +1,40 @@
+id: x.lin.involution.return.solution
+kind: solution
+cluster: involution
+status: draft
+body: If 2 ≠ 0 the unique fixed piece is the half-sum, leaving a negated remainder. If 2 = 0
+  the identity on the scalar line already allows two pairs for 1. Keep the sum operator N =
+  J + I. Its square vanishes, and every such N recovers an involution I + N. Exact order two
+  corresponds to N ≠ 0.
+source:
+  path: library/sources/L.x7.23.json
+  part: return-solution
+references:
+- arche.involution.return-result
+requires:
+- atom: lin.involution.split
+  capability: apply
+  reason: Recover both parts when doubling is invertible.
+- atom: lin.involution.all-split.witness
+  capability: apply
+  reason: Refute uniqueness without that condition.
+- atom: lin.involution.shift
+  capability: apply
+  reason: Use both directions and the order test in characteristic two.
+solves: x.lin.involution.return
+lean:
+  path: lean/Arche/Lessons/Involution.lean
+  declaration: Arche.Involution.translation
+  scope: Use pieces for the decomposition, twoPiecesFail for its boundary and translation for
+    both replacement maps and the order test.
+steps:
+- id: recover
+  output: Force and check the fixed part.
+- id: test
+  output: Try 1 on a line.
+  after:
+  - recover
+- id: replace
+  output: Verify both translations instead.
+  after:
+  - test

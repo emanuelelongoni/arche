@@ -1,0 +1,23 @@
+id: lin.involution.order.proof
+kind: proof
+cluster: involution
+status: draft
+body: Exact order two asks for two to be the least positive exponent giving I. After testing
+  the square the only earlier positive exponent to exclude is one.
+source:
+  path: library/sources/L.x7.23.json
+  part: order-proof
+references:
+- arche.involution.solution
+requires:
+- atom: lin.maps.linear
+  capability: apply
+  reason: Read powers as repeated composition and the zeroth action as identity.
+proves: lin.involution.order
+lean:
+  path: lean/Arche/Lessons/Involution.lean
+  declaration: Arche.Involution.exactOrder
+  scope: orderOf_eq_prime_iff at 2 in the monoid of linear endomorphisms.
+steps:
+- id: test
+  output: Check powers two and one.

@@ -1,0 +1,48 @@
+id: lin.involution.inverse.proof
+kind: proof
+cluster: involution
+status: draft
+body: Recover Q by solving J + I = 2Q. The forward square works unconditionally. Expanding g(J)²
+  gives (J² + 2J + I)/4 = (2J + 2I)/4 = g(J). The returns are g(f(Q)) = (2Q − I + I)/2 = Q and
+  f(g(J)) = 2((J + I)/2) − I = J. Apply g to any equality of f-values for injectivity and take
+  g(J) for surjectivity.
+source:
+  path: library/sources/L.x7.23.json
+  part: inverse-proof
+references:
+- arche.involution.repair
+requires:
+- atom: lin.involution.forward
+  capability: apply
+  reason: The forward map lands among involutions.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Expand the square of the scaled operator.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Cancel 2 and multiply scalars using 2 ≠ 0.
+proves: lin.involution.inverse
+lean:
+  path: lean/Arche/Lessons/Involution.lean
+  declaration: Arche.Involution.bijection
+  scope: Explicit equivalence with both formulas and both compositions. inverseSquare gives
+    the scaled square and cancelForward the injectivity argument.
+steps:
+- id: forward
+  output: Use Q² = Q in the unrestricted square.
+- id: half
+  output: Square the proposed inverse and use J² = I.
+  after:
+  - forward
+- id: left
+  output: Undo f by g, cancelling 2.
+  after:
+  - half
+- id: right
+  output: Undo g by f using the other scalar product.
+  after:
+  - left
+- id: pair
+  output: Use the first return to cancel f and the second to hit every J.
+  after:
+  - right

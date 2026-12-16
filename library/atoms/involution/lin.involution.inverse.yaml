@@ -1,0 +1,18 @@
+id: lin.involution.inverse
+kind: statement
+cluster: involution
+status: draft
+body: Suppose 2 ≠ 0 in the field of scalars. On any vector space the maps f(Q) = 2Q − I and
+  g(J) = (J + I)/2 are inverse bijections from idempotents to involutions and back.
+source:
+  path: library/sources/L.x7.23.json
+  part: inverse
+references:
+- arche.involution.repair
+requires:
+- atom: x.lin.swap.involution
+  capability: read
+  reason: Use J² = I even for J = I.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Interpret division by two as scalar multiplication by its inverse.

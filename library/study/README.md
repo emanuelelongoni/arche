@@ -100,6 +100,13 @@ opening the answer. Notes last for the open page. The offline
 [proof guide](../evidence/frobenius.md) maps the arguments and
 the return via factorials.
 
+[Can you recover the first move?](involution.html) gives you Roman I 7.23
+before opening the selected answer. Try the [plane](involution.html#plane)
+with a parameter of your choice. Follow the sum to a field or
+[return to two pieces](involution.html#return). The
+[proof guide](../evidence/involution.md) separates the first calculation
+from the request to pair two sets of operators.
+
 [Can squaring save a line?](swap-field.html) asks you to put a mirror
 inside a four-element field. Count the lines or go straight to the
 field calculation. Try [two projections](swap-field.html#practice),
@@ -342,6 +349,7 @@ lake env lean ../tests/basis_extension.lean
 lake env lean ../tests/lattice_probe.lean
 lake env lean ../tests/finite_towers.lean
 lake env lean ../tests/swap_field.lean
+lake env lean ../tests/involution.lean
 lake env lean ../tests/cofinal_stages.lean
 lake env lean ../tests/unique_left_identity.lean
 lake env lean ../tests/topology.lean

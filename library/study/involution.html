@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can you recover the first move? · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+<header><strong>Archē</strong> Linear algebra · Operators</header>
+<main>
+  <div class="meta">Roman I · Exercise 7.23 <span>Draft</span></div>
+  <h1>Can you recover the first move?</h1>
+  <p class="lead">I press a key twice. The second press changes nothing.
+    You press yours twice and get back where you started. Could each of
+    us work out what the other key does?</p>
+  <h2 id="question">The whole question</h2>
+  <p>Work on a vector space V over a field K. The keys are linear maps
+    from V to itself. Write I for the identity and square a map by applying
+    it twice. Call Q <em>idempotent</em> if Q² = Q and J an
+    <em>involution</em> if J² = I.</p>
+  <p>Given an idempotent Q, what can you say about <strong>2Q − I</strong>?
+    Construct a bijection between the idempotents and the involutions on V.</p>
+  <p class="note">Chapter 7 starts with finite-dimensional spaces. The exercise itself gives no dimension bound. Assume field
+    arithmetic and linearity. No basis is given. Keep track of any
+    extra assumptions you need. Notes stay in this tab until reload.
+    Compare your own proof with the worked one.</p>
+  <label for="attempt">Your proposed correspondence and the test you trust least</label>
+  <textarea id="attempt" rows="4"></textarea>
+  <details>
+    <summary>Hint 1 · Try the operator twice</summary>
+    <div><p>Apply 2Q − I twice to a vector v. Where can you use
+      Q(Qv) = Qv? Or multiply out the square, reading products
+      as composition with the rightmost map acting first.</p></div>
+  </details>
+  <details>
+    <summary>Hint 2 · Work backwards</summary>
+    <div><p>If J came from Q, you would have J + I = 2Q.
+      What operation would recover Q? Is it always available?</p></div>
+  </details>
+  <details>
+    <summary>Hint 3 · Test the task itself</summary>
+    <div><p>Try a line over the field with two elements, where 1 + 1 = 0.
+      A linear map is determined by the image of 1. Count the choices
+      for each key. Could a different recipe help?</p></div>
+  </details>
+
+  <details class="solution">
+    <summary>Solve exercise 7.23 and check the field</summary>
+    <div>
+      <h3>Send the first key across</h3>
+      <p>Try to make the two presses cancel. Put f(Q) = 2Q − I.
+        Expanding the square brings down just the term we can simplify.</p>
+      <p>(2Q − I)² = 4Q² − 4Q + I<br>
+        = 4Q − 4Q + I = I.</p>
+      <p>So f always gives an involution. No division yet. And I itself
+        counts. In group language, <em>exact order two</em> also demands
+        J ≠ I, since the first press must fail to restore at least one vector.</p>
+      <h3>Find out what was kept</h3>
+      <p>Start instead with J² = I and a vector v. We have v and Jv.
+        Applying J exchanges them. How can we make something that stays put?
+        <strong>Add them.</strong> To recover a vector that was already
+        fixed, we need to undo the doubling.</p>
+      <p>Now assume <strong>2 ≠ 0 in K</strong>. Define g(J) = (J + I)/2,
+        meaning multiply the operator by the inverse of 2. Check that the
+        second press really does nothing.</p>
+      <p>g(J)² = (J² + 2J + I)/4<br>
+        = (2J + 2I)/4 = (J + I)/2.</p>
+      <p>Check both returns. Starting with an idempotent gives<br>
+        g(f(Q)) = (2Q − I + I)/2 = Q.<br>
+        Starting with an involution gives<br>
+        f(g(J)) = 2((J + I)/2) − I = J.</p>
+      <p>The first return rules out two different inputs giving the same output.
+        Apply g to their common value. The second gives an input for
+        every J. That proves the bijection with our extra assumption.</p>
+      <h3>Could a more ingenious rule rescue the exercise?</h3>
+      <p>Suppose <strong>2 = 0</strong>, also called characteristic two.
+        Then −v = v, and f(Q) = I for every Q. That ruins the recipe on
+        a nonzero space. To rule out <em>every</em> recipe in an example,
+        count what has to be paired.</p>
+      <p>Take V = K, a line over itself. Each linear map T is multiplication
+        by a = T(1), since T(x) = T(x · 1) = x · a. Its square is
+        multiplication by a². Testing at 1 now decides both questions.</p>
+      <p>For an idempotent we need a(a − 1) = 0, so a = 0 or a = 1.
+        Both work. For an involution we need a² = 1. But then
+        (a − 1)² = a² − 2a + 1 = 0, forcing a = 1.
+        A field has no nonzero factors of zero.</p>
+      <p><strong>Two idempotents, one involution.</strong> No bijection
+        exists on this line. Changing the recipe cannot fix that.
+        This one example defeats the unrestricted request.</p>
+      <a href="#attempt">Revisit your correspondence</a>
+    </div>
+  </details>
+
+  <section id="plane">
+    <div class="meta">Practice · A new key</div>
+    <h2>Can it move a point off the vertical axis?</h2>
+    <p>Make your own example in a plane over a field K. Pick a nonzero
+      scalar t. Start with the rule J(a, b) = (a + tb, −b).
+      Check linearity and two presses. Does this operator have exact
+      order two? One press must move something.</p>
+    <p>First use rational numbers. Find an idempotent Q with 2Q − I = J,
+      where I is the identity. Then start again over the two-element field
+      with t = 1. Can you do the same? Try adding the input to the output
+      and pressing <em>that</em> key twice.</p>
+    <label for="trial">Your plane, moving point and two outcomes</label>
+    <textarea id="trial" rows="4"></textarea>
+    <details>
+      <summary>Hint 1 · Pick a point in the plane</summary>
+      <div><p>Try (0, 1). Track the first coordinate as the second
+        changes sign. What happens to the two contributions from t?</p></div>
+    </details>
+    <details>
+      <summary>Hint 2 · Keep the same plane rule</summary>
+      <div><p>Find (J + I)(a, b) before substituting the field arithmetic.
+        Which coordinate disappears? Can you recover Q from what is left?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Check your plane in both fields</summary>
+      <div>
+        <h3>Follow the second coordinate</h3>
+        <p>Each output is a linear combination of coordinates, so J is linear.
+          From (a + tb, −b) the next first coordinate is a + tb + t(−b) = a.
+          The second is b. One press sends (0, 1) to (t, −1).
+          Since t ≠ 0 this moves the point. J has exact order two in both fields.</p>
+        <h3>Look for the lost input</h3>
+        <p>Adding the input gives (2a + tb, 0). Over the rationals,
+          divide by two to get Q = g(J), where
+          g(J)(a, b) = (a + tb/2, 0).
+          Feeding this back to Q adds nothing because the second coordinate
+          has vanished. Doubling the result and subtracting (a, b)
+          gives (a + tb, −b), as required.</p>
+        <p>Over the two-element field, 2Q − I always gives I. Our point
+          moved, so this J is out of reach. But the sum N = J + I sends
+          (a, b) to (tb, 0). Try (0, 1) again. The first press gives
+          (t, 0) and the next gives zero. Every output has second coordinate
+          zero, so <strong>N² = 0</strong> on the entire plane.</p>
+        <p class="note">What if pressing your key means squaring a field
+          element? Open the <a href="swap-field.html#return" target="_blank" rel="noopener">four-element field test in a new tab</a>.
+          Try its numerator question. Close that tab and
+          <a href="#trial">resume your plane calculation</a>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="return">
+    <div class="meta">Return · Any dimension</div>
+    <h2>Where is the information?</h2>
+    <p>Take any linear J with J² = I. Can you always write v uniquely
+      as a sum of two pieces, one fixed and one sent to its negative?
+      When 1 + 1 vanishes, try keeping the sum of input and output as
+      an operator. Which operators arise this way? Can you get J back?</p>
+    <label for="repair">Your rule for each kind of field</label>
+    <textarea id="repair" rows="3"></textarea>
+    <details>
+      <summary>Hint 1 · What must a fixed piece look like?</summary>
+      <div><p>Write v = u + w. If J keeps u and reverses w, add v and Jv.
+        Which part did you double?</p></div>
+    </details>
+    <details>
+      <summary>Hint 2 · Keep adding</summary>
+      <div><p>When doubling gives zero, expand (J + I)².
+        Can you undo addition of I by doing the same thing again?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Test the two pieces and give the replacement</summary>
+      <div>
+        <h3>Recover the fixed piece</h3>
+        <p>First take 2 ≠ 0. If v = u + w with Ju = u and Jw = −w,
+          then Jv = u − w, so Jv + v = 2u. There is only one possible
+          u, namely g(J)v = (Jv + v)/2. That also forces w = v − u.</p>
+        <p>Do these choices work? J exchanges Jv and v, so it fixes
+          their half-sum u. And Jw = Jv − u = (2u − v) − u = −w.
+          This is the information our idempotent keeps.</p>
+        <h3>Replace the question</h3>
+        <p>Now take 2 = 0. Fixed and negated mean the same thing.
+          For J = I on a line, even 1 has the two decompositions
+          1 + 0 and 0 + 1. How much does addition still tell us?</p>
+        <p>Set N = J + I. Its square is J² + 2J + I = I + 0 + I = 0.
+          Conversely take any <em>square-zero</em> operator N, meaning N² = 0.
+          Put J = I + N. Its square is I + 2N + N² = I.
+          Both returns work since I + (J + I) = J and (I + N) + I = N.</p>
+        <p>So here involutions correspond exactly to square-zero operators.
+          The identity goes with zero. The ones of exact order two
+          go with the nonzero ones. On the plane, the first coordinate
+          still records a displacement even when we cannot divide it by two.</p>
+        <a href="#attempt">Take your new rule back to the original question</a>
+      </div>
+    </details>
+    <details>
+      <summary>Compare with the selected answer · Includes answers</summary>
+      <div>
+        <p>Roman I 2.2.0, exercise 23 in Chapter 7, printed p. 298
+          (PDF 304). The selected answer is also numbered 23,
+          printed p. 475 (PDF 475).</p>
+        <p>It expands (2Q − I)², asserts injectivity, and squares
+          (J + I)/2 to show it is an idempotent sent to J.
+          The opening square works over every field. The first point
+          to check is already <em>injectivity</em>. To cancel 2 in
+          2Q = 2Q′, the scalar needs an inverse. On a line where
+          1 + 1 = 0, even zero and the identity have the same image.
+          The later division has the very same problem.</p>
+        <p>Neither the question nor this answer states a field restriction.
+          Restricting the correspondence to 2 ≠ 0 is our repair.
+          See the exercise solution for both inverse laws and for why
+          changing the formula alone cannot suffice.</p>
+        <a href="#repair">Return to your field rules</a>
+      </div>
+    </details>
+  </section>
+
+  <details class="evidence">
+    <summary>Sources and proofs · Includes answers</summary>
+    <div>
+      <p>These drafts open in a separate tab. Close it to keep your notes.</p>
+      <ul>
+        <li>Roman I 2.2.0 · <a target="_blank" rel="noopener" href="../sources/L.x7.23.json">Exercise record</a>,
+          <a target="_blank" rel="noopener" href="../atoms/swap-field/x.lin.swap.involution.yaml">printed task</a>,
+          <a target="_blank" rel="noopener" href="../atoms/involution/lin.involution.answer.yaml">answer record</a>.</li>
+        <li><a target="_blank" rel="noopener" href="../atoms/involution/lin.involution.forward.proof.yaml">First square</a>,
+          <a target="_blank" rel="noopener" href="../atoms/involution/lin.involution.inverse.proof.yaml">two inverse laws</a>,
+          <a target="_blank" rel="noopener" href="../atoms/involution/lin.involution.injective.witness.yaml">failed cancellation</a>,
+          <a target="_blank" rel="noopener" href="../atoms/involution/lin.involution.unrestricted.witness.yaml">line obstruction</a>.</li>
+        <li><a target="_blank" rel="noopener" href="../atoms/involution/x.lin.involution.plane.solution.yaml">Plane solution</a>,
+          <a target="_blank" rel="noopener" href="../atoms/involution/lin.involution.split.proof.yaml">two pieces</a>,
+          <a target="_blank" rel="noopener" href="../atoms/involution/lin.involution.shift.proof.yaml">square-zero proof</a>.</li>
+        <li><a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Involution.lean">Lean source</a>,
+          <a target="_blank" rel="noopener" href="../../tests/involution.lean">public import</a>,
+          <a target="_blank" rel="noopener" href="../evidence/involution.md">proof guide</a>.</li>
+      </ul>
+      <a href="#attempt">Back to the first attempt</a>
+    </div>
+  </details>
+</main>
+</body>
+</html>

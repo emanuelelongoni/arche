@@ -1,0 +1,52 @@
+id: cat.bidual.invertible.proof
+kind: proof
+cluster: cat-bidual
+status: draft
+body: Take a finite basis B. Test E_V(bᵢ) on bⱼ*. Its value is one for i = j and zero otherwise,
+  just like bᵢ**. Agreement on B* identifies E_V(bᵢ) with bᵢ**. Agreement on B identifies E_V
+  with the composite of the two matchings. Each is invertible, hence so is the composite.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: invertible.proof
+references:
+- arche.bidual.challenge.answer
+requires:
+- atom: cat.bidual.finite
+  capability: apply
+  reason: Take a finite basis and its successive dual bases.
+- atom: lin.maps.dual
+  capability: apply
+  reason: Read the Kronecker values in the two pairings.
+- atom: lin.maps.agreement
+  capability: apply
+  reason: Use agreement on each of B* and B.
+- atom: cat.bidual.linear
+  capability: apply
+  reason: Use linearity in both inputs.
+- atom: cat.bidual.evaluation
+  capability: apply
+  reason: Compute E_V(bᵢ)(bⱼ*).
+- atom: cat.bidual.matching.proof
+  capability: apply
+  reason: Use the isomorphisms obtained by extending the basis assignments.
+proves: cat.bidual.invertible
+steps:
+- id: choose
+  output: Choose B and use its two successive dual bases.
+- id: inside
+  output: Apply agreement on B* to every basis image.
+  after:
+  - choose
+- id: outside
+  output: Apply agreement on B to the maps.
+  after:
+  - inside
+- id: compose
+  output: Use both inverse matchings.
+  after:
+  - outside
+lean:
+  declaration: Arche.Bidual.reversible
+  path: lean/Arche/Lessons/Category/Bidual.lean
+  scope: twoMatches identifies the composite for any supplied finite basis. reversible chooses
+    a finite basis and uses both bijections.

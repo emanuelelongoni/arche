@@ -1,0 +1,38 @@
+id: cat.bidual.detour.witness
+kind: witness
+cluster: cat-bidual
+status: draft
+body: Take the zero endomorphism of the real line. It is linear and would have a linear left
+  inverse by the detour equation. At 1 their composite returns 0 instead of 1, for every choice
+  of the component.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: detour.witness
+references:
+- arche.bidual.single.answer
+requires:
+- atom: cat.bidual.split.proof
+  capability: apply
+  reason: The proposed equation would split this very arrow.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Use preservation of zero by any linear return.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compare the composite with the identity at 1.
+refutes: cat.bidual.detour
+steps:
+- id: zero
+  output: Choose the zero endomorphism of ℝ.
+- id: returning
+  output: Extract the forced left inverse.
+  after:
+  - zero
+- id: clash
+  output: Evaluate the composite at 1.
+  after:
+  - returning
+lean:
+  declaration: Arche.Bidual.zeroDetour
+  path: lean/Arche/Lessons/Category/Bidual.lean
+  scope: No component isomorphism satisfies even this single required equation on ℝ.

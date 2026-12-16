@@ -1,0 +1,19 @@
+id: cat.bidual.level
+kind: definition
+cluster: cat-bidual
+status: draft
+body: Choose a universe level u for the field and the underlying vector spaces. Use all linear
+  arrows between those spaces. When restricting to finite dimensions take every such arrow between
+  the remaining objects.
+source:
+  path: library/sources/S.p341-344.universe.json
+  part: level
+references:
+- S.p341-344.universe
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Fix one field for every arrow.
+- atom: cat.products.arrows
+  capability: read
+  reason: Distinguish objects and arrows.

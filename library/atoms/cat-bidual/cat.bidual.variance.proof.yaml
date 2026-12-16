@@ -1,0 +1,49 @@
+id: cat.bidual.variance.proof
+kind: proof
+cluster: cat-bidual
+status: draft
+body: Precomposition takes linear maps to linear maps and preserves the pointwise operations.
+  Pulling back along an identity does nothing. Pulling l back along g ∘ f gives (l ∘ g) ∘ f.
+  Thus (g ∘ f)* = f* ∘ g*. Applying the same law again gives (g ∘ f)** = g** ∘ f**, with identity
+  preserved twice.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: variance.proof
+references:
+- arche.bidual.challenge.answer
+requires:
+- atom: cat.bidual.pull
+  capability: apply
+  reason: Apply the same precomposition rule twice.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Keep linearity under composition and pointwise operations.
+- atom: cat.bidual.dual
+  capability: apply
+  reason: Use pointwise addition and scaling on the functionals.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compare readings at all inputs.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Check both functor laws.
+- atom: cat.bidual.variance-note
+  capability: apply
+  reason: Read reversed composition in the opposite category.
+proves: cat.bidual.variance
+steps:
+- id: type
+  output: Take each functional back to the original source.
+- id: reverse
+  output: Check identities and the reversed composite at every vector.
+  after:
+  - type
+- id: restore
+  output: Apply each law a second time.
+  after:
+  - reverse
+lean:
+  declaration: Arche.Bidual.doubleComp
+  path: lean/Arche/Lessons/Category/Bidual.lean
+  scope: LinearMap.dualMap implements precomposition. singleId, singleComp, doubleId and doubleComp
+    have no dimension bound.

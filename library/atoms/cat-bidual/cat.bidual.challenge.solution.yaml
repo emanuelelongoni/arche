@@ -1,0 +1,54 @@
+id: cat.bidual.challenge.solution
+kind: solution
+cluster: cat-bidual
+status: draft
+body: Reverse once to get W* → V*, twice to get V** → W**. Identities persist and two reversals
+  restore composition. Evaluation is linear in both arguments and both paths read k(f(v)). With
+  a finite basis the two successive dual matchings equal E by agreement twice. Thus E is a natural
+  isomorphism. Go out by I and return by D, comparing each round trip with I by E or its inverse.
+  Equality holds for the two paths, with no object equality required.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: challenge.solution
+references:
+- arche.bidual.challenge.answer
+requires:
+- atom: cat.bidual.variance.proof
+  capability: apply
+  reason: Check both reversal laws.
+- atom: cat.bidual.linear.proof
+  capability: apply
+  reason: Check both variables of evaluation.
+- atom: cat.bidual.square.proof
+  capability: apply
+  reason: Compare all readings.
+- atom: cat.bidual.invertible.proof
+  capability: apply
+  reason: Identify the two matching composite.
+- atom: cat.bidual.natural.proof
+  capability: apply
+  reason: Recover the natural inverse.
+- atom: cat.bidual.journey.proof
+  capability: apply
+  reason: Assemble the two round trips.
+solves: cat.bidual.challenge
+steps:
+- id: type
+  output: Reverse twice.
+- id: read
+  output: Check linearity and the path equality.
+  after:
+  - type
+- id: invert
+  output: Use the two bases.
+  after:
+  - read
+- id: returning
+  output: Compare the round trips naturally.
+  after:
+  - invert
+lean:
+  declaration: Arche.Bidual.journey
+  path: lean/Arche/Lessons/Category/Bidual.lean
+  scope: Uses double, natural and component, with readAt, readings and twoMatches. The unrestricted
+    square is checked separately.

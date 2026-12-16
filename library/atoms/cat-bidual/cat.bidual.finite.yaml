@@ -1,0 +1,27 @@
+id: cat.bidual.finite
+kind: statement
+cluster: cat-bidual
+status: draft
+body: Finite dual basis theorem, taken as given. If B = (bᵢ) is a finite basis of V over K,
+  then its coordinate functionals (bᵢ*) form a basis B* of V*. Finite dimensionality supplies
+  a finite basis.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: finite
+references:
+- S.p305-308.bidual
+requires:
+- atom: lin.maps.coordinates
+  capability: read
+  reason: Recognise a finite basis and its coordinate functions.
+- atom: lin.maps.dual
+  capability: read
+  reason: Read the defining values on the original basis.
+- atom: cat.bidual.dual
+  capability: read
+  reason: Use the whole algebraic dual as the space to span.
+lean:
+  declaration: Arche.Bidual.finiteBasis
+  path: lean/Arche/Lessons/Category/Bidual.lean
+  scope: Packages Mathlib’s finite dualBasis with its values. Basis choice in reversible uses
+    Module.finBasis.

@@ -1,0 +1,18 @@
+id: cat.bidual.dual
+kind: definition
+cluster: cat-bidual
+status: draft
+body: For a vector space V over a field K, V* consists of all linear functionals on V with pointwise
+  operations. Iterate to form V**, the dual of V*. No topology or inner product is used.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: dual
+references:
+- S.p305-308.bidual
+requires:
+- atom: lin.maps.functional
+  capability: read
+  reason: Read a functional as a linear map to K.
+- atom: lin.maps.linear
+  capability: read
+  reason: Read the two linearity laws over the same field.

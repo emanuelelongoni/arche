@@ -1,0 +1,17 @@
+id: cat.bidual.iso
+kind: definition
+cluster: cat-bidual
+status: draft
+body: A natural isomorphism is a natural transformation whose components are isomorphisms.
+source:
+  path: library/sources/S.p301-304.iso.json
+  part: iso
+references:
+- S.p301-304.iso
+requires:
+- atom: cat.bidual.transformation
+  capability: read
+  reason: Check every square for the same components.
+- atom: cat.products.arrows
+  capability: read
+  reason: Require a two-sided inverse for each component.

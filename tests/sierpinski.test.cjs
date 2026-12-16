@@ -38,6 +38,20 @@ test('recover the patches from a complete file and check the empty survey', asyn
 })
 
 for (const scripts of [true, false]) {
+  test('both starts teach open patches before the survey, scripts ' + scripts, async t => {
+    const page = await open(t, '', scripts)
+    for (const guided of [true, false]) {
+      const name = guided ? /start with subsets/i : /know inverse images/i
+      await page.getByRole('radio', { name }).check()
+      const visible = await read(page)
+      assert.match(visible, /topology.*subsets.*open sets.*patches.*∅ and X.*union.*finite intersection.*Top\(X, S\)/is)
+      assert.match(visible, /f⁻¹\(V\).*continuous.*open inverse image/is)
+      assert.equal(/mark every column/i.test(visible), guided)
+      assert.doesNotMatch(visible, /characteristic function|fibre over 1/i)
+      await fits(page)
+    }
+  })
+
   test('change keys without losing the sites or my repair, scripts ' + scripts, async t => {
     const page = await open(t, '#switch', scripts)
     await page.getByRole('radio', { name: /know inverse images/i }).check()

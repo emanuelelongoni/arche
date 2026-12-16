@@ -97,14 +97,14 @@ Even here the marked setting belongs to W.</p>
 <h2 id="miss-title">Where could a cover miss?</h2>
 <p>Let K be a subset of a space X. Compact means that every open cover
 of K has a finite subcover. A closed set is the complement of an open
-in X. Call a family of closed sets Fᵢ <em>finitely compatible on K</em>
-if for each finite list of labels there’s a point of K in all the
+in X. A family of closed sets Fᵢ has the
+<em>finite intersection property on K</em> if for each finite list of labels there’s a point of K in all the
 listed sets. The empty list asks for a point of K.</p>
 <p>Prove that K is compact exactly when every such family has one
 point of K in <em>all</em> its sets. For K = X this is the
 <strong>finite intersection property</strong> criterion. What happens
 when K is empty?</p>
-<p>Then try this on rectangles. You have a list of open pairs (Aᵢ, Bᵢ)
+<p>Now assume K passes that criterion. Take a list of open pairs (Aᵢ, Bᵢ)
 with K covered by the Aᵢ. Each Bᵢ contains a fixed z in another space Z
 and each Aᵢ × Bᵢ lies in a given safe region O. Use the criterion to
 build a single open rectangle inside O containing K × {z}.</p>
@@ -123,7 +123,7 @@ fails. A point common to those closed sets escapes every open.</p>
 <p>Assume compactness. If no point of K belongs to every Fᵢ, each
 point lies in some complement X ∖ Fᵢ. These opens cover K. A finite
 subcover leaves no point of K in all the corresponding Fᵢ. That
-contradicts finite compatibility.</p>
+contradicts the finite intersection property on K.</p>
 <h3>Turn finite failures into a global one</h3>
 <p>Conversely, assume the criterion. Take an open cover Aᵢ of K.
 Suppose no finite selection covers. Every finite selection leaves
@@ -174,6 +174,9 @@ whose height escapes as x approaches zero. Try a constant product.</p>
 <p>Take C closed and fix x outside π(C). Swap the coordinates,
 sending (y, t) to (t, y). The inverse image of the open complement of
 C is open because the swap is continuous. It contains Y × {x}.</p>
+<p class="note">Here we use continuity of the swap and the local test
+for openness. A set is open if there is an open inside it about each of
+its points.</p>
 <p>By compactness of Y the Tube Lemma gives an open rectangle inside
 that inverse image, with first open containing Y and second open W
 containing x. If t ∈ W, no y can put (t, y) in C. Thus W misses
@@ -181,8 +184,9 @@ containing x. If t ∈ W, no y can put (t, y) in C. Thus W misses
 is open. We have used no separation assumption on either space.</p>
 <h3>Let the missing height escape</h3>
 <p>On the ordinary real plane take C given by <strong>xy = 1</strong>.
-It’s closed as the inverse image of the closed singleton {1} under
-continuous multiplication. Its shadow consists exactly of the nonzero
+Use the usual real-line facts that multiplication is continuous and
+singletons are closed. The curve is closed as the inverse image of {1},
+since continuous maps pull closed sets back to closed sets. Its shadow consists exactly of the nonzero
 reals. Zero cannot work and for each other x we can take y = 1/x.</p>
 <p>The complement {0} isn’t open. Any open about 0 contains an interval
 (a, b) with a &lt; 0 &lt; b, hence also a point strictly between 0 and b.
@@ -192,7 +196,8 @@ factor ℝ is noncompact, by the result just proved.</p>
 <p>In the swapped open complement, every height is safe at t = 0.
 Yet every open interval about zero allows a nonzero t. At height
 1/t we hit the curve. There is no tube. Can you point to the missing
-step in the finite argument?</p>
+step in the finite argument? We have lost the guarantee of
+a finite subcover by the first columns.</p>
 <a href="#shadow-note">Retry the projection</a>
 </div></details>
 <a href="#rail-note">Return to the allowance</a>
@@ -216,7 +221,8 @@ every open about the whole tuple, meaning that open must belong to F.</p>
 </ol>
 <p>Where is the first appeal to choice in this proposal? Specify the
 rule that justifies it. Finish the argument and say why this does
-not prove compactness of arbitrary products on its own.</p>
+not prove compactness of arbitrary products on its own. A space is
+compact when every open cover has a finite subcover.</p>
 <p class="note">You may use the product basis rule. Any open about a
 tuple contains a neighbourhood given by requiring its entries at
 finitely many indices i to belong to prescribed opens Uᵢ about aᵢ.
@@ -245,9 +251,9 @@ many restrictions, the corresponding test belongs to F by the limit
 condition on the chosen entry. Their intersection belongs to F,
 including the unrestricted case, where we get the whole space.
 Enlarging gives the original open. Hence F converges to our tuple.</p>
-<p>That finite check happens <em>after</em> naming the tuple. Taking
-all suitable pairs in the Tube Lemma avoided naming a whole family
-of representatives. The finite subcover was enough there.</p>
+<p>That finite check happens <em>after</em> naming the tuple. If you also
+try the rail, look for a way to leave the choice of rectangles open
+until you know how many you need.</p>
 <h3>Where the argument stops</h3>
 <p>Tychonoff’s theorem asserts compactness for arbitrary products of
 compact spaces. We have only proved a conditional convergence step
@@ -258,7 +264,7 @@ ultrafilter would be a separate principle, outside this proposal.
 Here proper means excluding the empty set.</p>
 <a href="#tuple-note">Retry the choice audit</a>
 </div></details>
-<a href="#rail-note">Return to the rail and mark the selection you avoided</a>
+<a href="#rail-note">Try or revisit the rail and mark any simultaneous choices</a>
 </section>
 <p class="note"><a href="family.html#transpose" target="_blank" rel="noopener">Compare a moving sensor</a>
 in a new tab. Under “Take a log to a family” look for the open set in

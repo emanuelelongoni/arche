@@ -16,6 +16,12 @@ requires:
   capability: apply
   reason: At curve use real multiplication. At shadow use division for x ≠ 0. At escape use intervals
     and density.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At curve take a closed inverse image under the continuous map (x,y) ↦ xy.
+- atom: top.sep.silence
+  capability: apply
+  reason: At curve use T₁ for the Hausdorff real line when taking a closed singleton.
 - atom: top.sep.singletons
   capability: apply
   reason: At curve use that {1} is closed on the ordinary real line.

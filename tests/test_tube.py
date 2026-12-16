@@ -61,3 +61,24 @@ def test_skip_the_other_tasks_and_keep_choice_local():
     assert needs("top.tube.projection.proof")["top.family.tube"] == "apply"
     assert needs("top.tube.unrestricted.witness")["top.family.line"] == "apply"
     assert "top.tube.choice" not in needs("top.tube.widen.proof")
+
+
+def test_public_coverage_reports_the_four_imports_and_proof_scope():
+    for passage, unit, expected in (
+        ("B.p047-050", "B.p047-050", {"widen": "widen", "fip": "intersectionCriterion",
+                                      "assemble": "assemble"}),
+        ("B.p051-054", "B.x2.17", {"projection": "projection"}),
+    ):
+        result = run_tool("work.py", "coverage", "--edition", "B", "--passage", passage,
+                          "--unit", unit)
+        assert result.returncode == 0, result.stderr + result.stdout
+        report = json.loads(result.stdout)
+        for key, name in expected.items():
+            check = report["formal"]["checks"][f"top.tube.{key}.proof"]
+            assert check["status"] == "scope-limited"
+            assert check["test"] == "tests/tube.lean"
+            assert check["declaration"] == f"Arche.Tube.{name}"
+        if unit == "B.x2.17":
+            assert report["detail"]["parts"]["shadow"]["solutions"] == ["x.top.tube.shadow.solution"]
+            links = report["rows"][passage]["backlinks"]
+            assert links["B.p047-050.tube"]["occurrences"] == ["B.p051-054.tube-proof"]

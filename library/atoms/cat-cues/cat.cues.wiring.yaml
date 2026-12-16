@@ -1,0 +1,24 @@
+id: cat.cues.wiring
+kind: problem
+cluster: cat-cues
+status: draft
+body: Translate each old instruction to a new one and back preserving the lamp. Now exchange the
+  old wires without renaming buttons. Does this change the function? Does it change the cue using
+  both?
+source:
+  path: library/sources/S.p216-219.triangles.json
+  part: wiring
+references:
+- arche.cues.wiring
+requires:
+- atom: cat.cues.desk
+  capability: read
+  reason: Use the two complete wiring lists.
+task:
+  hints:
+  - ask: Which column can you match after covering the button names?
+    requires:
+    - cat.cues.desk
+  - ask: Compare pressing 1 alone and using both.
+    requires:
+    - cat.cues.desk

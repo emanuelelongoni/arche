@@ -1,0 +1,45 @@
+id: cat.cues.show.solution
+kind: solution
+cluster: cat-cues
+status: draft
+body: Read the log one cue at a time. Dawn gives {West}, Noon gives {West, East} and Blackout
+  gives the empty set. The membership square works for this log and for all injections. It forces
+  the membership of each lamp separately, hence the family. Only Noon matches the wired pair.
+  Its row in stage order reads yes, yes, no for each of the three desks. The classifier test makes
+  this the unique pullback row for each injection.
+source:
+  path: library/sources/S.p236-239.power.json
+  part: show.solution
+references:
+- arche.cues.programme.answer
+requires:
+- atom: cat.cues.power.proof
+  capability: apply
+  reason: Apply the general theorem to this log.
+- atom: cat.cues.wiring.solution
+  capability: apply
+  reason: Compare the three images to the recovered subsets.
+- atom: cat.cues.row
+  capability: apply
+  reason: Read each mark from the common image.
+- atom: cat.cues.classifier.proof
+  capability: apply
+  reason: Apply uniqueness to all three injections.
+solves: cat.cues.show
+steps:
+- id: scan
+  output: Read all three subsets.
+- id: classify
+  output: Use the power object for uniqueness.
+  after:
+  - scan
+- id: return
+  output: Identify Noon and check all three printouts.
+  after:
+  - classify
+lean:
+  declaration: Arche.Cues.showAnswer
+  path: lean/Arche/Lessons/Category/Cues.lean
+  scope: The full general power claim is in power. This application checks log injectivity, the
+    exact unique programme, the matching cue and the returned marks. The public import specialises
+    classifier to all three wirings.

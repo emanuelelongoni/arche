@@ -1,0 +1,18 @@
+id: cat.cues.entry
+kind: definition
+cluster: cat-cues
+status: draft
+body: P(X) is the set of all subsets of X. Let E consist of the pairs (U, x) in P(X) × X with
+  x in U. Write ε for the inclusion of E in that product.
+source:
+  path: library/sources/S.p236-239.power.json
+  part: entry
+references:
+- S.p236-239.entry
+requires:
+- atom: cat.pullback.pair
+  capability: read
+  reason: Put the subset first and keep x second.
+- atom: cat.quotients.maps
+  capability: read
+  reason: Use the inclusion into the ambient product.

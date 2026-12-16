@@ -1,0 +1,32 @@
+id: cat.cues.question
+kind: problem
+cluster: cat-cues
+status: draft
+body: Fix injections s ∶ S → X and j ∶ B → Y and a row f ∶ X → Y. Find and prove an exact test
+  for the existence of q ∶ S → B giving a pullback. With two marks and j selecting yes from a
+  singleton show that exactly one row works. When do two injections give the same row? Must the
+  translations witnessing equivalence be inverses?
+source:
+  path: library/sources/S.p224-227.classifier.json
+  part: question
+references:
+- arche.cues.square
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: Read all four legs and the matching condition.
+- atom: cat.cues.equivalent
+  capability: read
+  reason: Use both translations.
+- atom: cat.cancel.functions
+  capability: read
+  reason: Interpret the verticals.
+task:
+  hints:
+  - ask: Take one x whose mark has an entry. Can you lift it?
+    requires:
+    - cat.pullback.corner
+  - ask: How many names can a(t) have? Which injection gives the second leg?
+    requires:
+    - cat.cancel.functions
+    - cat.pullback.corner

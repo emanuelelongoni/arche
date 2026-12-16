@@ -1,0 +1,20 @@
+id: cat.cues.printer.solution
+kind: solution
+cluster: cat-cues
+status: draft
+body: The two lists cannot be translated both ways. Both rows always say yes. East gets that answer
+  but is absent from {West}, so the backwards request fails despite commutation.
+source:
+  path: library/sources/S.p224-227.classifier.json
+  part: printer.solution
+references:
+- arche.cues.printer.answer
+requires:
+- atom: cat.cues.stamp.witness
+  capability: apply
+  reason: Use the two singleton inclusions, their forced rows and the extra accepted point.
+solves: cat.cues.printer
+lean:
+  declaration: Arche.Cues.collapse
+  path: lean/Arche/Lessons/Category/Cues.lean
+  scope: The same example as the witness, including the singleton request.

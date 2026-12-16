@@ -1,0 +1,35 @@
+id: cat.cues.classifier.proof
+kind: proof
+cluster: cat-cues
+status: draft
+body: Use the square test. The singleton map is injective and its image consists of yes. The test
+  holds for χₛ. Every successful row must have exactly the same yeses. Both remaining marks are
+  then no, so the two functions agree everywhere.
+source:
+  path: library/sources/S.p224-227.classifier.json
+  part: classifier.proof
+references:
+- arche.cues.square.answer
+requires:
+- atom: cat.cues.square.proof
+  capability: apply
+  reason: Apply both directions with the yes dictionary.
+- atom: cat.cues.row
+  capability: apply
+  reason: Test the mark at each x.
+proves: cat.cues.classifier
+steps:
+- id: accept
+  output: The singleton dictionary accepts just yes.
+- id: exist
+  output: The prescribed row passes the test.
+  after:
+  - accept
+- id: force
+  output: Compare the marks at all inputs.
+  after:
+  - exist
+lean:
+  declaration: Arche.Cues.classifier
+  path: lean/Arche/Lessons/Category/Cues.lean
+  scope: The specified row gives a pullback, and every row giving a pullback equals it.

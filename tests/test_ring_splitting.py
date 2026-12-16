@@ -33,3 +33,22 @@ def test_additive_inverse_maps_are_an_extension_of_the_printed_calculation():
     assert "coordinates" not in answer["parts"]
     assert read("ring.split.coordinates")["appearances"] == ["arche.split.back"]
     assert read("ring.split.additive")["appearances"] == ["R.x2.25.answer", "arche.split.back"]
+
+
+def test_the_stronger_exercise_stays_disputed_alongside_scoped_proofs():
+    report = run_tool("work.py", "coverage", "--edition", "R", "--unit", "R.x2.25",
+                      "--part", "intact")
+    assert report.returncode == 0, report.stderr + report.stdout
+    record = json.loads(report.stdout)
+    assert record["detail"]["status"] == "disputed"
+    assert record["detail"]["solutions"] == ["x.ring.split.roman.solution"]
+    checks = record["formal"]["checks"]
+    for part, declaration in [
+        ("outward", "splitOne"), ("endpoints", "endpoints"), ("additive", "additive"),
+        ("coordinates", "coordinates"), ("criterion", "criterion"), ("product", "ringProduct"),
+        ("test", "separateIff"),
+    ]:
+        proof = checks[f"ring.split.{part}.proof"]
+        assert proof["status"] == "scope-limited"
+        assert proof["declaration"] == f"Arche.RingSplitting.{declaration}"
+        assert proof["test"] == "tests/ring_splitting.lean"

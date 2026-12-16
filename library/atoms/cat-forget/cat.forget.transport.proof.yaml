@@ -1,0 +1,35 @@
+id: cat.forget.transport.proof
+kind: proof
+cluster: cat-forget
+status: draft
+body: Use the return ticket for the inverse group arrow r. Then r(b) = r(f(a)) = a. At each
+  y, r(k(y)) = r(k(f(r(y)))) = r(f(j(r(y)))) = j(r(y)). Only the middle equality uses the tick
+  condition.
+source:
+  path: library/sources/S.p270-273.tests.json
+  part: transport.proof
+references:
+- arche.forget.clock.answer
+requires:
+- atom: cat.forget.ticket.solution
+  capability: apply
+  reason: Supply the product law and both inverse equations.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Evaluate the clock equation at the preimage of y.
+proves: cat.forget.transport
+steps:
+- id: inverse
+  output: Obtain the group inverse.
+- id: start
+  output: Apply the inverse to the start equation.
+  after:
+  - inverse
+- id: tick
+  output: Insert the other round trip, use the tick equation and remove the first round trip.
+  after:
+  - inverse
+lean:
+  declaration: Arche.Forget.clock
+  path: lean/Arche/Lessons/Category/Forget.lean
+  scope: Two inverse equations and both clock requirements for arbitrary functions j and k.

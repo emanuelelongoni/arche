@@ -65,6 +65,12 @@ on the [six-hour clock](word-counts.html#clock). The page works offline
 with or without scripts. Keep the tab open to retain your attempt.
 The [proof guide](../evidence/word-counts.md) contains answers.
 
+[Which seat can you keep?](fixed-points.html) changes the moves on
+three seats. You can enter at [the orbit count](fixed-points.html#count)
+or [the Sylow challenge](fixed-points.html#sylow). Keep the tab open
+for your notes. All three problems work offline without scripts.
+The [proof guide](../evidence/fixed-points.md) includes answers.
+
 In [Can you match the marked lamps?](pointed-action.html), try the same
 command on two rows. Decide which partners are possible and which are forced.
 You can start with [one image](pointed-action.html#maps) or go straight to
@@ -192,6 +198,12 @@ resume your notes, which last until reload. The
 Keep the original tab open for your notes. All five problems work
 offline without scripts. The [proof guide](../evidence/recursion.md)
 includes answers.
+
+[Can you swap the labels?](forget.html) tries one table on a lamp
+and on its controller. Start with [a return ticket](forget.html#inverse),
+[trace a reset](forget.html#marks) or [translate clocks](forget.html#clock).
+Keep this tab open during a detour. The four tasks work offline without
+scripts. The [proof guide](../evidence/forget.md) contains answers.
 
 In [What goes on the card?](evaluation.html), give a lamp its instructions
 before the beat arrives. Try the identity family or begin with the
@@ -564,6 +576,7 @@ lake env lean ../tests/order_return.lean
 lake env lean ../tests/tower_return.lean
 lake env lean ../tests/conjugators.lean
 lake env lean ../tests/orbit_counting.lean
+lake env lean ../tests/fixed_points.lean
 lake env lean ../tests/two_point_action.lean
 lake env lean ../tests/word_counts.lean
 lake env lean ../tests/round_trips.lean

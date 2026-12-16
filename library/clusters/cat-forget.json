@@ -1,0 +1,55 @@
+{
+  "id": "cat.forget",
+  "scope": "Underlying sets of groups, lifting functions, inverse arrows, a reset diagram with singleton marks and a return to clocks. No classification of general comma categories or transfer of limits.",
+  "anchors": [
+    {
+      "id": "cat.forget.laws",
+      "gist": "U sends identities to identities and g ∘ f to U(g) ∘ U(f) for all composable group homomorphisms f and g. Thus U is a functor Grp → Set."
+    },
+    {
+      "id": "cat.forget.conservative",
+      "gist": "At any fixed carrier level, U ∶ Grp → Set reflects isomorphisms. For a group arrow f, the inverse function of U(f), when given, itself supplies the return arrow."
+    },
+    {
+      "id": "cat.forget.faithful",
+      "gist": "U ∶ Grp → Set is faithful at every fixed carrier level."
+    },
+    {
+      "id": "cat.forget.unit",
+      "gist": "For groups G and H, every function f ∶ G → H preserving products sends e in G to e in H."
+    },
+    {
+      "id": "cat.forget.transport",
+      "gist": "Let a in G and b in H be group elements with arbitrary functions j ∶ G → G and k ∶ H → H. For any bijective group homomorphism f with f(a) = b and f ∘ j = k ∘ f there is a group inverse r with r(b) = a and r ∘ k = j ∘ r."
+    },
+    {
+      "id": "cat.forget.paths",
+      "gist": "The reset assignment defines a Grp diagram. The direct arrow 0 → 2 and the path through 1 agree. Under U each direct reset sends both inputs to e and the two-step path has intermediate and final value e for either input."
+    },
+    {
+      "id": "cat.forget.marked",
+      "gist": "There are just two singleton marks on S. Reset after either mark gives the mark e. From P and E respectively the marked paths are P → E → E and E → E → E with composite the direct marked reset. Both marked identities have group component id."
+    },
+    {
+      "id": "cat.forget.routes",
+      "gist": "E and P are distinct objects. In the comma category there is no E → P. From P to E there is exactly the reset, and from P to P only the identity. From E to E both the identity and the reset occur, they are distinct and there are no others."
+    },
+    {
+      "id": "cat.forget.post",
+      "gist": "Fix any set X. The assignment Y ↦ Set(X, Y), k ↦ (m ↦ k ∘ m) defines a covariant functor on Set."
+    }
+  ],
+  "inventory": {
+    "construction": 2,
+    "statement": 9,
+    "proof": 9,
+    "definition": 7,
+    "problem": 4,
+    "solution": 4,
+    "explanation": 2,
+    "object": 1,
+    "refuted-claim": 1,
+    "witness": 1
+  },
+  "blueprint": "library/evidence/forget.md"
+}

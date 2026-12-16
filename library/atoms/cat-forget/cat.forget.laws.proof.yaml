@@ -1,0 +1,28 @@
+id: cat.forget.laws.proof
+kind: proof
+cluster: cat-forget
+status: draft
+body: Read the assigned tables. At x an identity returns x, and g after f returns g(f(x)). These
+  are precisely the values required in Set.
+source:
+  path: library/sources/S.p254-257.underlying.json
+  part: laws.proof
+references:
+- arche.forget.laws
+requires:
+- atom: cat.forget.underlying
+  capability: apply
+  reason: Read each group arrow on elements.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use equality at all inputs for both functor laws.
+proves: cat.forget.laws
+steps:
+- id: identity
+  output: The identity returns each input.
+- id: compose
+  output: Read f then g at an arbitrary input.
+lean:
+  declaration: Arche.Forget.laws
+  path: lean/Arche/Lessons/Category/Forget.lean
+  scope: Both arrow equalities and both evaluations.

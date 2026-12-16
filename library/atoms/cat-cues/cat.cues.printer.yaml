@@ -1,0 +1,24 @@
+id: cat.cues.printer
+kind: problem
+cluster: cat-cues
+status: draft
+body: The only mark is yes and each of the three lamps must receive a mark. Try the inclusions
+  of {West} and {East}. Can you translate the lists into each other preserving destinations? Can
+  the rows tell them apart? Exhibit a yes outside the first list.
+source:
+  path: library/sources/S.p224-227.classifier.json
+  part: printer
+references:
+- arche.cues.printer
+requires:
+- atom: cat.cues.desk
+  capability: read
+  reason: Use the three lamp names.
+task:
+  hints:
+  - ask: Can the printer vary its answer at West?
+    requires:
+    - cat.cues.desk
+  - ask: Try looking up the second lamp on the first list.
+    requires:
+    - cat.cues.desk

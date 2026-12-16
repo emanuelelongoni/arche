@@ -1,0 +1,22 @@
+id: cat.cues.power
+kind: statement
+cluster: cat-cues
+status: draft
+body: For all sets D and X and each injection r ∶ R → D × X, exactly one F ∶ D → P(X) makes r
+  the pullback of ε along (d, x) ↦ (F(d), x). It sends d to the lamps x with (d, x) in the image
+  of r.
+source:
+  path: library/sources/S.p236-239.power.json
+  part: power
+references:
+- S.p236-239.power
+requires:
+- atom: cat.cues.entry
+  capability: read
+  reason: Use the dictionary and its inclusion.
+- atom: cat.pullback.corner
+  capability: read
+  reason: Require the top arrow and unique lifts.
+- atom: cat.cancel.functions
+  capability: read
+  reason: Allow any injection into the product.

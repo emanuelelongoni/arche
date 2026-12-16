@@ -1,0 +1,25 @@
+id: cat.cues.row
+kind: construction
+cluster: cat-cues
+status: draft
+body: For s ∶ S → X define χₛ ∶ X → {yes, no} by marking x yes if x is in the image of s and no
+  otherwise.
+source:
+  path: library/sources/S.p224-227.classifier.json
+  part: row
+references:
+- S.p224-227.row
+requires:
+- atom: cat.quotients.maps
+  capability: apply
+  reason: Decide the mark by image membership.
+relations:
+- relation: illuminates
+  target: top.sierpinski.write
+  reason: The underlying two-valued writing rule is the same. No topology is required for this
+    use.
+lean:
+  declaration: Arche.Cues.marked
+  path: lean/Arche/Lessons/Category/Cues.lean
+  scope: Uses the topology-free part of Sierpinski.write with true for yes. The equality test
+    is exact.

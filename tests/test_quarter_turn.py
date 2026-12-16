@@ -57,3 +57,10 @@ def test_the_new_eigenvector_argument_is_not_ascribed_to_roman():
     original = result["occurrences"]["arche.turn.split"]
     assert original["role"] == "independent-solution"
     assert "families.proof" in original["parts"]
+
+
+def test_conjugation_definition_retains_its_earlier_owner():
+    report = read("source.py", "lin.turn.similarity")
+    assert report["assignment"] == "M030"
+    definition = report["occurrences"][report["unit"]]
+    assert (definition["pdf"], definition["printed"], definition["y"]) == ([127, 127], [115, 115], 457.8)

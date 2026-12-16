@@ -2,7 +2,8 @@ import Arche
 import TauCeti.CategoryTheory.ActionAsFunctor.Basic
 import TauCeti.CategoryTheory.Yoneda
 
-open Arche.QuarterTurn Matrix Polynomial
+open Matrix Polynomial
+open Arche.QuarterTurn
 
 example (v : Fin 2 → ℝ) :
     (fun j => ((turn ℝ *ᵥ v) j : ℂ)) = turn ℂ *ᵥ (fun j => (v j : ℂ)) :=
@@ -14,10 +15,6 @@ example (z : ℂ) (v : Fin 2 → ℂ) :
     (v ≠ 0 ∧ turn ℂ *ᵥ v = z • v) ↔
       (z = Complex.I ∨ z = -Complex.I) ∧ v 0 ≠ 0 ∧ v 1 = z * v 0 :=
   allComplex z v
-
-#print axioms Arche.QuarterTurn.extendTick
-#print axioms Arche.QuarterTurn.noReal
-#print axioms Arche.QuarterTurn.allComplex
 
 example (v : Plane ℂ) (h : turn ℂ *ᵥ v = Complex.I • v) :
     turn ℝ *ᵥ (fun j => (v j).re) = -(fun j => (v j).im) ∧
@@ -46,14 +43,6 @@ example : (1 : Two ℝ).charpoly = (X - 1) ^ 2 ∧ shear.charpoly = (X - 1) ^ 2 
 example : minpoly ℝ (1 : Two ℝ) = X - 1 ∧ minpoly ℝ shear = (X - 1) ^ 2 :=
   ⟨identityMin, shearMin⟩
 
-#print axioms Arche.QuarterTurn.arrows
-#print axioms Arche.QuarterTurn.clockDet
-#print axioms Arche.QuarterTurn.clockMin
-#print axioms Arche.QuarterTurn.falseReport
-#print axioms Arche.QuarterTurn.nine
-#print axioms Arche.QuarterTurn.shortest
-#print axioms Arche.QuarterTurn.fieldReport
-
 example (x z : ℂ) : ![x, z * x] = x • ![1, z] := multiple z x
 
 example : (turn ℝ).charpoly.map (algebraMap ℝ ℂ) = (turn ℂ).charpoly := extendDet
@@ -62,16 +51,44 @@ example : east ≠ 0 ∧ (1 : Two ℝ) *ᵥ east = east ∧ shear *ᵥ east = ea
     (1 : Two ℝ).charpoly.rootMultiplicity 1 = 2 ∧ shear.charpoly.rootMultiplicity 1 = 2 :=
   repeated
 
-#print axioms Arche.QuarterTurn.multiple
-#print axioms Arche.QuarterTurn.extendDet
-#print axioms Arche.QuarterTurn.repeated
-
 example :
     (∀ r : ℝ, ¬ ∃ v : Plane ℝ, v ≠ 0 ∧ turn ℝ *ᵥ v = r • v) ∧
     ∀ z : ℂ, (∃ v : Plane ℂ, v ≠ 0 ∧ turn ℂ *ᵥ v = z • v) ↔
       z = Complex.I ∨ z = -Complex.I :=
   fieldSpectra
 
+example (v : Plane ℝ) : shear *ᵥ v = ![v 0 + v 1, v 1] ∧
+    (shear - 1) *ᵥ v = ![v 1, 0] ∧ (shear - 1) ^ 2 = 0 :=
+  ⟨move v, displacement v, squareZero⟩
+
+example :
+    minpoly ℝ (1 : Two ℝ) = X - 1 ∧ minpoly ℝ shear = (X - 1) ^ 2 ∧
+    (1 : Two ℝ).charpoly = (X - 1) ^ 2 ∧ shear.charpoly = (X - 1) ^ 2 :=
+  shortest
+
+example :
+    (turn ℝ).charpoly = X ^ 2 + 1 ∧ (turn ℂ).charpoly = X ^ 2 + 1 ∧
+    minpoly ℝ (turn ℝ) = X ^ 2 + 1 ∧ minpoly ℂ (turn ℂ) = X ^ 2 + 1 ∧
+    (turn ℂ).charpoly.IsRoot Complex.I ∧
+    (¬ ∃ (r : ℝ) (v : Plane ℝ), v ≠ 0 ∧ turn ℝ *ᵥ v = r • v) ∧
+    ∀ z : ℂ, (turn ℂ).charpoly.IsRoot z ↔
+      (z = Complex.I ∨ z = -Complex.I) ∧
+      ![1, z] ≠ (0 : Plane ℂ) ∧ turn ℂ *ᵥ ![1, z] = z • ![1, z] :=
+  fieldReport
+
+#print axioms Arche.QuarterTurn.extendTick
+#print axioms Arche.QuarterTurn.noReal
+#print axioms Arche.QuarterTurn.allComplex
+#print axioms Arche.QuarterTurn.arrows
+#print axioms Arche.QuarterTurn.clockDet
+#print axioms Arche.QuarterTurn.clockMin
+#print axioms Arche.QuarterTurn.falseReport
+#print axioms Arche.QuarterTurn.nine
+#print axioms Arche.QuarterTurn.shortest
+#print axioms Arche.QuarterTurn.fieldReport
+#print axioms Arche.QuarterTurn.multiple
+#print axioms Arche.QuarterTurn.extendDet
+#print axioms Arche.QuarterTurn.repeated
 #print axioms Arche.QuarterTurn.fieldSpectra
 #print axioms Arche.QuarterTurn.planeAgain
 #print axioms Arche.QuarterTurn.identityMin

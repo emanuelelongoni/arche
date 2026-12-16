@@ -1,0 +1,28 @@
+id: x.mod.balance.counters
+kind: problem
+cluster: balance
+status: draft
+body: Two signed integer counters light a lamp when they agree. A signed number n of clicks adds
+  f(n) = (2n, 2n). The lamp tests g(x,y) = x − y for zero. Does each turn preserve the light? Can
+  you reach every lit pair from (0,0)? Label the classes of lit pairs so equal labels mean exactly
+  that a turn connects them. Give the addition law and identify the group. Decide whether ℤ → ℤ²
+  → ℤ forms a complex and whether it is exact at ℤ². Replace only f by h(n) = (2n,n). What fails
+  when you try to form the same quotient?
+source:
+  path: library/sources/A.p194-197.complex.json
+  part: counters
+references:
+- arche.balance.counters
+requires:
+- atom: grp.products.direct-product
+  capability: compute
+  reason: Add and subtract pairs of integers one coordinate at a time.
+- atom: mod.balance.complex
+  capability: read
+  reason: Read d₂ as the incoming map f and d₁ as the outgoing map g.
+- atom: mod.balance.exact
+  capability: read
+  reason: Test equality of the incoming image and outgoing kernel at the indicated term.
+- atom: mod.balance.homology
+  capability: read
+  reason: Identify the numerator, denominator and representative of a middle class.

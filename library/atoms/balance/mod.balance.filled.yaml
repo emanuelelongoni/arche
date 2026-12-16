@@ -1,0 +1,17 @@
+id: mod.balance.filled
+kind: refuted-claim
+cluster: balance
+status: draft
+body: For all ℤ-linear maps f from ℤ to ℤ² and g from ℤ² to ℤ, if g ∘ f = 0 then im f = ker g.
+source:
+  path: library/sources/A.p194-197.complex.json
+  part: filled
+references:
+- arche.balance.counters
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: Use ker g for the inputs killed by g and im f for the outputs attained by f.
+- atom: mod.balance.exact
+  capability: read
+  reason: Test equality of the incoming image and outgoing kernel at the indicated term.

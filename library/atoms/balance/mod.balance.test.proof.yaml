@@ -1,0 +1,28 @@
+id: mod.balance.test.proof
+kind: proof
+cluster: balance
+status: draft
+body: Follow a single input through both arrows. If g ∘ f = 0, take any v in im f. Write v = f(u).
+  Then g(v) = 0, so v belongs to ker g. Conversely, if im f ⊆ ker g, then for every u the element
+  f(u) lies in ker g. Thus g(f(u)) = 0 for every u, which identifies the composite with the zero
+  map.
+source:
+  path: library/sources/A.p194-197.complex.json
+  part: test.proof
+references:
+- arche.balance.inclusion
+proves: mod.balance.test
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: Use ker g for the inputs killed by g and im f for the outputs attained by f.
+steps:
+- id: image
+  output: Write any incoming value as f(u) and evaluate g there.
+- id: input
+  output: Apply the inclusion at f(u) for every input u to recover equality of maps.
+lean:
+  declaration: Arche.Balance.test
+  path: lean/Arche/Lessons/Balance.lean
+  scope: Both directions for all linear maps of left modules over the same ring, with independent
+    module universes.

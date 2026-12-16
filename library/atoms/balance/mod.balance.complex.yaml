@@ -1,0 +1,16 @@
+id: mod.balance.complex
+kind: definition
+cluster: balance
+status: draft
+body: In a chain complex of left R-modules the linear maps dᵢ from Mᵢ to Mᵢ₋₁ satisfy dᵢ ∘ dᵢ₊₁
+  = 0 for each i. Use degrees 2, 1, 0 for a displayed sequence U → V → W, with zero terms and arrows
+  outside it.
+source:
+  path: library/sources/A.p194-197.complex.json
+  part: complex
+references:
+- A.p194-197.complex
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: Specify each object over the same ring and each arrow as a linear map.

@@ -138,7 +138,15 @@ complement is open in the projection proof. Its Lean source and the
 import tests are unchanged. The coverage digests fingerprint the target statement, proof record,
 module, import test, manifest, Lake file and toolchain. They exclude
 changes to other dependencies and prose. Check those separately.
-No computational sampling or independent verdict is claimed.
+
+At `028d820d` standalone readers gained the ordinary product basis
+at the tube statement, the arbitrary product basis at the tuple
+statement and the compactness goal at the tuple solution. Only the
+two statement changes affect import fingerprints. Their proofs,
+Lean modules, test and pins match the checked inputs byte for byte.
+All six M064 import records remain unchanged. The refreshed records
+reuse the import check above. No new Lean run, computational sampling
+or independent verdict is claimed.
 
 ## Relay for #231
 

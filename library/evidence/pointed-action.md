@@ -56,7 +56,7 @@ stand for the printed numbers 1, 2, 3. False denotes red and true blue.
 
 Read the following paths under `lessons/groups/` at the
 [archived revision](../migration/revision.json) `376511c977fee306c899b705f2258dd47a11c44e`.
-The manifest gives each file's SHA-256. The [crosswalk](../migration/crosswalk.json)
+The SHA-256 hashes of all nine archived files match the manifest. The [crosswalk](../migration/crosswalk.json)
 retains the original groupings. The [blueprint](../migration/source/blueprint/clusters.yaml)
 locates permutation groups at 139–142, transitive actions at 165–182 and
 low orders at 386–400. The [actions plan](../migration/source/groups/actions/plan.yaml)
@@ -65,10 +65,26 @@ The live name ends in `spaces`.
 
 | Original occurrence and baseline unit | Disposition for this return |
 | --- | --- |
-| `permutations/01-cycles.md` 100–110, 121–131 · G.permutations.036, .031, .007 | [Symmetric group](../atoms/permutations/grp.permutations.symmetric-group.yaml), [permutation group](../atoms/permutations/grp.permutations.permutation-group.yaml) and [cycle](../atoms/permutations/grp.permutations.cycle.yaml). Retain right-to-left composition and evaluation, test the swap at the two marks. An arbitrary action need not be presented as a subgroup of permutations. |
-| `classification/01-what-classifying-means.md` 137–143 and `classification/02-orders-up-to-7.md` 251–284, especially 262 and 268 · G.classification.001, .019 | [Classification problem](../atoms/classification/grp.classification.classification-problem.yaml) motivates the realisation check. [Order-six proof B](../atoms/classification/grp.classification.order-6.proof-coset-action.yaml) uses an action and a numbering to identify a group. Here the group stays fixed and both numberings are constructed. K in step 3 is a kernel. The exercise rebinds K as a point stabiliser. The full classification proof remains separate. |
-| `actions/01-actions.md` 103–133, 163–172 and `actions/02-orbit-stabiliser.md` 101–122, 178–199, 223–238, 289–306 · G.actions.001, .016, .027, .030, .033, .037, .039 | Use [action laws](../atoms/actions/grp.actions.action.yaml), [the coset pairing](../atoms/actions/grp.actions.orbit-stabiliser.proof-coset-bijection.yaml), the [move of a stabiliser](../atoms/actions/grp.actions.stabilisers-conjugate.proof-move-the-condition.yaml) and [natural action](../atoms/actions/grp.actions.natural-action-s3.yaml). A new witness refutes the existing [same-orbit claim](../atoms/actions/grp.actions.false-equal-stabilisers-same-orbit.yaml) using two nontrivial isomorphic orbits. |
-| `actions/03-transitive-and-regular.md` 116–118 and `actions/04-actions-on-cosets.md` 156–166, 176–215, 332–369, 384–397 · G.actions.006, .012, .027, .037, .038 | Use [transitivity](../atoms/actions/grp.actions.transitive-action.yaml), [equivariance](../atoms/actions/grp.actions.equivariant-map.yaml) and [orbit proof A](../atoms/actions/grp.actions.transitive-is-coset-action.proof-orbit-map-is-equivariant.yaml). The [fixed-point theorem](../atoms/actions/grp.actions.maps-between-coset-spaces.yaml) starts at G/H. Here evaluation starts on X and directly undoes two names. The [unpointed result](../atoms/actions/grp.actions.coset-actions-isomorphic-iff-conjugate.yaml) in part 2 is recovered via the new pointed test. The general formula for maps between two coset spaces, proof B and index enumeration remain outside this return. |
+| `permutations/01-cycles.md` 100–110 · G.permutations.036, G.permutations.031 | Use the [symmetric group](../atoms/permutations/grp.permutations.symmetric-group.yaml) convention for right-to-left composition and [permutation group](../atoms/permutations/grp.permutations.permutation-group.yaml) evaluation on numbers. |
+| `permutations/01-cycles.md` 121–131 · G.permutations.007 | The [cycle notation](../atoms/permutations/grp.permutations.cycle.yaml) supplies the swaps at the two marks. |
+| `classification/01-what-classifying-means.md` 137–148 · G.classification.001 | The [classification problem](../atoms/classification/grp.classification.classification-problem.yaml), specifically lines 137–143, motivates checking realisation of each value of the invariant. |
+| `classification/02-orders-up-to-7.md` 145–147, 251–284 · G.classification.019 | For the [order-six theorem](../atoms/classification/grp.classification.order-6.yaml), [proof B](../atoms/classification/grp.classification.order-6.proof-coset-action.yaml) uses an action and a numbering to identify a group (262 and 268). Here the group stays fixed and both numberings are constructed. K in step 3 is a kernel. The exercise rebinds K as a point stabiliser. The full classification proof remains separate. |
+| `cosets/01-cosets.md` 127–135, 139–145 · G.cosets.007 | Use [equality of left cosets](../atoms/cosets/grp.cosets.coset-equality.yaml) to recover L from the base coset of the [coset space](../atoms/cosets/grp.cosets.coset-space.yaml). No normality is assumed. |
+| `cosets/07-conjugation.md` 199–206 · G.cosets.004 | Use the [subgroup conjugation](../atoms/cosets/grp.cosets.conjugate-subgroup.yaml) convention for aKa⁻¹ and the class we keep when erasing marks. |
+| `actions/01-actions.md` 103–115, 123–133 · G.actions.001, G.actions.033 | Read the [action laws](../atoms/actions/grp.actions.action.yaml) and the associated [permutation representation](../atoms/actions/grp.actions.permutation-representation.yaml). |
+| `actions/01-actions.md` 116–122, 163–182 · G.actions.039 | In the [comparison](../atoms/actions/grp.actions.two-forms-agree.yaml) and [inverse-command proof](../atoms/actions/grp.actions.two-forms-agree.proof-inverse-element-gives-inverse-map.yaml) take only part 1, especially lines 168–172. |
+| `actions/02-orbit-stabiliser.md` 91–97, 115–122 · G.actions.030 | The [orbit](../atoms/actions/grp.actions.orbit.yaml) is the target of the [coset pairing statement](../atoms/actions/grp.actions.orbit-stabiliser-bijection.yaml). |
+| `actions/02-orbit-stabiliser.md` 101–107, 223–238 · G.actions.037 | Quote the [stabiliser](../atoms/actions/grp.actions.stabiliser.yaml) [subgroup property](../atoms/actions/grp.actions.stabiliser-is-subgroup.yaml). [Move the fixing condition](../atoms/actions/grp.actions.stabilisers-conjugate.proof-move-the-condition.yaml) to compare partners. |
+| `actions/02-orbit-stabiliser.md` 108–114 · G.actions.039 | Use the [transporter criterion](../atoms/actions/grp.actions.transporter-is-coset.yaml) on both X and Y. |
+| `actions/02-orbit-stabiliser.md` 178–199 · G.actions.031 | The [coset pairing proof](../atoms/actions/grp.actions.orbit-stabiliser.proof-coset-bijection.yaml) supplies the bijection used by `pointedOrbit`. |
+| `actions/02-orbit-stabiliser.md` 289–297 · G.actions.027, G.actions.028 | The [natural S₃ action](../atoms/actions/grp.actions.natural-action-s3.yaml) and [its transitivity](../atoms/actions/grp.actions.natural-action-s3.transitive.yaml) give both numberings their full range. |
+| `actions/02-orbit-stabiliser.md` 298–306 · G.actions.016 | Retain the [same-orbit claim](../atoms/actions/grp.actions.false-equal-stabilisers-same-orbit.yaml) and [older witness](../atoms/actions/grp.actions.false-equal-stabilisers-same-orbit.witness.yaml). The new witness uses two nontrivial isomorphic orbits. |
+| `actions/03-transitive-and-regular.md` 116–118, 158–167 · G.actions.038, G.actions.007 | Use [transitivity](../atoms/actions/grp.actions.transitive-action.yaml) and the [restricted action on each orbit](../atoms/actions/grp.actions.decomposition-into-transitive-actions.yaml), especially lines 161–162. |
+| `actions/04-actions-on-cosets.md` 156–166 · G.actions.006, G.actions.027 | From the [coset action](../atoms/actions/grp.actions.coset-action.yaml) and its [transitivity statement](../atoms/actions/grp.actions.left-coset-action-transitive.yaml) use left translation and the stabiliser at the base. |
+| `actions/04-actions-on-cosets.md` 176–185, 186–194 · G.actions.012, G.actions.037 | Keep [equivariance](../atoms/actions/grp.actions.equivariant-map.yaml) for a fixed acting group. Reconstruct the [stabiliser test](../atoms/actions/grp.actions.stabilisers-under-equivariant-maps.yaml) at the chosen point. |
+| `actions/04-actions-on-cosets.md` 195–201, 332–341 · G.actions.038 | Use [the orbit map](../atoms/actions/grp.actions.transitive-is-coset-action.yaml) and [proof A](../atoms/actions/grp.actions.transitive-is-coset-action.proof-orbit-map-is-equivariant.yaml) to carry the mark. Proof B is separate. |
+| `actions/04-actions-on-cosets.md` 202–208 · G.actions.006 | Compare the [coset isomorphism formula](../atoms/actions/grp.actions.coset-actions-isomorphic-for-conjugate-subgroups.yaml) with the exercise. Recover part 2 of the [unpointed result](../atoms/actions/grp.actions.coset-actions-isomorphic-iff-conjugate.yaml) via the pointed test. Index enumeration remains outside this return. |
+| `actions/04-actions-on-cosets.md` 209–215, 384–397 · G.actions.027 | The [fixed-point theorem](../atoms/actions/grp.actions.maps-between-coset-spaces.yaml) and its [proof](../atoms/actions/grp.actions.maps-between-coset-spaces.proof-determined-by-the-image-of-the-base-coset.yaml) start at G/H. Here evaluation starts on X and directly undoes two names. The general formula for maps between two coset spaces remains separate. |
 
 The old `grp.actions.orbit-stabiliser` marker has three successors.
 Use only the bijection here. The four unrelated incoming mentions in the
@@ -98,6 +114,14 @@ with prerequisites and eight reasoned links. The graph and anchor checks,
 18,495-job incremental build passed. The browser check used Playwright
 1.65.2. The build used the pinned dependencies in an isolated cache.
 
+Review of `d6544612` found a missing source distinction between the pairing
+statement and its proof. The table now locates them separately in G.actions.030
+and G.actions.031. The writer checked each linked record against its source
+interval and the byte-ordered baseline in [groups.csv](../../commission/groups.csv).
+After merging `e24853ad`, the validators, anchor check, 204 Python tests and
+15 combined browser journeys for this lesson and set quotients passed.
+The writer did not rebuild Lean for this provenance correction.
+
 The [statement checks](../../tests/pointed_action.lean) also import TauCeti's
 action and Yoneda modules. The existing switch test exercises both through
 the root project. All reported endpoint axiom lists contain only
@@ -123,5 +147,5 @@ teaching readings of the proposed revision and owner acceptance remain open.
   leave the other members of their batches and the remaining 118 batches
   for review. No whole batch closes here. Inspect e.g.
   `python3 tools/work.py coverage --cluster classification --unit G.classification.019`.
-  The M083 action records are cross-references. The new IDs are additive
+  The M082 coset and M083 action records are cross-references. The new IDs are additive
   and leave baseline numbering fixed.

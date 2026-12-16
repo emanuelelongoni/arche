@@ -27,6 +27,12 @@ Open the worked solution to read one of the actions as a functor. The [evidence 
 maps the proof steps and the changed law to the pinned Lean declarations and finite replay.
 The controls require JavaScript. The complete task, hints, worked traces and source links work without it.
 
+[How much is a half worth?](forced-maps.html) puts fractions on a clock
+with three marks. Try [a ring quotient](forced-maps.html#classes) or
+[an extension to fractions](forced-maps.html#fractions), then change the
+prime. Keep the offline tab open for your notes. The
+[proof guide](../evidence/forced-maps.md) contains answers.
+
 [Can the identity change sides?](unique-left-identity.html) gives you Roman III exercise 1.6 whole.
 Try the proof, then compare the printed answer with your own work. The
 [evidence guide](../evidence/unique-left-identity.md) traces the two printed labels

@@ -1,0 +1,25 @@
+id: x.ring.forced.fractions
+kind: problem
+cluster: forced-maps
+status: draft
+body: Let D be a domain, j its inclusion into its fraction field K and f a unital ring map into a field
+  F. Is injectivity necessary, and is preserving 1 enough? Characterise existence of a ring map H from
+  K to F with H ∘ j = f by a denominator test. Determine uniqueness and injectivity of H.
+source:
+  path: library/sources/R.p109-112.maps.json
+  part: fractions
+references:
+- arche.forced.fractions
+requires:
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Fix K, j and the names of its elements.
+- atom: ring.forced.map
+  capability: read
+  reason: Use the unital convention.
+- atom: cat.quotients.triangle
+  capability: read
+  reason: Read the composite H ∘ j.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Distinguish the two injectivity questions.

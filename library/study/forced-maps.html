@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much is a half worth? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<header><strong>Archē</strong> Ring maps · Roman III · 3 and 4</header>
+<main>
+<div class="meta">Try it first <span>ℤ → 𝔽₃</span></div>
+<h1 id="half">How much is a half worth?</h1>
+<p class="lead">On a clock with three marks, two steps twice take you where
+one step would. Have we found a way to do arithmetic with fractions?</p>
+<p>The marks form the field 𝔽₃. Reduce integers modulo 3, so we keep just
+0, 1 and 2. Add and multiply as usual and take the remainder. For a fraction
+a/b, let the proposed answer x be the <em>unique</em> mark satisfying
+b·x = a, with a and b reduced.</p>
+<p>Try <strong>1/2</strong> and <strong>3/6</strong>. Do the two instructions
+give you the same information? If you can choose how to write each rational
+number, can you preserve addition, multiplication and 1 while extending
+the integer rule to all of ℚ? Include <strong>1/3</strong> in your test.</p>
+<label>Your value for a half and your verdict
+<textarea rows="3" autocomplete="off"></textarea></label>
+<p class="note">Keep this tab open for your notes. Edit or erase them here.
+No marking or saving on reload. With scripts off, browser Find can open answers.</p>
+<details><summary>First hint · Work backwards</summary><div>
+<p>Try each of the three possible x. Count the answers as well as finding one.</p>
+</div></details>
+<details><summary>Second hint · What must multiplication remember?</summary><div>
+<p>If x is the image of a third, write down the image of three times a third
+in two ways. This test makes no mention of a chosen spelling.</p>
+</div></details>
+<details class="solution"><summary>Check the half and the third</summary><div>
+<h3>A spelling can lose information</h3>
+<p>For a half, 2·2 = 4 gives 1. The other products are 0 and 2.
+But the very same rational, written 3/6, asks for 0·x = 0.
+Every mark works. Cancelling first would rescue this particular answer.</p>
+<h3>A product can rule out every spelling</h3>
+<p>Call the proposed map H. Then 3·(1/3) = 1 forces
+H(3)·H(1/3) = H(1). With x = H(1/3) this says 0·x = 1.
+No mark works. Even a perfect choice of representatives cannot help.</p>
+<p>Keep the integer map. We can ask two quite different things of it.
+Can we give it <em>less</em> information about the input? Can we demand
+answers on <em>more</em> inputs?</p>
+<a href="#half">Retry the half</a>
+</div></details>
+<p class="note">Go straight to <a href="#classes">classes</a> ·
+<a href="#fractions">fractions</a> · <a href="#return">the clock again</a></p>
+<section id="classes" aria-labelledby="class-title">
+<div class="meta">Descent</div>
+<h2 id="class-title">Can we get by with less information?</h2>
+<p>Instead of the integer, a friend sends you its class. Which classes can
+you afford to accept? Imagine receiving the remainder modulo 6 when you
+wanted the remainder modulo 3.</p>
+<fieldset>
+<legend>Choose a start</legend>
+<label><input name="start" type="radio" checked value="learn">Explain the classes</label>
+<label><input name="start" type="radio" value="known">I know ideals and quotients</label>
+</fieldset>
+<p>Assume rings are associative with identity. Multiplication need not commute.
+A ring map preserves addition, multiplication and 1. Use the usual additive
+rules for zero and differences.</p>
+<p class="guided">An ideal I is an additive subgroup closed under multiplication
+by any ring element on either side. Think of its elements as the changes we
+agree to ignore. The class [r] collects all s with r − s in I. In the quotient
+ring R/I we use [r] + [s] = [r + s], [r][s] = [rs], and the identity [1].
+Take these quotient laws as given. A map is injective when equal outputs
+force equal inputs.</p>
+<p class="short">Use [r] = [s] exactly when r − s ∈ I. Compute the ring
+operations and unit on representatives.</p>
+<p>Let f be a ring map R → S and I a two-sided ideal of R. Write π(r) = [r].
+We want a ring map <strong>g from R/I to S</strong> with g ∘ π = f.
+That is, sending r to its class and then to S must give f(r).
+The kernel ker f consists of the inputs sent to 0.</p>
+<p>Find the exact condition on I and ker f. Prove it in both directions.
+Separate independence of representatives, the ring laws and uniqueness.
+When I = ker f, prove that g is injective and identify its range.</p>
+<label>Your class test and proof<textarea rows="4" autocomplete="off"></textarea></label>
+<p class="note">If only the triangle is puzzling, try
+<a href="set-quotients.html#comparison" target="_blank" rel="noopener">the set triangle</a>.
+Close that tab to return here. Bring back the equation for the composite.
+Which ring laws must you still check?</p>
+<details><summary>Class hint 1 · What is invisible?</summary><div>
+<p>Which elements can your friend replace by zero without you noticing?</p>
+</div></details>
+<details><summary>Class hint 2 · Two letters suffice</summary><div>
+<p>Compare r with s by looking at their difference. For uniqueness take
+one arbitrary class. How can you name it?</p>
+</div></details>
+<details class="solution"><summary>Build the map and see what forces it</summary><div>
+<h3>What has been lost?</h3>
+<p>We must have <strong>I ⊆ ker f</strong>. For t in I, [t] = [0].
+So f(t) = g([t]) = g([0]) = 0. No method of reading a class can
+recover a distinction the class has erased.</p>
+<h3>Can we give the class a value?</h3>
+<p>Assume that inclusion. Choose a representative r and set g([r]) = f(r).
+For a second name [s] = [r], the difference r − s lies in I. Thus
+0 = f(r − s) = f(r) − f(s). The two answers agree. This gives
+a function, and by construction g ∘ π = f.</p>
+<h3>Is it a ring map?</h3>
+<p>Every pair of classes has names [r], [s]. Use the quotient operations
+first and the laws for f second.</p>
+<p>g([r] + [s]) = g([r + s]) = f(r + s) = f(r) + f(s) = g([r]) + g([s]).</p>
+<p>g([r][s]) = g([rs]) = f(rs) = f(r)f(s) = g([r])g([s]).</p>
+<p>Also g([1]) = f(1) = 1 and g([0]) = f(0) = 0.</p>
+<h3>How many such maps?</h3>
+<p>π is surjective. Every class is [r] for some r, and any competing map
+must send it to f(r). The earlier check stopped <em>two names</em> from
+giving different values. This one stops <em>two maps</em> from doing so.</p>
+<h3>What if we forget the whole kernel?</h3>
+<p>Take I = ker f. Then g([r]) = 0 exactly when r ∈ I, exactly when
+[r] = [0]. Hence g is injective. Indeed, equal outputs have difference
+zero, so the difference of the inputs lies in this trivial kernel.
+The range is exactly the image of f. Every class has a representative,
+and every r supplies the class [r].</p>
+<details><summary>Check Roman’s kernel calculation</summary><div>
+<p>On PDF 75, print 65, the proof of Theorem 3.3(1) tests for the value
+1 twice. Try the identity map of ℤ. The induced map sends [1] to 1,
+so this test accepts [1], although its image is nonzero. It rejects
+[0], the zero class. Use 0 in both tests, as in the definition on PDF 74.
+This repairs the kernel step above.</p>
+</div></details>
+<a href="#classes">Retry the class test</a>
+</div></details>
+</section>
+<section id="fractions" aria-labelledby="fraction-title">
+<div class="meta">Extension</div>
+<h2 id="fraction-title">Can we take on more inputs?</h2>
+<p>Let D be an integral domain, a commutative ring with 1 ≠ 0 and no
+nonzero factors of zero. Take its field of fractions K as given. Every
+element is a/b for a,b in D with b ≠ 0. Use the usual arithmetic
+and the rule a/b = c/d exactly when ad = cb. Write j for the embedding
+D → K sending a to a/1.</p>
+<p>Given a ring map f from D into a field F, we want a ring map H from K
+to F with H ∘ j = f. In addition to sums and products, both maps must preserve 1. Must f be injective? Does preserving 1 guarantee that distinct inputs stay distinct? Find a condition on denominators equivalent to the
+existence of H, and prove that equivalence. If H exists, is it unique?
+Is it injective?</p>
+<label>Your denominator test and proof<textarea rows="4" autocomplete="off"></textarea></label>
+<details><summary>Fraction hint 1 · One promise</summary><div>
+<p>Take any nonzero b. What promise have you made by agreeing to give 1/b
+a value? Write down one product.</p>
+</div></details>
+<details><summary>Fraction hint 2 · Two uses of multiplication</summary><div>
+<p>Apply H to b·(a/b) = a, viewing D inside K. Then try your formula
+on two names for the same fraction by applying f to the cross products.</p>
+</div></details>
+<details class="solution"><summary>Extend the map one denominator at a time</summary><div>
+<h3>What does an inverse cost?</h3>
+<p>For b ≠ 0, the product b·(1/b) = 1 gives f(b)H(1/b) = 1.
+So <strong>every nonzero b must have f(b) ≠ 0</strong>. Here F is a
+field, so 0 cannot have an inverse and every nonzero value has one.</p>
+<p>That test says precisely that f is injective. An injection separates b
+from 0. Conversely f(a) = f(c) gives f(a − c) = 0, forcing a − c = 0.</p>
+<h3>Try the forced value</h3>
+<p>Assume the test. The equation b·(a/b) = a forces f(b)H(a/b) = f(a),
+so try H(a/b) = f(a)/f(b). For two names a/b = c/d we get</p>
+<p>f(a)f(d) = f(ad) = f(cb) = f(c)f(b).</p>
+<p>Both denominator images are nonzero, so cross multiplication gives equal
+answers in F. Choose any name for each element of K. We now have a
+function independent of that choice.</p>
+<h3>Put the arithmetic through</h3>
+<p>The domain assumption keeps bd nonzero. On sums our rule gives</p>
+<p>H((ad + bc)/bd) = (f(a)f(d) + f(b)f(c))/f(bd)
+= f(a)/f(b) + f(c)/f(d),</p>
+<p>since f(bd) = f(b)f(d). On products it gives</p>
+<p>H(ac/bd) = f(ac)/f(bd) = (f(a)/f(b))(f(c)/f(d)).</p>
+<p>And H(a/1) = f(a)/1 = f(a), which checks the extension, zero and 1.</p>
+<h3>Only one map, and no new collisions</h3>
+<p>Every element has a name a/b. On every such name the forced value
+applies, so the extension is unique. If H(a/b) = 0 then f(a) = 0,
+since f(b) ≠ 0. Thus a = 0 and a/b = 0. Applying this to a difference
+with equal outputs shows H is injective.</p>
+<p>Preserving 1 alone? On the three-mark clock, reduction sends 1 to 1
+but loses 3. That single lost integer matters as soon as we ask for 1/3.</p>
+<a href="#fractions">Retry the denominator test</a>
+</div></details>
+</section>
+<section id="return" aria-labelledby="prime-title">
+<div class="meta">Return to the clock</div>
+<h2 id="prime-title">What changes with another prime?</h2>
+<p>Choose any positive prime p. Use the ring map ρ reducing integers
+modulo p into the field 𝔽ₚ. Write (n) for the ideal of multiples of n.
+A ring map preserves sums, products and 1. You may use that a ring map kills (n), meaning that it sends every member to 0, exactly when it kills n.</p>
+<ol>
+<li><p>Suppose the input is a class modulo 2p. Can you always recover
+ρ from it by a unique ring map? What about modulo p + 1?</p></li>
+<li><p>Can a ring map on all the rationals agree with ρ on integers?
+Describe the role of 1 in your answer.</p></li>
+<li><p>Keep only integer pairs a/b with b ≠ 0 and ρ(b) ≠ 0.
+Do two such names for one rational always give the same value ρ(a)/ρ(b)?
+Can you find such a name for 1/p? Compare 1/1 with p/p.</p></li>
+</ol>
+<label>Your tests for a prime p<textarea rows="4" autocomplete="off"></textarea></label>
+<details><summary>Prime hint 1 · What is demanded of p?</summary><div>
+<p>For a quotient, look for a number that becomes zero. For a fraction,
+look for a number that needs an inverse.</p>
+</div></details>
+<details><summary>Prime hint 2 · Allow a new spelling</summary><div>
+<p>Reduce the two generators separately. For the last question, suppose
+a/b = 1/p and cross multiply <em>in ℤ</em> before reducing.</p>
+</div></details>
+<details class="solution"><summary>Compare the two demands</summary><div>
+<h3>A lost input helps</h3>
+<p>ρ(p) = 0, so ρ(2p) = 2·0 = 0. The whole ideal (2p) goes to zero.
+The class test gives exactly one ring map sending [n] to ρ(n).
+For p = 3 this answers the question about a remainder modulo 6.
+But ρ(p + 1) = 0 + 1 = 1 ≠ 0. The class of p + 1 is zero modulo
+p + 1, so that quotient cannot work.</p>
+<h3>The same loss hurts</h3>
+<p>ρ(1) = 1. Yet p ≠ 0 in ℤ and ρ(p) = ρ(0),
+so ρ is not injective. The denominator test rules out an extension to ℚ.
+A unit-preserving map out of a domain can fail this test.</p>
+<h3>What can we rescue?</h3>
+<p>On two allowed names a/b = c/d the cross products agree in ℤ.
+Reducing gives ρ(a)ρ(d) = ρ(c)ρ(b), so division is legitimate and
+the two reduced fractions agree.</p>
+<p>But a/b = 1/p forces b = ap. Then ρ(b) = 0, so no name works.
+For 1 we have a choice. The name p/p asks us to divide 0 by 0,
+whereas 1/1 gives 1. Rejecting a name and rejecting a number
+are different decisions.</p>
+<p>On the original clock, decide which kind of rejection you made
+for each of 3/6 and 1/3.</p>
+<a href="#half">Back to the half</a>
+</div></details>
+</section>
+<details class="evidence"><summary>Sources and checks · contains answers</summary><div>
+<p>This is an original reading of Roman III, <cite>Ring Theory</cite> 2.0.0.
+The questions and prime tests are Archē’s. See
+<a href="../sources/R.p073-076.maps.json">Roman 3</a> for the projection and
+the induced map (PDF 73–75), the <a href="../sources/R.p089-092.domains.json">domain convention</a>
+(PDF 89), the <a href="../sources/R.p105-108.names.json">fraction laws</a> (PDF 107–108)
+and <a href="../sources/R.p109-112.maps.json">Roman 4</a> for the containing
+field (PDF 109–110).</p>
+<p>The proofs and practice are drafts. Inspect the argument for each part.</p>
+<ul>
+<li><a href="../atoms/forced-maps/x.ring.forced.half.solution.yaml">The clock</a></li>
+<li><a href="../atoms/forced-maps/ring.forced.descent.proof.yaml">Class proof</a> ·
+<a href="../atoms/forced-maps/ring.forced.image.proof.yaml">Image</a> ·
+<a href="../atoms/forced-maps/ring.forced.fibre.witness.yaml">Kernel correction</a></li>
+<li><a href="../atoms/forced-maps/ring.forced.denominators.proof.yaml">Denominator test</a> ·
+<a href="../atoms/forced-maps/ring.forced.extension.proof.yaml">Fraction proof</a> ·
+<a href="../atoms/forced-maps/ring.forced.embedding.proof.yaml">Injection</a></li>
+<li><a href="../atoms/forced-maps/ring.forced.unit.witness.yaml">Prime witness</a> ·
+<a href="../atoms/forced-maps/x.ring.forced.prime.solution.yaml">Prime solution</a></li>
+</ul>
+<p><a href="../evidence/forced-maps.md">Proof guide</a> ·
+<a href="../../lean/Arche/Lessons/Rings/ForcedMaps.lean">Lean source</a> ·
+<a href="../../tests/forced_maps.lean">Import checks</a></p>
+</div></details>
+</main></html>

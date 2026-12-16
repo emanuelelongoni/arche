@@ -1,0 +1,46 @@
+id: ring.forced.embedding.proof
+kind: proof
+cluster: forced-maps
+status: draft
+body: Apply the forced formula. If H(a/b) = 0 the denominator survives, so f(a) = 0. The denominator
+  test gives injectivity of f, hence a = 0 and a/b = 0. Apply this zero test to the difference of inputs
+  with equal outputs.
+source:
+  path: library/sources/R.p109-112.maps.json
+  part: embedding.proof
+references:
+- arche.forced.fractions.answer
+requires:
+- atom: ring.forced.extension.proof
+  capability: apply
+  reason: Use the inverse equation and the forced formula for any extension.
+- atom: ring.forced.denominators.proof
+  capability: apply
+  reason: Apply injectivity to the numerator and zero.
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Take a name for each difference and use the field zero test.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Read a zero difference as equality.
+proves: ring.forced.embedding
+lean:
+  path: lean/Arche/Lessons/Rings/ForcedMaps.lean
+  declaration: Arche.ForcedMaps.embedding
+  scope: forced, div_eq_zero_iff and the surviving denominator give a zero numerator via denominatorTest.
+    byDifference closes.
+steps:
+- id: formula
+  output: Multiply by b and use nonvanishing.
+- id: numerator
+  output: A zero output forces a zero numerator.
+  after:
+  - formula
+- id: inject
+  output: Apply this to a difference.
+  after:
+  - numerator
+relations:
+- relation: illuminates
+  target: ring.forced.embedded
+  reason: Take an inclusion to recover the containing-field case.

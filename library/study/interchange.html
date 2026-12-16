@@ -53,9 +53,12 @@ td { text-align: center; padding: .5rem 1rem; border: 1px solid var(--quiet) }
 <p>Here is the continuity fact we quote. A family of paths with fixed ends varies continuously exactly when evaluating it at a variable time is jointly continuous in the parameters and time. This is the compact-open exponential law for the compact Hausdorff interval, restricted to paths with those ends. So we may work with continuous squares and, for deformations, with a third parameter u. The edges stay at o for every u.</p>
 <h3>Join once and turn the page</h3>
 <p>Join two squares horizontally, f on the left and g on the right. This is ordinary concatenation in ΩY. At s ≤ ½ use f(2s,t), and at s &gt; ½ use g(2s−1,t). Both prescriptions at the join would give o. We use the usual continuous path join.</p>
-<p>For a vertical join, <strong>transpose</strong> each square, join horizontally and transpose back. The transpose T sends f(s,t) to f(t,s), so it preserves the boundary and is continuous by the family fact. It fixes the all-constant square and doing it twice restores f. Thus V puts f above g using the same two half-interval rules in t.</p>
+<p>For a vertical join, <strong>transpose</strong> each square, join horizontally and transpose back. Write (Tf)(s,t) = f(t,s). Why is this still a loop of loops? Both coordinates of the swap (s,t) ↦ (t,s) are continuous projections, so the swap is continuous by the product criterion. Composing with f gives a jointly continuous square. Its edges are still constant, so the family criterion gives a loop at k.</p>
+<p>The transpose T has two useful properties. It fixes the all-constant square and doing it twice restores f. Thus V puts f above g using the same two half-interval rules in t.</p>
 <h3>Change both representatives</h3>
-<p>If f and g move through two deformations, run them with the same u. At each u join the deformed squares horizontally. This is continuous by the path homotopy concatenation rule, since the common edge stays at k. The ends still give k. For T, swap s and t at every u, leaving u alone. This is jointly continuous by the same family test, and the four constant edges are merely exchanged. Hence both constructions respect classes. In particular V does too, since it is three applications of T around a horizontal join.</p>
+<p>If f and g move through two deformations, run them with the same u. At each u join the deformed squares horizontally. This is continuous by the path homotopy concatenation rule, since the common edge stays at k. The ends still give k.</p>
+<p>For a deformation F(u,s,t), keep u fixed and transpose the other two clocks. The map (u,s,t) ↦ (u,t,s) is continuous because each coordinate is a continuous projection. Composing with F gives joint continuity in all three variables. The four edges stay constant at every u. The family criterion now gives a deformation of the transposed loops.</p>
+<p>Hence both constructions respect classes. In particular V does too, since it is three applications of T around a horizontal join.</p>
 <h3>Decide which equality needs time</h3>
 <p>Call the horizontal operation on classes H. Put e equal to the class of the all-constant square. A blank on the right makes you finish halfway through. A blank on the left makes you start halfway through. Use the usual fixed-end path homotopies that remove a final or initial pause. Thus H(x,e) = H(e,x) = x on <em>classes</em>. The clock on a representative has changed. For V, transpose, erase the same pause and transpose back. Since T fixes e and T twice is the identity, the very same e is a two-sided unit for V.</p>
 <h3>Cut in either order</h3>
@@ -69,7 +72,7 @@ td { text-align: center; padding: .5rem 1rem; border: 1px solid var(--quiet) }
 <p>Top left is a, top right b, bottom left c and bottom right d. Each clock independently doubles its first half and doubles then subtracts one on its second half. Thus the results agree on each quadrant, even as maps. Taking their classes gives interchange</p>
 <p class="rule">H(V(a,c), V(b,d))<br>= V(H(a,b), H(c,d)).</p>
 <h3>Spend the blanks twice</h3>
-<p>Use x,e above e,y. Erasing e in each column and each row gives H(x, y) = V(x, y). Now put e,y above x,e. The columns keep x then y but the rows keep y then x, giving H(x, y) = V(y, x) = H(y, x). So both operations coincide and commute. The group product reads <strong>rightmost first</strong>, so xy = H(y,x) and yx = H(x,y). That proves commutativity in π₁(ΩY,k).</p>
+<p>Take any two classes x and y. Either or both may equal e. Use x,e above e,y. Erasing e in each column and each row gives H(x, y) = V(x, y). Now put e,y above x,e. The columns keep x then y but the rows keep y then x, giving H(x, y) = V(y, x) = H(y, x). So both operations coincide and commute. The group product reads <strong>rightmost first</strong>, so xy = H(y,x) and yx = H(x,y). That proves commutativity in π₁(ΩY,k).</p>
 <h3>Return to the dimension in the question</h3>
 <p>Write n = m + 2. Take Y = ΩᵐX with Ω⁰X = X and use the constant loop at each new stage. We quote the identification in Bradley, Bryson and Terilla, Theorem 6.4 and the iteration leading to Corollary 6.4.1. It identifies the based sphere classes with π₁(ΩY,k), using the usual based loop model. Take the group law transported by that bijection F. In symbols,</p>
 <p class="rule">x · y = F⁻¹(F(x) F(y)).</p>
@@ -93,7 +96,7 @@ td { text-align: center; padding: .5rem 1rem; border: 1px solid var(--quiet) }
 <label for="tiles-note">My two readings</label>
 <textarea id="tiles-note" rows="3" autocomplete="off"></textarea>
 <details><summary>First hint · How much survives a join?</summary>
-<p>Try to get a single nonblank entry out of each row <em>and</em> each column using only the blank rule.</p></details>
+<p>Can you place the two extra blanks so each row <em>and</em> each column returns x or y by the blank rule? Either or both may equal e.</p></details>
 <details><summary>Second hint · Keep x in the left column</summary>
 <p>Try x at the top left and y at the bottom right. Now move x down and y up. Which reading sees any change?</p></details>
 <details class="solution"><summary>Read both squares</summary><div>

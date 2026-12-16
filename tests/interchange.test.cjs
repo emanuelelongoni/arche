@@ -31,6 +31,8 @@ test('read a square in either order and compare the two diagonals', async t => {
   assert.doesNotMatch(await read(square), /V\(y, x\)/)
   await note.fill('Does putting both in one row help?')
   await reveal(square, /^First hint/)
+  // There need not be any tiles except the unit.
+  assert.doesNotMatch(await read(square), /non[- ]?blank/i)
   assert.doesNotMatch(await read(square), /V\(y, x\)/)
   await reveal(square, /^Second hint/)
   assert.doesNotMatch(await read(square), /V\(y, x\)/)
@@ -92,6 +94,11 @@ for (const [width, scripts] of [[320, true], [1024, false]]) {
     }
     await reveal(loops, /^Work through/)
     const result = await read(loops)
+    // The family criterion needs continuity of the reindexing at both stages.
+    for (const swap of [/\(s,\s*t\)\s*↦\s*\(t,\s*s\)/, /\(u,\s*s,\s*t\)\s*↦\s*\(u,\s*t,\s*s\)/]) {
+      const argument = loops.getByRole('paragraph').filter({ hasText: swap })
+      assert.match(await read(argument), /continuous.*projection|projection.*continuous/i)
+    }
     for (const step of [/compact-open/, /transpose/, /homotop/i, /quadrant/,
       /unit/, /rightmost first/, /Theorem 6.4/, /Corollary 6.4.1/, /H\(x, y\) = V\(x, y\)/]) {
       assert.match(result, step)

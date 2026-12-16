@@ -168,3 +168,18 @@ The graph and anchor checks passed, as did the three scoped Python
 tests and five offline Chromium tests. Source coverage reports the
 exercise mapped and its passage partial. A fresh allocation journal
 without the private edition can still show missing source access.
+
+## Repairs after review of a90ecbbe
+
+The descent proof now applies [the product criterion](../atoms/top-limits/top.limits.quoted-product.yaml)
+before the family criterion at both the edge and deformation steps.
+In `turn` and `turnFamily` the coordinate projections give continuity
+of the swapped evaluations. In the two diagonal fillings, x and y can
+each equal e, including when the constant class is the only one.
+The first tile hint now allows this as well.
+
+The descent and double-loop fingerprints were refreshed against the
+revised prose. Both statement files, the Lean source, the public import
+and the pins are byte-identical to their inputs at `475b99af`.
+The original Lean run is retained. No fresh Lean run or independent
+approval of the repairs is claimed.

@@ -3,12 +3,15 @@ kind: proof
 cluster: top-interchange
 status: draft
 body: Keep deformation time separate from the two clocks. Since f starts and ends at k and every f(s)
-  starts and ends at o, all four edges have value o. Swapping s and t is jointly continuous and only
-  exchanges edges, so T is a square by the family criterion. It fixes the constant square and applying
-  it twice restores f. For a homotopy F(u,s,t) use F(u,t,s) at the same u. Joint continuity persists
-  and the same edge check applies for every u. Horizontal joins follow both homotopies at common time
-  u by path concatenation in ΩY. Transpose each homotopy, join, and transpose back for V. Each change
-  of representatives therefore gives the same output class.
+  starts and ends at o, all four edges have value o. The swap (s,t) ↦ (t,s) has continuous coordinate
+  projections, so it is continuous by the product criterion. Composing with f gives a jointly
+  continuous square with the edges exchanged. By the family criterion Tf is a loop at k. T fixes
+  the constant square and applying it twice restores f. For a homotopy F(u,s,t), the three outputs
+  of (u,s,t) ↦ (u,t,s) are continuous projections, so the product criterion again gives continuity.
+  Composing with F gives joint continuity in all three variables. The same edge check at each u
+  and the family criterion give a homotopy between the transposed loops. Horizontal joins follow
+  both homotopies at common time u by path concatenation in ΩY. Transpose each homotopy, join,
+  and transpose back for V. Each change of representatives therefore gives the same output class.
 source:
   path: library/sources/B.x6.4.json
   part: descent.proof
@@ -22,6 +25,10 @@ requires:
   reason: Read a loop class at the indicated point with both ends fixed. Products run the right factor
     first.
   capability: read
+- atom: top.limits.quoted-product
+  reason: At edges and family, use the continuous coordinate projections to prove continuity
+    of (s,t) ↦ (t,s) and (u,s,t) ↦ (u,t,s) before applying the family criterion.
+  capability: apply
 - atom: top.exponential.trips
   reason: Joint continuity in the interval time and all other parameters is the compact-open family
     criterion. Use the interval case on the fixed-end subspace.
@@ -32,9 +39,9 @@ requires:
 proves: top.interchange.descent
 steps:
 - id: edges
-  output: The transpose preserves all four constant edges.
+  output: The continuous swap preserves all four constant edges and gives a loop at k.
 - id: family
-  output: Transposing at each u gives the required homotopy.
+  output: Swapping the clocks continuously while retaining u gives the required homotopy.
   after:
   - edges
 - id: join

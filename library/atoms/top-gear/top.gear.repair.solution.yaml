@@ -1,0 +1,83 @@
+id: top.gear.repair.solution
+kind: solution
+cluster: top-gear
+status: draft
+body: With signed steps the mark returns precisely at multiples of three. Match k + 3ℤ to e(j + k),
+  comparing labels modulo three for injectivity and using i − j for surjectivity. Zero goes to the
+  mark and both ways of adding n agree. Switching to −1 reverses the cycle and leaves the multiples
+  of three unchanged. Three fixes all teeth and its multiples miss one. Translate by j and rescale
+  the long circle to give F(⟨s⟩) = [(j + s)/3]. This extends the matching, projects to [s] and traces
+  the lift from one tooth to the next.
+source:
+  path: library/study/dial.html
+  first: 176
+  last: 206
+references: []
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: top.gear.log
+  capability: read
+  reason: Read the marked ring of teeth and count signed steps in the old orientation.
+- atom: grp.actions.action
+  capability: read
+  reason: Read the identity and product laws for a left action in form 1.
+- atom: grp.pointed.pointing
+  capability: read
+  reason: Read the mark condition at the identity coset as well as equivariance.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: Read only the action by left translation, in additive notation.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Read the fixing condition at a specified point.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Ask whether every winding is an integer multiple of the proposed generator.
+- atom: top.limits.quoted-quotient
+  capability: read
+  reason: Use the quotient topology on classes modulo the given period.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with continuous paths on the unit interval and loop classes relative to both endpoints,
+    right factor first.
+- atom: top.gear.rescale
+  capability: apply
+  reason: Translate on the long circle, then use the rescaling homeomorphism with periods three and
+    one.
+- atom: top.gear.marked.proof
+  capability: apply
+  reason: Extend the matched integer names k + H ↦ e(j + k) to real positions.
+- atom: top.gear.motion.proof
+  capability: apply
+  reason: Apply the rule that command n takes e(k) to e(k + n).
+- atom: top.gear.labels.proof
+  capability: apply
+  reason: Use the full list of labels above zero and recognise equality by divisibility of their difference.
+- atom: grp.cosets.eg-residue-classes
+  capability: apply
+  reason: Use the representative criterion for integer cosets and division with remainder at modulus
+    three.
+- atom: top.gear.generator.proof
+  capability: apply
+  reason: Compare the reverse cycle and the proposed triple generator.
+- atom: top.gear.rebuild.proof
+  capability: apply
+  reason: Check all real positions and the passage between consecutive ticks.
+solves: top.gear.repair
+steps:
+- id: name
+  output: Recover the marked coset action.
+- id: reverse
+  output: Test −1 and three as generators.
+  after:
+  - name
+- id: recover
+  output: Extend to the long circle above the visible one.
+  after:
+  - reverse
+lean:
+  declaration: Arche.Gear.repairAnswer
+  path: lean/Arche/Lessons/Gear.lean
+  scope: Combine stabiliser, marked, shift, orientation, reversed, rebuild and strip for each mark.

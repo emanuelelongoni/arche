@@ -1,0 +1,34 @@
+id: top.gear.lifting
+kind: statement
+cluster: top-gear
+status: draft
+body: A covering splits over a neighbourhood of each point into disjoint open pieces mapped homeomorphically
+  to that neighbourhood. Multiplication by a nonzero integer on C gives a covering, in particular
+  p. For a covering, any continuous path and one start above its beginning give exactly one continuous
+  lift. A homotopy fixing both ends preserves the lifted endpoint from a common start.
+source:
+  path: library/study/dial.html
+  first: 68
+  last: 79
+references: []
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with continuous paths on the unit interval and loop classes relative to both endpoints,
+    right factor first.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets, inverse images and continuity of maps.
+annotations:
+  quoted:
+  - Mathlib AddCircle.isAddQuotientCoveringMap_zsmul, IsAddQuotientCoveringMap.isCoveringMap, IsCoveringMap.eq_liftPath_iff
+    and IsCoveringMap.liftPath_apply_one_eq_of_homotopicRel.
+lean:
+  declaration: Arche.Gear.liftingTheorem
+  path: lean/Arche/Lessons/Gear.lean
+  scope: Use the nonzero integer covering theorem, general path lifting with uniqueness and endpoint
+    invariance. See covering at 3, fixedEnds for the loop instance of homotopy invariance and follow
+    for uniqueness on the n-turn path.

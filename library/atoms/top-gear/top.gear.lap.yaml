@@ -1,0 +1,63 @@
+id: top.gear.lap
+kind: problem
+cluster: top-gear
+status: draft
+body: For p([r]) = [3r] on the unit circle, find every hidden start over [0]. Lift t ↦ [t] from each.
+  Is a continuous hidden motion forced with the start given? Without it? Explain what happens under
+  a path homotopy fixing the ends. For all loops at [0], find the action on the possible starts, prove
+  it transitive and compute each stabiliser. How much of a trip can the pair of hidden readings tell
+  you?
+source:
+  path: library/study/dial.html
+  first: 32
+  last: 53
+references: []
+task:
+  tools: Real arithmetic, integer division with remainder, continuity of affine maps and the circle
+    projection, and the quoted covering, lifting and winding results.
+  hints:
+  - prompt: At one frame [r], which real numbers have that reading? Work backwards through the gear
+      rule before trying to move anything.
+    requires:
+    - atom: top.gear.dials
+      capability: read
+      reason: Read the period-one circle, the gear p and the fibre above a position.
+  - prompt: Try a real starting position k/3 for an integer k. What constant speed would project to
+      n turns in unit time? Check continuity before appealing to uniqueness.
+    requires:
+    - atom: top.gear.dials
+      capability: read
+      reason: Read the period-one circle, the gear p and the fibre above a position.
+    - atom: top.loops.paths
+      capability: read
+      reason: Work with continuous paths on the unit interval and loop classes relative to both endpoints,
+        right factor first.
+    - atom: top.limits.continuity
+      capability: read
+      reason: Read open sets, inverse images and continuity of maps.
+    - atom: top.gear.lifting
+      capability: apply
+      reason: Use the covering hypothesis and the chosen starting point in the lifting theorem.
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with continuous paths on the unit interval and loop classes relative to both endpoints,
+    right factor first.
+- atom: grp.actions.action
+  capability: read
+  reason: Read the identity and product laws for a left action in form 1.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Ask for a nonempty set on which every point is reachable from any other.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Read the fixing condition at a specified point.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets, inverse images and continuity of maps.
+- atom: top.gear.lifting
+  capability: read
+  reason: Read the definition of a continuous lift with the start specified.

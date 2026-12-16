@@ -2,6 +2,13 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+[Which needle moved?](dial.html) follows a visible turn through a gear.
+Start with [the film](dial.html#lap) or [a repair](dial.html#repair).
+The repair gives away part of the film puzzle. Both questions work
+offline without scripts. Close the detour or proof tab to return to
+the notes in your open tab. The [proof guide](../evidence/dial.md)
+includes answers.
+
 [Can a blank change the order?](interchange.html) ties
 [Exercise 6.4](interchange.html#loops) in Bradley, Bryson and Terilla
 to [two tiles](interchange.html#tiles) and [two switches on three lights](interchange.html#switches).

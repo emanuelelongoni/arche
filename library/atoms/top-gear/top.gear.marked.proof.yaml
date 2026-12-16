@@ -1,0 +1,64 @@
+id: top.gear.marked.proof
+kind: proof
+cluster: top-gear
+status: draft
+body: In the log add n to a label. A command fixes the chosen mark exactly when three divides n. Two
+  proposed partners coincide iff the difference of their commands is in 3ℤ, giving well-definedness
+  and injectivity. Every fibre point is e(i) and comes from i − j. Zero reaches the mark. Translating
+  either way yields e(j + k + n). Replacing i by j as mark adds j − i to every output.
+source:
+  path: library/study/dial.html
+  first: 176
+  last: 186
+references: []
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: top.gear.log
+  capability: read
+  reason: Read the marked ring of teeth and count signed steps in the old orientation.
+- atom: grp.actions.action
+  capability: read
+  reason: Read the identity and product laws for a left action in form 1.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Read the fixing condition at a specified point.
+- atom: grp.cosets.eg-residue-classes
+  capability: apply
+  reason: Use the representative criterion for integer cosets and division with remainder at modulus
+    three.
+- atom: grp.pointed.pointing
+  capability: read
+  reason: Read the mark condition at the identity coset as well as equivariance.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: Read only the action by left translation, in additive notation.
+- atom: top.gear.labels.proof
+  capability: apply
+  reason: Use the full list of labels above zero and recognise equality by divisibility of their difference.
+- atom: top.gear.motion.proof
+  capability: apply
+  reason: Apply the rule that command n takes e(k) to e(k + n).
+proves: top.gear.marked
+steps:
+- id: return
+  output: Every mark gives H = 3ℤ.
+- id: match
+  output: Coset equality is exactly partner equality.
+  after:
+  - return
+- id: reach
+  output: Use i − j for the preimage.
+  after:
+  - match
+- id: translate
+  output: Check the mark, every translation and the change of mark.
+  after:
+  - reach
+lean:
+  declaration: Arche.Gear.matching
+  path: lean/Arche/Lessons/Gear.lean
+  scope: Use stabiliser, sameName in both directions, matchTooth by quotient descent, then marked
+    for the pointed bijection and equivariance. shift compares marks. motion identifies the logged
+    move with monodromy.

@@ -120,6 +120,7 @@ import Arche.Lessons.Rings.IdealChains
 import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
 import Arche.Lessons.Loops
+import Arche.Lessons.Gear
 import Arche.Lessons.Interchange
 import Arche.Lessons.Family
 import Arche.Lessons.CountableBase

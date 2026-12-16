@@ -1,0 +1,33 @@
+id: top.gear.winding
+kind: statement
+cluster: top-gear
+status: draft
+body: Winding identifies π₁(ℝ/ℤ,[0]) with additive ℤ. For any integer n the film t ↦ [nt] has winding
+  n.
+source:
+  path: library/study/dial.html
+  first: 80
+  last: 86
+references:
+- B.p134-137.circle
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with continuous paths on the unit interval and loop classes relative to both endpoints,
+    right factor first.
+annotations:
+  quoted:
+  - Mathlib AddCircle.windingNumberIso and AddCircle.windingNumber_zsmulLoop.
+relations:
+- relation: illuminates
+  target: top.loops.winding
+  reason: The winding convention there uses a four-unit lap. Here one turn has length one.
+lean:
+  declaration: Arche.Gear.unitWinding
+  path: lean/Arche/Lessons/Gear.lean
+  scope: The winding isomorphism gives bijectivity and the multiplication rule. At period one, frame
+    checks the representative and winds quotes the corresponding winding value. See byWinding for
+    injectivity.

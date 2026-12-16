@@ -1,0 +1,27 @@
+id: top.gear.returns
+kind: statement
+cluster: top-gear
+status: draft
+body: Each stabiliser in winding coordinates is 3ℤ. The windings taking e(i) to e(j) are exactly j
+  − i + 3ℤ, so the two readings do not distinguish n from n + 3.
+source:
+  path: library/study/dial.html
+  first: 124
+  last: 130
+references: []
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: top.gear.labels
+  capability: read
+  reason: Use e(k) = [k/3] above the visible origin.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Read the fixing condition at a specified point.
+- atom: grp.cosets.eg-residue-classes
+  capability: read
+  reason: Read a coset of a subgroup of integer multiples as a residue class.
+- atom: top.gear.motion
+  capability: read
+  reason: Identify commands with lifted endpoints of loop classes.

@@ -178,6 +178,10 @@ async function exercise(page, route, scripted) {
 // These readings keep all attempts in one document and show one question at a time.
 // Traverse each twice so every evidence visit protects all the notes.
 const questionSets = {
+  'library/study/dial.html': {
+    entries: ['#lap', '#repair'],
+    expected: /Gear|M081/
+  },
   'library/study/cube-routes.html': {
     entries: ['#missing', '#moves', '#series', '#exchange'],
     expected: /CubeRoutes|F\.p147-150\.cube/

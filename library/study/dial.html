@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which needle moved? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<style>
+  main { overflow-wrap: anywhere }
+  .rule { color:var(--green); text-align:center }
+  svg .rim { fill:none; stroke:currentColor; stroke-width:1.5 }
+  @supports selector(section:has(:target)) {
+    main:has(section:target,section :target) section:not(:target):not(:has(:target)),
+    main:not(:has(section:target,section :target)) section:not(#lap) { display:none }
+  }
+</style>
+<header><strong>Archē</strong> Paths and actions</header>
+<main>
+<div class="meta">Circle coverings <span>Draft</span></div>
+<h1>Which needle moved?</h1>
+<p class="lead">Watch a dial turn once and stop at zero. Behind the
+panel a second needle drives it. You could swear you saw that needle
+point up at the start. A friend remembers a different position. Can
+you settle the argument from a perfect film of the front?</p>
+<p class="note">Keep this tab open. Reloading may erase notes. Nothing is sent or
+graded. With scripts off, browser search may reveal answers. The repair
+gives away part of the film puzzle.</p>
+<nav class="note"><a href="#lap">One lap</a> · <a href="#repair">Try a repair</a></nav>
+
+<section tabindex="-1" id="lap" aria-labelledby="turn">
+<h2 id="turn">One lap on film</h2>
+<p>Measure position in turns, positive anticlockwise. On either dial
+C = ℝ/ℤ write [r] for the position r turns from the top. Two readings
+coincide exactly when their difference is an integer. Give C the quotient
+topology. The gear rule from hidden to visible is <b>p([r]) = [3r]</b>.
+Time t runs from 0 to 1.</p>
+<svg viewBox="0 0 310 142" role="img" aria-label="The hidden needle has unknown start and finish. The visible needle goes from the top round anticlockwise back to the top. The map p runs from hidden to visible.">
+  <circle class="rim" cx="65" cy="58" r="44"/><circle class="rim" cx="245" cy="58" r="44"/>
+  <text x="65" y="65">?</text>
+  <path d="M119 58h69l-8 -6m8 6 -8 6M245 58V14M229 24a37 37 0 1 0 32 0m0 0 2 9m-2 -9 9 -1"/>
+  <circle cx="245" cy="58" r="3"/>
+  <text x="155" y="45">p</text><text x="65" y="132">hidden</text><text x="245" y="132">visible</text>
+</svg>
+<p><b>Take the whole case.</b> Find every hidden start above [0].
+Lift the film t ↦ [t] from each. Is a continuous hidden motion forced
+with the start given? Without it? Explain what happens under a path
+homotopy fixing the ends. For all loops at [0], find the action on
+the possible starts, prove it transitive and compute each stabiliser.
+How much of a trip can the pair of hidden readings tell you?</p>
+<label for="case">My prediction and the reason for it</label>
+<textarea id="case" autocomplete="off" rows="3"></textarea>
+<p class="note">Use real arithmetic, integer division with remainder and continuity
+of sums, scaling and the circle projection. You may quote the results below.</p>
+<fieldset>
+<legend>Choose a way in</legend>
+<label><input type="radio" name="entry" value="learn" checked>Remind me about actions</label>
+<label><input type="radio" name="entry" value="known">I know actions</label>
+</fieldset>
+<p class="guided">The <b>fibre</b> at a reading is the set of all positions
+giving it. Treat each trip back to the same reading as a command on
+that set. The identity command must do nothing. In a product gh, do h
+first and then g. These are the rules of a left action. Can you reach
+any point from any other? That is transitivity. Which commands return
+a particular point to itself? They form its stabiliser.</p>
+<p class="short">Use left actions on the fibre p⁻¹{[0]}, the possible starts.
+Read products rightmost first.</p>
+<h3>What guarantees a fair test?</h3>
+<p>A covering has a neighbourhood of each visible point over which the
+inverse image splits into disjoint open pieces, each mapped
+homeomorphically onto the neighbourhood. We quote the covering theorem
+for multiplication by a nonzero integer on C. It applies to 3.</p>
+<p><b>Path lifting.</b> For a covering, give a continuous path downstairs
+and one point above its beginning. There is exactly one continuous
+path from that point projecting to the given path. Under a continuous
+deformation of the path with both ends fixed, the lifted endpoint
+stays the same for that same start.</p>
+<p class="note">Quoted from Mathlib, IsCoveringMap.eq_liftPath_iff and
+IsCoveringMap.liftPath_apply_one_eq_of_homotopicRel. The second result
+lets us speak of the action of loop classes, called monodromy.</p>
+<p><b>Winding.</b> In the fundamental group π₁(C,[0]), loops are taken
+up to those fixed-end deformations. The product gh follows h then g.
+Quote the winding isomorphism to additive ℤ. The loop t ↦ [nt] has
+winding n for every integer n. These are turns of period one.</p>
+<p class="note"><a href="loops.html" target="_blank" rel="noopener">Visit loops in a new tab</a>
+for another use of winding, with four units per turn there. Close it and
+<a href="#case">resume the film</a>.</p>
+<details><summary>First hint · Pause the film</summary><div>
+<p>At one frame [r], which real numbers have that reading? Work
+backwards through the gear rule before trying to move anything.</p>
+</div></details>
+<details><summary>Second hint · Play in slow motion</summary><div>
+<p>Try a real starting position k/3 for an integer k. What constant
+speed would project to n turns in unit time? Check continuity before
+appealing to uniqueness.</p>
+</div></details>
+<details class="solution"><summary>Check my lap and the two memories</summary><div>
+<h3>1 · Label the hidden positions</h3>
+<p>The film loses whole turns. Keep an integer to record the loss.
+At frame [r] the equation [3s] = [r] means 3s − r is some integer k.
+Hence the hidden positions are exactly</p>
+<p class="rule">D(r,k) = [(r + k)/3].</p>
+<p>Two labels i and j give the same position just when (i − j)/3 is
+an integer. Divide labels by three and keep the remainder. Each fibre
+has exactly three points, since 0, 1, 2 suffice and no two of them
+differ by a nonzero multiple of three. Write e(k) = D(0,k).</p>
+<h3>2 · Follow a single label</h3>
+<p>For the n-turn film take</p>
+<p class="rule">L(k,n,t) = [(k + nt)/3].</p>
+<p>This is continuous. Tripling gives [k + nt] = [nt] because k is
+integral. It starts at e(k), so the lifting theorem forces this very
+motion. At time 1 it reaches e(k + n). In particular one positive turn
+gives the cycle <b>0 → 1 → 2 → 0</b> on labels.</p>
+<p>Forget the start and even the whole film fails to decide. L(0,1,t)
+and L(1,1,t) project to exactly the same motion and begin at distinct
+points. They even finish at different points, e(1) and e(2).</p>
+<h3>3 · Trade a film for its winding</h3>
+<p>A loop of winding n has the same class as the n-turn film, by
+injectivity of winding. The fixed-end lifting theorem therefore gives
+the same final reading from each chosen start. The action is</p>
+<p class="rule">n · e(k) = e(k + n).</p>
+<p>Zero leaves every point alone. Applying n then m adds n then m,
+the same as adding m + n. In particular −n undoes n. To get from
+e(i) to e(j), choose j − i. Thus the action is transitive.</p>
+<h3>4 · Read the two needles again</h3>
+<p>Fixing e(k) means k + n and k differ by a multiple of three.
+Every stabiliser is therefore <b>3ℤ</b>, even if you change the hidden
+start. More generally, from e(i) to e(j) the possible windings are
+exactly j − i + 3ℤ. Each is realised by its own n-turn film. You can
+tell a residue, even though no pair of final and initial readings can
+distinguish a winding from that winding plus three.</p>
+<p class="note">If your calculation forces the hidden needle back to zero,
+check whether you imposed the visible endpoint upstairs too.</p>
+<a href="#case">Return to my lap</a> · <a href="#repair">Take the repair job</a>
+</div></details>
+</section>
+
+<section tabindex="-1" id="repair" aria-labelledby="job">
+<h2 id="job">Repair the dial</h2>
+<p>A repairer has lost the gear drawing. What survives is a command
+log. Windings form the additive group ℤ. Starting at a marked tooth,
+command n advances n steps round a ring of three, negative steps
+going backwards. Each old positive turn advances one tooth
+anticlockwise. An assistant has now marked another tooth and calls
+a clockwise turn positive.</p>
+<p>Recover the ring as a coset action. Let H be the subgroup of windings
+returning to the mark. A coset k + H remembers k up to addition of
+a member of H. Give a bijection from these cosets to the teeth taking
+H to any chosen mark and respecting all commands. Under the new
+generator, which way do the teeth move? Does H change? What if the
+assistant tries to use three old turns as the generator?</p>
+<p>Now <b>put the motion back</b>. Use C = ℝ/ℤ in turns with increasing
+coordinates anticlockwise and [r] the class of r. Recover the gear
+p([r]) = [3r] by imposing the same return periods H on a <em>real</em>
+coordinate s. Give a homeomorphism from the resulting circle to the
+hidden dial that takes the integer cosets to the positions over [0],
+and check where each real s projects. Take tooth k to be e(k) = [k/3]
+and the chosen mark e(j). Use the old orientation for this drawing.</p>
+<label for="plan">My command log and drawing</label>
+<textarea id="plan" rows="3" autocomplete="off"></textarea>
+<p class="note">Use integer arithmetic and two quoted facts. Translation by a fixed
+amount on a circle is a homeomorphism, a continuous bijection with continuous
+inverse. For positive periods a and b, taking [s] modulo a to [sb/a] modulo b
+is also a homeomorphism. No classification of coverings is assumed.</p>
+<p class="note"><a href="pointed-action.html#maps" target="_blank" rel="noopener">Visit marked actions in a new tab</a>.
+Close it and <a href="#plan">resume my repair</a>.</p>
+<details><summary>First hint · Keep a single mark</summary><div>
+<p>If two commands leave this mark at the same tooth, what can you
+say about the difference of the commands? Try undoing the second.</p>
+</div></details>
+<details><summary>Second hint · Let a turn cost one unit</summary><div>
+<p>On a line, place a tick at every integer. How long a strip closes
+up? Adjust the origin for the chosen mark, then rescale that strip
+to one hidden turn.</p>
+</div></details>
+<details class="solution"><summary>Check my repair and the new instructions</summary><div>
+<h3>1 · Name a tooth by a journey</h3>
+<p>Use the three labels in increasing order modulo three. Command n
+adds n to a label. Thus it returns the mark just when 3 divides n,
+so H = 3ℤ. Indeed e(i) = e(k) exactly when (i − k)/3 is an integer,
+and these labels exhaust the fibre since [3s] = [0] makes 3s integral.</p>
+<p>Send <b>k + H ↦ e(j + k)</b>. Two outputs coincide exactly when
+the difference of the commands is in H. This proves both that the
+rule makes sense and that it is injective. To reach e(i) choose
+k = i − j. The coset H goes to e(j). Adding n to the coset or
+moving its partner by n gives the same tooth e(j + k + n).
+Moving the mark from e(i) to e(j) adds j − i to every partner and leaves H alone.</p>
+<h3>2 · Read the new instructions in the old labels</h3>
+<p>One new turn is −1. It sends <b>0 → 2 → 1 → 0</b>. Command n now
+acts by −n. This still supplies every old winding m, by choosing −m.
+The return condition 3 ∣ −n is equivalent to 3 ∣ n. Here ∣ means
+“divides”. Three old turns act trivially on every tooth and no integer number
+of such turns makes one old turn.</p>
+<h3>3 · Fill the gaps between teeth</h3>
+<p>Take the same H inside ℝ. The strip becomes ℝ/3ℤ. Write ⟨s⟩ for
+its points. Recover the whole hidden circle by</p>
+<p class="rule">F(⟨s⟩) = [(j + s)/3].</p>
+<p>First translate by j on the long circle, a homeomorphism with
+inverse translation by −j. Then use the rescaling theorem from period
+three to period one. At integers this is exactly our tooth matching.
+At every real s the gear gives p(F(⟨s⟩)) = [j + s] = [s]. The
+projection of the long circle therefore agrees everywhere with the
+original covering after this change of coordinates.</p>
+<p>Play the film t ↦ [t] for one visible lap. Put s = k + t.
+For 0 ≤ t &lt; 1 this gives [(j + k + t)/3] upstairs, projecting to [t].
+At t = 1 it meets e(j + k + 1), the partner of the next tick.
+The cosets supplied the join. The real coordinate supplies the motion between ticks.</p>
+<p class="note">A drawing can run either way. Check the equation with
+p before comparing marks. If it gives [−s], check the orientation of
+the visible dial as well.</p>
+<a href="#case">Back to the film with the repaired dial</a>
+</div></details>
+</section>
+<details class="evidence"><summary>Inspect the evidence · includes answers</summary><div>
+<p>This is an original investigation. Bradley, Bryson and Terilla §6.2
+supplies the loop conventions. The covering arguments use the quoted
+Mathlib results. In the <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Gear.lean">Lean source</a>,
+look for <code>follow</code>, <code>twoStarts</code>, <code>byWinding</code>
+and <code>logbook</code> for the film. For the repair see <code>marked</code>,
+<code>orientation</code>, <code>rebuild</code> and <code>strip</code>.</p>
+<p>The <a target="_blank" rel="noopener" href="../../tests/dial.lean">import checks</a>
+and <a target="_blank" rel="noopener" href="../evidence/dial.md">proof and source guide</a>
+open separately or download. Close any new tab to resume here.</p>
+</div></details>
+</main>
+</html>

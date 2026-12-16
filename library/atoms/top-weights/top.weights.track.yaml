@@ -1,0 +1,22 @@
+id: top.weights.track
+kind: object
+cluster: top-weights
+status: draft
+body: On ℝ the left station reports 8 where x < 2 and the right reports 20 where x > −2. The proposed
+  scores are a(x) = max(1 − x, 0) and b(x) = max(1 + x, 0) respectively.
+source:
+  path: library/study/weights.html
+  first: 167
+  last: 173
+references: []
+requires:
+- atom: top.family.line
+  capability: read
+  reason: Read values in the ordinary real line.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Read the real inequalities and finite arithmetic.
+lean:
+  path: lean/Arche/Lessons/Weights.lean
+  declaration: Arche.Weights.score
+  scope: Use false for left, true for right. See zone for the territories and blend for the reports.

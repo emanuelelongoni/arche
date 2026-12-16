@@ -1,0 +1,23 @@
+id: top.weights.total
+kind: definition
+cluster: top-weights
+status: draft
+body: At a point x with only finitely many nonzero readings, T(x) is the sum of those real numbers
+  over their indices. Use zero for the empty sum.
+source:
+  path: library/study/weights.html
+  first: 110
+  last: 113
+references: []
+requires:
+- atom: top.family.line
+  capability: read
+  reason: Read values in the ordinary real line.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Read the real inequalities and finite arithmetic.
+lean:
+  path: lean/Arche/Lessons/Weights.lean
+  declaration: Arche.Weights.total
+  scope: The finite-support sum ∑ᶠ evaluated only under proved point finiteness or a finite support
+    bound.

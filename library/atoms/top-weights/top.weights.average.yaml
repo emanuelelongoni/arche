@@ -1,0 +1,38 @@
+id: top.weights.average
+kind: explanation
+cluster: top-weights
+status: draft
+body: Compare the index set in the fixed-point average for a finite group action with the finite list
+  around one point for a locally finite family. Try to make that list at ★ on the switchboard.
+source:
+  path: library/study/weights.html
+  first: 299
+  last: 305
+references: []
+requires:
+- atom: grp.actions.orbit-counting
+  capability: read
+  reason: Read just the fixed-point average over the elements of a finite group acting on a finite
+    set.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets and continuity by inverse images.
+- atom: top.family.compact
+  capability: read
+  reason: Use only the neighbourhood and least closed superset conventions.
+- atom: top.weights.support
+  capability: read
+  reason: Use the closure of the nonzero set as support.
+- atom: top.weights.finite
+  capability: read
+  reason: Read local and point finiteness, counting indices of sets.
+- atom: top.weights.lamps
+  capability: read
+  reason: Use the specified lamps on the numbered settings and ★ with its finite omissions.
+- atom: top.weights.total
+  capability: read
+  reason: Read the pointwise sum using only nonzero terms.
+relations:
+- relation: illuminates
+  target: top.weights.list.proof
+  reason: Identify which indices can be retained before the inputs move.

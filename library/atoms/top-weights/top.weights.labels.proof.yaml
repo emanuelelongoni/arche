@@ -1,0 +1,26 @@
+id: top.weights.labels.proof
+kind: proof
+cluster: top-weights
+status: draft
+body: For each j take the set of labels whose original member contains Vⱼ. Choose one at every j by
+  indexed choice.
+source:
+  path: library/study/weights.html
+  first: 288
+  last: 289
+references: []
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Read a function assigning a label at every index.
+- atom: top.tube.choice
+  capability: apply
+  reason: Choose one original label for each refining set.
+proves: top.weights.labels
+steps:
+- id: choose
+  output: Select one permitted label for each j.
+lean:
+  path: lean/Arche/Lessons/Weights.lean
+  declaration: Arche.Weights.labels
+  scope: Arbitrary families of sets with the containment assumption, without openness.

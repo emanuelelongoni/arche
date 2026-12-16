@@ -1,0 +1,75 @@
+id: x.top.weights.lamps
+kind: problem
+cluster: top-weights
+status: draft
+body: Take the natural numbers 0, 1, … and ★. Every subset of the numbers is open. A set containing
+  ★ is open exactly when it omits only finitely many numbers. Lamp n reads one at n and zero elsewhere.
+  Check continuity of each lamp and point finiteness of the supports. Compute the sum and decide
+  whether it is continuous. Does each point have a neighbourhood meeting only finitely many supports?
+source:
+  path: library/study/weights.html
+  first: 48
+  last: 70
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets and continuity by inverse images.
+- atom: top.family.line
+  capability: read
+  reason: Read values in the ordinary real line.
+- atom: top.family.compact
+  capability: read
+  reason: Use only the neighbourhood and least closed superset conventions.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness by open complement.
+- atom: top.weights.lamps
+  capability: read
+  reason: Use the specified lamps on the numbered settings and ★ with its finite omissions.
+- atom: top.weights.finite
+  capability: read
+  reason: Read local and point finiteness, counting indices of sets.
+- atom: top.weights.support
+  capability: read
+  reason: Use the closure of the nonzero set as support.
+- atom: top.weights.total
+  capability: read
+  reason: Read the pointwise sum using only nonzero terms.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Read the real inequalities and finite arithmetic.
+task:
+  tools: Use the stated opens. Take supports to be closed.
+  hints:
+  - prompt: Inspect the singleton {n} and its complement as possible open pieces for lamp n.
+    requires:
+    - atom: top.limits.continuity
+      capability: read
+      reason: Read open sets and continuity by inverse images.
+    - atom: top.weights.lamps
+      capability: read
+      reason: Use the specified lamps on the numbered settings and ★ with its finite omissions.
+    - atom: top.sep.closed-set
+      capability: read
+      reason: Read closedness by open complement.
+  - prompt: Take the readings below ½. Which settings give those readings?
+    requires:
+    - atom: top.limits.continuity
+      capability: read
+      reason: Read open sets and continuity by inverse images.
+    - atom: top.weights.lamps
+      capability: read
+      reason: Use the specified lamps on the numbered settings and ★ with its finite omissions.
+    - atom: top.family.line
+      capability: read
+      reason: Read values in the ordinary real line.
+    - atom: top.net.arithmetic
+      capability: read
+      reason: Read the real inequalities and finite arithmetic.
+    - atom: top.weights.total
+      capability: read
+      reason: Read the pointwise sum using only nonzero terms.
+    - atom: top.dyadic.rays
+      capability: apply
+      reason: Use open real rays and their closed complements.

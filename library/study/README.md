@@ -675,6 +675,15 @@ dial and return to your original explanation. Notes last until reload.
 Without scripts, native disclosures work but Find can open answers.
 The [proof guide](../evidence/functions.md) includes spoilers.
 
+## Which switches matter nearby? · M073
+
+[The switchboard](weights.html#lamps) asks whether you can trust a total.
+Try [a sum](weights.html#weights), [two instruments](weights.html#line)
+or [a cover without functions](weights.html#cores) directly. Each task
+works offline with or without scripts. Close the other tab to return
+to your work before reloading. The [proof guide](../evidence/weights.md)
+includes answers.
+
 ## Which lamps go dark? · M072
 
 Try [one extra point](infinity.html#build) from Bradley, Bryson and

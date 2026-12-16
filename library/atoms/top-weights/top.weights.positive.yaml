@@ -1,0 +1,33 @@
+id: top.weights.positive
+kind: statement
+cluster: top-weights
+status: draft
+body: Let the nonnegative real functions fᵢ on X have locally finite supports. Suppose that for
+  each x in X there is an index i with fᵢ(x) > 0. Then the total T is strictly positive everywhere.
+source:
+  path: library/study/weights.html
+  first: 107
+  last: 117
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets and continuity by inverse images.
+- atom: top.family.line
+  capability: read
+  reason: Read values in the ordinary real line.
+- atom: top.family.compact
+  capability: read
+  reason: Use only the neighbourhood and least closed superset conventions.
+- atom: top.weights.support
+  capability: read
+  reason: Use the closure of the nonzero set as support.
+- atom: top.weights.finite
+  capability: read
+  reason: Read local and point finiteness, counting indices of sets.
+- atom: top.weights.total
+  capability: read
+  reason: Read the pointwise sum using only nonzero terms.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Read the real inequalities and finite arithmetic.

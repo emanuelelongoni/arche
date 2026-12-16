@@ -1,0 +1,54 @@
+{
+  "guide": "library/evidence/subfields.md",
+  "imports": {
+    "fld.finite.prime-base.proof": {
+      "revision": "42a39f615e02786661de97446bf4833e18eb8752",
+      "test": "tests/subfields.lean",
+      "result": "passed",
+      "declaration": "Arche.Subfields.primeBase",
+      "sha256": "070f752275109f4c3a1f6c0252e311860d9a01edd5870b5e94b890c3dd6db8c5",
+      "evidence": "library/evidence/subfields.md",
+      "scope": "Characteristic, one embedding of the prime field with range in every subfield, and the positive power formula. Pinned import at 6b5be1cc. Same certificate, test and pins at the recorded atom revision."
+    },
+    "fld.finite.divisors.proof": {
+      "revision": "42a39f615e02786661de97446bf4833e18eb8752",
+      "test": "tests/subfields.lean",
+      "result": "passed",
+      "declaration": "Arche.Subfields.classification",
+      "sha256": "8da3cba83441fb7d6f6ee4e00c9576901ee044f4bf985a0efd94d3c55e74963b",
+      "evidence": "library/evidence/subfields.md",
+      "scope": "Injective powers and orders, every subfield accounted for, unique realisation at each divisor and both directions of inclusion. Pinned import at 6b5be1cc. Same certificate, test and pins at the recorded atom revision."
+    },
+    "fld.finite.lists.proof": {
+      "revision": "42a39f615e02786661de97446bf4833e18eb8752",
+      "test": "tests/subfields.lean",
+      "result": "passed",
+      "declaration": "Arche.Subfields.both",
+      "sha256": "4792ff297d3a6c6a7fc95698055bb931213291ee2133a27f3265eebc725c4a3e",
+      "evidence": "library/evidence/subfields.md",
+      "scope": "Two arbitrary fields of the indicated sizes. Each count and the bijection by order to the displayed four-element set. Pinned import at 6b5be1cc. Same certificate, test and pins at the recorded atom revision."
+    },
+    "fld.finite.relative.proof": {
+      "revision": "42a39f615e02786661de97446bf4833e18eb8752",
+      "test": "tests/subfields.lean",
+      "result": "passed",
+      "declaration": "Arche.Subfields.changeBase",
+      "sha256": "1604361ecf65b72e444e99936d001dcc57e6da743f289fb940f20e786fcca440",
+      "evidence": "library/evidence/subfields.md",
+      "scope": "All six orders and both counts by actual subfield bijections for arbitrary E and B of the prescribed sizes. Includes the size counterexample. Pinned import at 6b5be1cc. Same certificate, test and pins at the recorded atom revision."
+    }
+  },
+  "parts": {
+    "subfields": {
+      "step": {
+        "argument": "fld.finite.lists.proof",
+        "id": "count",
+        "remaining": "Independent reading of both counts and the single printed prompt remains open."
+      },
+      "matches": {
+        "F.x11.1": "The paired task ends with GF(729) after GF(1024). This step combines the binary and ternary counts. The imported conjunction retains both lists and counts, with the ambient fields included."
+      },
+      "match_sha256": "b9d0c809664c7e1d9c29d299a367674d72cf2940f61202228057b6d625f39c0e"
+    }
+  }
+}

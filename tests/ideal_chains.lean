@@ -46,6 +46,24 @@ example : (ACC R ↔ ∀ F : Set (TwoSidedIdeal R), F.Nonempty →
     (ACC ℤ ∧ ∀ L : ℕ, ∃ c : ℕ → TwoSidedIdeal ℤ, Monotone c ∧
       (∀ n < L, c n < c (n+1)) ∧ ∀ n ≥ L, c n = span {1}) := Arche.IdealChains.count
 
+example : ACC ℤ := integers
+
+example (a x : ℤ) : x ∈ span ({a} : Set ℤ) ↔ a ∣ x := multiples a x
+
+example (n : ℕ) : initial K n = span (X '' {i | i ≤ n}) := rfl
+example (n : ℕ) : tail K n = span (X '' {i | n ≤ i}) := rfl
+
+example : ¬ ACC (MvPolynomial ℕ K) ∧
+    ¬ (∀ c : ℕ → TwoSidedIdeal (MvPolynomial ℕ K), Antitone c → ∃ n, ∀ m ≥ n, c m = c n) :=
+  chainFailures K
+
+example : ¬ Generated (gather (initial K) (initialStrict K).monotone) := unfinished K
+
+example : pair = ({span {2}, span {3}} : Set (TwoSidedIdeal ℤ)) := rfl
+
+example (I : TwoSidedIdeal ℤ) :
+    HasMax pair I ↔ I ∈ pair ∧ ∀ J ∈ pair, I ≤ J → J = I := Iff.rfl
+
 open Lean in
 run_cmd do
   for (decl, steps) in [

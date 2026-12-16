@@ -1,0 +1,29 @@
+id: lin.channels.collect
+kind: statement
+cluster: channels
+status: draft
+body: In a finite-dimensional complex inner product space, mutually orthogonal eigenspaces whose
+  span has zero orthogonal complement give an orthonormal basis of eigenvectors by collecting orthonormal
+  bases in them.
+source:
+  path: library/sources/L.p314-317.eigenbasis.json
+  part: collect
+references:
+- arche.channels.gather
+requires:
+- atom: lin.channels.spaces
+  capability: read
+  reason: Read the eigenvector equation also at the zero vector.
+- atom: lin.channels.complement
+  capability: read
+  reason: Use P for the common orthogonal complement of the eigenspaces.
+- atom: lin.rail.right
+  capability: read
+  reason: Interpret orthogonality by vanishing of the inner product.
+- atom: lin.channels.basis
+  capability: read
+  reason: Interpret an orthonormal basis of eigenvectors and the diagonal entries.
+annotations:
+  quoted:
+  - Use OrthogonalFamily.isInternal_iff and DirectSum.IsInternal.subordinateOrthonormalBasis with
+    its subordination property.

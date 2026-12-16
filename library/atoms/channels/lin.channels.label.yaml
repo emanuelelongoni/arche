@@ -1,0 +1,26 @@
+id: lin.channels.label
+kind: refuted-claim
+cluster: channels
+status: draft
+body: Two nilpotent operators on four-dimensional complex spaces with equal characteristic polynomials
+  and first kernel dimensions must have equal second kernel dimensions.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: label
+references:
+- arche.channels.pair
+requires:
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.turn.det
+  capability: read
+  reason: Use the convention χ(t) = det(tI − T), with T expressed in a basis.
+- atom: lin.turn.fields
+  capability: read
+  reason: Use complex entries including zero and the complex field operations.
+relations:
+- relation: illuminates
+  target: lin.turn.answer
+  reason: The earlier exercise tests similarity over the reals with equal characteristic polynomials.
+    Here an extra kernel measurement is given.

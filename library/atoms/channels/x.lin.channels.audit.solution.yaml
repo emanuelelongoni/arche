@@ -1,0 +1,71 @@
+id: x.lin.channels.audit.solution
+kind: solution
+cluster: channels
+status: draft
+body: The minimal polynomial divides t⁴ and splits. Roman uses splitting for Jordan form. Under
+  normality choose an orthonormal eigenbasis. Every diagonal entry has fourth power zero and hence
+  is zero. This makes T zero with first reading 7, contradicting 3.
+source:
+  path: library/sources/L.p314-317.eigenbasis.json
+  part: audit.solution
+references:
+- arche.channels.return
+solves: x.lin.channels.audit
+requires:
+- atom: lin.channels.normal
+  capability: read
+  reason: Read normality as commutation with the adjoint on the finite-dimensional complex inner
+    product space.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.channels.basis
+  capability: read
+  reason: Interpret an orthonormal basis of eigenvectors and the diagonal entries.
+- atom: lin.turn.eigen
+  capability: read
+  reason: Read Tv = zv and require nonzero v when calling it an eigenvector.
+- atom: lin.channels.spectral
+  capability: apply
+  reason: Choose an orthonormal eigenbasis under the proposed normality assumption.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Pass sums and scalar multiples through the operator.
+- atom: lin.turn.fields
+  capability: apply
+  reason: A fourth power can vanish only for the zero scalar.
+- atom: lin.maps.coordinates
+  capability: apply
+  reason: Use the nonzero basis vectors and determine the map on their span.
+- atom: lin.turn.minimal
+  capability: read
+  reason: Use the least monic annihilator, substituting the operator for t and scalar identities
+    for constants.
+- atom: lin.channels.split
+  capability: read
+  reason: Interpret a factorisation over the original coefficient field.
+- atom: lin.channels.power
+  capability: apply
+  reason: Take k = 4 before imposing normality.
+- atom: lin.channels.jordan
+  capability: read
+  reason: Identify where Roman assumes splitting for his block description.
+- atom: lin.channels.return
+  capability: apply
+  reason: Check the diagonal prediction against the measured nullity.
+steps:
+- id: splitPower
+  output: Check the split hypothesis independently.
+- id: orthonormal
+  output: Assume normality and choose the basis.
+  after:
+  - splitPower
+- id: returnToReport
+  output: Compare the resulting first reading with three.
+  after:
+  - orthonormal
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.returnToReport
+  scope: Normality test. splitPower supplies the separate unconditional splitting conclusion. The
+    Jordan existence result is cited background only.

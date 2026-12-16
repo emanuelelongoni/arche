@@ -1,0 +1,22 @@
+id: lin.channels.polynomial
+kind: statement
+cluster: channels
+status: draft
+body: The minimal polynomial divides each polynomial that annihilates an operator. A divisor of
+  a nonzero split polynomial over a field splits.
+source:
+  path: library/sources/L.p366-369.channels.json
+  part: polynomial
+references:
+- arche.channels.setup
+requires:
+- atom: lin.turn.minimal
+  capability: read
+  reason: Use the least monic annihilator, substituting the operator for t and scalar identities
+    for constants.
+- atom: lin.channels.split
+  capability: read
+  reason: Interpret a factorisation over the original coefficient field.
+annotations:
+  quoted:
+  - Use minpoly.dvd and Polynomial.Splits.of_dvd as inherited polynomial facts.

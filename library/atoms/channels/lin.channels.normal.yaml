@@ -1,0 +1,18 @@
+id: lin.channels.normal
+kind: definition
+cluster: channels
+status: draft
+body: On a finite-dimensional complex inner product space, an operator T is normal if T*T = TT*,
+  with T* the adjoint.
+source:
+  path: library/sources/L.p310-313.normal.json
+  part: normal
+references:
+- L.p310-313.normal
+requires:
+- atom: lin.rail.adjoint
+  capability: read
+  reason: Read T* by its defining identity ⟨Tx,y⟩ = ⟨x,T*y⟩.
+- atom: lin.turn.fields
+  capability: read
+  reason: Use complex entries including zero and the complex field operations.

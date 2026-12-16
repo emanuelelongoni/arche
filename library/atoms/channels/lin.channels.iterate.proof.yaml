@@ -1,0 +1,31 @@
+id: lin.channels.iterate.proof
+kind: proof
+cluster: channels
+status: draft
+body: Follow the output back one step at a time. At zero steps it reads itself. A further step reads
+  its neighbour, so apply the rule there. If there is no neighbour the result is zero and j + k
+  + 1 is beyond the end too.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: iterate.proof
+references:
+- arche.channels.read
+proves: lin.channels.iterate
+requires:
+- atom: lin.channels.rows
+  capability: apply
+  reason: Follow the shift independently within each row, filling zeros at the right.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+steps:
+- id: start
+  output: Power zero is the identity.
+- id: iterate
+  output: Read one place to the right, separating the missing-neighbour case.
+  after:
+  - start
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.iterate
+  scope: Every slot of every input, including k = 0 and past the ends.

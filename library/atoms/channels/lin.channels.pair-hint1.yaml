@@ -1,0 +1,20 @@
+id: lin.channels.pair-hint1
+kind: explanation
+cluster: channels
+status: draft
+body: Which row of each box decides when every possible input is gone?
+source:
+  path: library/sources/L.p370-373.count.json
+  part: pair-hint1
+references:
+- arche.channels.pair
+requires:
+- atom: lin.channels.boxes
+  capability: read
+  reason: Keep both sets of row lengths and tick rules fixed.
+- atom: lin.channels.rows
+  capability: apply
+  reason: Follow the shift independently within each row, filling zeros at the right.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.

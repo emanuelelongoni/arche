@@ -1,0 +1,25 @@
+id: lin.channels.audit-hint1
+kind: explanation
+cluster: channels
+status: draft
+body: Before assuming normality, look for a polynomial that already annihilates T. Use annihilator
+  divisibility and inheritance of splitting for divisors of nonzero split polynomials.
+source:
+  path: library/sources/L.p314-317.eigenbasis.json
+  part: audit-hint1
+references:
+- arche.channels.audit
+requires:
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.turn.minimal
+  capability: read
+  reason: Use the least monic annihilator, substituting the operator for t and scalar identities
+    for constants.
+- atom: lin.channels.split
+  capability: read
+  reason: Interpret a factorisation over the original coefficient field.
+- atom: lin.channels.polynomial
+  capability: apply
+  reason: Try passing from the given power to the minimal polynomial.

@@ -1,0 +1,46 @@
+id: lin.channels.separate.proof
+kind: proof
+cluster: channels
+status: draft
+body: Take Tv = av and Tu = bu with distinct eigenvalues a,b. Compare ⟨Tu,v⟩ = b⟨u,v⟩ with ⟨u,T*v⟩
+  = a⟨u,v⟩. The nonzero difference a − b forces ⟨u,v⟩ = 0.
+source:
+  path: library/sources/L.p322-325.orthogonal.json
+  part: separate.proof
+references:
+- arche.channels.error
+proves: lin.channels.separate
+requires:
+- atom: lin.channels.normal
+  capability: read
+  reason: Read normality as commutation with the adjoint on the finite-dimensional complex inner
+    product space.
+- atom: lin.channels.spaces
+  capability: read
+  reason: Read the eigenvector equation also at the zero vector.
+- atom: lin.rail.right
+  capability: read
+  reason: Interpret orthogonality by vanishing of the inner product.
+- atom: lin.channels.adjoint
+  capability: apply
+  reason: Replace T*v by the conjugate multiple of v when Tv = zv.
+- atom: lin.rail.adjoint
+  capability: apply
+  reason: Move T from the first slot to the second as T*.
+- atom: lin.rail.slots
+  capability: apply
+  reason: Conjugate the multiplier in the second slot and retain the multiplier in the first.
+- atom: lin.turn.fields
+  capability: apply
+  reason: Cancel a nonzero complex factor and conjugate twice.
+steps:
+- id: key
+  output: Evaluate both sides of the adjoint identity.
+- id: separate
+  output: Cancel the difference of distinct eigenvalues.
+  after:
+  - key
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.separate
+  scope: OrthogonalFamily of the full eigenspaces indexed by actual eigenvalues.

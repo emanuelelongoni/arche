@@ -1,0 +1,20 @@
+id: lin.channels.closed
+kind: statement
+cluster: channels
+status: draft
+body: The complex field is algebraically closed.
+source:
+  path: library/sources/L.p314-317.eigenbasis.json
+  part: closed
+references:
+- arche.channels.gather
+requires:
+- atom: lin.channels.split
+  capability: read
+  reason: Interpret a factorisation over the original coefficient field.
+- atom: lin.turn.fields
+  capability: read
+  reason: Use complex entries including zero and the complex field operations.
+annotations:
+  quoted:
+  - Use Complex.isAlgClosed. The proof of the fundamental theorem of algebra is outside this slice.

@@ -1,0 +1,59 @@
+id: lin.channels.return.proof
+kind: proof
+cluster: channels
+status: draft
+body: Choose an orthonormal eigenbasis. Each basis vector satisfies 0 = T⁴v = z⁴v by linearity.
+  A basis vector is nonzero, so z⁴ = 0 and z = 0. Thus the map vanishes on a basis and is zero.
+  Its kernel is the whole seven-dimensional space.
+source:
+  path: library/sources/L.p314-317.eigenbasis.json
+  part: return.proof
+references:
+- arche.channels.return
+proves: lin.channels.return
+requires:
+- atom: lin.channels.normal
+  capability: read
+  reason: Read normality as commutation with the adjoint on the finite-dimensional complex inner
+    product space.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.channels.basis
+  capability: read
+  reason: Interpret an orthonormal basis of eigenvectors and the diagonal entries.
+- atom: lin.turn.eigen
+  capability: read
+  reason: Read Tv = zv and require nonzero v when calling it an eigenvector.
+- atom: lin.channels.spectral
+  capability: apply
+  reason: Choose an orthonormal eigenbasis under the proposed normality assumption.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Pass sums and scalar multiples through the operator.
+- atom: lin.turn.fields
+  capability: apply
+  reason: A fourth power can vanish only for the zero scalar.
+- atom: lin.maps.coordinates
+  capability: apply
+  reason: Use the nonzero basis vectors and determine the map on their span.
+steps:
+- id: orthonormal
+  output: Choose an orthonormal eigenbasis.
+- id: kill
+  output: Use the fourth power to force each eigenvalue to zero.
+  after:
+  - orthonormal
+- id: zero
+  output: Conclude by determination on a basis.
+  after:
+  - kill
+- id: returnToReport
+  output: Compute the kernel dimension and compare with three.
+  after:
+  - zero
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.returnToReport
+  scope: The zero operator, the full first nullity and exclusion of three, with the pointwise vanishing
+    diagonal step kill and hz0.

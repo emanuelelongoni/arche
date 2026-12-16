@@ -1,0 +1,33 @@
+id: lin.channels.rises.proof
+kind: proof
+cluster: channels
+status: draft
+body: Count one row at a time. A row reaching slot k contributes one more free input than it did
+  at k − 1. Each shorter row contributes the same amount at both ticks. Sum the contributions.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: rises.proof
+references:
+- arche.channels.read
+proves: lin.channels.rises
+requires:
+- atom: lin.channels.rows
+  capability: read
+  reason: Use one row for each zero block and number slots from the left.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.channels.count
+  capability: apply
+  reason: Compare the two minima for each row and sum across rows.
+steps:
+- id: add
+  output: Split a minimum into the previous minimum and the indicator of reaching k.
+- id: rises
+  output: Cancel the previous total.
+  after:
+  - add
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.rises
+  scope: The first difference equals the sum of the 0 or 1 indicators for every positive threshold.

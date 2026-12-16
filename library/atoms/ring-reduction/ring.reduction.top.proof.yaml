@@ -20,7 +20,13 @@ requires:
   reason: A coefficient above that exponent remains zero.
 - atom: ring.forced.reduction
   capability: apply
-  reason: Test vanishing of the top coefficient by divisibility.
+  reason: Read the image of the leading coefficient in the field of residues.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret the divisibility condition on the integer coefficient.
+- atom: ring.content.prime-divisor
+  capability: apply
+  reason: Use only the final assertion that an integer reduces to zero precisely when p divides it.
 proves: ring.reduction.top
 lean:
   path: lean/Arche/Lessons/Rings/Reduction.lean

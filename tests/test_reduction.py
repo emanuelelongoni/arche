@@ -74,6 +74,8 @@ def test_a_fresh_attempt_does_not_depend_on_any_answer():
         answer = needs("x.ring.reduction." + tag + ".solution")
         assert answer["ring.content.gcd"] == "apply"
         assert answer["ring.reduction.binary.proof"] == "apply"
+    assert needs("ring.reduction.top")["ring.content.criteria"] == "read"
+    assert needs("ring.reduction.top.proof")["ring.content.prime-divisor"] == "apply"
     direct = needs("ring.reduction.test.proof")
     for capability in ["polynomials", "maps", "units", "criteria", "gcd"]:
         assert direct["ring.content." + capability] == "apply"

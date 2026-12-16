@@ -50,11 +50,12 @@ solves: x.ring.reduction.three
 lean:
   path: lean/Arche/Lessons/Rings/Reduction.lean
   declaration: Arche.Reduction.threeCheck
-  scope: Complete verdicts on the three originals and their common image via firstCheck, contentTrap
-    and degreeTrap. firstCheck uses testPrime.
+  scope: Read coefficients using parityImages and test the common image by binaryCheck. Apply
+    contentTrap and degreeTrap to the two failures, then firstCheck for the integer transfer.
 steps:
 - id: parity
-  output: The three reductions agree and are irreducible.
+  output: Direct coefficient reduction gives the same quadratic three times. Its two evaluations
+    prove irreducibility.
 - id: failures
   output: B and C each split, for different reasons.
 - id: test

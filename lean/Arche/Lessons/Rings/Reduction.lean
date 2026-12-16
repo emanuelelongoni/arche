@@ -83,6 +83,14 @@ def original : ℤ[X] := X^2 + X + 1
 def scaled : ℤ[X] := C 3 * X^2 + C 3 * X + C 3
 def cubic : ℤ[X] := C 2 * X^3 + C 3 * X^2 + C 3 * X + C 1
 
+/-- Read the input coefficients before looking for integer factors. -/
+theorem parityImages : res 2 original = binary ∧ res 2 scaled = binary ∧ res 2 cubic = binary := by
+  have even : (2 : ZMod 2) = 0 := by decide
+  have odd : (3 : ZMod 2) = 1 := by decide
+  simp only [original, scaled, cubic, res, binary, Polynomial.map_add, Polynomial.map_mul,
+    Polynomial.map_pow, Polynomial.map_one, map_C, map_X, Int.coe_castRingHom,
+    Int.cast_ofNat, even, odd, C_0, C_1, zero_mul, one_mul, zero_add, and_self]
+
 theorem primitiveAtOne (f : ℤ[X]) (h : f.coeff 0 = 1) : f.IsPrimitive := by
   intro d hd
   exact isUnit_of_dvd_one (h ▸ (C_dvd_iff_dvd_coeff d f).mp hd 0)
@@ -162,10 +170,12 @@ theorem degreeTrap : cubic.IsPrimitive ∧ cubic = (C 2 * X + 1) * original ∧
 theorem threeCheck : res 2 original = res 2 scaled ∧ res 2 scaled = res 2 cubic ∧
     Irreducible (res 2 original) ∧ Irreducible original ∧
     ¬ Irreducible scaled ∧ ¬ Irreducible cubic := by
-  obtain ⟨_, _, _, _, a, i, j⟩ := firstCheck
-  obtain ⟨_, _, _, _, _, k, _, b, _⟩ := contentTrap
-  obtain ⟨_, _, _, _, l, _, c, _⟩ := degreeTrap
-  exact ⟨a.trans b.symm, b.trans c.symm, i, j, k, l⟩
+  obtain ⟨a, b, c⟩ := parityImages
+  have common : Irreducible (res 2 original) := a.symm ▸ binaryCheck.2.2.2.2
+  obtain ⟨_, _, _, _, _, scalar, _⟩ := contentTrap
+  obtain ⟨_, _, _, _, line, _⟩ := degreeTrap
+  obtain ⟨_, _, _, _, _, _, integer⟩ := firstCheck
+  exact ⟨a.trans b.symm, b.trans c.symm, common, integer, scalar, line⟩
 
 /- Design one polynomial for three different experiments. -/
 def repair : ℤ[X] := C 3 * X^2 + X + 1

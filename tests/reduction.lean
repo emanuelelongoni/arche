@@ -27,6 +27,10 @@ example : (X^2 + X + 1 : (ZMod 2)[X]).natDegree = 2 ∧
     (∀ x : ZMod 2, ¬ IsRoot (X^2 + X + 1) x) ∧
     Irreducible (X^2 + X + 1 : (ZMod 2)[X]) := binaryCheck
 
+example : res 2 (X^2 + X + 1) = X^2 + X + 1 ∧
+    res 2 (C 3 * X^2 + C 3 * X + C 3) = X^2 + X + 1 ∧
+    res 2 (C 2 * X^3 + C 3 * X^2 + C 3 * X + C 1) = X^2 + X + 1 := parityImages
+
 example : original = X^2 + X + 1 ∧ original.IsPrimitive ∧
     original.degree = 2 ∧ (res 2 original).degree = original.degree ∧
     res 2 original = X^2 + X + 1 ∧ Irreducible (res 2 original) ∧
@@ -72,12 +76,14 @@ run_cmd do
       (``testPrime, [``irreducible_or_factor, ``primitiveFactor, ``keepBoth,
         ``not_isUnit_of_natDegree_pos, ``Irreducible.isUnit_or_isUnit]),
       (``binaryCheck, [``irreducible_of_degree_le_three_of_not_isRoot]),
+      (``parityImages, [``Polynomial.map_add, ``Polynomial.map_mul, ``Polynomial.map_pow,
+        ``map_C, ``map_X]),
       (``primitiveAtOne, [``C_dvd_iff_dvd_coeff]),
       (``Arche.Reduction.basic, [``primitiveAtOne]),
       (``firstCheck, [``Arche.Reduction.basic, ``topTerm, ``binaryCheck, ``testPrime]),
       (``contentTrap, [``Arche.Reduction.basic, ``binaryCheck, ``content_C_mul]),
       (``degreeTrap, [``primitiveAtOne, ``degree_cubic, ``binaryCheck]),
-      (``threeCheck, [``firstCheck, ``contentTrap, ``degreeTrap]),
+      (``threeCheck, [``parityImages, ``binaryCheck, ``contentTrap, ``degreeTrap, ``firstCheck]),
       (``design, [``primitiveAtOne]),
       (``loseAtThree, [``degree_linear]),
       (``proveAtTwo, [``topTerm, ``binaryCheck, ``testPrime]),
@@ -85,6 +91,10 @@ run_cmd do
       (``converseTrap, [``proveAtTwo, ``splitAtFive]),
       (``repairCheck, [``design, ``loseAtThree, ``proveAtTwo, ``splitAtFive, ``converseTrap])] do
     let .thmInfo info ← getConstInfo decl | throwError "expected a theorem"
+    if decl == ``parityImages then
+      for later in [``contentTrap, ``degreeTrap, ``firstCheck] do
+        if info.value.getUsedConstants.contains later then
+          logError m!"the parity calculation must be independent of {later}"
     for step in steps do
       unless info.value.getUsedConstants.contains step do logError m!"{decl} must use {step}"
     for ax in ← collectAxioms decl do

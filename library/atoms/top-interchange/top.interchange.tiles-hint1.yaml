@@ -1,0 +1,20 @@
+id: top.interchange.tiles-hint1
+kind: explanation
+cluster: top-interchange
+status: draft
+body: Leave a single tile after each row join and each column join.
+source:
+  path: library/sources/B.x6.4.json
+  part: tiles-hint1
+references:
+- arche.interchange.hints
+requires:
+- atom: x.top.interchange.tiles
+  reason: Keep the full question and its conventions in view.
+  capability: read
+- atom: top.interchange.grid
+  reason: Keep a,b on the top row and c,d below, reading H across and V down.
+  capability: read
+- atom: grp.foundations.neutral-element
+  reason: Erase e in either input position for either join.
+  capability: read

@@ -1,0 +1,34 @@
+id: cat.pullback.groups.solution
+kind: solution
+cluster: cat-pullback
+status: draft
+body: The identity pair always works. Coordinate multiplication and inversion preserve
+  matches. Projecting the subgroup gives the two legs and pairing a and b gives the unique
+  mediating homomorphism. For Y a singleton, restrict a to the kernel of f. Inclusion determines
+  this lift.
+source:
+  path: library/sources/S.p194-197.tickets.json
+  part: groups.solution
+references:
+- arche.ferry.groups.answer
+requires:
+- atom: cat.pullback.subgroup
+  capability: apply
+  reason: Use closure and the permanent match.
+- atom: cat.pullback.group.proof
+  capability: apply
+  reason: Supply both projection equations and uniqueness.
+- atom: cat.pullback.kernel.proof
+  capability: apply
+  reason: Give the kernel itself as vertex with its own proof.
+solves: cat.pullback.groups
+steps:
+- id: group
+  output: Use the subgroup and its projections.
+- id: kernel
+  output: Use restriction into the kernel when Y is trivial.
+lean:
+  declaration: Arche.Ferry.groupAnswer
+  path: lean/Arche/Lessons/Category/Ferry.lean
+  scope: Matching subgroup, permanent identity pair, pullback in groups and singleton kernel
+    case.

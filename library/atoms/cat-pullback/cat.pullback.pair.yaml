@@ -1,0 +1,19 @@
+id: cat.pullback.pair
+kind: definition
+cluster: cat-pullback
+status: draft
+body: |-
+  For sets X and Y, their Cartesian product X × Y consists of all ordered
+  pairs (x, y) with x in X and y in Y. The first projection reads x, the
+  second reads y. Two pairs are equal exactly when both entries agree in
+  their respective positions.
+source:
+  path: library/sources/S.p194-197.tickets.json
+  part: pair
+references:
+- arche.ferry.tour
+- arche.ferry.tour.answer
+requires:
+- atom: cat.quotients.sets
+  capability: read
+  reason: Read x in X and y in Y as membership conditions.

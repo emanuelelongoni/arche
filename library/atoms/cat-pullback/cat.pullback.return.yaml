@@ -1,0 +1,26 @@
+id: cat.pullback.return
+kind: problem
+cluster: cat-pullback
+status: draft
+body: For the sailing at dusk, can the printer still book every compatible tour
+  uniquely? Which tours qualify?
+source:
+  path: library/sources/S.p194-197.tickets.json
+  part: return
+references:
+- arche.ferry.return
+requires:
+- atom: cat.pullback.table
+  capability: read
+  reason: Read tomorrow’s sailing time and all three arrival times.
+- atom: cat.pullback.tour
+  capability: read
+  reason: Interpret the promise for each set of stages and each compatible choice.
+task:
+  hints:
+  - ask: Are you asked for a train or to respond to each compatible order?
+    requires:
+    - cat.pullback.tour
+  - ask: What ticket would any one stage of a compatible order give?
+    requires:
+    - cat.pullback.pair

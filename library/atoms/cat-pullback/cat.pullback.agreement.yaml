@@ -1,0 +1,22 @@
+id: cat.pullback.agreement
+kind: construction
+cluster: cat-pullback
+status: draft
+body: On X × Y define r(x, y) = f(x) and s(x, y) = g(y). Include the agreement subset E
+  = {(x, y) | f(x) = g(y)}. This is the Set equaliser of r and s.
+source:
+  path: library/sources/S.p194-197.tickets.json
+  part: agreement
+references:
+- arche.ferry.tour.answer
+requires:
+- atom: cat.forks.equaliser.proof
+  capability: apply
+  reason: Apply the inclusion proof to the two slot lookups.
+- atom: cat.pullback.pair
+  capability: apply
+  reason: Project the two entries of a common input before looking up the slots.
+lean:
+  declaration: Arche.Ferry.agreement
+  path: lean/Arche/Lessons/Category/Ferry.lean
+  scope: The M019 equaliser instantiated at the two functions on X × Y.

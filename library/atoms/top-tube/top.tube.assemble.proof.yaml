@@ -1,0 +1,51 @@
+id: top.tube.assemble.proof
+kind: proof
+cluster: top-tube
+status: draft
+body: Name the tuple before testing any neighbourhood. Use choice at the passage from one or more
+  limits at each index to a function assigning one to every index. Inside an open about that tuple
+  take a basic neighbourhood. Each prescribed coordinate test belongs to F. Their finite intersection
+  belongs to F, including the empty test. Enlarge it to the original open.
+source:
+  path: library/sources/B.p047-050.tube.json
+  part: assemble.proof
+references:
+- arche.tube.limits
+requires:
+- atom: top.tube.choice
+  capability: apply
+  reason: At select form a function of all indices.
+- atom: top.tube.coordinate
+  capability: apply
+  reason: At restrict use each selected value to obtain membership of its test.
+- atom: top.tube.basis
+  capability: apply
+  reason: At restrict take a basic neighbourhood inside the given open.
+- atom: top.net.filter
+  capability: apply
+  reason: At intersect and enlarge use finite intersections and upwards closure.
+- atom: top.net.limits
+  capability: apply
+  reason: At enlarge conclude convergence by the open test.
+proves: top.tube.assemble
+steps:
+- id: select
+  output: Supply a single tuple satisfying all coordinate conditions.
+- id: restrict
+  output: Each test of a basic neighbourhood is in F.
+  after:
+  - select
+- id: intersect
+  output: Intersect the finitely many tests.
+  after:
+  - restrict
+- id: enlarge
+  output: Pass to the original open.
+  after:
+  - intersect
+lean:
+  path: lean/Arche/Lessons/Tube.lean
+  declaration: Arche.Tube.assemble
+  scope: For a given filter and given individual existence claims. Classical.axiomOfChoice supplies
+    the tuple. finiteTests checks each finite restriction then enlarges. No ultrafilter extension
+    or compactness theorem.

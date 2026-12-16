@@ -1,0 +1,47 @@
+id: top.tube.widen.proof
+kind: proof
+cluster: top-tube
+status: draft
+body: Keep partners together without making a global selection. List all pairs of opens (A,B) with
+  z ∈ B and A × B ⊆ O. At each x ∈ K, openness at (x,z) puts x in some first column. Use compactness
+  to keep finitely many labelled pairs covering K by their first columns. Unite the first columns
+  and intersect the second. Both are open, the former covers K and the latter contains z. For (v,w)
+  in the result find a selected A containing v. The corresponding B contains w, so (v,w) lies in
+  O. With K empty take no pairs, giving ∅ and Z.
+source:
+  path: library/sources/B.p047-050.tube.json
+  part: widen.proof
+references:
+- B.p051-054.tube-proof
+- arche.tube.heaters
+requires:
+- atom: top.family.background
+  capability: apply
+  reason: At list use the open rectangle basis at (x,z).
+- atom: top.family.compact
+  capability: apply
+  reason: At select cut down the indexed first columns to a finite subcover.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At join use arbitrary unions and finite intersections of opens, including the empty cases.
+proves: top.family.tube
+steps:
+- id: list
+  output: List all pairs and cover K by first columns.
+- id: select
+  output: Keep finitely many pairs covering K.
+  after:
+  - list
+- id: join
+  output: Combine columns with a union and a finite intersection.
+  after:
+  - select
+- id: match
+  output: Use one label to check safety.
+  after:
+  - join
+lean:
+  path: lean/Arche/Lessons/Tube.lean
+  declaration: Arche.Tube.widen
+  scope: Arbitrary spaces and compact K, including empty. Row and listRows keep every candidate.
+    joinRows checks the same label. noPairs checks the empty operations.

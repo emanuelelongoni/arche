@@ -1,0 +1,29 @@
+id: x.top.tube.shadow.solution
+kind: solution
+cluster: top-tube
+status: draft
+body: For a closed set, apply the tube argument after swapping the open complement. Around each
+  exterior point obtain an open missing the whole shadow. For a failure project the real curve xy
+  = 1 onto the punctured line. The same curve obstructs a tube at zero after taking the swapped
+  complement.
+source:
+  path: library/sources/B.x2.17.json
+  part: shadow.solution
+references:
+- arche.tube.shadow
+requires:
+- atom: top.tube.projection.proof
+  capability: apply
+  reason: For the first part widen a missing fibre.
+- atom: top.tube.unrestricted.witness
+  capability: apply
+  reason: For the second part use the closed curve and identify its entire shadow.
+- atom: top.tube.puncture.witness
+  capability: apply
+  reason: For the return identify the actual excluded point of any proposed tube.
+solves: x.top.tube.shadow
+lean:
+  path: lean/Arche/Lessons/Tube.lean
+  declaration: Arche.Tube.failure
+  scope: The example and noncompactness via projection. See projection for the first part and noTube
+    for the return.

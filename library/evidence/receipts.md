@@ -137,3 +137,41 @@ Keep M091 [#263](https://github.com/emanuelelongoni/arche/issues/263)
 examples, choice and points, parameterised recursion, ETCS and foundations,
 respectively. Coordinate T7 with q03 and the complement tests with q04.
 The object probes here do not close q01 or the product work in q02.
+
+## Reproduction and status
+
+Use the [study setup](../study/README.md#reproduce-the-checks). Run the
+heavy checks one at a time.
+
+```sh
+python3 tools/source.py cat.receipts.test
+python3 tools/source.py cat.receipts.order.proof
+python3 tools/work.py coverage --edition S --passage S.p474-477 --unit S.p474-477
+python3 tools/validate.py
+python3 tools/gen_anchor_check.py --check
+python3 tools/validate_atoms.py --report
+python3 -m pytest -q tests/test_receipts.py
+NODE_PATH="$PWD/build/study/node_modules" node --test tests/receipts.test.cjs
+(cd lean && export LEAN_NUM_THREADS=2 && lake exe cache get && lake build && lake env lean ../tests/receipts.lean)
+```
+
+Writer checks at `1e289e56` on integration base `12c39fac` used an
+isolated copy of a matching cache, Lean 4.37.0-rc1, Mathlib `6ebcce37`
+and TauCeti `1ecb9b50`. The pinned incremental project build passed
+(18,575 jobs). The import through Arche alongside TauCeti’s
+ActionAsFunctor.Basic and Yoneda passed. The 19 axiom reports contained
+only propext, Quot.sound and Classical.choice. No separate Sage or GAP
+replay was run. The finite computations are in Lean. The imported scopes
+are indexed for [arrows](../../commission/coverage/S.p438-441.arrows.json),
+[records](../../commission/coverage/S.p474-477.relative.json) and
+[classes](../../commission/coverage/S.p478-481.classes.json). The direct
+import also exercises both solutions and witnesses.
+
+The graph and anchor checks passed. The catalogue reported 38 drafts,
+seven proofs with exact targets, 38 prerequisite lists and eight links.
+Seven Chromium tests with Playwright 1.65.2 passed at 320 pixels. They
+include both tasks in each scripting mode, a direct reading and keyboard
+returns with notes intact. Four focused Python tests passed with the
+import index. The full Python suite and catalogue-wide declaration check
+belong to integration. Independent mathematical review, assembled reading
+on the proposed revision and owner acceptance remain pending.

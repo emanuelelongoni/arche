@@ -75,3 +75,22 @@ def test_prerequisites_are_available_at_the_consumer():
         assert "cat.cues.equivalent" in needs(item)
     assert needs("order.proof")["cat.receipts.probes"] == "apply"
     assert needs("excluded.proof")["cat.receipts.order"] == "apply"
+
+
+def test_public_imports_cover_seven_proofs_without_closing_smith():
+    for block, claims in (
+        ("S.p438-441", {"terminal": "terminalForm", "probes": "probes", "order": "records"}),
+        ("S.p474-477", {"lattice": "lattice", "implication": "implication"}),
+        ("S.p478-481", {"excluded": "excluded", "set": "classicalCase"}),
+    ):
+        result = read("work.py", "coverage", "--edition", "S", "--passage", block, "--unit", block)
+        for part, end in claims.items():
+            entry = result["formal"]["checks"][f"cat.receipts.{part}.proof"]
+            assert entry["status"] == "scope-limited"
+            assert entry["test"] == "tests/receipts.lean"
+            assert entry["declaration"] == "Arche.Receipts." + end
+        assert result["release"]["completed"] == 0
+        if block == "S.p474-477":
+            parts = result["detail"]["passage_maps"]["S.p474-477.relative"]["parts"]
+            for task in ("desk", "fork"):
+                assert parts[task]["solutions"] == [f"x.cat.receipts.{task}.solution"]

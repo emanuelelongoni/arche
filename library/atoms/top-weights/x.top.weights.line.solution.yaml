@@ -1,0 +1,68 @@
+id: x.top.weights.line.solution
+kind: solution
+cluster: top-weights
+status: draft
+body: Cover by the two rays. Bound supports by x ≤ 1 and x ≥ −1. The first is exactly x ≤ 1, so shortening
+  to x < 1 fails. The nonnegative maxima are continuous and at least one is positive everywhere. Divide
+  them by the total. The shares p,q sum to one and keep their supports. The continuous blend 8p +
+  20q uses zero weight off each territory. It gives 8 at x ≤ −1 and 20 at x ≥ 1 by the vanishing shares.
+  At zero equal shares give 14, whereas exact agreement would require 8 = 20.
+source:
+  path: library/study/weights.html
+  first: 198
+  last: 224
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets and continuity by inverse images.
+- atom: top.family.line
+  capability: apply
+  reason: Use real affine operations, multiplication and division away from zero.
+- atom: top.family.compact
+  capability: read
+  reason: Use only the neighbourhood and least closed superset conventions.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness by open complement.
+- atom: top.weights.track
+  capability: read
+  reason: Read the two scores, their respective open rays and the two local readings.
+- atom: top.weights.support
+  capability: read
+  reason: Use the closure of the nonzero set as support.
+- atom: top.net.arithmetic
+  capability: apply
+  reason: Use division by a positive real and arithmetic with zero.
+- atom: top.weights.finite
+  capability: read
+  reason: Read local and point finiteness, counting indices of sets.
+- atom: top.weights.total
+  capability: read
+  reason: Read the pointwise sum using only nonzero terms.
+- atom: top.weights.partition
+  capability: read
+  reason: Read subordination by inclusion of each closed support and the sum-one requirement.
+- atom: top.weights.real-order
+  capability: apply
+  reason: Use the maximum rule and the closure of the open ray for the shortened territory.
+- atom: top.dyadic.rays
+  capability: apply
+  reason: Use open real rays and their closed complements.
+- atom: top.weights.normalise.proof
+  capability: apply
+  reason: Divide by the positive total to obtain a sum of one and preserve each support.
+- atom: top.weights.edge.witness
+  capability: apply
+  reason: At the shorter left boundary distinguish the open ray from its closure.
+- atom: top.weights.blend.proof
+  capability: apply
+  reason: Combine the readings and evaluate at both ends and the centre.
+- atom: top.weights.disagree.proof
+  capability: apply
+  reason: Test agreement in the overlap at zero.
+solves: x.top.weights.line
+lean:
+  path: lean/Arche/Lessons/Weights.lean
+  declaration: Arche.Weights.track
+  scope: The additional shortened territory test uses shortEdge. track includes the agreement obstruction.

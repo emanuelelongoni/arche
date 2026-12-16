@@ -1,0 +1,63 @@
+id: x.top.weights.lamps.solution
+kind: solution
+cluster: top-weights
+status: draft
+body: Each singleton is open and closed so its lamp is locally constant and supported there. The sum
+  is one at numbers and zero at ★. Its preimage below ½ misses infinitely many numbers and fails openness.
+  At a number take the singleton. At ★ every neighbourhood meets infinitely many supports.
+source:
+  path: library/study/weights.html
+  first: 72
+  last: 87
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets and continuity by inverse images.
+- atom: top.family.line
+  capability: read
+  reason: Read values in the ordinary real line.
+- atom: top.family.compact
+  capability: read
+  reason: Use only the neighbourhood and least closed superset conventions.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness by open complement.
+- atom: top.weights.lamps
+  capability: read
+  reason: Use the specified lamps on the numbered settings and ★ with its finite omissions.
+- atom: top.weights.finite
+  capability: read
+  reason: Read local and point finiteness, counting indices of sets.
+- atom: top.weights.support
+  capability: read
+  reason: Use the closure of the nonzero set as support.
+- atom: top.weights.total
+  capability: read
+  reason: Read the pointwise sum using only nonzero terms.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Read the real inequalities and finite arithmetic.
+- atom: top.infinity.discrete
+  capability: apply
+  reason: Use only the description of opens for the one-point extension of discrete ℕ, writing ★ for
+    ∞.
+- atom: top.dyadic.rays
+  capability: apply
+  reason: Use open real rays and their closed complements.
+- atom: top.weights.local-law
+  capability: apply
+  reason: Transfer continuity at a point by agreement on a neighbourhood.
+- atom: top.weights.sums
+  capability: apply
+  reason: Use finite sums of real numbers, allowing extra zero terms.
+- atom: top.weights.point.witness
+  capability: apply
+  reason: Check each lamp, evaluate the sum, pull back the ray and test neighbourhoods.
+solves: x.top.weights.lamps
+lean:
+  path: lean/Arche/Lessons/Weights.lean
+  declaration: Arche.Weights.failure
+  scope: Each lamp is continuous, its support a singleton. Includes point finiteness, the exact sum,
+    discontinuity and failure of local finiteness. atNumber and crowd check the neighbourhood tests
+    at each kind of point.

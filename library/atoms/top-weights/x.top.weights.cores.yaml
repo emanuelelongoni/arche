@@ -1,0 +1,92 @@
+id: x.top.weights.cores
+kind: problem
+cluster: top-weights
+status: draft
+body: Given a locally finite open refinement with labels c and closed Kⱼ inside the corresponding
+  Vⱼ still covering a normal space, build a partition of unity indexed by j with supports in the Vⱼ,
+  hence in their assigned territories. Identify the further inputs needed starting with a paracompact
+  Hausdorff space and an open cover.
+source:
+  path: library/study/weights.html
+  first: 233
+  last: 264
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets and continuity by inverse images.
+- atom: top.family.line
+  capability: read
+  reason: Read values in the ordinary real line.
+- atom: top.family.compact
+  capability: read
+  reason: Use only the neighbourhood and least closed superset conventions.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness by open complement.
+- atom: top.weights.refinement
+  capability: read
+  reason: Read an open refinement, the assignment to original territories and the closed cover inside.
+- atom: top.sep.regions
+  capability: read
+  reason: Read normality as separation of disjoint closed sets with no singleton axiom.
+- atom: top.weights.support
+  capability: read
+  reason: Use the closure of the nonzero set as support.
+- atom: top.weights.partition
+  capability: read
+  reason: Read subordination by inclusion of each closed support and the sum-one requirement.
+- atom: top.weights.finite
+  capability: read
+  reason: Read local and point finiteness, counting indices of sets.
+- atom: top.weights.total
+  capability: read
+  reason: Read the pointwise sum using only nonzero terms.
+task:
+  tools: You may use normal shrinking, Urysohn’s lemma, choice and normalisation.
+  hints:
+  - prompt: Put an open round Kⱼ with closure still inside Vⱼ.
+    requires:
+    - atom: top.limits.continuity
+      capability: read
+      reason: Read open sets and continuity by inverse images.
+    - atom: top.sep.regions
+      capability: read
+      reason: Read normality as separation of disjoint closed sets with no singleton axiom.
+    - atom: top.weights.refinement
+      capability: read
+      reason: Read an open refinement, the assignment to original territories and the closed cover
+        inside.
+    - atom: top.family.compact
+      capability: read
+      reason: Use only the neighbourhood and least closed superset conventions.
+    - atom: top.sep.closed-set
+      capability: read
+      reason: Read closedness by open complement.
+    - atom: top.sep.normal
+      capability: read
+      reason: Read the shrinking condition for a closed set.
+  - prompt: Separate Kⱼ from the closed exterior of the smaller open by prescribing one and zero.
+    requires:
+    - atom: top.limits.continuity
+      capability: read
+      reason: Read open sets and continuity by inverse images.
+    - atom: top.sep.regions
+      capability: read
+      reason: Read normality as separation of disjoint closed sets with no singleton axiom.
+    - atom: top.weights.refinement
+      capability: read
+      reason: Read an open refinement, the assignment to original territories and the closed cover
+        inside.
+    - atom: top.family.compact
+      capability: read
+      reason: Use only the neighbourhood and least closed superset conventions.
+    - atom: top.sep.closed-set
+      capability: read
+      reason: Read closedness by open complement.
+    - atom: top.family.line
+      capability: read
+      reason: Read values in the ordinary real line.
+    - atom: top.dyadic.separator
+      capability: read
+      reason: Use the statement of Urysohn’s lemma for two disjoint closed sets.

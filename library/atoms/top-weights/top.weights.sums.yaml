@@ -1,0 +1,21 @@
+id: top.weights.sums
+kind: statement
+cluster: top-weights
+status: draft
+body: Use elementary finite sum laws. One may pad a finite sum by zero terms. A sum of nonnegative
+  reals dominates each term. A common nonzero divisor can be taken outside the sum.
+source:
+  path: library/study/weights.html
+  first: 135
+  last: 157
+references: []
+requires:
+- atom: top.family.line
+  capability: read
+  reason: Read values in the ordinary real line.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Read the real inequalities and finite arithmetic.
+annotations:
+  quoted:
+  - finsum_eq_sum_of_support_subset, Finset.single_le_sum and Finset.sum_div.

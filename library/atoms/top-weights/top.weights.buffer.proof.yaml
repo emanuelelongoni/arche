@@ -1,0 +1,53 @@
+id: top.weights.buffer.proof
+kind: proof
+cluster: top-weights
+status: draft
+body: Shrink round K to an open W with closure inside V. Separate the closed complement of W from
+  K with values zero and one respectively. The nonzero set lies in W so its closure lies in the closure
+  of W.
+source:
+  path: library/study/weights.html
+  first: 266
+  last: 276
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets and continuity by inverse images.
+- atom: top.family.line
+  capability: read
+  reason: Read values in the ordinary real line.
+- atom: top.family.compact
+  capability: read
+  reason: Use only the neighbourhood and least closed superset conventions.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness by open complement.
+- atom: top.sep.regions
+  capability: read
+  reason: Read normality as separation of disjoint closed sets with no singleton axiom.
+- atom: top.weights.support
+  capability: read
+  reason: Use the closure of the nonzero set as support.
+- atom: top.sep.normal.proof
+  capability: apply
+  reason: Shrink round the given closed core inside the refining open.
+- atom: top.dyadic.separator.proof
+  capability: apply
+  reason: Take the continuous [0,1] separator equal to zero on the exterior and one on the core.
+proves: top.weights.buffer
+steps:
+- id: shrink
+  output: Allow room for the closure.
+- id: separate
+  output: Prescribe zero outside W and one on K.
+  after:
+  - shrink
+- id: bound
+  output: Enclose the support inside V.
+  after:
+  - separate
+lean:
+  path: lean/Arche/Lessons/Weights.lean
+  declaration: Arche.Weights.protectEdge
+  scope: Use recover on K and separate on the exterior and K, in this order.

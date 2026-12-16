@@ -1,0 +1,79 @@
+id: top.weights.cores.proof
+kind: proof
+cluster: top-weights
+status: draft
+body: For every core use the separator inside its refining open. Take the family of scores by choice.
+  Each support lies in the corresponding Vⱼ so inherits the local finite list. Some score is one at
+  every point by the closed cover. Normalise. The original inclusions follow from the labels.
+source:
+  path: library/study/weights.html
+  first: 266
+  last: 286
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets and continuity by inverse images.
+- atom: top.family.line
+  capability: read
+  reason: Read values in the ordinary real line.
+- atom: top.family.compact
+  capability: read
+  reason: Use only the neighbourhood and least closed superset conventions.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness by open complement.
+- atom: top.weights.refinement
+  capability: read
+  reason: Read an open refinement, the assignment to original territories and the closed cover inside.
+- atom: top.sep.regions
+  capability: read
+  reason: Read normality as separation of disjoint closed sets with no singleton axiom.
+- atom: top.weights.support
+  capability: read
+  reason: Use the closure of the nonzero set as support.
+- atom: top.weights.partition
+  capability: read
+  reason: Read subordination by inclusion of each closed support and the sum-one requirement.
+- atom: top.weights.finite
+  capability: read
+  reason: Read local and point finiteness, counting indices of sets.
+- atom: top.weights.total
+  capability: read
+  reason: Read the pointwise sum using only nonzero terms.
+- atom: top.sep.normal.proof
+  capability: apply
+  reason: Shrink round the given closed core inside the refining open.
+- atom: top.dyadic.separator.proof
+  capability: apply
+  reason: Take the continuous [0,1] separator equal to zero on the exterior and one on the core.
+- atom: top.weights.buffer.proof
+  capability: apply
+  reason: At each j produce a continuous score supported inside Vⱼ and equal to one on Kⱼ.
+- atom: top.tube.choice
+  capability: apply
+  reason: Choose one continuous score for each member of the refinement.
+- atom: top.weights.normalise.proof
+  capability: apply
+  reason: Divide by the positive total to obtain a sum of one and preserve each support.
+proves: top.weights.cores
+steps:
+- id: protect
+  output: Obtain each score by shrinking round its closed core and separating.
+- id: assemble
+  output: Use choice and inherit the finite lists from the refinement.
+  after:
+  - protect
+- id: light
+  output: Coverage makes a score one at every point.
+  after:
+  - assemble
+- id: divide
+  output: Normalise and use the inclusions in the assigned territories.
+  after:
+  - light
+lean:
+  path: lean/Arche/Lessons/Weights.lean
+  declaration: Arche.Weights.fromCores
+  scope: Explicit normality, labelled containment, local finiteness and closed cover. Repeated labels
+    are allowed. The output retains the refining index type.

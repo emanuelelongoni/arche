@@ -1,0 +1,67 @@
+id: x.top.weights.sum.solution
+kind: solution
+cluster: top-weights
+status: draft
+body: List every support meeting one neighbourhood. The same finite sum agrees there with the total
+  and is continuous. Its positive term gives a positive lower bound at the chosen point under nonnegativity.
+  Divide each reading by the total, preserve its nonzero set and sum the quotients over the list to
+  get one.
+source:
+  path: library/study/weights.html
+  first: 135
+  last: 158
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets and continuity by inverse images.
+- atom: top.family.line
+  capability: apply
+  reason: Use continuity of division by a nowhere zero continuous real function.
+- atom: top.family.compact
+  capability: read
+  reason: Use only the neighbourhood and least closed superset conventions.
+- atom: top.weights.support
+  capability: read
+  reason: Use the closure of the nonzero set as support.
+- atom: top.weights.finite
+  capability: read
+  reason: Read local and point finiteness, counting indices of sets.
+- atom: top.weights.total
+  capability: read
+  reason: Read the pointwise sum using only nonzero terms.
+- atom: top.weights.partition
+  capability: read
+  reason: Read subordination by inclusion of each closed support and the sum-one requirement.
+- atom: top.net.arithmetic
+  capability: apply
+  reason: Use division by a positive real and arithmetic with zero.
+- atom: top.weights.list.proof
+  capability: apply
+  reason: At the chosen point fix one finite set for the whole neighbourhood.
+- atom: top.weights.sum.proof
+  capability: apply
+  reason: Use the continuous sum on the locally finite family.
+- atom: top.weights.positive.proof
+  capability: apply
+  reason: Find a strictly positive divisor at every point.
+- atom: top.weights.share
+  capability: apply
+  reason: Form the quotient of each score by the same total at x.
+- atom: top.weights.sums
+  capability: apply
+  reason: Pull the common divisor outside the finite sum at x.
+- atom: top.weights.normalise.proof
+  capability: apply
+  reason: Divide by the positive total to obtain a sum of one and preserve each support.
+- atom: top.weights.sum-law
+  capability: apply
+  reason: Apply continuity to a fixed finite sum of continuous readings.
+- atom: top.weights.local-law
+  capability: apply
+  reason: Transfer continuity at a point by agreement on a neighbourhood.
+solves: x.top.weights.sum
+lean:
+  path: lean/Arche/Lessons/Weights.lean
+  declaration: Arche.Weights.normalise
+  scope: For the signed part see sumRule. The rest uses positive, sameRegion and allShares in normalise.

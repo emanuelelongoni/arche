@@ -1,0 +1,77 @@
+id: x.grp.labels.ink
+kind: problem
+cluster: labels
+status: draft
+body: Does every finite abelian group have exactly one subgroup of order d for each positive divisor
+  d of its order? Is every subgroup of an abelian group characteristic? Settle both. Try to break
+  both promises with one example and explain the different evidence needed.
+source:
+  path: library/study/labels.html
+  first: 26
+  last: 66
+references:
+- grp.zoo.false-abelian-one-subgroup-per-divisor
+- grp.zoo.false-subgroups-of-abelian-groups-are-characteristic
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Use additive notation with identity zero and additive inverses.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Check that addition commutes in the proposed example.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Count all elements of the ambient group or of a subgroup, including zero.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Use the same addition on a subgroup and its ambient group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Check a sum before and after the map. Composites act rightmost first.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: An automorphism must be both additive and bijective on the entire group.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Test membership of f(x) in the original subgroup for every automorphism and every member
+    x.
+task:
+  tools: Use group laws and explicit maps. Leave minimality for a separate attempt.
+  hints:
+  - prompt: Try two subgroups of a given order. Which map and which element would you use to test
+      the second claim?
+    requires:
+    - atom: grp.foundations.order-of-group
+      capability: read
+      reason: Count all elements of the ambient group or of a subgroup, including zero.
+    - atom: grp.foundations.subgroup
+      capability: read
+      reason: Use the same addition on a subgroup and its ambient group.
+    - atom: grp.homs.homomorphism
+      capability: read
+      reason: Check a sum before and after the map. Composites act rightmost first.
+    - atom: grp.homs.kinds-of-homomorphism
+      capability: read
+      reason: An automorphism must be both additive and bijective on the entire group.
+    - atom: grp.homs.characteristic-subgroup
+      capability: read
+      reason: Test membership of f(x) in the original subgroup for every automorphism and every
+        member x.
+  - prompt: Where can t + t land in a subgroup {0, t}? Compare a dial with four positions with two
+      switches.
+    requires:
+    - atom: grp.foundations.group
+      capability: read
+      reason: Use additive notation with identity zero and additive inverses.
+    - atom: grp.foundations.subgroup
+      capability: read
+      reason: Use the same addition on a subgroup and its ambient group.
+    - atom: grp.foundations.subgroup-tests
+      capability: apply
+      reason: Check zero, sums and negatives to certify a marked pair as a subgroup.
+    - atom: grp.zoo.cn
+      capability: compute
+      reason: Use just the additive model of Cₙ, reducing each sum modulo n.
+    - atom: grp.products.direct-product
+      capability: compute
+      reason: Add coordinates separately using the modulus of that factor.

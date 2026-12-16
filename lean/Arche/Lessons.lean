@@ -100,6 +100,7 @@ import Arche.Lessons.FiniteTowers
 import Arche.Lessons.Frobenius
 import Arche.Lessons.SwapField
 import Arche.Lessons.Involution
+import Arche.Lessons.Labels
 import Arche.Lessons.TowerBasis
 import Arche.Lessons.RootChoices
 import Arche.Lessons.CubeRoutes

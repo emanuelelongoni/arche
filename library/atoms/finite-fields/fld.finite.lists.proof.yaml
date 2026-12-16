@@ -1,0 +1,48 @@
+id: fld.finite.lists.proof
+kind: proof
+cluster: finite-fields
+status: draft
+body: Factor the orders before listing candidates. For 1024 = 2¹⁰ the divisors of 10 are 1, 2, 5, 10.
+  Raising two to them gives 2, 4, 32, 1024. For 729 = 3⁶ the divisors of 6 are 1, 2, 3, 6. Raising
+  three to them gives 3, 9, 27, 729. The subfield bijection gives exactly four fields in each list,
+  including both ends.
+source:
+  path: library/sources/F.x11.1.json
+  part: lists.proof
+references:
+- arche.finite.count
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Read 𝔽ₚ as residues modulo the positive prime p.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Measure a subfield by its dimension over the indicated base.
+- atom: fld.finite.divisors.proof
+  capability: apply
+  reason: Obtain exactly one subfield for each divisor and distinguish the resulting orders.
+steps:
+- id: factor
+  output: The prime powers are 2¹⁰ and 3⁶.
+- id: binary
+  output: The four divisors of 10 give the four orders in GF(1024).
+  after:
+  - factor
+- id: ternary
+  output: The four divisors of 6 give the four orders in GF(729).
+  after:
+  - binary
+- id: count
+  output: Each list gives exactly four actual subfields, including the two endpoints.
+  after:
+  - binary
+  - ternary
+lean:
+  path: lean/Arche/Lessons/Subfields.lean
+  declaration: Arche.Subfields.both
+  scope: Two arbitrary fields of the indicated sizes. Each count and the bijection by order to the
+    displayed four-element set.
+proves: fld.finite.lists

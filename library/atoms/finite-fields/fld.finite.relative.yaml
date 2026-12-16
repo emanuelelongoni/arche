@@ -1,0 +1,15 @@
+id: fld.finite.relative
+kind: statement
+cluster: finite-fields
+status: draft
+body: In a field of order 4096 the six subfields have orders 2, 4, 8, 16, 64, 4096. For any specified
+  subfield B of order four, the four containing B have orders 4, 16, 64, 4096.
+source:
+  path: library/sources/F.x11.1.json
+  part: relative
+references:
+- arche.finite.over-four.answer
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.

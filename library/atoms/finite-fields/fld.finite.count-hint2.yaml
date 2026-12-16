@@ -1,0 +1,27 @@
+id: fld.finite.count-hint2
+kind: explanation
+cluster: finite-fields
+status: draft
+body: Use the prime field as base. Which degree divides which by the tower law? How can the remaining
+  sizes be realised, and how many times each?
+source:
+  path: library/sources/F.x11.1.json
+  part: count-hint2
+references:
+- arche.finite.count
+requires:
+- atom: x.fld.finite.count
+  capability: read
+  reason: Consider both ambient fields in the same attempt.
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Read 𝔽ₚ as residues modulo the positive prime p.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Measure a subfield by its dimension over the indicated base.
+- atom: fld.tower.degree
+  capability: apply
+  reason: Read the smaller degree as a divisor of the ambient degree.

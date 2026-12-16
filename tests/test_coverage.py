@@ -18,15 +18,17 @@ RANGE = ("--edition", "F", "--passage", "F.p212-215", "--sources", "F")
 
 def test_find_printed_answers_without_counting_them_as_more_exercises():
     edition = coverage("--edition", "F")
-    assert edition["source"]["starts"] == {"of": 151, "mapped": 6, "missing": 145}
+    assert edition["source"]["starts"] == {"of": 151, "mapped": 7, "missing": 144}
     assert edition["source"]["pages"] == 236
     assert "F.x11.19.answer" not in edition["rows"]
     region = coverage(*RANGE)
-    assert region["source"]["starts"] == {"of": 20, "mapped": 3, "missing": 17}
+    assert region["source"]["starts"] == {"of": 20, "mapped": 4, "missing": 16}
     assert region["source"]["answers"] == {"of": 20, "with_printed_answer": 3}
     assert region["allocation"]["states"] == {"of": 21, "open": 21}
     assert region["rows"]["F.x11.19"]["assignment"] == "M047"
-    assert region["rows"]["F.x11.1"]["source"] == "missing"
+    assert region["rows"]["F.x11.1"]["source"] == "mapped"
+    assert region["rows"]["F.x11.1"]["answers"] == []
+    assert region["rows"]["F.x11.2"]["source"] == "missing"
 
 
 def test_follow_the_disputed_step_and_return_to_the_same_filtered_list():
@@ -112,8 +114,8 @@ def test_one_pinned_import_can_serve_two_printed_occurrences_once():
     report = coverage(*RANGE, "--unit", "F.x11.19", "--part", "field")
     proof = report["detail"]["step"]["argument"]
     assert proof == "fld.finite.union-field.proof"
-    assert report["formal"]["proofs"] == {"of": 8, "linked": 8, "import_checked": 1}
-    assert report["formal"]["matched_occurrences"] == {"of": 2, "import_checked": 2}
+    assert report["formal"]["proofs"] == {"of": 12, "linked": 12, "import_checked": 5}
+    assert report["formal"]["matched_occurrences"] == {"of": 3, "import_checked": 3}
     assert set(report["detail"]["matches"]) == {"F.x11.19", "F.x11.19.answer"}
     check = report["formal"]["checks"][proof]
     assert check["status"] == "scope-limited"
@@ -196,7 +198,7 @@ def test_unfinished_source_reconstruction_is_visible_from_the_short_edition_repo
     report = coverage("--edition", "F", "--summary")
     assert "rows" not in report
     assert "splitting-field" in report["unsolved"]["F.x11.18"]
-    assert report["mathematics"]["parts"] == {"of": 29, "missing": 1, "disputed": 1, "draft": 27}
+    assert report["mathematics"]["parts"] == {"of": 31, "missing": 1, "disputed": 1, "draft": 29}
     assert report["source"]["passages"] == {"of": 61, "partial": 12, "missing": 49}
     assert report["release"]["unassessed"] == 212
 

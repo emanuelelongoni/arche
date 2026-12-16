@@ -1,6 +1,6 @@
 {
   "id": "fld.finite",
-  "scope": "Roman IV 11.18–20 in one closure. M047 records the fixed-point argument, the generator test, the failed criterion, cofinality and the change of base. See library/evidence/finite-towers.md for prerequisites and residuals.",
+  "scope": "Roman IV 11.1 and 11.18–20. M047 uses a shared fixed field argument for subfield counts, changes of base, directed unions and cofinality. See library/evidence/subfields.md and library/evidence/finite-towers.md for prerequisites and residuals.",
   "anchors": [
     {
       "id": "fld.finite.context",
@@ -181,16 +181,109 @@
     {
       "id": "fld.finite.quoted-divides-power",
       "gist": "A prime dividing a nonnegative integer power of a natural number divides the base."
+    },
+    {
+      "id": "x.fld.finite.count",
+      "gist": "How many subfields are there in GF(1024) and in GF(729)? Include the whole field in each count."
+    },
+    {
+      "id": "fld.finite.quoted-characteristic",
+      "gist": "A field of order pⁿ with p prime and n positive has characteristic p."
+    },
+    {
+      "id": "fld.finite.quoted-embedding",
+      "gist": "A finite extension of 𝔽ₚ embeds over 𝔽ₚ into a chosen algebraic closure of 𝔽ₚ."
+    },
+    {
+      "id": "fld.finite.prime-base",
+      "gist": "If E has order pⁿ with p prime and n positive, its characteristic is p, every subfield contains the same prime field and each has order pᵈ for some positive d."
+    },
+    {
+      "id": "fld.finite.prime-base.proof",
+      "gist": "Look for a scale all the subfields share."
+    },
+    {
+      "id": "fld.finite.divisors",
+      "gist": "For E of order pⁿ with p prime and n positive, order gives a bijection from actual subfields to the powers pᵈ for positive d dividing n."
+    },
+    {
+      "id": "fld.finite.divisors.proof",
+      "gist": "Move all the subsets together."
+    },
+    {
+      "id": "fld.finite.lists",
+      "gist": "The fields of orders 1024 and 729 each have four subfields."
+    },
+    {
+      "id": "fld.finite.lists.proof",
+      "gist": "Factor the orders before listing candidates."
+    },
+    {
+      "id": "x.fld.finite.count.solution",
+      "gist": "Count by order using the prime base and the unique subfield for each positive divisor of the ambient degree."
+    },
+    {
+      "id": "fld.finite.count-hint1",
+      "gist": "What can you build from 1 by repeated addition? Factor both orders as prime powers."
+    },
+    {
+      "id": "fld.finite.count-hint2",
+      "gist": "Use the prime field as base."
+    },
+    {
+      "id": "fld.finite.count-detour",
+      "gist": "Use the fixed point description of K(d)."
+    },
+    {
+      "id": "fld.finite.count-maps",
+      "gist": "Distinct embeddings of a four-element field in a field of order 1024 must have distinct images."
+    },
+    {
+      "id": "fld.finite.count-maps.witness",
+      "gist": "Fix the four-element subfield S of a field E of order 1024."
+    },
+    {
+      "id": "x.fld.finite.over-four",
+      "gist": "Let E have 4096 elements and fix a subfield B with four elements."
+    },
+    {
+      "id": "fld.finite.over-four-hint1",
+      "gist": "In the two inclusions B ⊆ S ⊆ E, which did the first list already test?"
+    },
+    {
+      "id": "fld.finite.over-four-hint2",
+      "gist": "Use degrees over the prime field throughout."
+    },
+    {
+      "id": "fld.finite.relative",
+      "gist": "In a field of order 4096 the six subfields have orders 2, 4, 8, 16, 64, 4096."
+    },
+    {
+      "id": "fld.finite.relative.proof",
+      "gist": "Keep every degree absolute."
+    },
+    {
+      "id": "fld.finite.threshold",
+      "gist": "Given a subfield B of order four in a field E of order 4096, every subfield of E with at least four elements contains B."
+    },
+    {
+      "id": "fld.finite.threshold.witness",
+      "gist": "Take the degree three subfield over 𝔽₂, available since 3 divides 12."
+    },
+    {
+      "id": "x.fld.finite.over-four.solution",
+      "gist": "Use degrees over 𝔽₂."
     }
   ],
   "inventory": {
     "definition": 1,
-    "statement": 17,
-    "proof": 8,
-    "problem": 7,
-    "solution": 7,
-    "refuted-claim": 2,
-    "witness": 2,
-    "example": 1
+    "statement": 23,
+    "proof": 12,
+    "problem": 9,
+    "solution": 9,
+    "refuted-claim": 4,
+    "witness": 4,
+    "example": 1,
+    "explanation": 5
   }
 }

@@ -24,6 +24,13 @@ matching and gluing squares in another tab and return to your prediction.
 Notes last until reload. The [proof guide](../evidence/two-maps.md)
 includes answers. Native hints and solutions work offline without scripts.
 
+In [Where should the hook stop?](rail.html), defend a stop against
+every rival. Start from [any line](rail.html#line), try the
+[complex pair](rail.html#phase), solve [Roman I, Exercise 6.14](rail.html#adjoint)
+or [change the meter](rail.html#meter). Keep this tab open for your
+notes. All five tasks work offline without scripts. The
+[proof guide](../evidence/rail.md) includes answers.
+
 [Can a clock hand stay on its line?](quarter-turn.html) follows one real
 quarter-turn through two choices of field. Try [Roman I, exercise 4.9](quarter-turn.html#nine)
 on its own or check [the clockmaker’s report](quarter-turn.html#report).

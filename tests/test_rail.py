@@ -50,6 +50,9 @@ def test_614_asks_about_given_projections_not_only_lines():
         assert "lin.rail.projection" in needs(atom)
     assert needs("lin.rail.slide.proof")["lin.rail.move"] == "apply"
     assert needs("lin.rail.slide.proof")["lin.rail.probes"] == "apply"
+    assert needs("lin.rail.twice.proof")["lin.rail.move"] == "apply"
+    assert needs("lin.rail.twice.proof")["lin.rail.inner"] == "apply"
+    assert source["occurrences"]["arche.rail.twice"]["parts"] == ["twice", "twice.proof"]
 
 
 def test_new_tasks_do_not_require_the_clock_or_their_solutions():
@@ -64,3 +67,26 @@ def test_new_tasks_do_not_require_the_clock_or_their_solutions():
     reading = read("source.py", "lin.rail.unique.witness")
     assert reading["appearances"] == ["arche.rail.changed"]
     assert "pdf" not in reading["occurrences"]["arche.rail.changed"]
+
+
+def test_public_coverage_keeps_ten_scoped_proofs_and_five_tasks_separate():
+    for passage, unit, proofs, tasks in (
+        ("L.p202-205", "L.p202-205.slots", {"slots": "slots"}, ()),
+        ("L.p222-225", "L.p222-225.rail",
+         {"coefficient": "coefficient", "probes": "probes", "closest": "closest",
+          "swapped": "swapped", "form": "form", "return": "hook"},
+         ("hook", "line", "phase", "meter")),
+        ("L.p274-276", "L.x6.14", {"move": "adjoint", "twice": "twice", "slide": "slide"}, ("exercise",)),
+    ):
+        is_exercise = unit.startswith("L.x")
+        report = read("work.py", "coverage", "--edition", "L", "--passage", passage,
+                      "--unit", unit if is_exercise else passage)
+        for part, declaration in proofs.items():
+            entry = report["formal"]["checks"][f"lin.rail.{part}.proof"]
+            assert entry["declaration"] == "Arche.Rail." + declaration
+            assert entry["status"] == "scope-limited"
+            assert entry["test"] == "tests/rail.lean"
+        detail = report["detail"] if is_exercise else report["detail"]["passage_maps"][unit]
+        for task in tasks:
+            assert detail["parts"][task]["solutions"] == [f"x.lin.rail.{task}.solution"]
+        assert report["release"]["completed"] == 0

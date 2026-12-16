@@ -1,0 +1,18 @@
+id: ring.split.nonzero
+kind: refuted-claim
+cluster: ring-splitting
+status: draft
+body: Every direct sum of two two-sided ideals I,J in a unital ring admits nonzero orthogonal idempotents
+  e,f with I = Re and J = Rf.
+source:
+  path: library/sources/R.x2.25.json
+  part: nonzero
+references:
+- R.x2.25
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Equality with the entire ring is allowed.
+- atom: ring.split.notation
+  capability: read
+  reason: Read the generator demand without adding a sum condition.

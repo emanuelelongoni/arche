@@ -1,0 +1,18 @@
+id: ring.split.central
+kind: definition
+cluster: ring-splitting
+status: draft
+body: An element e of R is central if er = re for every r in R. A two-sided identity within an
+  ideal I is an element e of I with xe = ex = x for every x in I.
+source:
+  path: library/sources/R.x2.25.json
+  part: central
+references:
+- arche.split.out
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: The quantifier over all r matters even when e is singled out.
+- atom: ring.split.ideals
+  capability: read
+  reason: The identity test only ranges over I.

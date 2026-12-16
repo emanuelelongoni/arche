@@ -1,0 +1,18 @@
+id: ring.split.criterion
+kind: statement
+cluster: ring-splitting
+status: draft
+body: Suppose e and f are orthogonal idempotents summing to 1. Both Re and Rf are two-sided ideals
+  if and only if e is central.
+source:
+  path: library/sources/R.x2.25.json
+  part: criterion
+references:
+- arche.split.repair
+requires:
+- atom: ring.split.notation
+  capability: read
+  reason: Use the complementary pair conditions.
+- atom: ring.split.central
+  capability: read
+  reason: Read the universal commutation test and two-sidedness.

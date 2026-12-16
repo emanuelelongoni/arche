@@ -1,0 +1,55 @@
+id: mod.cone.row.proof
+kind: proof
+cluster: cone
+status: draft
+body: Separate the middle from the ends. In degree zero the injection z ↦ (0,z) has image the kernel
+  of (y,z) ↦ y and every y lifts to (y,0). At each end the sole potentially nonzero arrow is the
+  identity. Both maps respect differentials since v(0,z) = bz and the first coordinate of u(x) is
+  −ax. Negating a preserves its kernel and gives the same image by replacing x with −x.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: row.proof
+references:
+- arche.cone.cohomology
+requires:
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: mod.cone.grading
+  capability: apply
+  reason: Check both paths through the cochain square and keep the degrees increasing.
+- atom: mod.cone.shift
+  capability: apply
+  reason: Move the source left, placing the negated differential in the first component.
+- atom: mod.cone.arrows
+  capability: apply
+  reason: Form or evaluate both arrows with the shifted source first.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compute with the two components of the direct sum separately.
+- atom: mod.balance.exact
+  capability: apply
+  reason: Check exactness separately in degrees −1, 0 and 1.
+- atom: mod.cone.cancel.proof
+  capability: apply
+  reason: The middle column K is a complex because its paths cancel.
+proves: mod.cone.row
+lean:
+  path: lean/Arche/Lessons/Cone.lean
+  declaration: Arche.Cone.row
+  scope: Every square. Degree zero injection, exactness and surjection, both differential identities,
+    and equality of shifted kernel and image. The end arrows are identities by construction.
+steps:
+- id: split
+  output: Check the two coordinates and the end identities.
+- id: respect
+  output: Evaluate v on the insertion and project u.
+  after:
+  - split
+- id: shift
+  output: Negate the input to preserve the image.
+  after:
+  - respect

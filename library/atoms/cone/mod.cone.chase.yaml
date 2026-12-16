@@ -1,0 +1,40 @@
+id: mod.cone.chase
+kind: statement
+cluster: cone
+status: draft
+body: For a two-term cochain square with rows a,b and verticals s,t, the cone connecting maps from
+  Hⁱ(L[1]) to Hⁱ⁺¹(M) are s on kernels at i = −1 and [y] ↦ [ty] on quotients at i = 0.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: chase
+references:
+- A.p626-629.aim
+- A.p626-629.delta
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: read
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: mod.cone.grading
+  capability: read
+  reason: Use a single commuting square in cochain degrees 0 and 1.
+- atom: mod.cone.shift
+  capability: read
+  reason: Read the source one place to the left with its differential negated.
+- atom: mod.cone.arrows
+  capability: read
+  reason: Use the shifted-source-first order of the two coordinates.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Read the two components of a direct sum independently.
+- atom: mod.balance.homology
+  capability: read
+  reason: Read cohomology as the quotient at the indicated term, using incoming and outgoing arrows.
+- atom: mod.cone.connecting
+  capability: read
+  reason: Lift through the projection and read the class with the specified sign.
+- atom: mod.balance.exact
+  capability: read
+  reason: Read injectivity, equality of image and kernel, and surjectivity in each short row.

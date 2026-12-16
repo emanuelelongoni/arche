@@ -1,0 +1,98 @@
+{
+  "id": "mod.cone",
+  "scope": "How does a signed mapping cone compare a two-term cochain square of abelian groups? Track its connecting maps, measure a missed residue and distinguish three inverse tests.",
+  "anchors": [
+    {
+      "id": "mod.cone.grading",
+      "gist": "Use cochain complexes of abelian groups with ℤ-linear differentials increasing degree by one and consecutive composites zero. A two-term row a from A to B occupies degrees 0 and 1, with zero elsewhere. A map of this row to the row b from C to D is a square with s from A to C and t from B to D satisfying ta = bs. Write Hⁱ for cycles modulo boundaries in degree i."
+    },
+    {
+      "id": "mod.cone.shift",
+      "gist": "Put L[1]ⁱ = Lⁱ⁺¹. The differential there is minus the differential of L at i+1."
+    },
+    {
+      "id": "mod.cone.arrows",
+      "gist": "For a cochain square ta = bs from a to b, form the mapping cone Kⁱ = L[1]ⁱ ⊕ Mⁱ where L and M are the top and bottom rows. In degrees −1, 0, 1 use A → B ⊕ C → D with u(x) = (−ax,sx) and v(y,z) = ty + bz. Take zero elsewhere."
+    },
+    {
+      "id": "mod.cone.square",
+      "gist": "Take ℤ in each position of a two-term square. Across top and bottom use multiplication by three and six respectively. Down the left use the identity and down the right use doubling."
+    },
+    {
+      "id": "mod.cone.connecting",
+      "gist": "For a short exact sequence of cochain complexes 0 → M → K → N → 0, use the following representative rule for the connecting map from Hⁱ(N) to Hⁱ⁺¹(M). Lift a cycle to K, take its differential, recover the element of M by the injection and take its class. Check the choices in the case at hand."
+    },
+    {
+      "id": "mod.cone.quasi",
+      "gist": "For a cochain square ta = bs of two-term rows, call it a quasi-isomorphism when the restriction of s from ker a to ker b and the map [y] ↦ [ty] from the quotient by im a to the quotient by im b are both bijective."
+    },
+    {
+      "id": "mod.cone.inverse",
+      "gist": "For two-term cochain complexes, a strict isomorphism admits a reverse square giving identities in both orders. For a homotopy equivalence require a reverse square giving composites r with id − r⁰ = ha and id − r¹ = ah on a row a from A to B. The correction h from B to A is ℤ-linear and may differ on the two rows."
+    },
+    {
+      "id": "mod.cone.cancel",
+      "gist": "The displayed mapping cone of every two-term square of abelian groups is a complex."
+    },
+    {
+      "id": "mod.cone.maps",
+      "gist": "The integer data with rows ×3, ×6 and verticals id, ×2 define a map of complexes. Its mapping cone has u(x) = (−3x,x) and v(y,z) = 2y + 6z with zero composite."
+    },
+    {
+      "id": "mod.cone.positive",
+      "gist": "For every two-term cochain square ta = bs of abelian groups, the positive choice u(x) = (ax,sx) followed by v(y,z) = ty + bz gives a complex."
+    },
+    {
+      "id": "mod.cone.row",
+      "gist": "For a two-term square L → M of abelian groups let K be its cone. Inserting M and projecting to L[1] gives a degreewise short exact sequence of complexes. The shifted differential has the same kernel and image as the original source differential."
+    },
+    {
+      "id": "mod.cone.chase",
+      "gist": "For a two-term cochain square with rows a,b and verticals s,t, the cone connecting maps from Hⁱ(L[1]) to Hⁱ⁺¹(M) are s on kernels at i = −1 and [y] ↦ [ty] on quotients at i = 0."
+    },
+    {
+      "id": "mod.cone.parity",
+      "gist": "For the integer square with rows ×3, ×6 and verticals id, ×2 the cone has zero H⁻¹ and H⁰, and H¹ is isomorphic by reduction to ℤ/2, with [1] nonzero. Other terms vanish."
+    },
+    {
+      "id": "mod.cone.detect",
+      "gist": "In the integer square with rows ×3, ×6 and verticals id, ×2 the first cone connecting map keeps the kernel element. The last sends [y] modulo three to [2y] modulo six. It sends [1] to [2], distinct from [−2], and misses [1]. The square fails to be a quasi-isomorphism."
+    },
+    {
+      "id": "mod.cone.implications",
+      "gist": "For maps of two-term cochain complexes of abelian groups, strict isomorphism implies homotopy equivalence, which implies quasi-isomorphism."
+    },
+    {
+      "id": "mod.cone.strict",
+      "gist": "Every homotopy equivalence of two-term cochain complexes of abelian groups admits a strict inverse."
+    },
+    {
+      "id": "mod.cone.weak",
+      "gist": "Every quasi-isomorphism of two-term cochain complexes of abelian groups admits an inverse up to homotopy."
+    },
+    {
+      "id": "x.mod.cone.fold",
+      "gist": "Number three equally spaced marks 0,1,2. Interleave three new marks at the midpoints. Renumber 0 to 5 keeping zero and the direction. Which labels belong to old marks? Work with integer rows ×3, ×6 in cochain degrees 0 and 1, with verticals id, ×2. Check commutativity. For a proposed cone ℤ → ℤ² → ℤ in degrees −1, 0, 1 use u(x) = (±3x,x), v(y,z) = 2y + 6z. Choose the sign and locate a failure with the other. Compute all cohomology and locate a surviving mark. Check the sequence inserting the bottom row and projecting to the top moved left. Find both connecting maps by lifting and differentiating. Check choices and the sign on the image of 1. Is the square a quasi-isomorphism?"
+    },
+    {
+      "id": "x.mod.cone.undo",
+      "gist": "Use two-term cochain complexes of abelian groups in degrees 0 and 1. Show strict isomorphism implies homotopy equivalence implies quasi-isomorphism. Test all three and check commutativity for I, the zero endomorphism of ℤ → ℤ with identity differential, and II, the square from ℤ → ℤ with ×3 to 0 → ℤ/3 by zero and reduction. Can an additive choice of representatives exist in II?"
+    },
+    {
+      "id": "mod.cone.return",
+      "gist": "The map between integer rows ×3 and ×6 with verticals id and ×2 fails all three inverse tests."
+    }
+  ],
+  "inventory": {
+    "definition": 6,
+    "object": 1,
+    "statement": 8,
+    "proof": 8,
+    "refuted-claim": 3,
+    "witness": 3,
+    "problem": 2,
+    "explanation": 4,
+    "solution": 2
+  },
+  "blueprint": "library/evidence/cone.md"
+}

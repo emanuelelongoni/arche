@@ -1,0 +1,36 @@
+id: mod.cone.fold-hint2
+kind: explanation
+cluster: cone
+status: draft
+body: For a middle cycle (y,z) try z as the incoming integer. Factor the last arrow, then set z
+  to zero. For the connecting map compare lifts (y,0) and (y,z).
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: fold-hint2
+references:
+- arche.cone.marks
+requires:
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: x.mod.cone.fold
+  capability: read
+  reason: Keep both sign choices and the specified lift convention in view.
+- atom: mod.cone.grading
+  capability: apply
+  reason: Check both paths through the cochain square and keep the degrees increasing.
+- atom: mod.cone.square
+  capability: apply
+  reason: Insert the integer maps in their stated positions, with doubling on the right.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compute with the two components of the direct sum separately.
+- atom: mod.balance.homology
+  capability: apply
+  reason: Pass from cycles to classes by dividing out the incoming boundaries.
+- atom: mod.cone.connecting
+  capability: apply
+  reason: Apply the differential to a lift and read its class in the target row.

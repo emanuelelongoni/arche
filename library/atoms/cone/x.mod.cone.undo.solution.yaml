@@ -1,0 +1,76 @@
+id: x.mod.cone.undo.solution
+kind: solution
+cluster: cone
+status: draft
+body: Use zero homotopies for strict inverses. A correction ha vanishes on cycles and ah is a boundary,
+  so each induced composite is the identity. In I both paths are zero. No reverse map recovers 1
+  from zero, but zero as reverse and identity as both homotopies give homotopy equivalence and hence
+  quasi-isomorphism. In II the reduction kills the incoming image, both kernels vanish and reduction
+  induces a bijection on quotients. A homotopy inverse would give an additive choice g of representatives
+  since the target differential is zero. Then 3g([1]) = 0 in ℤ forces g([1]) = 0, impossible. Neither
+  inverse exists.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: undo.solution
+references:
+- arche.cone.answers
+requires:
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: x.mod.cone.undo
+  capability: read
+  reason: Keep both test squares and all three inverse questions available.
+- atom: mod.cone.grading
+  capability: apply
+  reason: Check both paths through the cochain square and keep the degrees increasing.
+- atom: mod.cone.inverse
+  capability: apply
+  reason: Test both composites and the two homotopy equations in degrees 0 and 1.
+- atom: mod.cone.quasi
+  capability: apply
+  reason: Test whether the induced maps on the kernel and on classes are bijective.
+- atom: mod.balance.homology
+  capability: apply
+  reason: Pass from cycles to classes by dividing out the incoming boundaries.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Use the difference test for class equality and the additive quotient map.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Choose integer representatives and test equality by divisibility at the stated modulus.
+- atom: mod.cone.implications.proof
+  capability: apply
+  reason: Pass down the implication chain or use its contrapositive.
+- atom: mod.tor.row.proof
+  capability: apply
+  reason: Use cancellation for ×3, the kernel of reduction and lifting residues in that exact integer
+    row.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: A zero kernel gives injectivity of the induced additive map.
+- atom: mod.cone.strict.witness
+  capability: apply
+  reason: Use the failure at one and both identity corrections.
+- atom: mod.cone.weak.witness
+  capability: apply
+  reason: Use the reduction square and its obstruction to a reverse map.
+solves: x.mod.cone.undo
+lean:
+  path: lean/Arche/Lessons/Cone.lean
+  declaration: Arche.Cone.undo
+  scope: The implication chain, both counterexamples and their inverse tests.
+steps:
+- id: correct
+  output: Test the two correction terms on classes.
+- id: first
+  output: Use identity corrections on the zero map.
+  after:
+  - correct
+- id: second
+  output: Rule out a reverse map on the residue one.
+  after:
+  - first

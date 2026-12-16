@@ -1,0 +1,76 @@
+id: mod.cone.detect.proof
+kind: proof
+cluster: cone
+status: draft
+body: Track [1] on both sides. The kernel map keeps the input, necessarily zero since 3x = 0. Lifting
+  y gives [2y], unaffected by adding 6z from the second coordinate or 6k from replacing y by y+3k.
+  For y = 1 the classes of 2 and −2 differ since six does not divide four. The output cannot be
+  [1] since 2y−1 is odd. The map induced in degree one therefore fails surjectivity.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: detect.proof
+references:
+- arche.cone.cohomology
+requires:
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: mod.cone.grading
+  capability: apply
+  reason: Check both paths through the cochain square and keep the degrees increasing.
+- atom: mod.cone.shift
+  capability: apply
+  reason: Move the source left, placing the negated differential in the first component.
+- atom: mod.cone.arrows
+  capability: apply
+  reason: Form or evaluate both arrows with the shifted source first.
+- atom: mod.cone.square
+  capability: apply
+  reason: Insert the integer maps in their stated positions, with doubling on the right.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compute with the two components of the direct sum separately.
+- atom: mod.balance.homology
+  capability: apply
+  reason: Pass from cycles to classes by dividing out the incoming boundaries.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Use the difference test for class equality and the additive quotient map.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Choose integer representatives and test equality by divisibility at the stated modulus.
+- atom: mod.cone.connecting
+  capability: apply
+  reason: Apply the differential to a lift and read its class in the target row.
+- atom: mod.cone.quasi
+  capability: apply
+  reason: Test whether the induced maps on the kernel and on classes are bijective.
+- atom: mod.cone.maps.proof
+  capability: apply
+  reason: Use both signed cone arrows and their zero composite.
+- atom: mod.cone.chase.proof
+  capability: apply
+  reason: Recover the verticals with the specified lift convention and check independence of choices.
+- atom: mod.tor.row.proof
+  capability: apply
+  reason: Apply injectivity of multiplication by three to the degree-zero cycle.
+proves: mod.cone.detect
+lean:
+  path: lean/Arche/Lessons/Cone.lean
+  declaration: Arche.Cone.connect
+  scope: Identity on kernels, all upper representatives and lifts, inequality at one, the missed
+    target and failure of Quasi. See also firstZero for the kernel.
+steps:
+- id: lift
+  output: Apply both representative formulas.
+- id: sign
+  output: Compare the two candidate images of one.
+  after:
+  - lift
+- id: miss
+  output: Rule out every preimage of one.
+  after:
+  - sign

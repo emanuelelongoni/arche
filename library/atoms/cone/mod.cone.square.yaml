@@ -1,0 +1,21 @@
+id: mod.cone.square
+kind: object
+cluster: cone
+status: draft
+body: Take ℤ in each position of a two-term square. Across top and bottom use multiplication by
+  three and six respectively. Down the left use the identity and down the right use doubling.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: square
+references:
+- arche.cone.marks
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: read
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: mod.cone.grading
+  capability: read
+  reason: Use a single commuting square in cochain degrees 0 and 1.

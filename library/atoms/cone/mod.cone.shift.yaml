@@ -1,0 +1,20 @@
+id: mod.cone.shift
+kind: definition
+cluster: cone
+status: draft
+body: Put L[1]ⁱ = Lⁱ⁺¹. The differential there is minus the differential of L at i+1.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: shift
+references:
+- A.p618-621.shift
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: read
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: mod.cone.grading
+  capability: read
+  reason: Use a single commuting square in cochain degrees 0 and 1.

@@ -1,0 +1,48 @@
+id: x.mod.cone.fold
+kind: problem
+cluster: cone
+status: draft
+body: Number three equally spaced marks 0,1,2. Interleave three new marks at the midpoints. Renumber
+  0 to 5 keeping zero and the direction. Which labels belong to old marks? Work with integer rows
+  ×3, ×6 in cochain degrees 0 and 1, with verticals id, ×2. Check commutativity. For a proposed
+  cone ℤ → ℤ² → ℤ in degrees −1, 0, 1 use u(x) = (±3x,x), v(y,z) = 2y + 6z. Choose the sign and
+  locate a failure with the other. Compute all cohomology and locate a surviving mark. Check the
+  sequence inserting the bottom row and projecting to the top moved left. Find both connecting maps
+  by lifting and differentiating. Check choices and the sign on the image of 1. Is the square a
+  quasi-isomorphism?
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: fold
+references:
+- arche.cone.marks
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: read
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: mod.cone.grading
+  capability: read
+  reason: Use a single commuting square in cochain degrees 0 and 1.
+- atom: mod.cone.square
+  capability: read
+  reason: Read the rows as multiplication by three and six and the verticals as identity and doubling.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Read the two components of a direct sum independently.
+- atom: mod.balance.homology
+  capability: read
+  reason: Read cohomology as the quotient at the indicated term, using incoming and outgoing arrows.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Read [k] as an additive residue, with modulus given by the differential or target.
+- atom: mod.cone.connecting
+  capability: read
+  reason: Lift through the projection and read the class with the specified sign.
+- atom: mod.cone.quasi
+  capability: read
+  reason: Read the tests for bijectivity on the kernel and the quotient.
+- atom: mod.balance.exact
+  capability: read
+  reason: Read injectivity, equality of image and kernel, and surjectivity in each short row.

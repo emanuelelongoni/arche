@@ -116,6 +116,17 @@ Chromium checks passed at 320 pixels with Playwright 1.65.2. The tests
 include direct entry to each exercise in both scripting modes and
 keyboard return with the notes intact.
 
+After integrating `013ea0f9` at `cebb5b34`, the repair at `61b46dcf`
+separates the [action laws](../atoms/actions/grp.actions.action.yaml)
+from [composition in Aut(A)](../atoms/homomorphisms/grp.homs.automorphism-group.yaml)
+in the statement, proof and degree-one convention. The latter uses an
+arbitrary abelian coefficient group A. All four hints name inputs from
+their own task. The updated action fingerprint reuses the `c99b4f5c`
+public import. Its Lean file, test, toolchain, Lake file and manifest
+were byte-identical. Only the prerequisites in the statement and proof
+changed. The aggregate project has new imports from integration and its
+fresh build belongs to the integration check.
+
 Independent mathematical and assembled readings on the proposed tip are
 pending, as is owner acceptance. This guide and the indexed imports are
 writer evidence only. Keep the two original tasks distinct from the M058

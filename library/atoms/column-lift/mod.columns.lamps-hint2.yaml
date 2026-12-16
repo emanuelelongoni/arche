@@ -1,0 +1,26 @@
+id: mod.columns.lamps-hint2
+kind: explanation
+cluster: column-lift
+status: draft
+body: Repeat a move twice on each candidate. Which equality must an additive relabelling preserve?
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: lamps-hint2
+references:
+- arche.columns.lamps
+requires:
+- atom: x.mod.columns.lamps
+  capability: read
+  reason: Keep the two candidate groups distinct.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute the indicated sums and test zero in each modulus.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add the two coordinates separately and test equality coordinate by coordinate.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows preserve sums, including across a change of modulus.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Interpret an isomorphism as an invertible additive map.

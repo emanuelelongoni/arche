@@ -1,0 +1,20 @@
+id: mod.columns.deadline-hint2
+kind: explanation
+cluster: column-lift
+status: draft
+body: Solve the same displacement backwards. Where could an arrow ending here begin?
+source:
+  path: library/sources/A.xIX.9.9.json
+  part: deadline-hint2
+references:
+- arche.columns.test
+requires:
+- atom: x.mod.columns.deadline
+  capability: read
+  reason: Keep the stated inequality for the row in view.
+- atom: mod.columns.rule
+  capability: read
+  reason: Read a page differential using the connecting class and projection.
+- atom: mod.columns.double
+  capability: read
+  reason: Use p + q for degree and include the vertical sign only once.

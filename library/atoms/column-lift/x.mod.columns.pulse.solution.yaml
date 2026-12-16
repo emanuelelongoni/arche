@@ -1,0 +1,89 @@
+id: x.mod.columns.pulse.solution
+kind: solution
+cluster: column-lift
+status: draft
+body: A correction can cancel the first reading yet leave a cost at the second. Wire D(a,b) = (4a − 2b,b).
+  Middle-column cohomology leaves parity, so d₁ vanishes. Lifting the connecting class forces b = 2a.
+  For one press exactly two clicks hide it from c, leaving d = 2. It cannot be hidden from both. This
+  d₂ removes the switch and leaves two parity pieces in degree 2. Independently, zero output forces both
+  inputs zero and c + 2d modulo 4 identifies H². The final-column bit enters by doubling and the first
+  bit is read by parity.
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: pulse.solution
+references:
+- arche.columns.cost
+requires:
+- atom: x.mod.columns.pulse
+  capability: read
+  reason: Keep the two visibility tests, page calculation and independent check together.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Take differences and add independent contributions in either order.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute the indicated sums and test zero in each modulus.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add the two coordinates separately and test equality coordinate by coordinate.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows preserve sums, including across a change of modulus.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Calculate the precise zero fibre and the attained outputs.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Test equality of classes by a difference in the indicated subgroup.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Interpret an isomorphism as an invertible additive map.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Use a surjective additive label with the specified kernel to identify the quotient group on
+    representatives.
+- atom: mod.columns.controls
+  capability: read
+  reason: Locate each input, output and signed arrow in the four-position diagram.
+- atom: mod.columns.double
+  capability: read
+  reason: Use p + q for degree and include the vertical sign only once.
+- atom: mod.columns.cuts
+  capability: apply
+  reason: Keep all coordinates on or beyond the cut before passing to cohomology.
+- atom: mod.columns.rule
+  capability: apply
+  reason: Take the connecting class in the next cut, lift as many times as required and project.
+- atom: mod.columns.wire.proof
+  capability: apply
+  reason: Apply the signed total differential and the restriction to column 1 onwards.
+- atom: mod.columns.pages.proof
+  capability: apply
+  reason: Use the surviving parity labels and the injection x ↦ 2x.
+- atom: mod.columns.total.proof
+  capability: apply
+  reason: Use the additive class coordinate c + 2d modulo 4 on total cohomology.
+- atom: mod.columns.match.proof
+  capability: apply
+  reason: Identify the left layer by parity and the right layer by doubling its bit.
+steps:
+- id: wire
+  output: Form the signed total differential.
+- id: pages
+  output: Identify the cost of cancellation and compute the surviving layers.
+  after:
+  - wire
+- id: cohomology
+  output: Calculate the total quotient independently.
+  after:
+  - pages
+- id: compareLayers
+  output: Check both images in the quotient.
+  after:
+  - cohomology
+lean:
+  path: lean/Arche/Lessons/ColumnLift.lean
+  declaration: Arche.ColumnLift.pulse
+  scope: Full calculation including both visibility tests, the signed diagram, page differential, independent
+    total quotient and the comparison of layers.
+solves: x.mod.columns.pulse

@@ -1,0 +1,30 @@
+id: mod.columns.pulse-hint1
+kind: explanation
+cluster: column-lift
+status: draft
+body: Cover the final column. Which positions of the top needle can the lower dial reach without help?
+  What does a single-column quotient remember?
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: pulse-hint1
+references:
+- arche.columns.pulse
+requires:
+- atom: x.mod.columns.pulse
+  capability: read
+  reason: Use the switch and dial of the challenge with the last column covered.
+- atom: mod.columns.controls
+  capability: read
+  reason: Locate each input, output and signed arrow in the four-position diagram.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute the indicated sums and test zero in each modulus.
+- atom: mod.columns.cuts
+  capability: read
+  reason: Interpret a cut on representatives and its image in cohomology.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: Recognise cycles and boundaries by kernel and image.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Recognise classes in additive quotients and equality modulo a subgroup.

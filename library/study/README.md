@@ -2,6 +2,12 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+[Can you hide a pulse?](column-lift.html) follows
+[one press](column-lift.html#pulse) through three columns.
+Enter instead with [two lamps](column-lift.html#lamps) to test a report.
+Both questions work offline with or without scripts. Close a detour tab
+to resume your notes. The [proof guide](../evidence/column-lift.md) contains answers.
+
 [Can a blank change the order?](interchange.html) ties
 [Exercise 6.4](interchange.html#loops) in Bradley, Bryson and Terilla
 to [two tiles](interchange.html#tiles) and [two switches on three lights](interchange.html#switches).

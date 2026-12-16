@@ -1,0 +1,47 @@
+id: x.mod.columns.pulse
+kind: problem
+cluster: column-lift
+status: draft
+body: Can one switch press a = 1 be hidden by choosing b, from c alone or from both c and d? Use the four
+  controls and zero initial readings. Check the double complex laws and form D. Filter by columns. Starting
+  at E₁ calculate the first nonzero differential from its lift, justify the choices and reach E∞. Compute
+  total cohomology independently and match its layers to the stable entries on representatives.
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: pulse
+references:
+- arche.columns.pulse
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Read Cₙ as the additive residues modulo n, with the indicated modulus in each place.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Take differences and add independent contributions in either order.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Read paired coordinates with independent addition.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows preserve sums, including across a change of modulus.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: Recognise cycles and boundaries by kernel and image.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Recognise classes in additive quotients and equality modulo a subgroup.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Interpret an isomorphism as an invertible additive map.
+- atom: mod.columns.double
+  capability: read
+  reason: Use p + q for degree and include the vertical sign only once.
+- atom: mod.columns.cuts
+  capability: read
+  reason: Interpret a cut on representatives and its image in cohomology.
+- atom: mod.columns.rule
+  capability: read
+  reason: Read a page differential using the connecting class and projection.
+- atom: mod.columns.controls
+  capability: read
+  reason: Locate each input, output and signed arrow in the four-position diagram.

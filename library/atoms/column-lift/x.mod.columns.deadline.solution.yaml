@@ -1,0 +1,75 @@
+id: x.mod.columns.deadline.solution
+kind: solution
+cluster: column-lift
+status: draft
+body: The given bound only tests the target row. An incoming source would be (i−r,j+r−1). Use the four
+  controls with the vertical filtration. At (2,0) on page two the bound holds but d₂(1) from (0,1) equals
+  2. Passing from C₄ to its quotient by {0,2} leaves C₂, unchanged at every later stage. A generator of
+  C₄ has nonzero double whereas every quotient class doubles to zero. Thus the printed assertion is false.
+source:
+  path: library/sources/A.xIX.9.9.json
+  part: deadline.solution
+references:
+- arche.columns.late
+requires:
+- atom: x.mod.columns.deadline
+  capability: read
+  reason: Use the exact page inequality of the exercise.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Take differences and add independent contributions in either order.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute the indicated sums and test zero in each modulus.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add the two coordinates separately and test equality coordinate by coordinate.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows preserve sums, including across a change of modulus.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Calculate the precise zero fibre and the attained outputs.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Test equality of classes by a difference in the indicated subgroup.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Interpret an isomorphism as an invertible additive map.
+- atom: mod.columns.double
+  capability: read
+  reason: Use p + q for degree and include the vertical sign only once.
+- atom: mod.columns.cuts
+  capability: apply
+  reason: Keep all coordinates on or beyond the cut before passing to cohomology.
+- atom: mod.columns.rule
+  capability: apply
+  reason: Take the connecting class in the next cut, lift as many times as required and project.
+- atom: mod.columns.controls
+  capability: read
+  reason: Locate each input, output and signed arrow in the four-position diagram.
+- atom: mod.columns.wire.proof
+  capability: apply
+  reason: Apply the signed total differential and the restriction to column 1 onwards.
+- atom: mod.columns.pages.proof
+  capability: apply
+  reason: Use the surviving parity labels and the injection x ↦ 2x.
+- atom: mod.columns.early.witness
+  capability: apply
+  reason: Use the stable quotient and nonisomorphism to reject the printed claim.
+steps:
+- id: wire
+  output: Check the bounded first-quadrant array.
+- id: pages
+  output: Compute the incoming map.
+  after:
+  - wire
+- id: early
+  output: Compare with every subsequent page.
+  after:
+  - pages
+lean:
+  path: lean/Arche/Lessons/ColumnLift.lean
+  declaration: Arche.ColumnLift.deadline
+  scope: Assembly of the bounded double complex, both page calculations and the failure of IX.9.9.
+solves: x.mod.columns.deadline

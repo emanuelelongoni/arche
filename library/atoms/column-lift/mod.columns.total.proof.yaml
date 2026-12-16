@@ -1,0 +1,65 @@
+id: mod.columns.total.proof
+kind: proof
+cluster: column-lift
+status: draft
+body: Undo the last reading before trying the switch. Zero output forces b = 0 and hence a = 0. Every
+  degree-two pair is a cycle. Subtract D(0,d) from (c,d), leaving (c + 2d,0). The first component comes
+  from a switch exactly when it is 0 or 4 in C₈. Thus the additive label c + 2d modulo 4 kills precisely
+  the boundaries. The pairs (c,0) reach every label. Apply the first isomorphism theorem.
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: total.proof
+references:
+- arche.columns.cost
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Take differences and add independent contributions in either order.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute the indicated sums and test zero in each modulus.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add the two coordinates separately and test equality coordinate by coordinate.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows preserve sums, including across a change of modulus.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Calculate the precise zero fibre and the attained outputs.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Test equality of classes by a difference in the indicated subgroup.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Interpret an isomorphism as an invertible additive map.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Use a surjective additive label with the specified kernel to identify the quotient group on
+    representatives.
+- atom: mod.columns.controls
+  capability: read
+  reason: Locate each input, output and signed arrow in the four-position diagram.
+- atom: mod.columns.double
+  capability: read
+  reason: Use p + q for degree and include the vertical sign only once.
+- atom: mod.columns.wire.proof
+  capability: apply
+  reason: Apply the signed total differential and the restriction to column 1 onwards.
+steps:
+- id: zero
+  output: Read the second coordinate before the first.
+- id: erase
+  output: Subtract the dial output and test the remaining switch image in both directions.
+  after:
+  - zero
+- id: labels
+  output: Use every residue as a first coordinate to prove surjectivity and label the quotient.
+  after:
+  - erase
+lean:
+  path: lean/Arche/Lessons/ColumnLift.lean
+  declaration: Arche.ColumnLift.cohomology
+  scope: Trivial kernel and an isomorphism on T² modulo the actual image, with the formula for every representative.
+    No page calculation is used.
+proves: mod.columns.total

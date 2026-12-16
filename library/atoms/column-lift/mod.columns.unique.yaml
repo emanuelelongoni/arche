@@ -1,0 +1,24 @@
+id: mod.columns.unique
+kind: refuted-claim
+cluster: column-lift
+status: draft
+body: For finite abelian groups G with subgroup K, if K and G/K are each isomorphic to C₂, those two pieces
+  determine G up to isomorphism.
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: unique
+references:
+- arche.columns.lift
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Take differences and add independent contributions in either order.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Read Cₙ as the additive residues modulo n, with the indicated modulus in each place.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Recognise classes in additive quotients and equality modulo a subgroup.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Interpret an isomorphism as an invertible additive map.

@@ -6,13 +6,21 @@ const { test } = require('node:test')
 const { pathToFileURL } = require('node:url')
 const { chromium } = require('playwright')
 
+const focus = process.env.ARCHE_EVIDENCE_READING
+
 function lessons() {
   const study = 'library/study/'
+  const pages = readdirSync(study).filter(f => f.endsWith('.html') && !f.endsWith('.template.html'))
+  if (focus !== undefined) {
+    const file = focus + '.html'
+    assert.ok(pages.includes(file), 'Unknown evidence reading: ' + focus)
+    return [study + file]
+  }
   const build = (tool, ...args) =>
     execFileSync('python3', ['tools/' + tool + '.py', ...args], { encoding: 'utf8' }).trim()
   const registered = readdirSync('library/evidence/routes').filter(f => f.endsWith('.json')).map(f => f.slice(0, -5))
   return [
-    ...readdirSync(study).filter(f => f.endsWith('.html') && !f.endsWith('.template.html')).map(f => study + f),
+    ...pages.map(f => study + f),
     build('function_reading'), build('product_reading'), build('orbit_reading'),
     build('orbit_reading', '--without-example'), build('paired_reading'),
     ...(process.env.ARCHE_M099_ARCHIVE === '1' ? [build('paired_reading', '--archive')] : []),
@@ -83,7 +91,7 @@ async function inspect(page, link, expected) {
   }
 }
 
-test('return from local proof evidence to the same unfinished ring argument', async t => {
+test('return from local proof evidence to the same unfinished ring argument', { skip: focus !== undefined }, async t => {
   const browser = await chromium.launch()
   t.after(() => browser.close())
   for (const javaScriptEnabled of [true, false]) {
@@ -250,7 +258,10 @@ test('unsaved notes survive local evidence visits on every offline reading', asy
       const url = pathToFileURL(path).href
       await native.goto(url)
       const route = await guide(native)
-      if (!route.notes) continue
+      if (!route.notes) {
+        assert.equal(focus, undefined, path + ' has no notes to exercise')
+        continue
+      }
       assert.ok(route.files, path + ' has no evidence links')
       if (questionSets[path]) {
         for (const [mode, page] of [['without', native], ['with', scripted]]) {

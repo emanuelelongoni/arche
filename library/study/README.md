@@ -672,6 +672,19 @@ Set `ARCHE_M099_ARCHIVE=1` to include the historical comparison when
 its pinned Git revision is present. With the pinned Lean cache available,
 `ARCHE_REBUILD=1` also builds and visits each dated proof snapshot.
 
+To check one static reading, pass its exact filename without `.html`.
+For example, from the repository root run
+
+```sh
+ARCHE_EVIDENCE_READING=cube-routes NODE_PATH="$PWD/build/study/node_modules" node --test tests/evidence-notes.test.cjs
+```
+
+This checks its scripted and native entries, including any question variants.
+Unknown names and readings without notes fail. Check the named subtests and
+visit totals. Filtering by a child name with `--test-name-pattern` can skip
+the parent and report success without following any links. Leave
+`ARCHE_EVIDENCE_READING` unset for all readings and generated pages.
+
 ## Reproduce the checks
 
 Only the browser tests need Node.js and Playwright. From the repository root on macOS or Linux, using Node.js 22 or later, run

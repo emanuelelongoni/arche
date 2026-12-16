@@ -1,0 +1,44 @@
+id: cat.forget.marked.proof
+kind: proof
+cluster: cat-forget
+status: draft
+body: A mark is determined by its one value, e or p. Postcomposing with U(d) sends either to
+  the constant e, so each reset has the required triangle. Two resets have the same endpoints
+  and group component as the direct reset. Each identity projects to the group identity.
+source:
+  path: library/sources/S.p286-289.points.json
+  part: marked.proof
+references:
+- arche.forget.marks.answer
+requires:
+- atom: cat.forget.point
+  capability: apply
+  reason: Evaluate the triangle at the only input.
+- atom: cat.forget.post.proof
+  capability: apply
+  reason: Act on each mark by postcomposition.
+- atom: cat.forget.paths.proof
+  capability: apply
+  reason: Identify the composite group arrow.
+- atom: cat.forget.square
+  capability: apply
+  reason: Compose at the matching marked end.
+proves: cat.forget.marked
+steps:
+- id: exhaust
+  output: Read the sole value.
+- id: send
+  output: Reset takes the mark to e.
+  after:
+  - exhaust
+- id: compose
+  output: Compare the paths as comma arrows.
+  after:
+  - send
+- id: identify
+  output: Read both identity components.
+lean:
+  declaration: Arche.Forget.marked
+  path: lean/Arche/Lessons/Category/Forget.lean
+  scope: marks checks exhaustion. For any mark, marked checks the hom-functor action, group
+    component, comma composite and both identities.

@@ -1,0 +1,21 @@
+id: cat.forget.laws
+kind: statement
+cluster: cat-forget
+status: draft
+body: U sends identities to identities and g ∘ f to U(g) ∘ U(f) for all composable group homomorphisms
+  f and g. Thus U is a functor Grp → Set.
+source:
+  path: library/sources/S.p254-257.underlying.json
+  part: laws
+references:
+- S.p254-257.underlying
+requires:
+- atom: cat.forget.functor
+  capability: read
+  reason: Check the two functor laws at the specified ends.
+- atom: cat.forget.underlying
+  capability: read
+  reason: Fix the two assignments.
+- atom: cat.arrows.laws
+  capability: read
+  reason: Take composites and identities in Grp.

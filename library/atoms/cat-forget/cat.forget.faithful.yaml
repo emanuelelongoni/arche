@@ -1,0 +1,17 @@
+id: cat.forget.faithful
+kind: statement
+cluster: cat-forget
+status: draft
+body: U ∶ Grp → Set is faithful at every fixed carrier level.
+source:
+  path: library/sources/S.p270-273.tests.json
+  part: faithful
+references:
+- arche.forget.switch.answer
+requires:
+- atom: cat.forget.tests
+  capability: read
+  reason: Compare only parallel arrows.
+- atom: cat.forget.laws
+  capability: read
+  reason: Identify the functor.

@@ -1,0 +1,22 @@
+id: cat.forget.transport
+kind: statement
+cluster: cat-forget
+status: draft
+body: Let a in G and b in H be group elements with arbitrary functions j ∶ G → G and k ∶ H →
+  H. For any bijective group homomorphism f with f(a) = b and f ∘ j = k ∘ f there is a group
+  inverse r with r(b) = a and r ∘ k = j ∘ r.
+source:
+  path: library/sources/S.p270-273.tests.json
+  part: transport
+references:
+- arche.forget.clock.answer
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Specify the group arrow.
+- atom: cat.products.arrows
+  capability: read
+  reason: Interpret the start and step equations on sets.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: Require both injectivity and surjectivity of the underlying function.

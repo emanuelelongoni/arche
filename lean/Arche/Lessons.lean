@@ -7,6 +7,7 @@ import Arche.Lessons.Category.CofinalStages
 import Arche.Lessons.Category.Cues
 import Arche.Lessons.Category.Evaluation
 import Arche.Lessons.Category.Ferry
+import Arche.Lessons.Category.Forget
 import Arche.Lessons.Category.Forks
 import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.InternalGroups

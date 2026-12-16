@@ -186,6 +186,12 @@ Keep the original tab open for your notes. All five problems work
 offline without scripts. The [proof guide](../evidence/recursion.md)
 includes answers.
 
+[Can you swap the labels?](forget.html) tries one table on a lamp
+and on its controller. Start with [a return ticket](forget.html#inverse),
+[trace a reset](forget.html#marks) or [translate clocks](forget.html#clock).
+Keep this tab open during a detour. The four tasks work offline without
+scripts. The [proof guide](../evidence/forget.md) contains answers.
+
 In [What goes on the card?](evaluation.html), give a lamp its instructions
 before the beat arrives. Try the identity family or begin with the
 rehearsal. Check a silent performance, test a code for infinitely many

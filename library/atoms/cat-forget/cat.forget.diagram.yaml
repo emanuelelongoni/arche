@@ -1,0 +1,15 @@
+id: cat.forget.diagram
+kind: definition
+cluster: cat-forget
+status: draft
+body: A diagram of shape J in a category C is a functor J → C. Use the category on positions
+  0, 1, 2 with one arrow from i to j when i ≤ j and none otherwise.
+source:
+  path: library/sources/S.p274-277.diagram.json
+  part: diagram
+references:
+- S.p274-277.diagram
+requires:
+- atom: cat.forget.functor
+  capability: read
+  reason: Use the arrow, identity and composite requirements.

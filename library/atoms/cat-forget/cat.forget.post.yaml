@@ -1,0 +1,19 @@
+id: cat.forget.post
+kind: statement
+cluster: cat-forget
+status: draft
+body: Fix any set X. The assignment Y ↦ Set(X, Y), k ↦ (m ↦ k ∘ m) defines a covariant functor
+  on Set.
+source:
+  path: library/sources/S.p294-297.post.json
+  part: post
+references:
+- S.p294-297.notation
+- S.p294-297.post
+requires:
+- atom: cat.forget.functor
+  capability: read
+  reason: Keep the direction of k and test both laws.
+- atom: cat.products.arrows
+  capability: read
+  reason: Use composition of functions on the right endpoints.

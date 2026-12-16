@@ -1,0 +1,26 @@
+id: cat.forget.point
+kind: definition
+cluster: cat-forget
+status: draft
+body: For a singleton X = {★}, a marked group in (X ↓ U) is (G, m) with m ∶ X → UG. An arrow
+  to (H, n) is a group homomorphism f ∶ G → H with U(f) ∘ m = n. The fixed component acts by
+  the identity of X. Let E and P use S with marks e and p respectively.
+source:
+  path: library/sources/S.p286-289.points.json
+  part: point
+references:
+- S.p286-289.points
+requires:
+- atom: cat.forget.square
+  capability: read
+  reason: The left side of this square is the identity.
+- atom: cat.forget.underlying
+  capability: read
+  reason: The right side reads the group arrow as a function.
+- atom: cat.forget.labels
+  capability: read
+  reason: Specify both choices of light.
+- atom: cat.forget.functor
+  capability: read
+  reason: Interpret X as the functor that selects the singleton and takes the sole arrow to
+    its identity.

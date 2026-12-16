@@ -1,0 +1,27 @@
+id: cat.forget.post.proof
+kind: proof
+cluster: cat-forget
+status: draft
+body: Postcomposing m ∶ X → Y by id returns m. Given k ∶ Y → Z and l ∶ Z → W, acting by l ∘
+  k and acting successively by k then l both send m to the function with value l(k(m(t))) at
+  t in X.
+source:
+  path: library/sources/S.p294-297.post.json
+  part: post.proof
+references:
+- arche.forget.post
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Evaluate the two composites pointwise.
+proves: cat.forget.post
+steps:
+- id: idle
+  output: An identity leaves each mark alone.
+- id: compose
+  output: Read the three functions in order.
+lean:
+  declaration: Arche.Forget.post
+  path: lean/Arche/Lessons/Category/Forget.lean
+  scope: Use coyoneda at the opposite of X and evaluate the identity, the map and both composites
+    in Set.

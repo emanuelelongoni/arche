@@ -1,0 +1,33 @@
+id: lin.rail.form.proof
+kind: proof
+cluster: rail
+status: draft
+body: The rule m(av + z) = a m(v) + m(z) follows coordinatewise. Multiply by a fixed reading. Symmetry
+  gives both slots. A self-pairing is a square.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: form.proof
+references:
+- arche.rail.changed
+proves: lin.rail.form
+requires:
+- atom: lin.rail.device
+  capability: read
+  reason: Use this meter, target and rail.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Distribute the fixed factor over a scaled sum in each input.
+- atom: lin.rail.real
+  capability: apply
+  reason: Compute m entrywise and use nonnegativity of real squares.
+steps:
+- id: linear
+  output: Expand the meter on a scaled sum.
+- id: form
+  output: Use multiplication, symmetry and a square.
+  after:
+  - linear
+lean:
+  path: lean/Arche/Lessons/Linear/Rail.lean
+  declaration: Arche.Rail.form
+  scope: Symmetry, both scaled-sum identities and diagonal nonnegativity for arbitrary real pairs.

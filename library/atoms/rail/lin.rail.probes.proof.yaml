@@ -1,0 +1,29 @@
+id: lin.rail.probes.proof
+kind: proof
+cluster: rail
+status: draft
+body: Replacing u by tu multiplies the zero reading by the conjugate of t. Take t = 1 for the reverse.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: probes.proof
+references:
+- arche.rail.compare
+proves: lin.rail.probes
+requires:
+- atom: lin.rail.slots
+  capability: apply
+  reason: Extract scalars with the correct conjugation in the respective slots.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Use 1u = u in the reverse implication.
+steps:
+- id: scale
+  output: Scale the second slot.
+- id: probes
+  output: Take the unit scalar for necessity.
+  after:
+  - scale
+lean:
+  path: lean/Arche/Lessons/Linear/Rail.lean
+  declaration: Arche.Rail.probes
+  scope: Every residual, direction and scalar.

@@ -1,0 +1,32 @@
+id: lin.rail.slots.proof
+kind: proof
+cluster: rail
+status: draft
+body: Use first-slot linearity directly. Swap the second calculation, pull out a, and conjugate
+  the product. Conjugation fixes real scalars.
+source:
+  path: library/sources/L.p202-205.slots.json
+  part: slots.proof
+references:
+- L.p202-205.slots
+- arche.rail.translate
+proves: lin.rail.slots
+requires:
+- atom: lin.rail.inner
+  capability: apply
+  reason: Swap twice by conjugate symmetry and apply first-slot linearity between swaps.
+steps:
+- id: first
+  output: Pull a out of the first slot.
+- id: slots
+  output: Swap, scale and conjugate to get the second rule.
+  after:
+  - first
+- id: realSlot
+  output: Real conjugation fixes a.
+  after:
+  - slots
+lean:
+  path: lean/Arche/Lessons/Linear/Rail.lean
+  declaration: Arche.Rail.slots
+  scope: Both rules with printed arguments reversed for Mathlib. The real specialisation is realSlot.

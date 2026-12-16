@@ -24,6 +24,13 @@ matching and gluing squares in another tab and return to your prediction.
 Notes last until reload. The [proof guide](../evidence/two-maps.md)
 includes answers. Native hints and solutions work offline without scripts.
 
+In [Where should the hook stop?](rail.html), defend a stop against
+every rival. Start from [any line](rail.html#line), try the
+[complex pair](rail.html#phase), solve [Roman I, Exercise 6.14](rail.html#adjoint)
+or [change the meter](rail.html#meter). Keep this tab open for your
+notes. All five tasks work offline without scripts. The
+[proof guide](../evidence/rail.md) includes answers.
+
 [Can a clock hand stay on its line?](quarter-turn.html) follows one real
 quarter-turn through two choices of field. Try [Roman I, exercise 4.9](quarter-turn.html#nine)
 on its own or check [the clockmaker’s report](quarter-turn.html#report).
@@ -499,6 +506,28 @@ go straight to the two directions. Erase a hypothesis, try the new
 dial and return to your original explanation. Notes last until reload.
 Without scripts, native disclosures work but Find can open answers.
 The [proof guide](../evidence/functions.md) includes spoilers.
+
+## Keep an attempt open while checking a proof
+
+Keep the lesson tab open. An evidence link can download a file or open
+it in another tab. Close that tab to resume the same hint and notes.
+Reloading can still erase unsaved writing.
+
+When writing a lesson, give every local evidence link a separate tab and
+no opener, even inside hints, answers and generated passages. For example,
+`<a href="../evidence/family.md" download target="_blank" rel="noopener">Proof guide</a>`.
+Keep `download` where a download is intended. A browser can display the
+file instead under `file:`. Keep local returns such as `href="#attempt"`
+in the current tab.
+
+After the setup below, run
+`NODE_PATH="$PWD/build/study/node_modules" node --test tests/evidence-notes.test.cjs`.
+The test discovers lessons here, types in their note boxes and follows
+the evidence with Enter both with and without scripts. Add new builders
+to `lessons()` and any separate scripted question URLs to `variants`.
+Set `ARCHE_M099_ARCHIVE=1` to include the historical comparison when
+its pinned Git revision is present. With the pinned Lean cache available,
+`ARCHE_REBUILD=1` also builds and visits each dated proof snapshot.
 
 ## Reproduce the checks
 

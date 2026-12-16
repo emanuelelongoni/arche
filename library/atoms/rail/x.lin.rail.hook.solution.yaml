@@ -1,0 +1,32 @@
+id: x.lin.rail.hook.solution
+kind: solution
+cluster: rail
+status: draft
+body: The squared length is (5 − 2t)² + t² = 25 − 20t + 5t² = 5 + 5(t − 2)². Only t = 2 attains
+  5. The stop (4,2) leaves (1,−2), whose dot product with (2,1) is zero.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: hook.solution
+references:
+- arche.rail.square
+solves: x.lin.rail.hook
+requires:
+- atom: lin.rail.real
+  capability: apply
+  reason: Square both reach coordinates, compare nonnegative lengths and check the dot product.
+steps:
+- id: price
+  output: Complete the square.
+- id: floorCost
+  output: Use positivity away from t = 2.
+  after:
+  - price
+- id: hook
+  output: Check the reach and zero reading at the chosen point.
+  after:
+  - floorCost
+lean:
+  path: lean/Arche/Lessons/Linear/Rail.lean
+  declaration: Arche.Rail.floorCost
+  scope: All real t and strict excess away from 2. See hook for the point, residual, squared length
+    and zero dot product.

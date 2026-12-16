@@ -1,0 +1,18 @@
+id: lin.rail.form
+kind: statement
+cluster: rail
+status: draft
+body: The meter form B is symmetric, linear separately in both variables and nonnegative on the
+  diagonal.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: form
+references:
+- arche.rail.changed
+requires:
+- atom: lin.rail.device
+  capability: read
+  reason: Use this meter, target and rail.
+- atom: lin.maps.linear
+  capability: read
+  reason: Read the two laws for linear operators over the given field.

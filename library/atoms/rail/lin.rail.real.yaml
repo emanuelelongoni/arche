@@ -1,0 +1,23 @@
+id: lin.rail.real
+kind: definition
+cluster: rail
+status: draft
+body: For real pairs, add, subtract and scale entrywise. The dot product of (a, b) and (c, d) is
+  ac + bd. The ordinary distance between points is the length of their difference. The squared
+  length of (a, b) is a² + b².
+source:
+  path: library/sources/L.p202-205.slots.json
+  part: real
+references:
+- L.p202-205.standard
+- arche.rail.inputs
+requires: []
+annotations:
+  entry:
+  - Assume ordered real arithmetic, the coordinate formula for length and comparison of nonnegative
+    lengths by their squares. The pair formula specialises Example 5.2(1).
+relations:
+- relation: illuminates
+  target: grp.linear.plane-isometry
+  reason: The isometry problem uses this distance. The hook needs no classification of maps preserving
+    it.

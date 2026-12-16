@@ -1,0 +1,49 @@
+id: x.lin.rail.line.solution
+kind: solution
+cluster: rail
+status: draft
+body: Take a = ⟨x,u⟩ / ⟨u,u⟩. Its residual pairs to zero with every multiple. Pythagoras adds the
+  squared gap for any rival. Thus p = au alone is closest, and orthogonality to u is equivalent
+  to being closest.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: line.solution
+references:
+- arche.rail.compare
+solves: x.lin.rail.line
+requires:
+- atom: lin.rail.coefficient
+  capability: apply
+  reason: Choose the coefficient giving zero residual reading.
+- atom: lin.rail.probes
+  capability: apply
+  reason: Test every multiple by one reading.
+- atom: lin.rail.pythagoras
+  capability: apply
+  reason: Add the squared lengths of the orthogonal residual x − p and the gap p − q to any rival q.
+- atom: lin.rail.closest
+  capability: apply
+  reason: Compare the candidate with every other point on the line.
+- atom: lin.rail.projection
+  capability: read
+  reason: Identify the line point and orthogonal residual as the projection.
+steps:
+- id: coefficient
+  output: Solve without normalising.
+- id: probes
+  output: Test the whole line.
+  after:
+  - coefficient
+- id: closest
+  output: Compare all rivals and prove the converse.
+  after:
+  - probes
+- id: uniquePoint
+  output: Identify the unique minimiser.
+  after:
+  - closest
+lean:
+  path: lean/Arche/Lessons/Linear/Rail.lean
+  declaration: Arche.Rail.uniquePoint
+  scope: Whole-line residual and equivalence to equality with the constructed point. Uses closest
+    and coefficient for the criterion.

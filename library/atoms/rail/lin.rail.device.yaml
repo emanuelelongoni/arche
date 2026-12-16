@@ -1,0 +1,15 @@
+id: lin.rail.device
+kind: object
+cluster: rail
+status: draft
+body: On ℝ² put m(a,b) = a − 2b and B(v,w) = m(v)m(w). Use target (5,0) and rail points (2t,t)
+  for t real.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: device
+references:
+- arche.rail.meter
+requires:
+- atom: lin.rail.real
+  capability: read
+  reason: Read the rail, the difference of real pairs and the squared distance.

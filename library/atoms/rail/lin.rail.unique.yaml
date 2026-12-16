@@ -1,0 +1,18 @@
+id: lin.rail.unique
+kind: refuted-claim
+cluster: rail
+status: draft
+body: On ℝ² let B be symmetric and bilinear with B(v,v) ≥ 0 for all v. For every x and every line
+  through zero there is exactly one q on the line minimising B(x − q,x − q).
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: unique
+references:
+- arche.rail.meter
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Read the two laws for linear operators over the given field.
+- atom: lin.rail.direction
+  capability: read
+  reason: Allow exactly the multiples of the fixed nonzero u over the chosen field.

@@ -1,0 +1,19 @@
+id: x.lin.rail.hook
+kind: problem
+cluster: rail
+status: draft
+body: For the ring x = (5,0) and hook q = (2t,t), t real, find the closest stop in ordinary distance.
+  Rule out every other stop.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: hook
+references:
+- arche.rail.hook
+requires:
+- atom: lin.rail.real
+  capability: read
+  reason: Read the rail, the difference of real pairs and the squared distance.
+details:
+  hints:
+  - Find the two coordinates of the reach.
+  - Complete a square in the squared length of (5 − 2t,−t).

@@ -1,0 +1,39 @@
+id: lin.rail.return.proof
+kind: proof
+cluster: rail
+status: draft
+body: The direction has first entry 2. The target and direction pair to 10 and the direction with
+  itself to 5. Thus the coefficient is 2. Subtract (4,2), check the residual dot product is zero
+  and its squared length 5. The strict comparison rules out every rival.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: return.proof
+references:
+- arche.rail.changed
+proves: lin.rail.return
+requires:
+- atom: lin.rail.real
+  capability: apply
+  reason: Evaluate the two dot products and the residual coordinates.
+- atom: lin.rail.coefficient
+  capability: apply
+  reason: Choose the coefficient giving zero residual reading.
+- atom: lin.rail.closest
+  capability: apply
+  reason: Compare the candidate with every other point on the line.
+steps:
+- id: hu
+  output: Exclude the zero direction.
+- id: hp
+  output: Compute 10 / 5 and multiply.
+  after:
+  - hu
+- id: hook
+  output: Check the residual and use strict comparison.
+  after:
+  - hp
+lean:
+  path: lean/Arche/Lessons/Linear/Rail.lean
+  declaration: Arche.Rail.hook
+  scope: The projection formula, residual entries, orthogonality, norm squared and strict comparison
+    for every other point.

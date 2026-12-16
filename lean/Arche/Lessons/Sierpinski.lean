@@ -62,9 +62,12 @@ theorem readWrite (b : Bool) (U : Set X) : write b U ⁻¹' {b} = U := by
   change write b U x = b ↔ x ∈ U
   by_cases hx : x ∈ U <;> cases b <;> simp [write, hx]
 
-theorem record (b : Bool) (U : Set X) (h : IsOpen U) : Continuous[_, key b] (write b U) := by
-  apply (test b _).mpr
-  rw [readWrite]
+/-- Mark the given subset exactly, then use its openness to qualify the row. -/
+theorem record (b : Bool) (U : Set X) (h : IsOpen U) :
+    Continuous[_, key b] (write b U) ∧ write b U ⁻¹' {b} = U := by
+  have marked := readWrite b U
+  refine ⟨(test b _).mpr ?_, marked⟩
+  rw [marked]
   exact h
 
 theorem restore (b : Bool) (X : Type*) [TopologicalSpace X] :
@@ -73,7 +76,7 @@ theorem restore (b : Bool) (X : Type*) [TopologicalSpace X] :
   ext U
   constructor
   · intro ho
-    exact ⟨write b U, record b U ho, readWrite b U⟩
+    exact ⟨write b U, record b U ho⟩
   · rintro ⟨f, hf, rfl⟩
     exact (test b f).mp hf
 
@@ -89,7 +92,7 @@ theorem classify (b : Bool) (X : Type*) [TopologicalSpace X] :
       (∀ U x, (e.symm U).val x = b ↔ x ∈ U.val) := by
   let e : {f : X → Bool // Continuous[_, key b] f} ≃ {U : Set X // IsOpen U} :=
     { toFun := fun f => ⟨f.val ⁻¹' {b}, (test b f.val).mp f.property⟩
-      invFun := fun U => ⟨write b U.val, record b U.val U.property⟩
+      invFun := fun U => ⟨write b U.val, (record b U.val U.property).1⟩
       left_inv := fun f => Subtype.ext (writeRead b f.val)
       right_inv := fun U => Subtype.ext (readWrite b U.val) }
   refine ⟨e, fun _ => rfl, ?_⟩
@@ -156,14 +159,14 @@ theorem audit (h : X → Y) : Continuous h ↔
   · intro allRows
     apply continuous_def.mpr
     intro U ho
-    have hc := allRows (write true U) (record true U ho)
+    have hc := allRows (write true U) (record true U ho).1
     rw [← copyOnes h U]
     exact (test true _).mp hc
 
 /-- The particular failed open gives a particular qualifying row and a failed copy. -/
 theorem catchRow (h : X → Y) (U : Set Y) (o : IsOpen U) (bad : ¬ IsOpen (h ⁻¹' U)) :
     Continuous (write true U) ∧ ¬ Continuous (write true U ∘ h) := by
-  refine ⟨record true U o, fun hc => bad ?_⟩
+  refine ⟨(record true U o).1, fun hc => bad ?_⟩
   rw [← copyOnes h U]
   exact (test true _).mp hc
 

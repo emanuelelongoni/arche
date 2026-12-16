@@ -213,7 +213,7 @@ def edition_rows(inventory, units, rows, result, args, inspect):
         # Link from every affected block, including a filtered view of just that
         # block. Only the owner contributes successors, practice or proof counts.
         backlinks = {}
-        if prompt["role"] == "passage" and passage.startswith(args.edition + "."):
+        if passage.startswith(args.edition + "."):
             for key, occurrence in record["occurrences"].items():
                 if "pdf" not in occurrence:
                     continue
@@ -224,9 +224,9 @@ def edition_rows(inventory, units, rows, result, args, inspect):
         if unit not in units and passage not in units and not backlinks:
             continue
         block = inventory["units"][passage]
-        numbered = unit in units
+        numbered = unit in inventory["units"]
         if numbered:
-            start = units[unit]
+            start = inventory["units"][unit]
             located = (start["passage"] == passage and
                        (start["page"], start["y"]) == (prompt["pdf"][0], prompt["y"]))
         else:

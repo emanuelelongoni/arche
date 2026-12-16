@@ -332,3 +332,19 @@ def test_smith_earlier_comparison_stays_with_its_own_source_passage():
     assert earlier["S.p120-123.order"]["pdf"] == [123, 123]
     assert report["formal"]["proofs"]["linked"] == 1
     assert report["formal"]["checks"]["cat.products.order.proof"]["status"] == "scope-limited"
+
+
+def test_numbered_continuations_and_distant_answers_link_to_the_owner_without_credit():
+    for passage, unit, owner, occurrence, practice, proofs in (
+        ("A.p522-522", "A.xVIII.1.19", "A.p518-521", "A.xVIII.1.19", 4, 2),
+        ("L.p475-478", "L.x7.23", "L.p301-304", "L.x7.23.answer", 0, 0),
+    ):
+        later = coverage("--edition", passage[0], "--passage", passage, "--unit", passage)
+        assert later["detail"]["backlinks"][unit] == {"owner": owner, "occurrences": [occurrence]}
+        assert unit not in later["rows"]
+        assert later["practice"]["of"] == practice
+        assert later["formal"]["proofs"]["of"] == proofs
+        original = coverage("--edition", passage[0], "--passage", owner, "--unit", unit)
+        first, last = original["detail"]["occurrences"][occurrence]["pdf"]
+        assert first <= int(passage[3:6]) <= last
+        assert original["practice"]["of"] > 0

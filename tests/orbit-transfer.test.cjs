@@ -276,3 +276,26 @@ test('a replaced Moves prompt preserves export and comparison for Map and Fibre'
   assert.equal(await page.getByRole('textbox').inputValue(), '')
   assert.match(await compare(page), /Fibre · Revision 1/)
 })
+
+test('replacing Fibre preserves the earlier encounter and qualifies the new wording', async t => {
+  const { readFile } = require('node:fs/promises')
+  const host = await study(t)
+  const page = await host.context().newPage()
+  page.setDefaultTimeout(3000)
+  let html = await readFile(entry, 'utf8')
+  await page.route('https://study.invalid/**', route => {
+    const path = new URL(route.request().url()).pathname
+    return path === '/orbit-stabiliser.html'
+      ? route.fulfill({ contentType: 'text/html', body: html })
+      : route.fulfill({ path: 'library/study' + path })
+  })
+  await page.goto('https://study.invalid/orbit-stabiliser.html?practice=fibre')
+  await page.getByText(/^Show solution$/).press('Enter')
+  await press(page, /save exposure/i)
+  html = html.replace('Describe every b', 'Find each b')
+  await page.reload()
+  const history = await compare(page)
+  assert.match(history, /transfer uncertain/i)
+  assert.match(history, /no saved fibre encounter for this wording/i)
+  assert.doesNotMatch(history, /new context|first saved task/i)
+})

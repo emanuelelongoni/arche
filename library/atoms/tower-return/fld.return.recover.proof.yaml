@@ -1,0 +1,36 @@
+id: fld.return.recover.proof
+kind: proof
+cluster: tower-return
+status: draft
+body: The comparison rule and the first triple identity give equality of fixed fields. By the
+  identification with closure, recovery means being closed. Apply this criterion to the returned
+  subgroup and simplify its fixed field by the triple identity.
+source:
+  path: library/study/tower-return.html
+references: []
+proves: fld.return.recover
+requires:
+- atom: fld.return.comparison
+  capability: apply
+  reason: Supply the precise comparison rule on subgroups and intermediate fields.
+- atom: fld.return.triple
+  capability: apply
+  reason: Collapse a third application of the maps.
+- atom: fld.return.krull
+  capability: apply
+  reason: Translate the double composite to actual topological closure.
+steps:
+- id: triple
+  output: The returned subgroup fixes exactly the same elements.
+- id: criterion
+  output: Recovery is equivalent to closedness.
+- id: apply
+  output: The returned subgroup is closed.
+  after:
+  - triple
+  - criterion
+lean:
+  path: lean/Arche/Lessons/TowerReturn.lean
+  declaration: Arche.TowerReturn.returnedClosed
+  scope: returnField uses the abstract triple. recover proves the equivalence. returnedClosed
+    combines them.

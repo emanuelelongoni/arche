@@ -1,0 +1,18 @@
+id: fld.return.fixing
+kind: definition
+cluster: tower-return
+status: draft
+body: For a field extension E/F, f(H) consists of all x in E fixed by every member of a subgroup
+  H of G(E) = Aut(E/F). For an intermediate field L, g(L) consists of the members of G(E) fixing
+  L pointwise. Both orders are inclusion.
+source:
+  path: library/study/tower-return.html
+references: []
+requires:
+- atom: grp.order.eg-fixed-points-and-stabilisers
+  capability: read
+  reason: Use only the pointwise action convention in the opening definition.
+lean:
+  path: lean/Arche/Lessons/TowerReturn.lean
+  declaration: Arche.TowerReturn.testFix
+  scope: IntermediateField.fixedField and fixingSubgroup are the two operations in testFix.

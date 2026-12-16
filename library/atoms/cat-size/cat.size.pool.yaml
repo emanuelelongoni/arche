@@ -1,0 +1,16 @@
+id: cat.size.pool
+kind: statement
+cluster: cat-size
+status: draft
+body: |-
+  Let I be a type at U and Cᵢ a type at U for each i in I.
+  Let X consist of pairs (i, x) with x in Cᵢ. Then the type
+  of functions X → ℤ is in bijection with none of the Cᵢ.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: pool
+references: [arche.size.index.answer]
+requires:
+- atom: cat.size.small
+  capability: read
+  reason: The second entry may depend on the chosen index.

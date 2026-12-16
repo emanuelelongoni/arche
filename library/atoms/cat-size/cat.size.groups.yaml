@@ -1,0 +1,26 @@
+id: cat.size.groups
+kind: statement
+cluster: cat-size
+status: draft
+body: |-
+  Let Grp(U) have all groups with carriers at U and all
+  homomorphisms between them. The objects and total arrow
+  triples live at V, individual Hom types at U. For any
+  U-indexed family of such groups some group in Grp(U) has
+  carrier in bijection with none of the listed carriers.
+  In particular no such family covers the groups even up
+  to group isomorphism. Objects and total arrows are not small.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: groups
+references: [arche.size.index.answer]
+requires:
+- atom: cat.size.small
+  capability: read
+  reason: The index type need not be finite or countable.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: A group isomorphism includes a bijection of carriers.
+- atom: cat.size.ends
+  capability: read
+  reason: Distinguish fixing two groups from varying them.

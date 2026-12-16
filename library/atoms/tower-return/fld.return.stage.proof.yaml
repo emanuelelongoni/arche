@@ -1,0 +1,27 @@
+id: fld.return.stage.proof
+kind: proof
+cluster: tower-return
+status: draft
+body: Ask first for an element in the neighbourhood of agreement with σ on a fixed stage. Conversely,
+  in any given neighbourhood take a stage test it contains and use an imitator there.
+source:
+  path: library/study/tower-return.html
+references: []
+proves: fld.return.stage
+requires:
+- atom: fld.frobenius.krull
+  capability: apply
+  reason: Use listed fields as a neighbourhood basis at every automorphism.
+- atom: fld.frobenius.topologies
+  capability: apply
+  reason: Closure requires intersection with every neighbourhood.
+steps:
+- id: basic
+  output: Each stage test is a neighbourhood.
+- id: refine
+  output: Each neighbourhood contains a stage test.
+lean:
+  path: lean/Arche/Lessons/TowerReturn.lean
+  declaration: Arche.TowerReturn.stageTest
+  scope: At every σ the two quantifier patterns are equivalent. The imitator can depend on the
+    stage.

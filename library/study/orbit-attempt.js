@@ -26,6 +26,7 @@ if (document.getElementById('attempt')) {
 
   const key = 'arche.' + (document.querySelector('main').dataset.question || 'orbit-stabiliser')
   const practice = typeof orbitPractice === 'undefined' ? null : orbitPractice
+  const detour = document.querySelector('main').dataset.detour || 'cosets'
   const attempt = byId('attempt')
   // Capture the nested evidence and authored help before reader.js detaches
   // spoilers. Control IDs alone cannot distinguish replacement content.
@@ -42,11 +43,20 @@ if (document.getElementById('attempt')) {
   const report = byId('report')
   const revision = byId('revision')
   const notice = byId('notice')
+  const detourNotice = byId('detour-notice')
   const short = document.querySelector('input[value="known"]')
   const guided = document.querySelector('input[value="learn"]')
   let chosen = false
   let savedText = ''
   let seen = new Set()
+
+  for (const link of document.querySelectorAll('a[data-switch-question]')) {
+    link.addEventListener('click', event => {
+      if (attempt.value !== savedText && !confirm('Leave this question without saving your latest writing?')) {
+        event.preventDefault()
+      }
+    })
+  }
 
   function showGoal() {
     byId('return-goal').textContent = 'On your return · ' + goal.selectedOptions[0].label
@@ -86,7 +96,7 @@ if (document.getElementById('attempt')) {
   const goals = goal ? [...goal.options].map(option => option.value) : ['']
   function valid(record, allowedGoals) {
     return typeof record.text === 'string' && typeof record.short === 'boolean' &&
-      ['cosets', 'question'].includes(record.stop) &&
+      [detour, 'question'].includes(record.stop) &&
       allowedGoals.includes(record.goal) && (!practice || practice.valid(record)) &&
       [...report.options].some(option => option.value === record.report) &&
       (record.editions === undefined || (record.editions && typeof record.editions === 'object' &&
@@ -114,7 +124,7 @@ if (document.getElementById('attempt')) {
 
   const folds = aids.filter(byId)
   function save(stop, exposure = false) {
-    const status = stop === 'cosets' ? byId('detour-notice') : notice
+    const status = stop === detour ? detourNotice : notice
     if (exposure && attempt.value.trim()) {
       status.textContent = 'Save your writing with Save attempt, or clear the box to save just the visit.'
       return
@@ -151,7 +161,7 @@ if (document.getElementById('attempt')) {
 
   byId('save').onclick = () => save('question')
   if (practice) byId('exposure').onclick = () => save('question', true)
-  if (byId('save-detour')) byId('save-detour').onclick = () => save('cosets')
+  if (byId('save-detour')) byId('save-detour').onclick = () => save(detour)
   byId('resume').onclick = () => {
     practice?.close()
     try {
@@ -168,8 +178,8 @@ if (document.getElementById('attempt')) {
       }
       if (attempt.value !== savedText && !confirm('Replace your unsaved writing with the saved attempt?')) return
       // An explicit choice on this visit takes precedence over a bookmark.
+      if (short && guided && !chosen) (record.short ? short : guided).checked = true
       if (goal) {
-        if (!chosen) (record.short ? short : guided).checked = true
         goal.value = record.goal
         showGoal()
       }
@@ -189,7 +199,7 @@ if (document.getElementById('attempt')) {
       notice.textContent = 'Resumed revision ' + number + '.' +
         (record.reflection?.exposure ? ' Exposure only.' : '') +
         (sameHelp ? '' : ' Some help has changed or is unavailable. Only unchanged help was restored.')
-      byId(short && !short.checked && record.stop === 'cosets' ? 'cosets' : 'question').focus()
+      byId(record.stop === detour && byId(detour)?.getClientRects().length ? detour : 'question').focus()
     } catch {
       notice.textContent = 'Could not resume. Your work remains on this page.'
     }
@@ -208,10 +218,10 @@ if (document.getElementById('attempt')) {
     savedText = attempt.value = ''
     report.selectedIndex = 0
     practice?.restore()
+    if (detourNotice) detourNotice.textContent = ''
     if (goal) {
       goal.selectedIndex = 0
       byId('return-goal').textContent = ''
-      byId('detour-notice').textContent = ''
       chosen = false
       guided.checked = true
     }

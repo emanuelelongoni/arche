@@ -1,0 +1,28 @@
+id: top.loops.groupoid
+kind: statement
+cluster: top-loops
+status: draft
+body: For open U and V covering X, the all-object fundamental groupoids and inclusion functors from
+  U ∩ V to each piece and then to X form a pushout of groupoids. No connectedness assumption is used.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: groupoid
+references:
+- B.p138-141.loops
+requires:
+- atom: top.loops.paths
+  capability: read
+  reason: Work with classes relative to both endpoints, transported along inclusions.
+- atom: top.limits.continuity
+  capability: read
+  reason: Check that the two cuts give open sets.
+- atom: cat.size.functor
+  capability: read
+  reason: Read how an inclusion acts on points and on arrows while preserving identities and composites.
+- atom: top.loops.functor-span
+  capability: read
+  reason: Interpret the pushout as unique extension of compatible functors to every target groupoid.
+annotations:
+  quoted:
+  - B §6.7 Seifert van Kampen Theorem. Context only. No groupoid pushout computation or proof of that
+    theorem is claimed.

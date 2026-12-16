@@ -1,0 +1,17 @@
+id: top.trace.escape
+kind: statement
+cluster: top-trace
+status: draft
+body: The full space F is not compact.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: escape
+references:
+- arche.trace.extend
+requires:
+- atom: top.trace.full
+  capability: read
+  reason: Read the unbounded graph.
+- atom: top.family.compact
+  capability: read
+  reason: Read compactness in the plane.

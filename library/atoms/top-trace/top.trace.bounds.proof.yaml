@@ -1,0 +1,31 @@
+id: top.trace.bounds.proof
+kind: proof
+cluster: top-trace
+status: draft
+body: Bound the coordinates separately. A trace point has first coordinate in (0, 1] and the sine
+  bound gives the second interval. A wall point has first coordinate zero and its height is in the
+  second interval by definition.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: bounds.proof
+references:
+- arche.trace.close
+requires:
+- atom: top.trace.curve
+  capability: apply
+  reason: At graph and wall, use the coordinate restrictions.
+- atom: top.trace.angles
+  capability: apply
+  reason: At graph, bound the sine.
+proves: top.trace.bounds
+steps:
+- id: graph
+  output: Bound both coordinates on G.
+- id: wall
+  output: Check both intervals on W.
+  after:
+  - graph
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.inBox
+  scope: Both pieces. Closedness of the rectangle is the quoted plane fact.

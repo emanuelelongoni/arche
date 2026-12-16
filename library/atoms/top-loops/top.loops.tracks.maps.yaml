@@ -1,0 +1,22 @@
+id: top.loops.tracks.maps
+kind: statement
+cluster: top-loops
+status: draft
+body: The wedge pieces form an open cover and the pieces and overlap are path connected. First and second
+  projections respectively followed by winding identify the piece groups with ℤ. The overlap group is
+  trivial. Each induced arrow sends its only class to zero.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: tracks.maps
+references:
+- arche.loops.station
+requires:
+- atom: top.loops.tracks
+  capability: read
+  reason: Keep the axes, the removed antipodes and the station fixed.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with classes relative to both endpoints, transported along inclusions.
+- atom: top.loops.winding
+  capability: apply
+  reason: Convert the projected classes to increasing integer turns.

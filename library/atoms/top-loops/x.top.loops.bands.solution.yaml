@@ -1,0 +1,48 @@
+id: x.top.loops.bands.solution
+kind: solution
+cluster: top-loops
+status: draft
+body: All four spaces slide to height zero. Winding after projection gives only identity maps. Pointed
+  van Kampen applies and the compatibility test confirms one ℤ with identity legs directly. The shared
+  turn rules out the two scores because 1 differs from 0. A free product permits these scores by definition.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: bands.solution
+references:
+- arche.loops.silo
+requires:
+- atom: top.loops.drum
+  capability: read
+  reason: Keep the same height bounds, orientation and station for all four spaces.
+- atom: top.loops.drum.maps
+  capability: apply
+  reason: Read the actual cover checks and four arrows.
+- atom: top.loops.pointed
+  capability: apply
+  reason: Check all three path connectedness conditions before extending a compatible pair.
+- atom: top.loops.identify
+  capability: apply
+  reason: Check the same square by the unrestricted choice of target.
+- atom: top.loops.independent.witness
+  capability: apply
+  reason: Test the proposed scores on the shared lap.
+- atom: grp.free.free-product
+  capability: apply
+  reason: Use just the unique factor for every pair, with no agreement condition.
+solves: x.top.loops.bands
+steps:
+- id: geometry
+  output: Projection identifies all four groups and maps.
+- id: test
+  output: Compatibility forces the same score.
+  after:
+  - geometry
+- id: reject
+  output: The shared lap defeats independent scoring.
+  after:
+  - test
+lean:
+  declaration: Arche.Loops.bands
+  path: lean/Arche/Lessons/Loops.lean
+  scope: Applies the conditional theorem to the actual cover. The direct computation identify, the four
+    maps bandMaps and the clash conflict do not assume van Kampen.

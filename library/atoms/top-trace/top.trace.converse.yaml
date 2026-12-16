@@ -1,0 +1,20 @@
+id: top.trace.converse
+kind: refuted-claim
+cluster: top-trace
+status: draft
+body: Every nonempty compact connected subset of the real plane is path connected.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: converse
+references:
+- arche.trace.obstruction
+requires:
+- atom: top.trace.paths
+  capability: read
+  reason: Read the pairwise demand.
+- atom: top.trace.connected
+  capability: read
+  reason: Interpret connectedness in a subset.
+- atom: top.family.compact
+  capability: read
+  reason: Read compactness in the plane.

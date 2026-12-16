@@ -1,0 +1,58 @@
+id: top.trace.extension.proof
+kind: proof
+cluster: top-trace
+status: draft
+body: Join two connected sets at their common endpoint of the shorter trace. The graph over (0, ∞)
+  is connected by continuity of its two coordinates and the connected image theorem. It contains (1,
+  sin 1), which also belongs to the connected set K. Use the connected union theorem for intersecting
+  sets. Their union is F since K supplies the wall and every trace point has positive first coordinate.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: extension.proof
+references:
+- arche.trace.extend
+requires:
+- atom: top.trace.intervals
+  capability: apply
+  reason: At graph, use the whole positive interval.
+- atom: top.family.line
+  capability: apply
+  reason: At graph, use continuity of reciprocal there.
+- atom: top.trace.angles
+  capability: apply
+  reason: At graph, use continuity of sine.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: At graph, check coordinates.
+- atom: top.trace.image
+  capability: apply
+  reason: At graph, send the connected interval to the full graph.
+- atom: top.trace.whole
+  capability: apply
+  reason: At join, use connectedness of K.
+- atom: top.trace.overlap
+  capability: apply
+  reason: At join, use a common point for the union.
+- atom: top.trace.included
+  capability: apply
+  reason: At identify, retain all of K in F.
+- atom: top.trace.full
+  capability: apply
+  reason: At identify, read F as graph plus wall.
+proves: top.trace.extension
+steps:
+- id: graph
+  output: The positive graph is connected.
+- id: join
+  output: The graph and K share the point at x = 1.
+  after:
+  - graph
+- id: identify
+  output: Their union equals F.
+  after:
+  - join
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.printedConnected
+  scope: The overlap theorem is quoted. The equality of the union with F is established by containment
+    both ways.

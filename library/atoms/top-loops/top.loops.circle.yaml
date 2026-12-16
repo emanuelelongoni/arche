@@ -1,0 +1,21 @@
+id: top.loops.circle
+kind: statement
+cluster: top-loops
+status: draft
+body: Write C = ℝ/4ℤ with the quotient topology and [r] for position r modulo four. This circle is path
+  connected.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: circle
+references:
+- arche.loops.coordinate
+requires:
+- atom: top.loops.paths
+  capability: read
+  reason: Read path connectedness as the ability to join any two points in this nonempty space.
+- atom: top.limits.quoted-quotient
+  capability: read
+  reason: Use the quotient topology on positions modulo the period.
+annotations:
+  quoted:
+  - Pinned AddCircle.pathConnectedSpace, at period four.

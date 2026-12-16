@@ -1,0 +1,61 @@
+id: top.loops.tracks.maps.proof
+kind: proof
+cluster: top-loops
+status: draft
+body: Since [2] = [−2], both exclusions are open by projection and the closed point property. At least
+  one coordinate vanishes, and the station meets both conditions. In U shrink the second coordinate
+  by taking the representative r in (−2,2) to tr for t from 1 down to 0. This respects the axes because
+  zero stays fixed. Reverse the roles in V and shrink both coordinates in D. These slides give path
+  connectedness and the two inverse pairs of maps on loop classes. In D they kill every class. Both
+  inclusions therefore send that class to zero.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: tracks.maps.proof
+references:
+- arche.loops.station
+requires:
+- atom: top.loops.tracks
+  capability: read
+  reason: Keep the axes, the removed antipodes and the station fixed.
+- atom: top.loops.chart
+  capability: apply
+  reason: Lift a cut circle to an interval, then project back continuously.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: Check continuity separately on the two coordinates of each slide.
+- atom: top.limits.quoted-subspace
+  capability: apply
+  reason: After checking membership, use continuity in the ambient space for the restricted slide.
+- atom: top.loops.interval
+  capability: apply
+  reason: Keep the linear slide inside the strict bounds throughout and use continuity in both parameters.
+- atom: top.loops.slide
+  capability: apply
+  reason: Read the slide as a path to the core and as a homotopy on each based loop.
+- atom: top.loops.winding
+  capability: apply
+  reason: Convert the projected classes to increasing integer turns.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The only class is the identity, preserved by both induced maps.
+proves: top.loops.tracks.maps
+steps:
+- id: open
+  output: Opposite cuts cover the axes.
+- id: scale
+  output: The two slides preserve the station and the surviving axes.
+  after:
+  - open
+- id: read
+  output: Use winding on the axes and contract the joint tails.
+  after:
+  - scale
+- id: arrows
+  output: Both homomorphisms have just the zero value.
+  after:
+  - read
+lean:
+  declaration: Arche.Loops.wedgeMaps
+  path: lean/Arche/Lessons/Loops.lean
+  scope: Both induced arrows after winding and the trivial domain. Wedge openness is wedgeOpen. Connectedness
+    and the axis inverses use leftModel, rightModel and tails.

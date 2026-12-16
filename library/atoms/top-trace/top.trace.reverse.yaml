@@ -1,0 +1,18 @@
+id: top.trace.reverse
+kind: refuted-claim
+cluster: top-trace
+status: draft
+body: For every continuous map between connected spaces, the inverse image of each connected subset
+  of the target is connected.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: reverse
+references:
+- arche.trace.fold
+requires:
+- atom: top.trace.connected
+  capability: read
+  reason: Read all three connectedness conditions.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read continuity and inverse images.

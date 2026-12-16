@@ -1,0 +1,17 @@
+id: top.loops.span
+kind: definition
+cluster: top-loops
+status: draft
+body: For group maps i from D to U and j from D to V, a pushout consists of maps u from U and v from
+  V into one group P with ui = vj. Each pair f from U and g from V into any group H satisfying fi =
+  gj must factor as hu = f and hv = g for a unique h from P to H.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: span
+references:
+- B.p138-141.groups
+- grp.free.free-product
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: All maps between groups must preserve multiplication.

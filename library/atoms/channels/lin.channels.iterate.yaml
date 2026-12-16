@@ -1,0 +1,18 @@
+id: lin.channels.iterate
+kind: statement
+cluster: channels
+status: draft
+body: In the given row coordinates for N, the output at position j after k ≥ 0 steps reads input
+  j + k in the same row, or zero past the end.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: iterate
+references:
+- L.p370-373.motion
+requires:
+- atom: lin.channels.rows
+  capability: read
+  reason: Use one row for each zero block and number slots from the left.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.

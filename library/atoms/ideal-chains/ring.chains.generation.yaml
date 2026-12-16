@@ -1,0 +1,14 @@
+id: ring.chains.generation
+kind: definition
+cluster: ideal-chains
+status: draft
+body: An ideal I is finitely generated if I = (S) for a finite set S of elements of R.
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: generation
+references:
+- R.p183-186.finite
+requires:
+- atom: ring.chains.span
+  capability: read
+  reason: Use the least two-sided ideal containing the list.

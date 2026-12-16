@@ -1,0 +1,25 @@
+id: lin.channels.adjoint
+kind: statement
+cluster: channels
+status: draft
+body: Let T be normal on a finite-dimensional complex inner product space. If Tv = zv, then T*v
+  = z̄v, including v = 0.
+source:
+  path: library/sources/L.p322-325.orthogonal.json
+  part: adjoint
+references:
+- L.p322-325.orthogonal
+requires:
+- atom: lin.channels.normal
+  capability: read
+  reason: Read normality as commutation with the adjoint on the finite-dimensional complex inner
+    product space.
+- atom: lin.rail.adjoint
+  capability: read
+  reason: Read T* by its defining identity ⟨Tx,y⟩ = ⟨x,T*y⟩.
+- atom: lin.channels.spaces
+  capability: read
+  reason: Read the eigenvector equation also at the zero vector.
+- atom: lin.turn.fields
+  capability: read
+  reason: Use complex entries including zero and the complex field operations.

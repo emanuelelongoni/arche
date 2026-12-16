@@ -1,0 +1,48 @@
+id: x.lin.channels.pair.solution
+kind: solution
+cluster: channels
+status: draft
+body: After three ticks for A and two for B no row has a surviving input. Nilpotence gives the same
+  polynomial t⁴ in dimension four. At one tick both have two free slots. At two ticks the rows of
+  A have two and one free, the rows of B two and two. The second kernel reading distinguishes them.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: pair.solution
+references:
+- arche.channels.distinguish
+solves: x.lin.channels.pair
+requires:
+- atom: lin.channels.boxes
+  capability: read
+  reason: Keep both sets of row lengths and tick rules fixed.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.turn.det
+  capability: read
+  reason: Use the convention χ(t) = det(tI − T), with T expressed in a basis.
+- atom: lin.channels.iterate
+  capability: apply
+  reason: Check that three shifts empty both A rows and two empty both B rows.
+- atom: lin.channels.charpoly
+  capability: apply
+  reason: Apply the theorem separately to these two nilpotent operators of dimension four.
+- atom: lin.channels.count
+  capability: apply
+  reason: Sum the two minima at ticks one and two in each box.
+steps:
+- id: stop
+  output: Check A³ = 0 and B² = 0.
+- id: polynomial
+  output: Sum the row lengths and apply the nilpotent characteristic polynomial formula.
+  after:
+  - stop
+- id: twins
+  output: Compare the two pairs of nullities.
+  after:
+  - polynomial
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.twins
+  scope: Two vanishing powers, both characteristic polynomials and their equality, four kernel dimensions
+    and the inequality at tick two.

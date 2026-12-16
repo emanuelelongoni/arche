@@ -1,0 +1,59 @@
+{
+  "guide": "library/evidence/ideal-chains.md",
+  "imports": {
+    "ring.chains.capture.proof": {
+      "revision": "daadb496c74e40c80fd443806d720186a4da9015",
+      "test": "tests/ideal_chains.lean",
+      "result": "passed",
+      "declaration": "Arche.IdealChains.settle",
+      "sha256": "264aca8171e10cf44baf28b395e5fd8c2373f797f7e1794af2b0a472bb59387c",
+      "evidence": "library/evidence/ideal-chains.md",
+      "scope": "Only the union needs finite generation. commonStage performs finite induction from zero using binary maxima. settle squeezes the tail."
+    },
+    "ring.chains.finish.proof": {
+      "revision": "daadb496c74e40c80fd443806d720186a4da9015",
+      "test": "tests/ideal_chains.lean",
+      "result": "passed",
+      "declaration": "Arche.IdealChains.finish",
+      "sha256": "a381fe871f531b9a06d1ad42775df51f81f982d53e42c2e0b61b694ed42f9c67",
+      "evidence": "library/evidence/ideal-chains.md",
+      "scope": "All two-sided ideals in any ring. enlarge supplies the strict move and climb fixes successive replies from the singleton zero."
+    },
+    "ring.chains.integer-acc.proof": {
+      "revision": "daadb496c74e40c80fd443806d720186a4da9015",
+      "test": "tests/ideal_chains.lean",
+      "result": "passed",
+      "declaration": "Arche.IdealChains.integers",
+      "sha256": "9c8726d00b8249b526ebeee0a8f6fe5fd43160365588b5171a7a1981fbabdc7d",
+      "evidence": "library/evidence/ideal-chains.md",
+      "scope": "Use the integer principal ideal theorem, translate singleton spans by multiples and apply reverseChain."
+    },
+    "ring.chains.maximal.proof": {
+      "revision": "daadb496c74e40c80fd443806d720186a4da9015",
+      "test": "tests/ideal_chains.lean",
+      "result": "passed",
+      "declaration": "Arche.IdealChains.maximalCriterion",
+      "sha256": "d665e9f07a760e5195a00ecaa8805a0000b61fe2449bf33adbca0dc0687b9b85",
+      "evidence": "library/evidence/ideal-chains.md",
+      "scope": "climb applied to the family and the reverse proof using a maximal value in Set.range. Includes repetitions."
+    },
+    "ring.chains.reverse.proof": {
+      "revision": "daadb496c74e40c80fd443806d720186a4da9015",
+      "test": "tests/ideal_chains.lean",
+      "result": "passed",
+      "declaration": "Arche.IdealChains.reverseChain",
+      "sha256": "2f8d49b95d2e18135edd11200332647912f096b718a94c9acc09b54ecac0513e",
+      "evidence": "library/evidence/ideal-chains.md",
+      "scope": "Apply the universal hypothesis to gather, then invoke settle on this sequence."
+    },
+    "ring.chains.union.proof": {
+      "revision": "daadb496c74e40c80fd443806d720186a4da9015",
+      "test": "tests/ideal_chains.lean",
+      "result": "passed",
+      "declaration": "Arche.IdealChains.gathered",
+      "sha256": "dceaac2618ea8226b8019e2e544a784f867ff88ac5d3d25652206ab2d3fd460c",
+      "evidence": "library/evidence/ideal-chains.md",
+      "scope": "gather constructs the union by mk' for arbitrary monotone sequences, with membership witnessed by a stage. gathered proves the exact membership criterion."
+    }
+  }
+}

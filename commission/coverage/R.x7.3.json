@@ -1,0 +1,32 @@
+{
+  "guide": "library/evidence/ideal-chains.md",
+  "imports": {
+    "ring.chains.failure.proof": {
+      "revision": "daadb496c74e40c80fd443806d720186a4da9015",
+      "test": "tests/ideal_chains.lean",
+      "result": "passed",
+      "declaration": "Arche.IdealChains.chainFailures",
+      "sha256": "26c6cc80ec100bfe2afdae246304dd93a73c18d8ac639fe059f2847743a2603b",
+      "evidence": "library/evidence/ideal-chains.md",
+      "scope": "initialStrict and tailStrict apply change at the added and removed coordinates respectively. The successor defeats any stopping index."
+    },
+    "ring.chains.separate.proof": {
+      "revision": "daadb496c74e40c80fd443806d720186a4da9015",
+      "test": "tests/ideal_chains.lean",
+      "result": "passed",
+      "declaration": "Arche.IdealChains.separate",
+      "sha256": "8fbbfaa2c7f6834545dac06946224eda6b8effdcfa036aa471e553dc235612d6",
+      "evidence": "library/evidence/ideal-chains.md",
+      "scope": "Arbitrary subsets of ℕ, including infinite ones. MvPolynomial.eval sends the omitted index to 1. Use the two-sided kernel to rule out membership."
+    },
+    "ring.chains.unfinished.proof": {
+      "revision": "daadb496c74e40c80fd443806d720186a4da9015",
+      "test": "tests/ideal_chains.lean",
+      "result": "passed",
+      "declaration": "Arche.IdealChains.unfinished",
+      "sha256": "630a67dcd0a9c9c7f985069884e6c56bb872e8285341408fe7b1dfd9c245b25c",
+      "evidence": "library/evidence/ideal-chains.md",
+      "scope": "Apply settle to the explicit union and use initialStrict at the next index."
+    }
+  }
+}

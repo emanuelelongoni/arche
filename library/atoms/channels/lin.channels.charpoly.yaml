@@ -1,0 +1,21 @@
+id: lin.channels.charpoly
+kind: statement
+cluster: channels
+status: draft
+body: A nilpotent operator on an n-dimensional vector space over a field has characteristic polynomial
+  tⁿ.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: charpoly
+references:
+- arche.channels.pair
+requires:
+- atom: lin.turn.det
+  capability: read
+  reason: Use the convention χ(t) = det(tI − T), with T expressed in a basis.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+annotations:
+  quoted:
+  - IsNilpotent.charpoly_eq_X_pow_finrank in Mathlib. The pair uses its complex specialisation.

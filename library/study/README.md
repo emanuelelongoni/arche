@@ -43,6 +43,13 @@ matching and gluing squares in another tab and return to your prediction.
 Notes last until reload. The [proof guide](../evidence/two-maps.md)
 includes answers. Native hints and solutions work offline without scripts.
 
+[How many steps to silence?](channels.html) asks you to reconstruct a
+sealed recorder. Start at [two boxes](channels.html#pair) to test the
+labels, or [inspect the certificate](channels.html#normal) and work back.
+Each task works offline with or without scripts. Close the detour tab
+to resume your notes. The [proof guide](../evidence/channels.md) includes
+answers and a discrepancy in Roman’s notation.
+
 In [Where should the hook stop?](rail.html), defend a stop against
 every rival. Start from [any line](rail.html#line), try the
 [complex pair](rail.html#phase), solve [Roman I, Exercise 6.14](rail.html#adjoint)
@@ -94,6 +101,12 @@ Predict both paths, try the two buttons and compare the results with doing nothi
 Open the worked solution to read one of the actions as a functor. The [evidence guide](../evidence/two-point-action.md)
 maps the proof steps and the changed law to the pinned Lean declarations and finite replay.
 The controls require JavaScript. The complete task, hints, worked traces and source links work without it.
+
+[Can you finish the list?](ideal-chains.html#list) asks whether another
+element could always be missing. Try [counting strict moves](ideal-chains.html#length)
+or enter [Roman III 7.3](ideal-chains.html#variables) directly. These work
+offline with or without scripts. Close a detour tab to return to the same
+unsaved attempt. The [proof guide](../evidence/ideal-chains.md) has spoilers.
 
 [Can a line still be factored?](content.html#line) follows one polynomial
 through a change of coefficients. You can also start with
@@ -616,6 +629,7 @@ lake env lean ../tests/finite_towers.lean
 lake env lean ../tests/swap_field.lean
 lake env lean ../tests/involution.lean
 lake env lean ../tests/ring_splitting.lean
+lake env lean ../tests/ideal_chains.lean
 lake env lean ../tests/cofinal_stages.lean
 lake env lean ../tests/unique_left_identity.lean
 lake env lean ../tests/topology.lean

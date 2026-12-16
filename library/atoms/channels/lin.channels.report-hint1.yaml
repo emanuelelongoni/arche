@@ -1,0 +1,18 @@
+id: lin.channels.report-hint1
+kind: explanation
+cluster: channels
+status: draft
+body: For a single row of length s, which positions still make a sound after k ticks? Compare k
+  < s with k ≥ s.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: report-hint1
+references:
+- arche.channels.report
+requires:
+- atom: lin.channels.rows
+  capability: apply
+  reason: Follow the shift independently within each row, filling zeros at the right.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.

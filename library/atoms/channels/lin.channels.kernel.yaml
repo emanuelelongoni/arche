@@ -1,0 +1,24 @@
+id: lin.channels.kernel
+kind: definition
+cluster: channels
+status: draft
+body: For a linear operator N, write N⁰ = I and repeat N k times to get Nᵏ. Its kernel is the space
+  of inputs giving zero. In finite dimension put dₖ = dim ker Nᵏ. Dimension counts independent coordinates.
+  Call N nilpotent if some positive power is zero.
+source:
+  path: library/sources/L.p366-369.channels.json
+  part: kernel
+references:
+- arche.channels.setup
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Read a linear operator on a single space over a fixed field.
+- atom: lin.maps.coordinates
+  capability: read
+  reason: Use the supplied coordinate system and its unique entries.
+relations:
+- relation: illuminates
+  target: lin.involution.shift
+  reason: In characteristic two the earlier change of variables produces the special case N² = 0.
+    No condition on characteristic enters this definition.

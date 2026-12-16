@@ -1,0 +1,34 @@
+id: ring.chains.unfinished.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+body: Do not restrict the proposed generators to variables. The initial segment ideals are strictly
+  increasing by the missing coordinate test. Finite generation of their union would force eventual
+  equality by gathering the generators in a common stage. The next variable escapes that stage.
+source:
+  path: library/sources/R.x7.3.json
+  part: unfinished.proof
+references:
+- arche.chains.return
+requires:
+- atom: ring.chains.failure.proof
+  capability: apply
+  reason: Use the strict initial segment inclusions.
+- atom: ring.chains.capture.proof
+  capability: apply
+  reason: An arbitrary finite generating list for this union would force stabilisation.
+proves: ring.chains.unfinished
+lean:
+  path: lean/Arche/Lessons/Rings/IdealChains.lean
+  declaration: Arche.IdealChains.unfinished
+  scope: Apply settle to the explicit union and use initialStrict at the next index.
+steps:
+- id: strict
+  output: Every successor strictly enlarges the initial segment ideal.
+- id: capture
+  output: A finite generating set for their union would force equality throughout a tail.
+- id: contradiction
+  output: The next variable rules out that equality.
+  after:
+  - strict
+  - capture

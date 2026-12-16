@@ -1,0 +1,31 @@
+id: lin.channels.audit-hint2
+kind: explanation
+cluster: channels
+status: draft
+body: Apply the finite-dimensional complex spectral theorem. For one of its basis vectors v with
+  Tv = zv what does T⁴ do?
+source:
+  path: library/sources/L.p314-317.eigenbasis.json
+  part: audit-hint2
+references:
+- arche.channels.audit
+requires:
+- atom: lin.channels.normal
+  capability: read
+  reason: Read normality as commutation with the adjoint on the finite-dimensional complex inner
+    product space.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.channels.basis
+  capability: read
+  reason: Interpret an orthonormal basis of eigenvectors and the diagonal entries.
+- atom: lin.turn.eigen
+  capability: read
+  reason: Read Tv = zv and require nonzero v when calling it an eigenvector.
+- atom: lin.channels.spectral
+  capability: apply
+  reason: Choose an orthonormal eigenbasis under the proposed normality assumption.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Pass sums and scalar multiples through the operator.

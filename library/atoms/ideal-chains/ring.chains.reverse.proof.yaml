@@ -1,0 +1,41 @@
+id: ring.chains.reverse.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+body: Generate one ideal that contains every stage. Given any ascending sequence, take its union.
+  This is a two-sided ideal by closure in common stages. The hypothesis on every ideal supplies a
+  finite generating set for that union. The common stage argument now makes the whole tail constant.
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: reverse.proof
+references:
+- R.p183-186.gather
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Start with an arbitrary ascending sequence and seek eventual constancy.
+- atom: ring.chains.union.proof
+  capability: apply
+  reason: The two-sided union ideal is eligible for the universal hypothesis.
+- atom: ring.chains.generation
+  capability: apply
+  reason: Apply the assumption to the union itself.
+- atom: ring.chains.capture.proof
+  capability: apply
+  reason: Gather its generators and trap the tail.
+proves: ring.chains.reverse
+lean:
+  path: lean/Arche/Lessons/Rings/IdealChains.lean
+  declaration: Arche.IdealChains.reverseChain
+  scope: Apply the universal hypothesis to gather, then invoke settle on this sequence.
+steps:
+- id: gather
+  output: The union is an ideal.
+- id: generate
+  output: The union has a finite generating set.
+  after:
+  - gather
+- id: capture
+  output: Every term from a common stage onward is the same.
+  after:
+  - generate

@@ -1,0 +1,40 @@
+id: lin.channels.literal.witness
+kind: witness
+cluster: channels
+status: draft
+body: Test k = 1 on lengths 4, 2, 1. No length is strictly below 1. The first three nullities are
+  0, 3, 5 and the drop is 3 − 2 = 1. Exactly one row has length 1.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: literal.witness
+references:
+- arche.channels.diagnosis
+requires:
+- atom: lin.channels.legend
+  capability: read
+  reason: Test the printed strict comparison.
+- atom: lin.channels.rows
+  capability: read
+  reason: Use one row for each zero block and number slots from the left.
+- atom: lin.channels.recorder
+  capability: read
+  reason: Use the concrete positive lengths.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.channels.count
+  capability: apply
+  reason: Compute d₀, d₁ and d₂ for the actual shift.
+steps:
+- id: strict
+  output: Count the lengths below and equal to one separately.
+- id: firstDrop
+  output: Evaluate the first drop and compare it with the strict count.
+  after:
+  - strict
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.firstDrop
+  scope: Both cardinalities, numerical first drop and the strict-count inequality.
+refutes: lin.channels.literal
+object: lin.channels.recorder

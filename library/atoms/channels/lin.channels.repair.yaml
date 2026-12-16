@@ -1,0 +1,28 @@
+id: lin.channels.repair
+kind: explanation
+cluster: channels
+status: draft
+body: Proposed reading for printed pages 367–368. Keep r fixed for the eigenvalue. Reserve m for
+  the number of distinct eigenvalues. In Theorem 9.68 use size k by k and range 1 ≤ k ≤ n. Let bₖ
+  count exactly that size. The zero-eigenvalue case agrees with the slot argument.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: repair
+references:
+- arche.channels.repair
+requires:
+- atom: lin.channels.legend
+  capability: read
+  reason: Identify which comparison to replace.
+- atom: lin.channels.drops
+  capability: apply
+  reason: Justify exact-size counting for shifts at zero.
+- atom: lin.turn.eigen
+  capability: read
+  reason: Keep the eigenvalue index distinct from the varying block size.
+- atom: lin.channels.rows
+  capability: read
+  reason: Use one row for each zero block and number slots from the left.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.

@@ -1,0 +1,22 @@
+id: ring.chains.extremes
+kind: definition
+cluster: ideal-chains
+status: draft
+body: In a family F of ideals, I is maximal if it belongs to F and every J in F containing I equals
+  I. A greatest member belongs to F and contains all its members.
+source:
+  path: library/sources/R.p207-210.extremes.json
+  part: extremes
+references:
+- R.p207-210.extremes
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Read the two-sided ideal and its inclusion order.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: Use the definitions in the induced order on the specified family.
+relations:
+- relation: specialises
+  target: grp.order.extremal-elements
+  reason: Use inclusion as the order and compare only members of F.

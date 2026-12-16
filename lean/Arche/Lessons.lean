@@ -67,6 +67,7 @@ import Arche.Lessons.Homomorphisms.SecondIsomorphism
 import Arche.Lessons.Homomorphisms.SimpleGroups
 import Arche.Lessons.Linear.AffineTwoTransitive
 import Arche.Lessons.Linear.BasisExtension
+import Arche.Lessons.Linear.Channels
 import Arche.Lessons.Linear.Coordinates
 import Arche.Lessons.Linear.QuarterTurn
 import Arche.Lessons.Linear.Rail
@@ -106,6 +107,7 @@ import Arche.Lessons.Rings.Splitting
 import Arche.Lessons.Rings.Spectrum
 import Arche.Lessons.Rings.ForcedMaps
 import Arche.Lessons.Rings.Content
+import Arche.Lessons.Rings.IdealChains
 import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
 import Arche.Lessons.Loops

@@ -1,0 +1,21 @@
+id: ring.chains.evaluation
+kind: explanation
+cluster: ideal-chains
+status: draft
+body: Use the substitution law for formal polynomials. Assign each Xᵢ a value in K. Evaluation with
+  constants fixed is a ring map to K with those values on the variables.
+source:
+  path: library/sources/R.x7.3.json
+  part: evaluation
+references:
+- arche.chains.variables
+requires:
+- atom: ring.chains.variables
+  capability: read
+  reason: Use countably many distinct indeterminates over a nonzero field.
+- atom: ring.forced.map
+  capability: read
+  reason: The substitution preserves addition, products and identity.
+annotations:
+  quoted:
+  - MvPolynomial.eval and MvPolynomial.eval_X.

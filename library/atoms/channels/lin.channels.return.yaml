@@ -1,0 +1,19 @@
+id: lin.channels.return
+kind: statement
+cluster: channels
+status: draft
+body: Let T be normal on a seven-dimensional complex inner product space and T⁴ = 0. Then T is zero
+  and dim ker T = 7, excluding 3.
+source:
+  path: library/sources/L.p314-317.eigenbasis.json
+  part: return
+references:
+- arche.channels.return
+requires:
+- atom: lin.channels.normal
+  capability: read
+  reason: Read normality as commutation with the adjoint on the finite-dimensional complex inner
+    product space.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.

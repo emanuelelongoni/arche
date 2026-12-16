@@ -14,7 +14,10 @@ references:
 requires:
 - atom: ring.forced.reduction
   capability: apply
-  reason: Evaluate the two generators.
+  reason: Compute the residues of 2p and p + 1.
+- atom: ring.forced.generator
+  capability: apply
+  reason: Decide whether reduction kills each whole ideal from the value on its generator.
 - atom: ring.forced.descent.proof
   capability: apply
   reason: Deduce existence and uniqueness or rule out every factor.
@@ -27,6 +30,10 @@ requires:
 - atom: ring.forced.rationals
   capability: apply
   reason: Cross multiply in ℤ before reducing.
+relations:
+- relation: illuminates
+  target: ring.residues.all
+  reason: Recovering reduction modulo p from a class modulo 2p gives a divisibility example.
 solves: x.ring.forced.prime
 lean:
   path: lean/Arche/Lessons/Rings/ForcedMaps.lean

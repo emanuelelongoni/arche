@@ -26,8 +26,10 @@ This guide gives away the answers. Read the study page first.
   with the denominator and the equality of cross products. A reader who
   knows quotient rings can skip straight here.
 * [A different prime](../study/forced-maps.html#return) gives every part
-  before the first hint. Use the two tests or derive them. The generator
-  criterion and the prime field are supplied. Hints separate the two
+  before the first hint. Use the two tests or derive them. Only the two
+  quotient questions use the [generator criterion](../atoms/forced-maps/ring.forced.generator.yaml).
+  The fraction counterexample needs only [reduction](../atoms/forced-maps/ring.forced.reduction.yaml)
+  of 1 and p in the prime field. Hints separate the two
   demands, then call for one integer cross product. Return to the half
   and decide which failure can be repaired by rewriting the fraction.
   This variation on the first calculation gives no independent

@@ -2,7 +2,9 @@
 
 import json
 
-from conftest import run_tool
+import yaml
+
+from conftest import REPO, run_tool
 
 
 def read(key):
@@ -59,3 +61,32 @@ def test_coverage_records_each_public_proof_import_without_counting_witnesses():
             assert entry["declaration"] == f"Arche.ForcedMaps.{declaration}"
             assert entry["test"] == "tests/forced_maps.lean"
         assert {"ring.forced.fibre.witness", "ring.forced.unit.witness"}.isdisjoint(checks)
+
+
+def test_only_the_prime_quotient_exercise_needs_the_generator_test():
+    def prerequisites(key):
+        pending = [key]
+        seen = set()
+        while pending:
+            current = pending.pop()
+            if current in seen:
+                continue
+            seen.add(current)
+            path, = (REPO / "library/atoms").glob(f"*/{current}.yaml")
+            atom = yaml.safe_load(path.read_text())
+            pending.extend(edge["atom"] for edge in atom.get("requires", []))
+        return seen - {key}
+
+    ideals = "ring.split.ideals"
+    generator = "ring.forced.generator"
+    for suffix in (".solution", ""):
+        for section in ("half", "fractions"):
+            route = prerequisites(f"x.ring.forced.{section}{suffix}")
+            assert not ({ideals, generator} & route), (section, suffix, {ideals, generator} & route)
+        classes = prerequisites("x.ring.forced.classes" + suffix)
+        assert ideals in classes and generator not in classes
+        prime = prerequisites("x.ring.forced.prime" + suffix)
+        assert {ideals, generator, "ring.forced.reduction"} <= prime
+    assert "ring.forced.unit.witness" in prerequisites("x.ring.forced.fractions.solution")
+    assert "ring.forced.reduction" in prerequisites("ring.forced.unit.witness")
+    assert read(generator)["appearances"] == ["arche.forced.prime"]

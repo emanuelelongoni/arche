@@ -1,0 +1,21 @@
+id: ring.chains.printed
+kind: explanation
+cluster: ideal-chains
+status: draft
+body: The supplied lists have generating sets X₀ through Xₙ, and Xₙ onwards. The printed answer gives
+  the verdicts without a separate nonmembership argument.
+source:
+  path: library/sources/R.x7.3.json
+  part: printed
+references:
+- R.x7.3.answer
+requires:
+- atom: ring.chains.variables
+  capability: read
+  reason: Use countably many distinct indeterminates over a nonzero field.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Read the two intended failures.
+- atom: ring.chains.span
+  capability: read
+  reason: Interpret both displayed generating sets.

@@ -1,0 +1,20 @@
+id: ring.chains.count-hint1
+kind: explanation
+cluster: ideal-chains
+status: draft
+body: Test 2 and 3 themselves. Which family can you form from an ascending sequence?
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: count-hint1
+references:
+- arche.chains.count
+requires:
+- atom: ring.chains.multiples
+  capability: read
+  reason: Use (a) for all integer multiples of a.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Read eventual equality for ascending sequences.
+- atom: ring.chains.extremes
+  capability: read
+  reason: Take maximality within a specified family of ideals.

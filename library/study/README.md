@@ -83,6 +83,12 @@ Open the worked solution to read one of the actions as a functor. The [evidence 
 maps the proof steps and the changed law to the pinned Lean declarations and finite replay.
 The controls require JavaScript. The complete task, hints, worked traces and source links work without it.
 
+[Can you finish the list?](ideal-chains.html#list) asks whether another
+element could always be missing. Try [counting strict moves](ideal-chains.html#length)
+or enter [Roman III 7.3](ideal-chains.html#variables) directly. These work
+offline with or without scripts. Close a detour tab to return to the same
+unsaved attempt. The [proof guide](../evidence/ideal-chains.md) has spoilers.
+
 [Can a line still be factored?](content.html#line) follows one polynomial
 through a change of coefficients. You can also start with
 [the product problem](content.html#product) and open the proof by reduction.
@@ -604,6 +610,7 @@ lake env lean ../tests/finite_towers.lean
 lake env lean ../tests/swap_field.lean
 lake env lean ../tests/involution.lean
 lake env lean ../tests/ring_splitting.lean
+lake env lean ../tests/ideal_chains.lean
 lake env lean ../tests/cofinal_stages.lean
 lake env lean ../tests/unique_left_identity.lean
 lake env lean ../tests/topology.lean

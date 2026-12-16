@@ -1,0 +1,34 @@
+id: ring.chains.integer-acc.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+body: Use the size of a generating list. Every ideal of ℤ is principal by the quoted integer theorem.
+  A single generator gives a finite list, so the union criterion gives ACC.
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: integer-acc.proof
+references:
+- arche.chains.count.answer
+requires:
+- atom: ring.chains.integers
+  capability: apply
+  reason: Supply a generator of each ideal of ℤ.
+- atom: ring.chains.reverse.proof
+  capability: apply
+  reason: Apply finite generation of every ideal to obtain ACC.
+- atom: ring.chains.multiples.proof
+  capability: apply
+  reason: Interpret a principal ideal as the multiples of its generator.
+proves: ring.chains.integer-acc
+lean:
+  path: lean/Arche/Lessons/Rings/IdealChains.lean
+  declaration: Arche.IdealChains.integers
+  scope: Use the integer principal ideal theorem, translate singleton spans by multiples and apply
+    reverseChain.
+steps:
+- id: principal
+  output: Each ideal has one generator.
+- id: apply
+  output: Finite generation gives ACC.
+  after:
+  - principal

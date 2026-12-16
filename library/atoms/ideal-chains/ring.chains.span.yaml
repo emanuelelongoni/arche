@@ -1,0 +1,19 @@
+id: ring.chains.span
+kind: definition
+cluster: ideal-chains
+status: draft
+body: For a subset S of a ring R write (S) for the least two-sided ideal containing S. It contains
+  each generator and is contained in any ideal containing S. We permit S empty.
+source:
+  path: library/sources/R.p046-049.span.json
+  part: span
+references:
+- R.p046-049.span
+- arche.chains.empty
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Use both absorption laws in the least ideal convention.
+annotations:
+  quoted:
+  - TwoSidedIdeal.span, subset_span and span_le.

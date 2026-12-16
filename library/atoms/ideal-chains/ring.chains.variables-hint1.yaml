@@ -1,0 +1,21 @@
+id: ring.chains.variables-hint1
+kind: explanation
+cluster: ideal-chains
+status: draft
+body: Choose variables as generators. How could you add one at a time? Where could you start if you
+  wanted to keep removing them?
+source:
+  path: library/sources/R.x7.3.json
+  part: variables-hint1
+references:
+- arche.chains.variables
+requires:
+- atom: ring.chains.variables
+  capability: read
+  reason: Use countably many distinct indeterminates over a nonzero field.
+- atom: ring.chains.span
+  capability: read
+  reason: Use a possibly infinite set as input to ideal generation.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Seek changes in both directions.

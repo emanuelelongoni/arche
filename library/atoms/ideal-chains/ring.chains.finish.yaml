@@ -1,0 +1,21 @@
+id: ring.chains.finish
+kind: statement
+cluster: ideal-chains
+status: draft
+body: In a Noetherian ring every two-sided ideal is finitely generated.
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: finish
+references:
+- R.p183-186.criteria
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Read the sequence condition on all two-sided ideals.
+- atom: ring.chains.generation
+  capability: read
+  reason: Recognise finite generation inside the ambient ring.
+relations:
+- relation: same-idea-as
+  target: grp.series.max-iff-subgroups-finitely-generated
+  reason: The missing element must enlarge a generated subobject. Here it generates an ideal.

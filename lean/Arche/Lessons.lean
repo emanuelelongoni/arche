@@ -79,6 +79,7 @@ import Arche.Lessons.OrderTransport
 import Arche.Lessons.FiniteTowers
 import Arche.Lessons.Frobenius
 import Arche.Lessons.SwapField
+import Arche.Lessons.Involution
 import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.ZeroDivisors

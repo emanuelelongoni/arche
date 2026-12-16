@@ -1,0 +1,32 @@
+id: lin.involution.injective.witness
+kind: witness
+cluster: involution
+status: draft
+body: Let 2 = 0. Then −v = v, and 2Q − I = I for every linear map. On a nonzero space zero and
+  the identity are distinct idempotents and collide. In particular take the line over the two-element
+  field.
+source:
+  path: library/sources/L.x7.23.json
+  part: collision
+references:
+- arche.involution.repair
+requires:
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Use addition and negation in characteristic two.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Evaluate the zero and identity maps on a nonzero vector.
+refutes: lin.involution.injective
+lean:
+  path: lean/Arche/Lessons/Involution.lean
+  declaration: Arche.Involution.collision
+  scope: Collapse for every operator. Distinct idempotents with one output on any nonzero space
+    in characteristic two.
+steps:
+- id: collapse
+  output: Drop 2Q and use −I = I.
+- id: compare
+  output: Zero and I satisfy the required squares but differ on a nonzero vector.
+  after:
+  - collapse

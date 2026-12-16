@@ -1,0 +1,42 @@
+id: x.lin.involution.plane.solution
+kind: solution
+cluster: involution
+status: draft
+body: The coordinates are linear combinations. The second application adds t(−b) after tb and
+  restores b. The image of (0,1) is (t,−1), a different point. With 2 invertible take Q(a,b)
+  = (a + tb/2,0). Repetition changes nothing and doubling the output minus the input gives J.
+  With 2 zero the recipe can only give I, while N = J + I sends (a,b) to (tb,0), nonzero at
+  (0,1) and killed on a second pass.
+source:
+  path: library/sources/L.x7.23.json
+  part: plane-solution
+references:
+- arche.involution.plane-result
+requires:
+- atom: lin.maps.linear
+  capability: apply
+  reason: Compose coordinate rules on arbitrary pairs.
+- atom: lin.involution.order
+  capability: apply
+  reason: Conclude exact order from the moving point and the square.
+- atom: lin.involution.injective.witness
+  capability: apply
+  reason: Use the collapse for every Q in characteristic two.
+solves: x.lin.involution.plane
+lean:
+  path: lean/Arche/Lessons/Involution.lean
+  declaration: Arche.Involution.plane
+  scope: planeOrder, planeHalf and planeTwo over general fields with the indicated tests. The
+    practice specialises to ℚ and 𝔽₂ in the public import.
+steps:
+- id: track
+  output: Compose and evaluate on (0,1).
+- id: recover
+  output: When 2 is invertible calculate the half-sum and check both requested equations on
+    pairs.
+  after:
+  - track
+- id: move
+  output: When 2 vanishes test the displacement on (0,1) and square it on all inputs.
+  after:
+  - recover

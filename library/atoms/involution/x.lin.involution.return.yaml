@@ -1,0 +1,26 @@
+id: x.lin.involution.return
+kind: problem
+cluster: involution
+status: draft
+body: Given J² = I, can every v be written uniquely as a sum of a fixed vector and one sent
+  to its negative? If doubling vanishes, characterise the possible sums of input and output
+  as operators and recover J.
+source:
+  path: library/sources/L.x7.23.json
+  part: return
+references:
+- arche.involution.return
+requires:
+- atom: x.lin.swap.involution
+  capability: read
+  reason: Read the square as the only assumption on J.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Add the pieces and compare signs.
+task:
+  hints:
+  - Add the original vector to its image.
+  - Square J + I and then undo the addition of I.
+  hintRequires:
+  - - lin.maps.linear
+  - - lin.maps.vector-laws

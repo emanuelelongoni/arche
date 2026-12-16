@@ -3,11 +3,11 @@ const { test } = require('node:test')
 const { pathToFileURL } = require('node:url')
 const { chromium } = require('playwright')
 
-async function open(t, fragment, scripts = true) {
+async function open(t, fragment, scripts = true, width = 320) {
   const browser = await chromium.launch()
   t.after(() => browser.close())
   const context = await browser.newContext({
-    offline: true, javaScriptEnabled: scripts, viewport: { width: 320, height: 740 },
+    offline: true, javaScriptEnabled: scripts, viewport: { width, height: 740 },
   })
   context.on('request', request => assert.equal(new URL(request.url()).protocol, 'file:'))
   const page = await context.newPage()
@@ -129,3 +129,23 @@ test('inspect the cited input, three arguments and the proof replay offline', as
   assert.doesNotMatch(await read(page), /sceptic's deformation/)
   assert.ok(await fits(page))
 })
+
+for (const width of [320, 1024]) {
+  test('enter at the cuts without a prior wedge attempt at ' + width + 'px', async t => {
+    const page = await open(t, '#cuts', true, width)
+    const cuts = page.getByRole('region', { name: /cuts/i })
+    await reveal(page, /^Meet.*cuts/i)
+    const solution = await cuts.innerText()
+    assert.doesNotMatch(solution, /tails|revisit|shrink both coordinates/i)
+    assert.match(solution, /connected.*zero/is)
+    assert.match(solution, /path.*intermediate value|intermediate value.*path/is)
+    assert.doesNotMatch(await read(page), /ℤ ∗ ℤ|sceptic's deformation|two identity legs/)
+    assert.doesNotMatch(solution, /pushout of groupoids/i)
+    await reveal(page, /^Optional.*groupoid theorem/i)
+    assert.match(await cuts.innerText(), /pushout of groupoids/i)
+    assert.match(await cuts.innerText(), /extends uniquely/i)
+    await link(cuts, /wedge/i)
+    assert.ok(await focused(page.getByRole('textbox', { name: /my wedge/i })))
+    assert.ok(await fits(page))
+  })
+}

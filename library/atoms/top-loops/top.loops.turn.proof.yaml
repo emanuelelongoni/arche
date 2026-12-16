@@ -19,7 +19,8 @@ requires:
   reason: Work with classes relative to both endpoints, transported along inclusions.
 - atom: top.loops.chart
   capability: apply
-  reason: Lift a cut circle to an interval, then project back continuously.
+  reason: Project each affine segment continuously into the circle and use its chart bounds to avoid
+    the excluded point.
 - atom: top.loops.interval
   capability: apply
   reason: Use continuity of the two affine parameterisations and their bounds.
@@ -28,7 +29,8 @@ requires:
   reason: Convert the projected classes to increasing integer turns.
 - atom: top.limits.quoted-subspace
   capability: apply
-  reason: After checking membership, use continuity in the ambient space for the restricted slide.
+  reason: After checking which cut each trip avoids, use continuity of its projection to the circle
+    to obtain a path in that open subspace.
 proves: top.loops.turn
 steps:
 - id: trips

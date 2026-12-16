@@ -3,9 +3,10 @@ kind: witness
 cluster: top-loops
 status: draft
 body: The two cuts are open and cover since the omitted points are distinct. Their intervals are path
-  connected. In D the first chart omits zero but contains −1 and 1, so D is disconnected. Both local
-  groups are trivial. Their zero scores agree. Winding on C and the zero map extend this pair differently,
-  since winding reaches 1. Hence the inclusion square fails the group pushout test.
+  connected. On D the first chart takes −1 and 1 at the two stops. If D were connected, this continuous
+  coordinate would attain zero by the intermediate value theorem. The cut excludes zero, so D is disconnected.
+  Both local groups are trivial. Their zero scores agree. Winding on C and the zero map extend this
+  pair differently, since winding reaches 1. Hence the inclusion square fails the group pushout test.
 source:
   path: library/sources/B.p138-141.loops.json
   part: connected.witness
@@ -39,7 +40,7 @@ steps:
 - id: open
   output: Two distinct omitted points give an open cover.
 - id: separate
-  output: The coordinate separates the stops by sign.
+  output: A connected overlap would force the omitted coordinate zero.
   after:
   - open
 - id: distinguish

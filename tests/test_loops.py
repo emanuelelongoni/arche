@@ -40,3 +40,15 @@ def test_follow_the_conditional_import_and_the_direct_cylinder_calculation():
         assert check["declaration"] == f"Arche.Loops.{declaration}"
         assert check["test"] == "tests/loops.lean"
     assert "PointedVanKampen" in checks["top.loops.free.proof"]["scope"]
+
+
+def test_trace_the_printed_wedge_result_without_attributing_the_new_scores_or_slides():
+    result = read("top.loops.free")
+    assert result["appearances"] == ["B.p138-141.wedge", "arche.loops.station"]
+    example = result["occurrences"]["B.p138-141.wedge"]
+    assert example["label"] == "Example 6.5"
+    assert example["pdf"] == [141, 141]
+    assert example["printed"] == [142, 142]
+    assert example["y"] == 68.9
+    assert read("x.top.loops.wedge")["appearances"] == ["arche.loops.scores"]
+    assert read("top.loops.tracks.maps.proof")["appearances"] == ["arche.loops.station"]

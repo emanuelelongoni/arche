@@ -234,12 +234,16 @@ each half avoid? Check where the second half ends on the circle.</p>
 The charts (−2, 2) and (0, 4) make U and V path connected.
 Contract each interval linearly to p, represented by −1 and 3
 respectively. This shrinks each based loop with its ends fixed.</p>
-<p>In U coordinates D excludes zero. Its negative and positive
-parts are disjoint open sets containing p and q respectively.
-By the intermediate value theorem a path starting at p cannot reach
-the positive part inside D. Any loop there based at p stays negative
-and shrinks linearly to −1. So the groups at p are all trivial and
-both overlap maps send the identity to the identity.</p>
+<p>Read the U coordinate on D. It is continuous, takes the values
+−1 at p and 1 at q, and never takes the value zero. If D were
+connected, the intermediate value theorem would force it to take
+zero too. So D is disconnected.</p>
+<p>Apply the same test to a path in D starting at p. The coordinate
+starts at −1 and cannot reach a positive value without passing
+through zero. Each loop based at p therefore stays in (−2, 0).
+Slide its coordinates linearly to −1, keeping its ends fixed.
+So the groups at p are all trivial and both overlap maps send the
+identity to the identity.</p>
 <h3>2 · Test the prediction</h3>
 <p>The group pushout would be trivial. There is only one map from
 each trivial group into any group and the trivial group itself
@@ -250,10 +254,8 @@ piece. On the whole circle both zero and winding extend those scores.
 Winding reaches 1, so these extensions differ.</p>
 <h3>3 · Keep two stations</h3>
 <p>The fundamental groupoid keeps points as objects and classes
-of paths between them as arrows. For an open cover by two sets,
-groupoid van Kampen gives a pushout with <em>all</em> points,
-even here. We quote that theorem. Look just at what happens to
-two arrows under the inclusion functors.</p>
+of paths between them as arrows. We can now keep a trip from p to q
+in one piece and use the other piece to get home.</p>
 <p>In one unit of time go from −1 to 1 by −1 + 2t in U. Then
 go from 1 to 3 by 1 + 2t in V. This is a trip p → q followed by
 q → p since [3] = p. In the circle they compose. Give each half
@@ -261,7 +263,20 @@ the same time. The combined trip lifts to −1 + 4t, so has
 winding 1. We can now see a nonidentity loop made of arrows
 neither of which was a loop at p. The two objects let us record
 where the change of trains occurred.</p>
-<p><a href="#wager">Revisit the wedge score</a>. Try to make the same objection there. In the wedge, the tails slide to the station. A change of trains in the tails can always be joined to it within the overlap.</p>
+<details><summary>Optional · What does the groupoid theorem say?</summary><div>
+<p>A functor sends objects to objects and arrows to arrows, preserving
+endpoints, identities and composition. Here inclusion carries each
+point and path class into the larger space. For any two open sets
+covering a space, groupoid van Kampen gives a pushout of groupoids
+using <em>all</em> points. This means the two inclusion routes from the
+overlap agree, and any pair of functors from the pieces to one
+groupoid agreeing on the overlap extends uniquely to a functor from
+the whole space’s fundamental groupoid. We quote this theorem.
+The two trips above can be checked directly.</p>
+</div></details>
+<p><a href="#wager">Try the wedge score</a>. In that cover, can you
+get from every possible change of trains to the station while
+staying inside the overlap?</p>
 </div></details>
 </section>
 <details class="evidence"><summary>Inspect the evidence · includes answers</summary><div>

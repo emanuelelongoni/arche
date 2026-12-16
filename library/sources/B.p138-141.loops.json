@@ -145,10 +145,29 @@
         "span"
       ]
     },
+    "B.p138-141.wedge": {
+      "role": "passage",
+      "section": "6.7.1",
+      "label": "Example 6.5",
+      "pdf": [
+        141,
+        141
+      ],
+      "printed": [
+        142,
+        142
+      ],
+      "y": 68.9,
+      "order": 8,
+      "summary": "The diagram cuts the two-circle wedge into two pieces of circle type with contractible intersection. The book obtains the free product of the infinite cyclic groups and identifies a free group on two generators. The shared target here is the free product. The explicit axes, charts, slides and counters are Archē additions.",
+      "parts": [
+        "free"
+      ]
+    },
     "arche.loops.scores": {
       "role": "original-practice",
       "origin": "Archē M078",
-      "order": 8,
+      "order": 9,
       "summary": "Try scoring the wedge and painting the cylinder. Change trains after two cuts.",
       "parts": [
         "tracks",
@@ -162,7 +181,7 @@
     "arche.loops.coordinate": {
       "role": "independent-solution",
       "origin": "Archē M078",
-      "order": 9,
+      "order": 10,
       "summary": "Fix increasing winding and the continuous cut coordinate. Follow maps on representatives.",
       "parts": [
         "paths",
@@ -170,13 +189,14 @@
         "chart",
         "interval",
         "slide",
-        "slide.proof"
+        "slide.proof",
+        "circle"
       ]
     },
     "arche.loops.station": {
       "role": "independent-solution",
       "origin": "Archē M078",
-      "order": 10,
+      "order": 11,
       "summary": "Shrink the loose tails. Test with the identity and zero into the integers.",
       "parts": [
         "tracks.maps",
@@ -189,7 +209,7 @@
     "arche.loops.silo": {
       "role": "independent-solution",
       "origin": "Archē M078",
-      "order": 11,
+      "order": 12,
       "summary": "Measure all four groups on the same ring and require agreement.",
       "parts": [
         "drum.maps",
@@ -204,15 +224,16 @@
     "arche.loops.journey": {
       "role": "independent-solution",
       "origin": "Archē M078",
-      "order": 12,
-      "summary": "Contract in the two charts, separate the overlap by sign, compare two extensions, then join two paths and lift the result.",
+      "order": 13,
+      "summary": "Apply intermediate values on the overlap and along paths, compare two extensions, then join two paths and lift the result. The optional categorical definition explains the quoted theorem.",
       "parts": [
         "connected.witness",
         "prediction",
         "prediction.proof",
         "turn",
         "turn.proof",
-        "cuts.solution"
+        "cuts.solution",
+        "functor-span"
       ]
     }
   },
@@ -250,10 +271,12 @@
     "connected.witness": "top.loops.connected.witness",
     "turn": "top.loops.turn",
     "turn.proof": "top.loops.turn.proof",
-    "cuts.solution": "x.top.loops.cuts.solution"
+    "cuts.solution": "x.top.loops.cuts.solution",
+    "circle": "top.loops.circle",
+    "functor-span": "top.loops.functor-span"
   },
   "gaps": {
-    "scope": "M078 is an original investigation. M065 retains all three passage surveys and every numbered problem.",
+    "scope": "M078 shares the wedge result and circle obstruction with the book. M065 retains all three passage surveys, the rest of the examples and every numbered problem.",
     "proof": "The two forms of van Kampen are quoted. The connected-piece group theorem enters as an explicit Lean premise. Its proof and the groupoid subdivision argument remain open.",
     "review": "Independent mathematics and assembled reading remain open, as does owner acceptance."
   }

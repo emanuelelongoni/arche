@@ -2,10 +2,11 @@ id: x.top.loops.cuts.solution
 kind: solution
 cluster: top-loops
 status: draft
-body: The two cut intervals and the negative overlap component shrink to p. Thus the group pushout predicts
-  the trivial group. But the overlap is disconnected and zero and winding both extend the trivial pair.
-  The two half-turn arrows, composed in C, wind once. Their intermediate endpoint q is invisible to
-  loops based only at p.
+body: The two cut intervals shrink to p. For a loop in the overlap based at p, intermediate values keep
+  its first chart coordinate in (−2, 0), so shrink that loop linearly to −1 with both ends fixed. The
+  group pushout predicts the trivial group. The overlap is disconnected and zero and winding both extend
+  the trivial pair. The two half-turn arrows, composed in C, wind once. Their intermediate endpoint
+  q is invisible to loops based only at p.
 source:
   path: library/sources/B.p138-141.loops.json
   part: cuts.solution
@@ -24,10 +25,6 @@ requires:
 - atom: top.loops.turn
   capability: apply
   reason: Compose the two open journeys and count the turn.
-- atom: top.loops.groupoid
-  capability: read
-  reason: Recognise why the all-point statement permits the cover. The two actual paths are checked
-    independently.
 solves: x.top.loops.cuts
 steps:
 - id: predict
@@ -45,3 +42,8 @@ lean:
   path: lean/Arche/Lessons/Loops.lean
   scope: The explicit groupoid composite with winding one. Use prediction and fails for the distinct
     claims concerning groups.
+relations:
+- relation: illuminates
+  target: top.loops.groupoid
+  reason: The intermediate endpoint q explains why all objects matter. The explicit two-path calculation
+    is independent of the quoted theorem.

@@ -16,6 +16,12 @@ requires:
 - atom: top.limits.continuity
   capability: read
   reason: Check that the two cuts give open sets.
+- atom: cat.size.functor
+  capability: read
+  reason: Read how an inclusion acts on points and on arrows while preserving identities and composites.
+- atom: top.loops.functor-span
+  capability: read
+  reason: Interpret the pushout as unique extension of compatible functors to every target groupoid.
 annotations:
   quoted:
   - B §6.7 Seifert van Kampen Theorem. Context only. No groupoid pushout computation or proof of that

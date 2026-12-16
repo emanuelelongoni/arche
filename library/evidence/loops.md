@@ -3,7 +3,7 @@
 [M078 · #240](https://github.com/emanuelelongoni/arche/issues/240)
 under [#170](https://github.com/emanuelelongoni/arche/issues/170).
 [Reading](../study/loops.html) · [Cluster](../clusters/top-loops.json) ·
-[34 drafts](../atoms/top-loops/) · [Source map](../sources/B.p138-141.loops.json) ·
+[36 drafts](../atoms/top-loops/) · [Source map](../sources/B.p138-141.loops.json) ·
 [Proofs](../../lean/Arche/Lessons/Loops.lean) · [Import](../../tests/loops.lean).
 
 Opening key `M078/M078.q01/shared-turn/inclusion-maps`. This guide
@@ -45,8 +45,11 @@ contains answers. The related cylinder calculation belongs also to
   point. The composition uses the whole circle and one trip in each
   piece. Taking the two marked points as endpoints of these particular
   arrows requires no theorem about restricting a pushout to a subset
-  of objects. Return to the wedge to find a path inside its overlap
-  from any change of tracks to the station.
+  of objects. The optional groupoid theorem uses
+  [functors](../atoms/cat-size/cat.size.functor.yaml) and the
+  [groupoid pushout test](../atoms/top-loops/top.loops.functor-span.yaml).
+  The return asks whether a path inside the wedge overlap can reach
+  the station from any change of tracks.
 * The private notes are scratch space in the current tab. Copy a note
   before reloading. Each solution is a worked comparison. No grading
   or history of mastery is inferred. Native disclosures work offline
@@ -108,7 +111,7 @@ M078 investigation. All three passage surveys remain open.
 * B.p134-137, PDF 135, print 136, §6.6.2 Corollary 6.5.3. We use a
   lift computation for the chosen orientation and circumference.
   The preceding based path and fibration route is still owed.
-* B.p138-141, PDF 138–140, print 139–141. The all-object theorem on
+* B.p138-141, PDF 138–141, print 139–142. The all-object theorem on
   138 assumes two open sets covering X. Proposition 6.2 on 139 asks
   for a common point and path connectedness of the intersection.
   Its short argument appeals to equivalence with one-object
@@ -119,7 +122,16 @@ M078 investigation. All three passage surveys remain open.
   extensions and lift recover the obstruction and expose the missed
   arrows. The explanation on 140 also gives a general normal-closure
   construction. This lesson treats the two concrete spans by their
-  mapping properties. The remaining examples and construction are open.
+  mapping properties. Example 6.5 in §6.7.1 begins on PDF 141,
+  print 142, y 68.9. Its drawing gives two pieces of circle type
+  and a contractible intersection. The book obtains the free product
+  of two infinite cyclic groups, then identifies the free group on
+  two names. [Our shared result](../atoms/top-loops/top.loops.free.yaml)
+  is the free product. The explicit product axes, open sets specified
+  by opposite cuts, chart slides, increasing turns and scoring problem
+  are Archē’s additions. Matching the diagram point for point, deriving
+  the two-name identification and treating the other examples and
+  general construction remain open.
 * [M049](mirror.md), Aluffi II §3.4, PDF 85, print 62, y 329.2
   (A.p084-087), names the coproduct and points ahead to II.8.7.
   The supplied digest matches M049's [record](../sources/A.p092-095.extension.json).
@@ -195,3 +207,30 @@ catalogue report for this cluster reads
 `| top-loops | 34 | 7 | 7 | 0 | 34 | 0 |`. The graph and anchor checks
 passed. The source resolver returned all seven printed locations on
 the matching B edition. The report still marks the passage partial.
+
+## Response to the independent reading of `4a5f0e89`
+
+The two cuts now use intermediate values twice, first on the
+hypothetically connected overlap and then along a path. Each loop
+based at p contracts by the displayed formula. No identification or
+contraction of a whole component is required. The return asks a fresh
+question about the wedge and leaves its solution closed.
+
+Example 6.5 now points to the shared free product statement. The
+resolver matched all eight printed starts against the supplied B
+digest. The [circle fact](../atoms/top-loops/top.loops.circle.yaml)
+supplies path connectedness independently of the continuous cut
+coordinate. The general slide proof takes a continuous slide as data.
+The two trips use the subspace test on the actual paths. The optional
+functor calculation is a reading of the quoted groupoid theorem.
+
+The coverage digests for `free`, `slide` and `turn` were refreshed
+after the citation and prerequisite changes. All seven proof bodies
+and target statements match their recorded runs. The Lean source,
+public import and Lake pins are byte-identical to `0a22d3ed`.
+There was no new Lean run. The graph and catalogue validators, anchor
+check, three scoped Python tests and seven offline Chromium tests
+passed. The two direct entries to the cuts open only its solution at
+320 and 1024 pixels before requesting the optional theorem. The
+updated catalogue row is `| top-loops | 36 | 7 | 7 | 0 | 36 | 1 |`.
+The changes await a fresh independent reading.

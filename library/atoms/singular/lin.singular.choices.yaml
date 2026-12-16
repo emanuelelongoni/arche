@@ -1,0 +1,28 @@
+id: lin.singular.choices
+kind: statement
+cluster: singular
+status: draft
+body: Write v = (3,4,0)/5 and u = (3,−4)/5. Any orthonormal input and output bases with first columns
+  v,u or −v,−u give A by the ordered diagonal 25,0. Choices of the remaining perpendicular axes
+  are independent.
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: choices
+references:
+- arche.singular.drawings
+requires:
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: read
+  reason: Read real pairs and triples, dot products and unit vectors.
+- atom: lin.singular.svd
+  capability: read
+  reason: Read the ordered nonnegative diagonal and distinguish left from right columns.
+- atom: lin.singular.frame
+  capability: read
+  reason: Read the two orthonormality requirements.
+- atom: lin.pivot.product
+  capability: read
+  reason: Read the three matrices in their stated order.

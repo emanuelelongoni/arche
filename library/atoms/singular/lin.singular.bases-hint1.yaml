@@ -1,0 +1,27 @@
+id: lin.singular.bases-hint1
+kind: explanation
+cluster: singular
+status: draft
+body: Look at the row directions. How does an input perpendicular to those directions affect either
+  output?
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: bases-hint1
+references:
+- arche.singular.bases
+requires:
+- atom: x.lin.singular.bases
+  capability: read
+  reason: Keep the full question and its original constraints in view.
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: read
+  reason: Read real pairs and triples, dot products and unit vectors.
+- atom: lin.singular.svd
+  capability: read
+  reason: Read the ordered nonnegative diagonal and distinguish left from right columns.
+- atom: lin.rail.right
+  capability: read
+  reason: Read the perpendicular space by testing the dot product against its direction.

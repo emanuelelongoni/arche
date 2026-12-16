@@ -1,0 +1,23 @@
+id: lin.singular.meter-hint1
+kind: explanation
+cluster: singular
+status: draft
+body: Try just the first control, then just the second. Can one output arrow serve both before normalisation?
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: meter-hint1
+references:
+- arche.singular.meter
+requires:
+- atom: x.lin.singular.meter
+  capability: read
+  reason: Keep the full question and its original constraints in view.
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: apply
+  reason: Read each column by setting one control to one and the other two to zero.
+- atom: lin.rail.real
+  capability: read
+  reason: Read the optional detour’s real bracket as the ordinary dot product of pairs.

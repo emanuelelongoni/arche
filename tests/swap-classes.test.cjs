@@ -75,7 +75,6 @@ test('visit the orbit problem or skip it and count by stabilisers', async t => {
   assert.ok(await fits(page))
 })
 
-
 for (const scripts of [true, false]) {
   test('restrict the printer without changing its inputs, scripts ' + scripts, async t => {
     const page = await open(t, '#pin', scripts)
@@ -94,7 +93,6 @@ for (const scripts of [true, false]) {
     assert.ok(await fits(page))
   })
 }
-
 
 for (const scripts of [true, false]) {
   test('check Example 1.10 and return to the slips, scripts ' + scripts, async t => {
@@ -115,7 +113,6 @@ for (const scripts of [true, false]) {
     assert.ok(await fits(page))
   })
 }
-
 
 test('open the offline proof for these very slips and recover the unfinished count', async t => {
   const page = await open(t, '#count')
@@ -140,7 +137,6 @@ test('open the offline proof for these very slips and recover the unfinished cou
   assert.ok(await fits(page))
 })
 
-
 test('take the optional printed target and reconstruct the label question directly', async t => {
   const page = await open(t, '#equation')
   await reveal(page, /^Read Aluffi/)
@@ -164,4 +160,3 @@ test('moving people and moving instructions are separate visits', async t => {
   assert.equal(await note.inputValue(), 'Seat 1 keeps its name.')
   assert.doesNotMatch(await read(page), /H ∩ C/)
 })
-

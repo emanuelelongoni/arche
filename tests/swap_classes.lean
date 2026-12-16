@@ -14,6 +14,10 @@ example (g : S) :
     (g * t * g⁻¹ = u ↔ g = v ∨ g = r⁻¹) ∧
     (g * t * g⁻¹ = v ↔ g = u ∨ g = r) := piles g
 
+example (g : S) :
+    (g 2 = 2 ↔ g = 1 ∨ g = t) ∧ (g 2 = 1 ↔ g = v ∨ g = r⁻¹) ∧
+    (g 2 = 0 ↔ g = u ∨ g = r) := seat g
+
 #print axioms six
 #print axioms rename
 #print axioms piles
@@ -48,7 +52,6 @@ example : (H : Set S) = {1, v} ∧ t ∉ H ∧
 #print axioms partners
 #print axioms filter
 
-
 example : cl (1 : S) = {1} ∧ cl r = {r, r⁻¹} ∧ cl t = {t, u, v} ∧
     (center S : Set S) = {1} ∧ (C r).index = 2 ∧ (C t).index = 3 ∧
     Nat.card S = Nat.card (center S) + (C r).index + (C t).index :=
@@ -59,7 +62,6 @@ example (a : S) : cl a = cl (1 : S) ∨ cl a = cl r ∨ cl a = cl t :=
 
 #print axioms allClasses
 #print axioms equation
-
 
 example : (fun c : S => v * c) '' (C t : Set S) = {v, r⁻¹} ∧
     (fun c : S => u * c) '' (C t : Set S) = {u, r} ∧
@@ -75,4 +77,3 @@ example (g : S) : (g * r * g⁻¹ = r ↔ g = 1 ∨ g = r ∨ g = r⁻¹) ∧
 #print axioms blocks
 #print axioms roundTrips
 #print axioms directions
-

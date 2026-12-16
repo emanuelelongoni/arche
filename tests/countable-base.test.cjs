@@ -133,3 +133,18 @@ test('after the prefix argument compare a fixed sensor, then return to the signa
   await follow(page, /return to the signal/i)
   assert.match(await note.inputValue(), /Keep n/)
 })
+
+test('a cold signal reader can recover the singleton implication without opening the map construction', async t => {
+  const page = await open(t, '#signals')
+  await page.getByText(/^Check the signals/).press('Enter')
+  await follow(page, /review the singleton argument/i)
+  assert.match(page.url(), /#local$/)
+  await page.getByText(/^Compare the lists/).press('Enter')
+  await follow(page, /review the selector argument/i)
+  assert.match(page.url(), /#reverse$/)
+  await page.getByText(/^Recover the marks/).press('Enter')
+  assert.match(await read(page), /p\(V\) belongs to U/)
+  assert.equal(await find(page, 'D × ℕ'), false)
+  await follow(page, /resume the signal request/i)
+  assert.match(page.url(), /#signal-note$/)
+})

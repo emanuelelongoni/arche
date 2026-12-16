@@ -16,11 +16,35 @@ example {X : Type*} [MetricSpace X] {D : Set X} (hd : Dense D)
       x ∈ ball a (1 / (n + 1 : ℝ)) ∧ ball a (1 / (n + 1 : ℝ)) ⊆ ball x ε :=
   moveCentre hd x hε
 
+-- Every pair is drawn before the neighbourhood is given.
+example {X : Type*} [MetricSpace X] {D : Set X} (small : D.Countable) (dense : Dense D) :
+    (range (fun p : D × ℕ => ball (p.1 : X) (1 / (p.2 + 1 : ℝ)))).Countable ∧
+    IsTopologicalBasis (range (fun p : D × ℕ => ball (p.1 : X) (1 / (p.2 + 1 : ℝ)))) :=
+  makeBase small dense
+
 -- No metric, nonempty space or exclusion of the empty basic open is required.
 example {X : Type*} [TopologicalSpace X] {B : Set (Set X)}
     (small : B.Countable) (basis : IsTopologicalBasis B) :
     ∃ D : Set X, D.Countable ∧ Dense D :=
   makeMarks small basis
+
+-- The selector has exactly the surviving entries as its domain.
+example {X : Type*} {B : Set (Set X)} (small : B.Countable) :
+    {V ∈ B | V.Nonempty}.Countable ∧
+    ∃ p : {V ∈ B | V.Nonempty} → X, ∀ V, p V ∈ V.val :=
+  Arche.CountableBase.select small
+
+example {X : Type*} [TopologicalSpace X] {B : Set (Set X)}
+    (basis : IsTopologicalBasis B) (size : (kept B).Countable)
+    (p : kept B → X) (picks : ∀ V, p V ∈ V.val) :
+    (range p).Countable ∧ Dense (range p) :=
+  markRange basis size p picks
+
+-- The marked-ball construction is unavailable with only a bare topology.
+example {X : Type*} [TopologicalSpace X] {D : Set X} (small : D.Countable)
+    (dense : Dense D) : True := by
+  fail_if_success have _ := makeBase small dense
+  trivial
 
 example (X : Type*) [MetricSpace X] [IsEmpty X] (B : Set (Set X)) :
     Dense (∅ : Set X) ∧ entries (∅ : Set X) = ∅ ∧

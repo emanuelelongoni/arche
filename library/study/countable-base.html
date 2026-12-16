@@ -89,9 +89,9 @@ of x passing all the tests at x. This is <strong>first countability</strong>.
 We haven’t controlled how many centres we use.</p>
 
 <h3>What to draw tonight</h3>
-<p>Pay for one mark a ∈ D and one n ∈ ℕ per entry. Draw B(a, 1/(n + 1)).
+<p>For every mark a ∈ D and every n ∈ ℕ draw B(a, 1/(n + 1)).
 There are at most countably many pairs in D × ℕ. Repeated balls
-only reduce the number of different opens.</p>
+can’t increase the number of different opens.</p>
 
 <h3>Will the caller be inside?</h3>
 <p>Tomorrow take any x ∈ U with U open and fit B(x, ε) inside U as before.
@@ -118,7 +118,7 @@ meet and the list has no entries. No caller can defeat it.</p>
 </div></details>
 <a href="#trial">Retry both directions</a>
 </section>
-<details><summary>Reverse hint 1 · What is a successful test worth?</summary><div>
+<details id="reverse"><summary>Reverse hint 1 · What is a successful test worth?</summary><div>
 <p>Imagine you’ve already placed a mark in every nonempty entry.
 Could a nonempty open set escape all the marks?</p>
 </div></details>
@@ -143,7 +143,8 @@ No default point is needed.</p>
 equivalent. We can replace a list of points by a list of opens and back.
 The task only asks for a dense set in return. We made no demand
 that the selector remember where the old marks were.</p>
-<a href="#trial">Review your choice of points</a>
+<a href="#trial">Review your choice of points</a> ·
+<a href="#signal-note">Resume the signal request</a>
 </div></details>
 <a href="#local">Test a local list</a>
 
@@ -153,7 +154,8 @@ that the selector remember where the old marks were.</p>
 such that for every open U containing x some member V lies inside U.
 <strong>First countable</strong> means you can give me a countable
 local base at each x. <strong>Second countable</strong> means you
-can prepare one countable family of opens for all x at once.</p>
+can prepare one countable family of opens so that whenever x ∈ U
+with U open, some entry V satisfies x ∈ V ⊆ U.</p>
 <p>Prove that a single list suffices for the local task. Does the
 converse hold? Try an uncountable set X with the discrete topology,
 where <em>every</em> subset is open. Can a countable set meet
@@ -178,7 +180,7 @@ it’s open and lies in every open set about x. Yet meeting every
 nonempty open forces us to mark each x, by testing {x}. The only
 possible dense set is X itself, which is uncountable. So no countable
 dense set exists. A countable base would give one by the selector
-argument. Thus first countability can hold without second.</p>
+argument. <a href="#reverse">Review the selector argument</a>. Thus first countability can hold without second.</p>
 <h3>Check that distance one works</h3>
 <p>Give equal points distance zero and distinct points distance one.
 This is nonnegative, symmetric and separates points. The triangle
@@ -199,7 +201,7 @@ beat 0, 1, 2, … . A card gives a complete signal. You can keep at most
 countably many cards. Consider two tests on the <em>same</em> set of
 all signals.</p>
 <ol>
-<li><p>Give it the discrete topology. Can your cards be dense? Decide
+<li><p>Give it the discrete topology, in which every subset is open. Can your cards be dense? Decide
 first and second countability too. Justify any claim you make about
 the size of the set of signals.</p></li>
 <li><p>Switch to the prefix topology. A basic open specifies just
@@ -210,10 +212,12 @@ supply now produce every complete signal?</p></li>
 <p class="note">Here dense means meeting every nonempty open.
 First countable asks for a countable local base at each signal.
 Second countable asks for one countable base for all signals.
+<a href="#local">Recall the local and global tests</a> if needed.
 You may use that finite binary words are countable and that the
 prefix topology comes from a metric. Different signals first
 differing at beat k have distance (1/2)ᵏ, identical ones distance
-zero. You may use the map result once you’ve found a dense set.</p>
+zero. You may use the result of the <a href="#maps">map challenge</a>
+once you’ve found a dense set.</p>
 <label for="signal-note">Your signal tests</label>
 <textarea id="signal-note" rows="3" autocomplete="off"></textarea>
 <p class="note">For the original request in the category of countable
@@ -239,7 +243,7 @@ all signals is uncountable.</p>
 <p>In the discrete topology a singleton is open. It alone works
 as a local base there, but a dense supply has to give every signal.
 Hence first countable, neither separable nor second countable,
-by the singleton test.</p>
+by the singleton test. <a href="#local">Review the singleton argument</a>.</p>
 <h3>A request with a stopping time</h3>
 <p>Make a card for every finite binary word. Play the word, then
 stay off. This gives a countable supply. Any nonempty open contains

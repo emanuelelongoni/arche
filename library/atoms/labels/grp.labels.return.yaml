@@ -1,0 +1,62 @@
+id: grp.labels.return
+kind: example
+cluster: labels
+status: draft
+body: In V = C₂ × C₂ let A and B be the pairs containing zero and respectively (1,0) and (0,1).
+  Embed into W = C₄ × C₂ by j(x,y) = (h(x),y), where h(0) = 0 and h(1) = 2. The images are subgroups
+  of size two by additivity and injectivity. An automorphism taking j(A) onto j(B) must hit (0,1)
+  from zero or (2,0). It fixes zero and the other input is a double, whose image must have second
+  component zero. Thus no such automorphism exists, including the identity, so the subgroups are
+  distinct.
+source:
+  path: library/study/labels.html
+  first: 217
+  last: 244
+references:
+- grp.labels.move
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Use additive notation with identity zero and additive inverses.
+- atom: grp.zoo.cn
+  capability: compute
+  reason: Use just the additive model of Cₙ, reducing each sum modulo n.
+- atom: grp.products.direct-product
+  capability: compute
+  reason: Add coordinates separately using the modulus of that factor.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Check a sum before and after the map. Composites act rightmost first.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: An automorphism must be both additive and bijective on the entire group.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Use the same addition on a subgroup and its ambient group.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Count all elements of the ambient group or of a subgroup, including zero.
+- atom: grp.labels.rivals
+  capability: apply
+  reason: Use the distinct pairs of size two in the same four-element abelian group.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Part 1 says an additive map carries zero to zero.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Part 2 supplies the subgroup structure on the two images under j.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Membership in an image requires a preimage in the marked set.
+- atom: x.grp.labels.extension.solution
+  capability: apply
+  reason: Apply the injectivity of j and the double obstruction on W.
+relations:
+- relation: contrasts-with
+  target: grp.labels.move
+  reason: The two rival marks exchange inside V. Their images in W admit no such exchange.
+lean:
+  declaration: Arche.Labels.returnToMarks
+  path: lean/Arche/Lessons/Labels.lean
+  scope: The two subgroup images have size two, are distinct and no additive automorphism maps the
+    first onto the second.

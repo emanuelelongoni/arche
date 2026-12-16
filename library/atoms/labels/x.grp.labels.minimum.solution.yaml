@@ -1,0 +1,89 @@
+id: x.grp.labels.minimum.solution
+kind: solution
+cluster: labels
+status: draft
+body: Both minima are four. In C₂ × C₂ with bitwise addition modulo two, the rival pairs {00, 10}
+  and {00, 01} are distinct subgroups of size two. The coordinate swap moves 10 outside the first.
+  Apply the endpoint argument below four to exclude every smaller group from either search.
+source:
+  path: library/study/labels.html
+  first: 129
+  last: 151
+references:
+- x.grp.homs.characteristic-subgroups.14.solution
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Use additive notation with identity zero and additive inverses.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Check that addition commutes in the proposed example.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Count all elements of the ambient group or of a subgroup, including zero.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Use the same addition on a subgroup and its ambient group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Check a sum before and after the map. Composites act rightmost first.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: An automorphism must be both additive and bijective on the entire group.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Test membership of f(x) in the original subgroup for every automorphism and every member
+    x.
+- atom: grp.zoo.cn
+  capability: compute
+  reason: Use just the additive model of Cₙ, reducing each sum modulo n.
+- atom: grp.products.direct-product
+  capability: compute
+  reason: Add coordinates separately using the modulus of that factor.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Use the two-bit model of the Klein four-group with 00 as identity.
+- atom: grp.labels.rivals
+  capability: apply
+  reason: Use the distinct pairs of size two in the same four-element abelian group.
+- atom: grp.labels.move
+  capability: apply
+  reason: The swap of the two bits takes a member outside its marked pair.
+- atom: grp.labels.bound
+  capability: apply
+  reason: Obtain existence and uniqueness for every divisor and characteristicity for every subgroup
+    below four.
+- atom: grp.foundations.subgroup-identity
+  capability: apply
+  reason: Every subgroup must contain the ambient identity.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Part 1 says an additive map carries zero to zero.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Use part 2 only. The order of any subgroup divides the finite group order.
+solves: x.grp.labels.minimum
+steps:
+- id: reach
+  output: Use two rival pairs and the swap to bound both minima above by four.
+  inputs:
+  - grp.labels.rivals
+  - grp.labels.move
+- id: exclude
+  output: Use the two endpoint conclusions to rule out all smaller orders.
+  inputs:
+  - grp.labels.bound
+- id: combine
+  output: Each least order is four.
+  after:
+  - reach
+  - exclude
+relations:
+- relation: contrasts-with
+  target: x.grp.labels.ink.solution
+  reason: Finding the two failures supplies only the upper bounds.
+lean:
+  declaration: Arche.Labels.bothMinima
+  path: lean/Arche/Lessons/Labels.lean
+  scope: The witnesses at order four and both exclusions at every smaller finite abelian order,
+    via belowFour.

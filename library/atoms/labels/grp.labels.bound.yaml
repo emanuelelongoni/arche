@@ -1,0 +1,36 @@
+id: grp.labels.bound
+kind: statement
+cluster: labels
+status: draft
+body: Let G be any finite group of order less than four. For every positive divisor d of its order
+  there exists exactly one subgroup of order d. Every subgroup of G is characteristic.
+source:
+  path: library/study/labels.html
+  first: 139
+  last: 151
+references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Use additive notation with identity zero and additive inverses.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Count all elements of the ambient group or of a subgroup, including zero.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Use the same addition on a subgroup and its ambient group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Check a sum before and after the map. Composites act rightmost first.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: An automorphism must be both additive and bijective on the entire group.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Test membership of f(x) in the original subgroup for every automorphism and every member
+    x.
+lean:
+  declaration: Arche.Labels.belowFour
+  path: lean/Arche/Lessons/Labels.lean
+  scope: Both conclusions for every finite group of order below four, written additively. No commutativity
+    needed.

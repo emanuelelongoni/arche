@@ -1,0 +1,61 @@
+{
+  "id": "lin.swap",
+  "scope": "Follow the two-coordinate Maschke obstruction into the four-element field, distinguish separability from equivariant splitting and return through a weighted trace.",
+  "anchors": [
+    {
+      "id": "lin.swap.derivative",
+      "gist": "Over 𝔽₂ the derivative of X⁴ − X is 1."
+    },
+    {
+      "id": "lin.swap.separable",
+      "gist": "K over 𝔽₂ is a separable extension."
+    },
+    {
+      "id": "x.lin.swap.involution",
+      "gist": "On a vector space V call J an involution if J² = I. Starting with an idempotent Q, what does 2Q − I give? Construct a bijection between the idempotents and the involutions on V."
+    },
+    {
+      "id": "lin.swap.recipe",
+      "gist": "For every vector space over every field, the rule Q ↦ 2Q − I reaches every involution from some idempotent Q."
+    },
+    {
+      "id": "lin.swap.lines",
+      "gist": "For the swap S on V the diagonal D is fixed pointwise. The first axis A complements D, but no S-stable subspace complements D."
+    },
+    {
+      "id": "lin.swap.basis",
+      "gist": "Use the chosen ω outside {0,1} in K. The ordered pair (ω,ω²) is a k-basis. The map Φ(a,b) = aω + bω² is a linear equivalence from V to K satisfying F(Φ(a,b)) = Φ(b,a) for every pair."
+    },
+    {
+      "id": "lin.swap.complement",
+      "gist": "In K the fixed subspace {0,1} has {0,ω} as a linear complement and has no Frobenius-stable complement."
+    },
+    {
+      "id": "x.lin.swap.question",
+      "gist": "In the four-element field K find an ordered 𝔽₂-basis making Frobenius the coordinate swap. Prove uniqueness of coordinates and equivariance for every pair. Identify the fixed diagonal, find a complementary line and decide whether any can be stable. Separately, decide whether K is separable over 𝔽₂."
+    },
+    {
+      "id": "lin.swap.trace",
+      "gist": "Write field trace values inside K via the scalar inclusion. For z in K the field trace down to k becomes T(z) = z + z²."
+    },
+    {
+      "id": "x.lin.swap.trace",
+      "gist": "On K compare T(z) = z + z² and P(z) = T(ωz). Does each map project onto {0,1}? Does it commute with F? Explain the trade and check P on both moving elements."
+    },
+    {
+      "id": "x.lin.swap.return",
+      "gist": "Apply the involution recipe from Roman I 7.23 to P(z) = T(ωz). Can that projection or any idempotent yield F? Keep N = F + I and compute it in swap coordinates. What is N²?"
+    }
+  ],
+  "inventory": {
+    "object": 1,
+    "definition": 2,
+    "statement": 6,
+    "proof": 5,
+    "problem": 4,
+    "refuted-claim": 1,
+    "witness": 1,
+    "solution": 3
+  },
+  "blueprint": "library/evidence/swap-field.md"
+}

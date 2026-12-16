@@ -1,0 +1,16 @@
+id: lin.swap.basis
+kind: statement
+cluster: swap-field
+status: draft
+body: Use the chosen ω outside {0,1} in K. The ordered pair (ω,ω²) is a k-basis. The map Φ(a,b)
+  = aω + bω² is a linear equivalence from V to K satisfying F(Φ(a,b)) = Φ(b,a) for every pair.
+source:
+  path: library/study/swap-field.html
+references: []
+requires:
+- atom: lin.swap.context
+  capability: read
+  reason: Use K, V, k, F and S with the same base field.
+- atom: lin.maps.coordinates
+  capability: read
+  reason: Interpret a basis by uniqueness of the coordinate pair.

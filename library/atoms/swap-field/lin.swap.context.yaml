@@ -1,0 +1,26 @@
+id: lin.swap.context
+kind: definition
+cluster: swap-field
+status: draft
+body: Use k = 𝔽₂, V = k² with S(a,b) = (b,a), and a field K of size four over k. Put F(z) =
+  z². In each action the identity does nothing. Write D for the diagonal of V and A for the
+  first axis.
+source:
+  path: library/study/swap-field.html
+references:
+- grp.extensions.false-maschke-in-any-characteristic.witness
+requires:
+- atom: lin.swap.field
+  capability: read
+  reason: Use the same field of scalars on both sides.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Perform addition and scaling on pairs and in K.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: Read the action of C₂ through its generator and identify stable subspaces.
+relations:
+- relation: uses
+  target: grp.extensions.false-maschke-in-any-characteristic.witness
+  reason: Exactly its field of scalars, ordered plane, diagonal and swap. A new interpretation
+    will give its two axes names in K.

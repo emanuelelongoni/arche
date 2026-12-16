@@ -86,6 +86,13 @@ opening the answer. Notes last for the open page. The offline
 [proof guide](../evidence/frobenius.md) maps the arguments and
 the return via factorials.
 
+[Can squaring save a line?](swap-field.html) asks you to put a mirror
+inside a four-element field. Count the lines or go straight to the
+field calculation. Try [two projections](swap-field.html#practice),
+then return to [Roman I, exercise 7.23](swap-field.html#return).
+The [proof guide](../evidence/swap-field.md) maps the original
+Maschke obstruction, separability and the new trace calculation.
+
 In [Which pairs can you tell apart?](topology.html), try two spaces
 with only two points each. Defend two square diagrams and test a gluing
 over a nonempty space. Open *Compare with the book* separately when ready.
@@ -292,6 +299,7 @@ lake env lean ../tests/one_probe.lean
 lake env lean ../tests/basis_extension.lean
 lake env lean ../tests/lattice_probe.lean
 lake env lean ../tests/finite_towers.lean
+lake env lean ../tests/swap_field.lean
 lake env lean ../tests/cofinal_stages.lean
 lake env lean ../tests/unique_left_identity.lean
 lake env lean ../tests/topology.lean

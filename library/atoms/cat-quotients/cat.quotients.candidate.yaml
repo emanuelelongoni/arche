@@ -1,0 +1,22 @@
+id: cat.quotients.candidate
+kind: definition
+cluster: cat-quotients
+status: draft
+body: Fix a set A with an equivalence relation. An object (φ, Z) is a function φ from A to a set Z agreeing
+  on related inputs, together with its target. An arrow to (ψ, W) is a function t from Z to W such that
+  t ∘ φ = ψ.
+source:
+  path: library/sources/A.p053-056.initial.json
+  part: candidate
+references:
+- A.p053-056.quotient
+requires:
+- atom: cat.quotients.classes
+  capability: read
+  reason: Interpret the fixed equivalence relation.
+- atom: cat.quotients.maps
+  capability: read
+  reason: Keep the target in each pair.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read t ∘ φ with φ first.

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which stamp goes on the ticket? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<style>
+  main { overflow-wrap: anywhere }
+  p a, nav a { display: inline }
+  nav { line-height: 2 }
+  .equation { color: var(--green); text-align: center }
+</style>
+<script defer src="reader.js"></script>
+<header><strong>Archē</strong> Sets · Quotients</header>
+<main>
+<div class="meta">Aluffi I · Two descriptions <span>Draft</span></div>
+<h1>Which stamp goes on the ticket?</h1>
+<p class="lead">Three tickets, two trains. Tickets a and b are for North,
+ticket c for South. At the gate the clerk hands you two piles of tickets
+and the two destination stamps. “Use each stamp on exactly one pile.”</p>
+<p>The clerk has already sorted the tickets by destination. Could you follow
+the instruction perfectly and still send a passenger the wrong way?</p>
+
+<nav aria-label="Ways in" class="note">
+<a href="#gate">Try the tickets</a> ·
+<a href="#comparison">Compare the quotients</a> ·
+<a href="#practice">Try exercise I.5.5</a>
+</nav>
+<fieldset>
+<legend>Choose a start</legend>
+<label><input name="start" type="radio" value="learn" checked> Walk through the tickets</label>
+<label><input name="start" type="radio" value="known"> I know classes and functions</label>
+</fieldset>
+<div class="guided">
+<p>Write {a, b} for the set containing a and b. Order and repetitions
+don’t matter in a set. Our two piles are {a, b} and {c}. Draw one dot
+for each pile, and one for each destination. Try joining dots so that
+each pile gets one stamp and each stamp is used once.</p>
+<p>A function sends each input to one output. Specify both sets,
+the source and the target. For a <em>bijection</em> each member of
+the target must receive exactly one input. A function is injective
+if it never sends different inputs to the same output, surjective if
+it reaches every member of its target. A bijection does both.</p>
+</div>
+
+<section aria-labelledby="gate">
+<h2 id="gate">What would you add to the instruction?</h2>
+<p>Tickets a and b say North, and ticket c says South.
+The clerk asks you to use each stamp on exactly one pile.</p>
+<p>Let A = {a, b, c}, Q = {{a, b}, {c}} and I = {North, South}.
+Write π for the function sending a ticket to its pile and r for
+the destination printed on it. A stamp assignment u sends each
+pile to a destination.</p>
+<svg viewBox="0 0 310 158" role="img" aria-label="Go from A via π to Q and via u to I, or from A directly to I by r.">
+  <path d="M56 123 L137 36 m-12 4 l12 -4 -2 12 M173 36 L254 123 m-12 -4 l12 4 -2 -12 M66 138 H244 m-10 -6 l10 6 -10 6"/>
+  <text x="155" y="27">Q</text><text x="42" y="144">A</text><text x="268" y="144">I</text>
+  <text x="78" y="72">π</text><text x="232" y="72">u</text><text x="155" y="127">r</text>
+</svg>
+<p>Compare two journeys from A to I. You can read the ticket directly,
+or go via its pile and read the stamp. We write the second journey
+as u ∘ π, applying π first.</p>
+<p><strong>Your task.</strong> Try a bijection w that sends the larger
+pile to South. Does the triangle commute, meaning that the two journeys
+agree on every ticket? Show your test on a ticket, repair the assignment
+and explain why there can be only one repair.</p>
+<label for="ticket">Your ticket test</label>
+<textarea id="ticket" rows="3" autocomplete="off"></textarea>
+<p class="note">Keep, revise or erase your own attempts here. Notes
+stay in this tab until reload. No upload or grading.</p>
+<details><summary>Ticket hint 1 · What did the clerk count?</summary><div>
+<p>Cross off each stamp as you use it. Which part of the task have
+you checked so far?</p>
+</div></details>
+<details><summary>Ticket hint 2 · Two journeys</summary><div>
+<p>Trace a. Then ask which piles you have yet to test. Try c.</p>
+</div></details>
+<details class="solution"><summary>Check the tickets</summary><div>
+<p><strong>Count.</strong> Group by destination. Tickets a and b
+each give the pile {a, b}, while c gives {c}. Those are all the
+piles because those are all the tickets. Give the larger pile South and the smaller
+one North. Each stamp has exactly one pile, so w is a bijection.</p>
+<p><strong>Trace.</strong> The detour gives w(π(a)) = South.
+The ticket gives r(a) = North. There goes our passenger.</p>
+<p><strong>Repair.</strong> Require u ∘ π = r. Ticket a forces
+u({a, b}) = North and c forces u({c}) = South. Ticket b agrees
+with a, so the prescription works. Each stamp still occurs once.
+Those two forced values cover every pile, even if we drop the clerk’s
+instruction. Compatibility alone pins down u.</p>
+</div></details>
+<a href="#ticket">Retry the ticket test</a>
+</section>
+
+<section id="comparison" aria-labelledby="job">
+<h2 id="job">What if you can’t open the piles?</h2>
+<p>Imagine a clerk sorts train tickets by destination. You’ll get
+no list of passengers. Instead, you can ask for any instruction that
+treats passengers with the same destination alike. Would that tell
+you enough to compare the two ways of sorting?</p>
+<p>Start afresh with any function f from a set A to a set B. Write
+a ∼ b when f(a) = f(b). This is an equivalence relation because
+equality of values is reflexive, symmetric and transitive. That means
+a ∼ a, a ∼ b implies b ∼ a, and a ∼ b together with b ∼ c implies
+a ∼ c.
+We have two candidates for the quotient.</p>
+<p><strong>Classes.</strong> Send a to [a] = {b ∈ A | b ∼ a}.
+The set of these subsets is Q = A/∼. Write π for this function from
+A to Q.</p>
+<p><strong>Values.</strong> Keep just the outputs actually reached,
+I = im f = {f(a) | a ∈ A}. Write r for the function from A to I
+with r(a) = f(a). The inclusion ι sends each member of I to
+itself in B. Keeping the target explicit matters here.</p>
+<details><summary>Why does [a] = [b] say exactly a ∼ b?</summary><div>
+<p>This works for any equivalence relation. If the classes coincide,
+a belongs to [a] by reflexivity and hence to [b]. So a ∼ b. Conversely
+if a ∼ b, any x ∼ a satisfies x ∼ b by transitivity. For the other
+inclusion use b ∼ a by symmetry. A set is determined by its members.</p>
+<p>Both π and r reach every element of their respective targets by
+definition. Both agree on related inputs, π by this test and r by
+equality of outputs.</p>
+</div></details>
+<details><summary>Conventions from the start of chapter I</summary><div>
+<p>We work informally with sets in a universe large enough for these
+constructions. A set is determined by its members. Listing an element
+twice changes nothing. Order matters in an ordered pair, and a
+function records its source and target along with the graph of
+input-output pairs. Two functions with the same source and target
+agree exactly when all their values do.</p>
+<p>The symbol := introduces a definition. An inclusion ⊆ allows
+equality, as does ⊂ in this book. The natural numbers begin at zero.
+Aluffi sometimes uses “terminal” for either end of a category. Here
+“initial” means a unique arrow out to each object and “final” means
+a unique arrow in from each object.</p>
+</div></details>
+<p>For a function u from Q to I, read u ∘ π by applying π first,
+then u. The triangle commutes when the detour through Q agrees
+with the direct route to I, so u(π(a)) = r(a) for every a in A.</p>
+<p><strong>The whole challenge.</strong> Find a bijection u from Q to I
+satisfying u ∘ π = r. Could even a second <em>function</em> fit that
+triangle? Recover f by continuing to B. Try the direct argument on
+elements, or first prove these two promises and then use only what
+they tell you.</p>
+<p>For every set Z and every function φ from A to Z that takes equal
+values on related inputs, each of the following equations has exactly
+one solution of the indicated type.</p>
+<p class="equation">h ∘ π = φ &nbsp; with h from Q to Z<br>
+k ∘ r = φ &nbsp; with k from I to Z</p>
+<p class="note">Aluffi gives the element argument in I §2.8 and returns
+via a universal property in §5.3. You can try either first. Here ∀ means
+“for every”, ∃ means “there exists” and ∃! means “there exists exactly
+one”. The order is ∀ Z, ∀ eligible φ, then ∃! h and ∃! k. We allow
+empty sets throughout.</p>
+<label for="proofs">Your approach to the two proofs</label>
+<textarea id="proofs" rows="5" autocomplete="off"></textarea>
+
+<details><summary>Arrow hint 1 · What is a legal request?</summary><div>
+<p>Can you use one of the proposed quotients as Z? Which map from
+A to that Z do you have already? Check that it is eligible.</p>
+</div></details>
+<details><summary>Arrow hint 2 · Ask twice more</summary><div>
+<p>Use each promise to go home to its own target. You can always
+do nothing there. Can any longer trip fit the same request?</p>
+</div></details>
+<details class="solution"><summary>Compare by arrows · Aluffi I §5.3</summary><div>
+<h3>Turn the job into a category</h3>
+<p>The idea is to put the triangle into the meaning of an arrow.
+Fix A and the equivalence relation. Our objects are all pairs
+(φ, Z) as in the challenge. An arrow from (φ, Z) to (ψ, W)
+is a function t from Z to W with t ∘ φ = ψ. We say ψ
+<em>factors through</em> φ.</p>
+<p>The identity on Z works from (φ, Z) to itself. If s follows t
+and s ∘ ψ = χ then (s ∘ t) ∘ φ = s ∘ ψ = χ, so we can compose
+arrows. The identity laws and associativity hold as for functions.
+That makes a category. The pairs (π, Q) and (r, I) qualify by
+the class test above and the definition of ∼.</p>
+<p>An object is <strong>initial</strong> when it has exactly one
+arrow out to every object, itself included. That is precisely what
+each promise asks of the corresponding pair.</p>
+
+<h3>Keep the promises</h3>
+<p><strong>Classes.</strong> Take any eligible φ. Commuting forces
+h([a]) = φ(a). This determines h on every class, so there’s at
+most one answer. Is there one? If [a] = [b], the class test gives
+a ∼ b, and eligibility gives φ(a) = φ(b). So the formula gives just
+one value per class and defines the required function. This part
+works for every equivalence relation.</p>
+<p><strong>Values.</strong> Now use that ∼ records equality under f.
+Any k must have k(f(a)) = φ(a). Every member of I is hit, proving
+uniqueness. And if f(a) = f(b), then a ∼ b, so again the two answers
+agree. This proves existence too. We have supplied the argument
+Aluffi invites for the image.</p>
+
+<h3>Close the two loops</h3>
+<p>Here’s the part of Proposition 5.4 that works in any category.
+An initial object admits just one arrow to itself and the identity
+is one. For two initial objects take the unique arrow u from the first
+to the second and the unique v back. Each round trip must be the
+corresponding identity. Thus u is an isomorphism, meaning it has a
+two-sided inverse. Its uniqueness already follows from initiality
+of the first object.</p>
+<p>In our category the arrows give u ∘ π = r and v ∘ r = π.
+For example (v ∘ u) ∘ π = v ∘ r = π. So v ∘ u is the identity
+on Q. Likewise (u ∘ v) ∘ r = u ∘ π = r forces u ∘ v to be
+the identity on I. By the inverse criterion for functions (I,
+Corollary 2.2), u is a bijection. The first promise already made
+it the only compatible function.</p>
+<p>The objects included the sorting maps all along. That’s why
+the proof can tell us which way to stamp.</p>
+<p><strong>Try three tickets.</strong> Tickets a and b say North,
+and ticket c says South. Take f to read the printed destination.
+The classes are the piles {a, b} and {c}. Both available stamps,
+North and South, occur as destinations, on a and c respectively.
+The image argument therefore works on the entire stamp set.</p>
+<p>The map to the piles and the map to the stamps each give an
+initial object. The unique arrow from the first to the second
+must stamp each pile according to a ticket in it.</p>
+</div></details>
+<details><summary>Element hint 1 · Try writing one value</summary><div>
+<p>What answer do you owe on [a]? If I name the same class using
+a different ticket, will you give me the same answer?</p>
+</div></details>
+<details><summary>Element hint 2 · Read the implication backwards</summary><div>
+<p>Suppose two classes were sent to one value. Can you get from
+the equality of values to the equality of classes? For the other
+test remember which outputs belong to I.</p>
+</div></details>
+<details class="solution"><summary>Compare by elements · Aluffi I §2.8</summary><div>
+<p>The idea is to read equality of classes in <em>both</em> directions.
+Set u([a]) = f(a), viewed in I.</p>
+<p><strong>Does it define a function?</strong> Every class has a name
+[a]. If [a] = [b], then a ∼ b, and hence f(a) = f(b). We have assigned
+one value per class. This gives u ∘ π = r, and the same equation
+forces these values for any proposed answer.</p>
+<p><strong>Injectivity.</strong> Suppose u([a]) = u([b]). Then
+f(a) = f(b), so a ∼ b. The class test gives [a] = [b].</p>
+<p><strong>Surjectivity.</strong> Given y in I, some a satisfies
+f(a) = y. Its class maps to y. Hence u is a bijection.</p>
+</div></details>
+<details><summary>Where do the two answers meet?</summary><div>
+<p>Both obey the triangle. On every class the triangle forces the
+value f(a) at [a], so the two functions agree. Since ι includes
+the image back into B, for every a we have ι(r(a)) = f(a). Hence</p>
+<p class="equation">ι ∘ u ∘ π = ι ∘ r = f.</p>
+<p>The first map π is onto by construction. The last map ι is
+injective because its input is already the very value it returns.
+In the middle, one proof tests a proposed formula, the other gets
+the inverse before finding a formula for it. The second method
+still works if all we know about two objects is that both are initial.</p>
+</div></details>
+<p class="note">Know products? Try the
+<a href="pair-codes.html#translation" target="_blank" rel="noopener">product equations</a>
+in a new tab. A translation there must respect two projections out of a
+product. Here it must respect one map in. Close the other tab to return.</p>
+<a href="#proofs">Return to my comparison</a>
+</section>
+
+<section id="practice" aria-labelledby="final">
+<h2 id="final">Which objects are final objects?</h2>
+<p><strong>Aluffi I, exercise 5.5.</strong> Determine all the final
+objects of the category in §5.3.</p>
+<p>Fix an equivalence relation ∼ on any set A. An object (φ, Z)
+consists of a function from A to Z that takes equal values on related
+inputs, with its target Z. A final object (ψ, W) must receive exactly
+one arrow from every (φ, Z). In other words, there must be exactly
+one function t from Z to W with t ∘ φ = ψ. Remember to check what
+happens when A is empty.</p>
+<label for="last">Your classification of final objects</label>
+<textarea id="last" rows="4" autocomplete="off"></textarea>
+<details><summary>Exercise hint 1 · Give the receiver less to do</summary><div>
+<p>What if the receiver throws away all distinctions? Can you even
+make an arrow into it in two different ways?</p>
+</div></details>
+<details><summary>Exercise hint 2 · Test your list</summary><div>
+<p>The map from A to a singleton is eligible. If (ψ, W) is final,
+draw arrows both ways between this object and (ψ, W). Which round
+trip must leave every member of W fixed?</p>
+</div></details>
+<details class="solution"><summary>Solve I.5.5</summary><div>
+<p>The idea is to test every proposed receiver against a receiver
+that forgets everything.</p>
+<p><strong>One point works.</strong> Take a singleton {∗}. There’s
+only one function from A to it. This function agrees on related inputs.
+From any (φ, Z) the unique function from Z to {∗} works. Both journeys
+from A end at ∗. So every such pair is final.</p>
+<p><strong>Can W have extra points?</strong> If (ψ, W) is final then
+there’s an arrow from the singleton object to it. This picks a point
+w in W, and the triangle says ψ sends every input to w. Travel from W
+to the singleton and then back. The composite sends everything to w,
+and it is an arrow of our category. By finality it must equal the
+identity on W. Hence every point of W is w.</p>
+<p>Even if A is empty the return arrow still had to take ∗ somewhere.
+That rules out an empty W. The final objects are exactly the pairs
+whose target is a singleton.</p>
+</div></details>
+<a href="#last">Retry I.5.5</a>
+<p><a href="#gate">Try the ticket problem at the gate</a>.
+Can you recover a destination from a pile of tickets? Decide which
+object needs to send the arrow and which one receives it.</p>
+</section>
+
+<details class="evidence"><summary>Sources and evidence · contains solutions</summary><div>
+<p>Paolo Aluffi, <em>Algebra, Chapter 0</em>, corrected reprint,
+chapter I. Physical PDF pages count from the cover. The tickets and
+two-route challenge are original. The proof of the image law fills
+in a step on PDF 58.</p>
+<ul>
+<li>PDF 24–26 and 30–32 · <a href="../sources/A.p021-024.sets.json" download>Sets</a>,
+<a href="../sources/A.p025-028.symbols.json" download>symbols</a> and
+<a href="../sources/A.p029-032.classes.json" download>classes and maps</a>.
+<a href="../atoms/cat-quotients/cat.quotients.class-test.proof.yaml" download>Class test</a>
+uses <code>classTest</code>.</li>
+<li>PDF 33–34 · <a href="../sources/A.p033-036.bijection.json" download>Triangles and bijections</a>.
+See I §§2.3–4, including the injectivity test in footnote 9.</li>
+<li>PDF 38–39 · <a href="../sources/A.p037-040.decomposition.json" download>Theorem 2.7</a>.
+Compare <a href="../atoms/cat-quotients/cat.quotients.comparison.proof-elements.yaml" download>Elements</a>
+(<code>byElements</code>) with
+<a href="../atoms/cat-quotients/cat.quotients.comparison.proof-arrows.yaml" download>Arrows</a>
+(<code>byArrows</code>).
+<a href="../atoms/cat-quotients/x.cat.quotients.compare.solution.yaml" download>Combined solution</a>
+uses <code>twoRoutes</code> with <code>agree</code> for their common output.</li>
+<li>PDF 54–58 · <a href="../sources/A.p053-056.initial.json" download>Proposition 5.4</a>
+(initial part, <code>initialIso</code>) and
+<a href="../sources/A.p057-060.claim.json" download>Claim 5.5</a>.
+<a href="../atoms/cat-quotients/cat.quotients.class-law.proof.yaml" download>Class law</a>
+uses <code>pilesInitial</code>.
+<a href="../atoms/cat-quotients/cat.quotients.image-law.proof.yaml" download>Image law</a>
+uses <code>valuesInitial</code>.</li>
+<li>PDF 61 · I.5.5
+<a href="../sources/A.xI.5.5.json" download>Exercise map</a> and
+<a href="../atoms/cat-quotients/x.cat.quotients.final.solution.yaml" download>Exercise solution</a>
+(<code>finalObjects</code>).</li>
+<li>Ticket check · <a href="../atoms/cat-quotients/cat.quotients.any.witness.yaml" download>Failed triangle</a>
+and <a href="../atoms/cat-quotients/x.cat.quotients.tickets.solution.yaml" download>Repair</a>.
+Check <code>ticketWitness</code> for both promises and the failed triangle,
+then <code>ticketSolution</code> for the repair.</li>
+<li><a href="../evidence/set-quotients.md" download>Proof guide</a>
+· <a href="../../lean/Arche/Lessons/Category/SetQuotients.lean" download>Lean source</a>
+· <a href="../../tests/set_quotients.lean" download>Import checks</a></li>
+</ul>
+<p>Drafts awaiting independent review and owner acceptance.</p>
+<a href="#ticket">Resume tickets</a> · <a href="#proofs">Resume proofs</a> ·
+<a href="#last">Resume I.5.5</a>
+</div></details>
+</main>
+</html>

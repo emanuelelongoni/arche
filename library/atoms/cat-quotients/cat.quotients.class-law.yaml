@@ -1,0 +1,29 @@
+id: cat.quotients.class-law
+kind: statement
+cluster: cat-quotients
+status: draft
+body: For any equivalence relation on A the pair (π, Q) is initial. For every eligible φ from A to Z
+  there is exactly one h from Q to Z with h ∘ π = φ.
+source:
+  path: library/sources/A.p057-060.claim.json
+  part: class-law
+references:
+- A.p057-060.claim
+requires:
+- atom: cat.quotients.candidate
+  capability: read
+  reason: Only functions taking equal values on related inputs are eligible.
+- atom: cat.quotients.ends
+  capability: read
+  reason: The factor must exist uniquely for every eligible target.
+- atom: cat.quotients.classes
+  capability: read
+  reason: Q is the set of classes.
+relations:
+- relation: illuminates
+  target: grp.order.well-defined-map
+  reason: The existence and uniqueness direction is rephrased as initiality. There are no claims here
+    about injectivity or the resulting image.
+- relation: illuminates
+  target: grp.homs.quotient-universal-property
+  reason: Compare constancy on cosets. Group factorisation has additional homomorphism and kernel obligations.

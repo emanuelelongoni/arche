@@ -1,0 +1,45 @@
+id: x.cat.quotients.final.solution
+kind: solution
+cluster: cat-quotients
+status: draft
+body: Test against one point. Every map to a singleton is forced, so the pair with singleton target receives
+  a unique compatible map from each pair. Conversely a final pair (ψ, W) must receive an arrow from the
+  singleton pair, picking a point w and forcing ψ to have value w everywhere. Travel from W to the singleton
+  and back. The constant composite is an arrow and finality makes it the identity. Thus every point of
+  W is w. This still forces a point when A is empty.
+source:
+  path: library/sources/A.xI.5.5.json
+  part: x.final.solution
+references:
+- arche.quotients.final
+requires:
+- atom: cat.quotients.category
+  capability: apply
+  reason: The unique map into a singleton satisfies the triangle, and the round trip is an arrow.
+- atom: cat.quotients.ends
+  capability: apply
+  reason: Existence yields w and uniqueness identifies the composite with the identity.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: A singleton target forces the function and equality is pointwise.
+solves: x.cat.quotients.final
+steps:
+- id: receive
+  output: A singleton target gives a final pair.
+- id: pick
+  output: Any final pair receives an arrow from the singleton pair.
+- id: return
+  output: The round trip is constant and must be the identity.
+  after:
+  - pick
+  - receive
+- id: classify
+  output: Exactly pairs with singleton target are final.
+  after:
+  - return
+  - receive
+lean:
+  declaration: Arche.SetQuotients.finalObjects
+  path: lean/Arche/Lessons/Category/SetQuotients.lean
+  scope: onePoint proves sufficiency. returnPoint constructs w and proves equality with every member
+    of W for arbitrary A.

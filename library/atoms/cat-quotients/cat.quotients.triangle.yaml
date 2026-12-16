@@ -1,0 +1,17 @@
+id: cat.quotients.triangle
+kind: definition
+cluster: cat-quotients
+status: draft
+body: |-
+  Given p from A to Q and u from Q to I, the composite u ∘ p takes a to u(p(a)).
+  If r goes directly from A to I, the triangle commutes when u(p(a)) = r(a)
+  for every input a.
+source:
+  path: library/sources/A.p033-036.bijection.json
+  part: triangle
+references:
+- A.p033-036.triangle
+requires:
+- atom: cat.quotients.maps
+  capability: read
+  reason: Read the target of p as the source of u and compare the outputs in I.

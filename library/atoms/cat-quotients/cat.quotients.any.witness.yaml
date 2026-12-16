@@ -1,0 +1,34 @@
+id: cat.quotients.any.witness
+kind: witness
+cluster: cat-quotients
+status: draft
+body: Use the two initial ticket pairs. Give {a, b} South and {c} North. Each stamp has a unique pile.
+  But w(π(a)) is South while the ticket says North, so w ∘ π differs from r.
+source:
+  path: library/sources/A.p037-040.decomposition.json
+  part: any.witness
+references:
+- arche.quotients.check
+requires:
+- atom: cat.quotients.both
+  capability: apply
+  reason: Ensure both sorting maps have the universal property.
+- atom: cat.quotients.data
+  capability: apply
+  reason: The two piles exhaust the classes and determine the failed test.
+- atom: cat.quotients.bijection
+  capability: apply
+  reason: Check both injectivity and surjectivity.
+refutes: cat.quotients.any
+object: cat.quotients.tickets
+steps:
+- id: count
+  output: Each stop gets exactly one pile.
+- id: trace
+  output: The routes for a disagree.
+  after:
+  - count
+lean:
+  declaration: Arche.SetQuotients.ticketWitness
+  path: lean/Arche/Lessons/Category/SetQuotients.lean
+  scope: Both initiality premises and the specific bijection with unequal composites at a in failedTriangle.

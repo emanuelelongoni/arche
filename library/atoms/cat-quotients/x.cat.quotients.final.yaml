@@ -1,0 +1,18 @@
+id: x.cat.quotients.final
+kind: problem
+cluster: cat-quotients
+status: draft
+body: For any equivalence relation on a set A, determine all the final objects in the category of maps
+  from A constant on related inputs.
+source:
+  path: library/sources/A.xI.5.5.json
+  part: x.final
+references:
+- A.xI.5.5
+requires:
+- atom: cat.quotients.candidate
+  capability: read
+  reason: Specify the maps and the triangle.
+- atom: cat.quotients.ends
+  capability: read
+  reason: Take the direction into the proposed final object.

@@ -1,0 +1,18 @@
+id: cat.quotients.initial-iso
+kind: statement
+cluster: cat-quotients
+status: draft
+body: In any category, for any two initial objects P and Q there is exactly one isomorphism from P to
+  Q.
+source:
+  path: library/sources/A.p053-056.initial.json
+  part: initial-iso
+references:
+- A.p053-056.iso
+requires:
+- atom: cat.quotients.ends
+  capability: read
+  reason: Use initial in the outgoing direction.
+- atom: cat.products.arrows
+  capability: read
+  reason: An isomorphism has a two-sided inverse.

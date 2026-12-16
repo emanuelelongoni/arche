@@ -1,0 +1,24 @@
+id: cat.quotients.classes
+kind: definition
+cluster: cat-quotients
+status: draft
+body: Fix an equivalence relation ∼ on A. The class [a] consists of b in A with b ∼ a. The quotient Q
+  is the set of all such subsets [a]. Write π for the projection a ↦ [a].
+source:
+  path: library/sources/A.p029-032.classes.json
+  part: classes
+references:
+- A.p029-032.equivalence
+- A.p029-032.classes
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Use reflexivity, symmetry and transitivity with the variable on the left.
+- atom: cat.quotients.sets
+  capability: read
+  reason: The members of Q are themselves sets.
+relations:
+- relation: same-idea-as
+  target: grp.order.quotient-set
+  reason: Retain the literal subsets and the order b ∼ a for Aluffi. The group record also discusses
+    cosets.

@@ -1,0 +1,21 @@
+id: cat.quotients.any
+kind: refuted-claim
+cluster: cat-quotients
+status: draft
+body: For every two initial pairs in the category of maps constant on a fixed equivalence relation, every
+  bijection between their targets makes the triangle commute.
+source:
+  path: library/sources/A.p037-040.decomposition.json
+  part: any
+references:
+- arche.quotients.tickets
+requires:
+- atom: cat.quotients.candidate
+  capability: read
+  reason: Fix the commuting triangle.
+- atom: cat.quotients.ends
+  capability: read
+  reason: The two pairs must be initial.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: Test a bijection of underlying sets.

@@ -1,0 +1,43 @@
+id: cat.quotients.initial-iso.proof
+kind: proof
+cluster: cat-quotients
+status: draft
+body: The idea is to test round trips against doing nothing. Initiality leaves only the identity as a
+  self-map. Take the unique arrow u from P to Q and the unique v back. Then v ∘ u is the identity on
+  P and u ∘ v the identity on Q. Thus u is invertible, and it was already unique among arrows from P
+  to Q.
+source:
+  path: library/sources/A.p053-056.initial.json
+  part: initial-iso.proof
+references:
+- A.p053-056.round-trips
+requires:
+- atom: cat.quotients.ends
+  capability: apply
+  reason: Apply initiality at the object itself, at the other object and in reverse.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compose arrows in the stated order and use the identity laws.
+proves: cat.quotients.initial-iso
+steps:
+- id: self
+  output: A self-arrow must be the identity.
+- id: out
+  output: Use initiality of P to take u.
+- id: back
+  output: Use initiality of Q to take v.
+- id: loops
+  output: Identify both composites and retain uniqueness of u.
+  after:
+  - self
+  - out
+  - back
+relations:
+- relation: same-idea-as
+  target: cat.products.comparison.proof-equations
+  reason: Both identify self-maps with identities. The product test uses two outgoing projections.
+lean:
+  declaration: Arche.SetQuotients.initialIso
+  path: lean/Arche/Lessons/Category/SetQuotients.lean
+  scope: Proposition 5.4, initial case. Arbitrary object and arrow universes. The two composites use
+    selfMap.

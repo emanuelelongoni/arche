@@ -1,0 +1,48 @@
+id: cat.internal.moving.solution
+kind: solution
+cluster: cat-internal
+status: draft
+body: |-
+  First forget the topology. Equality of continuous maps gives equality of the
+  underlying functions, with the usual products and one-point space. The Set
+  equations give the ordinary laws. The arrows m and i have to be continuous.
+  The domain of m is the entire product, so this is joint continuity.
+
+  Conversely, suppose the ordinary laws hold with m and i continuous. Every map
+  into the one-point space is forced to be constant. The chosen e has a single
+  input and is also constant. Hence both are continuous.
+
+  For the product topology the projections are continuous. Pair continuous maps
+  using the coordinate criterion. Their values determine the pairing uniquely,
+  exactly as in Set. In particular both changes of brackets are available, as
+  are all the paths. The Set equations hold by the ordinary laws. Equality as
+  functions gives equality of continuous maps, so the five equations also hold
+  in Top.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: moving.solution
+references:
+- arche.internal.moving.answer
+requires:
+- atom: cat.internal.top.proof
+  capability: apply
+  reason: Apply the two directions with the given ordinary group, keeping all three functions
+    fixed.
+solves: cat.internal.moving
+steps:
+- id: forget
+  output: The maps obey the Set laws and m and i are continuous as Top arrows.
+- id: constants
+  output: The two maps involving a singleton are automatically continuous.
+- id: pairings
+  output: Pairings, projections and composites give continuous maps.
+- id: recover
+  output: The ordinary laws give equality of functions and hence of the continuous maps.
+  after:
+  - constants
+  - pairings
+lean:
+  declaration: Arche.InternalGroups.inTop
+  path: lean/Arche/Lessons/Category/InternalGroups.lean
+  scope: Both implications for fixed functions on an arbitrary space. No separation assumption.
+    Uses TopCat with product topology, continuous pairings and one-point terminal object.

@@ -1,0 +1,42 @@
+id: cat.internal.group
+kind: definition
+cluster: cat-internal
+status: draft
+body: |-
+  Choose binary products and a terminal object 1 in a category. An internal
+  group (group object) consists of G with m ∶ G × G → G, e ∶ 1 → G and i ∶ G → G
+  satisfying five equations.
+
+  Write c = e ∘ ! where ! ∶ G → 1 is unique. From L = (G × G) × G let A = ⟨m ∘
+  p, q⟩. From R = G × (G × G) let B = ⟨p, m ∘ q⟩. Here p and q denote the local
+  projections. Use the canonical regrouping α ∶ L → R.
+
+  Associativity requires m ∘ A = m ∘ B ∘ α.
+
+  The unit laws require m ∘ ⟨id, c⟩ = id and m ∘ ⟨c, id⟩ = id.
+
+  The inverse laws require m ∘ ⟨id, i⟩ = c and m ∘ ⟨i, id⟩ = c.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: group
+references:
+- S.p143-146.data
+- S.p143-146.assoc
+- S.p143-146.unit
+- S.p143-146.inverse
+- S.p143-146.group
+- arche.internal.paths.answer
+requires:
+- atom: cat.internal.regroup
+  capability: read
+  reason: Use α to give the two multiplication paths a common source.
+- atom: cat.products.empty
+  capability: read
+  reason: Construct the unique arrow into 1.
+- atom: cat.products.binary
+  capability: read
+  reason: Build each input to m from a pair of instructions.
+lean:
+  declaration: Arche.InternalGroups.Products.Internal
+  path: lean/Arche/Lessons/Category/InternalGroups.lean
+  scope: Five typed composite equalities for fixed arrows and chosen products.

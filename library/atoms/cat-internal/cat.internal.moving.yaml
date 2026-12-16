@@ -1,0 +1,29 @@
+id: cat.internal.moving
+kind: problem
+cluster: cat-internal
+status: draft
+body: |-
+  Give an ordinary group G a topology. Keeping its multiplication, unit and
+  inversion, exactly what continuity tests are necessary and sufficient for an
+  internal group in Top? Use product topologies. Check both singleton maps and
+  the change of brackets. You may use continuity of constants, projections,
+  composites and pairings.
+source:
+  path: library/sources/S.p143-146.internal.json
+  part: moving
+references:
+- arche.internal.moving
+requires:
+- atom: cat.internal.group
+  capability: read
+  reason: Identify the paths that need to exist in Top.
+- atom: grp.foundations.group
+  capability: read
+  reason: Keep the operations of formulation (b).
+- atom: top.limits.continuity
+  capability: read
+  reason: Interpret an arrow in Top as a continuous map.
+task:
+  hints:
+  - Does m go into a product or come out of one?
+  - How many different values can a function with a one-point source or target take?

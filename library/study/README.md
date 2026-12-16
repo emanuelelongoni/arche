@@ -15,6 +15,12 @@ of keys. Start instead at [the rectangle](polarity.html#comparison) or the
 or without scripts. Leave the tab open to keep your notes. The
 [proof guide](../evidence/polarity.md) includes answers.
 
+[Can a switch remember two clicks?](carry.html) compares a four-position
+dial with two lamps. Try [ten positions](carry.html#ten) independently,
+or start at [the change of section](carry.html#change). Keep the tab open
+for your notes and close any proof tab to return here. Both tasks work
+offline without scripts. The [proof guide](../evidence/carry.md) includes answers.
+
 [Can you change the lifts?](sections.html) asks you to reach the same
 room two ways. Try [the table](sections.html#lifts), [the general proof](sections.html#argument)
 or [a change on the right](sections.html#right). Native hints and answers

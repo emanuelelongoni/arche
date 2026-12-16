@@ -1,0 +1,42 @@
+id: grp.carry.inverse
+kind: explanation
+cluster: carry
+status: draft
+body: For a change t(x) = i(c(x))s(x) of normalised sections with abelian kernel, invert t(xy) in reverse
+  order. Slide i(c(y)) to the left of s(x), changing its label to x · c(y). Collect the remaining three
+  lifts as i(fₛ(x,y)), then reorder inside the kernel and use injectivity. This gives fₜ(x,y) = fₛ(x,y)
+  + c(x) + x · c(y) − c(xy).
+source:
+  path: library/study/carry-change.html
+  first: 12
+  last: 19
+references:
+- grp.extensions.factor-set.proof-associativity-is-the-cocycle-identity
+- grp.sections.change.proof
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read exactness as injectivity, equality of image and kernel, and surjectivity.
+- atom: grp.extensions.section
+  capability: read
+  reason: Interpret πs = id and normalisation at the identity.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Read commutation as permission to interchange two summands.
+- atom: grp.sections.action
+  capability: apply
+  reason: Slide i(c(y)) past s(x) using the action by conjugation.
+- atom: grp.sections.cocycle
+  capability: apply
+  reason: Identify the product of the three lifts as i of the old entry.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Place the inverse correction from xy at the far right.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Replace the inverse of i(c(xy)) by i of the negative and collect kernel terms.
+lean:
+  declaration: Arche.Sections.expand
+  path: lean/Arche/Lessons/Sections.lean
+  scope: The identical expansion in the M079 proof with a given correction. The calculation itself does
+    not need normalisation.

@@ -1,0 +1,19 @@
+id: grp.carry.machines
+kind: object
+cluster: carry
+status: draft
+body: Take the additive dial C₄ with i(a) = 2a and π(g) = g mod 2. Compare the Klein group C₂ × C₂ with
+  i(a) = (a,0) and π(a,x) = x. Both diagrams have C₂ at either end.
+source:
+  path: library/study/carry.html
+  first: 24
+  last: 28
+references:
+- grp.extensions.false-kernel-and-quotient-determine-group.witness
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add both lamp coordinates independently and read the injection and projection.

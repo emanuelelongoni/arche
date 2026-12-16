@@ -1,0 +1,31 @@
+id: grp.carry.wheel
+kind: object
+cluster: carry
+status: draft
+body: Take C₁₀ with inclusion i(a) = 2a of C₅ and parity π onto C₂. Use the resulting central extension
+  and the section s(0) = 0, s(1) = 3.
+source:
+  path: library/study/carry.html
+  first: 77
+  last: 79
+references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read exactness as injectivity, equality of image and kernel, and surjectivity.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: Test whether every image of the inclusion commutes with every element of the middle group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read a homomorphism as preserving sums and the kernel as the preimage of zero.
+- atom: grp.extensions.section
+  capability: read
+  reason: Interpret πs = id and normalisation at the identity.
+lean:
+  declaration: Arche.Carry.wheel
+  path: lean/Arche/Lessons/Carry.lean
+  scope: GroupExtension for the exact maps. repair supplies centrality and the normalised initial section.

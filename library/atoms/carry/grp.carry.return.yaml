@@ -1,0 +1,48 @@
+id: grp.carry.return
+kind: example
+cluster: carry
+status: draft
+body: Keep the lift of zero fixed and change the other lift by i(b). On the four-position dial and the
+  pair every such change preserves the corner because every b in C₂ doubles to 0. On C₁₀, changing 3
+  by i(1) gives 5. The old label 3 gains 2 in C₅, giving 0.
+source:
+  path: library/study/carry.html
+  first: 106
+  last: 107
+references: []
+requires:
+- atom: grp.carry.machines
+  capability: read
+  reason: Fix the two laws, inclusion maps and projections onto the visible change.
+- atom: grp.carry.wheel
+  capability: read
+  reason: Use parity on C₁₀ and measure one hidden unit as two clicks.
+- atom: grp.extensions.section
+  capability: read
+  reason: Interpret πs = id and normalisation at the identity.
+- atom: grp.carry.entry
+  capability: read
+  reason: Measure the difference by its unique kernel label on the left.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: Test whether every image of the inclusion commutes with every element of the middle group.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add both lamp coordinates independently and read the injection and projection.
+- atom: grp.carry.chains
+  capability: apply
+  reason: Use only the centrality of the two four-state machines.
+- atom: grp.carry.change
+  capability: apply
+  reason: Substitute the two kernel laws at the corner.
+- atom: x.grp.carry.ten.solution
+  capability: apply
+  reason: Start with the exact normalised lift and its label 3 in C₅.
+lean:
+  declaration: Arche.Carry.returnToDials
+  path: lean/Arche/Lessons/Carry.lean
+  scope: Specialise adjust to every section and change on the two small machines and to the named repair
+    on C₁₀.

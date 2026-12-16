@@ -1,0 +1,53 @@
+id: grp.carry.tables.proof
+kind: proof
+cluster: carry
+status: draft
+body: The only free value is the lift of 1. Parity gives 1 or 3, projection gives (0,1) or (1,1). A
+  zero input contributes no correction. At 11 the lift of the sum is zero. On the dial 1 + 1 and 3 +
+  3 are both 2 = i(1). Both pairs double to (0,0) = i(0).
+source:
+  path: library/study/carry.html
+  first: 56
+  last: 67
+references: []
+requires:
+- atom: grp.carry.machines
+  capability: read
+  reason: Fix the two laws, inclusion maps and projections onto the visible change.
+- atom: grp.extensions.section
+  capability: read
+  reason: Interpret πs = id and normalisation at the identity.
+- atom: grp.carry.entry
+  capability: read
+  reason: Measure the difference by its unique kernel label on the left.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add both lamp coordinates independently and read the injection and projection.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read exactness as injectivity, equality of image and kernel, and surjectivity.
+proves: grp.carry.tables
+steps:
+- id: switches
+  output: List every possible lift.
+- id: corner
+  output: Eliminate zero inputs and double the other lift.
+  after:
+  - switches
+  technique: tech.choose-a-section-and-measure-its-failure
+- id: tables
+  output: Read all four tables in kernel units.
+  after:
+  - corner
+relations:
+- relation: illuminates
+  target: grp.extensions.false-kernel-and-quotient-determine-group.witness
+  reason: Compute the square of every possible lift in its first pair, without any minimality assertion.
+lean:
+  declaration: Arche.Carry.allTables
+  path: lean/Arche/Lessons/Carry.lean
+  scope: switches exhausts all normalised choices. tables checks every entry via the defining equation.
+    readTable translates to the general factor set.

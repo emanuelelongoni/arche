@@ -1,0 +1,31 @@
+id: grp.carry.change
+kind: statement
+cluster: carry
+status: draft
+body: Take a central extension with abelian kernel A and quotient C₂, and a normalised section s. Given
+  any b in A put c(0) = 0 and c(1) = b. Then t(x) = i(c(x)) + s(x) is a normalised section. Its entry
+  at every x,y is fₛ(x,y) + c(x) + c(y) − c(x+y), in particular fₛ(1,1) + b + b at (1,1).
+source:
+  path: library/study/carry.html
+  first: 98
+  last: 106
+references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read exactness as injectivity, equality of image and kernel, and surjectivity.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: Test whether every image of the inclusion commutes with every element of the middle group.
+- atom: grp.extensions.section
+  capability: read
+  reason: Interpret πs = id and normalisation at the identity.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Read commutation as permission to interchange two summands.
+- atom: grp.carry.entry
+  capability: read
+  reason: Measure the difference by its unique kernel label on the left.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute in the cyclic coordinates, keeping each modulus fixed.

@@ -577,6 +577,15 @@ dial and return to your original explanation. Notes last until reload.
 Without scripts, native disclosures work but Find can open answers.
 The [proof guide](../evidence/functions.md) includes spoilers.
 
+## One mark that lasts · M069
+
+Start with [Bradley, Bryson and Terilla, Exercise 3.10](baire.html#book)
+on the Baire category theorem. Try [a rational mark](baire.html#rational)
+or [a strip on the real line](baire.html#strip) directly. Keep the lesson
+open to retain your writing through a detour to sets. It works offline
+with or without scripts. The [proof guide](../evidence/baire.md)
+contains solutions and the exact source location.
+
 ## Keep an attempt open while checking a proof
 
 Keep the lesson tab open. An evidence link can download a file or open
@@ -657,6 +666,7 @@ lake env lean ../tests/countable_base.lean
 lake env lean ../tests/filter_net.lean
 lake env lean ../tests/separation.lean
 lake env lean ../tests/tube.lean
+lake env lean ../tests/baire.lean
 lake env lean ../tests/witt.lean
 lake env lean ../tests/witt_conventions.lean
 ```

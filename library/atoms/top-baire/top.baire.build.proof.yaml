@@ -1,0 +1,45 @@
+id: top.baire.build.proof
+kind: proof
+cluster: top-baire
+status: draft
+body: Keep the preceding open ball available. Apply the fitting rule with U = W at n = 0 and use
+  the ball just produced for U at the next stage. Each ball contains its centre and is open. Classical
+  choice fixes a legal response for each possible input, so recursion gives the entire sequence.
+source:
+  path: library/sources/B.x3.10.json
+  part: build.proof
+references:
+- arche.baire.method
+requires:
+- atom: top.baire.plan
+  capability: apply
+  reason: At start and repeat read off the initial and successor constraints.
+- atom: top.baire.fit.proof
+  capability: apply
+  reason: At rule use the exact trimming rule at every stage.
+- atom: top.base.metric
+  capability: apply
+  reason: At repeat check each previous ball is a nonempty open by positivity.
+- atom: top.base.dense
+  capability: read
+  reason: Read density of each new requirement in the ambient space.
+- atom: top.tube.choice
+  capability: apply
+  reason: At rule choose a response for each index and eligible open, before recursion.
+proves: top.baire.build
+steps:
+- id: rule
+  output: Fix the response at each stage and available nonempty open.
+- id: start
+  output: Begin in W with G₀.
+  after:
+  - rule
+- id: repeat
+  output: Recurse on the previous open ball and the next requirement.
+  after:
+  - start
+lean:
+  path: lean/Arche/Lessons/Baire.lean
+  declaration: Arche.Baire.build
+  scope: Uses fit for the first and all later choices. Classical.choose supplies a response function.
+    No completeness.

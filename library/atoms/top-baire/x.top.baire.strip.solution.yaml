@@ -1,0 +1,36 @@
+id: x.top.baire.strip.solution
+kind: solution
+cluster: top-baire
+status: draft
+body: For each n remove the closed singleton {fₙ}. Any nonempty open contains a point different
+  from fₙ, using a point between fₙ and an upper endpoint if necessary. The complements are dense
+  opens in the complete real line, so their intersection is dense by the nested-ball theorem.
+  Since a < b, the open interval (a,b) contains a point. It therefore meets that intersection.
+  Any point of the meeting avoids every listed entry.
+source:
+  path: library/sources/B.x3.10.json
+  part: strip.solution
+references:
+- arche.baire.place
+requires:
+- atom: top.family.line
+  capability: apply
+  reason: Apply the interval argument on ℝ and use order density for nonemptiness.
+- atom: top.baire.real
+  capability: apply
+  reason: Use the absence of endpoints and completeness of ℝ.
+- atom: top.baire.puncture.proof
+  capability: apply
+  reason: Give the open and dense conditions by the single deletion argument.
+- atom: top.baire.nested
+  capability: apply
+  reason: Apply the theorem to the sequence of complements.
+- atom: top.base.dense
+  capability: apply
+  reason: Test the resulting intersection on (a,b).
+solves: x.top.baire.strip
+lean:
+  path: lean/Arche/Lessons/Baire.lean
+  declaration: Arche.Baire.strip
+  scope: Supplies the point in Ioo a b with simultaneous inequalities to every list entry, without
+    injectivity.

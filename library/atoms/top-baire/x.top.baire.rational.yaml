@@ -1,0 +1,25 @@
+id: x.top.baire.rational
+kind: problem
+cluster: top-baire
+status: draft
+body: Use a list q₀,q₁,… of all rationals and Gₙ = ℚ ∖ {qₙ}. Is each Gₙ open and dense? Compute
+  the intersection. Produce Cauchy marks eventually avoiding each qₙ and without a rational limit.
+  Where does the complete-space proof fail?
+source:
+  path: library/sources/B.x3.10.json
+  part: rational
+references:
+- arche.baire.line
+requires:
+- atom: top.baire.rationals
+  capability: read
+  reason: Read the list and the relative metric.
+- atom: top.base.dense
+  capability: read
+  reason: Read the open-set goal.
+- atom: top.baire.sequences
+  capability: read
+  reason: Read both requirements on the marks.
+- atom: top.baire.complete
+  capability: read
+  reason: Identify the hypothesis being tested.

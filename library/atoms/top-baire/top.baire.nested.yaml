@@ -1,0 +1,21 @@
+id: top.baire.nested
+kind: statement
+cluster: top-baire
+status: draft
+body: For any complete metric space X and any at most countable family of dense open sets in X,
+  the intersection is dense.
+source:
+  path: library/sources/B.x3.10.json
+  part: nested
+references:
+- arche.baire.method
+requires:
+- atom: top.baire.complete
+  capability: read
+  reason: Read completeness in X.
+- atom: top.base.metric
+  capability: read
+  reason: Read the open sets for this metric.
+- atom: top.base.dense
+  capability: read
+  reason: Read the countability assumption and the density conclusion.

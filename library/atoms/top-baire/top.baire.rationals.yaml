@@ -1,0 +1,22 @@
+id: top.baire.rationals
+kind: statement
+cluster: top-baire
+status: draft
+body: Use ℚ in its ordinary metric, with distance the absolute difference. Its topology uses rational
+  intervals, it has no endpoints and it is densely ordered. ℚ is nonempty and countable.
+source:
+  path: library/sources/B.x3.10.json
+  part: rationals
+references:
+- arche.baire.line
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: Read relative openness.
+- atom: top.base.dense
+  capability: read
+  reason: Read the countability convention.
+annotations:
+  quoted:
+  - Use the pinned instances for ℚ including Countable, OrderTopology, DenselyOrdered, NoMaxOrder
+    and NoMinOrder. See Rat.dist_eq.

@@ -1,0 +1,21 @@
+id: x.top.baire.book
+kind: problem
+cluster: top-baire
+status: draft
+body: In a complete metric space take any countable family of open dense sets. Show that their
+  intersection is dense.
+source:
+  path: library/sources/B.x3.10.json
+  part: book
+references:
+- B.x3.10
+requires:
+- atom: top.baire.complete
+  capability: read
+  reason: Read the assumption that all Cauchy sequences have limits in this space.
+- atom: top.base.dense
+  capability: read
+  reason: Read density and the countability convention.
+- atom: top.base.metric
+  capability: read
+  reason: Read open sets in the given metric.

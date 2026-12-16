@@ -149,3 +149,23 @@ lake env lean ../tests/cues.lean
 
 All atoms are drafts. Independent source, proof-route and teaching
 review and owner acceptance remain open.
+
+## Writer checks
+
+The proof code and public importer at `f4418982` passed using Lean
+4.37.0-rc1, the committed pins and a private copy of the build cache.
+The aggregate and both TauCeti targets built, and the twelve axiom
+reports use at most `propext`, `Quot.sound` and `Classical.choice`.
+The two inverse laws and the membership inclusion use no axioms.
+The finite lamp checks are Lean case analyses. There is no separate
+computer algebra replay. The six import records cover statements and
+their proofs. The same importer checks the applications and witness.
+
+After integrating `3e003341`, the graph and catalogue validators and
+anchor check passed. Six offline Chromium scenarios passed at 320 pixels,
+including the script-free route, keyboard operation and the return from
+another tab. The three source and coverage tests passed. The writer also
+checked all eight printed positions and resolved all three maps against
+the edition digest. The desk object gives the full initial context and
+has an empty prerequisite list. Rebuilding the combined import after
+the unrelated merge is left to integration.

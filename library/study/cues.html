@@ -34,7 +34,7 @@ Now keep the old buttons but exchange their wires. Does that change the function
 <details><summary>Wiring hint 2 · Two tests</summary><p>Compare the effect of pressing 1 alone. Then draw a circle round every lamp you can reach on each desk.</p></details>
 <details class="solution"><summary>Check my wiring</summary><div>
 <h3>Match by destination</h3>
-<p>Translate 1 ↦ Sun and 2 ↦ Moon. Sun takes you back to 1, Moon to 2. Reading either way preserves the lamp. Since each wiring is injective, a round trip that preserves the lamp has to return you to the original button. Button names have changed, so the two functions have different sources. An equation between them would first need an identification of their inputs.</p>
+<p>Translate 1 ↦ Sun and 2 ↦ Moon. Sun takes you back to 1, Moon to 2. Reading either way preserves the lamp. Each lamp on a desk has at most one button. A round trip preserving the lamp has to return you to that button. Button names have changed, so the two functions have different sources. An equation between them would first need an identification of their inputs.</p>
 <p>With the wires exchanged, the inputs really are the same. Press 1. You now get East in place of West. That settles inequality of functions. Yet exchanging 1 and 2 translates instructions in both directions. Both desks still reach just West and East, leaving Centre dark.</p>
 <h3>What survived?</h3>
 <p>Each wiring is an <em>injection</em>. No two of its buttons lead to the same lamp. In Set we call an injection into a fixed set a <em>subobject</em>. We call two such subobjects <em>equivalent</em> when we can translate the inputs both ways preserving the destination. It is the entire wiring into the stage that matters. Just counting buttons overlooks where they lead.</p>
@@ -50,9 +50,9 @@ Now keep the old buttons but exchange their wires. Does that change the function
 <details><summary>Test hint 2 · Work backwards</summary><p>Take a lamp from the second list. What would the first list have to contain to account for its mark?</p></details>
 <details class="solution"><summary>Check the stamp</summary><div>
 <h3>Ask for a name</h3>
-<p>East cannot be translated into {West} while still pointing to East. Thus the inclusions are inequivalent. They are injections because each keeps the name it receives. Yet each row has to read yes, yes, yes.</p>
+<p>East cannot be translated into {West} while still pointing to East. Neither list changes a lamp name, so both inclusions are injections. The missing translation makes them inequivalent. Yet each row has to read yes, yes, yes.</p>
 <p>Call the stage X, the first list S, its inclusion s and the printed row f. Write 1 for a singleton {★}, ! for the function sending everything to ★, and j for the function taking ★ to yes. Compare two journeys from S to the set of stamps.</p>
-<p>First include, then print. Or forget the name, then stamp yes. They agree, so the square <em>commutes</em>. The very same check passes on the second list.</p>
+<p>First include, then print f(s(d)) for a lamp d in S. Or forget the name, then stamp j(!(d)) = yes. They agree, so the square <em>commutes</em>. The very same check passes on the second list.</p>
 <p>But ★ can pick East in X and ★ in 1. These picks still give matching stamps. There is no pick in S returning East. Such a pick is called a <em>lift</em>. Requiring one for every match would expose the extra yes.</p>
 </div></details>
 <p class="note"><a href="ferry.html#tour" target="_blank" rel="noopener">Try the ferry</a> for a matching problem with two lists. Close that tab and <a href="#extra">resume my extra point</a>.</p>
@@ -71,7 +71,7 @@ Now keep the old buttons but exchange their wires. Does that change the function
 <p>That checks the list forwards. Now test it backwards. Someone brings a set T of requests and two functions a ∶ T → X and b ∶ T → B. The row matches the dictionary on every request, so f ∘ a = j ∘ b. We want exactly one way u ∶ T → S to look up all those requests on the list, recovering <em>both</em> picks.</p>
 <p>That is the <em>pullback</em> test. The square must commute, and for every such T, a and b there must be exactly one u with s ∘ u = a and q ∘ u = b.</p>
 </div>
-<p class="short">With j ∶ B → Y injective and f ∶ X → Y given, seek q ∶ S → B making s and q the pullback legs over f and j. Composition is read right to left.</p>
+<p class="short">With j ∶ B → Y injective and f ∶ X → Y given, seek q ∶ S → B making s and q the pullback legs over f and j. Test with a ∶ T → X and b ∶ T → B. Composition is read right to left.</p>
 <svg viewBox="0 0 270 146" role="img" aria-label="S to B by q, S down to X by s, B down to Y by j, X to Y by f">
 <path d="M66 21H206l-7 -4m7 4l-7 4 M66 124H206l-7 -4m7 4l-7 4
  M46 38V107l-4 -7m4 7l4 -7 M225 38V107l-4 -7m4 7l4 -7"/>
@@ -91,11 +91,11 @@ Now keep the old buttons but exchange their wires. Does that change the function
 <p><strong>x is in the image of s exactly when f(x) is in the image of j.</strong></p>
 <p>Suppose the square is a pullback. On the list, f(s(d)) = j(q(d)) for every d in S. Conversely, if f(x) = j(c), take a singleton T = {★} with a(★) = x and b(★) = c. Apply the lifting rule. Then s(u(★)) = x. One request exposes any extra accepted mark.</p>
 <h3>Build the whole lift</h3>
-<p>Assume the test holds. For d in S take q(d) to be the unique preimage of f(s(d)) under j. It exists by the test and is unique by injectivity of j. That gives the commuting square.</p>
+<p>Assume the test holds. For d in S take q(d) to be the unique preimage of f(s(d)) under j. That means the entry in B whose mark is f(s(d)). It exists by the test and is unique by injectivity of j. That gives the commuting square.</p>
 <p>Now let <em>any</em> T, a and b match. At each t in T, f(a(t)) = j(b(t)). Our test puts a(t) in the image of s. Define u(t) by taking its unique preimage. This gives s ∘ u = a. To see the other leg, compare</p>
 <p>j(q(u(t))) = f(s(u(t))) = f(a(t)) = j(b(t)).</p>
 <p>Cancel the injection j to get q ∘ u = b. Any rival must have the same s-values, hence the same inputs to s. So the lift is unique. The singleton caught the problem. The argument with all T made the repair work.</p>
-<h3>Use the smallest dictionary in the question</h3>
+<h3>Keep one entry and offer two marks</h3>
 <p>Take B = {★} and j(★) = yes. This is injective, since both inputs in any comparison must be ★. With Y = {yes, no}, the <em>characteristic map</em> χₛ marks x yes precisely on the image of s and no elsewhere. The test proves the pullback. Any successful row must agree on every yes, and the only remaining value is no. So χₛ itself is unique. This is the job of a <em>subobject classifier</em> in Set.</p>
 <h3>Read the answer both ways</h3>
 <p>If two rows agree, the injections reach the same points. For each d in R, take h(d) to be a preimage of r(d) under s. In the other direction take k(e) to be a preimage of s(e) under r. This gives the two triangles. Conversely, the triangles send each reached point into the other image, so the yeses agree, and the rows agree.</p>
@@ -129,7 +129,7 @@ Now keep the old buttons but exchange their wires. Does that change the function
 <p>Use D × X at bottom left and P(X) × X at bottom right of the square. Put r on the left and ε on the right. Across the bottom send (d, x) to (F(d), x). The top arrow sends an entry of R with pair (d, x) to that pair’s new label (F(d), x) in E.</p>
 <p>The pullback test now says exactly this. For each d and x, the pair (d, x) occurs in the log if and only if x belongs to F(d). So take F(d) to consist of precisely the lamps paired with d. This passes the test and makes the top arrow possible. It is the unique answer, since membership fixes a subset and the value at each d fixes a function. P(X) with ε is a <em>power object</em> for X in Set.</p>
 <h3>Back at the desk</h3>
-<p>Noon alone matches the two lamps on the desk. In West, East, Centre order the answer is yes, yes, no. Renaming or exchanging the buttons leaves that answer intact. Apply the classifier test to each wiring. This is the unique row giving the pullback in each case. The row tells you which lamps to light. Keep the wiring diagram if you want to tell someone which button to press.</p>
+<p>Noon alone matches the two lamps on the desk. In West, East, Centre order the answer is yes, yes, no. Renaming or exchanging the buttons leaves that answer intact. Apply the classifier test to each wiring. This is the unique row giving the pullback in each case. The row tells you which lamps to light. Button 1 lights West on the original desk and East after the wire exchange. Keep the wiring diagram if you need to call for a single lamp.</p>
 <a href="#wiring">Back to the buttons</a>
 </div></details>
 <p class="note"><a href="sierpinski.html#file" target="_blank" rel="noopener">Visit the survey</a> to try a row under a continuity requirement. Read yes as 1, no as 0 and use the key with {1} open. Close that tab to <a href="#show">resume my programme</a>.</p>

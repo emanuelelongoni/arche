@@ -121,7 +121,7 @@ or GAP replay, search or minimality claim.
 
 The graph and anchor checks passed. The catalogue reports 22 drafts,
 four proofs with exact targets, 22 explicit prerequisite lists and
-seven reasoned links. Five focused Python tests and ten offline
+seven reasoned links. Six focused Python tests and ten offline
 Chromium tests with Playwright 1.65.2 passed. These include keyboard
 use at 320 pixels, reading with scripts disabled, a fresh start at each
 exercise, the missing output v and visiting evidence while a note

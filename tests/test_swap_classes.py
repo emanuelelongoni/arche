@@ -34,10 +34,23 @@ def test_the_first_pile_needs_no_cosets_and_the_direct_proof_needs_no_actions():
 def test_restriction_changes_the_actor_without_giving_away_the_counterexample():
     result = read("source.py", "x.grp.slips.pin")
     assert result["appearances"] == ["arche.slips.pin"]
+    prompt = result["atoms"]["x.grp.slips.pin"]["body"]
+    assert "g·a=gag⁻¹" in prompt.replace(" ", "")
+    assert "g ∈ H" in prompt and "g ∈ S₃" in prompt
+    assert "grp.slips.piles" not in needs("x.grp.slips.pin")
     assert "grp.slips.lost.witness" not in needs("x.grp.slips.pin")
     assert "grp.slips.size" not in needs("x.grp.slips.pin")
     assert needs("x.grp.slips.pin.solution")["grp.slips.lost.witness"] == "apply"
     assert needs("grp.slips.lost.witness")["grp.slips.piles"] == "apply"
+
+
+def test_the_return_defines_the_pile_without_showing_its_members():
+    result = read("source.py", "x.grp.slips.job")
+    prompt = result["atoms"]["x.grp.slips.job"]["body"]
+    assert "gtg⁻¹" in prompt.replace(" ", "")
+    assert "pile" in prompt and "same output" in prompt and "label e" in prompt
+    assert "grp.slips.piles" not in needs("x.grp.slips.job")
+    assert needs("x.grp.slips.job.solution")["grp.slips.piles"] == "apply"
 
 
 def test_example_110_is_an_inline_demand_and_preserves_the_printed_boundary():

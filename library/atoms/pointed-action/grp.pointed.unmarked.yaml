@@ -1,0 +1,29 @@
+id: grp.pointed.unmarked
+kind: statement
+cluster: pointed-action
+status: draft
+body: For transitive left G-sets X and Y, choose reference points x and y. Some equivariant bijection
+  X → Y exists exactly when Stab(x) = a Stab(y) a⁻¹ for some a ∈ G. No image of x is prescribed.
+source:
+  path: library/study/pointed-action.html
+  first: 155
+  last: 164
+references: []
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Use two nonempty single-orbit actions.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Compare subgroups of the same G.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: Read isomorphism with no prescribed image.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Read the notation for conjugation by one element and the meaning of its class.
+relations:
+- relation: specialises
+  target: grp.actions.coset-actions-isomorphic-iff-conjugate
+  reason: Use the criterion in part 2 with arbitrary reference points and leave the count by index outside
+    this result.

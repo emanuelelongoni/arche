@@ -2,6 +2,7 @@
 
 import json
 
+import pytest
 import yaml
 
 from conftest import REPO, run_tool
@@ -14,7 +15,8 @@ def read(key):
 
 
 def atom(key):
-    return yaml.safe_load((REPO / f"library/atoms/top-tube/{key}.yaml").read_text())
+    record, = (REPO / "library/atoms").glob(f"*/{key}.yaml")
+    return yaml.safe_load(record.read_text())
 
 
 def needs(key):
@@ -61,6 +63,15 @@ def test_skip_the_other_tasks_and_keep_choice_local():
     assert needs("top.tube.projection.proof")["top.family.tube"] == "apply"
     assert needs("top.tube.unrestricted.witness")["top.family.line"] == "apply"
     assert "top.tube.choice" not in needs("top.tube.widen.proof")
+
+
+@pytest.mark.parametrize("consumer, prerequisite", [
+    ("top.family.tube", "top.family.background"),
+    ("top.tube.assemble", "top.tube.basis"),
+    ("x.top.tube.tuple.solution", "top.family.compact"),
+])
+def test_read_a_statement_or_solution_without_the_exercise(consumer, prerequisite):
+    assert needs(consumer).get(prerequisite) == "read"
 
 
 def test_public_coverage_reports_the_four_imports_and_proof_scope():

@@ -1,0 +1,41 @@
+id: cat.receipts.implication.proof
+kind: proof
+cluster: cat-receipts
+status: draft
+body: First try T. When A ⊆ B all X work. Otherwise A strictly exceeds B. Every X below B works.
+  Conversely if X works, compare X and A. When X ⊆ A their intersection is X, so X ⊆ B. When A
+  ⊆ X the intersection is A, impossible. Fill each row by testing containment in its column.
+source:
+  path: library/sources/S.p474-477.relative.json
+  part: implication.proof
+references:
+- arche.receipts.desk.answer
+requires:
+- atom: cat.receipts.stages
+  capability: apply
+  reason: Use the fixed labels and persistence rule.
+- atom: cat.receipts.both
+  capability: apply
+  reason: Compare X, B and their intersection by inclusion.
+- atom: cat.receipts.test
+  capability: apply
+  reason: Test both implications, including every candidate X.
+- atom: cat.receipts.lattice
+  capability: apply
+  reason: Compare X and A and take the smaller one for the intersection.
+proves: cat.receipts.implication
+steps:
+- id: top
+  output: Every X works if A ⊆ B.
+- id: below
+  output: Otherwise test X against B and compare X with A.
+  after:
+  - top
+- id: table
+  output: Read all nine inclusions.
+  after:
+  - below
+lean:
+  path: lean/Arche/Lessons/Category/Receipts.lean
+  declaration: Arche.Receipts.implication
+  scope: The greatestness equivalence for all three inputs and the nine entries from the two cases.

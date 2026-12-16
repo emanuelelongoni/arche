@@ -1,0 +1,26 @@
+id: grp.carry.central-splits
+kind: refuted-claim
+cluster: carry
+status: draft
+body: Every central extension with kernel C₂ and quotient C₂ has a homomorphic section.
+source:
+  path: library/study/carry.html
+  first: 68
+  last: 68
+references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read exactness as injectivity, equality of image and kernel, and surjectivity.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: Test whether every image of the inclusion commutes with every element of the middle group.
+- atom: grp.extensions.section
+  capability: read
+  reason: Interpret πs = id and normalisation at the identity.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: Test existence of a homomorphic section across all choices.

@@ -1,0 +1,66 @@
+id: grp.carry.change.proof
+kind: proof
+cluster: carry
+status: draft
+body: Projection kills the correction, and c(0) = 0 keeps normalisation. In the general left correction
+  formula the change is c(x) + x · c(y) − c(x+y). Centrality lets the correction commute through the
+  lift, so cancellation and injectivity give x · c(y) = c(y). At (1,1), subtract c(0) and keep both
+  copies of b.
+source:
+  path: library/study/carry.html
+  first: 102
+  last: 106
+references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read exactness as injectivity, equality of image and kernel, and surjectivity.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: Test whether every image of the inclusion commutes with every element of the middle group.
+- atom: grp.extensions.section
+  capability: read
+  reason: Interpret πs = id and normalisation at the identity.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Read commutation as permission to interchange two summands.
+- atom: grp.carry.entry
+  capability: read
+  reason: Measure the difference by its unique kernel label on the left.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+- atom: grp.sections.action
+  capability: apply
+  reason: Slide i(c(y)) past s(x) using the action by conjugation.
+- atom: grp.sections.change
+  capability: apply
+  reason: Apply the positive change law and its converse to a normalised correction placed on the left.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Remove the common lift on the right before applying injectivity.
+proves: grp.carry.change
+steps:
+- id: make
+  output: Preserve projection and normalisation.
+- id: slide
+  output: Remove the action using centrality.
+  after:
+  - make
+- id: adjust
+  output: Apply the left formula and evaluate at (1,1).
+  after:
+  - slide
+  technique: tech.choose-a-section-and-measure-its-failure
+relations:
+- relation: uses
+  target: grp.sections.change
+  reason: Apply the left formula to a central image and two-element quotient.
+- relation: same-idea-as
+  target: grp.extensions.factor-set.proof-associativity-is-the-cocycle-identity
+  reason: Specialise the expansion of item 2 only.
+lean:
+  declaration: Arche.Carry.adjust
+  path: lean/Arche/Lessons/Carry.lean
+  scope: Any central image in an arbitrary additive group E, given a section and an abelian kernel.
+    All inputs and the corner are checked.

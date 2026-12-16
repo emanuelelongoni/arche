@@ -1,0 +1,21 @@
+id: cat.receipts.points
+kind: definition
+cluster: cat-receipts
+status: draft
+body: In Smith’s convention a well-pointed topos is non-degenerate and satisfies this test. If
+  parallel arrows u, v ∶ A → B agree after every map from a terminal object into A, then u = v.
+source:
+  path: library/sources/S.p486-489.points.json
+  part: points
+references:
+- S.p486-489.points
+requires:
+- atom: cat.receipts.degenerate
+  capability: read
+  reason: Read the exclusion in Definition 169.
+- atom: cat.products.empty
+  capability: read
+  reason: Identify the source of each point.
+- atom: cat.products.arrows
+  capability: read
+  reason: Compare the composites and their common endpoints.

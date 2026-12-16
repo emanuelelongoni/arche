@@ -1,0 +1,60 @@
+id: cat.receipts.order.proof
+kind: proof
+cluster: cat-receipts
+status: draft
+body: Read the occupied ends. The function f carries any first inhabitant to the second end. Conversely
+  put a singleton on every listed end and ∅ elsewhere. Persistence supplies a function, and the
+  two probes show the resulting map to I is monic. A factor sends inhabitants to inhabitants.
+  For included records map every input to the only possible element of the corresponding target.
+  The two composites agree since their codomain contains at most one element. Terminality makes
+  this square a factor. Thus equality of supports is mutual factorisation. Every record is recovered,
+  and the order comparison recovers every class.
+source:
+  path: library/sources/S.p438-441.arrows.json
+  part: order.proof
+references:
+- arche.receipts.support
+requires:
+- atom: cat.receipts.form
+  capability: apply
+  reason: Fix both target ends when comparing classes.
+- atom: cat.receipts.square
+  capability: apply
+  reason: Supply both functions and the commutation equation.
+- atom: cat.receipts.sub
+  capability: apply
+  reason: Read and construct factor squares over I.
+- atom: cat.receipts.stages
+  capability: apply
+  reason: Use forward persistence to construct the source function.
+- atom: cat.receipts.terminal
+  capability: apply
+  reason: Make every constructed square commute over I.
+- atom: cat.receipts.probes
+  capability: apply
+  reason: Use the converse for realisation and the forward direction for the unique available
+    outputs.
+- atom: cat.cancel.functions
+  capability: apply
+  reason: Use singleton and empty sets to realise a record.
+proves: cat.receipts.order
+steps:
+- id: support
+  output: Send an inhabitant forward.
+- id: realise
+  output: Choose a singleton or the empty set at each end.
+  after:
+  - support
+- id: factor
+  output: Compare occupied ends, then construct the commuting square.
+  after:
+  - realise
+- id: inverse
+  output: Read equality by mutual factorisation.
+  after:
+  - factor
+lean:
+  path: lean/Arche/Lessons/Category/Receipts.lean
+  declaration: Arche.Receipts.records
+  scope: Explicit order isomorphism on Mathlib Subobject form in Arrow (Type u), with realisation
+    as inverse.

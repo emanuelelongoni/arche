@@ -1,0 +1,22 @@
+id: top.interchange.intact-hint1
+kind: explanation
+cluster: top-interchange
+status: draft
+body: For n = m + 2 use the quoted change of dimension with Y = ΩᵐX. Look for two times in a loop in
+  ΩY.
+source:
+  path: library/sources/B.x6.4.json
+  part: intact-hint1
+references:
+- arche.interchange.hints
+requires:
+- atom: x.top.interchange.intact
+  reason: Keep the full question and its conventions in view.
+  capability: read
+- atom: top.loops.paths
+  reason: Read a loop class at the indicated point with both ends fixed. Products run the right factor
+    first.
+  capability: read
+- atom: top.interchange.shift
+  reason: Identify based sphere classes with π₁(ΩY,k) for Y = ΩᵐX, as quoted after B Theorem 6.4.
+  capability: apply

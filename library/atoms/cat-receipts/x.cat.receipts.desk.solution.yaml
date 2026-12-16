@@ -1,0 +1,60 @@
+id: x.cat.receipts.desk.solution
+kind: solution
+cluster: cat-receipts
+status: draft
+body: If 0 occurs so must 1. Without 0 choose whether to keep 1. Thus ∅ ⊊ P ⊊ T. For intersection
+  both inputs carry 0 forward, for union one suffices. For A ⊆ B all X qualify. Otherwise A exceeds
+  B. Exactly the X below B work since the smaller of two records above B is still above B. In
+  order ∅, P, T the rows are (T, T, T), (∅, T, T), (∅, P, T). Hence ¬P = ∅ and P ∪ ¬P = P. Crossing
+  out P assumes {0} is permitted. It loses validity at desk 1. Even the greatest disjoint set
+  misses 0, ruling out all alternatives.
+source:
+  path: library/sources/S.p474-477.relative.json
+  part: desk.solution
+references:
+- arche.receipts.desk.answer
+requires:
+- atom: cat.receipts.stages
+  capability: apply
+  reason: Use the signing desk to represent P.
+- atom: cat.receipts.both
+  capability: apply
+  reason: Check persistence of intersection and union.
+- atom: cat.receipts.test
+  capability: apply
+  reason: Read rows as antecedents and columns as consequents.
+- atom: cat.receipts.negative
+  capability: apply
+  reason: Take the column ∅.
+- atom: cat.receipts.complement
+  capability: apply
+  reason: Require the union to be T.
+- atom: cat.receipts.lattice.proof
+  capability: apply
+  reason: Follow the classification and the closure tests.
+- atom: cat.receipts.implication.proof
+  capability: apply
+  reason: Compare every candidate with the proposed greatest one.
+- atom: cat.receipts.desk.witness
+  capability: apply
+  reason: Exclude all other disjoint proposals by maximal coverage.
+- atom: cat.polarity.classical
+  capability: apply
+  reason: Decide whether each desk occurs in an arbitrary record when justifying the full list.
+solves: x.cat.receipts.desk
+steps:
+- id: records
+  output: List the chain and operations.
+- id: table
+  output: Compare and fill each row.
+  after:
+  - records
+- id: witness
+  output: The disjoint record cannot give coverage.
+  after:
+  - table
+lean:
+  path: lean/Arche/Lessons/Category/Receipts.lean
+  declaration: Arche.Receipts.desk
+  scope: The list, operations, test, whole table and exact witness, with the same intermediate
+    declarations as the argument.

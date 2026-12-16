@@ -1,0 +1,86 @@
+{
+  "edition": {
+    "code": "S",
+    "name": "Peter Smith, Introducing Category Theory",
+    "version": "third edition 3.4a",
+    "pages": 528,
+    "sha256": "ba9d45c21a6577c8737e9eca3a28bc136bbc11fdb7c10af8ca35c84cb8d38589"
+  },
+  "assignment": "M028",
+  "unit": "S.p478-481.classes",
+  "passage": "S.p478-481",
+  "conventions": "Read subobjects as equivalence classes for the order computation. Use the existing order correspondence by image in classical Set. The two explicit calculations are original.",
+  "occurrences": {
+    "S.p478-481.powerset": {
+      "order": 1,
+      "role": "passage",
+      "section": "48.6(b)",
+      "label": "Boolean example at the top of the page",
+      "pdf": [
+        479,
+        479
+      ],
+      "printed": [
+        461,
+        461
+      ],
+      "y": 89.1,
+      "summary": "The powerset example motivates the contrast. Our calculation gives its implication and complement tests.",
+      "parts": [
+        "set"
+      ]
+    },
+    "S.p478-481.classes": {
+      "order": 2,
+      "role": "passage",
+      "section": "48.6(c)",
+      "label": "Definition 168",
+      "pdf": [
+        479,
+        479
+      ],
+      "printed": [
+        461,
+        461
+      ],
+      "y": 362.1,
+      "summary": "Order classes of monics by factorisation and use intersection and union on classes.",
+      "parts": [
+        "sub"
+      ]
+    },
+    "arche.receipts.excluded": {
+      "order": 3,
+      "role": "independent-solution",
+      "origin": "Archē M028",
+      "summary": "Test the greatest disjoint class twice, first by the signed class as a common lower bound, then by meet and implication. Compare upper bounds to compute the join.",
+      "parts": [
+        "excluded",
+        "excluded.proof-direct",
+        "excluded.proof"
+      ]
+    },
+    "arche.receipts.subsets": {
+      "order": 4,
+      "role": "independent-solution",
+      "origin": "Archē M028",
+      "summary": "Quote the order isomorphism by image from Mathlib Types.subobjectEquivSet. Check both directions of the implication test and the complement equations by membership.",
+      "parts": [
+        "image",
+        "set.proof"
+      ]
+    }
+  },
+  "successors": {
+    "set": "cat.receipts.set",
+    "sub": "cat.receipts.sub",
+    "excluded": "cat.receipts.excluded",
+    "excluded.proof": "cat.receipts.excluded.proof",
+    "set.proof": "cat.receipts.set.proof",
+    "excluded.proof-direct": "cat.receipts.excluded.proof-direct",
+    "image": "cat.receipts.image"
+  },
+  "gaps": {
+    "general": "Prove the full Theorem 260, the arrow interpretation and the challenges. Keep Theorem 259 on valid formulae separate."
+  }
+}

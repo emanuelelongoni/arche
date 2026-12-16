@@ -1,0 +1,41 @@
+id: cat.receipts.set
+kind: statement
+cluster: cat-receipts
+status: draft
+body: In classical Set identify Sub(D) with subsets by image. For every A, B and X in D’s powerset,
+  X ⊆ (D ∖ A) ∪ B exactly when X ∩ A ⊆ B. Thus at B = ∅ the negative of A is D ∖ A. It is disjoint
+  from A and covers D together with A.
+source:
+  path: library/sources/S.p478-481.classes.json
+  part: set
+references:
+- S.p478-481.powerset
+requires:
+- atom: cat.cues.subobject
+  capability: read
+  reason: Read the image of an injection.
+- atom: cat.cues.equivalent
+  capability: read
+  reason: Identify injections related by both factor equations.
+- atom: cat.receipts.sub
+  capability: read
+  reason: Read the subobject order on classes.
+- atom: cat.receipts.image
+  capability: read
+  reason: Read Sub(D) as the powerset ordered by inclusion via the image map.
+- atom: cat.receipts.test
+  capability: read
+  reason: Read implication by its greatest-record condition.
+- atom: cat.receipts.complement
+  capability: read
+  reason: Read both required equations.
+- atom: cat.receipts.negative
+  capability: read
+  reason: Identify negation at B = ∅.
+- atom: cat.quotients.sets
+  capability: read
+  reason: Interpret membership in D.
+- atom: cat.polarity.classical
+  capability: read
+  reason: Read D ∖ A as the set of members of D outside A, with classical cases for membership
+    in A.

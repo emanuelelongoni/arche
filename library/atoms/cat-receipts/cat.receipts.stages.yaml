@@ -1,0 +1,28 @@
+id: cat.receipts.stages
+kind: object
+cluster: cat-receipts
+status: draft
+body: Take T = {0, 1} ordered by 0 < 1. A permitted record is an upset, meaning that if 0 occurs
+  then 1 occurs. Let P = {1}.
+source:
+  path: library/sources/S.p474-477.relative.json
+  part: stages
+references:
+- arche.receipts.desk
+requires:
+- atom: cat.quotients.sets
+  capability: read
+  reason: Read a record by the stages it contains.
+relations:
+- relation: specialises
+  target: grp.order.interval-and-down-set
+  reason: An up-set must contain every stage above each listed stage. Here there is just one strict
+    comparison.
+- relation: illuminates
+  target: top.sep.example
+  reason: Compare the original Sierpiński topology with this upward condition, taking true to
+    be desk 1.
+lean:
+  path: lean/Arche/Lessons/Category/Receipts.lean
+  declaration: Arche.Receipts.signed
+  scope: The proper nonempty upset. Record is the subtype of subsets satisfying persistence.

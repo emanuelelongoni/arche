@@ -1,0 +1,34 @@
+id: x.top.interchange.intact
+kind: problem
+cluster: top-interchange
+status: draft
+body: Learn the Eckmann–Hilton argument. Use it to prove that for every space X with basepoint b and
+  every n ≥ 2, the group πₙ(X,b) is abelian.
+source:
+  path: library/sources/B.x6.4.json
+  part: intact
+references:
+- B.p134-137.picture
+- B.x6.4
+requires:
+- atom: top.loops.paths
+  reason: Interpret π₁ at a chosen point using homotopy with fixed ends.
+  capability: read
+- atom: grp.foundations.group
+  reason: Read abelian as commutativity of the group operation.
+  capability: read
+- atom: top.interchange.spheres
+  reason: Work with based sphere classes, holding the marked point fixed during homotopy.
+  capability: read
+- atom: grp.foundations.commutative-operation
+  reason: Ask for equality on reversing an arbitrary ordered pair.
+  capability: read
+task:
+  hints:
+  - For n = m + 2 use the quoted change of dimension with Y = ΩᵐX. Look for two times in a loop in ΩY.
+  - Draw the first time rightwards and the second downwards. Try a constant square and ask which equations
+    require deformations.
+annotations:
+  hints:
+  - First hint uses top.interchange.shift at n = m+2 and the loop model in top.loops.paths.
+  - Second hint uses top.interchange.square for the two clocks and top.loops.paths to ask about deformations.

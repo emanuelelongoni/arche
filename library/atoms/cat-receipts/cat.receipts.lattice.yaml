@@ -1,0 +1,21 @@
+id: cat.receipts.lattice
+kind: statement
+cluster: cat-receipts
+status: draft
+body: The records are precisely ∅ ⊊ P ⊊ T. They admit intersection and union as meet and join,
+  respectively.
+source:
+  path: library/sources/S.p474-477.relative.json
+  part: lattice
+references:
+- arche.receipts.desk.answer
+requires:
+- atom: cat.receipts.stages
+  capability: read
+  reason: Identify the two desks, the record P and persistence.
+- atom: cat.receipts.both
+  capability: read
+  reason: Read the common lower and upper bound tests under inclusion.
+- atom: cat.polarity.classical
+  capability: read
+  reason: Interpret the exhaustive list with ordinary classical membership at each desk.

@@ -2,11 +2,30 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+[Can a blank change the order?](interchange.html) ties
+[Exercise 6.4](interchange.html#loops) in Bradley, Bryson and Terilla
+to [two tiles](interchange.html#tiles) and [two switches on three lights](interchange.html#switches).
+Try the algebra on its own or bring it back to a loop of loops. The page
+works offline without scripts. Keep the tab open to retain your notes.
+The [proof guide](../evidence/interchange.md) contains answers.
+
+[Can you issue a negative receipt?](receipts.html) follows an unsigned form.
+Try [two desks](receipts.html#desk), [a possible refusal](receipts.html#fork)
+or [the arrow category](receipts.html#arrows). Both tasks work offline
+without scripts. Close the survey or proof tab to return to your notes
+before reloading. The [proof guide](../evidence/receipts.md) contains answers.
+
 [Which keys came back?](polarity.html) starts with a receipt for a bunch
 of keys. Start instead at [the rectangle](polarity.html#comparison) or the
 [book club](polarity.html#return). The three questions work offline with
 or without scripts. Leave the tab open to keep your notes. The
 [proof guide](../evidence/polarity.md) includes answers.
+
+[Can a switch remember two clicks?](carry.html) compares a four-position
+dial with two lamps. Try [ten positions](carry.html#ten) independently,
+or start at [the change of section](carry.html#change). Keep the tab open
+for your notes and close any proof tab to return here. Both tasks work
+offline without scripts. The [proof guide](../evidence/carry.md) includes answers.
 
 [Can you change the lifts?](sections.html) asks you to reach the same
 room two ways. Try [the table](sections.html#lifts), [the general proof](sections.html#argument)

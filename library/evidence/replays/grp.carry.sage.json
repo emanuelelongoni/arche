@@ -1,0 +1,24 @@
+{
+  "path": "library/evidence/replays/grp.carry.sage.py",
+  "sha256": "5882ef964307618902638ce22e90f87e71c71c2e875bc155ec81b9f75b9c79a0",
+  "exit": 0,
+  "output_lines": 3,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=\"$PWD/build/dot_sage\" timeout 60 sage -python library/evidence/replays/grp.carry.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "grp.carry.tables.proof",
+    "grp.carry.obstruction",
+    "x.grp.carry.switch.solution",
+    "x.grp.carry.ten.solution",
+    "grp.carry.miss"
+  ],
+  "scope": "Entries only. For each odd step in C4 and both pairs above 1 in the second coordinate, solve the left correction equation in input order 00, 01, 10, 11. In C10 adjust step 3 by each even element in increasing order and solve the same four equations. Assert a unique label in hidden units. No diagnostics. No general extension or class result.",
+  "output_sha256": "542956c2939066226afd61b05a604073f847f9cf55e529244a4c5e99b9aae442",
+  "output": [
+    "Sage 10.10",
+    "Both odd steps give 0001. Both pair switches give 0000.",
+    "C10 starting at 3, corners in adjustment order [3, 0, 2, 4, 1]"
+  ]
+}

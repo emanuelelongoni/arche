@@ -1,0 +1,34 @@
+id: cat.receipts.image
+kind: statement
+cluster: cat-receipts
+status: draft
+body: We quote the order isomorphism by image in Set. For every set D, sending the class of an
+  injection i ∶ S → D to its image gives a bijection from Sub(D) to the subsets of D. One injection
+  factors through another exactly when the image of the first is contained in the image of the
+  second.
+source:
+  path: library/sources/S.p478-481.classes.json
+  part: image
+references:
+- arche.receipts.subsets
+requires:
+- atom: cat.receipts.sub
+  capability: read
+  reason: Read the order on classes represented by monics into D.
+- atom: cat.cancel.injective
+  capability: read
+  reason: Identify the monics in Set as precisely the injections.
+- atom: cat.cues.subobject
+  capability: read
+  reason: Take the image of the given injection into D.
+- atom: cat.cues.equivalent
+  capability: read
+  reason: Recognise which injections represent a single class.
+- atom: cat.quotients.sets
+  capability: read
+  reason: Read inclusion between subsets of D.
+lean:
+  path: lean/Arche/Lessons/Category/Receipts.lean
+  declaration: Arche.Receipts.classicalOrder
+  scope: Quote Types.subobjectEquivSet for every type D. The public test also applies imageOfMono
+    to identify the value on the class of any monic i with its range.

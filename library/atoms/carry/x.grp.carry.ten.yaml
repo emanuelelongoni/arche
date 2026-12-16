@@ -1,0 +1,62 @@
+id: x.grp.carry.ten
+kind: problem
+cluster: carry
+status: draft
+body: On the ten-position dial compute the factor set for s(1) = 3. Replace 3 by 3 + i(b) for b = 0,1,2,3,4
+  in C₅. Keep t(0) = 0. Record the entry at (1,1) for each b. Which adjustments give homomorphic sections?
+  Check all sums and decide whether one nonzero entry rules out splitting.
+source:
+  path: library/study/carry.html
+  first: 77
+  last: 87
+references: []
+requires:
+- atom: grp.carry.wheel
+  capability: read
+  reason: Use parity on C₁₀ and measure one hidden unit as two clicks.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read exactness as injectivity, equality of image and kernel, and surjectivity.
+- atom: grp.extensions.section
+  capability: read
+  reason: Interpret πs = id and normalisation at the identity.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: Test existence of a homomorphic section across all choices.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read a homomorphism as preserving sums and the kernel as the preimage of zero.
+- atom: grp.carry.entry
+  capability: read
+  reason: Measure the difference by its unique kernel label on the left.
+task:
+  tools: Calculate by hand with residue addition.
+  hints:
+  - prompt: How many double steps make two copies of 3?
+    requires:
+    - atom: grp.carry.wheel
+      capability: read
+      reason: Use parity on C₁₀ and measure one hidden unit as two clicks.
+    - atom: grp.foundations.eg-residues-under-addition
+      capability: apply
+      reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+    - atom: grp.carry.entry
+      capability: read
+      reason: Measure the difference by its unique kernel label on the left.
+  - prompt: Write a copy of 2b in each press. Check the three pairs with a zero input.
+    requires:
+    - atom: grp.carry.wheel
+      capability: read
+      reason: Use parity on C₁₀ and measure one hidden unit as two clicks.
+    - atom: grp.foundations.eg-residues-under-addition
+      capability: apply
+      reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+    - atom: grp.carry.entry
+      capability: read
+      reason: Measure the difference by its unique kernel label on the left.
+    - atom: grp.extensions.section
+      capability: read
+      reason: Interpret πs = id and normalisation at the identity.

@@ -1,0 +1,53 @@
+id: grp.carry.obstruction
+kind: witness
+cluster: carry
+status: draft
+body: The central dial extension has a section choosing 1, but any homomorphism sends 0 to 0 by cancellation.
+  The only lifts 1 and 3 both give s(1) + s(1) = 2 ≠ 0 = s(1+1).
+source:
+  path: library/study/carry.html
+  first: 52
+  last: 68
+references: []
+requires:
+- atom: grp.carry.machines
+  capability: read
+  reason: Fix the two laws, inclusion maps and projections onto the visible change.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read exactness as injectivity, equality of image and kernel, and surjectivity.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: Test whether every image of the inclusion commutes with every element of the middle group.
+- atom: grp.extensions.section
+  capability: read
+  reason: Interpret πs = id and normalisation at the identity.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: Test existence of a homomorphic section across all choices.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read a homomorphism as preserving sums and the kernel as the preimage of zero.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Cancel the common s(0) to force preservation of the identity.
+- atom: grp.carry.chains
+  capability: apply
+  reason: Use only exactness and centrality on the four-position dial.
+- atom: grp.carry.tables
+  capability: apply
+  reason: Use the exhaustive dial lift list and its last entry for each choice.
+refutes: grp.carry.central-splits
+object: grp.carry.machines
+lean:
+  declaration: Arche.Carry.obstruction
+  path: lean/Arche/Lessons/Carry.lean
+  scope: The exact C₄ extension is central and no right inverse preserves sums. tables supplies the
+    normalised choice 1.
+relations:
+- relation: illuminates
+  target: grp.extensions.false-every-extension-splits.witness
+  reason: Retain the failed lift test, restricting to central extensions and omitting minimality.

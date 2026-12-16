@@ -1,0 +1,45 @@
+id: x.top.interchange.swap.solution
+kind: solution
+cluster: top-interchange
+status: draft
+body: To separate the operations it suffices to follow one input. Let H(a,b) = ab and V(a,b) = ba on
+  permutations of 0,1,2, rightmost first. Composing with the identity e on either side fixes any permutation,
+  giving four unit equations. Put p = (0 1), q = (1 2). H(p,q) = V(q,p) sends 0 through 0 to 1, but
+  V(p,q) = H(q,p) sends 0 through 1 to 2. Thus H differs from V and neither commutes. In the square
+  p,e above e,q the columns leave H(p,q) and the rows V(p,q). Interchange fails there.
+source:
+  path: library/sources/B.x6.4.json
+  part: swap.solution
+references:
+- arche.interchange.lights
+requires:
+- atom: grp.permutations.cycle
+  reason: Each switch exchanges its two named positions and fixes the third, reading products rightmost
+    first.
+  capability: compute
+- atom: grp.foundations.neutral-element
+  reason: Erase e in either input position for either join.
+  capability: read
+- atom: grp.foundations.commutative-operation
+  reason: Ask for equality on reversing an arbitrary ordered pair.
+  capability: read
+- atom: top.interchange.grid
+  reason: Keep a,b on the top row and c,d below, reading H across and V down.
+  capability: read
+solves: x.top.interchange.swap
+steps:
+- id: unit
+  output: Both joins erase e on either side.
+- id: light
+  output: Input 0 goes to 1 or 2 depending on the order.
+  after:
+  - unit
+- id: locate
+  output: The diagonal square reads differently by rows and columns.
+  after:
+  - light
+lean:
+  declaration: Arche.Interchange.switches
+  path: lean/Arche/Lessons/Interchange.lean
+  scope: All four unit laws and the input-zero calculation, inequalities for both orders and failed
+    interchange on the diagonal.

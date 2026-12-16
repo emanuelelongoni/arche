@@ -1,0 +1,24 @@
+id: top.interchange.square
+kind: definition
+cluster: top-interchange
+status: draft
+body: In any space Y at o write k for the constant loop. A square is a loop f at k in ΩY. Evaluate the
+  loop at time s on t, writing f(s,t) with s increasing rightwards, t downwards. H joins two such loops
+  first left then right in equal halves. Write T for the proposed transpose f(t,s), and V(f,g) for T(H(Tf,Tg)).
+  Use the same letters on classes once well-defined.
+source:
+  path: library/sources/B.x6.4.json
+  part: square
+references:
+- arche.interchange.frames
+requires:
+- atom: top.loops.paths
+  reason: Read a loop class at the indicated point with both ends fixed. Products run the right factor
+    first.
+  capability: read
+- atom: top.limits.continuity
+  reason: Read joint continuity on products of intervals with the usual topology.
+  capability: read
+- atom: top.family.open
+  reason: Use the compact-open topology on C(I,Y) and its subspace on loops.
+  capability: read

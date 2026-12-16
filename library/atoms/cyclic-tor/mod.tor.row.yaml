@@ -1,0 +1,30 @@
+id: mod.tor.row
+kind: statement
+cluster: cyclic-tor
+status: draft
+body: For positive m the row 0 → ℤ → ℤ → Cₘ → 0 with multiplication by m then reduction modulo m is
+  a free resolution of Cₘ, the additive residues.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: row
+references:
+- arche.tor.homology
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Interpret the right and left scalar actions by integer multiples.
+- atom: mod.balance.linear
+  capability: read
+  reason: Read linear arrows between ℤ-modules, including their input and output groups.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Use additive residues Cₙ with classes represented by integers.
+- atom: mod.tor.resolution
+  capability: read
+  reason: Read F₀ as the free term next to the resolved module.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: Use a basis to recognise free integer modules, including zero.
+- atom: mod.balance.exact
+  capability: read
+  reason: Use the image and kernel criterion for exactness.

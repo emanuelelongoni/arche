@@ -1,0 +1,21 @@
+id: fld.draw.roots
+kind: explanation
+cluster: straightedge
+status: draft
+body: Quote the integral root theorem for a monic integer polynomial at a rational root. A cubic
+  over a field with no root is irreducible.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: roots
+references:
+- arche.draw.return.answer
+requires:
+- atom: fld.choices.generator
+  capability: read
+  reason: Read the least generated field and minimal polynomial.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read the integer and rational coefficient rings.
+annotations:
+  quoted:
+  - exists_integer_of_is_root_of_monic and Polynomial.irreducible_of_degree_le_three_of_not_isRoot.

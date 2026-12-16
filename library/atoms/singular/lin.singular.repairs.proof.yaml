@@ -1,0 +1,41 @@
+id: lin.singular.repairs.proof
+kind: proof
+cluster: singular
+status: draft
+body: Factor n out of (3n,−4n) on the grid. Over ℝ divide the arrow by 5 and use the integer reading
+  5n. Multiply back to check both entries. Its squared length after division is (9 + 16)/25 = 1.
+source:
+  path: library/sources/L.p429-432.grid.json
+  part: repairs.proof
+references:
+- arche.singular.repair
+requires:
+- atom: lin.singular.module
+  capability: read
+  reason: Use integer entries, integer readings and the unit grid test.
+- atom: lin.singular.dial
+  capability: read
+  reason: Move both linked controls together for integer n.
+- atom: lin.singular.integer
+  capability: apply
+  reason: Use the two integer entries produced at each setting.
+- atom: lin.singular.dots
+  capability: apply
+  reason: Check the length and two real coordinates of the repaired response.
+proves: lin.singular.repairs
+steps:
+- id: restrict
+  output: Read the actual controls.
+- id: units
+  output: Check the real output length.
+  after:
+  - restrict
+- id: repairs
+  output: Verify both sets of entries.
+  after:
+  - units
+lean:
+  path: lean/Arche/Lessons/Linear/Singular.lean
+  declaration: Arche.Singular.repairs
+  scope: Integer multiple and real unit repairs at all integer settings. The cast of the integer
+    reading 5n agrees with its real product.

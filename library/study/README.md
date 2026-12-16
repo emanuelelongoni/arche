@@ -121,6 +121,12 @@ The page works offline with or without scripts. Close the coordinates tab
 to resume your own notes. The [proof guide](../evidence/quarter-turn.md)
 contains answers.
 
+[Which taps leave no echo?](cyclic-tor.html#echo) asks which inputs
+a counter can miss. [Swap the dial](cyclic-tor.html#swap) to predict
+two new readings. Both questions and their hints work offline without
+scripts. Close the counters or evidence tab to resume your notes before
+reloading. The [proof guide](../evidence/cyclic-tor.md) includes answers.
+
 [Where can you walk?](presentation.html#walk) asks for a colouring
 of the integer grid. Try [a faster gear](presentation.html#gear) to
 compare the same operation over two scalar systems. Both tasks work
@@ -147,6 +153,12 @@ that [just adds](word-counts.html#counts), then check a proposed shortcut
 on the [six-hour clock](word-counts.html#clock). The page works offline
 with or without scripts. Keep the tab open to retain your attempt.
 The [proof guide](../evidence/word-counts.md) contains answers.
+
+[Which subgroup did I mean?](labels.html#labels) asks you to restore
+a faded mark on a group table. Try a [least-order question](labels.html#minimum)
+or start with [two panels](labels.html#extension). The three problems
+work offline without scripts. Close the other tab to return to your notes
+before reloading. The [proof guide](../evidence/labels.md) contains answers.
 
 [Which seat can you keep?](fixed-points.html) changes the moves on
 three seats. You can enter at [the orbit count](fixed-points.html#count)
@@ -344,8 +356,15 @@ basis. Then join two families and construct a functional. The
 [evidence guide](../evidence/basis-extension.md) marks the exact result
 available for a trace calculation.
 
+[How far can a compass reach?](straightedge.html) asks for two
+edges. Enter at [Aluffi VII, exercise 3.5](straightedge.html#ink),
+[the workshop](straightedge.html#build) or [a new order](straightedge.html#return).
+All four questions work offline with or without scripts. Close the other
+tab to resume the same notes before reload. The
+[proof guide](../evidence/straightedge.md) contains answers.
+
 [Can you send a root round a corner?](cube-routes.html) starts with
-the real cube root of two. Enter at [the missing number](cube-routes.html#missing),
+the real cube root of two. Enter at [one root or all](cube-routes.html#missing),
 [the permutation test](cube-routes.html#moves), [a subgroup series](cube-routes.html#series)
 or [a swap](cube-routes.html#exchange). These work offline with or without scripts.
 Close each detour or evidence tab to resume the same notes.
@@ -644,6 +663,16 @@ open to retain your writing through a detour to sets. It works offline
 with or without scripts. The [proof guide](../evidence/baire.md)
 contains solutions and the exact source location.
 
+## Can one meter carry the signal? · M036
+
+Try [the cable](singular.html#meter). Follow the first hint to
+the rail problem, then close that tab to recover the same notes.
+Start at [the two drawings](singular.html#bases) to compare ordered
+singular value decompositions, or at [the integer dial](singular.html#grid)
+to test what survives on a grid. Each question includes its own inputs.
+Keep the tab open. Reloading clears unsaved work. The
+[proof guide](../evidence/singular.md) contains answers.
+
 ## Keep an attempt open while checking a proof
 
 Keep the lesson tab open. An evidence link can download a file or open
@@ -665,6 +694,19 @@ to `lessons()` and any separate scripted question URLs to `variants`.
 Set `ARCHE_M099_ARCHIVE=1` to include the historical comparison when
 its pinned Git revision is present. With the pinned Lean cache available,
 `ARCHE_REBUILD=1` also builds and visits each dated proof snapshot.
+
+To check one static reading, pass its exact filename without `.html`.
+For example, from the repository root run
+
+```sh
+ARCHE_EVIDENCE_READING=cube-routes NODE_PATH="$PWD/build/study/node_modules" node --test tests/evidence-notes.test.cjs
+```
+
+This checks its scripted and native entries, including any question variants.
+Unknown names and readings without notes fail. Check the named subtests and
+visit totals. Filtering by a child name with `--test-name-pattern` can skip
+the parent and report success without following any links. Leave
+`ARCHE_EVIDENCE_READING` unset for all readings and generated pages.
 
 ## Reproduce the checks
 

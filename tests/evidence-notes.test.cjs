@@ -6,13 +6,21 @@ const { test } = require('node:test')
 const { pathToFileURL } = require('node:url')
 const { chromium } = require('playwright')
 
+const focus = process.env.ARCHE_EVIDENCE_READING
+
 function lessons() {
   const study = 'library/study/'
+  const pages = readdirSync(study).filter(f => f.endsWith('.html') && !f.endsWith('.template.html'))
+  if (focus !== undefined) {
+    const file = focus + '.html'
+    assert.ok(pages.includes(file), 'Unknown evidence reading: ' + focus)
+    return [study + file]
+  }
   const build = (tool, ...args) =>
     execFileSync('python3', ['tools/' + tool + '.py', ...args], { encoding: 'utf8' }).trim()
   const registered = readdirSync('library/evidence/routes').filter(f => f.endsWith('.json')).map(f => f.slice(0, -5))
   return [
-    ...readdirSync(study).filter(f => f.endsWith('.html') && !f.endsWith('.template.html')).map(f => study + f),
+    ...pages.map(f => study + f),
     build('function_reading'), build('product_reading'), build('orbit_reading'),
     build('orbit_reading', '--without-example'), build('paired_reading'),
     ...(process.env.ARCHE_M099_ARCHIVE === '1' ? [build('paired_reading', '--archive')] : []),
@@ -56,16 +64,24 @@ async function inspect(page, link, expected) {
         after.open.length + '/' + before.open.length + ' disclosures')
     }
     assert.ok(tab || file, 'Could not open ' + target)
-    if (tab) {
-      await tab.waitForLoadState()
-      assert.equal(tab.url(), target)
-      assert.equal(await tab.evaluate(() => window.opener === null), true)
-      assert.match(await tab.locator('body').innerText(), expected)
-      await tab.close()
-    } else {
-      assert.equal(file.url(), target)
-      assert.match(await readFile(await file.path(), 'utf8'), expected)
+    try {
+      if (tab) {
+        await tab.waitForLoadState()
+        assert.equal(tab.url(), target)
+        assert.equal(await tab.evaluate(() => window.opener === null), true)
+        assert.match(await tab.locator('body').innerText(), expected)
+      } else {
+        assert.equal(file.url(), target)
+        assert.match(await readFile(await file.path(), 'utf8'), expected)
+      }
+    } finally {
+      // A file download can win the event race and still open a blank
+      // tab. Each reading owns its context, so close both kinds of visit.
+      for (const guest of page.context().pages()) {
+        if (guest !== page) await guest.close()
+      }
     }
+    assert.equal(page.context().pages().length, 1, 'Evidence visit left a tab open for ' + target)
     assert.deepEqual(await state(page), before)
     assert.ok(await link.evaluate(a => a === document.activeElement))
     return Boolean(file)
@@ -75,7 +91,7 @@ async function inspect(page, link, expected) {
   }
 }
 
-test('return from local proof evidence to the same unfinished ring argument', async t => {
+test('return from local proof evidence to the same unfinished ring argument', { skip: focus !== undefined }, async t => {
   const browser = await chromium.launch()
   t.after(() => browser.close())
   for (const javaScriptEnabled of [true, false]) {
@@ -159,10 +175,20 @@ async function exercise(page, route, scripted) {
   return { notes: notes.length, visits: indexes.length, downloads }
 }
 
-// The cubic keeps all attempts on one page but shows one question at a time.
-// Traverse the same document twice so every evidence visit protects all four notes.
-async function exerciseCube(page, url, route) {
-  const entries = ['#missing', '#moves', '#series', '#exchange']
+// These readings keep all attempts in one document and show one question at a time.
+// Traverse each twice so every evidence visit protects all the notes.
+const questionSets = {
+  'library/study/cube-routes.html': {
+    entries: ['#missing', '#moves', '#series', '#exchange'],
+    expected: /CubeRoutes|F\.p147-150\.cube/
+  },
+  'library/study/straightedge.html': {
+    entries: ['#double', '#ink', '#build', '#return'],
+    expected: /Straightedge/
+  }
+}
+
+async function exerciseQuestions(page, url, route, {entries, expected}) {
   const notes = []
   const visited = new Set()
   let visits = 0
@@ -187,16 +213,20 @@ async function exerciseCube(page, url, route) {
     assert.equal(await hints.count(), 2)
     await reveal(page, route.sources)
     const links = page.locator('a[href]:visible')
-    // Count links by their place on the page, including repeated destinations.
-    const files = await links.evaluateAll(all => all.flatMap((a, i) =>
-      a.protocol === 'file:' && !a.pathname.endsWith('.html')
-        ? [{ i, position: Array.from(document.links).indexOf(a) }] : []))
+    // Opening another answer can insert links before the shared sources.
+    // Count each occurrence within its question, including repeated destinations.
+    const files = await links.evaluateAll(all => all.flatMap((a, i) => {
+      if (a.protocol !== 'file:' || a.pathname.endsWith('.html')) return []
+      const section = a.closest('section')
+      const peers = all.filter(link => link.closest('section') === section)
+      return [{ i, position: [section?.id ?? 'shared', peers.indexOf(a)].join('/') }]
+    }))
     assert.ok(files.length)
     for (const { i, position } of files) {
       const link = links.nth(i)
       assert.equal(await link.getAttribute('target'), '_blank')
       assert.match(await link.getAttribute('rel'), /\bnoopener\b/)
-      if (await inspect(page, link, /CubeRoutes|F\.p147-150\.cube/)) downloads++
+      if (await inspect(page, link, expected)) downloads++
       visited.add(position)
       visits++
     }
@@ -215,39 +245,47 @@ const variants = {
 }
 
 test('unsaved notes survive local evidence visits on every offline reading', async t => {
-  const browser = await chromium.launch()
-  t.after(() => browser.close())
   const options = { offline: true, viewport: { width: 320, height: 720 } }
-  const native = await browser.newPage({ ...options, javaScriptEnabled: false })
-  const scripted = await browser.newPage(options)
-  native.setDefaultTimeout(4000)
-  scripted.setDefaultTimeout(4000)
   for (const path of lessons()) {
-    const url = pathToFileURL(path).href
-    await native.goto(url)
-    const route = await guide(native)
-    if (!route.notes) continue
-    assert.ok(route.files, path + ' has no evidence links')
-    if (path === 'library/study/cube-routes.html') {
-      for (const [mode, page] of [['without', native], ['with', scripted]]) {
-        await t.test(path + ' ' + mode + ' scripts', async sub => {
-          const result = await exerciseCube(page, url, route)
+    // Keep the attempts for a reading together. Release its browser and
+    // downloads even if a visit fails or times out.
+    const browser = await chromium.launch()
+    try {
+      const native = await browser.newPage({ ...options, javaScriptEnabled: false })
+      const scripted = await browser.newPage(options)
+      native.setDefaultTimeout(4000)
+      scripted.setDefaultTimeout(4000)
+      const url = pathToFileURL(path).href
+      await native.goto(url)
+      const route = await guide(native)
+      if (!route.notes) {
+        assert.equal(focus, undefined, path + ' has no notes to exercise')
+        continue
+      }
+      assert.ok(route.files, path + ' has no evidence links')
+      if (questionSets[path]) {
+        for (const [mode, page] of [['without', native], ['with', scripted]]) {
+          await t.test(path + ' ' + mode + ' scripts', async sub => {
+            const result = await exerciseQuestions(page, url, route, questionSets[path])
+            sub.diagnostic(result.notes + ' notes, ' + result.visits + ' visits, ' + result.downloads + ' downloads')
+          })
+        }
+        continue
+      }
+      const entries = route.articles.length ? route.articles : ['', ...(variants[path.split('/').pop()] || [])]
+      for (const entry of [null, ...entries]) {
+        await t.test(path + (entry === null ? ' without scripts' : entry + ' with scripts'), async sub => {
+          if (entry !== null) {
+            if (entry.startsWith('#')) await scripted.goto('about:blank')
+            await scripted.goto(url + entry)
+            if (entry.startsWith('#')) assert.ok(await scripted.locator(entry).isVisible())
+          }
+          const result = await exercise(entry === null ? native : scripted, route, entry !== null)
           sub.diagnostic(result.notes + ' notes, ' + result.visits + ' visits, ' + result.downloads + ' downloads')
         })
       }
-      continue
-    }
-    const entries = route.articles.length ? route.articles : ['', ...(variants[path.split('/').pop()] || [])]
-    for (const entry of [null, ...entries]) {
-      await t.test(path + (entry === null ? ' without scripts' : entry + ' with scripts'), async sub => {
-        if (entry !== null) {
-          if (entry.startsWith('#')) await scripted.goto('about:blank')
-          await scripted.goto(url + entry)
-          if (entry.startsWith('#')) assert.ok(await scripted.locator(entry).isVisible())
-        }
-        const result = await exercise(entry === null ? native : scripted, route, entry !== null)
-        sub.diagnostic(result.notes + ' notes, ' + result.visits + ' visits, ' + result.downloads + ' downloads')
-      })
+    } finally {
+      await browser.close()
     }
   }
 })

@@ -1,0 +1,21 @@
+id: x.fld.draw.build
+kind: problem
+cluster: straightedge
+status: draft
+body: Given z in the last field of a real quadratic tower, construct it from the unit segment. Build
+  subtraction, division and real square roots and explain multiplication.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: build
+references:
+- arche.draw.build
+requires:
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+- atom: fld.draw.tower
+  capability: read
+  reason: Read inclusions of real fields starting at ℚ with degree exactly two at each step.
+- atom: fld.draw.plane
+  capability: read
+  reason: Read Cartesian points, the line and circle equations and field of definition.

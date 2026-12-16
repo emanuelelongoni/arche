@@ -1,0 +1,42 @@
+id: mod.tor.recover
+kind: statement
+cluster: cyclic-tor
+status: draft
+body: For positive m,n, Tor₁(Cₘ,Cₙ) over ℤ identifies linearly with the kernel of x ↦ mx on Cₙ. In
+  this resolution it maps injectively to the input Cₙ with image that kernel.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: recover
+references:
+- A.p531-534.defect
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Interpret the right and left scalar actions by integer multiples.
+- atom: mod.balance.linear
+  capability: read
+  reason: Read linear arrows between ℤ-modules, including their input and output groups.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Use additive residues Cₙ with classes represented by integers.
+- atom: mod.tor.tensor
+  capability: read
+  reason: Read the tensor sign over ℤ with the second module held fixed.
+- atom: mod.tor.resolution
+  capability: read
+  reason: Read F₀ as the free term next to the resolved module.
+- atom: mod.balance.complex
+  capability: read
+  reason: Use homological degrees, with arrows towards lower degrees.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: Use a basis to recognise free integer modules, including zero.
+- atom: mod.balance.exact
+  capability: read
+  reason: Use the image and kernel criterion for exactness.
+- atom: mod.tor.recipe
+  capability: read
+  reason: Interpret the symbol Tor₁ with the first factor resolved.
+- atom: mod.balance.homology
+  capability: read
+  reason: Read cycles modulo boundaries in degree one.

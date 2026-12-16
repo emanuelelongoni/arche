@@ -1,0 +1,21 @@
+id: fld.draw.required
+kind: statement
+cluster: straightedge
+status: draft
+body: 'For any constructible real z, [ℚ(z) : ℚ] is a power of two.'
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: required
+references:
+- A.draw.divide
+- A.draw.power
+requires:
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+- atom: fld.choices.generator
+  capability: read
+  reason: Read the least generated field and minimal polynomial.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Interpret the degree as dimension over the indicated field.

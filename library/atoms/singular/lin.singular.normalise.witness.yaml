@@ -1,0 +1,34 @@
+id: lin.singular.normalise.witness
+kind: witness
+cluster: singular
+status: draft
+body: At n = 1 the two nonzero entries of (3,−4) force both entries of a proposed arrow to be nonzero.
+  Their integer squares sum to at least two, ruling out the unit condition for every choice of r.
+source:
+  path: library/sources/L.p429-432.grid.json
+  part: normalise.witness
+references:
+- arche.singular.repair
+requires:
+- atom: lin.singular.dial
+  capability: read
+  reason: Move both linked controls together for integer n.
+- atom: lin.singular.integer
+  capability: apply
+  reason: Use the two integer entries produced at each setting.
+- atom: lin.singular.module
+  capability: apply
+  reason: Use the lower bound one for the square of a nonzero integer.
+refutes: lin.singular.normalise
+steps:
+- id: twoSquares
+  output: The two entries working at one click force squared length at least two.
+- id: obstruction
+  output: Test any proposed rule at one.
+  after:
+  - twoSquares
+lean:
+  path: lean/Arche/Lessons/Linear/Singular.lean
+  declaration: Arche.Singular.obstruction
+  scope: One click rules out every unit grid arrow and every integer-valued reading function.
+object: lin.singular.dial

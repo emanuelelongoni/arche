@@ -1,0 +1,17 @@
+id: fld.draw.step
+kind: statement
+cluster: straightedge
+status: draft
+body: 'If x is real, x² lies in the real subfield F and x lies outside F, then [F(x) : F] = 2.'
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: step
+references:
+- arche.draw.double.answer
+requires:
+- atom: fld.choices.generator
+  capability: read
+  reason: Read the least generated field and minimal polynomial.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Interpret the degree as dimension over the indicated field.

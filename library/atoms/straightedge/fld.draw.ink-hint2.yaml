@@ -1,0 +1,21 @@
+id: fld.draw.ink-hint2
+kind: explanation
+cluster: straightedge
+status: draft
+body: Write ax + by + c = ex + fy + g = 0. Multiply the first by f and the second by b. Try the
+  other elimination and compare the denominators.
+source:
+  path: library/sources/A.xVII.3.5.json
+  part: ink-hint2
+references:
+- arche.draw.ink.help
+requires:
+- atom: fld.draw.plane
+  capability: read
+  reason: Read Cartesian points, the line and circle equations and field of definition.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use closure under real field operations and divide only by a nonzero number.
+- atom: x.fld.draw.ink
+  capability: read
+  reason: Keep all three parts and their order.

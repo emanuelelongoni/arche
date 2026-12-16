@@ -1,0 +1,49 @@
+id: lin.singular.fixed.witness
+kind: witness
+cluster: singular
+status: draft
+body: Take v = (3,4,0)/5, u = (3,−4)/5, w = (−4,3,0)/5, k = (0,0,1) and t = (4,3)/5. Check the rows
+  and columns of [v,w,k], [u,t] and [−v,k,w], [−u,−t] by dot products. Both pairs give ordered SVDs
+  with diagonal 25,0. Their second input columns differ at position three and their second output
+  columns at position one.
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: fixed.witness
+references:
+- arche.singular.drawings
+requires:
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: apply
+  reason: Expand both rows and compare squared lengths of real pairs and triples.
+- atom: lin.singular.svd
+  capability: read
+  reason: Read the ordered nonnegative diagonal and distinguish left from right columns.
+- atom: lin.singular.frame
+  capability: apply
+  reason: Use the orthonormal basis test, including the inverse identities for transposes.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Multiply compatible rectangular arrays row by column.
+- atom: lin.singular.choices
+  capability: apply
+  reason: Apply the arbitrary completion rule once for each sign.
+refutes: lin.singular.fixed
+steps:
+- id: frames
+  output: Verify the eight inverse identities.
+- id: complete
+  output: Use both sign choices.
+  after:
+  - frames
+- id: alternatives
+  output: Compare the second axes on both sides.
+  after:
+  - complete
+lean:
+  path: lean/Arche/Lessons/Linear/Singular.lean
+  declaration: Arche.Singular.alternatives
+  scope: Both full SVDs, both second-column inequalities and both negated leading columns.
+object: lin.singular.panel

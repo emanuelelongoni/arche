@@ -1,0 +1,24 @@
+id: mod.tor.tensor
+kind: definition
+cluster: cyclic-tor
+status: draft
+body: Over ℤ, put the right module A first and the left module B second. Use the tensor product A
+  ⊗ B with generators a ⊗ x and the bilinearity relations, including (ak) ⊗ x = a ⊗ (kx). Specify
+  linear maps out by bilinear rules on generators. Write f ⊗ id for the linear map sending a ⊗ x to
+  f(a) ⊗ x.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: tensor
+references:
+- A.p523-526.sides
+- A.p523-526.bilinear
+- A.p523-526.symbols
+- A.p527-530.spanning
+- A.p527-530.arrows
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Interpret the right and left scalar actions by integer multiples.
+- atom: mod.balance.linear
+  capability: read
+  reason: Read linear arrows between ℤ-modules, including their input and output groups.

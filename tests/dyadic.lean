@@ -84,11 +84,11 @@ example : mark 0 0 = 0 ∧ mark 0 1 = 1 ∧ mark 1 1 = 1/2 ∧
     mark 2 1 = 1/4 ∧ mark 2 3 = 3/4 := by norm_num [mark]
 
 example (n k : ℕ) :
-    ramp n k = {x : ℝ | x < k / 2^n} ∧
-    backwards n k = {x : ℝ | x < 2 - k / 2^n} := ⟨rfl,rfl⟩
+    ramp n k = {x : ℝ | x < (k:ℝ) / 2^n} ∧
+    backwards n k = {x : ℝ | x < 2 - (k:ℝ) / 2^n} := ⟨rfl,rfl⟩
 
 example (x : X) :
-    reading U x = sInf {r : ℝ | r = 1 ∨ ∃ n k : ℕ, r = k / 2^n ∧ x ∈ U n k} := rfl
+    reading U x = sInf {r : ℝ | r = 1 ∨ ∃ n k : ℕ, r = (k:ℝ) / 2^n ∧ x ∈ U n k} := rfl
 
 example (x : X) (n k : ℕ) (hx : x ∈ U n k) :
     reading U x ∈ Icc (0:ℝ) 1 ∧ reading U x ≤ mark n k :=

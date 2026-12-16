@@ -73,3 +73,15 @@ def test_solve_each_task_with_only_the_inputs_named_for_that_entry():
     assert witness["refutes"] == "top.dyadic.reverse"
     assert needs(witness)["top.dyadic.backwards"] == "apply"
     assert needs(entry("x.top.dyadic.reverse.solution"))[witness["id"]] == "apply"
+
+
+def test_detours_do_not_gate_each_other_or_the_example():
+    for part in ("formula", "formula.proof", "reverse", "reverse.witness"):
+        uses = needs(entry("top.dyadic." + part))
+        assert {"top.dyadic.rooms", "top.dyadic.marks", "top.dyadic.reading",
+                "top.family.line", "top.family.compact"} <= uses.keys()
+        assert "top.baire.plan" not in uses and "cat.polarity.building" not in uses
+    for part, local, other in [("keys", "cat.polarity.building", "top.baire.plan"),
+                               ("balls", "top.baire.plan", "cat.polarity.building")]:
+        uses = needs(entry("top.dyadic." + part))
+        assert local in uses and other not in uses

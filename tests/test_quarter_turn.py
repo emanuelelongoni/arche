@@ -49,3 +49,11 @@ def test_intact_exercise_and_selected_answer_are_distinct_from_the_added_task():
     for task in ("nine", "shortest"):
         assert result["detail"]["parts"][task]["solutions"] == [f"x.lin.turn.{task}.solution"]
     assert result["release"]["completed"] == 0
+
+
+def test_the_new_eigenvector_argument_is_not_ascribed_to_roman():
+    result = read("source.py", "lin.turn.families")
+    assert result["appearances"] == ["arche.turn.split"]
+    original = result["occurrences"]["arche.turn.split"]
+    assert original["role"] == "independent-solution"
+    assert "families.proof" in original["parts"]

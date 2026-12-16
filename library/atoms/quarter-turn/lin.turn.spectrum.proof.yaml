@@ -2,9 +2,8 @@ id: lin.turn.spectrum.proof
 kind: proof
 cluster: quarter-turn
 status: draft
-body: Read y = λx, then −x = λy. If x vanishes so does y. Substitute and cancel x to get λ² + 1
-  = 0. Conversely these equations work for (x, λx) with any x ≠ 0 and any root. Real squares exclude
-  roots. Factor as (λ − i)(λ + i) over ℂ. Each root works already with x = 1.
+body: The first slot forces y = λx and x ≠ 0. Substituting in −x = λy gives λ² + 1 = 0, impossible
+  over ℝ. The complex column test allows only ±i and choosing x = 1 gives each.
 source:
   path: library/sources/L.p175-178.turn.json
   part: spectrum.proof
@@ -21,27 +20,29 @@ requires:
 - atom: lin.turn.fields
   capability: apply
   reason: Use cancellation for nonzero factors, real order and i² = −1 at their respective steps.
+- atom: lin.turn.families
+  capability: apply
+  reason: Classify the complex eigenpairs and choose x = 1.
 steps:
 - id: slots
-  output: Eliminate y and prove both directions with x nonzero.
+  output: Eliminate y before cancelling x.
 - id: noReal
-  output: Use nonnegativity of a real square.
+  output: Use nonnegativity of the real square.
   after:
   - slots
-- id: factor
-  output: Factor the same quadratic over ℂ.
+- id: allComplex
+  output: Read off the complex multipliers.
   after:
   - noReal
-- id: allComplex
-  output: Substitute the two roots in the iff.
-  after:
-  - factor
 - id: both
   output: Take x = 1 for each root.
   after:
   - allComplex
+- id: fieldSpectra
+  output: Characterise both spectra.
+  after:
+  - both
 lean:
   path: lean/Arche/Lessons/Linear/QuarterTurn.lean
-  declaration: Arche.QuarterTurn.spectra
-  scope: No real eigenpair, both complex witnesses and the full iff for every complex column and
-    scalar.
+  declaration: Arche.QuarterTurn.fieldSpectra
+  scope: Empty real spectrum and equivalence for every candidate complex eigenvalue.

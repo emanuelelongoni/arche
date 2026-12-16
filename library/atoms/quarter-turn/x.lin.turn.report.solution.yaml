@@ -23,7 +23,10 @@ requires:
   reason: Check the inference on J.
 - atom: lin.turn.spectrum
   capability: apply
-  reason: Supply all roots and their eigenvectors.
+  reason: Supply all roots.
+- atom: lin.turn.families
+  capability: apply
+  reason: Supply the corresponding complex eigenvectors.
 steps:
 - id: clockDet
   output: Use both determinants.

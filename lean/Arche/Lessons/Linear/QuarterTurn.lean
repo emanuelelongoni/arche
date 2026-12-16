@@ -77,9 +77,21 @@ theorem allComplex (z : ℂ) (v : Plane ℂ) :
       (z = Complex.I ∨ z = -Complex.I) ∧ v 0 ≠ 0 ∧ v 1 = z * v 0 := by
   rw [slots, factor]
 
+theorem multiple (z x : ℂ) : ![x, z * x] = x • ![1, z] := by
+  funext j
+  fin_cases j <;> simp [mul_comm]
+
 theorem both (z : ℂ) (hz : z = Complex.I ∨ z = -Complex.I) :
     ![1, z] ≠ (0 : Plane ℂ) ∧ turn ℂ *ᵥ ![1, z] = z • ![1, z] :=
   (allComplex _ _).mpr ⟨hz, one_ne_zero, (mul_one z).symm⟩
+
+theorem fieldSpectra :
+    (∀ r : ℝ, ¬ ∃ v : Plane ℝ, v ≠ 0 ∧ turn ℝ *ᵥ v = r • v) ∧
+    ∀ z : ℂ, (∃ v : Plane ℂ, v ≠ 0 ∧ turn ℂ *ᵥ v = z • v) ↔
+      z = Complex.I ∨ z = -Complex.I := by
+  refine ⟨noReal, fun z => ⟨?_, fun h => ⟨_, both z h⟩⟩⟩
+  rintro ⟨v, h⟩
+  exact ((allComplex z v).mp h).1
 
 /-- On taking real and imaginary parts, the i-equation interchanges two real arrows. -/
 theorem compareParts (v : Plane ℂ) (h : turn ℂ *ᵥ v = Complex.I • v) :
@@ -133,18 +145,23 @@ theorem arrows :
       (z = Complex.I ∨ z = -Complex.I) ∧ v 0 ≠ 0 ∧ v 1 = z * v 0) ∧
     (∀ z : ℂ, z = Complex.I ∨ z = -Complex.I →
       ![1, z] ≠ (0 : Plane ℂ) ∧ turn ℂ *ᵥ ![1, z] = z • ![1, z]) ∧
+    (∀ z x : ℂ, ![x, z * x] = x • ![1, z]) ∧
     (fun j => (![1, Complex.I] j).re) = east ∧
     (fun j => (![1, Complex.I] j).im) = north ∧
     turn ℝ *ᵥ east = -north ∧ turn ℝ *ᵥ north = east ∧
     ∀ v : Plane ℝ, v = v 0 • east + v 1 • north ∧
       turn ℝ *ᵥ v = v 1 • east - v 0 • north :=
-  ⟨extendTick, spectra.1, spectra.2.1, spectra.2.2, planeAgain⟩
+  ⟨extendTick, spectra.1, spectra.2.1, spectra.2.2, multiple, planeAgain⟩
 
 
 /-- Compute det(tI − J) over the indicated field, including ℝ and ℂ. -/
 theorem clockDet (K : Type*) [Field K] : (turn K).charpoly = X ^ 2 + 1 := by
   rw [Matrix.charpoly, det_fin_two]
-  simp [turn, charmatrix_apply, diagonal_apply, sq]
+  simp [turn, sq]
+
+theorem extendDet :
+    ((turn ℝ).charpoly.map (algebraMap ℝ ℂ)) = (turn ℂ).charpoly := by
+  simp [clockDet]
 
 /-- The extension-root test passes for i, while the real eigenvalue test fails. -/
 theorem falseReport : (turn ℂ).charpoly.IsRoot Complex.I ∧
@@ -182,7 +199,7 @@ theorem quadraticMin {A : Two K} (ha : A 0 1 = 1) {p : K[X]} (hm : p.Monic)
   apply minpoly.unique K A hm hp
   intro q hq hz
   rw [degree_eq_natDegree hm.ne_zero, degree_eq_natDegree hq.ne_zero, hd]
-  apply WithBot.coe_le_coe.mpr
+  suffices 2 ≤ q.natDegree from WithBot.coe_le_coe.mpr this
   have hpos := positive hq hz
   by_contra! h
   have hl : q.natDegree = 1 := by omega
@@ -192,7 +209,7 @@ theorem quadraticMin {A : Two K} (ha : A 0 1 = 1) {p : K[X]} (hm : p.Monic)
 theorem clockMin (K : Type*) [Field K] : minpoly K (turn K) = X ^ 2 + 1 := by
   apply quadraticMin (show turn K 0 1 = 1 from rfl)
   · simpa using (monic_X_pow_add_C (1 : K) (n := 2) (by decide))
-  · simpa using (natDegree_X_pow_add_C (r := (1 : K)) (n := 2))
+  · simp
   · simp [twice]
 
 theorem fieldReport :
@@ -218,7 +235,7 @@ theorem move (v : Plane ℝ) : shear *ᵥ v = ![v 0 + v 1, v 1] := by
 theorem triangular (a b d : ℝ) :
     (!![a, b; 0, d]).charpoly = (X - C a) * (X - C d) := by
   rw [Matrix.charpoly, det_fin_two]
-  simp [charmatrix_apply, diagonal_apply]
+  simp
 
 theorem sameDet :
     (1 : Two ℝ).charpoly = (X - 1) ^ 2 ∧ shear.charpoly = (X - 1) ^ 2 := by
@@ -235,7 +252,7 @@ theorem nine : (1 : Two ℝ).charpoly = (X - 1) ^ 2 ∧ shear.charpoly = (X - 1)
   rintro ⟨P, h⟩
   rw [conjugate] at h
   have entry := congrArg (fun A : Two ℝ => A 0 1) h
-  simp [shear, Matrix.one_apply] at entry
+  simp [shear] at entry
 
 theorem repeated :
     east ≠ 0 ∧ (1 : Two ℝ) *ᵥ east = east ∧ shear *ᵥ east = east ∧

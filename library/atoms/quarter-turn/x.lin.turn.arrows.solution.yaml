@@ -17,7 +17,10 @@ requires:
   reason: Verify agreement on real columns.
 - atom: lin.turn.spectrum
   capability: apply
-  reason: Classify both sets of eigenpairs.
+  reason: Classify both sets of multipliers.
+- atom: lin.turn.families
+  capability: apply
+  reason: Recover every arrow and write (x, λx) = x(1, λ).
 - atom: lin.turn.plane
   capability: apply
   reason: Read the two real directions without dropping either one.
@@ -28,10 +31,14 @@ steps:
   output: Classify the two spectra and all complex arrows.
   after:
   - extendTick
+- id: multiple
+  output: Rewrite the column as a multiple of the chosen one.
+  after:
+  - spectra
 - id: planeAgain
   output: Recover both axes and their span.
   after:
-  - spectra
+  - multiple
 lean:
   path: lean/Arche/Lessons/Linear/QuarterTurn.lean
   declaration: Arche.QuarterTurn.arrows

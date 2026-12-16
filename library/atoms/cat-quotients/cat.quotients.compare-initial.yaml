@@ -1,0 +1,21 @@
+id: cat.quotients.compare-initial
+kind: statement
+cluster: cat-quotients
+status: draft
+body: For any initial pairs (p, P), (q, Q) for the same relation on A there is exactly one bijection
+  u from P to Q with u ∘ p = q.
+source:
+  path: library/sources/A.p057-060.claim.json
+  part: compare-initial
+references:
+- arche.quotients.initial
+requires:
+- atom: cat.quotients.bijection
+  capability: read
+  reason: The comparison has to be bijective as a function of the underlying sets.
+- atom: cat.quotients.category
+  capability: read
+  reason: Specify the same category of compatible maps.
+- atom: cat.quotients.ends
+  capability: read
+  reason: Both pairs must be initial.

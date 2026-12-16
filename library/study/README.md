@@ -54,6 +54,14 @@ Choose the short route if you already know composition. Smith's challenge
 can be attempted separately. The [evidence guide](../evidence/pair-codes.md)
 links each proof to the source records and the pinned Lean checks.
 
+In [Which stamp goes on the ticket?](set-quotients.html), try the
+clerk’s instruction or [compare the two quotients](set-quotients.html#comparison).
+Use Aluffi’s class formula or the two factorisation laws. Then change
+the direction of the arrows in [I.5.5](set-quotients.html#practice).
+The product detour opens in another tab. Close it to resume your
+attempt. Notes last until reload. The [proof guide](../evidence/set-quotients.md)
+traces the two arguments and the failed triangle.
+
 In [What goes on the card?](evaluation.html), give a lamp its instructions
 before the beat arrives. Try the identity family or begin with the
 rehearsal. Check a silent performance, test a code for infinitely many
@@ -364,6 +372,7 @@ lake env lean ../tests/two_point_action.lean
 lake env lean ../tests/round_trips.lean
 lake env lean ../tests/opposite.lean
 lake env lean ../tests/pair_codes.lean
+lake env lean ../tests/set_quotients.lean
 lake env lean ../tests/evaluation.lean
 lake env lean ../tests/family.lean
 lake env lean ../tests/functions.lean

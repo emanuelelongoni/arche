@@ -1,0 +1,60 @@
+id: cat.quotients.comparison.proof-elements
+kind: proof
+cluster: cat-quotients
+status: draft
+body: Read the equality test in both directions. Set u([a]) = f(a) in I. Equal classes mean related inputs,
+  so the value is independent of the name. The formula fits the triangle and is forced by it on every
+  class. Conversely equal values mean related inputs, hence equal classes. That gives injectivity. Given
+  any y in I take a with f(a) = y, so [a] maps to y. Finally π is onto by construction, ι keeps each
+  value so is injective, and ι(u([a])) = f(a).
+source:
+  path: library/sources/A.p037-040.decomposition.json
+  part: comparison.proof-elements
+references:
+- A.p037-040.elements
+requires:
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Evaluate u ∘ π = r at each a to force u([a]), then compose with the inclusion to recover f.
+- atom: cat.quotients.bijection
+  capability: apply
+  reason: Prove injectivity and surjectivity separately to establish bijectivity.
+- atom: cat.quotients.class-test
+  capability: apply
+  reason: Use one direction for well-definedness and the other for injectivity.
+- atom: cat.quotients.same
+  capability: apply
+  reason: Translate between related inputs and equal values.
+- atom: cat.quotients.projection
+  capability: apply
+  reason: Check uniqueness on every class.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: Build a function from its graph, recover a preimage from image membership and restore the target.
+proves: cat.quotients.comparison
+steps:
+- id: define
+  output: Class equality implies equality of the proposed outputs.
+- id: force
+  output: The triangle determines every value.
+  after:
+  - define
+- id: inject
+  output: Reverse the implication to separate classes.
+  after:
+  - define
+- id: surject
+  output: A preimage supplies a class for every value in I.
+  after:
+  - define
+- id: restore
+  output: Compose with inclusion and record the outer map properties.
+  after:
+  - force
+  - inject
+  - surject
+lean:
+  declaration: Arche.SetQuotients.byElements
+  path: lean/Arche/Lessons/Category/SetQuotients.lean
+  scope: Theorem 2.7 by independence, injectivity and surjectivity. recover includes uniqueness and the
+    outer maps.

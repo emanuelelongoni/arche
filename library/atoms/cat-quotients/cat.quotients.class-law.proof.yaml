@@ -1,0 +1,44 @@
+id: cat.quotients.class-law.proof
+kind: proof
+cluster: cat-quotients
+status: draft
+body: Read the only possible formula before trying to define a function. Class equality makes π eligible.
+  Any factor must send [a] to φ(a), and every class has such a name. If [a] = [b] then a ∼ b, so eligibility
+  gives φ(a) = φ(b). The formula therefore assigns one output per class and satisfies the triangle. This
+  gives initiality.
+source:
+  path: library/sources/A.p057-060.claim.json
+  part: class-law.proof
+references:
+- A.p057-060.class-proof
+requires:
+- atom: cat.quotients.projection
+  capability: apply
+  reason: Every possible factor has its value forced on the entire target of π.
+- atom: cat.quotients.class-test
+  capability: apply
+  reason: Use both implications for eligibility of π and independence of a name.
+- atom: cat.quotients.category
+  capability: apply
+  reason: A unique factor for each eligible target supplies initiality.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: A single-valued total graph defines a function.
+proves: cat.quotients.class-law
+steps:
+- id: eligible
+  output: π takes equal values on equivalent inputs.
+- id: force
+  output: The triangle determines the answer on every class.
+- id: define
+  output: Class equality and eligibility make the answer independent of its name.
+- id: initial
+  output: Each target receives a unique arrow.
+  after:
+  - force
+  - define
+  - eligible
+lean:
+  declaration: Arche.SetQuotients.pilesInitial
+  path: lean/Arche/Lessons/Category/SetQuotients.lean
+  scope: Claim 5.5. classLaw uses forced before formula. The category test turns the law into initiality.

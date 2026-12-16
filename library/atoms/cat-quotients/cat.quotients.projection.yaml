@@ -1,0 +1,22 @@
+id: cat.quotients.projection
+kind: example
+cluster: cat-quotients
+status: draft
+body: Every member of the set of classes has form [a] for some a. Hence π reaches every member, including
+  vacuously if there are no classes.
+source:
+  path: library/sources/A.p037-040.decomposition.json
+  part: projection
+references:
+- A.p037-040.projection
+requires:
+- atom: cat.quotients.classes
+  capability: apply
+  reason: The definition supplies a name for each class.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: Recognise surjectivity onto the stated target.
+lean:
+  declaration: Arche.SetQuotients.classOnto
+  path: lean/Arche/Lessons/Category/SetQuotients.lean
+  scope: Every literal equivalence class is reached.

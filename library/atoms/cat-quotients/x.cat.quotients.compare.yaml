@@ -1,0 +1,28 @@
+id: x.cat.quotients.compare
+kind: problem
+cluster: cat-quotients
+status: draft
+body: Compare the class projection and image map for equality of f-values. Find a compatible bijection,
+  decide uniqueness among all functions and recover f by the inclusion. Try the elementwise argument
+  and the two factorisation laws.
+source:
+  path: library/sources/A.p037-040.decomposition.json
+  part: x.compare
+references:
+- arche.quotients.attempt
+requires:
+- atom: cat.quotients.triangle
+  capability: read
+  reason: Interpret compatibility by comparing the route through a class with the direct image map.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: Interpret the request for a bijective translation.
+- atom: cat.quotients.maps
+  capability: read
+  reason: Distinguish im f from B and keep the inclusion.
+- atom: cat.quotients.same
+  capability: read
+  reason: Use equality of outputs as the relation.
+- atom: cat.quotients.classes
+  capability: read
+  reason: Form the class projection for this relation.

@@ -1,0 +1,18 @@
+id: cat.quotients.class-test
+kind: statement
+cluster: cat-quotients
+status: draft
+body: For an equivalence relation on A, [a] = [b] if and only if a ∼ b.
+source:
+  path: library/sources/A.p029-032.classes.json
+  part: class-test
+references:
+- A.p029-032.test
+requires:
+- atom: cat.quotients.classes
+  capability: read
+  reason: Interpret each side of the test.
+relations:
+- relation: illuminates
+  target: grp.order.classes-equal-or-disjoint
+  reason: This is the two-clause test without the intersection condition.

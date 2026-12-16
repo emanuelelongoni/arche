@@ -1,0 +1,27 @@
+id: cat.quotients.both
+kind: example
+cluster: cat-quotients
+status: draft
+body: Both sorting maps are initial for this relation. Apply the class law to the piles. The image argument
+  works directly on all stamps since both destinations occur. Each eligible request fixes a value on
+  each destination, independently of which ticket names it.
+source:
+  path: library/sources/A.p037-040.decomposition.json
+  part: both
+references:
+- arche.quotients.check
+requires:
+- atom: cat.quotients.data
+  capability: apply
+  reason: Every stamp has at least one ticket.
+- atom: cat.quotients.class-law
+  capability: apply
+  reason: The pile map is the class projection.
+- atom: cat.quotients.image-law.proof
+  capability: apply
+  reason: Use the same argument with all stops as target.
+object: cat.quotients.tickets
+lean:
+  declaration: Arche.SetQuotients.bothInitial
+  path: lean/Arche/Lessons/Category/SetQuotients.lean
+  scope: Both objects are initial. The second uses surjectivity of printed and the forced graph formula.

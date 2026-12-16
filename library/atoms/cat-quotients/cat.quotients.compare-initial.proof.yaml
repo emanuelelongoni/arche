@@ -1,0 +1,40 @@
+id: cat.quotients.compare-initial.proof
+kind: proof
+cluster: cat-quotients
+status: draft
+body: Apply the comparison of initial objects. The forward and reverse arrows satisfy u ∘ p = q and v
+  ∘ q = p. For instance (v ∘ u) ∘ p = v ∘ q = p. Likewise (u ∘ v) ∘ q = u ∘ p = q. Their composites are
+  identities in this category, hence inverse functions. The inverse criterion gives bijectivity. The
+  unique arrow from the first to the second already fixes u.
+source:
+  path: library/sources/A.p057-060.claim.json
+  part: compare-initial.proof
+references:
+- arche.quotients.initial
+requires:
+- atom: cat.quotients.initial-iso
+  capability: apply
+  reason: Obtain the two arrows and identify both composites.
+- atom: cat.quotients.category
+  capability: apply
+  reason: Read off the two triangles and the underlying inverse equations.
+- atom: grp.order.one-sided-inverses
+  capability: apply
+  reason: Use only part 3, from a two-sided inverse to bijectivity.
+proves: cat.quotients.compare-initial
+steps:
+- id: iso
+  output: Get the unique isomorphism in the category of triangles.
+- id: inverse
+  output: The two identity composites give inverse functions.
+  after:
+  - iso
+- id: unique
+  output: The underlying bijection is unique among compatible functions by the outgoing test.
+  after:
+  - inverse
+lean:
+  declaration: Arche.SetQuotients.compareInitial
+  path: lean/Arche/Lessons/Category/SetQuotients.lean
+  scope: Arbitrary initial pairs for the same relation. The underlying functions of the isomorphism supply
+    both inverse laws.

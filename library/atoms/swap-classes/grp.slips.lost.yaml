@@ -1,0 +1,21 @@
+id: grp.slips.lost
+kind: refuted-claim
+cluster: swap-classes
+status: draft
+body: For every group G, subgroup H ≤ G and instruction a ∈ G, the set of hah⁻¹ with h ∈ H is the
+  full class of a in G.
+source:
+  path: library/sources/A.p210-213.printer.json
+  part: lost
+references:
+- arche.slips.pin
+requires:
+- atom: grp.foundations.subgroup-conventions
+  capability: read
+  reason: Read H ≤ G as a restriction on the permitted labels.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Use the range of all gag⁻¹ as the class of a.
+- atom: grp.foundations.group
+  capability: read
+  reason: Form products and inverses of allowed labels.

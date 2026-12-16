@@ -1,0 +1,42 @@
+id: grp.slips.piles.proof
+kind: proof
+cluster: swap-classes
+status: draft
+body: Undo g at g(i), apply t, then restore g. The first two images exchange and the third stays
+  fixed. The six labels are distinct and exhaust the 3! possibilities. Reading g(3) gives 3 on e,t,
+  2 on v,r⁻¹ and 1 on u,r. This fixes the unordered pair exchanged in each case.
+source:
+  path: library/sources/A.p210-213.printer.json
+  part: piles.proof
+references:
+- arche.slips.labels
+requires:
+- atom: grp.slips.key
+  capability: read
+  reason: Use e, t, u, v, r and r⁻¹ in the printer’s convention.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Treat renamings as bijections and apply the rightmost first.
+- atom: grp.permutations.cycle
+  capability: compute
+  reason: Follow a swap or a three-cycle, including the inverse trip.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Six different labels exhaust S₃ because 3! = 6.
+proves: grp.slips.piles
+steps:
+- id: trace
+  output: The new swap exchanges the first two new names.
+- id: exhaust
+  output: All six labels are present.
+  after:
+  - trace
+- id: sort
+  output: The three values of g(3) distinguish the three swaps.
+  after:
+  - exhaust
+lean:
+  path: lean/Arche/Lessons/Actions/SwapClasses.lean
+  declaration: Arche.SwapClasses.piles
+  scope: rename traces all three names. key and seat exhaust all six labels and piles identifies
+    each fibre in both directions.

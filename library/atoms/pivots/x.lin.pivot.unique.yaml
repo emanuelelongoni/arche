@@ -1,0 +1,29 @@
+id: x.lin.pivot.unique
+kind: problem
+cluster: pivots
+status: draft
+body: Must two reduced matrices of the same size over a field agree if each row of either is a linear
+  combination of rows of the other?
+source:
+  path: library/sources/L.p377-380.unique.json
+  part: unique-task
+references:
+- arche.pivot.unique
+requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+- atom: lin.pivot.reduced
+  capability: read
+  reason: Read the leading position, isolated unit column and waiting rows.
+- atom: lin.pivot.space
+  capability: read
+  reason: Interpret the two systems of row combinations without assuming any inverse.
+- atom: lin.pivot.product
+  capability: read
+  reason: Read the coefficients expressing rows by left multiplication.
+task:
+  allowed: Use finite sums and matrix multiplication. No square shape or invertibility assumed.
+  hints:
+  - lin.pivot.unique-hint1
+  - lin.pivot.unique-hint2

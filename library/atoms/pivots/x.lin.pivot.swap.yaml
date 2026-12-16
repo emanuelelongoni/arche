@@ -1,0 +1,29 @@
+id: x.lin.pivot.swap
+kind: problem
+cluster: pivots
+status: draft
+body: Over a field take W with rows (0,1),(1,0). Show W has no LU factorisation. Does allowing an
+  upward row adjustment help?
+source:
+  path: library/sources/L.x12.5.json
+  part: swap
+references:
+- L.x12.5
+requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+- atom: lin.pivot.product
+  capability: read
+  reason: Read the coefficients expressing rows by left multiplication.
+- atom: lin.pivot.lu
+  capability: read
+  reason: Read the unit lower and upper triangular factors.
+- atom: lin.pivot.up
+  capability: read
+  reason: Distinguish the permitted directions of adjustment.
+task:
+  allowed: Use matrix multiplication and elementary adjustments.
+  hints:
+  - lin.pivot.swap-hint1
+  - lin.pivot.swap-hint2

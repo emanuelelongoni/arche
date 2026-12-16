@@ -1,0 +1,49 @@
+id: lin.pivot.compare.proof
+kind: proof
+cluster: pivots
+status: draft
+body: Use the distinct pairs for x = 0 and x = 1 giving the product U with only entry (1,1) nonzero
+  and equal to 1. U is reduced as this pivot is alone and both zero rows come last. Every reduced
+  matrix of that shape with its row space equals U by uniqueness.
+source:
+  path: library/sources/L.x12.6.json
+  part: compare.proof
+references:
+- arche.pivot.choice.compare
+requires:
+- atom: lin.pivot.lu
+  capability: apply
+  reason: Check the triangular shapes, lower diagonal and which matrix is their product.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Expand the matrix product as sums of row entries with the indicated coefficients.
+- atom: lin.pivot.reduced
+  capability: apply
+  reason: Identify rows with an earlier pivot and the isolated unit column of each.
+- atom: lin.pivot.space
+  capability: read
+  reason: Interpret the two systems of row combinations without assuming any inverse.
+- atom: lin.pivot.only.witness
+  capability: apply
+  reason: Keep the two pairs with the same product.
+- atom: lin.pivot.unique
+  capability: apply
+  reason: Conclude equality for every competing reduced matrix with this row space.
+proves: lin.pivot.compare
+steps:
+- id: pairs
+  output: Use the distinct pairs for x = 0 and x = 1 giving the product U with only entry (1,1)
+    nonzero and equal to 1.
+- id: shape
+  output: U is reduced as this pivot is alone and both zero rows come last.
+  after:
+  - pairs
+- id: compare
+  output: Every reduced matrix of that shape with its row space equals U by uniqueness.
+  after:
+  - shape
+lean:
+  path: lean/Arche/Lessons/Linear/Pivots.lean
+  declaration: Arche.Pivots.contrast
+  scope: The same three by three product over any field, two LU pairs, reducedness and equality
+    with every reduced matrix under mutual row combinations.

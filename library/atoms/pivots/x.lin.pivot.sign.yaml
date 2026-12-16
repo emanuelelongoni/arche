@@ -1,0 +1,27 @@
+id: x.lin.pivot.sign
+kind: problem
+cluster: pivots
+status: draft
+body: Over ℚ take rows (0,2,1), (1,3,2), (2,8,7). Is the determinant 4 or −4? Work downwards from
+  left to right with nonzero diagonal pivots, exchanging rows when necessary and adding multiples
+  of the pivot row below. Identify the forced exchange stage, each pivot and the sign.
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: sign
+references:
+- arche.pivot.sign
+requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+- atom: lin.pivot.det
+  capability: read
+  reason: Interpret the determinant of a square matrix over the given field.
+- atom: lin.pivot.triangle
+  capability: read
+  reason: Use the diagonal product at the end.
+task:
+  allowed: Only the stated downward moves and determinant rules. No cofactor expansion.
+  hints:
+  - lin.pivot.sign-hint1
+  - lin.pivot.sign-hint2

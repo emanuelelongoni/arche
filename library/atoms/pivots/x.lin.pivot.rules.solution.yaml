@@ -1,0 +1,52 @@
+id: x.lin.pivot.rules.solution
+kind: solution
+cluster: pivots
+status: draft
+body: One row contributes its scalar factor, even zero. Expand the equal sums to get the opposite
+  determinant on exchange. The repeated row in the extra term contributes zero on adjustment. No
+  inverse or division by two was needed.
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: rules.solution
+references:
+- arche.pivot.rules.answer
+requires:
+- atom: lin.pivot.det
+  capability: read
+  reason: Interpret the determinant of a square matrix over the given field.
+- atom: lin.pivot.rows
+  capability: apply
+  reason: Calculate new row entries by field arithmetic.
+- atom: lin.pivot.linear
+  capability: apply
+  reason: Split a sum or pull a scalar out of one row slot with all others fixed.
+- atom: lin.pivot.alternating
+  capability: apply
+  reason: Set terms with equal rows at distinct positions to zero.
+- atom: lin.pivot.scale.proof
+  capability: apply
+  reason: Move the scalar across the slot.
+- atom: lin.pivot.exchange.proof
+  capability: apply
+  reason: Use the repeated sum expansion.
+- atom: lin.pivot.adjust.proof
+  capability: apply
+  reason: Eliminate the term with repeated rows.
+solves: x.lin.pivot.rules
+steps:
+- id: scale
+  output: One row contributes its scalar factor, even zero.
+- id: exchange
+  output: Expand the equal sums to get the opposite determinant on exchange.
+  after:
+  - scale
+- id: adjust
+  output: The repeated row in the extra term contributes zero on adjustment. No inverse or division
+    by two was needed.
+  after:
+  - exchange
+lean:
+  path: lean/Arche/Lessons/Linear/Pivots.lean
+  declaration: Arche.Pivots.rules
+  scope: Three effects together for two distinct rows. The separate scale lemma applies with just
+    one row. No inverse or division by two.

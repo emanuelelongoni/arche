@@ -1,0 +1,58 @@
+id: x.lin.pivot.swap.solution
+kind: solution
+cluster: pivots
+status: draft
+body: Let x be the lower left entry of L and a the upper left entry of U. The first column of LU
+  reads (a,xa). The column of W forces a = 0 and xa = 1, impossible. Add the lower row to the upper
+  for rows (1,1),(1,0). Subtract the new upper from the lower for U with rows (1,1),(0,−1). L with
+  rows (1,0),(1,1) times U gives the changed matrix. Subtract the lower row of L from the upper.
+  This left factor has rows (0,−1),(1,1) and times U gives W, but −1 above the diagonal rules out
+  lower triangularity. Upward adjustment helps elimination only.
+source:
+  path: library/sources/L.x12.5.json
+  part: swap.solution
+references:
+- L.x12.5.answer
+- arche.pivot.swap.answer
+requires:
+- atom: lin.pivot.product
+  capability: apply
+  reason: Expand the matrix product as sums of row entries with the indicated coefficients.
+- atom: lin.pivot.lu
+  capability: apply
+  reason: Check the triangular shapes, lower diagonal and which matrix is their product.
+- atom: lin.pivot.up
+  capability: apply
+  reason: Apply the upward adjustment first, then one downward step.
+- atom: lin.pivot.blocked
+  capability: apply
+  reason: Rule out LU by the first column before changing W.
+solves: x.lin.pivot.swap
+steps:
+- id: column
+  output: Let x be the lower left entry of L and a the upper left entry of U. The first column of
+    LU reads (a,xa).
+- id: conflict
+  output: The column of W forces a = 0 and xa = 1, impossible.
+  after:
+  - column
+- id: lift
+  output: Add the lower row to the upper for rows (1,1),(1,0). Subtract the new upper from the lower
+    for U with rows (1,1),(0,−1).
+  after:
+  - conflict
+- id: undo
+  output: L with rows (1,0),(1,1) times U gives the changed matrix.
+  after:
+  - lift
+- id: recover
+  output: Subtract the lower row of L from the upper. This left factor has rows (0,−1),(1,1) and
+    times U gives W, but −1 above the diagonal rules out lower triangularity. Upward adjustment
+    helps elimination only.
+  after:
+  - undo
+lean:
+  path: lean/Arche/Lessons/Linear/Pivots.lean
+  declaration: Arche.Pivots.upwards
+  scope: No LU for W. Both adjustments, LU for the changed matrix, the undo operation on the left
+    factor, its product and failure of lower triangularity.

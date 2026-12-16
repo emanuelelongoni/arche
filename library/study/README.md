@@ -21,6 +21,13 @@ The reading works offline with or without scripts. Close the sensor
 or evidence tab to resume your notes. The [proof guide](../evidence/tube.md)
 contains answers.
 
+[Who lost the minus sign?](pivots.html) follows an exchange through
+a calculation. Start at the [last pivot](pivots.html#last),
+[reduced forms](pivots.html#unique), [Roman 12.5](pivots.html#swap) or
+[12.6](pivots.html#choice). All six questions work offline without scripts.
+Keep the tab open for notes. The [proof guide](../evidence/pivots.md)
+contains answers.
+
 [Who chose the unit?](bidual.html) asks two workshops to measure
 the same arrow. Start with [the square](bidual.html#square),
 [one star](bidual.html#single) or [a projection](bidual.html#rail).

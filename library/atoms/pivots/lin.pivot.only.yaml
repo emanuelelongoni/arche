@@ -1,0 +1,21 @@
+id: lin.pivot.only
+kind: refuted-claim
+cluster: pivots
+status: draft
+body: Over a given field every three by three matrix with an LU factorisation has only one pair
+  of factors.
+source:
+  path: library/sources/L.x12.6.json
+  part: only
+references:
+- arche.pivot.choice.answer
+requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+- atom: lin.pivot.lu
+  capability: read
+  reason: Read the unit lower and upper triangular factors.
+- atom: lin.pivot.product
+  capability: read
+  reason: Read the coefficients expressing rows by left multiplication.

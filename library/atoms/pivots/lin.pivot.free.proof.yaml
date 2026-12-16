@@ -1,0 +1,39 @@
+id: lin.pivot.free.proof
+kind: proof
+cluster: pivots
+status: draft
+body: If Rₖⱼ is nonzero, row k started earlier because column j is free. Its pivot column eₖ agrees
+  in S. Since P times eₖ selects column k, that column of P is eₖ. Column j of PR sums the columns
+  of P with coefficients Rₖⱼ. Drop zero terms and replace every remaining column by eₖ to recover
+  column j of R.
+source:
+  path: library/sources/L.p377-380.unique.json
+  part: free.proof
+references:
+- arche.pivot.unique.answer
+requires:
+- atom: lin.pivot.reduced
+  capability: apply
+  reason: Identify rows with an earlier pivot and the isolated unit column of each.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Expand the matrix product as sums of row entries with the indicated coefficients.
+proves: lin.pivot.free
+steps:
+- id: old
+  output: If Rₖⱼ is nonzero, row k started earlier because column j is free.
+- id: fix
+  output: Its pivot column eₖ agrees in S. Since P times eₖ selects column k, that column of P is
+    eₖ.
+  after:
+  - old
+- id: sum
+  output: Column j of PR sums the columns of P with coefficients Rₖⱼ. Drop zero terms and replace
+    every remaining column by eₖ to recover column j of R.
+  after:
+  - fix
+lean:
+  path: lean/Arche/Lessons/Linear/Pivots.lean
+  declaration: Arche.Pivots.freeColumn
+  scope: Any finite rectangular R over any field. Only R is reduced. One system of coefficients
+    suffices here.

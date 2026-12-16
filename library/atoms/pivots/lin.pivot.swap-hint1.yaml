@@ -1,0 +1,20 @@
+id: lin.pivot.swap-hint1
+kind: explanation
+cluster: pivots
+status: draft
+body: Which column alone could rule out a factorisation?
+source:
+  path: library/sources/L.x12.5.json
+  part: swap-hint1
+references:
+- arche.pivot.swap.hints
+requires:
+- atom: x.lin.pivot.swap
+  capability: read
+  reason: Keep the original task and permitted moves in view.
+- atom: lin.pivot.lu
+  capability: apply
+  reason: Check the triangular shapes, lower diagonal and which matrix is their product.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Expand the matrix product as sums of row entries with the indicated coefficients.

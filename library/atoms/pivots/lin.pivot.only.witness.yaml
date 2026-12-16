@@ -1,0 +1,42 @@
+id: lin.pivot.only.witness
+kind: witness
+cluster: pivots
+status: draft
+body: Let U have rows (1,0,0),(0,0,0),(0,0,0) and L rows (1,0,0),(0,1,0),(0,x,1). These have the
+  required shapes. The product has the first two rows of U unchanged. The last row is x times the
+  second row of U plus its third, hence zero. Thus LU = U. Choosing x = 0 and x = 1 gives different
+  lower factors at (3,2) and the same product.
+source:
+  path: library/sources/L.x12.6.json
+  part: only.witness
+references:
+- arche.pivot.choice.answer
+requires:
+- atom: lin.pivot.product
+  capability: apply
+  reason: Expand the matrix product as sums of row entries with the indicated coefficients.
+- atom: lin.pivot.lu
+  capability: apply
+  reason: Check the triangular shapes, lower diagonal and which matrix is their product.
+- atom: lin.pivot.rows
+  capability: apply
+  reason: Calculate new row entries by field arithmetic.
+refutes: lin.pivot.only
+steps:
+- id: hide
+  output: Let U have rows (1,0,0),(0,0,0),(0,0,0) and L rows (1,0,0),(0,1,0),(0,x,1). These have
+    the required shapes.
+- id: multiply
+  output: The product has the first two rows of U unchanged. The last row is x times the second
+    row of U plus its third, hence zero. Thus LU = U.
+  after:
+  - hide
+- id: distinguish
+  output: Choosing x = 0 and x = 1 gives different lower factors at (3,2) and the same product.
+  after:
+  - multiply
+lean:
+  path: lean/Arche/Lessons/Linear/Pivots.lean
+  declaration: Arche.Pivots.twoPairs
+  scope: Any field, two distinct unit lower factors with the same upper factor and product. invisible
+    checks every x.

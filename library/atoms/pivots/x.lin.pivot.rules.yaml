@@ -1,0 +1,30 @@
+id: x.lin.pivot.rules
+kind: problem
+cluster: pivots
+status: draft
+body: Over a field, derive how scaling, exchanging distinct rows and adding a multiple of another
+  row affect the determinant. Does the matrix need to be invertible? Does the argument divide by
+  two?
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: rules
+references:
+- arche.pivot.rules
+requires:
+- atom: lin.pivot.det
+  capability: read
+  reason: Interpret the determinant of a square matrix over the given field.
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+- atom: lin.pivot.linear
+  capability: read
+  reason: Read the one-row linearity input.
+- atom: lin.pivot.alternating
+  capability: read
+  reason: Read the equal-row vanishing input.
+task:
+  allowed: Assume only linearity in each row and alternation besides field arithmetic.
+  hints:
+  - lin.pivot.rules-hint1
+  - lin.pivot.rules-hint2

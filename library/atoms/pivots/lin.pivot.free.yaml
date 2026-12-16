@@ -1,0 +1,18 @@
+id: lin.pivot.free
+kind: statement
+cluster: pivots
+status: draft
+body: If R is reduced and S = PR agrees with R before a free column j of R, the two also agree at
+  j. No reducedness of S or reverse combinations are assumed.
+source:
+  path: library/sources/L.p377-380.unique.json
+  part: free
+references:
+- arche.pivot.unique.answer
+requires:
+- atom: lin.pivot.reduced
+  capability: read
+  reason: Read the leading position, isolated unit column and waiting rows.
+- atom: lin.pivot.product
+  capability: read
+  reason: Read the coefficients expressing rows by left multiplication.

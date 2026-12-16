@@ -1,0 +1,37 @@
+id: lin.pivot.adjust.proof
+kind: proof
+cluster: pivots
+status: draft
+body: Write D(u,v) for the determinant with all other rows fixed. Then D(u + cv,v) = D(u,v) + cD(v,v)
+  by row linearity. The second term vanishes by alternation, leaving the original determinant.
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: adjust.proof
+references:
+- L.p389-392.adjust
+requires:
+- atom: lin.pivot.det
+  capability: read
+  reason: Interpret the determinant of a square matrix over the given field.
+- atom: lin.pivot.rows
+  capability: apply
+  reason: Calculate new row entries by field arithmetic.
+- atom: lin.pivot.linear
+  capability: apply
+  reason: Split a sum or pull a scalar out of one row slot with all others fixed.
+- atom: lin.pivot.alternating
+  capability: apply
+  reason: Set terms with equal rows at distinct positions to zero.
+proves: lin.pivot.adjust
+steps:
+- id: split
+  output: Write D(u,v) for the determinant with all other rows fixed. Then D(u + cv,v) = D(u,v)
+    + cD(v,v) by row linearity.
+- id: repeat
+  output: The second term vanishes by alternation, leaving the original determinant.
+  after:
+  - split
+lean:
+  path: lean/Arche/Lessons/Linear/Pivots.lean
+  declaration: Arche.Pivots.adjust
+  scope: Two distinct positions, arbitrary scalar, no matrix inverse.

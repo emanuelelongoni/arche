@@ -21,7 +21,7 @@ theorem missed {i : X → Y} {p : Y} (r : (range i)ᶜ = {p})
   rw [← compl_compl (range i), r]
   exact compl_subset_compl.mpr (singleton_subset_iff.mpr hp)
 
-/-- WithPolet in any proposed target, before defining the topology of our model. -/
+/-- Determine the opens about p in any proposed target before constructing the model. -/
 theorem forced [CompactSpace Y] [T2Space Y] {i : X → Y} {p : Y}
     (hi : IsEmbedding i) (r : (range i)ᶜ = {p}) {U : Set Y} (hp : p ∈ U) :
     IsOpen U ↔ IsCompact (i ⁻¹' U)ᶜ := by

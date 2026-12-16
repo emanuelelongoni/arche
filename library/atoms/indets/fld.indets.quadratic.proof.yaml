@@ -1,0 +1,46 @@
+id: fld.indets.quadratic.proof
+kind: proof
+cluster: indets
+status: draft
+body: Freeze the last two slots of U² − VU + W at s and p. The coefficient of T² remains 1 in D,
+  so the resulting polynomial is nonzero. Reuse x² − sx + p = 0 from eliminating y. At y,
+  expand directly to get y² − (x + y)y + xy = 0.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: quadratic.proof
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.clues
+  capability: read
+  reason: Use the sum s and product p in E and the field D containing the two clues.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read powers, formal coefficients and the zero polynomial in one slot.
+- atom: fld.indets.slots
+  capability: read
+  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero
+    value.
+- atom: fld.indets.clue
+  capability: apply
+  reason: Reuse the identity at x obtained by eliminating y from the product.
+proves: fld.indets.quadratic
+steps:
+- id: freeze
+  output: Regard s and p as coefficients.
+  after: []
+- id: leading
+  output: The quadratic coefficient is one.
+  after:
+  - freeze
+- id: evaluate
+  output: Reuse the identity at x and expand directly at y.
+  after:
+  - leading
+lean:
+  path: lean/Arche/Lessons/Indets.lean
+  declaration: Arche.Indets.quadraticTest
+  scope: Test the quadratic coefficient over k(s,p), reuse the first root and expand at y.
+references:
+- arche.indets.product.answer

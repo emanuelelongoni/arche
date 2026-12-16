@@ -1,0 +1,19 @@
+id: fld.indets.algebraic
+kind: definition
+cluster: indets
+status: draft
+body: An element is algebraic over a field if some nonzero one-variable polynomial over that field
+  vanishes at it. Otherwise it is transcendental. An extension is algebraic if each of its elements
+  is algebraic over the base.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: algebraic
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Read a base and intermediate fields with their common arithmetic inside E.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read powers, formal coefficients and the zero polynomial in one slot.
+references:
+- F.indets.coefficient

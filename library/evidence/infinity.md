@@ -173,11 +173,22 @@ lake build Arche
 lake env lean ../tests/infinity.lean
 ```
 
+## Quantifiers after review
+
+Independent review of `23bd7d19` found two errors in the descriptions of the
+certificates. At each x, `recover` supplies at least one compact neighbourhood.
+The import test now checks the existential quantifier directly and exhibits
+two distinct compact neighbourhoods of zero in discrete ℕ, {0} and {0, 1}.
+The construction in `criterion` takes its target in the universe of X.
+The necessity argument `recover` allows Y in an independent universe.
+The theorem statements and proofs are unchanged. The sequence solution
+also spells out which set is the complement of an open about ∞.
+
 ## Writer checks
 
 The [22 import records](../../commission/coverage/B.p094-097.infinity.json)
 fingerprint the proof and statement, module, public import test and pins at
-`b85b72e0`. The prose, source metadata and transitive modules remain
+`eb02586e`. The prose, source metadata and transitive modules remain
 separate review inputs. The project build and import passed using the pinned
 cache on Lean 4.37.0-rc1, Mathlib `6ebcce37` and TauCeti `1ecb9b50` with
 its action-as-functor and Yoneda imports. All thirteen axiom queries

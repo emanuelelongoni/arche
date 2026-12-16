@@ -1,0 +1,36 @@
+id: fld.indets.pairwise.witness
+kind: witness
+cluster: indets
+status: draft
+body: Use x, y and their sum. Each of the three pairs is independent by reading back or undoing
+  substitution. The triple fails because W − U − V is nonzero and vanishes at these entries.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: pairwise.witness
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.independence
+  capability: read
+  reason: Use the polynomial test over the specified coefficients for the indicated list of entries.
+- atom: fld.indets.original
+  capability: apply
+  reason: A polynomial vanishing at x, y must be formally zero in X, Y.
+- atom: fld.indets.left
+  capability: apply
+  reason: Use independence of x and s via the substitution retaining x.
+- atom: fld.indets.right
+  capability: apply
+  reason: Use independence of y and s via the substitution retaining y.
+- atom: fld.indets.relation
+  capability: apply
+  reason: Use the nonzero three-slot polynomial that vanishes on the triple.
+refutes: fld.indets.pairwise
+object: fld.indets.variables
+lean:
+  path: lean/Arche/Lessons/Indets.lean
+  declaration: Arche.Indets.counterexample
+  scope: Every pair is independent and the ordered triple is dependent, for each field k.
+references:
+- arche.indets.pairs.answer

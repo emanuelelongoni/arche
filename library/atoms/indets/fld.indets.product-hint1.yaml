@@ -1,0 +1,21 @@
+id: fld.indets.product-hint1
+kind: explanation
+cluster: indets
+status: draft
+body: Use the sum to remove y from the product. What happens when you move every term to one side?
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: product-hint1
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.clues
+  capability: read
+  reason: Use the sum s and product p in E and the field D containing the two clues.
+- atom: fld.indets.slots
+  capability: read
+  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero
+    value.
+references:
+- arche.indets.product

@@ -1,0 +1,36 @@
+id: fld.indets.wording
+kind: explanation
+cluster: indets
+status: draft
+body: Roman’s base definition asks for independence and generation in the dependence relation. The
+  later tower description mentions transcendence of each entry over the base. Keep the joint requirement
+  from the first definition. Reading the individual condition alone as sufficient would accept x,
+  y and their sum.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: wording
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.basis-test
+  capability: read
+  reason: Check joint independence below the generated field and algebraicity above it.
+- atom: fld.indets.algebraic
+  capability: read
+  reason: Read a one-slot relation over the given field as algebraicity and its absence as transcendence.
+- atom: fld.indets.basis
+  capability: apply
+  reason: Use generation by x, y and transcendence of each of the three entries over k.
+- atom: fld.indets.relation
+  capability: apply
+  reason: Use the nonzero three-slot polynomial that vanishes on the triple.
+lean:
+  path: lean/Arche/Lessons/Indets.lean
+  declaration: Arche.Indets.separate
+  scope: Mathematical objection to individual transcendence as a sufficient lower test. Historical
+    interpretation is editorial.
+references:
+- F.indets.abstract
+- F.indets.basis
+- arche.indets.caution

@@ -1,0 +1,25 @@
+id: fld.indets.product-hint2
+kind: explanation
+cluster: indets
+status: draft
+body: Suppose T stands for either unknown. What should multiply it to give the product? Check the
+  coefficients when you change the base.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: product-hint2
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.clues
+  capability: read
+  reason: Use the sum s and product p in E and the field D containing the two clues.
+- atom: fld.indets.slots
+  capability: read
+  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero
+    value.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read powers, formal coefficients and the zero polynomial in one slot.
+references:
+- arche.indets.product

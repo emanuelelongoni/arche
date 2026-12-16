@@ -101,6 +101,7 @@ def test_public_imports_and_continuation_across_the_page_break():
         assert check["status"] == "scope-limited"
         assert check["declaration"] == f"Arche.Infinity.{declaration}"
         assert check["test"] == "tests/infinity.lean"
+        assert check["scope"] == atom(f"top.infinity.{part}.proof")["lean"]["scope"]
     continuation = block("B.p098-101")["detail"]["backlinks"]["B.p094-097.infinity"]
     assert continuation["owner"] == "B.p094-097"
     assert "B.p098-101.criterion" in continuation["occurrences"]

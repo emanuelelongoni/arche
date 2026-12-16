@@ -1,0 +1,18 @@
+id: top.sierpinski.audit
+kind: statement
+cluster: top-sierpinski
+status: draft
+body: For any spaces X and Y, h from X to Y is continuous if and only if every continuous f from
+  Y to S gives a continuous f ∘ h.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: audit
+references:
+- arche.sierpinski.audit
+requires:
+- atom: top.sierpinski.copy
+  capability: read
+  reason: Read the composite in the specified order.
+- atom: top.limits.continuity
+  capability: read
+  reason: Interpret continuity of the three functions.

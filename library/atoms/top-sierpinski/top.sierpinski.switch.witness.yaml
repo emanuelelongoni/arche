@@ -1,0 +1,42 @@
+id: top.sierpinski.switch.witness
+kind: witness
+cluster: top-sierpinski
+status: draft
+body: Keep the sites in S and reverse the values. Put 1 at site 0 and 0 at site 1. The zero-fibre
+  {1} is open in S, so the row is continuous into R. Its one-fibre {0} is absent from the opens
+  of S.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: switch.witness
+references:
+- arche.sierpinski.repair
+requires:
+- atom: top.sep.example
+  capability: apply
+  reason: At qualify and fail inspect the actual opens on the sites.
+- atom: top.sierpinski.zero
+  capability: apply
+  reason: At qualify test continuity into R.
+steps:
+- id: reverse
+  output: The zero-fibre is {1} and the one-fibre is {0}.
+- id: qualify
+  output: The first is open, making this a continuous row.
+  after:
+  - reverse
+- id: fail
+  output: The second is not open.
+  after:
+  - qualify
+lean:
+  path: lean/Arche/Lessons/Sierpinski.lean
+  declaration: Arche.Sierpinski.wrongKey
+  scope: Bool.not with the old source and new target. Includes both fibres, continuity and failure
+    of openness.
+refutes: top.sierpinski.switch
+object: top.sep.example
+relations:
+- relation: illuminates
+  target: top.sep.orient.witness
+  reason: The missing open {0} obstructs both the old reading rule and the reverse direction of
+    point detection.

@@ -1,0 +1,33 @@
+id: top.sierpinski.columns.proof
+kind: proof
+cluster: top-sierpinski
+status: draft
+body: Fix a site rather than a setting. By the pointwise test the family is continuous exactly
+  when each map z ↦ a(z)(x) to S is continuous. Its ones are precisely the settings where the patch
+  contains x. The test on the key says this map is continuous exactly when those settings form
+  an open in Z.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: columns.proof
+references:
+- arche.sierpinski.columns
+requires:
+- atom: top.family.test
+  capability: apply
+  reason: At fix use the pointwise criterion in both directions.
+- atom: top.sierpinski.test
+  capability: apply
+  reason: At mark apply the singleton test to each column, with domain Z.
+proves: top.sierpinski.columns
+steps:
+- id: fix
+  output: Test continuity of every column.
+- id: mark
+  output: Equivalently the ones in each column form an open in Z.
+  after:
+  - fix
+lean:
+  path: lean/Arche/Lessons/Sierpinski.lean
+  declaration: Arche.Sierpinski.columns
+  scope: Uses Arche.MapFamily.pointTest with the pointwise topology specified explicitly. No joint
+    continuity is asserted.

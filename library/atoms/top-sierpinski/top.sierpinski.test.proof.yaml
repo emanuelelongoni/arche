@@ -1,0 +1,31 @@
+id: top.sierpinski.test.proof
+kind: proof
+cluster: top-sierpinski
+status: draft
+body: Look for the only test that can fail. Continuity forces the inverse image of {1} to be open.
+  Conversely the other two inverse images, of ∅ and S, are ∅ and X, always open. The condition
+  accounts for all three opens.
+source:
+  path: library/sources/B.p022-025.sierpinski.json
+  part: test.proof
+references:
+- arche.sierpinski.reconstruct
+requires:
+- atom: top.sep.example
+  capability: apply
+  reason: At exhaust use the full list of opens on the key.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At require and exhaust use the definition in each direction and the two guaranteed opens.
+proves: top.sierpinski.test
+steps:
+- id: require
+  output: Continuity makes the ones open.
+- id: exhaust
+  output: The other two inverse images impose no conditions.
+  after:
+  - require
+lean:
+  path: lean/Arche/Lessons/Sierpinski.lean
+  declaration: Arche.Sierpinski.test
+  scope: Take b = true. Uses opens and the inverse-image criterion for arbitrary X.

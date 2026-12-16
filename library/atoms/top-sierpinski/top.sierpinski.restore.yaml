@@ -1,0 +1,19 @@
+id: top.sierpinski.restore
+kind: statement
+cluster: top-sierpinski
+status: draft
+body: For any space X its topology as a family of subsets of X is precisely { f⁻¹({1}) | f ∈ Top(X,
+  S) }.
+source:
+  path: library/sources/B.p022-025.sierpinski.json
+  part: restore
+references:
+- B.p022-025.sierpinski
+- B.p022-025.recovery
+requires:
+- atom: top.sierpinski.rows
+  capability: read
+  reason: Use the actual functions on the known set of sites.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the topology as a family of subsets.

@@ -1,0 +1,32 @@
+id: top.sierpinski.record.proof
+kind: proof
+cluster: top-sierpinski
+status: draft
+body: Determine the marked sites before checking continuity. For x in U the entry is 1, and for
+  x outside U it is 0. Thus the inverse image of {1} is U itself, open by hypothesis. This is the
+  only test left.
+source:
+  path: library/sources/B.p022-025.sierpinski.json
+  part: record.proof
+references:
+- arche.sierpinski.reconstruct
+requires:
+- atom: top.sierpinski.write
+  capability: apply
+  reason: At mark use both cases for the entry at x.
+- atom: top.sierpinski.test
+  capability: apply
+  reason: At qualify reduce continuity to openness of the marked patch.
+proves: top.sierpinski.record
+steps:
+- id: mark
+  output: The one-fibre is U.
+- id: qualify
+  output: Openness of U makes the row continuous.
+  after:
+  - mark
+lean:
+  path: lean/Arche/Lessons/Sierpinski.lean
+  declaration: Arche.Sierpinski.record
+  scope: Take b = true. The companion readWrite proves the exact inverse image before record applies
+    test.

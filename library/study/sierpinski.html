@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What survived the survey? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<style>
+  main { overflow-wrap: anywhere }
+  nav a, p a { display: inline }
+  nav { line-height: 2 }
+  .formula { color: var(--green); text-align: center }
+</style>
+<script defer src="reader.js"></script>
+<header><strong>Archē</strong> Topology · Open sets</header>
+<main>
+<div class="meta">A survey in two colours <span>Draft</span></div>
+<h1>What survived the survey?</h1>
+<p class="lead">You still have the names of all the sites. You’ve lost
+the list of open patches. But you have a file of survey results, each
+one a row of zeroes and ones with a column for every site. Could you
+restore the entire list?</p>
+<nav aria-label="Ways in" class="note">
+<a href="#file">Try the file</a> · <a href="#switch">Change the key</a> ·
+<a href="#move">Try new sites</a> · <a href="#column">Hold a site fixed</a>
+</nav>
+<fieldset>
+<legend>Choose a start</legend>
+<label><input name="start" type="radio" value="learn" checked> Start with subsets</label>
+<label><input name="start" type="radio" value="known"> I know inverse images</label>
+</fieldset>
+<div class="guided">
+<p>Take the sites as a set X. A <strong>topology</strong> is a choice of
+subsets called open sets, or patches here. It includes ∅ and X.
+Any union of open sets is open, as is any finite intersection.</p>
+<p>Imagine circling some possible results in a survey key. Run your
+finger along one row and mark every column whose entry you circled.
+The sites you’ve marked form the <strong>inverse image</strong>
+of those results. You can do this even if several sites give the same answer.</p>
+</div>
+<p>For a map f, write f⁻¹(V) for the set of inputs with output in V.
+A map between topological spaces is continuous if every open set in
+the target has open inverse image.</p>
+<p class="note">Use sets and functions throughout. Edit or clear your
+own ideas in this tab until reload. No upload or automatic marking.
+If you find another method, check it against both round trips.</p>
+
+<section id="file" aria-labelledby="patches">
+<h2 id="patches">Can you recover every patch?</h2>
+<p>The key is the Sierpiński space S = {0, 1}. Its opens are
+<strong>∅, {1}, S</strong>. The file contains exactly the continuous
+functions f from X to S, one row per function. Write Top(X, S) for
+this set. Allow any space X, even one with infinitely many sites.</p>
+<p>Give a rule turning each row into an open patch. Can every open
+patch be recorded, and in just one way? Prove that your two rules
+really undo each other. Recover the topology on the named sites.
+How many rows and how many opens if X is empty?</p>
+<label for="recovery">My recovery rule and its inverse</label>
+<textarea id="recovery" rows="3" autocomplete="off"></textarea>
+<details><summary>File hint 1 · What does the key test?</summary><div>
+<p>Try all three opens in the key. Which of their inverse images
+could possibly tell you something about the row?</p>
+</div></details>
+<details><summary>File hint 2 · Fill one column</summary><div>
+<p>Circle the entry 1 in the key. If you know exactly which sites
+you should mark, do you have a choice of entry at any site?</p>
+</div></details>
+<details class="solution"><summary>Restore the file</summary><div>
+<h3>Read the ones</h3>
+<p>Only one open in the key can do any work. The inverse images of ∅
+and S are always ∅ and X, both open. So an arbitrary row f is
+continuous exactly when its <strong>one-fibre</strong>, the set
+f⁻¹({1}) of sites reading 1, is open. This test works both ways
+because we checked every open in S.</p>
+<h3>Write a row</h3>
+<p>Take any open patch U. Write its characteristic function χ<sub>U</sub>
+(pronounced “chi sub U”) by putting 1 at each site in U and 0 everywhere
+else. Reading the ones gives U back, point by point. So the three
+inverse images are ∅, U and X. Your row is continuous and belongs
+to the file.</p>
+<h3>Check the other round trip</h3>
+<p>Start instead with a row f and read off its patch. At a site x
+where f gives 1, the site belongs to the patch and you write 1 again.
+At a site where f gives 0, it lies outside and you write 0 again.
+That accounts for every column. Two rows giving the same patch
+would both have to be the very row you write back.</p>
+<p>We have a bijection. The topology on X is exactly the family</p>
+<p class="formula">{ f⁻¹({1}) | f ∈ Top(X, S) }.</p>
+<p>Here the bar means “as f runs through”. Keeping the column names
+matters. This recipe uses the functions on X, down to which entry
+belongs to which site.</p>
+<h3>No sites</h3>
+<p>There’s still <em>one</em> row, the empty function. With no
+columns two rows can’t differ. Its one-fibre is ∅, which is open,
+so the row qualifies. There’s also just one subset, ∅ = X, so one
+open. Counting the two constant descriptions as two functions
+would give a spurious extra row.</p>
+<a href="#recovery">Resume my recovery</a>
+</div></details>
+</section>
+
+<section id="switch" aria-labelledby="change">
+<h2 id="change">What if the key changes?</h2>
+<p>A second team uses R = {0, 1} with opens ∅, <strong>{0}</strong>, R.
+You receive exactly the continuous rows g from a space X to R.
+Your colleague still marks the ones. What sort of subset does
+this always give? Could it fail to be open?</p>
+<p>Try two sites, 0 and 1, with opens ∅, <strong>{1}</strong>, {0, 1}
+on the sites themselves. Fill in an actual row to settle the dispute.
+Then repair <em>both</em> the reading and writing rules for any X,
+including the empty survey.</p>
+<p class="note">Keep the site's name separate from the entry in its
+column. You can compare the same sites in
+<a href="separation.html#alarms" target="_blank" rel="noopener">two alarms</a>.
+That problem asks which site can be singled out by an open. Close the new
+tab to return.</p>
+<label for="proposal">My row and my repair</label>
+<textarea id="proposal" rows="3" autocomplete="off"></textarea>
+<details><summary>Key hint 1 · Keep one rule fixed</summary><div>
+<p>Look at what continuity asks of the sites reading 0. What is
+their relationship to the sites your colleague marks?</p>
+</div></details>
+<details><summary>Key hint 2 · Keep the sites fixed</summary><div>
+<p>Can you make the zeroes pick out site 1 alone? Now try to do
+the same job for a whole open patch in another survey.</p>
+</div></details>
+<details class="solution"><summary>Repair the key</summary><div>
+<h3>Diagnose the old rule</h3>
+<p>As before, ∅ and the whole key impose no conditions. Now it’s
+g⁻¹({0}) that must be open, and that suffices. So the ones form a
+<strong>closed</strong> set, meaning a set whose complement is open.</p>
+<p>Put 1 at site 0 and 0 at site 1. This row is continuous into R
+because its zeroes pick out the open {1}. Your colleague reports
+{0}, missing from the list of opens on the sites.</p>
+<h3>Move the mark</h3>
+<p>Circle 0 instead. For each open U put 0 inside U, 1 outside.
+The zeroes recover exactly U, so the row qualifies. Start from any
+continuous row and try the other direction. Each 0 marks a site
+and gets written back as 0. Each 1 leaves a site unmarked and gets
+written back as 1. Again we have a bijection. With no sites the
+sole row and sole open still correspond.</p>
+<a href="#proposal">Resume my repair</a>
+</div></details>
+</section>
+
+<section id="move" aria-labelledby="audit">
+<h2 id="audit">A change of sites</h2>
+<p>A contractor assigns each site in one survey to a site in another
+by a function h : X → Y between spaces. You can try it on any continuous
+row f : Y → S, with S = {0, 1} and opens ∅, {1}, S. Copy the entry
+at h(x) to the column x. In symbols,</p>
+<p class="formula">X → Y → S &nbsp; gives &nbsp; x ↦ f(h(x)).</p>
+<p>Is it true that h is continuous exactly when <em>every</em> continuous
+row on Y gives a continuous row on X? If so, explain how to catch a
+contractor whose h fails the test of even one open in Y.</p>
+<label for="move-note">My test of h</label>
+<textarea id="move-note" rows="3" autocomplete="off"></textarea>
+<details><summary>Move hint 1 · What gets copied?</summary><div>
+<p>Choose an open V in the key. How can you find the new sites
+reading in V in two stages?</p>
+</div></details>
+<details><summary>Move hint 2 · Set a trap</summary><div>
+<p>If U is the open in Y that causes trouble, make exactly its sites
+read 1. Why is that row eligible?</p>
+</div></details>
+<details class="solution"><summary>Audit the move</summary><div>
+<p><strong>Copy a row.</strong> Suppose h is continuous. For any open V
+in S the inverse image under the copied row is h⁻¹(f⁻¹(V)), since
+x gets the entry at h(x). The inner set is open by continuity of f.
+The outer inverse image is open by continuity of h.</p>
+<p><strong>Choose a row.</strong> Now assume every copied row qualifies.
+Take any open U in Y. Choose χ<sub>U</sub>, the row that reads 1
+precisely on U and 0 elsewhere. It is continuous since the inverse
+images of ∅, {1} and S are ∅, U and Y. Read the ones in the copy.
+They pick out exactly h⁻¹(U), which must therefore be open.
+This works for every U, proving continuity of h.</p>
+<p><strong>Catch the error.</strong> If h⁻¹(U) fails to be open for
+even one open U, the same χ<sub>U</sub> is a qualifying row whose
+copy fails on {1}. That is where we needed access to every row.</p>
+<a href="#move-note">Resume the test</a>
+</div></details>
+</section>
+<nav aria-label="Return"><a href="#recovery">Back to my file</a> ·
+<a href="#proposal">Back to my row</a> ·
+<a href="#move-note">Back to my test</a></nav>
+
+<section id="column" aria-labelledby="read-column">
+<h2 id="read-column">Optional · Read down a column</h2>
+<p>Choose one continuous row a(z) from X to S for each setting z
+in another space Z. The key S has opens ∅, {1}, S. Give the
+set of rows the pointwise topology, the topology inherited from
+the product of one copy of S per site.</p>
+<p>When is the choice z ↦ a(z) continuous? Give a test using only
+open sets in Z and the entries in the columns.</p>
+<p class="note">You can take the
+<a href="family.html#diagonal" target="_blank" rel="noopener">pointwise test</a>
+from the sensor problem. In general it asks whether z ↦ a(z)(x)
+is continuous for each fixed site x. Close the sensor tab to
+return here. No knowledge of real functions is needed for this test.</p>
+<label for="column-note">My column test</label>
+<textarea id="column-note" rows="3" autocomplete="off"></textarea>
+<details><summary>Column hint 1 · What is the input?</summary><div>
+<p>Cover every column but one. What are the source and target of
+the function you now see?</p>
+</div></details>
+<details><summary>Column hint 2 · Circle an entry</summary><div>
+<p>Take the inverse image of {1} in this one column. Which space
+does that subset belong to?</p>
+</div></details>
+<details class="solution"><summary>Compare columns</summary><div>
+<p>At fixed x, each column is a map from Z to S. It is continuous
+exactly when</p>
+<p class="formula">{ z ∈ Z | a(z)(x) = 1 }</p>
+<p>is open in Z. Those are exactly the settings whose patch contains x.
+By the pointwise test, requiring this for every site is necessary
+and sufficient for continuity of the choice of row. This question
+holds the site still. The sensor problem asks what happens when
+the site moves too.</p>
+<a href="#column-note">Resume my column</a>
+</div></details>
+</section>
+</main>
+</html>

@@ -1,0 +1,18 @@
+id: top.sierpinski.copy
+kind: definition
+cluster: top-sierpinski
+status: draft
+body: For functions h from X to Y and f from Y to S, the row copied along h is f ∘ h from X to
+  S. At x its entry is f(h(x)). This makes sense before testing continuity of h.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: copy
+references:
+- B.p009-012.copy
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Match the intermediate set Y for composition.
+- atom: top.sierpinski.rows
+  capability: read
+  reason: Interpret a row as a function.

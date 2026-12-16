@@ -1,0 +1,21 @@
+id: top.sierpinski.columns
+kind: statement
+cluster: top-sierpinski
+status: draft
+body: For spaces X and Z, give Top(X, S) the pointwise topology. A family a from Z to Top(X, S)
+  is continuous if and only if { z ∈ Z | a(z)(x) = 1 } is open in Z for every x in X.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: columns
+references:
+- arche.sierpinski.columns
+requires:
+- atom: top.sierpinski.rows
+  capability: read
+  reason: Read the possible rows.
+- atom: top.family.product
+  capability: read
+  reason: Give the row space the specified topology.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the open sets in the parameter space.

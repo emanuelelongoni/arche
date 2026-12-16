@@ -119,3 +119,50 @@ the current assignment ledger and live claims before taking it.
 | M071/M071.q05/cubes/embedding | Give both directions with exact injectivity hypotheses. Coordinate the countable specialisation with M066.q07. |
 | M071/M071.q06/stone-cech/closure | Specify the evaluations, compactness inputs and dense copy, including the separation hypotheses on the original space. |
 | M071/M071.q07/universal/extension | Construct extensions to compact Hausdorff targets, prove uniqueness and return to the evaluation construction. |
+
+## Reproduction and limits
+
+From the repository root with the [browser setup](../study/README.md#reproduce-the-checks)
+available, run the checks serially. The source command can optionally
+take `--copy "$PDF"` to check the supplied edition.
+
+```sh
+python3 tools/source.py B.p047-050.separation
+python3 tools/validate.py
+python3 tools/gen_anchor_check.py --check
+python3 tools/validate_atoms.py --report
+python3 -m pytest -q tests/test_dyadic.py tests/test_separation.py tests/test_baire.py
+NODE_PATH="$PWD/build/study/node_modules" node --test tests/dyadic.test.cjs
+mkdir -p build
+python3 tools/validate_atoms.py --lean-checks > build/dyadic-atoms.lean
+cd lean
+export LEAN_NUM_THREADS=2
+lake exe cache get
+lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda
+lake env lean ../tests/dyadic.lean
+lake env lean --stdin < ../build/dyadic-atoms.lean
+```
+
+At `59075aed` with integration `f3b71e6d`, the graph and anchor checks,
+catalogue validator and 16 focused Python tests passed. The cluster
+has 37 drafts, 9 exact proof targets and 37 prerequisite records.
+The nine browser tests exercised an offline 320-pixel viewport, all
+three direct starts with and without scripts, and keyboard visits
+to each detour and evidence file while keeping the note and first
+hint. Depending on browser settings a local file may download.
+
+The build used a local copy of the pinned cache with Lean 4.37.0-rc1,
+Mathlib `6ebcce37` and TauCeti `1ecb9b50`. The project and both
+TauCeti targets built, the import test passed and the generated
+catalogue checks passed. The 14 axiom reports contained only
+`propext`, `Classical.choice` and `Quot.sound`.
+In a disposable copy of the import test, reversing the inclusion
+in the first example and demanding the reading 1 at 1 in the reversal
+each produced a type mismatch. The unchanged test remains the
+positive check. No test establishes proof-route fidelity by itself.
+
+Independent mathematical and teaching reviews remain open. Check the
+copying step across different rows, the high-ray argument when a
+reading is not attained, the premises of the reversed example and
+the ability to start each task without prior work. This is author
+evidence. Owner acceptance and observed learner outcomes remain open.

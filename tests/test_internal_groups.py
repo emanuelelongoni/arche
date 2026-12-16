@@ -37,3 +37,17 @@ def test_separate_the_printed_top_result_from_the_new_argument_and_return():
     parts = json.loads(result.stdout)["detail"]["passage_maps"]["S.p143-146.internal"]["parts"]
     for part in ["paths", "unit", "moving"]:
         assert parts[part]["solutions"] == [f"cat.internal.{part}.solution"]
+
+
+def test_all_six_proofs_have_scope_limited_imports():
+    report = run_tool("work.py", "coverage", "--edition", "S", "--passage", "S.p143-146")
+    assert report.returncode == 0, report.stderr + report.stdout
+    checks = json.loads(report.stdout)["formal"]["checks"]
+    for part, declaration in [
+        ("regroup", "Products.roundTrips"), ("point", "point"), ("set", "inSets"),
+        ("unique", "Products.unitUnique"), ("top", "inTop"), ("return", "noTopology")
+    ]:
+        proof = checks[f"cat.internal.{part}.proof"]
+        assert proof["status"] == "scope-limited"
+        assert proof["test"] == "tests/internal_groups.lean"
+        assert proof["declaration"] == f"Arche.InternalGroups.{declaration}"

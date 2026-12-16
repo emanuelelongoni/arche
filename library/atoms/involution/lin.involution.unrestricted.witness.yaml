@@ -1,0 +1,45 @@
+id: lin.involution.unrestricted.witness
+kind: witness
+cluster: involution
+status: draft
+body: Take the line K over any field K with 2 = 0. Write a = T(1). Since T(x) = xa, the square
+  acts by a². Then a(a − 1) = 0 gives precisely the idempotents zero and I. For an involution
+  a² = 1 forces (a − 1)² = 1 − 2a + 1 = 0, hence a = 1. Both idempotents would have to map to
+  I. No pairing is possible.
+source:
+  path: library/sources/L.x7.23.json
+  part: line
+references:
+- arche.involution.repair
+requires:
+- atom: lin.maps.linear
+  capability: apply
+  reason: Factor x out of T(x · 1) and test the square at 1.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Use field arithmetic and absence of nonzero factors of zero twice.
+refutes: lin.involution.unrestricted
+relations:
+- relation: contrasts-with
+  target: lin.swap.recipe.witness
+  reason: That plane defeats one formula. The line defeats every pairing.
+lean:
+  path: lean/Arche/Lessons/Involution.lean
+  declaration: Arche.Involution.lineObstruction
+  scope: The space K over K. lineIdempotents and lineInvolutions classify both sides before
+    excluding any equivalence.
+steps:
+- id: scalar
+  output: Every map is multiplication by its value at 1.
+- id: two
+  output: Factor the idempotent equation and check both possibilities.
+  after:
+  - scalar
+- id: one
+  output: Square the difference from 1 using 2 = 0.
+  after:
+  - two
+- id: count
+  output: Distinct inputs would have the same image under any proposed pairing.
+  after:
+  - one

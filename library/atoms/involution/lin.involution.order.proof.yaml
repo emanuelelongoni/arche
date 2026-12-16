@@ -1,0 +1,27 @@
+id: lin.involution.order.proof
+kind: proof
+cluster: involution
+status: draft
+body: Exact order two asks for two to be the least positive exponent giving I. After testing
+  the square the only earlier positive exponent to exclude is one.
+source:
+  path: library/sources/L.x7.23.json
+  part: order-proof
+references:
+- arche.involution.solution
+requires:
+- atom: lin.maps.linear
+  capability: apply
+  reason: Read powers as repeated composition, in particular J¹ = J.
+proves: lin.involution.order
+lean:
+  path: lean/Arche/Lessons/Involution.lean
+  declaration: Arche.Involution.exactOrder
+  scope: Apply orderOf_eq_iff at 2 and identify the only smaller positive exponent in both directions.
+steps:
+- id: test
+  output: If the least positive exponent is two, the square is I and the first power differs from I.
+- id: converse
+  after:
+  - test
+  output: Given the square and J ≠ I, any positive m below two satisfies 1 ≤ m ≤ 1, so Jᵐ = J ≠ I.

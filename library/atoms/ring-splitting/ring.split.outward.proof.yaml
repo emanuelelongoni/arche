@@ -1,0 +1,54 @@
+id: ring.split.outward.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+body: Split 1 = e + f in I + J. For x in I and y in J, right and left absorption put xy in both
+  ideals. Reversing the tests does the same for yx. Thus both vanish. In particular ef = fe = 0,
+  so e = e(e + f) = e² and similarly f² = f. Now xe = ex = x by expanding on both sides, hence
+  I ⊆ Re. Left absorption gives Re ⊆ I. Exchange the parts for f. On r = x + y we have er = x =
+  re and fr = y = rf. Finally g = 1g lies in Rg, while r0 = 0 for all r. This settles both zero
+  tests.
+source:
+  path: library/sources/R.x2.25.json
+  part: outward.proof
+references:
+- arche.split.out
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Place each mixed product in the intersection and prove the reverse inclusions.
+- atom: ring.split.notation
+  capability: apply
+  reason: Choose the two pieces of 1 and of arbitrary r.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Remove the cross terms and test the zero ideals.
+lean:
+  path: lean/Arche/Lessons/Rings/Splitting.lean
+  declaration: Arche.RingSplitting.splitOne
+  scope: mixed and recover on the actual pieces of 1, then exchange, partZero and the nonzero specialisation
+    nonzeroParts.
+steps:
+- id: one
+  output: Choose e and f in the given ideals with sum 1.
+- id: mixed
+  output: Both orders vanish in the intersection.
+  after:
+  - one
+- id: square
+  output: Apply this to e,f, then expand each times 1.
+  after:
+  - mixed
+- id: identity
+  output: Expand on both sides of any element of a piece and identify the generator images.
+  after:
+  - square
+- id: central
+  output: Expand on both sides of any element of the ambient sum.
+  after:
+  - identity
+- id: zero
+  output: Use membership of the generator and absorption of zero.
+  after:
+  - central
+proves: ring.split.outward

@@ -1,0 +1,30 @@
+id: ring.split.additive.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+body: Write r = re + rf. In the intersection z = ae = bf gives z = ae² = ze = bfe = 0. Both pieces
+  contain zero, so their intersection is {0}. Neither nonzero hypothesis entered.
+source:
+  path: library/sources/R.x2.25.json
+  part: additive.proof
+references:
+- arche.split.back
+requires:
+- atom: ring.split.notation
+  capability: apply
+  reason: Use the two possible representations of a common element.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Distribute on the left and use multiplication by zero.
+lean:
+  path: lean/Arche/Lessons/Rings/Splitting.lean
+  declaration: Arche.RingSplitting.additive
+  scope: Sum and zero intersection via rejoin and readFirst. Unused nonzero hypotheses omitted.
+steps:
+- id: sum
+  output: Multiply e + f by r on the left.
+- id: common
+  output: Read a common element by multiplying by e on the right.
+  after:
+  - sum
+proves: ring.split.additive

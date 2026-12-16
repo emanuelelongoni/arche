@@ -1,0 +1,31 @@
+id: ring.split.nonzero.witness
+kind: witness
+cluster: ring-splitting
+status: draft
+body: In ℤ put I = {0}, J = ℤ. Every r is 0 + r and the intersection is zero. But e = 1e belongs
+  to Re, so Re = I forces e = 0.
+source:
+  path: library/sources/R.x2.25.json
+  part: nonzero.witness
+references:
+- arche.split.edge
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Zero and the entire ring are allowed ideals.
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Use the integer ring and its identity.
+lean:
+  path: lean/Arche/Lessons/Rings/Splitting.lean
+  declaration: Arche.RingSplitting.zeroWitness
+  scope: Both direct sum conditions for two integer ideals and negation of the exact existential
+    request, without adding e + f = 1.
+steps:
+- id: split
+  output: Write every integer as 0 plus itself. Membership in the first ideal forces zero.
+- id: obstruction
+  output: Apply partZero to the first generator description.
+  after:
+  - split
+refutes: ring.split.nonzero

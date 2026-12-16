@@ -1,0 +1,31 @@
+id: x.ring.split.roman
+kind: problem
+cluster: ring-splitting
+status: draft
+body: Let I,J be two-sided ideals of R with R = I + J and I ∩ J = {0}, written R = I ⊕ J. Find
+  nonzero e and f satisfying e² = e, f² = f, ef = fe = 0, I = Re and J = Rf. Conversely, given
+  nonzero orthogonal idempotents e,f summing to 1, show that R = Re ⊕ Rf.
+source:
+  path: library/sources/R.x2.25.json
+  part: intact
+references:
+- R.x2.25
+requires:
+- atom: ring.split.notation
+  capability: read
+  reason: Read both generator sets and the two direct sum tests.
+- atom: ring.split.ideals
+  capability: read
+  reason: Identify the opening hypotheses on I and J.
+task:
+  hints:
+  - What can you do with a decomposition of 1? Where must a mixed product land?
+  - Compute ze when z = re = sf. Which demand does this settle?
+  - Try I = {0}. In reverse, does er stay in Re? Try a matrix that selects a column.
+  hintRequires:
+  - - ring.divisors.ring
+    - ring.split.ideals
+  - - ring.split.notation
+    - ring.divisors.laws
+  - - ring.split.ideals
+    - ring.divisors.rows

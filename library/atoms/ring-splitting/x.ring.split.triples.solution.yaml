@@ -1,0 +1,51 @@
+id: x.ring.split.triples.solution
+kind: solution
+cluster: ring-splitting
+status: draft
+body: Testing (1,1,1) forces e = (1,0,1). Multiplication on either side of (a,b,c) gives (a,0,c),
+  so e commutes with every triple and squares to itself. Its complement f = (0,1,0) gives (0,b,0).
+  Apply the central product calculation. If 1 = 0 both identities vanish. On return, right multiplication
+  by P sends each row [u,v] to [u,0]. But the separate products for Q and N vanish while QN = N.
+source:
+  path: library/sources/R.x2.25.json
+  part: triples.solution
+references:
+- arche.split.triples-answer
+requires:
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Move 0 and 1 only.
+- atom: ring.split.product
+  capability: apply
+  reason: Apply the ring product to the triple ring.
+- atom: ring.split.separate.witness
+  capability: apply
+  reason: Compare the actual entry with separate multiplication on return.
+- atom: ring.divisors.rows
+  capability: apply
+  reason: Read the row selected by P.
+lean:
+  path: lean/Arche/Lessons/Rings/Splitting.lean
+  declaration: Arche.RingSplitting.triples
+  scope: Forced value, both products, central pair, ring isomorphism and singleton. Return uses
+    ZeroDivisors.projectRow and matrixFailure.
+steps:
+- id: force
+  output: Use the identity triple.
+- id: check
+  output: Both orders have the same output. Compute the complement.
+  after:
+  - force
+- id: apply
+  output: Use ringProduct with this selector.
+  after:
+  - check
+- id: collapse
+  output: Substitute 0 for 1.
+  after:
+  - apply
+- id: return
+  output: Read the rows and the product QN.
+  after:
+  - collapse
+solves: x.ring.split.triples

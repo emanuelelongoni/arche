@@ -26,6 +26,12 @@ before opening the hints. Save at the addition detour, then try the
 The [proof guide](../evidence/zero-divisors.md) traces the printed statements,
 the repaired sentence and both witnesses. Both tasks are readable offline.
 
+[Can we multiply the pieces separately?](ring-splitting.html) starts with
+both directions of Roman III exercise 2.25. Try the proof, check the
+printed answer separately or [start with triples](ring-splitting.html#practice).
+The [proof guide](../evidence/ring-splitting.md) tracks two possible
+readings of the converse and the return to integer matrices.
+
 In [Can you run it backwards?](round-trips.html), write down an integer
 and its double. Try a slip someone else wrote. Check the two ways of
 returning in groups, then test a map between two topological spaces.
@@ -403,6 +409,7 @@ lake env lean ../tests/lattice_probe.lean
 lake env lean ../tests/finite_towers.lean
 lake env lean ../tests/swap_field.lean
 lake env lean ../tests/involution.lean
+lake env lean ../tests/ring_splitting.lean
 lake env lean ../tests/cofinal_stages.lean
 lake env lean ../tests/unique_left_identity.lean
 lake env lean ../tests/topology.lean

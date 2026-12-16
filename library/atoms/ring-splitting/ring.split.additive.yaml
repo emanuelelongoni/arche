@@ -1,0 +1,16 @@
+id: ring.split.additive
+kind: statement
+cluster: ring-splitting
+status: draft
+body: Given nonzero orthogonal idempotents e,f summing to 1, every r is a sum of an element of
+  Re and an element of Rf, and their intersection is {0}.
+source:
+  path: library/sources/R.x2.25.json
+  part: additive
+references:
+- R.x2.25.answer
+- arche.split.back
+requires:
+- atom: ring.split.notation
+  capability: read
+  reason: The conclusion asserts precisely the two tests for a direct sum.

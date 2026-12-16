@@ -1,0 +1,39 @@
+id: ring.split.separate.witness
+kind: witness
+cluster: ring-splitting
+status: draft
+body: For the integer matrices P,Q,N of the right absorption witness, multiply Q by N. The pairs
+  (0,Q) and (N,0) give (0,0) by coordinate multiplication. But QN = N has coordinates (N,0) with
+  N ≠ 0.
+source:
+  path: library/sources/R.x2.25.json
+  part: separate.witness
+references:
+- arche.split.matrix
+requires:
+- atom: ring.split.two-sided.witness
+  capability: apply
+  reason: Supply the pair and all four ordered products.
+- atom: ring.split.additive
+  capability: apply
+  reason: Read the coordinates in the same order.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Multiply each entry by zero on the correct side.
+lean:
+  path: lean/Arche/Lessons/Rings/Splitting.lean
+  declaration: Arche.RingSplitting.matrixFailure
+  scope: lostEntry proves the product is zero in coordinates and the image of the product is nonzero.
+    matrixFailure retains the full antecedent and inequality.
+steps:
+- id: coordinates
+  output: Read Q and N in the two columns.
+- id: separate
+  output: Each coordinate product has a zero factor.
+  after:
+  - coordinates
+- id: together
+  output: The first coordinate of the product is N.
+  after:
+  - separate
+refutes: ring.split.separate

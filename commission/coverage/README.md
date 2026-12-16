@@ -90,8 +90,21 @@ proof including the step output, and target statement. For a match, append
 the compact UTF-8 JSON object with keys `argument` (proof ID), `id` (step ID)
 and `matches` (the occurrence reasons), sorting keys at every level and
 preserving Unicode. An import covers its proof, target, Lean module, public test, toolchain,
-Lake manifest and lakefile. Changed bytes mark that scope stale. Read again
-or rebuild on the proposed revision before recording fresh evidence.
+Lake manifest and lakefile in `sha256`. For certificates that import other
+project modules, `local_imports` version 1 separately fingerprints the
+transitive set of imported `Arche` files by the same sorted-path rule.
+The roots are the individual certificates. Importing the public index in
+a test does not make every unrelated lesson part of that certificate.
+External packages are covered by the pins.
+
+Read `formal.checks[proof].current_inputs` before and after the pinned
+import. Record those same fields only when they agree and you have the
+actual result, revision, scope and evidence. A missing input, changed
+digest or unsupported version leaves the historical result visible as
+`stale`. An old direct digest alone suffices only for modules without
+local imports. The initial version 1 additions match each dependency
+byte for byte against its recorded revision. They report no new builds.
+Rebuild on the proposed revision before recording fresh evidence.
 
 Run `python3 -m pytest -q tests/test_coverage.py` to see removal of a solution,
 loss of a proof step, a changed hypothesis and a stale pin in disposable

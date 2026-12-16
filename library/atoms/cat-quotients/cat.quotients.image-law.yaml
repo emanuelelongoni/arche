@@ -1,0 +1,24 @@
+id: cat.quotients.image-law
+kind: statement
+cluster: cat-quotients
+status: draft
+body: Let ∼ mean equality of values for f from A to B. The pair (r, im f) is initial. For each eligible
+  φ from A to Z there is exactly one k from im f to Z with k ∘ r = φ.
+source:
+  path: library/sources/A.p057-060.claim.json
+  part: image-law
+references:
+- A.p057-060.revisit
+requires:
+- atom: cat.quotients.candidate
+  capability: read
+  reason: Only functions taking equal values on related inputs are eligible.
+- atom: cat.quotients.ends
+  capability: read
+  reason: The factor must exist uniquely for every eligible target.
+- atom: cat.quotients.same
+  capability: read
+  reason: Use precisely equality of f-values.
+- atom: cat.quotients.maps
+  capability: read
+  reason: Use the actual image as target.

@@ -1,0 +1,38 @@
+id: cat.quotients.image-law.proof
+kind: proof
+cluster: cat-quotients
+status: draft
+body: Test the triangle at all the values actually reached. The map r is eligible by definition. Every
+  element of I has form f(a), where k must take the value φ(a). If f(a) = f(b), then a ∼ b and eligibility
+  gives φ(a) = φ(b). This defines one function on all of I, with the required composite. Hence the pair
+  is initial.
+source:
+  path: library/sources/A.p057-060.claim.json
+  part: image-law.proof
+references:
+- arche.quotients.image
+requires:
+- atom: cat.quotients.same
+  capability: apply
+  reason: The relation identifies every pair of names for one output.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: Every member of the image has a name and a total single-valued graph gives a function.
+- atom: cat.quotients.category
+  capability: apply
+  reason: Translate unique factorisation into initiality.
+proves: cat.quotients.image-law
+steps:
+- id: force
+  output: On all reached values any answer is determined.
+- id: independent
+  output: Equal outputs have related names, so their proposed answers agree.
+- id: initial
+  output: The unique factor for each request gives initiality.
+  after:
+  - force
+  - independent
+lean:
+  declaration: Arche.SetQuotients.valuesInitial
+  path: lean/Arche/Lessons/Category/SetQuotients.lean
+  scope: imageLaw uses imageOnto for uniqueness and formula for existence. No surjectivity onto B.

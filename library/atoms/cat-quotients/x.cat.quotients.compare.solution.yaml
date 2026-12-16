@@ -1,0 +1,28 @@
+id: x.cat.quotients.compare.solution
+kind: solution
+cluster: cat-quotients
+status: draft
+body: On classes the forced assignment [a] ↦ f(a) is well defined and injective by the two implications
+  of the class test, and reaches each image member. Alternatively establish the two promises, compare
+  the initial pairs and read the triangle. In either case the triangle fixes u on all classes and composing
+  with inclusion gives f.
+source:
+  path: library/sources/A.p037-040.decomposition.json
+  part: x.compare.solution
+references:
+- arche.quotients.answer
+requires:
+- atom: cat.quotients.comparison.proof-elements
+  capability: apply
+  reason: Use independence, injection and surjection for the element route.
+- atom: cat.quotients.comparison.proof-arrows
+  capability: apply
+  reason: Use both factorisations for the arrow route.
+- atom: cat.quotients.agreement
+  capability: apply
+  reason: Identify the two resulting functions.
+solves: x.cat.quotients.compare
+lean:
+  declaration: Arche.SetQuotients.agree
+  path: lean/Arche/Lessons/Category/SetQuotients.lean
+  scope: Matching outputs of byElements and byArrows. See the two proof records for each full construction.

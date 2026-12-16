@@ -1,0 +1,28 @@
+id: cat.quotients.comparison
+kind: statement
+cluster: cat-quotients
+status: draft
+body: For every function f from A to B let π project onto Q, the classes for equality of outputs. Write
+  r for f with target I = im f and ι for the inclusion into B. There is exactly one bijection u from
+  Q to I satisfying u ∘ π = r. In fact every function fitting this triangle equals u. The projection
+  is onto, the inclusion is injective and ι ∘ u ∘ π = f.
+source:
+  path: library/sources/A.p037-040.decomposition.json
+  part: comparison
+references:
+- A.p037-040.decomposition
+requires:
+- atom: cat.quotients.maps
+  capability: read
+  reason: Distinguish im f from B and keep the inclusion.
+- atom: cat.quotients.same
+  capability: read
+  reason: Use equality of outputs as the relation.
+- atom: cat.quotients.classes
+  capability: read
+  reason: Form the class projection for this relation.
+relations:
+- relation: illuminates
+  target: grp.order.canonical-factorisation
+  reason: Recover the same map with explicit uniqueness. The fibre description and finite sum in the
+    older statement are outside this target.

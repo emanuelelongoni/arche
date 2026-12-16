@@ -1,0 +1,29 @@
+id: cat.quotients.agreement
+kind: comparison
+cluster: cat-quotients
+status: draft
+body: The element argument uses both directions of class equality directly. The arrow argument uses the
+  two factorisation laws and identifies the inverse before computing values. Any two outputs of these
+  arguments agree on every class because both must take [a] to f(a).
+source:
+  path: library/sources/A.p037-040.decomposition.json
+  part: agreement
+references:
+- arche.quotients.join
+requires:
+- atom: cat.quotients.comparison.proof-elements
+  capability: read
+  reason: Inspect the class formula and its two tests.
+- atom: cat.quotients.comparison.proof-arrows
+  capability: read
+  reason: Inspect the step producing the inverse.
+- atom: cat.quotients.projection
+  capability: apply
+  reason: Every class has a name for comparing the functions.
+compares:
+- cat.quotients.comparison.proof-elements
+- cat.quotients.comparison.proof-arrows
+lean:
+  declaration: Arche.SetQuotients.agree
+  path: lean/Arche/Lessons/Category/SetQuotients.lean
+  scope: Two functions satisfying the comparison agree by evaluation on all classes.

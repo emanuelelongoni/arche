@@ -1,0 +1,18 @@
+id: x.cat.quotients.tickets
+kind: problem
+cluster: cat-quotients
+status: draft
+body: Give the larger pile South. Use each stamp on exactly one pile. Does the triangle agree on each
+  ticket? Show your test, repair the assignment and explain uniqueness.
+source:
+  path: library/sources/A.p037-040.decomposition.json
+  part: x.tickets
+references:
+- arche.quotients.tickets
+requires:
+- atom: cat.quotients.data
+  capability: read
+  reason: Identify the larger pile.
+- atom: cat.quotients.maps
+  capability: read
+  reason: Interpret one pile per stamp.

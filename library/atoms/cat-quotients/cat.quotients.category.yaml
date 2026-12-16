@@ -1,0 +1,28 @@
+id: cat.quotients.category
+kind: construction
+cluster: cat-quotients
+status: draft
+body: Take the objects and arrows just specified. The identity on Z preserves φ. If t ∘ φ = ψ and s ∘
+  ψ = χ then (s ∘ t) ∘ φ = s ∘ ψ = χ. Composition is associative and has identities because it is ordinary
+  function composition. For an initial pair (φ, Z), every eligible ψ therefore factors uniquely through
+  φ, and conversely each such factor is exactly an arrow.
+source:
+  path: library/sources/A.p057-060.claim.json
+  part: category
+references:
+- A.p057-060.category
+requires:
+- atom: cat.quotients.candidate
+  capability: apply
+  reason: Check the triangle for identities and composites.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compose arrows in the stated order and use the identity laws.
+- atom: cat.quotients.ends
+  capability: apply
+  reason: Unpack the outgoing condition.
+lean:
+  declaration: Arche.SetQuotients.initialTest
+  path: lean/Arche/Lessons/Category/SetQuotients.lean
+  scope: Both directions between initiality and unique factorisation, over the Category instance built
+    from triangles.

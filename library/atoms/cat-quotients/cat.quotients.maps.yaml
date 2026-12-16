@@ -1,0 +1,18 @@
+id: cat.quotients.maps
+kind: definition
+cluster: cat-quotients
+status: draft
+body: A function includes a source A, a target B and a graph assigning one value in B to each member
+  of A. It is injective when equal values force equal inputs and surjective when every target member
+  occurs. A bijection does both. The image I = im f consists of the values f(a) actually taken. Write
+  r for the same rule with target I and ι for the inclusion into B.
+source:
+  path: library/sources/A.p029-032.classes.json
+  part: maps
+references:
+- A.p029-032.function
+- A.p029-032.image
+requires:
+- atom: cat.quotients.symbols
+  capability: read
+  reason: Read the unique-output condition for each input.

@@ -1,0 +1,25 @@
+id: x.cat.quotients.tickets.solution
+kind: solution
+cluster: cat-quotients
+status: draft
+body: The swapped bijection fails at a. To repair it, a forces North on {a, b} and c forces South on
+  {c}. Ticket b agrees. Each stamp is used once and no third pile remains, so the triangle alone fixes
+  the assignment.
+source:
+  path: library/sources/A.p037-040.decomposition.json
+  part: x.tickets.solution
+references:
+- arche.quotients.check
+requires:
+- atom: cat.quotients.any.witness
+  capability: apply
+  reason: Test the swapped bijection on a.
+- atom: cat.quotients.data
+  capability: apply
+  reason: Check the other ticket on the shared pile and exhaust both piles.
+solves: x.cat.quotients.tickets
+lean:
+  declaration: Arche.SetQuotients.repair
+  path: lean/Arche/Lessons/Category/SetQuotients.lean
+  scope: The correct assignment is a compatible bijection, unique even among functions. See failedTriangle
+    for the rejected assignment.

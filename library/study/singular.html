@@ -19,6 +19,11 @@
     Edit them freely and compare your argument with the solution.
     Nothing is sent, saved or graded.</p>
 
+  <nav aria-label="Ways in" class="note">
+    <a href="#meter">The cable</a> · <a href="#bases">Two sets of axes</a> ·
+    <a href="#grid">Whole clicks</a>
+  </nav>
+
   <section id="meter" aria-labelledby="first">
     <h2 id="first">Build the link</h2>
     <p>Write X = (x, y, z) for the controls. Our machine multiplies
@@ -40,7 +45,8 @@
       arrow u in ℝ² by the resulting signed amount.</p>
     <p>Choose both arrows and the gain. Prove the device works for
       <em>every</em> X. Which outputs can the needles show together?
-      Which inputs leave both at zero? If you know tensors, also record the coupling as a simple tensor.</p>
+      Which inputs leave both at zero? If you know tensors, also record
+      the coupling as a simple tensor.</p>
     <label for="build">Your meter, gain and checks</label>
     <textarea id="build" rows="4" autocomplete="off"></textarea>
     <details>
@@ -71,8 +77,10 @@
           three. A single number will do. Why insist on unit arrows?
           We want the gain to tell us how far a unit movement travels
           when we send it in the chosen direction.</p>
-        <p><strong>Pay for both lengths.</strong> Each arrow has length
-          5 since 9 + 16 = 25. Set v = (3, 4, 0)/5 and u = (3, −4)/5.
+        <p><strong>Pay for both lengths.</strong> The coefficients
+          (3, 4, 0) give the arrow that measures the input. The arrow
+          (3, −4) moves the needles. Both have length 5 since
+          9 + 16 = 25. Set v = (3, 4, 0)/5 and u = (3, −4)/5.
           Sending v · X divides the reading by 5. Using u divides the
           response by 5 again. Pay back both factors.</p>
         <p>AX = 25(v · X)u.</p>
@@ -86,7 +94,7 @@
         <p>Name the device that takes the reading. The rule
           φ(X) = v · X = (3x + 4y)/5 adds readings when the inputs add
           and scales them when the inputs scale, by distributivity.
-          Such a linear map to the ground field is a <em>covector</em>.
+          Such a linear map to the real numbers is a <em>covector</em>.
           The space of these devices is the dual (ℝ³)*.</p>
         <p>There is a compact way to record a reader coupled to a
           response. In (ℝ³)* ⊗ ℝ² write the simple tensor</p>
@@ -105,7 +113,8 @@
 
   <section id="bases" aria-labelledby="second">
     <h2 id="second">Two sets of axes</h2>
-    <p>Two technicians submit different drawings of the same machine.
+    <p>Two technicians draw axes in the input and output rooms
+      for the same machine.
       One insists that once you put the axes in order there is just
       one correct drawing. How much freedom is there?</p>
     <p>Use the real matrix A with rows (9, 12, 0) and (−12, −16, 0).
@@ -178,8 +187,9 @@
           by Cᵀ and on the right by B to get D = CᵀAB by the basis test.
           Number rows and columns from 1. Each entry splits.</p>
         <p>Dᵢⱼ = (3C₁ᵢ − 4C₂ᵢ)<br> × (3B₁ⱼ + 4B₂ⱼ).</p>
-        <p>Here the first bracket takes the output reading along column i
-          of C and the second applies the controls in column j of B.
+        <p>The first bracket measures (3, −4) along output axis i.
+          The second tells us how much of (3, −4) we get by sending
+          input axis j.
           The products D₁₁D₂₂ and D₁₂D₂₁ use exactly the same four
           factors. Thus sd = 0. The order and nonnegativity force d = 0
           even if s vanishes.</p>
@@ -187,7 +197,8 @@
           B and C respectively b and a. Only one term survives, so the
           top row of A, written as a triple, is s a₁ b.
           But that row is 15v. As b and v are unit arrows, comparing
-          squared lengths gives (s a₁)² = 15². Cancelling 15 gives
+          squared lengths gives (s a₁)² = 15². Thus s a₁ is either
+          15 or −15. Cancelling 15 gives
           b = v or b = −v.</p>
         <p><strong>Send b.</strong> The surviving term gives Ab = sa
           because b · b = 1. This is 25u or −25u according to the
@@ -205,8 +216,8 @@
 
   <section id="grid" aria-labelledby="third">
     <h2 id="third">Only whole clicks</h2>
-    <p>Change the controls. A single dial marked in integers sends
-      X = (−n, n, 0) when you turn it to n. As before the two rows
+    <p>A single dial marked in integers sends the column
+      X = (−n, n, 0) when you turn it to n. The two rows of the panel
       are (9, 12, 0) and (−12, −16, 0). Both needles now land on the
       integer grid ℤ².</p>
     <p>Can a new workshop use one integer reading and a fixed

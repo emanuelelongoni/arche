@@ -21,8 +21,8 @@ requires:
   capability: read
   reason: Read the ordered nonnegative diagonal and distinguish left from right columns.
 - atom: lin.singular.frame
-  capability: apply
-  reason: Use the orthonormal basis test, including the inverse identities for transposes.
+  capability: read
+  reason: The hypothesis supplies two orthonormal completions. No construction of bases is needed.
 - atom: lin.pivot.product
   capability: apply
   reason: Multiply compatible rectangular arrays row by column.

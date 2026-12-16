@@ -24,6 +24,8 @@ def test_the_new_tensor_uses_the_dual_but_an_attempt_needs_only_real_arithmetic(
     assert record["occurrences"]["arche.singular.tensor"]["role"] == "independent-solution"
     located = record["occurrences"]["L.p425-428.tensor"]
     assert (located["pdf"], located["printed"], located["y"]) == ([425, 425], [424, 424], 465.3)
+    element = record["occurrences"]["L.p425-428.simple"]
+    assert (element["pdf"], element["printed"], element["y"]) == ([426, 426], [425, 425], 195.3)
     for consumer in ("lin.singular.tensor", "lin.singular.tensor.proof", "x.lin.singular.meter.solution"):
         deps = needs(consumer)
         assert "lin.maps.functional" in deps and "cat.bidual.dual" in deps
@@ -32,7 +34,6 @@ def test_the_new_tensor_uses_the_dual_but_an_attempt_needs_only_real_arithmetic(
         deps = needs(consumer)
         assert "lin.singular.dots" in deps
         assert not ({"cat.bidual.dual", "lin.singular.evaluate", "lin.singular.svd"} & deps.keys())
-
 
 
 def test_choices_and_obstructions_keep_distinct_prerequisites_and_locations():
@@ -49,7 +50,7 @@ def test_choices_and_obstructions_keep_distinct_prerequisites_and_locations():
     assert "lin.singular.frame" in needs("lin.singular.classify.proof")
     assert "lin.singular.response" not in needs("x.lin.singular.bases")
     module = read("source.py", "lin.singular.module")
-    assert module["occurrences"]["L.p429-432.grid"]["y"] == 596.5
+    assert module["occurrences"]["L.p429-432.grid"]["y"] == 608.5
     for part in ("grid", "grid.solution", "grid-hint1", "grid-hint2",
                  "integer", "integer.proof", "normalise", "normalise.witness"):
         deps = needs(("x." if part in ("grid", "grid.solution") else "") + "lin.singular." + part)
@@ -59,3 +60,25 @@ def test_choices_and_obstructions_keep_distinct_prerequisites_and_locations():
         for level in (1, 2):
             assert needs(f"lin.singular.{key}-hint{level}")[f"x.lin.singular.{key}"] == "read"
 
+
+def test_only_the_named_proof_imports_supply_formal_evidence():
+    for passage, expected in (
+        ("L.p417-420", {"response": "signal", "line": "oneLine",
+                        "choices": "complete", "classify": "forced"}),
+        ("L.p425-428", {"tensor": "recover"}),
+        ("L.p429-432", {"integer": "integer", "repairs": "repairs"}),
+    ):
+        report = read("work.py", "coverage", "--edition", "L", "--passage", passage)
+        for part, declaration in expected.items():
+            entry = report["formal"]["checks"][f"lin.singular.{part}.proof"]
+            assert entry["status"] == "scope-limited"
+            assert entry["test"] == "tests/singular.lean"
+            assert entry["declaration"] == "Arche.Singular." + declaration
+        assert report["release"]["completed"] == 0
+
+
+def test_the_frobenius_problem_belongs_to_the_first_block_after_the_page_break():
+    units = read("work.py", "inventory", "--all")["units"]
+    task = units["L.x13.6"]
+    assert (task["passage"], task["page"], task["through"]) == ("L.p417-420", 420, 421)
+    assert "L.x13.6" in units["L.p421-424"]["continuations"]

@@ -1,0 +1,64 @@
+id: top.sep.sensor.proof
+kind: proof
+cluster: top-separation
+status: draft
+body: Remove the unsafe part of a compact neighbourhood. Choose x ∈ N ⊆ C with N open and
+  C compact. For open O about x, C ∖ O is compact and misses x. Separate x and C ∖ O by disjoint
+  opens U,W respectively. Take V = N ∩ U. Its closure lies in C since C is closed, and in
+  X ∖ W by disjointness. Every point of C outside O is in W. Hence cl(V) lies in O and is
+  compact as a closed subset of C.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: sensor.proof
+references:
+- arche.sep.sensor.answer
+requires:
+- atom: top.family.compact
+  capability: apply
+  reason: At start take one compact neighbourhood and an open witness. At contain use minimality
+    of closure.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At intersect use openness of the finite intersection N ∩ U.
+- atom: top.sep.closed-set
+  capability: apply
+  reason: At remove and contain use that X ∖ O and X ∖ W are closed.
+- atom: top.sep.cut
+  capability: apply
+  reason: At remove obtain compact C ∖ O. At finish retain compactness of the closed subset
+    cl(V) of C.
+- atom: top.sep.compact
+  capability: apply
+  reason: At separate use Hausdorffness with the unsafe compact set.
+- atom: top.sep.closed
+  capability: apply
+  reason: At contain use Hausdorffness again to make C closed.
+proves: top.family.shrink
+steps:
+- id: start
+  output: Get an open N inside a compact neighbourhood C.
+- id: remove
+  output: C ∖ O is compact and misses x.
+  after:
+  - start
+- id: separate
+  output: Disjoint opens U,W cover x and the unsafe part respectively.
+  after:
+  - remove
+- id: intersect
+  output: V = N ∩ U is open about x.
+  after:
+  - separate
+- id: contain
+  output: Both closed containers C and X ∖ W contain cl(V).
+  after:
+  - intersect
+- id: finish
+  output: The closure is compact and stays within O.
+  after:
+  - contain
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.sensor
+  scope: Exact open-budget version of top.family.shrink. Weak local compactness and Hausdorffness,
+    producing an open V and its actual compact closure.

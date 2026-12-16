@@ -1,0 +1,18 @@
+id: top.sep.zones-result
+kind: statement
+cluster: top-separation
+status: draft
+body: In a compact Hausdorff space every disjoint pair of closed sets admits disjoint open
+  neighbourhoods and every closed set admits shrinking.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: zones-result
+references:
+- arche.sep.zones.answer
+requires:
+- atom: top.sep.regions
+  capability: read
+  reason: Read both tests.
+- atom: top.family.compact
+  capability: read
+  reason: Read compactness of the whole space.

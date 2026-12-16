@@ -1,0 +1,25 @@
+id: top.sep.reduce.proof
+kind: proof
+cluster: top-separation
+status: draft
+body: Use normality with A = {x}. The singleton is closed under T₁, so the pair qualifies.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: reduce.proof
+references:
+- arche.sep.shrink.answer
+requires:
+- atom: top.sep.singletons
+  capability: apply
+  reason: At substitute make the first region closed.
+- atom: top.sep.regions
+  capability: apply
+  reason: At substitute take the normality pair.
+proves: top.sep.reduce
+steps:
+- id: substitute
+  output: Separate each point from a closed set missing it.
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.normalToRegular
+  scope: Use the closed singleton as the first region.

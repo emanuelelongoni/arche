@@ -1,0 +1,23 @@
+id: top.sep.silence.proof
+kind: proof
+cluster: top-separation
+status: draft
+body: Use both opens unchanged. The other point is in its own open, so disjointness excludes
+  it. This works in each direction.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: silence.proof
+references:
+- arche.sep.alarms.answer
+requires:
+- atom: top.sep.pairs
+  capability: apply
+  reason: At exclude apply disjointness at y and at x.
+proves: top.sep.silence
+steps:
+- id: exclude
+  output: Each of the two opens misses the other point.
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.silence
+  scope: Every T₂ space passes BothWays, with distinctness required throughout.

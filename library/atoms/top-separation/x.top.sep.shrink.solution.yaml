@@ -1,0 +1,31 @@
+id: x.top.sep.shrink.solution
+kind: solution
+cluster: top-separation
+status: draft
+body: Complement the closure for the second alarm. In reverse its job is done by a closed
+  container. The same proof works with a whole closed region in place of a point. Under T₁
+  first substitute a singleton for the first region, then for the second.
+source:
+  path: library/sources/B.p047-050.separation.json
+  part: shrink.solution
+references:
+- arche.sep.shrink.answer
+requires:
+- atom: top.sep.point.proof
+  capability: apply
+  reason: Establish both directions for one point.
+- atom: top.sep.normal.proof
+  capability: apply
+  reason: Extend both directions to each closed set.
+- atom: top.sep.reduce.proof
+  capability: apply
+  reason: Recover regularity under T₁.
+- atom: top.sep.points.proof
+  capability: apply
+  reason: Recover Hausdorffness under T₁.
+solves: x.top.sep.shrink
+lean:
+  path: lean/Arche/Lessons/Separation.lean
+  declaration: Arche.Separation.pointCriterion
+  scope: First equivalence. See regionCriterion, normalToRegular and regularToT2 for the
+    remaining parts.

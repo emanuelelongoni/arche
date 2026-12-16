@@ -1,0 +1,66 @@
+id: x.lin.singular.bases.solution
+kind: solution
+cluster: singular
+status: draft
+body: Factor the two rows together and normalise to get v and u. Test [v,w,k] and [u,t] with w =
+  (−4,3,0)/5, k = (0,0,1), t = (4,3)/5. Flip the first pair and use [−v,k,w] and [−u,−t]. Cross
+  products in CᵀAB eliminate the second gain. Compare the top row and send the first input axis
+  to get the matching signs and gain 25. Conversely both sign choices give A with any orthonormal
+  completions.
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: bases.solution
+references:
+- arche.singular.drawings
+requires:
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: apply
+  reason: Expand both rows and compare squared lengths of real pairs and triples.
+- atom: lin.singular.svd
+  capability: read
+  reason: Read the ordered nonnegative diagonal and distinguish left from right columns.
+- atom: lin.singular.frame
+  capability: apply
+  reason: Use the orthonormal basis test, including the inverse identities for transposes.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Multiply compatible rectangular arrays row by column.
+- atom: lin.singular.response
+  capability: apply
+  reason: Use the common reading and both normalised directions for every real input.
+- atom: lin.singular.fixed.witness
+  capability: apply
+  reason: Exhibit changed axes even in the perpendicular spaces.
+- atom: lin.singular.choices
+  capability: apply
+  reason: Supply the sufficiency direction for every orthonormal completion.
+- atom: lin.singular.classify
+  capability: apply
+  reason: Read the only possible first pair and the two values from any proposed drawing.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Use linearity on the negative input direction.
+solves: x.lin.singular.bases
+steps:
+- id: alternatives
+  output: Exhibit two complete drawings.
+- id: forced
+  output: Prove necessity by the products, first row and first input.
+  after:
+  - alternatives
+- id: complete
+  output: Prove sufficiency independently of all other columns.
+  after:
+  - forced
+- id: drawings
+  output: Collect the two drawings and the criterion.
+  after:
+  - complete
+lean:
+  path: lean/Arche/Lessons/Linear/Singular.lean
+  declaration: Arche.Singular.drawings
+  scope: Both instances and a necessary and sufficient condition for all real ordered decompositions
+    of this matrix.

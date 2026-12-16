@@ -1,0 +1,40 @@
+id: lin.singular.integer.proof
+kind: proof
+cluster: singular
+status: draft
+body: Subtract the first column from the second and multiply by n. The two entries are 3n and −4n.
+  Each distributes over addition and commutes with integer scaling.
+source:
+  path: library/sources/L.p429-432.grid.json
+  part: integer.proof
+references:
+- arche.singular.repair
+requires:
+- atom: lin.singular.module
+  capability: apply
+  reason: Compute over the integers and preserve sums and integer multiples.
+- atom: lin.singular.dial
+  capability: read
+  reason: Move both linked controls together for integer n.
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: apply
+  reason: Expand both rows after substituting the integer controls in the real panel.
+proves: lin.singular.integer
+steps:
+- id: restrict
+  output: Compute both outputs under the embedding.
+- id: grid
+  output: Check the two module laws by distributivity.
+  after:
+  - restrict
+- id: integer
+  output: Keep the formula and both laws together.
+  after:
+  - grid
+lean:
+  path: lean/Arche/Lessons/Linear/Singular.lean
+  declaration: Arche.Singular.integer
+  scope: Restriction of the actual matrix and both module laws for arbitrary integers.

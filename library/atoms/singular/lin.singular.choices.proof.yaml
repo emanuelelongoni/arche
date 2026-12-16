@@ -1,0 +1,45 @@
+id: lin.singular.choices.proof
+kind: proof
+cluster: singular
+status: draft
+body: Take arbitrary orthonormal completions. A zero second diagonal makes the (i,j) entry the product
+  of 25, component i of the first output column and component j of the first input column. For u,v
+  these recover the rows of A. Two minus signs give identical entries.
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: choices.proof
+references:
+- arche.singular.drawings
+requires:
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: apply
+  reason: Expand both rows and compare squared lengths of real pairs and triples.
+- atom: lin.singular.svd
+  capability: read
+  reason: Read the ordered nonnegative diagonal and distinguish left from right columns.
+- atom: lin.singular.frame
+  capability: read
+  reason: The hypothesis supplies two orthonormal completions. No construction of bases is needed.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Multiply compatible rectangular arrays row by column.
+proves: lin.singular.choices
+steps:
+- id: entry
+  output: Collapse the product with the zero second diagonal.
+- id: outer
+  output: Identify all six entries.
+  after:
+  - entry
+- id: complete
+  output: Check both simultaneous sign choices.
+  after:
+  - outer
+lean:
+  path: lean/Arche/Lessons/Linear/Singular.lean
+  declaration: Arche.Singular.complete
+  scope: Every orthonormal completion of either simultaneous sign works. Only the leading entry
+    contributes.

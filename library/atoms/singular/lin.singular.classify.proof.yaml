@@ -1,0 +1,69 @@
+id: lin.singular.classify.proof
+kind: proof
+cluster: singular
+status: draft
+body: Write D = CᵀAB by the two inverse identities. Entry (i,j) factors as (3C₁ᵢ − 4C₂ᵢ)(3B₁ⱼ +
+  4B₂ⱼ), so the two diagonal products in the first two columns agree. Thus sd = 0 and s ≥ d ≥ 0
+  force d = 0. For first columns b,a of B,C the top row of A gives s a₁ b = 15v. Compare squared
+  lengths and cancel 15 to get b = ±v. Then Ab = sa = ±25u. Compare lengths, take s nonnegative
+  and cancel 25 to match the signs.
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: classify.proof
+references:
+- arche.singular.drawings
+requires:
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: apply
+  reason: Expand both rows and compare squared lengths of real pairs and triples.
+- atom: lin.singular.svd
+  capability: read
+  reason: Read the ordered nonnegative diagonal and distinguish left from right columns.
+- atom: lin.singular.frame
+  capability: apply
+  reason: Use the orthonormal basis test, including the inverse identities for transposes.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Multiply compatible rectangular arrays row by column.
+- atom: lin.singular.response
+  capability: apply
+  reason: Use the common reading and both normalised directions for every real input.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Use A(−v) = −Av in the negative branch.
+proves: lin.singular.classify
+steps:
+- id: diagonal
+  output: Undo the two basis changes.
+- id: separated
+  output: Factor each entry by row and column.
+  after:
+  - diagonal
+- id: silent
+  output: Use equal cross products and the order to remove d.
+  after:
+  - separated
+- id: inputSign
+  output: Compare the top row with 15v by squared lengths.
+  after:
+  - silent
+- id: readFirst
+  output: Apply the remaining term to the first input axis.
+  after:
+  - inputSign
+- id: outputSign
+  output: Recover the nonnegative gain and corresponding output arrow.
+  after:
+  - readFirst
+- id: forced
+  output: Pair the results in both branches.
+  after:
+  - outputSign
+lean:
+  path: lean/Arche/Lessons/Linear/Singular.lean
+  declaration: Arche.Singular.forced
+  scope: Arbitrary ordered SVD of this panel, including zero as a candidate for either diagonal.
+    Both values and the sign correlation are forced.

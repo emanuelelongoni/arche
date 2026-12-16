@@ -1,0 +1,27 @@
+id: lin.singular.classify
+kind: statement
+cluster: singular
+status: draft
+body: In every ordered SVD A = C D Bᵀ the singular values are 25 and 0. For v = (3,4,0)/5 and u
+  = (3,−4)/5 the leading columns of B and C are respectively v and u or respectively −v and −u.
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: classify
+references:
+- arche.singular.drawings
+requires:
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: read
+  reason: Read real pairs and triples, dot products and unit vectors.
+- atom: lin.singular.svd
+  capability: read
+  reason: Read the ordered nonnegative diagonal and distinguish left from right columns.
+- atom: lin.singular.frame
+  capability: read
+  reason: Read the two orthonormality requirements.
+- atom: lin.pivot.product
+  capability: read
+  reason: Read the three matrices in their stated order.

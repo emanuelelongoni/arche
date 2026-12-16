@@ -1,0 +1,18 @@
+id: lin.singular.response
+kind: statement
+cluster: singular
+status: draft
+body: For v = (3,4,0)/5 and u = (3,−4)/5 both arrows have length one. For every real X = (x,y,z),
+  AX = (3x + 4y)(3,−4) = 25(v · X)u.
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: response
+references:
+- arche.singular.gain
+requires:
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: read
+  reason: Read real pairs and triples, dot products and unit vectors.

@@ -1,0 +1,55 @@
+id: x.lin.singular.grid.solution
+kind: solution
+cluster: singular
+status: draft
+body: One click gives (3,−4). Integer scaling produces (3n,−4n), preserving addition and scaling.
+  No integer unit arrow works even at one click since two nonzero integer entries have squared length
+  at least two. Send n on the grid using (3,−4), or 5n with the real unit arrow (3,−4)/5.
+source:
+  path: library/sources/L.p429-432.grid.json
+  part: grid.solution
+references:
+- arche.singular.repair
+requires:
+- atom: lin.singular.module
+  capability: apply
+  reason: Compute over the integers and preserve sums and integer multiples.
+- atom: lin.singular.dial
+  capability: read
+  reason: Move both linked controls together for integer n.
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.integer
+  capability: apply
+  reason: Use the two integer entries produced at each setting.
+- atom: lin.singular.dots
+  capability: apply
+  reason: Check the real coordinates and unit length.
+- atom: lin.singular.normalise.witness
+  capability: apply
+  reason: Test one click against any integer-valued function.
+- atom: lin.singular.repairs
+  capability: apply
+  reason: Check each proposed repair for every setting.
+solves: x.lin.singular.grid
+steps:
+- id: integer
+  output: Compute the response and verify the laws.
+- id: obstruction
+  output: Exclude all unit grid responses.
+  after:
+  - integer
+- id: repairs
+  output: Check both repairs pointwise.
+  after:
+  - obstruction
+- id: workshop
+  output: Assemble all requested checks.
+  after:
+  - repairs
+lean:
+  path: lean/Arche/Lessons/Linear/Singular.lean
+  declaration: Arche.Singular.workshop
+  scope: Both linearity laws, output formula and matrix restriction, exclusion of every grid rule,
+    both repairs and unit length.

@@ -256,12 +256,12 @@ theorem middle : fixedField H = ℚ⟮Z⟯ ∧ H.index = 2 ∧ Nat.card H = 3 �
   exact ⟨IsGalois.fixedField_fixingSubgroup _, index, by omega, Subgroup.normal_of_index_eq_two index⟩
 
 theorem series : letI : H.Normal := middle.2.2.2;
-    IsCyclic H ∧ Nat.card (G ⧸ H) = 2 ∧ IsCyclic (G ⧸ H) ∧ Group.IsSolvable G := by
+    Nat.card H = 3 ∧ IsCyclic H ∧ Nat.card (G ⧸ H) = 2 ∧ IsCyclic (G ⧸ H) ∧ Group.IsSolvable G := by
   let : H.Normal := middle.2.2.2
   have lower : Nat.card (G ⧸ H) = 2 := middle.2.1
   have : IsCyclic H := isCyclic_of_prime_card middle.2.2.1
   have : IsCyclic (G ⧸ H) := isCyclic_of_prime_card lower
-  exact ⟨inferInstance, lower, inferInstance, Group.isSolvable_of_subgroup_quotient H⟩
+  exact ⟨middle.2.2.1, inferInstance, lower, inferInstance, Group.isSolvable_of_subgroup_quotient H⟩
 
 def lift (p : Equiv.Perm (Fin 3)) : G := (allSix.2.2.1.2 p).choose
 theorem lift_spec (p : Equiv.Perm (Fin 3)) : action (lift p) = p :=
@@ -285,8 +285,9 @@ theorem turnAndSwap :
   rw [he, sr] at rs
   exact (by decide : (2 : Fin 3) ≠ 1) (point_inj rs)
 
-theorem practice : ∃! σ : G, σ (point 0) = point 1 ∧ σ (point 1) = point 0 ∧ σ (point 2) = point 2 ∧
-    σ Z = Z ^ 2 ∧ σ ∉ H ∧ σ * σ = 1 := by
+theorem practice : ∃ σ : G, σ (point 0) = point 1 ∧ σ (point 1) = point 0 ∧ σ (point 2) = point 2 ∧
+    σ Z = Z ^ 2 ∧ σ ∉ H ∧ σ * σ = 1 ∧
+    ∀ τ : G, τ (point 0) = point 1 → τ (point 1) = point 0 → τ (point 2) = point 2 → τ = σ := by
   let t := lift (Equiv.swap 0 1)
   have ht : action t = Equiv.swap 0 1 := lift_spec _
   have h0 : t (point 0) = point 1 := by rw [act, ht]; rfl
@@ -305,8 +306,8 @@ theorem practice : ∃! σ : G, σ (point 0) = point 1 ∧ σ (point 1) = point 
     apply faithful
     rw [map_mul, ht, map_one]
     decide
-  refine ⟨t, ⟨h0, h1, h2, hz, out, square⟩, ?_⟩
-  rintro σ ⟨ha, hb, hc, _⟩
+  refine ⟨t, h0, h1, h2, hz, out, square, ?_⟩
+  intro σ ha hb hc
   apply faithful
   apply Equiv.ext
   intro i
@@ -345,7 +346,7 @@ theorem nonabelian : letI : H.Normal := middle.2.2.2;
     action r = Equiv.swap 0 1 * Equiv.swap 1 2 ∧ action s = Equiv.swap 1 2 ∧
     r Z = Z ∧ s Z = Z ^ 2 ∧
     (r * s) (point 0) = point 1 ∧ (s * r) (point 0) = point 2 ∧ r * s ≠ s * r :=
-  ⟨series.1, series.2.2.1, lift_spec _, lift_spec _, turnAndSwap.2.2⟩
+  ⟨series.2.1, series.2.2.2.1, lift_spec _, lift_spec _, turnAndSwap.2.2⟩
 
 theorem seriesTrip : letI : H.Normal := middle.2.2.2;
     (⊥ : IntermediateField ℚ E).fixingSubgroup = ⊤ ∧
@@ -355,6 +356,6 @@ theorem seriesTrip : letI : H.Normal := middle.2.2.2;
     IsCyclic H ∧ Nat.card (G ⧸ H) = 2 ∧ IsCyclic (G ⧸ H) ∧
     Group.IsSolvable G ∧ r * s ≠ s * r :=
   ⟨by simp, by simp, translations, middle.1, middle.2.1, middle.2.2.1, middle.2.2.2,
-    series.1, series.2.1, series.2.2.1, series.2.2.2, turnAndSwap.2.2.2.2.2.2⟩
+    series.2.1, series.2.2.1, series.2.2.2.1, series.2.2.2.2, turnAndSwap.2.2.2.2.2.2⟩
 
 end Arche.CubeRoutes

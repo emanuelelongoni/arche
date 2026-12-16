@@ -32,6 +32,7 @@ def test_the_cubic_is_our_task_and_roman_supplies_the_tower():
     assert "fld.choices.cube-test" not in needs("x.fld.cube.missing")
     assert "fld.cube.least" not in needs("fld.cube.missing-hint2")
 
+
 def test_distinguish_an_injection_from_realising_every_permutation():
     reading = read("source.py", "fld.cube.all")
     general = reading["occurrences"]["F.cube.test"]
@@ -78,3 +79,14 @@ def test_the_public_record_keeps_each_proof_and_each_worked_answer_visible():
     for part in ["missing", "moves", "chain", "exchange"]:
         assert mapped[part]["solutions"] == [f"x.fld.cube.{part}.solution"]
     assert report["release"]["completed"] == 0
+
+
+def test_the_agreement_rule_handles_any_generating_set_and_refinement_has_its_terms():
+    for part in ["home.proof", "faithful.proof", "moves-hint1", "exchange-hint2"]:
+        assert needs("fld.cube." + part)["fld.cube.agreement"] == "apply"
+    for part in ["series", "commute", "boundary"]:
+        assert needs("fld.cube." + part)["grp.foundations.cyclic-group"] == "read"
+    assert needs("fld.cube.boundary")["grp.series.refinement"] == "read"
+    assert needs("fld.cube.boundary")["grp.cosets.quotient-group"] == "read"
+    rule = read("source.py", "fld.cube.agreement")
+    assert set(rule["appearances"]) == {"arche.cube.moves.answer", "arche.cube.exchange.answer"}

@@ -63,7 +63,7 @@ over the base that acquires a root splits completely.</p></details>
 <details><summary>Missing hint 1 · Compare the answers</summary>
 <p>If x³ = y³ = 2, what is the cube of x/y?</p></details>
 <details><summary>Missing hint 2 · Turn a triangle</summary>
-<p>Take ζ of order three in ℂ, a primitive cube root of unity.
+<p>Take ζ = exp(2πi/3), a primitive cube root of unity of order three in ℂ.
 Try multiplying a by each of 1, ζ, ζ². Which answers could survive
 a restriction to real numbers?</p></details>
 <p>For the degree and irreducibility, visit <a target="_blank" rel="noopener" href="root-choices.html#cube">three targets for the same root</a>. That reading calls the real field E. Here it is K.</p>
@@ -96,7 +96,7 @@ first and a second is also a radical tower, with cubes 1 and 2.</p>
 <section id="moves" tabindex="-1">
 <h2>2 · Will it work on the whole field?</h2>
 <p>Put a = ∛2 in ℝ, K = ℚ(a), and let E be the splitting field of X³ − 2 in ℂ.
-Let ζ have order three in ℂ. Label the roots x₀ = a, x₁ = ζa, x₂ = ζ²a.</p>
+Take ζ = exp(2πi/3), of order three in ℂ. Label the roots x₀ = a, x₁ = ζa, x₂ = ζ²a.</p>
 <p>Someone wants to send x₀ to x₁, x₁ to x₂ and x₂ to x₀.
 Which permutations of the labels can you realise by automorphisms of E fixing ℚ?
 What can an automorphism of K fixing ℚ do? In each case account for the whole field,
@@ -110,7 +110,8 @@ it must come from a map that respects every arithmetic relation.</p></details>
 <textarea id="p" rows="3"></textarea>
 <details><summary>Move hint 1 · An upper bound</summary>
 <p>Suppose two automorphisms agreed on every root. Where could they disagree?
-Use what generates E. The <a href="#missing">first task</a> explains why these three labels work.</p></details>
+Use the agreement rule. Two field maps fixing ℚ agree on a field generated
+over ℚ by a set if they agree on every member of that set. The <a href="#missing">first task</a> explains why these three labels work.</p></details>
 <details><summary>Move hint 2 · Count from below</summary>
 <p>Find two subfields with different prime degrees. Each degree divides
 the whole degree by the tower law. A finite Galois extension has as many
@@ -119,6 +120,10 @@ see <a target="_blank" rel="noopener" href="tower-basis.html#relay">the relay</a
 <details class="answer"><summary>Test the proposed move</summary>
 <p>Instead of trying to check every arithmetic relation, compare how many
 permutations and how many field maps are available.</p>
+<p>We use the agreement rule for field maps. If two maps into the same
+field agree on the base and on a set of generators, they agree on the
+whole generated field. We will apply it once with one generator and once
+with a set of three.</p>
 <p><b>At home.</b> In K the image of a must be another real root of
 X³ − 2. There is only one. Since a generates K, the identity is the
 only possibility, even after composing maps.</p>
@@ -144,7 +149,8 @@ comes from exactly one field map. Even the turn is legal.</p>
 </section>
 <section id="series" tabindex="-1">
 <h2>3 · Who keeps the spacing?</h2>
-<p>Take a = ∛2 in ℝ, a primitive cube root of unity ζ in ℂ and E the splitting field
+<p>Take a = ∛2 in ℝ and ζ = exp(2πi/3), a primitive cube root of unity in ℂ.
+Let E be the splitting field
 of X³ − 2 in ℂ. Label the roots x₀ = a, x₁ = ζa, x₂ = ζ²a.
 Let G be the group of automorphisms of E fixing ℚ, and put M = ℚ(ζ).
 Fixing M pointwise means fixing each of its elements. You can take the
@@ -210,7 +216,8 @@ to prove both implications.</p>
 <li>From containment in a radical tower, justify passing to its normal closure,
 adding suitable roots of unity and getting abelian quotients, then descending
 to the given Galois extension.</li>
-<li>From a solvable group, justify refinement to cyclic steps and realise
+<li>From a solvable group, justify refinement to cyclic steps by inserting
+subgroups until each successive quotient is cyclic. Then realise
 them by radical adjunctions after a suitable cyclotomic enlargement.
 Explain why containment in the enlarged tower suffices.</li>
 </ul>
@@ -223,7 +230,7 @@ That is precisely where the two missing roots matter.</p>
 </section>
 <section id="exchange" tabindex="-1">
 <h2>4 · A different swap</h2>
-<p>Let a = ∛2 be real and ζ a primitive cube root of unity in ℂ.
+<p>Let a = ∛2 be real and take ζ = exp(2πi/3), a primitive cube root of unity in ℂ.
 Let E be the splitting field of X³ − 2 in ℂ and set
 x₀ = a, x₁ = ζa, x₂ = ζ²a. Exchange x₀ and x₁ while leaving x₂ in place.
 Is there exactly one automorphism σ of E fixing ℚ which does this?
@@ -236,13 +243,15 @@ An automorphism here is a bijection preserving the field operations and 1.</p>
 Check its surjectivity conclusion.</p></details>
 <details><summary>Swap hint 2 · Reverse the ratio</summary>
 <p>Express ζ using x₁ and x₀. What does cubing to one tell you about
-the reciprocal? To check the square of a map, which generators suffice?</p></details>
+the reciprocal? Maps into the same field that agree on the base and on a set
+of generators agree on the whole field. Which generators suffice here?</p></details>
 <details class="answer"><summary>Compare the swap with your prediction</summary>
 <p><b>Lift.</b> The permutation test gives exactly one such σ.</p>
 <p><b>Invert.</b> Since ζ = x₁/x₀, we get σ(ζ) = x₀/x₁ = ζ².
 Indeed ζ²ζ = 1. The powers ζ and ζ² differ, so σ fails the pointwise test.</p>
 <p><b>Repeat.</b> Twice through the swap puts all roots back.
-By faithfulness σ² = 1, the identity on E.</p>
+Agreement on the generating roots and on ℚ gives σ² = 1, the identity on E.
+For the same reason any map with the three required images equals σ.</p>
 <p><b>Return.</b> Your original machine works inside K = ℚ(a).
 This swap moves a to a nonreal root. With ζ available you can now make that image, ζa.</p>
 <p><a href="#w">Resume my swap</a> · <a href="#missing">Back to the missing number</a></p>
@@ -251,7 +260,7 @@ This swap moves a to a nonreal root. With ζ available you can now make that ima
 
 </section>
 <details><summary>Sources and checks · Includes answers</summary>
-<p>Steven Roman, <i>Field and Galois Theory</i> 2.0.0, Chapters 6–7.
+<p>Steven Roman, <i>Field and Galois Theory</i> 2.0.0, Chapters 6–8.
 The challenge and solutions are original. For the proof steps and open tasks see
 <a target="_blank" rel="noopener" href="../evidence/cube-routes.md">the guide</a>.
 <a target="_blank" rel="noopener" href="../sources/F.p147-150.cube.json">Source locations</a>

@@ -43,6 +43,7 @@ for (const scripted of [true, false]) {
 for (const scripted of [true, false]) {
   test('challenge the suggested permutation before checking whether it exists, scripts ' + scripted, async t => {
     const page = await open(t, '#moves', scripted)
+    assert.match(await read(page), /ζ = exp\(2πi\/3\).*x₀ = a.*x₁ = ζa.*x₂ = ζ²a/s)
     const work = page.getByRole('textbox', { name: /permutation/i })
     await work.fill('The root must still solve the same equation.')
     await reveal(page, /^Move hint 1/)
@@ -59,6 +60,7 @@ for (const scripted of [true, false]) {
 for (const scripted of [true, false]) {
   test('enter with the subgroup question and recover the series, scripts ' + scripted, async t => {
     const page = await open(t, '#series', scripted)
+    assert.match(await read(page), /ζ = exp\(2πi\/3\).*x₀ = a.*x₁ = ζa.*x₂ = ζ²a/s)
     await page.getByRole('textbox', { name: /series/ }).fill('What exactly is fixed?')
     assert.doesNotMatch(await read(page), /G ⊇ H|abelian factors/)
     await reveal(page, /^Series hint 1/)
@@ -71,6 +73,7 @@ for (const scripted of [true, false]) {
   })
   test('try a different swap cold and return to the real root, scripts ' + scripted, async t => {
     const page = await open(t, '#exchange', scripted)
+    assert.match(await read(page), /ζ = exp\(2πi\/3\).*x₀ = a.*x₁ = ζa.*x₂ = ζ²a/s)
     const work = page.getByRole('textbox', { name: /swap/ })
     await work.fill('The quotient should turn upside down.')
     await reveal(page, /^Swap hint 1/)

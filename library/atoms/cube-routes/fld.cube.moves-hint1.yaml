@@ -2,7 +2,8 @@ id: fld.cube.moves-hint1
 kind: explanation
 cluster: cube-routes
 status: draft
-body: If two maps agree on every root, where could they disagree?
+body: If two maps agree on every root, where could they disagree? Use the rule for maps agreeing
+  on a generating set.
 source:
   path: library/sources/F.p147-150.cube.json
   part: moves-hint1
@@ -16,8 +17,8 @@ requires:
 - atom: fld.cube.unity
   capability: read
   reason: Read the three labels in increasing powers of ζ.
-- atom: fld.choices.generator
-  capability: read
+- atom: fld.cube.agreement
+  capability: apply
   reason: Test agreement on generators.
 references:
 - arche.cube.moves

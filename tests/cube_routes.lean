@@ -3,6 +3,12 @@ import Arche
 open Polynomial IntermediateField
 open Arche.RootChoices Arche.CubeRoutes
 
+-- The agreement principle covers a singleton as well as a whole root set.
+example {L : Type*} [Field L] [Algebra ℚ L] {S : Set ℂ}
+    (f g : adjoin ℚ S →ₐ[ℚ] L)
+    (h : ∀ x hx, f ⟨x, subset_adjoin ℚ S hx⟩ = g ⟨x, subset_adjoin ℚ S hx⟩) :
+    f = g := adjoin_algHom_ext ℚ h
+
 example : IsPrimitiveRoot ζ 3 ∧ a ^ 3 = 2 ∧
     Function.Injective x ∧ cubic.rootSet ℂ = Set.range x := roots
 example : E = adjoin ℚ {a, ζ} ∧ ζ ∉ K ∧ K < E ∧
@@ -27,15 +33,16 @@ example : fixedField H = ℚ⟮Z⟯ ∧ H.index = 2 ∧ Nat.card H = 3 ∧ H.Nor
   middle
 
 example : letI : H.Normal := middle.2.2.2;
-    IsCyclic H ∧ Nat.card (G ⧸ H) = 2 ∧ IsCyclic (G ⧸ H) ∧ Group.IsSolvable G :=
+    Nat.card H = 3 ∧ IsCyclic H ∧ Nat.card (G ⧸ H) = 2 ∧ IsCyclic (G ⧸ H) ∧ Group.IsSolvable G :=
   series
 
 example : r (point 0) = point 1 ∧ s (point 0) = point 0 ∧ r Z = Z ∧ s Z = Z ^ 2 ∧
     (r * s) (point 0) = point 1 ∧ (s * r) (point 0) = point 2 ∧ r * s ≠ s * r :=
   turnAndSwap
 
-example : ∃! σ : G, σ (point 0) = point 1 ∧ σ (point 1) = point 0 ∧ σ (point 2) = point 2 ∧
-    σ Z = Z ^ 2 ∧ σ ∉ H ∧ σ * σ = 1 :=
+example : ∃ σ : G, σ (point 0) = point 1 ∧ σ (point 1) = point 0 ∧ σ (point 2) = point 2 ∧
+    σ Z = Z ^ 2 ∧ σ ∉ H ∧ σ * σ = 1 ∧
+    ∀ τ : G, τ (point 0) = point 1 → τ (point 1) = point 0 → τ (point 2) = point 2 → τ = σ :=
   practice
 
 example (i : Fin 3) (hi : i ≠ 0) (r : ℝ) : x i ≠ (r : ℂ) := otherRoots i hi r

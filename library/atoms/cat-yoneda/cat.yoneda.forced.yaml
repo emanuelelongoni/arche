@@ -1,0 +1,20 @@
+id: cat.yoneda.forced
+kind: statement
+cluster: cat-yoneda
+status: draft
+body: Every set S representing the identity functor I on Set has exactly one member.
+source:
+  path: library/sources/S.p373-376.q01.json
+  part: forced
+references:
+- arche.yoneda.all.answer
+requires:
+- atom: cat.yoneda.identity
+  capability: read
+  reason: Read the represented functor.
+- atom: cat.yoneda.representation
+  capability: read
+  reason: Know the direction of the isomorphism.
+- atom: cat.quotients.sets
+  capability: read
+  reason: Require existence and uniqueness of a member.

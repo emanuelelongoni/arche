@@ -1,0 +1,24 @@
+id: cat.yoneda.singleton
+kind: statement
+cluster: cat-yoneda
+status: draft
+body: For any set S with sole element a, the identity functor I on Set has a representation by S.
+  Encode x in X as the constant function S → X at x. Decode g ∶ S → X as g(a).
+source:
+  path: library/sources/S.p373-376.q01.json
+  part: singleton
+references:
+- S.p373-376.q01.answer
+requires:
+- atom: cat.yoneda.identity
+  capability: read
+  reason: Use the identity on the same Set.
+- atom: cat.yoneda.representation
+  capability: read
+  reason: Read the direction I ⇒ H_S.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read both functions.
+- atom: cat.quotients.sets
+  capability: read
+  reason: Specify the one-element condition.

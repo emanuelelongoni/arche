@@ -1,0 +1,19 @@
+id: cat.yoneda.tiles
+kind: object
+cluster: cat-yoneda
+status: draft
+body: Two tiles are named by A = {R, B}. For any small set X of colours at the base level a painting
+  is a function g ∶ A → X. A function j ∶ X → Y repaints by j ∘ g. A choice c_X sends each painting
+  to a colour of X. The change test is c_Y(j ∘ g) = j(c_X(g)) for all X, Y, j and g.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: tiles
+references:
+- arche.yoneda.palette
+requires:
+- atom: cat.quotients.sets
+  capability: read
+  reason: Read a set of two names and arbitrary palettes.
+- atom: cat.products.arrows
+  capability: read
+  reason: Compose the repainting functions and compare values.

@@ -1,0 +1,22 @@
+id: cat.yoneda.recover
+kind: statement
+cluster: cat-yoneda
+status: draft
+body: At every fixed A and covariant set-valued F on a locally small category, T(E(α)) = α for all
+  natural α ∶ H_A ⇒ F.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: recover
+references:
+- S.p369-372.surjective
+- S.p369-372.inverses
+requires:
+- atom: cat.yoneda.maps-rule
+  capability: read
+  reason: Read the two operations.
+- atom: cat.yoneda.build
+  capability: read
+  reason: Compare two transformations.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: Quantify over a natural family.

@@ -1,0 +1,36 @@
+id: x.cat.yoneda.return.solution
+kind: solution
+cluster: cat-yoneda
+status: draft
+body: Take F to be the identity on Set. The change equation is naturality. The two fixed tiles give
+  different rules by reading id_A, and rebuilding from that reading gives every natural rule. Red
+  there means R is fixed, so the enlarged palette still gives red.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: return.solution
+references:
+- arche.yoneda.return.answer
+requires:
+- atom: cat.yoneda.repairs.proof
+  capability: apply
+  reason: Use both orders of the bijection and evaluate the inclusion.
+- atom: cat.yoneda.tiles
+  capability: apply
+  reason: Interpret the receipt with R as red.
+solves: x.cat.yoneda.return
+steps:
+- id: choose
+  output: Use either fixed tile.
+- id: classify
+  output: Read id_A and reconstruct.
+  after:
+  - choose
+- id: predict
+  output: Include the red name.
+  after:
+  - classify
+lean:
+  declaration: Arche.Yoneda.gallery
+  path: lean/Arche/Lessons/Category/Yoneda.lean
+  scope: The two natural rules, all possibilities, their distinction and the prediction on adding
+    green.

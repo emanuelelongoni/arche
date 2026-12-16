@@ -1,0 +1,22 @@
+id: cat.yoneda.restricted
+kind: statement
+cluster: cat-yoneda
+status: draft
+body: For all A, B in a locally small C, each natural α ∶ H_A ⇒ H_B has exactly one f ∶ B → A satisfying
+  α_X(g) = g ∘ f for all X and g ∶ A → X, namely α_A(id_A). Every such f gives a transformation.
+source:
+  path: library/sources/S.p357-360.pre.json
+  part: restricted
+references:
+- S.p357-360.180
+- S.p357-360.182
+requires:
+- atom: cat.yoneda.hom
+  capability: read
+  reason: Bind both fixed sources.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: Read the family and its square.
+- atom: cat.products.arrows
+  capability: read
+  reason: Type the recovered arrow and the composite.

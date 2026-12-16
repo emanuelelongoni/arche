@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What if nobody used the green? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<style>
+main { overflow-wrap: anywhere }
+.rule { text-align: center; color: var(--green) }
+svg text { font-size: 17px }
+</style>
+<body>
+<header><strong>Archē</strong> Category theory · Yoneda</header>
+<main>
+<div class="meta">Smith 38–40 <span>Draft</span></div>
+<h1>What if nobody used the green?</h1>
+<p class="lead">Two children each paint a tile. The gallery wants one of the two colours for its poster. A day later a box of unused paint turns up. Should that change the poster?</p>
+<nav class="note" aria-label="Ways in"><a href="#one">The general question</a> · <a href="#represent">Try a representation</a> · <a href="#return">Repair a rule</a></nav>
+<p>The tiles have permanent names R and B. Write A = {R, B}. A painting is a function g from A to a palette X. Both tiles may have the same colour.</p>
+<blockquote><p>Use the colour on R if the tiles show every colour in the palette. Otherwise use the colour on B.</p></blockquote>
+<p>The gallery needs one rule for <em>all</em> sets X at a fixed size level. Whenever a function j changes the palette from X to Y, choosing the poster colour and then applying j must agree with applying j to both tiles and then choosing. Allow j to merge colours or add options that nobody uses.</p>
+<p>Does the proposal work? Try red on R and blue on B, first with just those paints available. Draw the square for a change of your choice. Give both paths and their outputs. If the rule fails, keep a possible repair in mind.</p>
+<label for="palette">My palette and my two paths</label>
+<textarea id="palette" rows="3" autocomplete="off"></textarea>
+<p class="note">Compare your own argument with the solutions. Nothing is graded. Keep this tab open for your notes until reload. You can edit or clear them.</p>
+<details><summary>Palette hint 1 · What can stay put?</summary>
+<p>Try changing the list of available colours while leaving both painted tiles untouched.</p></details>
+<details><summary>Palette hint 2 · Two lists</summary>
+<p>Use the inclusion into the palette red, blue, green. On each list, is there any paint left unseen?</p></details>
+<details class="solution"><summary>Check the palette</summary><div>
+<h3>Catch the two decisions</h3>
+<p>Write Set(A, X) for all functions A → X and c<sub>X</sub> for the proposed choice on that set. Let X = {red, blue} and Y = {red, blue, green}. The inclusion j keeps both colours. Postcomposing with j means doing g first, then j, written j ∘ g.</p>
+<svg viewBox="0 0 280 124" role="img" aria-label="From Set(A, X) postcompose by j into Set(A, Y), then choose in Y. Or choose in X and follow j to Y.">
+<text x="49" y="23">Set(A, X)</text><text x="227" y="23">Set(A, Y)</text>
+<text x="137" y="13">j ∘ –</text><text x="29" y="67">c<tspan dy="4" font-size="12">X</tspan></text><text x="248" y="67">c<tspan dy="4" font-size="12">Y</tspan></text>
+<text x="49" y="114">X</text><text x="227" y="114">Y</text><text x="137" y="98">j</text>
+<path d="M92 20H183l-8 -4m8 4l-8 4 M49 34V91l-4 -8m4 8l4 -8 M227 34V91l-4 -8m4 8l4 -8 M69 109H206l-8 -4m8 4l-8 4"/>
+</svg>
+<p>The top gives blue. After repainting by j ∘ g the tiles miss green, so c<sub>Y</sub> picks B’s colour. The bottom gives red. The original painting covers X, so c<sub>X</sub> picks R’s colour and j keeps it.</p>
+<p class="rule">c<sub>Y</sub>(j ∘ g) ≠ j(c<sub>X</sub>(g)).</p>
+<p>Every individual decision gives a perfectly good colour. The failure concerns how <em>two</em> decisions fit together. Agreement of the paths for every such change is called naturality. Can you tell in advance which rules will pass, without drawing one square for every palette in the world?</p>
+<a href="#palette">Revisit my palette</a>
+</div></details>
+
+<section id="one" aria-labelledby="one-title">
+<h2 id="one-title">Can you afford a single question?</h2>
+<p>You have a family of machines, one at each object X. Each reads an arrow from a fixed A to X and prints a value in a set F(X). You may ask one machine about one input. Which question might let you predict <em>all</em> the machines?</p>
+<fieldset>
+<legend>Choose an entrance</legend>
+<label><input name="prior" type="radio" value="learn" checked> Build the square</label>
+<label><input name="prior" type="radio" value="known"> I know functors</label>
+</fieldset>
+<div class="guided">
+<p>Assume you can compose functions. In a category C each object has an identity arrow. Arrows compose when ends match, composition is associative and identities can be inserted or removed on either side. Read j ∘ g as g first. We work in a locally small category, so the arrows from A to X form a set C(A, X).</p>
+<p>The inputs travel. Follow g ∶ A → X with j ∶ X → Y to get an input j ∘ g at Y. Call this assignment H<sub>A</sub>. It is a covariant functor to Set. It moves inputs in the direction of j. An identity leaves g alone, and for k ∶ Y → Z the two ways of travelling agree by associativity.</p>
+<p class="rule">(k ∘ j) ∘ g = k ∘ (j ∘ g).</p>
+<p>The outputs also travel. F is any covariant functor from C to Set. So F(j) is a function F(X) → F(Y), F sends identities to identities and F(k ∘ j) = F(k) ∘ F(j).</p>
+</div>
+<p class="short">Fix A in a locally small category C. Use the covariant hom-functor H<sub>A</sub> = C(A, –), acting by postcomposition, and arbitrary F ∶ C → Set, also covariant. Read j ∘ g as g first.</p>
+<p>Here is the promise about the machines. A natural transformation α from H<sub>A</sub> to F gives one function α<sub>X</sub> ∶ C(A, X) → F(X) for each X. For every j ∶ X → Y and every g ∶ A → X the following square commutes.</p>
+<svg viewBox="0 0 280 124" role="img" aria-label="C(A, X) to C(A, Y) by postcomposition with j, then down by alpha Y to F(Y). Or down by alpha X to F(X), then across by F(j) to F(Y).">
+<text x="49" y="23">C(A, X)</text><text x="227" y="23">C(A, Y)</text>
+<text x="137" y="13">j ∘ –</text><text x="26" y="67">α<tspan dy="4" font-size="12">X</tspan></text><text x="249" y="67">α<tspan dy="4" font-size="12">Y</tspan></text>
+<text x="49" y="114">F(X)</text><text x="227" y="114">F(Y)</text><text x="137" y="98">F(j)</text>
+<path d="M92 20H183l-8 -4m8 4l-8 4 M49 34V91l-4 -8m4 8l4 -8 M227 34V91l-4 -8m4 8l4 -8 M78 109H196l-8 -4m8 4l-8 4"/>
+</svg>
+<p>Rewriting the input and then printing agrees with printing first and moving the answer.</p>
+<p class="rule">α<sub>Y</sub>(j ∘ g) = F(j)(α<sub>X</sub>(g)).</p>
+<p>Find a question that always works. Which answers are possible? From each possible answer build a natural family. Prove that reading and building undo one another in <em>both</em> orders. Finally take F(X) = C(B, X) with postcomposition, for a fixed B. Draw the arrow your answer now gives you.</p>
+<label for="input">My one input and the two checks</label>
+<textarea id="input" rows="4" autocomplete="off"></textarea>
+<details><summary>Input hint 1 · Reach</summary><p>Which input could travel to any other input? Try filling the top right of the square first, with an arbitrary arrow out of A.</p></details>
+<details><summary>Input hint 2 · Keep the first stop</summary><p>Put A at the first stop and its identity id<sub>A</sub> in the top left. What can play the role of j? Move the first printed value along the bottom edge.</p></details>
+<p class="note"><a href="forget.html#marks" target="_blank" rel="noopener">Follow a marked lamp</a> for optional practice with postcomposition in groups. Close the tab to <a href="#input">resume my question</a>.</p>
+<details class="solution"><summary>Recover the family</summary><div>
+<h3>Choose the blank input</h3>
+<p>Think first of F(X) = C(B, X). If we had an arrow f ∶ B → A we could turn every g ∶ A → X into g ∘ f. This works since (j ∘ g) ∘ f = j ∘ (g ∘ f). How would we spot f? Ask at A about id<sub>A</sub>. The answer is id<sub>A</sub> ∘ f = f. The identity adds nothing to the arrow we want to see.</p>
+<h3>Let the answer travel</h3>
+<p>Keep the question even when F is arbitrary. Call the operation of reading the answer E. Thus E(α) = α<sub>A</sub>(id<sub>A</sub>) belongs to F(A). It need no longer be an arrow. What made g ∘ f work was that it was F(g) applied to f. That operation survives.</p>
+<p>Try <em>any</em> e in F(A). Build T(e) with value F(g)(e) on an input g ∶ A → X. This has the right type because F(g) goes from F(A) to F(X). Check the square for every j ∶ X → Y. Functoriality gives</p>
+<p class="rule">F(j ∘ g)(e) = F(j)(F(g)(e)).</p>
+<p>So T(e) really is natural. There was no restriction on e.</p>
+<h3>Read after building</h3>
+<p class="rule">E(T(e)) = F(id<sub>A</sub>)(e) = e.</p>
+<p>The last step uses the identity law for F. We keep every possible answer distinct.</p>
+<h3>Build after reading</h3>
+<p>Here we need the promise for the <em>given</em> α. Put id<sub>A</sub> in the top left and use g ∶ A → X itself for the change of object. Along the top it takes id<sub>A</sub> to g ∘ id<sub>A</sub> = g. Down first we read E(α). The square therefore says</p>
+<p class="rule">α<sub>X</sub>(g) = F(g)(E(α)).</p>
+<p>The right side is exactly what T(E(α)) prints. This holds on every input at every object, so T(E(α)) = α.</p>
+<p>Two inverse functions give a bijection. Writing Nat for the collection of natural transformations, this is the covariant core Yoneda lemma.</p>
+<p class="rule">Nat(H<sub>A</sub>, F) ≅ F(A).</p>
+<p>In the first case F(A) = C(B, A). Thus every natural family there uses g ∘ f for a unique f ∶ B → A. If you drew f towards B, try to fit it <em>before</em> g.</p>
+<a href="#input">Revisit my input</a> · <a href="#object">Return to my search</a> · <a href="#repairs">Return to my repairs</a> · <a href="#domain">Return to my first domain</a>
+</div></details>
+</section>
+
+<section id="represent" aria-labelledby="represent-title">
+<h2 id="represent-title"><span id="point">How much should a test remember?</span></h2>
+<p>A point of a set X is simply an element x of X. Suppose we replace each point with a whole function into X. How large could its domain be before we start recording too much?</p>
+<p>In Set use all sets at a fixed size level and all functions between them. The identity functor I keeps sets and functions unchanged. For a fixed set S write H<sub>S</sub>(X) = Set(S, X) for the functions S → X. A function j ∶ X → Y acts on them by g ↦ j ∘ g, doing g first.</p>
+<p>A representation of I by S means a natural isomorphism I → H<sub>S</sub>. Find inverse functions between X and Set(S, X) for every X. Both directions must commute with every change j. That is, writing p<sub>X</sub> for encoding and q<sub>X</sub> for decoding, require</p>
+<p class="rule">p<sub>Y</sub>(j(x)) = j ∘ p<sub>X</sub>(x),<br>q<sub>Y</sub>(j ∘ g) = j(q<sub>X</sub>(g)).</p>
+<h3>Smith’s question · Can it be done?</h3>
+<p>Find one possible domain S, or explain why none can work. Give both maps and check the squares.</p>
+<label for="domain">My first domain</label>
+<textarea id="domain" rows="3" autocomplete="off"></textarea>
+<details><summary>Domain hint 1 · A message</summary><p>How could a whole function into X record a single point?</p></details>
+<details><summary>Domain hint 2 · Keep it small</summary><p>Try a domain with just one input. How do you get a point back?</p></details>
+<details class="solution"><summary>Check one domain</summary><div>
+<p>Take S = {a}. An arrow from S to X can carry one message. Use the covariant Yoneda construction with F = I. Building from a gives the natural decoder q<sub>X</sub>(g) = I(g)(a) = g(a). The decoder square is the construction’s composition check.</p>
+<p>The encoder p<sub>X</sub> sends x to the constant at x. Following it by j gives the constant at j(x), just as encoding j(x) does. We get x back by reading the constant at a. We get g back because the constant at g(a) agrees with g at the only input. So S represents I.</p>
+<p><a href="#one">See the construction</a> in the one-question solution, or <a href="#object">try every domain</a> below.</p>
+</div></details>
+<h3>Go further · Could we use a bigger domain?</h3>
+<p>Find <em>all sets S</em> that work. Use the covariant Yoneda bijection on the decoder. Give the encoder, check both round trips and explain what goes wrong for every other S.</p>
+<label for="object">My representing set and my reason</label>
+<textarea id="object" rows="4" autocomplete="off"></textarea>
+<p class="note">For the bijection, <a href="#one">try the one question</a> and open its solution. Then <a href="#object">resume my search</a>.</p>
+<details><summary>Representation hint 1 · Direction matters</summary>
+<p>Which function takes a whole arrow as its input? Look at the one from S to itself that changes nothing.</p></details>
+<details><summary>Representation hint 2 · Two messages</summary>
+<p>If the decoder reads g at one fixed a in S, what does it make of the identity on S and the constant function with value a? Could the encoder recover both?</p></details>
+<details class="solution"><summary>Check the representation</summary><div>
+<h3>How little can the decoder see?</h3>
+<p>Apply Yoneda with A = S and F = I. Reading q at the identity gives a = q<sub>S</sub>(id<sub>S</sub>) in S. That already rules out the empty set. Building after reading recovers every decoder value.</p>
+<p class="rule">q<sub>X</sub>(g) = I(g)(a) = g(a).</p>
+<p>Now set X = S. The identity and the constant function with value a both decode to a. Encoding again must restore each function, so they are equal. Evaluating at any b in S gives b = a. A singleton is the only possibility.</p>
+<h3>Try the singleton</h3>
+<p>Take any S with sole member a. Use the other direction of Yoneda to build q from a. It gives the natural decoder g ↦ g(a). Encode x as the constant function with value x. This too is natural. Repainting that constant by j and encoding j(x) both give the constant with value j(x).</p>
+<p>Decoding that first constant gives x back. In the other order g returns as the constant with value g(a). At every b in S this equals g(b), because b = a. So we recover g too.</p>
+<p>That last check is the extra work of representation. The Yoneda bijection alone gave us a natural decoder for each a. We needed a decoder which could lose no information.</p>
+<a href="#object">Revisit my representing set</a>
+</div></details>
+</section>
+
+<section id="return" aria-labelledby="return-title">
+<h2 id="return-title">What instructions can the gallery print?</h2>
+<p>Let A = {R, B} be two tile names. A function g ∶ A → X gives each tile a colour in a palette X. For every set X at a fixed size level choose a function c<sub>X</sub> ∶ Set(A, X) → X, assigning a poster colour to each painting. Whenever j ∶ X → Y is a function, insist on</p>
+<p class="rule">c<sub>Y</sub>(j ∘ g) = j(c<sub>X</sub>(g)).</p>
+<p>That is, repainting the tiles by j before choosing agrees with repainting the chosen colour. Now drop even the demand that the colour be one of the two you see. Find all possible rules, prove they work and distinguish them by a single test.</p>
+<p>Here is a receipt. On the palette A itself, the two names mean red and blue respectively. The painting id<sub>A</sub> colours each tile by its own name. The gallery printed red. What must it print when we add green to this palette but change neither tile?</p>
+<label for="repairs">My repairs and the receipt</label>
+<textarea id="repairs" rows="3" autocomplete="off"></textarea>
+<details><summary>Return hint 1 · The receipt</summary>
+<p>Which function from the palette of names would repaint that particular pair of tiles to give your favourite painting?</p></details>
+<details><summary>Return hint 2 · Two roles for g</summary>
+<p>Try the square with id<sub>A</sub> as input and your painting as the change of palette. For another view, take F to be the identity functor on Set, which keeps all sets and functions unchanged, in <a href="#one">the one question</a>. Then <a href="#repairs">resume my repairs</a>.</p></details>
+<details class="solution"><summary>Classify the rules</summary><div>
+<h3>Turn the name into instructions</h3>
+<p>The equation says that c is a natural transformation from Set(A, –), which moves paintings by postcomposition, to the identity functor, which leaves sets and functions as they are. By the covariant Yoneda bijection a rule is determined by the name a = c<sub>A</sub>(id<sub>A</sub>). Building from a gives</p>
+<p class="rule">c<sub>X</sub>(g) = g(a).</p>
+<p>Both choices of name work by the naturality check for that construction. Reading back gives the chosen name, so the two rules differ on id<sub>A</sub>. Building after reading recovers any rule, and a can only be R or B. There are exactly two rules. Always read R, or always read B. Even permission to choose an unseen colour buys nothing.</p>
+<h3>Honour the receipt</h3>
+<p>Red on the identity selects R. Its image under the inclusion into the three colours is red, so the poster must stay red. Compare any proposed repair by its outputs on every painting. A different description may give the very same rule.</p>
+<a href="#palette">Return to my palette</a> · <a href="#repairs">Revisit my repairs</a>
+</div></details>
+</section>
+<details class="evidence"><summary>Inspect the evidence · contains answers</summary><div>
+<p>Peter Smith, <cite>Introducing Category Theory</cite>, third edition 3.4a. Printed pages 339–344 motivate prepending an arrow, 351–353 give the two inverse calculations and 357–358 introduce representation and the identity functor. The necessity test and both gallery questions are Archē additions.</p>
+<p>The <a href="../../lean/Arche/Lessons/Category/Yoneda.lean" target="_blank" rel="noopener">Lean source</a> opens in a new tab. Find <code>palette</code> for the failed square, <code>readBuilt</code> and <code>buildRead</code> for the two directions, <code>represents</code> for the singleton and <code>gallery</code> for the repairs. See the <a href="../evidence/yoneda.md" target="_blank" rel="noopener">proof guide</a> for source records, scope and checks. Independent review is pending.</p>
+<p>Close that tab. <a href="#palette">Back to my palette</a> · <a href="#input">Back to my input</a> · <a href="#object">Back to my object</a> · <a href="#domain">Back to my domain</a> · <a href="#repairs">Back to my repairs</a></p>
+</div></details>
+</main>
+</body>
+</html>

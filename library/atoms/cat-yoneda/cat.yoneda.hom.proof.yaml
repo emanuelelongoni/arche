@@ -1,0 +1,38 @@
+id: cat.yoneda.hom.proof
+kind: proof
+cluster: cat-yoneda
+status: draft
+body: Keep A fixed while each arrow acts on the target. For g ∶ A → X, postcomposition by id_X leaves
+  g unchanged. With j ∶ X → Y and k ∶ Y → Z, acting by k ∘ j gives (k ∘ j) ∘ g = k ∘ (j ∘ g) by
+  associativity. This checks both laws on every input.
+source:
+  path: library/sources/S.p357-360.pre.json
+  part: hom.proof
+references:
+- arche.yoneda.post
+requires:
+- atom: cat.yoneda.level
+  capability: read
+  reason: Each collection of inputs is a set.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use the left identity law, associativity and equality of functions on inputs.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Test identity and composition in the forward direction.
+proves: cat.yoneda.hom
+steps:
+- id: fix
+  output: Keep A fixed.
+- id: identity
+  output: Remove id_X after g.
+  after:
+  - fix
+- id: compose
+  output: Reassociate the three arrows.
+  after:
+  - fix
+lean:
+  declaration: Arche.Yoneda.post
+  path: lean/Arche/Lessons/Category/Yoneda.lean
+  scope: Use coyoneda at op A. Compute its action and prove both equations on every arrow g.

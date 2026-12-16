@@ -1,0 +1,43 @@
+id: x.lin.swap.return.solution
+kind: solution
+cluster: swap-field
+status: draft
+body: P is idempotent but 2P − I = I, and the same collapse excludes recovery of F from any
+  idempotent. N is T, or (a+b,a+b) in swap coordinates. This is the sum of (b,b) and its swap
+  conjugate (a,a). N has the fixed line for image and kernel, hence N² = 0 although N(ω) = 1.
+source:
+  path: library/study/swap-field.html
+references: []
+requires:
+- atom: x.lin.swap.trace.solution
+  capability: apply
+  reason: Use P as a genuine projection, T(ω) = 1 and the second application of T.
+- atom: lin.swap.recipe.witness
+  capability: apply
+  reason: Test the rule at the actual involution F.
+- atom: lin.swap.basis
+  capability: apply
+  reason: Translate F + I to S + I.
+- atom: x.grp.extensions.representations-and-maschke.08.solution
+  capability: apply
+  reason: Reuse only the second-coordinate projection, its conjugate and their sum.
+- atom: lin.swap.trace
+  capability: apply
+  reason: Identify the numerator with the field trace in K.
+solves: x.lin.swap.return
+steps:
+- id: collapse
+  output: Apply the uniform collapse to P and test at ω.
+- id: sum
+  after:
+  - collapse
+  output: Use Φ to add a pair to its swap and compare with the conjugated projection sum.
+- id: read
+  after:
+  - sum
+  output: Read the same line twice as image and kernel.
+lean:
+  path: lean/Arche/Lessons/SwapField.lean
+  declaration: Arche.SwapField.numerator
+  scope: recipe and collapse handle the proposed inverse. conjugates and numerator identify
+    the operator. imageKernel and plain supply the image, kernel, nonzero value and square.

@@ -1,0 +1,27 @@
+id: x.lin.swap.trace
+kind: problem
+cluster: swap-field
+status: draft
+body: On K compare T(z) = z + z² and P(z) = T(ωz). Does each map project onto {0,1}? Does it
+  commute with F? Explain the trade and check P on both moving elements.
+source:
+  path: library/study/swap-field.html
+references: []
+requires:
+- atom: lin.swap.field
+  capability: read
+  reason: Use K with its squaring operation and choose ω outside the base field.
+- atom: lin.swap.trace
+  capability: read
+  reason: Identify T as the field trace inside K.
+- atom: lin.swap.projection
+  capability: read
+  reason: Check the image and the restriction.
+task:
+  hints:
+  - Test each map on 1.
+  - Divide ω⁴ = ω by ω and compare P(F(ω)) with F(P(ω)).
+  hintRequires:
+  - - lin.swap.projection
+  - - fld.finite.quoted-power-identity
+    - lin.swap.field

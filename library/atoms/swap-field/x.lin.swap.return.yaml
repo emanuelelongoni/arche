@@ -1,0 +1,27 @@
+id: x.lin.swap.return
+kind: problem
+cluster: swap-field
+status: draft
+body: Apply the involution recipe from Roman I 7.23 to P(z) = T(ωz). Can that projection or
+  any idempotent yield F? Keep N = F + I and compute it in swap coordinates. What is N²?
+source:
+  path: library/study/swap-field.html
+references: []
+requires:
+- atom: x.lin.swap.involution
+  capability: read
+  reason: Identify the recipe to test.
+- atom: x.lin.swap.trace
+  capability: read
+  reason: Read P, T and ω.
+- atom: lin.swap.basis
+  capability: read
+  reason: Read the swap coordinate system.
+task:
+  hints:
+  - What does doubling the output of Q do?
+  - Add a pair to its swap and test the result on D.
+  hintRequires:
+  - - lin.maps.vector-laws
+    - lin.swap.context
+  - - lin.swap.basis

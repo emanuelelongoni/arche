@@ -1,0 +1,43 @@
+id: lin.swap.lines.proof
+kind: proof
+cluster: swap-field
+status: draft
+body: Count the non-zero choices. A line has one non-zero vector and there are three choices.
+  S fixes (1,1) and interchanges the other two. The decomposition (a,b) = (b,b) + (a+b,0) works
+  uniquely by the second coordinate. A stable complement would contain an axis vector, hence
+  both and their sum (1,1), impossible.
+source:
+  path: library/study/swap-field.html
+references: []
+requires:
+- atom: grp.extensions.false-maschke-in-any-characteristic.witness
+  capability: apply
+  reason: Reuse precisely its three lines and their permutation. The minimality and positivity
+    remarks play no part.
+- atom: lin.maps.direct
+  capability: apply
+  reason: Test a unique decomposition and rule out non-zero intersection.
+- atom: lin.swap.context
+  capability: read
+  reason: Name S, D and the axis A.
+proves: lin.swap.lines
+steps:
+- id: list
+  output: A non-zero vector spans just itself and zero. List three choices and apply S.
+- id: split
+  after:
+  - list
+  output: Decompose each pair with unique second coordinate.
+- id: exclude
+  after:
+  - split
+  output: A stable complement brings a swapped pair and its diagonal sum.
+lean:
+  path: lean/Arche/Lessons/SwapField.lean
+  declaration: Arche.SwapField.lines
+  scope: The actual first axis and the exclusion of every stable complementary submodule. swap,
+    oneVector and three certify the fixed space and enumeration.
+relations:
+- relation: uses
+  target: grp.extensions.false-maschke-in-any-characteristic.witness
+  reason: The same three lines now feed an explicit transport to a field.

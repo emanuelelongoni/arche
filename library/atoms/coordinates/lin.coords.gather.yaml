@@ -1,0 +1,20 @@
+id: lin.coords.gather
+kind: statement
+cluster: coordinates
+status: draft
+body: |-
+  Let C be a nonempty chain under inclusion of linearly independent
+  subsets of a vector space over a field. Its union is independent.
+source:
+  path: library/sources/L.p073-076.existence.json
+  part: gather
+references:
+- L.p073-076.adjoin
+- L.p451-454.chain
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Require a nonempty chain under inclusion.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: Read independence of subsets by testing finite relations.

@@ -1,0 +1,32 @@
+id: lin.coords.solo.proof
+kind: proof
+cluster: coordinates
+status: draft
+body: |-
+  Inspect one position k. All terms with index different from k vanish
+  there. If k occurs, its term gives cₖ times one. If it is absent then
+  the sum at k is zero, again cₖ.
+source:
+  path: library/sources/L.p073-076.pulses.json
+  part: solo.proof
+references:
+- arche.coords.track.answer
+requires:
+- atom: lin.coords.pulse
+  capability: apply
+  reason: Read the pulse at a specified position.
+- atom: lin.coords.settings
+  capability: apply
+  reason: Separate the support-membership cases.
+proves: lin.coords.solo
+steps:
+- id: others
+  output: Every term away from k is zero at k.
+- id: cases
+  output: A surviving term gives cₖ, and absence means cₖ = 0.
+  after:
+  - others
+lean:
+  path: lean/Arche/Lessons/Linear/Coordinates.lean
+  declaration: Arche.Coordinates.solo
+  scope: Read any position of a finite rational combination of the natural-number pulses.

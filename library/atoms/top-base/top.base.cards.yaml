@@ -1,0 +1,16 @@
+id: top.base.cards
+kind: statement
+cluster: top-base
+status: draft
+body: Play any finite binary word and then remain off. In the prefix topology these cards form
+  a countable dense subset which omits the always-on signal.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: top.base.prefix
+  capability: read
+  reason: Read the topology on the full signal space.
+- atom: top.base.dense
+  capability: read
+  reason: Interpret meeting every nonempty open.

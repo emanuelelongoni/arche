@@ -120,6 +120,14 @@ over a nonempty space. Open *Compare with the book* separately when ready.
 The [proof guide](../evidence/topology.md) follows the argument through
 both diagrams, the trials and the transfer.
 
+In [Can you send just one number?](countable-base.html), prepare a
+list of regions before anyone calls. Start at the map, [at one point](countable-base.html#local)
+or with [lamp signals](countable-base.html#signals). Return to
+[the reader in Count](evaluation.html#boundary) and decide how long
+one card has to work. Notes last until reload. The
+[proof guide](../evidence/countable-base.md) tracks the two uses
+of countability and the simultaneous choice.
+
 In [Can I keep my reading?](attachment.html), attach a disc and carry
 one reading across two changes of topology. If you have notes from
 Bradley, Bryson and Terilla pages 81 or 83, [start at the correction](attachment.html#history).
@@ -354,6 +362,7 @@ lake env lean ../tests/cofinal_stages.lean
 lake env lean ../tests/unique_left_identity.lean
 lake env lean ../tests/topology.lean
 lake env lean ../tests/attachment.lean
+lake env lean ../tests/countable_base.lean
 lake env lean ../tests/witt.lean
 lake env lean ../tests/witt_conventions.lean
 ```

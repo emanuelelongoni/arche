@@ -1,0 +1,19 @@
+id: top.base.metric
+kind: definition
+cluster: top-base
+status: draft
+body: A metric on X assigns a nonnegative real d(x,y) to each pair of points. It is symmetric,
+  vanishes exactly for equal points and obeys d(y,x) ≤ d(y,a) + d(a,x). Write B(x,r) for all
+  y with d(y,x) < r. Use the metric topology. Balls of positive radius are open and every open
+  set around x contains such a ball centred at x.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Interpret open sets as members of a topology.
+annotations:
+  quoted:
+  - Bradley, Bryson and Terilla, Example 0.2, PDF 4–5. Use Metric.isOpen_iff, Metric.isOpen_ball,
+    Metric.mem_ball_self and the metric axioms.

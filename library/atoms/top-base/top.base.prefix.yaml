@@ -1,0 +1,24 @@
+id: top.base.prefix
+kind: statement
+cluster: top-base
+status: draft
+body: On sequences of off or on, use the product of discrete two-point spaces. Sets specifying
+  an initial segment are a base. A compatible metric is zero on identical sequences and (1/2)ᵏ
+  for different sequences first disagreeing at k, with beats starting at zero.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: top.base.lists
+  capability: read
+  reason: Read the prefix test as a basis of opens.
+- atom: top.base.metric
+  capability: read
+  reason: Read the compatible distance.
+- atom: top.limits.continuity
+  capability: read
+  reason: The two possible values have the discrete topology.
+annotations:
+  quoted:
+  - Use PiNat.isTopologicalBasis_cylinders and PiNat.metricSpace. The proof of this quoted product
+    example remains separate from the density argument.

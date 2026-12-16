@@ -1,0 +1,39 @@
+id: ring.forced.unit.witness
+kind: witness
+cluster: forced-maps
+status: draft
+body: For any prime p reduction ρ from ℤ to 𝔽ₚ preserves 1 but identifies p ≠ 0 with zero. It fails
+  injectivity and hence cannot extend to ℚ.
+source:
+  path: library/sources/R.p109-112.maps.json
+  part: unit.witness
+references:
+- arche.forced.prime.answer
+requires:
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Reduce p and 1.
+- atom: ring.forced.rationals
+  capability: apply
+  reason: Take the fraction field of ℤ.
+- atom: ring.forced.extension.proof
+  capability: apply
+  reason: Use necessity for any proposed extension.
+- atom: ring.forced.denominators.proof
+  capability: apply
+  reason: Identify the obstruction with failed injectivity.
+refutes: ring.forced.unit
+lean:
+  path: lean/Arche/Lessons/Rings/ForcedMaps.lean
+  declaration: Arche.ForcedMaps.lostPrime
+  scope: Every prime, unit preservation, nonzero integer, zero image, failure of injection and nonexistence
+    of any extension.
+steps:
+- id: unit
+  output: One survives.
+- id: lost
+  output: The prime is nonzero and reduces to zero.
+- id: no-map
+  output: The collision rules out an extension.
+  after:
+  - lost

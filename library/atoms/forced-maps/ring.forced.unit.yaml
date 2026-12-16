@@ -1,0 +1,21 @@
+id: ring.forced.unit
+kind: refuted-claim
+cluster: forced-maps
+status: draft
+body: Every unital ring map from a domain into a field is injective and extends to a ring map on the
+  fraction field.
+source:
+  path: library/sources/R.p109-112.maps.json
+  part: unit
+references:
+- arche.forced.prime.answer
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Require preservation of the unit.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Specify the field of fractions.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Understand the first demand.

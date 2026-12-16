@@ -1,0 +1,32 @@
+id: x.ring.forced.half.solution
+kind: solution
+cluster: forced-maps
+status: draft
+body: The two names represent the same half. Only 2 works for 1/2 since 2·2 gives 1 and the other marks
+  give 0 and 2. Every mark works for 3/6. But 3·(1/3) = 1 forces 0·x = 1 for the image of 1/3. No mark
+  works, whatever spelling was chosen.
+source:
+  path: library/sources/R.p109-112.maps.json
+  part: half.solution
+references:
+- arche.forced.half.answer
+requires:
+- atom: ring.forced.clocklaw
+  capability: apply
+  reason: Test all three marks.
+- atom: ring.forced.clocklaw
+  capability: apply
+  reason: Apply the product and unit requirements in the task.
+solves: x.ring.forced.half
+lean:
+  path: lean/Arche/Lessons/Rings/ForcedMaps.lean
+  declaration: Arche.ForcedMaps.clock
+  scope: Check equality in ℚ, all mark equations, and the obstruction by applying a putative extension
+    to 3·(1/3).
+steps:
+- id: half
+  output: There is exactly one answer to the first spelling.
+- id: many
+  output: Every answer solves the second equation.
+- id: none
+  output: The product with a third would require an impossible answer.

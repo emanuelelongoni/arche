@@ -1,0 +1,22 @@
+id: ring.forced.extension
+kind: statement
+cluster: forced-maps
+status: draft
+body: For a ring map f from a domain D to a field F and the inclusion j into the field of fractions
+  K, there is a unique ring map H from K to F with H ∘ j = f exactly when f sends every nonzero b to
+  a nonzero value.
+source:
+  path: library/sources/R.p109-112.maps.json
+  part: extension
+references:
+- arche.forced.fractions.answer
+requires:
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Fix the ambient fraction field and its embedding.
+- atom: ring.forced.map
+  capability: read
+  reason: Use unital maps.
+- atom: cat.quotients.triangle
+  capability: read
+  reason: Specify extension by composition.

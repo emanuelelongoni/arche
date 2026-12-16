@@ -1,0 +1,24 @@
+id: ring.forced.denominators
+kind: statement
+cluster: forced-maps
+status: draft
+body: For a unital ring map f from a domain D to a field F, each nonzero b has f(b) ≠ 0 if and only
+  if f is injective.
+source:
+  path: library/sources/R.p109-112.maps.json
+  part: denominators
+references:
+- arche.forced.fractions.answer
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Identify the allowed inputs and target.
+- atom: ring.forced.map
+  capability: read
+  reason: Declare the map.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Compare all pairs of inputs.
+- atom: ring.witt.field
+  capability: read
+  reason: Read the specified target.

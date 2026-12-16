@@ -1,0 +1,22 @@
+id: ring.forced.domain
+kind: definition
+cluster: forced-maps
+status: draft
+body: An integral domain D is a commutative ring with 1 ≠ 0 in which a product of two nonzero elements
+  is nonzero.
+source:
+  path: library/sources/R.p089-092.domains.json
+  part: domain
+references:
+- R.p089-092.domains
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Specialise the ring convention to commutative multiplication and 1 ≠ 0.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Keep both factors nonzero in the product test.
+annotations:
+  conventions:
+  - Roman III PDF 24, print 13, y 554.1 and y 651.1 give the domain and field conventions. The recap
+    on PDF 89 omits the nonzero ring qualification.

@@ -1,0 +1,48 @@
+id: ring.forced.image.proof
+kind: proof
+cluster: forced-maps
+status: draft
+body: Apply descent to ker f. A class [r] is sent to 0 precisely when r ∈ ker f, precisely when [r]
+  is zero. Equal outputs give a difference sent to zero, forcing equal inputs. Every class has a representative,
+  and conversely every r provides a class with output f(r), giving equality of ranges.
+source:
+  path: library/sources/R.p073-076.maps.json
+  part: image.proof
+references:
+- arche.forced.classes.answer
+requires:
+- atom: ring.forced.descent.proof
+  capability: apply
+  reason: Obtain the ring map on the full kernel.
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Pass between a class and its representative in both directions.
+- atom: ring.forced.kernel
+  capability: apply
+  reason: Use the fibre over zero.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Use the zero difference criterion.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: Prove both inclusions of the images.
+proves: ring.forced.image
+lean:
+  path: lean/Arche/Lessons/Rings/ForcedMaps.lean
+  declaration: Arche.ForcedMaps.kernelCase
+  scope: Produce a factor, characterise its zero fibre, apply byDifference and prove both range inclusions.
+steps:
+- id: factor
+  output: Use reflexive inclusion in the descent result.
+- id: zero
+  output: Only the zero class goes to zero.
+  after:
+  - factor
+- id: inject
+  output: Subtract inputs with equal outputs.
+  after:
+  - zero
+- id: range
+  output: Take representatives and project them in turn.
+  after:
+  - factor

@@ -1,0 +1,25 @@
+id: x.ring.forced.classes.solution
+kind: solution
+cluster: forced-maps
+status: draft
+body: The test is I ⊆ ker f. Use the class calculation for independence and the ring laws. Surjectivity
+  forces uniqueness. For ker f the zero fibre is trivial and the representative calculation gives the
+  image of f.
+source:
+  path: library/sources/R.p073-076.maps.json
+  part: classes.solution
+references:
+- arche.forced.classes.answer
+requires:
+- atom: ring.forced.descent.proof
+  capability: apply
+  reason: Use necessity, construction and uniqueness.
+- atom: ring.forced.image.proof
+  capability: apply
+  reason: Supply the extra conclusions in the full-kernel case.
+solves: x.ring.forced.classes
+lean:
+  path: lean/Arche/Lessons/Rings/ForcedMaps.lean
+  declaration: Arche.ForcedMaps.kernelCase
+  scope: Uses descent, which proves both directions and uniqueness, before the zero fibre and range
+    steps.

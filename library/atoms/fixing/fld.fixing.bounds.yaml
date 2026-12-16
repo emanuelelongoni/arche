@@ -1,0 +1,20 @@
+id: fld.fixing.bounds
+kind: statement
+cluster: fixing
+status: draft
+body: Any two middle fields with distinct extra labels have intersection ℚ and compositum E.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: bounds
+references:
+- arche.fixing.diamond.answer
+requires:
+- atom: fld.fixing.context
+  capability: read
+  reason: Use the specified elements r, i and s inside the eighth cyclotomic field.
+- atom: fld.fixing.rows
+  capability: apply
+  reason: Read the fixing subgroups by their exponent labels.
+- atom: grp.order.lattice
+  capability: read
+  reason: Meet and join are taken inside E.

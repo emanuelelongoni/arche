@@ -1,0 +1,35 @@
+id: fld.fixing.checklist.proof
+kind: proof
+cluster: fixing
+status: draft
+body: Both comparisons say every member of J fixes every element of K. Insert J = H(K) and then
+  K = Fix(J), using reflexivity each time.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: checklist.proof
+references:
+- arche.fixing.order.answer
+proves: fld.fixing.checklist
+steps:
+- id: comparison
+  output: Use the elementwise test.
+  after: []
+- id: field
+  output: Insert H(K).
+  after:
+  - comparison
+- id: group
+  output: Insert Fix(J).
+  after:
+  - comparison
+requires:
+- atom: fld.fixing.notation
+  capability: read
+  reason: Translate f(J) to Fix(J) and g(K) to H(K) before inserting either argument.
+- atom: fld.return.comparison.proof
+  capability: apply
+  reason: Reuse the exchange of the two universal quantifiers.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.checklist
+  scope: The comparison and both inclusions without algebraicity.

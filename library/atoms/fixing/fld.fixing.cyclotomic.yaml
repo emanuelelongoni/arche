@@ -1,0 +1,33 @@
+id: fld.fixing.cyclotomic
+kind: explanation
+cluster: fixing
+status: draft
+body: Quote the cyclotomic theorem over ℚ. E/ℚ is Galois of degree four. Label its automorphisms
+  σₖ by the units k = 1, 3, 5, 7 modulo eight via ζ ↦ ζᵏ, with multiplication of labels corresponding
+  to composition.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: cyclotomic
+references:
+- arche.fixing.diamond
+requires:
+- atom: fld.fixing.context
+  capability: read
+  reason: Use the specified elements r, i and s inside the eighth cyclotomic field.
+- atom: fld.choices.embedding
+  capability: read
+  reason: Read an automorphism as a bijective self-embedding fixing the specified base.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Read the degree using a basis over the smaller field.
+- atom: ring.residues.quotient
+  capability: read
+  reason: Multiply exponent labels modulo eight.
+- atom: fld.choices.normal
+  capability: read
+  reason: Read the Galois hypothesis as normal and separable.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.cyclotomicInput
+  scope: Order, finite Galois data and action of the multiplicative equivalence σ. See labels for
+    the four residues.

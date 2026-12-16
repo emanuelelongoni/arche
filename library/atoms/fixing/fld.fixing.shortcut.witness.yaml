@@ -1,0 +1,21 @@
+id: fld.fixing.shortcut.witness
+kind: witness
+cluster: fixing
+status: draft
+body: Take both posets to be 0 < 1 and both maps constantly 1. Both comparisons hold for all inputs.
+  On both sides 0 returns as 1.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: shortcut.witness
+references:
+- arche.fixing.order.answer
+refutes: fld.fixing.shortcut
+requires:
+- atom: fld.fixing.shortcut
+  capability: read
+  reason: Test the full two-variable comparison, then check the composites.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.wrongReturn
+  scope: Bool with false < true, identical constant maps. One failed composite already refutes the
+    claim and symmetry makes both computations identical.

@@ -1,0 +1,39 @@
+id: fld.fixing.degree.proof
+kind: proof
+cluster: fixing
+status: draft
+body: Locate the basis vector. For a one-vector basis v write 1 = kv, so k ≠ 0 and v = k⁻¹ belongs
+  to K. Every element of L is therefore in K. Conversely when K = L, the nonzero vector 1 spans.
+source:
+  path: library/sources/F.x5.3.json
+  part: degree.proof
+references:
+- arche.fixing.one
+proves: fld.fixing.degree
+steps:
+- id: basis
+  output: Find a nonzero spanning vector v.
+  after: []
+- id: unit
+  output: Use 1 = kv to put v in K.
+  after:
+  - basis
+- id: all
+  output: All K-multiples belong to K.
+  after:
+  - unit
+- id: back
+  output: When K is the whole field take v = 1.
+  after: []
+requires:
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Read the degree using a basis over the smaller field.
+- atom: ring.witt.field
+  capability: apply
+  reason: Invert the nonzero coefficient and multiply inside the subfield.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.degreeOne
+  scope: Any intermediate field K inside L, including any subfield over its own base. No finite-dimensional
+    hypothesis.

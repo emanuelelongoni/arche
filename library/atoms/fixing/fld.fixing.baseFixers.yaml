@@ -1,0 +1,21 @@
+id: fld.fixing.baseFixers
+kind: explanation
+cluster: fixing
+status: draft
+body: All of G fixes ℚ by definition. Fixing every element of E means being the identity.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: baseFixers
+references:
+- arche.fixing.diamond.answer
+requires:
+- atom: fld.fixing.notation
+  capability: read
+  reason: Keep the field and subgroup inputs distinct in the two maps.
+- atom: fld.fixing.context
+  capability: read
+  reason: Use the specified elements r, i and s inside the eighth cyclotomic field.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.baseFixers
+  scope: Both forward endpoint tests, independently of any correspondence theorem.

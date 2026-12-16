@@ -1,0 +1,37 @@
+id: top.tube.puncture.witness
+kind: witness
+cluster: top-tube
+status: draft
+body: Swap the complement of the real curve xy = 1. This is open and contains every (y,0). For every
+  open W about 0 take a positive t in W. Then (1/t,t) is excluded, so no ℝ × W fits.
+source:
+  path: library/sources/B.x2.17.json
+  part: puncture.witness
+references:
+- arche.tube.shadow
+requires:
+- atom: top.tube.unrestricted.witness
+  capability: apply
+  reason: Reuse the closed curve, the positive point near zero and its reciprocal height.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Pull back the open complement by the continuous swap.
+- atom: top.sep.closed-set
+  capability: apply
+  reason: Complement the closed level set.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: Swap the two coordinates continuously.
+refutes: top.tube.puncture
+steps:
+- id: slice
+  output: All heights are safe at zero in the swapped open complement.
+- id: escape
+  output: Every open about zero admits a t with a forbidden height 1/t.
+  after:
+  - slice
+lean:
+  path: lean/Arche/Lessons/Tube.lean
+  declaration: Arche.Tube.noTube
+  scope: For every candidate open W the explicit point (1/t,t) in ℝ × W lies outside the swapped
+    open complement.

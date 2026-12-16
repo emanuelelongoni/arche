@@ -1,0 +1,25 @@
+id: top.tube.assemble
+kind: statement
+cluster: top-tube
+status: draft
+body: Given a filter F on an arbitrary product, assume each coordinate has a limit. With choice
+  there exists a tuple of coordinate limits to which F converges.
+source:
+  path: library/sources/B.p047-050.tube.json
+  part: assemble
+references:
+- B.p067-070.tuple
+- arche.tube.tuple
+requires:
+- atom: top.tube.basis
+  capability: read
+  reason: Read the product topology at the limiting tuple using finite coordinate restrictions.
+- atom: top.tube.coordinate
+  capability: read
+  reason: Read the hypothesis at each index.
+- atom: top.net.limits
+  capability: read
+  reason: Read convergence of F itself using opens containing the tuple.
+- atom: top.tube.choice
+  capability: read
+  reason: Read the explicit principle allowed.

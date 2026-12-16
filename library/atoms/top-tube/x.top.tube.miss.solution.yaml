@@ -1,0 +1,30 @@
+id: x.top.tube.miss.solution
+kind: solution
+cluster: top-tube
+status: draft
+body: Prove the two directions by complements. For the given cover, assume every finite selection
+  of first columns misses a point of K. The criterion puts one point of K outside all first columns,
+  contradicting the cover. Thus some finite selection covers. Unite those first columns and intersect
+  the partners. A first column containing a given position has a partner containing any surviving
+  setting.
+source:
+  path: library/sources/B.p047-050.tube.json
+  part: miss.solution
+references:
+- arche.tube.both
+requires:
+- atom: top.tube.fip.proof
+  capability: apply
+  reason: Run forward, reverse and empty, then reuse the missed-point contradiction.
+- atom: top.tube.widen.proof
+  capability: apply
+  reason: Use only join and match on the selected pairs.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Use finiteness for openness of the second column.
+solves: x.top.tube.miss
+lean:
+  path: lean/Arche/Lessons/Tube.lean
+  declaration: Arche.Tube.byIntersections
+  scope: Given pairs indexed in the universe of X. finiteFailures then joinRows. For the equivalence
+    itself see intersectionCriterion and emptyTest.

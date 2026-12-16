@@ -56,16 +56,24 @@ async function inspect(page, link, expected) {
         after.open.length + '/' + before.open.length + ' disclosures')
     }
     assert.ok(tab || file, 'Could not open ' + target)
-    if (tab) {
-      await tab.waitForLoadState()
-      assert.equal(tab.url(), target)
-      assert.equal(await tab.evaluate(() => window.opener === null), true)
-      assert.match(await tab.locator('body').innerText(), expected)
-      await tab.close()
-    } else {
-      assert.equal(file.url(), target)
-      assert.match(await readFile(await file.path(), 'utf8'), expected)
+    try {
+      if (tab) {
+        await tab.waitForLoadState()
+        assert.equal(tab.url(), target)
+        assert.equal(await tab.evaluate(() => window.opener === null), true)
+        assert.match(await tab.locator('body').innerText(), expected)
+      } else {
+        assert.equal(file.url(), target)
+        assert.match(await readFile(await file.path(), 'utf8'), expected)
+      }
+    } finally {
+      // A file download can win the event race and still open a blank
+      // tab. Each reading owns its context, so close both kinds of visit.
+      for (const guest of page.context().pages()) {
+        if (guest !== page) await guest.close()
+      }
     }
+    assert.equal(page.context().pages().length, 1, 'Evidence visit left a tab open for ' + target)
     assert.deepEqual(await state(page), before)
     assert.ok(await link.evaluate(a => a === document.activeElement))
     return Boolean(file)
@@ -229,39 +237,44 @@ const variants = {
 }
 
 test('unsaved notes survive local evidence visits on every offline reading', async t => {
-  const browser = await chromium.launch()
-  t.after(() => browser.close())
   const options = { offline: true, viewport: { width: 320, height: 720 } }
-  const native = await browser.newPage({ ...options, javaScriptEnabled: false })
-  const scripted = await browser.newPage(options)
-  native.setDefaultTimeout(4000)
-  scripted.setDefaultTimeout(4000)
   for (const path of lessons()) {
-    const url = pathToFileURL(path).href
-    await native.goto(url)
-    const route = await guide(native)
-    if (!route.notes) continue
-    assert.ok(route.files, path + ' has no evidence links')
-    if (questionSets[path]) {
-      for (const [mode, page] of [['without', native], ['with', scripted]]) {
-        await t.test(path + ' ' + mode + ' scripts', async sub => {
-          const result = await exerciseQuestions(page, url, route, questionSets[path])
+    // Keep the attempts for a reading together. Release its browser and
+    // downloads even if a visit fails or times out.
+    const browser = await chromium.launch()
+    try {
+      const native = await browser.newPage({ ...options, javaScriptEnabled: false })
+      const scripted = await browser.newPage(options)
+      native.setDefaultTimeout(4000)
+      scripted.setDefaultTimeout(4000)
+      const url = pathToFileURL(path).href
+      await native.goto(url)
+      const route = await guide(native)
+      if (!route.notes) continue
+      assert.ok(route.files, path + ' has no evidence links')
+      if (questionSets[path]) {
+        for (const [mode, page] of [['without', native], ['with', scripted]]) {
+          await t.test(path + ' ' + mode + ' scripts', async sub => {
+            const result = await exerciseQuestions(page, url, route, questionSets[path])
+            sub.diagnostic(result.notes + ' notes, ' + result.visits + ' visits, ' + result.downloads + ' downloads')
+          })
+        }
+        continue
+      }
+      const entries = route.articles.length ? route.articles : ['', ...(variants[path.split('/').pop()] || [])]
+      for (const entry of [null, ...entries]) {
+        await t.test(path + (entry === null ? ' without scripts' : entry + ' with scripts'), async sub => {
+          if (entry !== null) {
+            if (entry.startsWith('#')) await scripted.goto('about:blank')
+            await scripted.goto(url + entry)
+            if (entry.startsWith('#')) assert.ok(await scripted.locator(entry).isVisible())
+          }
+          const result = await exercise(entry === null ? native : scripted, route, entry !== null)
           sub.diagnostic(result.notes + ' notes, ' + result.visits + ' visits, ' + result.downloads + ' downloads')
         })
       }
-      continue
-    }
-    const entries = route.articles.length ? route.articles : ['', ...(variants[path.split('/').pop()] || [])]
-    for (const entry of [null, ...entries]) {
-      await t.test(path + (entry === null ? ' without scripts' : entry + ' with scripts'), async sub => {
-        if (entry !== null) {
-          if (entry.startsWith('#')) await scripted.goto('about:blank')
-          await scripted.goto(url + entry)
-          if (entry.startsWith('#')) assert.ok(await scripted.locator(entry).isVisible())
-        }
-        const result = await exercise(entry === null ? native : scripted, route, entry !== null)
-        sub.diagnostic(result.notes + ' notes, ' + result.visits + ' visits, ' + result.downloads + ' downloads')
-      })
+    } finally {
+      await browser.close()
     }
   }
 })

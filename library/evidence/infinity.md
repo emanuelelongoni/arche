@@ -172,3 +172,22 @@ cd lean
 lake build Arche
 lake env lean ../tests/infinity.lean
 ```
+
+## Writer checks
+
+The [22 import records](../../commission/coverage/B.p094-097.infinity.json)
+fingerprint the proof and statement, module, public import test and pins at
+`b85b72e0`. The prose, source metadata and transitive modules remain
+separate review inputs. The project build and import passed using the pinned
+cache on Lean 4.37.0-rc1, Mathlib `6ebcce37` and TauCeti `1ecb9b50` with
+its action-as-functor and Yoneda imports. All thirteen axiom queries
+reported only `propext`, `Classical.choice` and `Quot.sound`.
+
+The catalogue reported 70 drafts with 22 exact proof targets and the
+public coverage report identified all three solutions. The frozen graph
+and anchor checks passed. The focused Python tests for infinity, windows,
+separation, Baire, tube and family passed 32 checks. The nine study
+tests passed. The keyboard evidence test kept all three notes through
+nine visits each with and without scripts. These are author checks.
+Independent mathematical and joined reading reviews of this revision
+and owner acceptance remain open.

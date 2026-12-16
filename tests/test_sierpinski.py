@@ -38,9 +38,25 @@ def coverage(passage):
 
 def test_return_to_the_four_tasks_without_counting_a_printed_exercise():
     report = coverage("B.p005-008")
+    assert report["source"]["starts"]["of"] == 0
     parts = report["detail"]["passage_maps"]["B.p005-008.inverse-images"]["parts"]
     for part in ("file", "change", "move", "column"):
         assert parts[part]["solutions"] == [f"x.top.sierpinski.{part}.solution"]
     assert read("top.sierpinski.audit.proof")["appearances"] == ["arche.sierpinski.audit"]
     assert read("top.sierpinski.columns.proof")["appearances"] == ["arche.sierpinski.columns"]
     assert read("top.family.test")["unit"] == "B.p102-105.family"
+
+
+def test_each_consuming_passage_has_its_own_scoped_proof_imports():
+    for unit, names in [
+        ("B.p005-008", {"zero": "test", "repair": "classify", "wrong": "wrongFibre",
+                        "audit": "audit", "catch": "catchRow", "columns": "columns"}),
+        ("B.p022-025", {"test": "test", "record": "record", "classify": "classify",
+                        "restore": "restore", "empty": "noSites"}),
+    ]:
+        checks = coverage(unit)["formal"]["checks"]
+        for part, declaration in names.items():
+            entry = checks[f"top.sierpinski.{part}.proof"]
+            assert entry["status"] == "scope-limited"
+            assert entry["declaration"] == f"Arche.Sierpinski.{declaration}"
+            assert entry["test"] == "tests/sierpinski.lean"

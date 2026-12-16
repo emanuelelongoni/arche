@@ -104,3 +104,51 @@ test('read a column using the pointwise test, with no grade or automatic disclos
   assert.equal(await page.evaluate(() => window.find('empty function')), false)
   await fits(page)
 })
+
+test('inspect the evidence for my repair before revealing any comparison', async t => {
+  const page = await open(t, '#switch')
+  const note = page.getByRole('textbox', {name: /repair/i})
+  await note.fill('Only the zeroes have to be open.')
+  assert.equal(await page.evaluate(() => window.find('wrongKey')), false)
+  await reveal(page, /^Sources and evidence/)
+  const [chapter] = await Promise.all([
+    page.waitForEvent('popup'), follow(page, /^Chapter 1$/)
+  ])
+  await chapter.waitForLoadState()
+  assert.match(await chapter.locator('body').innerText(), /Example 1\.9/)
+  await chapter.close()
+  const { readFile } = await import('node:fs/promises')
+  for (const [label, expected] of [
+    ['Chapter 0', /B\.p005-008\.inverse-images/],
+    ['Chapter 1', /Example 1\.9/],
+    ['Recover every patch', /proves: top\.sierpinski\.classify/],
+    ['Restore the topology', /proves: top\.sierpinski\.restore/],
+    ['No sites', /proves: top\.sierpinski\.empty/],
+    ['Failed row', /refutes: top\.sierpinski\.switch/],
+    ['New dictionary', /proves: top\.sierpinski\.repair/],
+    ['Change of sites', /proves: top\.sierpinski\.audit/],
+    ['Fixed column', /proves: top\.sierpinski\.columns/],
+    ['Lean source', /theorem wrongKey/],
+    ['Import checks', /import Arche/],
+    ['Proof guide', /B\.x0\.6/]
+  ]) {
+    const link = page.getByRole('link', {name: label, exact: true})
+    const href = await link.getAttribute('href')
+    assert.match(await readFile(new URL(href, page.url()), 'utf8'), expected)
+  }
+  await fits(page)
+  await follow(page, /back to my row/i)
+  assert.match(await note.inputValue(), /zeroes/)
+  assert.equal(await page.evaluate(() => window.find('Diagnose the old rule')), false)
+})
+
+test('enter at a single column without loading scripts or trying an earlier task', async t => {
+  const page = await open(t, '#column', false)
+  const task = page.getByRole('region', {name: /column/i})
+  assert.match(await task.innerText(), /S = \{0, 1\}.*∅, \{1\}, S/s)
+  await reveal(page, /^Compare columns/)
+  assert.match(await task.innerText(), /inverse image.*∅.*Z.*open in Z/is)
+  await follow(page, /back to my column/i)
+  assert.match(page.url(), /#column-note$/)
+  await fits(page)
+})

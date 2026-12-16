@@ -13,7 +13,7 @@
 <script defer src="reader.js"></script>
 <header><strong>Archē</strong> Topology · Open sets</header>
 <main>
-<div class="meta">A survey in two colours <span>Draft</span></div>
+<div class="meta">A survey in zeroes and ones <span>Draft</span></div>
 <h1>What survived the survey?</h1>
 <p class="lead">You still have the names of all the sites. You’ve lost
 the list of open patches. But you have a file of survey results, each
@@ -68,7 +68,7 @@ you should mark, do you have a choice of entry at any site?</p>
 <h3>Read the ones</h3>
 <p>Only one open in the key can do any work. The inverse images of ∅
 and S are always ∅ and X, both open. So an arbitrary row f is
-continuous exactly when its <strong>one-fibre</strong>, the set
+continuous exactly when its <strong>fibre over 1</strong>, the set
 f⁻¹({1}) of sites reading 1, is open. This test works both ways
 because we checked every open in S.</p>
 <h3>Write a row</h3>
@@ -80,7 +80,7 @@ to the file.</p>
 <h3>Check the other round trip</h3>
 <p>Start instead with a row f and read off its patch. At a site x
 where f gives 1, the site belongs to the patch and you write 1 again.
-At a site where f gives 0, it lies outside and you write 0 again.
+At a site where f gives 0, the site lies outside and you write 0 again.
 That accounts for every column. Two rows giving the same patch
 would both have to be the very row you write back.</p>
 <p>We have a bijection. The topology on X is exactly the family</p>
@@ -90,7 +90,7 @@ matters. This recipe uses the functions on X, down to which entry
 belongs to which site.</p>
 <h3>No sites</h3>
 <p>There’s still <em>one</em> row, the empty function. With no
-columns two rows can’t differ. Its one-fibre is ∅, which is open,
+columns two rows can’t differ. Its fibre over 1 is ∅, which is open,
 so the row qualifies. There’s also just one subset, ∅ = X, so one
 open. Counting the two constant descriptions as two functions
 would give a spurious extra row.</p>
@@ -102,13 +102,13 @@ would give a spurious extra row.</p>
 <h2 id="change">What if the key changes?</h2>
 <p>A second team uses R = {0, 1} with opens ∅, <strong>{0}</strong>, R.
 You receive exactly the continuous rows g from a space X to R.
-Your colleague still marks the ones. What sort of subset does
+Your colleague marks the ones. What sort of subset does
 this always give? Could it fail to be open?</p>
 <p>Try two sites, 0 and 1, with opens ∅, <strong>{1}</strong>, {0, 1}
 on the sites themselves. Fill in an actual row to settle the dispute.
 Then repair <em>both</em> the reading and writing rules for any X,
 including the empty survey.</p>
-<p class="note">Keep the site's name separate from the entry in its
+<p class="note">Keep the site’s name separate from the entry in its
 column. You can compare the same sites in
 <a href="separation.html#alarms" target="_blank" rel="noopener">two alarms</a>.
 That problem asks which site can be singled out by an open. Close the new
@@ -125,7 +125,7 @@ the same job for a whole open patch in another survey.</p>
 </div></details>
 <details class="solution"><summary>Repair the key</summary><div>
 <h3>Diagnose the old rule</h3>
-<p>As before, ∅ and the whole key impose no conditions. Now it’s
+<p>The inverse images of ∅ and R are ∅ and X, both open. So it’s
 g⁻¹({0}) that must be open, and that suffices. So the ones form a
 <strong>closed</strong> set, meaning a set whose complement is open.</p>
 <p>Put 1 at site 0 and 0 at site 1. This row is continuous into R
@@ -136,8 +136,8 @@ because its zeroes pick out the open {1}. Your colleague reports
 The zeroes recover exactly U, so the row qualifies. Start from any
 continuous row and try the other direction. Each 0 marks a site
 and gets written back as 0. Each 1 leaves a site unmarked and gets
-written back as 1. Again we have a bijection. With no sites the
-sole row and sole open still correspond.</p>
+written back as 1. That gives a bijection. With no sites there is no place for rows to
+differ. The empty row qualifies because its zeroes form ∅, the only open.</p>
 <a href="#proposal">Resume my repair</a>
 </div></details>
 </section>
@@ -179,14 +179,10 @@ copy fails on {1}. That is where we needed access to every row.</p>
 <a href="#move-note">Resume the test</a>
 </div></details>
 </section>
-<nav aria-label="Return"><a href="#recovery">Back to my file</a> ·
-<a href="#proposal">Back to my row</a> ·
-<a href="#move-note">Back to my test</a></nav>
-
 <section id="column" aria-labelledby="read-column">
 <h2 id="read-column">Optional · Read down a column</h2>
-<p>Choose one continuous row a(z) from X to S for each setting z
-in another space Z. The key S has opens ∅, {1}, S. Give the
+<p>Take spaces X and Z. Choose one continuous row a(z) from X to S
+for each setting z in Z. The key S = {0, 1} has opens ∅, {1}, S. Give the
 set of rows the pointwise topology, the topology inherited from
 the product of one copy of S per site.</p>
 <p>When is the choice z ↦ a(z) continuous? Give a test using only
@@ -207,10 +203,11 @@ the function you now see?</p>
 does that subset belong to?</p>
 </div></details>
 <details class="solution"><summary>Compare columns</summary><div>
-<p>At fixed x, each column is a map from Z to S. It is continuous
-exactly when</p>
+<p>At fixed x, each column is a map from Z to S. The inverse images
+of ∅ and S are ∅ and Z, both open. Only {1} remains to be tested.
+So the column is continuous exactly when</p>
 <p class="formula">{ z ∈ Z | a(z)(x) = 1 }</p>
-<p>is open in Z. Those are exactly the settings whose patch contains x.
+<p>is open in Z. These are the settings at which the entry for x is 1.
 By the pointwise test, requiring this for every site is necessary
 and sufficient for continuity of the choice of row. This question
 holds the site still. The sensor problem asks what happens when
@@ -218,5 +215,41 @@ the site moves too.</p>
 <a href="#column-note">Resume my column</a>
 </div></details>
 </section>
+
+<nav aria-label="Return"><a href="#recovery">Back to my file</a> ·
+<a href="#proposal">Back to my row</a> ·
+<a href="#move-note">Back to my test</a> ·
+<a href="#column-note">Back to my column</a></nav>
+
+<details class="evidence"><summary>Sources and evidence · Includes answers</summary><div>
+<p>Open a record in another tab, then close it to resume your work.</p>
+<p>Bradley, Bryson and Terilla, <em>Topology</em>.
+<a target="_blank" rel="noopener" href="../sources/B.p005-008.inverse-images.json">Chapter 0</a>
+gives the inverse-image definition. The actual Sierpiński example
+is in <a target="_blank" rel="noopener" href="../sources/B.p022-025.sierpinski.json">Chapter 1</a>,
+Example 1.9, printed page 23. The survey, reversed key and practice
+are Archē’s additions.</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="../atoms/top-sierpinski/top.sierpinski.classify.proof.yaml">Recover every patch</a>
+· test, readWrite, record, writeRead, classify</li>
+<li><a target="_blank" rel="noopener" href="../atoms/top-sierpinski/top.sierpinski.restore.proof.yaml">Restore the topology</a>
+· restore</li>
+<li><a target="_blank" rel="noopener" href="../atoms/top-sierpinski/top.sierpinski.empty.proof.yaml">No sites</a>
+· noSites</li>
+<li><a target="_blank" rel="noopener" href="../atoms/top-sierpinski/top.sierpinski.switch.witness.yaml">Failed row</a>
+· wrongFibre, wrongKey</li>
+<li><a target="_blank" rel="noopener" href="../atoms/top-sierpinski/top.sierpinski.repair.proof.yaml">New dictionary</a>
+· opens, test, classify, noSites with 0 marked</li>
+<li><a target="_blank" rel="noopener" href="../atoms/top-sierpinski/top.sierpinski.audit.proof.yaml">Change of sites</a>
+· audit, copyOnes, catchRow</li>
+<li><a target="_blank" rel="noopener" href="../atoms/top-sierpinski/top.sierpinski.columns.proof.yaml">Fixed column</a>
+· columns</li>
+</ul>
+<p>Drafts. See Arche.Sierpinski in the
+<a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Sierpinski.lean">Lean source</a>,
+the <a target="_blank" rel="noopener" href="../../tests/sierpinski.lean">Import checks</a>
+and the <a target="_blank" rel="noopener" href="../evidence/sierpinski.md">Proof guide</a>.
+Independent review and owner acceptance remain open.</p>
+</div></details>
 </main>
 </html>

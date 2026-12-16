@@ -68,6 +68,7 @@ def test_an_external_statement_must_still_match_uniquely_in_the_live_catalogue(t
     statement = "library/atoms/top-family/top.family.shrink.yaml"
     for path in (statement, "library/sources/B.p047-050.separation.json",
                  "tests/separation.lean", "lean/Arche/Lessons/Separation.lean",
+                 "lean/Arche.lean", "lean/Arche/Lessons.lean",
                  "lean/lean-toolchain", "lean/lakefile.toml", "lean/lake-manifest.json",
                  "library/migration/crosswalk.json", "library/migration/target-status.json"):
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)

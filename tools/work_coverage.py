@@ -68,37 +68,85 @@ def proof_statement(atom, atoms):
     return target if target.get("kind") == "statement" else None
 
 
-def local_imports(source, root=ROOT):
-    """Follow the certificate's project imports. Lake pins cover external packages."""
-    seen, pending = set(), [source]
-    while pending:
-        path = pending.pop()
-        if path in seen:
-            continue
-        seen.add(path)
-        file = root / path
-        if not file.resolve().is_relative_to(root):
+class LeanImports:
+    """Read project headers once per source map, without loading the Lean cache."""
+
+    def __init__(self, root):
+        self.root = root
+        self.headers = {}
+
+    def direct(self, path):
+        if path in self.headers:
+            return self.headers[path]
+        file = self.root / path
+        if not file.resolve().is_relative_to(self.root):
             raise ValueError("use only public files in the checkout")
         if not file.is_file():
             return None
+        imports = set()
+        # Project modules put each import on a line in the header. Comments
+        # can span lines or nest. Ignore examples after the header.
+        depth = 0
         for line in file.read_text(encoding="utf-8").splitlines():
-            header = line.partition("--")[0].split()
-            if "import" not in header or not set(header[:header.index("import")]) <= {"public", "meta"}:
+            text = ""
+            for piece in re.split(r"(/-|-/|--)", line):
+                if piece == "/-":
+                    depth += 1
+                elif piece == "-/" and depth:
+                    depth -= 1
+                elif not depth:
+                    if piece == "--":
+                        break
+                    text += piece
+            words = text.split()
+            if not words or words[0] in {"module", "prelude"}:
                 continue
-            for module in header[header.index("import") + 1:]:
+            if "import" not in words or not set(words[:words.index("import")]) <= {"public", "meta"}:
+                break
+            for module in words[words.index("import") + 1:]:
                 if module == "Arche" or module.startswith("Arche."):
-                    pending.append("lean/" + module.replace(".", "/") + ".lean")
-    return seen - {source}
+                    imports.add("lean/" + module.replace(".", "/") + ".lean")
+        self.headers[path] = imports
+        return imports
+
+    def reaches(self, test, source):
+        # The public umbrella imports many unrelated modules. Only require
+        # an actual path to this certificate, including direct test imports.
+        seen, pending = set(), [test]
+        while pending:
+            path = pending.pop()
+            if path in seen:
+                continue
+            seen.add(path)
+            imports = self.direct(path) or set()
+            if source in imports:
+                return True
+            pending.extend(imports - seen)
+        return False
+
+    def dependencies(self, source):
+        seen, pending = set(), [source]
+        while pending:
+            path = pending.pop()
+            if path in seen:
+                continue
+            seen.add(path)
+            imports = self.direct(path)
+            if imports is None:
+                return None
+            pending.extend(imports - seen)
+        return seen - {source}
 
 
-def import_inputs(atom, target, test, root=ROOT):
+def import_inputs(atom, target, test, project):
     """Capture the same inputs for a new check and for later comparison."""
+    root = project.root
     source = atom["lean"]["path"]
     files = [atom_path(atom), atom_path(target), source, test,
              "lean/lake-manifest.json", "lean/lakefile.toml", "lean/lean-toolchain"]
     direct = digest(files, root=root)
-    dependencies = local_imports(source, root)
-    if not direct or dependencies is None:
+    dependencies = project.dependencies(source)
+    if not direct or dependencies is None or not project.reaches(test, source):
         return None
     inputs = dict(sha256=direct)
     if dependencies:
@@ -107,13 +155,14 @@ def import_inputs(atom, target, test, root=ROOT):
 
 
 def proof_imports(notes, atoms, formal):
+    project = LeanImports(ROOT)
     for key, check in notes.get("imports", {}).items():
         atom = atoms.get(key, {})
         lean = atom.get("lean", {})
         target = proof_statement(atom, atoms)
         state, current = "stale", None
         if target and lean.get("declaration") == check["declaration"]:
-            current = import_inputs(atom, target, check["test"])
+            current = import_inputs(atom, target, check["test"], project)
             recorded = {k: check[k] for k in ("sha256", "local_imports") if k in check}
             # A boolean is not a valid format version, even though True == 1.
             if json.dumps(current, sort_keys=True) == json.dumps(recorded, sort_keys=True):

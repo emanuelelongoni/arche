@@ -93,9 +93,15 @@ preserving Unicode. An import covers its proof, target, Lean module, public test
 Lake manifest and lakefile in `sha256`. For certificates that import other
 project modules, `local_imports` version 1 separately fingerprints the
 transitive set of imported `Arche` files by the same sorted-path rule.
-The roots are the individual certificates. Importing the public index in
-a test does not make every unrelated lesson part of that certificate.
+The report requires a route from the test’s actual project imports
+to the certificate. Removing that route makes the check stale. A change to
+an unrelated entry in the public index leaves a reachable certificate alone.
 External packages are covered by the pins.
+
+The revision records when Lean checked the module and test. The direct
+digest also binds the declaration to the indexed YAML statement and proof.
+Those drafts can postdate the recorded run. Lean did not read the YAML or
+judge correspondence with the exposition. That requires independent review.
 
 Read `formal.checks[proof].current_inputs` before and after the pinned
 import. Record those same fields only when they agree and you have the

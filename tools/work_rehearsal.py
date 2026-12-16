@@ -172,7 +172,8 @@ def rehearse(journal):
         for path in ("tools/work.py", "tools/allocation.py", "tools/commission.py", "tools/source.py",
                      "tools/work_coverage.py", "schema/source.schema.json", "commission/editions.json",
                      "library/migration/crosswalk.json", "library/migration/target-status.json",
-                     "lean/lake-manifest.json", "lean/lean-toolchain", "lean/lakefile.toml"):
+                     "lean/lake-manifest.json", "lean/Arche.lean", "lean/Arche/Lessons.lean",
+                     "lean/lean-toolchain", "lean/lakefile.toml"):
             copy(root, path)
         for path in (ROOT / "commission").glob("*.csv"):
             copy(root, path.relative_to(ROOT))

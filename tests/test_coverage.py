@@ -66,7 +66,8 @@ def isolated_report(root):
     for folder in ("tools", "schema", "commission", "library/clusters",
                    "library/atoms/finite-fields"):
         shutil.copytree(REPO / folder, root / folder)
-    for path in ("tests/finite_towers.lean", "lean/Arche/Lessons/FiniteTowers.lean", "lean/lean-toolchain",
+    for path in ("tests/finite_towers.lean", "lean/Arche/Lessons/FiniteTowers.lean",
+                 "lean/Arche.lean", "lean/Arche/Lessons.lean", "lean/lean-toolchain",
                  "lean/lakefile.toml", "lean/lake-manifest.json", "library/migration/crosswalk.json",
                  "library/migration/target-status.json"):
         (root / path).parent.mkdir(parents=True, exist_ok=True)
@@ -409,3 +410,22 @@ def test_unknown_local_import_format_cannot_be_compared_as_version_one(tmp_path)
     changed["imports"][proof]["local_imports"]["version"] = True
     journal.write_text(json.dumps(changed))
     assert report()["formal"]["checks"][proof]["status"] == "stale"
+
+
+def test_public_import_needs_a_route_to_the_certificate_not_an_unchanged_index(tmp_path):
+    report = isolated_report(tmp_path)
+    proof = "fld.finite.union-field.proof"
+
+    def status():
+        return report()["formal"]["checks"][proof]["status"]
+
+    assert status() == "scope-limited"
+    index = tmp_path / "lean/Arche/Lessons.lean"
+    index.write_text("import Arche.Lessons.FiniteTowers\n")
+    assert status() == "scope-limited"
+    public = tmp_path / "lean/Arche.lean"
+    public.write_text("import Arche.Anchors\n-- import Arche.Lessons\n")
+    assert status() == "stale"
+    public.write_text("import Arche.Lessons\n")
+    index.write_text("/-\nimport Arche.Lessons.FiniteTowers\n-/\n")
+    assert status() == "stale"

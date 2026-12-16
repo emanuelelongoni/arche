@@ -48,7 +48,8 @@ def test_remove_the_quotient_proof_and_find_the_broken_sum(tmp_path):
                    "library/clusters", "library/atoms/wedderburn"):
         shutil.copytree(REPO / folder, tmp_path / folder)
     for path in ("library/migration/crosswalk.json", "library/migration/target-status.json",
-                 "tests/witt.lean", "lean/Arche/Lessons/Rings/Witt.lean", "lean/lean-toolchain",
+                 "tests/witt.lean", "lean/Arche/Lessons/Rings/Witt.lean",
+                 "lean/Arche.lean", "lean/Arche/Lessons.lean", "lean/lean-toolchain",
                  "lean/lakefile.toml", "lean/lake-manifest.json"):
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(REPO / path, tmp_path / path)

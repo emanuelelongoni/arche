@@ -2,7 +2,7 @@
 
 Archē is an open mathematical library for long-term study. The group theory catalogue is organised by cluster. Each draft atom carries a stable identifier and a source record. [Group atom format and migration status](library/README.md).
 
-[Try orbit–stabiliser](library/study/README.md) in the offline study preview. Open `library/study/orbit-stabiliser.html` in your browser.
+[Study mathematics](library/study/index.html) by question, book or technique. From a checkout, open `library/study/index.html` in your browser. The [study guide](library/study/README.md) includes longer routes and instructions for contributors.
 
 Run the checks from the repository root.
 

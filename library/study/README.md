@@ -1,6 +1,25 @@
 # Study preview
 
-Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
+**[Open the study index](index.html)** in a modern browser from a fresh checkout.
+Start with a dial and two lamps, bring a question about direct products or
+look up an exercise such as `B 3.5`. The standalone readings work offline
+without a build, server, private edition or account. With scripts off,
+browse the books and topics or open the technique list. Browser Find in
+a lesson can open answers.
+
+The list covers the standalone HTML here, including a question-only page
+and a worked calculation. Readings are drafts. A book heading groups
+readings around that work, including original problems. Exercise labels
+identify selected problems you can try. Many exercises and parts of the books remain open.
+The optional longer readings and paired comparison have separate commands
+under *Routes*. Open a lesson directly to resume any explicitly saved work.
+The index filters its public labels locally and never reads attempts.
+
+## Individual readings
+
+[Who else gets there?](orbit-stabiliser.html) starts with one move in a group
+action. Try both starts with or without
+the reminder about cosets.
 
 [Can you hide a pulse?](column-lift.html) follows
 [one press](column-lift.html#pulse) through three columns.
@@ -778,6 +797,27 @@ Unknown names and readings without notes fail. Check the named subtests and
 visit totals. Filtering by a child name with `--test-name-pattern` can skip
 the parent and report success without following any links. Leave
 `ARCHE_EVIDENCE_READING` unset for all readings and generated pages.
+
+## Add a reading to the index
+
+Add one list item to the appropriate section of [index.html](index.html).
+Link the title to the standalone file. In the adjoining span name the topic
+and any exercise you can enter here. Use a fragment for a later exercise.
+Keep the task intact and leave hints and conclusions in the lesson.
+Search uses the book code in the section heading. For a reading with
+several editions, put each visit in its own `data` element, for example
+`<data value="R">Roman III B.9</data>`. Include the volume every time.
+Flag any earlier solution a reader must open to reach an exercise.
+If a technique is worth seeking out, link its name to the same file under
+*Browse by technique*. Search uses this list too. For a route assembled
+from several files, include direct alternatives and the command under
+*Assemble a longer reading*. Leave the template and its output off the list.
+
+After the setup below, run
+`NODE_PATH="$PWD/build/study/node_modules" node --test tests/study-index.test.cjs`.
+The check compares the visible list with all standalone pages, follows
+fragment links and tries a search, a detour and a proof visit. It checks
+navigation. Each lesson needs its own mathematical evidence and review.
 
 ## Reproduce the checks
 

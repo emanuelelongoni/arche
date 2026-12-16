@@ -1,0 +1,28 @@
+id: mod.cone.connecting
+kind: definition
+cluster: cone
+status: draft
+body: For a short exact sequence of cochain complexes 0 → M → K → N → 0, use the following representative
+  rule for the connecting map from Hⁱ(N) to Hⁱ⁺¹(M). Lift a cycle to K, take its differential, recover
+  the element of M by the injection and take its class. Check the choices in the case at hand.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: connecting
+references:
+- A.p618-621.connecting
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: read
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: mod.cone.grading
+  capability: read
+  reason: Use a single commuting square in cochain degrees 0 and 1.
+- atom: mod.balance.homology
+  capability: read
+  reason: Read cohomology as the quotient at the indicated term, using incoming and outgoing arrows.
+- atom: mod.balance.exact
+  capability: read
+  reason: Read exactness in each fixed degree of the short row.

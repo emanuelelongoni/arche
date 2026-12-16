@@ -1,0 +1,40 @@
+id: mod.cone.positive.witness
+kind: witness
+cluster: cone
+status: draft
+body: Use the commuting integer square with rows ×3, ×6 and verticals id, ×2. Change only the first
+  entry of u to +3x. Then 1 gives (3,1), and v gives 12 in degree 1. This composite is nonzero.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: positive.witness
+references:
+- arche.cone.differential
+requires:
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples in additive abelian groups.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use ℤ-linear maps and their kernels and images.
+- atom: mod.cone.grading
+  capability: apply
+  reason: Check both paths through the cochain square and keep the degrees increasing.
+- atom: mod.cone.square
+  capability: apply
+  reason: Insert the integer maps in their stated positions, with doubling on the right.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compute with the two components of the direct sum separately.
+- atom: mod.cone.maps.proof
+  capability: apply
+  reason: Keep the verified commuting square and the second arrow fixed.
+refutes: mod.cone.positive
+lean:
+  path: lean/Arche/Lessons/Cone.lean
+  declaration: Arche.Cone.slip
+  scope: The positive arrow on this square, its value at one, the output 12 and failure of the zero-map
+    equation.
+relations:
+- relation: contrasts-with
+  target: mod.balance.changed.witness
+  reason: Here it is the shifted sign that spoils a zero composite.

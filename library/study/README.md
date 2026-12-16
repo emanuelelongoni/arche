@@ -9,6 +9,13 @@ Try the algebra on its own or bring it back to a loop of loops. The page
 works offline without scripts. Keep the tab open to retain your notes.
 The [proof guide](../evidence/interchange.md) contains answers.
 
+[Which mark is missing?](cone.html) follows a map between two
+circles of marks. Try [the integer square](cone.html#fold)
+or [three kinds of inverse](cone.html#undo) first. Both tasks and their
+graduated help work offline with or without scripts. Close the detour
+tab to return to your notes before reloading. The
+[proof guide](../evidence/cone.md) contains answers.
+
 [Can you issue a negative receipt?](receipts.html) follows an unsigned form.
 Try [two desks](receipts.html#desk), [a possible refusal](receipts.html#fork)
 or [the arrow category](receipts.html#arrows). Both tasks work offline

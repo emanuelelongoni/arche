@@ -1,0 +1,26 @@
+id: top.base.empty
+kind: example
+cluster: top-base
+status: draft
+body: On an empty metric space the empty set is dense as there is no nonempty open to meet.
+  No pair has a mark as its first entry, so the resulting base is empty. Starting instead with
+  any base, nothing survives the nonempty filter. A selector then has empty domain and empty
+  image.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: top.base.construct
+  capability: apply
+  reason: At forward use the empty set for the marks.
+- atom: top.base.choose.proof
+  capability: apply
+  reason: At reverse inspect the surviving entries and selector.
+- atom: top.base.sizes
+  capability: apply
+  reason: The empty set is countable.
+lean:
+  path: lean/Arche/Lessons/CountableBase.lean
+  declaration: Arche.CountableBase.noCallers
+  scope: Empty marks, empty constructed base, empty domain of selection for any input family
+    and empty range of every such selector.

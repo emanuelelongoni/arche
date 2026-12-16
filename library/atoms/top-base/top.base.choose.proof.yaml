@@ -1,0 +1,44 @@
+id: top.base.choose.proof
+kind: proof
+cluster: top-base
+status: draft
+body: Choose once before testing any open. Keep only the nonempty basic sets. Select p(V) ∈
+  V for each of those at once, using countable choice. The image is countable. In any nonempty
+  open U take x ∈ U, then basic V with x ∈ V ⊆ U. That V survived and p(V) belongs to U.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: top.base.sizes
+  capability: apply
+  reason: At keep and image retain countability under subsets and images.
+- atom: top.base.selection
+  capability: apply
+  reason: At select pick all marks simultaneously after discarding empty entries.
+- atom: top.base.lists
+  capability: apply
+  reason: At test refine U at x.
+- atom: top.base.dense
+  capability: apply
+  reason: At finish use that every nonempty open meets the image.
+proves: top.base.choose
+steps:
+- id: keep
+  output: The nonempty entries form a countable family.
+- id: select
+  output: A selector on these entries exists.
+  after:
+  - keep
+- id: image
+  output: Its image is countable.
+  after:
+  - select
+- id: test
+  output: A surviving entry inside U supplies a mark.
+  after:
+  - image
+lean:
+  path: lean/Arche/Lessons/CountableBase.lean
+  declaration: Arche.CountableBase.makeMarks
+  scope: Any topology. The input base may include ∅. The theorem markRange separately takes
+    a supplied selector.

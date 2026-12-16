@@ -1,0 +1,26 @@
+id: x.top.base.local.solution
+kind: solution
+cluster: top-base
+status: draft
+body: Prune at x. For the converse use the single open {x} both as a local list entry and as
+  an inescapable test on marks. Realise the discrete topology by unit distances between distinct
+  points.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: top.base.prune.proof
+  capability: apply
+  reason: At the first hint restrict the list to entries through x.
+- atom: top.base.local.witness
+  capability: apply
+  reason: Use the singleton obstruction for both failed properties.
+- atom: top.base.unit.proof
+  capability: apply
+  reason: At the second hint check the proposed distance and topology.
+solves: x.top.base.local
+lean:
+  path: lean/Arche/Lessons/CountableBase.lean
+  declaration: Arche.CountableBase.singletonTest
+  scope: The discrete obstruction. Use prune for the forward implication and unitDistance for
+    the distance check.

@@ -3,8 +3,9 @@ kind: solution
 cluster: quarter-turn
 status: draft
 body: The determinant gives t² + 1. Two ticks give −I. Neither 1 nor any t + c works, so the minimal
-  polynomial is the same. The complex root i comes with no real eigenvalue. Each complex root ±i
-  has an eigenvector (1, ±i) with matching sign. The allowed entries and scalars changed.
+  polynomial is the same. The complex root i comes with no real eigenvalue. Over ℂ the factorisation
+  t² + 1 = (t − i)(t + i) gives exactly i and −i. For each root λ take the eigenvector (1, λ).
+  The allowed entries and scalars changed.
 source:
   path: library/sources/L.p175-178.turn.json
   part: report.solution
@@ -21,12 +22,12 @@ requires:
 - atom: lin.turn.transfer.witness
   capability: apply
   reason: Check the inference on J.
-- atom: lin.turn.spectrum
+- atom: lin.turn.fields
   capability: apply
-  reason: Supply all roots.
+  reason: Use i² = −1 to factor t² + 1 over ℂ, then use the zero product rule to identify its roots.
 - atom: lin.turn.families
   capability: apply
-  reason: Supply the corresponding complex eigenvectors.
+  reason: Set the first coordinate to 1 in the complex column test for each root.
 steps:
 - id: clockDet
   output: Use both determinants.
@@ -38,10 +39,18 @@ steps:
   output: Test the inference.
   after:
   - clockMin
-- id: fieldReport
-  output: Classify the complex roots and supply their arrows.
+- id: factor
+  output: Factor the computed quadratic over ℂ to get exactly i and −i.
   after:
   - falseReport
+- id: both
+  output: For each root λ use the nonzero column (1, λ).
+  after:
+  - factor
+- id: fieldReport
+  output: Combine the polynomial identities and the failed inference with the complex root test.
+  after:
+  - both
 lean:
   path: lean/Arche/Lessons/Linear/QuarterTurn.lean
   declaration: Arche.QuarterTurn.fieldReport

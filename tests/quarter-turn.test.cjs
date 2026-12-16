@@ -44,6 +44,20 @@ test('try both fields, get help and recover real directions at the original atte
 })
 
 for (const scripting of [true, false]) {
+  test('read the printed answer before any hint or worked calculation, scripts ' +
+      (scripting ? 'on' : 'off'), async t => {
+    const page = await open(t, '#nine', scripting)
+    assert.doesNotMatch(await read(page), /shear|S\(x, y\)/)
+    await reveal(page, /compare.*printed/i)
+    const printed = await read(page)
+    assert.match(printed, /466.*S\(x, y\) = \(x \+ y, y\).*identity I/)
+    assert.doesNotMatch(printed, /P⁻¹IP = I|N² = 0/)
+    await fits(page)
+    await reveal(page, /^Solve exercise 4\.9$/)
+    assert.match(await read(page), /P⁻¹IP = I/)
+    await fits(page)
+  })
+
   test('Roman 4.9 preserves the independent challenge and the later comparison, scripts ' +
       (scripting ? 'on' : 'off'), async t => {
     const page = await open(t, '#nine', scripting)
@@ -54,7 +68,7 @@ for (const scripting of [true, false]) {
     await reveal(page, /hint 1.*polynomial/i)
     assert.doesNotMatch(await read(page), /S\(x, y\)|shear/)
     await reveal(page, /hint 2.*conjugation/i)
-    await reveal(page, /solve.*4\.9/i)
+    await reveal(page, /^Solve exercise 4\.9$/)
     assert.match(await read(page), /P⁻¹IP = I/)
     assert.doesNotMatch(await read(page), /selected solutions|N² = 0/i)
     await reveal(page, /compare.*printed/i)

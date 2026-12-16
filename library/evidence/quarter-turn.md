@@ -164,3 +164,19 @@ The [clock](../../commission/coverage/L.p175-178.turn.json) and
 ten proof atoms. The public test also checks solutions, witness and joins.
 There is no separate finite replay. Independent mathematical, source and
 assembled teaching readings and owner acceptance remain open.
+
+## Response to the independent reading of `8ab32b6a`
+
+The report now obtains the roots by applying `factor` to the quadratic
+computed by `clockDet`. It uses `both` for the two columns. The general
+root correspondence in Theorem 4.10 remains open. The complex column
+proof uses cancellation, i² = −1 and the zero product rule. Real order
+enters `noReal`.
+
+Opening the selected answer first now identifies the two machines and
+names the disclosure with the calculations. The browser test takes that
+route with scripts enabled and disabled at 320 pixels. The fingerprint
+for `lin.turn.families.proof` was refreshed after correcting its
+prerequisite reason. The target, Lean module, public import and pins
+match the recorded run at `fd1b8326` byte for byte. No new build is
+claimed. The repair awaits a fresh independent reading.

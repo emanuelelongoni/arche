@@ -1,0 +1,34 @@
+id: cat.size.sources.proof
+kind: proof
+cluster: cat-size
+status: draft
+body: |-
+  **Objects.** A bijection to a small type would give a map
+  from that type onto the objects by inversion.
+
+  **Arrows.** If the triples had a small copy, read the source
+  of each triple indexed by that copy. For any object A, the
+  index of (A, A, id_A) gives source A, contradicting the same
+  hypothesis.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: sources.proof
+references: [arche.size.index.answer]
+proves: cat.size.sources
+requires:
+- atom: cat.size.small
+  capability: apply
+  reason: Invert a bijection to obtain an exhaustive list.
+- atom: cat.size.ends
+  capability: apply
+  reason: Every object has an identity with that source.
+steps:
+- id: objects
+  output: A small object copy supplies a forbidden surjection.
+- id: arrows
+  after: [objects]
+  output: Projecting sources from a small arrow copy supplies another.
+lean:
+  declaration: Arche.GroupSize.noLists
+  path: lean/Arche/Lessons/Category/GroupSize.lean
+  scope: Project sources of identity triples from a hypothetical small copy. The input explicitly excludes every small surjection onto the objects.

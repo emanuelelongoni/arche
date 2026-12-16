@@ -1,0 +1,28 @@
+id: cat.size.bundle
+kind: construction
+cluster: cat-size
+status: draft
+body: |-
+  Given a function between groups preserving the product, keep that
+  function as a bundled arrow. Supply the additional unit equation
+  by writing f(e) · f(e) = f(e · e) = f(e) = f(e) · e.
+  Cancel f(e) on the left in the target group.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: bundle
+references: [arche.size.convention]
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Read the product rule backwards at the pair of units.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Cancel only after exposing f(e) as the common left factor in the target.
+relations:
+- relation: same-idea-as
+  target: grp.homs.hom-preserves-structure.proof-cancel-in-the-target
+  reason: Both use cancellation in the first part. Here the cancellation law is quoted and the conclusion supplies a record field.
+lean:
+  declaration: Arche.GroupSize.fromRule
+  path: lean/Arche/Lessons/Category/GroupSize.lean
+  scope: A function between carriers at Type 0 with just the product rule gives a GrpCat arrow with the same values.

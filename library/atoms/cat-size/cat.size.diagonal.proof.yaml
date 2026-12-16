@@ -1,0 +1,35 @@
+id: cat.size.diagonal.proof
+kind: proof
+cluster: cat-size
+status: draft
+body: |-
+  **Assign addresses.** Suppose j injects X → ℤ into X.
+  Use classical cases. Define d(x) to be 1 if some function s
+  satisfies j(s) = x and s(x) = 0, and 0 otherwise.
+
+  **Read the new function.** If d(j(d)) is 0, d itself passes
+  the test, so its value is 1. Otherwise no function passes
+  there. Indeed any such function would equal d by injectivity
+  of j. Thus the value is 0. Both cases are impossible.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: diagonal.proof
+references: [arche.size.index.answer]
+proves: cat.size.diagonal
+requires:
+- atom: cat.size.small
+  capability: apply
+  reason: Form the integer function type and test arbitrary members at the address under discussion.
+steps:
+- id: assign
+  output: Construct the changed value at each occupied address and put zero elsewhere.
+- id: zero
+  after: [assign]
+  output: Value zero supplies a witness for value one.
+- id: nonzero
+  after: [zero]
+  output: Injectivity excludes another witness when the value is nonzero.
+lean:
+  declaration: Arche.GroupSize.diagonal
+  path: lean/Arche/Lessons/Category/GroupSize.lean
+  scope: Classical distinction at every input and two cases at the address assigned to d, including the empty-domain case.

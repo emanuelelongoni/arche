@@ -1,0 +1,21 @@
+id: cat.size.lift
+kind: statement
+cluster: cat-size
+status: draft
+body: |-
+  Keep the two labels T, ℤ. Replace each carrier at U by its
+  wrapped copy at V with the transported operations. The two
+  copies are distinct. Lifting gives bijections on all four
+  Hom types, preserves identities and composition, and gives
+  a bijection of total arrow types keeping both labels.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: lift
+references: [arche.size.lift]
+requires:
+- atom: cat.size.small
+  capability: read
+  reason: Compare the old type with a new presentation at V.
+- atom: cat.size.ends
+  capability: read
+  reason: Prescribe the endpoints of every lifted arrow.

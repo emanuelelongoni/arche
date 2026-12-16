@@ -1,0 +1,40 @@
+id: cat.size.dots
+kind: problem
+cluster: cat-size
+status: draft
+body: |-
+  Take the one-element group T and the additive integers ℤ.
+  Keep all group arrows between the two selected objects.
+  Can you draw this full subcategory with one arrow per ordered
+  pair, loops included? Test Hom(ℤ, ℤ), justify the category
+  laws and specify the data for one entry in the total arrow
+  collection.
+source:
+  path: library/sources/S.p040-043.plurals.json
+  part: dots
+references: [arche.size.dots]
+requires:
+- atom: cat.arrows.categories
+  capability: read
+  reason: Test identities and closure for a family of homomorphisms.
+- atom: cat.size.ends
+  capability: read
+  reason: Keep the arrows between the selected endpoints.
+task:
+  hints:
+  - prompt: Compare two permitted loops at the input 1.
+    requires:
+    - atom: cat.products.arrows
+      capability: apply
+      reason: A single disagreement at a common input rules out equality of functions.
+    - atom: grp.homs.homomorphism
+      capability: read
+      reason: Both loops must preserve every sum.
+  - prompt: Try leaving each integer alone and sending each to zero. Test sums and track the ends of composites.
+    requires:
+    - atom: grp.homs.homomorphism
+      capability: apply
+      reason: Test both proposed loops on a sum of arbitrary integers.
+    - atom: cat.size.ends
+      capability: apply
+      reason: Check whether both ends of a composite remain selected.

@@ -1,0 +1,17 @@
+id: lin.turn.characteristic
+kind: statement
+cluster: quarter-turn
+status: draft
+body: For the clockwise tick J the characteristic polynomial is t² + 1 over both ℝ and ℂ.
+source:
+  path: library/sources/L.p175-178.turn.json
+  part: characteristic
+references:
+- L.p175-178.turn
+requires:
+- atom: lin.turn.clock
+  capability: read
+  reason: Use the clockwise column rule J(x, y) = (y, −x).
+- atom: lin.turn.det
+  capability: apply
+  reason: Form tI − A before taking the two-by-two determinant.

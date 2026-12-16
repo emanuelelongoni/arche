@@ -1,0 +1,21 @@
+id: lin.turn.plane
+kind: statement
+cluster: quarter-turn
+status: draft
+body: Write (1, i) = u + iw in real parts. Then u = (1, 0), w = (0, 1), Ju = −w and Jw = u. Their
+  real span is the whole invariant plane.
+source:
+  path: library/sources/L.p175-178.turn.json
+  part: plane
+references:
+- arche.turn.split
+requires:
+- atom: lin.turn.clock
+  capability: read
+  reason: Use the clockwise column rule J(x, y) = (y, −x).
+- atom: lin.coords.basis
+  capability: read
+  reason: Interpret the real span as all real combinations of the two indicated directions.
+- atom: lin.turn.fields
+  capability: read
+  reason: Take real and imaginary parts in each slot separately.

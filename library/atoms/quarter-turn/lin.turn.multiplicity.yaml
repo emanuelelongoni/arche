@@ -1,0 +1,18 @@
+id: lin.turn.multiplicity
+kind: definition
+cluster: quarter-turn
+status: draft
+body: For an eigenvalue λ of a finite matrix A the algebraic multiplicity is the number of copies
+  of t − λ in χA(t), counted with repetition.
+source:
+  path: library/sources/L.p183-186.multiplicity.json
+  part: multiplicity
+references:
+- L.p183-186.multiplicity
+requires:
+- atom: lin.turn.eigen
+  capability: apply
+  reason: Require a nonzero arrow, with both entries and the multiplier in the indicated field.
+- atom: lin.turn.det
+  capability: apply
+  reason: Form tI − A before taking the two-by-two determinant.

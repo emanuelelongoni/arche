@@ -1,0 +1,32 @@
+id: x.lin.turn.report
+kind: problem
+cluster: quarter-turn
+status: draft
+body: Test the claim that a complex root for a real matrix guarantees a real eigenvalue. Compute
+  the characteristic and minimal polynomials of J(x, y) = (y, −x) over ℝ and ℂ. Identify the roots
+  giving lines in each plane. Explain what changed.
+source:
+  path: library/sources/L.p175-178.turn.json
+  part: report
+references:
+- arche.turn.report
+requires:
+- atom: lin.turn.clock
+  capability: read
+  reason: Use the clockwise column rule J(x, y) = (y, −x).
+- atom: lin.turn.det
+  capability: apply
+  reason: Form tI − A before taking the two-by-two determinant.
+- atom: lin.turn.minimal
+  capability: apply
+  reason: Check annihilation by substitution and exclude all lower monic degrees.
+- atom: lin.turn.eigen
+  capability: apply
+  reason: Require a nonzero arrow, with both entries and the multiplier in the indicated field.
+- atom: lin.turn.fields
+  capability: apply
+  reason: Use cancellation for nonzero factors, real order and i² = −1 at their respective steps.
+details:
+  hints:
+  - Watch the off-diagonal signs in tI − J.
+  - Follow two ticks. Inspect the top right after adding cI. Try (1, λ) at each root.

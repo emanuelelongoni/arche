@@ -1,0 +1,59 @@
+{
+  "guide": "library/evidence/quarter-turn.md",
+  "imports": {
+    "lin.turn.characteristic.proof": {
+      "revision": "fd1b8326dd07c8bce9572b3f994eb53be7e06c40",
+      "test": "tests/quarter_turn.lean",
+      "result": "passed",
+      "declaration": "Arche.QuarterTurn.clockDet",
+      "sha256": "b7a2e6642627c71f6317f08ec62e82e5706db46b36d68dd4c5637d827d0537f0",
+      "evidence": "library/evidence/quarter-turn.md",
+      "scope": "Compute the determinant directly over any field."
+    },
+    "lin.turn.families.proof": {
+      "revision": "fd1b8326dd07c8bce9572b3f994eb53be7e06c40",
+      "test": "tests/quarter_turn.lean",
+      "result": "passed",
+      "declaration": "Arche.QuarterTurn.allComplex",
+      "sha256": "ebe00268af2f615df233bc475a694f66ab3d29489cb6d939d9e605caa89e5ae0",
+      "evidence": "library/evidence/quarter-turn.md",
+      "scope": "Both directions, arbitrary complex multiplier and column. The elimination lemma slots works over any field. The prerequisite reason was corrected after this import. Its Lean inputs are unchanged."
+    },
+    "lin.turn.least.proof": {
+      "revision": "fd1b8326dd07c8bce9572b3f994eb53be7e06c40",
+      "test": "tests/quarter_turn.lean",
+      "result": "passed",
+      "declaration": "Arche.QuarterTurn.clockMin",
+      "sha256": "548ff3f16c086e583ccf87f9287bf8c5730edcf290eb07c655c8212c92f23ed1",
+      "evidence": "library/evidence/quarter-turn.md",
+      "scope": "Monicity, two ticks, exclusion of both lower degrees and actual minpoly equality over any field."
+    },
+    "lin.turn.plane.proof": {
+      "revision": "fd1b8326dd07c8bce9572b3f994eb53be7e06c40",
+      "test": "tests/quarter_turn.lean",
+      "result": "passed",
+      "declaration": "Arche.QuarterTurn.planeAgain",
+      "sha256": "6319fa5277929acd1f1425a6b5cc3482123d9e35003e68a0a47b880faba002eb",
+      "evidence": "library/evidence/quarter-turn.md",
+      "scope": "Real and imaginary parts of the chosen eigenvector, both images and explicit span and invariance for every real pair."
+    },
+    "lin.turn.preserve.proof": {
+      "revision": "fd1b8326dd07c8bce9572b3f994eb53be7e06c40",
+      "test": "tests/quarter_turn.lean",
+      "result": "passed",
+      "declaration": "Arche.QuarterTurn.extendTick",
+      "sha256": "32357dc155b948482111e6535cab6969c39e264aec644eb601f873cfea9764e1",
+      "evidence": "library/evidence/quarter-turn.md",
+      "scope": "Pointwise commuting square for all real columns."
+    },
+    "lin.turn.spectrum.proof": {
+      "revision": "fd1b8326dd07c8bce9572b3f994eb53be7e06c40",
+      "test": "tests/quarter_turn.lean",
+      "result": "passed",
+      "declaration": "Arche.QuarterTurn.fieldSpectra",
+      "sha256": "8ae55d257f4a17de389b33d05bdd523d9b94dbc660a2fa2bebb118cff8b922c0",
+      "evidence": "library/evidence/quarter-turn.md",
+      "scope": "Empty real spectrum and equivalence for every candidate complex eigenvalue."
+    }
+  }
+}

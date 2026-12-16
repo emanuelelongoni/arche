@@ -1,0 +1,21 @@
+id: lin.turn.answer
+kind: statement
+cluster: quarter-turn
+status: draft
+body: For the real identity I and shear S in dimension two, χI = χS = (t − 1)² and no invertible
+  P satisfies P⁻¹IP = S.
+source:
+  path: library/sources/L.x4.9.json
+  part: answer
+references:
+- L.x4.9.answer
+requires:
+- atom: lin.turn.det
+  capability: apply
+  reason: Form tI − A before taking the two-by-two determinant.
+- atom: lin.turn.shear
+  capability: read
+  reason: Use the real shear with its 1 above the diagonal.
+- atom: lin.turn.similarity
+  capability: apply
+  reason: Test conjugation by an arbitrary invertible matrix over the fixed field.

@@ -1,0 +1,18 @@
+id: lin.turn.preserve
+kind: statement
+cluster: quarter-turn
+status: draft
+body: Embed each real entry in ℂ. Applying J before or after this embedding gives the same column
+  for every real input.
+source:
+  path: library/sources/L.p175-178.turn.json
+  part: preserve
+references:
+- arche.turn.split
+requires:
+- atom: lin.turn.clock
+  capability: read
+  reason: Use the clockwise column rule J(x, y) = (y, −x).
+- atom: lin.turn.extension
+  capability: read
+  reason: Compare the original and extended matrices on the original inputs.

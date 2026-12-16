@@ -1,0 +1,16 @@
+id: lin.turn.eigen
+kind: definition
+cluster: quarter-turn
+status: draft
+body: For a K-linear operator T on V, an eigenpair consists of λ in K and v in V with v ≠ 0 and
+  T(v) = λv. Its entries are an eigenvalue and an eigenvector. The K-spectrum is the set of all
+  such λ.
+source:
+  path: library/sources/L.p171-174.line.json
+  part: eigen
+references:
+- L.p171-174.line
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Interpret the operator on one vector space over the chosen field.

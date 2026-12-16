@@ -1,0 +1,19 @@
+id: ring.divisors.unity
+kind: explanation
+cluster: zero-divisors
+status: draft
+body: In this chapter assume a two-sided multiplicative identity unless Roman explicitly suspends
+  the assumption. Exercise 1.6 is one such exception.
+source:
+  path: library/sources/R.p013-016.zero.json
+  part: unity
+references:
+- R.p013-016.unity
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Read the default unital convention.
+relations:
+- target: x.ring.unique-left-identity
+  relation: contrasts-with
+  reason: The exercise supplies only a unique left identity.

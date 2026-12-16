@@ -1,0 +1,27 @@
+id: ring.divisors.collapse.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+body: If 1 = 0, x = x · 1 = x · 0 = 0. Conversely apply the singleton condition to x = 1.
+source:
+  path: library/sources/R.p013-016.zero.json
+  part: collapse.proof
+references:
+- R.p013-016.zero
+requires:
+- atom: ring.divisors.laws
+  capability: apply
+  reason: After substituting 0 for 1, use x · 0 = 0.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Multiply by 1 on the right.
+steps:
+- id: collapse
+  output: Every x is zero.
+- id: return
+  output: In the reverse direction put x = 1.
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroDivisors.lean
+  declaration: Arche.ZeroDivisors.collapse
+  scope: Both implications with no nontriviality restriction.
+proves: ring.divisors.collapse

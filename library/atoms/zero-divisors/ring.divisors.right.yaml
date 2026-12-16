@@ -1,0 +1,17 @@
+id: ring.divisors.right
+kind: statement
+cluster: zero-divisors
+status: draft
+body: For every a, there is no nonzero x with xa = 0 iff multiplication x ↦ xa on R is injective.
+source:
+  path: library/sources/A.p142-145.divisors.json
+  part: right
+references:
+- A.p142-145.cancellation
+requires:
+- atom: ring.divisors.aluffi
+  capability: read
+  reason: Read the right predicate.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Interpret cancellation as equality of inputs with equal outputs.

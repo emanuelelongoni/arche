@@ -1,0 +1,27 @@
+id: ring.divisors.absolute.witness
+kind: witness
+cluster: zero-divisors
+status: draft
+body: Use absolute value on the integers. Only 0 has absolute value zero, but 1 and −1 both map to
+  1. Taking absolute value after adding them gives 0, while adding their absolute values gives 2.
+source:
+  path: library/sources/R.p021-024.divisors.json
+  part: absolute.witness
+references:
+- arche.divisors.detour
+requires:
+- atom: ring.divisors.injective
+  capability: read
+  reason: Interpret cancellation as equality of inputs with equal outputs.
+steps:
+- id: zero
+  output: Only zero has absolute value zero.
+- id: collision
+  output: The two signs of one have equal outputs.
+- id: sum
+  output: The two orders give 0 and 2.
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroDivisors.lean
+  declaration: Arche.ZeroDivisors.absolute
+  scope: Absolute value at zero, failure of injectivity at ±1 and the two values testing additivity.
+refutes: ring.divisors.absolute

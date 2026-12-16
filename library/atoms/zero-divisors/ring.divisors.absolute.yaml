@@ -1,0 +1,15 @@
+id: ring.divisors.absolute
+kind: refuted-claim
+cluster: zero-divisors
+status: draft
+body: An arbitrary function from integers to integers is injective whenever the only preimage of
+  zero is zero.
+source:
+  path: library/sources/R.p021-024.divisors.json
+  part: absolute
+references:
+- arche.divisors.detour
+requires:
+- atom: ring.divisors.injective
+  capability: read
+  reason: Interpret cancellation as equality of inputs with equal outputs.

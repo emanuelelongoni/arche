@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which way did the temperature change? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<header><strong>Archē</strong> Diagrams and duality</header>
+<main>
+  <div class="meta">One square <span>Draft</span></div>
+  <h1>Which way did the temperature change?</h1>
+  <p class="lead">I’ve copied the evening
+    reading into the morning box and the morning reading into the evening box.
+    You’ve already worked out the change. Must we fetch the slip again?</p>
+  <p>Here is one slip as I wrote it, (4, 7). The reader always subtracts
+    the first number from the second. I could swap the entries and ask you to
+    read again. You suggest simply changing the sign of your answer.</p>
+  <p><b>Try both plans.</b> Do they agree for this slip? For every slip,
+    including negative temperatures? If we leave your answer alone instead,
+    do we still get agreement for every slip?</p>
+  <label for="prediction">My prediction and the reason for it</label>
+  <textarea id="prediction" rows="3" autocomplete="off"></textarea>
+  <p class="note">Use integer arithmetic and ordered pairs. Your notes stay in this
+    tab until reload. Compare them yourself. Nothing is sent or graded.</p>
+
+  <fieldset>
+    <legend>Choose a way to read the square</legend>
+    <label><input type="radio" name="entry" value="learn" checked>Start with functions</label>
+    <label><input type="radio" name="entry" value="known">I know composition</label>
+  </fieldset>
+  <div class="guided">
+    <p>We work in <b>Set</b>. The objects are sets and the arrows are functions.
+      The two objects we need are P, the set of all pairs of integers, and
+      N, the set of all integers. N includes numbers below zero.</p>
+    <p>In any <em>category</em>, each arrow has a source and a target.
+      If you can first follow f and then follow g, because f ends where g
+      begins, write g ∘ f for the single arrow that does both jobs. Read
+      that expression from the right. You can regroup three successive
+      jobs freely. At each object X there’s an identity arrow id<sub>X</sub>
+      that changes nothing when inserted on either side of a matching arrow.</p>
+    <p>For functions, (g ∘ f)(a) means g(f(a)). Two functions between
+      the same sets are equal when they agree at every input.</p>
+  </div>
+  <p class="short">Work in Set with P = ℤ × ℤ and N = ℤ. Read g ∘ f as
+    g after f. Write id<sub>X</sub> for the identity on X.</p>
+  <p>Read with r : P → N, r(x, y) = y − x.<br>
+    Negate with n : N → N, n(t) = −t.<br>
+    Swap with s : P → P, s(x, y) = (y, x).</p>
+  <svg viewBox="0 0 300 176" role="img"
+       aria-label="From P across by r to N and down by n to N, or from P down by s to P and across by r to N.">
+    <text x="50" y="35">P</text><text x="250" y="35">N</text>
+    <text x="50" y="148">P</text><text x="250" y="148">N</text>
+    <path d="M66 28H232l-8 -5m8 5l-8 5 M66 141H232l-8 -5m8 5l-8 5
+      M50 46V121l-5 -8m5 8l5 -8 M250 46V121l-5 -8m5 8l5 -8"/>
+    <text x="150" y="19">r</text><text x="150" y="163">r</text>
+    <text x="32" y="91">s</text><text x="268" y="91">n</text>
+  </svg>
+  <p>There are four corners on the paper and only two sets in the problem.
+    Both copies of r stand for the same function. We’ll ask whether the two
+    paths from the top left to the bottom right give equal arrows. That’s
+    what it means here for the square to <em>commute</em>.</p>
+  <details>
+    <summary>Which paths count?</summary>
+    <div><p>Smith first asks for agreement between all paths with the same
+      start and finish. In §6.3 he revises that convention. Compare the
+      paths only if at least one uses more than one edge. Our two routes
+      have two edges each. Both conventions ask us the same question here.</p></div>
+  </details>
+  <details>
+    <summary>First hint · the slip</summary>
+    <div><p>Cover the bottom row. What does the top arrow deliver to the
+      right-hand arrow? Now cover the top row after doing the swap.</p></div>
+  </details>
+  <details>
+    <summary>Second hint · any slip</summary>
+    <div><p>Put (x, y) at the start. In one plan the minus sign has to
+      act on a whole subtraction. Where are x and y in the other plan?</p></div>
+  </details>
+  <details class="solution">
+    <summary>Compare the two readings</summary>
+    <div>
+      <p><b>Trace the slip.</b> Read (4, 7) to get 3. Negating gives −3.
+        Swap first to get (7, 4) and read that to get −3 too.</p>
+      <p><b>Compare the rules.</b> Across and down gives
+        (n ∘ r)(x, y) = −(y − x) = x − y. Down and across gives
+        (r ∘ s)(x, y) = r(y, x) = x − y. Every pair gives agreement,
+        so the square commutes. You can correct the answer without the slip.</p>
+      <p><b>Leave the answer alone?</b> Replacing n by the identity on N
+        keeps both paths legal. But on our slip, 3 ≠ −3. The picture alone
+        couldn’t guarantee equality.</p>
+      <a href="#prediction">Revisit my prediction</a>
+    </div>
+  </details>
+
+  <section>
+    <h2>Can we turn the arrows round?</h2>
+    <p>A colleague draws every arrow backwards. “Now the reader goes
+      from a number to a slip. Have we found a way to get the slip back?”</p>
+    <p>There’s a way of reading that picture even when we can’t undo a
+      single calculation. We have to say which category we’re in.</p>
+    <p>In the <em>opposite category</em> Cᵒᵖ, keep the objects of C and
+      give each arrow its old target as source and its old source as target.
+      Put a star on the label to remind us. An arrow f : A → B in C supplies
+      f★ : B → A in Cᵒᵖ. Identities keep their job. For g : B → D the
+      rule for composition is</p>
+    <p>f★ ∘ g★ = (g ∘ f)★.</p>
+    <p>The left side is a journey in Cᵒᵖ. Inside the brackets on the right
+      we’re back in C. The star just asks us to use that arrow in the other
+      category.</p>
+    <p><b>Repair the note.</b> Use the original square with n on the right.
+      My colleague writes <strong>n★ ∘ r★</strong> for the reversed path
+      up the right edge and along the top. Write the source and target of
+      each starred arrow first. Where does this instruction break? Repair it,
+      compute both reversed paths in Setᵒᵖ and decide whether the square
+      commutes there. Finally, could any function recover every slip from r?</p>
+    <label for="repair">My repair and what the star promises</label>
+    <textarea id="repair" rows="5" autocomplete="off"></textarea>
+    <p class="note">For a detour, <a href="round-trips.html" target="_blank" rel="noopener">visit the integer slips (new tab)</a>.
+      Try the two starting points there, then close that tab. Its reader g
+      is our r. Here we use only sets and functions.</p>
+    <a href="#repair">Resume my repair</a>
+    <details>
+      <summary>First hint · the reversal</summary>
+      <div><p>Start at the bottom right and give that corner a name.
+        Which arrow comes towards you in the original picture?</p></div>
+    </details>
+    <details>
+      <summary>Second hint · the reversal</summary>
+      <div><p>Read the proposed expression from the right. Does the first
+        arrow end where the next begins? To compare legal routes, put the
+        star outside each composite. For recovery, try two slips with the
+        same difference.</p></div>
+    </details>
+    <details class="solution">
+      <summary>Check my reversal</summary>
+      <div>
+        <p><b>Set the ends.</b> In Setᵒᵖ we have r★ : N → P,
+          n★ : N → N and s★ : P → P. The note would take r★ first.
+          That lands at P, whereas n★ starts at N. We have no such
+          composite here. A calculation can’t rescue this instruction.</p>
+        <svg viewBox="0 0 300 176" role="img"
+             aria-label="From the bottom right N go up by n star to N then left by r star to P. Or go left by r star to P then up by s star to P.">
+          <text x="50" y="35">P</text><text x="250" y="35">N</text>
+          <text x="50" y="148">P</text><text x="250" y="148">N</text>
+          <path d="M232 28H66l8 -5m-8 5l8 5 M232 141H66l8 -5m-8 5l8 5
+            M50 121V46l-5 8m5 -8l5 8 M250 121V46l-5 8m5 -8l5 8"/>
+          <text x="150" y="19">r★</text><text x="150" y="165">r★</text>
+          <text x="26" y="91">s★</text><text x="274" y="91">n★</text>
+        </svg>
+        <p><b>Start at N.</b> Go up by n★, then left by r★. The result
+          is r★ ∘ n★ = (n ∘ r)★. Go left and up instead and we get
+          s★ ∘ r★ = (r ∘ s)★. Both are stars of the same function,
+          (x, y) ↦ x − y. Hence r★ ∘ n★ = s★ ∘ r★.</p>
+        <p><b>Try to recover.</b> Both (4, 7) and (3, 6) read 3. A recovery
+          function would have to return both slips on input 3. Their first
+          entries differ, so that’s impossible. The star gave us an arrow
+          in Setᵒᵖ without giving us a recovery function in Set.</p>
+        <a href="#repair">Check the ends in my note</a>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>Which corner do you want to keep?</h2>
+    <p>Imagine a pile of devices, each with a socket for a different kind
+      of input. Each displays an integer. When can we retire one device
+      and put an adapter in front of another without changing the display?</p>
+    <p><b>Hold the display fixed.</b> Call it X. In a category C two devices
+      might be f : A → X and g : B → X. A suitable adapter j : A → B
+      has to satisfy <b>g ∘ j = f</b>. Follow j into the new device
+      and you get exactly what the old one promised.</p>
+    <p>That’s a <em>slice</em> C/X. Its objects are arrows into X.
+      Its arrow from f to g is the whole commuting triangle (f, j, g).
+      Smith first tries taking j alone. The finished definition keeps
+      the endpoints too. When we write j : f → g, they’re already there.</p>
+    <p><b>Hold the input fixed.</b> You could instead supply one kind of
+      slip to every device, allowing different displays. In the
+      <em>coslice</em> X/C the objects are f : X → A and g : X → B.
+      For a triangle j : f → g, the adapter j : A → B comes <em>after</em>
+      f. The test is <b>j ∘ f = g</b>.</p>
+    <p><b>Try the same square three ways.</b> Draw d : P → N
+      from the top left to the bottom right for the corrected reading.
+      Find its value on (x, y) yourself. Use each
+      half of the square to give an arrow over N in Set/N, then an arrow
+      under P in P/Set. Give the objects, adapter and equation each time.
+      Now reverse the two triangles over N. Where do they live and which
+      way do the adapters point?</p>
+    <svg viewBox="0 0 300 176" role="img"
+         aria-label="Diagonal d goes from P at top left to N at bottom right. The upper path takes r to N then n to N. The lower takes s to P then r to N.">
+      <text x="50" y="35">P</text><text x="250" y="35">N</text>
+      <text x="50" y="148">P</text><text x="250" y="148">N</text>
+      <path d="M66 28H232l-8 -5m8 5l-8 5 M66 141H232l-8 -5m8 5l-8 5
+        M50 46V121l-5 -8m5 8l5 -8 M250 46V121l-5 -8m5 8l5 -8"/>
+      <path d="M66 39L234 130l-10 0m10 0l-5 -8"/>
+      <text x="150" y="19">r</text><text x="150" y="163">r</text>
+      <text x="32" y="91">s</text><text x="268" y="91">n</text>
+      <text x="144" y="105">d</text>
+    </svg>
+    <p class="note">P holds integer pairs. N holds integers. Read with r,
+      negate with n and swap the two entries with s.</p>
+    <label for="triangles">My triangles and the fixed corner of each</label>
+    <textarea id="triangles" rows="6" autocomplete="off"></textarea>
+    <details>
+      <summary>First hint · the fixed corner</summary>
+      <div><p>Circle the common display. Which edges <em>end</em>
+        there, counting the diagonal? In the other reading, circle the
+        common input. Which edges <em>start</em> there?</p></div>
+    </details>
+    <details>
+      <summary>Second hint · change the corner</summary>
+      <div><p>For the upper triangle over N, keep d and n as the objects.
+        Whose input needs to be converted to whose? Now keep r and d
+        under P. Finally star all three sides of the first triangle.</p></div>
+    </details>
+    <details class="solution">
+      <summary>Read the triangles</summary>
+      <div>
+        <p><b>Draw the diagonal.</b> Use d(x, y) = x − y. The
+          corrected answer subtracts the old second entry from the first.</p>
+        <p><b>Over N.</b> The objects d and r have source P and n has
+          source N. We need to preserve the final display. In the upper
+          triangle the adapter r : P → N gives <b>r : d → n</b>
+          because n ∘ r = d. In the lower triangle s : P → P gives
+          <b>s : d → r</b> because r ∘ s = d. Both equations are exactly
+          the two calculations on an arbitrary slip.</p>
+        <p><b>Under P.</b> Now the objects r and d end at N and s ends at P.
+          Use the very same equations. This time n : N → N gives
+          <b>n : r → d</b> and r : P → N gives <b>r : s → d</b>.
+          We’ve moved the adapter to the other edge of each triangle.
+          All the arrows still point the way they did in Set.</p>
+        <p><b>Reverse.</b> The arrows into N become arrows out of N
+          in Setᵒᵖ. In N/(Setᵒᵖ), the objects n★, r★ and d★ end at
+          N, P and P respectively. The adapters now go the other way.
+          From r★ ∘ n★ = d★ we get <b>r★ : n★ → d★</b>.
+          From s★ ∘ r★ = d★ we get <b>s★ : r★ → d★</b>.
+          This coslice even has a different base from the one under P.</p>
+        <a href="#triangles">Back to my triangles</a>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2 id="dual" tabindex="-1">A device that does nothing</h2>
+    <p>Take any category C and fix an object X. In C/X the objects
+      are arrows f : A → X, and the adapters from f to g : B → X
+      are j : A → B with g ∘ j = f. The identity on X qualifies as
+      a device. You can try to make it imitate any other device by
+      choosing an adapter.</p>
+    <p><b>The claim.</b> For every f : A → X there is exactly one
+      arrow f → id<sub>X</sub> in C/X. An object receiving exactly one arrow
+      from each object is called <em>terminal</em>.</p>
+    <p>Prove the claim. Then write down its dual for an arbitrary C.
+      Exchange sources and targets, reverse the order of composition,
+      and keep track of “every” and “exactly one”. Check your new claim
+      directly. In X/C we use objects f : X → A and arrows from f to
+      g : X → B given by j : A → B with j ∘ f = g.</p>
+    <label for="claim">My universal claim, its dual and both proofs</label>
+    <textarea id="claim" rows="6" autocomplete="off"></textarea>
+    <details>
+      <summary>First hint · the identity</summary>
+      <div><p>Draw the triangle for any proposed adapter. As the identity
+        takes one side, how many different arrows could fit the third side?</p></div>
+    </details>
+    <details>
+      <summary>Second hint · the identity</summary>
+      <div><p>Try using the device’s own arrow as adapter. Test it by the
+        identity law. Then start again with an unknown adapter j. For the
+        dual, put the identity first and use the other identity law.</p></div>
+    </details>
+    <details class="solution">
+      <summary>Check existence and uniqueness twice</summary>
+      <div>
+        <p><b>Use the device itself.</b> For f : A → X an adapter
+          into the idle device must go from A to X. Choose f.
+          It works because id<sub>X</sub> ∘ f = f.</p>
+        <p><b>Force the choice.</b> If j also works then
+          j = id<sub>X</sub> ∘ j = f. With endpoints fixed, the same
+          adapter gives the same triangle. So id<sub>X</sub> is terminal
+          in C/X.</p>
+        <p><b>Turn the demand round.</b> The device f now goes
+          from X to A. For every such f we want exactly one arrow
+          <em>from</em> id<sub>X</sub> <em>to</em> f in X/C. The test
+          changes from id<sub>X</sub> ∘ j = f to j ∘ id<sub>X</sub> = f.</p>
+        <p><b>Check the dual.</b> Choose f again, this time because
+          f ∘ id<sub>X</sub> = f. Every candidate satisfies
+          j = j ∘ id<sub>X</sub> = f, so this triangle too is unique.
+          We call id<sub>X</sub> an <em>initial object</em> in X/C.
+          It sends exactly one arrow to each object.</p>
+      </div>
+    </details>
+
+    <h3>Can you leave everything else alone?</h3>
+    <p>Go back to the reader r : P → N, r(x, y) = y − x.
+      Here P is the set of all pairs of integers and N the set of integers.
+      Stay in the slice Set/N. Is there exactly one arrow
+      <strong>from id<sub>N</sub> to r</strong>? Write the test before
+      looking for adapters. What must a proposed writer of slips restore?</p>
+    <label for="last">My return to the reader</label>
+    <textarea id="last" rows="4" autocomplete="off"></textarea>
+    <details>
+      <summary>First hint · the return</summary>
+      <div><p>Choose an integer t. What property of the slip you write
+        will be visible after reading?</p></div>
+    </details>
+    <details>
+      <summary>Second hint · the return</summary>
+      <div><p>Try always writing 0 in the first box. Then try always
+        writing 1 there. Can you arrange the second box to suit?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Try the two adapters</summary>
+      <div>
+        <p><b>Read after writing.</b> A triangle here needs a writer
+          w : N → P with r ∘ w = id<sub>N</sub>. We have to restore
+          the number t. Nobody has handed us a particular slip to restore.</p>
+        <p><b>Make two.</b> Write (0, t) or (1, t + 1). Reading gives
+          t − 0 = t or (t + 1) − 1 = t. Both rules work for every integer.
+          At 0 they give (0, 0) and (1, 1). So these are distinct arrows
+          in the slice. Flipping just the request for an adapter lost
+          uniqueness. Which part of the dual claim did we leave behind?
+          We kept the common <em>target</em> N.</p>
+        <a href="#claim">Return to my universal claim</a><br>
+        <a href="#prediction">Back to the temperature slip</a>
+      </div>
+    </details>
+  </section>
+
+  <details class="evidence">
+    <summary>Sources and evidence · includes answers</summary>
+    <div>
+      <p>Peter Smith, <i>Introducing Category Theory</i>, third edition
+        3.4a, §§6.1–6.3 and 7.2–7.3. See the
+        <a href="../sources/S.p071-074.paths.json">Smith passage map</a>
+        for the two path conventions and the change to complete triangles.
+        Archē supplies the temperature problem, the faulty instruction,
+        the universal claims and the two writers.</p>
+      <p>Check the <a href="../atoms/cat-square/cat.square.reverse.proof.yaml">order of composition proof</a>,
+        <a href="../atoms/cat-square/cat.square.triangles.solution.yaml">six triangles</a>,
+        <a href="../atoms/cat-square/cat.square.terminal.proof.yaml">terminal proof</a>,
+        <a href="../atoms/cat-square/cat.square.initial.proof.yaml">initial proof</a>
+        and <a href="../atoms/cat-square/cat.square.one.witness.yaml">two-writer witness</a>.
+        The <a href="../../lean/Arche/Lessons/Category/SlipSquare.lean">Lean source</a>
+        and <a href="../evidence/opposite.md">replay guide</a> cover the other
+        steps. These drafts await independent review.</p>
+      <a href="#last">Return to my writers</a>
+    </div>
+  </details>
+</main>
+</html>

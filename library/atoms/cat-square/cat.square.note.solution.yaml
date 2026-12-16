@@ -1,0 +1,31 @@
+id: cat.square.note.solution
+kind: solution
+cluster: cat-square
+status: draft
+body: |-
+  In Setᵒᵖ, r★ : N → P ends at P. Since n★ : N → N starts at N, n★ ∘ r★
+  is ill-typed. Use r★ ∘ n★ = (n ∘ r)★ = d★. The other route uses s★ : P
+  → P after r★, so s★ ∘ r★ = (r ∘ s)★ = d★. Thus the square commutes. In
+  Set the two slips (4, 7) and (3, 6) both read 3. A recovery function
+  would have to assign both to 3, which is impossible.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: note.solution
+references:
+- arche.square.note.answer
+solves: cat.square.note
+requires:
+- atom: cat.square.opposite
+  capability: apply
+  reason: Inspect where the proposed first arrow ends.
+- atom: cat.square.reverse.proof
+  capability: apply
+  reason: Compute the corrected path and compare it with the second path.
+- atom: cat.square.recovery.witness
+  capability: apply
+  reason: Return to Set to test the alleged recovery.
+lean:
+  declaration: Arche.SlipSquare.reversed
+  path: lean/Arche/Lessons/Category/SlipSquare.lean
+  scope: The public import rejects the unmatched ends and checks both corrected composites. The failed
+    recovery is collision.

@@ -1,0 +1,50 @@
+id: cat.square.triangles
+kind: problem
+cluster: cat-square
+status: draft
+body: |-
+  Draw the diagonal d : P → N for the corrected reading. Find its value
+  on any slip and justify it. Use the two halves to exhibit arrows in Set/N, then in P/Set. Reverse the
+  triangles over N. Where do they live now? In each case name both
+  objects, the adapter with its endpoints and its equation.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: triangles
+references:
+- arche.square.triangles
+requires:
+- atom: cat.square.temperature
+  capability: read
+  reason: Use the fixed functions r, n and s.
+- atom: cat.square.slice
+  capability: read
+  reason: Read a triangle over N.
+- atom: cat.square.coslice
+  capability: read
+  reason: Read a triangle under P.
+- atom: cat.square.opposite
+  capability: read
+  reason: Reverse the triangles over N.
+task:
+  hints:
+  - prompt: Circle the common display and collect the arrows into it. Then circle the common input and
+      collect the arrows out of it.
+    requires:
+    - atom: cat.square.slice
+      capability: apply
+      reason: Identify objects by their targets.
+    - atom: cat.square.coslice
+      capability: apply
+      reason: Identify objects by their sources.
+  - prompt: Choose d and n in the first case, r and d in the second. Star all three sides of the first
+      triangle.
+    requires:
+    - atom: cat.square.slice
+      capability: apply
+      reason: Use the input adapter.
+    - atom: cat.square.coslice
+      capability: apply
+      reason: Use the output adapter.
+    - atom: cat.square.opposite
+      capability: apply
+      reason: Exchange both ends of each arrow.

@@ -1,0 +1,38 @@
+id: cat.square.note
+kind: problem
+cluster: cat-square
+status: draft
+body: |-
+  In the temperature square a colleague suggests n★ ∘ r★ for going up
+  then left in Setᵒᵖ. Write each reversed arrow’s source and target.
+  Diagnose the instruction, repair it and compute both reversed
+  composites. Does the square commute? Could any function recover every
+  original slip from r?
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: note
+references:
+- arche.square.note
+requires:
+- atom: cat.square.temperature
+  capability: read
+  reason: Use the same three maps and the same corners.
+- atom: cat.square.opposite
+  capability: read
+  reason: The stars now live in Setᵒᵖ.
+task:
+  hints:
+  - prompt: Start at bottom right. Which original arrow came towards you from above?
+    requires:
+    - atom: cat.square.paths
+      capability: read
+      reason: Identify the final edge of the old path.
+  - prompt: Check the adjacent endpoints, then put the stars outside the composites. Try two slips with
+      the same reading.
+    requires:
+    - atom: cat.square.opposite
+      capability: apply
+      reason: Recover the original order by replacing two consecutive starred arrows with one.
+    - atom: cat.products.arrows
+      capability: apply
+      reason: A function can give only one output on a repeated input.

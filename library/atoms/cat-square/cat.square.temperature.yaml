@@ -1,0 +1,37 @@
+id: cat.square.temperature
+kind: problem
+cluster: cat-square
+status: draft
+body: |-
+  In Set put P = ℤ × ℤ and N = ℤ. Let r : P → N read y − x on (x, y), s
+  : P → P swap the entries and n : N → N negate an integer. A
+  thermometer slip was filled in backwards. Compare reading then
+  negating with swapping then reading on (4, 7) and on every slip. Does
+  the square commute? Would leaving the displayed number alone also work
+  on every slip?
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: temperature
+references:
+- arche.square.temperature
+requires:
+- atom: cat.square.paths
+  capability: read
+  reason: The request compares two paths from P to N.
+task:
+  hints:
+  - prompt: Trace just the top edge and ask what it sends to the right edge.
+    requires:
+    - atom: cat.products.arrows
+      capability: read
+      reason: Identify the input to the second function.
+  - prompt: Put (x, y) at the start. Negate the whole difference in one plan and inspect the order of
+      the variables in the other.
+    requires:
+    - atom: cat.square.paths
+      capability: apply
+      reason: Compute the two composites in travel order.
+relations:
+- relation: illuminates
+  target: cat.arrows.slips
+  reason: Use the same reader as in the integer problem, forgetting the group operations.

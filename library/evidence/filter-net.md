@@ -86,7 +86,7 @@ with a topology quantified only for the final conclusion.
 | [Filter language](../atoms/top-nets/top.net.book.proof.yaml) | `bookLaws` enlarges a common smaller member to the intersection and takes the intersection itself in reverse. `bookProper` uses upward closure from ∅ and uses ∅ as the missing member in reverse. |
 | [Tail language](../atoms/top-nets/top.net.proper.proof.yaml) | `recordProper` takes any first witness, reuses thresholds for enlargement and combines two by a bound and transitivity. `neverEmpty` reads at the threshold. `emptyIndex` checks the vacuous two-stage law and the failed X test. |
 | [Subsequences](../atoms/top-nets/top.net.strict.proof.yaml) | `days` uses zero and the maximum. `pace` inducts on k. `subsequence` targets k at k, retaining the actual reindexing and monotonicity. |
-| [Sawteeth](../atoms/top-nets/top.net.replay.witness.yaml) | `peakFacts` gives the rational value and strict bounds. `firstFrames` gives the two displayed fractions. `toothTest` bounds both fractions and locates height one, `ends` checks the two zeros. `frame` has domain and codomain the real unit interval. `dated` tests equality at a peak. `doubleTime` uses the nondecreasing quotient and stage 2k. `noReplay` compares the first two frames against every strictly increasing index map. `replay` assembles the counterexample. |
+| [Sawteeth](../atoms/top-nets/top.net.replay.witness.yaml) | `peakFacts` gives the rational value and strict bounds. `firstFrames` gives the two displayed fractions. `toothTest` bounds both fractions and locates height one, `ends` checks the two zeros. `frame` has domain and codomain the real unit interval. `dated` tests equality at a peak. `copies` evaluates the quotient at 2k and 2k + 1 for every k. `doubleTime` uses the even equality for cofinality and monotonicity of division. `noReplay` uses both equalities at zero to compare the first two frames against every strictly increasing index map. `replay` assembles the counterexample. |
 | [Directedness](../atoms/top-nets/top.net.directed.proof.yaml) | `Mark` records both memberships, `markOrder` reverses the inclusion chain and `readPoint` projects. `pointExists` excludes an empty member. `start` enlarges a member to X and `common` uses an actual point of the intersection. `index` combines these local witnesses. No simultaneous selector is assumed. |
 | [Into](../atoms/top-nets/top.net.inward.proof.yaml) and [out of](../atoms/top-nets/top.net.outward.proof.yaml) the record | `fromMember` chooses a point of U. `fromTail` keeps A fixed, varies y and enlarges A to U. The latter needs only the upward-closure field of the filter laws, even on a proposed index which fails directedness. `recover` assembles the two inclusions. |
 | [Convergence](../atoms/top-nets/top.net.agree.proof.yaml) | `convergence` applies `fromTail` to go from the net to F and `fromMember` for the reverse. The comparison is for each x, including multiple possible limits. |
@@ -153,8 +153,11 @@ A reference to a related issue assigns no new work and closes no unit.
 ## Writer’s checks
 
 The [scope records](../../commission/coverage/B.x3.5.json) refer to the
-50 draft atoms at `478fcbd6`. The integrated Lean inputs were built at
-`bb9ab724` and are identical at the atom revision. The pinned project
+50 draft atoms and the integrated Lean inputs at `c2856b2b`.
+At `27adf994` the cofinality proof had established only an inequality.
+The revision proves both exact playback positions for every k.
+The public import now checks both equations and both uses of `copies`.
+The pinned project
 and both TauCeti targets built with Lean 4.37.0-rc1, Mathlib `6ebcce37`
 and TauCeti `1ecb9b50` using an isolated clone of the matching local
 cache. The public import passed. Its negative invocation checks that

@@ -1,0 +1,18 @@
+id: ring.spec.radical
+kind: statement
+cluster: ring-spectrum
+status: draft
+body: In a commutative ring with identity, an element belongs to every prime if and only if it is
+  nilpotent. This is the nilradical theorem.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: radical
+references:
+- R.p058-061.nilradical
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: Quantify over all proper primes.
+- atom: ring.spec.nil
+  capability: read
+  reason: Use nilpotence of a single element.

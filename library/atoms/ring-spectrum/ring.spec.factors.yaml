@@ -1,0 +1,22 @@
+id: ring.spec.factors
+kind: statement
+cluster: ring-spectrum
+status: draft
+body: Let R = ℤ/15ℤ. Then 10 and 6 are complementary orthogonal idempotents. The reduction pair C
+  from R to ℤ/3ℤ × ℤ/5ℤ is a ring isomorphism taking them to (1,0) and (0,1). Its inverse is 10u +
+  6v using least representatives of u,v. The images of r·10 and r·6 are (π₃(r),0) and (0,π₅(r)).
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: factors
+references:
+- arche.spec.fifteen.answer
+requires:
+- atom: ring.residues.all
+  capability: read
+  reason: Read each reduction as a ring map.
+- atom: ring.split.notation
+  capability: read
+  reason: Use complementary idempotents.
+- atom: ring.residues.division
+  capability: read
+  reason: Read u,v by their least representatives.

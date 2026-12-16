@@ -1,0 +1,29 @@
+id: x.ring.spec.fifteen.solution
+kind: solution
+cluster: ring-spectrum
+status: draft
+body: The complement is 6. Read 10 and 6 as the two coordinate units, then rebuild by 10u + 6v. The
+  cycles of multiples give the other inverse law. The ideals fill the corresponding axes. The prime
+  seeing 10 is the kernel modulo 3 and the one seeing 6 is the kernel modulo 5. Use the zero and inverse
+  tests for both and then complementary clopens.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: fifteen.solution
+references:
+- arche.spec.fifteen.answer
+requires:
+- atom: ring.spec.factors.proof
+  capability: apply
+  reason: Check both inverse laws and projections.
+- atom: ring.spec.axes.proof
+  capability: apply
+  reason: Identify the two actual factor ideals with their identities.
+- atom: ring.spec.readers.proof
+  capability: apply
+  reason: Use both field tests and exhaust the primes.
+solves: x.ring.spec.fifteen
+lean:
+  path: lean/Arche/Lessons/Rings/Spectrum.lean
+  declaration: Arche.RingSpectrum.readers
+  scope: Same arguments as factors, ranges, internalUnits and readers, in that order. readers is the
+    final classification, with the other declarations tested separately.

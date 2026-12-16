@@ -1,0 +1,18 @@
+id: ring.spec.partition
+kind: statement
+cluster: ring-spectrum
+status: draft
+body: For any idempotent e in a commutative ring with identity the sets D(e) and D(1 − e) are complementary
+  and both are clopen.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: partition
+references:
+- arche.spec.bells.answer
+requires:
+- atom: ring.spec.open
+  capability: read
+  reason: Read the two subsets and the clopen condition.
+- atom: ring.split.notation
+  capability: read
+  reason: No demand is made on e being nonzero.

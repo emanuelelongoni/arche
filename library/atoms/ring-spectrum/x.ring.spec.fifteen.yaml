@@ -1,0 +1,39 @@
+id: x.ring.spec.fifteen
+kind: problem
+cluster: ring-spectrum
+status: draft
+body: In R = ℤ/15ℤ reduce modulo 3 and 5 by π₃ and π₅ and write C(r) = (π₃(r),π₅(r)). Starting with
+  10 find the complementary slip. Verify orthogonality and idempotence. Identify both factors, verify
+  the projections and give an inverse ring isomorphism. Find every prime, deciding which sees each
+  slip and why the regions are clopen.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: fifteen
+references:
+- arche.spec.fifteen
+requires:
+- atom: ring.residues.all
+  capability: read
+  reason: Read the two reductions to divisors of 15.
+- atom: ring.split.notation
+  capability: read
+  reason: Read the idempotent and orthogonality tests.
+- atom: ring.spec.field
+  capability: read
+  reason: Interpret the permitted kernel test.
+- atom: ring.spec.open
+  capability: read
+  reason: Read the visibility and clopen questions.
+task:
+  hints:
+  - Read 10 and subtract the pair from (1,1).
+  - Use the slips as weights. For nonzero first reading, what multiplier recovers the first slip?
+  hintRequires:
+  - - ring.residues.all
+  - - ring.residues.all
+    - ring.spec.field
+relations:
+- relation: illuminates
+  target: grp.products.crt-congruences
+  reason: Compare the additive congruence problem. Here multiplication, internal units and the prime
+    lists are part of the task.

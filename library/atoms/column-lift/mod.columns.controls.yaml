@@ -1,0 +1,19 @@
+id: mod.columns.controls
+kind: object
+cluster: column-lift
+status: draft
+body: Cₙ is additive modulo n. Put a in C₂ at (0,1), b in C₄ at (1,0), c in C₈ at (1,1) and d in C₄ at
+  (2,0). Send a to 4a in c and b to b in d horizontally. The signed upward arrow sends b to −2b in c.
+  All other terms and arrows vanish.
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: controls
+references:
+- arche.columns.pulse
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Read Cₙ as the additive residues modulo n, with the indicated modulus in each place.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows preserve sums, including across a change of modulus.

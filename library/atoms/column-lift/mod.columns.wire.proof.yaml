@@ -1,0 +1,60 @@
+id: mod.columns.wire.proof
+kind: proof
+cluster: column-lift
+status: draft
+body: Check the arrows, then follow each path before adding contributions. Two switch presses give 8 and
+  four dial clicks give −8 and 4, full turns in their targets. The arrows therefore add on residues. Every
+  path of length two runs through zero. Sum the two contributions in degree 2 to get (4a − 2b,b). There
+  is no next output. No arrow goes left, and only the upward arrow remains in a single-column quotient.
+  In particular D(0,b) = (−2b,b).
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: wire.proof
+references:
+- arche.columns.cost
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Take differences and add independent contributions in either order.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute the indicated sums and test zero in each modulus.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add the two coordinates separately and test equality coordinate by coordinate.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows preserve sums, including across a change of modulus.
+- atom: mod.columns.controls
+  capability: read
+  reason: Locate each input, output and signed arrow in the four-position diagram.
+- atom: mod.columns.double
+  capability: apply
+  reason: Add signed arrows and test consecutive composites in degrees 1 and 2.
+- atom: mod.columns.cuts
+  capability: apply
+  reason: Keep all coordinates on or beyond the cut before passing to cohomology.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Test equality of classes by a difference in the indicated subgroup.
+steps:
+- id: arrows
+  output: Check the three residue arrows.
+- id: two
+  output: Follow double paths to zero.
+  after:
+  - arrows
+- id: total
+  output: Add both contributions.
+  after:
+  - two
+- id: cuts
+  output: Keep columns from p onwards and read column 1.
+  after:
+  - total
+lean:
+  path: lean/Arche/Lessons/ColumnLift.lean
+  declaration: Arche.ColumnLift.wire
+  scope: Four supported coordinates. Additive arrows and all square and mixed composites, total map in
+    degrees 1 and 2, preservation of every nonnegative cut and the restriction D(0,b).
+proves: mod.columns.wire

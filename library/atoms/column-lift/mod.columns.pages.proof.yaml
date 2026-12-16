@@ -1,0 +1,83 @@
+id: mod.columns.pages.proof
+kind: proof
+cluster: column-lift
+status: draft
+body: Look for the cost of hiding the first output. On single columns b gives 0,6,4,2 in order. Only 0
+  vanishes, and parity labels the top quotient. The two outside groups are alone. Thus d₁ can only go
+  from (0,1) to (1,1), where every lift gives the parity of 4a − 2b, zero. For d₂ the connecting class
+  is represented by (4a,0) in F¹. Changing the lift adds a boundary D(0,b). Lift through F² by finding
+  w with (0,w) in this class. All and only such differences are D(0,b), so D(a,b) = (0,w). The first coordinate
+  forces b = 2a in C₄. Conversely this choice works and gives w = 2a. The projection preserves w and d₁
+  has zero image. This injection takes 1 to 2, removing (0,1) and leaving the parity quotient at (2,0).
+  Nothing touches (1,1). Any later jump from a supported column exceeds 2.
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: pages.proof
+references:
+- arche.columns.cost
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Take differences and add independent contributions in either order.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute the indicated sums and test zero in each modulus.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add the two coordinates separately and test equality coordinate by coordinate.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows preserve sums, including across a change of modulus.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Calculate the precise zero fibre and the attained outputs.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Test equality of classes by a difference in the indicated subgroup.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Interpret an isomorphism as an invertible additive map.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Use a surjective additive label with the specified kernel to identify the quotient group on
+    representatives.
+- atom: mod.columns.controls
+  capability: read
+  reason: Locate each input, output and signed arrow in the four-position diagram.
+- atom: mod.columns.double
+  capability: read
+  reason: Use p + q for degree and include the vertical sign only once.
+- atom: mod.columns.cuts
+  capability: apply
+  reason: Keep all coordinates on or beyond the cut before passing to cohomology.
+- atom: mod.columns.rule
+  capability: apply
+  reason: Take the connecting class in the next cut, lift as many times as required and project.
+- atom: mod.columns.wire.proof
+  capability: apply
+  reason: Apply the signed total differential and the restriction to column 1 onwards.
+steps:
+- id: vertical
+  output: Compute both cohomology groups of the middle column and the image of d₁.
+- id: candidates
+  output: Check the two bidegrees and independence of the connecting class.
+  after:
+  - vertical
+- id: correction
+  output: Translate the connecting-class lift in the actual F¹ quotient into an output equation.
+  after:
+  - candidates
+- id: liftRule
+  output: Solve for b, check existence and read w.
+  after:
+  - correction
+- id: pages
+  output: Pass to the quotient by the injection and rule out later jumps.
+  after:
+  - liftRule
+lean:
+  path: lean/Arche/Lessons/ColumnLift.lean
+  declaration: Arche.ColumnLift.pages
+  scope: Compute from column cohomology, lifting through equality in H²(F¹). The unique representative
+    gives the first nonzero differential. Quotient labels and width bound for every r ≥ 3 in this array.
+proves: mod.columns.pages

@@ -1,0 +1,86 @@
+id: x.mod.columns.lamps.solution
+kind: solution
+cluster: column-lift
+status: draft
+body: Insert the hidden bit as 2x or (x,0) and read parity or the second coordinate. Both kernels and
+  both quotients are copies of C₂. Double the same move. Every pair returns to zero while 1 on the dial
+  doubles to 2, ruling out an isomorphism. Ask for the sum of two identical lifts of a visible bit. In
+  the pulse calculation (1,0) has total label 1 whose double is the nonzero hidden label 2 of (0,1). This
+  detects the dial among the pair.
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: lamps.solution
+references:
+- arche.columns.lift
+requires:
+- atom: x.mod.columns.lamps
+  capability: read
+  reason: Test both reports before distinguishing the underlying groups.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Take differences and add independent contributions in either order.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute the indicated sums and test zero in each modulus.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add the two coordinates separately and test equality coordinate by coordinate.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows preserve sums, including across a change of modulus.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Calculate the precise zero fibre and the attained outputs.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Test equality of classes by a difference in the indicated subgroup.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Interpret an isomorphism as an invertible additive map.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Use a surjective additive label with the specified kernel to identify the quotient group on
+    representatives.
+- atom: grp.carry.machines
+  capability: read
+  reason: Fix the hidden inclusions and visible readings on the two proposed abelian groups.
+- atom: mod.columns.unique.witness
+  capability: apply
+  reason: Apply both kernel identifications and the failure of injectivity to the proposed report.
+- atom: mod.columns.controls
+  capability: read
+  reason: Locate each input, output and signed arrow in the four-position diagram.
+- atom: mod.columns.double
+  capability: read
+  reason: Use p + q for degree and include the vertical sign only once.
+- atom: mod.columns.cuts
+  capability: read
+  reason: Interpret a cut on representatives and its image in cohomology.
+- atom: mod.columns.rule
+  capability: read
+  reason: Read a page differential using the connecting class and projection.
+- atom: mod.columns.total.proof
+  capability: apply
+  reason: Use the additive class coordinate c + 2d modulo 4 on total cohomology.
+- atom: mod.columns.match.proof
+  capability: apply
+  reason: Identify the left layer by parity and the right layer by doubling its bit.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Send 0 to 0 in the proposed additive isomorphism.
+steps:
+- id: ambiguity
+  output: Test the hidden moves, visible readings and repeated press.
+- id: compareLayers
+  output: Return to the image of the right-hand column.
+  after:
+  - ambiguity
+- id: double
+  output: Compare the double to the hidden generator.
+  after:
+  - compareLayers
+lean:
+  path: lean/Arche/Lessons/ColumnLift.lean
+  declaration: Arche.ColumnLift.lamps
+  scope: Compare the filtered groups and read the actual doubling relation on the total-cohomology labels.
+solves: x.mod.columns.lamps

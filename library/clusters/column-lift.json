@@ -1,0 +1,70 @@
+{
+  "id": "mod.columns",
+  "scope": "Read a higher differential and recover the actual filtered total cohomology in one bounded example. Preserve the separate horizontal construction as an open problem.",
+  "anchors": [
+    {
+      "id": "x.mod.columns.grothendieck",
+      "gist": "Take additive functors F from A to B and G from B to C between abelian categories. Suppose A and B have enough projectives, F takes projectives to G-acyclic objects, and G is right-exact. For X in A choose a projective resolution M in degrees ≤ 0. Take a Cartan–Eilenberg resolution of FM as in Corollary 7.9 and apply G. Construct the associated double complex and its horizontal spectral sequence. Use Exercise IX.7.6 on page one to identify page two with LₚG(L_qF(X)). Use the horizontal form of Theorem 9.5 and Exercise IX.8.8 to establish the abutment Lₚ₊q(G ∘ F)(X)."
+    },
+    {
+      "id": "mod.columns.double",
+      "gist": "Use a bounded array of abelian groups at (p,q). Additive arrows h to (p+1,q) and v to (p,q+1) satisfy h² = v² = hv + vh = 0. Take the sum along p + q = n as Tⁿ with D = h + v. The sign belongs to v. In a cochain complex, D raises degree and squares to zero. Hⁿ is the kernel at n modulo the incoming image."
+    },
+    {
+      "id": "mod.columns.cuts",
+      "gist": "FᵖT keeps columns ≥ p. FᵖHⁿ(T) comprises classes with a cycle representative in FᵖT. A graded layer in position p is the p-th subgroup modulo the next subgroup. Use the same convention before taking cohomology."
+    },
+    {
+      "id": "mod.columns.rule",
+      "gist": "Use the column page convention from Aluffi IX.9.3. At (p,q) take E₁ to be Hᵖ⁺ᑫ of FᵖT/Fᵖ⁺¹T. Pass to the next page by cohomology. For the page r differential of bidegree (r,1−r) take the connecting class by lifting a representative and applying D. Lift its cohomology class from cut p+1 back through r−1 inclusions to cut p+r, then project to the page r class there. Denote the stabilised entries by E∞. The rule is supplied. Its only nontrivial lift here will be checked directly."
+    },
+    {
+      "id": "x.mod.columns.pulse",
+      "gist": "Can one switch press a = 1 be hidden by choosing b, from c alone or from both c and d? Use the four controls and zero initial readings. Check the double complex laws and form D. Filter by columns. Starting at E₁ calculate the first nonzero differential from its lift, justify the choices and reach E∞. Compute total cohomology independently and match its layers to the stable entries on representatives."
+    },
+    {
+      "id": "x.mod.columns.lamps",
+      "gist": "Compare the additive groups C₄ and C₂ × C₂ with respective hidden moves {0,2} and {(x,0)}. Give each the filtration G ⊇ K ⊇ 0 with K its hidden moves. Compute K and G/K, including labelling maps. Could both produce two pieces C₂? Are they isomorphic? Give a distinguishing experiment. What extra information should one inspect given only these two layers in one degree?"
+    },
+    {
+      "id": "mod.columns.wire",
+      "gist": "The four controls form a bounded double complex in total degrees 1 and 2. Its total differential D(a,b) = (4a − 2b,b) preserves the column filtration, squares to zero and induces just the vertical arrow on individual columns."
+    },
+    {
+      "id": "mod.columns.pages",
+      "gist": "For the four controls E₁ = E₂ has C₂ at (0,1), C₂ at (1,1) and C₄ at (2,0), zero elsewhere. The first nonzero differential from E₁ is d₂ from (0,1) to (2,0), sending a to 2a. E₃ = E∞ has only the parity labels of c and d at (1,1) and (2,0)."
+    },
+    {
+      "id": "mod.columns.total",
+      "gist": "For the four controls H¹(T) vanishes. The rule [c,d] ↦ c + 2d modulo 4 identifies H²(T) with C₄. All remaining degrees have zero terms."
+    },
+    {
+      "id": "mod.columns.match",
+      "gist": "For the four controls, in the coordinate c + 2d modulo 4 on H²(T), the filtration from cuts 1,2,3 is C₄ ⊇ {0,2} ⊇ 0. The stable bit at (2,0) maps by doubling to the hidden subgroup. The remaining quotient reads exactly the stable bit at (1,1)."
+    },
+    {
+      "id": "mod.columns.unique",
+      "gist": "For finite abelian groups G with subgroup K, if K and G/K are each isomorphic to C₂, those two pieces determine G up to isomorphism."
+    },
+    {
+      "id": "x.mod.columns.deadline",
+      "gist": "Take the spectral sequence of a first-quadrant double complex with the vertical filtration in IX.9.3. The exercise asks you to prove Eᵣ at (i,j) has reached E∞ whenever r > j + 1. Check this request using the printed direction (i,j) ↦ (i+r,j+1−r)."
+    },
+    {
+      "id": "mod.columns.early",
+      "gist": "For every first-quadrant double complex with the vertical filtration, at every position (i,j) the term Eᵣ is already E∞ for each page r > j + 1."
+    }
+  ],
+  "inventory": {
+    "problem": 4,
+    "definition": 3,
+    "object": 1,
+    "explanation": 6,
+    "statement": 4,
+    "proof": 4,
+    "solution": 3,
+    "refuted-claim": 2,
+    "witness": 2
+  },
+  "blueprint": "library/evidence/column-lift.md"
+}

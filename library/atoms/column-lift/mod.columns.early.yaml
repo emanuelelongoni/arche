@@ -1,0 +1,25 @@
+id: mod.columns.early
+kind: refuted-claim
+cluster: column-lift
+status: draft
+body: For every first-quadrant double complex with the vertical filtration, at every position (i,j) the
+  term Eᵣ is already E∞ for each page r > j + 1.
+source:
+  path: library/sources/A.xIX.9.9.json
+  part: early
+references:
+- A.p716-719.direction
+- A.xIX.9.9
+requires:
+- atom: mod.columns.double
+  capability: read
+  reason: Use p + q for degree and include the vertical sign only once.
+- atom: mod.columns.cuts
+  capability: read
+  reason: Interpret a cut on representatives and its image in cohomology.
+- atom: mod.columns.rule
+  capability: read
+  reason: Read a page differential using the connecting class and projection.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Interpret an isomorphism as an invertible additive map.

@@ -15,8 +15,9 @@
 <main>
 <div class="meta">Gluing loops <span>Draft</span></div>
 <h1>Can two counters disagree?</h1>
-<p class="lead">Two circular tracks share a station. A lap of the left
-track earns a point. A lap of the right earns nothing. A sceptic says
+<p class="lead">Two circular tracks share a station. One increasing lap of the left
+track earns a point. The reverse trip subtracts one. A lap of the
+right track earns nothing. A sceptic says
 you can slide one trip into the other by wiggling the path at the station.
 Would the score survive?</p>
 <svg class="track" viewBox="0 0 300 150" role="img" aria-label="Two circles meet at the station. A mark A lies opposite it on the left circle and B opposite it on the right.">
@@ -25,12 +26,13 @@ Would the score survive?</p>
   </g>
   <g fill="var(--green)">
     <circle cx="150" cy="74" r="6"/><circle cx="34" cy="74" r="4"/><circle cx="266" cy="74" r="4"/>
-    <text x="8" y="80">A</text><text x="279" y="80">B</text>
+    <text x="15" y="80">A</text><text x="285" y="80">B</text>
     <text x="85" y="80">1</text><text x="202" y="80">0</text>
   </g>
 </svg>
 <p>Use a circle C of circumference four, the real line with positions
-four units apart identified. Write [r] for position r modulo four,
+four units apart identified. An increasing lap travels from 0 to 4.
+Write [r] for position r modulo four,
 and 0 for [0]. Our wedge W consists of the two axes (x, 0) and (0, y)
 in C × C with the subspace topology. The station is (0, 0). A and B
 are the points at position [2] on the first and second axes.</p>
@@ -105,7 +107,7 @@ Try this on both tracks of the intersection.</p>
 loop groups. The extra tails let the sets reach across the station.
 Indeed U says y ≠ [−2] and V says x ≠ [−2], since [−2] = [2].
 These conditions are open by continuity of projection and closedness
-of points. At least one coordinate is 0, so they cover W. Both contain
+of points on a circle. At least one coordinate is 0, so they cover W. Both contain
 the station.</p>
 <h3>2 · Slide along each cut</h3>
 <p>In U keep x and replace y by [tr] for its representative r in
@@ -115,7 +117,7 @@ zero, so the path stays on the axes inside U. At t = 1 this is the
 original point. At t = 0 it is (x, 0). Reverse the roles in V.
 In D = U ∩ V shrink both coordinates together to the station.</p>
 <p>Thus each piece is path connected. Slide to its intact circle and
-travel on it. In D slide to the station. Projecting U onto the first
+travel on it. We use the path connectedness of a circle. In D slide to the station. Projecting U onto the first
 circle and including that axis back are inverse on loop classes.
 One round trip is literally the identity. For the other, apply the
 slide to every point of a loop. The station stays fixed throughout.

@@ -38,6 +38,8 @@ for (const scripts of [true, false]) {
     assert.match(await chart.innerText(), /Blue\s+no\s+yes/i)
     assert.match(await chart.innerText(), /Master\s+yes\s+yes/i)
     assert.match(await read(page), /empty/i)
+    assert.match(await read(page), /both round trips.*starting/i)
+    assert.equal(await page.getByRole('link', { name: /proposal/i }).count(), 0)
     await reveal(page, /^Key hint 1/)
     await reveal(page, /^Key hint 2/)
     assert.doesNotMatch(await read(page), /\{M, R\}/)
@@ -46,6 +48,9 @@ for (const scripts of [true, false]) {
     const result = await read(page)
     for (const keys of ['{M}', '{M, R}', '{M, B}', '{M, R, B}']) assert.ok(result.includes(keys))
     assert.match(result, /all four door sets/i)
+    await link(page, /proposal/i)
+    assert.match(page.url(), /#fld\.fixing\.shortcut$/)
+    assert.match(await page.evaluate(() => document.activeElement.innerText), /both round trips/i)
     await resume(page, /revisit my keys/i, field, note)
   })
 }

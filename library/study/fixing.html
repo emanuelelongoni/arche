@@ -136,9 +136,12 @@ subgroup fixing every element of K. For a subgroup J of G let Fix(J)
 be the elements of E fixed by every member of J.</p>
 <p>Given subgroups I ⊆ J, which fixed field contains which? What happens to H
 when its input grows? Prove that K ⊆ Fix(J) exactly when J ⊆ H(K).
-What inclusions follow for the two round trips? Does that comparison
-test alone force equality? Try replacing the fields and groups by
-two copies of the chain 0 &lt; 1, with maps f out and g back.</p>
+What inclusions follow for the two round trips?</p>
+<p id="fld.fixing.shortcut" tabindex="-1">Try a proposal about order alone.
+For any two partially ordered sets, take a map f out and a map g back.
+Suppose y ≤ f(x) exactly when x ≤ g(y) for every x in the first set
+and y in the second. Must g(f(x)) = x and f(g(y)) = y for all inputs?
+Test this on two copies of the chain 0 &lt; 1.</p>
 <label>Your reversal and a test for equality
 <textarea id="checklist" rows="3" autocomplete="off"></textarea></label>
 <details><summary>Order hint 1 · One number</summary><div>
@@ -164,8 +167,9 @@ We have room to gain elements on the way home.</p>
 <p>On each chain take the constant map with value 1.
 Then y ≤ f(x) and x ≤ g(y) are always true, but 0 goes to 1
 and comes back as 1 on either side. Even the full comparison
-test leaves room for a strict increase. This is an example about
-order alone.</p>
+test leaves room for a strict increase. This defeats the
+<a href="#fld.fixing.shortcut">order proposal</a>. It says nothing
+against recovery under extra field hypotheses.</p>
 <p>For a finite Galois extension, the <em>field theorem</em>
 supplies both equalities. Here finite means finite degree.
 Galois means normal and separable. Each irreducible polynomial
@@ -261,7 +265,9 @@ With just ℚ fixed, σ₃ changes both signs together.</p>
 <a target="_blank" rel="noopener" href="../sources/F.p116-119.fixing.json">Source map</a> ·
 <a target="_blank" rel="noopener" href="../sources/F.x5.3.json">Exercise map</a></p>
 <p><a target="_blank" rel="noopener" href="../atoms/fixing/fld.fixing.checklist.proof.yaml">Checklist</a> ·
+<a target="_blank" rel="noopener" href="../atoms/fixing/fld.fixing.shortcut.yaml">Order claim</a> ·
 <a target="_blank" rel="noopener" href="../atoms/fixing/fld.fixing.shortcut.witness.yaml">Order witness</a> ·
+<a target="_blank" rel="noopener" href="polarity.html#keys">Try the same test with keys</a> ·
 <a target="_blank" rel="noopener" href="../atoms/fixing/fld.fixing.bounds.proof.yaml">Bounds</a> ·
 <a target="_blank" rel="noopener" href="../atoms/fixing/x.fld.fixing.base.solution.yaml">Base</a></p>
 <p><a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Fixing.lean">Lean source</a> ·

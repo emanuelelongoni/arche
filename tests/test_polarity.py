@@ -85,3 +85,11 @@ def test_standalone_book_club_supplies_the_closed_set_test_on_both_lists():
         assert "closed" in body
         assert "starting set" in body
         assert "two steps" in body
+
+
+def test_key_exercise_asks_for_both_returns_before_giving_the_counterexample():
+    questions = read("source.py", "x.cat.polarity.keys")["atoms"]
+    trial = questions["x.cat.polarity.keys"]["body"]
+    assert "both round trips" in trial and "Master" not in trial
+    solution = questions["x.cat.polarity.keys.solution"]["body"]
+    assert "every key" in solution and "Master" in solution

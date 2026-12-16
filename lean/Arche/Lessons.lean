@@ -128,6 +128,7 @@ import Arche.Lessons.Separation
 import Arche.Lessons.Sierpinski
 import Arche.Lessons.SineCurve
 import Arche.Lessons.Windows
+import Arche.Lessons.Infinity
 import Arche.Lessons.Tube
 import Arche.Lessons.TwoMaps
 import Arche.Lessons.FunctionSpace

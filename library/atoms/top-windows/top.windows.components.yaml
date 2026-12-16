@@ -1,0 +1,24 @@
+id: top.windows.components
+kind: statement
+cluster: top-windows
+status: draft
+body: For x ∈ U, its component consists of the points sharing a connected subset of U with x. It
+  is the largest connected subset of U containing x. These components partition U, so changing centre
+  within one leaves it unchanged.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: components
+references:
+- B.p039-042.component
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+annotations:
+  quoted:
+  - Use connectedComponentIn_subset, mem_connectedComponentIn, isConnected_connectedComponentIn_iff,
+    IsPreconnected.subset_connectedComponentIn and connectedComponentIn_eq. Their derivation belongs
+    to M070.q01.

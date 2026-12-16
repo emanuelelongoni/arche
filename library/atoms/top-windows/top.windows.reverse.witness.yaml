@@ -1,0 +1,49 @@
+id: top.windows.reverse.witness
+kind: witness
+cluster: top-windows
+status: draft
+body: In the two-lamp subspace D each singleton is open by restriction. At each point its singleton
+  is connected and fits inside every neighbourhood, giving local connectedness. The two open singletons
+  separate D.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: reverse.witness
+references:
+- arche.windows.switch-answer
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: apply
+  reason: At restrict take traces. At divide the two singletons separate D.
+- atom: top.windows.local
+  capability: apply
+  reason: At refine use the singleton as the smaller neighbourhood.
+- atom: top.windows.lamps
+  capability: apply
+  reason: At restrict take exactly the two numbered lamps.
+- atom: top.windows.single.proof
+  capability: apply
+  reason: At restrict use its split step for open numbered singletons.
+- atom: top.family.compact
+  capability: apply
+  reason: At refine each neighbourhood contains its point.
+refutes: top.windows.reverse
+object: top.windows.lamps
+steps:
+- id: restrict
+  output: Both singletons are open in the subspace.
+- id: refine
+  output: Each connected singleton works at its point.
+  after:
+  - restrict
+- id: divide
+  output: The pair has a separation.
+  after:
+  - refine
+lean:
+  path: lean/Arche/Lessons/Windows.lean
+  declaration: Arche.Windows.pairFailure
+  scope: The actual subtype of the panel’s lamps 0 and 1, using isConnected_singleton for the elementary
+    one-point fact.

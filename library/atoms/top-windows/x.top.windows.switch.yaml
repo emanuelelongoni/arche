@@ -1,0 +1,29 @@
+id: x.top.windows.switch
+kind: problem
+cluster: top-windows
+status: draft
+body: Check that the two lamp rules define a topology. Is X connected? Are its components open?
+  Remove the hub to form U. Find all components of U and determine which are open there. Decide
+  whether X is locally connected. Keep just 0 and 1 in the relative topology and answer the global
+  and local questions again. What does the pair of examples tell you?
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: switch
+references:
+- arche.windows.switch
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.windows.components
+  capability: read
+  reason: Identify the entire connected piece through a specified point.
+- atom: top.windows.local
+  capability: read
+  reason: Read the neighbourhood condition at every point.
+- atom: top.windows.lamps
+  capability: read
+  reason: Read both rules and the chosen subspaces.

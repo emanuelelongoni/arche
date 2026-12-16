@@ -1,0 +1,20 @@
+id: top.windows.global
+kind: refuted-claim
+cluster: top-windows
+status: draft
+body: Every connected space is locally connected.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: global
+references:
+- arche.windows.switch
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.windows.local
+  capability: read
+  reason: Read local connectedness as the neighbourhood test.

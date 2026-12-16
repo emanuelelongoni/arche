@@ -1,0 +1,17 @@
+id: top.windows.forget
+kind: statement
+cluster: top-windows
+status: draft
+body: Every locally path connected space is locally connected.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: forget
+references:
+- arche.windows.paths
+requires:
+- atom: top.windows.local-path
+  capability: read
+  reason: Read the input neighbourhood test.
+- atom: top.windows.local
+  capability: read
+  reason: Read the desired neighbourhood test.

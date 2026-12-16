@@ -1,0 +1,38 @@
+id: top.windows.valid.proof
+kind: proof
+cluster: top-windows
+status: draft
+body: The empty and full sets qualify. For two opens containing ∞ take the maximum of their tail
+  starts. If both contain the hub both are X. In a union, the member contributing the relevant point
+  supplies all required lamps.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: valid.proof
+references:
+- arche.windows.switch-answer
+requires:
+- atom: top.windows.lamps
+  capability: apply
+  reason: At each step check both implications on the same set.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At extremes, meet and union check the topology axioms.
+- atom: top.net.arithmetic
+  capability: apply
+  reason: At meet n above the maximum is above both bounds.
+proves: top.windows.valid
+steps:
+- id: extremes
+  output: The full set and the empty set qualify.
+- id: meet
+  output: Binary intersections qualify.
+  after:
+  - extremes
+- id: union
+  output: Unions qualify, including the empty union.
+  after:
+  - meet
+lean:
+  path: lean/Arche/Lessons/Windows.lean
+  declaration: Arche.Windows.board
+  scope: TopologicalSpace structure with exactly the two rules. Empty is included by the empty union.

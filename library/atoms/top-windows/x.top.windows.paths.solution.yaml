@@ -1,0 +1,60 @@
+id: x.top.windows.paths.solution
+kind: solution
+cluster: top-windows
+status: draft
+body: Move to every point to open its path component. Take the component inside an inner open for
+  the reverse direction, obtaining an open path connected refinement and hence a connected one.
+  A path component P sits inside the connected component C through the same point. Its open complement
+  in the window cannot meet C without separating it. This proves equality and recovers the global
+  theorem. If X is connected every pair can therefore be joined.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: paths.solution
+references:
+- arche.windows.paths-answer
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.trace.paths
+  capability: read
+  reason: Use paths with endpoints at times zero and one.
+- atom: top.windows.path-components
+  capability: read
+  reason: Identify the whole set reachable inside the window.
+- atom: top.windows.local-path
+  capability: read
+  reason: Read the path neighbourhood condition.
+- atom: top.windows.components
+  capability: read
+  reason: Distinguish the connected piece from the set reachable by paths.
+- atom: top.windows.local
+  capability: read
+  reason: Read the connected neighbourhood goal.
+- atom: top.windows.path-test.proof
+  capability: apply
+  reason: Establish both directions.
+- atom: top.windows.path-basis.proof
+  capability: apply
+  reason: Obtain the open refinement.
+- atom: top.windows.forget.proof
+  capability: apply
+  reason: Keep the same smaller neighbourhood.
+- atom: top.windows.agree.proof
+  capability: apply
+  reason: Cut C by P and its relative complement.
+- atom: top.windows.book.proof
+  capability: apply
+  reason: Recover the theorem in X.
+- atom: top.windows.journeys.proof
+  capability: apply
+  reason: Use global connectedness for arbitrary pairs.
+solves: x.top.windows.paths
+lean:
+  path: lean/Arche/Lessons/Windows.lean
+  declaration: Arche.Windows.pathsAnswer
+  scope: The path criterion, open refinement, local implication, open and global equality and pairwise
+    consequence.

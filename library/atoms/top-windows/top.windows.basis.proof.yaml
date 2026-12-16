@@ -1,0 +1,40 @@
+id: top.windows.basis.proof
+kind: proof
+cluster: top-windows
+status: draft
+body: Use the open window twice. Take x ∈ U ⊆ N with U open. Its component C through x is U ∩ O
+  with O open in X, so is open in X. This connected set contains x and fits inside N.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: basis.proof
+references:
+- arche.windows.window-answer
+requires:
+- atom: top.family.compact
+  capability: apply
+  reason: At shrink choose U using just the neighbourhood definition.
+- atom: top.windows.components
+  capability: apply
+  reason: At take use containment, connectedness and membership of x.
+- atom: top.trace.connected
+  capability: apply
+  reason: At lift write a relative open as U ∩ O.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At lift intersect two ambient opens.
+proves: top.windows.basis
+steps:
+- id: shrink
+  output: Choose the inner open U around x.
+- id: take
+  output: Take the component C of x there.
+  after:
+  - shrink
+- id: lift
+  output: Lift relative openness to X to obtain an open connected neighbourhood.
+  after:
+  - take
+lean:
+  path: lean/Arche/Lessons/Windows.lean
+  declaration: Arche.Windows.basis
+  scope: Specialises enlarge to the actual component. The given neighbourhood N can be arbitrary.

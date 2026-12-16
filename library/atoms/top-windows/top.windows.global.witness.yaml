@@ -1,0 +1,64 @@
+id: top.windows.global.witness
+kind: witness
+cluster: top-windows
+status: draft
+body: Take the lamps. Any open covering the hub is X, so disjoint nonempty opens cannot cover X.
+  Its sole component is X and hence open. In the open window U without the hub all components are
+  singletons. The numbered ones are open. At ∞ every relative open contains a tail, so its singleton
+  component fails openness. The window test rules out local connectedness.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: global.witness
+references:
+- arche.windows.switch-answer
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: At whole use openness of X.
+- atom: top.trace.connected
+  capability: apply
+  reason: At hub forbid a disjoint nonempty open cover.
+- atom: top.windows.components
+  capability: apply
+  reason: At whole a connected space is itself the component of each point.
+- atom: top.windows.local
+  capability: read
+  reason: Read the neighbourhood condition at every point.
+- atom: top.windows.lamps
+  capability: apply
+  reason: At hub and tail use the respective implications.
+- atom: top.windows.valid.proof
+  capability: apply
+  reason: At hub use exactly the two checked rules.
+- atom: top.windows.single.proof
+  capability: apply
+  reason: At cut use both the singleton classification and the open cuts.
+- atom: top.windows.criterion.proof
+  capability: apply
+  reason: At fail apply the forward implication in U.
+refutes: top.windows.global
+object: top.windows.lamps
+steps:
+- id: hub
+  output: X is connected.
+- id: whole
+  output: The only component of X is open.
+  after:
+  - hub
+- id: cut
+  output: U is open with singleton components and its numbered singletons are open.
+  after:
+  - whole
+- id: tail
+  output: Every relative open around ∞ contains a tail of numbered lamps.
+  after:
+  - cut
+- id: fail
+  output: The component of ∞ fails relative openness. X fails local connectedness.
+  after:
+  - tail
+lean:
+  path: lean/Arche/Lessons/Windows.lean
+  declaration: Arche.Windows.globalFailure
+  scope: Connectedness, open global components, the open subspace, all components, all relative
+    openness tests, accumulation and failure of the local test.

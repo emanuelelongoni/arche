@@ -97,3 +97,121 @@ Keep `grp.order.galois-connection` and
 theory. The pointwise restriction proof here works directly on field
 elements. The original catalogue, pending group work and owner statuses
 are unchanged.
+
+## Formal scope
+
+Read [Fixing.lean](../../lean/Arche/Lessons/Fixing.lean) in namespace
+`Arche.Fixing` with [the public import test](../../tests/fixing.lean).
+The test checks selected whole types and named dependencies, including
+the proof terms Lean can extract from a large simplification.
+
+| Reader’s move | What to check in Lean |
+| --- | --- |
+| Degree one | `degreeOne` uses `finrank_eq_one_iff'` to choose a single nonzero spanning vector. Apply spanning at 1, invert the coefficient and close under multiples. Use 1 in the converse. K is an intermediate field in L, so K = L means K = ⊤. Any inclusion is allowed by taking the small field as base. |
+| Index one | `indexOne` tests the cardinality of the **set** J ⧸ I and compares representatives with the identity using `QuotientGroup.mk_eq_one_iff` both ways. Neither normality nor finiteness is assumed. The natural-number conventions for finrank and index give zero for infinite dimension or index, harmless in tests for one. `bothTests` combines the independent equivalences. |
+| Checklist | `reversal` restricts the tests on individual members in both directions. `checklist` reuses `Arche.TowerReturn.testFix` to exchange the two quantifiers and instantiates it twice. The constant maps on Bool in `wrongReturn` meet that comparison yet fail on false. `recover` explicitly calls the inverse laws of `Arche.OrderTransport.fieldInput` on a finite Galois extension. |
+| Name the field | `cyclotomicInput` takes the primitive root from Mathlib, finite dimensionality and Galois from the cyclotomic extension, and the degree from irreducibility over ℚ and φ(8). `ambient` checks generation. `σ` is the inverse of `autEquivPow`, a multiplicative equivalence. Its law certifies composition. `labels` checks all units. The local rational algebra instance selects the one on the cyclotomic field. |
+| Product | `halfway` excludes +1 using the order. `squares` expands r² and then multiplies the squares. `changes` rules out unchanged negatives. `signs` computes the three powers at ζ, swaps ζ and ζ³, and takes differences, squares and products. `culprit` tests the actual product and both inequalities. |
+| Read the columns | `generator` extends the test by induction over generated field expressions for any x. `rows` checks all labels. `baseFixers` checks the forward extremes. `compareGroups`, `groupEq`, `twoForceThird` and `bitPatterns` in `allGroups` test membership at the three extra labels, use all three product implications and classify the surviving patterns. The finite Galois theorem is unnecessary at this stage. |
+| Read back | `endpoints` and `partners` invoke the finite Galois equivalence of the two equations. The latter compares every label for an arbitrary proposed subgroup. `allFields` uses the left inverse on the subgroup list. `distinctBranches` excludes both field and subgroup containment for each ordered pair of different extra labels. |
+| Bounds | `twoBranches` invokes `Arche.OrderTransport.fields` for the meet and join. `full` excludes every proper possibility for a subgroup containing two different extra labels. The common label must be 1. Recover both fields. `quadratic` checks that the fixer has two members and applies the index formula. `productDiagram` instantiates the result on r and i and checks all three degrees. |
+| Move the base | `changeBase` gives the membership test on all labels as automorphisms of E fixing ℚ(i) pointwise, their common fixed field and the cancellation for each such map. The group is represented inside the original group throughout. |
+
+No independent computational replay is claimed. The decisions over
+finite label sets are Lean proofs. They use the actual automorphisms
+via σ. The correspondence, index formula, cyclotomic description and
+general facts about bases and cosets are quoted at their stated scopes.
+
+## Continue the assignment
+
+Keep the 20 passage blocks and 31 starts in
+[the original inventory](../../commission/README.md).
+The next bounded task is `M044/F.x5.1/fixed/subfield`, PDF 134,
+printed 137, before the two blue labels. Retain the intact request,
+account for zero, one and the nonzero condition for inverses, and
+test the supplied solution. The generated-field argument here works
+with a single map and does not discharge that exercise.
+
+Prefix the following passage demands with `M044/`. They mark the next
+work at each block, leaving its full occurrence survey open.
+
+| Unit | Demand and route | Scope retained |
+| --- | --- | --- |
+| F.p084-087 | symmetric/leading | Symmetric functions, elementary examples and Newton’s theorem |
+| F.p088-091 | induction/formulas | Finish the symmetric argument and begin the overview |
+| F.p092-095 | formulas/construction | What a formula must express and the allowed steps |
+| F.p096-099 | closure/axioms | Finish the overview and begin the closure and fixed-field terminology |
+| F.p100-103 | maps/definition | 5.3–8, examples 5.6–7, radicals and the complete Figure 5.3 |
+| F.p104-107 | closure/iterations | 5.9–15, diagrams, idempotence, image descriptions, restricted bijection and closed lattices |
+| F.p108-111 | degree/comparison | Index and degree arguments through 5.23 and the start of closedness |
+| F.p112-115 | closed/criterion | 5.24 with both directions and the subsequent normality argument |
+| F.p116-119 | primes/signs | Lifting, 5.33, polynomial groups and Roman’s distinct-prime example from 5.35 |
+| F.p120-123 | diagram/finish | Finish 5.35 and Figure 5.10, retain 5.36 and later examples and the generic polynomial |
+| F.p124-127 | discriminant/square | Discriminant, alternating group and the first cubic cases |
+| F.p128-131 | cubic/realisation | Finish the cubic, examples and the first realisation results |
+| F.p132-135 | generators/dihedral | Finish realisation, reconstruct the printed arguments and inspect 5.1–12 |
+| F.p136-138 | splitting/cubics | Finish 5.12 and account for 5.13–17, including the final solution continuation |
+| F.p216-219 | posets/chains | Appendix A definitions and examples |
+| F.p220-223 | maximal/zorn | Zorn, lattices, embeddings and monotonicity |
+| F.p224-227 | bounds/repair | A.14, intersection structures and exercises through A.13 |
+| F.p228-231 | appendix/finish | Finish A.13–14 and inspect references and symbols for substantive notes |
+| F.p232-235 | index/locators | Check symbols, terms and references before disposition |
+| F.p236-236 | index/end | Classify the last index entries after checking their mathematical content |
+
+The [numbered starts](../../commission/starts.csv) in this assignment are
+`F.x5.1`–`F.x5.17` and `F.xA.1`–`F.xA.14`. This draft maps 5.3.
+Keep M095’s [5.13](../sources/F.x5.13.json) and
+[A.9](../sources/F.xA.9.json) distinct, including their review and
+convention checks. The remaining 28 starts, their subparts, page
+continuations and supplied answers all remain open. Cross-check
+`M045/F.p139-142/units/eight` for an instructional derivation of the
+cyclotomic input. No blanket passage or exercise completion follows.
+
+## Reproduce
+
+From the repository root with [the offline test dependencies](../study/README.md)
+installed, use the public files alone.
+
+```sh
+python3 tools/source.py F.p116-119.fixing
+python3 tools/source.py F.x5.3.answer
+python3 tools/source.py fld.fixing.bounds.proof
+python3 tools/work.py coverage --edition F --passage F.p116-119
+python3 tools/work.py coverage --edition F --unit F.x5.3
+python3 tools/validate.py
+python3 tools/gen_anchor_check.py --check
+python3 tools/validate_atoms.py --report
+python3 -m pytest -q tests/test_fixing.py tests/test_coverage.py tests/test_root_choices.py tests/test_tower_basis.py tests/test_order_return.py tests/test_source.py tests/test_atom_sources.py
+NODE_PATH="$PWD/build/study/node_modules" node --test tests/fixing.test.cjs tests/order-return.test.cjs tests/root-choices.test.cjs
+mkdir -p build
+python3 tools/validate_atoms.py --lean-checks > build/fixing-imports.lean
+cd lean
+export LEAN_NUM_THREADS=2
+lake exe cache get
+lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda
+lake env lean ../tests/fixing.lean
+lake env lean --stdin < ../build/fixing-imports.lean
+```
+
+Writer checks used an isolated clone of the pinned cache with Lean
+4.37.0-rc1, Mathlib `6ebcce37335b` and TauCeti `1ecb9b509a56`.
+The supplied copy matched both public map fingerprints. The
+[passage](../../commission/coverage/F.p116-119.fixing.json) and
+[exercise](../../commission/coverage/F.x5.3.json) import records refer
+to the files at `8a704402`. The project and both TauCeti targets built,
+the public test passed and the generated catalogue import resolved all
+24 linked declarations in this cluster. The five printed axiom sets
+contain only `propext`, `Classical.choice` and `Quot.sound`.
+The import records cover the 11 proof atoms only. See the table
+for solutions, witnesses, quotes and other applications.
+
+After merging through `fb96564a` the graph and anchors passed.
+The catalogue reported 45 drafts with prerequisites, 11 proofs with
+11 exact targets and two reasoned links. All four questions have
+draft solutions. The 78 focused Python tests and 24 offline browser
+tests passed. The browser checks include independent entry, narrow
+keyboard use, hints and evidence with notes preserved. No private
+copy is needed to read the lesson. The checks do not grade prose or
+justify learner credit. A fresh integrated build after that merge,
+independent mathematical and teaching readings on the proposed
+revision and owner acceptance are separate gates.

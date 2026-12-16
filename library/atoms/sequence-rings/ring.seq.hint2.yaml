@@ -1,0 +1,30 @@
+id: ring.seq.hint2
+kind: explanation
+cluster: sequence-rings
+status: draft
+body: For each position i try a sequence with one there and zero elsewhere. In which collections
+  is it available? Read position i after multiplying by a proposed identity.
+source:
+  path: library/sources/R.x1.8.json
+  part: hint2
+references:
+- arche.seq.help
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.ambient
+  capability: read
+  reason: Read the coordinate formulae and the constant sequences.
+- atom: ring.one-sided-identity
+  capability: read
+  reason: Interpret the left and right laws quantified over the restricted set.
+- atom: ring.seq.sparse
+  capability: read
+  reason: Test the membership condition for Seq₀(F).
+- atom: ring.seq.fades
+  capability: read
+  reason: Test the membership condition for c₀(F).
+- atom: ring.seq.limited
+  capability: read
+  reason: Test the membership condition for ℓ∞(F).

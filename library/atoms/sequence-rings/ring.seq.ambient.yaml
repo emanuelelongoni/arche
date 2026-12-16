@@ -1,0 +1,21 @@
+id: ring.seq.ambient
+kind: object
+cluster: sequence-rings
+status: draft
+body: For a field F, Seq(F) consists of all sequences indexed by the natural numbers starting at
+  zero. Add and multiply at matching indices. Zero and one are the corresponding constant sequences.
+source:
+  path: library/sources/R.p017-020.sequence.json
+  part: ambient
+references:
+- R.p017-020.sequence
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Interpret the ambient additive and multiplicative identities.
+- atom: lin.coords.labels
+  capability: read
+  reason: Use the position n as a label for xₙ.
+annotations:
+  entry:
+  - Assume field arithmetic, natural numbers and the pointwise ring laws.

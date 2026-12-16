@@ -1,0 +1,23 @@
+id: cat.products.desks-hint2
+kind: explanation
+cluster: cat-products
+status: draft
+body: |-
+  Which readings of the dial should recover the two entries of the borrowed message in order?
+source:
+  path: library/sources/S.p132-135.q02.json
+  part: desks-hint2
+references: [S.p132-135.q02.desks-hints]
+requires:
+- atom: cat.products.desks
+  capability: read
+  reason: Use the notation and the complete task before trying this hint.
+- atom: cat.products.dial
+  capability: read
+  reason: Retain the original columns of the physical dial.
+- atom: cat.products.binary
+  capability: apply
+  reason: Use the output readings to recover the input coordinates.
+- atom: cat.products.arrows
+  capability: read
+  reason: Trace the proposed return function.

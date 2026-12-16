@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which sequences can stay? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<style>
+  main { overflow-wrap: anywhere }
+  .line { color: var(--green); text-align: center; margin: 1.2em auto }
+  .checks { padding-inline-start: 1.2rem }
+  .checks li { margin-block: .6rem }
+</style>
+<header><strong>Archē</strong> Rings and linear algebra</header>
+<main>
+<section id="book" aria-labelledby="question">
+<div class="meta">Roman III · 1.8 <span>Draft</span></div>
+<h1 id="question">Which sequences can stay?</h1>
+<p class="lead">Imagine a volume control with a separate setting at every
+second. Two controls in succession multiply their settings.
+Which control leaves every recording unchanged? Could the answer
+depend on which recordings you allow?</p>
+
+<p>Use F = ℝ or ℂ. A recording and a control are both infinite sequences
+x = (x₀, x₁, …) over F. In the ring Seq(F) add or multiply at matching
+positions. Scalar multiplication by a number a uses the same a throughout.</p>
+<p class="line">(x + y)ₙ = xₙ + yₙ<br>(xy)ₙ = xₙyₙ<br>(ax)ₙ = axₙ</p>
+<p><b>What counts as a subring?</b> In each reading require zero and
+closure under addition, negatives and products. Roman also demands the
+ambient identity, here the constant sequence 𝟙 = (1, 1, …).
+Compare two other readings. One demands an identity of some kind, so
+the smaller ring may have its own identity e inside it, with ex = x = xe
+for every x in it. The other accepts closure alone, without requiring
+an identity at all.</p>
+
+<h2>Try all three</h2>
+<p>Decide for each collection, over both fields, which of those readings
+accept it. Justify your decisions and examine the wording of the question.
+Here are the three parts in Roman’s order.</p>
+<ol type="a" class="checks">
+<li><b>Seq₀(F)</b> consists of sequences with finite support. Only finitely
+many entries differ from zero. The wording calls this a subring. Is that right?</li>
+<li><b>c₀(F)</b> consists of sequences that converge to zero. Check the
+stated vector space property as well.</li>
+<li><b>ℓ∞(F)</b> consists of all bounded sequences. Here too, check the
+vector space claim. Explain what work remains after that check.</li>
+</ol>
+<p class="note">Use the ordinary field laws and inequalities for absolute
+value or complex modulus. You may inherit identities between expressions
+from the ambient space once the operations stay inside.</p>
+<fieldset>
+<legend>Choose a starting point</legend>
+<label><input type="radio" name="entry" value="learn" checked>Unpack the tests</label>
+<label><input type="radio" name="entry" value="known">I know subspaces and limits</label>
+</fieldset>
+<div class="guided">
+<p>For a vector subspace test zero, sums and multiplication by
+every scalar a in F. A bound for x is one real number M ≥ 0 with
+|xₙ| ≤ M at <em>every</em> position n. A limit of zero is a different
+promise. For every tolerance ε &gt; 0 there is a position N from which
+|xₙ| &lt; ε holds for all n ≥ N. N may depend on ε.</p>
+</div>
+<p class="short">Use the subspace test over F, a uniform nonnegative
+bound on |xₙ|, and the ε definition of convergence.</p>
+<label for="draft">My sequence argument under each convention</label>
+<textarea id="draft" rows="5" autocomplete="off"></textarea>
+<p class="note">Leave this tab open. Your writing stays here until reload.
+Nothing is graded or sent. With scripts off, Find may open an answer.</p>
+
+<details><summary>First hint · Sort the operations</summary><div>
+<p>Which scalar produces the negative? When you multiply x by y
+instead of by a scalar, what changes from second to second? For sums
+of small terms, divide the tolerance between the two inputs.</p>
+</div></details>
+<details><summary>Second hint · Choose a recording</summary><div>
+<p>For each i try one pulse, a recording equal to 1 at i and 0
+elsewhere. Which collections admit it? If e leaves it unchanged,
+read just position i. How much freedom does e have as i varies?</p>
+<p class="note">For a different use of the same shape, visit
+<a href="coordinates.html#track" target="_blank" rel="noopener">rational tracks</a>.
+There the coefficients are rational and the question concerns finite sums.
+Here the question is what multiplication can detect. Close that tab and
+<a href="#draft">resume my sequence argument</a>.</p>
+</div></details>
+<details><summary>Third hint · Make the product small</summary><div>
+<p>For a fixed scalar a, try the tolerance ε/(|a| + 1). For two null
+sequences, can you wait until one is smaller than ε and the other
+smaller than 1? Let the two waiting times differ.</p>
+</div></details>
+<details class="solution"><summary>Check the three arguments and the supplied answer</summary><div>
+<p>Keep two questions apart. Do the operations ever take us out of the
+collection? If they stay inside, can we find a single control inside that
+works on <em>all</em> its recordings at once?</p>
+<h3>Track what can escape</h3>
+<p>We’ll check zero, addition and scalar multiplication for all three.
+That makes each a vector subspace. In particular multiplication by −1
+gives negatives, so the additive group is settled. A product xy still
+needs its own check. The multiplier yₙ can vary with n.</p>
+<p><b>(a) Count places.</b> The zero sequence has empty support. If x
+and y have finite supports, x + y vanishes outside their finite union.
+Both ax and xy vanish outside the support of x. All the required
+supports are therefore finite.</p>
+<p><b>(b) Wait long enough.</b> Zero meets every positive tolerance
+from the start. Suppose x and y tend to zero. Given ε &gt; 0, wait until
+both absolute values are below ε/2. Take the later of their two starting
+positions. From there,</p>
+<p class="line">|xₙ + yₙ| ≤ |xₙ| + |yₙ| &lt; ε.</p>
+<p>What if the volume is multiplied by a large fixed number a?
+Wait for |xₙ| &lt; ε/(|a| + 1). The extra 1 makes the denominator
+positive even for a = 0. Then</p>
+<p class="line">|axₙ| = |a| |xₙ| ≤ (|a| + 1)|xₙ| &lt; ε.</p>
+<p>For xy wait until |xₙ| &lt; ε and |yₙ| &lt; 1, again taking the later
+start. Then |xₙyₙ| = |xₙ| |yₙ| ≤ |xₙ| &lt; ε. Each estimate holds for
+the entire remaining tail.</p>
+<p><b>(c) Keep one bound.</b> Zero has bound 0. Take nonnegative bounds
+M for x and N for y. At every n the triangle inequality gives
+|xₙ + yₙ| ≤ M + N. Multiplicativity of absolute value bounds
+|axₙ| by |a|M and |xₙyₙ| by MN. None depends on n. All these estimates
+use just the same laws for complex modulus.</p>
+<p>The ring laws involving only sums, negatives, zero and products
+hold coordinate by coordinate. Under the convention with no identity requirement,
+all three pass.</p>
+<h3>Listen at a single second</h3>
+<p>Those checks tell us what we can <em>do</em> to two recordings.
+Now use a recording to tell us what an identity <em>must be</em>.
+Pick any i and play a pulse p, with value 1 at i and 0 everywhere else.</p>
+<p class="line">p = (0, …, 0, 1, 0, …)<br>ep = (0, …, 0, eᵢ, 0, …)</p>
+<p>Its support is the singleton {i}, it is zero from i + 1 on, and
+1 bounds its absolute value. Thus we may play it in each collection.
+Even just ep = p gives eᵢ = 1. We chose i freely, so e must be 𝟙.</p>
+<p>Now it pays to ask whether 𝟙 belongs. Its support is all of ℕ, an
+infinite set. It also fails the tolerance ε = 1 at every position.
+So (a) and (b) have no identity of their own. In (c) the bound 1
+works, and multiplying by 𝟙 on either side keeps every entry.
+Thus only (c) passes the test for an internal identity and only (c)
+is a subring in Roman’s sense.</p>
+<h3>Read the two eights together</h3>
+<p>Black 8(a), taken as an assertion under Roman’s rule, fails.
+The vector space assertions in (b) and (c) both hold, with a different
+subring verdict in each. Blue 8 gives the right verdicts. It groups
+(b) with (a) as closed under addition and multiplication and lacking
+an identity, and accepts (c) as a subring. It gives no tests for those
+claims. The vector space checks above supply zero and negatives too.
+Ruling out 𝟙 alone would have answered Roman’s question, but the
+stronger claim in blue called for the pulse argument.</p>
+<p><a href="#draft">Compare with my first attempt</a></p>
+</div></details>
+</section>
+<nav class="note"><a href="#pairs">Try the two controls</a> ·
+<a href="#pair-notes">Resume the pairs</a></nav>
+
+<section id="pairs" aria-labelledby="pair-title">
+<div class="meta">Another setting</div>
+<h2 id="pair-title">Two pairs of controls</h2>
+<p class="lead">One engineer disconnects the second channel.
+Another wires it to give the negative of the first.
+Do both designs survive a second pass?</p>
+<p>Work in F × F for F = ℝ or ℂ. Add and multiply coordinate by
+coordinate, and scale both entries by the same scalar. Consider
+two sets of pairs as t runs through F.</p>
+<p class="line">A contains exactly (t, 0)<br>B contains exactly (t, −t)</p>
+<p>Test each for zero, addition and scalar multiplication.
+Which sets are closed under products too? For each that passes,
+can a pair e in it satisfy ex = x = xe on the entire set?
+Does the set contain the ambient identity (1, 1)?
+Give the verdict for a subring with no identity requirement, one asking for
+some identity and one demanding the ambient identity.</p>
+<label for="pair-notes">My checks for A and B</label>
+<textarea id="pair-notes" rows="4" autocomplete="off"></textarea>
+<p class="note">Use ordinary real or complex arithmetic. Keep this
+tab open to retain your writing until reload. No automatic marking.</p>
+<details><summary>First hint · Adjust one dial</summary><div>
+<p>Add two settings, then scale one setting. Can you describe each
+output using its first entry alone? Now try the same with a product.</p>
+</div></details>
+<details><summary>Second hint · Try the same setting twice</summary><div>
+<p>Set t = 1 in each design. What happens when you square the pair?
+Where the square belongs, try this setting against an arbitrary one.</p>
+</div></details>
+<details class="solution"><summary>Check the pairs and revisit the wording</summary><div>
+<h3>Do two passes preserve the design?</h3>
+<p>Let the first entry tell you what the second must be. In both sets
+t = 0 gives zero. With first entries s and t the sum has first entry
+s + t. Its second is 0 for A and −s − t = −(s + t) for B. Scaling
+by a gives first entry at with second 0 or −(at), respectively.
+Both pass the vector space test, hence both allow negatives by taking
+a = −1.</p>
+<p>In B the setting (1, −1) squares to (1, 1), which cannot belong
+since 1 ≠ −1 in either field. All three subring tests fail right
+there. This is the danger of stopping at a vector space.</p>
+<h3>What does a silent channel demand?</h3>
+<p>In A the product is (st, 0), still in A. The pair (1, 0) belongs
+and leaves every (t, 0) unchanged on either side. Yet (1, 1) lies
+outside A because its second coordinate is nonzero. A passes the
+closure and internal identity tests. Roman’s test rejects it.</p>
+<p>Back in the sequence problem, which step could fail if some
+positions were always silent? In A the recording (0, 1) is unavailable.
+In each of the three sequence collections every single position can
+be heard on its own. That is why the two tests demanding an identity
+agree there. Distinguish testing a proposed identity from assuming
+that every recording is available.</p>
+</div></details>
+<p class="note"><a href="#draft">Return to the sequence attempt</a> ·
+<a href="#book">Reread the conventions</a></p>
+</section>
+
+<details class="evidence"><summary>Inspect the arguments · includes answers</summary><div>
+<p>Steven Roman, <i>Ring Theory</i> 2.0.0, chapter 1, exercise 8,
+printed p. 26, PDF 37. The estimates, hints and pair exercise are
+Archē’s. Choose a record to open or download. Keep this tab for your
+notes.</p>
+<ul>
+<li><a href="../sources/R.x1.8.json" download target="_blank" rel="noopener">Source map</a> ·
+<a href="../atoms/sequence-rings/ring.seq.roman.yaml" download target="_blank" rel="noopener">Roman’s convention</a> ·
+<a href="../atoms/sequence-rings/ring.seq.answer.yaml" download target="_blank" rel="noopener">Blue answer</a></li>
+<li>Closure for
+<a href="../atoms/sequence-rings/ring.seq.sparse-closure.proof.yaml" download target="_blank" rel="noopener">finite support</a>,
+<a href="../atoms/sequence-rings/ring.seq.fades-closure.proof.yaml" download target="_blank" rel="noopener">convergence to zero</a> and
+<a href="../atoms/sequence-rings/ring.seq.limited-closure.proof.yaml" download target="_blank" rel="noopener">boundedness</a>.</li>
+<li><a href="../atoms/sequence-rings/ring.seq.single.proof.yaml" download target="_blank" rel="noopener">One pulse</a> ·
+<a href="../atoms/sequence-rings/ring.seq.forced.proof.yaml" download target="_blank" rel="noopener">Identity test</a> ·
+<a href="../atoms/sequence-rings/x.ring.seq.book.solution.yaml" download target="_blank" rel="noopener">All three verdicts</a></li>
+<li><a href="../atoms/sequence-rings/ring.seq.product.witness.yaml" download target="_blank" rel="noopener">Product witness</a> ·
+<a href="../atoms/sequence-rings/ring.seq.axis.proof.yaml" download target="_blank" rel="noopener">Internal identity</a></li>
+<li><a href="../evidence/sequence-rings.md" download target="_blank" rel="noopener">Proof guide</a> ·
+<a href="../../lean/Arche/Lessons/Rings/SequenceRings.lean" download target="_blank" rel="noopener">Lean source</a> ·
+<a href="../../tests/sequence_rings.lean" download target="_blank" rel="noopener">Formal checks</a></li>
+</ul>
+<p>Compare the <a href="unique-left-identity.html" target="_blank" rel="noopener">one-sided question</a> where the existence of a left identity is assumed, or
+<a href="zero-divisors.html" target="_blank" rel="noopener">another change of convention</a> about zero divisors.
+Each opens separately.</p>
+</div></details>
+</main>
+</html>

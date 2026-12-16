@@ -1,0 +1,39 @@
+id: cat.products.right-alone.witness
+kind: witness
+cluster: cat-products
+status: draft
+body: |-
+  **Idea.** Use a genuine product in sets and hide the left reading.
+  The original dial with its two lamp readings is a product.
+  Take a singleton script. Send its one cue to North by u and to West
+  by v. Both composites with the right reading give off on the only
+  input. But the functions disagree at that input since the stops differ.
+source:
+  path: library/sources/S.p132-135.q01.json
+  part: right-alone.witness
+references: [S.p132-135.q01.right-alone.witness]
+requires:
+- atom: cat.products.dial-product
+  capability: apply
+  reason: The unchanged pair of projections satisfies the full product hypothesis.
+- atom: cat.products.dial
+  capability: apply
+  reason: Read the right column at North and West.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Check equality and inequality of functions on the sole input.
+object: cat.products.dial
+refutes: cat.products.right-alone
+steps:
+- id: product
+  output: Keep the original product and its two lamp readings.
+- id: same
+  after: [product]
+  output: North and West give the same second composite on the singleton.
+- id: different
+  after: [same]
+  output: Evaluating at the only input distinguishes the functions.
+lean:
+  declaration: Arche.ProductSwap.rightAlone
+  path: lean/Arche/Lessons/Category/ProductSwap.lean
+  scope: Binary left right and two specified singleton arrows with equal second composites and unequal values.

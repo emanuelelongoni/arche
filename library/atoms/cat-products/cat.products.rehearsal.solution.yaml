@@ -1,0 +1,43 @@
+id: cat.products.rehearsal.solution
+kind: solution
+cluster: cat-products
+status: draft
+body: |-
+  **Idea.** On the desk with coordinates a, b the lamp comes first. On
+  the printer with coordinates c, d the number comes first. Match targets.
+
+  **Diagnose.** For any F from desk to printer, c ∘ F lands in ℕ
+  and a in the lamp set. The proposed equality is ill-typed.
+  **Connect.** F(l, n) = (n, l) gives c ∘ F = b and d ∘ F = a.
+  G(n, l) = (l, n) gives a ∘ G = d and b ∘ G = c.
+  **Trace.** We have (on, 7) → (7, on) → (on, 7). For all l and n the
+  desk trip is (l, n) → (n, l) → (l, n) and the printer trip is
+  (n, l) → (l, n) → (n, l). These give both identity functions.
+source:
+  path: library/sources/S.p132-135.q02.json
+  part: rehearsal.solution
+references: [S.p132-135.q02.rehearsal.solution]
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Check types before comparing functions and identify both composites pointwise.
+- atom: cat.products.binary
+  capability: read
+  reason: Use the specified order of the coordinate projections to read out the four equations.
+solves: cat.products.rehearsal
+steps:
+- id: types
+  output: The two proposed targets differ.
+- id: connect
+  after: [types]
+  output: Give the converters and evaluate both coordinates of each output.
+- id: sample
+  after: [connect]
+  output: Follow the lit cue numbered seven.
+- id: both
+  after: [connect]
+  output: Follow every possible input from either end.
+lean:
+  declaration: Arche.ProductSwap.rehearsal
+  path: lean/Arche/Lessons/Category/ProductSwap.lean
+  scope: The two Bool and natural number converters, four equations, cue seven and both identities. The ill-typed equation is rejected separately in tests/product_swap.lean.

@@ -28,6 +28,13 @@ Test [IX.9.9](column-lift.html#deadline) separately. All three questions
 work offline with or without scripts. Close a detour tab
 to resume your notes. The [proof guide](../evidence/column-lift.md) contains answers.
 
+[Which needle moved?](dial.html) follows a visible turn through a gear.
+Start with [the film](dial.html#lap) or [a repair](dial.html#repair).
+The repair gives away part of the film puzzle. Both questions work
+offline without scripts. Close the detour or proof tab to return to
+the notes in your open tab. The [proof guide](../evidence/dial.md)
+includes answers.
+
 [Can a blank change the order?](interchange.html) ties
 [Exercise 6.4](interchange.html#loops) in Bradley, Bryson and Terilla
 to [two tiles](interchange.html#tiles) and [two switches on three lights](interchange.html#switches).
@@ -292,6 +299,14 @@ change a wire, then translate a script using the two projection equations.
 Choose the short route if you already know composition. Smith's challenge
 can be attempted separately. The [evidence guide](../evidence/pair-codes.md)
 links each proof to the source records and the pinned Lean checks.
+
+[Which wire goes where?](product-swap.html) brings that dial back with a
+borrowed desk. Attempt [Smith 47](product-swap.html#readings) and
+[48](product-swap.html#swap) before either proof. Try the
+[printer](product-swap.html#cues) or [dial](product-swap.html#dial) directly.
+All four attempts work offline without scripts. Close the other tab to
+return to your notes before reloading. The [proof guide](../evidence/product-swap.md)
+includes answers.
 
 In [Who moved the brackets?](internal-groups.html), decide whether
 the order of packing three numbers matters. Check a pair of routes,
@@ -687,6 +702,15 @@ dial and return to your original explanation. Notes last until reload.
 Without scripts, native disclosures work but Find can open answers.
 The [proof guide](../evidence/functions.md) includes spoilers.
 
+## Which switches matter nearby? · M073
+
+[The switchboard](weights.html#lamps) asks whether you can trust a total.
+Try [a sum](weights.html#weights), [two instruments](weights.html#line)
+or [a cover without functions](weights.html#cores) directly. Each task
+works offline with or without scripts. Close the other tab to return
+to your work before reloading. The [proof guide](../evidence/weights.md)
+includes answers.
+
 ## Which lamps go dark? · M072
 
 Try [one extra point](infinity.html#build) from Bradley, Bryson and
@@ -714,6 +738,16 @@ singular value decompositions, or at [the integer dial](singular.html#grid)
 to test what survives on a grid. Each question includes its own inputs.
 Keep the tab open. Reloading clears unsaved work. The
 [proof guide](../evidence/singular.md) contains answers.
+
+## Which sequences can stay? · M037
+
+Try [Roman III 1.8](sequence-rings.html#book) with real or complex entries.
+Keep one answer for all three collections. In the second hint take a detour
+through rational tracks and close the new tab to resume.
+Start directly at [the two pairs](sequence-rings.html#pairs) to test whether
+the first answer depended on having every position available.
+Both questions work offline. Notes last until reload. The
+[proof guide](../evidence/sequence-rings.md) contains answers.
 
 ## Where does a polynomial vanish? · M080
 

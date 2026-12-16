@@ -1,0 +1,41 @@
+id: top.gear.rebuild
+kind: statement
+cluster: top-gear
+status: draft
+body: Write ⟨s⟩ for the class of s on ℝ/3ℤ. For any mark e(j), the homeomorphism F(⟨s⟩) = [(j + s)/3]
+  extends the integer matching and p(F(⟨s⟩)) = [s]. Each arc at s = k + t for t ∈ [0,1] lifts a positive
+  lap from the partner of k + H to the partner of k + 1 + H.
+source:
+  path: library/study/dial.html
+  first: 193
+  last: 206
+references: []
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: top.gear.log
+  capability: read
+  reason: Read the marked ring of teeth and count signed steps in the old orientation.
+- atom: top.limits.quoted-quotient
+  capability: read
+  reason: Use the quotient topology on classes modulo the given period.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with continuous paths on the unit interval and loop classes relative to both endpoints,
+    right factor first.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets, inverse images and continuity of maps.
+- atom: grp.pointed.pointing
+  capability: read
+  reason: Read the mark condition at the identity coset as well as equivariance.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: Read only the action by left translation, in additive notation.
+- atom: top.gear.marked
+  capability: read
+  reason: Specify H and the required matching at integer ticks.
+- atom: top.gear.lifting
+  capability: read
+  reason: Read the projection as a covering and an arc as a lifted path.

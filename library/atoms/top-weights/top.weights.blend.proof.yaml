@@ -1,0 +1,81 @@
+id: top.weights.blend.proof
+kind: proof
+cluster: top-weights
+status: draft
+body: Cover by the two open rays. Enclose each nonzero set in its closed ray at 1 or −1. The maxima
+  are continuous and nonnegative. At x ≤ 0 the left score is positive and at x > 0 the right score
+  is. The same two indices suffice on the whole line, so the supports are locally finite.
+  Apply normalisation with the common factor 1 / (a + b).
+  The continuous shares p and q give a continuous reading 8p + 20q. Outside either territory
+  its share vanishes by support inclusion. For x ≤ −1, b = 0 gives q = 0 and p = 1, hence 8.
+  For x ≥ 1, a = 0 gives p = 0 and q = 1, hence 20. At zero both scores are one, so each
+  share is ½ and the reading is 14.
+source:
+  path: library/study/weights.html
+  first: 198
+  last: 222
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets and continuity by inverse images.
+- atom: top.family.line
+  capability: apply
+  reason: Use real affine operations, multiplication and division away from zero.
+- atom: top.family.compact
+  capability: read
+  reason: Use only the neighbourhood and least closed superset conventions.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness by open complement.
+- atom: top.weights.track
+  capability: read
+  reason: Read the two scores, their respective open rays and the two local readings.
+- atom: top.weights.support
+  capability: read
+  reason: Use the closure of the nonzero set as support.
+- atom: top.net.arithmetic
+  capability: apply
+  reason: Use division by a positive real and arithmetic with zero.
+- atom: top.weights.finite
+  capability: read
+  reason: Read local and point finiteness, counting indices of sets.
+- atom: top.weights.total
+  capability: read
+  reason: Read the pointwise sum using only nonzero terms.
+- atom: top.weights.share
+  capability: apply
+  reason: Divide a and b by the same total a + b to form the two weights in the blend.
+- atom: top.weights.partition
+  capability: read
+  reason: Read subordination by inclusion of each closed support and the sum-one requirement.
+- atom: top.weights.real-order
+  capability: apply
+  reason: Take maxima of continuous scores with zero.
+- atom: top.dyadic.rays
+  capability: apply
+  reason: Use open real rays and their closed complements.
+- atom: top.weights.normalise.proof
+  capability: apply
+  reason: Divide by the positive total to obtain a sum of one and preserve each support.
+proves: top.weights.blend
+steps:
+- id: cover
+  output: Check both open rays, coverage and closed containers.
+- id: divide
+  output: Use positive total and finiteness to obtain shares.
+  after:
+  - cover
+- id: combine
+  output: Check continuity and zero contribution outside each territory.
+  after:
+  - divide
+- id: evaluate
+  output: Use vanishing on the two outer stretches and equal halves at zero.
+  after:
+  - combine
+lean:
+  path: lean/Arche/Lessons/Weights.lean
+  declaration: Arche.Weights.track
+  scope: See margins, scoreCont, scoreNN, scoreLit, pairTotal, commonFactor, leftOnly, rightOnly and
+    equalHalves. Includes the independent obstruction disagree.

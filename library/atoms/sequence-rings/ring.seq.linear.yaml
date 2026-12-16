@@ -1,0 +1,20 @@
+id: ring.seq.linear
+kind: statement
+cluster: sequence-rings
+status: draft
+body: Both lines A and B in F × F are vector subspaces, hence closed under negatives.
+source:
+  path: library/sources/R.x1.8.json
+  part: linear
+references:
+- arche.seq.pairs-back
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.lines
+  capability: read
+  reason: Read the coordinate formulae and the allowed pairs in A and B.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read the zero, addition and scalar tests for a subspace.

@@ -158,14 +158,22 @@ def test_a_missing_argument_is_named_even_while_the_solution_file_exists(tmp_pat
     assert result["mathematics"]["parts"] == {"of": 8, "missing": 2, "draft": 5, "disputed": 1}
 
 
-def test_smiths_informal_prompt_belongs_to_a_passage_without_a_numbered_start():
+def test_smiths_two_challenges_share_a_passage_without_a_numbered_start():
     report = coverage("--edition", "S", "--passage", "S.p132-135", "--unit", "S.p132-135")
     assert report["source"]["starts"] == {"of": 0}
-    assert report["source"]["informal"] == ["S.p132-135.q01"]
+    assert report["source"]["informal"] == ["S.p132-135.q01", "S.p132-135.q02"]
     assert report["release"]["of"] == 1
-    assert report["mathematics"]["atoms"] == {"of": 2, "draft": 2}
+    assert report["mathematics"]["atoms"] == {"of": 22, "draft": 22}
+    assert report["formal"]["proofs"]["linked"] == 1
     assert report["detail"]["informal"]["S.p132-135.q01"]["parts"]["intact"]["solutions"] == [
         "cat.products.readings.solution"]
+    swap = report["detail"]["informal"]["S.p132-135.q02"]["parts"]
+    assert report["formal"]["checks"]["cat.products.crossed.proof"]["status"] == "scope-limited"
+    assert swap["intact"]["step"]["id"] == "inverse"
+    assert swap["intact"]["match_status"] == "matched"
+    assert swap["intact"]["solutions"] == ["cat.products.swap.solution"]
+    assert swap["rehearsal"]["solutions"] == ["cat.products.rehearsal.solution"]
+    assert swap["desks"]["solutions"] == ["cat.products.desks.solution"]
 
 
 def test_journal_disposition_is_separate_from_release_and_lost_source_access(tmp_path):
@@ -311,3 +319,14 @@ def test_finite_generator_quote_keeps_the_printed_argument_open():
     assert passage["guide"] == "library/evidence/frobenius.md"
     assert report["formal"]["proofs"]["of"] == 0
     assert report["release"]["completed"] == 0
+
+
+def test_smith_earlier_comparison_stays_with_its_own_source_passage():
+    report = coverage("--edition", "S", "--passage", "S.p120-123", "--unit", "S.p120-123")
+    assert "S.p120-123.order" in report["source"]["passage_maps"]
+    assert report["rows"]["S.p120-123"]["source"] == "partial"
+    earlier = report["detail"]["passage_maps"]["S.p120-123.order"]["occurrences"]
+    assert earlier["S.p120-123.order"]["parts"] == ["order", "reversal"]
+    assert earlier["S.p120-123.order"]["pdf"] == [123, 123]
+    assert report["formal"]["proofs"]["linked"] == 1
+    assert report["formal"]["checks"]["cat.products.order.proof"]["status"] == "scope-limited"

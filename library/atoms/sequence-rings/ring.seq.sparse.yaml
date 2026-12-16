@@ -1,0 +1,18 @@
+id: ring.seq.sparse
+kind: definition
+cluster: sequence-rings
+status: draft
+body: For F = ℝ or ℂ, x in Seq(F) belongs to Seq₀(F) when it has finite support, meaning {n ∈ ℕ
+  | xₙ ≠ 0} is finite.
+source:
+  path: library/sources/R.x1.8.json
+  part: sparse
+references:
+- R.x1.8a
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.ambient
+  capability: read
+  reason: Read the coordinate formulae and the constant sequences.

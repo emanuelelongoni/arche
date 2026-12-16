@@ -1,0 +1,21 @@
+id: ring.seq.pair-hint2
+kind: explanation
+cluster: sequence-rings
+status: draft
+body: Set t = 1 and square the setting in each design. When the square stays inside, test this setting
+  as an identity on every allowed pair.
+source:
+  path: library/sources/R.x1.8.json
+  part: pair-hint2
+references:
+- arche.seq.pairs
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.lines
+  capability: read
+  reason: Read the coordinate formulae and the allowed pairs in A and B.
+- atom: ring.one-sided-identity
+  capability: read
+  reason: Interpret the left and right laws quantified over the restricted set.

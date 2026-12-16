@@ -1,0 +1,40 @@
+id: ring.seq.axis.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+body: The subspace tests supply zero, sums and negatives. Products remain in A since (s, 0)(t, 0)
+  = (st, 0). The member (1, 0) leaves (t, 0) unchanged on either side. Both (1, 1) and (0, 1) have
+  nonzero second entry and lie outside.
+source:
+  path: library/sources/R.x1.8.json
+  part: axis.proof
+references:
+- arche.seq.pairs-back
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.lines
+  capability: read
+  reason: Read the coordinate formulae and the allowed pairs in A and B.
+- atom: ring.seq.conventions
+  capability: read
+  reason: Separate closure from the two possible identity demands.
+- atom: ring.seq.linear.proof
+  capability: apply
+  reason: Use zero, sums and negatives for A before checking products.
+proves: ring.seq.axis
+steps:
+- id: products
+  output: The second entry stays zero.
+- id: member
+  output: (1, 0) belongs.
+- id: laws
+  output: Both orders preserve each (t, 0).
+- id: missing
+  output: Neither (1, 1) nor (0, 1) belongs.
+lean:
+  path: lean/Arche/Lessons/Rings/SequenceRings.lean
+  declaration: Arche.SequenceRings.own
+  scope: The ring tests, membership and both laws for (1, 0), internal existence, missing 1 and
+    missing (0, 1).

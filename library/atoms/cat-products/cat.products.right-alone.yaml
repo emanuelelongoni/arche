@@ -1,0 +1,19 @@
+id: cat.products.right-alone
+kind: refuted-claim
+cluster: cat-products
+status: draft
+body: |-
+  For every binary product (P, p₁, p₂) in every category and every
+  pair of arrows u, v from one source to P, the equation
+  p₂ ∘ u = p₂ ∘ v by itself implies u = v.
+source:
+  path: library/sources/S.p132-135.q01.json
+  part: right-alone
+references: [S.p132-135.q01.right-alone]
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: The proposal retains just the second projection equation.
+- atom: cat.products.arrows
+  capability: read
+  reason: Compare composites from one source to the same target.

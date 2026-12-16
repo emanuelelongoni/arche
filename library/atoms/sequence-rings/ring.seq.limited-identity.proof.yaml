@@ -1,0 +1,37 @@
+id: ring.seq.limited-identity.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+body: The modulus of each entry of 𝟙 is 1. Thus 1 is a bound. Multiplication by 𝟙 on either side
+  keeps every coordinate, so this member serves as an internal identity.
+source:
+  path: library/sources/R.x1.8.json
+  part: limited-identity.proof
+references:
+- arche.seq.identity
+requires:
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: ring.seq.ambient
+  capability: read
+  reason: Read the coordinate formulae and the constant sequences.
+- atom: ring.one-sided-identity
+  capability: read
+  reason: Interpret the left and right laws quantified over the restricted set.
+- atom: ring.seq.limited
+  capability: read
+  reason: Test the membership condition for ℓ∞(F).
+- atom: ring.seq.sizes
+  capability: apply
+  reason: Use |1| = 1 at every position to obtain a uniform bound.
+proves: ring.seq.limited-identity
+steps:
+- id: inside
+  output: The bound 1 works.
+- id: laws
+  output: Both laws hold for all bounded x.
+lean:
+  path: lean/Arche/Lessons/Rings/SequenceRings.lean
+  declaration: Arche.SequenceRings.limitedIdentity
+  scope: Membership, internal existence and both laws for 𝟙.

@@ -1,0 +1,24 @@
+id: top.weights.share
+kind: construction
+cluster: top-weights
+status: draft
+body: For a family of real functions with positive total at each point put pᵢ(x) = fᵢ(x) / T(x).
+source:
+  path: library/study/weights.html
+  first: 146
+  last: 149
+references: []
+requires:
+- atom: top.family.line
+  capability: read
+  reason: Read values in the ordinary real line.
+- atom: top.weights.total
+  capability: read
+  reason: Read the pointwise sum using only nonzero terms.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Read the real inequalities and finite arithmetic.
+lean:
+  path: lean/Arche/Lessons/Weights.lean
+  declaration: Arche.Weights.share
+  scope: The division formula. The proofs use it with positive denominator.

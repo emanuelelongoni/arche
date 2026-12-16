@@ -1,0 +1,35 @@
+id: top.gear.marked
+kind: statement
+cluster: top-gear
+status: draft
+body: On the logged ring H = 3ℤ at every tooth. For any chosen mark e(j), k + H ↦ e(j + k) is a pointed
+  equivariant bijection onto the fibre over [0]. Changing the mark from e(i) to e(j) translates all
+  partners by j − i.
+source:
+  path: library/study/dial.html
+  first: 176
+  last: 186
+references: []
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: top.gear.log
+  capability: read
+  reason: Read the marked ring of teeth and count signed steps in the old orientation.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Read the fixing condition at a specified point.
+- atom: grp.cosets.eg-residue-classes
+  capability: read
+  reason: Read a coset of a subgroup of integer multiples as a residue class.
+- atom: grp.pointed.pointing
+  capability: read
+  reason: Read the mark condition at the identity coset as well as equivariance.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: Read only the action by left translation, in additive notation.
+relations:
+- relation: specialises
+  target: grp.pointed.orbit
+  reason: Take the transitive integer action, fix e(j) and compute the pointed map directly.

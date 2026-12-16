@@ -1,0 +1,38 @@
+id: top.gear.labels.proof
+kind: proof
+cluster: top-gear
+status: draft
+body: Retain the lost whole turns. Solving [3s] = [r] amounts to 3s − r = k with k integral, giving
+  D(r,k), and each such position works. Positions with labels i and j agree just when (i − j)/3 is
+  integral. Taking the remainder gives the three names, and distinct remainders cannot differ by a
+  multiple of three.
+source:
+  path: library/study/dial.html
+  first: 97
+  last: 105
+references: []
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: grp.cosets.eg-residue-classes
+  capability: apply
+  reason: Use the representative criterion for integer cosets and division with remainder at modulus
+    three.
+proves: top.gear.labels
+steps:
+- id: solve
+  output: The integer labels exhaust the fibre.
+- id: compare
+  output: Equal positions are precisely equal residues.
+  after:
+  - solve
+- id: reduce
+  output: Each residue has a unique representative among 0, 1, 2.
+  after:
+  - compare
+lean:
+  declaration: Arche.Gear.fibres
+  path: lean/Arche/Lessons/Gear.lean
+  scope: Use pin and onto to solve the equation, labels in both directions, then three to give a bijection
+    from Fin 3 at each real r.

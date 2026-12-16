@@ -1,0 +1,80 @@
+id: top.gear.repair
+kind: problem
+cluster: top-gear
+status: draft
+body: Given the signed step log on three teeth, let H be the return subgroup at the mark. Match the
+  cosets k + H with teeth equivariantly, sending H to any chosen mark e(j). Change the generator to
+  clockwise and find the motion and return subgroup. Test three old turns as generator. In the old
+  orientation recover p([r]) = [3r] by imposing the same return periods H on a real coordinate. Give
+  a homeomorphism to the hidden circle extending the integer matching and check the visible projection
+  at every real s.
+source:
+  path: library/study/dial.html
+  first: 139
+  last: 163
+references: []
+task:
+  tools: Integer arithmetic, circle coordinates and the rescaling theorem. No classification of coverings.
+  hints:
+  - prompt: If two commands leave this mark at the same tooth, what can you say about the difference
+      of the commands? Try undoing the second.
+    requires:
+    - atom: top.gear.log
+      capability: read
+      reason: Read the marked ring of teeth and count signed steps in the old orientation.
+    - atom: grp.actions.stabiliser
+      capability: read
+      reason: Read the fixing condition at a specified point.
+    - atom: grp.actions.action
+      capability: apply
+      reason: Undo the second translation by the inverse command.
+  - prompt: On a line, place a tick at every integer. How long a strip closes up? Adjust the origin
+      for the chosen mark, then rescale that strip to one hidden turn.
+    requires:
+    - atom: top.gear.dials
+      capability: read
+      reason: Read the period-one circle, the gear p and the fibre above a position.
+    - atom: top.gear.log
+      capability: read
+      reason: Read the marked ring of teeth and count signed steps in the old orientation.
+    - atom: grp.actions.stabiliser
+      capability: read
+      reason: Read the fixing condition at a specified point.
+    - atom: top.limits.quoted-quotient
+      capability: read
+      reason: Use the quotient topology on classes modulo the given period.
+    - atom: top.gear.rescale
+      capability: apply
+      reason: Translate on the long circle, then use the rescaling homeomorphism with periods three
+        and one.
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: top.gear.log
+  capability: read
+  reason: Read the marked ring of teeth and count signed steps in the old orientation.
+- atom: grp.actions.action
+  capability: read
+  reason: Read the identity and product laws for a left action in form 1.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Read the fixing condition at a specified point.
+- atom: grp.pointed.pointing
+  capability: read
+  reason: Read the mark condition at the identity coset as well as equivariance.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: Read only the action by left translation, in additive notation.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Ask whether every winding is an integer multiple of the proposed generator.
+- atom: top.limits.quoted-quotient
+  capability: read
+  reason: Use the quotient topology on classes modulo the given period.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets, inverse images and continuity of maps.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Read k + H as a translate of the return subgroup.

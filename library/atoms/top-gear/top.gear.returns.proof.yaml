@@ -1,0 +1,50 @@
+id: top.gear.returns.proof
+kind: proof
+cluster: top-gear
+status: draft
+body: Compare the labels at the ends. Returning means 3 divides k + n − k = n. Arriving at e(j) from
+  e(i) means 3 divides i + n − j = n − (j − i). Every such n is realised by the standard film and
+  adding three changes the winding while keeping the endpoint.
+source:
+  path: library/study/dial.html
+  first: 124
+  last: 130
+references: []
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Read the fixing condition at a specified point.
+- atom: top.gear.motion.proof
+  capability: apply
+  reason: Apply the rule that command n takes e(k) to e(k + n).
+- atom: top.gear.labels.proof
+  capability: apply
+  reason: Use the full list of labels above zero and recognise equality by divisibility of their difference.
+- atom: grp.cosets.eg-residue-classes
+  capability: apply
+  reason: Use the representative criterion for integer cosets and division with remainder at modulus
+    three.
+- atom: top.gear.winding
+  capability: apply
+  reason: Realise each integer by the film t ↦ [nt] and distinguish its class from that of the film
+    with three extra turns.
+proves: top.gear.returns
+steps:
+- id: fix
+  output: Every point has the same return subgroup.
+- id: arrive
+  output: Read the full transporter coset.
+  after:
+  - fix
+- id: compare
+  output: Adding three preserves the endpoint but changes the winding.
+  after:
+  - arrive
+lean:
+  declaration: Arche.Gear.returns
+  path: lean/Arche/Lessons/Gear.lean
+  scope: stabiliser checks every point. logbook gives both directions of the transporter condition.
+    winds and blur check realisation and the ambiguity.

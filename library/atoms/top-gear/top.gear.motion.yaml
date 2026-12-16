@@ -1,0 +1,34 @@
+id: top.gear.motion
+kind: statement
+cluster: top-gear
+status: draft
+body: Lifting loops at [0] gives a transitive left action of loop classes on the fibre. In winding
+  coordinates n acts by e(k) ↦ e(k + n).
+source:
+  path: library/study/dial.html
+  first: 116
+  last: 123
+references: []
+requires:
+- atom: top.gear.dials
+  capability: read
+  reason: Read the period-one circle, the gear p and the fibre above a position.
+- atom: top.gear.labels
+  capability: read
+  reason: Use e(k) = [k/3] above the visible origin.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with continuous paths on the unit interval and loop classes relative to both endpoints,
+    right factor first.
+- atom: grp.actions.action
+  capability: read
+  reason: Read the identity and product laws for a left action in form 1.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Ask for a nonempty set on which every point is reachable from any other.
+- atom: top.gear.winding
+  capability: read
+  reason: Index loop classes by signed turns.
+- atom: top.gear.lifting
+  capability: read
+  reason: Read monodromy as the endpoint from a given start.

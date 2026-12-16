@@ -15,6 +15,7 @@ import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.InternalGroups
 import Arche.Lessons.Category.PairCodes
 import Arche.Lessons.Category.Polarity
+import Arche.Lessons.Category.ProductSwap
 import Arche.Lessons.Category.Receipts
 import Arche.Lessons.Category.Recursion
 import Arche.Lessons.Category.RoundTrips
@@ -112,6 +113,7 @@ import Arche.Lessons.Fixing
 import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.ZeroDivisors
+import Arche.Lessons.Rings.SequenceRings
 import Arche.Lessons.Rings.Splitting
 import Arche.Lessons.Rings.Spectrum
 import Arche.Lessons.Rings.ForcedMaps
@@ -120,6 +122,7 @@ import Arche.Lessons.Rings.IdealChains
 import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
 import Arche.Lessons.Loops
+import Arche.Lessons.Gear
 import Arche.Lessons.Interchange
 import Arche.Lessons.Family
 import Arche.Lessons.CountableBase
@@ -127,6 +130,7 @@ import Arche.Lessons.Baire
 import Arche.Lessons.FilterNet
 import Arche.Lessons.Separation
 import Arche.Lessons.Dyadic
+import Arche.Lessons.Weights
 import Arche.Lessons.Sierpinski
 import Arche.Lessons.SineCurve
 import Arche.Lessons.Windows

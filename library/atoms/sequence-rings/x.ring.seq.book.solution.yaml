@@ -1,0 +1,69 @@
+id: x.ring.seq.book.solution
+kind: solution
+cluster: sequence-rings
+status: draft
+body: Finite support survives the union and subset tests. Null sequences use ε/2 for sums, ε/(|a|
+  + 1) for scaling and the two tolerances ε and 1 for products. Bounded sequences use M + N, |a|M
+  and MN. All three are vector subspaces, hence allow negatives, and all three pass the ring test
+  without a unit requirement. The available pulses force every candidate identity to equal 𝟙. This
+  belongs only to ℓ∞(F), so only (c) passes either identity test. This supports blue 8, corrects
+  (a) under Roman’s rule and justifies the vector claims in (b) and (c).
+source:
+  path: library/sources/R.x1.8.json
+  part: solution
+references:
+- arche.seq.identity
+requires:
+- atom: ring.seq.ambient
+  capability: read
+  reason: Read the coordinate formulae and the constant sequences.
+- atom: ring.seq.scalars
+  capability: read
+  reason: Use ordinary arithmetic in either ℝ or ℂ.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read the zero, addition and scalar tests for a subspace.
+- atom: ring.seq.conventions
+  capability: read
+  reason: Separate closure from the two possible identity demands.
+- atom: ring.seq.sparse
+  capability: read
+  reason: Test the membership condition for Seq₀(F).
+- atom: ring.seq.fades
+  capability: read
+  reason: Test the membership condition for c₀(F).
+- atom: ring.seq.limited
+  capability: read
+  reason: Test the membership condition for ℓ∞(F).
+- atom: ring.seq.pulse
+  capability: read
+  reason: Identify the recording with just one nonzero entry.
+- atom: ring.seq.sparse-closure.proof
+  capability: apply
+  reason: Check both vector and ring closure for Seq₀(F).
+- atom: ring.seq.fades-closure.proof
+  capability: apply
+  reason: Check both vector and ring closure for c₀(F).
+- atom: ring.seq.limited-closure.proof
+  capability: apply
+  reason: Check both vector and ring closure for ℓ∞(F).
+- atom: ring.seq.sparse-identity.proof
+  capability: apply
+  reason: Resolve both identity conditions on Seq₀(F).
+- atom: ring.seq.fades-identity.proof
+  capability: apply
+  reason: Resolve both identity conditions on c₀(F).
+- atom: ring.seq.limited-identity.proof
+  capability: apply
+  reason: Resolve both identity conditions on ℓ∞(F).
+- atom: ring.seq.printed.witness
+  capability: apply
+  reason: Check the failure of the wording in part (a).
+- atom: ring.seq.answer
+  capability: read
+  reason: Compare each proved verdict with blue 8.
+solves: x.ring.seq.book
+lean:
+  path: lean/Arche/Lessons/Rings/SequenceRings.lean
+  declaration: Arche.SequenceRings.classify
+  scope: All subspace, ring closure and identity verdicts. The attribution is editorial.

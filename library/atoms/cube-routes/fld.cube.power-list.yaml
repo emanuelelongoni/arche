@@ -1,0 +1,19 @@
+id: fld.cube.power-list
+kind: explanation
+cluster: cube-routes
+status: draft
+body: Quote the primitive root theorem. For ζ of order three in ℂ, every cube root of 1 is a power
+  of ζ with exponent below three.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: power-list
+requires:
+- atom: fld.cube.unity
+  capability: read
+  reason: Interpret multiplicative order.
+annotations:
+  quoted:
+  - IsPrimitiveRoot.eq_pow_of_pow_eq_one and IsPrimitiveRoot.pow_inj.
+references:
+- F.cube.power
+- arche.cube.missing.answer

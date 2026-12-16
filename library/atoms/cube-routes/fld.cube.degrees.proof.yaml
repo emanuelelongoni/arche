@@ -1,0 +1,47 @@
+id: fld.cube.degrees.proof
+kind: proof
+cluster: cube-routes
+status: draft
+body: Read the minimal polynomials inside E. Both generators lie there by recovery. The real cubic
+  minimum persists under inclusion. For ζ use the rational cyclotomic theorem at three. Apply the
+  simple extension degree formula to each.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: degrees.proof
+proves: fld.cube.degrees
+steps:
+- id: transport
+  output: Use the inclusion to identify the minimal polynomial of a.
+  after: []
+- id: cyclotomic
+  output: Compute the degree for ζ.
+  after:
+  - transport
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Specify the dimensions over ℚ.
+- atom: fld.cube.recover
+  capability: apply
+  reason: Place both generators in E.
+- atom: fld.choices.cube-test
+  capability: apply
+  reason: Get the cubic minimum.
+- atom: fld.cube.cyclotomic
+  capability: apply
+  reason: Read degree two.
+- atom: fld.choices.powers
+  capability: apply
+  reason: Count the basis by the degree of the minimum.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.degrees
+  scope: Both finranks for actual generated subfields inside E.
+references:
+- arche.cube.moves.answer

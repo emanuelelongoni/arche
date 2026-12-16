@@ -1,0 +1,43 @@
+id: fld.cube.faithful.proof
+kind: proof
+cluster: cube-routes
+status: draft
+body: Check a generating set. Equal permutations give equal images at each labelled root. These
+  exhaust the generators of E, so the maps coincide.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: faithful.proof
+proves: fld.cube.faithful
+steps:
+- id: agree
+  output: Read every label.
+  after: []
+- id: generate
+  output: Apply extensionality on the generators.
+  after:
+  - agree
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.action
+  capability: apply
+  reason: Read images from the permutations.
+- atom: fld.cube.roots
+  capability: apply
+  reason: Exhaust the roots.
+- atom: fld.cube.agreement
+  capability: apply
+  reason: Extend agreement to all field expressions in the generators.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.faithful
+  scope: Injective homomorphism from actual automorphisms of E.
+references:
+- arche.cube.moves.answer

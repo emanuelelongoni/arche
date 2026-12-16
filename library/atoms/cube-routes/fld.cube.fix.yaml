@@ -1,0 +1,24 @@
+id: fld.cube.fix
+kind: definition
+cluster: cube-routes
+status: draft
+body: Let M = ℚ(ζ) in E and H its pointwise fixer in G. The fixed field of H contains exactly those
+  elements fixed by all its maps.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: fix
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.fixing.notation
+  capability: read
+  reason: Distinguish fixing a field from fixing a subgroup.
+references:
+- arche.cube.chain.answer

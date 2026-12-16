@@ -1,0 +1,63 @@
+id: fld.cube.series.proof
+kind: proof
+cluster: cube-routes
+status: draft
+body: Read the orders down the chain. H is normal and has order three. Its index gives the quotient
+  order two. Both groups are cyclic by primality and hence abelian. Applying closure of solvability
+  under extensions to these two abelian groups proves solvability.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: series.proof
+proves: fld.cube.series
+steps:
+- id: factors
+  output: Read off both orders.
+  after: []
+- id: prime
+  output: Obtain cyclicity and commutativity.
+  after:
+  - factors
+- id: extend
+  output: Apply solvability under extensions.
+  after:
+  - prime
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.fix
+  capability: read
+  reason: Interpret H as the pointwise fixer of M.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Use the abelian series criterion.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Form the successive factors.
+- atom: fld.cube.middle
+  capability: apply
+  reason: Obtain the normal subgroup, its index and order.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Use prime cardinality twice.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Commute powers of one generator.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Use the extension implication in part 3.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Read cyclicity as generation by one element for each factor.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.series
+  scope: Orders three and two, cyclicity of H and G/H, and solvability of G.
+references:
+- arche.cube.chain.answer

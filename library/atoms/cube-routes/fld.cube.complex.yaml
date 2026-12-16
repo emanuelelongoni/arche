@@ -1,0 +1,22 @@
+id: fld.cube.complex
+kind: explanation
+cluster: cube-routes
+status: draft
+body: Quote algebraic closedness of ℂ to place the splitting field inside a common ambient field.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: complex
+requires:
+- atom: fld.choices.splitting
+  capability: read
+  reason: Interpret the split polynomial after mapping coefficients to ℂ.
+annotations:
+  quoted:
+  - Complex.isAlgClosed and IsAlgClosed.splits.
+relations:
+- relation: illuminates
+  target: fld.choices.real-facts
+  reason: This is the complex splitting input used among several inputs in the earlier embedding
+    count.
+references:
+- F.cube.complex

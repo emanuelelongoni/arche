@@ -1,0 +1,68 @@
+id: fld.cube.all.proof
+kind: proof
+cluster: cube-routes
+status: draft
+body: Compare both bounds on the same integer. The two subfield degrees divide the whole by the
+  tower law. A separable splitting field is finite Galois, so the automorphism count equals the
+  positive degree. The injection into S₃ caps it at six. Divisibility by two and three forces six,
+  so the injection fills S₃.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: all.proof
+proves: fld.cube.all
+steps:
+- id: divide
+  output: Use both subfields.
+  after: []
+- id: count
+  output: Match degree and automorphisms.
+  after:
+  - divide
+- id: bound
+  output: Use the injection and 3! permutations.
+  after:
+  - count
+- id: fill
+  output: Infer surjectivity.
+  after:
+  - bound
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Count over ℚ.
+- atom: fld.cube.degrees
+  capability: apply
+  reason: Obtain the divisors two and three.
+- atom: fld.tower.degree
+  capability: apply
+  reason: Apply the tower law through each subfield.
+- atom: fld.cube.galois
+  capability: apply
+  reason: Count automorphisms by field degree.
+- atom: fld.cube.complex
+  capability: apply
+  reason: Use splitting in the chosen ambient field.
+- atom: fld.choices.cube-test
+  capability: apply
+  reason: Use separability of the cubic.
+- atom: fld.cube.faithful
+  capability: apply
+  reason: Bound the count by the number of permutations.
+- atom: fld.cube.action
+  capability: apply
+  reason: Read the permutation on each root.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.allSix
+  scope: Finrank, group cardinality, bijection and evaluation on every root.
+references:
+- arche.cube.moves.answer

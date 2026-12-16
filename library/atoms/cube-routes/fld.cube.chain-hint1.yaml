@@ -1,0 +1,24 @@
+id: fld.cube.chain-hint1
+kind: explanation
+cluster: cube-routes
+status: draft
+body: If x₀ moves to xⱼ and ζ stays put, where must x₁ and x₂ go? How could you recover ζ from the
+  images?
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: chain-hint1
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.fix
+  capability: read
+  reason: Interpret H as the pointwise fixer of M.
+references:
+- arche.cube.chain

@@ -1,0 +1,81 @@
+id: x.mod.present.walk.solution
+kind: solution
+cluster: presentation
+status: draft
+body: Replace (4,10) by (0,6) after undoing two short strides. The input basis becomes (1,0),(−2,1).
+  Read points in (1,1),(0,1), hence at (x,y−x). In these coordinates the strides give (2u,6v). Carry
+  classes by that output conversion and take residues modulo 2 and 6. The 12 colours give C₂ × C₆
+  and invariant factors 2,6 in the transposed row presentation. At (8,14) both residues vanish,
+  realised by counts (2,1). At (8,12) the second residue is 4, excluding every walk.
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: walk.solution
+references:
+- arche.present.walk.answer
+requires:
+- atom: x.mod.present.walk
+  capability: read
+  reason: Check both requested targets.
+- atom: mod.present.reduce.proof
+  capability: apply
+  reason: Use both bases and their inverses.
+- atom: mod.present.transport.proof
+  capability: apply
+  reason: Explain why integer inverses suffice on classes.
+- atom: mod.present.diagonal.proof
+  capability: apply
+  reason: Identify the new quotient and read its labels.
+- atom: mod.present.colours.proof
+  capability: apply
+  reason: Interpret the original labels and row presentation.
+- atom: mod.present.cokernel
+  capability: apply
+  reason: Reachability from zero is membership in the image.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute the two labels explicitly.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: Check the two cyclic orders in the group convention.
+- atom: grp.abelian.relation-matrix
+  capability: apply
+  reason: Transpose to compare with the group presentation.
+- atom: mod.present.bases
+  capability: apply
+  reason: Evaluate the input (2,1).
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient by the zero set of the surjective residue map.
+- atom: grp.factors.linear
+  capability: apply
+  reason: Use the integer linear form of the additive isomorphism on quotient classes.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use the kernel and image as integer submodules.
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use the integer multiple action on the pairs of residues.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Use the two cyclic labels independently.
+solves: x.mod.present.walk
+steps:
+- id: bases
+  output: Use S and T to obtain D₆.
+- id: labels
+  output: Use both quotients and check the row factors.
+  after:
+  - bases
+- id: reach
+  output: Counts (2,1) realise (8,14) with zero label.
+  after:
+  - labels
+- id: miss
+  output: The label (0,4) rules out (8,12).
+  after:
+  - reach
+lean:
+  path: lean/Arche/Lessons/Presentation.lean
+  declaration: Arche.Presentation.walk
+  scope: The reduction, new and old class maps, row interpretation, count, both target labels, one
+    actual pair of stride counts and an exclusion for all counts.

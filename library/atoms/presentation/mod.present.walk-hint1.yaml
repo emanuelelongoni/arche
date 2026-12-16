@@ -1,0 +1,21 @@
+id: mod.present.walk-hint1
+kind: explanation
+cluster: presentation
+status: draft
+body: Find a vertical displacement by combining strides. Keep the short stride too. Can you recover
+  the long one?
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: walk-hint1
+references:
+- arche.present.walk
+requires:
+- atom: x.mod.present.walk
+  capability: read
+  reason: Take the two strides as given.
+- atom: mod.present.bases
+  capability: apply
+  reason: Vary signed counts to cancel one component.
+- atom: grp.factors.integers
+  capability: apply
+  reason: Undo strides by negative multiples.

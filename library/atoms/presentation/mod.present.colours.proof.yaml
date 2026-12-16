@@ -1,0 +1,69 @@
+id: mod.present.colours.proof
+kind: proof
+cluster: presentation
+status: draft
+body: For A with columns (2,2),(4,10), write D₆ = TAS using the two shears. Carry [z] to [Tz], then
+  take remainders modulo 2 and 6. This gives a linear bijection, so equality of labels is equivalent
+  to equality of classes. There are 12 labels. The row combinations of the transpose are exactly
+  (2a+4b,2a+10b), the old displacements. The two cyclic orders exceed one and 2 divides 6, so we
+  already have invariant factor form.
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: colours.proof
+references:
+- arche.present.walk.answer
+requires:
+- atom: mod.present.reduce.proof
+  capability: apply
+  reason: Use the calculated input and output conversions and D₆.
+- atom: mod.present.transport.proof
+  capability: apply
+  reason: Carry a class through T.
+- atom: mod.present.diagonal.proof
+  capability: apply
+  reason: Read the labels on D₆ and their number.
+- atom: mod.present.cokernel
+  capability: apply
+  reason: Translate equality of classes to the displacement test.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Compose linear isomorphisms.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: Use injectivity of the labelling in the reverse implication.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Evaluate both residue components.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Use the additive group of pairs.
+- atom: grp.abelian.relation-matrix
+  capability: apply
+  reason: Take the row subgroup of the transpose as in part 1.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: Use part 2 only, checking the two orders and divisibility.
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use the integer multiple action on the pairs of residues.
+proves: mod.present.colours
+steps:
+- id: carry
+  output: Transport the class by T.
+- id: label
+  output: Compose with the two remainders to get a complete rule and 12 classes.
+  after:
+  - carry
+- id: transpose
+  output: The group row combinations give the original displacements.
+  after:
+  - label
+- id: chain
+  output: The two cyclic orders exceed one and 2 divides 6.
+  after:
+  - transpose
+lean:
+  path: lean/Arche/Lessons/Presentation.lean
+  declaration: Arche.Presentation.colours
+  scope: Specific old quotient with class formula, equality test for any two points, cardinality,
+    row combinations and the divisor chain inequalities.

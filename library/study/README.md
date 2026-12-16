@@ -70,6 +70,13 @@ The page works offline with or without scripts. Close the coordinates tab
 to resume your own notes. The [proof guide](../evidence/quarter-turn.md)
 contains answers.
 
+[Where can you walk?](presentation.html#walk) asks for a colouring
+of the integer grid. Try [a faster gear](presentation.html#gear) to
+compare the same operation over two scalar systems. Both tasks work
+offline without scripts. Close the mixing desk or evidence tab to
+resume your notes. The [proof guide](../evidence/presentation.md)
+contains answers.
+
 In [Can you clear both counters?](balance.html), turn a knob and
 test what a lamp can tell you. Start instead with a
 [transfer between two accounts](balance.html#transfer) and bring

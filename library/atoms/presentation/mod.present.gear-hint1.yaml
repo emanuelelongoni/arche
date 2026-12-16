@@ -1,0 +1,23 @@
+id: mod.present.gear-hint1
+kind: explanation
+cluster: presentation
+status: draft
+body: Work backwards from a rational target (r,s). Which click requests require fractions?
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: gear-hint1
+references:
+- arche.present.gear
+requires:
+- atom: x.mod.present.gear
+  capability: read
+  reason: Use each of the two gearing rules.
+- atom: mod.present.rational
+  capability: apply
+  reason: Allow rational inputs when checking surjectivity.
+- atom: lin.maps.coordinates
+  capability: apply
+  reason: Solve for both rational coordinates.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Treat both controls as a single map of rational planes.

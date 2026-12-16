@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which squares can you reach? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<header><strong>Archē</strong> Aluffi VI · Presentations</header>
+<main>
+<section id="walk" aria-labelledby="question">
+<div class="meta">Integer moves <span>ℤ²</span></div>
+<h1 id="question">Where can you walk?</h1>
+<p class="lead">On an endless sheet of squared paper you have just two strides.
+One takes you <strong>(2, 2)</strong> and the other <strong>(4, 10)</strong>.
+You can take either backwards. Can you reach (8, 14) from the origin?
+What about (8, 12)?</p>
+<p>Imagine colouring every point so that two points have the same colour
+exactly when you can walk from one to the other. How many colours will
+you need? Give a rule that tells me the colour of any point.</p>
+<p>Here is the whole task in algebra. Put the moves in the columns of A,
+so the input gives signed stride counts and the output gives displacement.</p>
+<math display="block" aria-label="A has first row 2, 4 and second row 2, 10">
+<mi>A</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mn>4</mn></mtd></mtr>
+<mtr><mtd><mn>2</mn></mtd><mtd><mn>10</mn></mtd></mtr></mtable><mo>)</mo>
+</math>
+<p>Reduce A by reversible integer column and row operations. Give the
+new bases on both sides. Explain why the operations work and identify the
+cokernel in both coordinate systems. Check your answer against the
+abelian group’s invariant factors. Then settle both walks.</p>
+<fieldset>
+<legend>Choose a start</legend>
+<label><input name="start" type="radio" checked value="learn">From walks to classes</label>
+<label><input name="start" type="radio" value="known">I know quotients</label>
+</fieldset>
+<div class="guided">
+<p>Assume integer arithmetic, including remainders. Add pairs one
+coordinate at a time. This gives the abelian group ℤ². We call it a
+<strong>ℤ-module</strong> to emphasise that we can also multiply a pair
+by any integer. A linear map respects sums and those multiples.</p>
+<p>For a linear map F between two such planes the <strong>image</strong>
+im F is the set of outputs. Put points in one class if their difference
+lies in im F. The classes, added by adding representatives, form the
+quotient ℤ² / im F. This is the <strong>cokernel</strong> of F.
+A matrix giving F is a presentation of this quotient. Here a colour
+names a class. A basis is a pair of directions in which every point has
+one and only one expression with integer coefficients.</p>
+</div>
+<p class="short">Use column vectors, the quotient ℤ² / im A and bases
+giving unique integer coordinates. The two planes can change bases independently.</p>
+<p>Write Cₙ for addition of residues modulo n. An invariant factor
+description uses cyclic groups of orders greater than one, each order
+dividing the next. You may use the first isomorphism theorem. A linear
+map onto a group of labels identifies the quotient by its kernel
+(the inputs labelled zero) with that group, class by class.
+An additive isomorphism respects all integer multiples.</p>
+<label>Your route, colour rule and explanation
+<textarea rows="5" autocomplete="off"></textarea></label>
+<p class="note">Keep this tab open for your notes. Edit or erase them here.
+No grading or saving on reload. With scripts off, browser Find can reveal answers. For practice recovering coordinates over a field,
+try the <a target="_blank" rel="noopener" href="coordinates.html#desks">mixing desk</a>.
+Close that tab to return here and check whether your recovery
+still works with whole strides.</p>
+<details><summary>Hint 1 · Make one direction easy</summary><div>
+<p>Could you combine strides to go straight up? Keep the shorter
+stride too. How would you reconstruct the longer one?</p>
+</div></details>
+<details><summary>Hint 2 · Two different jobs</summary><div>
+<p>Subtract twice column one from column two. Then subtract row one
+from row two. Which change relabels the counts? Which relabels a point?
+Try remainders in the new point coordinates. Which points get two zeros?</p>
+</div></details>
+<details class="solution"><summary>Compare your colours and both walks</summary><div>
+<h3>Make a vertical stride</h3>
+<p>Take one long stride and undo two short ones. You move (0, 6).
+So replace column two by itself minus twice column one. The two
+columns are now (2, 2) and (0, 6). Adding back twice the first
+undoes this change.</p>
+<p>To see which basis changed, spend u short strides and v vertical ones.
+The counts in the original instructions are</p>
+<p><strong>S(u, v) = (u − 2v, v).</strong></p>
+<p>This is a change on the input side. The new basis there is (1, 0),
+(−2, 1). The inverse takes (a, b) to (a + 2b, b), so every old
+combination is still available. The map with the new columns is AS,
+meaning do S first and A second.</p>
+<h3>Give the diagonal stride its own axis</h3>
+<p>Subtract row one from row two. This time we change the way we
+report a <em>point</em>. An old position (x, y) gets new coordinates</p>
+<p><strong>T(x, y) = (x, y − x).</strong></p>
+<p>The inverse sends (r, s) to (r, r + s). Its columns (1, 1), (0, 1)
+are the new output basis in the old grid. Now the two strides read
+(2, 0) and (0, 6). Thus D = TAS sends (u, v) to <strong>(2u, 6v)</strong>.</p>
+<p><strong>Why do the classes survive?</strong> Write [z] for the class of a position z.
+For any integer linear map A between these planes, precomposing
+with an invertible linear S leaves
+the image unchanged since S hits every input. An invertible linear T on
+the left carries that image onto im D. Hence [z] goes to [Tz] on
+quotients. Differences in the image go to differences in the new
+image, and the inverse of T takes them back. Both maps are linear.
+This is the reason to insist on integer inverses.</p>
+<h3>Read the colours</h3>
+<p>In the new grid take the first remainder modulo 2 and the second
+modulo 6. This linear map hits every pair of residues. Just choose
+an integer representing each. Its kernel is exactly im D, since
+both remainders vanish precisely on the pairs (2u, 6v).
+By the first isomorphism theorem these are complete labels.
+In particular, two points with the same label give the same class,
+so you really can walk from one to the other.</p>
+<p>In the original grid apply T first. The colour of (x, y) is</p>
+<p><strong>(x mod 2, (y − x) mod 6).</strong></p>
+<p>Both cokernels are therefore isomorphic to <strong>C₂ × C₆</strong>,
+with 2 × 6 = 12 colours.</p>
+<h3>Look through the group presentation</h3>
+<p>The group library writes each relation as a row. Use the transpose
+of A, with rows (2, 2) and (4, 10). Their combinations
+(2a + 4b, 2a + 10b) are exactly the displacements A(a, b).
+So we have computed that very group. The two cyclic orders are greater
+than one and <strong>2 ∣ 6</strong>, so this already gives invariant
+factors 2 and 6. No classification algorithm is needed.</p>
+<h3>Back on the paper</h3>
+<p>At (8, 14) the difference is 6. Both residues vanish.
+In fact two short strides and one long one get there.
+At (8, 12) the difference is 4. Its second residue is 4,
+so no sequence of strides will do.</p>
+<p>Used different colours? Test whether every pair of points painted
+alike really can be joined, as well as whether each move keeps its colour.</p>
+<a href="#walk">Check the walks again</a>
+</div></details>
+<p><a href="#gear">Try the gear problem</a></p>
+</section>
+<section id="gear" aria-labelledby="gears">
+<div class="meta">Change the rules</div>
+<h2 id="gears">A faster gear</h2>
+<p class="lead">Two knobs drive a pen. One click on the first gives
+(2, 0), one on the second gives (0, 10). You can turn either backwards.
+An engineer doubles the second gear. Its click now gives (0, 20).</p>
+<p>The engineer claims the pen has exactly the same reach.
+Compare the two maps from click counts to displacement. Give their
+rank over ℚ and identify each cokernel over ℤ. Can the two
+quotients be isomorphic? Test the verdict with the point (0, 10).
+Explain what you would have to allow to undo the change.</p>
+<p>Use pairs as columns. Over ℚ, allow any rational number of clicks.
+Rank is the dimension of the space of displacements, so reaching
+the whole rational plane means rank two. Over ℤ use whole clicks only.
+The cokernel consists of integer points modulo the displacements,
+added as pairs. Write Cₙ for residues modulo n under addition. Two groups are
+isomorphic if there is an addition-preserving bijection between them.</p>
+<p>You may use ordinary arithmetic and the first isomorphism theorem.
+An additive map onto a group of labels identifies the quotient by
+its zero set with that group. Additive isomorphisms respect integer multiples.</p>
+<label>Your verdict in each setting
+<textarea rows="4" autocomplete="off"></textarea></label>
+<p class="note">Keep the tab open to retain your attempt. Edit or erase
+it here. With scripts off, browser Find can open answers.</p>
+<details><summary>Hint 1 · Work backwards</summary><div>
+<p>Fix a target (r, s). How many clicks would you ask for if fractions
+were allowed? Which requests require fractions?</p>
+</div></details>
+<details><summary>Hint 2 · Keep the leftovers</summary><div>
+<p>Take one remainder per axis using the step on that axis as modulus.
+Which pairs of remainders can occur? Which displacements give two zeros?
+Compare the number of labels.</p>
+</div></details>
+<details class="solution"><summary>Check the engineer’s claim</summary><div>
+<h3>Allow fractions</h3>
+<p>For a rational target (r, s), ask first for (r/2, s/10) clicks.
+With the new gear ask for (r/2, s/20). Multiplying back gives
+(r, s) in both cases. Both images fill the plane, so both maps have
+<strong>rank 2</strong> over ℚ.</p>
+<h3>Lock the knobs to whole clicks</h3>
+<p>Write n for 10 or 20. The columns give (2u, nv) from counts (u, v).
+Take remainders modulo 2 and n respectively. Addition passes to
+remainders, every pair has integer representatives, and both remainders
+vanish exactly on these displacements. By the first isomorphism
+theorem the old cokernel is C₂ × C₁₀ and the new one C₂ × C₂₀.
+There are 20 classes before and 40 afterwards. An isomorphism would
+have to give a bijection. Doubling a column has kept the rational rank
+and changed the integral quotient.</p>
+<h3>Find the missing click</h3>
+<p>The point (0, 10) used to take one click on the second knob.
+Now 20v = 10 forces v = 1/2. There is no integer solution.
+Doubling the second input has an inverse over ℚ, namely halving,
+which is unavailable on all of ℤ.</p>
+<a href="#gear">Recheck the gear</a>
+</div></details>
+<p><a href="#walk">Return to the walk</a> and find the integer
+inverses that let you keep every colour.</p>
+</section>
+<details class="evidence"><summary>Sources and checks · contains answers</summary><div>
+<p>Paolo Aluffi, <em>Algebra, Chapter 0</em>. The two tasks are Archē originals.
+<a target="_blank" rel="noopener" href="../sources/A.p368-371.presentation.json">Aluffi VI</a> ·
+<a target="_blank" rel="noopener" href="../atoms/abelian/grp.abelian.relation-matrix.yaml">Row convention</a> ·
+<a target="_blank" rel="noopener" href="../atoms/abelian/grp.abelian.invariant-factors.yaml">Divisor chains</a></p>
+<p><a target="_blank" rel="noopener" href="../atoms/presentation/mod.present.transport.proof.yaml">Change of coordinates</a> ·
+<a target="_blank" rel="noopener" href="../atoms/presentation/mod.present.diagonal.proof.yaml">Two remainders</a> ·
+<a target="_blank" rel="noopener" href="../atoms/presentation/mod.present.reduce.proof.yaml">Reduction</a> ·
+<a target="_blank" rel="noopener" href="../atoms/presentation/mod.present.colours.proof.yaml">Colour rule</a> ·
+<a target="_blank" rel="noopener" href="../atoms/presentation/x.mod.present.walk.solution.yaml">Walk solution</a> ·
+<a target="_blank" rel="noopener" href="../atoms/presentation/mod.present.rank.witness.yaml">Rank witness</a> ·
+<a target="_blank" rel="noopener" href="../atoms/presentation/x.mod.present.gear.solution.yaml">Gear solution</a></p>
+<p><a target="_blank" rel="noopener" href="../evidence/presentation.md">Proof guide</a> ·
+<a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Presentation.lean">Lean source</a> ·
+<a target="_blank" rel="noopener" href="../../tests/presentation.lean">Import checks</a>.
+Each opens in a new tab. Close it to resume your notes.</p>
+</div></details>
+</main>
+</html>

@@ -1,0 +1,27 @@
+id: top.dyadic.high
+kind: statement
+cluster: top-dyadic
+status: draft
+body: Assume cl(U(r)) ⊆ U(s) whenever r < s. For t ≥ 0 the inverse image of (t,∞) is the union of
+  X ∖ cl(U(r)) over t < r < 1. For t < 0 it is all of X.
+source:
+  path: library/study/dyadic.html
+  first: 132
+  last: 141
+references: []
+requires:
+- atom: top.dyadic.reading
+  capability: read
+  reason: Use the infimum of all admissions together with the fallback 1.
+- atom: top.dyadic.marks
+  capability: read
+  reason: Read a mark by its row and numerator, allowing more than one representation.
+- atom: top.family.compact
+  capability: read
+  reason: Read cl(V) as the smallest closed superset of V.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read continuity and inverse images of open sets.
+- atom: top.family.line
+  capability: read
+  reason: Read the real line with its usual interval topology.

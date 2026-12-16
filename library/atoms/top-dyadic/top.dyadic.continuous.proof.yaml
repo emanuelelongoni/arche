@@ -1,0 +1,55 @@
+id: top.dyadic.continuous.proof
+kind: proof
+cluster: top-dyadic
+status: draft
+body: The low test gives unions of opens or X. The high test gives unions of complements of closed
+  sets or X. These two tests suffice by the real ray criterion.
+source:
+  path: library/study/dyadic.html
+  first: 125
+  last: 142
+references: []
+requires:
+- atom: top.dyadic.reading
+  capability: read
+  reason: Use the infimum of all admissions together with the fallback 1.
+- atom: top.dyadic.marks
+  capability: read
+  reason: Read a mark by its row and numerator, allowing more than one representation.
+- atom: top.family.compact
+  capability: read
+  reason: Read cl(V) as the smallest closed superset of V.
+- atom: top.sep.closed-set
+  capability: apply
+  reason: Use the open complement of a closed set in X.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Take arbitrary unions of opens, including the empty union, and use openness of X.
+- atom: top.family.line
+  capability: read
+  reason: Read the real line with its usual interval topology.
+- atom: top.dyadic.rays
+  capability: apply
+  reason: Test continuity into the ordinary real line by both kinds of open rays.
+- atom: top.dyadic.low.proof
+  capability: apply
+  reason: Identify the inverse image of each lower open ray, including thresholds above 1.
+- atom: top.dyadic.high.proof
+  capability: apply
+  reason: Identify the inverse image of each upper open ray, including thresholds below 0.
+proves: top.dyadic.continuous
+steps:
+- id: low
+  output: All lower ray preimages are open.
+- id: high
+  output: All upper ray preimages are open.
+  after:
+  - low
+- id: criterion
+  output: Conclude by the order topology criterion.
+  after:
+  - high
+lean:
+  path: lean/Arche/Lessons/Dyadic.lean
+  declaration: Arche.Dial.continuousReading
+  scope: All indexed open families satisfying strict nesting, on arbitrary topological spaces.

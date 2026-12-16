@@ -1,0 +1,28 @@
+id: top.dyadic.build
+kind: statement
+cluster: top-dyadic
+status: draft
+body: In a normal space X with disjoint closed A,B there are opens U(r) for every nonnegative dyadic
+  mark, independent of representation, with A ⊆ U(0), U(1) = X ∖ B and cl(U(r)) ⊆ U(s) whenever
+  r < s.
+source:
+  path: library/study/dyadic.html
+  first: 79
+  last: 108
+references: []
+requires:
+- atom: top.sep.regions
+  capability: read
+  reason: Separate whole closed regions by disjoint opens, without an extra singleton axiom.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness in X by open complement.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the opens in the ambient space.
+- atom: top.family.compact
+  capability: read
+  reason: Read cl(V) as the smallest closed superset of V.
+- atom: top.dyadic.marks
+  capability: read
+  reason: Read a mark by its row and numerator, allowing more than one representation.

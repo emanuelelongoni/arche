@@ -1,0 +1,24 @@
+id: top.dyadic.ends
+kind: statement
+cluster: top-dyadic
+status: draft
+body: If A ⊆ U(0), U(1) = X ∖ B and cl(U(r)) ⊆ U(s) for r < s, the reading is zero throughout A
+  and one throughout B.
+source:
+  path: library/study/dyadic.html
+  first: 122
+  last: 124
+references: []
+requires:
+- atom: top.dyadic.reading
+  capability: read
+  reason: Use the infimum of all admissions together with the fallback 1.
+- atom: top.dyadic.marks
+  capability: read
+  reason: Read a mark by its row and numerator, allowing more than one representation.
+- atom: top.family.compact
+  capability: read
+  reason: Read cl(V) as the smallest closed superset of V.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the opens in the ambient space.

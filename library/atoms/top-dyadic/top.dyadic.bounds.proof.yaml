@@ -1,0 +1,40 @@
+id: top.dyadic.bounds.proof
+kind: proof
+cluster: top-dyadic
+status: draft
+body: The fallback gives both nonemptiness and the upper bound. Each mark is nonnegative, so 0 is
+  a lower bound. Apply both defining inequalities of the infimum.
+source:
+  path: library/study/dyadic.html
+  first: 115
+  last: 121
+references: []
+requires:
+- atom: top.dyadic.reading
+  capability: read
+  reason: Use the infimum of all admissions together with the fallback 1.
+- atom: top.dyadic.marks
+  capability: read
+  reason: Read a mark by its row and numerator, allowing more than one representation.
+- atom: top.dyadic.infimum
+  capability: apply
+  reason: Use the greatest lower bound of a nonempty bounded-below set of reals.
+- atom: top.net.arithmetic
+  capability: apply
+  reason: Each denominator is positive and each numerator nonnegative.
+proves: top.dyadic.bounds
+steps:
+- id: fallback
+  output: 1 belongs to S(x).
+- id: nonnegative
+  output: 0 bounds every entry below.
+  after:
+  - fallback
+- id: bounds
+  output: Apply both sides of the greatest lower bound property.
+  after:
+  - nonnegative
+lean:
+  path: lean/Arche/Lessons/Dyadic.lean
+  declaration: Arche.Dial.bounds
+  scope: For every x. See admitted for the bound at each actual admission.

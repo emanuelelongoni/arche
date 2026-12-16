@@ -120,6 +120,7 @@ import Arche.Lessons.CountableBase
 import Arche.Lessons.Baire
 import Arche.Lessons.FilterNet
 import Arche.Lessons.Separation
+import Arche.Lessons.Dyadic
 import Arche.Lessons.Sierpinski
 import Arche.Lessons.SineCurve
 import Arche.Lessons.Windows

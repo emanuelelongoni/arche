@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which factor comes first? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<style>
+  main { overflow-wrap: anywhere }
+  nav a, p a { display: inline }
+  nav { line-height: 2 }
+  table { margin: 1.4rem auto; border-collapse: collapse }
+  td { padding: .5em .9em; border: 1px solid; text-align: center }
+  caption { padding-bottom: .5rem }
+</style>
+<header><strong>Archē</strong> Group theory · Series</header>
+<main>
+<div class="meta">Composition factors <span>Draft</span></div>
+<h1>Which factor comes first?</h1>
+<p class="lead">Six squares. Someone tells you which row the counter
+is in, then gives you its place in that row. A friend gets the column
+first. Do you get the same information in the same pieces?</p>
+
+<nav class="note" aria-label="Ways in">
+<a href="#board">Try the board</a> · <a href="#repeat">I know composition series</a> ·
+<a href="#chain">Test a chain</a> · <a href="#modules">Start with modules</a>
+</nav>
+
+<section id="board" aria-labelledby="question">
+<h2 id="question">What survives if we forget a move?</h2>
+<p>Moves form the group G = C₂ × C₃. Add the first numbers modulo 2
+and the second modulo 3. Here Cₙ means the additive group of integers
+modulo n. Read each pair as (row, column). Write 0 for (0,0) and also
+for the subgroup consisting of that move alone.</p>
+<table>
+<caption>The six moves from the origin</caption>
+<tr><td>(0,0)</td><td>(0,1)</td><td>(0,2)</td></tr>
+<tr><td>(1,0)</td><td>(1,1)</td><td>(1,2)</td></tr>
+</table>
+<p>R is the row through the origin, all moves (0,c).
+C is the column through the origin, all moves (r,0).</p>
+<p class="note">Bring subgroup and quotient basics, the first isomorphism
+theorem and the fact that a group of prime order is simple. Keep the tab
+open to retain your notes. Edit or erase them here. No upload or marking.</p>
+<details><summary>Remind me how to read a series</summary><div>
+<p>A series runs from the group down to the trivial subgroup.
+To form a factor at a step H &gt; K we require K normal in H and take
+the quotient group H/K. Think of declaring all moves in K invisible.
+This local requirement at each step makes a series <em>subnormal</em>.
+Archē reserves <em>normal series</em> for one whose terms are all normal
+in the whole group.</p>
+<p>A simple group is nontrivial and has no proper nontrivial normal
+subgroup. A composition series has simple factors. A group is solvable
+if it has a subnormal series with abelian factors.</p>
+</div></details>
+<p>Take the short series G &gt; 0. Insert one subgroup in two different ways.</p>
+<p><strong>G &gt; R &gt; 0</strong><br><strong>G &gt; C &gt; 0</strong></p>
+<p>For each chain, check that the factors make sense. Identify them
+from the top down by maps, without using Jordan–Hölder. Match them
+across the chains. Do these count as composition series? Is the old factor list unchanged? What can you
+conclude about solvability?</p>
+<label for="prediction">My prediction and the maps</label>
+<textarea id="prediction" rows="3" autocomplete="off"></textarea>
+<details><summary>Board hint 1 · Make a move invisible</summary><div>
+<p>Start with (1,1). Add each move in R. Which number stays put?</p>
+</div></details>
+<details><summary>Board hint 2 · Keep just one number</summary><div>
+<p>Try a projection with kernel R. Which projection could you still
+use on R itself? Check where each map reaches.</p>
+</div></details>
+<details class="solution"><summary>Match the factors</summary><div>
+<p>The trick is to use each coordinate twice, once on the board
+and once along a single line.</p>
+<h3>Check the steps</h3>
+<p>R and C are subgroups, the kernels of the row and column
+projections. The move (1,0) lies in C alone and (0,1) in R alone,
+so both chains are strict. Addition commutes. Every subgroup here
+is normal, so we can take all four quotients.</p>
+<h3>Read the row</h3>
+<p>Keep the row number r. This respects addition, reaches r at
+(r,0) and forgets exactly R. By the first isomorphism theorem
+<strong>G/R ≅ C₂</strong>. The three moves in R might tempt you
+to pick C₃. But here each entire row counts as one.</p>
+<p>Now work inside R. The column map sends (0,c) to c, still respects
+addition, reaches every c and has kernel 0. So <strong>R/0 ≅ C₃</strong>.</p>
+<h3>Read the column</h3>
+<p>Keep c on the whole board. The map hits c at (0,c) and kills
+exactly C. Hence <strong>G/C ≅ C₃</strong>. On C itself keep r.
+It reaches every r at (r,0) and kills only 0. So <strong>C/0 ≅ C₂</strong>.</p>
+<h3>Cross the matches</h3>
+<p>Match the first factor on each side to the last on the other.
+Use one map above and the inverse of its partner. The orders 2 and 3 are prime, so
+each factor is simple. Both chains are composition series. The
+factors are also abelian, so either series witnesses that G is
+solvable.</p>
+<p>Each chain refines G &gt; 0 by keeping its endpoints and inserting
+one term. The original list had just one factor, G/0. The agreement we
+proved is <em>between the two refined lists</em>. The two coordinates
+supply every match here. The general Jordan–Hölder theorem asks for
+a match, with multiplicities, between <em>any</em> two composition
+series of <em>any</em> group admitting them. Our maps settle this pair only.</p>
+<a href="#prediction">Resume my prediction</a>
+</div></details>
+</section>
+
+<section id="repeat" aria-labelledby="extra">
+<h2 id="extra">What if someone writes an extra line?</h2>
+<p>A refinement keeps every entry of a series in order and may insert
+others, even repeats. On the board, copy the middle entry once.</p>
+<p><strong>G &gt; R ≥ R &gt; 0</strong></p>
+<p>List all the factors in order. Compare them with the list before
+the insertion. Is the new series a composition series? Can we still
+use it to show solvability? Work directly with cosets.</p>
+<label for="list">My list and the extra factor</label>
+<textarea id="list" rows="3" autocomplete="off"></textarea>
+<details><summary>Repeat hint 1 · Look at the gaps</summary><div>
+<p>Draw an arc over each adjacent pair. Which two arcs were there before?</p>
+</div></details>
+<details><summary>Repeat hint 2 · Translate inside R</summary><div>
+<p>For a move x in R, what is x + R? Do you have a choice of answers?</p>
+</div></details>
+<details class="solution"><summary>Check the extra line</summary><div>
+<h3>Keep the old gaps</h3>
+<p>Read G/R, R/R, R/0. The outside factors are literally the two old
+quotients. The middle one has just one coset. Every move of R represents
+the same class as 0 since their difference lies in R.</p>
+<h3>Use the right test</h3>
+<p>The new factor is trivial and hence abelian. The old two are
+abelian as well, so the longer series still shows G is solvable.
+But the new factor fails the nontriviality required of a simple group.
+We have lost a composition series while keeping every nontrivial factor.
+That last observation concerns this repeat. Inserting a genuinely new
+term can change which quotients occur, just as on the board.</p>
+<a href="#list">Resume my list</a>
+</div></details>
+</section>
+
+<section id="chain" aria-labelledby="arbitrary">
+<h2 id="arbitrary">Will any subgroup chain work?</h2>
+<p>Try a new group S₃, all permutations of {0,1,2}. Read products
+right to left. Write e for the identity and 1 for the trivial subgroup.
+Let H be the subgroup of permutations fixing 0.</p>
+<p>Try S₃ &gt; H &gt; 1. Does every strict subgroup chain admit
+quotient groups at each step? Test this chain with h = (1 2)
+and g = (0 1), where each bracket swaps the two entries.</p>
+<p>Verify strictness, test normality and try to multiply left cosets
+by multiplying their representatives. Exhibit the outcome with two
+choices for the first representative.</p>
+<label for="products">My coset products</label>
+<textarea id="products" rows="3" autocomplete="off"></textarea>
+<details><summary>Chain hint 1 · Watch one point</summary><div>
+<p>Which of e, h and g fix 0? Follow 0 through g⁻¹hg.</p>
+</div></details>
+<details><summary>Chain hint 2 · Keep the second factor fixed</summary><div>
+<p>Compare eH with hH. Now try multiplying each by gH on the right.
+Use aH = bH exactly when a⁻¹b lies in H.</p>
+</div></details>
+<details class="solution"><summary>Check the products</summary><div>
+<h3>Find a conjugate outside</h3>
+<p>Track 0. The swap h fixes it and moves 1, so H is nontrivial.
+The swap g moves 0 to 1, so H is proper. Under g⁻¹hg the point
+0 goes to 1, then to 2, then stays at 2. Thus h belongs to H
+but g⁻¹hg does not. H fails normality in S₃.</p>
+<h3>Use that very conjugate</h3>
+<p>We have eH = hH. The proposed products with gH are gH and hgH.
+For them to agree we would need g⁻¹(hg) in H. We just tested
+that element, so <strong>hgH ≠ gH</strong>. The first step fails.
+We can keep the set of cosets, but this multiplication is ill-defined.
+For groups, require each lower term normal in the term just above it.</p>
+<a href="#products">Resume my products</a>
+</div></details>
+</section>
+
+<section id="modules" aria-labelledby="scalar">
+<h2 id="scalar">Does the scalar matter?</h2>
+<p>An abelian group A becomes a module over ℤ by using integer
+multiples. For example, (−2)x means the inverse of x + x. A submodule
+is an additive subgroup closed under the scalars. A simple module
+is nonzero and has only the zero and whole submodules.</p>
+<p>For an arbitrary abelian group A, compare simplicity as a group
+with simplicity as a ℤ-module. Do the two tests agree in both
+directions? Could an additive isomorphism between abelian groups
+lose its effect when required to be ℤ-linear, that is, to respect
+integer multiples as well? Apply your answers to the four factors
+and their matches on the board.</p>
+<label for="scalars">My scalar test</label>
+<textarea id="scalars" rows="3" autocomplete="off"></textarea>
+<p class="note">For a different scalar choice visit
+<a href="coordinates.html#desks" target="_blank" rel="noopener">the rational sliders</a>
+in a new tab. Which settings can you describe by repeated addition
+and taking inverses alone? Close that tab to come back here.</p>
+<a href="#scalars">Resume my scalar test</a>
+<details><summary>Scalar hint 1 · Compare the candidates</summary><div>
+<p>Which subgroups of an abelian group are normal? Which operations
+does a subgroup already know how to do?</p>
+</div></details>
+<details><summary>Scalar hint 2 · Allow a negative setting</summary><div>
+<p>Build nx using addition, zero and inverses. What happens when
+you apply an additive map before or after those operations?</p>
+</div></details>
+<details class="solution"><summary>Compare the tests</summary><div>
+<h3>Count the same subobjects</h3>
+<p>Every subgroup is normal because A is abelian. It is also closed
+under integer multiples. Add an element repeatedly for a positive
+integer, use zero for 0 and take the inverse for a negative integer.
+Conversely a submodule already is a subgroup. The zero and whole
+objects agree and both tests exclude the zero group. Thus A is simple
+as a group exactly when it is simple as a ℤ-module.</p>
+<h3>Keep the matches</h3>
+<p>Use those same operations again. An additive isomorphism preserves
+addition, zero and inverses, so it takes nx to n times the image of x.
+It is already ℤ-linear. Thus all four simple factors on the board
+are simple ℤ-modules and the two crossed matches still work. We used
+the abelian group law and integer scalars throughout. This gives
+no test for unrestricted scalars or nonabelian simple groups.</p>
+<p>Going the other way, try to recover the matches by looking at
+just one coordinate at a time.</p>
+<a href="#board">Return to the board</a>
+</div></details>
+</section>
+
+<section aria-labelledby="back">
+<h2 id="back">Return to the first clue</h2>
+<p>Look again at the six squares. If someone says “the first factor
+is the row”, ask them whether they are counting the rows or the
+moves inside one row. Revisit your maps and make the distinction
+visible. Which check would go missing if you counted only the
+sizes in the permutation example?</p>
+<p><a href="#prediction">Revisit my maps</a> ·
+<a href="#products">Revisit the product test</a></p>
+</section>
+<details class="evidence"><summary>Sources and evidence · contains answers</summary><div>
+<p>These links open in a separate tab. Close it to resume this page.</p>
+<ul>
+<li>From the <a target="_blank" rel="noopener" href="../atoms/series/grp.series.eg-equivalent-series.yaml">original series example</a>
+try to explain the exchange by maps on the board. From the
+<a target="_blank" rel="noopener" href="../atoms/solvable/grp.solvable.solvable-group.yaml">solvability test</a>
+try the extra line using condition (b).</li>
+<li>Inspect the <a target="_blank" rel="noopener" href="../atoms/board-factors/grp.factors.maps.proof.yaml">projection proof</a>,
+<a target="_blank" rel="noopener" href="../atoms/board-factors/grp.factors.cross.proof.yaml">factor matches</a>,
+<a target="_blank" rel="noopener" href="../atoms/board-factors/grp.factors.repeat.solution.yaml">repeated term</a>,
+<a target="_blank" rel="noopener" href="../atoms/board-factors/grp.factors.arbitrary.witness.yaml">chain witness</a> and
+<a target="_blank" rel="noopener" href="../atoms/board-factors/grp.factors.modules.solution.yaml">module solution</a>.</li>
+<li>See the <a target="_blank" rel="noopener" href="../evidence/factors.md">proof guide</a>
+for source locations, the role of each map and the limits of this example.
+The <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Factors.lean">Lean certificate</a>
+and <a target="_blank" rel="noopener" href="../../tests/factors.lean">import checks</a>
+use Arche.Factors.</li>
+</ul>
+</div></details>
+</main>
+</html>

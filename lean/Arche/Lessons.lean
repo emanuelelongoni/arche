@@ -106,3 +106,4 @@ import Arche.Lessons.FunctionSpace
 import Arche.Lessons.Rings.Witt
 import Arche.Lessons.Rings.WittConventions
 import Arche.Lessons.Rings.Residues
+import Arche.Lessons.Factors

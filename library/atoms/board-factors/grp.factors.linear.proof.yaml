@@ -1,0 +1,30 @@
+id: grp.factors.linear.proof
+kind: proof
+cluster: board-factors
+status: draft
+body: An additive isomorphism carries each repeated sum to the corresponding repeated sum, zero
+  to zero and negatives to negatives. It therefore takes nx to n times the image for every integer
+  n. The same bijection is ℤ-linear.
+source:
+  path: library/study/factors.html
+  first: 209
+  last: 212
+references: []
+requires:
+- atom: grp.factors.integers
+  capability: interpret
+  reason: Read integer multiples, submodules, simplicity and linearity.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: Retain the same additive bijection when equipping the map with linearity.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Translate identity, inverse and integer power preservation into additive notation.
+proves: grp.factors.linear
+steps:
+- id: keepMap
+  output: Equip the original map with preservation of integer multiples.
+lean:
+  path: lean/Arche/Lessons/Factors.lean
+  declaration: Arche.Factors.keepMap
+  scope: For every additive equivalence, a linear equivalence agreeing pointwise.

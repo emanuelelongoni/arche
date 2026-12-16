@@ -1,0 +1,44 @@
+id: grp.factors.arbitrary.witness
+kind: witness
+cluster: board-factors
+status: draft
+body: In S₃ let H fix 0. The nonidentity h = (1 2) is in H, while g = (0 1) is outside. The conjugate
+  g⁻¹hg carries 0 to 2, so H is not normal. Although eH = hH, we get hgH ≠ gH since g⁻¹(hg) lies
+  outside H.
+source:
+  path: library/study/factors.html
+  first: 159
+  last: 169
+references:
+- grp.series.false-every-subgroup-subnormal.witness
+- grp.cosets.pair-residues-quaternions-and-s3
+requires:
+- atom: grp.permutations.cycle
+  capability: compute
+  reason: Apply each transposition, starting at the right.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: Take the subgroup defined by fixing 0.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Test membership after conjugation by an element of the larger group.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Use the left coset test with the inverse of the first representative.
+refutes: grp.factors.arbitrary
+steps:
+- id: strict
+  output: h is nonidentity and fixes 0, g does not fix 0.
+- id: outside
+  output: The conjugate sends 0 to 2.
+  after:
+  - strict
+- id: products
+  output: Equal left inputs give unequal outputs with right input gH.
+  after:
+  - outside
+lean:
+  path: lean/Arche/Lessons/Factors.lean
+  declaration: Arche.Factors.obstruction
+  scope: The strict subgroup chain, conjugate at 0, failure of normality and two coset comparisons
+    in S₃.

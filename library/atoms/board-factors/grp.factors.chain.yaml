@@ -1,0 +1,38 @@
+id: grp.factors.chain
+kind: problem
+cluster: board-factors
+status: draft
+body: In S₃ on {0,1,2}, take H fixing 0, h = (1 2), g = (0 1). Test the arbitrary-chain proposal
+  for S₃ > H > 1. Check strictness and normality, then test multiplication by changing only the
+  first representative.
+source:
+  path: library/study/factors.html
+  first: 140
+  last: 157
+references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: compute
+  reason: Apply each transposition, starting at the right.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: Take the permutations fixing 0 as a subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Test membership after conjugation by an element of the larger group.
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: Read left cosets without assuming a quotient group.
+task:
+  tools: Evaluate permutations right to left and multiply representatives.
+  hints:
+  - prompt: Follow 0 through g⁻¹hg.
+    requires:
+    - atom: grp.permutations.cycle
+      capability: compute
+      reason: Apply each transposition, starting at the right.
+  - prompt: Compare eH with hH and then multiply by gH on the right.
+    requires:
+    - atom: grp.cosets.coset-equality
+      capability: apply
+      reason: Use the left coset test with the inverse of the first representative.

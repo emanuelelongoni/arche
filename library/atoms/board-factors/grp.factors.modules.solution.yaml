@@ -1,0 +1,39 @@
+id: grp.factors.modules.solution
+kind: solution
+cluster: board-factors
+status: draft
+body: Normal subgroups and ℤ-submodules coincide by closure under integer multiples. The four simple
+  additive factors therefore give simple ℤ-modules. The same two crossed maps are already ℤ-linear
+  because integer multiples use only group operations.
+source:
+  path: library/study/factors.html
+  first: 202
+  last: 215
+references: []
+requires:
+- atom: grp.factors.simple
+  capability: apply
+  reason: Apply the equivalence to each factor separately.
+- atom: grp.factors.linear
+  capability: apply
+  reason: Keep both isomorphisms pointwise.
+- atom: grp.factors.cross
+  capability: apply
+  reason: Use the four simple groups and their two specific matches.
+solves: grp.factors.modules
+steps:
+- id: scalarTest
+  output: The two simplicity tests agree.
+- id: keepMap
+  output: Both matches respect integer scalars.
+  after:
+  - scalarTest
+- id: transfer
+  output: Apply these results to the four factors and two isomorphisms.
+  after:
+  - keepMap
+lean:
+  path: lean/Arche/Lessons/Factors.lean
+  declaration: Arche.Factors.transfer
+  scope: Four simple ℤ-modules and the two crossed linear isomorphisms. The general answers use
+    scalarTest and keepMap.

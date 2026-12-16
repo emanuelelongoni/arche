@@ -1,0 +1,46 @@
+id: grp.factors.maps.proof
+kind: proof
+cluster: board-factors
+status: draft
+body: The two nonzero unit moves lie on different axes. The row projection kills exactly R and reaches
+  r at (r,0). On R the column map kills only zero and reaches c at (0,c). For the second chain project
+  first onto the column with kernel C, then onto the row on C. The same chosen lifts work. All maps
+  preserve addition. Pass to the quotients.
+source:
+  path: library/study/factors.html
+  first: 74
+  last: 89
+references:
+- grp.series.composition-factors-of-products.proof-product-of-two-series
+requires:
+- atom: grp.factors.moves
+  capability: read
+  reason: Keep the two coordinates and the names of the two axes fixed.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add the two entries independently and read the projections.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Recognise the axes as subgroups by the two kernel equations.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Use part 3 for all subgroups of an abelian group.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify each quotient by the kernel with the image of the projection.
+proves: grp.factors.maps
+steps:
+- id: strict
+  output: The inclusions are strict and R differs from C.
+- id: readRow
+  output: Read r on G/R and c on R/0.
+  after:
+  - strict
+- id: readCol
+  output: Read c on G/C and r on C/0.
+  after:
+  - readRow
+lean:
+  path: lean/Arche/Lessons/Factors.lean
+  declaration: Arche.Factors.maps
+  scope: Strictness, distinctness and the four additive equivalences on all representatives.

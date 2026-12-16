@@ -1,0 +1,48 @@
+id: grp.factors.repeat.solution
+kind: solution
+cluster: board-factors
+status: draft
+body: G/R and R/0 survive literally around R/R. Every x in R represents 0 modulo R, giving a trivial
+  abelian factor. The longer series still has abelian factors and witnesses solvability. Its new
+  factor is not simple.
+source:
+  path: library/study/factors.html
+  first: 123
+  last: 133
+references: []
+requires:
+- atom: grp.series.refinement
+  capability: apply
+  reason: Track the old terms in order, allowing an extra copy.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Use the left coset test with the inverse of the first representative.
+- atom: grp.factors.maps
+  capability: apply
+  reason: Read the unchanged outside factors as abelian groups.
+- atom: grp.homs.simple-group
+  capability: state
+  reason: Exclude the trivial group and test normal subgroups.
+- atom: grp.series.composition-series
+  capability: apply
+  reason: Test each successive factor for simplicity.
+- atom: grp.solvable.solvable-group
+  capability: apply
+  reason: Use the existence of an abelian series in clause (b).
+solves: grp.factors.repeat
+steps:
+- id: insert
+  output: Keep the original three terms in order.
+- id: trivial
+  output: Each class in R/R equals the zero class.
+  after:
+  - insert
+- id: compare
+  output: Keep solvability and lose simplicity at the repeat.
+  after:
+  - trivial
+lean:
+  path: lean/Arche/Lessons/Factors.lean
+  declaration: Arche.Factors.repeatRow
+  scope: The specific insertion, all classes, nonsimplicity and commutativity of the middle factor,
+    unchanged outside commutativity and solvability.

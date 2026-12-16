@@ -65,7 +65,9 @@ live prerequisite. The opening claim uses `cat.yoneda.*` and
   Compared the work at `b1b33e33` and incorporated its revised integration
   at `a425eeb3`. Neither linearity nor the finite-dimensional inverse
   argument is needed. The encoder and decoder squares here are each
-  checked directly.
+  checked directly. The [representation convention](../atoms/cat-yoneda/cat.yoneda.representation.yaml)
+  supplies both natural transformations and both inverse equations.
+  In particular the necessity argument receives a natural decoder.
 * [Singleton as terminal](../atoms/cat-products/cat.products.singleton.yaml)
   concerns maps **into** the singleton. Here they go **out**.
   [Evaluation at one](../atoms/homomorphisms/grp.homs.evaluate-at-one.yaml)
@@ -156,7 +158,13 @@ Final prerequisite edits before that commit left the Lean inputs and
 generated declaration list unchanged. Both graph and anchor checks
 passed. The catalogue reports 38 draft atoms with explicit prerequisites,
 ten proofs with exact targets and three reasoned links. All three source
-records matched the supplied copy. Three focused Python tests and eleven
-offline browser tests passed, including all five direct entries with and
-without scripts and keyboard access to evidence. The full Python suite is
-left to integration.
+records matched the supplied copy.
+
+Review of `13df7848` found that the definition left naturality of the
+decoder implicit and two script-disabled tests used the browser default.
+The repair gives both maps explicitly and checks the actual scripting
+mode on each page. All four focused Python tests and eleven offline
+browser tests passed after repair, including all five direct entries
+with and without scripts and keyboard access to evidence. All ten import
+fingerprints remain current. The earlier Lean checks apply to unchanged
+inputs. The full Python suite is left to integration.

@@ -3,7 +3,10 @@ kind: definition
 cluster: cat-yoneda
 status: draft
 body: A representation of a covariant F ∶ C → Set on a locally small category is a pair consisting
-  of S in C and a natural isomorphism F ⇒ H_S. Call S the representing object.
+  of an object S in C and a natural isomorphism from F to H_S. Here we give the
+  isomorphism by two natural transformations p ∶ F ⇒ H_S and q ∶ H_S ⇒ F.
+  At every X require q_X ∘ p_X = id on F(X) and p_X ∘ q_X = id on H_S(X).
+  Call S the representing object.
 source:
   path: library/sources/S.p373-376.q01.json
   part: representation
@@ -15,4 +18,10 @@ requires:
   reason: Specify the fixed source S.
 - atom: cat.bidual.iso
   capability: read
-  reason: Require natural components with inverses.
+  reason: Read p as natural with an invertible component at every X.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: Require the square for q as part of the given data as well as the square for p.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read both inverse equations at each X.

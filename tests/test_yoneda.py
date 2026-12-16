@@ -54,3 +54,11 @@ def test_find_the_two_chases_and_the_practice_without_closing_a_passage():
             assert entry["test"] == "tests/yoneda.lean"
             assert entry["status"] == "scope-limited"
         assert data["release"]["completed"] == 0
+
+
+def test_representation_supplies_a_natural_decoder_for_the_identity_chase():
+    key = "cat.yoneda.representation"
+    definition = read("source.py", key)["atoms"][key]["body"]
+    assert "natural transformations" in definition
+    for direction in ("p ∶ F ⇒ H_S", "q ∶ H_S ⇒ F", "q_X ∘ p_X = id", "p_X ∘ q_X = id"):
+        assert direction in definition

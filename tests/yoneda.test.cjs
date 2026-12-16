@@ -3,7 +3,7 @@ const { test } = require('node:test')
 const { pathToFileURL } = require('node:url')
 const { chromium } = require('playwright')
 
-async function open(t, fragment, javaScriptEnabled = true) {
+async function open(t, fragment, javaScriptEnabled) {
   const browser = await chromium.launch()
   t.after(() => browser.close())
   const page = await browser.newPage({ javaScriptEnabled, viewport: { width: 320, height: 720 } })
@@ -11,6 +11,7 @@ async function open(t, fragment, javaScriptEnabled = true) {
   page.setDefaultTimeout(2500)
   await page.context().setOffline(true)
   await page.goto(pathToFileURL('library/study/yoneda.html').href + fragment)
+  assert.equal(await page.evaluate(() => matchMedia('(scripting: enabled)').matches), javaScriptEnabled)
   return page
 }
 
@@ -44,7 +45,7 @@ for (const scripts of [true, false]) {
 
 for (const scripts of [true, false]) {
   test('enter at the arbitrary functor and compare the two inverse calculations, scripts ' + scripts, async t => {
-    const page = await open(t, '#one')
+    const page = await open(t, '#one', scripts)
     const note = page.getByRole('textbox', { name: /my one input/i })
     await note.fill('Does the answer have to be an arrow?')
     assert.match(await read(page), /locally small/)
@@ -65,7 +66,7 @@ for (const scripts of [true, false]) {
 
 for (const scripts of [true, false]) {
   test('start with representation and test necessity as well as sufficiency, scripts ' + scripts, async t => {
-    const page = await open(t, '#represent')
+    const page = await open(t, '#represent', scripts)
     const note = page.getByRole('textbox', { name: /my representing/i })
     await note.fill('What about the empty set?')
     assert.match(await read(page), /all sets S/)
@@ -104,7 +105,7 @@ for (const scripts of [true, false]) {
 }
 
 test('skip the introduction, visit the lamp and inspect the actual Lean proof by keyboard', async t => {
-  const page = await open(t, '#one')
+  const page = await open(t, '#one', true)
   await page.getByRole('radio', { name: /know functors/i }).press('Space')
   assert.doesNotMatch(await read(page), /The inputs travel/)
   assert.match(await read(page), /postcomposition/)

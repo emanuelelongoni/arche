@@ -31,5 +31,8 @@ requires:
   reason: Identify negation at B = ∅.
 - atom: cat.quotients.sets
   capability: read
-  reason: Interpret membership in D. We explicitly allow a classical split at each membership
-    test.
+  reason: Interpret membership in D.
+- atom: cat.polarity.classical
+  capability: read
+  reason: Read D ∖ A as the set of members of D outside A, with classical cases for membership
+    in A.

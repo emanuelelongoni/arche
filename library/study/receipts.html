@@ -28,10 +28,11 @@ caption { padding-bottom: .6rem }
 <label><input name="prior" type="radio" value="known"> I know upsets</label>
 </fieldset>
 <div class="guided">
-<p>Assume just membership in a set. Write X ⊆ Y if every desk in X is in Y. Bigger records give more opportunities to issue a receipt. For both X and Y, try their intersection X ∩ Y. For either, try their union X ∪ Y. Write ∅ for no desks and T for both desks.</p>
+<p>Start with membership in a set. Write X ⊆ Y if every desk in X is in Y. Bigger records give more opportunities to issue a receipt. For both X and Y, try their intersection X ∩ Y. For either, try their union X ∪ Y. Write ∅ for no desks and T for both desks.</p>
 <p>The persistence rule has a name. An <em>upset</em> in an ordered set contains every stage above each stage it contains. Here that means keeping desk 1 whenever you include desk 0.</p>
 </div>
 <p class="short">Use the chain 0 &lt; 1, upsets ordered by inclusion, ∅ for no desks and T for the whole chain. Read ∩ as both, ∪ as either.</p>
+<p>When listing subsets we reason classically. For each desk we can consider the cases that it belongs to a given subset or that it does not. Which receipts we can actually issue is a separate question.</p>
 <p>Imagine that a clerk needs A and an extra receipt X to guarantee B. We want the most generous possible X. Every desk covered by both X and A must be covered by B.</p>
 <p class="rule">X ∩ A ⊆ B</p>
 <p>Call the greatest permitted X the <em>implication</em> A ⇒ B. It must pass the test and contain every record that passes. For B = ∅ this asks for the greatest record disjoint from A. Call it ¬A, the negative receipt.</p>

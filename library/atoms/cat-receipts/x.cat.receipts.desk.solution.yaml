@@ -38,6 +38,9 @@ requires:
 - atom: cat.receipts.desk.witness
   capability: apply
   reason: Exclude all other disjoint proposals by maximal coverage.
+- atom: cat.polarity.classical
+  capability: apply
+  reason: Decide whether each desk occurs in an arbitrary record when justifying the full list.
 solves: x.cat.receipts.desk
 steps:
 - id: records

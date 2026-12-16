@@ -19,6 +19,9 @@ requires:
 - atom: cat.receipts.both
   capability: apply
   reason: Compare members to prove strictness and the two bound equivalences.
+- atom: cat.polarity.classical
+  capability: apply
+  reason: Split on whether 0 belongs to an arbitrary record, then on membership of 1 if 0 is absent.
 proves: cat.receipts.lattice
 steps:
 - id: list

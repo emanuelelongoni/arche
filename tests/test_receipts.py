@@ -73,6 +73,16 @@ def test_prerequisites_are_available_at_the_consumer():
     for item in ("set", "set.proof"):
         assert "cat.receipts.sub" in needs(item)
         assert "cat.cues.equivalent" in needs(item)
+    classical = "cat.polarity.classical"
+    for item in ("set", "lattice"):
+        assert needs(item)[classical] == "read"
+        assert needs(item + ".proof")[classical] == "apply"
+    for item in ("x.desk", "x.desk.solution"):
+        assert needs(item)[classical] == "apply"
+    listing, greatest = atom("x.desk")["task"]["hints"]
+    assert classical in listing["requires"] and classical not in greatest["requires"]
+    for item in ("x.fork", "x.fork.solution", "fork.witness", "probes.proof", "negative"):
+        assert classical not in needs(item)
     assert needs("order.proof")["cat.receipts.probes"] == "apply"
     assert needs("excluded.proof")["cat.receipts.order"] == "apply"
 

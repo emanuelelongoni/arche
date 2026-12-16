@@ -32,7 +32,11 @@ requires:
   reason: Substitute ∅ and recognise the greatest disjoint subset.
 - atom: cat.quotients.sets
   capability: apply
-  reason: Test membership of a fixed x in A. The additional classical case split is assumed here.
+  reason: Track a fixed member x of X through both subset tests.
+- atom: cat.polarity.classical
+  capability: apply
+  reason: Split on x ∈ A to obtain the inclusion in (D ∖ A) ∪ B and again to prove that A and
+    D ∖ A cover D.
 proves: cat.receipts.set
 steps:
 - id: image

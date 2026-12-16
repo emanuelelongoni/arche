@@ -49,8 +49,11 @@ for (const scripts of [true, false]) {
 
 test('use the direct entrance and recover the subobjects by two probes', async t => {
   const page = await enter(t, '', true)
+  assert.match(await read(page), /Start with membership/)
+  assert.match(await read(page), /reason classically/)
   await page.getByRole('radio', { name: /know upsets/i }).press('Space')
-  assert.doesNotMatch(await read(page), /Assume just membership/)
+  assert.doesNotMatch(await read(page), /Start with membership/)
+  assert.match(await read(page), /reason classically/)
   assert.match(await read(page), /upsets ordered by inclusion/)
   await link(page, /arrow category/i)
   await reveal(page, /^Read the subobject/)

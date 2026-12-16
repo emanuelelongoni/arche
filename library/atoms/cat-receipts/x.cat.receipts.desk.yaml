@@ -28,15 +28,21 @@ requires:
 - atom: cat.receipts.complement
   capability: apply
   reason: Test alternative proposals against both demands.
+- atom: cat.polarity.classical
+  capability: apply
+  reason: Use classical membership cases to make the list of possible records exhaustive.
 task:
   hints:
   - ask: Try ∅, the two singletons and T. What puts 0 in an intersection or a union?
     requires:
     - cat.receipts.stages
     - cat.receipts.both
+    - cat.polarity.classical
     reasons:
       cat.receipts.stages: Check 0 forces 1 for each proposed set.
       cat.receipts.both: Distinguish both from either.
+      cat.polarity.classical: Consider membership at each desk to check that the four subsets
+        exhaust the possibilities.
   - ask: Try T and B. If T fails, what if both X and A extend strictly beyond B?
     requires:
     - cat.receipts.stages

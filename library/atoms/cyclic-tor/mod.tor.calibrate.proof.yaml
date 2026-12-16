@@ -1,0 +1,42 @@
+id: mod.tor.calibrate.proof
+kind: proof
+cluster: cyclic-tor
+status: draft
+body: Read a tensor as a dial position. The rule (a,x) ↦ ax is bilinear over ℤ, hence gives a linear
+  reading. The return x ↦ 1 ⊗ x is linear and reads back as x. Returning the reading of a ⊗ x gives
+  1 ⊗ (ax) = a ⊗ x by balancing. This suffices since the symbols generate.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: calibrate.proof
+references:
+- arche.tor.maps
+requires:
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples for both scalar actions.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Identify the linear maps in both directions between tensors and residues.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Use addition and integer multiplication on residue classes.
+- atom: mod.tor.tensor
+  capability: apply
+  reason: Slide integers across the tensor sign and check maps on the generating symbols.
+proves: mod.tor.calibrate
+steps:
+- id: read
+  output: Use the bilinear action.
+- id: return
+  output: Insert 1 on the left.
+  after:
+  - read
+- id: balance
+  output: Move a back on each symbol for the other composite.
+  after:
+  - return
+lean:
+  path: lean/Arche/Lessons/CyclicTor.lean
+  declaration: Arche.CyclicTor.calibrate
+  scope: Tensor unit over ℤ at every positive cyclic order. Both explicit formulas and both inverse
+    equations.

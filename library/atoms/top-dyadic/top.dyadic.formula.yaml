@@ -1,0 +1,36 @@
+id: top.dyadic.formula
+kind: statement
+cluster: top-dyadic
+status: draft
+body: For X = ℝ and U(r) = {x | x < r}, the reading is 0 for x ≤ 0, x for 0 < x < 1 and 1 for x
+  ≥ 1. It is continuous, separates the fixed closed rays and has no attaining admission at x = 0.
+source:
+  path: library/study/dyadic.html
+  first: 180
+  last: 196
+references: []
+requires:
+- atom: top.family.line
+  capability: read
+  reason: Read the real line with its usual interval topology.
+- atom: top.dyadic.rooms
+  capability: read
+  reason: Use the fixed real rays ending at −1 and beginning at 1.
+- atom: top.dyadic.line
+  capability: read
+  reason: Use the strict test x < r at every mark, including zero.
+- atom: top.dyadic.reading
+  capability: read
+  reason: Use the infimum of all admissions together with the fallback 1.
+- atom: top.dyadic.marks
+  capability: read
+  reason: Read a mark by its row and numerator, allowing more than one representation.
+- atom: top.family.compact
+  capability: read
+  reason: Read cl(V) as the smallest closed superset of V.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness in X by open complement.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read continuity and inverse images of open sets.

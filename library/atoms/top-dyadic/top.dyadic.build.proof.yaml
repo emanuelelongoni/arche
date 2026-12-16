@@ -1,0 +1,69 @@
+id: top.dyadic.build.proof
+kind: proof
+cluster: top-dyadic
+status: draft
+body: Leave space at every step. Separate a closed F inside O from X ∖ O by opens V,W. Then V lies
+  in the closed container X ∖ W ⊆ O. Apply this at A inside X ∖ B and repeat around each left closure
+  inside its right neighbour. Copying both entries to a common row decides equality and strict order.
+source:
+  path: library/study/dyadic.html
+  first: 79
+  last: 108
+references: []
+requires:
+- atom: top.sep.regions
+  capability: read
+  reason: Separate whole closed regions by disjoint opens, without an extra singleton axiom.
+- atom: top.sep.closed-set
+  capability: apply
+  reason: Use the open complement of a closed set in X.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the opens in the ambient space.
+- atom: top.family.compact
+  capability: apply
+  reason: Use containment in the closure and minimality inside any closed container.
+- atom: top.dyadic.marks
+  capability: read
+  reason: Read a mark by its row and numerator, allowing more than one representation.
+- atom: top.net.arithmetic
+  capability: apply
+  reason: Compare fractions by positive denominators and use induction on the natural indices.
+- atom: top.tube.choice
+  capability: apply
+  reason: Fix one admissible open for every eligible pair before recursing.
+- atom: top.sep.normal.proof
+  capability: apply
+  reason: At start and insert apply the direction from protection to shrinking, first at A and then
+    at a closure.
+proves: top.dyadic.build
+relations:
+- relation: same-idea-as
+  target: top.baire.build.proof
+  reason: Both fix permitted choices before recursion. Here each gap has two neighbours, with no
+    ball radius or completeness assumption on X.
+steps:
+- id: start
+  output: Keep U(1) = X ∖ B, shrink around A for U(0), then put X at subsequent integers.
+- id: insert
+  output: Keep even numerators. Fit each odd open around the preceding closure with its closure
+    inside the next open.
+  after:
+  - start
+- id: ready
+  output: Every new adjacent pair meets the rule, so induction gives all rows.
+  after:
+  - insert
+- id: copy
+  output: Double numerator and denominator to the later row. Equal marks have equal numerators there.
+  after:
+  - ready
+- id: chain
+  output: For unequal marks in increasing order chain adjacent inclusions via V ⊆ cl(V).
+  after:
+  - copy
+lean:
+  path: lean/Arche/Lessons/Dyadic.lean
+  declaration: Arche.Dial.build
+  scope: All nonnegative dyadics, including copies and marks beyond 1. The proof uses M067 recover
+    with its closed container.

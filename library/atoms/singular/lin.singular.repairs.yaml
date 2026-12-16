@@ -1,0 +1,21 @@
+id: lin.singular.repairs
+kind: statement
+cluster: singular
+status: draft
+body: For every integer n the output is n times (3,−4) on the grid, or 5n times the real unit arrow
+  u = (3,−4)/5. Both readings are integers.
+source:
+  path: library/sources/L.p429-432.grid.json
+  part: repairs
+references:
+- arche.singular.repair
+requires:
+- atom: lin.singular.module
+  capability: read
+  reason: Use integer entries, integer readings and the unit grid test.
+- atom: lin.singular.dial
+  capability: read
+  reason: Move both linked controls together for integer n.
+- atom: lin.singular.dots
+  capability: read
+  reason: Read real pairs and triples, dot products and unit vectors.

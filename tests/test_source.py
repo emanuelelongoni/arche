@@ -20,6 +20,32 @@ def trace(key, *args, status=0):
     return json.loads(result.stdout)
 
 
+@pytest.mark.parametrize("claim, examples", [
+    ("fld.fixing.shortcut", {
+        "cat.polarity.lost": ("cat.polarity.rectangle", "Arche.Polarity.counterexample"),
+        "fld.fixing.shortcut.witness": ("grp.order.galois-connection", "Arche.Fixing.wrongReturn"),
+    }),
+    ("fld.cube.short", {
+        "fld.cube.short.witness": ("fld.cube.recover", "Arche.CubeRoutes.missing"),
+    }),
+    ("fld.cube.commute", {
+        "fld.cube.commute.witness": ("fld.cube.series", "Arche.CubeRoutes.nonabelian"),
+    }),
+])
+def test_follow_a_proposal_to_each_witness_and_back_across_editions(claim, examples):
+    proposal = trace(claim)["atoms"][claim]
+    assert proposal["kind"] == "refuted-claim"
+    assert proposal["refuted_by"] == sorted(examples)
+    for key in proposal["refuted_by"]:
+        witness = trace(key)["atoms"][key]
+        assert witness["refutes"] == claim
+        premise, declaration = examples[key]
+        required = {edge["atom"] for edge in witness["requires"]}
+        assert premise in required and claim not in required
+        assert witness["lean"]["declaration"] == declaration
+        assert witness["status"] == "draft"
+
+
 def test_trace_disputed_prompt_through_split_to_all_appearances():
     report = trace(UNIT)
     assert report["edition"]["code"] == "F"

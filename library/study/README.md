@@ -73,6 +73,13 @@ to one square and match the resulting quotients. Try a
 work offline. Keep the tab open to retain your attempt.
 The [proof guide](../evidence/factors.md) contains answers.
 
+[Can two switches give you a dial?](dyadic.html) starts with
+[two closed regions](dyadic.html#dial). Try the
+[real line](dyadic.html#line) or [a reversal](dyadic.html#reverse)
+directly. Keep the tab open for notes. Each question and its hints
+work offline without scripts. The [proof guide](../evidence/dyadic.md)
+includes answers.
+
 [How much can you see through a window?](windows.html) asks which
 pieces stay open. Try the [window test](windows.html#window),
 a [switchboard](windows.html#switch) or the [path question](windows.html#paths).
@@ -113,6 +120,12 @@ on its own or check [the clockmaker’s report](quarter-turn.html#report).
 The page works offline with or without scripts. Close the coordinates tab
 to resume your own notes. The [proof guide](../evidence/quarter-turn.md)
 contains answers.
+
+[Which taps leave no echo?](cyclic-tor.html#echo) asks which inputs
+a counter can miss. [Swap the dial](cyclic-tor.html#swap) to predict
+two new readings. Both questions and their hints work offline without
+scripts. Close the counters or evidence tab to resume your notes before
+reloading. The [proof guide](../evidence/cyclic-tor.md) includes answers.
 
 [Where can you walk?](presentation.html#walk) asks for a colouring
 of the integer grid. Try [a faster gear](presentation.html#gear) to
@@ -351,7 +364,7 @@ tab to resume the same notes before reload. The
 [proof guide](../evidence/straightedge.md) contains answers.
 
 [Can you send a root round a corner?](cube-routes.html) starts with
-the real cube root of two. Enter at [the missing number](cube-routes.html#missing),
+the real cube root of two. Enter at [one root or all](cube-routes.html#missing),
 [the permutation test](cube-routes.html#moves), [a subgroup series](cube-routes.html#series)
 or [a swap](cube-routes.html#exchange). These work offline with or without scripts.
 Close each detour or evidence tab to resume the same notes.
@@ -650,6 +663,16 @@ open to retain your writing through a detour to sets. It works offline
 with or without scripts. The [proof guide](../evidence/baire.md)
 contains solutions and the exact source location.
 
+## Can one meter carry the signal? · M036
+
+Try [the cable](singular.html#meter). Follow the first hint to
+the rail problem, then close that tab to recover the same notes.
+Start at [the two drawings](singular.html#bases) to compare ordered
+singular value decompositions, or at [the integer dial](singular.html#grid)
+to test what survives on a grid. Each question includes its own inputs.
+Keep the tab open. Reloading clears unsaved work. The
+[proof guide](../evidence/singular.md) contains answers.
+
 ## Keep an attempt open while checking a proof
 
 Keep the lesson tab open. An evidence link can download a file or open
@@ -671,6 +694,19 @@ to `lessons()` and any separate scripted question URLs to `variants`.
 Set `ARCHE_M099_ARCHIVE=1` to include the historical comparison when
 its pinned Git revision is present. With the pinned Lean cache available,
 `ARCHE_REBUILD=1` also builds and visits each dated proof snapshot.
+
+To check one static reading, pass its exact filename without `.html`.
+For example, from the repository root run
+
+```sh
+ARCHE_EVIDENCE_READING=cube-routes NODE_PATH="$PWD/build/study/node_modules" node --test tests/evidence-notes.test.cjs
+```
+
+This checks its scripted and native entries, including any question variants.
+Unknown names and readings without notes fail. Check the named subtests and
+visit totals. Filtering by a child name with `--test-name-pattern` can skip
+the parent and report success without following any links. Leave
+`ARCHE_EVIDENCE_READING` unset for all readings and generated pages.
 
 ## Reproduce the checks
 

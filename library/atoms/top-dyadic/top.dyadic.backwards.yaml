@@ -1,0 +1,24 @@
+id: top.dyadic.backwards
+kind: object
+cluster: top-dyadic
+status: draft
+body: On ℝ let V(r) consist of all x < 2 − r for each nonnegative dyadic mark r.
+source:
+  path: library/study/dyadic.html
+  first: 227
+  last: 229
+references: []
+requires:
+- atom: top.family.line
+  capability: read
+  reason: Read the real line with its usual interval topology.
+- atom: top.dyadic.marks
+  capability: read
+  reason: Read a mark by its row and numerator, allowing more than one representation.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Read natural indices starting at zero and real fractions with positive denominator.
+lean:
+  path: lean/Arche/Lessons/Dyadic.lean
+  declaration: Arche.Dial.backwards
+  scope: A left ray with endpoint 2 minus the mark.

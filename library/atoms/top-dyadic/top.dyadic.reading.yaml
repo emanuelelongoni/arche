@@ -1,0 +1,23 @@
+id: top.dyadic.reading
+kind: definition
+cluster: top-dyadic
+status: draft
+body: For any sets U indexed by rows n and positions k, let S(x) consist of 1 and all marks k/2ⁿ
+  with x in the corresponding set. The reading f(x) is inf S(x). Write U(r) when copies of mark
+  r agree.
+source:
+  path: library/study/dyadic.html
+  first: 114
+  last: 117
+references: []
+requires:
+- atom: top.dyadic.marks
+  capability: read
+  reason: Read a mark by its row and numerator, allowing more than one representation.
+- atom: grp.order.supremum
+  capability: read
+  reason: Read the infimum as the greatest lower bound in the specified real order.
+lean:
+  path: lean/Arche/Lessons/Dyadic.lean
+  declaration: Arche.Dial.reading
+  scope: The defining set entries includes every admitting index. No first index is required.

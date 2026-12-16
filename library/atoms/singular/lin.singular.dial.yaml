@@ -1,0 +1,21 @@
+id: lin.singular.dial
+kind: object
+cluster: singular
+status: draft
+body: At every integer n set the controls to X = (−n,n,0) and read the real panel A of rows (9,12,0)
+  and (−12,−16,0). Use the usual embedding of integers into reals.
+source:
+  path: library/sources/L.p429-432.grid.json
+  part: dial
+references:
+- arche.singular.dial
+requires:
+- atom: lin.singular.module
+  capability: read
+  reason: Use integer entries, integer readings and the unit grid test.
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: read
+  reason: Read real pairs and triples, dot products and unit vectors.

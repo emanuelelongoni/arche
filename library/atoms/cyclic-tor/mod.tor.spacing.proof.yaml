@@ -1,0 +1,65 @@
+id: mod.tor.spacing.proof
+kind: proof
+cluster: cyclic-tor
+status: draft
+body: Find the distance between solutions. Put d = gcd(m,n), m = dm′, n = ds. The class [x] is killed
+  if and only if n divides mx, equivalently s divides m′x by cancellation of d. Coprimality of s and
+  m′ gives exactly s dividing x. Send [k] modulo d to [sk] modulo n. This additive rule descends because
+  sd = n, and every solution is hit by the distance test. If n divides sk, cancellation of the positive
+  s gives d dividing k. The kernel test gives injectivity. This additive isomorphism respects integer
+  multiples.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: spacing.proof
+references:
+- arche.tor.swap.answer
+requires:
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples for both scalar actions.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Take kernels and images of linear maps of ℤ-modules.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Lift a residue to an integer and use the divisibility test for zero.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Use the zero test for an additive map on differences.
+- atom: grp.factors.linear
+  capability: apply
+  reason: Regard an additive isomorphism of residue groups as integer linear.
+relations:
+- relation: illuminates
+  target: grp.abelian.size-of-killed-subgroup.proof-count-in-each-factor
+  reason: The one-factor count uses the same cancellation. Here the actual cyclic labelling is needed
+    for the inclusion.
+annotations:
+  quoted:
+  - Use ordinary integer divisibility, coprimality after dividing by a positive gcd, and Euclid’s
+    lemma.
+proves: mod.tor.spacing
+steps:
+- id: cancel
+  output: Cancel d from the two sides of divisibility.
+- id: coprime
+  output: Remove m′ by Euclid’s lemma.
+  after:
+  - cancel
+- id: wrap
+  output: Adding d to k adds n to sk.
+  after:
+  - coprime
+- id: reach
+  output: Every solution lifts to a multiple of s.
+  after:
+  - wrap
+- id: inject
+  output: Cancel s at zero to test injectivity.
+  after:
+  - reach
+lean:
+  path: lean/Arche/Lessons/CyclicTor.lean
+  declaration: Arche.CyclicTor.spacing
+  scope: Both directions for all integer representatives, and an explicit isomorphism on every class
+    of the gcd modulus.

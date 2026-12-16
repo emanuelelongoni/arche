@@ -36,6 +36,7 @@ import Arche.Lessons.Cosets.Poincare
 import Arche.Lessons.Cosets.QuotientByCentre
 import Arche.Lessons.Cosets.QuotientGroup
 import Arche.Lessons.Cosets.SubgroupProducts
+import Arche.Lessons.CyclicTor
 import Arche.Lessons.Actions.OrbitStabiliser
 import Arche.Lessons.Actions.Pointed
 import Arche.Lessons.Actions.SwapClasses
@@ -75,6 +76,7 @@ import Arche.Lessons.Linear.Coordinates
 import Arche.Lessons.Linear.QuarterTurn
 import Arche.Lessons.Linear.Pivots
 import Arche.Lessons.Linear.Rail
+import Arche.Lessons.Linear.Singular
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Permutations.AlternatingSimple
 import Arche.Lessons.Permutations.FinitaryAlternating
@@ -124,6 +126,7 @@ import Arche.Lessons.CountableBase
 import Arche.Lessons.Baire
 import Arche.Lessons.FilterNet
 import Arche.Lessons.Separation
+import Arche.Lessons.Dyadic
 import Arche.Lessons.Sierpinski
 import Arche.Lessons.SineCurve
 import Arche.Lessons.Windows

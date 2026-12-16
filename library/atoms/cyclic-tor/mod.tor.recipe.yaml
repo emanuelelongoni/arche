@@ -1,0 +1,32 @@
+id: mod.tor.recipe
+kind: definition
+cluster: cyclic-tor
+status: draft
+body: Use Tor₁ over ℤ in the following convention. Resolve the first module M freely, remove M from
+  the row, tensor the free complex with the fixed second module N and take degree-one homology. We
+  take this prescription as given.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: recipe
+references:
+- A.p531-534.cyclic-tor
+- A.p575-578.recall
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Interpret the right and left scalar actions by integer multiples.
+- atom: mod.balance.linear
+  capability: read
+  reason: Read linear arrows between ℤ-modules, including their input and output groups.
+- atom: mod.tor.resolution
+  capability: read
+  reason: Read F₀ as the free term next to the resolved module.
+- atom: mod.balance.complex
+  capability: read
+  reason: Use homological degrees, with arrows towards lower degrees.
+- atom: mod.tor.tensor
+  capability: read
+  reason: Read the tensor sign over ℤ with the second module held fixed.
+- atom: mod.balance.homology
+  capability: read
+  reason: Read cycles modulo boundaries in degree one.

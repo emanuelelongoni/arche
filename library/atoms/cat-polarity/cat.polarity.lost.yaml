@@ -2,10 +2,11 @@ id: cat.polarity.lost
 kind: witness
 cluster: cat-polarity
 status: draft
-body: For the opening relation the rectangle rule holds for every bunch and receipt. Red alone gives
-  East. East returns Master and Red, so Master witnesses strict enlargement. They give East again,
-  returning the same pair. Thus even when the comparison holds, the key round trip can fail to be
-  the identity.
+body: Does the comparison B ⊆ F(A) iff A ⊆ G(B) for all A and B make both round trips identities?
+  Let F list the doors every key in a bunch opens and G return all keys opening every listed door.
+  Both inclusions say that each key in A opens every door in B. Yet Red alone gives East and East
+  returns Master and Red. The extra key defeats the first identity. Red still rules out West,
+  so the next receipt says East again and returns the same pair.
 source:
   path: library/sources/S.p396-399.rectangle.json
   part: lost
@@ -18,9 +19,9 @@ requires:
 - atom: cat.polarity.rectangle
   capability: apply
   reason: The required two-variable comparison holds for this relation.
-- atom: fld.fixing.shortcut
+- atom: grp.order.galois-connection
   capability: read
-  reason: One failed identity suffices even if the other composite is the identity.
+  reason: Interpret the comparison on the two powersets with ordinary inclusion on both sides.
 - atom: cat.quotients.sets
   capability: apply
   reason: Master distinguishes the returned set from the singleton.

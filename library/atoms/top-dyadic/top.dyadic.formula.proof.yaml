@@ -1,0 +1,82 @@
+id: top.dyadic.formula.proof
+kind: proof
+cluster: top-dyadic
+status: draft
+body: The closed ray ending at r contains the earlier open and lies inside the open ending at s
+  for r < s. For x ≤ 0 a positive reading would admit a smaller mark above zero. At zero admission
+  at zero fails. For 0 < x < 1 every entry is at least x and a larger reading would again leave
+  room for an earlier admission. At x ≥ 1 the fallback gives the least entry. Apply the two ray
+  tests.
+source:
+  path: library/study/dyadic.html
+  first: 180
+  last: 196
+references: []
+requires:
+- atom: top.dyadic.line
+  capability: read
+  reason: Use the strict test x < r at every mark, including zero.
+- atom: top.family.line
+  capability: read
+  reason: Read the real line with its usual interval topology.
+- atom: top.dyadic.rooms
+  capability: read
+  reason: Use the fixed real rays ending at −1 and beginning at 1.
+- atom: top.dyadic.marks
+  capability: read
+  reason: Read a mark by its row and numerator, allowing more than one representation.
+- atom: top.dyadic.reading
+  capability: read
+  reason: Use the infimum of all admissions together with the fallback 1.
+- atom: top.family.compact
+  capability: apply
+  reason: Use containment in the closure and minimality inside any closed container.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness in X by open complement.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read continuity and inverse images of open sets.
+- atom: top.net.arithmetic
+  capability: apply
+  reason: Compare the endpoints and the values of an admitting mark.
+- atom: top.dyadic.rays
+  capability: apply
+  reason: Use openness of each left ray and closedness of the bounding rays.
+- atom: top.dyadic.infimum
+  capability: apply
+  reason: Use the greatest lower bound of a nonempty bounded-below set of reals.
+- atom: top.dyadic.bounds.proof
+  capability: apply
+  reason: Apply the bounds 0 and 1 to the reading, even at points missing U(1).
+- atom: top.dyadic.between.proof
+  capability: apply
+  reason: Fit a mark strictly between nonnegative numbers in increasing order.
+- atom: top.dyadic.continuous.proof
+  capability: apply
+  reason: Use the two ray tests on this family to deduce continuity.
+proves: top.dyadic.formula
+steps:
+- id: doors
+  output: The closed disjoint rays meet the two initial conditions. Every pair of marks nests with
+    room.
+- id: rest
+  output: Read zero for x ≤ 0. At zero no admission attains it.
+  after:
+  - doors
+- id: middle
+  output: For 0 < x < 1 read x by dyadic interpolation.
+  after:
+  - rest
+- id: end
+  output: For x ≥ 1 read one.
+  after:
+  - middle
+- id: finish
+  output: Use the ray criterion on the same family.
+  after:
+  - end
+lean:
+  path: lean/Arche/Lessons/Dyadic.lean
+  declaration: Arche.Dial.lineAnswer
+  scope: All three stretches with nonattainment, endpoints, nesting and continuity.

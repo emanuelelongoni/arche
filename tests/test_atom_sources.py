@@ -98,6 +98,64 @@ def with_source(archive):
     return archive
 
 
+@pytest.mark.parametrize("consumer, capability", [
+    ("fld.finite.splitting.witness", "read"),
+    ("x.fld.finite.all-degrees", "apply"),
+])
+def test_refuting_a_claim_never_requires_it_in_the_study_catalogue(with_source, consumer, capability):
+    # The intact map includes a real refutation and the definitions used to read it.
+    validate_atoms.check()
+    path = validate_atoms.LIB / "atoms" / "finite-fields" / f"{consumer}.yaml"
+    draft = yaml.safe_load(path.read_text())
+    draft.setdefault("requires", []).append({
+        "atom": "fld.finite.splitting", "capability": capability, "reason": "Try the proposal."
+    })
+    path.write_text(yaml.safe_dump(draft))
+    with pytest.raises(ValueError, match="refuted-claim") as error:
+        validate_atoms.check()
+    assert consumer in str(error.value) and "fld.finite.splitting" in str(error.value)
+
+
+@pytest.mark.parametrize("requirement", [
+    "fld.finite.splitting",
+    {"atom": "fld.finite.splitting", "capability": "read", "reason": "Try the proposal."},
+])
+def test_an_optional_hint_cannot_require_a_refuted_claim(with_source, requirement):
+    path = validate_atoms.LIB / "atoms/finite-fields/x.fld.finite.all-degrees.yaml"
+    draft = yaml.safe_load(path.read_text())
+    hint = {"ask": "Try a linear polynomial.", "requires": ["fld.finite.context"]}
+    draft["task"] = {"hints": [hint]}
+    path.write_text(yaml.safe_dump(draft))
+    validate_atoms.check()
+    hint["requires"].append(requirement)
+    path.write_text(yaml.safe_dump(draft))
+    with pytest.raises(ValueError, match="refuted-claim") as error:
+        validate_atoms.check()
+    assert "hint" in str(error.value) and "fld.finite.splitting" in str(error.value)
+
+
+@pytest.mark.parametrize("origin", ["library/study/one-way.html", "library/evidence/one-way.md"])
+def test_a_new_route_cannot_inherit_a_false_premise_from_a_legacy_record(archive, origin):
+    path, atom = archive
+    candidate = dict(atom, id="test.candidate", kind="refuted-claim")
+    path.with_name("test.candidate.yaml").write_text(yaml.safe_dump(candidate))
+    path.write_text(yaml.safe_dump(dict(atom, requires=[
+        {"atom": "test.candidate", "capability": "read", "reason": "Older reading order."}
+    ])))
+    inventory = {"statement": 1, "refuted-claim": 1}
+    cluster = validate_atoms.LIB / "clusters/test.json"
+    cluster.write_text(json.dumps({"inventory": inventory}))
+    validate_atoms.check()  # Existing group work remains separately owned.
+    reading = dict(atom, id="test.reading", kind="explanation", source={"path": origin}, requires=[
+        {"atom": atom["id"], "capability": "apply", "reason": "Use the group result."}
+    ])
+    path.with_name("test.reading.yaml").write_text(yaml.safe_dump(reading))
+    cluster.write_text(json.dumps({"inventory": dict(inventory, explanation=1)}))
+    with pytest.raises(ValueError, match="refuted-claim") as error:
+        validate_atoms.check()
+    assert all(key in str(error.value) for key in ("test.reading", atom["id"], "test.candidate"))
+
+
 def test_occurrence_and_legacy_mentions_can_coexist(with_source, capsys):
     validate_atoms.check()
     report = capsys.readouterr().out

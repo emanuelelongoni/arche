@@ -1,0 +1,34 @@
+id: x.lin.singular.bases
+kind: problem
+cluster: singular
+status: draft
+body: For the real panel A with rows (9,12,0) and (−12,−16,0), give two ordered SVDs A = Q D Pᵀ
+  with different orthonormal bases on both sides. Prove what is fixed, including whether the bases
+  on the two perpendicular spaces may be varied independently. Characterise all choices.
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: bases
+references:
+- arche.singular.bases
+requires:
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: read
+  reason: Read real pairs and triples, dot products and unit vectors.
+- atom: lin.singular.svd
+  capability: read
+  reason: Read the ordered nonnegative diagonal and distinguish left from right columns.
+- atom: lin.singular.frame
+  capability: read
+  reason: Read the two orthonormality requirements.
+- atom: lin.pivot.product
+  capability: read
+  reason: Read the three matrices in their stated order.
+details:
+  hints:
+  - Look at the row directions. How does an input perpendicular to those directions affect either
+    output?
+  - For unknown orthonormal bases B and C, expand CᵀAB. Try separating i and j, comparing the products
+    on the two diagonals of the first square and testing the first row of A.

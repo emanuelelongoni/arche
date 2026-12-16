@@ -1,0 +1,21 @@
+id: top.dyadic.infimum
+kind: statement
+cluster: top-dyadic
+status: draft
+body: Every nonempty subset of the reals bounded below has a greatest lower bound. It lies below
+  or at each member and above or at any lower bound.
+source:
+  path: library/study/dyadic.html
+  first: 118
+  last: 119
+references: []
+requires:
+- atom: grp.order.supremum
+  capability: read
+  reason: Read the infimum as the greatest lower bound in the specified real order.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Read natural indices starting at zero and real fractions with positive denominator.
+annotations:
+  quoted:
+  - Order completeness of ℝ, used through csInf_le and le_csInf.

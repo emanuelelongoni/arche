@@ -2,9 +2,11 @@ id: x.cat.polarity.keys
 kind: problem
 cluster: cat-polarity
 status: draft
-body: Leave just Red in the three-key building. Find the receipt and returned bunch and try that bunch
-  once more. Find all closed bunches and, starting at the doors, all closed door sets. Give a reason
-  each list is complete, including consideration of empty inputs.
+body: In the three-key building, suppose a door list fits inside a bunch’s receipt exactly when
+  that bunch fits inside the keys handed out for the list. Does this comparison for every pair
+  make both round trips restore every starting set? Leave just Red. Find the receipt and returned
+  bunch and try that bunch once more. Find all closed bunches and, starting at the doors, all
+  closed door sets. Give a reason each list is complete, including consideration of empty inputs.
 source:
   path: library/sources/S.p396-399.rectangle.json
   part: keys
@@ -17,6 +19,9 @@ requires:
 - atom: cat.quotients.sets
   capability: read
   reason: Consider every subset, including the empty set.
+- atom: cat.quotients.symbols
+  capability: read
+  reason: Read inclusion in both tests as allowing equality.
 task:
   hints:
   - ask: How many receipts can be written?

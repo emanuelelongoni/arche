@@ -32,6 +32,7 @@ main { overflow-wrap: anywhere }
 <tr><th scope="row">Blue</th><td>no</td><td>yes</td></tr>
 </tbody>
 </table>
+<p id="fld.fixing.shortcut" tabindex="-1">The porter has a proposal. Take any bunch and any list of doors. Suppose the list fits inside the bunch’s receipt exactly when the bunch fits inside the keys handed out for that list. Is that enough to make both round trips restore every starting set?</p>
 <p>Leave just Red. What comes back? Hand back that whole bunch immediately. Will it change again? A set is <em>closed</em> if doing both steps leaves it unchanged. Find all closed bunches. Now start from the doors, collecting keys first and then writing a receipt. Which door sets are closed?</p>
 <p>Give a reason your lists are complete. Include the empty set on either side as a candidate. An empty checklist disqualifies nothing.</p>
 <label for="bunch">My keys, doors and reason</label>
@@ -56,6 +57,7 @@ main { overflow-wrap: anywhere }
 </table>
 <p>The blank receipt admits every key. Among them Red rules out West and Blue rules out East. So even this receipt comes back unchanged.</p>
 <p>All four door sets are closed. For each middle entry the new receipt gives exactly that bunch back, so all four bunches are closed too. Every closed bunch has to be handed out for some receipt, namely its own. That exhausts them.</p>
+<p>Both tests in <a href="#fld.fixing.shortcut">the porter’s proposal</a> ask whether every key in the bunch opens every listed door. They agree for every pair. Yet the trip from Red already defeats the proposed guarantee, even though every door set comes back unchanged.</p>
 <p>Why did an extra key make no difference to the receipt? Try to answer without counting.</p>
 <a href="#bunch">Revisit my keys</a>
 </div></details>
@@ -146,6 +148,7 @@ main { overflow-wrap: anywhere }
 <details class="evidence"><summary>Inspect the evidence · contains answers</summary><div>
 <p>In Peter Smith’s <cite>Introducing Category Theory</cite>, third edition 3.4a, the two inequalities and triple identities precede the abstract relation. See printed pages 372–373, 376–377 and 379–380, then the arrow interpretation on 382–383. Compare the triangles on 398 and the monad on 413–415. We give only the poset arguments here. The keys and books are new.</p>
 <p>The <a href="../../lean/Arche/Lessons/Category/Polarity.lean" target="_blank" rel="noopener">Lean source</a> gives the receipt calculation in <code>lost</code>, <code>counterexample</code>, <code>chart</code> and <code>closedLists</code>. Follow <code>rectangle</code>, <code>bounds</code>, <code>reversing</code>, <code>halfway</code> and <code>closures</code> through the <a href="../../lean/Arche/Lessons/TowerReturn.lean" target="_blank" rel="noopener">order lemmas</a> at the top of the tower file. Return to <code>images</code>, <code>reflectClosed</code>, <code>covariant</code>, <code>interior</code>, <code>toAdjunction</code>, <code>triangles</code>, <code>unitNaturality</code>, <code>tripMonad</code> and <code>books</code>.</p>
+<p>Compare the <a href="../atoms/cat-polarity/cat.polarity.lost.yaml" target="_blank" rel="noopener">Red key witness</a> with the <a href="../atoms/fixing/fld.fixing.shortcut.yaml" target="_blank" rel="noopener">general order claim</a>. Use inclusion for the order on each side.</p>
 <p>For a second entrance read the <a href="../atoms/order/grp.order.galois-closure.proof-apply-the-maps-three-times.yaml" target="_blank" rel="noopener" download>group proof source (YAML)</a> through statement 4. Take its f and g to be F and G with ordinary inclusion on both sides. The <a href="../evidence/polarity.md" target="_blank" rel="noopener">group proof guide</a> gives the order argument in plain text and separates the scope of each certificate. Independent review is pending.</p>
 <p>Two optional visits for readers with field theory. Think of a tick when an automorphism fixes a number. The <a href="fixing.html#order" target="_blank" rel="noopener">finite extension diagram and checklist</a> asks what else it takes to recover every input. In the solution for the <a href="tower-return.html#question" target="_blank" rel="noopener">tower of finite fields</a>, go to “What does the fixed field remember?” to find where the order argument ends and the topology starts.</p>
 <p>Close the other tab to return here. <a href="#bunch">Back to my keys</a> · <a href="#argument">Back to my comparison</a> · <a href="#pile">Back to my readers</a></p>

@@ -66,6 +66,19 @@ def sources(library):
         yield path, record
 
 
+def mapped_witnesses(claim, records):
+    """Only on a direct claim lookup, reverse refutes across all edition maps."""
+    mapped = {key for record in records for key in record["successors"].values()}
+    witnesses = set()
+    for path in (LIB / "atoms").glob("*/*.yaml"):
+        if path.stem not in mapped:
+            continue
+        atom = yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+        if atom["kind"] == "witness" and atom["refutes"] == claim:
+            witnesses.add(atom["id"])
+    return sorted(witnesses)
+
+
 def trace(key):
     records = [record for _, record in sources(LIB)]
     for record in records:
@@ -95,6 +108,10 @@ def trace(key):
             file, = (LIB / "atoms").glob(f"*/{target}.yaml")
             atom = yaml.safe_load(file.read_text(encoding="utf-8"))
             atoms[target] = {field: atom[field] for field in ("kind", "status", "body")}
+            if atom["kind"] == "witness":
+                atoms[target].update({k: atom[k] for k in ("refutes", "requires", "lean") if k in atom})
+            elif target == key and atom["kind"] == "refuted-claim":
+                atoms[target]["refuted_by"] = mapped_witnesses(key, records)
         report = dict(record, appearances=appearances, atoms=atoms, private="not-requested")
         if related:
             report["other_editions"] = related

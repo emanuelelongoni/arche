@@ -111,3 +111,10 @@ def test_degree_two_uses_the_index_identity_in_part_three_of_theorem_524():
     assert result["appearances"] == ["F.fixing.degree-index"]
     assert direct_inputs("fld.fixing.quadratic")["fld.fixing.degree-index"] == "apply"
     assert "fld.fixing.degree-index" not in direct_inputs("fld.fixing.recovery")
+
+
+def test_two_chain_prompt_states_the_full_test_without_the_witness():
+    key = "x.fld.fixing.order"
+    trial = read(key)["atoms"][key]["body"]
+    assert "y ≤ f(x)" in trial and "x ≤ g(y)" in trial
+    assert "constant" not in trial

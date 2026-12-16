@@ -5,7 +5,8 @@ status: draft
 body: Red gives East, so Master joins Red. Red still excludes West and the next bunch is the same.
   Both doors give Master alone, East gives Master and Red, West gives Master and Blue and neither
   gives all keys. Testing these bunches restores every receipt, so each bunch is fixed too. Every
-  closed bunch is on the list because its own receipt returns it.
+  closed bunch is on the list because its own receipt returns it. Both tests ask whether every key
+  in the bunch opens every listed door, yet the trip from Red fails to restore its input.
 source:
   path: library/sources/S.p396-399.rectangle.json
   part: keys.solution
@@ -24,6 +25,9 @@ requires:
 - atom: cat.quotients.sets
   capability: apply
   reason: Compare the original and returned bunches at Master.
+- atom: cat.polarity.lost
+  capability: apply
+  reason: Use the rectangle comparison and the extra key to test the proposed guarantee.
 solves: x.cat.polarity.keys
 steps:
 - id: red
@@ -34,7 +38,12 @@ steps:
   output: Every receipt and every listed bunch is closed. No other bunch returns unchanged.
   after:
   - table
+- id: comparison
+  output: Both tests agree for every pair, but the trip from Red changes the bunch.
+  after:
+  - red
 lean:
   path: lean/Arche/Lessons/Category/Polarity.lean
   declaration: Arche.Polarity.closedLists
-  scope: Use lost for Red and the second trip, chart for the four lines and closedLists for both classifications.
+  scope: Use lost for Red and the second trip, chart for the four lines, closedLists for both
+    classifications and counterexample for the comparison with a failed round trip.

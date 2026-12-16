@@ -116,6 +116,24 @@ def test_refuting_a_claim_never_requires_it_in_the_study_catalogue(with_source, 
     assert consumer in str(error.value) and "fld.finite.splitting" in str(error.value)
 
 
+@pytest.mark.parametrize("requirement", [
+    "fld.finite.splitting",
+    {"atom": "fld.finite.splitting", "capability": "read", "reason": "Try the proposal."},
+])
+def test_an_optional_hint_cannot_require_a_refuted_claim(with_source, requirement):
+    path = validate_atoms.LIB / "atoms/finite-fields/x.fld.finite.all-degrees.yaml"
+    draft = yaml.safe_load(path.read_text())
+    hint = {"ask": "Try a linear polynomial.", "requires": ["fld.finite.context"]}
+    draft["task"] = {"hints": [hint]}
+    path.write_text(yaml.safe_dump(draft))
+    validate_atoms.check()
+    hint["requires"].append(requirement)
+    path.write_text(yaml.safe_dump(draft))
+    with pytest.raises(ValueError, match="refuted-claim") as error:
+        validate_atoms.check()
+    assert "hint" in str(error.value) and "fld.finite.splitting" in str(error.value)
+
+
 @pytest.mark.parametrize("origin", ["library/study/one-way.html", "library/evidence/one-way.md"])
 def test_a_new_route_cannot_inherit_a_false_premise_from_a_legacy_record(archive, origin):
     path, atom = archive

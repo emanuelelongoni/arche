@@ -187,10 +187,14 @@ async function exerciseCube(page, url, route) {
     assert.equal(await hints.count(), 2)
     await reveal(page, route.sources)
     const links = page.locator('a[href]:visible')
-    // Count links by their place on the page, including repeated destinations.
-    const files = await links.evaluateAll(all => all.flatMap((a, i) =>
-      a.protocol === 'file:' && !a.pathname.endsWith('.html')
-        ? [{ i, position: Array.from(document.links).indexOf(a) }] : []))
+    // Opening another answer can insert links before the shared sources.
+    // Count each occurrence within its question, including repeated destinations.
+    const files = await links.evaluateAll(all => all.flatMap((a, i) => {
+      if (a.protocol !== 'file:' || a.pathname.endsWith('.html')) return []
+      const section = a.closest('section')
+      const peers = all.filter(link => link.closest('section') === section)
+      return [{ i, position: [section?.id ?? 'shared', peers.indexOf(a)].join('/') }]
+    }))
     assert.ok(files.length)
     for (const { i, position } of files) {
       const link = links.nth(i)

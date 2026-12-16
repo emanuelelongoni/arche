@@ -1,0 +1,45 @@
+id: cat.yoneda.build.proof
+kind: proof
+cluster: cat-yoneda
+status: draft
+body: Move e along a composite. For g ∶ A → X and j ∶ X → Y, T(e)_Y(j ∘ g) = F(j ∘ g)(e) = F(j)(F(g)(e))
+  = F(j)(T(e)_X(g)). Composition preservation gives the middle equality. These are precisely the
+  two paths for all j and g.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: build.proof
+references:
+- S.p369-372.candidate
+requires:
+- atom: cat.yoneda.maps-rule
+  capability: apply
+  reason: Put e at the source of each input.
+- atom: cat.yoneda.hom
+  capability: apply
+  reason: Move g across the top by j.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Use preservation of composition.
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Compare the two paths on every input.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use pointwise equality of the functions.
+proves: cat.yoneda.build
+steps:
+- id: input
+  output: Postcompose g by j.
+- id: law
+  output: Apply composition preservation to e.
+  after:
+  - input
+- id: square
+  output: Identify the two paths.
+  after:
+  - law
+lean:
+  declaration: Arche.Yoneda.build
+  path: lean/Arche/Lessons/Category/Yoneda.lean
+  scope: The natural lemma evaluates F.map_comp on e and build uses that equality for each naturality
+    square.

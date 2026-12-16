@@ -1,0 +1,24 @@
+id: cat.yoneda.level
+kind: definition
+cluster: cat-yoneda
+status: draft
+body: Fix a level for sets, with all functions between them as the arrows of Set. A locally small
+  category C has a set C(A, X) of arrows for each fixed source A and target X. Objects need not
+  form a set at this level.
+source:
+  path: library/sources/S.p357-360.pre.json
+  part: level
+references:
+- S.p357-360.pre
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Read fixed endpoints and the category Set.
+- atom: cat.quotients.sets
+  capability: read
+  reason: Choose an ambient level for the sets.
+relations:
+- relation: illuminates
+  target: cat.size.small
+  reason: Use the fixed-end condition at an arbitrary level. The earlier convention also fixes levels
+    for Cat.

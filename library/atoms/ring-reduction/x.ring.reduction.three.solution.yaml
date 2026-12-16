@@ -13,6 +13,18 @@ source:
 references:
 - arche.reduction.three.answer
 requires:
+- atom: ring.content.criteria
+  capability: apply
+  reason: In each integer case test for a split into nonunits.
+- atom: ring.content.gcd
+  capability: apply
+  reason: Use a constant coefficient 1 for A and C and the gcd 3 for B.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Compare the top exponents and the degrees of both factors.
+- atom: ring.content.units
+  capability: apply
+  reason: Check that the scalar and linear factors are nonunits.
 - atom: ring.content.maps
   capability: apply
   reason: Compare the three coefficient lists after reduction.

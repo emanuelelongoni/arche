@@ -37,3 +37,55 @@ def test_practice_keeps_the_converse_separate_from_the_source_warning():
     parts = json.loads(result.stdout)["detail"]["passage_maps"]["A.p310-313.reduction"]["parts"]
     for part in ["three", "repair"]:
         assert parts[part]["solutions"] == ["x.ring.reduction." + part + ".solution"]
+
+
+def test_public_imports_check_four_different_arguments():
+    for block, proofs in [
+        ("A.p302-305", {"binary": "binaryCheck"}),
+        ("A.p310-313", {"test": "testPrime", "top": "topTerm", "success": "firstCheck"}),
+    ]:
+        result = run_tool("work.py", "coverage", "--edition", "A", "--passage", block)
+        assert result.returncode == 0, result.stderr + result.stdout
+        report = json.loads(result.stdout)
+        for part, decl in proofs.items():
+            entry = report["formal"]["checks"]["ring.reduction." + part + ".proof"]
+            assert entry["status"] == "scope-limited"
+            assert entry["declaration"] == "Arche.Reduction." + decl
+            assert entry["test"] == "tests/reduction.lean"
+        assert report["release"]["completed"] == 0
+
+
+def test_a_fresh_attempt_does_not_depend_on_any_answer():
+    from conftest import REPO
+    import yaml
+
+    def needs(atom):
+        record = REPO / f"library/atoms/ring-reduction/{atom}.yaml"
+        return {edge["atom"]: edge["capability"] for edge in yaml.safe_load(record.read_text())["requires"]}
+
+    for tag in ["three", "repair"]:
+        prompt = needs("x.ring.reduction." + tag)
+        assert not any(key.startswith("ring.reduction.") for key in prompt)
+        assert prompt["ring.forced.reduction"] == "read"
+        for level in ["1", "2"]:
+            hint = needs("ring.reduction." + tag + "-hint" + level)
+            assert hint["x.ring.reduction." + tag] == "read"
+            assert hint["ring.forced.reduction"] == "apply"
+        answer = needs("x.ring.reduction." + tag + ".solution")
+        assert answer["ring.content.gcd"] == "apply"
+        assert answer["ring.reduction.binary.proof"] == "apply"
+    direct = needs("ring.reduction.test.proof")
+    for capability in ["polynomials", "maps", "units", "criteria", "gcd"]:
+        assert direct["ring.content." + capability] == "apply"
+    assert "ring.content.transfer" not in direct and "ring.content.gauss" not in direct
+    assert needs("ring.reduction.binary.proof")["ring.reduction.quadratic"] == "apply"
+
+
+def test_roots_and_the_binary_example_are_both_in_the_opening_subsection():
+    info = read("ring.reduction.root")
+    occurrence, = info["appearances"]
+    intro = info["occurrences"][occurrence]
+    assert (intro["section"], intro["pdf"], intro["printed"], intro["y"]) == (
+        "V.5.1", [304, 304], [281, 281], 91.2
+    )
+    assert info["occurrences"]["A.p302-305.binary"]["section"] == intro["section"]

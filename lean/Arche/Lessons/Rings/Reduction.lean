@@ -13,8 +13,19 @@ def res (p : ℕ) (f : ℤ[X]) := f.map (Int.castRingHom (ZMod p))
 
 theorem topTerm (p : ℕ) [Fact p.Prime] (f : ℤ[X]) (hf : f ≠ 0) :
     (res p f).degree = f.degree ↔ ¬ (p:ℤ) ∣ f.leadingCoeff := by
-  rw [res, degree_map_eq_iff, or_iff_left hf, Int.coe_castRingHom, ne_eq,
-    ZMod.intCast_zmod_eq_zero_iff_dvd]
+  have top : (res p f).coeff f.natDegree ≠ 0 ↔ ¬ (p:ℤ) ∣ f.leadingCoeff := by
+    rw [res, coeff_map, coeff_natDegree, Int.coe_castRingHom, ne_eq,
+      ZMod.intCast_zmod_eq_zero_iff_dvd]
+  rw [← top]
+  constructor
+  · intro deg
+    have nonzero : res p f ≠ 0 := by rwa [ne_eq, ← degree_eq_bot, deg, degree_eq_bot]
+    rw [← natDegree_eq_of_degree_eq deg, coeff_natDegree]
+    exact leadingCoeff_ne_zero.mpr nonzero
+  · intro survives
+    apply le_antisymm degree_map_le
+    rw [degree_eq_natDegree hf]
+    exact le_degree_of_ne_zero survives
 
 theorem primitiveFactor (f g : ℤ[X]) (prim : f.IsPrimitive)
     (divides : g ∣ f) (nu : ¬ IsUnit g) : 0 < g.natDegree := by

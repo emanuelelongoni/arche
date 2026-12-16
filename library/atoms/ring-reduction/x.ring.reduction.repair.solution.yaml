@@ -13,6 +13,12 @@ source:
 references:
 - arche.reduction.repair.answer
 requires:
+- atom: ring.content.units
+  capability: apply
+  reason: Exclude the two lines modulo 5 from the units.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Test the exhibited factorisation in the residue field.
 - atom: ring.content.gcd
   capability: apply
   reason: Use 1 to certify primitivity.

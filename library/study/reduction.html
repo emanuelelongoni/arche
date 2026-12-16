@@ -57,19 +57,20 @@ for a common factor. Which originals keep their highest power of X?</p>
 <details><summary>Hint 2 · Track both factors</summary><div>
 <p>Try A as a divisor of B and C. Then imagine an arbitrary split
 f = gh into nonunits. Could either be constant if the coefficients
-of f have gcd 1? Reduction preserves products. Could either factor
+of f have greatest common divisor 1? Reduction preserves products. Could either factor
 lose degree if the product keeps its degree?</p>
 </div></details>
 <details class="solution"><summary>Compare the three verdicts</summary><div>
 <h3>What did the parity check see?</h3>
 <p>The coefficients of 1, X and X² are odd in each case. The one
-higher term, 2X³, vanishes. In 𝔽₂[X] we get X² + X + 1. At 0 we get 1, and at 1 we
-get 1 + 1 + 1 = 1. That exhausts the field. There is no root,
+higher term, 2X³, vanishes. In 𝔽₂[X] we get X² + X + 1. At 0 we
+get 1, and at 1 we get 1 + 1 + 1 = 1. That exhausts the field. There is no root,
 so this quadratic is irreducible.</p>
 <h3>Two ways a factor can hide</h3>
 <p><strong>B = 3A.</strong> Here 3 and A are both nonunits in ℤ[X].
-Yet 3 becomes 1 modulo 2. B keeps its degree. All three coefficients are 3, so its
-<strong>content</strong>, the positive gcd of its coefficients, is 3.</p>
+Yet 3 becomes 1 modulo 2. B keeps its degree. The constant 1 in A
+leaves no further common factor to take out. B has <strong>content</strong>
+3, the positive greatest common divisor (gcd) of its coefficients.</p>
 <p><strong>C = (2X + 1)A.</strong> Multiply out to check.
 Both factors have positive degree. Again a factor becomes 1
 modulo 2, this time a whole line. The price is visible in the
@@ -79,7 +80,7 @@ of C is 1, so its content is 1. We call such a polynomial
 <h3>How can we keep both factors in sight?</h3>
 <p>Here is Aluffi’s test (V, Proposition 5.15).
 Take a primitive integer polynomial f and a positive prime p.
-Write f̄ for the polynomial obtained by reducing its coefficients
+Use a bar over any polynomial to reduce each of its coefficients
 in the field 𝔽ₚ of residues. If f̄ keeps the degree of f and is
 irreducible in 𝔽ₚ[X], then f is irreducible in ℤ[X].</p>
 <p><strong>Check the top.</strong> For nonzero f, the degree is the
@@ -90,8 +91,8 @@ that the image be nonzero of the same degree.</p>
 <p><strong>Start with a genuine split.</strong> We argue by
 contraposition, keeping the degree condition. Our primitive f is nonzero.
 If f is a unit, its inverse also reduces, so the image is a unit.
-Otherwise suppose f is reducible. Write f = gh with neither factor a unit. A constant factor would
-divide every coefficient, impossible for a nonunit by primitivity.
+Otherwise suppose f is reducible. Write f = gh with neither factor
+a unit. A constant factor would divide every coefficient, impossible for a nonunit by primitivity.
 So d = deg g and e = deg h are both positive.</p>
 <p><strong>Account for every degree.</strong> Reduction preserves
 products, so f̄ = ḡh̄. Neither image factor can be zero.
@@ -130,7 +131,8 @@ the positive gcd of the integer coefficients is 1. Reduce coefficients
 modulo a positive prime p to work in the field 𝔽ₚ of residues. The degree is the
 highest exponent with nonzero coefficient. An irreducible polynomial
 is a nonzero nonunit with no split into two nonunits. The units are
-the invertible constants, ±1 over ℤ and all nonzero constants over a field.</p>
+the invertible constants, ±1 over ℤ and all nonzero constants over
+a field.</p>
 <details><summary>Two results you may use</summary><div>
 <p>A quadratic over a field is irreducible exactly when no input
 in the field gives zero. Aluffi V, Proposition 5.15 says a primitive

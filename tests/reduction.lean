@@ -8,6 +8,9 @@ example (p : ℕ) [Fact p.Prime] (f : ℤ[X]) (hf : f ≠ 0) :
     (f.map (Int.castRingHom (ZMod p))).degree = f.degree ↔ ¬ (p:ℤ) ∣ f.leadingCoeff :=
   topTerm p f hf
 
+example (f g : ℤ[X]) (hf : f.IsPrimitive) (dvd : g ∣ f) (nu : ¬ IsUnit g) :
+    0 < g.natDegree := primitiveFactor f g hf dvd nu
+
 example (p : ℕ) [Fact p.Prime] (f g h : ℤ[X]) (eq : f = g*h)
     (hf : f ≠ 0) (deg : (res p f).degree = f.degree) :
     (res p g).natDegree = g.natDegree ∧ (res p h).natDegree = h.natDegree :=
@@ -28,6 +31,9 @@ example : original = X^2 + X + 1 ∧ original.IsPrimitive ∧
     original.degree = 2 ∧ (res 2 original).degree = original.degree ∧
     res 2 original = X^2 + X + 1 ∧ Irreducible (res 2 original) ∧
     Irreducible original := firstCheck
+
+example : scaled = C 3 * X^2 + C 3 * X + C 3 := rfl
+example : cubic = C 2 * X^3 + C 3 * X^2 + C 3 * X + C 1 := rfl
 
 example : scaled = C 3 * original ∧ scaled.content = 3 ∧ ¬ scaled.IsPrimitive ∧
     ¬ IsUnit (C (3:ℤ)) ∧ ¬ IsUnit original ∧ ¬ Irreducible scaled ∧
@@ -59,7 +65,8 @@ example : repair.IsPrimitive ∧ Irreducible repair ∧
 open Lean in
 run_cmd do
   for (decl, steps) in [
-      (``topTerm, [``degree_map_eq_iff, ``ZMod.intCast_zmod_eq_zero_iff_dvd]),
+      (``topTerm, [``degree_map_le, ``le_degree_of_ne_zero, ``coeff_map,
+        ``ZMod.intCast_zmod_eq_zero_iff_dvd]),
       (``primitiveFactor, [``eq_C_of_natDegree_le_zero, ``isUnit_C]),
       (``keepBoth, [``Polynomial.map_mul, ``natDegree_mul, ``natDegree_map_le]),
       (``testPrime, [``irreducible_or_factor, ``primitiveFactor, ``keepBoth,

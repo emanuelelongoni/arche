@@ -14,15 +14,20 @@ M087 · [#249](https://github.com/emanuelelongoni/arche/issues/249) ·
   computation from a choice of map. The definitions and the first
   isomorphism theorem suffice. No counting of all possible series is assumed.
 * From [solvability, clause (b)](../atoms/solvable/grp.solvable.solvable-group.yaml)
-  try [one repeated term](../study/factors.html#repeat). Use the board
-  notation at the top. The hints track unchanged gaps and then translate
-  the new subgroup inside itself. Compare the factors with the strict chain.
+  try [one repeated term](../study/factors.html#repeat). Read the local
+  row convention or follow the link to the diagram. The hints track the
+  old gaps and then translate R inside itself. Compare the factors with
+  the strict chain and check why its original two factors were simple.
 * [The chain test](../study/factors.html#chain) needs only swaps, stabilisers
   and left cosets. Here 0 is a point. The product test uses no group law
   on the coset set. Return to the board and identify precisely what made
   representative choice safe.
 * [Start with modules](../study/factors.html#modules) for the general
-  comparison. Use the board only in the application. The optional
+  comparison. The scalar solution stands alone. For the separate
+  [application](../study/factors.html#application), first use the two
+  chains there or follow the link to the [board](../study/factors.html#board).
+  Identify and match the factors before opening the application answer.
+  The optional
   [rational sliders](../study/coordinates.html#desks) change the scalar
   question and the carrier. On return keep only the integer settings.
   No claim about linearity over other rings follows.
@@ -99,10 +104,11 @@ its own bottom subgroup, and `middle` is R modulo its own top subgroup.
 | [Step checks and maps](../atoms/board-factors/grp.factors.maps.proof.yaml) | `strict` tests the two unit moves. `readRow` and `readCol` use the quotient-by-kernel theorem with the indicated zero-filled right inverses. `alongRow` and `alongCol` quotient by zero, restrict the other coordinate and check the same lifts in the subgroups. `maps` gives the four rules on all representatives. |
 | [Crossing](../atoms/board-factors/grp.factors.cross.proof.yaml) | `primeFactor` transports the order along each map and quotes prime-order simplicity. `cross` composes the first map with the inverse fourth and the second with the inverse third. This is the entire bijection of the two positions. |
 | [Solvability](../atoms/board-factors/grp.factors.board.solution.yaml) | `board` checks normality, the two ordered insertions and commutativity on each actual quotient. A one-step series has one gap. The `AbelianSteps` pairs are exactly the two instances of clause (b). For Mathlib's derived-series predicate `bySteps` translates the pair through its subgroup-quotient criterion, using the quotient by zero at the bottom. The import checks both choices. |
-| [Repeat](../atoms/board-factors/grp.factors.repeat.solution.yaml) | `repeatRow` retains the three original entries as a sublist. Use the difference criterion in R and quotient induction to make the new quotient a singleton. Test simplicity and commutativity there and reuse the unchanged two outside steps. |
+| [Repeat](../atoms/board-factors/grp.factors.repeat.solution.yaml) | `repeatRow` retains the three original entries as a sublist. Use the difference criterion in R and quotient induction to make the new quotient a singleton. Test simplicity and commutativity there. The first pair in `maps` identifies the outside factors. The first two conclusions of `cross` certify their simplicity by prime order. |
 | [Chain solution](../atoms/board-factors/grp.factors.chain.solution.yaml) and [witness](../atoms/board-factors/grp.factors.arbitrary.witness.yaml) | `obstruction` uses the actual stabiliser K of 0 on Fin 3. It tests h and g, computes the conjugate, contradicts normality and uses `QuotientGroup.eq` on both coset comparisons. Only a quotient set is required. |
 | [Simplicity](../atoms/board-factors/grp.factors.simple.proof.yaml) | `scalarTest` uses normality of all subgroups in an abelian group, the order isomorphism `AddSubgroup.toIntSubmodule` by integer-multiple closure, and the same two-extremes criterion both ways. Nontriviality is included in simple order. |
-| [Linearity](../atoms/board-factors/grp.factors.linear.proof.yaml) and [application](../atoms/board-factors/grp.factors.modules.solution.yaml) | `keepMap` uses `AddEquiv.toIntLinearEquiv` (preservation of integer multiples), retaining the original map pointwise. `transfer` takes the four proofs and the two isomorphisms from `cross` and applies the two general results. No general theorem about other scalars, module series or nonabelian simple groups is inferred. |
+| [Linearity](../atoms/board-factors/grp.factors.linear.proof.yaml) and [scalar solution](../atoms/board-factors/grp.factors.modules.solution.yaml) | `keepMap` uses `AddEquiv.toIntLinearEquiv` (preservation of integer multiples), retaining the original map pointwise. The two parts of the general answer are `scalarTest` and `keepMap`. |
+| [Board application](../atoms/board-factors/grp.factors.application.solution.yaml) | `transfer` takes the four proofs and the two isomorphisms from `cross` and applies the two general results. No general theorem about other scalars, module series or nonabelian simple groups is inferred. |
 
 ## Replay and relay
 
@@ -134,8 +140,22 @@ passed at 320 pixels with Playwright 1.65.2, as did the incoming seven
 quarter-turn browser tests and five Python tests. The merged build
 (18,527 jobs), the import checks above, the [action and Yoneda checks](../../tests/two_point_action.lean)
 and all 512 declarations generated by `python3 tools/validate_atoms.py --lean-checks`
-passed. The generated list checks visibility only. Independent mathematical
-and teaching readings of the proposed revision and owner acceptance remain open.
+passed. The generated list checks visibility only.
+
+Independent review of `829fd6f6` found missing setup at the two direct
+entries and missing prerequisites for the original simple factors and
+the meaning of isomorphism. It also found that the scalar answer gave
+away the board matches. The repair after merging `511db51e` retains
+`grp.factors.modules` for the general task and moves its last part to
+`grp.factors.application`. The latter requires the group matches.
+The repeated-term solution now uses both `maps` and `cross`.
+
+The writer checked all eight offline browser tests at 320 pixels,
+including direct entry with and without scripts, and ran both validators
+and the anchor check. All 22 drafts have stated prerequisites. The four
+proof targets remain exact. The mathematical arguments and Lean sources
+are unchanged, so the build above was not repeated for this reading
+repair. A fresh independent reading and owner acceptance remain open.
 
 * Opening key `M087/M087.q01/two-series/coordinates` covers the board,
   the repeated term and the failed chain. Next take

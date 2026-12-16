@@ -3,12 +3,13 @@ kind: solution
 cluster: board-factors
 status: draft
 body: G/R and R/0 survive literally around R/R. Every x in R represents 0 modulo R, giving a trivial
-  abelian factor. The longer series still has abelian factors and witnesses solvability. Its new
-  factor is not simple.
+  abelian factor. Projecting onto the row and then reading the column on R gives outside factors
+  C₂ and C₃. Prime order makes them simple, so the old chain was a composition series. The longer
+  series witnesses solvability but its new factor is not simple.
 source:
   path: library/study/factors.html
-  first: 123
-  last: 133
+  first: 129
+  last: 143
 references: []
 requires:
 - atom: grp.series.refinement
@@ -20,6 +21,9 @@ requires:
 - atom: grp.factors.maps
   capability: apply
   reason: Read the unchanged outside factors as abelian groups.
+- atom: grp.factors.cross
+  capability: apply
+  reason: Use simplicity of G/R and R/0 in the first chain when comparing the two series.
 - atom: grp.homs.simple-group
   capability: state
   reason: Exclude the trivial group and test normal subgroups.
@@ -37,12 +41,17 @@ steps:
   output: Each class in R/R equals the zero class.
   after:
   - insert
+- id: outside
+  output: The original two quotients are simple by their prime orders.
+  after:
+  - trivial
 - id: compare
   output: Keep solvability and lose simplicity at the repeat.
   after:
-  - trivial
+  - outside
 lean:
   path: lean/Arche/Lessons/Factors.lean
   declaration: Arche.Factors.repeatRow
-  scope: The specific insertion, all classes, nonsimplicity and commutativity of the middle factor,
-    unchanged outside commutativity and solvability.
+  scope: The insertion, all classes, nonsimplicity and commutativity of the middle factor, outside
+    commutativity and solvability. The maps and cross declarations identify the two original factors
+    and prove them simple.

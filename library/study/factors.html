@@ -99,14 +99,20 @@ proved is <em>between the two refined lists</em>. The two coordinates
 supply every match here. The general Jordan–Hölder theorem asks for
 a match, with multiplicities, between <em>any</em> two composition
 series of <em>any</em> group admitting them. Our maps settle this pair only.</p>
-<a href="#prediction">Resume my prediction</a>
+<a href="#prediction">Resume my prediction</a> ·
+<a href="#application">Take my matches to the module question</a>
 </div></details>
 </section>
 
 <section id="repeat" aria-labelledby="extra">
 <h2 id="extra">What if someone writes an extra line?</h2>
-<p>A refinement keeps every entry of a series in order and may insert
-others, even repeats. On the board, copy the middle entry once.</p>
+<p>Take G = C₂ × C₃, pairs added modulo 2 and 3 respectively.
+The row R consists of the moves (0,c), and 0 denotes the trivial
+subgroup. You can <a href="#board">see the board and the definitions</a>
+without opening an answer.</p>
+<p>Start with G &gt; R &gt; 0. A refinement keeps every entry of a
+series in order and may insert others, even repeats. Copy the
+middle entry once.</p>
 <p><strong>G &gt; R ≥ R &gt; 0</strong></p>
 <p>List all the factors in order. Compare them with the list before
 the insertion. Is the new series a composition series? Can we still
@@ -125,12 +131,16 @@ use it to show solvability? Work directly with cosets.</p>
 quotients. The middle one has just one coset. Every move of R represents
 the same class as 0 since their difference lies in R.</p>
 <h3>Use the right test</h3>
-<p>The new factor is trivial and hence abelian. The old two are
-abelian as well, so the longer series still shows G is solvable.
+<p>Why did the original chain qualify? Projecting onto the row
+number gives G/R ≅ C₂. Reading the column inside R gives R/0 ≅ C₃.
+Both have prime order and are simple. So G &gt; R &gt; 0 was a
+composition series.</p>
+<p>The new factor is trivial and hence abelian. The two outside factors
+are abelian as well, so the longer series still shows G is solvable.
 But the new factor fails the nontriviality required of a simple group.
-We have lost a composition series while keeping every nontrivial factor.
-That last observation concerns this repeat. Inserting a genuinely new
-term can change which quotients occur, just as on the board.</p>
+This repeat keeps every nontrivial factor and costs us the composition
+property. Inserting a genuinely new term can change the quotients.
+Compare the single step G &gt; 0 with G &gt; R &gt; 0.</p>
 <a href="#list">Resume my list</a>
 </div></details>
 </section>
@@ -179,10 +189,9 @@ is an additive subgroup closed under the scalars. A simple module
 is nonzero and has only the zero and whole submodules.</p>
 <p>For an arbitrary abelian group A, compare simplicity as a group
 with simplicity as a ℤ-module. Do the two tests agree in both
-directions? Could an additive isomorphism between abelian groups
-lose its effect when required to be ℤ-linear, that is, to respect
-integer multiples as well? Apply your answers to the four factors
-and their matches on the board.</p>
+directions? An additive isomorphism is a bijection that preserves
+addition. Must such a map between abelian groups also be ℤ-linear,
+that is, respect integer multiples?</p>
 <label for="scalars">My scalar test</label>
 <textarea id="scalars" rows="3" autocomplete="off"></textarea>
 <p class="note">For a different scalar choice visit
@@ -206,16 +215,43 @@ integer, use zero for 0 and take the inverse for a negative integer.
 Conversely a submodule already is a subgroup. The zero and whole
 objects agree and both tests exclude the zero group. Thus A is simple
 as a group exactly when it is simple as a ℤ-module.</p>
-<h3>Keep the matches</h3>
+<h3>Keep the same map</h3>
 <p>Use those same operations again. An additive isomorphism preserves
 addition, zero and inverses, so it takes nx to n times the image of x.
-It is already ℤ-linear. Thus all four simple factors on the board
-are simple ℤ-modules and the two crossed matches still work. We used
-the abelian group law and integer scalars throughout. This gives
-no test for unrestricted scalars or nonabelian simple groups.</p>
-<p>Going the other way, try to recover the matches by looking at
-just one coordinate at a time.</p>
-<a href="#board">Return to the board</a>
+It is already ℤ-linear. We used the abelian group law and integer
+scalars throughout. This gives no test for unrestricted scalars
+or nonabelian simple groups.</p>
+</div></details>
+<p><a href="#application">Apply the scalar test to the board</a></p>
+</section>
+
+<section id="application" aria-labelledby="four">
+<h2 id="four">What changes for the four quotients?</h2>
+<p>On the board G = C₂ × C₃, add pairs modulo 2 and 3 respectively.
+The row R consists of the moves (0,c), the column C of the moves
+(r,0). Write 0 for the trivial subgroup. The two chains are</p>
+<p><strong>G &gt; R &gt; 0</strong><br><strong>G &gt; C &gt; 0</strong></p>
+<p>First identify their factors and match them as groups. If you
+need the calculation, <a href="#board">return to the board</a>.
+You can try it before opening the worked answer.</p>
+<p>Now use <a href="#modules">the integer scalar test</a>.
+Are the four factors simple as ℤ-modules? Can you keep the
+very same maps between matched factors?</p>
+<label for="reuse">My four factors and the two maps</label>
+<textarea id="reuse" rows="3" autocomplete="off"></textarea>
+<details><summary>Application hint 1 · Test each factor</summary><div>
+<p>Which two properties of a factor let you use the simplicity test?</p>
+</div></details>
+<details><summary>Application hint 2 · Keep your arrows</summary><div>
+<p>Take one of your matching maps. What does it do to integer
+multiples? Check the other one the same way.</p>
+</div></details>
+<details class="solution"><summary>Check the application · reveals the board matches</summary><div>
+<p>The four factors are abelian and simple as groups. By the scalar
+test all four are simple ℤ-modules. Keep the two crossed matches
+from the board, G/R with C/0 and R/0 with G/C. Both additive
+isomorphisms are already ℤ-linear. No new choices are needed.</p>
+<a href="#reuse">Resume my four factors</a>
 </div></details>
 </section>
 
@@ -239,8 +275,10 @@ try the extra line using condition (b).</li>
 <li>Inspect the <a target="_blank" rel="noopener" href="../atoms/board-factors/grp.factors.maps.proof.yaml">projection proof</a>,
 <a target="_blank" rel="noopener" href="../atoms/board-factors/grp.factors.cross.proof.yaml">factor matches</a>,
 <a target="_blank" rel="noopener" href="../atoms/board-factors/grp.factors.repeat.solution.yaml">repeated term</a>,
-<a target="_blank" rel="noopener" href="../atoms/board-factors/grp.factors.arbitrary.witness.yaml">chain witness</a> and
-<a target="_blank" rel="noopener" href="../atoms/board-factors/grp.factors.modules.solution.yaml">module solution</a>.</li>
+<a target="_blank" rel="noopener" href="../atoms/board-factors/grp.factors.arbitrary.witness.yaml">chain witness</a>,
+<a target="_blank" rel="noopener" href="../atoms/board-factors/grp.factors.modules.yaml">scalar question</a>,
+<a target="_blank" rel="noopener" href="../atoms/board-factors/grp.factors.modules.solution.yaml">module solution</a> and
+<a target="_blank" rel="noopener" href="../atoms/board-factors/grp.factors.application.solution.yaml">board application</a>.</li>
 <li>See the <a target="_blank" rel="noopener" href="../evidence/factors.md">proof guide</a>
 for source locations, the role of each map and the limits of this example.
 The <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Factors.lean">Lean certificate</a>

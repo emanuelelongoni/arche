@@ -36,20 +36,28 @@ test('predict both orders before matching the four factors and testing solvabili
   await fits(page)
 })
 
-test('repeat the middle and distinguish abelian factors from simple ones offline', async t => {
-  const page = await open(t, '#repeat', false)
-  const task = page.getByRole('region', {name: /extra line/i})
-  assert.match(await task.innerText(), /R ≥ R.*composition.*solvab/is)
-  await reveal(page, /^Repeat hint 1/)
-  await reveal(page, /^Repeat hint 2/)
-  assert.doesNotMatch(await task.innerText(), /one coset/i)
-  await reveal(page, /^Check the extra/)
-  assert.match(await task.innerText(), /G\/R.*R\/R.*R\/0.*one coset.*abelian.*solvable.*simple/is)
-  await follow(page, /resume my list/i)
-  assert.equal(await page.getByRole('textbox', { name: /extra factor/i })
-    .evaluate(el => el === document.activeElement), true)
-  await fits(page)
-})
+for (const scripts of [true, false]) {
+  test(`start with the repeated term, scripts ${scripts ? 'on' : 'off'}`, async t => {
+    const page = await open(t, '#repeat', scripts)
+    const task = page.getByRole('region', {name: /extra line/i})
+    const prompt = await task.innerText()
+    assert.match(prompt, /G = C₂ × C₃.*R.*\(0,c\).*G > R > 0.*R ≥ R.*composition.*solvab/is)
+    assert.doesNotMatch(prompt, /one coset|G\/R ≅/i)
+    await task.getByRole('link', {name: /board/i}).press('Enter')
+    assert.equal(new URL(page.url()).hash, '#board')
+    assert.doesNotMatch(await read(page), /G\/R ≅/)
+    await follow(page, /I know composition series/i)
+    await reveal(page, /^Repeat hint 1/)
+    await reveal(page, /^Repeat hint 2/)
+    assert.doesNotMatch(await task.innerText(), /one coset/i)
+    await reveal(page, /^Check the extra/)
+    assert.match(await task.innerText(), /G\/R.*R\/R.*R\/0.*one coset.*prime.*simple.*abelian.*solvable/is)
+    await follow(page, /resume my list/i)
+    assert.equal(await page.getByRole('textbox', { name: /extra factor/i })
+      .evaluate(el => el === document.activeElement), true)
+    await fits(page)
+  })
+}
 
 test('test the arbitrary-chain proposal by multiplying the same coset two ways', async t => {
   const page = await open(t, '#chain')
@@ -63,6 +71,33 @@ test('test the arbitrary-chain proposal by multiplying the same coset two ways',
   assert.doesNotMatch(await read(page), /G\/R ≅/)
   await fits(page)
 })
+
+for (const scripts of [true, false]) {
+  test(`try the scalar test without seeing which factors match, scripts ${scripts ? 'on' : 'off'}`, async t => {
+    const page = await open(t, '#modules', scripts)
+    const scalar = page.getByRole('region', {name: /scalar matter/i})
+    const prompt = await scalar.innerText()
+    assert.match(prompt, /abelian group.*integer.*additive.*bijection/is)
+    assert.doesNotMatch(prompt, /four factors|their matches/i)
+    await reveal(page, /^Compare the tests/)
+    assert.match(await scalar.innerText(), /simple.*ℤ-linear/is)
+    assert.doesNotMatch(await read(page), /crossed matches|first factor on each side|G\/R ≅/i)
+    await follow(page, /apply the scalar test/i)
+    const use = page.getByRole('region', {name: /four quotients/i})
+    assert.match(await use.innerText(), /G = C₂ × C₃.*R.*\(0,c\).*C.*\(r,0\).*G > R > 0.*G > C > 0/is)
+    await follow(page, /return to the board/i)
+    assert.equal(new URL(page.url()).hash, '#board')
+    assert.doesNotMatch(await read(page), /G\/R ≅/)
+    await reveal(page, /^Match the factors/)
+    await follow(page, /take my matches/i)
+    await reveal(page, /^Application hint 1/)
+    await reveal(page, /^Application hint 2/)
+    assert.doesNotMatch(await use.innerText(), /crossed matches/i)
+    await reveal(page, /^Check the application/)
+    assert.match(await use.innerText(), /simple ℤ-modules.*G\/R.*C\/0.*R\/0.*G\/C.*ℤ-linear/is)
+    await fits(page)
+  })
+}
 
 test('arrive from modules, visit rational coordinates and return with the scalar choice intact', async t => {
   const page = await open(t, '#modules')
@@ -89,20 +124,23 @@ test('follow the two group returns and inspect exact evidence without opening so
   const page = await open(t, '#chain')
   const { readFile } = await import('node:fs/promises')
   await reveal(page, /^Sources and evidence/)
-  for (const [label, expected] of [
+  for (const [label, ...expected] of [
     [/original series example/i, /id: grp.series.eg-equivalent-series/],
     [/solvability test/i, /id: grp.solvable.solvable-group/],
     [/projection proof/i, /proves: grp.factors.maps/],
     [/factor matches/i, /proves: grp.factors.cross/],
-    [/repeated term/i, /solves: grp.factors.repeat/],
+    [/repeated term/i, /solves: grp\.factors\.repeat/, /atom: grp\.factors\.cross/],
     [/chain witness/i, /refutes: grp.factors.arbitrary/],
-    [/module solution/i, /solves: grp.factors.modules/],
+    [/scalar question/i, /atom: grp\.homs\.isomorphic-groups/],
+    [/module solution/i, /solves: grp\.factors\.modules/],
+    [/board application/i, /solves: grp\.factors\.application/, /atom: grp\.factors\.cross/],
     [/proof guide/i, /G.series.012.*G.solvable.024/s],
     [/lean certificate/i, /theorem obstruction.*theorem transfer/s],
     [/import checks/i, /import Arche/]
   ]) {
     const href = await page.getByRole('link', {name: label}).getAttribute('href')
-    assert.match(await readFile(new URL(href, page.url()), 'utf8'), expected)
+    const record = await readFile(new URL(href, page.url()), 'utf8')
+    for (const pattern of expected) assert.match(record, pattern)
   }
   assert.doesNotMatch(await read(page), /G\/R ≅|hgH ≠ gH/)
   await fits(page)

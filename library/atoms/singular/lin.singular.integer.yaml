@@ -1,0 +1,24 @@
+id: lin.singular.integer
+kind: statement
+cluster: singular
+status: draft
+body: The panel on (−n,n,0) has output (3n,−4n), interpreted in ℝ². The corresponding rule ℤ → ℤ²
+  preserves sums and integer multiples.
+source:
+  path: library/sources/L.p429-432.grid.json
+  part: integer
+references:
+- arche.singular.repair
+requires:
+- atom: lin.singular.module
+  capability: read
+  reason: Use integer entries, integer readings and the unit grid test.
+- atom: lin.singular.dial
+  capability: read
+  reason: Move both linked controls together for integer n.
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: read
+  reason: Read real pairs and triples, dot products and unit vectors.

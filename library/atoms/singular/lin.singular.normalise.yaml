@@ -1,0 +1,18 @@
+id: lin.singular.normalise
+kind: refuted-claim
+cluster: singular
+status: draft
+body: A fixed unit integer pair can reproduce every output of the dial by scaling it by an integer
+  r(n) depending arbitrarily on n.
+source:
+  path: library/sources/L.p429-432.grid.json
+  part: normalise
+references:
+- arche.singular.dial
+requires:
+- atom: lin.singular.module
+  capability: read
+  reason: Use integer entries, integer readings and the unit grid test.
+- atom: lin.singular.dial
+  capability: read
+  reason: Move both linked controls together for integer n.

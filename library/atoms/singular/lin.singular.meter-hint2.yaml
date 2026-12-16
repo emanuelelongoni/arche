@@ -1,0 +1,20 @@
+id: lin.singular.meter-hint2
+kind: explanation
+cluster: singular
+status: draft
+body: Try (3,−4) as output. Find the scalar it needs. What does each normalisation cost?
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: meter-hint2
+references:
+- arche.singular.meter
+requires:
+- atom: x.lin.singular.meter
+  capability: read
+  reason: Keep the full question and its original constraints in view.
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: apply
+  reason: Expand both rows and compare squared lengths of real pairs and triples.

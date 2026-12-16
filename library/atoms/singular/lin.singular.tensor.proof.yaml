@@ -1,0 +1,53 @@
+id: lin.singular.tensor.proof
+kind: proof
+cluster: singular
+status: draft
+body: By distributivity the dot product with v preserves sums and real multiples. Thus φ is a covector.
+  Evaluating the simple tensor gives φ(X)(25u) = 25(v · X)u, which is AX by the common reading.
+source:
+  path: library/sources/L.p425-428.tensor.json
+  part: tensor.proof
+references:
+- arche.singular.tensor
+requires:
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: apply
+  reason: Expand both rows and compare squared lengths of real pairs and triples.
+- atom: lin.maps.functional
+  capability: read
+  reason: A covector has scalar output over the same field.
+- atom: cat.bidual.dual
+  capability: read
+  reason: Locate the reading in the dual of the input space.
+- atom: lin.singular.simple
+  capability: read
+  reason: Keep the two factors in order and distinguish a simple tensor from a sum.
+- atom: lin.singular.evaluate
+  capability: apply
+  reason: Evaluate the covector on the input before scaling the output arrow.
+- atom: lin.singular.response
+  capability: apply
+  reason: Use the common reading and both normalised directions for every real input.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Check the two laws for the reading by distributivity.
+proves: lin.singular.tensor
+steps:
+- id: meter
+  output: Check addition and scaling for the reading.
+- id: amplify
+  output: Recall the normalised response.
+  after:
+  - meter
+- id: recover
+  output: Apply the simple tensor to every column.
+  after:
+  - amplify
+lean:
+  path: lean/Arche/Lessons/Linear/Singular.lean
+  declaration: Arche.Singular.recover
+  scope: The actual dualTensorHom of a pure tensor agrees with A and with its normalised action
+    on every column. Standard tensor evaluation is inherited.

@@ -1,0 +1,22 @@
+id: lin.singular.frame
+kind: definition
+cluster: singular
+status: draft
+body: Use the orthonormal basis test as given. A square real array B is a frame when the columns
+  are a basis of mutually perpendicular unit vectors, equivalently BᵀB and BBᵀ are both the identity.
+  Transposition exchanges rows and columns. The identity has ones along the diagonal and zeros elsewhere.
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: frame
+references:
+- L.p417-420.singular
+requires:
+- atom: lin.singular.dots
+  capability: read
+  reason: Read real pairs and triples, dot products and unit vectors.
+- atom: lin.coords.basis
+  capability: read
+  reason: Read a basis as an independent spanning family.
+- atom: lin.pivot.product
+  capability: read
+  reason: Read the two inverse equations by row and column.

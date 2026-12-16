@@ -1,0 +1,30 @@
+id: lin.singular.tensor
+kind: statement
+cluster: singular
+status: draft
+body: For v = (3,4,0)/5 and u = (3,−4)/5 the reading φ(X) = v · X is a real covector. For every
+  input X the simple tensor φ ⊗ (25u) acts by AX = 25(v · X)u.
+source:
+  path: library/sources/L.p425-428.tensor.json
+  part: tensor
+references:
+- arche.singular.tensor
+requires:
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: read
+  reason: Read real pairs and triples, dot products and unit vectors.
+- atom: lin.maps.functional
+  capability: read
+  reason: A covector has scalar output over the same field.
+- atom: cat.bidual.dual
+  capability: read
+  reason: Locate the reading in the dual of the input space.
+- atom: lin.singular.simple
+  capability: read
+  reason: Keep the two factors in order and distinguish a simple tensor from a sum.
+- atom: lin.singular.evaluate
+  capability: read
+  reason: Read the action of the pair on every input.

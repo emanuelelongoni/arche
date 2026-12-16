@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can one meter carry the signal? · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+<header><strong>Archē</strong> Linear algebra</header>
+<main>
+  <div class="meta">Roman I · 13–15 <span>Draft</span></div>
+  <h1>Can one meter carry the signal?</h1>
+  <p class="lead">Three controls in one room, two needles in another.
+    The cable between them can carry just one real number. Can you
+    keep both needles moving exactly as before?</p>
+  <p class="note">Work by hand. Keep this tab open to retain your notes.
+    Edit them freely and compare your argument with the solution.
+    Nothing is sent, saved or graded.</p>
+
+  <section id="meter" aria-labelledby="first">
+    <h2 id="first">Build the link</h2>
+    <p>Write X = (x, y, z) for the controls. Our machine multiplies
+      this real column by A. Read its two rows from the top.</p>
+    <p>(9, 12, 0)<br>(−12, −16, 0)</p>
+    <fieldset>
+      <legend>Reading the panel</legend>
+      <label><input type="radio" name="entry" value="learn" checked>Show the conventions</label>
+      <label><input type="radio" name="entry" value="known">I know dot products</label>
+    </fieldset>
+    <p class="guided">Each needle reads the dot product of its row with
+      X. Multiply matching entries, then add. For instance the first
+      reads 9x + 12y. Scaling an arrow multiplies every entry.
+      A unit arrow has squared length one, measured by dotting it with
+      itself. Two arrows at right angles have dot product zero.</p>
+    <p class="short">Use ordinary real dot products and column inputs.</p>
+    <p>Send the reading v · X for a unit arrow v in ℝ³. At the far end
+      multiply that number by a positive gain and move along a unit
+      arrow u in ℝ² by the resulting signed amount.</p>
+    <p>Choose both arrows and the gain. Prove the device works for
+      <em>every</em> X. Which outputs can the needles show together?
+      Which inputs leave both at zero? If you know tensors, also record the coupling as a simple tensor.</p>
+    <label for="build">Your meter, gain and checks</label>
+    <textarea id="build" rows="4" autocomplete="off"></textarea>
+    <details>
+      <summary>Meter hint 1 · Watch the needles</summary>
+      <div>
+        <p>Move just the first control, then just the second.
+          Can you find a single arrow in the output plane that will
+          serve for both? Leave its length alone for now.</p>
+        <p class="note">To recall what a reading along an arrow measures,
+          try <a href="rail.html#line" target="_blank" rel="noopener">the rail problem in a new tab</a>.
+          Its bracket is our dot product over ℝ. Close it to resume here.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Meter hint 2 · Two length checks</summary>
+      <div><p>Try (3, −4) at the far end. What scalar must reach it?
+        Read the coefficients of that scalar as an arrow at the near end.
+        What do you owe the gain each time you divide an arrow by its length?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Build the meter and test the cable</summary>
+      <div>
+        <p><strong>Factor out one movement.</strong> Look for the same
+          instruction buried in both rows. Taking 3 out of the first
+          and −4 out of the second leaves the same number each time.</p>
+        <p>AX = (3x + 4y)(3, −4).</p>
+        <p>Expanding gives both rows back, even the zeros in column
+          three. A single number will do. Why insist on unit arrows?
+          We want the gain to tell us how far a unit movement travels
+          when we send it in the chosen direction.</p>
+        <p><strong>Pay for both lengths.</strong> Each arrow has length
+          5 since 9 + 16 = 25. Set v = (3, 4, 0)/5 and u = (3, −4)/5.
+          Sending v · X divides the reading by 5. Using u divides the
+          response by 5 again. Pay back both factors.</p>
+        <p>AX = 25(v · X)u.</p>
+        <p><strong>Test the extremes.</strong> Send v itself. Its
+          reading is 1, so Av = 25u. All outputs lie on the line
+          through u, and to hit any multiple ru just send (r/25)v.
+          The image is exactly one line. This is rank one. Since
+          25u is nonzero, silence means exactly v · X = 0.
+          Every input perpendicular to v disappears.</p>
+        <h3>Which part crosses the room?</h3>
+        <p>Name the device that takes the reading. The rule
+          φ(X) = v · X = (3x + 4y)/5 adds readings when the inputs add
+          and scales them when the inputs scale, by distributivity.
+          Such a linear map to the ground field is a <em>covector</em>.
+          The space of these devices is the dual (ℝ³)*.</p>
+        <p>There is a compact way to record a reader coupled to a
+          response. In (ℝ³)* ⊗ ℝ² write the simple tensor</p>
+        <p>φ ⊗ (25u).</p>
+        <p>Use the standard tensor evaluation rule. A pair f ⊗ b
+          acts on X by giving f(X)b. We take that rule as given here.
+          For this pair the response is ((3x + 4y)/5)(15, −20).
+          So the tensor gives precisely the two original rows.
+          It matters which side takes a reading and which side moves.</p>
+        <p>If you got 5, check the length of <em>each</em> of your two
+          arrows. If you got different signs, keep them for the next test.</p>
+        <a href="#build">Return to your meter</a>
+      </div>
+    </details>
+  </section>
+
+  <section id="bases" aria-labelledby="second">
+    <h2 id="second">Two sets of axes</h2>
+    <p>Two technicians submit different drawings of the same machine.
+      One insists that once you put the axes in order there is just
+      one correct drawing. How much freedom is there?</p>
+    <p>Use the real matrix A with rows (9, 12, 0) and (−12, −16, 0).
+      Choose an ordered orthonormal basis for each room. This means
+      mutually perpendicular unit columns forming a basis. Put the
+      three input columns in P and the two output columns in Q.</p>
+    <p>Look for a singular value decomposition (SVD)</p>
+    <p>A = Q D Pᵀ, with D having rows<br>
+      (s, 0, 0) and (0, d, 0),<br>where s ≥ d ≥ 0.</p>
+    <p>Read from right to left. Pᵀ takes dot products with the input
+      axes. D scales the first two readings and discards the third.
+      Q combines the output axes with those new coefficients.
+      The two diagonal numbers are the singular values. The columns
+      of P and Q are right and left singular vectors respectively.</p>
+    <p class="note">Use real arithmetic and row-by-column multiplication.
+      We take the orthonormal basis test as given. A square array B
+      of columns qualifies exactly when BᵀB and BBᵀ both equal the identity,
+      with ones on the diagonal and zeros elsewhere. The transpose ᵀ
+      interchanges rows and columns. Use ordinary matrix association.</p>
+    <p>Produce two drawings, changing axes in <em>both</em> rooms.
+      Prove which numbers and directions every drawing must share.
+      Can you vary the axes perpendicular to the first in each room
+      independently? Give a rule that accounts for all choices.</p>
+    <label for="draw">Your bases and the part that stays fixed</label>
+    <textarea id="draw" rows="5" autocomplete="off"></textarea>
+    <details>
+      <summary>Bases hint 1 · What gets through?</summary>
+      <div><p>Write each row as a multiple of the same triple. Try
+        pointing your first input axis along that triple. What
+        happens to any arrow perpendicular to it?</p></div>
+    </details>
+    <details>
+      <summary>Bases hint 2 · Check an unfamiliar drawing</summary>
+      <div><p>Use letters B and C for someone else’s input and output
+        bases. Expand CᵀAB. Can you write entry (i,j) as something
+        depending on i times something depending on j? Compare the
+        two diagonal products in its first two columns. Then use
+        just the top row of A to pin down an input direction.</p></div>
+    </details>
+    <details class="solution">
+      <summary>Compare the bases and settle the disagreement</summary>
+      <div>
+        <p><strong>Put the movement first.</strong> The rows ask for
+          the same reading with two multipliers. Indeed
+          AX = (3x + 4y)(3, −4) for X = (x, y, z).
+          Both (3, 4, 0) and (3, −4) have length 5. Take
+          v = (3, 4, 0)/5 and u = (3, −4)/5. Then
+          AX = 25(v · X)u, so Av = 25u and every input
+          perpendicular to v vanishes.</p>
+        <p><strong>Fill the empty places.</strong> Try these columns in order.
+          Write w = (−4, 3, 0)/5, k = (0, 0, 1) and t = (4, 3)/5.</p>
+        <p>P = [v, w, k] and Q = [u, t].<br>
+          P′ = [−v, k, w] and Q′ = [−u, −t].</p>
+        <p>In each array, dotting distinct columns gives zero
+          (the two nonzero products cancel when both occur),
+          and each column has squared length one. The rows pass the
+          same tests. For example, the first two rows of P′ give
+          12/25 − 12/25 = 0. So both pairs pass the basis test.
+          Even the second axes have changed. On the input side
+          one now points along the third control.</p>
+        <p><strong>Check all completions at once.</strong> Take D with rows
+          (25, 0, 0) and (0, 0, 0). In Q D Pᵀ only the first columns
+          contribute. Entry (i,j) is 25 times entry i of u times
+          entry j of v. Those products give exactly A. Flipping both
+          signs cancels. Any orthonormal choices on the two perpendicular
+          spaces work independently, since they are multiplied by zero.</p>
+        <h3>Could a different drawing hide a second gain?</h3>
+        <p><strong>Read it backwards.</strong> Write the new drawing as
+          A = C D Bᵀ with unknown s ≥ d ≥ 0. Multiply on the left
+          by Cᵀ and on the right by B to get D = CᵀAB by the basis test.
+          Number rows and columns from 1. Each entry splits.</p>
+        <p>Dᵢⱼ = (3C₁ᵢ − 4C₂ᵢ)<br> × (3B₁ⱼ + 4B₂ⱼ).</p>
+        <p>Here the first bracket takes the output reading along column i
+          of C and the second applies the controls in column j of B.
+          The products D₁₁D₂₂ and D₁₂D₂₁ use exactly the same four
+          factors. Thus sd = 0. The order and nonnegativity force d = 0
+          even if s vanishes.</p>
+        <p><strong>Read the top row.</strong> Call the first columns of
+          B and C respectively b and a. Only one term survives, so the
+          top row of A, written as a triple, is s a₁ b.
+          But that row is 15v. As b and v are unit arrows, comparing
+          squared lengths gives (s a₁)² = 15². Cancelling 15 gives
+          b = v or b = −v.</p>
+        <p><strong>Send b.</strong> The surviving term gives Ab = sa
+          because b · b = 1. This is 25u or −25u according to the
+          sign of b. Squaring lengths again gives s² = 25².
+          Nonnegativity forces s = 25, so a takes the same sign as b
+          relative to the pair u, v. A lone sign flip would fail.</p>
+        <p>The numbers are fixed. The first pair can turn round
+          together. Check the rest of either drawing just for
+          orthonormality. No agreement between the two rooms is
+          needed there.</p>
+        <a href="#draw">Return to your bases</a>
+      </div>
+    </details>
+  </section>
+
+  <section id="grid" aria-labelledby="third">
+    <h2 id="third">Only whole clicks</h2>
+    <p>Change the controls. A single dial marked in integers sends
+      X = (−n, n, 0) when you turn it to n. As before the two rows
+      are (9, 12, 0) and (−12, −16, 0). Both needles now land on the
+      integer grid ℤ².</p>
+    <p>Can a new workshop use one integer reading and a fixed
+      <em>unit</em> grid arrow to reproduce these outputs? They
+      may choose any integer for the reading at each n. A grid arrow
+      (a, b) has integer entries and is unit when a² + b² = 1.</p>
+    <p>First describe the output and check it is linear over ℤ.
+      Test the workshop’s request. If it fails, do two repairs.
+      Keep the integer rule and drop the length condition.
+      Then allow real arrows with unit length and an integer reading.</p>
+    <p class="note">Use integer arithmetic. Here ℤ and ℤ² are examples
+      of modules over ℤ, with ordinary addition and integer scaling.
+      A linear rule preserves sums and integer multiples.</p>
+    <label for="clicks">Your integer test and repairs</label>
+    <textarea id="clicks" rows="4" autocomplete="off"></textarea>
+    <details>
+      <summary>Grid hint 1 · One click</summary>
+      <div><p>What would n = 1 demand of both entries of the arrow?</p></div>
+    </details>
+    <details>
+      <summary>Grid hint 2 · Two squares</summary>
+      <div><p>How small can a nonzero integer square be? For the
+        second repair, try putting the length of one click into
+        the reading.</p></div>
+    </details>
+    <details class="solution">
+      <summary>Compare the grid with the real plane</summary>
+      <div>
+        <p><strong>Turn the dial.</strong> Subtract column one from
+          column two and multiply by n. The result is (3n, −4n).
+          Distributing 3 and −4 over a sum gives the sum of the two
+          outputs. An integer multiplier pulls out of both entries.
+          The module rule works.</p>
+        <p><strong>Count squares.</strong> At n = 1 the pair is
+          (3, −4). Neither entry is zero. Any arrow producing this
+          pair by scaling must have two nonzero entries. For integers
+          that forces a² + b² ≥ 2. A unit grid arrow cannot do it,
+          however the reading is chosen.</p>
+        <p><strong>Move the length.</strong> On the grid send n and
+          use (3, −4). In the real plane send 5n and use (3, −4)/5.
+          Its squared length is (9 + 16)/25 = 1. Both give
+          (3n, −4n). The obstruction was the demand for a unit arrow
+          <em>on the grid</em>. The one-number cable still works.</p>
+        <a href="#clicks">Return to your integer test</a>
+      </div>
+    </details>
+    <p><a href="#meter">Revisit the original controls</a>.
+      Mark where your proposed gain uses a choice of length.</p>
+  </section>
+
+  <details class="evidence">
+    <summary>Sources and evidence · contains solutions</summary>
+    <div>
+      <p>Original Archē exercises, prompted by Roman I, chapters 13–15.
+        Keep this tab open. Close a new tab to resume your notes.</p>
+      <p><a target="_blank" rel="noopener" href="../evidence/singular.md">Proof guide</a>
+        · <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Linear/Singular.lean">Lean source</a>
+        · <a target="_blank" rel="noopener" href="../../tests/singular.lean">Import checks</a></p>
+      <ul>
+        <li><a target="_blank" rel="noopener" href="../atoms/singular/x.lin.singular.meter.solution.yaml">Meter</a>
+          · <code>link</code> and <code>recover</code> ·
+          <a target="_blank" rel="noopener" href="../sources/L.p425-428.tensor.json">Simple tensors</a></li>
+        <li><a target="_blank" rel="noopener" href="../atoms/singular/x.lin.singular.bases.solution.yaml">Two bases</a>
+          · <code>drawings</code> ·
+          <a target="_blank" rel="noopener" href="../sources/L.p417-420.singular.json">Ordered SVD</a></li>
+        <li><a target="_blank" rel="noopener" href="../atoms/singular/x.lin.singular.grid.solution.yaml">Integer dial</a>
+          · <code>workshop</code> ·
+          <a target="_blank" rel="noopener" href="../sources/L.p429-432.grid.json">Modules of tuples</a></li>
+      </ul>
+    </div>
+  </details>
+</main>
+</body>
+</html>

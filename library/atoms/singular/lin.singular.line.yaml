@@ -1,0 +1,27 @@
+id: lin.singular.line
+kind: statement
+cluster: singular
+status: draft
+body: For the panel and the normalised arrows v and u, Av = 25u. The image is the whole line ℝu,
+  giving rank one. The inputs producing zero are precisely those perpendicular to v.
+source:
+  path: library/sources/L.p417-420.singular.json
+  part: line
+references:
+- arche.singular.gain
+requires:
+- atom: lin.singular.panel
+  capability: read
+  reason: Use the fixed real 2 by 3 panel and its column convention.
+- atom: lin.singular.dots
+  capability: read
+  reason: Read real pairs and triples, dot products and unit vectors.
+- atom: lin.singular.response
+  capability: apply
+  reason: Use the common reading and both normalised directions for every real input.
+- atom: lin.rail.direction
+  capability: read
+  reason: A line through zero consists of all multiples of a nonzero direction.
+- atom: lin.rail.right
+  capability: read
+  reason: Read the perpendicular space by testing the dot product against its direction.

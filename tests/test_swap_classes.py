@@ -57,3 +57,22 @@ def test_new_labels_and_the_target_set_are_explained_at_direct_entry():
     assert needs("x.grp.slips.pin")["grp.foundations.subgroup-conventions"] == "read"
     assert needs("x.grp.slips.equation")["grp.slips.key"] == "read"
     assert needs("grp.slips.size.proof-action")["grp.cosets.index"] == "read"
+
+
+def test_coverage_keeps_both_proof_routes_and_the_two_returns_separate():
+    for block, group, unit, tasks, checks in (
+        ("A.p210-213", "passage_maps", "A.p210-213.printer", ["sort", "count", "pin"],
+         {"piles.proof": "piles", "size.proof-action": "byAction", "size.proof-cosets": "byCosets"}),
+        ("A.p214-217", "informal", "A.p214-217.q02", ["equation", "job"],
+         {"equation.proof": "equation"}),
+    ):
+        report = read("work.py", "coverage", "--edition", "A", "--passage", block, "--unit", block)
+        parts = report["detail"][group][unit]["parts"]
+        for part in tasks:
+            assert parts[part]["solutions"] == [f"x.grp.slips.{part}.solution"]
+        for proof, declaration in checks.items():
+            entry = report["formal"]["checks"]["grp.slips." + proof]
+            assert entry["declaration"] == "Arche.SwapClasses." + declaration
+            assert entry["test"] == "tests/swap_classes.lean"
+            assert entry["status"] == "scope-limited"
+        assert report["release"]["completed"] == 0

@@ -1,0 +1,33 @@
+id: top.net.inward.proof
+kind: proof
+cluster: top-nets
+status: draft
+body: Start inside the prescribed set itself. If U belongs to F choose u ∈ U. At every stage (B,
+  b) after (U, u) one has b ∈ B ⊆ U.
+source:
+  path: library/sources/B.x3.5.json
+  part: inward.proof
+references:
+- arche.net.recovery
+requires:
+- atom: top.net.filter
+  capability: apply
+  reason: At mark properness supplies a point.
+- atom: top.net.marks
+  capability: apply
+  reason: At stay unpack the comparison and the reading.
+- atom: top.net.record
+  capability: apply
+  reason: At stay use the same threshold for all later pairs.
+proves: top.net.inward
+steps:
+- id: mark
+  output: Mark U at u.
+- id: stay
+  output: All later readings lie in U.
+  after:
+  - mark
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.fromMember
+  scope: F ⊆ E(π) without any topology.

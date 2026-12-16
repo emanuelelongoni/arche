@@ -1,0 +1,16 @@
+id: top.net.filter
+kind: definition
+cluster: top-nets
+status: draft
+body: A filter on X is a nonempty family of subsets closed upwards and under binary intersections.
+  Proper means that ∅ is absent. The book asks for some member inside each intersection and defines
+  proper by omission of some subset.
+source:
+  path: library/sources/B.x3.5.json
+  part: filter
+references:
+- B.p059-062.filter
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Read upwards using ordinary inclusion of subsets of X.

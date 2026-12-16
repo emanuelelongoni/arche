@@ -1,0 +1,31 @@
+id: top.net.agree.proof
+kind: proof
+cluster: top-nets
+status: draft
+body: Keep x fixed. If π converges to x, each open containing x is recorded and so lies in F. Conversely
+  if F converges to x each such open belongs to F and so is recorded.
+source:
+  path: library/sources/B.x3.5.json
+  part: agree.proof
+references:
+- arche.net.recovery
+requires:
+- atom: top.net.limits
+  capability: apply
+  reason: In both directions test each open containing x.
+- atom: top.net.outward.proof
+  capability: apply
+  reason: From π convergence use E(π) ⊆ F.
+- atom: top.net.inward.proof
+  capability: apply
+  reason: From F convergence use F ⊆ E(π).
+proves: top.net.agree
+steps:
+- id: net
+  output: Every open neighbourhood lies in F.
+- id: filter
+  output: Conversely every open neighbourhood is recorded.
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.convergence
+  scope: No separation or countability hypotheses.

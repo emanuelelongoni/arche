@@ -1,0 +1,20 @@
+id: x.top.net.b.solution
+kind: solution
+cluster: top-nets
+status: draft
+body: Reverse inclusion is reflexive and transitive. Mark the whole space and then the intersection
+  for each pair. The two uses of properness justify the marks.
+source:
+  path: library/sources/B.x3.5.json
+  part: b.solution
+references:
+- arche.net.bounds
+requires:
+- atom: top.net.directed.proof
+  capability: apply
+  reason: Use the start and bound constructions.
+solves: x.top.net.b
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.index
+  scope: Nonempty and pairwise bounded for every proper filter.

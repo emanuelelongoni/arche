@@ -1,0 +1,31 @@
+id: top.net.strict.proof
+kind: proof
+cluster: top-nets
+status: draft
+body: Zero starts ℕ and the maximum bounds any pair. To reach target k, wait k steps. Indeed φ(0)
+  ≥ 0 and a strict step increases the index by at least one, so induction gives φ(k) ≥ k. The same
+  map is nondecreasing.
+source:
+  path: library/sources/B.x3.5.json
+  part: strict.proof
+references:
+- arche.net.slow
+requires:
+- atom: top.net.subnet
+  capability: apply
+  reason: At reach use nondecrease and hit or pass each index.
+- atom: top.net.arithmetic
+  capability: apply
+  reason: At pace induct on k and use discreteness of ℕ.
+proves: top.net.strict
+steps:
+- id: pace
+  output: After k steps the index is at least k.
+- id: reach
+  output: Use k itself as the waiting time.
+  after:
+  - pace
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.subsequence
+  scope: Includes directedness of ℕ, monotonicity, cofinality and the actual composite.

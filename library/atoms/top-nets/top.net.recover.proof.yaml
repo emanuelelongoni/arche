@@ -1,0 +1,28 @@
+id: top.net.recover.proof
+kind: proof
+cluster: top-nets
+status: draft
+body: Compare membership one subset at a time. Mark a member to put it in the record. Test every
+  mark of a starting set to put a recorded set in F.
+source:
+  path: library/sources/B.x3.5.json
+  part: recover.proof
+references:
+- arche.net.recovery
+requires:
+- atom: top.net.inward.proof
+  capability: apply
+  reason: Keep each requested promise.
+- atom: top.net.outward.proof
+  capability: apply
+  reason: Rule out any extra promise.
+proves: top.net.recover
+steps:
+- id: keep
+  output: F is included in E(π).
+- id: exclude
+  output: E(π) is included in F.
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.recover
+  scope: Family equality by the two inclusions.

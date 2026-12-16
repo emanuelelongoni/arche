@@ -1,0 +1,17 @@
+id: top.net.impossible
+kind: statement
+cluster: top-nets
+status: draft
+body: No net on any X has the improper filter as its record.
+source:
+  path: library/sources/B.x3.5.json
+  part: impossible
+references:
+- arche.net.switches
+requires:
+- atom: top.net.record
+  capability: read
+  reason: Read the existential starting stage.
+- atom: top.net.filter
+  capability: read
+  reason: The improper filter includes ∅.

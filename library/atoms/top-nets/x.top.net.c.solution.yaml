@@ -1,0 +1,23 @@
+id: x.top.net.c.solution
+kind: solution
+cluster: top-nets
+status: draft
+body: Part b makes π a net. Record a member from its own mark and enlarge the starting set to recover
+  every recorded member.
+source:
+  path: library/sources/B.x3.5.json
+  part: c.solution
+references:
+- arche.net.recovery
+requires:
+- atom: top.net.directed.proof
+  capability: apply
+  reason: Use b to license π as a net.
+- atom: top.net.recover.proof
+  capability: apply
+  reason: Use both inclusions of families.
+solves: x.top.net.c
+lean:
+  path: lean/Arche/Lessons/FilterNet.lean
+  declaration: Arche.FilterNet.recover
+  scope: Use index for the net premise and recover for the equality.

@@ -99,6 +99,7 @@ import Arche.Lessons.Rings.ZeroDivisors
 import Arche.Lessons.Rings.Splitting
 import Arche.Lessons.Rings.Spectrum
 import Arche.Lessons.Rings.ForcedMaps
+import Arche.Lessons.Rings.Content
 import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
 import Arche.Lessons.Loops

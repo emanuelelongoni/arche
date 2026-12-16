@@ -1,0 +1,21 @@
+id: ring.content.maps
+kind: explanation
+cluster: ring-content
+status: draft
+body: Apply a ring map coefficient by coefficient, keeping X fixed. The resulting map on polynomial
+  rings preserves multiplication.
+source:
+  path: library/sources/R.p151-154.polynomials.json
+  part: maps
+references:
+- R.p151-154.maps
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Use a unital map of coefficient rings.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Distinguish coefficients from the indeterminate.
+annotations:
+  quoted:
+  - Polynomial.map_mul and Polynomial.coeff_map.

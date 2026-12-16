@@ -1,0 +1,45 @@
+id: x.ring.content.product.solution
+kind: solution
+cluster: ring-content
+status: draft
+body: Take out 3 and 2 respectively. In 2X + 3 and 3X + 2 a common coefficient divisor divides 3
+  − 2 = 1. Gauss says their product is primitive, so the outside 6 gives exactly the content. The
+  cross terms 24X and 54X give 36X² + 78X + 36. Since 78 = 2·36 + 6 and 36 = 6·6, the gcd is 6.
+source:
+  path: library/sources/R.p155-158.gauss.json
+  part: product.solution
+references:
+- arche.content.product.answer
+requires:
+- atom: ring.content.gcd
+  capability: apply
+  reason: Take out the two positive contents, check by subtraction and scale by 6.
+- atom: ring.content.gauss
+  capability: apply
+  reason: Exclude an extra factor after regrouping, before expanding.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Multiply out the two lines, collecting both cross terms.
+solves: x.ring.content.product
+lean:
+  path: lean/Arche/Lessons/Rings/Content.lean
+  declaration: Arche.RingContent.productCheck
+  scope: Use extractThree and otherPart in shortcut, apply gauss and scale. Expand both cross terms,
+    then run the Euclidean gcd check on the repeated outer coefficient and 78.
+steps:
+- id: inside
+  output: The parts 2X + 3 and 3X + 2 are primitive.
+- id: regroup
+  output: The original product is 6 times the product of those two parts.
+  after:
+  - inside
+- id: gauss
+  output: That remaining product is primitive. Scaling gives content 6.
+  after:
+  - regroup
+- id: expand
+  output: The cross terms give 78X.
+- id: check
+  output: The outer coefficients are 36. Euclidean division gives gcd 6.
+  after:
+  - expand

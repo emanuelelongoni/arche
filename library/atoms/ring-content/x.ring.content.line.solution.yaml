@@ -1,0 +1,68 @@
+id: x.ring.content.line.solution
+kind: solution
+cluster: ring-content
+status: draft
+body: Extract 3, leaving the primitive 2X + 3. Both lines are nonunits in both rings. In ℤ[X] the
+  displayed split uses two nonunits, so 6X + 9 is reducible and not prime. In ℚ[X] the factor 3
+  has inverse 1/3. Checking that split alone would be insufficient. The degree argument handles
+  all splits, making both lines irreducible there. Only 2X + 3 is primitive, so use the primitive
+  comparison for that line to obtain integer irreducibility. The irreducibles here are prime by
+  unique factorisation. The original line refutes unconditional transfer.
+source:
+  path: library/sources/R.p155-158.gauss.json
+  part: line.solution
+references:
+- arche.content.line.answer
+requires:
+- atom: ring.content.extract.proof
+  capability: apply
+  reason: Obtain the exact content and the primitive part.
+- atom: ring.content.units
+  capability: apply
+  reason: Test the two lines and the constant factor.
+- atom: ring.forced.rationals
+  capability: apply
+  reason: Invert 3 and regard the integer coefficients as rationals.
+- atom: ring.content.maps
+  capability: apply
+  reason: Read the same displayed factorisation in ℚ[X].
+- atom: ring.content.linear.proof
+  capability: apply
+  reason: Settle all rational splits of each line.
+- atom: ring.content.transfer
+  capability: apply
+  reason: Use the rational to integer implication only on the primitive part.
+- atom: ring.content.inheritance
+  capability: apply
+  reason: Pass the given unique factorisations of ℤ and ℚ to their polynomial rings.
+- atom: ring.content.ufd
+  capability: apply
+  reason: Convert positive and negative irreducibility verdicts into prime verdicts.
+- atom: ring.content.naive.witness
+  capability: apply
+  reason: Refute the last proposed inference on 6X + 9.
+solves: x.ring.content.line
+lean:
+  path: lean/Arche/Lessons/Rings/Content.lean
+  declaration: Arche.RingContent.lineCheck
+  scope: Assemble extractThree, overIntegers, overRationals, companion and failedTransfer. Both
+    lines in both rings, including the inverse to 3 and the precise failed implication.
+steps:
+- id: content
+  output: Take out the content.
+- id: integer
+  output: Identify two nonunits and reject irreducibility and primeness.
+  after:
+  - content
+- id: rational
+  output: Test 3 by its inverse and both lines by degree.
+- id: companion
+  output: Apply the primitive comparison and the unique factorisation criterion.
+  after:
+  - content
+  - rational
+- id: return
+  output: Reject the unconditional inference.
+  after:
+  - integer
+  - rational

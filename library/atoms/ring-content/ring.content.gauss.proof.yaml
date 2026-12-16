@@ -1,0 +1,54 @@
+id: ring.content.gauss.proof
+kind: proof
+cluster: ring-content
+status: draft
+body: A new common prime would annihilate the product after reducing coefficients. If a nonunit
+  divides all coefficients, choose a positive prime p dividing that nonunit. Even zero has such
+  a divisor. The product reduces to zero modulo p. Over the field of residues a polynomial product
+  can vanish only if a factor vanishes. All coefficients of that factor would be divisible by p,
+  contradicting primitivity.
+source:
+  path: library/sources/R.p155-158.gauss.json
+  part: gauss.proof
+references:
+- R.p155-158.reduction
+requires:
+- atom: ring.content.gcd
+  capability: apply
+  reason: Read the failure as a nonunit common divisor. Contradict a factor’s primitivity at the
+    end.
+- atom: ring.content.prime-divisor
+  capability: apply
+  reason: Choose the positive prime p dividing the common divisor.
+- atom: ring.content.maps
+  capability: apply
+  reason: At reduction, compare the image of the product with the product of the images.
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Reduce each coefficient in the field of residues modulo p. An integer maps to zero exactly
+    when it is a multiple of p.
+- atom: ring.content.domain
+  capability: apply
+  reason: Use the domain assertion for polynomials over the prime field.
+proves: ring.content.gauss
+lean:
+  path: lean/Arche/Lessons/Rings/Content.lean
+  declaration: Arche.RingContent.gauss
+  scope: All primitive integer polynomials. vanishes translates coefficient divisibility in both
+    directions. Reduce their product modulo a prime and use the domain property. No appeal to multiplicativity
+    of content.
+steps:
+- id: prime
+  output: A positive prime p divides the common nonunit.
+- id: reduce
+  output: The product becomes zero modulo p.
+  after:
+  - prime
+- id: domain
+  output: One factor reduces to zero.
+  after:
+  - reduce
+- id: back
+  output: The same p divides every coefficient of a primitive factor.
+  after:
+  - domain

@@ -1,0 +1,15 @@
+id: ring.content.unique
+kind: definition
+cluster: ring-content
+status: draft
+body: A domain has unique factorisation when every nonzero nonunit factors into irreducibles, uniquely
+  up to reordering and multiplying factors by units.
+source:
+  path: library/sources/R.p119-122.factorisations.json
+  part: unique
+references:
+- R.p119-122.factorisations
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Specify what counts as an irreducible factor.

@@ -1,0 +1,28 @@
+id: x.ring.content.line
+kind: problem
+cluster: ring-content
+status: draft
+body: Test 6X + 9 for being a unit, irreducible and prime in ℤ[X] and ℚ[X]. Explain why checking
+  one proposed split might leave work to do. Find its content over ℤ. Divide it out and repeat the
+  tests on the primitive part in both rings. Can you infer irreducibility over ℤ from irreducibility
+  over ℚ for all nonconstant integer polynomials?
+source:
+  path: library/sources/R.p155-158.gauss.json
+  part: line
+references:
+- arche.content.line
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: State the three tests inside each ring.
+- atom: ring.content.gcd
+  capability: read
+  reason: Interpret content and the primitive part.
+- atom: ring.forced.rationals
+  capability: read
+  reason: Retain the same integer coefficients inside ℚ.
+task:
+  allowed: Ordinary degree and unit facts, unique factorisation for these rings, Roman 6.13.
+  hints:
+  - ring.content.line-hint1
+  - ring.content.line-hint2

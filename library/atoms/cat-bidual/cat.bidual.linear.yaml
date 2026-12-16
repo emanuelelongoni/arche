@@ -1,0 +1,17 @@
+id: cat.bidual.linear
+kind: statement
+cluster: cat-bidual
+status: draft
+body: Evaluation is a linear map E_V ∶ V → V** over K in every dimension.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: linear
+references:
+- arche.bidual.challenge.answer
+requires:
+- atom: cat.bidual.evaluation
+  capability: read
+  reason: Identify the evaluation rule.
+- atom: lin.maps.linear
+  capability: read
+  reason: Recognise both linearity tests.

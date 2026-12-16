@@ -1,0 +1,20 @@
+id: cat.bidual.doubling
+kind: refuted-claim
+cluster: cat-bidual
+status: draft
+body: For f(x) = 2x on ℝ and J₁ the matching for basis (1), J₁ ∘ f = (f⁻¹)* ∘ J₁.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: doubling
+references:
+- arche.bidual.single.answer
+requires:
+- atom: cat.bidual.matching
+  capability: read
+  reason: Read the specified component.
+- atom: cat.bidual.forward
+  capability: read
+  reason: Read the action of the restricted functor.
+- atom: cat.products.arrows
+  capability: read
+  reason: Compare the composites.

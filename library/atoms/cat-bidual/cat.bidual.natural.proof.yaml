@@ -1,0 +1,58 @@
+id: cat.bidual.natural.proof
+kind: proof
+cluster: cat-bidual
+status: draft
+body: Use the evaluation square and invertibility at each object. Compose on the left with E_W⁻¹
+  and on the right with E_V⁻¹ to get f ∘ E_V⁻¹ = E_W⁻¹ ∘ f**. Thus the inverses are natural,
+  and both composites are identity transformations componentwise.
+source:
+  path: library/sources/S.p317-320.natural.json
+  part: natural.proof
+references:
+- S.p317-320.inverse
+requires:
+- atom: cat.bidual.level
+  capability: apply
+  reason: Work in one fixed universe.
+- atom: cat.bidual.finite
+  capability: apply
+  reason: Both successive duals have finite bases.
+- atom: cat.bidual.iso
+  capability: apply
+  reason: Combine compatible components.
+- atom: cat.bidual.functors
+  capability: apply
+  reason: Compose transformations componentwise.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Cancel inverse pairs by the identity laws.
+- atom: cat.bidual.variance.proof
+  capability: apply
+  reason: Give D its arrow action and both laws.
+- atom: cat.bidual.square.proof
+  capability: apply
+  reason: Use the equality for each f.
+- atom: cat.bidual.invertible.proof
+  capability: apply
+  reason: Invert every component.
+proves: cat.bidual.natural
+steps:
+- id: restrict
+  output: Keep both functors in the finite category.
+- id: compare
+  output: Take the same evaluation square with invertible sides.
+  after:
+  - restrict
+- id: reverse
+  output: Cancel the sides to obtain inverse naturality.
+  after:
+  - compare
+- id: compose
+  output: Read both inverse equations componentwise.
+  after:
+  - reverse
+lean:
+  declaration: Arche.Bidual.natural
+  path: lean/Arche/Lessons/Category/Bidual.lean
+  scope: component uses reversible, NatIso.ofComponents takes square and composes with the component
+    inverses.

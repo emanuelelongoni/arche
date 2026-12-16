@@ -1,0 +1,18 @@
+id: cat.bidual.variance-note
+kind: definition
+cluster: cat-bidual
+status: draft
+body: A contravariant functor on C is read as a functor out of Cᵒᵖ. Input arrows reverse and
+  the order in a composite reverses with them.
+source:
+  path: library/sources/S.p345-348.functors.json
+  part: variance-note
+references:
+- S.p345-348.functors
+requires:
+- atom: cat.forget.functor
+  capability: read
+  reason: Check identities and compositions after reversing the input.
+- atom: cat.square.opposite
+  capability: read
+  reason: Read a reversed arrow even in the absence of an inverse.

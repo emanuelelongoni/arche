@@ -1,0 +1,38 @@
+id: cat.bidual.slide.proof
+kind: proof
+cluster: cat-bidual
+status: draft
+body: For each y, first-slot linearity makes k_y a functional. For every x, P*(k_y)(x) = k_y(Px)
+  = ⟨Px, y⟩ = ⟨x, Py⟩ = k_(Py)(x). Compare at all x.
+source:
+  path: library/sources/S.p305-308.bidual.json
+  part: slide.proof
+references:
+- arche.bidual.rail.answer
+requires:
+- atom: lin.rail.inner
+  capability: apply
+  reason: Use first-slot linearity.
+- atom: cat.bidual.pull
+  capability: apply
+  reason: Compute P* by precomposition.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compare values at all x.
+proves: cat.bidual.slide
+steps:
+- id: read
+  output: Apply the functional to Px.
+- id: slide
+  output: Use the supplied equation.
+  after:
+  - read
+- id: name
+  output: Recognise the functional at all x.
+  after:
+  - slide
+lean:
+  declaration: Arche.Bidual.projection
+  path: lean/Arche/Lessons/Category/Bidual.lean
+  scope: The first conjunct uses only the supplied sliding identity, with ruler taking the printed
+    slots in reverse Lean order.

@@ -1,0 +1,18 @@
+id: cat.bidual.equivalence
+kind: definition
+cluster: cat-bidual
+status: draft
+body: An equivalence of C with D is given by functors F ∶ C → D and G ∶ D → C with natural isomorphisms
+  comparing GF and FG to the respective identities.
+source:
+  path: library/sources/S.p333-336.equivalence.json
+  part: equivalence
+references:
+- S.p333-336.equivalence
+requires:
+- atom: cat.forget.functor
+  capability: read
+  reason: Compose the object and arrow assignments.
+- atom: cat.bidual.iso
+  capability: read
+  reason: Each comparison must be natural and invertible.

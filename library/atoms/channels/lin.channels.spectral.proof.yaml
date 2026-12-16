@@ -1,0 +1,55 @@
+id: lin.channels.spectral.proof
+kind: proof
+cluster: channels
+status: draft
+body: Gather orthonormal bases of the eigenspaces. Distinct ones are mutually orthogonal and their
+  span has no remaining orthogonal direction. By finite-dimensional orthogonal decomposition the
+  collected basis fills the space and each member retains its eigenvalue.
+source:
+  path: library/sources/L.p314-317.eigenbasis.json
+  part: spectral.proof
+references:
+- arche.channels.gather
+proves: lin.channels.spectral
+requires:
+- atom: lin.channels.normal
+  capability: read
+  reason: Read normality as commutation with the adjoint on the finite-dimensional complex inner
+    product space.
+- atom: lin.channels.basis
+  capability: read
+  reason: Interpret an orthonormal basis of eigenvectors and the diagonal entries.
+- atom: lin.channels.spaces
+  capability: read
+  reason: Read the eigenvector equation also at the zero vector.
+- atom: lin.channels.complement
+  capability: read
+  reason: Use P for the common orthogonal complement of the eigenspaces.
+- atom: lin.channels.separate
+  capability: apply
+  reason: Obtain orthogonality across different eigenvalues.
+- atom: lin.channels.fill
+  capability: apply
+  reason: Rule out any remaining orthogonal direction.
+- atom: grp.linear.orthogonal-complement-decomposition
+  capability: apply
+  reason: Pass from zero orthogonal complement to a spanning family in finite dimension.
+- atom: lin.channels.collect
+  capability: apply
+  reason: Pass to a full orthonormal basis chosen within the eigenspaces.
+steps:
+- id: family
+  output: Separate distinct eigenspaces.
+- id: full
+  output: Use their zero common orthogonal complement.
+  after:
+  - family
+- id: orthonormal
+  output: Collect orthonormal bases and retain the eigenvector equations.
+  after:
+  - full
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.orthonormal
+  scope: An actual orthonormal basis and an eigenvalue equation at each index, including the empty
+    basis.

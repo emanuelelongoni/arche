@@ -1,0 +1,39 @@
+id: x.lin.channels.audit
+kind: problem
+cluster: channels
+status: draft
+body: One tick T on a seven-dimensional complex inner product space satisfies T⁴ = 0. A measurement
+  says dim ker T = 3. Does the minimal polynomial split? Could T be normal? Under that proposal
+  predict the diagonal entries and first reading.
+source:
+  path: library/sources/L.p314-317.eigenbasis.json
+  part: audit
+references:
+- arche.channels.audit
+requires:
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.channels.normal
+  capability: read
+  reason: Read normality as commutation with the adjoint on the finite-dimensional complex inner
+    product space.
+- atom: lin.rail.adjoint
+  capability: read
+  reason: Read T* by its defining identity ⟨Tx,y⟩ = ⟨x,T*y⟩.
+- atom: lin.channels.basis
+  capability: read
+  reason: Interpret an orthonormal basis of eigenvectors and the diagonal entries.
+- atom: lin.channels.split
+  capability: read
+  reason: Interpret a factorisation over the original coefficient field.
+- atom: lin.turn.minimal
+  capability: read
+  reason: Use the least monic annihilator, substituting the operator for t and scalar identities
+    for constants.
+task:
+  allowed: Use polynomial divisibility and the finite-dimensional complex spectral theorem. The
+    latter has a separate proof.
+  hints:
+  - lin.channels.audit-hint1
+  - lin.channels.audit-hint2

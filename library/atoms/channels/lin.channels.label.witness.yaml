@@ -1,0 +1,49 @@
+id: lin.channels.label.witness
+kind: witness
+cluster: channels
+status: draft
+body: A³ = 0 and B² = 0 by the row bounds. Both dimensions are four, so both nilpotent labels are
+  t⁴. At tick one each row contributes one for a total of two in either box. At tick two A contributes
+  2 + 1 and B contributes 2 + 2.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: label.witness
+references:
+- arche.channels.distinguish
+requires:
+- atom: lin.channels.boxes
+  capability: read
+  reason: Keep both sets of row lengths and tick rules fixed.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.turn.det
+  capability: read
+  reason: Use the convention χ(t) = det(tI − T), with T expressed in a basis.
+- atom: lin.channels.iterate
+  capability: apply
+  reason: Check that three shifts empty both A rows and two empty both B rows.
+- atom: lin.channels.charpoly
+  capability: apply
+  reason: Apply the theorem separately to these two nilpotent operators of dimension four.
+- atom: lin.channels.count
+  capability: apply
+  reason: Sum the two minima at ticks one and two in each box.
+steps:
+- id: stop
+  output: Check A³ = 0 and B² = 0.
+- id: polynomial
+  output: Sum the row lengths and apply the nilpotent characteristic polynomial formula.
+  after:
+  - stop
+- id: twins
+  output: Compare the two pairs of nullities.
+  after:
+  - polynomial
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.twins
+  scope: Two vanishing powers, both characteristic polynomials and their equality, four kernel dimensions
+    and the inequality at tick two.
+refutes: lin.channels.label
+object: lin.channels.boxes

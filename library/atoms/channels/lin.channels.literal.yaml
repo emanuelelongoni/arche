@@ -1,0 +1,21 @@
+id: lin.channels.literal
+kind: refuted-claim
+cluster: channels
+status: draft
+body: For every finite family of positive row lengths and every positive k, the number of lengths
+  strictly below k equals the drop (dₖ − dₖ₋₁) − (dₖ₊₁ − dₖ).
+source:
+  path: library/sources/L.p370-373.count.json
+  part: literal
+references:
+- L.p370-373.subtract
+requires:
+- atom: lin.channels.rows
+  capability: read
+  reason: Use one row for each zero block and number slots from the left.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.channels.legend
+  capability: read
+  reason: Read the strict comparison in the first definition literally.

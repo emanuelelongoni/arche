@@ -1,0 +1,28 @@
+id: x.lin.channels.report
+kind: problem
+cluster: channels
+status: draft
+body: A linear tick N acts by independent left shifts with right zero fill in some coordinates on
+  seven complex slots. Every input vanishes by tick four. Kernel dimensions after ticks 1 through
+  4 are 3, 5, 6, 7. Recover every positive channel length with multiplicity and justify uniqueness
+  up to order.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: report
+references:
+- arche.channels.report
+requires:
+- atom: lin.channels.rows
+  capability: read
+  reason: Use one row for each zero block and number slots from the left.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.turn.fields
+  capability: read
+  reason: Use complex entries including zero and the complex field operations.
+task:
+  allowed: Count free coordinates. You are given the existence of the channels.
+  hints:
+  - lin.channels.report-hint1
+  - lin.channels.report-hint2

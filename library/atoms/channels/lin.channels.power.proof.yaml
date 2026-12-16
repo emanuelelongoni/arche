@@ -1,0 +1,40 @@
+id: lin.channels.power.proof
+kind: proof
+cluster: channels
+status: draft
+body: Substitution into tᵏ gives Nᵏ = 0. The minimal polynomial therefore divides this nonzero product
+  of k copies of t. Splitting passes to the divisor.
+source:
+  path: library/sources/L.p366-369.channels.json
+  part: power.proof
+references:
+- arche.channels.power
+proves: lin.channels.power
+requires:
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.turn.minimal
+  capability: apply
+  reason: Evaluate the power polynomial on N.
+- atom: lin.channels.polynomial
+  capability: apply
+  reason: Apply annihilator divisibility, then splitting for a divisor of a nonzero polynomial.
+- atom: lin.channels.split
+  capability: apply
+  reason: Read tᵏ as a split polynomial, allowing the empty product.
+steps:
+- id: annihilate
+  output: Substitute N into tᵏ.
+- id: divide
+  output: Obtain minimal polynomial divisibility.
+  after:
+  - annihilate
+- id: splitPower
+  output: Use splitting of the nonzero power.
+  after:
+  - divide
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.splitPower
+  scope: Both conclusions for every operator with a given vanishing power over an arbitrary field.

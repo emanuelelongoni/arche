@@ -1,0 +1,24 @@
+id: lin.channels.basis
+kind: definition
+cluster: channels
+status: draft
+body: An orthonormal eigenbasis is a basis of pairwise orthogonal unit vectors with each vector
+  v taken by T to a scalar multiple zv. The scalars z are the diagonal entries in this basis.
+source:
+  path: library/sources/L.p314-317.eigenbasis.json
+  part: basis
+references:
+- arche.channels.gather
+requires:
+- atom: lin.coords.basis
+  capability: read
+  reason: Read spanning, independence and unique coordinates.
+- atom: lin.rail.length
+  capability: read
+  reason: Interpret unit length.
+- atom: lin.rail.right
+  capability: read
+  reason: Interpret orthogonality by vanishing of the inner product.
+- atom: lin.turn.eigen
+  capability: read
+  reason: Read Tv = zv and require nonzero v when calling it an eigenvector.

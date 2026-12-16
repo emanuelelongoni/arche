@@ -37,6 +37,13 @@ matching and gluing squares in another tab and return to your prediction.
 Notes last until reload. The [proof guide](../evidence/two-maps.md)
 includes answers. Native hints and solutions work offline without scripts.
 
+[How many steps to silence?](channels.html) asks you to reconstruct a
+sealed recorder. Start at [two boxes](channels.html#pair) to test the
+labels, or [inspect the certificate](channels.html#normal) and work back.
+Each task works offline with or without scripts. Close the detour tab
+to resume your notes. The [proof guide](../evidence/channels.md) includes
+answers and a discrepancy in Roman’s notation.
+
 In [Where should the hook stop?](rail.html), defend a stop against
 every rival. Start from [any line](rail.html#line), try the
 [complex pair](rail.html#phase), solve [Roman I, Exercise 6.14](rail.html#adjoint)

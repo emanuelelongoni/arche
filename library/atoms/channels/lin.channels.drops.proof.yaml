@@ -1,0 +1,34 @@
+id: lin.channels.drops.proof
+kind: proof
+cluster: channels
+status: draft
+body: Among rows reaching k, count separately those that end there and those that continue. The
+  continuing rows occur in both increases. Removing their count leaves the exact multiplicity.
+source:
+  path: library/sources/L.p370-373.count.json
+  part: drops.proof
+references:
+- arche.channels.read
+proves: lin.channels.drops
+requires:
+- atom: lin.channels.rows
+  capability: read
+  reason: Use one row for each zero block and number slots from the left.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Interpret powers, zero maps and kernel dimensions.
+- atom: lin.channels.rises
+  capability: apply
+  reason: Use the tail counts at both k and k + 1.
+steps:
+- id: splitCount
+  output: Separate rows ending at the slot from those reaching the next one.
+- id: drops
+  output: Remove the latter summand and count the former rows.
+  after:
+  - splitCount
+lean:
+  path: lean/Arche/Lessons/Linear/Channels.lean
+  declaration: Arche.Channels.drops
+  scope: Cardinality of the exact-size filter for any positive k and any coordinate equivalence
+    with the one-step rule.

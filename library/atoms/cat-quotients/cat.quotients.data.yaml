@@ -1,0 +1,27 @@
+id: cat.quotients.data
+kind: example
+cluster: cat-quotients
+status: draft
+body: Relate tickets when their printed destinations agree. By inspection of the three destinations,
+  tickets a and b have class {a, b}, while c has class {c}.
+  This exhausts the piles. Both destinations occur, on a and c.
+source:
+  path: library/sources/A.p037-040.decomposition.json
+  part: data
+references:
+- arche.quotients.check
+requires:
+- atom: cat.quotients.tickets
+  capability: apply
+  reason: Read all three destinations.
+- atom: cat.quotients.same
+  capability: apply
+  reason: Equality of printed destinations defines the relation used for the classes.
+- atom: cat.quotients.classes
+  capability: apply
+  reason: Collect tickets agreeing with each ticket.
+object: cat.quotients.tickets
+lean:
+  declaration: Arche.SetQuotients.ticketData
+  path: lean/Arche/Lessons/Category/SetQuotients.lean
+  scope: Actual subsets, equality of a and b classes, exhaustion and surjectivity.

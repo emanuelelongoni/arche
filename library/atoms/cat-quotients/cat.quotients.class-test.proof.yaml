@@ -1,0 +1,29 @@
+id: cat.quotients.class-test.proof
+kind: proof
+cluster: cat-quotients
+status: draft
+body: Test membership of a itself. From [a] = [b] and reflexivity, a belongs to [b]. Conversely if a
+  ∼ b, any x ∼ a satisfies x ∼ b by transitivity. For the other inclusion use symmetry first. The same
+  members give equal classes.
+source:
+  path: library/sources/A.p029-032.classes.json
+  part: class-test.proof
+references:
+- arche.quotients.test
+requires:
+- atom: cat.quotients.classes
+  capability: apply
+  reason: Read membership in [b] as relation to b and apply all three laws.
+- atom: cat.quotients.sets
+  capability: apply
+  reason: Mutual inclusion gives equality of the literal subsets.
+proves: cat.quotients.class-test
+steps:
+- id: member
+  output: Reflexivity recovers a ∼ b from class equality.
+- id: both
+  output: Transitivity and symmetry give both inclusions from a ∼ b.
+lean:
+  declaration: Arche.SetQuotients.classTest
+  path: lean/Arche/Lessons/Category/SetQuotients.lean
+  scope: Both implications for arbitrary setoids, with extensional equality of actual subsets.

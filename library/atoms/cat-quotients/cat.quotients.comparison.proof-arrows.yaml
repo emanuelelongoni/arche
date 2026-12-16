@@ -1,0 +1,50 @@
+id: cat.quotients.comparison.proof-arrows
+kind: proof
+cluster: cat-quotients
+status: draft
+body: Use the two initial pairs in the same category. The class law makes (π, Q) initial and the image
+  law makes (r, I) initial for the same relation. Their comparison gives a bijection u with u ∘ π = r.
+  The class law with request r forces uniqueness among all compatible maps. Restore the target by ι ∘
+  r = f. The projection is onto and ι preserves each value so is injective.
+source:
+  path: library/sources/A.p057-060.claim.json
+  part: comparison.proof-arrows
+references:
+- A.p057-060.revisit
+requires:
+- atom: cat.quotients.class-law
+  capability: apply
+  reason: Take the first pair and use its outgoing uniqueness at r.
+- atom: cat.quotients.image-law
+  capability: apply
+  reason: The reverse arrow requires initiality of the image for this relation.
+- atom: cat.quotients.compare-initial
+  capability: apply
+  reason: Obtain bijectivity before computing values.
+- atom: cat.quotients.projection
+  capability: apply
+  reason: Record the surjectivity in the decomposition.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: Include each image value back into B.
+proves: cat.quotients.comparison
+steps:
+- id: pairs
+  output: Both pairs are initial for one relation.
+- id: compare
+  output: Obtain a compatible bijection.
+  after:
+  - pairs
+- id: unique
+  output: Fix u even among all compatible maps.
+  after:
+  - pairs
+- id: restore
+  output: Include the image back into B.
+  after:
+  - compare
+  - unique
+lean:
+  declaration: Arche.SetQuotients.byArrows
+  path: lean/Arche/Lessons/Category/SetQuotients.lean
+  scope: Use both initiality proofs and compareInitial, then recover with the unique triangle.

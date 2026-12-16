@@ -91,6 +91,7 @@ import Arche.Lessons.Frobenius
 import Arche.Lessons.SwapField
 import Arche.Lessons.Involution
 import Arche.Lessons.TowerBasis
+import Arche.Lessons.RootChoices
 import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.ZeroDivisors
@@ -109,3 +110,4 @@ import Arche.Lessons.Rings.Witt
 import Arche.Lessons.Rings.WittConventions
 import Arche.Lessons.Rings.Residues
 import Arche.Lessons.Balance
+import Arche.Lessons.Factors

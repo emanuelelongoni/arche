@@ -1,0 +1,20 @@
+id: fld.choices.real-facts
+kind: explanation
+cluster: root-choices
+status: draft
+body: Work with ℚ inside ℝ inside ℂ. Use the irrationality of the real cube root of 2, strict increase
+  of cubing on ℝ, separability of irreducibles in characteristic zero and algebraic closedness of
+  ℂ. Splitting survives field inclusions.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: real-facts
+references:
+- arche.choices.cube.answer
+requires:
+- atom: fld.choices.splitting
+  capability: read
+  reason: Test where the linear factors live.
+annotations:
+  quoted:
+  - Real.rpow_inv_natCast_pow, norm_num for Irrational, Odd.pow_injective, Irreducible.separable,
+    Complex.isAlgClosed and Polynomial.Splits.map.

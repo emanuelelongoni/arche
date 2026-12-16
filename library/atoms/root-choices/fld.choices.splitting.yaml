@@ -1,0 +1,17 @@
+id: fld.choices.splitting
+kind: definition
+cluster: root-choices
+status: draft
+body: A nonconstant polynomial splits in a target if, after transporting coefficients, it factors
+  there into linear factors. Repetitions are allowed. A polynomial is separable if its roots in
+  a splitting field are simple. A field is algebraically closed if every nonconstant polynomial
+  splits there. An algebraic closure of K is an algebraically closed algebraic extension of K.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: splitting
+references:
+- F.p073-076.split
+requires:
+- atom: fld.choices.generator
+  capability: read
+  reason: Use transported coefficients when the target is specified by a map.

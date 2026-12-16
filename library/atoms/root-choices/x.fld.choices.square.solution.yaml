@@ -1,0 +1,25 @@
+id: x.fld.choices.square.solution
+kind: solution
+cluster: root-choices
+status: draft
+body: The degree difference excludes squares equal to t. The minimal polynomial X² − t gives degree
+  two but has only one distinct root in the closure, hence just one embedding. It is inseparable.
+  The extension is purely inseparable since b² belongs to K, and is normal. The shortcut counts
+  a name twice.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: square.solution
+references:
+- arche.choices.square.answer
+requires:
+- atom: fld.choices.no-square.proof
+  capability: apply
+  reason: Do the parity test on the base field.
+- atom: fld.choices.shortcut.witness
+  capability: apply
+  reason: Check all remaining parts for a root in the fixed closure.
+solves: x.fld.choices.square
+lean:
+  path: lean/Arche/Lessons/RootChoices.lean
+  declaration: Arche.RootChoices.squareCase
+  scope: For each b squaring to t, including the repeated factorisation and both field properties.

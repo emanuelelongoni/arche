@@ -1,0 +1,53 @@
+id: grp.factors.board.solution
+kind: solution
+cluster: board-factors
+status: draft
+body: Insert the two kernels and read the four coordinates on the quotients. Match the first position
+  with the second on the opposite side. These simple abelian factors make both chains composition
+  series and either witnesses solvability. They refine G > 0, whose single factor was G/0. Only the two refined lists are matched.
+source:
+  path: library/study/factors.html
+  first: 71
+  last: 101
+references:
+- grp.series.jordan-holder
+- grp.series.eg-equivalent-series
+- grp.solvable.solvable-equivalent-definitions
+requires:
+- atom: grp.factors.maps
+  capability: apply
+  reason: Identify both chains and the groups on all four steps.
+- atom: grp.factors.cross
+  capability: apply
+  reason: Use simplicity and the two crossed isomorphisms.
+- atom: grp.series.refinement
+  capability: apply
+  reason: Track the old terms in order, allowing an extra copy.
+- atom: grp.series.composition-series
+  capability: apply
+  reason: Test each successive factor for simplicity.
+- atom: grp.solvable.solvable-group
+  capability: apply
+  reason: Use the existence of an abelian series in clause (b).
+solves: grp.factors.board
+steps:
+- id: maps
+  output: The two distinct kernels give the four quotients.
+- id: cross
+  output: Match the simple factors.
+  after:
+  - maps
+- id: board
+  output: Keep the two endpoints, and use the abelian factors for solvability.
+  after:
+  - cross
+relations:
+- relation: illuminates
+  target: grp.solvable.finite-abelian-series-and-prime-order-composition-factors
+  reason: Both two-step lists supply abelian series directly. No passage from one series to all
+    is used.
+lean:
+  path: lean/Arche/Lessons/Factors.lean
+  declaration: Arche.Factors.board
+  scope: Normality, refinements, two abelian series and solvability. The maps and cross declarations
+    carry the strictness, identifications, simplicity and matches.

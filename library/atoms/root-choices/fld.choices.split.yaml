@@ -1,0 +1,18 @@
+id: fld.choices.split
+kind: statement
+cluster: root-choices
+status: draft
+body: 'If m^σ splits in L then the extension count equals the separable degree of m and equals [K(a)
+  : K] exactly when m is separable.'
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: split
+references:
+- F.p065-068.distinct
+requires:
+- atom: fld.choices.splitting
+  capability: read
+  reason: Use the given target for the split condition.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Compare with basis length.

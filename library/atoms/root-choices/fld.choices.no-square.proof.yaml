@@ -1,0 +1,27 @@
+id: fld.choices.no-square.proof
+kind: proof
+cluster: root-choices
+status: draft
+body: Track parity of the degree difference. A square root of the nonzero t would be nonzero. Its
+  square has twice its degree difference, but t has difference one. No integer doubles to one.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: no-square.proof
+references:
+- arche.choices.square.answer
+requires:
+- atom: fld.choices.difference
+  capability: apply
+  reason: Apply additivity at two equal nonzero factors and compare with t.
+proves: fld.choices.no-square
+steps:
+- id: nonzero
+  output: Exclude a zero square root.
+- id: parity
+  output: The degree difference of the square cannot be one.
+  after:
+  - nonzero
+lean:
+  path: lean/Arche/Lessons/RootChoices.lean
+  declaration: Arche.RootChoices.noSquare
+  scope: Exclude every rational function using integer degree.

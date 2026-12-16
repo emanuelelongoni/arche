@@ -706,6 +706,14 @@ the first answer depended on having every position available.
 Both questions work offline. Notes last until reload. The
 [proof guide](../evidence/sequence-rings.md) contains answers.
 
+## Where does a polynomial vanish? · M080
+
+Try [two dots](vanishing.html#dots) before opening the
+[finite argument](vanishing.html#both), or begin with the
+[field question](vanishing.html#field). Keep this tab open while
+visiting a different field problem. Notes last until reload. The
+[proof guide](../evidence/vanishing.md) contains answers.
+
 ## Keep an attempt open while checking a proof
 
 Keep the lesson tab open. An evidence link can download a file or open

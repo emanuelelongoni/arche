@@ -1,0 +1,48 @@
+id: x.geo.vanish.field
+kind: problem
+cluster: vanishing
+status: draft
+body: Use B = (X² + 1) in ℝ[X]. (1) Draw its real locus and compare Iℝ(Vℝ(B)) with √B. Is B radical?
+  Does recovery hold for all radical ideals over their own fields? (2) Allow complex inputs. Determine
+  both roots and their minimal polynomials over ℝ. Are the roots conjugate over ℝ? Find an automorphism
+  of ℂ over ℝ exchanging them. (3) Can real coefficients distinguish the two by vanishing? Give a
+  separating test when complex coefficients are allowed.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: field
+references:
+- arche.vanish.field
+requires:
+- atom: lin.turn.fields
+  capability: read
+  reason: Distinguish the ordered field ℝ from the complex field of allowed inputs.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read formal polynomials with the indicated coefficient ring.
+- atom: geo.vanish.dictionary
+  capability: read
+  reason: Keep the domains of I and V distinct, with all coordinates in the indicated field.
+- atom: geo.vanish.principal
+  capability: read
+  reason: Read (g) as all polynomial multiples of g.
+- atom: geo.vanish.power
+  capability: read
+  reason: Interpret radical membership by the existence of a nonnegative exponent.
+- atom: fld.choices.generator
+  capability: read
+  reason: Use monic polynomials of least degree vanishing at the chosen algebraic input.
+- atom: geo.vanish.conjugate
+  capability: read
+  reason: Compare the minimal polynomials over ℝ, even though the inputs lie in ℂ.
+- atom: fld.choices.embedding
+  capability: read
+  reason: Require an invertible field map that fixes every real scalar.
+- atom: ring.content.maps
+  capability: read
+  reason: Hold the indeterminate fixed through the change of coefficients.
+task:
+  allowed: Field arithmetic, the rootless quadratic criterion, the prime ideal criterion, radicality
+    of primes, the monic irreducible characterisation of minimal polynomials and complex conjugation.
+  hints:
+  - geo.vanish.field-hint1
+  - geo.vanish.field-hint2

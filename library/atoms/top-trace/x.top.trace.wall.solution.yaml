@@ -1,0 +1,35 @@
+id: x.top.trace.wall.solution
+kind: solution
+cluster: top-trace
+status: draft
+body: K is the closure of G. Restrict a proposed separation to the connected trace. Take the closed
+  subset of the compact box. A path would still work with the cutoff removed, but the last-zero and
+  intermediate-value argument rules it out. Compactness of the time interval locates the last zero.
+  Compactness of K is only needed to qualify the example as a continuum.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: wall.solution
+references:
+- arche.trace.obstruction
+requires:
+- atom: top.trace.close.proof
+  capability: apply
+  reason: Identify the closure using exact heights.
+- atom: top.trace.whole.proof
+  capability: apply
+  reason: Test the separation on G.
+- atom: top.trace.compact.proof
+  capability: apply
+  reason: Apply compactness of the rectangle.
+- atom: top.trace.last.proof
+  capability: apply
+  reason: Locate the separate use of compact time.
+- atom: top.trace.converse.witness
+  capability: apply
+  reason: Use the explicit endpoints and transfer the ordered obstruction.
+solves: x.top.trace.wall
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.continuum
+  scope: Use closeTrace for the closure equality. curveConnected and curveCompact are the first two
+    conjuncts, noCrossing and endpoints give the third.

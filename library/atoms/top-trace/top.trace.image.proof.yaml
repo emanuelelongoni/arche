@@ -1,0 +1,40 @@
+id: top.trace.image.proof
+kind: proof
+cluster: top-trace
+status: draft
+body: Compare colours at any two image points. Choose x and y in A giving them. Regard f as a continuous
+  map from A into the image. Composing with any continuous colouring of the image gives a continuous
+  colouring of A. It takes equal values at x and y. Hence no continuous colouring separates the two
+  image points.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: image.proof
+references:
+- B.p039-042.image-proof
+requires:
+- atom: top.trace.test
+  capability: apply
+  reason: At compare and conclude, use both directions on the relevant subspaces.
+- atom: top.limits.quoted-subspace
+  capability: apply
+  reason: At restrict, take the image as codomain.
+- atom: top.exponential.composite
+  capability: apply
+  reason: At conclude, compose the colouring with the restricted map.
+proves: top.trace.image
+steps:
+- id: compare
+  output: Choose preimages of two image points.
+- id: restrict
+  output: Land in the subspace f(A).
+  after:
+  - compare
+- id: conclude
+  output: The continuous composite has equal values on both inputs.
+  after:
+  - restrict
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.imageTest
+  scope: Preconnectedness includes empty A. Use the same implication as the source contradiction in
+    pairwise form.

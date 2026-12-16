@@ -1,0 +1,17 @@
+id: top.trace.obstruction
+kind: statement
+cluster: top-trace
+status: draft
+body: No path in F travels from (0, 0) to (1, sin 1).
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: obstruction
+references:
+- arche.trace.obstruction
+requires:
+- atom: top.trace.full
+  capability: read
+  reason: Read the whole printed space.
+- atom: top.trace.paths
+  capability: read
+  reason: Read the endpoint requirement.

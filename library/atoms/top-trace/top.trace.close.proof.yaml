@@ -1,0 +1,48 @@
+id: top.trace.close.proof
+kind: proof
+cluster: top-trace
+status: draft
+body: Trap the closure in the closed rectangle containing G. A point of the closure at horizontal
+  coordinate zero is on W. At a positive coordinate u take trace points converging to the point. Their
+  heights converge both to the given height and to sin(1/u), so the point is on G. Conversely G lies
+  in its closure. Given (0, y) on W and ε > 0, aim at y with cutoff min(ε, 1). The trace point obtained
+  is within ε because its height is exact.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: close.proof
+references:
+- arche.trace.close
+requires:
+- atom: top.trace.bounds
+  capability: apply
+  reason: At trap, enclose G in the closed rectangle.
+- atom: top.trace.plane
+  capability: apply
+  reason: At trap and positive, use closure, coordinatewise convergence and uniqueness. At reverse,
+    use maximum distance.
+- atom: top.family.line
+  capability: apply
+  reason: At positive, use continuity of reciprocal away from zero.
+- atom: top.trace.angles
+  capability: apply
+  reason: At positive, use continuity of sine.
+- atom: top.trace.aim
+  capability: apply
+  reason: At reverse, hit y with positive x strictly below both ε and 1.
+proves: top.trace.close
+steps:
+- id: trap
+  output: The box controls all limits including those at x = 0.
+- id: positive
+  output: At positive first coordinate the graph equation persists.
+  after:
+  - trap
+- id: reverse
+  output: The wall and trace lie in the closure.
+  after:
+  - positive
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.closeTrace
+  scope: Both inclusions. The positive branch uses a sequence, the reverse uses a metric neighbourhood
+    at every scale.

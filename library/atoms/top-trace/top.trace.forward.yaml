@@ -1,0 +1,17 @@
+id: top.trace.forward
+kind: statement
+cluster: top-trace
+status: draft
+body: Every path connected space is connected, with both properties understood pairwise where appropriate.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: forward
+references:
+- B.p039-042.forward
+requires:
+- atom: top.trace.paths
+  capability: read
+  reason: Read the hypothesis for arbitrary pairs.
+- atom: top.trace.connected
+  capability: read
+  reason: Read the conclusion.

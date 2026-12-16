@@ -1,0 +1,18 @@
+id: top.trace.image
+kind: statement
+cluster: top-trace
+status: draft
+body: For any subset A of a space X and any f ∶ X → Y continuous on A, the image f(A) is connected
+  if A is connected. The whole-space case takes A = X.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: image
+references:
+- B.p039-042.image
+requires:
+- atom: top.trace.connected
+  capability: read
+  reason: Use the relative opens of the image and of A.
+- atom: top.limits.continuity
+  capability: read
+  reason: Interpret continuity on A by restricting the source.

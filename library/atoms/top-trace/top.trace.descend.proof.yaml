@@ -1,0 +1,29 @@
+id: top.trace.descend.proof
+kind: proof
+cluster: top-trace
+status: draft
+body: Track the readings before applying c. Both give 1, so c gives the same answer at both.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: descend.proof
+references:
+- arche.trace.fold
+requires:
+- atom: top.trace.absolute
+  capability: apply
+  reason: At read, compute both absolute values.
+- atom: cat.products.arrows
+  capability: apply
+  reason: At compare, apply c to the same output.
+proves: top.trace.descend
+steps:
+- id: read
+  output: Each input gives 1.
+- id: compare
+  output: Both colours equal c(1).
+  after:
+  - read
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.sameReport
+  scope: No continuity assumption on c.

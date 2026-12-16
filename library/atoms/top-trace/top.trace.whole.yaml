@@ -1,0 +1,17 @@
+id: top.trace.whole
+kind: statement
+cluster: top-trace
+status: draft
+body: K is nonempty and connected.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: whole
+references:
+- arche.trace.connected
+requires:
+- atom: top.trace.curve
+  capability: read
+  reason: Read the bounded version.
+- atom: top.trace.connected
+  capability: read
+  reason: Interpret a separation of the subspace K.

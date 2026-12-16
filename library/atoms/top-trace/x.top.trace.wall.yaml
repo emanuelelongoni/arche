@@ -1,0 +1,22 @@
+id: x.top.trace.wall
+kind: problem
+cluster: top-trace
+status: draft
+body: Let G consist of (x, sin(1/x)) for 0 < x ≤ 1, W = {0} × [−1, 1] and K = G ∪ W. Is K the closure
+  of G? Is K connected? Compact? Can any path in K travel from (0, 0) to (1, sin 1)? Decide path connectedness
+  and locate each use of compactness. You may quote the real and metric facts in the tools panel.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: wall
+references:
+- arche.trace.tasks
+requires:
+- atom: top.trace.curve
+  capability: read
+  reason: Read the coordinates and the continuum convention.
+- atom: top.trace.paths
+  capability: read
+  reason: Read the travel question including both endpoints.
+- atom: top.trace.plane
+  capability: read
+  reason: Read the closure test.

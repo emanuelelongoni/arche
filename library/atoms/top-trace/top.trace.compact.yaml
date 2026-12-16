@@ -1,0 +1,17 @@
+id: top.trace.compact
+kind: statement
+cluster: top-trace
+status: draft
+body: K is compact.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: compact
+references:
+- arche.trace.compact
+requires:
+- atom: top.trace.curve
+  capability: read
+  reason: Read the clipped space.
+- atom: top.family.compact
+  capability: read
+  reason: Interpret compactness in the plane.

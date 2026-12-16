@@ -1,0 +1,17 @@
+id: top.trace.descend
+kind: statement
+cluster: top-trace
+status: draft
+body: For every c ∶ ℝ → {0, 1}, the composite with absolute value has equal values at −1 and 1.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: descend
+references:
+- arche.trace.fold
+requires:
+- atom: top.trace.absolute
+  capability: read
+  reason: Interpret the two distance readings.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the composite.

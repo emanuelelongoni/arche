@@ -1,0 +1,18 @@
+id: top.trace.test
+kind: statement
+cluster: top-trace
+status: draft
+body: For any space X, connectedness is equivalent to pairwise constancy of every continuous map X
+  → {0, 1} with discrete target.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: test
+references:
+- B.p039-042.trace
+requires:
+- atom: top.trace.connected
+  capability: read
+  reason: Read the forbidden cover.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read continuity for the discrete target.

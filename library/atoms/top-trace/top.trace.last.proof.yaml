@@ -1,0 +1,56 @@
+id: top.trace.last.proof
+kind: proof
+cluster: top-trace
+status: draft
+body: Keep every visit to zero until the last one is located. The ordinary real line is Hausdorff,
+  hence T₁, so {0} is closed. Continuous maps pull closed sets back to closed sets. Thus the zero
+  times form a closed subset of the compact time interval. This subset is compact and contains 0.
+  Take its greatest time s. The final time is excluded and no later time is a zero.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: last.proof
+references:
+- arche.trace.obstruction
+requires:
+- atom: top.family.line
+  capability: apply
+  reason: At collect, use the Hausdorff property of the usual real line.
+- atom: top.sep.silence
+  capability: apply
+  reason: At collect, pass from Hausdorff to T₁ before taking the singleton.
+- atom: top.sep.singletons
+  capability: apply
+  reason: At collect, use closedness of {0} on the usual real line, a T₁ space.
+- atom: top.limits.continuity
+  capability: read
+  reason: At collect, recognise the continuous map x in the closed inverse image rule.
+- atom: top.trace.box
+  capability: apply
+  reason: At collect, use compactness of [0, 1].
+- atom: top.sep.cut
+  capability: apply
+  reason: At collect, take a closed subset of a compact interval.
+- atom: top.trace.clock
+  capability: apply
+  reason: At choose, use the greatest member of the nonempty compact set.
+proves: top.trace.last
+steps:
+- id: collect
+  output: The zero set is compact and nonempty.
+- id: choose
+  output: It has a greatest member s.
+  after:
+  - collect
+- id: exclude
+  output: We have s < 1 and every later value is nonzero.
+  after:
+  - choose
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.lastZero
+  scope: The endpoint hypotheses involve only the horizontal coordinate. The ambient curve does not
+    occur.
+annotations:
+  quoted:
+  - At collect, a continuous map pulls every closed set back to a closed set. Use IsClosed.preimage
+    for the singleton {0} under x.

@@ -1,0 +1,28 @@
+id: top.trace.curve
+kind: object
+cluster: top-trace
+status: draft
+body: In the real plane put G = {(x, sin(1/x)) ∣ 0 < x ≤ 1}, W = {0} × [−1, 1] and K = G ∪ W. A continuum
+  here means a nonempty compact connected metric space.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: curve
+references:
+- arche.trace.setup
+requires:
+- atom: top.family.line
+  capability: read
+  reason: Use the usual interval conventions.
+- atom: top.base.metric
+  capability: read
+  reason: Read the metric requirement.
+- atom: top.trace.connected
+  capability: read
+  reason: Read the connectedness requirement.
+- atom: top.family.compact
+  capability: read
+  reason: Read compactness by covers.
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.curve
+  scope: The union is defined with trace for the positive graph. The product metric uses maximum distance.

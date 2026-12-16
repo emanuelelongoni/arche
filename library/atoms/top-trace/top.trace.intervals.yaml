@@ -1,0 +1,22 @@
+id: top.trace.intervals
+kind: statement
+cluster: top-trace
+status: draft
+body: Real intervals are connected, including half-open intervals, the whole line, singletons and
+  the unit interval.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: intervals
+references:
+- B.p039-042.intervals
+requires:
+- atom: top.trace.connected
+  capability: read
+  reason: Interpret connectedness in a subspace.
+- atom: top.family.line
+  capability: read
+  reason: Use the ordinary topology.
+annotations:
+  quoted:
+  - Use isPreconnected_Ioc, isPreconnected_Ioi, isConnected_univ, isConnected_singleton and the unitInterval
+    instance. The full classification and the source supremum argument remain open.

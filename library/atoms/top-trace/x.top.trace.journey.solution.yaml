@@ -1,0 +1,24 @@
+id: x.top.trace.journey.solution
+kind: solution
+cluster: top-trace
+status: draft
+body: Read k ∘ γ at the endpoints. Next read c ∘ f at arbitrary preimages of a pair of image points.
+  Both pairs agree by constancy on the source of the composite.
+source:
+  path: library/sources/B.p039-042.trace.json
+  part: journey.solution
+references:
+- arche.trace.journey
+requires:
+- atom: top.trace.forward.proof
+  capability: apply
+  reason: Obtain the first implication by evaluating at 0 and 1.
+- atom: top.trace.image.proof
+  capability: apply
+  reason: Obtain the second by choosing preimages and restricting the target.
+solves: x.top.trace.journey
+lean:
+  path: lean/Arche/Lessons/SineCurve.lean
+  declaration: Arche.SineCurve.byPaths
+  scope: First part. The second uses imageTest with exactly the same two-colour argument as the image
+    proof.

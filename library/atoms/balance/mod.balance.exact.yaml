@@ -1,0 +1,18 @@
+id: mod.balance.exact
+kind: definition
+cluster: balance
+status: draft
+body: A complex is exact at Mᵢ if im dᵢ₊₁ = ker dᵢ as submodules of Mᵢ. An exact sequence is a complex
+  exact at every term.
+source:
+  path: library/sources/A.p194-197.complex.json
+  part: exact
+references:
+- A.p198-201.exact
+requires:
+- atom: mod.balance.complex
+  capability: read
+  reason: Read d₂ as the incoming map f and d₁ as the outgoing map g.
+- atom: mod.balance.linear
+  capability: read
+  reason: Use ker g for the inputs killed by g and im f for the outputs attained by f.

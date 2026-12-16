@@ -1,0 +1,35 @@
+id: mod.balance.filled.witness
+kind: witness
+cluster: balance
+status: draft
+body: Let f(n) = (2n,2n) and g(x,y) = x − y. Both are ℤ-linear. Every incoming pair has difference
+  zero. Yet (1,1) lies in ker g and cannot equal f(n) since 2n = 1 is impossible in ℤ. Thus im f
+  is strictly smaller than ker g in ℤ².
+source:
+  path: library/sources/A.p194-197.complex.json
+  part: filled.witness
+references:
+- arche.balance.missed
+refutes: mod.balance.filled
+requires:
+- atom: grp.products.direct-product
+  capability: compute
+  reason: Add and subtract pairs of integers one coordinate at a time.
+- atom: mod.balance.linear
+  capability: read
+  reason: Use ker g for the inputs killed by g and im f for the outputs attained by f.
+- atom: mod.balance.test
+  capability: apply
+  reason: Use the zero composite to include the image in the kernel before forming a quotient.
+lean:
+  declaration: Arche.Balance.missed
+  path: lean/Arche/Lessons/Balance.lean
+  scope: Both membership tests, preservation for every turn, zero composite, strict inclusion and
+    the missed pair.
+relations:
+- relation: example-of
+  target: mod.balance.complex
+  reason: The neighbouring arrows have zero composite. Take the other arrows zero.
+- relation: non-example-of
+  target: mod.balance.exact
+  reason: The pair (1,1) breaks equality at the middle term.

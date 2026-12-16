@@ -1,0 +1,27 @@
+id: mod.balance.homology
+kind: definition
+cluster: balance
+status: draft
+body: At U → V → W with consecutive maps f,g in a complex, take K = ker g ≤ V. Regard f as landing
+  in K. Its image B inside K is the denominator of the homology module H = K/B. Use [v] for the
+  class of v in K.
+source:
+  path: library/sources/A.p194-197.complex.json
+  part: homology
+references:
+- A.p182-185.quotient
+- A.p198-201.homology
+requires:
+- atom: mod.balance.complex
+  capability: read
+  reason: Read d₂ as the incoming map f and d₁ as the outgoing map g.
+- atom: mod.balance.linear
+  capability: read
+  reason: Use ker g for the inputs killed by g and im f for the outputs attained by f.
+- atom: mod.balance.test
+  capability: apply
+  reason: Use the zero composite to include the image in the kernel before forming a quotient.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Use additive classes, their sum and the test for the zero class in the underlying abelian
+    group.

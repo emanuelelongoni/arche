@@ -1,0 +1,26 @@
+id: x.mod.balance.transfer
+kind: problem
+cluster: balance
+status: draft
+body: Read (x,y) in ℤ² as the signed changes to two accounts. A transfer of n whole coins records
+  p(n) = (n,−n), and an audit reads q(x,y) = x + y. Does each transfer give zero? Does every pair
+  passing this test come from a transfer? Identify the two subgroups of ℤ², decide exactness at
+  the pair and find the middle homology if defined.
+source:
+  path: library/sources/A.p194-197.complex.json
+  part: transfer
+references:
+- arche.balance.transfer
+requires:
+- atom: grp.products.direct-product
+  capability: compute
+  reason: Add and subtract pairs of integers one coordinate at a time.
+- atom: mod.balance.linear
+  capability: read
+  reason: Use ker g for the inputs killed by g and im f for the outputs attained by f.
+- atom: mod.balance.exact
+  capability: read
+  reason: Test equality of the incoming image and outgoing kernel at the indicated term.
+- atom: mod.balance.homology
+  capability: read
+  reason: Identify the numerator, denominator and representative of a middle class.

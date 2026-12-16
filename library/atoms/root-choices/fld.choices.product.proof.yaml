@@ -1,0 +1,33 @@
+id: fld.choices.product.proof
+kind: proof
+cluster: root-choices
+status: draft
+body: A product can outrun the basis. Write x = p(a) and y = q(a). Apply the unrestricted evaluation
+  rule to their product (pq)(a), obtaining p^σ(b)q^σ(b). The same rule on each input gives T(x)T(y).
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: product.proof
+references:
+- arche.choices.extension
+requires:
+- atom: fld.choices.powers
+  capability: apply
+  reason: Supply polynomial representatives of both inputs.
+- atom: fld.choices.remainder
+  capability: apply
+  reason: Evaluate even when the product has degree at least d.
+- atom: fld.choices.rules
+  capability: apply
+  reason: Move between evaluation of a product and the product of evaluations.
+proves: fld.choices.product
+steps:
+- id: represent
+  output: Take polynomial expressions for both elements.
+- id: evaluate
+  output: Evaluate their product and each input at b.
+  after:
+  - represent
+lean:
+  path: lean/Arche/Lessons/RootChoices.lean
+  declaration: Arche.RootChoices.product
+  scope: All x and y, with no bound on the degree of the product.

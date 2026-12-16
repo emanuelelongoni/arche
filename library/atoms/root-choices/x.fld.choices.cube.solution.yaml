@@ -1,0 +1,24 @@
+id: x.fld.choices.cube.solution
+kind: solution
+cluster: root-choices
+status: draft
+body: Every root b gives the unique substitution p(a) ↦ p(b). Use the cubic test for the three counts
+  0, 1, 3. Two roots are missing from the real field, so the irreducible cubic already defeats normality
+  in ℚ(a).
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: cube.solution
+references:
+- arche.choices.cube.answer
+requires:
+- atom: fld.choices.unique
+  capability: apply
+  reason: Give the rule on all inputs.
+- atom: fld.choices.cube-test.proof
+  capability: apply
+  reason: Test all three fields and normality.
+solves: x.fld.choices.cube
+lean:
+  path: lean/Arche/Lessons/RootChoices.lean
+  declaration: Arche.RootChoices.threeTargets
+  scope: The cubic calculation uses choices through count. The substitution formula is extendOnce.

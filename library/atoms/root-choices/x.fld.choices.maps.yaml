@@ -1,0 +1,22 @@
+id: x.fld.choices.maps
+kind: problem
+cluster: root-choices
+status: draft
+body: Let σ embed K in L and let a be algebraic over K. Which b in L are images of a under extensions
+  of σ to K(a)? Determine uniqueness, count all extensions and check when a split minimal polynomial
+  gives the full degree.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: maps
+references:
+- arche.choices.maps
+requires:
+- atom: fld.choices.generator
+  capability: read
+  reason: Name the simple extension and the transported polynomial.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Interpret the last condition.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: The comparison is with the field degree.

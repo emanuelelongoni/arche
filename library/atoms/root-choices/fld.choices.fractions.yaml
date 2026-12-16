@@ -1,0 +1,23 @@
+id: fld.choices.fractions
+kind: object
+cluster: root-choices
+status: draft
+body: Take K = 𝔽₂(t), the rational functions in one variable t over the field with two elements.
+  Fix an algebraic closure Ω and take b there with b² = t.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: fractions
+references:
+- arche.choices.square
+requires:
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Use fractions over the polynomial domain.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Use an algebraically closed target containing K.
+relations:
+- relation: contrasts-with
+  target: lin.swap.field
+  reason: Keep characteristic two while replacing the finite base field by its rational function
+    field.

@@ -1,0 +1,18 @@
+id: lin.coords.independent
+kind: statement
+cluster: coordinates
+status: draft
+body: |-
+  The pulses are linearly independent in the space of all rational tracks.
+source:
+  path: library/sources/L.p073-076.pulses.json
+  part: independent
+references:
+- L.p073-076.pulses
+requires:
+- atom: lin.coords.pulse
+  capability: read
+  reason: Distinguish a position of a track from the index of a pulse.
+- atom: lin.coords.basis
+  capability: read
+  reason: Test settings for zero.

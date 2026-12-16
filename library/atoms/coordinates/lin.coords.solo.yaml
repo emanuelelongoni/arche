@@ -1,0 +1,19 @@
+id: lin.coords.solo
+kind: statement
+cluster: coordinates
+status: draft
+body: |-
+  At position k the sum of pulses with finitely supported rational weights
+  cᵢ has value cₖ, including when k lies outside the support.
+source:
+  path: library/sources/L.p073-076.pulses.json
+  part: solo
+references:
+- arche.coords.track.answer
+requires:
+- atom: lin.coords.pulse
+  capability: read
+  reason: Distinguish a position of a track from the index of a pulse.
+- atom: lin.coords.settings
+  capability: read
+  reason: Use the support as the finite summation set.

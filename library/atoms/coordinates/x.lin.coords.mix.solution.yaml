@@ -1,0 +1,35 @@
+id: x.lin.coords.mix.solution
+kind: solution
+cluster: coordinates
+status: draft
+body: |-
+  Read the first pair directly. Adding and subtracting the two outputs
+  of the second pair and halving gives the unique settings. Thus (8, 2)
+  and (5, 3) give the same signal on the respective desks. On either,
+  silence forces both settings to vanish. With the spare slider we still
+  reach every signal. Different nonzero sliders can conspire. M + D = 2L,
+  so (2, −1, −1) and (0, 0, 0) both give silence.
+source:
+  path: library/sources/L.p073-076.desks.json
+  part: mix.solution
+references:
+- arche.coords.mix.answer
+requires:
+- atom: lin.coords.recover
+  capability: apply
+  reason: Read off the only pair in each case and test silence.
+- atom: lin.coords.spare.witness
+  capability: apply
+  reason: Test each premise of the engineer’s claim and give both silent settings.
+solves: x.lin.coords.mix
+steps:
+- id: record
+  output: Evaluate both unique settings and test silence.
+- id: spare
+  output: Test all three sliders and exhibit the collision.
+  after:
+  - record
+lean:
+  path: lean/Arche/Lessons/Linear/Coordinates.lean
+  declaration: Arche.Coordinates.mix
+  scope: Both desks for all signals, the worked recording, silence and the complete three-slider counterexample.

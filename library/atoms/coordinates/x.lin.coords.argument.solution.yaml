@@ -1,0 +1,23 @@
+id: x.lin.coords.argument.solution
+kind: solution
+cluster: coordinates
+status: draft
+body: |-
+  Use spanning to find a setting. Subtract two settings for the same vector,
+  using the finite union of their supports. Independence forces every
+  difference to vanish. Conversely, existence gives spanning. Uniqueness
+  applied to the zero setting gives the zero test.
+source:
+  path: library/sources/L.p049-052.settings.json
+  part: argument.solution
+references:
+- arche.coords.argument.answer
+requires:
+- atom: lin.coords.test.proof
+  capability: apply
+  reason: Track the common support and both implications in the coefficient test.
+solves: x.lin.coords.argument
+lean:
+  path: lean/Arche/Lessons/Linear/Coordinates.lean
+  declaration: Arche.Coordinates.settings
+  scope: The two implications with finite support for an arbitrary indexed family.

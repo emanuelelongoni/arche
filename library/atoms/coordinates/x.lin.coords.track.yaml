@@ -1,0 +1,20 @@
+id: x.lin.coords.track
+kind: problem
+cluster: coordinates
+status: draft
+body: |-
+  Are the pulses independent? Determine exactly which tracks are finite
+  linear combinations, proving both directions. Can you make the all-ones
+  track? Are the pulses a basis for the entire sequence space?
+source:
+  path: library/sources/L.p073-076.pulses.json
+  part: track
+references:
+- arche.coords.track
+requires:
+- atom: lin.coords.pulse
+  capability: read
+  reason: Distinguish a position of a track from the index of a pulse.
+- atom: lin.coords.basis
+  capability: read
+  reason: Distinguish independence and the entire-space spanning test.

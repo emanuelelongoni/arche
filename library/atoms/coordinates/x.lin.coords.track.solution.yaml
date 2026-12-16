@@ -1,0 +1,47 @@
+id: x.lin.coords.track.solution
+kind: solution
+cluster: coordinates
+status: draft
+body: |-
+  At each k only pₖ can contribute, and the result is cₖ even when that
+  weight vanishes. A zero track therefore forces every weight to vanish.
+  Tracks produced have finite support and conversely each such track
+  supplies its own settings. For any proposed settings choose a position
+  outside their support. The all-ones track cannot have the resulting
+  zero there. Thus the pulses are independent but fail the spanning
+  condition of a basis for the whole space.
+source:
+  path: library/sources/L.p073-076.pulses.json
+  part: track.solution
+references:
+- arche.coords.track.answer
+requires:
+- atom: lin.coords.solo
+  capability: apply
+  reason: Identify each weight with the entry at its position.
+- atom: lin.coords.independent
+  capability: apply
+  reason: Decide the first basis condition.
+- atom: lin.coords.tracks
+  capability: apply
+  reason: Classify the attainable tracks in both directions.
+- atom: lin.coords.missed
+  capability: apply
+  reason: Use the explicit failed target to rule out spanning.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Read the failed condition as ruling out a basis.
+solves: x.lin.coords.track
+steps:
+- id: listen
+  output: The position test proves independence.
+- id: span
+  output: The span is exactly the finite-support tracks.
+- id: miss
+  output: The all-ones track violates the spanning condition.
+  after:
+  - span
+lean:
+  path: lean/Arche/Lessons/Linear/Coordinates.lean
+  declaration: Arche.Coordinates.track
+  scope: Independence, both directions of the span criterion, and the specific missed track.

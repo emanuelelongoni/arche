@@ -1,0 +1,17 @@
+id: x.lin.coords.slip
+kind: problem
+cluster: coordinates
+status: draft
+body: |-
+  Given a pair of rational settings without a desk name, can we recover
+  the signal? Try to write a slip that proves your point, using desks
+  (L, R) and (M, D).
+source:
+  path: library/sources/L.p073-076.desks.json
+  part: slip
+references:
+- arche.coords.slip
+requires:
+- atom: lin.coords.desk
+  capability: apply
+  reason: Hold the settings fixed while changing desks.

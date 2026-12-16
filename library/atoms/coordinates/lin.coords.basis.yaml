@@ -1,0 +1,25 @@
+id: lin.coords.basis
+kind: definition
+cluster: coordinates
+status: draft
+body: |-
+  The span of an indexed family consists of the values S(c) of its finite
+  settings. It spans V when these values exhaust V. It is independent
+  when S(c) = 0 forces c = 0. Call an independent spanning family a basis.
+  Allow the empty family. With a basis, the entries of the unique setting
+  for v are its coordinates.
+source:
+  path: library/sources/L.p049-052.settings.json
+  part: basis
+references:
+- L.p065-068.span
+- L.p069-072.independence
+- L.p073-076.basis
+requires:
+- atom: lin.coords.settings
+  capability: read
+  reason: Interpret finite settings and the two uses of zero.
+relations:
+- relation: illuminates
+  target: grp.linear.vector-space-basis
+  reason: The subset convention labels each vector by itself.

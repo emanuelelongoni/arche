@@ -1,0 +1,17 @@
+id: cat.yoneda.identity
+kind: definition
+cluster: cat-yoneda
+status: draft
+body: The identity functor I on Set sends X to X and j to j.
+source:
+  path: library/sources/S.p373-376.q01.json
+  part: identity
+references:
+- S.p373-376.identity
+requires:
+- atom: cat.yoneda.level
+  capability: read
+  reason: Fix a level for the sets.
+- atom: cat.forget.functor
+  capability: read
+  reason: Read the object and arrow assignments.

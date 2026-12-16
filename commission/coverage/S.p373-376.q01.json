@@ -1,0 +1,23 @@
+{
+  "guide": "library/evidence/yoneda.md",
+  "imports": {
+    "cat.yoneda.singleton.proof": {
+      "revision": "23143acebf9b727c803ac0e3988efd7e16bffbcb",
+      "test": "tests/yoneda.lean",
+      "result": "passed",
+      "declaration": "Arche.Yoneda.represent",
+      "sha256": "51fef0076f231d8a746aaa62d63c01ab3dcba38cf660842f29afcaab75e4bba5",
+      "evidence": "library/evidence/yoneda.md",
+      "scope": "constant checks the forward square. Use the inverse of core for the decoder and prove both equations for any specified a and ∀ b, b = a."
+    },
+    "cat.yoneda.forced.proof": {
+      "revision": "23143acebf9b727c803ac0e3988efd7e16bffbcb",
+      "test": "tests/yoneda.lean",
+      "result": "passed",
+      "declaration": "Arche.Yoneda.forced",
+      "sha256": "116a183865398e0a1d9083b49575308bf597f5a5862a62ebd5b42ee182d854cf",
+      "evidence": "library/evidence/yoneda.md",
+      "scope": "evaluate specialises the identity chase. forced compares two functions at S, undoes the decoder by the given encoder and evaluates at arbitrary b."
+    }
+  }
+}

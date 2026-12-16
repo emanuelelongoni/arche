@@ -1,0 +1,40 @@
+id: cat.yoneda.prepend.proof
+kind: proof
+cluster: cat-yoneda
+status: draft
+body: To change sources keep the output end of g ∶ A → X and start one arrow earlier. Insert f ∶
+  B → A. For j ∶ X → Y the two orders give (j ∘ g) ∘ f = j ∘ (g ∘ f) by associativity, as required
+  for naturality. Putting g = id_A gives id_A ∘ f = f.
+source:
+  path: library/sources/S.p357-360.pre.json
+  part: prepend.proof
+references:
+- S.p357-360.square
+- S.p357-360.read
+requires:
+- atom: cat.yoneda.hom
+  capability: apply
+  reason: Both horizontal maps postcompose by j.
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Test every j, holding f fixed.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Associate the three arrows and remove the identity.
+proves: cat.yoneda.prepend
+steps:
+- id: insert
+  output: Give the component g ↦ g ∘ f.
+- id: paths
+  output: Compare both composites.
+  after:
+  - insert
+- id: read
+  output: Recover f on id_A.
+  after:
+  - insert
+lean:
+  declaration: Arche.Yoneda.pre
+  path: lean/Arche/Lessons/Category/Yoneda.lean
+  scope: prepend proves the square by associativity. pre checks the action on every input and the
+    identity computation.

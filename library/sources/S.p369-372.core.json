@@ -1,0 +1,221 @@
+{
+  "edition": {
+    "code": "S",
+    "name": "Peter Smith, Introducing Category Theory",
+    "version": "third edition 3.4a",
+    "pages": 528,
+    "sha256": "ba9d45c21a6577c8737e9eca3a28bc136bbc11fdb7c10af8ca35c84cb8d38589"
+  },
+  "assignment": "M026",
+  "unit": "S.p369-372.core",
+  "passage": "S.p369-372",
+  "conventions": "Only the covariant core bijection at fixed A and F. E reads a component at the identity. T is the map in the reverse direction, denoted X with indices by Smith. The palette and the single question are original tasks.",
+  "occurrences": {
+    "S.p369-372.general": {
+      "order": 1,
+      "role": "passage",
+      "section": "39.2(a)",
+      "label": "The generalising move, (i)–(iii)",
+      "pdf": [
+        369,
+        369
+      ],
+      "printed": [
+        351,
+        351
+      ],
+      "y": 219.8,
+      "summary": "See prepending as applying the target functor to an input arrow.",
+      "parts": [
+        "maps-rule"
+      ]
+    },
+    "S.p369-372.core": {
+      "order": 2,
+      "role": "passage",
+      "section": "39.2(b)",
+      "label": "Theorem 187, first clause",
+      "pdf": [
+        369,
+        369
+      ],
+      "printed": [
+        351,
+        351
+      ],
+      "y": 479.9,
+      "summary": "Identify transformations from a covariant hom-functor with elements at its source.",
+      "parts": [
+        "core"
+      ]
+    },
+    "S.p369-372.candidate": {
+      "order": 3,
+      "role": "passage",
+      "section": "39.2(b)",
+      "label": "Proof of Theorem 187, step 1",
+      "pdf": [
+        369,
+        370
+      ],
+      "printed": [
+        351,
+        352
+      ],
+      "y": 513.1,
+      "summary": "Send one element along every input, using preservation of composition for the square.",
+      "parts": [
+        "maps-rule",
+        "build",
+        "build.proof"
+      ]
+    },
+    "S.p369-372.surjective": {
+      "order": 4,
+      "role": "passage",
+      "section": "39.2(b)",
+      "label": "Proof of Theorem 187, step 2",
+      "pdf": [
+        370,
+        370
+      ],
+      "printed": [
+        352,
+        352
+      ],
+      "y": 282.0,
+      "summary": "Chase an identity to recover an arbitrary family.",
+      "parts": [
+        "recover",
+        "recover.proof"
+      ]
+    },
+    "S.p369-372.injective": {
+      "order": 5,
+      "role": "passage",
+      "section": "39.2(b)",
+      "label": "Proof of Theorem 187, step 3",
+      "pdf": [
+        370,
+        370
+      ],
+      "printed": [
+        352,
+        352
+      ],
+      "y": 517.0,
+      "summary": "Recover the chosen element by the identity law.",
+      "parts": [
+        "read",
+        "read.proof"
+      ]
+    },
+    "S.p369-372.inverses": {
+      "order": 6,
+      "role": "passage",
+      "section": "39.2(c)",
+      "label": "Two composites after the dual exercise",
+      "pdf": [
+        371,
+        371
+      ],
+      "printed": [
+        353,
+        353
+      ],
+      "y": 142.4,
+      "summary": "Express the correspondence by inverse functions, first on elements, then on transformations.",
+      "parts": [
+        "read",
+        "read.proof",
+        "recover",
+        "recover.proof",
+        "core.proof"
+      ]
+    },
+    "arche.yoneda.palette": {
+      "order": 7,
+      "role": "original-practice",
+      "origin": "Archē M026",
+      "summary": "Try choosing the poster colour according to whether the paints on the tiles exhaust the palette.",
+      "parts": [
+        "tiles",
+        "proposal",
+        "adequate",
+        "palette"
+      ]
+    },
+    "arche.yoneda.failure": {
+      "order": 8,
+      "role": "independent-solution",
+      "origin": "Archē M026",
+      "summary": "One extra unused colour breaks the square.",
+      "parts": [
+        "adequate.witness",
+        "palette.solution"
+      ]
+    },
+    "arche.yoneda.input": {
+      "order": 9,
+      "role": "original-practice",
+      "origin": "Archē M026",
+      "summary": "One query, two inverse calculations and a change of source.",
+      "parts": [
+        "input"
+      ]
+    },
+    "arche.yoneda.input.answer": {
+      "order": 10,
+      "role": "independent-solution",
+      "origin": "Archē M026",
+      "summary": "Start with precomposition, then carry any answer along the input.",
+      "parts": [
+        "input.solution"
+      ]
+    },
+    "arche.yoneda.return": {
+      "order": 11,
+      "role": "original-practice",
+      "origin": "Archē M026",
+      "summary": "Ask for all repairs, allowing even unseen colours.",
+      "parts": [
+        "return"
+      ]
+    },
+    "arche.yoneda.return.answer": {
+      "order": 12,
+      "role": "independent-solution",
+      "origin": "Archē M026",
+      "summary": "Recover the tile and test the receipt on a larger palette.",
+      "parts": [
+        "repairs",
+        "repairs.proof",
+        "return.solution"
+      ]
+    }
+  },
+  "successors": {
+    "maps-rule": "cat.yoneda.maps-rule",
+    "build": "cat.yoneda.build",
+    "build.proof": "cat.yoneda.build.proof",
+    "read": "cat.yoneda.read",
+    "read.proof": "cat.yoneda.read.proof",
+    "recover": "cat.yoneda.recover",
+    "recover.proof": "cat.yoneda.recover.proof",
+    "core": "cat.yoneda.core",
+    "core.proof": "cat.yoneda.core.proof",
+    "input": "x.cat.yoneda.input",
+    "input.solution": "x.cat.yoneda.input.solution",
+    "tiles": "cat.yoneda.tiles",
+    "proposal": "cat.yoneda.proposal",
+    "adequate": "cat.yoneda.adequate",
+    "adequate.witness": "cat.yoneda.adequate.witness",
+    "palette": "x.cat.yoneda.palette",
+    "palette.solution": "x.cat.yoneda.palette.solution",
+    "repairs": "cat.yoneda.repairs",
+    "repairs.proof": "cat.yoneda.repairs.proof",
+    "return": "x.cat.yoneda.return",
+    "return.solution": "x.cat.yoneda.return.solution"
+  },
+  "gaps": {}
+}

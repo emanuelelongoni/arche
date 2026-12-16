@@ -1,0 +1,31 @@
+id: x.cat.yoneda.point.solution
+kind: solution
+cluster: cat-yoneda
+status: draft
+body: Yes. Take a singleton {a}. A point x encodes as the constant at x and decoding evaluates at
+  a. The encoder’s two paths give the same constant. The decoder comes from a by Yoneda. Their composites
+  are identities by evaluation at the sole input.
+source:
+  path: library/sources/S.p373-376.q01.json
+  part: point.solution
+references:
+- arche.yoneda.point.answer
+requires:
+- atom: cat.yoneda.singleton.proof
+  capability: apply
+  reason: Supply the decoder and both checks in Smith’s direction.
+- atom: cat.yoneda.identity
+  capability: apply
+  reason: Keep sets and maps unchanged.
+solves: x.cat.yoneda.point
+steps:
+- id: choose
+  output: Take a singleton.
+- id: encode
+  output: Use its sole input for the two-way correspondence.
+  after:
+  - choose
+lean:
+  declaration: Arche.Yoneda.point
+  path: lean/Arche/Lessons/Category/Yoneda.lean
+  scope: Exhibit PUnit with sole member unit and specialise represent at this singleton.

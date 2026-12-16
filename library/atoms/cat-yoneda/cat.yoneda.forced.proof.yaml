@@ -1,0 +1,53 @@
+id: cat.yoneda.forced.proof
+kind: proof
+cluster: cat-yoneda
+status: draft
+body: Use the inverse transformation q ∶ H_S ⇒ I. Yoneda reads a = q_S(id_S) in S, so S cannot be
+  empty. It reconstructs q_X(g) = g(a). Thus id_S and the constant k at a both decode to a. Applying
+  the encoder gives id_S = k since it undoes q_S. At each b in S this says b = a.
+source:
+  path: library/sources/S.p373-376.q01.json
+  part: forced.proof
+references:
+- arche.yoneda.all.answer
+requires:
+- atom: cat.yoneda.identity
+  capability: apply
+  reason: Simplify I(g) to g.
+- atom: cat.yoneda.representation
+  capability: apply
+  reason: Use the given inverse transformation and its inverse equation.
+- atom: cat.yoneda.core
+  capability: apply
+  reason: Read a and rebuild the decoder on every g.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compare the identity with a constant and evaluate their equality.
+- atom: cat.quotients.sets
+  capability: apply
+  reason: Use a to exclude the empty set.
+proves: cat.yoneda.forced
+steps:
+- id: read
+  output: Recover a in S.
+- id: decode
+  output: Obtain evaluation at a.
+  after:
+  - read
+- id: collide
+  output: Compare id_S and the constant at a.
+  after:
+  - decode
+- id: undo
+  output: Apply the encoder to recover the functions.
+  after:
+  - collide
+- id: unique
+  output: Evaluate at b.
+  after:
+  - undo
+lean:
+  declaration: Arche.Yoneda.forced
+  path: lean/Arche/Lessons/Category/Yoneda.lean
+  scope: evaluate specialises the identity chase. forced compares two functions at S, undoes the
+    decoder by the given encoder and evaluates at arbitrary b.

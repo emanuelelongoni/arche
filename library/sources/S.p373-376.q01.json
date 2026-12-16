@@ -1,0 +1,139 @@
+{
+  "edition": {
+    "code": "S",
+    "name": "Peter Smith, Introducing Category Theory",
+    "version": "third edition 3.4a",
+    "pages": 528,
+    "sha256": "ba9d45c21a6577c8737e9eca3a28bc136bbc11fdb7c10af8ca35c84cb8d38589"
+  },
+  "assignment": "M026",
+  "unit": "S.p373-376.q01",
+  "passage": "S.p373-376",
+  "conventions": "Use Smith’s direction I ⇒ Set(S, –) for the representation. The decoder runs the other way, the direction of the covariant Yoneda lemma. The stronger classification is an Archē question.",
+  "occurrences": {
+    "S.p373-376.definition": {
+      "order": 1,
+      "role": "passage",
+      "section": "40.1(a)",
+      "label": "Definition 140, covariant clause",
+      "pdf": [
+        375,
+        375
+      ],
+      "printed": [
+        357,
+        357
+      ],
+      "y": 392.8,
+      "summary": "Represent a covariant functor by a natural isomorphism to a hom-functor with fixed source.",
+      "parts": [
+        "representation"
+      ]
+    },
+    "S.p373-376.identity": {
+      "order": 2,
+      "role": "passage",
+      "section": "40.2(a)",
+      "label": "Identity functor on Set",
+      "pdf": [
+        376,
+        376
+      ],
+      "printed": [
+        358,
+        358
+      ],
+      "y": 267.7,
+      "summary": "Use the functor that changes neither objects nor arrows.",
+      "parts": [
+        "identity"
+      ]
+    },
+    "S.p373-376.q01": {
+      "order": 3,
+      "role": "prompt",
+      "section": "40.2(a)",
+      "label": "Question following the identity functor display",
+      "pdf": [
+        376,
+        376
+      ],
+      "printed": [
+        358,
+        358
+      ],
+      "y": 315.7,
+      "summary": "Does the identity on Set admit a representation? Specify a domain and the commuting family.",
+      "parts": [
+        "point"
+      ]
+    },
+    "S.p373-376.q01.answer": {
+      "order": 4,
+      "role": "supplied-answer",
+      "section": "40.2(a)",
+      "label": "Singleton construction and Theorem 194",
+      "pdf": [
+        376,
+        376
+      ],
+      "printed": [
+        358,
+        358
+      ],
+      "y": 437.9,
+      "pairing": {
+        "prompt": "S.p373-376.q01",
+        "reason": "The construction gives the requested bijections from each set X to the functions S → X, for the identity functor just displayed."
+      },
+      "summary": "Send each element to the function out of a singleton with that value. Smith gives the forward square and identifies the singleton as a representing object.",
+      "parts": [
+        "point",
+        "singleton"
+      ]
+    },
+    "arche.yoneda.point.answer": {
+      "order": 5,
+      "role": "independent-solution",
+      "origin": "Archē M026",
+      "summary": "Reconstruct the singleton proof with the natural decoder from the core lemma and check both round trips.",
+      "parts": [
+        "singleton.proof",
+        "point.solution"
+      ]
+    },
+    "arche.yoneda.all": {
+      "order": 6,
+      "role": "original-practice",
+      "origin": "Archē M026",
+      "summary": "Classify every representing set using Yoneda on the decoder.",
+      "parts": [
+        "all"
+      ]
+    },
+    "arche.yoneda.all.answer": {
+      "order": 7,
+      "role": "independent-solution",
+      "origin": "Archē M026",
+      "summary": "At S the identity and the constant at the answer must coincide. Combine this necessity with the singleton construction.",
+      "parts": [
+        "forced",
+        "forced.proof",
+        "all.solution"
+      ]
+    }
+  },
+  "successors": {
+    "identity": "cat.yoneda.identity",
+    "representation": "cat.yoneda.representation",
+    "point": "x.cat.yoneda.point",
+    "singleton": "cat.yoneda.singleton",
+    "singleton.proof": "cat.yoneda.singleton.proof",
+    "point.solution": "x.cat.yoneda.point.solution",
+    "forced": "cat.yoneda.forced",
+    "forced.proof": "cat.yoneda.forced.proof",
+    "all": "x.cat.yoneda.all",
+    "all.solution": "x.cat.yoneda.all.solution"
+  },
+  "gaps": {}
+}

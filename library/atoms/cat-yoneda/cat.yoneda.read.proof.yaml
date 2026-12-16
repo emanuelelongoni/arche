@@ -1,0 +1,34 @@
+id: cat.yoneda.read.proof
+kind: proof
+cluster: cat-yoneda
+status: draft
+body: Read what was put in. E(T(e)) is T(e)_A(id_A), hence F(id_A)(e). The identity law for F returns
+  e.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: read.proof
+references:
+- S.p369-372.injective
+- S.p369-372.inverses
+requires:
+- atom: cat.yoneda.maps-rule
+  capability: apply
+  reason: Apply both formulae at the identity.
+- atom: cat.yoneda.build
+  capability: apply
+  reason: Know that E accepts T(e).
+- atom: cat.forget.functor
+  capability: apply
+  reason: Remove the identity function.
+proves: cat.yoneda.read
+steps:
+- id: insert
+  output: Read the component at id_A.
+- id: remove
+  output: Apply the identity law.
+  after:
+  - insert
+lean:
+  declaration: Arche.Yoneda.readBuilt
+  path: lean/Arche/Lessons/Category/Yoneda.lean
+  scope: Use the identity map law on e at arbitrary A and F.

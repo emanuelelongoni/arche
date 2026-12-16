@@ -1,0 +1,22 @@
+id: cat.yoneda.prepend
+kind: statement
+cluster: cat-yoneda
+status: draft
+body: For any A, B in a locally small C and f ∶ B → A, the components g ↦ g ∘ f at X define a natural
+  transformation H_A ⇒ H_B. Its component at A takes id_A to f.
+source:
+  path: library/sources/S.p357-360.pre.json
+  part: prepend
+references:
+- S.p357-360.178
+- S.p357-360.179
+requires:
+- atom: cat.yoneda.hom
+  capability: read
+  reason: Identify both hom-functors.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: Read a component and its square.
+- atom: cat.products.arrows
+  capability: read
+  reason: Order f before g.

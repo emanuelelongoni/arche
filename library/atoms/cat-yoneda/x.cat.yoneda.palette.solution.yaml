@@ -1,0 +1,36 @@
+id: x.cat.yoneda.palette.solution
+kind: solution
+cluster: cat-yoneda
+status: draft
+body: Use the inclusion j that adds green. Across first takes g to j ∘ g, then c_Y gives blue. Down
+  first takes g to red, and j keeps red. Every choice is a tile colour but the square fails.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: palette.solution
+references:
+- arche.yoneda.failure
+requires:
+- atom: cat.yoneda.adequate.witness
+  capability: apply
+  reason: Use the two branches with their different outputs.
+- atom: cat.square.paths
+  capability: apply
+  reason: Bind the two choices to the vertical edges.
+- atom: cat.yoneda.tiles
+  capability: apply
+  reason: Identify the two palettes and the repainting.
+solves: x.cat.yoneda.palette
+steps:
+- id: top
+  output: Repaint then choose.
+- id: bottom
+  output: Choose then repaint.
+- id: diagnose
+  output: The two outputs disagree.
+  after:
+  - top
+  - bottom
+lean:
+  declaration: Arche.Yoneda.palette
+  path: lean/Arche/Lessons/Category/Yoneda.lean
+  scope: Both paths are evaluated on the painting identifying the names with their own colours.

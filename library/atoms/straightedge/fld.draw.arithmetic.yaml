@@ -1,0 +1,17 @@
+id: fld.draw.arithmetic
+kind: statement
+cluster: straightedge
+status: draft
+body: The real axis marks form a field closed under taking real square roots.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: arithmetic
+references:
+- A.draw.field
+requires:
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+- atom: fld.draw.plane
+  capability: read
+  reason: Read Cartesian points, the line and circle equations and field of definition.

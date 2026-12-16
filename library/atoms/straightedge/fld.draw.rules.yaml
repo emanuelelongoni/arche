@@ -1,0 +1,18 @@
+id: fld.draw.rules
+kind: definition
+cluster: straightedge
+status: draft
+body: Mark (0,0) and (1,0) in the real plane. Join distinct marks by a line, draw a circle centred
+  at one mark through a mark, and mark intersections of distinct figures. Use only finitely many
+  moves. A number z is constructible if (z,0) can be marked. Using the same point twice for a
+  circle is allowed. At radius zero keep the existing mark.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: rules
+references:
+- A.draw.rules
+- A.draw.length
+requires:
+- atom: fld.draw.sheet
+  capability: read
+  reason: Interpret each axis mark.

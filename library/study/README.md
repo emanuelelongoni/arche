@@ -343,6 +343,13 @@ basis. Then join two families and construct a functional. The
 [evidence guide](../evidence/basis-extension.md) marks the exact result
 available for a trace calculation.
 
+[How far can a compass reach?](straightedge.html) asks for two
+edges. Enter at [Aluffi VII, exercise 3.5](straightedge.html#ink),
+[the workshop](straightedge.html#build) or [a new order](straightedge.html#return).
+All four questions work offline with or without scripts. Close the other
+tab to resume the same notes before reload. The
+[proof guide](../evidence/straightedge.md) contains answers.
+
 [Can you send a root round a corner?](cube-routes.html) starts with
 the real cube root of two. Enter at [one root or all](cube-routes.html#missing),
 [the permutation test](cube-routes.html#moves), [a subgroup series](cube-routes.html#series)

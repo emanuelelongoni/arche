@@ -1,0 +1,18 @@
+id: x.fld.draw.double
+kind: problem
+cluster: straightedge
+status: draft
+body: Using the unit segment and the allowed drawing rules, decide whether one can mark a positive
+  edge for a square of area two and for a cube of volume two. Justify both decisions.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: double
+references:
+- arche.draw.double
+requires:
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+- atom: fld.draw.sheet
+  capability: read
+  reason: Interpret the two measurements and locate the requested marks.

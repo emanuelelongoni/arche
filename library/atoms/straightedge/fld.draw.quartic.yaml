@@ -1,0 +1,17 @@
+id: fld.draw.quartic
+kind: statement
+cluster: straightedge
+status: draft
+body: Any real root of X⁴−2X−2 has degree four over ℚ.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: quartic
+references:
+- arche.draw.return.answer
+requires:
+- atom: fld.choices.generator
+  capability: read
+  reason: Read the least generated field and minimal polynomial.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Interpret the degree as dimension over the indicated field.

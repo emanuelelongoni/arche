@@ -1,0 +1,30 @@
+id: x.fld.draw.ink-join.solution
+kind: solution
+cluster: straightedge
+status: draft
+body: Make the normal perpendicular to the displacement. For A = (u,v), B = (s,t) take a = v−t,
+  b = s−u and c = −au−bv. Distinctness makes the normal nonzero. At B the two products (v−t)(s−u)
+  and (s−u)(t−v) cancel. All coefficients lie in F.
+source:
+  path: library/sources/A.xVII.3.5.json
+  part: ink-join.solution
+references:
+- arche.draw.ink.answer
+solves: x.fld.draw.ink-join
+requires:
+- atom: fld.draw.plane
+  capability: read
+  reason: Read Cartesian points, the line and circle equations and field of definition.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use closure under real field operations and divide only by a nonzero number.
+- atom: x.fld.draw.ink-join
+  capability: read
+  reason: Keep the exact part.
+- atom: fld.draw.join.proof
+  capability: apply
+  reason: Use the corresponding calculation.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.join
+  scope: Coefficients, nonzero normal and both incidences.

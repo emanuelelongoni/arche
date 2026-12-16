@@ -1,0 +1,20 @@
+id: fld.draw.double-hint1
+kind: explanation
+cluster: straightedge
+status: draft
+body: Write s² = 2 and t³ = 2. Can a circle turn the mark at 2 into a useful height?
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: double-hint1
+references:
+- arche.draw.double
+requires:
+- atom: x.fld.draw.double
+  capability: read
+  reason: Keep the givens and the requested method.
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+- atom: fld.draw.sheet
+  capability: read
+  reason: Interpret the two measurements and locate the requested marks.

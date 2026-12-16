@@ -1,0 +1,54 @@
+id: fld.draw.resolvent.proof
+kind: proof
+cluster: straightedge
+status: draft
+body: Any rational root is an integer by monicity. At integers at most zero the value is negative,
+  at integers at least one it is positive. Thus the cubic has no rational root, hence is irreducible.
+  Every real root has degree three and fails the power-of-two test.
+source:
+  path: library/sources/A.p448-451.orders.json
+  part: resolvent.proof
+references:
+- arche.draw.return.answer
+proves: fld.draw.resolvent
+steps:
+- id: integer
+  output: Exclude integers by sign.
+  after: []
+- id: cubic
+  output: Use absence of rational roots.
+  after:
+  - integer
+- id: degree
+  output: Apply the obstruction.
+  after:
+  - cubic
+requires:
+- atom: fld.draw.rules
+  capability: read
+  reason: Use the two initial marks and exactly the permitted operations.
+- atom: fld.choices.generator
+  capability: read
+  reason: Read the least generated field and minimal polynomial.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Interpret the degree as dimension over the indicated field.
+- atom: fld.draw.roots
+  capability: apply
+  reason: Exclude rational zeros and deduce cubic irreducibility.
+- atom: fld.draw.prime
+  capability: apply
+  reason: Rule out degree three.
+- atom: fld.choices.powers
+  capability: apply
+  reason: Read a simple extension degree from its minimal polynomial.
+- atom: fld.choices.binomial
+  capability: apply
+  reason: Identify a monic irreducible vanishing polynomial as minimal.
+- atom: fld.draw.required
+  capability: apply
+  reason: Bound the degree of every real mark.
+lean:
+  path: lean/Arche/Lessons/Straightedge.lean
+  declaration: Arche.Straightedge.forbidCubic
+  scope: All real roots of the auxiliary cubic excluded by rational root and degree tests.

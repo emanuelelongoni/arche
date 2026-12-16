@@ -74,8 +74,11 @@ citation was found among the live atoms or migration ledgers.
   adjunction stay open.
 * [The killed subgroup count](../atoms/abelian/grp.abelian.size-of-killed-subgroup.proof-count-in-each-factor.yaml)
   contains the one-factor cancellation in multiplicative notation.
-  This proof additionally constructs the linear labelling on every
-  residue and uses it inside homology. The inherited product claims
+  [The cyclic congruence exercise](../atoms/zoo/x.grp.zoo.cyclic-groups-and-integers.09.solution.yaml)
+  uses the same gcd cancellation to list the solutions and count them.
+  [The homomorphism exercise](../atoms/products/x.grp.products.crt.14.solution.yaml)
+  uses it to find the possible images of a generator. Here the linear
+  labelling identifies the cycles in degree one. The inherited claims
   keep their own scope and evidence.
 
 ## Read the certificates

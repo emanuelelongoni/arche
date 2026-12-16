@@ -1,0 +1,28 @@
+id: mod.tor.trace
+kind: statement
+cluster: cyclic-tor
+status: draft
+body: For m,n positive let Dₘ be multiplication by m on ℤ. Write Dₘ ⊗ id on ℤ ⊗ Cₙ for tensoring with
+  the identity of Cₙ. Under a ⊗ x ↦ ax on both sides it sends x to mx.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: trace
+references:
+- A.p527-530.arrows
+- arche.tor.maps
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Interpret the right and left scalar actions by integer multiples.
+- atom: mod.balance.linear
+  capability: read
+  reason: Read linear arrows between ℤ-modules, including their input and output groups.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Use additive residues Cₙ with classes represented by integers.
+- atom: mod.tor.tensor
+  capability: read
+  reason: Read the tensor sign over ℤ with the second module held fixed.
+- atom: mod.tor.calibrate
+  capability: read
+  reason: Identify both copies of ℤ ⊗ Cₙ with Cₙ.

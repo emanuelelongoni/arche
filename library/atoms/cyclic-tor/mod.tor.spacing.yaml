@@ -1,0 +1,22 @@
+id: mod.tor.spacing
+kind: statement
+cluster: cyclic-tor
+status: draft
+body: Let m,n be positive. Write Cₙ for additive residues, d = gcd(m,n) and s = n/d. A class [x] belongs
+  to the kernel of multiplication by m on Cₙ exactly when s divides x. The rule [k] ↦ [sk] is a linear
+  isomorphism from C_d onto that kernel.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: spacing
+references:
+- arche.tor.swap.answer
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Interpret the right and left scalar actions by integer multiples.
+- atom: mod.balance.linear
+  capability: read
+  reason: Read linear arrows between ℤ-modules, including their input and output groups.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Use additive residues Cₙ with classes represented by integers.

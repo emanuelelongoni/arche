@@ -1,0 +1,27 @@
+id: mod.tor.cyclic
+kind: statement
+cluster: cyclic-tor
+status: draft
+body: For positive m,n, take Cₘ and Cₙ to be additive cyclic residue groups. Then Tor₁ over ℤ of (Cₘ,Cₙ)
+  is linearly isomorphic to the additive residues modulo gcd(m,n).
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: cyclic
+references:
+- arche.tor.swap.answer
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Interpret the right and left scalar actions by integer multiples.
+- atom: mod.balance.linear
+  capability: read
+  reason: Read linear arrows between ℤ-modules, including their input and output groups.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Use additive residues Cₙ with classes represented by integers.
+- atom: mod.tor.recipe
+  capability: read
+  reason: Interpret the symbol Tor₁ with the first factor resolved.
+- atom: mod.balance.homology
+  capability: read
+  reason: Read cycles modulo boundaries in degree one.

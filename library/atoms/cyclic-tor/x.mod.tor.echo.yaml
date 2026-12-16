@@ -1,0 +1,48 @@
+id: x.mod.tor.echo
+kind: problem
+cluster: cyclic-tor
+status: draft
+body: Starting at zero on eight marks, each tap gives six repeats. Find all counts from 0 to 7 which
+  return to zero and a visible response. Multiply by six on the right ℤ-module ℤ and tensor over ℤ
+  with the identity of the left module C₈ of additive residues. Identify the map, kernel and injectivity
+  before and after tensoring. Give a free resolution of C₆ and use it to identify Tor₁(C₆,C₈) and
+  its map into the input dial. Assume no flatness.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: echo
+references:
+- arche.tor.echo
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Interpret the right and left scalar actions by integer multiples.
+- atom: mod.balance.linear
+  capability: read
+  reason: Read linear arrows between ℤ-modules, including their input and output groups.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Use additive residues Cₙ with classes represented by integers.
+- atom: mod.tor.tensor
+  capability: read
+  reason: Read the tensor sign over ℤ with the second module held fixed.
+- atom: mod.tor.resolution
+  capability: read
+  reason: Read F₀ as the free term next to the resolved module.
+- atom: mod.balance.complex
+  capability: read
+  reason: Use homological degrees, with arrows towards lower degrees.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: Use a basis to recognise free integer modules, including zero.
+- atom: mod.balance.exact
+  capability: read
+  reason: Use the image and kernel criterion for exactness.
+- atom: mod.tor.recipe
+  capability: read
+  reason: Interpret the symbol Tor₁ with the first factor resolved.
+- atom: mod.balance.homology
+  capability: read
+  reason: Read cycles modulo boundaries in degree one.
+- atom: mod.tor.flat
+  capability: read
+  reason: Recognise the unlicensed exactness assumption.

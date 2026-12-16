@@ -2,7 +2,8 @@ id: cat.quotients.data
 kind: example
 cluster: cat-quotients
 status: draft
-body: Tickets a and b have class {a, b}, while c has class {c}, by inspection of their destinations.
+body: Relate tickets when their printed destinations agree. By inspection of the three destinations,
+  tickets a and b have class {a, b}, while c has class {c}.
   This exhausts the piles. Both destinations occur, on a and c.
 source:
   path: library/sources/A.p037-040.decomposition.json
@@ -13,6 +14,9 @@ requires:
 - atom: cat.quotients.tickets
   capability: apply
   reason: Read all three destinations.
+- atom: cat.quotients.same
+  capability: apply
+  reason: Equality of printed destinations defines the relation used for the classes.
 - atom: cat.quotients.classes
   capability: apply
   reason: Collect tickets agreeing with each ticket.

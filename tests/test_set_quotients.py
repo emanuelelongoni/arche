@@ -30,3 +30,17 @@ def test_final_object_exercise_preserves_direction_and_solution_origin():
     assert answer["appearances"] == ["arche.quotients.final"]
     assert answer["occurrences"]["arche.quotients.final"]["role"] == "independent-solution"
     assert answer["atoms"]["x.cat.quotients.final"]["kind"] == "problem"
+
+
+def test_stamp_definitions_keep_their_own_chapter_locations():
+    assert source("cat.quotients.maps")["appearances"] == [
+        "A.p029-032.function", "A.p029-032.image"]
+    for key, section, pdf, print_page, y in (
+        ("triangle", "I.2.3", 33, 10, 405.0),
+        ("bijection", "I.2.4", 34, 11, 300.6),
+    ):
+        report = source("cat.quotients." + key)
+        assert report["passage"] == "A.p033-036"
+        first = report["occurrences"][report["appearances"][0]]
+        assert (first["section"], first["pdf"], first["printed"], first["y"]) == (
+            section, [pdf, pdf], [print_page, print_page], y)

@@ -10,9 +10,12 @@ source:
 references:
 - arche.quotients.tickets
 requires:
-- atom: cat.quotients.data
+- atom: cat.quotients.tickets
   capability: read
-  reason: Identify the larger pile.
-- atom: cat.quotients.maps
+  reason: Use the two supplied piles and the destination on each ticket.
+- atom: cat.quotients.triangle
+  capability: read
+  reason: Compare the stamp reached via the pile with the destination on the ticket.
+- atom: cat.quotients.bijection
   capability: read
   reason: Interpret one pile per stamp.

@@ -7,7 +7,7 @@ async function open(t, anchor = '', javaScriptEnabled = true, lesson = 'set-quot
   const browser = await chromium.launch()
   t.after(() => browser.close())
   const context = await browser.newContext({ javaScriptEnabled, offline: true,
-    viewport: { width: 320, height: 720 } })
+    viewport: { width: 320, height: 680 } })
   context.setDefaultTimeout(3000)
   context.on('request', request => assert.equal(new URL(request.url()).protocol, 'file:'))
   const p = await context.newPage()
@@ -80,28 +80,82 @@ for (const scripted of [true, false]) {
     await fits(p)
     await follow(p, /retry I.5.5/i)
     assert.match(await note.inputValue(), /A is empty/)
+    await problem.getByRole('link', {name: /instruction|ticket|gate/i}).press('Enter')
+    const gate = p.getByRole('region', {name: /instruction/i})
+    const heading = await gate.getByRole('heading').boundingBox()
+    assert.ok(heading.y >= 0 && heading.y + heading.height <= 680, 'the prompt must be visible')
+    assert.match(await gate.innerText(), /a and b[^.]*North[^.]*c[^.]*South.*one pile.*triangle/s)
+    assert.doesNotMatch(await gate.innerText(), /w\(π\(a\)\)/)
+    const ticket = gate.getByRole('textbox')
+    await ticket.fill('Which destination does a carry?')
+    await follow(p, /retry the ticket test/i)
+    assert.equal(p.url().split('#')[1], 'ticket')
+    assert.match(await ticket.inputValue(), /does a carry/)
+    await fits(p)
   })
 }
 
-test('return from product equations with both attempts and disclosure choices intact', async t => {
-  const product = await open(t, '#translation', true, 'pair-codes')
-  const old = product.getByRole('textbox', { name: /arrow back/i })
-  await old.fill('Start with an arrow into Q.')
-  await product.getByText(/^Compare the two products/).press('Enter')
-  const [p] = await Promise.all([product.waitForEvent('popup'), follow(product, /ticket piles/i)])
-  await p.waitForLoadState()
-  assert.match(p.url(), /set-quotients.html#comparison$/)
-  const trial = p.getByRole('textbox', { name: /two proofs/i })
-  await trial.fill('Here u comes from an arrow out of Q.')
-  assert.equal(await find(p, 'v ∘ u'), false)
-  const [dial] = await Promise.all([p.waitForEvent('popup'), follow(p, /product equations/i)])
-  await dial.waitForLoadState()
-  assert.match(dial.url(), /pair-codes.html#translation$/)
-  await dial.close()
-  assert.match(await trial.inputValue(), /out of Q/)
-  await p.close()
-  assert.match(await old.inputValue(), /into Q/)
-  assert.match(await read(product), /qᵢ ∘ f = pᵢ/)
+for (const scripted of [true, false]) {
+  test('read the ticket example directly from product equations, scripts ' + scripted, async t => {
+    const product = await open(t, '#translation', scripted, 'pair-codes')
+    const old = product.getByRole('textbox', { name: /arrow back/i })
+    await old.fill('Start with an arrow into Q.')
+    await product.getByText(/^Compare the two products/).press('Enter')
+    const [p] = await Promise.all([product.waitForEvent('popup'), follow(product, /ticket piles/i)])
+    await p.waitForLoadState()
+    assert.match(p.url(), /set-quotients.html#comparison$/)
+    const trial = p.getByRole('textbox', { name: /two proofs/i })
+    await trial.fill('Here u comes from an arrow out of Q.')
+    const comparison = p.getByRole('region', {name: /open the piles/i})
+    assert.doesNotMatch(await comparison.innerText(), /v ∘ u/)
+    await p.getByText(/^Compare by arrows/).press('Enter')
+    assert.match(await comparison.innerText(), /a and b[^.]*North[^.]*c[^.]*South.*\{a, b\}.*\{c\}/s)
+    await fits(p)
+    const [dial] = await Promise.all([p.waitForEvent('popup'), follow(p, /product equations/i)])
+    await dial.waitForLoadState()
+    assert.match(dial.url(), /pair-codes.html#translation$/)
+    await dial.close()
+    assert.match(await trial.inputValue(), /out of Q/)
+    await p.close()
+    assert.match(await old.inputValue(), /into Q/)
+    assert.match(await read(product), /qᵢ ∘ f = pᵢ/)
+  })
+}
+
+test('the stamp problem and its repair need no classes or universal properties', async t => {
+  const page = await open(t)
+  await page.getByText(/^Sources and evidence/).press('Enter')
+  const { execFileSync } = require('node:child_process')
+  const { fileURLToPath } = require('node:url')
+  const link = page.getByRole('link', {name: 'Repair', exact: true})
+  const file = fileURLToPath(new URL(await link.getAttribute('href'), page.url()))
+  const route = JSON.parse(execFileSync('python3', ['-c', `
+import json, sys, yaml
+from pathlib import Path
+answer = Path(sys.argv[1])
+solution = yaml.safe_load(answer.read_text())
+def needs(key):
+    atom = yaml.safe_load(answer.with_name(key + ".yaml").read_text())
+    inputs = {edge["atom"] for edge in atom["requires"]}
+    return inputs.union(*(needs(k) for k in inputs if k.startswith("cat.quotients.")))
+print(json.dumps(dict(prompt=sorted(needs(solution["solves"])),
+                      solution=sorted(needs(solution["id"])),
+                      links=[r["target"] for r in solution.get("relations", [])],
+                      data=sorted(needs("cat.quotients.data")),
+                      later=sorted(needs("cat.quotients.any.witness")))))
+`, file], { encoding: 'utf8' }))
+  for (const inputs of [route.solution, route.prompt]) {
+    assert.ok(inputs.includes('cat.quotients.tickets'))
+    assert.ok(inputs.includes('cat.quotients.maps'))
+    assert.ok(inputs.includes('cat.quotients.bijection'))
+    assert.ok(inputs.includes('cat.quotients.triangle'))
+    for (const key of inputs) assert.doesNotMatch(key, /classes|any\.witness|class-law|image-law|initial|category/)
+  }
+  assert.ok(route.links.includes('cat.quotients.any.witness'))
+  assert.ok(route.data.includes('cat.quotients.same'))
+  for (const key of ['class-law', 'image-law.proof']) {
+    assert.ok(route.later.includes('cat.quotients.' + key))
+  }
 })
 
 test('follow each proof to its draft and the public edition without revealing the solution', async t => {
@@ -110,6 +164,7 @@ test('follow each proof to its draft and the public edition without revealing th
   await p.getByText(/^Sources and evidence/).press('Enter')
   const { readFile } = await import('node:fs/promises')
   for (const [label, expected] of [
+    ['Triangles and bijections', /A\.p033-036\.bijection/],
     ['Class law', /pilesInitial/], ['Image law', /valuesInitial/],
     ['Arrows', /byArrows/], ['Elements', /byElements/],
     ['Failed triangle', /ticketWitness/], ['Exercise solution', /finalObjects/],

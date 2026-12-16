@@ -9,7 +9,10 @@ Opening demand `M048/A.p057-060/comparison/initial`. This guide includes solutio
 * [The gate](../study/set-quotients.html#gate) assumes you can match two
   lists. The guided start supplies sets, functions, bijections and composition.
   First count the stamps, then trace one ticket. A correct count and a wrong
-  destination can coexist. Test the repair against every pile.
+  destination can coexist. Test the repair against every pile. The
+  [repair](../atoms/cat-quotients/x.cat.quotients.tickets.solution.yaml)
+  needs the two supplied piles, composition and bijectivity. Reuse
+  the failed triangle [after proving initiality](../atoms/cat-quotients/cat.quotients.any.witness.yaml).
 * [The comparison](../study/set-quotients.html#comparison) introduces A, B,
   Q, I, π, r and ι again. The class test gives both directions, on demand.
   Element hints take a representative, then reverse the equality test.
@@ -34,7 +37,7 @@ Notes last in the open tab until reload. No previous attempt is required.
 
 ## Source and reuse
 
-Paolo Aluffi, *Algebra, Chapter 0*, supplied corrected reprint. The seven
+Paolo Aluffi, *Algebra, Chapter 0*, supplied corrected reprint. The eight
 public records contain the edition fingerprint, ordering, physical pages,
 print pages and within-page locators. The private copy matched the digest.
 The lesson starts with an original problem. The book’s order is as follows.
@@ -43,6 +46,7 @@ The lesson starts with an original problem. The book’s order is as follows.
 | --- | --- | --- |
 | [Sets](../sources/A.p021-024.sets.json) and [symbols](../sources/A.p025-028.symbols.json) | 24–26 / 1–3 | I.1.1–2. Naive sets, membership, repetition, quantifiers and inclusion. |
 | [Classes and maps](../sources/A.p029-032.classes.json) | 30–32 / 7–9 | I.1.5 Definitions 1.1–2, class test after Example 1.3, I.2.1 and footnote 6. Keep the target with the graph. The proof of the class test is ours. |
+| [Triangles and bijections](../sources/A.p033-036.bijection.json) | 33–34 / 10–11 | I.2.3 composition and commuting diagrams. I.2.4 defines injection, surjection and bijection. Footnote 9 supplies the equal-output test. |
 | [Decomposition](../sources/A.p037-040.decomposition.json) | 38–39 / 15–16 | Example 2.6 and Theorem 2.7. Preserve the representative check and separate injection and surjection. Archē spells out uniqueness and adds the tickets. |
 | [Initial objects](../sources/A.p053-056.initial.json) | 54–57 / 31–34 | Definition 5.1, initial half of Proposition 5.4 and start of §5.3. The next batch continues the category with its arrows. |
 | [Quotients](../sources/A.p057-060.claim.json) | 57–58 / 34–35 | Claim 5.5 and return to 2.7. Keep the sorting map in the object. Supply the invited proof for the image. |
@@ -126,9 +130,24 @@ The catalogue reported 34 drafts, seven proofs with exact targets,
 and anchor checks passed. The integrated suites passed 197 Python and
 227 browser tests. After adding the combined certificate links the 25
 affected browser tests passed again. The seven source reports resolved
-21 printed locators against the matching edition. The full reading,
-mathematics and attribution await independent review. Owner acceptance
-is separate.
+21 printed locators against the matching edition.
+
+## Repair after the independent reading of 53125414
+
+The opening now uses the supplied piles. The categorical witness follows
+later. The product detour names all three tickets at the comparison, and
+the exercise link opens the gate question with its data. The definitions
+in I.2.3–4 have a separate source record. The eight public reports resolve
+23 printed locators in the supplied edition.
+
+After integrating `36cf921e`, the graph and anchor checks passed. The
+catalogue now has 36 drafts in this cluster, seven proofs with exact
+targets, 34 records with named prerequisites and eight reasoned links.
+The 22 source tests and 27 affected browser tests passed. The repaired
+entries were checked offline at 320 × 680 with and without scripts.
+The repair changed no Lean source, certificate or import. The formal
+checks above retain their recorded revision. The repaired reading awaits
+a fresh independent check. Owner acceptance remains open.
 
 ## Remaining assignment
 
@@ -148,7 +167,7 @@ and check intervening claims before reusing a key.
 | A.p021-024 | Reading advice, marks and opening assumptions | conventions/marks |
 | A.p025-028 | Quantifier examples, operations and copies | quantifiers/swap |
 | A.p029-032 | Relation and partition correspondence, parity, I.1.1–6, functions | partition/classes |
-| A.p033-036 | Composition, injections, inverse criteria and choice | inverse/empty-source |
+| A.p033-036 | Multisets and families, identity and associativity diagrams, isomorphisms, inverse criteria and choice | inverse/empty-source |
 | A.p037-040 | Mono and epi tests, products with empty factors, I.2.1–10 | projections/empty-factor |
 | A.p041-044 | I.2.11, categories and examples | categories/typing |
 | A.p045-048 | Auxiliary categories and diagrams | triangles/example-3-7 |

@@ -45,6 +45,8 @@ it reaches every member of its target. A bijection does both.</p>
 
 <section aria-labelledby="gate">
 <h2 id="gate">What would you add to the instruction?</h2>
+<p>Tickets a and b say North, and ticket c says South.
+The clerk asks you to use each stamp on exactly one pile.</p>
 <p>Let A = {a, b, c}, Q = {{a, b}, {c}} and I = {North, South}.
 Write π for the function sending a ticket to its pile and r for
 the destination printed on it. A stamp assignment u sends each
@@ -90,7 +92,7 @@ instruction. Compatibility alone pins down u.</p>
 
 <section id="comparison" aria-labelledby="job">
 <h2 id="job">What if you can’t open the piles?</h2>
-<p>Imagine another clerk will handle tomorrow’s tickets. You’ll get
+<p>Imagine a clerk sorts train tickets by destination. You’ll get
 no list of passengers. Instead, you can ask for any instruction that
 treats passengers with the same destination alike. Would that tell
 you enough to compare the two ways of sorting?</p>
@@ -200,12 +202,14 @@ Corollary 2.2), u is a bijection. The first promise already made
 it the only compatible function.</p>
 <p>The objects included the sorting maps all along. That’s why
 the proof can tell us which way to stamp.</p>
-<p><strong>Return to the tickets.</strong> Take f to be the destination
-printed on each ticket. The only stops are North and South and both
-are reached, by a and c. The image argument therefore works on the
-entire stamp set. Its pair is initial, as is the pair of piles with
-the sorting map. The unique arrow between them must stamp each pile
-according to a ticket in it.</p>
+<p><strong>Try three tickets.</strong> Tickets a and b say North,
+and ticket c says South. Take f to read the printed destination.
+The classes are the piles {a, b} and {c}. Both available stamps,
+North and South, occur as destinations, on a and c respectively.
+The image argument therefore works on the entire stamp set.</p>
+<p>The map to the piles and the map to the stamps each give an
+initial object. The unique arrow from the first to the second
+must stamp each pile according to a ticket in it.</p>
 </div></details>
 <details><summary>Element hint 1 · Try writing one value</summary><div>
 <p>What answer do you owe on [a]? If I name the same class using
@@ -285,9 +289,9 @@ That rules out an empty W. The final objects are exactly the pairs
 whose target is a singleton.</p>
 </div></details>
 <a href="#last">Retry I.5.5</a>
-<p>Back at the gate, the clerk wants to recover the destination from
-a pile. Which object needs to send the arrow, and which one receives
-it? <a href="#ticket">Reconsider your first instruction</a>.</p>
+<p><a href="#gate">Try the ticket problem at the gate</a>.
+Can you recover a destination from a pile of tickets? Decide which
+object needs to send the arrow and which one receives it.</p>
 </section>
 
 <details class="evidence"><summary>Sources and evidence · contains solutions</summary><div>
@@ -301,6 +305,8 @@ in a step on PDF 58.</p>
 <a href="../sources/A.p029-032.classes.json" download>classes and maps</a>.
 <a href="../atoms/cat-quotients/cat.quotients.class-test.proof.yaml" download>Class test</a>
 uses <code>classTest</code>.</li>
+<li>PDF 33–34 · <a href="../sources/A.p033-036.bijection.json" download>Triangles and bijections</a>.
+See I §§2.3–4, including the injectivity test in footnote 9.</li>
 <li>PDF 38–39 · <a href="../sources/A.p037-040.decomposition.json" download>Theorem 2.7</a>.
 Compare <a href="../atoms/cat-quotients/cat.quotients.comparison.proof-elements.yaml" download>Elements</a>
 (<code>byElements</code>) with

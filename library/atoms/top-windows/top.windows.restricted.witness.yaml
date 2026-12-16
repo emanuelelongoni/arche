@@ -1,0 +1,43 @@
+id: top.windows.restricted.witness
+kind: witness
+cluster: top-windows
+status: draft
+body: The lamp example passes the test on X. Its sole component there is X. Removing the hub leaves
+  an open window where the component of ∞ fails the test. Thus X is not locally connected.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: restricted.witness
+references:
+- arche.windows.switch-answer
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.windows.components
+  capability: read
+  reason: Identify the entire connected piece through a specified point.
+- atom: top.windows.local
+  capability: read
+  reason: Read the neighbourhood condition at every point.
+- atom: top.windows.lamps
+  capability: read
+  reason: Use the same panel and point ∞.
+- atom: top.windows.global.witness
+  capability: apply
+  reason: Take the open global components and failed local condition from the same example.
+refutes: top.windows.restricted
+object: top.windows.lamps
+steps:
+- id: pass
+  output: The whole space has open components.
+- id: fail
+  output: It fails the local requirement.
+  after:
+  - pass
+lean:
+  path: lean/Arche/Lessons/Windows.lean
+  declaration: Arche.Windows.globalFailure
+  scope: Project open global components and failure of local connectedness.

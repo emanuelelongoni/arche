@@ -1,0 +1,23 @@
+id: top.windows.lamps
+kind: object
+cluster: top-windows
+status: draft
+body: Take X consisting of a hub, ∞ and the natural numbers starting at 0. Declare a set open if
+  containing the hub forces it to be X and containing ∞ forces it to contain every number from some
+  index onwards. Write U for the complement of the hub and D for the pair {0,1} in X.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: lamps
+references:
+- arche.windows.switch
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the proposed family of opens.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Read a tail n ≥ k of the natural numbers.
+lean:
+  path: lean/Arche/Lessons/Windows.lean
+  declaration: Arche.Windows.Lamp
+  scope: The points are hub, limit and dot n. See board, panel and pair for the topology and subspaces.

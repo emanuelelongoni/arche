@@ -1,0 +1,27 @@
+id: top.windows.paths-hint1
+kind: explanation
+cluster: top-windows
+status: draft
+body: Start at any point in a path component of an open U. Where could a path connected neighbourhood
+  inside U extend? Conversely try shrinking the original neighbourhood to an open U first.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: paths-hint1
+references:
+- arche.windows.paths
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.trace.paths
+  capability: read
+  reason: Use paths with endpoints at times zero and one.
+- atom: top.windows.path-components
+  capability: read
+  reason: Identify the whole set reachable inside the window.
+- atom: top.windows.local-path
+  capability: read
+  reason: Read the path neighbourhood condition.

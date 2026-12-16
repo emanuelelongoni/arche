@@ -1,0 +1,40 @@
+id: top.windows.journeys.proof
+kind: proof
+cluster: top-windows
+status: draft
+body: Take two points. Connectedness puts both in the whole-space component of the first. By agreement
+  the second lies in its path component, giving the required path.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: journeys.proof
+references:
+- arche.windows.paths-answer
+requires:
+- atom: top.windows.local-path
+  capability: apply
+  reason: At change apply agreement in the stated class of spaces.
+- atom: top.windows.components
+  capability: apply
+  reason: At start the whole connected set is the component through the first point.
+- atom: top.windows.book.proof
+  capability: apply
+  reason: At change identify the two components.
+- atom: top.windows.path-components
+  capability: apply
+  reason: At conclude membership means existence of the required path.
+proves: top.windows.journeys
+steps:
+- id: start
+  output: Take two points and put them in the same component.
+- id: change
+  output: Use agreement on the whole space.
+  after:
+  - start
+- id: conclude
+  output: Read off a path.
+  after:
+  - change
+lean:
+  path: lean/Arche/Lessons/Windows.lean
+  declaration: Arche.Windows.journeys
+  scope: Uses IsPreconnected univ and pairwise Joined, without assuming that X has any point.

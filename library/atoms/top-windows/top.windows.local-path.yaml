@@ -1,0 +1,18 @@
+id: top.windows.local-path
+kind: definition
+cluster: top-windows
+status: draft
+body: At each x and inside each neighbourhood N of x there is a path connected neighbourhood V of
+  x. This is local path connectedness.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: local-path
+references:
+- B.p043-046.windows
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: Require open room around x, even if V is larger.
+- atom: top.trace.paths
+  capability: read
+  reason: Join any two points in V by a path staying in V.

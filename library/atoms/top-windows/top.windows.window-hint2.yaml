@@ -1,0 +1,24 @@
+id: top.windows.window-hint2
+kind: explanation
+cluster: top-windows
+status: draft
+body: Around y in C try to nest an open set inside a connected neighbourhood inside U. Which set
+  has to stay in C? Going back, first fit an open window about x inside the given neighbourhood.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: window-hint2
+references:
+- arche.windows.window
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.windows.components
+  capability: read
+  reason: Identify the entire connected piece through a specified point.
+- atom: top.windows.local
+  capability: read
+  reason: Read the neighbourhood condition at every point.

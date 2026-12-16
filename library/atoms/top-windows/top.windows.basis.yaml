@@ -1,0 +1,27 @@
+id: top.windows.basis
+kind: statement
+cluster: top-windows
+status: draft
+body: Suppose every component of every open U is open in U. At each point every neighbourhood contains
+  an open connected neighbourhood of that point.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: basis
+references:
+- arche.windows.window
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.windows.components
+  capability: read
+  reason: Identify the entire connected piece through a specified point.
+- atom: top.family.compact
+  capability: read
+  reason: Read the input neighbourhood without assuming openness.
+- atom: top.base.lists
+  capability: read
+  reason: Read a local base as a supply of open refinements about the point.

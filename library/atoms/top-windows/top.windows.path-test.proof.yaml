@@ -1,0 +1,48 @@
+id: top.windows.path-test.proof
+kind: proof
+cluster: top-windows
+status: draft
+body: Move to any y of a path component P in an open U. Fit a path connected neighbourhood of y
+  inside U. It lies in P by maximality, making P open in the ambient space and hence in U. Conversely
+  take the path component inside an open window and obtain an open path connected neighbourhood.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: path-test.proof
+references:
+- arche.windows.paths-answer
+requires:
+- atom: top.windows.local-path
+  capability: apply
+  reason: At move fit a path connected neighbourhood in U.
+- atom: top.windows.path-components
+  capability: apply
+  reason: At stay identify P as the path component of y and contain its neighbourhood.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At open use the open set test at all points.
+- atom: top.trace.connected
+  capability: apply
+  reason: At open take P as its own ambient open representative.
+- atom: top.windows.path-basis.proof
+  capability: apply
+  reason: At return obtain the stronger open refinement.
+proves: top.windows.path-test
+steps:
+- id: move
+  output: Use a point y of P as centre.
+- id: stay
+  output: The path connected neighbourhood stays in P.
+  after:
+  - move
+- id: open
+  output: P is open in X and hence in U.
+  after:
+  - stay
+- id: return
+  output: The open path connected refinement suffices.
+  after:
+  - open
+lean:
+  path: lean/Arche/Lessons/Windows.lean
+  declaration: Arche.Windows.pathTest
+  scope: Uses move with path maximality, then pathBasis. P is the set of points joined in U.

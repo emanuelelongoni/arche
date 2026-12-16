@@ -1,0 +1,27 @@
+id: top.windows.path-basis
+kind: statement
+cluster: top-windows
+status: draft
+body: If every open U has relatively open path components then each neighbourhood of each point
+  contains an open path connected neighbourhood of that point.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: path-basis
+references:
+- arche.windows.paths
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.trace.paths
+  capability: read
+  reason: Read path connectedness of the inner open.
+- atom: top.windows.path-components
+  capability: read
+  reason: Consider the path components inside U.
+- atom: top.family.compact
+  capability: read
+  reason: Allow arbitrary neighbourhoods as input.

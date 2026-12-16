@@ -1,0 +1,26 @@
+id: top.windows.single
+kind: statement
+cluster: top-windows
+status: draft
+body: In the open subspace U left after removing the hub, each component consists of one lamp.
+source:
+  path: library/sources/B.p043-046.windows.json
+  part: single
+references:
+- arche.windows.switch-answer
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read open sets in the ambient space.
+- atom: top.trace.connected
+  capability: read
+  reason: Take relative opens by intersection and read connectedness in a subset.
+- atom: top.windows.components
+  capability: read
+  reason: Identify the entire connected piece through a specified point.
+- atom: top.windows.lamps
+  capability: read
+  reason: Read the restricted space.
+- atom: top.windows.valid
+  capability: read
+  reason: Use the lamp topology.

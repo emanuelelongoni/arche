@@ -1,0 +1,21 @@
+id: x.top.tube.shadow
+kind: problem
+cluster: top-tube
+status: draft
+body: For any compact space Y prove that the projection X × Y → X is closed for every space X. Give
+  an example of X and Y for which first projection is not closed.
+source:
+  path: library/sources/B.x2.17.json
+  part: shadow
+references:
+- B.x2.17
+requires:
+- atom: top.tube.closed-map
+  capability: read
+  reason: Read both the assertion and the requested failure.
+- atom: top.family.compact
+  capability: read
+  reason: Read the assumption on Y.
+- atom: top.family.background
+  capability: read
+  reason: Use the ordinary product topology.

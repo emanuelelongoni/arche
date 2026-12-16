@@ -1,0 +1,61 @@
+id: top.tube.projection.proof
+kind: proof
+cluster: top-tube
+status: draft
+body: Widen the gap above an exterior point. Fix closed C and x outside its image. Swap the factors
+  and pull back the open complement of C. This open contains Y × {x}. The Tube Lemma gives a rectangle
+  inside it whose first open contains Y and whose second open W contains x. For each t in W and
+  y in Y we have (t,y) outside C. Thus W misses the image. The neighbourhood test makes the complement
+  of the image open.
+source:
+  path: library/sources/B.x2.17.json
+  part: projection.proof
+references:
+- arche.tube.shadow
+requires:
+- atom: top.tube.closed-map
+  capability: apply
+  reason: At gap and exclude translate membership in a projected set.
+- atom: top.sep.closed-set
+  capability: apply
+  reason: At gap and finish convert closedness to openness of the complement.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At swap pull back the open complement by a continuous function.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: At swap use the two continuous coordinate projections in reversed order.
+- atom: top.family.tube
+  capability: apply
+  reason: At widen use compact Y as the first coordinate in the swapped product.
+- atom: top.family.background
+  capability: apply
+  reason: At finish test openness at each exterior point.
+proves: top.tube.projection
+steps:
+- id: gap
+  output: Over x the whole fibre misses C.
+- id: swap
+  output: Pull back the open complement along the swap.
+  after:
+  - gap
+- id: widen
+  output: Obtain an open W working for all y.
+  after:
+  - swap
+- id: exclude
+  output: Every point of W is outside the projected set.
+  after:
+  - widen
+- id: finish
+  output: The complement of the image is open.
+  after:
+  - exclude
+lean:
+  path: lean/Arche/Lessons/Tube.lean
+  declaration: Arche.Tube.projection
+  scope: IsCompact univ on the second factor only. No separation or nonemptiness. Uses continuous_swap
+    and widen.
+annotations:
+  quoted:
+  - The swap is continuous by continuous_swap. Use the open neighbourhood test isOpen_iff_forall_mem_open.

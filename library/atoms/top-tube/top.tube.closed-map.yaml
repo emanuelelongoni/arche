@@ -1,0 +1,15 @@
+id: top.tube.closed-map
+kind: definition
+cluster: top-tube
+status: draft
+body: A closed map sends each closed subset of its domain to a closed subset of its target. The
+  image of C under first projection is the set of x admitting some y with (x,y) in C.
+source:
+  path: library/sources/B.x2.17.json
+  part: closed-map
+references:
+- arche.tube.shadow
+requires:
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness in the domain and codomain.

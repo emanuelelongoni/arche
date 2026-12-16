@@ -8,6 +8,13 @@ or check [Aluffi IV, Example 1.10](swap-classes.html#equation).
 All four tasks work offline without scripts. Keep the tab open to retain
 your notes. The [proof guide](../evidence/swap-classes.md) includes answers.
 
+[How far can you turn the dial?](tube.html) asks for one allowance
+along a rail. Try [a second cover test](tube.html#miss),
+[Exercise 2.17](tube.html#shadow) or [a choice question](tube.html#tuple).
+The reading works offline with or without scripts. Close the sensor
+or evidence tab to resume your notes. The [proof guide](../evidence/tube.md)
+contains answers.
+
 In [Which factor comes first?](factors.html), give two directions
 to one square and match the resulting quotients. Try a
 [repeated term](factors.html#repeat), a
@@ -610,6 +617,7 @@ lake env lean ../tests/attachment.lean
 lake env lean ../tests/countable_base.lean
 lake env lean ../tests/filter_net.lean
 lake env lean ../tests/separation.lean
+lake env lean ../tests/tube.lean
 lake env lean ../tests/witt.lean
 lake env lean ../tests/witt_conventions.lean
 ```

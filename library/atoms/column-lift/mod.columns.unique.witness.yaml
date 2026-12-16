@@ -1,0 +1,74 @@
+id: mod.columns.unique.witness
+kind: witness
+cluster: column-lift
+status: draft
+body: Check both reports before testing the machines. In C₄ use x ↦ 2x and read parity. In C₂ × C₂ use
+  x ↦ (x,0) and read the second coordinate. The additive insertions hit the two distinct kernel elements
+  and both readings hit each bit. Each quotient therefore has the stated label. Doubling any pair gives
+  zero. An additive isomorphism from the dial would send 2 = 1 + 1 and 0 to the same pair, contradicting
+  injectivity.
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: unique.witness
+references:
+- arche.columns.lift
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Take differences and add independent contributions in either order.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute the indicated sums and test zero in each modulus.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add the two coordinates separately and test equality coordinate by coordinate.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows preserve sums, including across a change of modulus.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Calculate the precise zero fibre and the attained outputs.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Test equality of classes by a difference in the indicated subgroup.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Interpret an isomorphism as an invertible additive map.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Use a surjective additive label with the specified kernel to identify the quotient group on
+    representatives.
+- atom: grp.carry.machines
+  capability: read
+  reason: Fix the hidden inclusions and visible readings on the two proposed abelian groups.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Send 0 to 0 in the proposed additive isomorphism.
+steps:
+- id: machines
+  output: Check the maps on both exact extensions.
+- id: labels
+  output: Label their two quotients.
+  after:
+  - machines
+- id: noProduct
+  output: Double 1 to contradict injectivity.
+  after:
+  - labels
+lean:
+  path: lean/Arche/Lessons/ColumnLift.lean
+  declaration: Arche.ColumnLift.ambiguity
+  scope: On the two existing exact extensions, identify both insertions, both projections and their quotient
+    isomorphisms. Apply the doubling obstruction to any additive equivalence.
+refutes: mod.columns.unique
+object: grp.carry.machines
+relations:
+- relation: illuminates
+  target: grp.carry.chains.proof
+  reason: The two hidden subgroups are the middle terms of the two longer central series.
+- relation: illuminates
+  target: grp.carry.products.proof
+  reason: Reuse its doubling obstruction without requiring the section calculation.
+- relation: illuminates
+  target: grp.extensions.false-kernel-and-quotient-determine-group.witness
+  reason: Revisit its abelian pair with explicit layer maps. No minimal-order assertion is needed.

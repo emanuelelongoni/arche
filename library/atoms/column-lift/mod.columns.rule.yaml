@@ -1,0 +1,31 @@
+id: mod.columns.rule
+kind: definition
+cluster: column-lift
+status: draft
+body: Use the column page convention from Aluffi IX.9.3. At (p,q) take E₁ to be Hᵖ⁺ᑫ of FᵖT/Fᵖ⁺¹T. Pass
+  to the next page by cohomology. For the page r differential of bidegree (r,1−r) take the connecting
+  class by lifting a representative and applying D. Lift its cohomology class from cut p+1 back through
+  r−1 inclusions to cut p+r, then project to the page r class there. Denote the stabilised entries by
+  E∞. The rule is supplied. Its only nontrivial lift here will be checked directly.
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: rule
+references:
+- A.p712-715.couple
+- A.p712-715.jump
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Take differences and add independent contributions in either order.
+- atom: mod.columns.double
+  capability: read
+  reason: Use p + q for degree and include the vertical sign only once.
+- atom: mod.columns.cuts
+  capability: read
+  reason: Interpret a cut on representatives and its image in cohomology.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: Recognise cycles and boundaries by kernel and image.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Recognise classes in additive quotients and equality modulo a subgroup.

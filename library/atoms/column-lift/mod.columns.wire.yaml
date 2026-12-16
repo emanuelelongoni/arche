@@ -1,0 +1,37 @@
+id: mod.columns.wire
+kind: statement
+cluster: column-lift
+status: draft
+body: The four controls form a bounded double complex in total degrees 1 and 2. Its total differential
+  D(a,b) = (4a − 2b,b) preserves the column filtration, squares to zero and induces just the vertical
+  arrow on individual columns.
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: wire
+references:
+- arche.columns.cost
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Take differences and add independent contributions in either order.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Read Cₙ as the additive residues modulo n, with the indicated modulus in each place.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Read paired coordinates with independent addition.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows preserve sums, including across a change of modulus.
+- atom: mod.columns.controls
+  capability: read
+  reason: Locate each input, output and signed arrow in the four-position diagram.
+- atom: mod.columns.double
+  capability: read
+  reason: Use p + q for degree and include the vertical sign only once.
+- atom: mod.columns.cuts
+  capability: read
+  reason: Interpret a cut on representatives and its image in cohomology.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Recognise classes in additive quotients and equality modulo a subgroup.

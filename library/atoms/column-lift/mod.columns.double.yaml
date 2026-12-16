@@ -1,0 +1,33 @@
+id: mod.columns.double
+kind: definition
+cluster: column-lift
+status: draft
+body: Use a bounded array of abelian groups at (p,q). Additive arrows h to (p+1,q) and v to (p,q+1) satisfy
+  h² = v² = hv + vh = 0. Take the sum along p + q = n as Tⁿ with D = h + v. The sign belongs to v. In
+  a cochain complex, D raises degree and squares to zero. Hⁿ is the kernel at n modulo the incoming image.
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: double
+references:
+- A.p688-691.signed
+- A.p688-691.tot
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Take differences and add independent contributions in either order.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows preserve sums, including across a change of modulus.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Read paired coordinates with independent addition.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: Recognise cycles and boundaries by kernel and image.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Recognise classes in additive quotients and equality modulo a subgroup.
+relations:
+- relation: contrasts-with
+  target: mod.balance.complex
+  reason: Use cohomological arrows increasing total degree. The earlier chain grading decreases.

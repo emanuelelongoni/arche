@@ -1,0 +1,45 @@
+id: lin.rail.twice.proof
+kind: proof
+cluster: rail
+status: draft
+body: The residual r = Px − P(Px) belongs to S because both terms do. It is orthogonal to S and
+  therefore to itself, so positive definiteness gives r = 0. Thus P² = P. Apply the adjoint identity
+  to Px and y and replace P(Px) by Px.
+source:
+  path: library/sources/L.x6.14.json
+  part: twice.proof
+references:
+- arche.rail.twice
+proves: lin.rail.twice
+requires:
+- atom: lin.rail.projection
+  capability: apply
+  reason: Both projected points belong to S, and the residual of Px is orthogonal to S.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Take the difference inside the given subspace.
+- atom: lin.rail.inner
+  capability: apply
+  reason: A zero self-pairing forces a zero vector.
+- atom: lin.rail.move
+  capability: apply
+  reason: Apply the adjoint equation to the pair Px,y before replacing P(Px).
+steps:
+- id: inside
+  output: The new residual belongs to S.
+- id: self
+  output: The residual pairs to zero with itself.
+  after:
+  - inside
+- id: fixed
+  output: Apply definiteness to obtain P(Px) = Px.
+  after:
+  - self
+- id: twice
+  output: Move the second projection and remove the repeated application.
+  after:
+  - fixed
+lean:
+  path: lean/Arche/Lessons/Linear/Rail.lean
+  declaration: Arche.Rail.twice
+  scope: Idempotence and both equalities with the repeated projection displayed.

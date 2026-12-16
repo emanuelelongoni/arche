@@ -1,0 +1,15 @@
+id: lin.rail.distance
+kind: definition
+cluster: rail
+status: draft
+body: Distance from x to q is ‖x − q‖. A closest point in a set has distance no greater than the
+  distance to any member.
+source:
+  path: library/sources/L.p214-217.right.json
+  part: distance
+references:
+- L.p214-217.distance
+requires:
+- atom: lin.rail.length
+  capability: read
+  reason: Read the length of the difference.

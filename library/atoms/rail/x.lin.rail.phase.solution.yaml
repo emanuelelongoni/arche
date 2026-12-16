@@ -1,0 +1,59 @@
+id: x.lin.rail.phase.solution
+kind: solution
+cluster: rail
+status: draft
+body: The first entry of u is nonzero. Its self-pairing is 2. The target gives −2i, so the closest
+  multiple is −iu = (−i,1). The reversed proposal i gives residual reading −2i − 2i = −4i ≠ 0.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: phase.solution
+references:
+- arche.rail.swap
+solves: x.lin.rail.phase
+requires:
+- atom: lin.rail.pair
+  capability: apply
+  reason: Multiply against the conjugate of the second coordinate pair.
+- atom: lin.turn.fields
+  capability: apply
+  reason: Use real and complex field arithmetic and i² = −1 where needed.
+- atom: lin.rail.coefficient
+  capability: apply
+  reason: Choose the coefficient giving zero residual reading.
+- atom: lin.rail.closest
+  capability: apply
+  reason: Compare the candidate with every other point on the line.
+- atom: lin.rail.swapped
+  capability: apply
+  reason: Identify the reversed proposal as i.
+- atom: lin.rail.slots
+  capability: apply
+  reason: Extract scalars with the correct conjugation in the respective slots.
+steps:
+- id: hu
+  output: The direction has first entry 1.
+- id: ha
+  output: Divide −2i by 2.
+  after:
+  - hu
+- id: hp
+  output: Scale u by −i.
+  after:
+  - ha
+- id: swapped
+  output: The reversed quotient gives i.
+  after:
+  - hp
+- id: miss
+  output: Check the nonzero residual reading.
+  after:
+  - swapped
+- id: phase
+  output: Exclude every rival.
+  after:
+  - miss
+lean:
+  path: lean/Arche/Lessons/Linear/Rail.lean
+  declaration: Arche.Rail.phase
+  scope: Projection, strict comparison and nonzero wrong reading. See swapped for the reversed
+    quotient.

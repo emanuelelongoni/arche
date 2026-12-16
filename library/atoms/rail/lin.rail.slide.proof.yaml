@@ -1,0 +1,51 @@
+id: lin.rail.slide.proof
+kind: proof
+cluster: rail
+status: draft
+body: Adding inputs adds numerators. Scaling an input scales its numerator. Both rules pass through
+  division by the fixed denominator and multiplication by u. The outputs are multiples of u and
+  each residual is orthogonal to all of them. Use the projection identity.
+source:
+  path: library/sources/L.x6.14.json
+  part: slide.proof
+references:
+- arche.rail.move
+proves: lin.rail.slide
+requires:
+- atom: lin.maps.linear
+  capability: apply
+  reason: Check the two laws for P.
+- atom: lin.rail.inner
+  capability: apply
+  reason: Distribute the fixed bracket over a sum and pull out a scalar.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Distribute the resulting coefficients across u.
+- atom: lin.rail.coefficient
+  capability: apply
+  reason: Choose the coefficient giving zero residual reading.
+- atom: lin.rail.probes
+  capability: apply
+  reason: Test every multiple by one reading.
+- atom: lin.rail.move
+  capability: apply
+  reason: Remove the residual from each side of the adjoint equation.
+steps:
+- id: project
+  output: Verify addition and scaling.
+- id: lands
+  output: Each image is a multiple of u.
+  after:
+  - project
+- id: perp
+  output: Test the residual against every multiple.
+  after:
+  - lands
+- id: slide
+  output: Apply the general identity.
+  after:
+  - perp
+lean:
+  path: lean/Arche/Lessons/Linear/Rail.lean
+  declaration: Arche.Rail.slide
+  scope: The identity for the linear map project. Its two linearity fields are in project itself.

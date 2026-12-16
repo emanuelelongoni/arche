@@ -1,0 +1,37 @@
+id: lin.rail.unique.witness
+kind: witness
+cluster: rail
+status: draft
+body: The meter form meets all three conditions. Its nonzero direction u = (2,1) pairs to zero
+  with everything. Every point (2t,t) reads zero, every residual reads 5 and costs 25, and every
+  residual pairs to zero with every rail point. In particular 0 and u are distinct minima.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: unique.witness
+references:
+- arche.rail.changed
+requires:
+- atom: lin.rail.device
+  capability: read
+  reason: Use this meter, target and rail.
+- atom: lin.rail.form
+  capability: apply
+  reason: Check all assumptions of the proposed rule.
+- atom: lin.rail.real
+  capability: apply
+  reason: Compute arbitrary reach coordinates and distinguish stops at t = 0,1.
+steps:
+- id: hidden
+  output: Every rail point has meter reading zero and every reach costs 25.
+- id: blind
+  output: The nonzero direction pairs to zero with everything. Every point passes the test and
+    minimises, including two distinct stops.
+  after:
+  - hidden
+refutes: lin.rail.unique
+object: lin.rail.device
+lean:
+  path: lean/Arche/Lessons/Linear/Rail.lean
+  declaration: Arche.Rail.blind
+  scope: Every test and charge on the line and two distinct minimisers. The antecedent is checked
+    in form.

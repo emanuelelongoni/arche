@@ -1,0 +1,18 @@
+id: lin.rail.projection
+kind: definition
+cluster: rail
+status: draft
+body: For a subspace S, an orthogonal projection of x onto S is a point p in S for which x − p
+  is orthogonal to S.
+source:
+  path: library/sources/L.p218-221.projection.json
+  part: projection
+references:
+- L.p218-221.projection
+requires:
+- atom: lin.rail.right
+  capability: read
+  reason: Interpret a zero bracket with every vector of the indicated subspace.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read addition, scalar multiplication and the subspace conditions over a fixed field.

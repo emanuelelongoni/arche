@@ -1,0 +1,21 @@
+id: lin.rail.pythagoras
+kind: statement
+cluster: rail
+status: draft
+body: For orthogonal vectors v,w in a real or complex inner product space, ‖v + w‖² = ‖v‖² + ‖w‖².
+source:
+  path: library/sources/L.p218-221.projection.json
+  part: pythagoras
+references:
+- L.p218-221.pythagoras
+requires:
+- atom: lin.rail.right
+  capability: read
+  reason: Interpret a zero bracket with every vector of the indicated subspace.
+- atom: lin.rail.length
+  capability: read
+  reason: Interpret all three squared norms.
+annotations:
+  quoted:
+  - Inherited in penalty from norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero. Rewrite products
+    as squares. The printed proof and converse are separate demands.

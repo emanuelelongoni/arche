@@ -1,0 +1,26 @@
+id: lin.rail.closest
+kind: statement
+cluster: rail
+status: draft
+body: Fix x and u ≠ 0. Write p = au with a = ⟨x,u⟩ / ⟨u,u⟩. For any q on the line, ‖x − q‖² = ‖x
+  − p‖² + ‖p − q‖². Every q ≠ p is strictly farther. A line point q is closest exactly when its
+  residual is orthogonal to u.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: closest
+references:
+- L.p222-225.rail
+- arche.rail.compare
+requires:
+- atom: lin.rail.direction
+  capability: read
+  reason: Allow exactly the multiples of the fixed nonzero u over the chosen field.
+- atom: lin.rail.distance
+  capability: read
+  reason: Read closest as a comparison against every allowed point.
+- atom: lin.rail.right
+  capability: read
+  reason: Interpret a zero bracket with every vector of the indicated subspace.
+- atom: lin.rail.inner
+  capability: read
+  reason: Read the first-slot convention and positive definiteness.

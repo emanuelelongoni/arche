@@ -1,0 +1,29 @@
+id: lin.rail.swapped.proof
+kind: proof
+cluster: rail
+status: draft
+body: Compute ⟨u,u⟩ = 1 + i(−i) = 2 and ⟨u,x⟩ = 2i. Divide by two.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: swapped.proof
+references:
+- arche.rail.swap
+proves: lin.rail.swapped
+requires:
+- atom: lin.rail.pair
+  capability: apply
+  reason: Multiply against the conjugate of the second coordinate pair.
+- atom: lin.turn.fields
+  capability: apply
+  reason: Use real and complex field arithmetic and i² = −1 where needed.
+steps:
+- id: two
+  output: Find the squared length.
+- id: swapped
+  output: Reverse the inputs and divide.
+  after:
+  - two
+lean:
+  path: lean/Arche/Lessons/Linear/Rail.lean
+  declaration: Arche.Rail.swapped
+  scope: The reversed quotient for the two indicated complex pairs.

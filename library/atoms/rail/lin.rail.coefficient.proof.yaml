@@ -1,0 +1,34 @@
+id: lin.rail.coefficient.proof
+kind: proof
+cluster: rail
+status: draft
+body: The test reads ⟨x,u⟩ − a⟨u,u⟩ = 0. Since u ≠ 0, positive definiteness gives ⟨u,u⟩ ≠ 0. Divide
+  reversibly.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: coefficient.proof
+references:
+- arche.rail.compare
+proves: lin.rail.coefficient
+requires:
+- atom: lin.rail.slots
+  capability: apply
+  reason: Extract scalars with the correct conjugation in the respective slots.
+- atom: lin.rail.inner
+  capability: apply
+  reason: Subtract readings and rule out a zero divisor here by positive definiteness and u ≠ 0.
+steps:
+- id: expand
+  output: Subtract the first-slot readings.
+- id: safe
+  output: Exclude a zero self-pairing.
+  after:
+  - expand
+- id: coefficient
+  output: Solve in both directions.
+  after:
+  - safe
+lean:
+  path: lean/Arche/Lessons/Linear/Rail.lean
+  declaration: Arche.Rail.coefficient
+  scope: First-slot equation for every scalar and nonzero direction, both ways.

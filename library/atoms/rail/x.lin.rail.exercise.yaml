@@ -1,0 +1,25 @@
+id: x.lin.rail.exercise
+kind: problem
+cluster: rail
+status: draft
+body: Let P be a linear orthogonal projection onto a subspace S of a real or complex inner product
+  space V. Prove P is self-adjoint.
+source:
+  path: library/sources/L.x6.14.json
+  part: exercise
+references:
+- L.x6.14
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Read the two laws for linear operators over the given field.
+- atom: lin.rail.projection
+  capability: read
+  reason: Assume membership in the subspace and orthogonality of every residual.
+- atom: lin.rail.adjoint
+  capability: read
+  reason: Read the target identity on all pairs.
+details:
+  hints:
+  - Which vectors in the identity belong to S?
+  - Try ⟨Px,Py⟩ as a common middle term.

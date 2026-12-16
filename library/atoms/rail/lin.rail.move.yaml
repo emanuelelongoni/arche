@@ -1,0 +1,21 @@
+id: lin.rail.move
+kind: statement
+cluster: rail
+status: draft
+body: Let P be linear with Px in S and x − Px orthogonal to S for every x. Then ⟨Px,y⟩ = ⟨Px,Py⟩
+  = ⟨x,Py⟩ for every x,y.
+source:
+  path: library/sources/L.x6.14.json
+  part: move
+references:
+- arche.rail.move
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Read the two laws for linear operators over the given field.
+- atom: lin.rail.projection
+  capability: read
+  reason: Assume membership in the subspace and orthogonality of every residual.
+- atom: lin.rail.inner
+  capability: read
+  reason: Read the first-slot convention and positive definiteness.

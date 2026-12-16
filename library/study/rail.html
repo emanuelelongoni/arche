@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where should the hook stop? · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+<header><strong>Archē</strong> Linear algebra</header>
+<main>
+  <div class="meta">Roman I · 5–6 <span>Draft</span></div>
+  <h1>Where should the hook stop?</h1>
+  <p class="lead">A hook slides along a straight rail. Someone has left
+    a ring on the floor. Looking down, where would you stop the hook
+    to make the shortest possible reach?</p>
+  <p class="note">Keep the page open to retain your notes. Edit or erase
+    them here. Compare your own argument when you’re ready. These questions
+    are ungraded.</p>
+  <nav class="note" aria-label="Ways in">
+    <a href="#rail">The rail</a> · <a href="#line">Any line</a> ·
+    <a href="#phase">Complex pairs</a> · <a href="#adjoint">Exercise 6.14</a> ·
+    <a href="#meter">The meter</a>
+  </nav>
+  <section id="rail" aria-labelledby="plan">
+    <h2 id="plan">Sketch the rail</h2>
+    <p>Mark the ring at (5, 0). The hook can stop at (2t, t) for any
+      real number t. That means two steps right for every step up.
+      Which stop is closest? Convince a sceptic who can choose
+      <em>every</em> other stop, even between your pencil marks.</p>
+    <p class="note">Measure ordinary straight-line distance. The square of
+      the length of (a, b) is a² + b². You can compare nonnegative
+      lengths by comparing their squares.</p>
+    <label for="estimate">Your estimate and how to defend it</label>
+    <textarea id="estimate" rows="3" autocomplete="off"></textarea>
+    <details>
+      <summary>Rail hint 1 · What is left?</summary>
+      <div><p>At your chosen stop, how far east and how far north
+        would you still need to go? Allow negative answers.</p></div>
+    </details>
+    <details>
+      <summary>Rail hint 2 · Set a floor</summary>
+      <div><p>The reach is (5 − 2t, −t). Try completing a square
+        in its squared length. What part can never be negative?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Check every stop</summary>
+      <div>
+        <p>Make the cost of changing your mind visible. Square the
+          two entries of (5 − 2t, −t) and add.</p>
+        <p>(5 − 2t)² + t² = 25 − 20t + 5t²<br>
+          = 5 + 5(t − 2)².</p>
+        <p>The extra term is zero at t = 2 and positive anywhere else.
+          So the unique closest stop is (4, 2). The reach is (1, −2).
+          Its squared length is 5.</p>
+        <svg viewBox="0 0 320 185" role="img"
+             aria-label="The rail runs from the origin through (4, 2). The reach goes one right and two down from there to the target (5, 0).">
+          <path d="M12 146 L284 10 M244 30 L294 130 M286 125 L294 130 L295 121"/>
+          <path d="M230 37 L237 51 L251 44"/>
+          <circle cx="44" cy="130" r="4"/><circle cx="244" cy="30" r="4"/>
+          <circle cx="294" cy="130" r="4"/>
+          <text x="44" y="160">(0, 0)</text><text x="202" y="22">(4, 2)</text>
+          <text x="274" y="160">(5, 0)</text><text x="94" y="86">rail</text>
+          <text x="220" y="98">reach</text>
+        </svg>
+        <p>Multiply corresponding entries of the reach and the rail
+          direction (2, 1), then add. You get 1 × 2 + (−2) × 1 = 0.
+          The reach meets the rail at a right angle. Could we have
+          started there and saved the expansion?</p>
+      </div>
+    </details>
+    <a href="#estimate">Resume my estimate</a>
+  </section>
+  <section id="line" aria-labelledby="general">
+    <h2 id="general">One reading for any line?</h2>
+    <p>Expanding a square in fifty coordinates sounds expensive. Try
+      measuring the reach in just one direction. Can one zero reading
+      tell you that you’ve stopped in the right place?</p>
+    <p>Work in a vector space over ℝ or ℂ with an inner product.
+      Choose a target x and a nonzero direction u. The line through zero
+      consists of all au, where a ranges over the chosen field.</p>
+    <fieldset>
+      <legend>Choose a reminder</legend>
+      <label><input type="radio" name="start" value="learn" checked> Explain the brackets</label>
+      <label><input type="radio" name="start" value="known"> I know inner products</label>
+    </fieldset>
+    <div class="guided">
+      <p>Think of ⟨v, w⟩ as a reading of v against a probe w. In
+        the ordinary real plane, multiply corresponding coordinates and
+        add. In the complex plane of pairs, conjugate each entry of the
+        probe first. The conjugate of a + bi is a − bi for real a, b,
+        with i² = −1.</p>
+      <p>Here are the rules we take with us even without coordinates.
+        The bracket adds in either slot. Roman uses the <em>first</em>
+        slot for linearity. Scaling there by a multiplies the reading by a.
+        Swapping slots conjugates the reading, so scaling the second
+        multiplies it by the conjugate of a. For real scalars that
+        conjugate is just a.</p>
+      <p>The squared length ‖v‖² is ⟨v, v⟩, real and nonnegative.
+        Positive definiteness means only the zero vector gives zero here.
+        Two vectors are <em>orthogonal</em> when their reading is zero.</p>
+    </div>
+    <p class="short">Use Roman’s first slot linear convention, with conjugate
+      scaling in the second (ordinary scaling over ℝ). Write
+      ‖v‖² = ⟨v, v⟩. Orthogonality means zero inner product.</p>
+    <p class="note">Use the vector space laws. Distance is the norm
+      of a difference. If you want to explore how one control compares
+      with many, visit <a target="_blank" rel="noopener" href="coordinates.html#desks">the mixing desks</a>
+      and close that tab to return.</p>
+    <p><strong>Find a</strong> by making the residual x − au orthogonal
+      to u. Prove that this tests every direction along the line.
+      Then prove that au is closest to x exactly when it passes this
+      test, and decide whether another point can tie.</p>
+    <label for="criterion">Your one reading and the argument for it</label>
+    <textarea id="criterion" rows="4" autocomplete="off"></textarea>
+    <details>
+      <summary>Line hint 1 · Keep one probe still</summary>
+      <div><p>Which slot should hold x − au if you want to solve
+        directly for a?</p></div>
+    </details>
+    <details>
+      <summary>Line hint 2 · Give your rival a route</summary>
+      <div><p>Take your proposed point p. Can you travel from
+        another point q on the line to x by way of p? Decide how
+        the two legs meet.</p></div>
+    </details>
+    <details class="solution">
+      <summary>Find the coefficient</summary>
+      <div>
+        <p>Use the reach in the first slot. Keep u in the second.
+          Our test is</p>
+        <p>0 = ⟨x − au, u⟩<br>= ⟨x, u⟩ − a⟨u, u⟩.</p>
+        <p>We chose u nonzero. Positive definiteness pays for
+          division by ⟨u, u⟩. The equation holds exactly for</p>
+        <p><strong>a = ⟨x, u⟩ / ⟨u, u⟩.</strong></p>
+        <p>Call the point p = au. Replacing the probe u by tu
+          multiplies its zero reading by the conjugate of t.
+          So every multiple passes. Conversely, testing all multiples
+          includes taking t = 1. This is the <em>orthogonal projection</em>
+          of x onto this line, a point on it whose residual is
+          orthogonal to the whole line.</p>
+      </div>
+    </details>
+    <details class="solution">
+      <summary>Compare all rivals</summary>
+      <div>
+        <p>Use the point p = au with zero residual reading, given
+          by the coefficient calculation. Split the reach from any
+          rival q = tu into two legs.</p>
+        <p>x − q = (x − p) + (p − q).</p>
+        <p>The second leg in this sum is (a − t)u, so the two legs
+          are orthogonal. Apply Pythagoras, the rule that squared
+          lengths add for orthogonal vectors over either field.</p>
+        <p><strong>‖x − q‖² = ‖x − p‖² + ‖p − q‖².</strong></p>
+        <p>The last term is positive if q differs from p. Lengths
+          are nonnegative, so a larger square means a larger length.
+          Thus p is closest. Any closest point must equal p, since
+          every other point loses to it. That proves the converse too.
+          A closest point has the same residual as p and gives zero.</p>
+        <p>Keep this picture. The penalty for choosing badly is
+          exactly the square of how far you moved along the line.</p>
+      </div>
+    </details>
+    <a href="#criterion">Resume my test</a>
+  </section>
+  <section id="phase" aria-labelledby="pair">
+    <h2 id="pair">Two answers on a complex line</h2>
+    <p>In ℂ² take the direction u = (1, i) and target x = (0, 2).
+      The first slot of ⟨v, w⟩ is linear. Multiply entries of v
+      by the <em>conjugate</em> entries of w and add. Recall that
+      i² = −1 and the conjugate of i is −i.</p>
+    <p>Two friends want the closest point au, where a may be complex.
+      One proposes ⟨x, u⟩ / ⟨u, u⟩ for a. The other insists
+      that swapping the numerator to ⟨u, x⟩ is harmless.
+      Compute both proposals. Find the closest point and show
+      what happens to the residual reading for the other proposal.</p>
+    <p class="note">A multiple au scales both entries by a. For
+      distance, use the norm of the difference, with ‖v‖² = ⟨v, v⟩.
+      The residual is x − au and its reading is ⟨x − au, u⟩.</p>
+    <label for="phase-note">Your complex calculation</label>
+    <textarea id="phase-note" rows="3" autocomplete="off"></textarea>
+    <p class="note">The same pair (1, i) appears in
+      <a href="quarter-turn.html#clock" target="_blank" rel="noopener">the clock hand problem</a>.
+      That question asks what a turn does to a direction. Here
+      you choose a position along it. Close the other tab to return.</p>
+    <a href="#phase-note">Resume my complex calculation</a>
+    <details>
+      <summary>Complex hint 1 · Watch the second entry</summary>
+      <div><p>In which proposal does i sit in the slot that
+        conjugates it?</p></div>
+    </details>
+    <details>
+      <summary>Complex hint 2 · Ask for a certificate</summary>
+      <div><p>Use the line test. A point au is closest exactly when
+        ⟨x − au, u⟩ = 0. Review <a href="#line">why that settles all rivals</a>
+        if the test is unfamiliar.</p></div>
+    </details>
+    <details class="solution">
+      <summary>Settle the disagreement</summary>
+      <div>
+        <p>Look at u first. Its first entry is 1, so it is nonzero.
+          Its reading against itself is 1 + i(−i) = 2.
+          The target gives ⟨x, u⟩ = 2(−i) = −2i. Divide by 2.
+          The coefficient is −i, so the unique closest point by
+          the <a href="#line">line test</a> is (−i, 1).</p>
+        <p>Reversing the inputs gives 2i instead, hence coefficient i.
+          Now the residual reading is ⟨x, u⟩ − i⟨u, u⟩ = −4i,
+          which is nonzero. Keeping the same convention while swapping
+          just the numerator costs us the right angle.</p>
+      </div>
+    </details>
+  </section>
+  <section id="adjoint" aria-labelledby="exercise">
+    <h2 id="exercise">Roman I · Exercise 6.14</h2>
+    <p>In a real or complex inner product space V, let the linear
+      operator P be orthogonal projection onto a subspace S.
+      That means Px belongs to S and the residual x − Px is
+      orthogonal to every element of S, for every x in V.
+      Assume this projection is given.</p>
+    <p><strong>Prove that P is self-adjoint.</strong></p>
+    <p class="note">An adjoint of a linear operator T is a linear
+      operator A with ⟨Tx, y⟩ = ⟨x, Ay⟩ for all x, y. Here
+      show ⟨Px, y⟩ = ⟨x, Py⟩. The bracket is linear in
+      its first slot and additive in both. Swapping the slots
+      conjugates the result. Orthogonality means the result is zero.</p>
+    <p class="note">Use the ordinary vector space laws. Linear maps
+      preserve addition and scalar multiplication. A subspace contains
+      zero and is closed under both operations.</p>
+    <label for="move">Your argument for every pair of inputs</label>
+    <textarea id="move" rows="4" autocomplete="off"></textarea>
+    <details>
+      <summary>Adjoint hint 1 · Listen from inside S</summary>
+      <div><p>Which of the four vectors in the proposed identity
+        are guaranteed to lie in S?</p></div>
+    </details>
+    <details>
+      <summary>Adjoint hint 2 · Make the sides meet</summary>
+      <div><p>Try ⟨Px, Py⟩ as a common middle term. What does
+        each side have to lose to get there?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Move the projection</summary>
+      <div>
+        <p>Both sides can discard a residual. Begin with arbitrary
+          x, y. Since Px belongs to S, the residual y − Py is
+          orthogonal to Px. Swapping slots still gives zero.</p>
+        <p>0 = ⟨Px, y − Py⟩<br>= ⟨Px, y⟩ − ⟨Px, Py⟩.</p>
+        <p>On the other side Py belongs to S, so</p>
+        <p>0 = ⟨x − Px, Py⟩<br>= ⟨x, Py⟩ − ⟨Px, Py⟩.</p>
+        <p>Thus ⟨Px, y⟩ = ⟨Px, Py⟩ = ⟨x, Py⟩.
+          P serves as its own adjoint. We never needed to construct
+          an adjoint for an arbitrary operator.</p>
+      </div>
+    </details>
+    <details>
+      <summary>After the exercise · Why stop after one projection?</summary>
+      <div>
+        <p>Imagine projecting the output again. This time the residual
+          r = Px − P(Px) is the difference of two members of S, so r
+          belongs to S. As a residual it is orthogonal to everything
+          in S, including itself. The bracket is positive definite.
+          Hence r = 0 and P(Px) = Px for every x.</p>
+        <p>Write this as <strong>P² = P</strong>, where the square means
+          doing P twice. Now apply the adjoint identity from the exercise
+          to Px and y. Moving one projection to the other side gives</p>
+        <p>⟨Px, Py⟩ = ⟨P(Px), y⟩<br>= ⟨Px, y⟩.</p>
+        <p>Once the first input has been projected, projecting the
+          probe changes nothing.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Return to a line · Does the formula qualify?</summary>
+      <div>
+        <p>Fix u ≠ 0 and put Px = (⟨x, u⟩ / ⟨u, u⟩)u.
+          This rule is linear. Adding two inputs adds their
+          numerators and hence their coefficients, and multiplying
+          the first slot by a scalar scales the coefficient by that
+          scalar. Both operations carry through to the multiples of u.</p>
+        <p>It lands on the line and the <a href="#line">one reading test</a>
+          gives a residual orthogonal to the line. Apply the result of
+          exercise 6.14. In a reading against y you can project the
+          input x or project the probe y. The answer is the same.</p>
+      </div>
+    </details>
+    <a href="#move">Resume my adjoint proof</a>
+  </section>
+  <section id="meter" aria-labelledby="change">
+    <h2 id="change">Someone changed the meter</h2>
+    <p>The ring is at x = (5, 0). The hook slides to any point
+      q = (2t, t) with t real. A new meter reads m(a, b) = a − 2b.
+      On real pairs put B(v, w) = m(v)m(w). Now charge
+      B(x − q, x − q) for the reach.</p>
+    <p>Someone claims that a symmetric bilinear rule B with
+      B(v, v) ≥ 0 is enough to pick one best stop on any line.
+      Symmetric means swapping inputs makes no difference.
+      Bilinear means linear separately in each input, preserving
+      addition and scalar multiplication when the other input is fixed.</p>
+    <p>Check those assumptions here. Find every stop achieving the
+      minimum charge. Try the orthogonality test B(x − q, u) = 0
+      with u = (2, 1). Where does the argument for uniqueness stand
+      or fall? Finally restore ordinary distance and find the
+      closest stop using the same direction. In the ordinary plane
+      multiply corresponding entries and add to take a dot product.
+      Squared length is the dot product of a vector with itself.</p>
+    <label for="bill">Your bill and the step you would challenge</label>
+    <textarea id="bill" rows="4" autocomplete="off"></textarea>
+    <details>
+      <summary>Meter hint 1 · Test the rail itself</summary>
+      <div><p>What does the meter report when its input is (2t, t)?
+        What about (5, 0) − (2t, t)?</p></div>
+    </details>
+    <details>
+      <summary>Meter hint 2 · Two checks for uniqueness</summary>
+      <div><p>Try dividing by B(u, u). Then try charging extra
+        for moving from one stop to another. Could a nonzero move
+        have zero charge?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Read the meter</summary>
+      <div>
+        <p>Ask what the meter can see. Taking twice the second
+          coordinate away from the first gives
+          m(av + z) = a m(v) + m(z). Multiplication by a fixed
+          reading preserves that equation. Since the product is
+          symmetric, B is bilinear. Also B(v, v) = m(v)² ≥ 0.</p>
+        <p>Every rail point has reading 2t − 2t = 0.
+          Even the nonzero u gives zero when paired with any vector.
+          We call such a form <em>degenerate</em>.</p>
+        <p>Every reach has reading (5 − 2t) − 2(−t) = 5.
+          Thus the charge is always 25. Every stop minimises it and
+          every residual passes the test against every rail point.
+          In particular (0, 0) and (2, 1) tie.</p>
+        <p>The division step fails since B(u, u) = 0. The comparison
+          step also loses its force. Moving by u changes the point but
+          adds zero charge. We needed positive definiteness to turn
+          a different point into a strictly larger cost.</p>
+      </div>
+    </details>
+    <details class="solution">
+      <summary>Restore ordinary distance</summary>
+      <div>
+        <p>Use the <a href="#line">line test</a> with the ordinary dot
+          product. For u = (2, 1) and x = (5, 0) the target reading
+          is 10 and the rail’s own reading is 5. Their ratio 2
+          puts the hook at (4, 2). The reach (1, −2) gives
+          1 × 2 − 2 × 1 = 0 against the rail. Its squared length is 5.
+          Every other stop is strictly farther away.</p>
+        <p>Compare the <a href="#rail">square in the first calculation</a>.
+          The ordinary cost starts at 5 and rises by 5(t − 2)².
+          With the new meter it starts at 25 and never rises.</p>
+      </div>
+    </details>
+    <a href="#bill">Resume my bill</a> · <a href="#rail">Return to the rail</a>
+  </section>
+  <details class="evidence">
+    <summary>Sources and evidence · includes answers</summary>
+    <div>
+      <p>Files open in another tab or download. Keep this tab open for your notes.</p>
+      <p>Steven Roman, <em>Abstract Algebra, Volume 1, Linear Algebra</em>
+        2.2.0, chapters 5 and 6. The line calculation specialises
+        <a href="../sources/L.p222-225.rail.json" target="_blank" rel="noopener">Theorem 5.39</a>.
+        The hook, complex challenge and meter are original problems.
+        The <a href="../sources/L.x6.14.json" target="_blank" rel="noopener">exercise record</a>
+        separates Roman’s prompt from our solution.</p>
+      <p>Follow the <a href="../atoms/rail/lin.rail.closest.proof.yaml" target="_blank" rel="noopener">line proof</a>,
+        <a href="../atoms/rail/lin.rail.move.proof.yaml" target="_blank" rel="noopener">projection proof</a>
+        or <a href="../atoms/rail/lin.rail.unique.witness.yaml" target="_blank" rel="noopener">lost uniqueness</a>
+        to a declaration in the
+        <a href="../../lean/Arche/Lessons/Linear/Rail.lean" target="_blank" rel="noopener">Lean certificate</a>.
+        Mathlib places the linear slot second. Its <code>inner K y x</code>
+        means our ⟨x, y⟩.</p>
+      <p>See the <a href="../../tests/rail.lean" target="_blank" rel="noopener">import checks</a> and
+        <a href="../evidence/rail.md" target="_blank" rel="noopener">proof guide</a> for the scope of the drafts.
+        Independent review and owner acceptance remain open.</p>
+    </div>
+  </details>
+</main>
+</body>
+</html>

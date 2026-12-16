@@ -1,0 +1,55 @@
+id: lin.rail.closest.proof
+kind: proof
+cluster: rail
+status: draft
+body: The chosen p gives zero. For q = tu, p − q = (a − t)u is orthogonal to x − p. Add the squared
+  lengths of these legs. Distinct points have nonzero gap and positive penalty. Thus p wins. A
+  minimiser must be p and so gives zero. Any solution of the zero test has the same coefficient.
+source:
+  path: library/sources/L.p222-225.rail.json
+  part: closest.proof
+references:
+- arche.rail.compare
+proves: lin.rail.closest
+requires:
+- atom: lin.rail.coefficient
+  capability: apply
+  reason: Choose the coefficient giving zero residual reading.
+- atom: lin.rail.probes
+  capability: apply
+  reason: Test every multiple by one reading.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Write p − q as one multiple and cancel p in the sum of the legs.
+- atom: lin.rail.pythagoras
+  capability: apply
+  reason: Add the squared lengths of x − p and p − q.
+- atom: lin.rail.length
+  capability: apply
+  reason: Use positive definiteness for a nonzero gap and compare nonnegative lengths by their
+    squares.
+- atom: lin.rail.distance
+  capability: read
+  reason: Read closest as a comparison against every allowed point.
+steps:
+- id: residual
+  output: Choose p by its zero reading.
+- id: penalty
+  output: Split at p and apply Pythagoras.
+  after:
+  - residual
+- id: strict
+  output: A different point gives a positive extra square.
+  after:
+  - penalty
+- id: closest
+  output: A minimiser must be p. A zero reading forces the winning coefficient.
+  after:
+  - strict
+lean:
+  path: lean/Arche/Lessons/Linear/Rail.lean
+  declaration: Arche.Rail.closest
+  scope: All points on the line, the squared identity, strict loss off p and the full minimum criterion.
+annotations:
+  quoted:
+  - For nonnegative reals use sq_lt_sq₀.

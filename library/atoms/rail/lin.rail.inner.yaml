@@ -1,0 +1,18 @@
+id: lin.rail.inner
+kind: definition
+cluster: rail
+status: draft
+body: Over ℝ or ℂ write ⟨x, y⟩ for the inner product. It is linear in x, swapping inputs conjugates
+  the result, and ⟨x, x⟩ is real nonnegative with equality exactly for x = 0.
+source:
+  path: library/sources/L.p202-205.slots.json
+  part: inner
+references:
+- L.p202-205.inner
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read addition, scalar multiplication and the subspace conditions over a fixed field.
+annotations:
+  entry:
+  - Use the field laws, the usual conjugation on ℂ and identity conjugation on ℝ.

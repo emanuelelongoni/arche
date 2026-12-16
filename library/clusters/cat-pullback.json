@@ -1,0 +1,50 @@
+{
+  "id": "cat.pullback",
+  "scope": "Construct a pullback with a binary product and a single equaliser. Read the resulting legs, change a singleton arrow in Set and recognise what forces a group match. The general finite completeness theorem remains open.",
+  "anchors": [
+    {
+      "id": "cat.pullback.cancel",
+      "gist": "If e ∶ E → P is an equaliser in any category then e is monic."
+    },
+    {
+      "id": "cat.pullback.square",
+      "gist": "A category with binary products and equalisers for all parallel pairs has pullbacks for all corners."
+    },
+    {
+      "id": "cat.pullback.book",
+      "gist": "In Set, for f ∶ X → Z and g ∶ Y → Z take E = {(x, y) ∈ X × Y | f(x) = g(y)}. The coordinate projections p and q have f ∘ p = g ∘ q and each compatible a ∶ T → X, b ∶ T → Y has exactly one v ∶ T → E with p ∘ v = a and q ∘ v = b."
+    },
+    {
+      "id": "cat.pullback.empty",
+      "gist": "For any f ∶ X → Z and g ∶ Y → Z in Set there are no matching pairs exactly when their images are disjoint."
+    },
+    {
+      "id": "cat.pullback.fibre",
+      "gist": "For any f ∶ X → Z and singleton sailing sent to z, the matching list is empty exactly when z lies outside the image of f."
+    },
+    {
+      "id": "cat.pullback.stages",
+      "gist": "If the ticket list for f and g is empty, compatible lists a and b on T exist exactly when T is empty."
+    },
+    {
+      "id": "cat.pullback.group",
+      "gist": "For any homomorphisms f ∶ X → Z and g ∶ Y → Z the two projections p and q on the matching subgroup E form a pullback in groups. They satisfy f ∘ p = g ∘ q and every compatible pair of homomorphisms a, b from any group factors uniquely through E."
+    },
+    {
+      "id": "cat.pullback.kernel",
+      "gist": "Given f ∶ X → Z and g ∶ Y → Z in groups with Y a singleton group, the kernel of f with its inclusion in X and the only map to Y is a pullback."
+    }
+  ],
+  "inventory": {
+    "definition": 3,
+    "statement": 8,
+    "proof": 8,
+    "problem": 5,
+    "solution": 5,
+    "object": 1,
+    "refuted-claim": 1,
+    "witness": 1,
+    "construction": 2
+  },
+  "blueprint": "library/evidence/ferry.md"
+}

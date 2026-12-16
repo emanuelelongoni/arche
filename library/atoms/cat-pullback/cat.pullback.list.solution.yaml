@@ -1,0 +1,37 @@
+id: cat.pullback.list.solution
+kind: solution
+cluster: cat-pullback
+status: draft
+body: Keep (Beech, ★) and (Cedar, ★) today. They agree in time so the train cannot be recovered.
+  Ash fails because dawn differs from noon. Neither arrival slot is dusk so tomorrow there
+  is no ticket. In general there must be no shared slot.
+source:
+  path: library/sources/S.p194-197.tickets.json
+  part: list.solution
+references:
+- arche.ferry.list.answer
+requires:
+- atom: cat.pullback.table
+  capability: apply
+  reason: Use each arrival and the daily sailing time.
+- atom: cat.pullback.slot.witness
+  capability: apply
+  reason: Exhibit the two names giving noon.
+- atom: cat.pullback.empty.proof
+  capability: apply
+  reason: Apply the common-slot criterion.
+solves: cat.pullback.list
+steps:
+- id: today
+  output: Read and distinguish the noon tickets.
+- id: tomorrow
+  output: No train arrives at dusk.
+- id: rule
+  output: Compare the two sets of slots.
+  after:
+  - tomorrow
+lean:
+  declaration: Arche.Ferry.listAnswer
+  path: lean/Arche/Lessons/Category/Ferry.lean
+  scope: Exact list, dusk emptiness, failure of identification and the general no-match
+    criterion.

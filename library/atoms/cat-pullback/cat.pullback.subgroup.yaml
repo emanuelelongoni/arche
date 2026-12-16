@@ -1,0 +1,37 @@
+id: cat.pullback.subgroup
+kind: construction
+cluster: cat-pullback
+status: draft
+body: Keep (x, y) with f(x) = g(y) in the direct product. Identities give a permanent match.
+  Given two matches, f(xx′) = f(x)f(x′) = g(y)g(y′) = g(yy′). Also f(x⁻¹) = f(x)⁻¹ = g(y)⁻¹
+  = g(y⁻¹). These checks give the subgroup E.
+source:
+  path: library/sources/S.p194-197.tickets.json
+  part: subgroup
+references:
+- arche.ferry.groups.answer
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Read the arrows and their multiplication rule.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Test closure in the ambient group.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Read the pair and its coordinate operations.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Use identity and inverse preservation only.
+steps:
+- id: one
+  output: The two identities always match.
+- id: mul
+  output: Multiply in the same order in both coordinates.
+- id: inv
+  output: Invert both images.
+lean:
+  declaration: Arche.Ferry.matching
+  path: lean/Arche/Lessons/Category/Ferry.lean
+  scope: Subgroup of the product with the stated carrier. permanent exhibits its identity
+    pair.

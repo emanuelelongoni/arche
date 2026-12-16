@@ -92,3 +92,8 @@ end
 #print axioms Arche.Ferry.permanent
 #print axioms Arche.Ferry.groupSquare
 #print axioms Arche.Ferry.kernelSquare
+
+#print axioms Arche.Ferry.listAnswer
+#print axioms Arche.Ferry.tourAnswer
+#print axioms Arche.Ferry.groupAnswer
+#print axioms Arche.Ferry.backAtDusk

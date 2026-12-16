@@ -1,0 +1,23 @@
+id: cat.pullback.corner
+kind: definition
+cluster: cat-pullback
+status: draft
+body: For f ∶ X → Z and g ∶ Y → Z a cone from T gives a ∶ T → X and b ∶ T → Y with f ∘
+  a = g ∘ b, its leg to Z. A pullback is a limiting cone p ∶ E → X, q ∶ E → Y. It satisfies
+  f ∘ p = g ∘ q and each such a, b has exactly one v ∶ T → E with p ∘ v = a and q ∘ v =
+  b.
+source:
+  path: library/sources/S.p190-193.corner.json
+  part: corner
+references:
+- S.p190-193.corner
+- S.p190-193.pullback
+- S.p190-193.restricted
+requires:
+- atom: cat.pullback.cone
+  capability: read
+  reason: Specialise the legs, commuting paths and comparison to this diagram.
+relations:
+- relation: illuminates
+  target: cat.products.binary
+  reason: Compare the unrestricted test on all pairs from T.

@@ -1,0 +1,42 @@
+id: cat.pullback.book.proof
+kind: proof
+cluster: cat-pullback
+status: draft
+body: Fill the two boxes. On E the lookups agree. Given f ∘ a = g ∘ b, let v(t) = (a(t),
+  b(t)). The equation puts v(t) in E. Its projections give a(t) and b(t), and these requirements
+  fix both coordinates at every t. Functions agreeing on every input are equal.
+source:
+  path: library/sources/S.p194-197.tickets.json
+  part: book.proof
+references:
+- arche.ferry.tour.answer
+requires:
+- atom: cat.pullback.agreement
+  capability: apply
+  reason: Use the inclusion and its agreement equation.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Read compatibility at each stage and check both projections.
+- atom: cat.quotients.sets
+  capability: apply
+  reason: The ordered pair is fixed by both entries.
+proves: cat.pullback.book
+steps:
+- id: agree
+  output: The two paths agree on E.
+- id: pair
+  output: The matching condition admits the selected pair.
+  after:
+  - agree
+- id: project
+  output: Return both lists.
+  after:
+  - pair
+- id: unique
+  output: Each pair is fixed by its entries.
+  after:
+  - project
+lean:
+  declaration: Arche.Ferry.book
+  path: lean/Arche/Lessons/Category/Ferry.lean
+  scope: Both projections, commutation and unique mediator on all sets in a fixed universe.

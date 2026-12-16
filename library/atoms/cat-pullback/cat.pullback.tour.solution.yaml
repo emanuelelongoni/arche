@@ -1,0 +1,41 @@
+id: cat.pullback.tour.solution
+kind: solution
+cluster: cat-pullback
+status: draft
+body: Assign (a(t), b(t)) at each stage. The projections force those entries. Disjoint
+  images mean no ticket, which for one sailing means its slot is missed. In that case only
+  the empty tour qualifies and its booking is unique.
+source:
+  path: library/sources/S.p194-197.tickets.json
+  part: tour.solution
+references:
+- arche.ferry.tour.answer
+requires:
+- atom: cat.pullback.book.proof
+  capability: apply
+  reason: Build and identify the booking.
+- atom: cat.pullback.empty.proof
+  capability: apply
+  reason: Detect an empty list.
+- atom: cat.pullback.fibre.proof
+  capability: apply
+  reason: Test one sailing.
+- atom: cat.pullback.stages.proof
+  capability: apply
+  reason: Handle empty tours in both directions.
+solves: cat.pullback.tour
+steps:
+- id: book
+  output: Use the forced pair.
+- id: empty
+  output: Compare the images.
+- id: stages
+  output: Apply uniqueness even without inputs.
+  after:
+  - book
+  - empty
+lean:
+  declaration: Arche.Ferry.tourAnswer
+  path: lean/Arche/Lessons/Category/Ferry.lean
+  scope: Unique booking, disjoint images, singleton base and compatible tours under an
+    empty pullback.

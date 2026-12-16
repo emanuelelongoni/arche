@@ -1,0 +1,29 @@
+id: cat.pullback.empty.proof
+kind: proof
+cluster: cat-pullback
+status: draft
+body: A shared slot z gives x and y with f(x) = z = g(y), hence a ticket. Conversely any
+  ticket (x, y) gives the common slot g(y) = f(x). Thus an empty list and disjoint images
+  imply each other.
+source:
+  path: library/sources/S.p194-197.tickets.json
+  part: empty.proof
+references:
+- arche.ferry.tour.answer
+requires:
+- atom: cat.quotients.maps
+  capability: apply
+  reason: Extract inputs from image membership and put their values back into the images.
+- atom: cat.quotients.sets
+  capability: apply
+  reason: Pair the two chosen inputs.
+proves: cat.pullback.empty
+steps:
+- id: shared
+  output: A shared slot supplies a pair.
+- id: ticket
+  output: A matching pair exhibits a shared slot.
+lean:
+  declaration: Arche.Ferry.noSlot
+  path: lean/Arche/Lessons/Category/Ferry.lean
+  scope: Both directions, including empty input sets.

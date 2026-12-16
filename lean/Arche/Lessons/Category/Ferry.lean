@@ -204,4 +204,50 @@ theorem kernelSquare [Subsingleton Y] :
   exact MonoidHom.ext fun t => Subtype.ext (DFunLike.congr_fun wa t)
 end
 
+
+/-- The list challenge: all tickets, the failed recovery test and the general criterion. -/
+theorem listAnswer :
+    (∀ x y, arrival x = atTime noon y ↔
+      (x, y) = (beech, PUnit.unit) ∨ (x, y) = (cedar, PUnit.unit)) ∧
+    ¬ Function.Injective (fun t : Tickets arrival (atTime noon) => arrival t.val.1) ∧
+    arrival ash ≠ atTime noon PUnit.unit ∧ IsEmpty (Tickets arrival (atTime dusk)) ∧
+    ∀ {X Y Z : Type u} (f : X → Z) (g : Y → Z),
+      IsEmpty (Tickets f g) ↔ ¬ ∃ z, z ∈ Set.range f ∧ z ∈ Set.range g :=
+  ⟨timetable.1, lostTrain.2.2.2, timetable.2.1, timetable.2.2, noSlot⟩
+
+theorem tourAnswer {X Y Z : Type u} (f : X → Z) (g : Y → Z) :
+    f ∘ train f g = g ∘ sailing f g ∧
+    (∀ (T : Type u) (a : T → X) (b : T → Y), f ∘ a = g ∘ b →
+      ∃! v : T → Tickets f g, train f g ∘ v = a ∧ sailing f g ∘ v = b) ∧
+    (IsEmpty (Tickets f g) ↔ ¬ ∃ z, z ∈ Set.range f ∧ z ∈ Set.range g) ∧
+    (∀ z : Z, IsEmpty (Tickets f (fun _ : PUnit.{u+1} => z)) ↔ z ∉ Set.range f) ∧
+    (IsEmpty (Tickets f g) → ∀ T : Type u,
+      (∃ (a : T → X) (b : T → Y), f ∘ a = g ∘ b) ↔ IsEmpty T) :=
+  ⟨(book f g).1, (book f g).2, noSlot f g, noTrain f, emptyTour f g⟩
+
+theorem groupAnswer {X Y Z : Type u} [Group X] [Group Y] [Group Z]
+    (f : X →* Z) (g : Y →* Z) :
+    (1, 1) ∈ matching f g ∧
+    f.comp (left f g) = g.comp (right f g) ∧
+    (∀ (T : Type u) [Group T] (a : T →* X) (b : T →* Y), f.comp a = g.comp b →
+      ∃! v : T →* matching f g, (left f g).comp v = a ∧ (right f g).comp v = b) ∧
+    (Subsingleton Y →
+      f.comp f.ker.subtype = g.comp (1 : f.ker →* Y) ∧
+      ∀ (T : Type u) [Group T] (a : T →* X) (b : T →* Y), f.comp a = g.comp b →
+        ∃! v : T →* f.ker, f.ker.subtype.comp v = a ∧ (1 : f.ker →* Y).comp v = b) :=
+  ⟨permanent f g, (groupSquare f g).1, (groupSquare f g).2, fun _ => kernelSquare f g⟩
+
+theorem backAtDusk :
+    (∀ {X Y Z : Type u} [Group X] [Group Y] [Group Z] (f : X →* Z) (g : Y →* Z),
+      (1, 1) ∈ matching f g) ∧
+    IsEmpty (Tickets arrival (atTime dusk)) ∧
+    ∀ T : Type,
+      ((∃ (a : T → Station) (b : T → PUnit.{1}), arrival ∘ a = atTime dusk ∘ b) ↔
+        IsEmpty T) ∧
+      ∀ (a : T → Station) (b : T → PUnit.{1}), arrival ∘ a = atTime dusk ∘ b →
+        ∃! v : T → Tickets arrival (atTime dusk),
+          train arrival (atTime dusk) ∘ v = a ∧ sailing arrival (atTime dusk) ∘ v = b :=
+  ⟨fun f g => permanent f g, timetable.2.2, fun T =>
+    ⟨emptyTour arrival (atTime dusk) timetable.2.2 T, (book arrival (atTime dusk)).2 T⟩⟩
+
 end Arche.Ferry

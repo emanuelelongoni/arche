@@ -1,0 +1,33 @@
+id: cat.pullback.groups
+kind: problem
+cluster: cat-pullback
+status: draft
+body: For homomorphisms f ∶ X → Z and g ∶ Y → Z do the pairs with f(x) = g(y) form a subgroup
+  of X × Y? Can changing g empty it? Prove that the projections commute over Z and every
+  compatible pair of homomorphisms a, b from a common group has exactly one homomorphism
+  to this subgroup returning both. When Y has one element identify a subgroup of X with
+  the same universal property and prove it works.
+source:
+  path: library/sources/S.p194-197.tickets.json
+  part: groups
+references:
+- arche.ferry.groups
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read the arrows and their multiplication rule.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Test closure in the ambient group.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Read the pair and its coordinate operations.
+task:
+  hints:
+  - ask: Where must the identities go?
+    requires:
+    - grp.homs.hom-preserves-structure
+  - ask: Multiply two pairs and compare with the pair on a product.
+    requires:
+    - grp.products.direct-product
+    - grp.homs.homomorphism

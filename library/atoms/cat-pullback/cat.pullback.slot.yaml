@@ -1,0 +1,14 @@
+id: cat.pullback.slot
+kind: refuted-claim
+cluster: cat-pullback
+status: draft
+body: On today’s valid tickets the map sending each ticket to its slot is injective.
+source:
+  path: library/sources/S.p194-197.tickets.json
+  part: slot
+references:
+- arche.ferry.list
+requires:
+- atom: cat.pullback.table
+  capability: read
+  reason: Use each arrival and the daily sailing time.

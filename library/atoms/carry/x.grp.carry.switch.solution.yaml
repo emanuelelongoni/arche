@@ -1,0 +1,83 @@
+id: x.grp.carry.switch.solution
+kind: solution
+cluster: carry
+status: draft
+body: Both exact diagrams are central, with class one despite the strict two-gap series. The only possible
+  lifts of 1 are 1,3 or (0,1),(1,1). The three entries involving 0 vanish. Doubling gives hidden label
+  1 on the dial and 0 on the pair. This rules out any dial splitting and gives two pair splittings.
+  The standard pair section matches the arrows by the identity. Doubling rules out even an abstract
+  product isomorphism for the dial.
+source:
+  path: library/study/carry.html
+  first: 50
+  last: 71
+references: []
+requires:
+- atom: grp.carry.machines
+  capability: read
+  reason: Fix the two laws, inclusion maps and projections onto the visible change.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add both lamp coordinates independently and read the injection and projection.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read exactness as injectivity, equality of image and kernel, and surjectivity.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: Test whether every image of the inclusion commutes with every element of the middle group.
+- atom: grp.nilpotent.central-series-definition
+  capability: read
+  reason: Check commutation modulo the previous subgroup at each gap.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Minimise the number of gaps among all central series.
+- atom: grp.extensions.section
+  capability: read
+  reason: Interpret πs = id and normalisation at the identity.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: Test existence of a homomorphic section across all choices.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read a homomorphism as preserving sums and the kernel as the preimage of zero.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Interpret an isomorphism as a bijective homomorphism.
+- atom: grp.carry.entry
+  capability: read
+  reason: Measure the difference by its unique kernel label on the left.
+- atom: grp.carry.chains
+  capability: apply
+  reason: Use exactness, centrality and class one in both machines.
+- atom: grp.carry.tables
+  capability: apply
+  reason: Use both exhaustive lift lists and their four factor entries.
+- atom: grp.carry.contrast
+  capability: apply
+  reason: Turn the four entries into the splitting verdicts.
+- atom: grp.carry.products
+  capability: apply
+  reason: Check compatibility and rule out the other abstract product.
+solves: x.grp.carry.switch
+steps:
+- id: chains
+  output: Check both diagrams and lengths.
+- id: tables
+  output: Double all four possible lifts.
+  after:
+  - chains
+- id: splittings
+  output: Distinguish two successful sections from none.
+  after:
+  - tables
+- id: products
+  output: Test isomorphism independently.
+  after:
+  - splittings
+lean:
+  declaration: Arche.Carry.switchAnswer
+  path: lean/Arche/Lessons/Carry.lean
+  scope: Assembly of chains, allTables, splittings and products.

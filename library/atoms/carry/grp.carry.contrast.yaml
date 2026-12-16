@@ -1,0 +1,27 @@
+id: grp.carry.contrast
+kind: statement
+cluster: carry
+status: draft
+body: The dial extension fails to split. The pair extension splits, with every normalised section preserving
+  all sums.
+source:
+  path: library/study/carry.html
+  first: 56
+  last: 68
+references: []
+requires:
+- atom: grp.carry.machines
+  capability: read
+  reason: Fix the two laws, inclusion maps and projections onto the visible change.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read exactness as injectivity, equality of image and kernel, and surjectivity.
+- atom: grp.extensions.section
+  capability: read
+  reason: Interpret πs = id and normalisation at the identity.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: Test existence of a homomorphic section across all choices.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read a homomorphism as preserving sums and the kernel as the preimage of zero.

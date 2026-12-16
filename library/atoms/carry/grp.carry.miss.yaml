@@ -1,0 +1,50 @@
+id: grp.carry.miss
+kind: witness
+cluster: carry
+status: draft
+body: The central ten-position dial has a normalised section with s(1) = 3 and fₛ(1,1) = 3 ≠ 0 in C₅.
+  Taking t(1) = 5 instead gives zero in all four places and splits the extension.
+source:
+  path: library/study/carry.html
+  first: 90
+  last: 91
+references: []
+requires:
+- atom: grp.carry.wheel
+  capability: read
+  reason: Use parity on C₁₀ and measure one hidden unit as two clicks.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read exactness as injectivity, equality of image and kernel, and surjectivity.
+- atom: grp.extensions.section
+  capability: read
+  reason: Interpret πs = id and normalisation at the identity.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: Test existence of a homomorphic section across all choices.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read a homomorphism as preserving sums and the kernel as the preimage of zero.
+- atom: grp.carry.entry
+  capability: read
+  reason: Measure the difference by its unique kernel label on the left.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: Test whether every image of the inclusion commutes with every element of the middle group.
+- atom: x.grp.carry.ten.solution
+  capability: apply
+  reason: Read the original error and the successful adjustment at b = 1.
+refutes: grp.extensions.false-nonzero-factor-set-means-nonsplit
+object: grp.carry.wheel
+lean:
+  declaration: Arche.Carry.miss
+  path: lean/Arche/Lessons/Carry.lean
+  scope: Normalisation, actual nonzero factor and existence of a splitting on the ten-position dial.
+relations:
+- relation: same-idea-as
+  target: grp.extensions.false-nonzero-factor-set-means-nonsplit.witness
+  reason: The inherited C₆ argument measures a correction in the even subgroup in the reverse direction.
+    No least order is needed here.

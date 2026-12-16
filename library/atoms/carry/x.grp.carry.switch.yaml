@@ -1,0 +1,89 @@
+id: x.grp.carry.switch
+kind: problem
+cluster: carry
+status: draft
+body: Use the dial C₄ and the two lamps C₂ × C₂ with the given arrows. Check exactness, centrality and
+  the series 0 < K < E. Find the class. List every normalised section and compute each factor table.
+  Which switches return the machine after two presses? Decide splitting and then abstract isomorphism
+  to the direct product. Can the arrows be matched when the product works?
+source:
+  path: library/study/carry.html
+  first: 24
+  last: 49
+references: []
+requires:
+- atom: grp.carry.machines
+  capability: read
+  reason: Fix the two laws, inclusion maps and projections onto the visible change.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add both lamp coordinates independently and read the injection and projection.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read exactness as injectivity, equality of image and kernel, and surjectivity.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: Test whether every image of the inclusion commutes with every element of the middle group.
+- atom: grp.nilpotent.central-series-definition
+  capability: read
+  reason: Check commutation modulo the previous subgroup at each gap.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Minimise the number of gaps among all central series.
+- atom: grp.extensions.section
+  capability: read
+  reason: Interpret πs = id and normalisation at the identity.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: Test existence of a homomorphic section across all choices.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read a homomorphism as preserving sums and the kernel as the preimage of zero.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Interpret an isomorphism as a bijective homomorphism.
+- atom: grp.carry.entry
+  capability: read
+  reason: Measure the difference by its unique kernel label on the left.
+task:
+  tools: Calculate by hand with residue addition.
+  hints:
+  - prompt: List both fibres. What changes if two moves are interchanged? Can a shortest series omit
+      K?
+    requires:
+    - atom: grp.carry.machines
+      capability: read
+      reason: Fix the two laws, inclusion maps and projections onto the visible change.
+    - atom: grp.foundations.eg-residues-under-addition
+      capability: apply
+      reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+    - atom: grp.products.direct-product
+      capability: apply
+      reason: Add both lamp coordinates independently and read the injection and projection.
+    - atom: grp.nilpotent.central-series-definition
+      capability: read
+      reason: Check commutation modulo the previous subgroup at each gap.
+    - atom: grp.nilpotent.nilpotent-group
+      capability: read
+      reason: Minimise the number of gaps among all central series.
+  - prompt: Eliminate zero inputs. Double each remaining lift and distinguish its difference from its
+      label.
+    requires:
+    - atom: grp.carry.machines
+      capability: read
+      reason: Fix the two laws, inclusion maps and projections onto the visible change.
+    - atom: grp.foundations.eg-residues-under-addition
+      capability: apply
+      reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+    - atom: grp.products.direct-product
+      capability: apply
+      reason: Add both lamp coordinates independently and read the injection and projection.
+    - atom: grp.extensions.section
+      capability: read
+      reason: Interpret πs = id and normalisation at the identity.
+    - atom: grp.carry.entry
+      capability: read
+      reason: Measure the difference by its unique kernel label on the left.

@@ -1,0 +1,50 @@
+id: x.grp.sections.lifts
+kind: problem
+cluster: sections
+status: draft
+body: Use the room group. Take s(0) = (0, 0), s(1) = (1, 1) and s(2) = (0, 2). Compute all nine fₛ(x,
+  y). Can one choose a normalised section t respecting every sum? Give c with t(x) = i(c(x))s(x) and the
+  change in each entry. Does one nonzero entry for s rule out a splitting?
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: lifts
+references:
+- arche.sections.lifts
+requires:
+- atom: grp.sections.room
+  capability: apply
+  reason: Read the room and floor of a product in the stated order, including multiplication by i(a).
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute both addition and multiplication of residues, keeping moduli 7 and 3 separate.
+- atom: grp.extensions.section
+  capability: read
+  reason: Read πs = id and the lift of the identity.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: Test for existence of any homomorphic section.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read preservation of the group operation and the kernel.
+task:
+  hints:
+  - ask: Compare the product room with the room of the chosen lift of the sum.
+    requires:
+    - grp.sections.room
+    - grp.foundations.eg-residues-under-addition
+    reasons:
+      grp.sections.room: Read the room and floor of a product in the stated order, including multiplication
+        by i(a).
+      grp.foundations.eg-residues-under-addition: Compute both addition and multiplication of residues,
+        keeping moduli 7 and 3 separate.
+  - ask: Try the same room on every floor. Which one does normalisation force? Compare new minus old.
+    requires:
+    - grp.sections.room
+    - grp.extensions.section
+    - grp.foundations.eg-residues-under-addition
+    reasons:
+      grp.sections.room: Read the room and floor of a product in the stated order, including multiplication
+        by i(a).
+      grp.extensions.section: Read πs = id and the lift of the identity.
+      grp.foundations.eg-residues-under-addition: Compute both addition and multiplication of residues,
+        keeping moduli 7 and 3 separate.

@@ -1,0 +1,64 @@
+id: grp.sections.action.proof
+kind: proof
+cluster: sections
+status: draft
+body: Conjugating i(a) by g projects to 1, so it remains in i(A). Conjugation is an automorphism there,
+  with inverse conjugation by g⁻¹. Transport through i. If h also lifts x, then g⁻¹h lies in i(A). Write
+  h = g i(b). Conjugation by i(b) fixes i(a) since A is abelian, so both lifts give the same result. Use
+  1 for the identity and a product of lifts for xy to obtain 1 · a = a and (xy) · a = x · (y · a). For
+  a ◁ x = x⁻¹ · a the identity is unchanged and (a ◁ x) ◁ y = (y⁻¹x⁻¹) · a = a ◁ (xy).
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: action.proof
+references:
+- arche.sections.move
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read the injective kernel map i, the projection π and exactness at G.
+- atom: grp.extensions.section
+  capability: read
+  reason: Read πs = id and the lift of the identity.
+- atom: grp.actions.action
+  capability: apply
+  reason: Check the identity and product laws using lifts, then verify the right action law after inversion.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Compose the additive automorphisms of A in the order of the conjugating lifts.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Project the product and its inverses, and map zero and negation through i.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Reverse the factors when inverting a product.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Commute elements inside the additive kernel, never the lifts in G.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Restrict conjugation and its inverse to the kernel and compose in order.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Read g i(a) g⁻¹ in the specified order.
+proves: grp.sections.action
+steps:
+- id: restrict
+  output: Conjugation on the kernel is invertible and additive.
+  after: []
+- id: lift
+  output: Conjugation agrees for all lifts of x.
+  after:
+  - restrict
+- id: laws
+  output: Identity and product lifts give the action laws, then invert the product for the right convention.
+  after:
+  - lift
+relations:
+- relation: same-idea-as
+  target: grp.extensions.outer-action.proof-conjugate-and-pull-back
+  reason: Use the right factor g⁻¹h from part 2 and its trivial conjugation in part 4.
+lean:
+  declaration: Arche.Sections.laws
+  path: lean/Arche/Lessons/Sections.lean
+  scope: For any section, lift identifies the action for every lift. laws proves left identity, composition,
+    additivity, bijectivity and the reversed order for right notation.

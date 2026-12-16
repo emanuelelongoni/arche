@@ -1,0 +1,36 @@
+id: grp.sections.return
+kind: example
+cluster: sections
+status: draft
+body: For the section with rooms 0, 1, 0 replace all rooms by zero. The normalised left correction c has
+  values 0, −1, 0. Thus the change at (x, y) is m(x)c(y) − c(x + y) + c(x). At (1, 1) it gives 2(−1) −
+  0 − 1 = 4 modulo 7, precisely the change from 3 to 0.
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: return
+references:
+- arche.sections.return
+requires:
+- atom: grp.sections.room
+  capability: apply
+  reason: Read the room and floor of a product in the stated order, including multiplication by i(a).
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute both addition and multiplication of residues, keeping moduli 7 and 3 separate.
+- atom: grp.extensions.section
+  capability: read
+  reason: Read πs = id and the lift of the identity.
+- atom: grp.sections.multiplier
+  capability: apply
+  reason: Replace the conjugation action on A with m(x) times the room.
+- atom: x.grp.sections.lifts.solution
+  capability: apply
+  reason: Use the two tables and the left corrections on all three floors.
+- atom: grp.sections.sign
+  capability: apply
+  reason: Apply the positive degree-one formula to the change of lifts.
+lean:
+  declaration: Arche.Sections.Room.compareChange
+  path: lean/Arche/Lessons/Sections.lean
+  scope: Specialise aluffi to the two sections, use roomAction, then compare with the table of differences
+    on every pair.

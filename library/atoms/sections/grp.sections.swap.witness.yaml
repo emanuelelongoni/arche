@@ -1,0 +1,30 @@
+id: grp.sections.swap.witness
+kind: witness
+cluster: sections
+status: draft
+body: In the room extension take t(x) = (0, x) and r with values 0, 0, 1. Both t and h(x) = t(x)i(r(x))
+  are normalised sections. Multiplication on the right gives room m(x)r(x), so c(2) = 4 whereas r(2) =
+  1.
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: swap.witness
+references:
+- arche.sections.right.answer
+requires:
+- atom: grp.sections.room
+  capability: apply
+  reason: Read the room and floor of a product in the stated order, including multiplication by i(a).
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute both addition and multiplication of residues, keeping moduli 7 and 3 separate.
+- atom: grp.extensions.section
+  capability: read
+  reason: Read πs = id and the lift of the identity.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Write the commuting kernel law additively.
+refutes: grp.sections.swap
+lean:
+  declaration: Arche.Sections.Room.side
+  path: lean/Arche/Lessons/Sections.lean
+  scope: The normalised right adjustment on floor 2 has different left and right values.

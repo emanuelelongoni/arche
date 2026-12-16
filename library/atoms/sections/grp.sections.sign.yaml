@@ -1,0 +1,30 @@
+id: grp.sections.sign
+kind: statement
+cluster: sections
+status: draft
+body: For finite Q acting on abelian A on the left and any function c ∶ Q → A, Aluffi’s D(c)(x, y) equals
+  c(x) + x · c(y) − c(xy). In particular the section change uses +D(c) for normalised c.
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: sign
+references:
+- arche.sections.change
+requires:
+- atom: grp.sections.differential
+  capability: read
+  reason: Read the all-functions convention and order of terms.
+- atom: grp.sections.change
+  capability: read
+  reason: Read the left convention t(x) = i(c(x))s(x).
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Write the commuting kernel law additively.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read the injective kernel map i, the projection π and exactness at G.
+- atom: grp.extensions.section
+  capability: read
+  reason: Read πs = id and the lift of the identity.
+- atom: grp.sections.action
+  capability: read
+  reason: Read x · a through conjugation by a lift of x.

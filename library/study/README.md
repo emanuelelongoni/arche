@@ -2,6 +2,12 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+[Can you change the lifts?](sections.html) asks you to reach the same
+room two ways. Try [the table](sections.html#lifts), [the general proof](sections.html#argument)
+or [a change on the right](sections.html#right). Native hints and answers
+work offline without scripts. Close the detour tab to resume your notes
+before reloading. The [proof guide](../evidence/sections.md) includes answers.
+
 [What if nobody used the green?](yoneda.html) asks who chooses the poster colour.
 Start with [one question](yoneda.html#one), [Smith’s identity functor](yoneda.html#point)
 or [a change of palette](yoneda.html#return). The five tasks work offline

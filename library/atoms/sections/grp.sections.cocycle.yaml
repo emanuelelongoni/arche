@@ -1,0 +1,32 @@
+id: grp.sections.cocycle
+kind: statement
+cluster: sections
+status: draft
+body: In an extension with abelian kernel A and quotient Q let s be any normalised section. There is a
+  unique f(x, y) in A for each x, y with i(f(x, y)) = s(x)s(y)s(xy)⁻¹. It is a normalised 2-cocycle. Thus
+  f(1, y) = f(x, 1) = 0 and x · f(y, z) + f(x, yz) = f(x, y) + f(xy, z) for all x, y, z.
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: cocycle
+references:
+- arche.sections.change
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read the injective kernel map i, the projection π and exactness at G.
+- atom: grp.extensions.section
+  capability: read
+  reason: Read πs = id and the lift of the identity.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Write the commuting kernel law additively.
+- atom: grp.sections.action
+  capability: read
+  reason: Read x · a through conjugation by a lift of x.
+relations:
+- relation: specialises
+  target: grp.extensions.factor-set
+  reason: Keep only item 1 with the defining equation and uniqueness.
+- relation: uses
+  target: grp.extensions.two-cocycle
+  reason: Use the left-action convention from item 2, without the subgroup claims.

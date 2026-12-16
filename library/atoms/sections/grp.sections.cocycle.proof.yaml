@@ -1,0 +1,63 @@
+id: grp.sections.cocycle.proof
+kind: proof
+cluster: sections
+status: draft
+body: Project s(x)s(y)s(xy)⁻¹ to xy(xy)⁻¹ = 1. Exactness gives f(x, y) and injectivity gives uniqueness.
+  Thus s(x)s(y) = i(f(x, y))s(xy). Inserting s(1) = 1 makes either margin zero. Expand (s(x)s(y))s(z)
+  twice to obtain i(f(x, y) + f(xy, z))s(xyz). In s(x)(s(y)s(z)), replace the inner pair and move its
+  correction past s(x) using s(x)i(a) = i(x · a)s(x). Replacing the other pair now gives i(x · f(y, z)
+  + f(x, yz))s(xyz). Associativity gives equality. Cancel the last lift and use injectivity of i.
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: cocycle.proof
+references:
+- arche.sections.change
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read the injective kernel map i, the projection π and exactness at G.
+- atom: grp.extensions.section
+  capability: read
+  reason: Read πs = id and the lift of the identity.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Write the commuting kernel law additively.
+- atom: grp.sections.action
+  capability: apply
+  reason: Multiply the lift conjugation equation on the right by s(x) to push an adjustment to the left.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Project the product and its inverses, and map zero and negation through i.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Cancel the common right lift before applying injectivity of i.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Reassociate the triple of lifts in G and their indices in Q.
+proves: grp.sections.cocycle
+steps:
+- id: extract
+  output: Identify the unique correction and the two margins.
+  after: []
+  technique: tech.choose-a-section-and-measure-its-failure
+- id: first
+  output: Collect the two leftmost corrections.
+  after:
+  - extract
+- id: last
+  output: Move the inner correction through the first lift.
+  after:
+  - first
+- id: cancel
+  output: Both coefficients agree.
+  after:
+  - last
+relations:
+- relation: same-idea-as
+  target: grp.extensions.factor-set.proof-associativity-is-the-cocycle-identity
+  reason: Retain item 1 and its right cancellation.
+lean:
+  declaration: Arche.Sections.cocycle
+  path: lean/Arche/Lessons/Sections.lean
+  scope: extract, margins, first and lastPair give existence, uniqueness, both zero margins and the two
+    bracketings.

@@ -1,0 +1,43 @@
+id: cat.pullback.group.proof
+kind: proof
+cluster: cat-pullback
+status: draft
+body: Use the group operation on pairs. Each projection preserves products and both paths
+  agree by membership. If f ∘ a = g ∘ b, then v(t) = (a(t), b(t)) lies in E and v(tt′)
+  = (a(t)a(t′), b(t)b(t′)) = v(t)v(t′). The projections give a and b. Those two values
+  at every t determine v uniquely.
+source:
+  path: library/sources/S.p194-197.tickets.json
+  part: group.proof
+references:
+- arche.ferry.groups.answer
+requires:
+- atom: cat.pullback.subgroup
+  capability: apply
+  reason: Use its precise membership test and inherited operations.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Use multiplication preservation of a and b to check v.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Each projection preserves products coordinate by coordinate.
+proves: cat.pullback.group
+steps:
+- id: legs
+  output: Obtain two homomorphisms and check agreement.
+- id: lands
+  output: Check the paired values in the subgroup.
+- id: mul
+  output: The mediator preserves products.
+  after:
+  - lands
+- id: unique
+  output: The projections force both values.
+  after:
+  - legs
+  - mul
+lean:
+  declaration: Arche.Ferry.groupSquare
+  path: lean/Arche/Lessons/Category/Ferry.lean
+  scope: All groups in a fixed universe, both projection homomorphisms and unique factorisation
+    through matching.

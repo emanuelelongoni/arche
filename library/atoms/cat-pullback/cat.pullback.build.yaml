@@ -1,0 +1,31 @@
+id: cat.pullback.build
+kind: problem
+cluster: cat-pullback
+status: draft
+body: Assume binary products and equalisers for all parallel pairs. Build a pullback for
+  every corner with just one of each. Verify the legs, the unique mediator and whether
+  the argument needs points.
+source:
+  path: library/sources/S.p206-209.square.json
+  part: build
+references:
+- arche.ferry.square
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: State the required result for each compatible pair.
+- atom: cat.products.binary
+  capability: read
+  reason: Identify the product and its two projections.
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: Understand the available construction on two parallel arrows.
+task:
+  hints:
+  - ask: Which sources can differ?
+    requires:
+    - cat.products.arrows
+  - ask: If two rivals give the requested projections, which arrow into the product is
+      fixed?
+    requires:
+    - cat.products.binary

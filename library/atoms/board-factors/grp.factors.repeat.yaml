@@ -1,0 +1,37 @@
+id: grp.factors.repeat
+kind: problem
+cluster: board-factors
+status: draft
+body: Compare G > R ≥ R > 0 with G > R > 0. List the factors and decide whether the longer chain
+  is a composition series and whether it witnesses solvability.
+source:
+  path: library/study/factors.html
+  first: 109
+  last: 127
+references: []
+requires:
+- atom: grp.factors.moves
+  capability: read
+  reason: Keep the two coordinates and the names of the two axes fixed.
+- atom: grp.series.refinement
+  capability: apply
+  reason: Track the old terms in order, allowing an extra copy.
+- atom: grp.series.composition-series
+  capability: apply
+  reason: Test each successive factor for simplicity.
+- atom: grp.solvable.solvable-group
+  capability: apply
+  reason: Use the existence of an abelian series in clause (b).
+task:
+  tools: Use cosets directly.
+  hints:
+  - prompt: Which adjacent pairs remain?
+    requires:
+    - atom: grp.series.refinement
+      capability: apply
+      reason: Track the old terms in order, allowing an extra copy.
+  - prompt: What is x + R when x lies in R?
+    requires:
+    - atom: grp.cosets.coset-equality
+      capability: apply
+      reason: Use the left coset test with the inverse of the first representative.

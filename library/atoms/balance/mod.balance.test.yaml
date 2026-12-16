@@ -1,0 +1,15 @@
+id: mod.balance.test
+kind: statement
+cluster: balance
+status: draft
+body: Let f from U to V and g from V to W be linear over one ring R. Then g ∘ f = 0 as a map from
+  U to W if and only if im f ⊆ ker g inside V.
+source:
+  path: library/sources/A.p194-197.complex.json
+  part: test
+references:
+- A.p194-197.inclusion
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: Use ker g for the inputs killed by g and im f for the outputs attained by f.

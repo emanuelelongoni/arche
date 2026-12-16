@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you clear both counters? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<style>
+  main { overflow-wrap: anywhere }
+  .rule { color: var(--green); text-align: center }
+  p a { display: inline }
+</style>
+<header><strong>Archē</strong> Algebra · Middle homology</header>
+<main>
+<div class="meta">Aluffi III · §7 <span>Draft</span></div>
+<h1>Can you clear both counters?</h1>
+<p class="lead">Two counters show signed integers. A lamp comes on when
+they agree. You have one knob. Each click adds two to both counters
+or subtracts two from both. The lamp is on. Can you always get home
+to (0, 0)?</p>
+<svg viewBox="0 0 310 78" role="img" aria-label="Send an integer n by f to the pair (2n, 2n). Send any integer pair (x, y) by g to its difference x minus y.">
+  <text x="24" y="52">ℤ</text><text x="155" y="52">ℤ²</text><text x="286" y="52">ℤ</text>
+  <path d="M47 45 H123 l-9 -6 M123 45 l-9 6 M187 45 H263 l-9 -6 M263 45 l-9 6"/>
+  <text x="86" y="29">f</text><text x="225" y="29">g</text>
+</svg>
+<p>Enter the signed number n of clicks. The change to the counters is
+f(n) = (2n, 2n). The lamp tests whether g(x, y) = x − y is zero.
+Take two lit readings to be the same for our purposes if you can get
+from one to the other by turning the knob.</p>
+<p><strong>The whole challenge.</strong> Does every turn preserve the
+light? Does every lit reading come from home? Find a label for each
+class of lit readings. Prove that equal labels mean exactly that a
+turn connects the readings, and give the addition law on labels
+when you add readings coordinate by coordinate. Which group is this?
+Decide whether the arrows form a complex and whether it is exact
+in the middle. Now change just f to h(n) = (2n, n). What breaks
+when you try to form the same quotient of lit readings by the
+changes the knob makes?</p>
+<label for="prediction">My prediction, a test reading and my reason</label>
+<textarea id="prediction" rows="4" autocomplete="off"></textarea>
+<p class="note">Start with integer arithmetic. The proof uses addition
+of classes and residues. Keep the tab open to revise or erase your
+notes. They may go away on reload. Nothing is sent or graded.</p>
+
+<nav class="note"><a href="#transfer">Try a transfer</a> ·
+<a href="#accounts">Resume my transfer</a></nav>
+<fieldset id="terms">
+  <legend>Choose a way in</legend>
+  <label><input type="radio" name="entry" value="learn" checked> Help with the terms</label>
+  <label><input type="radio" name="entry" value="known"> I know kernels and quotients</label>
+</fieldset>
+<div class="guided">
+  <p><b>Kernel reminder.</b> For a map that preserves addition,
+  its kernel consists of all the inputs sent to zero. Its image
+  consists of all the outputs it can make. Which of those words
+  goes with the lamp, and which goes with the knob?</p>
+  <p>Think of a module as an abelian group with scalars from a ring.
+  Here the scalars are integers. A linear map respects sums and
+  scalar multiples.</p>
+  <p>To take a quotient of an additive group like ℤ² by a subgroup,
+  put readings in the same class if their difference belongs to
+  the subgroup. Write [v] for the class of v. Which group of
+  readings should you start from here?</p>
+</div>
+<div role="note" aria-label="Tests for the counters">
+  <p><b>Two tests.</b> Do these arrows form a <em>complex</em>?
+  Check whether g(f(n)) is zero for every integer n. For
+  <em>exactness</em> in the middle, ask whether the incoming image
+  im f and the outgoing kernel ker g are equal in ℤ².</p>
+  <p>If im f ⊆ ker g, the <em>middle homology</em> is the quotient
+  ker g / im f. Which of the two tests do you need to form it?
+  Ask again with h in place of f.</p>
+</div>
+<p class="note">When can a label stand for a whole class?
+<a href="set-quotients.html#gate" target="_blank" rel="noopener">Visit the tickets in a new tab</a>.
+Bring back the question of what each pile represents. Here the
+labels have to respect addition as well. Close that tab and
+<a href="#prediction">resume my prediction</a>.</p>
+
+<details><summary>First hint for the counters · Start in two places</summary><div>
+  <p>Start once at home and once at a lit reading of your own.
+  Draw the readings you can reach from each. Must the two lists meet?</p>
+</div></details>
+<details><summary>Second hint for the counters · Name one reading</summary><div>
+  <p>Write (t, t) for a lit reading. How much can t change?
+  Try starting at t = 1. For the new knob test one click from home
+  before naming any classes.</p>
+</div></details>
+<details class="solution"><summary>Compare the counters and change the knob</summary><div>
+  <p>A test for staying in the light might miss the difference
+  between two places in the light. Find the places first, then
+  ask which differences you can make.</p>
+  <h3>1 · Find the two sets</h3>
+  <p>Work in the additive group ℤ² of integer pairs. Our maps are
+  ℤ-linear. Doubling, copying and taking a difference each respect
+  addition and integer multiples. A lit reading satisfies x − y = 0,
+  or x = y. Every such pair works. From home the knob gives exactly
+  the pairs with both entries equal to twice the same integer.</p>
+  <p class="rule">K = ker g = {(t, t) ∣ t ∈ ℤ} ≤ ℤ²</p>
+  <p class="rule">B = im f = {(2n, 2n) ∣ n ∈ ℤ} ≤ ℤ²</p>
+  <p>These are subgroups of the <em>same</em> group. A turn contributes
+  g(f(n)) = 2n − 2n = 0 to the difference, so a lit reading stays lit.
+  Yet (1, 1) is lit and 2n = 1 has no integer solution. We have B
+  strictly inside K.</p>
+  <h3>2 · Put the arrows in order</h3>
+  <p>Here is the test in any sequence of left modules over one ring.
+  At a middle term V write f from U to V for the incoming linear
+  map and g from V to W for the outgoing one. Their composite goes
+  from U to W, first f, then g.</p>
+  <p class="rule">g ∘ f = 0 &nbsp; ⇔ &nbsp; im f ⊆ ker g</p>
+  <p>If the composite is zero, every output f(u) lies in the kernel.
+  Conversely, apply the inclusion to f(u) for each u. That gives
+  g(f(u)) = 0 for every input.</p>
+  <p>A <strong>complex</strong> passes this test at every term.
+  Our three terms sit in degrees 2, 1, 0, with zeros elsewhere.
+  Every other adjacent pair includes a zero arrow.
+  <strong>Exact at V</strong> asks for equality inside V.
+  An <strong>exact sequence</strong> has equality at every term.
+  Our complex already fails in degree 1.</p>
+  <h3>3 · Measure what the knob misses</h3>
+  <p>Write K for the outgoing kernel in V. The inclusion lets us
+  view f as a map into K. Take its image B there. Both are
+  submodules by the usual kernel and image theorem.
+  Now B ≤ K, so the quotient makes sense.</p>
+  <p class="rule">H = ker g / im f.</p>
+  <p>This is the homology at V. We use the usual quotient module
+  rule for K/B. Two kernel elements represent the same class
+  just when their difference
+  is in the image. Add classes by adding representatives. In
+  particular a class is zero precisely when its representative
+  lies in the image. So if every class is zero the kernel lies
+  in the image too. Conversely, equality makes every class zero.
+  This is why vanishing homology detects exactness at this term.</p>
+  <h3>4 · Read the answer off one counter</h3>
+  <p>For our knob, [(t, t)] = [(s, s)] exactly when t − s = 2n
+  for some integer n. Such an n takes (s, s) to (t, t). This
+  is precisely agreement modulo two. Hence parity is a well-defined
+  label and different classes have different labels.</p>
+  <p class="rule">H₁ = K/B ≅ ℤ/2ℤ<br>[(t, t)] ↦ t mod 2</p>
+  <p>Each residue occurs. Take its integer representative and put
+  it on both counters. Adding two readings adds their first entries,
+  so it adds the labels modulo two. We have an isomorphism of additive
+  groups. The class of (1, 1) maps to 1, so it survives. The lamp
+  alone could never tell it from home.</p>
+  <h3>5 · Change one arrow</h3>
+  <p>Keep g and use h from ℤ to ℤ² with h(n) = (2n, n).
+  This is still linear. Now g(h(n)) = n. One click puts
+  (2, 1) in im h ≤ ℤ² but outside K = ker g ≤ ℤ².
+  The new arrows fail the complex test. There is no inclusion
+  of im h in K with which to form K / im h. We cannot even ask
+  whether that homology group is zero.</p>
+  <a href="#prediction">Return to my prediction</a>
+</div></details>
+<section id="transfer" aria-labelledby="accounts-title">
+  <h2 id="accounts-title">Can you reconstruct a transfer?</h2>
+  <p>You find a pair (x, y) of signed changes to two accounts,
+  measured in whole coins. A transfer of n coins into the first
+  account from the second would record p(n) = (n, −n). Negative
+  n reverses the direction. An auditor reads q(x, y) = x + y.</p>
+  <p>Both arrows, p from ℤ into ℤ² and q from ℤ² to ℤ, are
+  additive. Does every transfer pass the auditor’s zero test?
+  Could a pair pass without being a transfer? Identify both
+  subgroups of ℤ². Decide exactness at the pair and find the
+  middle homology if it is defined.</p>
+  <label for="accounts">My transfer test and reconstruction</label>
+  <textarea id="accounts" rows="3" autocomplete="off"></textarea>
+  <div role="note" aria-label="Tests for the transfer">
+    <p><b>Two tests.</b> For a <em>complex</em>, q(p(n)) must be zero
+    for every integer n. For <em>exactness</em> in the middle, ask
+    whether the image im p and the kernel ker q are equal in ℤ².</p>
+    <p>If im p ⊆ ker q, the <em>middle homology</em> is the quotient
+    ker q / im p. Group two pairs in ker q together when their
+    difference lies in im p. How many classes do you get?</p>
+  </div>
+  <p class="note">Keep the tab open for your notes.
+    <a href="#terms">Review the terms</a> and use the link just
+    above the choices to resume.</p>
+  <details><summary>First hint for the transfer · Who chose the input?</summary><div>
+    <p>First let the teller choose n. Then let the auditor hand
+    you a pair. What do you know in each direction?</p>
+  </div></details>
+  <details><summary>Second hint for the transfer · Recover a number</summary><div>
+    <p>If x + y = 0, which n would put x in the first account?
+    Do you get the correct second entry for free?</p>
+  </div></details>
+  <details class="solution"><summary>Check the transfer argument</summary><div>
+    <p>Try to rebuild the missing instruction from what the auditor
+    can see. Keep track of which inclusion each check earns.</p>
+    <p><b>Run a transfer.</b> Copying, negating and adding are
+    ℤ-linear. For each n, q(p(n)) = n + (−n) = 0. So the composite
+    vanishes and im p ⊆ ker q inside ℤ².</p>
+    <p><b>Read it backwards.</b> If x + y = 0 then y = −x.
+    The pair is (x, −x) = p(x). Every pair that passes comes
+    from a transfer.</p>
+    <p class="rule">im p = ker q = {(x, −x) ∣ x ∈ ℤ} ≤ ℤ²</p>
+    <p><b>Take the quotient.</b> This is exactness at the pair.
+    In ker q / im p every representative belongs to im p,
+    so there is only the zero class.</p>
+    <p>Now take the counters f(n) = (2n, 2n), with the lamp
+    testing x − y = 0. To reach a lit reading (t, t) from home
+    you would have to solve 2n = t. Where did the transfer argument
+    get its n, and why is that move in doubt here?</p>
+    <a href="#prediction">Back to the counters</a>
+  </div></details>
+</section>
+<details class="evidence"><summary>Inspect the evidence · includes answers</summary><div>
+  <p>Aluffi III §§7.1 and 7.3 give the tests and the quotient.
+    The two challenges and arguments are Archē’s. Links open a new tab
+    or a local file. Close it to keep working.</p>
+  <ul>
+    <li><a href="../sources/A.p194-197.complex.json" target="_blank" rel="noopener">Source map</a> ·
+        <a href="../evidence/balance.md" target="_blank" rel="noopener">Proof guide</a></li>
+    <li><a href="../atoms/balance/mod.balance.test.proof.yaml" target="_blank" rel="noopener">Composite proof</a> ·
+        <a href="../atoms/balance/mod.balance.vanishing.proof.yaml" target="_blank" rel="noopener">Vanishing proof</a></li>
+    <li><a href="../atoms/balance/x.mod.balance.counters.solution.yaml" target="_blank" rel="noopener">Counter solution</a>
+        in <code>Arche.Balance.counters</code> ·
+        <a href="../atoms/balance/x.mod.balance.transfer.solution.yaml" target="_blank" rel="noopener">Transfer solution</a>
+        in <code>Arche.Balance.transfer</code></li>
+    <li><a href="../atoms/balance/mod.balance.filled.witness.yaml" target="_blank" rel="noopener">Missed pair</a> ·
+        <a href="../atoms/balance/mod.balance.changed.witness.yaml" target="_blank" rel="noopener">Changed arrow</a></li>
+    <li><a href="../../lean/Arche/Lessons/Balance.lean" target="_blank" rel="noopener">Lean source</a> ·
+        <a href="../../tests/balance.lean" target="_blank" rel="noopener">Public import</a></li>
+  </ul>
+</div></details>
+</main>
+</html>

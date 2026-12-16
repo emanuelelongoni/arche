@@ -1,0 +1,42 @@
+id: grp.factors.cross.proof
+kind: proof
+cluster: board-factors
+status: draft
+body: The four maps identify the factors with groups of orders 2,3,3,2. Prime order gives simplicity.
+  Follow the first coordinate isomorphism by the inverse of the fourth, and the second by the inverse
+  of the third.
+source:
+  path: library/study/factors.html
+  first: 79
+  last: 95
+references: []
+requires:
+- atom: grp.factors.maps
+  capability: apply
+  reason: Read the four coordinate isomorphisms on the indicated quotients.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Use part 1 to transport the group orders along the four maps.
+- atom: grp.homs.isomorphism-equivalence
+  capability: apply
+  reason: Compose the first map with the inverse fourth and the second with the inverse third.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: Use the converse in part 1 to rule out intermediate subgroups of each prime-order factor.
+proves: grp.factors.cross
+steps:
+- id: primeFactor
+  output: All four groups have prime order and are simple.
+- id: cross
+  output: The crossed isomorphisms use each position once.
+  after:
+  - primeFactor
+relations:
+- relation: illuminates
+  target: grp.series.eg-diamonds-in-d4-and-c6
+  reason: The two coordinate maps display the exchange separately from the abstract intersection
+    argument.
+lean:
+  path: lean/Arche/Lessons/Factors.lean
+  declaration: Arche.Factors.cross
+  scope: Four simple additive groups, upper to lower and lower to upper additive isomorphisms.

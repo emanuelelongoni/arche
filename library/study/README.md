@@ -2,6 +2,14 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+In [Which factor comes first?](factors.html), give two directions
+to one square and match the resulting quotients. Try a
+[repeated term](factors.html#repeat), a
+[chain of permutations](factors.html#chain) or the
+[integer module test](factors.html#modules). Native disclosures
+work offline. Keep the tab open to retain your attempt.
+The [proof guide](../evidence/factors.md) contains answers.
+
 In [Can you spot a blank card?](two-maps.html), test the two readers,
 [build the topology](two-maps.html#maps) or
 [try the entrances](two-maps.html#entrances). Change a wire, visit the
@@ -15,6 +23,13 @@ on its own or check [the clockmaker’s report](quarter-turn.html#report).
 The page works offline with or without scripts. Close the coordinates tab
 to resume your own notes. The [proof guide](../evidence/quarter-turn.md)
 contains answers.
+
+In [Can you clear both counters?](balance.html), turn a knob and
+test what a lamp can tell you. Start instead with a
+[transfer between two accounts](balance.html#transfer) and bring
+that argument back to the counters. Keep the tab open for your
+notes. Both entries work offline with or without scripts. The
+[proof guide](../evidence/balance.md) contains answers.
 
 In [Can a mirror undo a step?](mirror.html), take a walk on the integers.
 Decide which edits to a string of moves leave the answer unchanged.
@@ -185,6 +200,13 @@ height could describe one walk. Try the survey or start with a supplied
 basis. Then join two families and construct a functional. The
 [evidence guide](../evidence/basis-extension.md) marks the exact result
 available for a trace calculation.
+
+[Where can the cube root go?](root-choices.html) asks for copies of a
+single number in three fields. [Start with an embedding](root-choices.html#maps)
+or [try the square](root-choices.html#square). The ring and coordinate
+detours open separately. Keep the original tab open for your notes.
+The [proof guide](../evidence/root-choices.md) includes the answers.
+The reading works offline with or without scripts.
 
 [How long is one letter?](tower-basis.html) asks you to print a
 message in a smaller field. Follow the coordinates detour in another

@@ -1,0 +1,18 @@
+id: grp.factors.simple
+kind: statement
+cluster: board-factors
+status: draft
+body: For every abelian group A, A is simple as an additive group if and only if it is simple as
+  a ℤ-module.
+source:
+  path: library/study/factors.html
+  first: 211
+  last: 217
+references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: state
+  reason: Exclude the trivial group and test normal subgroups.
+- atom: grp.factors.integers
+  capability: interpret
+  reason: Read integer multiples, submodules, simplicity and linearity.

@@ -1,0 +1,25 @@
+id: mod.balance.linear
+kind: definition
+cluster: balance
+status: draft
+body: Use a ring R with identity. A left R-module is an abelian group M with an action (r,m) ↦ rm
+  distributive in each variable and satisfying (rs)m = r(sm) and 1m = m. A submodule is a subgroup
+  closed under this action. A linear map preserves sums and scalar multiples. We use its kernel
+  and image as submodules of its source and target respectively.
+source:
+  path: library/sources/A.p194-197.complex.json
+  part: linear
+references:
+- A.p178-181.left-module
+- A.p178-181.linear
+- A.p182-185.submodules
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Read the scalar rules over a unital ring, without assuming commutativity.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Use commutative addition in the module.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Interpret kernel and image on the underlying additive groups.

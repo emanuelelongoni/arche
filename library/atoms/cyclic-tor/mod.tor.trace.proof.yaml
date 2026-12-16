@@ -1,0 +1,45 @@
+id: mod.tor.trace.proof
+kind: proof
+cluster: cyclic-tor
+status: draft
+body: Follow the input through three maps. Insert x as 1 ⊗ x. The tensor arrow sends this to m ⊗ x.
+  Its reading is mx. Since every tensor has a reading with this inverse, the calculation determines
+  the entire map.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: trace.proof
+references:
+- arche.tor.maps
+requires:
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples for both scalar actions.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Identify the linear maps in both directions between tensors and residues.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Use addition and integer multiplication on residue classes.
+- atom: mod.tor.tensor
+  capability: apply
+  reason: Slide integers across the tensor sign and check maps on the generating symbols.
+- atom: mod.tor.calibrate.proof
+  capability: apply
+  reason: Convert on both sides by the inverse maps between tensors and residues.
+proves: mod.tor.trace
+steps:
+- id: insert
+  output: Start at 1 ⊗ x.
+- id: move
+  output: Get m ⊗ x.
+  after:
+  - insert
+- id: read
+  output: The reading intertwines the maps everywhere.
+  after:
+  - move
+lean:
+  path: lean/Arche/Lessons/CyclicTor.lean
+  declaration: Arche.CyclicTor.trace
+  scope: The linear right tensor map on all inputs and its action on the inserted generator, for arbitrary
+    positive m,n.

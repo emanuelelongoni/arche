@@ -1,0 +1,100 @@
+id: x.mod.tor.swap.solution
+kind: solution
+cluster: cyclic-tor
+status: draft
+body: Use a ⊗ x ↦ ax, so the tensor map reads mx. Write d = gcd(m,n). The spacing test labels the
+  kernel by C_d, taking [k] to [(n/d)k]. Indeed n divides mx exactly when n/d divides x by coprime
+  cancellation. Adding d to k adds n to the output, and a zero output forces d to divide k. Thus this
+  additive, hence integer linear, labelling reaches every successful residue once. Multiplication
+  by m is injective on ℤ and its image is the kernel of reduction onto Cₘ. This free resolution leaves
+  the killed subgroup with no boundaries after tensoring, so Tor₁ is C_d. At m = 6 and n = 5, d =
+  1 gives spacing five and only zero, hence C₁. At n = 9, d = 3 gives spacing three and residues 0,3,6,
+  hence C₃.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: swap.solution
+references:
+- arche.tor.swap.answer
+requires:
+- atom: x.mod.tor.swap
+  capability: read
+  reason: Use the original counts and retain both predictions.
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples for both scalar actions.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Take kernels and images of linear maps of ℤ-modules.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Lift a residue to an integer and use the divisibility test for zero.
+- atom: mod.tor.tensor
+  capability: apply
+  reason: Slide integers across the tensor sign and check maps on the generating symbols.
+- atom: mod.tor.resolution
+  capability: apply
+  reason: Put free terms in degrees 1 and 0, with zero terms higher up.
+- atom: mod.balance.complex
+  capability: apply
+  reason: Use homological degrees with arrows towards lower degrees.
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: Take 1 as basis of ℤ and the empty basis for zero.
+- atom: mod.balance.exact
+  capability: apply
+  reason: Compare incoming image with outgoing kernel.
+- atom: mod.tor.recipe
+  capability: apply
+  reason: Resolve the first factor and take degree-one homology after tensoring.
+- atom: mod.balance.homology
+  capability: apply
+  reason: Form the quotient of cycles by incoming boundaries.
+- atom: mod.tor.calibrate.proof
+  capability: apply
+  reason: Convert on both sides by the inverse maps between tensors and residues.
+- atom: mod.tor.trace.proof
+  capability: apply
+  reason: Read the actual tensor arrow as multiplication on residues.
+- atom: mod.tor.spacing.proof
+  capability: apply
+  reason: Give all solutions cyclic coordinates by multiples of the spacing.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Use the zero test for an additive map on differences.
+- atom: mod.tor.row.proof
+  capability: apply
+  reason: Use the exact free row ending in reduction modulo m.
+- atom: mod.tor.recover.proof
+  capability: apply
+  reason: Identify degree one with the kernel and include it into the input dial.
+- atom: mod.tor.cyclic.proof
+  capability: apply
+  reason: Apply the gcd formula to the two new dial sizes.
+- atom: grp.factors.linear
+  capability: apply
+  reason: Use an additive isomorphism as an integer linear labelling of the successful inputs.
+annotations:
+  quoted:
+  - Use ordinary integer divisibility, coprimality after dividing by a positive gcd, and Euclid’s
+    lemma.
+solves: x.mod.tor.swap
+steps:
+- id: measure
+  output: Transport the tensor map and find the spacing.
+- id: label
+  output: Label the kernel by the smaller cyclic group.
+  after:
+  - measure
+- id: derive
+  output: Read Tor₁ from the resolution.
+  after:
+  - label
+- id: predict
+  output: Test the spacing for n = 5 and 9.
+  after:
+  - derive
+lean:
+  path: lean/Arche/Lessons/CyclicTor.lean
+  declaration: Arche.CyclicTor.swap
+  scope: General cyclic labelling and Tor formula plus both gcds, spacings, exact zero fibres and
+    Tor groups.

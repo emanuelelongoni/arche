@@ -1,0 +1,52 @@
+id: mod.tor.preserve.witness
+kind: witness
+cluster: cyclic-tor
+status: draft
+body: Take m = 6 and n = 8. In readings the tensor gives outputs 0,6,4,2,0,6,4,2 in order. Only 0
+  and 4 give zero. In fact 6 · 4 = 24 = 3 · 8, while a single tap shows 6. Integer cancellation gives
+  the original injection, yet the distinct inputs 1 ⊗ 0 and 1 ⊗ 4 have equal outputs.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: preserve.witness
+references:
+- arche.tor.echo.answer
+requires:
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples for both scalar actions.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Take kernels and images of linear maps of ℤ-modules.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Lift a residue to an integer and use the divisibility test for zero.
+- atom: mod.tor.tensor
+  capability: apply
+  reason: Slide integers across the tensor sign and check maps on the generating symbols.
+- atom: mod.tor.calibrate.proof
+  capability: apply
+  reason: Convert on both sides by the inverse maps between tensors and residues.
+- atom: mod.tor.trace.proof
+  capability: apply
+  reason: Read the actual tensor arrow as multiplication on residues.
+refutes: mod.tor.preserve
+steps:
+- id: trace
+  output: The tensor reads 6x.
+- id: list
+  output: Only zero and four disappear.
+  after:
+  - trace
+- id: cancel
+  output: Multiplication by six on integers is injective.
+  after:
+  - list
+- id: collide
+  output: Use the two different inputs and the inverse readings.
+  after:
+  - cancel
+lean:
+  path: lean/Arche/Lessons/CyclicTor.lean
+  declaration: Arche.CyclicTor.collision
+  scope: Integer injection, eight readings, exact zero fibre, visible nonzero response and failure
+    of injectivity for the tensor map.

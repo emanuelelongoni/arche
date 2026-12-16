@@ -1,0 +1,25 @@
+id: mod.tor.resolution
+kind: definition
+cluster: cyclic-tor
+status: draft
+body: A free resolution of an abelian group M is an exact row … → F₂ → F₁ → F₀ → M → 0 with each Fᵢ
+  free over ℤ. Allow zero modules, including all terms beyond the last displayed nonzero term.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: resolution
+references:
+- A.p531-534.cyclic-tor
+- A.p571-574.free
+requires:
+- atom: grp.factors.integers
+  capability: read
+  reason: Interpret the right and left scalar actions by integer multiples.
+- atom: mod.balance.linear
+  capability: read
+  reason: Read linear arrows between ℤ-modules, including their input and output groups.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: Use a basis to recognise free integer modules, including zero.
+- atom: mod.balance.exact
+  capability: read
+  reason: Use the image and kernel criterion for exactness.

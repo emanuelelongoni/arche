@@ -101,6 +101,12 @@ The page works offline with or without scripts. Close the coordinates tab
 to resume your own notes. The [proof guide](../evidence/quarter-turn.md)
 contains answers.
 
+[Which taps leave no echo?](cyclic-tor.html#echo) asks which inputs
+a counter can miss. [Swap the dial](cyclic-tor.html#swap) to predict
+two new readings. Both questions and their hints work offline without
+scripts. Close the counters or evidence tab to resume your notes before
+reloading. The [proof guide](../evidence/cyclic-tor.md) includes answers.
+
 [Where can you walk?](presentation.html#walk) asks for a colouring
 of the integer grid. Try [a faster gear](presentation.html#gear) to
 compare the same operation over two scalar systems. Both tasks work

@@ -2,7 +2,7 @@ id: fld.choices.binomial
 kind: statement
 cluster: root-choices
 status: draft
-body: For a prime p and an element c of a field K that is no pth power in K, Xᵖ − c is irreducible.
+body: For a prime p and an element c of a field K that is not a pth power in K, Xᵖ − c is irreducible.
   A monic irreducible polynomial vanishing at a is its minimal polynomial.
 source:
   path: library/sources/F.p065-068.choices.json
@@ -10,9 +10,6 @@ source:
 references:
 - arche.choices.cube.answer
 requires:
-- atom: fld.choices.normal
-  capability: read
-  reason: Use irreducibility over the indicated field.
 - atom: fld.choices.generator
   capability: read
   reason: Read the monic polynomial of least degree.

@@ -1,0 +1,32 @@
+id: ring.forced.fibre.witness
+kind: witness
+cluster: forced-maps
+status: draft
+body: Use the identity of ℤ. The induced map sends [1] to 1 ≠ 0 and [0] to 0 ≠ 1. Testing for 1 admits
+  a nonmember and rejects a member. Replace 1 by 0 in both tests.
+source:
+  path: library/sources/R.p073-076.maps.json
+  part: fibre.witness
+references:
+- arche.forced.correction
+requires:
+- atom: ring.forced.image.proof
+  capability: apply
+  reason: Obtain the induced map and the corrected zero test.
+- atom: ring.forced.map
+  capability: apply
+  reason: Evaluate the two constants.
+- atom: ring.forced.kernel
+  capability: apply
+  reason: Identify the true fibre.
+refutes: ring.forced.fibre
+lean:
+  path: lean/Arche/Lessons/Rings/ForcedMaps.lean
+  declaration: Arche.ForcedMaps.printedFibre
+  scope: Identity on ℤ, its factor and both contrasting values. kernelCase checks the repaired calculation
+    generally.
+steps:
+- id: one
+  output: The test accepts a class with nonzero image.
+- id: zero
+  output: It rejects the zero class.

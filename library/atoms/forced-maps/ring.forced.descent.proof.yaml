@@ -1,0 +1,61 @@
+id: ring.forced.descent.proof
+kind: proof
+cluster: forced-maps
+status: draft
+body: Test what is lost. For t ∈ I, [t] is zero, so any factor forces f(t) = 0. Conversely assume I
+  ⊆ ker f. If [r] = [s], then 0 = f(r − s) = f(r) − f(s). Choose a representative and send its class
+  to its f-value. The preceding calculation makes this independent of the choice. Computing sums and
+  products on representatives gives f(r + s) = f(r) + f(s) and f(rs) = f(r)f(s). The classes of 1 and
+  0 go to 1 and 0. Every competing factor agrees on every [r], hence everywhere by surjectivity.
+source:
+  path: library/sources/R.p073-076.maps.json
+  part: descent.proof
+references:
+- arche.forced.classes.answer
+requires:
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Use the ideal criterion, the ring laws and the name of every class.
+- atom: ring.forced.kernel
+  capability: apply
+  reason: Translate the ideal inclusion into vanishing.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Turn a vanishing difference into equality.
+- atom: ring.forced.map
+  capability: apply
+  reason: Transport subtraction, addition, multiplication and both constants.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Evaluate any proposed composite on a representative.
+proves: ring.forced.descent
+lean:
+  path: lean/Arche/Lessons/Rings/ForcedMaps.lean
+  declaration: Arche.ForcedMaps.descent
+  scope: lost is necessity even for one factor. nameClass uses sameClass. classLaws checks ring operations
+    and everyClass proves uniqueness.
+steps:
+- id: lost
+  output: An ideal element has zero image.
+- id: same
+  output: Equal classes give equal f-values.
+- id: choose
+  output: One name defines the value for each class.
+  after:
+  - same
+- id: laws
+  output: The representative operations give a ring map.
+  after:
+  - choose
+- id: unique
+  output: Any other factor has the same value at each named input.
+  after:
+  - laws
+relations:
+- relation: illuminates
+  target: cat.forks.descent.proof
+  reason: Both test identifications. Here the ideal already determines them and multiplication must
+    descend.
+- relation: illuminates
+  target: cat.quotients.class-law.proof
+  reason: A name gives the only possible value. Here the ring map must also preserve the operations.

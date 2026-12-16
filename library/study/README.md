@@ -13,6 +13,13 @@ Try the proof, then compare the printed answer with your own work. The
 [evidence guide](../evidence/unique-left-identity.md) traces the two printed labels
 and the arguments to check. The page works with or without JavaScript.
 
+[Is zero a zero divisor?](zero-divisors.html) lets you compare the reasons for
+cancelling a common factor in Roman III and Aluffi III. Try your sentence
+before opening the hints. Save at the addition detour, then try the
+[matrix problem](zero-divisors.html?practice=matrix) with a fresh attempt.
+The [proof guide](../evidence/zero-divisors.md) traces the printed statements,
+the repaired sentence and both witnesses. Both tasks are readable offline.
+
 In [Can you run it backwards?](round-trips.html), write down an integer
 and its double. Try a slip someone else wrote. Check the two ways of
 returning in groups, then test a map between two topological spaces.

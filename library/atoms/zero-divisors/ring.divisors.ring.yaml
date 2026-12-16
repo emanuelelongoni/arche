@@ -1,0 +1,20 @@
+id: ring.divisors.ring
+kind: definition
+cluster: zero-divisors
+status: draft
+body: Use an additive abelian group R with associative multiplication, both distributive laws and
+  a two-sided identity 1. Allow 1 = 0. No commutativity of multiplication is assumed.
+source:
+  path: library/sources/R.p009-012.ring.json
+  part: ring
+references:
+- A.p142-145.ring
+- R.p009-012.ring
+requires: []
+relations:
+- target: ring.one-sided-identity
+  relation: specialises
+  reason: Here we assume a two-sided identity. Roman permits its absence in Exercise 1.6.
+- target: ring.witt.zero
+  relation: illuminates
+  reason: Aluffi III.1.3 admits the singleton. The identity need not differ from zero.

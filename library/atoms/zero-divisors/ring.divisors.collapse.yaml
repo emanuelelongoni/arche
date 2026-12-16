@@ -1,0 +1,14 @@
+id: ring.divisors.collapse
+kind: statement
+cluster: zero-divisors
+status: draft
+body: In a ring with identity, 1 = 0 iff every element equals zero.
+source:
+  path: library/sources/R.p013-016.zero.json
+  part: collapse
+references:
+- R.p013-016.zero
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Use the two identities.

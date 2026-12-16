@@ -1,0 +1,36 @@
+id: ring.divisors.reverse.witness
+kind: witness
+cluster: zero-divisors
+status: draft
+body: The top left entry of P and bottom left entry of N are 1. The first row of P meets the two
+  columns of N in 0 and 0, and the second row is zero. In NP the top row vanishes but the bottom
+  one is [1, 0]. Thus PN = 0 and NP = N ≠ 0.
+source:
+  path: library/sources/R.p021-024.divisors.json
+  part: reverse.witness
+references:
+- arche.divisors.products
+requires:
+- atom: ring.divisors.rows
+  capability: apply
+  reason: Evaluate both products in the indicated order.
+- atom: ring.divisors.aluffi
+  capability: read
+  reason: Check for a nonzero witness on the correct side.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Check the additional condition on the candidate.
+steps:
+- id: entries
+  output: The candidate and witness are nonzero.
+- id: forward
+  output: PN = 0.
+- id: backward
+  output: NP = N ≠ 0.
+  after:
+  - entries
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroDivisors.lean
+  declaration: Arche.ZeroDivisors.matrices
+  scope: The projections through NP ≠ 0 check the exact failed witness and the first product.
+refutes: ring.divisors.reverse

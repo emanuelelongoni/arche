@@ -1,0 +1,21 @@
+id: ring.divisors.single
+kind: statement
+cluster: zero-divisors
+status: draft
+body: If 1 = 0, every a equals zero, fails both left zero divisor tests and acts injectively by left
+  multiplication.
+source:
+  path: library/sources/R.p021-024.divisors.json
+  part: single
+references:
+- arche.divisors.change
+requires:
+- atom: ring.divisors.aluffi
+  capability: read
+  reason: Check for a nonzero witness on the correct side.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Check the additional condition on the candidate.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Interpret cancellation as equality of inputs with equal outputs.

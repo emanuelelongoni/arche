@@ -1,0 +1,37 @@
+id: ring.divisors.right.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+body: Assume there is no such witness. Given equal outputs at b and c, (b − c)a = ba − ca = 0 by
+  distributivity. A nonzero b − c would be forbidden, so b = c. Conversely a nonzero x with xa =
+  0 would collide with 0, contradicting injectivity.
+source:
+  path: library/sources/A.p142-145.divisors.json
+  part: right.proof
+references:
+- arche.divisors.right
+requires:
+- atom: ring.divisors.aluffi
+  capability: apply
+  reason: Use the witness where the candidate stands on the right.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Interpret cancellation as equality of inputs with equal outputs.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Use (b − c)a = ba − ca, the zero-difference criterion and 0 · a = 0.
+steps:
+- id: subtract
+  output: (b − c)a = 0 forces b − c = 0.
+- id: collide
+  output: A witness and zero have equal outputs and distinct inputs.
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroDivisors.lean
+  declaration: Arche.ZeroDivisors.rightTest
+  scope: subtractRight and collideRight prove the two directions for any unital ring.
+proves: ring.divisors.right
+relations:
+- target: grp.homs.injective-iff-trivial-kernel.proof-kernel-test
+  relation: same-idea-as
+  reason: Compare a collision with the fibre of the identity. Here subtraction suffices, without
+    the group theorem.

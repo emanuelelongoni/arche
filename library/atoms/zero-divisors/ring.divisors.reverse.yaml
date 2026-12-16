@@ -1,0 +1,21 @@
+id: ring.divisors.reverse
+kind: refuted-claim
+cluster: zero-divisors
+status: draft
+body: For P = [1, 0] [0, 0] and N = [0, 0] [1, 0] in the integer matrix ring, the same N witnesses
+  P on both sides.
+source:
+  path: library/sources/R.p021-024.divisors.json
+  part: reverse
+references:
+- arche.divisors.products
+requires:
+- atom: ring.divisors.aluffi
+  capability: read
+  reason: Check for a nonzero witness on the correct side.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Check the additional condition on the candidate.
+- atom: ring.divisors.rows
+  capability: read
+  reason: Keep the two products separate.

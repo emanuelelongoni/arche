@@ -1,0 +1,30 @@
+id: top.loops.paths
+kind: definition
+cluster: top-loops
+status: draft
+body: A path uses time [0,1]. Take classes under continuous homotopy fixing the endpoints. Points and
+  these arrows form the fundamental groupoid. Its endomorphisms at b form π₁(X,b). In gh travel h first.
+  Reversal gives inverse. A continuous map acts on classes by taking images of paths and gives a homomorphism
+  at a chosen point. A space is path connected if nonempty with a path between each two points.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: paths
+references:
+- B.p118-121.fixed
+- B.p118-121.based
+- arche.loops.coordinate
+- grp.free.eg-fundamental-groups-stated-without-proof
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Read identity, inverses and multiplication in a group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: All maps between groups must preserve multiplication.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the path, deformation and map as continuous functions.
+annotations:
+  quoted:
+  - Use the path groupoid and induced maps as given. Their construction is separate from this gluing
+    calculation.

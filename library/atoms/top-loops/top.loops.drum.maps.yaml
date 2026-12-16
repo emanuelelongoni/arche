@@ -1,0 +1,21 @@
+id: top.loops.drum.maps
+kind: statement
+cluster: top-loops
+status: draft
+body: The cylinder bands form an open cover with both pieces and overlap path connected. In first-projection
+  winding coordinates the four groups are ℤ and all four inclusion homomorphisms are the identity.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: drum.maps
+references:
+- arche.loops.silo
+requires:
+- atom: top.loops.drum
+  capability: read
+  reason: Keep the same height bounds, orientation and station for all four spaces.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with classes relative to both endpoints, transported along inclusions.
+- atom: top.loops.winding
+  capability: apply
+  reason: Convert the projected classes to increasing integer turns.

@@ -1,0 +1,24 @@
+id: top.loops.independent.witness
+kind: witness
+cluster: top-loops
+status: draft
+body: Take the inverse image of 1 by the overlap winding isomorphism. The two induced images both have
+  winding 1. The proposed scores would read 1 and 0 on them. They disagree, violating compatibility.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: independent.witness
+references:
+- arche.loops.silo
+requires:
+- atom: top.loops.drum.maps
+  capability: apply
+  reason: Recover the same lap on both sides of D.
+- atom: top.loops.span
+  capability: read
+  reason: Any extension along two identity legs restricts to two equal maps.
+refutes: top.loops.independent
+lean:
+  declaration: Arche.Loops.conflict
+  path: lean/Arche/Lessons/Loops.lean
+  scope: The actual overlap class, both winding values and nonexistence of any extension by the contradiction
+    on 1.

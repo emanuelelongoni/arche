@@ -1,0 +1,35 @@
+id: top.loops.identify.proof
+kind: proof
+cluster: top-loops
+status: draft
+body: Composition with either identity does nothing. Compatibility is exactly f = g. Since each integer
+  is its own multiple of 1, checking 1 suffices. For a compatible pair the common map gives the extension,
+  forced by either identity restriction. Any extension has equal restrictions.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: identify.proof
+references:
+- arche.loops.silo
+requires:
+- atom: top.loops.span
+  capability: read
+  reason: Check equality of the two composites and uniqueness of a factor.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Every integer n is n times 1. Its image is forced by preservation of integer powers.
+proves: top.loops.identify
+steps:
+- id: compare
+  output: Both composites are the original maps.
+- id: generator
+  output: Agreement on 1 suffices.
+  after:
+  - compare
+- id: extend
+  output: The common map is the only extension.
+  after:
+  - generator
+lean:
+  declaration: Arche.Loops.identify
+  path: lean/Arche/Lessons/Loops.lean
+  scope: Both equivalences and unique extension iff equality for every group, using oneDetermines.

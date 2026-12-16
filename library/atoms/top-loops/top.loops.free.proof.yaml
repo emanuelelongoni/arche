@@ -1,0 +1,52 @@
+id: top.loops.free.proof
+kind: proof
+cluster: top-loops
+status: draft
+body: Convert a pair of maps out of ℤ into maps on the two piece groups by winding after projection.
+  Every pair agrees on D because its only element goes to the identity on both sides. The quoted pointed
+  theorem extends uniquely. Composing with the inverse winding coordinates on each side converts the
+  restriction equations back and forth. This gives exactly the free product test.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: free.proof
+references:
+- arche.loops.station
+- grp.free.eg-free-groups-as-free-products
+- grp.mirror.extension
+requires:
+- atom: top.loops.tracks
+  capability: read
+  reason: Keep the axes, the removed antipodes and the station fixed.
+- atom: top.loops.tracks.maps
+  capability: apply
+  reason: Check the three connectedness hypotheses and compute the two composites on the overlap.
+- atom: top.loops.pointed
+  capability: apply
+  reason: Check all three path connectedness conditions before extending a compatible pair.
+- atom: grp.free.free-product
+  capability: apply
+  reason: Use just the unique factor for every pair, with no agreement condition.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: At the sole overlap class both composites take the identity value.
+proves: top.loops.free
+steps:
+- id: read
+  output: The two restrictions are expressed in winding coordinates.
+- id: agree
+  output: The overlap forces no restriction.
+  after:
+  - read
+- id: glue
+  output: The pointed theorem gives existence and uniqueness.
+  after:
+  - agree
+- id: translate
+  output: The inverse coordinates recover exactly the proposed pair.
+  after:
+  - glue
+lean:
+  declaration: Arche.Loops.wedge
+  path: lean/Arche/Lessons/Loops.lean
+  scope: Explicitly conditional on PointedVanKampen. Any target group in any universe, both restrictions
+    and unique existence. See restrict_iff.

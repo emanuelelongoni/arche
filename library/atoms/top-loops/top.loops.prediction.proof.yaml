@@ -1,0 +1,62 @@
+id: top.loops.prediction.proof
+kind: proof
+cluster: top-loops
+status: draft
+body: Shrink the charts (−2,2) and (0,4) linearly to −1 and 3, both representing p. On D the first coordinate
+  never vanishes. A loop at p stays in the negative interval by the intermediate value theorem, so shrinks
+  inside it. All groups are thus trivial and the two arrows are forced. Any pair out of the pieces is
+  trivial, factors through the trivial group and uniquely so.
+source:
+  path: library/sources/B.p138-141.loops.json
+  part: prediction.proof
+references:
+- arche.loops.journey
+requires:
+- atom: top.loops.stops
+  capability: read
+  reason: Use the two specified cuts and the same basepoint p in every group.
+- atom: top.loops.paths
+  capability: read
+  reason: Work with classes relative to both endpoints, transported along inclusions.
+- atom: top.loops.chart
+  capability: apply
+  reason: Lift a cut circle to an interval, then project back continuously.
+- atom: top.loops.interval
+  capability: apply
+  reason: Use intermediate values to keep the loop negative and convexity for the contractions.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: Check continuity separately on the two coordinates of each slide.
+- atom: top.limits.quoted-subspace
+  capability: apply
+  reason: After checking membership, use continuity in the ambient space for the restricted slide.
+- atom: top.loops.slide
+  capability: apply
+  reason: The contractions of each cut give trivial groups and paths to the basepoint.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Every map out of a trivial group must take its only value to the identity.
+- atom: top.loops.span
+  capability: read
+  reason: Check equality of the two composites and uniqueness of a factor.
+proves: top.loops.prediction
+steps:
+- id: shrink
+  output: The cut circles contract linearly.
+- id: sign
+  output: The marked loop cannot cross zero.
+  after:
+  - shrink
+- id: arrows
+  output: All three groups and both maps are trivial.
+  after:
+  - sign
+- id: extend
+  output: There is one extension to each target.
+  after:
+  - arrows
+lean:
+  declaration: Arche.Loops.prediction
+  path: lean/Arche/Lessons/Loops.lean
+  scope: Compatible pairs and unique factor through the trivial overlap group for any target. See westSlide,
+    eastSlide, negative, atPlatform, platform and cutMaps.

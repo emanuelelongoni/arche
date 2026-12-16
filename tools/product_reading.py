@@ -3,6 +3,8 @@
 from pathlib import Path
 import re
 
+from reading_passage import passage as extract
+
 ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / "library/study"
 OUTPUT = ROOT / "build/study/product-return.html"
@@ -11,11 +13,7 @@ OUTPUT = ROOT / "build/study/product-return.html"
 def passage(match):
     lesson, part = match.groups()
     body = (STUDY / f"{lesson}.html").read_text(encoding="utf-8")
-    start = f"<!-- reading:{part} -->"
-    end = f"<!-- /reading:{part} -->"
-    if body.count(start) != 1 or body.count(end) != 1 or body.index(end) < body.index(start):
-        raise ValueError(f"{lesson}: missing or ambiguous passage {part}")
-    fragment = body.split(start)[1].split(end)[0]
+    fragment = extract(body, part, lesson)
     # Each standalone prediction has its own form label and local return links.
     return re.sub(r'((?:id|for|href)="#?)prediction"', rf'\1{lesson}-prediction"', fragment)
 

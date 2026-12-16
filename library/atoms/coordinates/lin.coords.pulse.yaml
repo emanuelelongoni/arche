@@ -1,0 +1,20 @@
+id: lin.coords.pulse
+kind: object
+cluster: coordinates
+status: draft
+body: |-
+  A track is a sequence of rationals indexed by ℕ starting at zero.
+  Use all sequences, adding and scaling entry by entry. Pulse pᵢ is the
+  track with value one at i and zero elsewhere.
+source:
+  path: library/sources/L.p073-076.pulses.json
+  part: pulse
+references:
+- L.p073-076.pulses
+requires:
+- atom: lin.coords.labels
+  capability: read
+  reason: Index positions and pulses by natural numbers.
+annotations:
+  entry:
+  - Assume rational arithmetic and natural numbers starting at zero.

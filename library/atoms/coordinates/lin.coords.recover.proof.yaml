@@ -1,0 +1,39 @@
+id: lin.coords.recover.proof
+kind: proof
+cluster: coordinates
+status: draft
+body: |-
+  Isolate a setting by cancelling the contribution of the other slider.
+
+  **Read.** On (L, R) the result of settings (a, b) is (a, b) itself.
+
+  **Separate.** On (M, D) the result is (a + b, a − b). If this equals
+  (x, y), addition gives x + y = 2a and subtraction gives x − y = 2b.
+  Divide by two in ℚ to obtain the only possible settings.
+
+  **Check.** The sum of the proposed settings is x and the difference
+  is y, so they work.
+source:
+  path: library/sources/L.p073-076.desks.json
+  part: recover.proof
+references:
+- arche.coords.mix.answer
+requires:
+- atom: lin.coords.desk
+  capability: apply
+  reason: Add the slider pairs entrywise and divide by two in ℚ.
+proves: lin.coords.recover
+steps:
+- id: read
+  output: On the first desk the settings are the output.
+- id: separate
+  output: Sum and difference force both settings on the second desk.
+- id: check
+  output: Substitution proves that both forced pairs work.
+  after:
+  - read
+  - separate
+lean:
+  path: lean/Arche/Lessons/Linear/Coordinates.lean
+  declaration: Arche.Coordinates.recover
+  scope: All rational signal pairs. Both unique settings and the two reconstruction equations.

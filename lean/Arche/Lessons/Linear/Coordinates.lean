@@ -142,7 +142,8 @@ theorem pairTest (l r : Signal)
   obtain ⟨p, hp, hu⟩ := test v
   -- Assign the pair back to its two labels.
   refine ⟨equivFunOnFinite.symm (fun i : Bool => if i then p.1 else p.2), ?_, ?_⟩
-  · rw [pairSum]
+  · dsimp only
+    rw [pairSum]
     exact hp
   · intro c hc
     rw [pairSum] at hc
@@ -164,7 +165,8 @@ theorem emptyDesk (K : Type*) [Field K] [Module K V] (v : Empty → V) [Subsingl
   apply (settings K v).mpr
   intro x
   refine ⟨0, ?_, ?_⟩
-  · rw [map_zero]
+  · dsimp only
+    rw [map_zero]
     exact Subsingleton.elim _ _
   · intro c _
     ext i

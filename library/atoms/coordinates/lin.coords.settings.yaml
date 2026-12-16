@@ -1,0 +1,23 @@
+id: lin.coords.settings
+kind: representation
+cluster: coordinates
+status: draft
+body: |-
+  Take a family bᵢ in a vector space V over a field K. A setting c assigns
+  a scalar cᵢ to each index. Only finitely many may be nonzero. Their indices
+  form the support. Write S(c) for the sum of cᵢbᵢ over this finite set,
+  taking an empty sum to be zero. Repeated terms at one label contribute
+  their total coefficient there. Different labels stay distinct.
+source:
+  path: library/sources/L.p049-052.settings.json
+  part: settings
+references:
+- L.p049-052.settings
+- L.p049-052.sameness
+requires:
+- atom: lin.coords.labels
+  capability: read
+  reason: Attach the coefficient to its index.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Scale each vector and add finitely many contributions.

@@ -1,0 +1,34 @@
+id: lin.coords.gather.proof
+kind: proof
+cluster: coordinates
+status: draft
+body: |-
+  Test each finite subset of the union. Begin with a chain member.
+  For each vector of the finite subset take a member containing it.
+  Compare it with the one retained and keep the larger. This puts the
+  entire finite subset in one independent member. Every finite relation
+  is therefore trivial.
+source:
+  path: library/sources/L.p073-076.existence.json
+  part: gather.proof
+references:
+- arche.coords.chain
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: Start with a member and compare the two by inclusion at each step.
+- atom: grp.linear.linear-independence
+  capability: apply
+  reason: Test each possible finite relation inside one independent member.
+proves: lin.coords.gather
+steps:
+- id: collect
+  output: Put any finite subset inside a single member.
+- id: test
+  output: Apply independence there to the relation.
+  after:
+  - collect
+lean:
+  path: lean/Arche/Lessons/Linear/Coordinates.lean
+  declaration: Arche.Coordinates.gather
+  scope: Any field, vector space and nonempty chain of independent subsets under inclusion.

@@ -1,0 +1,38 @@
+id: lin.coords.missed.proof
+kind: proof
+cluster: coordinates
+status: draft
+body: |-
+  Test a position the proposed setting misses. Since there are infinitely
+  many natural numbers and the support is finite, some k lies outside it.
+  The value at k would be zero instead of one.
+source:
+  path: library/sources/L.p073-076.pulses.json
+  part: missed.proof
+references:
+- arche.coords.track.answer
+requires:
+- atom: lin.coords.settings
+  capability: apply
+  reason: Choose a position outside the finite support.
+- atom: lin.coords.solo
+  capability: apply
+  reason: Compare the value there with one.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Disprove span membership for any proposed setting.
+proves: lin.coords.missed
+annotations:
+  entry:
+  - Assume the infinitude of the natural numbers.
+steps:
+- id: miss
+  output: Find an index outside the proposed finite support.
+- id: read
+  output: Zero at this index contradicts the prescribed one.
+  after:
+  - miss
+lean:
+  path: lean/Arche/Lessons/Linear/Coordinates.lean
+  declaration: Arche.Coordinates.missed
+  scope: Exclude the constant sequence one by a missed natural number for every finite setting.

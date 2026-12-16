@@ -146,3 +146,20 @@ for (const scripts of [true, false]) {
     assert.ok(await fits(page))
   })
 }
+
+test('revisit the same two tables with hidden moves before leaving the marks, without scripts', async t => {
+  const page = await open(t, '#labels', false)
+  const task = page.getByRole('region', { name: /labels/i })
+  const note = task.getByRole('textbox')
+  await note.fill('What happens after two identical moves?')
+  await reveal(task, /^Check both/)
+  const [guest] = await Promise.all([page.waitForEvent('popup'), link(task, /two clicks/i)])
+  await guest.getByRole('heading', { name: /build the switch/i }).waitFor()
+  await reveal(guest, /^Compare the switches/)
+  assert.match(await guest.locator('body').innerText(), /hidden moves/)
+  await guest.close()
+  await link(task, /revisit/i)
+  assert.ok(await focused(note))
+  assert.equal(await note.inputValue(), 'What happens after two identical moves?')
+  assert.ok(await fits(page))
+})

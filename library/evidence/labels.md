@@ -21,7 +21,7 @@ M090.q01 and M090.q02 · [#252](https://github.com/emanuelelongoni/arche/issues/
    addition, injectivity, the homomorphism rule and composition. The optional
    [lamp controller](../study/forget.html) distinguishes a set map from
    an operation-preserving one. Returning to the square, the two proposed
-   short cuts already respect addition on the smaller panel. The new demand
+   shortcuts already respect addition on the smaller panel. The new demand
    is extension along an injection, on every input. An old answer naming
    two rival subgroups cannot solve this. Compare both routes, then use
    the double obstruction to revisit the faded mark.
@@ -91,3 +91,72 @@ JSON line 97 records five groups. This is historical evidence, not rerun
 here. Their Lagrange additions assess equivalence relations and the larger
 statement. Our proof quotes only the divisibility clause. Leave #168
 proof-route work, independent review and held work with their owners.
+
+[Two clicks](../study/carry.html#switch) (M089, introduced on the integration
+line at `f239d10b`) equips the same two tables with inclusion and projection
+maps. Compare [the machines](../atoms/carry/grp.carry.machines.yaml) after
+the first solution. Bring kernels and isomorphisms to that optional visit.
+Use the doubling test there on possible lifts. No splitting or central
+series result gates the faded mark. Seeing either pair of examples first
+makes rediscovery on the other route a familiar encounter.
+
+## Reproduction and limits
+
+Use the [study test setup](../study/README.md#reproduce-the-checks).
+Run the algebra and Lean commands one at a time.
+
+```sh
+python3 tools/validate.py
+python3 tools/gen_anchor_check.py --check
+python3 tools/validate_atoms.py --report
+python3 -m pytest -q tests/test_labels.py
+NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/labels.test.cjs
+mkdir -p build/dot_sage && DOT_SAGE=build/dot_sage timeout 60 sage -python library/evidence/replays/labels.py
+(cd lean && export LEAN_NUM_THREADS=2 && lake exe cache get && lake build Arche.Lessons.Labels && lake env lean ../tests/labels.lean)
+```
+
+The [Sage search](replays/labels.py) enumerates nonzero elements cancelling
+themselves in two specified groups. [Recorded output](replays/labels.json)
+includes checksums, parameters and covered IDs. Sage 10.10 returned zero
+ordered rival pairs on C₄ and six on C₂ × C₂ with empty diagnostics.
+This checks the two tables only. It supplies neither an automorphism
+nor a lower bound.
+
+The writer built `Arche.Lessons.Labels` (2,366 jobs) on `294d9296`
+with the new module using an isolated copy of the matching pinned cache.
+Lean 4.37.0-rc1, Mathlib `6ebcce37` and TauCeti `1ecb9b50` retain the
+project pins. The seven import examples passed with ActionAsFunctor
+and Yoneda. The seven axiom reports contained only `propext`,
+`Classical.choice` and `Quot.sound`. The [project import](../../lean/Arche/Lessons.lean)
+is registered. Integration owns the full build. The merge of `f239d10b`
+left these module inputs and types unchanged.
+
+At the integrated input `f239d10b` plus this slice, the graph and anchor
+checks passed. The catalogue reports 12 labels drafts, one proof with
+an exact target, 12 records with prerequisites and four links, with the
+same 64 unresolved citation targets overall. Three focused Python tests
+and eight offline Chromium tests passed with Playwright 1.65.2 at 320
+pixels. These are writer checks. Independent mathematical and teaching
+review, the full integrated checks and owner acceptance remain open.
+
+## Residual keys under #252
+
+* Opening `M090/M090.q01/rival-marks/two-tables` and
+  `M090/M090.q02/rival-marks/endpoints` cover only the two stated
+  failures, the two lower bounds and practice on the extension square.
+  Reconcile the original census, converse and alternative proofs
+  separately in G.zoo.021 and G.zoo.032. A new review must inspect
+  both the mathematics and the assembled joins at the actual revision.
+* Next `M090/M090.q03/marked-pair/transport`. Given a group isomorphism,
+  transport each marked pair and the escaping automorphism by conjugation
+  of maps. Prove the order and membership tests are preserved. Contrast
+  this with the inclusion j using the present obstruction. Try a new
+  model with explicit labels. Keep q04 reindexing sums or orbits, q05
+  changing representation while preserving the invariant and q06 duality
+  and its hypotheses open.
+* Retain `M090/G.zoo.001–088/survey/return` and
+  `M090/G.techniques.001–100/survey/return`. All 188 batches still
+  require full reconciliation. For the precise first group of IDs run
+  `python3 tools/work.py coverage --cluster zoo --unit G.zoo.021`.
+  Incoming changes remain deltas to the original batches. The use of
+  other clusters does not transfer their assignments.

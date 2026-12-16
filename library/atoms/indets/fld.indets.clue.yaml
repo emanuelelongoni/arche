@@ -1,0 +1,24 @@
+id: fld.indets.clue
+kind: statement
+cluster: indets
+status: draft
+body: U² − VU + W is a nonzero polynomial relation over k on (x, s, p).
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: clue
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.clues
+  capability: read
+  reason: Use the sum s and product p in E and the field D containing the two clues.
+- atom: fld.indets.slots
+  capability: read
+  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero
+    value.
+- atom: fld.indets.independence
+  capability: read
+  reason: Use the polynomial test over the specified coefficients for the indicated list of entries.
+references:
+- arche.indets.product.answer

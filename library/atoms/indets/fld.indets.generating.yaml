@@ -1,0 +1,19 @@
+id: fld.indets.generating
+kind: statement
+cluster: indets
+status: draft
+body: Let a family in a field L be algebraically independent over k. If the field it generates over
+  k equals L, the family is a transcendence basis of L over k.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: generating
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Read a base and intermediate fields with their common arithmetic inside E.
+- atom: fld.indets.basis-test
+  capability: read
+  reason: Check joint independence below the generated field and algebraicity above it.
+references:
+- F.indets.pure
+- arche.indets.pairs.answer

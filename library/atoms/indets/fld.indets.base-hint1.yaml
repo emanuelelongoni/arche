@@ -1,0 +1,22 @@
+id: fld.indets.base-hint1
+kind: explanation
+cluster: indets
+status: draft
+body: Look at the rule defining the sum. Which letter can you write as a constant now? How many
+  slots remain?
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: base-hint1
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.coefficients
+  capability: read
+  reason: Use K = k(x) inside E and treat x as a coefficient.
+- atom: fld.indets.slots
+  capability: read
+  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero
+    value.
+references:
+- arche.indets.base

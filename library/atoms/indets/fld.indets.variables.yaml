@@ -1,0 +1,33 @@
+id: fld.indets.variables
+kind: object
+cluster: indets
+status: draft
+body: Take any field k and the polynomial domain k[X,Y]. In its fraction field E = k(x, y), write
+  x, y for the images of X, Y and s = x + y. In general k(B) means the least intermediate field
+  containing B.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: variables
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Read a base and intermediate fields with their common arithmetic inside E.
+- atom: fld.indets.slots
+  capability: read
+  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero
+    value.
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Use the injective embedding of the polynomial domain in its fraction field and the expression
+    of every element as a fraction.
+annotations:
+  quoted:
+  - The polynomial ring over a field is a domain. Use the fraction ring construction with its specified
+    embedding.
+relations:
+- relation: contrasts-with
+  target: grp.foundations.eg-polynomials-and-rational-functions
+  reason: Compare the fractions in one variable over the reals with the two indeterminates here.
+references:
+- F.indets.pure
+- arche.indets.pairs

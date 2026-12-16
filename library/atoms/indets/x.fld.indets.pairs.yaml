@@ -1,0 +1,26 @@
+id: x.fld.indets.pairs
+kind: problem
+cluster: indets
+status: draft
+body: In E = k(x,y) with x, y indeterminates and s = x + y, test (x, y), (x, s), (y, s) by substitution
+  for a nonzero polynomial relation over k. Test (x, y, s). Does checking pairs suffice? Identify
+  and justify a transcendence basis among the entries.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: pairs
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.slots
+  capability: read
+  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero
+    value.
+- atom: fld.indets.independence
+  capability: read
+  reason: Use the polynomial test over the specified coefficients for the indicated list of entries.
+- atom: fld.indets.basis-test
+  capability: read
+  reason: Check joint independence below the generated field and algebraicity above it.
+references:
+- arche.indets.pairs

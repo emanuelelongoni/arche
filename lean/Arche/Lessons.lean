@@ -107,6 +107,7 @@ import Arche.Lessons.Labels
 import Arche.Lessons.TowerBasis
 import Arche.Lessons.RootChoices
 import Arche.Lessons.CubeRoutes
+import Arche.Lessons.Indets
 import Arche.Lessons.Fixing
 import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.LeftIdentity

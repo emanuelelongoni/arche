@@ -1,0 +1,43 @@
+id: fld.indets.right.proof
+kind: proof
+cluster: indets
+status: draft
+body: Undo the substitution by recovering x. If P(y, s) = 0, independence of x, y gives the formal
+  identity P(Y, X + Y) = 0. Put Y = U and X = V − U. The two slots become U and V, giving P(U,V)
+  = 0.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: right.proof
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.independence
+  capability: read
+  reason: Use the polynomial test over the specified coefficients for the indicated list of entries.
+- atom: fld.indets.slots
+  capability: read
+  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero
+    value.
+- atom: fld.indets.original
+  capability: apply
+  reason: A polynomial vanishing at x, y must be formally zero in X, Y.
+proves: fld.indets.right
+steps:
+- id: read
+  output: Obtain P(Y, X + Y) = 0 as a formal identity.
+  after: []
+- id: undo
+  output: Substitute Y = U and X = V − U.
+  after:
+  - read
+- id: recover
+  output: The original polynomial is zero.
+  after:
+  - undo
+lean:
+  path: lean/Arche/Lessons/Indets.lean
+  declaration: Arche.Indets.keepSecond
+  scope: Independence of (y, s) via the left inverse Y = U and X = V − U.
+references:
+- arche.indets.pairs.answer

@@ -1,0 +1,25 @@
+id: fld.fixing.partners
+kind: explanation
+cluster: fixing
+status: draft
+body: If H(K) has labels {1,a}, then a subgroup J has exactly those labels iff Fix(J) = K. Compare
+  every label using surjectivity and read the finite correspondence backwards.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: partners
+references:
+- arche.fixing.diamond.answer
+requires:
+- atom: fld.fixing.rows
+  capability: apply
+  reason: Read the fixing subgroups by their exponent labels.
+- atom: fld.fixing.recovery
+  capability: apply
+  reason: Recover the field by applying Fix to its pointwise fixer.
+- atom: fld.fixing.cyclotomic
+  capability: apply
+  reason: Use the multiplicative labelling by the four units and the actual images of ζ.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.partners
+  scope: The iff for every subgroup, field and label satisfying the row hypothesis.

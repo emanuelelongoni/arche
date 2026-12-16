@@ -1,0 +1,27 @@
+id: fld.fixing.reverse.proof
+kind: proof
+cluster: fixing
+status: draft
+body: Take x fixed by all members of J. When I ⊆ J every member of I occurs in that checklist. Dually,
+  requiring that a map fix every element of a larger field includes the tests for a smaller one.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: reverse.proof
+references:
+- arche.fixing.order.answer
+proves: fld.fixing.reverse
+steps:
+- id: subgroup
+  output: Fix(J) ⊆ Fix(I) for I ⊆ J.
+  after: []
+- id: field
+  output: H(L) ⊆ H(K) for K ⊆ L.
+  after: []
+requires:
+- atom: fld.fixing.notation
+  capability: read
+  reason: Keep the field and subgroup inputs distinct in the two maps.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.reversal
+  scope: Both antitone maps for arbitrary extensions.

@@ -1,0 +1,24 @@
+id: fld.fixing.notation
+kind: explanation
+cluster: fixing
+status: draft
+body: Write Fix(J) for f(J) and H(K) for g(K) of the tower route. Both use a common ambient extension
+  and its base-preserving automorphisms.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: notation
+references:
+- F.fixing.pairs
+requires:
+- atom: fld.return.fixing
+  capability: read
+  reason: Use f(J) = Fix(J) and g(K) = H(K), with both orders given by inclusion.
+- atom: fld.choices.embedding
+  capability: read
+  reason: Read an automorphism as a bijective self-embedding fixing the specified base.
+- atom: fld.tower.extension
+  capability: read
+  reason: Read inclusions literally in a common ambient field.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Interpret pointwise fixers as subgroups under composition.

@@ -1,0 +1,18 @@
+id: fld.fixing.index
+kind: statement
+cluster: fixing
+status: draft
+body: For any I ≤ J, there is exactly one left coset of I in J iff I = J.
+source:
+  path: library/sources/F.x5.3.json
+  part: index
+references:
+- F.x5.3
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: Count left cosets of the lower subgroup, without a group structure on them.
+relations:
+- relation: specialises
+  target: grp.cosets.index
+  reason: Isolate its one-coset clause from the other index formulas.

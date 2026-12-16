@@ -230,6 +230,13 @@ basis. Then join two families and construct a functional. The
 [evidence guide](../evidence/basis-extension.md) marks the exact result
 available for a trace calculation.
 
+[Who left the product alone?](fixing.html) pairs each field with
+its fixing group. Start with [inclusion](fixing.html#order),
+[exercise 5.3](fixing.html#one) or [a new base](fixing.html#base).
+Keep the tab open for your notes. All four entries work offline with
+or without scripts. The [proof guide](../evidence/fixing.md)
+includes answers and the separate printed labels.
+
 [Where can the cube root go?](root-choices.html) asks for copies of a
 single number in three fields. [Start with an embedding](root-choices.html#maps)
 or [try the square](root-choices.html#square). The ring and coordinate

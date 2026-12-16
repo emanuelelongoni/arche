@@ -1,0 +1,43 @@
+id: x.fld.fixing.diamond.solution
+kind: solution
+cluster: fixing
+status: draft
+body: Label 3 moves both factors and keeps the product. Read the three columns, reverse inclusion
+  and use the finite Galois theorem to recover the fields. Every different middle pair meets in
+  ℚ and generates E. The middle degrees are all two.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: diamond.solution
+references:
+- arche.fixing.diamond.answer
+solves: x.fld.fixing.diamond
+requires:
+- atom: fld.fixing.culprit
+  capability: apply
+  reason: Check the proposed change against all three entries.
+- atom: fld.fixing.reverse
+  capability: apply
+  reason: Explain reversal independently of recovery.
+- atom: fld.fixing.fields
+  capability: apply
+  reason: Exhaust the subfields.
+- atom: fld.fixing.groups
+  capability: apply
+  reason: Exhaust the subgroups.
+- atom: fld.fixing.partners
+  capability: apply
+  reason: Read back each pair.
+- atom: fld.fixing.distinct
+  capability: apply
+  reason: Exclude containment across columns.
+- atom: fld.fixing.bounds
+  capability: apply
+  reason: Compute both bounds for every different pair.
+- atom: fld.fixing.quadratic
+  capability: apply
+  reason: Check all three middle degrees.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.productDiagram
+  scope: Product, rows, exhaustion of fields, three degrees and the generating pair. See endpoints,
+    allGroups, partners, distinctBranches, reversal and twoBranches for the other linked conclusions.

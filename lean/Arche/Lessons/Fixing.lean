@@ -1,4 +1,5 @@
 import Arche.Lessons.OrderTransport
+import Arche.Lessons.TowerReturn
 import Mathlib.NumberTheory.Cyclotomic.Gal
 import Mathlib.Tactic.LinearCombination
 
@@ -54,11 +55,7 @@ theorem checklist (K : IntermediateField k L) (I : Subgroup (L ≃ₐ[k] L)) :
       I ≤ (fixedField I).fixingSubgroup := by
   have both (A : IntermediateField k L) (B : Subgroup (L ≃ₐ[k] L)) :
       A ≤ fixedField B ↔ B ≤ A.fixingSubgroup := by
-    constructor
-    · intro h σ hσ
-      exact (IntermediateField.mem_fixingSubgroup_iff _ _).mpr fun x hx => (mem_fixedField_iff _ _).mp (h hx) σ hσ
-    · intro h x hx
-      exact (mem_fixedField_iff _ _).mpr fun σ hσ => (IntermediateField.mem_fixingSubgroup_iff _ _).mp (h hσ) x hx
+    exact TowerReturn.testFix B A
   exact ⟨both K I, (both _ _).mpr le_rfl, (both _ _).mp le_rfl⟩
 
 def forget (_ : Bool) : Bool := true
@@ -177,10 +174,12 @@ theorem rows : Row ℚ⟮r⟯ seven ∧ Row ℚ⟮i⟯ five ∧ Row ℚ⟮s⟯ t
     simp only [map_one, AlgEquiv.one_apply, hr3, hi3, hs3, hr5, hi5, hs5, hr7, hi7, hs7,
       nr, ni, ns] <;> decide
 
+theorem baseFixers : (⊥ : Fields).fixingSubgroup = ⊤ ∧ (⊤ : Fields).fixingSubgroup = ⊥ :=
+  ⟨fixingSubgroup_bot, fixingSubgroup_top⟩
+
 theorem endpoints : (⊥ : Fields).fixingSubgroup = ⊤ ∧ (⊤ : Fields).fixingSubgroup = ⊥ ∧
     fixedField (⊤ : Subgroup G) = (⊥ : Fields) ∧ fixedField (⊥ : Subgroup G) = (⊤ : Fields) := by
-  have b : (⊥ : Fields).fixingSubgroup = ⊤ := fixingSubgroup_bot
-  have t : (⊤ : Fields).fixingSubgroup = ⊥ := fixingSubgroup_top
+  obtain ⟨b,t⟩ := baseFixers
   exact ⟨b, t, IsGalois.fixedField_eq_iff_fixingSubgroup_eq.mpr b,
     IsGalois.fixedField_eq_iff_fixingSubgroup_eq.mpr t⟩
 
@@ -222,7 +221,7 @@ theorem allGroups (H : Subgroup G) :
   obtain ⟨u, v, w⟩ := twoForceThird H
   obtain ⟨hr, hi, hs⟩ := rows
   unfold Row at hr hi hs
-  simp only [endpoints.1, endpoints.2.1, groupEq, hr, hi, hs,
+  simp only [baseFixers.1, baseFixers.2, groupEq, hr, hi, hs,
     Subgroup.mem_top, Subgroup.mem_bot, extract, show three ≠ 1 by decide, show five ≠ 1 by decide,
     show seven ≠ 1 by decide, show three ≠ five by decide, show three ≠ seven by decide,
     show five ≠ three by decide, show five ≠ seven by decide, show seven ≠ three by decide,
@@ -251,8 +250,8 @@ theorem full {H : Subgroup G} {a b : Label}
     rw [h] at ha hb
     exact ne ((((row a).mp ha).resolve_left na).trans (((row b).mp hb).resolve_left nb).symm)
   rcases allGroups H with h|h|h|h|h
-  · exact h.trans endpoints.1
-  · rw [h, endpoints.2.1, Subgroup.mem_bot] at ha
+  · exact h.trans baseFixers.1
+  · rw [h, baseFixers.2, Subgroup.mem_bot] at ha
     exact (na (σ.map_eq_one_iff.mp ha)).elim
   · exact (noPair _ _ rows.1 h).elim
   · exact (noPair _ _ rows.2.1 h).elim

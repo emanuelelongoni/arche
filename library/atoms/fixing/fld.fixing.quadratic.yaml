@@ -1,0 +1,32 @@
+id: fld.fixing.quadratic
+kind: explanation
+cluster: fixing
+status: draft
+body: For each two-label fixer the order is two, hence its index in the four-element Galois group
+  is two. By the finite Galois index formula its field has degree two over ℚ.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: quadratic
+references:
+- arche.fixing.diamond.answer
+requires:
+- atom: fld.fixing.rows
+  capability: apply
+  reason: Read the fixing subgroups by their exponent labels.
+- atom: fld.fixing.cyclotomic
+  capability: apply
+  reason: Use the multiplicative labelling by the four units and the actual images of ζ.
+- atom: grp.cosets.index
+  capability: apply
+  reason: Divide group order by subgroup order.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Read the degree using a basis over the smaller field.
+- atom: order.transport.field-input
+  capability: apply
+  reason: Invoke the finite Galois correspondence, with its onto condition and both inverse laws.
+lean:
+  path: lean/Arche/Lessons/Fixing.lean
+  declaration: Arche.Fixing.quadratic
+  scope: Use the actual theorem finrank_eq_fixingSubgroup_index and the subgroup cardinal identity
+    for every nontrivial row.

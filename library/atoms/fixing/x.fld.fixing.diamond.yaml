@@ -1,0 +1,23 @@
+id: x.fld.fixing.diamond
+kind: problem
+cluster: fixing
+status: draft
+body: Check r² = 2 and i² = −1. Can an automorphism move both factors while fixing ri? Draw all
+  intermediate fields of E/ℚ and all subgroups, and recover the partners both ways. Explain reversal
+  and recovery, check both endpoints and find the intersection and compositum of any distinct middle
+  pair.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: diamond
+references:
+- arche.fixing.diamond
+requires:
+- atom: fld.fixing.context
+  capability: read
+  reason: Use the specified elements r, i and s inside the eighth cyclotomic field.
+- atom: fld.fixing.notation
+  capability: read
+  reason: Keep the field and subgroup inputs distinct in the two maps.
+- atom: grp.order.lattice
+  capability: read
+  reason: Take the compositum as least field containing both intermediate fields.

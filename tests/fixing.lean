@@ -3,6 +3,7 @@ import TauCeti.CategoryTheory.ActionAsFunctor.Basic
 import TauCeti.CategoryTheory.Yoneda
 
 open IntermediateField Arche.Fixing
+noncomputable section
 local instance : Algebra ℚ E := ratAlg
 
 example {k E : Type*} [Field k] [Field E] [Algebra k E] (K : IntermediateField k E) :
@@ -53,7 +54,7 @@ run_cmd do
       (``indexOne, [``Nat.card_eq_one_iff_unique, ``QuotientGroup.mk_eq_one_iff]),
       (``bothTests, [``degreeOne, ``indexOne]),
       (``reversal, [``IntermediateField.mem_fixedField_iff, ``IntermediateField.mem_fixingSubgroup_iff]),
-      (``checklist, [``IntermediateField.mem_fixedField_iff, ``IntermediateField.mem_fixingSubgroup_iff]),
+      (``checklist, [``Arche.TowerReturn.testFix]),
       (``wrongReturn, []),
       (``recover, [``Arche.OrderTransport.fieldInput]),
       (``Arche.Fixing.generator, [``IntermediateField.adjoin_induction]),
@@ -65,6 +66,7 @@ run_cmd do
       (``signs, [``cyclotomicInput, ``halfway]),
       (``culprit, [``signs, ``changes]),
       (``rows, [``signs, ``labels, ``changes, ``Arche.Fixing.generator]),
+      (``baseFixers, [``IntermediateField.fixingSubgroup_bot, ``IntermediateField.fixingSubgroup_top]),
       (``endpoints, [``IsGalois.fixedField_eq_iff_fixingSubgroup_eq]),
       (``allGroups, [``twoForceThird, ``bitPatterns, ``groupEq, ``rows]),
       (``allFields, [``recover, ``allGroups]),
@@ -75,8 +77,14 @@ run_cmd do
       (``productDiagram, [``culprit, ``allFields, ``quadratic, ``twoBranches]),
       (``changeBase, [``rows, ``recover, ``Arche.Fixing.generator, ``mul_right_cancel₀])] do
     let .thmInfo info ← getConstInfo decl | throwError "expected a theorem"
+    -- Lean can factor a large simplification into private proof terms.
+    let mut used := info.value.getUsedConstants
+    for name in info.value.getUsedConstants do
+      if decl.isPrefixOf name then
+        if let .thmInfo proof ← getConstInfo name then
+          used := used ++ proof.value.getUsedConstants
     for step in steps do
-      unless info.value.getUsedConstants.contains step do logError m!"{decl} must use {step}"
+      unless used.contains step do logError m!"{decl} must use {step}"
     for ax in ← collectAxioms decl do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError m!"{decl} depends on {ax}"

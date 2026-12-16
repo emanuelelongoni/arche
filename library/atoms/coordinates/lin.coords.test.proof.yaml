@@ -1,0 +1,47 @@
+id: lin.coords.test.proof
+kind: proof
+cluster: coordinates
+status: draft
+body: |-
+  Turn disagreement into a setting for zero.
+
+  **Produce.** Spanning supplies at least one setting for each v.
+
+  **Subtract.** If c and d give v, use the union of their finite supports.
+  Outside it both vanish. Padding by zeroes and distributing on this
+  common set gives S(c − d) = S(c) − S(d) = 0. Independence forces
+  c − d = 0, so c and d agree.
+
+  **Reverse.** One setting per vector gives spanning. The zero setting
+  makes zero. Uniqueness there forces every setting for zero to be this
+  one, giving independence.
+source:
+  path: library/sources/L.p049-052.settings.json
+  part: test.proof
+references:
+- arche.coords.argument.answer
+requires:
+- atom: lin.coords.basis
+  capability: apply
+  reason: Use spanning to produce, and the zero test to identify, the coefficients.
+- atom: lin.coords.settings
+  capability: apply
+  reason: Pad the two supports and sum only over their finite union.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Distribute differences and cancel equal vectors.
+proves: lin.coords.test
+steps:
+- id: produce
+  output: Every v has a setting.
+- id: subtract
+  output: On the common support the difference makes zero, so the settings agree.
+  after:
+  - produce
+- id: reverse
+  output: Existence gives spanning and uniqueness at zero gives independence.
+lean:
+  path: lean/Arche/Lessons/Linear/Coordinates.lean
+  declaration: Arche.Coordinates.settings
+  scope: Both directions for any field and any family, including empty and infinite index sets. Coefficients
+    are finitely supported.

@@ -1,0 +1,23 @@
+id: lin.coords.between
+kind: statement
+cluster: coordinates
+status: draft
+body: |-
+  In a vector space V over a field K let J be independent, A span V and
+  J ⊆ A. There exists an independent spanning set B with J ⊆ B ⊆ A.
+  We allow the empty family.
+source:
+  path: library/sources/L.p073-076.existence.json
+  part: between
+references:
+- L.p073-076.convention
+- L.p073-076.existence
+requires:
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Use the subset formulation of both conditions.
+relations:
+- relation: illuminates
+  target: grp.order.basis-exists
+  reason: Share the principal extension conclusion. The further specialisations and integer comparison
+    belong to the earlier record.

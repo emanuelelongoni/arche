@@ -1,0 +1,19 @@
+id: x.lin.coords.mix
+kind: problem
+cluster: coordinates
+status: draft
+body: |-
+  Recover the settings for (8, 2) on each desk (L, R) and (M, D).
+  Does each make every signal? Can the original settings always be
+  recovered, even in silence? Test the claim that three different nonzero
+  sliders (L, M, D) that make every signal still allow recovery. Show
+  any failure at silence.
+source:
+  path: library/sources/L.p073-076.desks.json
+  part: mix
+references:
+- arche.coords.mix
+requires:
+- atom: lin.coords.desk
+  capability: apply
+  reason: Add the scaled contributions in the specified order.

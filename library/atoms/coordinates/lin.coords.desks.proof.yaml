@@ -1,0 +1,42 @@
+id: lin.coords.desks.proof
+kind: proof
+cluster: coordinates
+status: draft
+body: |-
+  Label the first slider and the second separately. A setting is exactly
+  an ordered pair. Reading the two labels gives its two entries and
+  assigning them back recovers the setting. The weighted sum is the
+  desk output. Each output has a unique pair of settings on each desk.
+  The reverse implication of the coefficient test gives two bases.
+source:
+  path: library/sources/L.p073-076.desks.json
+  part: desks.proof
+references:
+- arche.coords.bases
+requires:
+- atom: lin.coords.recover
+  capability: apply
+  reason: Use uniqueness and existence on each desk.
+- atom: lin.coords.settings
+  capability: apply
+  reason: Identify a setting on the two labels with an ordered pair.
+- atom: lin.coords.test
+  capability: apply
+  reason: Turn one setting per signal into a basis.
+proves: lin.coords.desks
+steps:
+- id: label
+  output: The two labels encode just an ordered pair.
+- id: sum
+  output: The sum decodes to the desk output.
+  after:
+  - label
+- id: test
+  output: Transfer existence and uniqueness and apply the basis test.
+  after:
+  - sum
+lean:
+  path: lean/Arche/Lessons/Linear/Coordinates.lean
+  declaration: Arche.Coordinates.bothBases
+  scope: Spanning and linear independence for both Bool-indexed desk families over ℚ, using the ordered-pair
+    correspondence.

@@ -1,0 +1,31 @@
+id: lin.coords.empty.proof
+kind: proof
+cluster: coordinates
+status: draft
+body: |-
+  The zero vector is the sole vector. It has the empty setting, and
+  without labels no other setting is possible. Apply the coefficient test.
+source:
+  path: library/sources/L.p073-076.existence.json
+  part: empty.proof
+references:
+- arche.coords.empty
+requires:
+- atom: lin.coords.settings
+  capability: read
+  reason: The sum of no contributions is zero.
+- atom: lin.coords.test
+  capability: apply
+  reason: Pass from the unique empty setting to a basis.
+proves: lin.coords.empty
+steps:
+- id: none
+  output: Only the zero vector and the empty setting occur.
+- id: test
+  output: The coefficient test gives a basis.
+  after:
+  - none
+lean:
+  path: lean/Arche/Lessons/Linear/Coordinates.lean
+  declaration: Arche.Coordinates.emptyDesk
+  scope: An empty family in any subsingleton vector space over a field.

@@ -1,0 +1,60 @@
+id: lin.coords.between.proof
+kind: proof
+cluster: coordinates
+status: draft
+body: |-
+  Find room to grow until no more independent vectors fit.
+
+  **Gather.** Take all independent subsets of A ordered by inclusion.
+  J belongs. For a nonempty chain its union stays independent and
+  lies inside A, giving an upper bound.
+
+  **Choose.** Apply Zorn’s lemma for set families above J to obtain a
+  maximal member B containing J.
+
+  **Span.** If a vector of A lay outside the span of B, the adjoining
+  test of Theorem 1.66 would give a strictly larger independent subset
+  inside A. This contradicts maximality. The span of B thus contains A,
+  hence contains its span V.
+source:
+  path: library/sources/L.p073-076.existence.json
+  part: between.proof
+references:
+- L.p073-076.adjoin
+- L.p073-076.existence
+- L.p447-450.zorn
+requires:
+- atom: lin.coords.gather
+  capability: apply
+  reason: Check independence of the upper bound.
+- atom: grp.order.zorn-for-set-families
+  capability: apply
+  reason: Take a maximal independent member above J.
+- atom: grp.linear.linear-span
+  capability: apply
+  reason: Use closure of the span to pass from containing A to containing its span.
+- atom: lin.coords.adjoin
+  capability: apply
+  reason: Apply the quoted adjoining test to the maximal member.
+proves: lin.coords.between
+relations:
+- relation: illuminates
+  target: grp.order.basis-exists.proof-maximal-independent-set
+  reason: The earlier argument restricts the poset to sets containing J and proves the adjoining lemma
+    directly.
+steps:
+- id: bound
+  output: Chain unions are independent subsets of A.
+- id: choose
+  output: Apply Zorn above J.
+  after:
+  - bound
+- id: span
+  output: Adjoining a vector of A outside the span would contradict maximality.
+  after:
+  - choose
+lean:
+  path: lean/Arche/Lessons/Linear/Coordinates.lean
+  declaration: Arche.Coordinates.between
+  scope: All fields and vector spaces. Given J independent inside spanning A, find an independent
+    spanning B between them. Uses Zorn and the quoted outside-span adjoining lemma.

@@ -102,6 +102,12 @@ sources. Try two unfamiliar projections, then compare your argument with
 direct products exercise 11. The [proof guide](../evidence/one-probe.md)
 includes the set comparison and the exercise's method restriction.
 
+[Can you recover the mix?](coordinates.html) starts with two stereo
+mixing desks. Test a spare slider, try the [infinite track](coordinates.html#track)
+and take the question to the hillside survey. The
+[proof guide](../evidence/coordinates.md) traces the calculations,
+Roman’s conventions and the separate argument using choice.
+
 [Can three readings agree?](basis-extension.html) asks which changes of
 height could describe one walk. Try the survey or start with a supplied
 basis. Then join two families and construct a functional. The

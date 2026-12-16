@@ -1,0 +1,44 @@
+id: lin.coords.spare.witness
+kind: witness
+cluster: coordinates
+status: draft
+body: |-
+  Try (L, M, D).
+
+  **Qualify.** Their second entries 0, 1 and −1 distinguish them.
+  All first entries are one. Leave L at zero and the two-slider formula
+  still reaches every signal.
+
+  **Silence.** M + D = (2, 0) = 2L. Hence (2, −1, −1) gives zero,
+  just like (0, 0, 0). The triple fails independence and recovery.
+source:
+  path: library/sources/L.p073-076.desks.json
+  part: spare.witness
+references:
+- arche.coords.mix.answer
+requires:
+- atom: lin.coords.desk
+  capability: apply
+  reason: Compare entries and cancel the two identical signals.
+- atom: lin.coords.recover
+  capability: apply
+  reason: Use the second pair to reach every signal.
+refutes: lin.coords.spare
+object: lin.coords.desk
+relations:
+- relation: illuminates
+  target: lin.maps.false-spanning.witness
+  reason: The hillside asks what a relation forces on prescribed values of a linear map. The mixer
+    asks if settings can be recovered.
+steps:
+- id: qualify
+  output: The three sliders are distinct, nonzero and spanning.
+- id: silence
+  output: The nonzero setting gives the same output as the zero setting.
+  after:
+  - qualify
+lean:
+  path: lean/Arche/Lessons/Linear/Coordinates.lean
+  declaration: Arche.Coordinates.spareWitness
+  scope: Distinct nonzero rational sliders, surjectivity, a nontrivial zero relation and a collision
+    with the zero triple.

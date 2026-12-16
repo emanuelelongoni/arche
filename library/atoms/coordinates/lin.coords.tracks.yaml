@@ -1,0 +1,22 @@
+id: lin.coords.tracks
+kind: statement
+cluster: coordinates
+status: draft
+body: |-
+  A rational track belongs to the span of the pulses if and only if
+  its support is finite.
+source:
+  path: library/sources/L.p073-076.pulses.json
+  part: tracks
+references:
+- L.p073-076.pulses
+requires:
+- atom: lin.coords.pulse
+  capability: read
+  reason: Distinguish a position of a track from the index of a pulse.
+- atom: lin.coords.settings
+  capability: read
+  reason: Interpret finite support of settings and of tracks.
+- atom: lin.coords.basis
+  capability: read
+  reason: Read the span by finite combinations.

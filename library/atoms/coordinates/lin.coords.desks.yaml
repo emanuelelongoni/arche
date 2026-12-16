@@ -1,0 +1,18 @@
+id: lin.coords.desks
+kind: statement
+cluster: coordinates
+status: draft
+body: |-
+  The ordered slider families (L, R) and (M, D) are both bases of ℚ².
+source:
+  path: library/sources/L.p073-076.desks.json
+  part: desks
+references:
+- arche.coords.bases
+requires:
+- atom: lin.coords.desk
+  capability: read
+  reason: Keep the two rational slider orders fixed.
+- atom: lin.coords.basis
+  capability: read
+  reason: Require both independence and spanning.

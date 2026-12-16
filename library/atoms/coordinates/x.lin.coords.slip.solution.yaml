@@ -1,0 +1,21 @@
+id: x.lin.coords.slip.solution
+kind: solution
+cluster: coordinates
+status: draft
+body: |-
+  Use (5, 3). The first desk gives (5, 3). The second gives
+  (5 + 3, 5 − 3) = (8, 2). The settings alone need not specify the signal.
+source:
+  path: library/sources/L.p073-076.desks.json
+  part: slip.solution
+references:
+- arche.coords.slip.answer
+requires:
+- atom: lin.coords.desk
+  capability: apply
+  reason: Read the same ordered pair in both systems.
+solves: x.lin.coords.slip
+lean:
+  path: lean/Arche/Lessons/Linear/Coordinates.lean
+  declaration: Arche.Coordinates.labelsMatter
+  scope: The two outputs and their inequality for one fixed pair of settings.

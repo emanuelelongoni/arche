@@ -2,8 +2,9 @@ id: top.baire.book-hint2
 kind: explanation
 cluster: top-baire
 status: draft
-body: Could you fit even the closure of a ball inside the permitted region? How small could the
-  radius at move n be to get a Cauchy sequence?
+body: A set is closed if its complement in X is open. The closure of a ball is the
+  smallest closed set containing it. Can even that set fit inside the permitted region?
+  How small could the radius at move n be to get a Cauchy sequence?
 source:
   path: library/sources/B.x3.10.json
   part: book-hint2
@@ -13,6 +14,9 @@ requires:
 - atom: top.base.metric
   capability: read
   reason: Read the strict inequality defining a ball.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Identify closed sets by their open complements in X before taking the ball’s closure.
 - atom: top.family.compact
   capability: read
   reason: Read closure as least closed superset.

@@ -85,3 +85,14 @@ def test_fitting_a_single_ball_does_not_require_a_sequence_limit():
     assert needs("top.baire.fit.proof")["top.baire.closed"] == "apply"
     assert "top.baire.sequences" not in needs("top.baire.closed")
     assert needs("top.baire.keep.proof")["top.baire.closed-limit"] == "apply"
+
+
+def test_read_the_listing_rule_without_the_optional_detour_to_sets():
+    assert needs("top.baire.count")["cat.cancel.functions"] == "read"
+
+
+def test_closed_sets_are_available_where_closure_is_first_read():
+    for part in ("book-hint2", "rational-hint2", "plan", "density"):
+        uses = needs(f"top.baire.{part}")
+        assert uses["top.sep.closed-set"] == "read"
+        assert uses["top.family.compact"] == "read"

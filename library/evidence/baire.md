@@ -187,3 +187,25 @@ return from sets. The atom validator reports 38 draft atoms with
 seven exact proof targets. Frozen graph and anchor checks passed.
 The focused Python run also included the filter-net, separation
 and tube tests, with 21 passes in total. These are author checks.
+
+## Prerequisite repairs after review
+
+Review of the opening slice identified two places where a reader
+could arrive without the definition in use. After integrating
+`d0db9dd1`, the listing rule now requires `cat.cancel.functions`
+and spells out why repeats are allowed. The nonempty listing agrees
+with the countability fact in `cat.exponentials.sizes`. The empty
+intersection remains a separate case in the Baire argument.
+
+The two second hints define closed sets by their open complements
+before introducing closure, in X for the book and in ℚ for the
+rational line. Both hints, the plan and the density convention now
+require `top.sep.closed-set` at the point of use.
+
+All 13 browser tests passed, including opening either second hint
+directly with scripts on and off. The four focused Python files
+passed 23 tests. The catalogue, frozen graph and anchor checks passed.
+Each of the seven import records still matches its statement, proof,
+Lean module, import test and project pins at `8101104b` byte for byte.
+The repair reuses that earlier Lean run. No new build or independent
+reading of the changed revision is claimed here.

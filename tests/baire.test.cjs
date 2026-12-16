@@ -108,3 +108,17 @@ for (const scripts of [true, false]) {
     await fits(p)
   })
 }
+
+for (const [hash, heading] of [['book', /exercise 3\.10/i], ['rational', /rational/i]]) {
+  for (const scripts of [true, false]) {
+    test('open only the second hint at ' + hash + ', scripts ' + scripts, async t => {
+      const p = await open(t, '#' + hash, scripts)
+      const task = p.getByRole('region', {name: heading})
+      await show(task, /hint 2/i)
+      const help = await task.innerText()
+      assert.match(help, /closed.*complement.*open.*closure.*smallest closed/is)
+      assert.doesNotMatch(help, /δ\/2|intersection is empty/i)
+      await fits(p)
+    })
+  }
+}

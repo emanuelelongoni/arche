@@ -1,0 +1,36 @@
+id: cat.forget.ticket.solution
+kind: solution
+cluster: cat-forget
+status: draft
+body: For x in H choose its unique preimage r(x). Then f(r(x)) = x. The preimage of f(a) is
+  a, so r(f(a)) = a. By the insertion argument for reflection the inverse table preserves products.
+  These equations already come with any inverse in Set, so reflection holds.
+source:
+  path: library/sources/S.p266-269.reflection.json
+  part: ticket.solution
+references:
+- arche.forget.ticket.answer
+requires:
+- atom: grp.homs.kinds-of-homomorphism
+  capability: apply
+  reason: Use surjectivity to choose and injectivity to force the way back.
+- atom: cat.forget.conservative.proof
+  capability: apply
+  reason: Use the same product calculation for either source of the two equations.
+solves: cat.forget.ticket
+steps:
+- id: choose
+  output: Choose preimages.
+- id: force
+  output: Each source element is the unique preimage of its image.
+  after:
+  - choose
+- id: reuse
+  output: Apply the argument with the two round trips.
+  after:
+  - force
+lean:
+  declaration: Arche.Forget.ticket
+  path: lean/Arche/Lessons/Category/Forget.lean
+  scope: Choose a return function, force the other equation, use liftBack. The reflection claim
+    uses conservative.

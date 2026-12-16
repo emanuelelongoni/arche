@@ -1,0 +1,39 @@
+id: cat.forget.marks.solution
+kind: solution
+cluster: cat-forget
+status: draft
+body: Read the reset diagram first. It sends both inputs to e along both routes. Postcomposition
+  yields the marked paths P → E → E and E → E → E. Checking the identity and reset on each mark
+  gives the four entries in the arrow table. Each identity needs its marked ends.
+source:
+  path: library/sources/S.p286-289.points.json
+  part: marks.solution
+references:
+- arche.forget.marks.answer
+requires:
+- atom: cat.forget.paths.proof
+  capability: apply
+  reason: Check the product rule and both paths.
+- atom: cat.forget.marked.proof
+  capability: apply
+  reason: Track the marks and the underlying identity maps.
+- atom: cat.forget.routes.proof
+  capability: apply
+  reason: Exhaust the four entries and distinguish the ends.
+solves: cat.forget.marks
+steps:
+- id: paths
+  output: Read the triangle.
+- id: point
+  output: Track both choices.
+  after:
+  - paths
+- id: classify
+  output: Test all four ordered pairs.
+  after:
+  - point
+lean:
+  declaration: Arche.Forget.routes
+  path: lean/Arche/Lessons/Category/Forget.lean
+  scope: Final classification. paths checks the underlying diagram and marked checks postcomposition
+    and both identity projections.

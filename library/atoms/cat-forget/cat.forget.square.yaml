@@ -1,0 +1,21 @@
+id: cat.forget.square
+kind: definition
+cluster: cat-forget
+status: draft
+body: In a comma square, keep the source and target data attached to the pair of component arrows.
+  Require that travelling across then down is the same as down then across. Compose by composing
+  the components at matching ends.
+source:
+  path: library/sources/S.p282-285.repair.json
+  part: square
+references:
+- S.p282-285.proposal
+- S.p282-285.collision
+- S.p282-285.repair
+requires:
+- atom: cat.size.ends
+  capability: read
+  reason: Keep endpoints as part of the arrow data.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read both composites in the common category.

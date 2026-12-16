@@ -2,37 +2,34 @@ id: cat.pullback.return.solution
 kind: solution
 cluster: cat-pullback
 status: draft
-body: A group always offers its identity pair. A singleton function can select dusk even
-  though no train arrives then. Only empty tours qualify, but each still has exactly one
-  booking.
+body: No train arrives at dusk. Each stage of a compatible tour would give a
+  ticket, so the tour must have no stages. The empty tour qualifies and has a
+  unique booking by the same pairing rule.
 source:
   path: library/sources/S.p194-197.tickets.json
   part: return.solution
 references:
 - arche.ferry.return.answer
 requires:
-- atom: cat.pullback.subgroup
-  capability: apply
-  reason: Identify the identity pair.
 - atom: cat.pullback.list.solution
   capability: apply
   reason: Use tomorrow’s empty list.
 - atom: cat.pullback.stages.proof
   capability: apply
-  reason: A compatible tour then has no stages.
+  reason: A compatible tour then has no stages, and the empty tour qualifies.
 - atom: cat.pullback.book.proof
   capability: apply
   reason: The booking promise covers the empty tour.
 solves: cat.pullback.return
 steps:
-- id: contrast
-  output: The permanent pair has no analogue tomorrow.
+- id: empty
+  output: At dusk no ticket is available.
 - id: resume
   output: Apply booking to every compatible tour, all empty.
   after:
-  - contrast
+  - empty
 lean:
   declaration: Arche.Ferry.backAtDusk
   path: lean/Arche/Lessons/Category/Ferry.lean
-  scope: The permanent match in groups and the empty ticket list at dusk with exact compatibility
+  scope: Set clauses only. The empty ticket list at dusk, exact compatibility
     criterion and unique booking.

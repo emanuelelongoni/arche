@@ -20,7 +20,7 @@ caption { text-align: left; font-weight: 600; color: var(--green) }
 <nav aria-label="Ways in" class="note"><a href="#tour">Book a tour</a> ·
 <a href="#corner">Start with arrows</a> · <a href="#groups">Try groups</a></nav>
 <p class="lead">Three trains stop at the quay. There’s just one sailing,
-marked ★. A through ticket is valid only if both services use the
+marked ★. A through ticket is valid exactly when both services use the
 same time slot.</p>
 <table>
 <caption>The three slots are dawn, noon and dusk.</caption>
@@ -48,7 +48,8 @@ if the times agree.</p></details>
 Which tickets should the guard cross out?</p></details>
 <details class="solution"><summary>Check my list</summary><div>
 <p>Today keep <strong>(Beech, ★)</strong> and <strong>(Cedar, ★)</strong>.
-Both give noon, so noon alone loses the train name. Reject Ash because
+If a slot identified a ticket, equal slots would force equal tickets.
+Here both give noon, but the train names differ. Reject Ash because
 dawn differs from noon. Tomorrow neither dawn nor noon matches dusk.
 The list is empty even though both timetables are in use.</p>
 <p>Any valid ticket gives a shared slot, and a shared slot supplies a train
@@ -73,7 +74,8 @@ the ticket list itself be empty? State the test also for a single sailing at any
 <textarea id="booking" rows="3" autocomplete="off"></textarea>
 <details><summary>Tour hint 1 · Make a blank form</summary>
 <p>The product X × Y is the set of all ordered pairs (x, y).
-A pair gives you two separate boxes to fill.</p></details>
+Put x from X in the first box and y from Y in the second. Two forms
+are the same exactly when both entries match in their own boxes.</p></details>
 <details><summary>Tour hint 2 · Keep just the agreements</summary>
 <p>Ask where the two slot lookups give the same answer.
 To try the same move on a different table, <a href="forks.html#maps"
@@ -91,7 +93,9 @@ Keeping their agreement set is exactly the <em>equaliser</em> construction in se
 <strong>v(t) = (a(t), b(t))</strong>. The agreement puts this ticket in E.
 Reading off its train gives a(t), reading off its sailing gives b(t).
 Thus p ∘ v = a and q ∘ v = b. These equations prescribe both coordinates
-at each stage. Any other such function is therefore equal to v.</p>
+at each stage. Two ordered pairs agree exactly when both entries agree
+in their own positions. So any other booking function gives the same
+ticket as v at every stage and is equal to v.</p>
 <p><strong>What if nobody can travel?</strong> E is empty exactly when
 the image of f and the image of g have no slot in common. A ticket
 would exhibit a shared slot, and a shared slot would give a train
@@ -188,7 +192,8 @@ two tests still make sense.</p>
 </section>
 <section id="groups">
 <h2>Can the list run dry in groups?</h2>
-<p>Try this if you know subgroups, direct products and homomorphisms.
+<p>Try this if you know direct products, homomorphisms and the subgroup
+test using identity, products and inverses.
 Use the familiar laws that homomorphisms preserve identity and inverses.
 The <a href="one-probe.html" target="_blank" rel="noopener">group
 product test</a> opens in a new tab. Close it to resume here.</p>
@@ -240,19 +245,28 @@ value. Inclusion fixes the lift point by point.</p>
 <h2>Tomorrow’s tickets</h2>
 <p>Three trains arrive at dawn, noon and noon. The only sailing is
 at dusk. Can the printer still book every compatible tour uniquely?
-If you know groups, explain why a pair that always works for two
-homomorphisms has no counterpart here.</p>
+Which tours qualify?</p>
 <label for="dusk">My prediction for dusk</label>
 <textarea id="dusk" rows="3" autocomplete="off"></textarea>
-<details><summary>Return hint 1 · For the group comparison</summary>
-<p>Which output is prescribed by a homomorphism?</p></details>
-<details><summary>Return hint 2 · Inspect the promise</summary>
+<details><summary>Return hint 1 · Inspect the promise</summary>
 <p>Does it ask for a train, or for a way to handle each compatible order?</p></details>
-<details class="solution"><summary>Compare the two promises</summary>
-<p>A function from a singleton can choose dusk. There is no requirement
-that both lists hit a distinguished slot. A group homomorphism must
-preserve the identity. Tomorrow the ticket list is empty, but every
-compatible order is still handled uniquely. Such an order has no stages.</p></details>
+<details><summary>Return hint 2 · Pick a stage</summary>
+<p>What ticket would any one stage of a compatible order give?</p></details>
+<details class="solution"><summary>Check the booking promise</summary>
+<p>No train arrives at dusk. A stage of a compatible order would give
+a ticket, so such an order has no stages. The empty order qualifies
+and still has a unique booking by the same pairing rule.</p></details>
+<h3>Optional group comparison</h3>
+<p>Why does the permanent match for two group homomorphisms have
+no counterpart in tomorrow’s timetable?</p>
+<label for="contrast">My comparison</label>
+<textarea id="contrast" rows="2" autocomplete="off"></textarea>
+<details><summary>Comparison hint · One forced value</summary>
+<p>Which output is prescribed by a homomorphism?</p></details>
+<details class="solution"><summary>Compare with groups</summary>
+<p>A group homomorphism must preserve the identity, so (1, 1) always
+works. The singleton sailing map can choose dusk even though no train
+arrives then. There is no shared slot.</p></details>
 <a href="#list">Back to the timetable and my notes</a>
 </section>
 <details class="evidence"><summary>Sources and evidence · contains answers</summary><div>

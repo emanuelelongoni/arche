@@ -9,7 +9,7 @@
   "assignment": "M019",
   "unit": "S.p153-156.rows",
   "passage": "S.p153-156",
-  "conventions": "Use Set in a fixed universe, composition from right to left and the term fork for agreement after precomposition. The inclusion does not change elements.",
+  "conventions": "Read composition from right to left. The fork and equaliser tests apply in any category. The Set reading uses functions in one fixed universe and the inclusion leaves each element unchanged.",
   "occurrences": {
     "S.p153-156.rows": {
       "order": 1,
@@ -25,9 +25,10 @@
         136
       ],
       "y": 380.8,
-      "summary": "Require the two functions to agree after the entering map.",
+      "summary": "Require two parallel arrows to agree after the entering arrow.",
       "parts": [
-        "fork"
+        "fork",
+        "categorical"
       ]
     },
     "S.p153-156.universal": {
@@ -46,7 +47,8 @@
       "y": 560.2,
       "summary": "A fork receives a unique comparison from any fork with the same pair.",
       "parts": [
-        "fork"
+        "fork",
+        "categorical"
       ]
     },
     "S.p153-156.all": {
@@ -110,7 +112,8 @@
   "successors": {
     "fork": "cat.forks.fork",
     "equaliser": "cat.forks.equaliser",
-    "equaliser.proof": "cat.forks.equaliser.proof"
+    "equaliser.proof": "cat.forks.equaliser.proof",
+    "categorical": "cat.pullback.equaliser"
   },
   "gaps": {}
 }

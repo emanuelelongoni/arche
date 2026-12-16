@@ -1,0 +1,23 @@
+id: cat.pullback.contrast
+kind: problem
+cluster: cat-pullback
+status: draft
+body: Why does the permanent match for two group homomorphisms have no
+  counterpart in tomorrow’s timetable?
+source:
+  path: library/sources/S.p194-197.tickets.json
+  part: contrast
+references:
+- arche.ferry.return
+requires:
+- atom: cat.pullback.table
+  capability: read
+  reason: Compare the two timetables for the sailing at dusk.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Interpret a pair of homomorphisms to a common group.
+task:
+  hints:
+  - ask: Which output is prescribed by a homomorphism?
+    requires:
+    - grp.homs.hom-preserves-structure

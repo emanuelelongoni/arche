@@ -21,7 +21,8 @@ list of length zero be exactly what a universal property asks for?
   those three rows. At [the tour](../study/ferry.html#tour), the
   picks are functions. The text defines a function, gives the meaning
   of composition and introduces ordered pairs. The first tour hint
-  supplies the product. The second offers the [matching rows](../study/forks.html#maps)
+  supplies the [product and pair equality](../atoms/cat-pullback/cat.pullback.pair.yaml).
+  The second offers the [matching rows](../study/forks.html#maps)
   in a new tab. Returning to the original tab keeps the attempt.
 * [Begin with arrows](../study/ferry.html#corner) to skip the timetable.
   Read composition right to left. The short route assumes both universal
@@ -37,8 +38,10 @@ list of length zero be exactly what a universal property asks for?
   the argument. Open [the product question](../study/one-probe.html)
   separately. It concerns all pairs of homomorphisms. Here we retain
   only compatible pairs. The optional contrast in [the return](../study/ferry.html#return)
-  needs identity preservation. The booking question there can be tried
-  with functions alone.
+  has a [separate solution](../atoms/cat-pullback/cat.pullback.contrast.solution.yaml)
+  using identity preservation. The booking question, its hints and
+  [its solution](../atoms/cat-pullback/cat.pullback.return.solution.yaml)
+  use functions alone.
 * Answers compare reasoning. Notes stay in the tab until reload. No
   grading, persistence across reloads or credit is inferred. Native
   disclosures work without script. Browser Find can then expose closed
@@ -79,9 +82,10 @@ are followed by printed numbers in brackets. Keep Smith’s route
 from the cone to examples and then the existence proof available
 alongside the question-first order in the preview.
 
-* [M019, 154–155 (136–137)](../sources/S.p153-156.parallel.json).
-  Definitions 66–67 now have the general test, in addition to the
-  [Set instance](../sources/S.p153-156.rows.json). Reuse it under
+* [M019, 154–155 (136–137)](../sources/S.p153-156.rows.json).
+  Definitions 66–67 each have one location pointing to both the
+  [general test](../atoms/cat-pullback/cat.pullback.equaliser.yaml) and its
+  [Set instance](../atoms/cat-forks/cat.forks.fork.yaml). Reuse the general test under
   `M019/S.p153-156/structured/entering`. Other structured examples
   remain. [159–160 (141–142)](../sources/S.p157-160.cancel.json)
   supplies monicity only. Keep the intact two-part challenge and the
@@ -179,3 +183,28 @@ return to the same attempt. After refining the locators and wording,
 the three focused Python tests and all seven browser checks passed again.
 The only record without a non-empty prerequisite list is the timetable
 itself, which supplies the entire initial context.
+
+
+## Response to the independent reading of `d320bb39`
+
+The initial rule now makes matching slots necessary and sufficient.
+The [collision](../atoms/cat-pullback/cat.pullback.slot.witness.yaml)
+uses the equal-output test. The subgroup construction invokes
+[criterion 2 implying 1](../atoms/foundations/grp.foundations.subgroup-tests.yaml).
+The new elementary pair definition covers both forming and comparing
+pairs without the categorical product prerequisite. The Set return
+and optional group comparison use separate parts of `backAtDusk`.
+Definitions 66 and 67 now have one occurrence each in the existing
+M019 map. The Set and general formulations retain separate atom IDs.
+
+The `book` and `noSlot` coverage digests were refreshed for the changed
+prerequisite records. Both proof bodies, the Lean module, public import
+and pins are unchanged from the recorded run. No new Lean run is
+claimed for the editorial repair. A fresh independent reading remains
+open.
+
+Repair checks passed for the catalogue and graph validators, anchor check,
+eight targeted Python tests and fifteen offline browser scenarios across
+M019 and M021. Both definition IDs resolve to the original two locations
+in the matching copy. Traversing the stated prerequisites and hints of
+the dusk problem and its solution reached no group atom.

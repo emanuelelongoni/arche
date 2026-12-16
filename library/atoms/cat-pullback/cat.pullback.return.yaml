@@ -2,8 +2,8 @@ id: cat.pullback.return
 kind: problem
 cluster: cat-pullback
 status: draft
-body: Which group step fails for the sailing at dusk? Does every compatible booking request
-  still have a unique answer?
+body: For the sailing at dusk, can the printer still book every compatible tour
+  uniquely? Which tours qualify?
 source:
   path: library/sources/S.p194-197.tickets.json
   part: return
@@ -12,18 +12,15 @@ references:
 requires:
 - atom: cat.pullback.table
   capability: read
-  reason: Use each arrival and the daily sailing time.
-- atom: grp.homs.homomorphism
+  reason: Read tomorrow’s sailing time and all three arrival times.
+- atom: cat.pullback.tour
   capability: read
-  reason: Interpret the group contrast.
-- atom: cat.quotients.maps
-  capability: read
-  reason: Read the two lists of picks.
+  reason: Interpret the promise for each set of stages and each compatible choice.
 task:
   hints:
-  - ask: Which output is prescribed by a homomorphism?
-    requires:
-    - grp.homs.hom-preserves-structure
   - ask: Are you asked for a train or to respond to each compatible order?
     requires:
     - cat.pullback.tour
+  - ask: What ticket would any one stage of a compatible order give?
+    requires:
+    - cat.pullback.pair

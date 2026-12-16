@@ -1,0 +1,38 @@
+id: lin.swap.complement.proof
+kind: proof
+cluster: swap-field
+status: draft
+body: Send D and A forward by Φ. The square identifies fixed points with D and the first axis
+  becomes {0,ω}. A linear equivalence transports complements. If a stable complement existed,
+  its inverse image under Φ would be a complement stable under S by the commuting square. This
+  contradicts the swap witness.
+source:
+  path: library/study/swap-field.html
+references: []
+requires:
+- atom: lin.swap.basis
+  capability: apply
+  reason: Transport both sums and stability by the specified equivariant equivalence.
+- atom: lin.swap.lines
+  capability: apply
+  reason: Use existence of a linear complement and exclusion of every stable one.
+- atom: lin.maps.direct
+  capability: apply
+  reason: An invertible linear change preserves unique sums in both directions.
+proves: lin.swap.complement
+steps:
+- id: image
+  output: Identify images of D and A, and transfer their direct sum.
+- id: pull
+  after:
+  - image
+  output: Pull a proposed stable complement of the image of D back under Φ.
+- id: exclude
+  after:
+  - pull
+  output: The square forces stability of this complement in V.
+lean:
+  path: lean/Arche/Lessons/SwapField.lean
+  declaration: Arche.SwapField.transport
+  scope: IsCompl for the actual images with no stable complement. fieldLines identifies the
+    underlying sets, with square giving the fixed-point criterion.

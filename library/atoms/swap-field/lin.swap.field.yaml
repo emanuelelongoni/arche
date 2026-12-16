@@ -1,0 +1,19 @@
+id: lin.swap.field
+kind: object
+cluster: swap-field
+status: draft
+body: Fix the base k = 𝔽₂, a quadratic extension K of size four and its Frobenius F(z) = z².
+  In K keep one choice ω outside {0,1}. Use only k as scalars.
+source:
+  path: library/study/swap-field.html
+references:
+- F.p208-211.frobenius
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Regard an extension field as a space over its base.
+lean:
+  declaration: Arche.SwapField.four
+  path: lean/Arche/Lessons/SwapField.lean
+  scope: K is GaloisField 2 2. four specialises cardinality, outside supplies ω and squares
+    identifies F with the required automorphism.

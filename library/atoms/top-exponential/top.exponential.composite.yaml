@@ -1,0 +1,18 @@
+id: top.exponential.composite
+kind: statement
+cluster: top-exponential
+status: draft
+body: |-
+  The identity on a space is continuous. Given continuous maps a from P to Q and
+  b from Q to R, the composite b ∘ a from P to R is continuous.
+source:
+  path: library/sources/B.p090-093.adjunction.json
+  part: composite
+references: [arche.wire.compatibility]
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read continuity of the input maps and the composite using inverse images.
+annotations:
+  quoted:
+  - The basic facts for Top. Use continuous_id, Continuous.comp, ContinuousMap.id and ContinuousMap.comp in pinned Mathlib.

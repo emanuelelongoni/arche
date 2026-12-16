@@ -1,0 +1,44 @@
+id: x.lin.swap.trace.solution
+kind: solution
+cluster: swap-field
+status: draft
+body: The linear trace T commutes with F and has fixed outputs since z⁴ = z. It reaches 1 at
+  ω but kills 1. Multiplication by ω is linear, so P is linear with fixed outputs too. It preserves
+  0 and 1 and is a projection. Now P(ω) = T(ω²) = 1, but P(ω²) = T(ω³) = T(1) = 0 by cancellation.
+  Hence P(F(ω)) differs from F(P(ω)).
+source:
+  path: library/study/swap-field.html
+references: []
+requires:
+- atom: lin.swap.trace
+  capability: apply
+  reason: Use both linearity of the trace and the explicit formula.
+- atom: lin.swap.basis.proof
+  capability: apply
+  reason: Use ω + ω² = 1 and the two fixed roots.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: Get z⁴ = z for the composites and cancel at ω to find ω³.
+- atom: lin.swap.projection
+  capability: apply
+  reason: Test both maps on the full fixed subspace.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Precompose with the linear multiplication map.
+solves: x.lin.swap.trace
+steps:
+- id: plain
+  output: Check T commutes with squaring, reaches 1 and kills it.
+- id: weight
+  after:
+  - plain
+  output: Prove P has fixed outputs and fixes them.
+- id: test
+  after:
+  - weight
+  output: Compare both orders at ω using ω³ = 1.
+lean:
+  path: lean/Arche/Lessons/SwapField.lean
+  declaration: Arche.SwapField.weighted
+  scope: plain proves the unweighted assertions. weighted applies them, proves idempotence,
+    evaluates P at all three nonzero inputs and exhibits the failed equation.

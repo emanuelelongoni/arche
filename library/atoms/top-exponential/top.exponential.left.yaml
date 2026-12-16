@@ -1,0 +1,16 @@
+id: top.exponential.left
+kind: statement
+cluster: top-exponential
+status: draft
+body: |-
+  For any space X, L(Z) = X × Z with the ordinary product and L(u)(x, w) = (x, u(w))
+  define a functor Top → Top.
+source:
+  path: library/sources/B.p090-093.adjunction.json
+  part: left
+references:
+- arche.wire.compatibility
+requires:
+- atom: top.exponential.job
+  capability: read
+  reason: The product action must preserve identities and composition.

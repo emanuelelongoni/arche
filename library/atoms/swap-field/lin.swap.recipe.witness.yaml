@@ -1,0 +1,39 @@
+id: lin.swap.recipe.witness
+kind: witness
+cluster: swap-field
+status: draft
+body: Use the k-space K with J = F. Twice squaring gives z⁴ = z, so J² = I. But 2Q − I acts
+  as I for every linear Q, since twice any vector vanishes and −z = z. This includes every idempotent.
+  Since F moves ω, the recipe misses it.
+source:
+  path: library/sources/L.x7.23.json
+  part: failure
+references:
+- arche.swap.recipe
+requires:
+- atom: lin.swap.field
+  capability: read
+  reason: Use K as a 𝔽₂-vector space.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: Twice applying F gives z⁴ = z.
+- atom: lin.swap.basis.proof
+  capability: apply
+  reason: Use the moving element found before building the basis.
+refutes: lin.swap.recipe
+lean:
+  path: lean/Arche/Lessons/SwapField.lean
+  declaration: Arche.SwapField.recipe
+  scope: On this space Frobenius squares to I and is outside the proposed image. No conclusion
+    about arbitrary bijections.
+steps:
+- id: involution
+  output: Check the square on each input.
+- id: collapse
+  after:
+  - involution
+  output: Double any output and subtract the input.
+- id: miss
+  after:
+  - collapse
+  output: Evaluate at ω.

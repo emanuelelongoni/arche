@@ -27,6 +27,13 @@ task to Roman’s progression. Page pairs below count PDF then print.
   the correspondence uses closed elements. Invoke the second for
   all intermediate fields and subgroups of a finite Galois extension.
   Neither closedness nor surjectivity follows from antitonicity.
+* The [degree–index input](../atoms/fixing/fld.fixing.degree-index.yaml)
+  is a separate conclusion on 113/116. Theorem 5.24 starts at height
+  154.6, part (3) at 301.7. In the first index equation at 461.9,
+  take the lower intermediate field to be k and the upper one K.
+  This gives [K : k] = [Gal(E/k) : H(K)]. The finite Galois instance
+  of Mathlib’s `IntermediateField.finrank_eq_fixingSubgroup_index`
+  supplies exactly this step in `quadratic`.
 * The Examples heading and 5.35 start on 119/122. Figure 5.10 and the
   fixed fields are on 120/123. Roman uses distinct primes and an earlier
   degree calculation. Our example takes one negative radicand and uses
@@ -197,21 +204,28 @@ Writer checks used an isolated clone of the pinned cache with Lean
 4.37.0-rc1, Mathlib `6ebcce37335b` and TauCeti `1ecb9b509a56`.
 The supplied copy matched both public map fingerprints. The
 [passage](../../commission/coverage/F.p116-119.fixing.json) and
-[exercise](../../commission/coverage/F.x5.3.json) import records refer
-to the files at `8a704402`. The project and both TauCeti targets built,
-the public test passed and the generated catalogue import resolved all
-24 linked declarations in this cluster. The five printed axiom sets
-contain only `propext`, `Classical.choice` and `Quot.sound`.
-The import records cover the 11 proof atoms only. See the table
-for solutions, witnesses, quotes and other applications.
+[exercise](../../commission/coverage/F.x5.3.json) import records retain
+the checks at `8a704402` where their inputs are unchanged. The two
+revised proof records use `85ed3627`. The generator proof now names
+the least-field convention, and the checklist proof names the translation
+from M093. The diagram solution explicitly applies the endpoint pairs
+and the quadratic degree calculation now requests the degree–index
+identity. These repairs changed no Lean source.
 
-After merging through `fb96564a` the graph and anchors passed.
-The catalogue reported 45 drafts with prerequisites, 11 proofs with
-11 exact targets and two reasoned links. All four questions have
-draft solutions. The 78 focused Python tests and 24 offline browser
-tests passed. The browser checks include independent entry, narrow
-keyboard use, hints and evidence with notes preserved. No private
-copy is needed to read the lesson. The checks do not grade prose or
-justify learner credit. A fresh integrated build after that merge,
-independent mathematical and teaching readings on the proposed
-revision and owner acceptance are separate gates.
+After merging through `c1370001`, the project and both TauCeti targets
+built at `85ed3627`. The public test and generated catalogue checks
+ran together, including all 24 local declarations and the quoted
+Mathlib identity. The five printed axiom sets contain only
+`propext`, `Classical.choice` and `Quot.sound`. The import records cover
+the 11 proof atoms only. See the table for solutions, witnesses, quotes
+and other applications.
+
+The graph and anchors passed. The catalogue reported 46 drafts with
+prerequisites, 11 proofs with 11 exact targets and two reasoned links.
+All four questions have draft solutions. The 81 focused Python tests
+and 24 offline browser tests passed. The browser checks include
+independent entry, narrow keyboard use, hints and evidence with notes
+preserved. No private copy is needed to read the lesson. The checks
+do not grade prose or justify learner credit. Independent mathematical
+and teaching readings of the revised material and owner acceptance
+are separate gates.

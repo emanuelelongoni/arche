@@ -1,0 +1,36 @@
+id: cat.cues.show
+kind: problem
+cluster: cat-cues
+status: draft
+body: Use the stage in the order West, East, Centre. The log for Dawn, Noon and Blackout contains
+  only (Dawn, West), (Noon, West), (Noon, East). Recover all subsets and justify uniqueness. Which
+  cue uses just West and East, and what is its printout? For any cue set D and lamp set X and
+  injection r ∶ R → D × X, prove that exactly one F ∶ D → P(X) gives a pullback of ε along (d,
+  x) ↦ (F(d), x) with left leg r.
+source:
+  path: library/sources/S.p236-239.power.json
+  part: show
+references:
+- arche.cues.programme
+requires:
+- atom: cat.cues.entry
+  capability: read
+  reason: Read the dictionary and power set.
+- atom: cat.pullback.corner
+  capability: read
+  reason: Interpret the requested square.
+- atom: cat.cues.row
+  capability: read
+  reason: Read a printout as membership in the image.
+- atom: cat.cancel.functions
+  capability: read
+  reason: Allow the log to have arbitrary injective labels.
+task:
+  hints:
+  - ask: Cover every other cue. What if no pair remains?
+    requires:
+    - cat.pullback.pair
+  - ask: When is the relabelled pair in the image of ε? Apply the square test.
+    requires:
+    - cat.cues.entry
+    - cat.cues.square

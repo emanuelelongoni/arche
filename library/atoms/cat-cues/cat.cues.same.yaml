@@ -1,0 +1,17 @@
+id: cat.cues.same
+kind: statement
+cluster: cat-cues
+status: draft
+body: For injections r and s into the same set X, χᵣ = χₛ exactly when the subobjects are equivalent.
+source:
+  path: library/sources/S.p224-227.classifier.json
+  part: same
+references:
+- S.p224-227.same
+requires:
+- atom: cat.cues.equivalent
+  capability: read
+  reason: Read both triangles.
+- atom: cat.cues.row
+  capability: read
+  reason: Compare parallel functions on X.

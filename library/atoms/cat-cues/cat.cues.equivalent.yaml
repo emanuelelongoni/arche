@@ -1,0 +1,22 @@
+id: cat.cues.equivalent
+kind: definition
+cluster: cat-cues
+status: draft
+body: Two subobjects r ∶ R → X and s ∶ S → X are equivalent when there are functions h ∶ R → S
+  and k ∶ S → R with s ∘ h = r and r ∘ k = s.
+source:
+  path: library/sources/S.p216-219.triangles.json
+  part: equivalent
+references:
+- S.p216-219.triangles
+requires:
+- atom: cat.cues.subobject
+  capability: read
+  reason: Keep X fixed in both translations.
+- atom: cat.quotients.triangle
+  capability: read
+  reason: Read the two equations on the original domains.
+relations:
+- relation: illuminates
+  target: cat.quotients.comparison
+  reason: Compare translating inputs over X with translating the outputs of a quotient projection.

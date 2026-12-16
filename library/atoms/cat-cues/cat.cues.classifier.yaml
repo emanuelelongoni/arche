@@ -1,0 +1,21 @@
+id: cat.cues.classifier
+kind: statement
+cluster: cat-cues
+status: draft
+body: For every injection s ∶ S → X, its row χₛ is the unique function X → {yes, no} making s
+  a pullback of the arrow from {★} selecting yes.
+source:
+  path: library/sources/S.p224-227.classifier.json
+  part: classifier
+references:
+- S.p224-227.classifier
+requires:
+- atom: cat.cues.row
+  capability: read
+  reason: Read the proposed function.
+- atom: cat.cues.subobject
+  capability: read
+  reason: Take arbitrary injections.
+- atom: cat.pullback.corner
+  capability: read
+  reason: Require a commuting square and unique lifts.

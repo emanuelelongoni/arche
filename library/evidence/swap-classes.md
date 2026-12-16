@@ -110,8 +110,8 @@ python3 tools/work.py coverage --edition A --passage A.p214-217 --unit A.p214-21
 (cd lean && export LEAN_NUM_THREADS=2 && lake exe cache get && lake build && lake env lean ../tests/swap_classes.lean)
 ```
 
-At `6931422e`, using an isolated clone of the matching cache, the writer
-ran the full Lake build (18,551 jobs) and public import test with Lean
+At `fc9ab959`, using an isolated clone of the matching cache, the writer
+ran the full Lake build (18,553 jobs) and public import test with Lean
 4.37.0-rc1, Mathlib `6ebcce37` and TauCeti `1ecb9b50`. The imports include
 Arche, the new module, action as functor and Yoneda. The 14 axiom prints
 showed only `propext`, `Classical.choice` and `Quot.sound` or a subset.

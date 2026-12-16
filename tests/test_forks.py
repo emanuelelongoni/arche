@@ -44,3 +44,17 @@ def test_trace_both_directions_and_the_new_print_order():
         detail = coverage(unit)["detail"]["passage_maps"][unit + "." + name]
         for task in tasks:
             assert detail["parts"][task]["solutions"] == ["cat.forks." + task + ".solution"]
+
+
+def test_keep_the_six_proofs_at_their_consuming_passages():
+    for unit, names in [
+        ("S.p149-152", {"respects": "respectsClosure", "labels": "respectsRows", "folders": "folders"}),
+        ("S.p153-156", {"equaliser": "equaliser"}),
+        ("S.p161-163", {"coequaliser": "coequaliser", "descent": "descends"}),
+    ]:
+        checks = coverage(unit)["formal"]["checks"]
+        for name, declaration in names.items():
+            entry = checks["cat.forks." + name + ".proof"]
+            assert entry["status"] == "scope-limited"
+            assert entry["declaration"] == "Arche.Forks." + declaration
+            assert entry["test"] == "tests/forks.lean"

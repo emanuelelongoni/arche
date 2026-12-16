@@ -23,7 +23,7 @@
 <a href="#press">Try the print run</a>
 </nav>
 <p class="lead">Three photographs, two editions of the catalogue.
-The captions changed. Each row gives two names for the same sitter.</p>
+Some captions changed. Each row names the same sitter twice.</p>
 <table id="list">
   <caption>The photographer’s ledger</caption>
   <thead><tr><th scope="col">Photo</th><th scope="col">Old (f)</th><th scope="col">New (g)</th></tr></thead>
@@ -47,7 +47,7 @@ from one name to a second and from the second to a third always
 give a row linking the first to the third? Draw the folders and
 justify every merger <em>and every separation</em>. Decide whether the
 labels work, locating any conflict in the ledger. Which photos
-already agree word for word?</p>
+already have matching captions?</p>
 <label for="draft">My filing plan</label>
 <textarea id="draft" rows="4" autocomplete="off"></textarea>
 <p class="note">Revise or erase your notes freely. They stay in this tab
@@ -65,8 +65,8 @@ be true and two particular names still refer to different people?</p></div></det
 the rule that lets us follow two links and conclude a third.</p>
 <h3>What every filing plan must do</h3>
 <p>Sharing a folder is an equivalence relation. Each name shares
-with itself (reflexivity), we can read a match either way (symmetry),
-and two matches through the same name force a third (transitivity).
+with itself (reflexivity). We can read a match either way (symmetry).
+Two matches through the same name force a third (transitivity).
 So a shares with b and b with c. All three must stay together.</p>
 <p>To see where the argument stops, try a cast of two. Give a, b and c
 to one sitter and d to another. All three rows are true. This rules
@@ -104,8 +104,10 @@ a selection of ordered pairs from Y. Write y ∼ z when the pair (y, z)
 is selected. For an equivalence relation, y ∼ y always, y ∼ z lets
 you reverse the pair, and y ∼ z together with z ∼ w gives y ∼ w.</p>
 <p>The class [y] is the set of names z with z ∼ y. The class test
-says [y] = [z] precisely when y ∼ z. If the classes coincide, y belongs to [y] by reflexivity, hence to [z]. For the reverse, any member of [y] is
-related to z by the third law. Symmetry gives the other inclusion.</p>
+says [y] = [z] precisely when y ∼ z. If the classes coincide, y
+belongs to [y] since y ∼ y, hence to [z]. For the reverse, assume
+y ∼ z. Every member of [y] is related to z by the third law. Reverse
+the pair and use that law again for the other inclusion.</p>
 </div>
 <p class="short">Use [y] = {z ∈ Y | z ∼ y} and the class test
 [y] = [z] exactly when y ∼ z.</p>
@@ -164,8 +166,9 @@ called its <em>equivalence closure</em>.</p>
 <h3>2. Test the labels before building the folders</h3>
 <p>When k agrees on every row it gives equal outputs on all pairs in P.
 Equality of k-values is itself an equivalence relation, by the three
-laws of equality. So it contains the closure. This is the useful trick.
-For <em>any</em> relation, a function respecting it respects its closure.</p>
+laws of equality. So it contains the closure. The same trick works for
+<em>any</em> relation P. A function that respects P, giving equal
+outputs on each pair in P, respects its closure.</p>
 <h3>3. Read the only possible label</h3>
 <p>Take Q to be the set of classes and q(y) = [y]. Each row gives
 related names, hence equal classes. Thus q ∘ f = q ∘ g.</p>
@@ -176,7 +179,8 @@ k(y) = k(z), so the rule defines one value per class. This proves
 existence as well as uniqueness for every Z.</p>
 <p>Conversely, any k = u ∘ q passes every row. Apply u to its two
 equal classes. So the archivist can check the rows alone, provided
-she checks <em>all</em> of them. If her order separates a forced pair, at least one row must fail.</p>
+she checks <em>all</em> of them. If her order separates a forced
+pair, at least one row must fail.</p>
 <h3>4. Keep the inputs that already agree</h3>
 <p>Take E = {x ∈ X | f(x) = g(x)} and include it by e(x) = x.
 The two maps agree there by definition. For any t with f ∘ t = g ∘ t,
@@ -184,9 +188,10 @@ each t(w) belongs to E. Send w to that same value, now viewed in E.
 This gives v with e ∘ v = t. Inclusion leaves values untouched, so
 the equation fixes v on every w.</p>
 <p>On the ledger, q sends a, b and c to {a, b, c} and d to {d}.
-The first two rows force the first three names together and the
-two-sitter assignment keeps d separate. The inclusion e sends 3
-to 3, since only the third row agrees. Both tests just proved apply
+The first two rows force the first three names together via b.
+Assign a, b and c to one sitter and d to another. This fits every
+row, so d can stay separate. The inclusion e sends 3 to 3, since
+only the third row agrees. Both tests just proved apply
 to these maps, even when W or Z is much larger than the catalogue.</p>
 <a href="#proof">Resume my two constructions</a>
 </div></details>
@@ -195,11 +200,11 @@ to these maps, even when W or Z is much larger than the catalogue.</p>
 <h2 id="printing">A cheaper print run</h2>
 <p>A printer gets the same ledger, (a, b), (b, c), (d, d), and the
 order red, red, blue, blue in alphabetical order. Keep the colours
-for a, b and d. You may change c. Can you use one colour per folder?
+for a, b and d. You may change the colour for c. Can you use one colour per folder?
 Give the repaired order and explain why it gives a unique instruction
 on folders.</p>
 <p>The printer offers a discount if you drop the restrictions and
-give <em>every</em> name the same colour. Would that instruction
+switch to a palette with just one colour for <em>every</em> name. Would that instruction
 respect the rows? Could you throw out the folders and use this
 one-colour map itself as the coequaliser? Test that last suggestion
 against the repaired order.</p>

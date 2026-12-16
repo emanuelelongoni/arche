@@ -122,3 +122,12 @@ test('inspect the missed row and the general proofs then return to the same draf
   assert.match(await read(page), /Where else does/)
   assert.doesNotMatch(await read(page), /red, red, red, blue/i)
 })
+
+test('cold reader can reconstruct the example without opening the filing solution', async t => {
+  const page = await open(t, '#maps', false)
+  await page.getByRole('radio', {name: /know classes/}).check()
+  await reveal(page, /^Follow both/)
+  assert.match(await read(page), /first two rows.*one sitter.*another.*only the third row/s)
+  assert.doesNotMatch(await read(page), /red against red/)
+  await fits(page)
+})

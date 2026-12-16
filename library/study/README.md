@@ -5,7 +5,8 @@ Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser 
 [Can you hide a pulse?](column-lift.html) follows
 [one press](column-lift.html#pulse) through three columns.
 Enter instead with [two lamps](column-lift.html#lamps) to test a report.
-Both questions work offline with or without scripts. Close a detour tab
+Test [IX.9.9](column-lift.html#deadline) separately. All three questions
+work offline with or without scripts. Close a detour tab
 to resume your notes. The [proof guide](../evidence/column-lift.md) contains answers.
 
 [Can a blank change the order?](interchange.html) ties

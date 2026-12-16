@@ -101,3 +101,118 @@ theorem descent (r : F) :
   have test : (∃ g : P r →* H, Marked f r g) ↔ extend f r = 1 :=
     ⟨fun ⟨g, h⟩ => necessary f r g h, fun h => (factor f r h).exists⟩
   exact ⟨test, ⟨fun h => test.mp h.exists, factor f r⟩, pull f r⟩
+
+def x : F := FreeGroup.of false
+def y : F := FreeGroup.of true
+def relator := y * x * y⁻¹ * x
+
+theorem edit (φ : F →* H) :
+    φ relator = 1 ↔ φ (y * x * y⁻¹) = (φ x)⁻¹ := by
+  rw [relator, map_mul, mul_eq_one_iff_eq_inv]
+
+-- Both inverse checks are part of the permutations.
+def step : Equiv.Perm ℤ where
+  toFun n := n + 1
+  invFun n := n - 1
+  left_inv n := by change n + 1 - 1 = n; omega
+  right_inv n := sub_add_cancel n 1
+
+def mirror : Equiv.Perm ℤ where
+  toFun n := -n
+  invFun n := -n
+  left_inv := neg_neg
+  right_inv := neg_neg
+
+def buttons (b : Bool) := if b then mirror else step
+
+theorem traceLine (n : ℤ) :
+    mirror⁻¹ n = -n ∧ step (mirror⁻¹ n) = -n + 1 ∧
+    mirror (step (mirror⁻¹ n)) = n - 1 ∧ step⁻¹ n = n - 1 := by
+  refine ⟨rfl, rfl, ?_, rfl⟩
+  change -(-n + 1) = n - 1
+  omega
+
+theorem line (n : ℤ) :
+    (∃! φ : F →* Equiv.Perm ℤ, ∀ b, φ (FreeGroup.of b) = buttons b) ∧
+    extend buttons x = step ∧ extend buttons y = mirror ∧
+    extend buttons (x * y * y⁻¹ * x) n = n + 2 ∧
+    extend buttons (y * x * y⁻¹) n = n - 1 ∧
+    extend buttons relator = 1 ∧
+    (∃! g : P relator →* Equiv.Perm ℤ, Marked buttons relator g) := by
+  have hx : extend buttons x = step := onName buttons false
+  have hy : extend buttons y = mirror := onName buttons true
+  have twice : extend buttons (x * y * y⁻¹ * x) n = n + 2 := by
+    rw [mul_inv_cancel_right, map_mul, hx]
+    change n + 1 + 1 = n + 2
+    omega
+  have reflected (k : ℤ) : extend buttons (y * x * y⁻¹) k = k - 1 := by
+    rw [map_mul, map_mul, map_inv, hx, hy]
+    exact (traceLine k).2.2.1
+  have killed : extend buttons relator = 1 := by
+    apply (edit _).mpr
+    rw [hx]
+    apply Equiv.ext
+    intro k
+    exact (reflected k).trans (traceLine k).2.2.2.symm
+  exact ⟨(extension buttons).1, hx, hy, twice, reflected n, killed,
+    (descent buttons relator).2.1.mpr killed⟩
+
+-- Change target, keep the same relator. One in the wrapped group means zero hours.
+open Multiplicative
+abbrev Hours := Multiplicative (ZMod 4)
+
+def setting (u v : ZMod 4) (b : Bool) : Hours := ofAdd (if b then v else u)
+
+theorem reading (u v : ZMod 4) :
+    extend (setting u v) relator = ofAdd (v + u - v + u) ∧
+    v + u - v + u = u + u := by
+  constructor
+  · rw [relator, x, y, map_mul, map_mul, map_mul, map_inv, onName, onName]
+    rw [sub_eq_add_neg]
+    rfl
+  · abel
+
+-- The four-line computation is in the kernel of Lean, with no external evaluator.
+theorem doubles :
+    (0 + 0 : ZMod 4) = 0 ∧ (1 + 1 : ZMod 4) = 2 ∧
+    (2 + 2 : ZMod 4) = 0 ∧ (3 + 3 : ZMod 4) = 2 := by decide
+
+theorem allowed (u v : ZMod 4) : extend (setting u v) relator = 1 ↔ u = 0 ∨ u = 2 := by
+  obtain ⟨sum, cancel⟩ := reading u v
+  rw [sum, cancel]
+  change u + u = 0 ↔ _
+  have cases : ∀ a : ZMod 4, a = 0 ∨ a = 1 ∨ a = 2 ∨ a = 3 := by decide
+  obtain ⟨h0, h1, h2, h3⟩ := doubles
+  rcases cases u with rfl | rfl | rfl | rfl
+  · rw [h0]; decide
+  · rw [h1]; decide
+  · rw [h2]; decide
+  · rw [h3]; decide
+
+theorem obstruction :
+    extend (setting 1 1) x = ofAdd 1 ∧ extend (setting 1 1) y = ofAdd 1 ∧
+    extend (setting 1 1) relator = ofAdd 2 ∧ ofAdd (2 : ZMod 4) ≠ 1 ∧
+    ¬ ∃ g : P relator →* Hours, g.comp (PresentedGroup.mk {relator}) = extend (setting 1 1) := by
+  have two : extend (setting 1 1) relator = ofAdd 2 := by
+    rw [(reading 1 1).1, (reading 1 1).2, doubles.2.1]
+  have ne : ofAdd (2 : ZMod 4) ≠ 1 := by decide
+  refine ⟨onName _ false, onName _ true, two, ne, ?_⟩
+  rintro ⟨g, h⟩
+  apply ne
+  rw [← two, ← h, MonoidHom.comp_apply,
+    PresentedGroup.one_of_mem (Set.mem_singleton relator), map_one]
+
+theorem clock (u v : ZMod 4) :
+    ((∃ g : P relator →* Hours, Marked (setting u v) relator g) ↔ u = 0 ∨ u = 2) ∧
+    ((∃! g : P relator →* Hours, Marked (setting u v) relator g) ↔ u = 0 ∨ u = 2) ∧
+    (¬ ∃ g : P relator →* Hours, Marked (setting 1 1) relator g) ∧
+    (∃! g : P relator →* Hours, Marked (setting 2 2) relator g) := by
+  obtain ⟨ex, uniq, _⟩ := descent (setting u v) relator
+  refine ⟨ex.trans (allowed u v), uniq.trans (allowed u v), ?_, ?_⟩
+  · rintro ⟨g, h⟩
+    exact obstruction.2.2.2.2 ⟨g, pull _ _ g h⟩
+  · apply factor
+    rw [(reading 2 2).1, (reading 2 2).2, doubles.2.2.1]
+    rfl
+
+end Arche.Mirror

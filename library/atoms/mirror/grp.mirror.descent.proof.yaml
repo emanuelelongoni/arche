@@ -1,0 +1,57 @@
+id: grp.mirror.descent.proof
+kind: proof
+cluster: mirror
+status: draft
+body: Pull a proposed g back along π. The composite has the chosen values, hence is Φ. Since π kills
+  r, Φ must kill it too. Conversely, if Φ kills r, its kernel is a normal subgroup containing r and
+  therefore contains N. The quotient theorem gives g(π(w)) = Φ(w), in particular the chosen values.
+  Surjectivity of π forces uniqueness.
+source:
+  path: library/sources/A.p092-095.extension.json
+  part: descent.proof
+references:
+- arche.mirror.quotient
+- grp.free.von-dyck.proof-factor-through-the-quotient
+proves: grp.mirror.descent
+requires:
+- atom: grp.mirror.presentation
+  capability: read
+  reason: Fix the single word r, quotient P and projection π.
+- atom: grp.mirror.extension
+  capability: apply
+  reason: Obtain the free map from the chosen values and identify every other extension with it.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Evaluate g at the identity after projecting r.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The projection kills the relator and reaches every class.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The free map has normal kernel.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: Every normal subgroup containing r contains the entire subgroup N.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Construct the factor on all representatives once N is killed.
+steps:
+- id: pull
+  output: The composite of any candidate with π is forced.
+- id: test
+  output: Existence forces Φ(r) = 1.
+  after:
+  - pull
+- id: kernel
+  output: Killing r puts all of N in the kernel.
+  after:
+  - test
+- id: factor
+  output: The representative rule descends and determines the factor uniquely.
+  after:
+  - kernel
+lean:
+  declaration: Arche.Mirror.descent
+  path: lean/Arche/Lessons/Free/Mirror.lean
+  scope: An arbitrary single word and any target group. Both existence and unique existence, with
+    the forced composite on all of F.

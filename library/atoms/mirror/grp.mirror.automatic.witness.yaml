@@ -1,0 +1,30 @@
+id: grp.mirror.automatic.witness
+kind: witness
+cluster: mirror
+status: draft
+body: Send both names to the residue 1. There is a unique free extension. It sends yxy⁻¹x to 1 + 1
+  − 1 + 1 = 2 ≠ 0, so no map on the quotient can have these values.
+source:
+  path: library/sources/A.p092-095.extension.json
+  part: automatic.witness
+references:
+- arche.mirror.readings
+refutes: grp.mirror.automatic
+requires:
+- atom: grp.mirror.extension
+  capability: apply
+  reason: Obtain the free map from the chosen values and identify every other extension with it.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Evaluate the identity and the inverse letters under a group map.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: compute
+  reason: Add advances and subtract retreats modulo four, with zero as identity.
+- atom: grp.mirror.descent
+  capability: apply
+  reason: Test the relator for existence and use uniqueness for each permitted pair.
+lean:
+  declaration: Arche.Mirror.obstruction
+  path: lean/Arche/Lessons/Free/Mirror.lean
+  scope: The chosen free homomorphism has both generator values 1, sends the relator to the nonzero
+    residue 2 and admits no factor.

@@ -2,6 +2,12 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+In [Can a mirror undo a step?](mirror.html), take a walk on the integers.
+Decide which edits to a string of moves leave the answer unchanged.
+Carry the same relation to a [four-hour clock](mirror.html#clock).
+Both entries work offline with or without scripts. Keep the tab open for
+your notes. The [proof guide](../evidence/mirror.md) contains answers.
+
 [Can you hear an extra instruction?](word-counts.html) starts with two
 lists of moves on the same board. Test them with swaps, try a counter
 that [just adds](word-counts.html#counts), then check a proposed shortcut

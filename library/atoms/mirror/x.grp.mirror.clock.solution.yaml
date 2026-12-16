@@ -1,0 +1,46 @@
+id: x.grp.mirror.clock.solution
+kind: solution
+cluster: mirror
+status: draft
+body: A pair works exactly when yxy⁻¹x goes to zero. It gives v + u − v + u = 2u. Doubling 0,1,2,3
+  gives 0,2,0,2. Thus for either u = 0 or u = 2 and any v the map exists uniquely. Otherwise none
+  exists. The equal pair (1,1) fails and (2,2) works, so equality of the assignments does not decide
+  the issue.
+source:
+  path: library/sources/A.p092-095.extension.json
+  part: clock.solution
+references:
+- arche.mirror.readings
+solves: x.grp.mirror.clock
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: compute
+  reason: Add advances and subtract retreats modulo four, with zero as identity.
+- atom: grp.mirror.extension
+  capability: apply
+  reason: Obtain the free map from the chosen values and identify every other extension with it.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Evaluate the identity and the inverse letters under a group map.
+- atom: grp.mirror.descent
+  capability: apply
+  reason: Test the relator for existence and use uniqueness for each permitted pair.
+- atom: grp.mirror.automatic.witness
+  capability: apply
+  reason: Contrast the failed equal pair with the successful one.
+steps:
+- id: sum
+  output: The relator evaluates to twice u.
+- id: table
+  output: The allowed first entries are exactly zero and two.
+  after:
+  - sum
+- id: contrast
+  output: The two equal pairs behave differently on the quotient.
+  after:
+  - table
+lean:
+  declaration: Arche.Mirror.clock
+  path: lean/Arche/Lessons/Free/Mirror.lean
+  scope: Every assignment modulo four, with existence and uniqueness iff the first entry is 0 or 2.
+    Includes both equal pairs.

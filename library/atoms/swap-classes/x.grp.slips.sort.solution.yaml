@@ -1,0 +1,23 @@
+id: x.grp.slips.sort.solution
+kind: solution
+cluster: swap-classes
+status: draft
+body: Read g(3). Its values 3, 2, 1 identify t, u, v in turn, from the pairs e and t, v and r⁻¹,
+  u and r. The unaffected seat determines both names exchanged.
+source:
+  path: library/sources/A.p210-213.printer.json
+  part: sort.solution
+references:
+- arche.slips.labels
+requires:
+- atom: grp.slips.key
+  capability: read
+  reason: Use e, t, u, v, r and r⁻¹ in the printer’s convention.
+- atom: grp.slips.piles
+  capability: apply
+  reason: Read off all three pairs and the unaffected name.
+solves: x.grp.slips.sort
+lean:
+  path: lean/Arche/Lessons/Actions/SwapClasses.lean
+  declaration: Arche.SwapClasses.piles
+  scope: Use rename and seat for the rule and piles for the labels.

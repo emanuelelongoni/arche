@@ -1,0 +1,71 @@
+id: grp.slips.size.proof-action
+kind: proof
+cluster: swap-classes
+status: draft
+body: Check conjugation as an action by composing g(hah⁻¹)g⁻¹ = (gh)a(gh)⁻¹ and applying the identity.
+  The orbit of t is [t]. Right cancellation gives gtg⁻¹ = t iff gt = tg. Exactly e,t fix the instruction,
+  so orbit–stabiliser pairs gC with gtg⁻¹ for C = {e,t}. Lagrange gives index 6 ÷ 2 = 3.
+source:
+  path: library/sources/A.p210-213.printer.json
+  part: size.proof-action
+references:
+- arche.slips.action
+requires:
+- atom: grp.slips.key
+  capability: read
+  reason: Use e, t, u, v, r and r⁻¹ in the printer’s convention.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Reverse the factors when expanding the inverse of a product.
+- atom: grp.actions.action
+  capability: read
+  reason: Check identity and product on the set of instructions.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Count distinct outputs as the destinations of the specified point.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Test which allowed moves fix the specified point.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Read C as the subgroup commuting with the indicated instruction.
+- atom: grp.cosets.index
+  capability: read
+  reason: Read [G:C] as the number of left cosets.
+- atom: grp.slips.piles
+  capability: apply
+  reason: The first pile gives exactly the labels fixing the instruction t.
+- atom: grp.actions.orbit-stabiliser-bijection
+  capability: apply
+  reason: Obtain the pairing with the class by the two action laws.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Six different labels exhaust S₃ because 3! = 6.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: For finite S₃ divide 6 by the positive centraliser order 2.
+proves: grp.slips.size
+steps:
+- id: act
+  output: Conjugation acts and [t] is the orbit.
+- id: fix
+  output: C is the stabiliser {e,t}.
+  after:
+  - act
+- id: pair
+  output: The orbit theorem pairs gC with gtg⁻¹.
+  after:
+  - fix
+- id: divide
+  output: There are three cosets and three outputs.
+  after:
+  - pair
+relations:
+- relation: uses
+  target: grp.actions.class-size-is-centraliser-index.proof-orbit-stabiliser-for-conjugation
+  reason: Specialise the action pairing and count the cosets.
+lean:
+  path: lean/Arche/Lessons/Actions/SwapClasses.lean
+  declaration: Arche.SwapClasses.byAction
+  scope: central and finiteClassSizeByOrbitStabiliser identify the subgroup, index and class size.
+    The latter uses conjugationOrbitClassEquivCentralizerCosets.

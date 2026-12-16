@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many swaps did we print? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<style>
+  main { overflow-wrap: anywhere }
+  .formula { color: var(--green); margin: 1em auto; text-align: center }
+  table { width: 100%; text-align: left; border-collapse: collapse }
+  th, td { padding: .5em; border-bottom: 1px solid var(--line) }
+  caption { text-align: left; color: var(--green); font-weight: bold }
+</style>
+<header><strong>Archē</strong> Aluffi IV · Conjugation</header>
+<main>
+  <div class="meta">Group actions <span>Draft</span></div>
+  <h1>How many swaps did we print?</h1>
+  <p class="lead">Three people sit in numbered seats. The instruction says “exchange 1 and 2”.
+    Someone has printed a fresh copy for every way of renaming the seats.
+    Can you sort the slips without watching anyone move?</p>
+  <p>Use S₃, all the permutations of 1, 2, 3. Here is the printer’s key.
+    The letter e leaves everything alone. Write t = (1 2), u = (1 3)
+    and v = (2 3) for the swaps. Write r = (1 2 3) for 1 → 2 → 3 → 1,
+    and r⁻¹ for the reverse trip.</p>
+  <p>On the slip labelled g the instruction reads <b>g t g⁻¹</b>.
+    Start at the right. Translate the new seat number back by g⁻¹,
+    do the old swap t and translate forward by g.</p>
+  <p class="note">Start here or go to <a href="#count">two counts</a>,
+    <a href="#pin">the pin</a> or <a href="#equation">Example 1.10</a>.</p>
+  <p>Put slips together if they give exactly the same instruction.
+    Which labels belong together? What swap does each pile give?
+    Can you tell from g alone which seat stays put?</p>
+  <label for="piles">My piles and the seat that stays put</label>
+  <textarea id="piles" rows="3" autocomplete="off"></textarea>
+  <p class="note">Use the key or draw arrows. Check your own work. Notes
+    stay in this tab until reload. Nothing is submitted or graded.</p>
+  <details>
+    <summary>First hint · slips</summary>
+    <div><p>Begin with an old seat number. What is its new name?
+      Where does that name go on the way back through the printer?</p></div>
+  </details>
+  <details>
+    <summary>Second hint · slips</summary>
+    <div><p>Feed g(1) into the instruction. Now feed in g(2).
+      If you list the same two names backwards, has the swap changed?</p></div>
+  </details>
+  <details class="solution">
+    <summary>Sort the slips</summary>
+    <div>
+      <p><b>Read one slip.</b> Use the new names as inputs. On g(1),
+        the three steps give 1, then 2, then g(2). Likewise g(2) goes
+        to g(1) and g(3) returns to g(3). So the swap exchanges g(1)
+        and g(2), in either order. The untouched seat g(3) identifies
+        the other two seats at once.</p>
+      <p><b>Read just one number.</b> There are 3 × 2 × 1 = 6 ways to
+        choose three different names in order. The six distinct labels
+        in the key exhaust them. Apply each to 3.</p>
+      <table>
+        <caption>Three piles of slips</caption>
+        <thead><tr><th>Labels g</th><th>g(3)</th><th>Swap</th></tr></thead>
+        <tbody>
+          <tr><td>e, t</td><td>3</td><td>t</td></tr>
+          <tr><td>v, r⁻¹</td><td>2</td><td>u</td></tr>
+          <tr><td>u, r</td><td>1</td><td>v</td></tr>
+        </tbody>
+      </table>
+      <p>Each choice of untouched seat leaves two ways to order the other
+        names. How would you find the duplicates in a group with no seats?</p>
+      <a href="#piles">Revisit my piles</a>
+    </div>
+  </details>
+
+  <section id="count">
+    <div class="meta">Two explanations</div>
+    <h2>What makes two slips agree?</h2>
+    <p>Let G = S₃, the permutations of 1, 2, 3. Use the rightmost
+      permutation first. For the swap t = (1 2), every label g in G
+      prints gtg⁻¹. Put labels giving the same output in one pile.
+      The set of different outputs is the <em>conjugacy class</em> [t].</p>
+    <p>Count the outputs in [t] twice. First find the stabiliser of t under conjugation
+      and use orbit–stabiliser. Then set actions aside. Decide directly
+      when two slips agree and describe each pile as a left coset.
+      Which step do you save by knowing the action theorem?</p>
+    <p class="note">For either route use group laws and Lagrange’s
+      count |G| = [G:C] |C| for finite G and a subgroup C.
+      The index [G:C] counts left cosets gC = {gc | c ∈ C}.
+      A bijection pairs the two sets without omissions or repeats.
+      The direct route uses the left coset test and the fact that the
+      elements commuting with a given one form a subgroup.</p>
+    <label for="counts">My two counts and the step I can save</label>
+    <textarea id="counts" rows="4" autocomplete="off"></textarea>
+    <p class="note">Keep this tab open for your notes. Compare your
+      arguments yourself. Each route can be opened first.</p>
+    <fieldset>
+      <legend>Optional background for the action route</legend>
+      <label><input type="radio" name="entry" value="learn" checked>Offer a detour</label>
+      <label><input type="radio" name="entry" value="known">I know orbit–stabiliser</label>
+    </fieldset>
+    <div class="guided">
+      <p class="note">An orbit lists the destinations of a point x. Its
+        stabiliser K consists of the commands fixing x. To see why the
+        cosets gK correspond to destinations g·x, try the lamp problem.
+        It assumes left actions, groups and maps.</p>
+      <a target="_blank" rel="noopener" href="orbit-stabiliser.html">Visit orbit–stabiliser in a new tab</a>
+      <p class="note">Close that tab when you can name the subgroup that
+        accounts for repeated destinations.</p>
+      <a href="#counts">Resume my count</a>
+    </div>
+    <details>
+      <summary>First hint · count</summary>
+      <div><p>Start with the unaltered instruction. Which renamings give t back?
+        Try following the one seat that t leaves alone.</p></div>
+    </details>
+    <details>
+      <summary>Second hint · count</summary>
+      <div><p>For stabilisers, multiply gtg⁻¹ = t on the right by g.
+        For cosets, undo the renaming g on <em>both</em> sides of
+        gtg⁻¹ = hth⁻¹. Which renaming is left?</p></div>
+    </details>
+    <details>
+      <summary>Recover the names and the first pile</summary>
+      <div><p>Besides e (the identity) and t, write u = (1 3), v = (2 3),
+        r = (1 2 3) and r⁻¹ = (1 3 2). A cycle sends each entry to the
+        next, wrapping around. There are 3! = 6 permutations.</p>
+        <p>As gtg⁻¹ sends g(1) to g(2), g(2) back to g(1) and fixes g(3),
+          it equals t exactly when g fixes 3. Only e and t do.</p>
+        <a href="#piles">Try all six slips</a>
+        <a href="#counts">Return to my two counts</a></div>
+    </details>
+    <details class="solution">
+      <summary>Count by stabilisers</summary>
+      <div>
+        <p><b>Turn the printer into an action.</b> Use the whole set G as
+          possible instructions. Put g·a = gag⁻¹. The identity leaves a alone.
+          First h, then g, gives g(hah⁻¹)g⁻¹ = (gh)a(gh)⁻¹
+          because (gh)⁻¹ = h⁻¹g⁻¹. These are the two left action laws.
+          The destinations of t form [t].</p>
+        <p><b>Fix the instruction.</b> Its stabiliser is the set of g with
+          gtg⁻¹ = t, equivalently gt = tg by multiplying on the right
+          by g or back by g⁻¹. This subgroup is called the <em>centraliser</em>
+          C of t. The renamed swap fixes g(3), so it equals t just for the
+          two renamings fixing 3. Hence C = {e, t}, with e the identity.</p>
+        <p><b>Pair and count.</b> Orbit–stabiliser gives a bijection from
+          the left cosets of C to the orbit, sending gC to g·t.
+          So |[t]| = [G:C]. Lagrange gives 6 = [G:C] × 2.
+          The answer is 6 ÷ 2 = 3.</p>
+      </div>
+    </details>
+    <details class="solution">
+      <summary>Count by cosets</summary>
+      <div>
+        <p><b>Undo one renaming.</b> Let C be the centraliser of t,
+          the subgroup of elements commuting with t. A renaming k belongs
+          to C exactly when ktk⁻¹ = t, by multiplying on the right by
+          k or k⁻¹. The renamed swap leaves k(3) alone, so C consists
+          of e (the identity) and t.</p>
+        <p>Suppose gtg⁻¹ = hth⁻¹. Multiply on the left by g⁻¹
+          and on the right by g. This gives</p>
+        <p class="formula">t = (g⁻¹h)t(g⁻¹h)⁻¹.</p>
+        <p>Multiplying back by g on the left and g⁻¹ on the right
+          reverses the step. Thus two slips agree exactly when g⁻¹h
+          lies in C. By the left coset test this means gC = hC.</p>
+        <p><b>Read that twice.</b> From equal cosets to equal slips,
+          the rule gC ↦ gtg⁻¹ makes sense whichever label we choose.
+          From equal slips to equal cosets, different cosets give
+          different outputs. Every output has a label g, so we have
+          paired all of [t] with the cosets.</p>
+        <p><b>Count.</b> By Lagrange there are 6 ÷ 2 = 3 cosets.
+          You can even find a missing label. The partner of g in
+          {g, gt} is obtained by doing t <em>first</em>. With
+          u = (1 3), v = (2 3) and r = (1 2 3), we get</p>
+        <p class="formula">eC = {e, t}<br>vC = {v, r⁻¹} since vt = r⁻¹<br>
+          uC = {u, r} since ut = r.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Compare the maps</summary>
+      <div>
+        <p>Call the subgroup commuting with t by the name C.
+          Both routes send gC ↦ gtg⁻¹. Every coset has such a name,
+          so these are the very same map. One argument borrows the
+          bijection from orbit–stabiliser. The other proves it here,
+          showing exactly which label can replace g.</p>
+        <p>The pairing itself works for any element of any group.
+          Finiteness of G entered when we divided the group order.
+          Aluffi follows the action route. The direct calculation is
+          an extra route through Archē’s coset lesson.</p>
+        <a href="#counts">Compare with my own counts</a>
+        <a href="#classes">Resume the class formula</a>
+      </div>
+    </details>
+  </section>
+
+  <section id="pin">
+    <div class="meta">Try a change</div>
+    <h2>Pin the name 1</h2>
+    <p>Let S₃ be all permutations of 1, 2, 3. Keep the instruction
+      t = (1 2), which exchanges 1 and 2. Now allow just the subgroup
+      H of renamings g fixing 1. Each still acts on <em>all</em>
+      instructions a in S₃ by gag⁻¹, rightmost first.</p>
+    <p>List H. Find the new stabiliser of t (allowed g giving t back)
+      and the new orbit of t (all outputs). A colleague says “Same instruction, same set of outputs,
+      even with fewer labels.” Test that claim by naming a particular output.
+      Does t itself belong to H?</p>
+    <label for="allowed">My allowed renamings, stabiliser and outputs</label>
+    <textarea id="allowed" rows="3" autocomplete="off"></textarea>
+    <p class="note">Use the definition or work with permutations. Compare
+      your answer here. Keep this tab open to retain your notes.</p>
+    <details>
+      <summary>First hint · pin</summary>
+      <div><p>After writing g(1) = 1, how much choice is left for
+        g(2) and g(3)?</p></div>
+    </details>
+    <details>
+      <summary>Second hint · pin</summary>
+      <div><p>For each allowed g, list the pair g(1), g(2).
+        Which pair could a free renaming print that these never can?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Check the pin</summary>
+      <div>
+        <p><b>Filter the labels.</b> Only 2 and 3 are free, so H = {e, v}
+          with e the identity and v = (2 3). We have t ∉ H as it moves 1.
+          Here H gives the commands and t is the thing being moved.</p>
+        <p><b>Filter the stabiliser too.</b> Among all renamings, gtg⁻¹
+          exchanges g(1) and g(2) and leaves g(3) alone. So it equals t
+          just when g fixes 3, giving C = {e, t}. We need both tests,
+          hence H ∩ C = {e}.</p>
+        <p><b>Find the lost output.</b> The identity prints t and v prints
+          u = (1 3), giving the orbit {t, u}. Under all of S₃ the renaming
+          u prints v. Now v cannot be printed, even though it can be used
+          as a label. The distinction between a label and its output matters.</p>
+        <a href="#allowed">Revisit my allowed renamings</a>
+      </div>
+    </details>
+    <p class="note">For another change of rules, move people instead of
+      instructions. The protected seat in that problem is 3. Close the other
+      tab to come back to this pin.</p>
+    <a target="_blank" rel="noopener" href="fixed-points.html#seats">Try the seats in a new tab</a>
+  </section>
+
+  <section id="equation">
+    <div class="meta">Aluffi IV · Example 1.10</div>
+    <h2>Which number goes in the class equation?</h2>
+    <p>Check the class formula for G = S₃, the permutations of 1, 2, 3.
+      Write e for the identity, t = (1 2), u = (1 3), v = (2 3)
+      for swaps and r = (1 2 3) for the cycle 1 → 2 → 3 → 1.
+      The reverse cycle is r⁻¹. Apply the rightmost permutation first.</p>
+    <p>For a direct start, a printer takes an instruction a and a label g
+      and prints gag⁻¹. A pile collects the labels that print the same output
+      for that one instruction.</p>
+    <p>Find every class [a] = {gag⁻¹ | g ∈ G}, the centre Z(G) of elements
+      commuting with everyone, and the index of the centraliser C(a)
+      (the subgroup commuting with a) for one member of each larger
+      class. Check that the order of the centre plus those indices
+      gives |G|. What does the pile containing e contribute when the
+      instruction on the printer is t?</p>
+    <p class="note">Use the partition of G into conjugacy classes and
+      the class-size rule |[a]| = [G:C(a)]. Choose
+      <a href="#count">a proof of the rule</a> if you need it.
+      Aluffi writes Z(a) for C(a). The final printer question is extra.</p>
+    <details>
+      <summary>Read Aluffi’s target before checking it</summary>
+      <div><p>The example gives 6 = 1 + 2 + 3. Your job is to account for
+        each term in S₃. Try the check even if you arrived at the same sum.</p></div>
+    </details>
+    <label for="classes">My classes, centre and equation</label>
+    <textarea id="classes" rows="4" autocomplete="off"></textarea>
+    <p class="note">Compare your own work here. Notes last until reload.</p>
+    <details>
+      <summary>First hint · equation</summary>
+      <div><p>Separate the roles of the letters. Fix the instruction a
+        and vary only the label g. Which <em>outputs</em> do you get?</p></div>
+    </details>
+    <details>
+      <summary>Second hint · equation</summary>
+      <div><p>Try trt⁻¹. For the centre, first ask which candidates
+        commute with t. Then test them against v.</p></div>
+    </details>
+    <details>
+      <summary>First hint · printer</summary>
+      <div><p>In the last question, which instruction stays fixed while
+        you run through every label?</p></div>
+    </details>
+    <details>
+      <summary>Second hint · printer</summary>
+      <div><p>Print t with the label e. Compare that output with what
+        you get by printing e with the label t.</p></div>
+    </details>
+    <details class="solution">
+      <summary>Check the class equation</summary>
+      <div>
+        <p><b>Collect outputs.</b> Use the six possible labels e, t, u, v,
+          r, r⁻¹. Conjugating e always gives e. For t, the swap exchanges
+          g(1) and g(2). The pairs e and t, v and r⁻¹, u and r
+          therefore print t, u, v respectively.</p>
+        <p><b>Try a circuit.</b> Following each product from the right,
+          trt⁻¹ sends 1 to 3, 3 to 2 and 2 to 1. Check the other five
+          in the same way.</p>
+        <table>
+          <caption>Print the instruction r</caption>
+          <thead><tr><th>Label g</th><th>grg⁻¹</th></tr></thead>
+          <tbody><tr><td>e, r, r⁻¹</td><td>r</td></tr>
+          <tr><td>t, u, v</td><td>r⁻¹</td></tr></tbody>
+        </table>
+        <p>Thus [e] = {e}, [r] = {r, r⁻¹} and [t] = {t, u, v}.
+          These cover all six permutations. Since classes partition G,
+          taking any other representative only repeats a class.</p>
+        <p><b>Locate the centre.</b> A central element must in particular
+          commute with t. Only e and t give t back under conjugation.
+          But v changes t to u, so t fails. The identity commutes with
+          everyone. Hence Z(G) = {e}.</p>
+        <p><b>Use each index once.</b> The classes of r and t give
+          [G:C(r)] = 2 and [G:C(t)] = 3 by the class-size rule.
+          With the centre this gives</p>
+        <p class="formula">6 = 1 + 2 + 3.</p>
+        <p><b>Back at the printer.</b> With instruction t, the pile
+          labelled e and t gives a single output, t. All three piles
+          together give the <em>one</em> term 3. The term 1 comes from
+          printing the identity as an instruction. Which of those jobs
+          did you have in mind when you wrote e?</p>
+        <a href="#piles">Return to my piles</a>
+      </div>
+    </details>
+  </section>
+  <details class="evidence">
+    <summary>Inspect the evidence · includes answers</summary>
+    <div>
+      <p>These drafts use the left action in Aluffi IV §§1.2–1.3.
+        Read the <a target="_blank" rel="noopener" href="../sources/A.p210-213.printer.json">source map</a>
+        and <a target="_blank" rel="noopener" href="../sources/A.p214-217.q02.json">Example 1.10</a>.
+        The slips, proof comparison and pin are Archē’s problems.</p>
+      <p>In the <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Actions/SwapClasses.lean">Lean source</a>,
+        use namespace Arche.SwapClasses. Indices 0, 1, 2 stand for 1, 2, 3.</p>
+      <ul>
+        <li>Read <code>rename</code>, <code>seat</code> and <code>piles</code> for the slips.</li>
+        <li>Compare <code>byAction</code> with <code>byCosets</code> and <code>blocks</code>.
+          They use the <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Cosets/ClassSize.lean">two class-size proofs</a>.
+          See <code>sameRule</code> for agreement on every coset.</li>
+        <li>Use <code>filter</code> and <code>restricted</code> for the pin,
+          <code>allClasses</code> and <code>equation</code> for the return.</li>
+      </ul>
+      <p>See the <a target="_blank" rel="noopener" href="../../tests/swap_classes.lean">type checks</a>
+        and <a target="_blank" rel="noopener" href="../evidence/swap-classes.md">proof guide</a>.
+        Close the visitor to resume. Keep this page open for your notes.</p>
+      <a href="#counts">Back to my count</a>
+    </div>
+  </details>
+</main>
+</html>

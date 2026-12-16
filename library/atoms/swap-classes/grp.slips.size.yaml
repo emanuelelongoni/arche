@@ -1,0 +1,32 @@
+id: grp.slips.size
+kind: statement
+cluster: swap-classes
+status: draft
+body: In S₃ the centraliser of t = (1 2) is {e,t}. Its index and the size of the class of t are
+  both 3.
+source:
+  path: library/sources/A.p210-213.printer.json
+  part: size
+references:
+- arche.slips.action
+- arche.slips.cosets
+requires:
+- atom: grp.slips.key
+  capability: read
+  reason: Use e, t, u, v, r and r⁻¹ in the printer’s convention.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Use the range of all gag⁻¹ as the class of a.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Read C as the subgroup commuting with the indicated instruction.
+- atom: grp.cosets.index
+  capability: read
+  reason: Read [G:C] as the number of left cosets.
+relations:
+- relation: specialises
+  target: grp.actions.class-size-finite-order
+  reason: Evaluate the index and class formula for t in S₃.
+- relation: specialises
+  target: grp.cosets.class-size-is-index
+  reason: Use its bijection for this swap.

@@ -127,3 +127,22 @@ test('compare the two diagnoses without opening either worked example', async t 
   assert.equal(await work.inputValue(), 'Check which polynomial already splits.')
   await fits(page)
 })
+
+for (const scripted of [true, false]) {
+  for (const route of [/explain the coordinates/i, /know power bases/i]) {
+    test(`look up separability at the square with ${route}, scripts ${scripted}`, async t => {
+      const page = await open(t, '#square', scripted)
+      await page.getByRole('radio', { name: route }).check()
+      const work = note(page, /square/i)
+      await work.fill('What must I test?')
+      const task = page.getByRole('region', { name: /no roots can be missing/i })
+      await task.getByText(/^Terms for/).press('Enter')
+      assert.match(await task.innerText(), /separable.*each root.*once/is)
+      assert.match(await task.innerText(), /normal.*irreducible.*splits/is)
+      assert.doesNotMatch(await read(page), /0, 1, 3|purely inseparable|one embedding|\(X − b\)²|distinct count is d/i)
+      await fits(page)
+      await task.getByText(/^Terms for/).press('Enter')
+      assert.equal(await work.inputValue(), 'What must I test?')
+    })
+  }
+}

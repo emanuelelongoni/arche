@@ -33,14 +33,19 @@ The opening assumes elementary field arithmetic, ordinary polynomial
 evaluation, and the inclusions ℚ ⊆ ℝ ⊆ ℂ. The first hint calls for the
 equation on a cube. The second uses division with remainder. The general
 question introduces an algebraic generator. The guided route names the
-coordinate convention. The short route assumes it. Both use the power
-basis theorem at the construction, before multiplication. The optional
+coordinate convention. The short route assumes it. To constrain the
+image, use the generator equation and the laws of an embedding. The
+power basis enters when building the map. Division enters when extending
+the formula to a long expression. The optional
 [ring detour](../study/forced-maps.html#classes) rehearses the danger of
 different representatives. No ideal theorem gates this argument. Return
 to the proposed image with the original tab open.
 
-The square question uses the fraction field of 𝔽₂[t]. Hint 1 supplies the
-degree difference law. Hint 2 needs the characteristic-two square law.
+The square question uses the fraction field of 𝔽₂[t]. Its own terminology
+panel defines separability and normality before either hint, on both
+routes. Hint 1 supplies the degree difference law. Hint 2 needs the
+characteristic-two square law. The witness chooses b in Ω, applies the
+identity in Ω[X] and uses the zero-square implication in Ω.
 The solution quotes the prime-exponent irreducibility test, then two
 specific results about purely inseparable extensions. The last question
 restates both fields to allow direct entry. All copying is relative to the
@@ -173,7 +178,7 @@ Mathlib `6ebcce37335b`, TauCeti `1ecb9b509a56`. The project and both
 TauCeti targets built through integration `3daf8321`. The generated
 catalogue import checked 13 distinct declarations in this module.
 The [nine proof imports](../../commission/coverage/F.p065-068.choices.json)
-identify the files at `24144aee`. The separate tests include the witness,
+refer to the checks at `24144aee`. The separate tests include the witness,
 practice and changed-target comparison. All eight printed axiom reports
 list only `propext`, `Classical.choice` and `Quot.sound`. No separate
 finite replay was used. Merging M022 at `511db51e` preserved these files.
@@ -196,3 +201,16 @@ that a reader can try the shortcut without already knowing its verdict.
 The four M043 tests and catalogue were checked again after aligning the
 last question with its answer. A fresh complete run on the review head
 is still needed.
+
+### Review repair
+
+Review of the opening route identified two unnecessary prerequisite
+chains and a missing definition at the square entry. The prerequisite
+repair at `3b407da8` updates the fingerprint for `fld.choices.forced.proof`.
+Its mathematical text and target, Lean module, import test and pins match
+the earlier checked versions. No Lean build was repeated for this edit.
+All nine fingerprints still resolve. The graph, anchors and atom validator
+passed. All 43 scoped Python tests and 26 browser tests passed. The four
+new browser cases use both entry choices with scripts on and off, looking
+up separability while the answers stay closed. Independent re-reading of
+the changes remains open.

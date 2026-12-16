@@ -67,8 +67,9 @@ registry. Batch keys follow [the baseline](../../commission/groups.csv).
 | Same 144–152, 290–311 · G.sylow.002, .003 | Reuse [counting](../atoms/sylow/grp.sylow.counting.yaml) part 2 and [proof A](../atoms/sylow/grp.sylow.counting.proof-orbit-stabiliser-on-sylows.yaml) line 301. The new statement retains the singleton too. Parts 1 and 3 need further inputs, including conjugacy. Neither is a gate here. |
 | Same 729–755 · G.sylow.028 | The [ordering exercise](../atoms/sylow/x.grp.sylow.conjugacy-and-counting.06.yaml) and [solution](../atoms/sylow/x.grp.sylow.conjugacy-and-counting.06.solution.yaml) use this argument. The new challenge asks for the actor, its enlargement and an actual example. Keep the old distractors separate. Revisit line 752 on review. The centre example uses the entire p-group, with no change of actor. |
 | `actions/08-fixed-point-congruence.md` 123–136, 176–203 · G.actions.024, .025, .032 | [Theorem](../atoms/actions/grp.actions.fixed-point-congruence.yaml), [orbit proof](../atoms/actions/grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p.yaml), [corollary](../atoms/actions/grp.actions.fixed-point-exists.yaml) and [remainder proof](../atoms/actions/grp.actions.fixed-point-exists.proof-read-the-congruence.yaml). The [split successor](../atoms/actions/grp.actions.p-group-fixed-point-count-congruence.yaml) omits orbit sizes. The central-step proof is a different route. |
-| `actions/01-actions.md` 103–115, 134–144, `02-orbit-stabiliser.md` 91–97, 101–107, 115–122, 289–297 and `03-transitive-and-regular.md` 151–157 · G.actions.001, .025, .027, .030 | Use the left action, simultaneous fixed points, natural S₃ action, orbit, index and finite count and the orbit partition. |
-| `actions/06-class-equation.md` 144–159 and `07-subgroups-and-subsets.md` 145–155 · G.actions.005 | Distinguish conjugation on elements from conjugation on whole subgroups. |
+| `actions/01-actions.md` 103–115, 134–144, `02-orbit-stabiliser.md` 91–97, 115–122, 289–297 and `03-transitive-and-regular.md` 151–157 · G.actions.001, .025, .027, .030 | Use the left action, simultaneous fixed points, natural S₃ action, orbit, index and finite count and the orbit partition. |
+| `actions/02-orbit-stabiliser.md` 101–107 · G.actions.037 | The [stabiliser definition](../atoms/actions/grp.actions.stabiliser.yaml) specifies H by the moves fixing seat 3. |
+| `actions/06-class-equation.md` 144–159 and `07-subgroups-and-subsets.md` 145–155 · G.actions.005 | Distinguish conjugation on elements from conjugation on whole subgroups. [Part 3](../atoms/actions/grp.actions.conjugation-on-subgroups.yaml) gives R ≤ N(R), separately from the Sylow normaliser lemma. |
 | `cosets/07-conjugation.md` 199–206, `08-normal-subgroups.md` 270–293 and `12-centre-and-centralisers.md` 162–172 · G.cosets.004, .035, .002 | Use the conjugate subgroup, the normaliser and the centre. |
 | `permutations/01-cycles.md` 100–113, 121–131 · G.permutations.036, .029, .007 | Symmetric group convention, factorial count and swap notation. |
 | `lessons/techniques/registry.yaml` 128, 162, 168, 174 · G.techniques.036, .016, .031, .028 | Restrict the action, count modulo p, make orbit sizes divide the group order and interpret fixed points. See the named occurrences in the counting solution and Sylow proof. |
@@ -108,6 +109,13 @@ catalogue, two focused Python tests and eight offline Chromium checks
 at 320 pixels passed with Playwright 1.65.2. The cluster has 14 drafts,
 two proofs with exact targets, 14 records with prerequisites and five
 reasoned links.
+
+The repair of `a0489678` against `fb96564a` records orbit and action
+definitions at direct entry, separates the two normaliser facts and
+traces the stabiliser to its return batch. The catalogue, graph,
+anchor check, seven focused Python tests and eight offline browser tests
+passed. The Lean inputs and pins were unchanged, so the module check
+above was not repeated for this repair.
 
 This is writer evidence. The finite examples are Lean proofs for these
 actions. There is no separate Sage search, least-order claim, independent

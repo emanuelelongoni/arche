@@ -11,6 +11,9 @@ source:
   last: 208
 references: []
 requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Read the left action laws for conjugation before choosing which group acts.
 - atom: grp.sylow.sylow-subgroup
   capability: read
   reason: Read Sylow as maximal among p-subgroups, by inclusion.
@@ -27,10 +30,13 @@ task:
   facts:
   - atom: grp.sylow.first-facts
     capability: apply
-    reason: Choose S by part (a) and restrict the conjugation action in part (b).
+    reason: Use (a) for existence, (b) for conjugation and (c) for the full-order test in S₃.
   - atom: grp.cosets.normaliser
     capability: read
     reason: Convert preservation of R as a set into a condition on each conjugating element.
+  - atom: grp.actions.conjugation-on-subgroups
+    capability: apply
+    reason: Part 3 gives R ≤ N(R) for every subgroup R, so S fixes itself under conjugation.
   - atom: grp.sylow.normaliser-p-elements
     capability: apply
     reason: Use part 1 only when S is already known to normalise R.

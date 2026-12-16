@@ -1,0 +1,41 @@
+id: x.grp.fixed.count
+kind: problem
+cluster: fixed-points
+status: draft
+body: A group P of order pⁿ, p prime and n ≥ 0, acts on a finite set X. Classify the form of its orbit
+  sizes, prove the fixed count is congruent to |X| modulo p, and bound it below by the remainder.
+  For remainder zero and a known fixed point prove the bound p.
+source:
+  path: library/study/fixed-points.html
+  first: 76
+  last: 116
+references: []
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: Read P·x as all destinations of x when classifying orbit sizes.
+- atom: grp.actions.action
+  capability: read
+  reason: Read the left action laws on the set being counted.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Use the order formulation for finite groups, allowing exponent zero.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Require a point to be fixed by every element of the acting group.
+task:
+  tools: Use orbits, prime factorisation and remainders.
+  hints:
+  - prompt: Take one representative from each orbit. Which represent just themselves?
+    requires:
+    - atom: grp.actions.orbit-equation
+      capability: apply
+      reason: Separate the singleton orbits in the partition.
+  - prompt: What divides the group order? What in turn divides each larger orbit size?
+    requires:
+    - atom: grp.actions.orbit-stabiliser-finite-count
+      capability: apply
+      reason: Factor the actor order as orbit size times stabiliser size.
+    - atom: grp.pgroups.p-group
+      capability: read
+      reason: Use the order formulation for finite groups, allowing exponent zero.

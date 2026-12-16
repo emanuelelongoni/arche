@@ -1,0 +1,66 @@
+id: grp.fixed.sylow.proof
+kind: proof
+cluster: fixed-points
+status: draft
+body: Keep the counted set Y and restrict the conjugating elements to a chosen S. A point R is fixed
+  precisely when S ≤ N(R). The normaliser lemma applied to R puts S inside R. Since R is a p-subgroup,
+  maximality of S forces R = S. Conversely S ≤ N(S). The p-group S acts on a finite set with just
+  this one fixed point, giving |Y| ≡ 1 modulo p.
+source:
+  path: library/study/fixed-points.html
+  first: 212
+  last: 227
+references:
+- grp.sylow.counting.proof-orbit-stabiliser-on-sylows
+- x.grp.sylow.conjugacy-and-counting.06.solution
+requires:
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Choose S by part (a) and restrict the conjugation action in part (b).
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Read the point gRg⁻¹ as the set of images grg⁻¹ for r in R.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Read Sylow as maximal among p-subgroups, by inclusion.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Convert preservation of R as a set into a condition on each conjugating element.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Apply part 3 to see S ≤ N(S).
+- atom: grp.sylow.normaliser-p-elements
+  capability: apply
+  reason: Apply part 1 to S inside N(R) to infer containment in R.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Count all points modulo p by the singleton orbits of the p-group.
+proves: grp.fixed.sylow
+steps:
+- id: restrict
+  output: S acts by conjugation on all of Y.
+  technique: tech.restrict-the-action-to-a-subgroup
+- id: normalise
+  output: S fixes R exactly when S ≤ N(R).
+  after:
+  - restrict
+  technique: tech.interpret-the-fixed-points
+- id: contain
+  output: The normaliser lemma gives S ≤ R, hence R = S by maximality of S.
+  after:
+  - normalise
+- id: check
+  output: S fixes S.
+  after:
+  - restrict
+- id: count
+  output: The fixed set is a singleton, so |Y| ≡ 1 modulo p.
+  after:
+  - contain
+  - check
+  technique: tech.count-fixed-points-mod-p
+lean:
+  declaration: Arche.FixedPoints.countSylows
+  path: lean/Arche/Lessons/Actions/FixedPoints.lean
+  scope: The action is conjugate. Steps normalizerTest, insideSylow and onlySelf identify the unique
+    fixed point before byOrbits supplies the congruence.

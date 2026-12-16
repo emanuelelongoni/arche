@@ -11,9 +11,12 @@ source:
 references:
 - F.p065-068.choices
 requires:
-- atom: fld.choices.rules
+- atom: fld.choices.generator
+  capability: read
+  reason: Use m(a) = 0 and read the coefficient transport in m^σ.
+- atom: fld.choices.embedding
   capability: apply
-  reason: Apply the compatibility of evaluation with the field map.
+  reason: Carry sums and products through the map and apply σ to the coefficients in K.
 proves: fld.choices.forced
 steps:
 - id: transport

@@ -10,9 +10,12 @@ source:
 references:
 - arche.choices.square.answer
 requires:
-- atom: fld.choices.fractions
+- atom: ring.divisors.ring
   capability: read
-  reason: Use the characteristic of Ω and its polynomial ring.
+  reason: Read the identity with commutative multiplication and 1 + 1 = 0.
+- atom: ring.witt.field
+  capability: read
+  reason: Read the zero-square implication in a field.
 annotations:
   quoted:
   - sub_pow_char and eq_zero_of_pow_eq_zero.

@@ -66,3 +66,31 @@ def test_a_square_prediction_can_be_made_before_the_verdict_or_any_transfer():
     assert "fld.choices.normal" not in needs("fld.choices.binomial")
     assert "fld.choices.shortcut.witness" in needs("x.fld.choices.square.solution")
     assert "fld.choices.cube-test" in needs("x.fld.choices.return.solution")
+
+
+def prerequisites(key):
+    pending, visited = [key], set()
+    while pending:
+        current = pending.pop()
+        if current in visited:
+            continue
+        visited.add(current)
+        path, = (REPO / "library/atoms").glob(f"*/{current}.yaml")
+        atom = yaml.safe_load(path.read_text())
+        pending.extend(edge["atom"] for edge in atom.get("requires", []))
+    return visited - {key}
+
+
+def test_the_necessary_image_test_uses_only_polynomial_and_embedding_laws():
+    required = prerequisites("fld.choices.forced.proof")
+    assert {"fld.choices.generator", "fld.choices.embedding", "ring.forced.map"} <= required
+    assert required.isdisjoint({"fld.choices.rules", "fld.choices.powers", "lin.coords.basis"})
+    assert {"fld.choices.rules", "lin.coords.basis"} <= prerequisites("fld.choices.remainder.proof")
+
+
+def test_characteristic_two_square_law_can_be_read_before_the_choice_of_field():
+    required = prerequisites("fld.choices.square-law")
+    assert {"ring.divisors.ring", "ring.witt.field"} <= required
+    assert required.isdisjoint({"fld.choices.fractions", "ring.forced.arithmetic", "fld.choices.splitting"})
+    witness = prerequisites("fld.choices.shortcut.witness")
+    assert {"fld.choices.fractions", "fld.choices.square-law"} <= witness

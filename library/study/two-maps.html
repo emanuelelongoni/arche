@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you spot a blank card? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<style>
+  main { overflow-wrap: anywhere }
+  nav a, p a { display: inline }
+  nav { line-height: 2 }
+  .formula { color: var(--green); text-align: center }
+</style>
+<script defer src="reader.js"></script>
+<header><strong>Archē</strong> Topology · Two maps</header>
+<main>
+<div class="meta">A test for continuity <span>Draft</span></div>
+<h1>Can you spot a blank card?</h1>
+<p class="lead">A reader flashes when you put in a stamped card. You can
+tell when it flashes. But if it stays dark, how long will you wait before
+you decide it never will?</p>
+<p>Use 0 for dark and 1 for a flash. Say which events you can detect
+by listing <strong>open sets</strong>. For the lamp we choose the
+Sierpiński space S = {0, 1}. Its opens are ∅, {1} and S. So we can
+ask for a flash. We make no promise about detecting silence.</p>
+<nav class="note" aria-label="Ways in">
+<a href="#cards">Try the cards</a> · <a href="#maps">Go straight to the maps</a> ·
+<a href="#entrances">Test an exit</a> · <a href="#wire">Change a wire</a>
+</nav>
+<fieldset>
+<legend>Choose a start</legend>
+<label><input name="start" type="radio" value="learn" checked> Start with subsets</label>
+<label><input name="start" type="radio" value="known"> I know inverse images</label>
+</fieldset>
+<p class="guided">Circle the lamp readings you want. Gather every card
+whose reading is circled. That pile is the <strong>inverse image</strong>
+of your chosen set. A reader can send several cards to the same reading.</p>
+<p>A topology on a set lists its open subsets. It includes the whole
+set and ∅, and is closed under arbitrary unions and finite intersections.
+A finer topology includes all the opens of a coarser one. A function
+f is <strong>continuous</strong> if the inverse image f⁻¹(U) of each open
+U in its target is open in its source.</p>
+<p class="note">Use sets and functions. Keep the tab open to retain your
+notes until reload. Edit or erase them here. No upload or automatic marking.</p>
+
+<section id="cards" aria-labelledby="card-question">
+<h2 id="card-question">Do the readers tell us enough?</h2>
+<p>There are two cards in C. Card 0 is blank and card 1 is stamped.
+Reader f sends each card to the same number in S. A spare reader g,
+still unplugged, always gives 0 in S.</p>
+<p>A colleague suggests giving C the <strong>finest</strong> topology
+that makes both readers continuous. A tempting offer if you like
+detecting things. But here’s the job we actually need it to do.</p>
+<p>For any space Z, a machine h sends each z in Z to a card.
+We want h to be continuous exactly when its two reports
+f ∘ h and g ∘ h are continuous. Read f ∘ h as “run h, then f”.</p>
+<p>What opens does your colleague get? Check both readers. Now try the
+machine that copies each lamp reading in S onto the card with that
+number. Does the proposed test work? Choose opens for C that make
+the test work for <em>every</em> machine and explain why.</p>
+<label for="prediction">My prediction and the copy test</label>
+<textarea id="prediction" rows="3" autocomplete="off"></textarea>
+<details><summary>Card hint 1 · Who gets a vote?</summary><div>
+<p>If we add opens to C, could that spoil either reader’s continuity?
+Could it spoil the machine’s?</p>
+</div></details>
+<details><summary>Card hint 2 · Keep the source fixed</summary><div>
+<p>The copy machine starts in S. Test its two reports there. Which
+single card would you like to be able to detect on its own?</p>
+</div></details>
+<details class="solution"><summary>Check the cards</summary><div>
+<h3>Give the proposal its best chance</h3>
+<p>Make every subset of C open. That’s the discrete topology, as fine
+as possible. Both readers pass. Whatever inverse image you ask for,
+it’s a subset of C.</p>
+<h3>Catch an extra demand</h3>
+<p>The copy machine’s first report is the identity on S, so it leaves
+every open alone. Its second is constant, so every inverse image is
+either empty or all of S. Both reports pass. But ask the machine itself
+for a blank card. The open singleton {0} in discrete C pulls back to
+{0} in S, which isn’t open. We asked for something neither report
+could guarantee.</p>
+<h3>Keep what the readers require</h3>
+<p>Give C exactly ∅, {1} and C, the same opens as S. The first
+reader needs {1} because that’s where it flashes. The spare needs
+nothing extra. Now for any machine the first report is just the
+machine with the very same opens at its target. The second report is
+always continuous. This gives both directions of the test.</p>
+<p>What if neither reader alone could stand in for the machine?</p>
+<a href="#prediction">Resume my prediction</a>
+</div></details>
+</section>
+
+<section id="maps" aria-labelledby="outgoing">
+<h2 id="outgoing">Two maps out, one test going in</h2>
+<p>Start afresh with a set X and two functions f : X → A and
+g : X → B into spaces A and B. These are our two readers. Neither
+need be injective or onto. We get to choose a topology on X.</p>
+<p class="formula">Z → X → A &nbsp; and &nbsp; Z → X → B</p>
+<p>For every space Z and function h : Z → X, the two routes start
+with h. The first finishes with f, the second with g. Can you make
+both readers continuous and prove that h is continuous exactly
+when both composites are?</p>
+<p>Build X’s topology from a <strong>subbasis</strong>, a family of
+subsets from which we generate all the opens. Start with that family
+and X, then close under pairwise intersections and arbitrary unions,
+including the empty union. Only include sets forced by these rules.
+Compare your opens with those of any topology admitting the readers.</p>
+<label for="construction">My construction and both implications</label>
+<textarea id="construction" rows="4" autocomplete="off"></textarea>
+<details><summary>Map hint 1 · What is compulsory?</summary><div>
+<p>Take one open in A. Which subset of X has to be open?
+Ask the same question about B.</p>
+</div></details>
+<details><summary>Map hint 2 · How far can you go?</summary><div>
+<p>Suppose both reports are continuous. Call a subset of X safe if
+its inverse image under h is open. Can any of the generating rules
+turn safe sets into an unsafe one?</p>
+</div></details>
+<details class="solution"><summary>Build the topology and test it</summary><div>
+<h3>Collect the demands</h3>
+<p>We can insist on everything the readers ask for without making
+a single extra choice. Put both kinds of inverse image in our
+subbasis.</p>
+<ul>
+<li>f⁻¹(U) for each open U in A,</li>
+<li>g⁻¹(V) for each open V in B.</li>
+</ul>
+<p>Generate the topology by the rules above. The whole set handles
+the intersection of no conditions. Repeating the pair rule handles
+any finite list. The union of no sets gives ∅. This is the
+<strong>initial topology</strong> of f and g.</p>
+<h3>Compare the lists</h3>
+<p>Both readers are continuous by construction. Any topology admitting
+both must include every set on our starting list, and its own axioms
+keep it closed under all our rules. So it includes every open we
+generated. We have the <strong>coarsest</strong> choice.</p>
+<h3>Read the two reports</h3>
+<p>Fix any Z and h. If h is continuous, so are f ∘ h and g ∘ h.
+For instance to pull an open U back through the first report we first
+pull it back by f, then by h. Each time we get an open.</p>
+<h3>Work backwards from the reports</h3>
+<p>Suppose instead that both reports are continuous. We know the
+answer on our starting list. For instance</p>
+<p class="formula">h⁻¹(f⁻¹(U)) = (f ∘ h)⁻¹(U).</p>
+<p>Both sides collect the z for which f(h(z)) lies in U. The right
+side is open by the first report. The second report does the same
+job for each g⁻¹(V).</p>
+<p>Why is that enough? A set is safe if h pulls it back to an open
+in Z. We have just checked the subbasis. Follow each rule that could
+have produced an open.</p>
+<ul>
+<li>X is safe because it pulls back to Z.</li>
+<li>An intersection pulls back to the intersection of the inverse
+images. Membership asks for both conditions at once. Two safe sets
+give another safe set.</li>
+<li>A union pulls back to the union of the inverse images. Membership
+asks for at least one of the conditions. Any family of safe sets
+works, even an empty one.</li>
+</ul>
+<p>No generating rule breaks safety. Every open is safe, which says
+exactly that h is continuous.</p>
+<a href="#construction">Resume my construction</a>
+</div></details>
+<a href="#entrances">Reverse the arrows</a>
+</section>
+
+<section id="entrances" aria-labelledby="incoming">
+<h2 id="incoming">What if we have two entrances?</h2>
+<p>Now the two functions bring people <em>into</em> a building.
+There’s an entrance i : A → X and an entrance j : B → X.
+A and B are spaces, X is a set. They might leave some rooms unreachable. Choose a topology on X making both continuous.</p>
+<p class="formula">A → X → Z &nbsp; and &nbsp; B → X → Z</p>
+<p>We’re testing the exit k : X → Z, the common last arrow, for every
+space Z. Can you make it continuous exactly when both complete journeys
+are continuous? Prove it and compare with every other choice that
+admits both entrances.</p>
+<label for="exit">My test for an exit</label>
+<textarea id="exit" rows="3" autocomplete="off"></textarea>
+<details><summary>Entrance hint 1 · Pick a room list</summary><div>
+<p>Choose a subset W of X. Where would you check whether calling
+W open causes trouble?</p>
+</div></details>
+<details><summary>Entrance hint 2 · Try all the survivors</summary><div>
+<p>Keep every W whose two inverse images are open. Check the
+topology axioms. Then try W = k⁻¹(D) for D open in Z.</p>
+</div></details>
+<details class="solution"><summary>Check the entrances</summary><div>
+<h3>Let each entrance veto an open</h3>
+<p>A proposed open W in X would force i⁻¹(W) to be open in A and
+j⁻¹(W) to be open in B. Keep every W passing both tests. These sets
+already form a topology. The whole of X pulls back to the two whole
+spaces. For each entrance an intersection of two sets pulls back to
+the intersection of their inverse images, and arbitrary unions pull
+back to unions, including ∅. Both tests therefore survive all the
+rules.</p>
+<h3>Compare the lists</h3>
+<p>Each entrance is continuous by the test. Every open in any
+topology admitting both must pass it. We have the <strong>finest</strong>
+such topology, called the <strong>final topology</strong> of i and j.</p>
+<h3>Inspect the exit</h3>
+<p>If k is continuous then k ∘ i and k ∘ j are continuous by successive
+inverse images. Conversely suppose the two journeys are continuous.
+For D open in Z take W = k⁻¹(D). Its inverse images are</p>
+<p class="formula">i⁻¹(W) = (k ∘ i)⁻¹(D)<br>j⁻¹(W) = (k ∘ j)⁻¹(D).</p>
+<p>These are open by the two journeys. That makes W open by the
+very rule we chose. Since D was arbitrary, k is continuous.</p>
+<p>To remember the difference, ask where you have a choice. Given maps
+out of X force certain sets to be open. Given maps into X can forbid
+certain sets from being open.</p>
+<a href="#exit">Resume my exit test</a>
+</div></details>
+</section>
+
+<section id="wire" aria-labelledby="rewire">
+<h2 id="rewire">One wire changes sides</h2>
+<p>Take two cards C = {0, 1} and the lamp space S, with opens
+∅, {1}, S. The first reader copies a number. The second now swaps
+0 and 1, so it flashes precisely for the blank card.</p>
+<p>Use these two rules first as readers C → S and then as entrances
+S → C. In each case list the opens on C that give the appropriate
+test for all machines or all exits. Explain why the two answers can
+differ even though both tables of numbers stayed the same. Finally,
+try the machine that copies each reading in S onto the card with that
+number. Which reports pass now?</p>
+<label for="lists">My two lists and what changed</label>
+<textarea id="lists" rows="3" autocomplete="off"></textarea>
+<details><summary>Wire hint 1 · Start with a flash</summary><div>
+<p>For each reader, gather the cards that make it flash.
+Where must those two piles appear?</p>
+</div></details>
+<details><summary>Wire hint 2 · Turn the table round</summary><div>
+<p>With the entrances, try asking for just the blank, then just
+the stamp. Can both entrances honour each request?</p>
+</div></details>
+<details class="solution"><summary>Compare the two lists</summary><div>
+<h3>Readers force opens</h3>
+<p>The flash pulls back to {1} for the first reader and {0} for
+the second. Add ∅ and C. Those four exhaust the subsets of C, so
+the initial topology is discrete. A machine into C passes exactly
+when both reports do, by the subbasis argument.</p>
+<h3>Entrances rule opens out</h3>
+<p>Start with the same four candidates. The copying entrance pulls
+{0} back to {0}, absent from S. The swapping entrance pulls {1}
+back to that same forbidden set. Only ∅ and C survive, since they
+pull back to ∅ and S along either entrance. The final topology is
+indiscrete. Now the two journeys test an exit from C.</p>
+<h3>Go back to the unplugged reader</h3>
+<p>Which lamp now gives you permission to demand a blank card?
+Where does the new test catch the old copy machine? Follow the
+second report. The first still copies S unchanged and passes. In the second, a flash
+pulls back to {0} in the machine’s source S. The second report itself now fails.</p>
+<p>Try <a href="topology.html" target="_blank" rel="noopener">two squares
+of maps</a> in another tab. Before reading the proposals, point to
+the common starting arrow in one test and the common last arrow in
+the other. Close that tab and check your first prediction again.</p>
+<a href="#prediction">Return to the original prediction</a>
+</div></details>
+</section>
+
+<details class="evidence"><summary>Sources and evidence · Includes answers</summary><div>
+<p>Bradley, Bryson and Terilla, <cite>Topology</cite>, §§1.4–5.
+The <a href="../sources/B.p030-033.arrows.json" target="_blank" rel="noopener">chapter 1 map</a>
+locates the two characterisations and the summary. The cards, proposed
+test and arbitrary pair of functions are Archē’s questions.</p>
+<p>Follow the drafts for
+<a href="../atoms/top-choice/top.choice.finest.witness.yaml" target="_blank" rel="noopener">the failed proposal</a>,
+<a href="../atoms/top-choice/top.choice.copy.proof.yaml" target="_blank" rel="noopener">the repaired test</a>,
+<a href="../atoms/top-choice/top.choice.least.proof.yaml" target="_blank" rel="noopener">the generated opens</a>,
+<a href="../atoms/top-choice/top.choice.map-in.proof.yaml" target="_blank" rel="noopener">the machine test</a>,
+<a href="../atoms/top-choice/top.choice.greatest.proof.yaml" target="_blank" rel="noopener">the retained opens</a>,
+<a href="../atoms/top-choice/top.choice.map-out.proof.yaml" target="_blank" rel="noopener">the exit test</a>
+and <a href="../atoms/top-choice/x.top.choice.wire.solution.yaml" target="_blank" rel="noopener">the wiring task</a>.</p>
+<p>Open the <a href="../evidence/two-maps.md" target="_blank" rel="noopener">proof guide</a>,
+<a href="../../lean/Arche/Lessons/TwoMaps.lean" target="_blank" rel="noopener">Lean certificate</a>
+or <a href="../../tests/two_maps.lean" target="_blank" rel="noopener">import checks</a>.
+The <a href="../clusters/top-choice.json" target="_blank" rel="noopener">draft catalogue</a>
+lists the results. Revisit the <a href="sierpinski.html#file" target="_blank" rel="noopener">lamp
+as a survey key</a> in another tab. Close it to resume.</p>
+</div></details>
+</main>
+</html>

@@ -1,0 +1,19 @@
+id: top.choice.swapped-readers
+kind: statement
+cluster: top-choice
+status: draft
+body: 'For the copying and swapping readers C → S the initial topology on the two cards is discrete.
+  A machine h : Z → C from any space Z is continuous into discrete C exactly when both reports
+  into S are continuous.'
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: swapped-readers
+references:
+- arche.choice.wire
+requires:
+- atom: top.choice.initial
+  capability: read
+  reason: Read the initial topology on the card set.
+- atom: top.sep.example
+  capability: read
+  reason: Take S as lamp target.

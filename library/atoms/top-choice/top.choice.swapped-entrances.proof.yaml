@@ -1,0 +1,39 @@
+id: top.choice.swapped-entrances.proof
+kind: proof
+cluster: top-choice
+status: draft
+body: Check the two singleton candidates separately. Copying pulls {0} back to {0}. Swapping pulls
+  {1} back to {0}. This is forbidden in S. Empty and full sets survive both tests. These four
+  possibilities exhaust the subsets, so the final test applies to the indiscrete topology.
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: swapped-entrances.proof
+references:
+- arche.choice.wire
+requires:
+- atom: top.choice.final
+  capability: apply
+  reason: At reject apply the entrance rule and at retain check empty and whole preimages.
+- atom: top.sep.example
+  capability: apply
+  reason: At reject rule out the blank singleton.
+- atom: top.choice.map-out
+  capability: apply
+  reason: At test substitute the computed topology.
+proves: top.choice.swapped-entrances
+steps:
+- id: reject
+  output: Each singleton fails an entrance test.
+- id: retain
+  output: Exactly the empty and whole sets remain.
+  after:
+  - reject
+- id: test
+  output: The exit criterion applies from indiscrete cards.
+  after:
+  - retain
+lean:
+  path: lean/Arche/Lessons/TwoMaps.lean
+  declaration: Arche.TwoMaps.newEntrances
+  scope: entranceSpace excludes both singletons using distinct entrances. newEntrances transports
+    mapOut.

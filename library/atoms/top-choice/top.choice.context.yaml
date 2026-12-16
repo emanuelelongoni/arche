@@ -1,0 +1,28 @@
+id: top.choice.context
+kind: explanation
+cluster: top-choice
+status: draft
+body: The chapter asks us to follow two different arrows. For a product the projections leave,
+  and the authors ask about a map arriving. For a coproduct the inclusions arrive, and the authors
+  ask about a map leaving. Read the summary alongside the four constructions. Our two-map problem
+  drops the requirement that the functions be projections or inclusions.
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: context
+references:
+- B.p030-033.arrows
+- B.p030-033.into
+- B.p034-037.inclusions
+- B.p034-037.out
+- B.p034-037.directions
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the direction of each composite.
+relations:
+- relation: illuminates
+  target: top.limits.pullback.test
+  reason: The common first arrow is visible again in the matching-pair test.
+- relation: illuminates
+  target: top.limits.pushout.test
+  reason: The common last arrow is visible again in the gluing test.

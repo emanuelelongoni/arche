@@ -1,0 +1,27 @@
+id: x.top.choice.wire.solution
+kind: solution
+cluster: top-choice
+status: draft
+body: Each singleton is forced by one reader. In the entrance direction each singleton is forbidden
+  by one entrance. Thus every subset works in the first list, and only ∅ and C in the second.
+  For the copy machine the first report passes but the new second report fails at the flash.
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: wire.solution
+references:
+- arche.choice.wire
+requires:
+- atom: top.choice.swapped-readers.proof
+  capability: apply
+  reason: Compute the initial opens and apply the machine test.
+- atom: top.choice.swapped-entrances.proof
+  capability: apply
+  reason: Compute the final opens and apply the exit test.
+- atom: top.choice.revisit.proof
+  capability: apply
+  reason: Explain both reports with the source fixed.
+solves: x.top.choice.wire
+lean:
+  path: lean/Arche/Lessons/TwoMaps.lean
+  declaration: Arche.TwoMaps.newReaders
+  scope: The reverse list uses newEntrances and the return uses caught.

@@ -1,0 +1,49 @@
+id: top.choice.map-in.proof
+kind: proof
+cluster: top-choice
+status: draft
+body: Call W safe when h⁻¹(W) is open. If h is continuous, pull an open back along the appropriate
+  reader and then along h to get continuity of both reports. Conversely, if both reports are continuous,
+  h⁻¹(f⁻¹(U)) = (f ∘ h)⁻¹(U) is open for U open in A. The other report gives safety for every
+  g⁻¹(V) with V open in B. The whole set is safe. A binary intersection pulls back to an intersection,
+  and an arbitrary union to a union, so all generated opens are safe.
+source:
+  path: library/sources/B.p030-033.arrows.json
+  part: map-in.proof
+references:
+- arche.choice.initial
+requires:
+- atom: top.choice.least
+  capability: apply
+  reason: At forward use continuity of the two readers.
+- atom: top.choice.initial
+  capability: apply
+  reason: At begin split on the two forms of a generator. At finish use the generating rules.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At close use the axioms in Z on the inverse images.
+proves: top.choice.map-in
+steps:
+- id: forward
+  output: Both reports pull each open back to an open.
+- id: begin
+  output: The two report hypotheses give safety on the subbasis.
+  after:
+  - forward
+- id: close
+  output: Safety survives the three generating rules.
+  after:
+  - begin
+- id: finish
+  output: Every open pulls back to an open, which proves continuity.
+  after:
+  - close
+lean:
+  path: lean/Arche/Lessons/TwoMaps.lean
+  declaration: Arche.TwoMaps.mapIn
+  scope: Successive inverse images in the forward direction. The reverse uses safety on each generator
+    and safeOpen for whole space, intersection and union.
+relations:
+- relation: illuminates
+  target: top.family.background
+  reason: The safety argument isolates the subbasis step used in the map-space lesson.

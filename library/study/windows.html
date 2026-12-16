@@ -42,7 +42,8 @@ With scripts off, browser search may reveal answers.</p>
 <section id="window" aria-labelledby="window-title">
 <h2 id="window-title">The window test</h2>
 <p>A subset is <strong>connected</strong> if you cannot split it into two
-disjoint nonempty pieces both open relative to it. In a window U,
+disjoint nonempty pieces both open relative to it. Opens relative to
+a subset are its intersections with ambient opens. In a window U,
 the component C of x ∈ U is the largest connected subset of U containing x.
 Use the usual component facts here. These sets exist and partition U,
 so every point of C has the very same component in U.</p>
@@ -140,7 +141,7 @@ Its only component is X itself, which is open.</p>
 <p>U is open in X. It contains ∞ and the entire row.
 For each n, the singleton {n} is open in X. So is U ∖ {n}, since
 it retains the tail starting at n + 1 and omits the hub.
-These are also open relative to U. A connected piece meeting both
+These are also open relative to U, by intersecting with U. A connected piece meeting both
 would split along them.</p>
 <p>Thus each numbered lamp has only itself in its component.
 The component of ∞ cannot contain any numbered lamp, so it too is
@@ -167,17 +168,20 @@ that removing the hub made visible.</p>
 <p>For another test that might miss something, try
 <a href="product-test.html" target="_blank" rel="noopener">one probe in category theory</a>.
 Close that tab and point to the window you would lose by testing X alone.
-Compare the questions about how many tests to run. No result about
-products is needed for the lamps.</p>
+Compare the questions about how many tests to run. The detour starts
+with functions and assumes group homomorphisms in its second part.
+No result about products is needed for the lamps.</p>
 </div></details>
 </section>
 <section id="paths" aria-labelledby="paths-title">
 <h2 id="paths-title">What changes for paths?</h2>
-<p>A path in U from x to y is a continuous map from the real interval
+<p>A map is continuous if inverse images of open sets are open.
+A path in U from x to y is a continuous map from the real interval
 [0,1] into U taking 0 to x and 1 to y. Path connected means having such
 a path for every pair. A space is locally path connected if every
 neighbourhood of each point contains a path connected neighbourhood of
-it. A neighbourhood need only contain an open set about that point.</p>
+it. Local connectedness asks for a connected neighbourhood in the same
+place. A neighbourhood need only contain an open set about that point.</p>
 <p>Use two component facts. Within U the largest connected subset
 through x is its component. The largest path connected subset through x
 is its path component, the points reachable from x within U.

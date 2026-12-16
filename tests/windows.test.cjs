@@ -93,18 +93,69 @@ for (const scripts of [true, false]) {
     await visit(/proof guide/i, /windows\.md$/, /M070\.q08/)
     const {readFile} = require('node:fs/promises')
     for (const [name, expected] of [
-      ['Source map', /B\.p043-046/], ['Window criterion', /proves: top\.windows\.criterion/],
+      ['source map', /B\.p043-046/], ['Window criterion', /proves: top\.windows\.criterion/],
       ['Hub witness', /refutes: top\.windows\.global/], ['Paths solution', /solves: x\.top\.windows\.paths/],
       ['Lean source', /theorem agree/], ['Import test', /import Arche/]
     ]) {
       const link = p.getByRole('link', {name, exact: true})
       assert.equal(await link.getAttribute('target'), '_blank')
       assert.equal(await link.getAttribute('rel'), 'noopener')
-      const url = new URL(await link.getAttribute('href'), p.url())
-      assert.match(await readFile(url, 'utf8'), expected)
+      const url = new URL(await link.getAttribute('href'), p.url()).href
+      const {promise, resolve} = Promise.withResolvers()
+      const tab = popup => resolve({popup})
+      const file = download => resolve({download})
+      p.once('popup', tab)
+      p.once('download', file)
+      const timer = setTimeout(() => resolve({}), 4000)
+      await link.press('Enter')
+      const {popup, download} = await promise
+      clearTimeout(timer)
+      p.off('popup', tab)
+      p.off('download', file)
+      assert.ok(popup || download, 'Could not open ' + name)
+      if (popup) {
+        await popup.waitForLoadState()
+        assert.equal(popup.url(), url)
+        assert.equal(await popup.evaluate(() => window.opener), null)
+        assert.match(await popup.locator('body').innerText(), expected)
+        await popup.close()
+      } else {
+        assert.equal(download.url(), url)
+        assert.match(await readFile(await download.path(), 'utf8'), expected)
+      }
+      assert.equal(await note.inputValue(), 'Does the converse hold?')
+      assert.match(await task.innerText(), /shrinking/i)
+      assert.doesNotMatch(await task.innerText(), /maximality/i)
+      assert.ok(await link.evaluate(a => a === document.activeElement))
     }
     await follow(p, /resume the paths/i)
     assert.equal(await note.evaluate(field => field === document.activeElement), true)
     await fits(p)
   })
 }
+
+for (const scripts of [true, false]) {
+  test('compare two lamp questions and return to the missing open, scripts ' + scripts, async t => {
+    const p = await open(t, '#switch', scripts)
+    const task = p.getByRole('region', {name: /switchboard/i})
+    const note = task.getByRole('textbox')
+    await note.fill('Keep the points other than the hub.')
+    await show(task, /full solution/i)
+    const [tab] = await Promise.all([p.waitForEvent('popup'), follow(task, /category theory/i)])
+    await tab.waitForLoadState()
+    assert.match(tab.url(), /product-test\.html$/)
+    assert.equal(await tab.evaluate(() => window.opener), null)
+    assert.match(await tab.locator('body').innerText(), /one code for each pair/i)
+    await tab.close()
+    assert.equal(await note.inputValue(), 'Keep the points other than the hub.')
+    assert.match(await task.innerText(), /window.*testing X alone/is)
+    await follow(task, /return to the window/i)
+    assert.match(p.url(), /#window$/)
+  })
+}
+
+test('the path question supplies both local definitions before revealing a hint', async t => {
+  const p = await open(t, '#paths')
+  const task = p.getByRole('region', {name: /paths/i})
+  assert.match(await task.innerText(), /local connectedness.*connected neighbourhood/i)
+})

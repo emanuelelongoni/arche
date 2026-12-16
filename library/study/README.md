@@ -35,6 +35,12 @@ to one square and match the resulting quotients. Try a
 work offline. Keep the tab open to retain your attempt.
 The [proof guide](../evidence/factors.md) contains answers.
 
+[How much can you see through a window?](windows.html) asks which
+pieces stay open. Try the [window test](windows.html#window),
+a [switchboard](windows.html#switch) or the [path question](windows.html#paths).
+All three work offline with or without scripts. Close the extra tab to
+resume your notes. The [proof guide](../evidence/windows.md) contains answers.
+
 [Can you leave the wall?](sine-curve.html) starts with two colours.
 Try [Exercise 2.1](sine-curve.html#colour), [two journeys](sine-curve.html#journey),
 [the pen on the wall](sine-curve.html#wall) or [a fold](sine-curve.html#fold).

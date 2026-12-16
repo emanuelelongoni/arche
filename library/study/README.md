@@ -16,7 +16,6 @@ The page works offline with or without scripts. Close the coordinates tab
 to resume your own notes. The [proof guide](../evidence/quarter-turn.md)
 contains answers.
 
-
 In [Can a mirror undo a step?](mirror.html), take a walk on the integers.
 Decide which edits to a string of moves leave the answer unchanged.
 Carry the same relation to a [four-hour clock](mirror.html#clock).

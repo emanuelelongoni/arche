@@ -64,3 +64,23 @@ def test_conjugation_definition_retains_its_earlier_owner():
     assert report["assignment"] == "M030"
     definition = report["occurrences"][report["unit"]]
     assert (definition["pdf"], definition["printed"], definition["y"]) == ([127, 127], [115, 115], 457.8)
+
+
+def test_public_imports_cover_each_proof_without_granting_review():
+    routes = {
+        "L.p175-178": {
+            "preserve": "extendTick", "families": "allComplex", "spectrum": "fieldSpectra",
+            "plane": "planeAgain", "characteristic": "clockDet", "least": "clockMin",
+        },
+        "L.p199-201": {
+            "answer": "nine", "repeated": "repeated", "identity": "identityMin",
+            "shear-min": "shearMin",
+        },
+    }
+    for passage, expected in routes.items():
+        block = read("work.py", "coverage", "--edition", "L", "--passage", passage)
+        for part, declaration in expected.items():
+            check = block["formal"]["checks"][f"lin.turn.{part}.proof"]
+            assert check["status"] == "scope-limited"
+            assert check["declaration"] == "Arche.QuarterTurn." + declaration
+        assert block["release"]["completed"] == 0

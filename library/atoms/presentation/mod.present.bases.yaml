@@ -1,0 +1,33 @@
+id: mod.present.bases
+kind: representation
+cluster: presentation
+status: draft
+body: Use columns for signed counts and positions. A basis of ℤ² gives unique integer coordinates.
+  The columns of the matrix give the images of the two unit inputs. Write S for conversion of new
+  inputs to old and T for conversion of old outputs to new. Both conversions have integer inverses.
+  Read TAS from the right.
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: bases
+references:
+- A.p340-343.change
+- A.p340-343.convert
+- A.p340-343.equivalent
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: Read an integer linear map between the planes.
+- atom: grp.factors.integers
+  capability: read
+  reason: Interpret signed sums as scalar combinations.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: Use unique expressions with integer coefficients.
+relations:
+- relation: illuminates
+  target: lin.coords.basis
+  reason: Use unique settings again, now restricting all coefficients to integers.
+- relation: illuminates
+  target: lin.maps.directions
+  reason: Recall the two expansions of a vector over a field. Here we also change output coordinates
+    and supply integer inverses.

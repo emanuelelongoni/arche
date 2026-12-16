@@ -1,0 +1,73 @@
+id: x.mod.present.gear.solution
+kind: solution
+cluster: presentation
+status: draft
+body: Both rational maps hit (r,s) with counts (r/2,s/10) and (r/2,s/20) respectively. Both ranks
+  are two. Integer counts give residue products C₂ × C₁₀ and C₂ × C₂₀ of unequal sizes 20 and 40.
+  They cannot be isomorphic. One old second click reaches (0,10). After doubling, 20v = 10 requires
+  half a click and has no integer solution. Over ℚ halving the second input undoes doubling.
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: gear.solution
+references:
+- arche.present.gear.answer
+requires:
+- atom: x.mod.present.gear
+  capability: read
+  reason: Test the requested point.
+- atom: mod.present.rational
+  capability: apply
+  reason: Check that the rational images fill a plane.
+- atom: lin.maps.coordinates
+  capability: apply
+  reason: Read the preimages with fractional second entries.
+- atom: mod.present.diagonal.proof
+  capability: apply
+  reason: Apply the residue labelling and count at n = 10 and 20.
+- atom: mod.present.cokernel
+  capability: apply
+  reason: Keep the integral image distinct from the rational one.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Read the two cyclic quotients.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Count both finite products.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: A bijection would force equal cardinality.
+- atom: mod.present.rank.witness
+  capability: apply
+  reason: Compare the two quotient sizes and rational ranks for this operation.
+- atom: grp.factors.integers
+  capability: apply
+  reason: Exclude half a click as an integer input.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient by the zero set of the surjective residue map.
+- atom: grp.factors.linear
+  capability: apply
+  reason: Use the integer linear form of the additive isomorphism on quotient classes.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use the kernel and image as integer submodules.
+- atom: mod.present.bases
+  capability: apply
+  reason: Read the doubled column as doubling the second input.
+solves: x.mod.present.gear
+steps:
+- id: compare
+  output: Both maps have rank two but the quotients have orders 20 and 40.
+- id: lost
+  output: The old second click now needs a half click.
+  after:
+  - compare
+- id: undo
+  output: Halving the second rational input inverts doubling on both sides.
+  after:
+  - lost
+lean:
+  path: lean/Arche/Lessons/Presentation.lean
+  declaration: Arche.Presentation.gear
+  scope: Rank witness together with the old count, integral failure, forced rational half click
+    and a two-sided inverse over ℚ.

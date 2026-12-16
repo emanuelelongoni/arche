@@ -129,4 +129,5 @@ import Arche.Lessons.Rings.Residues
 import Arche.Lessons.Sections
 import Arche.Lessons.Factors
 import Arche.Lessons.Balance
+import Arche.Lessons.Presentation
 import Arche.Lessons.Rings.Reduction

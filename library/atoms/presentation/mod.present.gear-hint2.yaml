@@ -1,0 +1,24 @@
+id: mod.present.gear-hint2
+kind: explanation
+cluster: presentation
+status: draft
+body: Use the size of each step on its axis as a modulus. Which remainder pairs occur, and which
+  displacements give two zeros? Compare the numbers of labels.
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: gear-hint2
+references:
+- arche.present.gear
+requires:
+- atom: x.mod.present.gear
+  capability: read
+  reason: Keep the two second steps separate.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Count choices of a remainder and test vanishing.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Read coordinatewise labels.
+- atom: mod.present.cokernel
+  capability: apply
+  reason: Compare zero labels with reachable points.

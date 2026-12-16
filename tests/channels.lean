@@ -75,3 +75,29 @@ end
 #print axioms Arche.Channels.onEigen
 #print axioms Arche.Channels.separate
 #print axioms Arche.Channels.fill
+
+example :
+    (Finset.univ.filter (fun i => (![4, 2, 1] : Fin 3 → ℕ) i < 1)).card = 0 ∧
+    (Finset.univ.filter (fun i => (![4, 2, 1] : Fin 3 → ℕ) i = 1)).card = 1 ∧
+    (nullity recorder 1 - nullity recorder 0) - (nullity recorder 2 - nullity recorder 1) = 1 ∧
+    (Finset.univ.filter (fun i => (![4, 2, 1] : Fin 3 → ℕ) i < 1)).card ≠
+      (nullity recorder 1 - nullity recorder 0) - (nullity recorder 2 - nullity recorder 1) :=
+  firstDrop
+
+#print axioms Arche.Channels.firstDrop
+
+section
+variable {K V ι : Type*} [Field K] [AddCommGroup V] [Module K V] [Fintype ι]
+  {N : End K V} {s : ι → ℕ} (e : V ≃ₗ[K] ((i : ι) → Fin (s i) → K))
+  (h : ∀ x i (j : Fin (s i)), e (N x) i j =
+      if hj : j.val + 1 < s i then e x i ⟨j.val + 1, hj⟩ else 0)
+
+example (k : ℕ) : LinearMap.ker ((-N) ^ k) = LinearMap.ker (N ^ k) := signKernel N k
+
+example (k : ℕ) : (Finset.univ.filter (fun i => s i = k + 1)).card +
+    nullity (-N) k + nullity (-N) (k + 2) = 2 * nullity (-N) (k + 1) :=
+  twiceMiddle e h k
+
+#print axioms Arche.Channels.signKernel
+#print axioms Arche.Channels.twiceMiddle
+end

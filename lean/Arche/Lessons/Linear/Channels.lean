@@ -24,6 +24,14 @@ abbrev Rows (K : Type*) (s : ι → ℕ) := (i : ι) → Fin (s i) → K
 
 def nullity (N : End K V) (k : ℕ) := finrank K (LinearMap.ker (N ^ k))
 
+theorem signKernel (N : End K V) (k : ℕ) :
+    LinearMap.ker ((-N) ^ k) = LinearMap.ker (N ^ k) := by
+  rcases Nat.even_or_odd k with he | ho
+  · rw [he.neg_pow]
+  · rw [ho.neg_pow]
+    ext x
+    simp
+
 section
 variable {N : End K V} {s : ι → ℕ} (e : V ≃ₗ[K] Rows K s)
   (h : ∀ x i (j : Fin (s i)), e (N x) i j =
@@ -110,6 +118,22 @@ theorem drops (k : ℕ) : (Finset.univ.filter (fun i => s i = k + 1)).card =
   rw [splitCount, Nat.add_sub_cancel]
   simp
 
+theorem twiceMiddle (k : ℕ) : (Finset.univ.filter (fun i => s i = k + 1)).card +
+    nullity (-N) k + nullity (-N) (k + 2) = 2 * nullity (-N) (k + 1) := by
+  have signed (j : ℕ) : nullity (-N) j = nullity N j := by
+    rw [nullity, nullity, signKernel]
+  rw [signed, signed, signed, drops e h]
+  have increasing (n : ℕ) : nullity N n ≤ nullity N (n+1) := by
+    rw [count e h, count e h]
+    exact Finset.sum_le_sum fun i _ => by omega
+  have decreasing : nullity N (k+2) - nullity N (k+1) ≤ nullity N (k+1) - nullity N k := by
+    rw [rises e h k, rises e h (k+1)]
+    exact Finset.sum_le_sum fun i _ => by split_ifs <;> omega
+  have h1 := increasing k
+  have h2 : nullity N (k+1) ≤ nullity N (k+2) := increasing (k+1)
+  generalize nullity N k = a, nullity N (k+1) = b, nullity N (k+2) = c at h1 h2 decreasing ⊢
+  omega
+
 theorem recover (h0 : N ^ 4 = 0)
     (h1 : nullity N 1 = 3) (h2 : nullity N 2 = 5)
     (h3 : nullity N 3 = 6) (h4 : nullity N 4 = 7) (k : ℕ) :
@@ -152,6 +176,16 @@ theorem runningTotals :
     recorder ^ 4 = 0 ∧ nullity recorder 1 = 3 ∧ nullity recorder 2 = 5 ∧
     nullity recorder 3 = 6 ∧ nullity recorder 4 = 7 := by
   refine ⟨stop _ _ _ (by decide), ?_⟩
+  simp only [recorder, totals]
+  decide
+
+/-- Roman I, print 367, item 1 vs the later subtraction at k = 1. -/
+theorem firstDrop :
+    (Finset.univ.filter (fun i => (![4, 2, 1] : Fin 3 → ℕ) i < 1)).card = 0 ∧
+    (Finset.univ.filter (fun i => (![4, 2, 1] : Fin 3 → ℕ) i = 1)).card = 1 ∧
+    (nullity recorder 1 - nullity recorder 0) - (nullity recorder 2 - nullity recorder 1) = 1 ∧
+    (Finset.univ.filter (fun i => (![4, 2, 1] : Fin 3 → ℕ) i < 1)).card ≠
+      (nullity recorder 1 - nullity recorder 0) - (nullity recorder 2 - nullity recorder 1) := by
   simp only [recorder, totals]
   decide
 

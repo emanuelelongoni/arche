@@ -37,9 +37,8 @@ will never ring together?</p>
 if <em>all</em> of a finite selection ring.</p>
 <p>The possible readings form a set X. A topology specifies which subsets
 of X are open. They include ∅ and X, the silent and the permanent alarm.
-Arbitrary unions and finite intersections of opens are open. A closed
-set is the complement of an open set. An open neighbourhood of x is
-an open set containing x.</p>
+Arbitrary unions and finite intersections of opens are open. An open
+neighbourhood of x is an open set containing x.</p>
 </div>
 <p class="note">Write down a proposal before asking for help. Edit or
 clear your notes freely. They stay in this tab until reload. No upload
@@ -87,7 +86,8 @@ opens miss only finitely many readings each. Outside the finite union
 of the two missed sets lies a reading that makes both alarms ring.
 Even a completely different choice of opens can’t help.</p>
 <h3>Why your finite experiments might have fooled you</h3>
-<p>In any T₁ space the singletons are closed. For each y the complement
+<p>A set is <strong>closed</strong> exactly when its complement is open.
+In any T₁ space the singletons are closed. For each y the complement
 of {y} is open since each x in it has an open neighbourhood missing y.
 Here we use the open set test, that having such a neighbourhood inside
 a set at each of its points makes the set open.</p>
@@ -102,8 +102,9 @@ Now use two different singleton opens. They’re disjoint, as desired.</p>
 <section id="shrink" aria-labelledby="region">
 <h2 id="region">Can we protect a closed region?</h2>
 <p>A reading x lies outside a closed danger zone F in a topological
-space X. One alarm is easy. Set it to ring throughout X ∖ F, the
-complement of F. But we want another alarm to ring on <em>all</em>
+space X. Closed means that its complement X ∖ F is open. That gives
+us one alarm straight away. Set it to ring throughout X ∖ F.
+But we want another alarm to ring on <em>all</em>
 of F, and we want no overlap. F might have no room to spare on its
 own side of the boundary. How much room can we give it on ours?</p>
 <p>The <strong>closure</strong> cl(V) is the smallest closed set
@@ -177,7 +178,8 @@ compactness of X is given.</p>
 disjoint open neighbourhoods. You may choose one pair for each
 reading in K. Recall that any union and any finite intersection
 of open sets is open. A set is open if each point has an open
-neighbourhood in the set.</p>
+neighbourhood in the set. A set is closed exactly when its complement
+is open.</p>
 <label for="compact-note">Your two alarms for a compact set</label>
 <textarea id="compact-note" rows="4" autocomplete="off"></textarea>
 <details><summary>Cover hint 1 · What is repeated?</summary><div>
@@ -225,9 +227,9 @@ replace the fixed point itself.</p>
 Hausdorff space X. Find disjoint opens covering the two teams.
 Then suppose X itself is compact Hausdorff. What can you conclude
 about normality and the shrinking rule for closed sets?</p>
-<p class="note">You may use that closed subsets of a compact space
-are compact. <a href="#compact">Try the one-point task</a> or use the
-first hint. For the last step use the <a href="#shrink">closed region rule</a>.</p>
+<p class="note">A subset is closed exactly when its complement is open.
+You may use that closed subsets of a compact space are compact.
+<a href="#compact">Try the one-point task</a> or use the first hint. For the last step use the <a href="#shrink">closed region rule</a>.</p>
 <label for="zone-note">Your proposal for two teams</label>
 <textarea id="zone-note" rows="4" autocomplete="off"></textarea>
 <details><summary>Zone hint 1 · Freeze one team</summary><div>
@@ -267,9 +269,13 @@ Each point has some compact neighbourhood C, meaning that C contains
 an open set N about the point. No fit inside O is promised. Find an
 open V about x whose closure is compact and contained in O. Explain
 how this gives regularity.</p>
-<p class="note">Use the one-point task. You may also use that
-intersecting a compact set with a closed set preserves compactness.
-For the application see <a href="family.html#rectangle" target="_blank" rel="noopener">the safe rectangle</a>
+<p class="note">A set is closed exactly when its complement is open.
+The closure cl(V) is the smallest closed set containing V.
+Use the <a href="#compact">one-point task</a> and the
+<a href="#shrink">regularity criterion</a>. You may also use that
+intersecting a compact set with a closed set preserves compactness.</p>
+<p class="note">For an optional application see
+<a href="family.html#rectangle" target="_blank" rel="noopener">the safe rectangle</a>
 in a new tab. There the permitted positions are the ones where the
 current sensor’s output lies in a given open set. Close the other tab
 to resume your notes.</p>
@@ -295,11 +301,13 @@ It also stays in the closed set X ∖ W since V misses W. Every point
 of C outside O is in W. Hence cl(V) ⊆ O.</p>
 <p>As a closed subset of C, cl(V) is compact. This works at every
 point inside every open, so the <a href="#shrink">shrinking rule</a>
-gives regularity. For the rectangle, keep the
-compactness too. In the compact-open topology a basic ingredient is a
-test asking a continuous function to send a compact set into a given
-open. Take that compact set to be cl(V).</p>
+gives regularity.</p>
 <a href="#sensor-note">Resume the sensor attempt</a>
+</div></details>
+<details><summary>Optional application · Why keep compactness?</summary><div>
+<p>In the compact-open topology a basic ingredient is a test asking
+a continuous function to send a compact set into a given open.
+For the rectangle, take that compact set to be cl(V).</p>
 </div></details>
 </section>
 <nav class="note" aria-label="Return to my work">

@@ -132,3 +132,28 @@ test('follow the exact separation argument from a fresh study page', async t => 
   assert.equal(await note.inputValue(), 'Keep the labels.')
   assert.equal(await find(page, 'same index'), false)
 })
+
+test('finish regularity without opening the optional function-space application', async t => {
+  const page = await open(t, '#sensor')
+  const sensor = page.getByRole('region', {name: /sensor/i})
+  await reveal(page, /^Shrink for the sensor/)
+  assert.match(await sensor.innerText(), /shrinking rule.*regularity/is)
+  assert.doesNotMatch(await sensor.innerText(), /compact-open topology/)
+  await reveal(page, /^Optional application/)
+  assert.match(await sensor.innerText(), /compact-open topology.*cl\(V\)/is)
+  await fits(page)
+})
+
+for (const scripts of [true, false]) {
+  test('closed complements are available at each direct entry, scripts ' + scripts, async t => {
+    const page = await open(t, '#shrink', scripts)
+    await page.getByRole('radio', { name: /know open sets/i }).check()
+    for (const name of [/closed region/i, /only promise/i, /moving readings/i, /sensor/i]) {
+      const section = page.getByRole('region', {name})
+      assert.match(await section.innerText(), /closed.*complement.*open/is)
+    }
+    await reveal(page, /^Compare the alarms/)
+    assert.match(await page.getByRole('region', {name: /chooses/i}).innerText(), /closed.*complement.*open/is)
+    await fits(page)
+  })
+}

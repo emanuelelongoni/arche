@@ -3,8 +3,7 @@ kind: solution
 cluster: top-separation
 status: draft
 body: Cut away C ∖ O by disjoint opens and trap the closure in C as well. This gives the
-  prescribed compact closure and hence regularity. Keep compactness for the compact-open
-  test at the rectangle.
+  prescribed compact closure and hence regularity.
 source:
   path: library/sources/B.p047-050.separation.json
   part: sensor.solution
@@ -17,10 +16,11 @@ requires:
 - atom: top.sep.sensor-regular.proof
   capability: apply
   reason: At return apply the point criterion.
-- atom: top.family.open
-  capability: apply
-  reason: At the optional rectangle return take the compact closure as the input set of a
-    subbasic test.
+relations:
+- relation: illuminates
+  target: top.family.open
+  reason: The optional rectangle application takes the compact closure as the input set
+    of a subbasic compact-open test.
 solves: x.top.sep.sensor
 lean:
   path: lean/Arche/Lessons/Separation.lean

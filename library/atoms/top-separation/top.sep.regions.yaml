@@ -16,7 +16,10 @@ references:
 requires:
 - atom: top.limits.continuity
   capability: read
-  reason: Read closed complements and open neighbourhoods.
+  reason: Read neighbourhoods in terms of open subsets.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Interpret the closed regions in the two separation tests.
 - atom: top.family.compact
   capability: read
   reason: Use the least closed superset convention for closure.

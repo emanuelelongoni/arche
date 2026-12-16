@@ -5,6 +5,8 @@ import shutil
 import subprocess
 import sys
 
+import yaml
+
 from conftest import REPO, run_tool
 
 
@@ -96,3 +98,29 @@ def test_an_external_statement_must_still_match_uniquely_in_the_live_catalogue(t
     duplicate.unlink()
     target.unlink()
     assert state() == "stale"
+
+
+def published_atom(key):
+    path, = (REPO / "library/atoms").glob(f"*/{key}.yaml")
+    return yaml.safe_load(path.read_text())
+
+
+def test_sensor_application_is_an_illumination_and_never_gates_the_solution():
+    answer = published_atom(read("x.top.sep.sensor.solution")["successors"]["sensor.solution"])
+    assert "top.family.open" not in {edge["atom"] for edge in answer["requires"]}
+    assert ("illuminates", "top.family.open") in {
+        (edge["relation"], edge["target"]) for edge in answer["relations"]
+    }
+
+
+def test_closed_complements_reach_the_proof_steps_alongside_the_open_axioms():
+    part = read("top.sep.regions")["successors"]
+    convention = part["closed-set"]
+    assert published_atom(convention)["kind"] == "definition"
+    for consumer in ("regions", "singletons", "point.proof", "normal.proof",
+                     "closed.proof", "singletons.proof", "finite.proof", "sensor.proof"):
+        required = {edge["atom"]: edge["capability"]
+                    for edge in published_atom(part[consumer])["requires"]}
+        assert required[convention] == ("apply" if consumer.endswith(".proof") else "read")
+        if consumer in ("finite.proof", "sensor.proof"):
+            assert required["top.limits.continuity"] == "apply"

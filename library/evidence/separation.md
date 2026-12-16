@@ -76,7 +76,9 @@ The older course graph contains no active topology course here. No
 frozen node, assignment, target status or ledger was changed.
 
 * **M063** supplies [the topology axioms](../atoms/top-limits/top.limits.continuity.yaml).
-  Its indiscrete pair serves a different purpose. Here exactly one
+  M067 supplies the [closed-set convention](../atoms/top-separation/top.sep.closed-set.yaml)
+  at the point of use. The indiscrete
+  pair in M063 serves a different purpose. Here exactly one
   singleton is open in the two-reading example.
 * **M066** asks for a [base](../atoms/top-base/top.base.lists.yaml)
   supplying a smaller open at a point. Here the closure must fit as
@@ -87,7 +89,10 @@ frozen node, assignment, target status or ledger was changed.
   rectangle still invokes that result as a quotation. Its formal use of
   a compact closure for a single subbasic test remains
   [Arche.MapFamily.rectangle](../../lean/Arche/Lessons/Family.lean).
-  Its declaration and the later evaluation argument are unchanged.
+  The [sensor solution](../atoms/top-separation/x.top.sep.sensor.solution.yaml)
+  ends at regularity. Only the optional application discusses the
+  compact-open test. The rectangle declaration and the later evaluation
+  argument are unchanged.
 
 ## Inspect the arguments
 
@@ -142,6 +147,17 @@ track all indirect mathematical dependencies, other prose or source
 judgements. Recheck those when reviewing the revision. The additional
 witnesses and solutions are covered in the dedicated test and the table,
 outside the report’s proof import count.
+
+### Prerequisite correction
+
+At `26e17bbc` the optional compact-open detour appeared as a requirement
+of the solution. Several uses of closed complements pointed only to the
+open-set axioms. The corrected records separate the detour and attach
+the complement convention directly. The reader now supplies it at direct
+entries, including after skipping the wiring. The import digests changed
+for the affected records. Their Lean sources, pinned environment and
+import checks are byte-identical to the run recorded at `c47695b0`.
+No new Lean run or independent verdict is implied by the metadata change.
 
 ## Relay for #230
 

@@ -1,0 +1,37 @@
+id: x.cat.yoneda.palette
+kind: problem
+cluster: cat-yoneda
+status: draft
+body: Pick the colour of R if both tiles together cover the palette, otherwise the colour of B.
+  Can we always choose before or after changing the palette and get the same answer? Begin with
+  red on R and blue on B and these two paints alone. Draw the square for a change of your choice
+  and give both outputs.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: palette
+references:
+- arche.yoneda.palette
+requires:
+- atom: cat.yoneda.tiles
+  capability: read
+  reason: Read the condition on choices.
+- atom: cat.yoneda.proposal
+  capability: read
+  reason: Apply the coverage test.
+- atom: cat.square.paths
+  capability: read
+  reason: Draw and follow two paths.
+task:
+  hints:
+  - ask: Change the available colours but leave the tiles untouched.
+    requires:
+    - cat.yoneda.tiles
+    reasons:
+      cat.yoneda.tiles: Distinguish palette from painting.
+  - ask: Include the two colours into red, blue, green. What is unseen on each list?
+    requires:
+    - cat.quotients.maps
+    - cat.yoneda.proposal
+    reasons:
+      cat.quotients.maps: Include the original two colours unchanged.
+      cat.yoneda.proposal: Check coverage separately.

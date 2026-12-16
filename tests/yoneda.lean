@@ -54,3 +54,11 @@ example :
       α.app (Option Bool) addGreen = some false) := gallery
 
 #print axioms gallery
+
+example : 𝟭 (Type u) ≅ coyoneda.obj (op (PUnit : Type u)) := point
+#print axioms point
+
+example (c : ∀ X : Type, (Bool ⟶ X) → X) :
+    (∀ (X Y : Type) (g : Bool ⟶ X) (j : X ⟶ Y), c Y (g ≫ j) = j (c X g)) ↔
+      ∃ b : Bool, ∀ (X : Type) (g : Bool ⟶ X), c X g = g b := classify c
+#print axioms classify

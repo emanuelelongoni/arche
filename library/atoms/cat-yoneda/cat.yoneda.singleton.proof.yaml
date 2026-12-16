@@ -1,0 +1,56 @@
+id: cat.yoneda.singleton.proof
+kind: proof
+cluster: cat-yoneda
+status: draft
+body: Start with the only input a. Build the natural decoder g ↦ I(g)(a) = g(a) by covariant Yoneda.
+  Encode x as the constant at x. For j ∶ X → Y, composing that constant with j or encoding j(x)
+  both give the constant at j(x). Decoding after encoding gives x. In the other order the constant
+  at g(a) agrees with g at each b in S since b = a. Thus we have the natural isomorphism I ⇒ H_S.
+source:
+  path: library/sources/S.p373-376.q01.json
+  part: singleton.proof
+references:
+- arche.yoneda.point.answer
+requires:
+- atom: cat.yoneda.identity
+  capability: apply
+  reason: Use I(g) = g.
+- atom: cat.yoneda.core
+  capability: apply
+  reason: Build the natural decoder from a.
+- atom: cat.forget.post
+  capability: apply
+  reason: Postcompose the encoder by j.
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Check the other square.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compare functions pointwise and undo both maps.
+- atom: cat.yoneda.representation
+  capability: apply
+  reason: Take the encoder as forward map.
+- atom: cat.quotients.sets
+  capability: apply
+  reason: Each b in the singleton equals a.
+proves: cat.yoneda.singleton
+steps:
+- id: decode
+  output: Build from a.
+- id: encode
+  output: Compare the two constants at j(x).
+- id: point
+  output: Evaluate a constant at a.
+  after:
+  - decode
+  - encode
+- id: function
+  output: Compare at b = a.
+  after:
+  - decode
+  - encode
+lean:
+  declaration: Arche.Yoneda.represent
+  path: lean/Arche/Lessons/Category/Yoneda.lean
+  scope: constant checks the forward square. Use the inverse of core for the decoder and prove both
+    equations for any specified a and ∀ b, b = a.

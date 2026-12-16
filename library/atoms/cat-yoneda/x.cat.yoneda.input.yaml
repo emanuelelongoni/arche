@@ -1,0 +1,45 @@
+id: x.cat.yoneda.input
+kind: problem
+cluster: cat-yoneda
+status: draft
+body: Let A be fixed in a locally small C. A natural family α ∶ H_A ⇒ F prints a value of F(X) on
+  each g ∶ A → X, with F covariant to Set. Which single query suffices to predict every output?
+  Identify all possible replies, build the natural family back and check both inverse equations.
+  Finally specialise to F = H_B and give the direction of the arrow found.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: input
+references:
+- arche.yoneda.input
+requires:
+- atom: cat.yoneda.hom
+  capability: read
+  reason: Type the input and the final example.
+- atom: cat.forget.functor
+  capability: read
+  reason: Read the direction of travel of outputs.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: Use the promise governing the machines.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read two inverse equations.
+task:
+  hints:
+  - ask: Which input could travel to every other input? Fill the top right first.
+    requires:
+    - cat.yoneda.hom
+    - cat.bidual.transformation
+    reasons:
+      cat.yoneda.hom: Track postcomposition from a fixed source.
+      cat.bidual.transformation: Locate the two upper corners.
+  - ask: Put id_A at the top left. What change of object will carry this input to g? Follow the
+      first printed answer along the bottom.
+    requires:
+    - cat.yoneda.hom
+    - cat.products.arrows
+    - cat.bidual.transformation
+    reasons:
+      cat.yoneda.hom: Choose the top edge.
+      cat.products.arrows: Insert an identity before g.
+      cat.bidual.transformation: Read the bottom edge.

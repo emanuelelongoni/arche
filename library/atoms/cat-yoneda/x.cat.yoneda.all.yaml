@@ -1,0 +1,45 @@
+id: x.cat.yoneda.all
+kind: problem
+cluster: cat-yoneda
+status: draft
+body: Find all sets S representing I on Set. Supply natural inverse functions p_X ∶ X → Set(S, X)
+  and q_X ∶ Set(S, X) → X at each X and check the two round trips. Use the covariant Yoneda bijection
+  on q. Exclude every other S.
+source:
+  path: library/sources/S.p373-376.q01.json
+  part: all
+references:
+- arche.yoneda.all
+requires:
+- atom: cat.yoneda.identity
+  capability: read
+  reason: Interpret the target of q.
+- atom: cat.yoneda.representation
+  capability: read
+  reason: Require one representation for all X.
+- atom: cat.forget.post
+  capability: read
+  reason: Write the two squares with postcomposition.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the two round trips.
+- atom: cat.yoneda.core
+  capability: read
+  reason: Use the specified correspondence on q.
+task:
+  hints:
+  - ask: Which function takes an arrow as its input? Look at the identity of S.
+    requires:
+    - cat.yoneda.representation
+    - cat.products.arrows
+    reasons:
+      cat.yoneda.representation: Read the decoder in the reverse direction.
+      cat.products.arrows: Use the identity function on S.
+  - ask: If the decoder reads g at one fixed a, compare the identity on S and the constant at a.
+      Can the encoder recover both?
+    requires:
+    - cat.yoneda.core
+    - cat.products.arrows
+    reasons:
+      cat.yoneda.core: Reconstruct evaluation at a.
+      cat.products.arrows: Compare functions after applying the inverse.

@@ -168,4 +168,24 @@ theorem gallery :
   · intro α h
     exact (evaluate Bool α (Option Bool) addGreen).trans (congrArg some h)
 
+/-- The existence question has a concrete answer at every level. -/
+def point : 𝟭 (Type u) ≅ H (PUnit : Type u) :=
+  represent PUnit PUnit.unit (fun b => by cases b; rfl)
+
+/-- Relate the rule as stated on paintings to a bundled natural family. -/
+theorem classify (c : ∀ X : Type, (Bool ⟶ X) → X) :
+    (∀ (X Y : Type) (g : Bool ⟶ X) (j : X ⟶ Y), c Y (g ≫ j) = j (c X g)) ↔
+      ∃ b : Bool, ∀ (X : Type) (g : Bool ⟶ X), c X g = g b := by
+  constructor
+  · intro test
+    let α : H Bool ⟶ 𝟭 (Type) :=
+      { app X := ↾(c X)
+        naturality X Y j := by
+          ext g
+          exact test X Y g j }
+    exact ⟨core Bool (𝟭 (Type)) α, evaluate Bool α⟩
+  · rintro ⟨b, hb⟩ X Y g j
+    rw [hb, hb]
+    exact (poster b).naturality_apply j g
+
 end Arche.Yoneda

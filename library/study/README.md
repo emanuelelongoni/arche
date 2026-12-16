@@ -2,6 +2,12 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+[What if nobody used the green?](yoneda.html) asks who chooses the poster colour.
+Start with [one question](yoneda.html#one), [Smith’s identity functor](yoneda.html#point)
+or [a change of palette](yoneda.html#return). The five tasks work offline
+without scripts. Keep the tab open for your notes. The
+[proof guide](../evidence/yoneda.md) contains answers.
+
 [How many swaps did we print?](swap-classes.html) starts with six slips.
 Choose [two counts](swap-classes.html#count), [pin one name](swap-classes.html#pin)
 or check [Aluffi IV, Example 1.10](swap-classes.html#equation).

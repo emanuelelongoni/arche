@@ -1,0 +1,18 @@
+id: cat.yoneda.representation
+kind: definition
+cluster: cat-yoneda
+status: draft
+body: A representation of a covariant F ∶ C → Set on a locally small category is a pair consisting
+  of S in C and a natural isomorphism F ⇒ H_S. Call S the representing object.
+source:
+  path: library/sources/S.p373-376.q01.json
+  part: representation
+references:
+- S.p373-376.definition
+requires:
+- atom: cat.yoneda.hom
+  capability: read
+  reason: Specify the fixed source S.
+- atom: cat.bidual.iso
+  capability: read
+  reason: Require natural components with inverses.

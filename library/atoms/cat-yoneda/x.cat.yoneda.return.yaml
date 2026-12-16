@@ -1,0 +1,42 @@
+id: x.cat.yoneda.return
+kind: problem
+cluster: cat-yoneda
+status: draft
+body: Find all possible choices c_X passing the change test even if unseen colours are allowed.
+  Prove validity and exhaustiveness and give one test distinguishing the rules. On the palette A
+  identify R with red and B with blue. Given red on id_A, predict the choice after adding green
+  without changing either tile.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: return
+references:
+- arche.yoneda.return
+requires:
+- atom: cat.yoneda.tiles
+  capability: read
+  reason: Read all maps and the universal test.
+- atom: cat.products.arrows
+  capability: read
+  reason: Use the identity painting.
+- atom: cat.quotients.maps
+  capability: read
+  reason: Read inclusion of the old palette.
+task:
+  hints:
+  - ask: Which function from the names can reproduce any painting?
+    requires:
+    - cat.yoneda.tiles
+    - cat.products.arrows
+    reasons:
+      cat.yoneda.tiles: Let a name play the role of a colour.
+      cat.products.arrows: Use the identity on the names.
+  - ask: Use id_A as input and the painting as change. Try Yoneda with F the identity functor on
+      Set.
+    requires:
+    - cat.products.arrows
+    - cat.yoneda.tiles
+    - cat.yoneda.core
+    reasons:
+      cat.products.arrows: Insert the identity before g.
+      cat.yoneda.tiles: Use g itself to repaint.
+      cat.yoneda.core: Read one output to recover a whole rule.

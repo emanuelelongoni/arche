@@ -35,7 +35,10 @@ task:
   - ask: Where must the inverse send b? For products use the return ticket if desired.
     requires:
     - cat.products.arrows
-    - cat.forget.ticket
+    detour:
+      atom: cat.forget.ticket
+      reason: Optional practice returning products through an inverse. Resume at the starting
+        state b.
   - ask: Substitute a preimage in the tick equation. Try a single tick as a translation.
     requires:
     - cat.forget.labels

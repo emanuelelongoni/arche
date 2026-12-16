@@ -1,0 +1,40 @@
+id: grp.fixed.protect
+kind: example
+cluster: fixed-points
+status: draft
+body: In S₃, H fixing seat 3 consists of the identity and (1 2). The distinct images of 1 and 2 have
+  only these two orders. Thus H has order two. Seat 1 can reach precisely 1 and 2, and the swap leaves
+  only 3 as a fixed point.
+source:
+  path: library/study/fixed-points.html
+  first: 54
+  last: 60
+references: []
+requires:
+- atom: grp.actions.natural-action-s3
+  capability: apply
+  reason: Restrict evaluation to the stabiliser of 3.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Specify H by its effect on 3.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Read a move as a bijection of seats and compose rightmost first.
+- atom: grp.permutations.cycle
+  capability: compute
+  reason: Exchange a specified pair while leaving other entries unchanged.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Identify the seats reachable from the first one.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Require a point to be fixed by every element of the acting group.
+relations:
+- relation: example-of
+  target: grp.actions.stabiliser
+  reason: The fixed point 3 specifies the subgroup of permitted moves.
+lean:
+  declaration: Arche.FixedPoints.protect
+  path: lean/Arche/Lessons/Actions/FixedPoints.lean
+  scope: The allowed step lists both permutations. The card, orbit and fixed set are computed for
+    the subgroup fixing 3.

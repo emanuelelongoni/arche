@@ -1,0 +1,63 @@
+id: x.grp.fixed.count.solution
+kind: solution
+cluster: fixed-points
+status: draft
+body: Orbit–stabiliser gives |P·x| = [P ∶ Pₓ] and |P·x| |Pₓ| = pⁿ. By prime factorisation each orbit
+  size is pᵗ with 0 ≤ t ≤ n. Above one, t is positive, so p divides the size. Sum over the disjoint
+  orbits of the finite set. Each singleton contributes one fixed point, the rest contribute a multiple
+  of p. The fixed count therefore has the same remainder and is at least that remainder. A positive
+  remainder forces a fixed point. At remainder zero a known fixed point makes the count a positive
+  multiple of p, at least p.
+source:
+  path: library/study/fixed-points.html
+  first: 117
+  last: 137
+references:
+- grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p
+- grp.actions.fixed-point-exists.proof-read-the-congruence
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Use the order formulation for finite groups, allowing exponent zero.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Require a point to be fixed by every element of the acting group.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Identify each orbit size with the stabiliser index.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Size one orbit by factoring the group order.
+- atom: grp.actions.orbit-equation
+  capability: apply
+  reason: Count each orbit once and split off the singleton terms.
+solves: x.grp.fixed.count
+details:
+  arithmetic:
+  - step: size
+    capability: Apply unique prime factorisation to divisors of pⁿ.
+    reason: Only p occurs, to an exponent between zero and n.
+  - step: bound
+    capability: Use Euclidean division of a nonnegative integer by a prime.
+    reason: Compare the count with its remainder and bound a positive multiple below.
+steps:
+- id: size
+  output: Orbit sizes divide pⁿ, so they are pᵗ for t ≤ n. Each size above one is divisible by p.
+  technique: tech.orbit-sizes-divide-the-order
+- id: partition
+  output: The sum for X is the fixed count plus the sizes of the larger orbits.
+- id: remove
+  output: Each larger orbit contributes zero modulo p.
+  after:
+  - size
+  - partition
+  technique: tech.count-fixed-points-mod-p
+- id: bound
+  output: Read the lower bounds from the common remainder.
+  after:
+  - remove
+lean:
+  declaration: Arche.FixedPoints.byOrbits
+  path: lean/Arche/Lessons/Actions/FixedPoints.lean
+  scope: Both clauses of the orbit argument. The same hypotheses give both lower bounds and nonemptiness
+    at nonzero residue in guarantees.

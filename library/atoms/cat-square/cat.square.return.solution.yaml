@@ -1,0 +1,28 @@
+id: cat.square.return.solution
+kind: solution
+cluster: cat-square
+status: draft
+body: |-
+  The slice requires r ∘ w = id_N for the adapter w : N → P. We must
+  restore the integer t after writing, with no prescribed starting pair.
+  Both (0, t) and (1, t + 1) read t. At 0 these rules give different
+  slips, so uniqueness fails. The dual task would change the common
+  target to a common source as well.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: return.solution
+references:
+- arche.square.return.answer
+solves: cat.square.return
+requires:
+- atom: cat.square.one.witness
+  capability: apply
+  reason: Two different adapters satisfy the required equation.
+- atom: cat.square.dual-rule
+  capability: apply
+  reason: Compare the unchanged slice with the fully reversed demand.
+lean:
+  declaration: Arche.SlipSquare.writers
+  path: lean/Arche/Lessons/Category/SlipSquare.lean
+  scope: Both adapters satisfy the slice equation and are distinguished at zero. See initialIdentity for
+    the fully dual demand.

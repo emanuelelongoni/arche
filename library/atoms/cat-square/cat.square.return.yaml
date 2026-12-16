@@ -1,0 +1,32 @@
+id: cat.square.return
+kind: problem
+cluster: cat-square
+status: draft
+body: |-
+  For the temperature reader r : P → N, is there exactly one arrow from
+  id_N to r in Set/N? Write the equation, say what a writer must
+  restore, and justify your answer.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: return
+references:
+- arche.square.return
+requires:
+- atom: cat.square.temperature
+  capability: read
+  reason: The device sends (x, y) to y − x.
+- atom: cat.square.slice
+  capability: read
+  reason: Keep N as common target while changing the requested direction.
+task:
+  hints:
+  - prompt: If t is the number handed to you, what part of your slip will the reader see?
+    requires:
+    - atom: cat.square.temperature
+      capability: read
+      reason: Read the proposed pair by subtraction.
+  - prompt: Put 0 in the first box. Now try putting 1 there. Can you fill the second box in both cases?
+    requires:
+    - atom: cat.square.slice
+      capability: apply
+      reason: Use the equation r ∘ w = id_N to decide which entries work.

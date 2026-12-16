@@ -1,0 +1,55 @@
+id: cat.square.triangles.solution
+kind: solution
+cluster: cat-square
+status: draft
+body: |-
+  The corrected change on (x, y) is x − y. Both paths have this value,
+  so take d(x, y) = x − y.
+
+  Over N the three objects in view are d, n, r with domains P, N, P. Use n ∘ r = d to
+  see r : P → N as an arrow d → n. Use r ∘ s = d to see s : P → P as an
+  arrow d → r.
+
+  Under P use r, s, d with targets N, P, N. The very same
+  equations now give n : N → N from r to d and r : P → N from s to d.
+
+  Reverse the first two triangles into N/(Setᵒᵖ). The objects n★, r★, d★
+  have targets N, P, P. Now r★ : N → P goes from n★ to d★ because r★ ∘
+  n★ = d★. The adapter s★ : P → P goes from r★ to d★ because s★ ∘ r★ =
+  d★.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: triangles.solution
+references:
+- arche.square.triangles.answer
+solves: cat.square.triangles
+requires:
+- atom: cat.square.commute
+  capability: apply
+  reason: Use the two path equations for the first four triangles.
+- atom: cat.square.slice
+  capability: apply
+  reason: Read the original diagonal as source in the slice.
+- atom: cat.square.coslice
+  capability: apply
+  reason: Read the diagonal as target under P and the starred diagonal as target under N.
+- atom: cat.square.reverse
+  capability: apply
+  reason: Use the opposite path equations for the last two triangles.
+steps:
+- id: diagonal
+  output: Both composites send (x, y) to x − y.
+- id: over
+  after: [diagonal]
+  output: Read the two adapters r and s over N.
+- id: under
+  after: [diagonal]
+  output: Read n and r under P.
+- id: turn
+  after:
+  - over
+  output: Use r★ and s★ under N in Setᵒᵖ.
+lean:
+  declaration: Arche.SlipSquare.triangles
+  path: lean/Arche/Lessons/Category/SlipSquare.lean
+  scope: Use paths for d. Six arrows of the specified Over and Under categories with their exact adapters.

@@ -1,0 +1,32 @@
+id: cat.square.dual.solution
+kind: solution
+cluster: cat-square
+status: draft
+body: |-
+  For f : A → X in C/X choose f, using id_X ∘ f = f. Every competing j
+  satisfies j = id_X ∘ j = f. There is precisely one triangle f → id_X.
+
+  Reverse the endpoints and composition, keeping the quantifiers. In X/C
+  every f : X → A receives exactly one triangle id_X → f. Choose f
+  because f ∘ id_X = f. Every competing j satisfies j = j ∘ id_X = f.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: dual.solution
+references:
+- arche.square.dual.answer
+solves: cat.square.dual
+requires:
+- atom: cat.square.terminal.proof
+  capability: apply
+  reason: Use the full existence and uniqueness argument before translating.
+- atom: cat.square.dual-rule
+  capability: apply
+  reason: Exchange source and target and reverse the equation.
+- atom: cat.square.initial.proof
+  capability: apply
+  reason: Check the new triangle using the opposite identity law.
+lean:
+  declaration: Arche.SlipSquare.initialIdentity
+  path: lean/Arche/Lessons/Category/SlipSquare.lean
+  scope: The two direct arguments use terminalIdentity then initialIdentity. This is one dual pair, with
+    no assertion of a general metatheorem.

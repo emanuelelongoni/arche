@@ -1,0 +1,39 @@
+id: cat.square.initial.proof
+kind: proof
+cluster: cat-square
+status: draft
+body: |-
+  In the reversed demand f goes out of X, and the identity comes first.
+  Choose f itself. The equation f ∘ id_X = f makes this an arrow from
+  id_X to f.
+
+  For any candidate j, use j = j ∘ id_X = f. With source and target
+  fixed, this forces equality of the whole triangles.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: initial.proof
+references:
+- arche.square.dual.answer
+proves: cat.square.initial
+requires:
+- atom: cat.square.coslice
+  capability: apply
+  reason: The source device id_X makes the condition j ∘ id_X = f.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Remove the identity before the adapter.
+steps:
+- id: choose
+  output: Putting the identity first makes f a possible adapter.
+- id: force
+  output: Every adapter from the idle device equals f.
+- id: unique
+  after:
+  - choose
+  - force
+  output: The fixed endpoints and adapter determine the triangle.
+lean:
+  declaration: Arche.SlipSquare.initialIdentity
+  path: lean/Arche/Lessons/Category/SlipSquare.lean
+  scope: Every object in Under X for arbitrary object and morphism universes. Explicit adapter and equality
+    of every competing triangle.

@@ -1,0 +1,19 @@
+id: cat.square.terminal
+kind: statement
+cluster: cat-square
+status: draft
+body: |-
+  For every category C and object X, id_X is terminal in C/X. For each
+  object f : A → X the unique triangle from f to id_X has adapter f.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: terminal
+references:
+- arche.square.dual.answer
+requires:
+- atom: cat.square.slice
+  capability: read
+  reason: Interpret one arrow into the idle device.
+- atom: cat.products.empty
+  capability: read
+  reason: Use just the definition of terminality, quantifying over every source.

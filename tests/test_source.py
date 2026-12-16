@@ -3,8 +3,9 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 
-from conftest import run_tool
+from conftest import REPO, run_tool
 
 
 UNIT = "F.x11.19"
@@ -261,3 +262,17 @@ def test_attachment_keeps_the_diagram_separate_from_the_added_transfer():
     for part in ["transfer", "transfer.proof", "switches", "switches.solution"]:
         origin, = trace(page["successors"][part])["appearances"]
         assert origin.startswith("arche.") and "pdf" not in page["occurrences"][origin]
+
+
+def test_smiths_three_arrow_laws_each_have_their_own_proof_and_a_joint_conclusion():
+    unit = "S.p029-032.arrows"
+    report = trace(unit)
+    successors = report["successors"]
+    for part in ("composite", "regroup", "idle", "laws"):
+        statement = successors[part]
+        proof = successors[part + ".proof"]
+        assert report["atoms"][statement]["kind"] == "statement"
+        assert part + ".proof" in report["occurrences"]["S.p029-032.sketch"]["parts"]
+        record = yaml.safe_load((REPO / f"library/atoms/cat-arrows/{proof}.yaml").read_text())
+        assert record["proves"] == statement
+        assert record["lean"]["declaration"] == "Arche.RoundTrips." + part

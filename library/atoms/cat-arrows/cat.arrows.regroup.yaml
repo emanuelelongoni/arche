@@ -1,0 +1,15 @@
+id: cat.arrows.regroup
+kind: statement
+cluster: cat-arrows
+status: draft
+body: |-
+  For any functions f from A to B, g from B to C and h from C to D,
+  h ∘ (g ∘ f) = (h ∘ g) ∘ f.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: regroup
+references: [S.p029-032.arrows]
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Read both bracketings of the functions in the same order.

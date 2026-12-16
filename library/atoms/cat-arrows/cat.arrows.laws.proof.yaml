@@ -21,12 +21,15 @@ source:
 references: [S.p029-032.sketch]
 proves: cat.arrows.laws
 requires:
-- atom: grp.homs.homomorphism
+- atom: cat.arrows.composite.proof
   capability: apply
-  reason: Expand f first in the product calculation, then g, and test the identity on the same pair.
-- atom: cat.products.arrows
+  reason: Pass a product through both given arrows to see that the composite is an arrow.
+- atom: cat.arrows.regroup.proof
   capability: apply
-  reason: Use pointwise equality of functions to compare bracketings and the two insertions.
+  reason: Apply the function calculation to the three underlying maps.
+- atom: cat.arrows.idle.proof
+  capability: apply
+  reason: Take the identity of each group and specialise both insertion equations to group arrows.
 relations:
 - relation: same-idea-as
   target: grp.homs.composite-of-homomorphisms.proof-apply-the-rule-twice
@@ -41,6 +44,6 @@ steps:
   after: [composite]
   output: The identity preserves the product and leaves every output unchanged.
 lean:
-  declaration: Arche.RoundTrips.composite
-  path: lean/Arche/Lessons/Category/RoundTrips.lean
-  scope: The first clause uses the product rule alone. The following declarations regroup and idle prove the remaining equations.
+  declaration: Arche.RoundTrips.laws
+  path: lean/Arche/Lessons/Category/ArrowLaws.lean
+  scope: Closure, associativity, preservation of products by each identity and both unit equations for group arrows.

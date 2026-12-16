@@ -1,0 +1,18 @@
+id: cat.arrows.composite
+kind: statement
+cluster: cat-arrows
+status: draft
+body: |-
+  Let G, H and K be groups. If f from G to H and g from H to K each
+  preserve products, then g ∘ f from G to K preserves products.
+source:
+  path: library/sources/S.p029-032.arrows.json
+  part: composite
+references: [S.p029-032.arrows]
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the order and endpoints of the composite.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read the two product rules between groups.

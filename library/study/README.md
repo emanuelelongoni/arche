@@ -34,6 +34,13 @@ group arrows opens a new tab. Close it and resume your objection.
 The [replay guide](../evidence/size.md) separates Smith’s conventions
 from the two levels in the formal example.
 
+In [Which way did the temperature change?](opposite.html), correct a
+misread slip of paper, then turn the arrows round. Compare the two ways
+to hold one corner fixed or [start with the identity](opposite.html#dual).
+The integer slip detour opens in a new tab. Close it and use *Resume my repair*.
+The [replay guide](../evidence/opposite.md) locates the original conventions
+and all six triangles. The full reading works offline without scripts.
+
 In [Can one dial replace two switches?](pair-codes.html), try a lighting cue,
 change a wire, then translate a script using the two projection equations.
 Choose the short route if you already know composition. Smith's challenge
@@ -341,6 +348,7 @@ lake env lean ../tests/conjugators.lean
 lake env lean ../tests/orbit_counting.lean
 lake env lean ../tests/two_point_action.lean
 lake env lean ../tests/round_trips.lean
+lake env lean ../tests/opposite.lean
 lake env lean ../tests/pair_codes.lean
 lake env lean ../tests/evaluation.lean
 lake env lean ../tests/family.lean

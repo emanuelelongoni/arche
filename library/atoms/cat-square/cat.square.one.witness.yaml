@@ -1,0 +1,43 @@
+id: cat.square.one.witness
+kind: witness
+cluster: cat-square
+status: draft
+body: |-
+  Choose the first entry freely in two different ways. A writer w needs
+  r ∘ w = id_N. At each integer t the slips (0, t) and (1, t + 1) read t
+  − 0 = t and (t + 1) − 1 = t. So each rule supplies a triangle.
+
+  At t = 0 the results are (0, 0) and (1, 1). The adapters and hence the
+  two triangles differ.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: one.witness
+references:
+- arche.square.return.answer
+refutes: cat.square.one
+requires:
+- atom: cat.square.slice
+  capability: apply
+  reason: Write r ∘ w = id_N and use the adapters as part of the triangles.
+- atom: cat.square.temperature
+  capability: apply
+  reason: Read both chosen slips.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Test equality of functions on an input where the writers disagree.
+steps:
+- id: test
+  output: A writer must return every number after reading.
+- id: build
+  after:
+  - test
+  output: Both writers satisfy the equation for every integer.
+- id: compare
+  after:
+  - build
+  output: At zero the adapters give different pairs and hence different triangles.
+lean:
+  declaration: Arche.SlipSquare.writers
+  path: lean/Arche/Lessons/Category/SlipSquare.lean
+  scope: Two actual morphisms in Over ℤ, their values on every integer and inequality by evaluation at
+    zero.

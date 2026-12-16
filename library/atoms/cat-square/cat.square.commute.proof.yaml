@@ -1,0 +1,40 @@
+id: cat.square.commute.proof
+kind: proof
+cluster: cat-square
+status: draft
+body: |-
+  Compare outputs on any input. The slip (4, 7) reads 3, which negates
+  to −3. Swapping gives (7, 4), which reads −3 too.
+
+  For every pair (x, y), going across then down gives −(y − x) = x − y.
+  Going down then across gives r(y, x) = x − y. Both functions therefore
+  equal d.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: commute.proof
+references:
+- arche.square.temperature.answer
+proves: cat.square.commute
+requires:
+- atom: cat.square.temperature
+  capability: apply
+  reason: Use the reader once before negation and once after exchanging the entries.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Pointwise equality gives equality of the functions from P to N.
+steps:
+- id: slip
+  output: The displayed values at the test slip are both −3.
+- id: across
+  output: Negation of y − x gives x − y for every pair.
+- id: down
+  output: Swapping changes which entry is subtracted.
+- id: compare
+  after:
+  - across
+  - down
+  output: Both maps equal d.
+lean:
+  declaration: Arche.SlipSquare.paths
+  path: lean/Arche/Lessons/Category/SlipSquare.lean
+  scope: The four individual values, the two equalities with d and the path equality in Set.

@@ -1,0 +1,35 @@
+id: grp.factors.modules.solution
+kind: solution
+cluster: board-factors
+status: draft
+body: All additive subgroups are normal and are closed under integer multiples by addition, zero
+  and inverses. Conversely each submodule is a subgroup. The nontriviality and simplicity tests
+  therefore agree. An additive isomorphism preserves all three operations and hence all integer
+  multiples, so the same bijection is ℤ-linear.
+source:
+  path: library/study/factors.html
+  first: 211
+  last: 223
+references:
+- grp.factors.simple.proof
+- grp.factors.linear.proof
+requires:
+- atom: grp.factors.simple
+  capability: apply
+  reason: Compare the normal subgroups with the ℤ-submodules of an arbitrary abelian group.
+- atom: grp.factors.linear
+  capability: apply
+  reason: Check integer multiples under an arbitrary additive isomorphism.
+solves: grp.factors.modules
+steps:
+- id: scalarTest
+  output: The two simplicity tests agree.
+- id: keepMap
+  output: The same additive bijection respects integer scalars.
+  after:
+  - scalarTest
+lean:
+  path: lean/Arche/Lessons/Factors.lean
+  declaration: Arche.Factors.scalarTest
+  scope: The group and module simplicity tests agree. The second answer is certified by keepMap
+    via grp.factors.linear.proof.

@@ -1,0 +1,25 @@
+id: grp.factors.moves
+kind: object
+cluster: board-factors
+status: draft
+body: The board is G = C₂ × C₃ with componentwise addition of residues. The row R consists of (0,c),
+  the column C of (r,0). The identity is (0,0).
+source:
+  path: library/study/factors.html
+  first: 31
+  last: 41
+references: []
+requires:
+- atom: grp.products.direct-product-group-laws
+  capability: apply
+  reason: Take the two cyclic groups together as a group under componentwise addition.
+- atom: grp.foundations.cyclic-group
+  capability: interpret
+  reason: Use Cₙ for residues under addition modulo n.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add the two entries independently and read the projections.
+lean:
+  path: lean/Arche/Lessons/Factors.lean
+  declaration: Arche.Factors.picture
+  scope: The six displayed pairs exhaust G, with the indicated row, column and addition.

@@ -1,0 +1,35 @@
+id: grp.factors.modules
+kind: problem
+cluster: board-factors
+status: draft
+body: For an arbitrary abelian group A compare simplicity as a group and as a ℤ-module in both directions.
+  Must additive isomorphisms between abelian groups respect integer multiples?
+source:
+  path: library/study/factors.html
+  first: 186
+  last: 209
+references:
+- grp.factors.application
+requires:
+- atom: grp.factors.integers
+  capability: interpret
+  reason: Read integer multiples, submodules, simplicity and linearity.
+- atom: grp.homs.simple-group
+  capability: state
+  reason: Exclude the trivial group and test normal subgroups.
+- atom: grp.homs.isomorphic-groups
+  capability: interpret
+  reason: Read an additive isomorphism as a bijection preserving addition.
+task:
+  tools: Use addition, zero and inverses. The application to the board follows separately.
+  hints:
+  - prompt: Compare the normal subgroups with the candidates for submodules.
+    requires:
+    - atom: grp.cosets.abelian-all-normal
+      capability: apply
+      reason: Use part 3 for all subgroups of an abelian group.
+  - prompt: Build positive, zero and negative multiples and apply the map.
+    requires:
+    - atom: grp.homs.hom-preserves-structure
+      capability: apply
+      reason: Use identity and inverse preservation to include zero and negative scalars.

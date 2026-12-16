@@ -1,0 +1,38 @@
+id: grp.factors.application
+kind: problem
+cluster: board-factors
+status: draft
+body: In G = C₂ × C₃ let R and C be the row and column through zero. Identify and match the factors
+  of G > R > 0 and G > C > 0. Use the integer scalar test to decide whether these factors are simple
+  ℤ-modules and the same maps work over ℤ.
+source:
+  path: library/study/factors.html
+  first: 230
+  last: 248
+references:
+- grp.factors.modules
+- grp.factors.board
+requires:
+- atom: grp.factors.moves
+  capability: read
+  reason: Read the board and both axes.
+- atom: grp.factors.cross
+  capability: apply
+  reason: Have the group factors and their matching maps in hand before carrying them to modules.
+- atom: grp.factors.integers
+  capability: interpret
+  reason: Read simplicity and linearity with integer scalars.
+task:
+  tools: Identify the groups on the board first, then apply the scalar test without changing the
+    maps.
+  hints:
+  - prompt: Which two properties of a factor allow the simplicity test?
+    requires:
+    - atom: grp.factors.simple
+      capability: apply
+      reason: Use the abelian hypothesis and simplicity as an additive group.
+  - prompt: Track integer multiples through each matching map.
+    requires:
+    - atom: grp.factors.linear
+      capability: apply
+      reason: Apply preservation of integer multiples to an additive isomorphism.

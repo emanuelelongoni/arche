@@ -2,6 +2,14 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+In [Which factor comes first?](factors.html), give two directions
+to one square and match the resulting quotients. Try a
+[repeated term](factors.html#repeat), a
+[chain of permutations](factors.html#chain) or the
+[integer module test](factors.html#modules). Native disclosures
+work offline. Keep the tab open to retain your attempt.
+The [proof guide](../evidence/factors.md) contains answers.
+
 In [Can you spot a blank card?](two-maps.html), test the two readers,
 [build the topology](two-maps.html#maps) or
 [try the entrances](two-maps.html#entrances). Change a wire, visit the

@@ -1,0 +1,21 @@
+id: grp.factors.maps
+kind: statement
+cluster: board-factors
+status: draft
+body: Both G > R > 0 and G > C > 0 are strict with distinct middle terms. The four maps from successive
+  quotients to C₂, C₃, C₃, C₂ in that order are isomorphisms induced by the row, column, column and row projections.
+source:
+  path: library/study/factors.html
+  first: 74
+  last: 89
+references: []
+requires:
+- atom: grp.factors.moves
+  capability: read
+  reason: Keep the two coordinates and the names of the two axes fixed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Interpret a quotient and its additive cosets.
+- atom: grp.homs.homomorphism
+  capability: interpret
+  reason: Read an additive map as preserving addition and identify which elements it kills.

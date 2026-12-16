@@ -1,0 +1,20 @@
+id: grp.pointed.lamps
+kind: object
+cluster: pointed-action
+status: draft
+body: Take two rows of three lamps Ri and Bi for i in {1,2,3}. The same permutation g of the three numbers
+  sends Ri to Rg(i) and Bi to Bg(i). Circle R1 and B2.
+source:
+  path: library/study/pointed-action.html
+  first: 18
+  last: 33
+references:
+- grp.actions.natural-action-s3
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Read a command as a bijection of three numbers, with the rightmost command first.
+relations:
+- relation: example-of
+  target: grp.actions.action
+  reason: The common permutation acts by evaluation in each row.

@@ -26,6 +26,7 @@ import Arche.Lessons.Cosets.QuotientByCentre
 import Arche.Lessons.Cosets.QuotientGroup
 import Arche.Lessons.Cosets.SubgroupProducts
 import Arche.Lessons.Actions.OrbitStabiliser
+import Arche.Lessons.Actions.Pointed
 import Arche.Lessons.Foundations.BinaryOperations
 import Arche.Lessons.Foundations.CoprimeOrders
 import Arche.Lessons.Foundations.CyclicByCounting

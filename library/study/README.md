@@ -2,6 +2,12 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+In [Can you match the marked lamps?](pointed-action.html), try the same
+command on two rows. Decide which partners are possible and which are forced.
+You can start with [one image](pointed-action.html#maps) or go straight to
+[the three cosets](pointed-action.html#cosets). Keep this tab open for your
+notes. The [proof guide](../evidence/pointed-action.md) includes answers.
+
 Or open [What does pressing twice do?](two-point-action.html) in the same browser.
 Predict both paths, try the two buttons and compare the results with doing nothing.
 Open the worked solution to read one of the actions as a functor. The [evidence guide](../evidence/two-point-action.md)

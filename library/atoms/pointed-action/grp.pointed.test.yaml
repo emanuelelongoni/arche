@@ -1,0 +1,35 @@
+id: grp.pointed.test
+kind: problem
+cluster: pointed-action
+status: draft
+body: Let G act on X and Y, where X is transitive with chosen point x. Which y ∈ Y can be f(x) for an
+  equivariant f? Can two such maps agree at x and differ elsewhere? If Y too is transitive, when can
+  we get a pointed isomorphism carrying x to y? What changes if we erase the marks?
+source:
+  path: library/study/pointed-action.html
+  first: 68
+  last: 91
+references: []
+requires:
+- atom: grp.pointed.pointing
+  capability: read
+  reason: Interpret maps and isomorphisms with prescribed values.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Read reachability in X and the extra condition on Y.
+task:
+  tools: Group and action laws, left cosets, subgroups and inverse functions.
+  hints:
+  - prompt: Suppose f(x) = y. What value does equivariance force at g·x?
+    requires:
+    - atom: grp.actions.equivariant-map
+      capability: apply
+      reason: Substitute x into the commutation identity.
+  - prompt: Compare g·x = t·x. Undo t. What would t⁻¹g have to do on the other board?
+    requires:
+    - atom: grp.actions.action
+      capability: apply
+      reason: Translate by t⁻¹.
+    - atom: grp.actions.stabiliser
+      capability: apply
+      reason: Interpret the result as a fixing condition.

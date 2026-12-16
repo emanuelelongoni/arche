@@ -1,0 +1,32 @@
+id: geo.vanish.strong
+kind: statement
+cluster: vanishing
+status: draft
+body: For every ideal J of a polynomial ring in finitely many variables over an algebraically closed
+  field K, I(V(J)) = √J.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: strong
+references:
+- A.p432-435.vanishing
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Use the field K for both coefficients and coordinates.
+- atom: geo.vanish.dictionary
+  capability: read
+  reason: Keep the domains of I and V distinct, with all coordinates in the indicated field.
+- atom: geo.vanish.power
+  capability: read
+  reason: Interpret radical membership by the existence of a nonnegative exponent.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Require every nonconstant polynomial in one variable over K to split over K.
+lean:
+  path: lean/Arche/Lessons/Vanishing.lean
+  declaration: Arche.Vanishing.strong
+  scope: forward supplies √J ⊆ I(V(J)). Quote MvPolynomial.vanishingIdeal_zeroLocus_eq_radical only
+    for the opposite inclusion. The argument using an inverse is open.
+annotations:
+  quoted:
+  - The reverse inclusion of Proposition 2.17 only.

@@ -1,0 +1,39 @@
+id: x.geo.vanish.dots
+kind: problem
+cluster: vanishing
+status: draft
+body: Let S = {i, −i} on the complex line, P = X² + 1 and J = (P²) in ℂ[X]. Check the ideal conditions
+  for I(S) and find a generator. Draw V(J) and V((P)). Determine I(V(J)) and √J. Which equalities
+  hold among I(V(J)), √J and J?
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: dots
+references:
+- arche.vanish.dots
+requires:
+- atom: lin.turn.fields
+  capability: read
+  reason: Read the marked points i and −i on the complex line.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read formal polynomials with the indicated coefficient ring.
+- atom: ring.split.ideals
+  capability: read
+  reason: Read two-sided ideals and inclusion in a commutative ring.
+- atom: geo.vanish.dictionary
+  capability: read
+  reason: Keep the domains of I and V distinct, with all coordinates in the indicated field.
+- atom: geo.vanish.principal
+  capability: read
+  reason: Read (g) as all polynomial multiples of g.
+- atom: geo.vanish.power
+  capability: read
+  reason: Interpret radical membership by the existence of a nonnegative exponent.
+- atom: geo.vanish.factor
+  capability: read
+  reason: You may use divisibility by X − a at a root a.
+task:
+  allowed: Ordinary polynomial arithmetic, evaluation and the factor theorem. Work without the Nullstellensatz.
+  hints:
+  - geo.vanish.dots-hint1
+  - geo.vanish.dots-hint2

@@ -1,0 +1,20 @@
+id: geo.vanish.prime
+kind: statement
+cluster: vanishing
+status: draft
+body: A prime ideal in a commutative ring with identity is radical.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: prime
+references:
+- A.p432-435.primes
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: Read properness and the product test in a commutative ring.
+- atom: geo.vanish.power
+  capability: read
+  reason: Interpret radical membership by the existence of a nonnegative exponent.
+annotations:
+  quoted:
+  - Ideal.IsPrime.radical.

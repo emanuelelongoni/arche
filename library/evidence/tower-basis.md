@@ -212,7 +212,12 @@ works without it. The graph and anchors passed. The catalogue reports
 named prerequisites and six reasoned links. Three practice tasks have
 solutions. In the edition report one more passage is partial and three
 more tasks are drafts. No exercise starts or release states changed.
-All 222 Python tests passed after updating the edition totals.
+The initial run passed all 222 Python tests after updating the edition
+totals. After integrating through `ec9c026c`, the proposal now requires
+only the degree notation and the two fields. The verdict remains linked
+to its occurrence and witness. Hint 2 explains the polynomial terminology.
+All 45 affected Python tests passed. The eight import fingerprints
+still match. This repair did not change or rebuild the Lean proofs.
 The 39 offline browser tests passed, including narrow keyboard use with
 and without scripts, a wide direct entry, both cross-subject returns,
 the optional continuations and file-level evidence inspection.

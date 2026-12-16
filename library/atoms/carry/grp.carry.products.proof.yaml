@@ -1,0 +1,51 @@
+id: grp.carry.products.proof
+kind: proof
+cluster: carry
+status: draft
+body: On the pair i(a) + s(x) = (a,0) + (0,x) = (a,x), matching the inclusion and projection. If the
+  dial were isomorphic to the product by e, then e(2) = e(1) + e(1) = 0 = e(0), contradicting injectivity
+  since 2 ≠ 0 in C₄.
+source:
+  path: library/study/carry.html
+  first: 69
+  last: 71
+references: []
+requires:
+- atom: grp.carry.machines
+  capability: read
+  reason: Fix the two laws, inclusion maps and projections onto the visible change.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Interpret an isomorphism as a bijective homomorphism.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add both lamp coordinates independently and read the injection and projection.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read a homomorphism as preserving sums and the kernel as the preimage of zero.
+- atom: grp.extensions.section
+  capability: read
+  reason: Interpret πs = id and normalisation at the identity.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Send zero to zero in the proposed isomorphism.
+proves: grp.carry.products
+steps:
+- id: product
+  output: Check the coordinate identity with the standard section.
+- id: noProduct
+  output: Double the image of 1 and contradict injectivity.
+  after:
+  - product
+relations:
+- relation: illuminates
+  target: grp.extensions.split-central-is-direct.proof-multiply-in-coordinates
+  reason: Match the coordinate map on the pair only. The negative direction uses doubling independently.
+lean:
+  declaration: Arche.Carry.products
+  path: lean/Arche/Lessons/Carry.lean
+  scope: product proves both arrow identities and the coordinate formula. noProduct excludes an abstract
+    additive equivalence.

@@ -1,0 +1,31 @@
+id: grp.carry.entry
+kind: definition
+cluster: carry
+status: draft
+body: For a normalised section s of an extension with abelian kernel A and quotient C₂, write s(x) +
+  s(y) = i(fₛ(x,y)) + s(x+y). Take the label of the correction in A as the factor entry. Keep summands
+  in order, even in additive notation.
+source:
+  path: library/study/carry.html
+  first: 35
+  last: 40
+references:
+- grp.sections.cocycle
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read exactness as injectivity, equality of image and kernel, and surjectivity.
+- atom: grp.extensions.section
+  capability: read
+  reason: Interpret πs = id and normalisation at the identity.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Read commutation as permission to interchange two summands.
+lean:
+  declaration: Arche.Carry.readTable
+  path: lean/Arche/Lessons/Carry.lean
+  scope: For any entry table satisfying this equation, injectivity identifies each label with the M079
+    factor set. Sections.extract proves existence and uniqueness.

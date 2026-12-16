@@ -2,6 +2,12 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+[Can a switch remember two clicks?](carry.html) compares a four-position
+dial with two lamps. Try [ten positions](carry.html#ten) independently,
+or start at [the change of section](carry.html#change). Keep the tab open
+for your notes and close any proof tab to return here. Both tasks work
+offline without scripts. The [proof guide](../evidence/carry.md) includes answers.
+
 [Can you change the lifts?](sections.html) asks you to reach the same
 room two ways. Try [the table](sections.html#lifts), [the general proof](sections.html#argument)
 or [a change on the right](sections.html#right). Native hints and answers

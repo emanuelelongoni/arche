@@ -1,0 +1,58 @@
+id: grp.carry.contrast.proof
+kind: proof
+cluster: carry
+status: draft
+body: By cancellation s(0) = s(0) + s(0) forces a homomorphic section to be normalised. On the dial
+  neither lift passes at (1,1). On the pair both normalised sections have zero correction at every input
+  pair, so both preserve sums.
+source:
+  path: library/study/carry.html
+  first: 56
+  last: 68
+references: []
+requires:
+- atom: grp.carry.machines
+  capability: read
+  reason: Fix the two laws, inclusion maps and projections onto the visible change.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read exactness as injectivity, equality of image and kernel, and surjectivity.
+- atom: grp.extensions.section
+  capability: read
+  reason: Interpret πs = id and normalisation at the identity.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: Test existence of a homomorphic section across all choices.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read a homomorphism as preserving sums and the kernel as the preimage of zero.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Cancel the common s(0) to force preservation of the identity.
+- atom: grp.carry.entry
+  capability: read
+  reason: Measure the difference by its unique kernel label on the left.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+- atom: grp.carry.tables
+  capability: apply
+  reason: Use both exhaustive lift lists and their four factor entries.
+proves: grp.carry.contrast
+steps:
+- id: obstruction
+  output: Force normalisation and rule out the dial.
+- id: pairSums
+  output: Read the four zero entries for both choices.
+  after:
+  - obstruction
+- id: splittings
+  output: Exhibit the first splitting and exhaust the rest.
+  after:
+  - pairSums
+relations: []
+lean:
+  declaration: Arche.Carry.splittings
+  path: lean/Arche/Lessons/Carry.lean
+  scope: obstruction excludes every dial splitting. pairSums and switches give every normalised pair
+    choice, including the exhibited splitting.

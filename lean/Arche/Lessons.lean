@@ -127,6 +127,7 @@ import Arche.Lessons.Rings.Witt
 import Arche.Lessons.Rings.WittConventions
 import Arche.Lessons.Rings.Residues
 import Arche.Lessons.Sections
+import Arche.Lessons.Carry
 import Arche.Lessons.Factors
 import Arche.Lessons.Balance
 import Arche.Lessons.Presentation

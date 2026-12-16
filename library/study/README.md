@@ -33,6 +33,12 @@ before opening the hints. Save at the addition detour, then try the
 The [proof guide](../evidence/zero-divisors.md) traces the printed statements,
 the repaired sentence and both witnesses. Both tasks are readable offline.
 
+[Which prime sees the ten?](spectrum.html) asks who hears each bell.
+Try [two residue readings](spectrum.html#fifteen), [change the modulus](spectrum.html#thickening)
+or [start with a clopen](spectrum.html#reverse). A detour to the
+splitting argument opens in a new tab. Close it to resume your notes.
+The [proof guide](../evidence/ring-spectrum.md) includes the solutions.
+
 [Can we multiply the pieces separately?](ring-splitting.html) starts with
 both directions of Roman III exercise 2.25. Try the proof, check the
 printed answer separately or [start with triples](ring-splitting.html#practice).

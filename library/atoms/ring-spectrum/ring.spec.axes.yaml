@@ -1,0 +1,18 @@
+id: ring.spec.axes
+kind: statement
+cluster: ring-spectrum
+status: draft
+body: Under the reduction isomorphism C the ideals R·10 and R·6 in ℤ/15ℤ fill exactly the first and
+  second axes. Their internal identities are 10 and 6 respectively.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: axes
+references:
+- arche.spec.fifteen.answer
+requires:
+- atom: ring.spec.factors
+  capability: read
+  reason: Use the same reduction pair.
+- atom: ring.split.central
+  capability: read
+  reason: Read the internal identity law.

@@ -1,0 +1,51 @@
+id: ring.spec.readers.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+body: Check that a prime seeing a selector has exactly the corresponding kernel as its list. The kernels
+  are prime and see their respective selectors. For any prime seeing 10 and any x with first reading
+  zero, x·10 = 0 by the coordinates, so x belongs. For nonzero first reading multiply x by the preimage
+  of (π₃(x)⁻¹,0). The product is 10 so x cannot belong. For 6 test x·6 and use (0,π₅(x)⁻¹) instead.
+  The complementary open test now gives distinctness, exhaustion and clopenness.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: readers.proof
+references:
+- arche.spec.fifteen.answer
+requires:
+- atom: ring.spec.factors.proof
+  capability: apply
+  reason: Use injectivity to read products back and the inverse for the multiplier.
+- atom: ring.spec.field
+  capability: apply
+  reason: Create the two prime kernels and invert nonzero readings.
+- atom: ring.spec.prime
+  capability: apply
+  reason: Infer membership from a product with a selector outside the prime.
+- atom: ring.split.ideals
+  capability: apply
+  reason: If x belongs, its product with the inverse slip belongs too.
+- atom: ring.spec.partition.proof
+  capability: apply
+  reason: Use the complementary opens to distinguish and exhaust the points.
+proves: ring.spec.readers
+lean:
+  path: lean/Arche/Lessons/Rings/Spectrum.lean
+  declaration: Arche.RingSpectrum.readers
+  scope: atThree, atFive are prime kernels. identify uses the zero and nonzero tests. seeTen and seeSix
+    supply their actual multipliers. readers applies partition.
+steps:
+- id: kernels
+  output: The prime kernels see their respective selectors.
+- id: kill
+  output: Zero reading gives zero product.
+  after:
+  - kernels
+- id: recover
+  output: Invert a nonzero coordinate to recover the selector.
+  after:
+  - kill
+- id: all
+  output: Use complementary clopens to finish.
+  after:
+  - recover

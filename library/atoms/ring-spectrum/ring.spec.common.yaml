@@ -1,0 +1,14 @@
+id: ring.spec.common
+kind: statement
+cluster: ring-spectrum
+status: draft
+body: If D(1 − a) is the complement of D(a), every prime contains a(1 − a).
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: common
+references:
+- arche.spec.thickening.answer
+requires:
+- atom: ring.spec.open
+  capability: read
+  reason: Use the complement assumption on these two opens.

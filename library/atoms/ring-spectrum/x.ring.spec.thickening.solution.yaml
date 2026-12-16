@@ -1,0 +1,46 @@
+id: x.ring.spec.thickening.solution
+kind: solution
+cluster: ring-spectrum
+status: draft
+body: Lift representatives to see surjectivity. Among 0 through 11 only 0 and 6 have zero reduction.
+  All products involving 0 vanish and 6² = 0. The lift 3 of 3 is the failed witness. The mistaken
+  inference replaced membership in every prime by vanishing. Its square 9 is idempotent, reduces to
+  3 and has the same open by the square test.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: thickening.solution
+references:
+- arche.spec.thickening.answer
+requires:
+- atom: ring.residues.full.proof
+  capability: apply
+  reason: Use the lift of any ordinary representative for a divisor modulus.
+- atom: ring.spec.nil
+  capability: apply
+  reason: Test the square-zero kernel.
+- atom: ring.spec.common.proof
+  capability: apply
+  reason: Separate the correct membership claim from the bad inference.
+- atom: ring.spec.naive.witness
+  capability: apply
+  reason: Use the failed lift with complementary opens.
+- atom: ring.spec.signal.proof
+  capability: apply
+  reason: Keep the same basic open after squaring.
+solves: x.ring.spec.thickening
+lean:
+  path: lean/Arche/Lessons/Rings/Spectrum.lean
+  declaration: Arche.RingSpectrum.repair
+  scope: thickening checks the kernel and every pair in it. falseLift and sameSignal combine with
+    9² = 9 and its reduction. common checks the valid part separately.
+steps:
+- id: map
+  output: Compute the reduction and square-zero kernel.
+- id: witness
+  output: Check the failure at 3.
+  after:
+  - map
+- id: repair
+  output: Check 9 in both rings and compare opens.
+  after:
+  - witness

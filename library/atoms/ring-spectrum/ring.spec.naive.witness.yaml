@@ -1,0 +1,46 @@
+id: ring.spec.naive.witness
+kind: witness
+cluster: ring-spectrum
+status: draft
+body: Take 3 in ℤ/12ℤ. Its square is 9, distinct from 3. Its product with 1 − 3 is the nonzero element
+  6, whose square vanishes. Thus every prime contains the product, so at least one slip belongs. The
+  sum 1 rules out both. The opens are complementary and clopen even though this lift of the idempotent
+  3 modulo 6 fails.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: naive.witness
+references:
+- arche.spec.thickening.answer
+requires:
+- atom: ring.residues.all
+  capability: apply
+  reason: Read the lift and compare both squares.
+- atom: ring.spec.powers.proof
+  capability: apply
+  reason: Put 6 in every prime using its vanishing square.
+- atom: ring.spec.prime
+  capability: apply
+  reason: Split the product inside each prime.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Exclude simultaneous membership via the sum.
+- atom: ring.spec.open
+  capability: apply
+  reason: Translate the resulting partition into clopens.
+refutes: ring.spec.naive
+lean:
+  path: lean/Arche/Lessons/Rings/Spectrum.lean
+  declaration: Arche.RingSpectrum.falseLift
+  scope: Checks the lower idempotent, nonzero error, square, failed upper equality and both complementary
+    clopens via invisible and bells.
+steps:
+- id: square
+  output: The two squares give different verdicts.
+- id: silent
+  output: Six is a nonzero square-zero error.
+  after:
+  - square
+- id: both
+  output: Apply primality and properness to the two slips.
+  after:
+  - silent

@@ -1,0 +1,21 @@
+id: x.ring.spec.reverse.solution
+kind: solution
+cluster: ring-spectrum
+status: draft
+body: Take defining ideals for the two closed sets and split 1. Eliminate the nilpotent product with
+  a positive exponent, restore the sum by a Bézout combination and take the term vanishing outside
+  U. The product and sum give idempotence and the two opens.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: reverse.solution
+references:
+- arche.spec.reverse.answer
+requires:
+- atom: ring.spec.realise.proof
+  capability: apply
+  reason: Apply all five steps with the ideal of the complement first.
+solves: x.ring.spec.reverse
+lean:
+  path: lean/Arche/Lessons/Rings/Spectrum.lean
+  declaration: Arche.RingSpectrum.realise
+  scope: Same construction and orientation as the proof, with no reducedness or finiteness hypothesis.

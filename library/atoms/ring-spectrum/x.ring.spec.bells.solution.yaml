@@ -1,0 +1,20 @@
+id: x.ring.spec.bells.solution
+kind: solution
+cluster: ring-spectrum
+status: draft
+body: Apply the product and sum proof to the two slips. Being outside P means ringing, so exactly
+  one rings. The complement of each region is the other open.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: bells.solution
+references:
+- arche.spec.bells.answer
+requires:
+- atom: ring.spec.partition.proof
+  capability: apply
+  reason: Use both prime tests and both closedness conclusions.
+solves: x.ring.spec.bells
+lean:
+  path: lean/Arche/Lessons/Rings/Spectrum.lean
+  declaration: Arche.RingSpectrum.partition
+  scope: Same product and sum argument as the partition proof.

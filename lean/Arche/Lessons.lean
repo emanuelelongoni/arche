@@ -91,6 +91,7 @@ import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.ZeroDivisors
 import Arche.Lessons.Rings.Splitting
+import Arche.Lessons.Rings.Spectrum
 import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
 import Arche.Lessons.Family

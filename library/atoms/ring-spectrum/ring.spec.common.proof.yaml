@@ -1,0 +1,30 @@
+id: ring.spec.common.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+body: Locate a factor in each prime P. If a belongs then its product belongs. Otherwise P lies in
+  D(a), hence outside D(1 − a). So 1 − a belongs and the product again belongs.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: common.proof
+references:
+- arche.spec.thickening.answer
+requires:
+- atom: ring.spec.open
+  capability: apply
+  reason: Use complementary membership at a particular prime.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Absorb the other factor in either case.
+proves: ring.spec.common
+lean:
+  path: lean/Arche/Lessons/Rings/Spectrum.lean
+  declaration: Arche.RingSpectrum.common
+  scope: Split on a ∈ P, then use absorption on either side.
+steps:
+- id: inside
+  output: Absorb on the right when a belongs.
+- id: outside
+  output: Use complementary membership and absorb on the left.
+  after:
+  - inside

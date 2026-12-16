@@ -1,0 +1,34 @@
+id: top.dyadic.balls
+kind: explanation
+cluster: top-dyadic
+status: draft
+body: Compare the nested balls in Baire with the insertion in a gap. Which choice do you repeat
+  here? Is a distance supplied on X?
+source:
+  path: library/study/dyadic.html
+  first: 248
+  last: 250
+references: []
+requires:
+- atom: top.sep.regions
+  capability: read
+  reason: Separate whole closed regions by disjoint opens, without an extra singleton axiom.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the opens in the ambient space.
+- atom: top.family.compact
+  capability: read
+  reason: Read cl(V) as the smallest closed superset of V.
+- atom: top.dyadic.marks
+  capability: read
+  reason: Read a mark by its row and numerator, allowing more than one representation.
+- atom: top.baire.plan
+  capability: read
+  reason: For the Baire detour, read the nested sequence of balls.
+- atom: top.tube.choice
+  capability: read
+  reason: Identify the response chosen before recursion.
+relations:
+- relation: illuminates
+  target: top.baire.build.proof
+  reason: Look for a choice function before the recursive construction.

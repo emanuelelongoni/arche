@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can two switches give you a dial? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<style>
+  main { overflow-wrap: anywhere }
+  nav a, p a { display: inline }
+  nav { line-height: 2 }
+  .rule { color: var(--green); border-inline-start: .2rem solid; padding-inline-start: 1rem }
+  .row { display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; color: var(--green) }
+  .row b { background: #e6f3eb; border-radius: .4rem }
+  figure { margin-inline: 0 }
+</style>
+<script defer src="reader.js"></script>
+<header><strong>Archē</strong> Topology · Separation</header>
+<main>
+<div class="meta">Urysohn’s lemma <span>Draft</span></div>
+<h1>Can two switches give you a dial?</h1>
+<p class="lead">One light comes on in the cold room, another in the hot room.
+Out in the corridor both may be dark. Can you replace the lights with
+a needle that reads zero throughout one room, one throughout the other,
+and moves continuously everywhere?</p>
+<nav class="note" aria-label="Ways in">
+<a href="#dial">Build a dial</a> ·
+<a href="#line">Read a real example</a> ·
+<a href="#reverse">Test a change</a>
+</nav>
+<fieldset>
+<legend>Choose a start</legend>
+<label><input name="start" type="radio" value="learn" checked> Remind me about open sets</label>
+<label><input name="start" type="radio" value="known"> I know open sets</label>
+</fieldset>
+<div class="guided">
+<p>In a topological space X you specify which sets are open.
+Include X and the empty set, and allow arbitrary unions and finite
+intersections of opens. A closed set is the complement of an open.
+The closure cl(V) is the smallest closed set containing V.
+Continuity means the inputs giving readings in any open set
+themselves form an open set. This set of inputs is the inverse image.</p>
+</div>
+<p class="note">Bring sets, induction and real inequalities.
+Choose hints separately and compare your own solution. Keep this tab open.
+Notes stay here until reload. No upload or marking. With scripts off,
+browser search may reveal answers. Later tasks give away some choices.</p>
+<section id="dial" aria-labelledby="dial-title">
+<h2 id="dial-title">Two regions, one reading</h2>
+<p>A space X is <strong>normal</strong> here if every two disjoint
+closed sets lie in disjoint open sets, one open covering each.
+We make no assumption about closed singletons. Take any such space
+and disjoint closed A and B in it. Either may be empty. Write cl(V) for the smallest closed set containing V.</p>
+<p class="rule">Construct a continuous real function f on X with
+values in [0,1], zero on A and one on B. Use opens indexed by
+dyadic marks k/2<sup>n</sup> for nonnegative integers k,n. Show how
+to put a new open between two old ones and why previous choices agree.
+Check both endpoints and the inverse images of both kinds of open rays
+(−∞,t) and (t,∞) for every real t.</p>
+<label for="dial-note">What should a test at the halfway mark tell you?</label>
+<textarea id="dial-note" rows="4" autocomplete="off"></textarea>
+<details><summary>Hint 1 · Make room</summary><div>
+<p>When a closed set F lies in an open O, separate F from the outside
+of O. Can you fit an open V around F with even its closure inside O?
+What could serve as F at the next step?</p>
+</div></details>
+<details><summary>Hint 2 · Treat a mark as a deadline</summary><div>
+<p>Let U(r) mean “admitted by r”. Fit the closure of each earlier
+open inside each later one. Start with U(1) = X ∖ B. Take the infimum
+of the marks admitting x with 1 always available. To certify a high
+reading, try missing the closure of an earlier open.</p>
+</div></details>
+<details class="solution"><summary>Full solution · Build and test the dial</summary><div>
+<h3>What would count as a reading?</h3>
+<p>Think of a door opening gradually. Let U(r) consist of the points
+already through by mark r. An early admission should certify a low
+reading. A high reading needs evidence too. We want to be able to
+stand <em>outside a closed set</em> and know we are still waiting.
+That is why we leave room for the entire closure.</p>
+<h3>Shrink once, then use the same move again</h3>
+<p>Write F ⊆ O with F closed and O open. By normality put F and
+X ∖ O in disjoint opens V and W respectively. The closed set X ∖ W
+contains V, so it contains cl(V). Since W covers X ∖ O we have</p>
+<p class="rule">F ⊆ V ⊆ cl(V) ⊆ X ∖ W ⊆ O.</p>
+<p>Start with U(1) = X ∖ B, open since B is closed. Shrink around
+F = A, closed and disjoint from B, to get V = U(0). For convenience
+continue the integer row beyond 1 by putting X at every larger integer.
+So the closure at each mark fits inside the next open.</p>
+<figure>
+<div aria-hidden="true">
+<p class="row"><span>0</span><span></span><span></span><span></span><span>1</span></p>
+<p class="row"><span>0</span><span></span><b>½</b><span></span><span>1</span></p>
+<p class="row"><span>0</span><b>¼</b><span>½</span><b>¾</b><span>1</span></p>
+</div>
+<figcaption class="note">Between 0 and 1 insert ½. Keep all three,
+then insert ¼ and ¾ in the gaps. Shading picks out each new mark.</figcaption>
+</figure>
+<p>Row n uses denominator 2<sup>n</sup>. On doubling the denominator,
+copy every old open to its even numerator 2k. At odd numerator 2k + 1,
+between old neighbours p and q, shrink with F = cl(U(p)) and O = U(q).
+Use classical choice to fix a response for each such pair. The new open V satisfies</p>
+<p class="rule">cl(U(p)) ⊆ V and cl(V) ⊆ U(q).</p>
+<p>Those two checks exhaust the new adjacent pairs. Induction therefore
+keeps every row open and nested with room. To compare any two marks,
+copy both to the later row. Doubling a numerator and denominator leaves
+the fraction unchanged. Equal fractions now have the same numerator
+and hence the same open. For p &lt; q, chain the adjacent inclusions,
+using that a set lies in its closure at each intervening step. Thus
+cl(U(p)) ⊆ U(q) however far apart the marks were first chosen.</p>
+<h3>Could a needle slip between the marks?</h3>
+<p>For any 0 ≤ a &lt; b we need a mark strictly between. By the
+Archimedean property take d = 2<sup>n</sup> larger than 1/(b − a).
+Take k = ⌊da⌋ + 1. The floor is the greatest integer at most da. Add one even when da is integral.
+Then da &lt; k ≤ da + 1 &lt; db. Dividing by d gives the mark.</p>
+<h3>Read the dial</h3>
+<p>For each x collect its admission marks and put in a fallback 1.</p>
+<p class="rule">S(x) = {1} ∪ {r dyadic ≥ 0 | x ∈ U(r)}.<br>
+f(x) = inf S(x).</p>
+<p>Use the completeness of the real order. The set contains 1 and
+has lower bound 0, so its greatest lower bound exists and lies in [0,1].
+We never asked for a first admission. Even a point missing U(1)
+can take the fallback.</p>
+<p>On A, admission at 0 forces f(x) = 0. On B, admission at any r &lt; 1
+would put x in U(1) = X ∖ B. So every entry is at least 1,
+and f(x) = 1. This argues point by point, even when a region is empty.</p>
+<h3>Two open tests</h3>
+<p><strong>Low readings, f &lt; t.</strong> If t &gt; 1 take all of X.
+Otherwise f(x) &lt; t exactly when some member of S(x) is below t.
+Indeed, without one t would be a lower bound. Conversely the infimum
+lies below or at every member. The fallback cannot do this job.
+So take the union of U(r) over marks r &lt; t. It is open,
+including the empty union when t ≤ 0.</p>
+<p><strong>High readings, f &gt; t.</strong> If t &lt; 0 take all of X.
+Otherwise take the union of X ∖ cl(U(r)) over t &lt; r &lt; 1.
+Here is why this more delicate test works.</p>
+<p>If x misses cl(U(r)), no mark below r admits x by nesting.
+The fallback is at least r too. Hence f(x) ≥ r &gt; t.</p>
+<p>Conversely suppose f(x) &gt; t. Fit two marks
+t &lt; r &lt; s &lt; f(x), first choosing r and then s by the floor argument.
+The mark s is too early to admit x. Since cl(U(r)) ⊆ U(s), x misses
+cl(U(r)). This is the use of the room we left. The union is open,
+and empty if t ≥ 1.</p>
+<p>By the open ray criterion for the usual real topology f is continuous.
+We have proved Urysohn’s lemma. The two lights supplied one separation.
+The needle used normality again in every new gap.</p>
+<p><a href="#dial-note">Retry the dial</a> and underline the one
+place the second intermediate mark earned its keep.
+<a href="#dial">Return to the dial question</a> ·
+<a href="#line">Try a concrete reading</a></p>
+</div></details>
+</section>
+<section id="line" aria-labelledby="line-title">
+<h2 id="line-title">The real line</h2>
+<p>Imagine walking along the ordinary real line. Take A where x ≤ −1
+and B where x ≥ 1. At every dyadic mark r = k/2<sup>n</sup>
+(k,n nonnegative integers), admit exactly the points x &lt; r into U(r).
+Include 1 among the possible readings even if no door has opened.</p>
+<p class="rule">Check that A and B are disjoint closed sets, U(0)
+covers A, U(1) is the complement of B and the opens satisfy
+cl(U(r)) ⊆ U(s) for r &lt; s. Recover a formula for
+f(x) = inf({1} ∪ {r | x &lt; r, r dyadic ≥ 0}).
+Why is it continuous, with the right endpoints?
+At x = 0, does any admission mark attain the reading?</p>
+<p class="note">Here cl means closure. The infimum is the greatest
+number below or equal to every entry. You may use the two open ray tests
+for nested opens and the existence of a dyadic mark between any two
+distinct nonnegative reals. Both are proved in the dial solution.</p>
+<label for="line-note">What is your formula at the very first mark?</label>
+<textarea id="line-note" rows="4" autocomplete="off"></textarea>
+<details><summary>Hint 1 · Check the boundary</summary><div>
+<p>Which closed ray is a convenient container for the open ray ending at r?
+Which set then contains the entire closed ray?</p>
+</div></details>
+<details><summary>Hint 2 · Leave no gap</summary><div>
+<p>For 0 ≤ x &lt; 1, imagine a gap between x and a larger reading.
+Can you put an admission mark strictly between them?
+For x ≤ 0 try starting that gap at zero.</p>
+</div></details>
+<details class="solution"><summary>Full solution · Find the turn of the needle</summary><div>
+<h3>Check the doors</h3>
+<p>The two closed rays are disjoint since −1 &lt; 1.
+The opens are ordinary rays with A inside U(0) and U(1) = ℝ ∖ B.
+For r &lt; s the closed ray ending at r contains U(r),
+so cl(U(r)) lies in that closed ray, hence inside U(s).</p>
+<h3>Read all three stretches</h3>
+<p>Every entry is nonnegative, with 1 always available.
+When x ≤ 0 a positive reading would leave room for a dyadic mark
+strictly between 0 and the reading. That mark would admit x,
+contradicting the infimum. The reading is 0. At x = 0 even the mark
+0 fails the strict test, so no admission attains this reading.</p>
+<p>When 0 &lt; x &lt; 1, every entry is at least x, including 1.
+A reading larger than x would leave room for a mark strictly between
+them. That earlier mark would admit x, a contradiction. The reading is x.</p>
+<p>When x ≥ 1 no mark below 1 admits x, so the reading is 1.
+Thus the needle rests at zero on A, follows x between 0 and 1 and
+rests at one on B. The two open ray tests apply to the checked
+nesting, so this function is continuous.</p>
+<p><a href="#line-note">Retry the line</a> ·
+<a href="#reverse">Test the other direction</a> ·
+<a href="#dial">Return to the dial</a> and check why asking for
+the first admission would have cost a point.</p>
+</div></details>
+</section>
+<section id="reverse" aria-labelledby="reverse-title">
+<h2 id="reverse-title">Run the doors backwards?</h2>
+<p>On the ordinary real line let A be the points x ≤ −1 and B the points
+x ≥ 1. You may choose any opens V(r) indexed by nonnegative dyadics
+r = k/2<sup>n</sup>, k,n nonnegative integers. Keep A ⊆ V(0)
+and V(1) = ℝ ∖ B, but require</p>
+<p class="rule">cl(V(s)) ⊆ V(r) whenever r &lt; s.</p>
+<p>Here cl denotes closure. Set f(x) = inf({1} ∪ {r | x ∈ V(r)}),
+the greatest number below or equal to every entry.
+Must the reading on B still be one? Prove it or exhibit a family,
+check every condition and compute a wrong reading. Identify the
+inclusion the original endpoint argument needs.</p>
+<label for="reverse-note">Which point would you watch?</label>
+<textarea id="reverse-note" rows="4" autocomplete="off"></textarea>
+<details><summary>Hint 1 · Watch the edge</summary><div>
+<p>Where could the leftmost point of B be at time zero?
+Could the requirement at mark 1 leave it free to enter earlier?</p>
+</div></details>
+<details><summary>Hint 2 · Move one endpoint</summary><div>
+<p>Try open left rays ending at 2 − r. Check the entire closure
+against the next ray before computing the reading.</p>
+</div></details>
+<details class="solution"><summary>Full solution · Check the endpoint</summary><div>
+<h3>Check the proposal on its own terms</h3>
+<p>The two closed rays are disjoint since −1 &lt; 1. Take the open
+ray V(r) = {x | x &lt; 2 − r}. At mark zero its endpoint is 2,
+so it includes A. At 1 it ends at 1 as required.
+For r &lt; s the closure of V(s) is contained in the closed ray
+ending at 2 − s, which lies below 2 − r. Thus the reversed condition
+holds at every pair.</p>
+<p>Yet x = 1 belongs to B and also to V(0). Its reading is zero,
+since 0 occurs and nothing smaller can. To force a reading of one
+on B we needed every earlier V(r) inside V(1). Reversing the
+nesting destroyed exactly that guarantee.</p>
+<p><a href="#reverse-note">Retry the reversal</a> ·
+<a href="#dial">Return to the dial</a> and point to the second
+use of the same direction, in the test for high readings.</p>
+<p class="note">Stop here. Extending an arbitrary bounded continuous
+function from a closed set is a separate problem, Tietze extension.</p>
+</div></details>
+</section>
+<h2>Take a detour</h2>
+<p class="note">Each link opens separately. Close that tab to keep your notes.</p>
+<p><a target="_blank" rel="noopener" href="separation.html#shrink">Shrinking a closed region</a>
+asks for both directions. Return and write down which direction
+you need for one new gap. If you have tried complete metric spaces,
+<a target="_blank" rel="noopener" href="baire.html#book">Compare Baire’s construction</a>.
+Which choice do you repeat here? Is a distance on X available?</p>
+<p><a target="_blank" rel="noopener" href="polarity.html#keys">The porter’s keys</a>
+offers another meaning of “closed”. Use only the table of doors
+and keys. Back here, point out where we specifically need an
+<em>open complement</em>. The comparison is a question about
+what a proof uses, with no transfer of the table’s rules.</p>
+<details class="evidence"><summary>Sources and evidence · contains answers</summary><div>
+<p>This treatment of Urysohn’s lemma and the three exercises are
+original to Archē. The <a target="_blank" rel="noopener" href="../evidence/dyadic.md">Proof guide</a>
+locates the sources, supplied facts and certificates.</p>
+<p><a target="_blank" rel="noopener" href="../atoms/top-dyadic/top.dyadic.build.proof.yaml">Dyadic recursion</a> ·
+<a target="_blank" rel="noopener" href="../atoms/top-dyadic/top.dyadic.high.proof.yaml">High readings</a> ·
+<a target="_blank" rel="noopener" href="../atoms/top-dyadic/x.top.dyadic.line.solution.yaml">Line solution</a> ·
+<a target="_blank" rel="noopener" href="../atoms/top-dyadic/top.dyadic.reverse.witness.yaml">Reversed family</a> ·
+<a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Dyadic.lean">Lean source</a> ·
+<a target="_blank" rel="noopener" href="../../tests/dyadic.lean">Import test</a></p>
+<p>Close the extra tab to return here.
+<a href="#dial-note">Resume the dial</a> ·
+<a href="#line-note">Resume the line</a> ·
+<a href="#reverse-note">Resume the reversal</a></p>
+</div></details>
+</main>
+</html>

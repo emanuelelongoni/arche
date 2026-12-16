@@ -1,0 +1,43 @@
+id: top.dyadic.ends.proof
+kind: proof
+cluster: top-dyadic
+status: draft
+body: Use admission at zero on A. At x ∈ B no admission before 1 is possible since every earlier
+  open lies inside U(1). Hence 1 itself is a lower bound.
+source:
+  path: library/study/dyadic.html
+  first: 122
+  last: 124
+references: []
+requires:
+- atom: top.dyadic.reading
+  capability: read
+  reason: Use the infimum of all admissions together with the fallback 1.
+- atom: top.dyadic.marks
+  capability: read
+  reason: Read a mark by its row and numerator, allowing more than one representation.
+- atom: top.dyadic.bounds.proof
+  capability: apply
+  reason: Apply the bounds 0 and 1 to the reading, even at points missing U(1).
+- atom: top.family.compact
+  capability: apply
+  reason: Use containment in the closure and minimality inside any closed container.
+- atom: top.dyadic.infimum
+  capability: apply
+  reason: Use the greatest lower bound of a nonempty bounded-below set of reals.
+- atom: top.net.arithmetic
+  capability: read
+  reason: Read natural indices starting at zero and real fractions with positive denominator.
+proves: top.dyadic.ends
+steps:
+- id: left
+  output: Admission at 0 and nonnegativity give equality.
+- id: right
+  output: Exclude earlier admissions and squeeze by the fallback.
+  after:
+  - left
+lean:
+  path: lean/Arche/Lessons/Dyadic.lean
+  declaration: Arche.Dial.ends
+  scope: Both endpoints for every point. Only forward nesting and the two boundary conditions are
+    used.

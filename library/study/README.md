@@ -73,6 +73,13 @@ to one square and match the resulting quotients. Try a
 work offline. Keep the tab open to retain your attempt.
 The [proof guide](../evidence/factors.md) contains answers.
 
+[Can two switches give you a dial?](dyadic.html) starts with
+[two closed regions](dyadic.html#dial). Try the
+[real line](dyadic.html#line) or [a reversal](dyadic.html#reverse)
+directly. Keep the tab open for notes. Each question and its hints
+work offline without scripts. The [proof guide](../evidence/dyadic.md)
+includes answers.
+
 [How much can you see through a window?](windows.html) asks which
 pieces stay open. Try the [window test](windows.html#window),
 a [switchboard](windows.html#switch) or the [path question](windows.html#paths).

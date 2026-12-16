@@ -1,0 +1,72 @@
+id: x.top.dyadic.reverse
+kind: problem
+cluster: top-dyadic
+status: draft
+body: On ℝ take A where x ≤ −1 and B where x ≥ 1. Open V(r) for nonnegative dyadic marks must satisfy
+  A ⊆ V(0), V(1) = ℝ ∖ B and cl(V(s)) ⊆ V(r) whenever r < s. Must the infimum of admissions together
+  with 1 be one on B? Prove it or check a counterexample and compute a wrong value. Identify the
+  inclusion needed at B.
+source:
+  path: library/study/dyadic.html
+  first: 205
+  last: 223
+references: []
+requires:
+- atom: top.dyadic.rooms
+  capability: read
+  reason: Use the fixed real rays ending at −1 and beginning at 1.
+- atom: top.family.line
+  capability: read
+  reason: Read the real line with its usual interval topology.
+- atom: top.dyadic.marks
+  capability: read
+  reason: Read a mark by its row and numerator, allowing more than one representation.
+- atom: top.dyadic.reading
+  capability: read
+  reason: Use the infimum of all admissions together with the fallback 1.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the opens in the ambient space.
+- atom: top.family.compact
+  capability: read
+  reason: Read cl(V) as the smallest closed superset of V.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness in X by open complement.
+task:
+  tools: Check all marks, even when testing only one point.
+  hints:
+  - prompt: Where could the leftmost point of B be at time zero?
+    requires:
+    - atom: top.dyadic.rooms
+      capability: read
+      reason: Use the fixed real rays ending at −1 and beginning at 1.
+    - atom: top.dyadic.marks
+      capability: read
+      reason: Read a mark by its row and numerator, allowing more than one representation.
+    - atom: top.family.line
+      capability: read
+      reason: Read the real line with its usual interval topology.
+    - atom: top.limits.continuity
+      capability: read
+      reason: Read the opens in the ambient space.
+  - prompt: Try left rays ending at 2 − r. Check each closure before computing the reading.
+    requires:
+    - atom: top.dyadic.rooms
+      capability: read
+      reason: Use the fixed real rays ending at −1 and beginning at 1.
+    - atom: top.dyadic.marks
+      capability: read
+      reason: Read a mark by its row and numerator, allowing more than one representation.
+    - atom: top.family.line
+      capability: read
+      reason: Read the real line with its usual interval topology.
+    - atom: top.dyadic.reading
+      capability: read
+      reason: Use the infimum of all admissions together with the fallback 1.
+    - atom: top.family.compact
+      capability: read
+      reason: Read cl(V) as the smallest closed superset of V.
+    - atom: top.net.arithmetic
+      capability: read
+      reason: Read natural indices starting at zero and real fractions with positive denominator.

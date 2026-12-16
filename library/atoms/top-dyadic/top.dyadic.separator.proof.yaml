@@ -1,0 +1,67 @@
+id: top.dyadic.separator.proof
+kind: proof
+cluster: top-dyadic
+status: draft
+body: Produce the grid using normality, then take the infimum with the fallback. The interval bounds
+  and boundary conditions give the requested values. Both open ray tests apply, so this same function
+  is continuous.
+source:
+  path: library/study/dyadic.html
+  first: 79
+  last: 144
+references: []
+requires:
+- atom: top.sep.regions
+  capability: read
+  reason: Separate whole closed regions by disjoint opens, without an extra singleton axiom.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness in X by open complement.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read continuity and inverse images of open sets.
+- atom: top.family.line
+  capability: read
+  reason: Read the real line with its usual interval topology.
+- atom: top.dyadic.marks
+  capability: read
+  reason: Read a mark by its row and numerator, allowing more than one representation.
+- atom: top.family.compact
+  capability: read
+  reason: Read cl(V) as the smallest closed superset of V.
+- atom: top.dyadic.reading
+  capability: read
+  reason: Use the infimum of all admissions together with the fallback 1.
+- atom: top.dyadic.build.proof
+  capability: apply
+  reason: Construct the coherent opens by shrinking in every gap.
+- atom: top.dyadic.bounds.proof
+  capability: apply
+  reason: Apply the bounds 0 and 1 to the reading, even at points missing U(1).
+- atom: top.dyadic.ends.proof
+  capability: apply
+  reason: Read the zero and one values on the original regions.
+- atom: top.dyadic.continuous.proof
+  capability: apply
+  reason: Use the two ray tests on this family to deduce continuity.
+proves: top.dyadic.separator
+steps:
+- id: build
+  output: Obtain the coherent, nested family.
+- id: read
+  output: Take its reading, bounded between 0 and 1.
+  after:
+  - build
+- id: ends
+  output: Check both prescribed values.
+  after:
+  - read
+- id: rays
+  output: Obtain continuity for this witness.
+  after:
+  - ends
+lean:
+  path: lean/Arche/Lessons/Dyadic.lean
+  declaration: Arche.Dial.separate
+  scope: Arbitrary universe and space with normality expressed using M067 Protect on every closed
+    set. No metrisability or compactness.

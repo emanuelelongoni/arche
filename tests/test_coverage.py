@@ -168,6 +168,9 @@ def test_smiths_two_challenges_share_a_passage_without_a_numbered_start():
     assert report["detail"]["informal"]["S.p132-135.q01"]["parts"]["intact"]["solutions"] == [
         "cat.products.readings.solution"]
     swap = report["detail"]["informal"]["S.p132-135.q02"]["parts"]
+    assert report["formal"]["checks"]["cat.products.crossed.proof"]["status"] == "scope-limited"
+    assert swap["intact"]["step"]["id"] == "inverse"
+    assert swap["intact"]["match_status"] == "matched"
     assert swap["intact"]["solutions"] == ["cat.products.swap.solution"]
     assert swap["rehearsal"]["solutions"] == ["cat.products.rehearsal.solution"]
     assert swap["desks"]["solutions"] == ["cat.products.desks.solution"]
@@ -326,3 +329,4 @@ def test_smith_earlier_comparison_stays_with_its_own_source_passage():
     assert earlier["S.p120-123.order"]["parts"] == ["order", "reversal"]
     assert earlier["S.p120-123.order"]["pdf"] == [123, 123]
     assert report["formal"]["proofs"]["linked"] == 1
+    assert report["formal"]["checks"]["cat.products.order.proof"]["status"] == "scope-limited"

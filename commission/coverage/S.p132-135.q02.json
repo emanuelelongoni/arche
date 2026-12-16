@@ -1,0 +1,28 @@
+{
+  "guide": "library/evidence/product-swap.md",
+  "imports": {
+    "cat.products.crossed.proof": {
+      "revision": "74eb38afd28063e127342a3807acdeeb4276e5c7",
+      "test": "tests/product_swap.lean",
+      "result": "passed",
+      "declaration": "Arche.ProductSwap.triangles",
+      "sha256": "4eab604bf1dad27cc5ff52f8bf0cbacaca95e38422222e6563e5ef3afb311e79",
+      "evidence": "library/evidence/product-swap.md",
+      "scope": "Any two chosen binary products in opposite orders, all four triangles and both inverse equations. The self-map comparisons use PairCodes.stay."
+    }
+  },
+  "parts": {
+    "intact": {
+      "step": {
+        "argument": "cat.products.crossed.proof",
+        "id": "inverse",
+        "remaining": "Independently check the two pasted diagrams and the order of the four composites."
+      },
+      "matches": {
+        "S.p132-135.q02": "The requested order-changing isomorphism follows from the construction with just the two chosen products.",
+        "S.p132-135.q02.answer": "The final inverse check uses both crossings. The second round trip is expanded from the symmetric case in the printed proof."
+      },
+      "match_sha256": "423ea57270adbf7ca6e9891b150760d74a872e19299a49726e4ad743537a2c43"
+    }
+  }
+}

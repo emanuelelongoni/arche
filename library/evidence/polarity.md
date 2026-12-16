@@ -105,3 +105,45 @@ direction against inclusion of that image. Check current claims before
 opening the successor. Independent mathematical, source and assembled
 readings of the actual revision and owner acceptance remain pending.
 All drafts retain their original status.
+
+## Reproduce the writer checks
+
+Use the [study preview setup](../study/README.md) for Playwright. From the repository root run
+
+```sh
+NODE_PATH="$PWD/build/study/node_modules" node --test tests/polarity.test.cjs
+python3 tools/source.py cat.polarity.rectangle.proof
+python3 tools/source.py cat.polarity.lost
+python3 tools/work.py coverage --edition S --passage S.p396-399 --unit S.p396-399
+python3 tools/validate.py
+python3 tools/gen_anchor_check.py --check
+python3 tools/validate_atoms.py --report
+python3 -m pytest -q tests/test_polarity.py
+mkdir -p build
+python3 tools/validate_atoms.py --lean-checks > build/polarity-imports.lean
+cd lean
+export LEAN_NUM_THREADS=2
+lake exe cache get
+lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda
+lake env lean ../tests/polarity.lean
+lake env lean --stdin < ../build/polarity-imports.lean
+```
+
+With a separate copy of the pinned Lake cache, Lean 4.37.0-rc1, Mathlib
+`6ebcce37335b` and TauCeti `1ecb9b509a56`, the project and both TauCeti
+targets built on the integration base `092714a5`. The public import passed
+with 18 axiom inspections. Only `propext`, `Quot.sound` and `Classical.choice`
+appeared. The rectangle itself needed none. The witness and the finite
+exhaustion are Lean proofs. There was no separate finite replay.
+
+The proof records fingerprint 15 proof imports at `4acee208`. The Lean
+inputs are unchanged since the build at `28b44ad9`, and the generated
+declaration list matches the list checked there. All seven source maps
+matched the supplied edition by digest, with 25 printed positions checked
+against the text. The catalogue and frozen graph passed, as did the anchor
+check. The new cluster has 45 drafts with explicit requirements, 15 proofs
+with exact targets and 13 reasoned links. Five focused Python tests and
+eight narrow offline browser tests exercise the public route, the
+three direct entries, both scripting modes, graduated hints, the order
+and field detours and keyboard visits to the evidence with notes intact.
+The full Python suite is left to integration.

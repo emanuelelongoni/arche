@@ -55,3 +55,24 @@ def test_the_poset_proofs_are_distinct_from_the_general_arguments():
         assert source["appearances"] == ["arche.polarity." + arch]
     interlude = read("source.py", "cat.polarity.interlude")
     assert interlude["occurrences"]["S.p436-437.pause"]["pdf"] == [436, 436]
+
+
+def test_public_imports_cover_each_relation_argument_by_its_own_scope():
+    for block, claims in [
+        ("S.p388-391", {"halfway": "halfway", "dual": "covariant"}),
+        ("S.p392-395", {"bounds": "bounds", "reversing": "reversing", "interior": "interior"}),
+        ("S.p396-399", {"chart": "chart", "lists": "closedLists", "rectangle": "rectangle",
+                        "closures": "closures", "images": "images", "reflect": "reflectClosed",
+                        "complement": "books"}),
+        ("S.p400-403", {"adjunction": "toAdjunction"}),
+        ("S.p416-419", {"triangles": "triangles"}),
+        ("S.p428-431", {"monad": "tripMonad"}),
+    ]:
+        report = read("work.py", "coverage", "--edition", "S", "--passage", block, "--unit", block)
+        checks = report["formal"]["checks"]
+        for claim, declaration in claims.items():
+            entry = checks[f"cat.polarity.{claim}.proof"]
+            assert entry["declaration"] == "Arche.Polarity." + declaration
+            assert entry["test"] == "tests/polarity.lean"
+            assert entry["status"] == "scope-limited"
+        assert report["release"]["completed"] == 0

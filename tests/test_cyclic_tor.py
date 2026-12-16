@@ -87,3 +87,18 @@ def test_recovering_cycles_and_numbering_them_can_be_studied_separately():
         else:
             assert inputs["mod.tor.spacing.proof"] == "apply"
             assert inputs["mod.tor.cyclic.proof"] == "apply"
+
+
+def test_public_coverage_keeps_both_tasks_and_the_first_variable_derivation():
+    report = run_tool("work.py", "coverage", "--edition", "A", "--unit", "A.p531-534")
+    assert report.returncode == 0, report.stderr + report.stdout
+    result = json.loads(report.stdout)
+    parts = result["detail"]["passage_maps"]["A.p531-534.cyclic-tor"]["parts"]
+    for task in ["echo", "swap"]:
+        assert parts[task]["solutions"] == ["x.mod.tor." + task + ".solution"]
+    for part in ["calibrate", "trace", "row", "recover", "spacing", "cyclic"]:
+        check = result["formal"]["checks"]["mod.tor." + part + ".proof"]
+        assert check["status"] == "scope-limited"
+        assert check["test"] == "tests/cyclic-tor.lean"
+        assert check["declaration"] == "Arche.CyclicTor." + part
+    assert result["release"]["completed"] == 0

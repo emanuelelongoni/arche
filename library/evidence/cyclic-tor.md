@@ -146,3 +146,25 @@ lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTh
 lake env lean ../tests/cyclic-tor.lean
 lake env lean --stdin < .lake/tor-atoms.lean
 ```
+
+## Author checks
+
+On the inputs at `590f82ae` over `f239d10b`, a pinned project build
+using an isolated copy of the matching Lake cache completed 18,583 jobs.
+Lean 4.37.0-rc1, Mathlib `6ebcce37` and TauCeti `1ecb9b50` match the
+project pins. The public importer passed with both TauCeti modules,
+the stated types and 16 declaration dependency checks. The axiom
+check allows only `propext`, `Classical.choice` and `Quot.sound`.
+The aggregate import checked all 861 curated names.
+[The coverage record](../../commission/coverage/A.p531-534.cyclic-tor.json)
+indexes the six proof targets. The importer also checks the witness
+and both solutions. All finite arithmetic was checked within Lean.
+There is no independent computational replay.
+
+The graph and anchor checks passed. The catalogue reports 26 drafts,
+six exact proof targets, 26 prerequisite lists and two reasoned links.
+The source resolver matched the private edition. Playwright 1.65.2
+passed six offline Chromium checks at 320 pixels with and without
+scripts, including direct entry, disclosures, keyboard detours and
+retention of both notes. Independent mathematical and teaching readings
+of the proposed revision, integration and owner acceptance remain open.

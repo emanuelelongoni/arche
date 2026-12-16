@@ -1,0 +1,28 @@
+id: grp.carry.tables
+kind: statement
+cluster: carry
+status: draft
+body: In each machine write s(0) = 0 and u = s(1). On the dial all possibilities are 1 and 3, on the
+  pair (0,1) and (1,1). In input order 00,01,10,11 the dial gives 0,0,0,1 for either u, the pair 0,0,0,0
+  for either u.
+source:
+  path: library/study/carry.html
+  first: 56
+  last: 67
+references: []
+requires:
+- atom: grp.carry.machines
+  capability: read
+  reason: Fix the two laws, inclusion maps and projections onto the visible change.
+- atom: grp.extensions.section
+  capability: read
+  reason: Interpret πs = id and normalisation at the identity.
+- atom: grp.carry.entry
+  capability: read
+  reason: Measure the difference by its unique kernel label on the left.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute in the cyclic coordinates, keeping each modulus fixed.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Add both lamp coordinates independently and read the injection and projection.

@@ -1,0 +1,88 @@
+id: x.mod.tor.echo.solution
+kind: solution
+cluster: cyclic-tor
+status: draft
+body: Read the tensors by a ⊗ x ↦ ax with inverse x ↦ 1 ⊗ x. The tensor arrow gives 6x. On the eight
+  marks this gives 0,6,4,2,0,6,4,2. One tap is visible and four give 24 steps. The integer kernel
+  was zero by cancellation. The tensor identifies 0 and 4. Resolve C₆ by multiplication by six between
+  two copies of ℤ followed by reduction. Removing C₆ and tensoring leaves zero incoming boundaries,
+  so Tor₁ consists of the two cycles 0,4 included in C₈. The map from C₂ taking 0 to 0 and 1 to 4
+  respects sums because 4 + 4 = 0 and hits each cycle once.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: echo.solution
+references:
+- arche.tor.echo.answer
+requires:
+- atom: x.mod.tor.echo
+  capability: read
+  reason: Keep the six repeats and the eight input marks in view.
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples for both scalar actions.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Take kernels and images of linear maps of ℤ-modules.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Lift a residue to an integer and use the divisibility test for zero.
+- atom: mod.tor.tensor
+  capability: apply
+  reason: Slide integers across the tensor sign and check maps on the generating symbols.
+- atom: mod.tor.resolution
+  capability: apply
+  reason: Put free terms in degrees 1 and 0, with zero terms higher up.
+- atom: mod.balance.complex
+  capability: apply
+  reason: Use homological degrees with arrows towards lower degrees.
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: Take 1 as basis of ℤ and the empty basis for zero.
+- atom: mod.balance.exact
+  capability: apply
+  reason: Compare incoming image with outgoing kernel.
+- atom: mod.tor.recipe
+  capability: apply
+  reason: Resolve the first factor and take degree-one homology after tensoring.
+- atom: mod.balance.homology
+  capability: apply
+  reason: Form the quotient of cycles by incoming boundaries.
+- atom: mod.tor.calibrate.proof
+  capability: apply
+  reason: Convert on both sides by the inverse maps between tensors and residues.
+- atom: mod.tor.trace.proof
+  capability: apply
+  reason: Read the actual tensor arrow as multiplication on residues.
+- atom: mod.tor.preserve.witness
+  capability: apply
+  reason: Use the entire eight-mark computation, including the collision.
+- atom: mod.tor.row.proof
+  capability: apply
+  reason: Use the exact free row ending in reduction modulo m.
+- atom: mod.tor.recover.proof
+  capability: apply
+  reason: Identify degree one with the kernel and include it into the input dial.
+- atom: grp.factors.linear
+  capability: apply
+  reason: Use an additive isomorphism as an integer linear labelling of the successful inputs.
+solves: x.mod.tor.echo
+steps:
+- id: read
+  output: Use the table and collision.
+- id: resolve
+  output: Identify homology with cycles.
+  after:
+  - read
+- id: label
+  output: Send one to four and check all sums and both images.
+  after:
+  - resolve
+- id: return
+  output: Include the two classes back in the dial.
+  after:
+  - label
+lean:
+  path: lean/Arche/Lessons/CyclicTor.lean
+  declaration: Arche.CyclicTor.echo
+  scope: Full collision and recovery with a two-element labelling by the residue class of four and
+    the inclusion range.

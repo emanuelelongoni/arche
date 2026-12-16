@@ -36,6 +36,7 @@ import Arche.Lessons.Cosets.Poincare
 import Arche.Lessons.Cosets.QuotientByCentre
 import Arche.Lessons.Cosets.QuotientGroup
 import Arche.Lessons.Cosets.SubgroupProducts
+import Arche.Lessons.CyclicTor
 import Arche.Lessons.Actions.OrbitStabiliser
 import Arche.Lessons.Actions.Pointed
 import Arche.Lessons.Actions.SwapClasses

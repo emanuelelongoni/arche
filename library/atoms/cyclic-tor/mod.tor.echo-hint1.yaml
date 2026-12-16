@@ -1,0 +1,17 @@
+id: mod.tor.echo-hint1
+kind: explanation
+cluster: cyclic-tor
+status: draft
+body: How many steps make a whole number of turns? Apply that test to the total repeats.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: echo-hint1
+references:
+- arche.tor.echo
+requires:
+- atom: x.mod.tor.echo
+  capability: read
+  reason: Keep the six repeats and the eight input marks in view.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Lift a residue to an integer and use the divisibility test for zero.

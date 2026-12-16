@@ -1,0 +1,18 @@
+id: mod.tor.swap-hint1
+kind: explanation
+cluster: cyclic-tor
+status: draft
+body: What divides the total number of steps for a whole number of turns? Which part of that divisor
+  does each tap supply?
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: swap-hint1
+references:
+- arche.tor.swap
+requires:
+- atom: x.mod.tor.swap
+  capability: read
+  reason: Use the original counts and retain both predictions.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Lift a residue to an integer and use the divisibility test for zero.

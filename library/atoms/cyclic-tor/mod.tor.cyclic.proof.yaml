@@ -1,0 +1,51 @@
+id: mod.tor.cyclic.proof
+kind: proof
+cluster: cyclic-tor
+status: draft
+body: Keep the cycles in view. For d = gcd(m,n), multiplication by n/d labels the subgroup of Cₙ killed
+  by m by the classes in C_d. The one-relation resolution identifies Tor₁ with that subgroup. Compose
+  this identification with the inverse labelling.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: cyclic.proof
+references:
+- arche.tor.swap.answer
+requires:
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples for both scalar actions.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Take kernels and images of linear maps of ℤ-modules.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Lift a residue to an integer and use the divisibility test for zero.
+- atom: mod.tor.recipe
+  capability: apply
+  reason: Resolve the first factor and take degree-one homology after tensoring.
+- atom: mod.balance.homology
+  capability: apply
+  reason: Form the quotient of cycles by incoming boundaries.
+- atom: mod.tor.spacing.proof
+  capability: apply
+  reason: Give all solutions cyclic coordinates by multiples of the spacing.
+- atom: mod.tor.recover.proof
+  capability: apply
+  reason: Identify degree one with the kernel and include it into the input dial.
+proves: mod.tor.cyclic
+steps:
+- id: label
+  output: Identify the killed subgroup linearly with C_d.
+- id: identify
+  output: Take degree-one homology to this subgroup.
+  after:
+  - label
+- id: compose
+  output: Use the inverse labelling.
+  after:
+  - identify
+lean:
+  path: lean/Arche/Lessons/CyclicTor.lean
+  declaration: Arche.CyclicTor.cyclic
+  scope: Linear isomorphism from Mathlib Tor′ for all positive cyclic orders to the residues modulo
+    their gcd.

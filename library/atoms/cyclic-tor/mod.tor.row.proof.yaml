@@ -1,0 +1,53 @@
+id: mod.tor.row.proof
+kind: proof
+cluster: cyclic-tor
+status: draft
+body: Ask what reduction forgets. Multiplication by m is injective by cancellation since m is positive.
+  Its image is precisely the multiples of m, the kernel of reduction. Every residue has a representative,
+  so reduction is onto. Use 1 as basis of each copy of ℤ and the empty basis for the zero terms.
+source:
+  path: library/sources/A.p531-534.cyclic-tor.json
+  part: row.proof
+references:
+- arche.tor.homology
+requires:
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use integer multiples for both scalar actions.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Take kernels and images of linear maps of ℤ-modules.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Lift a residue to an integer and use the divisibility test for zero.
+- atom: mod.tor.resolution
+  capability: apply
+  reason: Put free terms in degrees 1 and 0, with zero terms higher up.
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: Take 1 as basis of ℤ and the empty basis for zero.
+- atom: mod.balance.exact
+  capability: apply
+  reason: Compare incoming image with outgoing kernel.
+relations:
+- relation: illuminates
+  target: mod.present.cokernel
+  reason: This single relation presents the quotient by multiples of m. The grid calculation uses
+    two columns instead.
+proves: mod.tor.row
+steps:
+- id: cancel
+  output: Use m ≠ 0 on integers.
+- id: multiples
+  output: Translate vanishing into divisibility.
+  after:
+  - cancel
+- id: lift
+  output: Choose any integer representative.
+  after:
+  - multiples
+lean:
+  path: lean/Arche/Lessons/CyclicTor.lean
+  declaration: Arche.CyclicTor.row
+  scope: Injection, image equality and surjection. Used to construct the explicit projective resolution
+    on two copies of ℤ.

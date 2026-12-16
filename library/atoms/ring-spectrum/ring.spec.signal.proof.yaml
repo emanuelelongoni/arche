@@ -1,0 +1,37 @@
+id: ring.spec.signal.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+body: Membership of a² in a prime gives membership of a by primality. Conversely a in the prime gives
+  a² by absorption. Negate both sides to read the opens.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: signal.proof
+references:
+- arche.spec.thickening.answer
+requires:
+- atom: ring.spec.prime
+  capability: apply
+  reason: Split the square.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Multiply a member by itself.
+- atom: ring.spec.open
+  capability: apply
+  reason: Use nonmembership for the open.
+proves: ring.spec.signal
+lean:
+  path: lean/Arche/Lessons/Rings/Spectrum.lean
+  declaration: Arche.RingSpectrum.sameSignal
+  scope: Use mem_or_mem and mul_mem_left, then negate membership.
+steps:
+- id: prime
+  output: Split the square.
+- id: ideal
+  output: Absorb one factor.
+  after:
+  - prime
+- id: open
+  output: Pass to nonmembership.
+  after:
+  - ideal

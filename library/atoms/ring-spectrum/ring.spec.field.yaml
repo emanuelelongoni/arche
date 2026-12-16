@@ -1,0 +1,19 @@
+id: ring.spec.field
+kind: explanation
+cluster: ring-spectrum
+status: draft
+body: For the calculation use three quoted facts. The residues modulo 3 and modulo 5 are fields, nonzero
+  field elements have multiplicative inverses, and the kernel of a unital map to a field is prime.
+  The kernel consists of inputs sent to zero.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: field
+references:
+- arche.spec.fifteen
+requires:
+- atom: ring.residues.quotient
+  capability: read
+  reason: Use the unital convention and residue rings.
+- atom: ring.spec.prime
+  capability: read
+  reason: Apply the field test to get points of the spectrum.

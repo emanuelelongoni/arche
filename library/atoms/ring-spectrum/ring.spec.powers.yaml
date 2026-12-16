@@ -1,0 +1,18 @@
+id: ring.spec.powers
+kind: statement
+cluster: ring-spectrum
+status: draft
+body: For any prime P, if xⁿ ∈ P for a positive integer n, then x ∈ P. In particular every prime contains
+  every nilpotent.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: powers
+references:
+- R.p058-061.powers
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: Use a proper prime ideal in a commutative ring with identity.
+- atom: ring.spec.nil
+  capability: read
+  reason: Read the positive power condition.

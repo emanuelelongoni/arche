@@ -1,0 +1,19 @@
+id: ring.spec.closed
+kind: explanation
+cluster: ring-spectrum
+status: draft
+body: For an ideal I write V(I) for the primes containing I. Quote the closed-set description in the
+  Zariski topology, that every closed set is some V(I). Also use V(A + B) = V(A) ∩ V(B), and V(I)
+  = ∅ exactly when I is the whole ring. The sum consists of all a + b with a in A and b in B.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: closed
+references:
+- arche.spec.reverse
+requires:
+- atom: ring.spec.open
+  capability: read
+  reason: Use the Zariski topology.
+- atom: ring.split.ideals
+  capability: read
+  reason: Compare containment of entire ideals.

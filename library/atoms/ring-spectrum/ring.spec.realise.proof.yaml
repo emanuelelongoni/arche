@@ -1,0 +1,59 @@
+id: ring.spec.realise.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+body: Choose the side where e must vanish. Write Uᶜ = V(A), U = V(B). Then V(A + B) is empty so A
+  + B = R. Take a in A, b in B with a + b = 1. Each prime contains a outside U and b inside, so all
+  contain ab. By the nilradical theorem some positive n has (ab)ⁿ = 0. Since a and b already combine
+  to 1, use Bézout for powers to get uaⁿ + vbⁿ = 1. Put e = uaⁿ and f = vbⁿ. By commutativity ef =
+  uv(ab)ⁿ = 0 so e² = e by multiplying the sum by e. Outside U the prime contains e, inside it contains
+  f and cannot contain e. Thus D(e) = U and the complementary open is D(1 − e).
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: realise.proof
+references:
+- arche.spec.reverse.answer
+requires:
+- atom: ring.spec.closed
+  capability: apply
+  reason: Realise both closed sets and split the unit through the sum.
+- atom: ring.spec.radical
+  capability: apply
+  reason: From universal prime membership obtain a vanishing power, increasing its exponent if necessary.
+- atom: ring.spec.bezout
+  capability: apply
+  reason: Recombine powers to restore the sum 1.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Absorb products and positive powers on the specified side.
+- atom: ring.spec.prime
+  capability: apply
+  reason: Exclude 1 from the prime.
+- atom: ring.spec.partition.proof
+  capability: apply
+  reason: Use the forward direction after verifying idempotence.
+proves: ring.spec.realise
+lean:
+  path: lean/Arche/Lessons/Rings/Spectrum.lean
+  declaration: Arche.RingSpectrum.realise
+  scope: slips gets the oriented unit decomposition. errorPower uses nilpotent_iff_mem_prime. powered
+    applies IsCoprime.pow. realise checks the square, membership on both sides and the complement.
+steps:
+- id: slips
+  output: Split 1 using the disjoint closed loci.
+- id: error
+  output: Kill the product with one positive power.
+  after:
+  - slips
+- id: weights
+  output: Recombine the powered slips and check orthogonality.
+  after:
+  - error
+- id: square
+  output: Multiply the unit sum by e.
+  after:
+  - weights
+- id: side
+  output: Use the two membership directions and the forward theorem.
+  after:
+  - square

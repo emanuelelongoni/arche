@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which prime sees the ten? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<style>
+  main { overflow-wrap: anywhere }
+  nav a, p a { display: inline }
+  nav { line-height: 2 }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums }
+  th, td { padding: .5rem; border-bottom: 1px solid var(--line); text-align: center }
+  caption { color: var(--green); margin-bottom: .6rem }
+</style>
+<script defer src="reader.js"></script>
+<header><strong>Archē</strong> Ring theory · Topology</header>
+<main>
+<div class="meta">A question about seeing zero <span>Draft</span></div>
+<h1>Which prime sees the ten?</h1>
+<p class="lead">Write 10 on a slip of paper. One reader reduces it modulo 3,
+another modulo 5. Whoever sees a nonzero answer rings a bell.
+Can you change the number so that the readers trade places?</p>
+<p>Keep the slip. We’ll ask what a pair of bells could tell us about
+a ring where we don’t even know how many readers there are.</p>
+<nav class="note" aria-label="Ways in">
+<a href="#bells">Try any prime</a> ·
+<a href="#fifteen">Start with two readers</a> ·
+<a href="#thickening">Test a lift</a> ·
+<a href="#reverse">Start with a clopen</a>
+</nav>
+<fieldset>
+<legend>Choose a start</legend>
+<label><input name="start" type="radio" value="learn" checked> How can an ideal read a number?</label>
+<label><input name="start" type="radio" value="known"> I know prime ideals</label>
+</fieldset>
+<div class="guided">
+<p>Think of a reader as keeping a list P of everything that counts
+as zero. Require P to be an <strong>ideal</strong>. It contains 0,
+is closed under addition and negatives, and multiplying a listed element
+by any ring element keeps it on the list.</p>
+<p>Use a commutative ring R with identity 1. A <strong>prime</strong>
+is a proper ideal P with an extra rule. Whenever xy belongs to P, at least
+one of x and y belongs to P. Proper means P differs from R.</p>
+</div>
+<p class="note">Assume ring arithmetic and elementary sets. For calculations
+use ordinary residues. Give your own argument before opening help.
+Notes are editable, unmarked and local to this tab until reload.</p>
+<section id="bells" aria-labelledby="test">
+<h2 id="test">Can the bells ring together?</h2>
+<p>Take all prime ideals of a commutative ring R with 1 as the points of
+a space called Spec R. Give it the Zariski topology. Its basic open
+<strong>D(a)</strong> comprises the primes P with a ∉ P.
+Those are the readers who ring for a. All opens are unions of basic opens.
+Call a set <strong>clopen</strong> if both it and its complement are open.</p>
+<p>Let e be an idempotent, meaning e² = e. Hand one bell the slip e
+and the other 1 − e. At each prime must exactly one ring?
+Prove your answer and decide whether each ringing region is clopen.</p>
+<label for="first">Your prime test</label>
+<textarea id="first" rows="3" autocomplete="off"></textarea>
+<details><summary>Hint 1 · Test two failures</summary><div>
+<p>What would it mean for both slips to be on the list? For neither?</p>
+</div></details>
+<details><summary>Hint 2 · Two operations</summary><div>
+<p>Try adding the slips to rule out one failure. Multiply them to rule
+out the other. Which operation needs idempotence?</p>
+</div></details>
+<details class="solution"><summary>Check the prime test</summary><div>
+<h3>Use the product to force silence</h3>
+<p>It’s easier to track what a reader ignores. Write f = 1 − e.
+Then ef = e − e² = 0 belongs to P. By primality, P contains
+at least one of e and f. At least one bell is silent.</p>
+<h3>Use the sum to force a sound</h3>
+<p>If P contained both slips it would contain their sum 1. It would
+then absorb every r = r·1, contradicting properness. So exactly one rings.</p>
+<p>Thus D(f) is precisely the complement of D(e). Both are open by
+definition, so both are clopen. No count of the primes entered the proof.</p>
+<p><a href="#first">Retry the prime test</a></p>
+</div></details>
+</section>
+<section id="fifteen" aria-labelledby="two">
+<h2 id="two">Are two readers enough?</h2>
+<p>Work in R = ℤ/15ℤ. Reduce each slip modulo 3 and modulo 5.
+Call the readings π₃ and π₅. Write C(r) = (π₃(r), π₅(r)).
+The <strong>kernel</strong> of a reading is its list of zeros.</p>
+<p>Start with 10. Find its complementary slip. Check that they are
+orthogonal idempotents, so each equals its square and their product is zero. Can C really turn one ring into a product
+of two rings? Identify the two factors, check both projections and
+write down the inverse of C.</p>
+<p>Then find <em>all</em> the primes of R and decide which prime sees
+each slip. Here a prime sees a slip if it lies in the basic open of
+that slip, so the slip is outside the prime. Explain why the two
+regions are clopen.</p>
+<p class="note">You may use the reduction rule from ordinary modular
+arithmetic. Reduction to a divisor of the modulus preserves addition,
+multiplication and 1. Work with least nonnegative representatives.
+Use that the residues modulo 3 and 5 are fields and a ring map to a
+field has prime kernel. Ring maps here preserve 1.</p>
+<p class="note">Need a reminder of why the ideals have identities of
+their own? Try
+<a href="ring-splitting.html#question" target="_blank" rel="noopener">multiplying separately</a>
+in another tab. Close it to resume here.</p>
+<label for="second">Your residue maps and prime lists</label>
+<textarea id="second" rows="4" autocomplete="off"></textarea>
+<details><summary>Residue hint 1 · Make one reading vanish</summary><div>
+<p>What pair should represent the identity of just the first factor?
+Read 10, then subtract that pair from (1,1).</p>
+</div></details>
+<details><summary>Residue hint 2 · Force a prime to decide</summary><div>
+<p>Find the two single-coordinate slips. Use them as weights to
+rebuild a number from two readings. Now suppose a prime sees the first
+slip. If x has nonzero first reading, what could you multiply x by
+to recover that slip?</p>
+</div></details>
+<details class="solution"><summary>Compare the two readings</summary><div>
+<h3>Build one place at a time</h3>
+<p>The trick is to write a digit in one place without disturbing the other.
+Modulo 15 the complement of 10 is 1 − 10 = 6.
+We have 10² = 10, 6² = 6 and 10·6 = 0.</p>
+<table>
+<caption>Read both slips</caption>
+<thead><tr><th scope="col">Slip</th><th scope="col">mod 3</th><th scope="col">mod 5</th></tr></thead>
+<tbody><tr><th scope="row">10</th><td>1</td><td>0</td></tr>
+<tr><th scope="row">6</th><td>0</td><td>1</td></tr></tbody>
+</table>
+<p>Thus for u modulo 3 and v modulo 5, use the slip
+<strong>10u + 6v</strong>. Since the two reductions are ring maps, C preserves
+addition, multiplication and 1 with coordinatewise operations.
+So the first reading is 1·u + 0·v = u modulo 3 and the second is
+0·u + 1·v = v modulo 5. We have recovered (u,v).</p>
+<h3>Check the other journey</h3>
+<p>Can two slips with the same readings hide a difference? Run r from
+0 to 14. The values of 10r cycle through 0, 10, 5 and those of
+6r through 0, 6, 12, 3, 9. So 10π₃(r) = 10r and
+6π₅(r) = 6r. The rebuilt slip is r(10 + 6) = r.
+That proves both inverse laws.</p>
+<p>The product is ℤ/3ℤ × ℤ/5ℤ. Reading r·10 gives
+(π₃(r),0) and reading r·6 gives (0,π₅(r)). Every pair occurs, so the
+ideals R·10 and R·6 fill exactly the first and second axes.
+By the central splitting rule their identities are 10 and 6.
+Here every multiplier commutes with every slip. The external projections of C(r) are
+π₃(r) and π₅(r).</p>
+<h3>Find everyone who sees 10</h3>
+<p>Write P₃ for the kernel of π₃, and P₅ for that of π₅.
+They are prime by the field test. P₃ sees 10. Could a different
+prime P also see it? Test any x.</p>
+<ul>
+<li>If π₃(x) = 0, the pair of x·10 is (0,0), so x·10 = 0.
+Since 10 is outside P, primality puts x in P.</li>
+<li>If π₃(x) ≠ 0, use its inverse in the field. Multiply x by
+the slip with pair (π₃(x)⁻¹,0). The pair of the product is (1,0),
+so the product is 10. If x were in P so would be 10.</li>
+</ul>
+<p>Thus P = P₃. For 6, P₅ sees it. A zero second reading gives
+x·6 = 0. For a nonzero second reading, the multiplier with pair
+(0,π₅(x)⁻¹) gives product 6. So any prime seeing 6 equals P₅.</p>
+<p>We have D(10) = {P₃} and D(6) = {P₅}. The prime test above
+makes these two opens complementary. They are clopen, distinct,
+and together exhaust the spectrum.</p>
+<p><strong>Check your labels.</strong> Ten is <em>in</em> P₅.
+Which reader rang for it? The open uses the reader whose list
+<em>omits</em> the slip.</p>
+<p><a href="#second">Return to the residue maps</a></p>
+</div></details>
+</section>
+<section id="thickening" aria-labelledby="lift">
+<h2 id="lift">Does the list tell the whole truth?</h2>
+<p>Consider a tempting reversal. Suppose D(a) and D(1 − a)
+are complementary. Every prime must contain the product a(1 − a).
+So the product is zero and a is idempotent, meaning a² = a. Would you trust that last step?</p>
+<p>Try the reduction q from ℤ/12ℤ onto ℤ/6ℤ.
+Check it’s onto, find its kernel and show that every product
+of two elements of the kernel is zero. This is what we mean by a
+<strong>square-zero thickening</strong> of the smaller ring.</p>
+<p>Start with 3 downstairs and lift it to 3 upstairs. Is each
+idempotent? Upstairs, do the two basic opens for the lift and its
+complement partition the spectrum? Can you find an idempotent
+with the same reduction <em>and</em> the same open as that lift?</p>
+<p class="note">A lift is any element with the specified reduction.
+Here D(x) means the primes omitting x. Use the same reduction rule as
+for the two readers. The <a href="#bells">prime test</a> is available above.</p>
+<label for="third">Your lift and repair</label>
+<textarea id="third" rows="4" autocomplete="off"></textarea>
+<details><summary>Lift hint 1 · Look for a blind spot</summary><div>
+<p>If x² = 0, can any prime omit x? Apply this to the product
+you want to test.</p>
+</div></details>
+<details><summary>Lift hint 2 · Keep the same signal</summary><div>
+<p>What is the difference between asking if P contains x and
+asking if it contains x²? Try squaring the lift.</p>
+</div></details>
+<details class="solution"><summary>Test the lift</summary><div>
+<h3>Put the error on every list</h3>
+<p>Each residue downstairs has its own representative upstairs.
+Among 0 through 11 only 0 and 6 reduce to zero. Products involving
+0 vanish and 6² = 0 upstairs. So this is a square-zero thickening.</p>
+<p>Downstairs 3² = 3. Upstairs 3² = 9 ≠ 3 and
+3(1 − 3) = 6 ≠ 0. Yet every prime contains 6, since it contains
+6·6 and is prime. More generally, if xⁿ belongs to a prime, split
+off one x at a time until x belongs. Reaching exponent zero
+would put 1 in the prime. In particular every nilpotent element
+(one with a power equal to zero) belongs to every prime.</p>
+<p>Why did the first step sound right? If the opens are complementary,
+each prime contains one slip and therefore their product by absorption.
+Now repeat the two-bell argument. Since the product belongs to each
+prime, at least one of the two slips belongs. Their sum 1 rules
+out both. So D(3) and D(1 − 3) are complementary clopens.
+The false step was replacing membership of every prime by equality to zero.</p>
+<h3>Change the lift, keep the open</h3>
+<p>Try 9 instead. It reduces to 3 and 9² = 9 modulo 12.
+Also D(9) = D(3). A prime contains 3² exactly when it contains 3,
+by primality in one direction and ideal absorption in the other.</p>
+<p>The proposed lift failed. The clopen still has an idempotent.
+For an arbitrary ring we need a way to eliminate a nilpotent error
+without moving the open. Squaring solved this example. The next
+argument gives a method that works in general.</p>
+<p><a href="#third">Retry the lift</a></p>
+</div></details>
+</section>
+<section id="reverse" aria-labelledby="turn">
+<h2 id="turn">Can a region choose the number?</h2>
+<p class="note">Optional. Stop after the thickening or try the full converse.
+This step uses facts about ideals and their powers.</p>
+<p>Write D(a) for the primes omitting a. A clopen and its complement
+are both open. Let U be any clopen subset of Spec R for a commutative ring R with 1.
+Find an idempotent e such that D(e) = U and D(1 − e) is its complement.
+Allow nonzero nilpotents. No particular lift is prescribed.</p>
+<details><summary>What may I quote?</summary><div>
+<p>Write V(I) for the primes containing the entire ideal I.
+In the Zariski topology every closed set has this form.
+V(A + B) is the intersection of V(A) and V(B), where A + B
+consists of sums a + b with a in A and b in B.
+V(I) is empty exactly when I is the whole ring.</p>
+<p>The <strong>nilradical theorem</strong> says that the elements
+common to all primes are precisely the nilpotent elements, those
+with a positive power equal to zero.
+And you may use the <strong>Bézout rule for powers</strong>.
+If a linear combination of a and b equals 1, the same is true
+of aⁿ and bⁿ for any positive n. The coefficients can change.</p>
+</div></details>
+<label for="fourth">Your construction for U</label>
+<textarea id="fourth" rows="4" autocomplete="off"></textarea>
+<details><summary>Converse hint 1 · Find two slips</summary><div>
+<p>Use closedness on both sides. Could one prime contain the sum
+of their two defining ideals? Try splitting 1.</p>
+</div></details>
+<details><summary>Converse hint 2 · Keep control of the sum</summary><div>
+<p>Choose a power to kill the product. You still need the two
+new slips to add up to 1. Which quoted rule supplies the missing weights?</p>
+</div></details>
+<details class="solution"><summary>Build a selector</summary><div>
+<h3>Choose the side on which to vanish</h3>
+<p>We want to vanish <em>outside</em> U. Write Uᶜ = V(A) and U = V(B)
+using closedness. Since the two sets are disjoint, V(A + B) is empty.
+Hence A + B = R. Choose a in A and b in B with a + b = 1.</p>
+<h3>Remove the error without losing the sum</h3>
+<p>Every prime contains ab. Outside U it contains a, and inside it
+contains b. By the nilradical theorem ab is nilpotent.
+Choose n positive with (ab)ⁿ = 0. Raising a vanishing power once more
+always gives a positive exponent.</p>
+<p>We still need the sum to be 1. Since 1·a + 1·b = 1,
+the rule for powers gives u,v in R with uaⁿ + vbⁿ = 1.
+Put <strong>e = uaⁿ</strong> and f = vbⁿ.
+By commutativity ef = uv(ab)ⁿ = 0. Multiplying the new sum by e
+gives e² + ef = e, hence e² = e.</p>
+<h3>Check the side again</h3>
+<p>Outside U the prime contains a, so it contains e since n is positive.
+Inside U it contains b and therefore f. It can’t contain e as well,
+since e + f = 1. This proves D(e) = U. Apply the two-bell result
+to obtain D(1 − e) = Uᶜ.</p>
+<p>Return to the slip of paper. In the example modulo 15 you could start
+with the desired audience, the primes seeing 10. The argument just given
+explains why an idempotent can carry such a message even when nilpotents
+are present. Can you name one such slip and identify its two readings?</p>
+<p><a href="#second">Resume the two readers</a></p>
+</div></details>
+</section>
+<details class="evidence"><summary>Sources and evidence · includes answers</summary><div>
+<p>Roman III, chapter 2 supplies the prime ideal convention and the
+power and nilradical statements. The questions, explanations and
+worked examples here are Archē’s own.</p>
+<ul>
+<li><a href="../sources/R.p058-061.spectrum.json">Source map</a> ·
+<a href="../evidence/ring-spectrum.md">Proof guide</a></li>
+<li><a href="../atoms/ring-spectrum/ring.spec.partition.proof.yaml">Prime test</a> ·
+<a href="../atoms/ring-spectrum/ring.spec.factors.proof.yaml">Projections</a> ·
+<a href="../atoms/ring-spectrum/ring.spec.readers.proof.yaml">All primes</a></li>
+<li><a href="../atoms/ring-spectrum/ring.spec.naive.witness.yaml">Failed lift</a> ·
+<a href="../atoms/ring-spectrum/ring.spec.realise.proof.yaml">Converse</a></li>
+<li><a href="../../lean/Arche/Lessons/Rings/Spectrum.lean">Lean source</a> ·
+<a href="../../tests/spectrum.lean">Import checks</a></li>
+</ul>
+<p><a href="#first">Return to the first question</a> ·
+<a href="#third">Resume the thickening</a></p>
+</div></details>
+</main>
+</html>

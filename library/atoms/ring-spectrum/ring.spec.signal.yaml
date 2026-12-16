@@ -1,0 +1,14 @@
+id: ring.spec.signal
+kind: statement
+cluster: ring-spectrum
+status: draft
+body: For every a in a commutative ring with identity, D(a²) = D(a).
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: signal
+references:
+- arche.spec.thickening.answer
+requires:
+- atom: ring.spec.open
+  capability: read
+  reason: Compare the same prime on both sides.

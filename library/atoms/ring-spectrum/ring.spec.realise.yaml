@@ -1,0 +1,18 @@
+id: ring.spec.realise
+kind: statement
+cluster: ring-spectrum
+status: draft
+body: For any clopen U in the prime spectrum of any commutative ring with identity there exists e
+  with e² = e, D(e) = U and D(1 − e) = Uᶜ.
+source:
+  path: library/sources/R.p058-061.spectrum.json
+  part: realise
+references:
+- arche.spec.reverse.answer
+requires:
+- atom: ring.spec.open
+  capability: read
+  reason: Read the complement in Spec R.
+- atom: ring.split.notation
+  capability: read
+  reason: Test the selected element itself.

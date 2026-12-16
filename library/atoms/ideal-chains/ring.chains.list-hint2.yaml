@@ -1,0 +1,18 @@
+id: ring.chains.list-hint2
+kind: explanation
+cluster: ideal-chains
+status: draft
+body: In the converse, try generating the union. Suppose you know the stage where each generator
+  arrives. Where can you see them all together?
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: list-hint2
+references:
+- arche.chains.lists
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Use inclusion to compare stages.
+- atom: ring.chains.generation
+  capability: read
+  reason: Look for generators of one ideal that could control the sequence.

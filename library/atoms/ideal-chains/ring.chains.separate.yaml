@@ -1,0 +1,18 @@
+id: ring.chains.separate
+kind: statement
+cluster: ideal-chains
+status: draft
+body: For any set S of natural numbers and any j outside S, Xⱼ does not belong to the ideal generated
+  by the Xᵢ with i in S in K[X₀, X₁, …] over a field K.
+source:
+  path: library/sources/R.x7.3.json
+  part: separate
+references:
+- arche.chains.variables.answer
+requires:
+- atom: ring.chains.variables
+  capability: read
+  reason: Use countably many distinct indeterminates over a nonzero field.
+- atom: ring.chains.span
+  capability: read
+  reason: The ideal can have infinitely many specified generators.

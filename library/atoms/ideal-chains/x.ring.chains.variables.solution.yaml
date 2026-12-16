@@ -1,0 +1,50 @@
+id: x.ring.chains.variables.solution
+kind: solution
+cluster: ideal-chains
+status: draft
+body: Detect a missing variable by sending it to 1 and every other variable to zero. The kernel contains
+  the ideal of the others but misses this one. In the increasing sequence of initial segments the
+  next variable escapes the old ideal. In the decreasing sequence of tails the removed variable escapes
+  the new one. Neither sequence settles. As a return, the ascending union cannot be finitely generated.
+  Any such generators would fit in a common stage, forcing stabilisation.
+source:
+  path: library/sources/R.x7.3.json
+  part: variables.solution
+references:
+- arche.chains.variables.answer
+requires:
+- atom: ring.chains.separate.proof
+  capability: apply
+  reason: Explain why multiplication by other polynomials cannot recover the missing variable.
+- atom: ring.chains.failure.proof
+  capability: apply
+  reason: Produce the two strict sequences and conclude both failures.
+- atom: ring.chains.unfinished.proof
+  capability: apply
+  reason: For the optional return exclude even finite lists of arbitrary polynomials.
+solves: x.ring.chains.variables
+lean:
+  path: lean/Arche/Lessons/Rings/IdealChains.lean
+  declaration: Arche.IdealChains.bothFailures
+  scope: Supply the strict adjacent inclusions for both sequences and the two failures, then non-generation
+    of the specific initial union.
+steps:
+- id: separate
+  output: A missing variable escapes the selected ideal.
+- id: ascend
+  output: Initial segments grow strictly.
+  after:
+  - separate
+- id: descend
+  output: Tails shrink strictly.
+  after:
+  - separate
+- id: fail
+  output: Neither chain condition holds.
+  after:
+  - ascend
+  - descend
+- id: return
+  output: The ascending union has no finite generating set.
+  after:
+  - ascend

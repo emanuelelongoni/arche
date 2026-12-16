@@ -1,0 +1,34 @@
+id: grp.sections.miss
+kind: witness
+cluster: sections
+status: draft
+body: Take the room extension and s on floors 0, 1, 2 with rooms 0, 1, 0. It is normalised. The square
+  of (1, 1) is (3, 2) but s(2) is (0, 2), giving fₛ(1, 1) = 3 ≠ 0. Yet t(x) = (0, x) is a section and
+  t(x)t(y) = (0 + m(x)0, x + y) = t(x + y). So this same extension splits.
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: miss
+references:
+- arche.sections.lifts.answer
+requires:
+- atom: grp.sections.room
+  capability: apply
+  reason: Read the room and floor of a product in the stated order, including multiplication by i(a).
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute both addition and multiplication of residues, keeping moduli 7 and 3 separate.
+- atom: grp.extensions.section
+  capability: read
+  reason: Read πs = id and the lift of the identity.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Read preservation of the group operation and the kernel.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: Test for existence of any homomorphic section.
+refutes: grp.extensions.false-nonzero-factor-set-means-nonsplit
+lean:
+  declaration: Arche.Sections.Room.lifts
+  path: lean/Arche/Lessons/Sections.lean
+  scope: Nonzero factor for a normalised section and a splitting. Room.miss also gives the failed product.
+    No minimality claim.

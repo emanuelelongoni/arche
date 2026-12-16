@@ -1,0 +1,40 @@
+id: mod.present.reduce.proof
+kind: proof
+cluster: presentation
+status: draft
+body: The second stride minus twice the first is (0,6). Therefore u short and v vertical strides
+  cost (u−2v,v) old strides. Add twice the second count back to undo S. The new columns of AS give
+  (2u,2u+6v). The change T subtracts the first component from the second to get (2u,6v). Its inverse
+  takes (r,s) to (r,r+s). Read the input basis from S and the output basis from the inverse of T.
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: reduce.proof
+references:
+- arche.present.walk.answer
+requires:
+- atom: mod.present.bases
+  capability: apply
+  reason: Read the unit vectors through the conversion from new to old on each side.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Compose on the input side first and then on the output side.
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use negative multiples and undo the two subtractions.
+proves: mod.present.reduce
+steps:
+- id: vertical
+  output: One long stride less two short gives (0,6).
+- id: counts
+  output: S combines the counts and AS gives (2u,2u+6v).
+  after:
+  - vertical
+- id: points
+  output: T makes the result diagonal. Its inverse gives the output basis.
+  after:
+  - counts
+lean:
+  path: lean/Arche/Lessons/Presentation.lean
+  declaration: Arche.Presentation.reduce
+  scope: The two concrete shears as linear equivalences, their inverses, both ordered bases, the
+    intermediate columns and the identity TAS = D₆.

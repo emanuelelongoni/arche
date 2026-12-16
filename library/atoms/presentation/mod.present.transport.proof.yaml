@@ -1,0 +1,48 @@
+id: mod.present.transport.proof
+kind: proof
+cluster: presentation
+status: draft
+body: The input conversion S hits every old input, so AS has the same image as A. Composing with
+  T carries that image onto im(TAS). Thus differences from im A go to differences from im(TAS) and
+  the inverse of T takes them back. Both induced rules on classes are linear and inverse.
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: transport.proof
+references:
+- arche.present.changes
+requires:
+- atom: mod.present.bases
+  capability: apply
+  reason: Use S first and T last. Both have integer inverses.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Compute the image of a composite and carry differences by linear maps.
+- atom: mod.present.cokernel
+  capability: apply
+  reason: Use equality of classes in each target.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Apply addition on classes.
+- atom: grp.factors.integers
+  capability: apply
+  reason: Keep the action by integer multiples on the quotient.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: The inverse proves bijectivity.
+proves: mod.present.transport
+steps:
+- id: inputs
+  output: Surjectivity of S gives the same image.
+- id: outputs
+  output: T carries this image onto the final image.
+  after:
+  - inputs
+- id: classes
+  output: Both T and its inverse descend to the stated linear isomorphisms.
+  after:
+  - outputs
+lean:
+  path: lean/Arche/Lessons/Presentation.lean
+  declaration: Arche.Presentation.transport
+  scope: All integer linear endomorphisms of the plane and two arbitrary integer linear automorphisms.
+    Both range identities and both rules on representatives.

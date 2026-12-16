@@ -1,0 +1,64 @@
+id: mod.present.rank.witness
+kind: witness
+cluster: presentation
+status: draft
+body: Double the second column of diag(2,10) to obtain diag(2,20). Rational targets (r,s) lift to
+  (r/2,s/10) and (r/2,s/20), so both ranks are two. Integral cokernels have residue pairs of sizes
+  2 by 10 and 2 by 20. Their orders are 20 and 40, ruling out an additive isomorphism.
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: rank.witness
+references:
+- arche.present.gear.answer
+requires:
+- atom: mod.present.rational
+  capability: apply
+  reason: Check that the rational images fill a plane.
+- atom: lin.maps.coordinates
+  capability: apply
+  reason: Read the preimages with fractional second entries.
+- atom: mod.present.diagonal.proof
+  capability: apply
+  reason: Apply the residue labelling and count at n = 10 and 20.
+- atom: mod.present.cokernel
+  capability: apply
+  reason: Keep the integral image distinct from the rational one.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Read the two cyclic quotients.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Count both finite products.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: A bijection would force equal cardinality.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use the kernel and image as integer submodules.
+- atom: grp.factors.integers
+  capability: apply
+  reason: Use the integer multiple action on the pairs of residues.
+- atom: mod.present.bases
+  capability: apply
+  reason: Read the diagonal maps from their click columns.
+refutes: mod.present.rank
+steps:
+- id: double
+  output: Change only the second column.
+- id: rational
+  output: Both images have dimension two.
+  after:
+  - double
+- id: integral
+  output: Count classes by independent remainders.
+  after:
+  - rational
+- id: separate
+  output: Unequal counts prevent an isomorphism.
+  after:
+  - integral
+lean:
+  path: lean/Arche/Lessons/Presentation.lean
+  declaration: Arche.Presentation.rankWitness
+  scope: Column doubling, rational preimages and both ranks, integral quotient maps and sizes, and
+    impossibility of an additive isomorphism.

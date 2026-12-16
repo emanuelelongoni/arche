@@ -1,0 +1,38 @@
+{
+  "id": "grp.sections",
+  "scope": "Read a fixed extension with abelian kernel through changes of section. Compare left and right conventions and use the degree-one formula. Construction from a cocycle and classification remain separate.",
+  "anchors": [
+    {
+      "id": "grp.sections.differential",
+      "gist": "For a finite group Q acting on the left by automorphisms of an abelian group A, Aluffi uses all functions c ∶ Q → A in degree one. Write D(c)(x, y) = x · c(y) − c(xy) + c(x). Here Q and A replace his G and M."
+    },
+    {
+      "id": "grp.sections.action",
+      "gist": "For any extension with abelian kernel A and quotient Q, fix a section s. Write i for inclusion, π for projection. For x in Q let x · a denote conjugation by s(x), transported to A. For any lift g of x, i(x · a) = g i(a) g⁻¹. This is a left action by additive automorphisms. The corresponding right action is a ◁ x = x⁻¹ · a."
+    },
+    {
+      "id": "grp.sections.cocycle",
+      "gist": "In an extension with abelian kernel A and quotient Q let s be any normalised section. There is a unique f(x, y) in A for each x, y with i(f(x, y)) = s(x)s(y)s(xy)⁻¹. It is a normalised 2-cocycle. Thus f(1, y) = f(x, 1) = 0 and x · f(y, z) + f(x, yz) = f(x, y) + f(xy, z) for all x, y, z."
+    },
+    {
+      "id": "grp.sections.change",
+      "gist": "Fix an extension with abelian kernel A and quotient Q, and a normalised section s. Every other normalised section t has exactly one c ∶ Q → A with c(1) = 0 and t(x) = i(c(x))s(x) for all x. Conversely every such normalised function gives a normalised section. Then fₜ(x, y) = fₛ(x, y) + (c(x) + x · c(y) − c(xy)) for every x, y."
+    },
+    {
+      "id": "grp.sections.sign",
+      "gist": "For finite Q acting on abelian A on the left and any function c ∶ Q → A, Aluffi’s D(c)(x, y) equals c(x) + x · c(y) − c(xy). In particular the section change uses +D(c) for normalised c."
+    }
+  ],
+  "inventory": {
+    "definition": 1,
+    "object": 1,
+    "problem": 2,
+    "solution": 2,
+    "statement": 4,
+    "proof": 4,
+    "witness": 2,
+    "refuted-claim": 1,
+    "example": 2
+  },
+  "blueprint": "library/evidence/sections.md"
+}

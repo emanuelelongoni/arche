@@ -1,0 +1,24 @@
+id: mod.present.reduce
+kind: statement
+cluster: presentation
+status: draft
+body: Let A have columns (2,2),(4,10). Replacing column two by itself minus twice column one gives
+  (2,2),(0,6). Subtracting row one from row two then gives D₆(u,v) = (2u,6v). These are input and
+  output changes S(u,v) = (u−2v,v) and T(x,y) = (x,y−x). The new bases in old coordinates are (1,0),(−2,1)
+  and (1,1),(0,1), respectively.
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: reduce
+references:
+- A.p368-371.operations
+- arche.present.walk.answer
+requires:
+- atom: mod.present.bases
+  capability: read
+  reason: Read the old and new coordinates, keeping the side of composition fixed.
+- atom: grp.factors.integers
+  capability: read
+  reason: Interpret signed multiples of the columns.
+- atom: mod.balance.linear
+  capability: read
+  reason: Recognise the input and output conversions as linear maps.

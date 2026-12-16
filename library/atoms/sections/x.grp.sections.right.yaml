@@ -1,0 +1,49 @@
+id: x.grp.sections.right
+kind: problem
+cluster: sections
+status: draft
+body: In the room group take t(x) = (0, x) and let a mechanic set h(x) = t(x)i(r(x)), where r has values
+  0, 0, 1 on floors 0, 1, 2. Multiply pairs to find fₕ(1, 1). Write h(x) = i(c(x))t(x). Which gives the
+  change from t to h at (1, 1) — D(c), −D(c), or D(r), with D(c)(x, y) = m(x)c(y) − c(x + y) + c(x)? Explain
+  all three predictions. Can one switch sides without changing the value in general?
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: right
+references:
+- arche.sections.right
+requires:
+- atom: grp.sections.room
+  capability: apply
+  reason: Read the room and floor of a product in the stated order, including multiplication by i(a).
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute both addition and multiplication of residues, keeping moduli 7 and 3 separate.
+- atom: grp.extensions.section
+  capability: read
+  reason: Read πs = id and the lift of the identity.
+- atom: grp.sections.differential
+  capability: apply
+  reason: Substitute the multiplier action and write Aluffi’s differential in additive quotient notation.
+task:
+  hints:
+  - ask: Multiply h(2) in the stated order. What multiplier hits the mechanic’s 1?
+    requires:
+    - grp.sections.room
+    - grp.foundations.eg-residues-under-addition
+    reasons:
+      grp.sections.room: Read the room and floor of a product in the stated order, including multiplication
+        by i(a).
+      grp.foundations.eg-residues-under-addition: Compute both addition and multiplication of residues,
+        keeping moduli 7 and 3 separate.
+  - ask: Compare h(1)h(1) with h(2). Which term of D can contribute at this pair?
+    requires:
+    - grp.sections.room
+    - grp.foundations.eg-residues-under-addition
+    - grp.sections.differential
+    reasons:
+      grp.sections.room: Read the room and floor of a product in the stated order, including multiplication
+        by i(a).
+      grp.foundations.eg-residues-under-addition: Compute both addition and multiplication of residues,
+        keeping moduli 7 and 3 separate.
+      grp.sections.differential: Substitute the multiplier action and write Aluffi’s differential in additive
+        quotient notation.

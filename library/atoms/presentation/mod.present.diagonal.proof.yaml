@@ -1,0 +1,56 @@
+id: mod.present.diagonal.proof
+kind: proof
+cluster: presentation
+status: draft
+body: Take the two remainders. Addition and integer scaling pass to residues, and any pair lifts
+  by choosing integer representatives. Both residues vanish exactly when 2 divides the first coordinate
+  and n divides the second, exactly the image of Dₙ. The first isomorphism theorem gives the linear
+  identification. Count the two independent choices of residues.
+source:
+  path: library/sources/A.p368-371.presentation.json
+  part: diagonal.proof
+references:
+- arche.present.diagonal
+requires:
+- atom: mod.present.cokernel
+  capability: apply
+  reason: Quotient the target by the computed image.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Identify the kernel with the range of Dₙ.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Lift each residue, pass sums to classes and use the zero and size tests at positive moduli.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Use coordinatewise addition and multiply the two finite cardinalities.
+- atom: grp.factors.integers
+  capability: apply
+  reason: Read the reduction as an integer linear map.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Use the surjective case for this linear map, sending each class to its label.
+- atom: grp.factors.linear
+  capability: apply
+  reason: Use the integer linear form of the additive isomorphism on quotient classes.
+proves: mod.present.diagonal
+steps:
+- id: lift
+  output: Every residue pair lifts.
+- id: zero
+  output: The kernel consists of all (2u,nv).
+  after:
+  - lift
+- id: quotient
+  output: The linear first isomorphism theorem gives the labelling.
+  after:
+  - zero
+- id: count
+  output: The product has 2n elements.
+  after:
+  - quotient
+lean:
+  path: lean/Arche/Lessons/Presentation.lean
+  declaration: Arche.Presentation.diagonal
+  scope: Every positive natural n. Surjection, kernel equality, quotient isomorphism with evaluation
+    on classes, and cardinality.

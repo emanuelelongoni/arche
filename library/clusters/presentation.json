@@ -1,0 +1,58 @@
+{
+  "id": "mod.present",
+  "scope": "What changes when the input and output bases of a presentation change? Compute complete quotient labels and test the limit of rational rank.",
+  "anchors": [
+    {
+      "id": "mod.present.bases",
+      "gist": "Use columns for signed counts and positions. A basis of ℤ² gives unique integer coordinates. The columns of the matrix give the images of the two unit inputs. Write S for conversion of new inputs to old and T for conversion of old outputs to new. Both conversions have integer inverses. Read TAS from the right."
+    },
+    {
+      "id": "mod.present.cokernel",
+      "gist": "For a linear F from ℤ² to ℤ², its cokernel is the target modulo im F. Two positions are equivalent when their difference is a displacement F(a,b). Add classes by adding representatives. The matrix of F presents this ℤ-module."
+    },
+    {
+      "id": "mod.present.transport",
+      "gist": "Let A be linear on ℤ² and S and T integer linear automorphisms. Then im(AS) = im A and im(TAS) = T(im A). The map [z] ↦ [Tz] is a linear isomorphism of cokernels, with inverse induced by the inverse of T."
+    },
+    {
+      "id": "mod.present.diagonal",
+      "gist": "For positive n let Dₙ(u,v) = (2u,nv) on ℤ². Reduction of the first coordinate modulo 2 and the second modulo n is onto with kernel im Dₙ. It induces a linear isomorphism coker Dₙ ≅ C₂ × Cₙ. There are 2n classes."
+    },
+    {
+      "id": "x.mod.present.walk",
+      "gist": "On the integer grid take strides (2,2) and (4,10), forwards or backwards. Can you reach (8,14) and (8,12) from zero? Give a colour rule with two points alike exactly when joined by a walk. Count the colours. Reduce the matrix A with those columns by reversible integer column and row operations. Give both new bases, justify the changes, identify the cokernel in both coordinate systems, check the abelian invariant factors and settle the two walks."
+    },
+    {
+      "id": "mod.present.reduce",
+      "gist": "Let A have columns (2,2),(4,10). Replacing column two by itself minus twice column one gives (2,2),(0,6). Subtracting row one from row two then gives D₆(u,v) = (2u,6v). These are input and output changes S(u,v) = (u−2v,v) and T(x,y) = (x,y−x). The new bases in old coordinates are (1,0),(−2,1) and (1,1),(0,1), respectively."
+    },
+    {
+      "id": "mod.present.colours",
+      "gist": "For strides with columns (2,2),(4,10), two points are joined exactly when their labels (x mod 2,(y−x) mod 6) agree. This linear labelling identifies the cokernel with C₂ × C₆ of order 12. The abelian row presentation with those two rows has the same relations and invariant factors 2 and 6."
+    },
+    {
+      "id": "mod.present.rational",
+      "gist": "For a two by two integer matrix, read the same columns over ℚ and take the dimension of their image as a rational vector space. This is rational rank. Use dimension two for the full rational plane."
+    },
+    {
+      "id": "x.mod.present.gear",
+      "gist": "One click of each of two reversible knobs gives displacements (2,0),(0,10). Double the second column to (0,20). Does the pen have the same reach? Compare both rational ranks and identify both integer cokernels. Can they be isomorphic? Test (0,10) and explain what would undo the change."
+    },
+    {
+      "id": "mod.present.rank",
+      "gist": "Two integer matrices of size two by two with equal rational rank always have isomorphic integral cokernels as abelian groups."
+    }
+  ],
+  "inventory": {
+    "representation": 1,
+    "definition": 2,
+    "statement": 4,
+    "proof": 4,
+    "problem": 2,
+    "explanation": 4,
+    "solution": 2,
+    "refuted-claim": 1,
+    "witness": 1
+  },
+  "blueprint": "library/evidence/presentation.md"
+}

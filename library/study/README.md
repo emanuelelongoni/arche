@@ -2,6 +2,12 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+[Can you change the lifts?](sections.html) asks you to reach the same
+room two ways. Try [the table](sections.html#lifts), [the general proof](sections.html#argument)
+or [a change on the right](sections.html#right). Native hints and answers
+work offline without scripts. Close the detour tab to resume your notes
+before reloading. The [proof guide](../evidence/sections.md) includes answers.
+
 [What if nobody used the green?](yoneda.html) asks who chooses the poster colour.
 Start with [one question](yoneda.html#one), [Smith’s identity functor](yoneda.html#point)
 or [a change of palette](yoneda.html#return). The five tasks work offline
@@ -75,6 +81,13 @@ quarter-turn through two choices of field. Try [Roman I, exercise 4.9](quarter-t
 on its own or check [the clockmaker’s report](quarter-turn.html#report).
 The page works offline with or without scripts. Close the coordinates tab
 to resume your own notes. The [proof guide](../evidence/quarter-turn.md)
+contains answers.
+
+[Where can you walk?](presentation.html#walk) asks for a colouring
+of the integer grid. Try [a faster gear](presentation.html#gear) to
+compare the same operation over two scalar systems. Both tasks work
+offline without scripts. Close the mixing desk or evidence tab to
+resume your notes. The [proof guide](../evidence/presentation.md)
 contains answers.
 
 In [Can you clear both counters?](balance.html), turn a knob and

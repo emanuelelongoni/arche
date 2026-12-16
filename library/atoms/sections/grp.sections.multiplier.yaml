@@ -1,0 +1,38 @@
+id: grp.sections.multiplier
+kind: example
+cluster: sections
+status: draft
+body: In the room extension take any section s(x) = (u(x), x). Then s(x)i(a) has room u(x) + m(x)a, which
+  is also the room of i(m(x)a)s(x). Both lie over x. Compare with s(x)i(a) = i(x · a)s(x), cancel the
+  lift and apply injectivity to obtain x · a = m(x)a.
+source:
+  path: library/sources/A.p680-683.sections.json
+  part: multiplier
+references:
+- arche.sections.return
+requires:
+- atom: grp.sections.room
+  capability: apply
+  reason: Read the room and floor of a product in the stated order, including multiplication by i(a).
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compute both addition and multiplication of residues, keeping moduli 7 and 3 separate.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Read the injective kernel map i, the projection π and exactness at G.
+- atom: grp.extensions.section
+  capability: read
+  reason: Read πs = id and the lift of the identity.
+- atom: grp.sections.action
+  capability: apply
+  reason: Multiply the lift conjugation equation on the right by s(x) to push an adjustment to the left.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Cancel the common right lift before applying injectivity of i.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Commute elements inside the additive kernel, never the lifts in G.
+lean:
+  declaration: Arche.Sections.Room.roomAction
+  path: lean/Arche/Lessons/Sections.lean
+  scope: For arbitrary rooms u, move, product and onLeft identify the induced action by comparing products.

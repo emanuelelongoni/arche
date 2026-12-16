@@ -23,7 +23,7 @@ test('attempt the printed task before seeing any repair or answer', async t => {
   const prompt = await read(page)
   assert.match(prompt, /2Q − I/)
   assert.match(prompt, /bijection/)
-  assert.doesNotMatch(prompt, /2 ≠ 0|2 = 0|square.zero|characteristic|J \+ I/)
+  assert.doesNotMatch(prompt, /2 ≠ 0|2 = 0|square.zero|characteristic|two-element|vanishes|J \+ I/)
   assert.equal(await page.evaluate(() => window.find('2 = 0')), false)
   await box.fill('Is the reverse unique?')
   await open(page, /hint 1.*operator/i)
@@ -50,6 +50,7 @@ test('attempt the printed task before seeing any repair or answer', async t => {
 for (const scripts of [true, false]) {
   test('start on the plane, try two fields, then return via the field exercise, scripts ' + scripts, async t => {
     const page = await visit(t, '#plane', scripts, scripts ? 320 : 1280)
+    await open(page, /try.*plane/i)
     const plane = page.getByRole('textbox', { name: /plane/i })
     await plane.fill('Keep the upper right entry nonzero.')
     assert.doesNotMatch(await read(page), /g\(J\)\(a, b\)|N² = 0/)
@@ -97,6 +98,7 @@ test('the field reader returns to the general result and compares the selected a
   assert.match(await read(back), /injectiv/i)
   assert.doesNotMatch(await read(back), /one involution/i)
   await open(back, /compare.*selected answer/i)
+  await open(back, /try.*dimension/i)
   await open(back, /test.*two pieces/i)
   assert.match(await read(back), /Ju = u/)
   assert.match(await read(back), /Jw = −w/)
@@ -126,8 +128,40 @@ test('inspect the prompt, selected solution, line and both returns without priva
     [/proof guide/i, 'involution.lean'],
   ]) {
     const link = page.getByRole('link', { name: label })
+    assert.equal(await link.getAttribute('target'), '_blank', String(label))
     const body = await readFile(new URL(await link.getAttribute('href'), page.url()), 'utf8')
     assert.ok(body.includes(expected), String(label))
   }
   assert.ok(await fits(page))
 })
+
+test('reading the selected answer first still leads back to a live attempt', async t => {
+  const page = await visit(t)
+  const box = page.getByRole('textbox', { name: /correspondence/i })
+  await box.fill('I divided by two here.')
+  await open(page, /compare.*selected answer/i)
+  await page.getByRole('link', { name: /return.*attempt/i }).press('Enter')
+  assert.ok(await focused(box))
+  assert.equal(await box.inputValue(), 'I divided by two here.')
+  assert.doesNotMatch(await read(page), /g\(f\(Q\)\)|N² = 0/)
+})
+
+for (const scripts of [true, false]) {
+  test('inspect the local source and resume the same proof, scripts ' + scripts, async t => {
+    const page = await visit(t, '#question', scripts)
+    const proof = page.getByRole('textbox', { name: /correspondence/i })
+    const note = 'I still need to account for the field.'
+    await proof.fill(note)
+    await open(page, /sources and proofs/i)
+    const popup = page.waitForEvent('popup')
+    await page.getByRole('link', { name: /exercise record/i }).press('Enter')
+    const source = await popup
+    await source.waitForLoadState()
+    assert.match(await source.locator('body').innerText(), /L\.x7\.23\.answer/)
+    await source.close()
+    await page.getByRole('link', { name: /back.*first attempt/i }).press('Enter')
+    assert.ok(await focused(proof))
+    assert.equal(await proof.inputValue(), note)
+    assert.doesNotMatch(await read(page), /g\(f\(Q\)\)|N² = 0/)
+  })
+}

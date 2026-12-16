@@ -22,7 +22,8 @@
     <em>involution</em> if J² = I.</p>
   <p>Given an idempotent Q, what can you say about <strong>2Q − I</strong>?
     Construct a bijection between the idempotents and the involutions on V.</p>
-  <p class="note">Chapter 7 starts with finite-dimensional spaces. The exercise itself gives no dimension bound. Assume field
+  <p class="note">Chapter 7 starts with finite-dimensional spaces.
+    The exercise itself gives no dimension bound. Assume field
     arithmetic and linearity. No basis is given. Keep track of any
     extra assumptions you need. Notes stay in this tab until reload.
     Compare your own proof with the worked one.</p>
@@ -76,8 +77,8 @@
         every J. That proves the bijection with our extra assumption.</p>
       <h3>Could a more ingenious rule rescue the exercise?</h3>
       <p>Suppose <strong>2 = 0</strong>, also called characteristic two.
-        Then −v = v, and f(Q) = I for every Q. That ruins the recipe on
-        a nonzero space. To rule out <em>every</em> recipe in an example,
+        Then v + v = 0, so −v = v, and f(Q) = I for every Q. On a
+        nonzero space, zero and I are distinct idempotents with this same image. To rule out <em>every</em> recipe in an example,
         count what has to be paired.</p>
       <p>Take V = K, a line over itself. Each linear map T is multiplication
         by a = T(1), since T(x) = T(x · 1) = x · a. Its square is
@@ -85,7 +86,7 @@
       <p>For an idempotent we need a(a − 1) = 0, so a = 0 or a = 1.
         Both work. For an involution we need a² = 1. But then
         (a − 1)² = a² − 2a + 1 = 0, forcing a = 1.
-        A field has no nonzero factors of zero.</p>
+        A product of two nonzero field elements cannot vanish.</p>
       <p><strong>Two idempotents, one involution.</strong> No bijection
         exists on this line. Changing the recipe cannot fix that.
         This one example defeats the unrestricted request.</p>
@@ -96,50 +97,56 @@
   <section id="plane">
     <div class="meta">Practice · A new key</div>
     <h2>Can it move a point off the vertical axis?</h2>
-    <p>Make your own example in a plane over a field K. Pick a nonzero
-      scalar t. Start with the rule J(a, b) = (a + tb, −b).
-      Check linearity and two presses. Does this operator have exact
-      order two? One press must move something.</p>
-    <p>First use rational numbers. Find an idempotent Q with 2Q − I = J,
-      where I is the identity. Then start again over the two-element field
-      with t = 1. Can you do the same? Try adding the input to the output
-      and pressing <em>that</em> key twice.</p>
-    <label for="trial">Your plane, moving point and two outcomes</label>
-    <textarea id="trial" rows="4"></textarea>
     <details>
-      <summary>Hint 1 · Pick a point in the plane</summary>
-      <div><p>Try (0, 1). Track the first coordinate as the second
-        changes sign. What happens to the two contributions from t?</p></div>
-    </details>
-    <details>
-      <summary>Hint 2 · Keep the same plane rule</summary>
-      <div><p>Find (J + I)(a, b) before substituting the field arithmetic.
-        Which coordinate disappears? Can you recover Q from what is left?</p></div>
-    </details>
-    <details class="solution">
-      <summary>Check your plane in both fields</summary>
+      <summary>Try the plane calculation</summary>
       <div>
-        <h3>Follow the second coordinate</h3>
-        <p>Each output is a linear combination of coordinates, so J is linear.
-          From (a + tb, −b) the next first coordinate is a + tb + t(−b) = a.
-          The second is b. One press sends (0, 1) to (t, −1).
-          Since t ≠ 0 this moves the point. J has exact order two in both fields.</p>
-        <h3>Look for the lost input</h3>
-        <p>Adding the input gives (2a + tb, 0). Over the rationals,
-          divide by two to get Q = g(J), where
-          g(J)(a, b) = (a + tb/2, 0).
-          Feeding this back to Q adds nothing because the second coordinate
-          has vanished. Doubling the result and subtracting (a, b)
-          gives (a + tb, −b), as required.</p>
-        <p>Over the two-element field, 2Q − I always gives I. Our point
-          moved, so this J is out of reach. But the sum N = J + I sends
-          (a, b) to (tb, 0). Try (0, 1) again. The first press gives
-          (t, 0) and the next gives zero. Every output has second coordinate
-          zero, so <strong>N² = 0</strong> on the entire plane.</p>
-        <p class="note">What if pressing your key means squaring a field
-          element? Open the <a href="swap-field.html#return" target="_blank" rel="noopener">four-element field test in a new tab</a>.
-          Try its numerator question. Close that tab and
-          <a href="#trial">resume your plane calculation</a>.</p>
+        <p>Make your own example in a plane over a field K. Pick a nonzero
+          scalar t. Start with the rule J(a, b) = (a + tb, −b).
+          Check linearity and two presses. Does this operator have exact
+          order two? One press must move something.</p>
+        <p>First use rational numbers. Find an idempotent Q with 2Q − I = J,
+          where I is the identity. Then start again over the two-element field
+          with t = 1. Can you do the same? Try adding the input to the output
+          and pressing <em>that</em> key twice.</p>
+        <label for="trial">Your plane, moving point and two outcomes</label>
+        <textarea id="trial" rows="4"></textarea>
+        <details>
+          <summary>Hint 1 · Pick a point in the plane</summary>
+          <div><p>Try (0, 1). Track the first coordinate as the second
+            changes sign. What happens to the two contributions from t?</p></div>
+        </details>
+        <details>
+          <summary>Hint 2 · Keep the same plane rule</summary>
+          <div><p>Find (J + I)(a, b) before substituting the field arithmetic.
+            Which coordinate disappears? Can you recover Q from what is left?</p></div>
+        </details>
+        <details class="solution">
+          <summary>Check your plane in both fields</summary>
+          <div>
+            <h3>Follow the second coordinate</h3>
+            <p>Each output is a linear combination of coordinates, so J is linear.
+              From (a + tb, −b) the next first coordinate is a + tb + t(−b) = a.
+              The second is b. One press sends (0, 1) to (t, −1).
+              Since t ≠ 0 this moves the point. J has exact order two in both fields.</p>
+            <h3>Look for the lost input</h3>
+            <p>Adding the input gives (2a + tb, 0). Over the rationals,
+              divide by two to get Q = g(J), where g(J) means the half-sum of J and I. Thus
+              g(J)(a, b) = (a + tb/2, 0).
+              Feeding this back to Q adds nothing because the second coordinate
+              has vanished. Doubling the result and subtracting (a, b)
+              gives (a + tb, −b), as required.</p>
+            <p>Over the two-element field, doubling any vector gives zero and negation fixes it.
+              Thus 2Q − I always gives I. Our point
+              moved, so this J is out of reach. But the sum N = J + I sends
+              (a, b) to (tb, 0). Try (0, 1) again. The first press gives
+              (t, 0) and the next gives zero. Every output has second coordinate
+              zero, so <strong>N² = 0</strong> on the entire plane.</p>
+            <p class="note">What if pressing your key means squaring a field
+              element? Open the <a href="swap-field.html#return" target="_blank" rel="noopener">four-element field test in a new tab</a>.
+              Try its numerator question. Close that tab and
+              <a href="#trial">resume your plane calculation</a>.</p>
+          </div>
+        </details>
       </div>
     </details>
   </section>
@@ -147,45 +154,51 @@
   <section id="return">
     <div class="meta">Return · Any dimension</div>
     <h2>Where is the information?</h2>
-    <p>Take any linear J with J² = I. Can you always write v uniquely
-      as a sum of two pieces, one fixed and one sent to its negative?
-      When 1 + 1 vanishes, try keeping the sum of input and output as
-      an operator. Which operators arise this way? Can you get J back?</p>
-    <label for="repair">Your rule for each kind of field</label>
-    <textarea id="repair" rows="3"></textarea>
     <details>
-      <summary>Hint 1 · What must a fixed piece look like?</summary>
-      <div><p>Write v = u + w. If J keeps u and reverses w, add v and Jv.
-        Which part did you double?</p></div>
-    </details>
-    <details>
-      <summary>Hint 2 · Keep adding</summary>
-      <div><p>When doubling gives zero, expand (J + I)².
-        Can you undo addition of I by doing the same thing again?</p></div>
-    </details>
-    <details class="solution">
-      <summary>Test the two pieces and give the replacement</summary>
+      <summary>Try the question in any dimension</summary>
       <div>
-        <h3>Recover the fixed piece</h3>
-        <p>First take 2 ≠ 0. If v = u + w with Ju = u and Jw = −w,
-          then Jv = u − w, so Jv + v = 2u. There is only one possible
-          u, namely g(J)v = (Jv + v)/2. That also forces w = v − u.</p>
-        <p>Do these choices work? J exchanges Jv and v, so it fixes
-          their half-sum u. And Jw = Jv − u = (2u − v) − u = −w.
-          This is the information our idempotent keeps.</p>
-        <h3>Replace the question</h3>
-        <p>Now take 2 = 0. Fixed and negated mean the same thing.
-          For J = I on a line, even 1 has the two decompositions
-          1 + 0 and 0 + 1. How much does addition still tell us?</p>
-        <p>Set N = J + I. Its square is J² + 2J + I = I + 0 + I = 0.
-          Conversely take any <em>square-zero</em> operator N, meaning N² = 0.
-          Put J = I + N. Its square is I + 2N + N² = I.
-          Both returns work since I + (J + I) = J and (I + N) + I = N.</p>
-        <p>So here involutions correspond exactly to square-zero operators.
-          The identity goes with zero. The ones of exact order two
-          go with the nonzero ones. On the plane, the first coordinate
-          still records a displacement even when we cannot divide it by two.</p>
-        <a href="#attempt">Take your new rule back to the original question</a>
+        <p>Let I be the identity on a vector space over a field. Take any
+          linear operator J with J² = I. Can you always write a vector v uniquely
+          as a sum of two pieces, one fixed and one sent to its negative?
+          When 1 + 1 vanishes, try keeping the sum of input and output as
+          an operator. Which operators arise this way? Can you get J back?</p>
+        <label for="repair">Your rule for each kind of field</label>
+        <textarea id="repair" rows="3"></textarea>
+        <details>
+          <summary>Hint 1 · What must a fixed piece look like?</summary>
+          <div><p>Write v = u + w. If J keeps u and reverses w, add v and Jv.
+            Which part did you double?</p></div>
+        </details>
+        <details>
+          <summary>Hint 2 · Keep adding</summary>
+          <div><p>When doubling gives zero, expand (J + I)².
+            Can you undo addition of I by doing the same thing again?</p></div>
+        </details>
+        <details class="solution">
+          <summary>Test the two pieces and give the replacement</summary>
+          <div>
+            <h3>Recover the fixed piece</h3>
+            <p>First take 2 ≠ 0. If v = u + w with Ju = u and Jw = −w,
+              then Jv = u − w, so Jv + v = 2u. There is only one possible
+              u, namely (Jv + v)/2. That also forces w = v − u.</p>
+            <p>Do these choices work? J exchanges Jv and v, so it fixes
+              their half-sum u. And Jw = Jv − u = (2u − v) − u = −w.
+              This fixed part is exactly the value of the idempotent (J + I)/2.
+              See the exercise solution for its square.</p>
+            <h3>Replace the question</h3>
+            <p>Now take 2 = 0. Fixed and negated mean the same thing.
+              For J = I on the scalar line, even 1 has the two decompositions
+              1 + 0 and 0 + 1. How much does addition still tell us?</p>
+            <p>Set N = J + I. Its square is J² + 2J + I = I + 0 + I = 0.
+              Conversely take any <em>square-zero</em> operator N, meaning N² = 0.
+              Put J = I + N. Its square is I + 2N + N² = I.
+              Both returns work since I + (J + I) = J and (I + N) + I = N.</p>
+            <p>So here involutions correspond exactly to square-zero operators.
+              The identity goes with zero. The ones of exact order two
+              go with the nonzero ones. The sum of input and output still lets us recover every J.</p>
+            <a href="#attempt">Take your new rule back to the original question</a>
+          </div>
+        </details>
       </div>
     </details>
     <details>
@@ -205,7 +218,7 @@
           Restricting the correspondence to 2 ≠ 0 is our repair.
           See the exercise solution for both inverse laws and for why
           changing the formula alone cannot suffice.</p>
-        <a href="#repair">Return to your field rules</a>
+        <a href="#attempt">Return to your first attempt</a>
       </div>
     </details>
   </section>

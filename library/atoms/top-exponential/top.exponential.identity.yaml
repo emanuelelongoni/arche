@@ -1,0 +1,16 @@
+id: top.exponential.identity
+kind: statement
+cluster: top-exponential
+status: draft
+body: |-
+  Give the set H of continuous maps X → Y any topology. With ordinary products, every
+  continuous family a from any space Z to H has continuous log (x, z) ↦ a(z)(x)
+  if and only if the reader e from X × H to Y, e(x, f) = f(x), is continuous.
+source:
+  path: library/sources/B.p098-101.identity.json
+  part: identity
+references: [B.p098-101.identity]
+requires:
+- atom: top.family.directions
+  capability: read
+  reason: Read conjoining with the setting second in the log.

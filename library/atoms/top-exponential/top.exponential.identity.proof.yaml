@@ -1,0 +1,44 @@
+id: top.exponential.identity.proof
+kind: proof
+cluster: top-exponential
+status: draft
+body: |-
+  Let every calibration choose itself. With Z = H and a the continuous identity,
+  its log is exactly e. The demand on all families therefore forces e continuous.
+  Conversely, given continuous e, pair the first projection on X × Z with a after
+  the second. Both coordinates are continuous. Following this pair by e produces
+  the required continuous log.
+source:
+  path: library/sources/B.p098-101.identity.json
+  part: identity.proof
+references: [B.p098-101.identity]
+requires:
+- atom: top.family.directions
+  capability: apply
+  reason: At identity, the conjoining condition allows H itself as the space of settings.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: At pair, obtain continuity into X × H by the coordinate test.
+- atom: top.exponential.composite
+  capability: apply
+  reason: At identity and follow, use continuity of identity and composition in Top.
+proves: top.exponential.identity
+relations:
+- relation: illuminates
+  target: cat.exponentials.identity
+  reason: The identity family produces evaluation with an explicit reversal of input order here.
+- relation: generalises
+  target: top.family.join.proof
+  reason: The second direction takes continuity of the reader as input for any topology on H.
+steps:
+- id: identity
+  output: Evaluation is the log of the identity on H.
+- id: pair
+  output: For a continuous family the two projections give a continuous map into X × H.
+- id: follow
+  after: [pair]
+  output: Composing with continuous evaluation gives the required log.
+lean:
+  declaration: Arche.FunctionSpace.identityTest
+  path: lean/Arche/Lessons/FunctionSpace.lean
+  scope: The iff tests all parameter spaces in the universe of H. The construction feedFamily admits arbitrary parameter universes. No local or separation assumptions.

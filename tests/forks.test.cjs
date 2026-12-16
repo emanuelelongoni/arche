@@ -131,3 +131,37 @@ test('cold reader can reconstruct the example without opening the filing solutio
   assert.doesNotMatch(await read(page), /red against red/)
   await fits(page)
 })
+
+test('the coequaliser proof uses classes without assuming initial objects', async t => {
+  const page = await open(t, '#maps')
+  await reveal(page, /^Sources and evidence/)
+  const { execFileSync } = require('node:child_process')
+  const { fileURLToPath } = require('node:url')
+  const link = page.getByRole('link', {name: 'Factorisation proof', exact: true})
+  const file = fileURLToPath(new URL(await link.getAttribute('href'), page.url()))
+  const route = JSON.parse(execFileSync('python3', ['-c', `
+import json, sys, yaml
+from pathlib import Path
+path = Path(sys.argv[1])
+proof = yaml.safe_load(path.read_text())
+needed = set()
+def visit(atom):
+    for edge in atom.get("requires", []):
+        key = edge["atom"]
+        if key not in needed:
+            needed.add(key)
+            child, = path.parents[1].glob("*/" + key + ".yaml")
+            visit(yaml.safe_load(child.read_text()))
+visit(proof)
+print(json.dumps(dict(target=proof["proves"], needs=sorted(needed),
+                      links=[r["target"] for r in proof.get("relations", [])])))
+`, file], { encoding: 'utf8' }))
+  assert.equal(route.target, 'cat.forks.coequaliser')
+  for (const key of ['maps', 'projection', 'class-test']) {
+    assert.ok(route.needs.includes('cat.quotients.' + key))
+  }
+  for (const key of ['class-law', 'candidate', 'ends']) {
+    assert.ok(!route.needs.includes('cat.quotients.' + key))
+  }
+  assert.ok(route.links.includes('cat.quotients.class-law'))
+})

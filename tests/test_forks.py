@@ -61,3 +61,21 @@ def test_keep_the_six_proofs_at_their_consuming_passages():
             assert entry["status"] == "scope-limited"
             assert entry["declaration"] == "Arche.Forks." + declaration
             assert entry["test"] == "tests/forks.lean"
+
+
+def test_smith_kernel_returns_to_aluffi_then_back_to_definition_63():
+    key = "S.p149-152.kernel"
+    smith = read(key)
+    occurrence = smith["occurrences"][key]
+    assert occurrence["label"] == "Definition 63"
+    assert occurrence["pdf"] == [149, 149]
+    part, = occurrence["parts"]
+    shared = smith["successors"][part]
+    assert shared == "cat.quotients.same"
+    owner = read(shared)
+    assert owner["unit"] == "A.p037-040.decomposition"
+    assert {"A.p037-040.kernel", key} <= set(owner["appearances"])
+    linked = {item["unit"]: item for item in owner["other_editions"]}
+    assert linked[smith["unit"]]["occurrences"][key] == occurrence
+    assert read("cat.forks.respects")["appearances"] == [
+        "S.p149-152.respect", "S.p149-152.respects"]

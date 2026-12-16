@@ -4,9 +4,9 @@ cluster: cat-forks
 status: draft
 body: Force the answer and check consistency. Each row makes its entries related, hence
   q sends them to equal classes. For an arbitrary cofork k, the row argument gives equal
-  outputs on the whole equivalence closure. Use the class factorisation. Every class has
-  a name, so u([y]) must be k(y). Equal class names imply related inputs and thus equal
-  outputs. The prescription defines the unique u with u ∘ q = k.
+  outputs on the whole equivalence closure. Every class has a name, so u([y]) must be
+  k(y). If [y] = [z] then y and z are related, so k(y) = k(z). This rule defines
+  the unique u with u ∘ q = k.
 source:
   path: library/sources/S.p161-163.labels.json
   part: coequaliser.proof
@@ -18,21 +18,29 @@ requires:
   reason: Include the two entries of each row.
 - atom: cat.quotients.class-test
   capability: apply
-  reason: Convert relatedness to class equality for q.
+  reason: Pass from related names to equal classes for q and back for u.
 - atom: cat.forks.labels
   capability: apply
-  reason: Convert the equation for k into the eligibility condition.
-- atom: cat.quotients.class-law
+  reason: Use the row equation to show that k agrees on every related pair.
+- atom: cat.quotients.projection
   capability: apply
-  reason: Use only the unique function with the specified values on all classes.
+  reason: Every class has a representative, so the triangle fixes u everywhere.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: The independent value assigned to each class defines a function into Z.
+relations:
+- relation: same-idea-as
+  target: cat.quotients.class-law
+  reason: Both force the value on each class and check independence. This proof uses
+    the function argument directly, without the initial object formulation.
 proves: cat.forks.coequaliser
 steps:
 - id: commute
   output: The relation contains each row.
 - id: labels
-  output: The row equation implies eligibility.
+  output: The row equation gives agreement on related names.
 - id: class
-  output: Force the values then check independence via the class law.
+  output: Force the values on every class and use the class test to check independence.
   after:
   - labels
 lean:

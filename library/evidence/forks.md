@@ -41,11 +41,13 @@ discount tests whether that property alone entitles it to replace them.
 
 [Cluster inventory](../clusters/cat-forks.json) ·
 [30 draft atoms](../atoms/cat-forks/). Each solution uses the proof
-steps named below. The class result uses the function part of
+steps named below. The class argument starts by
+[naming every class](../atoms/cat-quotients/cat.quotients.projection.yaml).
+The class test then makes the proposed value independent of its name,
+giving a [function](../atoms/cat-quotients/cat.quotients.maps.yaml).
 [Claim 5.5](../atoms/cat-quotients/cat.quotients.class-law.proof.yaml)
-from [M048](set-quotients.md), with the same literal subsets and order of
-arguments. No comparison with an image, initial-object isomorphism
-or arbitrary bijection is needed. The test in [M017](pair-codes.md)
+in [M048](set-quotients.md) uses that same argument. The reader needs
+no initial or final objects here. The test in [M017](pair-codes.md)
 uses two projections and unrestricted pairs of maps. The entering
 map for the equaliser is required to satisfy an equation. The product
 argument is a comparison for readers, never an admission requirement.
@@ -98,7 +100,9 @@ passage surveys stay open. Continue under #182 with the indicated keys.
 * [S.p149-152](../sources/S.p149-152.forks.json) (131–134).
   §16.1(a–c), Definitions 62–65, Theorem 63 with its kernel proof,
   and the implication from a commuting postcomposition to containment.
-  The directed relation and closure are distinct. Archē supplies the
+  Definition 63 gives the [same relation](../atoms/cat-quotients/cat.quotients.same.yaml)
+  as Aluffi I.2.8 with k, Y and Z in place of f, A and B. Definition 65
+  and Theorem 63 address respect for a relation. Archē supplies the
   intersection construction and photographs. Next independent unit
   `M019/S.p149-152/projections/related-pairs` starts after Definition 64
   on 149. Project the set of related pairs onto its two coordinates.
@@ -123,8 +127,10 @@ passage surveys stay open. Continue under #182 with the indicated keys.
   into 157. Coordinate the latter with M084.q02.
 * **S.p157-160** (139–142) has no new source map.
   Backlink on 157 to the kernel. `M019/S.p157-160/comparison/forks`
-  keeps the arrow convention, Theorem 67 by both routes, Definition 69
-  and the size qualifications. `M019/S.p157-160/challenges/parallel`
+  keeps the arrow convention and Theorem 67 by both routes. On 158,
+  preserve the fork category of Definition 69, notes 2–3 requiring the
+  entire commuting triangle as the arrow and Definition 67* identifying
+  an equaliser with a terminal fork. `M019/S.p157-160/challenges/parallel`
   keeps the four challenges on 159 as q01–q04 and the two bonus tasks
   in note 4. Separate the preorder and one-object group, monicity and
   epic equaliser claims, characteristic functions and idempotents.
@@ -149,7 +155,8 @@ and the pinned Lake environment run
 
 ```sh
 NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/forks.test.cjs tests/set-quotients.test.cjs tests/pair-codes.test.cjs
-python3 tools/source.py S.p149-152.forks
+python3 tools/source.py S.p149-152.kernel
+python3 tools/source.py cat.quotients.same
 python3 tools/source.py cat.forks.equaliser.proof
 python3 tools/source.py cat.forks.coequaliser.proof
 python3 tools/work.py coverage --edition S --unit S.p161-163
@@ -166,5 +173,11 @@ lake env lean ../tests/forks.lean
 Writer checks used Lean 4.37.0-rc1 and a private copy of pinned dependencies.
 Coverage records scope the six proof imports. The additional solutions and
 witnesses are checked in the same import. Independent mathematical, source
-and assembled teaching review on the proposed revision remain open, as
-does owner acceptance. Keep every atom draft.
+and assembled teaching review of changes remain open, as does owner
+acceptance. Keep every atom draft.
+
+The first independent reading found the misplaced Definition 63 citation,
+an unnecessary initial object prerequisite and a misdescription of
+Smith’s notes 2–3. The repair updates the two affected import digests.
+The certificates, public Lean test and dependency pins are unchanged
+from the writer’s run at `3942865c`. No new formal run is claimed.

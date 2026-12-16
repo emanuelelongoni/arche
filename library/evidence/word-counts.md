@@ -29,6 +29,9 @@ are part of the public, offline reading.
   hint reduces the job to r. The second suggests comparing a full and
   half turn, then offers the two directions for reading a new word.
   A direct arrival can recover the lists and return to the same attempt.
+  The clock prompt defines both axes. The optional recap supplies the
+  counter rule and a round trip to its derivation. The solution checks
+  both words and traces piece 1 without assuming an earlier reveal.
   The setting (1,2) would be lost by dividing a row by two. The comparison
   of the empty sequence with c sends the learner back to the original
   message question. Work in a text box lasts in that tab until reload.
@@ -131,7 +134,7 @@ dependency cache. Both project importer checks passed. The 17 printed
 axiom lists used only `propext`, `Quot.sound` and, on some declarations,
 `Classical.choice`. The two [coordinate](../../commission/coverage/A.p096-099.tallies.json)
 and [presentation](../../commission/coverage/A.p120-123.words.json)
-records bind all ten proof imports to that revision. The two witnesses,
+records originally bound all ten proof imports to that revision. The two witnesses,
 two solutions and counter construction have their own Lean links and
 appear in the proof table above. The coverage counter counts proof atoms.
 Both private-copy lookups matched the supplied fingerprint.
@@ -142,6 +145,24 @@ remain unrelated to this slice. The frozen graph and anchor checks
 passed. Five Playwright 1.65.2 Chromium journeys passed at 320 pixels
 after clarifying that E kills rows and E ∘ e kills words. The rendered
 tables were also inspected at 390 pixels. All 226 Python tests passed.
+
+Review of `924fa5f2` found a missing introduction on direct clock entry
+and references to the homomorphism definition where preservation of
+inverses and powers was used. In `072b4d27` on `a49a7234`, the clock
+exercise supplies its own context. All seven narrow-screen journeys
+passed, including the return through the lists with scripts on and off.
+Two statement prerequisites now require reading the definition. The
+signed-count calculation and five proofs apply the
+[preservation theorem](../atoms/homomorphisms/grp.homs.hom-preserves-structure.yaml)
+at the exact inverse or exponent step, including the two matrix rows.
+
+Only five import fingerprints changed. For those statement and proof
+pairs the only changes are in `requires`. The Lean module, type checks,
+toolchain, manifest and Lake configuration were compared byte for byte
+with the inputs of the earlier run. The updated fingerprints reuse that
+run. No new Lean build was performed for this repair. The catalogue,
+frozen graph and anchor checks passed. Both passage reports again list
+all ten imports within their recorded scopes.
 
 Writer checks and review remain separate. The [public catalogue tests](../../tests/test_word_counts.py)
 trace the two printed passages and the independent exercise. The [browser checks](../../tests/word-counts.test.cjs)

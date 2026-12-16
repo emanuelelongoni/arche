@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you send just one number? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<style>
+  main { overflow-wrap: anywhere }
+  nav a, p a { display: inline }
+  nav { line-height: 2 }
+  .equation { color: var(--green); text-align: center }
+</style>
+<script defer src="reader.js"></script>
+<header><strong>Archē</strong> Topology · Countability</header>
+<main>
+<div class="meta">An open set on demand <span>Draft</span></div>
+<h1>Can you send just one number?</h1>
+<p class="lead">Tonight you and I mark regions on identical maps and number
+them. Tomorrow you’ll stand somewhere, draw an open region around yourself
+and tell me a single number.</p>
+<p>I want the region with that number to contain you and fit inside
+the region you drew. We can prepare as many regions as we like, each
+with its own natural number. Can we always be ready?</p>
+
+<nav class="note" aria-label="Ways in">
+<a href="#maps">Go to the challenge</a> ·
+<a href="#local">Start with one point</a> ·
+<a href="#signals">Start with lamp signals</a>
+</nav>
+<fieldset>
+<legend>Choose a start</legend>
+<label><input name="start" type="radio" value="learn" checked> Start with a map</label>
+<label><input name="start" type="radio" value="known"> I know open balls</label>
+</fieldset>
+<div class="guided">
+<p>Imagine drawing a small disc around your position x, leaving out
+its rim. Can I mark exactly the same disc tonight? I don’t know x.
+But you didn’t ask me to put x at the centre. How far could I miss?</p>
+<p>Our map is a metric space X. Distances d(x, y) are real, nonnegative,
+symmetric and zero exactly when x = y. Going via another point can’t
+shorten the journey. For r &gt; 0 the open ball B(x, r) consists of all y
+with d(x, y) &lt; r. We use the metric topology. Balls are open, and about
+each point in an open set there’s a ball centred there lying inside.</p>
+</div>
+
+<section aria-labelledby="question" id="maps">
+<h2 id="question">Which maps admit a list?</h2>
+<p>In a metric space X write B(x, r) for the open ball of radius r
+about x. Each entry V on our list must be open. The test for every
+open U and every x in U is that <em>some</em> entry satisfies</p>
+<p class="equation">x ∈ V ⊆ U.</p>
+<p>A family of opens passing this test is a <strong>base</strong>
+(or basis). One countable base for the entire space makes it
+<strong>second countable</strong>. Countable means at most countable,
+including empty. We may leave numbers unused.</p>
+<p>Now suppose we have countably many marked <em>points</em> instead.
+The set D of marks meets every nonempty open set. Such a set is
+<strong>dense</strong>. Having a countable dense subset makes the space
+<strong>separable</strong>.</p>
+<p><strong>The challenge.</strong> Starting with D, construct a single
+list of regions that passes every test. Then start with such a list and
+recover a countable dense set. Include the empty space. Where do you
+use the metric? Where do you need a principle of choice?</p>
+<p class="note">You can use elementary real inequalities, arbitrarily
+small positive reciprocals 1/(n + 1) for n ∈ ℕ starting at zero,
+countability of subsets, images and pairs from two countable sets,
+and countable choice for nonempty sets.</p>
+<label for="trial">Your two directions</label>
+<textarea id="trial" rows="4" autocomplete="off"></textarea>
+<p class="note">Private notes in this tab until reload. No upload or
+grading. You decide which reminders to use.</p>
+
+<details><summary>Hint 1 · What can we afford to vary?</summary><div>
+<p>If x were known tonight, which radii would let you fit inside
+any open U about x? Now rub x out. What could take its place?</p>
+</div></details>
+<details><summary>Hint 2 · Allow for the journey back</summary><div>
+<p>Suppose B(x, ε) fits inside U. Try a radius r smaller than ε/2.
+Find a mark in B(x, r) and move the centre there. Check both demands
+on the new ball, including the place where you stand.</p>
+</div></details>
+<details class="solution"><summary>Build the list from the marks</summary><div>
+<h3>What knowing x buys</h3>
+<p>Keep the centre and make the radius smaller. Given x in an open U,
+take ε &gt; 0 with B(x, ε) ⊆ U. Some r = 1/(n + 1) is smaller than ε.
+Then x ∈ B(x, r) ⊆ B(x, ε). So at each x these countably many balls
+form a <strong>local base</strong>, a family of open neighbourhoods
+of x passing all the tests at x. This is <strong>first countability</strong>.
+We haven’t controlled how many centres we use.</p>
+
+<h3>What to draw tonight</h3>
+<p>Pay for one mark a ∈ D and one n ∈ ℕ per entry. Draw B(a, 1/(n + 1)).
+There are at most countably many pairs in D × ℕ. Repeated balls
+only reduce the number of different opens.</p>
+
+<h3>Will the caller be inside?</h3>
+<p>Tomorrow take any x ∈ U with U open and fit B(x, ε) inside U as before.
+Choose our radius r = 1/(n + 1) so that 2r &lt; ε.
+Now use density. B(x, r) is open and contains x, so some mark a
+lies in it. Symmetry gives d(x, a) = d(a, x) &lt; r. Our entry B(a, r)
+really does contain you.</p>
+
+<h3>Will the whole entry fit?</h3>
+<svg viewBox="0 0 310 142" role="img" aria-label="From y travel to the mark a, then to the caller x. Each leg is shorter than r. The direct distance from y to x is at most the sum.">
+  <path d="M25 102 L152 30 L285 102 Z"/>
+  <circle cx="25" cy="102" r="4"/><circle cx="152" cy="30" r="4"/><circle cx="285" cy="102" r="4"/>
+  <text x="12" y="106">y</text><text x="152" y="18">a</text><text x="299" y="106">x</text>
+  <text x="69" y="54">&lt; r</text><text x="239" y="54">&lt; r</text>
+  <text x="152" y="128">d(y, x)</text>
+</svg>
+<p>Take anyone y in that entry. Go via the mark. The triangle inequality gives</p>
+<p class="equation">d(y, x) ≤ d(y, a) + d(a, x) &lt; 2r &lt; ε.</p>
+<p>Thus y ∈ B(x, ε) ⊆ U. The same list works for every call.
+We only had to find a mark for the call in hand. We never chose
+a mark simultaneously for every possible call.</p>
+<p>When X is empty take D empty. There are no nonempty opens to
+meet and the list has no entries. No caller can defeat it.</p>
+</div></details>
+<a href="#trial">Retry both directions</a>
+</section>
+<details><summary>Reverse hint 1 · What is a successful test worth?</summary><div>
+<p>Imagine you’ve already placed a mark in every nonempty entry.
+Could a nonempty open set escape all the marks?</p>
+</div></details>
+<details><summary>Reverse hint 2 · An empty entry</summary><div>
+<p>Drop any empty entry first. Does that lose a test? Now ask how
+many choices you need to make at once.</p>
+</div></details>
+<details class="solution"><summary>Recover the marks from the list</summary><div>
+<h3>Choose once, before the call</h3>
+<p>In <em>any</em> topological space with a countable base, keep
+only the nonempty entries. An empty one could never contain the caller.
+We still have at most countably many. Use countable choice to pick a
+point p(V) in each of these entries V. A function doing that job is a
+selector. Mark its image, a countable set even if some points recur.</p>
+<p>Here’s the payoff. Take any nonempty open U. Take one x in U.
+Find an entry with x ∈ V ⊆ U. The mark p(V) belongs to U.
+We haven’t used a distance anywhere in this direction.</p>
+<p>If X is empty, the surviving entries form the empty family,
+the selector is the empty function and its image is empty, hence dense.
+No default point is needed.</p>
+<p>So in a metric space, separability and second countability are
+equivalent. We can replace a list of points by a list of opens and back.
+The task only asks for a dense set in return. We made no demand
+that the selector remember where the old marks were.</p>
+<a href="#trial">Review your choice of points</a>
+</div></details>
+<a href="#local">Test a local list</a>
+
+<section id="local" aria-labelledby="local-title">
+<h2 id="local-title">What if you give me the point first?</h2>
+<p>Fix x. A local base here is a family of open sets containing x
+such that for every open U containing x some member V lies inside U.
+<strong>First countable</strong> means you can give me a countable
+local base at each x. <strong>Second countable</strong> means you
+can prepare one countable family of opens for all x at once.</p>
+<p>Prove that a single list suffices for the local task. Does the
+converse hold? Try an uncountable set X with the discrete topology,
+where <em>every</em> subset is open. Can a countable set meet
+every nonempty open here? Can a metric produce this topology?</p>
+<label for="local-note">Your local and global tests</label>
+<textarea id="local-note" rows="3" autocomplete="off"></textarea>
+<details><summary>Local hint 1 · Prune the list</summary><div>
+<p>At a given point, which entries can you immediately cross out?</p>
+</div></details>
+<details><summary>Local hint 2 · Ask for the smallest possible region</summary><div>
+<p>Demand U = {x}. What freedom is left for V?
+Try assigning distance one to every pair of distinct points.</p>
+</div></details>
+<details class="solution"><summary>Compare the lists</summary><div>
+<h3>Keep the entries containing x</h3>
+<p>Start with a countable base and discard at x every entry missing
+x. The survivors are countable and open. Every successful test at x
+still has its witnessing entry. This proves second implies first.</p>
+<h3>Demand a singleton</h3>
+<p>In the discrete topology the single entry {x} works at x, since
+it’s open and lies in every open set about x. Yet meeting every
+nonempty open forces us to mark each x, by testing {x}. The only
+possible dense set is X itself, which is uncountable. So no countable
+dense set exists. A countable base would give one by the selector
+argument. Thus first countability can hold without second.</p>
+<h3>Check that distance one works</h3>
+<p>Give equal points distance zero and distinct points distance one.
+This is nonnegative, symmetric and separates points. The triangle
+inequality is automatic when the endpoints agree. If they differ, at
+least one leg through any third point has length one, enough to cover
+the direct distance. The open ball of radius one about x is exactly
+{x}, so every subset is open. Even for metric spaces the order of
+the two demands matters.</p>
+<a href="#local-note">Retry the local test</a>
+</div></details>
+<a href="#trial">Try the map with this example in mind</a>
+</section>
+<section id="signals" aria-labelledby="signals-title">
+<div class="meta">Practice · Back to the lamp</div>
+<h2 id="signals-title">How much of a signal can one card request?</h2>
+<p>A signal is an infinite sequence of lamp settings, each off or on, one setting for each
+beat 0, 1, 2, … . A card gives a complete signal. You can keep at most
+countably many cards. Consider two tests on the <em>same</em> set of
+all signals.</p>
+<ol>
+<li><p>Give it the discrete topology. Can your cards be dense? Decide
+first and second countability too. Justify any claim you make about
+the size of the set of signals.</p></li>
+<li><p>Switch to the prefix topology. A basic open specifies just
+the first n beats, for any n ≥ 0. Build a countable supply of cards
+meeting every nonempty open. Is there a countable base? Does your
+supply now produce every complete signal?</p></li>
+</ol>
+<p class="note">Here dense means meeting every nonempty open.
+First countable asks for a countable local base at each signal.
+Second countable asks for one countable base for all signals.
+You may use that finite binary words are countable and that the
+prefix topology comes from a metric. Different signals first
+differing at beat k have distance (1/2)ᵏ, identical ones distance
+zero. You may use the map result once you’ve found a dense set.</p>
+<label for="signal-note">Your signal tests</label>
+<textarea id="signal-note" rows="3" autocomplete="off"></textarea>
+<p class="note">For the original request in the category of countable
+sets, <a href="evaluation.html#boundary" target="_blank" rel="noopener">open
+the reader problem</a> in another tab. Close it to resume here.</p>
+<details><summary>Signal hint 1 · Does one card have to last?</summary><div>
+<p>For a given signal s, can the card you offer depend on the
+number n of beats I’m checking? What would the singleton {s}
+require instead?</p>
+</div></details>
+<details><summary>Signal hint 2 · Two ways of writing a signal</summary><div>
+<p>To challenge a list, disagree with its nth card at beat n.
+To honour a finite request, copy it and leave the lamp off from then on.</p>
+</div></details>
+<details class="solution"><summary>Check the signals</summary><div>
+<h3>A request for the entire performance</h3>
+<p>Could a list contain every signal? Use the diagonal from the
+reader problem. Such a list would include the all-off signal, so
+if countable we could list its cards starting at zero, repeating
+as necessary. At beat n flip the setting of card n. No card k
+matches this new signal, since it fails at beat k. So the set of
+all signals is uncountable.</p>
+<p>In the discrete topology a singleton is open. It alone works
+as a local base there, but a dense supply has to give every signal.
+Hence first countable, neither separable nor second countable,
+by the singleton test.</p>
+<h3>A request with a stopping time</h3>
+<p>Make a card for every finite binary word. Play the word, then
+stay off. This gives a countable supply. Any nonempty open contains
+a basic open prescribing the first n beats. The corresponding word’s
+card meets that prescription, even for n = 0. This proves density.
+By the supplied metric and the map argument, the space is second countable.</p>
+<p>Yet the always-on signal is missing. Each card fails at least at
+the first beat after its word. For every n a card works for the first
+n beats, but no one card works for all beats of that signal. A reader
+asked for the entire performance still has a problem.</p>
+<p>The prefix request is the caller’s open region. The caller is a
+whole signal inside it. Use a padded word as a nearby centre and a
+small reciprocal radius to send a basic ball inside the request.</p>
+<p class="note">For a different question about lists of readings,
+<a href="family.html#diagonal" target="_blank" rel="noopener">try the
+moving sensor</a> in another tab. There you test continuity at each
+fixed position. Does that let the sensor move? Close the tab to return.</p>
+<a href="#signal-note">Return to the signal tests</a>
+</div></details>
+<p><a href="#trial">Revisit the request for a single number</a>.
+Try it with a whole signal as your location.</p>
+</section>
+<details class="evidence"><summary>Sources and evidence · contains solutions</summary><div>
+<p>This is Archē’s own investigation. Bradley, Bryson and Terilla,
+<em>Topology</em>, Definition 0.2 and Example 0.2 (PDF 4–5) give
+the basis and metric background. Definition 3.3 and Example 3.8
+(PDF 59) introduce the countability distinction and reciprocal radii.</p>
+<ul>
+<li><a href="../atoms/top-base/top.base.construct.proof.yaml" download>Marked balls</a>
+· <a href="../atoms/top-base/top.base.choose.proof.yaml" download>Choosing marks</a>
+· <a href="../atoms/top-base/top.base.empty.yaml" download>Empty space</a>.
+Follow <code>moveCentre</code>, <code>makeBase</code> and
+<code>makeMarks</code> in <code>Arche.CountableBase</code>.</li>
+<li><a href="../atoms/top-base/top.base.prune.proof.yaml" download>Prune</a>
+· <a href="../atoms/top-base/top.base.local.witness.yaml" download>Singleton test</a>
+· <a href="../atoms/top-base/top.base.unit.proof.yaml" download>Discrete metric</a>.
+Compare <code>prune</code>, <code>singletonTest</code> and <code>unitDistance</code>.</li>
+<li><a href="../atoms/cat-exponentials/cat.exponentials.count.witness.yaml" download>Diagonal</a>
+· <a href="../atoms/top-base/x.top.base.signals.solution.yaml" download>Signal solution</a>.
+In <code>signalAnswer</code> the prefix metric and the basis test are
+quoted. Follow <code>request</code>, <code>padWords</code> and <code>missing</code>
+for the actual cards.</li>
+<li><a href="../evidence/countable-base.md" download>Proof guide</a>
+· <a href="../../lean/Arche/Lessons/CountableBase.lean" download>Lean source</a>
+· <a href="../../tests/countable_base.lean" download>Import checks</a></li>
+</ul>
+<p>Drafts. Independent review and owner acceptance remain open.</p>
+<a href="#trial">Resume the map</a> · <a href="#local-note">Resume the local question</a> ·
+<a href="#signal-note">Resume the signal request</a>
+</div></details>
+</main>
+</html>

@@ -1,0 +1,29 @@
+id: top.base.prune.proof
+kind: proof
+cluster: top-base
+status: draft
+body: At x keep the entries of the countable base that contain x. These form a countable family
+  of open neighbourhoods. Every open U around x still contains one because the witnessing entry
+  already contained x.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: top.base.lists
+  capability: apply
+  reason: At preserve refine the arbitrary open U at x.
+- atom: top.base.sizes
+  capability: apply
+  reason: At keep take a subset of the original countable base.
+proves: top.base.prune
+steps:
+- id: keep
+  output: Keep the entries containing x.
+- id: preserve
+  output: Each former test at x still passes.
+  after:
+  - keep
+lean:
+  path: lean/Arche/Lessons/CountableBase.lean
+  declaration: Arche.CountableBase.prune
+  scope: The output LocalList uses exactly the subfamily through x.

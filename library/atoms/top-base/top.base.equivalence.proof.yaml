@@ -1,0 +1,26 @@
+id: top.base.equivalence.proof
+kind: proof
+cluster: top-base
+status: draft
+body: Move the centre to a mark to obtain one countable base from a countable dense set. In
+  reverse choose a mark from each nonempty entry. Both constructions allow the empty space.
+source:
+  path: library/study/countable-base.html
+references: []
+requires:
+- atom: top.base.construct
+  capability: apply
+  reason: Use the family of marked balls for the forward implication.
+- atom: top.base.choose
+  capability: apply
+  reason: Apply selection to any countable base for the reverse implication.
+proves: top.base.equivalence
+steps:
+- id: forward
+  output: Use all marks and reciprocal radii.
+- id: reverse
+  output: Select from the surviving entries.
+lean:
+  path: lean/Arche/Lessons/CountableBase.lean
+  declaration: Arche.CountableBase.maps
+  scope: Both directions in every universe. No inhabitance, compactness or completeness hypothesis.

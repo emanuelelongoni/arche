@@ -10,8 +10,8 @@ Opening key `M028/S.p474-477/implication/terminal-arrow`. This guide contains an
 
 ## Entrances
 
-* [The unsigned form](../study/receipts.html#desk) needs membership. The shorter
-  entrance keeps the notation. A receipt names **all** desks where it is valid.
+* [The unsigned form](../study/receipts.html#desk) uses membership and a classical
+  split on each desk. The shorter entrance keeps both the assumption and the notation. A receipt names **all** desks where it is valid.
   Merely observing that the first desk lacks a signature does not tell the clerk
   whether it is safe to issue a lasting negative receipt. Keep the table hidden
   while testing this. Each hint is optional. The first asks about persistence,
@@ -26,8 +26,8 @@ Opening key `M028/S.p474-477/implication/terminal-arrow`. This guide contains an
   Here recovery under two negations at **one input** still leaves a gap.
   What goes wrong if you leave b out of the picture? Each hint uses
   just this task. A reader who has used the two-desk solution is practising
-  a related method. The fork alone gives no verdict on a law quantified
-  over all inputs of this lattice.
+  a related method. The calculation at {s} leaves open whether every
+  input in the fork is recovered by double negation.
 * [The survey key](../study/sierpinski.html#file) uses 1 for the open singleton.
   Compare its permitted sets with the receipts, then close the detour tab
   and follow “Resume my receipts”. The complement of {1} fails the same
@@ -38,7 +38,7 @@ Opening key `M028/S.p474-477/implication/terminal-arrow`. This guide contains an
 ## Identity and scope
 
 The published catalogue, old crosswalk, pending mentions and the local
-integration at `12c39fac` have no competing arrow-category calculation.
+integration at `294d9296` have no competing arrow-category calculation.
 The open group work was compared at local revisions `965f6f91` and
 `96bcf7e5`. No held work, ledger entry or owner status changes.
 
@@ -60,12 +60,14 @@ The open group work was compared at local revisions `965f6f91` and
   leaves T7 open. The [monic](../atoms/cat-cancel/cat.cancel.mono.yaml)
   cancellation test applies to squares. A test using global elements in groups, as in
   M091 `c99cd041`, cannot settle either probe calculation here.
-* M027 at `ce086ee0` uses complements in `cat.polarity.complement` to
-  compute a round trip for unequal names. Its `cat.polarity.classical`
-  gives the exact membership split. That branch is still pending at this
-  baseline. The two Set atoms name the local assumption. Reconcile this
-  dependency once the definition is live. In the present lesson “receipt”
-  means a persistent set of stages, independent of any previous key chart.
+* M027 uses [classical membership](../atoms/cat-polarity/cat.polarity.classical.yaml)
+  in the [book club](../study/polarity.html#return). We use the same
+  external assumption twice. For an arbitrary record we split on whether
+  desk 0 occurs, then on desk 1 if needed. In Set we split on membership
+  in A for the implication formula and the covering equation. Neither
+  use grants a classical complement inside the arrow category. In this
+  lesson “receipt” means a persistent set of stages, independent of any
+  previous key chart.
 * The [iteration object](../atoms/cat-recursion/cat.recursion.nno.yaml)
   supplies Smith’s terminology. C1 concerns splitting an
   [epic](../atoms/cat-cancel/cat.cancel.epi.yaml) by a
@@ -175,3 +177,13 @@ returns with notes intact. Four focused Python tests passed with the
 import index. The full Python suite and catalogue-wide declaration check
 belong to integration. Independent mathematical review, assembled reading
 on the proposed revision and owner acceptance remain pending.
+
+After integrating `294d9296`, the change at `8e4b36c6` attached the
+membership assumption at the two statements, both proofs, the desk
+exercise, its listing hint and its solution. The two affected import
+fingerprints were refreshed after checking that only the prerequisites
+of each proof and statement changed. All seven records retain the actual
+Lean run at `1e289e56`. The module, its Separation dependency, public test
+and Lake inputs were byte-identical. An aggregate build including the
+new integration imports remains with the integration check. The focused
+catalogue, graph, anchor, browser and Python checks were rerun.

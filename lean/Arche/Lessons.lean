@@ -102,6 +102,7 @@ import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
 import Arche.Lessons.Family
 import Arche.Lessons.CountableBase
+import Arche.Lessons.FilterNet
 import Arche.Lessons.Separation
 import Arche.Lessons.Sierpinski
 import Arche.Lessons.TwoMaps

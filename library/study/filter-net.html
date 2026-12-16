@@ -107,8 +107,11 @@ Each numerator lies between zero and its positive denominator and
 equals it only at the peak. Thus the function takes values in [0, 1]
 and its unique peak identifies the frame.</p>
 <h3>Slow the film down</h3>
-<p>Use φ(j) = ⌊j/2⌋. This is nondecreasing and φ(2k) = k for every k.
-We have a subnet. Its first two frames are identical. A strictly
+<p>Use φ(j) = ⌊j/2⌋. Divide by two and discard the remainder.
+For every k we get φ(2k) = k and φ(2k + 1) = k. These are the two
+copies of frame k. The indices are nondecreasing, and the even
+positions already reach every target. So we have a subnet.</p>
+<p>At k = 0 the first two frames are identical. A strictly
 increasing list would have used different indices there, hence different
 frames. This rules out <em>every</em> subsequence representation.
 The example uses no convergence claim about the sawteeth.</p>

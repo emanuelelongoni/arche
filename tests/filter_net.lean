@@ -72,6 +72,9 @@ example (a : X) : Proper ({univ} : Set (Set X)) := wholeProper a
 example {A : Set X} (h : A ∈ F) {x y : X} (hx : x ∈ A) (hy : y ∈ A) (hne : x ≠ y) :
     ∃ i j : Mark F, i ≤ j ∧ j ≤ i ∧ i ≠ j := ties h hx hy hne
 
+-- Both playback positions must return exactly the requested index.
+example (k : ℕ) : (2 * k) / 2 = k ∧ (2 * k + 1) / 2 = k := copies k
+
 example (η : ℕ → X) : Subnet η (fun j => η (j / 2)) := doubleTime η
 
 example : peak 0 = 1 / 2 ∧ peak 1 = 1 / 3 := firstFrames
@@ -105,8 +108,9 @@ run_cmd do
       (``toothTest, [``peakFacts, ``div_eq_one_iff_eq]),
       (``ends, [``peakFacts]),
       (``dated, [``toothTest, ``congrFun]),
-      (``doubleTime, [``days, ``Nat.div_le_div_right]),
-      (``noReplay, [``congrFun]),
+      (``copies, []),
+      (``doubleTime, [``days, ``Nat.div_le_div_right, ``copies]),
+      (``noReplay, [``congrFun, ``copies]),
       (``replay, [``ends, ``dated, ``doubleTime, ``noReplay]),
       (``ties, [``congrArg]),
       (``disjointMarks, [``Bool.false_ne_true]),

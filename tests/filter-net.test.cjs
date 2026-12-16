@@ -35,6 +35,7 @@ test('attempt all of B 3.5 before splitting off the subnet challenge', async t =
   const answer = task.getByText(/^Solve a /)
   await answer.press('Enter')
   assert.match(await task.innerText(), /induction.*1\s*\/\s*\(n \+ 2\).*unique peak.*2k.*strictly/is)
+  assert.match(await task.innerText(), /φ\(2k\) = k.*φ\(2k \+ 1\) = k/s)
   assert.doesNotMatch(await task.innerText(), /A ∩ B/)
   await fits(page)
   await answer.press('Enter')

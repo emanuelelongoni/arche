@@ -134,15 +134,19 @@ theorem dated : Function.Injective frame := by
   simp only [peak, one_div, inv_inj, add_left_inj, Nat.cast_inj] at he
   exact he
 
+/-- The two successive positions that play frame k. -/
+theorem copies (k : ℕ) : (2 * k) / 2 = k ∧ (2 * k + 1) / 2 = k := by
+  omega
+
 theorem doubleTime (η : ℕ → X) : Subnet η (fun j => η (j / 2)) := by
   refine ⟨days, days, fun j => j / 2, fun _ _ h => Nat.div_le_div_right h, ?_, rfl⟩
-  exact fun k => ⟨2 * k, by change k ≤ 2 * k / 2; omega⟩
+  exact fun k => ⟨2 * k, (copies k).1.ge⟩
 
 theorem noReplay {η : ℕ → X} (h : Function.Injective η) :
     ¬ ∃ φ : ℕ → ℕ, StrictMono φ ∧ (fun j => η (j / 2)) = η ∘ φ := by
   rintro ⟨φ, hφ, e⟩
-  have h0 : η 0 = η (φ 0) := congrFun e 0
-  have h1 : η 0 = η (φ 1) := congrFun e 1
+  have h0 : η 0 = η (φ 0) := (congrArg η (copies 0).1.symm).trans (congrFun e 0)
+  have h1 : η 0 = η (φ 1) := (congrArg η (copies 0).2.symm).trans (congrFun e 1)
   exact (hφ Nat.zero_lt_one).ne (h (h0.symm.trans h1))
 
 theorem replay : (∀ n, tooth n 0 = 0 ∧ tooth n 1 = 0) ∧

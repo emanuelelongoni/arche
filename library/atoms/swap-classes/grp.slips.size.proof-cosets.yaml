@@ -1,0 +1,76 @@
+id: grp.slips.size.proof-cosets
+kind: proof
+cluster: swap-classes
+status: draft
+body: Right cancellation identifies the subgroup C commuting with t as {e,t}. Undo g on both sides
+  of gtg⁻¹ = hth⁻¹. This reversibly says (g⁻¹h)t(g⁻¹h)⁻¹ = t, hence g⁻¹h ∈ C iff gC = hC. Equal
+  cosets give equal outputs and distinct cosets give distinct outputs. Each output comes from its
+  label’s coset. Lagrange gives 6 ÷ 2 = 3. The pairs are {e,t}, {v,vt} and {u,ut}, with vt = r⁻¹
+  and ut = r.
+source:
+  path: library/sources/A.p210-213.printer.json
+  part: size.proof-cosets
+references:
+- arche.slips.cosets
+requires:
+- atom: grp.slips.key
+  capability: read
+  reason: Use e, t, u, v, r and r⁻¹ in the printer’s convention.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Reverse the factors when expanding the inverse of a product.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Read C as the subgroup commuting with the indicated instruction.
+- atom: grp.slips.piles
+  capability: apply
+  reason: The first pile gives exactly the labels fixing the instruction t.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: apply
+  reason: Take cosets before using any action theorem.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Translate g⁻¹h ∈ C into gC = hC.
+- atom: grp.cosets.index
+  capability: read
+  reason: Read [G:C] as the number of left cosets.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Six different labels exhaust S₃ because 3! = 6.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: For finite S₃ divide 6 by the positive centraliser order 2.
+- atom: grp.permutations.cycle
+  capability: compute
+  reason: Follow a swap or a three-cycle, including the inverse trip.
+proves: grp.slips.size
+steps:
+- id: commute
+  output: C consists of e and t.
+- id: undo
+  output: Equal outputs are equivalent to g⁻¹h ∈ C.
+  after:
+  - commute
+  technique: tech.undo-one-solution
+- id: pair
+  output: The map on cosets is well defined, injective and onto.
+  after:
+  - undo
+  technique: tech.identify-image-with-coset-space
+- id: count
+  output: There are three left cosets.
+  after:
+  - pair
+- id: partners
+  output: Right multiplication by t supplies each partner.
+  after:
+  - count
+relations:
+- relation: uses
+  target: grp.cosets.class-size-is-index.proof-coset-bijection
+  reason: Conjugate back by the inverse of the first label and reverse the step.
+lean:
+  path: lean/Arche/Lessons/Actions/SwapClasses.lean
+  declaration: Arche.SwapClasses.byCosets
+  scope: central and finiteClassSizeByLagrange give both sizes via classCosetBijectionByConjugation.
+    partners and blocks check each labelled coset.

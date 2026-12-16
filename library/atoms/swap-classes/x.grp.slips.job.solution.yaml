@@ -1,0 +1,23 @@
+id: x.grp.slips.job.solution
+kind: solution
+cluster: swap-classes
+status: draft
+body: The labels e and t give t, one of three outputs. Those outputs together give the single term
+  3. The term 1 comes from the identity used as the instruction.
+source:
+  path: library/sources/A.p214-217.q02.json
+  part: job.solution
+references:
+- arche.slips.return
+requires:
+- atom: grp.slips.piles
+  capability: apply
+  reason: Track e and t to their common output.
+- atom: grp.slips.formula
+  capability: apply
+  reason: Place the three outputs in a single class term.
+solves: x.grp.slips.job
+lean:
+  path: lean/Arche/Lessons/Actions/SwapClasses.lean
+  declaration: Arche.SwapClasses.equation
+  scope: Use piles for the labels, swaps for their range and equation for the term in the sum.

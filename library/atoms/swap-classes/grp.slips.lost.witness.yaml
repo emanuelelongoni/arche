@@ -1,0 +1,58 @@
+id: grp.slips.lost.witness
+kind: witness
+cluster: swap-classes
+status: draft
+body: Let H fix 1. The labels are e,v. Since t moves 1, t ∉ H. The restricted stabiliser consists
+  precisely of allowed members of the old one, H ∩ {e,t} = {e}. The outputs are t and u. The free
+  label u prints v, missing under H.
+source:
+  path: library/sources/A.p210-213.printer.json
+  part: lost.witness
+references:
+- arche.slips.restrict
+requires:
+- atom: grp.slips.key
+  capability: read
+  reason: Use e, t, u, v, r and r⁻¹ in the printer’s convention.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Treat renamings as bijections and apply the rightmost first.
+- atom: grp.permutations.cycle
+  capability: compute
+  reason: Follow a swap or a three-cycle, including the inverse trip.
+- atom: grp.actions.action
+  capability: read
+  reason: Read the acting group separately from the set on which it acts.
+- atom: grp.foundations.subgroup-conventions
+  capability: read
+  reason: Read H ≤ G as a restriction on the permitted labels.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: The permutations fixing 1 constitute a subgroup.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Test which allowed moves fix the specified point.
+- atom: grp.slips.piles
+  capability: apply
+  reason: The first pile gives exactly the labels fixing the instruction t.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Count distinct outputs as the destinations of the specified point.
+refutes: grp.slips.lost
+object: grp.slips.key
+steps:
+- id: labels
+  output: Fixing 1 allows e,v and excludes t.
+- id: filter
+  output: Only e also fixes t under conjugation.
+  after:
+  - labels
+- id: miss
+  output: The orbit {t,u} lacks the output v.
+  after:
+  - filter
+lean:
+  path: lean/Arche/Lessons/Actions/SwapClasses.lean
+  declaration: Arche.SwapClasses.restricted
+  scope: allowed identifies the subgroup. filter checks the intersection for arbitrary subgroups.
+    restricted exhibits v in the full class and outside the restricted orbit.

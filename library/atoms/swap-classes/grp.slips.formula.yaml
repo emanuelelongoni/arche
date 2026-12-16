@@ -1,0 +1,34 @@
+id: grp.slips.formula
+kind: statement
+cluster: swap-classes
+status: draft
+body: In S₃ the classes are {e}, {r,r⁻¹}, {t,u,v}. The centre is {e}. The class equation reads 6
+  = 1 + 2 + 3 with indices 2 at r and 3 at t.
+source:
+  path: library/sources/A.p214-217.q02.json
+  part: formula
+references:
+- arche.slips.return
+requires:
+- atom: grp.slips.key
+  capability: read
+  reason: Use e, t, u, v, r and r⁻¹ in the printer’s convention.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Use the range of all gag⁻¹ as the class of a.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Check commutation with every group element.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Read C as the subgroup commuting with the indicated instruction.
+- atom: grp.cosets.index
+  capability: read
+  reason: Read [G:C] as the number of left cosets.
+relations:
+- relation: specialises
+  target: grp.actions.class-equation
+  reason: Compute every term in the finite formula for S₃.
+- relation: illuminates
+  target: grp.actions.pair-s3-and-d4-under-conjugation
+  reason: Recover the first collection table and explain its class sum.

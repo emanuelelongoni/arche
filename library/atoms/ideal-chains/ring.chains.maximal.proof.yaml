@@ -1,0 +1,43 @@
+id: ring.chains.maximal.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+body: Convert the absence of a stopping place into a sequence. If a nonempty family has no maximal
+  member, use choice to fix a strictly larger member for each member. Starting with any member and
+  iterating contradicts ACC. Conversely, the range of an ascending sequence is nonempty. Take a maximal
+  value and an index where it occurs. Every later value contains that one and belongs to the range,
+  so equals it.
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: maximal.proof
+references:
+- arche.chains.count.answer
+requires:
+- atom: ring.chains.conditions
+  capability: apply
+  reason: Forbid strict growth on every step, then in reverse consider a weakly ascending sequence.
+- atom: ring.chains.extremes
+  capability: apply
+  reason: Negate maximality within the family, then use maximality within the range.
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: Assign a reply to every possible position before iterating from the specified start.
+proves: ring.chains.maximal
+lean:
+  path: lean/Arche/Lessons/Rings/IdealChains.lean
+  declaration: Arche.IdealChains.maximalCriterion
+  scope: climb applied to the family and the reverse proof using a maximal value in Set.range. Includes
+    repetitions.
+steps:
+- id: assign
+  output: Without maximal members every member has a strictly larger successor.
+- id: iterate
+  output: Choosing and iterating from an initial member contradicts ACC.
+  after:
+  - assign
+- id: range
+  output: An ascending sequence has a nonempty range with a maximal member under the converse assumption.
+- id: stop
+  output: Each later value is forced to coincide with the maximal one.
+  after:
+  - range

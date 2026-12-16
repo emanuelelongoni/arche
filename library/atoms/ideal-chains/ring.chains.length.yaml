@@ -1,0 +1,19 @@
+id: ring.chains.length
+kind: definition
+cluster: ideal-chains
+status: draft
+body: A finite chain of n distinct comparable ideals, written in increasing order, has length n −
+  1. In a weakly ascending sequence we count only strict steps between consecutive terms.
+source:
+  path: library/sources/R.p207-210.extremes.json
+  part: length
+references:
+- R.p215-218.length
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Read strict inclusion of ideals.
+relations:
+- relation: specialises
+  target: grp.order.chains-and-antichains
+  reason: Use the strict step count for a finite nonempty chain.

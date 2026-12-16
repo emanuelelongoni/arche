@@ -1,0 +1,41 @@
+id: ring.chains.multiples.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+body: Compare with the ordinary principal ideal in the commutative ring ℤ. By the usual singleton
+  ideal formula that ideal consists of all multiples of a. It is two-sided and contains a, hence
+  contains the two-sided span. Conversely the span contains a and absorbs every right multiplier
+  k, so it contains every ak.
+source:
+  path: library/sources/R.p046-049.span.json
+  part: multiples.proof
+references:
+- arche.chains.multiples
+requires:
+- atom: ring.chains.ordinary
+  capability: apply
+  reason: Identify the ordinary integer principal ideal with multiples.
+- atom: ring.chains.span
+  capability: apply
+  reason: Use leastness and membership of the generator.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Multiply the generator by any integer on the right.
+proves: ring.chains.multiples
+lean:
+  path: lean/Arche/Lessons/Rings/IdealChains.lean
+  declaration: Arche.IdealChains.multiples
+  scope: The forward direction uses Ideal.mem_span_singleton in the ordinary principal ideal viewed
+    as two-sided. The reverse uses right absorption.
+steps:
+- id: ordinary
+  output: The ordinary principal ideal consists of multiples by the quoted formula.
+- id: inside
+  output: Leastness puts the two-sided span inside it.
+  after:
+  - ordinary
+- id: back
+  output: Right absorption puts every multiple in the span.
+annotations:
+  quoted:
+  - Ideal.mem_span_singleton for the commutative ring of integers.

@@ -1,0 +1,21 @@
+id: ring.chains.conditions
+kind: definition
+cluster: ideal-chains
+status: draft
+body: For a ring with identity, ACC means that for every ascending sequence of two-sided ideals there
+  is an index n with Iₘ = Iₙ for every m ≥ n. DCC uses descending sequences. Call the ring Noetherian
+  for ACC and Artinian for DCC. Repetitions are permitted.
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: conditions
+references:
+- R.p183-186.chains
+- R.p183-186.names
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Read the two-sided ideal and its inclusion order.
+relations:
+- relation: specialises
+  target: grp.order.chain-conditions
+  reason: Use the eventual constancy formulation for ideals under inclusion.

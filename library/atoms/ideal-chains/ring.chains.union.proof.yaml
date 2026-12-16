@@ -1,0 +1,35 @@
+id: ring.chains.union.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+body: Do each operation in a single stage. The first ideal gives zero. Add elements from stages i
+  and j inside the stage indexed by max(i,j), using the ascending hypothesis. Negation and multiplication
+  by any ring element on either side take place in the element’s original stage.
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: union.proof
+references:
+- arche.chains.lists.answer
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Verify the additive subgroup and both absorption laws stage by stage.
+proves: ring.chains.union
+lean:
+  path: lean/Arche/Lessons/Rings/IdealChains.lean
+  declaration: Arche.IdealChains.gathered
+  scope: gather constructs the union by mk' for arbitrary monotone sequences, with membership witnessed
+    by a stage. gathered proves the exact membership criterion.
+steps:
+- id: zero
+  output: The first ideal contains zero.
+- id: add
+  output: The later stage contains both summands and their sum.
+- id: unary
+  output: Take negatives and absorb on either side at the original stage.
+- id: ideal
+  output: These are all two-sided ideal laws for the union.
+  after:
+  - zero
+  - add
+  - unary

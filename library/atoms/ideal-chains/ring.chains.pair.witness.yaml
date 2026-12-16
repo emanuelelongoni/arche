@@ -1,0 +1,39 @@
+id: ring.chains.pair.witness
+kind: witness
+cluster: ideal-chains
+status: draft
+body: Take only (2) and (3) in ℤ. The integer 2 belongs to the former and misses the latter. The
+  opposite holds for 3. They are incomparable, so both are maximal in the family and it has no greatest
+  member.
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: pair.witness
+references:
+- arche.chains.count.answer
+requires:
+- atom: ring.chains.multiples.proof
+  capability: apply
+  reason: Test membership by divisibility.
+- atom: ring.chains.extremes
+  capability: apply
+  reason: Test both members for maximality and exclude both candidates for greatest.
+refutes: ring.chains.pair
+lean:
+  path: lean/Arche/Lessons/Rings/IdealChains.lean
+  declaration: Arche.IdealChains.twoMaxima
+  scope: Use multiples and incomparable to check both maximal members and absence of a greatest member.
+steps:
+- id: test
+  output: Neither principal ideal contains the other.
+- id: maximal
+  output: Both are maximal in the pair.
+  after:
+  - test
+- id: greatest
+  output: No member of the pair contains both.
+  after:
+  - test
+relations:
+- relation: contrasts-with
+  target: grp.order.maximal-and-greatest
+  reason: Totality is absent even for this two-member family.

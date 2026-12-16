@@ -1,0 +1,21 @@
+id: ring.chains.count-hint2
+kind: explanation
+cluster: ideal-chains
+status: draft
+body: What move is possible after any choice in a family without a maximal member? In ℤ, which way
+  do the ideals of powers of two go?
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: count-hint2
+references:
+- arche.chains.count
+requires:
+- atom: ring.chains.multiples
+  capability: read
+  reason: Use (a) for all integer multiples of a.
+- atom: ring.chains.extremes
+  capability: apply
+  reason: Seek a larger member inside the family.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Compare the direction of growth with ACC.

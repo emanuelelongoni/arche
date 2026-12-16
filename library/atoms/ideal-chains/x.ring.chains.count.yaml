@@ -1,0 +1,38 @@
+id: x.ring.chains.count
+kind: problem
+cluster: ideal-chains
+status: draft
+body: In the family consisting of (2) and (3) in ℤ find the maximal members and decide whether a
+  greatest exists. Prove for rings with identity that ACC on two-sided ideals is equivalent to existence
+  of a maximal member in every nonempty family. Does ACC impose a common bound on the number of strict
+  steps in all ascending sequences? Test ℤ.
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: count
+references:
+- arche.chains.count
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Read eventual equality for ascending sequences.
+- atom: ring.chains.extremes
+  capability: read
+  reason: Take maximality within a specified family of ideals.
+- atom: ring.chains.multiples
+  capability: read
+  reason: Use (a) for all integer multiples of a.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: Successive choices from nonempty sets are permitted.
+- atom: ring.chains.length
+  capability: read
+  reason: Exclude repetitions from the proposed bound.
+- atom: ring.chains.generation
+  capability: read
+  reason: Interpret the finite generation criterion offered for the length question.
+task:
+  allowed: Choice, principality of integer ideals and the implication from finite generation of every
+    ideal to ACC.
+  hints:
+  - ring.chains.count-hint1
+  - ring.chains.count-hint2

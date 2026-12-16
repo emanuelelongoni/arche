@@ -1,0 +1,21 @@
+id: ring.chains.capture
+kind: statement
+cluster: ideal-chains
+status: draft
+body: An ascending sequence of two-sided ideals stabilises if its union is finitely generated as
+  an ideal.
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: capture
+references:
+- R.p183-186.gather
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Read the sequence condition on all two-sided ideals.
+- atom: ring.chains.generation
+  capability: read
+  reason: Recognise finite generation inside the ambient ring.
+- atom: ring.chains.union
+  capability: read
+  reason: Treat the union as an ideal even before asking about its generators.

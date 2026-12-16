@@ -1,0 +1,33 @@
+id: x.ring.chains.list.solution
+kind: solution
+cluster: ideal-chains
+status: draft
+body: Make a failed list earn a strict step. Starting with zero, adjoin an element of I outside the
+  current span. A larger finite list in I now generates a strictly larger ideal. If no list worked,
+  choosing replies and iterating would violate ACC. Conversely, gather an ascending sequence in its
+  union. It is an ideal by doing addition in the later stage and the other operations locally. The
+  hypothesis about every ideal supplies generators for the union. Take successive maxima of their
+  stages starting from zero. The stage reached contains all generators and hence the union, and all
+  later terms coincide.
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: list.solution
+references:
+- arche.chains.lists.answer
+requires:
+- atom: ring.chains.finish.proof
+  capability: apply
+  reason: Apply the missing element construction in the first direction.
+- atom: ring.chains.reverse.proof
+  capability: apply
+  reason: Identify the exact use of every and obtain the constant tail.
+solves: x.ring.chains.list
+lean:
+  path: lean/Arche/Lessons/Rings/IdealChains.lean
+  declaration: Arche.IdealChains.finiteCriterion
+  scope: Pairs finish with reverseChain in the two-sided convention.
+steps:
+- id: play
+  output: One missed element forces a strict enlargement, contradicting ACC under endless play.
+- id: return
+  output: Finite generation applied to the union gives eventual constancy.

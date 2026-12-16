@@ -1,0 +1,48 @@
+id: ring.chains.capture.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+body: Gather the generators together. Let U be the union ideal and S a finite generating set for
+  U. Begin at stage zero. For each member of S take the later of a stage containing it and the stage
+  already reached. Ascending inclusion preserves everything gathered before. This ends at N, even
+  for S empty. Hence I at N contains S, so contains U. Every later ideal contains that stage and
+  lies in U, forcing equality.
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: capture.proof
+references:
+- arche.chains.lists.answer
+requires:
+- atom: ring.chains.union.proof
+  capability: apply
+  reason: Every generator of the union ideal belongs to some stage.
+- atom: ring.chains.generation
+  capability: apply
+  reason: Process only finitely many generators, starting at zero.
+- atom: ring.chains.span
+  capability: apply
+  reason: A stage containing the generators contains the ideal they generate.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Use ascending inclusion at each maximum and conclude equality throughout the tail.
+proves: ring.chains.capture
+lean:
+  path: lean/Arche/Lessons/Rings/IdealChains.lean
+  declaration: Arche.IdealChains.settle
+  scope: Only the union needs finite generation. commonStage performs finite induction from zero
+    using binary maxima. settle squeezes the tail.
+steps:
+- id: locate
+  output: Each generator occurs at a stage.
+- id: combine
+  output: Induct from zero by taking the maximum with each new stage.
+  after:
+  - locate
+- id: span
+  output: The common stage contains the generated ideal.
+  after:
+  - combine
+- id: tail
+  output: All later ideals are squeezed between equal ideals.
+  after:
+  - span

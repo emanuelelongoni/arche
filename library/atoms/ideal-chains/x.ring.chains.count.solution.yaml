@@ -1,0 +1,37 @@
+id: x.ring.chains.count.solution
+kind: solution
+cluster: ideal-chains
+status: draft
+body: Compare the two multiples first. Neither of 2 and 3 divides the other, giving two maximal members
+  but no greatest. A family without a maximal member would allow a choice of strictly larger successors.
+  From any initial member this would contradict ACC. Conversely, take a maximal member of the range
+  of an ascending sequence. All later values equal it. Finally every integer ideal has one generator,
+  so ℤ has ACC. Lower the exponent of two from any L to zero, then repeat (1). Proper divisibility
+  gives L strict increases with no common bound.
+source:
+  path: library/sources/R.p183-186.chains.json
+  part: count.solution
+references:
+- arche.chains.count.answer
+requires:
+- atom: ring.chains.pair.witness
+  capability: apply
+  reason: Settle both extremum tests for the specified pair.
+- atom: ring.chains.maximal.proof
+  capability: apply
+  reason: Compare ACC and the maximal condition in both directions.
+- atom: ring.chains.uniform.witness
+  capability: apply
+  reason: Exhibit arbitrarily long runs inside a fixed ring satisfying ACC.
+solves: x.ring.chains.count
+lean:
+  path: lean/Arche/Lessons/Rings/IdealChains.lean
+  declaration: Arche.IdealChains.count
+  scope: Collect twoMaxima, maximalCriterion and noBound for the three tasks.
+steps:
+- id: pair
+  output: Each member is maximal, neither greatest.
+- id: family
+  output: The two conditions on arbitrary rings agree.
+- id: length
+  output: The integers witness the failure of a shared bound.

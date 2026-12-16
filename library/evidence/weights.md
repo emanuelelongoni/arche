@@ -59,8 +59,9 @@ partition construction.
   shrinking around an already given closed set. Take just the forward
   direction of [the equivalence](../atoms/top-separation/top.sep.normal.proof.yaml).
 * Use [M071’s separator](../atoms/top-dyadic/top.dyadic.separator.proof.yaml)
-  on the exterior first, the core second. The labels matter. A function
-  zero on the core would give no positive lower bound there. The proof
+  on the closed complement of the smaller open first, the core second.
+  The labels matter. A function zero on the core would give no
+  positive lower bound there. The proof
   imports the actual dyadic construction. No singleton axiom is added.
 * [M072](infinity.md) already constructs the one-point extension of
   discrete ℕ. In its [lamp exercise](../study/infinity.html#lamps)
@@ -177,7 +178,31 @@ the lesson, weakening strict positivity to nonnegativity and changing
 the blend at zero from 14 to 20 each produced a type mismatch.
 
 These are structural, browser and formal checks by the author.
-No finite replay was used. Independent mathematical reconstruction
-and teaching review of the actual revision, integration testing across
-the programme, owner acceptance and observed learner outcomes remain
-open.
+No finite replay was used.
+
+## Corrections after independent review
+
+The review of `62b1d5f9` found errors in the reusable drafts.
+Revision `635085c2` includes integration `a09c001b` and makes these
+distinctions explicit.
+
+* The [blend](../atoms/top-weights/top.weights.blend.yaml) specifies
+  p = a / (a + b) and q = b / (a + b). Check the common divisor
+  against `commonFactor` before using `equalHalves` at zero.
+* In the switchboard solution, `pieces` concerns numbered settings.
+  The singleton {★} fails the open-set test in `jump`.
+* In `positive`, `scoreLit` and `fromCores`, fix the point before
+  choosing an index. The cover question names Hausdorff separation
+  for its final part. The separator uses the entire complement of W.
+
+Both source lookups, the graph and anchor checks, the catalogue report,
+20 focused Python tests and 16 offline lesson tests passed. Keyboard
+visits to all eight evidence links preserved all four notes with and
+without scripts. The new prerequisite test failed on the missing share
+link before the repair.
+
+The lesson, Lean module and import test are unchanged. The build above
+belongs to the earlier revision. No Lean build or finite replay was run
+for this correction. The revised drafts still need independent rereading.
+Integration testing across the programme, owner acceptance and observed
+learner outcomes remain open.

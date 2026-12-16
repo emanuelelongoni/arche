@@ -1,0 +1,53 @@
+id: cat.yoneda.repairs.proof
+kind: proof
+cluster: cat-yoneda
+status: draft
+body: View the test as naturality from Set(A, –) to the identity functor. For each a in A, Yoneda
+  builds a natural rule g ↦ g(a). Reading it at id_A recovers a, so the two choices differ. Building
+  after reading exhausts all rules. The receipt gives a = R, and the inclusion maps R to red.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: repairs.proof
+references:
+- arche.yoneda.return.answer
+requires:
+- atom: cat.yoneda.tiles
+  capability: apply
+  reason: Read A, both names and the receipt.
+- atom: cat.forget.post
+  capability: apply
+  reason: Identify the input functor on Set.
+- atom: cat.yoneda.identity
+  capability: apply
+  reason: Identify the output functor on Set.
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Interpret the change test as the transformation law.
+- atom: cat.yoneda.core
+  capability: apply
+  reason: Use T for existence, E after T for distinction and T after E for exhaustion.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: Compute the inclusion at R.
+proves: cat.yoneda.repairs
+steps:
+- id: build
+  output: Both fixed names give natural choices.
+- id: separate
+  output: Read both names back.
+  after:
+  - build
+- id: exhaust
+  output: Rebuild from the name of any rule.
+  after:
+  - build
+- id: receipt
+  output: Use R under the inclusion.
+  after:
+  - exhaust
+lean:
+  declaration: Arche.Yoneda.classify
+  path: lean/Arche/Lessons/Category/Yoneda.lean
+  scope: Bundle the change equation and recover the fixed tile. Conversely use naturality of poster.
+    The gallery theorem distinguishes the rules, splits the name at Bool and applies evaluate to
+    addGreen.

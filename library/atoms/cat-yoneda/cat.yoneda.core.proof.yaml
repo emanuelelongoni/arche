@@ -1,0 +1,50 @@
+id: cat.yoneda.core.proof
+kind: proof
+cluster: cat-yoneda
+status: draft
+body: Give the inverse explicitly. T is natural for every e by the composition check. Reading after
+  building returns e by the identity law. Building after reading returns α by its square on id_A.
+  These are the two inverse equations for E and T.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: core.proof
+references:
+- S.p369-372.inverses
+requires:
+- atom: cat.yoneda.build
+  capability: apply
+  reason: Give the return function its codomain.
+- atom: cat.yoneda.read
+  capability: apply
+  reason: Read after building on every e.
+- atom: cat.yoneda.recover
+  capability: apply
+  reason: Build after reading on every α.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use both inverse equations.
+- atom: cat.quotients.bijection
+  capability: apply
+  reason: The two inverse functions supply bijectivity.
+proves: cat.yoneda.core
+steps:
+- id: type
+  output: Build a genuine transformation.
+- id: element
+  output: Check E after T.
+  after:
+  - type
+- id: family
+  output: Check T after E.
+  after:
+  - type
+- id: inverse
+  output: Package both equations.
+  after:
+  - element
+  - family
+lean:
+  declaration: Arche.Yoneda.core
+  path: lean/Arche/Lessons/Category/Yoneda.lean
+  scope: The equivalence at fixed A and F uses build, readBuilt and buildRead. tau compares it with
+    the canonical TauCeti specialisation.

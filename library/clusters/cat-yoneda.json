@@ -1,0 +1,58 @@
+{
+  "id": "cat.yoneda",
+  "scope": "Covariant Yoneda at a fixed object and a fixed functor. Precomposition, changing palettes and representation of the identity on Set. The dual and naturality in the parameters remain open.",
+  "anchors": [
+    {
+      "id": "cat.yoneda.build",
+      "gist": "For any A in a locally small C, covariant F ∶ C → Set and e in F(A), T(e) is a natural transformation H_A ⇒ F."
+    },
+    {
+      "id": "cat.yoneda.core",
+      "gist": "For every object A of a locally small category C and covariant F ∶ C → Set, E ∶ Nat(H_A, F) → F(A) is a bijection with inverse T. Nat denotes the collection of natural transformations."
+    },
+    {
+      "id": "cat.yoneda.forced",
+      "gist": "Every set S representing the identity functor I on Set has exactly one member."
+    },
+    {
+      "id": "cat.yoneda.hom",
+      "gist": "For any A in a locally small C, H_A takes X to C(A, X) and j ∶ X → Y to the function g ↦ j ∘ g. This is a covariant functor to Set."
+    },
+    {
+      "id": "cat.yoneda.prepend",
+      "gist": "For any A, B in a locally small C and f ∶ B → A, the components g ↦ g ∘ f at X define a natural transformation H_A ⇒ H_B. Its component at A takes id_A to f."
+    },
+    {
+      "id": "cat.yoneda.read",
+      "gist": "At every fixed A and covariant set-valued F on a locally small category, E(T(e)) = e for all e in F(A)."
+    },
+    {
+      "id": "cat.yoneda.recover",
+      "gist": "At every fixed A and covariant set-valued F on a locally small category, T(E(α)) = α for all natural α ∶ H_A ⇒ F."
+    },
+    {
+      "id": "cat.yoneda.repairs",
+      "gist": "With two tiles, a rule choosing any element of the target palette for every painting passes the change test exactly when it always returns the colour of a single fixed tile. The two fixed rules differ. Red on the identity painting forces red after including green."
+    },
+    {
+      "id": "cat.yoneda.restricted",
+      "gist": "For all A, B in a locally small C, each natural α ∶ H_A ⇒ H_B has exactly one f ∶ B → A satisfying α_X(g) = g ∘ f for all X and g ∶ A → X, namely α_A(id_A). Every such f gives a transformation."
+    },
+    {
+      "id": "cat.yoneda.singleton",
+      "gist": "For any set S with sole element a, the identity functor I on Set has a representation by S. Encode x in X as the constant function S → X at x. Decode g ∶ S → X as g(a)."
+    }
+  ],
+  "inventory": {
+    "witness": 1,
+    "refuted-claim": 1,
+    "proof": 10,
+    "statement": 10,
+    "definition": 3,
+    "construction": 2,
+    "object": 1,
+    "solution": 5,
+    "problem": 5
+  },
+  "blueprint": "library/evidence/yoneda.md"
+}

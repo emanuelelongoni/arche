@@ -2,6 +2,12 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+[What if nobody used the green?](yoneda.html) asks who chooses the poster colour.
+Start with [one question](yoneda.html#one), [Smith’s identity functor](yoneda.html#point)
+or [a change of palette](yoneda.html#return). The five tasks work offline
+without scripts. Keep the tab open for your notes. The
+[proof guide](../evidence/yoneda.md) contains answers.
+
 [How many swaps did we print?](swap-classes.html) starts with six slips.
 Choose [two counts](swap-classes.html#count), [pin one name](swap-classes.html#pin)
 or check [Aluffi IV, Example 1.10](swap-classes.html#equation).
@@ -107,6 +113,12 @@ element could always be missing. Try [counting strict moves](ideal-chains.html#l
 or enter [Roman III 7.3](ideal-chains.html#variables) directly. These work
 offline with or without scripts. Close a detour tab to return to the same
 unsaved attempt. The [proof guide](../evidence/ideal-chains.md) has spoilers.
+
+[Three originals, one remainder](reduction.html) asks how much you can
+tell from the parity of the coefficients. [Compare the three](reduction.html#three)
+or [choose a new prime](reduction.html#repair). Both questions work
+offline without scripts. Close the detour or evidence tab to resume
+your notes. The [proof guide](../evidence/reduction.md) includes answers.
 
 [Can a line still be factored?](content.html#line) follows one polynomial
 through a change of coefficients. You can also start with

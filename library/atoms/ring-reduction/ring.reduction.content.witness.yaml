@@ -1,0 +1,51 @@
+id: ring.reduction.content.witness
+kind: witness
+cluster: ring-reduction
+status: draft
+body: Take B = 3X² + 3X + 3. It splits as 3 times X² + X + 1 in ℤ[X], both factors nonunits. The
+  quadratic inside has content 1 by the constant term, hence B has content 3. Reduction modulo 2
+  turns 3 into 1. This keeps degree two and gives the irreducible binary quadratic.
+source:
+  path: library/sources/A.p310-313.reduction.json
+  part: content.witness
+references:
+- arche.reduction.three.answer
+requires:
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Check the expansion and both degrees.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Use one genuine split to disprove irreducibility.
+- atom: ring.content.units
+  capability: apply
+  reason: Exclude 3 and the quadratic from the units.
+- atom: ring.content.gcd
+  capability: apply
+  reason: Scale the gcd from 1 to 3.
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Identify 3 with 1 modulo 2.
+- atom: ring.content.maps
+  capability: apply
+  reason: Apply the coefficient map to the product.
+- atom: ring.reduction.binary.proof
+  capability: apply
+  reason: Use the irreducible image.
+refutes: ring.reduction.content
+lean:
+  path: lean/Arche/Lessons/Rings/Reduction.lean
+  declaration: Arche.Reduction.contentTrap
+  scope: Check the split, both nonunits, content 3, loss of a scalar, equal degrees and irreducible
+    image.
+steps:
+- id: split
+  output: The integer factors are both nonunits.
+- id: content
+  output: The common factor 3 is the full content.
+  after:
+  - split
+- id: image
+  output: Only the irreducible quadratic remains, with degree preserved.
+  after:
+  - split

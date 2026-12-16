@@ -1,0 +1,32 @@
+{
+  "guide": "library/evidence/reduction.md",
+  "imports": {
+    "ring.reduction.success.proof": {
+      "revision": "09fc9b7a439734d5d9e5092190a13677e6cc39f7",
+      "test": "tests/reduction.lean",
+      "result": "passed",
+      "declaration": "Arche.Reduction.firstCheck",
+      "sha256": "e5d9b6a08aea3d704fde2a4e971f97abfde354fdc20c44b2ee52777c96be4b7a",
+      "evidence": "library/evidence/reduction.md",
+      "scope": "Primitive quadratic, degree and image calculation, binaryCheck and testPrime for the integer verdict."
+    },
+    "ring.reduction.test.proof": {
+      "revision": "09fc9b7a439734d5d9e5092190a13677e6cc39f7",
+      "test": "tests/reduction.lean",
+      "result": "passed",
+      "declaration": "Arche.Reduction.testPrime",
+      "sha256": "86ba813d73fd23aa61d2d4777fbbbee74ae644cebab37552788a1a0b5544db9c",
+      "evidence": "library/evidence/reduction.md",
+      "scope": "All primes and primitive integer polynomials, with exact degree equality. primitiveFactor excludes constant nonunits. keepBoth proves both equalities by comparing the two sums. A nonunit split survives."
+    },
+    "ring.reduction.top.proof": {
+      "revision": "09fc9b7a439734d5d9e5092190a13677e6cc39f7",
+      "test": "tests/reduction.lean",
+      "result": "passed",
+      "declaration": "Arche.Reduction.topTerm",
+      "sha256": "669cb604ce9fd06f3d625b8fe49b1d8138338cd998125665440b5534c69b7945",
+      "evidence": "library/evidence/reduction.md",
+      "scope": "For every nonzero integer polynomial and positive prime. Degree includes bottom for the zero image. Use coeff_map at the original degree, degree_map_le, le_degree_of_ne_zero and the residue zero test."
+    }
+  }
+}

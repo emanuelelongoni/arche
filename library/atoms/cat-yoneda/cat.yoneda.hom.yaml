@@ -1,0 +1,25 @@
+id: cat.yoneda.hom
+kind: statement
+cluster: cat-yoneda
+status: draft
+body: For any A in a locally small C, H_A takes X to C(A, X) and j ∶ X → Y to the function g ↦ j
+  ∘ g. This is a covariant functor to Set.
+source:
+  path: library/sources/S.p357-360.pre.json
+  part: hom
+references:
+- S.p357-360.pre
+requires:
+- atom: cat.yoneda.level
+  capability: read
+  reason: Use C(A, X) as a set.
+- atom: cat.forget.functor
+  capability: read
+  reason: Read the direction and the two laws.
+- atom: cat.products.arrows
+  capability: read
+  reason: Follow g by j.
+relations:
+- relation: generalises
+  target: cat.forget.post
+  reason: Recover the earlier postcomposition of functions when C is Set.

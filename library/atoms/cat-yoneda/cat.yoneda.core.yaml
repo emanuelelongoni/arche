@@ -1,0 +1,24 @@
+id: cat.yoneda.core
+kind: statement
+cluster: cat-yoneda
+status: draft
+body: For every object A of a locally small category C and covariant F ∶ C → Set, E ∶ Nat(H_A, F)
+  → F(A) is a bijection with inverse T. Nat denotes the collection of natural transformations.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: core
+references:
+- S.p369-372.core
+requires:
+- atom: cat.yoneda.maps-rule
+  capability: read
+  reason: Read both maps.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: Form the collection of transformations.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: Recognise a bijection.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the inverse equations.

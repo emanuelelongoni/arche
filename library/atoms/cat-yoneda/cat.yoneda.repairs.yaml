@@ -1,0 +1,22 @@
+id: cat.yoneda.repairs
+kind: statement
+cluster: cat-yoneda
+status: draft
+body: With two tiles, a rule choosing any element of the target palette for every painting passes
+  the change test exactly when it always returns the colour of a single fixed tile. The two fixed
+  rules differ. Red on the identity painting forces red after including green.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: repairs
+references:
+- arche.yoneda.return.answer
+requires:
+- atom: cat.yoneda.tiles
+  capability: read
+  reason: Quantify over all paintings and changes and read the painting on A itself.
+- atom: cat.products.arrows
+  capability: read
+  reason: Use the identity painting on A.
+- atom: cat.quotients.maps
+  capability: read
+  reason: Include both colours into the enlarged target.

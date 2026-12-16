@@ -1,0 +1,17 @@
+id: cat.yoneda.proposal
+kind: construction
+cluster: cat-yoneda
+status: draft
+body: Given g ∶ A → X, take c_X(g) = g(R) if every colour in X is hit, and c_X(g) = g(B) otherwise.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: proposal
+references:
+- arche.yoneda.palette
+requires:
+- atom: cat.yoneda.tiles
+  capability: read
+  reason: Read the two painted tiles.
+- atom: cat.quotients.maps
+  capability: read
+  reason: Test whether every target value occurs.

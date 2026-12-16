@@ -1,0 +1,46 @@
+id: cat.yoneda.recover.proof
+kind: proof
+cluster: cat-yoneda
+status: draft
+body: The identity can travel to any input. Given α and g ∶ A → X, take the naturality square for
+  g on id_A. The top gives g ∘ id_A = g, then α_X(g). Down first gives E(α), then F(g)(E(α)). Thus
+  α_X(g) = T(E(α))_X(g) for every g at every X. All components agree.
+source:
+  path: library/sources/S.p369-372.core.json
+  part: recover.proof
+references:
+- S.p369-372.surjective
+- S.p369-372.inverses
+requires:
+- atom: cat.yoneda.maps-rule
+  capability: apply
+  reason: Identify both the answer and its reconstruction.
+- atom: cat.yoneda.build
+  capability: apply
+  reason: Compare the rebuilt natural family.
+- atom: cat.yoneda.hom
+  capability: apply
+  reason: Postcompose by g.
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Apply the given square at id_A.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Remove the identity before g and compare functions pointwise.
+proves: cat.yoneda.recover
+steps:
+- id: square
+  output: Use g as the change of object.
+- id: chase
+  output: Send id_A by both paths.
+  after:
+  - square
+- id: compare
+  output: Use all inputs at all objects.
+  after:
+  - chase
+lean:
+  declaration: Arche.Yoneda.buildRead
+  path: lean/Arche/Lessons/Category/Yoneda.lean
+  scope: chase uses the given naturality equation at id_A, removes that identity and buildRead compares
+    all component functions.

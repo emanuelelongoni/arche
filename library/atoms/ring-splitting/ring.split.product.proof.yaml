@@ -1,0 +1,52 @@
+id: ring.split.product.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+body: Write f = 1 − e. Then e + f = 1, ef = fe = e − e² = 0 and f² = (1 − e)f = f. Apply the criterion
+  to get centrality of f and both absorptions. The two identities follow by the outward calculation
+  on e and f. Use the additive coordinates and inverse. For either selector g, (rg)(sg) = r(gs)g
+  = (rs)g² = (rs)g by centrality and idempotence. Thus the coordinates preserve multiplication.
+  At 1 we get (e,f).
+source:
+  path: library/sources/R.x2.25.json
+  part: product.proof
+references:
+- arche.split.product
+requires:
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Expand both products with the complement.
+- atom: ring.split.criterion.proof
+  capability: apply
+  reason: Apply the sufficient direction and its calculation of centrality for f.
+- atom: ring.split.outward.proof
+  capability: apply
+  reason: Read the identities on these particular summands.
+- atom: ring.split.additive.proof
+  capability: apply
+  reason: Reuse the checked coordinate maps and both inverse laws.
+lean:
+  path: lean/Arche/Lessons/Rings/Splitting.lean
+  declaration: Arche.RingSplitting.ringProduct
+  scope: complement and criterion, then recover for each factor. factorRing packages the identities.
+    multiply extends coordinates via movement and the image of 1 is explicit.
+steps:
+- id: pair
+  output: Check the complementary square and both mixed products.
+- id: ideals
+  output: Get both absorptions and the two identities.
+  after:
+  - pair
+- id: add
+  output: Use the additive equivalence.
+  after:
+  - ideals
+- id: move
+  output: Commute g past the second input and square g.
+  after:
+  - add
+- id: unit
+  output: Compute both projections of 1.
+  after:
+  - move
+proves: ring.split.product

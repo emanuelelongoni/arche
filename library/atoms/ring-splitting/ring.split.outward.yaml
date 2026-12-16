@@ -1,0 +1,19 @@
+id: ring.split.outward
+kind: statement
+cluster: ring-splitting
+status: draft
+body: For any direct sum R = I ⊕ J of two-sided ideals, there are central orthogonal idempotents
+  e,f with e + f = 1 and I = Re, J = Rf. They act as identities on I,J respectively. Each generator
+  vanishes exactly when its ideal does. In particular two nonzero ideals give nonzero generators.
+source:
+  path: library/sources/R.x2.25.json
+  part: outward
+references:
+- arche.split.out
+requires:
+- atom: ring.split.notation
+  capability: read
+  reason: Use the sum and intersection hypotheses.
+- atom: ring.split.central
+  capability: read
+  reason: Distinguish the ranges for centrality and for the internal identities.

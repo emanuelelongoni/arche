@@ -1,0 +1,48 @@
+id: ring.split.additive.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+body: In Re use 0e = 0, re + se = (r + s)e, −(re) = (−r)e and t(re) = (tr)e. Likewise for f. Write
+  r = re + rf. In the intersection z = ae = bf gives z = ae² = ze = bfe = 0. For x in Re and y
+  in Rf, xe = x, yf = y and xf = ye = 0 by the same products. Hence (x + y)e = x and (x + y)f =
+  y, proving both returns. Distribution over sums proves additivity.
+source:
+  path: library/sources/R.x2.25.json
+  part: additive.proof
+references:
+- arche.split.back
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Test additive closure and left absorption.
+- atom: ring.split.notation
+  capability: apply
+  reason: Use the two possible representations of a common element.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Distribute and kill zero products. The sign law is the usual ring rule neg_mul.
+lean:
+  path: lean/Arche/Lessons/Rings/Splitting.lean
+  declaration: Arche.RingSplitting.coordinates
+  scope: part and negative give left ideals. additive proves the direct sum via rejoin and readFirst.
+    coordinates checks both inverse laws and addition.
+steps:
+- id: left
+  output: Close left multiples under sums, zero, negatives and left multiplication.
+- id: sum
+  output: Multiply e + f by r on the left.
+  after:
+  - left
+- id: common
+  output: Test an element of both ideals by right multiplication by e.
+  after:
+  - sum
+- id: inverse
+  output: Apply both selectors to a sum.
+  after:
+  - common
+- id: add
+  output: Distribute on the right.
+  after:
+  - inverse
+proves: ring.split.additive

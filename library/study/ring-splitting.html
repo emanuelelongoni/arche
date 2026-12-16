@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can we multiply the pieces separately? · Archē</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+<header><strong>Archē</strong> Ring theory · Ideals</header>
+<main>
+  <div class="meta">Roman III · 2.25 <span>Draft</span></div>
+  <h1>Can we multiply the pieces separately?</h1>
+  <p class="lead">You keep one part of every number. I keep the rest.
+    To add two numbers we each add our parts. Could we also
+    <em>multiply</em> without ever looking at each other’s work?</p>
+  <h2 id="question">The whole question</h2>
+  <p>Use an associative ring R with identity 1. We allow 1 = 0.
+    Keep the order of factors. Write Re for all products re with r in R.</p>
+  <details>
+    <summary>What must an ideal do?</summary>
+    <div><p>Start with the ring laws, including addition in any order
+      and distribution on both sides. A left ideal contains 0, is closed
+      under addition and negatives, and keeps rx whenever it contains x,
+      for every r in R. A right ideal keeps xr instead. A two-sided
+      ideal passes both tests. Neither test asks it to contain 1.</p></div>
+  </details>
+  <p>Suppose I and J are two-sided ideals with R = I + J and I ∩ J = {0}.
+    Every r is a sum of a member of I and a member of J, and only zero
+    belongs to both. Write R = I ⊕ J.</p>
+  <p><strong>Out.</strong> Find two nonzero elements e and f with
+    e² = e and f² = f (idempotence), ef = fe = 0 (orthogonality),
+    and I = Re and J = Rf.</p>
+  <p><strong>Back.</strong> Given two nonzero orthogonal idempotents e and f
+    with e + f = 1, show that R = Re ⊕ Rf.</p>
+  <p class="note">Keep track of what each line proves. Leave this tab open
+    to preserve your notes until reload. Compare your reasoning by hand.</p>
+  <label for="attempt">Your proof of 2.25 and the step you trust least</label>
+  <textarea id="attempt" rows="4"></textarea>
+  <details>
+    <summary>Hint 1 · Choose a number</summary>
+    <div><p>What could you do with a decomposition of 1 ∈ R that you
+      couldn’t do with a decomposition of a random r? Where does
+      a product of an I-part and a J-part have to land?</p></div>
+  </details>
+  <details>
+    <summary>Hint 2 · Read one part back</summary>
+    <div><p>On the way back, if x = re = sf, compute xe in two ways.
+      Which requirement on ⊕ does this settle?</p></div>
+  </details>
+  <details>
+    <summary>Hint 3 · Audit the two demands</summary>
+    <div><p>Out, try I = {0}. Back, e belongs to Re. Must er
+      still belong for every r? Try a matrix that keeps one column
+      when you multiply on the right.</p></div>
+  </details>
+
+  <details>
+    <summary>Compare the printed answer</summary>
+    <div>
+      <p>Roman III, PDF 69, printed p. 58, takes the two parts of 1,
+        kills both cross products in the intersection and reads off
+        the squares. Multiplying an element of I by 1 on the right
+        recovers the first generator description. The other follows by symmetry.</p>
+      <p>In reverse, the answer establishes the sum and tests the intersection
+        by multiplying on the right by e. Compare those lines with the
+        questions “Are both parts nonzero?” and “What sort of ideals do we have?”</p>
+      <a href="#attempt">Revisit my first attempt</a>
+    </div>
+  </details>
+  <details class="solution">
+    <summary>Solve 2.25 and test the multiplication</summary>
+    <div>
+      <h3>Out · Split one number</h3>
+      <p>If we could pick out the I-part by multiplying by some e, then
+        applying that instruction to 1 would give e itself. So start
+        there. Write 1 = e + f with e in I and f in J.</p>
+      <p>Take any x in I and y in J. The product xy stays in I by
+        right absorption, and in J by left absorption. Thus xy = 0.
+        Switching the absorptions gives yx = 0. In particular ef = fe = 0,
+        and e = e(e + f) = e². Likewise f = f(e + f) = f².</p>
+      <h3>Whose identity?</h3>
+      <p>For x in I multiply x by e + f on both sides. Since xf = fx = 0,
+        <strong>xe = ex = x</strong>. Thus I lies in Re, and left absorption
+        gives the reverse inclusion because e belongs to I. Exchanging the
+        roles gives J = Rf and yf = fy = y. Within I the identity is e,
+        within J it is f. Roman requires a subring to share the ambient 1,
+        so we call these ideals with identities of their own.</p>
+      <p>Now take <em>any</em> r = x + y. Reading from either side gives
+        er = x = re and fr = y = rf. We’ve discovered an extra property.
+        Each generator is <strong>central</strong>, meaning it commutes
+        with every element of R.</p>
+      <h3>Check the word “nonzero”</h3>
+      <p>Re is zero exactly when e = 0, since r0 = 0 and e = 1e.
+        Likewise for f. So ask for nonzero generators only when both
+        ideals are nonzero. Even in the integers, I = {0} and J = ℤ
+        meet the hypotheses. Every integer is 0 plus itself and only
+        0 is common. No other choice of e can save the request.</p>
+      <p>More generally e = 0 gives the pair {0}, R since f = 1
+        and r1 = r. At e = 1 we get R, {0}. If 1 = 0, every
+        r = r1 = r0 = 0. Both pieces then have just one element.
+        All three cases still allow the calculation.</p>
+      <h3>Back · Read the coordinates</h3>
+      <p>Start afresh with just the two squares, both zero products
+        and e + f = 1. No need yet for either element to be nonzero.
+        We have <em>left ideals</em>. In Re use 0e = 0,
+        re + se = (r + s)e, −(re) = (−r)e and t(re) = (tr)e.
+        The same checks work for f.</p>
+      <p>Write r = r(e + f) = re + rf. If z = ae = bf is common,
+        z = ae² = ze = bfe = 0. Better still, if r = x + y with
+        x in Re and y in Rf, then xe = x, ye = 0 by the same products,
+        so re = x. Likewise rf = y. Thus</p>
+      <p><strong>r ↦ (re, rf)</strong> and <strong>(x, y) ↦ x + y</strong></p>
+      <p>undo each other. The first map respects sums by distribution.
+        This proves the converse if ⊕ asks only for an additive splitting.
+        But how about the original two-sided ideals?</p>
+      <h3>Try the two columns</h3>
+      <p>Use two-by-two integer matrices. Each bracket below is one row,
+        top first. Multiply each row into each column by adding the two
+        matching products.</p>
+      <p>P = [1, 0] [0, 0]<br>Q = [0, 0] [0, 1]<br>N = [0, 0] [1, 0]</p>
+      <p>Try e = P, f = Q. The diagonal entries show both are nonzero
+        with P + Q = 1, the identity matrix. Multiplying the diagonal
+        entries gives P² = P, Q² = Q and PQ = QP = 0.</p>
+      <p>Now multiply N. On the left P keeps the top row and Q
+        keeps the bottom row. On the right P keeps the first column
+        and Q keeps the second. So</p>
+      <p>PN = 0, <strong>NP = N</strong>,<br>
+        <strong>QN = N</strong>, NQ = 0.</p>
+      <p>This catches two failures. Q belongs to RQ, but QN = N
+        belongs to RP and is nonzero, so it lies outside RQ. Right
+        absorption fails. And multiplying the coordinates of Q and N
+        separately gives (0, Q)(N, 0) = (0, 0). The coordinates of
+        QN are (N, 0). We lost a whole entry!</p>
+      <h3>Repair · Find the precise test</h3>
+      <p>If both left ideals are two-sided, run the outward calculation
+        with the very same e and f. They already belong to their pieces
+        and add to 1. So e must be central.</p>
+      <p>Conversely take just a central idempotent e. Put f = 1 − e.
+        Then e + f = 1. We get ef = e − e² = 0 and fe = e − e² = 0,
+        hence f² = (1 − e)f = f. And fr = r − er = r − re = rf.
+        For either generator g the missing absorption now reads
+        (rg)s = r(gs) = (rs)g. Both pieces are two-sided.</p>
+      <h3>Multiply without consulting your partner</h3>
+      <p>For g equal to e or f, move the middle g through s.
+        Then (rg)(sg) = r(gs)g = (rs)g² = (rs)g.
+        This is precisely what the two coordinates need to preserve products.
+        The image of 1 is (e, f), the pair of their identities.
+        Our additive bijection is a ring isomorphism
+        R → Re × Rf with the same inverse.</p>
+      <h3>Could the product rule work by accident?</h3>
+      <p>Suppose multiplying separately always works. If x belongs to
+        Re then its second coordinate xf vanishes. For every s in R the
+        second coordinate after multiplication is still zero, since
+        (xs)f = (xf)(sf) = 0. So xs = (xs)e + (xs)f = (xs)e,
+        which belongs to Re. Interchange the coordinates and the same
+        argument keeps Rf closed on the right too. By our test e is central.</p>
+      <p>So you can work separately <strong>exactly when</strong>
+        the idempotent is central.
+        For the printed converse, either keep the weaker additive reading
+        or supply centrality for the two-sided reading.</p>
+      <a href="#attempt">Return to 2.25 and mark the first missing check</a>
+    </div>
+  </details>
+
+  <section id="practice">
+    <h2>Try a different ring</h2>
+    <details>
+      <summary>Try three places with two people</summary>
+      <div>
+        <p>Pick a ring A with identity. Work with triples of elements of A.
+          Add and multiply place by place. You’re to keep the outside
+          two entries of each triple, replacing the middle by 0.
+          I keep just the middle, filling the other places with 0.</p>
+        <p>Can a single multiplication on the right do your job for every
+          input? Find the only possible multiplier. Decide whether we can
+          multiply our shares separately even when A is noncommutative.
+          What happens to the two identities if A has only one element?</p>
+        <label for="triple">Your test on triples</label>
+        <textarea id="triple" rows="3"></textarea>
+        <details>
+          <summary>Clue 1 · Force a choice</summary>
+          <div><p>What should happen to (1, 1, 1)?</p></div>
+        </details>
+        <details>
+          <summary>Clue 2 · Keep the order</summary>
+          <div><p>Multiply a general triple by your candidate in both
+            orders. Which elements of A do you actually need to move?</p></div>
+        </details>
+        <details class="solution">
+          <summary>Check the triples</summary>
+          <div><p>Read the instruction off the identity. Multiplying
+            (1, 1, 1) by your candidate returns the candidate itself.
+            The requested output forces e = (1, 0, 1).</p>
+            <p>On either side of (a, b, c) it gives (a, 0, c) since 0
+              and 1 work on both sides. Thus e commutes with every triple
+              and e² = e. Its complement is f = (0, 1, 0), giving (0, b, 0).
+              By the central idempotent calculation in the solution above,
+              the two images are ideals with identities e and f, and we
+              can multiply separately. The order of two arbitrary entries
+              of A never changed. If 1 = 0 both identities are zero.</p>
+          </div>
+        </details>
+        <h3 id="return">Back to the multiplication test</h3>
+        <p>Now take integer matrices P = [1, 0] [0, 0],
+          Q = [0, 0] [0, 1] and N = [0, 0] [1, 0], written row by row.
+          Multiply rows into columns. Does the instruction “keep the first
+          column” still let the two people work separately? Test Q times N.</p>
+        <p class="note">For help, try the first two products in the
+          <a href="zero-divisors.html?practice=matrix" target="_blank" rel="noopener">matrix task on zero divisors</a>.
+          It opens in a new tab. Only PN and NP are needed here.
+          Close that tab and <a href="#triple">resume the triples and matrix test</a>.
+          Count a repeated calculation as practice with familiar numbers.</p>
+        <details>
+          <summary>Compare the return calculation</summary>
+          <div><p>Right multiplication by P sends each row [u, v]
+            to [u, 0]. So P implements the instruction. But PN = 0
+            and NP = N. In the proposed split Q has coordinates (0, Q)
+            and N has (N, 0), so multiplying the shares gives zero.
+            The actual product QN = N has a 1 at bottom left.</p>
+            <a href="#question">Take that test back to the whole question</a>
+          </div>
+        </details>
+      </div>
+    </details>
+  </section>
+  <details class="evidence">
+    <summary>Sources and proofs</summary>
+    <div>
+      <p>Roman III, <em>Ring Theory</em> 2.0.0, exercise 2.25.
+        Links open in a new tab. They include spoilers.</p>
+      <ul>
+        <li><a href="../sources/R.x2.25.json" target="_blank" rel="noopener">Exercise record</a>
+          and <a href="../sources/R.p042-045.ideals.json" target="_blank" rel="noopener">ideal convention</a>.</li>
+        <li><a href="../atoms/ring-splitting/ring.split.answer.yaml" target="_blank" rel="noopener">Printed argument</a>,
+          <a href="../atoms/ring-splitting/ring.split.outward.proof.yaml" target="_blank" rel="noopener">splitting 1</a>,
+          <a href="../atoms/ring-splitting/ring.split.nonzero.witness.yaml" target="_blank" rel="noopener">integer witness</a>
+          and <a href="../atoms/ring-splitting/ring.split.endpoints.proof.yaml" target="_blank" rel="noopener">endpoints</a>.</li>
+        <li><a href="../atoms/ring-splitting/ring.split.additive.proof.yaml" target="_blank" rel="noopener">Additive inverse maps</a>,
+          <a href="../atoms/ring-splitting/ring.split.two-sided.witness.yaml" target="_blank" rel="noopener">matrix witness</a>
+          and <a href="../atoms/ring-splitting/ring.split.separate.witness.yaml" target="_blank" rel="noopener">lost entry</a>.</li>
+        <li><a href="../atoms/ring-splitting/ring.split.criterion.proof.yaml" target="_blank" rel="noopener">Two-sidedness</a>,
+          <a href="../atoms/ring-splitting/ring.split.product.proof.yaml" target="_blank" rel="noopener">ring product</a>,
+          <a href="../atoms/ring-splitting/ring.split.test.proof.yaml" target="_blank" rel="noopener">coordinate test</a>
+          and <a href="../atoms/ring-splitting/x.ring.split.triples.solution.yaml" target="_blank" rel="noopener">triples solution</a>.</li>
+        <li><a href="../../lean/Arche/Lessons/Rings/Splitting.lean" target="_blank" rel="noopener">Lean source</a>,
+          <a href="../../tests/ring_splitting.lean" target="_blank" rel="noopener">public import</a>
+          and <a href="../evidence/ring-splitting.md" target="_blank" rel="noopener">proof guide</a>.</li>
+      </ul>
+      <p><a href="#attempt">Back to my attempt</a></p>
+    </div>
+  </details>
+</main>
+</body>
+</html>

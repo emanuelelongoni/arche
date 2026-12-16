@@ -1,0 +1,49 @@
+id: ring.split.test.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+body: Suppose coordinates respect products. For x in Re, xf = 0. For every s, (xs)f = (xf)(sf)
+  = 0, so xs = (xs)e by the sum formula. Thus Re is right absorbing. Exchange the positions to
+  get right absorption for Rf, so e is central. Conversely f = 1 − e is central, and moving each
+  selector through s gives both product laws.
+source:
+  path: library/sources/R.x2.25.json
+  part: test.proof
+references:
+- arche.split.test
+requires:
+- atom: ring.split.additive.proof
+  capability: apply
+  reason: For x in one piece its other coordinate vanishes. Recover any element by adding its two
+    projections.
+- atom: ring.split.criterion
+  capability: apply
+  reason: Infer centrality from both absorptions.
+- atom: ring.split.product.proof
+  capability: apply
+  reason: Apply the coordinate-wise multiplication calculation to this pair.
+lean:
+  path: lean/Arche/Lessons/Rings/Splitting.lean
+  declaration: Arche.RingSplitting.separateIff
+  scope: rightFromOther in each position gives both absorptions. criterion yields centrality. multiply
+    gives the converse.
+steps:
+- id: zero
+  output: A missing coordinate stays zero after multiplication on the right.
+- id: sum
+  output: The other coordinate therefore recovers the product.
+  after:
+  - zero
+- id: exchange
+  output: Repeat with the positions exchanged.
+  after:
+  - sum
+- id: central
+  output: Apply the exact two-sidedness test.
+  after:
+  - exchange
+- id: converse
+  output: Use both coordinate calculations.
+  after:
+  - central
+proves: ring.split.test

@@ -1,0 +1,68 @@
+id: x.ring.split.roman.solution
+kind: solution
+cluster: ring-splitting
+status: draft
+body: Splitting 1 gives central orthogonal idempotent generators. Both are nonzero exactly when
+  both summands are. The integer example rules out the unrestricted demand. The converse gives
+  an additive direct sum of left ideals. The stronger reading fails for the two matrix columns.
+  It holds precisely for central e, when the two coordinates also give the ring product. Conversely,
+  separate multiplication forces the same centrality condition.
+source:
+  path: library/sources/R.x2.25.json
+  part: solution
+references:
+- arche.split.product
+requires:
+- atom: ring.split.outward
+  capability: apply
+  reason: Recover both parts and test nonvanishing.
+- atom: ring.split.nonzero.witness
+  capability: apply
+  reason: Refute the extra demand even for a nonzero ring.
+- atom: ring.split.endpoints
+  capability: apply
+  reason: Treat each endpoint and the singleton.
+- atom: ring.split.additive
+  capability: apply
+  reason: Recover the sum and intersection.
+- atom: ring.split.two-sided.witness
+  capability: apply
+  reason: Test the ideal reading.
+- atom: ring.split.separate.witness
+  capability: apply
+  reason: Check actual multiplication.
+- atom: ring.split.criterion
+  capability: apply
+  reason: Repair the converse on exactly the required domain.
+- atom: ring.split.product
+  capability: apply
+  reason: Exhibit the ring isomorphism.
+- atom: ring.split.test
+  capability: apply
+  reason: Resolve the opening question about separate multiplication itself.
+lean:
+  path: lean/Arche/Lessons/Rings/Splitting.lean
+  declaration: Arche.RingSplitting.ringProduct
+  scope: Final construction. The preceding conclusions use splitOne, nonzeroParts, zeroWitness,
+    endpoints, additive, matrixFailure and criterion respectively. No unrestricted assertion is
+    certified. separateIff supplies the final converse.
+steps:
+- id: out
+  output: Split 1 and use the exact zero tests.
+- id: back
+  output: Read each coordinate by right multiplication.
+  after:
+  - out
+- id: test
+  output: Multiply Q by N in both representations.
+  after:
+  - back
+- id: repair
+  output: Test the two-sided condition and build the ring product.
+  after:
+  - test
+- id: necessity
+  output: A missing coordinate must remain zero under right multiplication.
+  after:
+  - repair
+solves: x.ring.split.roman

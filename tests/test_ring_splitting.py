@@ -1,0 +1,27 @@
+"""Keep Roman's two demands, answer and Archē repairs distinct."""
+import json
+
+from conftest import run_tool
+
+
+def read(key):
+    result = run_tool("source.py", key)
+    assert result.returncode == 0, result.stderr + result.stdout
+    return json.loads(result.stdout)
+
+
+def test_trace_both_readings_of_the_converse_and_their_limits():
+    report = read("R.x2.25.answer")
+    assert report["unit"] == "R.x2.25"
+    assert report["passage"] == "R.p066-069"
+    prompt = report["occurrences"]["R.x2.25"]
+    answer = report["occurrences"]["R.x2.25.answer"]
+    assert prompt["pdf"] == answer["pdf"] == [69, 69]
+    assert prompt["printed"] == answer["printed"] == [58, 58]
+    assert prompt["y"] == 470.4 and answer["y"] == 595.9
+    assert "intact" in prompt["parts"]
+    assert "two-sided" in prompt["parts"]
+    assert "additive" in answer["parts"]
+    assert "criterion" not in answer["parts"]
+    assert read("ring.split.two-sided.witness")["appearances"] == ["arche.split.matrix"]
+    assert read("ring.split.criterion.proof")["appearances"] == ["arche.split.repair"]

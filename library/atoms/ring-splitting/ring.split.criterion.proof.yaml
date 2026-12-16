@@ -1,0 +1,44 @@
+id: ring.split.criterion.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+body: If both ideals are two-sided, the additive splitting has 1 = e + f with e in Re and f in
+  Rf. Apply the calculation on the actual pieces of 1 in the outward proof. This gives er = re
+  for all r. Conversely f = 1 − e, so fr = r − er = r − re = rf. For g equal to e or f we have
+  (rg)s = r(gs) = (rs)g, giving the missing absorption.
+source:
+  path: library/sources/R.x2.25.json
+  part: criterion.proof
+references:
+- arche.split.repair
+requires:
+- atom: ring.split.additive
+  capability: apply
+  reason: Supply the sum and zero intersection before using the outward calculation.
+- atom: ring.split.outward.proof
+  capability: apply
+  reason: Use recover on the given generators, since existence of some central pair would not identify
+    them.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Distribute on both sides of 1 − e.
+lean:
+  path: lean/Arche/Lessons/Rings/Splitting.lean
+  declaration: Arche.RingSplitting.criterion
+  scope: Necessity for this pair by recover. Sufficiency uses otherCentral and absorb on both ideals.
+steps:
+- id: pair
+  output: Use the additive splitting and the given decomposition of 1.
+- id: necessary
+  output: Evaluate the given selector on either side.
+  after:
+  - pair
+- id: other
+  output: Express f as a difference.
+  after:
+  - necessary
+- id: absorb
+  output: Commute each selector past the new right factor.
+  after:
+  - other
+proves: ring.split.criterion

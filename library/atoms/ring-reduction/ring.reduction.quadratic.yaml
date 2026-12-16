@@ -1,0 +1,25 @@
+id: ring.reduction.quadratic
+kind: statement
+cluster: ring-reduction
+status: draft
+body: Over a field, a polynomial of degree two is irreducible exactly when it has no root in that
+  field.
+source:
+  path: library/sources/A.p302-305.binary.json
+  part: quadratic
+references:
+- A.p302-305.quadratic
+requires:
+- atom: ring.reduction.root
+  capability: read
+  reason: Quantify over inputs in the given field.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Require exact degree two.
+- atom: ring.content.criteria
+  capability: read
+  reason: Ask about factorisation in the polynomial ring.
+annotations:
+  quoted:
+  - Aluffi V, Proposition 5.3, restricted to quadratics. Polynomial.irreducible_of_degree_le_three_of_not_isRoot
+    supplies the direction used.

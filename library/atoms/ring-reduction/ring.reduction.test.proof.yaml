@@ -1,0 +1,62 @@
+id: ring.reduction.test.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+body: Let f be primitive in ℤ[X] and p a positive prime. Keep the degree condition modulo p and
+  argue contrapositively. The original is nonzero. A unit stays a unit because an inverse also reduces.
+  In a split f = gh into nonunits a constant factor would divide all coefficients and hence be a
+  unit. Thus both degrees are positive. Reduction preserves products, and the nonzero image makes
+  both image factors nonzero. Neither degree can rise. Their sum has stayed fixed by degree addition,
+  so neither can drop. Both reduced factors remain nonunits. Hence the image cannot be irreducible.
+source:
+  path: library/sources/A.p310-313.reduction.json
+  part: test.proof
+references:
+- A.p310-313.proof
+requires:
+- atom: ring.content.criteria
+  capability: apply
+  reason: Separate the unit case and test a split into two nonunits.
+- atom: ring.content.gcd
+  capability: apply
+  reason: Forbid a constant nonunit divisor of every coefficient.
+- atom: ring.content.units
+  capability: apply
+  reason: Use the constant unit test and exclude units of positive degree.
+- atom: ring.content.maps
+  capability: apply
+  reason: Preserve a product and any inverse, and keep every zero coefficient zero.
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Work in the field of residues.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Add the degrees on each side and bound the image degrees separately.
+- atom: ring.content.domain
+  capability: apply
+  reason: Use polynomial domains over ℤ and 𝔽ₚ for the nonzero degree argument.
+proves: ring.reduction.test
+lean:
+  path: lean/Arche/Lessons/Rings/Reduction.lean
+  declaration: Arche.Reduction.testPrime
+  scope: All primes and primitive integer polynomials, with exact degree equality. primitiveFactor
+    excludes constant nonunits. keepBoth proves both equalities by comparing the two sums. A nonunit
+    split survives.
+steps:
+- id: constant
+  output: The inverse of a unit also reduces.
+- id: positive
+  output: Any nonunit factor of f has positive degree.
+  after:
+  - constant
+- id: product
+  output: The image of a split has two nonzero factors.
+- id: balance
+  output: The two individual upper bounds and equality of sums force equality in both.
+  after:
+  - product
+- id: split
+  output: Both factors remain nonunits, precluding irreducibility of the image.
+  after:
+  - positive
+  - balance

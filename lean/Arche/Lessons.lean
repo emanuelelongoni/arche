@@ -126,3 +126,4 @@ import Arche.Lessons.Rings.WittConventions
 import Arche.Lessons.Rings.Residues
 import Arche.Lessons.Factors
 import Arche.Lessons.Balance
+import Arche.Lessons.Rings.Reduction

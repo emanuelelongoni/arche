@@ -1,0 +1,24 @@
+id: ring.reduction.repair-hint2
+kind: explanation
+cluster: ring-reduction
+status: draft
+body: Try a leading 3 and constant 1. Which odd middle coefficient makes the value at 1 divisible
+  by 5? Check both inputs modulo 2.
+source:
+  path: library/sources/A.p310-313.reduction.json
+  part: repair-hint2
+references:
+- arche.reduction.repair
+requires:
+- atom: x.ring.reduction.repair
+  capability: read
+  reason: Use the requested loss at 3 and test at 5.
+- atom: ring.reduction.root
+  capability: apply
+  reason: Substitute 1 and then both binary inputs.
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Compare parity with the mod 5 equation.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Complete a polynomial of degree two.

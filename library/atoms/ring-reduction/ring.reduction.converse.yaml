@@ -1,0 +1,31 @@
+id: ring.reduction.converse
+kind: refuted-claim
+cluster: ring-reduction
+status: draft
+body: For every positive prime p and primitive integer polynomial f whose reduction keeps degree,
+  irreducibility of f over ℤ implies irreducibility of its reduction modulo that p.
+source:
+  path: library/sources/A.p310-313.reduction.json
+  part: converse
+references:
+- arche.reduction.repair.answer
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Compare the degrees of the original and the reduced polynomial.
+- atom: ring.content.maps
+  capability: read
+  reason: Keep X fixed in the coefficient change.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Use a prime field as the target.
+- atom: ring.content.gcd
+  capability: read
+  reason: Specify primitivity over the integers.
+- atom: ring.content.criteria
+  capability: read
+  reason: Test irreducibility in each polynomial ring.
+relations:
+- relation: contrasts-with
+  target: ring.reduction.test
+  reason: Fix p and reverse only the irreducibility implication.

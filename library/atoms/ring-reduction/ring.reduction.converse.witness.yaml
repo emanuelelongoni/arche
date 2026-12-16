@@ -1,0 +1,60 @@
+id: ring.reduction.converse.witness
+kind: witness
+cluster: ring-reduction
+status: draft
+body: Take f = 3X² + X + 1. Constant term 1 ensures primitivity. At 2 the leading term survives
+  and the image is the irreducible binary quadratic, giving irreducibility in ℤ[X]. At 5 the leading
+  term still survives but 1 is a root. Expanding (X − 1)(3X − 1) gives middle coefficient −4, equal
+  to 1 modulo 5. Both factors are lines and hence nonunits.
+source:
+  path: library/sources/A.p310-313.reduction.json
+  part: converse.witness
+references:
+- arche.reduction.repair.answer
+requires:
+- atom: ring.content.gcd
+  capability: apply
+  reason: Check the constant term 1.
+- atom: ring.content.maps
+  capability: apply
+  reason: Keep X formal when passing to both fields.
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Reduce 3 at 2 and −4 at 5.
+- atom: ring.reduction.top.proof
+  capability: apply
+  reason: Check both reductions have degree two.
+- atom: ring.reduction.binary.proof
+  capability: apply
+  reason: Exclude both possible roots modulo 2.
+- atom: ring.reduction.test
+  capability: apply
+  reason: Deduce integer irreducibility using the good prime.
+- atom: ring.reduction.root
+  capability: apply
+  reason: Evaluate at 1 modulo 5.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Expand the two lines and identify their degrees.
+- atom: ring.content.units
+  capability: apply
+  reason: Exclude units among the two lines.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Conclude that the image modulo 5 is reducible.
+refutes: ring.reduction.converse
+lean:
+  path: lean/Arche/Lessons/Rings/Reduction.lean
+  declaration: Arche.Reduction.converseTrap
+  scope: A primitive irreducible integer polynomial with reducible image of the same degree at 5.
+    proveAtTwo and splitAtFive supply both sides.
+steps:
+- id: two
+  output: A degree-preserving irreducible image proves the integer verdict.
+- id: five
+  output: A degree-preserving split into lines refutes the image verdict.
+- id: fixed
+  output: At 5 the converse fails.
+  after:
+  - two
+  - five

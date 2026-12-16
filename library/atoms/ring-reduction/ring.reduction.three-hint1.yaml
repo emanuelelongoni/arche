@@ -1,0 +1,30 @@
+id: ring.reduction.three-hint1
+kind: explanation
+cluster: ring-reduction
+status: draft
+body: For the three originals A, B and C, test both field inputs. Look for common factors of coefficients
+  and check the highest powers.
+source:
+  path: library/sources/A.p310-313.reduction.json
+  part: three-hint1
+references:
+- arche.reduction.three
+requires:
+- atom: x.ring.reduction.three
+  capability: read
+  reason: Recover the three candidates.
+- atom: ring.forced.reduction
+  capability: apply
+  reason: List the residues modulo 2.
+- atom: ring.reduction.root
+  capability: apply
+  reason: Test the inputs by substitution.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Look for the last nonzero coefficient.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Test integer divisibility across the coefficients.
+- atom: ring.content.gcd
+  capability: apply
+  reason: Look for a common coefficient divisor.

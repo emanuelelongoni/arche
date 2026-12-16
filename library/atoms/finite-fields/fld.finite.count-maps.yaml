@@ -1,0 +1,17 @@
+id: fld.finite.count-maps
+kind: refuted-claim
+cluster: finite-fields
+status: draft
+body: Distinct embeddings of a four-element field in a field of order 1024 must have distinct images.
+source:
+  path: library/sources/F.x11.1.json
+  part: count-maps
+references:
+- arche.finite.count
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.
+- atom: fld.choices.embedding
+  capability: read
+  reason: Distinguish an injective unital map from its set of values.

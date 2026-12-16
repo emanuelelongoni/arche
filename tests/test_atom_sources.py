@@ -1,4 +1,5 @@
 """Archived document IDs resolve citations without becoming mathematical targets."""
+from collections import Counter
 import json
 from pathlib import Path
 import shutil
@@ -91,10 +92,27 @@ def with_source(archive):
     lib = validate_atoms.LIB
     library = validate_atoms.ROOT / "library"
     (lib / "sources").mkdir()
-    for name in ("sources/F.x11.18.json", "sources/F.x11.19.json", "sources/F.x11.20.json",
-                 "clusters/finite-fields.json"):
+    # The faults below target 11.18–20. Keep all their successors together
+    # without importing unrelated exercises as the finite-fields cluster grows.
+    successors = set()
+    for exercise in (18, 19, 20):
+        name = f"sources/F.x11.{exercise}.json"
         shutil.copyfile(library / name, lib / name)
-    shutil.copytree(library / "atoms/finite-fields", lib / "atoms/finite-fields")
+        successors.update(json.loads((lib / name).read_text())["successors"].values())
+    assert len(successors) == 45
+
+    (lib / "atoms/finite-fields").mkdir()
+    inventory = Counter()
+    for key in sorted(successors):
+        name = f"atoms/finite-fields/{key}.yaml"
+        shutil.copyfile(library / name, lib / name)
+        inventory[yaml.safe_load((lib / name).read_text())["kind"]] += 1
+    cluster = "clusters/finite-fields.json"
+    data = json.loads((library / cluster).read_text())
+    data["anchors"] = [row for row in data["anchors"] if row["id"] in successors]
+    assert {row["id"] for row in data["anchors"]} == successors
+    data["inventory"] = inventory
+    (lib / cluster).write_text(json.dumps(data))
     return archive
 
 

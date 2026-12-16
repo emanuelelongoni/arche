@@ -1,0 +1,15 @@
+id: fld.finite.threshold
+kind: refuted-claim
+cluster: finite-fields
+status: draft
+body: Given a subfield B of order four in a field E of order 4096, every subfield of E with at least
+  four elements contains B.
+source:
+  path: library/sources/F.x11.1.json
+  part: threshold
+references:
+- arche.finite.over-four.answer
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.

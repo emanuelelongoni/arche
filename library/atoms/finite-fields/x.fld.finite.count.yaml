@@ -1,0 +1,15 @@
+id: x.fld.finite.count
+kind: problem
+cluster: finite-fields
+status: draft
+body: How many subfields are there in GF(1024) and in GF(729)? Include the whole field in each count.
+  Give their orders and explain why your lists have no omissions or repetitions.
+source:
+  path: library/sources/F.x11.1.json
+  part: subfields
+references:
+- F.x11.1
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.

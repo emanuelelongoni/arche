@@ -1,0 +1,59 @@
+id: fld.finite.count-maps.witness
+kind: witness
+cluster: finite-fields
+status: draft
+body: Fix the four-element subfield S of a field E of order 1024. Its degree over 𝔽₂ is two since its
+  order is 2². Squaring on S has order two by the finite field automorphism theorem. Compare inclusion
+  and inclusion after squaring. They differ because squaring moves some element and inclusion is injective.
+  Both have image S because squaring is onto.
+source:
+  path: library/sources/F.x11.1.json
+  part: count-maps.witness
+references:
+- arche.finite.count
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Read 𝔽ₚ as residues modulo the positive prime p.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Measure a subfield by its dimension over the indicated base.
+- atom: fld.choices.embedding
+  capability: read
+  reason: Distinguish an injective unital map from its set of values.
+- atom: fld.tower.count
+  capability: apply
+  reason: Turn dimension d over the prime field into order pᵈ.
+- atom: fld.finite.prime-base.proof
+  capability: apply
+  reason: Identify the shared prime field as 𝔽₂ in characteristic two.
+- atom: fld.finite.divisors.proof
+  capability: apply
+  reason: Obtain exactly one subfield for each divisor and distinguish the resulting orders.
+- atom: fld.frobenius.finite
+  capability: apply
+  reason: At degree two, squaring permutes S with order two, so it moves some element.
+steps:
+- id: realise
+  output: Take the actual subfield of order four.
+- id: period
+  output: Frobenius acts there with order two.
+  after:
+  - realise
+- id: distinct
+  output: Precomposition changes the embedding.
+  after:
+  - period
+- id: same
+  output: Surjectivity preserves the entire image.
+  after:
+  - distinct
+lean:
+  path: lean/Arche/Lessons/Subfields.lean
+  declaration: Arche.Subfields.duplicate
+  scope: Explicit inclusion and squaring embeddings, inequality and equality of both ranges with the
+    same four-element subfield.
+refutes: fld.finite.count-maps

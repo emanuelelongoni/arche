@@ -440,6 +440,12 @@ numbers. Keep your original tab open for your notes.
 The [proof guide](../evidence/tower-basis.md) traces the separate
 basis tests and both counts. It contains answers.
 
+[How many fields fit inside?](subfields.html#roman) keeps Roman IV 11.1
+together. Try both counts or enter with [a prescribed subfield](subfields.html#base).
+Open the inclusion argument only if you need it. Follow the tower in a
+new tab and close it to recover your notes. Both questions work offline
+with or without scripts. The [proof guide](../evidence/subfields.md) contains answers.
+
 In [Can a growing tower miss a field of eight elements?](finite-towers.html),
 try Roman IV 11.18–19 before looking at his proposed proof. Take the second
 hint to reconstruct the inclusion test, or use the short route. Try another

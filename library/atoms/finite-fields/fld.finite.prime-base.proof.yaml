@@ -1,0 +1,46 @@
+id: fld.finite.prime-base.proof
+kind: proof
+cluster: finite-fields
+status: draft
+body: Look for a scale all the subfields share. The characteristic is p by the prime power order theorem.
+  Each subfield contains 1 and hence all its nonnegative multiples. Those are exactly the embedded
+  residues modulo p. A subfield is finite and nonzero as a vector space over these residues, so its
+  dimension d is positive and its order is pᵈ.
+source:
+  path: library/sources/F.x11.1.json
+  part: prime-base.proof
+references:
+- arche.finite.count
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Count subsets closed under the inherited operations with the same zero and one.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Read 𝔽ₚ as residues modulo the positive prime p.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Measure a subfield by its dimension over the indicated base.
+- atom: fld.finite.quoted-characteristic
+  capability: apply
+  reason: Obtain characteristic p and express each residue as a multiple of the shared unit.
+- atom: fld.tower.count
+  capability: apply
+  reason: Turn dimension d over the prime field into order pᵈ.
+steps:
+- id: characteristic
+  output: Use the order to choose the prime field.
+- id: multiples
+  output: All the multiples of 1 are in every subfield.
+  after:
+  - characteristic
+- id: size
+  output: Positive dimension gives a positive exponent.
+  after:
+  - multiples
+lean:
+  path: lean/Arche/Lessons/Subfields.lean
+  declaration: Arche.Subfields.primeBase
+  scope: Characteristic, one embedding of the prime field with range in every subfield, and the positive
+    power formula.
+proves: fld.finite.prime-base

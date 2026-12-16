@@ -60,7 +60,7 @@ links. The [archive and source report](../sources/README.md) works without a PDF
 | `M047/F.p204-207/subfields/splitting` | Open. Reconcile the Frobenius results, finite splitting fields, the printed subfield criterion and multiplicative structure with the quoted inputs and the distinct proof here. |
 | `M047/F.p208-211/order/irreducibles` | Open. Preserve the cyclic Galois description, polynomial degree, splitting fields, orders and Example 11.15 continuing on PDF 212. |
 | `M047/F.p212-215/closure/splitting` | Partial. The factorial family on PDF 212–213, pp. 219–220, supplies the working comparison. The source proof of Theorem 11.17 via Theorem 2.24, the end of 11.15 and Example 11.16 remain open. |
-| `M047/F.x11.1/subfields/count` | Next independent problem. Count the subfields of the two indicated finite fields using the criterion, tracking the prime base. Preserve `F.x11.2` through `F.x11.17` as separate open starts with all parts, hints and answers. |
+| `M047/F.x11.1/subfields/count` | Draft [counts and change of base](subfields.md) in #274 use this inclusion test over each prime field. Preserve `F.x11.2` through `F.x11.17` as separate open starts with all parts, hints and answers. |
 
 This accounts for three four-page surveys and twenty exercise starts without
 marking any survey complete. Check the live claims before taking the next

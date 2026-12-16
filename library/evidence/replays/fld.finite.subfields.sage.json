@@ -1,0 +1,25 @@
+{
+  "path": "library/evidence/replays/fld.finite.subfields.sage.py",
+  "sha256": "b349a1262369128eb94c0cf86c2441cbe6d1aa3daf43783bc5b1f59c08c935f0",
+  "exit": 0,
+  "output_lines": 6,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=\"$PWD/build/dot_sage\" timeout 60 sage -python library/evidence/replays/fld.finite.subfields.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "fld.finite.lists",
+    "fld.finite.count-maps.witness",
+    "fld.finite.relative",
+    "fld.finite.threshold.witness"
+  ],
+  "scope": "Enumerate fixed sets for exponents 1 to n in one Conway field for each supplied order and for 4096. Check squaring on the four-element set inside GF(1024) and containment of the four-element set inside GF(4096). Exhaustiveness as subfields uses the separate Lean classification.",
+  "output": [
+    "Sage 10.10",
+    "GF(1024) distinct fixed sets by size: [2, 4, 32, 1024]",
+    "In GF(1024) squaring moves an element but preserves the four-element set",
+    "GF(729) distinct fixed sets by size: [3, 9, 27, 729]",
+    "GF(4096) distinct fixed sets by size: [2, 4, 8, 16, 64, 4096]",
+    "GF(4096) fixed sets containing the one of size four: [4, 16, 64, 4096]"
+  ]
+}

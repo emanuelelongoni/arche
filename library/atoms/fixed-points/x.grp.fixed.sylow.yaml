@@ -1,0 +1,67 @@
+id: x.grp.fixed.sylow
+kind: problem
+cluster: fixed-points
+status: draft
+body: For finite G and prime p, choose a conjugating group and use a fixed-point count to find the
+  number of Sylow p-subgroups modulo p. With two distinct such subgroups, which points stay fixed
+  by all of G? Exhibit the situation for p = 2 using the subgroup fixing 3 in S₃.
+source:
+  path: library/study/fixed-points.html
+  first: 159
+  last: 208
+references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Read Sylow as maximal among p-subgroups, by inclusion.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Read the point gRg⁻¹ as the set of images grg⁻¹ for r in R.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Read a move as a bijection of seats and compose rightmost first.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Require a point to be fixed by every element of the acting group.
+task:
+  facts:
+  - atom: grp.sylow.first-facts
+    capability: apply
+    reason: Choose S by part (a) and restrict the conjugation action in part (b).
+  - atom: grp.cosets.normaliser
+    capability: read
+    reason: Convert preservation of R as a set into a condition on each conjugating element.
+  - atom: grp.sylow.normaliser-p-elements
+    capability: apply
+    reason: Use part 1 only when S is already known to normalise R.
+  - atom: grp.actions.fixed-point-congruence
+    capability: apply
+    reason: Count all points modulo p by the singleton orbits of the p-group.
+  - atom: grp.fixed.protect
+    capability: apply
+    reason: Name H without the opening seat exercise.
+  - atom: grp.permutations.order-of-sn
+    capability: apply
+    reason: Read the order of the ambient group S₃.
+  tools: Use first facts about Sylow subgroups, the normaliser lemma and the fixed-point congruence.
+    Avoid Sylow conjugacy and the counting theorem.
+  hints:
+  - prompt: Which moves can we retain on the same set?
+    requires:
+    - atom: grp.pgroups.p-group
+      capability: read
+      reason: Use the order formulation for finite groups, allowing exponent zero.
+    - atom: grp.sylow.first-facts
+      capability: apply
+      reason: Use the conjugation action in part (b).
+  - prompt: If S fixes R where must S lie? Which maximality matters? In S₃ try (1 3).
+    requires:
+    - atom: grp.cosets.normaliser
+      capability: read
+      reason: Convert preservation of R as a set into a condition on each conjugating element.
+    - atom: grp.sylow.sylow-subgroup
+      capability: read
+      reason: Read Sylow as maximal among p-subgroups, by inclusion.
+    - atom: grp.permutations.cycle
+      capability: compute
+      reason: Exchange a specified pair while leaving other entries unchanged.

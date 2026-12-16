@@ -1,0 +1,32 @@
+id: grp.fixed.even.witness
+kind: witness
+cluster: fixed-points
+status: draft
+body: S₃ acts on {1, 2, 3} by evaluation. Its order 3! = 6 is even, while the row size three is odd.
+  Swap any candidate with a different seat to dislodge it. All three are in one orbit since a swap
+  or the identity takes 1 to any specified seat.
+source:
+  path: library/study/fixed-points.html
+  first: 61
+  last: 65
+references: []
+requires:
+- atom: grp.actions.natural-action-s3
+  capability: apply
+  reason: Use evaluation on all three seats.
+- atom: grp.permutations.cycle
+  capability: compute
+  reason: Exchange a specified pair while leaving other entries unchanged.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Count the unrestricted permutations of a row using its factorial.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Require a point to be fixed by every element of the acting group.
+refutes: grp.fixed.even
+object: grp.actions.natural-action-s3
+lean:
+  declaration: Arche.FixedPoints.evenFailure
+  path: lean/Arche/Lessons/Actions/FixedPoints.lean
+  scope: Even group order, odd set size and empty fixed set. The release step also gives the full
+    orbit of seat 1.

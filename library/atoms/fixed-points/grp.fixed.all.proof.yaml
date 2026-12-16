@@ -1,0 +1,33 @@
+id: grp.fixed.all.proof
+kind: proof
+cluster: fixed-points
+status: draft
+body: A subgroup fixed by G would stay fixed under restriction to any Sylow p-subgroup. It would have
+  to equal each of two distinct Sylow subgroups, a contradiction.
+source:
+  path: library/study/fixed-points.html
+  first: 228
+  last: 230
+references: []
+requires:
+- atom: grp.actions.fixed-points
+  capability: apply
+  reason: Restrict the universal quantifier over conjugating elements to each Sylow subgroup.
+- atom: grp.fixed.sylow
+  capability: apply
+  reason: Use only the singleton assertion, first for one Sylow subgroup and then for a different
+    one.
+proves: grp.fixed.all
+steps:
+- id: restrict
+  output: Any common fixed point for G is fixed by each Sylow subgroup.
+  technique: tech.restrict-the-action-to-a-subgroup
+- id: clash
+  output: One fixed point would equal both distinct subgroups.
+  after:
+  - restrict
+lean:
+  declaration: Arche.FixedPoints.allMoves
+  path: lean/Arche/Lessons/Actions/FixedPoints.lean
+  scope: The singleton part alone works even without finiteness. This consumer specialises it to finite
+    G.

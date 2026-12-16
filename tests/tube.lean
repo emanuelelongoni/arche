@@ -5,7 +5,8 @@ import TauCeti.CategoryTheory.Yoneda
 open Arche.Tube Set Filter
 open scoped Topology
 
-variable {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z]
+universe u v
+variable {X : Type u} {Z : Type v} [TopologicalSpace X] [TopologicalSpace Z]
 
 example {K : Set X} {z : Z} {O : Set (X × Z)}
     (hc : IsCompact K) (ho : IsOpen O) (hz : K ×ˢ {z} ⊆ O) :
@@ -23,11 +24,11 @@ example :
 #print axioms Arche.Tube.rail
 
 example (K : Set X) :
-    IsCompact K ↔ ∀ {I : Type _} (F : I → Set X), (∀ i, IsClosed (F i)) →
+    IsCompact K ↔ ∀ {I : Type u} (F : I → Set X), (∀ i, IsClosed (F i)) →
       (∀ s : Finset I, ∃ x ∈ K, ∀ i ∈ s, x ∈ F i) → ∃ x ∈ K, ∀ i, x ∈ F i :=
   intersectionCriterion K
 
-example {I : Type _} {K : Set X} {z : Z} {O : Set (X × Z)}
+example {I : Type u} {K : Set X} {z : Z} {O : Set (X × Z)}
     (rule : IntersectionTest K) (A : I → Set X) (B : I → Set Z)
     (ha : ∀ i, IsOpen (A i)) (hb : ∀ i, IsOpen (B i))
     (hz : ∀ i, z ∈ B i) (safe : ∀ i, A i ×ˢ B i ⊆ O) (cover : K ⊆ ⋃ i, A i) :

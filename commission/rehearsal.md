@@ -36,6 +36,13 @@ fresh review. Cluster inventories are derived again. The separate public
 import checks also depend on the current toolchain and Lake pins. The
 command compares records and does not run Lean.
 
+The current pages open local evidence separately to preserve unsaved notes.
+The rehearsal checks the exact bytes of each current page, then undoes just
+that link change in its temporary copy to check the original fingerprint.
+It restores the current pages before following links. The
+`offline_page` entry keeps each current digest and its review status
+separate from the historical review.
+
 For each projected edition, inspect the public allocator and coverage
 report directly with the same simulation in the current checkout.
 

@@ -18,7 +18,7 @@
     <p>Let a finite group <var>G</var> act on a finite set <var>X</var> on the left.
       Write Fix(<var>g</var>) for the points left in place by <var>g</var>.
       Write <var>N</var> for the number of orbits, the different sets of points
-      reachable from a starting point. Prove the <a href="../atoms/actions/grp.actions.orbit-counting.yaml">orbit-counting formula</a>.</p>
+      reachable from a starting point. Prove the <a target="_blank" rel="noopener" href="../atoms/actions/grp.actions.orbit-counting.yaml">orbit-counting formula</a>.</p>
     <math display="block">
       <mi>N</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mo>|</mo><mi>G</mi><mo>|</mo></mrow></mfrac>
       <munder><mo>∑</mo><mrow><mi>g</mi><mo>∈</mo><mi>G</mi></mrow></munder>
@@ -28,7 +28,7 @@
 <!-- /reading:theorem -->
 <!-- reading:grid -->
     <p class="note">Both proofs assume finite sums, left actions and the finite
-      <a href="../atoms/actions/grp.actions.orbit-stabiliser-finite-count.yaml">orbit–stabiliser formula</a>.
+      <a target="_blank" rel="noopener" href="../atoms/actions/grp.actions.orbit-stabiliser-finite-count.yaml">orbit–stabiliser formula</a>.
       At a point <var>x</var>, the number of destinations |<var>G</var>·<var>x</var>|
       times the number of moves fixing it |<var>G</var><sub>x</sub>| equals |<var>G</var>|.
       Readiness is unassessed.</p>
@@ -83,31 +83,31 @@
               <p>Finite group, finite set, left action. Rational weights.
                 No assumption that the set has a point.</p>
               <ol data-proof="grp.actions.fixing-pairs-count.proof-sort-the-pairs">
-                <li><a href="../atoms/actions/grp.actions.fixing-pairs-count.proof-sort-the-pairs.yaml">Fixing-pairs proof</a> of the
-                  <a href="../atoms/actions/grp.actions.fixing-pairs-count.yaml">three counts</a>.</li>
-                <li>Sort by <a href="../atoms/actions/grp.actions.fixed-points.yaml">fixed points</a>
-                  (<code>rows</code>) and <a href="../atoms/actions/grp.actions.stabiliser.yaml">stabilisers</a>
+                <li><a target="_blank" rel="noopener" href="../atoms/actions/grp.actions.fixing-pairs-count.proof-sort-the-pairs.yaml">Fixing-pairs proof</a> of the
+                  <a target="_blank" rel="noopener" href="../atoms/actions/grp.actions.fixing-pairs-count.yaml">three counts</a>.</li>
+                <li>Sort by <a target="_blank" rel="noopener" href="../atoms/actions/grp.actions.fixed-points.yaml">fixed points</a>
+                  (<code>rows</code>) and <a target="_blank" rel="noopener" href="../atoms/actions/grp.actions.stabiliser.yaml">stabilisers</a>
                   (<code>columns</code>).</li>
-                <li>Use <a href="../atoms/actions/grp.actions.orbit-stabiliser-finite-count.yaml">orbit–stabiliser</a> for
+                <li>Use <a target="_blank" rel="noopener" href="../atoms/actions/grp.actions.orbit-stabiliser-finite-count.yaml">orbit–stabiliser</a> for
                   <code>columnSize</code>. Assemble the three counts in
-                  <a href="../../lean/Arche/Lessons/Actions/OrbitCounting.lean"><code>Arche.OrbitCounting.fixingPairs</code></a>.</li>
+                  <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Actions/OrbitCounting.lean"><code>Arche.OrbitCounting.fixingPairs</code></a>.</li>
               </ol>
               <ol data-proof="grp.actions.orbit-counting.proof-count-pairs-two-ways">
-                <li><a href="../atoms/actions/grp.actions.orbit-counting.proof-count-pairs-two-ways.yaml">Draft proof A</a> of
-                  <a href="../atoms/actions/grp.actions.orbit-counting.yaml">orbit counting</a>.</li>
-                <li>The <a href="../atoms/actions/grp.actions.orbits-partition.yaml">orbit partition</a>
+                <li><a target="_blank" rel="noopener" href="../atoms/actions/grp.actions.orbit-counting.proof-count-pairs-two-ways.yaml">Draft proof A</a> of
+                  <a target="_blank" rel="noopener" href="../atoms/actions/grp.actions.orbit-counting.yaml">orbit counting</a>.</li>
+                <li>The <a target="_blank" rel="noopener" href="../atoms/actions/grp.actions.orbits-partition.yaml">orbit partition</a>
                   gives one unit per orbit (<code>orbitWeight</code>) and the sum (<code>totalWeight</code>).</li>
-                <li>Substitute in the <a href="../atoms/actions/grp.actions.fixing-pairs-count.yaml">fixing-pairs counts</a>
-                  and divide in <a href="../../lean/Arche/Lessons/Actions/OrbitCounting.lean"><code>Arche.OrbitCounting.countFirst</code></a>.</li>
+                <li>Substitute in the <a target="_blank" rel="noopener" href="../atoms/actions/grp.actions.fixing-pairs-count.yaml">fixing-pairs counts</a>
+                  and divide in <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Actions/OrbitCounting.lean"><code>Arche.OrbitCounting.countFirst</code></a>.</li>
               </ol>
               <p>Structure <output data-check="catalogue">unknown here</output>.
                 Lean build <output data-check="build">unknown here</output>.
-                <a href="../../tests/orbit_counting.lean">Types, named steps and axioms</a>
+                <a target="_blank" rel="noopener" href="../../tests/orbit_counting.lean">Types, named steps and axioms</a>
                 <output data-check="lean">await a local replay</output>.</p>
-              <p>Computation · <a href="../evidence/computational-runs.json">Historical run</a> only.
+              <p>Computation · <a target="_blank" rel="noopener" href="../evidence/computational-runs.json">Historical run</a> only.
                 No new finite computation. Independent reading pending. Owner acceptance pending.</p>
               <p>For a dated copy, run <code>python3 tools/validate_atoms.py --study orbit-counting</code>
-                from the repository root. See the <a href="../evidence/orbit-counting.md">replay guide and limits</a>.</p>
+                from the repository root. See the <a target="_blank" rel="noopener" href="../evidence/orbit-counting.md">replay guide and limits</a>.</p>
             </div>
           </details>
 <!-- /reading:count-proof -->
@@ -147,24 +147,24 @@
               <p>Finite group, finite set, left action. The nonempty transitive case
                 applies inside one strip only. The original set may be empty.</p>
               <ol data-proof="grp.actions.orbit-counting.proof-reduce-to-one-orbit">
-                <li><a href="../atoms/actions/grp.actions.orbit-counting.proof-reduce-to-one-orbit.yaml">Draft proof B</a> of
-                  <a href="../atoms/actions/grp.actions.orbit-counting.yaml">orbit counting</a>.</li>
-                <li>Use the <a href="../atoms/actions/grp.actions.decomposition-into-transitive-actions.yaml">decomposition into orbits</a>
+                <li><a target="_blank" rel="noopener" href="../atoms/actions/grp.actions.orbit-counting.proof-reduce-to-one-orbit.yaml">Draft proof B</a> of
+                  <a target="_blank" rel="noopener" href="../atoms/actions/grp.actions.orbit-counting.yaml">orbit counting</a>.</li>
+                <li>Use the <a target="_blank" rel="noopener" href="../atoms/actions/grp.actions.decomposition-into-transitive-actions.yaml">decomposition into orbits</a>
                   in <code>splitRow</code>, then change summation order in <code>splitRows</code>.</li>
                 <li>For <code>oneOrbitTotal</code>, assume <code>Nonempty X</code> and
                   <code>IsPretransitive G X</code>. Count rows and columns on this piece using
-                  <a href="../atoms/actions/grp.actions.orbit-stabiliser-finite-count.yaml">orbit–stabiliser</a>.</li>
+                  <a target="_blank" rel="noopener" href="../atoms/actions/grp.actions.orbit-stabiliser-finite-count.yaml">orbit–stabiliser</a>.</li>
                 <li>Discharge both conditions on each actual orbit, add and divide in
-                  <a href="../../lean/Arche/Lessons/Actions/OrbitCounting.lean"><code>Arche.OrbitCounting.splitFirst</code></a>.</li>
+                  <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Actions/OrbitCounting.lean"><code>Arche.OrbitCounting.splitFirst</code></a>.</li>
               </ol>
               <p>Structure <output data-check="catalogue">unknown here</output>.
                 Lean build <output data-check="build">unknown here</output>.
-                <a href="../../tests/orbit_counting.lean">Types, named steps and axioms</a>
+                <a target="_blank" rel="noopener" href="../../tests/orbit_counting.lean">Types, named steps and axioms</a>
                 <output data-check="lean">await a local replay</output>.</p>
-              <p>Computation · <a href="../evidence/computational-runs.json">Historical run</a> only.
+              <p>Computation · <a target="_blank" rel="noopener" href="../evidence/computational-runs.json">Historical run</a> only.
                 No new finite computation. Independent reading pending. Owner acceptance pending.</p>
               <p>For a dated copy, run <code>python3 tools/validate_atoms.py --study orbit-counting</code>
-                from the repository root. See the <a href="../evidence/orbit-counting.md">replay guide and limits</a>.</p>
+                from the repository root. See the <a target="_blank" rel="noopener" href="../evidence/orbit-counting.md">replay guide and limits</a>.</p>
             </div>
           </details>
           <a href="#attempt">Return to your attempt ↑</a>

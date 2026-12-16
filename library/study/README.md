@@ -2,6 +2,12 @@
 
 Open [Who else gets there?](orbit-stabiliser.html) directly in a modern browser from a fresh checkout. The HTML, CSS, script, native MathML and source files work offline. No running server, build, account, textbook or prior reading history is required.
 
+[How many swaps did we print?](swap-classes.html) starts with six slips.
+Choose [two counts](swap-classes.html#count), [pin one name](swap-classes.html#pin)
+or check [Aluffi IV, Example 1.10](swap-classes.html#equation).
+All four tasks work offline without scripts. Keep the tab open to retain
+your notes. The [proof guide](../evidence/swap-classes.md) includes answers.
+
 [How far can you turn the dial?](tube.html) asks for one allowance
 along a rail. Try [a second cover test](tube.html#miss),
 [Exercise 2.17](tube.html#shadow) or [a choice question](tube.html#tuple).

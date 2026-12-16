@@ -1,0 +1,31 @@
+id: x.grp.slips.sort
+kind: problem
+cluster: swap-classes
+status: draft
+body: Print t with every label in the key. Group labels giving identical instructions, identify
+  each swap and find a rule for the untouched seat.
+source:
+  path: library/sources/A.p210-213.printer.json
+  part: sort
+references:
+- arche.slips.sort
+requires:
+- atom: grp.slips.key
+  capability: read
+  reason: Use e, t, u, v, r and r⁻¹ in the printer’s convention.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Treat renamings as bijections and apply the rightmost first.
+task:
+  tools: Use the printer key and trace names.
+  hints:
+  - prompt: Start with an old seat and recover its name.
+    requires:
+    - atom: grp.permutations.symmetric-group
+      capability: read
+      reason: Treat renamings as bijections and apply the rightmost first.
+  - prompt: Follow g(1) and g(2) through the instruction.
+    requires:
+    - atom: grp.permutations.cycle
+      capability: compute
+      reason: Follow a swap or a three-cycle, including the inverse trip.

@@ -57,6 +57,21 @@ test('skip the glossary, then inspect the limit of transfer', async t => {
 })
 
 for (const scripts of [true,false]) {
+  test('start at the product and visit the line with both attempts blank, scripts ' + scripts, async t => {
+    const page = await open(t,'#product',scripts)
+    const product = page.getByRole('region',{name:/extra factor/i})
+    const verdict = page.getByRole('textbox',{name:/verdict/})
+    const prediction = page.getByRole('textbox',{name:/prediction/})
+    assert.equal(await verdict.inputValue(), '')
+    assert.equal(await prediction.inputValue(), '')
+    assert.doesNotMatch(await read(product), /your first verdict|you have found a common factor/i)
+    await follow(product,/6X \+ 9.*ℤ\[X\].*ℚ\[X\]/)
+    assert.match(page.url(), /#line$/)
+    assert.equal(await verdict.inputValue(), '')
+    assert.equal(await prediction.inputValue(), '')
+    await fits(page)
+  })
+
   test('work out the content from a cold product entry, scripts ' + scripts, async t => {
     const page = await open(t,'#product',scripts)
     const product = page.getByRole('region',{name:/extra factor/i})
@@ -72,7 +87,7 @@ for (const scripts of [true,false]) {
     await reveal(product,/^Why can/)
     assert.match(await read(product), /prime.*modulo.*product.*domain.*zero.*primitive/is)
     await fits(page)
-    await follow(product,/return to the line/i)
+    await follow(product,/6X \+ 9.*ℤ\[X\].*ℚ\[X\]/)
     assert.match(page.url(), /#line$/)
     assert.equal(await note.inputValue(), 'Do the middle terms cause trouble?')
     if (scripts) assert.equal(await find(page, '1/3'),false)

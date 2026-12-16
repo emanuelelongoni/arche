@@ -19,6 +19,13 @@
 region. You’ve found an alarm for x that stays silent at y, and another
 for y that stays silent at x. Are you ready to promise that the two
 will never ring together?</p>
+<nav class="note" aria-label="Ways in">
+<a href="#alarms">Compare point tests</a> ·
+<a href="#shrink">Start with a closed set</a> ·
+<a href="#compact">Start with a compact set</a> ·
+<a href="#zones">Try two teams</a> ·
+<a href="#sensor">Start at the sensor</a>
+</nav>
 <fieldset>
 <legend>Choose a start</legend>
 <label><input name="start" type="radio" value="learn" checked> What counts as open?</label>
@@ -288,8 +295,45 @@ It also stays in the closed set X ∖ W since V misses W. Every point
 of C outside O is in W. Hence cl(V) ⊆ O.</p>
 <p>As a closed subset of C, cl(V) is compact. This works at every
 point inside every open, so the <a href="#shrink">shrinking rule</a>
-gives regularity. At the rectangle, keep the compactness too. It’s
-what lets you use cl(V) for a single compact-open test.</p>
+gives regularity. For the rectangle, keep the
+compactness too. In the compact-open topology a basic ingredient is a
+test asking a continuous function to send a compact set into a given
+open. Take that compact set to be cl(V).</p>
 <a href="#sensor-note">Resume the sensor attempt</a>
 </div></details>
 </section>
+<nav class="note" aria-label="Return to my work">
+<a href="#pair-note">Review my alarms</a> ·
+<a href="#shrink-note">Review my closed region</a> ·
+<a href="#compact-note">Resume the compact set</a> ·
+<a href="#zone-note">Review my teams</a> ·
+<a href="#sensor-note">Review my sensor</a>
+</nav>
+
+<details class="evidence"><summary>Sources and evidence · Includes answers</summary><div>
+<p>The open cover argument is Bradley, Bryson and Terilla, <em>Topology</em>,
+Theorem 2.18. We use distinct points in all three tests. The proof
+of Corollary 2.18.1 and the details behind Theorem 2.19 are supplied here.
+<a href="../sources/B.p047-050.separation.json">Printed argument</a> ·
+<a href="../evidence/separation.md">Proof guide</a></p>
+<ul>
+<li><a href="../atoms/top-separation/top.sep.cofinite.witness.yaml">Alarm witnesses</a>
+and <a href="../atoms/top-separation/top.sep.orient.witness.yaml">the two readings</a>
+· cofiniteFailure, twoReadings, finiteRescue</li>
+<li><a href="../atoms/top-separation/top.sep.point.proof.yaml">Shrinking proof</a>
+· pointCriterion, regionCriterion</li>
+<li><a href="../atoms/top-separation/top.sep.compact.proof.yaml">Two opens</a>
+· pointCompact, cutDown, combine, closedCompact</li>
+<li><a href="../atoms/top-separation/top.sep.teams.proof.yaml">Two teams</a>
+· twoTeams, zones</li>
+<li><a href="../atoms/top-separation/top.sep.sensor.proof.yaml">Sensor proof</a>
+· sensor, sensorProtection ·
+<a href="../atoms/top-family/top.family.shrink.yaml">the earlier statement</a></li>
+</ul>
+<p>Drafts. For the declarations in Arche.Separation see
+<a href="../../lean/Arche/Lessons/Separation.lean">Lean source</a> and
+<a href="../../tests/separation.lean">Import checks</a>. Independent
+review and owner acceptance remain open.</p>
+</div></details>
+</main>
+</html>

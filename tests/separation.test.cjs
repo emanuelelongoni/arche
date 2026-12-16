@@ -102,3 +102,33 @@ for (const scripts of [true, false]) {
     await fits(page)
   })
 }
+
+test('follow the exact separation argument from a fresh study page', async t => {
+  const page = await open(t)
+  await follow(page, /start with a compact/i)
+  assert.match(page.url(), /#compact$/)
+  const note = page.getByRole('textbox', {name: /compact/i})
+  await note.fill('Keep the labels.')
+  assert.equal(await find(page, 'pointCompact'), false)
+  await reveal(page, /^Sources and evidence/)
+  const { readFile } = await import('node:fs/promises')
+  for (const [label, expected] of [
+    ['Alarm witnesses', /top\.sep\.cofinite\.witness/],
+    ['Shrinking proof', /top\.sep\.point\.proof/],
+    ['Two opens', /top\.sep\.compact\.proof/],
+    ['Two teams', /top\.sep\.teams\.proof/],
+    ['Sensor proof', /proves: top\.family\.shrink/],
+    ['Printed argument', /B\.p047-050\.finite-cover/],
+    ['Lean source', /theorem pointCompact/],
+    ['Import checks', /import Arche/],
+    ['Proof guide', /M067\.q08/]
+  ]) {
+    const link = page.getByRole('link', {name: label, exact: true})
+    const href = await link.getAttribute('href')
+    assert.match(await readFile(new URL(href, page.url()), 'utf8'), expected)
+  }
+  await fits(page)
+  await follow(page, /resume the compact/i)
+  assert.equal(await note.inputValue(), 'Keep the labels.')
+  assert.equal(await find(page, 'same index'), false)
+})

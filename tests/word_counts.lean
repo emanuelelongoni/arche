@@ -9,11 +9,11 @@ variable (b : Bool) {H : Type*} [Group H]
 example (f : FreeGroup Bool →* H) :
     (f r = 1 ∧ f (extra b) = 1) ↔
       ∃! g : G b →* H, g.comp (PresentedGroup.mk (rels b)) = f :=
-  descend b f
+  (descent b f).2
 
 example : extra true ∈ Subgroup.normalClosure (rels true) ∧
     extra true ∉ Subgroup.normalClosure (rels false) :=
-  different
+  lostOrder.2
 
 example : counts r = ofAdd (2, 2) ∧ counts (extra b) = ofAdd (4, 4) :=
   rows b
@@ -30,13 +30,13 @@ noncomputable example : Group.Abelianization (G b) ≃* Multiplicative (ZMod 2 �
 
 example (f : FreeGroup Bool →* H) :
     f r = 1 ∧ f (extra b) = 1 ↔ Subgroup.normalClosure (rels b) ≤ f.ker :=
-  normal b f
+  (descent b f).1
 
 example {A : Type*} [CommGroup A] (f : FreeGroup Bool →* A) :
     (evaluate (f x) (f y)).comp counts = f ∧ f c = 1 ∧
     ((∃! g : G b →* A, g.comp (PresentedGroup.mk (rels b)) = f) ↔
       (f x * f y) ^ 2 = 1) :=
-  ⟨viaCounts f, invisible f, allowed b f⟩
+  ⟨viaCounts f, additiveTest b f⟩
 
 example (i j : ℤ) :
     (∃ w ∈ Subgroup.normalClosure (rels b), counts w = ofAdd (i,j)) ↔
@@ -84,18 +84,37 @@ example :
     matrix 1 0 = (counts (extra b)).toAdd.1 ∧ matrix 1 1 = (counts (extra b)).toAdd.2 :=
   sameMatrix b
 
+example :
+    (1+2)+(1+2 : ZMod 6) = 0 ∧ (1+2 : ZMod 6) ≠ 0 := half
+
+example :
+    counts c = counts 1 ∧ probe c 0 = 2 ∧ probe 1 0 = 0 := messages
+
+example :
+    Function.Surjective (q b) ∧
+    q b (PresentedGroup.of false) = ofAdd (1, -1) ∧
+    q b (PresentedGroup.of true) = ofAdd (0, 1) ∧
+    ∀ w, q b (PresentedGroup.mk (rels b) w) = encode (counts w) :=
+  counter b
+
+example :
+    ∃ e : Group.Abelianization (G b) ≃* Output, ∀ w, e (Group.Abelianization.of w) = q b w :=
+  quotient b
+
 #print axioms Arche.WordCounts.tryPair
-#print axioms Arche.WordCounts.descend
-#print axioms Arche.WordCounts.different
+#print axioms Arche.WordCounts.descent
+#print axioms Arche.WordCounts.lostOrder
 #print axioms Arche.WordCounts.viaCounts
 #print axioms Arche.WordCounts.invisible
-#print axioms Arche.WordCounts.allowed
+#print axioms Arche.WordCounts.additiveTest
 #print axioms Arche.WordCounts.sameMatrix
 #print axioms Arche.WordCounts.reduction
 #print axioms Arche.WordCounts.basis
 #print axioms Arche.WordCounts.image
-#print axioms Arche.WordCounts.coordinates
+#print axioms Arche.WordCounts.counter
 #print axioms Arche.WordCounts.universal
-#print axioms Arche.WordCounts.identify
+#print axioms Arche.WordCounts.quotient
 #print axioms Arche.WordCounts.answer
 #print axioms Arche.WordCounts.clock
+#print axioms Arche.WordCounts.half
+#print axioms Arche.WordCounts.messages

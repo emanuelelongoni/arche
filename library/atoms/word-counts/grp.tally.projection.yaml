@@ -1,0 +1,21 @@
+id: grp.tally.projection
+kind: statement
+cluster: word-counts
+status: draft
+body: For each L there is a surjection q:G_L→C₂×ℤ with q ∘ π=E ∘ e. It sends x to (1,−1) and y to
+  (0,1), using the generator names also for their classes.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: projection
+references:
+- arche.tally.counter
+requires:
+- atom: grp.tally.lists
+  capability: read
+  reason: Fix the list, the word order, the normal subgroup and its projection.
+- atom: grp.tally.counts
+  capability: read
+  reason: Use the signed tallies on x and y and the order of the two coordinates.
+- atom: grp.tally.encode
+  capability: read
+  reason: Specify the output group and the map on integer pairs.

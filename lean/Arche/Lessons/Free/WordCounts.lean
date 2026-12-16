@@ -360,4 +360,45 @@ theorem clock :
   · rw [map_mul, map_zpow, map_zpow]
     simp only [x, y, setting, FreeGroup.lift_apply_of]
     decide
+
+/- Public endpoints combining the steps that belong to one claim in the reading. -/
+
+theorem descent (f : F →* H) :
+    (f r = 1 ∧ f (extra b) = 1 ↔ Subgroup.normalClosure (rels b) ≤ f.ker) ∧
+    ((f r = 1 ∧ f (extra b) = 1) ↔
+      ∃! g : G b →* H, g.comp (PresentedGroup.mk (rels b)) = f) :=
+  ⟨normal b f, descend b f⟩
+
+theorem additiveTest (f : F →* A) :
+    f c = 1 ∧
+    ((∃! g : G b →* A, g.comp (PresentedGroup.mk (rels b)) = f) ↔
+      (f x * f y) ^ 2 = 1) :=
+  ⟨invisible f, allowed b f⟩
+
+theorem lostOrder :
+    counts (extra true) = counts (extra false) ∧
+    extra true ∈ Subgroup.normalClosure (rels true) ∧
+    extra true ∉ Subgroup.normalClosure (rels false) :=
+  ⟨(rows true).2.trans (rows false).2.symm, different⟩
+
+theorem counter :
+    Function.Surjective (q b) ∧
+    q b (PresentedGroup.of false) = ofAdd (1, -1) ∧
+    q b (PresentedGroup.of true) = ofAdd (0, 1) ∧
+    ∀ w, q b (PresentedGroup.mk (rels b) w) = encode (counts w) :=
+  ⟨(coordinates b).1, (coordinates b).2.1, (coordinates b).2.2, projection b⟩
+
+theorem quotient :
+    ∃ e : Group.Abelianization (G b) ≃* Output, ∀ w, e (Group.Abelianization.of w) = q b w :=
+  ⟨identify b, compareQuotient b⟩
+
+theorem half : (1+2)+(1+2 : ZMod 6) = 0 ∧ (1+2 : ZMod 6) ≠ 0 := by decide
+
+theorem messages :
+    counts c = counts 1 ∧ probe c 0 = 2 ∧ probe 1 0 = 0 := by
+  obtain ⟨_, _, _, _, _, _, _, _, hr, _, hq⟩ := swaps
+  rw [(cancel probe hr).2.1] at hq
+  rw [map_one, map_one]
+  exact ⟨invisible counts, hq, rfl⟩
+
 end Arche.WordCounts

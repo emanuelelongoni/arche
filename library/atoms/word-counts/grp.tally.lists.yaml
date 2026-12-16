@@ -1,0 +1,24 @@
+id: grp.tally.lists
+kind: object
+cluster: word-counts
+status: draft
+body: Take the free group F on x,y. Put r=x²y² and c=xyx⁻¹y⁻¹. Use P=(r,r²) and Q=(r,r²c), with products
+  acting rightmost first. For L=P or Q let N_L be the normal closure of the listed words in F, and
+  π:F→G_L=F/N_L the projection.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: lists
+references:
+- A.p120-123.words
+- arche.tally.question
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Distinguish the two listed words from the subgroup by which we quotient.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Use the xyx⁻¹y⁻¹ convention when changing the second word.
+relations:
+- relation: example-of
+  target: grp.free.presentation
+  reason: Both lists define presentations on the same pair of generators.

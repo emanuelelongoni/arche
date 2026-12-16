@@ -86,3 +86,22 @@ test('a clock detects the lost constraint when a row is halved', async t => {
   assert.ok(await focused(page.getByRole('textbox', { name: /my prediction/i })))
   assert.ok(await fits(page))
 })
+
+test('cold clock entry recovers the board, then opens the exact evidence offline', async t => {
+  const page = await open(t, '#clock', false)
+  const field = page.getByRole('textbox', { name: /clock settings/i })
+  await field.fill('Try one full revolution')
+  await link(page, /recover.*two lists/i)
+  await link(page, /resume the clock/i)
+  assert.ok(await focused(field))
+  assert.equal(await field.inputValue(), 'Try one full revolution')
+  await reveal(page, /^Inspect the evidence/)
+  const { access } = require('node:fs/promises')
+  const sources = page.getByRole('link', { name: /source|proof guide|factorisation|word list/i })
+  assert.ok(await sources.count() >= 4)
+  for (const item of await sources.all()) {
+    const target = new URL(await item.getAttribute('href'), page.url())
+    assert.equal(target.protocol, 'file:')
+    await access(target)
+  }
+})

@@ -1,0 +1,49 @@
+id: x.grp.tally.board.solution
+kind: solution
+cluster: word-counts
+status: draft
+body: The two swaps satisfy P and violate Q. In particular r²c belongs only to N_Q. Additive evaluation
+  loses c, giving the same rows (2,2),(4,4). Change labels s,t to s,t−2s and axes X,Y to X+Y,Y. The
+  counter keeps the first coordinate modulo two and the second in ℤ. Every map to an abelian group
+  factors uniquely through it, so it computes both abelianisations.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: board.solution
+references:
+- arche.tally.counter
+solves: x.grp.tally.board
+requires:
+- atom: grp.tally.same.witness
+  capability: apply
+  reason: Separate the normal closures by the three-point test.
+- atom: grp.tally.rows
+  capability: apply
+  reason: Compare the two matrices.
+- atom: grp.tally.basis
+  capability: apply
+  reason: Name both reversible changes.
+- atom: grp.tally.projection
+  capability: apply
+  reason: Compute the counter on each class.
+- atom: grp.tally.universal
+  capability: apply
+  reason: Check all target maps and uniqueness.
+- atom: grp.tally.identify
+  capability: apply
+  reason: Identify the actual quotient and its projection.
+steps:
+- id: probe
+  output: The lists disagree.
+- id: matrix
+  output: Their ordered rows coincide.
+  after:
+  - probe
+- id: counter
+  output: The common computation gives the canonical abelianisation.
+  after:
+  - matrix
+lean:
+  declaration: Arche.WordCounts.answer
+  path: lean/Arche/Lessons/Free/WordCounts.lean
+  scope: The membership difference, equality of the changed row and isomorphism over the group. See
+    swaps, sameMatrix, reduction and universal for the stated intermediate tests.

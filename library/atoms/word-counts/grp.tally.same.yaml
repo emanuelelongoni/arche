@@ -1,0 +1,21 @@
+id: grp.tally.same
+kind: refuted-claim
+cluster: word-counts
+status: draft
+body: On two named generators, two lists of two relators with identical ordered exponent-sum rows
+  must have the same normal closure in the free group.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: same
+references:
+- arche.tally.question
+requires:
+- atom: grp.tally.counts
+  capability: read
+  reason: Use the signed tallies on x and y and the order of the two coordinates.
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: Read relators as rows and reversible integral operations as changes on the two sides.
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: Interpret the conclusion inside the fixed free group.

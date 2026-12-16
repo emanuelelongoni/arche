@@ -1,0 +1,18 @@
+id: grp.tally.counts
+kind: definition
+cluster: word-counts
+status: draft
+body: On the free group F on x,y take the homomorphism e to the additive group ℤ² sending x to (1,0)
+  and y to (0,1). Its coordinates count the respective letters with inverses counted negatively.
+source:
+  path: library/sources/A.p096-099.tallies.json
+  part: counts
+references:
+- arche.tally.tallies
+requires:
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Assign arbitrary values to x and y and identify maps on F by these values.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Transport products, inverses and powers along a group map.

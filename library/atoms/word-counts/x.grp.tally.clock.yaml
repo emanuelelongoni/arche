@@ -1,0 +1,22 @@
+id: x.grp.tally.clock
+kind: problem
+cluster: word-counts
+status: draft
+body: On a six-position clock x adds one. Can y add two or three under each list? For the two-hour
+  setting test the effect of replacing 2X+2Y=0 by X+Y=0. For x⁻¹y³ give the universal counter and
+  the two-hour clock change. Which message suffices on clocks and which on unrestricted boards?
+source:
+  path: library/sources/A.p120-123.words.json
+  part: clock
+references:
+- arche.tally.clock
+requires:
+- atom: grp.tally.lists
+  capability: read
+  reason: Fix the list, the word order, the normal subgroup and its projection.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: compute
+  reason: Compare integer sums modulo the stated number of positions.
+- atom: grp.tally.projection
+  capability: read
+  reason: Recognise the requested counter readout.

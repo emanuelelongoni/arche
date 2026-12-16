@@ -1,0 +1,33 @@
+id: grp.tally.cancel.proof
+kind: proof
+cluster: word-counts
+status: draft
+body: Use f(r²)=1. To solve f(x)f(y)f(x)⁻¹f(y)⁻¹=1 multiply first by f(y) and then by f(x) on the
+  right. Reverse these operations to recover the starting equation.
+source:
+  path: library/sources/A.p120-123.words.json
+  part: cancel.proof
+references:
+- arche.tally.board
+proves: grp.tally.cancel
+requires:
+- atom: grp.tally.lists
+  capability: read
+  reason: Fix the list, the word order, the normal subgroup and its projection.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Transport products, inverses and powers along a group map.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Use associativity, the identity and two-sided inverses in the indicated order.
+steps:
+- id: square
+  output: The common factor vanishes.
+- id: undo
+  output: The remaining equation is precisely commutation.
+  after:
+  - square
+lean:
+  declaration: Arche.WordCounts.cancel
+  path: lean/Arche/Lessons/Free/WordCounts.lean
+  scope: Arbitrary groups and both second words under f(r)=1. cancelCommutator proves both directions.

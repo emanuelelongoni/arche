@@ -19,8 +19,8 @@
   <p class="lead">Two buttons move the pieces on a board. Each move can be undone.
     I can send you the exact sequence of moves, or just say how often I used
     each button, subtracting one for each undo. Which message do you need?</p>
-  <p>Call the moves x and y. Write the undo of x as x⁻¹. Products act
-    rightmost first. Try two short programmes,</p>
+  <p id="lists" tabindex="-1">Call the moves x and y. Write the undo of x as x⁻¹. Products act
+    rightmost first. Try two short programmes.</p>
   <p class="formula">r = x²y² &nbsp; and &nbsp; c = xyx⁻¹y⁻¹.</p>
   <p>The board must obey one of two lists. Each word on its list must
     act as the identity, written 1, for <em>every</em> starting position.</p>
@@ -30,6 +30,8 @@
     <tbody><tr><th>P</th><td>r</td><td>r²</td></tr>
       <tr><th>Q</th><td>r</td><td>r²c</td></tr></tbody>
   </table>
+  <nav class="note"><a href="#counts">Work from the counts</a> ·
+    <a href="#hours">Resume the clock exercise</a></nav>
   <p><b>Your task.</b> Do these lists allow the same pairs of moves?
     Decide whether they generate the same normal closure in the free group.
     Then build each presented group’s abelianisation by its universal property.
@@ -38,7 +40,7 @@
   <label for="prediction">My prediction and a board that might test it</label>
   <textarea id="prediction" rows="4" autocomplete="off"></textarea>
   <p class="note">Start with swaps. For the proof assume group laws, kernels,
-    quotient maps and arithmetic modulo two. Keep your work here until reload
+    descent through surjective homomorphisms and arithmetic modulo two. Keep your work here until reload
     or on paper. Compare your reasoning yourself. Nothing is sent or graded.</p>
   <fieldset>
     <legend>Entering the proof</legend>
@@ -101,7 +103,7 @@
       x ↦ a and y ↦ d in any abelian group A, written additively. A word
       now gives a change in a running total. Can one counter record exactly
       what <em>all</em> these boards can detect?</p>
-    <p>Here is the test. For G = G<sub>L</sub>, find an abelian B and a map
+    <p>Here is the test. For G = G<sub>L</sub>, find an abelian B and a homomorphism
       q : G → B such that every homomorphism f : G → A has a unique
       factorisation f = k ∘ q by a homomorphism k : B → A. That’s the
       <em>universal property of the abelianisation</em>. Use integer
@@ -136,7 +138,7 @@
           adding two totals. T ∘ e agrees with our free map to A on x and y.
           Freeness makes the two agree on <em>every</em> word.</p>
         <p><b>Look for the lost instruction.</b> In A the commutator adds
-          a + d − a − d = 0. So r adds 2(a + d) and either second word
+          a + d − a − d = 0, by moving −a next to a. So r adds 2(a + d) and either second word
           adds twice that. Precisely when 2(a + d) = 0 the pair descends.
           The first row is (2, 2), the second (4, 4) for both lists.</p>
         <table>
@@ -174,7 +176,7 @@
           their classes.</p>
         <p><b>Test against any board.</b> Take f : G → A. For a = f(x)
           and d = f(y), we proved T ∘ e = f ∘ π. So T kills every pair
-          in ker E, since each comes from r<sup>k</sup>. By the quotient
+          in ker E, since each comes from a power of r. By the quotient
           property for the surjection E, there is a homomorphism k with
           k ∘ E = T. On every word,</p>
         <p class="formula">k(q(π(w))) = T(e(w)) = f(π(w)).</p>
@@ -194,6 +196,7 @@
   <section id="clock" aria-labelledby="hour">
     <div class="meta">Try it on a clock</div>
     <h2 id="hour">Can you halve a row?</h2>
+    <a href="#lists">Recover the two lists</a>
     <p>A clock has six positions, numbered 0 to 5. Each button adds a
       fixed number of hours modulo six. Use the lists P and Q at the top.
       Set x to advance one hour. Can y advance two? Three? For the two-hour
@@ -236,13 +239,16 @@
   <details>
     <summary>Inspect the evidence</summary>
     <div>
-      <p class="note">Archē M086. For the two lists see descend, cancel, swaps
+      <p class="note">Archē M086. For the two lists see descent, cancel, swaps
         and different. For the additive reading see viaCounts, invisible,
-        allowed and rows. For the integer bases see reduction and basis.
-        The quotient calculation uses kernel, image, coordinates, universal
-        and identify. The last exercise uses the clock declaration.</p>
-      <a href="../../lean/Arche/Lessons/Free/WordCounts.lean">Lean source</a> ·
-      <a href="../evidence/word-counts.md">Proof guide and source locations</a>
+        additiveTest and rows. For the integer bases see reduction and basis.
+        The quotient calculation uses kernel, image, counter, universal
+        and quotient. The clock exercise uses clock, half and messages.</p>
+      <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Free/WordCounts.lean">Lean source</a> ·
+      <a target="_blank" rel="noopener" href="../atoms/word-counts/grp.tally.universal.proof.yaml">Factorisation steps</a> ·
+      <a target="_blank" rel="noopener" href="../sources/A.p120-123.words.json">Word list origins</a> ·
+      <a target="_blank" rel="noopener" href="../sources/A.p096-099.tallies.json">Coordinate source</a> ·
+      <a target="_blank" rel="noopener" href="../evidence/word-counts.md">Proof guide and source locations</a>
     </div>
   </details>
 </main>

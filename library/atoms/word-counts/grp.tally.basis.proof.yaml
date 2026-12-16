@@ -1,0 +1,36 @@
+id: grp.tally.basis.proof
+kind: proof
+cluster: word-counts
+status: draft
+body: Replace row two by itself minus twice row one. Add twice row one to undo it. In the generator
+  domain mU+nV=(m,m+n), forcing m=i and n=j−i and giving back (i,j). Thus subtract column one from
+  column two, with inverse addition. The remaining nonzero row becomes (2,0).
+source:
+  path: library/sources/A.p120-123.words.json
+  part: basis.proof
+references:
+- arche.tally.counter
+proves: grp.tally.basis
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: Read relators as rows and reversible integral operations as changes on the two sides.
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: Show existence and uniqueness over the integers by solving for m,n.
+steps:
+- id: labels
+  output: The new label t−2s maps to zero.
+- id: coordinates
+  output: Solving m=i, m+n=j gives unique integral coordinates.
+  after:
+  - labels
+- id: columns
+  output: Column subtraction leaves 2U and both moves admit integer inverses.
+  after:
+  - coordinates
+lean:
+  declaration: Arche.WordCounts.reduction
+  path: lean/Arche/Lessons/Free/WordCounts.lean
+  scope: The two intermediate matrices and both two-sided integral inverses. basis checks reconstruction
+    and uniqueness at every integer pair.

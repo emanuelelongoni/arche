@@ -105,7 +105,8 @@ test('inspect printed sources and the exact proof route without leaking a soluti
   for (const [label, expected] of [
     [/example 4\.11/i, /L\.p175-178\.turn/],
     [/selected answer/i, /L\.x4\.9\.answer/],
-    [/two spectra/i, /Arche\.QuarterTurn\.spectra/],
+    [/two spectra/i, /Arche\.QuarterTurn\.fieldSpectra/],
+    [/complex arrows/i, /Arche\.QuarterTurn\.allComplex/],
     [/real plane/i, /Arche\.QuarterTurn\.planeAgain/],
     [/failed inference/i, /Arche\.QuarterTurn\.falseReport/],
     [/minimal polynomials/i, /Arche\.QuarterTurn\.shortest/],

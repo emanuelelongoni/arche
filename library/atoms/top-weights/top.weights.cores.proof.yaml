@@ -2,9 +2,10 @@ id: top.weights.cores.proof
 kind: proof
 cluster: top-weights
 status: draft
-body: For every core use the separator inside its refining open. Take the family of scores by choice.
-  Each support lies in the corresponding Vⱼ so inherits the local finite list. Some score is one at
-  every point by the closed cover. Normalise. The original inclusions follow from the labels.
+body: For each core use the separator inside its refining open. By choice take one score fⱼ
+  for each j. The supports inherit local finiteness since each lies in the corresponding Vⱼ.
+  For each x the closed cover gives an index j with x in Kⱼ, so fⱼ(x) = 1. This index may
+  depend on x. Normalise by the positive total. The original inclusions follow from the labels.
 source:
   path: library/study/weights.html
   first: 266
@@ -46,7 +47,8 @@ requires:
   reason: Shrink round the given closed core inside the refining open.
 - atom: top.dyadic.separator.proof
   capability: apply
-  reason: Take the continuous [0,1] separator equal to zero on the exterior and one on the core.
+  reason: Take the continuous [0,1] separator equal to zero on the complement of the smaller open
+    and one on the core.
 - atom: top.weights.buffer.proof
   capability: apply
   reason: At each j produce a continuous score supported inside Vⱼ and equal to one on Kⱼ.
@@ -65,7 +67,7 @@ steps:
   after:
   - protect
 - id: light
-  output: Coverage makes a score one at every point.
+  output: For each x find j with x in Kⱼ and hence fⱼ(x) = 1.
   after:
   - assemble
 - id: divide

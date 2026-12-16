@@ -3,10 +3,12 @@ kind: solution
 cluster: top-weights
 status: draft
 body: Cover by the two rays. Bound supports by x ≤ 1 and x ≥ −1. The first is exactly x ≤ 1, so shortening
-  to x < 1 fails. The nonnegative maxima are continuous and at least one is positive everywhere. Divide
-  them by the total. The shares p,q sum to one and keep their supports. The continuous blend 8p +
-  20q uses zero weight off each territory. It gives 8 at x ≤ −1 and 20 at x ≥ 1 by the vanishing shares.
-  At zero equal shares give 14, whereas exact agreement would require 8 = 20.
+  to x < 1 fails. Both scores are continuous and nonnegative. At each x at least one is positive.
+  The left score a is positive for x ≤ 0 and the right score b for x > 0. Divide by the positive
+  total to get p = a / (a + b) and q = b / (a + b). These continuous shares sum to one and keep
+  their supports. In the continuous blend 8p + 20q each instrument has zero weight outside its
+  territory. For x ≤ −1, b vanishes, giving 8. For x ≥ 1, a vanishes, giving 20. At zero both
+  scores are one, so equal shares give 14, whereas exact agreement would require 8 = 20.
 source:
   path: library/study/weights.html
   first: 198
@@ -40,6 +42,9 @@ requires:
 - atom: top.weights.total
   capability: read
   reason: Read the pointwise sum using only nonzero terms.
+- atom: top.weights.share
+  capability: apply
+  reason: Divide a and b by the same total a + b to form the two weights in the blend.
 - atom: top.weights.partition
   capability: read
   reason: Read subordination by inclusion of each closed support and the sum-one requirement.

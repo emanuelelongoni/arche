@@ -2,10 +2,13 @@ id: x.top.weights.sum.solution
 kind: solution
 cluster: top-weights
 status: draft
-body: List every support meeting one neighbourhood. The same finite sum agrees there with the total
-  and is continuous. Its positive term gives a positive lower bound at the chosen point under nonnegativity.
-  Divide each reading by the total, preserve its nonzero set and sum the quotients over the list to
-  get one.
+body: At each x take a neighbourhood V meeting only finitely many supports. List their indices.
+  Every support containing x is on that list, giving point finiteness. At each y in V all terms
+  off the list vanish. The total agrees throughout V with one finite sum of continuous functions,
+  so it is continuous at x. Now assume nonnegativity and choose at each x an index i with fᵢ(x) > 0.
+  Then T(x) ≥ fᵢ(x) > 0. Divide each reading by T. The continuous nonnegative quotients have
+  unchanged nonzero sets and hence unchanged supports, preserving local finiteness and subordination.
+  Summing over the same list at x gives T(x) / T(x) = 1.
 source:
   path: library/study/weights.html
   first: 135

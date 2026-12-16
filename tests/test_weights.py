@@ -67,6 +67,14 @@ def test_build_weights_on_a_refinement_without_assuming_paracompactness():
     assert edge['top.sep.normal.proof'] == edge['top.dyadic.separator.proof'] == 'apply'
 
 
+def test_the_blend_uses_the_two_scores_divided_by_their_common_total():
+    statement = needs(atom("top.weights.blend"))
+    assert statement["top.weights.track"] == "read"
+    assert statement["top.weights.share"] == "read"
+    for key in ("top.weights.blend.proof", "x.top.weights.line.solution"):
+        assert needs(atom(key))["top.weights.share"] == "apply"
+
+
 def test_the_boundary_of_the_score_is_a_separate_failure():
     witness = atom("top.weights.edge.witness")
     assert witness["object"] == "top.weights.track"

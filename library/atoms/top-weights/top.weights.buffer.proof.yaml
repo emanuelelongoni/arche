@@ -34,7 +34,8 @@ requires:
   reason: Shrink round the given closed core inside the refining open.
 - atom: top.dyadic.separator.proof
   capability: apply
-  reason: Take the continuous [0,1] separator equal to zero on the exterior and one on the core.
+  reason: Take the continuous [0,1] separator equal to zero on the complement of the smaller open
+    and one on the core.
 proves: top.weights.buffer
 steps:
 - id: shrink
@@ -50,4 +51,4 @@ steps:
 lean:
   path: lean/Arche/Lessons/Weights.lean
   declaration: Arche.Weights.protectEdge
-  scope: Use recover on K and separate on the exterior and K, in this order.
+  scope: Use recover on K and separate on the complement of W and K, in this order.

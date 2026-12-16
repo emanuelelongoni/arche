@@ -1,0 +1,41 @@
+id: cat.cancel.ends
+kind: problem
+cluster: cat-cancel
+status: draft
+body: |-
+  Test D and S in both roles in the filing category. Find all initial and
+  terminal objects of Set. Can ∅ and a singleton exchange roles?
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: ends
+references:
+- arche.cancel.ends
+requires:
+- atom: cat.cancel.order
+  capability: read
+  reason: Use the order on the two statuses.
+- atom: cat.cancel.functions
+  capability: read
+  reason: Distinguish no members from exactly one.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Demand existence and uniqueness for every target.
+- atom: cat.products.empty
+  capability: read
+  reason: Use the terminal test for every source.
+task:
+  hints:
+  - prompt: Fill a row for each object and then ask what else fits. Reverse the arrows for the second
+      test.
+    requires:
+    - atom: cat.cancel.initial
+      capability: apply
+      reason: Demand existence and uniqueness for every target.
+    - atom: cat.products.empty
+      capability: apply
+      reason: Use the terminal test for every source.
+  - prompt: Try mapping into ∅ and mapping out of a singleton.
+    requires:
+    - atom: cat.cancel.functions
+      capability: apply
+      reason: Consider the possible values at a given input.

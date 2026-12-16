@@ -1,0 +1,40 @@
+id: cat.cancel.injective.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  **Cancel pointwise.** Suppose f is injective. For any g, h : X → A with f ∘ g
+  = f ∘ h, evaluate at x in X. Since f(g(x)) = f(h(x)), injectivity gives g(x) =
+  h(x). Thus g = h.
+
+  **Exhibit a collision.** If distinct a and b have f(a) = f(b), let g and h
+  send the unique ★ in a singleton to a and b respectively. They differ there,
+  but following either by f gives the same answer at every input. Hence a monic
+  f cannot have such a collision.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: injective.proof
+references:
+- S.p084-087.pointwise
+- S.p084-087.singleton
+- arche.cancel.sets.answer
+requires:
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Prove cancellation and construct a pair defeating it if the function test fails.
+- atom: cat.cancel.functions
+  capability: apply
+  reason: Use equality of outputs and the singleton.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Test function equality at all inputs and disprove it at one.
+proves: cat.cancel.injective
+steps:
+- id: point
+  output: Equal composites give equal outputs at every argument by injectivity.
+- id: collision
+  output: The two singleton jobs differ but agree after f if injectivity fails.
+lean:
+  declaration: Arche.Cancellation.monoSet
+  path: lean/Arche/Lessons/Category/Cancellation.lean
+  scope: Set in every universe. Pointwise cancellation and the two distinct singleton probes.

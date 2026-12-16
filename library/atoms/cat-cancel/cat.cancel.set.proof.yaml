@@ -1,0 +1,46 @@
+id: cat.cancel.set.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  **Build the return.** The mono test forces injectivity and the epi test gives
+  surjectivity. For each y there is therefore a preimage and no second one. Call
+  this input r(y).
+
+  **Check both starts.** By construction f(r(y)) = y. And r(f(x)) = x since x
+  already maps to f(x). Thus r is a two-sided inverse.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: set.proof
+references:
+- arche.cancel.sets.answer
+requires:
+- atom: cat.cancel.injective
+  capability: apply
+  reason: Identify any two preimages from the mono test.
+- atom: cat.cancel.surjective
+  capability: apply
+  reason: Obtain a preimage of every target value from the epi test.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Recognise the two identity equations as invertibility.
+proves: cat.cancel.set
+relations:
+- relation: contrasts-with
+  target: cat.cancel.balance.witness
+  reason: The filing order lacks the return available from unique preimages in Set.
+steps:
+- id: unique
+  output: Each output has a unique preimage.
+- id: out
+  output: The chosen preimage maps to the requested value.
+  after:
+  - unique
+- id: back
+  output: Injectivity recovers the original input.
+  after:
+  - out
+lean:
+  declaration: Arche.Cancellation.balancedSet
+  path: lean/Arche/Lessons/Category/Cancellation.lean
+  scope: A two-sided inverse for each mono and epi of Type u, with no nonemptiness hypothesis.

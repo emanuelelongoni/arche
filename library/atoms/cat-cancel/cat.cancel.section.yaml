@@ -1,0 +1,19 @@
+id: cat.cancel.section
+kind: definition
+cluster: cat-cancel
+status: draft
+body: |-
+  A section of p : A → B is an arrow s : B → A satisfying p ∘ s = id_B. Thus s
+  is a right inverse of p and p is a left inverse of s. An arrow with a section
+  is called a split epimorphism.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: section
+references:
+- S.p084-087.inverse
+- S.p088-091.section
+- S.p088-091.split
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Match the endpoints of the prescribed round trip.

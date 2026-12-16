@@ -1,0 +1,19 @@
+id: cat.cancel.functions
+kind: definition
+cluster: cat-cancel
+status: draft
+body: |-
+  In Set a function A → B is injective if equal outputs force equal inputs. It
+  is surjective if each y in B is the output for some x in A. The image is the
+  set of outputs reached. A singleton has exactly one member and the empty set
+  has none.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: functions
+references:
+- S.p084-087.pointwise
+- S.p084-087.reach
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Locate inputs and outputs of a function.

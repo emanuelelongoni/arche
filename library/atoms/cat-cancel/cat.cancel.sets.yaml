@@ -1,0 +1,40 @@
+id: cat.cancel.sets
+kind: problem
+cluster: cat-cancel
+status: draft
+body: |-
+  For f : A → B in Set match each cancellation test with injectivity or
+  surjectivity. Prove both directions of both matches. Does passing both tests
+  give an inverse? Include every empty case, saying which tests pass and whether
+  there is even an arrow back.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: sets
+references:
+- arche.cancel.sets
+requires:
+- atom: cat.cancel.mono
+  capability: read
+  reason: Compare functions going into A.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Compare functions leaving B.
+- atom: cat.cancel.functions
+  capability: read
+  reason: State the proposed function tests.
+- atom: cat.products.arrows
+  capability: read
+  reason: Identify both equations a return would have to satisfy.
+task:
+  hints:
+  - prompt: One clerk can hide a collision. Another can act freely on a value never reached. Where can
+      each job change?
+    requires:
+    - atom: cat.cancel.functions
+      capability: apply
+      reason: Distinguish equal outputs from an omitted value.
+  - prompt: Try a single input before f and two colours after f.
+    requires:
+    - atom: cat.products.arrows
+      capability: apply
+      reason: Any function with these endpoints is allowed in Set.

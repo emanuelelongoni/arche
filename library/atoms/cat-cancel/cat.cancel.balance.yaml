@@ -1,0 +1,16 @@
+id: cat.cancel.balance
+kind: refuted-claim
+cluster: cat-cancel
+status: draft
+body: |-
+  Every category is balanced.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: balance
+references:
+- S.p092-095.failure
+- arche.cancel.file.answer
+requires:
+- atom: cat.cancel.balanced
+  capability: read
+  reason: One arrow satisfying both tests without an inverse would defeat the claim.

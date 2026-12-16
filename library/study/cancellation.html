@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you unseal the file? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<header><strong>Archē</strong> Categories</header>
+<main>
+  <div class="meta">Cancellation <span>Draft</span></div>
+  <h1>Can you unseal the file?</h1>
+  <p class="lead">Two clerks have instructions for handling a file.
+    They agree if I add the same last step to both sets of instructions.
+    Can I cross that step out and still count on agreement?</p>
+  <p>Here the only thing we record is a file’s status. D is draft,
+    S is sealed. You may wait at either status or go upwards from D to S.
+    There’s just one move for each allowed start and finish.</p>
+  <svg viewBox="0 0 310 92" role="img"
+       aria-label="The only moves are to stay at D, follow f from D to S, or stay at S.">
+    <text x="66" y="58">D</text><text x="244" y="58">S</text>
+    <path d="M81 51H225l-9 -5m9 5l-9 5 M54 41C3 -2 3 98 54 61l-10 1m10 -1l-4 9
+      M256 41C307 -2 307 98 256 61l10 1m-10 -1l4 9"/>
+    <text x="153" y="38">f</text>
+    <text x="48" y="19">idᴅ</text><text x="265" y="19">idꜱ</text>
+  </svg>
+
+  <fieldset id="start">
+    <legend>Choose a start</legend>
+    <label><input name="entry" type="radio" value="learn" checked>Show me composition</label>
+    <label><input name="entry" type="radio" value="known">I know the arrow laws</label>
+  </fieldset>
+  <div class="guided">
+    <p>A category has objects and arrows between them. Here the objects
+      are statuses, the arrows moves. You can follow one arrow by another
+      when the first ends where the second begins. The single arrow for
+      doing g then f is written f ∘ g. Read from the right.</p>
+    <p>There must be an identity at each object. Inserting that arrow
+      before or after a matching move leaves it alone. And you can group
+      three successive moves either way. Here, compose by keeping the
+      start and finish. You can stay put or go up, so the resulting move
+      is allowed. Inserting a wait and regrouping both leave the endpoints
+      unchanged. There’s only one move with those endpoints.</p>
+  </div>
+  <p class="short">Use the ordered category D &lt; S. Write f ∘ g for
+    g followed by f and id for each identity.</p>
+  <p><b>Try the clerks’ test both ways.</b> Call sealing f. Take any
+    two arrows g and h with the same start and finish. For each test
+    use all possible pairs for which the equation makes sense.</p>
+  <p>Last step &nbsp; f ∘ g = f ∘ h. Must g = h?<br>
+     First step &nbsp; g ∘ f = h ∘ f. Must g = h?</p>
+  <p>Would passing both tests guarantee a way back? An inverse would
+    have to take S back to D and give the identity in both orders.</p>
+  <label for="filing">My filing argument</label>
+  <textarea id="filing" rows="3" autocomplete="off"></textarea>
+  <p class="note">Keep the tab open. Notes last until reload and are
+    never sent or graded. Use the worked answers for comparison.</p>
+  <details>
+    <summary>Filing hint 1 · cover the equation</summary>
+    <div><p>What has to be true just for g to fit before f?
+      What changes when it must fit after f?</p></div>
+  </details>
+  <details>
+    <summary>Filing hint 2 · count the candidates</summary>
+    <div><p>List every arrow ending at D. Separately list every arrow
+      starting at S. Include the waits.</p></div>
+  </details>
+  <details class="solution">
+    <summary>Check the filing rule</summary>
+    <div>
+      <p><b>Arrive.</b> When f comes last, both arrows must arrive at D.
+        The only possibility is to wait there. Both are id<sub>D</sub>.
+        So f passes the first test. An arrow passing it in its own
+        category is called a <em>monomorphism</em>, or monic.</p>
+      <p><b>Leave.</b> When f comes first, both arrows must leave S.
+        The only possibility is id<sub>S</sub>. So f also passes the
+        second test. Such an arrow is an <em>epimorphism</em>, or epic.</p>
+      <p><b>Look for a return.</b> There’s no arrow S → D at all.
+        So f has neither a left nor a right inverse. An arrow with a
+        two-sided inverse is called an <em>isomorphism</em>. A category
+        where every arrow passing both tests is an isomorphism is called
+        <em>balanced</em>. Our filing category is unbalanced.</p>
+      <p>Notice what happened. You could cross out f without even
+        reading the equation. The clerks had no room to disagree.</p>
+      <a href="#filing">Resume my filing argument</a>
+    </div>
+  </details>
+
+  <nav aria-label="Choose another starting point">
+    <a href="#sets">Start in Set</a> ·
+    <a href="#ends">Count arrows</a> ·
+    <a href="#split">Try the split epi</a>
+  </nav>
+
+  <section id="sets" aria-labelledby="set-title">
+    <h2 id="set-title">Give the clerks more freedom</h2>
+    <p>Now use <b>Set</b>. Any set is available and any function is
+      an arrow. Equality means agreement at every input. Write f ∘ g
+      for f after g. Fix f from A to B.</p>
+    <p>To test whether f is <b>monic</b>, let the clerks pick g and h
+      from any common X to A. If f ∘ g = f ∘ h, demand g = h.
+      For <b>epic</b>, let them pick g and h from B to any common Y.
+      If g ∘ f = h ∘ f, demand g = h.</p>
+    <p>A function is <em>injective</em> if equal outputs force equal
+      inputs, and <em>surjective</em> if every target value occurs.
+      Which belongs with each test? Prove both directions for each
+      match. Do the two tests together force an inverse here?</p>
+    <p>Include empty sets. For each possible empty case say which tests
+      pass and whether there’s even a function back.</p>
+    <label for="set-note">My Set argument</label>
+    <textarea id="set-note" rows="5" autocomplete="off"></textarea>
+    <details>
+      <summary>Set hint 1 · give each clerk a complaint</summary>
+      <div><p>One clerk says two different inputs have become
+        indistinguishable. Another says nobody will notice what she
+        does at a particular output. Which jobs can they change?</p></div>
+    </details>
+    <details>
+      <summary>Set hint 2 · hire a tiny test set</summary>
+      <div><p>Before f, try two jobs that each get just one input.
+        After f, ask both clerks to report a colour. How many colours
+        would let you see a disagreement?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Compare the Set arguments</summary>
+      <div>
+        <h3>Before f</h3>
+        <p><b>Cancel point by point.</b> If f is injective and
+          f ∘ g = f ∘ h, at any x in X we have f(g(x)) = f(h(x)).
+          Injectivity gives g(x) = h(x). This proves equality of the
+          functions, so f is monic.</p>
+        <p><b>Exhibit a collision.</b> If injectivity fails, pick
+          a ≠ b with f(a) = f(b). Use a singleton {★} for X and send
+          ★ to a in one job and b in the other. The jobs differ at ★.
+          Following either by f gives the same function, since ★ is the
+          only input. That breaks the mono test. So monic forces injective.</p>
+        <h3>After f</h3>
+        <p><b>Reach the dispute.</b> Suppose f is surjective. If g and
+          h differ, take y where they disagree. Find x with f(x) = y.
+          The composites disagree at x. So equal composites force equal
+          jobs, making f epic.</p>
+        <p><b>Colour the gap.</b> If f misses a value, let g always
+          report blue. Let h report blue on the image (the values f
+          reaches) and gold outside the image. These are allowed functions
+          into a two-colour set. They differ at a missed value. Every x
+          lands in blue territory, so g ∘ f = h ∘ f. That breaks the epi
+          test. So epic forces surjective.</p>
+        <h3>Put them together</h3>
+        <p><b>Build the return.</b> If both tests pass, each y in B has
+          a unique preimage. Surjectivity supplies one, injectivity
+          rules out a second. Send y to that input, calling the rule r.
+          Then f(r(y)) = y by construction. Also r(f(x)) = x since x
+          is already a preimage of f(x). Both round trips work. Set
+          is balanced.</p>
+        <p><b>Check the edges.</b> The function ∅ → ∅ passes both tests.
+          There are no inputs to collide and no target values to miss.
+          It has an inverse by the argument above. From ∅ to a nonempty
+          B the empty function is still monic, but misses every value,
+          so fails the epi test. Even a one-sided inverse would have
+          to send a member of B into ∅. For that same reason the last
+          case, a nonempty source and empty target, supplies no function
+          to test.</p>
+        <a href="#set-note">Retry the Set tests</a>
+      </div>
+    </details>
+    <a href="#ends">Test the endpoints</a>
+  </section>
+
+  <section id="ends" aria-labelledby="end-title">
+    <h2 id="end-title">Count the jobs this time</h2>
+    <p>Cancellation compares two jobs you’ve already got.
+      What if the brief asks you to <em>find</em> one?</p>
+    <p>An object I is <b>initial</b> if for each object X there is
+      exactly one arrow I → X. T is <b>terminal</b> if for each X there
+      is exactly one arrow X → T. Include the object itself.</p>
+    <p>Test D and S in the order D &lt; S with arrows for ≤.
+      Then find all initial and terminal objects in Set. In particular,
+      could the empty set and a singleton exchange roles?</p>
+    <label for="end-note">My endpoint tests</label>
+    <textarea id="end-note" rows="3" autocomplete="off"></textarea>
+    <details>
+      <summary>Endpoint hint 1 · two separate demands</summary>
+      <div><p>Write one row per possible destination for an initial object.
+        First fill the row with an arrow. Then ask what could replace it.
+        Reverse the arrows for a terminal object.</p></div>
+    </details>
+    <details>
+      <summary>Endpoint hint 2 · test the candidates back</summary>
+      <div><p>What would an initial set have to send into ∅?
+        For a terminal set count all the possible destinations of ★.</p></div>
+    </details>
+    <details class="solution">
+      <summary>Check the endpoints</summary>
+      <div>
+        <p><b>Fill the rows.</b> D is initial. Use the wait at D to
+          reach D and sealing to reach S. S is terminal. Use sealing
+          from D and the wait from S. Each move is forced by its
+          endpoints. For either reversed role we’d need S → D,
+          which is missing.</p>
+        <p><b>Start empty.</b> The empty function from ∅ to any X works.
+          No input is available for two such functions to differ on.
+          Conversely, an initial set must send a function to ∅, so has
+          no members.</p>
+        <p><b>Finish at one point.</b> For a singleton, send each input
+          to its sole member. That works even for an empty source and
+          no input has a second possible value. Conversely, if T is
+          terminal, the unique function from {★} gives one member t
+          of T. Any member u could serve as the value at ★, so uniqueness
+          forces u = t. Thus terminal sets are exactly singletons.
+          There’s no function {★} → ∅ for an exchange of roles.</p>
+        <p>Being unable to find two different arrows was useful in
+          both arguments. Which question also required you to produce
+          an arrow?</p>
+        <a href="#set-note">Resume my Set argument</a>
+      </div>
+    </details>
+    <p class="note">For a different pair of endpoint tests, try the
+      <a href="opposite.html#dual" target="_blank" rel="noopener">identity triangles (new tab)</a>.
+      There the objects are themselves arrows. Close that tab to keep your notes here.</p>
+  </section>
+
+  <section id="split" aria-labelledby="split-title">
+    <h2 id="split-title">Is one round trip enough?</h2>
+    <p>Suppose p : A → B comes with a section s : B → A.
+      That means p ∘ s = id<sub>B</sub>. We read p ∘ s as
+      s then p, and id<sub>B</sub> means the identity on B.
+      We call p a <em>split epimorphism</em>. Don’t take the name on trust.</p>
+    <p class="note">Start here with the arrow laws or
+      <a href="#start">review composition</a>. Notes stay in this tab
+      until reload. Use the answer to check your own work.</p>
+    <p><b>Is every split epi epic?</b> Work in any category. Given two
+      arrows g and h with g ∘ p = h ∘ p, must g = h? Supply the missing
+      types, including for the composites. Use just the two equations,
+      associativity and identities. Where does s fit?</p>
+    <p><b>Try it on a slip.</b> In Set, a reader sends a pair of integers
+      (x, y) to y − x. A writer sends n to (n, 2n). Can we cancel the
+      reader when it goes first? Does reversing these two jobs restore
+      every slip? Try (4, 7).</p>
+    <label for="split-note">My split epi proof and slip test</label>
+    <textarea id="split-note" rows="5" autocomplete="off"></textarea>
+    <details>
+      <summary>Split hint 1 · plan the journey</summary>
+      <div><p>Start where g starts. Draw a loop that does nothing.
+        How could you visit A on that loop?</p></div>
+    </details>
+    <details>
+      <summary>Split hint 2 · expose the common part</summary>
+      <div><p>Write g ∘ (p ∘ s). Regroup until the equation with h
+        applies. On the slip, which job takes a number as its input?</p></div>
+    </details>
+    <details class="solution">
+      <summary>Check my types and the slip</summary>
+      <div>
+        <p><b>Type the test.</b> Yes. Take any object Z and g, h : B → Z.
+          The given composites both have type A → Z. To get arrows
+          B → Z again, put s <em>first</em>. Putting s after g would
+          need g to end at B. Nothing says Z is B.</p>
+        <p><b>Insert a loop.</b> Leaving B by s and returning by p
+          has no effect. Regroup to use the given equality, then undo
+          the regrouping and remove the loop.</p>
+        <p>g = g ∘ id<sub>B</sub><br>
+          &nbsp; = g ∘ (p ∘ s)<br>
+          &nbsp; = (g ∘ p) ∘ s<br>
+          &nbsp; = (h ∘ p) ∘ s<br>
+          &nbsp; = h ∘ (p ∘ s)<br>
+          &nbsp; = h ∘ id<sub>B</sub> = h.</p>
+        <p>That’s the epi test. Assuming p was already cancellable
+          would have begged the question.</p>
+        <p><b>Read after writing.</b> Here A is the set of slips,
+          B the integers, p the reader and s the writer. Reading a
+          written number gives 2n − n = n, so the reader is epic by
+          the loop proof. Going the other way, (4, 7) reads 3 and
+          becomes (3, 6). That second round trip failed. Where in
+          the proof would we have needed it?</p>
+        <p>Nowhere. Only the trip from B appears in that chain of
+          equalities. A different proof is welcome too. Check which
+          identity it used and where it used each equation.</p>
+        <a href="#split-note">Resume my split argument</a>
+      </div>
+    </details>
+    <p class="note">For the group version open
+      <a href="round-trips.html#prediction" target="_blank" rel="noopener">the original integer problem (new tab)</a>.
+      There f writes and g reads. Close the other tab to return here.</p>
+    <p>Try the same plan on a file. There are just two waits and
+      sealing p : D → S, from draft to sealed. Could you draw the
+      loop at S this time? If the plan fails, might there still be a
+      reason to cross out p?</p>
+    <a href="#filing">Test the filing rule and compare reasons</a>
+  </section>
+
+  <details class="evidence">
+    <summary>Sources and evidence · includes answers</summary>
+    <div>
+      <p>All files open in a separate tab. Close it to keep working.
+        Peter Smith, <i>Introducing Category Theory</i> 3.4a, Chapters 8–10.
+        The filing story, direct loop argument and practice are Archē’s.
+        <a href="../sources/S.p084-087.cancel.json" target="_blank" rel="noopener">Smith locators</a> ·
+        <a href="../evidence/cancellation.md" target="_blank" rel="noopener">Proof guide</a></p>
+      <ul>
+        <li><a href="../atoms/cat-cancel/cat.cancel.moves.proof.yaml" target="_blank" rel="noopener">Filing laws</a> ·
+          <a href="../atoms/cat-cancel/cat.cancel.balance.witness.yaml" target="_blank" rel="noopener">Two-status witness</a></li>
+        <li><a href="../atoms/cat-cancel/cat.cancel.injective.proof.yaml" target="_blank" rel="noopener">Singleton test</a> ·
+          <a href="../atoms/cat-cancel/cat.cancel.surjective.proof.yaml" target="_blank" rel="noopener">Colour test</a> ·
+          <a href="../atoms/cat-cancel/cat.cancel.set.proof.yaml" target="_blank" rel="noopener">Set return</a> ·
+          <a href="../atoms/cat-cancel/cat.cancel.edges.proof.yaml" target="_blank" rel="noopener">Empty cases</a></li>
+        <li><a href="../atoms/cat-cancel/cat.cancel.ends.solution.yaml" target="_blank" rel="noopener">Endpoint proof</a> ·
+          <a href="../atoms/cat-cancel/cat.cancel.loop.proof.yaml" target="_blank" rel="noopener">Loop proof</a> ·
+          <a href="../atoms/cat-cancel/cat.cancel.split.solution.yaml" target="_blank" rel="noopener">Slip solution</a></li>
+      </ul>
+      <p>Draft arguments in <code>Arche.Cancellation</code>.
+        <a href="../../lean/Arche/Lessons/Category/Cancellation.lean" target="_blank" rel="noopener">Lean source</a> ·
+        <a href="../../tests/cancellation.lean" target="_blank" rel="noopener">Public import</a></p>
+      <a href="#split-note">Resume the loop argument</a>
+    </div>
+  </details>
+</main>
+</html>

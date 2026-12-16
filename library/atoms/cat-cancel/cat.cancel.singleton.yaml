@@ -1,0 +1,23 @@
+id: cat.cancel.singleton
+kind: statement
+cluster: cat-cancel
+status: draft
+body: |-
+  A set is terminal in Set if and only if it has exactly one member.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: singleton
+references:
+- S.p096-099.singleton
+- S.p100-103.sets
+- arche.cancel.ends.answer
+requires:
+- atom: cat.products.empty
+  capability: read
+  reason: Use the terminal test for every source.
+- atom: cat.cancel.functions
+  capability: read
+  reason: Test arbitrary elements on a single input.
+- atom: cat.products.arrows
+  capability: read
+  reason: Force equality of the two constant functions.

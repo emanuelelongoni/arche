@@ -43,3 +43,16 @@ def test_return_from_the_summary_without_counting_a_second_copy_or_a_book_exerci
     assert "B.p034-037.directions" in continuation["detail"]["backlinks"][unit]["occurrences"]
     assert unit not in continuation["source"].get("passage_maps", [])
     assert continuation["source"]["starts"]["of"] == 11
+
+
+def test_inspect_scope_of_the_two_criteria_and_the_card_repairs():
+    checks = coverage("B.p030-033")["formal"]["checks"]
+    for part, declaration in [
+        ("least", "least"), ("map-in", "mapIn"), ("greatest", "greatest"),
+        ("map-out", "mapOut"), ("copy", "copyTest"), ("revisit", "caught"),
+        ("swapped-readers", "newReaders"), ("swapped-entrances", "newEntrances"),
+    ]:
+        entry = checks[f"top.choice.{part}.proof"]
+        assert entry["status"] == "scope-limited"
+        assert entry["declaration"] == f"Arche.TwoMaps.{declaration}"
+        assert entry["test"] == "tests/two_maps.lean"

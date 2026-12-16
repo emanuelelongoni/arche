@@ -97,9 +97,9 @@ g : X → B into spaces A and B. These are our two readers. Neither
 need be injective or onto. We get to choose a topology on X.</p>
 <p class="formula">Z → X → A &nbsp; and &nbsp; Z → X → B</p>
 <p>For every space Z and function h : Z → X, the two routes start
-with h. The first finishes with f, the second with g. Can you make
-both readers continuous and prove that h is continuous exactly
-when both composites are?</p>
+with h. The first finishes with f, the second with g. Call the two composites
+the reports. Can you make both readers continuous and prove that h
+is continuous exactly when both reports are?</p>
 <p>Build X’s topology from a <strong>subbasis</strong>, a family of
 subsets from which we generate all the opens. Start with that family
 and X, then close under pairwise intersections and arbitrary unions,
@@ -168,7 +168,8 @@ exactly that h is continuous.</p>
 <h2 id="incoming">What if we have two entrances?</h2>
 <p>Now the two functions bring people <em>into</em> a building.
 There’s an entrance i : A → X and an entrance j : B → X.
-A and B are spaces, X is a set. They might leave some rooms unreachable. Choose a topology on X making both continuous.</p>
+A and B are spaces and X is a set. The entrances might leave some rooms
+unreachable. Choose a topology on X making both entrances continuous.</p>
 <p class="formula">A → X → Z &nbsp; and &nbsp; B → X → Z</p>
 <p>We’re testing the exit k : X → Z, the common last arrow, for every
 space Z. Can you make it continuous exactly when both complete journeys
@@ -213,15 +214,20 @@ certain sets from being open.</p>
 
 <section id="wire" aria-labelledby="rewire">
 <h2 id="rewire">One wire changes sides</h2>
-<p>Take two cards C = {0, 1} and the lamp space S, with opens
-∅, {1}, S. The first reader copies a number. The second now swaps
+<p>Take two cards C = {0, 1}, blank and stamped respectively. The lamp
+space S has opens ∅, {1}, S, with 1 for a flash. The first reader copies a number. The second now swaps
 0 and 1, so it flashes precisely for the blank card.</p>
 <p>Use these two rules first as readers C → S and then as entrances
-S → C. In each case list the opens on C that give the appropriate
-test for all machines or all exits. Explain why the two answers can
-differ even though both tables of numbers stayed the same. Finally,
-try the machine that copies each reading in S onto the card with that
-number. Which reports pass now?</p>
+S → C. List the opens on C twice. For every space Z you want</p>
+<ul>
+<li>the two reports after a machine Z → C to test that machine,</li>
+<li>the two journeys through an exit C → Z to test that exit.</li>
+</ul>
+<p>In each case the map under test must be continuous exactly when
+both composites are. Explain why the lists can differ even though both
+tables of numbers stayed the same. Finally, try the machine that
+copies each reading in S onto the card with that number. Which
+reports pass?</p>
 <label for="lists">My two lists and what changed</label>
 <textarea id="lists" rows="3" autocomplete="off"></textarea>
 <details><summary>Wire hint 1 · Start with a flash</summary><div>
@@ -244,15 +250,21 @@ when both reports do, by the subbasis argument.</p>
 back to that same forbidden set. Only ∅ and C survive, since they
 pull back to ∅ and S along either entrance. The final topology is
 indiscrete. Now the two journeys test an exit from C.</p>
-<h3>Go back to the unplugged reader</h3>
+<p>To check why those tests work for every space Z, try the proofs
+for <a href="#maps">two maps out</a> and <a href="#entrances">two
+entrances</a>. Your lists will stay here.</p>
+<h3>Test the copy machine again</h3>
 <p>Which lamp now gives you permission to demand a blank card?
-Where does the new test catch the old copy machine? Follow the
-second report. The first still copies S unchanged and passes. In the second, a flash
-pulls back to {0} in the machine’s source S. The second report itself now fails.</p>
+The first report copies S unchanged and passes. The second reader
+flashes for the blank card. Its report pulls a flash back to {0}
+in the machine’s source S, so that report fails.</p>
+<p>To compare with a reader that always stays dark, try
+<a href="#cards">the unplugged spare</a>. Which demand disappears?</p>
 <p>Try <a href="topology.html" target="_blank" rel="noopener">two squares
 of maps</a> in another tab. Before reading the proposals, point to
 the common starting arrow in one test and the common last arrow in
 the other. Close that tab and check your first prediction again.</p>
+<a href="#lists">Resume my two lists</a> ·
 <a href="#prediction">Return to the original prediction</a>
 </div></details>
 </section>

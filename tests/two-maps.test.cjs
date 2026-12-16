@@ -110,3 +110,16 @@ test('inspect printed locations and the proof without opening a solution', async
   assert.doesNotMatch(await read(page), /discrete/i)
   await fits(page)
 })
+
+test('the wiring challenge stands on its own when opened directly without scripts', async t => {
+  const page = await open(t, '#wire', false)
+  const task = page.getByRole('region', {name: /wire/i})
+  const prompt = await task.innerText()
+  assert.match(prompt, /blank.*stamp.*Z → C.*C → Z.*continuous/is)
+  assert.doesNotMatch(prompt, /discrete/i)
+  await reveal(page, /^Compare the two lists/)
+  await follow(page, /resume my two lists/i)
+  assert.equal(await page.getByRole('textbox', {name: /two lists/i})
+    .evaluate(el => el === document.activeElement), true)
+  await fits(page)
+})

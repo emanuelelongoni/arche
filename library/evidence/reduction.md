@@ -154,3 +154,50 @@ boundary and record the backlink.
 | A.p318-321 | Gaussian valuation and units, splitting and sums of squares. |
 | A.p322-325 | Finish Fermat’s theorem and V.6.1–20. |
 | A.p326-327 | V.6.21 including every part, then record the blank page. |
+
+## Reproduce
+
+Use the [local preview dependencies](../study/README.md#reproduce-the-checks)
+and pinned Lake environment. Run from the repository root. Add
+`--copy "$PDF"` to either source command to check a local copy.
+
+```sh
+python3 tools/source.py ring.reduction.binary.proof
+python3 tools/source.py ring.reduction.test.proof
+python3 tools/work.py coverage --edition A --passage A.p302-305
+python3 tools/work.py coverage --edition A --passage A.p310-313
+python3 tools/validate.py
+python3 tools/gen_anchor_check.py --check
+python3 tools/validate_atoms.py --report
+python3 -m pytest -q tests/test_reduction.py tests/test_content.py tests/test_swap_classes.py
+NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/reduction.test.cjs tests/content.test.cjs tests/swap-classes.test.cjs
+cd lean
+export LEAN_NUM_THREADS=2
+lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda
+lake env lean ../tests/reduction.lean
+```
+
+## Author checks
+
+On `66571884` the build used an isolated copy of the matching cache,
+Lean 4.37.0-rc1, Mathlib `6ebcce37` and TauCeti `1ecb9b50`. The
+18,563-job build and public import test passed. The test checks the
+statements, critical intermediate dependencies and permitted axiom
+footprint of the 17 theorems. Only `propext`, `Classical.choice` and
+`Quot.sound` are permitted. See [the binary entry](../../commission/coverage/A.p302-305.binary.json)
+and [the three other imports](../../commission/coverage/A.p310-313.reduction.json).
+The checks include the witnesses and solutions even though the
+coverage index counts only proof atoms. The finite computations are
+internal to Lean. No separate Sage or GAP replay or minimality claim.
+
+The graph and anchor checks passed. The catalogue reports 24 drafts,
+four proof targets, 24 explicit prerequisite lists and one reasoned
+link. All 15 focused Python tests and 25 offline Chromium checks
+passed across M040, M051 and M052. The five Python and seven browser
+checks here include both cold entries, staged help, a short route,
+the detour and inspecting evidence by keyboard with notes intact at
+320 pixels. Playwright 1.65.2 exercised both script settings.
+
+These are writer checks. Independent mathematical and assembled
+readings of the proposed revision remain open. Owner acceptance
+is separate.

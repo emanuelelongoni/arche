@@ -3,7 +3,8 @@ kind: statement
 cluster: cat-bidual
 status: draft
 body: Let φ_V and φ_W be linear isomorphisms from V and W to their respective duals. For linear
-  f ∶ V → W, if f* ∘ φ_W ∘ f = φ_V then f has a linear left inverse.
+  f ∶ V → W, if f* ∘ φ_W ∘ f = φ_V then f has a linear left inverse r ∶ W → V, meaning
+  r ∘ f = id_V.
 source:
   path: library/sources/S.p305-308.bidual.json
   part: split
@@ -15,4 +16,4 @@ requires:
   reason: Read the reverse arrow of the detour.
 - atom: cat.products.arrows
   capability: read
-  reason: Interpret isomorphisms, paths and left inverse.
+  reason: Read the two-sided isomorphisms and the composite r ∘ f on V.

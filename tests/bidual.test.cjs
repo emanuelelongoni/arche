@@ -75,6 +75,7 @@ test('distinguish a backwards arrow, an obstruction, and a change of category', 
   const section = p.getByRole('region',{ name:/one star/i })
   assert.ok((await section.boundingBox()).y < 100)
   assert.match(await section.innerText(), /finite.*real.*W\* → V\*.*φ.*all linear maps.*invertible/is)
+  assert.match(await section.innerText(), /finite basis.*coordinate functionals.*basis.*V\*/is)
   await reveal(p,/^One star hint 1/)
   await reveal(p,/^One star hint 2/)
   assert.doesNotMatch(await read(p),/zero map|1\/4|k\(f\(v\)\)/)

@@ -41,8 +41,10 @@ task:
     requires:
     - cat.bidual.dual
     - cat.bidual.finite
+    - lin.maps.extension
     - cat.products.arrows
     reasons:
       cat.bidual.dual: A member of W** takes k as input.
-      cat.bidual.finite: Use the dual basis again.
+      cat.bidual.finite: The hint supplies the dual basis theorem for each of the two matchings.
+      lin.maps.extension: The hint supplies unique linear extension from the prescribed basis images.
       cat.products.arrows: Read equality on all inputs.

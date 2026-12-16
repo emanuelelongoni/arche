@@ -2,7 +2,9 @@ id: cat.bidual.single.solution
 kind: solution
 cluster: cat-bidual
 status: draft
-body: The single dual starts in Cᵒᵖ and the identity in C. The typed detour forces a left inverse,
+body: A finite basis of V gives a finite dual basis of V*. Thus V* belongs to C for either
+  choice of input arrows. The single dual starts in Cᵒᵖ and the identity in C.
+  The typed detour forces a left inverse,
   impossible for the zero endomorphism of ℝ. On invertible inputs use (f⁻¹)*, reversing twice.
   Now doubling sends 1 to 2. The proposed two outputs at 2 read 4 and 1. Only that component
   has been excluded by this last test.
@@ -12,6 +14,9 @@ source:
 references:
 - arche.bidual.single.answer
 requires:
+- atom: cat.bidual.finite
+  capability: apply
+  reason: Use the supplied dual basis theorem to keep V* finite-dimensional both before and after restricting the arrows.
 - atom: cat.bidual.variance-note
   capability: apply
   reason: Contrast the two functor domains.
@@ -32,8 +37,12 @@ requires:
   reason: Compare on the specified input pair.
 solves: cat.bidual.single
 steps:
+- id: objects
+  output: Every V* has a finite basis, so both assignments take values in C.
 - id: type
   output: Distinguish C from its opposite.
+  after:
+  - objects
 - id: all
   output: Exclude the all-arrow equation.
   after:
@@ -49,5 +58,5 @@ steps:
 lean:
   declaration: Arche.Bidual.doubling
   path: lean/Arche/Lessons/Category/Bidual.lean
-  scope: The earlier parts use forced, zeroDetour, forwardId and forward. The ill-typed proposal
+  scope: The earlier parts use finiteBasis, forced, zeroDetour, forwardId and forward. The ill-typed proposal
     has no natural transformation type.

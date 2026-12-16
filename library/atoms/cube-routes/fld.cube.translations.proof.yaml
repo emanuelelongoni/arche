@@ -1,0 +1,49 @@
+id: fld.cube.translations.proof
+kind: proof
+cluster: cube-routes
+status: draft
+body: Inspect the ratio of adjacent roots. If ζ is fixed, σ(xᵢ) = ζⁱ σ(x₀), with exponents reduced
+  modulo three. Conversely a shift preserves x₁/x₀ = ζ. Fixing ζ suffices for M.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: translations.proof
+proves: fld.cube.translations
+steps:
+- id: shift
+  output: Multiply the image by the same power.
+  after: []
+- id: recover
+  output: Compare adjacent images and cancel.
+  after:
+  - shift
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.fix
+  capability: read
+  reason: Interpret H as the pointwise fixer of M.
+- atom: fld.fixing.generator
+  capability: apply
+  reason: Pass between one generator and M.
+- atom: fld.cube.action
+  capability: apply
+  reason: Apply σ at every label.
+- atom: fld.cube.roots
+  capability: apply
+  reason: Use distinctness and the nonzero root x₀.
+- atom: ring.witt.field
+  capability: apply
+  reason: Cancel the image of x₀ in the reverse implication.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.translations
+  scope: Both directions for all automorphisms, with addition in Fin 3.
+references:
+- arche.cube.chain.answer

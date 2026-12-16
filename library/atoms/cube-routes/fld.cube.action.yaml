@@ -1,0 +1,23 @@
+id: fld.cube.action
+kind: statement
+cluster: cube-routes
+status: draft
+body: Each σ in G induces a permutation p with σ(xᵢ) = x at label p(i). For τ with permutation q,
+  στ acts by p after q.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: action
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+references:
+- F.cube.labels
+- F.cube.product
+- arche.cube.moves.answer

@@ -1,0 +1,21 @@
+id: fld.cube.closure
+kind: definition
+cluster: cube-routes
+status: draft
+body: A splitting field is generated over the base by all roots. The normal closure here is the
+  least normal extension of ℚ inside ℂ containing K.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: closure
+requires:
+- atom: fld.choices.splitting
+  capability: read
+  reason: Read the roots after extending coefficients.
+- atom: fld.choices.normal
+  capability: read
+  reason: Apply the splitting condition over ℚ.
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+references:
+- arche.cube.missing.answer

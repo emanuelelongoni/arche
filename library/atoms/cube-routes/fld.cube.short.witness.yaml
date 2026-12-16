@@ -1,0 +1,39 @@
+id: fld.cube.short.witness
+kind: witness
+cluster: cube-routes
+status: draft
+body: All arithmetic in K stays real. A real cube root of 1 would equal 1 by injectivity of cubing,
+  whereas ζ has order three. Thus ζ is missing from K. The first root puts K inside E and the ratio
+  puts ζ inside E, making inclusion strict.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: short.witness
+refutes: fld.cube.short
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.short
+  capability: read
+  reason: Read the proposed equality.
+- atom: fld.cube.radical
+  capability: read
+  reason: Use the cube of a in ℚ.
+- atom: fld.cube.roots
+  capability: apply
+  reason: Identify a among the roots.
+- atom: fld.cube.recover
+  capability: apply
+  reason: Locate ζ in E.
+- atom: fld.choices.real-facts
+  capability: apply
+  reason: Use odd power injectivity on real numbers.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.missing
+  scope: ζ outside K and strict inclusion K < E.
+references:
+- arche.cube.missing.answer

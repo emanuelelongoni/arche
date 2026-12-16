@@ -286,6 +286,13 @@ basis. Then join two families and construct a functional. The
 [evidence guide](../evidence/basis-extension.md) marks the exact result
 available for a trace calculation.
 
+[Can you send a root round a corner?](cube-routes.html) starts with
+the real cube root of two. Enter at [the missing number](cube-routes.html#missing),
+[the permutation test](cube-routes.html#moves), [a subgroup series](cube-routes.html#series)
+or [a swap](cube-routes.html#exchange). These work offline with or without scripts.
+Close each detour or evidence tab to resume the same notes.
+The [proof guide](../evidence/cube-routes.md) includes answers.
+
 [Who left the product alone?](fixing.html) pairs each field with
 its fixing group. Start with [inclusion](fixing.html#order),
 [exercise 5.3](fixing.html#one) or [a new base](fixing.html#base).

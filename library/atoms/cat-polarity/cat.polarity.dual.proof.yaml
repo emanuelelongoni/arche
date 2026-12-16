@@ -1,0 +1,45 @@
+id: cat.polarity.dual.proof
+kind: proof
+cluster: cat-polarity
+status: draft
+body: Change only the order of the columns. For A ⊆ A′, reversal gives F(A) ⊇ F(A′), now an increasing
+  comparison. For B ⊇ B′, reversal gives G(B) ⊆ G(B′). Finally F(A) ≤ B now means B ⊆ F(A), which
+  by the rectangle is equivalent to A ⊆ G(B).
+source:
+  path: library/sources/S.p388-391.halfway.json
+  part: dual.proof
+references:
+- arche.polarity.reorder
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: cat.polarity.rectangle
+  capability: apply
+  reason: Use both directions after translating the left comparison.
+- atom: cat.polarity.reversing
+  capability: apply
+  reason: Read each reversed inclusion as a monotone comparison between the new posets.
+- atom: grp.order.poset
+  capability: apply
+  reason: Reverse the comparison only on the column poset.
+- atom: grp.order.galois-connection
+  capability: read
+  reason: Recognise the defining adjunction comparison.
+proves: cat.polarity.dual
+steps:
+- id: order
+  output: Reverse the column order.
+- id: increase
+  output: Both maps now increase.
+  after:
+  - order
+- id: translate
+  output: Read the rectangle in the new order.
+  after:
+  - order
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.covariant
+  scope: The two maps are left and right on the dual powerset. increasing proves monotonicity from
+    reversing. covariant identifies the adjunction rule by definitional equality.

@@ -1,0 +1,27 @@
+id: cat.polarity.rectangle
+kind: statement
+cluster: cat-polarity
+status: draft
+body: For any relation R from X to Y and any A ⊆ X and B ⊆ Y, B ⊆ F(A) iff A ⊆ G(B). Both require
+  a R b throughout the rectangle of those rows and columns.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: rectangle
+references:
+- S.p396-399.rectangle
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read the two universal tests.
+- atom: cat.quotients.symbols
+  capability: read
+  reason: Both inclusions allow equality.
+relations:
+- relation: illuminates
+  target: fld.fixing.checklist
+  reason: In the field comparison the cell asks whether a given automorphism fixes a particular element.
+    Subgroups and fields require their own types.
+- relation: illuminates
+  target: fld.return.comparison
+  reason: The two orders of quantification occur in the tower argument before any neighbourhood is
+    used.

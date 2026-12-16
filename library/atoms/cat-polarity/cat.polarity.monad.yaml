@@ -1,0 +1,28 @@
+id: cat.polarity.monad
+kind: statement
+cluster: cat-polarity
+status: draft
+body: For the relation adjunction take T = GF on row sets with the adjunction unit. Use G of the counit
+  at F(A) for μ at A. This is a monad. Here TTA = TA as row sets for every A.
+source:
+  path: library/sources/S.p428-431.monad.json
+  part: monad
+references:
+- S.p428-431.monad
+- S.p428-431.induced
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: cat.polarity.adjunction
+  capability: read
+  reason: Read the natural bijection in the relation-induced poset categories.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the composite from matching endpoints and compare with an identity.
+- atom: cat.polarity.units
+  capability: read
+  reason: Use the unit and counit at the stated objects.
+- atom: cat.polarity.monad-data
+  capability: read
+  reason: Read the two unit laws and associativity.

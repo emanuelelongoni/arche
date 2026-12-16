@@ -1,0 +1,24 @@
+id: cat.polarity.building
+kind: object
+cluster: cat-polarity
+status: draft
+body: There are three keys M (Master), R (Red), B (Blue) and two doors East and West. M opens both,
+  R just East and B just West. Write a receipt listing all doors opened by every key of a bunch. Hand
+  out all keys opening every door on a receipt. An empty checklist admits everything. A set of keys
+  or doors is closed when doing both steps restores it.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: building
+references:
+- arche.polarity.keys
+requires:
+- atom: cat.quotients.sets
+  capability: read
+  reason: A bunch and a receipt are sets. Order and repetition do not matter.
+- atom: cat.quotients.symbols
+  capability: read
+  reason: Keep only matches passing every item on the list.
+relations:
+- relation: example-of
+  target: cat.polarity.matches
+  reason: Use keys for rows, doors for columns and opening for the match.

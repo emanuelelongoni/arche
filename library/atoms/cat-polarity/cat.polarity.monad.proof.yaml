@@ -1,0 +1,62 @@
+id: cat.polarity.monad.proof
+kind: proof
+cluster: cat-polarity
+status: draft
+body: Keep the unit and bring the counit home by applying G to ε at F(A). This gives TTA → TA. Closure
+  gives equality of the endpoints here. Naturality holds by uniqueness of parallel arrows. From TA
+  insert one trip by η at TA or T of η at A, then multiply. Each composite is parallel to the identity
+  of TA. From TTTA use μ at TA or T of μ at A, then multiply once more. Both paths end at TA, so they
+  agree.
+source:
+  path: library/sources/S.p428-431.monad.json
+  part: monad.proof
+references:
+- arche.polarity.multiply
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: cat.polarity.adjunction
+  capability: apply
+  reason: Use the two functors and natural unit.
+- atom: cat.polarity.units
+  capability: apply
+  reason: Take G of the counit at F(A).
+- atom: cat.polarity.closures
+  capability: apply
+  reason: Use idempotence for the extra equality of objects.
+- atom: cat.polarity.monad-data
+  capability: apply
+  reason: Check each required equation with its given endpoints.
+- atom: cat.polarity.thin
+  capability: apply
+  reason: Use uniqueness for parallel composites.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Apply G and T to the specified arrows.
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Check the two paths under changes of A.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compose the two paths in each law.
+- atom: cat.polarity.adjunction.proof
+  capability: apply
+  reason: Use the concrete hom-set construction and its natural unit for these poset functors.
+proves: cat.polarity.monad
+steps:
+- id: combine
+  output: Use the unit and G of the counit. The multiplication is natural.
+- id: unit
+  output: Both insertions followed by multiplication agree with the identity.
+  after:
+  - combine
+- id: associate
+  output: Compare the two paths from TTTA.
+  after:
+  - combine
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.tripMonad
+  scope: Explicit Monad on Set X as a poset. Its multiplication is G of the counit component, its
+    laws follow by arrow uniqueness, and closures supplies the additional object equality.

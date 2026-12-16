@@ -1,0 +1,33 @@
+id: cat.polarity.adjunction
+kind: statement
+cluster: cat-polarity
+status: draft
+body: For every relation, use row sets in inclusion order and column sets in reverse inclusion order.
+  F and G give covariant functors between the two poset categories. F is left adjoint to G. The arrows
+  F(A) → B correspond bijectively to the arrows A → G(B), naturally in both variables.
+source:
+  path: library/sources/S.p400-403.arrows.json
+  part: adjunction
+references:
+- S.p400-403.arrows
+- S.p400-403.natural
+- S.p400-403.functors
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: cat.polarity.dual
+  capability: read
+  reason: Use the intended two orders.
+- atom: cat.polarity.thin
+  capability: read
+  reason: Interpret comparisons as arrows.
+- atom: cat.forget.functor
+  capability: read
+  reason: Keep each arrow covariant.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: Read the correspondence between two sets of arrows.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: Read naturality as compatibility with changes, here in each variable.

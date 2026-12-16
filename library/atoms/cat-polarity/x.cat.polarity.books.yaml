@@ -1,0 +1,38 @@
+id: x.cat.polarity.books
+kind: problem
+cluster: cat-polarity
+status: draft
+body: In the book club choose any set S of readers. Put in a pile all books that everyone in S may
+  read. Invite everyone allowed to read the whole pile. Does anyone new get invited? Now start with
+  any set of books, find everyone allowed to read them all, then collect all books that everyone in
+  that group may read. Classify both kinds of closed set by tracking one name. Allow infinite and
+  empty X and use classical logic.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: books
+references:
+- arche.polarity.books
+requires:
+- atom: cat.polarity.club
+  capability: read
+  reason: Distinguish readers and books by their role even when the name is the same.
+- atom: cat.quotients.sets
+  capability: read
+  reason: Compare a starting set with the set returned under the same labels.
+- atom: cat.polarity.classical
+  capability: read
+  reason: Use the classical setting even if membership cannot be checked by a finite list.
+task:
+  hints:
+  - ask: Who could prevent one book from entering the pile?
+    requires:
+    - cat.polarity.club
+    reasons:
+      cat.polarity.club: Check the permission for a single name.
+  - ask: Track one name on and one name off the starting list through both steps.
+    requires:
+    - cat.polarity.club
+    - cat.polarity.classical
+    reasons:
+      cat.polarity.club: Match the reader with the forbidden book.
+      cat.polarity.classical: Split membership into the two cases without assuming a finite list.

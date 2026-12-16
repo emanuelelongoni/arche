@@ -1,0 +1,28 @@
+id: cat.polarity.matches
+kind: definition
+cluster: cat-polarity
+status: draft
+body: Let X and Y be sets. A relation R says for each row a in X and column b in Y whether a R b.
+  For A ⊆ X write F(A) for all columns b with a R b for every a in A. For B ⊆ Y write G(B) for all
+  rows a with a R b for every b in B. GF means G after F. The powersets consist of all subsets, initially
+  with inclusion on both sides.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: matches
+references:
+- S.p396-399.rectangle
+requires:
+- atom: cat.quotients.sets
+  capability: read
+  reason: Read membership in a set of subsets.
+- atom: cat.quotients.symbols
+  capability: read
+  reason: A universal test ranges only over the chosen input.
+- atom: cat.quotients.maps
+  capability: read
+  reason: Keep the input and output types of F and G distinct.
+relations:
+- relation: same-idea-as
+  target: grp.order.galois-connection
+  reason: These are exactly ρ and λ in the relation paragraph. Isolate their construction from the
+    theorem and subsequent conventions.

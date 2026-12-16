@@ -1,0 +1,18 @@
+id: cat.polarity.reversing
+kind: statement
+cluster: cat-polarity
+status: draft
+body: For any relation, A ⊆ A′ implies F(A′) ⊆ F(A), and B ⊆ B′ implies G(B′) ⊆ G(B).
+source:
+  path: library/sources/S.p392-395.inequalities.json
+  part: reversing
+references:
+- S.p392-395.conditions
+- S.p392-395.inequalities
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: cat.quotients.symbols
+  capability: read
+  reason: Both powersets use ordinary inclusion.

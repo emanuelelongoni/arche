@@ -1,0 +1,21 @@
+id: cat.polarity.complement
+kind: statement
+cluster: cat-polarity
+status: draft
+body: For any set X with the unequal-name relation, both F and G send every subset to its complement.
+  In classical logic both composites fix every subset.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: complement
+references:
+- arche.polarity.books.answer
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: cat.polarity.club
+  capability: read
+  reason: Distinguish readers and books by their role even when the name is the same.
+- atom: cat.polarity.classical
+  capability: read
+  reason: Read complement in X and the logical assumption for taking it twice.

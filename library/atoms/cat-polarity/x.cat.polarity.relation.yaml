@@ -1,0 +1,42 @@
+id: x.cat.polarity.relation
+kind: problem
+cluster: cat-polarity
+status: draft
+body: For any relation R from X to Y, prove that all cells of A by B match iff B ⊆ F(A), and iff A
+  ⊆ G(B). Use the comparison to prove that GF and FG are closures, determine the receipt F(GF(A))
+  and classify the closed sets on both sides. Identify the assumption for each inclusion.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: relation
+references:
+- arche.polarity.relation
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: grp.order.closure-operator
+  capability: read
+  reason: Use only the three closure axioms and the definition of a closed input.
+- atom: cat.quotients.symbols
+  capability: read
+  reason: Read the two universal tests over possibly empty subsets.
+- atom: grp.order.poset
+  capability: read
+  reason: Read the requested monotonicity in inclusion order.
+task:
+  hints:
+  - ask: For fixed A choose B so that one inclusion holds by equality. Then exchange sides.
+    requires:
+    - cat.polarity.matches
+    - grp.order.poset
+    reasons:
+      cat.polarity.matches: Choose an output as an input on the other side.
+      grp.order.poset: Reflexivity supplies the comparison.
+  - ask: Compare the columns for A and GF(A). How does F move as the row test gets harder? Then start
+      at F(A).
+    requires:
+    - cat.polarity.matches
+    - cat.quotients.symbols
+    reasons:
+      cat.polarity.matches: Use the column output as the new input.
+      cat.quotients.symbols: Follow which rows must pass every test.

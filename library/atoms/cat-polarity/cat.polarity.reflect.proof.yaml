@@ -1,0 +1,42 @@
+id: cat.polarity.reflect.proof
+kind: proof
+cluster: cat-polarity
+status: draft
+body: The forward direction uses only reversal by F. For the reverse direction apply G to F(A′) ⊆
+  F(A), obtaining GF(A) ⊆ GF(A′). Now replace both composites using the two closedness assumptions.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: reflect.proof
+references:
+- S.p396-399.fixed
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: grp.order.closure-operator
+  capability: read
+  reason: Use only the three closure axioms and the definition of a closed input.
+- atom: cat.polarity.reversing
+  capability: apply
+  reason: First use reversal by F. To go back use reversal by G.
+- atom: cat.quotients.symbols
+  capability: apply
+  reason: Read the two subset comparisons with their different directions.
+proves: cat.polarity.reflect
+steps:
+- id: out
+  output: No closedness needed to go forward.
+- id: back
+  output: A reversed comparison of outputs gives a comparison of the composites.
+- id: replace
+  output: Use both closedness equalities.
+  after:
+  - back
+relations:
+- relation: same-idea-as
+  target: grp.order.galois-closure.proof-apply-the-maps-three-times
+  reason: This is order reflection for the restriction in statement 4.
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.reflectClosed
+  scope: Both closedness hypotheses are used in the second implication only.

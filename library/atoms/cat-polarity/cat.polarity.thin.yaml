@@ -1,0 +1,23 @@
+id: cat.polarity.thin
+kind: definition
+cluster: cat-polarity
+status: draft
+body: Use the poset category with one arrow s → t for a true comparison s ≤ t and none otherwise.
+  Use reflexivity for identities and transitivity for composition. For a monotone map use the same
+  object assignment and send an arrow to the unique arrow between the corresponding images.
+source:
+  path: library/sources/S.p400-403.arrows.json
+  part: thin
+references:
+- S.p400-403.order
+- S.p400-403.maps
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Use the partial order and monotonicity conventions.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the identity and composition data.
+- atom: cat.forget.functor
+  capability: read
+  reason: Identify source and target after mapping.

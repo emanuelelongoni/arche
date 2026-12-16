@@ -184,3 +184,14 @@ pointed input is a binder, so inspect the types too. No separate
 finite replay applies. Independent mathematical, source and teaching
 review and owner acceptance remain open. No coverage row confers
 any of those decisions.
+
+At `0a22d3ed` after merging `b72ec950` the incremental project build
+and both TauCeti targets passed (18,535 jobs), as did both public import
+tests. The twelve axiom lists have the footprint above. The
+[seven scoped import records](../../commission/coverage/B.p138-141.loops.json)
+track the proof drafts separately from witnesses and solutions.
+The five offline Chromium tests passed at a width of 320 pixels. The
+catalogue report for this cluster reads
+`| top-loops | 34 | 7 | 7 | 0 | 34 | 0 |`. The graph and anchor checks
+passed. The source resolver returned all seven printed locations on
+the matching B edition. The report still marks the passage partial.

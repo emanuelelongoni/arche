@@ -22,3 +22,21 @@ def test_trace_the_cover_hypothesis_separately_from_the_counterexample():
     validation = run_tool("validate_atoms.py", "--report")
     assert validation.returncode == 0, validation.stderr + validation.stdout
     assert "top-loops" in validation.stdout
+
+
+def test_follow_the_conditional_import_and_the_direct_cylinder_calculation():
+    result = run_tool("work.py", "coverage", "--edition", "B", "--passage", "B.p138-141")
+    assert result.returncode == 0, result.stderr + result.stdout
+    report = json.loads(result.stdout)
+    assert report["rows"]["B.p138-141"]["source"] == "partial"
+    checks = report["formal"]["checks"]
+    for part, declaration in [
+        ("free", "wedge"), ("tracks.maps", "wedgeMaps"), ("drum.maps", "bandMaps"),
+        ("identify", "identify"), ("slide", "RingModel.equiv"),
+        ("prediction", "prediction"), ("turn", "journey"),
+    ]:
+        check = checks[f"top.loops.{part}.proof"]
+        assert check["status"] == "scope-limited"
+        assert check["declaration"] == f"Arche.Loops.{declaration}"
+        assert check["test"] == "tests/loops.lean"
+    assert "PointedVanKampen" in checks["top.loops.free.proof"]["scope"]

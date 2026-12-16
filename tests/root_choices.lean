@@ -103,5 +103,11 @@ run_cmd do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError m!"{decl} depends on {ax}"
   let .defnInfo e ← getConstInfo ``choices | throwError "expected an equivalence"
+  -- The kernel stores the proof fields of an equivalence in auxiliary declarations.
+  let mut used := e.value.getUsedConstants
+  for name in e.value.getUsedConstants do
+    if (``choices).isPrefixOf name then
+      if let .thmInfo proof ← getConstInfo name then
+        used := used ++ proof.value.getUsedConstants
   for step in [``forced, ``extendOnce, ``PowerBasis.algHom_ext] do
-    unless e.value.getUsedConstants.contains step do logError m!"choices must use {step}"
+    unless used.contains step do logError m!"choices must use {step}"

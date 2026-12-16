@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where can the cube root go? · Archē</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<header><strong>Archē</strong> Field embeddings · Roman IV · 2</header>
+<main>
+<div class="meta">Try it first <span>Draft</span></div>
+<h1 id="cube">Where can the cube root go?</h1>
+<p class="lead">Three people offer to copy your arithmetic. Each promises to
+leave the fractions alone. One works with fractions, one with real numbers,
+one with complex numbers. You hand each of them ∛2.</p>
+<p>Take a = ∛2, the real cube root, and E = ℚ(a), the smallest field of
+real numbers containing the rationals and a. Count the embeddings of E
+into <strong>ℚ, ℝ and ℂ</strong> fixing ℚ. An embedding is an injective map
+preserving addition, multiplication and 1. Count two copies as different
+if they disagree even once. Explain why each possible image of a works
+on the <em>whole</em> field. Does E itself contain all the roots of
+X³ − 2? Is E normal over ℚ?</p>
+<p class="note">A polynomial splits over a field if it factors there into
+linear factors, allowing repeats. An algebraic extension is normal if
+every irreducible polynomial over the base with a root in the extension
+splits there. Irreducible means nonconstant with no factorisation into
+two lower-degree polynomials over the indicated field.</p>
+<label>Your three counts and a reason
+<textarea id="counts" rows="3" autocomplete="off"></textarea></label>
+<p class="note">Other starting points · <a href="#maps">Try the map</a> ·
+<a href="#square">Change characteristic</a></p>
+<p class="note">Keep this tab open. You can revise or erase these notes here.
+No marking or saving on reload. With scripts off, browser Find can open answers.</p>
+<details><summary>First hint · Keep one equation</summary><div>
+<p>Write down the equation for the cube of any copy of a.
+How many times can a strictly increasing function take the same value?</p>
+</div></details>
+<details><summary>Second hint · Test a long calculation</summary><div>
+<p>If two people write the same number as different polynomials in a,
+what would make those spellings agree after substitution? Try dividing
+each polynomial by X³ − 2. Why should a product respect that division?</p>
+</div></details>
+<section id="maps" aria-labelledby="maps-title">
+<div class="meta">One generator</div>
+<h2 id="maps-title">When does a choice extend?</h2>
+<p>Let σ be an embedding of a field K into a field L.
+Adjoin one algebraic element a to K. Which choices of b in L
+give an embedding of K(a) extending σ and sending a to b? Is it
+unique for each b? Count all extensions. Suppose the minimal polynomial
+of a splits in L after applying σ to the coefficients.
+What makes the count equal to the degree of the extension?</p>
+<fieldset>
+<legend>Choose an entry</legend>
+<label><input name="start" type="radio" value="learn" checked> Explain the coordinates</label>
+<label><input name="start" type="radio" value="known"> I know power bases</label>
+</fieldset>
+<p class="guided">An extension of σ must agree with it on K. It must
+preserve sums, products and 1, and give different answers for different
+inputs. K(a) is the smallest field containing K and a.
+Algebraic means a solves some nonzero polynomial
+equation over K. The minimal polynomial is monic (leading
+coefficient 1) and has least degree among those equations. Splitting
+means factoring into linear factors. A basis gives a list of positions
+for unique coefficients. Its length is the field degree here.
+With powers of a in those positions, a list of coefficients becomes
+a polynomial evaluated at a. The proof uses polynomial division and
+the power basis theorem stated inside.</p>
+<p class="short">Use the power basis in increasing order of exponent.
+The target L carries K-scalars via σ.</p>
+<label>Your test for b
+<textarea id="test" rows="2" autocomplete="off"></textarea></label>
+<p class="note">Wondering why two spellings are a problem?
+Try a <a href="forced-maps.html#classes" target="_blank" rel="noopener">ring quotient</a>.
+Ask what a map must forget for a class to have a single image.
+Close that tab to <a href="#test">resume my test</a>.</p>
+<details><summary>Map hint 1 · What is forced?</summary><div>
+<p>Predict the image of p(a) using only p, σ and b. Which equation
+would immediately rule out a bad b?</p>
+</div></details>
+<details><summary>Map hint 2 · Keep the map linear</summary><div>
+<p>Choose images on the power basis. A product can have too high a
+degree for that rule. Find a remainder that works at both ends.</p>
+</div></details>
+<details class="solution"><summary>Build the map and count it</summary><div>
+<h3>What is forced?</h3>
+<p>Write p<sup>σ</sup> for the polynomial obtained by applying σ to every coefficient
+of a polynomial p over K.</p>
+<p>Any extension sending a to b must send p(a) to p<sup>σ</sup>(b), since it
+respects sums and products and acts by σ on coefficients. Apply this
+to m, the minimal polynomial of a over K, the monic polynomial of
+least degree vanishing at a. Monic means leading coefficient 1.
+We <em>must</em> have m<sup>σ</sup>(b) = 0.</p>
+<h3>Make the choice</h3>
+<p>Pick any such root b. Put d = deg m. By the power basis theorem
+every element of K(a) has a unique expression in the positions
+1, a, …, a<sup>d−1</sup>. Send those positions to the corresponding
+powers of b, carrying the coefficients across by σ. This defines a
+linear map with no choice of spelling left. It preserves addition.</p>
+<h3>The step a product needs</h3>
+<p>A multiplication can run past the last position. Divide any polynomial p
+by m, writing p = qm + r with remainder r of degree below d or zero.
+At a the discarded multiple vanishes. At b the transported multiple
+also vanishes because m<sup>σ</sup>(b) = 0. So the rule sends p(a) to p<sup>σ</sup>(b)
+even for a long polynomial.</p>
+<p>Now write the two inputs as p(a) and q(a). Their product is
+(pq)(a), sent to (pq)<sup>σ</sup>(b) = p<sup>σ</sup>(b)q<sup>σ</sup>(b). Constants go by σ,
+so 1 stays 1. This is a unital field map, hence injective by the
+field homomorphism theorem. The forced formula proves uniqueness.</p>
+<h3>Count choices, then check the target</h3>
+<p>Reading the image of a and building the map are inverse operations.
+Count the <strong>distinct</strong> roots of m<sup>σ</sup> in L. No closure
+hypothesis entered the construction.</p>
+<p>Call m separable if its roots in a splitting field are all simple.
+A splitting field is generated by all the roots over the base.
+If m<sup>σ</sup> splits in L, the list with repeats has length d.
+The distinct count is d exactly when m is separable, by the
+split polynomial root count. By invariance of that count under
+change of splitting field, every algebraically closed target gives
+the same answer, the separable degree. In such a field every nonconstant
+polynomial splits. As m has positive degree, this supplies at least
+one root and hence at least one extension. The ordinary degree
+[K(a) : K] is d by the power basis theorem.</p>
+<a href="#test">Revisit my test</a>
+</div></details>
+<details class="solution"><summary>Check the three copies</summary><div>
+<h3>0, 1, 3</h3>
+<p>Use the familiar facts that ∛2 is irrational and that cubing
+is strictly increasing on ℝ. Since a³ = 2, the only real
+candidate is a, so no rational works. The prime-exponent irreducibility test says Xᵖ − c is irreducible for prime p if c
+is not a pth power in the base. Hence the monic cubic X³ − 2
+is the minimal polynomial of a.</p>
+<p>By the one-generator rule (open <em>Build the map</em> for its proof),
+each choice sends every expression p(a) to p(b)
+for each available root b. There are no copies into ℚ and just
+the inclusion into ℝ. In characteristic zero every irreducible
+polynomial is separable. The cubic splits in the algebraically closed
+field ℂ, giving three different copies there.</p>
+<h3>Could we keep all the answers real?</h3>
+<p>If it split over ℝ, separability would give three real roots.
+There is just one. Splitting over E would survive inclusion into ℝ,
+so the cubic fails to split over E too. It is irreducible over ℚ
+and has a root in E. That single test rules out normality.</p>
+<a href="#counts">Resume my counts</a>
+</div></details>
+</section>
+<section id="square" aria-labelledby="square-title">
+<div class="meta">Practice · A change of characteristic</div>
+<h2 id="square-title">What if no roots can be missing?</h2>
+<p>A friend proposes a shortcut. “Give me an algebraic closure as
+target and I can use the degree of the extension as my count.”
+Test this on a field where 1 + 1 = 0.</p>
+<p>Let K = 𝔽₂(t), the field of fractions of polynomials in a variable t
+with coefficients 0 or 1, calculated modulo 2. Fix an algebraic closure Ω
+of K, an algebraic extension where all nonconstant polynomials split.
+Take b in Ω satisfying b² = t. Find the minimal polynomial of b over K
+and the degree of K(b). Count the embeddings of K(b) into Ω fixing K.
+Is that polynomial separable? Is the extension normal?
+Where, if anywhere, did the shortcut go wrong?</p>
+<p class="note">For this question use the standard degree law for rational
+functions and the prime-exponent irreducibility test, recalled in the solution.
+For the terms and the count, you can start at <a href="#maps">the single generator</a>.
+For normality use <a href="#cube">the test in the first question</a>.</p>
+<label>Your square test and advice
+<textarea id="advice" rows="3" autocomplete="off"></textarea></label>
+<details><summary>Square hint 1 · How big is a fraction?</summary><div>
+<p>For a nonzero rational function, subtract the degree of its denominator
+from the degree of its numerator. Use the usual law that these differences
+add on multiplication. What could the difference be for a square?</p>
+</div></details>
+<details><summary>Square hint 2 · Two slots on the page</summary><div>
+<p>Try to factor X² − t over Ω. Expand (X − b)² in characteristic
+two. Count ways of finishing a map after you have chosen an image of b.</p>
+</div></details>
+<details class="solution"><summary>Check the square</summary><div>
+<h3>Measure before adjoining</h3>
+<p>Use degree of numerator minus degree of denominator.
+This adds on nonzero products by the rational function degree law.
+The degree difference for t is 1. A square equal to t would have
+to come from a nonzero element. Its degree difference would be twice
+an integer, hence even. So t has no square root in K. Use the prime-exponent test.
+For prime p the polynomial Xᵖ − c is irreducible if c is not a pth
+power in the base. Here p = 2 gives the irreducible polynomial
+X² − t.
+It is monic and vanishes at b, so it is minimal.
+By the power basis theorem [K(b) : K] = 2.</p>
+<h3>Count after adjoining</h3>
+<p>In Ω, the characteristic-two square law gives
+<strong>X² − t = (X − b)²</strong>. A root y must satisfy (y − b)² = 0,
+so y = b in a field. We have two factors bearing one name. By the one-generator rule, each distinct root gives
+exactly one map by substitution, and every map arises that way.
+So there is just one embedding. Concretely, it keeps
+every polynomial in b unchanged. Because the polynomial splits and
+the count is below two, it is inseparable.</p>
+<h3>What else follows?</h3>
+<p>An element is purely inseparable over K when its minimal polynomial
+has just one distinct root in the closure. An extension is purely
+inseparable if this holds for every element. Use the simple extension
+criterion in characteristic two. It suffices that some iterated square
+of the generator belongs to K. Here one squaring works, since b² = t.
+Now use the theorem that a purely inseparable extension is normal.
+This applies to <em>all</em> its elements. Checking one factorisation
+without a criterion for the whole field would leave a gap.</p>
+<p>The shortcut confused the length of the list of roots with the number
+of choices. Even an algebraic closure cannot make a repeat different.</p>
+<p class="note">To compare a finite example, try
+<a href="swap-field.html#question" target="_blank" rel="noopener">the coordinate swap</a>.
+There too the arithmetic uses 1 + 1 = 0. Check the polynomial used there.
+Close the other tab to come back.</p>
+<a href="#advice">Resume my square test</a>
+</div></details>
+</section>
+<section id="return" aria-labelledby="return-title">
+<div class="meta">Return</div>
+<h2 id="return-title">What made the difference?</h2>
+<p>Compare two requests for copies. Send ℚ(∛2) into ℝ fixing ℚ.
+Send K(b) into an algebraic closure Ω of K = 𝔽₂(t) fixing K,
+where b² = t.
+Use ℂ in place of ℝ and leave Ω as it is.
+Which count changes? What extra information must you ask for before
+trusting a degree?</p>
+<label>Your diagnosis
+<textarea id="why" rows="2" autocomplete="off"></textarea></label>
+<details><summary>Diagnosis hint · List or set?</summary><div>
+<p>For each polynomial, compare the number of linear factors with
+the number of different roots. Test the switch of target separately.</p>
+</div></details>
+<details><summary>Compare my diagnoses</summary><div>
+<p>For the real cube root, going from ℝ to ℂ takes the count from one
+to three. Separable roots had been missing. For the square root of t,
+Ω is already algebraically closed. The count stays one.
+Ask whether the polynomial splits in the target and whether it is
+separable. Together these guarantee the full count.</p>
+</div></details>
+<a href="#cube">Back to the cube</a> · <a href="#maps">Try the map again</a>
+</section>
+<details class="evidence"><summary>Sources and evidence · contains answers</summary><div>
+<p>Roman IV, 2.0.0, pp. 68–69, equation (2.10) and Theorem 2.11(1–2).
+The arbitrary-target argument and both test fields are Archē material.
+Drafts awaiting independent review. Files open in another tab or download.</p>
+<ul>
+<li><a href="../atoms/root-choices/fld.choices.forced.proof.yaml" target="_blank" rel="noopener">Forced image</a></li>
+<li><a href="../atoms/root-choices/fld.choices.remainder.proof.yaml" target="_blank" rel="noopener">Division</a></li>
+<li><a href="../atoms/root-choices/fld.choices.product.proof.yaml" target="_blank" rel="noopener">Multiplication</a></li>
+<li><a href="../atoms/root-choices/fld.choices.unique.proof.yaml" target="_blank" rel="noopener">Substitution</a></li>
+<li><a href="../atoms/root-choices/fld.choices.count.proof.yaml" target="_blank" rel="noopener">Count</a></li>
+<li><a href="../atoms/root-choices/fld.choices.split.proof.yaml" target="_blank" rel="noopener">Split test</a></li>
+<li><a href="../atoms/root-choices/fld.choices.closed.proof.yaml" target="_blank" rel="noopener">Closed target</a></li>
+<li><a href="../atoms/root-choices/fld.choices.cube-test.proof.yaml" target="_blank" rel="noopener">Real calculation</a></li>
+<li><a href="../atoms/root-choices/x.fld.choices.cube.solution.yaml" target="_blank" rel="noopener">Cube solution</a></li>
+<li><a href="../atoms/root-choices/fld.choices.no-square.proof.yaml" target="_blank" rel="noopener">Degree difference</a></li>
+<li><a href="../atoms/root-choices/x.fld.choices.square.solution.yaml" target="_blank" rel="noopener">Square solution</a></li>
+<li><a href="../atoms/root-choices/fld.choices.shortcut.witness.yaml" target="_blank" rel="noopener">Witness</a></li>
+<li><a href="../atoms/root-choices/x.fld.choices.return.solution.yaml" target="_blank" rel="noopener">Comparison</a></li>
+</ul>
+<p><a href="../sources/F.p065-068.choices.json" target="_blank" rel="noopener">Source map</a> ·
+<a href="../evidence/root-choices.md" target="_blank" rel="noopener">Proof guide</a> ·
+<a href="../../lean/Arche/Lessons/RootChoices.lean" target="_blank" rel="noopener">Lean source</a> ·
+<a href="../../tests/root_choices.lean" target="_blank" rel="noopener">Import test</a></p>
+<a href="#test">Return to the image question</a>
+</div></details>
+</main>
+</html>

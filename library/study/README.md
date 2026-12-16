@@ -179,6 +179,13 @@ basis. Then join two families and construct a functional. The
 [evidence guide](../evidence/basis-extension.md) marks the exact result
 available for a trace calculation.
 
+[Where can the cube root go?](root-choices.html) asks for copies of a
+single number in three fields. [Start with an embedding](root-choices.html#maps)
+or [try the square](root-choices.html#square). The ring and coordinate
+detours open separately. Keep the original tab open for your notes.
+The [proof guide](../evidence/root-choices.md) includes the answers.
+The reading works offline with or without scripts.
+
 [How long is one letter?](tower-basis.html) asks you to print a
 message in a smaller field. Follow the coordinates detour in another
 tab or start at [the relay](tower-basis.html#relay). Then

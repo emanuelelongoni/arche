@@ -1,0 +1,32 @@
+id: fld.choices.remainder.proof
+kind: proof
+cluster: root-choices
+status: draft
+body: Reduce the length before evaluating. Divide p by m with remainder r. The multiple of m disappears
+  at a and the corresponding multiple of m^σ disappears at b. The short polynomial r is evaluated
+  by the coordinate rule. Thus T(p(a)) = T(r(a)) = r^σ(b) = p^σ(b).
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: remainder.proof
+references:
+- arche.choices.extension
+requires:
+- atom: fld.choices.substitute
+  capability: apply
+  reason: Evaluate the remainder using the prescribed basis images.
+- atom: fld.choices.rules
+  capability: apply
+  reason: Divide by m and discard multiples only at roots.
+proves: fld.choices.remainder
+steps:
+- id: divide
+  output: Take the remainder at both roots.
+- id: coordinates
+  output: Apply the rule for its short expression.
+  after:
+  - divide
+lean:
+  path: lean/Arche/Lessons/RootChoices.lean
+  declaration: Arche.RootChoices.longWord
+  scope: Reduce at both roots with aeval_modByMonic_eq_self_of_root, then use the power coordinate
+    evaluation lemma.

@@ -1,0 +1,19 @@
+id: fld.choices.cube-test
+kind: statement
+cluster: root-choices
+status: draft
+body: 'The real a = ∛2 has separable minimal polynomial X³ − 2 over ℚ and [ℚ(a) : ℚ] = 3. There
+  are zero, one and three embeddings fixing ℚ into ℚ, ℝ and ℂ respectively. The cubic splits neither
+  over ℝ nor over ℚ(a), so ℚ(a) is not normal over ℚ.'
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: cube-test
+references:
+- arche.choices.cube.answer
+requires:
+- atom: fld.choices.normal
+  capability: read
+  reason: Test the specific simple extension.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Read the field degree.

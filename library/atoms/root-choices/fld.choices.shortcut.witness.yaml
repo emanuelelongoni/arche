@@ -1,0 +1,73 @@
+id: fld.choices.shortcut.witness
+kind: witness
+cluster: root-choices
+status: draft
+body: Adjoin one square root of t in Ω. Its minimal polynomial is X² − t by the nonsquare and prime-exponent
+  tests. Its degree gives two basis positions. In characteristic two X² − t = (X − b)². Every root
+  y satisfies (y − b)² = 0, hence y = b. Thus there is exactly one embedding. The split count detects
+  inseparability. One square already lies in the base, so the extension is purely inseparable and
+  therefore normal.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: shortcut.witness
+references:
+- arche.choices.square.answer
+requires:
+- atom: fld.choices.fractions
+  capability: read
+  reason: Choose b with b² = t in Ω.
+- atom: fld.choices.square-law
+  capability: apply
+  reason: Factor the polynomial after adjoining b and test the difference of two roots.
+- atom: fld.choices.no-square
+  capability: apply
+  reason: Check the prime-exponent hypothesis in K.
+- atom: fld.choices.binomial
+  capability: apply
+  reason: Identify the minimal polynomial.
+- atom: fld.choices.powers
+  capability: apply
+  reason: Measure the extension degree.
+- atom: fld.choices.count
+  capability: apply
+  reason: Turn one distinct root into one embedding.
+- atom: fld.choices.split
+  capability: apply
+  reason: Deduce inseparability from the short count despite splitting.
+- atom: fld.choices.pure-test
+  capability: apply
+  reason: Pass from one generator to all elements and conclude normality.
+refutes: fld.choices.shortcut
+object: fld.choices.fractions
+steps:
+- id: choose
+  output: Take b with b² = t in Ω.
+- id: minimum
+  output: Use the irreducible quadratic and degree two.
+  after:
+  - choose
+- id: factor
+  output: Write it as (X − b)².
+  after:
+  - minimum
+- id: count
+  output: The only possible root gives one map.
+  after:
+  - factor
+- id: short
+  output: The split polynomial is inseparable.
+  after:
+  - count
+- id: pure
+  output: The generator criterion gives pure inseparability and normality.
+  after:
+  - short
+lean:
+  path: lean/Arche/Lessons/RootChoices.lean
+  declaration: Arche.RootChoices.repeated
+  scope: Construct b in the algebraic closure. squareCase proves all conclusions for any such b.
+relations:
+- relation: contrasts-with
+  target: lin.swap.separable
+  reason: A quadratic example in characteristic two with a different base and a repeated root. The
+    finite-field question has its own proof.

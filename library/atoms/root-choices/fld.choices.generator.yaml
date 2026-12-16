@@ -1,0 +1,16 @@
+id: fld.choices.generator
+kind: definition
+cluster: root-choices
+status: draft
+body: Write K(a) for the least field containing K and a. Assume a is algebraic, so a nonzero polynomial
+  over K vanishes there. Its minimal polynomial m is the monic one of least degree vanishing there.
+  Write p^σ for p with each coefficient carried by σ.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: generator
+references:
+- F.p065-068.choices
+requires:
+- atom: fld.choices.embedding
+  capability: read
+  reason: Keep the action on coefficients fixed throughout substitution.

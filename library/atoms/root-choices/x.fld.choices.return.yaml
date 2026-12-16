@@ -1,0 +1,21 @@
+id: x.fld.choices.return
+kind: problem
+cluster: root-choices
+status: draft
+body: Compare the real cube root copied into ℝ with the square root of t copied into Ω. Which count
+  changes on using ℂ and Ω as targets? When can we trust the degree?
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: return
+references:
+- arche.choices.return
+requires:
+- atom: fld.choices.fractions
+  capability: read
+  reason: Keep the same closure and characteristic.
+- atom: fld.choices.generator
+  capability: read
+  reason: Compare simple extensions with their base maps fixed.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Read each degree relative to its own base.

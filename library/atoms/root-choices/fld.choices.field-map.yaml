@@ -1,0 +1,23 @@
+id: fld.choices.field-map
+kind: statement
+cluster: root-choices
+status: draft
+body: Every unital ring map between fields is injective.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: field-map
+references:
+- arche.choices.extension
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Require nonzero unit and inverses in the fields.
+- atom: ring.forced.map
+  capability: read
+  reason: Include preservation of 1.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Read the conclusion.
+annotations:
+  quoted:
+  - RingHom.injective for a field source and nontrivial target.

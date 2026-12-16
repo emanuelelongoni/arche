@@ -1,0 +1,29 @@
+id: fld.choices.forced.proof
+kind: proof
+cluster: root-choices
+status: draft
+body: Follow evaluation through the embedding. Any polynomial in a is built from coefficients and
+  a by sums and products, so it goes to the transported polynomial at b. In particular m(a) = 0
+  goes to m^σ(b) = 0.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: forced.proof
+references:
+- F.p065-068.choices
+requires:
+- atom: fld.choices.rules
+  capability: apply
+  reason: Apply the compatibility of evaluation with the field map.
+proves: fld.choices.forced
+steps:
+- id: transport
+  output: Evaluation commutes with the map.
+- id: vanish
+  output: The transported minimal polynomial vanishes at the image.
+  after:
+  - transport
+lean:
+  path: lean/Arche/Lessons/RootChoices.lean
+  declaration: Arche.RootChoices.forced
+  scope: For any algebra map out of the generated field, apply aeval_algHom_apply at the minimal
+    polynomial.

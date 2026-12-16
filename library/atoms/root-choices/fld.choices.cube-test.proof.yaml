@@ -1,0 +1,63 @@
+id: fld.choices.cube-test.proof
+kind: proof
+cluster: root-choices
+status: draft
+body: Compare the same equation in three targets. Cubing is injective on ℝ and the one solution
+  a is irrational. Thus 2 is no rational cube. The prime-exponent test gives the cubic as minimal,
+  hence degree three. It is separable in characteristic zero. The image test excludes ℚ and the
+  root bijection gives one map to ℝ. In ℂ splitting gives the full three. Splitting over ℝ would
+  force three real roots, so it fails. Splitting over the real subfield ℚ(a) would persist in ℝ.
+  Its failure at the generator rules out normality.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: cube-test.proof
+references:
+- arche.choices.cube.answer
+requires:
+- atom: fld.choices.real-facts
+  capability: apply
+  reason: Check the count of real roots, exclude rational ones, use separability, split over ℂ and
+    transport splitting.
+- atom: fld.choices.binomial
+  capability: apply
+  reason: Use the absence of a rational cube root to identify the minimal polynomial.
+- atom: fld.choices.powers
+  capability: apply
+  reason: Read off degree three.
+- atom: fld.choices.forced
+  capability: apply
+  reason: Exclude a rational image.
+- atom: fld.choices.count
+  capability: apply
+  reason: Count the sole real choice.
+- atom: fld.choices.split
+  capability: apply
+  reason: Check the full count in ℂ and the consequence of hypothetical splitting over ℝ.
+- atom: fld.choices.normal
+  capability: apply
+  reason: Use failure at the generator.
+proves: fld.choices.cube-test
+steps:
+- id: real
+  output: Cubing gives one real root, which is irrational.
+- id: degree
+  output: The separable cubic is minimal and the extension degree is three.
+  after:
+  - real
+- id: targets
+  output: No rational image, one real image, three complex images.
+  after:
+  - degree
+- id: split
+  output: Splitting fails in ℝ and hence in ℚ(a).
+  after:
+  - targets
+- id: normal
+  output: This irreducible with a root witnesses failure of normality.
+  after:
+  - split
+lean:
+  path: lean/Arche/Lessons/RootChoices.lean
+  declaration: Arche.RootChoices.threeTargets
+  scope: The rational map type is empty. Both positive counts, the degree, separability, both splitting
+    failures and failure of normality are simultaneous conclusions.

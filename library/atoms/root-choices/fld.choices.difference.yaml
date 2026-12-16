@@ -1,0 +1,18 @@
+id: fld.choices.difference
+kind: statement
+cluster: root-choices
+status: draft
+body: For a nonzero rational function use degree of numerator minus degree of denominator. This
+  integer adds under products of nonzero rational functions and is 1 at t.
+source:
+  path: library/sources/F.p065-068.choices.json
+  part: difference
+references:
+- arche.choices.square.answer
+requires:
+- atom: fld.choices.fractions
+  capability: read
+  reason: Use polynomial degrees in t.
+annotations:
+  quoted:
+  - RatFunc.intDegree_mul and RatFunc.intDegree_X.

@@ -102,3 +102,20 @@ example (N : ∀ F : Set X, IsClosed F → Protect F)
       (∀ x ∈ B, reading V x = 1) ∧
       (∀ t, IsOpen (reading V ⁻¹' Ioi t) ∧ IsOpen (reading V ⁻¹' Iio t)) ∧
       Continuous (reading V) := dialAnswer N a b d
+
+-- Even at the thresholds themselves these two unions have no indices.
+example (t : ℝ) (ht : t ≤ 0) : reading U ⁻¹' Iio t = ∅ := by
+  rw [low U t (ht.trans zero_le_one)]
+  apply eq_empty_of_forall_notMem
+  intro x h
+  simp only [mem_iUnion] at h
+  obtain ⟨n,k,hk,_⟩ := h
+  exact (hk.trans_le ht).not_ge (by unfold mark; positivity)
+
+example (nest : Nested U) (t : ℝ) (ht : 1 ≤ t) : reading U ⁻¹' Ioi t = ∅ := by
+  rw [high U nest t (zero_le_one.trans ht)]
+  apply eq_empty_of_forall_notMem
+  intro x h
+  simp only [mem_iUnion] at h
+  obtain ⟨n,k,⟨lo,hi⟩,_⟩ := h
+  exact (lo.trans hi).not_ge ht

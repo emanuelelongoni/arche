@@ -1,0 +1,18 @@
+id: top.baire.puncture
+kind: statement
+cluster: top-baire
+status: draft
+body: On a densely ordered line without endpoints with its order topology, the complement of any
+  one point is open and dense.
+source:
+  path: library/sources/B.x3.10.json
+  part: puncture
+references:
+- arche.baire.failure
+requires:
+- atom: top.baire.order
+  capability: read
+  reason: Read interval neighbourhoods, the absence of endpoints and order density.
+- atom: top.base.dense
+  capability: read
+  reason: Read topological density separately.

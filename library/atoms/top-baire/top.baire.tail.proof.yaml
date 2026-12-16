@@ -1,0 +1,33 @@
+id: top.baire.tail.proof
+kind: proof
+cluster: top-baire
+status: draft
+body: Look backwards. Bⱼ₊₁ lies inside its closure, hence in Bⱼ. Induction gives Bᵢ ⊆ Bₙ for i
+  ≥ n. The positive radius puts xᵢ in Bᵢ.
+source:
+  path: library/sources/B.x3.10.json
+  part: tail.proof
+references:
+- arche.baire.method
+requires:
+- atom: top.baire.plan
+  capability: apply
+  reason: At descend use the successor inclusion.
+- atom: top.family.compact
+  capability: apply
+  reason: At descend put a set inside its closure.
+- atom: top.base.metric
+  capability: apply
+  reason: At centre use the positive radius.
+proves: top.baire.tail
+steps:
+- id: descend
+  output: The balls decrease by the closure constraint.
+- id: centre
+  output: Use the last centre in its own ball.
+  after:
+  - descend
+lean:
+  path: lean/Arche/Lessons/Baire.lean
+  declaration: Arche.Baire.tail
+  scope: Uses induction on the index inequality, including i = n.

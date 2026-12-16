@@ -1,0 +1,22 @@
+id: top.baire.plan
+kind: definition
+cluster: top-baire
+status: draft
+body: For a sequence Gₙ of subsets and an initial region W in a metric space, a plan consists
+  of centres xₙ and radii 0 < rₙ ≤ 1/(n+1). Write Bₙ = B(xₙ,rₙ). Require cl B₀ ⊆ W ∩ G₀ and cl
+  Bₙ₊₁ ⊆ Bₙ ∩ Gₙ₊₁ for every n ≥ 0.
+source:
+  path: library/sources/B.x3.10.json
+  part: plan
+references:
+- arche.baire.method
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: Read the strict inequality in Bₙ.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness in the ambient metric space for both closure constraints.
+- atom: top.family.compact
+  capability: read
+  reason: Read the two closure constraints.

@@ -1,0 +1,29 @@
+id: top.baire.rational-hint2
+kind: explanation
+cluster: top-baire
+status: draft
+body: Begin in ℚ. Put each new ball inside the preceding ball and the next Gₙ. Try a
+  radius at most 1/(n+1). A set is closed if its complement in ℚ is open. Can even the
+  closure, the smallest closed superset of the ball, fit inside both regions? What
+  would a rational limit have to avoid?
+source:
+  path: library/sources/B.x3.10.json
+  part: rational-hint2
+references:
+- arche.baire.line
+requires:
+- atom: top.baire.rationals
+  capability: read
+  reason: Work in the rational line.
+- atom: top.base.metric
+  capability: read
+  reason: Read balls of positive radius.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Test complements in ℚ when reading the closure of a rational ball.
+- atom: top.family.compact
+  capability: read
+  reason: Read closure as least closed superset.
+- atom: top.baire.sequences
+  capability: read
+  reason: Interpret a candidate limit in ℚ.

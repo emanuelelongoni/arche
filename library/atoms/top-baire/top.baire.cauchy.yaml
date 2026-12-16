@@ -1,0 +1,17 @@
+id: top.baire.cauchy
+kind: statement
+cluster: top-baire
+status: draft
+body: The centres of any plan form a Cauchy sequence.
+source:
+  path: library/sources/B.x3.10.json
+  part: cauchy
+references:
+- arche.baire.method
+requires:
+- atom: top.baire.plan
+  capability: read
+  reason: Read the specified radii and centres.
+- atom: top.baire.sequences
+  capability: read
+  reason: Read the Cauchy test.

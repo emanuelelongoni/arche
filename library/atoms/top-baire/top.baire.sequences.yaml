@@ -1,0 +1,18 @@
+id: top.baire.sequences
+kind: definition
+cluster: top-baire
+status: draft
+body: In a metric space a sequence x₀,x₁,… is Cauchy if for every ε > 0 there is N with d(xᵢ,xⱼ)
+  < ε whenever i,j ≥ N. It converges to p if for every ε > 0 eventually d(xᵢ,p) < ε.
+source:
+  path: library/sources/B.x3.10.json
+  part: sequences
+references:
+- arche.baire.method
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: Interpret all distances in the given space.
+annotations:
+  quoted:
+  - Metric.cauchySeq_iff and Metric.tendsto_atTop give the two metric tests.

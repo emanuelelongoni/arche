@@ -1,0 +1,20 @@
+id: top.baire.closed-limit
+kind: statement
+cluster: top-baire
+status: draft
+body: A closed subset of a metric space contains any limit of a sequence eventually in it.
+source:
+  path: library/sources/B.x3.10.json
+  part: closed-limit
+references:
+- arche.baire.method
+requires:
+- atom: top.sep.closed-set
+  capability: read
+  reason: Read closedness by open complement.
+- atom: top.baire.sequences
+  capability: read
+  reason: Read convergence and eventual membership.
+annotations:
+  quoted:
+  - Use IsClosed.mem_of_tendsto with the filter of tails of ℕ.

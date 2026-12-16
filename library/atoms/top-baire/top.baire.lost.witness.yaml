@@ -1,0 +1,79 @@
+id: top.baire.lost.witness
+kind: witness
+cluster: top-baire
+status: draft
+body: Take a surjective list q of the rationals. The complements Gₙ of the listed singletons are
+  dense opens. The intersection omits every rational, so it misses all of ℚ, an open containing
+  0. Start a plan with W = ℚ. Its centres from turn n on belong to Bₙ ⊆ cl Bₙ ⊆ Gₙ. They form
+  a Cauchy sequence. Any rational limit would be in every Gₙ, impossible. Thus ℚ is incomplete.
+source:
+  path: library/sources/B.x3.10.json
+  part: lost.witness
+references:
+- arche.baire.failure
+requires:
+- atom: top.baire.rationals
+  capability: apply
+  reason: At list use nonempty countability and the ordinary rational topology.
+- atom: top.baire.count
+  capability: apply
+  reason: At list take a surjection from ℕ.
+- atom: top.baire.puncture.proof
+  capability: apply
+  reason: At delete use the interval argument on ℚ.
+- atom: top.base.dense
+  capability: apply
+  reason: At empty test density against the entire space.
+- atom: top.limits.continuity
+  capability: apply
+  reason: At empty the entire space is open.
+- atom: top.baire.build.proof
+  capability: apply
+  reason: At run take W = ℚ to get the same balls.
+- atom: top.baire.tail.proof
+  capability: apply
+  reason: At avoid keep all subsequent centres in Bₙ.
+- atom: top.family.compact
+  capability: apply
+  reason: At avoid put Bₙ inside its closure.
+- atom: top.baire.plan
+  capability: apply
+  reason: At avoid use the initial and later closure promises.
+- atom: top.baire.cauchy.proof
+  capability: apply
+  reason: At run use the pairwise estimate.
+- atom: top.baire.keep.proof
+  capability: apply
+  reason: At exclude any limit in this space would meet every constraint.
+- atom: top.baire.complete
+  capability: apply
+  reason: At exclude use the contrapositive of completeness.
+refutes: top.baire.lost
+steps:
+- id: list
+  output: Enumerate all of ℚ.
+- id: delete
+  output: Each permitted region is open and dense.
+  after:
+  - list
+- id: empty
+  output: Every rational is deleted at some index, so even ℚ misses the intersection.
+  after:
+  - delete
+- id: run
+  output: Obtain Cauchy centres of a plan starting in ℚ.
+  after:
+  - empty
+- id: avoid
+  output: The centres avoid qₙ from index n onwards.
+  after:
+  - run
+- id: exclude
+  output: No limit is possible in ℚ, so this space is incomplete.
+  after:
+  - avoid
+lean:
+  path: lean/Arche/Lessons/Baire.lean
+  declaration: Arche.Baire.lost
+  scope: Includes a surjective rational list, empty and non-dense intersection, a plan whose Cauchy
+    centres avoid each point and have no limit, and incompleteness.

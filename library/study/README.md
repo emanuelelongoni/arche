@@ -68,6 +68,13 @@ reminders open in other tabs. Close them to resume your notes. Notes
 last until reload. The [proof guide](../evidence/internal-groups.md)
 connects the diagrams to their Lean declarations and includes answers.
 
+In [How many folders?](forks.html), match captions across two editions
+of a photo catalogue. Try a filing plan or start at
+[the two constructions](forks.html#maps). Visit the class test in a new
+tab, then close it and [try the print run](forks.html#press). Return to
+the archivist with a row to check. Notes last until reload. The
+[proof guide](../evidence/forks.md) includes the solutions.
+
 In [Which stamp goes on the ticket?](set-quotients.html), try the
 clerk’s instruction or [compare the two quotients](set-quotients.html#comparison).
 Use Aluffi’s class formula or the two factorisation laws. Then change
@@ -393,6 +400,7 @@ lake env lean ../tests/round_trips.lean
 lake env lean ../tests/opposite.lean
 lake env lean ../tests/pair_codes.lean
 lake env lean ../tests/internal_groups.lean
+lake env lean ../tests/forks.lean
 lake env lean ../tests/set_quotients.lean
 lake env lean ../tests/evaluation.lean
 lake env lean ../tests/family.lean

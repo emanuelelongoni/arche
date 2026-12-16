@@ -1,0 +1,44 @@
+id: cat.forks.press.solution
+kind: solution
+cluster: cat-forks
+status: draft
+body: Row 2 forces c to have b’s red. The repaired sequence red, red, red, blue agrees on
+  all rows, so there is exactly one instruction on classes. Its values are red on [a] and
+  blue on [d]. The constant map works as an instruction too. But no further map could recover
+  both distinct outputs of the repaired order from its single value, so it cannot serve
+  as coequaliser.
+source:
+  path: library/sources/S.p161-163.labels.json
+  part: press.solution
+references:
+- arche.forks.press.answer
+requires:
+- atom: cat.forks.ledger
+  capability: apply
+  reason: Read row 2 to force the change and check all three rows.
+- atom: cat.forks.coequaliser
+  capability: apply
+  reason: Assign each successful order to the classes uniquely.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Compute the instruction at the classes of a and d.
+- atom: cat.forks.discount.witness
+  capability: apply
+  reason: Reject the singleton as universal by trying to recover the repaired order.
+solves: cat.forks.press
+steps:
+- id: fix
+  output: Row 2 forces c.
+- id: print
+  output: Check the three rows and obtain the unique factor.
+  after:
+  - fix
+- id: discount
+  output: Try recovering that order from a single colour.
+  after:
+  - print
+lean:
+  declaration: Arche.Forks.press
+  path: lean/Arche/Lessons/Category/Forks.lean
+  scope: Repair forced at c, pointwise colours, unique factor with its two values, and all
+    parts of the discount witness.

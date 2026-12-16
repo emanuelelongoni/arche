@@ -1,0 +1,29 @@
+id: cat.forks.descent.proof
+kind: proof
+cluster: cat-forks
+status: draft
+body: A factor sends the equal classes on each row to equal outputs. Conversely, when every
+  row agrees the coequaliser supplies the required factor.
+source:
+  path: library/sources/S.p161-163.labels.json
+  part: descent.proof
+references:
+- arche.forks.maps.answer
+requires:
+- atom: cat.forks.coequaliser
+  capability: apply
+  reason: Use the commuting equation for necessity and universal factorisation for sufficiency.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Evaluate the composite at the two entries in a common row.
+proves: cat.forks.descent
+steps:
+- id: necessary
+  output: Apply the proposed factor to equal classes.
+- id: sufficient
+  output: Use existence from the unique factor.
+lean:
+  declaration: Arche.Forks.descends
+  path: lean/Arche/Lessons/Category/Forks.lean
+  scope: Both implications for existence of any factor, without assuming row agreement in
+    advance.

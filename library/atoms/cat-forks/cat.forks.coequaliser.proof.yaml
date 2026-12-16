@@ -1,0 +1,42 @@
+id: cat.forks.coequaliser.proof
+kind: proof
+cluster: cat-forks
+status: draft
+body: Force the answer and check consistency. Each row makes its entries related, hence
+  q sends them to equal classes. For an arbitrary cofork k, the row argument gives equal
+  outputs on the whole equivalence closure. Use the class factorisation. Every class has
+  a name, so u([y]) must be k(y). Equal class names imply related inputs and thus equal
+  outputs. The prescription defines the unique u with u ∘ q = k.
+source:
+  path: library/sources/S.p161-163.labels.json
+  part: coequaliser.proof
+references:
+- arche.forks.maps.answer
+requires:
+- atom: cat.forks.generated
+  capability: apply
+  reason: Include the two entries of each row.
+- atom: cat.quotients.class-test
+  capability: apply
+  reason: Convert relatedness to class equality for q.
+- atom: cat.forks.labels
+  capability: apply
+  reason: Convert the equation for k into the eligibility condition.
+- atom: cat.quotients.class-law
+  capability: apply
+  reason: Use only the unique function with the specified values on all classes.
+proves: cat.forks.coequaliser
+steps:
+- id: commute
+  output: The relation contains each row.
+- id: labels
+  output: The row equation implies eligibility.
+- id: class
+  output: Force the values then check independence via the class law.
+  after:
+  - labels
+lean:
+  declaration: Arche.Forks.coequaliser
+  path: lean/Arche/Lessons/Category/Forks.lean
+  scope: Projection onto all classes of the generated relation in Set, including commutativity
+    and the full unique factorisation over all targets.

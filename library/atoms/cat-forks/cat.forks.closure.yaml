@@ -1,0 +1,25 @@
+id: cat.forks.closure
+kind: construction
+cluster: cat-forks
+status: draft
+body: For a relation P on Y put y ∼ z when every equivalence relation containing P relates
+  y and z. Every pair of P survives. Each candidate relates y to itself and reverses matches.
+  If all relate y to z and z to w, each relates y to w. Thus ∼ is an equivalence relation,
+  and by construction it lies inside every candidate.
+source:
+  path: library/sources/S.p149-152.forks.json
+  part: closure
+references:
+- S.p149-152.forks
+requires:
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: Check all three laws in each candidate.
+- atom: cat.quotients.sets
+  capability: read
+  reason: Interpret inclusion as passing every pair to the larger relation.
+lean:
+  declaration: Arche.Forks.equivClosure
+  path: lean/Arche/Lessons/Category/Forks.lean
+  scope: Setoid defined by universal quantification over supersets. The contains lemma checks
+    inclusion of P.

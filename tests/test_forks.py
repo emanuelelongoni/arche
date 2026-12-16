@@ -1,0 +1,46 @@
+"""Follow the photographer's problems back through the printed Set arguments."""
+
+import json
+
+from conftest import run_tool
+
+
+def read(key):
+    result = run_tool("source.py", key)
+    assert result.returncode == 0, result.stderr + result.stdout
+    return json.loads(result.stdout)
+
+
+def test_separate_the_projected_relation_from_the_generated_one():
+    record = read("cat.forks.respects.proof")
+    assert record["unit"] == "S.p149-152.forks"
+    assert record["occurrences"]["S.p149-152.projected"]["pdf"] == [149, 149]
+    assert record["occurrences"]["S.p149-152.respects"]["label"] == "Theorem 63"
+    assert record["appearances"] == ["S.p149-152.kernel-proof"]
+    pairs = read("cat.forks.raw.witness")
+    assert pairs["appearances"] == ["arche.forks.filing.answer"]
+    assert pairs["atoms"]["cat.forks.raw.witness"]["kind"] == "witness"
+    assert pairs["atoms"]["cat.forks.raw"]["kind"] == "refuted-claim"
+
+
+def coverage(unit):
+    result = run_tool("work.py", "coverage", "--edition", "S", "--unit", unit)
+    assert result.returncode == 0, result.stderr + result.stdout
+    return json.loads(result.stdout)
+
+
+def test_trace_both_directions_and_the_new_print_order():
+    fork = read("cat.forks.equaliser.proof")
+    assert fork["occurrences"]["S.p153-156.inclusion"]["pdf"] == [155, 155]
+    assert fork["occurrences"]["S.p153-156.universal"]["printed"] == [136, 137]
+    cofork = read("cat.forks.coequaliser.proof")
+    assert cofork["occurrences"]["S.p161-163.exists"]["label"] == "Theorem 73"
+    assert cofork["appearances"] == ["arche.forks.maps.answer"]
+    assert read("cat.forks.discount.witness")["appearances"] == ["arche.forks.press.answer"]
+    for unit, name, tasks in [
+        ("S.p149-152", "forks", ["filing"]),
+        ("S.p161-163", "labels", ["maps", "press"]),
+    ]:
+        detail = coverage(unit)["detail"]["passage_maps"][unit + "." + name]
+        for task in tasks:
+            assert detail["parts"][task]["solutions"] == ["cat.forks." + task + ".solution"]

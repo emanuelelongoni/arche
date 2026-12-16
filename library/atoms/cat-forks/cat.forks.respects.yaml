@@ -1,0 +1,20 @@
+id: cat.forks.respects
+kind: statement
+cluster: cat-forks
+status: draft
+body: Let P be any relation on Y. A function k ∶ Y → Z respects P if y P z implies k(y)
+  = k(z). If k respects P then it respects the equivalence closure of P.
+source:
+  path: library/sources/S.p149-152.forks.json
+  part: respects
+references:
+- S.p149-152.kernel
+- S.p149-152.respect
+- S.p149-152.respects
+requires:
+- atom: cat.forks.closure
+  capability: read
+  reason: Identify which new pairs must be tested.
+- atom: cat.quotients.maps
+  capability: read
+  reason: Compare values of one function.

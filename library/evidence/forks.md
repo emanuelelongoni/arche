@@ -1,0 +1,170 @@
+# How many folders?
+
+[Try the ledger](../study/forks.html) before reading this guide. It includes
+answers. M019 [#182](https://github.com/emanuelelongoni/arche/issues/182)
+under [#170](https://github.com/emanuelelongoni/arche/issues/170).
+Opening key `M019/S.p149-152/forks/closure`.
+
+## Reading and blueprint
+
+A single photograph can oblige two names to share a folder. What if
+the names never occur on the same row? Find the forced matches, then put
+a limit on them by staging a possible photograph collection. A function
+that respects every row can be printed from the folders. The printer’s
+discount tests whether that property alone entitles it to replace them.
+
+* [Three photographs](../study/forks.html#list) need only matching letters.
+  Read the old entry first, even though sharing a folder treats the
+  two ends alike. The first hint suggests following a name, the second
+  asks for a possible cast. Different consistent casts are allowed.
+  Distinguish a possible identification from one the rows require.
+* [Two constructions](../study/forks.html#maps) start afresh with
+  functions. The guided reading supplies relations, equivalence and
+  [the class test](../atoms/cat-quotients/cat.quotients.class-test.proof.yaml).
+  The short reading states that test. The first hint calls on equality
+  of outputs, the second on the defining laws of an equivalence relation
+  and a fork. Write the triangle even if the answer seems obvious.
+  Visit [Aluffi’s class test](../study/set-quotients.html#comparison)
+  and return by closing that tab. In Aluffi the single function on A
+  supplies an equivalence relation. Here the two maps **into** Y supply
+  pairs. Only after closure can we use the same test and factorisation.
+* [The print run](../study/forks.html#press) keeps the table available
+  in text. The first hint uses row reading, the second uses composition.
+  A printer that discards every distinction passes the cofork test.
+  Recover the first order after repairing it to see why existence fails.
+  Return to the archivist and name the failing row and the indirect pair.
+* Notes remain in the tab until reload. No assessment is inferred.
+  Native disclosures work without script but browser Find may open an
+  answer. With the shared reader script a closed solution is outside
+  Find. The tests exercise narrow displays, keyboard return, the alternate
+  start, the reversible detour, progressive help and evidence downloads.
+
+[Cluster inventory](../clusters/cat-forks.json) ·
+[30 draft atoms](../atoms/cat-forks/). Each solution uses the proof
+steps named below. The class result uses the function part of
+[Claim 5.5](../atoms/cat-quotients/cat.quotients.class-law.proof.yaml)
+from [M048](set-quotients.md), with the same literal subsets and order of
+arguments. No comparison with an image, initial-object isomorphism
+or arbitrary bijection is needed. The test in [M017](pair-codes.md)
+uses two projections and unrestricted pairs of maps. The entering
+map for the equaliser is required to satisfy an equation. The product
+argument is a comparison for readers, never an admission requirement.
+
+The legacy [map on classes](../atoms/order/grp.order.well-defined-map.yaml)
+starts with a given relation and also treats images and injectivity.
+The [equaliser subgroup](../atoms/homomorphisms/grp.homs.determined-on-generators.proof-equaliser-subgroup.yaml)
+works with group structure and generation. Neither its target nor the
+[quotient group law](../atoms/homomorphisms/grp.homs.quotient-universal-property.yaml)
+settles the Set tests here. The crosswalk, pending targets and claims
+consulted for #182 produced no further exact match. All prior IDs and
+migration ledgers stay in place.
+
+## What to inspect
+
+Open [Forks.lean](../../lean/Arche/Lessons/Category/Forks.lean) and
+[the public import](../../tests/forks.lean). The namespace is `Arche.Forks`.
+Set means types in any one fixed universe with functions as maps.
+No nonemptiness or finiteness hypothesis enters the general theorems.
+The three photos, four names, two colours and one discount colour
+use enumerated types. No claim concerns minimality or learner outcomes.
+
+| Argument | Lean route |
+| --- | --- |
+| [Least relation](../atoms/cat-forks/cat.forks.closure.yaml), [Theorem 63](../atoms/cat-forks/cat.forks.respects.proof.yaml) and [rows](../atoms/cat-forks/cat.forks.labels.proof.yaml) | `equivClosure` checks the three laws on the intersection. Its definition gives leastness. `contains` includes the given pairs. `respectsClosure` tests the kernel `SetQuotients.same`. `respectsRows` uses the common input to supply the raw-pair hypothesis. |
+| [Ledger](../atoms/cat-forks/cat.forks.filing.solution.yaml) | `entries` gives the raw list both ways. `missing` checks the two links and excludes the third. `folders` uses transitivity and then the two-sitter test to compute both literal classes, all projection values and exhaustion. `conflict` checks both sampled rows, [a] = [c], opposite orders, impossibility and the missed row. `unchanged` isolates 3. `filing` assembles them. |
+| [Universal quotient](../atoms/cat-forks/cat.forks.coequaliser.proof.yaml) and [criterion](../atoms/cat-forks/cat.forks.descent.proof.yaml) | `coequaliser` uses `atRow` and the class test, then applies `respectsRows` and [`classLaw`](../../lean/Arche/Lessons/Category/SetQuotients.lean). The latter uses `forced` before `formula`, giving the required output before independence. `descends` also applies a proposed factor to equal classes for necessity. |
+| [Universal inclusion](../atoms/cat-forks/cat.forks.equaliser.proof.yaml) and [maps task](../atoms/cat-forks/cat.forks.maps.solution.yaml) | `equaliser` checks the fork by membership. `lands` supplies the membership proof for each value of `restrict`. Subtype equality gives uniqueness from the triangle. `bothTests` combines the universal results with `folders` and `unchanged`. |
+| [Print run](../atoms/cat-forks/cat.forks.press.solution.yaml) and [discount](../atoms/cat-forks/cat.forks.discount.witness.yaml) | `repairOrder` forces the colour at c, checks all values and rows, obtains the unique factor and evaluates any factor at [a] and [d]. `discount` checks the one-colour map, descends it, then contradicts existence for the repaired order by comparing a and d. `press` combines both. |
+
+The import checks exact types and key dependencies. The two
+`#check_failure` commands intentionally reject the proposed row equality
+by reflexivity and a reversed composite. Theorem 63 and the row implication
+use no axioms. The equaliser uses `Quot.sound`, the raw witness `propext`.
+The folder computation and failed order use both. Universal factorisation,
+the criterion, printing and the combined maps task additionally use
+`Classical.choice`. The class construction in M048 chooses the unique
+output of a graph. No choice of representatives is a hypothesis.
+These are formal checks by the writer. Small cases are proved in Lean.
+There is no separate Sage replay.
+
+## Smith in reading order and remaining work
+
+Peter Smith, *Introducing Category Theory*, third edition 3.4a.
+The supplied PDF matched edition S by SHA-256. The three public records
+give the physical pages, printed pages and positions in points from the
+top. The numbers below are physical, with print in parentheses. All four
+passage surveys stay open. Continue under #182 with the indicated keys.
+
+* [S.p149-152](../sources/S.p149-152.forks.json) (131–134).
+  §16.1(a–c), Definitions 62–65, Theorem 63 with its kernel proof,
+  and the implication from a commuting postcomposition to containment.
+  The directed relation and closure are distinct. Archē supplies the
+  intersection construction and photographs. Next independent unit
+  `M019/S.p149-152/projections/related-pairs` starts after Definition 64
+  on 149. Project the set of related pairs onto its two coordinates.
+  Show raw equality in both directions and then equality after closure.
+  Keep the empty case, distinguish the two projections from the product
+  of all pairs, check the pairing convention with #180 and give practice
+  recovering a relation. No dependency on Chapter 17.
+  `M019/S.p149-152/schemes/triangle` retains §16.1(c)’s kernel question
+  and constant counterexample, the quotient scheme of Definition 5*,
+  both directions of Theorem 64 and the bijection of Theorem 65. In
+  the converse test spare values even when the source is empty.
+  Preserve the opening group motivation, notes 1–2 and the diagrams.
+  `M019/S.p149-152/kernel/universal` starts Theorem 66 on 152. Track the
+  deferred question and return on 153, including the direction from
+  respect for the closure back to commutation.
+* [S.p153-156](../sources/S.p153-156.rows.json) (135–138).
+  Backlink to Theorem 66, its diagram, proof and note 3 on 153.
+  Here §§17.1–2, Definitions 66–68 and Example (1) are specialised to
+  Set. `M019/S.p153-156/structured/entering` keeps general forks,
+  the initial duality motivation, note 1, Mon and its separation
+  assumption, Top with the subspace topology and the Grp kernel example
+  into 157. Coordinate the latter with M084.q02.
+* **S.p157-160** (139–142) has no new source map.
+  Backlink on 157 to the kernel. `M019/S.p157-160/comparison/forks`
+  keeps the arrow convention, Theorem 67 by both routes, Definition 69
+  and the size qualifications. `M019/S.p157-160/challenges/parallel`
+  keeps the four challenges on 159 as q01–q04 and the two bonus tasks
+  in note 4. Separate the preorder and one-object group, monicity and
+  epic equaliser claims, characteristic functions and idempotents.
+  The last two answers run into 161–162.
+* [S.p161-163](../sources/S.p161-163.labels.json) (143–145).
+  Backlink to q03–q04, including the question on image containment
+  and the stability of the agreement subset under the idempotent.
+  §§17.5–6, Definitions 70–71 in Set, arrow direction, the converse
+  following Theorem 72 and the existence claim of Theorem 73 are used.
+  The detailed proof from the class law and both print questions are
+  Archē’s. `M019/S.p161-163/schemes/recognition` still owes Theorem 72
+  for an arbitrary coequaliser via Theorem 66. The construction here
+  supplies one universal choice. `M019/S.p161-163/dual/structured`
+  retains the general cofork definitions, dual uniqueness and epic
+  arguments, the Grp congruence and the final Top question. Distinguish
+  set equivalence from compatibility with operations.
+
+## Replay
+
+From the repository root with the [preview setup](../study/README.md)
+and the pinned Lake environment run
+
+```sh
+NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/forks.test.cjs tests/set-quotients.test.cjs tests/pair-codes.test.cjs
+python3 tools/source.py S.p149-152.forks
+python3 tools/source.py cat.forks.equaliser.proof
+python3 tools/source.py cat.forks.coequaliser.proof
+python3 tools/work.py coverage --edition S --unit S.p161-163
+python3 tools/validate_atoms.py --report
+python3 tools/validate.py
+python3 tools/gen_anchor_check.py --check
+python3 -m pytest -q tests
+cd lean
+export LEAN_NUM_THREADS=2
+lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda
+lake env lean ../tests/forks.lean
+```
+
+Writer checks used Lean 4.37.0-rc1 and a private copy of pinned dependencies.
+Coverage records scope the six proof imports. The additional solutions and
+witnesses are checked in the same import. Independent mathematical, source
+and assembled teaching review on the proposed revision remain open, as
+does owner acceptance. Keep every atom draft.

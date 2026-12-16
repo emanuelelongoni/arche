@@ -1,0 +1,23 @@
+id: cat.receipts.sub
+kind: definition
+cluster: cat-receipts
+status: draft
+body: For a fixed object D, consider monic arrows into D. Write m ≤ n if there exists h with m
+  = n ∘ h. Identify two monics when each factors through the other. Write Sub(D) for the classes
+  in this order.
+source:
+  path: library/sources/S.p478-481.classes.json
+  part: sub
+references:
+- S.p478-481.classes
+requires:
+- atom: cat.cancel.mono
+  capability: read
+  reason: Recognise the candidate arrows.
+- atom: cat.products.arrows
+  capability: read
+  reason: Keep D fixed and check factor direction.
+relations:
+- relation: illuminates
+  target: cat.cues.equivalent
+  reason: Compare the same pair of triangles for injections into a fixed set.

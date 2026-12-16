@@ -1,0 +1,55 @@
+id: cat.receipts.probes.proof
+kind: proof
+cluster: cat-receipts
+status: draft
+body: Cancel after mapping to I. If m is monic then any two parallel arrows into f agree, since
+  their composites with m agree by terminality. Each x in A₀ supplies a square from I, picking
+  x and f(x), hence x is unique if present. Each y in A₁ gives a square from ∅ → 1, whose empty
+  side imposes no constraint. Thus y too is unique if present. Conversely, with at most one element
+  at either end, any two parallel squares into f agree on both components before composition.
+  This suffices for cancellation.
+source:
+  path: library/sources/S.p438-441.arrows.json
+  part: probes.proof
+references:
+- arche.receipts.probes
+requires:
+- atom: cat.receipts.square
+  capability: apply
+  reason: Construct both test squares and compare their components.
+- atom: cat.receipts.form
+  capability: apply
+  reason: Use the singleton identity probe at the first end.
+- atom: cat.cancel.functions
+  capability: apply
+  reason: Distinguish the empty side from the singleton side of the second probe.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Cancel m first, then check the converse.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compare component functions pointwise in the converse.
+- atom: cat.receipts.terminal
+  capability: apply
+  reason: Force both composites to agree.
+proves: cat.receipts.probes
+steps:
+- id: cancel
+  output: Terminality and cancellation make parallel incoming squares equal.
+- id: left
+  output: Probe the first end with I.
+  after:
+  - cancel
+- id: right
+  output: Probe the second end with the empty-to-singleton function.
+  after:
+  - left
+- id: converse
+  output: Compare components of arbitrary incoming squares.
+  after:
+  - right
+lean:
+  path: lean/Arche/Lessons/Category/Receipts.lean
+  declaration: Arche.Receipts.probes
+  scope: Characterisation for every map to form by firstProbe and secondProbe, and the converse
+    by pointwise comparison.

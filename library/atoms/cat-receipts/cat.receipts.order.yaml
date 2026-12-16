@@ -1,0 +1,24 @@
+id: cat.receipts.order
+kind: statement
+cluster: cat-receipts
+status: draft
+body: Sub(I) is order isomorphic to the permitted records on 0 < 1. Send each class represented
+  by m from f to I to the indices where f has an inhabited set.
+source:
+  path: library/sources/S.p438-441.arrows.json
+  part: order
+references:
+- arche.receipts.support
+requires:
+- atom: cat.receipts.form
+  capability: read
+  reason: Fix the object I.
+- atom: cat.receipts.sub
+  capability: read
+  reason: Compare classes of monics by factorisation.
+- atom: cat.receipts.stages
+  capability: read
+  reason: Read the order as inclusion.
+- atom: cat.receipts.square
+  capability: read
+  reason: Identify the two ends of the source function.

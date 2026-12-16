@@ -1,0 +1,40 @@
+id: cat.receipts.terminal.proof
+kind: proof
+cluster: cat-receipts
+status: draft
+body: Force each component. From f ∶ A₀ → A₁ use the sole map from each Aᵢ into 1. Both paths
+  have the sole value, so this is a square. Each component of any other such square has the same
+  value at every input.
+source:
+  path: library/sources/S.p438-441.arrows.json
+  part: terminal.proof
+references:
+- arche.receipts.probes
+requires:
+- atom: cat.receipts.square
+  capability: apply
+  reason: Check the square equation from A₀ to the final singleton.
+- atom: cat.receipts.form
+  capability: apply
+  reason: Use the unique element for both component functions.
+- atom: cat.cancel.functions
+  capability: apply
+  reason: Use uniqueness of values in a singleton.
+- atom: cat.products.empty
+  capability: apply
+  reason: Establish existence and uniqueness for every f.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compare functions on each input.
+proves: cat.receipts.terminal
+steps:
+- id: components
+  output: Use two constant functions.
+- id: unique
+  output: Compare each component pointwise.
+  after:
+  - components
+lean:
+  path: lean/Arche/Lessons/Category/Receipts.lean
+  declaration: Arche.Receipts.terminalForm
+  scope: Every object of Arrow (Type u) has exactly one morphism to form.

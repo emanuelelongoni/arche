@@ -1,0 +1,36 @@
+id: x.cat.receipts.fork
+kind: problem
+cluster: cat-receipts
+status: draft
+body: An initial desk b can send a form to a signing desk s or a refusal desk r. Receipts must
+  persist along either route. For A = {s} find ¬A and ¬¬A, proving greatestness each time. Does
+  recovery after two negations guarantee excluded middle for this record? What has the refusal
+  desk changed at b?
+source:
+  path: library/sources/S.p474-477.relative.json
+  part: fork
+references:
+- arche.receipts.fork
+requires:
+- atom: cat.receipts.branch
+  capability: apply
+  reason: Check both possible endings from b.
+- atom: cat.receipts.negative
+  capability: apply
+  reason: Compute the negative twice and test the union at the starting desk.
+task:
+  hints:
+  - ask: Can you keep b or r in a record disjoint from {s}?
+    requires:
+    - cat.receipts.branch
+    - cat.receipts.negative
+    reasons:
+      cat.receipts.branch: Follow the possible journeys from b and r.
+      cat.receipts.negative: Exclude every stage of the given record.
+  - ask: Try {r} and compare it with every disjoint record. Then exchange the endings.
+    requires:
+    - cat.receipts.branch
+    - cat.receipts.negative
+    reasons:
+      cat.receipts.branch: Reapply persistence after exchanging the two endings.
+      cat.receipts.negative: Check that each candidate contains every competitor.

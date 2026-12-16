@@ -1,0 +1,48 @@
+id: fld.cube.roots.proof
+kind: proof
+cluster: cube-routes
+status: draft
+body: Divide out the common scale a. Since a³ = 2, a is nonzero. A root u gives (u/a)³ = 1. The
+  powers with exponents below three exhaust the cube roots of unity, so u = ζʲa. Conversely every
+  listed product cubes to two. Cancelling a leaves distinct powers by the order of ζ.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: roots.proof
+proves: fld.cube.roots
+steps:
+- id: normalise
+  output: Use a³ = 2 to cancel a and distinguish labels.
+  after: []
+- id: ratio
+  output: Use the primitive root power description on u/a.
+  after:
+  - normalise
+- id: return
+  output: Check the converse for each label.
+  after:
+  - ratio
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.choices.cube-test
+  capability: apply
+  reason: Use a³ = 2 from the real cubic calculation.
+- atom: ring.witt.field
+  capability: apply
+  reason: Divide by nonzero a and cancel it.
+- atom: fld.cube.power-list
+  capability: apply
+  reason: Exhaust cube roots of unity by powers.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Compare the first three powers of the element of order three.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.roots
+  scope: Exact complex root set, injective labelling, primitive ζ and the real generator equation.
+references:
+- arche.cube.missing.answer

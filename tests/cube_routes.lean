@@ -38,6 +38,15 @@ example : ∃! σ : G, σ (point 0) = point 1 ∧ σ (point 1) = point 0 ∧ σ 
     σ Z = Z ^ 2 ∧ σ ∉ H ∧ σ * σ = 1 :=
   practice
 
+example (i : Fin 3) (hi : i ≠ 0) (r : ℝ) : x i ≠ (r : ℂ) := otherRoots i hi r
+
+example : IsPrimitiveRoot ζ 3 ∧ a ^ 3 = 2 ∧ ζ ^ 3 = 1 ∧
+    Function.Injective x ∧ cubic.rootSet ℂ = Set.range x ∧
+    E = adjoin ℚ {a, ζ} ∧ ζ ∉ K ∧ K < E ∧
+    ¬ Normal ℚ K ∧ Normal ℚ E ∧
+    ∀ T : IntermediateField ℚ ℂ, Normal ℚ T → K ≤ T → E ≤ T :=
+  radicalTrip
+
 example : ζ ∉ K ∧ K < E := missing
 example : E = adjoin ℚ {a, ζ} := recover
 example : Function.Injective action := faithful

@@ -103,10 +103,14 @@ theorem firstTrip : E = adjoin ℚ {a, ζ} ∧ ζ ∉ K ∧ K < E ∧
     ∀ T : IntermediateField ℚ ℂ, Normal ℚ T → K ≤ T → E ≤ T :=
   ⟨recover, missing.1, missing.2, fun h => missing.2.not_ge (least K h le_rfl),
     inferInstance, least⟩
+
 theorem onlyIdentity : ∀ σ : K ≃ₐ[ℚ] K, σ = 1 := by
   intro σ
   let b : K := ⟨a, adjoin_simple_le_iff.mp (le_refl K)⟩
-  have hb : b ^ 3 = 2 := by apply_fun K.val <;> first | exact K.val.injective | rw [map_pow, map_ofNat]; exact realImage
+  have hb : b ^ 3 = 2 := by
+    apply (show Function.Injective K.val from K.val.injective)
+    rw [map_pow, map_ofNat]
+    exact realImage
   obtain ⟨r, hr⟩ := realOnly (σ b).property
   change (r : ℂ) = (σ b : ℂ) at hr
   have hc : (r : ℂ) ^ 3 = 2 := by
@@ -313,6 +317,14 @@ theorem practice : ∃! σ : G, σ (point 0) = point 1 ∧ σ (point 1) = point 
   · exact hb.trans h1.symm
   · exact hc.trans h2.symm
 
+theorem otherRoots (i : Fin 3) (hi : i ≠ 0) : ∀ r : ℝ, x i ≠ (r : ℂ) := by
+  intro r he
+  have hc := (rootTest (x i)).mp ((Set.ext_iff.mp roots.2.2.2 _).mpr (Set.mem_range_self i))
+  rw [he] at hc
+  apply hi
+  apply roots.2.2.1
+  rw [he, oneReal (show r ^ 3 = 2 by exact_mod_cast hc)]
+  simp [x, a]
 
 theorem radicalTrip :
     IsPrimitiveRoot ζ 3 ∧ a ^ 3 = 2 ∧ ζ ^ 3 = 1 ∧
@@ -346,4 +358,3 @@ theorem seriesTrip : letI : H.Normal := middle.2.2.2;
     series.1, series.2.1, series.2.2.1, series.2.2.2, turnAndSwap.2.2.2.2.2.2⟩
 
 end Arche.CubeRoutes
-

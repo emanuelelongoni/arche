@@ -1,0 +1,19 @@
+id: x.fld.cube.missing
+kind: problem
+cluster: cube-routes
+status: draft
+body: Work inside ℂ with the real a = ∛2 and K = ℚ(a). Can K supply all roots of X³ − 2? Find one
+  extra number to generate the splitting field. Prove that field is the normal closure of K over
+  ℚ.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: missing
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.closure
+  capability: read
+  reason: Specify which fields must be compared.
+references:
+- arche.cube.missing

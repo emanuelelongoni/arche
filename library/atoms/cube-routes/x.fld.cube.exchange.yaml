@@ -1,0 +1,24 @@
+id: x.fld.cube.exchange
+kind: problem
+cluster: cube-routes
+status: draft
+body: Exchange x₀ and x₁, keeping x₂ in place. Does exactly one automorphism of E over ℚ do this?
+  Find the image of ζ. Does it fix M pointwise? Compute the square on the whole field.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: exchange
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.fix
+  capability: read
+  reason: Interpret H as the pointwise fixer of M.
+references:
+- arche.cube.exchange

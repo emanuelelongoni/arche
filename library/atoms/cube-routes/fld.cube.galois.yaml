@@ -1,0 +1,29 @@
+id: fld.cube.galois
+kind: explanation
+cluster: cube-routes
+status: draft
+body: Use these inputs. A splitting field of one polynomial is a finite normal extension. For a
+  separable polynomial it is finite Galois, and the number of automorphisms fixing the base equals
+  the degree.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: galois
+requires:
+- atom: fld.choices.splitting
+  capability: read
+  reason: Interpret separability and splitting.
+- atom: fld.choices.normal
+  capability: read
+  reason: Read normality for algebraic extensions.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Count over the given base.
+- atom: fld.choices.embedding
+  capability: read
+  reason: Read an automorphism as a bijective self-embedding.
+annotations:
+  quoted:
+  - Polynomial.IsSplittingField.finiteDimensional, Normal.of_isSplittingField and IsGalois.of_separable_splitting_field.
+  - IsGalois.card_aut_eq_finrank.
+references:
+- arche.cube.missing.answer

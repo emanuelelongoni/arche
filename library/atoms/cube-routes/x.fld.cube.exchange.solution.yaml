@@ -1,0 +1,35 @@
+id: x.fld.cube.exchange.solution
+kind: solution
+cluster: cube-routes
+status: draft
+body: Lift the swap and invert the ratio. Its new value ζ² differs from ζ. Repeating the swap gives
+  identity on all three roots and hence E.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: exchange.solution
+solves: x.fld.cube.exchange
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.fix
+  capability: read
+  reason: Interpret H as the pointwise fixer of M.
+- atom: fld.cube.swap
+  capability: apply
+  reason: Use the unique lift and both calculations.
+- atom: fld.cube.home
+  capability: apply
+  reason: Contrast with the real field.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.practice
+  scope: Unique swap, exact image of ζ, pointwise failure and square.
+references:
+- arche.cube.exchange.answer

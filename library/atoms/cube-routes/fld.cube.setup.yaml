@@ -1,0 +1,22 @@
+id: fld.cube.setup
+kind: object
+cluster: cube-routes
+status: draft
+body: Work inside ℂ with the real a = ∛2, K = ℚ(a), f = X³ − 2 in ℚ[X] and E the field generated
+  by every complex root of f.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: setup
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Use the inclusions ℚ ⊆ ℝ ⊆ ℂ.
+- atom: fld.choices.generator
+  capability: read
+  reason: Generate fields by adjoining the specified elements.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Use roots in a common splitting field.
+references:
+- F.p147-150.cube
+- arche.cube.missing.answer

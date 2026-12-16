@@ -1,0 +1,20 @@
+id: fld.cube.degrees
+kind: statement
+cluster: cube-routes
+status: draft
+body: Inside E, ℚ(a) and ℚ(ζ) have degrees three and two over ℚ respectively.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: degrees
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Specify the dimensions over ℚ.
+references:
+- arche.cube.moves.answer

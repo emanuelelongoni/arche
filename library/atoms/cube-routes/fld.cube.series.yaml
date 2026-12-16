@@ -1,0 +1,31 @@
+id: fld.cube.series
+kind: statement
+cluster: cube-routes
+status: draft
+body: The chain G ⊇ H ⊇ {1} has cyclic factors G/H of order two and H of order three. Hence G is
+  solvable.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: series
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.fix
+  capability: read
+  reason: Interpret H as the pointwise fixer of M.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Use the abelian series criterion.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Form the successive factors.
+references:
+- F.cube.series
+- arche.cube.chain.answer

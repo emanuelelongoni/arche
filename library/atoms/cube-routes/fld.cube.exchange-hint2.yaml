@@ -1,0 +1,30 @@
+id: fld.cube.exchange-hint2
+kind: explanation
+cluster: cube-routes
+status: draft
+body: Express ζ using x₀ and x₁. How does cubing to one help with the reciprocal? Which generators
+  suffice to test the square?
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: exchange-hint2
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.fix
+  capability: read
+  reason: Interpret H as the pointwise fixer of M.
+- atom: ring.witt.field
+  capability: read
+  reason: Form a reciprocal.
+- atom: fld.choices.generator
+  capability: read
+  reason: Test equality on generators.
+references:
+- arche.cube.exchange

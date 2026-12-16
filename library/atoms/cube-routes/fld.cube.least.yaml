@@ -1,0 +1,17 @@
+id: fld.cube.least
+kind: statement
+cluster: cube-routes
+status: draft
+body: E is the normal closure of K over ℚ.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: least
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.closure
+  capability: read
+  reason: Interpret minimality among normal subfields of ℂ containing K.
+references:
+- arche.cube.missing.answer

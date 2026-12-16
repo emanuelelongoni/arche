@@ -1,0 +1,54 @@
+id: fld.cube.commute.witness
+kind: witness
+cluster: cube-routes
+status: draft
+body: Take the turn r sending 0 to 1 to 2 to 0 and the swap s of 1 and 2. The shift fixes ζ. The
+  swap sends x₁/x₀ to x₂/x₀ = ζ². On x₀, rs gives x₁ but sr gives x₂. Both factors are cyclic here.
+source:
+  path: library/sources/F.p147-150.cube.json
+  part: commute.witness
+refutes: fld.cube.commute
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Use the cubic, ambient complex numbers and real K.
+- atom: fld.cube.maps
+  capability: read
+  reason: Read base-preserving automorphisms, with the rightmost applied first.
+- atom: fld.cube.unity
+  capability: read
+  reason: Read the three labels in increasing powers of ζ.
+- atom: fld.cube.fix
+  capability: read
+  reason: Interpret H as the pointwise fixer of M.
+- atom: fld.cube.commute
+  capability: read
+  reason: Test the proposed conclusion.
+- atom: fld.cube.series
+  capability: apply
+  reason: Check both factors.
+- atom: fld.cube.all
+  capability: apply
+  reason: Lift the two permutations.
+- atom: fld.cube.translations
+  capability: apply
+  reason: Check that the turn fixes ζ.
+- atom: fld.cube.action
+  capability: apply
+  reason: Read the composites.
+- atom: fld.cube.roots
+  capability: apply
+  reason: Separate the two outputs.
+- atom: ring.witt.field
+  capability: apply
+  reason: Cancel x₀ to find the image under s.
+relations:
+- relation: illuminates
+  target: grp.solvable.false-extension-of-abelian-is-abelian.witness
+  reason: The abstract S₃ obstruction occurs as the root action. We make no minimality claim.
+lean:
+  path: lean/Arche/Lessons/CubeRoutes.lean
+  declaration: Arche.CubeRoutes.nonabelian
+  scope: Cyclic subgroup and quotient and unequal products of these two actual automorphisms.
+references:
+- arche.cube.chain.answer

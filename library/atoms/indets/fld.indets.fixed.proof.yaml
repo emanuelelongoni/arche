@@ -1,0 +1,37 @@
+id: fld.indets.fixed.proof
+kind: proof
+cluster: indets
+status: draft
+body: Read x as a coefficient. The polynomial T − x belongs to K[T], is nonzero by its leading coefficient
+  1 and vanishes at x.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: fixed.proof
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.coefficients
+  capability: read
+  reason: Use K = k(x) inside E and treat x as a coefficient.
+- atom: fld.indets.algebraic
+  capability: read
+  reason: Read a one-slot relation over the given field as algebraicity and its absence as transcendence.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read powers, formal coefficients and the zero polynomial in one slot.
+proves: fld.indets.fixed
+steps:
+- id: coefficient
+  output: Use x inside K.
+  after: []
+- id: evaluate
+  output: Test T − x at x.
+  after:
+  - coefficient
+lean:
+  path: lean/Arche/Lessons/Indets.lean
+  declaration: Arche.Indets.paid
+  scope: An explicit nonzero linear polynomial over K with root x.
+references:
+- arche.indets.base.answer

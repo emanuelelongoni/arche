@@ -1,0 +1,21 @@
+id: fld.indets.quadratic
+kind: statement
+cluster: indets
+status: draft
+body: T² − sT + p is nonzero over D and vanishes at both x and y.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: quadratic
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.clues
+  capability: read
+  reason: Use the sum s and product p in E and the field D containing the two clues.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read powers, formal coefficients and the zero polynomial in one slot.
+references:
+- F.indets.modern
+- arche.indets.product.answer

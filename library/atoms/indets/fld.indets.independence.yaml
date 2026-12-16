@@ -1,0 +1,23 @@
+id: fld.indets.independence
+kind: definition
+cluster: indets
+status: draft
+body: A relation on an ordered list over k is a nonzero formal polynomial over k in the corresponding
+  slots that gives zero on substitution. The list is algebraically independent over k when no such
+  polynomial exists. Test all pairs separately for pairwise independence and the entire list for
+  joint independence.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: independence
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Read a base and intermediate fields with their common arithmetic inside E.
+- atom: fld.indets.slots
+  capability: read
+  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero
+    value.
+references:
+- F.indets.family
+- F.p180-183.indets
+- F.indets.criterion

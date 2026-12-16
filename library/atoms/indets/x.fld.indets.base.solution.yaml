@@ -1,0 +1,80 @@
+id: x.fld.indets.base.solution
+kind: solution
+cluster: indets
+status: draft
+body: Use T − x on x and V − U − x on (y, s). The second polynomial is nonzero by testing (0, 1
+  + x). Its coefficient x is unavailable over k since elements of k are algebraic over k and x was
+  transcendental. The pair (y, s) was independent there. Apply the two-slot criterion to (x, y)
+  and (x, s) for transcendence of y and s over K. The singleton y generates E over K and is a basis.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: base.solution
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.coefficients
+  capability: read
+  reason: Use K = k(x) inside E and treat x as a coefficient.
+- atom: fld.indets.slots
+  capability: read
+  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero
+    value.
+- atom: fld.indets.independence
+  capability: read
+  reason: Use the polynomial test over the specified coefficients for the indicated list of entries.
+- atom: fld.indets.basis-test
+  capability: read
+  reason: Check joint independence below the generated field and algebraicity above it.
+- atom: fld.indets.algebraic
+  capability: read
+  reason: Read a one-slot relation over the given field as algebraicity and its absence as transcendence.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read powers, formal coefficients and the zero polynomial in one slot.
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Use the injective embedding of the polynomial domain in its fraction field and the expression
+    of every element as a fraction.
+- atom: fld.indets.original
+  capability: apply
+  reason: A polynomial vanishing at x, y must be formally zero in X, Y.
+- atom: fld.indets.left
+  capability: apply
+  reason: Use independence of x and s via the substitution retaining x.
+- atom: fld.indets.right
+  capability: apply
+  reason: Use independence of y and s via the substitution retaining y.
+- atom: fld.indets.basis
+  capability: apply
+  reason: Use generation by x, y and transcendence of each of the three entries over k.
+- atom: fld.indets.fixed
+  capability: apply
+  reason: Account for x using its new linear equation.
+- atom: fld.indets.shift
+  capability: apply
+  reason: Test the relation over K that is allowed to contain x.
+- atom: fld.indets.remaining
+  capability: apply
+  reason: Keep both single-element transcendence conclusions over K.
+- atom: fld.indets.criterion
+  capability: apply
+  reason: Pass from an independent pair starting with x to transcendence of the other entry over
+    k(x).
+- atom: fld.indets.tower
+  capability: apply
+  reason: Close the upper step by generating E over K with y.
+- atom: fld.indets.generating
+  capability: apply
+  reason: Convert joint independence and generation as a field into a transcendence basis.
+- atom: fld.indets.single
+  capability: apply
+  reason: Assemble the singleton basis and individual tests.
+solves: x.fld.indets.base
+lean:
+  path: lean/Arche/Lessons/Indets.lean
+  declaration: Arche.Indets.contrast
+  scope: Exclude x as an old coefficient, preserve independence over k, test all three entries over
+    K and generate E by y.
+references:
+- arche.indets.base.answer

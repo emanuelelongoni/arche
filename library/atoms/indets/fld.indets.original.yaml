@@ -1,0 +1,22 @@
+id: fld.indets.original
+kind: statement
+cluster: indets
+status: draft
+body: The pair (x, y) is algebraically independent over k.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: original
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.independence
+  capability: read
+  reason: Use the polynomial test over the specified coefficients for the indicated list of entries.
+relations:
+- relation: contrasts-with
+  target: fld.choices.substitute
+  reason: Contrast free substitution into a polynomial domain with prescribing a generator image
+    on a finite power basis.
+references:
+- arche.indets.pairs.answer

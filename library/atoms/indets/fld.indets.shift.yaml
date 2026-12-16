@@ -1,0 +1,24 @@
+id: fld.indets.shift
+kind: statement
+cluster: indets
+status: draft
+body: V − U − x is a nonzero relation over K on the pair (y, s).
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: shift
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.coefficients
+  capability: read
+  reason: Use K = k(x) inside E and treat x as a coefficient.
+- atom: fld.indets.independence
+  capability: read
+  reason: Use the polynomial test over the specified coefficients for the indicated list of entries.
+- atom: fld.indets.slots
+  capability: read
+  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero
+    value.
+references:
+- arche.indets.base.answer

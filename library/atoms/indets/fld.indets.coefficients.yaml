@@ -1,0 +1,27 @@
+id: fld.indets.coefficients
+kind: object
+cluster: indets
+status: draft
+body: In E = k(x,y) set K = k(x), the least field containing k and x. Coefficients over K may now
+  use rational functions in x. Keep s = x + y.
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: coefficients
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.tower.extension
+  capability: read
+  reason: Read a base and intermediate fields with their common arithmetic inside E.
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Use the injective embedding of the polynomial domain in its fraction field and the expression
+    of every element as a fraction.
+relations:
+- relation: contrasts-with
+  target: x.fld.fixing.base
+  reason: Both questions change the base. Here the available polynomial coefficients change, there
+    the allowed automorphisms do.
+references:
+- arche.indets.base

@@ -1,0 +1,17 @@
+id: fld.indets.relation
+kind: statement
+cluster: indets
+status: draft
+body: W − U − V is a nonzero polynomial over k vanishing on (x, y, s).
+source:
+  path: library/sources/F.p180-183.indets.json
+  part: relation
+requires:
+- atom: fld.indets.variables
+  capability: read
+  reason: Use x, y as indeterminates in E and s for their sum over k.
+- atom: fld.indets.independence
+  capability: read
+  reason: Use the polynomial test over the specified coefficients for the indicated list of entries.
+references:
+- arche.indets.pairs.answer

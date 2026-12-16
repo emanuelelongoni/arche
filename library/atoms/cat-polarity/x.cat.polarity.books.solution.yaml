@@ -1,0 +1,41 @@
+id: x.cat.polarity.books.solution
+kind: solution
+cluster: cat-polarity
+status: draft
+body: A book is admissible exactly when its reader is absent. Otherwise that reader vetoes it, and
+  if absent all readers have different names from the book. Similarly a reader qualifies precisely
+  when their book is absent. A set is closed when the two steps return exactly the starting set. On
+  either trip a member leaves then returns, and a nonmember enters then leaves. By excluded middle
+  these exhaust the cases for every name. If there are no names, there is no membership to change.
+  Nobody new joins. Every set on either side is closed.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: books.solution
+references:
+- arche.polarity.books.answer
+requires:
+- atom: cat.polarity.club
+  capability: read
+  reason: Distinguish readers and books by their role even when the name is the same.
+- atom: cat.polarity.complement.proof
+  capability: apply
+  reason: Use the veto and the two membership cases on both sides.
+- atom: cat.polarity.classical
+  capability: apply
+  reason: Exhaust the two possible membership cases.
+- atom: cat.quotients.sets
+  capability: apply
+  reason: Conclude equality from exactly the same members.
+solves: x.cat.polarity.books
+steps:
+- id: veto
+  output: Take the complement on each pass.
+- id: classify
+  output: Twice restores every set.
+  after:
+  - veto
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.books
+  scope: All names in an arbitrary set, including the empty set, with the classical split for double
+    complement.

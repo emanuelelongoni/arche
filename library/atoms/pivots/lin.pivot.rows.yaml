@@ -1,0 +1,16 @@
+id: lin.pivot.rows
+kind: representation
+cluster: pivots
+status: draft
+body: Take a finite rectangular array over a field. Number rows top to bottom and columns left to
+  right from one. Add rows and scale entries coordinate by coordinate. An elementary move swaps
+  distinct rows, scales one by a nonzero scalar or adds a multiple of another row.
+source:
+  path: library/sources/L.p385-388.triangle.json
+  part: rows
+references:
+- arche.pivot.notation
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read field arithmetic and the vector laws for rows.

@@ -1,0 +1,27 @@
+id: lin.pivot.compare
+kind: statement
+cluster: pivots
+status: draft
+body: Over any field the three by three matrix with a single 1 at the top left and zeros elsewhere
+  has distinct LU factorisations yet is the unique reduced matrix of that shape with its row space.
+source:
+  path: library/sources/L.x12.6.json
+  part: compare
+references:
+- arche.pivot.choice.compare
+requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+- atom: lin.pivot.lu
+  capability: read
+  reason: Read the unit lower and upper triangular factors.
+- atom: lin.pivot.product
+  capability: read
+  reason: Read the coefficients expressing rows by left multiplication.
+- atom: lin.pivot.reduced
+  capability: read
+  reason: Read the leading position, isolated unit column and waiting rows.
+- atom: lin.pivot.space
+  capability: read
+  reason: Interpret the two systems of row combinations without assuming any inverse.

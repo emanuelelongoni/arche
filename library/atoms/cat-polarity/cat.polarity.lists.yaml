@@ -1,0 +1,17 @@
+id: cat.polarity.lists
+kind: statement
+cluster: cat-polarity
+status: draft
+body: The closed bunches are exactly {M}, {M,R}, {M,B} and {M,R,B}. Every set of doors is closed.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: lists
+references:
+- arche.polarity.receipts
+requires:
+- atom: cat.polarity.building
+  capability: read
+  reason: Read the entire key chart and the two operations.
+- atom: cat.quotients.sets
+  capability: read
+  reason: Read a classification up to equality of sets.

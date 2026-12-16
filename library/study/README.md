@@ -9,6 +9,12 @@ Try the algebra on its own or bring it back to a loop of loops. The page
 works offline without scripts. Keep the tab open to retain your notes.
 The [proof guide](../evidence/interchange.md) contains answers.
 
+[Which keys came back?](polarity.html) starts with a receipt for a bunch
+of keys. Start instead at [the rectangle](polarity.html#comparison) or the
+[book club](polarity.html#return). The three questions work offline with
+or without scripts. Leave the tab open to keep your notes. The
+[proof guide](../evidence/polarity.md) includes answers.
+
 [Can you change the lifts?](sections.html) asks you to reach the same
 room two ways. Try [the table](sections.html#lifts), [the general proof](sections.html#argument)
 or [a change on the right](sections.html#right). Native hints and answers
@@ -32,6 +38,13 @@ along a rail. Try [a second cover test](tube.html#miss),
 [Exercise 2.17](tube.html#shadow) or [a choice question](tube.html#tuple).
 The reading works offline with or without scripts. Close the sensor
 or evidence tab to resume your notes. The [proof guide](../evidence/tube.md)
+contains answers.
+
+[Who lost the minus sign?](pivots.html) follows an exchange through
+a calculation. Start at the [last pivot](pivots.html#last),
+[reduced forms](pivots.html#unique), [Roman 12.5](pivots.html#swap) or
+[12.6](pivots.html#choice). All six questions work offline without scripts.
+Keep the tab open for notes. The [proof guide](../evidence/pivots.md)
 contains answers.
 
 [Who chose the unit?](bidual.html) asks two workshops to measure

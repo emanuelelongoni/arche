@@ -1,0 +1,23 @@
+id: cat.polarity.club
+kind: object
+cluster: cat-polarity
+status: draft
+body: Take any set X of names. Each name labels a reader and a book. A reader may read precisely the
+  books whose names differ from theirs. Each pass collects everything matching all selected inputs
+  on the other side.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: club
+references:
+- arche.polarity.books
+requires:
+- atom: cat.quotients.sets
+  capability: read
+  reason: Use the same labels on two copies of a set.
+- atom: cat.quotients.symbols
+  capability: read
+  reason: Check every selected reader or book.
+relations:
+- relation: example-of
+  target: cat.polarity.matches
+  reason: A tick records inequality of the two names.

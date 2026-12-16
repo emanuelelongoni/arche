@@ -1,0 +1,23 @@
+id: lin.pivot.triangle
+kind: statement
+cluster: pivots
+status: draft
+body: For an upper triangular square matrix over a field (zeros below the diagonal), the determinant
+  is the product of the diagonal entries.
+source:
+  path: library/sources/L.p385-388.triangle.json
+  part: triangle
+references:
+- L.p385-388.triangle
+requires:
+- atom: lin.pivot.det
+  capability: read
+  reason: Interpret the determinant of a square matrix over the given field.
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries, rows and distinct row positions over a field.
+relations:
+- relation: illuminates
+  target: grp.linear.determinant-laws
+  reason: The group catalogue bundles this input with the permutation formula and further conclusions.
+    Here only the stated part is assumed.

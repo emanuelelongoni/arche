@@ -1,0 +1,45 @@
+id: x.lin.pivot.sign.solution
+kind: solution
+cluster: pivots
+status: draft
+body: The 1 below zero cannot change by subtracting a multiple of the top row. Swap the first two
+  rows, giving pivot 1 and one negation. Subtract twice the top row from the last to get (0,2,3).
+  With second pivot 2 subtract the middle row once to get (0,0,2). These preserve the determinant.
+  The triangle gives 1 × 2 × 2 = 4 after the swap. Thus the original determinant is −4.
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: sign.solution
+references:
+- arche.pivot.sign.answer
+requires:
+- atom: lin.pivot.rows
+  capability: apply
+  reason: Calculate new row entries by field arithmetic.
+- atom: lin.pivot.exchange
+  capability: apply
+  reason: Negate the determinant once for the exchange.
+- atom: lin.pivot.adjust
+  capability: apply
+  reason: Keep the determinant through each addition of a multiple of another row.
+- atom: lin.pivot.triangle
+  capability: apply
+  reason: Read the diagonal product after clearing both columns.
+solves: x.lin.pivot.sign
+steps:
+- id: start
+  output: The 1 below zero cannot change by subtracting a multiple of the top row. Swap the first
+    two rows, giving pivot 1 and one negation.
+- id: clear
+  output: Subtract twice the top row from the last to get (0,2,3). With second pivot 2 subtract
+    the middle row once to get (0,0,2). These preserve the determinant.
+  after:
+  - start
+- id: charge
+  output: The triangle gives 1 × 2 × 2 = 4 after the swap. Thus the original determinant is −4.
+  after:
+  - clear
+lean:
+  path: lean/Arche/Lessons/Linear/Pivots.lean
+  declaration: Arche.Pivots.opening
+  scope: At t = 2, the displayed rows, obstruction, intermediate rows, diagonal product and original
+    determinant.

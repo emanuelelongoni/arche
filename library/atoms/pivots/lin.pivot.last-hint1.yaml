@@ -1,0 +1,17 @@
+id: lin.pivot.last-hint1
+kind: explanation
+cluster: pivots
+status: draft
+body: Which column contains t? Can both multipliers be chosen independently of it?
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: last-hint1
+references:
+- arche.pivot.last
+requires:
+- atom: x.lin.pivot.last
+  capability: read
+  reason: Keep the original task and permitted moves in view.
+- atom: lin.pivot.rows
+  capability: apply
+  reason: Calculate new row entries by field arithmetic.

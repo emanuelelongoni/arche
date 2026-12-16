@@ -1,0 +1,62 @@
+id: cat.polarity.adjunction.proof
+kind: proof
+cluster: cat-polarity
+status: draft
+body: Use uniqueness of parallel arrows throughout. Reflexivity supplies identities and transitivity
+  supplies composition. All parallel arrows agree, so the category laws hold. Monotonicity supplies
+  the arrow between images, and uniqueness gives the two functor laws. Turn an arrow F(A) → B into
+  A → G(B) by the forward comparison. Use the converse to go back. Both inverses compare parallel
+  arrows. For A′ → A precompose on the appropriate side, using F on the column side. For B → B′ postcompose
+  using G on the row side. In each square the two paths give parallel arrows, hence agree.
+source:
+  path: library/sources/S.p400-403.arrows.json
+  part: adjunction.proof
+references:
+- arche.polarity.natural
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Use F to move a change of row set to the column side and G to move a change of column set
+    to the row side.
+- atom: cat.polarity.dual
+  capability: apply
+  reason: Give both monotonicity facts and the two comparison implications.
+- atom: cat.polarity.thin
+  capability: apply
+  reason: Use the unique parallel arrows in the two poset categories.
+- atom: grp.order.poset
+  capability: apply
+  reason: Reflexivity and transitivity provide category operations.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compare identities and composites with matching endpoints.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Check each functor law by uniqueness.
+- atom: cat.quotients.bijection
+  capability: apply
+  reason: Provide inverse functions on arrow sets.
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Check naturality in each input by the appropriate square.
+proves: cat.polarity.adjunction
+steps:
+- id: thin
+  output: Identities and composition satisfy the laws by uniqueness.
+- id: maps
+  output: Both monotone maps preserve identities and composition.
+  after:
+  - thin
+- id: inverse
+  output: Apply the comparison both ways. Uniqueness checks the inverses.
+  after:
+  - maps
+- id: vary
+  output: Parallel arrows agree after either change.
+  after:
+  - inverse
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.toAdjunction
+  scope: Preorder.smallCategory and Monotone.functor supply the poset constructions. Adjunction.mkOfHomEquiv
+    gets explicit forward and inverse functions with both naturality clauses by Subsingleton.elim.

@@ -1,0 +1,54 @@
+id: cat.polarity.triangles.proof
+kind: proof
+cluster: cat-polarity
+status: draft
+body: Follow identities through the bijection. The forward comparison gives A ⊆ GF(A). The reverse
+  gives B ⊆ FG(B), the arrow FG(B) → B in the dual order. Composing F applied to η at A with ε at
+  F(A) gives a path F(A) → FGF(A) → F(A). The other path uses η at G(B) and G applied to ε at B, giving
+  G(B) → GFG(B) → G(B). Each path agrees with its parallel identity.
+source:
+  path: library/sources/S.p416-419.triangles.json
+  part: triangles.proof
+references:
+- arche.polarity.paths
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: cat.polarity.adjunction.proof
+  capability: apply
+  reason: Use the actual maps of arrows in the hom-set bijection.
+- atom: cat.polarity.bounds
+  capability: apply
+  reason: Read the inequalities obtained from the identities.
+- atom: cat.polarity.dual
+  capability: apply
+  reason: Interpret the column inequality as an arrow.
+- atom: cat.polarity.units
+  capability: apply
+  reason: Use the two identity images.
+- atom: cat.polarity.thin
+  capability: apply
+  reason: Equate the parallel maps on each side.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Map the unit and counit.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compose at FGF(A) or GFG(B).
+proves: cat.polarity.triangles
+steps:
+- id: identity
+  output: Take both images of identities.
+- id: first
+  output: Use F of the unit and the counit at F(A).
+  after:
+  - identity
+- id: second
+  output: Use the unit at G(B) and G of the counit.
+  after:
+  - identity
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.triangles
+  scope: Two component equalities at the actual adjunction, then the two composite equations by Subsingleton.elim.

@@ -1,0 +1,20 @@
+id: lin.pivot.choice-hint1
+kind: explanation
+cluster: pivots
+status: draft
+body: If one entry of L changes, which row of U does it multiply?
+source:
+  path: library/sources/L.x12.6.json
+  part: choice-hint1
+references:
+- arche.pivot.choice.hints
+requires:
+- atom: x.lin.pivot.choice
+  capability: read
+  reason: Keep the original task and permitted moves in view.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Expand the matrix product as sums of row entries with the indicated coefficients.
+- atom: lin.pivot.lu
+  capability: apply
+  reason: Check the triangular shapes, lower diagonal and which matrix is their product.

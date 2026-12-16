@@ -1,0 +1,41 @@
+id: lin.pivot.fall.proof
+kind: proof
+cluster: pivots
+status: draft
+body: The determinant −2t is nonzero exactly when t ≠ 0 over ℚ, so exactly then the matrix is invertible.
+  For t ≠ 0 multiply the row (0,0,t) by 1/t to obtain (0,0,1). At t = 0 the determinant is zero.
+  Every scalar leaves (0,0,0) zero and hence cannot make its last entry 1.
+source:
+  path: library/sources/L.p389-392.moves.json
+  part: fall.proof
+references:
+- arche.pivot.last.answer
+requires:
+- atom: lin.pivot.rows
+  capability: apply
+  reason: Calculate new row entries by field arithmetic.
+- atom: lin.pivot.clear
+  capability: apply
+  reason: Read the final row and determinant.
+- atom: lin.pivot.unit
+  capability: apply
+  reason: Turn nonvanishing of the rational determinant into invertibility in both directions.
+proves: lin.pivot.fall
+steps:
+- id: test
+  output: The determinant −2t is nonzero exactly when t ≠ 0 over ℚ, so exactly then the matrix is
+    invertible.
+- id: divide
+  output: For t ≠ 0 multiply the row (0,0,t) by 1/t to obtain (0,0,1).
+  after:
+  - test
+- id: fail
+  output: At t = 0 the determinant is zero. Every scalar leaves (0,0,0) zero and hence cannot make
+    its last entry 1.
+  after:
+  - divide
+lean:
+  path: lean/Arche/Lessons/Linear/Pivots.lean
+  declaration: Arche.Pivots.lastPivot
+  scope: The full inverse criterion, normalised row for t ≠ 0, determinant and impossibility for
+    every scalar at zero.

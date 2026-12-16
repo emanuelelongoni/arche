@@ -1,0 +1,47 @@
+id: cat.polarity.images.proof
+kind: proof
+cluster: cat-polarity
+status: draft
+body: First find the missing input. If GF(A) = A choose F(A) as input to G. If FG(B) = B choose G(B)
+  as input to F. Conversely GFG(B) = G(B) fixes every output of G and FGF(A) = F(A) fixes every output
+  of F. Thus on the two families both maps land in the other family, and the two closedness equations
+  give the inverse equations.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: images.proof
+references:
+- arche.polarity.fixed
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: grp.order.closure-operator
+  capability: read
+  reason: Use only the three closure axioms and the definition of a closed input.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: Supply an explicit input for each claimed output.
+- atom: cat.polarity.halfway
+  capability: apply
+  reason: Prove closure of each output without assuming its input closed.
+proves: cat.polarity.images
+steps:
+- id: choose
+  output: The opposite output supplies the input for a fixed set.
+- id: close
+  output: The two triple equalities close every output.
+- id: undo
+  output: Read the fixed conditions on the two images.
+  after:
+  - choose
+  - close
+relations:
+- relation: same-idea-as
+  target: grp.order.galois-closure.proof-apply-the-maps-three-times
+  reason: Use the witnesses and triple identities from statement 4, with rows and columns in place
+    of abstract posets.
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.images
+  scope: Two equivalences on arbitrary inputs. Their left sides are precisely the two inverse equations
+    and the right sides exhibit image membership.

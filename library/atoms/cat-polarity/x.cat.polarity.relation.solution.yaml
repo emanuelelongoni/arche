@@ -1,0 +1,64 @@
+id: x.cat.polarity.relation.solution
+kind: solution
+cluster: cat-polarity
+status: draft
+body: Both inclusions require a R b for every a in A and b in B. Insert F(A) and G(B) respectively
+  to get A ⊆ GF(A) and B ⊆ FG(B). Chain an inclusion with the appropriate bound and use the comparison
+  backwards or forwards to get reversal. This gives monotonicity after two maps. Apply F to the first
+  bound and compare with the second at F(A). Antisymmetry yields FGF(A) = F(A). Exchange sides for
+  GFG(B) = G(B). Applying the last map proves idempotence. A fixed input comes from its own opposite
+  output and the triples fix every such output.
+source:
+  path: library/sources/S.p396-399.rectangle.json
+  part: relation.solution
+references:
+- arche.polarity.relation.answer
+requires:
+- atom: cat.polarity.matches
+  capability: read
+  reason: Read GF from right to left on row sets and FG on column sets.
+- atom: grp.order.closure-operator
+  capability: read
+  reason: Use only the three closure axioms and the definition of a closed input.
+- atom: grp.order.poset
+  capability: apply
+  reason: Use the partial order laws for inclusion.
+- atom: cat.polarity.rectangle.proof
+  capability: apply
+  reason: Exchange the tests on an arbitrary cell.
+- atom: cat.polarity.bounds.proof
+  capability: apply
+  reason: Use the comparison on equality.
+- atom: cat.polarity.reversing.proof
+  capability: apply
+  reason: Chain then apply the comparison.
+- atom: cat.polarity.halfway.proof
+  capability: apply
+  reason: Find both halves of each sandwich.
+- atom: cat.polarity.closures.proof
+  capability: apply
+  reason: Verify all three axioms.
+- atom: cat.polarity.images.proof
+  capability: apply
+  reason: Give both necessary and sufficient image descriptions.
+solves: x.cat.polarity.relation
+steps:
+- id: cell
+  output: The two universal requirements agree.
+- id: out
+  output: Insert the two outputs and obtain reversal.
+  after:
+  - cell
+- id: stop
+  output: Prove both triple identities.
+  after:
+  - out
+  technique: tech.apply-a-galois-map-three-times
+- id: finish
+  output: Close both composites and identify their fixed families.
+  after:
+  - stop
+lean:
+  path: lean/Arche/Lessons/Category/Polarity.lean
+  declaration: Arche.Polarity.closures
+  scope: rectangle, bounds, reversing and halfway lead to closures. images identifies both fixed families.

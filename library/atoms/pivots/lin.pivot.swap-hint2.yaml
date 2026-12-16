@@ -1,0 +1,24 @@
+id: lin.pivot.swap-hint2
+kind: explanation
+cluster: pivots
+status: draft
+body: Try a first column (a,0) for U. Separately, add the bottom row to the top. Can you finish
+  downwards?
+source:
+  path: library/sources/L.x12.5.json
+  part: swap-hint2
+references:
+- arche.pivot.swap.hints
+requires:
+- atom: x.lin.pivot.swap
+  capability: read
+  reason: Keep the original task and permitted moves in view.
+- atom: lin.pivot.lu
+  capability: apply
+  reason: Check the triangular shapes, lower diagonal and which matrix is their product.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Expand the matrix product as sums of row entries with the indicated coefficients.
+- atom: lin.pivot.up
+  capability: apply
+  reason: Apply the upward adjustment first, then one downward step.

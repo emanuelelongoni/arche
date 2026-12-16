@@ -14,6 +14,7 @@ import Arche.Lessons.Category.Forks
 import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.InternalGroups
 import Arche.Lessons.Category.PairCodes
+import Arche.Lessons.Category.Polarity
 import Arche.Lessons.Category.Recursion
 import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.SetQuotients
@@ -71,6 +72,7 @@ import Arche.Lessons.Linear.BasisExtension
 import Arche.Lessons.Linear.Channels
 import Arche.Lessons.Linear.Coordinates
 import Arche.Lessons.Linear.QuarterTurn
+import Arche.Lessons.Linear.Pivots
 import Arche.Lessons.Linear.Rail
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Permutations.AlternatingSimple

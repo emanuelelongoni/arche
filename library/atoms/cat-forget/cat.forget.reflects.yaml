@@ -1,0 +1,19 @@
+id: cat.forget.reflects
+kind: definition
+cluster: cat-forget
+status: draft
+body: A functor F reflects isomorphisms, or is conservative, if for every arrow f of its source,
+  F(f) being an isomorphism implies f is an isomorphism.
+source:
+  path: library/sources/S.p266-269.reflection.json
+  part: reflects
+references:
+- S.p266-269.reflection
+- S.p266-269.conservative
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Use the two-sided inverse test in each category.
+- atom: cat.forget.functor
+  capability: read
+  reason: Only the action on arrows and their endpoints is needed.

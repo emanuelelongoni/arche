@@ -1,0 +1,43 @@
+id: cat.forget.conservative.proof
+kind: proof
+cluster: cat-forget
+status: draft
+body: Start with the given inverse r. Insert f(r(x)) and f(r(y)) for x and y inside r(xy). Combine
+  by the product rule for f to get r(f(r(x)r(y))), hence r(x)r(y). Also r(e) = r(f(e)) = e.
+  Both inverse equations remain true as equations of group arrows.
+source:
+  path: library/sources/S.p266-269.reflection.json
+  part: conservative.proof
+references:
+- arche.forget.ticket.answer
+requires:
+- atom: cat.arrows.reversible.proof
+  capability: apply
+  reason: Reuse just insert, combine and remove once the equations are supplied.
+- atom: cat.forget.unit.proof
+  capability: apply
+  reason: Replace the target identity by f(e).
+- atom: cat.products.arrows
+  capability: apply
+  reason: Read both equations as identities of arrows.
+proves: cat.forget.conservative
+steps:
+- id: supply
+  output: Take both equations from the given inverse in Set.
+- id: product
+  output: Insert, combine and remove to prove the product rule.
+  after:
+  - supply
+- id: unit
+  output: Apply the second equation at the source identity.
+  after:
+  - supply
+- id: bundle
+  output: Use the same table as the inverse arrow of f.
+  after:
+  - product
+  - unit
+lean:
+  declaration: Arche.Forget.conservative
+  path: lean/Arche/Lessons/Category/Forget.lean
+  scope: Use liftBack on the actual inverse of U(f), retaining its function and both composites.

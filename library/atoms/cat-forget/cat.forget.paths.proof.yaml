@@ -1,0 +1,39 @@
+id: cat.forget.paths.proof
+kind: proof
+cluster: cat-forget
+status: draft
+body: For all a, b both d(ab) and d(a)d(b) equal e by ee = e. At x, d(d(x)) = d(e) = e = d(x).
+  This checks the only composite with neither arrow an identity. Reading values gives e → e
+  → e and p → e → e, agreeing with the direct value e.
+source:
+  path: library/sources/S.p274-277.diagram.json
+  part: paths.proof
+references:
+- arche.forget.reset.answer
+requires:
+- atom: cat.forget.reset
+  capability: apply
+  reason: Use the constant table and ee = e.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use both identity laws.
+- atom: cat.forget.underlying
+  capability: apply
+  reason: Calculate on the two elements.
+proves: cat.forget.paths
+steps:
+- id: product
+  output: Check products for the reset.
+- id: compose
+  output: The remaining composite is another reset.
+  after:
+  - product
+- id: read
+  output: Compute both Set paths.
+  after:
+  - compose
+lean:
+  declaration: Arche.Forget.paths
+  path: lean/Arche/Lessons/Category/Forget.lean
+  scope: reset checks the product. diagram is a Fin 3 functor. paths checks each forward arrow
+    and both Set paths.

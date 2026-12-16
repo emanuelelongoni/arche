@@ -1,0 +1,46 @@
+id: cat.forget.switch.solution
+kind: solution
+cluster: cat-forget
+status: draft
+body: The identity fixes every state and (ab)x = a(bx) by associativity. The press swaps the
+  two states and so undoes itself. It fails the product test at ee. U preserves identities and
+  composition, and pointwise equality forces parallel homomorphisms to agree. Thus every table
+  has at most one lift and some have none.
+source:
+  path: library/sources/S.p270-273.tests.json
+  part: switch.solution
+references:
+- arche.forget.switch.answer
+requires:
+- atom: cat.forget.labels
+  capability: apply
+  reason: Apply the identity and associative laws in the group S.
+- atom: cat.forget.full.witness
+  capability: apply
+  reason: Use the missing swap.
+- atom: cat.forget.laws.proof
+  capability: apply
+  reason: Read the two functor laws.
+- atom: cat.forget.faithful.proof
+  capability: apply
+  reason: Use the general equality test.
+- atom: cat.forget.tests
+  capability: apply
+  reason: Read the conclusions as the two local properties.
+solves: cat.forget.switch
+steps:
+- id: action
+  output: Use the identity and associativity.
+- id: swap
+  output: Follow both states twice and compare products.
+  after:
+  - action
+- id: general
+  output: Read the functor laws and distinguish uniqueness from existence.
+  after:
+  - swap
+lean:
+  declaration: Arche.Forget.switch
+  path: lean/Arche/Lessons/Category/Forget.lean
+  scope: Uses TwoPointAction.toggle for the action and checks the swap and the failed lift.
+    The general claims use laws, faithful and missing.

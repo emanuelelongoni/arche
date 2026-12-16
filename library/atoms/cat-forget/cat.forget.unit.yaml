@@ -1,0 +1,19 @@
+id: cat.forget.unit
+kind: statement
+cluster: cat-forget
+status: draft
+body: For groups G and H, every function f ∶ G → H preserving products sends e in G to e in
+  H.
+source:
+  path: library/sources/S.p270-273.tests.json
+  part: unit
+references:
+- arche.forget.unit
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Only the product rule is assumed.
+relations:
+- relation: specialises
+  target: grp.homs.hom-preserves-structure
+  reason: Extract clause 1 alone. Powers and inverses play no part.

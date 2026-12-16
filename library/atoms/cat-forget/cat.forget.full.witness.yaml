@@ -1,0 +1,42 @@
+id: cat.forget.full.witness
+kind: witness
+cluster: cat-forget
+status: draft
+body: Take the press permutation of S. It undoes itself at e and p, but s(ee) = p and s(e)s(e)
+  = e are distinct. A homomorphism with this table would equate those results. Thus the function
+  on arrows misses s at the pair S, S.
+source:
+  path: library/sources/S.p270-273.tests.json
+  part: full.witness
+references:
+- arche.forget.switch.answer
+requires:
+- atom: cat.forget.labels
+  capability: apply
+  reason: Use both states, their distinctness and the press action.
+- atom: cat.forget.underlying
+  capability: apply
+  reason: A lift must preserve the product ee.
+- atom: cat.forget.tests
+  capability: apply
+  reason: One missed table at a single pair refutes fullness.
+refutes: cat.forget.full
+object: cat.forget.labels
+relations:
+- relation: contrasts-with
+  target: grp.homs.false-bijection-is-isomorphism.witness
+  reason: That permutation of a four-element group even fixes the identity.
+steps:
+- id: undo
+  output: Check both paths back.
+- id: mismatch
+  output: Compare ee before and after the press.
+- id: fail
+  output: No group arrow lifts this table.
+  after:
+  - mismatch
+lean:
+  declaration: Arche.Forget.missing
+  path: lean/Arche/Lessons/Category/Forget.lean
+  scope: switch gives both values, self-inversion, product mismatch and absence of a preimage.
+    missing rejects fullness at every carrier level.

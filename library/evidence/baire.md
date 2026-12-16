@@ -127,3 +127,63 @@ taking any key.
 | M069/M069.q06/ultrafilters/operations | Define the unit and multiplication and verify their laws on proper ultrafilters. |
 | M069/M069.q07/compact/limits | Construct an ultrafilter algebra from unique limits on a compact Hausdorff space. |
 | M069/M069.q08/compact/reconstruct | Recover the topology and separation and compactness conditions in the converse direction. |
+
+## Reproduce the checks
+
+From the repository root, with the [browser prerequisites](../study/README.md#reproduce-the-checks)
+installed, use the public source record and open the lesson directly.
+An optional local `--copy "$PDF"` checks the supplied edition against
+the recorded digest.
+
+```sh
+python3 tools/source.py B.x3.10
+python3 tools/source.py x.top.baire.book
+python3 tools/work.py coverage --edition B --passage B.p071-074 --unit B.x3.10
+NODE_PATH="$PWD/build/study/node_modules" node --test tests/baire.test.cjs
+python3 tools/validate.py
+python3 tools/gen_anchor_check.py --check
+python3 tools/validate_atoms.py --report
+python3 -m pytest -q tests/test_baire.py
+mkdir -p build
+python3 tools/validate_atoms.py --lean-checks > build/atom-declarations.lean
+cd lean
+export LEAN_NUM_THREADS=2
+lake exe cache get
+lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda
+lake env lean ../tests/baire.lean
+lake env lean --stdin < ../build/atom-declarations.lean
+```
+
+The browser checks enter each exercise directly at 320 pixels with
+and without scripts. They use the keyboard to visit the sets lesson
+and the proof guide with an unfinished answer. The script-enabled
+challenge also checks that Find cannot give the construction away.
+Native disclosures work offline without scripts, but browser search
+can reveal their contents.
+
+Independent review remains open. A fresh reader should reconstruct
+the argument from the prompt, test an empty family, challenge the
+passage to closures and inspect the quantifier over rational lists.
+A separate reading should enter the strip first and check the pacing,
+the two hints and the return to the book. All atoms remain draft.
+No independent verdict or owner acceptance is recorded here.
+
+## Local check record
+
+At `8101104b` the project and both TauCeti targets built with the
+pinned cache on Lean 4.37.0-rc1, Mathlib `6ebcce37` and TauCeti
+`1ecb9b50`. The public importer passed, as did the generated atom
+declarations. The fifteen axiom reports list only `propext`,
+`Quot.sound` and, except for `erased`, `Classical.choice`.
+The original existential witness has a separate universal form for
+the exercise with an arbitrary supplied list. No finite replay was
+used. The seven proof imports in the
+[coverage record](../../commission/coverage/B.x3.10.json)
+fingerprint statement, proof, module, test and project pins.
+These hashes exclude the prose and transitive dependencies.
+
+The nine browser tests passed on the reading with the explicit
+return from sets. The atom validator reports 38 draft atoms with
+seven exact proof targets. Frozen graph and anchor checks passed.
+The focused Python run also included the filter-net, separation
+and tube tests, with 21 passes in total. These are author checks.

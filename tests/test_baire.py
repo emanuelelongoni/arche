@@ -63,3 +63,25 @@ def test_enter_each_task_statement_hint_or_solution_on_its_own():
         assert needs(consumer)["top.baire.puncture.proof"] == "apply"
     assert needs("x.top.baire.rational.solution")["top.baire.lost.witness"] == "apply"
     assert needs("x.top.baire.strip.solution")["top.baire.nested"] == "apply"
+
+
+def test_import_records_for_the_book_and_its_local_steps():
+    result = run_tool("work.py", "coverage", "--edition", "B", "--passage", "B.p071-074",
+                      "--unit", "B.x3.10")
+    assert result.returncode == 0, result.stderr + result.stdout
+    report = json.loads(result.stdout)
+    assert report["rows"]["B.x3.10"]["source"] == "mapped"
+    assert report["rows"]["B.x3.10"]["answers"] == []
+    for part in ("book", "rational", "strip"):
+        assert report["detail"]["parts"][part]["solutions"] == [f"x.top.baire.{part}.solution"]
+    for step in ("fit", "build", "tail", "cauchy", "keep", "nested", "puncture"):
+        check = report["formal"]["checks"][f"top.baire.{step}.proof"]
+        assert check["status"] == "scope-limited"
+        assert check["test"] == "tests/baire.lean"
+        assert check["declaration"] == f"Arche.Baire.{step}"
+
+
+def test_fitting_a_single_ball_does_not_require_a_sequence_limit():
+    assert needs("top.baire.fit.proof")["top.baire.closed"] == "apply"
+    assert "top.baire.sequences" not in needs("top.baire.closed")
+    assert needs("top.baire.keep.proof")["top.baire.closed-limit"] == "apply"

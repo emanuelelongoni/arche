@@ -2,9 +2,9 @@ id: fld.draw.quartic.proof
 kind: proof
 cluster: straightedge
 status: draft
-body: Apply Eisenstein at 2. The leading 1 is odd, all lower coefficients are even, and four does
-  not divide −2. The polynomial is primitive since it is monic, hence irreducibility passes from
-  ℤ to ℚ. It is the minimal polynomial, of degree four.
+body: The polynomial X⁴−2X−2 has positive degree four and is primitive since it is monic. Its
+  leading 1 is odd, all lower coefficients are even, and four does not divide −2. Eisenstein at 2
+  gives irreducibility over ℤ. Primitivity transfers it to ℚ, so the polynomial is minimal.
 source:
   path: library/sources/A.p448-451.orders.json
   part: quartic.proof
@@ -13,7 +13,7 @@ references:
 proves: fld.draw.quartic
 steps:
 - id: prime
-  output: Check 2.
+  output: Check positive degree, primitivity and the coefficient conditions at 2.
   after: []
 - id: transfer
   output: Use primitivity.

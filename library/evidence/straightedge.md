@@ -55,7 +55,8 @@ or quadratic-tower proof. The following cross-cluster uses matter.
   `fld.cube.radical` is a comparison, never a prerequisite.
 * The quartic uses `ring.content.transfer` for the integer-to-rational
   step. [M052](../study/reduction.html#three) proves a different
-  sufficient test, `ring.reduction.test`. Here 2 is an Eisenstein prime.
+  sufficient test, `ring.reduction.test`. Here the polynomial is monic
+  of positive degree four and 2 is an Eisenstein prime.
   A comparison of sufficient tests gives no conclusion about reduction at
   every prime. Keep M052/A.p310-313/all-primes/VII-example open.
   The topology input `top.loops.interval` supplies intermediate values.
@@ -85,7 +86,9 @@ the exercise parts and all answers. The following explains the joins.
    The last paragraph of the solution uses the minimal polynomial bound
    over the preceding field, with no rationality assumption on its coefficients.
 4. `x.fld.draw.return` supplies the exact criterion and its necessary
-   consequence. The first hint adds intermediate values and Eisenstein.
+   consequence. The proposed converse appears in the question and its witness.
+   The witness points back via `refutes`. Neither requires the failed proposal.
+   The first hint adds intermediate values and Eisenstein.
    The second uses a monic quadratic over the field before the new mark.
    The answer uses the integral root theorem, the cubic no-root test,
    and primitivity. In a correct reply look for the argument that A
@@ -105,7 +108,9 @@ under the actual operations. A derivation uses finitely many earlier
 marks. Lines use any nonzero normal, circles have both square coefficients
 one. The centre of the circle with coefficients (a,b,c) is (−a/2,−b/2).
 Two common-point circles must have distinct triples and the two lines in
-a crossing must have nonzero determinant. The membership conclusions
+a crossing must have nonzero determinant. For a circle the centre and
+point on it may coincide. At radius zero retain the existing mark, as in
+the zero cases of reflection and transfer. The membership conclusions
 describe possible exact marks. These are existence proofs, without a
 bound on the number of moves or an algorithm for recognising input reals.
 
@@ -113,7 +118,7 @@ bound on the number of moves or an algorithm for recognising input reals.
 | --- | --- |
 | `join`, `swing`, `cross` | Same names, assembled by `ink`. `normalise` rescales any admissible line through the marked pair to the difference normal. `scale` transports incidence. |
 | `step`, `square`, `cut`, `circles` | `quadratic` uses minimal degree on both sides. `squareTrick` completes the square. `slope` substitutes and `cut` handles a zero y coefficient. `cancelCircles` checks that the difference has a nonzero normal. |
-| `forward` | `Ready` quantifies over every starting tower. `pair` prolongs twice, `ready` packages field closure and `readySquare` checks freshness before adjoining. `geometry` inducts on all seven constructors. `forward` places both coordinates together starting from ℚ. |
+| `forward` | `Ready x` asks for each tower endpoint F to admit a tower endpoint E with F ⊆ E and x ∈ E. Only the fields need be nested. `pair` uses F ⊆ K ⊆ E. `ready` packages field closure and `readySquare` checks freshness before adjoining. `geometry` inducts on all seven constructors. `forward` places both coordinates together starting from ℚ. |
 | `size`, `required`, `order` | `towerSize` applies `TowerBasis.degrees`, `required` uses actual field inclusion and `TowerBasis.obstruction`. `impossible` imports `RootChoices.oneReal` and the real finrank in `threeTargets`. |
 | `tile`, two orders | `tile` constructs the centre, circle and upper crossing, checks the numerical equation and transfers the height. `squareOrder` computes the degree via irrationality. `twoOrders` includes the cubic equation, irreducibility, minimum, degree and universal obstruction. |
 | `arithmetic` | `reflect`, `bisect`, `half`, `subtract`, `upright`, `post`, `transfer`, `project`, `divide`, `times`, `squareMark`. In Lean total division at zero returns zero. The workshop uses division only at nonzero denominators. |

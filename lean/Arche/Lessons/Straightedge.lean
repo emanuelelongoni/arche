@@ -48,7 +48,8 @@ theorem quadratic {F : FieldR} {x : ℝ} (sq : x ^ 2 ∈ F) (fresh : x ∉ F) :
   rintro ⟨z, rfl⟩
   exact fresh z.property
 
-/-- Finite drawings may reuse earlier marks. Extend *any* existing tower. -/
+/-- For every tower endpoint F, some tower endpoint E contains F and x.
+Only the inclusion of the endpoint fields is required. -/
 def Ready (x : ℝ) := ∀ F : FieldR, Tower F → ∃ E : FieldR, Tower E ∧ F ≤ E ∧ x ∈ E
 
 theorem pair {x y : ℝ} (hx : Ready x) (hy : Ready y) (f : ℝ → ℝ → ℝ)

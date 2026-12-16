@@ -2,10 +2,13 @@ id: fld.draw.forward.proof
 kind: proof
 cluster: straightedge
 status: draft
-body: Keep the right to prolong any existing tower. Numbers obtainable this way form a field, since
-  two requests can be met in succession. A square root needs either no extension or a single quadratic
-  step. From rational starting data induct on drawing rules. Join with the difference normal, expand
-  the circle, eliminate two lines, substitute for a line crossing a circle and subtract two circles.
+body: Call x ready if for each real quadratic tower endpoint F there is a real quadratic tower
+  endpoint E with F ⊆ E and x ∈ E. For two ready numbers, first obtain K containing F and the first,
+  then E containing K and the second. Field arithmetic stays in E, so the ready numbers form a field.
+  If x² is ready, take a tower endpoint K containing F and x². Either x ∈ K or adjoining x to K
+  gives a quadratic step. From rational starting data induct on drawing rules. Join with the
+  difference normal, expand the circle, eliminate two lines, substitute for a line crossing a
+  circle and subtract two circles.
   Start from ℚ and request both coordinates in succession.
 source:
   path: library/sources/A.p448-451.orders.json
@@ -15,7 +18,7 @@ references:
 proves: fld.draw.forward
 steps:
 - id: extend
-  output: Preserve previous numbers by extending any tower.
+  output: Preserve previous numbers by inclusion of the endpoint fields.
   after: []
 - id: square
   output: Check square roots.

@@ -52,9 +52,10 @@ both marks? For each order, either explain how to make the mark or
 prove that every finite attempt fails.</p>
 <p>On the real plane start at O = (0,0) and P = (1,0). With an unmarked
 straightedge join two distinct marked points. With a compass draw a
-circle centred at one mark through another. Mark intersections of two
-distinct figures. Either crossing is yours to choose. Repeat as often
-as you like, but finish in finitely many moves.</p>
+circle centred at a mark through a mark. You may use the same point
+for both. That gives radius zero and leaves the existing mark in place.
+Mark intersections of two distinct figures. Either crossing is yours to
+choose. Repeat as often as you like, but finish in finitely many moves.</p>
 <label for="orders">Your promise, and a reason you could defend</label>
 <textarea id="orders" rows="4"></textarea>
 <details><summary>Orders hint 1 · What is being doubled?</summary>
@@ -93,16 +94,21 @@ degree over F vanishing at x. It divides every polynomial over F
 vanishing there. Field degrees multiply along finite towers.</p>
 <p><strong>Keep old work.</strong> A real quadratic tower starts
 at ℚ. Each step is an inclusion of real fields of degree two.
-Zero steps are allowed. Call a number ready if <em>any</em> such
-tower can be prolonged to include it. This lets two separate drawings
-share a page. Extend first for one number, then for the other.
-Their sum and product now lie in the same field, as do negatives
-and reciprocals of nonzero entries. The ready numbers form a field
-containing ℚ.</p>
-<p><strong>Pay for one square.</strong> If x² is ready, extend until
-x² lies in the current field F. If x is missing, adjoin it.
-The polynomial X² − x² over F bounds the degree by two and
-x outside F rules out one. That gives a genuine quadratic step.
+Zero steps are allowed. Call x <em>ready</em> if for every field F
+at the top of such a tower, some real quadratic tower has top field E
+with F ⊆ E and x ∈ E. The two towers may reach their endpoints
+by different routes. All the old numbers survive because E contains F.</p>
+<p>Suppose x and y are ready. Given F, find a tower ending in K
+with F ⊆ K and x ∈ K. Apply the definition for y to K.
+This gives a tower ending in E with K ⊆ E and y ∈ E.
+Then E contains F, x and y. It contains their sum and product too,
+as well as negatives and reciprocals of nonzero entries. Since every
+such field contains ℚ, the ready numbers form a field.</p>
+<p><strong>Pay for one square.</strong> If x² is ready, take any tower
+endpoint F and find a tower ending in K with F ⊆ K and x² ∈ K.
+If x belongs to K, we are done. Otherwise adjoin x to K.
+The polynomial X² − x² over K bounds the degree by two and
+x outside K rules out one. That gives a genuine quadratic step.
 Thus x too is ready. This works for either sign.</p>
 <p><strong>Watch each stroke.</strong> Start with rational
 coordinates. Joining two marks, swinging a circle and crossing two
@@ -198,14 +204,16 @@ finitely many nested real fields, each of degree two over its predecessor,
 with z in the last. Degree means dimension over the smaller field.
 Does that give you a way to mark (z,0)?</p>
 <p>Start from (0,0) and (1,0). Join distinct marks by a line, draw a circle
-centred at a mark through another, and mark intersections of distinct
-figures. Build subtraction, division by a nonzero number and a real square root
+centred at a mark through a mark, and mark intersections of distinct
+figures. Using the same mark for centre and circumference gives
+radius zero. Keep the existing mark in that case.</p>
+<p>Build subtraction, division by a nonzero number and a real square root
 of a nonnegative input. Use them to justify every step of the certificate.
 Explain where multiplication enters.</p>
 <label for="desk">Which operation do you want to build first?</label>
 <textarea id="desk" rows="4"></textarea>
 <details><summary>Workshop hint 1 · Make a vertical</summary>
-<p>Two marks on the horizontal axis can serve as centres.
+<p>Two distinct marks on the horizontal axis can serve as centres.
 Draw a circle at each through the other. Where is the line through
 the crossings? Which two verticals would be useful for division?</p></details>
 <details><summary>Workshop hint 2 · Force the quotient</summary>
@@ -267,14 +275,15 @@ what information an order must supply to guarantee a construction.</p>
 <p>Here ℚ(z) is the smallest real field containing ℚ and z.
 The degree counts dimensions over ℚ. Begin with (0,0) and (1,0),
 using only joins of distinct marks, circles centred at a mark through
-a mark, and intersections of distinct figures. You may use the
-real tower criterion. A number is markable exactly when it lies in
+a mark, and intersections of distinct figures. Choosing the same point
+twice for a circle gives radius zero and keeps the existing mark.</p>
+<p>You may use the real tower criterion. A number is markable exactly when it lies in
 some finite tower from ℚ of successive degree-two real extensions.
 In particular its degree must divide a power of two.</p>
 <label for="ticket">Your verdict, with a reason for each implication</label>
 <textarea id="ticket" rows="4"></textarea>
 <details><summary>New hint 1 · Where could it enter?</summary>
-<p>Use continuity for existence and Eisenstein at 2 for the degree.
+<p>Use continuity for existence. Can you apply Eisenstein at 2 to this nonconstant polynomial?
 If a tower works, look at its first field containing a chosen root z.
 What degree does z have over the preceding field F?</p></details>
 <details><summary>New hint 2 · Keep just two terms</summary>
@@ -286,8 +295,9 @@ from the two resulting equations?</p></details>
 would already have made the drawing impossible.</p>
 <p><strong>Check the offer.</strong> The polynomial is continuous,
 with f(1) = −3 and f(2) = 10. Take a root z between them by the
-intermediate value theorem. Eisenstein applies at 2. The leading
-coefficient is 1, all others are divisible by 2, and 4 does not divide
+intermediate value theorem. Check the hypotheses of Eisenstein at 2.
+The polynomial has positive degree four. Its leading coefficient 1 makes
+it primitive. Every lower coefficient is even and 4 does not divide
 the constant term. This gives irreducibility over the integers and,
 by primitivity, over ℚ. Thus f is the minimal polynomial and z has
 degree four. The customer has met the numerical condition.</p>
@@ -314,9 +324,9 @@ That gives b² degree three. Yet F is a stage in a real quadratic
 tower, which would make b² markable. Its degree forbids that.</p>
 <p>The customer must supply a real quadratic tower containing the
 length, or equivalent construction instructions. A power of two
-alone cannot promise a drawing. Compare the box maker's ∛2.
-There the forbidden degree was on the order itself. Here it emerged
-from a hypothetical drawing.</p>
+alone cannot promise a drawing. A box maker needs a cube of volume two,
+so the required edge is ∛2. There the forbidden degree was on the
+order itself. Here it emerged from a hypothetical drawing.</p>
 <a target="_blank" rel="noopener" href="../../lean/Arche/Lessons/Straightedge.lean">New order certificate</a>
 · <a target="_blank" rel="noopener" href="../evidence/straightedge.md">Proof guide</a>
 </details>

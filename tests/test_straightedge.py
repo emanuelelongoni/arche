@@ -1,6 +1,7 @@
 """Public entry points for the construction problem and Aluffi's supporting exercise."""
 
 import json
+import re
 
 import yaml
 
@@ -88,3 +89,21 @@ def test_public_imports_cover_each_proof_and_distinguish_the_three_bullets():
         assert entry["test"] == "tests/straightedge.lean"
         assert entry["status"] == "scope-limited"
     assert report["release"]["completed"] == 0
+
+
+def test_eisenstein_at_two_rules_out_the_primitive_constant_one():
+    # +1 passes the other coefficient conditions. Check the standalone quotation.
+    record = read("source.py", "fld.draw.tests")
+    rule = record["atoms"]["fld.draw.tests"]["body"]
+    assert re.search(r"positive degree|nonconstant|non-constant", rule, re.I)
+    for consumer in ["fld.draw.quartic.proof", "fld.draw.return-hint1", "x.fld.draw.return.solution"]:
+        assert needs(consumer)["fld.draw.tests"] == "apply"
+
+
+def test_the_failed_rule_is_a_proposal_to_test_and_never_a_prerequisite():
+    record = read("source.py", "x.fld.draw.return")
+    for item in ["x.fld.draw.return", "fld.draw.shortcut.witness"]:
+        assert "fld.draw.shortcut" not in needs(item)
+        assert "power of two" in record["atoms"][item]["body"].lower()
+    witness = REPO / "library/atoms/straightedge/fld.draw.shortcut.witness.yaml"
+    assert yaml.safe_load(witness.read_text())["refutes"] == "fld.draw.shortcut"

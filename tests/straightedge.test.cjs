@@ -115,3 +115,22 @@ for (const scripted of [true,false]) {
     assert.match(await box.inputValue(), /first appear/)
   })
 }
+
+test('combine two drawing requests by containment of the endpoint fields', async t => {
+  const page = await open(t,'#double',false)
+  await reveal(page, /^Compare the two orders/)
+  const solution = await read(page)
+  assert.match(solution, /ready.*F.*E.*F ⊆ E.*x ∈ E/s)
+  assert.doesNotMatch(solution, /tower can be prolonged/i)
+})
+
+test('allow coincident compass inputs and recover the cube problem on direct entry', async t => {
+  const page = await open(t,'#build',false)
+  for (const question of [/3 · The workshop/, /1 · Two orders/, /4 · A new order/]) {
+    await follow(page, question)
+    assert.match(await read(page), /radius zero.*existing mark/is)
+  }
+  await reveal(page, /^Check the new order/)
+  assert.match(await read(page), /Eisenstein.*positive degree.*cube of volume two.*∛2/is)
+  await fits(page)
+})

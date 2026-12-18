@@ -75,3 +75,16 @@ steps:
   output: Division of n by dᵢ with remainder shows dᵢ ∣ n.
   after:
   - sizes
+lean:
+  path: lean/Arche/Lessons/Rings/WittClasses.lean
+  declaration: Arche.Witt.wittClasses
+  scope: >-
+    For the ring and centre C of the first part, q = |C| and |R| = qⁿ, gives a finite list, possibly
+    empty, with one unit from each noncentral class, and exponents dᵢ. The conclusions are that a unit is
+    central among the units exactly when it lies in C, that there are q − 1 such units, that the
+    centraliser of xᵢ has q^(dᵢ) − 1 elements, 0 < dᵢ < n, the exact divisions, the class sizes, the
+    equation in ℤ and dᵢ ∣ n. The have order counts the units and centre is step 1. The have partition is
+    step 2, from classPartition, which proves the one-element criterion and the disjoint count and does
+    not use Mathlib's class equation. The haves centralisers and sizes are step 3, with the product
+    formula from Arche.Lessons.Cosets.ClassSize.finiteClassSizeByLagrange. The haves strict and
+    exponents are steps 4 and 5, and equation is the substitution.

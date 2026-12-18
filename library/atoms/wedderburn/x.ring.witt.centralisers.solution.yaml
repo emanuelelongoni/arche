@@ -19,7 +19,7 @@ body: |-
 
   *Where the hypotheses enter.* The division condition makes $C$ a field in step 2 and makes every nonzero element a unit in step 4. The condition $0 \ne 1$ gives $q > 1$ and $d \ge 1$.
 
-  *The element $x$.* It may be $0$. Then $Z(0) = R$, $U(0) = R^\times$ and $d = n$. If $x \ne 0$, then $x$ is a unit and $U(x)$ is the centraliser of $x$ in the group $R^\times$. The number $d$ depends on $x$.
+  *The element $x$.* It may be $0$. Then $Z(0) = R$, $U(0) = R^\times$ and $d = n$. If $x \ne 0$, then $x$ is a unit and $U(x)$ is the centraliser of $x$ in the group $R^\times$. The number $d$ is the dimension of $Z(x)$ over $C$, so it belongs to $x$ and not to $R$ alone.
 source:
   path: library/sources/A.xVII.5.14.json
   part: centralisers-solution
@@ -67,3 +67,13 @@ steps:
   - count
   inputs:
   - ring.witt.units
+lean:
+  path: lean/Arche/Lessons/Rings/WittClasses.lean
+  declaration: Arche.Witt.wittCentralisers
+  scope: >-
+    For the ring and centre C of the first part, |R| = |C|ⁿ and any x, zero included, gives d with
+    0 < d ≤ n and the subgroup of exactly the units commuting with x, of order |C|ᵈ − 1. The have
+    subspace is step 1. The haves count and bound are step 2, where subringCount lets C act by left
+    multiplication and counts coordinates. The have group is step 3, with the inverse from
+    Arche.Witt.centraliserInverse. The have remove_zero is step 4, an explicit bijection of these units
+    with the nonzero elements of the ring centraliser in countRestrictedUnits.

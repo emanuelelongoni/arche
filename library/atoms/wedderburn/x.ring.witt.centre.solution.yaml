@@ -9,15 +9,15 @@ body: |-
 
   *Step 1: $C$ is a finite field.* It is a field by [[ring.witt.centre-field]], which is the corrected form of III.2.9. It is finite because $R$ is.
 
-  *Step 2: $\lvert C \rvert$ is a prime power.* The map $\mathbb{Z} \to C$ that sends $m$ to $m \cdot 1$ is a ring homomorphism into a finite field. It is not injective, and its image has no zero divisors and is not zero. So its kernel is $p\mathbb{Z}$ for a prime $p$, and its image is a copy of $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ inside $C$. Hence $C$ is a vector space over $\mathbb{F}_p$. Let $u_1, \dots, u_k$ be a basis, which is finite because $C$ is. Each element of $C$ is $a_1u_1 + \cdots + a_ku_k$ for exactly one list of coordinates $a_j \in \mathbb{F}_p$. There are $p^k$ lists, so $\lvert C \rvert = p^k$. Here $k \ge 1$, since $C$ has more than one element. Put $q = p^k$.
+  *Step 2: $\lvert C \rvert$ is a prime power.* Two multiples $m \cdot 1$ of the identity coincide, because $C$ is finite. So there is a least positive integer $p$ with $p \cdot 1 = 0$ in $C$. It is not $1$, since $1 \ne 0$. If $p = ab$ with $a, b < p$, then $(a \cdot 1)(b \cdot 1) = 0$ in a field, so one of the two factors is $0$, against the choice of $p$. Thus $p$ is prime. The multiple $m \cdot 1$ depends only on $m$ modulo $p$, and the multiples for $0 \le m < p$ are distinct. They form a copy of $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ inside $C$. Hence $C$ is a vector space over $\mathbb{F}_p$. Let $u_1, \dots, u_k$ be a basis, which is finite because $C$ is. Each element of $C$ is $a_1u_1 + \cdots + a_ku_k$ for exactly one list of coordinates $a_j \in \mathbb{F}_p$. There are $p^k$ lists, so $\lvert C \rvert = p^k$. Here $k \ge 1$, since $C$ has more than one element. Put $q = p^k$.
 
-  *Step 3: $C \cong \mathbb{F}_q$.* The field $\mathbb{F}_q$ is the splitting field of $X^q - X$ over $\mathbb{F}_p$. The nonzero elements of $C$ form a group of order $q - 1$, so $c^{q-1} = 1$ for each nonzero $c \in C$ by [[grp.cosets.order-of-element-divides]]. Therefore $c^q = c$ for every $c \in C$, including $c = 0$. So all $q$ elements of $C$ are roots of $X^q - X$, whose degree is $q$, and
+  *Step 3: $C \cong \mathbb{F}_q$.* The field $\mathbb{F}_q$ is the splitting field of $X^q - X$ over $\mathbb{F}_p$. The nonzero elements of $C$ form a group of order $q - 1$, so $c^{q-1} = 1$ for each nonzero $c \in C$ by [[grp.cosets.order-of-element-divides]]. Therefore $c^q = c$ for every $c \in C$, including $c = 0$. So all $q$ elements of $C$ are roots of $X^q - X$, and each $X - c$ divides it in $C[X]$. For distinct $c$ these linear factors are coprime, so their product divides $X^q - X$. Both polynomials are monic of degree $q$, and therefore
   $$X^q - X = \prod_{c \in C} (X - c).$$
   This polynomial splits over $C$, and its roots generate $C$ because they are all of $C$. So $C$ is a splitting field of $X^q - X$ over $\mathbb{F}_p$. Splitting fields of one polynomial over one field are isomorphic, and $C \cong \mathbb{F}_q$.
 
   *Step 4: $\lvert R \rvert = q^n$.* Let $c \in C$ act on $r \in R$ by the product $cr$ in $R$. The distributive laws, associativity and $1r = r$ are the vector space laws, so $R$ is a vector space over the field $C$. This is the step in which $R$, which is not known to be commutative, is measured by a field. Let $e_1, \dots, e_n$ be a basis, finite because $R$ is. Each $r \in R$ is $c_1e_1 + \cdots + c_ne_n$ for exactly one list of coordinates $c_j \in C$. There are $q^n$ lists, so $\lvert R \rvert = q^n$. Again $n \ge 1$, since $R \ne 0$. $\blacksquare$
 
-  *Where the hypotheses enter.* The division condition is used only in step 1. It makes the centre a field, so that bases exist. The condition $0 \ne 1$ is used there too, and it gives $k \ge 1$ and $n \ge 1$. Finiteness gives the finite bases and the prime $p$.
+  *Where the hypotheses enter.* The division condition is used only in step 1. It makes the centre a field, so that bases exist. The condition $0 \ne 1$ is used there too, and it gives $k \ge 1$ and $n \ge 1$. Finiteness gives the integer $p$ and the finite bases.
 
   *The number $n$.* Since $q > 1$, the equation $\lvert R \rvert = q^n$ determines $n$. If $R$ is commutative then $C = R$ and $n = 1$. This part does not exclude $n > 1$.
 source:
@@ -67,3 +67,14 @@ steps:
   - field
   inputs:
   - grp.order.basis-exists
+lean:
+  path: lean/Arche/Lessons/Rings/WittClasses.lean
+  declaration: Arche.Witt.wittCentre
+  scope: >-
+    For a finite ring with 0 ≠ 1 in which every nonzero element is a unit, and the subring C whose
+    members are exactly the central elements, gives a prime p and positive k, n with |C| = pᵏ, a ring
+    isomorphism from C to GaloisField p k, which is defined as the splitting field of X^(pᵏ) − X over
+    ZMod p, and |R| = |C|ⁿ. The have field is step 1. The have prime_power is step 2. It takes the
+    characteristic and its primality from Mathlib and counts coordinates over ZMod p with
+    coordinateCount. Step 3 is roots, factor, splitting and identify. Uniqueness of splitting fields
+    is quoted from Mathlib. Step 4 is dimension, which is subringCount for the whole ring.

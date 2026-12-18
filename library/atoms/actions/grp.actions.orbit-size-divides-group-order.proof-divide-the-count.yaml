@@ -7,7 +7,7 @@ body: |-
 
   *Step 1: the count.* Since $G$ is finite, [[grp.actions.orbit-stabiliser-finite-count]] gives $|G| = |G \cdot x| \, |G_x|$. The orbit is finite because $g \mapsto g \cdot x$ maps the finite set $G$ onto it.
 
-  *Step 2: divide.* The stabiliser contains $e$, so $|G_x| \ge 1$ and we may divide by it. This gives $|G \cdot x| = |G| / |G_x|$.
+  *Step 2: divide.* The stabiliser is a subgroup ([[grp.actions.stabiliser-is-subgroup]]), so it contains $e$. Hence $|G_x| \ge 1$ and we may divide by it. This gives $|G \cdot x| = |G| / |G_x|$.
 
   *Step 3: read off the divisor.* In the equation of step 1 the cofactor $|G_x|$ is a natural number, so $|G \cdot x|$ divides $|G|$. $\blacksquare$
 
@@ -20,10 +20,17 @@ references:
 - RG.p224-236.orbit-stabiliser
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.orbit-stabiliser-index
+- grp.actions.stabiliser-is-subgroup
 requires:
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: Step 1 starts from |G| = |G·x| |Gₓ|.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: The stabiliser contains e, which gives |Gₓ| ≥ 1 in step 2.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Steps 2 and 3 compute with the orders of G and of the stabiliser.
 steps:
 - id: count
   output: The orbit is finite and |G| = |G·x| |Gₓ|.
@@ -35,3 +42,9 @@ steps:
   output: The cofactor |Gₓ| is a natural number, so |G·x| divides |G|.
   after:
   - count
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitSize.lean
+  declaration: Arche.Lessons.Actions.OrbitSize.orbit_quotient_divides
+  scope: Finite G acting on an arbitrary set, with finiteness of the orbit in the conclusion. The haves finite_orbit
+    and count are step count, positive and divide are step divide, and divisor is step divisor. The quotient
+    is division of natural numbers, and divisor shows that it is exact.

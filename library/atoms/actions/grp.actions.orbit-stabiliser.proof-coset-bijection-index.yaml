@@ -34,3 +34,10 @@ steps:
   output: '|G·x| = |G/Gₓ| = [G:Gₓ] as cardinals.'
   after:
   - pair
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitSize.lean
+  declaration: Arche.Lessons.Actions.OrbitSize.orbit_index
+  scope: Any left action, with no finiteness and with the group and the set in independent universes. The
+    have pair is step pair, the bijection of OrbitStabiliser.orbitPairing. The have compare is step compare,
+    an equality of cardinals lifted to a common universe. The second conjunct restates it with Nat.card and
+    Subgroup.index, where an infinite size counts as 0.

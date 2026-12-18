@@ -43,3 +43,9 @@ steps:
   output: '[G:Gₓ] = |G·x|, so |G| = |G·x| |Gₓ|.'
   after:
   - lagrange
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitSize.lean
+  declaration: Arche.Lessons.Actions.OrbitSize.orbit_count
+  scope: Finite G acting on an arbitrary set. The have lagrange is step lagrange, the first component of lagrangeByEqualBlocks
+    for the stabiliser. The have cosets_as_sets matches its cosets, taken as sets, with the points of the quotient
+    that define the index. The have substitute is step substitute, by orbit_index.

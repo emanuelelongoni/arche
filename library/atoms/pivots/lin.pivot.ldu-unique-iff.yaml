@@ -1,0 +1,24 @@
+id: lin.pivot.ldu-unique-iff
+kind: statement
+cluster: pivots
+status: draft
+body: |-
+  Let $A = LDU$ be an LDU factorisation of an $n \times n$ matrix over a field $K$, and let $d_1, \dots, d_n$ be the diagonal entries of $D$.
+
+  1. This is the only LDU factorisation of $A$ exactly when $d_k \ne 0$ for every $k < n$. The last entry $d_n$ may be zero.
+  2. For $n \ge 2$ the zero matrix has more than one LDU factorisation.
+source:
+  path: library/sources/L.p405-408.ldu.json
+  part: unique-iff
+references:
+- arche.pivot.ldu
+- L.p405-408.several
+requires:
+- atom: lin.pivot.ldu
+  capability: read
+  reason: Read the three factors and the diagonal entries of D, which may be zero.
+relations:
+- relation: generalises
+  target: lin.pivot.ldu-unique
+  reason: If A is invertible then all the entries of D are nonzero. This statement allows the last one to
+    be zero and shows that no other entry may be.

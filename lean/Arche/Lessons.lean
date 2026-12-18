@@ -16,6 +16,7 @@ import Arche.Lessons.Category.InternalGroups
 import Arche.Lessons.Category.PairCodes
 import Arche.Lessons.Category.Polarity
 import Arche.Lessons.Category.ProductSwap
+import Arche.Lessons.Category.PullbackForms
 import Arche.Lessons.Category.QuotientSchemes
 import Arche.Lessons.Category.Receipts
 import Arche.Lessons.Category.Recursion
@@ -89,6 +90,7 @@ import Arche.Lessons.Linear.QuarterTurn
 import Arche.Lessons.Linear.PivotPositions
 import Arche.Lessons.Linear.Pivots
 import Arche.Lessons.Linear.Rail
+import Arche.Lessons.Linear.RepresentingVector
 import Arche.Lessons.Linear.Singular
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Permutations.AlternatingSimple

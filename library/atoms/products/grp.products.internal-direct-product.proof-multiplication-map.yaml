@@ -57,3 +57,48 @@ requires:
   capability: apply
   reason: Transport the normal coordinate factors with product the whole group and trivial intersection
     through the given isomorphism.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Multiply pairs coordinate by coordinate when checking that the multiplication map is a homomorphism.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Check that the image of a normal subgroup under the isomorphism is normal.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Check that the multiplication map respects products, and read off its kernel and image.
+steps:
+- id: commute
+  output: Every element of H commutes with every element of K.
+  inputs:
+  - grp.products.normal-trivial-intersection-commute
+- id: homomorphism
+  output: The multiplication map is a homomorphism, because k h' = h' k.
+  after:
+  - commute
+- id: kernel
+  output: Its kernel is the set of pairs (x, x⁻¹) with x in H ∩ K, which is trivial here.
+  after:
+  - homomorphism
+- id: image
+  output: Its image is HK = G, so it is an isomorphism.
+  after:
+  - kernel
+- id: coordinate-factors
+  output: The two coordinate subgroups of A × B are normal, have product A × B and meet only in (e, e).
+  inputs:
+  - grp.products.factors-in-product
+- id: transport
+  output: The isomorphism θ carries these three properties to H and K, and restricts to isomorphisms A → H
+    and B → K.
+  after:
+  - coordinate-factors
+lean:
+  path: lean/Arche/Lessons/Products/InternalProductRecognition.lean
+  declaration: Arche.Lessons.Products.InternalProductRecognition.product_recognition
+  scope: Parts 1 and 2 for arbitrary groups, with the formulas for the multiplication map and for the restricted
+    isomorphisms a ↦ θ(a, e) and b ↦ θ(e, b). Step commute is commute, homomorphism is homomorphism, kernel
+    is kernel with trivial_kernel and injective, image is image, coordinate-factors is coordinate_factors,
+    and transport is transport with the last two components. That images of normal subgroups and of intersections
+    behave as written is taken from Mathlib's Normal.map and map_inf. In the same file external_is_internal
+    is the case where θ is the identity, and product_of_normal_factors is the last paragraph of the statement,
+    without HK = G.

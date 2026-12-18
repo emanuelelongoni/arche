@@ -1,0 +1,50 @@
+id: ring.witt.centraliser-subring.proof
+kind: proof
+cluster: wedderburn
+status: draft
+body: |-
+  *Idea.* Keep $x$ fixed and carry it from the left end of an expression to the right end. It crosses a difference by the distributive laws and a product one factor at a time.
+
+  Throughout, $r$ and $s$ are elements of $Z(x)$, so $xr = rx$ and $xs = sx$.
+
+  *Step 1: $0$ and $1$ commute with $x$.* We have $x0 = 0 = 0x$ and $x1 = x = 1x$.
+
+  *Step 2: differences stay in $Z(x)$.* Left distributivity, the two hypotheses and right distributivity give
+  $$x(r-s) = xr - xs = rx - sx = (r-s)x.$$
+  So $r - s \in Z(x)$. Since $0 \in Z(x)$ as well, $Z(x)$ is a subgroup of $(R,+)$: negatives and sums are the differences $-s = 0 - s$ and $r + s = r - (0 - s)$.
+
+  *Step 3: products stay in $Z(x)$.* This is the step in which the order of the factors matters. Carry $x$ past $r$, then past $s$, and leave $r$ and $s$ in their places:
+  $$x(rs) = (xr)s = (rx)s = r(xs) = r(sx) = (rs)x.$$
+  So $rs \in Z(x)$.
+
+  By steps 1 to 3, $Z(x)$ contains $1_R$, is a subgroup of $(R,+)$ and is closed under multiplication. It is a subring of $R$. $\blacksquare$
+
+  *Where the hypotheses enter.* Step 2 uses both distributive laws, because $x$ starts on the left and ends on the right. Step 3 uses associativity. The elements $r$ and $s$ are never exchanged with each other, so the argument does not need them to commute, and $Z(x)$ itself need not be commutative.
+source:
+  path: library/sources/A.xIII.2.10.json
+  part: subring-proof
+proves: ring.witt.centraliser-subring
+lean:
+  path: lean/Arche/Lessons/Rings/Centralisers.lean
+  declaration: Arche.Witt.centraliserSubring
+  scope: For every element x of an arbitrary ring with identity, 0 = 1 allowed, there is a subring whose
+    members are exactly the r with xr = rx. The have constants is step 1. The have differences is step
+    2, where negation and addition are derived from it as −s = 0 − s and r + s = r − (0 − s). The have
+    products is step 3, with the same chain of equalities.
+references:
+- arche.witt.centraliser-solution
+requires:
+- atom: grp.foundations.one-step-subgroup-test
+  capability: apply
+  reason: Step 2 obtains a subgroup of (R,+) from the presence of 0 and closure under differences.
+steps:
+- id: constants
+  output: The elements 0 and 1 commute with x.
+- id: differences
+  output: If r and s commute with x then x(r − s) = (r − s)x, so Z(x) is a subgroup of (R,+).
+  after:
+  - constants
+  inputs:
+  - grp.foundations.one-step-subgroup-test
+- id: products
+  output: If r and s commute with x then x(rs) = (rs)x, by moving x past r and then past s.

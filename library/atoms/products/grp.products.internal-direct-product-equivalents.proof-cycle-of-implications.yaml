@@ -54,3 +54,27 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Show that conjugating by a product of the two factors preserves each one.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Check that the multiplication map respects products in (b) ⇒ (c), and use that it does in (c) ⇒ (a).
+steps:
+- id: a-to-b
+  output: Normal factors with trivial intersection commute elementwise, and each element of G = HK is hk in
+    exactly one way.
+  inputs:
+  - grp.products.normal-trivial-intersection-commute
+  - grp.products.unique-representation-iff-trivial-intersection
+- id: b-to-c
+  output: Commuting makes the multiplication map a homomorphism; existence and uniqueness of hk make it bijective.
+- id: c-to-a
+  output: Surjectivity gives HK = G, injectivity gives H ∩ K = {e}, and the homomorphism property makes H and
+    K commute, so conjugating by hk keeps each of them in place.
+lean:
+  path: lean/Arche/Lessons/Products/InternalProductRecognition.lean
+  declaration: Arche.Lessons.Products.InternalProductRecognition.three_descriptions
+  scope: The equivalence of (a), (b) and (c) for any two subgroups of any group, by the written cycle. Step
+    a-to-b is a_to_b, by the commutator lemma and unique representation. Step b-to-c is b_to_c with onto and
+    inj. Step c-to-a is c_to_a, where recognitionCycleFromMultiplicationIso gets HK = G from surjectivity,
+    trivial intersection by comparing (x, e) with (e, x), commuting from the homomorphism, and normality by
+    conjugating with hk. The closing remark on what (c) ⇒ (a) used is normalFromCommutingFullProduct together
+    with uniqueRepresentationIffTrivialMeet.

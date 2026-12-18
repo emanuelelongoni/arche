@@ -1,0 +1,27 @@
+id: x.ring.witt.square.contain.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  Let $Z(r)$ be the set of the $s \in R$ with $rs = sr$. Taking $s = r$ gives the equation $rr = rr$, so $r \in Z(r)$. If $c \in C$, then $c$ commutes with every element of $R$, in particular with $r$, so $c \in Z(r)$. Thus $C \subseteq Z(r)$. This inclusion is one half of [[ring.witt.centre-intersection]].
+
+  Both containments hold for every $r \in R$. The condition $r \notin C$ makes $C \subset Z(r)$ strict, which the next part uses.
+source:
+  path: library/sources/A.xIII.2.11.json
+  part: contain-solution
+solves: x.ring.witt.square.contain
+lean:
+  path: lean/Arche/Lessons/Rings/Centralisers.lean
+  declaration: Arche.Witt.primeSquareContain
+  scope: >-
+    For any ring with identity, any r, and subrings C and Z whose members are exactly the central
+    elements and the elements commuting with r. The haves contains_r and contains_centre are the two
+    containments, the second through centreIsIntersection. The have strict is the last remark: if r
+    is not in C then C is strictly smaller than Z.
+references:
+- arche.witt.square-solution
+- ring.witt.square.proof
+requires:
+- atom: ring.witt.centre-intersection
+  capability: apply
+  reason: The centre lies in the centraliser of each element.

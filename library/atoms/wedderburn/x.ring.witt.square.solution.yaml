@@ -1,0 +1,58 @@
+id: x.ring.witt.square.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  Let $C$ be the centre of $R$ and let $Z(r)$ be the set of elements of $R$ that commute with $r$. Suppose that $R$ is not commutative.
+
+  1. *The centre has $p$ elements.* It is a subgroup of $(R,+)$, so its order is $1$, $p$ or $p^2$. It contains $0 \ne 1$ and it is not all of $R$. This is [[x.ring.witt.square.centre.solution]].
+
+  2. *If $r \notin C$, then $Z(r)$ contains $r$ and $C$.* The element $r$ commutes with itself, and a central element commutes with $r$. This is [[x.ring.witt.square.contain.solution]].
+
+  3. *Then $Z(r) = R$.* The order of $Z(r)$ is greater than $p$ and divides $p^2$. This is [[x.ring.witt.square.whole.solution]].
+
+  4. *The contradiction.* So $r$ commutes with every element of $R$, although $r \notin C$. Hence $R$ is commutative. This is [[x.ring.witt.square.contradiction.solution]].
+
+  *From commutative to field.* The ring $R$ has $p^2 > 1$ elements, so $0 \ne 1$. Every nonzero element of $R$ has an inverse, because $R$ is a division ring. With commutativity these are the conditions for a field.
+
+  The division condition is used only in this last paragraph. The general theorem on finite division rings is not used.
+source:
+  path: library/sources/A.xIII.2.11.json
+  part: solution
+solves: x.ring.witt.square
+lean:
+  path: lean/Arche/Lessons/Rings/Centralisers.lean
+  declaration: Arche.Witt.primeSquareField
+  scope: >-
+    A ring with identity of order p², p prime, in which every nonzero element is a two-sided unit is
+    a field (IsField). The have commutative is parts 1 to 4, from Arche.Witt.primeSquareCommutative.
+    The haves distinct and inverses are the last paragraph. The condition on units is used only in
+    inverses.
+references:
+- arche.witt.square-solution
+- x.ring.witt.square.centre.solution
+- x.ring.witt.square.contain.solution
+- x.ring.witt.square.whole.solution
+- x.ring.witt.square.contradiction.solution
+requires:
+- atom: ring.witt.square.proof
+  capability: apply
+  reason: Parts 1 to 4 are its four steps, in the same order.
+- atom: ring.witt.division-literal
+  capability: apply
+  reason: The last paragraph takes the inverses of nonzero elements from the division condition.
+- atom: ring.witt.field
+  capability: read
+  reason: The conditions to check at the end are commutativity, 0 ≠ 1 and inverses of nonzero elements.
+steps:
+- id: commutative
+  output: A noncentral r would have centraliser R, so R is commutative.
+  inputs:
+  - ring.witt.square.proof
+- id: field
+  output: Commutativity, 0 ≠ 1 and the division condition make R a field.
+  after:
+  - commutative
+  inputs:
+  - ring.witt.division-literal
+  - ring.witt.field

@@ -1,5 +1,7 @@
 import Mathlib.Algebra.Field.IsField
 import Mathlib.Algebra.Ring.Subring.Basic
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.GroupTheory.Coset.Card
 
 set_option autoImplicit false
 
@@ -186,5 +188,138 @@ theorem centraliserFacts (R : Type*) [Ring R] :
       ∀ x : R, (∀ y : Z x, y ≠ 0 → IsUnit y) ∧ ((0 : R) ≠ 1 → (0 : Z x) ≠ 1) :=
     fun inv x => centraliserDivision inv x (Z x) (hZ x)
   exact ⟨Z, hZ, intersection, division⟩
+
+/-- Additive Lagrange for ring.witt.square.proof and
+x.ring.witt.square.centre.solution and x.ring.witt.square.whole.solution. -/
+private theorem squareOrders {R : Type*} [Ring R] {p : ℕ} (hp : p.Prime)
+    (card : Nat.card R = p ^ 2) (S : Subring R) :
+    Nat.card S = 1 ∨ Nat.card S = p ∨ Nat.card S = p ^ 2 := by
+  have dvd : Nat.card S ∣ p ^ 2 := by
+    rw [← card]
+    exact S.toAddSubgroup.card_addSubgroup_dvd_card
+  obtain ⟨k, hk, eq⟩ := (Nat.dvd_prime_pow hp).mp dvd
+  rcases Nat.eq_or_lt_of_le hk with h | h
+  · exact Or.inr (Or.inr (h ▸ eq))
+  rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ h) with h | h
+  · exact Or.inr (Or.inl (eq.trans (by rw [h, pow_one])))
+  exact Or.inl (eq.trans (by rw [Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ h), pow_zero]))
+
+/-- Equal finite sizes in ring.witt.square.proof,
+x.ring.witt.square.centre.solution and x.ring.witt.square.whole.solution. -/
+private theorem fullSubring {R : Type*} [Ring R] [Finite R] (S : Subring R)
+    (eq : Nat.card S = Nat.card R) : ∀ s : R, s ∈ S := by
+  intro s
+  have inj : Function.Injective (fun x : S => (x : R)) := Subtype.val_injective
+  obtain ⟨x, hx⟩ := (inj.bijective_of_nat_card_le eq.ge).2 s
+  exact hx ▸ x.property
+
+/-- Distinct constants in ring.witt.square.proof, x.ring.witt.square.centre.solution
+and x.ring.witt.square.solution. -/
+private theorem squareDistinct {R : Type*} [Ring R] {p : ℕ} (hp : p.Prime)
+    (card : Nat.card R = p ^ 2) : (0 : R) ≠ 1 := by
+  have many : 1 < Nat.card R := card.symm ▸ one_lt_pow₀ hp.one_lt (by simp : (2 : ℕ) ≠ 0)
+  have outside : ∃ x : R, x ≠ 0 := by
+    by_contra h
+    exact many.ne' (Nat.card_eq_one_iff_exists.mpr ⟨0, fun x => by
+      by_contra hx
+      exact h ⟨x, hx⟩⟩)
+  obtain ⟨x, hx⟩ := outside
+  intro eq
+  apply hx
+  calc
+    x = x * 1 := (mul_one x).symm
+    _ = x * 0 := by rw [eq]
+    _ = 0 := mul_zero x
+
+/-- Step 1 of ring.witt.square.proof and x.ring.witt.square.centre.solution. -/
+theorem primeSquareCentre {R : Type*} [Ring R] {p : ℕ} (hp : p.Prime)
+    (card : Nat.card R = p ^ 2) (C : Subring R)
+    (hC : ∀ c : R, c ∈ C ↔ ∀ r : R, c * r = r * c)
+    (noncommutative : ¬ ∀ a b : R, a * b = b * a) : Nat.card C = p := by
+  let : Finite R := Nat.finite_of_card_ne_zero (card.trans_ne (pow_ne_zero _ hp.ne_zero))
+  have orders := squareOrders hp card C
+  have not_whole : Nat.card C ≠ p ^ 2 := by
+    intro eq
+    have all_mem := fullSubring C (eq.trans card.symm)
+    exact noncommutative fun a => (hC a).mp (all_mem a)
+  have distinct : (0 : R) ≠ 1 := squareDistinct hp card
+  have not_trivial : Nat.card C ≠ 1 := by
+    intro eq
+    obtain ⟨c, hc⟩ := Nat.card_eq_one_iff_exists.mp eq
+    exact distinct (congrArg (fun x : C => (x : R)) ((hc 0).trans (hc 1).symm))
+  exact (orders.resolve_left not_trivial).resolve_right not_whole
+
+/-- Step 2 of ring.witt.square.proof and x.ring.witt.square.contain.solution. -/
+theorem primeSquareContain {R : Type*} [Ring R] (C : Subring R)
+    (hC : ∀ c : R, c ∈ C ↔ ∀ r : R, c * r = r * c) (r : R) (Z : Subring R)
+    (hZ : ∀ s : R, s ∈ Z ↔ r * s = s * r) : (r ∈ Z ∧ C ≤ Z) ∧ (r ∉ C → C < Z) := by
+  have contains_r : r ∈ Z := (hZ r).mpr rfl
+  have contains_centre : C ≤ Z := by
+    intro c hc
+    have mem : c ∈ {y : R | ∀ x : R, y * x = x * y} := (hC c).mp hc
+    rw [centreIsIntersection R] at mem
+    exact (hZ c).mpr (Set.mem_iInter.mp mem r)
+  have strict : r ∉ C → C < Z :=
+    fun hr => lt_of_le_not_ge contains_centre (fun le => hr (le contains_r))
+  exact ⟨⟨contains_r, contains_centre⟩, strict⟩
+
+/-- Step 3 of ring.witt.square.proof and x.ring.witt.square.whole.solution. -/
+theorem primeSquareWhole {R : Type*} [Ring R] {p : ℕ} (hp : p.Prime)
+    (card : Nat.card R = p ^ 2) (C : Subring R)
+    (hC : ∀ c : R, c ∈ C ↔ ∀ r : R, c * r = r * c) (r : R) (hr : r ∉ C) (Z : Subring R)
+    (hZ : ∀ s : R, s ∈ Z ↔ r * s = s * r) : ∀ s : R, s ∈ Z := by
+  let : Finite R := Nat.finite_of_card_ne_zero (card.trans_ne (pow_ne_zero _ hp.ne_zero))
+  have noncommutative : ¬ ∀ a b : R, a * b = b * a := fun h => hr ((hC r).mpr (h r))
+  have centre_order := primeSquareCentre hp card C hC noncommutative
+  have containments := primeSquareContain C hC r Z hZ
+  have larger : p < Nat.card Z := by
+    rw [← centre_order]
+    have strict := containments.2 hr
+    let f : C → Z := fun c => ⟨c, strict.le c.property⟩
+    have inj : Function.Injective f :=
+      fun _ _ h => Subtype.ext (congrArg (fun z : Z => (z : R)) h)
+    apply lt_of_not_ge
+    intro le
+    apply strict.not_ge
+    intro s hs
+    obtain ⟨c, hc⟩ := (inj.bijective_of_nat_card_le le).2 ⟨s, hs⟩
+    have eq : (c : R) = s := congrArg Subtype.val hc
+    exact eq ▸ c.property
+  have orders := squareOrders hp card Z
+  have full_order : Nat.card Z = p ^ 2 :=
+    (orders.resolve_left (hp.one_lt.trans larger).ne').resolve_left larger.ne'
+  exact fullSubring Z (full_order.trans card.symm)
+
+/-- ring.witt.square.proof for ring.witt.square, including step 4,
+x.ring.witt.square.contradiction.solution. -/
+theorem primeSquareCommutative {R : Type*} [Ring R] {p : ℕ} (hp : p.Prime)
+    (card : Nat.card R = p ^ 2) : ∀ a b : R, a * b = b * a := by
+  by_contra noncommutative
+  have centre := centreSubring R
+  obtain ⟨C, hC⟩ := centre
+  have outside : ∃ r : R, r ∉ C := by
+    by_contra h
+    apply noncommutative
+    intro a
+    apply (hC a).mp
+    by_contra ha
+    exact h ⟨a, ha⟩
+  obtain ⟨r, hr⟩ := outside
+  have centraliser := centraliserSubring r
+  obtain ⟨Z, hZ⟩ := centraliser
+  have whole := primeSquareWhole hp card C hC r hr Z hZ
+  have central : r ∈ C := (hC r).mpr fun s => (hZ s).mp (whole s)
+  exact hr central
+
+/-- x.ring.witt.square.solution, including the final field criterion. -/
+theorem primeSquareField {R : Type*} [Ring R] {p : ℕ} (hp : p.Prime)
+    (card : Nat.card R = p ^ 2) (inv : ∀ x : R, x ≠ 0 → IsUnit x) : IsField R := by
+  have commutative := primeSquareCommutative hp card
+  have distinct : (0 : R) ≠ 1 := squareDistinct hp card
+  have inverses : ∀ x : R, x ≠ 0 → ∃ y : R, x * y = 1 := by
+    intro x hx
+    obtain ⟨u, hu⟩ := inv x hx
+    exact ⟨↑(u⁻¹), hu ▸ u.val_inv⟩
+  exact ⟨⟨0, 1, distinct⟩, commutative, fun {x} => inverses x⟩
 
 end Arche.Witt

@@ -1,0 +1,34 @@
+id: x.ring.witt.square.whole.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  Let $r \notin C$ and let $Z(r)$ be the centraliser of $r$. By the first part $\lvert C \rvert = p$. By the second part $Z(r)$ contains $C$ together with $r$, and $r \notin C$. So $\lvert Z(r) \rvert > p$. The centraliser is a subring of $R$ by [[ring.witt.centraliser-subring]], hence a subgroup of $(R,+)$, and its order divides $p^2$ by Lagrange's theorem. The divisors of $p^2$ are $1$, $p$ and $p^2$, and only the last is greater than $p$. So $\lvert Z(r) \rvert = p^2 = \lvert R \rvert$, and therefore $Z(r) = R$.
+source:
+  path: library/sources/A.xIII.2.11.json
+  part: whole-solution
+solves: x.ring.witt.square.whole
+lean:
+  path: lean/Arche/Lessons/Rings/Centralisers.lean
+  declaration: Arche.Witt.primeSquareWhole
+  scope: >-
+    For a ring with identity of order p², r outside the centre C, and Z the subring of elements
+    commuting with r, every element of the ring lies in Z. The haves centre_order and containments
+    are the first two parts. The have larger gives |Z| > p, orders is Lagrange's theorem with the
+    divisors of p², and full_order is |Z| = p². Noncommutativity is derived from r not in C.
+references:
+- arche.witt.square-solution
+- ring.witt.square.proof
+requires:
+- atom: x.ring.witt.square.centre.solution
+  capability: apply
+  reason: The centre has p elements.
+- atom: x.ring.witt.square.contain.solution
+  capability: apply
+  reason: The centraliser of r contains the centre and r.
+- atom: ring.witt.centraliser-subring
+  capability: apply
+  reason: The centraliser of r is a subgroup of (R,+).
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the centraliser divides p².

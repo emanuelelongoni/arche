@@ -10,10 +10,13 @@ source:
 solves: x.ring.witt.centraliser-facts.division
 lean:
   path: lean/Arche/Lessons/Rings/Centralisers.lean
-  declaration: Arche.Witt.centraliserDivision
-  scope: Starts from the centraliser as a subring, which is the first part. The have inverse_commutes is
-    the multiplication on both sides, through Arche.Witt.centraliserInverse. The have inverse_inside
-    gives the two-sided inverse inside the centraliser and distinct is the last remark, on 0 ≠ 1.
+  declaration: Arche.Witt.divisionRingCentraliser
+  scope: >-
+    The exact request, for every x in a ring in which each nonzero element is a two-sided unit. The have
+    subring is the first part, which supplies the centraliser as a subring. Then
+    Arche.Witt.centraliserDivision gives the rest. Its have inverse_commutes is the multiplication on
+    both sides, through Arche.Witt.centraliserInverse, inverse_inside gives the two-sided inverse inside
+    the centraliser, and distinct is the last remark, on 0 ≠ 1.
 references:
 - arche.witt.centraliser-solution
 - ring.witt.centraliser-division.proof

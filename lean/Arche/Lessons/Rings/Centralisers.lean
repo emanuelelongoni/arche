@@ -44,8 +44,8 @@ theorem centreSubring (R : Type*) [Ring R] :
            add_mem' := addition
            mul_mem' := products }, fun _ => Iff.rfl⟩
 
-/-- Field criterion for ring.witt.centre-field, ring.witt.centre-field.proof
-and x.ring.witt.centre-facts.field.solution, given the subring from part one. -/
+/-- Steps 1 to 4 of ring.witt.centre-field.proof for a given subring of central elements.
+The exact statement is divisionRingCentre. -/
 theorem centreField {R : Type*} [Ring R] (hne : (0 : R) ≠ 1)
     (inv : ∀ x : R, x ≠ 0 → IsUnit x)
     (C : Subring R) (hC : ∀ c : R, c ∈ C ↔ ∀ r : R, c * r = r * c) : IsField C := by
@@ -77,6 +77,16 @@ theorem centreField {R : Type*} [Ring R] (hne : (0 : R) ≠ 1)
   intro c hc
   obtain ⟨u, _, cu⟩ := inverse_inside c hc
   exact ⟨u, cu⟩
+
+/-- ring.witt.centre-field, ring.witt.centre-field.proof and
+x.ring.witt.centre-facts.field.solution: the centre of a division ring with 0 ≠ 1
+is a subring and a field. -/
+theorem divisionRingCentre (R : Type*) [Ring R] (hne : (0 : R) ≠ 1)
+    (inv : ∀ x : R, x ≠ 0 → IsUnit x) :
+    ∃ C : Subring R, (∀ c : R, c ∈ C ↔ ∀ r : R, c * r = r * c) ∧ IsField C := by
+  have subring := centreSubring R
+  obtain ⟨C, hC⟩ := subring
+  exact ⟨C, hC, centreField hne inv C hC⟩
 
 /-- Both parts of x.ring.witt.centre-facts.solution use the same subring. -/
 theorem centreFacts (R : Type*) [Ring R] :
@@ -151,8 +161,8 @@ theorem centraliserInverse {R : Type*} [Ring R] {x y u : R}
     _ = (u * y) * (x * u) := by rw [← mul_assoc u y x, mul_assoc (u * y)]
     _ = x * u := by rw [uy, one_mul]
 
-/-- ring.witt.centraliser-division, ring.witt.centraliser-division.proof
-and x.ring.witt.centraliser-facts.division.solution, given the subring from step 1. -/
+/-- Steps 2 to 4 of ring.witt.centraliser-division.proof for a given subring of elements
+commuting with x. The exact statement is divisionRingCentraliser. -/
 theorem centraliserDivision {R : Type*} [Ring R] (inv : ∀ y : R, y ≠ 0 → IsUnit y)
     (x : R) (Z : Subring R) (hZ : ∀ r : R, r ∈ Z ↔ x * r = r * x) :
     (∀ y : Z, y ≠ 0 → IsUnit y) ∧ ((0 : R) ≠ 1 → (0 : Z) ≠ 1) := by
@@ -171,6 +181,16 @@ theorem centraliserDivision {R : Type*} [Ring R] (inv : ∀ y : R, y ≠ 0 → I
   have distinct : (0 : R) ≠ 1 → (0 : Z) ≠ 1 :=
     fun hne h => hne (congrArg (fun z : Z => (z : R)) h)
   exact ⟨inverse_inside, distinct⟩
+
+/-- ring.witt.centraliser-division, ring.witt.centraliser-division.proof and
+x.ring.witt.centraliser-facts.division.solution: the centraliser of any element of a
+division ring is a subring and a division ring, and inherits 0 ≠ 1. -/
+theorem divisionRingCentraliser {R : Type*} [Ring R] (inv : ∀ y : R, y ≠ 0 → IsUnit y)
+    (x : R) : ∃ Z : Subring R, (∀ r : R, r ∈ Z ↔ x * r = r * x) ∧
+      (∀ y : Z, y ≠ 0 → IsUnit y) ∧ ((0 : R) ≠ 1 → (0 : Z) ≠ 1) := by
+  have subring := centraliserSubring x
+  obtain ⟨Z, hZ⟩ := subring
+  exact ⟨Z, hZ, centraliserDivision inv x Z hZ⟩
 
 /-- All three parts of x.ring.witt.centraliser-facts.solution for one family of subrings. -/
 theorem centraliserFacts (R : Type*) [Ring R] :
@@ -290,8 +310,8 @@ theorem primeSquareWhole {R : Type*} [Ring R] {p : ℕ} (hp : p.Prime)
     (orders.resolve_left (hp.one_lt.trans larger).ne').resolve_left larger.ne'
   exact fullSubring Z (full_order.trans card.symm)
 
-/-- ring.witt.square.proof for ring.witt.square, including step 4,
-x.ring.witt.square.contradiction.solution. -/
+/-- The four steps of ring.witt.square.proof for any ring with identity of order p².
+The exact statement is primeSquareDivisionRing. -/
 theorem primeSquareCommutative {R : Type*} [Ring R] {p : ℕ} (hp : p.Prime)
     (card : Nat.card R = p ^ 2) : ∀ a b : R, a * b = b * a := by
   by_contra noncommutative
@@ -310,6 +330,54 @@ theorem primeSquareCommutative {R : Type*} [Ring R] {p : ℕ} (hp : p.Prime)
   have whole := primeSquareWhole hp card C hC r hr Z hZ
   have central : r ∈ C := (hC r).mpr fun s => (hZ s).mp (whole s)
   exact hr central
+
+/-- ring.witt.square, ring.witt.square.proof and x.ring.witt.square.contradiction.solution:
+a division ring of order p² is commutative. The argument never takes an inverse. -/
+theorem primeSquareDivisionRing {R : Type*} [Ring R] {p : ℕ} (hp : p.Prime)
+    (card : Nat.card R = p ^ 2) (_inv : ∀ x : R, x ≠ 0 → IsUnit x) :
+    ∀ a b : R, a * b = b * a :=
+  primeSquareCommutative hp card
+
+/-- x.ring.witt.square.centre.solution: under the contradiction hypothesis the centre is a
+proper subring with p elements. -/
+theorem primeSquareCentrePart {R : Type*} [Ring R] {p : ℕ} (hp : p.Prime)
+    (card : Nat.card R = p ^ 2) (_inv : ∀ x : R, x ≠ 0 → IsUnit x)
+    (noncommutative : ¬ ∀ a b : R, a * b = b * a) :
+    ∃ C : Subring R, (∀ c : R, c ∈ C ↔ ∀ r : R, c * r = r * c) ∧ C ≠ ⊤ ∧ Nat.card C = p := by
+  have subring := centreSubring R
+  obtain ⟨C, hC⟩ := subring
+  have proper : C ≠ ⊤ := fun eq =>
+    noncommutative fun a => (hC a).mp (eq.symm ▸ Subring.mem_top a)
+  exact ⟨C, hC, proper, primeSquareCentre hp card C hC noncommutative⟩
+
+/-- x.ring.witt.square.contain.solution: for every r outside the centre, its centraliser
+contains r and the centre, and is strictly larger than the centre. -/
+theorem primeSquareContainPart {R : Type*} [Ring R] {p : ℕ} (_hp : p.Prime)
+    (_card : Nat.card R = p ^ 2) (_inv : ∀ x : R, x ≠ 0 → IsUnit x) :
+    ∃ C : Subring R, (∀ c : R, c ∈ C ↔ ∀ r : R, c * r = r * c) ∧
+      ∀ r : R, r ∉ C → ∃ Z : Subring R, (∀ s : R, s ∈ Z ↔ r * s = s * r) ∧
+        r ∈ Z ∧ C ≤ Z ∧ C < Z := by
+  have subring := centreSubring R
+  obtain ⟨C, hC⟩ := subring
+  refine ⟨C, hC, fun r hr => ?_⟩
+  have centraliser := centraliserSubring r
+  obtain ⟨Z, hZ⟩ := centraliser
+  have contain := primeSquareContain C hC r Z hZ
+  exact ⟨Z, hZ, contain.1.1, contain.1.2, contain.2 hr⟩
+
+/-- x.ring.witt.square.whole.solution: for every r outside the centre, its centraliser is
+the whole ring. -/
+theorem primeSquareWholePart {R : Type*} [Ring R] {p : ℕ} (hp : p.Prime)
+    (card : Nat.card R = p ^ 2) (_inv : ∀ x : R, x ≠ 0 → IsUnit x) :
+    ∃ C : Subring R, (∀ c : R, c ∈ C ↔ ∀ r : R, c * r = r * c) ∧
+      ∀ r : R, r ∉ C → ∃ Z : Subring R, (∀ s : R, s ∈ Z ↔ r * s = s * r) ∧ Z = ⊤ := by
+  have subring := centreSubring R
+  obtain ⟨C, hC⟩ := subring
+  refine ⟨C, hC, fun r hr => ?_⟩
+  have centraliser := centraliserSubring r
+  obtain ⟨Z, hZ⟩ := centraliser
+  have whole := primeSquareWhole hp card C hC r hr Z hZ
+  exact ⟨Z, hZ, (Subring.eq_top_iff' Z).mpr whole⟩
 
 /-- x.ring.witt.square.solution, including the final field criterion. -/
 theorem primeSquareField {R : Type*} [Ring R] {p : ℕ} (hp : p.Prime)

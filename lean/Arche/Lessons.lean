@@ -36,6 +36,7 @@ import Arche.Lessons.Cosets.NormalCalculus
 import Arche.Lessons.Cosets.NormalSubgroups
 import Arche.Lessons.Cosets.OneWay
 import Arche.Lessons.Cosets.Poincare
+import Arche.Lessons.Cosets.ProductFibreInverse
 import Arche.Lessons.Cosets.QuotientByCentre
 import Arche.Lessons.Cosets.QuotientGroup
 import Arche.Lessons.Cosets.SubgroupProducts

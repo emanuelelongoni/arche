@@ -1,0 +1,69 @@
+id: ring.witt.square.proof
+kind: proof
+cluster: wedderburn
+status: draft
+body: |-
+  *Idea.* Subrings are additive subgroups, so in a ring of order $p^2$ they can only have $1$, $p$ or $p^2$ elements. An element outside the centre would have a centraliser strictly larger than the centre. The centre already has $p$ elements, so the centraliser would have to be the whole ring, and the element would be central after all.
+
+  Let $R$ be a division ring with $p^2$ elements, $p$ prime. Let $C$ be its centre and, for $r \in R$, let $Z(r) = \lbrace s \in R : rs = sr \rbrace$. Suppose that $R$ is not commutative.
+
+  *Step 1: $C$ has $p$ elements.* By [[ring.witt.centre-subring]], $C$ is a subring of $R$, so $(C,+)$ is a subgroup of $(R,+)$. By Lagrange's theorem $\lvert C \rvert$ divides $p^2$, and since $p$ is prime it is $1$, $p$ or $p^2$.
+
+  - It is not $p^2$: then $C$ would be all of $R$, and $R$ would be commutative.
+  - It is not $1$. Since $R$ has $p^2 > 1$ elements, it has an element $x \ne 0$. If $0 = 1$, then $x = x1 = x0 = 0$, which is false. So $0 \ne 1$, and both lie in $C$.
+
+  Hence $\lvert C \rvert = p$.
+
+  *Step 2: for $r \notin C$, the centraliser of $r$ contains $r$ and $C$.* There is such an $r$, because $C \ne R$. Now $rr = rr$ gives $r \in Z(r)$. By [[ring.witt.centre-intersection]], $C$ is the intersection of all the centralisers in $R$, so $C \subseteq Z(r)$.
+
+  *Step 3: $Z(r) = R$.* This is the step that carries the argument. By step 2, $Z(r)$ contains $C$ and also the element $r$, which is not in $C$. By step 1 it therefore has more than $p$ elements. It is a subring by [[ring.witt.centraliser-subring]], so Lagrange's theorem applies to $(Z(r),+)$ as well, and $\lvert Z(r) \rvert$ is $1$, $p$ or $p^2$. Only $p^2$ is greater than $p$. A subset of the finite set $R$ with as many elements as $R$ is $R$.
+
+  *Step 4: the contradiction.* By step 3, $rs = sr$ for every $s \in R$. So $r \in C$, against the choice of $r$. Hence $R$ is commutative. $\blacksquare$
+
+  *Where the hypotheses enter.* That $p$ is prime limits the orders of $C$ and of $Z(r)$ to $1$, $p$ and $p^2$. The exponent $2$ leaves no order strictly between $\lvert C \rvert = p$ and $\lvert R \rvert$, which is what step 3 needs. The identity of $R$ gives $C$ a second element besides $0$. Inverses of nonzero elements are not used in any step, so the argument proves commutativity for every ring with identity that has $p^2$ elements. The division condition is needed to go on from a commutative ring to a field.
+source:
+  path: library/sources/A.xIII.2.11.json
+  part: proof
+proves: ring.witt.square
+references:
+- arche.witt.square-solution
+relations:
+- relation: same-idea-as
+  target: grp.pgroups.order-p-squared.proof-centraliser-too-big
+  reason: Both compare the orders of the centre and of the centraliser of an element outside it. For groups
+    the nontriviality of the centre needs a theorem on p-groups. Here the centre contains 0 and 1.
+requires:
+- atom: ring.witt.centre-subring
+  capability: apply
+  reason: Step 1 needs the centre to be a subgroup of (R,+) containing 0 and 1.
+- atom: ring.witt.centraliser-subring
+  capability: apply
+  reason: Step 3 needs the centraliser of r to be a subgroup of (R,+).
+- atom: ring.witt.centre-intersection
+  capability: apply
+  reason: Step 2 places the centre inside the centraliser of r.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Steps 1 and 3 use that the order of a subgroup of (R,+) divides p².
+steps:
+- id: centre
+  output: If R is not commutative, its centre C has exactly p elements.
+  inputs:
+  - ring.witt.centre-subring
+  - grp.cosets.lagrange
+- id: contain
+  output: For r outside C, the centraliser Z(r) contains r and contains C.
+  inputs:
+  - ring.witt.centre-intersection
+- id: whole
+  output: The order of Z(r) is greater than p and divides p², so Z(r) = R.
+  after:
+  - centre
+  - contain
+  inputs:
+  - ring.witt.centraliser-subring
+  - grp.cosets.lagrange
+- id: contradiction
+  output: The element r commutes with all of R, so it lies in C, which contradicts its choice.
+  after:
+  - whole

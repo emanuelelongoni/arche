@@ -1,0 +1,22 @@
+id: x.ring.witt.square.centre.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  Suppose that $R$ is not commutative. Its centre $C$ is a subring of $R$ by [[ring.witt.centre-subring]], so $(C,+)$ is a subgroup of $(R,+)$. By Lagrange's theorem $\lvert C \rvert$ divides $p^2$, so it is $1$, $p$ or $p^2$. It is not $p^2$, since $C = R$ would make $R$ commutative. It is not $1$, since $C$ contains $0$ and $1$, and these are distinct in a ring with more than one element. So $\lvert C \rvert = p$. This is step 1 of [[ring.witt.square.proof]].
+
+  No inverse of an element is used: what matters here is that the centre is a subring, and not that it is a field.
+source:
+  path: library/sources/A.xIII.2.11.json
+  part: centre-solution
+solves: x.ring.witt.square.centre
+references:
+- arche.witt.square-solution
+- ring.witt.square.proof
+requires:
+- atom: ring.witt.centre-subring
+  capability: apply
+  reason: The centre is a subgroup of (R,+) and contains 0 and 1.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the centre divides p².

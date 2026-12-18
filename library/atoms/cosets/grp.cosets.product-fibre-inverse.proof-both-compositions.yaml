@@ -35,7 +35,10 @@ references:
 requires:
 - atom: grp.foundations.subgroup
   capability: apply
-  reason: Closure under products and inverses keeps the coordinates in H and K and puts h⁻¹h′ in both.
+  reason: Closure under products keeps the coordinates in H and K and puts h⁻¹h′ in both.
+- atom: grp.foundations.subgroup-identity
+  capability: apply
+  reason: The inverse of an element in a subgroup is its inverse in G, so x⁻¹, h⁻¹ and k′⁻¹ stay in K, H and K.
 - atom: grp.foundations.inverse-of-product
   capability: apply
   reason: Compute the inverse of kk′⁻¹ to recover the second coordinate in step 5.

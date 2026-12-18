@@ -78,6 +78,7 @@ import Arche.Lessons.Linear.BasisExtension
 import Arche.Lessons.Linear.Channels
 import Arche.Lessons.Linear.Coordinates
 import Arche.Lessons.Linear.QuarterTurn
+import Arche.Lessons.Linear.PivotPositions
 import Arche.Lessons.Linear.Pivots
 import Arche.Lessons.Linear.Rail
 import Arche.Lessons.Linear.Singular

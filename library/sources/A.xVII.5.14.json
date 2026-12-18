@@ -45,6 +45,17 @@
         "deduction-proof",
         "deduction-solution"
       ]
+    },
+    "arche.witt.unit-classes": {
+      "role": "independent-solution",
+      "origin": "Archē MA059",
+      "order": 3,
+      "summary": "Solve bullets one to three. The book prints no solution and gives the class equation as a hint for bullet three, its Class Formula IV.1.8. The order of a vector space over a finite field is counted by coordinates, as at the start of §VII.5.1. A ring centraliser is a vector space over the centre, and its nonzero elements are the centraliser in the unit group. The printed bullets ask for d ≤ n and dᵢ < n. The solutions also give d ≥ 1 and dᵢ ≥ 1, without which a denominator would be zero, and dᵢ ∣ n.",
+      "parts": [
+        "centre-solution",
+        "centralisers-solution",
+        "classes-solution"
+      ]
     }
   },
   "successors": {
@@ -56,10 +67,13 @@
     "conclude": "x.ring.witt.conclude",
     "deduction-statement": "ring.witt.equation",
     "deduction-proof": "ring.witt.equation.proof",
-    "deduction-solution": "x.ring.witt.deduction.solution"
+    "deduction-solution": "x.ring.witt.deduction.solution",
+    "centre-solution": "x.ring.witt.centre.solution",
+    "centralisers-solution": "x.ring.witt.centralisers.solution",
+    "classes-solution": "x.ring.witt.classes.solution"
   },
   "gaps": {
-    "ring": "Supply parts 1–3 and 5, including exact divisibility, positivity of dimensions and the centre result III.2.9. Only part 4 is solved here.",
+    "ring": "Supply part 5, the conclusion that R equals its centre, and assemble the five parts into one solution. Parts 1–3 are solved in arche.witt.unit-classes and part 4 in arche.witt.equation.",
     "method": "The cases III.2.11 and IV.2.17 belong to the separate route VII.5.16.",
     "nonzero": "Check the nonzero hypothesis at each use of the centre as a field and the order of the unit group. Commutativity alone retains the broader scope of III.1.16."
   }

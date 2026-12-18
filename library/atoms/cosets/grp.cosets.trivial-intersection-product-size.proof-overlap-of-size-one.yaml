@@ -20,6 +20,13 @@ source:
   path: library/sources/RG.p091-108.product-size.json
   part: trivial-intersection-count
 proves: grp.cosets.trivial-intersection-product-size
+lean:
+  path: lean/Arche/Lessons/Cosets/TrivialIntersectionProduct.lean
+  declaration: Arche.Lessons.Cosets.TrivialIntersectionProduct.card_product_of_trivial_intersection
+  scope: Finite subgroups H and K of an arbitrary group with H ⊓ K = ⊥. Set.ncard counts the product as a
+    set, and neither finiteness of the group nor closure of HK is assumed. The have count is step 1, the undivided
+    identity for arbitrary finite subgroups, taken from the first component of productCountByMultiplicationFibres,
+    which counts by the fibres. The have overlap is step 2 and substitute is step 3. The converse is not covered.
 techniques:
 - atom: tech.count-by-fibres
   citation: Step 1 counts the pairs by the fibres of multiplication, all of the same size.

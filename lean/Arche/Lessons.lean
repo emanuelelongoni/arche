@@ -41,6 +41,7 @@ import Arche.Lessons.Cosets.QuotientGroup
 import Arche.Lessons.Cosets.SubgroupProducts
 import Arche.Lessons.Cosets.TrivialIntersectionProduct
 import Arche.Lessons.CyclicTor
+import Arche.Lessons.Actions.OrbitSize
 import Arche.Lessons.Actions.OrbitStabiliser
 import Arche.Lessons.Actions.Pointed
 import Arche.Lessons.Actions.SwapClasses
@@ -68,6 +69,7 @@ import Arche.Lessons.Homomorphisms.Butterfly
 import Arche.Lessons.Homomorphisms.CharacteristicSubgroups
 import Arche.Lessons.Homomorphisms.Correspondence
 import Arche.Lessons.Homomorphisms.FirstIsomorphism
+import Arche.Lessons.Homomorphisms.FirstIsomorphismRoutes
 import Arche.Lessons.Homomorphisms.Homomorphisms
 import Arche.Lessons.Homomorphisms.Isomorphisms
 import Arche.Lessons.Homomorphisms.KernelsAndProjections

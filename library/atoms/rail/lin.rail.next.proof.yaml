@@ -1,0 +1,94 @@
+id: lin.rail.next.proof
+kind: proof
+cluster: rail
+status: draft
+body: |-
+  *Idea.* Remove from $v_{k+1}$ its part along each earlier direction. Because those directions are mutually orthogonal, each subtraction corrects one reading and leaves the others alone. What remains can be zero only if $v_{k+1}$ was already a combination of the earlier vectors.
+
+  Write $W$, $p$ and $r$ as in the statement, $v = v_{k+1}$ and $c_i = \langle v, u_i \rangle / \langle u_i, u_i \rangle$. Since $u_i \ne 0$, positive definiteness gives $\langle u_i, u_i \rangle \ne 0$, so the quotient makes sense.
+
+  *Step 1: test $r$ against one $u_j$.* Linearity in the first slot gives
+  $$\langle r, u_j \rangle = \langle v, u_j \rangle - \sum_{i=1}^{k} c_i \langle u_i, u_j \rangle.$$
+  For $i \ne j$ the bracket $\langle u_i, u_j \rangle$ is $0$, so only the term $i = j$ survives. It equals $c_j \langle u_j, u_j \rangle = \langle v, u_j \rangle$. Hence $\langle r, u_j \rangle = 0$.
+
+  *Step 2: pass to all of $W$.* A vector $w \in W$ is a combination $\sum_j b_j u_j$. Scalars leave the second slot conjugated, so $\langle r, w \rangle = \sum_j \overline{b_j} \langle r, u_j \rangle = 0$. And $p$ is itself a combination of the $u_i$, so $p \in W$. This proves part 1.
+
+  *Step 3: when is $r$ zero?* This is the decisive step. If $r = 0$, then $v = p \in W$. Conversely, if $v \in W$, then $r = v - p \in W$. By step 2 the vector $r$ is orthogonal to every vector of $W$, hence to itself. So $\langle r, r \rangle = 0$ and $r = 0$. This proves part 2.
+
+  *Step 4: compare the spans.* We have $r = v - p$ with $p \in W = \operatorname{span}(v_1, \dots, v_k)$, so $r \in \operatorname{span}(v_1, \dots, v_{k+1})$. We also have $v = r + p$ with $p \in W = \operatorname{span}(u_1, \dots, u_k)$, so $v \in \operatorname{span}(u_1, \dots, u_k, r)$. The first $k$ vectors on either side have span $W$, which lies in both spans. Each span therefore contains the generators of the other. This proves part 3.
+
+  *Step 5: use independence.* Suppose $v_1, \dots, v_{k+1}$ are independent and $r = 0$. By step 3, $v_{k+1} \in W = \operatorname{span}(v_1, \dots, v_k)$, say $v_{k+1} = \sum_{i \le k} a_i v_i$. Then $\sum_{i \le k} a_i v_i - v_{k+1} = 0$ is a relation in which $v_{k+1}$ has coefficient $-1 \ne 0$, which contradicts independence. So $r \ne 0$. By step 1 it is orthogonal to each $u_j$, and the $u_j$ are nonzero and mutually orthogonal by hypothesis. This proves part 4.
+
+  *Step 6: normalise.* Let $x \ne 0$ and $t = 1 / \lVert x \rVert$. This is a positive real number, so conjugation does not change it. Therefore
+  $$\langle tx, tx \rangle = t^2 \langle x, x \rangle = t^2 \lVert x \rVert^2 = 1,$$
+  and $tx$ has length $1$. For $x = u_i$ we get $\langle v, e_i \rangle e_i = t^2 \langle v, u_i \rangle u_i = c_i u_i$, because $t^2 = 1 / \langle u_i, u_i \rangle$. Summing over $i$ gives the formula for $p$. For $i \ne j$ the bracket $\langle e_i, e_j \rangle$ is a multiple of $\langle u_i, u_j \rangle = 0$. This proves part 5. For $x = r \ne 0$ we get $\langle e, w \rangle = t \langle r, w \rangle = 0$ for every $w \in W$. Also $e = tr$ and $r = t^{-1} e$, so replacing $r$ by $e$ does not change the span in part 3. This proves part 6. $\blacksquare$
+
+  *Where the hypotheses enter.* Nonzero $u_i$ make the coefficients defined, and can be normalised in step 6. Their mutual orthogonality leaves a single term in step 1. In steps 5 and 6 it is only carried over to the enlarged and the normalised lists. The equality of the two earlier spans is used in steps 4 and 5. Independence is used only in step 5. Without it parts 1 to 3 still hold, and $r = 0$ is possible. It then has no normalisation, which is why part 6 assumes $r \ne 0$. The space $V$ need not be finite-dimensional or complete, since every sum here is finite.
+source:
+  path: library/sources/L.p226-229.step.json
+  part: next.proof
+references:
+- L.p226-229.step
+- arche.rail.next
+proves: lin.rail.next
+requires:
+- atom: lin.rail.inner
+  capability: apply
+  reason: Expand the first slot in step 1, and use positive definiteness for the denominators and to pass
+    from ⟨r, r⟩ = 0 to r = 0 in step 3.
+- atom: lin.rail.slots
+  capability: apply
+  reason: Take scalars out of the second slot with a conjugation in step 2, and out of both slots in step
+    6.
+- atom: lin.rail.length
+  capability: apply
+  reason: Replace ⟨x, x⟩ by ‖x‖² when normalising in step 6.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Write members of a span as finite combinations, and contradict independence by a relation with
+    a nonzero coefficient in step 5.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Use closure of a subspace under sums and scalar multiples in steps 2, 3, 4 and 6.
+lean:
+  path: lean/Arche/Lessons/Linear/NextDirection.lean
+  declaration: Arche.Lessons.Linear.NextDirection.next_direction
+  scope: All six parts of lin.rail.next for every k, zero included, over ℝ or ℂ, without completeness or
+    finite dimension. It assumes exactly that the earlier directions are nonzero, mutually orthogonal
+    and span the same subspace as the earlier vectors. Independence is an antecedent of part 4 alone and
+    r ≠ 0 of part 6 alone. Mathlib is linear in the second slot, so ⟨x, y⟩ is inner K y x. The haves
+    one, all, zero, spans, independent and normalise are the six steps in order, with span induction in
+    place of the written combination in all. The closing remark on the reversed bracket is not part of
+    the theorem. One step is certified, not the whole recursion.
+steps:
+- id: one
+  output: ⟨r, uⱼ⟩ = 0 for every j, because only the term i = j of the sum survives.
+- id: all
+  output: p lies in W, and r is orthogonal to every vector of W.
+  after:
+  - one
+- id: zero
+  output: r = 0 exactly when the new vector lies in W, because an r in W is orthogonal to itself.
+  after:
+  - all
+- id: spans
+  output: The new vector and r differ by p in W, so the two enlarged spans agree.
+  after:
+  - all
+- id: independent
+  output: If the v's are independent, the new vector is not in W, so r ≠ 0 and the enlarged list is nonzero
+    and mutually orthogonal.
+  after:
+  - one
+  - zero
+- id: normalise
+  output: Dividing a nonzero vector by its length gives length 1 and changes neither the projection p, nor
+    orthogonality to W, nor the enlarged span.
+  after:
+  - all
+  - spans
+relations:
+- relation: illuminates
+  target: lin.rail.coefficient.proof
+  reason: With k = 1 step 1 is the same calculation, read in one direction. With more directions there is
+    one new point, that the other directions contribute nothing to the jth reading.

@@ -1,0 +1,31 @@
+id: lin.pivot.ldu
+kind: definition
+cluster: pivots
+status: draft
+body: |-
+  Let $K$ be a field and $n \ge 1$. All matrices are $n \times n$ over $K$.
+
+  - A matrix is *unit lower triangular* if its entries above the diagonal are $0$ and its diagonal entries are $1$.
+  - It is *unit upper triangular* if its entries below the diagonal are $0$ and its diagonal entries are $1$.
+  - It is *diagonal* if its entries off the diagonal are $0$. Diagonal entries may be $0$.
+
+  An *LDU factorisation* of $A$ is an equality $A = LDU$ with $L$ unit lower triangular, $D$ diagonal and $U$ unit upper triangular.
+
+  The zeros of $D$, if there are any, may stand at any places on its diagonal. Some authors also ask that they come last. That condition is not imposed here.
+source:
+  path: library/sources/L.p405-408.ldu.json
+  part: ldu
+references:
+- L.p405-408.ldu
+requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries of a square matrix over a field and their positions.
+- atom: lin.pivot.product
+  capability: read
+  reason: Read the product of three matrices of the same size.
+relations:
+- relation: contrasts-with
+  target: lin.pivot.lu
+  reason: In an LU factorisation the upper factor may have any diagonal. Here both triangular factors have
+    ones on the diagonal, and the diagonal factor D carries the remaining scalars.

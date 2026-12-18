@@ -1,0 +1,62 @@
+id: lin.pivot.unit-triangular.proof
+kind: proof
+cluster: pivots
+status: draft
+body: |-
+  *Idea.* Write a unit lower triangular matrix as $I - N$. Each further power of $N$ moves the nonzero entries at least one place further below the diagonal, so the powers run out. The geometric sum is then a finite formula for the inverse.
+
+  *Step 1: products.* Let $P$ and $Q$ be unit lower triangular. In $(PQ)_{ij} = \sum_k p_{ik} q_{kj}$ a term can be nonzero only if $j \le k \le i$. For $i < j$ there is no such $k$, so the entry is $0$. For $i = j$ only $k = i$ is left, and the entry is $p_{ii} q_{ii} = 1$.
+
+  *Step 2: the powers run out.* Let $L$ be unit lower triangular and $N = I - L$. The entries of $N$ on and above the diagonal are $0$. We claim that $(N^k)_{ij} = 0$ whenever $i - j < k$. For $k = 0$ this says that $I$ is zero above the diagonal. Suppose it holds for $k$. A nonzero term $(N^k)_{il} N_{lj}$ of $(N^{k+1})_{ij}$ needs $i - l \ge k$ and $l - j \ge 1$, hence $i - j \ge k + 1$. This proves the claim for $k + 1$. Since $i - j < n$ for all positions, $N^n = 0$.
+
+  *Step 3: the inverse.* Put $S = I + N + \cdots + N^{n-1}$. In $(I - N)S$ and in $S(I - N)$ all terms cancel except $I$ and $N^n$, so both products are $I - N^n = I$. Hence $S$ is the inverse of $L = I - N$.
+
+  *Step 4: its shape.* By step 2, each power $N^k$ with $k \ge 1$ is zero on and above the diagonal. So $S$ agrees with $I$ there, and $S$ is unit lower triangular.
+
+  *Step 5: the upper case.* The transpose $P^t$ of $P$ has the entry $p_{ji}$ at position $(i, j)$, so transposing exchanges the two shapes. It also reverses products. The $(i, j)$ entry of $(PQ)^t$ is $\sum_k p_{jk} q_{ki} = \sum_k q_{ki} p_{jk}$, which is the $(i, j)$ entry of $Q^t P^t$. If $P$ and $Q$ are unit upper triangular, then $(PQ)^t = Q^t P^t$ is unit lower triangular by step 1, so $PQ$ is unit upper triangular. The inverse of $P^t$ is unit lower triangular by steps 3 and 4. Its transpose is an inverse of $P$ and is unit upper triangular. $\blacksquare$
+
+  *Where the hypotheses enter.* The zeros beyond the diagonal give steps 1 and 2. The ones on the diagonal make $N$ zero on the diagonal. Nothing is divided.
+source:
+  path: library/sources/L.p405-408.ldu.json
+  part: unit-triangular.proof
+references:
+- arche.pivot.ldu
+requires:
+- atom: lin.pivot.product
+  capability: apply
+  reason: Expand the entries of a product as a sum, to discard the terms that vanish and to transpose a
+    product.
+- atom: lin.pivot.ldu
+  capability: apply
+  reason: Use the zeros and the ones in the two triangular shapes.
+- atom: lin.pivot.invertible
+  capability: apply
+  reason: Recognise the finite sum as a two-sided inverse.
+proves: lin.pivot.unit-triangular
+lean:
+  path: lean/Arche/Lessons/Linear/LDU.lean
+  declaration: Arche.Lessons.Linear.LDU.unitTriangular
+  scope: All four closure facts, for every field and size, with the inverse two-sided. The lemmas
+    product, powers, inverse and shape are the steps of the same name, and the have upper is the last
+    step. The bound i − j < k is written i < j + k in natural numbers. Size zero is included, which the
+    prose leaves out.
+steps:
+- id: product
+  output: The product of two unit lower triangular matrices is unit lower triangular.
+- id: powers
+  output: For L unit lower triangular and N = I − L, the (i, j) entry of Nᵏ is zero whenever i − j < k. Hence
+    Nⁿ = 0.
+- id: inverse
+  output: S = I + N + ⋯ + Nⁿ⁻¹ satisfies LS = SL = I.
+  after:
+  - powers
+- id: shape
+  output: S is unit lower triangular, because Nᵏ is zero on and above the diagonal for k ≥ 1.
+  after:
+  - powers
+- id: upper
+  output: Transposing carries the product and the inverse over to unit upper triangular matrices.
+  after:
+  - product
+  - inverse
+  - shape

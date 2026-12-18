@@ -9,7 +9,7 @@
   "assignment": "M050",
   "unit": "A.xIII.2.10",
   "passage": "A.p158-161",
-  "conventions": "The hook marks reference by another exercise. Brackets list other places referring back here.",
+  "conventions": "The hook marks reference by another exercise. Brackets list other places referring back here. The centraliser of x consists of the r with xr = rx.",
   "occurrences": {
     "A.xIII.2.10": {
       "role": "prompt",
@@ -31,7 +31,24 @@
         "subring",
         "intersection",
         "division",
-        "division-result"
+        "division-result",
+        "subring-result",
+        "intersection-result"
+      ]
+    },
+    "arche.witt.centraliser-solution": {
+      "role": "independent-solution",
+      "origin": "Archē MA090",
+      "order": 2,
+      "summary": "Solve all three parts. The book prints no solution. The subring and intersection parts hold for any ring with identity. The division part uses the two-sided inverse condition of III.1.13, and 0 ≠ 1 passes to the centraliser when it is assumed.",
+      "parts": [
+        "subring-proof",
+        "intersection-proof",
+        "division-proof",
+        "subring-solution",
+        "intersection-solution",
+        "division-solution",
+        "solution"
       ]
     }
   },
@@ -40,9 +57,16 @@
     "subring": "x.ring.witt.centraliser-facts.subring",
     "intersection": "x.ring.witt.centraliser-facts.intersection",
     "division": "x.ring.witt.centraliser-facts.division",
-    "division-result": "ring.witt.centraliser-division"
+    "division-result": "ring.witt.centraliser-division",
+    "subring-result": "ring.witt.centraliser-subring",
+    "intersection-result": "ring.witt.centre-intersection",
+    "subring-proof": "ring.witt.centraliser-subring.proof",
+    "intersection-proof": "ring.witt.centre-intersection.proof",
+    "division-proof": "ring.witt.centraliser-division.proof",
+    "subring-solution": "x.ring.witt.centraliser-facts.subring.solution",
+    "intersection-solution": "x.ring.witt.centraliser-facts.intersection.solution",
+    "division-solution": "x.ring.witt.centraliser-facts.division.solution",
+    "solution": "x.ring.witt.centraliser-facts.solution"
   },
-  "gaps": {
-    "proof": "Supply all three arguments. The subgroup centraliser of IV.2.17 needs an extra intersection argument."
-  }
+  "gaps": {}
 }

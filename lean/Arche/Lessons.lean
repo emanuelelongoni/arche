@@ -150,6 +150,7 @@ import Arche.Lessons.TwoMaps
 import Arche.Lessons.FunctionSpace
 import Arche.Lessons.Rings.Witt
 import Arche.Lessons.Rings.WittConventions
+import Arche.Lessons.Rings.WittSixtyFour
 import Arche.Lessons.Rings.Residues
 import Arche.Lessons.Sections
 import Arche.Lessons.Carry

@@ -13,7 +13,7 @@ body: |-
 
   *Step 4: $G$ is abelian.* This is the step that gives commuting elements in a ring not yet known to be commutative. The order of $G$ is $3^2$ and $3$ is prime, so $G$ is abelian by [[grp.pgroups.order-p-squared]]. Hence $ab = ba$ for all $a, b \in G$, and this product is the one in $R$. $\blacksquare$
 
-  *Where the hypotheses enter.* The division condition is used in step 2, where every nonzero element has to be a unit. The order $64$ gives $0 \ne 1$ in step 1 and the factorisation of $63$ in step 3. The exponent $2$ of the prime $3$ in $63$ is what step 4 needs, since Sylow's theorem alone does not say that the subgroup is abelian. Commutativity of $R$ is not used anywhere, as it must not be: it is the conclusion that the whole exercise is working towards.
+  *Where the hypotheses enter.* The division condition is used in step 2, where every nonzero element has to be a unit. The order $64$ gives $0 \ne 1$ in step 1, which excludes the zero ring, and the factorisation of $63$ in step 3. The exponent $2$ of the prime $3$ in $63$ is what step 4 needs, since Sylow's theorem alone does not say that the subgroup is abelian. Commutativity of $R$ is not used anywhere, as it must not be: it is the conclusion that the whole exercise is working towards.
 source:
   path: library/sources/A.xIV.2.17.json
   part: sylow-solution
@@ -58,3 +58,15 @@ steps:
   - subgroup
   inputs:
   - grp.pgroups.order-p-squared
+lean:
+  path: lean/Arche/Lessons/Rings/WittSixtyFour.lean
+  declaration: Arche.Witt.nineUnits
+  scope: >-
+    For a ring with identity of order 64 in which every nonzero element is a unit, the unit group
+    has order 63 and contains a subgroup of order 9 whose elements commute in R. There is no
+    hypothesis of nontriviality or commutativity. The haves follow the steps. Step 1 is distinct.
+    Step 2 is count, which uses Arche.Witt.unitsIff to match units with nonzero elements and then
+    removes 0. Step 3 is subgroup, with the factorisation of 63 and Mathlib's existence theorem for
+    subgroups of prime power order. Step 4 is abelian, with Mathlib's theorem on groups of order p²,
+    followed by the passage to products in R. The two group theorems are quoted as prerequisites,
+    as in the prose, and are not reproved here.

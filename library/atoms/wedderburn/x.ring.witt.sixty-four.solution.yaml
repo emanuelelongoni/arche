@@ -1,0 +1,57 @@
+id: x.ring.witt.sixty-four.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  Let $R$ be a division ring with $64$ elements.
+
+  1. *Nine commuting units.* The unit group has order $63 = 3^2 \cdot 7$, so it has a subgroup $G$ of order $9$. A group of order $3^2$ is abelian. This is [[x.ring.witt.sixty-four.sylow.solution]].
+
+  2. *No proper division subring contains $G$.* The order of such a subring divides $64$, is at least $10$ and is $1$ more than a multiple of $9$. Only $64$ has all three properties. This is [[x.ring.witt.sixty-four.unique.solution]].
+
+  3. *The elements commuting with $G$.* They form a division subring $Z$, and $G \subseteq Z$ because $G$ is abelian. This is [[x.ring.witt.sixty-four.centraliser.solution]].
+
+  4. *The conclusion.* By 2 and 3, $Z = R$, so $G$ lies in the centre $C$ of $R$. The centre is a division subring, so $C = R$ by 2. Hence $R$ is commutative. This is [[x.ring.witt.sixty-four.centre.solution]].
+
+  *From commutative to field.* The book's statement adds that $R$ is then a field. The ring $R$ has more than one element, so $0 \ne 1$, and every nonzero element has an inverse because $R$ is a division ring. With commutativity these are the conditions for a field.
+
+  The general theorem on finite division rings is not used.
+source:
+  path: library/sources/A.xIV.2.17.json
+  part: solution
+solves: x.ring.witt.sixty-four
+references:
+- arche.witt.sixty-four
+- x.ring.witt.sixty-four.sylow.solution
+- x.ring.witt.sixty-four.unique.solution
+- x.ring.witt.sixty-four.centraliser.solution
+- x.ring.witt.sixty-four.centre.solution
+requires:
+- atom: ring.witt.sixty-four.proof
+  capability: apply
+  reason: Parts 1 to 4 are its four steps, in the same order.
+- atom: ring.witt.division-literal
+  capability: apply
+  reason: The last paragraph takes the inverses of nonzero elements from the division condition.
+- atom: ring.witt.field
+  capability: read
+  reason: The conditions to check at the end are commutativity, 0 ≠ 1 and inverses of nonzero elements.
+steps:
+- id: commutative
+  output: The centre is a division subring containing the nine units of G, so it is R.
+  inputs:
+  - ring.witt.sixty-four.proof
+- id: field
+  output: Commutativity, 0 ≠ 1 and the division condition make R a field.
+  after:
+  - commutative
+  inputs:
+  - ring.witt.division-literal
+  - ring.witt.field
+lean:
+  path: lean/Arche/Lessons/Rings/WittSixtyFour.lean
+  declaration: Arche.Witt.sixtyFourField
+  scope: >-
+    A ring with identity of order 64 in which every nonzero element is a unit is a field (IsField).
+    The have commutative is parts 1 to 4, from Arche.Witt.sixtyFourCommutative. The haves distinct and
+    inverses are the last paragraph.

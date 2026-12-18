@@ -12,12 +12,15 @@ source:
 solves: x.ring.witt.square.centre
 lean:
   path: lean/Arche/Lessons/Rings/Centralisers.lean
-  declaration: Arche.Witt.primeSquareCentre
+  declaration: Arche.Witt.primeSquareCentrePart
   scope: >-
-    For a noncommutative ring with identity of order p² and any subring C whose members are exactly
-    the central elements, C has p elements. The have orders is Lagrange's theorem with the divisors
-    of p². The have not_whole excludes p², and distinct and not_trivial exclude 1. The division
-    condition is not a hypothesis.
+    The exact request: p prime, a ring with identity of order p² in which every nonzero element is a
+    two-sided unit, and the assumption that the ring is not commutative. There is a subring C whose
+    members are exactly the central elements, it is proper, and it has p elements. The have subring is
+    the first sentence, from Arche.Witt.centreSubring, and proper excludes C = R. The order comes from
+    Arche.Witt.primeSquareCentre, where orders is Lagrange's theorem with the divisors of p², not_whole
+    excludes p², and distinct and not_trivial exclude 1. The condition on inverses is assumed and not
+    used.
 references:
 - arche.witt.square-solution
 - ring.witt.square.proof

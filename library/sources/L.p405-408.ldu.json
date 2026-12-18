@@ -30,26 +30,6 @@
         "ldu"
       ]
     },
-    "L.p405-408.example": {
-      "role": "passage",
-      "section": "12",
-      "label": "Example 12.7",
-      "pdf": [
-        406,
-        406
-      ],
-      "printed": [
-        403,
-        403
-      ],
-      "y": 264.8,
-      "order": 2,
-      "summary": "Offered as a matrix with an LDU factorisation and a zero first principal minor. The printed left factor has a zero on its diagonal, and the matrix has no LDU factorisation.",
-      "parts": [
-        "example",
-        "example.witness"
-      ]
-    },
     "L.p405-408.several": {
       "role": "passage",
       "section": "12",
@@ -63,7 +43,7 @@
         403
       ],
       "y": 432.4,
-      "order": 3,
+      "order": 2,
       "summary": "Remark without proof or example that the factorisation is not unique in general.",
       "parts": [
         "unique-iff"
@@ -82,45 +62,23 @@
         404
       ],
       "y": 480.6,
-      "order": 4,
+      "order": 3,
       "summary": "Uniqueness when all principal minors are nonzero. Collect upper factors on one side and lower factors on the other, compare entries and cancel the nonzero diagonal entries.",
       "parts": [
         "unique",
         "unique.proof"
       ]
     },
-    "L.p405-408.symmetric": {
-      "role": "passage",
-      "section": "12",
-      "label": "Theorem 12.8, part 2, with its proof",
-      "pdf": [
-        406,
-        407
-      ],
-      "printed": [
-        403,
-        404
-      ],
-      "y": 566.8,
-      "order": 5,
-      "summary": "Transpose the factorisation of a symmetric matrix and use uniqueness. The printed proof of this part is at y 332.8 on PDF 407.",
-      "parts": [
-        "symmetric",
-        "symmetric.proof"
-      ]
-    },
     "arche.pivot.ldu": {
       "role": "independent-solution",
       "origin": "Archē MA012, Uniqueness in an LDU decomposition",
-      "order": 6,
-      "summary": "Prove that unit triangular matrices are closed under products and inverses, which the source uses silently. Find exactly when a factorisation is unique, and repair Example 12.7.",
+      "order": 4,
+      "summary": "Prove that unit triangular matrices are closed under products and inverses, which the source uses silently. Find exactly when a factorisation is unique.",
       "parts": [
         "unit-triangular",
         "unit-triangular.proof",
         "unique-iff",
-        "unique-iff.proof",
-        "zero-first",
-        "zero-first.proof"
+        "unique-iff.proof"
       ]
     }
   },
@@ -131,16 +89,10 @@
     "unique": "lin.pivot.ldu-unique",
     "unique.proof": "lin.pivot.ldu-unique.proof",
     "unique-iff": "lin.pivot.ldu-unique-iff",
-    "unique-iff.proof": "lin.pivot.ldu-unique-iff.proof",
-    "symmetric": "lin.pivot.ldu-symmetric",
-    "symmetric.proof": "lin.pivot.ldu-symmetric.proof",
-    "example": "lin.pivot.ldu-example",
-    "example.witness": "lin.pivot.ldu-example.witness",
-    "zero-first": "lin.pivot.ldu-zero-first",
-    "zero-first.proof": "lin.pivot.ldu-zero-first.proof"
+    "unique-iff.proof": "lin.pivot.ldu-unique-iff.proof"
   },
   "gaps": {
-    "scope": "Open on these pages: 12.4 and 12.5, existence and the rectangular case in 12.6 with the multipliers, the statement that A is invertible exactly when D is, the matrix without an LDU factorisation after 12.7, congruence and 12.9. Whether nonzero leading principal minors up to the rank are necessary when the zeros of D are required to come last is not settled here.",
+    "scope": "Open on these pages: 12.4 and 12.5, existence and the rectangular case in 12.6 with the multipliers, the statement that A is invertible exactly when D is, Example 12.7 and the matrix without an LDU factorisation after it, the symmetric case in part 2 of Theorem 12.8, congruence and 12.9.",
     "review": "Independent mathematics and source review pending."
   }
 }

@@ -25,6 +25,17 @@ source:
   path: library/sources/A.xIII.2.11.json
   part: proof
 proves: ring.witt.square
+lean:
+  path: lean/Arche/Lessons/Rings/Centralisers.lean
+  declaration: Arche.Witt.primeSquareCommutative
+  scope: >-
+    Every ring with identity of order p², p prime, is commutative. The division condition is not a
+    hypothesis, since the proof does not use it, so the atom's statement is a special case. Step 1
+    is Arche.Witt.primeSquareCentre, with the haves orders, not_whole, distinct and not_trivial. The
+    have outside chooses r and step 2 is Arche.Witt.primeSquareContain, through
+    centreIsIntersection. Step 3 is the have whole, from Arche.Witt.primeSquareWhole with the haves
+    larger, orders and full_order. Step 4 is the have central. Both orders come from Lagrange's
+    theorem for (R,+).
 references:
 - arche.witt.square-solution
 relations:

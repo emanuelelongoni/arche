@@ -3,7 +3,7 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Lemma (the elements carrying $x$ to $y$ form a coset).** Let $x \in X$ and $h \in G$, and put $y = h \cdot x$. Then
+  **Lemma (the elements carrying $x$ to $y$ form a coset).** Let a group $G$ act on a set $X$ on the left. Let $x \in X$ and $h \in G$, and put $y = h \cdot x$. Then
 
   $$\lbrace g \in G : g \cdot x = y \rbrace = h G_x .$$
 
@@ -13,3 +13,16 @@ source:
   first: 108
   last: 114
 references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The lemma concerns a left action of G on X.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The points y = h·x are those of the orbit of x.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The coset is taken of the subgroup fixing x.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The answer is a left coset of that subgroup.

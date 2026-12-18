@@ -1,0 +1,23 @@
+id: x.ring.witt.centraliser-facts.intersection.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  A central element commutes with each $x \in R$, so it lies in each $Z(x)$. Conversely, let $c$ lie in every $Z(x)$ and let $r \in R$. Since $c \in Z(r)$, we have $cr = rc$. As $r$ was arbitrary, $c$ is central. So the intersection of all the $Z(x)$ is the centre of $R$. The two inclusions are written out in [[ring.witt.centre-intersection.proof]].
+source:
+  path: library/sources/A.xIII.2.10.json
+  part: intersection-solution
+solves: x.ring.witt.centraliser-facts.intersection
+lean:
+  path: lean/Arche/Lessons/Rings/Centralisers.lean
+  declaration: Arche.Witt.centreIsIntersection
+  scope: The centre as a set equals the intersection of all the centralisers, for an arbitrary ring with
+    identity. The haves central_in_all and in_all_central are the two inclusions, in the order of the
+    solution.
+references:
+- arche.witt.centraliser-solution
+- ring.witt.centre-intersection.proof
+requires:
+- atom: ring.witt.centre-intersection.proof
+  capability: apply
+  reason: Follow its two inclusions for the ring of the exercise.

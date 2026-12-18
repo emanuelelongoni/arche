@@ -105,45 +105,4 @@ theorem underlying {X S : Type u} [TopologicalSpace X] (f : X → S)
     exact ⟨t, ht, ut, hf.2 t ht.2⟩
   exact ⟨u, h, up, hf, hb, ug, continuity, agree⟩
 
-/-- top.limits.kernel-pair.any-topology. The disputed continuity assertion. -/
-def AnyTopology : Prop :=
-  ∀ (X S Z : Type) [TopologicalSpace X] (s : TopologicalSpace S) [z : TopologicalSpace Z]
-    (f : X → S), Function.Surjective f → Continuous[_, s] f →
-    ∀ k : X → Z, Continuous k → k ∘ KernelPair.first f = k ∘ KernelPair.second f →
-    ∀ h : S → Z, h ∘ f = k → Continuous[s, z] h
-
-/-- top.limits.kernel-pair.any-topology.witness. The point false represents zero. -/
-theorem anyTopologyFails :
-    Function.Surjective (id : Bool → Bool) ∧
-    Continuous[⊥, ⊤] (id : Bool → Bool) ∧ Continuous[⊥, ⊥] (id : Bool → Bool) ∧
-    id ∘ KernelPair.first (id : Bool → Bool) = id ∘ KernelPair.second id ∧
-    (∃! h : Bool → Bool, h ∘ id = id) ∧
-    (∀ h : Bool → Bool, h ∘ id = id → ¬ Continuous[⊤, ⊥] h) ∧ ¬ AnyTopology := by
-  -- Step 1. Every inverse image is open in the discrete source.
-  have hypotheses : Function.Surjective (id : Bool → Bool) ∧
-      Continuous[⊥, ⊤] (id : Bool → Bool) ∧ Continuous[⊥, ⊥] (id : Bool → Bool) ∧
-      id ∘ KernelPair.first (id : Bool → Bool) = id ∘ KernelPair.second id :=
-    ⟨fun x => ⟨x, rfl⟩, continuous_def.mpr (fun _ _ => trivial),
-      continuous_def.mpr (fun _ _ => trivial), funext fun p => p.property⟩
-  -- Step 2. The triangle itself forces the identity.
-  have forced : ∀ h : Bool → Bool, h ∘ id = id → h = id := fun _ e => e
-  have unique : ∃! h : Bool → Bool, h ∘ id = id := ⟨id, rfl, forced⟩
-  -- Step 3. The inverse image contains false and misses true.
-  have reject : ∀ h : Bool → Bool, h ∘ id = id → ¬ Continuous[⊤, ⊥] h := by
-    intro h eq ch
-    rw [forced h eq] at ch
-    have op := continuous_def.mp ch {false} (by trivial)
-    change IsOpen[⊤] ({false} : Set Bool) at op
-    rcases (TopologicalSpace.isOpen_top_iff _).mp op with empty | full
-    · have mem : false ∈ ({false} : Set Bool) := rfl
-      rw [empty] at mem
-      exact mem
-    · have mem : true ∈ ({false} : Set Bool) := full.symm ▸ Set.mem_univ true
-      exact Bool.noConfusion (show true = false from mem)
-  obtain ⟨onto, cf, ck, eq⟩ := hypotheses
-  refine ⟨onto, cf, ck, eq, unique, reject, ?_⟩
-  intro claim
-  obtain ⟨h, factor, _⟩ := unique
-  exact reject h factor (@claim Bool Bool Bool ⊥ ⊤ ⊥ id onto cf id ck eq h factor)
-
 end Arche.Lessons.Topology.KernelPairUnderlying

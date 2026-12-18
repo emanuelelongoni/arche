@@ -1,0 +1,43 @@
+id: top.limits.kernel-pair.any-topology.witness
+kind: witness
+cluster: top-limits
+status: draft
+body: |-
+  *Idea.* Keep the points and remove open sets from $S$. The function $h$ does not change, but it has fewer open sets to land its inverse images in.
+
+  *The data.* Let $X = \lbrace 0, 1 \rbrace$ with the discrete topology and let $S = \lbrace 0, 1 \rbrace$ with the indiscrete topology. Let $f : X \to S$ be the identity function. Let $Z = X$ and let $k : X \to Z$ be the identity.
+
+  *Step 1: the hypotheses hold.* The function $f$ is surjective. It is continuous because every subset of $X$ is open, and $k$ is continuous for the same reason. If $f(x) = f(x')$ then $x = x'$, so $k(x) = k(x')$. Hence $k \circ r_1 = k \circ r_2$.
+
+  *Step 2: the function $h$ is forced.* Since $f$ and $k$ are the identity function on $\lbrace 0, 1 \rbrace$, the equation $h \circ f = k$ says that $h$ is the identity function too. So $h$ exists and is unique.
+
+  *Step 3: it is not continuous.* The set $\lbrace 0 \rbrace$ is open in $Z$. Its inverse image under $h$ is $\lbrace 0 \rbrace$, which is neither empty nor all of $S$, so it is not open in $S$. Thus $h$ is not continuous and the assertion fails. $\blacksquare$
+
+  *What went missing.* The inverse image of $\lbrace 0 \rbrace$ under $f$ is open in $X$, although $\lbrace 0 \rbrace$ is not open in $S$. In the quotient topology of $f$ this cannot happen.
+source:
+  path: library/sources/B.x1.12.json
+  part: any-topology.witness
+references:
+- arche.kernel-pair.comparison
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: Compare the discrete and the indiscrete topology on two points by inverse images.
+- atom: cat.quotients.bijection
+  capability: apply
+  reason: The identity function reaches every point.
+refutes: top.limits.kernel-pair.any-topology
+steps:
+- id: hypotheses
+  output: The map f is a continuous surjection, k is continuous and k ∘ r₁ = k ∘ r₂.
+- id: forced
+  output: The only function h with h ∘ f = k is the identity.
+- id: reject
+  output: The inverse image of {0} under h is not open in S.
+  after:
+  - forced
+relations:
+- relation: same-idea-as
+  target: top.limits.pushout.coarsest.witness
+  reason: Both replace the quotient topology by the indiscrete one and find a descended function that is
+    no longer continuous.

@@ -1,0 +1,45 @@
+id: top.limits.kernel-pair.underlying
+kind: statement
+cluster: top-limits
+status: draft
+body: |-
+  Let $X$ be a topological space, $S$ a set and $f : X \to S$ a surjective function, and give $S$ the quotient topology of $f$. Write $x \sim x'$ when $f(x) = f(x')$, let $R$ be the set of pairs with $x \sim x'$ and let $r_1, r_2 : R \to X$ be its two projections. Let $\pi : X \to X/{\sim}$ be the projection onto classes.
+
+  1. As functions between sets, $(X/{\sim}, \pi)$ and $(S, f)$ are both coequalisers of $r_1$ and $r_2$ in Set. There is exactly one function $\beta : X/{\sim} \to S$ with $\beta \circ \pi = f$, and it is a bijection.
+
+  Now let $Z$ be a topological space and let $k : X \to Z$ be any function, continuous or not, with $k \circ r_1 = k \circ r_2$.
+
+  2. There is exactly one function $u : X/{\sim} \to Z$ with $u \circ \pi = k$, and exactly one function $h : S \to Z$ with $h \circ f = k$. They are related by $h \circ \beta = u$.
+  3. The function $h$ is continuous if and only if $k$ is continuous.
+  4. If $k$ is continuous, then the map $S \to Z$ that the universal property of $f$ in Top assigns to $k$ is $h$.
+
+  So $k$ always descends to one function, and it descends to a map of Top exactly when it was a map of Top already.
+source:
+  path: library/sources/B.x1.12.json
+  part: underlying
+references:
+- arche.kernel-pair.comparison
+- x.top.limits.kernel-pair
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Part 3 compares the continuity of two functions, and the quotient topology is a family of open
+    sets.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: The function f is surjective and β is a bijection.
+- atom: cat.quotients.classes
+  capability: read
+  reason: The function π sends a point to its class.
+- atom: cat.forks.cofork
+  capability: read
+  reason: Part 1 uses the universal test for a coequaliser in Set.
+relations:
+- relation: illuminates
+  target: x.top.limits.kernel-pair
+  reason: The exercise asks for the coequaliser in Top. Here its unique map is compared with the one found
+    in Set.
+- relation: illuminates
+  target: cat.forks.kernel-pair
+  reason: That statement supplies the coequaliser by classes in Set. Here the relation is equality of values
+    of f, and the classes are matched with the points of S.

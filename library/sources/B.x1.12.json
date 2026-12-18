@@ -32,15 +32,30 @@
       "parts": [
         "intact.solution"
       ]
+    },
+    "arche.kernel-pair.comparison": {
+      "order": 3,
+      "role": "independent-solution",
+      "origin": "Archē MA097, the kernel pair in Set and in Top",
+      "summary": "Neither book prints this comparison. The function found in Top is the one found in Set through the classes, read along the bijection from classes to points of S. It is continuous exactly when the given function is, and a coarser topology on S can break this.",
+      "parts": [
+        "underlying",
+        "underlying.proof",
+        "any-topology",
+        "any-topology.witness"
+      ]
     }
   },
   "successors": {
     "intact": "x.top.limits.kernel-pair",
-    "intact.solution": "x.top.limits.kernel-pair.solution"
+    "intact.solution": "x.top.limits.kernel-pair.solution",
+    "underlying": "top.limits.kernel-pair.underlying",
+    "underlying.proof": "top.limits.kernel-pair.underlying.proof",
+    "any-topology": "top.limits.kernel-pair.any-topology",
+    "any-topology.witness": "top.limits.kernel-pair.any-topology.witness"
   },
   "gaps": {
     "book": "Only exercise 1.12 here. No answer is printed for it. Theorem 1.2, whose proof the text leaves to the reader, and the general coequaliser in Top of section 4.3.5 keep their own obligations.",
-    "comparison": "The comparison of this map with the factor built in Set is separate work.",
     "review": "Independent mathematics review on the assembled revision, then owner acceptance."
   }
 }

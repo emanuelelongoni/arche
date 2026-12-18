@@ -1,0 +1,25 @@
+id: top.limits.kernel-pair.any-topology
+kind: refuted-claim
+cluster: top-limits
+status: draft
+body: |-
+  Disputed assertion. Let $f : X \to S$ be a continuous surjection between topological spaces, and let $r_1, r_2$ be the two projections to $X$ from the set of pairs with equal values under $f$. For every space $Z$ and every continuous $k : X \to Z$ with $k \circ r_1 = k \circ r_2$, the unique function $h : S \to Z$ with $h \circ f = k$ is continuous.
+
+  The assertion asks only that $f$ be continuous. It does not ask that $S$ carry the quotient topology of $f$.
+source:
+  path: library/sources/B.x1.12.json
+  part: any-topology
+references:
+- arche.kernel-pair.comparison
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: All the maps in the assertion are tested by inverse images of open sets.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: The map f is surjective.
+relations:
+- relation: contrasts-with
+  target: top.limits.kernel-pair.underlying
+  reason: There S carries the quotient topology of f, and h is continuous whenever k is. Here any topology
+    making f continuous is allowed.

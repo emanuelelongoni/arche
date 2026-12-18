@@ -1,0 +1,70 @@
+id: cat.pullback.two-forms.proof
+kind: proof
+cluster: cat-pullback
+status: draft
+body: |-
+  *Idea.* The leg to $Z$ is not a choice, because the cone equations say what it must be. It is not a test either: an arrow that respects the other two legs respects this one automatically. The first remark matches squares with cones. The second matches their mediating arrows, and uniqueness depends on it.
+
+  *Step 1: a square completes to a cone.* Let $f \circ a = g \circ b$ and put $c = f \circ a$. The equation $f \circ a = c$ is the definition of $c$, and $g \circ b = f \circ a = c$ is the square equation.
+
+  *Step 2: a cone contains a square.* If $f \circ a = c$ and $g \circ b = c$, then $f \circ a = c = g \circ b$.
+
+  *Step 3: the two passages are inverse.* Completing a square and then forgetting the diagonal returns $a$ and $b$ unchanged. Forgetting the diagonal of a cone $(T, a, b, c)$ and then completing gives $(T, a, b, f \circ a)$, and $f \circ a = c$ by the cone equation for $f$. So the original cone comes back, with its own diagonal. This proves part 1.
+
+  *Step 4: the third equation is automatic.* This is the decisive step. Let $(E, p, q, r)$ and $(T, a, b, c)$ be cones and let $v : T \to E$ satisfy $p \circ v = a$ and $q \circ v = b$. Then
+  $$r \circ v = (f \circ p) \circ v = f \circ (p \circ v) = f \circ a = c,$$
+  by the cone equation for $f$ at $E$, associativity, the first equation for $v$, and the cone equation for $f$ at $T$. Conversely, an arrow that satisfies all three equations satisfies the first two. This proves part 2.
+
+  *Step 5: from squares to cones.* Let $(E, p, q)$ be a universal square and take any cone $(T, a, b, c)$. By step 2 its legs $a, b$ form a square, so there is $v$ with $p \circ v = a$ and $q \circ v = b$. By step 4, applied to the completed cone of $E$, this same $v$ also satisfies $(f \circ p) \circ v = c$. If $w$ satisfies the three equations, it satisfies the first two, and so $w = v$. Hence the completed cone is limiting.
+
+  *Step 6: from cones to squares.* Let $(E, p, q, r)$ be a limiting cone and take any square $(T, a, b)$. Complete it by step 1 with $c = f \circ a$. There is $v$ satisfying all three equations, and in particular $p \circ v = a$ and $q \circ v = b$. Now let $w$ satisfy only $p \circ w = a$ and $q \circ w = b$. The limiting cone gives uniqueness only among arrows satisfying three equations, and nothing has been assumed about $r \circ w$. Step 4 supplies $r \circ w = c$, so $w = v$. Hence the square $(E, p, q)$ is universal.
+
+  *Step 7: both equivalences.* If the completed cone of a square is limiting, then by step 6 the square inside it is universal, and by step 3 that is the square we started from. If the square of a cone is universal, then by step 5 its completion is limiting, and by step 3 that is the cone we started from. Together with steps 5 and 6 this proves part 3. $\blacksquare$
+
+  *Where the hypotheses enter.* The commuting equation of a square is needed in step 1 for the second cone equation. Associativity is used once, in step 4. No product, equaliser or other limit is assumed to exist, and the result does not say that a given corner has a pullback. It says that the two descriptions succeed or fail together.
+
+  *When $X = Y$ and $f = g$.* The corner still has two separate positions, so a cone still has two legs $a$ and $b$ to $X$, which may differ. The argument never compares $a$ with $b$ and needs no change.
+source:
+  path: library/sources/S.p190-193.corner.json
+  part: two-forms.proof
+references:
+- S.p190-193.diagonal
+- arche.pullback.two-forms
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Associativity moves v past f in step 4.
+- atom: cat.pullback.cone
+  capability: apply
+  reason: Use the equation for each arrow of the corner, and the limiting property for existence and uniqueness
+    in steps 5 and 6.
+proves: cat.pullback.two-forms
+steps:
+- id: complete
+  output: A square (a, b) with c = f ∘ a is a cone.
+- id: forget
+  output: The legs a, b of a cone form a square.
+- id: inverse
+  output: Completing and forgetting are inverse in both orders.
+  after:
+  - complete
+  - forget
+- id: automatic
+  output: Between cones, p ∘ v = a and q ∘ v = b already give r ∘ v = c.
+- id: to-cone
+  output: The completed cone of a universal square is limiting.
+  after:
+  - forget
+  - automatic
+- id: to-square
+  output: The square of a limiting cone is universal. A rival satisfies the third equation by the automatic
+    step.
+  after:
+  - complete
+  - automatic
+- id: both
+  output: Each form is universal exactly when the other is.
+  after:
+  - inverse
+  - to-cone
+  - to-square

@@ -1,0 +1,35 @@
+id: cat.pullback.two-forms
+kind: statement
+cluster: cat-pullback
+status: draft
+body: |-
+  Let $f : X \to Z$ and $g : Y \to Z$ be arrows of a category. Compare two kinds of data.
+
+  - A *square* on $(f, g)$ with vertex $T$ is a pair $a : T \to X$, $b : T \to Y$ with $f \circ a = g \circ b$. A square $(E, p, q)$ is *universal* if for every square $(T, a, b)$ there is exactly one $v : T \to E$ with $p \circ v = a$ and $q \circ v = b$.
+  - A *cone* over the corner with vertex $T$ has three legs $a : T \to X$, $b : T \to Y$, $c : T \to Z$ with $f \circ a = c$ and $g \circ b = c$. A cone $(E, p, q, r)$ is *limiting* if for every cone $(T, a, b, c)$ there is exactly one $v : T \to E$ with $p \circ v = a$, $q \circ v = b$ and $r \circ v = c$.
+
+  Then the following hold.
+
+  1. Completing a square, $(T, a, b) \mapsto (T, a, b, f \circ a)$, gives a cone. Forgetting the diagonal, $(T, a, b, c) \mapsto (T, a, b)$, gives a square. The two passages are inverse to each other.
+  2. Let $(E, p, q, r)$ and $(T, a, b, c)$ be cones. An arrow $v : T \to E$ satisfies $p \circ v = a$ and $q \circ v = b$ if and only if it satisfies these two equations and $r \circ v = c$. So the mediating arrows between two cones are exactly those between their squares.
+  3. A square is universal if and only if its completed cone is limiting. A cone is limiting if and only if its square is universal.
+source:
+  path: library/sources/S.p190-193.corner.json
+  part: two-forms
+references:
+- S.p190-193.diagonal
+- S.p190-193.restricted
+- arche.pullback.two-forms
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Compose arrows and compare the two composites from T to Z.
+- atom: cat.pullback.cone
+  capability: read
+  reason: A cone over the corner has one leg to each of the three objects and one equation for each of the
+    two arrows.
+relations:
+- relation: illuminates
+  target: cat.pullback.corner
+  reason: That definition names a limiting cone by its legs p and q alone and tests it on pairs a, b. This
+    result shows that nothing is lost by leaving out the leg to Z.

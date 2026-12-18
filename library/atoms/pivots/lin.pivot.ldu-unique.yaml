@@ -1,0 +1,37 @@
+id: lin.pivot.ldu-unique
+kind: statement
+cluster: pivots
+status: draft
+body: |-
+  Let $A$ be an invertible $n \times n$ matrix over a field $K$. Then $A$ has at most one LDU factorisation. That is, if
+  $$A = LDU = L'D'U'$$
+  with $L, L'$ unit lower triangular, $D, D'$ diagonal and $U, U'$ unit upper triangular, then $L = L'$, $D = D'$ and $U = U'$.
+
+  In particular this holds when all leading principal minors of $A$ are nonzero, that is, when for each $k = 1, \dots, n$ the block in rows $1, \dots, k$ and columns $1, \dots, k$ has nonzero determinant.
+
+  The statement does not say that a factorisation exists.
+source:
+  path: library/sources/L.p405-408.ldu.json
+  part: unique
+references:
+- L.p405-408.unique
+requires:
+- atom: lin.pivot.ldu
+  capability: read
+  reason: Read the shapes of the three factors.
+- atom: lin.pivot.invertible
+  capability: read
+  reason: Read the hypothesis on A.
+- atom: lin.pivot.det
+  capability: read
+  reason: Read the leading principal minors as determinants.
+relations:
+- relation: contrasts-with
+  target: lin.pivot.only
+  reason: That refuted claim drops invertibility, and the lower factor of an LU factorisation is then no
+    longer determined.
+- relation: illuminates
+  target: x.grp.linear.borel-and-bruhat.16
+  reason: Part (b) of that problem is the corresponding uniqueness for LU factorisations of an invertible
+    matrix. There one matrix is both unit lower triangular and upper triangular. Here a diagonal factor
+    stands on each side and has to be compared first.

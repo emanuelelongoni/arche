@@ -1,0 +1,25 @@
+id: x.ring.witt.centre-facts.field.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  The first part makes the centre $C$ a subring. Its elements commute with everything in $R$, hence with each other. It contains $0$ and $1$, which are distinct by hypothesis.
+
+  Let $c \in C$ be nonzero and let $u$ be its two-sided inverse in $R$. For each $r \in R$, multiply $cr = rc$ by $u$ on the left and on the right. This gives $ru = ur$, so $u$ is central. Thus $c$ has its inverse inside $C$, and $C$ is a field. The steps are explained in [[ring.witt.centre-field.proof]].
+source:
+  path: library/sources/A.xIII.2.9.json
+  part: field-solution
+solves: x.ring.witt.centre-facts.field
+lean:
+  path: lean/Arche/Lessons/Rings/Centralisers.lean
+  declaration: Arche.Witt.centreField
+  scope: Starts from the centre as a subring, which is the first part. The haves commutative and nonzero
+    are the first paragraph, inverse_central is the multiplication on both sides, and inverse_inside
+    puts the inverse in C.
+references:
+- arche.witt.centre-solution
+- ring.witt.centre-field.proof
+requires:
+- atom: ring.witt.centre-field.proof
+  capability: apply
+  reason: Follow its four steps in order for the division ring of the exercise.

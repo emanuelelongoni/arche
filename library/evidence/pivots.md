@@ -2,7 +2,7 @@
 
 [Try the question](../study/pivots.html) before reading on.
 This guide contains answers. The [blueprint](../clusters/pivots.json)
-covers [60 draft atoms](../atoms/pivots/). Begin with fraction
+covers [62 draft atoms](../atoms/pivots/). Begin with fraction
 arithmetic. The proofs use fields, finite sums and matrix multiplication.
 There is no group theory requirement.
 
@@ -124,6 +124,7 @@ of a two-sided inverse. The quotes used inside the proofs are
 | [Division](../atoms/pivots/lin.pivot.fall.proof.yaml) and [parameter solution](../atoms/pivots/x.lin.pivot.last.solution.yaml) | `lastPivot` uses the computed determinant for both directions of the unit test, normalises at nonzero t and rules out every scalar at zero. The zero case does not rely on Lean's convention for division by zero. |
 | [Free column](../atoms/pivots/lin.pivot.free.proof.yaml) | `freeColumn` needs only R reduced and PR = S. The freeze step fixes the columns of P at all contributing indices. The sum then recovers the disputed column. |
 | [Uniqueness](../atoms/pivots/lin.pivot.unique.proof.yaml) and [solution](../atoms/pivots/x.lin.pivot.unique.solution.yaml) | `Leads` encodes an isolated unit column with zeros to the left and a previous start in every higher row. `Reduced` allows zero rows. `uniqueForm` chooses the least bad column. Two pivots there must coincide by the higher-row test. Apply `freeColumn` in the available direction otherwise. The [counting detour](../atoms/pivots/lin.pivot.count.yaml) uses this same result with k rows. |
+| [First positions](../atoms/pivots/lin.pivot.first.proof.yaml) | Added for #293 outside the study page. `firstPositions` in [PivotPositions](../../lean/Arche/Lessons/Linear/PivotPositions.lean) takes the least row used by a nonzero combination and shows that no other row reaches its pivot column. It covers the zero row space and reduced matrices with different numbers of rows. |
 | [Obstruction](../atoms/pivots/lin.pivot.blocked.proof.yaml) and [12.5](../atoms/pivots/x.lin.pivot.swap.solution.yaml) | `noLU` derives a = 0 and xa = 1. `upwards` checks the row changes, the LU identity for the changed matrix, the undo operation on the left factor, the recovered product and the forbidden entry. |
 | [Witness](../atoms/pivots/lin.pivot.only.witness.yaml) and [12.6](../atoms/pivots/x.lin.pivot.choice.solution.yaml) | `invisible` checks every x, including both triangular shapes and the diagonal. `twoPairs` specialises to zero and one and separates the factors at index (2,1) in Lean. |
 | [Comparison](../atoms/pivots/lin.pivot.compare.proof.yaml) | `contrast` keeps those pairs, verifies the reduced shape and applies `uniqueForm` to an arbitrary competing reduced matrix with mutual row combinations. |

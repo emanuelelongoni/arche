@@ -1,0 +1,39 @@
+id: cat.forks.kernel-pair
+kind: statement
+cluster: cat-forks
+status: draft
+body: |-
+  Let $\sim$ be an equivalence relation on a set $Y$. Put $R = \lbrace (y, y') \in Y \times Y : y \sim y' \rbrace$ and let $p_1, p_2 : R \to Y$ be the two projections, $p_1(y, y') = y$ and $p_2(y, y') = y'$. Let $\pi : Y \to Y/{\sim}$ be the projection onto classes.
+
+  1. The raw relation of the pair $p_1, p_2$ is $\sim$, and so is its equivalence projection. Nothing is added by taking the closure.
+  2. A map $k : Y \to Z$ satisfies $k \circ p_1 = k \circ p_2$ if and only if it respects $\sim$.
+  3. $(Y/{\sim}, \pi)$ is a coequaliser of $p_1$ and $p_2$: we have $\pi \circ p_1 = \pi \circ p_2$, and for every set $Z$ and every $k : Y \to Z$ with $k \circ p_1 = k \circ p_2$ there is exactly one $u : Y/{\sim} \to Z$ with $u \circ \pi = k$.
+source:
+  path: library/sources/S.p149-152.schemes.json
+  part: projections
+references:
+- arche.schemes.projections
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The relation on Y satisfies the three laws.
+- atom: cat.forks.row
+  capability: read
+  reason: The raw relation collects the pairs of values at a common input.
+- atom: cat.forks.generated
+  capability: read
+  reason: The equivalence projection is the closure of the raw relation.
+- atom: cat.forks.respects
+  capability: read
+  reason: Part 2 compares the fork equation with respect for the relation.
+- atom: cat.forks.cofork
+  capability: read
+  reason: Part 3 is the universal test for a coequaliser.
+- atom: cat.quotients.classes
+  capability: read
+  reason: The quotient map sends an element to its class.
+relations:
+- relation: illuminates
+  target: cat.forks.coequaliser
+  reason: That construction starts from two maps and generates a relation. This one starts from a relation
+    and produces two maps whose generated relation is the given one.

@@ -16,6 +16,7 @@ import Arche.Lessons.Category.InternalGroups
 import Arche.Lessons.Category.PairCodes
 import Arche.Lessons.Category.Polarity
 import Arche.Lessons.Category.ProductSwap
+import Arche.Lessons.Category.QuotientSchemes
 import Arche.Lessons.Category.Receipts
 import Arche.Lessons.Category.Recursion
 import Arche.Lessons.Category.RoundTrips
@@ -38,6 +39,7 @@ import Arche.Lessons.Cosets.Poincare
 import Arche.Lessons.Cosets.QuotientByCentre
 import Arche.Lessons.Cosets.QuotientGroup
 import Arche.Lessons.Cosets.SubgroupProducts
+import Arche.Lessons.Cosets.TrivialIntersectionProduct
 import Arche.Lessons.CyclicTor
 import Arche.Lessons.Actions.OrbitStabiliser
 import Arche.Lessons.Actions.Pointed
@@ -77,6 +79,7 @@ import Arche.Lessons.Linear.BasisExtension
 import Arche.Lessons.Linear.Channels
 import Arche.Lessons.Linear.Coordinates
 import Arche.Lessons.Linear.QuarterTurn
+import Arche.Lessons.Linear.PivotPositions
 import Arche.Lessons.Linear.Pivots
 import Arche.Lessons.Linear.Rail
 import Arche.Lessons.Linear.Singular
@@ -115,6 +118,7 @@ import Arche.Lessons.CubeRoutes
 import Arche.Lessons.Indets
 import Arche.Lessons.Fixing
 import Arche.Lessons.TowerReturn
+import Arche.Lessons.Rings.Centralisers
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.ZeroDivisors
 import Arche.Lessons.Rings.SequenceRings

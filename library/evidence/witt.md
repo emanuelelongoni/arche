@@ -37,8 +37,9 @@ the zero ring. In the [one-element trial](../atoms/wedderburn/ring.witt.literal-
 there are no nonzero elements and zero is a unit. Commutativity holds.
 The centre has only one element and fails III.1.14. For the field
 assertion in III.2.9 and the routes in VII.5.14 and VII.5.16 we explicitly
-add 0 ≠ 1. This is Archē’s repair. The corrected centre result still needs
-a proof. The claim of commutativity alone keeps its original scope.
+add 0 ≠ 1. This is Archē’s repair. The corrected centre result is proved
+in [its own atom](../atoms/wedderburn/ring.witt.centre-field.proof.yaml).
+The claim of commutativity alone keeps its original scope.
 
 **Reconciliation.** The inherited
 [class equation](../atoms/actions/grp.actions.class-equation.yaml)

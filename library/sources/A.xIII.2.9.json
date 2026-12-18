@@ -30,6 +30,7 @@
         "intact",
         "subring",
         "field",
+        "subring-result",
         "field-result",
         "literal"
       ]
@@ -45,6 +46,19 @@
         "field",
         "field-result"
       ]
+    },
+    "arche.witt.centre-solution": {
+      "role": "independent-solution",
+      "origin": "Archē MA050",
+      "order": 3,
+      "summary": "Solve both parts. The book prints no solution. The subring part holds for any ring. The field part uses the two-sided inverse condition and the added 0 ≠ 1.",
+      "parts": [
+        "subring-proof",
+        "field-proof",
+        "subring-solution",
+        "field-solution",
+        "solution"
+      ]
     }
   },
   "successors": {
@@ -53,10 +67,13 @@
     "field": "x.ring.witt.centre-facts.field",
     "field-result": "ring.witt.centre-field",
     "literal": "ring.witt.literal-centre",
-    "counterexample": "ring.witt.literal-centre.witness"
+    "counterexample": "ring.witt.literal-centre.witness",
+    "subring-result": "ring.witt.centre-subring",
+    "subring-proof": "ring.witt.centre-subring.proof",
+    "field-proof": "ring.witt.centre-field.proof",
+    "subring-solution": "x.ring.witt.centre-facts.subring.solution",
+    "field-solution": "x.ring.witt.centre-facts.field.solution",
+    "solution": "x.ring.witt.centre-facts.solution"
   },
-  "gaps": {
-    "proof": "Both parts need solutions and certificates.",
-    "nonzero": "Prove the corrected field assertion under 0 ≠ 1. The zero-ring witness checks the need for the repair, not its sufficiency."
-  }
+  "gaps": {}
 }

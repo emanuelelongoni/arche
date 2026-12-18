@@ -90,6 +90,7 @@ import Arche.Lessons.Linear.Rail
 import Arche.Lessons.Linear.Singular
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Permutations.AlternatingSimple
+import Arche.Lessons.Permutations.Cayley
 import Arche.Lessons.Permutations.FinitaryAlternating
 import Arche.Lessons.Permutations.Conjugacy
 import Arche.Lessons.Permutations.Cycles

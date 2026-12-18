@@ -5,15 +5,23 @@ status: draft
 body: |-
   **Proof A of Cayley's theorem: left multiplication.**
 
-  *Idea.* Left multiplication by $g$ can be undone by left multiplication by $g^{-1}$, multiplying by $h$ and then by $g$ is multiplying by $gh$, and $g$ can be recovered from where it sends $e$.
+  *Idea.* Let each $g \in G$ act on the elements of $G$ by $\lambda(g)(x) = gx$. This motion is undone by $\lambda(g^{-1})$, so it is a permutation. And $g$ is not lost on the way: it is the point to which $\lambda(g)$ sends $e$.
 
-  *$\lambda(g)$ is a permutation of $G$.* For every $x \in G$, $\lambda(g)(\lambda(g^{-1})(x)) = g(g^{-1}x) = x$ and $\lambda(g^{-1})(\lambda(g)(x)) = g^{-1}(gx) = x$, by associativity and the definition of the inverse. So $\lambda(g^{-1})$ is a two-sided inverse of $\lambda(g)$, and $\lambda(g) \in \mathrm{Sym}(G)$.
+  *Step 1: $\lambda(g)$ is a permutation of $G$.* For every $x \in G$, associativity and the definition of the inverse give
 
-  *$\lambda$ is a homomorphism.* For $g, h, x \in G$, associativity gives $\lambda(gh)(x) = (gh)x = g(hx) = \lambda(g)(\lambda(h)(x))$. Since products in $\mathrm{Sym}(G)$ compose right to left, this says $\lambda(gh) = \lambda(g)\lambda(h)$.
+  $$\lambda(g^{-1})(\lambda(g)(x)) = g^{-1}(gx) = x, \qquad \lambda(g)(\lambda(g^{-1})(x)) = g(g^{-1}x) = x .$$
 
-  *$\lambda$ is injective.* If $\lambda(g) = \lambda(h)$ then, evaluating at $e$, $g = ge = he = h$.
+  So $\lambda(g^{-1})$ is a two-sided inverse of the map $\lambda(g)$. Hence $\lambda(g) \in \mathrm{Sym}(G)$, and $\lambda(g)^{-1} = \lambda(g^{-1})$.
 
-  *Conclusion.* The image of a homomorphism is a subgroup ([[grp.homs.homomorphism]]), and an injective homomorphism is an isomorphism onto its image. So $G \cong \lambda(G) \le \mathrm{Sym}(G)$. If $|G| = n$, a labelling $\beta : G \to \lbrace 1, \dots, n \rbrace$ gives an isomorphism $\mathrm{Sym}(G) \to S_n$, $\sigma \mapsto \beta \sigma \beta^{-1}$ ([[grp.permutations.sym-depends-only-on-cardinality]]), which carries $\lambda(G)$ to a subgroup of $S_n$ isomorphic to $G$.
+  *Step 2: $\lambda$ is a homomorphism.* For $g, h, x \in G$, associativity gives $\lambda(gh)(x) = (gh)x = g(hx) = \lambda(g)(\lambda(h)(x))$. The product in $\mathrm{Sym}(G)$ is composition with the right factor applied first, so the last term is $(\lambda(g)\lambda(h))(x)$. As $x$ was arbitrary, $\lambda(gh) = \lambda(g)\lambda(h)$.
+
+  *Step 3: evaluation at $e$ recovers $g$.* We have $\lambda(g)(e) = ge = g$. If $\lambda(g) = \lambda(h)$, then both permutations send $e$ to the same point, so $g = h$. Thus $\lambda$ is injective.
+
+  *Step 4: $G$ is isomorphic to $\lambda(G)$.* The image $\lambda(G)$ is a subgroup of $\mathrm{Sym}(G)$, because $\lambda$ is a homomorphism ([[grp.homs.kernel-image-subgroups]]). Define $\varepsilon : \lambda(G) \to G$ by $\varepsilon(\sigma) = \sigma(e)$. Step 3 says $\varepsilon(\lambda(g)) = g$. Conversely, let $\sigma \in \lambda(G)$, say $\sigma = \lambda(g)$. Then $\lambda(\varepsilon(\sigma)) = \lambda(g) = \sigma$. So $g \mapsto \lambda(g)$, as a map from $G$ to $\lambda(G)$, is a bijective homomorphism with inverse $\varepsilon$, and $G \cong \lambda(G) \le \mathrm{Sym}(G)$.
+
+  *Step 5: the finite case.* Let $|G| = n$. Since $e \in G$, $n \ge 1$. Choose a labelling, that is, a bijection $\beta : G \to \lbrace 1, \dots, n \rbrace$. By [[grp.permutations.sym-depends-only-on-cardinality]], $\Phi(\sigma) = \beta\sigma\beta^{-1}$ defines an isomorphism $\Phi : \mathrm{Sym}(G) \to S_n$, with inverse $\tau \mapsto \beta^{-1}\tau\beta$. It carries $\lambda(G)$ onto a subgroup $\Phi(\lambda(G))$ of $S_n$, and $g \mapsto \Phi(\lambda(g))$ is an isomorphism from $G$ onto that subgroup. $\blacksquare$
+
+  *Where the group axioms enter.* Associativity is used in steps 1 and 2, inverses in step 1, and the identity element in steps 1 and 3. Finiteness is used only in step 5. For the trivial group, $\mathrm{Sym}(G)$ has one element and $\lambda$ is the only possible map.
 source:
   path: lessons/groups/permutations/07-cayley.md
   first: 200
@@ -36,6 +44,7 @@ scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.homs.homomorphism
+- grp.homs.kernel-image-subgroups
 - grp.permutations.sym-depends-only-on-cardinality
 - grp.permutations.symmetric-group
 annotations:
@@ -44,15 +53,58 @@ annotations:
   packaging:
   - Direct.
 requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: Associativity, inverses and the identity element give the three computations of steps 1 to 3.
 - atom: grp.permutations.regular-representation
   capability: apply
   reason: Use the left translation formula and evaluate at the identity to distinguish the translations.
 - atom: grp.permutations.symmetric-group
   capability: apply
-  reason: Use composition of bijections as the target operation.
+  reason: Use composition of bijections, right factor first, as the target operation.
 - atom: grp.homs.homomorphism
   capability: apply
-  reason: Treat the image of the verified injective homomorphism as an isomorphic subgroup.
+  reason: Recognise λ as a homomorphism once λ(gh) = λ(g)λ(h) is known.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The images λ(G) in Sym(G) and Φ(λ(G)) in Sₙ are subgroups, in steps 4 and 5.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: Conclude in step 4 that a bijective homomorphism from G to λ(G) makes the two groups isomorphic.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Compose λ with the relabelling in step 5 to obtain an isomorphism onto a subgroup of Sₙ.
 - atom: grp.permutations.sym-depends-only-on-cardinality
   capability: apply
   reason: Relabel a finite group of order n to get an embedding in S_n.
+steps:
+- id: permutation
+  output: λ(g⁻¹) is a two-sided inverse of λ(g), so λ(g) ∈ Sym(G).
+- id: homomorphism
+  output: λ(gh) = λ(g)λ(h), with the right factor applied first.
+  after:
+  - permutation
+- id: faithful
+  output: λ(g)(e) = g, so λ is injective.
+  after:
+  - permutation
+- id: image
+  output: λ(G) is a subgroup of Sym(G), and σ ↦ σ(e) is inverse to the isomorphism g ↦ λ(g) from G to λ(G).
+  after:
+  - homomorphism
+  - faithful
+- id: finite
+  inputs:
+  - A bijection β from G to {1, …, n}
+  output: g ↦ βλ(g)β⁻¹ is an isomorphism from G onto a subgroup of Sₙ.
+  after:
+  - image
+lean:
+  path: lean/Arche/Lessons/Permutations/Cayley.lean
+  declaration: Arche.Lessons.Permutations.Cayley.left_multiplication
+  scope: The whole theorem for an arbitrary group, with the isomorphism onto the image and its inverse, evaluation
+    at e, named in the conclusion. The haves permutation, homomorphism, faithful, image and finite are the
+    steps of the same names. The inverse translation is the inverse field of leftTranslation, and ontoImage,
+    relabel and relabelImage prove both composition identities of steps image and finite. Finiteness is
+    assumed only in the last conjunct, where the subgroup of Sₙ is built from a labelling β as in step
+    finite.

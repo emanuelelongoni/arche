@@ -23,7 +23,7 @@ source:
   path: library/sources/L.p258-261.riesz.json
   part: represent.proof
 references:
-- L.p258-261.injective
+- L.p258-261.riesz
 - L.p210-213.zero-operator
 proves: lin.rail.represent
 requires:
@@ -37,6 +37,14 @@ requires:
 - atom: lin.maps.linear
   capability: apply
   reason: Recognise the two laws of a linear map in step 1.
+lean:
+  path: lean/Arche/Lessons/Linear/RepresentingVector.lean
+  declaration: Arche.Lessons.Linear.RepresentingVector.representing_vector_unique
+  scope: Both parts of lin.rail.represent over ℝ or ℂ, for every inner product space, without completeness
+    or finite dimension. Mathlib is linear in the second slot, so ⟨x, y⟩ is inner K y x. The haves slot,
+    subtract, test and conclude are the four steps in order. The step subtract swaps the slots, subtracts
+    where the bracket is linear and swaps back, as written. Uniqueness only, with no claim that a representing
+    vector exists.
 steps:
 - id: slot
   output: For fixed w the map v ↦ ⟨v, w⟩ is linear, while a scalar in the second slot comes out conjugated.

@@ -86,6 +86,7 @@ import Arche.Lessons.Linear.QuarterTurn
 import Arche.Lessons.Linear.PivotPositions
 import Arche.Lessons.Linear.Pivots
 import Arche.Lessons.Linear.Rail
+import Arche.Lessons.Linear.RepresentingVector
 import Arche.Lessons.Linear.Singular
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Permutations.AlternatingSimple

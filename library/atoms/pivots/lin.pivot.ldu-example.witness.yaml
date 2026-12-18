@@ -25,6 +25,13 @@ requires:
   capability: apply
   reason: Multiply out the displayed factors and the first column of LDU.
 refutes: lin.pivot.ldu-example
+lean:
+  path: lean/Arche/Lessons/Linear/LDU.lean
+  declaration: Arche.Lessons.Linear.LDU.printed_example
+  scope: Over every field, the displayed product is correct, its right factor is unit upper triangular,
+    its left factor is lower triangular but not unit lower triangular, and the matrix has no LDU
+    factorisation. The haves display, column and contradiction are the steps of the same name, with
+    column proved for arbitrary factors.
 steps:
 - id: display
   output: The displayed product equals A, but its left factor has a zero on the diagonal and so is not unit

@@ -9,9 +9,9 @@ body: |-
 
   *Step 1: the corner stays put.* If $M$ is unit lower and $V$ unit upper triangular, then $MEV = E$. Indeed $(MEV)_{ij} = m_{in} v_{nj}$. The last column of $M$ has its only nonzero entry, a $1$, in row $n$, and the last row of $V$ has its only nonzero entry, a $1$, in column $n$.
 
-  *Step 2: make the matrix invertible.* Suppose $d_k \ne 0$ for every $k < n$, and put $t = 1 - d_n$. The diagonal matrix $D + tE$ has the entries $d_1, \dots, d_{n-1}, 1$, all nonzero, so it is invertible. By step 1,
+  *Step 2: make the matrix invertible.* Suppose $d_k \ne 0$ for every $k < n$, and put $t = 1 - d_n$. The diagonal matrix $D + tE$ has the entries $d_1, \dots, d_{n-1}, 1$, all nonzero. The diagonal matrix with the reciprocal entries is its inverse. By step 1,
   $$A + tE = L(D + tE)U,$$
-  which is a product of invertible matrices and so is invertible.
+  which has the inverse $U^{-1}(D + tE)^{-1}L^{-1}$.
 
   *Step 3: compare there.* Let $A = L'D'U'$ be any LDU factorisation. By step 1 also $A + tE = L'(D' + tE)U'$. These are two LDU factorisations of the invertible matrix $A + tE$, so $L = L'$, $U = U'$ and $D + tE = D' + tE$. Subtracting $tE$ gives $D = D'$. The factorisation of $A$ is the only one.
 
@@ -42,8 +42,15 @@ requires:
   reason: Compute the products with E and F, which have a single nonzero entry.
 - atom: lin.pivot.invertible
   capability: apply
-  reason: Invert a diagonal matrix with nonzero entries and a product of invertible matrices.
+  reason: Check the inverse of D + tE and the inverse of the product L(D + tE)U.
 proves: lin.pivot.ldu-unique-iff
+lean:
+  path: lean/Arche/Lessons/Linear/LDU.lean
+  declaration: Arche.Lessons.Linear.LDU.ldu_unique_iff
+  scope: Part 1 as an equivalence, for every field and size and any given LDU factorisation. Part 2 is
+    the companion theorem zero_not_unique for n ≥ 2. The lemmas corner, shift, transfer and hide are the
+    steps of the same name, where corner treats tE directly and hide is exported to show that D and U do
+    not change. The step zero is a have in zero_not_unique. Size zero is included in part 1.
 steps:
 - id: corner
   output: MEV = E for M unit lower triangular, V unit upper triangular and E with a single 1 at (n, n).

@@ -5,7 +5,7 @@ status: draft
 body: |-
   *Idea.* A diagonal matrix is its own diagonal factor, wherever its zeros stand. To see that no other diagonal factor is possible, read off the two diagonal entries of a product $LDU$.
 
-  *Step 1: the factorisation.* The rows of $B$ are $(0, 0)$ and $(0, 1)$. They span a line, so $B$ has rank $1$. The first leading principal minor is the $(1, 1)$ entry, which is $0$. The matrix $I$ is both unit lower and unit upper triangular, and $B$ is diagonal. So $B = I \cdot B \cdot I$ is an LDU factorisation, and part 1 holds with $r = 1$.
+  *Step 1: the factorisation.* The rows of $B$ are $(0, 0)$ and $(0, 1)$. They span the line of all multiples of the nonzero vector $(0, 1)$, which has dimension $1$. So $B$ has rank $1$. The first leading principal minor is the determinant of the $1 \times 1$ block $(0)$, which is its only entry $0$. The matrix $I$ is both unit lower and unit upper triangular, and $B$ is diagonal. So $B = I \cdot B \cdot I$ is an LDU factorisation, and part 1 holds with $r = 1$.
 
   *Step 2: multiply out.* Let $B = LDU$ with $d_1, d_2$ on the diagonal of $D$. The zeros and ones of $L$ and $U$ give
   $$(LDU)_{11} = d_1, \qquad (LDU)_{22} = l_{21} d_1 u_{12} + d_2 .$$
@@ -20,6 +20,12 @@ references:
 - arche.pivot.ldu
 - lin.pivot.ldu-example.witness
 requires:
+- atom: lin.pivot.rows
+  capability: apply
+  reason: Describe the span of the two rows of B.
+- atom: lin.pivot.det
+  capability: apply
+  reason: Evaluate the determinant of a block with a single entry.
 - atom: lin.pivot.ldu
   capability: apply
   reason: Check the factorisation I·B·I and use the shapes of any other factors.
@@ -27,6 +33,12 @@ requires:
   capability: apply
   reason: Compute the two diagonal entries of LDU.
 proves: lin.pivot.ldu-zero-first
+lean:
+  path: lean/Arche/Lessons/Linear/LDU.lean
+  declaration: Arche.Lessons.Linear.LDU.zero_first
+  scope: Both parts over every field. Rank is the rank of the matrix in Mathlib, computed here from the
+    span of the rows. That the zero does not come last is stated as the failure of the rule that every
+    entry after a zero is zero. The haves factor, entries and diagonal are the steps of the same name.
 steps:
 - id: factor
   output: B has rank 1 and first leading principal minor 0, and B = I·B·I is an LDU factorisation.

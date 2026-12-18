@@ -77,6 +77,7 @@ import Arche.Lessons.Linear.AffineTwoTransitive
 import Arche.Lessons.Linear.BasisExtension
 import Arche.Lessons.Linear.Channels
 import Arche.Lessons.Linear.Coordinates
+import Arche.Lessons.Linear.LDU
 import Arche.Lessons.Linear.QuarterTurn
 import Arche.Lessons.Linear.PivotPositions
 import Arche.Lessons.Linear.Pivots

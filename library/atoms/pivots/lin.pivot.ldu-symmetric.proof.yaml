@@ -5,7 +5,7 @@ status: draft
 body: |-
   *Idea.* Transposing an LDU factorisation gives an LDU factorisation of the transpose. A symmetric matrix is its own transpose, and an invertible matrix has only one factorisation.
 
-  *Step 1: transpose.* Transposing reverses a product, and $D^t = D$ because $D$ is diagonal. So
+  *Step 1: transpose.* Transposing reverses a product, $(MN)^t = N^t M^t$, because both sides have the entry $\sum_k m_{jk} n_{ki}$ at position $(i, j)$. And $D^t = D$ because $D$ is diagonal. So
   $$A = A^t = (LDU)^t = U^t D L^t.$$
 
   *Step 2: check the shapes.* Transposing moves the zeros to the other side of the diagonal and leaves the diagonal in place. So $U^t$ is unit lower triangular and $L^t$ is unit upper triangular. Step 1 is therefore a second LDU factorisation of $A$.
@@ -29,11 +29,18 @@ requires:
   reason: Check that the transposed factors have the required shapes.
 - atom: lin.pivot.product
   capability: apply
-  reason: Transpose a product, which reverses the order of the factors.
+  reason: Compare the entries of (MN)ᵗ and NᵗMᵗ as sums in step 1.
 - atom: lin.pivot.unit
   capability: apply
   reason: Pass from a nonzero determinant to an invertible matrix in step 4.
 proves: lin.pivot.ldu-symmetric
+lean:
+  path: lean/Arche/Lessons/Linear/LDU.lean
+  declaration: Arche.Lessons.Linear.LDU.ldu_symmetric
+  scope: Both conclusions, U = Lᵗ and A = LDLᵗ, for an invertible symmetric matrix over any field. The
+    haves transpose, shapes and match are the steps of the same name. The last step is the companion
+    theorem ldu_symmetric_of_minors, which assumes that the leading blocks of every size from 1 to n have
+    nonzero determinant.
 steps:
 - id: transpose
   output: A = Aᵗ = UᵗDLᵗ.

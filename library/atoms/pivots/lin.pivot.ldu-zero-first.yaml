@@ -3,7 +3,7 @@ kind: statement
 cluster: pivots
 status: draft
 body: |-
-  Over a field $K$ let
+  The *rank* of a matrix is the dimension of the span of its rows. Over a field $K$ let
   $$B = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}.$$
 
   1. $B$ has rank $1$, its first leading principal minor is $0$, and $B = I \cdot B \cdot I$ is an LDU factorisation. So a matrix of rank $r$ can have an LDU factorisation although its first $r$ leading principal minors are not all nonzero.
@@ -14,6 +14,9 @@ source:
 references:
 - arche.pivot.ldu
 requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the rows of B as vectors, whose span has the rank as its dimension.
 - atom: lin.pivot.ldu
   capability: read
   reason: Read the shapes of the factors and that zeros of D may stand anywhere.

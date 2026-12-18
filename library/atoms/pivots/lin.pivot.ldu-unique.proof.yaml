@@ -13,7 +13,7 @@ body: |-
   $$d_i x_{ij} = y_{ij} d'_j.$$
   On the diagonal $x_{ii} = y_{ii} = 1$, so $d_i = d'_i$. Above it, for $i < j$, we have $y_{ij} = 0$, so $d_i x_{ij} = 0$. Below it, for $i > j$, we have $x_{ij} = 0$, so $y_{ij} d'_j = 0$.
 
-  *Step 3: no diagonal entry is zero.* The matrix $D = L^{-1} A U^{-1}$ is a product of invertible matrices, so it is invertible. If $d_i$ were $0$, row $i$ of $D$ would be zero, and so would row $i$ of $DD^{-1} = I$. That row contains a $1$. So $d_i \ne 0$ for every $i$, and $d'_i = d_i \ne 0$ by step 2.
+  *Step 3: no diagonal entry is zero.* From $A = LDU$ we get $D = L^{-1} A U^{-1}$. A product of invertible matrices is invertible, with the inverses multiplied in the reverse order, so $D$ has the inverse $U A^{-1} L$. If $d_i$ were $0$, row $i$ of $D$ would be zero, and so would row $i$ of $DD^{-1} = I$. That row contains a $1$. So $d_i \ne 0$ for every $i$, and $d'_i = d_i \ne 0$ by step 2.
 
   *Step 4: cancel.* Now $d_i x_{ij} = 0$ gives $x_{ij} = 0$ for $i < j$, and $y_{ij} d'_j = 0$ gives $y_{ij} = 0$ for $i > j$. Hence $X = I$ and $Y = I$. The first says $U = U'$, the second says $L = L'$. The equality $D = D'$ is the diagonal case of step 2.
 
@@ -37,11 +37,19 @@ requires:
   reason: Compute the entries of DX and YD′ and a zero row of a product.
 - atom: lin.pivot.invertible
   capability: apply
-  reason: Show that D is invertible, so that none of its rows is zero, in step 3.
+  reason: Check that UA⁻¹L is an inverse of D, so that no row of D is zero, in step 3.
 - atom: lin.pivot.unit
   capability: apply
   reason: Pass from a nonzero determinant to an invertible matrix in step 5.
 proves: lin.pivot.ldu-unique
+lean:
+  path: lean/Arche/Lessons/Linear/LDU.lean
+  declaration: Arche.Lessons.Linear.LDU.ldu_unique
+  scope: Agreement of all three factors of two LDU factorisations of an invertible matrix over any field.
+    D is given by its diagonal. The lemmas separate and compare, which do not assume A invertible, and
+    the haves nonzero and cancel are the first four steps. The last step is the companion theorem
+    ldu_unique_of_minors, whose hypothesis covers the leading blocks of every size from 1 to n and is
+    used only for the full block. Existence of a factorisation is not claimed. Size zero is included.
 steps:
 - id: separate
   output: DX = YD′ with X = UU′⁻¹ unit upper triangular and Y = L⁻¹L′ unit lower triangular.

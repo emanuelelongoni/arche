@@ -3,7 +3,7 @@ kind: statement
 cluster: pivots
 status: draft
 body: |-
-  Let $A$ be an invertible symmetric $n \times n$ matrix over a field $K$, so $A^t = A$. If $A = LDU$ is an LDU factorisation, then $U = L^t$, and hence $A = LDL^t$.
+  The *transpose* $M^t$ of a square matrix $M$ has the entry $m_{ji}$ at position $(i, j)$, and $M$ is *symmetric* if $M^t = M$. Let $A$ be an invertible symmetric $n \times n$ matrix over a field $K$. If $A = LDU$ is an LDU factorisation, then $U = L^t$, and hence $A = LDL^t$.
 
   In particular this holds for a symmetric matrix whose leading principal minors are all nonzero.
 source:
@@ -12,6 +12,9 @@ source:
 references:
 - L.p405-408.symmetric
 requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the entries of a matrix and of its transpose by position.
 - atom: lin.pivot.ldu
   capability: read
   reason: Read the shapes of the three factors.

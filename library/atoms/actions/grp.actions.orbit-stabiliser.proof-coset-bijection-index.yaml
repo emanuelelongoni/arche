@@ -2,8 +2,14 @@ id: grp.actions.orbit-stabiliser.proof-coset-bijection-index
 kind: proof
 cluster: actions
 status: draft
-body: The coset bijection identifies the cardinality of the orbit with the number of left cosets of the
-  stabiliser, which is its index.
+body: |-
+  *Idea.* Two elements of $G$ send $x$ to the same point exactly when they lie in the same left coset of $G_x$. So counting the points of the orbit is counting the cosets.
+
+  *Step 1: pair the cosets with the points.* By [[grp.actions.orbit-stabiliser-bijection]] the map $gG_x \mapsto g \cdot x$ is a bijection from the set $G/G_x$ of left cosets to the orbit $G \cdot x$.
+
+  *Step 2: compare the sizes.* Sets in bijection have the same cardinal, so $|G \cdot x| = |G/G_x|$. The index $[G : G_x]$ is by definition the cardinal of $G/G_x$ ([[grp.cosets.index]]). Hence $|G \cdot x| = [G : G_x]$. $\blacksquare$
+
+  *Where finiteness enters.* Nowhere. Step 2 compares cardinals, so the equality holds for infinite orbits as well. No division takes place: for infinite $G$ the index is a count of cosets, not a quotient of orders.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 178
@@ -17,4 +23,14 @@ requires:
   capability: read
   reason: Defines the cardinal on the right.
 scope_review: reconciled
-references: []
+references:
+- grp.actions.orbit-stabiliser-bijection
+- grp.cosets.index
+steps:
+- id: pair
+  output: gGₓ ↦ g·x is a bijection from G/Gₓ to the orbit G·x.
+  technique: tech.identify-image-with-coset-space
+- id: compare
+  output: '|G·x| = |G/Gₓ| = [G:Gₓ] as cardinals.'
+  after:
+  - pair

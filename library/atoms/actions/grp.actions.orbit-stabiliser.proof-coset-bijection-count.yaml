@@ -2,7 +2,16 @@ id: grp.actions.orbit-stabiliser.proof-coset-bijection-count
 kind: proof
 cluster: actions
 status: draft
-body: Apply Lagrange to the stabiliser. Substitute the orbit size for its index using the index formula.
+body: |-
+  *Idea.* Lagrange's theorem writes $|G|$ as the number of cosets of $G_x$ times $|G_x|$. The number of cosets is the size of the orbit.
+
+  *Step 1: Lagrange for the stabiliser.* The stabiliser $G_x$ is a subgroup of the finite group $G$ ([[grp.actions.stabiliser-is-subgroup]]). By [[grp.cosets.lagrange]], $|G| = m \, |G_x|$, where $m$ is the number of left cosets of $G_x$, that is, $m = [G : G_x]$.
+
+  *Step 2: replace the index by the orbit size.* By [[grp.actions.orbit-stabiliser-index]], $[G : G_x] = |G \cdot x|$. Hence $|G| = |G \cdot x| \, |G_x|$. $\blacksquare$
+
+  *Where the hypothesis enters.* Lagrange's theorem is used for a finite group, so that all three numbers are natural numbers. Nothing is assumed about the size of $X$: the orbit is finite because it has as many points as $G_x$ has cosets.
+
+  *No circle.* Some proofs of Lagrange's theorem use an orbit count. The proof [[grp.cosets.lagrange.proof-cosets-equal-size]] cuts $G$ into cosets of equal size and does not mention actions, so it can be used here.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 178
@@ -15,5 +24,22 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Counts the elements of the finite group.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: Makes Gₓ a subgroup, so that Lagrange's theorem applies to it.
 scope_review: reconciled
-references: []
+references:
+- grp.actions.orbit-stabiliser-index
+- grp.actions.stabiliser-is-subgroup
+- grp.cosets.lagrange
+- grp.cosets.lagrange.proof-cosets-equal-size
+steps:
+- id: lagrange
+  inputs:
+  - G finite
+  - Gₓ a subgroup of G
+  output: '|G| = [G:Gₓ] |Gₓ|.'
+- id: substitute
+  output: '[G:Gₓ] = |G·x|, so |G| = |G·x| |Gₓ|.'
+  after:
+  - lagrange

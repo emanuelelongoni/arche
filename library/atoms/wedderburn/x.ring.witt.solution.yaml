@@ -19,7 +19,7 @@ body: |-
 
   5. *The conclusion.* Now $\lvert R \rvert = q = \lvert C \rvert$ with $C \subseteq R$ and $R$ finite. So $R = C$, and $R$ is commutative. This is [[x.ring.witt.conclude.solution]]. $\blacksquare$
 
-  *Where the argument turns.* Parts 1 to 3 hold for every finite division ring with $0 \ne 1$ and do not limit $n$. The bound comes from part 4. It needs $d_i < n$ strictly, so that the factor $\Phi_n(q)$ of $q^n - 1$ survives each division, and $q > 1$, so that the two exercises apply.
+  *Where the argument turns.* Parts 1 to 3 count elements and produce conditions on $n$. Part 4 shows that these conditions leave only $n = 1$. It needs $d_i < n$ strictly, so that the factor $\Phi_n(q)$ of $q^n - 1$ survives each division, and $q > 1$, so that the two exercises apply.
 
   No theorem that finite division rings are commutative is used on the way.
 source:
@@ -76,3 +76,14 @@ steps:
   - cyclotomic
   inputs:
   - x.ring.witt.conclude.solution
+lean:
+  path: lean/Arche/Lessons/Rings/WittConclusion.lean
+  declaration: Arche.Witt.wittExercise
+  scope: >-
+    The five parts for one finite ring with 0 ≠ 1 in which every nonzero element is a unit, its centre C
+    and one common n. The have centre is part 1, with C isomorphic to GaloisField p k. The have
+    centralisers is part 2. The have classes is part 3, with one unit from each noncentral class, the
+    number of central units, the centraliser orders, the bounds, the exact divisions, the class sizes
+    and the equation in ℤ. The have cyclotomic is part 4. It applies classEquation to that list and
+    gives both the divisibility and n = 1. The have whole is part 5, from centreWhole, and commutativity
+    follows from the description of C.

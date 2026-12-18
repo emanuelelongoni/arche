@@ -159,6 +159,7 @@ import Arche.Lessons.TwoMaps
 import Arche.Lessons.FunctionSpace
 import Arche.Lessons.Rings.Witt
 import Arche.Lessons.Rings.WittClasses
+import Arche.Lessons.Rings.WittConclusion
 import Arche.Lessons.Rings.WittConventions
 import Arche.Lessons.Rings.WittSixtyFour
 import Arche.Lessons.Rings.Residues

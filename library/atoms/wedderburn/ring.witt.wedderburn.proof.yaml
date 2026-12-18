@@ -3,7 +3,7 @@ kind: proof
 cluster: wedderburn
 status: draft
 body: |-
-  *Idea.* This is Witt's argument. A finite division ring is a vector space over its centre. Counting its units by conjugacy classes leaves no dimension possible except $1$.
+  *Idea.* This is Witt's argument. A finite division ring with $0 \ne 1$ is a vector space over its centre. Counting its units by conjugacy classes leaves no dimension possible except $1$.
 
   Let $R$ be a finite ring with identity in which every nonzero element is a unit.
 
@@ -63,3 +63,13 @@ steps:
   output: R and C are finite with |R| = |C|, so R = C and R is commutative.
   after:
   - dimension
+lean:
+  path: lean/Arche/Lessons/Rings/WittConclusion.lean
+  declaration: Arche.Witt.wedderburn
+  scope: >-
+    Every finite ring with identity in which each nonzero element is a unit is commutative. There is no
+    hypothesis 0 ≠ 1. The have zero is step 1. Step 2 is centreSubring, which supplies C, and the have
+    centre, from wittCentre. Step 3 is the have dimension, from dimensionOne, where classes is the class
+    equation and classEquation the cyclotomic argument. Step 4 is the have whole, from centreWhole, and
+    the last line. Mathlib's theorem on finite division rings does not occur among the constants on
+    which the declaration depends.

@@ -1,0 +1,60 @@
+id: x.ring.witt.sixty-four.sylow.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  *Idea.* In a division ring only $0$ fails to be a unit, so the unit group has $64 - 1 = 63 = 3^2 \cdot 7$ elements. Sylow's theorem gives a subgroup of order $3^2$, and a group whose order is the square of a prime is abelian.
+
+  *Step 1: $0 \ne 1$ in $R$.* Since $R$ has more than one element, it has an element $x \ne 0$. If $0 = 1$, then $x = x1 = x0 = 0$, which is false.
+
+  *Step 2: the group of units $R^\times$ has order $63$.* By step 1 and [[ring.witt.units]], an element of $R$ is a unit exactly when it is not $0$. So $R^\times$ is $R$ with one element removed, and $\lvert R^\times \rvert = 64 - 1 = 63$.
+
+  *Step 3: a subgroup of order $9$.* We have $63 = 3^2 \cdot 7$, and $3$ does not divide $7$. By [[grp.sylow.existence]] with $p = 3$, the group $R^\times$ has a subgroup $G$ of order $3^2 = 9$.
+
+  *Step 4: $G$ is abelian.* This is the step that gives commuting elements in a ring not yet known to be commutative. The order of $G$ is $3^2$ and $3$ is prime, so $G$ is abelian by [[grp.pgroups.order-p-squared]]. Hence $ab = ba$ for all $a, b \in G$, and this product is the one in $R$. $\blacksquare$
+
+  *Where the hypotheses enter.* The division condition is used in step 2, where every nonzero element has to be a unit. The order $64$ gives $0 \ne 1$ in step 1 and the factorisation of $63$ in step 3. The exponent $2$ of the prime $3$ in $63$ is what step 4 needs, since Sylow's theorem alone does not say that the subgroup is abelian. Commutativity of $R$ is not used anywhere, as it must not be: it is the conclusion that the whole exercise is working towards.
+source:
+  path: library/sources/A.xIV.2.17.json
+  part: sylow-solution
+solves: x.ring.witt.sixty-four.sylow
+references:
+- arche.witt.sixty-four-sylow
+- ring.witt.units
+- grp.sylow.existence
+- grp.pgroups.order-p-squared
+requires:
+- atom: ring.witt.division-literal
+  capability: apply
+  reason: Every nonzero element of R is a unit by the division condition.
+- atom: ring.witt.units
+  capability: apply
+  reason: Step 2 identifies the units with the nonzero elements, once 0 ≠ 1 is known.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Step 3 takes a subgroup of order 3² in a group of order 3² · 7.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Step 4 uses that a group of order 3² is abelian.
+steps:
+- id: distinct
+  output: The elements 0 and 1 of R are different.
+- id: count
+  output: The units are the nonzero elements, so the unit group has order 63.
+  after:
+  - distinct
+  inputs:
+  - ring.witt.division-literal
+  - ring.witt.units
+- id: subgroup
+  output: Since 63 = 3² · 7 and 3 does not divide 7, the unit group has a subgroup G of order 9.
+  after:
+  - count
+  inputs:
+  - grp.sylow.existence
+- id: abelian
+  output: The order of G is the square of the prime 3, so G is abelian.
+  after:
+  - subgroup
+  inputs:
+  - grp.pgroups.order-p-squared

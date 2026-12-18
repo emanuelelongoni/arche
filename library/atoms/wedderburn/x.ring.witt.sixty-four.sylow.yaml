@@ -12,11 +12,8 @@ references:
 - A.xIV.2.17
 - x.ring.witt.sixty-four
 requires:
-- atom: grp.sylow.existence
-  capability: apply
-  reason: Obtain a Sylow 3-subgroup among the units.
-- atom: grp.pgroups.order-p-squared
-  capability: apply
-  reason: Establish commutativity of the order-nine subgroup.
+- atom: ring.witt.division-literal
+  capability: read
+  reason: Read the inverse condition that makes R a division ring.
 task:
   context: x.ring.witt.sixty-four

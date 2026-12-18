@@ -1,0 +1,39 @@
+id: x.ring.witt.centre-facts.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  Let $C$ be the set of elements of $R$ that commute with every element of $R$. The two parts concern the same set $C$ under different hypotheses on $R$.
+
+  1. *For every ring $R$ with identity, $C$ is a subring.* It contains $0$ and $1$, and an arbitrary $r$ can be moved past a difference or a product of elements of $C$. This is [[x.ring.witt.centre-facts.subring.solution]].
+
+  2. *If $R$ is a division ring with $0 \ne 1$, then $C$ is a field.* By part 1 it is a ring. It is commutative by its definition and contains the distinct elements $0$ and $1$. The inverse in $R$ of a nonzero element of $C$ is again in $C$. This is [[x.ring.witt.centre-facts.field.solution]].
+
+  *The restriction in part 2.* The condition $0 \ne 1$ is an addition to the printed exercise. The definition of a division ring used there admits the one-element ring, whose centre is not a field, as [[ring.witt.literal-centre.witness]] shows. Part 1 needs no such condition.
+source:
+  path: library/sources/A.xIII.2.9.json
+  part: solution
+solves: x.ring.witt.centre-facts
+references:
+- arche.witt.centre-solution
+- x.ring.witt.centre-facts.subring.solution
+- x.ring.witt.centre-facts.field.solution
+- ring.witt.literal-centre.witness
+requires:
+- atom: ring.witt.centre-subring.proof
+  capability: apply
+  reason: Part 1 is this argument for an arbitrary ring.
+- atom: ring.witt.centre-field.proof
+  capability: apply
+  reason: Part 2 is this argument, applied to the subring found in part 1.
+steps:
+- id: subring
+  output: C is a subring of R, with no hypothesis beyond the ring axioms.
+  inputs:
+  - ring.witt.centre-subring.proof
+- id: field
+  output: If R is a division ring with 0 ≠ 1, the same C is a field.
+  after:
+  - subring
+  inputs:
+  - ring.witt.centre-field.proof

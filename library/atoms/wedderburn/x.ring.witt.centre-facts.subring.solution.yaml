@@ -1,0 +1,17 @@
+id: x.ring.witt.centre-facts.subring.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  Take $c, d$ in the centre $C$ and any $r \in R$. First, $0$ and $1$ commute with $r$. Next, $(c-d)r = cr - dr = rc - rd = r(c-d)$, so $C$ is closed under differences and is a subgroup of $(R,+)$. Last, $(cd)r = c(rd) = (rc)d = r(cd)$, so $C$ is closed under products. Therefore $C$ is a subring, and $R$ may be any ring with identity. The three steps are explained in [[ring.witt.centre-subring.proof]].
+source:
+  path: library/sources/A.xIII.2.9.json
+  part: subring-solution
+solves: x.ring.witt.centre-facts.subring
+references:
+- arche.witt.centre-solution
+- ring.witt.centre-subring.proof
+requires:
+- atom: ring.witt.centre-subring.proof
+  capability: apply
+  reason: Follow its three steps in order for the ring of the exercise.

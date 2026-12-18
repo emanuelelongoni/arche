@@ -1,0 +1,43 @@
+id: ring.witt.centre-subring.proof
+kind: proof
+cluster: wedderburn
+status: draft
+body: |-
+  *Idea.* To test whether an element is central, put an arbitrary $r \in R$ on its right and try to move $r$ to the left. The distributive laws move $r$ past a difference, and associativity moves it past a product one factor at a time.
+
+  Throughout, $c$ and $d$ are elements of $C$ and $r$ is an arbitrary element of $R$.
+
+  *Step 1: $0$ and $1$ are central.* We have $0r = 0 = r0$ and $1r = r = r1$.
+
+  *Step 2: differences stay in $C$.* The two distributive laws, with $cr = rc$ and $dr = rd$ used between them, give
+  $$(c-d)r = cr - dr = rc - rd = r(c-d).$$
+  So $c - d \in C$. A subset of $(R,+)$ that contains $0$ and is closed under differences is a subgroup, since $-d = 0 - d$ and $c + d = c - (0 - d)$.
+
+  *Step 3: products stay in $C$.* Move $r$ first past $d$, then past $c$:
+  $$(cd)r = c(dr) = c(rd) = (cr)d = (rc)d = r(cd).$$
+  So $cd \in C$.
+
+  Steps 1 to 3 say that $C$ contains $1_R$, is a subgroup of $(R,+)$ and is closed under multiplication. Hence $C$ is a subring of $R$. $\blacksquare$
+
+  *Where the hypotheses enter.* Step 2 needs both distributive laws, because $r$ stands on the right at the start and on the left at the end. Step 3 needs associativity each time the brackets move. Commutativity of $R$ is never assumed: the only elements moved past $r$ are $c$ and $d$, which are central.
+source:
+  path: library/sources/A.xIII.2.9.json
+  part: subring-proof
+proves: ring.witt.centre-subring
+references:
+- arche.witt.centre-solution
+requires:
+- atom: grp.foundations.one-step-subgroup-test
+  capability: apply
+  reason: Step 2 obtains a subgroup of (R,+) from the presence of 0 and closure under differences.
+steps:
+- id: constants
+  output: The elements 0 and 1 commute with every r.
+- id: differences
+  output: If c and d are central then (c − d)r = r(c − d), so C is a subgroup of (R,+).
+  after:
+  - constants
+  inputs:
+  - grp.foundations.one-step-subgroup-test
+- id: products
+  output: If c and d are central then (cd)r = r(cd), by moving r past d and then past c.

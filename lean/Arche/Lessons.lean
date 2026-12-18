@@ -132,6 +132,7 @@ import Arche.Lessons.Rings.ForcedMaps
 import Arche.Lessons.Rings.Content
 import Arche.Lessons.Rings.IdealChains
 import Arche.Lessons.Topology.KernelPair
+import Arche.Lessons.Topology.KernelPairUnderlying
 import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
 import Arche.Lessons.Loops
@@ -153,6 +154,7 @@ import Arche.Lessons.TwoMaps
 import Arche.Lessons.FunctionSpace
 import Arche.Lessons.Rings.Witt
 import Arche.Lessons.Rings.WittConventions
+import Arche.Lessons.Rings.WittSixtyFour
 import Arche.Lessons.Rings.Residues
 import Arche.Lessons.Sections
 import Arche.Lessons.Carry

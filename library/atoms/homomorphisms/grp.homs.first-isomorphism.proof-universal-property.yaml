@@ -46,6 +46,13 @@ requires:
   capability: apply
   reason: Conclude that the induced map, once shown to be a bijective homomorphism onto the image, is an
     isomorphism.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Compose the isomorphism onto the image with the inclusion into H, in consequence 2, to obtain an
+    injective homomorphism.
+- atom: grp.homs.isomorphism-equivalence
+  capability: apply
+  reason: Pass from Q ≅ im f to Q ≅ G/ker f, and back from a quotient to an image, in consequence 3.
 steps:
 - id: induced
   output: K is normal and K ⊆ ker f, so part 1 of the universal property gives a map g on G/K with g(aK) = f(a).
@@ -61,3 +68,10 @@ steps:
   output: The three consequences, from this isomorphism, as at the end of Proof A.
   after:
   - isomorphism
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/FirstIsomorphismRoutes.lean
+  declaration: Arche.Lessons.Homomorphisms.FirstIsomorphismRoutes.by_universal_property
+  scope: The whole theorem for any homomorphism of groups, with the formula on cosets and the three consequences.
+    Step induced is induced with value, the universal property for N = ker f. Step properties is properties,
+    the equality of images and injectivity from N = ker f. Step isomorphism is isomorphism, with codomain
+    the image. The last step is the lemma consequences in the same file.

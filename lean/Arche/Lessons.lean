@@ -68,6 +68,7 @@ import Arche.Lessons.Homomorphisms.Butterfly
 import Arche.Lessons.Homomorphisms.CharacteristicSubgroups
 import Arche.Lessons.Homomorphisms.Correspondence
 import Arche.Lessons.Homomorphisms.FirstIsomorphism
+import Arche.Lessons.Homomorphisms.FirstIsomorphismRoutes
 import Arche.Lessons.Homomorphisms.Homomorphisms
 import Arche.Lessons.Homomorphisms.Isomorphisms
 import Arche.Lessons.Homomorphisms.KernelsAndProjections

@@ -87,6 +87,13 @@ requires:
   capability: apply
   reason: Conclude that the induced map, once shown to be a bijective homomorphism onto the image, is an
     isomorphism.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Compose the isomorphism onto the image with the inclusion into H, in consequence 2, to obtain an
+    injective homomorphism.
+- atom: grp.homs.isomorphism-equivalence
+  capability: apply
+  reason: Pass from Q ≅ im f to Q ≅ G/ker f, and back from a quotient to an image, in consequence 3.
 steps:
 - id: equal-values
   output: For a, b in G, f(a) = f(b) holds exactly when aK = bK.
@@ -113,3 +120,10 @@ steps:
     of the images of G as its quotients.
   after:
   - onto
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/FirstIsomorphismRoutes.lean
+  declaration: Arche.Lessons.Homomorphisms.FirstIsomorphismRoutes.by_checking
+  scope: The whole theorem for any homomorphism of groups, with the formula on cosets and the three consequences.
+    The steps equal-values, well-defined, homomorphism, injective and onto are equal_values, well_defined
+    with the map down, homomorphism, injective and onto. The last step is the lemma consequences in the same
+    file. Consequence 3 is stated as two implications, for an image of f and for any quotient of G.

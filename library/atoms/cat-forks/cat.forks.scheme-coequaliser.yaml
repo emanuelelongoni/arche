@@ -1,0 +1,34 @@
+id: cat.forks.scheme-coequaliser
+kind: statement
+cluster: cat-forks
+status: draft
+body: |-
+  Let $f, g : X \to Y$ be maps of sets, let $E$ be their equivalence projection on $Y$, and let $q : Y \to Q$ be a map.
+
+  1. $(Q, q)$ is a coequaliser of $f$ and $g$ in Set if and only if it is a scheme for quotienting $Y$ by $E$.
+  2. In that case $E$ is the relation of having equal $q$-values: $y \mathrel{E} y'$ if and only if $q(y) = q(y')$.
+  3. Let $\sim$ be an equivalence relation on $Y$, with the projections $p_1, p_2 : R \to Y$ from its set $R$ of related pairs. Then $(Q, q)$ is a coequaliser of $p_1$ and $p_2$ if and only if it is a scheme for quotienting $Y$ by $\sim$.
+source:
+  path: library/sources/S.p149-152.schemes.json
+  part: coequaliser
+references:
+- S.p149-152.scheme-fork
+- S.p161-163.scheme
+requires:
+- atom: cat.forks.generated
+  capability: read
+  reason: E is the closure of the raw relation of f and g.
+- atom: cat.forks.cofork
+  capability: read
+  reason: One side of the equivalence is the universal property among coforks.
+- atom: cat.forks.scheme
+  capability: read
+  reason: The other side is the three clauses on q.
+- atom: cat.forks.kernel-pair
+  capability: read
+  reason: Part 3 uses the two projections attached to an equivalence relation.
+relations:
+- relation: generalises
+  target: cat.forks.coequaliser
+  reason: The projection onto classes is one scheme. Here every coequaliser of f and g is identified, not
+    only that one.

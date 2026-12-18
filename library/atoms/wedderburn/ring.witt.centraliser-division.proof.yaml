@@ -24,6 +24,14 @@ source:
   path: library/sources/A.xIII.2.10.json
   part: division-proof
 proves: ring.witt.centraliser-division
+lean:
+  path: lean/Arche/Lessons/Rings/Centralisers.lean
+  declaration: Arche.Witt.centraliserDivision
+  scope: For a ring in which every nonzero element is a two-sided unit, and for any subring Z whose
+    members are exactly the r with xr = rx, every nonzero element of Z is a unit of Z, and 0 ≠ 1 passes
+    from the ring to Z. That such a Z exists is step 1 and is centraliserSubring. The have
+    inverse_commutes is step 2 and takes its two-sided multiplication from
+    Arche.Witt.centraliserInverse. The haves inverse_inside and distinct are steps 3 and 4.
 references:
 - arche.witt.centraliser-solution
 requires:

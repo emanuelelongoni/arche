@@ -8,6 +8,12 @@ source:
   path: library/sources/A.xIII.2.10.json
   part: division-solution
 solves: x.ring.witt.centraliser-facts.division
+lean:
+  path: lean/Arche/Lessons/Rings/Centralisers.lean
+  declaration: Arche.Witt.centraliserDivision
+  scope: Starts from the centraliser as a subring, which is the first part. The have inverse_commutes is
+    the multiplication on both sides, through Arche.Witt.centraliserInverse. The have inverse_inside
+    gives the two-sided inverse inside the centraliser and distinct is the last remark, on 0 ≠ 1.
 references:
 - arche.witt.centraliser-solution
 - ring.witt.centraliser-division.proof

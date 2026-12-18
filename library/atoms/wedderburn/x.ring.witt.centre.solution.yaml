@@ -1,0 +1,69 @@
+id: x.ring.witt.centre.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  *Idea.* A vector space with a finite basis over a finite field is counted by its lists of coordinates. Use this twice. The centre is a vector space over a field $\mathbb{F}_p$, and $R$ is a vector space over the centre.
+
+  Let $R$ be a finite division ring with $0 \ne 1$ and let $C$ be its centre.
+
+  *Step 1: $C$ is a finite field.* It is a field by [[ring.witt.centre-field]], which is the corrected form of III.2.9. It is finite because $R$ is.
+
+  *Step 2: $\lvert C \rvert$ is a prime power.* The map $\mathbb{Z} \to C$ that sends $m$ to $m \cdot 1$ is a ring homomorphism into a finite field. It is not injective, and its image has no zero divisors and is not zero. So its kernel is $p\mathbb{Z}$ for a prime $p$, and its image is a copy of $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ inside $C$. Hence $C$ is a vector space over $\mathbb{F}_p$. Let $u_1, \dots, u_k$ be a basis, which is finite because $C$ is. Each element of $C$ is $a_1u_1 + \cdots + a_ku_k$ for exactly one list of coordinates $a_j \in \mathbb{F}_p$. There are $p^k$ lists, so $\lvert C \rvert = p^k$. Here $k \ge 1$, since $C$ has more than one element. Put $q = p^k$.
+
+  *Step 3: $C \cong \mathbb{F}_q$.* The field $\mathbb{F}_q$ is the splitting field of $X^q - X$ over $\mathbb{F}_p$. The nonzero elements of $C$ form a group of order $q - 1$, so $c^{q-1} = 1$ for each nonzero $c \in C$ by [[grp.cosets.order-of-element-divides]]. Therefore $c^q = c$ for every $c \in C$, including $c = 0$. So all $q$ elements of $C$ are roots of $X^q - X$, whose degree is $q$, and
+  $$X^q - X = \prod_{c \in C} (X - c).$$
+  This polynomial splits over $C$, and its roots generate $C$ because they are all of $C$. So $C$ is a splitting field of $X^q - X$ over $\mathbb{F}_p$. Splitting fields of one polynomial over one field are isomorphic, and $C \cong \mathbb{F}_q$.
+
+  *Step 4: $\lvert R \rvert = q^n$.* Let $c \in C$ act on $r \in R$ by the product $cr$ in $R$. The distributive laws, associativity and $1r = r$ are the vector space laws, so $R$ is a vector space over the field $C$. This is the step in which $R$, which is not known to be commutative, is measured by a field. Let $e_1, \dots, e_n$ be a basis, finite because $R$ is. Each $r \in R$ is $c_1e_1 + \cdots + c_ne_n$ for exactly one list of coordinates $c_j \in C$. There are $q^n$ lists, so $\lvert R \rvert = q^n$. Again $n \ge 1$, since $R \ne 0$. $\blacksquare$
+
+  *Where the hypotheses enter.* The division condition is used only in step 1. It makes the centre a field, so that bases exist. The condition $0 \ne 1$ is used there too, and it gives $k \ge 1$ and $n \ge 1$. Finiteness gives the finite bases and the prime $p$.
+
+  *The number $n$.* Since $q > 1$, the equation $\lvert R \rvert = q^n$ determines $n$. If $R$ is commutative then $C = R$ and $n = 1$. This part does not exclude $n > 1$.
+source:
+  path: library/sources/A.xVII.5.14.json
+  part: centre-solution
+solves: x.ring.witt.centre
+references:
+- arche.witt.unit-classes
+- ring.witt.centre-field
+requires:
+- atom: ring.witt.centre-field
+  capability: apply
+  reason: Step 1 needs the centre to be a field, so that it can serve as a field of scalars.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Steps 2 and 4 choose a basis and use that each vector has exactly one list of coordinates.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Step 3 uses that c to the power q − 1 is 1 in the group of nonzero elements of C.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Step 3 checks that the polynomial factors into linear factors over C.
+annotations:
+  quoted:
+  - Uniqueness of splitting fields up to isomorphism, Aluffi Lemma VII.4.2, is assumed in step 3.
+steps:
+- id: field
+  output: The centre C is a finite field.
+  inputs:
+  - ring.witt.centre-field
+- id: prime-power
+  output: Coordinates over the copy of 𝔽ₚ in C give |C| = pᵏ = q with k ≥ 1.
+  after:
+  - field
+  inputs:
+  - grp.order.basis-exists
+- id: identify
+  output: Every element of C is a root of X^q − X, so C is a splitting field of it over 𝔽ₚ and C ≅ 𝔽q.
+  after:
+  - prime-power
+  inputs:
+  - grp.cosets.order-of-element-divides
+  - fld.choices.splitting
+- id: dimension
+  output: Coordinates over C give |R| = qⁿ with n ≥ 1.
+  after:
+  - field
+  inputs:
+  - grp.order.basis-exists

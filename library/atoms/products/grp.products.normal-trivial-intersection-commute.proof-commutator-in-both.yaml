@@ -37,3 +37,17 @@ requires:
 - atom: grp.foundations.generalised-associativity
   capability: apply
   reason: Rebracket the commutator to show that it belongs to each of the two subgroups.
+steps:
+- id: in-h
+  output: The commutator c = h (k h⁻¹ k⁻¹) lies in H, because H is normal.
+- id: in-k
+  output: The same element c = (h k h⁻¹) k⁻¹ lies in K, because K is normal.
+- id: trivial
+  output: So c lies in H ∩ K, and c = e.
+  after:
+  - in-h
+  - in-k
+- id: commute
+  output: Multiplying c = e on the right by k h gives h k = k h.
+  after:
+  - trivial

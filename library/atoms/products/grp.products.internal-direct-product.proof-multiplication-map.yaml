@@ -57,3 +57,35 @@ requires:
   capability: apply
   reason: Transport the normal coordinate factors with product the whole group and trivial intersection
     through the given isomorphism.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Multiply pairs coordinate by coordinate when checking that the multiplication map is a homomorphism.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Check that the image of a normal subgroup under the isomorphism is normal.
+steps:
+- id: commute
+  output: Every element of H commutes with every element of K.
+  inputs:
+  - grp.products.normal-trivial-intersection-commute
+- id: homomorphism
+  output: The multiplication map is a homomorphism, because k h' = h' k.
+  after:
+  - commute
+- id: kernel
+  output: Its kernel is the set of pairs (x, x⁻¹) with x in H ∩ K, which is trivial here.
+  after:
+  - homomorphism
+- id: image
+  output: Its image is HK = G, so it is an isomorphism.
+  after:
+  - kernel
+- id: coordinate-factors
+  output: The two coordinate subgroups of A × B are normal, have product A × B and meet only in (e, e).
+  inputs:
+  - grp.products.factors-in-product
+- id: transport
+  output: The isomorphism θ carries these three properties to H and K, and restricts to isomorphisms A → H
+    and B → K.
+  after:
+  - coordinate-factors

@@ -13,13 +13,16 @@ body: |-
 
   *Step 3: it is not continuous.* The set $\lbrace 0 \rbrace$ is open in $Z$. Its inverse image under $h$ is $\lbrace 0 \rbrace$, which is neither empty nor all of $S$, so it is not open in $S$. Thus $h$ is not continuous and the assertion fails. $\blacksquare$
 
-  *What went missing.* The inverse image of $\lbrace 0 \rbrace$ under $f$ is open in $X$, although $\lbrace 0 \rbrace$ is not open in $S$. In the quotient topology of $f$ this cannot happen.
+  *What went missing.* The inverse image of $\lbrace 0 \rbrace$ under $f$ is open in $X$, although $\lbrace 0 \rbrace$ is not open in $S$. In the quotient topology of $f$ this cannot happen, because there a set is open as soon as its inverse image under $f$ is.
 source:
   path: library/sources/B.x1.12.json
   part: any-topology.witness
 references:
 - arche.kernel-pair.comparison
 requires:
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Evaluate the equations for k and h in steps 1 and 2.
 - atom: top.limits.continuity
   capability: apply
   reason: Compare the discrete and the indiscrete topology on two points by inverse images.

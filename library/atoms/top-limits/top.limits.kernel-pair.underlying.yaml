@@ -3,7 +3,7 @@ kind: statement
 cluster: top-limits
 status: draft
 body: |-
-  Let $X$ be a topological space, $S$ a set and $f : X \to S$ a surjective function, and give $S$ the quotient topology of $f$. Write $x \sim x'$ when $f(x) = f(x')$, let $R$ be the set of pairs with $x \sim x'$ and let $r_1, r_2 : R \to X$ be its two projections. Let $\pi : X \to X/{\sim}$ be the projection onto classes.
+  Let $X$ be a topological space, $S$ a set and $f : X \to S$ a surjective function, and give $S$ the *quotient topology* of $f$: a subset $U \subseteq S$ is open exactly when $f^{-1}(U)$ is open in $X$. Write $x \sim x'$ when $f(x) = f(x')$, let $R$ be the set of pairs with $x \sim x'$ and let $r_1, r_2 : R \to X$ be its two projections. Let $\pi : X \to X/{\sim}$ be the projection onto classes.
 
   1. As functions between sets, $(X/{\sim}, \pi)$ and $(S, f)$ are both coequalisers of $r_1$ and $r_2$ in Set. There is exactly one function $\beta : X/{\sim} \to S$ with $\beta \circ \pi = f$ and exactly one function $\gamma : S \to X/{\sim}$ with $\gamma \circ f = \pi$. They are inverse to each other: $\gamma \circ \beta$ is the identity of $X/{\sim}$ and $\beta \circ \gamma$ is the identity of $S$.
 
@@ -24,10 +24,13 @@ references:
 - arche.kernel-pair.comparison
 - x.top.limits.kernel-pair
 requires:
+- atom: cat.quotients.triangle
+  capability: read
+  reason: The four parts are equations between composites of functions.
 - atom: top.limits.continuity
   capability: read
-  reason: Part 3 compares the continuity of two functions, and the quotient topology is a family of open
-    sets.
+  reason: Part 3 compares the continuity of two functions, and the quotient topology fixes which
+    subsets of S are open.
 - atom: cat.quotients.bijection
   capability: read
   reason: The function f is surjective.

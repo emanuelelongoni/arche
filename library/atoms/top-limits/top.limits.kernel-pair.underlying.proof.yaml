@@ -15,7 +15,7 @@ body: |-
 
   *Step 4: continuity passes through $f$ in both directions.* This is the decisive step. For every subset $W \subseteq Z$,
   $$f^{-1}(h^{-1}(W)) = (h \circ f)^{-1}(W) = k^{-1}(W).$$
-  By the definition of the quotient topology, $h^{-1}(W)$ is open in $S$ exactly when $f^{-1}(h^{-1}(W))$ is open in $X$, that is, exactly when $k^{-1}(W)$ is open in $X$. Let $W$ run over the open subsets of $Z$. On the left we read that $h$ is continuous, and on the right that $k$ is. This is part 3.
+  By the definition of the quotient topology, recalled in the statement, $h^{-1}(W)$ is open in $S$ exactly when $f^{-1}(h^{-1}(W))$ is open in $X$, that is, exactly when $k^{-1}(W)$ is open in $X$. Let $W$ run over the open subsets of $Z$. On the left we read that $h$ is continuous, and on the right that $k$ is. This is part 3.
 
   *Step 5: the map found in Top.* Let $k$ be continuous. By [[x.top.limits.kernel-pair]] there is exactly one continuous $t : S \to Z$ with $t \circ f = k$. Forget that $t$ is continuous. It is still a function with $t \circ f = k$, so $t = h$ by the uniqueness in step 3. This is part 4. $\blacksquare$
 
@@ -29,6 +29,12 @@ references:
 - cat.forks.scheme-coequaliser
 - x.top.limits.kernel-pair
 requires:
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: Equality of values of f satisfies the three laws in step 1.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Regroup the composites in steps 2 to 4 and compare them point by point.
 - atom: cat.forks.kernel-pair
   capability: apply
   reason: In step 1 the class projection is a coequaliser of the two projections from the related pairs.
@@ -46,7 +52,8 @@ requires:
   reason: Surjectivity of f is the third clause of the scheme in step 1.
 - atom: top.limits.continuity
   capability: apply
-  reason: Test both functions by inverse images of open sets in step 4.
+  reason: Test both functions by inverse images of open sets in step 4. Which subsets of S are open is fixed
+    by the definition in the statement.
 - atom: x.top.limits.kernel-pair.solution
   capability: apply
   reason: It proves that the continuous map compared with h in step 5 exists and is unique.

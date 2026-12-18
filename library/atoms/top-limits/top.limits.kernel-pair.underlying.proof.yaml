@@ -7,11 +7,11 @@ body: |-
 
   *Step 1: two coequalisers in Set.* The relation $\sim$ is an equivalence relation, because it is equality of values of $f$. Its set of related pairs is $R$, and the projections of that set are $r_1$ and $r_2$. By [[cat.forks.kernel-pair]] the class projection $\pi$ is a coequaliser of $r_1$ and $r_2$. The function $f$ is a scheme for quotienting $X$ by $\sim$: it takes equal values on related points, it takes different values on unrelated points, and it is surjective. By part 3 of [[cat.forks.scheme-coequaliser]] it is a coequaliser of $r_1$ and $r_2$ too.
 
-  *Step 2: the comparison $\beta$.* Test $\pi$ against $f$. This gives exactly one $\beta : X/{\sim} \to S$ with $\beta \circ \pi = f$. Test $f$ against $\pi$. This gives $\gamma : S \to X/{\sim}$ with $\gamma \circ f = \pi$. Then $\gamma \circ \beta \circ \pi = \gamma \circ f = \pi$. The identity of $X/{\sim}$ satisfies the same equation, so $\gamma \circ \beta$ is the identity by the uniqueness in the test of $\pi$ against itself. In the same way $\beta \circ \gamma \circ f = \beta \circ \pi = f$, and $\beta \circ \gamma$ is the identity of $S$. Hence $\beta$ is a bijection, and part 1 is proved.
+  *Step 2: the comparison $\beta$ and its inverse.* Test $\pi$ against $f$. This gives exactly one $\beta : X/{\sim} \to S$ with $\beta \circ \pi = f$. Test $f$ against $\pi$. This gives exactly one $\gamma : S \to X/{\sim}$ with $\gamma \circ f = \pi$. Then $\gamma \circ \beta \circ \pi = \gamma \circ f = \pi$. The identity of $X/{\sim}$ satisfies the same equation, so $\gamma \circ \beta$ is the identity by the uniqueness in the test of $\pi$ against itself. In the same way $\beta \circ \gamma \circ f = \beta \circ \pi = f$, and $\beta \circ \gamma$ is the identity of $S$. So $\beta$ and $\gamma$ are inverse to each other, and part 1 is proved.
 
   *Step 3: one function in two forms.* Let $k \circ r_1 = k \circ r_2$. Testing the two coequalisers against the set $Z$ gives exactly one $u$ with $u \circ \pi = k$ and exactly one $h$ with $h \circ f = k$. Now
   $$(h \circ \beta) \circ \pi = h \circ f = k,$$
-  so $h \circ \beta$ has the property that singles out $u$. Hence $h \circ \beta = u$, which is part 2. No topology has been used.
+  so $h \circ \beta$ has the property that singles out $u$. Hence $h \circ \beta = u$. Composing with $\gamma$ gives $u \circ \gamma = h \circ \beta \circ \gamma = h$. This is part 2. No topology has been used.
 
   *Step 4: continuity passes through $f$ in both directions.* This is the decisive step. For every subset $W \subseteq Z$,
   $$f^{-1}(h^{-1}(W)) = (h \circ f)^{-1}(W) = k^{-1}(W).$$
@@ -43,7 +43,7 @@ requires:
   reason: Use existence and uniqueness of the factor in steps 2 and 3.
 - atom: cat.quotients.bijection
   capability: apply
-  reason: A function with a two-sided inverse is a bijection in step 2.
+  reason: Surjectivity of f is the third clause of the scheme in step 1.
 - atom: top.limits.continuity
   capability: apply
   reason: Test both functions by inverse images of open sets in step 4.
@@ -55,11 +55,11 @@ steps:
 - id: coequalisers
   output: Both π and f are coequalisers of r₁ and r₂ in Set.
 - id: compare
-  output: Exactly one β satisfies β ∘ π = f, and it is a bijection.
+  output: Exactly one β satisfies β ∘ π = f, exactly one γ satisfies γ ∘ f = π, and γ ∘ β and β ∘ γ are identities.
   after:
   - coequalisers
 - id: descend
-  output: There is exactly one u with u ∘ π = k and exactly one h with h ∘ f = k, and h ∘ β = u.
+  output: There is exactly one u with u ∘ π = k and exactly one h with h ∘ f = k. They satisfy h ∘ β = u and u ∘ γ = h.
   after:
   - coequalisers
   - compare

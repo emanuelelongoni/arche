@@ -5,19 +5,22 @@ status: draft
 body: |-
   Let $X$ be a topological space, $S$ a set and $f : X \to S$ a surjective function, and give $S$ the quotient topology of $f$. Write $x \sim x'$ when $f(x) = f(x')$, let $R$ be the set of pairs with $x \sim x'$ and let $r_1, r_2 : R \to X$ be its two projections. Let $\pi : X \to X/{\sim}$ be the projection onto classes.
 
-  1. As functions between sets, $(X/{\sim}, \pi)$ and $(S, f)$ are both coequalisers of $r_1$ and $r_2$ in Set. There is exactly one function $\beta : X/{\sim} \to S$ with $\beta \circ \pi = f$, and it is a bijection.
+  1. As functions between sets, $(X/{\sim}, \pi)$ and $(S, f)$ are both coequalisers of $r_1$ and $r_2$ in Set. There is exactly one function $\beta : X/{\sim} \to S$ with $\beta \circ \pi = f$ and exactly one function $\gamma : S \to X/{\sim}$ with $\gamma \circ f = \pi$. They are inverse to each other: $\gamma \circ \beta$ is the identity of $X/{\sim}$ and $\beta \circ \gamma$ is the identity of $S$.
 
   Now let $Z$ be a topological space and let $k : X \to Z$ be any function, continuous or not, with $k \circ r_1 = k \circ r_2$.
 
-  2. There is exactly one function $u : X/{\sim} \to Z$ with $u \circ \pi = k$, and exactly one function $h : S \to Z$ with $h \circ f = k$. They are related by $h \circ \beta = u$.
+  2. There is exactly one function $u : X/{\sim} \to Z$ with $u \circ \pi = k$, and exactly one function $h : S \to Z$ with $h \circ f = k$. They are the same function up to the renaming in part 1: $h \circ \beta = u$ and $u \circ \gamma = h$.
   3. The function $h$ is continuous if and only if $k$ is continuous.
   4. If $k$ is continuous, then the map $S \to Z$ that the universal property of $f$ in Top assigns to $k$ is $h$.
 
-  So $k$ always descends to one function, and it descends to a map of Top exactly when it was a map of Top already.
+  So $k$ always descends to one function, and it descends to a map of Top exactly when it was a map of Top already. The space $X$ may be empty. Then $S$ and $X/{\sim}$ are empty too, and $k$, $u$ and $h$ are the empty function.
 source:
   path: library/sources/B.x1.12.json
   part: underlying
 references:
+- B.x1.12.fibres
+- B.x1.12.test
+- B.x1.12.realised
 - arche.kernel-pair.comparison
 - x.top.limits.kernel-pair
 requires:
@@ -27,7 +30,7 @@ requires:
     sets.
 - atom: cat.quotients.bijection
   capability: read
-  reason: The function f is surjective and β is a bijection.
+  reason: The function f is surjective.
 - atom: cat.quotients.classes
   capability: read
   reason: The function π sends a point to its class.

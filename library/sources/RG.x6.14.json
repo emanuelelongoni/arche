@@ -1,0 +1,41 @@
+{
+  "edition": {
+    "code": "RG",
+    "name": "Steven Roman, Abstract Algebra, A Comprehensive Introduction, Volume 2, Group Theory",
+    "version": "2.1.0",
+    "pages": 305,
+    "sha256": "3ecc51af94b1d56b515c17b77b1ee769b10b49070f5b8891061595d00c64203a"
+  },
+  "assignment": "MA021",
+  "unit": "RG.x6.14",
+  "passage": "RG.p109-129",
+  "conventions": "The rationals form a group under addition. A group is finitely generated when some finite set generates it (printed p. 97). The exercise stands before the range named in the ticket, which holds the section on the additive rationals (printed pp. 135-138).",
+  "occurrences": {
+    "RG.x6.14": {
+      "role": "prompt",
+      "section": "6 Exercises",
+      "label": "14",
+      "pdf": [128, 129],
+      "printed": [116, 117],
+      "y": 627.8,
+      "order": 1,
+      "summary": "Three requests on the additive rationals. Part (a) asks that finitely generated subgroups be cyclic, part (b), at y 651.8, that the whole group not be finitely generated, and part (c) for an increasing union of cyclic subgroups, with a hint on printed 117. Only (b) is taken here. No selected answer is printed. The nearest printed computation is in the proof of Theorem 7.28 (printed p. 138), where a sum is written over the least common multiple of two denominators, so that no prime gains a larger exponent. The solution linked here replaces that prime by prime bound with one common denominator N. The multiples of 1/N are the subgroup of Exercise 5.15(b) (printed p. 94) when the bounds are the exponents of the primes in N.",
+      "parts": ["b"]
+    },
+    "arche.rationals.escaping-denominator": {
+      "role": "independent-solution",
+      "origin": "Archē MA021",
+      "order": 2,
+      "summary": "Solve part (b) directly, without part (a). The product N of the denominators of the list, 1 for the empty list, bounds every element of the generated subgroup, and 1/(2N) escapes. The book prints no argument for this part.",
+      "parts": ["b-solution"]
+    }
+  },
+  "successors": {
+    "b": "x.grp.foundations.rationals-not-finitely-generated",
+    "b-solution": "x.grp.foundations.rationals-not-finitely-generated.solution"
+  },
+  "gaps": {
+    "a": "Not taken here. Its statement is part 1 of grp.foundations.q-not-finitely-generated, whose proof also deduces (b) from it.",
+    "c": "Not taken here. The divisibility in the hint can hold for nonzero integers only, since 0 divides no nonzero term."
+  }
+}

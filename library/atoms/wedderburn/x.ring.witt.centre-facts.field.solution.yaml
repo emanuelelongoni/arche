@@ -12,10 +12,12 @@ source:
 solves: x.ring.witt.centre-facts.field
 lean:
   path: lean/Arche/Lessons/Rings/Centralisers.lean
-  declaration: Arche.Witt.centreField
-  scope: Starts from the centre as a subring, which is the first part. The haves commutative and nonzero
-    are the first paragraph, inverse_central is the multiplication on both sides, and inverse_inside
-    puts the inverse in C.
+  declaration: Arche.Witt.divisionRingCentre
+  scope: >-
+    The exact request, for a ring with 0 ≠ 1 in which every nonzero element is a two-sided unit. The
+    have subring is the first part, which supplies the centre C as a subring. Then
+    Arche.Witt.centreField gives the field. Its haves commutative and nonzero are the first paragraph,
+    inverse_central is the multiplication on both sides, and inverse_inside puts the inverse in C.
 references:
 - arche.witt.centre-solution
 - ring.witt.centre-field.proof

@@ -1,0 +1,55 @@
+id: cat.receipts.meet.proof
+kind: proof
+cluster: cat-receipts
+status: draft
+body: |-
+  *Idea.* To lie below both $r$ and $s$ is to give an arrow into $R$ and an arrow into $S$ with the same composite into $X$. That is exactly a commuting square on the corner $(r, s)$, and the pullback is the universal one. The order statement is the universal property read along the diagonal. What has to be checked separately is that the diagonal is itself monic, so that it belongs to the order at all.
+
+  *Step 1: the legs are monic.* Let $a, b : T \to P$ satisfy $p \circ a = p \circ b$. Then
+  $$s \circ q \circ a = r \circ p \circ a = r \circ p \circ b = s \circ q \circ b,$$
+  and $s$ is monic, so $q \circ a = q \circ b$. Now $a$ and $b$ have the same composites with both legs. The pair $(p \circ a, q \circ a)$ forms a commuting square on the corner, and both $a$ and $b$ mediate it, so $a = b$ by uniqueness. Hence $p$ is monic. A pullback stays a pullback when the two sides of the corner are exchanged, so the same argument, now cancelling $r$, shows that $q$ is monic.
+
+  *Step 2: the diagonal is monic.* Let $m \circ a = m \circ b$, that is, $r \circ (p \circ a) = r \circ (p \circ b)$. Cancel $r$ to get $p \circ a = p \circ b$, then cancel $p$ by step 1 to get $a = b$. This completes part 1.
+
+  *Step 3: the diagonal is a lower bound.* The equation $m = r \circ p$ says $m \le r$, with $p$ as the factor. The equation $m = s \circ q$ says $m \le s$, with $q$ as the factor. This is part 2.
+
+  *Step 4: it is the greatest one.* This is the decisive step. Let $t : T \to X$ satisfy $t \le r$ and $t \le s$, say $t = r \circ i$ and $t = s \circ j$. Then $r \circ i = t = s \circ j$, so $(i, j)$ is a commuting square on the corner. The pullback gives an arrow $u : T \to P$ with $p \circ u = i$ and $q \circ u = j$. Therefore
+  $$m \circ u = r \circ p \circ u = r \circ i = t,$$
+  which says $t \le m$. This is part 3. $\blacksquare$
+
+  *Where the hypotheses enter.* That $s$ is monic makes $p$ monic, and that $r$ is monic makes $q$ monic and lets us cancel $r$ in step 2. Uniqueness of mediating arrows is used in step 1 only, and their existence in step 4 only. Step 3 needs no more than the commuting square. Step 4 never uses that $t$ is monic. That hypothesis is in part 3 because the order compares monics.
+
+  *When the two subobjects coincide, and when they share nothing.* If $r = s$, then $r$ is below both, so $r \le m$ by step 4, and $m \le r$ by step 3. The intersection is equivalent to $r$. No step looks inside $P$, so nothing changes when $P$ is empty, as happens in Set for two injections with disjoint images.
+source:
+  path: library/sources/S.p220-223.meet.json
+  part: meet.proof
+references:
+- S.p220-223.leg
+- S.p220-223.composite
+- S.p220-223.monic
+- S.p220-223.infimum
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Associativity regroups the composites in steps 1, 2 and 4.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Cancel s, then r, and verify the same test for p, q and the diagonal.
+- atom: cat.receipts.sub
+  capability: apply
+  reason: Read each inequality as a factor, and produce a factor for the conclusion.
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Use uniqueness of the mediating arrow in step 1 and its existence in step 4.
+proves: cat.receipts.meet
+steps:
+- id: legs
+  output: The legs p and q are monic, by cancelling s or r and then using uniqueness of mediating arrows.
+- id: diagonal
+  output: The diagonal r ∘ p is monic.
+  after:
+  - legs
+- id: below
+  output: The legs are factors that put the diagonal below r and below s.
+- id: greatest
+  output: Two factors of t form a commuting square, and its mediating arrow puts t below the diagonal.

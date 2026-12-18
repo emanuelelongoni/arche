@@ -42,3 +42,22 @@ requires:
   capability: apply
   reason: Express the factorisation through the surjective projection and realise each quotient as such an
     image.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: Conclude that the induced map, once shown to be a bijective homomorphism onto the image, is an
+    isomorphism.
+steps:
+- id: induced
+  output: K is normal and K ⊆ ker f, so part 1 of the universal property gives a map g on G/K with g(aK) = f(a).
+- id: properties
+  output: By part 2, g is a homomorphism with im g = im f, and g is injective because N = ker f.
+  after:
+  - induced
+- id: isomorphism
+  output: With codomain im f, the map g is a bijective homomorphism, so it is an isomorphism.
+  after:
+  - properties
+- id: consequences
+  output: The three consequences, from this isomorphism, as at the end of Proof A.
+  after:
+  - isomorphism

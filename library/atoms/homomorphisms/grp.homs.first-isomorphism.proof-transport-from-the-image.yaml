@@ -96,3 +96,23 @@ requires:
 - atom: grp.homs.canonical-projection
   capability: apply
   reason: Express the resulting factorisation and realise an arbitrary quotient as a projection image.
+steps:
+- id: fibres
+  output: The map x ↦ F_x from im f to the set of fibres is a bijection, because the fibres are non-empty and
+    fibres over different elements are disjoint.
+- id: product
+  output: F_x F_y = F_{xy} as sets, for all x and y in im f.
+- id: group
+  output: The fibres form a group under the product of sets, and F_x ↦ x is an isomorphism onto im f.
+  after:
+  - fibres
+  - product
+- id: cosets
+  output: The fibre through a is aK, and the product of fibres is the product of G/K, so the isomorphism sends
+    aK to f(a).
+  after:
+  - group
+- id: consequences
+  output: The three consequences, from this isomorphism, as at the end of Proof A.
+  after:
+  - cosets

@@ -83,3 +83,33 @@ requires:
   capability: apply
   reason: Use surjectivity of the quotient projection for the factorisation and for the realisation of any
     quotient as an image.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: Conclude that the induced map, once shown to be a bijective homomorphism onto the image, is an
+    isomorphism.
+steps:
+- id: equal-values
+  output: For a, b in G, f(a) = f(b) holds exactly when aK = bK.
+- id: well-defined
+  output: The value f(a) depends only on the coset aK, so f̄(aK) = f(a) defines a map on G/K.
+  after:
+  - equal-values
+- id: homomorphism
+  output: f̄(aK · bK) = f(ab) = f̄(aK) f̄(bK).
+  after:
+  - well-defined
+- id: injective
+  output: f̄(aK) = f̄(bK) forces aK = bK.
+  after:
+  - equal-values
+  - well-defined
+- id: onto
+  output: Every element f(a) of im f is the value f̄(aK), so f̄ is an isomorphism from G/K to im f.
+  after:
+  - homomorphism
+  - injective
+- id: consequences
+  output: The case of surjective f, the factorisation f = ι ∘ f̄ ∘ π with ι ∘ f̄ injective, and the description
+    of the images of G as its quotients.
+  after:
+  - onto

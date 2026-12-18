@@ -1,0 +1,26 @@
+id: lin.pivot.unit-triangular
+kind: statement
+cluster: pivots
+status: draft
+body: |-
+  Let $K$ be a field and $n \ge 1$. The product of two unit lower triangular $n \times n$ matrices over $K$ is unit lower triangular. Every unit lower triangular matrix is invertible, and its inverse is unit lower triangular. The same holds for unit upper triangular matrices.
+source:
+  path: library/sources/L.p405-408.ldu.json
+  part: unit-triangular
+references:
+- arche.pivot.ldu
+requires:
+- atom: lin.pivot.ldu
+  capability: read
+  reason: Read what unit lower and unit upper triangular mean.
+- atom: lin.pivot.invertible
+  capability: read
+  reason: Read the two-sided inverse.
+- atom: lin.pivot.product
+  capability: read
+  reason: Read the product of square matrices.
+relations:
+- relation: illuminates
+  target: grp.linear.triangular-and-diagonal-subgroups
+  reason: That statement says that the upper unitriangular matrices form a subgroup of the general linear
+    group. This is the same closure property for both triangular shapes, in terms of entries alone.

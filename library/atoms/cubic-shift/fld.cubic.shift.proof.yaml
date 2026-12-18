@@ -1,0 +1,44 @@
+id: fld.cubic.shift.proof
+kind: proof
+cluster: cubic-shift
+status: draft
+body: |-
+  *Idea.* Expand each power of $Y + h$ and sort by powers of $Y$.
+
+  *Step 1: the powers.* In $K[Y]$,
+  $$(Y + h)^2 = Y^2 + 2hY + h^2, \qquad (Y + h)^3 = Y^3 + 3hY^2 + 3h^2Y + h^3.$$
+
+  *Step 2: collect.* Substituting in $F$ and using step 1,
+  $$F(Y + h) = (Y^3 + 3hY^2 + 3h^2Y + h^3) + b\,(Y^2 + 2hY + h^2) + c\,(Y + h) + d.$$
+  The coefficient of $Y^2$ is $3h + b$. The coefficient of $Y$ is $3h^2 + 2bh + c$. The constant term is $h^3 + bh^2 + ch + d$.
+
+  *Step 3: the constant term.* The last expression is $F(h)$. $\blacksquare$
+
+  *Where the hypotheses enter.* The change $3h$ in the quadratic coefficient comes from the leading term alone. No division takes place, so the characteristic of $K$ plays no part here. If $h = 0$, the formula returns $F$.
+source:
+  path: library/sources/F.p189-203.cubic-shift.json
+  part: shift.proof
+proves: fld.cubic.shift
+references:
+- arche.cubic-shift.any-translation
+requires:
+- atom: fld.indets.slots
+  capability: apply
+  reason: Substitute Y + h for X in each term of F separately.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Multiply out in K[Y] and collect the coefficients of each power of Y.
+- atom: ring.reduction.root
+  capability: apply
+  reason: Recognise h³ + bh² + ch + d as the value of F at h.
+steps:
+- id: powers
+  output: The expansions of (Y + h)² and (Y + h)³.
+- id: collect
+  output: F(Y + h) = Y³ + (b + 3h)Y² + (c + 2bh + 3h²)Y + (h³ + bh² + ch + d).
+  after:
+  - powers
+- id: constant
+  output: The constant term is F(h).
+  after:
+  - collect

@@ -1,0 +1,21 @@
+id: fld.cubic.false-depress-always
+kind: refuted-claim
+cluster: cubic-shift
+status: draft
+body: |-
+  For every field $K$ and every monic cubic $F \in K[X]$ there is an element $h \in K$ such that $F(Y + h)$ has no term in $Y^2$.
+
+  The claim holds for fields of characteristic other than $3$, where $h = -b/3$ works by [[fld.cubic.depress]]. It fails in characteristic $3$.
+source:
+  path: library/sources/F.p189-203.cubic-shift.json
+  part: char-three
+references:
+- arche.cubic-shift.characteristic-three
+- fld.cubic.depress
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: The claim ranges over all fields, including those in which 3 = 0.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Having no term in Y² means that this coefficient of the formal polynomial is zero.

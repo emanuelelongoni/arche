@@ -1,0 +1,50 @@
+id: fld.cubic.depress-roots.proof
+kind: proof
+cluster: cubic-shift
+status: draft
+body: |-
+  *Idea.* The depressed cubic is $F$ read in a translated variable, and a translation is undone by the opposite translation. So the equation $F(Y - b/3) = G(Y)$ can be read backwards.
+
+  *Step 1: the maps undo each other.* For $x, y \in K$,
+  $$\sigma(\tau(x)) = \left(x + \tfrac{b}{3}\right) - \tfrac{b}{3} = x, \qquad \tau(\sigma(y)) = \left(y - \tfrac{b}{3}\right) + \tfrac{b}{3} = y.$$
+
+  *Step 2: read the equation backwards.* By [[fld.cubic.depress]], $G(Y) = F(Y - b/3)$ in $K[Y]$. Put $X + b/3$ for $Y$. On the right, $Y - b/3$ becomes $(X + b/3) - b/3 = X$. Hence $G(X + b/3) = F(X)$.
+
+  *Step 3: compare values.* Evaluate $F(Y - b/3) = G(Y)$ at $y \in K$, and the equation of step 2 at $x \in K$. This gives
+  $$F(\sigma(y)) = G(y), \qquad G(\tau(x)) = F(x).$$
+  In each equation one side is zero exactly when the other is. These are the two equivalences in part 3.
+
+  *Step 4: the roots correspond.* By step 3, $\sigma$ takes roots of $G$ to roots of $F$, and $\tau$ takes roots of $F$ to roots of $G$. By step 1 each restricted map undoes the other. $\blacksquare$
+
+  *Where the hypotheses enter.* The condition $3 \ne 0$ is needed for $b/3$ to exist and for the equation from [[fld.cubic.depress]]. The existence of roots is never used. If $F$ has no root in $K$, then step 4 says that $G$ has none either. If $b = 0$, then $\sigma$ and $\tau$ are both the identity and $G = F$, so for such a cubic the substitution changes nothing.
+source:
+  path: library/sources/F.p189-203.cubic-shift.json
+  part: roots.proof
+proves: fld.cubic.depress-roots
+references:
+- arche.cubic-shift.coefficients
+- fld.cubic.depress
+requires:
+- atom: fld.indets.slots
+  capability: apply
+  reason: Substitute X + b/3 for Y on both sides of an equation of polynomials.
+- atom: fld.cubic.depress
+  capability: apply
+  reason: Use F(Y − b/3) = G(Y) as an equation of polynomials, then substitute and evaluate.
+- atom: ring.reduction.root
+  capability: apply
+  reason: Evaluate both sides of an equation of polynomials at an element of K.
+steps:
+- id: inverse
+  output: σ(τ(x)) = x and τ(σ(y)) = y.
+- id: backwards
+  output: G(X + b/3) = F(X) in K[X].
+- id: values
+  output: F(σ(y)) = G(y) and G(τ(x)) = F(x), so either side vanishes exactly when the other does.
+  after:
+  - backwards
+- id: roots
+  output: σ and τ restrict to mutually inverse maps between the roots of G and the roots of F in K.
+  after:
+  - inverse
+  - values

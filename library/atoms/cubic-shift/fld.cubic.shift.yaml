@@ -1,0 +1,25 @@
+id: fld.cubic.shift
+kind: statement
+cluster: cubic-shift
+status: draft
+body: |-
+  Let $K$ be a field, let $F = X^3 + bX^2 + cX + d$ be a monic cubic in $K[X]$, and let $h \in K$. Write $F(Y + h)$ for the polynomial in $K[Y]$ obtained by putting $Y + h$ for $X$. Then
+  $$F(Y + h) = Y^3 + (b + 3h)\,Y^2 + (c + 2bh + 3h^2)\,Y + F(h).$$
+source:
+  path: library/sources/F.p189-203.cubic-shift.json
+  part: shift
+references:
+- arche.cubic-shift.any-translation
+requires:
+- atom: fld.indets.slots
+  capability: read
+  reason: Substituting Y + h for X preserves constants, sums and products.
+- atom: ring.witt.field
+  capability: read
+  reason: The coefficients and the translation h lie in a field K.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read F and F(Y + h) as formal polynomials, so that the equation compares coefficients.
+- atom: ring.reduction.root
+  capability: read
+  reason: The constant term F(h) is the value of F at the element h.

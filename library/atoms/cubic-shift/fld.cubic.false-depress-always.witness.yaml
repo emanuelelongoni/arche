@@ -1,0 +1,38 @@
+id: fld.cubic.false-depress-always.witness
+kind: witness
+cluster: cubic-shift
+status: draft
+body: |-
+  Take $K = \mathbb{F}_3$ and $F = X^3 + X^2$.
+
+  *Step 1: any characteristic $3$ field.* Let $3 = 0$ in $K$ and let $F = X^3 + bX^2 + cX + d$. By [[fld.cubic.shift]] the coefficient of $Y^2$ in $F(Y + h)$ is $b + 3h$. Here $3h = 0$, so this coefficient is $b$ for every $h \in K$. A translation cannot change it.
+
+  *Step 2: the example.* In $\mathbb{F}_3$ we have $3 = 0$, and $b = 1$. So the coefficient of $Y^2$ in $F(Y + h)$ is $1$ for each $h \in \mathbb{F}_3$, and $1 \ne 0$. No $h$ removes the term. $\blacksquare$
+
+  *What fails.* The equation $b + 3h = 0$ has become $b = 0$, which no longer contains $h$. By step 1 the same obstruction occurs in every field of characteristic $3$ whenever $b \ne 0$. If $b = 0$, there is nothing to remove. The witness concerns translations $X = Y + h$ with $h \in K$. It says nothing about other changes of variable, and nothing about whether $F$ has roots. This $F$ has the roots $0$ and $-1$.
+source:
+  path: library/sources/F.p189-203.cubic-shift.json
+  part: char-three.witness
+refutes: fld.cubic.false-depress-always
+references:
+- arche.cubic-shift.characteristic-three
+- fld.cubic.shift
+requires:
+- atom: fld.cubic.shift
+  capability: apply
+  reason: Read off the coefficient b + 3h of Y² after a translation by h.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Take the integers modulo 3 as a field in which 3 = 0.
+steps:
+- id: unchanged
+  output: If 3 = 0 in K, the coefficient of Y² in F(Y + h) is b for every h.
+- id: example
+  output: For X³ + X² over the field of three elements this coefficient is 1, which is not zero.
+  after:
+  - unchanged
+relations:
+- relation: contrasts-with
+  target: fld.cubic.depress
+  reason: The same coefficient b + 3h is made zero there by dividing by 3. Here 3 = 0 and the coefficient does
+    not depend on h.

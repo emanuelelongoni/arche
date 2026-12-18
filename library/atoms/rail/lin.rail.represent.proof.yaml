@@ -1,0 +1,52 @@
+id: lin.rail.represent.proof
+kind: proof
+cluster: rail
+status: draft
+body: |-
+  *Idea.* Two vectors that represent the same functional have the same bracket with every $v$. So their difference has bracket $0$ with every $v$, and one of the vectors we may test is the difference itself.
+
+  *Step 1: the variable belongs in the first slot.* Fix $w$. Since the bracket is linear in its first slot,
+  $$\langle x + y, w \rangle = \langle x, w \rangle + \langle y, w \rangle, \qquad \langle a x, w \rangle = a \langle x, w \rangle.$$
+  So $v \mapsto \langle v, w \rangle$ is a linear functional, which is part 1. With the slots exchanged, $\langle w, a x \rangle = \overline{a} \langle w, x \rangle$. Over $\mathbb{C}$ the scalar comes out conjugated, and this is why a representing vector is put in the second slot.
+
+  *Step 2: subtract in the second slot.* Let $w$ and $w'$ represent $f$, and let $v \in V$. The difference $w - w'$ stands in the slot that is not linear over $\mathbb{C}$. Swap the slots, subtract where the bracket is linear, and swap back:
+  $$\langle v, w - w' \rangle = \overline{\langle w - w', v \rangle} = \overline{\langle w, v \rangle} - \overline{\langle w', v \rangle} = \langle v, w \rangle - \langle v, w' \rangle.$$
+  Conjugation respects differences, so nothing is lost. The right-hand side is $f(v) - f(v) = 0$. Hence $\langle v, w - w' \rangle = 0$ for every $v \in V$.
+
+  *Step 3: test the difference against itself.* This is the decisive step. The vector $v$ in step 2 was arbitrary, so we may take $v = w - w'$. This gives
+  $$\langle w - w', w - w' \rangle = 0.$$
+
+  *Step 4: conclude.* By positive definiteness only the zero vector has bracket $0$ with itself. So $w - w' = 0$, that is, $w = w'$. This proves part 2. $\blacksquare$
+
+  *Where the hypotheses enter.* Step 3 needs the two brackets to agree at the one vector $w - w'$, which is not known beforehand. Agreement for all $v$ provides it. Positive definiteness is used only in step 4. No basis is chosen and no dimension is counted, so $V$ may be infinite-dimensional, and it need not be complete. If $V = \lbrace 0 \rbrace$, its one vector represents its one functional.
+source:
+  path: library/sources/L.p258-261.riesz.json
+  part: represent.proof
+references:
+- L.p258-261.injective
+- L.p210-213.zero-operator
+proves: lin.rail.represent
+requires:
+- atom: lin.rail.inner
+  capability: apply
+  reason: Use linearity in the first slot in steps 1 and 2, conjugate symmetry in step 2 and positive
+    definiteness in step 4.
+- atom: lin.rail.slots
+  capability: apply
+  reason: See in step 1 that a scalar leaves the second slot conjugated.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Recognise the two laws of a linear map in step 1.
+steps:
+- id: slot
+  output: For fixed w the map v ↦ ⟨v, w⟩ is linear, while a scalar in the second slot comes out conjugated.
+- id: subtract
+  output: If w and w′ represent the same functional, then ⟨v, w − w′⟩ = 0 for every v.
+- id: test
+  output: Taking v = w − w′ gives ⟨w − w′, w − w′⟩ = 0.
+  after:
+  - subtract
+- id: conclude
+  output: Positive definiteness gives w − w′ = 0, so w = w′.
+  after:
+  - test

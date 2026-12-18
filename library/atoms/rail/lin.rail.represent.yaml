@@ -1,0 +1,27 @@
+id: lin.rail.represent
+kind: statement
+cluster: rail
+status: draft
+body: |-
+  Let $V$ be an inner product space over $K = \mathbb{R}$ or $\mathbb{C}$, of any dimension, with $\langle x, y \rangle$ linear in $x$. Say that a vector $w \in V$ *represents* a linear functional $f \colon V \to K$ when
+  $$f(v) = \langle v, w \rangle \quad \text{for every } v \in V.$$
+
+  1. For each $w \in V$ the map $v \mapsto \langle v, w \rangle$ is a linear functional on $V$. So the variable $v$ stands in the linear slot and the representing vector in the other one.
+  2. A linear functional has at most one representing vector: if $w$ and $w'$ both represent $f$, then $w = w'$.
+
+  *What is not claimed.* Part 2 is uniqueness alone. It does not say that a given functional has a representing vector.
+source:
+  path: library/sources/L.p258-261.riesz.json
+  part: represent
+references:
+- L.p258-261.injective
+- L.p258-261.unique
+- L.p258-261.theorem
+- L.p210-213.equal
+requires:
+- atom: lin.rail.inner
+  capability: read
+  reason: Read the first-slot convention, which decides where the variable and the representing vector stand.
+- atom: lin.maps.functional
+  capability: read
+  reason: Read a linear functional as a linear map from V to its scalar field.

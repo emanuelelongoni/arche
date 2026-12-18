@@ -1,0 +1,28 @@
+id: lin.pivot.first
+kind: statement
+cluster: pivots
+status: draft
+body: |-
+  Let $R$ be a reduced matrix with $m$ rows and $n$ columns over a field $K$. Its *row space* is the set of all linear combinations $c_1 R_1 + \cdots + c_m R_m$ of its rows. The *first nonzero position* of a nonzero vector $v \in K^n$ is the least $j$ with $v_j \ne 0$.
+
+  1. The first nonzero positions of the nonzero vectors in the row space of $R$ are exactly the pivot columns of $R$.
+  2. This set of positions is empty exactly when every row of $R$ is zero. The row space is then $\lbrace 0 \rbrace$, which has no nonzero vector, and $R$ has no pivot.
+  3. If $S$ is a reduced matrix with $n$ columns and any finite number of rows, and $S$ has the same row space as $R$, then $S$ has the same pivot columns as $R$.
+source:
+  path: library/sources/L.p377-380.unique.json
+  part: first
+references:
+- arche.pivot.first
+requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: Read the rows, their entries and the numbering of the columns from left to right.
+- atom: lin.pivot.reduced
+  capability: read
+  reason: Read what a reduced matrix is, which of its columns contain a pivot and that zero rows are allowed.
+relations:
+- relation: contrasts-with
+  target: lin.pivot.unique
+  reason: That statement recovers every entry of a reduced matrix from its row space and fixes the number
+    of rows. This one recovers the pivot columns alone, says where each comes from in the row space, and
+    lets the two matrices have different numbers of rows.

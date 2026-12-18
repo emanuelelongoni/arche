@@ -89,10 +89,47 @@ requires:
   reason: Use the bijection from image values to fibres to transport the group operation to the set of fibres.
 - atom: grp.cosets.quotient-group
   capability: apply
-  reason: Recognise the product of two fibres, after identifying them as kernel cosets, as the quotient product.
+  reason: Recognise the group of fibres, once its elements are known to be the kernel cosets, as G/K with its
+    product of cosets.
 - atom: grp.homs.kernel-normal
   capability: apply
-  reason: Use normality of the kernel and identify the nonempty fibres as kernel cosets.
+  reason: Take N = ker f in consequence 3. The construction of the isomorphism does not use normality of
+    the kernel beforehand.
 - atom: grp.homs.canonical-projection
   capability: apply
   reason: Express the resulting factorisation and realise an arbitrary quotient as a projection image.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Compose the isomorphism onto the image with the inclusion into H, in consequence 2, to obtain an
+    injective homomorphism.
+- atom: grp.homs.isomorphism-equivalence
+  capability: apply
+  reason: Pass from Q ≅ im f to Q ≅ G/ker f, and back from a quotient to an image, in consequence 3.
+steps:
+- id: fibres
+  output: The map x ↦ F_x from im f to the set of fibres is a bijection, because the fibres are non-empty and
+    fibres over different elements are disjoint.
+- id: product
+  output: F_x F_y = F_{xy} as sets, for all x and y in im f.
+- id: group
+  output: The fibres form a group under the product of sets, and F_x ↦ x is an isomorphism onto im f.
+  after:
+  - fibres
+  - product
+- id: cosets
+  output: The fibre through a is aK, and the product of fibres is the product of G/K, so the isomorphism sends
+    aK to f(a).
+  after:
+  - group
+- id: consequences
+  output: The three consequences, from this isomorphism, as at the end of Proof A.
+  after:
+  - cosets
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/FirstIsomorphismRoutes.lean
+  declaration: Arche.Lessons.Homomorphisms.FirstIsomorphismRoutes.by_transport
+  scope: The whole theorem for any homomorphism of groups, with the formula on cosets and the three consequences.
+    Step fibres is fibres, from nonempty and disjoint. Step product is product. Step group is group, with
+    set_mul and toImage. Step cosets is cosets, with toFibres, sends and value. The isomorphism is the composite
+    toFibres then toImage. The last step is the lemma consequences in the same file. Lean already has the
+    group G/ker f, so the certificate does not show that normality of the kernel is dispensable.

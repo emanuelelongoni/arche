@@ -16,6 +16,7 @@ import Arche.Lessons.Category.InternalGroups
 import Arche.Lessons.Category.PairCodes
 import Arche.Lessons.Category.Polarity
 import Arche.Lessons.Category.ProductSwap
+import Arche.Lessons.Category.PullbackForms
 import Arche.Lessons.Category.QuotientSchemes
 import Arche.Lessons.Category.Receipts
 import Arche.Lessons.Category.Recursion

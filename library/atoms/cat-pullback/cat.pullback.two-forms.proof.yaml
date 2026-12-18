@@ -33,7 +33,7 @@ references:
 requires:
 - atom: cat.products.arrows
   capability: apply
-  reason: Associativity moves v past f in step 4.
+  reason: Associativity rewrites (f ∘ p) ∘ v as f ∘ (p ∘ v) in step 4.
 - atom: cat.pullback.cone
   capability: apply
   reason: Use the equation for each arrow of the corner, and the limiting property for existence and uniqueness
@@ -68,3 +68,11 @@ steps:
   - inverse
   - to-cone
   - to-square
+lean:
+  path: lean/Arche/Lessons/Category/PullbackForms.lean
+  declaration: Arche.Lessons.Category.PullbackForms.two_forms
+  scope: All three parts, for any two arrows with a common target in any category and with no further hypothesis.
+    Squares and three-leg cones are explicit structures. Square.complete and Cone.forget are steps 1 and
+    2, forget_complete and complete_forget are step 3, automatic is step 4 with the four equalities of the
+    prose, to_cone is step 5 and to_square is step 6. The last two conjuncts of two_forms are step 7. Does
+    not say that any pullback exists.

@@ -1,0 +1,54 @@
+id: x.ring.witt.sixty-four.centraliser.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  *Idea.* Commuting with all of $G$ means lying in the centraliser of each $g \in G$. So the set in question is an intersection of subrings. The inverse of one of its elements commutes with each $g$ separately, and it is the same inverse for every $g$, so it stays in the intersection.
+
+  Let $R$ be a division ring with $64$ elements and $G$ a commutative subgroup of order $9$ of $R^\times$. Put
+  $$Z = \lbrace r \in R : gr = rg \text{ for every } g \in G \rbrace = \bigcap_{g \in G} Z(g), \qquad Z(g) = \lbrace r \in R : gr = rg \rbrace.$$
+
+  *Step 1: $Z$ is a subring of $R$.* Each $Z(g)$ is a subring of $R$ by [[ring.witt.centraliser-subring]]. All of them contain $0$ and $1$, and each is closed under differences and products. If two elements lie in every $Z(g)$, then so do their difference and their product. So $Z$ is a subring with the identity of $R$.
+
+  *Step 2: $Z$ contains the inverses of its nonzero elements.* This is the step that carries the argument. Let $y \in Z$ with $y \ne 0$. Since $R$ is a division ring, there is $u \in R$ with $uy = 1 = yu$. This $u$ depends on $y$ only. Now take any $g \in G$ and multiply $gy = yg$ by $u$ on the left and on the right:
+  $$u(gy)u = u(yg)u.$$
+  The left side is $(ug)(yu) = ug$, and the right side is $(uy)(gu) = gu$. So $ug = gu$ for every $g \in G$, which says that $u \in Z$.
+
+  *Step 3: $Z$ is a division ring, with $0 \ne 1$.* The equations $uy = 1 = yu$ hold in $Z$, so every nonzero element of $Z$ is a unit of $Z$. Moreover $0 \ne 1$ in $Z$, because $Z$ has the same $0$ and $1$ as $R$, and $0 \ne 1$ in a ring with more than one element.
+
+  *Step 4: $G \subseteq Z$.* Let $h \in G$. Since $G$ is commutative, $gh = hg$ for every $g \in G$, and this product is the one in $R$. So $h \in Z$. $\blacksquare$
+
+  *Where the hypotheses enter.* The division condition gives $u$ in step 2. The commutativity of $G$ is used only in step 4, and it is needed there: $G \subseteq Z$ says exactly that the elements of $G$ commute with one another. The order $64$ is used only for $0 \ne 1$. The order of $G$ is not used.
+
+  *Comparison with one element.* Steps 1 and 2 extend [[ring.witt.centraliser-division]], which concerns the centraliser of a single element, to all of $G$ at once.
+source:
+  path: library/sources/A.xIV.2.17.json
+  part: centraliser-solution
+solves: x.ring.witt.sixty-four.centraliser
+references:
+- arche.witt.sixty-four
+- ring.witt.centraliser-subring
+- ring.witt.centraliser-division
+requires:
+- atom: ring.witt.centraliser-subring
+  capability: apply
+  reason: Step 1 intersects the centralisers of the elements of G, each of which is a subring.
+- atom: ring.witt.division-literal
+  capability: apply
+  reason: Step 2 takes a two-sided inverse in R of a nonzero element, and step 3 checks the same condition in Z.
+steps:
+- id: subring
+  output: Z is the intersection of the subrings Z(g) for g in G, so it is a subring of R.
+  inputs:
+  - ring.witt.centraliser-subring
+- id: inverse-commutes
+  output: The inverse u in R of a nonzero y in Z satisfies ug = gu for every g in G, so u lies in Z.
+  inputs:
+  - ring.witt.division-literal
+- id: division
+  output: Every nonzero element of Z is a unit of Z, and 0 ≠ 1 in Z.
+  after:
+  - subring
+  - inverse-commutes
+- id: contains
+  output: G is commutative, so G lies in Z.

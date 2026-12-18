@@ -1,0 +1,57 @@
+id: x.ring.witt.sixty-four.centre.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  *Idea.* The only division subring of $R$ that contains $G$ is $R$. Apply this twice. Applied to the elements commuting with $G$, it makes $G$ central. Then the centre contains $G$ as well, and applied to the centre it makes $R$ commutative.
+
+  Let $R$ be a division ring with $64$ elements and $G$ a commutative subgroup of order $9$ of $R^\times$. Let $Z$ be the set of elements of $R$ that commute with every element of $G$, and let $C$ be the centre of $R$.
+
+  *Step 1: $G \subseteq C$.* By [[x.ring.witt.sixty-four.centraliser.solution]], $Z$ is a division subring of $R$ containing $G$. By [[x.ring.witt.sixty-four.unique.solution]], $Z = R$. So every element of $R$ commutes with every element of $G$. Read from the side of $G$, this says that each $g \in G$ commutes with all of $R$, that is $g \in C$.
+
+  *Step 2: $C$ is a division subring.* It is a subring of $R$ by [[ring.witt.centre-subring]]. Since $R$ has more than one element, $0 \ne 1$, and [[ring.witt.centre-field]] says that $C$ is a field. In particular every nonzero element of $C$ is a unit of $C$.
+
+  *Step 3: $C = R$.* By steps 1 and 2, $C$ is a division subring of $R$ containing $G$. By [[x.ring.witt.sixty-four.unique.solution]] again, $C = R$. So any two elements of $R$ commute. $\blacksquare$
+
+  *Where the hypotheses enter.* The orders $64$ and $9$ are used through the uniqueness of $R$, in steps 1 and 3. The order $64$ also gives $0 \ne 1$ in step 2. The commutativity of $G$ is used in step 1, through $G \subseteq Z$, and the division condition through the inverses in $Z$ and in $C$.
+source:
+  path: library/sources/A.xIV.2.17.json
+  part: centre-solution
+solves: x.ring.witt.sixty-four.centre
+references:
+- arche.witt.sixty-four
+- x.ring.witt.sixty-four.unique.solution
+- x.ring.witt.sixty-four.centraliser.solution
+- ring.witt.centre-subring
+- ring.witt.centre-field
+requires:
+- atom: x.ring.witt.sixty-four.centraliser.solution
+  capability: apply
+  reason: Step 1 uses that the elements commuting with G form a division subring containing G.
+- atom: x.ring.witt.sixty-four.unique.solution
+  capability: apply
+  reason: Steps 1 and 3 use that R is the only division subring of R containing G.
+- atom: ring.witt.centre-subring
+  capability: apply
+  reason: Step 2 uses that the centre is a subring of R.
+- atom: ring.witt.centre-field
+  capability: apply
+  reason: Step 2 applies the corrected III.2.9 field assertion under 0 ≠ 1 to get inverses inside the centre.
+steps:
+- id: central
+  output: The elements commuting with G are all of R, so G lies in the centre C.
+  inputs:
+  - x.ring.witt.sixty-four.centraliser.solution
+  - x.ring.witt.sixty-four.unique.solution
+- id: centre-division
+  output: The centre C is a division subring of R.
+  inputs:
+  - ring.witt.centre-subring
+  - ring.witt.centre-field
+- id: whole
+  output: C is a division subring containing G, so C = R and R is commutative.
+  after:
+  - central
+  - centre-division
+  inputs:
+  - x.ring.witt.sixty-four.unique.solution

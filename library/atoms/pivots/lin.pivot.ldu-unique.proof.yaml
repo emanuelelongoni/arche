@@ -1,0 +1,70 @@
+id: lin.pivot.ldu-unique.proof
+kind: proof
+cluster: pivots
+status: draft
+body: |-
+  *Idea.* Collect the upper factors on one side and the lower factors on the other. The result is one matrix written in two ways, once with zeros below the diagonal and once with zeros above it. Comparing entries leaves only the diagonal.
+
+  *Step 1: separate the factors.* Unit triangular matrices are invertible. Multiply $LDU = L'D'U'$ by $L^{-1}$ on the left and by $U'^{-1}$ on the right. This gives
+  $$DX = YD', \qquad X = UU'^{-1}, \quad Y = L^{-1}L'.$$
+  Inverses and products of unit triangular matrices keep their shape, so $X$ is unit upper triangular and $Y$ is unit lower triangular.
+
+  *Step 2: compare entries.* This is the decisive step. Write $d_i$ and $d'_i$ for the diagonal entries of $D$ and $D'$. A diagonal matrix on the left scales rows and one on the right scales columns, so the $(i, j)$ entry of $DX = YD'$ reads
+  $$d_i x_{ij} = y_{ij} d'_j.$$
+  On the diagonal $x_{ii} = y_{ii} = 1$, so $d_i = d'_i$. Above it, for $i < j$, we have $y_{ij} = 0$, so $d_i x_{ij} = 0$. Below it, for $i > j$, we have $x_{ij} = 0$, so $y_{ij} d'_j = 0$.
+
+  *Step 3: no diagonal entry is zero.* The matrix $D = L^{-1} A U^{-1}$ is a product of invertible matrices, so it is invertible. If $d_i$ were $0$, row $i$ of $D$ would be zero, and so would row $i$ of $DD^{-1} = I$. That row contains a $1$. So $d_i \ne 0$ for every $i$, and $d'_i = d_i \ne 0$ by step 2.
+
+  *Step 4: cancel.* Now $d_i x_{ij} = 0$ gives $x_{ij} = 0$ for $i < j$, and $y_{ij} d'_j = 0$ gives $y_{ij} = 0$ for $i > j$. Hence $X = I$ and $Y = I$. The first says $U = U'$, the second says $L = L'$. The equality $D = D'$ is the diagonal case of step 2.
+
+  *Step 5: leading principal minors.* The last leading principal minor, with $k = n$, is $\det A$. If all of them are nonzero, then $\det A \ne 0$ and $A$ is invertible, so steps 1 to 4 apply. $\blacksquare$
+
+  *Where the hypotheses enter.* Steps 1 and 2 hold for every square matrix, so $D = D'$ does not need $A$ to be invertible. Invertibility is used in step 3 alone, to make the diagonal entries cancellable in step 4. Among the leading principal minors only the last is used.
+source:
+  path: library/sources/L.p405-408.ldu.json
+  part: unique.proof
+references:
+- L.p405-408.unique
+requires:
+- atom: lin.pivot.unit-triangular
+  capability: apply
+  reason: Invert the triangular factors and keep the shapes of X and Y in step 1.
+- atom: lin.pivot.ldu
+  capability: apply
+  reason: Use the zeros and ones of the factors when comparing entries in step 2.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Compute the entries of DX and YD′ and a zero row of a product.
+- atom: lin.pivot.invertible
+  capability: apply
+  reason: Show that D is invertible, so that none of its rows is zero, in step 3.
+- atom: lin.pivot.unit
+  capability: apply
+  reason: Pass from a nonzero determinant to an invertible matrix in step 5.
+proves: lin.pivot.ldu-unique
+steps:
+- id: separate
+  output: DX = YD′ with X = UU′⁻¹ unit upper triangular and Y = L⁻¹L′ unit lower triangular.
+- id: compare
+  output: The diagonal entries of D and D′ agree, dᵢxᵢⱼ = 0 for i < j, and yᵢⱼd′ⱼ = 0 for i > j.
+  after:
+  - separate
+- id: nonzero
+  output: Since A is invertible, so is D = L⁻¹AU⁻¹, and no diagonal entry of D or D′ is zero.
+  after:
+  - compare
+- id: cancel
+  output: X = I and Y = I, hence U = U′, L = L′ and D = D′.
+  after:
+  - compare
+  - nonzero
+- id: minors
+  output: If all leading principal minors are nonzero, then det A ≠ 0, so A is invertible and the factorisation
+    is unique.
+  after:
+  - cancel
+relations:
+- relation: same-idea-as
+  target: x.grp.linear.borel-and-bruhat.16.solution
+  reason: Part (b) also moves the lower factors to one side and the upper factors to the other, and then
+    uses that only diagonal entries can survive.

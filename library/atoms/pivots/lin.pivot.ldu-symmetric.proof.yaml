@@ -1,0 +1,52 @@
+id: lin.pivot.ldu-symmetric.proof
+kind: proof
+cluster: pivots
+status: draft
+body: |-
+  *Idea.* Transposing an LDU factorisation gives an LDU factorisation of the transpose. A symmetric matrix is its own transpose, and an invertible matrix has only one factorisation.
+
+  *Step 1: transpose.* Transposing reverses a product, and $D^t = D$ because $D$ is diagonal. So
+  $$A = A^t = (LDU)^t = U^t D L^t.$$
+
+  *Step 2: check the shapes.* Transposing moves the zeros to the other side of the diagonal and leaves the diagonal in place. So $U^t$ is unit lower triangular and $L^t$ is unit upper triangular. Step 1 is therefore a second LDU factorisation of $A$.
+
+  *Step 3: use uniqueness.* As $A$ is invertible, the two factorisations $LDU$ and $U^t D L^t$ agree factor by factor. Comparing the upper factors gives $U = L^t$, and so $A = LDL^t$.
+
+  *Step 4: leading principal minors.* If all of them are nonzero, then the last one, $\det A$, is nonzero. So $A$ is invertible and step 3 applies. $\blacksquare$
+
+  *Where the hypotheses enter.* Symmetry is used for $A = A^t$ in step 1. Invertibility is used only for uniqueness in step 3.
+source:
+  path: library/sources/L.p405-408.ldu.json
+  part: symmetric.proof
+references:
+- L.p405-408.symmetric
+requires:
+- atom: lin.pivot.ldu-unique
+  capability: apply
+  reason: Identify the factors of the two factorisations of A in step 3.
+- atom: lin.pivot.ldu
+  capability: apply
+  reason: Check that the transposed factors have the required shapes.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Transpose a product, which reverses the order of the factors.
+- atom: lin.pivot.unit
+  capability: apply
+  reason: Pass from a nonzero determinant to an invertible matrix in step 4.
+proves: lin.pivot.ldu-symmetric
+steps:
+- id: transpose
+  output: A = Aᵗ = UᵗDLᵗ.
+- id: shapes
+  output: Uᵗ is unit lower triangular and Lᵗ is unit upper triangular, so this is an LDU factorisation of
+    A.
+  after:
+  - transpose
+- id: match
+  output: Uniqueness gives U = Lᵗ, hence A = LDLᵗ.
+  after:
+  - shapes
+- id: minors
+  output: If all leading principal minors are nonzero, then A is invertible and the conclusion holds.
+  after:
+  - match

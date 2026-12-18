@@ -1,0 +1,71 @@
+id: lin.pivot.ldu-unique-iff.proof
+kind: proof
+cluster: pivots
+status: draft
+body: |-
+  *Idea.* The last diagonal entry affects only the bottom right corner of $A$. So it can be changed to $1$ without touching anything else, and the invertible case applies. A zero at an earlier place $k$ hides a multiplier in the lower factor, because column $k$ of $L$ is multiplied by $0$.
+
+  Let $E$ be the matrix with a single $1$ at position $(n, n)$ and zeros elsewhere.
+
+  *Step 1: the corner stays put.* If $M$ is unit lower and $V$ unit upper triangular, then $MEV = E$. Indeed $(MEV)_{ij} = m_{in} v_{nj}$. The last column of $M$ has its only nonzero entry, a $1$, in row $n$, and the last row of $V$ has its only nonzero entry, a $1$, in column $n$.
+
+  *Step 2: make the matrix invertible.* Suppose $d_k \ne 0$ for every $k < n$, and put $t = 1 - d_n$. The diagonal matrix $D + tE$ has the entries $d_1, \dots, d_{n-1}, 1$, all nonzero, so it is invertible. By step 1,
+  $$A + tE = L(D + tE)U,$$
+  which is a product of invertible matrices and so is invertible.
+
+  *Step 3: compare there.* Let $A = L'D'U'$ be any LDU factorisation. By step 1 also $A + tE = L'(D' + tE)U'$. These are two LDU factorisations of the invertible matrix $A + tE$, so $L = L'$, $U = U'$ and $D + tE = D' + tE$. Subtracting $tE$ gives $D = D'$. The factorisation of $A$ is the only one.
+
+  *Step 4: a zero hides a multiplier.* Now suppose $d_k = 0$ for some $k < n$. Let $F$ be the matrix with a single $1$ at position $(n, k)$. Since $n > k$, the matrix $I + F$ is unit lower triangular, and so is $L' = L(I + F)$. The only row of $FD$ that could be nonzero is row $n$, which is row $k$ of $D$, and this is zero because $d_k = 0$. So $FD = 0$ and
+  $$L'DU = LDU + LFDU = A.$$
+  The matrix $LF$ is not zero, since its entry at $(n, k)$ is $l_{nn} = 1$. Hence $L' = L + LF \ne L$, and $A$ has a second LDU factorisation. With step 3 this proves part 1.
+
+  *Step 5: the zero matrix.* For $n \ge 2$ the factorisation $0 = I \cdot 0 \cdot I$ has $d_1 = 0$ with $1 < n$. By part 1 it is not the only one. $\blacksquare$
+
+  *Where the hypotheses enter.* Step 2 needs the entries before the last to be nonzero, and the shift repairs only the last one. Step 4 needs $k < n$ so that there is a row below row $k$ for the extra multiplier. The second factorisation there has the same $D$ as the first. So part 1 stays true for factorisations in which the zeros of $D$ are required to come last.
+source:
+  path: library/sources/L.p405-408.ldu.json
+  part: unique-iff.proof
+references:
+- arche.pivot.ldu
+requires:
+- atom: lin.pivot.ldu-unique
+  capability: apply
+  reason: Compare the two factorisations of the invertible matrix A + tE in step 3.
+- atom: lin.pivot.unit-triangular
+  capability: apply
+  reason: Invert L and U in step 2 and keep L(I + F) unit lower triangular in step 4.
+- atom: lin.pivot.ldu
+  capability: apply
+  reason: Use the shapes of the factors, with zeros allowed in D.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Compute the products with E and F, which have a single nonzero entry.
+- atom: lin.pivot.invertible
+  capability: apply
+  reason: Invert a diagonal matrix with nonzero entries and a product of invertible matrices.
+proves: lin.pivot.ldu-unique-iff
+steps:
+- id: corner
+  output: MEV = E for M unit lower triangular, V unit upper triangular and E with a single 1 at (n, n).
+- id: shift
+  output: If dₖ ≠ 0 for all k < n and t = 1 − dₙ, then A + tE = L(D + tE)U is invertible.
+  after:
+  - corner
+- id: transfer
+  output: Every LDU factorisation of A gives one of A + tE with the same triangular factors. Uniqueness there
+    gives uniqueness for A.
+  after:
+  - corner
+  - shift
+- id: hide
+  output: If dₖ = 0 with k < n, then L(I + F) with F having a single 1 at (n, k) is a different unit lower
+    factor with the same D, U and product.
+- id: zero
+  output: For n ≥ 2 the factorisation 0 = I·0·I is not the only one.
+  after:
+  - hide
+relations:
+- relation: same-idea-as
+  target: lin.pivot.only.witness
+  reason: Both hide a multiplier behind a zero. There it multiplies a zero row of the upper factor, here
+    a column of L is multiplied by a zero of D.

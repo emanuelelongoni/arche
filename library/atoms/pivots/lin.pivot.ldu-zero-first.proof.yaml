@@ -1,0 +1,38 @@
+id: lin.pivot.ldu-zero-first.proof
+kind: proof
+cluster: pivots
+status: draft
+body: |-
+  *Idea.* A diagonal matrix is its own diagonal factor, wherever its zeros stand. To see that no other diagonal factor is possible, read off the two diagonal entries of a product $LDU$.
+
+  *Step 1: the factorisation.* The rows of $B$ are $(0, 0)$ and $(0, 1)$. They span a line, so $B$ has rank $1$. The first leading principal minor is the $(1, 1)$ entry, which is $0$. The matrix $I$ is both unit lower and unit upper triangular, and $B$ is diagonal. So $B = I \cdot B \cdot I$ is an LDU factorisation, and part 1 holds with $r = 1$.
+
+  *Step 2: multiply out.* Let $B = LDU$ with $d_1, d_2$ on the diagonal of $D$. The zeros and ones of $L$ and $U$ give
+  $$(LDU)_{11} = d_1, \qquad (LDU)_{22} = l_{21} d_1 u_{12} + d_2 .$$
+
+  *Step 3: compare.* The $(1, 1)$ entry of $B$ is $0$, so $d_1 = 0$. The $(2, 2)$ entry is $1$, so $d_2 = 1 - l_{21} d_1 u_{12} = 1$. Hence $D = B$. Its zero comes before its $1$, so it never comes last. $\blacksquare$
+
+  *Where the choice of $B$ enters.* The pivot $1$ stands in the second place, below and to the right of a zero. So neither $L$ nor $U$ needs a nonzero entry off the diagonal, which is what failed for the matrix with rows $(0, 0)$ and $(1, 2)$.
+source:
+  path: library/sources/L.p405-408.ldu.json
+  part: zero-first.proof
+references:
+- arche.pivot.ldu
+- lin.pivot.ldu-example.witness
+requires:
+- atom: lin.pivot.ldu
+  capability: apply
+  reason: Check the factorisation I·B·I and use the shapes of any other factors.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Compute the two diagonal entries of LDU.
+proves: lin.pivot.ldu-zero-first
+steps:
+- id: factor
+  output: B has rank 1 and first leading principal minor 0, and B = I·B·I is an LDU factorisation.
+- id: entries
+  output: The diagonal entries of LDU are d₁ and l₂₁d₁u₁₂ + d₂.
+- id: diagonal
+  output: Comparing with B gives d₁ = 0 and d₂ = 1, so D = B and its zero is not last.
+  after:
+  - entries

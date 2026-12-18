@@ -1,0 +1,25 @@
+id: lin.pivot.ldu-example
+kind: refuted-claim
+cluster: pivots
+status: draft
+body: |-
+  Over a field $K$, the product
+  $$A = \begin{pmatrix} 0 & 0 \\ 1 & 2 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$$
+  shows that $A$ has an LDU factorisation, although its first leading principal minor is $0$.
+source:
+  path: library/sources/L.p405-408.ldu.json
+  part: example
+references:
+- L.p405-408.example
+requires:
+- atom: lin.pivot.ldu
+  capability: read
+  reason: Read which shapes an LDU factorisation asks for.
+- atom: lin.pivot.product
+  capability: read
+  reason: Read the displayed product.
+relations:
+- relation: contrasts-with
+  target: lin.pivot.ldu-zero-first
+  reason: That statement repairs the example with a matrix that does have an LDU factorisation and a zero
+    first leading principal minor.

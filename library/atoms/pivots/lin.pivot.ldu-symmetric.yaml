@@ -1,0 +1,23 @@
+id: lin.pivot.ldu-symmetric
+kind: statement
+cluster: pivots
+status: draft
+body: |-
+  Let $A$ be an invertible symmetric $n \times n$ matrix over a field $K$, so $A^t = A$. If $A = LDU$ is an LDU factorisation, then $U = L^t$, and hence $A = LDL^t$.
+
+  In particular this holds for a symmetric matrix whose leading principal minors are all nonzero.
+source:
+  path: library/sources/L.p405-408.ldu.json
+  part: symmetric
+references:
+- L.p405-408.symmetric
+requires:
+- atom: lin.pivot.ldu
+  capability: read
+  reason: Read the shapes of the three factors.
+- atom: lin.pivot.invertible
+  capability: read
+  reason: Read the hypothesis on A.
+- atom: lin.pivot.det
+  capability: read
+  reason: Read the leading principal minors as determinants.

@@ -1,0 +1,52 @@
+id: grp.cosets.trivial-intersection-product-size.proof-overlap-of-size-one
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  *Idea.* Each element of $HK$ is a product $hk$ in exactly $|H \cap K|$ ways ([[grp.cosets.product-fibres]]). So the number of pairs $(h, k)$ is $|H \cap K|$ times the number of products. When the subgroups share only $e$, that factor is $1$ and the two numbers are equal.
+
+  *Step 1: the count for any two finite subgroups.* Sorting the $|H| \cdot |K|$ pairs of $H \times K$ by their product gives one pile for each element of $HK$, and each pile has $|H \cap K|$ pairs. Hence
+
+  $$|H| \cdot |K| = |HK| \cdot |H \cap K| .$$
+
+  This is the identity reached in [[grp.cosets.product-formula.proof-fibres-of-multiplication]] before dividing. It holds whatever the intersection is.
+
+  *Step 2: the overlap has one element.* This is where the special hypothesis enters. The subgroup $H \cap K$ is $\lbrace e \rbrace$, so $|H \cap K| = 1$.
+
+  *Step 3: substitute.* With $|H \cap K| = 1$ the identity of step 1 reads $|H| \cdot |K| = |HK| \cdot 1 = |HK|$. $\blacksquare$
+
+  *Where the hypotheses enter.* Finiteness of $H$ and $K$ is used in step 1, which counts pairs with natural numbers. Trivial intersection is used only in step 2. Step 1 counts $HK$ as a set, so the argument never asks whether $HK$ is a subgroup.
+source:
+  path: library/sources/RG.p091-108.product-size.json
+  part: trivial-intersection-count
+proves: grp.cosets.trivial-intersection-product-size
+techniques:
+- atom: tech.count-by-fibres
+  citation: Step 1 counts the pairs by the fibres of multiplication, all of the same size.
+references:
+- RG.p091-108.product-size
+- RG.p091-108.product-size.theorem
+- grp.cosets.product-fibres
+- grp.cosets.product-formula.proof-fibres-of-multiplication
+requires:
+- atom: grp.cosets.product-formula.proof-fibres-of-multiplication
+  capability: apply
+  reason: Step 1 uses its identity |H| |K| = |HK| |H ∩ K| for arbitrary finite subgroups. The case of trivial
+    intersection, which the statement proved there also mentions, is not assumed.
+steps:
+- id: count
+  output: For all finite subgroups H and K, |H| |K| = |HK| |H ∩ K|.
+  technique: tech.count-by-fibres
+- id: overlap
+  output: Since H ∩ K = {e}, |H ∩ K| = 1.
+- id: substitute
+  output: Hence |H| |K| = |HK|.
+  after:
+  - count
+  - overlap
+relations:
+- relation: contrasts-with
+  target: x.grp.cosets.product-of-subgroups.10.solution
+  reason: That solution compares two factorisations of one element, finds them equal, and concludes that (h,
+    k) ↦ hk is a bijection. It also proves the converse. This proof starts from the count for an arbitrary
+    intersection and puts in the size one, which gives one direction only.

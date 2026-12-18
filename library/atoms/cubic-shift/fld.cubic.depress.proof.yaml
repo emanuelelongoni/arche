@@ -16,11 +16,18 @@ body: |-
 
   Since $Y + h = Y - b/3$, this is the stated equation. $\blacksquare$
 
-  *Where the hypotheses enter.* The condition $3 \ne 0$ is used to define $h$, and again for the denominators $9 = 3^2$ and $27 = 3^3$. Characteristic $2$ is allowed. In characteristic $3$ the number $b/3$ does not exist, and [[fld.cubic.false-depress-always]] shows that no other translation can replace it. If $b = 0$, then $h = 0$ and the depressed cubic is $F$ itself.
+  *Where the hypotheses enter.* The condition $3 \ne 0$ is used to define $h$, and again for the denominators $9 = 3^2$ and $27 = 3^3$. Characteristic $2$ is allowed. In characteristic $3$ division by $3$ is not available. There no translation removes the term $bX^2$ if $b \ne 0$, as the witness against [[fld.cubic.false-depress-always]] shows. If $3 \ne 0$ and $b = 0$, then $h = 0$ and the depressed cubic is $F$ itself.
 source:
   path: library/sources/F.p189-203.cubic-shift.json
   part: depress.proof
 proves: fld.cubic.depress
+lean:
+  path: lean/Arche/Lessons/CubicShift.lean
+  declaration: Arche.CubicShift.depress
+  scope: Every field with 3 ≠ 0, as an identity of formal polynomials whose right side is the definition
+    depressed, with p and q written out. The have choose is step 1, after which shifted is the
+    translation theorem with the quadratic term gone. The haves linear and constant are steps 2 and 3.
+    No hypothesis on b or on characteristic 2.
 references:
 - arche.cubic-shift.coefficients
 - fld.cubic.shift

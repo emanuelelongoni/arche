@@ -10,12 +10,15 @@ source:
 solves: x.ring.witt.square.whole
 lean:
   path: lean/Arche/Lessons/Rings/Centralisers.lean
-  declaration: Arche.Witt.primeSquareWhole
+  declaration: Arche.Witt.primeSquareWholePart
   scope: >-
-    For a ring with identity of order p², r outside the centre C, and Z the subring of elements
-    commuting with r, every element of the ring lies in Z. The haves centre_order and containments
-    are the first two parts. The have larger gives |Z| > p, orders is Lagrange's theorem with the
-    divisors of p², and full_order is |Z| = p². Noncommutativity is derived from r not in C.
+    The exact request: p prime and a ring with identity of order p² in which every nonzero element is a
+    two-sided unit. For the subring C of central elements and every r outside C, the subring Z of the
+    elements commuting with r is the whole ring. The subrings come from Arche.Witt.centreSubring and
+    Arche.Witt.centraliserSubring. The argument is Arche.Witt.primeSquareWhole, where centre_order and
+    containments are the first two parts, larger gives |Z| > p, orders is Lagrange's theorem with the
+    divisors of p², and full_order is |Z| = p². Noncommutativity is derived from r not in C. The
+    condition on inverses is assumed and not used.
 references:
 - arche.witt.square-solution
 - ring.witt.square.proof

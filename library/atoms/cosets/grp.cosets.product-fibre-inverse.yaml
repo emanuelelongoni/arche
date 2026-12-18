@@ -1,0 +1,30 @@
+id: grp.cosets.product-fibre-inverse
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Lemma (the fibre over a product, with its inverse map).** Let $H$ and $K$ be subgroups of a group $G$, and fix $h \in H$ and $k \in K$. Let
+  $$F = \lbrace (h', k') \in H \times K : h'k' = hk \rbrace$$
+  be the fibre over $hk$ of the multiplication map $H \times K \to HK$. Then
+  $$\varphi : H \cap K \to F, \quad \varphi(x) = (hx,\ x^{-1}k), \qquad\qquad \psi : F \to H \cap K, \quad \psi(h', k') = h^{-1}h'$$
+  are well defined, and they are inverse to each other: $\psi(\varphi(x)) = x$ for every $x \in H \cap K$, and $\varphi(\psi(h', k')) = (h', k')$ for every $(h', k') \in F$.
+
+  Nothing is assumed to be finite, and $HK$ need not be a subgroup.
+source:
+  path: library/sources/RG.p091-108.product-size.json
+  part: fibre-inverse
+references:
+- RG.p091-108.product-size
+- grp.cosets.product-fibres
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The fibre lies over an element hk of the set of all products.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The parameter x runs through the intersection of the two subgroups.
+relations:
+- relation: illuminates
+  target: grp.cosets.product-fibres
+  reason: That lemma describes the pairs with a given product and counts them. This one names the map back
+    from a pair to its parameter and records that the two maps undo each other.

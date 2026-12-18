@@ -9,7 +9,11 @@ body: |-
 
   *Step 2: the powers run out.* Let $L$ be unit lower triangular and $N = I - L$. The entries of $N$ on and above the diagonal are $0$. We claim that $(N^k)_{ij} = 0$ whenever $i - j < k$. For $k = 0$ this says that $I$ is zero above the diagonal. Suppose it holds for $k$. A nonzero term $(N^k)_{il} N_{lj}$ of $(N^{k+1})_{ij}$ needs $i - l \ge k$ and $l - j \ge 1$, hence $i - j \ge k + 1$. This proves the claim for $k + 1$. Since $i - j < n$ for all positions, $N^n = 0$.
 
-  *Step 3: the inverse.* Put $S = I + N + \cdots + N^{n-1}$. In $(I - N)S$ and in $S(I - N)$ all terms cancel except $I$ and $N^n$, so both products are $I - N^n = I$. Hence $S$ is the inverse of $L = I - N$.
+  *Step 3: the inverse.* Put $S = I + N + \cdots + N^{n-1}$. Multiplying $S$ by $N$ on either side raises every exponent by one:
+  $$NS = SN = N + N^2 + \cdots + N^n.$$
+  So $(I - N)S = S - NS$ and $S(I - N) = S - SN$ are both
+  $$(I + N + \cdots + N^{n-1}) - (N + \cdots + N^{n-1} + N^n).$$
+  The powers $N, \dots, N^{n-1}$ appear in both sums and cancel. What is left is $I - N^n = I$. Hence $S$ is the inverse of $L = I - N$.
 
   *Step 4: its shape.* By step 2, each power $N^k$ with $k \ge 1$ is zero on and above the diagonal. So $S$ agrees with $I$ there, and $S$ is unit lower triangular.
 
@@ -38,7 +42,9 @@ lean:
   declaration: Arche.Lessons.Linear.LDU.unitTriangular
   scope: All four closure facts, for every field and size, with the inverse two-sided. The lemmas
     product, powers, inverse and shape are the steps of the same name, and the have upper is the last
-    step. The bound i − j < k is written i < j + k in natural numbers. Size zero is included, which the
+    step. In inverse, expandLeft and expandRight
+    multiply the sum out, shifted compares the two sums, and cancel uses Nⁿ = 0. The bound i − j < k is
+    written i < j + k in natural numbers. Size zero is included, which the
     prose leaves out.
 steps:
 - id: product
@@ -47,7 +53,7 @@ steps:
   output: For L unit lower triangular and N = I − L, the (i, j) entry of Nᵏ is zero whenever i − j < k. Hence
     Nⁿ = 0.
 - id: inverse
-  output: S = I + N + ⋯ + Nⁿ⁻¹ satisfies LS = SL = I.
+  output: For S = I + N + ⋯ + Nⁿ⁻¹, the sums S and NS = SN cancel up to I − Nⁿ, so LS = SL = I.
   after:
   - powers
 - id: shape

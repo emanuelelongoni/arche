@@ -11,8 +11,11 @@ references:
 - A.xIII.2.11
 - x.ring.witt.square
 requires:
+- atom: ring.witt.division-literal
+  capability: read
+  reason: Read the inverse condition that makes R a division ring.
 - atom: ring.witt.centre-subring
-  capability: apply
-  reason: Use from III.2.9 that the centre is a subring, so that its order can be compared with p².
+  capability: read
+  reason: Read which elements form the centre C.
 task:
   context: x.ring.witt.square

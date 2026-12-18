@@ -10,11 +10,13 @@ source:
 solves: x.ring.witt.square.contradiction
 lean:
   path: lean/Arche/Lessons/Rings/Centralisers.lean
-  declaration: Arche.Witt.primeSquareCommutative
+  declaration: Arche.Witt.primeSquareDivisionRing
   scope: >-
-    The argument starts by assuming that the ring is not commutative. The have outside gives r
-    outside the centre, whole is the third part, and central puts r in the centre, which is the
-    contradiction. The conclusion is that every ring with identity of order p² is commutative.
+    The exact request: for p prime, a ring with identity of order p² in which every nonzero element is a
+    two-sided unit is commutative. The argument is Arche.Witt.primeSquareCommutative, which starts by
+    assuming that the ring is not commutative. Its have outside gives r outside the centre, whole is the
+    third part, and central puts r in the centre, which is the contradiction. The condition on inverses
+    is assumed and not used.
 references:
 - arche.witt.square-solution
 - ring.witt.square.proof

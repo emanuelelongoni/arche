@@ -19,8 +19,8 @@
       "printed": [85, 86],
       "y": 143.3,
       "order": 1,
-      "summary": "The multiplication map from the pairs onto HK splits its domain into fibres. The fibre over ab consists of the pairs (ae, e⁻¹b) with e in the intersection, checked in both directions, so all fibres have the size of the intersection, and dividing gives the size of HK. The map lists only the case of trivial intersection. The general formula, with this route, is already in grp.cosets.product-fibres and grp.cosets.finite-subgroup-product-cardinality and their proofs.",
-      "parts": ["trivial-intersection-count"]
+      "summary": "The multiplication map from the pairs onto HK splits its domain into fibres. The fibre over ab consists of the pairs (ae, e⁻¹b) with e in the intersection, checked in both directions, so all fibres have the size of the intersection, and dividing gives the size of HK. The print names e as a⁻¹h = bk⁻¹. Archē states this map back as the inverse and checks both composites. The general formula, with this route, is already in grp.cosets.product-fibres and grp.cosets.finite-subgroup-product-cardinality and their proofs.",
+      "parts": ["fibre-inverse", "fibre-inverse.proof", "trivial-intersection-count"]
     },
     "RG.p091-108.product-size.theorem": {
       "role": "passage",
@@ -35,6 +35,8 @@
     }
   },
   "successors": {
+    "fibre-inverse": "grp.cosets.product-fibre-inverse",
+    "fibre-inverse.proof": "grp.cosets.product-fibre-inverse.proof-both-compositions",
     "trivial-intersection": "grp.cosets.trivial-intersection-product-size",
     "trivial-intersection-count": "grp.cosets.trivial-intersection-product-size.proof-overlap-of-size-one"
   },

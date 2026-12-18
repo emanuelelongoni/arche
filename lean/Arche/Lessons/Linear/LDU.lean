@@ -66,13 +66,39 @@ private lemma powers {L : Matrix (Fin n) (Fin n) K} (h : UnitLower L) :
       · rw [ih i l (by omega), zero_mul]
   exact ⟨bound, Matrix.ext fun i j => bound n i j (by omega)⟩
 
-/-- lin.pivot.unit-triangular.proof — telescope on both sides. -/
+/-- lin.pivot.unit-triangular.proof — expand both products and cancel the shifted sums. -/
 private lemma inverse {L : Matrix (Fin n) (Fin n) K} (h : UnitLower L) :
     let S := ∑ k ∈ Finset.range n, (1 - L) ^ k
     L * S = 1 ∧ S * L = 1 := by
+  intro S
+  let N := 1 - L
+  let T := ∑ k ∈ Finset.range n, N ^ (k + 1)
+  have expandLeft : N * S = T := by
+    simp only [S, T, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun k _ => (pow_succ' N k).symm
+  have expandRight : S * N = T := by
+    simp only [S, T, Finset.sum_mul]
+    exact Finset.sum_congr rfl fun k _ => (pow_succ N k).symm
+  -- Split I + N + ⋯ + Nⁿ at its first term and at its last term.
+  have shifted : T + 1 = S + N ^ n := by
+    have first : ∑ k ∈ Finset.range (n + 1), N ^ k = T + 1 := by
+      rw [Finset.sum_range_succ', pow_zero]
+    have last : ∑ k ∈ Finset.range (n + 1), N ^ k = S + N ^ n :=
+      Finset.sum_range_succ _ _
+    exact first.symm.trans last
+  have cancel : S - T = 1 := by
+    have e : S = T + 1 := by rw [shifted, (powers h).2, add_zero]
+    rw [e, add_sub_cancel_left]
+  have back : L = 1 - N := (sub_sub_cancel 1 L).symm
   constructor
-  · simpa only [sub_sub_cancel, (powers h).2, sub_zero] using mul_neg_geom_sum (1 - L) n
-  · simpa only [sub_sub_cancel, (powers h).2, sub_zero] using geom_sum_mul_neg (1 - L) n
+  · calc
+      L * S = (1 - N) * S := congrArg (· * S) back
+      _ = S - N * S := by rw [sub_mul, one_mul]
+      _ = 1 := by rw [expandLeft, cancel]
+  · calc
+      S * L = S * (1 - N) := congrArg (S * ·) back
+      _ = S - S * N := by rw [mul_sub, mul_one]
+      _ = 1 := by rw [expandRight, cancel]
 
 /-- lin.pivot.unit-triangular.proof — only the constant term survives on and above the diagonal. -/
 private lemma shape {L : Matrix (Fin n) (Fin n) K} (h : UnitLower L) :
@@ -312,104 +338,5 @@ theorem zero_not_unique (K : Type*) [Field K] {n : ℕ} (hn : 2 ≤ n) :
   have zero : ∃ M : Matrix (Fin n) (Fin n) K, LDU 0 M 0 1 ∧ M ≠ 1 :=
     ⟨_, hide base ⟨0, by omega⟩ ⟨n - 1, by omega⟩ (by simp; omega) rfl⟩
   exact ⟨base, zero⟩
-
-/-- lin.pivot.ldu-symmetric.proof — identify the upper factor by transposition. -/
-theorem ldu_symmetric (a : IsUnit A) (s : Aᵀ = A) (h : LDU A L d U) :
-    U = Lᵀ ∧ A = L * diagonal d * Lᵀ := by
-  have transpose : Uᵀ * diagonal d * Lᵀ = A := by
-    simpa only [transpose_mul, diagonal_transpose, mul_assoc, s] using
-      congrArg Matrix.transpose h.2.2
-  have shapes : LDU A Uᵀ d Lᵀ :=
-    ⟨⟨fun i j => h.2.1.1 j i, h.2.1.2⟩, ⟨fun i j => h.1.1 j i, h.1.2⟩, transpose⟩
-  have «match» : U = Lᵀ := (ldu_unique a h shapes).2.2
-  exact ⟨«match», by rw [← «match», h.2.2]⟩
-
-/-- lin.pivot.ldu-symmetric.proof — the full leading block suffices. -/
-theorem ldu_symmetric_of_minors
-    (m : ∀ k : ℕ, 1 ≤ k → ∀ hk : k ≤ n,
-      (A.submatrix (Fin.castLE hk) (Fin.castLE hk)).det ≠ 0)
-    (s : Aᵀ = A) (h : LDU A L d U) : U = Lᵀ ∧ A = L * diagonal d * Lᵀ := by
-  have minors : IsUnit A := minors m
-  exact ldu_symmetric minors s h
-
-/-- lin.pivot.ldu-example.witness — the displayed product and the first-column obstruction. -/
-theorem printed_example (K : Type*) [Field K] :
-    let A : Matrix (Fin 2) (Fin 2) K := !![0, 0; 1, 2]
-    let P : Matrix (Fin 2) (Fin 2) K := !![0, 0; 1, 1]
-    let Q : Matrix (Fin 2) (Fin 2) K := !![1, 1; 0, 1]
-    (P * Q = A ∧ UnitUpper Q ∧ (∀ i j, i < j → P i j = 0) ∧ ¬ UnitLower P) ∧
-    ¬ ∃ L d U, LDU A L d U := by
-  intro A P Q
-  have display : P * Q = A ∧ UnitUpper Q ∧ (∀ i j, i < j → P i j = 0) ∧ ¬ UnitLower P := by
-    refine ⟨?_, ⟨?_, ?_⟩, ?_, ?_⟩
-    · ext i j
-      fin_cases i <;> fin_cases j <;> norm_num [A, P, Q, Matrix.mul_apply, Fin.sum_univ_two]
-    · intro i j b
-      fin_cases i <;> fin_cases j <;> first | rfl | exact absurd b (by decide)
-    · intro i; fin_cases i <;> rfl
-    · intro i j b
-      fin_cases i <;> fin_cases j <;> first | rfl | exact absurd b (by decide)
-    · intro h
-      exact zero_ne_one (h.2 0)
-  have column (L U : Matrix (Fin 2) (Fin 2) K) (d : Fin 2 → K) (u : UnitUpper U)
-      (i : Fin 2) : (L * diagonal d * U) i 0 = L i 0 * d 0 := by
-    simp [Matrix.mul_apply, Fin.sum_univ_two, u.2, u.1 1 0 (by decide)]
-  have contradiction : ¬ ∃ L d U, LDU A L d U := by
-    rintro ⟨L, d, U, l, u, e⟩
-    have top := column L U d u 0
-    have bot := column L U d u 1
-    rw [e, l.2, one_mul] at top
-    rw [e, ← top, show A 0 0 = 0 by rfl, mul_zero] at bot
-    exact one_ne_zero bot
-  exact ⟨display, contradiction⟩
-
-/-- lin.pivot.ldu-zero-first.proof — the rank-one repair forces its zero to come first. -/
-theorem zero_first (K : Type*) [Field K] :
-    let B : Matrix (Fin 2) (Fin 2) K := !![0, 0; 0, 1]
-    let v : Fin 2 → K := ![0, 1]
-    (B.rank = 1 ∧ (B.submatrix (Fin.castLE (show 1 ≤ 2 by decide))
-      (Fin.castLE (show 1 ≤ 2 by decide))).det = 0 ∧ diagonal v = B ∧ LDU B 1 v 1) ∧
-    ∀ L d U, LDU B L d U → diagonal d = B ∧
-      ¬ (∀ i j, i < j → d i = 0 → d j = 0) := by
-  intro B v
-  have factor : B.rank = 1 ∧ (B.submatrix (Fin.castLE (show 1 ≤ 2 by decide))
-      (Fin.castLE (show 1 ≤ 2 by decide))).det = 0 ∧ diagonal v = B ∧ LDU B 1 v 1 := by
-    have db : diagonal v = B := by
-      ext i j
-      fin_cases i <;> fin_cases j <;> simp [v, B]
-    refine ⟨?_, ?_, db, ⟨fun i j a => by simp [a.ne], by simp⟩,
-      ⟨fun i j a => by simp [a.ne'], by simp⟩, by rw [one_mul, mul_one, db]⟩
-    · have line : Submodule.span K (Set.range B.row) = Submodule.span K {B.row 1} := by
-        apply le_antisymm
-        · apply Submodule.span_le.mpr
-          rintro _ ⟨i, rfl⟩
-          fin_cases i
-          · have row0 : B.row 0 = 0 := by funext j; fin_cases j <;> rfl
-            exact row0.symm ▸ (Submodule.zero_mem _)
-          · exact Submodule.subset_span (Set.mem_singleton _)
-        · exact Submodule.span_mono (Set.singleton_subset_iff.mpr ⟨1, rfl⟩)
-      rw [← finrank_span_range_row, line]
-      exact finrank_span_singleton (fun e => one_ne_zero (congrFun e 1))
-    · rw [det_fin_one]; rfl
-  have entries (L U : Matrix (Fin 2) (Fin 2) K) (d : Fin 2 → K)
-      (l : UnitLower L) (u : UnitUpper U) :
-      (L * diagonal d * U) 0 0 = d 0 ∧
-      (L * diagonal d * U) 1 1 = L 1 0 * d 0 * U 0 1 + d 1 := by
-    simp [Matrix.mul_apply, Fin.sum_univ_two, l.2, u.2, l.1 0 1 (by decide)]
-  refine ⟨factor, ?_⟩
-  rintro L d U ⟨l, u, e⟩
-  have diagonal : d 0 = 0 ∧ d 1 = 1 := by
-    obtain ⟨a, b⟩ := entries L U d l u
-    rw [e] at a b
-    change 0 = d 0 at a
-    rw [← a, mul_zero, zero_mul, zero_add] at b
-    exact ⟨a.symm, b.symm⟩
-  have dv : d = v := by
-    funext i
-    fin_cases i
-    · exact diagonal.1
-    · exact diagonal.2
-  exact ⟨dv ▸ factor.2.2.1, fun last =>
-    one_ne_zero (diagonal.2.symm.trans (last 0 1 (by decide) diagonal.1))⟩
 
 end Arche.Lessons.Linear.LDU

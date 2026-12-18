@@ -26,11 +26,14 @@ source:
 proves: ring.witt.centre-field
 lean:
   path: lean/Arche/Lessons/Rings/Centralisers.lean
-  declaration: Arche.Witt.centreField
-  scope: For a ring with 0 ≠ 1 in which every nonzero element is a two-sided unit, and for any subring C
-    whose members are exactly the central elements, C is a field (IsField). That such a subring exists
-    is centreSubring. The haves commutative, nonzero, inverse_central and inverse_inside are steps 1 to
-    4. The calculation in inverse_central multiplies cr = rc by the inverse on both sides.
+  declaration: Arche.Witt.divisionRingCentre
+  scope: >-
+    The exact statement. For a ring with 0 ≠ 1 in which every nonzero element is a two-sided unit, there
+    is a subring C whose members are exactly the central elements, and C is a field (IsField). The have
+    subring is the first sentence of step 1, from Arche.Witt.centreSubring. The rest is
+    Arche.Witt.centreField applied to C, whose haves commutative, nonzero, inverse_central and
+    inverse_inside are the end of step 1 and steps 2 to 4. The calculation in inverse_central multiplies
+    cr = rc by the inverse on both sides.
 references:
 - arche.witt.centre-solution
 - ring.witt.literal-centre.witness

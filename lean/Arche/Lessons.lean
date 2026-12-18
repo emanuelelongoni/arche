@@ -58,6 +58,7 @@ import Arche.Lessons.Foundations.GroupAxioms
 import Arche.Lessons.Foundations.MixedSheet
 import Arche.Lessons.Foundations.OrderOfElement
 import Arche.Lessons.Foundations.OrderOfPower
+import Arche.Lessons.Foundations.RationalGenerators
 import Arche.Lessons.Foundations.SubgroupLattice
 import Arche.Lessons.Foundations.Subgroups
 import Arche.Lessons.Foundations.SubgroupsOfCyclic

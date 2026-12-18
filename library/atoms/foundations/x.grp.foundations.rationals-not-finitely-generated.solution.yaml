@@ -26,6 +26,15 @@ source:
   path: library/sources/RG.x6.14.json
   part: b-solution
 solves: x.grp.foundations.rationals-not-finitely-generated
+lean:
+  path: lean/Arche/Lessons/Foundations/RationalGenerators.lean
+  declaration: Arche.Lessons.Foundations.RationalGenerators.not_finitely_generated
+  scope: For every list of rationals, the empty list included, 1/(2N) lies outside the generated subgroup
+    and that subgroup is not ℚ. Hence ℚ is not finitely generated. There is no hypothesis. N is the product
+    of the denominators in lowest terms, which is one choice of the pᵢ/qᵢ in the prose. The have denominator
+    is step 1, from denominator_spec. The have bound is step 2, from the subgroup multiples and closure_bound.
+    The have escape is step 3, from half_not_mem. The separate theorem empty_list records N = 1, the zero
+    subgroup, L = ℤ and the escape of 1/2.
 techniques:
 - atom: tech.clear-denominators
   citation: Steps 1 and 2 place the generated subgroup inside the multiples of 1/N. That these form a

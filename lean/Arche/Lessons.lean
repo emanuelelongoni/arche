@@ -125,6 +125,7 @@ import Arche.Lessons.Rings.Spectrum
 import Arche.Lessons.Rings.ForcedMaps
 import Arche.Lessons.Rings.Content
 import Arche.Lessons.Rings.IdealChains
+import Arche.Lessons.Topology.KernelPair
 import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
 import Arche.Lessons.Loops

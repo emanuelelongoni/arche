@@ -37,6 +37,16 @@ requires:
   capability: apply
   reason: Add and scale rows entry by entry to compute a linear combination in one column.
 proves: lin.pivot.first
+lean:
+  path: lean/Arche/Lessons/Linear/PivotPositions.lean
+  declaration: Arche.Lessons.Linear.PivotPositions.firstPositions
+  scope: All three parts for every reduced m by n matrix over every field, with m or n allowed to be zero
+    and a second matrix with any number of rows in part 3. The lemmas occurs, later, least, alone, position,
+    zero and recover are the steps of the same name. Here least takes the minimum index of a nonzero row
+    with a nonzero coefficient, alone gives the entry of the combination in every column up to the pivot,
+    and recover applies part 1 to both matrices without the uniqueness of the reduced form. The condition
+    on the rest of a pivot column is used only at the pivot itself, to read the entry 1. Says nothing
+    about row reduction or the existence of a reduced form.
 steps:
 - id: occurs
   output: A nonzero row is itself a vector of the row space, and its first nonzero position is its pivot

@@ -15,7 +15,7 @@ body: |-
 
   *Step 4: only $64$ remains.* For the orders $16$, $32$ and $64$ the number $\lvert D \rvert - 1$ is $15$, $31$ and $63$. Of these only $63$ is a multiple of $9$. So $\lvert D \rvert = 64 = \lvert R \rvert$, and a subset of the finite set $R$ with as many elements as $R$ is $R$. Therefore $D = R$. $\blacksquare$
 
-  *Where the hypotheses enter.* The order $64$ gives the list in step 1. The order of $G$ is used twice, in steps 2 and 3. Step 2 cannot be dropped, because $\lvert D \rvert = 1$ also makes $\lvert D \rvert - 1 = 0$ a multiple of $9$. The division condition on $D$ is used in step 3 to count $D^\times$. The division condition on $R$ and the commutativity of $G$ are part of the exercise, but this part does not need them.
+  *Where the hypotheses enter.* The order $64$ gives the list in step 1. The order of $G$ is used twice, in steps 2 and 3. Steps 1 and 3 alone would also allow $\lvert D \rvert = 1$, since $0$ is a multiple of $9$. Step 2 excludes this order. The division condition on $D$ is used in step 3 to count $D^\times$. The division condition on $R$ and the commutativity of $G$ are part of the exercise, but this part does not need them.
 source:
   path: library/sources/A.xIV.2.17.json
   part: unique-solution
@@ -55,3 +55,15 @@ steps:
   - additive
   - room
   - multiplicative
+lean:
+  path: lean/Arche/Lessons/Rings/WittSixtyFour.lean
+  declaration: Arche.Witt.onlyWholeRing
+  scope: >-
+    For a ring R with identity of order 64 in which every nonzero element is a unit, a subgroup G of
+    order 9 of its unit group, and a subring D that contains G and in which every nonzero element is
+    a unit of D, the subring D is all of R. The division condition on R is stated and not used, and
+    commutativity of G is not assumed. The haves follow the steps. Step 1 is additive, with Lagrange's
+    theorem for (D,+). Step 2 is room, with nonzero for 0 ∉ G and the private lemma distinct64 for
+    0 ≠ 1. Step 3 is multiplicative: count uses Arche.Witt.unitsIff in the ring D, lift is the
+    injective homomorphism from G into the units of D, and Lagrange's theorem is applied to its range.
+    Step 4 is whole, followed by the comparison of finite orders.

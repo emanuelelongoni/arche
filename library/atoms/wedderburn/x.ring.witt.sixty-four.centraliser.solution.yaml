@@ -52,3 +52,15 @@ steps:
   - inverse-commutes
 - id: contains
   output: G is commutative, so G lies in Z.
+lean:
+  path: lean/Arche/Lessons/Rings/WittSixtyFour.lean
+  declaration: Arche.Witt.nineCentraliser
+  scope: >-
+    For a ring R with identity of order 64 in which every nonzero element is a unit, and a subgroup G
+    of order 9 of its unit group whose elements commute in R, there is a subring Z whose members are
+    exactly the r with gr = rg for all g in G. Every nonzero element of Z is a unit of Z, 0 ≠ 1 in Z,
+    and Z contains G. The order of G is stated and not used. The haves follow the steps. Step 1 is
+    subring, the intersection of the subrings from Arche.Witt.centraliserSubring. Step 2 is
+    inverse_commutes, which fixes the inverse u before taking g and then applies
+    Arche.Witt.centraliserInverse. Step 3 is division. Step 4 is contains, the only use of
+    commutativity of G.

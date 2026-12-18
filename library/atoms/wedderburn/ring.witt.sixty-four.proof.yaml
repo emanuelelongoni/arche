@@ -71,3 +71,12 @@ steps:
   inputs:
   - ring.witt.centre-subring
   - ring.witt.centre-field
+lean:
+  path: lean/Arche/Lessons/Rings/WittSixtyFour.lean
+  declaration: Arche.Witt.sixtyFourCommutative
+  scope: >-
+    Every ring with identity of order 64 in which every nonzero element is a unit is commutative.
+    There is no hypothesis of nontriviality and none on G. The haves follow the steps. Step 1 is nine,
+    from Arche.Witt.nineUnits. Step 2 is unique, from Arche.Witt.onlyWholeRing, for every division
+    subring containing G. Step 3 is central, from Arche.Witt.nineCentraliser and unique. Step 4 is
+    centre, from Arche.Witt.centreSubring, Arche.Witt.centreField and a second use of unique.

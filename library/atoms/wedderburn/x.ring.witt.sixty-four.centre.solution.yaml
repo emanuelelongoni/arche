@@ -55,3 +55,13 @@ steps:
   - centre-division
   inputs:
   - x.ring.witt.sixty-four.unique.solution
+lean:
+  path: lean/Arche/Lessons/Rings/WittSixtyFour.lean
+  declaration: Arche.Witt.nineCentral
+  scope: >-
+    For a ring R with identity of order 64 in which every nonzero element is a unit, and a subgroup G
+    of order 9 of its unit group whose elements commute in R, every element of G commutes with all of
+    R, and R is commutative. Step 1 is central, from Arche.Witt.nineCentraliser and
+    Arche.Witt.onlyWholeRing. Step 2 is centre_division, through the private lemma centreUnits64,
+    which applies Arche.Witt.centreSubring and Arche.Witt.centreField. Step 3 is whole, from
+    Arche.Witt.onlyWholeRing for the centre.

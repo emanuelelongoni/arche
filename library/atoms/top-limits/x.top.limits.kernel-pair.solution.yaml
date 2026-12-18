@@ -1,0 +1,81 @@
+id: x.top.limits.kernel-pair.solution
+kind: solution
+cluster: top-limits
+status: draft
+body: |-
+  *Idea.* The points of $R$ are the pairs that $f$ identifies, so the equation $k \circ r_1 = k \circ r_2$ says that $k$ identifies them too. That builds the function $h$ on points. The continuity of $h$ then follows from that of $k$, because a subset of $S$ is open exactly when its inverse image in $X$ is open.
+
+  *Step 1: the objects and arrows belong to Top.* The inverse image under $f$ of $\emptyset$, of $S$, of a union and of a finite intersection is $\emptyset$, $X$, the union and the intersection of the inverse images. So the rule for open sets does define a topology on $S$. If $U \subseteq S$ is open then $f^{-1}(U)$ is open by that rule, hence $f$ is continuous. Each $r_i$ is the inclusion $R \to X \times X$ followed by a product projection, and both are continuous.
+
+  *Step 2: $f$ sends the two projections to the same map.* At $(x, x') \in R$ the two composites $f \circ r_1$ and $f \circ r_2$ take the values $f(x)$ and $f(x')$, which are equal by the definition of $R$. This proves part 1.
+
+  Now let $k : X \to Z$ be continuous with $k \circ r_1 = k \circ r_2$.
+
+  *Step 3: $k$ is constant on the fibres of $f$.* Suppose $f(x) = f(x')$. Then $(x, x')$ belongs to $R$, and evaluating $k \circ r_1 = k \circ r_2$ there gives $k(x) = k(x')$.
+
+  *Step 4: $k$ descends to a function.* Given $s \in S$, choose $x$ with $f(x) = s$, which exists because $f$ is surjective, and put $h(s) = k(x)$. By step 3 any other choice of $x$ gives the same value, so $h : S \to Z$ is well defined. Taking $s = f(x)$ shows $h(f(x)) = k(x)$ for every $x \in X$, that is, $h \circ f = k$.
+
+  *Step 5: $h$ is continuous.* This is where the topology on $S$ is used. Let $W \subseteq Z$ be open. Then
+  $$f^{-1}(h^{-1}(W)) = (h \circ f)^{-1}(W) = k^{-1}(W),$$
+  and this is open in $X$ because $k$ is continuous. By the definition of the quotient topology, $h^{-1}(W)$ is open in $S$.
+
+  *Step 6: $h$ is the only one.* Let $h' : S \to Z$ also satisfy $h' \circ f = k$. Every $s \in S$ is $f(x)$ for some $x$, so $h'(s) = h'(f(x)) = k(x) = h(f(x)) = h(s)$. Hence $h' = h$, and part 2 is proved. $\blacksquare$
+
+  *Where the hypotheses enter.* Surjectivity gives $h$ a value at every point in step 4 and determines that value in step 6. The quotient topology is used in both directions: step 1 needs the inverse image of an open set to be open, and step 5 needs a set with open inverse image to be open. The topology on $R$ matters only for the continuity of $r_1$ and $r_2$. Steps 3 and 4 use $k$ as a function, and its continuity enters in step 5 alone. Step 6 does not use the continuity of $h'$, so $h$ is the only function of any kind with $h \circ f = k$. If $X$ is empty then so is $S$, and every step still holds.
+source:
+  path: library/sources/B.x1.12.json
+  part: intact.solution
+solves: x.top.limits.kernel-pair
+lean:
+  path: lean/Arche/Lessons/Topology/KernelPair.lean
+  declaration: Arche.Lessons.Topology.KernelPair.topCoequaliser
+  scope: Both parts of the problem for every space X, every set S in the same universe and every surjection,
+    with no further hypothesis. S carries the explicit topology quotientSpace, whose fields are the first
+    half of step 1, and R the subspace topology of the product. The targets Z range over all spaces of that
+    universe. The haves arrows, commutes, fibres, descend, continuousH and unique are steps 1 to 6. The
+    set identity of step 5 is the have pullback. Unique compares arbitrary functions, as in step 6.
+references:
+- arche.kernel-pair.top
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: Check the rules for open sets in step 1 and test maps by inverse images of open sets in steps
+    1 and 5.
+- atom: top.limits.quoted-subspace
+  capability: apply
+  reason: The inclusion of R into X × X is continuous in step 1.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: The two projections from X × X are continuous in step 1.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Evaluate equal composites at a pair of R in steps 2 and 3, and at a point of X in steps 4 and
+    6.
+- atom: cat.quotients.bijection
+  capability: apply
+  reason: Choose a point over each member of S in steps 4 and 6.
+steps:
+- id: arrows
+  output: The rule for open sets is a topology on S, and f, r₁ and r₂ are continuous.
+- id: commutes
+  output: f ∘ r₁ = f ∘ r₂.
+- id: fibres
+  output: If k ∘ r₁ = k ∘ r₂ then f(x) = f(x') implies k(x) = k(x').
+- id: descend
+  output: There is a function h from S to Z with h ∘ f = k.
+  after:
+  - fibres
+- id: continuous
+  output: For W open in Z the set h⁻¹(W) is open in S, since f⁻¹(h⁻¹(W)) = k⁻¹(W).
+  after:
+  - arrows
+  - descend
+- id: unique
+  output: Any function h' with h' ∘ f = k equals h.
+  after:
+  - descend
+relations:
+- relation: same-idea-as
+  target: top.limits.pushout.factor.proof
+  reason: Both define the map on representatives and then read its continuity from the quotient topology.
+    There the quotient map test is quoted. Here the one direction needed is proved in step 5.

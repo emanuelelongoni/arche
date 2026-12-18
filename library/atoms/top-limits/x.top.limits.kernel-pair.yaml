@@ -1,0 +1,39 @@
+id: x.top.limits.kernel-pair
+kind: problem
+cluster: top-limits
+status: draft
+body: |-
+  Let $X$ be a topological space, $S$ a set and $f : X \to S$ a surjective function. Give $S$ the *quotient topology* of $f$: a subset $U \subseteq S$ is open exactly when $f^{-1}(U)$ is open in $X$. Let
+  $$R = \lbrace (x, x') \in X \times X : f(x) = f(x') \rbrace$$
+  with the subspace topology from the product $X \times X$, and let $r_1, r_2 : R \to X$ be the two projections, $r_1(x, x') = x$ and $r_2(x, x') = x'$.
+
+  Show that $f : X \to S$ is a coequaliser of $r_1$ and $r_2$ in the category Top of topological spaces and continuous maps. Explicitly:
+
+  1. the maps $r_1$, $r_2$ and $f$ are continuous, and $f \circ r_1 = f \circ r_2$;
+  2. for every topological space $Z$ and every continuous $k : X \to Z$ with $k \circ r_1 = k \circ r_2$ there is exactly one continuous $h : S \to Z$ with $h \circ f = k$.
+
+  The space $X$ may be empty.
+source:
+  path: library/sources/B.x1.12.json
+  part: intact
+task:
+  level: 2
+  marking: judged
+  form: prove
+references:
+- B.x1.12
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Both conditions are about continuous maps, and the quotient topology is a family of open sets.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: The map f is assumed to reach every member of S.
+- atom: cat.forks.cofork
+  capability: read
+  reason: The same universal test, here with continuous maps in place of arbitrary functions.
+relations:
+- relation: same-idea-as
+  target: cat.forks.kernel-pair
+  reason: That statement treats the projections from the related pairs of an equivalence relation in Set.
+    Here the relation is equality of values of f, and every map in the universal test must be continuous.

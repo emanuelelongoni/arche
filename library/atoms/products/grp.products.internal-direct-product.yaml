@@ -36,3 +36,16 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: read
   reason: The internal criterion refers to normal factors.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Both parts use the definition of the internal direct product of two subgroups.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: The last paragraph needs that the product set HK of two normal subgroups is a subgroup.
+lean:
+  path: lean/Arche/Lessons/Products/InternalProductRecognition.lean
+  declaration: Arche.Lessons.Products.InternalProductRecognition.product_of_normal_factors
+  scope: The last paragraph only. For normal H and K with trivial intersection, and no assumption that HK
+    = G, the set HK is a subgroup, the four conditions hold inside it, and (h, k) ↦ hk is an isomorphism from
+    H × K onto it, by part 1 applied to HK. Parts 1 and 2 are certified with the proof, by product_recognition,
+    and the identity case by external_is_internal.

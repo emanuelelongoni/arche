@@ -63,6 +63,9 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Check that the image of a normal subgroup under the isomorphism is normal.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Check that the multiplication map respects products, and read off its kernel and image.
 steps:
 - id: commute
   output: Every element of H commutes with every element of K.
@@ -89,3 +92,13 @@ steps:
     and B → K.
   after:
   - coordinate-factors
+lean:
+  path: lean/Arche/Lessons/Products/InternalProductRecognition.lean
+  declaration: Arche.Lessons.Products.InternalProductRecognition.product_recognition
+  scope: Parts 1 and 2 for arbitrary groups, with the formulas for the multiplication map and for the restricted
+    isomorphisms a ↦ θ(a, e) and b ↦ θ(e, b). Step commute is commute, homomorphism is homomorphism, kernel
+    is kernel with trivial_kernel and injective, image is image, coordinate-factors is coordinate_factors,
+    and transport is transport with the last two components. That images of normal subgroups and of intersections
+    behave as written is taken from Mathlib's Normal.map and map_inf. In the same file external_is_internal
+    is the case where θ is the identity, and product_of_normal_factors is the last paragraph of the statement,
+    without HK = G.

@@ -115,6 +115,7 @@ import Arche.Lessons.CubeRoutes
 import Arche.Lessons.Indets
 import Arche.Lessons.Fixing
 import Arche.Lessons.TowerReturn
+import Arche.Lessons.Rings.Centralisers
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.ZeroDivisors
 import Arche.Lessons.Rings.SequenceRings

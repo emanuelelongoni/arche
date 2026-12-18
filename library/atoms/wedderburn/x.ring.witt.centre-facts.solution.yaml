@@ -14,6 +14,13 @@ source:
   path: library/sources/A.xIII.2.9.json
   part: solution
 solves: x.ring.witt.centre-facts
+lean:
+  path: lean/Arche/Lessons/Rings/Centralisers.lean
+  declaration: Arche.Witt.centreFacts
+  scope: One subring C of an arbitrary ring with identity, with exactly the central elements as members,
+    which is a field when 0 ≠ 1 and every nonzero element of the ring is a unit. The have subring
+    applies centreSubring and the have field applies centreField to the same C. The remark on the
+    one-element ring is certified separately by Arche.Witt.zeroRing.
 references:
 - arche.witt.centre-solution
 - x.ring.witt.centre-facts.subring.solution

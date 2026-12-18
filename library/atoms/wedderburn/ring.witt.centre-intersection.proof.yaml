@@ -1,0 +1,25 @@
+id: ring.witt.centre-intersection.proof
+kind: proof
+cluster: wedderburn
+status: draft
+body: |-
+  *Idea.* A centraliser $Z(x)$ records one equation, the one for $x$. The centre asks for the equations of all $x$ at once, and an intersection over all $x$ asks for exactly that.
+
+  *Step 1: the centre lies in every centraliser.* Let $c \in C$ and let $x \in R$ be arbitrary. Centrality of $c$, used for the single element $r = x$, gives $cx = xc$. Read from right to left this is $xc = cx$, so $c \in Z(x)$. As $x$ was arbitrary, $c \in \bigcap_{x} Z(x)$.
+
+  *Step 2: an element of every centraliser is central.* Let $c \in \bigcap_{x} Z(x)$ and let $r \in R$. The index $x$ runs over all of $R$, so $x = r$ is one of the choices. From $c \in Z(r)$ we get $rc = cr$, that is, $cr = rc$. This holds for every $r \in R$, so $c \in C$.
+
+  The two inclusions give $C = \bigcap_{x \in R} Z(x)$. $\blacksquare$
+
+  *Where the hypotheses enter.* Step 2 needs the intersection to run over every element of $R$: the equation for $r$ is found in $Z(r)$. Neither step uses addition, associativity or an inverse.
+source:
+  path: library/sources/A.xIII.2.10.json
+  part: intersection-proof
+proves: ring.witt.centre-intersection
+references:
+- arche.witt.centraliser-solution
+steps:
+- id: central-in-all
+  output: If c is central, then xc = cx for each x, so c lies in every Z(x).
+- id: in-all-central
+  output: If c lies in every Z(x), the choice x = r gives cr = rc for each r, so c is central.

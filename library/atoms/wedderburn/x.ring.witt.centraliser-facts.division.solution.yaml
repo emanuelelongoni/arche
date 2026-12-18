@@ -1,0 +1,17 @@
+id: x.ring.witt.centraliser-facts.division.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  By the first part $Z(x)$ is a subring of $R$. Let $y \in Z(x)$ be nonzero and let $u$ be its two-sided inverse in $R$. Multiply $xy = yx$ by $u$ on the left and on the right. Since $yu = 1$ and $uy = 1$, this gives $ux = xu$, so $u \in Z(x)$. Thus every nonzero element of $Z(x)$ has its two-sided inverse inside $Z(x)$, which is the condition for a division ring. If $0 \ne 1$ in $R$, the same holds in $Z(x)$, which has the same $0$ and $1$. The steps are explained in [[ring.witt.centraliser-division.proof]].
+source:
+  path: library/sources/A.xIII.2.10.json
+  part: division-solution
+solves: x.ring.witt.centraliser-facts.division
+references:
+- arche.witt.centraliser-solution
+- ring.witt.centraliser-division.proof
+requires:
+- atom: ring.witt.centraliser-division.proof
+  capability: apply
+  reason: Follow its four steps in order for the division ring of the exercise.

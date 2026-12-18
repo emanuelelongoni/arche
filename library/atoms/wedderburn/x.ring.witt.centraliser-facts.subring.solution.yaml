@@ -1,0 +1,17 @@
+id: x.ring.witt.centraliser-facts.subring.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  Fix $x \in R$ and let $r$ and $s$ commute with $x$. First, $0$ and $1$ commute with $x$. Next, $x(r-s) = xr - xs = rx - sx = (r-s)x$, so $Z(x)$ contains $0$ and is closed under differences, and it is a subgroup of $(R,+)$. Last, $x(rs) = (rx)s = r(sx) = (rs)x$, so $Z(x)$ is closed under products. Therefore $Z(x)$ is a subring. Both $R$ and $x$ were arbitrary. The three steps are explained in [[ring.witt.centraliser-subring.proof]].
+source:
+  path: library/sources/A.xIII.2.10.json
+  part: subring-solution
+solves: x.ring.witt.centraliser-facts.subring
+references:
+- arche.witt.centraliser-solution
+- ring.witt.centraliser-subring.proof
+requires:
+- atom: ring.witt.centraliser-subring.proof
+  capability: apply
+  reason: Follow its three steps in order for the ring and the element of the exercise.

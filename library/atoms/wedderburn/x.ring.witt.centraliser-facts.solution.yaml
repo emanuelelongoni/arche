@@ -1,0 +1,53 @@
+id: x.ring.witt.centraliser-facts.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  For $x \in R$ let $Z(x)$ be the set of elements of $R$ that commute with $x$. The three parts concern the same sets $Z(x)$.
+
+  1. *Each $Z(x)$ is a subring.* It contains $0$ and $1$, and $x$ can be carried past a difference or a product of elements that commute with it. This is [[x.ring.witt.centraliser-facts.subring.solution]].
+
+  2. *The intersection of all the $Z(x)$ is the centre.* To lie in every $Z(x)$ is to commute with every $x \in R$. This is [[x.ring.witt.centraliser-facts.intersection.solution]].
+
+  3. *If $R$ is a division ring, so is each $Z(x)$.* By part 1 it is a ring. The inverse in $R$ of a nonzero element of $Z(x)$ is again in $Z(x)$. This is [[x.ring.witt.centraliser-facts.division.solution]].
+
+  *The range of each part.* Parts 1 and 2 hold for every ring with identity. Part 3 reads a division ring as a ring whose nonzero elements are all two-sided units, so it allows the one-element ring. If $0 \ne 1$ is also required of a division ring, part 3 still holds, because $Z(x)$ has the $0$ and the $1$ of $R$.
+source:
+  path: library/sources/A.xIII.2.10.json
+  part: solution
+solves: x.ring.witt.centraliser-facts
+references:
+- arche.witt.centraliser-solution
+- x.ring.witt.centraliser-facts.subring.solution
+- x.ring.witt.centraliser-facts.intersection.solution
+- x.ring.witt.centraliser-facts.division.solution
+requires:
+- atom: ring.witt.centraliser-subring.proof
+  capability: apply
+  reason: Part 1 is this argument for an arbitrary ring and an arbitrary element.
+- atom: ring.witt.centre-intersection.proof
+  capability: apply
+  reason: Part 2 is this argument for the centralisers found in part 1.
+- atom: ring.witt.centraliser-division.proof
+  capability: apply
+  reason: Part 3 is this argument, applied to each subring found in part 1.
+- atom: ring.witt.division-literal
+  capability: read
+  reason: Part 3 uses the inverse condition on nonzero elements, which the one-element ring satisfies.
+steps:
+- id: subring
+  output: Each Z(x) is a subring of R, with no hypothesis beyond the ring axioms.
+  inputs:
+  - ring.witt.centraliser-subring.proof
+- id: intersection
+  output: The intersection of the Z(x) over all x in R is the centre.
+  after:
+  - subring
+  inputs:
+  - ring.witt.centre-intersection.proof
+- id: division
+  output: If every nonzero element of R is a two-sided unit, the same holds in each Z(x), and 0 ≠ 1 passes from R to Z(x).
+  after:
+  - subring
+  inputs:
+  - ring.witt.centraliser-division.proof

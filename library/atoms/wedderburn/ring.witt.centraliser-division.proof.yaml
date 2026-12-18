@@ -1,0 +1,53 @@
+id: ring.witt.centraliser-division.proof
+kind: proof
+cluster: wedderburn
+status: draft
+body: |-
+  *Idea.* A nonzero element $y$ of the centraliser has an inverse in the whole ring. Multiplying $xy = yx$ by that inverse on both sides turns it into the same equation for the inverse, so the inverse already lies in the centraliser.
+
+  Let $R$ be a ring in which every nonzero element is a two-sided unit, let $x \in R$, and let $Z(x) = \lbrace r \in R : xr = rx \rbrace$.
+
+  *Step 1: $Z(x)$ is a ring.* It is a subring of $R$ by [[ring.witt.centraliser-subring]], with the operations and the identity of $R$.
+
+  *Step 2: the inverse commutes with $x$.* This is the step that carries the argument. Let $y \in Z(x)$ with $y \ne 0$. The condition on $R$ gives $u \in R$ with $uy = 1 = yu$. Multiply $xy = yx$ by $u$ on the left and on the right:
+  $$u(xy)u = u(yx)u.$$
+  The left side is $(ux)(yu) = ux$, by $yu = 1$. The right side is $(uy)(xu) = xu$, by $uy = 1$. So $xu = ux$, and $u \in Z(x)$.
+
+  *Step 3: $y$ is a unit of $Z(x)$.* The elements $y$, $u$ and $1$ lie in $Z(x)$, and both $uy = 1$ and $yu = 1$ hold there, because the multiplication is that of $R$. So $u$ is a two-sided inverse of $y$ inside $Z(x)$.
+
+  Thus $Z(x)$ is a ring in which every nonzero element is a two-sided unit. It is a division ring.
+
+  *Step 4: distinct identities are inherited.* If the definition of a division ring also asks for $0 \ne 1$, then that condition passes from $R$ to $Z(x)$, since both rings have the same $0$ and the same $1$. $\blacksquare$
+
+  *Where the hypotheses enter.* The division ring condition is used once, in step 2, to obtain $u$. Both equations $uy = 1$ and $yu = 1$ are used there, one on each side of the display. The element $x$ may be $0$, since it is never inverted.
+source:
+  path: library/sources/A.xIII.2.10.json
+  part: division-proof
+proves: ring.witt.centraliser-division
+references:
+- arche.witt.centraliser-solution
+requires:
+- atom: ring.witt.centraliser-subring
+  capability: apply
+  reason: Step 1 starts from the fact that Z(x) is a ring under the inherited operations, with the identity of R.
+- atom: ring.witt.division-literal
+  capability: apply
+  reason: Step 2 takes a two-sided inverse in R of a nonzero element, and step 3 checks the same condition in Z(x).
+steps:
+- id: subring
+  output: Z(x) is a ring with the operations, the zero and the identity of R.
+  inputs:
+  - ring.witt.centraliser-subring
+- id: inverse-commutes
+  output: If xy = yx and uy = 1 = yu, then multiplying by u on both sides gives ux = xu.
+  inputs:
+  - ring.witt.division-literal
+- id: inverse-inside
+  output: The inverse u lies in Z(x), so every nonzero element of Z(x) is a unit of Z(x).
+  after:
+  - subring
+  - inverse-commutes
+- id: distinct
+  output: If 0 ≠ 1 in R then 0 ≠ 1 in Z(x).
+  after:
+  - subring

@@ -1,0 +1,31 @@
+id: grp.actions.orbit-size-divides-group-order
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Corollary (the size of an orbit as a quotient).** Let a finite group $G$ act on a set $X$, and let $x \in X$. Then the orbit $G \cdot x$ is finite,
+
+  $$|G \cdot x| = \frac{|G|}{|G_x|} ,$$
+
+  and $|G \cdot x|$ divides $|G|$. The set $X$ may be infinite.
+source:
+  path: library/sources/RG.p224-236.orbit-stabiliser.json
+  part: quotient-and-divisor
+references:
+- RG.p224-236.orbit-stabiliser
+- RG.p224-236.orbit-stabiliser.theorem
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The corollary is about the size of one orbit.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The denominator is the order of the subgroup fixing x.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The quotient is formed from the orders of G and of the stabiliser.
+relations:
+- relation: contrasts-with
+  target: grp.actions.false-orbit-size-divides-set
+  reason: The size of an orbit divides the order of the acting group. It need not divide the size of the set
+    acted on.

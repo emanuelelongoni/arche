@@ -1,0 +1,29 @@
+id: cat.forks.scheme-law
+kind: statement
+cluster: cat-forks
+status: draft
+body: |-
+  Let $\sim$ be an equivalence relation on a set $Y$ and let $q : Y \to Q$ be a map of sets. Then $(Q, q)$ is a scheme for quotienting $Y$ by $\sim$ if and only if
+
+  1. $q$ respects $\sim$, and
+  2. for every set $Z$ and every map $k : Y \to Z$ that respects $\sim$, there is exactly one map $u : Q \to Z$ with $u \circ q = k$.
+source:
+  path: library/sources/S.p149-152.schemes.json
+  part: law
+references:
+- S.p149-152.scheme-law
+requires:
+- atom: cat.forks.scheme
+  capability: read
+  reason: The left side of the equivalence is the three clauses of the definition.
+- atom: cat.forks.respects
+  capability: read
+  reason: To respect a relation is to take equal values on related elements.
+- atom: cat.quotients.triangle
+  capability: read
+  reason: Condition 2 is a commuting triangle for each k.
+relations:
+- relation: generalises
+  target: cat.quotients.class-law
+  reason: That law is condition 2 for the projection onto classes. Here q is any map, and condition 2
+    is shown to characterise the schemes.

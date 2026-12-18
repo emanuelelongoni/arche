@@ -1,0 +1,57 @@
+id: cat.forks.scheme-law.proof
+kind: proof
+cluster: cat-forks
+status: draft
+body: |-
+  *Idea.* From a scheme, the factor $u$ is written down element by element. In the other direction condition 2 is all we have, so we choose the map $k$ to test it with. One choice gives clause (ii), from the existence of $u$. Another gives clause (iii), from its uniqueness.
+
+  **A scheme satisfies 1 and 2.** Condition 1 is clause (i). For condition 2, let $k : Y \to Z$ respect $\sim$.
+
+  *Step 1: the value of $u$ is forced.* By (iii) every member of $Q$ is $q(y)$ for some $y$, and $u \circ q = k$ requires $u(q(y)) = k(y)$. So there is at most one such $u$.
+
+  *Step 2: the forced value does not depend on $y$.* If $q(y) = q(y')$ then $y \sim y'$ by (ii), and $k(y) = k(y')$ because $k$ respects $\sim$. The rule $q(y) \mapsto k(y)$ therefore gives each member of $Q$ one value. It defines a map $u$ with $u \circ q = k$.
+
+  **Conditions 1 and 2 give a scheme.** Clause (i) is condition 1.
+
+  *Step 3: clause (ii), from existence.* Test with the projection $\pi : Y \to Y/{\sim}$ onto classes. It respects $\sim$, so condition 2 gives some $u$ with $u \circ q = \pi$. If $q(y) = q(y')$, apply $u$ to get $[y] = [y']$, hence $y \sim y'$. A map $q$ that merged two classes could not be followed by any $u$ that separates them again.
+
+  *Step 4: clause (iii), from uniqueness.* Test with the constant map $k : Y \to \lbrace 0, 1 \rbrace$, $k(y) = 0$. It respects every relation. Let $u_0 : Q \to \lbrace 0, 1 \rbrace$ be constantly $0$, and let $u_1$ be $0$ on the image of $q$ and $1$ elsewhere. Then $u_0 \circ q = k = u_1 \circ q$, so $u_0 = u_1$ by condition 2. Hence no member of $Q$ lies outside the image of $q$, and $q$ is surjective. $\blacksquare$
+
+  *Where the hypotheses enter.* Steps 1 and 2 use (iii) and (ii) respectively. Step 3 needs $\sim$ to be an equivalence relation, because the class test does. Step 4 needs a target with two different members: any two maps into a one-element set are equal, so uniqueness there says nothing about $Q$. The printed argument lets $u$ take arbitrary values off the image without naming a target. The set $\lbrace 0, 1 \rbrace$ makes that choice explicit.
+source:
+  path: library/sources/S.p149-152.schemes.json
+  part: law.proof
+references:
+- S.p149-152.scheme-law-only-if
+- S.p149-152.scheme-law-if
+requires:
+- atom: cat.forks.scheme
+  capability: apply
+  reason: Use the three clauses for one direction and establish them for the other.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: In step 2 a rule giving each member of Q exactly one value defines a map.
+- atom: cat.quotients.class-test
+  capability: apply
+  reason: In step 3 the class projection respects the relation, and equal classes come from related elements.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Evaluate u ∘ q at an element of Y.
+proves: cat.forks.scheme-law
+steps:
+- id: forced
+  output: Surjectivity of q leaves at most one u with u ∘ q = k.
+- id: defined
+  output: If q(y) = q(y') then k(y) = k(y'), so the forced rule defines u.
+  after:
+  - forced
+- id: separates
+  output: A factor of the class projection through q shows that q(y) = q(y') implies y ~ y'.
+- id: onto
+  output: Two factors of a constant map into {0, 1} agree on the image of q, so by uniqueness nothing lies
+    outside it.
+relations:
+- relation: same-idea-as
+  target: cat.quotients.class-law.proof
+  reason: Steps 1 and 2 force the value and check that it is independent of the representative, for any
+    scheme in place of the set of classes. Steps 3 and 4 have no counterpart there.

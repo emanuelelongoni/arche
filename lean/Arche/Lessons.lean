@@ -60,6 +60,7 @@ import Arche.Lessons.Foundations.GroupAxioms
 import Arche.Lessons.Foundations.MixedSheet
 import Arche.Lessons.Foundations.OrderOfElement
 import Arche.Lessons.Foundations.OrderOfPower
+import Arche.Lessons.Foundations.RationalGenerators
 import Arche.Lessons.Foundations.SubgroupLattice
 import Arche.Lessons.Foundations.Subgroups
 import Arche.Lessons.Foundations.SubgroupsOfCyclic
@@ -88,6 +89,7 @@ import Arche.Lessons.Linear.QuarterTurn
 import Arche.Lessons.Linear.PivotPositions
 import Arche.Lessons.Linear.Pivots
 import Arche.Lessons.Linear.Rail
+import Arche.Lessons.Linear.RepresentingVector
 import Arche.Lessons.Linear.Singular
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Permutations.AlternatingSimple

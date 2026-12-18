@@ -16,6 +16,7 @@ import Arche.Lessons.Category.InternalGroups
 import Arche.Lessons.Category.PairCodes
 import Arche.Lessons.Category.Polarity
 import Arche.Lessons.Category.ProductSwap
+import Arche.Lessons.Category.QuotientSchemes
 import Arche.Lessons.Category.Receipts
 import Arche.Lessons.Category.Recursion
 import Arche.Lessons.Category.RoundTrips
@@ -99,6 +100,7 @@ import Arche.Lessons.Products.Goursat
 import Arche.Lessons.Products.Holomorph
 import Arche.Lessons.Products.InfiniteProducts
 import Arche.Lessons.Products.InternalDirectProduct
+import Arche.Lessons.Products.InternalProductRecognition
 import Arche.Lessons.Products.InternalSemidirectProducts
 import Arche.Lessons.Products.ProductHomomorphisms
 import Arche.Lessons.Products.SemidirectFamilies
@@ -117,6 +119,7 @@ import Arche.Lessons.CubeRoutes
 import Arche.Lessons.Indets
 import Arche.Lessons.Fixing
 import Arche.Lessons.TowerReturn
+import Arche.Lessons.Rings.Centralisers
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.ZeroDivisors
 import Arche.Lessons.Rings.SequenceRings

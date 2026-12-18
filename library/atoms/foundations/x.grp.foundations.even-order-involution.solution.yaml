@@ -15,13 +15,21 @@ body: |-
 
   *Step 4: put the identity back.* $G$ consists of $N$ and the one further element $e$, so $|G| = 2k + 1$ is odd. This contradicts the hypothesis that $|G|$ is even. Hence $G$ has an involution. $\blacksquare$
 
-  *Where the hypotheses enter.* Finiteness is needed to count at all: the additive group $\mathbb{Z}$ has no involution. Evenness is used once, for the contradiction in step 4. The argument uses the group axioms and a count of two-element sets. It appeals neither to Cauchy's theorem nor to Lagrange's.
+  *Where the hypotheses enter.* Finiteness makes $|G|$ a number that is even or odd, and lets step 3 count. Evenness is used once, for the contradiction in step 4. The argument uses the group axioms and a count of two-element sets. It appeals neither to Cauchy's theorem nor to Lagrange's.
 
-  *What it does not show.* The conclusion is that at least one involution exists. The assumption that there is none empties out the self-inverse elements before anything is counted, so the argument does not say how many there are. Counting them instead gives the stronger statement that their number is odd, in [[grp.foundations.even-order-has-involution.proof-pair-each-element-with-its-inverse]].
+  *What it does not show.* The conclusion is that at least one involution exists. The assumption that there is none leaves no self-inverse element in $N$ before anything is counted, so the argument does not say how many involutions there are. Counting the nonidentity self-inverse elements instead gives the stronger statement that their number is odd, in [[grp.foundations.even-order-has-involution.proof-pair-each-element-with-its-inverse]].
 source:
   path: library/sources/RG.x2.9.json
   part: solution
 solves: x.grp.foundations.even-order-involution
+lean:
+  path: lean/Arche/Lessons/Foundations/EvenOrderInvolution.lean
+  declaration: Arche.Lessons.Foundations.EvenOrderInvolution.exists_order_two
+  scope: Existence of an element of order two in every finite group of even order, with no further hypothesis,
+    by contradiction as in the prose. The have closed is step 1 and moves is step 2. The have pairs is step
+    3, where size, same, separate and cover say that the sets {x, x⁻¹} have two elements, coincide when they
+    meet, are disjoint when distinct, and fill the nonidentity elements. The have odd is step 4. Says nothing
+    about the number of involutions.
 techniques:
 - atom: tech.pair-off-with-an-involution
   citation: Step 3 pairs each nonidentity element with its inverse.

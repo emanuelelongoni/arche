@@ -46,6 +46,7 @@ import Arche.Lessons.Foundations.BinaryOperations
 import Arche.Lessons.Foundations.CoprimeOrders
 import Arche.Lessons.Foundations.CyclicByCounting
 import Arche.Lessons.Foundations.CyclicGroups
+import Arche.Lessons.Foundations.EvenOrderInvolution
 import Arche.Lessons.Foundations.Exponents
 import Arche.Lessons.Foundations.FirstConsequences
 import Arche.Lessons.Foundations.GeneratedSubgroup

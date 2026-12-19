@@ -11,9 +11,9 @@ body: |-
 
   *Non-examples.* The natural numbers with $\le$, read as a category, have no terminal object. So they are not finitely complete. A group with more than one element, read as a category with one object, is not finitely complete either, because two different arrows have no equaliser ([[cat.equalisers.group]]). The category without objects fails too, since the empty diagram has no limit in it.
 
-  **Definition (properly Cartesian closed).** A category is *properly Cartesian closed* if it is finitely complete and has all exponentials ([[cat.transpose.all]]). The second condition means the following. For all objects $B$ and $K$ there are an object $K^B$ and an arrow $\mathrm{ev} \colon K^B \times B \to K$ such that, for every object $A$ and every arrow $f \colon A \times B \to K$, exactly one arrow $h \colon A \to K^B$ satisfies $\mathrm{ev} \circ (h \times 1_B) = f$.
+  **Definition (properly Cartesian closed).** A category is *properly Cartesian closed* if it is finitely complete and has all exponentials ([[cat.transpose.all]]).
 
-  The usual notion, *Cartesian closed* ([[cat.closed.category]]), asks for all exponentials and only for all finite products ([[cat.families.finite]]). Finite products are finite limits, so every properly Cartesian closed category is Cartesian closed. The converse is false: the category of nonempty sets is Cartesian closed and lacks some equalisers ([[cat.closed.nonempty-sets]]).
+  The usual notion, *Cartesian closed*, asks for all exponentials and only for all finite products ([[cat.closed.category]]). Finite products are finite limits, so every properly Cartesian closed category is Cartesian closed. The converse fails: the category of nonempty sets is Cartesian closed and lacks some equalisers ([[cat.closed.nonempty-sets]]).
 source:
   path: library/evidence/smith-complete.md
 references:
@@ -21,7 +21,6 @@ references:
 - cat.closed.nonempty-sets
 - cat.complete.finite-limits
 - cat.equalisers.group
-- cat.families.finite
 - cat.limits.diagram
 - cat.limits.familiar
 - cat.limits.limit
@@ -37,9 +36,6 @@ requires:
 - atom: cat.limits.limit
   capability: read
   reason: The condition is that limits exist.
-- atom: cat.families.finite
-  capability: read
-  reason: It is compared with having all finite products.
 - atom: cat.transpose.all
   capability: read
   reason: It defines what it means to have all exponentials.
@@ -52,5 +48,6 @@ lean:
   scope: >-
     The remarks: the four small instances, that a properly Cartesian closed category is
     Cartesian closed, the three non-examples, and a shape with two indices and infinitely many
-    edges. The definitions are FinitelyComplete, HasExponentials and ProperlyCartesianClosed,
-    with finite shapes from any two universes.
+    edges. FinitelyComplete and ProperlyCartesianClosed are defined there, with finite shapes
+    from any two universes. HasExponentials and CartesianClosed are those of Transposes.lean.
+    The converse is certified with cat.closed.nonempty-sets.

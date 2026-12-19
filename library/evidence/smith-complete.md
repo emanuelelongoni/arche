@@ -99,7 +99,7 @@ Where we differ from the book:
 * The book states Theorem 105 as the dual of earlier results. We write out the
   dual construction. The products of the targets become coproducts of the
   sources.
-* The book states Theorem 106 without a proof. We prove it. For monoids and
+* The book states Theorem 106 without a proof. We prove it. For monoids, groups and
   rings we build coproducts from words and divide by the relations of the given
   structures.
 * The book does not say whether its rings are commutative. We treat both cases,
@@ -115,22 +115,28 @@ Where we differ from the book:
 
 Every proof and every witness above has a `lean:` block with its declaration and
 scope. Some statements and definitions have a block for their examples or
-remarks. These remarks have no certificate: the triples in sets in the
-[limit of a corner from three objects](../atoms/cat-complete/cat.complete.corner-of-three.yaml),
-the remark on families with at most countably many members in
-[small limits](../atoms/cat-complete/cat.complete.small-limits.yaml), and the
-comparison with free products of groups in
-[coproducts of rings](../atoms/cat-cocomplete/cat.cocomplete.rings.yaml).
+remarks. Two remarks have no certificate: the one on
+families with at most countably many members in
+[small limits](../atoms/cat-complete/cat.complete.small-limits.yaml), and the one on
+reduced words in the proof that
+[groups are cocomplete](../atoms/cat-cocomplete/cat.cocomplete.standard.proof.yaml).
 
 The diagrams, limits and colimits are those of `Universal.lean`. Mathlib's limits
 and colimits, generated congruences, free products, free algebras and ring
 quotients by relations are not used.
 
-For the coproducts of groups the certificate goes another way than the prose,
-which cites the theorem on normal forms in free products. In Lean the coproduct
-of the groups as monoids is formed from words, and every class is shown to have
-an inverse. So the cocompleteness of groups is certified, and the cited theorem
-is not.
+The coproduct of groups is built, in the prose and in Lean, as the coproduct of
+the groups as monoids. Every class of words has an inverse, so it is a group. It
+is the free product, described by classes of words and not by reduced words. The
+theorem on reduced words is named as another view and is not used.
+
+Where a product or a coproduct is stated in a category of all structures of one
+universe, the index set is taken from the same universe. The theorems on the six
+categories then cover every index set that is in bijection with one of it.
+
+The facts on ordinals in the third example of the
+[witness](../atoms/cat-cocomplete/cat.cocomplete.from-limits.witness.yaml) are quoted there, from the Stacks project.
+In Lean they are theorems of Mathlib.
 
 | Ticket | Files |
 |---|---|

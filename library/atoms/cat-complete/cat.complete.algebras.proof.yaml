@@ -13,7 +13,7 @@ body: |-
   $$f(r - s) = f(r) - f(s) = g(r) - g(s) = g(r - s), \qquad f(rs) = f(r) f(s) = g(r) g(s) = g(rs) .$$
   So $r - s$ and $rs$ are in $E$. Hence $E$ is a subring. If products commute in $R$, they commute in $E$.
 
-  *Step 4: the equaliser of rings.* By the choice of $E$, the inclusion $i$ satisfies $f \circ i = g \circ i$. Let $k \colon W \to R$ be a homomorphism with $f \circ k = g \circ k$. All its values lie in $E$. So exactly one function $u \colon W \to E$ has $i \circ u = k$, the function with the same values as $k$. Sums, products and $1$ in $E$ are those of $R$, so $u$ preserves them because $k$ does. This proves clause 3. If $R$ is commutative, $E$ is one of the commutative rings, and the test with commutative $W$ is part of what was shown. $\blacksquare$
+  *Step 4: the equaliser of rings.* By the choice of $E$, the inclusion $i$ satisfies $f \circ i = g \circ i$. Let $k \colon W \to R$ be a homomorphism with $f \circ k = g \circ k$. All its values lie in $E$. So exactly one function $u \colon W \to E$ has $i \circ u = k$, the function with the same values as $k$. Sums, products and $1$ in $E$ are those of $R$, so $u$ preserves them because $k$ does. This proves clause 3. Let $R$ and $S$ be commutative. Then $f$ and $g$ are arrows between commutative rings, $E$ is commutative by step 3, and the test with commutative $W$ is part of what was shown. $\blacksquare$
 
   *Where the hypothesis on $1$ enters.* In step 3 it puts $1$ into $E$. Without it, $E$ could fail to contain the identity element of $R$.
 source:
@@ -62,8 +62,8 @@ lean:
   declaration: Arche.Lessons.Category.CompleteCategories.algebras
   scope: >-
     Clauses 1 to 3 and the example. The universal properties in clause 1 and of the equaliser in
-    clause 3 are proved for structures and test objects in any universes, and again as products
-    and equalisers in the categories of one universe. Clause 2 is proved for CommGrpCat, with
-    the commutative law at each index, and clause 3 also for CommRingCat. Steps 3 and 4 are
-    ringClosed, agreeRing and ringFactor, where closure under differences gives zero, negatives
-    and sums.
+    clause 3 are proved for structures and test objects in any universes, and again as products and
+    equalisers in the categories of one universe, where the index set is taken from the same
+    universe. Clause 2 is proved for CommGrpCat, with the commutative law at each index, and clause
+    3 also for CommRingCat. Steps 3 and 4 are ringClosed, agreeRing and ringFactor, where closure
+    under differences gives zero, negatives and sums.

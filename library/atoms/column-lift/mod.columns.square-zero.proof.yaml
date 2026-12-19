@@ -1,0 +1,92 @@
+id: mod.columns.square-zero.proof
+kind: proof
+cluster: column-lift
+status: draft
+proves: mod.columns.square-zero
+lean:
+  path: lean/Arche/Lessons/Category/TotalComplex.lean
+  declaration: Arche.Lessons.Category.TotalComplex.total_complex
+  scope: >-
+    Both parts of the statement, for categories in arbitrary universes. Part 1 assumes only additive morphisms, with the
+    diagonal sums S given as data and no bound. Part 2 assumes an abelian category. From finitely many nonzero objects on
+    each diagonal it gives a sum of every diagonal, and D D = 0 for every choice of sums, and it derives the finiteness
+    from the bound p > 0 or q > 0. Step 1 is reduce, step 2 total_ι, step 3 second, step 4 collect, which uses none of the
+    three laws, and step 5 laws and square_zero. Step 6 is exists_sum, with empty_sum for the empty diagonal, and step 7
+    is bounded. The paragraph on elements is certified separately, for the DirectSum of Mathlib: groupSum, first_element,
+    collect_element and on_elements.
+body: |-
+  *Idea.* Start in one position $(p,q)$ and move twice. Each move goes one place to the right or one place up, so there are four paths but only three end points: $(p+2,q)$, $(p+1,q+1)$ and $(p,q+2)$. Each of the three laws of a double complex settles one end point.
+
+  For part 1, fix $k$.
+
+  *Step 1: one summand is enough.* $D^{k+1} D^k$ and $0$ are morphisms $T^k \to T^{k+2}$. A morphism out of the direct sum $T^k$ is determined by its composites with the injections. So it suffices to show $D^{k+1} D^k \iota_{p,q} = 0$ for each pair with $p + q = k$. Fix such a pair.
+
+  *Step 2: the first move.* By definition
+  $$D^k \iota_{p,q} = \iota_{p+1,q}\, h^{p,q} + \iota_{p,q+1}\, v^{p,q} .$$
+
+  *Step 3: the second move.* Compose with $D^{k+1}$. Composition distributes over the sum, so the two terms can be treated separately. The definition of $D^{k+1}$ at $(p+1,q)$ and at $(p,q+1)$ gives
+  $$\begin{aligned}
+  D^{k+1} \iota_{p+1,q}\, h^{p,q} &= \iota_{p+2,q}\, h^{p+1,q} h^{p,q} + \iota_{p+1,q+1}\, v^{p+1,q} h^{p,q}, \\
+  D^{k+1} \iota_{p,q+1}\, v^{p,q} &= \iota_{p+1,q+1}\, h^{p,q+1} v^{p,q} + \iota_{p,q+2}\, v^{p,q+1} v^{p,q} .
+  \end{aligned}$$
+
+  *Step 4: collect by end point.* This is the decisive step. The two mixed paths, right then up and up then right, both end in $(p+1,q+1)$. So their terms have the same injection in front, and it can be taken out:
+  $$D^{k+1} D^k \iota_{p,q} = \iota_{p+2,q} \bigl( h^{p+1,q} h^{p,q} \bigr) + \iota_{p+1,q+1} \bigl( v^{p+1,q} h^{p,q} + h^{p,q+1} v^{p,q} \bigr) + \iota_{p,q+2} \bigl( v^{p,q+1} v^{p,q} \bigr) .$$
+
+  *Step 5: use the laws.* The first bracket is $0$ because rows are complexes, the last because columns are. The middle bracket is $0$ because the square anticommutes. Only the sum of the two mixed terms is known to vanish, not each of them. Hence $D^{k+1} D^k \iota_{p,q} = 0$, and part 1 follows by step 1.
+
+  For part 2, the only property of an abelian category that we add is that finitely many objects have a direct sum. For no objects this is a zero object. We write $M^{p,q} = 0$ when $M^{p,q}$ is a zero object.
+
+  *Step 6: the direct sums exist.* Fix $k$, and let $F$ be the finite set of pairs with $p + q = k$ and $M^{p,q} \ne 0$. Let $T^k$ be a direct sum of the objects $M^{p,q}$ with $(p,q) \in F$. For a pair in $F$ let $\iota_{p,q}$ be its injection. For any other pair on the diagonal put $\iota_{p,q} = 0$. Now let $f_{p,q} \colon M^{p,q} \to X$ be given for the whole diagonal. There is exactly one $f \colon T^k \to X$ with $f \iota_{p,q} = f_{p,q}$ for the pairs in $F$. For a pair outside $F$ the equation holds too, because $M^{p,q}$ is a zero object and has only one morphism to $X$. So $T^k$ is a direct sum of the whole diagonal. If $F$ is empty, $T^k$ is a zero object.
+
+  *Step 7: the bounded case.* Suppose $M^{p,q} = 0$ whenever $p > 0$ or $q > 0$. If $p + q = k$ and $M^{p,q} \ne 0$, then $p \le 0$ and $q \le 0$, so $p = k - q \ge k$. Thus $k \le p \le 0$, and $q = k - p$ is determined by $p$. Only finitely many pairs remain, and step 6 applies. $\blacksquare$
+
+  *On elements.* For abelian groups, steps 2 to 4 follow one element $x \in M^{p,q}$. First $Dx = hx + vx$, and then $D(Dx) = hhx + (vhx + hvx) + vvx$, with its three parts in the positions $(p+2,q)$, $(p+1,q+1)$ and $(p,q+2)$. Every element of $T^k$ is a finite sum of such $x$, and $D$ is additive.
+
+  *Where the hypotheses enter.* The uniqueness in the definition of a direct sum gives step 1. Distributivity gives steps 3 and 4. Each law of the double complex is used exactly once, in step 5. Finiteness is used only in part 2.
+
+  *The printed argument.* Aluffi expands $(h + v)(h + v)$ without positions and asks the reader to make this precise in Exercise IX.8.3. Steps 1 to 5 do so. They show in which group of morphisms each sum is taken and why the two mixed terms may be added. Part 2 is not proved in the book, which restricts itself to bounded arrays.
+source:
+  path: library/sources/A.p688-691.claim-8-7.json
+  part: square-zero.proof
+references:
+- A.p688-691.claim-8-7.proof
+- A.xIX.8.3
+requires:
+- atom: mod.columns.total-complex
+  capability: apply
+  reason: Evaluate the total differential on one injection, use that a direct sum determines morphisms out of it, and
+    use the three laws of the array. Step 6 uses the finite direct sums of an abelian category.
+- atom: grp.products.coproduct-of-abelian-groups
+  capability: read
+  reason: Read the calculation on elements in the usual direct sum of abelian groups.
+steps:
+- id: reduce
+  output: It suffices to show that D D ι_{p,q} = 0 for each pair with p + q = k.
+- id: first
+  output: D ι_{p,q} is ι_{p+1,q} h + ι_{p,q+1} v.
+- id: second
+  output: Composing with D again gives four terms, one for each path of two moves.
+  after:
+  - first
+- id: collect
+  output: The composite is ι_{p+2,q}(hh) + ι_{p+1,q+1}(vh + hv) + ι_{p,q+2}(vv).
+  after:
+  - second
+- id: laws
+  output: Each of the three brackets is zero by one law of the double complex, so D D = 0.
+  after:
+  - reduce
+  - collect
+- id: exist
+  output: In an abelian category a diagonal with finitely many nonzero objects has a direct sum, namely that of the nonzero
+    objects with zero injections elsewhere.
+- id: bounded
+  output: If M^{p,q} = 0 whenever p > 0 or q > 0, then a nonzero object on the diagonal k has k ≤ p ≤ 0, so the diagonal
+    has finitely many of them.
+  after:
+  - exist
+relations:
+- relation: same-idea-as
+  target: mod.cone.cancel.proof
+  reason: There too the two mixed paths end in the same place and cancel because one of them carries a sign.

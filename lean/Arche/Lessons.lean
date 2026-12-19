@@ -78,7 +78,11 @@ import Arche.Lessons.Category.CoreCompact
 import Arche.Lessons.Category.CountableExponentials
 import Arche.Lessons.Category.ExponentialExamples
 import Arche.Lessons.Category.FixedPoints
+import Arche.Lessons.Category.InfiniteNumbers
 import Arche.Lessons.Category.InitialInClosed
+import Arche.Lessons.Category.IntegersFromNumbers
+import Arche.Lessons.Category.NumbersObjects
+import Arche.Lessons.Category.PeanoNumbers
 import Arche.Lessons.Category.SeparatingTerminal
 import Arche.Lessons.Category.SetQuotients
 import Arche.Lessons.Category.SetsWithAction

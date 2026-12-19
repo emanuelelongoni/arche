@@ -75,7 +75,7 @@ Pages are physical PDF pages. Printed page numbers are 13 lower in Chapter 2 and
 | Gigantic subgroup | subgroup of index two |
 | Lagrangian group | group satisfying the converse of Lagrange's theorem (CLT group) |
 | Primary subgroup | primary component |
-| Group template | no equivalent: close to a presentation, but it may also fix orders |
+| Group template | [template](../../atoms/free/grp.free.template.yaml): like a presentation, but it may also fix orders |
 | Inverse-pair free word | reduced word |
 | Strong external direct product, weak external direct product | direct product, direct sum |
 

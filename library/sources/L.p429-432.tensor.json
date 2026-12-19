@@ -9,7 +9,7 @@
   "assignment": "M036",
   "unit": "L.p429-432.tensor",
   "passage": "L.p429-432",
-  "conventions": "The source writes F for the field and for the space of formal combinations, with the index U × V. The atoms write K and a script F. The source calls the property the bilinear-to-linear exchange property on physical page 424 and the universal property for bilinearity on physical page 426. The atoms call it the universal property for bilinear maps and, like the second passage, require the map of the pair to be bilinear. The source names linear extensions linearizations, and the atoms keep the word. The notation for elementary tensors is introduced on physical page 426, y 195.3, and is already recorded as L.p425-428.simple in the map L.p425-428.tensor. The observation that uniqueness does not need f to be bilinear, the reduction of the universal property to existence, and the case of a zero factor are additions by Archē.",
+  "conventions": "The source writes F for the field and for the space of formal combinations, with the index U × V. The atoms write K and a script F. The source calls the property the bilinear-to-linear exchange property on physical page 424 and the universal property for bilinearity on physical page 426. The atoms call it the universal property for bilinear maps and, like the second passage, require the map of the pair to be bilinear. The source names linear extensions linearizations, and the atoms keep the word. The notation for elementary tensors is introduced on physical page 426, y 195.3, and is already recorded as L.p425-428.simple in the map L.p425-428.tensor. The observation that uniqueness does not need f to be bilinear and the reduction of the universal property to existence are additions by Archē. The identities 0 ⊗ v = 0 and u ⊗ 0 = 0 are the source's (L.p425-428.zero). Archē adds only the consequence that U ⊗ V is the zero space when U or V is. The source does not state it, although for finite-dimensional U and V it also follows from the dimension formula in Theorem 14.18 (physical page 428, y 358.7).",
   "occurrences": {
     "L.p421-424.bilinear": {
       "role": "passage",
@@ -68,6 +68,45 @@
         "universal"
       ]
     },
+    "L.p425-428.spans": {
+      "role": "passage",
+      "section": "Chapter 14",
+      "label": "Working with Tensors, paragraph on the set of elementary tensors",
+      "pdf": [
+        428,
+        428
+      ],
+      "printed": [
+        427,
+        427
+      ],
+      "y": 208.5,
+      "order": 4,
+      "summary": "States that the elementary tensors span the tensor product but are not linearly independent. Only the spanning claim is covered. It is made for the tensor product built from bases, where it is immediate, because the chosen basis already consists of elementary tensors. The statement here is about the quotient, where no such basis is given, so spans.proof argues from the pairs instead.",
+      "parts": [
+        "spans"
+      ]
+    },
+    "L.p425-428.zero": {
+      "role": "passage",
+      "section": "Chapter 14",
+      "label": "When Is a Tensor Product Zero?, first paragraph",
+      "pdf": [
+        428,
+        428
+      ],
+      "printed": [
+        427,
+        427
+      ],
+      "y": 441.9,
+      "order": 5,
+      "summary": "Bilinearity gives 0 ⊗ v = 0 and u ⊗ 0 = 0 (displayed at y 508.2 and concluded at y 526.9). The source writes 0 as 0 + 0, obtains 0 ⊗ v = 0 ⊗ v + 0 ⊗ v and cancels. Step 3 of spans.proof applies the same bilinearity with another substitution: with both scalars 0 the identity for a combination reads 0 ⊗ v = 0(u ⊗ v) + 0(u' ⊗ v) = 0, so nothing has to be cancelled. The second factor is treated in the same way in both. The argument uses only bilinearity, so it holds for the quotient as well as for the construction from bases. The question that follows, when a sum of elementary tensors is zero, is not covered.",
+      "parts": [
+        "spans",
+        "spans.proof"
+      ]
+    },
     "L.p429-432.construction": {
       "role": "passage",
       "section": "Chapter 14",
@@ -81,7 +120,7 @@
         429
       ],
       "y": 320.7,
-      "order": 4,
+      "order": 6,
       "summary": "Form the space with the pairs as basis and divide by the subspace that forces bilinearity. The construction starts at y 414.8 and ends on physical page 430, before Theorem 14.21.",
       "parts": [
         "quotient"
@@ -100,7 +139,7 @@
         429
       ],
       "y": 196.9,
-      "order": 5,
+      "order": 7,
       "summary": "The quotient, with the map that sends a pair to its coset, has the exchange property. The construction and the uniqueness clause are covered here. The existence clause is not.",
       "parts": [
         "quotient",
@@ -121,8 +160,8 @@
         430
       ],
       "y": 99.0,
-      "order": 6,
-      "summary": "Two linearizations have the same values on the cosets of pairs, and these cosets generate the quotient, so the linearizations are equal. The source states that the cosets generate and gives no reason. Steps 1 and 2 of spans.proof supply it. Steps 1 to 3 of unique.proof carry out the rest.",
+      "order": 8,
+      "summary": "Two linearizations have the same values on the cosets of pairs, and these cosets generate the quotient, so the linearizations are equal. The source states here that the cosets generate and gives no reason. Its earlier statement that elementary tensors span (L.p425-428.spans) concerns the construction from bases. Steps 1 and 2 of spans.proof supply the reason for the quotient. Steps 1 to 3 of unique.proof carry out the rest.",
       "parts": [
         "spans",
         "spans.proof",

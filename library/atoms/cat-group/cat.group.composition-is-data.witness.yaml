@@ -1,0 +1,40 @@
+id: cat.group.composition-is-data.witness
+kind: witness
+cluster: cat-group
+status: draft
+body: |-
+  Take one object $\bullet$ and two different arrows $1$ and $a$, both from $\bullet$ to $\bullet$. Let $1$ be the identity arrow.
+
+  *What is forced.* The identity laws give $1 \circ 1 = 1$, $1 \circ a = a$ and $a \circ 1 = a$. Only $a \circ a$ is left open.
+
+  *Two choices.* Let $\mathcal{C}$ be given by $a \circ a = 1$ and $\mathcal{D}$ by $a \circ a = a$. Both are categories. By [[cat.group.monoid]] it is enough to see two monoids. Read $1$ as the number $1$. With $a = -1$ the first table is multiplication on $\lbrace 1, -1 \rbrace$. With $a = 0$ the second is multiplication on $\lbrace 1, 0 \rbrace$.
+
+  *Conclusion.* $\mathcal{C}$ and $\mathcal{D}$ have the same object, the same arrows with the same ends and the same identity arrow. But $a \circ a$ is $1$ in $\mathcal{C}$ and $a$ in $\mathcal{D}$. Renaming does not remove the difference. In $\mathcal{C}$ every arrow is an isomorphism, while in $\mathcal{D}$ no arrow composes with $a$ to give $1$.
+
+  *What has to be added.* Given $f : A \to B$ and $g : B \to C$, a category must also say which arrow from $A$ to $C$ is $g \circ f$.
+source:
+  path: library/evidence/smith-build.md
+refutes: cat.group.composition-is-data
+references:
+- cat.group.monoid
+annotations:
+  provenance:
+  - 'Written by Archē for #481.'
+requires:
+- atom: cat.group.monoid
+  capability: apply
+  reason: Each of the two multiplication tables is a monoid, so it gives a category with one object.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use the identity laws to fill in three of the four composites.
+steps:
+- id: forced
+  output: The identity laws fix every composite except a ∘ a.
+- id: choices
+  output: Both a ∘ a = 1 and a ∘ a = a give a category.
+  after:
+  - forced
+- id: differ
+  output: The same data carry two compositions, and a is invertible in one category only.
+  after:
+  - choices

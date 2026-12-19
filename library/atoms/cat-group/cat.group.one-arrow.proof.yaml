@@ -1,0 +1,47 @@
+id: cat.group.one-arrow.proof
+kind: proof
+cluster: cat-group
+status: draft
+body: |-
+  *Idea.* Everything is forced, because there is never more than one candidate.
+
+  *Step 1: the arrow.* The object $c$ has an identity arrow $1_c$, and $\mathcal{C}$ has only one arrow. So that arrow is $1_c$. The identity law gives $1_c \circ 1_c = 1_c$. This is part 1.
+
+  *Step 2: one functor at most.* A functor $\mathcal{C} \to \mathcal{D}$ must send $c$ to the only object $d$ and the only arrow to the only arrow $1_d$. So there is at most one.
+
+  *Step 3: it is a functor.* Put $F(c) = d$ and $F(1_c) = 1_d$. Identities go to identities. The only composite goes to $F(1_c \circ 1_c) = 1_d = 1_d \circ 1_d = F(1_c) \circ F(1_c)$.
+
+  *Step 4: it has an inverse.* Steps 2 and 3 hold with $\mathcal{C}$ and $\mathcal{D}$ exchanged, so there is exactly one functor $G : \mathcal{D} \to \mathcal{C}$. The composite $G \circ F$ is a functor $\mathcal{C} \to \mathcal{C}$, and so is the identity functor. By step 2, applied with $\mathcal{D} = \mathcal{C}$, there is only one such functor. So $G \circ F = 1_{\mathcal{C}}$. In the same way $F \circ G = 1_{\mathcal{D}}$. This is part 2.
+
+  *Step 5: existence.* Let $c$ be any object and $u$ any thing, taken as an arrow from $c$ to $c$. Put $1_c = u$ and $u \circ u = u$. Every side of every axiom is $u$, so the axioms hold. This is part 3. $\blacksquare$
+source:
+  path: library/evidence/smith-build.md
+proves: cat.group.one-arrow
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #481.'
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use that an identity arrow exists, and check the axioms in step 5.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Determine the functors between the two categories.
+steps:
+- id: arrow
+  output: The only arrow is the identity arrow.
+- id: at-most-one
+  output: Object and arrow of a functor are forced.
+  after:
+  - arrow
+- id: functor
+  output: The forced assignment keeps the identity and the composite.
+  after:
+  - at-most-one
+- id: inverse
+  output: Both composites are the only functor there is, the identity functor.
+  after:
+  - functor
+- id: existence
+  output: One object and one arrow, with the only possible composite, satisfy the axioms.

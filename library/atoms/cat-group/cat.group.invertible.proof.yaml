@@ -1,0 +1,45 @@
+id: cat.group.invertible.proof
+kind: proof
+cluster: cat-group
+status: draft
+body: |-
+  *Idea.* In both settings an inverse is defined by the same two equations.
+
+  *Step 1: compare the two definitions.* Let $f$ be an arrow of $\mathcal{C}$. It goes from $c$ to $c$, so an inverse arrow must also go from $c$ to $c$. Hence $f$ is an isomorphism exactly when there is an arrow $g$ of $\mathcal{C}$ with
+  $$g \circ f = 1_c = f \circ g.$$
+  The operation of the monoid $\mathrm{End}(c)$ is composition and its identity element is $1_c$. So the same two equations say that the element $g$ is an inverse of the element $f$.
+
+  *Step 2: all arrows at once.* By step 1, every arrow of $\mathcal{C}$ is an isomorphism exactly when every element of $\mathrm{End}(c)$ has an inverse. A monoid with this property is a group, and a group has it. This is part 1.
+
+  *Step 3: start from a monoid.* Apply part 1 to the category $\mathcal{C}(M)$. By part 3 of [[cat.group.monoid]] its monoid of arrows is $M$. This is part 2. $\blacksquare$
+
+  *Where the hypotheses enter.* With one object, a possible inverse of an arrow lies in the same monoid as the arrow. With more objects the arrows no longer form one monoid, and a category in which every arrow is an isomorphism is called a groupoid.
+source:
+  path: library/evidence/smith-build.md
+proves: cat.group.invertible
+references:
+- cat.group.monoid
+annotations:
+  provenance:
+  - 'Written by Archē for #481.'
+requires:
+- atom: cat.group.monoid
+  capability: apply
+  reason: Arrows form a monoid under composition, and the monoid of arrows of C(M) is M.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Recognise a group as a monoid with an inverse for each element.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Write out the two equations for an isomorphism.
+steps:
+- id: compare
+  output: An inverse arrow and an inverse element satisfy the same two equations.
+- id: all
+  output: Every arrow is invertible exactly when the monoid is a group.
+  after:
+  - compare
+- id: monoid
+  output: The case C(M) gives the statement for a given monoid.
+  after:
+  - all

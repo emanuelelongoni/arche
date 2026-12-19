@@ -1,0 +1,30 @@
+id: cat.group.one-arrow
+kind: statement
+cluster: cat-group
+status: draft
+body: |-
+  **Proposition (the category with one arrow).** Let $\mathcal{C}$ be a category with exactly one object $c$ and exactly one arrow, and let $\mathcal{D}$ be another such category, with object $d$.
+
+  1. The arrow of $\mathcal{C}$ is $1_c$, and the only composite is $1_c \circ 1_c = 1_c$.
+  2. There is exactly one functor $F : \mathcal{C} \to \mathcal{D}$. It is an isomorphism of categories: the only functor $G : \mathcal{D} \to \mathcal{C}$ satisfies $G \circ F = 1_{\mathcal{C}}$ and $F \circ G = 1_{\mathcal{D}}$.
+  3. Any object and any one thing taken as its arrow give such a category.
+
+  So we may speak of *the* category with one object and one arrow. It is written $\mathbf{1}$. The choice of object and arrow makes no difference, and any two choices are matched in only one way.
+source:
+  path: library/evidence/smith-build.md
+references:
+- cat.size.discrete
+annotations:
+  provenance:
+  - 'Written by Archē for #481.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Every object has an identity arrow.
+- atom: cat.forget.functor
+  capability: read
+  reason: Part 2 compares two categories by functors.
+relations:
+- relation: illuminates
+  target: cat.group.monoid
+  reason: The case of a monoid with one element, where nothing is left to choose.

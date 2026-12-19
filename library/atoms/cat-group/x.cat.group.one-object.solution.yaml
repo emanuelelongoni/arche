@@ -1,0 +1,41 @@
+id: x.cat.group.one-object.solution
+kind: solution
+cluster: cat-group
+status: draft
+body: |-
+  *Ends.* All arrows go from $\bullet$ to $\bullet$. So every two arrows can be composed, and the composite must again go from $\bullet$ to $\bullet$. Both $a \ast b$ and $b \ast a$ are elements of $M$, so this holds in (a) and in (b).
+
+  (a) The axioms of the monoid are what we need:
+  $$a \circ (b \circ c) = a \ast (b \ast c) = (a \ast b) \ast c = (a \circ b) \circ c, \qquad e \circ a = e \ast a = a, \qquad a \circ e = a \ast e = a.$$
+
+  (b) They still hold. For associativity, read the associative law of $M$ from right to left:
+  $$a \circ (b \circ c) = (c \ast b) \ast a = c \ast (b \ast a) = (a \circ b) \circ c.$$
+  The identity laws are $e \circ a = a \ast e = a$ and $a \circ e = e \ast a = a$.
+
+  The second category is the opposite of the first. This and the way back from a category to a monoid are in [[cat.group.monoid]].
+source:
+  path: library/evidence/smith-build.md
+solves: x.cat.group.one-object
+references:
+- cat.group.monoid
+annotations:
+  provenance:
+  - 'Written by Archē for #481.'
+requires:
+- atom: grp.foundations.monoid
+  capability: apply
+  reason: Use the associative law and the identity laws of M.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Check the ends, the associative law and the identity laws.
+steps:
+- id: ends
+  output: Every composite is defined and is an arrow at the one object.
+- id: same-order
+  output: The monoid axioms are the category axioms.
+  after:
+  - ends
+- id: other-order
+  output: The associative law read backwards gives the axioms for the reversed product.
+  after:
+  - ends

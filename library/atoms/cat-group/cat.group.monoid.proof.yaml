@@ -1,0 +1,65 @@
+id: cat.group.monoid.proof
+kind: proof
+cluster: cat-group
+status: draft
+body: |-
+  *Idea.* With only one object, every arrow starts and ends at the same place. So any two arrows can be composed, and composition is an operation on one set. The axioms of a category then read word for word like the axioms of a monoid.
+
+  *Step 1: the ends match.* In part 1 every arrow goes from $\bullet$ to $\bullet$. So $a \circ b$ has to be defined for all $a, b \in M$ and has to be an arrow $\bullet \to \bullet$ again. It is, because $a \ast b$ is an element of $M$.
+
+  *Step 2: monoid axioms give category axioms.* For $a, b, c \in M$,
+  $$a \circ (b \circ c) = a \ast (b \ast c) = (a \ast b) \ast c = (a \circ b) \circ c, \qquad 1_\bullet \circ a = e \ast a = a = a \ast e = a \circ 1_\bullet.$$
+  This is part 1.
+
+  *Step 3: category axioms give monoid axioms.* This is the direction where having one object matters. Let $\mathcal{C}$ have the one object $c$. Two arrows $f$, $g$ of $\mathcal{C}$ both go from $c$ to $c$, so the target of one is the source of the other, and $g \circ f$ exists. In a category with two objects this could fail, and composition would not be an operation on all arrows. The associative law and the two identity laws of $\mathcal{C}$ are the axioms of a monoid with identity element $1_c$. This is part 2.
+
+  *Step 4: there and back.* From $M$ we go to a category whose arrows are the elements of $M$, with composites $a \ast b$ and identity $e$. Its monoid of arrows has the same elements, operation and identity element, so it is $M$. From $\mathcal{C}$ we go to a category with the object $\bullet$ and the old arrows, composites and identity arrow. The two assignments in part 3 leave every arrow alone, so they keep identities and composites. They are functors. Each composite of the two leaves the arrows and the only object alone, so it is an identity functor. If $\bullet = c$, nothing has changed at all.
+
+  *Step 5: the other order.* For $a \circ' b = b \ast a$ the identity laws are the same two equations as before, in the other order. For associativity,
+  $$a \circ' (b \circ' c) = (c \ast b) \ast a = c \ast (b \ast a) = (a \circ' b) \circ' c.$$
+  In the opposite of $\mathcal{C}(M)$ the composite of $a$ and $b$, written with $a$ on the left, is $b \circ a = b \ast a$. This is $a \circ' b$, and the identity arrow is again $e$. Finally, $a \circ b = a \circ' b$ for all $a$, $b$ says that $a \ast b = b \ast a$ for all $a$, $b$. This is part 4. $\blacksquare$
+
+  *Where the hypotheses enter.* Each axiom is used once, for the axiom of the same name on the other side. Having exactly one object is used in step 3. A monoid is never empty, and this matches the fact that the one object must have an identity arrow.
+source:
+  path: library/evidence/smith-build.md
+proves: cat.group.monoid
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #481.'
+requires:
+- atom: grp.foundations.monoid
+  capability: apply
+  reason: Use and establish the associative law and the identity laws.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use and establish the axioms of a category.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Check in step 4 that the two assignments keep identities and composites.
+- atom: cat.square.opposite
+  capability: apply
+  reason: Read the composite of two arrows in the opposite category in step 5.
+relations:
+- relation: generalises
+  target: cat.group.one-object.proof
+  reason: Steps 1 to 3 of that proof are steps 1 and 2 here. The converse in step 3 is new.
+steps:
+- id: ends
+  output: Any two elements of M are arrows that can be composed.
+- id: category
+  output: The axioms of M are the category axioms for one object.
+  after:
+  - ends
+- id: monoid
+  output: Arrows of a category with one object can always be composed, and they form a monoid.
+- id: round-trips
+  output: Both passages return the operation and the identity they started from, up to the name of the object.
+  after:
+  - category
+  - monoid
+- id: reversed
+  output: The reversed product is associative too, gives the opposite category, and agrees with the first exactly
+    for commutative M.
+  after:
+  - category

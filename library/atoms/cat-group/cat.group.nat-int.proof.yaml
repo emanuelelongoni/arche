@@ -1,0 +1,52 @@
+id: cat.group.nat-int.proof
+kind: proof
+cluster: cat-group
+status: draft
+body: |-
+  *Idea.* Being monic follows because $i$ keeps different numbers different. For being epic, a homomorphism out of $\mathbb{Z}$ has no freedom at $-n$: its value there is an inverse of its value at $n$, and an element of a monoid has at most one inverse.
+
+  *Step 1: $i$ is a homomorphism.* The sum of two natural numbers is the same in $\mathbb{N}$ and in $\mathbb{Z}$, and $0$ goes to $0$.
+
+  *Step 2: $i$ is monic.* Let $g, h : M \to \mathbb{N}$ be homomorphisms with $i \circ g = i \circ h$. For $m \in M$ the integers $i(g(m))$ and $i(h(m))$ are equal, so the natural numbers $g(m)$ and $h(m)$ are equal. Hence $g = h$.
+
+  *Step 3: $i$ is epic.* This is the decisive step. Let $(M, \cdot, e)$ be a monoid and let $g, h : \mathbb{Z} \to M$ be homomorphisms with $g \circ i = h \circ i$. Then $g(n) = h(n)$ for every natural number $n$. We show $g(-n) = h(-n)$ as well:
+  $$g(-n) = g(-n) \cdot h(0) = g(-n) \cdot h(n) \cdot h(-n) = g(-n) \cdot g(n) \cdot h(-n) = g(0) \cdot h(-n) = h(-n).$$
+  The first and last equalities use $h(0) = e = g(0)$. The second splits $0 = n + (-n)$, the third replaces $h(n)$ by $g(n)$, and the fourth joins $-n + n = 0$. Every integer is $n$ or $-n$ for some natural number $n$, so $g = h$.
+
+  *Step 4: no inverse.* Suppose $r : \mathbb{Z} \to \mathbb{N}$ satisfies $i \circ r = 1_{\mathbb{Z}}$. Then $-1 = i(r(-1))$ is a natural number, which is false. So $i$ is not surjective and not an isomorphism. $\blacksquare$
+
+  *Where the hypotheses enter.* Step 3 is the uniqueness of inverses in a monoid ([[grp.foundations.inverse-in-a-monoid-unique]]), written out for $g(-n)$ and $h(-n)$. It uses that $g$ and $h$ respect sums. As functions, $g$ and $h$ could differ at $-1$ in any way. The monoid $M$ need not be commutative, and its other elements need not have inverses.
+source:
+  path: library/evidence/smith-build.md
+proves: cat.group.nat-int
+references:
+- grp.foundations.inverse-in-a-monoid-unique
+annotations:
+  provenance:
+  - 'Written by Archē for #481.'
+requires:
+- atom: cat.group.monoids
+  capability: apply
+  reason: Use both conditions on the homomorphisms g and h.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Cancel i on the left in step 2.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Cancel i on the right in step 3.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compare functions element by element, and test a possible inverse at −1.
+steps:
+- id: homomorphism
+  output: The inclusion keeps sums and zero.
+- id: monic
+  output: Equal integers come from equal natural numbers.
+  after:
+  - homomorphism
+- id: epic
+  output: The value at −n is determined by the value at n.
+  after:
+  - homomorphism
+- id: no-inverse
+  output: −1 is not in the image, so no arrow inverts i.

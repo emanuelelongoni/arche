@@ -23,6 +23,16 @@ body: |-
 source:
   path: library/evidence/roman-index-groups.md
 proves: grp.foundations.order-of-several-commuting-product
+lean:
+  path: lean/Arche/Lessons/Foundations/SeveralCommutingOrders.lean
+  declaration: Arche.Lessons.Foundations.SeveralCommutingOrders.order_dvd_lcm
+  scope: >-
+    The whole theorem in every group, for a list of r + 1 elements of finite order that commute in pairs, so
+    for every length at least 1. The product is the product of the list in the written order. It has finite
+    order, and this order divides the least common multiple of the orders. The lemma prod_zpow is step 1,
+    for every integer exponent, by induction on the number of factors, with move_past for the commutation of
+    the last factor with the product of the others. The haves kill and finite, with the last line, are steps
+    2 and 3. Says nothing about when the order is a proper divisor.
 references:
 - grp.foundations.exponent-divisibility-criterion
 - grp.foundations.laws-of-exponents

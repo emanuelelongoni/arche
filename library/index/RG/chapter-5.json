@@ -114,7 +114,7 @@
         91,
         91
       ],
-      "about": "The intersection of any nonempty family of subgroups of $G$ is a subgroup.",
+      "about": "The intersection of any family of subgroups of $G$ is a subgroup.",
       "status": "exact",
       "atoms": [
         "grp.foundations.intersection-of-subgroups"
@@ -242,7 +242,8 @@
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.foundations.powers-form-a-subgroup"
+          "grp.foundations.powers-form-a-subgroup.proof-exponent-laws",
+          "grp.foundations.intersection-of-subgroups.proof-test-in-each-member"
         ]
       }
     },
@@ -275,8 +276,9 @@
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.foundations.generated-subgroup.proof-words-form-the-smallest-subgroup"
-        ]
+          "grp.foundations.intersection-of-subgroups.proof-test-in-each-member"
+        ],
+        "note": "Step 2 is the printed argument. Our proof of the theorem on generated subgroups gets the same clause from the words instead."
       }
     },
     {
@@ -435,7 +437,13 @@
       "atoms": [
         "grp.foundations.join-of-subgroups",
         "grp.foundations.subgroups-form-a-complete-lattice"
-      ]
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.subgroups-form-a-complete-lattice.proof-apply-the-intersection-theorem"
+        ]
+      }
     },
     {
       "id": "RG.t5.6",
@@ -542,7 +550,8 @@
         "compare": "same",
         "atoms": [
           "grp.cosets.product-is-subgroup.proof-one-step-test"
-        ]
+        ],
+        "note": "One step differs. The print puts $kh$ in $HK$ because $HK$ contains both subgroups and is closed under products. Ours writes $kh$ as the inverse of $h^{-1}k^{-1}$."
       }
     },
     {
@@ -552,7 +561,7 @@
         96,
         97
       ],
-      "about": "If each two members of a family of subgroups permute, the join consists of the products with at most one factor from each of finitely many members.",
+      "about": "If each two members of a family of subgroups permute (a permuting family), the join consists of the products with at most one factor from each of finitely many members.",
       "status": "exact",
       "atoms": [
         "grp.cosets.join-of-permuting-family"
@@ -716,7 +725,7 @@
         98,
         99
       ],
-      "about": "Lying in the same left coset is an equivalence relation, so the left cosets partition $G$ into blocks of size $|H|$.",
+      "about": "Lying in the same left coset (equivalence modulo $H$) is an equivalence relation, so the left cosets partition $G$ into blocks of size $|H|$.",
       "status": "exact",
       "atoms": [
         "grp.cosets.left-cosets-partition",
@@ -726,9 +735,11 @@
       "proof": {
         "compare": "same",
         "atoms": [
+          "x.grp.cosets.cosets.08.solution",
           "grp.cosets.coset.proof-equivalence-relation",
           "grp.cosets.cosets-same-size.proof-translation-is-a-bijection"
-        ]
+        ],
+        "note": "The print defines the relation by $aH = bH$, so the three laws come from equality, as in the first atom. The second checks them from the subgroup axioms."
       }
     },
     {
@@ -778,7 +789,7 @@
         99,
         99
       ],
-      "about": "Lagrange used to find all groups of order 4 up to isomorphism.",
+      "about": "Every group of order 4 is abelian, and these groups can be listed up to isomorphism. The book leaves both to the reader.",
       "status": "exact",
       "atoms": [
         "x.grp.classification.orders-up-to-7.05",
@@ -812,14 +823,17 @@
       "about": "$A_4$ has order 12 and no subgroup of order 6.",
       "status": "exact",
       "atoms": [
-        "grp.permutations.a4-no-subgroup-of-order-6"
+        "grp.permutations.a4-no-subgroup-of-order-6",
+        "grp.zoo.a4-subgroup-lattice"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
+          "grp.zoo.a4-subgroup-lattice.proof-index-two-contains-all-squares",
+          "grp.zoo.index-two-subgroup-contains-squares.proof-two-cosets-only",
           "grp.permutations.a4-no-subgroup-of-order-6.proof-index-two-contains-every-square"
         ],
-        "note": "Ours finds that a square lies in $H$ by squaring in the quotient. The print compares the two cosets directly."
+        "note": "The first two together give the printed argument: a square outside $H$ would lie in $gH$, and cancelling $g$ is a contradiction. The third gets the squares from the quotient of order 2 instead."
       }
     },
     {
@@ -1124,6 +1138,7 @@
       "about": "When is a coset $aH$ a subgroup?",
       "status": "exact",
       "atoms": [
+        "x.grp.foundations.subgroups.03",
         "x.grp.cosets.cosets.04",
         "grp.cosets.cosets-characterised"
       ],
@@ -1134,11 +1149,12 @@
         ],
         "compare": "same",
         "atoms": [
+          "x.grp.foundations.subgroups.03.solution",
           "x.grp.cosets.cosets.04.solution",
           "grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup"
         ]
       },
-      "note": "The problem atom asks only for one step of the proof."
+      "note": "The first problem asks whether $aH$ can be a subgroup when $a \\notin H$. The second asks for one step of the same proof."
     },
     {
       "id": "RG.x5.2",
@@ -1327,7 +1343,12 @@
         "atoms": [
           "grp.zoo.q8-subgroup-lattice.proof-list-by-order"
         ],
-        "note": "The printed answer does not draw the diagram, and once prints $\\mathbb{Q}$ for the quaternion group."
+        "note": "For order 4 the print takes an element other than $\\pm I$ and lists its powers. Ours first shows that the subgroup is cyclic. The printed answer does not draw the diagram."
+      },
+      "print": {
+        "where": "answer",
+        "fault": "misprint",
+        "note": "The quaternion group is once printed as $\\mathbb{Q}$."
       }
     },
     {
@@ -1340,9 +1361,10 @@
       "about": "If $a$ and $b$ are congruent modulo $H$ and modulo $K$, they are congruent modulo $H \\cap K$.",
       "status": "exact",
       "atoms": [
-        "grp.cosets.intersection-of-cosets"
+        "grp.cosets.intersection-of-cosets",
+        "x.grp.cosets.cosets.12"
       ],
-      "note": "We prove an equivalence. The exercise asks for one direction."
+      "note": "We prove an equivalence. The exercise asks for one direction. Part (c) of the problem atom sets it in the form $aH \\cap aK = a(H \\cap K)$."
     },
     {
       "id": "RG.x5.11.a",
@@ -1758,9 +1780,10 @@
         107,
         107
       ],
-      "about": "$S_3 \\times C_2$ is the product of $S_3 \\times \\lbrace e \\rbrace$ and the graph of the parity map.",
+      "about": "$S_3 \\times C_2$ is the product of $S_3 \\times \\lbrace e \\rbrace$ and the subgroup generated by $((1\\,2), a)$ and $((1\\,2\\,3), e)$, the graph of the parity map.",
       "status": "exact",
       "atoms": [
+        "x.grp.products.goursat.03",
         "grp.zoo.false-centreless-factor-gives-centreless-product.witness",
         "x.grp.zoo.symmetric-group-s3.07"
       ],
@@ -1771,10 +1794,11 @@
         ],
         "compare": "same",
         "atoms": [
+          "x.grp.products.goursat.03.solution",
           "grp.zoo.false-centreless-factor-gives-centreless-product.witness"
         ]
       },
-      "note": "The problem atom sets the same task in the symmetry group of the hexagon, which is isomorphic to $S_3 \\times C_2$."
+      "note": "The last problem atom sets the same task in the symmetry group of the hexagon, which is isomorphic to $S_3 \\times C_2$."
     },
     {
       "id": "RG.x5.27.b",
@@ -1786,6 +1810,7 @@
       "about": "Both of these subgroups have trivial centre.",
       "status": "exact",
       "atoms": [
+        "x.grp.products.goursat.03",
         "grp.zoo.false-centreless-factor-gives-centreless-product.witness",
         "x.grp.zoo.symmetric-group-s3.07"
       ],
@@ -1796,6 +1821,7 @@
         ],
         "compare": "different",
         "atoms": [
+          "x.grp.products.goursat.03.solution",
           "grp.zoo.false-centreless-factor-gives-centreless-product.witness"
         ],
         "note": "Ours observes that both subgroups are isomorphic to $S_3$."
@@ -1805,6 +1831,7 @@
         "fault": "incomplete",
         "note": "The claim is right. The printed reason, that the first coordinates run over $S_3$, holds for the whole group too, whose centre is not trivial. It must also be used that $(e, a)$ is not in the second subgroup.",
         "corrected": [
+          "x.grp.products.goursat.03.solution",
           "grp.zoo.false-centreless-factor-gives-centreless-product.witness"
         ]
       }
@@ -1819,6 +1846,7 @@
       "about": "The whole group has a nontrivial centre, so a product of centreless subgroups need not be centreless.",
       "status": "exact",
       "atoms": [
+        "x.grp.products.goursat.03",
         "grp.zoo.false-centreless-factor-gives-centreless-product",
         "grp.zoo.false-centreless-factor-gives-centreless-product.witness",
         "grp.zoo.s3-times-c2",
@@ -1903,9 +1931,10 @@
       "atoms": [
         "grp.products.product-universal-property",
         "grp.products.product-unique-with-projections",
-        "grp.products.product-universal-property.proof-uniqueness-by-two-maps"
+        "grp.products.product-universal-property.proof-uniqueness-by-two-maps",
+        "x.grp.products.direct-product.11"
       ],
-      "note": "The last atom follows the printed hint."
+      "note": "The third atom follows the printed hint. The problem atom asks for a proof by another route, which builds no map out of $G \\times H$."
     },
     {
       "id": "RG.x5.31.a",

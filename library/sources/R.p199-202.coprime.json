@@ -1,0 +1,118 @@
+{
+  "edition": {
+    "code": "R",
+    "name": "Steven Roman, Abstract Algebra, A Comprehensive Introduction, Volume 3, Ring Theory",
+    "version": "2.0.0",
+    "pages": 226,
+    "sha256": "88fedae5ee9db96f74ed52d280ed35f6ed1c667918df2a357b4453b7e55b997f"
+  },
+  "assignment": "MA036",
+  "unit": "R.p199-202.coprime",
+  "passage": "R.p199-202",
+  "conventions": "The integers may be positive, negative or zero, and the divisors tested are positive. The book writes a list as a with indices 1 to m and names no smallest length. The atoms read both conditions for every length, the empty list included, and compare positions rather than values. The word coprime for elements of a ring (PDF 52, printed 41) and the general definition by nonunit common divisors (PDF 94, printed 84) are other definitions in the same book and are not used here.",
+  "occurrences": {
+    "R.p199-202.relatively-prime": {
+      "role": "passage",
+      "section": "Appendix A, Background. Relatively Prime and Pairwise Relatively Prime Integers",
+      "label": "Definition, relatively prime integers",
+      "pdf": [
+        199,
+        199
+      ],
+      "printed": [
+        190,
+        190
+      ],
+      "y": 464.4,
+      "order": 1,
+      "summary": "Two integers are relatively prime if 1 is their only common positive divisor, and the same is said for several integers. The text restates this as greatest common divisor 1 (y 488.9 to 527.5).",
+      "parts": [
+        "lists"
+      ]
+    },
+    "R.p199-202.coprime": {
+      "role": "passage",
+      "section": "Appendix A, Background. Relatively Prime and Pairwise Relatively Prime Integers",
+      "label": "Definition, pairwise relatively prime integers",
+      "pdf": [
+        200,
+        200
+      ],
+      "printed": [
+        191,
+        191
+      ],
+      "y": 202.3,
+      "order": 2,
+      "summary": "Every two of the integers are relatively prime. The text calls this the stronger property and gives no proof. No length is stated. With at least two entries the claim is correct, and it is the statement here. Read for one entry or none, the claim fails.",
+      "parts": [
+        "lists",
+        "pairwise",
+        "any-length"
+      ]
+    },
+    "R.p199-202.example": {
+      "role": "passage",
+      "section": "Appendix A, Background. Relatively Prime and Pairwise Relatively Prime Integers",
+      "label": "Example of the difference",
+      "pdf": [
+        200,
+        200
+      ],
+      "printed": [
+        191,
+        191
+      ],
+      "y": 226.5,
+      "order": 3,
+      "summary": "The integers 2, 3, 4 are relatively prime but not pairwise relatively prime. The text asks the reader why.",
+      "parts": [
+        "converse",
+        "converse.witness"
+      ]
+    },
+    "arche.coprime.pairwise-answer": {
+      "role": "independent-solution",
+      "origin": "Archē MA036",
+      "order": 4,
+      "summary": "A common divisor of the whole list divides the first two entries. The book prints no argument.",
+      "parts": [
+        "pairwise.proof"
+      ]
+    },
+    "arche.coprime.example-answer": {
+      "role": "independent-solution",
+      "origin": "Archē MA036",
+      "order": 5,
+      "summary": "Answer the question left to the reader. A common divisor of 2 and 3 divides 1, and 2 divides both 2 and 4. Show also that no shorter list separates the two conditions in this direction.",
+      "parts": [
+        "converse.witness"
+      ]
+    },
+    "arche.coprime.short-lists": {
+      "role": "suggested-correction",
+      "origin": "Archē MA036",
+      "order": 6,
+      "summary": "The word stronger needs at least two entries. The list with the single entry 2 has no pair to test and has the common divisor 2.",
+      "parts": [
+        "any-length",
+        "any-length.witness"
+      ]
+    }
+  },
+  "successors": {
+    "lists": "ring.coprime.lists",
+    "pairwise": "ring.coprime.pairwise",
+    "pairwise.proof": "ring.coprime.pairwise.proof",
+    "converse": "ring.coprime.false-converse",
+    "converse.witness": "ring.coprime.false-converse.witness",
+    "any-length": "ring.coprime.false-any-length",
+    "any-length.witness": "ring.coprime.false-any-length.witness"
+  },
+  "gaps": {
+    "bezout": "Open here: Theorem A.1, that a list is relatively prime exactly when some integer combination of it is 1 (PDF 199, printed 190, y 551.8, with a proof through the smallest positive combination that ends on PDF 200 and one direction left to the reader), and Theorem A.3, Bézout's lemma, with the remark that the coefficients are not unique (PDF 200, printed 191, y 313.2 to 440). The atoms do not use them.",
+    "misprints": "Theorem A.1 lists the integers up to index n and the coefficients up to index m. The two letters should agree. In its proof (PDF 200, printed 191, y 128.1) the remainder is bounded by 0 ≤ r ≤ α. The second inequality must be strict, because the next line concludes r = 0 from the choice of α as the smallest positive combination.",
+    "rest": "The other topics of the block R.p199-202 (well-defined functions, cartesian products, families and binary relations) are not treated here.",
+    "review": "Independent mathematics and source review pending."
+  }
+}

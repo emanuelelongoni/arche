@@ -1,0 +1,23 @@
+id: ring.coprime.false-any-length
+kind: refuted-claim
+cluster: ring-coprime
+status: draft
+body: |-
+  Let $m \ge 0$ and let $a_1, \dots, a_m$ be integers. If the list is pairwise relatively prime, then it is relatively prime.
+
+  This is [[ring.coprime.pairwise]] without the condition $m \ge 2$.
+source:
+  path: library/sources/R.p199-202.coprime.json
+  part: any-length
+references:
+- R.p199-202.coprime
+- arche.coprime.short-lists
+- ring.coprime.pairwise
+requires:
+- atom: ring.coprime.lists
+  capability: read
+  reason: The condition on pairs of positions also has a meaning for a list with fewer than two entries.
+relations:
+- relation: contrasts-with
+  target: ring.coprime.pairwise
+  reason: The theorem needs two different positions, because only then does its hypothesis say something.

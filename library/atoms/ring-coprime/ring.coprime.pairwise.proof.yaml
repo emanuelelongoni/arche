@@ -1,0 +1,34 @@
+id: ring.coprime.pairwise.proof
+kind: proof
+cluster: ring-coprime
+status: draft
+proves: ring.coprime.pairwise
+body: |-
+  *Idea.* Whatever divides the whole list divides any two of its entries. So a single relatively prime pair already leaves no common divisor except $1$.
+
+  *Step 1: there is a pair.* Since $m \ge 2$, the positions $1$ and $2$ exist and are different. The list is pairwise relatively prime, so the list $a_1, a_2$ is relatively prime.
+
+  *Step 2: pass from the list to the pair.* Let $d$ be a common divisor of the whole list. Then $d$ is a positive integer that divides every entry, in particular $a_1$ and $a_2$. So $d$ is a common divisor of the list $a_1, a_2$.
+
+  *Step 3: conclude.* By step 1 the only common divisor of $a_1, a_2$ is $1$, so $d = 1$. Hence $1$ is the only common divisor of the whole list. $\blacksquare$
+
+  *Where the hypotheses enter.* The bound $m \ge 2$ is used once, to have two different positions in step 1. The hypothesis on pairs is used for one pair only. So steps 2 and 3 prove more: if the entries at some two different positions are relatively prime, the whole list is relatively prime.
+source:
+  path: library/sources/R.p199-202.coprime.json
+  part: pairwise.proof
+references:
+- arche.coprime.pairwise-answer
+requires:
+- atom: ring.coprime.lists
+  capability: apply
+  reason: Read the hypothesis at the positions 1 and 2, and test a common divisor of the whole list on these two entries.
+steps:
+- id: pair
+  output: The positions 1 and 2 are different, so a₁, a₂ is relatively prime.
+- id: restrict
+  output: A common divisor of the whole list is a common divisor of a₁, a₂.
+- id: conclude
+  output: Every common divisor of the whole list is 1.
+  after:
+  - pair
+  - restrict

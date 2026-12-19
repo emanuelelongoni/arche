@@ -202,7 +202,7 @@ def agreeRing (f g : R →+* S) : Subring R := by
 
 theorem mem_agreeRing (f g : R →+* S) (r : R) : r ∈ agreeRing f g ↔ f r = g r := Iff.rfl
 
-/-- cat.complete.algebras.proof step 4 (equaliser), for a source of the fork in any universe. -/
+/-- cat.complete.algebras.proof step 4 (rings), for a source of the fork in any universe. -/
 theorem ringFactor (f g : R →+* S) {W : Type w} [Ring W] (k : W →+* R) (h : ∀ x, f (k x) = g (k x)) :
     ∃ u : W →+* agreeRing f g, (∀ x, (u x).1 = k x) ∧
       ∀ u' : W →+* agreeRing f g, (∀ x, (u' x).1 = k x) → u' = u := by
@@ -502,6 +502,15 @@ theorem standard :
   ⟨sixComplete, setMatching, monMatching, grpMatching, abMatching, ringMatching, commRingMatching,
     topMatching⟩
 
+/-- cat.complete.corner-of-three, the description in sets. -/
+theorem triples {X Y Z : Type u} (f : X ⟶ Z) (g : Y ⟶ Z) (x : ∀ j, (cor f g).obj j) :
+    Matching (fun e => (cor f g).map e) x ↔ f (x .left) = x .corner ∧ g (x .right) = x .corner := by
+  constructor
+  · exact fun h => ⟨h CorEdge.f, h CorEdge.g⟩
+  · rintro ⟨hf, hg⟩ _ _ (_ | _)
+    · exact hf
+    · exact hg
+
 /-- The two reductions modulo 2. -/
 def fourToTwo : ZMod 4 →+* ZMod 2 := ZMod.castHom (by decide) _
 def sixToTwo : ZMod 6 →+* ZMod 2 := ZMod.castHom (by decide) _
@@ -587,7 +596,7 @@ theorem finSetLimits : FinitelyComplete.{u, u+1, w, t} FinSet.{u} := by
     refine ⟨⟨{x // f x = g x}, inferInstance⟩, Forks.includeRow f g, (Forks.equaliser f g).1,
       fun S k hk => (Forks.equaliser f g).2 S.carrier k hk⟩
 
-/-- cat.complete.finite-sets.proof steps 2 and 3 (points, different). -/
+/-- cat.complete.finite-sets.proof steps 2 and 3 (elements, different). -/
 theorem noProduct {P : FinSet.{u}}
     (p : ∀ _ : ℕ, P ⟶ (⟨ULift Bool, inferInstance⟩ : FinSet.{u})) : ¬ FamilyProduct p := by
   intro h
@@ -681,7 +690,7 @@ theorem finite_iff : FinitelyComplete.{u, u, w, t} P ↔
   rw [top]
   exact ⟨fun h => ⟨h.1, h.2.1⟩, fun h => ⟨h.1, h.2, equalisers⟩⟩
 
-/-- cat.complete.poset.proof step 4 (complete), clause 3. The order may lie in any universe, and `S` is
+/-- cat.complete.poset.proof step 4 (small), clause 3. The order may lie in any universe, and `S` is
 a set when it is in bijection with a type of the universe `s`. -/
 theorem complete_iff : Complete.{u, u, u, t, s} P ↔
     ∀ S : Set P, Small.{s} S → ∃ m, IsGLB S m := by

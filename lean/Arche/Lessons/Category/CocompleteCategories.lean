@@ -52,14 +52,14 @@ theorem setCoequaliser {X Y : Type u} (f g : X ⟶ Y) :
     · ext c
       exact congrFun (only r' (funext fun y => types_congr_hom hr' y)) c
 
-/-- cat.cocomplete.standard.proof step 2, for shapes in any universes. -/
+/-- cat.cocomplete.standard.proof step 3, for shapes in any universes. -/
 theorem fromParts {C : Type u} [Category.{v} C]
     (coproducts : ∀ (I : Type s) (X : I → C), ∃ (P : C) (i : ∀ j, X j ⟶ P), FamilyCoproduct i)
     (all : HasCoequalisers C) :
     HasSmallColimits.{v, u, w, t, s} C ∧ FinitelyCocomplete.{v, u, w, t} C :=
   (fewColimits.{v, u, w, t, s}.2.2.2) ((fewColimits.{v, u, w, t, s}.2.2.1).mpr ⟨coproducts, all⟩)
 
-/-- cat.cocomplete.standard.proof steps 1 and 2 (parts, cocomplete). -/
+/-- cat.cocomplete.standard.proof steps 2 and 3 (parts, cocomplete). -/
 theorem sixCocomplete :
     (HasSmallColimits.{u, u+1, w, t, u} (Type u) ∧ FinitelyCocomplete.{u, u+1, w, t} (Type u)) ∧
     (HasSmallColimits.{u, u+1, w, t, u} Mon.{u} ∧ FinitelyCocomplete.{u, u+1, w, t} Mon.{u}) ∧
@@ -92,7 +92,7 @@ variable {J : Type w} [Quiver.{t} J] {X : J → Type v}
 def joined (act : ∀ {k l : J}, (k ⟶ l) → X k → X l) : Setoid (Σ j, X j) :=
   equivClosure fun a b => ∃ (k l : J) (e : k ⟶ l) (x : X k), a = ⟨k, x⟩ ∧ b = ⟨l, act e x⟩
 
-/-- cat.cocomplete.standard.proof step 3 (sets). The two arrows of the theorem give these pairs. -/
+/-- cat.cocomplete.standard.proof step 4 (sets). The two arrows of the theorem give these pairs. -/
 theorem joined_eq (act : ∀ {k l : J}, (k ⟶ l) → X k → X l)
     {v w : (Σ e : Edge J, X e.1) → Σ j, X j} (hv : ∀ e x, v ⟨e, x⟩ = ⟨e.1, x⟩)
     (hw : ∀ e x, w ⟨e, x⟩ = ⟨e.2.1, act e.2.2 x⟩) : pairClosure v w = joined act := by
@@ -108,7 +108,7 @@ end Joined
 section Described
 variable {J : Type u} [Quiver.{u} J]
 
-/-- cat.cocomplete.standard.proof step 3 (sets). -/
+/-- cat.cocomplete.standard.proof step 4 (sets). -/
 theorem setColimit (D : Diagram J (Type u)) :
     Colimit D (L := Classes (joined fun e => D.map e)) fun j => ↾(fun x => project _ ⟨j, x⟩) := by
   let v : (Σ e : Edge J, D.obj e.1) ⟶ Σ j, D.obj j := ↾(fun p => ⟨p.1.1, p.2⟩)
@@ -119,7 +119,7 @@ theorem setColimit (D : Diagram J (Type u)) :
   exact colimitOfCoequaliser D (setCoproduct fun e : Edge J => D.obj e.1) (setCoproduct D.obj)
     (v := v) (w := w) (fun _ => rfl) (fun _ => rfl) (setCoequaliser v w)
 
-/-- cat.cocomplete.standard.proof step 4 (spaces). The same classes. A set of classes is open when the
+/-- cat.cocomplete.standard.proof step 5 (spaces). The same classes. A set of classes is open when the
 points of every `D j` whose classes lie in it form an open set, which is the quotient topology. -/
 theorem spaceColimit (D : Diagram J TopCat.{u}) :
     ∃ T : TopologicalSpace (Classes (joined fun e => D.map e)),

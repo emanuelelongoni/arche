@@ -1,5 +1,6 @@
 import Arche.Lessons.Category.EqualiserExamples
 import Arche.Lessons.Category.FamiliarLimits
+import Arche.Lessons.Category.Transposes
 
 /-!
 Finite and small limits from products and equalisers (issue 514). In Lean, `f ≫ g` is the prose `g ∘ f`.
@@ -16,6 +17,7 @@ open CategoryTheory Arche.Lessons.Category.Universal FamiliarLimits
 open Equalisers (HasEqualisers)
 open FiniteProducts (HasBinaryProducts HasFiniteProducts)
 open FamilyProducts (HasSmallProducts)
+open Transposes (HasExponentials CartesianClosed)
 
 universe v u w t s
 
@@ -221,13 +223,6 @@ def FinitelyComplete (C : Type u) [Category.{v} C] : Prop :=
 def HasPullbacks (C : Type u) [Category.{v} C] : Prop :=
   ∀ (X Y Z : C) (f : X ⟶ Z) (g : Y ⟶ Z), ∃ (P : C) (p : P ⟶ X) (q : P ⟶ Y), Pullback f g p q
 
-/-- cat.complete.finitely-complete. All exponentials. -/
-def HasExponentials (C : Type u) [Category.{v} C] : Prop :=
-  ∀ B K : C, ∃ (E Q : C) (q₁ : Q ⟶ E) (q₂ : Q ⟶ B) (ev : Q ⟶ K), Exponential q₁ q₂ ev
-
-/-- The usual notion. -/
-def CartesianClosed (C : Type u) [Category.{v} C] : Prop := HasFiniteProducts C ∧ HasExponentials C
-
 /-- cat.complete.finitely-complete, the second definition. -/
 def ProperlyCartesianClosed (C : Type u) [Category.{v} C] : Prop :=
   FinitelyComplete.{v, u, w, t} C ∧ HasExponentials C
@@ -346,7 +341,7 @@ theorem equaliserFromPullback {X Y Q E : C} {f g : X ⟶ Y} {q₁ q₂ : Q ⟶ Y
   refine ⟨z, hz.1, fun z' hz' => only z' ⟨hz', ?_⟩⟩
   rw [← first, ← Category.assoc, hz']
 
-/-- cat.complete.finite-limits.proof step 3 (short). -/
+/-- cat.complete.finite-limits.proof step 3 (back). -/
 theorem twoFromThree (terminal : ∃ T : C, Terminal T) (all : HasPullbacks C) :
     HasBinaryProducts C ∧ HasEqualisers C := by
   obtain ⟨T, hT⟩ := terminal
@@ -384,7 +379,7 @@ types of the universe `s` has a limit. -/
 def Complete (C : Type u) [Category.{v} C] : Prop :=
   ∀ (J : Type w) [Quiver.{t} J] [Small.{s} J] [Small.{s} (Edge J)] (D : Diagram J C), HasLimit D
 
-/-- cat.complete.small-limits.proof step 1 (enough). -/
+/-- cat.complete.small-limits.proof step 1 (build). -/
 theorem smallFromProducts (products : ∀ (I : Type s) (X : I → C),
     ∃ (P : C) (p : ∀ i, P ⟶ X i), FamilyProduct p) (all : HasEqualisers C) :
     Complete.{v, u, w, t, s} C := by
@@ -392,7 +387,7 @@ theorem smallFromProducts (products : ∀ (I : Type s) (X : I → C),
   exact hasLimit D (FamilyProducts.hasSmallProducts_of products J _)
     (FamilyProducts.hasSmallProducts_of products (Edge J) _) all
 
-/-- cat.complete.small-limits.proof step 2 (needed). -/
+/-- cat.complete.small-limits.proof step 2 (instances). -/
 theorem productsFromSmall (h : Complete.{v, u, s, t, s} C) :
     (∀ (I : Type s) (X : I → C), ∃ (P : C) (p : ∀ i, P ⟶ X i), FamilyProduct p) ∧
       HasEqualisers C := by

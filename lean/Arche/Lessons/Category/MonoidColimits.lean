@@ -230,7 +230,8 @@ end Coproduct
 section Groups
 variable {J : Type w} (G : J → Type v) [∀ j, Group (G j)]
 
-/-- If all the monoids are groups, every class has an inverse. -/
+/-- cat.cocomplete.standard.proof step 1 (groups). If all the monoids are groups, every class has an
+inverse. -/
 theorem invertible (x : Free G) : IsUnit x := by
   refine wordsInduction G isUnit_one (fun _ _ => IsUnit.mul) (fun j m => ?_) x
   refine ⟨⟨(into G j).val m, (into G j).val m⁻¹, ?_, ?_⟩, rfl⟩
@@ -255,8 +256,22 @@ theorem groupCopairing {K : Type s} [Group K] (a : ∀ j, G j →* K) :
   have same := only (ofHom u') fun j => MonoidMap.ext fun x => DFunLike.congr_fun (hu' j) x
   exact congrFun (congrArg MonoidMap.val same) x
 
+/-- cat.cocomplete.rings, the remark on groups. Every group embeds in the coproduct. -/
+theorem groupsEmbed {J : Type w} (G : J → Type v) [∀ j, Group (G j)] (j : J) :
+    Function.Injective (into G j).val := by
+  classical
+  -- The identity on `G j`, and the trivial homomorphism on every other group.
+  obtain ⟨u, hu, _⟩ := groupCopairing G (K := G j) fun k =>
+    if h : k = j then h ▸ MonoidHom.id (G k) else 1
+  have left (x : G j) : u ((into G j).val x) = x := by
+    have value := DFunLike.congr_fun (hu j) x
+    rw [dite_eq_left rfl] at value
+    exact value
+  exact Function.LeftInverse.injective left
+
 end Groups
 
+/-- cat.cocomplete.standard.proof step 1 (groups). The coproduct of groups. -/
 theorem grpCoproduct {J : Type u} (G : J → GrpCat.{u}) :
     FamilyCoproduct (P := GrpCat.of (Free fun j => G j)) (X := G)
       (fun j => GrpCat.ofHom (asHom (into (fun j => G j) j))) := by

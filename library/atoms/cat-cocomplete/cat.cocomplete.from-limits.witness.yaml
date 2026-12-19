@@ -12,10 +12,21 @@ body: |-
   - The greatest element is $c_0$. The greatest lower bound of $a$ and $b$ is $0$. Any two other elements are comparable, and the smaller one is their greatest lower bound. So there are all finite limits. There is also an initial object, $0$.
   - The upper bounds of $a$ and $b$ are the $c_n$. None of them is the least, as $c_{n+1} < c_n$. So $a$ and $b$ have no least upper bound, and therefore no coproduct ([[cat.product-examples.preorder]]).
 
-  *Example 3: all small limits.* Take the ordinal numbers of the universe in which we work, with the reversed order: there is an arrow $\alpha \to \beta$ when $\alpha \ge \beta$. They do not form a set of this universe, and [[cat.order.thin]] allows this. Every set of these ordinals has a least upper bound among them in the usual order. For the empty set this is $0$. In the reversed order it is a greatest lower bound. So the category is complete by clause 3 of [[cat.complete.poset]]. An initial object would be an ordinal $\alpha$ with $\alpha \ge \beta$ for every $\beta$. There is none, since $\alpha + 1 > \alpha$. $\blacksquare$
+  *Example 3: all small limits.* Here size matters. We work with the sets of one fixed *universe*, and "small" means: indexed by one of these sets ([[cat.complete.complete]]). A collection of such sets can be too large to be one of them. It may still be the collection of objects of a category ([[cat.order.thin]]).
+
+  Take all ordinal numbers of the universe, with the reversed order: there is an arrow $\alpha \to \beta$ when $\alpha \ge \beta$. We quote three facts about ordinals. Every nonempty collection of them has a least member. Every *set* of them has an upper bound among them, for example its union. Every ordinal $\alpha$ has a successor $\alpha + 1$, and $\alpha + 1 > \alpha$.
+
+  - *They are too many to form a set.* Otherwise some ordinal $\alpha$ would be an upper bound of them all. But $\alpha + 1 > \alpha$.
+  - *All small limits.* Let $S$ be a set of ordinals. It has an upper bound, and so it has a least upper bound, the least member of the collection of its upper bounds. For $S$ empty this is $0$. In the reversed order it is a greatest lower bound of $S$. So the category is complete by clause 3 of [[cat.complete.poset]].
+  - *No initial object.* It would be an ordinal $\alpha$ with $\alpha \ge \beta$ for every $\beta$. Again $\alpha + 1$ shows that there is none.
+
+  So completeness gives bounds for sets of objects only. An initial object would be a lower bound of all the objects together, and these do not form a set. $\blacksquare$
+
+  *Source read.* The three facts are quoted from the Stacks project, *Set Theory*, section *Ordinals*, [tag 05N1](https://stacks.math.columbia.edu/tag/05N1). They are not proved here.
 source:
   path: library/evidence/smith-complete.md
 references:
+- cat.complete.complete
 - cat.complete.poset
 - cat.ends-examples.preorder
 - cat.order.thin
@@ -25,6 +36,9 @@ annotations:
   provenance:
   - 'Written by Archē for #516.'
 requires:
+- atom: cat.complete.complete
+  capability: read
+  reason: It says when a collection is a set and when a category is complete.
 - atom: cat.complete.poset
   capability: apply
   reason: It tests completeness of a partial order.
@@ -46,13 +60,14 @@ steps:
 - id: coproduct
   output: A descending chain above two elements has no least member.
 - id: large
-  output: The reversed ordinals have all small limits and no initial object.
+  output: Every set of ordinals is bounded, all of them together are not.
 lean:
   path: lean/Arche/Lessons/Category/Cocomplete.lean
   declaration: Arche.Lessons.Category.Cocomplete.fromLimits
   scope: >-
     All three examples, for finite shapes from any two universes. In example 3 the ordinals are
-    those of Lean's universe s. They form a type of the next universe that is not small for s,
-    and they have limits for all s-small shapes and no initial object. Also the two paragraphs
+    those of Lean's universe s. They form a type of the next universe that is not small for s, and
+    they have limits for all s-small shapes and no initial object. The three quoted facts are
+    Ordinal.lt_wf, Ordinal.bddAbove_of_small and Order.lt_succ of Mathlib. Also the two paragraphs
     of the statement on opposite categories and on a small partial order, which is shown to have
     all small colimits.

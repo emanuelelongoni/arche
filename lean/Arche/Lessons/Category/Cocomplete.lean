@@ -342,7 +342,13 @@ theorem reversedOrdinals :
       exact ⟨m, hm, fun u hu => not_lt.mp (least u hu)⟩
     exact ⟨OrderDual.toDual m, fun x hx => hm.1 hx, fun x hx => hm.2 fun y hy => hx hy⟩
   refine ⟨?_, bound, completeOf bound, ?_⟩
-  · exact not_small_ordinal.{s, s}
+  · -- If they formed a set, they would have an upper bound.
+    intro h
+    have small : Small.{s} (Set.univ : Set Ordinal.{s}) :=
+      small_of_injective (β := Ordinal.{s}ᵒᵈ) (f := fun x => OrderDual.toDual x.1)
+        fun _ _ h => Subtype.ext h
+    obtain ⟨m, hm⟩ := Ordinal.bddAbove_of_small (s := (Set.univ : Set Ordinal.{s}))
+    exact absurd (hm (Set.mem_univ (Order.succ m))) (not_le.mpr (Order.lt_succ m))
   · rintro ⟨I, hI⟩
     have below : Order.succ (OrderDual.ofDual I) ≤ OrderDual.ofDual I :=
       (TerminalObjects.initial_iff I).mp hI (OrderDual.toDual (Order.succ (OrderDual.ofDual I)))
@@ -596,6 +602,31 @@ theorem threeClasses :
   refine ⟨fun n => ⟨rfl, rfl, value n⟩, image, ⟨e⟩, ?_⟩
   rw [Nat.card_congr e.toEquiv]
   exact Nat.card_zmod 3
+
+/-- cat.cocomplete.abelian, the remark on groups in general. For the 3-cycle `c` in `S₃`, the identity and
+the conjugation with `c`, the values `f a * (g a)⁻¹` are `1` and `c`. They are not a subgroup. -/
+theorem valuesInS3 :
+    let c : Equiv.Perm (Fin 3) := finRotate 3
+    let f : Equiv.Perm (Fin 3) →* Equiv.Perm (Fin 3) := MonoidHom.id _
+    let g : Equiv.Perm (Fin 3) →* Equiv.Perm (Fin 3) := (MulAut.conj c).toMonoidHom
+    c.IsThreeCycle ∧ (∀ a, g a = c * a * c⁻¹) ∧ Set.range (fun a => f a * (g a)⁻¹) = {1, c} ∧
+      ¬ ∃ H : Subgroup (Equiv.Perm (Fin 3)), (H : Set _) = Set.range fun a => f a * (g a)⁻¹ := by
+  intro c f g
+  have values : Set.range (fun a => f a * (g a)⁻¹) = {1, c} := by
+    ext x
+    have table : ∀ x : Equiv.Perm (Fin 3), (∃ a, a * (finRotate 3 * a * (finRotate 3)⁻¹)⁻¹ = x) ↔
+        x = 1 ∨ x = finRotate 3 := by decide
+    exact table x
+  refine ⟨card_support_eq_three_iff.mp (by decide), fun _ => rfl, values, ?_⟩
+  rintro ⟨H, hH⟩
+  rw [values] at hH
+  have hc : c ∈ H := by
+    rw [← SetLike.mem_coe, hH]
+    exact .inr rfl
+  have square : c * c ∈ (H : Set (Equiv.Perm (Fin 3))) := H.mul_mem hc hc
+  rw [hH] at square
+  have missing : ¬ (finRotate 3 * finRotate 3 = 1 ∨ finRotate 3 * finRotate 3 = finRotate 3) := by decide
+  exact missing square
 
 /-- cat.cocomplete.abelian.proof, all steps, and the example. -/
 theorem abelian :

@@ -1,0 +1,27 @@
+id: cat.biproduct.coproduct
+kind: definition
+cluster: cat-biproduct
+status: draft
+body: |-
+  In a category fix objects $A$ and $B$. A **binary coproduct** of $A$ and $B$ is an object $S$ with two morphisms
+  $$i_A \colon A \to S, \qquad i_B \colon B \to S,$$
+  called **injections**, such that for every object $Z$ and all morphisms $f \colon A \to Z$ and $g \colon B \to Z$ there is exactly one morphism $u \colon S \to Z$ with
+  $$u\, i_A = f \quad\text{and}\quad u\, i_B = g .$$
+
+  This is the definition of a binary product in [[cat.products.binary]] with every arrow reversed. A morphism into a product is determined by its composites with the two projections. A morphism out of a coproduct is determined by its composites with the two injections.
+
+  The word injection is only a name here. The objects need not have elements, and the definition does not say that $i_A$ and $i_B$ are monomorphisms.
+source:
+  path: library/sources/A.p590-593.prop-1-12.json
+  part: coproduct
+references:
+- A.p057-060.coproducts
+- cat.products.binary
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The two equations compare composites in a category.
+relations:
+- relation: contrasts-with
+  target: cat.products.binary
+  reason: The object and the test morphisms are the same kind of data, but all arrows point the other way.

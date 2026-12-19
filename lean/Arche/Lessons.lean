@@ -7,6 +7,7 @@ import Arche.Lessons.AlgebraicExchange
 import Arche.Lessons.Category.Adjoint
 import Arche.Lessons.Category.AdjunctionDefinitions
 import Arche.Lessons.Category.Bidual
+import Arche.Lessons.Category.Biproduct
 import Arche.Lessons.Category.Cancellation
 import Arche.Lessons.Category.CharacteristicEqualiser
 import Arche.Lessons.Category.CofinalStages
@@ -192,6 +193,7 @@ import Arche.Lessons.Rings.Content
 import Arche.Lessons.Rings.IdealChains
 import Arche.Lessons.Topology.ClosedTest
 import Arche.Lessons.Topology.Cylinder
+import Arche.Lessons.Topology.DenseExtension
 import Arche.Lessons.Topology.KernelPair
 import Arche.Lessons.Topology.KernelPairUnderlying
 import Arche.Lessons.Topology.MissingDistance

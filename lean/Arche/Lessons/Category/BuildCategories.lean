@@ -176,18 +176,18 @@ def evens : @Subcategory Unit (ofMonoid Unit (Multiplicative ℕ)) :=
 /-- cat.build.subcategory-examples. The wide subcategories that are not full, the identities, and the
 choice of `0` and `1` that is not closed under composition. -/
 theorem subcategoryExamples :
-    (injections.{u}.Wide ∧ ¬ injections.{0}.Full) ∧
-    (totalFunctions.{u}.Wide ∧ ¬ totalFunctions.{0}.Full) ∧
+    (injections.{u}.Wide ∧ ¬ injections.{u}.Full) ∧
+    (totalFunctions.{u}.Wide ∧ ¬ totalFunctions.{u}.Full) ∧
     (∀ (C : Type u) [Category.{v} C], (identitiesOnly C).Full ↔
       ∀ {A B : C} (f : A ⟶ B), IsIdentity f) ∧
     (¬ ∃ S : @Subcategory Unit (ofMonoid Unit (Multiplicative ℕ)), ∀ f : Multiplicative ℕ,
       @Subcategory.arr Unit (ofMonoid Unit (Multiplicative ℕ)) S () () f ↔
         f = Multiplicative.ofAdd 0 ∨ f = Multiplicative.ofAdd 1) := by
   refine ⟨⟨fun _ => trivial, fun h => ?_⟩, ⟨fun _ => trivial, fun h => ?_⟩, ?_, ?_⟩
-  · have i : Function.Injective (TypeCat.ofHom fun _ : Bool => ()) :=
-      h (A := Bool) (B := Unit) (TypeCat.ofHom fun _ : Bool => ()) trivial trivial
-    exact Bool.noConfusion (i (a₁ := true) (a₂ := false) rfl)
-  · obtain ⟨y, hy⟩ := h (A := ⟨Unit⟩) (B := ⟨Unit⟩) (fun _ => none) trivial trivial ()
+  · have i : Function.Injective (TypeCat.ofHom fun _ : ULift.{u} Bool => PUnit.unit.{u + 1}) :=
+      h (A := ULift.{u} Bool) (B := PUnit.{u + 1}) (TypeCat.ofHom fun _ => PUnit.unit) trivial trivial
+    exact Bool.noConfusion (congrArg ULift.down (i (a₁ := ⟨true⟩) (a₂ := ⟨false⟩) rfl))
+  · obtain ⟨y, hy⟩ := h (A := ⟨PUnit⟩) (B := ⟨PUnit⟩) (fun _ => none) trivial trivial PUnit.unit
     exact absurd hy (by simp)
   · exact fun C _ => ⟨fun h _ _ f => h f trivial trivial, fun h _ _ f _ _ => h f⟩
   · rintro ⟨S, hS⟩

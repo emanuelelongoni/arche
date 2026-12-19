@@ -15,7 +15,7 @@ body: |-
   $$a(x, t) = H(x, \min(2t, 1)), \qquad b(x, t) = K(x, \max(2t - 1, 0)), \qquad L(x, t) = \begin{cases} a(x, t) & t \le \tfrac12, \\ b(x, t) & t \ge \tfrac12. \end{cases}$$
   At $t = \tfrac12$ both lines give $q(x)$, since $H(x, 1) = q(x) = K(x, 0)$. So $L$ is well defined. It is $p$ at $t = 0$ and $r$ at $t = 1$.
 
-  The maps $a$ and $b$ are continuous on all of $X \times I$. The parts $P = X \times [0, \tfrac12]$ and $R = X \times [\tfrac12, 1]$ are closed in $X \times I$, because their complements are inverse images, under the projection to $I$, of the open subsets $(\tfrac12, 1]$ and $[0, \tfrac12)$. For a closed set $F \subseteq Y$,
+  The maps $a$ and $b$ are continuous on all of $X \times I$, because $t \mapsto \min(2t, 1)$ and $t \mapsto \max(2t - 1, 0)$ are continuous maps $I \to I$. The parts $P = X \times [0, \tfrac12]$ and $R = X \times [\tfrac12, 1]$ are closed in $X \times I$, because their complements are inverse images, under the projection to $I$, of the open subsets $(\tfrac12, 1]$ and $[0, \tfrac12)$. For a closed set $F \subseteq Y$,
   $$L^{-1}(F) = \bigl(a^{-1}(F) \cap P\bigr) \cup \bigl(b^{-1}(F) \cap R\bigr).$$
   Both $a^{-1}(F)$ and $b^{-1}(F)$ are closed, because $a$ and $b$ are continuous. Intersections and unions of two closed sets are closed, since their complements are unions and intersections of two open sets. So the right side is closed. By the closed-set criterion ([[top.limits.closed-test]]) $L$ is continuous. Hence $p \simeq r$, and part 1 is proved.
 

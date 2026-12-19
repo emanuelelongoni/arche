@@ -27,8 +27,8 @@ cancellation for every −n at once, so no induction is needed.
 
 ## Drawings, diagrams and pasting
 
-Ticket #484, units `S.d19`, `S.n6.2.triangles`, `S.n6.2.paste-squares`,
-`S.n6.2.planar` and `S.n6.2.identity-square`.
+Ticket #484, units `S.d19`, `S.d20`, `S.d20-star`, `S.n6.2.triangles`,
+`S.n6.2.paste-squares`, `S.n6.2.planar` and `S.n6.2.identity-square`.
 
 * [A drawing, and the diagram it shows](../atoms/cat-diagrams/cat.diagrams.drawing.yaml), for Definition 19 on page 71
 * [When a drawing commutes](../atoms/cat-diagrams/cat.diagrams.commute.yaml), our convention for loops, round trips and identity arrows
@@ -50,8 +50,10 @@ of the drawing only.
 On page 73 the book says that in ordinary planar cases the smallest polygons
 decide, by induction on their number, and gives no proof. It does not say what
 is ordinary. Our theorem names a condition: each polygon is closed by a new
-directed route beside a directed path that is already there. The witness shows
-that the plane alone is not enough. We do not decide which drawings in the
+directed route beside a directed path that is already there. These polygons are
+the smallest ones if each route is drawn outside the part that is already there
+and nothing lies between the two. The witness shows that the plane alone is not
+enough. We do not decide which drawings in the
 plane can be built in this way.
 
 ## Subcategories, products and quotients

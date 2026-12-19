@@ -320,11 +320,11 @@ theorem pasting :
   refine (all _ _ p (.cons (.cons .nil FourEdge.u) FourEdge.h)).trans ?_
   exact (congrArg (· ≫ 𝟙 B) (Category.id_comp f)).trans (Category.comp_id f)
 
-/-! ### cat.diagrams.polygons. Nodes and edges of a drawing lie in one universe here. -/
+/-! ### cat.diagrams.polygons -/
 
 section Polygons
 
-variable {V : Type w} [Quiver.{w} V]
+variable {V : Type w} [Quiver.{t} V]
 
 /-- The nodes of the larger drawing: those of `D` and the `n` new nodes on the route. -/
 inductive Node (V : Type w) (n : ℕ) : Type w
@@ -336,7 +336,7 @@ def stop (X : V) {n : ℕ} : Fin (n + 1) → Node V n := Fin.cases (.old X) .new
 
 /-- The edges of the larger drawing: those of `D`, one into each new node, and a last one into `Y`.
 For `n = 0` the route is the last edge alone, from `X` to `Y`. -/
-inductive RouteEdge (X Y : V) (n : ℕ) : Node V n → Node V n → Type w
+inductive RouteEdge (X Y : V) (n : ℕ) : Node V n → Node V n → Type (max w t)
   | old {a b : V} (e : a ⟶ b) : RouteEdge X Y n (.old a) (.old b)
   | step (i : Fin n) : RouteEdge X Y n (stop X i.castSucc) (.new i)
   | last : RouteEdge X Y n (stop X (Fin.last n)) (.old Y)
@@ -344,7 +344,7 @@ inductive RouteEdge (X Y : V) (n : ℕ) : Node V n → Node V n → Type w
 /-- The node type, with the two ends of the route. -/
 def Larger (_ _ : V) (n : ℕ) : Type w := Node V n
 
-instance (X Y : V) (n : ℕ) : Quiver.{w} (Larger X Y n) := ⟨RouteEdge X Y n⟩
+instance (X Y : V) (n : ℕ) : Quiver.{max w t} (Larger X Y n) := ⟨RouteEdge X Y n⟩
 
 /-- The object at each node of the larger drawing. -/
 def objects (D : Diagram V C) {n : ℕ} (N : Fin n → C) : Node V n → C
@@ -556,10 +556,10 @@ inductive LineNode (m : ℕ) : Type w
   | at (i : Fin (m + 1)) : LineNode m
 
 /-- Its edges: one from each node to the next. -/
-inductive LineEdge (m : ℕ) : LineNode.{w} m → LineNode.{w} m → Type w
+inductive LineEdge (m : ℕ) : LineNode.{w} m → LineNode.{w} m → Type (max w t)
   | step (i : Fin m) : LineEdge m (.at i.castSucc) (.at i.succ)
 
-instance (m : ℕ) : Quiver.{w} (LineNode.{w} m) := ⟨LineEdge m⟩
+instance lineQuiver (m : ℕ) : Quiver.{max w t} (LineNode.{w} m) := ⟨LineEdge.{w, t} m⟩
 
 def LineNode.number {m : ℕ} : LineNode.{w} m → ℕ | .at i => i
 
@@ -580,8 +580,10 @@ theorem lineNoCycle (m : ℕ) : NoCycle (LineNode.{w} m) := by
     omega
 
 /-- cat.diagrams.polygons.proof step 5. Between two nodes of a single path there is at most one path. -/
-theorem lineUnique {m : ℕ} {a b : LineNode.{w} m} (s t : Path a b) : s = t := by
-  have into {b b' c c' : LineNode.{w} m} (e : b ⟶ c) (e' : b' ⟶ c') (h : c = c') :
+theorem lineUnique {m : ℕ} {a b : LineNode.{w} m} (s t : @Path _ (lineQuiver.{w, t} m) a b) :
+    s = t := by
+  have into {b b' c c' : LineNode.{w} m} (e : LineEdge.{w, t} m b c)
+      (e' : LineEdge.{w, t} m b' c') (h : c = c') :
       b = b' ∧ HEq e e' := by
     cases e with
     | step i =>
@@ -602,19 +604,19 @@ theorem lineUnique {m : ℕ} {a b : LineNode.{w} m} (s t : Path a b) : s = t := 
 
 /-- cat.diagrams.polygons, the consequence. Start with a single directed path and add finitely many
 routes, each of which closes a commuting polygon. -/
-inductive Built : ∀ {V : Type w} [Quiver.{w} V], Diagram V C → Prop
+inductive Built : ∀ {V : Type w} [Quiver.{max w t} V], Diagram V C → Prop
   | line (m : ℕ) (D : Diagram (LineNode.{w} m) C) : Built D
-  | add {V : Type w} [Quiver.{w} V] {D : Diagram V C} (before : Built D) {X Y : V} (hXY : X ≠ Y)
+  | add {V : Type w} [Quiver.{max w t} V] {D : Diagram V C} (before : Built D) {X Y : V} (hXY : X ≠ Y)
       (p : Path X Y) (r : Route D X Y) (polygon : composite r.larger r.path = composite D p) :
       Built r.larger
 
 /-- cat.diagrams.polygons, the theorem and its consequence. -/
 theorem polygons :
-    (∀ {V : Type w} [Quiver.{w} V] (D : Diagram V C), NoCycle V → AllEqual D →
+    (∀ {V : Type w} [Quiver.{t} V] (D : Diagram V C), NoCycle V → AllEqual D →
       ∀ {X Y : V}, X ≠ Y → ∀ (p : Path X Y) (r : Route D X Y),
         composite r.larger r.path = composite D p →
         NoCycle (Larger X Y r.n) ∧ AllEqual r.larger) ∧
-    (∀ {V : Type w} [Quiver.{w} V] (D : Diagram V C), Built D →
+    (∀ {V : Type w} [Quiver.{max w t} V] (D : Diagram V C), Built D →
       NoCycle V ∧ AllEqual D ∧ Commutes D ∧ ∀ {a b : V} (e e' : a ⟶ b), D.map e = D.map e') := by
   refine ⟨fun D ha hb _ _ hXY p r h => addPolygon D ha hb hXY p r h, ?_⟩
   intro V _ D built

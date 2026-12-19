@@ -7,7 +7,7 @@ body: |-
 
   *Step 1: surjective implies epic.* Let $f$ be surjective and $g \circ f = h \circ f$. Each $y \in H$ is $f(x)$ for some $x \in G$. So $g(y) = g(f(x)) = h(f(x)) = h(y)$, and $g = h$.
 
-  For the converse, suppose $K = f(G) \ne H$. The image $K$ is a subgroup of $H$. We construct $\lambda$ and $\mu$.
+  For the converse, suppose $K = f(G) \ne H$. The image $K$ is a subgroup of $H$ ([[grp.homs.kernel-image-subgroups]]). We construct $\lambda$ and $\mu$.
 
   *Step 2: the first homomorphism.* Let $\infty$ be a point that is not a coset, and put $X = H/K \cup \lbrace \infty \rbrace$. For $y \in H$ let
   $$\lambda(y)(xK) = yxK, \qquad \lambda(y)(\infty) = \infty.$$
@@ -34,6 +34,7 @@ proves: cat.group.epis
 references:
 - cat.cancel.surjective.proof
 - grp.actions.coset-action
+- grp.homs.kernel-image-subgroups
 annotations:
   provenance:
   - 'Written by Archē for #480.'
@@ -44,6 +45,9 @@ requires:
 - atom: grp.homs.homomorphism
   capability: apply
   reason: Check the product rule for λ and μ, and use that f respects products.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image K of f is a subgroup of H, so it has cosets.
 - atom: grp.actions.coset-action
   capability: apply
   reason: An element of H permutes the left cosets of K by multiplication on the left.

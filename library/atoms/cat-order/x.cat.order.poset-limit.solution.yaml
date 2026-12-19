@@ -1,0 +1,90 @@
+id: x.cat.order.poset-limit.solution
+kind: solution
+cluster: cat-order
+status: draft
+body: |-
+  *Idea.* An arrow $b \to F(i)$ in $P$ says $b \le F(i)$ and nothing more. So a cone from $b$ is the assertion that $b$ lies below every value of $F$, and the arrow $h : b \to l$ required by a limit is the assertion $b \le l$. Every equation between arrows holds by itself. The limit condition then reads: $l$ is a lower bound, and every lower bound lies below $l$.
+
+  *Step 1: equations cost nothing.* Two arrows of $P$ with the same source and the same target are equal, because there is at most one arrow from one element to another.
+
+  *Step 2: cones are lower bounds.* Let $\beta$ be a cone from $b$. The arrow $\beta_i : b \to F(i)$ exists, so $b \le F(i)$. This holds for every $i$, so $b$ is a lower bound of $S$. Conversely, let $b$ be a lower bound of $S$. For each $i$ we have $b \le F(i)$, and this gives an arrow $\beta_i : b \to F(i)$. If $\varphi : i \to j$ is an arrow of $D$, then $F(\varphi) \circ \beta_i$ and $\beta_j$ both go from $b$ to $F(j)$, so they are equal by step 1. So the $\beta_i$ form a cone. By step 1 again, two cones from $b$ have the same arrows.
+
+  *Step 3: the vertex of a limit is a greatest lower bound.* Let $\lambda$ be a limit of $F$ with vertex $l$. Since $\lambda$ is a cone, $l$ is a lower bound of $S$ by step 2. Let $b$ be any lower bound of $S$. Step 2 turns $b$ into a cone, and the limit property gives an arrow $h : b \to l$. So $b \le l$. This is the decisive step: every lower bound is the vertex of a cone, so the limit property can be applied to it.
+
+  *Step 4: a greatest lower bound is the vertex of a limit.* Let $l$ be a greatest lower bound of $S$. By step 2 there is a cone $\lambda$ from $l$. Let $\beta$ be a cone from some $b$. By step 2, $b$ is a lower bound of $S$, so $b \le l$, and there is an arrow $h : b \to l$. For each $i$ the arrows $\lambda_i \circ h$ and $\beta_i$ both go from $b$ to $F(i)$, so they are equal by step 1. Any other arrow $b \to l$ equals $h$, also by step 1. So $\lambda$ is a limit.
+
+  *Step 5: there is only one such element.* Let $l$ and $l'$ be vertices of limits of $F$. By step 3 both are greatest lower bounds of $S$. Each is a lower bound and the other is greatest, so $l \le l'$ and $l' \le l$. By antisymmetry $l = l'$. This proves part 2.
+
+  *Step 6: cocones are upper bounds.* Now the arrows point away from the diagram. Let $\gamma$ be a cocone to $c$. The arrow $\gamma_i : F(i) \to c$ gives $F(i) \le c$ for every $i$, so $c$ is an upper bound of $S$. Conversely, let $c$ be an upper bound of $S$. Each $F(i) \le c$ gives an arrow $\gamma_i : F(i) \to c$. For $\varphi : i \to j$, the arrows $\gamma_j \circ F(\varphi)$ and $\gamma_i$ both go from $F(i)$ to $c$, so they are equal by step 1, and the $\gamma_i$ form a cocone. Two cocones to $c$ have the same arrows by step 1. With step 2 this proves part 1.
+
+  *Step 7: the vertex of a colimit is a least upper bound.* Let $\varepsilon$ be a colimit of $F$ with vertex $u$. By step 6, $u$ is an upper bound of $S$. If $c$ is any upper bound of $S$, step 6 turns it into a cocone, and the colimit property gives an arrow $h : u \to c$. So $u \le c$.
+
+  *Step 8: a least upper bound is the vertex of a colimit.* Let $u$ be a least upper bound of $S$, and let $\varepsilon$ be the cocone to $u$ from step 6. If $\gamma$ is a cocone to $c$, then $c$ is an upper bound of $S$ by step 6, so $u \le c$, and there is an arrow $h : u \to c$. For each $i$ the arrows $h \circ \varepsilon_i$ and $\gamma_i$ both go from $F(i)$ to $c$, so they are equal by step 1. By step 1 there is no other arrow $u \to c$. So $\varepsilon$ is a colimit.
+
+  *Step 9: again only one.* Let $u$ and $u'$ be vertices of colimits of $F$. By step 7 both are least upper bounds of $S$, so $u \le u'$ and $u' \le u$, and antisymmetry gives $u = u'$. This proves part 3. $\blacksquare$
+
+  *Where the hypotheses enter.* Reflexivity and transitivity are used only to have the category $P$. Antisymmetry is used only in steps 5 and 9. The arrows of $D$ appear only in the equations checked in steps 2 and 6, which always hold, so the limit and the colimit depend only on the set $S$. The argument does not show that either of them exists. By parts 2 and 3, $F$ has a limit exactly when $\inf S$ exists, and a colimit exactly when $\sup S$ exists.
+
+  *The empty diagram.* No step uses that $D$ has an object. If it has none, then $S = \emptyset$ and every element of $P$ is both a lower and an upper bound of $S$. The vertex of a limit is then a greatest element of $P$, and the vertex of a colimit is a least element.
+source:
+  path: library/sources/B.x4.6.json
+  part: limit.solution
+solves: x.cat.order.poset-limit
+references:
+- arche.poset-limit
+- B.x4.6.meet
+- B.x4.6.join
+- B.x4.6.empty
+requires:
+- atom: cat.polarity.thin
+  capability: apply
+  reason: Pass between a comparison and the only arrow with those ends, in every step.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Read off the ends of the composites that are compared in steps 2, 4, 6 and 8.
+- atom: cat.forget.functor
+  capability: apply
+  reason: F(φ) goes from F(i) to F(j), which fixes the ends of the composites in steps 2 and 6.
+- atom: grp.order.supremum
+  capability: apply
+  reason: Recognise greatest lower bounds in steps 3 and 4 and least upper bounds in steps 7 and 8.
+- atom: grp.order.poset
+  capability: apply
+  reason: Antisymmetry makes the vertex unique in steps 5 and 9.
+steps:
+- id: ends
+  output: Two arrows of P with the same source and the same target are equal.
+- id: cones
+  output: There is a cone from b exactly when b is a lower bound of S, and then only one.
+  after:
+  - ends
+- id: limit-bound
+  output: The vertex of a limit is a greatest lower bound of S.
+  after:
+  - cones
+- id: bound-limit
+  output: A greatest lower bound of S is the vertex of a limit.
+  after:
+  - ends
+  - cones
+- id: limit-unique
+  output: At most one element is the vertex of a limit.
+  after:
+  - limit-bound
+- id: cocones
+  output: There is a cocone to c exactly when c is an upper bound of S, and then only one.
+  after:
+  - ends
+- id: colimit-bound
+  output: The vertex of a colimit is a least upper bound of S.
+  after:
+  - cocones
+- id: bound-colimit
+  output: A least upper bound of S is the vertex of a colimit.
+  after:
+  - ends
+  - cocones
+- id: colimit-unique
+  output: At most one element is the vertex of a colimit.
+  after:
+  - colimit-bound

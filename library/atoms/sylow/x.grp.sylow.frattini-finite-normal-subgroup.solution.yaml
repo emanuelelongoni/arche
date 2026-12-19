@@ -1,0 +1,35 @@
+id: x.grp.sylow.frattini-finite-normal-subgroup.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  *Idea.* The members of $\mathcal{Y}$ are the Sylow $p$-subgroups of $H$ described by their order, so this is the Frattini argument with $H$ in the place of $N$.
+
+  Let $K \in \mathcal{Y}$. A subgroup of $H$ of order $p^n$ is a Sylow $p$-subgroup of $H$ ([[grp.sylow.first-facts]], part (c)). So [[grp.sylow.frattini-finite-normal-subgroup]], with $N = H$ and $P = K$, gives $G = H \, N_G(K)$. $\blacksquare$
+
+  *How the proof of that theorem goes.* For $g \in G$ the subgroup $gKg^{-1}$ lies in $H$ and has order $p^n$, so it belongs to $\mathcal{Y}$. Some $h \in H$ therefore satisfies $hKh^{-1} = gKg^{-1}$, and then $h^{-1}g$ normalises $K$ and $g = h(h^{-1}g)$. The two facts that the problem allows enter here: conjugacy gives $h$, and a member $K$ exists because $\mathcal{Y}$ is not empty.
+
+  *Where the hypotheses enter.* $H$ normal keeps $gKg^{-1}$ inside $H$. $H$ finite gives the meaning of $p^n$ and the conjugacy. The size of $G$ is never used.
+source:
+  path: library/index/RG/chapter-12.json
+solves: x.grp.sylow.frattini-finite-normal-subgroup
+references:
+- grp.sylow.first-facts
+- grp.sylow.frattini-finite-normal-subgroup
+annotations:
+  provenance:
+  - 'Written by Archē for #399.'
+requires:
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: A subgroup of H of the full order p^n is a Sylow p-subgroup of H.
+- atom: grp.sylow.frattini-finite-normal-subgroup
+  capability: apply
+  reason: Apply the theorem to N = H and P = K.
+steps:
+- id: sylow
+  output: Every K in 𝒴 is a Sylow p-subgroup of H.
+- id: factor
+  output: G = H N_G(K).
+  after:
+  - sylow

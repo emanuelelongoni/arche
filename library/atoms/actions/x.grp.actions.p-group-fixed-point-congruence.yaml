@@ -1,0 +1,29 @@
+id: x.grp.actions.p-group-fixed-point-congruence
+kind: problem
+cluster: actions
+status: draft
+body: |-
+  Let $p$ be a prime and let $G$ be a $p$-group acting on a finite set $X$. Here $G$ may be infinite: that it is a $p$-group means that every element has order a power of $p$. Let $X^G$ be the set of points fixed by every element of $G$. Show that
+
+  $$p \text{ divides } |X| \quad\Longleftrightarrow\quad p \text{ divides } |X^G| .$$
+source:
+  path: library/index/RG/chapter-12.json
+task:
+  level: 1
+  marking: judged
+  form: prove
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #399.'
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The question fixes what a p-group is when the group may be infinite.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: X^G is the set of points fixed by the whole group.
+relations:
+- relation: generalises
+  target: x.grp.actions.fixed-point-congruence.01
+  reason: That problem asks the same for a group of order p^n.

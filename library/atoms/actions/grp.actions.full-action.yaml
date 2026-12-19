@@ -1,0 +1,40 @@
+id: grp.actions.full-action
+kind: definition
+cluster: actions
+status: draft
+body: |-
+  **Definition (full action, fully faithful action).** Let $G$ act on $X$ with permutation representation $\rho \colon G \to \mathrm{Sym}(X)$ ([[grp.actions.permutation-representation]]).
+
+  - The action is *full* if $\rho$ is surjective: every permutation of $X$ is $x \mapsto g \cdot x$ for at least one $g \in G$.
+  - The action is *fully faithful* if it is full and faithful, that is, if $\rho$ is bijective: every permutation of $X$ is $x \mapsto g \cdot x$ for exactly one $g \in G$. Then $\rho$ is an isomorphism from $G$ to $\mathrm{Sym}(X)$.
+
+  *Two examples.* The action of $S_4$ on the three ways of splitting four points into two pairs is full and not faithful: its representation is onto, with a kernel of order $4$ ([[grp.zoo.s4-quotient-by-v4]]). The action of $GL_2(\mathbb{F}_2)$ on the three non-zero vectors of $\mathbb{F}_2^2$ is fully faithful ([[grp.zoo.gl2-f2-on-three-vectors]]).
+
+  *Words.* Roman uses these names. Other authors say instead that $G$ induces the full symmetric group on $X$.
+
+  *These are not the functors of the same names.* An action of $G$ on $X$ can be read as a functor $F$ to the category of sets, from the category with one object whose arrows are the elements of $G$ ([[grp.actions.action-as-functor]]). A functor is *faithful*, *full* or *fully faithful* when its maps between sets of arrows are injective, surjective or bijective. Here that map sends $g$ to the function $x \mapsto g \cdot x$, with *all* functions $X \to X$ as its possible values.
+
+  - *Faithful* means the same in both senses.
+  - *Full* does not. If $X$ has at least two points, a constant function $X \to X$ is not a permutation, so $F$ is never full, even when the action is. If $X$ has at most one point, the only function $X \to X$ is the identity, and both are full.
+
+  The words agree if the target is taken to be the category of sets with only the bijections as arrows.
+source:
+  path: library/index/RG/chapter-12.json
+references:
+- grp.actions.permutation-representation
+- grp.zoo.s4-quotient-by-v4
+- grp.zoo.gl2-f2-on-three-vectors
+- grp.actions.action-as-functor
+- grp.actions.action
+annotations:
+  provenance:
+  - 'Written by Archē for #399.'
+requires:
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Both properties are properties of the representation map, and that atom defines faithful.
+relations:
+- relation: contrasts-with
+  target: grp.actions.transitive-action
+  reason: Transitive asks that every point can be moved to every other. Full asks for every permutation of all the
+    points at once.

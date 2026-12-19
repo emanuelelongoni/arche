@@ -41,6 +41,7 @@ import Arche.Lessons.Category.FormalDerivations
 import Arche.Lessons.Category.Forks
 import Arche.Lessons.Category.GroupObjects
 import Arche.Lessons.Category.GroupEpis
+import Arche.Lessons.Category.FreeRings
 import Arche.Lessons.Category.FunctionCategories
 import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.HomotopicCohomology

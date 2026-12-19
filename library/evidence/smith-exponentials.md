@@ -84,3 +84,34 @@ Two results are quoted. The sources were opened on 19 December 2026.
   was not opened. It is cited as these authors report it. Holmes names NFU as
   well, but his counting argument is only a sketch. So our text claims the
   theorem for NF only.
+
+## Cartesian closed categories and the laws of exponents
+
+Ticket #507. Cluster [cat-closed](../clusters/cat-closed.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.d75`, `S.n19.1.variation` | 174 | [Cartesian closed category](../atoms/cat-closed/cat.closed.category.yaml), and [nonempty sets](../atoms/cat-closed/cat.closed.nonempty-sets.yaml) to separate the two definitions |
+| `S.t79.1` | 174–175 | [Isomorphic exponents](../atoms/cat-closed/cat.closed.same-exponent.yaml) and the [proof](../atoms/cat-closed/cat.closed.same-exponent.proof.yaml) |
+| `S.t79.2` | 174–176 | [A power of a power](../atoms/cat-closed/cat.closed.power-of-power.yaml) and the [proof](../atoms/cat-closed/cat.closed.power-of-power.proof.yaml) |
+| `S.t79.3` | 174 | [A power of a product](../atoms/cat-closed/cat.closed.power-of-product.yaml) and the [proof](../atoms/cat-closed/cat.closed.power-of-product.proof.yaml) |
+| `S.n19.0.examples`, `S.n19.3.one` | 174, 177 | [Examples](../atoms/cat-closed/cat.closed.examples.yaml), clauses 1 to 5 and clause 6, with the [proof](../atoms/cat-closed/cat.closed.examples.proof.yaml) |
+
+One [problem in three parts](../atoms/cat-closed/x.cat.closed.laws.yaml) sets the
+third law and the check for the category with one arrow, as the book does.
+
+Where our argument differs from the book:
+
+* For the first law we use the book's two arrows, and write the calculation
+  with transposes in place of a tower of triangles.
+* For the second law the book gives an outline. We construct both arrows and
+  check both composites. The step that the outline leaves out is that
+  regrouping three factors is compatible with a change of the first one.
+* The book leaves the third law to the reader. The proof is ours.
+* The three laws are proved whenever the exponentials in them exist, in a
+  category with binary products. No terminal object is needed.
+* The example of nonempty sets is ours. The terminology of other authors is
+  taken from the book's footnote on PDF 174. We did not open their texts.
+* The terminal objects of the five examples are named in our proof. The book
+  does not discuss them here. For sentences it has to be assumed that the
+  language has at least one sentence.

@@ -1,0 +1,59 @@
+id: x.cat.closed.laws.solution
+kind: solution
+cluster: cat-closed
+status: draft
+body: |-
+  *Part (a).* Let $p_1, p_2$ be the projections of $K \times L$ and $q_1, q_2$ those of $K^D \times L^D$, and let $ev$ be the evaluation of $(K \times L)^D$.
+
+  *From left to right.* An arrow into a product is given by two components. The arrow $p_1 \circ ev \colon (K \times L)^D \times D \to K$ has a transpose $(K \times L)^D \to K^D$. Do the same with $p_2$ and put
+  $$u = \langle (p_1 \circ ev)^\sharp, (p_2 \circ ev)^\sharp \rangle .$$
+
+  *From right to left.* An arrow into an exponential is given by its $\flat$. From $q_1$ and $q_2$ we get $q_1^\flat \colon (K^D \times L^D) \times D \to K$ and $q_2^\flat$ with target $L$. Put
+  $$v = \langle q_1^\flat, q_2^\flat \rangle^\sharp .$$
+
+  *First composite.* By the rule $(g \circ h)^\flat = g^\flat \circ (h \times 1)$ of [[cat.transpose.correspondence]],
+  $$(v \circ u)^\flat = \langle q_1^\flat, q_2^\flat \rangle \circ (u \times 1_D) = \langle (q_1 \circ u)^\flat, (q_2 \circ u)^\flat \rangle = \langle p_1 \circ ev, p_2 \circ ev \rangle = ev .$$
+  The identity has the same $\flat$, so $v \circ u = 1$.
+
+  *Second composite.* By the rule $(f \circ (h \times 1))^\sharp = f^\sharp \circ h$,
+  $$q_1 \circ u \circ v = (p_1 \circ ev)^\sharp \circ v = (p_1 \circ ev \circ (v \times 1_D))^\sharp = (p_1 \circ v^\flat)^\sharp = (q_1^\flat)^\sharp = q_1 ,$$
+  and $q_2 \circ u \circ v = q_2$ in the same way. So $u \circ v = 1$. This is [[cat.closed.power-of-product]].
+
+  *Part (b).* The arrow $u$ sends $h \colon D \to K \times L$ to the pair $(p_1 \circ h, p_2 \circ h)$. The arrow $v$ sends $(h_1, h_2)$ to the function $d \mapsto (h_1(d), h_2(d))$.
+
+  *Part (c).* Let $\ast$ be the object. Its only arrow is $1_\ast$. There is exactly one arrow $\ast \to \ast$, so $\ast$ is terminal. The object $\ast$ with the projections $1_\ast$ and $1_\ast$ is a product of $\ast$ and $\ast$: for the only pair $(1_\ast, 1_\ast)$ of arrows there is exactly one $u$, the arrow $1_\ast$, and $1_\ast \circ 1_\ast = 1_\ast$. With $ev = 1_\ast$ the object $\ast$ is an exponential of $\ast$ by $\ast$: for the only arrow $f = 1_\ast$ there is exactly one $h$, the arrow $1_\ast$, and $ev \circ (h \times 1_\ast) = 1_\ast$. So the category has a terminal object, binary products and exponentials, all equal to $\ast$. It is Cartesian closed. $\blacksquare$
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.closed.power-of-product
+- cat.transpose.correspondence
+solves: x.cat.closed.laws
+annotations:
+  provenance:
+  - 'Written by Archē for #507.'
+requires:
+- atom: cat.transpose.correspondence
+  capability: apply
+  reason: Use the two rules for a new parameter, and compare arrows by their flats.
+- atom: cat.pairing.precompose
+  capability: apply
+  reason: Move u × 1 inside the pairing.
+- atom: cat.pairing.components
+  capability: apply
+  reason: An arrow into a product is the pairing of its components.
+- atom: cat.families.finite-products
+  capability: apply
+  reason: A terminal object and binary products give all finite products.
+steps:
+- id: arrows
+  output: Construct u by components and v by its flat.
+- id: composites
+  output: Both composites are identities.
+  after:
+  - arrows
+- id: sets
+  output: Read both arrows on functions.
+  after:
+  - arrows
+- id: one
+  output: Check the category with one arrow.

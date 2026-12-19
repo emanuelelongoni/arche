@@ -1,0 +1,90 @@
+id: cat.closed.examples.proof
+kind: proof
+cluster: cat-closed
+status: draft
+body: |-
+  *Idea.* The exponentials have been constructed one by one. By [[cat.families.finite-products]] it remains to name binary products and a terminal object.
+
+  *Step 1: sets.* Sets have all finite products ([[cat.families.sets]]) and all exponentials ([[cat.exponentials.set]]). A set with one member and a product of two finite sets are finite. So $\mathsf{FinSet}$ has finite products, and it has exponentials by [[cat.exponentials.finite]].
+
+  *Step 2: ordered sets.* Products and exponentials are in [[cat.product-examples.ordered-sets]] and [[cat.exponentials.ordered-sets]]. A set with one member has one order. Every function into it is monotone, so it is terminal in both categories.
+
+  *Step 3: graphs.* Products and exponentials are in [[cat.product-examples.graphs]] and [[cat.exponentials.graphs]]. Let $T$ be the graph with one vertex and one loop. From any graph $G$ there is one function to the set of vertices of $T$ and one to the set of its edges. They respect sources and targets, because $T$ has only one vertex. So $T$ is terminal. The loop is needed. A single vertex without edges receives no homomorphism from a graph that has an edge.
+
+  *Step 4: idempotents.* Products and exponentials are in [[cat.product-examples.idempotents]] and [[cat.exponentials.idempotents]]. A set with one member and its identity function is terminal. The only function into it respects the idempotents, because both sides of the condition are functions into this set.
+
+  *Step 5: sentences.* Products and exponentials are in [[cat.product-examples.entailment]] and [[cat.exponentials.entailment]]. Take any sentence $X$ of $L$. The sentence $X \to X$ is true in every structure. So every sentence entails it, and there is at most one arrow between two sentences. Hence $X \to X$ is terminal.
+
+  *Step 6: degenerate categories.* Every object $Z$ receives exactly one arrow from each object, so $Z$ is terminal. There is an object, so there is a terminal one. Next, $Z$ is a product of any $X$ and $Y$, with the only arrows $Z \to X$ and $Z \to Y$ as projections: from $S$ there is exactly one arrow $S \to Z$, and the two equations hold, because two arrows with the same ends are equal. In the same way $Z$ with the only arrow $Z \times B \to K$ is an exponential of $K$ by $B$: from $A$ there is exactly one arrow $A \to Z$, and the equation holds. $\blacksquare$
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.exponentials.entailment
+- cat.exponentials.finite
+- cat.exponentials.graphs
+- cat.exponentials.idempotents
+- cat.exponentials.ordered-sets
+- cat.exponentials.set
+- cat.families.finite-products
+- cat.families.sets
+- cat.product-examples.entailment
+- cat.product-examples.graphs
+- cat.product-examples.idempotents
+- cat.product-examples.ordered-sets
+proves: cat.closed.examples
+annotations:
+  provenance:
+  - 'Written by Archē for #507.'
+requires:
+- atom: cat.families.finite-products
+  capability: apply
+  reason: A terminal object and binary products give all finite products.
+- atom: cat.families.sets
+  capability: apply
+  reason: Sets have products.
+- atom: cat.exponentials.set
+  capability: apply
+  reason: Sets have exponentials.
+- atom: cat.exponentials.finite
+  capability: apply
+  reason: Finite sets have exponentials.
+- atom: cat.product-examples.ordered-sets
+  capability: apply
+  reason: Products of ordered sets.
+- atom: cat.exponentials.ordered-sets
+  capability: apply
+  reason: Exponentials of ordered sets.
+- atom: cat.product-examples.graphs
+  capability: apply
+  reason: Products of graphs.
+- atom: cat.exponentials.graphs
+  capability: apply
+  reason: Exponentials of graphs.
+- atom: cat.product-examples.idempotents
+  capability: apply
+  reason: Products of sets with an idempotent.
+- atom: cat.exponentials.idempotents
+  capability: apply
+  reason: Exponentials of sets with an idempotent.
+- atom: cat.product-examples.entailment
+  capability: apply
+  reason: Conjunctions are products.
+- atom: cat.exponentials.entailment
+  capability: apply
+  reason: Conditionals are exponentials.
+- atom: cat.closed.degenerate
+  capability: apply
+  reason: There is exactly one arrow between any two objects.
+steps:
+- id: sets
+  output: Sets and finite sets.
+- id: orders
+  output: Preorders and partial orders.
+- id: graphs
+  output: Graphs, with a loop as terminal object.
+- id: idempotents
+  output: Sets with an idempotent.
+- id: sentences
+  output: Sentences, with X → X as terminal object.
+- id: degenerate
+  output: Degenerate categories.

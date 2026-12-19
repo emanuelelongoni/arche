@@ -81,6 +81,7 @@ import Arche.Lessons.Foundations.SubgroupMeets
 import Arche.Lessons.Foundations.Subgroups
 import Arche.Lessons.Foundations.SubgroupsOfCyclic
 import Arche.Lessons.Free.Mirror
+import Arche.Lessons.Free.SchreierLemma
 import Arche.Lessons.Free.WordCounts
 import Arche.Lessons.Homomorphisms.AutOfCyclic
 import Arche.Lessons.Homomorphisms.Automorphisms

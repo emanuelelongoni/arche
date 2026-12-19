@@ -1,0 +1,19 @@
+id: fld.symm.lex-order
+kind: definition
+cluster: symmetric-polynomials
+status: draft
+body: |-
+  Let $R$ be a commutative ring with identity and let $n \ge 0$. A polynomial $p \in R[t_1, \dots, t_n]$ is a finite sum of terms $p_a t^a$, where $a = (a_1, \dots, a_n) \in \mathbb{N}^n$ is an *exponent*, $t^a = t_1^{a_1} \cdots t_n^{a_n}$, and $p_a \in R$ is the *coefficient* of $p$ at $a$. The exponent $a$ *occurs* in $p$ when $p_a \neq 0$.
+
+  **Lexicographic order.** For exponents $a, b$ write $a \prec b$, and say that $a$ *precedes* $b$, if there is an index $i$ with
+  $$a_j = b_j \text{ for all } j < i, \qquad a_i < b_i .$$
+  Only the first index at which $a$ and $b$ differ is decisive. There the smaller entry belongs to the smaller exponent.
+
+  **Leading term.** An exponent $a$ is the *leading exponent* of $p$ if $a$ occurs in $p$ and every other exponent that occurs in $p$ precedes $a$. Then $p_a$ is the *leading coefficient* and $p_a t^a$ the *leading term* of $p$. Every nonzero polynomial has exactly one leading exponent ([[fld.symm.lex-total]]). The zero polynomial has none.
+
+  **The convention.** The numbering of the variables is part of the definition. It puts $t_1$ above $t_2$, $t_2$ above $t_3$, and so on. The total degree plays no role, so $t_2^5$ precedes $t_1$.
+source:
+  path: library/sources/F.p084-087.symmetric.json
+  part: order
+references:
+- arche.symm.order

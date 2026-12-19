@@ -134,6 +134,7 @@ import Arche.Lessons.OrderTransport
 import Arche.Lessons.FiniteTowers
 import Arche.Lessons.Subfields
 import Arche.Lessons.Frobenius
+import Arche.Lessons.SymmetricLeading
 import Arche.Lessons.SwapField
 import Arche.Lessons.Involution
 import Arche.Lessons.Labels

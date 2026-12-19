@@ -227,6 +227,7 @@ import Arche.Lessons.Balance
 import Arche.Lessons.Cone
 import Arche.Lessons.Presentation
 import Arche.Lessons.Rings.Reduction
+import Arche.Lessons.Solvable.DerivedSeries
 import Arche.Lessons.Straightedge
 import Arche.Lessons.ColumnLift
 import Arche.Lessons.Sylow.NormalIffUnique

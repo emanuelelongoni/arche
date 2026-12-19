@@ -1,0 +1,31 @@
+id: fld.symm.leading-exponent
+kind: statement
+cluster: symmetric-polynomials
+status: draft
+body: |-
+  Let $R$ be a commutative ring with identity, let $n \ge 0$ and $e \in \mathbb{N}^n$. In the polynomial $s^e = s_1^{e_1} \cdots s_n^{e_n}$ of $R[t_1, \dots, t_n]$
+
+  1. the coefficient at $T(e) = (e_1 + \dots + e_n, \; e_2 + \dots + e_n, \; \dots, \; e_n)$ is $1$, and
+  2. every other exponent that occurs precedes $T(e)$ in the lexicographic order.
+
+  So if $R \neq 0$, the leading term of $s^e$ is
+  $$t_1^{e_1 + \dots + e_n}\, t_2^{e_2 + \dots + e_n} \cdots t_n^{e_n},$$
+  with leading coefficient $1$.
+
+  *What the book states.* Part 1 is the second part of Roman's Lemma 3.4: in the full expansion of the product the monomial $t^{T(e)}$ appears exactly once. Over $\mathbb{Z}$ every term of that expansion has coefficient $1$, so the coefficient at an exponent counts how often its monomial appears. Part 2 is not in the book, which puts no order on the monomials.
+
+  *Degenerate cases.* For $e = 0$ the product is $1$ and $T(0) = 0$. For $R = 0$ the statement is true, but it says nothing.
+source:
+  path: library/sources/F.p084-087.symmetric.json
+  part: leading
+references:
+- F.p084-087.symmetric
+- F.symm.independence
+- arche.symm.order
+requires:
+- atom: fld.symm.lex-order
+  capability: read
+  reason: Part 2 compares exponents in the lexicographic order, and the conclusion names the leading term.
+- atom: fld.symm.elementary
+  capability: read
+  reason: The polynomials s_k, the products s^e and the exponent T(e) are defined there.

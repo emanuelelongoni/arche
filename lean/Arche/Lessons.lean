@@ -108,6 +108,7 @@ import Arche.Lessons.Linear.RepresentingVector
 import Arche.Lessons.Linear.Singular
 import Arche.Lessons.Linear.Tensor
 import Arche.Lessons.Modules.FreeCoordinates
+import Arche.Lessons.Modules.KernelFactor
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Permutations.AlternatingSimple
 import Arche.Lessons.Permutations.Cayley
@@ -135,6 +136,7 @@ import Arche.Lessons.OrderTransport
 import Arche.Lessons.FiniteTowers
 import Arche.Lessons.Subfields
 import Arche.Lessons.Frobenius
+import Arche.Lessons.SymmetricLeading
 import Arche.Lessons.SwapField
 import Arche.Lessons.Involution
 import Arche.Lessons.Labels

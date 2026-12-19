@@ -1,0 +1,59 @@
+id: fld.symm.cancel-one-term.proof
+kind: proof
+cluster: symmetric-polynomials
+status: draft
+proves: fld.symm.cancel-one-term
+body: |-
+  *Idea.* The exponent $e$ is chosen so that $c\, s^e$ has the same leading term as $p$. Subtracting removes it, and no new exponent above $a$ can appear.
+
+  *Step 1: the exponents fit.* By [[fld.symm.symmetric-leading-is-decreasing]], $a_{i+1} \le a_i$ for $i < n$. So the entries of $e$ are natural numbers, with $e_i + a_{i+1} = a_i$ for $i < n$ and $e_n = a_n$. For $n = 0$ both $T(e)$ and $a$ are the empty exponent. For $n \ge 1$ work from the last index down. First, $T(e)_n = e_n = a_n$. If $T(e)_{i+1} = a_{i+1}$, then
+  $$T(e)_i = e_i + T(e)_{i+1} = (a_i - a_{i+1}) + a_{i+1} = a_i .$$
+  Hence $T(e) = a$.
+
+  *Step 2: the difference is symmetric.* A permutation $\sigma$ of the indices maps the $k$-element subsets of $\lbrace 1, \dots, n \rbrace$ bijectively to the $k$-element subsets. So replacing every $t_i$ by $t_{\sigma(i)}$ only reorders the terms of $s_k$, and $\sigma s_k = s_k$. This replacement preserves sums, products and constants. So $\sigma(s^e) = s^e$ and $\sigma q = \sigma p - c\, \sigma(s^e) = p - c\, s^e = q$.
+
+  *Step 3: the leading terms cancel.* By [[fld.symm.leading-exponent]] the coefficient of $s^e$ at $T(e) = a$ is $1$. So the coefficient of $q$ at $a$ is $c - c \cdot 1 = 0$.
+
+  *Step 4: nothing larger appears.* Let $b$ occur in $q$. Then $b$ occurs in $p$ or in $s^e$, since otherwise its coefficient in $q$ would be $0 - c \cdot 0 = 0$. If $b$ occurs in $p$, then $b = a$ or $b \prec a$, because $a$ is the leading exponent of $p$. If $b$ occurs in $s^e$, then $b = T(e) = a$ or $b \prec a$, by [[fld.symm.leading-exponent]]. By step 3, $b \neq a$. So $b \prec a$. $\blacksquare$
+
+  *Where the hypotheses enter.* Symmetry of $p$ is used twice. In step 1 it makes the exponents $a_i - a_{i+1}$ natural numbers, and in step 2 it passes to $q$, so that the step can be applied again. Step 3 works over every commutative ring because the leading coefficient of $s^e$ is $1$.
+source:
+  path: library/sources/F.p084-087.symmetric.json
+  part: cancel.proof
+references:
+- F.symm.theorem-3.10
+- arche.symm.cancel
+requires:
+- atom: fld.symm.symmetric-leading-is-decreasing
+  capability: apply
+  reason: Step 1 needs the entries of a to decrease, so that the differences are natural numbers.
+- atom: fld.symm.leading-exponent
+  capability: apply
+  reason: Steps 3 and 4 use the coefficient 1 at T(e) and that all other exponents of s^e precede T(e).
+- atom: fld.symm.elementary
+  capability: apply
+  reason: Step 1 uses the sums T(e), and step 2 the subsets that define s_k.
+- atom: fld.symm.lex-order
+  capability: apply
+  reason: Step 4 uses that the other exponents in p precede a.
+lean:
+  path: lean/Arche/Lessons/SymmetricLeading.lean
+  declaration: Arche.SymmetricLeading.cancel_one_term
+  scope: |-
+    All three parts for every commutative ring and every n. steps a is the exponent e. It is formed with
+    truncated subtraction, and the first conclusion says that no truncation happens. Step 1 is dec and fit,
+    step 2 is symmetric with the reindexing perm, step 3 is cancel and step 4 is smaller.
+steps:
+- id: fit
+  output: The differences are natural numbers and T(e) = a.
+- id: symmetric
+  output: s^e is symmetric, hence so is q.
+- id: cancel
+  output: The coefficient of q at a is c − c·1 = 0.
+  after:
+  - fit
+- id: smaller
+  output: Every exponent that occurs in q precedes a.
+  after:
+  - fit
+  - cancel

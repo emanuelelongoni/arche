@@ -1,0 +1,58 @@
+id: lin.tensor.unique.proof
+kind: proof
+cluster: tensor
+status: draft
+body: |-
+  *Idea.* A linear map is known on a sum once it is known on the terms. Every tensor is a combination of elementary tensors, and there the two maps agree.
+
+  *Step 1: expand.* Let $\tau$ and $\tau'$ be as in part 1, and let $x \in U \otimes V$. By [[lin.tensor.spans]],
+  $$x = r_1 (u_1 \otimes v_1) + \cdots + r_n (u_n \otimes v_n)$$
+  for some $n \ge 0$, scalars $r_i$, and vectors $u_i \in U$, $v_i \in V$.
+
+  *Step 2: compare term by term.* Linearity moves each map past the sum and the scalars, and the maps agree on each $u_i \otimes v_i$. So
+  $$\tau(x) = \sum_{i=1}^n r_i\, \tau(u_i \otimes v_i) = \sum_{i=1}^n r_i\, \tau'(u_i \otimes v_i) = \tau'(x).$$
+  This is the decisive step. It holds for every $x$, so $\tau = \tau'$, which is part 1. If $n = 0$, all the sums are $0$.
+
+  *Step 3: two linearizations of one function.* Let $\tau$ and $\tau'$ both be linearizations of $f$. Then $\tau(u \otimes v) = f(u, v) = \tau'(u \otimes v)$ for all $u$ and $v$, so $\tau = \tau'$ by part 1. This is part 2.
+
+  *Step 4: the universal property.* By [[lin.tensor.quotient]] the function $(u, v) \mapsto u \otimes v$ is bilinear, so the universal property makes sense for the pair $(U \otimes V, \otimes)$. It says that every bilinear $f$ has exactly one linearization. By part 2 there is never more than one, so "exactly one" holds whenever "at least one" does. The converse is clear. This is part 3. $\blacksquare$
+
+  *Where the hypotheses enter.* Step 2 uses that both maps are linear. Bilinearity of $f$ is not used in steps 1 to 3. No basis of $U$ or $V$ is chosen, and the dimensions may be infinite.
+source:
+  path: library/sources/L.p429-432.tensor.json
+  part: unique.proof
+proves: lin.tensor.unique
+references:
+- L.p429-432.uniqueness
+requires:
+- atom: lin.tensor.spans
+  capability: apply
+  reason: Write an arbitrary tensor as a finite combination of elementary tensors in step 1.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Pass both maps through a finite sum of scalar multiples in step 2.
+- atom: lin.tensor.quotient
+  capability: apply
+  reason: Use in step 4 that the function (u, v) ↦ u ⊗ v is bilinear.
+- atom: lin.tensor.universal
+  capability: apply
+  reason: Separate "exactly one" into existence and uniqueness in step 4.
+steps:
+- id: expand
+  output: A tensor x is a finite linear combination of elementary tensors.
+- id: compare
+  output: Both maps take the same value on x, so they are equal.
+  after:
+  - expand
+- id: linearize
+  output: Two linearizations of one function agree on elementary tensors, so they are equal.
+  after:
+  - compare
+- id: universal
+  output: The universal property of U ⊗ V holds exactly when every bilinear map has some linearization.
+  after:
+  - linearize
+relations:
+- relation: same-idea-as
+  target: lin.maps.agreement.proof
+  reason: Both expand a vector and compare the images term by term. Only the source of the expansion differs.

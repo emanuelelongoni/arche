@@ -48,3 +48,11 @@ steps:
   after:
   - closure
   output: Forgetting the two ends respects identities and composites and separates parallel arrows.
+lean:
+  path: lean/Arche/Lessons/Category/ConcreteCategories.lean
+  declaration: Arche.Lessons.Category.ConcreteCategories.laws
+  scope: >-
+    Objects in any universe, underlying types in any universe, and any admissible functions with (I) and
+    (II). The conclusion gives the category with the stated identities and composites, a functor to
+    Mathlib's category of types that sends A to U A and an arrow to its function, and faithfulness. Step 1
+    is closure, steps 2 and 3 are cat, step 4 is forget. No objects is included.

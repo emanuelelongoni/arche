@@ -12,6 +12,8 @@ import Arche.Lessons.Category.Biproduct
 import Arche.Lessons.Category.Cancellation
 import Arche.Lessons.Category.CharacteristicEqualiser
 import Arche.Lessons.Category.CofinalStages
+import Arche.Lessons.Category.ComposedArrows
+import Arche.Lessons.Category.ConcreteCategories
 import Arche.Lessons.Category.ContravariantHom
 import Arche.Lessons.Category.Cues
 import Arche.Lessons.Category.Evaluation
@@ -23,6 +25,7 @@ import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.HomotopicCohomology
 import Arche.Lessons.Category.InternalGroups
 import Arche.Lessons.Category.JointlyMonic
+import Arche.Lessons.Category.MultigraphCategory
 import Arche.Lessons.Category.NaturalNumbersObject
 import Arche.Lessons.Category.OneObject
 import Arche.Lessons.Category.OppositeLaws
@@ -41,6 +44,7 @@ import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.ArrowLaws
 import Arche.Lessons.Category.SeparatingTerminal
 import Arche.Lessons.Category.SetQuotients
+import Arche.Lessons.Category.SetsWithAction
 import Arche.Lessons.Category.SlipSquare
 import Arche.Lessons.Category.SubobjectMeets
 import Arche.Lessons.Category.SwapByReadings

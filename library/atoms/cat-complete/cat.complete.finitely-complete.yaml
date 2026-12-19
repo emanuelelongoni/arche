@@ -11,12 +11,14 @@ body: |-
 
   *Non-examples.* The natural numbers with $\le$, read as a category, have no terminal object. So they are not finitely complete. A group with more than one element, read as a category with one object, is not finitely complete either, because two different arrows have no equaliser ([[cat.equalisers.group]]). The category without objects fails too, since the empty diagram has no limit in it.
 
-  **Definition (properly Cartesian closed).** A category is *properly Cartesian closed* if it is finitely complete and has all exponentials. The second condition means the following. For all objects $B$ and $K$ there are an object $E$, a product $E \times B$ and an arrow $\mathrm{ev} \colon E \times B \to K$ such that, for every object $A$ and every arrow $f \colon A \times B \to K$, exactly one arrow $h \colon A \to E$ satisfies $\mathrm{ev} \circ (h \times 1_B) = f$.
+  **Definition (properly Cartesian closed).** A category is *properly Cartesian closed* if it is finitely complete and has all exponentials ([[cat.transpose.all]]). The second condition means the following. For all objects $B$ and $K$ there are an object $K^B$ and an arrow $\mathrm{ev} \colon K^B \times B \to K$ such that, for every object $A$ and every arrow $f \colon A \times B \to K$, exactly one arrow $h \colon A \to K^B$ satisfies $\mathrm{ev} \circ (h \times 1_B) = f$.
 
-  The usual notion, *Cartesian closed*, asks for all exponentials and only for all finite products ([[cat.families.finite]]). Finite products are finite limits, so every properly Cartesian closed category is Cartesian closed.
+  The usual notion, *Cartesian closed* ([[cat.closed.category]]), asks for all exponentials and only for all finite products ([[cat.families.finite]]). Finite products are finite limits, so every properly Cartesian closed category is Cartesian closed. The converse is false: the category of nonempty sets is Cartesian closed and lacks some equalisers ([[cat.closed.nonempty-sets]]).
 source:
   path: library/evidence/smith-complete.md
 references:
+- cat.closed.category
+- cat.closed.nonempty-sets
 - cat.complete.finite-limits
 - cat.equalisers.group
 - cat.families.finite
@@ -24,6 +26,7 @@ references:
 - cat.limits.familiar
 - cat.limits.limit
 - cat.pullback.two-forms
+- cat.transpose.all
 annotations:
   provenance:
   - 'Written by Archē for #514.'
@@ -37,9 +40,12 @@ requires:
 - atom: cat.families.finite
   capability: read
   reason: It is compared with having all finite products.
-- atom: cat.products.binary
+- atom: cat.transpose.all
   capability: read
-  reason: The definition of an exponential uses products with B.
+  reason: It defines what it means to have all exponentials.
+- atom: cat.closed.category
+  capability: read
+  reason: The usual notion is compared with the stronger one.
 lean:
   path: lean/Arche/Lessons/Category/FiniteLimits.lean
   declaration: Arche.Lessons.Category.FiniteLimits.finitelyComplete

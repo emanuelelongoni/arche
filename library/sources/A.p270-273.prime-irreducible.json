@@ -1,0 +1,118 @@
+{
+  "edition": {
+    "code": "A",
+    "name": "Paolo Aluffi, Algebra, Chapter 0",
+    "version": "Supplied corrected reprint",
+    "pages": 738,
+    "sha256": "cf1653d08a957fd1469f7db8c671ea0b7031142b2d64bfdba005b8fccd986d90"
+  },
+  "assignment": "M052",
+  "unit": "A.p270-273.prime-irreducible",
+  "passage": "A.p270-273",
+  "conventions": "All rings in Chapter V are commutative with 1. An integral domain has 1 ≠ 0. Prime elements are defined through the ideal (a), so 0 is a prime element of every integral domain, and Lemma 1.7 excludes it by hypothesis. Roman III asks a prime element to be nonzero.",
+  "occurrences": {
+    "A.p266-269.associates": {
+      "role": "passage",
+      "section": "V.1.2",
+      "label": "Divisibility and associates, before Lemma 1.5",
+      "pdf": [269, 269],
+      "printed": [246, 246],
+      "y": 544.1,
+      "order": 1,
+      "summary": "a divides b if b lies in (a). Two elements are associates if they generate the same ideal, stated for commutative rings at y 615.3.",
+      "parts": ["associates"]
+    },
+    "A.p270-273.cancel": {
+      "role": "passage",
+      "section": "V.1.2",
+      "label": "Observation after the proof of Lemma 1.5",
+      "pdf": [270, 270],
+      "printed": [247, 247],
+      "y": 201.8,
+      "order": 2,
+      "summary": "In an integral domain, if (a) = (b) is not zero and b = ca, then c is a unit. The reason is the cancellation in the proof of Lemma 1.5, at y 91.2. Only this use is taken from here.",
+      "parts": ["prime-is-irreducible.proof"]
+    },
+    "A.p270-273.elements": {
+      "role": "passage",
+      "section": "V.1.2",
+      "label": "Definition 1.6",
+      "pdf": [270, 270],
+      "printed": [247, 247],
+      "y": 345.3,
+      "order": 3,
+      "summary": "Prime through the principal ideal, with the reading by division beside it, and irreducible by factorisations. Both are stated for elements of an integral domain, 0 included.",
+      "parts": ["elements"]
+    },
+    "A.p270-273.zero": {
+      "role": "passage",
+      "section": "V.1.2",
+      "label": "Note after Definition 1.6",
+      "pdf": [270, 270],
+      "printed": [247, 247],
+      "y": 447.4,
+      "order": 4,
+      "summary": "0 is never irreducible, because an integral domain is not the zero ring. The note does not say that 0 passes the test for prime elements.",
+      "parts": ["every-prime.witness"]
+    },
+    "A.p270-273.alternatives": {
+      "role": "passage",
+      "section": "V.1.2",
+      "label": "Equivalent descriptions of irreducible elements, first two items",
+      "pdf": [270, 270],
+      "printed": [247, 247],
+      "y": 459.6,
+      "order": 5,
+      "summary": "A nonzero nonunit a is irreducible if and only if a = bc always makes a an associate of b or of c. Lemma 1.5 is cited. Only the direction used in the proof of Lemma 1.7 is treated.",
+      "parts": ["prime-is-irreducible.proof"]
+    },
+    "A.p270-273.prime-is-irreducible": {
+      "role": "passage",
+      "section": "V.1.2",
+      "label": "Lemma 1.7",
+      "pdf": [270, 270],
+      "printed": [247, 247],
+      "y": 607.9,
+      "order": 6,
+      "summary": "A nonzero prime element of an integral domain is irreducible.",
+      "parts": ["prime-is-irreducible"]
+    },
+    "A.p270-273.prime-is-irreducible.proof": {
+      "role": "passage",
+      "section": "V.1.2",
+      "label": "Proof of Lemma 1.7",
+      "pdf": [271, 271],
+      "printed": [248, 248],
+      "y": 91.2,
+      "order": 7,
+      "summary": "The ideal (a) is proper, so a is not a unit. If a = bc then b or c lies in (a), and the two inclusions give (a) = (b). The proof ends with associates and leaves the appeal to the equivalent descriptions implicit.",
+      "parts": ["prime-is-irreducible.proof"]
+    },
+    "arche.factors.finish": {
+      "role": "independent-solution",
+      "origin": "Archē MA054, the last step of the proof of Lemma 1.7",
+      "order": 8,
+      "summary": "Write b = ad and cancel a in a(1 − dc) = 0, so that the other factor is seen to be a unit with inverse d. The calculation is that of the proof of Lemma 1.5.",
+      "parts": ["prime-is-irreducible.proof"]
+    },
+    "arche.factors.zero": {
+      "role": "independent-solution",
+      "origin": "Archē MA054, the hypothesis that a is nonzero",
+      "order": 9,
+      "summary": "Drop the word nonzero from Lemma 1.7 and test 0, which is prime and not irreducible in every integral domain.",
+      "parts": ["every-prime", "every-prime.witness"]
+    }
+  },
+  "successors": {
+    "associates": "ring.factors.associates",
+    "elements": "ring.factors.prime-irreducible",
+    "prime-is-irreducible": "ring.factors.prime-is-irreducible",
+    "prime-is-irreducible.proof": "ring.factors.prime-is-irreducible.proof",
+    "every-prime": "ring.factors.false-every-prime",
+    "every-prime.witness": "ring.factors.false-every-prime.witness"
+  },
+  "gaps": {
+    "scope": "Only Definition 1.6, the note on 0 and Lemma 1.7 with its proof are treated. Open here: Lemma 1.5 itself with its converse, the examples in ℤ/6ℤ, the full equivalence of the four descriptions of irreducible elements, the agreement of prime and irreducible in ℤ (Exercise 1.13), everything from Definition 1.8 on, and the exercises.",
+    "review": "Independent mathematics and source review pending."
+  }
+}

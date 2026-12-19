@@ -1,0 +1,22 @@
+id: ring.factors.prime-is-irreducible
+kind: statement
+cluster: ring-factors
+status: draft
+body: |-
+  Let $R$ be an integral domain and let $a \in R$ be a nonzero prime element. Then $a$ is irreducible.
+
+  In detail, $a$ is not a unit, and if $a = bc$ with $b, c \in R$ then $b$ or $c$ is a unit.
+source:
+  path: library/sources/A.p270-273.prime-irreducible.json
+  part: prime-is-irreducible
+references:
+- A.p270-273.prime-is-irreducible
+requires:
+- atom: ring.factors.prime-irreducible
+  capability: read
+  reason: Read prime and irreducible, with 0 allowed as a prime element, so that the word nonzero is a real hypothesis.
+relations:
+- relation: illuminates
+  target: ring.content.ufd
+  reason: That statement assumes unique factorisation and gives both directions. This direction needs an integral domain
+    only.

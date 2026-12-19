@@ -130,7 +130,7 @@ their own keys. Check intervening claims before taking any one.
 | L.p061-064 | sums/internal | Levels of disjointness, internal decompositions and uniqueness. The analogy with the integers 2, 3, 4 (PDF 62) is drafted in `ring.coprime.false-converse` (#318) |
 | L.p065-068 | complements/choice | Complement construction, representation and smallest-span proof |
 | L.p069-072 | minimal/redundancy | Minimal spanning sets, zero-vector conventions and 1.57 in full. The equivalence of bases with minimal spanning sets of the whole space is drafted in [minimal](../atoms/coordinates/lin.coords.minimal.yaml) (#404) |
-| L.p073-076 | existence/finite | Finite invitation following 1.71, remaining clauses of 1.66–68, examples, corollary and start of dimension |
+| L.p073-076 | existence/finite | Finite invitation following 1.71, remaining clauses of 1.66 and 1.68 (1.67 is complete with #404), examples, corollary and start of dimension |
 | L.p077-080 | dimension/exchange | Compare spanning and independent sets, isolate infinite cases |
 | L.p081-084 | dimension/scalars | Field dependence and spaces of functions |
 | L.p085-088 | matrix/kernel | Row, column and null spaces, complexification and 1.1–3 |

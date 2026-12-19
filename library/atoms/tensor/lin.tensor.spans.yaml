@@ -1,0 +1,24 @@
+id: lin.tensor.spans
+kind: statement
+cluster: tensor
+status: draft
+body: |-
+  Let $U$ and $V$ be vector spaces over a field $K$, and let $U \otimes V$ be the quotient in [[lin.tensor.quotient]]. The elementary tensors span $U \otimes V$: every $x \in U \otimes V$ can be written
+  $$x = r_1 (u_1 \otimes v_1) + \cdots + r_n (u_n \otimes v_n)$$
+  with $n \ge 0$, $r_i \in K$, $u_i \in U$ and $v_i \in V$.
+
+  In the degenerate case where $U$ or $V$ is the zero space, $U \otimes V$ is the zero space.
+source:
+  path: library/sources/L.p429-432.tensor.json
+  part: spans
+references:
+- L.p425-428.spans
+- L.p425-428.zero
+- L.p429-432.uniqueness
+requires:
+- atom: lin.tensor.quotient
+  capability: read
+  reason: The elementary tensor u ⊗ v is the coset of the pair (u, v).
+- atom: grp.linear.linear-span
+  capability: read
+  reason: To span is to give every vector as a finite linear combination, with the empty sum equal to zero.

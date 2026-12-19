@@ -9,6 +9,7 @@ import Arche.Lessons.Category.AdjunctionDefinitions
 import Arche.Lessons.Category.Bidual
 import Arche.Lessons.Category.Cancellation
 import Arche.Lessons.Category.CofinalStages
+import Arche.Lessons.Category.ContravariantHom
 import Arche.Lessons.Category.Cues
 import Arche.Lessons.Category.Evaluation
 import Arche.Lessons.Category.Ferry
@@ -104,6 +105,7 @@ import Arche.Lessons.Linear.Pivots
 import Arche.Lessons.Linear.Rail
 import Arche.Lessons.Linear.RepresentingVector
 import Arche.Lessons.Linear.Singular
+import Arche.Lessons.Linear.Tensor
 import Arche.Lessons.Modules.FreeCoordinates
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Permutations.AlternatingSimple

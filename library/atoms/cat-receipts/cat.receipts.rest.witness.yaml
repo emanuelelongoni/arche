@@ -29,6 +29,8 @@ body: |-
   *Step 6: global elements miss a difference.* This is the decisive step. Let
   $$X = (\lbrace \star \rbrace, \varnothing), \qquad Y = (\lbrace \mathsf{yes}, \mathsf{no} \rbrace, \lbrace \star \rbrace).$$
   Let $f, g : X \to Y$ have first coordinates $f_0(\star) = \mathsf{yes}$ and $g_0(\star) = \mathsf{no}$, and the empty function as second coordinate. Then $f \ne g$. A global element of $X$ would need a member of $\varnothing$ in its second coordinate, so $X$ has none. Hence $f$ and $g$ agree on all global elements of $X$, for lack of any, and $1$ is not a separator. $\blacksquare$
+
+  *The printed list.* Step 2 gives a pullback of every pair of arrows with a common target. Smith's axiom (7) asks for one only when the second arrow is a global element $1 \to Z$, and this is a special case. So $\mathbf{Set}^2$ satisfies his axioms (1), (2) and (4) to (10) as printed, and it fails (3).
 source:
   path: library/sources/S.p104-107.separator.json
   part: rest.witness
@@ -41,6 +43,12 @@ requires:
 - atom: cat.products.arrows
   capability: apply
   reason: Pairs of functions are composed and compared one coordinate at a time.
+- atom: cat.products.binary
+  capability: apply
+  reason: Step 2 checks the universal property of a binary product in each coordinate.
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Step 2 checks the universal property of a pullback, and step 4 uses that test in both directions.
 - atom: cat.exponentials.set
   capability: apply
   reason: Exactly one family of functions corresponds to a function on pairs, in each coordinate.
@@ -70,7 +78,8 @@ lean:
     coordinates and unique_pair are step 1. The lemmas pairs_terminal, global, pairs_void,
     pairs_product, pairs_curry, pairs_pull and pairs_iterate are step 2, mono_coordinates and
     epi_coordinates step 3, pull_coordinates and pairs_classify step 4, pairs_section step 5 and
-    fails step 6. The theorem rest_claim_false negates the claim for categories with objects in
+    fails step 6. The field pull of Rest asks for a pullback of every pair of arrows with a common target. Taking
+    the second arrow from the terminal object gives axiom (7) as Smith prints it. The theorem rest_claim_false negates the claim for categories with objects in
     universe u + 1 and arrows in universe u.
 steps:
 - id: coordinates

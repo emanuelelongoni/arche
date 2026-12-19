@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* A class has as many elements as the index of the centraliser. The centraliser of $x$ in $A_n$ is the even part of its centraliser in $S_n$, which has index $1$ or $2$ in it. So the $A_n$-class of $x$ is either the whole $S_n$-class or half of it.
 
-  Let $C = C_{S_n}(x)$. The elements of $A_n$ commuting with $x$ are the even elements of $C$, so $C_{A_n}(x) = C \cap A_n$. By [[grp.permutations.subgroup-half-even]] applied to the subgroup $C$, either $C \le A_n$ and $C \cap A_n = C$, or $C$ contains an odd permutation and $C \cap A_n$ has index $2$ in $C$. By [[grp.actions.class-size-is-centraliser-index]] and [[grp.cosets.lagrange]], in $S_n$ and in $A_n$,
+  Let $C = C_{S_n}(x)$. The elements of $A_n$ commuting with $x$ are the even elements of $C$, so $C_{A_n}(x) = C \cap A_n$. By [[grp.permutations.subgroup-half-even]] applied to the subgroup $C$, either $C \le A_n$ and $C \cap A_n = C$, or $C$ contains an odd permutation and $C \cap A_n$ has index $2$ in $C$. By [[grp.actions.class-size-is-centraliser-index]] and [[grp.cosets.lagrange]], in $S_n$, which has $n!$ elements ([[grp.permutations.order-of-sn]]), and in $A_n$, which has $n!/2$ because $n \ge 2$,
 
   $$|K| = \frac{n!}{|C|}, \qquad |[x]| = \frac{n!/2}{|C \cap A_n|},$$
 
@@ -15,9 +15,9 @@ body: |-
 
   *If $C$ contains an odd permutation,* $|C \cap A_n| = |C|/2$ and $|[x]| = n!/|C| = |K|$. As $[x] \subseteq K$ and the two have the same number of elements, $[x] = K$. This is part 1, with part 4 in this case.
 
-  *If $C \le A_n$,* $|[x]| = |K|/2$. Let $y \in K$, say $y = g x g^{-1}$. Then $C_{S_n}(y) = g C g^{-1}$ (an element commutes with $y$ exactly when its conjugate by $g^{-1}$ commutes with $x$), and $g C g^{-1} \le A_n$ because $A_n$ is normal in $S_n$. So the same count gives $|[y]| = |K|/2$ for every $y \in K$. The $A_n$-classes inside $K$ partition it, and each has $|K|/2$ elements, so there are exactly two. This is part 2 except its last sentence, part 3 (read in the contrapositive: if $x$ commutes with no odd permutation, neither does any $y \in K$), and part 4 in this case.
+  *If $C \le A_n$,* $|[x]| = |K|/2$. Let $y \in K$, say $y = g x g^{-1}$. Then $C_{S_n}(y) = g C g^{-1}$ (an element commutes with $y$ exactly when its conjugate by $g^{-1}$ commutes with $x$), and $g C g^{-1} \le A_n$ because $A_n$ is normal in $S_n$. So the same count gives $|[y]| = |K|/2$ for every $y \in K$. The $A_n$-classes inside $K$ partition it, and each has $|K|/2$ elements, so there are exactly two. This is part 2 except its last sentence, part 3 (read in the contrapositive: $x$ was any element of $K$, and if it commutes with no odd permutation, neither does any $y \in K$), and part 4 in this case.
 
-  For the last sentence of part 2: for an odd $t$, conjugation by $t$ carries each $A_n$-class onto an $A_n$-class, because $t A_n t^{-1} = A_n$. It also maps $K$ onto $K$: $K$ is a class of $S_n$, so conjugation by $t$ and conjugation by $t^{-1}$ each map $K$ into $K$, and they are inverse to each other. So it permutes the two $A_n$-classes inside $K$. If it carried $[x]$ onto itself, then $t x t^{-1} = g x g^{-1}$ for some even $g$, and $g^{-1} t$ would be an odd permutation commuting with $x$. So it moves $[x]$, and a permutation of a set of two elements that moves one of them exchanges the two: conjugation by $t$ carries $[x]$ onto the other class and the other class onto $[x]$. $\blacksquare$
+  For the last sentence of part 2: for an odd $t$, conjugation by $t$ carries each $A_n$-class onto an $A_n$-class, because $t A_n t^{-1} = A_n$. It also maps $K$ onto $K$: $K$ is a class of $S_n$, so conjugation by $t$ and conjugation by $t^{-1}$ each map $K$ into $K$, and they are inverse to each other. So it permutes the two $A_n$-classes inside $K$. If it carried $[x]$ onto itself, then $t x t^{-1} = g x g^{-1}$ for some even $g$, and $g^{-1} t$ would be an odd permutation commuting with $x$. So $[x]$ and $[t x t^{-1}]$ are different, and conjugation by $t$ moves $[x]$. A permutation of a set of two elements that moves one of them exchanges the two. So conjugation by $t$ carries $[x]$ onto the other class and the other class onto $[x]$. $\blacksquare$
 source:
   path: lessons/groups/permutations/08-class-splitting.md
   first: 253
@@ -43,6 +43,8 @@ scope_review: reconciled
 references:
 - grp.permutations.subgroup-half-even
 - grp.actions.class-size-is-centraliser-index
+- grp.permutations.order-of-sn
+- grp.actions.conjugacy-class-properties
 - grp.cosets.lagrange
 - grp.cosets.centraliser-of-conjugate
 - grp.permutations.alternating-group
@@ -53,13 +55,31 @@ annotations:
     [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: a count, then an inclusion between sets of the same size.'
+lean:
+  path: lean/Arche/Lessons/Permutations/SplittingByIndices.lean
+  declaration: Arche.Lessons.Permutations.SplittingByIndices.splitting_by_indices
+  scope: >-
+    The whole criterion, with the same statement as splitting_criterion for Proof A, for every n ≥ 2, every x in the
+    alternating group and its class K in the symmetric group. The lemmas follow the order of this proof. even_part
+    identifies the centraliser in the alternating group with the even part of the full centraliser, and half_even
+    gives its index there, 1 or 2, where all_even reads the absence of an odd centralising element as C ≤ Aₙ. class_sizes turns the indices into class sizes. whole_class compares the sizes of
+    a class and of the larger class that contains it. half_class, conjugate_even and every_half give half the size at
+    every representative, and two_pieces counts the pieces of the partition. uniform is part 3, by the contrapositive. permutes, moves and exchange are the
+    last sentence of part 2, for every odd t. No lemma of Proof A that repairs a conjugator is used.
 requires:
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The symmetric group has order n!, which gives the size n!/|C| of a class.
 - atom: grp.permutations.subgroup-half-even
   capability: apply
   reason: Compute the possible index of the even centraliser inside the full centraliser.
 - atom: grp.actions.class-size-is-centraliser-index
   capability: apply
   reason: Translate each centraliser index into the size of the corresponding conjugacy class.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: The classes of the alternating group inside K partition it, so their number is |K| divided by their
+    common size.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Evaluate the finite indices using the two group orders.
@@ -68,7 +88,7 @@ requires:
   reason: Transfer the centraliser test to every member of the class.
 - atom: grp.permutations.alternating-group
   capability: apply
-  reason: Use normality of the alternating group to see that an odd conjugation permutes its two classes.
+  reason: Use the order n!/2 of the alternating group in the class sizes, and its normality to see that an odd conjugation permutes its two classes.
 - atom: grp.permutations.sign
   capability: apply
   reason: Derive an odd centralising permutation from any putative even conjugator with the same effect.

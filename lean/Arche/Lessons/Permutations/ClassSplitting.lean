@@ -117,46 +117,72 @@ lemma signsDiffer : (1 : ℤˣ) ≠ -1 := by
   have e : (1 : ℤ) = -1 := congrArg Units.val h
   omega
 
-/-- grp.permutations.conjugators-of-one-parity, part 4, determine the centraliser by g(0). -/
+/-- grp.permutations.conjugators-of-one-parity, part 4, (1 2 3) as a word without repetition. -/
+lemma cycleWord : ([0, 1, 2] : List (Fin 3)).Nodup ∧ ([0, 1, 2] : List (Fin 3)).formPerm = cycle := by
+  refine ⟨by norm_num [List.nodup_cons], ?_⟩
+  change swap (0 : Fin 3) 1 * (swap 1 2 * 1) = _
+  rw [mul_one, cycle]
+
+/-- grp.permutations.conjugators-of-one-parity, part 4, the centraliser of (1 2 3) is
+the group of its powers, which are 1, (1 2 3) and its inverse. -/
+lemma cycleCentraliser :
+    Subgroup.centralizer {cycle} = Subgroup.zpowers cycle ∧
+    ∀ k : ℤ, cycle ^ k = 1 ∨ cycle ^ k = cycle ∨ cycle ^ k = cycle⁻¹ := by
+  obtain ⟨nd, word⟩ := cycleWord
+  have cyclic : cycle.IsCycle := by
+    rw [← word]
+    exact List.isCycle_formPerm nd (by simp only [List.length_cons, List.length_nil]; omega)
+  have size : cycle.support.card = 3 := by
+    rw [← word, List.support_formPerm_of_nodup _ nd (by
+        intro a e
+        have len := congrArg List.length e
+        change 3 = 1 at len
+        omega),
+      List.toFinset_card_of_nodup nd]
+    rfl
+  have powers := Conjugacy.conjLongCycleCentralizerByFollowing cycle cyclic
+    (by rw [size, Fintype.card_fin]; omega)
+  have ord : orderOf cycle = 3 := cyclic.orderOf.trans size
+  have cube : cycle ^ 3 = 1 := by simpa only [ord] using pow_orderOf_eq_one cycle
+  refine ⟨powers, fun k => ?_⟩
+  rw [← zpow_mod_orderOf, ord]
+  have cases : k % (↑(3 : ℕ) : ℤ) = 0 ∨ k % (↑(3 : ℕ) : ℤ) = 1 ∨
+      k % (↑(3 : ℕ) : ℤ) = 2 := by omega
+  rcases cases with h | h | h
+  · exact Or.inl (by rw [h, zpow_zero])
+  · exact Or.inr (Or.inl (by rw [h, zpow_one]))
+  · right; right
+    rw [h, zpow_ofNat, ← mul_eq_one_iff_eq_inv, ← pow_succ]
+    exact cube
+
+/-- grp.permutations.conjugators-of-one-parity, part 4, relabel, then use the centraliser in S₃. -/
 lemma exampleThree : ExampleThree := by
   let t : S 3 := swap 1 2
   have ht : sign t = -1 := sign_swap (by omega)
+  obtain ⟨nd, word⟩ := cycleWord
   have out : cycle⁻¹ = t*cycle*t⁻¹ := by
-    ext i
-    fin_cases i <;> decide
+    have relabel := Conjugacy.conjugacyRelabelWordByFollowingEntries t _ nd
+    rw [word, show ([0, 1, 2] : List (Fin 3)).map t = [0, 2, 1] from rfl] at relabel
+    exact Eq.trans (by decide : cycle⁻¹ = ([0, 2, 1] : List (Fin 3)).formPerm) relabel.symm
   have back : cycle = t*cycle⁻¹*t⁻¹ := by
     rw [out, show t⁻¹ = t from swap_inv 1 2, ← mul_assoc, ← mul_assoc,
       show t*t = 1 from swap_mul_self 1 2, one_mul, mul_assoc, swap_mul_self, mul_one]
-  have central (g : S 3) (h : g*cycle = cycle*g) : g = 1 ∨ g = cycle ∨ g = cycle⁻¹ := by
-    have h1 : g 1 = cycle (g 0) := congrArg (fun p : S 3 => p 0) h
-    have h2 : g 2 = cycle (g 1) := congrArg (fun p : S 3 => p 1) h
-    have cases0 : g 0 = 0 ∨ g 0 = 1 ∨ g 0 = 2 := by omega
-    rcases cases0 with e | e | e
-    · left; apply Equiv.ext; intro i
-      have hi : i = 0 ∨ i = 1 ∨ i = 2 := by omega
-      rcases hi with rfl | rfl | rfl <;> simp only [h2, h1, e] <;> rfl
-    · right; left; apply Equiv.ext; intro i
-      have hi : i = 0 ∨ i = 1 ∨ i = 2 := by omega
-      rcases hi with rfl | rfl | rfl <;> simp only [h2, h1, e] <;> rfl
-    · right; right; apply Equiv.ext; intro i
-      have hi : i = 0 ∨ i = 1 ∨ i = 2 := by omega
-      rcases hi with rfl | rfl | rfl <;> simp only [h2, h1, e] <;> rfl
   have ev : sign cycle = 1 := by
     rw [cycle, map_mul, sign_swap (by omega), sign_swap (by omega), neg_one_mul, neg_neg]
   have no : ¬ OddlyConj cycle cycle := by
     rw [oddSelf]
     rintro ⟨g, hg, comm⟩
-    have even : sign g = 1 := by
-      rcases central g comm with rfl | rfl | rfl
-      · exact map_one sign
-      · exact ev
-      · rw [map_inv, ev, inv_one]
+    have mem := Subgroup.mem_centralizer_singleton_iff.mpr comm
+    rw [cycleCentraliser.1] at mem
+    obtain ⟨k, rfl⟩ := Subgroup.mem_zpowers_iff.mp mem
+    have even : sign (cycle ^ k) = 1 := by rw [map_zpow, ev, one_zpow]
     exact signsDiffer (even.symm.trans hg)
   have f : OddlyConj cycle cycle⁻¹ := ⟨t, ht, out⟩
   have b : OddlyConj cycle⁻¹ cycle := ⟨t, ht, back⟩
   exact ⟨ht, out, back, f, b, no, fun r => no (r cycle), fun tr => no (tr _ _ _ f b)⟩
 
-/-- grp.permutations.conjugators-of-one-parity, parts 1–4. No lower bound is needed. -/
+/-- grp.permutations.conjugators-of-one-parity, parts 1–4.
+The general clauses hold for every n. The example is in S₃. -/
 theorem parities :
     Equivalence (@EvenlyConj n) ∧ (∀ x : A n, anClass x = {y | EvenlyConj x.val y}) ∧
     (∀ x y z g h : S n, y = g*x*g⁻¹ → z = h*y*h⁻¹ →

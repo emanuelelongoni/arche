@@ -1,0 +1,235 @@
+{
+  "edition": "RG",
+  "chapter": "A",
+  "expected": {
+    "results": [
+      "A.25",
+      "A.26"
+    ],
+    "examples": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "RG.nA.multiset",
+      "kind": "definition",
+      "pdf": [
+        253,
+        253
+      ],
+      "about": "A multiset: a collection whose elements carry multiplicities.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.multiset"
+      ]
+    },
+    {
+      "id": "RG.nA.multiset-equality",
+      "kind": "example",
+      "pdf": [
+        253,
+        253
+      ],
+      "about": "Sets ignore repetition and multisets do not, so listing an element twice changes a multiset and not a set.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.multiset"
+      ]
+    },
+    {
+      "id": "RG.nA.family",
+      "kind": "definition",
+      "pdf": [
+        253,
+        254
+      ],
+      "about": "A family of sets indexed by a set.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.family"
+      ],
+      "note": "The book describes a family as a multiset. Ours is a function on the index set."
+    },
+    {
+      "id": "RG.nA.cartesian-product",
+      "kind": "definition",
+      "pdf": [
+        254,
+        255
+      ],
+      "about": "The Cartesian product of finitely many sets, of a sequence of sets, and of an arbitrary family through choice of one element from each set.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.cartesian-product"
+      ]
+    },
+    {
+      "id": "RG.nA.empty-product",
+      "kind": "argument",
+      "pdf": [
+        255,
+        255
+      ],
+      "about": "The product of the empty family has exactly one element, the empty function.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.product-empty-cases",
+        "grp.order.eg-family-against-set"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.product-empty-cases.proof-count-the-choice-functions"
+        ]
+      }
+    },
+    {
+      "id": "RG.nA.binary-relation",
+      "kind": "definition",
+      "pdf": [
+        256,
+        256
+      ],
+      "about": "Binary relations, and the properties reflexive, irreflexive, symmetric, antisymmetric, asymmetric and transitive.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.binary-relation"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "Transitivity is quantified over two elements only, while the condition uses three.",
+        "corrected": [
+          "grp.order.binary-relation"
+        ]
+      }
+    },
+    {
+      "id": "RG.nA.equivalence-relation",
+      "kind": "definition",
+      "pdf": [
+        256,
+        256
+      ],
+      "about": "An equivalence relation.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.equivalence-relation"
+      ]
+    },
+    {
+      "id": "RG.nA.partial-order",
+      "kind": "definition",
+      "pdf": [
+        256,
+        256
+      ],
+      "about": "A partial order.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.poset"
+      ]
+    },
+    {
+      "id": "RG.nA.partition",
+      "kind": "definition",
+      "pdf": [
+        257,
+        257
+      ],
+      "about": "A partition of a set into nonempty disjoint blocks that cover it.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.partition"
+      ]
+    },
+    {
+      "id": "RG.nA.equivalence-class",
+      "kind": "definition",
+      "pdf": [
+        257,
+        257
+      ],
+      "about": "The equivalence class of an element.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.equivalence-relation"
+      ]
+    },
+    {
+      "id": "RG.nA.equal-classes",
+      "kind": "argument",
+      "pdf": [
+        257,
+        257
+      ],
+      "about": "Two elements are equivalent exactly when their classes are equal.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.classes-equal-or-disjoint"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.tA.25.same-block",
+      "kind": "result",
+      "pdf": [
+        257,
+        257
+      ],
+      "about": "For a partition, the relation \"in the same block\" is an equivalence relation whose classes are the blocks.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.equivalence-and-partition",
+        "grp.order.equivalence-partition-correspondence"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.tA.25.classes",
+      "kind": "result",
+      "pdf": [
+        257,
+        257
+      ],
+      "about": "The classes of an equivalence relation form a partition.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.equivalence-and-partition",
+        "grp.order.classes-equal-or-disjoint"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.equivalence-and-partition.proof-classes-are-blocks",
+          "grp.order.classes-equal-or-disjoint.proof-common-element-links-the-classes"
+        ]
+      }
+    },
+    {
+      "id": "RG.tA.26",
+      "kind": "result",
+      "pdf": [
+        257,
+        258
+      ],
+      "about": "Passing from an equivalence relation to its classes and from a partition to its relation are inverse bijections.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.equivalence-and-partition",
+        "grp.order.equivalence-partition-correspondence"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.equivalence-and-partition.proof-classes-are-blocks"
+        ],
+        "note": "The book leaves one of the two composites to the reader."
+      }
+    }
+  ]
+}

@@ -11,10 +11,10 @@ python3 tools/source.py grp.cosets.product-fibres   # an atom: see book_index in
 <!-- table -->
 | Chapter | Entries | Exact | Stronger | Partial | Missing | Exercise parts with a problem atom | Printed proofs held by the same route | Printed answers held by the same route | Entries with a linked Lean certificate | Entries with Lean named only in a comment | Faults in print |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1. Introduction | not indexed yet | | | | | | | | | | |
+| [1. Introduction](chapter-1.md) | 38 | 31 | 2 | 5 | 0 | 0 of 0 | 9 of 9 | 0 of 0 | 6 of 38 | 15 of 38 | 4 |
 | [2. Groups](chapter-2.md) | 182 | 174 | 4 | 4 | 0 | 44 of 55 | 29 of 32 | 17 of 21 | 9 of 182 | 96 of 182 | 20 |
 | [3. Symmetric Groups and Free Groups](chapter-3.md) | 109 | 108 | 0 | 1 | 0 | 38 of 50 | 25 of 25 | 19 of 20 | 7 of 109 | 3 of 109 | 15 |
-| 4. Entr'acte: Applications of Groups in Mathematics | not indexed yet | | | | | | | | | | |
+| [4. Entr'acte: Applications of Groups in Mathematics](chapter-4.md) | 19 | 12 | 0 | 4 | 3 | 0 of 0 | 3 of 5 | 0 of 0 | 5 of 19 | 0 of 19 | 5 |
 | [5. Subgroups and External Direct Products](chapter-5.md) | 100 | 99 | 0 | 1 | 0 | 35 of 43 | 26 of 26 | 18 of 20 | 6 of 100 | 38 of 100 | 10 |
 | [6. Finitely-Generated Groups; Group Templates](chapter-6.md) | 66 | 62 | 3 | 1 | 0 | 21 of 25 | 19 of 19 | 11 of 16 | 3 of 66 | 7 of 66 | 11 |
 | [7. Special Families of Groups](chapter-7.md) | 79 | 75 | 1 | 3 | 0 | 21 of 23 | 30 of 34 | 11 of 13 | 5 of 79 | 16 of 79 | 14 |
@@ -24,9 +24,9 @@ python3 tools/source.py grp.cosets.product-fibres   # an atom: see book_index in
 | [11. Symmetric Groups](chapter-11.md) | 96 | 87 | 5 | 4 | 0 | 35 of 46 | 32 of 34 | 20 of 25 | 13 of 96 | 0 of 96 | 23 |
 | [12. Group Actions](chapter-12.md) | 91 | 89 | 1 | 1 | 0 | 24 of 45 | 26 of 26 | 21 of 23 | 9 of 91 | 2 of 91 | 9 |
 | [13. Sylow Theory](chapter-13.md) | 83 | 80 | 2 | 1 | 0 | 17 of 25 | 37 of 39 | 9 of 13 | 5 of 83 | 1 of 83 | 11 |
-| Appendix A. Background | not indexed yet | | | | | | | | | | |
-| Appendix B. Partially Ordered Sets and Lattices | not indexed yet | | | | | | | | | | |
-| **Indexed so far** | 1095 | 1045 | 31 | 18 | 1 | 325 of 424 | 306 of 322 | 172 of 209 | 81 of 1095 | 241 of 1095 | 156 |
+| [Appendix A. Background](chapter-A.md) | 14 | 14 | 0 | 0 | 0 | 0 of 0 | 3 of 3 | 0 of 0 | 3 of 14 | 0 of 14 | 1 |
+| [Appendix B. Partially Ordered Sets and Lattices](chapter-B.md) | 63 | 62 | 0 | 1 | 0 | 19 of 20 | 12 of 12 | 8 of 8 | 5 of 63 | 2 of 63 | 11 |
+| **Whole book** | 1229 | 1164 | 33 | 28 | 4 | 344 of 444 | 333 of 351 | 180 of 217 | 100 of 1229 | 258 of 1229 | 177 |
 <!-- /table -->
 
 Each column counts entries, and the figures after "of" say what they are out of. A theorem with several clauses, or an exercise with several parts, can have several entries. None of these figures counts an independent review or the owner's acceptance.

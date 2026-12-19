@@ -1,0 +1,81 @@
+id: cat.subobjects.subgroups-and-subspaces.proof
+kind: proof
+cluster: cat-subobjects
+status: draft
+body: |-
+  *Idea.* As for sets, one monic arrow factors through another exactly when its image is smaller. There is one new point: the function that compares them has to respect the structure. It does, because the structure can be checked after an injective arrow into $G$ or $V$.
+
+  *Step 1: monic linear maps.* An injective linear map is monic ([[cat.cancel.by-underlying-function]]). Conversely, let $f \colon U \to W$ be linear and monic. The set $K = \lbrace u \in U : f(u) = 0 \rbrace$ is a subspace of $U$, since $f$ is linear. Let $i \colon K \to U$ be the inclusion and let $z \colon K \to U$ send every vector to $0$. Both are linear, and $f \circ i$ and $f \circ z$ both send all of $K$ to $0$. So $f \circ i = f \circ z$, and cancelling $f$ gives $i = z$. Hence $K = \lbrace 0 \rbrace$. If now $f(u) = f(v)$, then $f(u - v) = 0$, so $u - v = 0$ and $u = v$. This is part 1.
+
+  *Step 2: the comparing function is an arrow.* This is the decisive step. Let $(R, r)$ and $(S, s)$ be subobjects of $G$, or of $V$. Then $r$ and $s$ are injective, by [[cat.cancel.monic-groups]] for groups and by step 1 for vector spaces. If $r = s \circ h$ for an arrow $h$, then $r[R] \subseteq s[S]$. Conversely, let $r[R] \subseteq s[S]$. By [[cat.receipts.image]] there is a function $h \colon R \to S$ with $s \circ h = r$.
+
+  *Groups.* For $a, b$ in $R$,
+  $$s(h(ab)) = r(ab) = r(a)\, r(b) = s(h(a))\, s(h(b)) = s(h(a)\, h(b)) .$$
+  Since $s$ is injective, $h(ab) = h(a)\, h(b)$. So $h$ is a homomorphism.
+
+  *Vector spaces.* For $a, b$ in $R$ and $\lambda, \mu$ in $k$,
+  $$s(h(\lambda a + \mu b)) = \lambda\, r(a) + \mu\, r(b) = \lambda\, s(h(a)) + \mu\, s(h(b)) = s(\lambda h(a) + \mu h(b)) ,$$
+  and again $s$ is injective. So $h$ is linear.
+
+  In both cases $(R, r) \preccurlyeq (S, s)$. This proves the last claim of the theorem.
+
+  *Step 3: classes and images.* By step 2, two subobjects are equivalent if and only if each image is contained in the other, that is, if and only if the images are equal. So the image depends only on the class, and different classes have different images.
+
+  *Step 4: the images are the subgroups and the subspaces.* The image of a homomorphism is a subgroup ([[grp.homs.kernel-image-subgroups]]). The image of a linear map $s$ is a subspace, because $0 = s(0)$, $s(a) + s(b) = s(a + b)$ and $\lambda s(a) = s(\lambda a)$. Conversely, the inclusion of a subgroup of $G$ or of a subspace of $V$ is an injective arrow, hence monic, and its image is the subgroup or the subspace itself. So every one of them occurs, and the inverse of the rule is as stated. $\blacksquare$
+
+  *Why algebra helps.* In step 2 a product or a sum in $S$ is checked by comparing its image under $s$. For continuity there is no such check: a function $h$ with $s \circ h$ continuous need not be continuous, even if $s$ is continuous and injective.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.cancel.by-underlying-function
+- cat.cancel.monic-groups
+- cat.receipts.image
+- grp.homs.kernel-image-subgroups
+proves: cat.subobjects.subgroups-and-subspaces
+annotations:
+  provenance:
+  - 'Written by Archē for #518.'
+requires:
+- atom: cat.cancel.by-underlying-function
+  capability: apply
+  reason: An injective linear map or homomorphism is monic.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Cancel f in step 1.
+- atom: cat.cancel.monic-groups
+  capability: apply
+  reason: The monic homomorphisms of groups are the injective ones.
+- atom: cat.receipts.image
+  capability: apply
+  reason: An inclusion of images gives the comparing function.
+- atom: cat.receipts.sub
+  capability: apply
+  reason: Two monics have the same class when each factors through the other.
+- atom: cat.subobjects.subobject
+  capability: apply
+  reason: Write inclusion of subobjects as a factorisation.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Use the product rule for r and s to prove it for h.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image of a homomorphism is a subgroup.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Use linearity of r and s to prove it for h.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Check the conditions for a subspace.
+steps:
+- id: vect-monic
+  output: A monic linear map has zero kernel, so it is injective.
+- id: factor
+  output: If r[R] ⊆ s[S], the function h with s ∘ h = r is an arrow, because s is injective.
+  after:
+  - vect-monic
+- id: classes
+  output: Equivalent subobjects are those with the same image.
+  after:
+  - factor
+- id: images
+  output: The images are the subgroups, or the subspaces.

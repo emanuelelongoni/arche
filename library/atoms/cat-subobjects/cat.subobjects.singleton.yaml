@@ -1,0 +1,31 @@
+id: cat.subobjects.singleton
+kind: statement
+cluster: cat-subobjects
+status: draft
+body: |-
+  **Theorem (a one-element set has many subobjects, but only two classes).** In the category of sets, let $X$ be a set with exactly one element.
+
+  1. $\mathrm{Sub}(X)$ has exactly two elements: the class of the empty function $\varnothing \to X$, and the class of $1_X$. If $(S, s)$ is a subobject of $X$, then $S$ is empty or has exactly one element.
+  2. There is no set that contains every subobject $(S, s)$ of $X$.
+
+  In part 2, for each set $a$ the singleton $\lbrace a \rbrace$ with the only function $\lbrace a \rbrace \to X$ is a subobject of $X$. Different sets $a$ give different subobjects. All of them are equivalent to each other. So it is the passage to classes that leaves only two.
+
+  *Size.* Part 2 uses the axioms named in [[cat.size.russell]]. If the category consists only of the sets that are elements of one fixed universe, then "set" means "element of this universe" in part 2 as well.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.size.russell
+annotations:
+  provenance:
+  - 'Written by Archē for #518.'
+requires:
+- atom: cat.subobjects.subobject
+  capability: read
+  reason: The theorem counts the subobjects of one object.
+- atom: cat.receipts.sub
+  capability: read
+  reason: Part 1 counts their classes.
+relations:
+- relation: illuminates
+  target: cat.receipts.image
+  reason: This is the matching of classes with subsets for a set with two subsets.

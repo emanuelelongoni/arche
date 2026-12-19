@@ -1,0 +1,52 @@
+id: cat.subobjects.singleton.proof
+kind: proof
+cluster: cat-subobjects
+status: draft
+body: |-
+  *Idea.* The class of a subobject of $X$ is its image, and a set with one element has only two subsets. But the source of a subobject can be any singleton, and there are too many of these.
+
+  *Step 1: two classes.* The subsets of $X$ are $\varnothing$ and $X$. They are different, since $X$ has an element. By [[cat.receipts.image]], sending a class to its image is a bijection from $\mathrm{Sub}(X)$ to these two subsets. The empty function has image $\varnothing$ and $1_X$ has image $X$. So their classes are the two elements of $\mathrm{Sub}(X)$.
+
+  *Step 2: the sources.* Let $(S, s)$ be a subobject of $X$. Since $s$ is injective ([[cat.cancel.injective]]) and $X$ has only one element, $S$ cannot have two different elements. So $S$ is empty or has exactly one element.
+
+  *Step 3: one subobject for each set.* For a set $a$ let $c_a \colon \lbrace a \rbrace \to X$ be the only function between these sets. It is injective, so $(\lbrace a \rbrace, c_a)$ is a subobject of $X$. Its image is $X$. By step 1 all these subobjects are equivalent. If $a \neq b$, then $\lbrace a \rbrace \neq \lbrace b \rbrace$, so the subobjects are different.
+
+  *Step 4: they do not fit in a set.* Suppose that a set $B$ contains every subobject of $X$. A pair is the set $(x, y) = \lbrace \lbrace x \rbrace, \lbrace x, y \rbrace \rbrace$. So from $(\lbrace a \rbrace, c_a) \in B$ we get first $\lbrace \lbrace a \rbrace \rbrace \in \bigcup B$, and then $\lbrace a \rbrace \in \bigcup \bigcup B$. The set $\bigcup \bigcup B$ would contain every singleton. By part 3 of [[cat.size.russell]] there is no such set. $\blacksquare$
+
+  *Other sets.* If $X$ is any set with an element $x$, let $c_a$ send $a$ to $x$. Then step 4 shows again that no set contains every subobject of $X$. For $X = \varnothing$ the only subobject is $(\varnothing, 1_\varnothing)$.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.receipts.image
+- cat.cancel.injective
+- cat.size.russell
+proves: cat.subobjects.singleton
+annotations:
+  provenance:
+  - 'Written by Archē for #518.'
+requires:
+- atom: cat.receipts.image
+  capability: apply
+  reason: Count classes by subsets.
+- atom: cat.cancel.injective
+  capability: apply
+  reason: A monic function is injective.
+- atom: cat.size.russell
+  capability: apply
+  reason: No set contains every singleton.
+- atom: cat.subobjects.subobject
+  capability: apply
+  reason: A subobject is a pair of an object and a monic arrow.
+steps:
+- id: two-classes
+  output: The two subsets of X give the two classes.
+- id: sources
+  output: An injective function into X has a source with at most one element.
+- id: many
+  output: Each set a gives a subobject with source {a}, and all these are equivalent.
+  after:
+  - two-classes
+- id: no-set
+  output: A set of all subobjects would give a set of all singletons.
+  after:
+  - many

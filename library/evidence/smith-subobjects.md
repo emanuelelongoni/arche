@@ -30,3 +30,36 @@ Where we differ from the book:
 * The book says that the natural numbers and the integers are not isomorphic.
   We prove this for monoids: every homomorphism from the integers to the natural
   numbers is zero at 1.
+
+## Subobjects
+
+Ticket #518.
+
+| Unit | PDF | Atoms |
+| --- | --- | --- |
+| `S.d91`, `S.n23.2.grp` | 218 | [Definition](../atoms/cat-subobjects/cat.subobjects.subobject.yaml), with sets and groups as examples |
+| `S.n23.2.inclusion-monic` | 217–218 | [Injections and inclusions](../atoms/cat-subobjects/cat.subobjects.inclusions.yaml) |
+| `S.n23.3.mediating`, `S.t107.1`, `S.t107.2`, `S.t107.3`, `S.t108.1` | 219–220 | [How subobjects compare](../atoms/cat-subobjects/cat.subobjects.order.yaml), parts 1 to 5 in this order |
+| `S.t109` | 221 | [Subobjects of a set are its subsets](../atoms/cat-receipts/cat.receipts.image.yaml), held before as a quotation, now with a [proof](../atoms/cat-receipts/cat.receipts.image.proof.yaml) |
+| `S.n23.5.singleton` | 221 | [Subobjects of a one-element set](../atoms/cat-subobjects/cat.subobjects.singleton.yaml) |
+| `S.n23.5.grp-vect` | 221 | [Subobjects of groups and of vector spaces](../atoms/cat-subobjects/cat.subobjects.subgroups-and-subspaces.yaml) |
+| `S.n23.5.top` | 221 | [Problem](../atoms/cat-subobjects/x.cat.subobjects.spaces.yaml) and [solution](../atoms/cat-subobjects/x.cat.subobjects.spaces.solution.yaml) |
+
+Where we differ from the book:
+
+* Like the book we call each single monic arrow a subobject. The classes of
+  equivalent ones were [in the library before](../atoms/cat-receipts/cat.receipts.sub.yaml).
+  The definition explains both uses of the word.
+* The book shows in two pictures how injections and inclusions correspond. We
+  state this as two rules that are inverse to each other.
+* For Theorem 109 the book goes from subsets to classes, calls it evident that
+  every class occurs, and tells classes apart by their images. We go from
+  classes to subsets. Our main step says when one injection factors through
+  another, in terms of the images. This gives the order as well.
+* The book says that a singleton has more subobjects than a set can hold. We
+  derive it from the theorem that no set contains every singleton.
+* It mentions groups and vector spaces without a proof. We prove that the
+  comparing function respects the structure, and that monic linear maps are
+  injective.
+* For spaces the book leaves the reason to the reader. Our solution also counts
+  the classes for a space with two points. So no other matching can work there.

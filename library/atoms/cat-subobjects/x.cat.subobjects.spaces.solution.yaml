@@ -1,0 +1,60 @@
+id: x.cat.subobjects.spaces.solution
+kind: solution
+cluster: cat-subobjects
+status: draft
+body: |-
+  *Idea.* A continuous injection into $X$ tells us which points it reaches. It does not tell us how many open sets its source has. The source may have more open sets than the subspace on the same points.
+
+  *Part (a).* The inclusion $i \colon A \to X$ is continuous, because the inverse image of an open set $U$ is $U \cap A$. It is injective, hence monic ([[cat.cancel.by-underlying-function]]). So $(A, i)$ is a subobject. If two subobjects $(R, r)$ and $(S, s)$ are equivalent, then $r = s \circ h$ gives $r[R] \subseteq s[S]$, and the other factorisation gives the reverse inclusion. So equivalent subobjects have the same image. The image of $(A, i)$ is $A$. Hence different subspaces are not equivalent.
+
+  *Part (b).* Let $D = \lbrace 0, 1 \rbrace$ with the discrete topology, and let $w \colon D \to I$ send each point to itself. Every subset of $D$ is open, so $w$ is continuous. It is injective, so $(D, w)$ is a subobject of $I$.
+
+  Suppose that it is equivalent to a subspace $A$ with its inclusion. By part (a) the images agree, so $A = I$ and the inclusion is $1_I$. Then $1_I = w \circ h$ for a continuous map $h \colon I \to D$. As a function $h$ sends each point to itself. But the set $\lbrace 0 \rbrace$ is open in $D$, and its inverse image $\lbrace 0 \rbrace$ is not open in $I$. So $h$ is not continuous, and there is no such $A$.
+
+  *Part (c).* In the proof for sets, $h(x)$ is the only element with $s(h(x)) = r(x)$. This still defines a function $h$ with $s \circ h = r$. But an arrow has to be continuous, and $h$ need not be. In part (b) this happens for $r = 1_I$ and $s = w$, although both have the same image. For groups there is no such obstacle: there the function $h$ is always a homomorphism ([[cat.subobjects.subgroups-and-subspaces]]).
+
+  The set $I$ has four subsets: $\varnothing$, $\lbrace 0 \rbrace$, $\lbrace 1 \rbrace$ and $I$. So $I$ has exactly four subspaces. By part (a) they give four different classes of subobjects. By part (b) the class of $(D, w)$ is a fifth. A set with four elements has no bijection with a collection that contains at least five. $\blacksquare$
+
+  *What the class remembers.* Suppose that $s \colon S \to X$ is continuous and injective. Every set $s^{-1}(U)$ with $U$ open in $X$ is open in $S$. These are the open sets that $S$ would have as a subspace on the points $s[S]$. The space $S$ may have further ones, and an equivalence preserves them.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.cancel.by-underlying-function
+- cat.subobjects.subgroups-and-subspaces
+solves: x.cat.subobjects.spaces
+annotations:
+  provenance:
+  - 'Written by Archē for #518.'
+requires:
+- atom: cat.subobjects.subobject
+  capability: apply
+  reason: Use the definitions of subobject and of equivalence.
+- atom: cat.cancel.by-underlying-function
+  capability: apply
+  reason: An injective continuous map is monic.
+- atom: cat.receipts.sub
+  capability: apply
+  reason: Count classes of equivalent subobjects.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Test continuity by inverse images of open sets.
+relations:
+- relation: illuminates
+  target: cat.arrows.continuous.witness
+  reason: The map w is the continuous bijection there. Its inverse function is the function h here.
+- relation: contrasts-with
+  target: cat.subobjects.subgroups-and-subspaces
+  reason: There the comparing function is automatically an arrow.
+steps:
+- id: subspaces
+  output: Equivalent subobjects have equal images, so different subspaces are not equivalent.
+- id: finer
+  output: The discrete pair over the indiscrete pair is equivalent to no subspace, because the function back is
+    not continuous.
+  after:
+  - subspaces
+- id: count
+  output: There are four subspaces and at least five classes.
+  after:
+  - subspaces
+  - finer

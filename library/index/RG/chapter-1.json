@@ -1,0 +1,666 @@
+{
+  "edition": "RG",
+  "chapter": "1",
+  "expected": {
+    "results": [],
+    "examples": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "RG.n1.algebraic-structure",
+      "kind": "definition",
+      "pdf": [
+        14,
+        14
+      ],
+      "about": "An algebraic structure: a carrier set with operations that satisfy stated laws.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.algebraic-structure"
+      ],
+      "note": "We allow the carrier to be empty. The book takes it nonempty."
+    },
+    {
+      "id": "RG.n1.integer-monoids",
+      "kind": "example",
+      "pdf": [
+        14,
+        15
+      ],
+      "about": "The integers form a monoid under addition with $0$, and another monoid under multiplication with $1$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-integers-as-two-monoids",
+        "grp.foundations.monoid"
+      ]
+    },
+    {
+      "id": "RG.n1.abstract-and-concrete",
+      "kind": "definition",
+      "pdf": [
+        15,
+        17
+      ],
+      "about": "The abstract notion of a structure against its concrete instances.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-abstract-and-concrete"
+      ]
+    },
+    {
+      "id": "RG.n1.operations",
+      "kind": "definition",
+      "pdf": [
+        16,
+        16
+      ],
+      "about": "Binary, unary and nullary operations on a set.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.operation"
+      ]
+    },
+    {
+      "id": "RG.n1.scalar-multiplication",
+      "kind": "example",
+      "pdf": [
+        16,
+        16
+      ],
+      "about": "Scalar multiplication $\\mathbb{R} \\times V \\to V$ is not a binary operation on $V$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-scalar-multiplication"
+      ]
+    },
+    {
+      "id": "RG.n1.signatures",
+      "kind": "example",
+      "pdf": [
+        16,
+        16
+      ],
+      "about": "A table of the operations carried by monoids, groups, rings, modules, lattices and similar structures.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-signatures"
+      ]
+    },
+    {
+      "id": "RG.n1.neutral-unique",
+      "kind": "argument",
+      "pdf": [
+        16,
+        17
+      ],
+      "about": "A binary operation has at most one two-sided neutral element.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.neutral-element-unique"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.neutral-element-unique.proof-evaluate-the-product-of-the-two"
+        ]
+      }
+    },
+    {
+      "id": "RG.n1.square-times",
+      "kind": "example",
+      "pdf": [
+        17,
+        17
+      ],
+      "about": "The operation $(a,b) \\mapsto a^2 b$ on numbers is not associative, and a chosen number is not neutral for it.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-square-then-multiply"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "The book states both failures without a calculation. We give the numbers."
+    },
+    {
+      "id": "RG.n1.notation",
+      "kind": "definition",
+      "pdf": [
+        18,
+        18
+      ],
+      "about": "Multiplicative, additive and other notations for a binary operation.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.additive-and-multiplicative-notation",
+        "grp.foundations.operation"
+      ]
+    },
+    {
+      "id": "RG.n1.associativity",
+      "kind": "definition",
+      "pdf": [
+        18,
+        18
+      ],
+      "about": "The associative law.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.associativity"
+      ]
+    },
+    {
+      "id": "RG.n1.cross-product",
+      "kind": "example",
+      "pdf": [
+        18,
+        19
+      ],
+      "about": "The cross product on $\\mathbb{R}^3$ is not associative.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-cross-product"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n1.commutativity",
+      "kind": "definition",
+      "pdf": [
+        19,
+        19
+      ],
+      "about": "The commutative law.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.commutative-operation"
+      ]
+    },
+    {
+      "id": "RG.n1.not-commutative",
+      "kind": "example",
+      "pdf": [
+        19,
+        19
+      ],
+      "about": "Multiplication of matrices and composition of functions are not commutative.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-maps-of-a-set-under-composition",
+        "grp.foundations.eg-invertible-matrices"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n1.power-of-product",
+      "kind": "argument",
+      "pdf": [
+        19,
+        19
+      ],
+      "about": "If the operation is commutative, then $(ab)^n = a^n b^n$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.powers-in-a-monoid",
+        "grp.foundations.commuting-powers",
+        "grp.foundations.false-powers-of-a-product-split"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "Our law asks only that $a$ and $b$ commute with each other."
+    },
+    {
+      "id": "RG.n1.neutral-and-inverse",
+      "kind": "definition",
+      "pdf": [
+        19,
+        19
+      ],
+      "about": "Neutral elements, and inverses with respect to a neutral element.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.neutral-element",
+        "grp.foundations.invertible-element"
+      ]
+    },
+    {
+      "id": "RG.n1.integers-group",
+      "kind": "example",
+      "pdf": [
+        20,
+        20
+      ],
+      "about": "The integers are a group under addition and not under multiplication.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-number-systems",
+        "grp.foundations.eg-integers-as-two-monoids"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.eg-number-systems"
+        ]
+      }
+    },
+    {
+      "id": "RG.n1.integer-ring",
+      "kind": "example",
+      "pdf": [
+        20,
+        20
+      ],
+      "about": "The integers form a ring under addition and multiplication.",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.false-any-norm.witness",
+        "grp.foundations.eg-number-systems",
+        "grp.foundations.eg-integers-as-two-monoids"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "Step 1 of the first atom says that $\\mathbb{Z}$ is a Euclidean domain. The others give its additive group and its multiplicative monoid."
+    },
+    {
+      "id": "RG.n1.function-ring",
+      "kind": "example",
+      "pdf": [
+        20,
+        20
+      ],
+      "about": "The functions $\\mathbb{R} \\to \\mathbb{R}$ form a ring under pointwise addition and multiplication.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisors.functions",
+        "grp.products.eg-functions-into-a-group",
+        "ring.seq.ambient"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "false",
+        "note": "The constant named as multiplicative identity is the function $x \\mapsto x$. For pointwise multiplication the identity is the constant function $1$. Reading the product as composition does not help, since composition does not distribute over addition on both sides.",
+        "corrected": [
+          "ring.divisors.functions"
+        ]
+      },
+      "note": "Our statement names the constant function $1$ as the identity and says why $x \\mapsto x$ is not one."
+    },
+    {
+      "id": "RG.n1.matrix-ring",
+      "kind": "example",
+      "pdf": [
+        20,
+        21
+      ],
+      "about": "The $n \\times n$ real matrices form a ring under addition and multiplication.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisors.matrices",
+        "grp.foundations.eg-invertible-matrices",
+        "ring.divisors.rows"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n1.number-fields",
+      "kind": "example",
+      "pdf": [
+        21,
+        21
+      ],
+      "about": "$\\mathbb{R}$, $\\mathbb{Q}$ and $\\mathbb{C}$ are fields: groups under addition, with every nonzero number invertible.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-number-systems",
+        "ring.witt.field"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "Our example checks the additive group and the group of nonzero elements, and does not use the word field."
+    },
+    {
+      "id": "RG.n1.not-fields",
+      "kind": "example",
+      "pdf": [
+        21,
+        21
+      ],
+      "about": "Real functions and real $n \\times n$ matrices do not form fields, because some nonzero ones have no inverse.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisors.not-fields",
+        "grp.foundations.eg-invertible-matrices"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "For $n = 1$ the matrices do form a field, a copy of $\\mathbb{R}$.",
+        "corrected": [
+          "ring.divisors.not-fields"
+        ]
+      },
+      "note": "Ours gives the function $x \\mapsto x$ and, for every $n \\ge 2$, the matrix with a single $1$ in the corner. It treats $n = 1$ separately."
+    },
+    {
+      "id": "RG.n1.prime-field",
+      "kind": "example",
+      "pdf": [
+        21,
+        21
+      ],
+      "about": "The residues modulo a prime $p$ form a finite field, shown by tables for $p = 2$.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.holomorph-of-cyclic.proof-automorphisms-are-multiplications",
+        "grp.foundations.units-mod-n-form-a-group",
+        "grp.foundations.eg-residues-under-addition"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "Part 2 of the first atom says that for a prime modulus every nonzero residue is a unit and the residues form a field. The others prove the two halves. We do not print the tables for $p = 2$."
+    },
+    {
+      "id": "RG.n1.power-set-lattice",
+      "kind": "example",
+      "pdf": [
+        21,
+        21
+      ],
+      "about": "The subsets of a set form a lattice under union and intersection.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-power-set-lattice"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n1.boolean-algebra",
+      "kind": "example",
+      "pdf": [
+        21,
+        22
+      ],
+      "about": "The subsets of a set, with union, intersection, complement, $\\varnothing$ and the whole set, form a Boolean algebra.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-power-set-boolean-algebra",
+        "grp.order.eg-power-set-lattice"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n1.substructure",
+      "kind": "definition",
+      "pdf": [
+        22,
+        24
+      ],
+      "about": "A substructure: a subset closed under every operation of the structure, constants included.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.closed-subset"
+      ],
+      "note": "We call it a closed subset."
+    },
+    {
+      "id": "RG.n1.laws-inherited",
+      "kind": "argument",
+      "pdf": [
+        22,
+        24
+      ],
+      "about": "A closed subset inherits associativity, commutativity, neutral elements and inverses.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.closed-subset-inherits-equations"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.closed-subset.proof-restrict-the-equation"
+        ]
+      }
+    },
+    {
+      "id": "RG.n1.integers-in-reals",
+      "kind": "example",
+      "pdf": [
+        23,
+        23
+      ],
+      "about": "$\\mathbb{Z}$ is a subgroup of $\\mathbb{R}$ under addition.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-subgroups-of-numbers-and-matrices"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.eg-subgroups-of-numbers-and-matrices"
+        ]
+      }
+    },
+    {
+      "id": "RG.n1.unit-interval",
+      "kind": "example",
+      "pdf": [
+        23,
+        23
+      ],
+      "about": "The closed interval $[0,1]$ is not a subgroup of $\\mathbb{R}$: it contains $0$ but is not closed under sums or negatives.",
+      "status": "partial",
+      "atoms": [
+        "x.grp.foundations.binary-operations.02"
+      ],
+      "gap": "Our problem treats the open interval $(0,1)$, which also fails to contain $0$.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "x.grp.foundations.binary-operations.02.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.n1.product-structure",
+      "kind": "definition",
+      "pdf": [
+        24,
+        24
+      ],
+      "about": "The product of two structures of one kind, with operations taken in each coordinate.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.product-of-structures",
+        "grp.products.direct-product"
+      ]
+    },
+    {
+      "id": "RG.n1.product-not-field",
+      "kind": "example",
+      "pdf": [
+        24,
+        24
+      ],
+      "about": "$\\mathbb{R} \\times \\mathbb{R}$ with coordinatewise operations is not a field, since $(1,0)(0,1) = (0,0)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.false-product-of-fields-is-a-field",
+        "grp.products.false-product-of-fields-is-a-field.witness"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.false-product-of-fields-is-a-field.witness"
+        ]
+      }
+    },
+    {
+      "id": "RG.n1.block-product",
+      "kind": "definition",
+      "pdf": [
+        24,
+        25
+      ],
+      "about": "Multiplying the blocks of a partition through representatives, and when the result is independent of the choice.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.well-defined-operation"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "The caption of the figure speaks of a partition of a family of structures. The picture and the text partition the carrier of one structure."
+      },
+      "record": "RG.p024-025.blocks"
+    },
+    {
+      "id": "RG.n1.block-product-associative",
+      "kind": "argument",
+      "pdf": [
+        25,
+        25
+      ],
+      "about": "If the product of blocks is well defined, it inherits associativity.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.well-defined-operation"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.well-defined-operation.proof-change-one-argument-at-a-time"
+        ]
+      },
+      "record": "RG.p024-025.blocks"
+    },
+    {
+      "id": "RG.n1.three-blocks",
+      "kind": "example",
+      "pdf": [
+        25,
+        25
+      ],
+      "about": "A partition of the integers into three blocks for which the product of blocks is not well defined.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.false-every-partition-multiplies",
+        "grp.order.false-every-partition-multiplies.witness",
+        "grp.cosets.eg-partition-of-multiplicative-integers"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.false-every-partition-multiplies.witness"
+        ]
+      },
+      "record": "RG.p024-025.blocks"
+    },
+    {
+      "id": "RG.n1.morphism",
+      "kind": "definition",
+      "pdf": [
+        25,
+        26
+      ],
+      "about": "A morphism: a map between structures of one kind that preserves every operation.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-signatures",
+        "grp.homs.eg-other-structures",
+        "grp.homs.homomorphism"
+      ]
+    },
+    {
+      "id": "RG.n1.multiplication-map",
+      "kind": "example",
+      "pdf": [
+        26,
+        26
+      ],
+      "about": "A real number $r$ is represented by the map $x \\mapsto rx$. The map is bijective for $r \\ne 0$, and its value at $1$ is $r$.",
+      "status": "stronger",
+      "atoms": [
+        "grp.linear.general-linear-group",
+        "grp.permutations.cayley"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.cayley.proof-left-multiplication"
+        ]
+      },
+      "note": "The first atom covers this as its case $n = 1$. The second is the same idea for an arbitrary group."
+    },
+    {
+      "id": "RG.n1.matrix-as-map",
+      "kind": "example",
+      "pdf": [
+        26,
+        26
+      ],
+      "about": "A $2 \\times 2$ real matrix is represented by the linear map $v \\mapsto Mv$ of $\\mathbb{R}^2$.",
+      "status": "stronger",
+      "atoms": [
+        "grp.linear.general-linear-group"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n1.extreme-witness",
+      "kind": "definition",
+      "pdf": [
+        27,
+        27
+      ],
+      "about": "The extreme witness principle: to study a family of objects, look at its largest, smallest, maximal or minimal members.",
+      "status": "exact",
+      "atoms": [
+        "tech.choose-an-extremal-object"
+      ]
+    },
+    {
+      "id": "RG.n1.bases-extreme",
+      "kind": "argument",
+      "pdf": [
+        27,
+        27
+      ],
+      "about": "The bases of a vector space are exactly the minimal spanning sets, and exactly the maximal linearly independent sets.",
+      "status": "exact",
+      "atoms": [
+        "lin.coords.minimal",
+        "lin.coords.maximal",
+        "grp.order.basis-exists.proof-maximal-independent-set"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "The minimal linearly independent set is $\\varnothing$, not the sets with one nonzero vector."
+      },
+      "note": "Both equivalences hold for every subset of every vector space, including the zero space with basis $\\varnothing$."
+    }
+  ]
+}

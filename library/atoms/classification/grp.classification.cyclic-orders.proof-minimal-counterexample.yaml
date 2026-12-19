@@ -61,6 +61,9 @@ annotations:
   packaging:
   - Minimal counterexample, ending in a contradiction by counting.
 requires:
+- atom: grp.cosets.self-normalising
+  capability: read
+  reason: The idea of the proof uses the term for the maximal subgroups of a minimal counterexample.
 - atom: grp.foundations.totient-multiplicative
   capability: apply
   reason: Use the prime-power product formula for the totient and pass the coprimality condition to divisors.

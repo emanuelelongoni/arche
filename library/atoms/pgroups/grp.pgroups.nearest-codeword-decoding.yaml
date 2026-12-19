@@ -1,0 +1,36 @@
+id: grp.pgroups.nearest-codeword-decoding
+kind: definition
+cluster: pgroups
+status: draft
+body: |-
+  **Definition (nearest-codeword decoding).** Let $C \subseteq A^n$ be a block code and let $w \in A^n$ be the word that arrived. A *nearest codeword* to $w$ is a codeword $c$ with
+  $$d(c, w) \le d(c', w) \qquad \text{for every } c' \in C .$$
+
+  There is always at least one, because $C$ is finite and nonempty. *Nearest-codeword decoding*, also called minimum distance decoding, replaces $w$ by a nearest codeword.
+
+  *Ties.* Several codewords can be nearest to the same $w$. Then the definition does not choose between them, and a decoder has to say what it does:
+
+  - a *complete* decoder is a function $D : A^n \to C$ such that $D(w)$ is a nearest codeword to $w$ for every $w$. It settles each tie by a choice fixed in advance, for example the first nearest codeword in a list of $C$;
+  - an *incomplete* decoder returns the nearest codeword when there is only one, and reports a failure when there is a tie.
+
+  For example, let $C = \lbrace 0000, 1111 \rbrace$. The word $0011$ is at distance $2$ from both codewords. A complete decoder must pick one of them without any evidence, and an incomplete one reports a failure.
+
+  *Codewords stay.* If $w$ is itself a codeword, then $d(w, w) = 0$ and $d(c, w) > 0$ for every other codeword $c$. So $w$ is its own only nearest codeword, and both kinds of decoder return $w$.
+
+  The rule is defined for every code. It does not promise that the codeword returned is the one that was sent.
+source:
+  path: library/evidence/roman-index-groups.md
+references: []
+requires:
+- atom: grp.pgroups.block-code
+  capability: read
+  reason: Codewords and the Hamming distance are defined there for an arbitrary alphabet.
+relations:
+- relation: illuminates
+  target: grp.pgroups.hamming-code
+  reason: Part 3 there finds the nearest codeword of a Hamming code through the syndrome. Here the rule
+    is defined for a code with no algebraic structure.
+annotations:
+  provenance:
+  - 'Archē, #401. Closes a gap named in the index of Roman, Group Theory 2.1.0, physical PDF pages 87
+    and 88.'

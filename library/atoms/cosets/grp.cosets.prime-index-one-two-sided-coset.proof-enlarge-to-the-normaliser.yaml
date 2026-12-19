@@ -1,0 +1,70 @@
+id: grp.cosets.prime-index-one-two-sided-coset.proof-enlarge-to-the-normaliser
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the theorem on one two-sided coset: the normaliser is too large to be $H$.**
+
+  *Idea.* An element $x$ for which $xH$ is also a right coset is an element that normalises $H$. The normaliser contains $H$, and one extra two-sided coset puts an element outside $H$ into it. In prime index there is no room between $H$ and $G$, so the normaliser is $G$.
+
+  *Step 1: $a$ normalises $H$.* Let $aH = Hb$ with $aH \ne H$. Since $a = ae \in aH = Hb$, we have $a = hb$ for some $h \in H$, and so $Ha = Hhb = Hb = aH$. Multiplying $aH = Ha$ on the right by $a^{-1}$ gives $aHa^{-1} = H$. So $a \in N_G(H)$.
+
+  *Step 2: $a$ is not in $H$.* If $a$ were in $H$, then $aH = H$, against the hypothesis.
+
+  *Step 3: the normaliser is all of $G$.* This is the decisive step. The normaliser $N_G(H)$ is a subgroup of $G$ that contains $H$ ([[grp.cosets.normaliser-universal-property]]). By steps 1 and 2 it also contains the element $a$ outside $H$, so $H < N_G(H) \le G$ with the first inclusion proper. A subgroup of prime index is maximal ([[grp.cosets.prime-index-maximal]]), so no subgroup lies strictly between $H$ and $G$. Hence $N_G(H) = G$.
+
+  *Step 4: conclusion.* $N_G(H) = G$ says that $gHg^{-1} = H$ for every $g \in G$, so $H \trianglelefteq G$. $\blacksquare$
+
+  *Where the hypotheses enter.* The extra two-sided coset gives the element $a$ of steps 1 and 2. That the index is prime is used once, in step 3. It cannot be dropped: in $S_4$ let $H = \lbrace e, (1\,2) \rbrace$, of index $12$, and $a = (3\,4)$. Then $aH = Ha \ne H$, because $(3\,4)$ commutes with $(1\,2)$, but $H$ is not normal, because $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3) \notin H$. Finiteness of $G$ is not used.
+source:
+  path: library/evidence/roman-index-groups.md
+proves: grp.cosets.prime-index-one-two-sided-coset
+lean:
+  path: lean/Arche/Lessons/Cosets/PrimeIndexTwoSided.lean
+  declaration: Arche.Lessons.Cosets.PrimeIndexTwoSided.normal_of_two_sided_coset
+  scope: Every group, finite or infinite, with the hypotheses of the theorem, where the left coset aH and the
+    right coset Hb are sets. The haves normalises, outside and everything are steps 1 to 3, and the last lines
+    are step 4. Inside everything, maximal rederives the cited maximality of a subgroup of prime index from
+    the tower law. The closing counterexample in S₄, with index 12 and a = (3 4), is the companion
+    prime_index_needed, where the points 1 to 4 are 0 to 3.
+references:
+- grp.cosets.normaliser-universal-property
+- grp.cosets.prime-index-maximal
+annotations:
+  provenance:
+  - 'Written by Archē for #398.'
+requires:
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: Read aHa⁻¹ = H as membership of a in the normaliser, and N_G(H) = G as normality.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Absorb h into H and multiply an equality of cosets on the right by a⁻¹.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: The normaliser is a subgroup of G that contains H.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: No subgroup lies strictly between H and G when the index is prime.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conclude normality from gHg⁻¹ = H for every g.
+steps:
+- id: normalises
+  output: aH = Hb forces aH = Ha, so aHa⁻¹ = H and a lies in N_G(H).
+- id: outside
+  output: a is not in H, because aH ≠ H.
+- id: everything
+  output: N_G(H) contains H properly, so it is G by the maximality of a subgroup of prime index.
+  after:
+  - normalises
+  - outside
+- id: normal
+  output: gHg⁻¹ = H for every g in G, so H is normal.
+  after:
+  - everything
+relations:
+- relation: same-idea-as
+  target: x.grp.cosets.cosets.18.solution
+  reason: That solution shows for every subgroup H that the two-sided cosets are the cosets inside the normaliser.
+    Here one of them outside H, with prime index, makes the normaliser the whole group.

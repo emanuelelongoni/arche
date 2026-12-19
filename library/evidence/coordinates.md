@@ -37,7 +37,7 @@ M029. All are partial readings. Counts and exercise ownership are unchanged.
 | Unit and demand | Physical / printed | Reading |
 | --- | --- | --- |
 | [L.p013-016/indices/family](../sources/L.p013-016.labels.json) | 15 / 2 | Chapter 0, indexed families. Values may repeat. |
-| [L.p049-052/settings/subtract](../sources/L.p049-052.settings.json) | 49–50 / 37–38, 67 / 55, 71 / 59, 73 / 61 | Linear combinations, essential sameness, span, 1.57 and 1.67(1–2). The proof here compares settings directly. No claims about minimal spanning sets or a full formal quotient by Roman's rewrites. |
+| [L.p049-052/settings/subtract](../sources/L.p049-052.settings.json) | 49–50 / 37–38, 67 / 55, 71 / 59, 73 / 61 | Linear combinations, essential sameness, span, 1.57 and 1.67(1–2). The proof here compares settings directly. No claims about a full formal quotient by Roman's rewrites. Clauses 3 and 4 of 1.67 are in [a later section](#recognising-a-basis-from-either-side). |
 | [M029/L.p073-076/desks/read](../sources/L.p073-076.desks.json) | 74 / 62 | 1.69(1) supplies the usual directions in the plane. The mixer, spare slider, return and rational data are Archē’s. |
 | [L.p073-076/tracks/position](../sources/L.p073-076.pulses.json) | 74 / 62 | 1.69(3), with rational entries, starting at index zero. We supply the position argument in the full space of sequences. |
 | [L.p073-076/existence/maximal](../sources/L.p073-076.existence.json) | 73–75 / 61–63, 447 / 447, 453 / 453 | 1.66, 1.71 and Appendix B. Keep chains nonempty. Use the strong set-family form of the principle cited in B.8. No proof of the equivalence with choice or claim of necessity for a particular calculation. |
@@ -86,6 +86,22 @@ Use [the module](../../lean/Arche/Lessons/Linear/Coordinates.lean), namespace
 | [Infinite track](../atoms/coordinates/x.lin.coords.track.solution.yaml) | `solo` includes the absent-index case. `independent` listens for zero, `tracks` proves both implications using the proposed entries themselves, and `missed` picks an absent index against each possible representation. `track` combines the three results. |
 | [Loose label](../atoms/coordinates/x.lin.coords.slip.solution.yaml) | `labelsMatter` holds the settings fixed, computes both signals and proves their inequality. |
 
+## Recognising a basis from either side
+
+Added for [#404](https://github.com/emanuelelongoni/arche/issues/404), outside the
+study page. These atoms close the unit `RG.n1.bases-extreme` of the
+[index of Roman's *Group Theory*](../index/RG/README.md), where the two facts are
+stated without proof. They also cover clauses 3 and 4 of Theorem 1.67 in Roman's
+*Linear Algebra*, PDF 73, which is stated for nonempty sets of nonzero vectors.
+
+| Atoms | Scope |
+| --- | --- |
+| [Minimal spanning sets](../atoms/coordinates/lin.coords.minimal.yaml) | Both directions for every subset of every vector space, and the zero space. The proof leaves out one vector of a relation. |
+| [Maximal independent sets](../atoms/coordinates/lin.coords.maximal.yaml) | The same scope. The proof cites the [adjoining step](../atoms/coordinates/lin.coords.adjoin.yaml). The printed proof in *Linear Algebra* shows that a basis is maximal by way of minimal spanning sets. Ours writes down the relation directly. |
+
+One [Lean file](../../lean/Arche/Lessons/Linear/ExtremalBases.lean) certifies both proofs,
+with the zero space.
+
 ## Continuation under #192
 
 Preserve the 27 passage surveys and 50 exercise starts. Nothing here
@@ -113,8 +129,8 @@ their own keys. Check intervening claims before taking any one.
 | L.p057-060 | sums/external | Union tests and external direct sums |
 | L.p061-064 | sums/internal | Levels of disjointness, internal decompositions and uniqueness. The analogy with the integers 2, 3, 4 (PDF 62) is drafted in `ring.coprime.false-converse` (#318) |
 | L.p065-068 | complements/choice | Complement construction, representation and smallest-span proof |
-| L.p069-072 | minimal/redundancy | Minimal spanning sets, zero-vector conventions and 1.57 in full |
-| L.p073-076 | existence/finite | Finite invitation following 1.71, remaining clauses of 1.66–68, examples, corollary and start of dimension |
+| L.p069-072 | minimal/redundancy | Minimal spanning sets, zero-vector conventions and 1.57 in full. The equivalence of bases with minimal spanning sets of the whole space is drafted in [minimal](../atoms/coordinates/lin.coords.minimal.yaml) (#404) |
+| L.p073-076 | existence/finite | Finite invitation following 1.71, remaining clauses of 1.66 and 1.68 (1.67 is complete with #404), examples, corollary and start of dimension |
 | L.p077-080 | dimension/exchange | Compare spanning and independent sets, isolate infinite cases |
 | L.p081-084 | dimension/scalars | Field dependence and spaces of functions |
 | L.p085-088 | matrix/kernel | Row, column and null spaces, complexification and 1.1–3 |

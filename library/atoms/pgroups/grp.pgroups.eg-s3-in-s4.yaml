@@ -18,3 +18,12 @@ references:
 - grp.actions.stabilisers-conjugate
 - grp.cosets.index-two-normal
 - grp.permutations.an-generated-by-3-cycles
+requires:
+- atom: grp.cosets.self-normalising
+  capability: read
+  reason: The example names this property of the subgroup of permutations fixing 4.
+relations:
+- relation: example-of
+  target: grp.cosets.self-normalising
+  reason: Only the permutations that fix 4 normalise the subgroup of S₄ fixing 4, so this subgroup is
+    its own normaliser.

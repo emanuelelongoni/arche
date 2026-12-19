@@ -1,0 +1,44 @@
+id: grp.foundations.diffie-hellman-keys-agree.proof-multiply-the-exponents
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof that the keys agree: a power of a power multiplies the exponents.**
+
+  *Idea.* Alice raises to the powers $b$ and then $a$, Bob to the powers $a$ and then $b$. Each time the exponents are multiplied, and whole numbers can be multiplied in either order.
+
+  *Step 1: Alice's value.* By the law $(g^m)^n = g^{mn}$ ([[grp.foundations.laws-of-exponents]], part 3), $B^a = (g^b)^a = g^{ba}$.
+
+  *Step 2: Bob's value.* By the same law, $A^b = (g^a)^b = g^{ab}$.
+
+  *Step 3: the exponents agree.* This is the step that carries the argument: $ba = ab$ in $\mathbb{Z}$. So $B^a = g^{ba} = g^{ab} = A^b$. $\blacksquare$
+
+  *What is used.* The multiplication of the integers is commutative. The group is not assumed to be: only powers of the one element $g$ occur. That $p$ is prime and that $g$ generates the group is not used either. These choices matter for how many keys are possible, not for the agreement.
+source:
+  path: library/evidence/roman-index-groups.md
+proves: grp.foundations.diffie-hellman-keys-agree
+lean:
+  path: lean/Arche/Lessons/Foundations/DiffieHellman.lean
+  declaration: Arche.Lessons.Foundations.DiffieHellman.keys_agree
+  scope: Every group, every element g and all integers a and b, with both equalities of the proposition. The
+    haves alice, bob and same are the three steps. The case of units A = gᵃ and B = gᵇ modulo a prime is the
+    companion keys_agree_units. Nothing is said about secrecy.
+references:
+- grp.foundations.laws-of-exponents
+annotations:
+  provenance:
+  - 'Written by Archē for #402.'
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: A power of a power multiplies the exponents.
+steps:
+- id: alice
+  output: B^a = (g^b)^a = g^{ba}.
+- id: bob
+  output: A^b = (g^a)^b = g^{ab}.
+- id: same
+  output: ba = ab, so the two values are equal.
+  after:
+  - alice
+  - bob

@@ -1,0 +1,34 @@
+id: x.grp.sylow.frattini-finite-normal-subgroup
+kind: problem
+cluster: sylow
+status: draft
+body: |-
+  Let $G$ be a group, not assumed to be finite, and let $H$ be a finite normal subgroup of $G$. Let $p$ be a prime and let $p^n$ be the largest power of $p$ that divides $|H|$. Let $\mathcal{Y}$ be the set of all subgroups of $H$ of order $p^n$.
+
+  You may use that $\mathcal{Y}$ is not empty and that any two members of $\mathcal{Y}$ are conjugate by an element of $H$.
+
+  Show that $G = H \, N_G(K)$ for every $K \in \mathcal{Y}$.
+source:
+  path: library/evidence/roman-index-groups.md
+task:
+  level: 2
+  marking: judged
+  form: prove
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #399.'
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: H is assumed to be normal in G.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The second factor is the normaliser of K in G.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The equality is between G and a set of products.
+relations:
+- relation: generalises
+  target: x.grp.sylow.normalisers-and-inheritance.05
+  reason: Part (c) of that problem asks for the same factorisation when G is finite.

@@ -19,6 +19,8 @@ The [concrete group counterexample catalogue](atoms/zoo/grp.zoo.counterexamples.
 
 For a book exercise, [trace the prompt, supplied answer and proposed repair](sources/README.md). Run `python3 tools/source.py F.x11.19` or enter a draft successor ID to find its appearances.
 
+To see how much of Roman's *Group Theory* the atoms hold, and where, open the [book index](index/RG/README.md). It covers every result, example, exercise and printed answer, and lists what is missing. The same command follows it: `python3 tools/source.py RG.x5.11`.
+
 ## Worked paths through the data
 
 1. Start at the [coset bijection](atoms/actions/grp.actions.orbit-stabiliser-bijection.yaml). Its [proof](atoms/actions/grp.actions.orbit-stabiliser.proof-coset-bijection.yaml) uses the transporter lemma and the coset equality criterion. Applying cardinality gives the [index formula](atoms/actions/grp.actions.orbit-stabiliser-index.yaml). Counting finite fibres directly yields a second proof of the [finite count](atoms/actions/grp.actions.orbit-stabiliser-finite-count.yaml).

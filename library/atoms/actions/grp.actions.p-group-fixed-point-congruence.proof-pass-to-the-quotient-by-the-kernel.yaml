@@ -1,0 +1,74 @@
+id: grp.actions.p-group-fixed-point-congruence.proof-pass-to-the-quotient-by-the-kernel
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the congruence for any $p$-group: divide by the kernel and use the finite case.**
+
+  *Idea.* A finite set has only finitely many permutations, so when an infinite group acts on it, infinitely many elements act in the same way and the kernel is infinite. Dividing by the kernel leaves a finite group that moves the points in the same way. It is still a $p$-group, so the theorem for groups of order $p^n$ applies.
+
+  Let $K$ be the kernel of the action.
+
+  *Step 1: the quotient acts, and it is finite.* The group $G/K$ acts on $X$ by $(gK) \cdot x = g \cdot x$, and since $X$ is finite, the index $[G:K]$ is finite ([[grp.actions.quotient-acts-faithfully]], parts 1 and 2). So $G/K$ is a finite group.
+
+  *Step 2: the quotient has order $p^n$.* This is the decisive step. Let $g \in G$ and let $p^k$ be the order of $g$. Then $(gK)^{p^k} = g^{p^k}K = K$, so the order of $gK$ divides $p^k$ and is a power of $p$. Hence every element of the finite group $G/K$ has order a power of $p$, and so $|G/K| = p^n$ for some $n \ge 0$ ([[grp.pgroups.p-group-iff-prime-power-order]]).
+
+  *Step 3: the fixed points are the same.* A point $x$ satisfies $(gK) \cdot x = x$ for every coset $gK$ exactly when $g \cdot x = x$ for every $g \in G$, because $(gK) \cdot x = g \cdot x$. So $X^{G/K} = X^G$.
+
+  *Step 4: the finite case.* The group $G/K$ has order $p^n$ and acts on the finite set $X$. By [[grp.actions.p-group-fixed-point-count-congruence]], $|X^{G/K}| \equiv |X| \pmod p$. With step 3, $|X^G| \equiv |X| \pmod p$. $\blacksquare$
+
+  *Where the hypotheses enter.* That $X$ is finite makes $G/K$ finite in step 1, and it lets step 4 count. That $G$ is a $p$-group is used in step 2.
+source:
+  path: library/evidence/roman-index-groups.md
+proves: grp.actions.p-group-fixed-point-congruence
+lean:
+  path: lean/Arche/Lessons/Actions/PGroupCongruence.lean
+  declaration: Arche.Lessons.Actions.PGroupCongruence.card_fixedPoints_modEq
+  scope: Every group whose elements all have order a power of p, finite or infinite, acting on a finite set.
+    The definition quotientAction and the lemma quotient_finite are step 1, and the haves order, same and
+    count are steps 2 to 4. Two cited theorems are taken from Mathlib and used only for the finite quotient
+    G/K, namely that its order is a power of p and the congruence for a group of such an order. The empty set
+    is the companion empty_case.
+techniques:
+- atom: tech.factor-through-the-quotient
+  citation: Step 1 replaces the action of G by the action of G/K.
+references:
+- grp.actions.quotient-acts-faithfully
+- grp.pgroups.p-group-iff-prime-power-order
+- grp.actions.p-group-fixed-point-count-congruence
+annotations:
+  provenance:
+  - 'Written by Archē for #399.'
+requires:
+- atom: grp.actions.quotient-acts-faithfully
+  capability: apply
+  reason: G/K acts on X by the same maps, and K has finite index because X is finite.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Compute the power (gK)^m = g^m K in step 2.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From (gK)^{p^k} = K conclude that the order of gK divides p^k.
+- atom: grp.pgroups.p-group-iff-prime-power-order
+  capability: apply
+  reason: A finite group whose elements have orders powers of p has order a power of p.
+- atom: grp.actions.p-group-fixed-point-count-congruence
+  capability: apply
+  reason: The congruence for the group G/K of order p^n.
+steps:
+- id: finite
+  output: G/K acts on X by (gK)·x = g·x, and it is finite.
+  technique: tech.factor-through-the-quotient
+- id: order
+  output: Every element of G/K has order a power of p, so |G/K| = p^n.
+  after:
+  - finite
+- id: same
+  output: The points fixed by G/K are the points fixed by G.
+  after:
+  - finite
+- id: count
+  output: The congruence for the group G/K of order p^n is the congruence for G.
+  after:
+  - order
+  - same

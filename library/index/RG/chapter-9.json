@@ -1,0 +1,1568 @@
+{
+  "edition": "RG",
+  "chapter": "9",
+  "expected": {
+    "results": [
+      "9.1",
+      "9.3",
+      "9.5",
+      "9.6",
+      "9.13",
+      "9.17",
+      "9.18",
+      "9.20",
+      "9.21",
+      "9.23",
+      "9.24",
+      "9.25",
+      "9.26",
+      "9.27",
+      "9.31",
+      "9.37"
+    ],
+    "examples": [
+      "9.40"
+    ],
+    "exercises": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [],
+      "6": [],
+      "7": [],
+      "8": [],
+      "9": [],
+      "10": [],
+      "11": [],
+      "12": [],
+      "13": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "14": [
+        "a",
+        "b",
+        "c"
+      ],
+      "15": [],
+      "16": [],
+      "17": []
+    },
+    "answers": [
+      "1",
+      "3",
+      "5",
+      "7",
+      "9",
+      "11",
+      "13",
+      "15",
+      "17"
+    ]
+  },
+  "entries": [
+    {
+      "id": "RG.n9.unique-representation",
+      "kind": "definition",
+      "pdf": [
+        177,
+        177
+      ],
+      "about": "Unique representation: each element of $HK$ is $hk$ for exactly one pair $(h,k)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.unique-representation"
+      ]
+    },
+    {
+      "id": "RG.n9.commuting-elementwise",
+      "kind": "definition",
+      "pdf": [
+        177,
+        177
+      ],
+      "about": "Two subgroups commute elementwise when $hk = kh$ for all $h \\in H$, $k \\in K$. This is stronger than $HK = KH$.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.unique-representation"
+      ]
+    },
+    {
+      "id": "RG.n9.commuting-join",
+      "kind": "argument",
+      "pdf": [
+        177,
+        177
+      ],
+      "about": "If $H$ and $K$ commute elementwise, their join is $HK$.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.commuting-subgroups-product"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t9.1",
+      "kind": "result",
+      "pdf": [
+        178,
+        178
+      ],
+      "about": "$HK$ has unique representation exactly when $H \\cap K$ is trivial.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.unique-representation-iff-trivial-intersection",
+        "x.grp.cosets.product-of-subgroups.10"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.unique-representation-iff-trivial-intersection.proof-move-to-one-side"
+        ]
+      }
+    },
+    {
+      "id": "RG.n9.factors-are-normal",
+      "kind": "argument",
+      "pdf": [
+        178,
+        178
+      ],
+      "about": "If $G = HK$ with unique representation and elementwise commuting factors, then $H$ and $K$ are normal in $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.internal-direct-product-equivalents"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.internal-direct-product-equivalents.proof-cycle-of-implications"
+        ]
+      }
+    },
+    {
+      "id": "RG.n9.disjoint-normals-commute",
+      "kind": "argument",
+      "pdf": [
+        178,
+        178
+      ],
+      "about": "Normal subgroups with trivial intersection commute elementwise.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.normal-trivial-intersection-commute",
+        "grp.cosets.disjoint-normals-commute"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.normal-trivial-intersection-commute.proof-commutator-in-both"
+        ]
+      }
+    },
+    {
+      "id": "RG.n9.internal-direct-product",
+      "kind": "definition",
+      "pdf": [
+        178,
+        178
+      ],
+      "about": "The internal direct product of two subgroups, with direct factor, direct sum, direct summand and direct complement.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.direct-factor"
+      ],
+      "note": "The book shortens \"direct complement\" to \"complement\". We keep that word for the case where only one of the two subgroups must be normal."
+    },
+    {
+      "id": "RG.t9.3",
+      "kind": "result",
+      "pdf": [
+        178,
+        178
+      ],
+      "about": "$G$ is the internal direct product of $H$ and $K$ exactly when $HK = G$ has unique representation and $H$ and $K$ commute elementwise.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.internal-direct-product-equivalents"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.internal-direct-product-equivalents.proof-cycle-of-implications"
+        ]
+      }
+    },
+    {
+      "id": "RG.t9.5.1",
+      "kind": "result",
+      "pdf": [
+        179,
+        179
+      ],
+      "about": "An internal direct product $G$ of $H$ and $K$ is isomorphic to $H \\times K$ by $(h, k) \\mapsto hk$.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.internal-direct-product",
+        "grp.products.internal-direct-product-multiplication-isomorphism"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t9.5.2",
+      "kind": "result",
+      "pdf": [
+        179,
+        179
+      ],
+      "about": "$H \\times K$ is the internal direct product of $H \\times \\lbrace e \\rbrace$ and $\\lbrace e \\rbrace \\times K$.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.internal-direct-product"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t9.6.1.splitting",
+      "kind": "result",
+      "pdf": [
+        180,
+        181
+      ],
+      "about": "If $G = H_1 \\times H_2$ internally and $N_i \\trianglelefteq H_i$, then $G/N_1N_2 \\cong H_1/N_1 \\times H_2/N_2$.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.quotient-of-internal-product",
+        "grp.homs.quotient-of-product"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.quotient-of-product.proof-map-on-cosets"
+        ],
+        "note": "Both check the map on cosets by hand. Ours is written for the external product"
+      }
+    },
+    {
+      "id": "RG.t9.6.1.cancellation",
+      "kind": "result",
+      "pdf": [
+        180,
+        180
+      ],
+      "about": "If $G = H_1 \\times H_2$ internally, then $G/H_1 \\cong H_2$.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.direct-factor-quotient",
+        "grp.products.quotient-of-internal-product"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t9.6.2",
+      "kind": "result",
+      "pdf": [
+        180,
+        181
+      ],
+      "about": "Swapping denominators: if $N_1$ and $N_2$ are normal in both $H_1$ and $H_2$, then $H_1/N_1 \\times H_2/N_2 \\cong H_1/N_2 \\times H_2/N_1$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.internal-direct-product.08",
+        "grp.products.false-swapping-denominators",
+        "grp.products.false-swapping-denominators.witness"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "vacuous",
+        "note": "In an internal direct product $H_1 \\cap H_2$ is trivial, so both $N_1$ and $N_2$ are trivial and the statement is empty. For groups that share $N_1$ and $N_2$ without being disjoint it is false.",
+        "corrected": [
+          "grp.products.false-swapping-denominators"
+        ]
+      }
+    },
+    {
+      "id": "RG.n9.cancellable",
+      "kind": "definition",
+      "pdf": [
+        181,
+        181
+      ],
+      "about": "A group $G$ is cancellable when $A \\times G \\cong B \\times H$ and $G \\cong H$ imply $A \\cong B$.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.cancellable"
+      ]
+    },
+    {
+      "id": "RG.n9.cancellation-forms",
+      "kind": "argument",
+      "pdf": [
+        181,
+        182
+      ],
+      "about": "Cancellation for external products and its two forms for internal products are equivalent.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.cancellation-forms-equivalent"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.cancellation-forms-equivalent.proof-cycle-of-implications"
+        ]
+      }
+    },
+    {
+      "id": "RG.n9.infinite-not-cancellable",
+      "kind": "argument",
+      "pdf": [
+        182,
+        182
+      ],
+      "about": "Infinite groups are not cancellable in general.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.false-cancellation-for-infinite-groups",
+        "grp.products.false-cancellation-for-infinite-groups.witness",
+        "grp.series.false-cancellation-in-all-groups",
+        "x.grp.products.homs-and-automorphisms-of-products.19",
+        "x.grp.abelian.finite-structure.11"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n9.infinite-cyclic-not-cancellable",
+      "kind": "argument",
+      "pdf": [
+        182,
+        182
+      ],
+      "about": "Even an infinite cyclic group is not cancellable.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.false-infinite-cyclic-is-cancellable",
+        "grp.products.false-infinite-cyclic-is-cancellable.witness"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "The book states this without an example or proof. The two groups and both halves of the argument are not in the book."
+    },
+    {
+      "id": "RG.t9.13",
+      "kind": "result",
+      "pdf": [
+        182,
+        183
+      ],
+      "about": "Finite groups can be cancelled from direct products of finite groups, in the external form and in both internal forms.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.cancellation",
+        "grp.products.cancellation-forms-equivalent",
+        "grp.series.cancellation-and-roots"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "grp.products.cancellation.proof-divide-the-hom-counts",
+          "grp.products.cancellation.proof-unique-indecomposable-factors"
+        ],
+        "note": "The book uses induction on the order of the cancelled group"
+      },
+      "print": {
+        "where": "proof",
+        "fault": "incomplete",
+        "note": "The induction step swaps denominators between subgroups that are not disjoint, which fails in general. Only the case where $G \\cap B$ or $H \\cap A$ is trivial is proved.",
+        "corrected": [
+          "grp.products.false-swapping-denominators"
+        ]
+      }
+    },
+    {
+      "id": "RG.n9.commuting-and-normal-families",
+      "kind": "definition",
+      "pdf": [
+        183,
+        183
+      ],
+      "about": "A family of subgroups that commutes elementwise, and a normal family.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.independent-family"
+      ],
+      "note": "We index the family, so a subgroup may be repeated. The book takes distinct subgroups."
+    },
+    {
+      "id": "RG.n9.pairwise-not-enough",
+      "kind": "argument",
+      "pdf": [
+        183,
+        184
+      ],
+      "about": "For three or more subgroups, trivial pairwise intersections do not give unique representation.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.false-pairwise-trivial-suffices",
+        "grp.products.false-pairwise-trivial-suffices.witness",
+        "grp.products.independent-family"
+      ],
+      "note": "The book explains the obstruction without an example. Our witness is in $V_4$."
+    },
+    {
+      "id": "RG.n9.strongly-disjoint",
+      "kind": "definition",
+      "pdf": [
+        184,
+        184
+      ],
+      "about": "A family of subgroups each of which meets the join of the others trivially.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.independent-family"
+      ],
+      "note": "We say independent where the book says strongly essentially disjoint."
+    },
+    {
+      "id": "RG.n9.permuting-family-criterion",
+      "kind": "argument",
+      "pdf": [
+        184,
+        184
+      ],
+      "about": "A permuting family is independent when no element of one member is a product of elements of the others.",
+      "status": "stronger",
+      "atoms": [
+        "grp.foundations.join-is-products-from-the-union",
+        "grp.products.independent-family",
+        "grp.cosets.join-of-permuting-family"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "This must be said of nonidentity elements. The identity is always such a product."
+      },
+      "note": "Our description of a join by products holds for every family. The criterion follows from it and the definition of independence."
+    },
+    {
+      "id": "RG.t9.17",
+      "kind": "result",
+      "pdf": [
+        184,
+        184
+      ],
+      "about": "In an independent family, a product of nonidentity elements from different members is never the identity.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.independent-products-nontrivial"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.independent-products-nontrivial.proof-isolate-one-factor"
+        ]
+      }
+    },
+    {
+      "id": "RG.n9.family-product",
+      "kind": "definition",
+      "pdf": [
+        184,
+        185
+      ],
+      "about": "The internal direct product of a family: a normal, independent family that generates $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.independent-family",
+        "grp.products.internal-direct-sum"
+      ],
+      "note": "For an infinite family we call this the internal direct sum."
+    },
+    {
+      "id": "RG.t9.18.1",
+      "kind": "result",
+      "pdf": [
+        185,
+        185
+      ],
+      "about": "The members of an internal direct product commute elementwise.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.internal-direct-sum",
+        "grp.products.internal-direct-sum-multiplication-isomorphism"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.internal-direct-sum.proof-collect-by-index"
+        ]
+      }
+    },
+    {
+      "id": "RG.t9.18.2",
+      "kind": "result",
+      "pdf": [
+        185,
+        186
+      ],
+      "about": "Each element is a product of nonidentity elements of distinct members, uniquely up to order.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.internal-direct-sum",
+        "grp.products.internal-direct-sum-multiplication-isomorphism"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.internal-direct-sum.proof-collect-by-index"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "incomplete",
+        "note": "Only uniqueness is argued. That such an expression exists is not shown.",
+        "corrected": [
+          "grp.products.internal-direct-sum.proof-collect-by-index"
+        ]
+      }
+    },
+    {
+      "id": "RG.t9.20.1",
+      "kind": "result",
+      "pdf": [
+        186,
+        186
+      ],
+      "about": "If $G$ is the internal direct product of $H_1, \\dots, H_n$, then $G \\cong H_1 \\times \\cdots \\times H_n$.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.finite-internal-product-multiplication-isomorphism",
+        "grp.products.internal-product-of-many"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.internal-product-of-many.proof-induction-on-factors"
+        ]
+      }
+    },
+    {
+      "id": "RG.t9.20.2",
+      "kind": "result",
+      "pdf": [
+        186,
+        186
+      ],
+      "about": "An external product of $n$ groups is the internal direct product of its coordinate subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.internal-product-of-many"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t9.21",
+      "kind": "result",
+      "pdf": [
+        187,
+        188
+      ],
+      "about": "Cauchy's theorem, with a count: if a prime $p$ divides $|G|$, then $G$ has at least $p - 1$ elements of order $p$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.solutions-of-x-to-the-p",
+        "x.grp.actions.cauchy.04",
+        "grp.actions.cauchy"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.cauchy.proof-rotate-tuples-with-product-e",
+          "grp.actions.solutions-of-x-to-the-p.proof-read-off-the-fixed-tuples"
+        ],
+        "note": "The book sorts the tuples by an equivalence relation. We let a cyclic group act on them"
+      },
+      "note": "The first atom gives more: the number of solutions of $x^p = e$ is a multiple of $p$."
+    },
+    {
+      "id": "RG.n9.p-group",
+      "kind": "definition",
+      "pdf": [
+        188,
+        189
+      ],
+      "about": "$p$-elements, $p$-groups and $p$-subgroups, defined through the orders of elements.",
+      "status": "exact",
+      "atoms": [
+        "grp.pgroups.p-group"
+      ]
+    },
+    {
+      "id": "RG.t9.23",
+      "kind": "result",
+      "pdf": [
+        189,
+        189
+      ],
+      "about": "A finite group is a $p$-group exactly when its order is a power of $p$.",
+      "status": "exact",
+      "atoms": [
+        "grp.pgroups.p-group-iff-prime-power-order",
+        "grp.actions.prime-power-order-by-elements"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.pgroups.p-group-iff-prime-power-order.proof-lagrange-and-cauchy"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "edge-case",
+        "note": "The proof ends with a positive exponent. The trivial group is also a $p$-group, with exponent 0.",
+        "corrected": [
+          "grp.pgroups.p-group-iff-prime-power-order"
+        ]
+      }
+    },
+    {
+      "id": "RG.n9.lagrangian",
+      "kind": "definition",
+      "pdf": [
+        189,
+        189
+      ],
+      "about": "A finite group is Lagrangian, or CLT, when it has a subgroup of every order that divides $|G|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.clt-groups"
+      ]
+    },
+    {
+      "id": "RG.n9.a4-and-cyclic",
+      "kind": "argument",
+      "pdf": [
+        189,
+        189
+      ],
+      "about": "$A_4$ is not Lagrangian, and every finite cyclic group is.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.eg-a4-not-clt",
+        "grp.permutations.a4-no-subgroup-of-order-6",
+        "grp.foundations.subgroups-of-cyclic",
+        "grp.abelian.clt-groups"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n9.small-central-index",
+      "kind": "argument",
+      "pdf": [
+        189,
+        189
+      ],
+      "about": "If the centre of $G$ has index less than 12, then $G$ is Lagrangian.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.clt-groups"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "The book and our atom both quote this without proof."
+    },
+    {
+      "id": "RG.t9.24.correspondence",
+      "kind": "result",
+      "pdf": [
+        189,
+        190
+      ],
+      "about": "Every subgroup of $G/N$ is $H/N$ for exactly one subgroup $H$ of $G$ that contains $N$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.correspondence",
+        "grp.order.correspondence-lattice-isomorphism"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.correspondence.proof-union-of-cosets"
+        ]
+      }
+    },
+    {
+      "id": "RG.t9.24.normality",
+      "kind": "result",
+      "pdf": [
+        189,
+        190
+      ],
+      "about": "If $H/N$ is normal in $G/N$, then $H$ is normal in $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.correspondence",
+        "grp.order.correspondence-lattice-isomorphism"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.correspondence.proof-union-of-cosets"
+        ]
+      }
+    },
+    {
+      "id": "RG.t9.25",
+      "kind": "result",
+      "pdf": [
+        190,
+        190
+      ],
+      "about": "Every finite abelian group is Lagrangian.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.converse-of-lagrange"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.abelian.converse-of-lagrange.proof-quotient-and-pull-back"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "edge-case",
+        "note": "The induction step takes a prime divisor of $d$, so $d = 1$ has to be treated apart.",
+        "corrected": [
+          "grp.abelian.converse-of-lagrange.proof-quotient-and-pull-back"
+        ]
+      }
+    },
+    {
+      "id": "RG.t9.26",
+      "kind": "result",
+      "pdf": [
+        190,
+        191
+      ],
+      "about": "A finite $p$-group has a normal subgroup of every order that divides its own.",
+      "status": "exact",
+      "atoms": [
+        "grp.pgroups.subgroups-of-every-order"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.pgroups.subgroups-of-every-order.proof-through-the-whole-centre"
+        ]
+      }
+    },
+    {
+      "id": "RG.t9.27.1",
+      "kind": "result",
+      "pdf": [
+        191,
+        192
+      ],
+      "about": "A finite abelian group is the internal direct product of its primary components, and the component of $p$ has the order of the $p$-part of $|A|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.primary-decomposition",
+        "grp.abelian.primary-decomposition-finite-components"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.abelian.primary-decomposition.proof-bezout-idempotents"
+        ]
+      }
+    },
+    {
+      "id": "RG.n9.primary-component",
+      "kind": "definition",
+      "pdf": [
+        192,
+        192
+      ],
+      "about": "The primary subgroups of a finite abelian group, and its primary decomposition.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.primary-component",
+        "grp.abelian.primary-decomposition"
+      ]
+    },
+    {
+      "id": "RG.t9.27.2",
+      "kind": "result",
+      "pdf": [
+        192,
+        192
+      ],
+      "about": "The primary decomposition of a finite abelian group is unique up to the order of the factors.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.primary-decomposition-unique-finite",
+        "grp.abelian.primary-decomposition-unique"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.abelian.primary-decomposition-unique.proof-compare-sizes"
+        ]
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "The factors must be nontrivial. Otherwise a trivial factor for another prime can be added.",
+        "corrected": [
+          "grp.abelian.primary-decomposition-unique-finite"
+        ]
+      }
+    },
+    {
+      "id": "RG.t9.31.1",
+      "kind": "result",
+      "pdf": [
+        193,
+        194
+      ],
+      "about": "In a finite abelian $p$-group, a cyclic subgroup generated by an element of largest order is a direct factor.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.cyclic-of-maximal-order-is-direct-factor"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-largest-subgroup-missing-the-cyclic",
+          "grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order.proof-divide-the-exponent"
+        ],
+        "note": "Both take a largest subgroup $X$ that misses $\\langle u \\rangle$, correct an outside element by a power of $u$ and contradict the choice of $X$. Ours works in $A/X$"
+      }
+    },
+    {
+      "id": "RG.t9.31.2",
+      "kind": "result",
+      "pdf": [
+        193,
+        194
+      ],
+      "about": "A finite abelian $p$-group is an internal direct product of cyclic subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.p-group-product-of-cyclics"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.abelian.p-group-product-of-cyclics.proof-split-off-and-repeat"
+        ]
+      }
+    },
+    {
+      "id": "RG.n9.elementary-divisors",
+      "kind": "definition",
+      "pdf": [
+        193,
+        195
+      ],
+      "about": "Elementary divisors and the primary cyclic decomposition of a finite abelian group.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.elementary-divisors"
+      ]
+    },
+    {
+      "id": "RG.t9.31.3.not-unique",
+      "kind": "result",
+      "pdf": [
+        193,
+        193
+      ],
+      "about": "The cyclic decomposition itself is not unique.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.false-cyclic-decomposition-unique",
+        "grp.abelian.false-cyclic-decomposition-unique.witness",
+        "grp.abelian.false-cyclic-decomposition-unique-as-subgroups"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t9.31.3.orders-unique",
+      "kind": "result",
+      "pdf": [
+        193,
+        194
+      ],
+      "about": "The multiset of orders of the cyclic factors of a finite abelian $p$-group is unique.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.type-of-p-group-unique"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "grp.abelian.type-of-p-group-unique.proof-count-killed-elements",
+          "grp.abelian.type-of-p-group-unique.proof-induct-through-pth-powers"
+        ],
+        "note": "The book cancels a largest cyclic factor from both decompositions with Theorem 9.13"
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "The factors must be nontrivial, since trivial factors can be added at will.",
+        "corrected": [
+          "grp.abelian.type-of-p-group-unique"
+        ]
+      }
+    },
+    {
+      "id": "RG.t9.37.existence",
+      "kind": "result",
+      "pdf": [
+        194,
+        195
+      ],
+      "about": "Every finite abelian group is an internal direct product of cyclic subgroups of prime power order.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.finite-structure"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.abelian.finite-structure.proof-prime-by-prime"
+        ]
+      },
+      "note": "Parts 1 and 2 of the theorem repeat Theorems 9.27 and 9.31."
+    },
+    {
+      "id": "RG.t9.37.4",
+      "kind": "result",
+      "pdf": [
+        195,
+        195
+      ],
+      "about": "The multiset of elementary divisors of a finite abelian group is unique.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.finite-structure"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.abelian.finite-structure.proof-prime-by-prime"
+        ]
+      }
+    },
+    {
+      "id": "RG.t9.37.5",
+      "kind": "result",
+      "pdf": [
+        195,
+        195
+      ],
+      "about": "Two finite abelian groups are isomorphic exactly when they have the same elementary divisors.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.isomorphism-criterion"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "grp.abelian.isomorphism-criterion.proof-cycle-of-implications"
+        ],
+        "note": "The book carries a decomposition along the isomorphism and leaves the converse to Exercise 12. Ours passes through the orders of elements"
+      }
+    },
+    {
+      "id": "RG.e9.40",
+      "kind": "example",
+      "pdf": [
+        195,
+        196
+      ],
+      "about": "There are six abelian groups of order 72 up to isomorphism, listed by elementary divisors.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.eg-order-72",
+        "grp.abelian.number-of-abelian-groups"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.abelian.eg-order-72"
+        ]
+      }
+    },
+    {
+      "id": "RG.x9.1",
+      "kind": "exercise",
+      "pdf": [
+        196,
+        196
+      ],
+      "about": "For subgroups of a finite group, $HK$ has unique representation exactly when $|HK| = |H||K|$.",
+      "status": "stronger",
+      "atoms": [
+        "x.grp.cosets.product-of-subgroups.10"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          285,
+          285
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.cosets.product-of-subgroups.10.solution"
+        ]
+      },
+      "note": "We assume only that $H$ and $K$ are finite."
+    },
+    {
+      "id": "RG.x9.2",
+      "kind": "exercise",
+      "pdf": [
+        196,
+        196
+      ],
+      "about": "Normal subgroups $H$, $K$, $L$ form an independent family when $H \\cap K$ and $HK \\cap L$ are trivial.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.internal-direct-product.10"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x9.3",
+      "kind": "exercise",
+      "pdf": [
+        196,
+        196
+      ],
+      "about": "Find a direct product $H \\times K$ with a nontrivial subgroup that meets both factors trivially.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.goursat.04",
+        "grp.abelian.false-subgroup-is-product-of-intersections.witness",
+        "grp.products.false-subgroups-are-products.witness"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          285,
+          285
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.products.goursat.04.solution"
+        ],
+        "note": "Both use a diagonal subgroup"
+      }
+    },
+    {
+      "id": "RG.x9.4",
+      "kind": "exercise",
+      "pdf": [
+        196,
+        196
+      ],
+      "about": "Prove the rule of swapping denominators in an internal direct product.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.internal-direct-product.08",
+        "grp.products.false-swapping-denominators"
+      ],
+      "task": "set",
+      "print": {
+        "fault": "vacuous",
+        "note": "As in Theorem 9.6, the hypotheses force $N_1$ and $N_2$ to be trivial.",
+        "corrected": [
+          "grp.products.false-swapping-denominators"
+        ]
+      }
+    },
+    {
+      "id": "RG.n9.minimal-subgroup",
+      "kind": "definition",
+      "pdf": [
+        196,
+        196
+      ],
+      "about": "A minimal subgroup: nontrivial, with no proper nontrivial subgroup inside it.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.maximal-subgroup"
+      ]
+    },
+    {
+      "id": "RG.x9.5",
+      "kind": "exercise",
+      "pdf": [
+        196,
+        196
+      ],
+      "about": "A minimal subgroup of a finite group has prime order.",
+      "status": "stronger",
+      "atoms": [
+        "x.grp.foundations.subgroup-lattice.07",
+        "x.grp.order.poset.12"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          285,
+          285
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.grp.foundations.subgroup-lattice.07.solution"
+        ],
+        "note": "The book applies Cauchy's theorem. Ours uses the powers of a generator"
+      },
+      "note": "We do not assume that the group is finite."
+    },
+    {
+      "id": "RG.x9.6",
+      "kind": "exercise",
+      "pdf": [
+        196,
+        196
+      ],
+      "about": "If a family that commutes elementwise generates $G$, each element is a product of elements from distinct members.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.infinite-products-and-direct-sums.03"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x9.7",
+      "kind": "exercise",
+      "pdf": [
+        196,
+        196
+      ],
+      "about": "Give one representative of each isomorphism class of abelian groups of order 16.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.abelian.invariant-factors.01"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          285,
+          285
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.abelian.invariant-factors.01.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x9.8",
+      "kind": "exercise",
+      "pdf": [
+        196,
+        196
+      ],
+      "about": "Give one representative of each isomorphism class of abelian groups of order 540.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.abelian.invariant-factors.05"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x9.9",
+      "kind": "exercise",
+      "pdf": [
+        196,
+        196
+      ],
+      "about": "Find the least $n$ with exactly four abelian groups of order $n$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.abelian.invariant-factors.11"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          285,
+          285
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.grp.abelian.invariant-factors.11.solution"
+        ],
+        "note": "Ours is 36"
+      },
+      "print": {
+        "where": "answer",
+        "fault": "false",
+        "note": "The printed answer is 8, but there are three abelian groups of order 8. The least such order is 36.",
+        "corrected": [
+          "x.grp.abelian.invariant-factors.11.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x9.10",
+      "kind": "exercise",
+      "pdf": [
+        196,
+        196
+      ],
+      "about": "An abelian group has no subgroup strictly between the trivial group and itself exactly when it is cyclic of prime order.",
+      "status": "stronger",
+      "atoms": [
+        "grp.foundations.no-proper-subgroups",
+        "grp.homs.simple-abelian",
+        "x.grp.zoo.cyclic-groups-and-integers.12",
+        "x.grp.order.poset.12"
+      ],
+      "task": "set",
+      "print": {
+        "fault": "edge-case",
+        "note": "The trivial group also has no such subgroup, and its order is not prime.",
+        "corrected": [
+          "grp.foundations.false-no-proper-subgroups-implies-prime-order"
+        ]
+      },
+      "note": "We do not assume that the group is abelian."
+    },
+    {
+      "id": "RG.x9.11",
+      "kind": "exercise",
+      "pdf": [
+        196,
+        196
+      ],
+      "about": "Show that the primary cyclic decomposition is not unique.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.false-cyclic-decomposition-unique",
+        "grp.abelian.false-cyclic-decomposition-unique.witness",
+        "grp.abelian.false-cyclic-decomposition-unique-as-subgroups.witness",
+        "x.grp.abelian.p-groups.11",
+        "x.grp.abelian.finite-structure.15"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          285,
+          285
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.abelian.false-cyclic-decomposition-unique-as-subgroups.witness"
+        ]
+      }
+    },
+    {
+      "id": "RG.x9.12",
+      "kind": "exercise",
+      "pdf": [
+        196,
+        196
+      ],
+      "about": "Finite abelian groups with the same elementary divisors are isomorphic.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.abelian.finite-structure.08",
+        "grp.abelian.isomorphism-criterion"
+      ],
+      "task": "part",
+      "task_note": "The problem only orders given lines of the proof."
+    },
+    {
+      "id": "RG.n9.indecomposable",
+      "kind": "definition",
+      "pdf": [
+        196,
+        196
+      ],
+      "about": "An indecomposable group: one that is not a direct product of two nontrivial subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.series.indecomposable-group",
+        "grp.abelian.indecomposable-group"
+      ],
+      "note": "We exclude the trivial group. The printed definition admits it."
+    },
+    {
+      "id": "RG.x9.13.a",
+      "kind": "exercise",
+      "pdf": [
+        196,
+        196
+      ],
+      "about": "A group of prime order is indecomposable.",
+      "status": "exact",
+      "atoms": [
+        "grp.series.eg-indecomposable-standard-groups",
+        "grp.series.indecomposable-group"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          285,
+          285
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.series.eg-indecomposable-standard-groups"
+        ]
+      }
+    },
+    {
+      "id": "RG.x9.13.b",
+      "kind": "exercise",
+      "pdf": [
+        196,
+        196
+      ],
+      "about": "A simple group is indecomposable.",
+      "status": "exact",
+      "atoms": [
+        "grp.series.eg-indecomposable-standard-groups",
+        "grp.series.indecomposable-group"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          285,
+          285
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.series.eg-indecomposable-standard-groups"
+        ]
+      }
+    },
+    {
+      "id": "RG.x9.13.c",
+      "kind": "exercise",
+      "pdf": [
+        196,
+        196
+      ],
+      "about": "The quaternion group is indecomposable.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.direct-product.08",
+        "grp.products.eg-q8-no-pair",
+        "grp.series.symmetric-quaternion-and-a4-indecomposable",
+        "x.grp.series.indecomposable-groups.01",
+        "x.grp.classification.list-up-to-15.13"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          285,
+          285
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.products.eg-q8-no-pair"
+        ]
+      }
+    },
+    {
+      "id": "RG.x9.13.d",
+      "kind": "exercise",
+      "pdf": [
+        197,
+        197
+      ],
+      "about": "Which dihedral groups $D_n$ are indecomposable?",
+      "status": "exact",
+      "atoms": [
+        "grp.series.decomposition-of-dihedral-groups",
+        "grp.series.dihedral-decomposable-iff-degree-is-two-mod-four",
+        "grp.series.false-dihedral-groups-are-indecomposable",
+        "grp.series.false-dihedral-groups-are-indecomposable.witness",
+        "x.grp.series.indecomposable-groups.01"
+      ],
+      "task": "part",
+      "answer": {
+        "pdf": [
+          285,
+          285
+        ],
+        "compare": "different",
+        "atoms": [
+          "grp.series.decomposition-of-dihedral-groups.proof-inspect-the-normal-subgroups"
+        ],
+        "note": "Both go through the normal subgroups. Ours allows a factor of order 2"
+      },
+      "print": {
+        "fault": "false",
+        "note": "The exercise asks to prove that every dihedral group is indecomposable. $D_n$ is decomposable when $n \\equiv 2 \\pmod 4$, for example $D_6 \\cong S_3 \\times C_2$. The printed answer wrongly assumes that both factors have order $n$.",
+        "corrected": [
+          "grp.series.decomposition-of-dihedral-groups",
+          "grp.series.false-dihedral-groups-are-indecomposable.witness"
+        ]
+      },
+      "task_note": "Only D_3 to D_6 are asked, not the general dihedral group."
+    },
+    {
+      "id": "RG.x9.14.a",
+      "kind": "exercise",
+      "pdf": [
+        197,
+        197
+      ],
+      "about": "An abelian group of order $p^2$ is cyclic or an internal direct product of two cyclic groups of order $p$.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.order-p-squared",
+        "x.grp.products.internal-direct-product.11",
+        "x.grp.abelian.p-groups.09"
+      ],
+      "task": "part",
+      "task_note": "One problem assumes two different subgroups of order p (or takes p = 2), and the other fills one step of the proof."
+    },
+    {
+      "id": "RG.x9.14.b",
+      "kind": "exercise",
+      "pdf": [
+        197,
+        197
+      ],
+      "about": "The centre of a group of order $p^2$ has order $p$ or $p^2$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.pgroups.order-p-squared.02"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x9.14.c",
+      "kind": "exercise",
+      "pdf": [
+        197,
+        197
+      ],
+      "about": "Every group of order $p^2$ is abelian.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.pgroups.order-p-squared.05",
+        "grp.pgroups.order-p-squared"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x9.15",
+      "kind": "exercise",
+      "pdf": [
+        197,
+        197
+      ],
+      "about": "Prove that finite abelian groups are Lagrangian.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.converse-of-lagrange",
+        "x.grp.abelian.converse-of-lagrange.12",
+        "x.grp.abelian.converse-of-lagrange.08"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          285,
+          285
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.abelian.converse-of-lagrange.proof-from-cyclic-factors"
+        ],
+        "note": "Both split the order among cyclic factors"
+      },
+      "print": {
+        "where": "answer",
+        "fault": "edge-case",
+        "note": "The exponents given to the cyclic factors are called positive. Some of them may have to be 0.",
+        "corrected": [
+          "grp.abelian.converse-of-lagrange.proof-from-cyclic-factors"
+        ]
+      }
+    },
+    {
+      "id": "RG.x9.16",
+      "kind": "exercise",
+      "pdf": [
+        197,
+        197
+      ],
+      "about": "If $H \\le K$ in a finite abelian group and $[K : H]$ is not prime, some subgroup lies strictly between them.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.abelian.converse-of-lagrange.10",
+        "grp.abelian.intermediate-subgroups"
+      ],
+      "task": "set",
+      "print": {
+        "fault": "edge-case",
+        "note": "The index 1 is not prime either, and then nothing lies strictly between.",
+        "corrected": [
+          "x.grp.abelian.converse-of-lagrange.10"
+        ]
+      }
+    },
+    {
+      "id": "RG.x9.17",
+      "kind": "exercise",
+      "pdf": [
+        197,
+        197
+      ],
+      "about": "From infinitely many groups of order 2, build $A \\times G \\cong B \\times H$ with $G \\cong H$ and $A \\not\\cong B$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.homs-and-automorphisms-of-products.19",
+        "grp.products.false-cancellation-for-infinite-groups"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          285,
+          286
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.products.homs-and-automorphisms-of-products.19.solution"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "note": "The exercise announces that infinite cyclic groups are not cancellable. Its construction cancels an infinite product of groups of order 2, which is not cyclic. The announced claim is true, but this does not prove it."
+      }
+    }
+  ]
+}

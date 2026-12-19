@@ -1,0 +1,3383 @@
+{
+  "edition": "RG",
+  "chapter": "2",
+  "expected": {
+    "results": [
+      "2.26",
+      "2.27",
+      "2.28",
+      "2.30",
+      "2.31",
+      "2.33",
+      "2.34",
+      "2.37",
+      "2.39",
+      "2.42"
+    ],
+    "examples": [
+      "2.1",
+      "2.2",
+      "2.3",
+      "2.4",
+      "2.5",
+      "2.6",
+      "2.7",
+      "2.8",
+      "2.9",
+      "2.10",
+      "2.11",
+      "2.12",
+      "2.13",
+      "2.14",
+      "2.15",
+      "2.16",
+      "2.17",
+      "2.19",
+      "2.23",
+      "2.24",
+      "2.25",
+      "2.35",
+      "2.36",
+      "2.38"
+    ],
+    "exercises": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [
+        "a",
+        "b"
+      ],
+      "5": [],
+      "6": [],
+      "7": [],
+      "8": [],
+      "9": [],
+      "10": [],
+      "11": [],
+      "12": [],
+      "13": [
+        "a",
+        "b"
+      ],
+      "14": [],
+      "15": [],
+      "16": [],
+      "17": [],
+      "18": [],
+      "19": [],
+      "20": [],
+      "21": [
+        "a",
+        "b",
+        "c"
+      ],
+      "22": [],
+      "23": [],
+      "24": [],
+      "25": [],
+      "26": [],
+      "27": [],
+      "28": [
+        "a",
+        "b"
+      ],
+      "29": [],
+      "30": [],
+      "31": [],
+      "32": [
+        "a",
+        "b"
+      ],
+      "33": [],
+      "34": [],
+      "35": [],
+      "36": [],
+      "37": [],
+      "38": [],
+      "39": [
+        "a",
+        "b",
+        "c"
+      ],
+      "40": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "answers": [
+      "3",
+      "7",
+      "9",
+      "13",
+      "15",
+      "17",
+      "19",
+      "21",
+      "23",
+      "25",
+      "29",
+      "31",
+      "33",
+      "35",
+      "37",
+      "39"
+    ]
+  },
+  "entries": [
+    {
+      "id": "RG.n2.operations",
+      "kind": "definition",
+      "pdf": [
+        28,
+        28
+      ],
+      "about": "Nullary, unary and binary operations on a set.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.operation",
+        "grp.foundations.algebraic-structure"
+      ]
+    },
+    {
+      "id": "RG.n2.closed-subset",
+      "kind": "definition",
+      "pdf": [
+        28,
+        28
+      ],
+      "about": "A subset closed under a nullary, unary or binary operation.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.closed-subset"
+      ]
+    },
+    {
+      "id": "RG.n2.closure-examples",
+      "kind": "example",
+      "pdf": [
+        29,
+        29
+      ],
+      "about": "Closure inside $\\mathbb{R}$: the rationals are closed under multiplication, the negative rationals are not, and the even integers are closed under negatives and contain $0$ but not $1$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-closure-inside-the-reals"
+      ]
+    },
+    {
+      "id": "RG.n2.group",
+      "kind": "definition",
+      "pdf": [
+        29,
+        29
+      ],
+      "about": "A group as a set with one associative operation, an identity and inverses.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.group"
+      ],
+      "note": "Formulation (a) of our definition."
+    },
+    {
+      "id": "RG.n2.identity-and-inverses-determined",
+      "kind": "argument",
+      "pdf": [
+        29,
+        29
+      ],
+      "about": "The product of a group determines its identity and the inverse of each element, so neither has to be specified.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.neutral-element-unique",
+        "grp.foundations.inverse-in-a-monoid-unique"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "false",
+        "note": "The book says this of any binary operation. Without associativity an element can have two inverses. The identity is still unique.",
+        "corrected": [
+          "grp.foundations.inverse-in-a-monoid-unique",
+          "grp.foundations.false-inverses-agree-without-associativity"
+        ]
+      }
+    },
+    {
+      "id": "RG.n2.group-three-operations",
+      "kind": "definition",
+      "pdf": [
+        29,
+        30
+      ],
+      "about": "A group as a set with a binary, a unary and a nullary operation, and the fact that this describes the same objects.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.group"
+      ],
+      "note": "Formulation (b) of our definition."
+    },
+    {
+      "id": "RG.n2.commuting-elements",
+      "kind": "definition",
+      "pdf": [
+        30,
+        30
+      ],
+      "about": "Commuting elements, and families that commute in pairs.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.abelian-group",
+        "grp.foundations.commuting-elements"
+      ]
+    },
+    {
+      "id": "RG.n2.abelian-group",
+      "kind": "definition",
+      "pdf": [
+        30,
+        30
+      ],
+      "about": "Abelian groups.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.abelian-group"
+      ]
+    },
+    {
+      "id": "RG.n2.order-of-group",
+      "kind": "definition",
+      "pdf": [
+        30,
+        30
+      ],
+      "about": "Finite and infinite groups, and the order of a group.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.order-of-group"
+      ]
+    },
+    {
+      "id": "RG.n2.identity-unique",
+      "kind": "argument",
+      "pdf": [
+        30,
+        30
+      ],
+      "about": "A group has only one identity: the product of two identities equals each of them.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.neutral-element-unique"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.neutral-element-unique.proof-evaluate-the-product-of-the-two"
+        ]
+      },
+      "note": "Our statement holds for any binary operation."
+    },
+    {
+      "id": "RG.n2.inverse-of-product",
+      "kind": "argument",
+      "pdf": [
+        30,
+        30
+      ],
+      "about": "Rules for inverses: $(a^{-1})^{-1} = a$ and $(ab)^{-1} = b^{-1}a^{-1}$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.inverse-of-product",
+        "grp.foundations.inverse-in-a-monoid-unique"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n2.reversal-for-matrices-and-maps",
+      "kind": "example",
+      "pdf": [
+        30,
+        30
+      ],
+      "about": "The order of the factors is reversed when a product of matrices, or a composite of bijections, is inverted.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-reversal-for-matrices-and-maps"
+      ]
+    },
+    {
+      "id": "RG.n2.cancellation",
+      "kind": "argument",
+      "pdf": [
+        30,
+        30
+      ],
+      "about": "Left and right cancellation in a group.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.cancellation-left",
+        "grp.foundations.cancellation-right"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.cancellation-left.proof",
+          "grp.foundations.cancellation-right.proof"
+        ]
+      }
+    },
+    {
+      "id": "RG.n2.additive-and-multiplicative",
+      "kind": "definition",
+      "pdf": [
+        31,
+        31
+      ],
+      "about": "The two notations for a group, and the custom that additive groups are abelian.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.additive-and-multiplicative-notation"
+      ]
+    },
+    {
+      "id": "RG.n2.powers",
+      "kind": "definition",
+      "pdf": [
+        31,
+        31
+      ],
+      "about": "Integral powers of an element, and integral multiples in additive notation.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.integer-powers",
+        "grp.foundations.laws-of-exponents"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "In the display for $-na$ with $n > 0$, the number of terms is given as $-n$. It is $n$."
+      }
+    },
+    {
+      "id": "RG.n2.multiplication-table",
+      "kind": "definition",
+      "pdf": [
+        32,
+        32
+      ],
+      "about": "The multiplication table of a finite group, with rows for the left factor and columns for the right factor.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.cayley-table"
+      ]
+    },
+    {
+      "id": "RG.n2.table-symmetric-iff-abelian",
+      "kind": "argument",
+      "pdf": [
+        32,
+        32
+      ],
+      "about": "A group is abelian exactly when its table is symmetric about the main diagonal.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.cayley-table-symmetric"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n2.table-with-no-identity",
+      "kind": "example",
+      "pdf": [
+        32,
+        32
+      ],
+      "about": "A table on three elements that is not a group table, because no element is an identity.",
+      "status": "partial",
+      "atoms": [
+        "grp.foundations.eg-table-with-no-identity",
+        "grp.foundations.eg-table-without-neutral-element"
+      ],
+      "gap": "Our atoms make the same point with a different table, in which each row and column contains every element once."
+    },
+    {
+      "id": "RG.n2.set-product",
+      "kind": "definition",
+      "pdf": [
+        32,
+        33
+      ],
+      "about": "Products $ST$, $aS$, $Sa$ and $S_1 \\cdots S_n$ of subsets, as opposed to the set of all $k$-th powers of elements of $S$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.set-product",
+        "grp.cosets.product-set",
+        "x.grp.cosets.cosets.05"
+      ],
+      "note": "The book writes $S^k$ for the set of $k$-th powers. The problem atom compares the two sets in $S_3$."
+    },
+    {
+      "id": "RG.n2.set-product-associative",
+      "kind": "argument",
+      "pdf": [
+        32,
+        33
+      ],
+      "about": "The product of subsets is associative and has $\\lbrace e \\rbrace$ as identity.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.set-product-laws",
+        "grp.cosets.product-set"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n2.subsets-form-a-monoid",
+      "kind": "argument",
+      "pdf": [
+        33,
+        33
+      ],
+      "about": "Under this product the subsets of a group form a monoid that is not a group.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-subsets-of-a-monoid",
+        "x.grp.foundations.binary-operations.14",
+        "x.grp.foundations.group-axioms.08"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n2.monoid",
+      "kind": "definition",
+      "pdf": [
+        33,
+        33
+      ],
+      "about": "Monoids.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.monoid"
+      ]
+    },
+    {
+      "id": "RG.e2.1",
+      "kind": "example",
+      "pdf": [
+        33,
+        33
+      ],
+      "about": "The trivial group.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-trivial-group",
+        "grp.foundations.order-of-group"
+      ]
+    },
+    {
+      "id": "RG.e2.2",
+      "kind": "example",
+      "pdf": [
+        33,
+        34
+      ],
+      "about": "A group of order $2$ has only one possible table, because $a^2 = a$ is impossible.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.order-two-forced",
+        "grp.foundations.eg-tables-of-order-at-most-four",
+        "grp.zoo.eg-groups-of-order-two"
+      ]
+    },
+    {
+      "id": "RG.e2.3.additive",
+      "kind": "example",
+      "pdf": [
+        34,
+        34
+      ],
+      "about": "$\\mathbb{Z}$, $\\mathbb{Q}$, $\\mathbb{R}$ and $\\mathbb{C}$ are groups under addition, and none of them is a group under multiplication.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-number-systems"
+      ]
+    },
+    {
+      "id": "RG.e2.3.nonzero",
+      "kind": "example",
+      "pdf": [
+        34,
+        34
+      ],
+      "about": "The non-zero rationals, reals and complex numbers are groups under multiplication. The non-zero integers are not.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-number-systems",
+        "grp.foundations.eg-integers-under-multiplication"
+      ]
+    },
+    {
+      "id": "RG.e2.3.positive",
+      "kind": "example",
+      "pdf": [
+        34,
+        34
+      ],
+      "about": "The positive reals form a group under multiplication. The negative reals do not.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-subgroups-of-numbers-and-matrices"
+      ]
+    },
+    {
+      "id": "RG.e2.4",
+      "kind": "example",
+      "pdf": [
+        34,
+        34
+      ],
+      "about": "The integers $0, \\dots, n - 1$ form a group of order $n$ under addition modulo $n$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.zn-is-a-group",
+        "grp.foundations.eg-residues-under-addition"
+      ],
+      "print": {
+        "fault": "edge-case",
+        "note": "The inverse of $k$ is given as $n - k$. This is right for $1 \\le k \\le n - 1$. The inverse of $0$ is $0$.",
+        "corrected": [
+          "grp.zoo.zn-is-a-group"
+        ]
+      }
+    },
+    {
+      "id": "RG.e2.5.group",
+      "kind": "example",
+      "pdf": [
+        34,
+        34
+      ],
+      "about": "The positive integers below $n$ and coprime to $n$ form an abelian group under multiplication modulo $n$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.group-axioms.12",
+        "grp.foundations.units-mod-n-form-a-group",
+        "grp.zoo.units-mod-n"
+      ],
+      "print": {
+        "fault": "edge-case",
+        "note": "For $n = 1$ the printed set is empty, so the claim needs $n \\ge 2$.",
+        "corrected": [
+          "grp.foundations.false-coprime-residues-below-n-for-every-n"
+        ]
+      }
+    },
+    {
+      "id": "RG.e2.5.totient",
+      "kind": "example",
+      "pdf": [
+        34,
+        34
+      ],
+      "about": "Euler's function $\\varphi(n)$, and the fact that the unit group modulo $n$ has order $\\varphi(n)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.totient",
+        "grp.cosets.euler-phi",
+        "grp.foundations.units-mod-n-form-a-group"
+      ]
+    },
+    {
+      "id": "RG.e2.5.multiplicative",
+      "kind": "example",
+      "pdf": [
+        34,
+        34
+      ],
+      "about": "$\\varphi$ is multiplicative on coprime factors, $\\varphi(p^n) = p^{n-1}(p - 1)$, and these two rules determine $\\varphi$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.totient-multiplicative"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.e2.5.value",
+      "kind": "example",
+      "pdf": [
+        34,
+        34
+      ],
+      "about": "A value of $\\varphi$ worked out from the factorisation of $n$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.totient-multiplicative",
+        "grp.foundations.eg-totient-values",
+        "x.grp.foundations.group-axioms.11"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "The printed factorisation $2 \\cdot 3^2 \\cdot 5^3$ and the value $600$ belong to $2250$. The printed number is $281250 = 2 \\cdot 3^2 \\cdot 5^6$, and $\\varphi(281250) = 75000$.",
+        "corrected": [
+          "grp.foundations.totient-multiplicative"
+        ]
+      }
+    },
+    {
+      "id": "RG.e2.6.rectangular",
+      "kind": "example",
+      "pdf": [
+        34,
+        34
+      ],
+      "about": "Real matrices of a fixed shape form an abelian group under addition.",
+      "status": "exact",
+      "atoms": [
+        "grp.linear.eg-rectangular-matrices-under-addition"
+      ]
+    },
+    {
+      "id": "RG.e2.6.general-linear",
+      "kind": "example",
+      "pdf": [
+        34,
+        34
+      ],
+      "about": "The invertible $n \\times n$ real matrices form a group, which is not abelian for $n > 1$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-invertible-matrices",
+        "grp.linear.general-linear-group",
+        "grp.linear.gl-non-abelian"
+      ]
+    },
+    {
+      "id": "RG.e2.6.special-linear",
+      "kind": "example",
+      "pdf": [
+        35,
+        35
+      ],
+      "about": "The real $n \\times n$ matrices of determinant $1$ form a group.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-subgroups-of-numbers-and-matrices",
+        "grp.linear.special-linear-group",
+        "grp.linear.special-linear-group-subgroup"
+      ]
+    },
+    {
+      "id": "RG.e2.7",
+      "kind": "example",
+      "pdf": [
+        35,
+        35
+      ],
+      "about": "The real polynomials under addition, and the non-zero rational functions under multiplication.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-polynomials-and-rational-functions"
+      ]
+    },
+    {
+      "id": "RG.e2.8",
+      "kind": "example",
+      "pdf": [
+        35,
+        35
+      ],
+      "about": "The functions from a non-empty set to a group form a group under the pointwise product.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.eg-functions-into-a-group"
+      ]
+    },
+    {
+      "id": "RG.e2.9",
+      "kind": "example",
+      "pdf": [
+        35,
+        35
+      ],
+      "about": "The bijections of a set form a group under composition.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-bijections-of-a-set"
+      ]
+    },
+    {
+      "id": "RG.e2.10.group",
+      "kind": "example",
+      "pdf": [
+        35,
+        35
+      ],
+      "about": "Binary words of length $n$ form a group under letterwise addition modulo $2$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.binary-words-hamming-weight"
+      ]
+    },
+    {
+      "id": "RG.e2.10.errors",
+      "kind": "example",
+      "pdf": [
+        35,
+        35
+      ],
+      "about": "For a sent word $u$ and a received word $v$, the sum $u \\oplus v$ marks the places of the errors, and its weight counts them.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.eg-binary-words-errors",
+        "grp.zoo.binary-words-hamming-weight"
+      ]
+    },
+    {
+      "id": "RG.e2.11.euclidean-group",
+      "kind": "example",
+      "pdf": [
+        35,
+        35
+      ],
+      "about": "The distance-preserving maps of the plane form a group under composition.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.eg-isometries-of-the-plane",
+        "grp.zoo.euclidean-plane",
+        "grp.linear.plane-isometry"
+      ]
+    },
+    {
+      "id": "RG.e2.11.square",
+      "kind": "example",
+      "pdf": [
+        35,
+        36
+      ],
+      "about": "The symmetries of a square form a group of order $8$. Its elements are the products of powers of a quarter turn and a reflection, and three relations fix all products.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.d4",
+        "grp.zoo.dn-normal-form",
+        "x.grp.zoo.dihedral-group-of-order-8.01"
+      ],
+      "note": "The book writes $D_8$ for our $D_4$."
+    },
+    {
+      "id": "RG.e2.12",
+      "kind": "example",
+      "pdf": [
+        36,
+        36
+      ],
+      "about": "The quaternion group $Q_8$ as eight complex $2 \\times 2$ matrices.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.q8",
+        "grp.zoo.q8-multiplication"
+      ]
+    },
+    {
+      "id": "RG.e2.13",
+      "kind": "example",
+      "pdf": [
+        36,
+        37
+      ],
+      "about": "A group structure on the points of a circle: the product of $A$ and $B$ is the second point of the circle on the line through a fixed point $O$ parallel to $AB$. Pascal's theorem gives associativity.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.chord-product",
+        "grp.zoo.circle-chord-group",
+        "grp.zoo.conic-chord-group",
+        "grp.zoo.chord-product-and-pascal",
+        "grp.zoo.eg-chord-product-3-4-5",
+        "grp.zoo.circle"
+      ],
+      "print": {
+        "where": "proof",
+        "fault": "incomplete",
+        "note": "The proof that Pascal's theorem gives associativity is left to an exercise, but the exercises contain no such item.",
+        "corrected": [
+          "grp.zoo.circle-chord-group.proof",
+          "grp.zoo.chord-product-and-pascal"
+        ]
+      },
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "grp.zoo.circle-chord-group.proof",
+          "grp.zoo.conic-chord-group.proof"
+        ],
+        "note": "The book points to Pascal's theorem for associativity and leaves the argument to an exercise that is not there. We prove the group law by coordinates, for coinciding points too. The explanation gives the hexagon for six different points and quotes Pascal's theorem."
+      },
+      "note": "For the hyperbola both branches belong to the group."
+    },
+    {
+      "id": "RG.e2.14.product",
+      "kind": "example",
+      "pdf": [
+        37,
+        37
+      ],
+      "about": "The direct product $G \\times H$ of two groups.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.direct-product"
+      ],
+      "note": "The book calls it the external direct product and writes $G \\boxtimes H$."
+    },
+    {
+      "id": "RG.e2.14.klein",
+      "kind": "example",
+      "pdf": [
+        37,
+        38
+      ],
+      "about": "The Klein four-group $V_4 = C_2 \\times C_2$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.v4",
+        "grp.zoo.v4-realisations"
+      ]
+    },
+    {
+      "id": "RG.n2.abstract-group",
+      "kind": "definition",
+      "pdf": [
+        38,
+        38
+      ],
+      "about": "Abstract groups: a statement proved from the axioms alone holds in every concrete group.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-abstract-and-concrete"
+      ]
+    },
+    {
+      "id": "RG.n2.cyclic-group",
+      "kind": "definition",
+      "pdf": [
+        38,
+        38
+      ],
+      "about": "Cyclic groups and their generators.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.cyclic-group"
+      ]
+    },
+    {
+      "id": "RG.n2.cyclic-is-abelian",
+      "kind": "argument",
+      "pdf": [
+        38,
+        38
+      ],
+      "about": "Every cyclic group is abelian.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.cyclic-is-abelian"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.cyclic-is-abelian.proof-exponents-add"
+        ]
+      }
+    },
+    {
+      "id": "RG.n2.powers-form-a-cyclic-group",
+      "kind": "argument",
+      "pdf": [
+        38,
+        39
+      ],
+      "about": "The powers of an element $a$ of any group form a cyclic group $\\langle a \\rangle$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.powers-form-a-subgroup"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.powers-form-a-subgroup.proof-exponent-laws"
+        ]
+      }
+    },
+    {
+      "id": "RG.e2.15",
+      "kind": "example",
+      "pdf": [
+        39,
+        39
+      ],
+      "about": "In $GL_2(\\mathbb{R})$ a quarter turn generates a cyclic group of order $4$, and a shear generates an infinite cyclic group.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-quarter-turn-and-shear"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.eg-quarter-turn-and-shear"
+        ]
+      }
+    },
+    {
+      "id": "RG.e2.16",
+      "kind": "example",
+      "pdf": [
+        39,
+        39
+      ],
+      "about": "$\\mathbb{Z}$ and $\\mathbb{Z}/n$ are cyclic under addition.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-standard-cyclic-groups",
+        "grp.zoo.zn-is-a-group"
+      ]
+    },
+    {
+      "id": "RG.e2.17",
+      "kind": "example",
+      "pdf": [
+        39,
+        40
+      ],
+      "about": "An infinite cyclic group built from formal symbols $a^i$ with $i \\in \\mathbb{Z}$. The symbol $a^k$ turns out to be the $k$-th power of $a$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.cyclic-group-on-symbols"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.cyclic-group-on-symbols.proof-check-each-axiom"
+        ]
+      }
+    },
+    {
+      "id": "RG.e2.19.group",
+      "kind": "example",
+      "pdf": [
+        40,
+        40
+      ],
+      "about": "A cyclic group of order $n$ built from formal symbols $a^0, \\dots, a^{n-1}$, with exponents added modulo $n$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.cyclic-group-on-symbols"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.e2.19.exponents",
+      "kind": "example",
+      "pdf": [
+        40,
+        41
+      ],
+      "about": "In $C_n$ one may compute with all integral exponents and reduce modulo $n$ at the end. Worked in $C_6$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-exponent-arithmetic-in-c6",
+        "grp.foundations.cyclic-group-on-symbols"
+      ]
+    },
+    {
+      "id": "RG.n2.generators-of-infinite-cyclic",
+      "kind": "argument",
+      "pdf": [
+        41,
+        41
+      ],
+      "about": "The inverse of a generator is a generator, and an infinite cyclic group $\\langle a \\rangle$ has only the generators $a$ and $a^{-1}$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.generators-of-cyclic",
+        "x.grp.foundations.cyclic-groups.04"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.generators-of-cyclic.proof-bezout-recovers-g"
+        ]
+      }
+    },
+    {
+      "id": "RG.n2.generators-of-c5-and-c4",
+      "kind": "example",
+      "pdf": [
+        41,
+        41
+      ],
+      "about": "Every element of $C_5$ except the identity generates it. In $C_4 = \\langle a \\rangle$ the generators are $a$ and $a^3$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-generators-of-c5-and-c4"
+      ]
+    },
+    {
+      "id": "RG.e2.23",
+      "kind": "example",
+      "pdf": [
+        41,
+        42
+      ],
+      "about": "The units modulo $5$ form a cyclic group. The units modulo $15$ do not.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-cyclic-or-not-units-mod-5-and-15",
+        "grp.foundations.eg-orders-of-units-mod-15"
+      ]
+    },
+    {
+      "id": "RG.n2.order-of-element",
+      "kind": "definition",
+      "pdf": [
+        42,
+        42
+      ],
+      "about": "Exponents of an element $a$, which are the integers $n$ with $a^n = e$, and the order of $a$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.order-of-element"
+      ]
+    },
+    {
+      "id": "RG.n2.periodic",
+      "kind": "definition",
+      "pdf": [
+        42,
+        42
+      ],
+      "about": "Periodic elements, periodic groups and aperiodic groups, with the remark that a group can be neither periodic nor aperiodic.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.torsion",
+        "grp.foundations.mixed-group",
+        "grp.foundations.false-torsion-or-torsion-free"
+      ],
+      "note": "Our main words are torsion and torsion-free. The trivial group is both."
+    },
+    {
+      "id": "RG.n2.order-of-cyclic-subgroup",
+      "kind": "argument",
+      "pdf": [
+        42,
+        42
+      ],
+      "about": "The order of $a$ is the order of the group $\\langle a \\rangle$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.order-of-cyclic-group",
+        "grp.foundations.powers-form-a-subgroup"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.e2.24",
+      "kind": "example",
+      "pdf": [
+        42,
+        42
+      ],
+      "about": "A matrix of order $4$ and a matrix of infinite order in $GL_2(\\mathbb{R})$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-quarter-turn-and-shear"
+      ]
+    },
+    {
+      "id": "RG.n2.finite-group-is-periodic",
+      "kind": "argument",
+      "pdf": [
+        42,
+        43
+      ],
+      "about": "Every element of a finite group has finite order, because two of its powers coincide.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.finite-group-is-torsion"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.finite-group-is-torsion.proof-two-powers-coincide"
+        ]
+      }
+    },
+    {
+      "id": "RG.e2.25",
+      "kind": "example",
+      "pdf": [
+        43,
+        43
+      ],
+      "about": "The sequences of zeros and ones under addition modulo $2$ form an infinite group in which every element other than $0$ has order $2$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-zero-one-sequences",
+        "grp.foundations.false-torsion-group-is-finite"
+      ]
+    },
+    {
+      "id": "RG.t2.26",
+      "kind": "result",
+      "pdf": [
+        43,
+        43
+      ],
+      "about": "If $a$ has finite order, then $a^k = e$ exactly when the order of $a$ divides $k$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.exponent-divisibility-criterion",
+        "grp.foundations.order-of-element"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.order-of-element.proof-divide-by-the-least-exponent"
+        ]
+      }
+    },
+    {
+      "id": "RG.n2.product-of-finite-orders",
+      "kind": "example",
+      "pdf": [
+        44,
+        44
+      ],
+      "about": "Two matrices of finite order whose product has infinite order.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.false-product-of-finite-orders-finite",
+        "grp.foundations.eg-orders-four-and-three-generate-infinite"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "Our atoms use the same two matrices."
+    },
+    {
+      "id": "RG.t2.27.order-of-power",
+      "kind": "result",
+      "pdf": [
+        44,
+        44
+      ],
+      "about": "$|a^k| = n / \\gcd(n, k)$ when $|a| = n$ is finite.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.order-of-power",
+        "grp.foundations.order-of-power-finite"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.order-of-power.proof-solve-the-divisibility"
+        ]
+      }
+    },
+    {
+      "id": "RG.t2.27.complementary-factor",
+      "kind": "result",
+      "pdf": [
+        44,
+        44
+      ],
+      "about": "If $|a| = rs$, then $|a^r| = s$.",
+      "status": "stronger",
+      "atoms": [
+        "grp.foundations.order-of-power",
+        "x.grp.foundations.order-of-element.08"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.order-of-power.proof-solve-the-divisibility"
+        ]
+      },
+      "note": "The book assumes that $r$ and $s$ are coprime. This is not needed, and the problem atom asks whether it is used."
+    },
+    {
+      "id": "RG.t2.27.given-order",
+      "kind": "result",
+      "pdf": [
+        44,
+        45
+      ],
+      "about": "For a divisor $d$ of $n = |a|$, the powers of $a$ of order $d$ are the $a^k$ with $k = r(n/d)$ and $\\gcd(r, d) = 1$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.order-of-power.09",
+        "grp.foundations.elements-of-order-d-in-cyclic"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.elements-of-order-d-in-cyclic.proof-solve-for-the-exponent"
+        ]
+      },
+      "note": "The problem atom sets this for all integers $k$. The printed proof spells out one direction."
+    },
+    {
+      "id": "RG.t2.27.generators",
+      "kind": "result",
+      "pdf": [
+        44,
+        44
+      ],
+      "about": "If $|a| = n$ is finite, then $a^k$ generates $\\langle a \\rangle$ exactly when $\\gcd(n, k) = 1$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.generators-of-cyclic",
+        "grp.foundations.order-of-power"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t2.28.lcm",
+      "kind": "result",
+      "pdf": [
+        45,
+        45
+      ],
+      "about": "The order of a product of finitely many commuting elements divides the least common multiple of their orders.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.order-of-several-commuting-product",
+        "grp.foundations.order-of-commuting-product"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.order-of-several-commuting-product.proof-raise-to-the-common-multiple"
+        ]
+      },
+      "note": "The orders must be finite, which the book does not say."
+    },
+    {
+      "id": "RG.t2.28.coprime-orders",
+      "kind": "result",
+      "pdf": [
+        45,
+        46
+      ],
+      "about": "The order of a product of commuting elements is the product of their orders when these are pairwise coprime.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.pairwise-coprime-orders-product",
+        "grp.foundations.commuting-coprime-orders"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "grp.foundations.pairwise-coprime-orders-product.proof-induct-on-the-number-of-factors"
+        ],
+        "note": "The book shows, for each prime $p$ dividing the product $\\pi$ of the orders, that $\\pi / p$ is not an exponent. We induct on the number of factors."
+      }
+    },
+    {
+      "id": "RG.t2.28.converse",
+      "kind": "result",
+      "pdf": [
+        45,
+        45
+      ],
+      "about": "If the order of a product of commuting elements is the product of their orders, then these are pairwise coprime.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.product-order-forces-pairwise-coprime",
+        "x.grp.foundations.coprime-orders.03"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.product-order-forces-pairwise-coprime.proof-a-smaller-common-multiple"
+        ],
+        "note": "Both compare the product of the orders with their least common multiple. The book leaves the last step unproved, that equality makes the orders coprime in pairs. We prove it by dividing the product by a common factor of two orders."
+      },
+      "note": "The orders must be finite, which the book does not say."
+    },
+    {
+      "id": "RG.n2.involution",
+      "kind": "definition",
+      "pdf": [
+        46,
+        46
+      ],
+      "about": "Involutions, the elements of order $2$. They are the elements $a \\ne e$ with $a = a^{-1}$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.involution"
+      ]
+    },
+    {
+      "id": "RG.t2.30",
+      "kind": "result",
+      "pdf": [
+        46,
+        46
+      ],
+      "about": "A group in which every element other than the identity is an involution is abelian.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.exponent-two-abelian",
+        "x.tech.do-linear-algebra-over-fp.02"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n2.exponent-of-group",
+      "kind": "definition",
+      "pdf": [
+        46,
+        46
+      ],
+      "about": "Exponents of a group, groups of finite exponent, and the smallest positive exponent.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.exponent-of-group",
+        "grp.abelian.exponent-of-a-group"
+      ],
+      "note": "We call only the smallest positive one the exponent, $\\exp(G)$. The book writes $\\operatorname{minexp}(G)$. Every group has the exponent $0$ in the book."
+    },
+    {
+      "id": "RG.t2.31.bounded",
+      "kind": "result",
+      "pdf": [
+        46,
+        46
+      ],
+      "about": "A group has finite exponent exactly when its element orders are bounded, and then $\\exp(G)$ is the least common multiple of these orders.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.maximal-order-and-exponent",
+        "grp.foundations.exponent-and-element-orders"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.abelian.maximal-order-and-exponent.proof-orders-divide"
+        ]
+      }
+    },
+    {
+      "id": "RG.t2.31.multiples",
+      "kind": "result",
+      "pdf": [
+        46,
+        46
+      ],
+      "about": "The integers $n$ with $x^n = e$ for all $x \\in G$ are the multiples of $\\exp(G)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.exponent-and-element-orders",
+        "grp.abelian.maximal-order-and-exponent"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.exponent-and-element-orders.proof-divide-by-the-exponent"
+        ]
+      }
+    },
+    {
+      "id": "RG.n2.degrees-of-finiteness",
+      "kind": "argument",
+      "pdf": [
+        47,
+        47
+      ],
+      "about": "A finite group has finite exponent, and a group of finite exponent is periodic. Neither implication can be reversed.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.exponent-and-element-orders",
+        "grp.foundations.eg-zero-one-sequences",
+        "grp.foundations.false-torsion-group-finite-exponent"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.exponent-and-element-orders.proof-divide-by-the-exponent"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "note": "The infinite group of finite exponent is cited as Example 2.24. It is Example 2.25."
+      }
+    },
+    {
+      "id": "RG.n2.maximum-element-order",
+      "kind": "definition",
+      "pdf": [
+        47,
+        47
+      ],
+      "about": "The largest element order of a group. It exists exactly when $G$ has finite exponent, and it divides $\\exp(G)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.exponent-of-a-group",
+        "grp.abelian.maximal-order-and-exponent"
+      ]
+    },
+    {
+      "id": "RG.n2.maximum-order-not-exponent",
+      "kind": "argument",
+      "pdf": [
+        47,
+        47
+      ],
+      "about": "The largest element order can differ from $\\exp(G)$, already in a group of order $6$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.s3-exponent",
+        "grp.abelian.maximal-order-and-exponent",
+        "grp.foundations.false-element-of-order-exponent",
+        "x.grp.abelian.exponent.05"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t2.33",
+      "kind": "result",
+      "pdf": [
+        47,
+        48
+      ],
+      "about": "In an abelian group of finite exponent every element order divides the largest element order, which is therefore the exponent.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.exponent",
+        "x.grp.foundations.coprime-orders.12",
+        "x.grp.abelian.exponent.08"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.abelian.exponent.proof-larger-element"
+        ]
+      }
+    },
+    {
+      "id": "RG.n2.subgroup",
+      "kind": "definition",
+      "pdf": [
+        48,
+        48
+      ],
+      "about": "Subgroups, proper subgroups, and the set of all subgroups of a group.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.subgroup",
+        "grp.foundations.subgroup-conventions"
+      ]
+    },
+    {
+      "id": "RG.n2.closed-subset-of-group",
+      "kind": "definition",
+      "pdf": [
+        49,
+        49
+      ],
+      "about": "A subset of a group closed under products, under inverses, and containing the identity.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.closed-subset",
+        "grp.foundations.subgroup-conventions"
+      ]
+    },
+    {
+      "id": "RG.t2.34.closure",
+      "kind": "result",
+      "pdf": [
+        49,
+        49
+      ],
+      "about": "A non-empty subset of a group is a subgroup exactly when it is closed under products and inverses.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.subgroup-tests"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.subgroup-tests.proof-tests-are-equivalent"
+        ]
+      }
+    },
+    {
+      "id": "RG.t2.34.finite",
+      "kind": "result",
+      "pdf": [
+        49,
+        49
+      ],
+      "about": "A non-empty finite subset of a group is a subgroup exactly when it is closed under products.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.finite-subgroup-test",
+        "x.grp.foundations.subgroups.09"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.finite-subgroup-test.proof-translation-injective-on-subset"
+        ]
+      }
+    },
+    {
+      "id": "RG.e2.35.extremes",
+      "kind": "example",
+      "pdf": [
+        49,
+        49
+      ],
+      "about": "$G$ and $\\lbrace e \\rbrace$ are subgroups of $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-subgroups-of-numbers-and-matrices",
+        "grp.foundations.subgroup-conventions"
+      ]
+    },
+    {
+      "id": "RG.e2.35.residues",
+      "kind": "example",
+      "pdf": [
+        50,
+        50
+      ],
+      "about": "$\\mathbb{Z} \\le \\mathbb{Q}$. For $n \\ge 2$ the set $\\lbrace 0, \\dots, n - 1 \\rbrace$ under addition modulo $n$ is a group inside $\\mathbb{Z}$ but not a subgroup of $\\mathbb{Z}$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-subgroups-of-numbers-and-matrices",
+        "grp.foundations.false-group-inside-is-subgroup.witness"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.false-group-inside-is-subgroup.witness"
+        ]
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "For $n = 1$ the set is $\\lbrace 0 \\rbrace$, which is a subgroup of $\\mathbb{Z}$.",
+        "corrected": [
+          "grp.foundations.false-group-inside-is-subgroup.witness"
+        ]
+      }
+    },
+    {
+      "id": "RG.e2.35.positive-reals",
+      "kind": "example",
+      "pdf": [
+        50,
+        50
+      ],
+      "about": "Among the non-zero reals under multiplication, the positive reals form a subgroup and the negative reals do not.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-subgroups-of-numbers-and-matrices"
+      ]
+    },
+    {
+      "id": "RG.e2.35.matrices",
+      "kind": "example",
+      "pdf": [
+        50,
+        50
+      ],
+      "about": "$GL_n(\\mathbb{R}) \\le GL_n(\\mathbb{C})$ and $SL_n(\\mathbb{R}) \\le GL_n(\\mathbb{R})$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-subgroups-of-numbers-and-matrices",
+        "grp.linear.special-linear-group-subgroup"
+      ]
+    },
+    {
+      "id": "RG.e2.35.cyclic",
+      "kind": "example",
+      "pdf": [
+        50,
+        50
+      ],
+      "about": "$\\langle a \\rangle$ is a subgroup of $G$ of order $|a|$, and $\\langle a^2 \\rangle \\le \\langle a \\rangle$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.powers-form-a-subgroup"
+      ]
+    },
+    {
+      "id": "RG.e2.35.dihedral",
+      "kind": "example",
+      "pdf": [
+        50,
+        50
+      ],
+      "about": "The dihedral groups are subgroups of the group of isometries of the plane.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dn",
+        "grp.zoo.eg-isometries-of-the-plane"
+      ]
+    },
+    {
+      "id": "RG.e2.35.quaternion",
+      "kind": "example",
+      "pdf": [
+        50,
+        50
+      ],
+      "about": "$Q_8$ is a subgroup of $GL_2(\\mathbb{C})$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.q8-multiplication",
+        "grp.foundations.eg-finite-groups-of-matrices"
+      ]
+    },
+    {
+      "id": "RG.n2.essentially-disjoint",
+      "kind": "definition",
+      "pdf": [
+        50,
+        50
+      ],
+      "about": "Two subgroups with $H \\cap K = \\lbrace e \\rbrace$, and the case $G = HK$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.product-set",
+        "grp.cosets.trivial-intersection-product-size",
+        "grp.products.unique-representation-iff-trivial-intersection"
+      ],
+      "note": "We call $G = HK$ with trivial intersection an exact factorisation. The condition on the intersection alone has no name of its own with us. The book calls such subgroups essentially disjoint."
+    },
+    {
+      "id": "RG.n2.centre",
+      "kind": "definition",
+      "pdf": [
+        50,
+        50
+      ],
+      "about": "The centre $Z(G)$, and groups with trivial centre.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.centre"
+      ]
+    },
+    {
+      "id": "RG.e2.36",
+      "kind": "example",
+      "pdf": [
+        50,
+        51
+      ],
+      "about": "The centre of $Q_8$ is $\\lbrace I, -I \\rbrace$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.eg-q8-centre",
+        "grp.zoo.q8-classes-and-centre"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.eg-q8-centre"
+        ]
+      }
+    },
+    {
+      "id": "RG.n2.homomorphism",
+      "kind": "definition",
+      "pdf": [
+        51,
+        51
+      ],
+      "about": "Homomorphisms of groups, required to preserve products, inverses and the identity.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.homomorphism",
+        "grp.homs.hom-preserves-structure"
+      ],
+      "note": "We ask only that products are preserved. The other two properties are then a theorem, as in Theorem 2.37."
+    },
+    {
+      "id": "RG.t2.37",
+      "kind": "result",
+      "pdf": [
+        51,
+        51
+      ],
+      "about": "A map between groups that preserves products also preserves the identity and inverses, so it is a homomorphism.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.hom-preserves-structure",
+        "grp.homs.homomorphism"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.hom-preserves-structure.proof-cancel-in-the-target"
+        ],
+        "note": "The step for inverses is left to the reader in the book."
+      }
+    },
+    {
+      "id": "RG.n2.monoid-maps",
+      "kind": "argument",
+      "pdf": [
+        51,
+        51
+      ],
+      "about": "A map between monoids that preserves products need not preserve the identity.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.false-monoid-map-preserves-identity",
+        "grp.homs.false-monoid-map-preserves-identity.witness"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.e2.38.cyclic",
+      "kind": "example",
+      "pdf": [
+        52,
+        52
+      ],
+      "about": "An injective homomorphism from $C_4$ to $Q_8$, given by a table.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.eg-c4-into-q8"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "grp.homs.eg-c4-into-q8"
+        ],
+        "note": "We use the rule for homomorphisms out of a cyclic group. The book checks the products of powers."
+      },
+      "print": {
+        "where": "proof",
+        "fault": "incomplete",
+        "note": "The check of $\\sigma(a^{i+j}) = \\sigma(a^i)\\sigma(a^j)$ is reduced to $i < j$, because the images commute. The cases $i = j$ are needed as well.",
+        "corrected": [
+          "grp.homs.eg-c4-into-q8"
+        ]
+      }
+    },
+    {
+      "id": "RG.e2.38.klein",
+      "kind": "example",
+      "pdf": [
+        52,
+        52
+      ],
+      "about": "A homomorphism from $C_2 \\times C_2$ to $Q_8$ that sends both generators to $-I$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.eg-v4-into-q8"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n2.kinds-of-homomorphism",
+      "kind": "definition",
+      "pdf": [
+        52,
+        52
+      ],
+      "about": "Epimorphisms, monomorphisms, isomorphisms, endomorphisms and automorphisms, with the identity map and the trivial homomorphism.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.kinds-of-homomorphism",
+        "grp.homs.automorphism-group"
+      ]
+    },
+    {
+      "id": "RG.n2.kernel",
+      "kind": "definition",
+      "pdf": [
+        52,
+        52
+      ],
+      "about": "The kernel of a homomorphism.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.homomorphism"
+      ]
+    },
+    {
+      "id": "RG.n2.kernel-is-a-subgroup",
+      "kind": "argument",
+      "pdf": [
+        52,
+        52
+      ],
+      "about": "The kernel of a homomorphism is a subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.kernel-image-subgroups"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t2.39",
+      "kind": "result",
+      "pdf": [
+        52,
+        53
+      ],
+      "about": "A homomorphism is injective exactly when its kernel is trivial.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.injective-iff-trivial-kernel",
+        "x.grp.homs.homomorphisms.05"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.injective-iff-trivial-kernel.proof-kernel-test"
+        ]
+      }
+    },
+    {
+      "id": "RG.n2.projections",
+      "kind": "definition",
+      "pdf": [
+        53,
+        53
+      ],
+      "about": "The two projections of $G \\times H$, which are epimorphisms.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.direct-product",
+        "grp.products.maps-into-product",
+        "x.grp.products.direct-product.02"
+      ]
+    },
+    {
+      "id": "RG.t2.42.infinite",
+      "kind": "result",
+      "pdf": [
+        53,
+        54
+      ],
+      "about": "If $a$ has infinite order, then for each $h \\in H$ there is exactly one homomorphism $\\langle a \\rangle \\to H$ with $a \\mapsto h$, namely $a^k \\mapsto h^k$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.homs-from-cyclic",
+        "grp.homs.existence-of-homs-from-cyclic",
+        "grp.homs.evaluate-at-one"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.homs-from-cyclic.proof-exponents-agree"
+        ],
+        "note": "The map is well defined because the exponents of $a$ are exponents of $h$. This is the argument that the book gives before the theorem."
+      }
+    },
+    {
+      "id": "RG.t2.42.finite",
+      "kind": "result",
+      "pdf": [
+        53,
+        54
+      ],
+      "about": "If $a$ has finite order, there is a homomorphism $\\langle a \\rangle \\to H$ with $a \\mapsto h$ exactly when $|h|$ divides $|a|$, and it is unique.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.homs-from-cyclic",
+        "grp.homs.homs-from-finite-cyclic",
+        "grp.homs.false-generator-image-arbitrary"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.homs-from-cyclic.proof-exponents-agree"
+        ],
+        "note": "The map is well defined because the exponents of $a$ are exponents of $h$. This is the argument that the book gives before the theorem."
+      }
+    },
+    {
+      "id": "RG.n2.infinite-cyclic-groups-isomorphic",
+      "kind": "argument",
+      "pdf": [
+        54,
+        54
+      ],
+      "about": "Any two infinite cyclic groups are isomorphic, by $a^k \\mapsto b^k$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.cyclic-classification",
+        "grp.classification.order-complete-on-cyclic"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.classification.order-complete-on-cyclic.proof-map-the-generator"
+        ]
+      }
+    },
+    {
+      "id": "RG.n2.c3-and-c4-not-isomorphic",
+      "kind": "argument",
+      "pdf": [
+        54,
+        54
+      ],
+      "about": "$C_3$ and $C_4$ are not isomorphic, because only the first has an element of order $3$.",
+      "status": "exact",
+      "atoms": [
+        "grp.classification.order-up-to-7",
+        "grp.foundations.cyclic-classification",
+        "grp.foundations.isomorphism-preserves-order"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "grp.classification.order-up-to-7.proof-assemble"
+        ]
+      },
+      "note": "Our proof separates the two groups by their number of elements. The book uses an element of order $3$, an invariant by our third atom."
+    },
+    {
+      "id": "RG.n2.up-to-isomorphism",
+      "kind": "definition",
+      "pdf": [
+        54,
+        54
+      ],
+      "about": "Groups that are the same up to isomorphism, and conditions that determine a group up to isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.isomorphic-groups",
+        "grp.foundations.isomorphic-groups"
+      ]
+    },
+    {
+      "id": "RG.n2.isomorphic-subgroups-not-interchangeable",
+      "kind": "example",
+      "pdf": [
+        54,
+        55
+      ],
+      "about": "In an infinite cyclic group the subgroups $\\langle a^2 \\rangle$ and $\\langle a^3 \\rangle$ are isomorphic, but their quotients have $2$ and $3$ elements.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.false-iso-subgroups-iso-quotients",
+        "grp.zoo.false-isomorphic-subgroups-give-isomorphic-quotients"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.false-iso-subgroups-iso-quotients"
+        ]
+      }
+    },
+    {
+      "id": "RG.n2.isomorphism-classes",
+      "kind": "definition",
+      "pdf": [
+        55,
+        55
+      ],
+      "about": "Being isomorphic is an equivalence relation, and its classes are the isomorphism classes.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.isomorphism-equivalence",
+        "grp.homs.isomorphic-groups",
+        "grp.foundations.isomorphism-is-an-equivalence"
+      ]
+    },
+    {
+      "id": "RG.n2.classification-problem",
+      "kind": "definition",
+      "pdf": [
+        55,
+        55
+      ],
+      "about": "The classification problem: to list the isomorphism classes of groups, and to find the class of a given group.",
+      "status": "exact",
+      "atoms": [
+        "grp.classification.classification-problem"
+      ]
+    },
+    {
+      "id": "RG.n2.isomorphism-invariant",
+      "kind": "definition",
+      "pdf": [
+        55,
+        56
+      ],
+      "about": "Isomorphism invariants and complete invariants on a family of groups.",
+      "status": "exact",
+      "atoms": [
+        "grp.classification.isomorphism-invariant"
+      ]
+    },
+    {
+      "id": "RG.n2.order-complete-on-cyclic",
+      "kind": "argument",
+      "pdf": [
+        55,
+        56
+      ],
+      "about": "The order is an isomorphism invariant. It is complete on the cyclic groups but not on all groups.",
+      "status": "exact",
+      "atoms": [
+        "grp.classification.order-complete-on-cyclic",
+        "grp.foundations.cyclic-classification",
+        "grp.classification.false-same-order-isomorphic"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n2.five-invariants",
+      "kind": "argument",
+      "pdf": [
+        56,
+        56
+      ],
+      "about": "Five invariants: the order, being abelian, the number of elements of each order, the number of subgroups of each order, and the order of the centre.",
+      "status": "exact",
+      "atoms": [
+        "grp.classification.standard-invariants",
+        "grp.homs.isomorphism-invariants"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n2.normal-subgroup",
+      "kind": "definition",
+      "pdf": [
+        57,
+        57
+      ],
+      "about": "Normal subgroups, defined by $aN = Na$ for all $a \\in G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.normal-subgroup",
+        "grp.cosets.normal-subgroup-equivalences"
+      ]
+    },
+    {
+      "id": "RG.n2.simple-group",
+      "kind": "definition",
+      "pdf": [
+        57,
+        57
+      ],
+      "about": "Simple groups.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.simple-group"
+      ],
+      "note": "The printed definition does not exclude the trivial group. Ours does."
+    },
+    {
+      "id": "RG.n2.conjugate",
+      "kind": "definition",
+      "pdf": [
+        58,
+        58
+      ],
+      "about": "The conjugate $xax^{-1}$ of $a$ by $x$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.conjugate"
+      ],
+      "note": "The book writes $a^x$. It also mentions the other convention, $x^{-1}ax$."
+    },
+    {
+      "id": "RG.n2.conjugation-rules",
+      "kind": "argument",
+      "pdf": [
+        58,
+        58
+      ],
+      "about": "Conjugation respects products and inverses, and conjugating by $x$ and then by $y$ is conjugating by $yx$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.conjugation-preserves-structure",
+        "grp.cosets.false-conjugate-twice-by-gh"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n2.similar-matrices",
+      "kind": "example",
+      "pdf": [
+        58,
+        58
+      ],
+      "about": "For invertible matrices, similarity is conjugacy in the general linear group.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.eg-similar-matrices"
+      ],
+      "print": {
+        "fault": "edge-case",
+        "note": "The book does not ask the matrices to be invertible. Similar matrices that are not invertible are not elements of the general linear group.",
+        "corrected": [
+          "grp.cosets.eg-similar-matrices"
+        ]
+      }
+    },
+    {
+      "id": "RG.n2.conjugacy-is-an-equivalence",
+      "kind": "argument",
+      "pdf": [
+        58,
+        59
+      ],
+      "about": "Conjugacy is an equivalence relation, and its classes are the conjugacy classes.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.conjugate",
+        "grp.cosets.conjugacy-equivalence"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.conjugate.proof-three-axioms-from-e-inverse-product"
+        ]
+      }
+    },
+    {
+      "id": "RG.n2.class-of-a-central-element",
+      "kind": "argument",
+      "pdf": [
+        59,
+        59
+      ],
+      "about": "An element is central exactly when its conjugacy class has one element.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.class-of-central-element",
+        "x.grp.actions.class-equation.02"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n2.inner-automorphisms",
+      "kind": "definition",
+      "pdf": [
+        59,
+        59
+      ],
+      "about": "Conjugation by a fixed element is an automorphism. These are the inner automorphisms.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.conjugation-automorphism",
+        "grp.homs.inner-automorphism",
+        "grp.cosets.conjugation-preserves-structure"
+      ]
+    },
+    {
+      "id": "RG.n2.conjugate-of-a-subset",
+      "kind": "definition",
+      "pdf": [
+        59,
+        59
+      ],
+      "about": "The conjugate $aSa^{-1}$ of a subset $S$, the set of all $tst^{-1}$ with $s \\in S$ and $t \\in T$, and the family of all $tSt^{-1}$, which is a different thing.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.conjugate-subset"
+      ]
+    },
+    {
+      "id": "RG.n2.conjugate-subset-rules",
+      "kind": "argument",
+      "pdf": [
+        59,
+        59
+      ],
+      "about": "Conjugating a subset by $a$ and then by $b$ is conjugating it by $ba$, and conjugates of $S$ and $T$ by the same element agree exactly when $S = T$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.conjugation-preserves-structure"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.x2.1",
+      "kind": "exercise",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "Discuss the claim that every non-empty finite set is a group.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.false-a-finite-set-is-a-group",
+        "grp.foundations.false-a-finite-set-is-a-group.witness",
+        "x.grp.foundations.group-axioms.04"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x2.2",
+      "kind": "exercise",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "Is a non-empty set with the constant operation $a * b = 1$ a group?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.group-axioms.03"
+      ],
+      "task": "set",
+      "note": "It is a group only when the set has one element."
+    },
+    {
+      "id": "RG.x2.3",
+      "kind": "exercise",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "Every element of a group has exactly one inverse.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.inverse-in-a-monoid-unique",
+        "grp.foundations.identity-and-inverse-unique-left-inverse",
+        "grp.foundations.identity-and-inverse-unique-right-inverse"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          271,
+          271
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways"
+        ]
+      }
+    },
+    {
+      "id": "RG.x2.4.a",
+      "kind": "exercise",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "Multiplication by a fixed element permutes the elements of a finite group.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.cycles.17",
+        "grp.foundations.cayley-table-latin",
+        "grp.foundations.translations-are-bijections-finite"
+      ],
+      "task": "set",
+      "print": {
+        "fault": "misprint",
+        "note": "The display has $a_1 G$ where $a_i G$ is meant."
+      }
+    },
+    {
+      "id": "RG.x2.4.b",
+      "kind": "exercise",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "A finite set with an associative product, an identity and cancellation is a group.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.finite-cancellative-monoid",
+        "x.grp.foundations.first-consequences.11"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x2.5",
+      "kind": "exercise",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "The integers $n$ with $x^n = e$ for all $x \\in G$ are the multiples of the smallest positive one.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.exponent-and-element-orders",
+        "grp.abelian.maximal-order-and-exponent"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x2.6",
+      "kind": "exercise",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "A group in which every element other than the identity is an involution is abelian.",
+      "status": "exact",
+      "atoms": [
+        "x.tech.do-linear-algebra-over-fp.02",
+        "grp.foundations.exponent-two-abelian"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x2.7",
+      "kind": "exercise",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "$ab$ and $ba$ have the same order.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.order-of-element.05",
+        "grp.foundations.order-of-conjugate"
+      ],
+      "task": "part",
+      "answer": {
+        "pdf": [
+          271,
+          271
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.foundations.order-of-element.05.solution"
+        ]
+      },
+      "task_note": "Only a missing line of a given proof is asked for."
+    },
+    {
+      "id": "RG.x2.8",
+      "kind": "exercise",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "For commuting elements $a$ and $b$, the quotient $\\operatorname{lcm}(|a|, |b|) / \\gcd(|a|, |b|)$ divides $|ab|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.order-of-commuting-product",
+        "grp.foundations.order-of-commuting-product-bounds"
+      ],
+      "task": "none",
+      "note": "Both orders must be finite. The proof of our first atom follows the printed hint."
+    },
+    {
+      "id": "RG.x2.9",
+      "kind": "exercise",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "A group of even order has an involution, shown without Cauchy's theorem.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.even-order-involution",
+        "grp.foundations.even-order-has-involution"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          271,
+          271
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.foundations.even-order-involution.solution"
+        ]
+      },
+      "record": "RG.x2.9"
+    },
+    {
+      "id": "RG.x2.10",
+      "kind": "exercise",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "An element of order $uv$ with $\\gcd(u, v) = 1$ is a product of an element of order $u$ and an element of order $v$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.order-of-power.18",
+        "grp.foundations.coprime-factorisation"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x2.11.associative",
+      "kind": "exercise",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "The product of subsets is associative.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.set-product-laws",
+        "grp.cosets.product-set"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x2.11.unions-and-intersections",
+      "kind": "exercise",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "$S(T \\cup U) = ST \\cup SU$ and $S(T \\cap U) \\subseteq ST \\cap SU$, with the same rules on the other side.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.cosets.13"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x2.11.cancellation",
+      "kind": "exercise",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "$aS = aT$ exactly when $S = T$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.set-product-laws"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x2.11.strict-inclusion",
+      "kind": "exercise",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "The inclusion $S(T \\cap U) \\subseteq ST \\cap SU$ can be strict.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.cosets.14"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x2.12",
+      "kind": "exercise",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "$xHx^{-1} = yHy^{-1}$ exactly when $y^{-1}x$ conjugates $H$ to itself.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.conjugation.04"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x2.13.a",
+      "kind": "exercise",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "$(axa^{-1})^k = ax^ka^{-1}$ for every integer $k$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.first-consequences.05",
+        "grp.foundations.conjugate-power",
+        "x.grp.cosets.conjugation.03",
+        "grp.foundations.order-of-conjugate"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          271,
+          271
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.foundations.first-consequences.05.solution"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "incomplete",
+        "note": "The induction covers positive exponents only, and the last display has a factor misprinted. Negative exponents follow by taking inverses.",
+        "corrected": [
+          "x.grp.foundations.first-consequences.05.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x2.13.b",
+      "kind": "exercise",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "If $axa^{-1} = x^t$, then $a^kxa^{-k} = x^{t^k}$ for $k \\ge 0$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.conjugation.05"
+      ],
+      "task": "part",
+      "answer": {
+        "pdf": [
+          271,
+          271
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.cosets.conjugation.05.solution"
+        ],
+        "note": "The answer is an induction for $k \\ge 0$. It writes powers of $a$ where powers of $x$ are meant."
+      },
+      "print": {
+        "fault": "false",
+        "note": "The exercise allows every integer $k$. For negative $k$ the number $t^k$ is not an integer in general, and the conjugate need not be a power of $x$.",
+        "corrected": [
+          "x.grp.cosets.conjugation.05",
+          "x.grp.cosets.conjugation.05.solution"
+        ]
+      },
+      "task_note": "Asks only whether a^k x a^-k is a power of x, not for the formula with exponent t^k."
+    },
+    {
+      "id": "RG.x2.14",
+      "kind": "exercise",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "If $G$ has exponent $m$ and $\\gcd(n, m) = 1$, then every element of $G$ has exactly one $n$-th root.",
+      "status": "stronger",
+      "atoms": [
+        "tech.bezout-on-exponents",
+        "x.grp.foundations.exponents.13",
+        "x.grp.cosets.lagrange.12"
+      ],
+      "task": "part",
+      "note": "The technique gives the root of one element $g$ inside the elements killed by $m$, here all of $G$. The two problems take $G$ finite, with the order in place of the exponent.",
+      "task_note": "Both problems take G finite with its order in place of the exponent, a narrower case."
+    },
+    {
+      "id": "RG.x2.15",
+      "kind": "exercise",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "Find the involutions of the group of units modulo $2^n$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.cyclic-by-counting.18",
+        "grp.homs.units-mod-power-of-two",
+        "grp.pgroups.units-two-power-involutions"
+      ],
+      "task": "part",
+      "answer": {
+        "pdf": [
+          271,
+          271
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.foundations.cyclic-by-counting.18.solution"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "misprint",
+        "note": "The upper bound for $k + 1$ is printed as $2^{n-1} - 1$ and must be $2^{n-1}$. The printed bound would exclude the involution $-1$.",
+        "corrected": [
+          "x.grp.foundations.cyclic-by-counting.18.solution"
+        ]
+      },
+      "task_note": "Asks for the number of solutions of x^2 = 1 modulo 2^k, and lists them only modulo 8."
+    },
+    {
+      "id": "RG.x2.16",
+      "kind": "exercise",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "If $|a| = p$, $|b| = q$ and $aba^{-1} = b^k$ with $k > 0$, then $k^p \\equiv 1 \\pmod q$.",
+      "status": "stronger",
+      "atoms": [
+        "x.grp.cosets.conjugation.16",
+        "x.grp.products.semidirect-product.19"
+      ],
+      "task": "set",
+      "note": "Our problems allow any integer $k$. The numbers $p$ and $q$ need not be prime."
+    },
+    {
+      "id": "RG.x2.17",
+      "kind": "exercise",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "If $a^2 = e$ and $ab^2a = b^3$, then $b^5 = e$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-relation-forces-a-fifth-power",
+        "x.grp.foundations.first-consequences.12"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          272,
+          272
+        ],
+        "compare": "different",
+        "atoms": [
+          "grp.foundations.eg-relation-forces-a-fifth-power"
+        ],
+        "note": "The answer finds $aba = b^{-1}$ and squares it. We compare a cube and a square of the relation to get $b^9 = b^4$."
+      }
+    },
+    {
+      "id": "RG.x2.18",
+      "kind": "exercise",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "The union of an ascending sequence of groups is a group.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.subgroups.16"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x2.19",
+      "kind": "exercise",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "A non-empty set with an associative product is a group exactly when it has a left identity and left inverses, or the same on the right.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.one-sided-axioms",
+        "x.grp.foundations.first-consequences.08"
+      ],
+      "task": "part",
+      "answer": {
+        "pdf": [
+          272,
+          272
+        ],
+        "compare": "different",
+        "atoms": [
+          "grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse"
+        ],
+        "note": "Both use a left inverse of a left inverse. The answer shows first that the left identity is a right identity. We show first that left inverses are right inverses."
+      },
+      "task_note": "The lines of the right-hand proof are given, to be put in order."
+    },
+    {
+      "id": "RG.x2.20",
+      "kind": "exercise",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "A non-empty set $S$ with an associative product is a group exactly when $aS = S = Sa$ for every $a \\in S$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.division-characterisation",
+        "x.grp.foundations.first-consequences.13"
+      ],
+      "task": "part",
+      "task_note": "Only the direction from aS = S = Sa to a group is asked, not the converse."
+    },
+    {
+      "id": "RG.x2.21.a",
+      "kind": "exercise",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "Find the involutions of the group of units modulo a prime $p$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.order-of-element.15.solution",
+        "grp.foundations.wilson-theorem.proof-pair-residues-with-inverses",
+        "x.grp.homs.aut-of-cyclic.04",
+        "x.grp.foundations.cyclic-by-counting.18"
+      ],
+      "task": "part",
+      "answer": {
+        "pdf": [
+          272,
+          272
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.wilson-theorem.proof-pair-residues-with-inverses"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "edge-case",
+        "note": "For $p = 2$ there is no involution, because $-1 = 1$. The hint is also wrong as printed: a polynomial of degree $d$ over $\\mathbb{Z}/p$ has at most $d$ roots, not always $d$.",
+        "corrected": [
+          "grp.foundations.root-bound-mod-p"
+        ]
+      },
+      "note": "No problem sets exactly this task. The result is stated at the end of our first solution, and it is a step in our first proof of Wilson's theorem.",
+      "task_note": "One problem is a step of a given proof and the other asks only for the number of solutions."
+    },
+    {
+      "id": "RG.x2.21.b",
+      "kind": "exercise",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "In a finite abelian group the product of all elements is the product of the involutions.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.product-of-all-elements",
+        "grp.foundations.product-of-all-elements"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          272,
+          272
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.abelian.product-of-all-elements.proof-pair-with-inverse"
+        ]
+      }
+    },
+    {
+      "id": "RG.x2.21.c",
+      "kind": "exercise",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "Deduce Wilson's theorem, $(p - 1)! \\equiv -1 \\pmod p$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.wilson-theorem",
+        "x.grp.foundations.cyclic-by-counting.10",
+        "x.grp.abelian.exponent.10"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          272,
+          272
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.wilson-theorem.proof-pair-residues-with-inverses"
+        ]
+      }
+    },
+    {
+      "id": "RG.x2.22",
+      "kind": "exercise",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "The centre of a group is a subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.centre",
+        "grp.cosets.centre-subgroup-properties",
+        "x.grp.cosets.centre-and-centralisers.06"
+      ],
+      "task": "part",
+      "task_note": "Only one equation in a given proof of closure under inverses is asked for."
+    },
+    {
+      "id": "RG.x2.23",
+      "kind": "exercise",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "How is the centre related to the conjugacy classes?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.class-equation.02",
+        "grp.cosets.class-of-central-element"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          272,
+          272
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.actions.class-equation.02.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x2.24",
+      "kind": "exercise",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "Find the centre of the group of symmetries of the square.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.dihedral-group-of-order-8.02",
+        "grp.zoo.d4-elements-and-classes",
+        "grp.zoo.dn-centre"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x2.25",
+      "kind": "exercise",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "If $Z(G)$ has half the order of a finite group $G$ and $a \\notin Z(G)$, then $G$ is the disjoint union of $Z(G)$ and $aZ(G)$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.quotient-by-centre.11"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          272,
+          272
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.cosets.quotient-by-centre.11.solution"
+        ]
+      },
+      "print": {
+        "fault": "vacuous",
+        "note": "The centre never has index $2$, or any prime index, so no group satisfies the hypothesis.",
+        "corrected": [
+          "grp.cosets.centre-index-not-prime",
+          "grp.cosets.central-quotient-not-prime"
+        ]
+      }
+    },
+    {
+      "id": "RG.x2.26",
+      "kind": "exercise",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "Being isomorphic is an equivalence relation.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.isomorphism-equivalence",
+        "grp.foundations.isomorphism-is-an-equivalence",
+        "x.grp.homs.isomorphisms.03"
+      ],
+      "task": "part",
+      "task_note": "Only one step of a given proof of symmetry is asked for; reflexivity and transitivity are not."
+    },
+    {
+      "id": "RG.x2.27",
+      "kind": "exercise",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "A homomorphism sends subgroups to subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.kernel-image-subgroups",
+        "x.grp.homs.homomorphisms.03"
+      ],
+      "task": "part",
+      "task_note": "Only an expression and two reasons in a given proof are asked for."
+    },
+    {
+      "id": "RG.x2.28.a",
+      "kind": "exercise",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "The projections of $G \\times H$ are homomorphisms.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.direct-product.02",
+        "grp.products.maps-into-product"
+      ],
+      "task": "part",
+      "task_note": "Only the homomorphism step of a given proof is asked for, and for the first projection only."
+    },
+    {
+      "id": "RG.x2.28.b",
+      "kind": "exercise",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "Is every subgroup of $G \\times H$ the product of its two projections?",
+      "status": "exact",
+      "atoms": [
+        "grp.products.false-subgroups-are-products",
+        "grp.products.false-subgroups-are-products.witness",
+        "x.grp.products.direct-product.09"
+      ],
+      "task": "none",
+      "task_note": "Asks about the diagonal subgroup and its normality, but never whether a subgroup is the product of its projections."
+    },
+    {
+      "id": "RG.x2.29",
+      "kind": "exercise",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "Isomorphisms preserve the orders of elements.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.homs.isomorphisms.02",
+        "x.grp.classification.what-classifying-means.09",
+        "grp.homs.isomorphism-preserves-element-orders",
+        "grp.foundations.isomorphism-preserves-element-orders"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          272,
+          272
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.isomorphism-preserves-order.proof-transport-each-equation"
+        ]
+      }
+    },
+    {
+      "id": "RG.x2.30",
+      "kind": "exercise",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "Does an isomorphism carry the centre onto the centre, and what is true of other homomorphisms?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.homs.isomorphisms.08",
+        "x.grp.classification.what-classifying-means.10"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x2.31",
+      "kind": "exercise",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "$Q_8$ and the symmetry group of the square are not isomorphic, shown with an invariant.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.classification.what-classifying-means.02",
+        "grp.zoo.q8-versus-d4"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          272,
+          272
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.classification.what-classifying-means.02.solution",
+          "grp.zoo.q8-versus-d4.proof-count-involutions"
+        ]
+      }
+    },
+    {
+      "id": "RG.x2.32.a",
+      "kind": "exercise",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "Do the diagonal matrices form a group under addition, or under multiplication? If not, which related set does?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.linear.gl-and-sl.01"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x2.32.b",
+      "kind": "exercise",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "The same questions for the lower triangular matrices.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.linear.gl-and-sl.02"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x2.33",
+      "kind": "exercise",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "The real numbers other than $-1$ form an abelian group under $x * y = x + y + xy$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-circle-operation",
+        "x.grp.foundations.group-axioms.14"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          272,
+          273
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.eg-circle-operation"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "incomplete",
+        "note": "The answer does not check that $x * y$ and the inverse of $x$ differ from $-1$.",
+        "corrected": [
+          "grp.foundations.eg-circle-operation"
+        ]
+      }
+    },
+    {
+      "id": "RG.x2.34",
+      "kind": "exercise",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "Write the full multiplication table of $Q_8$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.quaternion-group.01",
+        "grp.zoo.q8-multiplication"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x2.35",
+      "kind": "exercise",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "The eight products of powers of a quarter turn and a reflection form a group of order $8$. Find the orders of the two, and the relation between them.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.dihedral-group-of-order-8.01"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          273,
+          273
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.grp.zoo.dihedral-group-of-order-8.01.solution"
+        ],
+        "note": "The answer follows the corners of the square. We multiply matrices."
+      },
+      "print": {
+        "where": "answer",
+        "fault": "incomplete",
+        "note": "For $|\\rho| = 4$ the answer notes only that $\\rho^3$ is not the identity. It must also exclude $\\rho^2$. Two ranges of exponents are misprinted.",
+        "corrected": [
+          "x.grp.zoo.dihedral-group-of-order-8.01.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x2.36.group",
+      "kind": "exercise",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "The permutations of $\\lbrace 1, 2, 3 \\rbrace$ form a group $S_3$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.symmetric-group-s3.01"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x2.36.orders",
+      "kind": "exercise",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "Find the orders of the elements of $S_3$, and show that the largest one is not an exponent of the group.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.symmetric-group-s3.02",
+        "grp.zoo.s3-exponent"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x2.37",
+      "kind": "exercise",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "Conjugating the $n$-cycle $(1\\,2\\,\\dots\\,n)$ by $(1\\,2)$ gives $(2\\,1\\,3\\,\\dots\\,n)$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.conjugacy.02",
+        "grp.permutations.conjugation-relabels"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          273,
+          273
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.conjugation-relabels.proof-chase-one-point"
+        ],
+        "note": "Both follow single points through the three maps. Our solution cites the general rule instead."
+      }
+    },
+    {
+      "id": "RG.x2.38",
+      "kind": "exercise",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "The positive integers below $n$ and coprime to $n$ form a group under multiplication modulo $n$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.group-axioms.12",
+        "grp.foundations.units-mod-n-form-a-group"
+      ],
+      "task": "set",
+      "print": {
+        "fault": "edge-case",
+        "note": "For $n = 1$ the printed set is empty, so the claim needs $n \\ge 2$.",
+        "corrected": [
+          "grp.foundations.false-coprime-residues-below-n-for-every-n"
+        ]
+      }
+    },
+    {
+      "id": "RG.x2.39.a",
+      "kind": "exercise",
+      "pdf": [
+        63,
+        63
+      ],
+      "about": "The sequences $(x_1, x_2, \\dots)$ with $x_n \\in G_n$ and finitely many non-zero entries form a group, for additive abelian groups $G_n$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.infinite-products-and-direct-sums.01",
+        "grp.products.direct-sum"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          273,
+          273
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.products.infinite-products-and-direct-sums.01.solution"
+        ],
+        "note": "The printed answer leaves out closure."
+      }
+    },
+    {
+      "id": "RG.x2.39.b",
+      "kind": "exercise",
+      "pdf": [
+        63,
+        63
+      ],
+      "about": "For $G_n = \\mathbb{Z}/2$ this group is infinite and has finite exponent.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.eg-not-finitely-generated",
+        "x.grp.products.infinite-products-and-direct-sums.16.solution",
+        "grp.series.eg-infinite-direct-sum-has-no-remak-decomposition"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          273,
+          273
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.products.infinite-products-and-direct-sums.16.solution"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "incomplete",
+        "note": "The answer does not say why the group is infinite. The sequences with a single non-zero entry are infinitely many.",
+        "corrected": [
+          "x.grp.products.infinite-products-and-direct-sums.16.solution"
+        ]
+      },
+      "note": "The atoms give the two halves of the claim in passing. None sets the task."
+    },
+    {
+      "id": "RG.x2.39.c",
+      "kind": "exercise",
+      "pdf": [
+        63,
+        63
+      ],
+      "about": "For $G_n = \\mathbb{Z}/n$ this group is periodic but does not have finite exponent.",
+      "status": "stronger",
+      "atoms": [
+        "grp.abelian.eg-infinite-sums-of-cyclics",
+        "grp.foundations.false-torsion-group-finite-exponent.witness"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          273,
+          273
+        ],
+        "compare": "not-held",
+        "note": "The answer uses the sequence with $1$ in place $n$ and $0$ elsewhere, which has order $n$."
+      },
+      "note": "The example says that this group is a torsion group with elements of every finite order. So no exponent is finite."
+    },
+    {
+      "id": "RG.x2.40.a",
+      "kind": "exercise",
+      "pdf": [
+        63,
+        63
+      ],
+      "about": "The $p^n$-th roots of unity form a cyclic group of order $p^n$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.roots-of-unity-cyclic"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x2.40.b",
+      "kind": "exercise",
+      "pdf": [
+        63,
+        63
+      ],
+      "about": "The $p^n$-th roots of unity form a subgroup of the $p^m$-th roots of unity when $n \\le m$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.roots-of-unity-cyclic"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x2.40.c",
+      "kind": "exercise",
+      "pdf": [
+        63,
+        63
+      ],
+      "about": "The roots of unity of $p$-power order form an infinite group, the Prüfer group.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.pruefer-group-subgroups",
+        "grp.abelian.prufer-group-models",
+        "grp.foundations.eg-chain-of-roots-of-unity"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x2.40.d",
+      "kind": "exercise",
+      "pdf": [
+        63,
+        63
+      ],
+      "about": "Every element of the Prüfer group has order a power of $p$. Find the elements of order $p^m$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.pruefer-group-subgroups",
+        "x.grp.zoo.rationals-and-pruefer-groups.04"
+      ],
+      "task": "part",
+      "task_note": "Asks how many elements have order p^m (listing only order 9 for p = 3), not for them all nor that every order is a power of p."
+    }
+  ]
+}

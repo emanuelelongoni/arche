@@ -1,0 +1,3059 @@
+{
+  "edition": "RG",
+  "chapter": "8",
+  "expected": {
+    "results": [
+      "8.1",
+      "8.3",
+      "8.5",
+      "8.14",
+      "8.16",
+      "8.17",
+      "8.18",
+      "8.19",
+      "8.20",
+      "8.21",
+      "8.27",
+      "8.28",
+      "8.29",
+      "8.30",
+      "8.32",
+      "8.33",
+      "8.37",
+      "8.40",
+      "8.42",
+      "8.43",
+      "8.44",
+      "8.46"
+    ],
+    "examples": [
+      "8.7",
+      "8.8",
+      "8.9",
+      "8.10",
+      "8.11",
+      "8.12",
+      "8.13",
+      "8.22",
+      "8.23",
+      "8.24",
+      "8.25",
+      "8.26"
+    ],
+    "exercises": {
+      "1": [
+        "a",
+        "b"
+      ],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [
+        "a",
+        "b",
+        "c"
+      ],
+      "6": [],
+      "7": [],
+      "8": [],
+      "9": [],
+      "10": [
+        "a",
+        "b"
+      ],
+      "11": [],
+      "12": [],
+      "13": [],
+      "14": [],
+      "15": [],
+      "16": [],
+      "17": [],
+      "18": [
+        "a",
+        "b",
+        "c"
+      ],
+      "19": [],
+      "20": [],
+      "21": [],
+      "22": [],
+      "23": [],
+      "24": [],
+      "25": [],
+      "26": [],
+      "27": [],
+      "28": [
+        "a",
+        "b"
+      ],
+      "29": [
+        "a",
+        "b"
+      ],
+      "30": [
+        "a",
+        "b"
+      ],
+      "31": [],
+      "32": [],
+      "33": [],
+      "34": [],
+      "35": [
+        "a",
+        "b"
+      ],
+      "36": [],
+      "37": [],
+      "38": [],
+      "39": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    "answers": [
+      "1",
+      "3",
+      "5",
+      "7",
+      "9",
+      "11",
+      "13",
+      "15",
+      "17",
+      "19",
+      "21",
+      "23",
+      "27",
+      "29",
+      "31",
+      "33",
+      "35",
+      "37",
+      "39"
+    ]
+  },
+  "entries": [
+    {
+      "id": "RG.n8.index",
+      "kind": "definition",
+      "pdf": [
+        152,
+        152
+      ],
+      "about": "The index $[G:H]$ is the number of left cosets, which is also the number of right cosets; for finite $G$ it is $|G|/|H|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.index"
+      ]
+    },
+    {
+      "id": "RG.n8.cosets-met-by-a-subset",
+      "kind": "definition",
+      "pdf": [
+        152,
+        152
+      ],
+      "about": "For a subset $X$ of $G$, the set $X/H$ of cosets $xH$ with $x \\in X$ and its number of elements, used for $HK/K$ when $HK$ is not a subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.index-splits-across-a-subgroup",
+        "grp.cosets.product-formula",
+        "x.grp.cosets.cosets.02"
+      ],
+      "note": "Our definition is for subsets that are unions of cosets of the subgroup, which includes $HK/K$."
+    },
+    {
+      "id": "RG.n8.tower",
+      "kind": "definition",
+      "pdf": [
+        152,
+        152
+      ],
+      "about": "A tower $H \\le K \\le G$ of subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.tower"
+      ]
+    },
+    {
+      "id": "RG.t8.1.tower",
+      "kind": "result",
+      "pdf": [
+        153,
+        153
+      ],
+      "about": "For $H \\le K \\le G$ with $G$ finite, $[G:H] = [G:K]\\,[K:H]$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.index-multiplicative-finite-group",
+        "grp.cosets.index-multiplicative"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.index-multiplicative.proof-divide-orders"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "misprint",
+        "note": "A slash for division stands between $|G|/|K|$ and $|K|/|H|$, where the product is meant."
+      }
+    },
+    {
+      "id": "RG.t8.1.diamond",
+      "kind": "result",
+      "pdf": [
+        153,
+        153
+      ],
+      "about": "For $G$ finite, the number of cosets of $K$ that make up $HK$ is $[H : H \\cap K]$.",
+      "status": "stronger",
+      "atoms": [
+        "grp.cosets.product-formula",
+        "x.grp.cosets.product-of-subgroups.09"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "We do not assume that $G$ is finite."
+    },
+    {
+      "id": "RG.t8.1.poincare",
+      "kind": "result",
+      "pdf": [
+        153,
+        153
+      ],
+      "about": "For $G$ finite, $[G : H \\cap K] \\le [G:H]\\,[G:K]$.",
+      "status": "stronger",
+      "atoms": [
+        "grp.cosets.poincare"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.poincare.proof-tower-then-inject"
+        ]
+      },
+      "note": "We assume only that the two indices are finite."
+    },
+    {
+      "id": "RG.t8.1.divides",
+      "kind": "result",
+      "pdf": [
+        153,
+        153
+      ],
+      "about": "For $G$ finite and $HK$ a subgroup, $[G : H \\cap K]$ divides $[G:H]\\,[G:K]$.",
+      "status": "stronger",
+      "atoms": [
+        "grp.cosets.index-of-intersection-divides"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.index-of-intersection-divides.proof-two-towers"
+        ]
+      },
+      "note": "We assume only that the two indices are finite."
+    },
+    {
+      "id": "RG.t8.1.equality",
+      "kind": "result",
+      "pdf": [
+        153,
+        153
+      ],
+      "about": "For $G$ finite, equality holds in Poincaré's inequality exactly when $HK = G$.",
+      "status": "stronger",
+      "atoms": [
+        "grp.cosets.index-of-intersection-equality"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.index-of-intersection-equality.proof-tower"
+        ]
+      },
+      "note": "We assume only that the two indices are finite."
+    },
+    {
+      "id": "RG.n8.inclusion-gives-equality",
+      "kind": "argument",
+      "pdf": [
+        153,
+        153
+      ],
+      "about": "$aHa^{-1} \\subseteq H$ for every $a \\in G$ is equivalent to $aHa^{-1} = H$ for every $a \\in G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.normal-subgroup",
+        "grp.cosets.normal-subgroup-equivalences",
+        "x.grp.cosets.normal-subgroups.04"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.normal-subgroup.proof-cycle-of-implications"
+        ]
+      }
+    },
+    {
+      "id": "RG.n8.normal-subgroup",
+      "kind": "definition",
+      "pdf": [
+        153,
+        154
+      ],
+      "about": "Normal subgroups, by three equivalent conditions: $aHa^{-1} \\subseteq H$, or $aHa^{-1} = H$, or $aH = Ha$, for every $a \\in G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.normal-subgroup",
+        "grp.cosets.normal-subgroup-equivalences"
+      ]
+    },
+    {
+      "id": "RG.n8.move-past",
+      "kind": "argument",
+      "pdf": [
+        154,
+        158
+      ],
+      "about": "If $H$ is normal, then $ah = h'a$ and $ha = ah''$ for some $h', h'' \\in H$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.move-past-normal",
+        "grp.cosets.normal-subgroup"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.move-past-normal.proof-solve-for-the-new-element"
+        ]
+      },
+      "note": "Printed twice in the chapter."
+    },
+    {
+      "id": "RG.n8.gigantic-subgroup",
+      "kind": "definition",
+      "pdf": [
+        154,
+        154
+      ],
+      "about": "A subgroup of index 2 of a finite group, called gigantic in the book.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.index-two-subgroup"
+      ],
+      "note": "We have no special name for it and allow infinite groups."
+    },
+    {
+      "id": "RG.n8.largest-proper-order",
+      "kind": "argument",
+      "pdf": [
+        154,
+        154
+      ],
+      "about": "In a finite group of order $n$ a proper subgroup has at most $n/2$ elements.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.index-two-largest-proper"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.index-two-largest-proper.proof-a-second-coset"
+        ]
+      }
+    },
+    {
+      "id": "RG.t8.3.centre",
+      "kind": "result",
+      "pdf": [
+        154,
+        155
+      ],
+      "about": "The centre of a group is a normal subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.centre-subgroup-properties",
+        "grp.cosets.centre",
+        "grp.cosets.abelian-all-normal"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.centre.proof-subgroup-test-then-conjugate"
+        ]
+      }
+    },
+    {
+      "id": "RG.t8.3.index-two",
+      "kind": "result",
+      "pdf": [
+        154,
+        155
+      ],
+      "about": "A subgroup $H$ of index 2 in a finite group is normal, and $G = H \\sqcup aH$ for every $a \\notin H$.",
+      "status": "stronger",
+      "atoms": [
+        "grp.cosets.index-two-normal",
+        "grp.cosets.normality-at-index-two"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.index-two-normal.proof-complement-is-the-other-coset"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "misprint",
+        "note": "The two sets of cosets are written with $Z$ in place of $H$."
+      },
+      "note": "We do not assume that $G$ is finite."
+    },
+    {
+      "id": "RG.t8.5.well-defined",
+      "kind": "result",
+      "pdf": [
+        155,
+        156
+      ],
+      "about": "The rule $(aH)(bH) = abH$ is well defined, and then makes $G/H$ a group, exactly when $H$ is normal.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.coset-multiplication-well-defined",
+        "grp.cosets.quotient-group"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.coset-multiplication-well-defined.proof-through-compatible-partitions",
+          "grp.cosets.coset-multiplication-well-defined.proof-change-representatives"
+        ],
+        "note": "For a normal subgroup the book moves whole cosets, as at the end of the first proof; the second moves one element at a time."
+      }
+    },
+    {
+      "id": "RG.t8.5.set-product",
+      "kind": "result",
+      "pdf": [
+        155,
+        156
+      ],
+      "about": "For $H$ normal the product of two cosets is their product as sets.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.quotient-group"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.quotient-group.proof-set-product-of-cosets"
+        ]
+      }
+    },
+    {
+      "id": "RG.t8.5.quotient-group",
+      "kind": "result",
+      "pdf": [
+        155,
+        156
+      ],
+      "about": "For $H$ normal the cosets form a group, the quotient group $G/H$, with identity $H$ and $(aH)^{-1} = a^{-1}H$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.quotient-group"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.quotient-group.proof-set-product-of-cosets"
+        ]
+      }
+    },
+    {
+      "id": "RG.n8.test-on-generators",
+      "kind": "argument",
+      "pdf": [
+        156,
+        156
+      ],
+      "about": "Testing normality of $H = \\langle b_1, \\dots, b_m \\rangle$ in $G = \\langle a_1, \\dots, a_n \\rangle$ on the conjugates of the $b_k$ by the generators of $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.normality-on-generators",
+        "grp.cosets.normality-two-sided-generator-test",
+        "x.grp.cosets.normal-subgroups.15"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "false",
+        "note": "Conjugating by the $a_j$ alone is not enough in an infinite group. The test needs their inverses too, or a finiteness hypothesis.",
+        "corrected": [
+          "grp.cosets.false-generator-test-without-inverses",
+          "grp.cosets.normality-on-generators"
+        ]
+      }
+    },
+    {
+      "id": "RG.e8.7",
+      "kind": "example",
+      "pdf": [
+        156,
+        156
+      ],
+      "about": "Every subgroup of an abelian group is normal.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.abelian-all-normal"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.e8.8",
+      "kind": "example",
+      "pdf": [
+        156,
+        156
+      ],
+      "about": "The trivial subgroup and $G$ are normal in $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.abelian-all-normal"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.e8.9",
+      "kind": "example",
+      "pdf": [
+        156,
+        156
+      ],
+      "about": "The centre of $G$ and every subgroup of the centre are normal in $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.centre-subgroup-properties",
+        "grp.cosets.centre",
+        "grp.cosets.abelian-all-normal"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.e8.10.kernel-normal",
+      "kind": "example",
+      "pdf": [
+        156,
+        156
+      ],
+      "about": "The kernel of a homomorphism is a normal subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.kernel-normal",
+        "x.grp.cosets.normal-subgroups.17"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.kernel-normal.proof-conjugate-lands-in-kernel"
+        ]
+      }
+    },
+    {
+      "id": "RG.e8.10.normal-is-kernel",
+      "kind": "example",
+      "pdf": [
+        156,
+        156
+      ],
+      "about": "Every normal subgroup is the kernel of some homomorphism.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.kernel-normal",
+        "grp.homs.canonical-projection",
+        "x.grp.cosets.normal-subgroups.17"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "Announced here; the book proves it later."
+    },
+    {
+      "id": "RG.e8.11",
+      "kind": "example",
+      "pdf": [
+        156,
+        156
+      ],
+      "about": "$A_n$ is normal in $S_n$ and the rotations are normal in $D_n$, because both have index 2.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.eg-standard-index-two",
+        "grp.cosets.eg-normal-subgroups"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.eg-standard-index-two"
+        ]
+      }
+    },
+    {
+      "id": "RG.e8.12.normal",
+      "kind": "example",
+      "pdf": [
+        156,
+        156
+      ],
+      "about": "$\\langle r^2 \\rangle$ is normal in $D_4$, checked on the generators $r$ and $s$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.dihedral-group-of-order-8.05",
+        "grp.cosets.eg-quotients-by-centre-d4-q8"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "x.grp.zoo.dihedral-group-of-order-8.05"
+        ]
+      }
+    },
+    {
+      "id": "RG.e8.12.quotient",
+      "kind": "example",
+      "pdf": [
+        156,
+        157
+      ],
+      "about": "$D_4/\\langle r^2 \\rangle$ has four cosets, every one squares to the identity, and the quotient is $V_4$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.eg-quotients-by-centre-d4-q8",
+        "x.grp.zoo.dihedral-group-of-order-8.06"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.eg-quotients-by-centre-d4-q8"
+        ]
+      }
+    },
+    {
+      "id": "RG.e8.13",
+      "kind": "example",
+      "pdf": [
+        157,
+        157
+      ],
+      "about": "The additive group of integral $2 \\times 2$ matrices modulo the matrices with even entries.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.eg-integer-matrices-mod-even"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "false",
+        "note": "Only four cosets are listed, one for each matrix with a single entry 1. The quotient has 16 elements.",
+        "corrected": [
+          "grp.cosets.eg-integer-matrices-mod-even"
+        ]
+      }
+    },
+    {
+      "id": "RG.t8.14.cosets",
+      "kind": "result",
+      "pdf": [
+        157,
+        157
+      ],
+      "about": "$H$ is normal exactly when every right coset of $H$ is a left coset, and exactly when every left coset is a right coset.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.normal-subgroup",
+        "grp.cosets.normal-subgroup-equivalences",
+        "x.grp.cosets.normal-subgroups.05"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.normal-subgroup.proof-cycle-of-implications"
+        ]
+      }
+    },
+    {
+      "id": "RG.t8.14.products",
+      "kind": "result",
+      "pdf": [
+        157,
+        158
+      ],
+      "about": "$H$ is normal exactly when, for all $a, b \\in G$, $ab \\in H$ is equivalent to $ba \\in H$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.normal-subgroup",
+        "grp.cosets.normal-subgroup-equivalences",
+        "x.grp.cosets.normal-subgroups.21"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.normal-subgroup.proof-cycle-of-implications"
+        ]
+      }
+    },
+    {
+      "id": "RG.n8.equality-of-cosets",
+      "kind": "argument",
+      "pdf": [
+        158,
+        158
+      ],
+      "about": "$aH = bH$ exactly when $b = ah$ for some $h \\in H$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.coset-equality",
+        "grp.cosets.quotient-group"
+      ]
+    },
+    {
+      "id": "RG.n8.order-of-quotient",
+      "kind": "argument",
+      "pdf": [
+        158,
+        158
+      ],
+      "about": "For $G$ finite, $|G/H| = |G|/|H|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.quotient-group"
+      ]
+    },
+    {
+      "id": "RG.n8.functions-on-cosets",
+      "kind": "argument",
+      "pdf": [
+        158,
+        158
+      ],
+      "about": "A rule $aH \\mapsto f(a)$ must be checked to be well defined; $a + 2\\mathbb{Z} \\mapsto a^2$ into $\\mathbb{Z}$ is not.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.eg-squaring-on-residues",
+        "grp.homs.quotient-universal-property",
+        "grp.cosets.false-same-coset-same-square"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.eg-squaring-on-residues"
+        ]
+      }
+    },
+    {
+      "id": "RG.t8.16",
+      "kind": "result",
+      "pdf": [
+        158,
+        159
+      ],
+      "about": "If $K$ is normal in $G = HK$ and $H \\cap K$ is trivial, then $HK/K \\cong H$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.complement-copies-quotient"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "misprint",
+        "note": "The letters $h$ and $k$ are both said to range over $H$. The letter $k$ ranges over $K$."
+      }
+    },
+    {
+      "id": "RG.n8.complement-the-other-way",
+      "kind": "argument",
+      "pdf": [
+        159,
+        159
+      ],
+      "about": "A second proof of $HK/K \\cong H$, by the map $H \\to HK/K$, is suggested.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.complement-copies-quotient"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.complement-copies-quotient.proof-from-the-diamond"
+        ],
+        "note": "The book gives only the map."
+      }
+    },
+    {
+      "id": "RG.n8.normal-tower",
+      "kind": "definition",
+      "pdf": [
+        159,
+        159
+      ],
+      "about": "A tower $H \\le K \\le G$ with both $H$ and $K$ normal in $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.nested-normal-pair"
+      ]
+    },
+    {
+      "id": "RG.t8.17",
+      "kind": "result",
+      "pdf": [
+        159,
+        159
+      ],
+      "about": "The third isomorphism theorem: $K/H$ is normal in $G/H$, and $(G/H)/(K/H) \\cong G/K$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.third-isomorphism"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "The book gives a hint only: the map $aK \\mapsto (aH)(K/H)$, which is the inverse isomorphism in our statement. A remark after the theorem cites 8.15, where 8.16 is meant."
+    },
+    {
+      "id": "RG.t8.18.intersection",
+      "kind": "result",
+      "pdf": [
+        160,
+        160
+      ],
+      "about": "The intersection of any family of normal subgroups is normal.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.normal-intersection-and-product",
+        "grp.cosets.normal-intersections-and-joins",
+        "x.grp.order.subgroup-lattice.08"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.normal-intersection-and-product.proof-conjugate-the-join"
+        ]
+      }
+    },
+    {
+      "id": "RG.t8.18.lattice",
+      "kind": "result",
+      "pdf": [
+        160,
+        160
+      ],
+      "about": "The normal subgroups of $G$ form a complete lattice.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.normal-intersection-and-product",
+        "grp.order.eg-closed-families-in-a-group"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.intersection-structure.proof-infima-are-intersections",
+          "grp.order.eg-closed-families-in-a-group"
+        ],
+        "note": "The proof is for any family closed under intersections; the example applies it to normal subgroups."
+      }
+    },
+    {
+      "id": "RG.n8.normality-not-transitive",
+      "kind": "argument",
+      "pdf": [
+        160,
+        160
+      ],
+      "about": "A normal subgroup of a normal subgroup of $G$ need not be normal in $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.false-normality-transitive"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t8.19.one-normal",
+      "kind": "result",
+      "pdf": [
+        160,
+        160
+      ],
+      "about": "If $H$ or $K$ is normal in $G$, then $HK = KH$ and $HK$ is a subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.subgroup-times-normal",
+        "grp.cosets.permutable-subgroups"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t8.19.both-normal",
+      "kind": "result",
+      "pdf": [
+        160,
+        160
+      ],
+      "about": "If $H$ and $K$ are normal in $G$, then so is $HK$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.normal-intersection-and-product",
+        "grp.cosets.subgroup-times-normal"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.normal-intersection-and-product.proof-conjugate-each-factor"
+        ]
+      }
+    },
+    {
+      "id": "RG.t8.19.converse-fails",
+      "kind": "result",
+      "pdf": [
+        160,
+        160
+      ],
+      "about": "$HK$ can be normal in $G$ although neither $H$ nor $K$ is.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.false-normal-product-has-normal-factor"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n8.join-of-normal-family",
+      "kind": "argument",
+      "pdf": [
+        160,
+        160
+      ],
+      "about": "The join of a family of normal subgroups is the set of products of elements taken from different members of the family.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.normal-intersection-and-product"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.normal-intersection-and-product.proof-conjugate-each-factor"
+        ]
+      }
+    },
+    {
+      "id": "RG.n8.simple-group",
+      "kind": "definition",
+      "pdf": [
+        160,
+        160
+      ],
+      "about": "A simple group: not trivial, with no normal subgroups other than the trivial one and itself.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.simple-group"
+      ]
+    },
+    {
+      "id": "RG.t8.20",
+      "kind": "result",
+      "pdf": [
+        161,
+        161
+      ],
+      "about": "$A_n$ is simple for $n \\ne 4$.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.an-simple",
+        "grp.permutations.a4-not-simple"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "$A_1$ and $A_2$ are trivial, so they are not simple. The claim holds for $n = 3$ and $n \\ge 5$.",
+        "corrected": [
+          "grp.permutations.an-simple",
+          "grp.permutations.false-an-simple-iff-n-at-least-5"
+        ]
+      }
+    },
+    {
+      "id": "RG.n8.hamiltonian-group",
+      "kind": "definition",
+      "pdf": [
+        161,
+        161
+      ],
+      "about": "Dedekind groups, in which every subgroup is normal, and Hamiltonian groups, which are the non-abelian ones.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.dedekind-group"
+      ]
+    },
+    {
+      "id": "RG.t8.21",
+      "kind": "result",
+      "pdf": [
+        161,
+        161
+      ],
+      "about": "A group is Hamiltonian exactly when it is $Q_8 \\times A \\times B$ with $A$ abelian of exponent at most 2 and $B$ abelian with all elements of odd order.",
+      "status": "exact",
+      "atoms": [
+        "grp.nilpotent.dedekind-groups",
+        "grp.cosets.dedekind-group",
+        "x.grp.cosets.normal-calculus.16"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "We also state the classification without proof. The problem atom proves one direction."
+    },
+    {
+      "id": "RG.e8.22.subgroups",
+      "kind": "example",
+      "pdf": [
+        161,
+        161
+      ],
+      "about": "The nontrivial proper subgroups of $Q_8$ are the centre and three cyclic subgroups of order 4.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.q8-subgroup-lattice"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.e8.22.hamiltonian",
+      "kind": "example",
+      "pdf": [
+        161,
+        161
+      ],
+      "about": "$Q_8$ is Hamiltonian.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.q8-hamiltonian",
+        "x.grp.cosets.normal-subgroups.02",
+        "grp.cosets.dedekind-group"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.e8.23",
+      "kind": "example",
+      "pdf": [
+        161,
+        161
+      ],
+      "about": "$SL_n(\\mathbb{R})$ is normal in $GL_n(\\mathbb{R})$, because a conjugate has the same determinant.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.homs.first-isomorphism.01",
+        "grp.cosets.eg-normal-subgroups"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.eg-normal-subgroups"
+        ]
+      }
+    },
+    {
+      "id": "RG.e8.24.representatives",
+      "kind": "example",
+      "pdf": [
+        161,
+        162
+      ],
+      "about": "Every element of $\\mathbb{R}/\\mathbb{Z}$ has exactly one representative in $[0, 1)$, and addition reduces the sum modulo 1.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.eg-residues-and-circle"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.eg-residues-and-circle"
+        ]
+      }
+    },
+    {
+      "id": "RG.e8.24.unit-circle",
+      "kind": "example",
+      "pdf": [
+        162,
+        162
+      ],
+      "about": "$\\mathbb{R}/\\mathbb{Z}$ is isomorphic to the group of complex numbers of modulus 1.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.circle-models",
+        "x.grp.cosets.quotient-group.19"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.circle-models.proof-explicit-maps"
+        ],
+        "note": "The book writes the inverse map."
+      }
+    },
+    {
+      "id": "RG.e8.24.rotations",
+      "kind": "example",
+      "pdf": [
+        162,
+        162
+      ],
+      "about": "$SO_2$, the group of rotations about the origin, is isomorphic to the circle and so to $\\mathbb{R}/\\mathbb{Z}$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.circle-models"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.e8.25",
+      "kind": "example",
+      "pdf": [
+        162,
+        163
+      ],
+      "about": "In the group of invertible real upper triangular $2 \\times 2$ matrices, the matrices with both diagonal entries 1 form a normal subgroup.",
+      "status": "stronger",
+      "atoms": [
+        "grp.linear.unitriangular-normal-in-triangular",
+        "grp.linear.unitriangular-normal-by-conjugation"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.linear.unitriangular-normal-in-triangular.proof-conjugation-formula"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "misprint",
+        "note": "The corner entry of the conjugate is printed as $x/d$. It is $ax/d$.",
+        "corrected": [
+          "grp.linear.unitriangular-normal-in-triangular"
+        ]
+      },
+      "note": "We take any field and any size."
+    },
+    {
+      "id": "RG.e8.26.translations",
+      "kind": "example",
+      "pdf": [
+        163,
+        163
+      ],
+      "about": "The translations form a normal subgroup of $E_2$: conjugating the translation by $a$ with $\\sigma \\in O_2$ gives the translation by $\\sigma(a)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.linear.translations-normal-in-euclidean-group"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.linear.translations-normal-in-euclidean-group.proof-conjugation-formula"
+        ]
+      }
+    },
+    {
+      "id": "RG.e8.26.orthogonal",
+      "kind": "example",
+      "pdf": [
+        163,
+        163
+      ],
+      "about": "$O_2$ is not normal in $E_2$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.linear.plane-isometries.05"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n8.normal-closure",
+      "kind": "definition",
+      "pdf": [
+        163,
+        163
+      ],
+      "about": "The normal closure of a subset: the smallest normal subgroup that contains it, which is the intersection of all of them.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.normal-closure"
+      ]
+    },
+    {
+      "id": "RG.t8.27",
+      "kind": "result",
+      "pdf": [
+        164,
+        164
+      ],
+      "about": "The normal closure of $X$ is generated by all conjugates of elements of $X$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.normal-closure"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.normal-closure.proof-conjugate-family"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "incomplete",
+        "note": "A typical element is written as a product of conjugates only. In an infinite group inverses of conjugates can be needed too."
+      }
+    },
+    {
+      "id": "RG.n8.core",
+      "kind": "definition",
+      "pdf": [
+        164,
+        164
+      ],
+      "about": "The core, or normal interior, of $H$: the largest normal subgroup of $G$ inside $H$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.core"
+      ]
+    },
+    {
+      "id": "RG.t8.28",
+      "kind": "result",
+      "pdf": [
+        164,
+        164
+      ],
+      "about": "The core of $H$ is the intersection of all conjugates of $H$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.core"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.core.proof-conjugate-family"
+        ]
+      }
+    },
+    {
+      "id": "RG.t8.29",
+      "kind": "result",
+      "pdf": [
+        165,
+        165
+      ],
+      "about": "The normaliser $\\{a \\in G : aHa^{-1} = H\\}$ is the largest subgroup of $G$ in which $H$ is normal.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.normaliser-universal-property",
+        "grp.cosets.normaliser",
+        "x.grp.cosets.cosets.18"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.normaliser-universal-property.proof-conjugators"
+        ],
+        "note": "The book leaves the check that the set is a subgroup as an exercise."
+      }
+    },
+    {
+      "id": "RG.t8.30.normal",
+      "kind": "result",
+      "pdf": [
+        165,
+        165
+      ],
+      "about": "A subgroup $M$ of index 2 in a finite group is normal.",
+      "status": "stronger",
+      "atoms": [
+        "grp.cosets.index-two-normal",
+        "grp.cosets.normality-at-index-two"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "We do not assume that $G$ is finite. The book refers back to 8.3."
+    },
+    {
+      "id": "RG.t8.30.two-cosets",
+      "kind": "result",
+      "pdf": [
+        166,
+        166
+      ],
+      "about": "If $M$ has index 2 in a finite group $G$ and $a \\notin M$, then $G/M = \\{M, aM\\}$ and $G = M \\sqcup aM$.",
+      "status": "stronger",
+      "atoms": [
+        "grp.cosets.index-two-normal"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "We do not assume that $G$ is finite. The book refers back to 8.3."
+    },
+    {
+      "id": "RG.t8.30.squares",
+      "kind": "result",
+      "pdf": [
+        166,
+        166
+      ],
+      "about": "A subgroup of index 2 in a finite group contains the square of every element.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.index-two.02",
+        "grp.cosets.index-two-contains-squares"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.index-two-contains-squares.proof-quotient-of-order-two"
+        ]
+      }
+    },
+    {
+      "id": "RG.t8.30.half",
+      "kind": "result",
+      "pdf": [
+        166,
+        166
+      ],
+      "about": "If $M$ has index 2 in a finite group, every subgroup $S$ lies in $M$ or has exactly half of its elements in $M$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.index-two-meets-finite-subgroup-product",
+        "grp.cosets.index-two-meets-subgroup",
+        "x.grp.cosets.index-two.08"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.index-two-meets-subgroup.proof-product-formula"
+        ]
+      }
+    },
+    {
+      "id": "RG.t8.32",
+      "kind": "result",
+      "pdf": [
+        166,
+        167
+      ],
+      "about": "The subgroups of $D_n$: for each $d \\mid n$ one cyclic group of $d$ rotations, and $n/d$ dihedral groups of order $2d$ generated by that group and a reflection.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dn-subgroups"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.dn-subgroups.proof-intersect-with-the-rotations"
+        ]
+      },
+      "note": "For $d = 1$ and $d = 2$ the second kind has order 2 or is $V_4$. We also call these dihedral."
+    },
+    {
+      "id": "RG.t8.33",
+      "kind": "result",
+      "pdf": [
+        167,
+        168
+      ],
+      "about": "The proper normal subgroups of $D_n$: the groups of rotations and, for $n$ even, $\\langle r^2, s \\rangle$ and $\\langle r^2, sr \\rangle$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dn-normal-subgroups",
+        "x.grp.cosets.normal-subgroups.18"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.dn-normal-subgroups.proof-test-the-list-on-generators"
+        ]
+      }
+    },
+    {
+      "id": "RG.n8.dicyclic-group",
+      "kind": "definition",
+      "pdf": [
+        168,
+        168
+      ],
+      "about": "The dicyclic template: order $4n$, generated by $a$ of order $2n$ and $b$ of order 4 with $bab^{-1} = a^{-1}$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dicn"
+      ]
+    },
+    {
+      "id": "RG.n8.dicyclic-relation",
+      "kind": "argument",
+      "pdf": [
+        168,
+        168
+      ],
+      "about": "In a dicyclic group $\\langle a \\rangle \\cap \\langle b \\rangle$ has order 2, so $b^2 = a^n$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dicn-uniqueness",
+        "x.grp.zoo.dicyclic-groups.06"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.dicn-uniqueness.proof-normal-form-and-forced-products"
+        ]
+      }
+    },
+    {
+      "id": "RG.n8.centre-of-order-8n-group",
+      "kind": "argument",
+      "pdf": [
+        169,
+        170
+      ],
+      "about": "For $n \\ge 2$, the centre of the group of order $8n$ with $|a| = 2n$, $|b| = 4$, $bab^{-1} = a^{-1}$ is $\\{e, a^n, b^2, a^n b^2\\}$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dicn-existence",
+        "x.grp.zoo.dicyclic-groups.05"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.dicn-existence.proof-quotient-of-a-semidirect-product"
+        ]
+      }
+    },
+    {
+      "id": "RG.t8.37.existence",
+      "kind": "result",
+      "pdf": [
+        169,
+        170
+      ],
+      "about": "For $n \\ge 2$ there is a dicyclic group of order $4n$, a quotient of the group of order $8n$ by a central subgroup of order 2.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dicn-existence"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.dicn-existence.proof-quotient-of-a-semidirect-product"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "false",
+        "note": "All three central subgroups of order 2 are said to work with the images of $a$ and $b$. Only $\\{e, a^n b^2\\}$ does: modulo $\\{e, a^n\\}$ the image of $a$ has order $n$, and modulo $\\{e, b^2\\}$ the image of $b$ has order 2. For odd $n$ the quotient by $\\{e, a^n\\}$ is still dicyclic, with other generators; for even $n$ it is not. The printed test of the two orders is too weak.",
+        "corrected": [
+          "grp.zoo.dicn-existence",
+          "x.grp.zoo.dicyclic-groups.15"
+        ]
+      }
+    },
+    {
+      "id": "RG.t8.37.uniqueness",
+      "kind": "result",
+      "pdf": [
+        168,
+        170
+      ],
+      "about": "A dicyclic group of order $4n$ is unique up to isomorphism: its elements are $a^i b^j$ with $0 \\le i < 2n$ and $j \\in \\{0, 1\\}$, and the products are forced.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dicn-uniqueness"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.dicn-uniqueness.proof-normal-form-and-forced-products"
+        ]
+      }
+    },
+    {
+      "id": "RG.t8.37.odd",
+      "kind": "result",
+      "pdf": [
+        170,
+        170
+      ],
+      "about": "For $n$ odd a dicyclic group is the same as a group of order $4n$ generated by $c$ of order $n$ and $b$ of order 4 with $bcb^{-1} = c^{-1}$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dicn-small-and-odd-cases"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.dicn-small-and-odd-cases.proof-split-off-the-odd-part"
+        ]
+      },
+      "note": "The book proves one direction."
+    },
+    {
+      "id": "RG.t8.37.quaternion",
+      "kind": "result",
+      "pdf": [
+        168,
+        170
+      ],
+      "about": "For $n = 2$ the dicyclic group is $Q_8$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dicn-small-and-odd-cases"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "grp.zoo.dicn-small-and-odd-cases.proof-split-off-the-odd-part"
+        ],
+        "note": "The book compares the relations with those of the quaternion group; we use uniqueness."
+      }
+    },
+    {
+      "id": "RG.t8.37.order-12",
+      "kind": "result",
+      "pdf": [
+        170,
+        170
+      ],
+      "about": "For $n = 3$ the dicyclic group is the one group of order 12 generated by $c$ of order 3 and $b$ of order 4 with $bcb^{-1} = c^{-1}$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dic3",
+        "grp.zoo.dic3-data-sheet",
+        "grp.zoo.dicn-small-and-odd-cases"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n8.when-conjugates-agree",
+      "kind": "argument",
+      "pdf": [
+        170,
+        171
+      ],
+      "about": "$xax^{-1} = yay^{-1}$ exactly when $y^{-1}x$ commutes with $a$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.class-size-is-index",
+        "x.grp.cosets.centre-and-centralisers.13"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.class-size-is-index.proof-coset-bijection"
+        ]
+      }
+    },
+    {
+      "id": "RG.n8.centraliser",
+      "kind": "definition",
+      "pdf": [
+        171,
+        171
+      ],
+      "about": "The centraliser of an element and of a subgroup; both are subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.centraliser",
+        "grp.cosets.centraliser-is-subgroup"
+      ]
+    },
+    {
+      "id": "RG.t8.40.index",
+      "kind": "result",
+      "pdf": [
+        171,
+        171
+      ],
+      "about": "The number of conjugates of $a$ is $[G : C_G(a)]$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.class-size-is-index",
+        "grp.actions.class-size-is-centraliser-index",
+        "x.grp.cosets.centre-and-centralisers.13"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.class-size-is-index.proof-coset-bijection"
+        ]
+      }
+    },
+    {
+      "id": "RG.t8.40.divides",
+      "kind": "result",
+      "pdf": [
+        171,
+        171
+      ],
+      "about": "In a finite group the number of conjugates of an element divides $|G|$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.conjugation.15",
+        "grp.cosets.class-size-is-index",
+        "grp.actions.class-size-finite-order"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.class-size-is-index.proof-coset-bijection"
+        ]
+      }
+    },
+    {
+      "id": "RG.t8.42",
+      "kind": "result",
+      "pdf": [
+        171,
+        171
+      ],
+      "about": "The permutations in $S_n$ that commute with an $n$-cycle are its $n$ powers.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.centraliser-of-n-cycle",
+        "x.grp.permutations.conjugacy.11"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.centraliser-of-n-cycle.proof-count-the-n-cycles"
+        ]
+      }
+    },
+    {
+      "id": "RG.n8.centraliser-in-s7",
+      "kind": "argument",
+      "pdf": [
+        171,
+        172
+      ],
+      "about": "The centraliser of $(1\\,2\\,3)(4\\,5\\,6\\,7)$ in $S_7$ consists of the 12 products of powers of the two cycles.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.eg-conjugacy-centraliser-3-4-in-s7"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "grp.permutations.eg-conjugacy-centraliser-3-4-in-s7"
+        ],
+        "note": "The book restricts a commuting permutation to the two supports; we quote the general theorem."
+      }
+    },
+    {
+      "id": "RG.t8.43",
+      "kind": "result",
+      "pdf": [
+        172,
+        172
+      ],
+      "about": "If the cycles of $\\sigma \\in S_n$ have distinct lengths $k_1, \\dots, k_m$, its centraliser consists of the products of their powers, and $\\sigma$ has $n!/(k_1 \\cdots k_m)$ conjugates.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.centraliser-distinct-cycle-lengths"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "The lengths must include the fixed points as cycles of length 1. If two or more points are fixed, as for $(1\\,2)$ in $S_4$, the formula fails.",
+        "corrected": [
+          "grp.permutations.centraliser-distinct-cycle-lengths",
+          "grp.permutations.false-conjugacy-class-size-ignores-repeats"
+        ]
+      }
+    },
+    {
+      "id": "RG.t8.44",
+      "kind": "result",
+      "pdf": [
+        172,
+        172
+      ],
+      "about": "The number of conjugates of a subgroup $H$ is $[G : N_G(H)]$, which divides $|G|$ when $G$ is finite.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.conjugates-of-subgroup-count",
+        "x.grp.cosets.conjugation.04"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.conjugates-of-subgroup-count.proof-coset-bijection"
+        ]
+      }
+    },
+    {
+      "id": "RG.n8.p-group",
+      "kind": "definition",
+      "pdf": [
+        172,
+        172
+      ],
+      "about": "A group of order $p^n$, with $p$ prime, is called a $p$-group.",
+      "status": "exact",
+      "atoms": [
+        "grp.pgroups.p-group"
+      ],
+      "note": "Our definition uses orders of elements and agrees with this one for finite groups."
+    },
+    {
+      "id": "RG.n8.class-equation",
+      "kind": "argument",
+      "pdf": [
+        172,
+        172
+      ],
+      "about": "A finite group is the disjoint union of its centre and its classes with more than one element, so $|G| = |Z(G)| + \\sum |\\mathrm{cl}(a_i)|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.class-equation"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.class-equation.proof-orbit-equation-for-conjugation"
+        ]
+      },
+      "note": "The book writes it for groups of prime power order."
+    },
+    {
+      "id": "RG.t8.46.centre",
+      "kind": "result",
+      "pdf": [
+        172,
+        173
+      ],
+      "about": "If $G$ is a finite $p$-group, then $p$ divides $|Z(G)|$, so the centre is not trivial.",
+      "status": "exact",
+      "atoms": [
+        "grp.pgroups.centre-nontrivial",
+        "x.grp.cosets.centre-and-centralisers.18"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.pgroups.centre-nontrivial.proof-class-equation"
+        ]
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "The trivial group must be excluded.",
+        "corrected": [
+          "grp.pgroups.centre-nontrivial"
+        ]
+      }
+    },
+    {
+      "id": "RG.t8.46.order-p-squared",
+      "kind": "result",
+      "pdf": [
+        173,
+        173
+      ],
+      "about": "A group of order $p^2$ is abelian.",
+      "status": "exact",
+      "atoms": [
+        "grp.pgroups.order-p-squared",
+        "x.grp.cosets.quotient-by-centre.08"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic"
+        ]
+      }
+    },
+    {
+      "id": "RG.x8.1.a",
+      "kind": "exercise",
+      "pdf": [
+        173,
+        173
+      ],
+      "about": "Find the normaliser of $A_3$ in $S_3$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.symmetric-group-s3.11",
+        "grp.zoo.s3-subgroup-lattice"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          281,
+          282
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.zoo.symmetric-group-s3.11.solution"
+        ]
+      },
+      "note": "Our problem asks for the orbits on subgroups; its solution finds every normaliser in $S_3$."
+    },
+    {
+      "id": "RG.x8.1.b",
+      "kind": "exercise",
+      "pdf": [
+        173,
+        173
+      ],
+      "about": "Find the normaliser of $\\{e, (1\\,2)\\}$ in $S_3$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.symmetric-group-s3.11",
+        "grp.nilpotent.pair-d8-and-s3-normalisers"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          281,
+          282
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.grp.zoo.symmetric-group-s3.11.solution"
+        ],
+        "note": "The book argues by order, with a false step."
+      },
+      "print": {
+        "where": "answer",
+        "fault": "false",
+        "note": "It says that the normaliser must contain every permutation with a cycle type found in $H$, and gives 3 as the size of a set of four elements. It never states the answer, which is $H$ itself.",
+        "corrected": [
+          "grp.nilpotent.pair-d8-and-s3-normalisers"
+        ]
+      }
+    },
+    {
+      "id": "RG.x8.2",
+      "kind": "exercise",
+      "pdf": [
+        173,
+        173
+      ],
+      "about": "$\\{a \\in G : aHa^{-1} = H\\}$ is a subgroup of $G$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.conjugation.04",
+        "x.grp.cosets.cosets.18",
+        "grp.cosets.normaliser-universal-property"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x8.3",
+      "kind": "exercise",
+      "pdf": [
+        173,
+        173
+      ],
+      "about": "Find an infinite group with an infinite subgroup of infinite index.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.index.06",
+        "grp.cosets.eg-infinite-index"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          282,
+          282
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.grp.cosets.index.06.solution"
+        ],
+        "note": "The book takes $\\mathbb{Q}$ in $\\mathbb{R}$; we take $\\mathbb{Z} \\times \\{0\\}$ in $\\mathbb{Z} \\times \\mathbb{Z}$."
+      }
+    },
+    {
+      "id": "RG.x8.4",
+      "kind": "exercise",
+      "pdf": [
+        173,
+        173
+      ],
+      "about": "For $G$ finite, $HK$ is made of $[H : H \\cap K]$ cosets of $K$.",
+      "status": "stronger",
+      "atoms": [
+        "x.grp.cosets.product-of-subgroups.09",
+        "grp.cosets.product-formula"
+      ],
+      "task": "part",
+      "note": "We do not assume that $G$ is finite.",
+      "task_note": "The lines of the proof are given, to be put in order."
+    },
+    {
+      "id": "RG.x8.5.a",
+      "kind": "exercise",
+      "pdf": [
+        173,
+        173
+      ],
+      "about": "$[G : A \\cap B \\cap C] \\le [G:A]\\,[G:B]\\,[G:C]$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.poincare.11",
+        "grp.cosets.poincare-several-subgroups"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          282,
+          282
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.cosets.poincare.11.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x8.5.b",
+      "kind": "exercise",
+      "pdf": [
+        173,
+        173
+      ],
+      "about": "The index of $A \\cap B \\cap C$ divides the product of the three indices if $AB$ and $(A \\cap B)C$ are subgroups.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.poincare.12"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          282,
+          282
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.cosets.poincare.12.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x8.5.c",
+      "kind": "exercise",
+      "pdf": [
+        173,
+        173
+      ],
+      "about": "Equality holds in the inequality for three subgroups exactly when $AB = G$ and $(A \\cap B)C = G$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.poincare.11"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          282,
+          282
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.cosets.poincare.11.solution"
+        ]
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "The indices must be finite, which the exercise does not say.",
+        "corrected": [
+          "grp.cosets.false-equality-criterion-infinite-index"
+        ]
+      }
+    },
+    {
+      "id": "RG.x8.6",
+      "kind": "exercise",
+      "pdf": [
+        173,
+        173
+      ],
+      "about": "If $[G:H]$ and $[G:K]$ are coprime, then $G = HK$ and $[G : H \\cap K] = [G:H]\\,[G:K]$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.poincare.06",
+        "grp.cosets.coprime-indices",
+        "x.grp.cosets.product-of-subgroups.17"
+      ],
+      "task": "part",
+      "task_note": "A proof is asked for only when G is finite; for general G the lines are given to be ordered, and only for G = HK."
+    },
+    {
+      "id": "RG.x8.7",
+      "kind": "exercise",
+      "pdf": [
+        173,
+        173
+      ],
+      "about": "If $G$ has a subgroup of finite index whose elements all have finite order, then every element of $G$ has finite order.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.index.07"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          282,
+          282
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.cosets.index.07.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x8.8",
+      "kind": "exercise",
+      "pdf": [
+        173,
+        173
+      ],
+      "about": "$O_2$ is not normal in $E_2$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.linear.plane-isometries.05"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x8.9",
+      "kind": "exercise",
+      "pdf": [
+        173,
+        173
+      ],
+      "about": "The conjugates of one element generate a normal subgroup.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.normal-subgroups.10",
+        "grp.cosets.normal-closure"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          282,
+          282
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.normal-closure.proof-conjugate-family"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "incomplete",
+        "note": "Elements of the subgroup are written as products of conjugates only. If the element has infinite order, inverses of conjugates can be needed too."
+      }
+    },
+    {
+      "id": "RG.x8.10.a",
+      "kind": "exercise",
+      "pdf": [
+        173,
+        173
+      ],
+      "about": "$n\\mathbb{Z}$ is a subgroup of $\\mathbb{Z}$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.subgroups.04"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x8.10.b",
+      "kind": "exercise",
+      "pdf": [
+        173,
+        173
+      ],
+      "about": "$\\mathbb{Z}/n\\mathbb{Z}$ is isomorphic to the group of residues modulo $n$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.quotient-of-cyclic"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x8.11",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "Every subgroup of $G/H$ is $K/H$ for a subgroup $K$ of $G$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.homs.correspondence.06",
+        "x.grp.homs.correspondence.07",
+        "grp.homs.correspondence"
+      ],
+      "task": "part",
+      "answer": {
+        "pdf": [
+          282,
+          282
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.homs.correspondence.proof-union-of-cosets"
+        ]
+      },
+      "task_note": "The problems only order the lines of the proof and fill one step of it."
+    },
+    {
+      "id": "RG.x8.12",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "For normal subgroups that contain $H$, $K < L$ exactly when $K/H < L/H$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.correspondence",
+        "x.grp.homs.correspondence.03"
+      ],
+      "task": "part",
+      "print": {
+        "fault": "incomplete",
+        "note": "It is not said that $K$ and $L$ contain $H$. Without that the equivalence fails: for $K = \\{e\\}$ and $L = H \\ne \\{e\\}$ we have $K < L$, but both give the single coset $H$."
+      },
+      "task_note": "Only the direction from K < L to K/H < L/H is asked, not the converse."
+    },
+    {
+      "id": "RG.x8.13",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "Prove from the definition that $A_n$ is normal in $S_n$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.alternating-group.04",
+        "grp.cosets.eg-normal-subgroups"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          282,
+          282
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.grp.permutations.alternating-group.04.solution"
+        ],
+        "note": "The book uses that conjugate permutations have the same cycle type; we use that the sign is multiplicative."
+      }
+    },
+    {
+      "id": "RG.x8.14",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "A subgroup of $S_n$ that contains an odd permutation has a subgroup of index 2.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.alternating-group.05",
+        "grp.permutations.subgroup-half-even",
+        "x.grp.homs.second-isomorphism.12"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x8.15",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "A simple abelian group is finite of prime order.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.simple-abelian",
+        "x.grp.permutations.a5-simple.08",
+        "x.grp.homs.simple-groups.03"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          282,
+          282
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.homs.simple-abelian.proof-name-a-subgroup"
+        ]
+      }
+    },
+    {
+      "id": "RG.x8.16",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "In $S_4$ take a dihedral subgroup of order 8 and a copy of $S_3$: their product is $S_4$, and neither is normal.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.false-normal-product-has-normal-factor.witness",
+        "grp.cosets.eg-factorisations-of-s4",
+        "grp.cosets.false-factorisation-needs-normal-factor"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x8.17",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "The union of the cosets in a subgroup of $G/N$ is a subgroup of $G$, although a union of cosets is not one in general.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.homs.correspondence.07",
+        "x.grp.homs.kernels-and-projections.13",
+        "grp.homs.false-union-of-cosets-is-subgroup"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          283,
+          283
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.homs.correspondence.07.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x8.18.a",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "$V_4$ is normal in $S_4$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.normal-subgroups.06"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x8.18.b",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "$\\{e, (1\\,2)(3\\,4)\\}$ is normal in $V_4$ and not in $S_4$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.normal-calculus.04"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x8.18.c",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "Explain why normality is not transitive.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.false-normality-transitive",
+        "x.grp.cosets.normal-calculus.05"
+      ],
+      "task": "part",
+      "task_note": "The reader only finds the flaw in an argument that normality is transitive."
+    },
+    {
+      "id": "RG.x8.19",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "For $n \\ne 4$, a nontrivial normal subgroup of $A_n$ contains an element of order at least 3.",
+      "status": "stronger",
+      "atoms": [
+        "grp.permutations.an-simple"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          283,
+          283
+        ],
+        "compare": "different",
+        "atoms": [
+          "grp.permutations.an-simple.proof-cases-on-cycle-type-down-to-a-3-cycle"
+        ],
+        "note": "The book shows that a normal subgroup of involutions would have to be abelian and breaks that by one conjugation."
+      },
+      "print": {
+        "fault": "false",
+        "note": "It fails for $n = 4$: the normal subgroup $V_4$ has no such element. The answer uses a fifth point. Its conjugating product for four or more transpositions is also printed in the wrong order; $(a_1\\,a_3)(a_1\\,a_2)$ gives the printed conjugate.",
+        "corrected": [
+          "grp.permutations.a4-not-simple"
+        ]
+      },
+      "note": "For $n = 3$ and $n \\ge 5$ the group is simple, so the normal subgroup is $A_n$, which contains a 3-cycle."
+    },
+    {
+      "id": "RG.x8.20",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "In a non-abelian group the centre is a proper subgroup of every centraliser $C_G(g)$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.centre-and-centralisers.07",
+        "grp.cosets.centraliser-sandwich"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x8.21",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "In an abelian minimal normal subgroup of a finite group all elements other than $e$ have the same prime order.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.solvable.minimal-normal-and-maximal-subgroups.04",
+        "x.grp.pgroups.elementary-abelian.14",
+        "grp.series.abelian-or-centreless-minimal-normal"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          283,
+          283
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.solvable.minimal-normal-and-maximal-subgroups.04.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x8.22",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "If every element of $H$ and of $G/H$ has finite order, then so has every element of $G$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.homs.simple-groups.07"
+      ],
+      "task": "part",
+      "task_note": "The problem only orders given lines of the proof."
+    },
+    {
+      "id": "RG.x8.23",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "If $H$ is normal in $G$ and both $H$ and $G/H$ have trivial centre, then so has $G$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.quotient-by-centre.17"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          283,
+          283
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.cosets.quotient-by-centre.17.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x8.24",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "$S_3 \\times C_2$ is the product of two subgroups of order 6 with trivial centre, and its centre is not trivial; a direct product of centreless groups is centreless.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.false-centreless-factor-gives-centreless-product",
+        "x.grp.zoo.symmetric-group-s3.07",
+        "x.grp.cosets.centre-and-centralisers.11"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x8.25",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "Verify the centre of the group of order $8n$ used to build the dicyclic group.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.dicyclic-groups.05",
+        "grp.zoo.dicn-existence"
+      ],
+      "task": "part",
+      "note": "The problem atom includes $n = 1$, where the statement fails.",
+      "task_note": "The task is true or false for every n >= 1, so the counterexample n = 1 answers it without verifying the centre for n >= 2."
+    },
+    {
+      "id": "RG.x8.26",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "For normal subgroups of a finite group, $|N_1 \\cdots N_m|$ divides $|N_1| \\cdots |N_m|$.",
+      "status": "stronger",
+      "atoms": [
+        "x.grp.cosets.normal-calculus.06"
+      ],
+      "task": "set",
+      "note": "We ask only that the normal subgroups be finite."
+    },
+    {
+      "id": "RG.n8.permutable-subgroup",
+      "kind": "definition",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "A subgroup is permutable when it permutes with every subgroup of $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.permutable-subgroups"
+      ]
+    },
+    {
+      "id": "RG.x8.27",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "A maximal subgroup that permutes with every subgroup of $G$ is normal.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.maximal-permutable-normal",
+        "grp.cosets.permutable-subgroups",
+        "x.grp.cosets.normal-calculus.15"
+      ],
+      "task": "part",
+      "answer": {
+        "pdf": [
+          283,
+          283
+        ],
+        "compare": "different",
+        "atoms": [
+          "grp.cosets.maximal-permutable-normal.proof-product-with-a-conjugate"
+        ],
+        "note": "Both write an element of $G$ as a product from $M$ and a conjugate of $M$. The book writes $a^{-1}$ so and cancels to get $a \\in M$; we show that the two conjugates are equal."
+      },
+      "task_note": "Only the key lemma (a proper H never has H times a conjugate equal to G) is asked; permutable and maximal subgroups do not appear."
+    },
+    {
+      "id": "RG.x8.28.a",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "The intersection of a family of normal subgroups is normal.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.order.subgroup-lattice.08",
+        "grp.cosets.normal-intersection-and-product",
+        "grp.cosets.normal-intersections-and-joins"
+      ],
+      "task": "part",
+      "task_note": "The problem only orders given lines of the proof."
+    },
+    {
+      "id": "RG.x8.28.b",
+      "kind": "exercise",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "The join of a family of normal subgroups is normal, so the normal subgroups form a complete lattice.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.order.subgroup-lattice.08",
+        "grp.cosets.normal-intersection-and-product",
+        "grp.cosets.normal-intersections-and-joins"
+      ],
+      "task": "part",
+      "task_note": "The problem only orders given lines of the proof."
+    },
+    {
+      "id": "RG.n8.inherited-property",
+      "kind": "definition",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "Properties of groups that are inherited by subgroups, or by quotient groups.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.inherited-property"
+      ]
+    },
+    {
+      "id": "RG.x8.29.a",
+      "kind": "exercise",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "Find a property that passes to subgroups and not to quotients.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.quotient-group.13",
+        "grp.cosets.inherited-property"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          283,
+          283
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.inherited-property",
+          "grp.cosets.eg-residues-and-circle"
+        ]
+      },
+      "note": "The problem atom rules out the book's answer, torsion-free, which the definition already gives."
+    },
+    {
+      "id": "RG.x8.29.b",
+      "kind": "exercise",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "Find a property that passes to quotients and not to subgroups.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.quotient-group.12",
+        "grp.cosets.inherited-property"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          283,
+          283
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.cosets.quotient-group.12.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.n8.commutator",
+      "kind": "definition",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "The commutator $[a, b] = aba^{-1}b^{-1}$.",
+      "status": "exact",
+      "atoms": [
+        "grp.solvable.commutator",
+        "grp.cosets.commutator-powers"
+      ]
+    },
+    {
+      "id": "RG.x8.30.a",
+      "kind": "exercise",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "$a$ and $b$ commute exactly when $[a, b] = e$.",
+      "status": "exact",
+      "atoms": [
+        "grp.solvable.commutator-trivial-iff-commute",
+        "grp.cosets.commutator-powers"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x8.30.b",
+      "kind": "exercise",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "A normal subgroup that contains no commutator other than $e$ lies in the centre.",
+      "status": "exact",
+      "atoms": [
+        "grp.solvable.normal-subgroup-without-commutators-central"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x8.31",
+      "kind": "exercise",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "Let $H$ have prime index in $G$. If some left coset of $H$ other than $H$ is also a right coset, then $H$ is normal.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.prime-index-one-two-sided-coset",
+        "grp.cosets.prime-index-one-two-sided-coset",
+        "grp.cosets.prime-index-maximal",
+        "x.grp.cosets.cosets.18",
+        "x.grp.cosets.conjugation.13"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          283,
+          283
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.prime-index-one-two-sided-coset.proof-enlarge-to-the-normaliser"
+        ],
+        "note": "Both show that the elements $x$ with $xH$ a right coset form a subgroup larger than $H$, so all of $G$ because the index is prime. Ours names that subgroup as the normaliser."
+      },
+      "print": {
+        "where": "answer",
+        "fault": "misprint",
+        "note": "The set of elements $x$ with $xH$ a right coset is taken inside $H$. It must be taken inside $G$."
+      },
+      "note": "The problem has the book's hypotheses, with $G$ finite. The theorem proves it for every group."
+    },
+    {
+      "id": "RG.x8.32",
+      "kind": "exercise",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "$C_G(H)$ is normal in $N_G(H)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.centraliser-normal-in-normaliser"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x8.33",
+      "kind": "exercise",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "$\\mathbb{Q}/\\mathbb{Z}$ is infinite and every element of it has finite order.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.q-mod-z-torsion",
+        "grp.cosets.eg-residues-and-circle",
+        "grp.abelian.false-torsion-abelian-group-finite",
+        "grp.cosets.eg-infinite-index"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          284,
+          284
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.q-mod-z-torsion.proof-clear-the-denominator",
+          "grp.cosets.eg-infinite-index"
+        ]
+      }
+    },
+    {
+      "id": "RG.x8.34",
+      "kind": "exercise",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "A subgroup $N$ of the centre is normal, and if $G/N$ is cyclic then $G$ is abelian.",
+      "status": "exact",
+      "atoms": [
+        "x.tech.lift-from-a-quotient.08",
+        "grp.cosets.cyclic-over-central"
+      ],
+      "task": "part",
+      "task_note": "The problem assumes N normal, so the first claim, that a central subgroup is normal, is not asked."
+    },
+    {
+      "id": "RG.x8.35.a",
+      "kind": "exercise",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "Let $H$ be normal of prime index and $x \\in H$. Say in words what $C_H(x) < C_G(x)$ means.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.class-in-normal-subgroup-of-prime-index"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          284,
+          284
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.actions.class-in-normal-subgroup-of-prime-index"
+        ]
+      }
+    },
+    {
+      "id": "RG.x8.35.b",
+      "kind": "exercise",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "If $H$ is normal of prime index and $C_H(x) < C_G(x)$ for some $x \\in H$, then the elements of $H$ conjugate to $x$ in $G$ are conjugate to $x$ in $H$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.classes-and-subgroups.07",
+        "grp.actions.class-in-normal-subgroup-of-prime-index",
+        "x.grp.cosets.index-two.17"
+      ],
+      "task": "part",
+      "answer": {
+        "pdf": [
+          284,
+          284
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.actions.class-in-normal-subgroup-of-prime-index.proof-compare-the-two-class-sizes"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "incomplete",
+        "note": "It divides and compares orders, so it covers finite groups only. The claim holds for every group.",
+        "corrected": [
+          "grp.actions.class-in-normal-subgroup-of-prime-index.proof-subgroup-times-centraliser-is-everything"
+        ]
+      },
+      "task_note": "One problem only orders given lines, and the other asks only the case of index 2."
+    },
+    {
+      "id": "RG.x8.36",
+      "kind": "exercise",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "Conjugation by $x$ carries the cosets of $H$ to the cosets of $xHx^{-1}$, so the two subgroups have the same index.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.conjugation.11",
+        "grp.cosets.conjugate-of-coset",
+        "grp.cosets.conjugate-subgroup"
+      ],
+      "task": "part",
+      "task_note": "The problem only orders given lines of the proof."
+    },
+    {
+      "id": "RG.x8.37",
+      "kind": "exercise",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "The intersection of all subgroups of finite index in $G$ is normal.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.finite-index-intersection-normal",
+        "x.grp.cosets.finite-index-intersection-normal",
+        "x.grp.homs.characteristic-subgroups.05",
+        "grp.cosets.false-infinite-intersection-finite-index",
+        "x.grp.cosets.poincare.15"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          284,
+          284
+        ],
+        "compare": "different",
+        "atoms": [
+          "grp.cosets.finite-index-intersection-normal.proof-conjugation-permutes-the-family"
+        ],
+        "note": "The printed answer applies finite index to a conjugate of the intersection, which can fail. Ours applies it to each member of the family, and conjugation permutes the members."
+      },
+      "print": {
+        "where": "answer",
+        "fault": "false",
+        "note": "It uses that a conjugate of the intersection has finite index in $G$, which can fail, as in $\\mathbb{Z}$. Conjugation permutes the subgroups of finite index, and that proves the claim.",
+        "corrected": [
+          "grp.cosets.finite-index-intersection-normal",
+          "grp.cosets.false-infinite-intersection-finite-index",
+          "x.grp.homs.characteristic-subgroups.05"
+        ]
+      }
+    },
+    {
+      "id": "RG.x8.38",
+      "kind": "exercise",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "If $NH$ is a subgroup and $|N|$ and $[G:H]$ are finite and coprime, then $N \\le H$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.dedekind-law.10"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x8.39.a",
+      "kind": "exercise",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "If all cyclic subgroups of $G$ are normal, then $[x, y] \\in \\langle x \\rangle \\cap \\langle y \\rangle$, and $[x, y]$ commutes with $x$ and $y$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.quotient-by-centre.20"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          284,
+          284
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.cosets.quotient-by-centre.20.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x8.39.b",
+      "kind": "exercise",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "If $x$ and $y$ commute with $[x, y]$, then $[x, y]^2 = [x, y^2] = [x^2, y]$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.solvable.commutators.02",
+        "grp.cosets.commutator-powers"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          284,
+          284
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.solvable.commutators.02.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x8.39.c",
+      "kind": "exercise",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "If $x$ and $y$ commute with $[x, y]$, then $[x, y]^k = [x, y^k] = [x^k, y]$ for $k \\ge 2$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.solvable.commutators.06",
+        "grp.cosets.commutator-powers"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          284,
+          284
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.solvable.commutators.06.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x8.39.d",
+      "kind": "exercise",
+      "pdf": [
+        175,
+        175
+      ],
+      "about": "If $x$ and $y$ commute with $[x, y]$, then $[x, y]^{mn} = [x^m, y^n]$ for $m, n \\ge 2$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.solvable.commutators.07"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          284,
+          284
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.solvable.commutators.07.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x8.39.e",
+      "kind": "exercise",
+      "pdf": [
+        176,
+        176
+      ],
+      "about": "If all cyclic subgroups of $G$ are normal and $x$ is not central, then $x$ has finite order.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.quotient-by-centre.20"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          284,
+          284
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.cosets.quotient-by-centre.20.solution"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "incomplete",
+        "note": "It applies part (d), which is for exponents at least 2, to exponents that may be any nonzero integers. The formula holds for all integers.",
+        "corrected": [
+          "grp.cosets.commutator-powers"
+        ]
+      }
+    },
+    {
+      "id": "RG.x8.39.f",
+      "kind": "exercise",
+      "pdf": [
+        176,
+        176
+      ],
+      "about": "If all cyclic subgroups of a non-abelian group are normal, then central elements have finite order too, so every element does.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.quotient-by-centre.20",
+        "grp.cosets.periodic-outside-centre"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          285,
+          285
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.periodic-outside-centre.proof-split-through-an-outside-element"
+        ]
+      }
+    }
+  ]
+}

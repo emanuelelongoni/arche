@@ -1,0 +1,1919 @@
+{
+  "edition": "RG",
+  "chapter": "12",
+  "expected": {
+    "results": [
+      "12.1",
+      "12.2",
+      "12.5",
+      "12.6",
+      "12.7",
+      "12.9",
+      "12.13"
+    ],
+    "examples": [
+      "12.10",
+      "12.15"
+    ],
+    "exercises": {
+      "1": [],
+      "2": [],
+      "3": [
+        "a",
+        "b"
+      ],
+      "4": [
+        "a",
+        "b"
+      ],
+      "5": [],
+      "6": [],
+      "7": [
+        "a",
+        "b"
+      ],
+      "8": [],
+      "9": [
+        "a",
+        "b",
+        "c"
+      ],
+      "10": [],
+      "11": [],
+      "12": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "13": [],
+      "14": [],
+      "15": [],
+      "16": [
+        "a",
+        "b"
+      ],
+      "17": [],
+      "18": [],
+      "19": [
+        "a",
+        "b",
+        "c"
+      ],
+      "20": [],
+      "21": [],
+      "22": [
+        "a",
+        "b"
+      ],
+      "23": [
+        "a",
+        "b",
+        "c"
+      ],
+      "24": [
+        "a",
+        "b"
+      ],
+      "25": [
+        "a",
+        "b",
+        "c"
+      ],
+      "26": [
+        "a",
+        "b"
+      ]
+    },
+    "answers": [
+      "1",
+      "5",
+      "7",
+      "9",
+      "11",
+      "13",
+      "15",
+      "17",
+      "19",
+      "21",
+      "23",
+      "25"
+    ]
+  },
+  "entries": [
+    {
+      "id": "RG.n12.regular-representation",
+      "kind": "argument",
+      "pdf": [
+        224,
+        224
+      ],
+      "about": "Left translations represent $G$ faithfully by permutations of $G$ (Cayley).",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.cayley",
+        "grp.permutations.regular-representation"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n12.action",
+      "kind": "definition",
+      "pdf": [
+        225,
+        225
+      ],
+      "about": "An action of $G$ on a nonempty set $X$ as a homomorphism $G \\to \\operatorname{Sym}(X)$, and its representation map.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.action",
+        "grp.actions.permutation-representation"
+      ],
+      "note": "We also allow $X$ to be empty."
+    },
+    {
+      "id": "RG.n12.faithful",
+      "kind": "definition",
+      "pdf": [
+        225,
+        225
+      ],
+      "about": "An action is faithful when its representation map is injective.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.permutation-representation"
+      ]
+    },
+    {
+      "id": "RG.n12.full",
+      "kind": "definition",
+      "pdf": [
+        224,
+        225
+      ],
+      "about": "An action is full when its representation map is surjective, and fully faithful when the map is bijective.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.full-action",
+        "grp.actions.permutation-representation",
+        "grp.zoo.s4-quotient-by-v4",
+        "grp.zoo.gl2-f2-on-three-vectors"
+      ],
+      "note": "The first atom compares the words with the full and fully faithful functors of category theory, which differ. It allows an empty set, and the book does not."
+    },
+    {
+      "id": "RG.n12.fixes-and-stable",
+      "kind": "definition",
+      "pdf": [
+        225,
+        225
+      ],
+      "about": "An element of $G$ fixes or moves a point. A point is stable when every element of $G$ fixes it.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.fixed-points",
+        "grp.actions.stabiliser-fixed-point"
+      ],
+      "note": "We call a stable point a fixed point of the action."
+    },
+    {
+      "id": "RG.n12.dihedral-on-vertices",
+      "kind": "argument",
+      "pdf": [
+        225,
+        225
+      ],
+      "about": "The dihedral group acts on the vertices of a regular polygon.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.eg-dihedral-on-vertices"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n12.matrices-on-vectors",
+      "kind": "argument",
+      "pdf": [
+        225,
+        225
+      ],
+      "about": "$GL_n(\\mathbb{R})$ acts on $\\mathbb{R}^n$ by matrix multiplication.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.eg-general-linear-on-vectors"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n12.two-laws",
+      "kind": "argument",
+      "pdf": [
+        225,
+        225
+      ],
+      "about": "The homomorphism condition written as two laws: $e \\cdot x = x$ and $(gh) \\cdot x = g \\cdot (h \\cdot x)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.two-forms-agree",
+        "grp.actions.action"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n12.orbit",
+      "kind": "definition",
+      "pdf": [
+        225,
+        226
+      ],
+      "about": "The orbit of a point, and points connected by an element of $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.orbit"
+      ]
+    },
+    {
+      "id": "RG.n12.orbits-partition",
+      "kind": "argument",
+      "pdf": [
+        226,
+        226
+      ],
+      "about": "Being connected is an equivalence relation with the orbits as classes, so the orbits partition $X$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.orbits-partition"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.orbits-partition.proof-check-equivalence"
+        ]
+      }
+    },
+    {
+      "id": "RG.n12.trivial-orbit",
+      "kind": "argument",
+      "pdf": [
+        226,
+        226
+      ],
+      "about": "A point is alone in its orbit exactly when it is fixed by $G$, and exactly when its stabiliser is $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.orbit-representatives",
+        "grp.actions.stabiliser-fixed-point"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n12.stabiliser",
+      "kind": "definition",
+      "pdf": [
+        226,
+        226
+      ],
+      "about": "The stabiliser of a point, which is a subgroup of $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.stabiliser",
+        "grp.actions.stabiliser-is-subgroup"
+      ]
+    },
+    {
+      "id": "RG.t12.1",
+      "kind": "result",
+      "pdf": [
+        226,
+        226
+      ],
+      "about": "The kernel of an action is the intersection of the stabilisers of all points.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.kernel-is-intersection-of-stabilisers"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.kernel-is-intersection-of-stabilisers.proof-unwind-the-definitions"
+        ],
+        "note": "The argument is printed before the theorem"
+      }
+    },
+    {
+      "id": "RG.t12.2.1",
+      "kind": "result",
+      "pdf": [
+        226,
+        226
+      ],
+      "about": "The quotient of $G$ by the kernel of an action on $X$ embeds in $\\operatorname{Sym}(X)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.quotient-acts-faithfully"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.quotient-acts-faithfully.proof-first-isomorphism"
+        ],
+        "note": "The argument is printed before the theorem"
+      }
+    },
+    {
+      "id": "RG.t12.2.2",
+      "kind": "result",
+      "pdf": [
+        226,
+        227
+      ],
+      "about": "For finite $X$ the index of the kernel divides $|X|!$, and $|G|$ divides $|X|!$ when the action is faithful.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.quotient-acts-faithfully"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.quotient-acts-faithfully.proof-first-isomorphism"
+        ],
+        "note": "The argument is printed before the theorem"
+      }
+    },
+    {
+      "id": "RG.n12.orbit-representatives",
+      "kind": "definition",
+      "pdf": [
+        227,
+        227
+      ],
+      "about": "A set with one point from each orbit, and a set with one point from each orbit of more than one point.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.orbit-representatives"
+      ]
+    },
+    {
+      "id": "RG.n12.same-effect",
+      "kind": "argument",
+      "pdf": [
+        227,
+        227
+      ],
+      "about": "$a \\cdot x = b \\cdot x$ exactly when $a$ and $b$ lie in the same left coset of the stabiliser of $x$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.transporter-is-coset",
+        "grp.actions.orbit-stabiliser-bijection"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.transporter-is-coset.proof-translate-back",
+          "grp.actions.orbit-stabiliser.proof-coset-bijection"
+        ]
+      }
+    },
+    {
+      "id": "RG.n12.orbit-size",
+      "kind": "argument",
+      "pdf": [
+        227,
+        227
+      ],
+      "about": "$|G \\cdot x| = [G : G_x]$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.orbit-stabiliser-index"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.orbit-stabiliser.proof-coset-bijection-index"
+        ]
+      }
+    },
+    {
+      "id": "RG.n12.orbit-size-quotient",
+      "kind": "argument",
+      "pdf": [
+        227,
+        227
+      ],
+      "about": "For finite $G$, $|G \\cdot x| = |G| / |G_x|$, so the size of an orbit divides $|G|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.orbit-size-divides-group-order",
+        "grp.actions.orbit-stabiliser-finite-count"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.orbit-size-divides-group-order.proof-divide-the-count",
+          "grp.actions.orbit-stabiliser.proof-coset-bijection-count"
+        ]
+      },
+      "record": "RG.p224-236.orbit-stabiliser"
+    },
+    {
+      "id": "RG.n12.orbit-equation",
+      "kind": "argument",
+      "pdf": [
+        228,
+        228
+      ],
+      "about": "A finite set $X$ has as many points as the sum of the indices of stabilisers over orbit representatives, with the fixed points taken out as one term.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.orbit-equation"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.orbit-equation.proof-sum-over-orbits"
+        ]
+      }
+    },
+    {
+      "id": "RG.t12.5",
+      "kind": "result",
+      "pdf": [
+        228,
+        228
+      ],
+      "about": "If a $p$-group acts on a finite set $X$, then $|X| \\equiv |X^G| \\pmod p$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.p-group-fixed-point-congruence",
+        "grp.actions.fixed-point-congruence",
+        "grp.actions.p-group-fixed-point-count-congruence"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p",
+          "grp.actions.p-group-fixed-point-congruence.proof-pass-to-the-quotient-by-the-kernel"
+        ],
+        "note": "For a group of order $p^n$ the first proof follows the book's route through the class equation. The second reduces an infinite $p$-group to that case through the quotient by the kernel, a step that the book does not mention. For an infinite $p$-group the book does not say why an index greater than 1 is divisible by $p$."
+      },
+      "note": "The printed corollary does not repeat that $X$ is finite, which the class equation before it assumes."
+    },
+    {
+      "id": "RG.n12.stabilisers-conjugate",
+      "kind": "argument",
+      "pdf": [
+        228,
+        228
+      ],
+      "about": "$G_{a \\cdot x} = a\\,G_x\\,a^{-1}$, so points of one orbit have stabilisers of the same size.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.stabilisers-conjugate"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.stabilisers-conjugate.proof-move-the-condition"
+        ]
+      }
+    },
+    {
+      "id": "RG.t12.6.1",
+      "kind": "result",
+      "pdf": [
+        228,
+        228
+      ],
+      "about": "Orbit–stabiliser: $|G \\cdot x| = [G : G_x]$, which for finite $G$ is $|G|/|G_x|$ and divides $|G|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.orbit-stabiliser-index",
+        "grp.actions.orbit-size-divides-group-order"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "record": "RG.p224-236.orbit-stabiliser"
+    },
+    {
+      "id": "RG.t12.6.2",
+      "kind": "result",
+      "pdf": [
+        228,
+        229
+      ],
+      "about": "The class equation of an action on a finite set, in both forms.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.orbit-equation"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t12.6.3",
+      "kind": "result",
+      "pdf": [
+        229,
+        229
+      ],
+      "about": "Points of one orbit have conjugate stabilisers, $G_{a \\cdot x} = a\\,G_x\\,a^{-1}$, of the same size.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.stabilisers-conjugate"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n12.coset-action",
+      "kind": "argument",
+      "pdf": [
+        229,
+        230
+      ],
+      "about": "$G$ acts on the left cosets of $H$ by left translation. The stabiliser of $aH$ is $aHa^{-1}$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.coset-action",
+        "grp.actions.left-coset-action-transitive"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.coset-action.proof-well-defined-then-axioms"
+        ],
+        "note": "The print gets the stabiliser of $aH$ from that of $H$ by conjugation. Ours also reads it off directly"
+      }
+    },
+    {
+      "id": "RG.t12.7.kernel",
+      "kind": "result",
+      "pdf": [
+        230,
+        230
+      ],
+      "about": "The kernel of the action on $G/H$ is the core of $H$, so $G/\\operatorname{core}_G(H)$ embeds in $\\operatorname{Sym}(G/H)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.n-factorial",
+        "grp.actions.kernel-of-left-coset-action"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.n-factorial.proof-act-on-cosets"
+        ],
+        "note": "The argument is printed before the theorem"
+      }
+    },
+    {
+      "id": "RG.t12.7.index",
+      "kind": "result",
+      "pdf": [
+        230,
+        230
+      ],
+      "about": "If $[G:H] = n$ is finite, the index of the core of $H$ divides $n!$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.n-factorial"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.n-factorial.proof-act-on-cosets"
+        ]
+      }
+    },
+    {
+      "id": "RG.t12.7.index-in-h",
+      "kind": "result",
+      "pdf": [
+        230,
+        230
+      ],
+      "about": "If $[G:H] = n$ is finite, the index of the core in $H$ divides $(n-1)!$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.coset-stabiliser-core-factorial-index",
+        "grp.actions.n-factorial"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.n-factorial.proof-act-on-cosets"
+        ]
+      }
+    },
+    {
+      "id": "RG.t12.9.1",
+      "kind": "result",
+      "pdf": [
+        230,
+        230
+      ],
+      "about": "If $H < G$ and $|G|$ does not divide $[G:H]!$, the core of $H$ is a nontrivial proper normal subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.core-nontrivial-criterion"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.core-nontrivial-criterion.proof-an-embedding-would-force-divisibility"
+        ]
+      }
+    },
+    {
+      "id": "RG.t12.9.2",
+      "kind": "result",
+      "pdf": [
+        230,
+        230
+      ],
+      "about": "In a finite group a subgroup whose index is the smallest prime dividing $|G|$ is normal.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.smallest-prime-index"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial"
+        ]
+      }
+    },
+    {
+      "id": "RG.e12.10",
+      "kind": "example",
+      "pdf": [
+        231,
+        231
+      ],
+      "about": "In a group of order 75 a subgroup of order 25 has index 3, the smallest prime divisor, so it is normal.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.eg-order-75"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.eg-order-75"
+        ]
+      }
+    },
+    {
+      "id": "RG.n12.conjugation-on-subgroups",
+      "kind": "argument",
+      "pdf": [
+        231,
+        231
+      ],
+      "about": "$G$ acts on its subgroups by conjugation. Orbits are conjugacy classes, stabilisers are normalisers, and the fixed points are the normal subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.conjugation-on-subgroups"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.conjugation-on-subgroups.proof-check-the-action-and-read-off"
+        ]
+      }
+    },
+    {
+      "id": "RG.n12.normaliser-of-conjugate",
+      "kind": "argument",
+      "pdf": [
+        231,
+        231
+      ],
+      "about": "$N_G(aHa^{-1}) = a\\,N_G(H)\\,a^{-1}$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.conjugation-on-subgroups"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.conjugation-on-subgroups.proof-check-the-action-and-read-off"
+        ]
+      }
+    },
+    {
+      "id": "RG.n12.number-of-conjugates",
+      "kind": "argument",
+      "pdf": [
+        231,
+        231
+      ],
+      "about": "A subgroup $H$ has $[G : N_G(H)]$ conjugates.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.number-of-conjugates",
+        "grp.actions.conjugates-count-by-normaliser-index"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.number-of-conjugates.proof-orbit-stabiliser-on-subgroups"
+        ]
+      }
+    },
+    {
+      "id": "RG.n12.conjugation-action",
+      "kind": "argument",
+      "pdf": [
+        231,
+        232
+      ],
+      "about": "$G$ acts on itself by conjugation. Orbits are conjugacy classes, stabilisers are centralisers, and the fixed points form the centre.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.conjugation-action-properties",
+        "grp.actions.conjugation-action"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n12.class-size",
+      "kind": "argument",
+      "pdf": [
+        232,
+        232
+      ],
+      "about": "The conjugacy class of $a$ has $[G : C_G(a)]$ elements.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.class-size-is-centraliser-index",
+        "grp.cosets.class-size-is-index"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.class-size-is-centraliser-index.proof-orbit-stabiliser-for-conjugation"
+        ]
+      }
+    },
+    {
+      "id": "RG.n12.class-equation",
+      "kind": "argument",
+      "pdf": [
+        232,
+        232
+      ],
+      "about": "The class equation of a finite group: $|G|$ is $|Z(G)|$ plus the indices of the centralisers of representatives of the larger classes.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.class-equation"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.class-equation.proof-orbit-equation-for-conjugation"
+        ]
+      }
+    },
+    {
+      "id": "RG.t12.13",
+      "kind": "result",
+      "pdf": [
+        232,
+        232
+      ],
+      "about": "For a finite $p$-group, $p$ divides the order of the centre, so the centre is not trivial.",
+      "status": "exact",
+      "atoms": [
+        "grp.pgroups.centre-nontrivial"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation"
+        ]
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "The trivial group is a $p$-group with trivial centre. It has to be excluded. The theorem also leaves out that the group is finite. An infinite $p$-group can have trivial centre.",
+        "corrected": [
+          "grp.pgroups.centre-nontrivial",
+          "grp.pgroups.false-infinite-p-group-has-centre"
+        ]
+      }
+    },
+    {
+      "id": "RG.n12.transitive",
+      "kind": "definition",
+      "pdf": [
+        232,
+        232
+      ],
+      "about": "An action on a nonempty set is transitive when it has a single orbit.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.transitive-action",
+        "grp.actions.orbit"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "The formal definition speaks of connecting the elements of $G$. It is the elements of $X$ that are connected.",
+        "corrected": [
+          "grp.actions.transitive-action"
+        ]
+      }
+    },
+    {
+      "id": "RG.n12.transitive-on-orbits",
+      "kind": "argument",
+      "pdf": [
+        233,
+        233
+      ],
+      "about": "$G$ acts transitively on each of its orbits, so every action is made of transitive ones.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.decomposition-into-transitive-actions"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n12.transitive-consequences",
+      "kind": "argument",
+      "pdf": [
+        233,
+        233
+      ],
+      "about": "For a transitive action the stabilisers are conjugate and $|X| = [G : G_x]$. For finite $G$, $|X|$ divides $|G|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.transitive-orbit-stabiliser"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.actions.transitive-orbit-stabiliser.proof-one-orbit"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "note": "The text refers to Theorem 12.5. The three relationships are collected in Theorem 12.6."
+      }
+    },
+    {
+      "id": "RG.e12.15.contains-a-cycle",
+      "kind": "example",
+      "pdf": [
+        233,
+        233
+      ],
+      "about": "A transitive subgroup of $S_p$, with $p$ prime, contains a $p$-cycle.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.cauchy.20",
+        "x.grp.sylow.sylow-in-concrete-groups.15"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "x.grp.actions.cauchy.20.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.e12.15.converse",
+      "kind": "example",
+      "pdf": [
+        233,
+        233
+      ],
+      "about": "A subgroup of $S_p$ that contains a $p$-cycle is transitive.",
+      "status": "stronger",
+      "atoms": [
+        "grp.actions.transitive-subgroup-factorisation",
+        "grp.permutations.cycle-decomposition",
+        "grp.zoo.s5-normal-subgroups-and-subgroups.proof-intersect-with-a5"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.s5-normal-subgroups-and-subgroups.proof-intersect-with-a5"
+        ]
+      },
+      "note": "The first two atoms give the claim together: the group generated by a $p$-cycle has one orbit, and a group with a transitive subgroup is transitive. The third says it directly, but only in $S_5$."
+    },
+    {
+      "id": "RG.x12.1",
+      "kind": "exercise",
+      "pdf": [
+        233,
+        233
+      ],
+      "about": "Show directly that the distinct orbits of an action partition $X$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.orbits-partition"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          291,
+          291
+        ],
+        "compare": "different",
+        "atoms": [
+          "grp.actions.orbits-partition.proof-check-equivalence"
+        ],
+        "note": "The print shows directly that two orbits with a common point are equal. Ours checks an equivalence relation, which is the argument that the book gives in its text"
+      }
+    },
+    {
+      "id": "RG.x12.2",
+      "kind": "exercise",
+      "pdf": [
+        233,
+        233
+      ],
+      "about": "Describe the orbits of the orthogonal group $O_2$ on $\\mathbb{R}^2$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.transitive-and-regular.03"
+      ],
+      "task": "set",
+      "print": {
+        "fault": "false",
+        "note": "The hint says that $O_2$ is also called the rotation group. It contains the reflections as well. The rotations are the matrices of determinant 1. The orbits are the same for both groups.",
+        "corrected": [
+          "x.grp.actions.transitive-and-regular.03"
+        ]
+      }
+    },
+    {
+      "id": "RG.x12.3.a",
+      "kind": "exercise",
+      "pdf": [
+        233,
+        233
+      ],
+      "about": "If $k$ divides $|X|$ and every index $[G:G_x]$ greater than 1, then the number of fixed points is 0 or a multiple of $k$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.fixed-points-divisibility"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x12.3.b",
+      "kind": "exercise",
+      "pdf": [
+        233,
+        233
+      ],
+      "about": "For a $p$-group $G$ acting on a finite set, $p$ divides $|X|$ exactly when $p$ divides $|X^G|$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.p-group-fixed-point-congruence",
+        "grp.actions.p-group-fixed-point-congruence",
+        "x.grp.actions.fixed-point-congruence.01"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x12.4.a",
+      "kind": "exercise",
+      "pdf": [
+        233,
+        233
+      ],
+      "about": "The class equation for $G$ acting by conjugation on a normal subgroup $N$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.normal-subgroup-is-union-of-classes"
+      ],
+      "task": "none",
+      "print": {
+        "fault": "misprint",
+        "note": "The exercise does not say what $N$ is. It has to be a normal subgroup for $G$ to act on it by conjugation.",
+        "corrected": [
+          "grp.actions.normal-subgroup-is-union-of-classes"
+        ]
+      }
+    },
+    {
+      "id": "RG.x12.4.b",
+      "kind": "exercise",
+      "pdf": [
+        233,
+        233
+      ],
+      "about": "If $p$ is the smallest prime dividing $|G|$, every normal subgroup of order $p$ is central.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.solvable.minimal-normal-and-maximal-subgroups.05",
+        "grp.actions.normal-of-smallest-prime-order-is-central",
+        "x.grp.actions.class-equation.10"
+      ],
+      "task": "set",
+      "note": "The second atom has a proof by the class equation of part (a)."
+    },
+    {
+      "id": "RG.x12.5",
+      "kind": "exercise",
+      "pdf": [
+        233,
+        233
+      ],
+      "about": "The intersection of two subgroups of finite index has finite index, proved through their cores.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.poincare"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          291,
+          291
+        ],
+        "compare": "different",
+        "atoms": [
+          "grp.cosets.poincare.proof-tower-then-inject"
+        ],
+        "note": "The print passes to the cores, which have finite index, and uses the isomorphism theorems. Ours counts cosets inside $H$. The exercise asks for the route through the cores"
+      },
+      "print": {
+        "fault": "misprint",
+        "note": "The exercise refers to Corollary 12.9. That a core has finite index is Theorem 12.7."
+      }
+    },
+    {
+      "id": "RG.x12.6",
+      "kind": "exercise",
+      "pdf": [
+        233,
+        233
+      ],
+      "about": "If a finite simple group has a subgroup of prime index $p$, then $p$ is the largest prime dividing $|G|$ and $p^2$ does not divide $|G|$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.n-factorial.05"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x12.7.a",
+      "kind": "exercise",
+      "pdf": [
+        233,
+        233
+      ],
+      "about": "In a group of order $4k+2$, left translation by an element of order 2 is an odd permutation.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.n-factorial.13",
+        "x.grp.permutations.cayley.07",
+        "x.grp.cosets.index-two.16"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          291,
+          291
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.actions.n-factorial.13.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x12.7.b",
+      "kind": "exercise",
+      "pdf": [
+        233,
+        233
+      ],
+      "about": "A group of order $4k+2$ is not simple.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.n-factorial.13",
+        "x.grp.actions.cauchy.18",
+        "grp.classification.twice-odd-index-two",
+        "grp.sylow.twice-odd-order"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          291,
+          292
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.actions.n-factorial.13.solution"
+        ],
+        "note": "Both find the even translations as a normal subgroup of index 2"
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "For $k = 0$ the group has order 2 and is simple.",
+        "corrected": [
+          "x.grp.actions.n-factorial.13.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x12.8",
+      "kind": "exercise",
+      "pdf": [
+        233,
+        233
+      ],
+      "about": "The order of a finite nonabelian simple group has at least two prime divisors.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.pgroups.centre.06",
+        "grp.classification.simple-order-filters"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x12.9.a",
+      "kind": "exercise",
+      "pdf": [
+        234,
+        234
+      ],
+      "about": "The number of pairs $(g, x)$ with $g \\cdot x = x$ is the sum over $g$ of the numbers of points fixed by $g$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.fixing-pairs-count"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          292,
+          292
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.actions.fixing-pairs-count.proof-sort-the-pairs"
+        ]
+      }
+    },
+    {
+      "id": "RG.x12.9.b",
+      "kind": "exercise",
+      "pdf": [
+        234,
+        234
+      ],
+      "about": "The same number is the sum of the orders of the stabilisers, and $|G|$ times the sum of $1/|G \\cdot x|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.fixing-pairs-count"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          292,
+          292
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.actions.fixing-pairs-count.proof-sort-the-pairs"
+        ]
+      }
+    },
+    {
+      "id": "RG.x12.9.c",
+      "kind": "exercise",
+      "pdf": [
+        234,
+        234
+      ],
+      "about": "Burnside's lemma: the number of orbits is the average number of fixed points of an element of $G$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.orbit-counting.03",
+        "grp.actions.orbit-counting"
+      ],
+      "task": "part",
+      "answer": {
+        "pdf": [
+          292,
+          292
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.actions.orbit-counting.proof-count-pairs-two-ways",
+          "x.grp.actions.orbit-counting.03.solution"
+        ]
+      },
+      "task_note": "The problem only orders given lines of the proof."
+    },
+    {
+      "id": "RG.x12.10",
+      "kind": "exercise",
+      "pdf": [
+        234,
+        234
+      ],
+      "about": "The action of $G$ on the left cosets of $H$ is transitive.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.left-coset-action-transitive",
+        "grp.actions.coset-action"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x12.11",
+      "kind": "exercise",
+      "pdf": [
+        234,
+        234
+      ],
+      "about": "The conjugation action of a nontrivial group on itself is not transitive.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.class-equation.03"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          292,
+          292
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.actions.class-equation.03.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x12.12.a",
+      "kind": "exercise",
+      "pdf": [
+        234,
+        234
+      ],
+      "about": "The orbits of $D_4$ on the vertices of the square.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.transitive-and-regular.01",
+        "grp.actions.eg-dihedral-on-vertices"
+      ],
+      "task": "set",
+      "note": "We index the dihedral group by the number of sides."
+    },
+    {
+      "id": "RG.x12.12.b",
+      "kind": "exercise",
+      "pdf": [
+        234,
+        234
+      ],
+      "about": "The orbits of the trivial subgroup on the vertices of the square.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.transitive-and-regular.01"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x12.12.c",
+      "kind": "exercise",
+      "pdf": [
+        234,
+        234
+      ],
+      "about": "The orbits of the subgroup generated by the half turn on the vertices of the square.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.transitive-and-regular.01"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x12.12.d",
+      "kind": "exercise",
+      "pdf": [
+        234,
+        234
+      ],
+      "about": "The orbits of the subgroup generated by a reflection on the vertices of the square.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.transitive-and-regular.01"
+      ],
+      "task": "set",
+      "note": "Our problem treats the two kinds of reflection apart. The print does not say which is meant."
+    },
+    {
+      "id": "RG.x12.13",
+      "kind": "exercise",
+      "pdf": [
+        234,
+        234
+      ],
+      "about": "$GL_2(\\mathbb{R})$ is not transitive on $\\mathbb{R}^2$. Change the set so that it becomes transitive.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.transitive-and-regular.04"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          292,
+          292
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.actions.transitive-and-regular.04.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x12.14",
+      "kind": "exercise",
+      "pdf": [
+        234,
+        234
+      ],
+      "about": "For a transitive action the stabilisers are conjugate, the class equation is the orbit–stabiliser formula, and $|X|$ divides $|G|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.transitive-orbit-stabiliser"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x12.15",
+      "kind": "exercise",
+      "pdf": [
+        234,
+        234
+      ],
+      "about": "If $G$ acts transitively on $X$, all orbits of a normal subgroup $N$ have the same size.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.normal-subgroup-orbits-equal-size",
+        "grp.actions.normal-subgroup-orbit-sizes"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          292,
+          292
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.actions.normal-subgroup-orbits-equal-size.proof-translate-an-orbit"
+        ]
+      },
+      "print": {
+        "fault": "false",
+        "note": "The exercise does not ask for a transitive action, which the printed answer uses. Without it the claim fails already for $N = G$ and an action with orbits of different sizes.",
+        "corrected": [
+          "grp.actions.normal-subgroup-orbits-equal-size",
+          "grp.actions.false-all-orbits-same-size"
+        ]
+      }
+    },
+    {
+      "id": "RG.x12.16.a",
+      "kind": "exercise",
+      "pdf": [
+        234,
+        235
+      ],
+      "about": "If $H \\le G$ is transitive on $X$, then $G$ is transitive and $G = H G_x$ for every $x$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.transitive-subgroup-factorisation",
+        "grp.actions.transitive-subgroup-factorisation-finite"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x12.16.b",
+      "kind": "exercise",
+      "pdf": [
+        234,
+        235
+      ],
+      "about": "If $G$ is transitive on $X$ and $G = H G_x$, then $H$ is transitive.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.transitive-subgroup-factorisation",
+        "grp.actions.transitive-subgroup-factorisation-finite"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x12.17",
+      "kind": "exercise",
+      "pdf": [
+        235,
+        235
+      ],
+      "about": "The Frattini argument: if $H$ is a finite normal subgroup of $G$ and $K$ is a Sylow subgroup of $H$, then $G = H\\,N_G(K)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.frattini-finite-normal-subgroup",
+        "x.grp.sylow.frattini-finite-normal-subgroup",
+        "grp.sylow.frattini-argument",
+        "tech.frattini-argument",
+        "x.grp.sylow.normalisers-and-inheritance.05"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          292,
+          292
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.frattini-finite-normal-subgroup.proof-correct-by-an-element-of-the-normal-subgroup",
+          "grp.sylow.frattini-argument.proof-conjugate-back-inside",
+          "grp.sylow.frattini-argument.proof-transitive-normal-subgroup"
+        ],
+        "note": "The book quotes the factorisation of Exercise 16 for conjugation on the Sylow subgroups of $H$. The first two proofs write that step out for the Sylow subgroups. The third states it as a lemma first."
+      }
+    },
+    {
+      "id": "RG.n12.regular",
+      "kind": "definition",
+      "pdf": [
+        235,
+        235
+      ],
+      "about": "An action is regular when it is transitive and every stabiliser is trivial.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.regular-action"
+      ]
+    },
+    {
+      "id": "RG.x12.18",
+      "kind": "exercise",
+      "pdf": [
+        235,
+        235
+      ],
+      "about": "A transitive action of a finite group on $X$ is regular exactly when $|G| = |X|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.regular-criteria",
+        "x.grp.actions.transitive-and-regular.08"
+      ],
+      "task": "part",
+      "note": "Part (b) of the problem asks for one direction: a transitive action with $|X| = |G|$ is free.",
+      "task_note": "Only the direction from |X| = |G| to regular is asked."
+    },
+    {
+      "id": "RG.x12.19.a",
+      "kind": "exercise",
+      "pdf": [
+        235,
+        235
+      ],
+      "about": "A transitive action is regular as soon as one stabiliser is trivial.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.regular-criteria"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          292,
+          292
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.actions.regular-criteria.proof-conjugate-stabilisers"
+        ]
+      }
+    },
+    {
+      "id": "RG.x12.19.b",
+      "kind": "exercise",
+      "pdf": [
+        235,
+        235
+      ],
+      "about": "A transitive action is regular exactly when distinct elements of $G$ send each point to distinct points.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.transitive-and-regular.06",
+        "grp.actions.regular-criteria"
+      ],
+      "task": "part",
+      "answer": {
+        "pdf": [
+          292,
+          292
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.actions.transitive-and-regular.06.solution"
+        ]
+      },
+      "task_note": "The problem only orders given lines of the proof."
+    },
+    {
+      "id": "RG.x12.19.c",
+      "kind": "exercise",
+      "pdf": [
+        235,
+        235
+      ],
+      "about": "A faithful transitive action of an abelian group is regular.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.orbit-stabiliser.15",
+        "grp.actions.abelian-faithful-transitive-is-regular"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          292,
+          292
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.actions.abelian-faithful-transitive-is-regular.proof-stabiliser-equals-kernel"
+        ]
+      }
+    },
+    {
+      "id": "RG.n12.two-transitive",
+      "kind": "definition",
+      "pdf": [
+        235,
+        235
+      ],
+      "about": "An action is 2-transitive when every ordered pair of distinct points can be carried to every other.",
+      "status": "exact",
+      "atoms": [
+        "grp.linear.primitive-actions-and-blocks",
+        "x.grp.actions.transitive-and-regular.15"
+      ],
+      "note": "Ours asks for at least two points."
+    },
+    {
+      "id": "RG.x12.20",
+      "kind": "exercise",
+      "pdf": [
+        235,
+        235
+      ],
+      "about": "In a 2-transitive action every stabiliser is a maximal subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.linear.normal-subgroups-of-primitive-groups.proof-two-transitive-through-the-stabiliser",
+        "grp.linear.two-transitive-action-is-primitive",
+        "grp.linear.primitive-iff-maximal-stabiliser"
+      ],
+      "task": "none",
+      "print": {
+        "fault": "edge-case",
+        "note": "On a set with one point the condition is empty and the stabiliser is $G$, which is not a proper subgroup.",
+        "corrected": [
+          "grp.linear.primitive-actions-and-blocks"
+        ]
+      },
+      "note": "The first atom states and proves the claim directly. The other two give it together."
+    },
+    {
+      "id": "RG.x12.21.class-sizes",
+      "kind": "exercise",
+      "pdf": [
+        235,
+        235
+      ],
+      "about": "Explain why the class equation of $G$ can be written with the sizes of the conjugacy classes.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.class-equation.04",
+        "grp.actions.class-equation"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          292,
+          292
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.actions.class-equation.proof-orbit-equation-for-conjugation"
+        ]
+      }
+    },
+    {
+      "id": "RG.x12.21.three-classes",
+      "kind": "exercise",
+      "pdf": [
+        235,
+        235
+      ],
+      "about": "A group of order at least 3 has at least three conjugacy classes.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.few-classes"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          292,
+          293
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.actions.few-classes.proof-unit-fractions"
+        ],
+        "note": "Both show that the class equation with two classes forces order 2"
+      },
+      "print": {
+        "where": "claim",
+        "fault": "edge-case",
+        "note": "The exercise does not say that the group is finite, and the printed answer uses the class equation. Some infinite groups have exactly two conjugacy classes, so the claim fails without finiteness.",
+        "corrected": [
+          "grp.actions.few-classes"
+        ]
+      }
+    },
+    {
+      "id": "RG.x12.22.a",
+      "kind": "exercise",
+      "pdf": [
+        235,
+        235
+      ],
+      "about": "If $[G:H] = 2$, every conjugate of an element outside $H$ lies outside $H$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.complement-of-index-two-is-one-class"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x12.22.b",
+      "kind": "exercise",
+      "pdf": [
+        235,
+        235
+      ],
+      "about": "If $[G:H] = 2$ and $C_G(h) \\le H$ for all $h \\ne e$ in $H$, then $G \\setminus H$ is one conjugacy class.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.complement-of-index-two-is-one-class",
+        "grp.actions.index-two-complement-class-from-centralisers"
+      ],
+      "task": "none",
+      "note": "The first of our proofs counts the conjugates by elements of $H$, as the printed hint suggests."
+    },
+    {
+      "id": "RG.x12.23.a",
+      "kind": "exercise",
+      "pdf": [
+        235,
+        235
+      ],
+      "about": "Find the finite groups with exactly one conjugacy class.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.few-classes"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          293,
+          293
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.actions.few-classes.proof-unit-fractions"
+        ]
+      }
+    },
+    {
+      "id": "RG.x12.23.b",
+      "kind": "exercise",
+      "pdf": [
+        235,
+        235
+      ],
+      "about": "Find the finite groups with exactly two conjugacy classes.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.orbit-stabiliser.16",
+        "grp.actions.two-conjugacy-classes",
+        "grp.actions.few-classes"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          293,
+          293
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.actions.orbit-stabiliser.16.solution",
+          "grp.actions.few-classes.proof-unit-fractions"
+        ],
+        "note": "Both use that the second class size divides $|G|$"
+      }
+    },
+    {
+      "id": "RG.x12.23.c",
+      "kind": "exercise",
+      "pdf": [
+        235,
+        235
+      ],
+      "about": "Find the finite groups with exactly three conjugacy classes.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.orbit-stabiliser.16",
+        "grp.actions.few-classes"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          293,
+          293
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.actions.orbit-stabiliser.16.solution",
+          "grp.actions.few-classes.proof-unit-fractions"
+        ],
+        "note": "Both solve the class equation. The print bounds $|G|$ by 6 and looks at the groups of those orders. Ours lists the possible centraliser orders"
+      }
+    },
+    {
+      "id": "RG.x12.24.a",
+      "kind": "exercise",
+      "pdf": [
+        235,
+        235
+      ],
+      "about": "A rational number has only finitely many expressions as a sum of $n$ unit fractions.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.unit-fraction-equation-finite"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x12.24.b",
+      "kind": "exercise",
+      "pdf": [
+        236,
+        236
+      ],
+      "about": "For each $n$ there are finitely many finite groups with exactly $n$ conjugacy classes.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.finitely-many-groups-with-k-classes",
+        "x.grp.actions.classes-and-subgroups.17",
+        "x.grp.actions.classes-and-subgroups.09"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x12.25.a",
+      "kind": "exercise",
+      "pdf": [
+        236,
+        236
+      ],
+      "about": "The inverses of the elements of a conjugacy class form a conjugacy class.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.inverse-of-class-is-class"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          293,
+          293
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.actions.inverse-of-class-is-class.proof-invert-a-conjugate"
+        ]
+      }
+    },
+    {
+      "id": "RG.x12.25.b",
+      "kind": "exercise",
+      "pdf": [
+        236,
+        236
+      ],
+      "about": "In a finite group of odd order only the class of $e$ is closed under inverses.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.conjugation.18",
+        "grp.actions.self-inverse-classes"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          293,
+          293
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.actions.self-inverse-classes.proof-pair-off-inside-the-class"
+        ],
+        "note": "The solution of our problem argues with the square of the conjugating element"
+      }
+    },
+    {
+      "id": "RG.x12.25.c",
+      "kind": "exercise",
+      "pdf": [
+        236,
+        236
+      ],
+      "about": "A finite group of even order has a class other than that of $e$ that is closed under inverses.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.self-inverse-classes"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          293,
+          293
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.actions.self-inverse-classes.proof-pair-off-inside-the-class"
+        ],
+        "note": "Both take the class of an element of order 2"
+      }
+    },
+    {
+      "id": "RG.x12.26.a",
+      "kind": "exercise",
+      "pdf": [
+        236,
+        236
+      ],
+      "about": "Let $H$ be normal of prime index $p$ and let $x \\in H$ commute with an element outside $H$. Then $|C_G(x)| = p\\,|C_H(x)|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.actions.class-in-normal-subgroup-of-prime-index",
+        "grp.actions.class-in-finite-normal-subgroup-of-prime-index"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x12.26.b",
+      "kind": "exercise",
+      "pdf": [
+        236,
+        236
+      ],
+      "about": "Under the same hypotheses the classes of $x$ in $G$ and in $H$ are equal.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.actions.classes-and-subgroups.07",
+        "grp.actions.class-in-normal-subgroup-of-prime-index",
+        "grp.actions.class-in-finite-normal-subgroup-of-prime-index"
+      ],
+      "task": "part",
+      "answer": {
+        "pdf": [
+          293,
+          293
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.actions.class-in-normal-subgroup-of-prime-index.proof-compare-the-two-class-sizes"
+        ],
+        "note": "The printed answer has no number of its own. It follows the answer to Exercise 25"
+      },
+      "task_note": "The problem only orders given lines of the proof."
+    }
+  ]
+}

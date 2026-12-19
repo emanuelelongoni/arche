@@ -1,0 +1,26 @@
+id: top.groups.euclidean
+kind: statement
+cluster: top-groups
+status: draft
+body: |-
+  **Real space is a topological group.** Let $n \ge 0$. Give $\mathbb{R}^n$ the addition
+  $$(x_1, \dots, x_n) + (y_1, \dots, y_n) = (x_1 + y_1, \dots, x_n + y_n)$$
+  and the product topology of $n$ copies of the real line. Then $\mathbb{R}^n$ is an abelian topological group.
+
+  For $n = 1$ this says that $\mathbb{R}$ is a topological group under addition. For $n = 0$ the space is a single point.
+
+  The open sets are the usual ones. It is a standard fact, quoted here, that the product topology on $\mathbb{R}^n$ is the topology of the Euclidean distance.
+source:
+  path: library/evidence/topological-groups.md
+references: []
+requires:
+- atom: top.groups.definition
+  capability: read
+  reason: Both the addition and the map x ↦ −x have to be continuous.
+relations:
+- relation: illuminates
+  target: grp.products.eg-functions-into-a-group
+  reason: The group is the group of functions from a set with n elements to the real numbers. The topology is the new part.
+annotations:
+  quoted:
+  - The product topology on ℝⁿ is the topology of the Euclidean distance. See PiLp.homeomorph in the pinned Mathlib.

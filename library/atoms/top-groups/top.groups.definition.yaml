@@ -1,0 +1,33 @@
+id: top.groups.definition
+kind: definition
+cluster: top-groups
+status: draft
+body: |-
+  A **topological group** is a group $G$ together with a topology on the set $G$ such that both maps
+
+  $$G \times G \to G, \quad (x, y) \mapsto x y \qquad \text{and} \qquad G \to G, \quad x \mapsto x^{-1}$$
+
+  are continuous. The set $G \times G$ carries the product topology. So the first condition is continuity in both variables together.
+
+  When $G$ is written additively, the two maps are $(x, y) \mapsto x + y$ and $x \mapsto -x$.
+
+  Some authors also require the topology to be Hausdorff. We do not.
+source:
+  path: library/evidence/topological-groups.md
+references:
+- top.groups.euclidean
+- top.groups.general-linear
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The two maps are the product and the inversion of a group.
+- atom: top.limits.continuity
+  capability: read
+  reason: It defines topologies and continuous maps.
+- atom: top.family.background
+  capability: read
+  reason: It describes the product topology on G × G by products of open sets.
+relations:
+- relation: illuminates
+  target: cat.internal.top
+  reason: That theorem shows that the internal groups in the category of spaces are exactly the groups whose product and inversion are continuous. No separation is required there either.

@@ -1,0 +1,39 @@
+id: grp.zoo.conic-chord-group
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (the chord product on a conic).** Let $\Gamma$ be an ellipse, a parabola or a hyperbola in the real plane, in the sense of [[grp.zoo.chord-product]], and let $O \in \Gamma$.
+
+  1. For all $A, B \in \Gamma$, equal or not, there is exactly one $P \in \Gamma$ with $\ell(O, P) \parallel \ell(A, B)$. So $A * B$ is defined.
+  2. $(\Gamma, *)$ is an abelian group with identity $O$.
+  3. In affine coordinates in which $\Gamma$ has its standard equation, the following maps are isomorphisms onto $(\Gamma, *)$.
+
+  | $\Gamma$ | Equation | $O$ | Group | Isomorphism |
+  |---|---|---|---|---|
+  | ellipse | $x^2 + y^2 = 1$ | $(a, b)$ | $\mathbb{T}$, complex numbers of modulus one | $u \mapsto (\operatorname{Re}(\omega u), \operatorname{Im}(\omega u))$ with $\omega = a + bi$ |
+  | parabola | $y = x^2$ | $(a, a^2)$ | $\mathbb{R}$ under addition | $t \mapsto (a + t, (a + t)^2)$ |
+  | hyperbola | $xy = 1$ | $(a, 1/a)$ | $\mathbb{R}^\times$, nonzero real numbers under multiplication | $t \mapsto (at, 1/(at))$ |
+
+  So the type of the conic decides the group, up to isomorphism, and the choice of $O$ does not change it.
+
+  Both branches of the hyperbola are needed. If $O$ lies on one branch and $A$ and $B$ lie on different branches, then $A * B$ lies on the branch that does not contain $O$.
+source:
+  path: library/evidence/roman-index-groups.md
+references:
+- grp.zoo.chord-product
+requires:
+- atom: grp.zoo.chord-product
+  capability: read
+  reason: The three kinds of conic, the line ℓ(A, B) and the product are defined there.
+- atom: grp.zoo.circle
+  capability: read
+  reason: The group 𝕋 is defined there.
+relations:
+- relation: generalises
+  target: grp.zoo.circle-chord-group
+  reason: A circle is an ellipse. The isomorphism with 𝕋 is the one given there for the unit circle.
+annotations:
+  provenance:
+  - 'Archē, #406. Closes the gap named in the index of Roman, Group Theory 2.1.0, Example 2.13, physical
+    PDF pages 36 and 37.'

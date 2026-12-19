@@ -109,6 +109,30 @@ links to both books’ occurrence maps, the Lean file and Roman 1.6.
 There is no deployment step. All four new source maps also matched
 their supplied editions using the private lookup.
 
+## First rings that are not fields
+
+Added for [#403](https://github.com/emanuelelongoni/arche/issues/403), outside the
+study page. These atoms close the units `RG.n1.function-ring`, `RG.n1.matrix-ring`
+and `RG.n1.not-fields` of the [index of Roman's *Group Theory*](../index/RG/README.md).
+The statements and proofs about functions and matrices are Archē's. The book gives
+those examples without proof, on PDF 20 and 21. The fact about fields is unit
+`RG.n7.field-no-zero-divisors`. The book prints it on PDF 136 with the same argument,
+multiplying by the inverse of the nonzero factor.
+
+| Atoms | Scope |
+| --- | --- |
+| [Functions](../atoms/zero-divisors/ring.divisors.functions.yaml) | All functions from ℝ to ℝ with pointwise operations. The identity is the constant 1. The book names the function x ↦ x instead, and the second part says why that cannot be right. |
+| [Matrices](../atoms/zero-divisors/ring.divisors.matrices.yaml) | Every size n ≥ 1. Associativity is proved by exchanging two finite sums. The [older example](../atoms/foundations/grp.foundations.eg-invertible-matrices.yaml) quotes it from the composition of linear maps. |
+| [Not fields](../atoms/zero-divisors/ring.divisors.not-fields.yaml) | One explicit nonzero element without an inverse in each ring. On PDF 21 the book omits the condition n ≥ 2 for matrices. It states that condition on PDF 136, for zero divisors. The third part treats n = 1. |
+| [Fields](../atoms/zero-divisors/ring.divisors.field.yaml) | No zero divisors, by cancelling a nonzero factor. Several atoms use this fact without a proof. |
+
+The factor theorem of the same ticket is [proved](../atoms/vanishing/geo.vanish.factor.proof.yaml)
+at its existing statement. See the [guide to vanishing](vanishing.md).
+
+The [Lean file](../../lean/Arche/Lessons/Rings/FirstExamples.lean) has one declaration
+for each of these four proofs. It checks the ring laws one by one and uses no ring
+instance on functions or on matrices.
+
 ## Continue without duplicating an exercise
 
 M037 spans 11 passage batches and 27 exercise starts. The surveys stay

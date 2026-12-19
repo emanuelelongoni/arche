@@ -1,0 +1,34 @@
+id: grp.cosets.prime-index-one-two-sided-coset
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (one two-sided coset is enough in prime index).** Let $H$ be a subgroup of a group $G$ whose index $[G:H]$ is a prime number. Suppose that some left coset $aH$ with $aH \ne H$ is also a right coset of $H$, that is, $aH = Hb$ for some $b \in G$. Then $H$ is normal in $G$.
+
+  The group $G$ may be infinite. The coset $H = eH = He$ is always two-sided, so the hypothesis asks for one further coset. Normality says that every left coset is a right coset ([[grp.cosets.normal-subgroup]], condition 4), so in prime index one further coset settles all of them.
+source:
+  path: library/evidence/roman-index-groups.md
+references:
+- grp.cosets.normal-subgroup
+annotations:
+  provenance:
+  - 'Written by Archē for #398.'
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The hypothesis compares a left coset of H with a right coset of H.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number of left cosets of H is assumed to be a prime number.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion is that H is normal, and the remark uses the description by two-sided cosets.
+relations:
+- relation: contrasts-with
+  target: grp.actions.false-prime-index-is-normal
+  reason: A subgroup of prime index need not be normal. The theorem says that when it is not, H is its only left
+    coset that is also a right coset.
+- relation: generalises
+  target: grp.cosets.index-two-normal
+  reason: In index 2 the complement of H is a left coset and a right coset, so the hypothesis always holds. For
+    other primes it has to be given.

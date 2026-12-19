@@ -1,0 +1,27 @@
+id: grp.pgroups.block-code
+kind: definition
+cluster: pgroups
+status: draft
+body: |-
+  **Definition (block codes over any alphabet).** Let $A$ be a finite set with $q \ge 2$ elements, the *alphabet*, and let $n \ge 1$. A *word* of length $n$ is an element $u = (u_1, \dots, u_n)$ of $A^n$.
+
+  - The *Hamming distance* $d(u, v)$ is the number of positions $i$ with $u_i \ne v_i$.
+  - A *block code* of length $n$ is a nonempty subset $C$ of $A^n$. Its elements are the *codewords*.
+  - If $C$ has at least two codewords, its *minimum distance* $\delta$ is the least value of $d(c, c')$ over all pairs of **different** codewords $c, c'$.
+
+  If a codeword $c$ is sent and a word $w$ of the same length arrives, then $d(c, w)$ is the number of letters that arrived wrong. We say that $d(c, w)$ *errors* occurred.
+
+  No algebra is assumed. The alphabet need not be a group, and $C$ need not be closed under any operation. For $A = \lbrace 0, 1 \rbrace$ and at least two codewords this is the binary code of [[grp.pgroups.linear-code]]. A code with a single codeword has no minimum distance, because it has no pair of different codewords.
+source:
+  path: library/evidence/roman-index-groups.md
+references:
+- grp.pgroups.linear-code
+relations:
+- relation: generalises
+  target: grp.pgroups.linear-code
+  reason: The binary codes there, linear or not, are the block codes with at least two codewords over
+    the alphabet with the two letters 0 and 1.
+annotations:
+  provenance:
+  - 'Archē, #401. Closes a gap named in the index of Roman, Group Theory 2.1.0, physical PDF pages 87
+    and 88.'

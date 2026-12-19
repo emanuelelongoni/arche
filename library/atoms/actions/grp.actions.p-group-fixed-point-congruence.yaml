@@ -1,0 +1,33 @@
+id: grp.actions.p-group-fixed-point-congruence
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (the fixed-point congruence for any $p$-group).** Let $p$ be a prime and let $G$ be a $p$-group, finite or infinite: every element of $G$ has finite order, and that order is a power of $p$ ([[grp.pgroups.p-group]]). Let $G$ act on a finite set $X$, and let $X^G$ be the set of points fixed by every element of $G$. Then
+
+  $$|X^G| \equiv |X| \pmod p .$$
+
+  The set $X$ may be empty, and then both sides are $0$. Its finiteness cannot be left out, since the congruence compares two whole numbers. $G$ is not assumed to be finite, and so need not have an order $p^n$.
+source:
+  path: library/evidence/roman-index-groups.md
+references:
+- grp.pgroups.p-group
+annotations:
+  provenance:
+  - 'Written by Archē for #399.'
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The hypothesis on G is the formulation by the orders of elements, which makes sense for infinite groups.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: X^G is the set of points fixed by the whole group.
+relations:
+- relation: generalises
+  target: grp.actions.p-group-fixed-point-count-congruence
+  reason: That statement assumes that G has order p^n. A group of order p^n is a p-group, so it is the finite case
+    of this one.
+- relation: generalises
+  target: grp.actions.fixed-point-congruence
+  reason: Part 2 of that theorem is the case of a group of order p^n. Its bound on the exponent of an orbit size
+    has no counterpart for an infinite group.

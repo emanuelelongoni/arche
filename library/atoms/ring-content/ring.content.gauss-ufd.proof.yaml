@@ -1,0 +1,72 @@
+id: ring.content.gauss-ufd.proof
+kind: proof
+cluster: ring-content
+status: draft
+proves: ring.content.gauss-ufd
+body: |-
+  *Idea.* If $fg$ is not primitive, some prime $p$ divides all its coefficients. Modulo $p$ the product becomes zero. But modulo a prime the coefficients form an integral domain, and there a product of polynomials is zero only if a factor is. So $p$ already divides all coefficients of $f$, or all those of $g$.
+
+  Let $f$ and $g$ be primitive and suppose, for a contradiction, that some nonunit $d \in R$ divides every coefficient of $fg$.
+
+  *Step 1: $d$ is not zero.* Since $0$ is not a unit, it does not divide all coefficients of the primitive polynomial $f$. So $f \ne 0$, and in the same way $g \ne 0$. As $R$ is an integral domain, so is $R[x]$, and $fg \ne 0$. Some coefficient of $fg$ is therefore different from $0$. It is a multiple of $d$, so $d \ne 0$.
+
+  *Step 2: a prime divides every coefficient of $fg$.* Here unique factorisation is used. The element $d$ is neither zero nor a unit, so it is a product of irreducible elements, with at least one factor. Let $p$ be one of them. In a unique factorisation domain an irreducible element is prime. So $p$ is prime, and since $p \mid d$, it divides every coefficient of $fg$.
+
+  *Step 3: reduce modulo $p$.* Let $(p)$ be the ideal of multiples of $p$, and let $\pi \colon R \to R/(p)$ be the projection, so that $\pi(a) = 0$ exactly when $p \mid a$. The ring $R/(p)$ is an integral domain. Indeed $\pi(1) \ne 0$ because $p$ is not a unit, and if $\pi(a)\pi(b) = 0$ then $p \mid ab$, so $p \mid a$ or $p \mid b$, that is, $\pi(a) = 0$ or $\pi(b) = 0$. Write $\pi(h)$ also for the polynomial obtained from $h \in R[x]$ by applying $\pi$ to each coefficient. This preserves products, so by step 2
+  $$\pi(f)\,\pi(g) = \pi(fg) = 0.$$
+
+  *Step 4: one factor vanishes.* This is the decisive step. Since $R/(p)$ is an integral domain, so is the polynomial ring over it. Hence $\pi(f) = 0$ or $\pi(g) = 0$. In the first case $p$ divides every coefficient of $f$, and in the second every coefficient of $g$. But $p$ is not a unit, so that factor is not primitive, a contradiction. Hence every common divisor of the coefficients of $fg$ is a unit, and $fg$ is primitive. $\blacksquare$
+
+  *Where the hypotheses enter.* Unique factorisation is used in step 2 only, to find an irreducible divisor and to know that it is prime. The first gives $p$, and the second makes $R/(p)$ an integral domain in step 3. That $f$ and $g$ are primitive is used in step 1, to see that they are not zero, and again in step 4.
+
+  *The printed proof.* Roman's argument is steps 2 to 4. He passes directly from "not primitive" to a prime dividing $fg$, and step 1 supplies the remark that $fg \ne 0$, which this needs. If $R$ is a field, for example, there is no prime element. Every nonzero $d$ is then a unit, and the argument ends with step 1. He calls $\pi$ the localization map associated with $p$. By his own definition this is the projection $R \to R/(p)$, not a map into a ring of fractions.
+source:
+  path: library/sources/R.p155-158.gauss.json
+  part: gauss-ufd.proof
+references:
+- R.p155-158.reduction
+- R.p151-154.projection
+- arche.content.nonzero
+requires:
+- atom: ring.content.unique
+  capability: apply
+  reason: In step 2 factor the nonzero nonunit d into irreducible elements.
+- atom: ring.content.ufd
+  capability: apply
+  reason: In step 2 pass from an irreducible divisor of d to a prime one.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Use that a prime is not a unit and that it divides a factor of any product it divides, in steps 3 and 4.
+- atom: ring.content.domain
+  capability: apply
+  reason: Conclude that a product of nonzero polynomials is nonzero, over R in step 1 and over R/(p) in step 4.
+- atom: ring.content.maps
+  capability: apply
+  reason: Apply π to the coefficients in step 3 while keeping products.
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Calculate with classes in R/(p), where the class of a is zero exactly when a lies in (p).
+- atom: ring.forced.domain
+  capability: apply
+  reason: Use 1 ≠ 0 in R, and recognise R/(p) as an integral domain in step 3.
+steps:
+- id: nonzero
+  output: The product fg is not zero, so a common divisor d of its coefficients is not zero.
+- id: prime
+  output: A nonunit d has an irreducible factor p, which is prime and divides every coefficient of fg.
+  after:
+  - nonzero
+- id: reduce
+  output: R/(p) is an integral domain, and over it the reductions of f and g have product zero.
+  after:
+  - prime
+- id: factor
+  output: One reduction is zero, so the nonunit p divides every coefficient of a primitive factor, a contradiction.
+  after:
+  - reduce
+relations:
+- relation: same-idea-as
+  target: ring.content.gauss.proof
+  reason: Both reduce modulo a common prime and use that polynomials over the quotient form an integral domain. Over
+    the integers every nonunit, zero included, has a prime divisor, so that proof has no counterpart to step 1.
+    Here the prime comes from unique factorisation, and R/(p) need not be a field.

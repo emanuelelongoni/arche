@@ -1,0 +1,44 @@
+id: mod.cone.homotopy
+kind: definition
+cluster: cone
+status: draft
+body: |-
+  Let $R$ be a ring with $1$. All modules are left $R$-modules.
+
+  A **cochain complex** $L$ is a family of modules $L^i$ and linear maps $d_L^i \colon L^i \to L^{i+1}$, one for each $i \in \mathbb Z$, with $d_L^i \circ d_L^{i-1} = 0$ for all $i$. This is a complex in the sense of [[mod.balance.complex]], written with $L^i = L_{-i}$, so that the maps raise the degree. The **cohomology** $H^i(L) = \ker d_L^i / \operatorname{im} d_L^{i-1}$ is the homology of [[mod.balance.homology]] at $L^{i-1} \to L^i \to L^{i+1}$.
+
+  A **morphism of complexes** $\alpha \colon L \to M$ is a family of linear maps $\alpha^i \colon L^i \to M^i$ with $d_M^i \circ \alpha^i = \alpha^{i+1} \circ d_L^i$ for all $i$.
+
+  Let $\alpha, \beta \colon L \to M$ be two morphisms. A **homotopy** from $\alpha$ to $\beta$ is a family of linear maps $h^i \colon L^i \to M^{i-1}$, one for each $i \in \mathbb Z$, with
+  $$\beta^i - \alpha^i = d_M^{i-1} \circ h^i + h^{i+1} \circ d_L^i \qquad \text{for all } i .$$
+  If there is one, $\alpha$ is **homotopic** to $\beta$, written $\alpha \sim \beta$.
+
+  *Degrees.* Both terms on the right are maps $L^i \to M^i$. The first goes down by $h^i$ and back up in $M$. The second goes up in $L$ and back down by $h^{i+1}$. The maps $h^i$ lower the degree by one. They need not commute with the differentials. In the numbering $L_{-i} = L^i$ of a chain complex they raise the degree by one, as in topology.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: homotopy
+references:
+- A.p614-617.cochains
+- A.p614-617.squares
+- A.p634-637.homotopy
+- A.p634-637.diagram
+- mod.balance.complex
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: The terms are left modules over one ring and all the maps are linear.
+- atom: mod.balance.complex
+  capability: read
+  reason: A cochain complex is a complex of that atom with the degrees read in the opposite direction.
+- atom: mod.balance.homology
+  capability: read
+  reason: Cohomology in degree i is the homology formed from the incoming and the outgoing map at that term.
+relations:
+- relation: generalises
+  target: mod.cone.inverse
+  reason: For one row a in degrees 0 and 1 the only correction that can be nonzero is h¹. The condition from r to
+    the identity then reads id − r⁰ = ha and id − r¹ = ah, which are the two equations of that atom.
+- relation: generalises
+  target: mod.cone.grading
+  reason: That atom describes complexes of abelian groups with two nonzero terms and their maps. Here the terms are
+    modules over any ring and every degree may be nonzero.

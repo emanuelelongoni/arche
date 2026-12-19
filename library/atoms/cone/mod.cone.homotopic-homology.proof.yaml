@@ -1,0 +1,78 @@
+id: mod.cone.homotopic-homology.proof
+kind: proof
+cluster: cone
+status: draft
+proves: mod.cone.homotopic-homology
+body: |-
+  *Idea.* A homotopy writes $\beta^i - \alpha^i$ as a sum of two terms. One of them starts with the differential of $L$, so it is zero on a cycle. The other ends with the differential of $M$, so its values are boundaries. On cycles only boundaries remain, and cohomology does not see them.
+
+  Fix $i$. Call the elements of $\ker d^i$ *cycles* and those of $\operatorname{im} d^{i-1}$ *boundaries* in degree $i$.
+
+  *Step 1: a morphism acts on classes.* Let $\ell \in \ker d_L^i$. Then
+  $$d_M^i(\alpha^i(\ell)) = \alpha^{i+1}(d_L^i(\ell)) = 0,$$
+  so $\alpha^i(\ell)$ is a cycle. Now let $\ell = d_L^{i-1}(k)$ be a boundary. Then
+  $$\alpha^i(\ell) = \alpha^i(d_L^{i-1}(k)) = d_M^{i-1}(\alpha^{i-1}(k))$$
+  is a boundary. So if $[\ell] = [\ell']$, then $\ell - \ell'$ is a boundary, hence so is $\alpha^i(\ell) - \alpha^i(\ell')$, and $[\alpha^i(\ell)] = [\alpha^i(\ell')]$. Therefore $H^i(\alpha)[\ell] = [\alpha^i(\ell)]$ is well defined. It is linear because $\alpha^i$ is linear and sums and scalar multiples of classes are computed on representatives. It is the only map with this rule because every class has a representative. This proves part 1. The proof for $\beta$ is the same.
+
+  *Step 2: evaluate the homotopy on a cycle.* Let $h$ be a homotopy from $\alpha$ to $\beta$ and let $\ell \in \ker d_L^i$. The defining equation gives
+  $$\beta^i(\ell) - \alpha^i(\ell) = d_M^{i-1}(h^i(\ell)) + h^{i+1}(d_L^i(\ell)) .$$
+  Since $d_L^i(\ell) = 0$ and $h^{i+1}$ is linear, the last term is $0$.
+
+  *Step 3: what remains is a boundary.* This is the decisive step. We are left with $\beta^i(\ell) - \alpha^i(\ell) = d_M^{i-1}(h^i(\ell))$. Here $h^i(\ell)$ is an element of $M^{i-1}$, so the difference lies in $\operatorname{im} d_M^{i-1}$, which is exactly the submodule by which we divide to form $H^i(M)$. This proves part 2.
+
+  *Step 4: pass to classes.* Let $c \in H^i(L)$ and choose a cycle $\ell$ with $c = [\ell]$. By step 1 the two images of $c$ are $[\alpha^i(\ell)]$ and $[\beta^i(\ell)]$. By step 3 their representatives differ by a boundary, so the classes are equal. Since $c$ was arbitrary, $H^i(\alpha) = H^i(\beta)$. This proves part 3. $\blacksquare$
+
+  *Where the hypotheses enter.* That $\alpha$ and $\beta$ commute with the differentials is used only in step 1, so that there are induced maps to compare. The homotopy is used only in step 2, at a single cycle. In degree $i$ only the component $h^i$ contributes to the result.
+
+  *At the end of a complex.* If $M^{i-1} = 0$, then $h^i(\ell) = 0$ and step 3 says more: $\alpha^i$ and $\beta^i$ agree on every cycle.
+
+  *The printed argument.* Steps 2 to 4 follow Aluffi's proof. Its last display gives the image of $d_M^i$. The index must be $i - 1$: the image of $d_M^i$ lies in $M^{i+1}$, whereas the difference lies in $M^i$. Step 1 is Lemma IX.3.4, for one morphism and on elements.
+lean:
+  path: lean/Arche/Lessons/ChainHomotopy.lean
+  declaration: Arche.ChainHomotopy.homotopicSame
+  scope: All three parts, for cochain complexes of left modules in all integer degrees over any ring with 1, with
+    separate universes for the ring and for the terms of L and of M. The differentials and the maps hⁱ carry both
+    their degrees, so no index is shifted. Hⁱ is the kernel of the outgoing map modulo the image of the incoming one,
+    with Arche.Balance.boundaries. Step 1 is sendsCycles, sendsBoundaries, induced, inducedRule and unique. Step 2
+    is evaluate, step 3 is boundary and step 4 is classes. Part 1 is stated without a homotopy. The companion endAgree
+    is the remark on the end of a complex. The companion twoTerm gives the two equations of a homotopy between complexes
+    with nonzero terms only in degrees 0 and 1. General abelian categories are not covered.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: homotopic-homology.proof
+references:
+- A.p618-621.induced
+- A.p634-637.same.proof
+requires:
+- atom: mod.cone.homotopy
+  capability: apply
+  reason: Use the commuting squares of a morphism in step 1 and the homotopy equation at one cycle in step 2.
+- atom: mod.balance.homology
+  capability: apply
+  reason: Two cycles have the same class exactly when their difference lies in the image of the incoming map.
+- atom: mod.kernel.quotient
+  capability: apply
+  reason: Sums and scalar multiples of classes are computed on representatives, so the induced map is linear.
+- atom: mod.balance.linear
+  capability: apply
+  reason: A linear map respects differences and sends zero to zero.
+steps:
+- id: descend
+  output: A morphism takes cycles to cycles and boundaries to boundaries, so [ℓ] ↦ [αⁱ(ℓ)] is a well-defined linear
+    map, and it is the only map with this rule.
+- id: evaluate
+  output: On a cycle ℓ the term hⁱ⁺¹(dⁱ(ℓ)) of the homotopy equation is zero.
+- id: boundary
+  output: The difference βⁱ(ℓ) − αⁱ(ℓ) equals dⁱ⁻¹(hⁱ(ℓ)), so it lies in the image of dⁱ⁻¹.
+  after:
+  - evaluate
+- id: classes
+  output: Every class has a cycle as representative and its two images have the same class, so Hⁱ(α) = Hⁱ(β).
+  after:
+  - descend
+  - boundary
+relations:
+- relation: generalises
+  target: mod.cone.implications.proof
+  reason: That proof uses the same two observations for the two composites of a homotopy equivalence between two-term
+    complexes of abelian groups. Here they are applied to any two homotopic morphisms, in every degree.

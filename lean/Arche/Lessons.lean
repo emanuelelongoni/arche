@@ -42,6 +42,7 @@ import Arche.Lessons.Category.Thin
 import Arche.Lessons.Category.TotalComplex
 import Arche.Lessons.Category.UndoNatural
 import Arche.Lessons.Category.Yoneda
+import Arche.Lessons.ChainHomotopy
 import Arche.Lessons.Cosets.CentreAndCentralisers
 import Arche.Lessons.Cosets.ClassSize
 import Arche.Lessons.Cosets.Conjugation
@@ -191,6 +192,7 @@ import Arche.Lessons.Rings.IdealChains
 import Arche.Lessons.Topology.ClosedTest
 import Arche.Lessons.Topology.KernelPair
 import Arche.Lessons.Topology.KernelPairUnderlying
+import Arche.Lessons.Topology.MissingDistance
 import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
 import Arche.Lessons.Loops
@@ -226,6 +228,7 @@ import Arche.Lessons.Balance
 import Arche.Lessons.Cone
 import Arche.Lessons.Presentation
 import Arche.Lessons.Rings.Reduction
+import Arche.Lessons.Solvable.DerivedSeries
 import Arche.Lessons.Straightedge
 import Arche.Lessons.ColumnLift
 import Arche.Lessons.Sylow.NormalIffUnique

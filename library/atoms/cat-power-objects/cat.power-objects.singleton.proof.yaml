@@ -1,0 +1,49 @@
+id: cat.power-objects.singleton.proof
+kind: proof
+cluster: cat-power-objects
+status: draft
+body: |-
+  *Idea.* The graph of an arrow determines the arrow. Pulling back the diagonal along $a \times 1_Z$ gives the graph of $a$.
+
+  *Step 1: two monic arrows.* Let $p_1$ be a first projection. Then $p_1 \circ \delta_Z = 1_Z$ and $p_1 \circ \langle 1_T, a \rangle = 1_T$. Identities are monic, and the first arrow of a monic composite is monic ([[cat.cancel.monic-rules]]). So $\delta_Z$ and $\langle 1_T, a \rangle$ are monic.
+
+  *Step 2: the graph is a pullback of the diagonal.* We show that $T$ with the legs $\langle 1_T, a \rangle$ and $a$ is a pullback of $a \times 1_Z$ and $\delta_Z$. By [[cat.pairing.times-after-pair]] and [[cat.pairing.precompose]],
+  $$(a \times 1_Z) \circ \langle 1_T, a \rangle = \langle a, a \rangle = \delta_Z \circ a .$$
+  So the square commutes. Let $c = \langle t, z \rangle \colon W \to T \times Z$ and $d \colon W \to Z$ satisfy $(a \times 1_Z) \circ c = \delta_Z \circ d$. This says $\langle a \circ t, z \rangle = \langle d, d \rangle$, that is, $a \circ t = d = z$. An arrow $u \colon W \to T$ with $\langle 1_T, a \rangle \circ u = c$ satisfies $\langle u, a \circ u \rangle = \langle t, z \rangle$, so $u = t$. And $u = t$ does satisfy it, because $a \circ t = z$. The second condition $a \circ u = d$ holds as well. So there is exactly one mediating arrow.
+
+  By clause 2 of [[cat.power-objects.matching]], with $h = a$ and $r = \delta_Z$, we get $f_{\langle 1_T, a \rangle} = f_{\delta_Z} \circ a = \sigma_Z \circ a$. This proves clause 1.
+
+  *Step 3: $\sigma_Z$ is monic.* Let $a, b \colon T \to Z$ with $\sigma_Z \circ a = \sigma_Z \circ b$. By clause 1 the monic arrows $\langle 1_T, a \rangle$ and $\langle 1_T, b \rangle$ have the same arrow $T \to PZ$. So they are equivalent subobjects of $T \times Z$ ([[cat.power-objects.matching]], clause 1). Hence $\langle 1_T, a \rangle = \langle 1_T, b \rangle \circ u$ for some $u \colon T \to T$. Compare the two components. The first gives $1_T = u$, and then the second gives $a = b \circ u = b$. This is the decisive step: equivalent graphs are equal, because the first component leaves no room for a change of names. $\blacksquare$
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.cancel.monic-rules
+- cat.pairing.precompose
+- cat.pairing.times-after-pair
+- cat.power-objects.matching
+proves: cat.power-objects.singleton
+annotations:
+  provenance:
+  - 'Written by Archē for #524.'
+requires:
+- atom: cat.power-objects.matching
+  capability: apply
+  reason: Compare the arrows of pulled back and of equivalent relations.
+- atom: cat.cancel.monic-rules
+  capability: apply
+  reason: The first arrow of a monic composite is monic.
+- atom: cat.pairing.times-after-pair
+  capability: apply
+  reason: Compute a × 1 after a pairing.
+- atom: cat.pairing.precompose
+  capability: apply
+  reason: Compute a pairing after an arrow.
+steps:
+- id: split
+  output: Graphs and the diagonal are monic.
+- id: graph
+  output: The graph of a is a pullback of the diagonal.
+- id: monic
+  output: Two arrows with equivalent graphs are equal.
+  after:
+  - graph

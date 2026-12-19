@@ -1,0 +1,46 @@
+id: cat.power-objects.power-object
+kind: definition
+cluster: cat-power-objects
+status: draft
+body: |-
+  **Definition (power object).** Let $C$ be a category in which any two objects have a product, and let $Y$ be an object of $C$. A *power object* of $Y$ is an object $PY$ with a monic arrow
+  $$\varepsilon \colon \ni_Y \; \to \; PY \times Y$$
+  such that, for every object $X$ and every monic arrow $r \colon R \to X \times Y$, there is exactly one arrow $f \colon X \to PY$ with the following property: there is an arrow $g \colon R \to {\ni_Y}$ such that $R$ with the legs $r$ and $g$ is a pullback of $f \times 1_Y$ and $\varepsilon$.
+  $$\begin{array}{ccc}
+  R & \xrightarrow{\;g\;} & \ni_Y \\
+  {\scriptstyle r}\downarrow & & \downarrow{\scriptstyle \varepsilon} \\
+  X \times Y & \xrightarrow[\;f \times 1_Y\;]{} & PY \times Y
+  \end{array}$$
+  We write $f_r$ for this arrow $f$. The category *has all power objects* if every object has one. The arrow $g$ is determined by $f$, because $\varepsilon$ is monic.
+
+  *How to read it.* A subobject of $X \times Y$ is a relation between $X$ and $Y$. The arrow $\varepsilon$ is one particular relation, between $PY$ and $Y$, and every other relation with $Y$ on the right comes from it by pulling back, in exactly one way.
+
+  *In sets* let $PY$ be the set $\mathcal{P}(Y)$ of all subsets of $Y$, and let $\ni_Y$ be the set of the pairs $(U, y)$ with $y \in U$. The arrow $f_r$ of a relation $R \subseteq X \times Y$ sends $x$ to the subset $\lbrace y \in Y : (x, y) \in R \rbrace$. That this is a power object is [[cat.cues.power]].
+
+  *Example.* Let $X = \lbrace 1, 2, 3 \rbrace$, $Y = \lbrace a, b \rbrace$ and $R = \lbrace (1, a), (1, b), (3, b) \rbrace$. Then $f_r$ sends $1$ to $\lbrace a, b \rbrace$, $2$ to $\varnothing$ and $3$ to $\lbrace b \rbrace$.
+
+  *Which products are used.* Choose a product $X \times Y$ for every $X$. Another choice $X \times' Y$ gives the same power objects. Let $\theta_X \colon X \times Y \to X \times' Y$ be the isomorphism that respects the projections ([[cat.products.comparison]]). Then $\theta_{PY} \circ (f \times 1_Y) = (f \times' 1_Y) \circ \theta_X$ for every $f$. So $PY$ with $\varepsilon$ is a power object for the first choice exactly when $PY$ with $\theta_{PY} \circ \varepsilon$ is one for the second choice.
+
+  *Order of the factors.* Some authors put $Y$ first and use a monic arrow into $Y \times PY$. This is the same notion after an exchange of the factors.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.cues.power
+- cat.products.comparison
+annotations:
+  provenance:
+  - 'Written by Archē for #524.'
+requires:
+- atom: cat.subobjects.subobject
+  capability: read
+  reason: The definition is about every subobject of a product with Y.
+- atom: cat.pairing.times
+  capability: read
+  reason: It defines f × 1.
+- atom: cat.pullback.corner
+  capability: read
+  reason: The square has to be a pullback.
+relations:
+- relation: generalises
+  target: cat.cues.power
+  reason: That theorem says that the set of all subsets is a power object in the category of sets.

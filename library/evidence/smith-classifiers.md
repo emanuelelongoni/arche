@@ -114,3 +114,30 @@ Where we differ from the book:
 
 **Fault in print.** In the diagram on PDF 236 the corner mark is at the object
 Ψ. By the convention that the book introduces for pushouts it belongs at S.
+
+## Power objects
+
+Ticket #524. Cluster [cat-power-objects](../clusters/cat-power-objects.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.d99` | 238 | [Definition](../atoms/cat-power-objects/cat.power-objects.power-object.yaml), with sets as example |
+| `S.n25.2.points` | 238–239 | [Arrows into a power object match subobjects](../atoms/cat-power-objects/cat.power-objects.matching.yaml), clause 4, and the [proof](../atoms/cat-power-objects/cat.power-objects.matching.proof.yaml) |
+| `S.t120` | 239 | [Uniqueness](../atoms/cat-power-objects/cat.power-objects.unique.yaml) and the [proof](../atoms/cat-power-objects/cat.power-objects.unique.proof.yaml), [problem](../atoms/cat-power-objects/x.cat.power-objects.unique.yaml) and [solution](../atoms/cat-power-objects/x.cat.power-objects.unique.solution.yaml) |
+| `S.t121` | 239–241 | [From a classifier and exponentials](../atoms/cat-power-objects/cat.power-objects.from-classifier.yaml) and the [proof](../atoms/cat-power-objects/cat.power-objects.from-classifier.proof.yaml) |
+| `S.t122.1` | 239, 241 | [The power object of 1](../atoms/cat-power-objects/cat.power-objects.give-classifier.yaml) and the [proof](../atoms/cat-power-objects/cat.power-objects.give-classifier.proof.yaml) |
+| `S.t122.2` | 239 | [Exponentials from power objects](../atoms/cat-power-objects/cat.power-objects.give-exponentials.yaml) and the [proof](../atoms/cat-power-objects/cat.power-objects.give-exponentials.proof.yaml), with the [singleton arrow](../atoms/cat-power-objects/cat.power-objects.singleton.yaml) and its [proof](../atoms/cat-power-objects/cat.power-objects.singleton.proof.yaml) |
+
+Where we differ from the book:
+
+* The book matches points with subobjects. We match all arrows X → PY with
+  subobjects of X × Y, and show how both sides change with X. The last theorem
+  needs this.
+* For Theorem 121 we state which products, which exponential and which pullback
+  are used.
+* For the classifier the book says that the products with 1 can be removed. We
+  carry this out. No other limits are needed than a terminal object.
+* The book states without a proof that finite limits and power objects give
+  exponentials. We prove it. A function is described as a relation with one
+  value at each place, and the singleton arrow turns this condition into an
+  equation.

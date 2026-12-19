@@ -1,0 +1,53 @@
+id: cat.power-objects.give-classifier.proof
+kind: proof
+cluster: cat-power-objects
+status: draft
+body: |-
+  *Idea.* A subobject of $X$ is the same as a subobject of $X \times 1$. After the factor $1$ has been removed, the definition of a power object says that every monic arrow is a pullback of $\top$ along exactly one arrow. Then a general theorem does the rest.
+
+  *Step 1: remove the factor $1$.* For an object $X$ let $\pi_X \colon X \times 1 \to X$ be the projection. It is an isomorphism ([[cat.terminal.product-with-terminal]]), and $\pi = \pi_{P1}$. For $f \colon X \to P1$ the definition of $f \times 1_1$ gives
+  $$\pi \circ (f \times 1_1) = f \circ \pi_X . \tag{1}$$
+  Let $s \colon S \to X$ be monic and put $r = \pi_X^{-1} \circ s \colon S \to X \times 1$. This arrow is monic too. Let $g \colon S \to {\ni_1}$ be an arrow. We claim:
+
+  > $S$ with the legs $s$ and $g$ is a pullback of $f$ and $\top$ if and only if $S$ with the legs $r$ and $g$ is a pullback of $f \times 1_1$ and $\varepsilon$.
+
+  To see this, let $c \colon T \to X$ and $d \colon T \to {\ni_1}$ be arrows, and put $c' = \pi_X^{-1} \circ c$. By (1) we have $\pi \circ (f \times 1_1) \circ c' = f \circ c$, and $\pi \circ \varepsilon \circ d = \top \circ d$. Since $\pi$ is an isomorphism,
+  $$f \circ c = \top \circ d \iff (f \times 1_1) \circ c' = \varepsilon \circ d .$$
+  So the two corners have the same commuting pairs, up to the passage from $c$ to $c'$. With $c = s$ and $d = g$ this shows that one square commutes exactly when the other does. And $s \circ u = c$ holds if and only if $r \circ u = c'$. So the mediating arrows are the same. This proves the claim.
+
+  *Step 2: every monic is a pullback of $\top$ in exactly one way.* The arrow $\top = \pi \circ \varepsilon$ is monic, as a composite of monic arrows. Let $s \colon S \to X$ be monic. By the definition of a power object, with $r = \pi_X^{-1} \circ s$, there is exactly one $f \colon X \to P1$ for which some $g$ makes $r$ and $g$ a pullback of $f \times 1_1$ and $\varepsilon$. By step 1 there is exactly one $f$ for which some $g$ makes $s$ and $g$ a pullback of $f$ and $\top$.
+
+  *Step 3: conclusion.* This is the hypothesis of [[cat.classifiers.terminal-source]]. It says that the source $\ni_1$ of $\top$ is terminal and that $(P1, \top)$ is a subobject classifier. This is the decisive step: that $\ni_1$ is terminal was not assumed and did not have to be checked. $\blacksquare$
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.terminal-source
+- cat.terminal.product-with-terminal
+proves: cat.power-objects.give-classifier
+annotations:
+  provenance:
+  - 'Written by Archē for #524.'
+requires:
+- atom: cat.terminal.product-with-terminal
+  capability: apply
+  reason: The projection from X × 1 to X is an isomorphism.
+- atom: cat.pairing.times
+  capability: apply
+  reason: Compute the projection after f × 1.
+- atom: cat.cancel.monic-rules
+  capability: apply
+  reason: Composites of monic arrows are monic.
+- atom: cat.classifiers.terminal-source
+  capability: apply
+  reason: A generic monic has a terminal source and gives a subobject classifier.
+steps:
+- id: remove
+  output: Pullbacks over X × 1 are pullbacks over X.
+- id: generic
+  output: Every monic is a pullback of ⊤ along exactly one arrow.
+  after:
+  - remove
+- id: terminal
+  output: So the source of ⊤ is terminal.
+  after:
+  - generic

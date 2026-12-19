@@ -1,0 +1,37 @@
+id: cat.power-objects.unique.proof
+kind: proof
+cluster: cat-power-objects
+status: draft
+body: |-
+  *Idea.* The arrow $\varepsilon$ is itself a monic arrow into a product with $Y$. So each power object classifies the membership relation of the other one.
+
+  *Step 1: two arrows.* Apply the definition of $P'Y$ to $X = PY$ and the monic $\varepsilon$. There is exactly one $j \colon PY \to P'Y$ such that $\varepsilon$ is a pullback of $\varepsilon'$ along $j \times 1_Y$. In the same way there is exactly one $k \colon P'Y \to PY$ such that $\varepsilon'$ is a pullback of $\varepsilon$ along $k \times 1_Y$.
+
+  *Step 2: they are inverse to each other.* Put the two squares side by side. By the pullback lemma ([[cat.pullback-laws.pasting]], part 1) $\varepsilon$ is a pullback of $\varepsilon$ along
+  $$(k \times 1_Y) \circ (j \times 1_Y) = (k \circ j) \times 1_Y$$
+  ([[cat.pairing.interchange]]). It is also a pullback of $\varepsilon$ along $1_{PY} \times 1_Y$, which is the identity of $PY \times Y$. By definition only one arrow $f \colon PY \to PY$ makes $\varepsilon$ a pullback of $\varepsilon$ along $f \times 1_Y$. So $k \circ j = 1_{PY}$. This is the decisive step. With the roles exchanged, $j \circ k = 1_{P'Y}$. $\blacksquare$
+
+  *A pullback along an identity.* Let $c = \varepsilon \circ d$. Then $d$ is the only $u$ with $1 \circ u = d$, and $\varepsilon \circ u = c$ holds for it. So the square with two sides $\varepsilon$ and two identities is a pullback, as used in step 2.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.pairing.interchange
+- cat.pullback-laws.pasting
+proves: cat.power-objects.unique
+annotations:
+  provenance:
+  - 'Written by Archē for #524.'
+requires:
+- atom: cat.pullback-laws.pasting
+  capability: apply
+  reason: Two pullback squares side by side form a pullback.
+- atom: cat.pairing.interchange
+  capability: apply
+  reason: Compose two arrows of the form j × 1, and recognise the identity.
+steps:
+- id: two
+  output: Each power object classifies the membership relation of the other.
+- id: inverse
+  output: The composites classify the membership relation itself, so they are identities.
+  after:
+  - two

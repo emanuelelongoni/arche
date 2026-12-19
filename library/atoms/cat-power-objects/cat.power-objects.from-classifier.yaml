@@ -1,0 +1,36 @@
+id: cat.power-objects.from-classifier
+kind: statement
+cluster: cat-power-objects
+status: draft
+body: |-
+  **Theorem (exponentials and a classifier give power objects).** Let $C$ be a category with a terminal object $1$, in which any two objects have a product, and let $(\Omega, \top)$ be a subobject classifier of $C$. Let $Y$ be an object that has an exponential $\Omega^Y$, with evaluation $ev \colon \Omega^Y \times Y \to \Omega$. Suppose that $ev$ and $\top$ have a pullback, and let $\varepsilon \colon \ni_Y \to \Omega^Y \times Y$ be its leg:
+  $$\begin{array}{ccc}
+  \ni_Y & \longrightarrow & 1 \\
+  {\scriptstyle \varepsilon}\downarrow & & \downarrow{\scriptstyle \top} \\
+  \Omega^Y \times Y & \xrightarrow[\;ev\;]{} & \Omega
+  \end{array}$$
+
+  1. $\Omega^Y$ with $\varepsilon$ is a power object of $Y$. For a monic $r \colon R \to X \times Y$ the arrow $f_r$ is the transpose $\chi_r^\sharp \colon X \to \Omega^Y$ of the characteristic arrow $\chi_r \colon X \times Y \to \Omega$.
+  2. So a properly Cartesian closed category ([[cat.complete.finitely-complete]]) with a subobject classifier has all power objects.
+
+  *In sets* $\Omega^Y$ is the set of all functions $h \colon Y \to \lbrace \mathsf{yes}, \mathsf{no} \rbrace$, and $\ni_Y$ consists of the pairs $(h, y)$ with $h(y) = \mathsf{yes}$. The arrow $\chi_r^\sharp$ sends $x$ to the characteristic function of the set of all $y$ with $(x, y) \in R$.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.complete.finitely-complete
+annotations:
+  provenance:
+  - 'Written by Archē for #524.'
+requires:
+- atom: cat.power-objects.power-object
+  capability: read
+  reason: It defines power objects.
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: The hypothesis is a subobject classifier.
+- atom: cat.transpose.all
+  capability: read
+  reason: It defines exponentials and transposes.
+- atom: cat.complete.finitely-complete
+  capability: read
+  reason: It defines properly Cartesian closed categories.

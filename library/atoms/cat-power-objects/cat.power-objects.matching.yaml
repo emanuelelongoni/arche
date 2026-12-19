@@ -1,0 +1,41 @@
+id: cat.power-objects.matching
+kind: statement
+cluster: cat-power-objects
+status: draft
+body: |-
+  **Theorem (arrows into a power object match subobjects).** Let $C$ be a category in which any two objects have a product, and let $PY$ with $\varepsilon \colon \ni_Y \to PY \times Y$ be a power object of $Y$ ([[cat.power-objects.power-object]]).
+
+  1. *Equivalence.* Let $r \colon R \to X \times Y$ and $r' \colon R' \to X \times Y$ be monic. Then $(R, r) \equiv (R', r')$ if and only if $f_r = f_{r'}$.
+  2. *Changing $X$.* Let $h \colon X' \to X$ be an arrow, and let $r' \colon R' \to X' \times Y$ arise by pulling $r$ back along $h \times 1_Y$. Then $r'$ is monic and $f_{r'} = f_r \circ h$.
+  3. *Every arrow occurs.* Suppose that every corner in $C$ has a pullback. Then for every arrow $f \colon X \to PY$ there is a monic $r \colon R \to X \times Y$ with $f_r = f$. It is unique up to equivalence.
+  4. *Points.* Let $C$ have a terminal object $1$, and let $\pi \colon 1 \times Y \to Y$ be the projection, an isomorphism. For a subobject $(S, s)$ of $Y$ let
+     $$\ulcorner s \urcorner = f_{\pi^{-1} \circ s} \colon 1 \to PY .$$
+     Then $(S, s) \equiv (S', s')$ if and only if $\ulcorner s \urcorner = \ulcorner s' \urcorner$. If every corner has a pullback, every point $1 \to PY$ is $\ulcorner s \urcorner$ for some subobject $(S, s)$ of $Y$.
+
+  So in a category with all pullbacks the classes of subobjects of $X \times Y$ match the arrows $X \to PY$. In particular the classes of subobjects of $Y$ match the points of $PY$.
+
+  *In sets*, clause 4 says that the members of $\mathcal{P}(Y)$ are the subsets of $Y$. A point of $PY$ is not itself a subobject of $Y$. It is an arrow that corresponds to a class of them.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.power-objects.power-object
+annotations:
+  provenance:
+  - 'Written by Archē for #524.'
+requires:
+- atom: cat.power-objects.power-object
+  capability: read
+  reason: It defines the arrow f_r.
+- atom: cat.subobjects.subobject
+  capability: read
+  reason: It defines equivalent subobjects.
+- atom: cat.terminal.product-with-terminal
+  capability: read
+  reason: The projection from 1 × Y to Y is an isomorphism.
+relations:
+- relation: same-idea-as
+  target: cat.classifiers.matching
+  reason: The same three rules for a subobject classifier.
+- relation: same-idea-as
+  target: cat.transpose.points
+  reason: The points of an exponential match arrows in the same way.

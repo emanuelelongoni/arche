@@ -11,11 +11,7 @@ body: |-
 
   *Clause 3.* Let $a$ and $b$ be initial. Then $a \preccurlyeq b$ and $b \preccurlyeq a$, so $a = b$ by antisymmetry. The same argument works for two terminal objects.
 
-  *Clause 4.* We have $0 \le n$ for every natural number $n$, so $0$ is initial. By clause 3 it is the only initial object. No $n$ is a maximum, because $n + 1 \le n$ is false. This excludes a terminal object, in $\mathbb{N}$ and also in $\mathbb{Z}$. In $\mathbb{Z}$ no $n$ is a minimum, because $n \le n - 1$ is false.
-
-  *Clause 5, existence.* Let $X$ be false in every structure, and let $Y$ be any sentence. There is no structure in which $X$ is true and $Y$ is false. So $X \vDash Y$, and $X$ is a minimum. If $X$ is true in every structure, then every $Y$ entails $X$, and $X$ is a maximum.
-
-  *Clause 5, no others.* Let $X$ be initial. Then $X \vDash \neg X$. If $X$ were true in some structure, $\neg X$ would be true there too, and so $X$ would be false there. This is a contradiction. So $X$ is false in every structure. Now let $X$ be terminal. Then $\neg X \vDash X$. If $X$ were false in some structure, $\neg X$ would be true there, and so $X$ would be true there. This is again a contradiction. So $X$ is true in every structure. $\blacksquare$
+  *Clause 4.* We have $0 \le n$ for every natural number $n$, so $0$ is initial. By clause 3 it is the only initial object. No $n$ is a maximum, because $n + 1 \le n$ is false. This excludes a terminal object, in $\mathbb{N}$ and also in $\mathbb{Z}$. In $\mathbb{Z}$ no $n$ is a minimum, because $n \le n - 1$ is false. $\blacksquare$
 source:
   path: library/evidence/smith-standard.md
 references: []
@@ -30,9 +26,6 @@ requires:
 - atom: cat.cancel.initial
   capability: apply
   reason: "Test a candidate against every object."
-- atom: cat.examples.entailment
-  capability: apply
-  reason: "An arrow X → Y means that Y is true wherever X is true."
 steps:
 - id: ends
   output: "At most one arrow exists, so initial means minimum and terminal means maximum."
@@ -42,9 +35,7 @@ steps:
   output: "Antisymmetry gives uniqueness."
 - id: numbers
   output: "Adding or subtracting 1 excludes the other ends."
-- id: sentences
-  output: "False sentences entail everything, true ones follow from everything, and negation excludes the rest."
 lean:
   path: lean/Arche/Lessons/Category/EndsExamples.lean
   declaration: Arche.Lessons.Category.EndsExamples.preorder
-  scope: "All clauses in the order of the proof, for any preorder on a type in any universe. Clause 5 is for any relation of truth between structures and sentences, and negation is assumed only for the converses."
+  scope: "All clauses in the order of the proof, for any preorder on a type in any universe."

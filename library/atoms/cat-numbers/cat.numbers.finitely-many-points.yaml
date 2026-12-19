@@ -1,0 +1,25 @@
+id: cat.numbers.finitely-many-points
+kind: statement
+cluster: cat-numbers
+status: draft
+body: |-
+  **Theorem (finitely many points leave no room for the numbers).** Let $C$ be a category with a terminal object. Suppose that every object of $C$ has only finitely many points, and that some object has two different points. Then $C$ has no natural numbers object.
+
+  *Example.* In the category of finite sets a point of $X$ picks one element of $X$. So $X$ has as many points as elements, and $\lbrace 0, 1 \rbrace$ has two. The theorem says that finite sets have no natural numbers object. The same holds for finite ordinals ([[cat.numbers.finite-ordinals]]).
+
+  *Both assumptions are needed.* Sets have objects with two points, and they have a natural numbers object. But the set $\mathbb{N}$ has infinitely many points. In a preorder with a greatest element every object has at most one point, and there is a trivial natural numbers object ([[cat.numbers.trivial]]).
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.finite-ordinals
+- cat.numbers.trivial
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.recursion.nno
+  capability: read
+  reason: It defines natural numbers objects.
+- atom: cat.points.point-maps
+  capability: read
+  reason: It defines points. Both assumptions are about points.

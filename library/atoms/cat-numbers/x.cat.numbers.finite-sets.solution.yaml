@@ -13,11 +13,11 @@ body: |-
 
   *Answer to (b).* The remark excludes one candidate, the set $\mathbb{N}$. A natural numbers object of $\mathsf{FinSet}$ is any finite set with a start and a step that has exactly one arrow to each sequence object *of $\mathsf{FinSet}$*. A finite set might pass this test although it is not a copy of $\mathbb{N}$, because there are fewer sequences to be compared with. In some categories this happens: in the category with the one object $\lbrace \ast \rbrace$ and its identity, $\lbrace \ast \rbrace$ is a natural numbers object. The proof in (a) excludes every finite set. It does so by naming a sequence in a finite set for which the test fails. $\blacksquare$
 
-  *Another way.* By the theorem [[cat.numbers.infinite]] the points $z, s \circ z, s \circ s \circ z, \dots$ are all different if $s \circ z \ne z$. In $\mathsf{FinSet}$ this condition holds, because the set $\lbrace 0, 1 \rbrace$ has two different points ([[cat.numbers.trivial]], clause 2). So $N$ would have infinitely many points, and a finite set has only finitely many. Clause 6 of [[cat.numbers.finite-ordinals]] says this for every category in which each object has only finitely many points and some object has two different points.
+  *Another way.* By the theorem [[cat.numbers.infinite]] the points $z, s \circ z, s \circ s \circ z, \dots$ are all different if $s \circ z \ne z$. In $\mathsf{FinSet}$ this condition holds, because the set $\lbrace 0, 1 \rbrace$ has two different points ([[cat.numbers.trivial]], clause 2). So $N$ would have infinitely many points, and a finite set has only finitely many. The theorem [[cat.numbers.finitely-many-points]] says this for every category in which each object has only finitely many points and some object has two different points.
 source:
   path: library/evidence/smith-numbers.md
 references:
-- cat.numbers.finite-ordinals
+- cat.numbers.finitely-many-points
 - cat.numbers.infinite
 - cat.numbers.sequences
 - cat.numbers.trivial

@@ -1,3 +1,4 @@
+import Arche.Lessons.Category.ClassifierExamples
 import Arche.Lessons.Category.Cocomplete
 import Arche.Lessons.Category.PeanoNumbers
 import Arche.Lessons.Category.TruthValues
@@ -62,6 +63,32 @@ theorem notTrivial {C : Type u} [Category.{v} C] {Z One Ω N : C} {tr : One ⟶ 
     obtain ⟨m, ne⟩ := facts.2 closed not
     exact ⟨m, first m ne⟩
 
+/-- cat.numbers.not-trivial, clause 2 in a category that need not have an initial object. -/
+theorem withoutInitial (k : Classifier tr) (h : Naturals z s) (closed : CartesianClosed C)
+    (not : ¬ Degenerate C) : NonTrivial z s := by
+  intro same
+  apply not
+  have few := collapse k.one h same
+  -- The arrows `X ⟶ Y` match the points of the exponential, so there is at most one.
+  have thin {X Y : C} (f g : X ⟶ Y) : f = g := by
+    obtain ⟨_, _, powers⟩ := CartesianClosedLaws.closed_iff.mp closed
+    obtain ⟨E, Q, q₁, q₂, ev, hE⟩ := powers X Y
+    have hP : Product (bang k.one X) (𝟙 X) := fun S a b =>
+      ⟨b, ⟨sameInto k.one _ _, Category.comp_id b⟩, fun y hy => (Category.comp_id y).symm.trans hy.2⟩
+    obtain ⟨a, ha, _⟩ := hE.transpose _ _ hP f
+    obtain ⟨b, hb, _⟩ := hE.transpose _ _ hP g
+    obtain rfl := few E a b
+    obtain ⟨m, ⟨m₁, m₂⟩, _⟩ := hE.product X (bang k.one X ≫ a) (𝟙 X)
+    exact (ha m m₁ m₂).symm.trans (hb m m₁ m₂)
+  -- `X ⟶ 1` is monic, and its characteristic arrow is true.
+  have back (X : C) : Nonempty (One ⟶ X) := by
+    have mono : Mono (bang k.one X) := ⟨fun _ _ _ => thin _ _⟩
+    obtain ⟨f, _⟩ := (k.members _ mono _ (𝟙 One)).mp (few _ _ _)
+    exact ⟨f⟩
+  refine ⟨⟨One⟩, fun X Y => ?_⟩
+  obtain ⟨f⟩ := back Y
+  exact ⟨bang k.one X ≫ f, fun _ => thin _ _⟩
+
 /-- The paragraphs of cat.numbers.infinite and cat.numbers.peano on the setting of the book. -/
 theorem bookSetting (closed : CartesianClosed C) (not : ¬ Degenerate C) (k : Classifier tr)
     (h0 : Initial Z) (h : Naturals z s) :
@@ -102,7 +129,7 @@ theorem orderClosed : CartesianClosed Bool := by
   have le : A ⊓ b ≤ k := (leOfHom m).trans (leOfHom f)
   exact ⟨homOfLE ((implication b k).2 le), fun _ _ _ => Subsingleton.elim _ _, fun _ _ => Subsingleton.elim _ _⟩
 
-/-- cat.numbers.not-trivial, the last paragraph, and x.cat.numbers.assumptions.solution, part (b).
+/-- cat.numbers.not-trivial, the paragraph on the classifier, and x.cat.numbers.assumptions.solution, part (b).
 `false` is D and `true` is S. -/
 theorem orderExample :
     FiniteLimits.FinitelyComplete.{0, 0, w, t} Bool ∧ Cocomplete.FinitelyCocomplete.{0, 0, w, t} Bool ∧
@@ -146,5 +173,45 @@ theorem assumptions :
     Category.comp_id _⟩, oneIsTerminal, zero_succ, withoutProduct.2.2.1, fun ⟨p, _, hp⟩ => noPredecessor ⟨p, hp⟩⟩
 
 end Order
+
+/-! ### The other two assumptions of clause 2 -/
+
+section Needed
+
+open ClassifierExamples
+
+/-- cat.numbers.not-trivial, the paragraph on the exponentials. Pointed sets have all pullbacks, `0 → 1`
+is an isomorphism, and false is true. -/
+theorem pointedExample :
+    Initial PointedSets.one.{u} ∧ IsIso (TruthValues.zero PointedSets.null.{u}.1 PointedSets.one) ∧
+    Classifier PointedSets.yes.{u} ∧ TradingLimits.HasPullbacks Pointed.{u} ∧
+    ¬ Degenerate Pointed.{u} ∧ ¬ CartesianClosed Pointed.{u} ∧
+    (∀ X : Pointed.{u}, ∃! _x : PointedSets.one ⟶ X, True) ∧
+    Naturals (𝟙 PointedSets.one.{u}) (𝟙 _) ∧ ¬ NonTrivial (𝟙 PointedSets.one.{u}) (𝟙 _) :=
+  ⟨PointedSets.null.1,
+    (isIso_iff _).mpr ⟨𝟙 _, sameFrom PointedSets.null.1 _ _, sameFrom PointedSets.null.1 _ _⟩,
+    PointedSets.classifier, ClassifierExamples.pointed.{u}.2.1, ClassifierExamples.pointed.{u}.2.2.2.1.2.2,
+    ClassifierExamples.pointed.{u}.2.2.2.2.1, (nullPoints PointedSets.null).1,
+    (nullPoints PointedSets.null).2, fun h => h (Category.comp_id _)⟩
+
+/-- cat.numbers.not-trivial, the sentence on the category with one object and one arrow. -/
+theorem oneArrow {C : Type u} [Category.{v} C] (c : C) (object : ∀ X : C, X = c) (arrow : ∀ f : c ⟶ c, f = 𝟙 c) :
+    Degenerate C ∧ Initial c ∧ CartesianClosed C ∧ Classifier (𝟙 c) ∧ Naturals (𝟙 c) (𝟙 c) ∧
+      ∀ {N : C} {z : c ⟶ N} {s : N ⟶ N}, Naturals z s → ¬ NonTrivial z s := by
+  have single : Degenerate C := InitialInClosed.degenerate.2.2.1 c object arrow
+  have same {X Y : C} (f g : X ⟶ Y) : f = g := by
+    obtain ⟨_, only⟩ := single.2 X Y
+    exact (only f).trans (only g).symm
+  have top : Terminal c := fun X => single.2 X c
+  refine ⟨single, single.2 c, CartesianClosedLaws.degenerateClosed single.1 single.2, ⟨top, fun {S X} s _ => ?_⟩,
+    (oneNaturals top).mpr fun _ _ _ => same _ _, fun _ move => move (same _ _)⟩
+  obtain ⟨χ, only⟩ := single.2 X c
+  exact ⟨χ, ⟨same _ _, fun {T} _ _ _ => ⟨(single.2 T S).choose, ⟨same _ _, same _ _⟩, fun _ _ => same _ _⟩⟩, fun χ' _ => only χ'⟩
+
+/-- There is such a category. -/
+theorem oneArrowExample : ∃ c : Discrete PUnit.{u + 1}, (∀ X, X = c) ∧ ∀ f : c ⟶ c, f = 𝟙 c :=
+  ⟨⟨.unit⟩, fun _ => rfl, fun _ => Subsingleton.elim _ _⟩
+
+end Needed
 
 end Arche.Lessons.Category.NonTrivialNumbers

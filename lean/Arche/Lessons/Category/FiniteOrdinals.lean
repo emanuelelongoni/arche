@@ -12,8 +12,7 @@ set_option autoImplicit false
 namespace Arche.Lessons.Category.FiniteOrdinals
 
 open CategoryTheory Arche.Lessons.Category.Universal IsomorphismRules TerminalObjects NumbersObjects
-  InfiniteNumbers Transposes InitialInClosed Cocomplete Classifiers
-open FiniteLimits hiding HasExponentials CartesianClosed
+  InfiniteNumbers Transposes InitialInClosed FiniteLimits Cocomplete Classifiers
 open CartesianClosedLaws (Some arrow fn arrow_eq)
 
 universe v u v' u' w t

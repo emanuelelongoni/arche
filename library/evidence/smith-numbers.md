@@ -37,8 +37,10 @@ definition does. Beyond that:
   So it uses the initial object, the classifier, that 0 → 1 is monic, and that
   there is no arrow 1 → 0. The last two conditions follow from exponentials and
   non-degeneracy. Of the classifier it uses only that not-false is true and that
-  false is not true. The order with two elements shows that the classifier
-  cannot be left out.
+  false is not true. Three examples show that the classifier, the exponentials
+  and non-degeneracy cannot be left out: the order with two elements, pointed
+  sets, and the category with one arrow. The initial object can be left out, by
+  another argument.
 * There is a simpler criterion that needs no classifier. A natural numbers
   object is non-trivial if and only if some object has two different points.
 * Theorem 125 (1) uses only that the successor of zero is not zero.

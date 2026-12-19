@@ -13,13 +13,14 @@ body: |-
 
   *Answer to (b).* The remark excludes one candidate, the set $\mathbb{N}$. A natural numbers object of $\mathsf{FinSet}$ is any finite set with a start and a step that has exactly one arrow to each sequence object *of $\mathsf{FinSet}$*. A finite set might pass this test although it is not a copy of $\mathbb{N}$, because there are fewer sequences to be compared with. In some categories this happens: in the category with the one object $\lbrace \ast \rbrace$ and its identity, $\lbrace \ast \rbrace$ is a natural numbers object. The proof in (a) excludes every finite set. It does so by naming a sequence in a finite set for which the test fails. $\blacksquare$
 
-  *Another way.* The theorem [[cat.numbers.infinite]] says that the points $z, s \circ z, s \circ s \circ z, \dots$ are all different if $s \circ z \ne z$. Clause 6 of [[cat.numbers.finite-ordinals]] draws the conclusion for all categories with finitely many points in each object.
+  *Another way.* By the theorem [[cat.numbers.infinite]] the points $z, s \circ z, s \circ s \circ z, \dots$ are all different if $s \circ z \ne z$. In $\mathsf{FinSet}$ this condition holds, because the set $\lbrace 0, 1 \rbrace$ has two different points ([[cat.numbers.trivial]], clause 2). So $N$ would have infinitely many points, and a finite set has only finitely many. Clause 6 of [[cat.numbers.finite-ordinals]] says this for every category in which each object has only finitely many points and some object has two different points.
 source:
   path: library/evidence/smith-numbers.md
 references:
 - cat.numbers.finite-ordinals
 - cat.numbers.infinite
 - cat.numbers.sequences
+- cat.numbers.trivial
 solves: x.cat.numbers.finite-sets
 annotations:
   provenance:
@@ -46,4 +47,4 @@ steps:
 lean:
   path: lean/Arche/Lessons/Category/InfiniteNumbers.lean
   declaration: Arche.Lessons.Category.InfiniteNumbers.finiteSets
-  scope: "The repetition among k + 1 places, the longer sequence, and that no finite set in any universe is a natural numbers object of finite sets, whichever terminal object is used. From part (b) the example of the category whose only object is a one-element set is included. The discussion of the remark is not formalised."
+  scope: "The repetition among k + 1 places, the longer sequence, and that no finite set in any universe is a natural numbers object of finite sets, whichever terminal object is used. From part (b) the example of the category whose only object is a one-element set is included. The other way is clause 6 of FiniteOrdinals.finiteOrdinals. The discussion of the remark is not formalised."

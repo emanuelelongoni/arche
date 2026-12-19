@@ -214,6 +214,15 @@ theorem ordinarySum {add : Two ⟶ ℕ} (h : Adds two (pick One 0) after add) (m
     exact (congrArg add shape).symm.trans value
   exact (Arche.Recursion.addition.2 (fun p => add p) first advance).1 m n
 
+/-- The arrow `add` of the category of sets exists: ordinary addition has the two equations. -/
+theorem ordinaryAdds : Adds two (pick One 0) after (↾fun p : Two => p.1 + p.2) := by
+  refine ⟨fun b => ConcreteCategory.hom_ext _ _ fun a => ?_, ConcreteCategory.hom_ext _ _ fun p => ?_⟩
+  · have shape : pairing two (𝟙 ℕ) (b ≫ pick One 0) a = (a, 0) := setPairing _ _ a
+    exact congrArg (fun p : Two => p.1 + p.2) shape
+  · obtain ⟨a, b⟩ := p
+    have shape : times two two (𝟙 ℕ) after (a, b) = (a, b.succ) := setTimes _ _ a b
+    exact congrArg (fun p : Two => p.1 + p.2) shape
+
 /-- cat.numbers.integers-in-sets.proof, step 2. The values of the two functions. -/
 theorem values {add : Two ⟶ ℕ} (h : Adds two (pick One 0) after add) (m₁ n₁ m₂ n₂ : ℕ) :
     outer two four add ((m₁, n₁), (m₂, n₂)) = m₁ + n₂ ∧ inner two four add ((m₁, n₁), (m₂, n₂)) = n₁ + m₂ := by
